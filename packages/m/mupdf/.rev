@@ -1020,4 +1020,12 @@ that were not cut.
     <comment>Backport mujs 1.3.11 security hardening to bundled copy</comment>
     <requestid>1399468</requestid>
   </revision>
+  <revision rev="87" vrev="1">
+    <srcmd5>806e7e84c2ce906fe961661b038a518a</srcmd5>
+    <version>1.28.7</version>
+    <time>1795904711</time>
+    <user>dimstar_suse</user>
+    <comment>Update mupdf to 1.28.7: double-free fix upstream (boo#1285930, CVE-2026-112036), SONAME 28.7.</comment>
+    <requestid>1401260</requestid>
+  </revision>
 </revisionlist>
