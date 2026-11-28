@@ -23,7 +23,7 @@
 %global __nodejs_provides %{nil}
 %global __nodejs_requires %{nil}
 Name:           pi-coding-agent
-Version:        1.6.1
+Version:        1.7.0
 Release:        0
 Summary:        Minimal terminal coding agent
 # Legal-Review-Notice: pi itself is MIT. The 122 vendored dependencies are
@@ -184,6 +184,8 @@ rm -f node_modules/@silvia-odwyer/photon-node/photon_rs_bg.wasm
 
 # The sandbox runtime is built from Source20/21 with the
 # distribution toolchain, then installed over the stripped tree.
+# The url extension stays out: ada is C++ and wasi-libcxx's libc++.a
+# is non-PIC, so it cannot link -- and nothing in pi loads it.
 mkdir -p %{_builddir}/quickjs-wasi %{_builddir}/qjs-sdk/bin
 tar -xzf %{SOURCE20} -C %{_builddir}/quickjs-wasi --strip-components=1
 tar -xzf %{SOURCE21} -C %{_builddir}/quickjs-wasi/quickjs-ng --strip-components=1
@@ -248,7 +250,6 @@ find %{buildroot}%{nodejs_sitelib} -type f -exec sh -c '
 # network access; --help would load extensions and is deliberately not used.
 export HOME=%{_builddir}/fakehome
 export PI_SKIP_VERSION_CHECK=1
-export PI_TELEMETRY=0
 mkdir -p "$HOME"
 # The %%{_bindir} symlink is absolute and does not resolve inside the buildroot.
 test "$(node %{buildroot}%{nodejs_sitelib}/%{npm_name}/dist/cli.js --version)" = "%{version}"

@@ -368,4 +368,12 @@ Built and checked locally on aarch64: rpmlint 0 errors, 0 warnings,
     <comment>Update pi-coding-agent to 1.6.1: decision models, per-event notices, Wayland copy and large-session fixes.</comment>
     <requestid>1400965</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>0f440c33934eb4280c15ff854be2f19e</srcmd5>
+    <version>1.7.0</version>
+    <time>1795904719</time>
+    <user>dimstar_suse</user>
+    <comment>Update pi-coding-agent to 1.7.0: terminal session resume, codemode image generation, telemetry removal, provider fixes.</comment>
+    <requestid>1401261</requestid>
+  </revision>
 </revisionlist>

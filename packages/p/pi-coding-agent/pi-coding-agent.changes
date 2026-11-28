@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Sat Nov 28 07:02:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.7.0:
+  * Terminal session resume: compatible terminals reopen the
+    current session after a restart with its profile, tool
+    restrictions and instructions (OSC 7577 program resume)
+  * Image generation in codemode with Radius, and aspect ratio
+    plus size for OpenRouter image models; GitHub Copilot prompt
+    caching now survives thinking-level and tool changes
+  * Breaking for extensions and SDK users: telemetry reporting
+    is removed (install reporting, the enableInstallTelemetry
+    setting and PI_TELEMETRY); drop the dead export from %check
+  * New Cloudflare default model, ant-ling and Qwen model
+    replacements, plus many TUI, provider and Windows fixes;
+    see upstream's release notes for the full list
+  * Undici stays at 8.12.4, already carried in the vendored tree
+- Refresh the vendored node_modules 1.6.1 -> 1.7.0: the seven
+  @earendil-works packages move to 1.7.0 with @babel/runtime,
+  postcss and ws patch bumps riding along. The dev and optional
+  platform addons stay out, and the pi-tui 1.7.0 tarball is
+  repacked without its prebuilt .node files, so the payload is
+  still built from source throughout
+  * The licence union is unchanged
+  * The url extension upstream added to quickjs-wasi 3.6.2 stays
+    out: ada is C++ and the only wasm32-wasip1 libc++.a around
+    is non-PIC, so it cannot link -- and nothing in pi loads it
+
+-------------------------------------------------------------------
 Thu Nov 26 18:20:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.6.1:
