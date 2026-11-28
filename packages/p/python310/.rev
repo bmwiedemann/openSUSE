@@ -1557,4 +1557,26 @@ CVE-2026-3276-On2-unicodedata-normalize.patch
 - CVE-2026-116566: Reject null bytes in socket.getaddrinfo() host and port (bsc#1289106)</comment>
     <requestid>1400419</requestid>
   </revision>
+  <revision rev="88" vrev="5">
+    <srcmd5>23613f9ce21eec548465d74e13fe0f6d</srcmd5>
+    <version>3.10.22</version>
+    <time>1795904679</time>
+    <user>dimstar_suse</user>
+    <comment>- CVE-2026-115791: Prevent shadowing stdlib in
+  gzip/tarfile/zipfile CLI (bsc#1290431)
+   CVE-2026-115791-prevent-shadowing-stdlib-cli.patch
+
+- CVE-2026-19552: Check hostname in ssl.get_server_certificate
+  with custom ca_certs (bsc#1290435)
+   CVE-2026-19552-ssl-get_server_certificate-check-hostname.patch
+
+- CVE-2026-16052: Refuse ; in all cookie attributes except
+  Comment (bsc#1290439)
+   CVE-2026-16052-cookie-refuse-semicolon.patch
+
+- CVE-2026-124249: Check cookie policy before deleting expired
+  cookies in http.cookiejar (bsc#1290433)
+   CVE-2026-124249-cookiejar-expired-cookie-policy.patch</comment>
+    <requestid>1401212</requestid>
+  </revision>
 </revisionlist>

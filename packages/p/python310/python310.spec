@@ -245,6 +245,18 @@ Patch67:        CVE-2026-103995-http-client-content-length-chunk-size.patch
 # PATCH-FIX-UPSTREAM CVE-2026-114583-tarfile-reject-link-at-destination.patch bsc#1288258 mcepl@suse.com
 # Reject links replacing the destination in tarfile.tar_filter
 Patch68:        CVE-2026-114583-tarfile-reject-link-at-destination.patch
+# PATCH-FIX-UPSTREAM CVE-2026-124249-cookiejar-expired-cookie-policy.patch bsc#1290433 mcepl@suse.com
+# Check cookie policy before deleting expired cookies in http.cookiejar
+Patch69:        CVE-2026-124249-cookiejar-expired-cookie-policy.patch
+# PATCH-FIX-UPSTREAM CVE-2026-16052-cookie-refuse-semicolon.patch bsc#1290439 mcepl@suse.com
+# Refuse ; in all cookie attributes except Comment
+Patch70:        CVE-2026-16052-cookie-refuse-semicolon.patch
+# PATCH-FIX-UPSTREAM CVE-2026-19552-ssl-get_server_certificate-check-hostname.patch bsc#1290435 mcepl@suse.com
+# Check hostname in ssl.get_server_certificate with custom ca_certs
+Patch71:        CVE-2026-19552-ssl-get_server_certificate-check-hostname.patch
+# PATCH-FIX-UPSTREAM CVE-2026-115791-prevent-shadowing-stdlib-cli.patch bsc#1290431 mcepl@suse.com
+# Prevent shadowing stdlib in gzip/tarfile/zipfile CLI
+Patch72:        CVE-2026-115791-prevent-shadowing-stdlib-cli.patch
 ### END OF PATCHES
 BuildRequires:  autoconf-archive
 BuildRequires:  automake
