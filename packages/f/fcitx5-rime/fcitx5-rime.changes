@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sat Nov 28 04:55:47 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- update to 5.1.17
+  * drop librime 1.7 compatibility code
+
+-------------------------------------------------------------------
+Fri Nov 27 14:04:24 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- update to 5.1.16
+  * Further clean up the updateUI code with key release
+- changes in 5.1.15
+  * Fix the example error in app_options
+  * Fix the inverted state check when monitor the xkb state
+    mask change
+  * Use "ABC" & "abc" as default ascii mode submode string
+  * Allow custom ascii mode name from schema
+  * Add new upper case icon for ascii mode, and use xkb mask
+    to set the icon.
+- changes in 5.1.14
+  * Correct preedit empty judgement in emptyExceptAux function
+  * remove unused sym_
+
+-------------------------------------------------------------------
 Sun Feb  8 06:23:41 UTC 2026 - Marguerite Su <i@marguerite.su>
 
 - update to 5.1.12
