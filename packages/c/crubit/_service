@@ -1,0 +1,23 @@
+<services>
+  <service name="obs_scm" mode="manual">
+    <param name="scm">git</param>
+    <param name="url">https://github.com/google/crubit.git</param>
+    <param name="revision">b2813795fc4e0e3c5207307716a2c3cc3d8f35ae</param>
+    <param name="versionformat">0.%cd</param>
+    <param name="changesgenerate">enable</param>
+  </service>
+  <service name="tar" mode="manual"/>
+  <service name="recompress" mode="manual">
+    <param name="compression">xz</param>
+    <param name="file">*.tar</param>
+  </service>
+  <service name="set_version" mode="manual">
+    <param name="file">crubit.spec</param>
+    <param name="basename">crubit</param>
+  </service>
+  <service name="cargo_vendor" mode="manual">
+    <param name="src">crubit</param>
+    <param name="update">true</param>
+    <param name="compression">xz</param>
+  </service>
+</services>

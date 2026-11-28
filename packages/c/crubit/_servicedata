@@ -1,0 +1,6 @@
+<servicedata>
+  <service name="tar_scm">
+    <param name="url">https://github.com/google/crubit.git</param>
+    <param name="changesrevision">b2813795fc4e0e3c5207307716a2c3cc3d8f35ae</param>
+  </service>
+</servicedata>

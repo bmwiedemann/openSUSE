@@ -1,0 +1,5 @@
+addFilter("crubit..*: E: missing-hash-section.*")
+addFilter("crubit..*: E: env-script-interpreter.*")
+addFilter("crubit..*: E: devel-file-in-non-devel-package.*")
+
+
