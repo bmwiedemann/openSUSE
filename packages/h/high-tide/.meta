@@ -1,0 +1,10 @@
+<package name="high-tide" project="openSUSE:Factory">
+  <title>Libadwaita client for the TIDAL music streaming service</title>
+  <description>High Tide is an unofficial Libadwaita client for the TIDAL music
+streaming service. It supports browsing and searching the catalogue,
+playlists, mixes, lyrics, gapless playback, ReplayGain normalization,
+MPRIS, Last.fm/ListenBrainz scrobbling and Discord Rich Presence.
+
+A TIDAL subscription is needed to play music.</description>
+  <url>https://github.com/Nokse22/high-tide</url>
+</package>

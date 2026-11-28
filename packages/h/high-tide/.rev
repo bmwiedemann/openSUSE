@@ -1,0 +1,10 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>4e8df5f575c61798a4fd0646e25c2638</srcmd5>
+    <version>1.12.0</version>
+    <time>1795904772</time>
+    <user>dimstar_suse</user>
+    <comment>New package. TIDAL client (GTK4/Libadwaita), deps python-tidalapi/pypresence/mpegdash/ratelimit already in Factory.</comment>
+    <requestid>1401316</requestid>
+  </revision>
+</revisionlist>
