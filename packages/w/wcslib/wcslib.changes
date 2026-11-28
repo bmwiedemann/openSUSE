@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Nov 26 14:49:26 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add wcslib-flex-flflags.patch: Pass -D_POSIX_C_SOURCE to flex
+  without '=1' to avoid triggering flex 2.7.4 broken macro definition
+  parsing resulting in invalid '#define _POSIX_C_SOURCE=1 =1'.
+
+-------------------------------------------------------------------
 Thu May 28 08:35:05 UTC 2026 - Ben Greiner <code@bnavigator.de>
 
 - Downgrade to 8.6

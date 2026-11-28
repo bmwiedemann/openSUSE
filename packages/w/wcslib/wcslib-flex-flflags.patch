@@ -1,0 +1,22 @@
+--- a/configure.ac
++++ b/configure.ac
+@@ -105,7 +105,7 @@
+ # as stdio.h is included in the generated C code before any part of the
+ # description.  See fileno(3) and feature_test_macros(7).
+ if test "x$ac_cv_c_compiler_gnu" = xyes ; then
+-  FLFLAGS="$FLFLAGS -D_POSIX_C_SOURCE=1"
++  FLFLAGS="$FLFLAGS -D_POSIX_C_SOURCE"
+ fi
+ AC_SUBST([FLFLAGS])
+ 
+--- a/configure
++++ b/configure
+@@ -5133,7 +5133,7 @@
+ # as stdio.h is included in the generated C code before any part of the
+ # description.  See fileno(3) and feature_test_macros(7).
+ if test "x$ac_cv_c_compiler_gnu" = xyes ; then
+-  FLFLAGS="$FLFLAGS -D_POSIX_C_SOURCE=1"
++  FLFLAGS="$FLFLAGS -D_POSIX_C_SOURCE"
+ fi
+ 
+ 

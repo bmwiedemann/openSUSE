@@ -25,6 +25,8 @@ License:        LGPL-3.0-or-later
 Group:          Development/Libraries/C and C++
 URL:            https://www.atnf.csiro.au/computing/software/wcs/wcslib
 Source0:        https://www.atnf.csiro.au/computing/software/wcs/wcslib-releases/wcslib-%{version}.tar.bz2
+# PATCH-FIX-OPENSUSE wcslib-flex-flflags.patch -- Pass -D_POSIX_C_SOURCE to flex without =1 to work around flex 2.7.4 broken option parsing
+Patch0:         wcslib-flex-flflags.patch
 BuildRequires:  cfitsio-devel
 BuildRequires:  fdupes
 BuildRequires:  flex
