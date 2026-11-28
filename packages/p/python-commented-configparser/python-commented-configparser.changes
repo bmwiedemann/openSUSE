@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Mon Nov  9 15:30:42 UTC 2026 - Danilo Spinella <danilo.spinella@suse.com>
+
+- Update to 3.1.1:
+  * Don't rename project.name, point hatchling to src
+- Update to 3.1.0:
+  * Remove 3.10 branch, no longer needed
+  * Run tests on a weekly schedule
+  * Update project to uv and update supported pythons
+  * Improve type signature for read() method.
+
+-------------------------------------------------------------------
 Fri May 22 22:07:02 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
 
 - fix build for 15.7

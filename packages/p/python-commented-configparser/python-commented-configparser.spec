@@ -13,21 +13,23 @@
 # license that conforms to the Open Source Definition (Version 1.9)
 # published by the Open Source Initiative.
 
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
+#
+
 
 %global rname commented_configparser
 
 Name:           python-commented-configparser
-Version:        3.0.0
+Version:        3.1.1
 Release:        0
 Summary:        A custom ConfigParser class that preserves comments
 License:        MIT
 URL:            https://github.com/Preocts/commented-configparser
 Source:         https://files.pythonhosted.org/packages/source/c/%{rname}/%{rname}-%{version}.tar.gz
+BuildRequires:  %{python_module hatch-vcs}
+BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest}
-BuildRequires:  %{python_module setuptools_scm}
-BuildRequires:  %{python_module setuptools}
-BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 Suggests:       python-flake8
@@ -43,7 +45,7 @@ BuildArch:      noarch
 A custom ConfigParser class that preserves comments and most formatting when writing loaded config out.
 
 %prep
-%autosetup -p1 -n %{rname}-%{version}
+%autosetup -p1 -n commented_configparser-%{version}
 
 %build
 %pyproject_wheel
