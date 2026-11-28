@@ -17,7 +17,7 @@
 
 
 Name:           primecount
-Version:        8.8
+Version:        9.1
 Release:        0
 Summary:        Count the number of primes
 License:        BSD-2-Clause
@@ -35,15 +35,15 @@ primecount is a command-line program that counts the primes below an
 integer x ≤ 10^31 using highly optimized implementations of the
 combinatorial prime counting algorithms.
 
-%package -n libprimecount8
+%package -n libprimecount9
 Summary:        C/C++ library for counting prime numbers
 
-%description -n libprimecount8
+%description -n libprimecount9
 This package contains the shared runtime library for primecount.
 
 %package -n libprimecount-devel
 Summary:        Development files for the primecount library
-Requires:       libprimecount8 = %{version}
+Requires:       libprimecount9 = %{version}
 
 %description -n libprimecount-devel
 This package contains the C/C++ header files and the configuration
@@ -65,8 +65,8 @@ files for developing applications that use the primecount library.
 %cmake_install
 %fdupes %{buildroot}/%{_prefix}
 
-%post -n libprimecount8 -p /sbin/ldconfig
-%postun -n libprimecount8 -p /sbin/ldconfig
+%post -n libprimecount9 -p /sbin/ldconfig
+%postun -n libprimecount9 -p /sbin/ldconfig
 
 %check
 %ctest
@@ -76,7 +76,7 @@ files for developing applications that use the primecount library.
 %{_bindir}/primecount
 %{_mandir}/man1/primecount.1%{?ext_man}
 
-%files -n libprimecount8
+%files -n libprimecount9
 %license COPYING
 %{_libdir}/libprimecount.so.*
 

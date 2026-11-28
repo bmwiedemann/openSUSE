@@ -285,4 +285,14 @@ This should fix my previously declined package submission: https://build.opensus
 Re-submission due to declined Request 1381305 (https://build.opensuse.org/request/show/1381305). The primecount-8.8.tar.gz archive has now been updated to https://github.com/kimwalisch/primecount/archive/refs/tags/v8.8.tar.gz. Previously I had packaged the source code myself locally on my PC, which caused the tarball hashes to be different (even though the source code was identical).</comment>
     <requestid>1381529</requestid>
   </revision>
+  <revision rev="33" vrev="1">
+    <srcmd5>e683313d8b6862249cd38daf7439bc80</srcmd5>
+    <version>9.1</version>
+    <time>1795904716</time>
+    <user>dimstar_suse</user>
+    <comment>Hi,
+
+The primecount-9.0 release from a few weeks ago contained a bug in one of its unit tests that caused this test to fail on the i586 CPU architecture. This bug was fixed in the latest primecount-9.1 release. For this reason I skipped the primecount-9.0 release and did not submit it to openSUSE:Factory.</comment>
+    <requestid>1401267</requestid>
+  </revision>
 </revisionlist>
