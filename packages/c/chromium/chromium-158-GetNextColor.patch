@@ -1,0 +1,12 @@
+--- chromium-158.0.8127.88/ui/base/metadata/base_type_conversion.cc	2026/11/24 22:58:17	1.1
++++ chromium-158.0.8127.88/ui/base/metadata/base_type_conversion.cc	2026/11/24 22:59:29
+@@ -442,7 +442,8 @@
+ 
+ std::optional<SkColor> TypeConverter<UNIQUE_TYPE_NAME(SkColor)>::FromString(
+     std::u16string_view source_value) {
+-  return GetNextColor(source_value.cbegin(), source_value.cend());
++  std::u16string temp(source_value);
++  return GetNextColor(temp.cbegin(), temp.cend());
+ }
+ 
+ ValidStrings TypeConverter<UNIQUE_TYPE_NAME(SkColor)>::GetValidStrings() {

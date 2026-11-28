@@ -52,15 +52,15 @@ Index: chromium-147.0.7727.3/media/filters/ffmpeg_glue.cc
 ===================================================================
 --- chromium-147.0.7727.3.orig/media/filters/ffmpeg_glue.cc
 +++ chromium-147.0.7727.3/media/filters/ffmpeg_glue.cc
-@@ -142,8 +142,10 @@ FFmpegGlue::FFmpegGlue(FFmpegURLProtocol
+@@ -138,8 +138,10 @@
    // memory usage.
    //
    // Note: FFmpeg will try to free these strings, so we must duplicate them.
 -  format_context_->codec_whitelist = av_strdup(GetAllowedAudioDecoders());
--  format_context_->format_whitelist = av_strdup(GetAllowedDemuxers());
+-  format_context_->format_whitelist = av_strdup(kAllowedDemuxers);
 +  if (base::FeatureList::IsEnabled(kFFmpegAllowLists)) {
 +    format_context_->codec_whitelist = av_strdup(GetAllowedAudioDecoders());
-+    format_context_->format_whitelist = av_strdup(GetAllowedDemuxers());
++    format_context_->format_whitelist = av_strdup(kAllowedDemuxers);
 +  }
  }
  

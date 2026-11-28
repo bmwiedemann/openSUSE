@@ -1,0 +1,18 @@
+--- chromium-158.0.8127.36/build/rust/std/BUILD.gn	2026/11/19 23:50:24	1.1
++++ chromium-158.0.8127.36/build/rust/std/BUILD.gn	2026/11/19 23:52:12
+@@ -32,11 +32,15 @@
+   # library that needs to be added here in a newer stdlib.
+   stdlib_files = [
+     "std",  # List first because it makes depfiles more debuggable (see below)
++    "adler2",
++    "addr2line",
+     "alloc",
+     "cfg_if",
+     "compiler_builtins",
+     "core",
++    "gimli",
+     "hashbrown",
++    "miniz_oxide",
+     "panic_abort",
+     "rustc_demangle",
+     "std_detect",

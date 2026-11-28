@@ -72,13 +72,20 @@
 %define llvm_version_long_plus 22.2
 %endif
 # RUST version
-%define rust_version 1.94
+%define rust_version 1.98
+# define rust_target
+%ifarch ppc64le
+%global rust_target powerpc64le-unknown-linux-gnu
+%else
+%global rust_target %{_arch}-unknown-linux-gnu
+%endif
 # GCC version
 %define gcc_version 14
 # minimal esbuild version
 %define esbuild_version 0.28.2
 # minimal gn version
-%define gn_version 0.20260928
+%define gn_version 0.20261113
+%define crubit_version 0.20261030
 # local rollup override to run without binaries
 %define rollup_version 3.29.5
 %if 0%{?suse_version} <= 1699
@@ -136,7 +143,7 @@
 %global official_build 1
 
 Name:           chromium%{n_suffix}
-Version:        157.0.8103.78
+Version:        158.0.8127.88
 Release:        0
 Summary:        Google's open source browser project
 License:        BSD-3-Clause AND LGPL-2.1-or-later
@@ -153,6 +160,7 @@ Source4:        https://registry.npmjs.org/rollup/-/rollup-%{rollup_version}.tgz
 # properly build a typescript-go instead of using an arbitrary intree binary
 Source5:        TypeScript-7.0.2.tar.gz
 Source6:        TypeScript-7.0.2-vendor.tar.gz
+Source8:        crubit.tar.xz
 # Toolchain definitions
 Source30:       master_preferences
 Source104:      chromium-symbolic.svg
@@ -161,6 +169,7 @@ Source105:      INSTALL.sh
 #
 Source106:      chrome-wrapper
 Source107:      chromium.conf
+Source108:      clang-bindings.tar.xz
 # global patches
 Patch0:         chromium-libusb_interrupt_event_handler.patch
 # PATCH-FIX-OPENSUSE Make the 1-click-install ymp file always download [bnc#836059]
@@ -181,8 +190,6 @@ Patch202:       chromium-prop-codecs.patch
 Patch261:       chromium-121-rust-clang_lib.patch
 Patch337:       chromium-123-missing-QtGui.patch
 Patch359:       chromium-126-quiche-interator.patch
-Patch360:       chromium-127-bindgen.patch
-Patch361:       chromium-127-rust-clanglib.patch
 Patch363:       chromium-127-constexpr.patch
 Patch364:       chromium-129-revert-AVFMT_FLAG_NOH264PARSE.patch
 Patch368:       chromium-131-clang-stack-protector.patch
@@ -198,7 +205,6 @@ Patch385:       chromium-142-rust_no_sanitize.patch
 Patch386:       chromium-143-libpng-unbundle.patch
 Patch387:       chromium-143-cookie_string_view.patch
 Patch389:       chromium-143-revert_rust_is_multiple_of.patch
-Patch390:       chromium-147-blink_renderer_need_ffmpeg.patch
 Patch391:       chromium-145-blink_missing_include.patch
 Patch393:       force-rust-nightly.patch
 Patch394:       chromium-145-swiftshader-missing-include.patch
@@ -206,26 +212,22 @@ Patch395:       chromium-146-mojo_chmod_mode.patch
 Patch396:       chromium-146-value_or.patch
 Patch397:       chromium-146-has_no_clone.patch
 Patch398:       chromium-147-comment_safe_assert.patch
-Patch399:       chromium-148-no_dep_on_intree_rustc_binary.patch
 Patch400:       chromium-149-profile_no_const.patch
 Patch401:       chromium-149-strip-path.patch
 Patch402:       chromium-150-toolchain.patch
-Patch403:       chromium-152-rust-cbor.patch
 Patch404:       chromium-152-value_or.patch
 Patch405:       chromium-152-no-eula.patch
 Patch406:       chromium-153-opus_includes.patch
 Patch407:       chromium-153-ignore-typescript-deps.patch
-Patch408:       chromium-154-revert-crubit_web_package.patch
-Patch409:       chromium-154-verification-tokens.patch
 Patch410:       chromium-155-v8-clang-path.patch
 Patch411:       chromium-153-ftbfs-pipewire-api.patch
-Patch412:       chromium-155-older-clang-bindings.patch
 Patch413:       chromium-155-v8-cxx-include.patch
-Patch414:       chromium-156-revert_ift_patcher.patch
-Patch415:       chromium-156-verification-tokens.patch
 Patch416:       chromium-156-blink_static_cast.patch
-Patch417:       chromium-157-revert_ift_patcher.patch
-Patch418:       chromium-157-drop-distinct_counter.patch
+Patch419:       chromium-158-crubit_base_dir.patch
+Patch420:       chromium-158-more_rust_libs.patch
+Patch421:       chromium-158-GetNextColor.patch
+Patch422:       chromium-158-rustfmt_path.patch
+Patch423:       chromium-158-value_counter_distinct_count.patch
 # conditionally applied patches ppc64le only
 # where applicable patch numbers from fedora specfile + 100
 Patch452:       ppc-fedora-memory-allocator-dcheck-assert-fix.patch
@@ -293,6 +295,7 @@ Patch551:       ppc-debian-0003-third_party-ffmpeg-Add-ppc64-generated-config.pa
 Patch552:       ppc-libvpx-add-missing-prototype.patch
 # help for dawn
 Patch553:       ppc-dawn-add-ppc64.patch
+Patch554:       ppc-fedora-0002-Add-pregenerated-config-for-libaom-on-ppc64.patch
 # conditionally applied patches
 # patch where libxml < 2.12
 Patch1010:      chromium-124-system-libxml.patch
@@ -312,15 +315,12 @@ Patch1064:       chromium-146-keyfactory.patch
 # error with llvm < 23
 # clang++: error: unknown argument: '-fsanitize-ignore-for-ubsan-feature=array-bounds'
 Patch1066:       chromium-146-ignore-for-ubsan.patch
-Patch1067:       chromium-146-bytemuck.patch
 Patch1068:       chromium-148-only_address_sanitizer.patch
 Patch1071:       chromium-150-raw-ref-map-find.patch
 Patch1074:       chromium-152-no-lifetime-checks.patch 
 Patch1080:       rollup.patch
-# next crubit revert
-Patch1081:       chromium-7d76145781dca8ca4b26ee412360bf9e9c0a3b70.patch
-# revert, none of our llvm versions accepts this
-Patch1082:       chromium-72777c30be767d4f192f2a3ca94e838e0b83550e.patch
+# check how much of this we still need
+Patch1099:       chromium-155-older-clang-bindings.patch
 # end conditionally applied patches
 BuildRequires:  SDL-devel
 BuildRequires:  bison
@@ -347,10 +347,10 @@ BuildRequires:  nasm
 BuildRequires:  ninja >= 1.7.2
 BuildRequires:  pam-devel
 BuildRequires:  pkgconfig
-%if 0%{?suse_version} >= 1600 || 0%{?sle_version} >= 150700
-BuildRequires:  nodejs-default
+%ifarch ppc64le
+BuildRequires:  nodejs24
 %else
-BuildRequires:  nodejs22
+BuildRequires:  nodejs-default
 %endif
 %if 0%{?suse_version} >= 1600
 BuildRequires:  python3
@@ -446,6 +446,8 @@ BuildRequires:  pkgconfig(xtst)
 # BEG add rust BR
 BuildRequires:  cargo%{rust_version}
 BuildRequires:  rust%{rust_version}
+# using crubit with a bundled rust sysroot
+BuildRequires:  crubit
 # END add rust BR
 BuildRequires:  rust-bindgen >= 0.72
 Requires:       xdg-utils
@@ -561,6 +563,9 @@ BuildRequires:  gcc%{gcc_version}-c++
 %if 0%{?suse_version} >= 1699
 #!BuildIgnore:  rpmlint rpmlint-Factory rpmlint-mini
 %endif
+# make sure we get a recent version of libc++
+Requires: libc++1 >= %{llvm_version}
+Requires: libc++abi1 >= %{llvm_version}
 
 %description
 Chromium is the open-source project behind Google Chrome. We invite you to join us in our effort to help build a safer, faster, and more stable way for all Internet users to experience the web, and to create a powerful platform for developing a new generation of web applications.
@@ -585,11 +590,6 @@ WebDriver is an open source tool for automated testing of webapps across many br
 %ifarch ppc64le
 %autopatch -p1 -m 450 -M 599
 %endif
-
-# more crubit reverts
-%patch -p1 -R -P 1081
-# revert, not even llvm23 accepts this
-%patch -p1 -R -P 1082
 
 %if %{without libxml2_2_12}
 %patch -p1 -P 1010
@@ -620,7 +620,6 @@ WebDriver is an open source tool for automated testing of webapps across many br
 clang_version="$(clang-%{llvm_version} --version | sed -n 's/clang version //p')"
 if [[ $(echo ${clang_version} | cut -d. -f1) -lt 23 ]]; then
 %patch -p1 -P 1066
-%patch -p1 -P 1067
 %patch -p1 -P 1068
 %patch -p1 -P 1071
 %patch -p1 -P 1074
@@ -656,7 +655,30 @@ echo "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
 popd
 %endif
 
+pushd third_party
+tar xf %{SOURCE8}
+#rm -rf crubit
+#mv crubit-%{crubit_version} crubit
+mkdir crubit/bin
+mkdir crubit/lib
+cp -a /usr/lib64/crubit/bin/cc_bindings_from_rs crubit/bin/cc_bindings_from_rs
+cp -a /usr/lib64/crubit/lib/* crubit/lib/
+popd
+
+# Ensure GN does not fail if libprofiler_builtins was not built
+if ! ls third_party/rust-toolchain/lib/rustlib/%{rust_target}/lib/libprofiler_builtins-*.rlib >/dev/null 2>&1; then
+    sed -i '/"profiler_builtins",/d' build/rust/std/BUILD.gn
+fi
+
+# ugly hack for python clang bindings
+mkdir python-clang
+tar xfp %{SOURCE108}
+%patch -p1 -P 1099
+cp -av third_party/llvm-libclang/bindings/python/clang python-clang
+
+
 %build
+%define rust_toolchain_base /usr/lib64/crubit/rust-sysroot
 
 ccache -o compression=true
 ccache -o compression_level=3
@@ -754,10 +776,6 @@ clang_base_path="$(clang-%{llvm_version} --version | grep InstalledDir | cut -d'
 # fix lld version
 ln -snf /usr/bin/ld.lld-%{llvm_version} $HOME/bin/ld.lld
 
-# ugly hack for python clang bindings
-mkdir python-clang
-cp -av third_party/llvm-libclang/bindings/python/clang python-clang
-
 # Remove bundled libs
 keeplibs=(
     base/third_party/cityhash
@@ -822,6 +840,7 @@ keeplibs=(
     third_party/crashpad/crashpad/third_party/lss
     third_party/crashpad/crashpad/third_party/zlib
     third_party/crc32c
+    third_party/crubit
     third_party/cros_system_api
     third_party/d3
     third_party/dav1d
@@ -878,7 +897,6 @@ keeplibs=(
     third_party/ipcz
     third_party/jinja2
     third_party/jsoncpp
-    third_party/khronos
     third_party/lens_server_proto
     third_party/leveldatabase
     third_party/libaddressinput
@@ -890,7 +908,6 @@ keeplibs=(
     third_party/libgav1
     third_party/libjingle
     third_party/libphonenumber
-    third_party/libsecret
     third_party/libsrtp
     third_party/libsync
     third_party/libtess2
@@ -931,6 +948,8 @@ keeplibs=(
     third_party/pdfium/third_party/libopenjpeg
     third_party/pdfium/third_party/libtiff
     third_party/perfetto
+    third_party/perfetto/protos/perfetto/trace
+    third_party/perfetto/protos/perfetto/trace/track_event
     third_party/perfetto/protos/third_party/android
     third_party/perfetto/protos/third_party/chromium
     third_party/perfetto/protos/third_party/pprof
@@ -1115,6 +1134,8 @@ export CXXFLAGS="${CXXFLAGS} -Wno-unused-command-line-argument -Wno-unknown-warn
 export LDFLAGS="${LDFLAGS} -stdlib=libc++"
 export CXXFLAGS="${CXXFLAGS} -stdlib=libc++ -I/usr/include/c++/v1"
 %endif
+# explicitly add ffmpeg include path
+export CXXFLAGS="${CXXFLAGS} -I/usr/include/ffmpeg"
 
 %ifarch aarch64
 %if %{without clang}
@@ -1137,7 +1158,6 @@ export CXXFLAGS="${CXXFLAGS} -Wno-subobject-linkage -Wno-class-memaccess"
 %endif
 export CXXFLAGS="${CXXFLAGS} -Wno-invalid-offsetof -U_GLIBCXX_ASSERTIONS -fpermissive"
 export RUSTFLAGS
-
 # do not eat all memory
 %limit_build -m 2600
 %if %{with lto} && %{without clang}
@@ -1272,7 +1292,8 @@ myconf_gn+=" use_v8_context_snapshot=true"
 myconf_gn+=" v8_use_external_startup_data=true"
 # new flag as of 20261006
 myconf_gn+=" v8_use_metagen=false"
-myconf_gn+=" rust_sysroot_absolute=\"%{_prefix}\""
+#myconf_gn+=" rust_sysroot_absolute=\"%{_prefix}\""
+myconf_gn+=" rust_sysroot_absolute=\"%{rust_toolchain_base}\""
 myconf_gn+=" rust_bindgen_root=\"%{_prefix}\""
 myconf_gn+=" rustc_version=\"$rustc_version\""
 myconf_gn+=" clang_base_path=\"$clang_base_path\""
@@ -1340,10 +1361,16 @@ fi
 myconf_gn+=" chrome_pgo_phase=0"
 myconf_gn+=" strip_binary_path=\"/usr/bin/llvm-strip-%{llvm_version}\""
 myconf_gn+=" objcopy_binary_path=\"/usr/bin/llvm-objcopy-%{llvm_version}\""
+myconf_gn+=" rust_crubit_root=\"$PWD/third_party/crubit\""
 
 # GN does not support passing cflags:
 #  https://bugs.chromium.org/p/chromium/issues/detail?id=642016
 gn gen --args="${myconf_gn}" %{outputdir}
+
+%if 0%{?suse_version} < 1600
+# override with updated ninja from crubit package
+export PATH="/usr/lib64/crubit/ninja:$PATH"
+%endif
 
 ninja -v %{?_smp_mflags} -C %{outputdir} \
 	chrome \

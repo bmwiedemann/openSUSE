@@ -1,0 +1,53 @@
+--- chromium-158.0.8127.88/build/rust/rust_bindgen.gni	2026/11/25 16:19:13	1.1
++++ chromium-158.0.8127.88/build/rust/rust_bindgen.gni	2026/11/25 16:20:05
+@@ -136,6 +136,13 @@
+       deps += [ ":${_rust_bindgen_generator_target_name}_static_fns" ]
+     }
+ 
++    # Default configs include "-fvisibility=hidden", and for some reason this
++    # causes bindgen not to emit function bindings. Override it.
++    args = []
++    if (!is_win) {
++      args += [ "-fvisibility=default" ]
++    }
++
+     rustflags = [
+       # Don't warn about unused code in the generated bindings.
+       "-Adead_code",
+--- chromium-158.0.8127.88/build/rust/rust_bindgen_generator.gni	2026/11/25 16:15:57	1.1
++++ chromium-158.0.8127.88/build/rust/rust_bindgen_generator.gni	2026/11/25 16:21:52
+@@ -13,24 +13,10 @@
+ }
+ 
+ _rustfmt_path = "${rust_bindgen_root}/bin/rustfmt"
+-if (!use_chromium_rust_toolchain &&
+-    (host_cpu == "ppc64" || host_cpu == "s390x")) {
+-  _rustfmt_path = rust_sysroot_absolute + "/bin/rustfmt"
+-} else if (host_os == "win") {
+-  _rustfmt_path = "${_rustfmt_path}.exe"
+-}
+ 
+ # On Windows, the libclang.dll is beside the bindgen.exe, otherwise it is in
+ # ../lib.
+-_libclang_path = rust_bindgen_root
+-if (!use_chromium_rust_toolchain &&
+-    (host_cpu == "ppc64" || host_cpu == "s390x")) {
+-  _libclang_path = rust_sysroot_absolute + "/lib64"
+-} else if (host_os == "win") {
+-  _libclang_path += "/bin"
+-} else {
+-  _libclang_path += "/lib"
+-}
++_libclang_path = clang_base_path + "/lib64"
+ 
+ # Template to build Rust/C bindings with bindgen.
+ #
+@@ -222,6 +208,8 @@
+     # causes bindgen not to emit function bindings. Override it.
+     if (!is_win) {
+       args += [ "-fvisibility=default" ]
++      args += [ "-I/usr/include/c++/v1" ]
++      args += [ "-I/usr/lib64/clang/" + clang_version + "/include" ]
+     }
+     if (!defined(_library_name) || !_wrap_static_fns) {
+       not_needed([ _bindgen_target_name ])

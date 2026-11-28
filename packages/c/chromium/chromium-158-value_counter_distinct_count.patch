@@ -1,0 +1,22 @@
+--- chromium-158.0.8127.88/extensions/common/value_counter.h	2026/11/26 00:20:41	1.1
++++ chromium-158.0.8127.88/extensions/common/value_counter.h	2026/11/26 00:21:22
+@@ -47,7 +47,7 @@
+   size_t total_count() const { return total_count_; }
+ 
+   // Returns the number of distinct values being counted.
+-  size_t distinct_count() const { return entries_.size(); }
++  size_t distinct_count() const;
+ 
+  private:
+   struct Entry;
+--- chromium-158.0.8127.88/extensions/common/value_counter.cc	2026/11/26 00:21:25	1.1
++++ chromium-158.0.8127.88/extensions/common/value_counter.cc	2026/11/26 00:22:05
+@@ -58,4 +58,8 @@
+   return false;  // Nothing to remove.
+ }
+ 
++size_t ValueCounter::distinct_count() const {
++  return entries_.size();
++}
++
+ }  // namespace extensions
