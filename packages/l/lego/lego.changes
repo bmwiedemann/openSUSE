@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sat Nov 28 12:34:27 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 5.8.1:
+  * fix(gandiv5): clean up when existing TXT records (#3412)
+
+-------------------------------------------------------------------
+Sat Nov 28 11:40:12 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 5.8.0:
+  * Add DNS provider for Shellrent v3 (#3407)
+  * chore: typos inside fixtures (#3406)
+  * chore: fix error type methods (#3405)
+  * chore: update references to draft-ietf-acme-profiles (#3404)
+  * fix: RegisterWithExternalAccountBinding error (#3403)
+  * tests: more real data (#3400)
+  * feat: follow order processing Retry-After (#3399)
+
+-------------------------------------------------------------------
 Mon Nov 23 05:58:54 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 5.7.0:
