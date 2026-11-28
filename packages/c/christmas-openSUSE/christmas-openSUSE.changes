@@ -1,0 +1,21 @@
+-------------------------------------------------------------------
+Sat Nov 28 06:27:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2026.12.1: file-manager icons (Dolphin, Nautilus,
+  Thunar) use a sparkle folder emblem instead of the Halloween
+  bat; metadata versions bumped, five README screenshots retaken
+- No packaging changes: upstream pins and requirements unchanged,
+  installed file list identical
+
+-------------------------------------------------------------------
+Sat Nov 28 06:01:10 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Initial package 2026.12.0: a cosy winter Christmas theme for
+  Plasma 6, GNOME 50 and Xfce 4.20: wallpapers, two icon themes,
+  Plasma, SDDM, Plymouth, GTK 3/GNOME Shell/Xfce and Firefox
+  themes, and SDDM, Plasma Login Manager, GNOME and Firefox
+  defaults; the christmas-openSUSE metapackage pulls in the
+  pieces for the installed desktops
+- Build the Firefox theme as its own flavor that requires the
+  same-architecture MozillaFirefox, since Firefox loads it only
+  from its architecture-specific directory; the rest is noarch
