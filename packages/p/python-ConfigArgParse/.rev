@@ -89,4 +89,12 @@
 - drop obsolete py313-skip-exit.patch</comment>
     <requestid>1344808</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>20f18dfbd7fdd07e8138f63942415ec9</srcmd5>
+    <version>1.10.2</version>
+    <time>1795904667</time>
+    <user>dimstar_suse</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1401194</requestid>
+  </revision>
 </revisionlist>
