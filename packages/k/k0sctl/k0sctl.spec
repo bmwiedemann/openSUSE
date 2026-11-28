@@ -18,7 +18,7 @@
 
 
 Name:           k0sctl
-Version:        0.33.1
+Version:        0.34.0
 Release:        0
 Summary:        A bootstrapping and management tool for k0s clusters
 License:        Apache-2.0
@@ -28,8 +28,8 @@ Source0:        %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  bash-completion
 BuildRequires:  fish
+BuildRequires:  go1.27 >= 1.27.4
 BuildRequires:  zsh
-BuildRequires:  golang(API) >= 1.26
 
 %description
 k0sctl is a bootstrapping and management tool for k0s clusters.

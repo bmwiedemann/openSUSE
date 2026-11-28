@@ -1,4 +1,107 @@
 -------------------------------------------------------------------
+Sat Nov 28 11:18:41 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.34.0:
+  * Breaking change
+    - WinRM no longer sends a password over plain HTTP. A host with
+      winrm.password and without useHTTPS: true now fails
+      validation. This also applies with useNTLM: true. Set
+      useHTTPS: true. To keep the old behavior, set
+    - insecure: true. insecure now means "allow an unprotected
+      connection", not only "accept invalid TLS certificates".
+      (k0sproject/rig#516)
+  * New features
+    - Manage node labels and taints from the host config in #1259
+    - Allow per-host k0s config overrides in #1285
+    - Add a logs command to show the k0s service logs in #1290
+    - Block controller upgrades that skip a Kubernetes minor
+      version in #1260
+    - Refuse to restore a backup onto a running cluster in #1264
+    - Warn about multiple controllers without a load balancer in
+      #1269
+  * Fixes
+    - Stop retrying credentials that the host keeps rejecting in
+      #1211
+    - Stop retrying when k0s refuses to create a join token in
+      #1281
+    - Upgrade stopped workers when --force is given instead of
+      rejoining them in #1270
+    - Wait for the k0s PID to change after a worker upgrade in
+      #1284
+    - Detect the IPv6 primary address family with node-local load
+      balancing in #1256
+    - Treat an unset CPLB type as Keepalived in #1292
+    - Keep leader-only SANs off other controllers when reusing an
+      existing config in #1242
+    - Improve how --config flag is generated in the k0sctl
+      kubeconfig tip shown after apply in #1268
+    - Close the GitHub API response body on every return path in
+      #1249
+  * Fixes from rig v2.4.1
+    - sudo with Defaults requiretty works again. k0sctl v0.32.0 to
+      v0.33.1 could not use sudo on these hosts. k0sctl now runs
+      sudo inside script(1) and logs a warning when it does. The
+      host must have script. It is part of
+    - util-linux. On Alpine, install util-linux-misc.
+      (k0sproject/rig#514)
+    - Uploads to XFS are fast again. The upload block size came
+      from the wrong stat field. On XFS, the default filesystem on
+      RHEL and its derivatives, uploads could run with blocks of a
+      few dozen bytes. (k0sproject/rig#467)
+    - Uploads to Windows hosts are faster. They are sent in 4 MiB
+      pieces instead of 32 KiB pieces. Overwriting a file on
+      Windows now replaces all of the old content, and files larger
+      than 2 GiB can be written. (k0sproject/rig#479,
+    - k0sproject/rig#482)
+    - A silent SSH connection no longer stops k0sctl indefinitely.
+      Commands and keepalives now time out when the connection
+      stops answering. (k0sproject/rig#507, k0sproject/rig#510)
+    - SSH connection errors show the text the server sent before
+      its SSH version line, for example a connection limit message
+      or a service on the wrong port. (k0sproject/rig#486)
+    - ssh_config algorithm lists work as in OpenSSH. The +, - and ^
+      modifiers on KexAlgorithms, Ciphers, MACs, HostKeyAlgorithms
+      and the related options now change the default list. Before,
+      + could put the weakest
+    - key exchanges first, and - with a wildcard removed nothing.
+      The %l and %k tokens are now expanded. (k0sproject/rig#513,
+      k0sproject/rig#505)
+  * Other changes
+    - Remove the rig v2 migration warning banner in #1278
+    - Add a security policy in #1298
+    - build: use Go 1.27.4 (#1299)
+    - build(deps): bump github.com/bmatcuk/doublestar/v4 from
+      4.10.0 to 4.10.1 (#1200)
+    - build(deps): bump github.com/bmatcuk/doublestar/v4 from
+      4.10.1 to 4.10.2 (#1201)
+    - build(deps): bump github.com/bmatcuk/doublestar/v4 from
+      4.10.2 to 4.10.3 (#1229)
+    - build(deps): bump github.com/bmatcuk/doublestar/v4 from
+      4.10.3 to 4.10.4 (#1251)
+    - build(deps): bump github.com/bmatcuk/doublestar/v4 from
+      4.10.4 to 4.10.7 (#1295)
+    - build(deps): bump github.com/k0sproject/rig/v2 from 2.2.1 to
+      2.3.0 (#1277)
+    - build(deps): bump github.com/k0sproject/rig/v2 from 2.3.0 to
+      2.4.0 (#1287)
+    - build(deps): bump github.com/k0sproject/rig/v2 from 2.4.0 to
+      2.4.1 (#1294)
+    - build(deps): bump github.com/sergi/go-diff from 1.4.0 to
+      1.4.3 (#1282)
+    - build(deps): bump github.com/sergi/go-diff from 1.4.3 to
+      1.4.5 (#1289)
+    - build(deps): bump golang.org/x/text from 0.42.0 to 0.43.0
+      (#1228)
+    - build(deps): bump golang.org/x/text from 0.43.0 to 0.44.0
+      (#1276)
+    - build(deps): bump k8s.io/apimachinery from 0.37.1 to 0.37.2
+      (#1258)
+    - build(deps): bump k8s.io/client-go from 0.37.0 to 0.37.1
+      (#1203)
+    - build(deps): bump k8s.io/client-go from 0.37.1 to 0.37.2
+      (#1257)
+
+-------------------------------------------------------------------
 Tue Sep 22 04:39:25 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.33.1:
