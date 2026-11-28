@@ -17,7 +17,7 @@
 
 
 Name:           fcitx5-m17n
-Version:        5.1.8
+Version:        5.1.9
 Release:        0
 Summary:        M17n input method engine for Fcitx5
 License:        LGPL-2.1-or-later
@@ -39,7 +39,11 @@ Requires:       m17n-db
 Provides:       fcitx-m17n = %{version}
 Obsoletes:      fcitx-m17n <= 0.2.4
 %if 0%{?suse_version} >= 1550
+%if 0%{?suse_version} < 1699
+BuildRequires:  gcc15-c++
+%else
 BuildRequires:  gcc-c++
+%endif
 %else
 BuildRequires:  gcc13-c++
 %endif
@@ -57,6 +61,10 @@ M17n input method engine for Fcitx5.
 %if 0%{?suse_version} < 1550
 export CC=%{_bindir}/gcc-13
 export CXX=%{_bindir}/g++-13
+%endif
+%if 0%{?suse_version} >= 1600 && 0%{?suse_version} < 1699
+export CC=%{_bindir}/gcc-15
+export CXX=%{_bindir}/g++-15
 %endif
 %cmake
 %make_build
