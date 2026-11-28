@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Nov 28 11:17:25 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.78.1:
+  * chore(deps): bump
+    github.com/stackitcloud/stackit-sdk-go/services/secretsmanager
+    (#1763)
+
+-------------------------------------------------------------------
 Tue Nov 24 06:03:49 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.78.0:
