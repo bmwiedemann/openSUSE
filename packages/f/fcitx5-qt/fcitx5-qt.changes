@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Nov 28 03:42:03 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- update to 5.1.17
+  Fix
+  * Only withdraw surrounding text when the update actually evaluated it (#92)
+  * Pass scale as platform scale
+
+-------------------------------------------------------------------
 Fri Nov 27 13:43:45 UTC 2026 - Marguerite Su <i@marguerite.su>
 
 - update to 5.1.16

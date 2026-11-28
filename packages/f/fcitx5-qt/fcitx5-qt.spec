@@ -29,7 +29,7 @@
 
 %define build_qt5 1
 Name:           fcitx5-qt
-Version:        5.1.16
+Version:        5.1.17
 Release:        0
 Summary:        Qt library and IM module for fcitx5
 License:        BSD-3-Clause AND LGPL-2.1-or-later
@@ -41,7 +41,11 @@ BuildRequires:  extra-cmake-modules
 BuildRequires:  fcitx5-devel
 BuildRequires:  fdupes
 %if 0%{?suse_version} >= 1550
+%if 0%{?suse_version} == 1600
+BuildRequires:  gcc15-c++
+%else
 BuildRequires:  gcc-c++
+%endif
 %else
 BuildRequires:  gcc13-c++
 %endif
@@ -186,6 +190,10 @@ This package provides development files for fcitx5-qt.
 %if 0%{?suse_version} < 1550
 export CC=%{_bindir}/gcc-13
 export CXX=%{_bindir}/g++-13
+%endif
+%if 0%{?suse_version} >= 1600 && 0%{?suse_version} < 1699
+export CC=%{_bindir}/gcc-15
+export CXX=%{_bindir}/g++-15
 %endif
 ARGS="-DCMAKE_INSTALL_LIBEXECDIR=%{_libexecdir}"
 %if %{build_qt4}
