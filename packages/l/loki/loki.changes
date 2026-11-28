@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Fri Nov 27 22:20:51 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 3.7.11:
+  * fix(compactor): Prevent FD leak on partial compaction failure [release-3.7.x] (#26494)
+  * fix(frontend): Fail requests that cannot be encoded without closing the scheduler stream [release-3.7.x] (#26770)
+  * fix(loghttp): Reject times before 1970 or after the int64 nanosecond limit [release-3.7.x] (#26760)
+  * docs: Backport 26609 to 3.7 branch (#26717)
+  * fix(pattern): Drain aggregation Push buffer on Stop [release-3.7.x] (#26674)
+  * fix(pattern): Retry 429 and 5xx pushes and drop other client errors [release-3.7.x] (#26670)
+  * fix(querier): Reconnect query workers without backoff after a canceled query [release-3.7.x] (#26667)
+  * fix(security/HIGH/): Update module github.com/containerd/containerd/v2 to v2.2.10 [SECURITY] (release-3.7.x) (#26620)
+  * docs: Update Helm docs, remove MinIO references (#26526) (#26597)
+  * docs: Update RN for 3.6.22 [release-3.7.x] (#26575)
+  * docs: Update RN for 3.7.10 [release-3.7.x] (#26476)
+  * docs: Update RN 3.6.21 [release-3.7.x] (#26475)
+  * docs: Manual backport to 3.7 branch (#26467)
+  * chore(release-3.7.x): Release 3.7.10 (#25466)
+
+-------------------------------------------------------------------
 Fri Nov 13 09:59:35 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 3.7.10:
