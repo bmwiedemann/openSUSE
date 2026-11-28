@@ -17,7 +17,7 @@
 
 
 Name:           fcitx5-chinese-addons
-Version:        5.1.15
+Version:        5.1.16
 Release:        0
 Summary:        Pinyin and Table IM support for fcitx5
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -85,7 +85,11 @@ BuildRequires:  libboost_regex-devel
 BuildRequires:  gcc8
 BuildRequires:  gcc8-c++
 %else
+%if 0%{?suse_version} < 1699
+BuildRequires:  gcc15-c++
+%else
 BuildRequires:  gcc-c++
+%endif
 %endif
 %if 0%{?suse_version} <= 1520
 BuildRequires:  pkgconfig(appstream-glib)
@@ -121,10 +125,15 @@ This package provides development files for fcitx5-chinese-addons.
 %autosetup
 
 %build
-%if 0%{?suse_version} < 1600
+%if 0%{?suse_version} < 1699
 %cmake -DUSE_WEBKIT=OFF \
+%if 0%{?suse_version} < 1600
        -DCMAKE_C_COMPILER=gcc-13 \
        -DCMAKE_CXX_COMPILER=g++-13
+%else
+       -DCMAKE_C_COMPILER=gcc-15 \
+       -DCMAKE_CXX_COMPILER=g++-15
+%endif
 %else
 %cmake -DUSE_WEBKIT=OFF
 %endif
