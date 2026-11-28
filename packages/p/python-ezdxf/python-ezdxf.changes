@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Fri Nov 27 15:26:29 UTC 2026 - Markéta Machová <mmachova@suse.com>
+
+- Update to 1.4.5
+  * added PyPI package deployment for Python 3.15 and removed PyPI
+    package deployment for Python 3.10 (end of life)
+  * add support for control code %%% for %
+  * add support for PLANESURFACE entity
+  * fixed numpy v2.5 deprecation warning for using ndarray.shape
+    property
+  * many bugfixes, see upstream changelog
+- Convert to libalternatives on SLE-16-based and newer systems
+- CVE-2026-137506: Arbitrary code execution via crafted DXF table
+  entry names (bsc#1292112)
+  * CVE-2026-137506.patch
+
+-------------------------------------------------------------------
 Wed Jul 15 06:43:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.4.4:

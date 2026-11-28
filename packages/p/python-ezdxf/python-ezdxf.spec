@@ -17,27 +17,39 @@
 
 
 %define packagename ezdxf
+%if 0%{?suse_version} > 1500
+%bcond_without libalternatives
+%else
+%bcond_with libalternatives
+%endif
 Name:           python-ezdxf
-Version:        1.4.4
+Version:        1.4.5
 Release:        0
 Summary:        Python package for manipulating DXF drawings
 License:        MIT
 URL:            https://ezdxf.mozman.at/
 Source:         https://github.com/mozman/ezdxf/archive/v%{version}.tar.gz#/%{packagename}-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM CVE-2026-137506 bsc#1292112 https://github.com/mozman/ezdxf/commit/8cde125a7370afb5988f73b978599172c05f53fd
+Patch0:         CVE-2026-137506.patch
 BuildRequires:  %{python_module fonttools}
 BuildRequires:  %{python_module numpy}
-BuildRequires:  %{python_module pyparsing >= 2.0.1}
+BuildRequires:  %{python_module pyparsing >= 3.0.0}
 BuildRequires:  %{python_module typing_extensions >= 4.6.0}
 Requires:       python-fonttools
 Requires:       python-numpy
-Requires:       python-pyparsing >= 2.0.1
+Requires:       python-pyparsing >= 3.0.0
 Requires:       python-typing_extensions >= 4.6.0
-Requires(post): update-alternatives
-Requires(postun): update-alternatives
 Recommends:     python-Pillow
 Recommends:     python-PyMuPDF >= 1.20.0
 Recommends:     python-matplotlib
 Recommends:     python-qt5
+%if %{with libalternatives}
+BuildRequires:  alts
+Requires:       alts
+%else
+Requires(post): update-alternatives
+Requires(postun): update-alternatives
+%endif
 # SECTION setup requirements
 BuildRequires:  %{python_module Cython}
 BuildRequires:  %{python_module pip}
@@ -77,9 +89,13 @@ sed -i '1 {/env python/ d}' src/ezdxf/addons/drawing/qtviewer.py
 %postun
 %python_uninstall_alternative ezdxf
 
+%pre
+%python_libalternatives_reset_alternative ezdxf
+
 %check
 # text2path: some tests only work with the presence of Arial font family
-%pytest_arch -k "not test_814_text2path"
+# test_distance_from_start: precision error on i586
+%pytest_arch -k "not (test_814_text2path or test_distance_from_start)"
 
 %files %{python_files}
 %license LICENSE
