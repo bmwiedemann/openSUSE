@@ -32,4 +32,14 @@
   executables names. [boo#1275151]</comment>
     <requestid>1371774</requestid>
   </revision>
+  <revision rev="5" vrev="4">
+    <srcmd5>f9f80d5f118217b21302b0a44ccdcb56</srcmd5>
+    <version>9.0.1</version>
+    <time>1795904731</time>
+    <user>dimstar_suse</user>
+    <comment>- Drop obsolete -fstack-protector from CFLAGS (predates distro
+  -fstack-protector-strong in optflags; the trailing basic flag
+  silently downgraded strong to basic).</comment>
+    <requestid>1401272</requestid>
+  </revision>
 </revisionlist>

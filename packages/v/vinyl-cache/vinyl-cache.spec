@@ -105,7 +105,7 @@ This package holds the development files for vinyl-cache.
 
 %build
 %define _lto_cflags %nil
-export CFLAGS="%optflags -fcommon -fstack-protector"
+export CFLAGS="%optflags -fcommon"
 %ifarch %ix86
 export CFLAGS="$CFLAGS -ffloat-store -fexcess-precision=standard"
 %endif
