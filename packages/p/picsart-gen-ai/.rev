@@ -307,4 +307,12 @@ unchanged; re-vendoring moves ansi-regex 6.3.0 -&gt; 6.4.0.
     <comment>Update picsart-gen-ai to 2.90.1: browser login now OAuth2 Auth Code + PKCE, legacy mini-apps refresh kept for old sessions.</comment>
     <requestid>1399597</requestid>
   </revision>
+  <revision rev="18" vrev="1">
+    <srcmd5>b4d7132f7a19fd6b38338b2b8ea23f83</srcmd5>
+    <version>2.92.0</version>
+    <time>1795904720</time>
+    <user>dimstar_suse</user>
+    <comment>Update picsart-gen-ai to 2.92.0: oclif 5, raised transitive minimums, reworked audit wiring.</comment>
+    <requestid>1401264</requestid>
+  </revision>
 </revisionlist>

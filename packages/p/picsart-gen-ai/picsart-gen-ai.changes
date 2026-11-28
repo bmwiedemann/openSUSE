@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sat Nov 28 06:48:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.92.0 (crosses 2.91.1, both published
+  2026-11-27):
+  * 2.91.1 sets npm `overrides` minimums for transitive
+    undici, npm, node-fetch, micromatch and traverse, and
+    reworks the payload audit wiring check to a plain
+    string scan instead of compiling catalog-derived slot
+    names into a RegExp
+  * 2.92.0 bumps the @oclif/core framework dependency from
+    ^4.10.3 to ^5.1.12; the published bundle is
+    byte-identical to 2.91.1, so the delta is
+    dependency-only
+  * cli.js grows 1078415 -> 1172197 bytes with an
+    updated HTTP stack (new decompress/deduplicate
+    interceptors, reworked cache interceptor)
+- Re-vendor: 72 runtime dependency tarballs (was 71):
+  minimatch 10.2.6 -> 11.0.9, brace-expansion 5.0.13 ->
+  5.1.0, mute-stream 4.0.0 -> 3.0.0 (via oclif 5), new
+  @isaacs/nonrecursive-glob-match; licences re-derived
+  over the new tree, unchanged (MIT, ISC, Apache-2.0,
+  BlueOak-1.0.0, MIT OR CC0-1.0), no copyleft
+
+-------------------------------------------------------------------
 Sat Nov 21 07:09:23 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.90.1:

@@ -29,17 +29,15 @@
 %define npm_name gen-ai
 %define npm_scope @picsart
 Name:           picsart-gen-ai
-Version:        2.90.1
+Version:        2.92.0
 Release:        0
 Summary:        Picsart AI CLI for generating images, video and audio
 # Legal-Review-Notice: the CLI itself is MIT. The published cli.js is a bundle
 # that additionally inlines @picsart/ai-sdk (MIT) and the unpublished
 # @pulse/core and @pulse/server, which upstream distributes only inside this
-# MIT-licensed artifact. The vendored sources below vendor the 71 runtime
-# dependency tarballs the bundle imports; their licence fields were enumerated
-# on this re-vendor and are MIT (63), ISC (5), Apache-2.0 (1, ejs),
-# BlueOak-1.0.0 (1, minimatch) and one "MIT OR CC0-1.0" (type-fest)
-# satisfied by MIT. No copyleft is present.
+# - 72 vendored runtime tarballs, licences enumerated on this re-vendor.
+# - MIT (63), ISC (5), Apache-2.0 (1, ejs), BlueOak-1.0.0 (2, minimatch
+#   and @isaacs/nonrecursive-glob-match), "MIT OR CC0-1.0" (1); no copyleft.
 License:        MIT AND ISC AND Apache-2.0 AND BlueOak-1.0.0
 # Releases are published to npm only: the git repo carries no tags past v2.77.0
 # and was last pushed before 2.78.0 was published, so the npm registry — not
