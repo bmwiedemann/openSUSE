@@ -1,4 +1,69 @@
 -------------------------------------------------------------------
+Sat Nov 28 11:17:17 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.125.0:
+  * Features
+    - feat(autodiscovery): support registry mappings for mirrored
+      images (#11515)
+    - feat(pyproject): Support cooldown and vulnerability for
+      autodiscovery plugin (#10994)
+    - feat(autodiscovery): per-track wait and "_" in variant
+      pipeline IDs (#11495)
+    - feat(autodiscovery): replace versionfilters with tracks
+      (#11478)
+    - feat(dockerimage): support age filtering (#11369)
+    - feat(autodiscovery): label generated pipelines with their
+      crawler and parent (#11470)
+    - fix(git): allow an explicitly empty commit type (#11459)
+    - feat(autodiscovery): add groups and versionfilters variants
+      (#11465)
+    - feat(pypi): Support Age (#10993)
+    - feat(gitea/release): add changelog support (#11283)
+  * Bug Fixes
+    - fix(github/action): discover nested Gitea/Forgejo workflows
+      (#11510)
+    - fix(npm): never suggest a deprecated version (#11511)
+    - fix(bitbucket): don't parse an existing pull request body
+      when spec.body is set (#11386)
+    - fix(autodiscovery/dockerfile): use the image name in
+      digest-only PR titles (#11492)
+    - fix(github/action): update Gitea/Forgejo pins when releases
+      are disabled (#11491)
+    - fix(autodiscovery/dockerfile): pin target matcher to the
+      resolved image reference (#11467)
+    - fix(version): report the platform running the binary (#11430)
+    - fix(autodiscovery): keep the Docker image tag filter with a
+      versionfilter (#11429)
+  * Maintenance
+    - deps(golang): Bump minor version for go.opentelemetry.io
+      module (#11509)
+    - chore(ci): upgrade uv version (#11502)
+    - deps(go): bump module gopkg.in/ini.v1 to v1.68.0 (#11501)
+    - deps(go): bump module
+      github.com/hashicorp/terraform-registry-address to v0.5.1
+      (#11499)
+    - chore(dockerfile): upgrade node version (#11484)
+    - deps(go): bump module github.com/minamijoyo/tfupdate to
+      v0.10.3 (#11480)
+    - deps(golang): Bump minor version for Golang module (#11461)
+    - deps(go): bump module
+      github.com/testcontainers/testcontainers-go to v0.45.0
+      (#11455)
+    - deps(go): bump module github.com/minamijoyo/hcledit to
+      v0.2.19 (#11453)
+    - deps(go): bump module github.com/moby/buildkit to v0.35.0
+      (#11449)
+    - chore(ci): upgrade uv version (#11439)
+    - feat(manifest): add a prek validation hook (#11277)
+    - chore(dockerfile): upgrade node version (#11415)
+    - deps(go): bump module github.com/yuin/goldmark to v1.8.7
+      (#11409)
+    - install Updatecli gha workflows v0.124.0 (#11394)
+    - deps(go): bump module github.com/drone/go-scm to v1.42.22
+      (#11401)
+    - deps: bump Updatecli GH action to v0.124.0 (#11378)
+
+-------------------------------------------------------------------
 Thu Nov 19 06:07:58 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.124.0:
