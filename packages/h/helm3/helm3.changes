@@ -5,6 +5,18 @@ Fri Nov 20 17:02:48 UTC 2026 - Dirk Müller <dmueller@suse.com>
   * bsc#1283642, CVE-2026-63209: signed integer overflow in
     s2.NewDict() allows an attacker to bypass repeat index
     validation and cause a process crash
+  * bsc#1290718, CVE-2026-128085: Denial of Service via attribute
+    truncation bypass using Unicode replacement characters
+  * bsc#1288347, CVE-2026-116585,CVE-2026-116586,CVE-2026-116587:
+    multiple security issues in github.com/go-jose/go-jose before 4.1.6
+  * bsc#1287128, CVE-2026-78663:golang.org/x/net/http2: double flow
+    control refund on HTTP/2 server streams
+  * bsc#1287054, CVE-2026-78660: golang.org/x/net/http2: HTTP/2
+    transport accepts malformed framing-related headers
+  * bsc#1286993, CVE-2026-78659: golang.org/x/net/http2: HTTP/2
+    server memory exhaustion due to Trailer headers
+  * bsc#1287484, CVE-2026-97032: golang.org/x/net/http2: HTTP/2
+    server crash due to HPACK encoder race
 
 -------------------------------------------------------------------
 Wed Oct 28 17:50:06 UTC 2026 - Dirk Müller <dmueller@suse.com>
