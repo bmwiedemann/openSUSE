@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Nov 28 04:48:10 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- Update to 5.1.13
+  * Ensure enough buffer space in UkEngine::pass and restoreKeyStrokes
+  * Fix out-of-bounds read and invalid coda handling for a lone "z"
+  * Fix the wrong condition in surrounding text validation
+
+-------------------------------------------------------------------
 Sat Oct 17 15:56:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 5.1.12

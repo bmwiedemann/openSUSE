@@ -17,7 +17,7 @@
 
 
 Name:           fcitx5-unikey
-Version:        5.1.12
+Version:        5.1.13
 Release:        0
 Summary:        Unikey engine support for Fcitx5
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
@@ -26,7 +26,11 @@ Source:         https://download.fcitx-im.org/fcitx5/%{name}/%{name}-%{version}.
 BuildRequires:  cmake
 BuildRequires:  extra-cmake-modules
 BuildRequires:  fcitx5-qt-devel
+%if 0%{?suse_version} < 1699
+BuildRequires:  gcc15-c++
+%else
 BuildRequires:  gcc-c++
+%endif
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  pkgconfig
 BuildRequires:  qt6-base-devel
@@ -50,8 +54,12 @@ Chewing Wrapper for Fcitx5.
 %setup -q
 
 %build
+%if 0%{?suse_version} < 1699
 %if 0%{?suse_version} == 1500
 %cmake -DCMAKE_CXX_COMPILER=%{_bindir}/g++-13
+%else
+%cmake -DCMAKE_CXX_COMPILER=%{_bindir}/g++-15
+%endif
 %else
 %cmake
 %endif
