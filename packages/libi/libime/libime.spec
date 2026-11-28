@@ -17,7 +17,7 @@
 
 
 Name:           libime
-Version:        1.1.17
+Version:        1.1.18
 Release:        0
 Summary:        Generic input method implementation
 License:        LGPL-2.1-or-later
@@ -33,11 +33,14 @@ BuildRequires:  pkgconfig(Fcitx5Core)
 BuildRequires:  pkgconfig(Fcitx5Module)
 BuildRequires:  pkgconfig(Fcitx5Utils) >= 5.1.20
 BuildRequires:  pkgconfig(libzstd)
-%if 0%{?suse_version} < 1600
+%if 0%{?suse_version} < 1699
 BuildRequires:  gcc15-c++
-BuildRequires:  libboost_iostreams1_75_0-devel
 %else
 BuildRequires:  gcc-c++
+%endif
+%if 0%{?suse_version} < 1600
+BuildRequires:  libboost_iostreams1_75_0-devel
+%else
 BuildRequires:  libboost_iostreams-devel
 %endif
 
@@ -90,7 +93,7 @@ This package provides dictionary files for libime.
 %autosetup
 
 %build
-%if 0%{?suse_version} < 1600
+%if 0%{?suse_version} < 1699
 %cmake -DCMAKE_C_COMPILER=%{_bindir}/gcc-15 \
        -DCMAKE_CXX_COMPILER=%{_bindir}/g++-15 \
        -DCMAKE_SKIP_RPATH=OFF

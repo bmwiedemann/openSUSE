@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Nov 28 04:10:18 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- Update to 1.1.18:
+  Feature
+  * Port the LRU cache to std::unordered_map
+  * Smooth user history bigram memory weight when weights change
+  * Move several types out of the nested datrie namespace
+
+-------------------------------------------------------------------
 Sat Oct 17 16:05:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.1.17:
