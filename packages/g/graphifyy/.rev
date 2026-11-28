@@ -167,4 +167,13 @@
     <comment>Update graphifyy to 0.9.120: affected MCP tool, query perf, python shadowing fixes, exporter hardening.</comment>
     <requestid>1400968</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>b29b9c3672392a32dd4ff9fe2a5bccd9</srcmd5>
+    <version>0.9.122</version>
+    <time>1795904721</time>
+    <user>dimstar_suse</user>
+    <comment>Update graphifyy to 0.9.122: Canvas 2D viz, Liquid extractor, resolver fixes, export robustness.
+- Skip wall-clock perf test in %check: flakes on slow workers, upstream loosened it post-0.9.122.</comment>
+    <requestid>1401265</requestid>
+  </revision>
 </revisionlist>

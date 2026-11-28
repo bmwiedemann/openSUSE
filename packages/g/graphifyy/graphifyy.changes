@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Sat Nov 28 07:09:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.122 (folds the 0.9.121 train):
+  * serve/viz: self-contained Canvas 2D renderer for large graphs
+    in graph.html; mixed int/str node ids handled in path search
+  * New Shopify/Liquid theme extractor: templates, render/include
+    and section references, CSS classes, settings and metafields
+  * Extractor accuracy: C# namespace-qualified receivers,
+    TypeScript object type alias members and extensionless .d.ts
+    imports, Rust use-path module resolution, Python nested
+    function-local import shadowing, C++ export-macro and block
+    comment in #define handling, COBOL PERFORM THRU ranges
+  * Incremental extraction correctness: stable node ids for
+    same-stem files, JS/TS re-extracted on resolver input changes,
+    no-op runs preserve manifest stamps, removed directories
+    trigger rebuilds
+  * Export robustness: Cypher keeps parallel call sites; malformed
+    extraction fields repaired with a warning; AST cache schema
+    56 to 58, affected languages re-extract once after upgrading
+  * Disable the wall-clock test_two_megabyte_file_is_fast in
+    %check: its 2s budget flakes on slower workers (upstream
+    loosened it to 15s after 0.9.122)
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+
+-------------------------------------------------------------------
 Thu Nov 26 18:06:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.120:
