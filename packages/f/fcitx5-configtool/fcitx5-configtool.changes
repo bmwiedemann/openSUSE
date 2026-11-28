@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Nov 28 04:29:31 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- Update to 5.1.17:
+  * Fix constraint handling for list and optional options
+  * Only set supported scale when scale is greater than 1, and store it
+    as optional<int> so the GKeyFile config format works correctly
+
+-------------------------------------------------------------------
 Sat Oct 17 15:55:35 UTC 2026 - Martin Pluskal <martin@pluskal.org>
 
 - Update to 5.1.16:

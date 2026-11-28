@@ -17,7 +17,7 @@
 
 
 Name:           fcitx5-configtool
-Version:        5.1.16
+Version:        5.1.17
 Release:        0
 Summary:        Configuration tool for fcitx5
 License:        GPL-2.0-or-later
@@ -32,8 +32,12 @@ BuildRequires:  fcitx5-qt-devel
 BuildRequires:  pkgconfig
 BuildRequires:  update-desktop-files
 BuildRequires:  zstd
-%if 0%{?suse_version} < 1600
+%if 0%{?suse_version} < 1699
 BuildRequires:  gcc15-c++
+%else
+BuildRequires:  gcc-c++
+%endif
+%if 0%{?suse_version} < 1600
 BuildRequires:  libQt5QuickControls2-devel
 BuildRequires:  libqt5-qtbase-devel
 BuildRequires:  libqt5-qtsvg-devel
@@ -50,7 +54,6 @@ BuildRequires:  cmake(KF5Kirigami2)
 BuildRequires:  cmake(KF5Package)
 BuildRequires:  cmake(KF5WindowSystem)
 %else
-BuildRequires:  gcc-c++
 BuildRequires:  libplasma6-devel
 BuildRequires:  qt6-concurrent-devel
 BuildRequires:  qt6-quickcontrols2-devel
@@ -118,8 +121,12 @@ Configuration module for fcitx5
 %endif
 
 %build
+%if 0%{?suse_version} < 1699
 %if 0%{?suse_version} < 1600
 %cmake -DUSE_QT6=OFF \
+%else
+%cmake \
+%endif
   -DCMAKE_CXX_COMPILER=%{_bindir}/g++-15 \
   -DCMAKE_C_COMPILER=%{_bindir}/gcc-15
 %else
