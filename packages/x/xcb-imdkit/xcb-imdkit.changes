@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Sat Nov 28 03:34:14 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- update to 1.0.10
+  Feature
+  * Add XIM sync support on the server side
+  * Make client and IM sync state per input context, with tests
+  * Add ENABLE_TEST option and fix UTHash CMake configuration
+  * Improve CMake dependency hint for XCB::XCB
+  Fix
+  * Harden XIM message validation and parsing: validate ICs before
+    IC-based requests, check client window when matching messages, handle
+    duplicate/unsupported attributes, protect against overflow in compound
+    UTF-8 conversion, and fix unaligned access and endianness handling
+  * Fix memory and resource leaks: client reply handling, window leak on
+    failed connection/reconnect, use-after-free in encoding negotiation,
+    connect_id overflow, and selection owner handling
+  * Fix XIM sequence number double increment, sync reply when
+    use_sync_event is true, XIM error handling, replies to invalid resets,
+    and ext_move handling
+  * Make client_window and focus_window per-IC properties, and allow the
+    client window to be set only once per IC, matching libX11
+  * Queue trigger key requests on the client because they may depend on
+    IC values; fix the wrong trigger key variable in xim_close
+  * Improve ICCCM compatibility with selection notify and fix
+    client/server name checking
+  * Merge the upstream libX11 xlibi18n fix and an additional memory leak fix
+  * Harden valist attribute handling and fix several test issues
+
+-------------------------------------------------------------------
 Fri Aug 23 07:52:58 UTC 2024 - ming li <mli@suse.com>
 
 - update to 1.0.9:
