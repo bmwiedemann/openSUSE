@@ -5934,4 +5934,38 @@ The version curretnly submitted to Factory breaks build of e.g coreutils (forwar
   * polkit-rules-whitelist: add sssd pcscd rule changes (bsc#1290195)</comment>
     <requestid>1398793</requestid>
   </revision>
+  <revision rev="559" vrev="1">
+    <srcmd5>3d1b183c82e129d588e3f18db9b45d58</srcmd5>
+    <version>2.10.0+git20261126.a3213a18</version>
+    <time>1795904648</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 2.10.0+git20261126.a3213a18:
+  * varlink-whitelist: systemd-pcrextend.socket: drop systemd-experimental
+  * varlink-whitelist: systemd: drop v261 compat entries
+  * sysctl-whitelist: lxd: drop unused entry
+  * polkit-rules: flatpak: drop flatpak &lt;1.6 compat entry
+  * polkit-rules: gnome-initial-setup: drop compatibility entry
+  * polkit-rules: gdm: drop GDM49 compat entry
+  * permissions: account-utils: drop unused entry
+  * pam-modules: malcontent: drop unused entry
+  * pam-modules: cockpit-ws: drop unused pam_cockpit_cert entry
+  * pam-modules: pam: remove unused pam_unix_*.so entries
+  * pam-modules: pam: drop unused pam_lastlog entry
+  * pam-modules: pam_userpass: drop unused entry
+  * sysctl-whitelist: drop unused foomuuri entry
+  * dbus-services: foomuuri{-firewalld}: drop unused entries
+  * dbus-services: plasma6-desktop: drop no longer used kcmclock entry
+  * dbus-services: passim: drop commented-out entry
+  * dbus-services: tukitd: drop systemd v261 compat entry
+  * dbus-services: systemd-homed: drop v258 compatibility entry
+  * dbus-services: kde-inotify-survey: drop outdated whitelisting
+  * dbus-services: merge equivalent udev, udev-mini timesync1 entries
+  * dbus-services: systemd-container: drop systemd v261 compat entry
+  * dbus-services: drop outdated wpa_supplicant entry
+  * dbus-services: gdm: drop outdated whitelisting entry for gdm.conf
+  * cron-whitelist: nextcloud: drop outdated whitelisting entry
+  * polkit-rules-whitelist: adjust gnome-remote-desktop digest (bsc#1291688)
+</comment>
+    <requestid>1400820</requestid>
+  </revision>
 </revisionlist>
