@@ -15,4 +15,12 @@
     <comment>Update modelcontextprotocol-servers to 2.5.0: filesystem in-place fix, NAT64 guard, memory lock fix, Streamable HTTP.</comment>
     <requestid>1399605</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>e50a8fc217cb218fe12fc50e201aab69</srcmd5>
+    <version>2.6.0</version>
+    <time>1795904723</time>
+    <user>dimstar_suse</user>
+    <comment>Update modelcontextprotocol-servers to 2.6.0: memory saveGraph fix (GHSA-48j5-hj63-c82c), filesystem 2.4.1, everything 2.4.0.</comment>
+    <requestid>1401262</requestid>
+  </revision>
 </revisionlist>

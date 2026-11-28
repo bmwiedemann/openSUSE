@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Sat Nov 28 06:47:59 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to release 2.6.0:
+  * mcp-server-memory 2.2.2: save the graph through an
+    exclusively-created temporary file, so a swapped name can no
+    longer apply the graph's mode to another file
+    (GHSA-48j5-hj63-c82c)
+  * mcp-server-filesystem 2.4.1: on Windows, check a listed
+    directory for junctions or symlinks before and after the read
+  * mcp-server-everything 2.4.0: evict idle Streamable HTTP
+    sessions and serve the Events extension (poll and push)
+  * mcp-server-sequential-thinking unchanged at 2.2.0
+
+-------------------------------------------------------------------
 Sat Nov 21 07:09:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to release 2.5.0:
