@@ -1,0 +1,27 @@
+<services>
+    <service name="tar_scm" mode="disabled">
+        <param name="url">https://github.com/scarabeusiv/geectl</param>
+        <param name="scm">git</param>
+        <param name="exclude">.git</param>
+        <param name="revision">v0.2.2</param>
+        <param name="versionformat">@PARENT_TAG@</param>
+        <param name="versionrewrite-pattern">v(.*)</param>
+    </service>
+    <service name="set_version" mode="disabled">
+        <param name="basename">geectl</param>
+    </service>
+    <service name="recompress" mode="disabled">
+        <param name="file">*.tar</param>
+        <param name="compression">zst</param>
+    </service>
+    <service name="cargo_vendor" mode="disabled">
+        <param name="srcdir">geectl</param>
+        <param name="compression">zst</param>
+        <param name="update">false</param>
+        <param name="filter">true</param>
+        <param name="versioned-dirs">false</param>
+    </service>
+    <service name="cargo_audit" mode="disabled">
+        <param name="srcdir">geectl</param>
+    </service>
+</services>

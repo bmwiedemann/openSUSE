@@ -1,0 +1,18 @@
+-------------------------------------------------------------------
+Thu Nov 26 14:56:47 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Drop the (OBS + src.opensuse.org) parenthetical from the Summary
+  and name both backends symmetrically as OBS and Git in the
+  %description.
+
+-------------------------------------------------------------------
+Thu Nov 26 10:00:00 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Generate the tarballs with the source services: cargo_vendor
+  update=false, filter out non-Linux dependencies, and
+  unversioned vendor directories.
+
+-------------------------------------------------------------------
+Thu Nov 26 09:12:32 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Initial package, version 0.2.2.

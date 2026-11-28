@@ -1,0 +1,4 @@
+<package name="geectl" project="openSUSE:Factory">
+  <title>Geeko Controller - CLI for openSUSE packaging workflows</title>
+  <description>Geeko Controller (geectl) is a machine-first CLI for openSUSE packaging workflows: one uniform command surface over the Open Build Service and src.opensuse.org (Gitea) - submit requests, working copies, local podman builds, changelog handling and more.</description>
+</package>
