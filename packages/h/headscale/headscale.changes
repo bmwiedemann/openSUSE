@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Nov 26 16:43:06 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.29.8:
+  - Peers now carry their own capability version, not the version
+    of the node that receives the map. Tailscale v1.106 and newer
+    use it to pick per-peer features such as hybrid WireGuard
+    handshakes; with the wrong version, a v1.106 client could not
+    connect to an older one #3724
+
+-------------------------------------------------------------------
 Fri Oct 30 10:32:14 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 0.29.7:
