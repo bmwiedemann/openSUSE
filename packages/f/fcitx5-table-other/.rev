@@ -72,4 +72,12 @@
   * translation update (forwarded request 1362274 from dirkmueller)</comment>
     <requestid>1362866</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>507973e67c3b0c5a9c93f4c06d3bc20e</srcmd5>
+    <version>5.1.8</version>
+    <time>1795904705</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1401251</requestid>
+  </revision>
 </revisionlist>
