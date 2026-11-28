@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Nov 28 11:20:59 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 26.11.3:
+  * build(deps): bump http-body-util from 0.1.4 to 0.1.5 (#15688)
+  * chore(deps): bump golang.org/x/crypto to 0.59.0 (#15821)
+  * chore(build): update golang to 1.26.11 (#15815)
+  * build(deps): bump github.com/prometheus/common from 0.71.0 to
+    0.73.0 (#15759)
+  * build(deps): bump go.opentelemetry.io/otel/trace from 1.44.0 to
+    1.47.0 (#15788)
+  * build(deps): bump jiff from 0.2.35 to 0.2.46 (#15687)
+  * build(deps): bump indexmap from 2.14.0 to 2.14.2 (#15689)
+  * build(deps): bump find-msvc-tools from 0.1.12 to 0.1.15
+    (#15695)
+
+-------------------------------------------------------------------
 Sun Nov 15 10:03:17 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 26.11.2:
