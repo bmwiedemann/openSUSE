@@ -17,7 +17,7 @@
 
 
 Name:           fcitx5-anthy
-Version:        5.1.11
+Version:        5.1.12
 Release:        0
 Summary:        Anthy Wrapper for Fcitx5
 License:        GPL-2.0-or-later
@@ -29,7 +29,11 @@ BuildRequires:  cmake
 BuildRequires:  extra-cmake-modules
 BuildRequires:  fcitx5-devel
 %if 0%{?suse_version} >= 1550
+%if 0%{?suse_version} < 1699
+BuildRequires:  gcc15-c++
+%else
 BuildRequires:  gcc-c++
+%endif
 %else
 BuildRequires:  gcc13-c++
 %endif
@@ -53,6 +57,9 @@ Anthy Wrapper for Fcitx5.
 %build
 %if 0%{?suse_version} < 1550
 export CXX=%{_bindir}/g++-13
+%endif
+%if 0%{?suse_version} >= 1600 && 0%{?suse_version} < 1699
+export CXX=%{_bindir}/g++-15
 %endif
 %cmake
 %make_build
