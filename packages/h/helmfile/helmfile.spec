@@ -17,9 +17,9 @@
 #
 
 
-%define git_commit 4918d48847eecf4e52e9c03791902044f6a55887
+%define git_commit b900a7ef21ed24739688a46f9d68457b6929ddee
 Name:           helmfile
-Version:        1.8.5
+Version:        1.8.6
 Release:        0
 Summary:        Deploy Kubernetes Helm Charts
 License:        MIT

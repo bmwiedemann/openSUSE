@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sat Nov 28 09:33:28 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
+
+- Update to version 1.8.6:
+  * chore: Update kubectl to v1.35.10 by @pathob in #2909
+  * chore: Update Ubuntu image to LTS version 26.04 by @pathob in
+    #2908
+  * fix: avoid a nil Process panic in helmexec.Output on cancel by
+    @Cayan in #2910
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/config from
+    1.33.19 to 1.33.21 by @dependabot[bot] in #2906
+  * fix: apply --set overrides in write-values by @pcbeingused333
+    in #2911
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/service/s3 from
+    1.114.10 to 1.116.0 by @dependabot[bot] in #2907
+  * fix: follow the rest of the path after a map[string]string key
+    in get by @spicysharkco in #2912
+  * build(deps): bump github.com/sashabaranov/go-openai from 1.43.0
+    to 1.44.0 by @dependabot[bot] in #2913
+  * perf(state): use helm history instead of helm list for the
+    post-sync version probe by @toms-place in #2914
+
+-------------------------------------------------------------------
 Wed Nov 25 13:31:43 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
 
 - Update to version 1.8.5:
