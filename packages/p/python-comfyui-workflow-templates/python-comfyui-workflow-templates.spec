@@ -16,17 +16,18 @@
 #
 
 Name:           python-comfyui-workflow-templates
-Version:        0.11.114
+Version:        0.11.118
 Release:        0
 Summary:        ComfyUI workflow templates meta package
 License:        MIT
 URL:            https://github.com/Comfy-Org/workflow_templates
 Source0:        https://files.pythonhosted.org/packages/source/c/comfyui_workflow_templates/comfyui_workflow_templates-%{version}.tar.gz
-BuildRequires:  %{python_module comfyui-workflow-templates-core >= 0.3.404}
-BuildRequires:  %{python_module comfyui-workflow-templates-json >= 0.1.139}
+BuildRequires:  %{python_module comfyui-workflow-templates-core >= 0.3.408}
+BuildRequires:  %{python_module comfyui-workflow-templates-json >= 0.1.143}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-api >= 0.3.84}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-assets-01 >= 0.1.47}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-assets-02 >= 0.1.4}
+BuildRequires:  %{python_module comfyui-workflow-templates-media-assets-03 >= 0.1.2}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-image >= 0.3.160}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-other >= 0.3.229}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-video >= 0.3.101}
@@ -35,19 +36,14 @@ BuildRequires:  %{python_module setuptools >= 61}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-# Upstream pins the bundles with '==', but that is a release-train lockfile,
-# not an API constraint: this package's only code imports five stable helpers
-# from -core and ships no manifest of its own, and -core's loader.py is
-# unchanged across the whole pinned range. Whether a manifest's entries
-# resolve is -core's contract with each bundle, carried by their own floors,
-# not this shim's. A floor therefore expresses exactly what is required here,
-# while '=' additionally forbids the harmless newer direction and makes this
-# package uninstallable on every independent bundle release.
-Requires:       python-comfyui-workflow-templates-core >= 0.3.404
-Requires:       python-comfyui-workflow-templates-json >= 0.1.139
+# Upstream == pins are a release-train lockfile, not an API constraint;
+# floors keep this manifest-less shim installable across bundle releases.
+Requires:       python-comfyui-workflow-templates-core >= 0.3.408
+Requires:       python-comfyui-workflow-templates-json >= 0.1.143
 Requires:       python-comfyui-workflow-templates-media-api >= 0.3.84
 Requires:       python-comfyui-workflow-templates-media-assets-01 >= 0.1.47
 Requires:       python-comfyui-workflow-templates-media-assets-02 >= 0.1.4
+Requires:       python-comfyui-workflow-templates-media-assets-03 >= 0.1.2
 Requires:       python-comfyui-workflow-templates-media-image >= 0.3.160
 Requires:       python-comfyui-workflow-templates-media-other >= 0.3.229
 Requires:       python-comfyui-workflow-templates-media-video >= 0.3.101
@@ -74,7 +70,7 @@ comment above Requires:.
 %check
 %python_expand PYTHONPATH=%{buildroot}%{$python_sitelib} $python -B -c "import comfyui_workflow_templates"
 
-%files %{python_files}
+%files %python_files
 %doc README.md
 %license LICENSE
 %{python_sitelib}/comfyui_workflow_templates

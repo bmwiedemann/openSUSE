@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Wed Nov 25 08:57:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.11.118:
+  * Updates in 0.11.116, 0.11.117 and 0.11.118
+    (0.11.115 never reached PyPI): pins move to core 0.3.408
+    and json 0.1.143, and pull in the new media-assets-03
+    0.1.2 shard (media-assets-02 frozen); the shim ships no
+    manifest and its code is unchanged, so the RPM keeps
+    floors instead of the upstream == pins (core/json floors
+    raised to the new siblings, assets-03 floor added)
+  * Content delta rides the bundles: RMBG 3.0, UltraTex 3D and
+    MiniMax H3 workflows, model-link normalisation, LTX 2.0
+    audio VAE link and null-seed blueprint fixes, and the
+    SenseNova U1.6 self-correction fix, recorded in those packages
+
+-------------------------------------------------------------------
 Sun Nov 22 09:39:18 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.11.114:
