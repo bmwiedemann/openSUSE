@@ -17,7 +17,7 @@
 
 
 Name:           fcitx5-sayura
-Version:        5.1.5
+Version:        5.1.7
 Release:        0
 Summary:        Sinhala input method for Fcitx5
 License:        GPL-2.0-or-later
