@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sat Nov 28 04:04:49 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- Update to 5.1.8
+  * Add stronger reference-counting protection and fix a memory leak
+  * Avoid use-after-free when removing the last reference after g_source_remove
+  * Use the well-known D-Bus name for CreateInputContext/Version
+    requests to satisfy current AppArmor rules
+  * Fix GIR warning
+
+-------------------------------------------------------------------
 Sat Oct 17 15:55:35 UTC 2026 - Martin Pluskal <martin@pluskal.org>
 
 - Update to 5.1.7:
