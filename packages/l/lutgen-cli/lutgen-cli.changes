@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sat Nov 28 14:31:36 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Exclude lutgen-studio in %check to fix 
+  openSUSE_Factory_PowerPC build
+
+-------------------------------------------------------------------
 Sun Jul 12 08:43:30 UTC 2026 - Khang Lê <neyfua@proton.me>
 
 - Initial package 

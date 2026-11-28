@@ -25,11 +25,11 @@ URL:            https://github.com/ozwaldorf/lutgen-rs
 Source0:        lutgen-rs-%{version}.tar.xz
 Source1:        vendor.tar.zst
 
-BuildRequires:  rust
 BuildRequires:  cargo-packaging
 BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(libpng)
+BuildRequires:  rust
 BuildRequires:  pkgconfig(libjpeg)
+BuildRequires:  pkgconfig(libpng)
 
 %description
 A blazingly fast interpolated LUT utility for arbitrary and popular color palettes. Theme any image to your desktop colorscheme
@@ -45,7 +45,7 @@ install -Dm755 target/release/lutgen %{buildroot}%{_bindir}/lutgen
 install -Dm644 docs/man/lutgen.1 %{buildroot}%{_mandir}/man1/lutgen.1
 
 %check
-%{cargo_test}
+%{cargo_test} --workspace --exclude lutgen-studio
 
 %files
 %license LICENSE*
@@ -54,4 +54,3 @@ install -Dm644 docs/man/lutgen.1 %{buildroot}%{_mandir}/man1/lutgen.1
 %{_mandir}/man1/lutgen.1*
 
 %changelog
-
