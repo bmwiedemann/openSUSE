@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Fri Nov 20 21:39:03 UTC 2026 - Ákos Szőts <akos@szots.dev>
+
+- Update to 3.9.2
+  * Fix: [server] report an inactive SSL protocol before assigning version 0
+  * Fix: [auth] keep the LDAP server hostname as SNI when a CA file is set
+  * Fix: propfind CS:getctag: use the sync-token so the value never repeats
+  * Fix: [auth]: add server hostname as SNI option (ldap3+tls) for proper validation did not strip non-standard port
+  * Fix: propfind: honor [storage] skip_broken_item=True (uncatched after changes in 3.9.1)
+  * Fix: report: use [reporting] max_expand_occurrence also for unbounded RRULE enumeration
+  * Performance: remove not required _clean_history in upload
+  * Performance: guard trace logging with isEnabledFor and use lazy formatting for logger calls
+ 
+- Update to 3.9.1
+  * Fix: storage/hook: escape $ on all placeholder values received from external (credits to @sdushantha for report)
+  * Fix: auth: reject empty login earlier and empty password on all external verification types (credits to @sdushantha for report)
+  * Fix: [sharing] owner cannot change the user or the mapped collection of a map-based share if not permitted to create it
+  * Fix: doc of rights permissions Mm and Tt in reference config and SHARING.md
+  * Fix: [auth]: add server hostname as SNI option (ldap3+tls) for proper validation
+  * Fix: [sharing] CSV database: improve JSON parser for particular cells
+  * Improvement: auth/ldap: align catch of exceptions of python-ldap with python-ldap3
+  * Improvement: extend USER/PATH blacklist "minimal" with backtick and $
+  * Change: move requests to optional extra oauth2 for OAuth2 authentication (pip install radicale[oauth2])
+  * Change: move pika to optional extra rabbitmq for the RabbitMQ hook (pip install radicale[rabbitmq])
+  * Adjustment: CLI option --verify-storage returns now non-zero exit code in case of broken items are found and [storage] skip_broken_item=True
+  * Add: [sharing] permit_create_map = self: permit map-based sharing to self only (e.g. birthday calendar) without sharing with other users
+  * Add: [rights] permission S: permit map-based sharing to self only, whatever permit_create_map is
+  * Add: opt-in iTIP scheduling to email hook
+  * Add: free/busy view returns one VEVENT per busy period (?view=freebusy, a token with Actions view=freebusy, and the WebUI link). format=vfreebusy still returns one VFREEBUSY
+  * Add: [server] type: serve with cheroot (HTTP/1.1, keep-alive; pip install radicale[cheroot])
+  * Feature: support zstd compression for responses 
+
+-------------------------------------------------------------------
 Fri Oct 30 09:02:43 UTC 2026 - Ákos Szőts <akos@szots.dev>
 
 - Update to 3.9.0
