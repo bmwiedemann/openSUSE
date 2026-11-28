@@ -1,0 +1,42 @@
+From: Martin Pluskal <mpluskal@suse.com>
+Subject: [PATCH] Treat empty blob as NULL to clear the option (libcurl >= 8.x refuses zero-length blobs)
+Patch-mainline: not yet submitted upstream
+Index: guile-curl-1.0.0/src/func.c
+===================================================================
+--- guile-curl-1.0.0.orig/src/func.c
++++ guile-curl-1.0.0/src/func.c
+@@ -216,15 +216,27 @@
+     {
+       if (_scm_can_convert_to_byte_data (param))
+         {
+-          /* CURL_BLOB_COPY makes curl copy the data, so it can be freed
+-             here.  */
+-          struct curl_blob blob;
+           size_t len;
+           uint8_t *m = _scm_convert_to_byte_data (param, &len);
+-          blob.data = m ? (void *) m : (void *) "";
+-          blob.len = len;
+-          blob.flags = CURL_BLOB_COPY;
+-          code = curl_easy_setopt (c_handle->handle, c_option, &blob);
++          if (len == 0)
++            {
++              /* An empty blob clears the option.  libcurl's
++                 Curl_setblobopt() refuses zero-length blobs with
++                 CURLE_BAD_FUNCTION_ARGUMENT (curl 8.x, see curl commit
++                 956e1ae "setopt: refuse blobs with zero length"), so
++                 pass NULL instead, which frees the previous blob. */
++              code = curl_easy_setopt (c_handle->handle, c_option, NULL);
++            }
++          else
++            {
++              /* CURL_BLOB_COPY makes curl copy the data, so it can be
++                 freed here.  */
++              struct curl_blob blob;
++              blob.data = (void *) m;
++              blob.len = len;
++              blob.flags = CURL_BLOB_COPY;
++              code = curl_easy_setopt (c_handle->handle, c_option, &blob);
++            }
+           free (m);
+         }
+       else

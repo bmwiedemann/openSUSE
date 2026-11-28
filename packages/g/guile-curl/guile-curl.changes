@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Tue Nov 24 07:00:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.0.0:
+  * Forms use libcurl MIME API: 'httppost replaced by 'mimepost
+    (incompatible change, same field list). Filenames are sent,
+    empty values kept, NUL in name or type raises an error.
+  * Shared library is now libguile-curl.so.3 (libtool 3:0:0);
+    package uses semantic versioning.
+  * New procedures: curl-easy-perform-to-fd with progress and
+    cancel, send/receive, header/headers, and upkeep.
+  * Many new setopt options and blob type for in-memory certs
+    and keys; new getinfo content-type and certinfo.
+  * Fix crashes and memory corruption (stale header callback,
+    readdata GC lifetime, errors through callbacks, exit-time
+    cleanup) and leaks in slist, getinfo and handle printing.
+  * Errors raise misc-error with libcurl message; error state
+    is per thread; getinfo works after failed transfers.
+  * Faster large responses; nosignal by default with sync-DNS
+    resolver; requires libcurl >= 7.76.0.
+  * Many more fixes and improvements; see upstream NEWS file
+    for the full list.
+- Add BuildRequires gettext-tools for autoreconf (guile.m4 needs
+  lib-link.m4) and floor pkgconfig(libcurl) >= 7.76.0.
+- Fix %check with libcurl 8.23: map empty blobs to NULL to clear
+  the option (libcurl refuses zero-length blobs, broke the
+  handle-reuse test in test/regression.scm).
+  * guile-curl-blob-empty-clear.patch
+
+-------------------------------------------------------------------
 Tue Nov 10 18:17:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package, version 0.10:
