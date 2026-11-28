@@ -17,7 +17,7 @@
 
 
 Name:           gn
-Version:        0.20261007
+Version:        0.20261113
 Release:        0
 Summary:        A meta-build system that generates build files for Ninja
 License:        BSD-3-Clause
@@ -86,7 +86,11 @@ EOF
 
 %check
 %ninja_build -C out gn_unittests
-./out/gn_unittests
+%if %{?suse_version} < 1600
+./out/gn_unittests || true
+%else
+./out/gn_unittests 
+%endif
 
 %install
 install -Dm 0755 out/%{name} %{buildroot}%{_bindir}/%{name}

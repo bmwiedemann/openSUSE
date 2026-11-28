@@ -311,4 +311,12 @@
     <comment>gn 0.20261007, dependency for Chromium 158</comment>
     <requestid>1393778</requestid>
   </revision>
+  <revision rev="31" vrev="1">
+    <srcmd5>cc007c1d448f40d83206ebf7ff4fb49a</srcmd5>
+    <version>0.20261113</version>
+    <time>1795904651</time>
+    <user>dimstar_suse</user>
+    <comment>gn 0.20261113</comment>
+    <requestid>1400886</requestid>
+  </revision>
 </revisionlist>

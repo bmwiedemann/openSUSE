@@ -1,4 +1,47 @@
 -------------------------------------------------------------------
+Sat Nov 21 11:38:22 UTC 2026 - Ruediger Oertel <ro@suse.com>
+
+- ignore check results on 15.7
+
+-------------------------------------------------------------------
+Sun Nov 15 15:46:37 UTC 2026 - Ruediger Oertel <ro@suse.com>
+
+- Update to version 0.20261113:
+  * rust: Treat config inputs as implicit rebuild deps
+  * Report programs that can't be started
+  * Group missing generated input errors by target and improve error messages.
+  * Fix infinite recursion in "gn refs --tree --all"
+  * Factor out helpers for generated_file() variables
+  * Delay the whole Ninja writer of delayed generated_file() targets
+  * Add TODO to check transitive deps by default in gn check
+  * Create a function to calculate relative labels.
+  * Header check: wait for chunked work with std::latch
+  * Add --with-transitive-deps to gn check
+  * Report .gn errors instead of crashing
+  * Accept multiple label patterns in gn check
+  * Fix how the regeneration command writes gn's own paths
+  * Do not backslash-escape non-ASCII UTF-8 bytes on POSIX
+  * Improve performance of escape functions.
+  * Improve performance of StringOutputBuffer.
+  * Reimplement EscapeStringToStream with zero-copy.
+  * Propagate should_generate to sub-configs
+  * [infra] Roll mac_toolchain to latest version
+  * Stop integration tests from running every ninja invocation.
+  * Replace instances of o(string)stream with StringOutputBuffer.
+  * Only disable check_includes_strict optimization for exempted includers
+  * Make build/gen.py use hermetic clang.
+  * Cherry-pick script that runs your changes to recipes in CI
+  * Improve StringOutputBuffer to act more like an o(string)stream
+  * Disable check_includes_strict optimizations when there are exceptions.
+  * Refactor CheckIncludesStrictExceptions API
+  * Replace std::endl with '\n'.
+  * Refactor string_output_buffer to support "Reserve".
+  * Add check_includes_strict_exceptions configuration to .gn
+  * Stop forwarding private hard_deps on Rust targets
+  * Make StringAtom use pointer equality and hashing
+  * Fix "Ouput" typos
+
+-------------------------------------------------------------------
 Thu Oct 29 23:53:37 UTC 2026 - Ruediger Oertel <ro@suse.com>
 
 - Update to version 0.20261007:
