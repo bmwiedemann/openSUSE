@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Fri Nov 27 20:38:27 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Update to version 0.4.4:
+  * New ShellSyntaxCheck (bash -n) for bash scripts
+  * Forbidden/unsafe-function denylist in BinariesCheck binary
+    hardening
+  * New empty-package check in FilesCheck
+  * MenuXDGCheck desktop validation expanded, with TryExec
+    build-wide resolution
+  * Refresh vendored distro configs and upstream whitelist
+    stanzas; spelling wordlist additions
+  * Bump zip to 9.8.1, nix to 0.32.0
+- Regenerate vendor.tar.zst via the cargo_vendor service in
+  _service (filter=true strips the Windows import libraries)
+- Version the rpmlint-mini Provides (2.10.0+git20261118.cf224387)
+
+-------------------------------------------------------------------
 Thu Nov 12 12:14:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.4.2:

@@ -49,4 +49,24 @@
     <comment>Update rpmcrab to 0.4.2: seven new checks, preset-delegated systemd findings, precision fixes, vendored refresh.</comment>
     <requestid>1397101</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>9a1f6f6db28006464e4d6785d13b1e7c</srcmd5>
+    <version>0.4.4</version>
+    <time>1795904670</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.4.4:
+  * New ShellSyntaxCheck (bash -n) for bash scripts
+  * Forbidden/unsafe-function denylist in BinariesCheck binary
+    hardening
+  * New empty-package check in FilesCheck
+  * MenuXDGCheck desktop validation expanded, with TryExec
+    build-wide resolution
+  * Refresh vendored distro configs and upstream whitelist
+    stanzas; spelling wordlist additions
+  * Bump zip to 9.8.1, nix to 0.32.0
+- Regenerate vendor.tar.zst via the cargo_vendor service in
+  _service (filter=true strips the Windows import libraries)
+- Version the rpmlint-mini Provides (2.10.0+git20261118.cf224387)</comment>
+    <requestid>1401197</requestid>
+  </revision>
 </revisionlist>

@@ -14,15 +14,16 @@
 #
 
 Name:           rpmcrab
-Version:        0.4.2
+Version:        0.4.4
 Release:        0
 Summary:        Rust rewrite of rpmlint
 License:        GPL-2.0-or-later
 URL:            https://github.com/plusky/rpmcrab
 Source:         https://github.com/plusky/rpmcrab/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-# Re-vendor per bump with plain `cargo vendor vendor` (unversioned dirs),
-# then strip the Windows-only import libraries no Linux target reads:
-#   python3 <skill>/scripts/vendor-strip.py vendor.tar.zst -o vendor.tar.zst 'winapi-i686-pc-windows-gnu/lib/**' 'winapi-x86_64-pc-windows-gnu/lib/**'
+# Vendored per bump with the cargo_vendor service in _service
+# (filter=true strips the Windows-only import libraries no Linux
+# target reads); regenerate with `geectl local-build service-run
+# --mode disabledrun` and upload the resulting vendor.tar.zst.
 Source1:        vendor.tar.zst
 # Test corpus the suite reads as data, never executed or linked:
 # Source-Binary-Exception: rpmcrab-*.tar.gz:*/tests/parity/* -- test-data: parity-test corpus RPMs the checks lint as input, never executed
@@ -114,7 +115,7 @@ Conflicts:      rpmlint
 Conflicts:      rpmlint-mini
 # Drop-in replacement for rpmlint and rpmlint-mini
 Provides:       rpmlint
-Provides:       rpmlint-mini = 2.10.0+git20261020.513f17e8
+Provides:       rpmlint-mini = 2.10.0+git20261118.cf224387
 BuildArch:      noarch
 
 %description rpmlint-compat
