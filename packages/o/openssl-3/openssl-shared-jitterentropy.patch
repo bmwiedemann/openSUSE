@@ -11,18 +11,3 @@ Index: openssl-3.5.0-beta1/Configurations/00-base-templates.conf
                  push(@libs, "-lz") if !defined($disabled{zlib}) && defined($disabled{"zlib-dynamic"});
                  if (!defined($disabled{brotli}) && defined($disabled{"brotli-dynamic"})) {
                      push(@libs, "-lbrotlienc");
-Index: openssl-3.5.0-beta1/apps/openssl.cnf
-===================================================================
---- openssl-3.5.0-beta1.orig/apps/openssl.cnf
-+++ openssl-3.5.0-beta1/apps/openssl.cnf
-@@ -47,6 +47,10 @@ providers = provider_sect
- # Load default TLS policy configuration
- ssl_conf = ssl_module
- alg_section = evp_properties
-+random = random
-+
-+[random]
-+seed=JITTER
- 
- [ evp_properties ]
- # This section is intentionally added empty here to be tuned on particular systems

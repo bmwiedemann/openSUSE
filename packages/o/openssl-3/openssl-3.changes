@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Thu Nov 26 21:17:04 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Only hard-wire the JITTER seed source in FIPS mode. Since the update
+  to 3.5.0, libcrypto used jitterentropy to seed the DRBG of every
+  process, which added tens of milliseconds of CPU time to each
+  short-lived process such as sshd. Outside of FIPS mode, the [random]
+  seed setting is honored again and defaults to SEED-SRC (getrandom).
+  The FIPS provider and FIPS mode keep using JITTER. [bsc#1284384]
+  * Add openssl-3-jitter-seed-honor-config-in-non-FIPS-mode.patch
+  * Remove the "[random] seed=JITTER" stanza from the default
+    openssl.cnf in openssl-shared-jitterentropy.patch
+  * Rebase openssl-TESTS-Disable-default-provider-crypto-policies.patch
+
+-------------------------------------------------------------------
+Thu Nov 19 09:41:59 UTC 2026 - Angel Yankov <angel.yankov@suse.com>
+
+- CVE-2026-124709: QUIC: garbage collect deleted streams whose receive part is terminal (bsc#1290676)
+- CVE-2026-35190: Fix out-of-bounds read of suiteb_curves[] in TLS 1.3 key_share selection (bsc#1290677) 
+  * Add openssl-CVE-2026-124709.patch
+  * Add openssl-CVE-2026-35190.patch
+
+-------------------------------------------------------------------
 Tue Nov 17 11:52:36 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Synchronize with SLFO:Main.

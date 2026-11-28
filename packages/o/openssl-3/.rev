@@ -607,4 +607,16 @@
     <comment>Fix CVE-2026-88822 and CVE-2026-88823 (and synchronize with SLFO:Main).</comment>
     <requestid>1398148</requestid>
   </revision>
+  <revision rev="56" vrev="11">
+    <srcmd5>1f8a01cb3319abf867d094c689ca76dc</srcmd5>
+    <version>3.5.3</version>
+    <time>1795904644</time>
+    <user>dimstar_suse</user>
+    <comment>Import new patches from SLFO:Main.
+
+- Only hard-wire the JITTER seed source in FIPS mode. [bsc#1284384]
+- CVE-2026-124709: QUIC: garbage collect deleted streams whose receive part is terminal (bsc#1290676)
+- CVE-2026-35190: Fix out-of-bounds read of suiteb_curves[] in TLS 1.3 key_share selection (bsc#1290677)</comment>
+    <requestid>1400985</requestid>
+  </revision>
 </revisionlist>

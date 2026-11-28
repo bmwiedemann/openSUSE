@@ -258,6 +258,12 @@ Patch114:       openssl-CVE-2026-75806.patch
 Patch115:       openssl-CVE-2026-84782.patch
 # PATCH-FIX-UPSTREAM: CVE-2026-84784: QUIC: Unbounded RETIRE_CONNECTION_ID Backlog (bsc#1280599)
 Patch116:       openssl-CVE-2026-84784.patch
+# PATCH-FIX-UPSTREAM: CVE-2026-35190:  Fix out-of-bounds read of suiteb_curves[] in TLS 1.3 key_share selection
+Patch117:       openssl-CVE-2026-35190.patch
+# PATCH-FIX-UPSTREAM: CVE-2026-124709 QUIC: garbage collect deleted streams whose receive part is terminal (bsc#1290676)
+Patch118:      openssl-CVE-2026-124709.patch
+# PATCH-FIX-SUSE bsc#1284384: Honor the [random] seed setting outside of FIPS mode
+Patch119:       openssl-3-jitter-seed-honor-config-in-non-FIPS-mode.patch
 
 # ulp-macros is available according to SUSE version.
 %if 0%{?sle_version} >= 150400 || 0%{?suse_version} >= 1540

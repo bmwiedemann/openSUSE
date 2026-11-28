@@ -1,0 +1,68 @@
+From: Peter Simons <psimons@suse.com>
+Subject: rand: only hard-wire the JITTER seed source in FIPS mode
+
+With enable-fips-jitter, rand_new_seed() hard-wires the JITTER seed source
+not only inside the FIPS provider but also in libcrypto, ignoring the
+[random] seed configuration. As a result, every process that instantiates
+a DRBG runs the jitterentropy power-up health tests, which adds tens of
+milliseconds of CPU time to each short-lived process (sshd, openssl, TLS
+clients).
+
+Keep JITTER hard-wired inside the FIPS provider and in libcrypto when FIPS
+mode is enabled. Otherwise honor the [random] seed setting and default to
+SEED-SRC, as in builds without enable-fips-jitter.
+
+References: bsc#1284384
+
+Index: openssl-3.5.0/crypto/rand/rand_lib.c
+===================================================================
+--- openssl-3.5.0.orig/crypto/rand/rand_lib.c
++++ openssl-3.5.0/crypto/rand/rand_lib.c
+@@ -14,6 +14,7 @@
+ #include <openssl/opensslconf.h>
+ #include <openssl/core_names.h>
+ #include <openssl/provider.h>
++#include <openssl/evp.h>
+ #include "internal/cryptlib.h"
+ #include "internal/provider.h"
+ #include "internal/thread_once.h"
+@@ -607,18 +608,33 @@ static EVP_RAND_CTX *rand_new_seed(OSSL_LIB_CTX *libctx)
+     const char *propq;
+     char *name;
+     EVP_RAND_CTX *ctx = NULL;
+-# ifdef OPENSSL_NO_FIPS_JITTER
++# ifndef FIPS_MODULE
+     RAND_GLOBAL *dgbl = rand_get_global(libctx);
+ 
+     if (dgbl == NULL)
+         return NULL;
+-    propq = dgbl->seed_propq;
+-    name = dgbl->seed_name != NULL ? dgbl->seed_name
+-                                   : OPENSSL_MSTR(OPENSSL_DEFAULT_SEED_SRC);
+-# else /* !OPENSSL_NO_FIPS_JITTER */
++#  ifndef OPENSSL_NO_FIPS_JITTER
++    /*
++     * In FIPS mode, the JITTER seed source of the FIPS provider is the only
++     * approved entropy source, so it is hard-wired regardless of the
++     * configuration. Outside of FIPS mode, honor the [random] seed setting
++     * and default to SEED-SRC: running the jitterentropy health tests in
++     * every short-lived process is very expensive (bsc#1284384).
++     */
++    if (EVP_default_properties_is_fips_enabled(libctx)) {
++        name = "JITTER";
++        propq = "";
++    } else
++#  endif /* !OPENSSL_NO_FIPS_JITTER */
++    {
++        propq = dgbl->seed_propq;
++        name = dgbl->seed_name != NULL ? dgbl->seed_name
++                                       : OPENSSL_MSTR(OPENSSL_DEFAULT_SEED_SRC);
++    }
++# else /* FIPS_MODULE && !OPENSSL_NO_FIPS_JITTER */
+     name = "JITTER";
+     propq = "";
+-# endif /* OPENSSL_NO_FIPS_JITTER */
++# endif /* !FIPS_MODULE */
+ 
+     rand = EVP_RAND_fetch(libctx, name, propq);
+     if (rand == NULL) {
