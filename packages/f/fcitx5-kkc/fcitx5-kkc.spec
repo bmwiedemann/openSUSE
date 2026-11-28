@@ -17,7 +17,7 @@
 
 
 Name:           fcitx5-kkc
-Version:        5.1.11
+Version:        5.1.12
 Release:        0
 Summary:        Libkkc input method support for Fcitx5
 License:        GPL-3.0-or-later
@@ -69,7 +69,7 @@ This package provides libkkc input method support for Fcitx5.
 %license LICENSES
 %dir %{_datadir}/fcitx5/inputmethod
 %dir %{_datadir}/fcitx5/kkc
-%{_libdir}/fcitx5/kkc.so
+%{_libdir}/fcitx5/libkkc.so
 %{_libdir}/fcitx5/qt6/libfcitx5-kkc-config.so
 %{_datadir}/fcitx5/addon/kkc.conf
 %{_datadir}/fcitx5/inputmethod/kkc.conf
