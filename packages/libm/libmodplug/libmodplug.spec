@@ -21,7 +21,7 @@ Name:           libmodplug
 Version:        0.8.9.0+git20170610.f6dd59a
 Release:        0
 Summary:        A MOD playing library
-License:        SUSE-Public-Domain
+License:        LicenseRef-SUSE-Public-Domain
 Group:          System/Libraries
 URL:            https://github.com/Konstanty/libmodplug/
 Source:         %{name}-%{version}.tar.xz
