@@ -19,7 +19,7 @@
 %define executable_name kubectl-relay
 
 Name:           krelay
-Version:        0.2.0
+Version:        0.2.1
 Release:        0
 Summary:        Better alternative to kubectl port-forward
 License:        MIT

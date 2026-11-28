@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sat Nov 28 11:22:39 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.2.1:
+  * fix(client): never block the shared UDP read loop on one
+    session (#117)
+  * fix(client): stop a cancelled download from stalling later
+    connections (#116)
+  * chore(deps): bump the gomod group with 6 updates (#115)
+  * chore(deps): bump the gomod group with 6 updates (#114)
+  * docs: point to the tailcat-based v2 branch (#113)
+  * chore(deps): bump the gomod group with 6 updates (#110)
+  * chore(deps): bump the gomod group with 6 updates (#108)
+  * chore(deps): bump the gomod group across 1 directory with 3
+    updates (#105)
+  * chore(lint): exclude goconst in test files (#107)
+
+-------------------------------------------------------------------
 Mon Apr 20 17:23:16 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.2.0:
