@@ -1,0 +1,14 @@
+-------------------------------------------------------------------
+Sat Nov 28 07:55:23 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Initial package of chronytop 0.6.2, a btop-style TUI for
+  monitoring a chrony NTP time server:
+  * Graph of NTP requests per second, including the NTS share
+  * Server counters, most rate-limited clients, sources,
+    tracking, bandwidth, and CPU and memory use
+  * Panels resize with the terminal and can be shown or hidden
+  * Talks to chronyd over its Unix command socket or UDP (-host)
+- Bake in the openSUSE chrony socket path
+  (/run/chrony/chronyd.sock) and the package version via ldflags
+- Run the full test suite in %check, including the integration
+  tests against an isolated local chronyd

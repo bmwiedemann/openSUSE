@@ -1,0 +1,12 @@
+<package name="chronytop" project="openSUSE:Factory">
+  <title>TUI for chrony NTP time server monitoring</title>
+  <description>chronytop is a terminal user interface for monitoring a chrony NTP time
+server, in the style of btop. It graphs NTP requests per second and shows
+server counters, the clients chrony is rate limiting the most, sources,
+tracking, bandwidth, and CPU and memory use (including chronyd's).
+
+Panels resize with the terminal and can be shown or hidden. chronytop talks
+to chronyd directly over its Unix command socket, or over UDP with -host,
+so chronyc is not needed.</description>
+  <url>https://github.com/geerlingguy/chronytop</url>
+</package>
