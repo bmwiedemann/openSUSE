@@ -17,7 +17,7 @@
 
 
 Name:           openfortivpn
-Version:        1.24.1
+Version:        1.24.2
 Release:        0
 Summary:        Client for PPP+SSL VPN tunnel services
 License:        GPL-3.0-or-later
