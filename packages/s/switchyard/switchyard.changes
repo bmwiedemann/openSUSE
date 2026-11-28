@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Fri Nov 27 09:54:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.4.0 (breaking upstream release):
+  * Decision-model routing (Jev/System One, OpenAI Decisions),
+    independent Composite routing profiles, Verification-Gated
+    Routing, application-defined target requirements and
+    caller-owned routing state; Python gains configured
+    algorithm execution and streaming translation
+  * Plan/Execute configurations move to Stage profiles and
+    decision request fields change (context to input, cutoff
+    default 0.6); Rust/Python embedding and host APIs change
+    accordingly, unused public Rust APIs are removed
+  * The standalone server now binds to 127.0.0.1 by default;
+    deployments accepting remote clients must pass --host
+  * Re-derived the license closure (229/238 crates, same seven
+    identifiers); dependency floors re-verified unchanged
+    (rust 1.96.1, maturin >= 1.9, python >= 3.10)
+
+-------------------------------------------------------------------
 Thu Sep 24 06:15:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.3.0 (breaking upstream rework):

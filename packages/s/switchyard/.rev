@@ -134,4 +134,12 @@ cadence up front.</comment>
     <comment>Update to 0.3.0 (breaking): libsy embedding APIs, daemon intact; python subpackage is now import-library only (console script removed upstream).</comment>
     <requestid>1380106</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>a933157c6a51b9a74f452be8e4e6543a</srcmd5>
+    <version>0.4.0</version>
+    <time>1795904657</time>
+    <user>dimstar_suse</user>
+    <comment>Update switchyard to 0.4.0: Stage routing profiles, decision-model routing, server binds 127.0.0.1 by default.</comment>
+    <requestid>1401092</requestid>
+  </revision>
 </revisionlist>

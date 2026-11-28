@@ -18,51 +18,44 @@
 
 %define python_subpackage_only 1
 Name:           switchyard
-Version:        0.3.0
+Version:        0.4.0
 Release:        0
 Summary:        Routing and translating proxy for LLM traffic
 # Legal-Review-Notice: the shipped binaries statically link their Rust
-# dependencies, so License: is the union over the link closures of the TWO
-# workspace targets this package builds - switchyard-server (the daemon) and
-# switchyard-py (the pyo3 extension module) - not over the whole vendor tree.
-# Method: vendor.tar.zst was extracted over the source and
-#   cargo tree --offline -p <target> -e normal --prefix none \
-#       --target {x86_64,aarch64}-unknown-linux-gnu
-# unioned to 224 crates for switchyard-server and 233 for switchyard-py (a
-# strict superset); each was mapped to vendor/<name>-<version>/Cargo.toml and
-# its "license =" field read.
-#  - No GPL/LGPL/AGPL/MPL/EPL/CDDL/CC-BY-SA/SSPL/OSL crate is in either closure.
-#  - Where a crate offers a choice, Apache-2.0 is elected (MIT where Apache-2.0
-#    is not on offer). That collapses "MIT OR Apache-2.0" (111 crates),
-#    "Apache-2.0 OR MIT" (10), "Apache-2.0 OR ISC OR MIT" (3),
-#    "Apache-2.0 OR BSL-1.0" (1), "BSD-2-Clause OR Apache-2.0 OR MIT" (1) and
-#    "Unlicense OR MIT" (2) into Apache-2.0/MIT.
-#  - The identifiers below are the irreducible remainder:
-#    * MIT          - 53 MIT-only crates (e.g. serde_json's transitive set,
-#                     plus pythonize from the pyo3 stack)
-#    * Unicode-3.0  - 19 crates: the icu_* / zerovec / yoke / tinystr family
-#                     and unicode-ident ("(MIT OR Apache-2.0) AND Unicode-3.0")
-#    * ISC          - aws-lc-rs, aws-lc-sys, rustls-webpki, untrusted
-#    * BSD-3-Clause - subtle, matchit ("MIT AND BSD-3-Clause"), aws-lc-sys
-#    * MIT-0        - borrow-or-share
-#    * Zlib         - foldhash
-#  All seven identifiers are on openSUSE's accepted list
-#  (format_spec_file.files/licenses_changes.txt); nothing had to be omitted.
-#  The extension module adds exactly ten crates over the daemon's closure: the
-#  pyo3 / pyo3-ffi / pyo3-macros / pyo3-macros-backend / pyo3-build-config
-#  family and pyo3-async-runtimes (Apache-2.0 or "MIT OR Apache-2.0"),
-#  pythonize (MIT), target-lexicon and the switchyard-components /
-#  switchyard-py workspace members - so no new identifier. target-lexicon is
-#  "Apache-2.0 WITH LLVM-exception" and is NOT declared: it is reachable only
-#  beneath pyo3-macros, a proc-macro crate compiled into a build-time rustc
-#  plugin and never linked into either shipped artifact, and in any case that
-#  expression imposes a strict subset of the Apache-2.0 obligations already
-#  declared. The workspace crates NOT built (switchyard-skill-distillation)
-#  impose nothing - see %%build's -p scoping.
+# dependencies; License: is the union over the closures of the two targets.
+#  - Targets: switchyard-server (the daemon) and switchyard-py (the pyo3
+#    extension module) - not the whole vendor tree.
+#  - Method: vendor.tar.zst extracted over the sources, then cargo tree
+#    --offline -p <target> -e normal --prefix none per target triple.
+#  - 229 crates in the server closure, 238 in the extension's (a strict
+#    superset); each mapped to vendor/<name>-<version>/Cargo.toml.
+#  - No GPL/LGPL/AGPL/MPL/EPL/CDDL/CC-BY-SA/SSPL/OSL crate in either closure.
+#  - Where offered, Apache-2.0 is elected (MIT where Apache-2.0 is not on
+#    offer); dual-licensed crates collapse into Apache-2.0/MIT as follows.
+#  - "MIT OR Apache-2.0" (115), "Apache-2.0 OR MIT" (12), "Apache-2.0 OR ISC
+#    OR MIT" (3), "Unlicense OR MIT" (2), one BSL-1.0 and one BSD-2-Clause.
+#  - Irreducible remainder: MIT-only (52, incl. pythonize), Unicode-3.0 (19,
+#    incl. unicode-ident), Zlib (foldhash), MIT-0 (borrow-or-share).
+#  - ISC (aws-lc-rs, aws-lc-sys, rustls-webpki, untrusted), BSD-3-Clause
+#    (subtle, matchit, aws-lc-sys): all on openSUSE's accepted list.
+#  - The extension adds nine crates over the daemon (pyo3 family, pythonize,
+#    target-lexicon, switchyard-py) and no new identifier.
+#  - target-lexicon ("Apache-2.0 WITH LLVM-exception") is NOT declared: a
+#    proc-macro helper, never linked into either shipped artifact.
+#  - Workspace crates not built (soak, nemo-relay-plugin, examples) impose
+#    nothing - see %%build's -p scoping.
 License:        Apache-2.0 AND MIT AND BSD-3-Clause AND ISC AND MIT-0 AND Unicode-3.0 AND Zlib
 URL:            https://github.com/NVIDIA-NeMo/Switchyard
 Source0:        Switchyard-%{version}.tar.zst
 Source1:        vendor.tar.zst
+# Source-Binary-Exception: vendor.tar.zst:vendor/ring-*/pregenerated/*.o -- other-platform: Windows nasm objects ring links only for Windows x86 and x86_64
+# Source-Binary-Exception: vendor.tar.zst:vendor/aws-lc-sys-*/builder/prebuilt-nasm/*.obj -- other-platform: Windows x86_64 objects for builds without nasm
+# Source-Binary-Exception: vendor.tar.zst:vendor/windows_*/lib/* -- other-platform: Windows import libraries; no windows_* crate is compiled for a Linux target
+# Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.o -- other-platform: prebuilt wasm objects wit-bindgen links only into wasm targets
+# Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.a -- other-platform: prebuilt wasm archive wit-bindgen links only into wasm targets
+# Source-Binary-Exception: vendor.tar.zst:vendor/napi-build-*/src/*.o -- other-platform: prebuilt wasm object napi links only for wasm targets
+# wasi-cli@*.wasm is a module, so other-platform refuses it; stripped from
+# vendor.tar.zst instead (nothing in the Linux closure uses it) - redo each re-vendor.
 Source2:        %{name}.service
 Source3:        system-user-%{name}.conf
 BuildRequires:  %{python_module base >= 3.10}
@@ -150,11 +143,11 @@ fi
 
 %build
 export CARGO_NET_OFFLINE=true
-# switchyard-server is the only workspace member that produces a binary; the
-# remaining members are libraries. crates/switchyard-py is built separately
+# switchyard-server is the only workspace binary this package ships; the other
+# members are libraries or unshipped harnesses (soak, examples, relay plugin). crates/switchyard-py is built separately
 # below, by maturin, because it is a pyo3 cdylib that has to land inside the
 # Python package tree rather than in %%{_bindir}.
-%{cargo_build} -p switchyard-server
+%cargo_build -- -p switchyard-server
 # Record the crates actually linked into the two shipped artifacts for the
 # attribution installed below (see the Legal-Review-Notice above).
 { cargo tree --offline -p switchyard-server -e normal --prefix none
@@ -214,7 +207,7 @@ cp -a vendor-licenses %{buildroot}%{_defaultlicensedir}/%{name}/vendor
 # ca-certificates-mozilla) or they fail with "No CA certificates were loaded
 # from the system". No test contacts the network: the integration tests bind
 # 127.0.0.1:0 and the configured endpoints are example.test URLs.
-%{cargo_test} -p switchyard-server
+%cargo_test -- -p switchyard-server
 # Upstream's pytest suite needs unpackaged plugins (pytest-markdown-docs, respx)
 # and a git-only harbor dependency, so the Python side is covered by a smoke
 # test instead. It has to assert more than "import switchyard": import the
