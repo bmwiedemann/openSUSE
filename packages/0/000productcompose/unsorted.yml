@@ -6,6 +6,7 @@ unsorted:
   - 2048-cli 
   - 2ping 
   - 2ping-bash-completion 
+  - 3270-fonts 
   - 389-ds-devel 
   - 389-ds-snmp 
   - 3omns 
@@ -2232,6 +2233,20 @@ unsorted:
   - chntpw 
   - chocolate-doom 
   - choose 
+  - christmas-openSUSE 
+  - christmas-openSUSE-adwaita-icon-theme 
+  - christmas-openSUSE-firefox-defaults 
+  - christmas-openSUSE-firefox-theme 
+  - christmas-openSUSE-gnome-defaults 
+  - christmas-openSUSE-gtk3-theme 
+  - christmas-openSUSE-icon-theme 
+  - christmas-openSUSE-plasma 
+  - christmas-openSUSE-plasmalogin-defaults 
+  - christmas-openSUSE-plymouth-theme 
+  - christmas-openSUSE-sddm-defaults 
+  - christmas-openSUSE-sddm-theme 
+  - christmas-openSUSE-sway-theme 
+  - christmas-openSUSE-wallpapers 
   - chromaprint-devel 
   - chromaprint-fpcalc 
   - chromedriver 
@@ -2242,6 +2257,7 @@ unsorted:
   - chronos 
   - chrony-pool-empty 
   - chrony-pool-suse 
+  - chronytop 
   - chrpath 
   - ciano 
   - ciano-lang 
@@ -3061,6 +3077,7 @@ unsorted:
   - crosstool-ng 
   - crow-translate 
   - crow-translate-lang 
+  - crubit 
   - crudini 
   - crun 
   - crun-krun 
@@ -5161,6 +5178,10 @@ unsorted:
   - gedit-devel 
   - gedit-plugin-devhelp 
   - gedit-theme-adapta 
+  - geectl 
+  - geectl-bash-completion 
+  - geectl-fish-completion 
+  - geectl-zsh-completion 
   - geeqie 
   - geeqie-lang 
   - gegl 
@@ -8197,6 +8218,8 @@ unsorted:
   - hid-tmff2 
   - hid-tmff2-kmp-default 
   - hidviz 
+  - high-tide 
+  - high-tide-lang 
   - highlight 
   - highlight-bash-completion 
   - highlight-common 
@@ -8204,6 +8227,7 @@ unsorted:
   - highlight-gui 
   - highlight-gui-lang 
   - highlight-zsh-completion 
+  - highs 
   - highway-devel 
   - highway-devel-doc 
   - himalaya 
@@ -13796,6 +13820,8 @@ unsorted:
   - libhibr1 
   - libhidapi-devel 
   - libhidapi-libusb0 
+  - libhighs-devel 
+  - libhighs1 
   - libhinawa-devel 
   - libhinawa2 
   - libhipblas3 
@@ -14653,6 +14679,7 @@ unsorted:
   - libmtdev1-32bit 
   - libmtmd1 
   - libmtp-devel 
+  - libmtx0 
   - libmuffin0 
   - libmumps-ptscotch5_3_5-openmpi4 
   - libmumps-ptscotch5_3_5-openmpi4-compat 
@@ -14669,7 +14696,7 @@ unsorted:
   - libmunge2 
   - libmuparser2_3_5 
   - libmuparserx4_0_12 
-  - libmupdf28_6 
+  - libmupdf28_7 
   - libmupen64plus-devel 
   - libmupen64plus2 
   - libmusicbrainz-devel 
@@ -15310,7 +15337,7 @@ unsorted:
   - libpresage-doc 
   - libpresage1 
   - libprimecount-devel 
-  - libprimecount8 
+  - libprimecount9 
   - libprimesieve-devel 
   - libprimesieve12 
   - libprofiler0 
@@ -25990,6 +26017,7 @@ unsorted:
   - python313-hexdump 
   - python313-hid-parser 
   - python313-hidapi 
+  - python313-highspy 
   - python313-hijri-converter 
   - python313-hiredis 
   - python313-hishel 
@@ -26913,6 +26941,7 @@ unsorted:
   - python313-pot 
   - python313-power 
   - python313-poyo 
+  - python313-pplpy 
   - python313-pprintpp 
   - python313-pproxy 
   - python313-praatio 
@@ -26924,6 +26953,7 @@ unsorted:
   - python313-prestring 
   - python313-pretend 
   - python313-prettytable 
+  - python313-primecountpy 
   - python313-primp 
   - python313-priority 
   - python313-process-tests 
@@ -30103,6 +30133,7 @@ unsorted:
   - python314-hexdump 
   - python314-hid-parser 
   - python314-hidapi 
+  - python314-highspy 
   - python314-hijri-converter 
   - python314-hiredis 
   - python314-hishel 
@@ -31046,6 +31077,7 @@ unsorted:
   - python314-pot 
   - python314-power 
   - python314-poyo 
+  - python314-pplpy 
   - python314-pprintpp 
   - python314-pproxy 
   - python314-praatio 
@@ -31057,6 +31089,7 @@ unsorted:
   - python314-prestring 
   - python314-pretend 
   - python314-prettytable 
+  - python314-primecountpy 
   - python314-primp 
   - python314-priority 
   - python314-process-tests 
@@ -34479,6 +34512,8 @@ unsorted:
   - shake-cursor 
   - shapelib 
   - shared-color-targets 
+  - shared_meataxe 
+  - shared_meataxe-devel 
   - sharpfont 
   - sharpfont-devel 
   - sheldon 
