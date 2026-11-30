@@ -17,7 +17,7 @@
 
 
 Name:           rofi
-Version:        2.1.1
+Version:        2.1.2
 Release:        0
 Summary:        A window switcher, run dialog and dmenu replacement
 License:        MIT
@@ -25,8 +25,6 @@ Group:          System/GUI/Other
 URL:            https://github.com/davatorium/rofi
 Source:         https://github.com/davatorium/%{name}/releases/download/%{version}/%{name}-%{version}.tar.xz
 Patch0:         xdg-terminal.patch
-# PATCH-FIX-UPSTREAM https://github.com/davatorium/rofi/pull/2359
-Patch1:         wayland-layer-configure-race.patch
 BuildRequires:  bison
 BuildRequires:  cairo-devel
 BuildRequires:  check-devel
