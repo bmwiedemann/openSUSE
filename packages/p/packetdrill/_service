@@ -2,6 +2,7 @@
   <service mode="manual" name="obs_scm">
     <param name="url">https://github.com/google/packetdrill.git</param>
     <param name="scm">git</param>
+    <param name="revision">15ab46aedd01a5e664ec5cfb2b1888328cdd3901</param>
     <param name="changesgenerate">enable</param>
     <param name="filename">packetdrill</param>
     <param name="versionformat">2.0+git.%cd</param>

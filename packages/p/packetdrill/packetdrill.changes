@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sun Nov 29 12:09:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.0+git.20261118:
+  * PSP: support the psp_key_rotate netlink op plus key rotation
+    test cases; no longer record the SPI of a failed psp_rx_assoc
+  * Verify TCP timestamp echo replies by comparing TSecr exactly
+    instead of passing on a mismatched echo
+  * (Acc)ECN: guard the TCP_ACCECN_* defines so they no longer
+    conflict with the kernel UAPI in netinet/tcp.h
+  * Add IP_MINTTL, IPV6_MINHOPCOUNT and IP(V6)_PMTUDISC_* symbols,
+    with fallback definitions fixing the build on glibc older
+    than 2.26
+- Pin the obs_scm revision to the updated commit
+
+-------------------------------------------------------------------
 Thu Jul 16 08:40:10 UTC 2026 - Lubos Kocman <lubos.kocman@suse.com>
 
 - Use GPL-2.0-only AND GPL-2.0-or-later for the main license tag

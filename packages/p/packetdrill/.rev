@@ -15,4 +15,12 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1367366</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>02b3b306464dc0a247c89f1180929c64</srcmd5>
+    <version>2.0+git.20261118</version>
+    <time>1796045220</time>
+    <user>anag_factory</user>
+    <comment>Update packetdrill to 2.0+git.20261118: PSP key rotation, TSecr fix, ECN guards, new symbols.</comment>
+    <requestid>1401459</requestid>
+  </revision>
 </revisionlist>

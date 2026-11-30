@@ -17,7 +17,7 @@
 
 
 Name:           packetdrill
-Version:        2.0+git.20260514
+Version:        2.0+git.20261118
 Release:        0
 Summary:        Testing tool for kernel networking stack
 License:        GPL-2.0-only AND GPL-2.0-or-later
