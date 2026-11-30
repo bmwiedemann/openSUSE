@@ -411,4 +411,18 @@ need to be staged with libVNCServer sr#862644 (forwarded request 862647 from fcr
     <comment>Push GNOME 51.1</comment>
     <requestid>1385426</requestid>
   </revision>
+  <revision rev="46" vrev="1">
+    <srcmd5>d7092e7ad5e7bf4628f1fff432685070</srcmd5>
+    <version>51.1</version>
+    <time>1796045303</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 51.1:
+  * Fix connection throttling denial of service (CVE-2026-96541)
+  * Fix double unref during remote login handover
+  * Create remote displays with updated GDM permissions (CVE-2026-132858)
+  * Misc bug fixes &amp; cleanups
+  * Link to smartcard redirection documentation
+  * Updated translations.</comment>
+    <requestid>1401575</requestid>
+  </revision>
 </revisionlist>
