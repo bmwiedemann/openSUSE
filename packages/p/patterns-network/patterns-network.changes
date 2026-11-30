@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Fri Nov 20 12:25:00 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Set Version to 20261120.
+- Pattern Suggests were the DVD pull mechanism of 2008, but that mechanism is
+  dead: pattern Suggests land on no current install media, every product, so
+  dropping them changes the installed set not at all today.
+- network_admin: recommend frr (the FRRouting successor of quagga), net-snmp
+  and nmap; drop the unresolvable quagga, mrtg, opie and qinternet entries
+  and the pptpd and wondershaper Suggests. nmap moved to the nonfree repo,
+  not out of the distribution, so its recommendation stays.
+- network_admin: drop the iptraf-ng, krb5, openvpn and privoxy Suggests (iftop,
+  mtr and wireshark already cover the monitor role).
+- Format with spec-cleaner 1.3.2: drop the Group tags and BuildRoot, fix the
+  copyright header, normalise the URL tag and blank lines, label the Recommends
+  and Suggests groups with SECTION markers, and sort in full mode.
+
+-------------------------------------------------------------------
 Wed Jan 12 19:40:27 UTC 2022 - Dominique Leuenberger <dleuenberger@suse.com>
 
 - Remove kismet from suggested packages: this has only an impact on
@@ -18,3 +35,4 @@ Mon Apr 10 13:27:52 UTC 2017 - jengelh@inai.de
 Thu Mar 16 06:15:40 UTC 2017 - sflees@suse.de
 
 - Create new package from old unified patterns package
+

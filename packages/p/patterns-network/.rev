@@ -23,4 +23,12 @@
     <comment>- Remove kismet from suggested packages: this has only an impact on
   the DVD content, where we need some space.</comment>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>c579d12923e500d675e6c3b839069e0c</srcmd5>
+    <version>20261120</version>
+    <time>1796045345</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401614</requestid>
+  </revision>
 </revisionlist>
