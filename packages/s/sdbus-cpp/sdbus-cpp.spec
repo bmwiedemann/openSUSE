@@ -1,7 +1,7 @@
 #
 # spec file for package sdbus-cpp
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2021-2024 Luca Boccassi <bluca@debian.org>
 # Copyright (c) 2020-2021 RedHat Inc.
 #
@@ -19,8 +19,8 @@
 
 
 %global version_major 2
-%global version_minor 3
-%global version_micro 1
+%global version_minor 4
+%global version_micro 0
 
 Name:           sdbus-cpp
 Version:        %{version_major}.%{version_minor}.%{version_micro}

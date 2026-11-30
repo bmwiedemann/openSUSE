@@ -121,4 +121,12 @@ The spec file was imported from Fedora and adapted for SUSE.</comment>
     <comment></comment>
     <requestid>1354240</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>cfcd250f75365a4709bad423e33bda16</srcmd5>
+    <version>2.4.0</version>
+    <time>1796045077</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401315</requestid>
+  </revision>
 </revisionlist>
