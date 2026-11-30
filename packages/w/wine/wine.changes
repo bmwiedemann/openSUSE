@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Nov 28 16:38:13 UTC 2026 - Marcus Meissner <meissner@suse.com>
+
+- updated to 11.23 release
+  - Support for ARM64 macOS.
+  - Bundled vkd3d upgraded to version 2.2.
+  - AVX support in 32-bit emulation on ARM64.
+  - Better support for generating C++ headers in WIDL.
+  - Various bug fixes.
+- update staging to 11.23 release
+
+-------------------------------------------------------------------
 Sat Nov 14 09:08:13 UTC 2026 - Marcus Meissner <meissner@suse.com>
 
 - updated to 11.22 release

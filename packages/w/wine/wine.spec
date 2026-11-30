@@ -68,8 +68,8 @@
 
 %define         _lto_cflags %{nil}
 Name:           wine%{psuffix}
-%define downloadver  11.22
-Version:        11.22
+%define downloadver  11.23
+Version:        11.23
 Release:        0
 Summary:        An MS Windows Emulator
 Group:          System/Emulators/PC
