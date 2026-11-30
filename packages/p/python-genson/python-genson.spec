@@ -1,7 +1,7 @@
 #
 # spec file for package python-genson
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,17 +17,16 @@
 
 
 Name:           python-genson
-Version:        1.3.0
+Version:        1.4.0
 Release:        0
 Summary:        Python JSON Schema generator
 License:        MIT
 URL:            https://github.com/wolverdude/genson/
 Source:         https://files.pythonhosted.org/packages/source/g/genson/genson-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM gh#wolverdude/GenSON#84
-Patch0:         use-sys-executable.patch
-BuildRequires:  %{python_module base >= 3.7}
+BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module setuptools}
+BuildRequires:  %{python_module setuptools >= 44}
+BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 BuildArch:      noarch
@@ -66,7 +65,7 @@ them, this generator is able to merge schemas as well.
 %python_uninstall_alternative genson
 
 %files %{python_files}
-%doc AUTHORS.rst README.rst HISTORY.rst
+%doc README.rst HISTORY.rst
 %license LICENSE
 %python_alternative %{_bindir}/genson
 %{python_sitelib}/genson
