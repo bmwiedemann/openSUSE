@@ -17,13 +17,13 @@
 
 
 Name:           python-langchain-core
-Version:        1.8.4
+Version:        1.8.5
 Release:        0
 Summary:        Building applications with LLMs through composability
 License:        MIT
 URL:            https://python.langchain.com
 Source:         https://files.pythonhosted.org/packages/source/l/langchain_core/langchain_core-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM mentioned in https://github.com/langchain-ai/langchain/issues/7100 (auto-closed)
+# PATCH-FIX-UPSTREAM pytest-args.patch https://github.com/langchain-ai/langchain/issues/7100 -- getoption() needs a default for unregistered options
 Patch0:         pytest-args.patch
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}

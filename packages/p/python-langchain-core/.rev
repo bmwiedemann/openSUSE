@@ -318,4 +318,12 @@ Built and checked locally on aarch64: 2076 tests pass under python3.13 and
 - Needs sr#1398889 (python-langchain-protocol 0.0.22) first.</comment>
     <requestid>1398897</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>19fb93810bff4160156aabb0528b27f8</srcmd5>
+    <version>1.8.5</version>
+    <time>1796045150</time>
+    <user>anag_factory</user>
+    <comment>Update python-langchain-core to 1.8.5: Fix streamed chunks reusing provider message id, v3 docs wording.</comment>
+    <requestid>1401399</requestid>
+  </revision>
 </revisionlist>

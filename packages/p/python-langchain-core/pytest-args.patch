@@ -1,8 +1,6 @@
-Index: langchain_core-0.3.69/tests/unit_tests/conftest.py
-===================================================================
---- langchain_core-0.3.69.orig/tests/unit_tests/conftest.py
-+++ langchain_core-0.3.69/tests/unit_tests/conftest.py
-@@ -71,8 +71,8 @@ def pytest_collection_modifyitems(
+--- a/tests/unit_tests/conftest.py
++++ b/tests/unit_tests/conftest.py
+@@ -67,8 +67,8 @@ def pytest_collection_modifyitems(
      # Used to avoid repeated calls to `util.find_spec`
      required_pkgs_info: dict[str, bool] = {}
  

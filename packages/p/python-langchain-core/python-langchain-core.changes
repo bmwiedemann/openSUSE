@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Thu Nov 26 18:07:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.8.5:
+  * Fix streamed chat-model chunks reusing the provider message id
+    when the provider sends it only on the first chunk: later
+    chunks no longer fall back to generated ids, which split
+    transcripts that group by id (e.g. OpenAI Responses API
+    `resp_*` ids).
+  * Clarify v3 runtime warning behavior and supported streaming
+    event APIs in the docs.
+- Refresh pytest-args.patch for the new sources (offset-only,
+  no functional change).
+
+-------------------------------------------------------------------
 Fri Nov 20 06:25:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.8.4:
