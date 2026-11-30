@@ -4,8 +4,8 @@
 
 Index: Python-3.16.0a2/Lib/test/test_curses.py
 ===================================================================
---- Python-3.16.0a2.orig/Lib/test/test_curses.py	2026-11-11 00:50:21.838367671 +0100
-+++ Python-3.16.0a2/Lib/test/test_curses.py	2026-11-11 00:50:28.684811009 +0100
+--- Python-3.16.0a2.orig/Lib/test/test_curses.py	2026-11-12 23:56:09.411899737 +0100
++++ Python-3.16.0a2/Lib/test/test_curses.py	2026-11-27 01:14:59.914160867 +0100
 @@ -586,6 +586,8 @@
          self.assertEqual(curses.WACS_SSSS, curses.WACS_PLUS)
  
@@ -85,17 +85,24 @@ Index: Python-3.16.0a2/Lib/test/test_curses.py
      def test_textbox_fill_last_cell_scrollok(self):
          # Writing the lower-right cell must not scroll the window even if it
          # has scrolling enabled.
-@@ -2730,2 +2748,4 @@
+@@ -2728,6 +2746,8 @@
+             self.assertEqual(box.gather(), text + ' ')
+ 
      @requires_wide_build
 +    # Temporary downstream workaround for gh#python/cpython#159579.
 +    @unittest.skip("Known curses failure: gh#python/cpython#159579")
      def test_textbox_combining_fill_last_cell(self):
-@@ -2746,2 +2766,4 @@
+         # A combining mark typed into the lower-right cell joins its base.
+         for text in [
+@@ -2744,6 +2764,8 @@
+                 self.assertEqual(box.gather(), text)
+ 
      @requires_wide_build
 +    # Temporary downstream workaround for gh#python/cpython#159579.
 +    @unittest.skip("Known curses failure: gh#python/cpython#159579")
      def test_textbox_combining_typed_over(self):
-
+         # A combining mark joins the character typed just before it.
+         text = 'e\u0301'
 @@ -2784,6 +2806,8 @@
              box.do_command(ch)
          self.assertEqual(box.gather(), text + ' ' * 8)

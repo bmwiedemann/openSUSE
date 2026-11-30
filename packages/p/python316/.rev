@@ -55,4 +55,19 @@ I get old revision. Lovely.</comment>
     - gh-160279: Prevent venv from importing modules from the</comment>
     <requestid>1398642</requestid>
   </revision>
+  <revision rev="3" vrev="2">
+    <srcmd5>560039f4b4bf4d159eaf3dc167e6fe2c</srcmd5>
+    <version>3.16.0~a2</version>
+    <time>1796045258</time>
+    <user>anag_factory</user>
+    <comment>- CVE-2026-16052: Refuse ; in all cookie attributes except
+  Comment (bsc#1290439)
+  CVE-2026-16052-refuse-semicolon-cookie-attributes.patch
+
+      Issue reported by Jelle Zijlstra, patch by Gregory P.
+      Smith and Victor Stinner. (bsc#1290431)
+      existing one. (bsc#1290433)
+      when the caller specifies ca_certs. (bsc#1290435)</comment>
+    <requestid>1401516</requestid>
+  </revision>
 </revisionlist>

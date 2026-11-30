@@ -227,6 +227,9 @@ Patch43:        skip-test_array_alignment.patch
 # PATCH-FIX-OPENSUSE skip-failing-curses-tests.patch gh#python/cpython#159579
 # Temporarily skip the 12 failing curses test methods.
 Patch44:        skip-failing-curses-tests.patch
+# PATCH-FIX-UPSTREAM CVE-2026-16052-refuse-semicolon-cookie-attributes.patch bsc#1290439 mcepl@suse.com
+# Refuse ; in all cookie attributes except Comment
+Patch45:        CVE-2026-16052-refuse-semicolon-cookie-attributes.patch
 #### Python 3.15 DEVELOPMENT PATCHES
 BuildRequires:  autoconf-archive
 BuildRequires:  automake
