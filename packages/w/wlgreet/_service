@@ -1,17 +1,16 @@
 <services>
-  <service name="obs_scm" mode="manual">
+  <service name="tar_scm" mode="manual">
     <param name="url">https://git.sr.ht/~kennylevinsen/wlgreet</param>
     <param name="scm">git</param>
     <param name="revision">0.5.0</param>
     <param name="versionformat">@PARENT_TAG@</param>
     <param name="versionrewrite-pattern">v(.*)</param>
   </service>
-  <service mode="manual" name="set_version"/>
-  <service name="tar" mode="buildtime"/>
-  <service name="recompress" mode="buildtime">
+  <service name="recompress" mode="manual">
     <param name="compression">gz</param>
     <param name="file">*.tar</param>
   </service>
+  <service name="set_version" mode="manual"/>
   <service name="cargo_vendor" mode="manual">
     <param name="srcdir">wlgreet</param>
     <param name="compression">gz</param>

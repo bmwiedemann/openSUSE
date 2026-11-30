@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sat Jun  6 10:12:49 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add wayland-client-0_31.patch which updates whole project to
+  the current wayland-client and smithay-client-toolkit
+  (submitted upstream for review in
+  https://lists.sr.ht/~kennylevinsen/greetd-devel/patches/71545).
+- Add fix-crash.patch to fix crashes on multi-output setups and
+  thread panics.
+
+-------------------------------------------------------------------
 Tue May  7 06:55:54 UTC 2024 - Joshua Smith <smolsheep@opensuse.org>
 
 - Service to use manual instead of deprecated disabled

@@ -1,0 +1,256 @@
+---
+ src/app.rs           |  118 +++++++++++++++++++++++++++++++++++++--------------
+ src/main.rs          |    9 +++
+ src/widgets/login.rs |   31 +++++--------
+ 3 files changed, 105 insertions(+), 53 deletions(-)
+
+Index: wlgreet-0.5.0/src/app.rs
+===================================================================
+--- wlgreet-0.5.0.orig/src/app.rs	2026-06-09 10:02:30.955638387 +0200
++++ wlgreet-0.5.0/src/app.rs	2026-06-09 10:05:46.865786777 +0200
+@@ -29,7 +29,13 @@
+ use crate::cmd::Cmd;
+ use crate::config::{Config, OutputMode};
+ use crate::doublemempool::DoubleMemPool;
+-use crate::widget::{DrawContext, Widget};
++use crate::widget::{DrawContext, DrawReport, Widget};
++
++struct RenderedBuffer {
++    slot_buffer: smithay_client_toolkit::shm::slot::Buffer,
++    report: DrawReport,
++    pixels: Vec<u8>,
++}
+ 
+ pub struct App {
+     config: Config,
+@@ -57,6 +63,61 @@
+ }
+ 
+ impl App {
++    fn render_buffer(
++        pools: &mut DoubleMemPool,
++        config: &Config,
++        widget: &mut Box<dyn Widget + Send>,
++        size: (u32, u32),
++        force: bool,
++    ) -> Result<RenderedBuffer, ::std::io::Error> {
++        let (slot_buffer, canvas) = pools
++            .create_buffer(
++                size.0 as i32,
++                size.1 as i32,
++                4 * size.0 as i32,
++                wl_shm::Format::Argb8888,
++            )
++            .map_err(|err| ::std::io::Error::new(::std::io::ErrorKind::Other, err))?;
++        let mut buf = Buffer::new(canvas, size);
++
++        if force {
++            buf.memset(&config.background);
++        }
++        let report = widget.draw(
++            &mut DrawContext {
++                buf: &mut buf,
++                bg: &config.background,
++                force,
++                config,
++            },
++            (0, 0),
++        )?;
++        let pixels = canvas.to_vec();
++
++        Ok(RenderedBuffer {
++            slot_buffer,
++            report,
++            pixels,
++        })
++    }
++
++    fn copy_buffer(
++        pools: &mut DoubleMemPool,
++        size: (u32, u32),
++        pixels: &[u8],
++    ) -> Result<smithay_client_toolkit::shm::slot::Buffer, ::std::io::Error> {
++        let (slot_buffer, canvas) = pools
++            .create_buffer(
++                size.0 as i32,
++                size.1 as i32,
++                4 * size.0 as i32,
++                wl_shm::Format::Argb8888,
++            )
++            .map_err(|err| ::std::io::Error::new(::std::io::ErrorKind::Other, err))?;
++        canvas.copy_from_slice(pixels);
++        Ok(slot_buffer)
++    }
++
+     fn add_shell_surface(&mut self, output: Option<&wl_output::WlOutput>) {
+         let surface = self.compositor.create_surface(&self.qh);
+         let layer = self.layer_shell.create_layer_surface(
+@@ -104,59 +165,52 @@
+         let size = widget.size();
+         let size_changed = self.last_dim != size;
+ 
+-        let (slot_buffer, canvas) = self
+-            .pools
+-            .create_buffer(
+-                size.0 as i32,
+-                size.1 as i32,
+-                4 * size.0 as i32,
+-                wl_shm::Format::Argb8888,
+-            )
+-            .map_err(|err| ::std::io::Error::new(::std::io::ErrorKind::Other, err))?;
+-        let mut buf = Buffer::new(canvas, size);
+-
+         force = force || size_changed;
+ 
+-        if force {
+-            buf.memset(&self.config.background);
+-        }
+-        let report = widget.draw(
+-            &mut DrawContext {
+-                buf: &mut buf,
+-                bg: &self.config.background,
+-                force,
+-                config: &self.config,
+-            },
+-            (0, 0),
+-        )?;
++        let rendered = Self::render_buffer(&mut self.pools, &self.config, widget, size, force)?;
+ 
+-        if !size_changed && !report.full_damage && report.damage.is_empty() {
++        if !size_changed && !rendered.report.full_damage && rendered.report.damage.is_empty() {
+             return Ok(());
+         }
+ 
++        let full_damage = rendered.report.full_damage;
++        let damage = rendered.report.damage.clone();
++        let pixels = rendered.pixels;
++        let mut slot_buffer = Some(rendered.slot_buffer);
++
+         if size_changed {
+             for shell_surface in self.shell_surfaces.iter() {
+                 shell_surface.set_size(size.0 / self.config.scale, size.1 / self.config.scale);
+             }
+         }
+-        for surface in self.surfaces.iter() {
+-            slot_buffer
++        let mut buffers = Vec::with_capacity(self.surfaces.len());
++        for (idx, surface) in self.surfaces.iter().enumerate() {
++            let buffer = if idx == 0 {
++                slot_buffer.take().unwrap()
++            } else {
++                Self::copy_buffer(&mut self.pools, size, &pixels)?
++            };
++
++            buffer
+                 .attach_to(surface)
+                 .map_err(|err| ::std::io::Error::new(::std::io::ErrorKind::Other, err))?;
+-            if cfg!(feature = "damage_debug") || force || report.full_damage {
++            if cfg!(feature = "damage_debug") || force || full_damage {
+                 surface.damage_buffer(0, 0, size.0 as i32, size.1 as i32);
+             } else {
+-                for d in report.damage.iter() {
++                for d in damage.iter() {
+                     surface.damage_buffer(d.0, d.1, d.2, d.3);
+                 }
+             }
+             surface.commit();
++            buffers.push(buffer);
++        }
++        for buffer in buffers {
++            self.pools.keep_buffer(buffer);
+         }
+-        self.pools.keep_buffer(slot_buffer);
+-        self.last_damage = if force || report.full_damage {
++        self.last_damage = if force || full_damage {
+             Some(vec![(0, 0, size.0 as i32, size.1 as i32)])
+         } else {
+-            Some(report.damage)
++            Some(damage)
+         };
+         self.last_dim = size;
+         Ok(())
+Index: wlgreet-0.5.0/src/main.rs
+===================================================================
+--- wlgreet-0.5.0.orig/src/main.rs	2026-06-09 10:02:30.956708072 +0200
++++ wlgreet-0.5.0/src/main.rs	2026-06-09 10:05:46.866140584 +0200
+@@ -32,9 +32,14 @@
+     let _ = std::thread::Builder::new()
+         .name("cmd_proxy".to_string())
+         .spawn(move || loop {
+-            let cmd = rx_draw.recv().unwrap();
++            let cmd = match rx_draw.recv() {
++                Ok(cmd) => cmd,
++                Err(_) => break,
++            };
+             worker_queue.lock().unwrap().push_back(cmd);
+-            tx_pipe.write_all(&[0x1]).unwrap();
++            if tx_pipe.write_all(&[0x1]).is_err() {
++                break;
++            }
+         });
+ 
+     let mut fds = [
+Index: wlgreet-0.5.0/src/widgets/login.rs
+===================================================================
+--- wlgreet-0.5.0.orig/src/widgets/login.rs	2026-06-09 10:02:30.957018678 +0200
++++ wlgreet-0.5.0/src/widgets/login.rs	2026-06-09 10:05:46.866350981 +0200
+@@ -41,16 +41,16 @@
+         self.answer = String::new();
+     }
+ 
++    fn connect_stream(&mut self) -> Result<&mut UnixStream, Box<dyn Error>> {
++        if self.stream.is_none() {
++            let sock = env::var("GREETD_SOCK")?;
++            self.stream = Some(UnixStream::connect(sock)?);
++        }
++        Ok(self.stream.as_mut().unwrap())
++    }
++
+     fn cancel(&mut self) -> Result<(), Box<dyn Error>> {
+-        let stream = match self.stream {
+-            Some(ref mut s) => s,
+-            None => {
+-                self.stream = Some(UnixStream::connect(
+-                    env::var("GREETD_SOCK").expect("GREETD_SOCK not set"),
+-                )?);
+-                self.stream.as_mut().unwrap()
+-            }
+-        };
++        let stream = self.connect_stream()?;
+         Request::CancelSession.write_to(stream)?;
+         match Response::read_from(stream)? {
+             Response::AuthMessage { .. } => panic!("unexpected message"),
+@@ -66,6 +66,7 @@
+     }
+ 
+     fn communicate(&mut self) -> Result<(), Box<dyn Error>> {
++        let command = self.command.to_string();
+         let req = match self.mode {
+             None => Request::CreateSession {
+                 username: self.answer.to_string(),
+@@ -74,15 +75,7 @@
+                 response: Some(self.answer.to_string()),
+             },
+         };
+-        let stream = match self.stream {
+-            Some(ref mut s) => s,
+-            None => {
+-                self.stream = Some(UnixStream::connect(
+-                    env::var("GREETD_SOCK").expect("GREETD_SOCK not set"),
+-                )?);
+-                self.stream.as_mut().unwrap()
+-            }
+-        };
++        let stream = self.connect_stream()?;
+         req.write_to(stream)?;
+ 
+         match Response::read_from(stream)? {
+@@ -95,7 +88,7 @@
+             }
+             Response::Success => {
+                 Request::StartSession {
+-                    cmd: vec![self.command.to_string()],
++                    cmd: vec![command],
+                     env: Vec::new(),
+                 }
+                 .write_to(stream)?;
