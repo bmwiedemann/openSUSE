@@ -1,0 +1,25 @@
+From 96fb5f323fa3a69cee245f7e6090bb09e4a13ab9 Mon Sep 17 00:00:00 2001
+From: Bastian Germann <bage@debian.org>
+Date: Sat, 21 Nov 2026 15:05:13 +0100
+Subject: [PATCH] Work on a detached copy
+
+pypdf 7+ forbids replace_contents() on pages attached to a reader.
+---
+ pdfposter/__init__.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pdfposter/__init__.py b/pdfposter/__init__.py
+index b4cccc9..04ef680 100644
+--- a/pdfposter/__init__.py
++++ b/pdfposter/__init__.py
+@@ -252,6 +252,7 @@ def posterize(outpdf, page, mediabox, posterbox, scale, use_ArtBox=False):
+     posterbox: size secs of the resulting poster
+     scale: scale factor (to be used instead of posterbox)
+     """
++    page = copyPage(page)
+     if use_ArtBox:
+         inbox = rectangle2box(page.artBox)
+     else:
+-- 
+GitLab
+

@@ -24,6 +24,8 @@ Summary:        Scale and tile PDF images/pages to print on multiple pages
 License:        GPL-3.0-or-later
 URL:            https://pdfposter.readthedocs.io/
 Source:         https://gitlab.com/pdftools/pdfposter/-/archive/v%{version}/pdfposter-v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM pdfposter-pypdf7.patch -- fix compatibility with pypdf >= 7.0
+Patch0:         https://gitlab.com/pdftools/pdfposter/-/merge_requests/11/diffs.patch#/pdfposter-pypdf7.patch
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 BuildRequires:  python3-Sphinx
@@ -58,7 +60,11 @@ the project homepage https://pdfposter.readthedocs.io/
 HTML Documentation and examples for %{name}.
 
 %prep
-%autosetup -p1 -n pdfposter-v%{version}
+%autosetup -N -n pdfposter-v%{version}
+# pypdf >= 7 is only in Tumbleweed/Factory; Leap 16.x still has pypdf < 7
+%if 0%{?suse_version} >= 1699
+%autopatch -p1
+%endif
 sed -i '1{/\/usr\/bin/d;}' pdfposter/__init__.py pdfposter/cmd.py
 
 %build

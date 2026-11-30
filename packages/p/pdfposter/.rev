@@ -23,4 +23,14 @@
     <comment></comment>
     <requestid>1350346</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>ecfcf1fad73c2e82568b16238427a822</srcmd5>
+    <version>0.9.1</version>
+    <time>1796045210</time>
+    <user>anag_factory</user>
+    <comment>- Add pdfposter-pypdf7.patch to fix compatibility with pypdf &gt;= 7.0
+  Only applied on Tumbleweed/Factory, Leap 16.x has pypdf &lt; 7.
+</comment>
+    <requestid>1401440</requestid>
+  </revision>
 </revisionlist>
