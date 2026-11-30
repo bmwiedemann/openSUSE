@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtgraphs-everywhere-src
 %define tar_suffix %{nil}
@@ -30,7 +30,7 @@
 %global __requires_exclude qt6qmlimport\\((AerospaceHubExample|AxisHandlingExample|SurfaceGalleryExample)\\)
 #
 Name:           qt6-graphs%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        3D visualization module
 License:        GPL-3.0-only
@@ -87,9 +87,11 @@ custom items and labels
 Summary:        Qt 6 Graphs library - Development files
 Requires:       libQt6Graphs6 = %{version}
 Requires:       cmake(Qt6Gui) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6Quick3D) = %{real_version}
 Requires:       cmake(Qt6Quick3DRuntimeRender) = %{real_version}
+Requires:       cmake(Qt6QuickShapes) = %{real_version}
 Requires:       cmake(Qt6QuickWidgets) = %{real_version}
 
 %description -n qt6-graphs-devel
@@ -97,9 +99,14 @@ Development files for the Qt 6 Graphs library.
 
 %package -n qt6-graphs-private-devel
 Summary:        Non-ABI stable API for the Qt 6 Graphs Library
-Requires:       cmake(Qt6Graphs) = %{real_version}
 BuildRequires:  cmake(Qt6Quick3DPrivate) = %{real_version}
 BuildRequires:  cmake(Qt6Quick3DRuntimeRenderPrivate) = %{real_version}
+Requires:       cmake(Qt6CorePrivate) = %{real_version}
+Requires:       cmake(Qt6Graphs) = %{real_version}
+Requires:       cmake(Qt6GraphsWidgets) = %{real_version}
+Requires:       cmake(Qt6Quick3DPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick3DRuntimeRenderPrivate) = %{real_version}
+Requires:       cmake(Qt6QuickPrivate) = %{real_version}
 
 %description -n qt6-graphs-private-devel
 This package provides private headers of libQt6Graphs that do not have any
