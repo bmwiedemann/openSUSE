@@ -97,4 +97,12 @@ INTERDEPENDENT REQUESTS - please stage together:
 INTERDEPENDENT REQUESTS - please stage together with sr#1378101 (tree-sitter) and the other tree-sitter-&lt;lang&gt; requests.</comment>
     <requestid>1378113</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>fa4be0410cbf839d021556036a4781ac</srcmd5>
+    <version>0.25.0</version>
+    <time>1796045154</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.25.0: JavaScript/TypeScript grammar bindings needed by skillspector</comment>
+    <requestid>1401398</requestid>
+  </revision>
 </revisionlist>

@@ -19,7 +19,7 @@
 %define python_subpackage_only 1
 %define         _name javascript
 Name:           tree-sitter-javascript
-Version:        0.23.1
+Version:        0.25.0
 Release:        0
 Summary:        Javascript grammar for tree-sitter
 License:        MIT
