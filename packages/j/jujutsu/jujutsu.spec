@@ -95,6 +95,15 @@ BuildArch:      noarch
 %description -n %{name}-zsh-completion
 zsh command line completion support for %{name}.
 
+%package -n %{name}-nushell-completion
+Summary:        Nushell completion for %{name}
+Requires:       %{name} = %{version}
+Supplements:    (%{name} and nushell)
+BuildArch:      noarch
+
+%description -n %{name}-nushell-completion
+nushell command line completion for %{name}
+
 %prep
 %autosetup -p 1 -a 1
 
@@ -117,6 +126,10 @@ mkdir -p %{buildroot}%{_datarootdir}/fish/vendor_completions.d/
 mkdir -p %{buildroot}%{_datarootdir}/zsh/site-functions/
 %{buildroot}/%{_bindir}/%{binary_name} util completion zsh > %{buildroot}%{_datarootdir}/zsh/site-functions/_%{binary_name}
 
+# create nushell completions
+mkdir -p %{buildroot}%{_datarootdir}/nushell/vendor/autoload
+%{buildroot}/%{_bindir}/%{binary_name} util completion nushell > %{buildroot}%{_datarootdir}/nushell/vendor/autoload/%{binary_name}.nu
+
 %check
 %{buildroot}/%{_bindir}/%{binary_name} --version | grep %{version}
 rm -rf tests/contest/
@@ -135,5 +148,11 @@ rm -rf tests/contest/
 
 %files -n %{name}-zsh-completion
 %{_datarootdir}/zsh/site-functions/_%{binary_name}
+
+%files -n %{name}-nushell-completion
+%dir %{_datarootdir}/nushell
+%dir %{_datarootdir}/nushell/vendor
+%dir %{_datarootdir}/nushell/vendor/autoload
+%{_datarootdir}/nushell/vendor/autoload/%{binary_name}.nu
 
 %changelog
