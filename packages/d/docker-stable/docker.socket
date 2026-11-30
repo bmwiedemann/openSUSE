@@ -6,9 +6,15 @@ Description=Docker Socket for the API
 BindsTo=docker.service
 
 [Socket]
-# If /var/run is not implemented as a symlink to /run, you may need to
-# specify ListenStream=/var/run/docker.sock instead.
-ListenStream=/run/docker.sock
+# This socket unit only exists so that docker.socket can be managed with
+# systemctl (bsc#1210141). Docker is never socket-activated (see BindsTo
+# above) and dockerd binds /run/docker.sock itself, unlinking whatever is
+# there first. If systemd listened on /run/docker.sock too, clients that
+# connected before dockerd rebound the socket would be queued on the
+# abandoned systemd listener and hang forever (bsc#1288102). So listen on a
+# path that nothing connects to, and let /run/docker.sock only ever be
+# dockerd's own socket.
+ListenStream=/run/docker-dummy.sock
 SocketMode=0660
 SocketUser=root
 SocketGroup=docker

@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Fri Nov 27 10:00:00 UTC 2026 - Madhankumar Chellamuthu <madhankumar.chellamuthu@suse.com>
+
+- docker.socket: do not listen on /run/docker.sock. dockerd unlinks and
+  rebinds its own /run/docker.sock on startup, so clients that connected to
+  the socket created by systemd before that were never accepted and hung
+  forever (for example "docker stats" or "docker exec" run while dockerd was
+  starting). Listen on the unused /run/docker-dummy.sock instead, so early
+  clients fail immediately with "Cannot connect to the Docker daemon"
+  (bsc#1288102). The docker.socket unit is kept so that it can still be
+  managed with systemctl (bsc#1210141).
+  * docker.socket
+
+-------------------------------------------------------------------
 Thu Jun 18 02:50:21 UTC 2026 - Madhankumar Chellamuthu <madhankumar.chellamuthu@suse.com>
 
 - grpc: enforce strict path checking for incoming requests on the server
