@@ -68,4 +68,41 @@
   * remove-pytest.patch</comment>
     <requestid>1381563</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>578d6dbb09b9a55ff3aee2e462e3eb99</srcmd5>
+    <version>22.1.1</version>
+    <time>1796045255</time>
+    <user>anag_factory</user>
+    <comment>- drop dont-use-bare-python.patch, support-source-date-epoch.patch:
+  upstream
+- drop diskcache requirement
+- update to 22.1.1:
+  * BUGFIX: Exclude `glean_*_info` and `all-pings` pseudo-pings
+    from the `UNKNOWN_PING_REFERENCED` lint
+- update to 22.1.0:
+  * Rust and Rust Sym: Preserve object metric property names
+    containing dots, hyphens, or uppercase letters when
+    serializing and deserializing JSON (bug 1929903).
+  * Support `flows.yaml` files
+    (`moz://mozilla.org/schemas/glean/flows/1-0-0`), declaring
+    multi-step tasks measured as a unit over existing event
+    metrics. Flows are validated against the metrics passed to
+    the parser, with warnings for events that aren't defined in
+    any of them (`UNRESOLVED_FLOW_EVENT`) and for flows with no
+    exit events (`EMPTY_ENDS_ON`). Kotlin, Swift, and Rust output
+    gains the flow definitions to pass to Glean at initialization
+    (`GleanFlows`), and Markdown output documents flows and the
+    flows each event belongs to. Flows are passed to external
+    translators as the `flows` option (bug 2077133)
+  * Fix tests that failed when `SOURCE_DATE_EPOCH` is set in the
+    environment
+  * Add a `skip_schema_validation` option to `parse_objects` to
+    skip schema validation of input files (bug 2076540)
+  * Mark `test_logging` as requiring a web connection
+  * BUGFIX: Ensure ALL_OBJECT_CHECKS actually run against the
+    known items (bug 2088071)
+  * Reserve &quot;tags&quot; and &quot;pings&quot; as ping names. These cannot be
+    used for custom pings</comment>
+    <requestid>1401567</requestid>
+  </revision>
 </revisionlist>
