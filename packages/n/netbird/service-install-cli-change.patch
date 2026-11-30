@@ -29,8 +29,8 @@ Index: netbird/client/cmd/service_installer.go
 +
  // Common service command setup
  func setupServiceCommand(cmd *cobra.Command) error {
- 	SetFlagsFromEnvVars(rootCmd)
-@@ -147,37 +159,7 @@ var installCmd = &cobra.Command{
+ 	cmd.SetOut(cmd.OutOrStdout())
+@@ -145,37 +157,7 @@ var installCmd = &cobra.Command{
  	Use:   "install",
  	Short: "Install NetBird service",
  	RunE: func(cmd *cobra.Command, args []string) error {
@@ -42,7 +42,7 @@ Index: netbird/client/cmd/service_installer.go
 -			cmd.PrintErrf("Warning: failed to load saved service params: %v\n", err)
 -		}
 -
--		svcConfig, err := createServiceConfigForInstall()
+-		svcConfig, err := createServiceConfigForInstall(cmd)
 -		if err != nil {
 -			return err
 -		}
@@ -69,7 +69,7 @@ Index: netbird/client/cmd/service_installer.go
  	},
  }
  
-@@ -185,35 +167,7 @@ var uninstallCmd = &cobra.Command{
+@@ -183,35 +165,7 @@ var uninstallCmd = &cobra.Command{
  	Use:   "uninstall",
  	Short: "uninstalls NetBird service from system",
  	RunE: func(cmd *cobra.Command, args []string) error {
@@ -106,7 +106,7 @@ Index: netbird/client/cmd/service_installer.go
  	},
  }
  
-@@ -223,64 +177,7 @@ var reconfigureCmd = &cobra.Command{
+@@ -221,64 +175,7 @@ var reconfigureCmd = &cobra.Command{
  	Long: `Reconfigures the NetBird service with new settings without manual uninstall/install.
  This command will temporarily stop the service, update its configuration, and restart it if it was running.`,
  	RunE: func(cmd *cobra.Command, args []string) error {
@@ -123,7 +123,7 @@ Index: netbird/client/cmd/service_installer.go
 -			return fmt.Errorf("check service status: %w", err)
 -		}
 -
--		svcConfig, err := createServiceConfigForInstall()
+-		svcConfig, err := createServiceConfigForInstall(cmd)
 -		if err != nil {
 -			return err
 -		}
