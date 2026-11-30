@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Nov 29 06:28:06 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 0.5.2:
+  * Bugfixes
+    - Fix import issue when using nitrokey-sdk-py from pynitrokey
+
+-------------------------------------------------------------------
 Tue Nov 17 05:48:20 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 0.5.1:
