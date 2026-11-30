@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Nov 16 15:12:16 UTC 2026 - Goldwyn Rodrigues <rgoldwyn@suse.com>
+
+- spec: run btrfsmaintenance-refresh-cron.sh post install (bsc#1282636)
+
+-------------------------------------------------------------------
 Wed Jan 22 16:10:24 UTC 2025 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Drop rcFOO symlinks for CODE16 (PED-266).
