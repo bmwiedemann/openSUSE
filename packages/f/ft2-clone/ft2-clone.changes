@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Mon Nov 30 12:46:47 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.30
+  * Fixed: When saving a 16-bit sample as .RAW, the length was
+    halved.
+  * Fixed: When saving a sample as .WAV, the "LIST" field in the
+    header would have a wrongly set length.
+  * Fixed: When loading a stereo .MP3 file as a sample and
+    selecting either the left or right channel data for import,
+    the sample data would start at index 1 instead of 0
+    (beginning), and the very last sample point would be missing.
+
+-------------------------------------------------------------------
 Wed Nov  4 16:53:10 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2.29
