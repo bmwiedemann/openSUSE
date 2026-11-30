@@ -442,4 +442,22 @@
   * Update Aliyun OpenAPI meta data (forwarded request 1396396 from glaubitz)</comment>
     <requestid>1396402</requestid>
   </revision>
+  <revision rev="29" vrev="1">
+    <srcmd5>668efc8e390d23babc36ae51a3d66ec5</srcmd5>
+    <version>3.5.4</version>
+    <time>1796054708</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.5.4
+  * feat: support global Alibaba Cloud endpoint suffix overrides
+    by @CodeSpaceiiii in (#1499)
+  * feat: enable signature V4 for kebab-case OpenAPI commands
+    by @yndu13 in (#1491)
+  * Replace legacy OpenAPI transport with the V2 SDK
+    by @yndu13 in (#1495)
+  * Update CLI sources for v3.5.4 by @yndu13 in (#1503)
+  * Prepare the v3.5.4 release by @yndu13 in (#1504)
+  * fix: recover the v3.5.4 release workflow by @yndu13 in (#1506)
+  * Update Aliyun OpenAPI meta data (forwarded request 1400779 from glaubitz)</comment>
+    <requestid>1401691</requestid>
+  </revision>
 </revisionlist>
