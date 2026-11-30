@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Mail-Mbox-MessageParser
 #
-# Copyright (c) 2018 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -12,29 +12,31 @@
 # license that conforms to the Open Source Definition (Version 1.9)
 # published by the Open Source Initiative.
 
-# Please submit bugfixes or comments via http://bugs.opensuse.org/
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
 
+%define cpan_name Mail-Mbox-MessageParser
 Name:           perl-Mail-Mbox-MessageParser
 Version:        1.5111
 Release:        0
-%define cpan_name Mail-Mbox-MessageParser
-Summary:        Fast and Simple Mbox Folder Reader
 License:        GPL-2.0-or-later
-Group:          Development/Libraries/Perl
-Url:            http://search.cpan.org/dist/Mail-Mbox-MessageParser/
+Summary:        Fast and simple mbox folder reader
+URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/D/DC/DCOPPIT/%{cpan_name}-%{version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  perl
 BuildRequires:  perl-macros
-BuildRequires:  perl(File::Path) >= 2.080000
+BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.36
+BuildRequires:  perl(File::Path) >= 2.08
+BuildRequires:  perl(File::Slurper)
 BuildRequires:  perl(FileHandle::Unget)
 BuildRequires:  perl(Test::Compile)
 BuildRequires:  perl(Text::Diff)
 BuildRequires:  perl(UNIVERSAL::require)
+BuildRequires:  perl(URI::Escape)
 Requires:       perl(FileHandle::Unget)
 %{perl_requires}
 
@@ -61,15 +63,16 @@ sophisticated parsing, use Mail::MboxParser (which is based on this module)
 or Mail::Box.
 
 %prep
-%setup -q -n %{cpan_name}-%{version}
-find . -type f ! -name \*.pl -print0 | xargs -0 chmod 644
+%autosetup -n %{cpan_name}-%{version} -p1
+
+find . -type f ! -path "*/t/*" ! -name "*.pl" ! -path "*/bin/*" ! -path "*/script/*" ! -path "*/scripts/*" ! -name "configure" -print0 | xargs -0 chmod 644
 
 %build
-%{__perl} Makefile.PL INSTALLDIRS=vendor
-%{__make} %{?_smp_mflags}
+PERL_USE_UNSAFE_INC=1 perl Makefile.PL INSTALLDIRS=vendor
+%make_build
 
 %check
-%{__make} test
+make test
 
 %install
 %perl_make_install
@@ -77,7 +80,6 @@ find . -type f ! -name \*.pl -print0 | xargs -0 chmod 644
 %perl_gen_filelist
 
 %files -f %{name}.files
-%defattr(-,root,root,755)
 %doc anonymize_mailbox CHANGES README TODO
 %license LICENSE
 
