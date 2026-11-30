@@ -1,4 +1,111 @@
 -------------------------------------------------------------------
+Mon Nov 23 14:31:32 UTC 2026 - Witek Bedyk <witold.bedyk@suse.com>
+
+- Update to version 0.29.1
+  * Security:
+    Require building with Go 1.27.3 to fix vulnerabilities in
+      net/http, net/textproto, mime/multipart, crypto/tls,
+      crypto/x509 and html/template. crypto/x509 now rejects the
+      compromised eMudhra intermediates on hosts with an outdated
+      CA store.
+    CVE-2026-97032: Bump golang.org/x/net to v0.61.0 to fix HTTP/2
+                    server crash due to HPACK encoder race
+                    (bsc#1287443)
+    CVE-2026-78663: Bump golang.org/x/net to v0.61.0 to fix double
+                    flow control refund on HTTP/2 server streams
+                    (bsc#1287106)
+    CVE-2026-78660: Bump golang.org/x/net to v0.61.0 to fix
+                    malformed framing-related headers handling
+                    (bsc#1287066)
+    CVE-2026-78659: Bump golang.org/x/net to v0.61.0 to fix HTTP/2
+                    server memory exhaustion due to Trailer headers
+                    (bsc#1286981)
+    CVE-2026-78669: Bump golang.org/x/net to v0.61.0 to fix
+                    excessive CPU consumption from repeated initial
+                    window changes (bsc#1285371)
+  * Bugfixes:
+    Update cel-go to v0.32.0, now imported from cel.dev/cel-go
+    Update client_golang to v1.25.0, common to v0.72.1 and brotli
+      to v1.2.6
+
+- Upgrade to version 0.29.0
+  * Security:
+    CVE-2026-33814: Bump golang.org/x/net to v0.59.0 to fix
+                    infinite loop in HTTP/2 transport when given
+                    bad SETTINGS_MAX_FRAME_SIZE (bsc#1265709)
+    CVE-2026-56852: Bump golang.org/x/text to version 0.42.0 to fix
+                    infinite loop on truncated/invalid UTF-8 input
+                    (bcs#1272110)
+    CVE-2026-84445: Bump google.golang.org/grpc to version 1.84.0
+                    to fix DoS via crash due to missing
+                    ':authority' and 'Host' headers in gRPC-Go xDS
+                    servers (bsc#1278841)
+    CVE-2026-84303: Bump google.golang.org/grpc to version 1.84.0
+                    to prevent bypass of authorization policies via
+                    mixed-case or canonical-case (bsc#1279266)
+  * Changes:
+    Reduce log noise
+    Fail if prober config contains invalid value
+  * Features:
+    Add websocket connection prober
+    Add probe timeout metric
+    Add tcp and unix prober metric for tls_cipher_info
+    Add CRL certificate revocation checking
+  * Enhancements:
+    prober: Handle single and double encoded target parameter
+    prober: Randomize ICMP echo identifier to avoid SNAT session
+            collision
+  * Bugfixes:
+    Make HTTP scheme parsing case-insensitive
+    Return on grpc.NewClient error and propagate probe context
+    prober/unix: Return the TLS-config error instead of a nil error
+  
+
+- Upgrade to version 0.28.0
+  * Breaking changes:
+    The --log.prober flag behavior has changed. The scrape probe
+      logger is now an independent logger. Please review the
+      README.md and adjust configurations as needed.
+    Log leveling has been improved for several prober modules.
+      Changes include logging errors at ERROR level instead of
+      INFO, and adjusting many prober logs from INFO to DEBUG
+      level. To see more detailed probe logs, set
+      --log.prober=debug.
+  * Changes:
+    Make default HTTP User-Agent compliant with RFC9110 (now
+      Blackbox-Exporter/<version>)
+    Config is not reloaded if the file content didn't change when
+      using all reload methods
+  * Features:
+    Support HTTP/3 (QUIC) prober
+    Add support for configuring gRPC metadata in gRPC prober
+    Implement byte matching in TCP query responses
+    Add a new type of probe using unix domain sockets
+    Support config reload automatically - feature flag
+      config.enable-auto-reload, config.auto-reload-interval
+  * Bugfixes:
+    Fix retrieving probe logs by target name when probed by
+      multiple modules
+    Fix error handling in auto-reload config case
+    Fix debug param log output work regardless of log level
+
+- Upgrade to version 0.27.0
+  * Features:
+    Support matching JSON body with CEL expressions
+  * Bugfixes:
+    Fix condition when local dns lookup should happen
+    Stop scrape logger spam
+  * Security:
+    CVE-2026-63209: Bump github.com/prometheus/client_golang to
+                    version 1.22.0 isolate and remove dependency on
+                    the vulnerable klauspost/compress library
+                    (bsc#1283599)
+    CVE-2026-116591: Bump github.com/prometheus/client_golang to
+                     version 1.22.0 isolate and remove dependency
+                     on the vulnerable klauspost/compress library
+                     (bsc#1288538)
+
+-------------------------------------------------------------------
 Mon Sep 28 10:22:54 UTC 2026 - Witek Bedyk <witold.bedyk@suse.com>
 
 - CVE-2026-84304: Fix heap memory exhaustion (OOM) via HTTP/2 DATA

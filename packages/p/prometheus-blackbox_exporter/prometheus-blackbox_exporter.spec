@@ -17,7 +17,7 @@
 
 
 Name:           prometheus-blackbox_exporter
-Version:        0.26.0
+Version:        0.29.1
 Release:        0
 Summary:        Prometheus blackbox prober exporter
 License:        Apache-2.0
@@ -27,9 +27,9 @@ Source0:        https://github.com/prometheus/blackbox_exporter/archive/refs/tag
 Source1:        vendor.tar.gz
 Source2:        prometheus-blackbox_exporter.service
 BuildRequires:  fdupes
+BuildRequires:  go1.27 >= 1.27.3
 BuildRequires:  golang-github-prometheus-promu >= 0.17.0
 BuildRequires:  libcap-progs
-BuildRequires:  golang(API) >= 1.23
 %{?systemd_ordering}
 Requires(pre):  user(prometheus)
 Requires(pre):  group(prometheus)
