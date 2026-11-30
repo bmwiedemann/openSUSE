@@ -1,4 +1,172 @@
 -------------------------------------------------------------------
+Sat Nov 28 13:46:39 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.2.3:
+  Large update with lots of features, please check the release
+  notes for descriptions and examples
+  https://github.com/gruntwork-io/terragrunt/releases/tag/v1.2.3
+  * Features
+    - feat: add outputs block on units behind outputs-block
+      experiment in #7264
+    - feat: Config rewrite merge in #7408
+    - feat: Adding values block in #7405
+    - feat: add path variable behind path-variable experiment in
+      #7397
+  * Bug Fixes
+    - fix(fileset): return matches for non-canonical patterns in
+      #7254
+    - fix: Reading a dependency whose config_path names a config
+      file during discovery in #7332
+    - fix: Fixing auto-init detection in #7291
+    - fix: Keying the parse store on the environment and discarded
+      output in #7311
+    - fix: Fixing stack output with a digit leading the address in
+      #7358
+    - fix: Fixing -detailed-exitcode ignored error in #7359
+    - fix: Keeping space-separated flag values next to their flag
+      in #7366
+    - fix: Printing numbers in full in render --format json in
+      #7361
+    - fix: Fixing info print so it shows terraform_binary value in
+      #7360
+    - fix: Matching errors blocks in declaration order in #7367
+    - fix: Showing an empty array instead of null for empty
+      --show-config-path results in #7363
+    - fix: Quoting object keys named for in generated HCL in #7364
+    - fix: escape template directives in map and list inputs in
+      #7314
+    - fix: include terragrunt.hcl.json in discovery's default
+      config filenames in #6910
+    - fix: Counting split -var and -var-file in hcl validate
+      --inputs in #7365
+    - fix: Rejecting ambiguous default unit configs where a unit is
+      loaded in #7386
+    - fix: Decoding attributes that read dependency outputs in the
+      run of the config rewrite in #7329
+    - fix: Fixing dag graph expression hang in #7400
+    - fix: Reading terragrunt.hcl before terragrunt.hcl.json in
+      #7404
+    - fix: Fixing --destroy-dependencies-check panic in #7417
+    - fix: Running CAS ls-remote outside the working directory
+      repository in #7420
+  * Performance
+    - perf: Allocating the Terragrunt function table at its final
+      size in #7327
+    - perf: Removing marks while converting cty values to Go maps
+      in #7326
+    - perf: Reading prepared configs through the parse store in
+      #7312
+    - perf: Skip the tofu version probe for commands that never run
+      tofu in #7352
+    - perf: Evaluating included files once per unit in the config
+      rewrite in #7316
+    - perf: Scanning included files for dependency blocks once in
+      the config rewrite in #7318
+    - perf: Building the exposed include variable from the parse
+      store in the config rewrite in #7325
+    - perf: Leaving the locals of merged includes unconverted in
+      the config rewrite in #7328
+    - perf: Reading dependencies in the discovery pipeline in #7339
+    - perf: Traversing dependencies from what the discovery
+      pipeline read in #7340
+    - perf: Running the discovery pipeline for discoveries with Git
+      filters in #7341
+    - perf: Finding dependents from links in the discovery pipeline
+      in #7354
+    - perf: Adding auth-provider-cache experiment in #7395
+    - perf: Parsing the components found in Git worktrees on the
+      workers of the discovery pipeline in #7368
+    - perf: Discovery pipeline cutover in #7378
+    - perf: Avoiding some wasted work in worktree stack comparison
+      in #7380
+    - perf: Checks inodes before checking metadata for a hardlink
+      match fast path in #7406
+  * Documentation
+    - docs: updating changelog category order in #7301
+    - docs: Addressing some changelog gaps for v1.2.2 in #7302
+    - docs: clean up released version gates for v1.2.2 in #7303
+    - docs: Addressing variables block docs feedback in #7315
+    - docs: Moving the path and directory HCL function docs to
+      their own pages in #7343
+    - docs: HCL unit blocks data files in #7317
+    - docs: Moving include, locals, and dependency HCL block docs
+      to their own pages in #7333
+    - docs: Moving over the remaining functions to data files in
+      #7347
+    - docs: Writing code block titles into fences in the Markdown
+      pages in #7357
+    - docs: Fixing docs build in #7376
+    - docs: Fixing terraform.source reference in unit docs in #7379
+    - docs: Adding v1.2.3 performance improvement summary in #7402
+    - docs: Fixing changelog README.md skip in #7403
+    - docs: Shoring up Azure/GCP examples in #7418
+    - docs: Cleaning up v1.2.3 changelog in #7430
+  * Tests
+    - test: Update SSH tests so they ignore SSH config in #7375
+    - test: Testing the backend bootstrap creation guard in memory
+      in #7372
+  * Chores
+    - chore(deps): bump sigstore/cosign-installer from 4.1.2 to
+      4.1.3 in #7296
+    - chore(deps): bump mikepenz/action-junit-report from 6.6.1 to
+      6.7.0 in #7295
+    - chore: Adding missing discussions for experiments in #7309
+    - chore: add weekly RFC feedback request to Discord in #7306
+    - chore(deps): bump fast-xml-parser and @aws-sdk/xml-builder in
+      #7304
+    - chore: Making it easier to share one-off test builds in #7310
+    - chore(deps): bump jdx/mise-action from 5.2.2 to 5.2.6 in
+      #7294
+    - chore(deps): bump the go-dependencies group with 8 updates in
+      #7297
+    - chore: Updating the OpenTofu/Terraform compatibility table in
+      #7321
+    - chore: Serialize git worktree remove during worktree cleanup
+      in #7299
+    - chore: Adding automated PR release retarget in #7305
+    - chore: Removing dependency on localhost DNS resolution in
+      tests in #7345
+    - chore: Take the tofu version probe out of TerragruntOptions
+      in #7350
+    - chore: Bump OpenTofu to v1.13.9 in #7370
+    - chore: Detect the default tofu binary outside
+      TerragruntOptions in #7351
+    - chore: Drop the removed exec argument from the prepare test
+      in #7371
+    - chore: Dropping vendored tests of replaced functions in #7362
+    - chore: Running the Azure live example in CI in #7381
+    - chore: Tests leave no fixture caches in #7377
+    - chore: Adding empty-dependency-outputs experiment in #7331
+    - chore(deps): bump jdx/mise-action from 5.2.6 to 5.2.7 in
+      #7389
+    - chore(deps): bump mikepenz/action-junit-report from 6.7.0 to
+      6.7.1 in #7390
+    - chore(deps): bump docker/setup-docker-action from 5.6.0 to
+      5.7.0 in #7391
+    - chore(deps): bump peter-evans/create-pull-request from 8.1.1
+      to 8.1.3 in #7392
+    - chore(deps): bump the js-dependencies group across 1
+      directory with 6 updates in #7394
+    - chore: Adding the discovery pipeline for the walk and parse
+      phases in #7313
+    - chore(deps): bump the go-dependencies group with 20 updates
+      in #7393
+    - chore: Bumping @astrojs/node to 11.1.13 in #7387
+    - chore: add gcp live integration test in #7396
+    - chore: Adding automated benchmarks in #7385
+    - chore: Isolate find Git filter subtests in #7388
+    - chore: Break run command inheritance in #7346
+    - chore: Creating draft release creation workflow in #7374
+    - chore: Updating benchmark comment headline in #7398
+    - chore: Parsing units with the config rewrite in #7330
+    - chore: Bump Terraform to v1.17.2 in #7412
+    - chore: Replacing invalid remote download integration tests
+      with a venv unit test in #7416
+  * Other Changes
+    - strict: Rendering cas-source-inside-stack warnings as
+      diagnostics in #7336
+
+-------------------------------------------------------------------
 Fri Nov 13 06:06:51 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.2.2:
