@@ -1,7 +1,7 @@
 #
 # spec file for package soapy-sdr
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC
 # Copyright (c) 2017-2025, Martin Hauke <mardnh@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
@@ -17,15 +17,15 @@
 #
 
 
-%define sover 0_8-3
+%define sover 0_9
 Name:           soapy-sdr
-Version:        0.8.1+git20250223.6e99da1
+Version:        0.9.0
 Release:        0
 Summary:        Vendor and platform neutral SDR support library
 License:        BSL-1.0
 Group:          Development/Libraries/C and C++
 URL:            https://github.com/pothosware/SoapySDR.git
-Source:         %{name}-%{version}.tar.xz
+Source:         SoapySDR-%{name}-%{version}.tar.gz
 BuildRequires:  boost-devel
 BuildRequires:  cmake
 BuildRequires:  doxygen
@@ -65,7 +65,7 @@ This subpackage contains libraries and header files for developing
 applications that want to make use of libSoapySDR.
 
 %prep
-%autosetup -p1 -n %{name}-%{version}
+%autosetup -p1 -n SoapySDR-%{name}-%{version}
 
 %build
 %cmake \
