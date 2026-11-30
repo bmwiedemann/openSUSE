@@ -287,4 +287,41 @@ Looking forward to any feedback!</comment>
     <comment>1</comment>
     <requestid>1393030</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>0717fbf9b3fd2775d4468b4ca6a5a77b</srcmd5>
+    <version>1.1.5</version>
+    <time>1796054701</time>
+    <user>anag_factory</user>
+    <comment>- update to version 1.1.5:
+  * Introduce scx_rustsched: a framework to implement sched_ext
+    schedulers entirely in Rust.
+  * Introduce scx_reevdf: the fair.c EEVDF kernel scheduler
+    rewritten entirely in Rust.
+  * Add scxtui: a TUI and scxctl-compatible CLI for scx.service
+    with scheduler catalog and profile support.
+  * Rework scx_bpfland as an EEVDF-like scheduler with per-CPU
+    EDQs.
+  * Rebuild scx_mlfq on per-LLC vtime DSQs with eight feedback
+    levels.
+  * Update scx_flow to 5.2.22 with per-LLC vtime DSQs and CPU
+    burst penalties.
+  * Remove deprecated scx_rustland framework and schedulers;
+    move scx_tickless to experimental.
+  * Sync with kernel sched_ext/for-7.5 and sched_ext/for-next.
+  * Improvements and bug fixes across scx_lavd, scx_cake,
+    scx_eevdf, scx_mitosis, scx_layered, and scx_p2dq.
+  * Update Cargo dependencies and libbpf.
+- drop libbpf-add-128-bit-integer-types.patch (upstream)
+
+- Add libbpf-add-128-bit-integer-types.patch: backport libbpf commit
+  f90a9c487d75 to the vendored libbpf-sys 1.7.0 copy. Fix aarch64
+  builds against Linux 7.3 UAPI headers, which require __u128.
+- Refresh the patched header's Cargo checksum, retaining all other
+  vendor checksums.
+
+  * scx_lavd: Latency-Aware Task Placement
+    --direct-dispatch
+  * scx_flash: Introduce</comment>
+    <requestid>1401646</requestid>
+  </revision>
 </revisionlist>

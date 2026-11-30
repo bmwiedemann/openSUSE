@@ -20,7 +20,7 @@
 %define libbpf_min_ver 1.4
 %define llvm_min_ver 17
 Name:           scx
-Version:        1.1.4
+Version:        1.1.5
 Release:        0
 Summary:        Sched_ext CPU schedulers
 License:        GPL-2.0-only
@@ -44,7 +44,9 @@ BuildRequires:  pkgconfig(systemd)
 ExclusiveArch:  %{rust_tier1_arches}
 
 %description
-sched_ext is a Linux kernel feature which enables implementing kernel thread schedulers in BPF and dynamically loading them. This package contains various scheduler implementations and support utilities.
+sched_ext is a Linux kernel feature which enables implementing kernel thread
+schedulers in BPF and dynamically loading them. This package contains various
+scheduler implementations and support utilities.
 
 %package devel
 Summary:        Development files for sched-ext
