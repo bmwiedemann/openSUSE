@@ -1407,4 +1407,18 @@
    see /usr/share/doc/packages/perl-CPAN-Perl-Releases/Changes</comment>
     <requestid>1393908</requestid>
   </revision>
+  <revision rev="173" vrev="1">
+    <srcmd5>4876ff66e6458bcc6ac16378cb02d6f9</srcmd5>
+    <version>5.202.611.190</version>
+    <time>1796045230</time>
+    <user>anag_factory</user>
+    <comment>- updated to 5.202.611.190 (5.20261119)
+   see /usr/share/doc/packages/perl-CPAN-Perl-Releases/Changes
+   version 5.20261119 at 2026-11-19 11:40:05 +0000
+     Change: 84695f9f94e7ea11a7b1865978900e0485601e83
+     Author: Chris 'BinGOs' Williams &lt;chris@bingosnet.co.uk&gt;
+     Date : 2026-11-19 11:40:05 +0000
+       Updated for v5.45.5</comment>
+    <requestid>1401455</requestid>
+  </revision>
 </revisionlist>
