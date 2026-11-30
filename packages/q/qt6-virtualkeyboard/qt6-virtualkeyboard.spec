@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtvirtualkeyboard-everywhere-src
 %define tar_suffix %{nil}
@@ -27,7 +27,7 @@
 %endif
 #
 Name:           qt6-virtualkeyboard%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Framework for writing or integrating input methods and engines for Qt 6
 License:        GPL-3.0-only
@@ -85,7 +85,10 @@ Development files for the Qt 6 VirtualKeyboard library.
 %package -n qt6-virtualkeyboard-private-devel
 Summary:        Non-ABI stable API for the Qt 6 VirtualKeyboard library
 Requires:       cmake(Qt6CorePrivate) = %{real_version}
+Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6GuiPrivate) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6VirtualKeyboard) = %{real_version}
 
 %description -n qt6-virtualkeyboard-private-devel
@@ -107,6 +110,7 @@ Summary:        Development files for the Qt 6 HunspellInputMethod library
 Requires:       libQt6HunspellInputMethod6 = %{version}
 Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6VirtualKeyboard) = %{real_version}
+Requires:       cmake(Qt6VirtualKeyboardPrivate) = %{real_version}
 # Renamed in 6.2.0
 Provides:       qt6-hunspellinputmethod-devel = 6.2.0
 Obsoletes:      qt6-hunspellinputmethod-devel < 6.2.0
@@ -125,6 +129,8 @@ QML module implementation for qtvirtualkeyboard.
 Summary:        Development files for the Qt 6 VirtualKeyboardQml library
 Requires:       libQt6VirtualKeyboardQml6 = %{version}
 Requires:       cmake(Qt6Gui) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6VirtualKeyboard) = %{real_version}
 
 %description -n qt6-virtualkeyboardqml-private-devel
