@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define short_name qtlottie
 %define tar_name qtlottie-everywhere-src
@@ -28,7 +28,7 @@
 %endif
 #
 Name:           qt6-lottie%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        QML API for rendering graphics and animation
 # LICENSE.GPL3-EXCEPT only applies to the conan recipe which is not used
@@ -77,6 +77,10 @@ This package provides the Qt 6 lottie library.
 Summary:        Qt 6 Lottie library - Development files
 Requires:       libQt6Lottie6 = %{version}
 Requires:       qt6-lottie = %{version}
+Requires:       cmake(Qt6Gui) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
+Requires:       cmake(Qt6QuickVectorImage) = %{real_version}
 
 %description -n qt6-lottie-devel
 Development files for the Qt 6 Lottie library.
@@ -102,7 +106,10 @@ This library does not have any ABI or API guarantees.
 Summary:        Qt 6 LottieVectorImageGeneratorPrivate library - Development files
 Requires:       libQt6LottieVectorImageGenerator6 = %{version}
 Requires:       cmake(Qt6Lottie) = %{real_version}
-Requires:       cmake(Qt6QuickVectorImageGeneratorPrivate) = %{real_version}
+Requires:       cmake(Qt6LottieVectorImageHelpers) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
+Requires:       cmake(Qt6QuickShapes) = %{real_version}
+Requires:       cmake(Qt6QuickTimeline) = %{real_version}
 
 %description -n qt6-lottievectorimagegenerator-private-devel
 Development files for the Qt 6 LottieVectorImageGeneratorPrivate private library.
@@ -118,7 +125,7 @@ This library does not have any ABI or API guarantees.
 %package -n qt6-lottievectorimagehelpers-private-devel
 Summary:        Qt 6 LottieVectorImageHelpers library - Development files
 Requires:       libQt6LottieVectorImageHelpers6 = %{version}
-Requires:       cmake(Qt6Lottie) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 
 %description -n qt6-lottievectorimagehelpers-private-devel
 Development files for the Qt 6 LottieVectorImageHelpers private library.
