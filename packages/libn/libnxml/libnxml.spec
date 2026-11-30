@@ -2,6 +2,7 @@
 # spec file for package libnxml
 #
 # Copyright (c) 2017 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 Andreas Stieger <Andreas.Stieger@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -12,34 +13,24 @@
 # license that conforms to the Open Source Definition (Version 1.9)
 # published by the Open Source Initiative.
 
-# Please submit bugfixes or comments via http://bugs.opensuse.org/
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
 
 %define soname 0
 Name:           libnxml
-Version:        0.18.3
+Version:        0.18.6
 Release:        0
 Summary:        XML Parsing Library
-License:        LGPL-2.1+
-Group:          Development/Libraries/C and C++
-Url:            http://www.autistici.org/bakunin/codes.php
-Source:         http://www.autistici.org/bakunin/libnxml/libnxml-%{version}.tar.gz
+License:        LGPL-2.1-or-later
+URL:            https://github.com/bakulf/libnxml
+Source:         https://github.com/bakulf/libnxml/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        baselibs.conf
-Patch1:         libnxml-curl_compat.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
-BuildRequires:  gcc
-BuildRequires:  glibc-devel
 BuildRequires:  libtool
-BuildRequires:  make
 BuildRequires:  pkgconfig
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
-%if 0%{?suse_version} == 0 || 0%{?suse_version} >= 1030
-BuildRequires:  libcurl-devel
-%else
-BuildRequires:  curl-devel
-%endif
+BuildRequires:  pkgconfig(libcurl)
 
 %description
 nXML is a C library for parsing, writing and creating XML 1.0 and 1.1 files or
@@ -48,53 +39,50 @@ streams. It supports UTF-8, UTF-16BE and UTF-16LE, UCS-4 (1234, 4321, 2143,
 
 %package -n libnxml%{soname}
 Summary:        XML Parsing Library
-Group:          System/Libraries
 
 %description -n libnxml%{soname}
 nXML is a C library for parsing, writing and creating XML 1.0 and 1.1 files or
 streams. It supports UTF-8, UTF-16be and UTF-16le, UCS-4 (1234, 4321, 2143,
 2312).
 
-%package -n libnxml-devel
-Summary:        XML Parsing Library
-Group:          Development/Libraries/C and C++
-Requires:       libnxml%{soname} = %{version}-%{release}
-%if 0%{?suse_version} == 0 || 0%{?suse_version} >= 1030
-Requires:       libcurl-devel
-%else
-Requires:       curl-devel
-%endif
+This package contains the shared library.
 
-%description -n libnxml-devel
+%package devel
+Summary:        XML Parsing Library
+Requires:       libnxml%{soname} = %{version}
+
+%description devel
 nXML is a C library for parsing, writing and creating XML 1.0 and 1.1 files or
 streams. It supports UTF-8, UTF-16be and UTF-16le, UCS-4 (1234, 4321, 2143,
 2312).
 
+This package contains the files needed to develop using %{name}.
+
 %prep
-%autosetup -p0
+%autosetup -p1
 
 %build
-export CFLAGS="%{optflags} -fno-strict-aliasing"
-export CPPFLAGS="$CFLAGS"
-%configure --disable-static
-make %{?_smp_mflags}
+autoreconf -fiv
+%configure \
+	--disable-static \
+	%{nil}
+%make_build
 
 %install
 %make_install
-
 find %{buildroot} -type f -name "*.la" -delete -print
 
-%post   -n libnxml%{soname} -p /sbin/ldconfig
-%postun -n libnxml%{soname} -p /sbin/ldconfig
+%check
+%make_build test
+
+%ldconfig_scriptlets -n libnxml%{soname}
 
 %files -n libnxml%{soname}
-%defattr(-,root,root)
-%doc README AUTHORS COPYING NEWS ChangeLog
-%{_libdir}/libnxml.so.%{soname}
-%{_libdir}/libnxml.so.%{soname}.*
+%license COPYING
+%doc README AUTHORS ChangeLog
+%{_libdir}/libnxml.so.%{soname}{,.*}
 
-%files -n libnxml-devel
-%defattr(-,root,root)
+%files devel
 %{_includedir}/nxml.h
 %{_libdir}/libnxml.so
 %{_libdir}/pkgconfig/nxml.pc

@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Nov  6 17:58:33 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- update to 0.18.6:
+  * CVE-2026-123202: stack buffer overflow in XML name parsing
+    (boo#1289612)
+- modernize spec file 
+- drop libnxml-curl_compat.patch
+
+-------------------------------------------------------------------
 Thu Feb 29 18:26:54 UTC 2024 - pgajdos@suse.com
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated
