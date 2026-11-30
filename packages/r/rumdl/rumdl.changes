@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Nov 29 06:17:07 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.3.9:
+  * Fixed
+    - MD010: preserve recipe tabs across fence language aliases
+      (7214829)
+    - MD001: preserve ExDoc admonitions and tabs when enabled
+      (4442a15)
+    - config: preserve unset enable in configuration output
+      (03f7391)
+
+-------------------------------------------------------------------
 Sat Nov 28 11:17:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.3.8:
