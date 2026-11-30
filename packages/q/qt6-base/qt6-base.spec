@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtbase-everywhere-src
 %define tar_suffix %{nil}
@@ -30,7 +30,7 @@
 %global with_gles 1
 %endif
 Name:           qt6-base%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 core components (Core, Gui, Widgets, Network...)
 # Legal: qtpaths is BSD-3-Clause
@@ -39,9 +39,6 @@ URL:            https://www.qt.io
 Source0:        https://download.qt.io/official_releases/qt/%{short_version}/%{real_version}%{tar_suffix}/submodules/%{tar_name}-%{real_version}%{tar_suffix}.tar.xz
 Source99:       qt6-base-rpmlintrc
 # Patches 0-100 are upstream patches #
-Patch0:         build_with_md4c_0_6_0.patch
-Patch1:         6.12.0_Fix_touchpad_scrolling.patch
-Patch2:         CVE-2026-105924-qtbase-6.12.diff
 # Patches 100-200 are openSUSE and/or non-upstream(able) patches #
 # No need to pollute the library dir with object files, install them in the qt6 subfolder
 Patch100:       0001-CMake-Install-objects-files-into-ARCHDATADIR.patch
@@ -328,7 +325,6 @@ Development files for the Qt 6 GUI libraries.
 %package -n qt6-gui-private-devel
 Summary:        Non-ABI stable API for the Qt 6 GUI libraries
 Requires:       libQt6Gui6 = %{version}
-Requires:       qt6-kmssupport-private-devel = %{version}
 Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6DeviceDiscoverySupportPrivate) = %{real_version}
 Requires:       cmake(Qt6EglFSDeviceIntegrationPrivate) = %{real_version}
@@ -336,6 +332,7 @@ Requires:       cmake(Qt6EglFsKmsSupportPrivate) = %{real_version}
 Requires:       cmake(Qt6FbSupportPrivate) = %{real_version}
 Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6InputSupportPrivate) = %{real_version}
+Requires:       cmake(Qt6KmsSupportPrivate) = %{real_version}
 Requires:       cmake(Qt6OpenGLPrivate) = %{real_version}
 Requires:       pkgconfig(xkbcommon)
 
@@ -551,6 +548,7 @@ Summary:        Non-ABI stable API for the Qt 6 WaylandClient library
 Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6GuiPrivate) = %{real_version}
 Requires:       cmake(Qt6WaylandClient) = %{real_version}
+Requires:       cmake(Qt6WaylandGlobalPrivate) = %{real_version}
 Requires:       pkgconfig(wayland-client)
 
 %description -n qt6-waylandclient-private-devel

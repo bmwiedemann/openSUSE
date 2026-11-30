@@ -771,4 +771,12 @@
     <comment>- Update qt6-waylandclient-private-devel dependencies</comment>
     <requestid>1394769</requestid>
   </revision>
+  <revision rev="90" vrev="1">
+    <srcmd5>b8b2a2d56cc676155770430e96d92467</srcmd5>
+    <version>6.12.1</version>
+    <time>1796045066</time>
+    <user>anag_factory</user>
+    <comment>Qt 6.12.1</comment>
+    <requestid>1400944</requestid>
+  </revision>
 </revisionlist>

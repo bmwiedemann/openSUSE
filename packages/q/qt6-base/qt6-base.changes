@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Nov 24 13:37:00 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.12.1
+  https://www.qt.io/blog/qt-6.12.1-released
+- Drop patches:
+  * CVE-2026-105924-qtbase-6.12.diff
+  * 6.12.0_Fix_touchpad_scrolling.patch
+  * build_with_md4c_0_6_0.patch
+
+-------------------------------------------------------------------
 Tue Nov  3 19:09:02 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update qt6-waylandclient-private-devel dependencies
