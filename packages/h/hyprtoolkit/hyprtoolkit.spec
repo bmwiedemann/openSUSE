@@ -16,10 +16,10 @@
 #
 
 
-%define sover 6
+%define sover 7
 %define libname lib%{name}%{sover}
 Name:           hyprtoolkit
-Version:        0.6.0
+Version:        0.7.0
 Release:        0
 Summary:        A C++ GUI toolkit for native Wayland applications
 License:        BSD-3-Clause

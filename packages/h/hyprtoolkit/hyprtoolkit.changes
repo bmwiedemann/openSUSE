@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Sat Nov 28 17:33:01 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
+
+- Update to 0.7.0:
+  * core/wayland: don't bind globals above the advertised version
+  * core/wayland: emulate the left mouse button from wl_touch
+  * core/wayland: pass Home and End through as non-character keys
+  * core: fail the backend gracefully when there is no drm fd
+  * core: only scale non-zero window sizes
+  * core: release client proxies before the display disconnects
+  * element/combobox: simplify combobox layout so auto size works
+  * element/slider: make the label configurable
+  * element/text: only re-render when the box affects the texture
+  * element/textbox: add focused()
+  * input: add back and forward mouse buttons
+  * layout: increment used space when an element must be shrunk or grown
+  * layout: limit child size to the parent size
+  * layout: report parent size to children correctly in preferred size
+  * layout: use gap when shrinking elements
+  * opengl: fix rounding artifacts
+  * platform: set default cursor before updating focus
+  * system/icons: search a theme's dirs across all base dirs
+  * tests: add simple layer test
+  * wayland: bind only the first wl_seat
+  * window: add a window-wide mouse button event
+  * window: don't wrap a null swapchain buffer
+  * window: keep repositions of elements without a parent
+  * window: keep repositions scheduled during a reposition pass
+  * window: preserve fractional drawable bounds during layout
+
+-------------------------------------------------------------------
 Thu Sep 10 13:13:06 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
 
 - Update to 0.6.0:
