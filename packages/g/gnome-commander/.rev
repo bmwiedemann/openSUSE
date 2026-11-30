@@ -437,4 +437,19 @@
   do.</comment>
     <requestid>1400551</requestid>
   </revision>
+  <revision rev="29" vrev="1">
+    <srcmd5>1e9208b308a0d9f617c15ea204415bf7</srcmd5>
+    <version>2.2.4</version>
+    <time>1796045301</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 2.2.4:
+  * This release fixes the following bugs:
+    + Strings for screen readers related to file list selection weren’t
+      translatable
+    + Made documentation files part of the portable builds
+    + Broken window icons on X11 sessions
+    + “Too many open files” crash due to a memory leak
+  * Updated translations.</comment>
+    <requestid>1401574</requestid>
+  </revision>
 </revisionlist>

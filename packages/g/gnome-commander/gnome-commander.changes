@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Nov 26 12:09:17 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 2.2.4:
+  * This release fixes the following bugs:
+    + Strings for screen readers related to file list selection weren’t
+      translatable
+    + Made documentation files part of the portable builds
+    + Broken window icons on X11 sessions
+    + “Too many open files” crash due to a memory leak
+  * Updated translations.
+
+-------------------------------------------------------------------
 Wed Nov 11 21:32:45 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 2.2.3+5:

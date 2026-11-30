@@ -17,7 +17,7 @@
 
 
 Name:           gnome-commander
-Version:        2.2.3+5
+Version:        2.2.4
 Release:        0
 Summary:        A file manager for the GNOME desktop environment
 License:        GPL-2.0-or-later
