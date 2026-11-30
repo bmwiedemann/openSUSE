@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtlocation-everywhere-src
 %define tar_suffix %{nil}
@@ -30,7 +30,7 @@
 %global __requires_exclude qt6qmlimport\\(MapViewer\\)
 #
 Name:           qt6-location%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 Location plugins and libraries
 License:        GPL-3.0-or-later
@@ -77,7 +77,7 @@ Requires:       cmake(Qt6Positioning) = %{real_version}
 Requires:       cmake(Qt6PositioningQuick) = %{real_version}
 Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6Quick) = %{real_version}
-Requires:       cmake(Qt6QuickShapesPrivate) = %{real_version}
+Requires:       cmake(Qt6QuickShapes) = %{real_version}
 
 %description -n qt6-location-devel
 Development files for the Qt 6 Location library.
@@ -89,6 +89,7 @@ Requires:       cmake(Qt6Location) = %{real_version}
 Requires:       cmake(Qt6PositioningPrivate) = %{real_version}
 Requires:       cmake(Qt6PositioningQuickPrivate) = %{real_version}
 Requires:       cmake(Qt6QuickPrivate) = %{real_version}
+Requires:       cmake(Qt6QuickShapesPrivate) = %{real_version}
 
 %description -n qt6-location-private-devel
 This package provides private headers of libQt6Location that do not have any
