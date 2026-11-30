@@ -21,7 +21,7 @@
 %define _lto_cflags %{nil}
 %endif
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtdeclarative-everywhere-src
 %define tar_suffix %{nil}
@@ -32,7 +32,7 @@
 %endif
 #
 Name:           qt6-declarative%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 Declarative Libraries and tools
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
@@ -41,12 +41,6 @@ Source0:        https://download.qt.io/official_releases/qt/%{short_version}/%{r
 Source99:       qt6-declarative-rpmlintrc
 # PATCH-FIX-OPENSUSE
 Patch0:         0001-qmlimportscanner-Include-module-versions-again.patch
-# PATCH-FIX-UPSTREAM
-Patch1:         0001-Fix-teardown-hang-with-QuickPixmapReader.patch
-# PATCH-FIX-UPSTREAM
-Patch2:         0001-QQuickItemView-don-t-leave-dangling-entries-in-unreq.patch
-# PATCH-FIX-UPSTREAM
-Patch3:         0001-QML-engine-Correctly-compare-composites-when-multipl.patch
 BuildRequires:  memory-constraints
 BuildRequires:  pkgconfig
 BuildRequires:  python3-base
@@ -168,8 +162,8 @@ QML files and plugins from the Qt 6 Declarative module.
 %package tools
 Summary:        Qt 6 Declarative Tools
 License:        GPL-3.0-only
-Requires:       qt6-declarative-imports = %{version}
 Requires:       (qml-autoreqprov if rpm-build)
+Requires:       qt6-declarative-imports = %{version}
 
 %description tools
 Additional tools for inspecting, testing, viewing QML imports and files.
@@ -177,8 +171,8 @@ Additional tools for inspecting, testing, viewing QML imports and files.
 %package -n libQt6Qml6
 Summary:        Qt 6 Qml library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
-Requires:       qt6-declarative-imports
 Requires:       (qml-autoreqprov if rpm-build)
+Requires:       qt6-declarative-imports
 
 %description -n libQt6Qml6
 The Qt 6 Qml library.
@@ -220,8 +214,7 @@ This library does not have any ABI or API guarantees.
 %package -n qt6-qmlcompiler-devel
 Summary:        Qt 6 QmlCompiler library - Development files
 Requires:       libQt6QmlCompiler6 = %{version}
-Requires:       cmake(Qt6CorePrivate) = %{real_version}
-Requires:       cmake(Qt6QmlPrivate) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
 # The qmlcompiler library became a shared library (again) in 6.4.0
 Provides:       qt6-qmlcompiler-devel-static = 6.4.0
 Obsoletes:      qt6-qmlcompiler-devel-static < 6.4.0
@@ -232,6 +225,9 @@ Development files for the Qt 6 QmlCompiler library.
 %package -n qt6-qmlcompiler-private-devel
 Summary:        Non-ABI stable API for the Qt 6 QmlCompiler library
 Requires:       qt6-qmlcompiler-devel = %{version}
+Requires:       cmake(Qt6QmlCompiler) = %{real_version}
+Requires:       cmake(Qt6QmlPrivate) = %{real_version}
+Requires:       cmake(Qt6QmlToolingSettingsPrivate) = %{real_version}
 
 %description -n qt6-qmlcompiler-private-devel
 This package provides private headers of libQt6QmlCompiler that do not have any
@@ -251,7 +247,6 @@ This library does not have any ABI or API guarantees.
 Summary:        Qt 6 QmlDesignSupport library - Development files
 Requires:       libQt6QmlDesignSupport6 = %{version}
 Requires:       cmake(Qt6Core) = %{real_version}
-Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6Qml) = %{real_version}
 
 %description -n qt6-qmldesignsupport-devel
@@ -260,6 +255,9 @@ Development files for the Qt 6 QmlDesignSupport library.
 %package -n qt6-qmldesignsupport-private-devel
 Summary:        Non-ABI stable API for the Qt 6 QmlDesignSupport library
 Requires:       qt6-qmldesignsupport-devel = %{version}
+Requires:       cmake(Qt6CorePrivate) = %{real_version}
+Requires:       cmake(Qt6QmlDesignSupport) = %{real_version}
+Requires:       cmake(Qt6QmlPrivate) = %{real_version}
 
 %description -n qt6-qmldesignsupport-private-devel
 This package provides private headers of libQt6QmlDesignSupport that do not have any
@@ -292,6 +290,7 @@ Summary:        Non-ABI stable API for the Qt 6 Quick library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6GuiPrivate) = %{real_version}
+Requires:       cmake(Qt6QmlMetaPrivate) = %{real_version}
 Requires:       cmake(Qt6QmlModelsPrivate) = %{real_version}
 Requires:       cmake(Qt6QmlPrivate) = %{real_version}
 Requires:       cmake(Qt6Quick) = %{real_version}
@@ -319,7 +318,18 @@ Development files for the Qt 6 QuickControls2 library.
 
 %package -n qt6-quickcontrols2-private-devel
 Summary:        Non-ABI stable API for the Qt 6 QuickControls2 library
+Requires:       cmake(Qt6Gui) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6QuickControls2) = %{real_version}
+Requires:       cmake(Qt6QuickControls2BasicStyleImpl) = %{real_version}
+Requires:       cmake(Qt6QuickControls2FluentWinUI3StyleImpl) = %{real_version}
+Requires:       cmake(Qt6QuickControls2FusionStyleImpl) = %{real_version}
+Requires:       cmake(Qt6QuickControls2ImagineStyleImpl) = %{real_version}
+Requires:       cmake(Qt6QuickControls2Impl) = %{real_version}
+Requires:       cmake(Qt6QuickControls2MaterialStyleImpl) = %{real_version}
+Requires:       cmake(Qt6QuickControls2UniversalStyleImpl) = %{real_version}
+Requires:       cmake(Qt6QuickTemplates2) = %{real_version}
 
 %description -n qt6-quickcontrols2-private-devel
 This package provides private headers of libQt6QuickControls2 that do not have
@@ -344,7 +354,12 @@ Development files for the Qt 6 QuickControls2Impl library.
 
 %package -n qt6-quickcontrols2impl-private-devel
 Summary:        Non-ABI stable API for the Qt 6 QuickControls2Impl library
+Requires:       cmake(Qt6QuickControls2BasicStyleImpl) = %{real_version}
+Requires:       cmake(Qt6QuickControls2FluentWinUI3StyleImpl) = %{real_version}
+Requires:       cmake(Qt6QuickControls2FusionStyleImpl) = %{real_version}
 Requires:       cmake(Qt6QuickControls2Impl) = %{real_version}
+Requires:       cmake(Qt6QuickControls2MaterialStyleImpl) = %{real_version}
+Requires:       cmake(Qt6QuickControls2UniversalStyleImpl) = %{real_version}
 
 %description -n qt6-quickcontrols2impl-private-devel
 This package provides private headers of libQt6QuickControls2Impl that do not
@@ -365,13 +380,13 @@ Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6QuickControls2Impl) = %{real_version}
 Requires:       cmake(Qt6QuickDialogs2QuickImpl) = %{real_version}
 Requires:       cmake(Qt6QuickDialogs2Utils) = %{real_version}
+Requires:       cmake(Qt6QuickTemplates2) = %{real_version}
 
 %description -n qt6-quickdialogs2-devel
 Development files for the Qt 6 QuickDialogs2 library.
 
 %package -n qt6-quickdialogs2-private-devel
 Summary:        Non-ABI stable API for the Qt 6 QuickDialogs2 library
-Requires:       cmake(Qt6QmlModelsPrivate) = %{real_version}
 Requires:       cmake(Qt6QuickDialogs2) = %{real_version}
 
 %description -n qt6-quickdialogs2-private-devel
@@ -481,11 +496,11 @@ This library does not have any ABI or API guarantees.
 %package -n qt6-labsplatform-private-devel
 Summary:        Qt 6 LabsPlatform library - Development files
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
-Requires:       cmake(Qt6CorePrivate) = %{real_version}
-Requires:       cmake(Qt6GuiPrivate) = %{real_version}
-Requires:       cmake(Qt6QmlPrivate) = %{real_version}
-Requires:       cmake(Qt6QuickPrivate) = %{real_version}
-Requires:       cmake(Qt6QuickTemplates2Private) = %{real_version}
+Requires:       cmake(Qt6Gui) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
+Requires:       cmake(Qt6QuickTemplates2) = %{real_version}
+Requires:       cmake(Qt6Widgets) = %{real_version}
 
 %description -n qt6-labsplatform-private-devel
 Development files for the Qt 6 LabsPlatform library.
@@ -503,8 +518,8 @@ This library does not have any ABI or API guarantees.
 Summary:        Non-ABI stable API for the Qt 6 LabsAnimation library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6LabsAnimation6 = %{version}
-Requires:       cmake(Qt6QmlPrivate) = %{real_version}
-Requires:       cmake(Qt6QuickPrivate) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Provides:       qt6-labsanimation-devel = %{version}
 Obsoletes:      qt6-labsanimation-devel < %{version}
 
@@ -524,9 +539,8 @@ This library does not have any ABI or API guarantees.
 Summary:        Non-ABI stable API for the Qt 6 LabsFolderListModel library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6LabsFolderListModel6 = %{version}
-Requires:       cmake(Qt6CorePrivate) = %{real_version}
-Requires:       cmake(Qt6QmlModelsPrivate) = %{real_version}
-Requires:       cmake(Qt6QmlPrivate) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6QmlModels) = %{real_version}
 Provides:       qt6-labsfolderlistmodel-devel = %{version}
 Obsoletes:      qt6-labsfolderlistmodel-devel < %{version}
 
@@ -546,8 +560,8 @@ This library does not have any ABI or API guarantees.
 Summary:        Non-ABI stable API for the Qt 6 LabsQmlModels library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6LabsQmlModels6 = %{version}
-Requires:       cmake(Qt6QmlModelsPrivate) = %{real_version}
-Requires:       cmake(Qt6QmlPrivate) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6QmlModels) = %{real_version}
 Provides:       qt6-labsqmlmodels-devel = %{version}
 Obsoletes:      qt6-labsqmlmodels-devel < %{version}
 
@@ -588,9 +602,8 @@ This library does not have any ABI or API guarantees.
 Summary:        Non-ABI stable API for the Qt 6 LabsSharedImage library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6LabsSharedImage6 = %{version}
-Requires:       cmake(Qt6CorePrivate) = %{real_version}
-Requires:       cmake(Qt6GuiPrivate) = %{real_version}
-Requires:       cmake(Qt6QuickPrivate) = %{real_version}
+Requires:       cmake(Qt6Gui) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Provides:       qt6-labssharedimage-devel = %{version}
 Obsoletes:      qt6-labssharedimage-devel < %{version}
 
@@ -610,6 +623,7 @@ This library does not have any ABI or API guarantees.
 Summary:        Non-ABI stable API for the Qt 6 LabsSynchronizer library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6LabsSynchronizer6 = %{version}
+Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6QmlPrivate) = %{real_version}
 
 %description -n qt6-labssynchronizer-private-devel
@@ -628,9 +642,8 @@ This library does not have any ABI or API guarantees.
 Summary:        Non-ABI stable API for the Qt 6 LabsWavefrontMesh library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6LabsWavefrontMesh6 = %{version}
-Requires:       cmake(Qt6CorePrivate) = %{real_version}
-Requires:       cmake(Qt6GuiPrivate) = %{real_version}
-Requires:       cmake(Qt6QuickPrivate) = %{real_version}
+Requires:       cmake(Qt6Gui) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Provides:       qt6-labswavefrontmesh-devel = %{version}
 Obsoletes:      qt6-labswavefrontmesh-devel < %{version}
 
@@ -651,6 +664,7 @@ Summary:        Qt 6 QmlCore library - Development files
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6QmlCore6 = %{version}
 Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6QmlPrivate) = %{real_version}
 Provides:       qt6-qmlcore-devel = %{version}
 Obsoletes:      qt6-qmlcore-devel < %{version}
 
@@ -669,8 +683,7 @@ The Qt 6 QmlLocalStorage library.
 Summary:        Non-ABI stable API for the Qt 6 QmlLocalStorage library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6QmlLocalStorage6 = %{version}
-Requires:       cmake(Qt6CorePrivate) = %{real_version}
-Requires:       cmake(Qt6QmlPrivate) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6Sql) = %{real_version}
 Provides:       qt6-qmllocalstorage-devel = %{version}
 Obsoletes:      qt6-qmllocalstorage-devel < %{version}
@@ -693,7 +706,10 @@ License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6QmlMeta6 = %{version}
 Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6QmlModels) = %{real_version}
+Requires:       cmake(Qt6QmlModelsPrivate) = %{real_version}
+Requires:       cmake(Qt6QmlPrivate) = %{real_version}
 Requires:       cmake(Qt6QmlWorkerScript) = %{real_version}
+Requires:       cmake(Qt6QmlWorkerScriptPrivate) = %{real_version}
 
 %description -n qt6-qmlmeta-private-devel
 Development files for the Qt 6 QmlMeta library.
@@ -734,8 +750,8 @@ This library does not have any ABI or API guarantees.
 Summary:        Qt 6 QmlNetwork library - Development files
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6QmlNetwork6 = %{version}
-Requires:       qt6-network-devel = %{version}
-Requires:       qt6-qml-devel = %{version}
+Requires:       cmake(Qt6Network) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
 
 %description -n qt6-qmlnetwork-private-devel
 Development files for the Qt 6 QmlNetwork library.
@@ -794,7 +810,6 @@ This library does not have any ABI or API guarantees.
 Summary:        Qt6 QuickDialogs2Utils library - Development files
 Requires:       libQt6QuickDialogs2Utils6 = %{version}
 Requires:       cmake(Qt6Gui) = %{real_version}
-Requires:       cmake(Qt6QmlModelsPrivate) = %{real_version}
 Provides:       qt6-quickdialogs2utils-devel = %{version}
 Obsoletes:      qt6-quickdialogs2utils-devel < %{version}
 
@@ -815,8 +830,11 @@ Summary:        Qt 6 QuickEffects library - Development files
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6QuickEffects6 = %{version}
 Requires:       cmake(Qt6CorePrivate) = %{real_version}
+Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6GuiPrivate) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6QmlPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6QuickPrivate) = %{real_version}
 
 %description -n qt6-quickeffects-private-devel
@@ -835,9 +853,8 @@ Summary:        Non-ABI stable API for the Qt 6 QuickLayouts library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6QuickLayouts6 = %{version}
 Requires:       cmake(Qt6Gui) = %{real_version}
-Requires:       cmake(Qt6GuiPrivate) = %{real_version}
 Requires:       cmake(Qt6Qml) = %{real_version}
-Requires:       cmake(Qt6QuickPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Provides:       qt6-quicklayouts-devel = %{version}
 Obsoletes:      qt6-quicklayouts-devel < %{version}
 
@@ -858,8 +875,11 @@ Summary:        Qt 6 QuickParticles library - Development files
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6QuickParticles6 = %{version}
 Requires:       cmake(Qt6CorePrivate) = %{real_version}
+Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6GuiPrivate) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6QmlPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6QuickPrivate) = %{real_version}
 # Renamed in 6.2.0
 Provides:       qt6-quickparticles-devel = 6.2.0
@@ -881,8 +901,10 @@ This library does not have any ABI or API guarantees.
 Summary:        Qt 6 QuickShapes library - Development files
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6QuickShapes6 = %{version}
+Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6GuiPrivate) = %{real_version}
 Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6QuickPrivate) = %{real_version}
 # Renamed in 6.2.0
 Provides:       qt6-quickshapes-devel = 6.2.0
@@ -902,14 +924,15 @@ Obsoletes:      libQt6LabsStyleKit6 = %{version}
 The Qt 6 LabsStyleKit library.
 This library does not have any ABI or API guarantees.
 
-# FIXME
-
 %package -n qt6-labsstylekit-private-devel
 Summary:        Qt 6 LabsStyleKit library - Development files
 Requires:       libQt6LabsStyleKit6 = %{version}
-Requires:       cmake(Qt6GuiPrivate) = %{real_version}
+Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6Qml) = %{real_version}
-Requires:       cmake(Qt6QuickPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
+Requires:       cmake(Qt6QuickControls2Impl) = %{real_version}
+Requires:       cmake(Qt6QuickTemplates2) = %{real_version}
+Requires:       cmake(Qt6Widgets) = %{real_version}
 # Renamed upstream
 Provides:       qt6-quickstylekit-private-devel = %{version}
 Obsoletes:      qt6-quickstylekit-private-devel < %{version}
@@ -952,9 +975,9 @@ This library does not have any ABI or API guarantees.
 Summary:        Qt 6 QuickVectorImage library - Development files
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       libQt6QuickVectorImage6 = %{version}
-Requires:       cmake(Qt6QuickPrivate) = %{real_version}
-Requires:       cmake(Qt6QuickShapesPrivate) = %{real_version}
-Requires:       cmake(Qt6SvgPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
+Requires:       cmake(Qt6QuickShapes) = %{real_version}
+Requires:       cmake(Qt6Svg) = %{real_version}
 
 %description -n qt6-quickvectorimage-private-devel
 Development files for the Qt 6 QuickVectorImage library.
@@ -978,9 +1001,9 @@ This library does not have any ABI or API guarantees.
 %package -n qt6-qmldebug-devel-static
 Summary:        Qt6 QmlDebug static library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
-Requires:       qt6-packetprotocol-devel-static = %{version}
 Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6Network)
+Requires:       cmake(Qt6PacketProtocolPrivate) = %{real_version}
 Requires:       cmake(Qt6QmlPrivate) = %{real_version}
 # Renamed in 6.2.0
 Provides:       qt6-qmldebug-private-devel = 6.2.0
@@ -993,6 +1016,7 @@ This library does not have any ABI or API guarantees.
 %package -n qt6-qmldom-devel-static
 Summary:        Qt6 QmlDom static library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
+Requires:       cmake(Qt6QmlCompilerPrivate) = %{real_version}
 Requires:       cmake(Qt6QmlPrivate) = %{real_version}
 # Renamed in 6.2.0
 Provides:       qt6-qmldom-private-devel = 6.2.0
@@ -1007,7 +1031,8 @@ the new compiler.
 %package -n qt6-qmlformat-devel-static
 Summary:        Qt6 QmlFormat static library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
-Requires:       cmake(Qt6QmlPrivate) = %{real_version}
+Requires:       cmake(Qt6QmlDomPrivate) = %{real_version}
+Requires:       cmake(Qt6QmlToolingSettingsPrivate) = %{real_version}
 
 %description -n qt6-qmlformat-devel-static
 The Qt6 QmlFormat static library.
@@ -1017,6 +1042,7 @@ This code parses .qmlformat.ini files and is required by the QmlLS static librar
 Summary:        Qt6 QmlLint static library
 Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6QmlCompilerPrivate) = %{real_version}
+Requires:       cmake(Qt6QmlDomPrivate) = %{real_version}
 Requires:       cmake(Qt6QmlToolingSettingsPrivate) = %{real_version}
 
 %description -n qt6-qmllint-devel-static
@@ -1024,14 +1050,12 @@ The Qt6 QmlLint static library.
 
 %package -n qt6-qmlls-devel-static
 Summary:        Qt6 QmlLS static library
-Requires:       cmake(Qt6Core) = %{real_version}
+Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6LanguageServerPrivate) = %{real_version}
-Requires:       cmake(Qt6QmlCompiler) = %{real_version}
 Requires:       cmake(Qt6QmlCompilerPrivate) = %{real_version}
 Requires:       cmake(Qt6QmlDomPrivate) = %{real_version}
 Requires:       cmake(Qt6QmlFormatPrivate) = %{real_version}
 Requires:       cmake(Qt6QmlLintPrivate) = %{real_version}
-Requires:       cmake(Qt6QmlPrivate) = %{real_version}
 Requires:       cmake(Qt6QmlToolingSettingsPrivate) = %{real_version}
 
 %description -n qt6-qmlls-devel-static
@@ -1039,13 +1063,14 @@ The Qt6 QmlLS static library.
 
 %package -n qt6-qmltoolingsettings-devel-static
 Summary:        Qt6 QmlToolingSettings static library
-Requires:       cmake(Qt6CorePrivate) = %{real_version}
+Requires:       cmake(Qt6Core) = %{real_version}
 
 %description -n qt6-qmltoolingsettings-devel-static
 The Qt6 QmlToolingSettings static library.
 
 %package -n qt6-qmltyperegistrar-devel-static
 Summary:        Qt6 QmlTypeRegistrar static library
+Requires:       cmake(Qt6CorePrivate) = %{real_version}
 
 %description -n qt6-qmltyperegistrar-devel-static
 The Qt6 QmlTypeRegistrar static library.
@@ -1055,11 +1080,18 @@ This library does not have any ABI or API guarantees.
 Summary:        Qt6 QuickControlsTestUtils static library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
 Requires:       qt6-quicktestutils-devel-static = %{version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6QmlPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6QuickControls2) = %{real_version}
-Requires:       cmake(Qt6QuickDialogs2QuickImpl) = %{real_version}
+Requires:       cmake(Qt6QuickControls2Private) = %{real_version}
+Requires:       cmake(Qt6QuickDialogs2QuickImplPrivate) = %{real_version}
 Requires:       cmake(Qt6QuickPrivate) = %{real_version}
 Requires:       cmake(Qt6QuickTemplates2) = %{real_version}
+Requires:       cmake(Qt6QuickTemplates2Private) = %{real_version}
+Requires:       cmake(Qt6QuickTestUtilsPrivate) = %{real_version}
 Requires:       cmake(Qt6Test) = %{real_version}
+Requires:       cmake(Qt6TestPrivate) = %{real_version}
 
 %description -n qt6-quickcontrolstestutils-devel-static
 The Qt6 QuickControlsTestUtils static library.

@@ -566,4 +566,12 @@
   (boo#1289020)</comment>
     <requestid>1395916</requestid>
   </revision>
+  <revision rev="69" vrev="1">
+    <srcmd5>14db18e9c3564497d73975b2d67810df</srcmd5>
+    <version>6.12.1</version>
+    <time>1796045014</time>
+    <user>anag_factory</user>
+    <comment>Qt 6.12.1 (forwarded request 1400441 from krop)</comment>
+    <requestid>1400902</requestid>
+  </revision>
 </revisionlist>
