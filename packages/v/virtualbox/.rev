@@ -3001,4 +3001,12 @@ we must have vb7.1.10.</comment>
     <comment>- add kernel-7.4.patch</comment>
     <requestid>1395130</requestid>
   </revision>
+  <revision rev="322" vrev="4">
+    <srcmd5>74957359ab68119c456953c5cb2c18c6</srcmd5>
+    <version>7.2.22</version>
+    <time>1796045069</time>
+    <user>anag_factory</user>
+    <comment>- Add qfileinfo.patch</comment>
+    <requestid>1401207</requestid>
+  </revision>
 </revisionlist>

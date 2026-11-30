@@ -1,0 +1,504 @@
+From: Jan Engelhardt <jengelh@inai.de>
+Date: 2026-11-27 22:06:46.463986438 +0100
+
+Qt 6.12.1 seems to have Include-What-You-Use-cleaned its headers,
+and it caused VBox not to receive the class definition for e.g. QFile,
+QFileInfo anymore. Add some missing headers to bring it back.
+
+---
+ src/VBox/Frontends/VirtualBox/src/extensions/QIFileDialog.cpp                             |    1 +
+ src/VBox/Frontends/VirtualBox/src/globals/UICommon.cpp                                    |    1 +
+ src/VBox/Frontends/VirtualBox/src/globals/UIDetailsGenerator.cpp                          |    1 +
+ src/VBox/Frontends/VirtualBox/src/globals/UIIconPool.h                                    |    1 +
+ src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerHostTable.cpp                    |    1 +
+ src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerHostTable.h                      |    1 +
+ src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerTable.h                          |    1 +
+ src/VBox/Frontends/VirtualBox/src/helpbrowser/UIHelpViewer.cpp                            |    1 +
+ src/VBox/Frontends/VirtualBox/src/logviewer/UIVMLogViewerWidget.cpp                       |    1 +
+ src/VBox/Frontends/VirtualBox/src/manager/UIVirtualBoxManager.cpp                         |    1 +
+ src/VBox/Frontends/VirtualBox/src/medium/UIFDCreationDialog.cpp                           |    1 +
+ src/VBox/Frontends/VirtualBox/src/medium/UIMedium.cpp                                     |    1 +
+ src/VBox/Frontends/VirtualBox/src/medium/UIMediumDetailsWidget.cpp                        |    1 +
+ src/VBox/Frontends/VirtualBox/src/medium/UIMediumItem.cpp                                 |    1 +
+ src/VBox/Frontends/VirtualBox/src/medium/UIMediumTools.cpp                                |    1 +
+ src/VBox/Frontends/VirtualBox/src/medium/viso/UIVisoContentBrowser.h                      |    1 +
+ src/VBox/Frontends/VirtualBox/src/medium/viso/UIVisoCreator.cpp                           |    1 +
+ src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderExtensionPack.cpp                |    1 +
+ src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderGuestAdditions.cpp               |    1 +
+ src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderUserManual.cpp                   |    1 +
+ src/VBox/Frontends/VirtualBox/src/platform/nix/UIDesktopServices_nix.cpp                  |    1 +
+ src/VBox/Frontends/VirtualBox/src/platform/win/UIDesktopServices_win.cpp                  |    1 +
+ src/VBox/Frontends/VirtualBox/src/runtime/UIBootFailureDialog.cpp                         |    1 +
+ src/VBox/Frontends/VirtualBox/src/settings/editors/UIStorageSettingsEditor.cpp            |    1 +
+ src/VBox/Frontends/VirtualBox/src/snapshots/UISnapshotDetailsWidget.cpp                   |    1 +
+ src/VBox/Frontends/VirtualBox/src/softkeyboard/UISoftKeyboard.cpp                         |    1 +
+ src/VBox/Frontends/VirtualBox/src/widgets/UIEmptyFilePathSelector.cpp                     |    1 +
+ src/VBox/Frontends/VirtualBox/src/widgets/UIFilePathSelector.cpp                          |    1 +
+ src/VBox/Frontends/VirtualBox/src/wizards/editors/UIWizardCloneVMEditors.cpp              |    1 +
+ src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageExpert.cpp |    1 +
+ src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageFormat.cpp |    1 +
+ src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageVMs.cpp    |    1 +
+ src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVD.cpp                         |    1 +
+ src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVDExpertPage.cpp               |    1 +
+ src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVDSizeLocationPage.cpp         |    1 +
+ src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVM.cpp                         |    1 +
+ src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMExpertPage.cpp               |    1 +
+ src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMNameOSTypePage.cpp           |    1 +
+ 38 files changed, 38 insertions(+)
+
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/extensions/QIFileDialog.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/extensions/QIFileDialog.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/extensions/QIFileDialog.cpp
+@@ -29,6 +29,7 @@
+ #ifdef VBOX_WS_MAC
+ # include <QEventLoop>
+ #endif
++#include <QFileInfo>
+ 
+ /* GUI includes: */
+ #include "QIFileDialog.h"
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/globals/UICommon.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/globals/UICommon.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/globals/UICommon.cpp
+@@ -29,6 +29,7 @@
+ #include <QApplication>
+ #include <QDesktopServices>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QLocale>
+ #include <QSessionManager>
+ #include <QSpinBox>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/globals/UIDetailsGenerator.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/globals/UIDetailsGenerator.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/globals/UIDetailsGenerator.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QApplication>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QRegularExpression>
+ 
+ /* GUI includes: */
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/globals/UIIconPool.h
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/globals/UIIconPool.h
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/globals/UIIconPool.h
+@@ -33,6 +33,7 @@
+ 
+ /* Qt includes: */
+ #include <QFileIconProvider>
++#include <QFileInfo>
+ #include <QIcon>
+ #include <QPixmap>
+ #include <QHash>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerHostTable.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerHostTable.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerHostTable.cpp
+@@ -29,6 +29,7 @@
+ #include <QAction>
+ #include <QDateTime>
+ #include <QDir>
++#include <QFileInfo>
+ 
+ /* GUI includes: */
+ #include "QILabel.h"
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerHostTable.h
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerHostTable.h
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerHostTable.h
+@@ -33,6 +33,7 @@
+ 
+ /* Qt includes: */
+ #include <QFileDevice>
++#include <QFileInfo>
+ 
+ /* GUI includes: */
+ #include "UIFileManagerTable.h"
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerTable.h
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerTable.h
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/guestctrl/UIFileManagerTable.h
+@@ -32,6 +32,7 @@
+ #endif
+ 
+ /* Qt includes: */
++#include <QFileInfo>
+ #include <QItemSelectionModel>
+ #include <QMutex>
+ #include <QTableView>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/helpbrowser/UIHelpViewer.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/helpbrowser/UIHelpViewer.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/helpbrowser/UIHelpViewer.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QApplication>
+ #include <QClipboard>
++#include <QFileInfo>
+ #include <QtGlobal>
+ #include <QtHelp/QHelpEngine>
+ #include <QtHelp/QHelpContentWidget>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/logviewer/UIVMLogViewerWidget.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/logviewer/UIVMLogViewerWidget.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/logviewer/UIVMLogViewerWidget.cpp
+@@ -30,6 +30,7 @@
+ #include <QCheckBox>
+ #include <QDateTime>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QFont>
+ #include <QMenu>
+ #include <QPainter>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/manager/UIVirtualBoxManager.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/manager/UIVirtualBoxManager.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/manager/UIVirtualBoxManager.cpp
+@@ -30,6 +30,7 @@
+ #include <QApplication>
+ #include <QClipboard>
+ #include <QFile>
++#include <QFileInfo>
+ #include <QFontDatabase>
+ #include <QGuiApplication>
+ #include <QMenuBar>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/UIFDCreationDialog.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/medium/UIFDCreationDialog.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/UIFDCreationDialog.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes */
+ #include <QCheckBox>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QGridLayout>
+ #include <QLabel>
+ #include <QPushButton>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/UIMedium.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/medium/UIMedium.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/UIMedium.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QApplication>
+ #include <QDir>
++#include <QFileInfo>
+ 
+ /* GUI includes: */
+ #include "UIConverter.h"
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/UIMediumDetailsWidget.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/medium/UIMediumDetailsWidget.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/UIMediumDetailsWidget.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QApplication>
+ #include <QComboBox>
++#include <QFileInfo>
+ #include <QLabel>
+ #include <QPushButton>
+ #include <QSlider>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/UIMediumItem.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/medium/UIMediumItem.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/UIMediumItem.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QApplication>
+ #include <QDir>
++#include <QFileInfo>
+ 
+ /* GUI includes: */
+ #include "QIFileDialog.h"
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/UIMediumTools.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/medium/UIMediumTools.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/UIMediumTools.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QApplication>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QMenu>
+ 
+ /* GUI includes: */
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/viso/UIVisoContentBrowser.h
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/medium/viso/UIVisoContentBrowser.h
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/viso/UIVisoContentBrowser.h
+@@ -35,6 +35,7 @@
+ #include "UIActionPool.h"
+ 
+ /* Qt includes: */
++#include <QFileInfo>
+ #include <QItemSelection>
+ #include <QPointer>
+ #include <QWidget>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/viso/UIVisoCreator.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/medium/viso/UIVisoCreator.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/medium/viso/UIVisoCreator.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QApplication>
+ #include <QCheckBox>
++#include <QFileInfo>
+ #include <QGridLayout>
+ #include <QGroupBox>
+ #include <QMenuBar>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderExtensionPack.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderExtensionPack.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderExtensionPack.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QDir>
+ #include <QFile>
++#include <QFileInfo>
+ #include <QRegularExpression>
+ #include <QVariant>
+ 
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderGuestAdditions.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderGuestAdditions.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderGuestAdditions.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QDir>
+ #include <QFile>
++#include <QFileInfo>
+ #include <QRegularExpression>
+ #include <QVariant>
+ 
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderUserManual.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderUserManual.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/networking/UIDownloaderUserManual.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QDir>
+ #include <QFile>
++#include <QFileInfo>
+ #include <QVariant>
+ 
+ /* GUI includes: */
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/platform/nix/UIDesktopServices_nix.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/platform/nix/UIDesktopServices_nix.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/platform/nix/UIDesktopServices_nix.cpp
+@@ -33,6 +33,7 @@
+ #include <QDesktopServices>
+ #include <QDir>
+ #include <QFile>
++#include <QFileInfo>
+ #include <QTextStream>
+ #include <QUrl>
+ 
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/platform/win/UIDesktopServices_win.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/platform/win/UIDesktopServices_win.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/platform/win/UIDesktopServices_win.cpp
+@@ -31,6 +31,7 @@
+ /* Qt includes */
+ #include <QDir>
+ #include <QCoreApplication>
++#include <QFileInfo>
+ #include <QUuid>
+ 
+ /* System includes */
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/runtime/UIBootFailureDialog.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/runtime/UIBootFailureDialog.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/runtime/UIBootFailureDialog.cpp
+@@ -29,6 +29,7 @@
+ #include <QApplication>
+ #include <QAction>
+ #include <QCheckBox>
++#include <QFileInfo>
+ #include <QHeaderView>
+ #include <QLabel>
+ #include <QMenuBar>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/settings/editors/UIStorageSettingsEditor.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/settings/editors/UIStorageSettingsEditor.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/settings/editors/UIStorageSettingsEditor.cpp
+@@ -34,6 +34,7 @@
+ #include <QCommonStyle>
+ #include <QDrag>
+ #include <QDragMoveEvent>
++#include <QFileInfo>
+ #include <QGridLayout>
+ #include <QItemDelegate>
+ #include <QLabel>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/snapshots/UISnapshotDetailsWidget.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/snapshots/UISnapshotDetailsWidget.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/snapshots/UISnapshotDetailsWidget.cpp
+@@ -31,6 +31,7 @@
+ #include <QHBoxLayout>
+ #include <QDateTime>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QGridLayout>
+ #include <QLabel>
+ #include <QLineEdit>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/softkeyboard/UISoftKeyboard.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/softkeyboard/UISoftKeyboard.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/softkeyboard/UISoftKeyboard.cpp
+@@ -32,6 +32,7 @@
+ #include <QComboBox>
+ #include <QDir>
+ #include <QFile>
++#include <QFileInfo>
+ #include <QGroupBox>
+ #include <QInputDialog>
+ #include <QHeaderView>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/widgets/UIEmptyFilePathSelector.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/widgets/UIEmptyFilePathSelector.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/widgets/UIEmptyFilePathSelector.cpp
+@@ -30,6 +30,7 @@
+ #include <QApplication>
+ #include <QClipboard>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QFocusEvent>
+ #include <QHBoxLayout>
+ #include <QLineEdit>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/widgets/UIFilePathSelector.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/widgets/UIFilePathSelector.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/widgets/UIFilePathSelector.cpp
+@@ -30,6 +30,7 @@
+ #include <QApplication>
+ #include <QClipboard>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QFocusEvent>
+ #include <QHBoxLayout>
+ #include <QLineEdit>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/editors/UIWizardCloneVMEditors.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/wizards/editors/UIWizardCloneVMEditors.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/editors/UIWizardCloneVMEditors.cpp
+@@ -30,6 +30,7 @@
+ #include <QCheckBox>
+ #include <QComboBox>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QLabel>
+ #include <QRadioButton>
+ #include <QGridLayout>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageExpert.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageExpert.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageExpert.cpp
+@@ -29,6 +29,7 @@
+ #include <QButtonGroup>
+ #include <QCheckBox>
+ #include <QComboBox>
++#include <QFileInfo>
+ #include <QGridLayout>
+ #include <QGroupBox>
+ #include <QHeaderView>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageFormat.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageFormat.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageFormat.cpp
+@@ -31,6 +31,7 @@
+ #include <QCheckBox>
+ #include <QComboBox>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QGridLayout>
+ #include <QLabel>
+ #include <QPushButton>
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageVMs.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageVMs.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/exportappliance/UIWizardExportAppPageVMs.cpp
+@@ -27,6 +27,7 @@
+ 
+ /* Qt includes: */
+ #include <QApplication>
++#include <QFileInfo>
+ #include <QVBoxLayout>
+ 
+ /* GUI includes: */
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVD.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVD.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVD.cpp
+@@ -27,6 +27,7 @@
+ 
+ /* Qt includes: */
+ #include <QDir>
++#include <QFileInfo>
+ 
+ /* GUI includes: */
+ #include "UICommon.h"
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVDExpertPage.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVDExpertPage.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVDExpertPage.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QApplication>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QGridLayout>
+ #include <QStyle>
+ 
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVDSizeLocationPage.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVDSizeLocationPage.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvd/UIWizardNewVDSizeLocationPage.cpp
+@@ -27,6 +27,7 @@
+ 
+ /* Qt includes: */
+ #include <QDir>
++#include <QFileInfo>
+ #include <QVBoxLayout>
+ 
+ /* GUI includes: */
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVM.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVM.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVM.cpp
+@@ -28,6 +28,7 @@
+ /* Qt includes: */
+ #include <QAbstractButton>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QLayout>
+ 
+ /* GUI includes: */
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMExpertPage.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMExpertPage.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMExpertPage.cpp
+@@ -29,6 +29,7 @@
+ #include <QButtonGroup>
+ #include <QCheckBox>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QRadioButton>
+ #include <QVBoxLayout>
+ 
+Index: VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMNameOSTypePage.cpp
+===================================================================
+--- VirtualBox-7.2.22.orig/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMNameOSTypePage.cpp
++++ VirtualBox-7.2.22/src/VBox/Frontends/VirtualBox/src/wizards/newvm/UIWizardNewVMNameOSTypePage.cpp
+@@ -29,6 +29,7 @@
+ #include <QApplication>
+ #include <QCheckBox>
+ #include <QDir>
++#include <QFileInfo>
+ #include <QStyle>
+ #include <QRegularExpression>
+ #include <QVBoxLayout>
