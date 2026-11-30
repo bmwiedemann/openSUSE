@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define short_name qtmultimedia
 %define tar_name qtmultimedia-everywhere-src
@@ -31,7 +31,7 @@
 %global __requires_exclude qt6qmlimport\\((FrequencyMonitor|frequencymonitor|performancemonitor).*
 #
 Name:           qt6-multimedia%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 Multimedia libraries
 License:        GPL-3.0-only
@@ -59,6 +59,8 @@ BuildRequires:  cmake(Qt6QuickPrivate) = %{real_version}
 BuildRequires:  cmake(Qt6QuickTest) = %{real_version}
 BuildRequires:  cmake(Qt6ShaderTools) = %{real_version}
 BuildRequires:  cmake(Qt6Svg) = %{real_version}
+BuildRequires:  cmake(Qt6Test) = %{real_version}
+BuildRequires:  cmake(Qt6TestPrivate) = %{real_version}
 BuildRequires:  cmake(Qt6Widgets) = %{real_version}
 BuildRequires:  cmake(Qt6WidgetsPrivate) = %{real_version}
 BuildRequires:  pkgconfig(eigen3) >= 3.4.0
@@ -107,6 +109,7 @@ The Qt 6 Multimedia library.
 Summary:        Qt 6 Multimedia library - Development files
 Requires:       libQt6Multimedia6 = %{version}
 Requires:       cmake(Qt6Concurrent) = %{real_version}
+Requires:       cmake(Qt6DBus) = %{real_version}
 Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6Network) = %{real_version}
 
@@ -202,9 +205,12 @@ This library does not have any ABI or API guarantees.
 %package -n qt6-quick3dspatialaudio-private-devel
 Summary:        Qt 6 Quick3DSpatialAudio library - Development files
 Requires:       libQt6Quick3DSpatialAudio6 = %{version}
+Requires:       cmake(Qt6MultimediaQuick) = %{real_version}
+Requires:       cmake(Qt6MultimediaQuickPrivate) = %{real_version}
 Requires:       cmake(Qt6Quick3D) = %{real_version}
 Requires:       cmake(Qt6Quick3DPrivate) = %{real_version}
 Requires:       cmake(Qt6SpatialAudio) = %{real_version}
+Requires:       cmake(Qt6SpatialAudioPrivate) = %{real_version}
 
 %description -n qt6-quick3dspatialaudio-private-devel
 Development files for the Qt 6 Quick3DSpatialAudio private library.
