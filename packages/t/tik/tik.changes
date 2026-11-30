@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Nov 30 09:42:26 UTC 2026 - Richard Brown <rbrown@suse.com>
+
+- Update to version 1.5.4:
+  * Fix issues in tik (#64)
+  * Update 10-welcome (#63)
+
+-------------------------------------------------------------------
 Tue Jul 07 10:48:15 UTC 2026 - Richard Brown <rbrown@suse.com>
 
 - Revert to version 1.5.1:

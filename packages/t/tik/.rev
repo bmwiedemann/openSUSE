@@ -390,4 +390,14 @@
     <comment>- Revert to version 1.5.1:</comment>
     <requestid>1364246</requestid>
   </revision>
+  <revision rev="40" vrev="1">
+    <srcmd5>a1c871408e276067712fbf8b59eb92cc</srcmd5>
+    <version>1.5.4</version>
+    <time>1796045325</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.5.4:
+  * Fix issues in tik (#64)
+  * Update 10-welcome (#63)</comment>
+    <requestid>1401589</requestid>
+  </revision>
 </revisionlist>
