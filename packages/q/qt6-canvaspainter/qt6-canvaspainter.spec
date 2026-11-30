@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define short_name qtcanvaspainter
 %define tar_name qtcanvaspainter-everywhere-src
@@ -31,7 +31,7 @@
 %global __requires_exclude qt6qmlimport\\(GalleryExample\\)
 #
 Name:           qt6-canvaspainter%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Accelerated 2D painting solution for Qt Quick and QRhi-based render targets
 License:        GPL-3.0-only
@@ -86,6 +86,8 @@ Development files for the Qt 6 CanvasPainter library.
 Summary:        Non-ABI stable API for the Qt 6 CanvasPainter Library
 Requires:       cmake(Qt6CanvasPainter) = %{real_version}
 Requires:       cmake(Qt6GuiPrivate) = %{real_version}
+Requires:       cmake(Qt6QuickPrivate) = %{real_version}
+Requires:       cmake(Qt6WidgetsPrivate) = %{real_version}
 
 %description private-devel
 This package provides private headers of libQt6CanvasPainter that do not have
