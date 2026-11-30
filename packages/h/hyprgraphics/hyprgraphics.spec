@@ -17,10 +17,10 @@
 #
 
 
-%define sover 5
+%define sover 6
 
 Name:           hyprgraphics
-Version:        0.6.0
+Version:        0.7.0
 Release:        0
 Summary:        Hyprland graphics / resource utilities
 License:        BSD-3-Clause

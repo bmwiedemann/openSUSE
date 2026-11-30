@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Nov 28 17:29:24 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
+
+- Update to version 0.7.0:
+  * ABI breaking update
+  * resources/text: fix rendering hints from font family
+    being overwritten
+  * resource/gatherer: fix lost wakeups 
+
+-------------------------------------------------------------------
 Tue Nov  3 18:34:38 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
 
 - Update to version 0.6.0:
