@@ -266,4 +266,41 @@ update to 0.47.0</comment>
   * Support changes required by tmux 3.8.</comment>
     <requestid>1398029</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>e1972fba4e3591730f81051a74cf66d4</srcmd5>
+    <version>0.70.0</version>
+    <time>1796045254</time>
+    <user>anag_factory</user>
+    <comment>- update to 0.70.0:
+  * Add opt-in command, channel, and listing timeouts with
+    TmuxCommandTimeout (#807).
+  * Introduce structured logging and failure routing with
+    symmetric environment variable masking (#748).
+  * Breaking changes:
+    - Query records now use libtmux.common command logger
+      instead of libtmux.neo (#748).
+    - Raised failures stay in exception channel without
+      emitting duplicate ERROR log records first (#748).
+    - Unusable tmux executables share one exception:
+      TmuxCommandNotFound (#748).
+    - temp_window() drops variadic *args and accepts keyword
+      arguments after window_name (#619).
+  * What's new:
+    - Add Client.request_clipboard on tmux 3.6a+ (#889).
+    - Add @overload signatures on show_option and QueryList
+      lookup methods (#682).
+    - Handled failures in Server.sessions, Server.clients,
+      and Server.attached_sessions emit a single ERROR log
+      when converting failures to empty results (#748).
+    - Server.raise_if_dead() suppresses list-sessions output
+      to stdout/stderr (#641).
+- Drop support-tmux-3.8.patch: merged upstream.
+- update to 0.69.0:
+  * Breaking changes:
+    - User options (@user-option) in show_option and
+      show_options are returned as raw strings instead of
+      coerced int/bool (#826).
+    - Empty tmux format fields hydrate as &quot;&quot; instead of</comment>
+    <requestid>1401504</requestid>
+  </revision>
 </revisionlist>

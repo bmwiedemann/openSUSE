@@ -18,27 +18,25 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-libtmux
-Version:        0.62.0
+Version:        0.70.0
 Release:        0
 Summary:        Python API / wrapper for tmux
 License:        MIT
 URL:            https://github.com/tmux-python/libtmux/
 Source:         https://github.com/tmux-python/libtmux/archive/v%{version}.tar.gz#/libtmux-%{version}.tar.gz
-# PATCH-FIX-OPENSUSE Support tmux 3.8
-Patch0:         support-tmux-3.8.patch
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 # SECTION test
 # https://github.com/tmux-python/libtmux/blob/master/pyproject.toml#L68
-BuildRequires:  %{python_module gp-libs >= 0.0.4}
+BuildRequires:  %{python_module gp-libs >= 0.0.19}
 BuildRequires:  %{python_module pytest-mock}
 BuildRequires:  %{python_module pytest-rerunfailures}
 BuildRequires:  %{python_module pytest}
-BuildRequires:  %{python_module typing-extensions}
+BuildRequires:  %{python_module sphinx-ux-badges}
 # we do not need pytest-watcher for building on OBS
-BuildRequires:  tmux >= 3.2
+BuildRequires:  tmux >= 3.3a
 # /SECTION
 BuildArch:      noarch
 %python_subpackages

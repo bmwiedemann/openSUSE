@@ -1,4 +1,110 @@
 -------------------------------------------------------------------
+Sun Nov 29 21:54:31 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 0.70.0:
+  * Add opt-in command, channel, and listing timeouts with
+    TmuxCommandTimeout (#807).
+  * Introduce structured logging and failure routing with
+    symmetric environment variable masking (#748).
+  * Breaking changes:
+    - Query records now use libtmux.common command logger
+      instead of libtmux.neo (#748).
+    - Raised failures stay in exception channel without
+      emitting duplicate ERROR log records first (#748).
+    - Unusable tmux executables share one exception:
+      TmuxCommandNotFound (#748).
+    - temp_window() drops variadic *args and accepts keyword
+      arguments after window_name (#619).
+  * What's new:
+    - Add Client.request_clipboard on tmux 3.6a+ (#889).
+    - Add @overload signatures on show_option and QueryList
+      lookup methods (#682).
+    - Handled failures in Server.sessions, Server.clients,
+      and Server.attached_sessions emit a single ERROR log
+      when converting failures to empty results (#748).
+    - Server.raise_if_dead() suppresses list-sessions output
+      to stdout/stderr (#641).
+- Drop support-tmux-3.8.patch: merged upstream.
+- update to 0.69.0:
+  * Breaking changes:
+    - User options (@user-option) in show_option and
+      show_options are returned as raw strings instead of
+      coerced int/bool (#826).
+    - Empty tmux format fields hydrate as "" instead of
+      None (#900).
+    - with Server() no longer kills the server on exit
+      unless kill_on_exit=True is set (#728).
+- update to 0.68.0:
+  * Breaking changes:
+    - Foreground Server.run_shell raises VersionTooLow on
+      tmux 3.3a and 3.4 instead of returning [] (#918).
+    - Combining select_existing=True and kill_existing=True in
+      Session.new_window raises ValueError (#827).
+    - Closed pane, window, or session raises
+      TmuxObjectDoesNotExist from capture_pane and send_keys
+      (#902).
+  * What's new and fixes:
+    - Unify expand_formats parameter name for tmux -F across
+      set_environment, command_prompt, and set_option (#919).
+    - Session.new_window(select_existing=True) reuses windows
+      by index or target across all supported tmux versions
+      (#827).
+- update to 0.67.1:
+  * Fix Session.new_window(select_existing=True) to find
+    literal window names on every tmux version without
+    duplication or wrong selections (#917).
+- update to 0.67.0:
+  * Breaking changes:
+    - Server.new_session(kill_session=True) kills only the
+      exact named session instead of prefix matches (#899).
+    - Treat '#' in session/window names, titles, paths, and
+      buffers as literal instead of format expansion (#901).
+  * What's new:
+    - Add Format class to explicitly opt values into tmux
+      format expansion (#910).
+    - Add exact=True parameter to kill_session, switch_client,
+      and attach_session (#899).
+- update to 0.66.0:
+  * Breaking changes:
+    - Files created by Server.save_buffer are now owner-only
+      readable and writable (0600) (#903).
+    - Pane.send_keys(hex_keys=True) no longer appends Enter
+      by default (#904).
+  * What's new:
+    - Raise SocketPathTooLong when socket path exceeds UNIX
+      socket limits (#730).
+- update to 0.65.0:
+  * Breaking change: Raise minimum supported tmux version to
+    3.3a (drop tmux 3.2a) (#888).
+  * Add compatibility capability matrix and capabilities.json
+    manifest (#887).
+- update to 0.64.0:
+  * Fixes:
+    - Pass values ending in ';' or starting with '-' as data
+      instead of command separators or flags (#845, #893).
+    - Pane.send_keys(hex_keys=True) sends every byte of
+      multi-byte strings (#894).
+    - Pane.send_keys properly types text beginning with a
+      dash (#892).
+    - Mask environment variable values in debug logs (#898).
+    - Session.kill_window(name) only kills in its own
+      session (#897).
+    - Window.select_pane(index) only selects in its own
+      window (#896).
+    - refresh() clears fields that tmux reports empty (#895).
+    - Prevent newlines in pane paths from breaking listings
+      (#752).
+    - retry_until uses monotonic clock and accepts args=
+      (#729).
+    - Allow importing libtmux when sys.stdout has no encoding
+      attribute (#890).
+- update to 0.63.0:
+  * Breaking change: Require Python 3.11+ (#680).
+  * Support tmux 3.8:
+    - Pane.break_pane returns destination window (#693).
+    - HooksMixin.show_hook supports tmux 3.8 hooks (#693).
+
+-------------------------------------------------------------------
 Tue Nov 17 04:48:02 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Add patch support-tmux-3.8.patch:
