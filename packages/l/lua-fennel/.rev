@@ -272,4 +272,15 @@
 - It's %{lua_version}, not %{flavor}</comment>
     <requestid>1355674</requestid>
   </revision>
+  <revision rev="7" vrev="3">
+    <srcmd5>cca541ca6b86c22bdc2fb23564c91833</srcmd5>
+    <version>1.6.0</version>
+    <time>1796045129</time>
+    <user>anag_factory</user>
+    <comment>drop the stray unversioned Obsoletes: lua-fennel
+
+The lua_provides macro already emits the proper versioned
+Provides/Obsoletes for the default flavour.</comment>
+    <requestid>1401359</requestid>
+  </revision>
 </revisionlist>

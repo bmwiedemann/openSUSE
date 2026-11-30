@@ -43,7 +43,6 @@ BuildArch:      noarch
 %{lua_provides}
 %if "%{flavor}" != ""
 Requires:       %{flavor}
-Obsoletes:      lua-%{mod_name}
 %if "%{lua_version}" == "%{lua_version_default}"
 Suggests:       lua-%{mod_name}-doc = %{version}
 %endif

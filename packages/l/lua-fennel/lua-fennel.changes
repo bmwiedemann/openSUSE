@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Nov 25 12:05:31 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Drop the stray unversioned Obsoletes: lua-fennel; the
+  lua_provides macro already emits the proper versioned
+  Provides/Obsoletes for the default flavour.
+
+-------------------------------------------------------------------
 Thu May 28 15:55:16 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Keep man pages in the system man path and make the -doc package
