@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sun Nov 29 08:05:53 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 3.0.5
+  Features
+  * recurse: Support multiple albums per directory (f6ef0c8).
+  * coverartarchive: Retry on http timeouts (cfc9b5f).
+  * http: Share clients across searches to respect rate limits
+    (a59857d).
+  * http: Enforce sliding window rate limits (62b4aa3).
+  * http: Share retry logic across all sources (984e1ab).
+  Bug fixes
+  * deezer: Avoid field-scoped search queries (89f88c1).
+    http: Avoid caching broken responses (43e4463).
+
+-------------------------------------------------------------------
 Fri Oct  2 19:56:35 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 3.0.3
