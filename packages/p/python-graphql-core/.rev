@@ -182,4 +182,40 @@
     experimental_directives_on_directive_definitions has been removed.</comment>
     <requestid>1395656</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>03b5c044bc1ad8908bd70b203f7daf5a</srcmd5>
+    <version>3.3.2</version>
+    <time>1796045251</time>
+    <user>anag_factory</user>
+    <comment>- update to 3.3.2 (bsc#1287830, CVE-2026-75507, bsc#1287829,
+  CVE-2026-75508):
+  * **This release contains security fixes.** It fixes four
+    denial-of-service vulnerabilities in the validator and the
+    parser, so upgrading is recommended for all users of GraphQL-
+    core 3.3. It also includes behavior changes, new features and
+    bug fixes, see below. The security fixes are also available
+    for GraphQL-core 3.2 in version 3.2.14. Security advisories
+    for these fixes will be published here after the coordinated
+    disclosure with GraphQL.js.
+  * `MaxIntrospectionDepthRule` walked fragments repeatedly, so
+    validating a small document with the default rules could take
+    exponential time. Fragments already checked at the same or a
+    greater depth are now skipped. The rule also no longer raises
+    `RecursionError` for long fragment chains under an
+    introspection field.
+  * Fragments shared by many operations were walked again for
+    every operation, so validation with the default rules took
+    quadratic time. Validation now also stops with &quot;Validation
+    aborted.&quot; once the work on shared fragments exceeds 50,000
+    units (module attribute
+    `graphql.validation.validation_context.MAX_FRAGMENT_WORK`).
+  * The budget of `OverlappingFieldsCanBeMergedRule` from
+    CVE-2026-75507 counted only field comparisons, so some
+    documents could still take quadratic time. It now covers all
+    of the rule's work (see below).
+  * `max_tokens` from CVE-2026-75508 was only checked after a
+    whole run of comments had been read. It is now enforced while
+    the comments are skipped.</comment>
+    <requestid>1401494</requestid>
+  </revision>
 </revisionlist>

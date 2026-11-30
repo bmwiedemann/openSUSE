@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-graphql-core
-Version:        3.3.1
+Version:        3.3.2
 Release:        0
 Summary:        GraphQL implementation for Python
 License:        MIT
