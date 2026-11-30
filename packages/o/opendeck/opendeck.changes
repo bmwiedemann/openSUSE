@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Nov 30 06:21:09 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.14.3:
+  * Reduce active window polling interval to 1s
+  * Fix profile-switching race that could leave the device blank
+  * Harden global settings handling: validate plugin IDs before
+    filesystem operations
+  * Harden plugin archive extraction: contain extracted files to
+    the target plugin directory
+  * Build against OpenSSL v4 (openssl 0.10.82, openssl-sys 0.9.118)
+- Refresh vendor.tar.zst for the openssl/openssl-sys bump
+  (Windows-only objects stripped as before)
+
+-------------------------------------------------------------------
 Thu Nov 12 20:25:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package (2.14.2):

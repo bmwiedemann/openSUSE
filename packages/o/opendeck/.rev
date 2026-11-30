@@ -7,4 +7,12 @@
     <comment>New package opendeck 2.14.2 (X11:Utilities): Stream Deck controller (Tauri)</comment>
     <requestid>1397259</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>34637e217c4d51700c17520339f8e1bf</srcmd5>
+    <version>2.14.3</version>
+    <time>1796045268</time>
+    <user>anag_factory</user>
+    <comment>Update opendeck to 2.14.3: 1s window-poll, profile-switch race fix, plugin-ID validation, contained plugin extraction, OpenSSL v4.</comment>
+    <requestid>1401542</requestid>
+  </revision>
 </revisionlist>

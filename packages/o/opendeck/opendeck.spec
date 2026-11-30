@@ -23,7 +23,7 @@
 # Tauri link needs the release line tables only (cf. openidea).
 %global build_rustflags -Clink-arg=-Wl,-z,relro,-z,now -C debuginfo=1 -C strip=none
 Name:           opendeck
-Version:        2.14.2
+Version:        2.14.3
 Release:        0
 Summary:        Use stream controllers like the Elgato Stream Deck
 # Legal-Review-Notice: upstream is GPL-3.0-or-later; the rest is derived
