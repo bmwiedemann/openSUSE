@@ -120,4 +120,20 @@
   to fix problems with fromarray in GLib 2.87.0</comment>
     <requestid>1354006</requestid>
   </revision>
+  <revision rev="14" vrev="8">
+    <srcmd5>13e003324690757be4a2db6c8fe25bcb</srcmd5>
+    <version>0.9.2</version>
+    <time>1796045142</time>
+    <user>anag_factory</user>
+    <comment>small improvements and compatibility fixes
+
+- Add lua55.patch: use locals instead of assigning to generic
+  for-loop variables, which are constant in Lua 5.5. Fix loading
+  component, GObject and Gtk modules and the test-suite startup.
+- Build against GTK 3, which these overrides and tests require,
+  rather than GTK 4. Run tests under Xvfb to provide a display.
+- Set G_FILENAME_ENCODING=UTF-8 for the filename regression test.
+- Keep test failures fatal. All 197 tests pass with Lua 5.5.</comment>
+    <requestid>1401367</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Oct 24 16:30:38 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add lua55.patch: use locals instead of assigning to generic
+  for-loop variables, which are constant in Lua 5.5. Fix loading
+  component, GObject and Gtk modules and the test-suite startup.
+- Build against GTK 3, which these overrides and tests require,
+  rather than GTK 4. Run tests under Xvfb to provide a display.
+- Set G_FILENAME_ENCODING=UTF-8 for the filename regression test.
+- Keep test failures fatal. All 197 tests pass with Lua 5.5.
+
+-------------------------------------------------------------------
 Tue May 19 09:05:29 UTC 2026 - Dominik Heidler <dheidler@suse.de>
 
 - Add 002-Fix-GLib-2.87-regressions.patch for bsc#1261931

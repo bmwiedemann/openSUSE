@@ -40,6 +40,8 @@ Patch3:         pango-1_56_2.patch
 Patch4:         network_metered-property.patch
 # PATCH-FIX-UPSTREAM 002-Fix-GLib-2.87-regressions.patch gh#lgi-devs/lgi!352 dheidler@suse.de
 Patch5:         002-Fix-GLib-2.87-regressions.patch
+# PATCH-FIX-UPSTREAM lua55.patch -- avoid assigning to Lua 5.5 const loop variables
+Patch6:         lua55.patch
 BuildRequires:  lua-macros
 BuildRequires:  %{flavor}-devel
 BuildRequires:  pkgconfig
@@ -47,7 +49,8 @@ BuildRequires:  pkgconfig(gmodule-2.0)
 BuildRequires:  pkgconfig(gobject-introspection-1.0) >= 0.10.8
 BuildRequires:  pkgconfig(libffi)
 BuildRequires:  pkgconfig(pango)
-BuildRequires:  pkgconfig(gtk4)
+BuildRequires:  pkgconfig(gtk+-3.0)
+BuildRequires:  xvfb-run
 BuildRequires:  pkgconfig(cairo)
 Requires:       %{flavor}
 %lua_provides
@@ -90,7 +93,9 @@ make %{?_smp_mflags} V=1 \
   LUA_SHAREDIR=%{lua_noarchdir}
 
 %check
-make check || true
+# The filename regression test contains non-ASCII UTF-8 filenames.
+export G_FILENAME_ENCODING=UTF-8
+xvfb-run -a make check
 
 %files
 %if 0%{?suse_version} >= 1500

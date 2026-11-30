@@ -1,0 +1,67 @@
+Subject: Fix Lua 5.5 compatibility with read-only loop variables
+
+Lua 5.5 makes generic for-loop variables constant.  Use local
+variables for transformed names and column indices instead of
+assigning to the loop variables.  This fixes loading lgi and the
+GObject and Gtk overrides, allowing the test suite to start.
+Index: lgi-0.9.2/lgi/component.lua
+===================================================================
+--- lgi-0.9.2.orig/lgi/component.lua	2026-10-24 18:23:30.093225253 +0200
++++ lgi-0.9.2/lgi/component.lua	2026-10-24 18:30:27.553436717 +0200
+@@ -65,7 +65,7 @@
+       -- Load all known indices.
+       for en, idx in pairs(index) do
+ 	 val = xvalue(children[idx])
+-	 en = not xform_name_reverse and en or xform_name_reverse(en)
++	 local en = not xform_name_reverse and en or xform_name_reverse(en)
+ 	 if en then category[en] = val end
+       end
+ 
+Index: lgi-0.9.2/lgi/override/GObject-Object.lua
+===================================================================
+--- lgi-0.9.2.orig/lgi/override/GObject-Object.lua	2026-10-24 18:23:30.096069497 +0200
++++ lgi-0.9.2/lgi/override/GObject-Object.lua	2026-10-24 18:30:27.553436717 +0200
+@@ -76,7 +76,7 @@
+ 	 local argtype = self[name]
+ 	 if gi.isinfo(argtype) and argtype.is_property then
+ 	    local parameter = core.record.new(parameter_repo)
+-	    name = argtype.name
++	    local name = argtype.name
+ 	    local value = parameter.value
+ 
+ 	    -- Store the name string in some safe Lua place ('safe'
+Index: lgi-0.9.2/lgi/override/GObject-Value.lua
+===================================================================
+--- lgi-0.9.2.orig/lgi/override/GObject-Value.lua	2026-10-24 18:23:30.096483669 +0200
++++ lgi-0.9.2/lgi/override/GObject-Value.lua	2026-10-24 18:30:27.553436717 +0200
+@@ -84,7 +84,7 @@
+ 
+ local value_marshallers = {}
+ for name, gtype in pairs(Type) do
+-   name = core.downcase(name)
++   local name = core.downcase(name)
+    local get = Value['get_' .. name]
+    local set = Value['set_' .. name]
+    if get and set then
+@@ -113,7 +113,7 @@
+ -- Override marshallers for enums and bitmaps, marshal them as strings
+ -- or sets of string flags.
+ for name, gtype in pairs { ENUM = Type.ENUM, FLAGS = Type.FLAGS } do
+-   name = core.downcase(name)
++   local name = core.downcase(name)
+    local get = Value._method['get_' .. name]
+    local set = Value._method['set_' .. name]
+    value_marshallers[gtype] = function(value, params, ...)
+Index: lgi-0.9.2/lgi/override/Gtk.lua
+===================================================================
+--- lgi-0.9.2.orig/lgi/override/Gtk.lua	2026-10-24 18:23:30.097585527 +0200
++++ lgi-0.9.2/lgi/override/Gtk.lua	2026-10-24 18:30:27.557436792 +0200
+@@ -326,7 +326,7 @@
+ local function treemodel_prepare_values(model, values)
+    local cols, vals = {}, {}
+    for column, value in pairs(values) do
+-      column = column - 1
++      local column = column - 1
+       cols[#cols + 1] = column
+       vals[#vals + 1] = GObject.Value(model:get_column_type(column), value)
+    end
