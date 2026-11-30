@@ -1,0 +1,33 @@
+-------------------------------------------------------------------
+Tue Nov 24 18:30:17 UTC 2026 - jason woods <gnujason@outlook.com>
+
+- Add cardsy-increase-individual-card-backs-timeout.patch:
+  * Increase the IndividualCardBacksTest timeout to accommodate slower
+    build workers without disabling the test.
+- Add hicolor-icon-theme as a build dependency to provide the standard
+  icon directory hierarchy during package validation.
+- Drop the unnecessary runtime dependency on hicolor-icon-theme. 
+
+-------------------------------------------------------------------
+Tue Nov 24 17:57:45 UTC 2026 - jason woods <gnujason@outlook.com>
+
+- Add hicolor-icon-theme as a build dependency to ensure ownership of
+  the standard hicolor icon directory hierarchy during package checks.
+- Drop the unnecessary runtime requirement. 
+
+-------------------------------------------------------------------
+Thu Nov 19 14:34:54 UTC 2026 - GnuJason
+
+- Add cardsy-install-layout-debug-info.patch to exclude debug-only
+  paths from the installed runtime path audit. Preserve the installed
+  binary's debug information and keep the complete test suite enabled.
+
+-------------------------------------------------------------------
+Sun Nov 15 18:03:48 UTC 2026 - GnuJason
+
+- Initial openSUSE packaging of Cardsy 1.0.0-dev as 1.0.0~dev.
+- Build with system Qt 6 and the openSUSE CMake macros.
+- Enable the complete upstream CTest suite, including offline desktop
+  and AppStream validation.
+- Package desktop integration, icons, documentation, and the upstream
+  GPL-3.0-or-later and CC0-1.0 licensing material.

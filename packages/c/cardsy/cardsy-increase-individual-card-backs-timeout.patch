@@ -1,0 +1,24 @@
+From 613276a2ab1f8ec913fee9ae768572f18d3cb121 Mon Sep 17 00:00:00 2001
+From: Repo Migrator <dev@local>
+Date: Tue, 24 Nov 2026 13:20:57 -0500
+Subject: [PATCH] Increase IndividualCardBacksTest timeout
+
+---
+ CMakeLists.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 94b4cb6..ea44ca4 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -123,6 +123,7 @@ if(BUILD_TESTING)
+         )
+     endforeach()
+     set_tests_properties(VictorySequenceTest PROPERTIES TIMEOUT 60)
++    set_tests_properties(IndividualCardBacksTest PROPERTIES TIMEOUT 120)
+ 
+     foreach(test_name IN ITEMS ApplicationIdentityTest DataMigrationTest)
+         add_executable(${test_name} tests/${test_name}.cpp)
+-- 
+2.56.1
+

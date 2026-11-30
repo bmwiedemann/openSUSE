@@ -1,0 +1,40 @@
+From: Cardsy package maintainers
+Subject: [PATCH] Check installed runtime paths without scanning debug information
+
+RPM builds retain debug information until after %check. Debug sections may
+contain LTO compilation directories and system startup-object build paths;
+these are not runtime dependencies. Scan a temporary copy without debug
+sections, preserving both the installed executable and the runtime path audit.
+
+--- a/tests/InstallLayoutTest.cmake.in
++++ b/tests/InstallLayoutTest.cmake.in
+@@ -51,7 +51,16 @@ foreach(prefix IN ITEMS "${stage}/usr" "${custom}")
+     if(NOT result EQUAL 0 OR NOT version STREQUAL "@CARDSY_DISPLAY_NAME@ @CARDSY_VERSION@\n")
+         message(FATAL_ERROR "Installed --version failed: ${version} ${error}")
+     endif()
+-    file(STRINGS "${binary}" binary_strings)
++    # Debug-only build paths are not installed runtime dependencies.
++    set(path_check_binary "${build_directory}/cardsy-path-check")
++    execute_process(COMMAND "@CMAKE_STRIP@" --strip-debug
++        -o "${path_check_binary}" "${binary}"
++        RESULT_VARIABLE result OUTPUT_VARIABLE output ERROR_VARIABLE error)
++    if(NOT result EQUAL 0)
++        message(FATAL_ERROR "Preparing runtime path inspection failed: ${output}\n${error}")
++    endif()
++    file(STRINGS "${path_check_binary}" binary_strings)
++    file(REMOVE "${path_check_binary}")
+     foreach(private_path IN ITEMS "@CMAKE_SOURCE_DIR@" "@CMAKE_BINARY_DIR@" "$ENV{HOME}")
+         if(private_path AND NOT private_path STREQUAL "/")
+             string(FIND "${binary_strings}" "${private_path}" found)
+--- a/docs/desktop-installation.md
++++ b/docs/desktop-installation.md
+@@ -108,6 +108,9 @@ GCC/Clang file-prefix maps make Cardsy-owned source/debug paths reproducible
+ without manually stripping the executable. System startup objects may contain
+ their distribution build locations; these are not Cardsy RPATHs or private
+ developer dependencies.
++The install-layout test scans a temporary copy with debug sections removed,
++so debug-only build paths do not fail the runtime path audit. The installed
++executable retains its debug information for distribution tooling.
+ Sanitizer instrumentation can intentionally retain additional source locations
+ for diagnostics. Those debug binaries are not the distribution payload: normal
+ staged-install path inspection is separate from the applicable sanitizer
