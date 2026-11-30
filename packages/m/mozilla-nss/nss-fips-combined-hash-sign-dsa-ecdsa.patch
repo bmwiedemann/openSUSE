@@ -16,7 +16,7 @@ Index: nss/cmd/lib/pk11table.c
 ===================================================================
 --- nss.orig/cmd/lib/pk11table.c
 +++ nss/cmd/lib/pk11table.c
-@@ -405,6 +405,10 @@ const Constant _consts[] = {
+@@ -461,6 +461,10 @@ const Constant _consts[] = {
      mkEntry(CKM_DSA_KEY_PAIR_GEN, Mechanism),
      mkEntry(CKM_DSA, Mechanism),
      mkEntry(CKM_DSA_SHA1, Mechanism),
@@ -27,7 +27,7 @@ Index: nss/cmd/lib/pk11table.c
      mkEntry(CKM_DH_PKCS_KEY_PAIR_GEN, Mechanism),
      mkEntry(CKM_DH_PKCS_DERIVE, Mechanism),
      mkEntry(CKM_X9_42_DH_DERIVE, Mechanism),
-@@ -570,6 +574,10 @@ const Constant _consts[] = {
+@@ -626,6 +630,10 @@ const Constant _consts[] = {
      mkEntry(CKM_EC_KEY_PAIR_GEN, Mechanism),
      mkEntry(CKM_ECDSA, Mechanism),
      mkEntry(CKM_ECDSA_SHA1, Mechanism),
@@ -42,7 +42,7 @@ Index: nss/lib/pk11wrap/pk11mech.c
 ===================================================================
 --- nss.orig/lib/pk11wrap/pk11mech.c
 +++ nss/lib/pk11wrap/pk11mech.c
-@@ -379,6 +379,10 @@ PK11_GetKeyType(CK_MECHANISM_TYPE type,
+@@ -314,6 +314,10 @@ PK11_GetKeyType(CK_MECHANISM_TYPE type, unsigned long len)
              return CKK_RSA;
          case CKM_DSA:
          case CKM_DSA_SHA1:
@@ -53,7 +53,7 @@ Index: nss/lib/pk11wrap/pk11mech.c
          case CKM_DSA_KEY_PAIR_GEN:
              return CKK_DSA;
          case CKM_DH_PKCS_DERIVE:
-@@ -389,6 +393,10 @@ PK11_GetKeyType(CK_MECHANISM_TYPE type,
+@@ -324,6 +328,10 @@ PK11_GetKeyType(CK_MECHANISM_TYPE type, unsigned long len)
              return CKK_KEA;
          case CKM_ECDSA:
          case CKM_ECDSA_SHA1:
@@ -68,7 +68,7 @@ Index: nss/lib/softoken/pkcs11c.c
 ===================================================================
 --- nss.orig/lib/softoken/pkcs11c.c
 +++ nss/lib/softoken/pkcs11c.c
-@@ -2933,6 +2933,38 @@ sftk_MLDSAGetSigLen(CK_ML_DSA_PARAMETER_
+@@ -3125,6 +3125,38 @@ sftk_MLDSAGetSigLen(CK_ML_DSA_PARAMETER_SET_TYPE paramSet)
      return 0;
  }
  
@@ -107,7 +107,7 @@ Index: nss/lib/softoken/pkcs11c.c
  /* NSC_SignInit setups up the signing operations. There are three basic
   * types of signing:
   *      (1) the tradition single part, where "Raw RSA" or "Raw DSA" is applied
-@@ -3903,6 +3935,22 @@ NSC_VerifyInit(CK_SESSION_HANDLE hSessio
+@@ -4096,6 +4128,22 @@ NSC_VerifyInit(CK_SESSION_HANDLE hSession,
          info->hashOid = SEC_OID_##mmm;        \
          goto finish_rsa;
  
@@ -130,7 +130,7 @@ Index: nss/lib/softoken/pkcs11c.c
      switch (pMechanism->mechanism) {
          INIT_RSA_VFY_MECH(MD5)
          INIT_RSA_VFY_MECH(MD2)
-@@ -5664,10 +5712,9 @@ sftk_PairwiseConsistencyCheck(CK_SESSION
+@@ -5872,10 +5920,9 @@ sftk_PairwiseConsistencyCheck(CK_SESSION_HANDLE hSession, SFTKSlot *slot,
              canSignVerify = PR_FALSE;
          }
      }
@@ -146,7 +146,7 @@ Index: nss/lib/softoken/softoken.h
 ===================================================================
 --- nss.orig/lib/softoken/softoken.h
 +++ nss/lib/softoken/softoken.h
-@@ -35,6 +35,16 @@ RSA_HashCheckSign(SECOidTag hashOid, NSS
+@@ -35,6 +35,16 @@ RSA_HashCheckSign(SECOidTag hashOid, NSSLOWKEYPublicKey *key,
                    const unsigned char *sig, unsigned int sigLen,
                    const unsigned char *hash, unsigned int hashLen);
  

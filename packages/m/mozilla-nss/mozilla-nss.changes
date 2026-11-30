@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Nov 26 21:49:33 UTC 2026 - Wolfgang Rosenauer <wr@rosenauer.org>
+
+- update to version 3.133
+  * no public release notes found
+- refresh patches
+- remove nss-fips-aes-gcm-restrict.patch (upstream)
+- rebase nss-fips-approved-crypto-non-ec.patch: drop hunks which
+  are upstream now (FIPS indicator special classes, hash/key length
+  checks, targetKeyLength parameter of sftk_operationIsFIPS)
+
+-------------------------------------------------------------------
 Thu Oct 22 03:04:18 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 3.132:

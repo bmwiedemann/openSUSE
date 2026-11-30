@@ -40,9 +40,9 @@
 %define origname mozilla-nss
 
 Name:           %{origname}%{psuffix}
-Version:        3.132
+Version:        3.133
 Release:        0
-%define underscore_version 3_132
+%define underscore_version 3_133
 Summary:        Network Security Services
 License:        MPL-2.0
 Group:          System/Libraries
@@ -97,7 +97,6 @@ Patch47:        nss-fips-pct-pubkeys.patch
 Patch48:        nss-fips-test.patch
 Patch49:        nss-allow-slow-tests-s390x.patch
 Patch50:        nss-fips-bsc1223724.patch
-Patch51:        nss-fips-aes-gcm-restrict.patch
 %if 0%{?sle_version} >= 120000 && 0%{?sle_version} < 150000
 # aarch64 + gcc4.8 fails to build on SLE-12 due to undefined references
 BuildRequires:  gcc9-c++
@@ -275,7 +274,6 @@ cd nss
 %patch -P 49 -p1
 %endif
 %patch -P 50 -p1
-%patch -P 51 -p1
 %endif
 
 # additional CA certificates

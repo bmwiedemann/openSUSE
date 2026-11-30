@@ -16,7 +16,7 @@ Index: nss/tests/dbtests/dbtests.sh
 ===================================================================
 --- nss.orig/tests/dbtests/dbtests.sh
 +++ nss/tests/dbtests/dbtests.sh
-@@ -366,7 +366,8 @@ dbtest_main()
+@@ -584,7 +584,8 @@ dbtest_main()
        RARRAY=($dtime)
        TIMEARRAY=(${RARRAY[1]//./ })
        echo "${TIMEARRAY[0]} seconds"

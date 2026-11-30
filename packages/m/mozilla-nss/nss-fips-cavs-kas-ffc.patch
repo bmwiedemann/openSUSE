@@ -16,7 +16,7 @@ Index: nss/cmd/fipstest/fipstest.c
 ===================================================================
 --- nss.orig/cmd/fipstest/fipstest.c
 +++ nss/cmd/fipstest/fipstest.c
-@@ -2257,6 +2257,29 @@ fips_hashBuf(HASH_HashType type, unsigne
+@@ -2257,6 +2257,29 @@ fips_hashBuf(HASH_HashType type, unsigned char *hashBuf,
      return rv;
  }
  
@@ -46,7 +46,7 @@ Index: nss/cmd/fipstest/fipstest.c
  int
  fips_hashLen(HASH_HashType type)
  {
-@@ -8892,6 +8915,168 @@ out:
+@@ -8895,6 +8918,168 @@ out:
      }
  }
  
@@ -215,7 +215,7 @@ Index: nss/cmd/fipstest/fipstest.c
  int
  main(int argc, char **argv)
  {
-@@ -9078,6 +9263,15 @@ main(int argc, char **argv)
+@@ -9081,6 +9266,15 @@ main(int argc, char **argv)
          /* AES Keywrap */
          /***************/
          keywrap(argv[2]);

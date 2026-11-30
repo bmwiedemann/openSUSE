@@ -3847,4 +3847,18 @@
     <comment>1</comment>
     <requestid>1395161</requestid>
   </revision>
+  <revision rev="250" vrev="1">
+    <srcmd5>dfd6b429d655382df176f369c0eebb37</srcmd5>
+    <version>3.133</version>
+    <time>1796044978</time>
+    <user>anag_factory</user>
+    <comment>- update to version 3.133
+  * no public release notes found
+- refresh patches
+- remove nss-fips-aes-gcm-restrict.patch (upstream)
+- rebase nss-fips-approved-crypto-non-ec.patch: drop hunks which
+  are upstream now (FIPS indicator special classes, hash/key length
+  checks, targetKeyLength parameter of sftk_operationIsFIPS)</comment>
+    <requestid>1401184</requestid>
+  </revision>
 </revisionlist>

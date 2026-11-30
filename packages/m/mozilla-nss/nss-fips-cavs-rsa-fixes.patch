@@ -23,7 +23,7 @@ Index: nss/cmd/fipstest/fipstest.c
  
              /* Perform RSA verification with the RSA public key. */
              rv = RSA_HashCheckSign(shaOid,
-@@ -9521,6 +9521,7 @@ main(int argc, char **argv)
+@@ -9524,6 +9524,7 @@ main(int argc, char **argv)
      init_functions();
      RNG_RNGInit();
      SECOID_Init();

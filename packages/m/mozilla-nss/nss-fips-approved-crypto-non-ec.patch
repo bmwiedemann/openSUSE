@@ -19,7 +19,7 @@ Index: nss/lib/freebl/deprecated/alg2268.c
  /*
  ** RC2 symmetric block cypher
  */
-@@ -119,6 +121,7 @@ static const PRUint8 S[256] = {
+@@ -111,6 +113,7 @@ static const PRUint8 S[256] = {
  RC2Context *
  RC2_AllocateContext(void)
  {
@@ -27,7 +27,7 @@ Index: nss/lib/freebl/deprecated/alg2268.c
      return PORT_ZNew(RC2Context);
  }
  SECStatus
-@@ -133,6 +136,8 @@ RC2_InitContext(RC2Context *cx, const un
+@@ -125,6 +128,8 @@ RC2_InitContext(RC2Context *cx, const unsigned char *key, unsigned int len,
  #endif
      PRUint8 tmpB;
  
@@ -36,7 +36,7 @@ Index: nss/lib/freebl/deprecated/alg2268.c
      if (!key || !cx || !len || len > (sizeof cx->B) ||
          efLen8 > (sizeof cx->B)) {
          PORT_SetError(SEC_ERROR_INVALID_ARGS);
-@@ -204,7 +209,11 @@ RC2Context *
+@@ -196,7 +201,11 @@ RC2Context *
  RC2_CreateContext(const unsigned char *key, unsigned int len,
                    const unsigned char *iv, int mode, unsigned efLen8)
  {
@@ -49,7 +49,7 @@ Index: nss/lib/freebl/deprecated/alg2268.c
      if (cx) {
          SECStatus rv = RC2_InitContext(cx, key, len, iv, mode, efLen8, 0);
          if (rv != SECSuccess) {
-@@ -456,7 +465,11 @@ RC2_Encrypt(RC2Context *cx, unsigned cha
+@@ -448,7 +457,11 @@ RC2_Encrypt(RC2Context *cx, unsigned char *output,
              unsigned int *outputLen, unsigned int maxOutputLen,
              const unsigned char *input, unsigned int inputLen)
  {
@@ -62,7 +62,7 @@ Index: nss/lib/freebl/deprecated/alg2268.c
      if (inputLen) {
          if (inputLen % RC2_BLOCK_SIZE) {
              PORT_SetError(SEC_ERROR_INPUT_LEN);
-@@ -490,7 +503,11 @@ RC2_Decrypt(RC2Context *cx, unsigned cha
+@@ -482,7 +495,11 @@ RC2_Decrypt(RC2Context *cx, unsigned char *output,
              unsigned int *outputLen, unsigned int maxOutputLen,
              const unsigned char *input, unsigned int inputLen)
  {
@@ -87,7 +87,7 @@ Index: nss/lib/freebl/arcfour.c
  
  /* Architecture-dependent defines */
  
-@@ -161,7 +162,9 @@ RC4_InitContext(RC4Context *cx, const un
+@@ -161,7 +162,9 @@ RC4_InitContext(RC4Context *cx, const unsigned char *key, unsigned int len,
  RC4Context *
  RC4_CreateContext(const unsigned char *key, int len)
  {
@@ -111,7 +111,7 @@ Index: nss/lib/freebl/deprecated/seed.c
  static const seed_word SS[4][256] = {
      { 0x2989a1a8, 0x05858184, 0x16c6d2d4, 0x13c3d3d0,
        0x14445054, 0x1d0d111c, 0x2c8ca0ac, 0x25052124,
-@@ -301,6 +303,8 @@ SEED_set_key(const unsigned char rawkey[
+@@ -301,6 +303,8 @@ SEED_set_key(const unsigned char rawkey[SEED_KEY_LENGTH],
      seed_word K0, K1, K2, K3;
      seed_word t0, t1;
  
@@ -120,7 +120,7 @@ Index: nss/lib/freebl/deprecated/seed.c
      char2word(rawkey, K0);
      char2word(rawkey + 4, K1);
      char2word(rawkey + 8, K2);
-@@ -349,6 +353,8 @@ SEED_encrypt(const unsigned char s[SEED_
+@@ -349,6 +353,8 @@ SEED_encrypt(const unsigned char s[SEED_BLOCK_SIZE],
      seed_word L0, L1, R0, R1;
      seed_word t0, t1;
  
@@ -129,7 +129,7 @@ Index: nss/lib/freebl/deprecated/seed.c
      char2word(s, L0);
      char2word(s + 4, L1);
      char2word(s + 8, R0);
-@@ -385,6 +391,8 @@ SEED_decrypt(const unsigned char s[SEED_
+@@ -385,6 +391,8 @@ SEED_decrypt(const unsigned char s[SEED_BLOCK_SIZE],
      seed_word L0, L1, R0, R1;
      seed_word t0, t1;
  
@@ -138,7 +138,7 @@ Index: nss/lib/freebl/deprecated/seed.c
      char2word(s, L0);
      char2word(s + 4, L1);
      char2word(s + 8, R0);
-@@ -419,6 +427,8 @@ SEED_ecb_encrypt(const unsigned char *in
+@@ -419,6 +427,8 @@ SEED_ecb_encrypt(const unsigned char *in,
                   size_t inLen,
                   const SEED_KEY_SCHEDULE *ks, int enc)
  {
@@ -147,7 +147,7 @@ Index: nss/lib/freebl/deprecated/seed.c
      if (enc) {
          while (inLen > 0) {
              SEED_encrypt(in, out, ks);
-@@ -445,6 +455,8 @@ SEED_cbc_encrypt(const unsigned char *in
+@@ -445,6 +455,8 @@ SEED_cbc_encrypt(const unsigned char *in, unsigned char *out,
      unsigned char tmp[SEED_BLOCK_SIZE];
      const unsigned char *iv = ivec;
  
@@ -156,7 +156,7 @@ Index: nss/lib/freebl/deprecated/seed.c
      if (enc) {
          while (len >= SEED_BLOCK_SIZE) {
              for (n = 0; n < SEED_BLOCK_SIZE; ++n) {
-@@ -528,6 +540,7 @@ SEED_cbc_encrypt(const unsigned char *in
+@@ -528,6 +540,7 @@ SEED_cbc_encrypt(const unsigned char *in, unsigned char *out,
  SEEDContext *
  SEED_AllocateContext(void)
  {
@@ -164,7 +164,7 @@ Index: nss/lib/freebl/deprecated/seed.c
      return PORT_ZNew(SEEDContext);
  }
  
-@@ -536,6 +549,8 @@ SEED_InitContext(SEEDContext *cx, const
+@@ -536,6 +549,8 @@ SEED_InitContext(SEEDContext *cx, const unsigned char *key,
                   unsigned int keylen, const unsigned char *iv,
                   int mode, unsigned int encrypt, unsigned int unused)
  {
@@ -191,7 +191,7 @@ Index: nss/lib/freebl/deprecated/seed.c
      if (rv != SECSuccess) {
          PORT_ZFree(cx, sizeof *cx);
          cx = NULL;
-@@ -595,6 +614,8 @@ SEED_Encrypt(SEEDContext *cx, unsigned c
+@@ -595,6 +614,8 @@ SEED_Encrypt(SEEDContext *cx, unsigned char *out, unsigned int *outLen,
               unsigned int maxOutLen, const unsigned char *in,
               unsigned int inLen)
  {
@@ -200,7 +200,7 @@ Index: nss/lib/freebl/deprecated/seed.c
      if (!cx) {
          PORT_SetError(SEC_ERROR_INVALID_ARGS);
          return SECFailure;
-@@ -635,6 +656,8 @@ SEED_Decrypt(SEEDContext *cx, unsigned c
+@@ -635,6 +656,8 @@ SEED_Decrypt(SEEDContext *cx, unsigned char *out, unsigned int *outLen,
               unsigned int maxOutLen, const unsigned char *in,
               unsigned int inLen)
  {
@@ -258,7 +258,7 @@ Index: nss/lib/freebl/md2.c
      if (!cx) {
          PORT_SetError(PR_OUT_OF_MEMORY_ERROR);
          return SECFailure;
-@@ -81,7 +85,9 @@ MD2_Hash(unsigned char *dest, const char
+@@ -81,7 +85,9 @@ MD2_Hash(unsigned char *dest, const char *src)
  MD2Context *
  MD2_NewContext(void)
  {
@@ -269,7 +269,7 @@ Index: nss/lib/freebl/md2.c
      if (cx == NULL) {
          PORT_SetError(PR_OUT_OF_MEMORY_ERROR);
          return NULL;
-@@ -226,6 +232,7 @@ MD2_End(MD2Context *cx, unsigned char *d
+@@ -233,6 +239,7 @@ MD2_End(MD2Context *cx, unsigned char *digest,
          unsigned int *digestLen, unsigned int maxDigestLen)
  {
      PRUint8 padStart;
@@ -323,7 +323,7 @@ Index: nss/lib/freebl/nsslowhash.c
  
  struct NSSLOWInitContextStr {
      int count;
-@@ -69,6 +70,15 @@ NSSLOWHASH_NewContext(NSSLOWInitContext
+@@ -69,6 +70,15 @@ NSSLOWHASH_NewContext(NSSLOWInitContext *initContext,
  {
      NSSLOWHASHContext *context;
  
@@ -349,9 +349,9 @@ Index: nss/lib/freebl/rawhash.c
  #include "secerr.h"
 +#include "fips.h"
  
- #define RawHashBase(ctxtype, mmm)                                                        \
-     static void *                                                                        \
-@@ -236,7 +237,11 @@ const SECHashObject SECRawHashObjects[]
+ #define RawHashBase(ctxtype, mmm)                                                    \
+     static void *                                                                    \
+@@ -236,7 +237,11 @@ const SECHashObject SECRawHashObjects[] = {
  const SECHashObject *
  HASH_GetRawHashObject(HASH_HashType hashType)
  {
@@ -368,25 +368,16 @@ Index: nss/lib/softoken/pkcs11c.c
 ===================================================================
 --- nss.orig/lib/softoken/pkcs11c.c
 +++ nss/lib/softoken/pkcs11c.c
-@@ -554,7 +554,7 @@ sftk_InitGeneric(SFTKSession *session, C
-     context->maxLen = 0;
-     context->signature = NULL;
-     context->isFIPS = sftk_operationIsFIPS(session->slot, pMechanism,
--                                           operation, key);
-+                                           operation, key, 0);
-     *contextPtr = context;
-     return CKR_OK;
- }
-@@ -5347,7 +5347,7 @@ NSC_GenerateKey(CK_SESSION_HANDLE hSessi
+@@ -5550,7 +5550,7 @@ NSC_GenerateKey(CK_SESSION_HANDLE hSession,
      /* we need to do this check at the end, so we can check the generated key
       * length against fips requirements */
      sftk_setFIPS(key, sftk_operationIsFIPS(slot, pMechanism, CKA_NSS_GENERATE,
--                                           key));
+-                                           key, 0));
 +                                           key, key_length * PR_BITS_PER_BYTE));
      session->lastOpWasFIPS = sftk_hasFIPS(key);
      sftk_FreeSession(session);
      if (crv != CKR_OK) {
-@@ -5988,7 +5988,7 @@ NSC_GenerateKeyPair(CK_SESSION_HANDLE hS
+@@ -6191,7 +6191,7 @@ NSC_GenerateKeyPair(CK_SESSION_HANDLE hSession,
      CK_OBJECT_CLASS privClass = CKO_PRIVATE_KEY;
      int i;
      SFTKSlot *slot = sftk_SlotFromSessionHandle(hSession);
@@ -395,53 +386,17 @@ Index: nss/lib/softoken/pkcs11c.c
  
      /* RSA */
      int public_modulus_bits = 0;
-@@ -6744,7 +6744,10 @@ NSC_GenerateKeyPair(CK_SESSION_HANDLE hS
-      * meets the key length requirements */
+@@ -6974,6 +6974,9 @@ NSC_GenerateKeyPair(CK_SESSION_HANDLE hSession,
      sftk_setFIPS(privateKey, sftk_operationIsFIPS(slot, pMechanism,
                                                    CKA_NSS_GENERATE_KEY_PAIR,
--                                                  privateKey));
-+                                                  privateKey, 0));
+                                                   privateKey, 0));
 +    sftk_setFIPS(publicKey, sftk_operationIsFIPS(slot, pMechanism,
 +                                                 CKA_NSS_GENERATE_KEY_PAIR,
 +                                                 publicKey, 0));
      session->lastOpWasFIPS = sftk_hasFIPS(privateKey);
      sftk_setFIPS(publicKey, session->lastOpWasFIPS);
      sftk_FreeSession(session);
-@@ -8114,6 +8117,14 @@ sftk_HKDF(CK_HKDF_PARAMS_PTR params, CK_
-         keySize = hashLen;
-     }
- 
-+    if (!params->bExpand) {
-+        keySize = hashLen;
-+    }
-+
-+    if (!params->bExpand) {
-+        keySize = hashLen;
-+    }
-+
-     /* sourceKey is NULL if we are called from the POST, skip the
-      * sensitiveCheck */
-     if (sourceKey != NULL) {
-@@ -8169,7 +8180,7 @@ sftk_HKDF(CK_HKDF_PARAMS_PTR params, CK_
-                     mech.ulParameterLen = sizeof(*params);
-                     sftk_setFIPS(key, sftk_operationIsFIPS(saltKey->slot,
-                                                            &mech, CKA_DERIVE,
--                                                           saltKey));
-+                                                           saltKey, keySize*PR_BITS_PER_BYTE));
-                 }
-                 saltKeySource = saltKey->source;
-                 saltKey_att = sftk_FindAttribute(saltKey, CKA_VALUE);
-@@ -8486,7 +8497,8 @@ NSC_DeriveKey(CK_SESSION_HANDLE hSession
-         }
-     }
-     sftk_setFIPS(key, sftk_operationIsFIPS(slot, pMechanism,
--                                           CKA_DERIVE, sourceKey));
-+                                           CKA_DERIVE, sourceKey,
-+                                           keySize*PR_BITS_PER_BYTE));
- 
-     switch (mechanism) {
-         /* get a public key from a private key. nsslowkey_ConvertToPublickey()
-@@ -8691,7 +8703,7 @@ NSC_DeriveKey(CK_SESSION_HANDLE hSession
+@@ -9107,7 +9110,7 @@ NSC_DeriveKey(CK_SESSION_HANDLE hSession,
              } else {
                  /* now allocate the hash contexts */
                  md5 = MD5_NewContext();
@@ -450,7 +405,7 @@ Index: nss/lib/softoken/pkcs11c.c
                      PORT_Memset(crsrdata, 0, sizeof crsrdata);
                      crv = CKR_HOST_MEMORY;
                      break;
-@@ -9083,6 +9095,7 @@ NSC_DeriveKey(CK_SESSION_HANDLE hSession
+@@ -9512,6 +9515,7 @@ NSC_DeriveKey(CK_SESSION_HANDLE hSession,
                  PORT_Assert(i <= sizeof key_block);
              }
  
@@ -471,7 +426,7 @@ Index: nss/lib/freebl/desblapi.c
  #if defined(NSS_X86_OR_X64)
  /* Intel X86 CPUs do unaligned loads and stores without complaint. */
  #define COPY8B(to, from, ptr) \
-@@ -145,12 +147,14 @@ DES_InitContext(DESContext *cx, const un
+@@ -145,12 +147,14 @@ DES_InitContext(DESContext *cx, const unsigned char *key, unsigned int keylen,
                  unsigned int unused)
  {
      DESDirection opposite;
@@ -486,7 +441,7 @@ Index: nss/lib/freebl/desblapi.c
      switch (mode) {
          case NSS_DES: /* DES ECB */
              DES_MakeSchedule(cx->ks0, key, cx->direction);
-@@ -201,8 +205,11 @@ DES_InitContext(DESContext *cx, const un
+@@ -201,8 +205,11 @@ DES_InitContext(DESContext *cx, const unsigned char *key, unsigned int keylen,
  DESContext *
  DES_CreateContext(const BYTE *key, const BYTE *iv, int mode, PRBool encrypt)
  {
@@ -520,7 +475,7 @@ Index: nss/lib/softoken/fips_algorithms.h
 ===================================================================
 --- nss.orig/lib/softoken/fips_algorithms.h
 +++ nss/lib/softoken/fips_algorithms.h
-@@ -28,7 +28,9 @@ SFTKFIPSAlgorithmList sftk_fips_mechs[]
+@@ -28,7 +28,9 @@ SFTKFIPSAlgorithmList sftk_fips_mechs[] = {
  #define CKF_KPG CKF_GENERATE_KEY_PAIR
  #define CKF_GEN CKF_GENERATE
  #define CKF_SGN (CKF_SIGN | CKF_VERIFY)
@@ -531,7 +486,7 @@ Index: nss/lib/softoken/fips_algorithms.h
  #define CKF_KEK (CKF_WRAP | CKF_UNWRAP)
  #define CKF_KEA CKF_DERIVE
  #define CKF_KDF CKF_DERIVE
-@@ -40,18 +42,38 @@ SFTKFIPSAlgorithmList sftk_fips_mechs[]
+@@ -40,18 +42,38 @@ SFTKFIPSAlgorithmList sftk_fips_mechs[] = {
  #define RSA_FB_STEP 1
  #define RSA_LEGACY_FB_KEY 1024, 1792 /* min, max */
  #define RSA_LEGACY_FB_STEP 256
@@ -573,7 +528,7 @@ Index: nss/lib/softoken/fips_algorithms.h
      /* -------------- RSA Multipart Signing Operations -------------------- */
      { CKM_SHA224_RSA_PKCS, { RSA_FB_KEY, CKF_SGN }, RSA_FB_STEP, SFTKFIPSNone },
      { CKM_SHA256_RSA_PKCS, { RSA_FB_KEY, CKF_SGN }, RSA_FB_STEP, SFTKFIPSNone },
-@@ -61,30 +83,42 @@ SFTKFIPSAlgorithmList sftk_fips_mechs[]
+@@ -61,30 +83,42 @@ SFTKFIPSAlgorithmList sftk_fips_mechs[] = {
      { CKM_SHA256_RSA_PKCS_PSS, { RSA_FB_KEY, CKF_SGN }, RSA_FB_STEP, SFTKFIPSRSAPSS },
      { CKM_SHA384_RSA_PKCS_PSS, { RSA_FB_KEY, CKF_SGN }, RSA_FB_STEP, SFTKFIPSRSAPSS },
      { CKM_SHA512_RSA_PKCS_PSS, { RSA_FB_KEY, CKF_SGN }, RSA_FB_STEP, SFTKFIPSRSAPSS },
@@ -627,7 +582,7 @@ Index: nss/lib/softoken/fips_algorithms.h
      { CKM_ECDSA_SHA224, { EC_FB_KEY, CKF_SGN }, EC_FB_STEP, SFTKFIPSECC },
      { CKM_ECDSA_SHA256, { EC_FB_KEY, CKF_SGN }, EC_FB_STEP, SFTKFIPSECC },
      { CKM_ECDSA_SHA384, { EC_FB_KEY, CKF_SGN }, EC_FB_STEP, SFTKFIPSECC },
-@@ -94,19 +128,30 @@ SFTKFIPSAlgorithmList sftk_fips_mechs[]
+@@ -94,19 +128,30 @@ SFTKFIPSAlgorithmList sftk_fips_mechs[] = {
      { CKM_AES_KEY_GEN, { AES_FB_KEY, CKF_GEN }, AES_FB_STEP, SFTKFIPSNone },
      { CKM_AES_ECB, { AES_FB_KEY, CKF_ENC }, AES_FB_STEP, SFTKFIPSNone },
      { CKM_AES_CBC, { AES_FB_KEY, CKF_ENC }, AES_FB_STEP, SFTKFIPSNone },
@@ -662,10 +617,10 @@ Index: nss/lib/softoken/fips_algorithms.h
      /* ------------------------- Hashing Operations ----------------------- */
      { CKM_SHA224, { 0, 0, CKF_HSH }, 1, SFTKFIPSNone },
      { CKM_SHA224_HMAC, { 112, 224, CKF_SGN }, 1, SFTKFIPSNone },
-@@ -123,46 +168,88 @@ SFTKFIPSAlgorithmList sftk_fips_mechs[]
+@@ -122,27 +167,50 @@ SFTKFIPSAlgorithmList sftk_fips_mechs[] = {
+     { CKM_SHA512_HMAC_GENERAL, { 256, 512, CKF_SGN }, 1, SFTKFIPSNone },
      /* --------------------- Secret Key Operations ------------------------ */
      { CKM_GENERIC_SECRET_KEY_GEN, { 8, 256, CKF_GEN }, 1, SFTKFIPSNone },
-     /* ---------------------- SSL/TLS operations ------------------------- */
 +#if 0
 +    /* Non-approved: SP 800-1400 - bsc#1222833 */
      { CKM_SHA224_KEY_DERIVATION, { 112, 224, CKF_KDF }, 1, SFTKFIPSNone },
@@ -673,19 +628,17 @@ Index: nss/lib/softoken/fips_algorithms.h
      { CKM_SHA384_KEY_DERIVATION, { 192, 384, CKF_KDF }, 1, SFTKFIPSNone },
      { CKM_SHA512_KEY_DERIVATION, { 256, 512, CKF_KDF }, 1, SFTKFIPSNone },
 +#endif
+     /* ---------------------- SSL/TLS operations ------------------------- */
 +#if 0
 +    /* Non-approved: bsc#1222826 */
      { CKM_TLS12_MASTER_KEY_DERIVE, { 384, 384, CKF_KDF }, 1, SFTKFIPSNone },
 -    { CKM_TLS12_MASTER_KEY_DERIVE_DH, { DH_FB_KEY, CKF_KDF }, 1, SFTKFIPSNone },
--    { CKM_TLS12_KEY_AND_MAC_DERIVE, { 384, 384, CKF_KDF }, 1, SFTKFIPSNone },
 +#endif
 +    { CKM_TLS12_MASTER_KEY_DERIVE_DH, { 384, 384, CKF_KDF }, 1, SFTKFIPSNone },
-+    { CKM_TLS12_KEY_AND_MAC_DERIVE, { 384, 384, CKF_KDF }, 1, SFTKFIPSTlsKeyCheck,
-+      offsetof(CK_TLS12_KEY_MAT_PARAMS, prfHashMechanism) },
+     { CKM_TLS12_KEY_AND_MAC_DERIVE, { 384, 384, CKF_KDF }, 1, SFTKFIPSTlsKeyCheck, offsetof(CK_TLS12_KEY_MAT_PARAMS, prfHashMechanism) },
+     { CKM_TLS_MAC, { 112, 512, CKF_SGN }, 1, SFTKFIPSChkHashTls, offsetof(CK_TLS_MAC_PARAMS, prfHashMechanism) },
      { CKM_TLS_PRF_GENERAL, { 8, 512, CKF_SGN }, 1, SFTKFIPSNone },
 -    { CKM_TLS_MAC, { 8, 512, CKF_SGN }, 1, SFTKFIPSNone },
-+    { CKM_TLS_MAC, { 112, 512, CKF_SGN }, 1, SFTKFIPSChkHashTls,
-+      offsetof(CK_TLS_MAC_PARAMS, prfHashMechanism) },
 +
 +    { CKM_NSS_TLS_PRF_GENERAL_SHA256, { 8, 512, CKF_SGN }, 1, SFTKFIPSNone },
 +#if 0
@@ -703,57 +656,23 @@ Index: nss/lib/softoken/fips_algorithms.h
 +
      /* sigh, is this algorithm really tested. ssl doesn't seem to have a
       * way of turning the extension off */
--    { CKM_NSS_TLS_EXTENDED_MASTER_KEY_DERIVE, { 192, 1024, CKF_KDF }, 1, SFTKFIPSNone },
--    { CKM_NSS_TLS_EXTENDED_MASTER_KEY_DERIVE_DH, { 192, 1024, CKF_DERIVE }, 1, SFTKFIPSNone },
-+    { CKM_NSS_TLS_EXTENDED_MASTER_KEY_DERIVE, { 192, 1024, CKF_KDF }, 1, SFTKFIPSChkHashTls,
-+      offsetof(CK_NSS_TLS_EXTENDED_MASTER_KEY_DERIVE_PARAMS, prfHashMechanism) },
-+    { CKM_NSS_TLS_EXTENDED_MASTER_KEY_DERIVE_DH, { 192, 1024, CKF_DERIVE }, 1, SFTKFIPSChkHashTls,
-+      offsetof(CK_NSS_TLS_EXTENDED_MASTER_KEY_DERIVE_PARAMS, prfHashMechanism) },
+     { CKM_NSS_TLS_EXTENDED_MASTER_KEY_DERIVE, { 192, 1024, CKF_KDF }, 1, SFTKFIPSChkHashTls, offsetof(CK_NSS_TLS_EXTENDED_MASTER_KEY_DERIVE_PARAMS, prfHashMechanism) },
+     { CKM_NSS_TLS_EXTENDED_MASTER_KEY_DERIVE_DH, { 192, 1024, CKF_DERIVE }, 1, SFTKFIPSChkHashTls, offsetof(CK_NSS_TLS_EXTENDED_MASTER_KEY_DERIVE_PARAMS, prfHashMechanism) },
  
      /* ------------------------- HKDF Operations -------------------------- */
 +#if 0
 +    /* Only approved in the context of TLS 1.3 */
-     { CKM_HKDF_DERIVE, { 8, 255 * 64 * 8, CKF_KDF }, 1, SFTKFIPSNone },
-     { CKM_HKDF_DATA, { 8, 255 * 64 * 8, CKF_KDF }, 1, SFTKFIPSNone },
+     { CKM_HKDF_DERIVE, { 112, 255 * 64 * 8, CKF_KDF }, 1, SFTKFIPSChkHash, offsetof(CK_HKDF_PARAMS, prfHashMechanism) },
+     { CKM_HKDF_DATA, { 112, 255 * 64 * 8, CKF_KDF }, 1, SFTKFIPSChkHash, offsetof(CK_HKDF_PARAMS, prfHashMechanism) },
      { CKM_HKDF_KEY_GEN, { 160, 224, CKF_GEN }, 1, SFTKFIPSNone },
      { CKM_HKDF_KEY_GEN, { 256, 512, CKF_GEN }, 128, SFTKFIPSNone },
 +#endif
      /* ------------------ NIST 800-108 Key Derivations  ------------------- */
--    { CKM_SP800_108_COUNTER_KDF, { 0, CK_MAX, CKF_KDF }, 1, SFTKFIPSNone },
--    { CKM_SP800_108_FEEDBACK_KDF, { 0, CK_MAX, CKF_KDF }, 1, SFTKFIPSNone },
--    { CKM_SP800_108_DOUBLE_PIPELINE_KDF, { 0, CK_MAX, CKF_KDF }, 1, SFTKFIPSNone },
--    { CKM_NSS_SP800_108_COUNTER_KDF_DERIVE_DATA, { 0, CK_MAX, CKF_KDF }, 1, SFTKFIPSNone },
--    { CKM_NSS_SP800_108_FEEDBACK_KDF_DERIVE_DATA, { 0, CK_MAX, CKF_KDF }, 1, SFTKFIPSNone },
--    { CKM_NSS_SP800_108_DOUBLE_PIPELINE_KDF_DERIVE_DATA, { 0, CK_MAX, CKF_KDF }, 1, SFTKFIPSNone },
-+    { CKM_SP800_108_COUNTER_KDF, { 112, CK_MAX, CKF_KDF }, 1, SFTKFIPSChkHashSp800,
-+      offsetof(CK_SP800_108_KDF_PARAMS, prfType) },
-+    { CKM_SP800_108_FEEDBACK_KDF, { 112, CK_MAX, CKF_KDF }, 1, SFTKFIPSChkHashSp800,
-+      offsetof(CK_SP800_108_KDF_PARAMS, prfType) },
-+    { CKM_SP800_108_DOUBLE_PIPELINE_KDF, { 112, CK_MAX, CKF_KDF }, 1, SFTKFIPSChkHashSp800,
-+      offsetof(CK_SP800_108_KDF_PARAMS, prfType) },
-+    { CKM_NSS_SP800_108_COUNTER_KDF_DERIVE_DATA, { 112, CK_MAX, CKF_KDF }, 1, SFTKFIPSChkHashSp800,
-+      offsetof(CK_SP800_108_KDF_PARAMS, prfType) },
-+    { CKM_NSS_SP800_108_FEEDBACK_KDF_DERIVE_DATA, { 112, CK_MAX, CKF_KDF }, 1, SFTKFIPSChkHashSp800,
-+      offsetof(CK_SP800_108_KDF_PARAMS, prfType) },
-+    { CKM_NSS_SP800_108_DOUBLE_PIPELINE_KDF_DERIVE_DATA, { 112, CK_MAX, CKF_KDF }, 1, SFTKFIPSChkHashSp800,
-+      offsetof(CK_SP800_108_KDF_PARAMS, prfType) },
-     /* --------------------IPSEC ----------------------- */
-     { CKM_IKE2_PRF_PLUS_DERIVE, { 8, 255 * 64, CKF_KDF }, 1, SFTKFIPSNone },
-     { CKM_IKE_PRF_DERIVE, { 8, 64, CKF_KDF }, 1, SFTKFIPSNone },
-     { CKM_IKE1_PRF_DERIVE, { 8, 64, CKF_KDF }, 1, SFTKFIPSNone },
-     { CKM_IKE1_EXTENDED_DERIVE, { 8, 255 * 64, CKF_KDF }, 1, SFTKFIPSNone },
--    { CKM_NSS_IKE_PRF_PLUS_DERIVE, { 8, 255 * 64, CKF_KDF }, 1, SFTKFIPSNone },
--    { CKM_NSS_IKE_PRF_DERIVE, { 8, 64, CKF_KDF }, 1, SFTKFIPSNone },
--    { CKM_NSS_IKE1_PRF_DERIVE, { 8, 64, CKF_KDF }, 1, SFTKFIPSNone },
--    { CKM_NSS_IKE1_APP_B_PRF_DERIVE, { 8, 255 * 64, CKF_KDF }, 1, SFTKFIPSNone },
-+    { CKM_NSS_IKE_PRF_PLUS_DERIVE, { 112, 255 * 64, CKF_KDF }, 1, SFTKFIPSChkHash,
-+      offsetof(CK_NSS_IKE_PRF_PLUS_DERIVE_PARAMS, prfMechanism) },
-+    { CKM_NSS_IKE_PRF_DERIVE, { 112, 112, CKF_KDF }, 1, SFTKFIPSChkHash,
-+      offsetof(CK_NSS_IKE_PRF_DERIVE_PARAMS, prfMechanism) },
-+    { CKM_NSS_IKE1_PRF_DERIVE, { 112, 112, CKF_KDF }, 1, SFTKFIPSChkHash,
-+      offsetof(CK_NSS_IKE1_PRF_DERIVE_PARAMS, prfMechanism) },
-+    { CKM_NSS_IKE1_APP_B_PRF_DERIVE, { 112, 255 * 64, CKF_KDF }, 1, SFTKFIPSChkHash,
-+      offsetof(CK_NSS_IKE1_APP_B_PRF_DERIVE_PARAMS, prfMechanism) },
+     { CKM_SP800_108_COUNTER_KDF, { 112, CK_MAX, CKF_KDF }, 1, SFTKFIPSChkHashSp800, offsetof(CK_SP800_108_KDF_PARAMS, prfType) },
+     { CKM_SP800_108_FEEDBACK_KDF, { 112, CK_MAX, CKF_KDF }, 1, SFTKFIPSChkHashSp800, offsetof(CK_SP800_108_KDF_PARAMS, prfType) },
+@@ -155,10 +223,14 @@ SFTKFIPSAlgorithmList sftk_fips_mechs[] = {
+     { CKM_NSS_IKE_PRF_PLUS_DERIVE, { 112, 255 * 64 * 8, CKF_KDF }, 1, SFTKFIPSChkHash, offsetof(CK_NSS_IKE_PRF_PLUS_DERIVE_PARAMS, prfMechanism) },
+     { CKM_NSS_IKE_PRF_DERIVE, { 112, 64 * 8, CKF_KDF }, 1, SFTKFIPSChkHash, offsetof(CK_NSS_IKE_PRF_DERIVE_PARAMS, prfMechanism) },
      /* ------------------ PBE Key Derivations  ------------------- */
 -    { CKM_PKCS5_PBKD2, { 1, 256, CKF_GEN }, 1, SFTKFIPSNone },
 +    { CKM_PKCS5_PBKD2, { 112, 256, CKF_GEN }, 1, SFTKFIPSNone },
@@ -771,29 +690,7 @@ Index: nss/lib/softoken/pkcs11u.c
 ===================================================================
 --- nss.orig/lib/softoken/pkcs11u.c
 +++ nss/lib/softoken/pkcs11u.c
-@@ -24,7 +24,12 @@ typedef enum {
-     SFTKFIPSDH,   /* allow only specific primes */
-     SFTKFIPSECC,  /* not just keys but specific curves */
-     SFTKFIPSAEAD, /* single shot AEAD functions not allowed in FIPS mode */
--    SFTKFIPSRSAPSS
-+    SFTKFIPSRSAPSS, /* make sure salt isn't too big */
-+    SFTKFIPSPBKDF2,  /* handle pbkdf2 FIPS restrictions */
-+    SFTKFIPSTlsKeyCheck,  /* check the output of TLS prf functions */
-+    SFTKFIPSChkHash,  /* make sure the base hash of KDF functions is FIPS */
-+    SFTKFIPSChkHashTls,  /* make sure the base hash of TLS KDF functions is FIPS */
-+    SFTKFIPSChkHashSp800,  /* make sure the base hash of SP-800-108 KDF functions is FIPS */
- } SFTKFIPSSpecialClass;
- 
- typedef struct SFTKFIPSAlgorithmListStr SFTKFIPSAlgorithmList;
-@@ -33,6 +38,7 @@ struct SFTKFIPSAlgorithmListStr {
-     CK_MECHANISM_INFO info;
-     CK_ULONG step;
-     SFTKFIPSSpecialClass special;
-+    size_t offset;
- };
- /* this file should be supplied by the vendor and include all the
-  * algorithms which have Algorithm certs and have been reviewed by
-@@ -2400,6 +2406,12 @@ sftk_AttributeToFlags(CK_ATTRIBUTE_TYPE
+@@ -2719,6 +2719,12 @@ sftk_AttributeToFlags(CK_ATTRIBUTE_TYPE op)
          case CKA_NSS_MESSAGE | CKA_VERIFY:
              flags = CKF_MESSAGE_VERIFY;
              break;
@@ -806,64 +703,7 @@ Index: nss/lib/softoken/pkcs11u.c
          default:
              break;
      }
-@@ -2539,14 +2551,55 @@ sftk_getKeyLength(SFTKObject *source)
-     return keyLength;
- }
- 
-+PRBool
-+sftk_checkFIPSHash(CK_MECHANISM_TYPE hash, PRBool allowSmall, PRBool allowCMAC)
-+{
-+    switch (hash) {
-+        case CKM_AES_CMAC:
-+            return allowCMAC;
-+        case CKM_SHA_1:
-+        case CKM_SHA_1_HMAC:
-+        case CKM_SHA224:
-+        case CKM_SHA224_HMAC:
-+            return allowSmall;
-+        case CKM_SHA256:
-+        case CKM_SHA256_HMAC:
-+        case CKM_SHA384:
-+        case CKM_SHA384_HMAC:
-+        case CKM_SHA512:
-+        case CKM_SHA512_HMAC:
-+            return PR_TRUE;
-+    }
-+    return PR_FALSE;
-+}
-+
-+PRBool
-+sftk_checkKeyLength(CK_ULONG keyLength, CK_ULONG min,
-+                    CK_ULONG max, CK_ULONG step)
-+{
-+     if (keyLength > max) {
-+         return PR_FALSE;
-+     }
-+     if (keyLength < min ) {
-+         return PR_FALSE;
-+     }
-+     if (((keyLength - min) % step) != 0) {
-+         return PR_FALSE;
-+     }
-+     return PR_TRUE;
-+}
-+
- /*
-  * handle specialized FIPS semantics that are too complicated to
-  * handle with just a table. NOTE: this means any additional semantics
-  * would have to be coded here before they can be added to the table */
- static PRBool
- sftk_handleSpecial(SFTKSlot *slot, CK_MECHANISM *mech,
--                   SFTKFIPSAlgorithmList *mechInfo, SFTKObject *source)
-+                   SFTKFIPSAlgorithmList *mechInfo, SFTKObject *source,
-+                   CK_ULONG keyLength, CK_ULONG targetKeyLength)
- {
-+    PRBool allowSmall = PR_FALSE;
-+    PRBool allowCMAC = PR_FALSE;
-     switch (mechInfo->special) {
-         case SFTKFIPSDH: {
-             SECItem dhPrime;
-@@ -2575,10 +2628,27 @@ sftk_handleSpecial(SFTKSlot *slot, CK_ME
+@@ -2938,10 +2944,27 @@ sftk_handleSpecial(SFTKSlot *slot, CK_MECHANISM *mech,
          }
          case SFTKFIPSNone:
              return PR_FALSE;
@@ -892,61 +732,7 @@ Index: nss/lib/softoken/pkcs11u.c
          case SFTKFIPSAEAD: {
              if (mech->ulParameterLen == 0) {
                  /* AEAD ciphers are only in FIPS mode if we are using the
-@@ -2606,11 +2676,44 @@ sftk_handleSpecial(SFTKSlot *slot, CK_ME
-             if (hashObj == NULL) {
-                 return PR_FALSE;
-             }
-+            /* Cap the salt for legacy keys */
-+            if ((keyLength <= 1024) && (pss->sLen > 63)) {
-+                return PR_FALSE;
-+            }
-+            /* cap the salt for based on the hash */
-             if (pss->sLen > hashObj->length) {
-                 return PR_FALSE;
-             }
-+            /* Our code makes sure pss->hashAlg matches the explicit
-+             * hash in the mechanism, and only mechanisms with approved
-+             * hashes are included, so no need to check pss->hashAlg
-+             * here */
-             return PR_TRUE;
-         }
-+        /* check the hash mechanisms to make sure they themselves are FIPS */
-+        case SFTKFIPSChkHashSp800:
-+            allowCMAC = PR_TRUE;
-+        case SFTKFIPSChkHash: {
-+            allowSmall = PR_TRUE;
-+        case SFTKFIPSChkHashTls:
-+            if (mech->ulParameterLen < mechInfo->offset + sizeof(CK_ULONG)) {
-+                return PR_FALSE;
-+            }
-+            return sftk_checkFIPSHash(*(CK_ULONG *)(((char *)mech->pParameter)
-+                + mechInfo->offset), allowSmall, allowCMAC);
-+        case SFTKFIPSTlsKeyCheck:
-+            if (mech->mechanism != CKM_NSS_TLS_KEY_AND_MAC_DERIVE_SHA256) {
-+                /* unless the mechanism has a built-in hash, check the hash */
-+                if (mech->ulParameterLen < mechInfo->offset + sizeof(CK_ULONG)) {
-+                    return PR_FALSE;
-+                }
-+                if (!sftk_checkFIPSHash(*(CK_ULONG *)(((char *)mech->pParameter)
-+                    + mechInfo->offset), PR_FALSE, PR_FALSE)) {
-+                    return PR_FALSE;
-+                }
-+            }
-+            return sftk_checkKeyLength(targetKeyLength, 112, 512, 1);
-+        }
-         default:
-             break;
-     }
-@@ -2621,7 +2724,7 @@ sftk_handleSpecial(SFTKSlot *slot, CK_ME
- 
- PRBool
- sftk_operationIsFIPS(SFTKSlot *slot, CK_MECHANISM *mech, CK_ATTRIBUTE_TYPE op,
--                     SFTKObject *source)
-+                     SFTKObject *source, CK_ULONG targetKeyLength)
- {
- #ifndef NSS_HAS_FIPS_INDICATORS
-     return PR_FALSE;
-@@ -2634,9 +2737,6 @@ sftk_operationIsFIPS(SFTKSlot *slot, CK_
+@@ -3066,9 +3089,6 @@ sftk_operationIsFIPS(SFTKSlot *slot, CK_MECHANISM *mech, CK_ATTRIBUTE_TYPE op,
      if (!sftk_isFIPS(slot->slotID)) {
          return PR_FALSE;
      }
@@ -956,7 +742,7 @@ Index: nss/lib/softoken/pkcs11u.c
      if (mech == NULL) {
          return PR_FALSE;
      }
-@@ -2646,6 +2746,27 @@ sftk_operationIsFIPS(SFTKSlot *slot, CK_
+@@ -3078,6 +3098,27 @@ sftk_operationIsFIPS(SFTKSlot *slot, CK_MECHANISM *mech, CK_ATTRIBUTE_TYPE op,
      if (opFlags == 0) {
          return PR_FALSE;
      }
@@ -984,33 +770,11 @@ Index: nss/lib/softoken/pkcs11u.c
      keyLength = sftk_getKeyLength(source);
  
      /* check against our algorithm array */
-@@ -2653,13 +2774,15 @@ sftk_operationIsFIPS(SFTKSlot *slot, CK_
-         SFTKFIPSAlgorithmList *mechs = &sftk_fips_mechs[i];
-         /* if we match the number of records exactly, then we are an
-          * approved algorithm in the approved mode with an approved key */
--        if (((mech->mechanism == mechs->type) &&
--             (opFlags == (mechs->info.flags & opFlags)) &&
--             (keyLength <= mechs->info.ulMaxKeySize) &&
--             (keyLength >= mechs->info.ulMinKeySize) &&
--             ((keyLength - mechs->info.ulMinKeySize) % mechs->step) == 0) &&
-+        if ((mech->mechanism == mechs->type) &&
-+            (opFlags == (mechs->info.flags & opFlags)) &&
-+            sftk_checkKeyLength(keyLength, mechs->info.ulMinKeySize,
-+                                mechs->info.ulMaxKeySize, mechs->step) &&
-+            ((targetKeyLength == 0) ||  (mechs->special == SFTKFIPSTlsKeyCheck)
-+             || sftk_checkKeyLength(targetKeyLength, mechs->info.ulMinKeySize,
-+                                mechs->info.ulMaxKeySize, mechs->step)) &&
-             ((mechs->special == SFTKFIPSNone) ||
--             sftk_handleSpecial(slot, mech, mechs, source))) {
-+             sftk_handleSpecial(slot, mech, mechs, source, keyLength, targetKeyLength))) {
-             return PR_TRUE;
-         }
-     }
 Index: nss/lib/util/pkcs11t.h
 ===================================================================
 --- nss.orig/lib/util/pkcs11t.h
 +++ nss/lib/util/pkcs11t.h
-@@ -617,6 +617,7 @@ typedef CK_ULONG CK_JAVA_MIDP_SECURITY_D
+@@ -617,6 +617,7 @@ typedef CK_ULONG CK_JAVA_MIDP_SECURITY_DOMAIN;
  
  /* CKA_KEY_GEN_MECHANISM is new for v2.11 */
  #define CKA_KEY_GEN_MECHANISM 0x00000166UL
@@ -1022,7 +786,7 @@ Index: nss/lib/softoken/pkcs11.c
 ===================================================================
 --- nss.orig/lib/softoken/pkcs11.c
 +++ nss/lib/softoken/pkcs11.c
-@@ -599,19 +599,19 @@ static const struct mechanismList mechan
+@@ -602,19 +602,19 @@ static const struct mechanismList mechanisms[] = {
      { CKM_TLS_MASTER_KEY_DERIVE, { 48, 48, CKF_DERIVE }, PR_FALSE },
      { CKM_TLS12_MASTER_KEY_DERIVE, { 48, 48, CKF_DERIVE }, PR_FALSE },
      { CKM_NSS_TLS_MASTER_KEY_DERIVE_SHA256,
@@ -1047,39 +811,3 @@ Index: nss/lib/softoken/pkcs11.c
        PR_FALSE },
      { CKM_NSS_TLS_EXTENDED_MASTER_KEY_DERIVE,
        { 48, 128, CKF_DERIVE },
-Index: nss/lib/softoken/pkcs11i.h
-===================================================================
---- nss.orig/lib/softoken/pkcs11i.h
-+++ nss/lib/softoken/pkcs11i.h
-@@ -994,7 +994,8 @@ CK_FLAGS sftk_AttributeToFlags(CK_ATTRIB
- /* check the FIPS table to determine if this current operation is allowed by
-  * FIPS security policy */
- PRBool sftk_operationIsFIPS(SFTKSlot *slot, CK_MECHANISM *mech,
--                            CK_ATTRIBUTE_TYPE op, SFTKObject *source);
-+                            CK_ATTRIBUTE_TYPE op, SFTKObject *source,
-+                            CK_ULONG targetKeySize);
- /* manage the fips flag on objects */
- void sftk_setFIPS(SFTKObject *obj, PRBool isFIPS);
- PRBool sftk_hasFIPS(SFTKObject *obj);
-Index: nss/lib/softoken/kem.c
-===================================================================
---- nss.orig/lib/softoken/kem.c
-+++ nss/lib/softoken/kem.c
-@@ -287,7 +287,7 @@ NSC_EncapsulateKey(CK_SESSION_HANDLE hSe
-     SECItem secret = { siBuffer, secretBuf, sizeof secretBuf };
- 
-     sftk_setFIPS(key, sftk_operationIsFIPS(slot, pMechanism, CKA_ENCAPSULATE,
--                                           encapsulationKeyObject));
-+                                           encapsulationKeyObject, 0));
-     key->source = SFTK_SOURCE_KEA;
-     switch (pMechanism->mechanism) {
- #ifndef NSS_DISABLE_KYBER
-@@ -445,7 +445,7 @@ NSC_DecapsulateKey(CK_SESSION_HANDLE hSe
-     uint8_t secretBuf[MAX_SHARED_SECRET_BYTES] = { 0 };
-     SECItem secret = { siBuffer, secretBuf, sizeof secretBuf };
-     sftk_setFIPS(key, sftk_operationIsFIPS(slot, pMechanism, CKA_DECAPSULATE,
--                                           decapsulationKeyObject));
-+                                           decapsulationKeyObject, 0));
-     key->source = SFTK_SOURCE_KEA;
-     switch (pMechanism->mechanism) {
- #ifndef NSS_DISABLE_KYBER

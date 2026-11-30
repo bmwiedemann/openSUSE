@@ -2,7 +2,7 @@ Index: nss/coreconf/Linux.mk
 ===================================================================
 --- nss.orig/coreconf/Linux.mk
 +++ nss/coreconf/Linux.mk
-@@ -136,7 +136,7 @@ OS_CFLAGS		= $(DSO_CFLAGS) $(OS_REL_CFLA
+@@ -136,7 +136,7 @@ OS_CFLAGS		= $(DSO_CFLAGS) $(OS_REL_CFLAGS) $(ARCHFLAG) -pipe -ffunction-section
  ifeq ($(KERNEL),Linux)
  	OS_CFLAGS	+= -DLINUX -Dlinux
  endif
@@ -70,7 +70,7 @@ Index: nss/lib/freebl/drbg.c
  /*
   * The next several functions are derived from the NIST SP 800-90
   * spec. In these functions, an attempt was made to use names consistent
-@@ -180,7 +221,7 @@ static PRCallOnceType coRNGInitEntropy;
+@@ -181,7 +222,7 @@ static PRCallOnceType coRNGInitEntropy;
  static PRStatus
  prng_initEntropy(void)
  {
@@ -79,7 +79,7 @@ Index: nss/lib/freebl/drbg.c
      PRUint8 block[PRNG_ENTROPY_BLOCK_SIZE];
      SHA256Context ctx;
  
-@@ -203,8 +244,8 @@ prng_initEntropy(void)
+@@ -204,8 +245,8 @@ prng_initEntropy(void)
      /* For FIPS 140-2 4.9.2 continuous random number generator test,
       * fetch the initial entropy from the system RNG and keep it for
       * later comparison. */
@@ -90,7 +90,7 @@ Index: nss/lib/freebl/drbg.c
          coRNGInitEntropy.status = PR_FAILURE;
          __sync_synchronize ();
          coRNGInitEntropy.initialized = 1;
-@@ -244,8 +285,8 @@ prng_getEntropy(PRUint8 *buffer, size_t
+@@ -245,8 +286,8 @@ prng_getEntropy(PRUint8 *buffer, size_t requestLength)
       * iteratively fetch fixed sized blocks from the system and
       * compare consecutive blocks. */
      while (total < requestLength) {
@@ -101,7 +101,7 @@ Index: nss/lib/freebl/drbg.c
              rv = SECFailure; /* error is already set */
              goto out;
          }
-@@ -792,6 +833,7 @@ RNG_RNGShutdown(void)
+@@ -794,6 +835,7 @@ RNG_RNGShutdown(void)
      /* clear */
      prng_freeRNGContext(globalrng);
      globalrng = NULL;

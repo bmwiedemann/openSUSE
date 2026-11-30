@@ -2,7 +2,7 @@ Index: nss/tests/cert/cert.sh
 ===================================================================
 --- nss.orig/tests/cert/cert.sh
 +++ nss/tests/cert/cert.sh
-@@ -1350,6 +1350,11 @@ cert_stresscerts()
+@@ -1334,6 +1334,11 @@ cert_stresscerts()
  ##############################################################################
  cert_fips()
  {
@@ -12,9 +12,9 @@ Index: nss/tests/cert/cert.sh
 +  export NSS_IGNORE_CHECKSUMS=1
 +
    CERTFAILED=0
-   echo "$SCRIPTNAME: Creating FIPS 140 DSA Certificates =============="
+   echo "$SCRIPTNAME: Creating FIPS 140 Certificates =============="
    cert_init_cert "${FIPSDIR}" "FIPS PUB 140 Test Certificate" 1000 "${D_FIPS}"
-@@ -1390,6 +1395,8 @@ MODSCRIPT
+@@ -1374,6 +1379,8 @@ MODSCRIPT
      cert_log "SUCCESS: FIPS passed"
    fi
  

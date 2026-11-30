@@ -5,7 +5,7 @@ Index: nss/lib/softoken/pkcs11c.c
 ===================================================================
 --- nss.orig/lib/softoken/pkcs11c.c
 +++ nss/lib/softoken/pkcs11c.c
-@@ -5093,6 +5093,88 @@ loser:
+@@ -5682,6 +5682,88 @@ loser:
  
  #define PAIRWISE_MESSAGE_LENGTH 20 /* 160-bits */
  
@@ -94,7 +94,7 @@ Index: nss/lib/softoken/pkcs11c.c
  /*
   * FIPS 140-3 pairwise consistency check utilized to validate key pair.
   *
-@@ -5550,6 +5632,30 @@ sftk_PairwiseConsistencyCheck(CK_SESSION
+@@ -6216,6 +6298,30 @@ sftk_PairwiseConsistencyCheck(CK_SESSION_HANDLE hSession, SFTKSlot *slot,
          }
      }
  

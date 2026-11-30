@@ -28,7 +28,7 @@ Index: nss/cmd/fipstest/fipstest.c
  #define __PASTE(x, y) x##y
  #undef CK_PKCS11_FUNCTION_INFO
  #undef CK_NEED_ARG_LIST
-@@ -55,6 +59,10 @@ EC_CopyParams(PLArenaPool *arena, ECPara
+@@ -55,6 +59,10 @@ EC_CopyParams(PLArenaPool *arena, ECParams *dstParams,
  #define RSA_MAX_TEST_EXPONENT_BYTES 8
  #define PQG_TEST_SEED_BYTES 20
  
@@ -39,7 +39,7 @@ Index: nss/cmd/fipstest/fipstest.c
  SECStatus
  hex_to_byteval(const char *c2, unsigned char *byteval)
  {
-@@ -168,6 +176,62 @@ from_hex_str(unsigned char *buf, unsigne
+@@ -168,6 +176,62 @@ from_hex_str(unsigned char *buf, unsigned int len, const char *str)
      return PR_TRUE;
  }
  
@@ -102,7 +102,7 @@ Index: nss/cmd/fipstest/fipstest.c
  SECStatus
  tdea_encrypt_buf(
      int mode,
-@@ -8915,41 +8979,6 @@ out:
+@@ -8918,41 +8982,6 @@ out:
      }
  }
  
@@ -144,7 +144,7 @@ Index: nss/cmd/fipstest/fipstest.c
  void
  kas_ffc_test(char *reqfn, int do_validity)
  {
-@@ -9372,12 +9401,34 @@ out:
+@@ -9375,12 +9404,34 @@ out:
      free_param_specs (pspecs);
  }
  
@@ -229,7 +229,7 @@ Index: nss/lib/freebl/pqg.c
  {
      unsigned int n;       /* Per FIPS 186, app 2.2. 186-3 app A.1.1.2 */
      unsigned int seedlen; /* Per FIPS 186-3 app A.1.1.2  (was 'g' 186-1)*/
-@@ -1250,7 +1251,6 @@ pqg_ParamGen(unsigned int L, unsigned in
+@@ -1250,7 +1251,6 @@ pqg_ParamGen(unsigned int L, unsigned int N, pqgGenType type,
      unsigned int offset;  /* Per FIPS 186, app 2.2. 186-3 app A.1.1.2 */
      unsigned int outlen;  /* Per FIPS 186-3, appendix A.1.1.2. */
      unsigned int maxCount;
@@ -237,7 +237,7 @@ Index: nss/lib/freebl/pqg.c
      SECItem *seed; /* Per FIPS 186, app 2.2. 186-3 app A.1.1.2 */
      PLArenaPool *arena = NULL;
      PQGParams *params = NULL;
-@@ -1301,7 +1301,8 @@ pqg_ParamGen(unsigned int L, unsigned in
+@@ -1301,7 +1301,8 @@ pqg_ParamGen(unsigned int L, unsigned int N, pqgGenType type,
          /* fill in P Q,  */
          SECITEM_TO_MPINT((*pParams)->prime, &P);
          SECITEM_TO_MPINT((*pParams)->subPrime, &Q);
@@ -247,7 +247,7 @@ Index: nss/lib/freebl/pqg.c
          CHECK_SEC_OK(makeGfromIndex(hashtype, &P, &Q, &(*pVfy)->seed,
                                      (*pVfy)->h.data[0], &G));
          MPINT_TO_SECITEM(&G, &(*pParams)->base, (*pParams)->arena);
-@@ -1341,7 +1342,8 @@ pqg_ParamGen(unsigned int L, unsigned in
+@@ -1341,7 +1342,8 @@ pqg_ParamGen(unsigned int L, unsigned int N, pqgGenType type,
      /* Select Hash and Compute lengths. */
      /* getFirstHash gives us the smallest acceptable hash for this key
       * strength */
@@ -268,7 +268,7 @@ Index: nss/lib/freebl/pqg.c
  cleanup:
      if (pseed.data) {
          SECITEM_ZfreeItem(&pseed, PR_FALSE);
-@@ -1587,7 +1593,7 @@ PQG_ParamGen(unsigned int j, PQGParams *
+@@ -1587,7 +1593,7 @@ PQG_ParamGen(unsigned int j, PQGParams **pParams, PQGVerify **pVfy)
      L = 512 + (j * 64); /* bits in P */
      seedBytes = L / 8;
      return pqg_ParamGen(L, DSA1_Q_BITS, FIPS186_1_TYPE, seedBytes,
@@ -277,7 +277,7 @@ Index: nss/lib/freebl/pqg.c
  }
  
  SECStatus
-@@ -1602,7 +1608,7 @@ PQG_ParamGenSeedLen(unsigned int j, unsi
+@@ -1602,7 +1608,7 @@ PQG_ParamGenSeedLen(unsigned int j, unsigned int seedBytes,
      }
      L = 512 + (j * 64); /* bits in P */
      return pqg_ParamGen(L, DSA1_Q_BITS, FIPS186_1_TYPE, seedBytes,
@@ -286,7 +286,7 @@ Index: nss/lib/freebl/pqg.c
  }
  
  SECStatus
-@@ -1620,7 +1626,26 @@ PQG_ParamGenV2(unsigned int L, unsigned
+@@ -1620,7 +1626,26 @@ PQG_ParamGenV2(unsigned int L, unsigned int N, unsigned int seedBytes,
          /* error code already set */
          return SECFailure;
      }

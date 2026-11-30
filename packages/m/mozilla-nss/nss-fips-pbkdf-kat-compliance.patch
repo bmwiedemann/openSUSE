@@ -2,7 +2,7 @@ Index: nss/lib/softoken/lowpbe.c
 ===================================================================
 --- nss.orig/lib/softoken/lowpbe.c
 +++ nss/lib/softoken/lowpbe.c
-@@ -1755,7 +1755,7 @@ loser:
+@@ -1847,7 +1847,7 @@ loser:
      return ret_algid;
  }
  
@@ -11,7 +11,7 @@ Index: nss/lib/softoken/lowpbe.c
  SECStatus
  sftk_fips_pbkdf_PowerUpSelfTests(void)
  {
-@@ -1766,19 +1766,21 @@ sftk_fips_pbkdf_PowerUpSelfTests(void)
+@@ -1858,19 +1858,21 @@ sftk_fips_pbkdf_PowerUpSelfTests(void)
      unsigned char keyLen = 64;
      char *inKeyData = TEST_KEY;
      static const unsigned char saltData[] = {
@@ -43,7 +43,7 @@ Index: nss/lib/softoken/lowpbe.c
      };
  
      sftk_PBELockInit();
-@@ -1807,11 +1809,12 @@ sftk_fips_pbkdf_PowerUpSelfTests(void)
+@@ -1899,11 +1901,12 @@ sftk_fips_pbkdf_PowerUpSelfTests(void)
       * for NSSPKCS5_PBKDF2 */
      pbe_params.iter = iteration_count;
      pbe_params.keyLen = keyLen;

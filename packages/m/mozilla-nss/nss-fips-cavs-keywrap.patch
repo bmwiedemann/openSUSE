@@ -16,7 +16,7 @@ Index: nss/cmd/fipstest/fipstest.c
 ===================================================================
 --- nss.orig/cmd/fipstest/fipstest.c
 +++ nss/cmd/fipstest/fipstest.c
-@@ -8737,6 +8737,161 @@ done:
+@@ -8740,6 +8740,161 @@ done:
      return;
  }
  
@@ -178,7 +178,7 @@ Index: nss/cmd/fipstest/fipstest.c
  int
  main(int argc, char **argv)
  {
-@@ -8918,6 +9073,11 @@ main(int argc, char **argv)
+@@ -8921,6 +9076,11 @@ main(int argc, char **argv)
          ikev2(argv[2]);
      } else if (strcmp(argv[1], "kbkdf") == 0) {
          kbkdf(argv[2]);
