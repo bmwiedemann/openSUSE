@@ -17,7 +17,7 @@
 
 
 Name:           miller
-Version:        6.22.0+git20260929.3fa2b291f
+Version:        6.23.0+git20261122.3c59ceefe
 Release:        0
 Summary:        Name-indexed data processing tool
 # c/lib/netbsd_strptime.c is BSD-4-Clause

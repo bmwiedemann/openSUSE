@@ -1,4 +1,66 @@
 -------------------------------------------------------------------
+Mon Nov 23 00:13:26 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
+
+- Update to version 6.23.0+git20261122.3c59ceefe:
+  * Misc. robustness for the releaser script (#2323)
+  * Remove redundancies in release-docs table
+  * Post-6.23.0 release: back to 6.23.0-dev
+  * Prepare 6.23.0 release
+  * Leave the receiver of Mlrval.Arrayify unchanged (#2320)
+  * Switch to go.yaml.in/yaml/v3 (#2319)
+  * Skip the escape loop for JSON strings that need no escapes (#2321)
+  * Bump actions/setup-go from 7.0.0 to 7.1.0 (#2318)
+  * Leave the input of arrayify unchanged (#2317)
+  * Suppress MLRRC in `make docs` (#2316)
+  * Fix unary minus of the minimum int, and `roundm` on large ints (#2311)
+  * Do not use `creach` in docgen (#2313)
+  * Bump pault.ag/go/debian from 0.21.3 to 0.21.4 (#2310)
+  * Keep abs, ceil, floor, round and sgn exact for ints above 2**53 (#2309)
+  * Bump golang.org/x/term from 0.47.0 to 0.48.0 (#2305)
+  * Bump github.com/klauspost/compress from 1.20.3 to 1.20.4 (#2304)
+  * Bump golang.org/x/text from 0.43.0 to 0.44.0 (#2306)
+  * Re-run `make dev` with new `groff` version (#2303)
+  * Make `make -C man build` fail when groff is missing or the manpage pipeline fails (#2302)
+  * Reduce mexp results for exponents 0 and 1 (#2301)
+  * Don't panic on integer zero divisor in ./ and madd/msub/mmul/mexp (#2300)
+  * Add 5**0 and MinInt64**1 cases to the int ** int unit test (#2299)
+  * Compute int ** int exactly instead of through float64 (#2296)
+  * Accept the C format verbs %i, %u, %D, and %U in fmtnum and --ofmt (#2298)
+  * Follow-ups to the fmtnum verb-detection change (#2297)
+  * Choose the number formatter from the conversion verb, not the end of the format string (#2295)
+  * Skip the per-field key lookup in the CSV reader when the header has no duplicates (#2291)
+  * Bump golang.org/x/sys from 0.49.0 to 0.50.0 (#2294)
+  * Look up cached regexes before compiling in regexpCompileCached (#2292)
+  * Bump the codeql-action group with 3 updates (#2293)
+  * Bump the codeql-action group with 3 updates (#2290)
+  * Find sh on the PATH when running under Git Bash or MSYS2 on Windows (#2289)
+  * Run `make dev` for PR 2287 (#2288)
+  * strmatchx: report starts and ends as UTF-8 character positions (#2287)
+  * Fix strptime and gmt2sec for dates outside the int64 nanosecond range (#2285)
+  * Carry rounded fractional seconds in fsec2hms and fsec2dhms (#2282)
+  * Bump github.com/lestrrat-go/strftime from 1.2.0 to 1.2.1 (#2283)
+  * Bump pault.ag/go/debian from 0.21.1 to 0.21.3 (#2284)
+
+-------------------------------------------------------------------
+Wed Oct 28 19:54:44 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
+
+- Update to version 6.22.0+git20261027.d035f6f56:
+  * fix(tsv, csvlite): strip a leading UTF-8 BOM (#2281)
+  * fix(csv): strip UTF-8 BOM before returning EOF (#2278)
+  * Bump pault.ag/go/debian from 0.21.0 to 0.21.1 (#2279)
+  * Bump the codeql-action group with 3 updates (#2280)
+  * Quote prepipe commands that take flags in help examples (#2275)
+  * Fix doubled cd in library setup docs (#2276)
+  * Use Go 1.26.10 (#2274)
+  * Bump the codeql-action group with 3 updates (#2272)
+  * Bump golang.org/x/text from 0.42.0 to 0.43.0 (#2262)
+  * Bump the codeql-action group with 3 updates (#2265)
+  * Bump golang.org/x/term from 0.46.0 to 0.47.0 (#2264)
+  * Bump actions/upload-artifact from 7.0.1 to 7.0.2 (#2266)
+  * Bump github.com/klauspost/compress from 1.20.1 to 1.20.3 (#2269)
+  * Bump goreleaser/goreleaser-action from 7.2.3 to 7.3.0 (#2270)
+
+-------------------------------------------------------------------
 Fri Oct 02 17:06:03 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
 
 - Update to version 6.22.0+git20260929.3fa2b291f:
