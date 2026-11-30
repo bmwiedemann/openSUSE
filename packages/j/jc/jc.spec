@@ -18,7 +18,7 @@
 
 
 Name:           jc
-Version:        1.26.2
+Version:        1.26.3
 Release:        0
 Summary:        JSON CLI output utility
 License:        MIT
