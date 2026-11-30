@@ -18,7 +18,7 @@
 
 %define flavor @BUILD_FLAVOR@
 %if "%{flavor}" == "test"
-%define flavor lua54
+%define flavor %{?lua_pref}%{!?lua_pref:lua55}
 %bcond_without test
 %else
 %bcond_with test
@@ -29,25 +29,21 @@
 %bcond_with libalternatives
 %endif
 %define mod_name moonscript
-%define upversion 0.5.0
-Version:        0.5.0
+%define upversion 0.8.0
+Version:        0.8.0
 Release:        0
 Summary:        A programmer friendly language that compiles to Lua
 License:        MIT
 Group:          Development/Libraries/Other
-URL:            http://moonscript.org/
+URL:            https://moonscript.org/
 Source:         https://github.com/leafo/moonscript/archive/v%{upversion}.tar.gz#/%{mod_name}-%{upversion}.tar.gz
-BuildRequires:  %{flavor}-alt-getopt
-BuildRequires:  %{flavor}-argparse >= 0.5
+BuildRequires:  %{flavor}-argparse >= 0.7
 BuildRequires:  %{flavor}-devel
-BuildRequires:  %{flavor}-loadkit
 BuildRequires:  %{flavor}-lpeg >= 0.10
 BuildRequires:  %{flavor}-luafilesystem >= 1.5
 BuildRequires:  lua-macros
 Requires:       %{flavor}
-Requires:       %{flavor}-alt-getopt
-Requires:       %{flavor}-argparse
-Requires:       %{flavor}-loadkit
+Requires:       %{flavor}-argparse >= 0.7
 Requires:       %{flavor}-lpeg
 Requires:       %{flavor}-luafilesystem
 %if %{with libalternatives}
@@ -58,7 +54,6 @@ Requires(post): update-alternatives
 Requires(postun): update-alternatives
 %endif
 # optionally BuildRequires:  %%{flavor}-lnotify
-BuildArch:      noarch
 %lua_provides
 %if ! %{with test}
 %if "%{flavor}" == ""
@@ -70,6 +65,7 @@ Name:           %{flavor}-%{mod_name}
 %else
 Name:           %{flavor}-moonscript-test
 BuildRequires:  %{flavor}-busted
+BuildRequires:  %{flavor}-loadkit
 %endif
 
 %description
@@ -78,15 +74,22 @@ A programmer friendly language that compiles to Lua.
 %prep
 %setup -q -n %{mod_name}-%{upversion}
 sed -i 's|^#!%{_bindir}/env lua|#!%{_bindir}/lua%{lua_version}|' bin/moon{,c}
+sed -n '/## License/,$p' README.md > LICENSE
 
 %build
-:
+gcc %{optflags} -fPIC -shared -I%{lua_incdir} -o moonscript/parse/native.so moonscript/parse/native.c
 
 %install
 %if ! %{with test}
 install -m 0755 -p -d %{buildroot}%{lua_noarchdir}
 cp -r -p moonscript %{buildroot}%{lua_noarchdir}
 cp -r -p moon %{buildroot}%{lua_noarchdir}
+rm -f %{buildroot}%{lua_noarchdir}/moonscript/parse/native.c
+rm -f %{buildroot}%{lua_noarchdir}/moonscript/parse/native.so
+
+install -m 0755 -d %{buildroot}%{lua_archdir}/moonscript/parse
+install -m 0755 -p moonscript/parse/native.so %{buildroot}%{lua_archdir}/moonscript/parse/native.so
+
 install -D -m 0755 -p -t %{buildroot}%{_bindir} bin/moon{,c}
 
 # Prepare alternatives handling
@@ -138,17 +141,22 @@ fi
 
 %check
 %if %{with test}
+export LUA_CPATH="./?.so;;"
 busted
 %endif
 
 %if ! %{with test}
 %files
+%license LICENSE
 %doc CHANGELOG.md README.md docs
 %{_bindir}/moon
 %{_bindir}/moon-%{lua_version}
 %{_bindir}/moonc
 %{_bindir}/moonc-%{lua_version}
 %{lua_noarchdir}/moon*
+%dir %{lua_archdir}/moonscript
+%dir %{lua_archdir}/moonscript/parse
+%{lua_archdir}/moonscript/parse/native.so
 %if %{with libalternatives}
 %dir %{_datadir}/libalternatives
 %{_datadir}/libalternatives/moon
