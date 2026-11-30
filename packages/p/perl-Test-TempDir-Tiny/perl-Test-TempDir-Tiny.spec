@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Test-TempDir-Tiny
 #
-# Copyright (c) 2018 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,24 +16,27 @@
 #
 
 
-Name:           perl-Test-TempDir-Tiny
-Version:        0.018
-Release:        0
 %define cpan_name Test-TempDir-Tiny
-Summary:        Temporary directories that stick around when tests fail
+Name:           perl-Test-TempDir-Tiny
+Version:        0.18.0
+Release:        0
+# 0.018 -> normalize -> 0.18.0
+%define cpan_version 0.018
 License:        Apache-2.0
-Group:          Development/Libraries/Perl
-Url:            http://search.cpan.org/dist/Test-TempDir-Tiny/
-Source0:        https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/%{cpan_name}-%{version}.tar.gz
+Summary:        Temporary directories that stick around when tests fail
+URL:            https://metacpan.org/release/%{cpan_name}
+Source0:        https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  perl
 BuildRequires:  perl-macros
-BuildRequires:  perl(File::Path) >= 2.070000
+BuildRequires:  perl(File::Path) >= 2.07
 BuildRequires:  perl(File::Temp) >= 0.2308
-Requires:       perl(File::Path) >= 2.070000
+Requires:       perl(File::Path) >= 2.07
 Requires:       perl(File::Temp) >= 0.2308
+Provides:       perl(Test::TempDir::Tiny) = %{version}
+%undefine       __perllib_provides
 %{perl_requires}
 
 %description
@@ -75,14 +78,14 @@ regular File::Temp directory rather than in _./tmp_. In such a case, a
 warning will be issued.
 
 %prep
-%setup -q -n %{cpan_name}-%{version}
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
 
 %build
-%{__perl} Makefile.PL INSTALLDIRS=vendor
-%{__make} %{?_smp_mflags}
+perl Makefile.PL INSTALLDIRS=vendor
+%make_build
 
 %check
-%{__make} test
+make test
 
 %install
 %perl_make_install
@@ -90,7 +93,6 @@ warning will be issued.
 %perl_gen_filelist
 
 %files -f %{name}.files
-%defattr(-,root,root,755)
 %doc Changes CONTRIBUTING.mkdn README
 %license LICENSE
 
