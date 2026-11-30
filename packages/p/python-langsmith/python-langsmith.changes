@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Mon Nov 30 06:20:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.16.3:
+  * Python: trace MCP clients and servers
+  * Readers accept the cancelled run status; V2 run
+    and comparison reads expose inserted_at
+  * OTEL spans carry the ls_run_status attribute,
+    Claude Agent SDK cancel paths covered
+  * SDK: deprecation warnings name the async
+    replacements
+  * SDK lockfile drops the vulnerable Soup Sieve and
+    patches vulnerable SDK dependencies
+  * No new runtime dependencies; both downstream
+    patches still apply unchanged
+- Disable test_warning_lists_every_run_in_the_batch in %check:
+  offline buildroot adds /info DNS-failure and compression-fallback
+  warnings, so the test's exact-one-warning assertion sees three.
+
+-------------------------------------------------------------------
 Wed Nov 25 09:40:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.16.2:
