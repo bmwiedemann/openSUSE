@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtquick3dphysics-everywhere-src
 %define tar_suffix %{nil}
@@ -27,7 +27,7 @@
 %endif
 #
 Name:           qt6-quick3dphysics%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 Quick3D Physics Extensions
 License:        GPL-3.0-only
@@ -113,7 +113,7 @@ Requires:       libQt6Quick3DPhysicsHelpers6 = %{version}
 Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6Quick3D) = %{real_version}
-Requires:       cmake(Qt6Quick3DPhysicsPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick3DPhysics) = %{real_version}
 
 %description -n qt6-quick3dphysicshelpers-private-devel
 Development files for the Qt 6 Quick3DPhysics private library.
