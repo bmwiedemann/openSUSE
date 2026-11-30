@@ -476,4 +476,30 @@
     (@RamiNoodle733)</comment>
     <requestid>1352404</requestid>
   </revision>
+  <revision rev="42" vrev="1">
+    <srcmd5>d693c5fc9e60c6b492c0cd99751f0e78</srcmd5>
+    <version>7.6.5</version>
+    <time>1796045247</time>
+    <user>anag_factory</user>
+    <comment>- Update to 7.6.5
+  * Update to JupyterLab v4.6.6 #8119 (@jtpio)
+- Release 7.6.2
+  * Add nvd.nist.gov to the check_links ignore list #8032 (@jtpio)
+- Release 7.6.0
+  ## Enhancements made
+  * Fix missing filebrowser features #7955 (@jtpio)
+  * Confirmation dialog before &quot;Close and Shut Down Notebook&quot; #7894
+    (@jtpio)
+  * Update to JupyterLab v4.6.0a3 #7839 (@jtpio)
+  * Add PR template #7792 (@KH-Coder865, @andrii-i)
+  * Add a scratch-pad console to the notebook #7790 (@brichet,
+    @jtpio)
+  * Move launch-tree from help menu to view menu #7107 (@joaovml,
+  @jtpio) ##Bugs fixed
+  * Prevent scratchpad console title to update #7843 (@brichet,
+    @jtpio)
+  * Fix toggling the side panels from menu #7799 (@brichet, @jtpio)
+- Releases in between are pure maintenance releases</comment>
+    <requestid>1401478</requestid>
+  </revision>
 </revisionlist>

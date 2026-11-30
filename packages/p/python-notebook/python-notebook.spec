@@ -32,10 +32,10 @@ BuildArch:      noarch
 %bcond_with libalternatives
 %endif
 
-%define distversion 7.5.6
+%define distversion 7.6.5
 
 Name:           python-notebook%{psuffix}
-Version:        7.5.6
+Version:        7.6.5
 Release:        0
 Summary:        Jupyter Notebook interface
 License:        BSD-3-Clause
@@ -43,16 +43,17 @@ Group:          Development/Languages/Python
 URL:            https://github.com/jupyter/notebook
 Source0:        https://files.pythonhosted.org/packages/source/n/notebook/notebook-%{version}.tar.gz
 Source100:      python-notebook-rpmlintrc
-BuildRequires:  %{python_module base >= 3.9}
+BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module hatch-jupyter-builder >= 0.5}
 BuildRequires:  %{python_module hatchling >= 1.11}
-BuildRequires:  %{python_module jupyterlab >= 4.5.0 with %python-jupyterlab < 4.6}
+BuildRequires:  %{python_module jupyter-builder >= 1.0.2 with %python-jupyter-builder < 2}
 BuildRequires:  %{python_module pip}
 BuildRequires:  python-rpm-macros >= 20210929
 Requires:       jupyter-notebook = %{version}
 Requires:       python-tornado >= 6.2
-Requires:       (python-jupyter-server >= 2.4 with python-jupyter-server < 3)
-Requires:       (python-jupyterlab >= 4.5.1 with python-jupyterlab < 4.6)
+Requires:       (python-jupyter-builder >= 1.0.2 with python-jupyter-builder < 2)
+Requires:       (python-jupyter-server >= 2.19 with python-jupyter-server < 3)
+Requires:       (python-jupyterlab >= 4.6.6 with python-jupyterlab < 4.7)
 Requires:       (python-jupyterlab-server >= 2.28 with python-jupyterlab-server < 3)
 Requires:       (python-notebook-shim >= 0.2 with python-notebook-shim < 0.3)
 Provides:       python-jupyter_notebook = %{version}-%{release}
@@ -60,6 +61,7 @@ Obsoletes:      python-jupyter_notebook < %{version}-%{release}
 %if !%{with test}
 BuildRequires:  fdupes
 BuildRequires:  hicolor-icon-theme
+BuildRequires:  jupyter-jupyterlab-filesystem
 BuildRequires:  jupyter-notebook-filesystem
 %if %{with libalternatives}
 BuildRequires:  alts
@@ -70,9 +72,8 @@ Requires(postun): update-alternatives
 %endif
 %endif
 %if %{with test}
-BuildRequires:  %{python_module importlib_resources >= 5 if %python-base < 3.10}
 BuildRequires:  %{python_module ipykernel}
-BuildRequires:  %{python_module jupyter-server-test >= 2.4.0 with %python-jupyter-server-test < 3}
+BuildRequires:  %{python_module jupyter-server-test >= 2.19.0 with %python-jupyter-server-test < 3}
 BuildRequires:  %{python_module jupyterlab-server-test >= 2.28 with %python-jupyterlab-server-test < 3}
 BuildRequires:  %{python_module nbval}
 BuildRequires:  %{python_module notebook = %{version}}
