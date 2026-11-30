@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Nov 29 06:18:58 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.8.2:
+  * Bug Fixes
+    - 5b98fe1b fix: don't log warning on unset LOG_LEVEL
+  * Others
+    - 0c6b147e chore(deps): update golang:1.27 docker digest to
+      5f1b98f
+    - edbfaa2b chore(renovate): use Merge Confidence grouping for
+      High/Very High
+
+-------------------------------------------------------------------
 Tue Nov 24 06:03:12 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.8.1:

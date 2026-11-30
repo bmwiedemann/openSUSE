@@ -17,7 +17,7 @@
 
 
 Name:           renovate-pretty-log
-Version:        0.8.1
+Version:        0.8.2
 Release:        0
 Summary:        Two utilities for exploring Renovate debug log files
 License:        Apache-2.0
