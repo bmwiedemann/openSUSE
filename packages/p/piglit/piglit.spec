@@ -26,7 +26,7 @@
 %bcond_without opengles
 %endif
 Name:           piglit
-Version:        1~20260521
+Version:        1~20261123
 Release:        0
 Summary:        OpenGL driver testing framework
 License:        MIT
@@ -37,7 +37,6 @@ Source2:        suse_qa.py
 Source3:        suse_qa-skip-tests.txt
 Source4:        opensuse_qa.py
 Source5:        opensuse_qa-skip-tests.txt
-Patch0:         vulkan-xml-generated-tests.patch
 BuildRequires:  cmake
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
@@ -154,11 +153,13 @@ sed -i '1s|^#!%{_bindir}/env python.*|#!%{_bindir}/python3|' \
   %{buildroot}%{_libdir}/piglit/framework/replay/backends/renderdoc/renderdoc_dump_images.py \
   %{buildroot}%{_libdir}/piglit/tests/glslparsertest/glsl2/gen_builtin_test.py \
   %{buildroot}%{_libdir}/piglit/tests/oglconform.py \
+  %{buildroot}%{_libdir}/piglit/tests/spec/khr_texture_compression_astc/generate-decompressed.py \
   %{buildroot}%{_libdir}/piglit/tests/vulkan.py
 chmod a+x \
   %{buildroot}%{_libdir}/piglit/framework/replay/backends/renderdoc/renderdoc_dump_images.py \
   %{buildroot}%{_libdir}/piglit/tests/glslparsertest/glsl2/gen_builtin_test.py \
   %{buildroot}%{_libdir}/piglit/tests/oglconform.py \
+  %{buildroot}%{_libdir}/piglit/tests/spec/khr_texture_compression_astc/generate-decompressed.py \
   %{buildroot}%{_libdir}/piglit/tests/vulkan.py
 %fdupes %{buildroot}/%{_libdir}/piglit
 

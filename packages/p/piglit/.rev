@@ -15,4 +15,12 @@
     <comment>Forward benchmark/piglit %check + cleanup (SR 1384990); branch green.</comment>
     <requestid>1385015</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>8eb3213eb773587c459296a838afd6d1</srcmd5>
+    <version>1~20261123</version>
+    <time>1796045245</time>
+    <user>anag_factory</user>
+    <comment>Update piglit to 1~20261123: 244 upstream commits, drop applied vulkan patch</comment>
+    <requestid>1401467</requestid>
+  </revision>
 </revisionlist>

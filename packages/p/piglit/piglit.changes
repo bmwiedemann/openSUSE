@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sun Nov 29 14:03:19 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1~20261123 (git main @ fb2884b0):
+  * 244 commits of new tests and fixes across the GL, GLES, CL,
+    EGL, WGL and Vulkan test profiles.
+  * New coverage: ext_image_dma_buf_import P010/P012 YUV precision
+    tests, general/array-element-after-draw and tc-renderpass-info,
+    EGL shared-buffer churn, mesh-shader continue-after-resolve.
+  * More precise skip-vs-fail reporting: check dma-buf format
+    support before testing, require GL_EXT_YUV_target in the YUV
+    shader_runner tests, stop requiring extensions promoted to
+    core, accept core GL versions in ARB extension tests.
+  * Build: enable FreeBSD support, allow GLES tests on Windows,
+    make incompatible pointer types a hard error, serialize
+    vulkan.xml only after the generated Vulkan tests exist.
+  * Drop vulkan-xml-generated-tests.patch, applied upstream.
+  * Make the shipped generate-decompressed.py helper executable;
+    ignore the zero-length warning for the intentionally empty
+    openSUSE QA skip list.
+  * Full change set in the upstream git history.
+
+-------------------------------------------------------------------
 Thu Oct 15 09:04:51 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Add %check: run the upstream generator unit tests and smoke-run

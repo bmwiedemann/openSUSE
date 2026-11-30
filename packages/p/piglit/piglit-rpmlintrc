@@ -1,2 +1,5 @@
 from Config import *
 addFilter("devel-file-in-non-devel-package")
+# opensuse_qa.py reads this skip list unconditionally; it is intentionally
+# empty (nothing skipped), which rpmlint reports as zero-length.
+addFilter("zero-length.*opensuse_qa-skip-tests.txt")
