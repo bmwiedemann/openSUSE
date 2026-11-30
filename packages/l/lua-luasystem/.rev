@@ -86,4 +86,15 @@
     <comment>Enable lua55 build</comment>
     <requestid>1335788</requestid>
   </revision>
+  <revision rev="8" vrev="3">
+    <srcmd5>04f1609523af2c530b2351f473ae091b</srcmd5>
+    <version>0.6.3</version>
+    <time>1796045134</time>
+    <user>anag_factory</user>
+    <comment>run the test flavour against the preferred Lua interpreter
+
+`%lua_pref macro`, falling back to `lua55`, instead of the
+hardcoded `lua54`.</comment>
+    <requestid>1401363</requestid>
+  </revision>
 </revisionlist>
