@@ -17,8 +17,8 @@
 
 
 %define so_ver 5.6
-%define _ver %{so_ver}.6
-%define tar_ver 566
+%define _ver %{so_ver}.9
+%define tar_ver 569
 %define libname libscintilla5
 Name:           scintilla
 Version:        %{_ver}

@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Sat Nov 28 18:35:11 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
+
+- Update to version 5.6.9:
+  * Restore colour of XPM images which stopped working in 5.6.8.
+- Changes from version 5.6.8:
+  * Improve speed by avoiding line layout when determining
+    positions at line starts. Increase maximum size of cached
+    lexemes from 30 to 40 as many identifiers, column names, and
+    common values are larger than 30 bytes.
+  * Update case conversion and character categories to Unicode 17.
+    Feature #1569.
+  * Fix crash with change history undo caused by optimizing bulk
+    deletion in version 5.3.8.
+- Changes from version 5.6.7:
+  * Reduce memory used by line layouts by storing positions as
+    32-bit floats instead of 64-bit.
+  * Reduce temporary memory use during layout of wide lines with
+    many control characters.
+  * Fix style ending inside character after deleting last
+    character of document. Bug #2471.
+  * Fix SCI_VERTICALCENTRECARET to not scroll past end. Bug #2518.
+  * For SCI_GETCOLUMN and SCI_FINDCOLUMN treat Unicode line ends
+    similar to ASCII line ends. Bug #2516.
+
+-------------------------------------------------------------------
 Wed Sep 16 17:38:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 5.6.6:
