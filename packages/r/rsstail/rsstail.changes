@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Nov 30 11:18:55 UTC 2026 - Sebastian Wagner <sebix@sebix.at>
+
+- Add BuildRequires pkgconfig(libcurl) to fix Factory build
+
+-------------------------------------------------------------------
 Tue Feb 25 19:52:40 UTC 2025 - Andrea Manzini <andrea.manzini@suse.com>
 
 - update to 2.2:

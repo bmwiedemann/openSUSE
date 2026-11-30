@@ -15,4 +15,13 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1250255</requestid>
   </revision>
+  <revision rev="3" vrev="2">
+    <srcmd5>586035a38fe734dd38811d47e0b6fd7a</srcmd5>
+    <version>2.2</version>
+    <time>1796047401</time>
+    <user>anag_factory</user>
+    <comment>- Add BuildRequires pkgconfig(libcurl) to fix Factory build
+</comment>
+    <requestid>1401636</requestid>
+  </revision>
 </revisionlist>

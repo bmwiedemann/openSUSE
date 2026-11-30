@@ -1,7 +1,7 @@
 #
 # spec file for package rsstail
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -28,6 +28,7 @@ BuildRequires:  gcc
 BuildRequires:  glibc-devel
 BuildRequires:  libmrss-devel >= 0.16
 BuildRequires:  make
+BuildRequires:  pkgconfig(libcurl)
 
 %description
 RSSTail is more or less an RSS reader: it monitors an RSS feed and if it
