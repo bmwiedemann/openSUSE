@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Mon Nov 30 06:11:48 UTC 2026 - Jiri Slaby <jslaby@suse.cz>
+
+- Update to 2.11.0
+  - Add pager integration
+  - Add support for the BACKGROUND_COLOR CRTC property
+  - Improve property pretty-printing:
+    * Use floating-point numbers with raw hex values for SRC_* properties
+    * Print RANGE raw values in hex when the data field is populated
+    * Fix data type assumptions when pretty-printing RANGE and SIGNED_RANGE
+      properties
+    * Add newline separator in ENUM property pretty-printing
+
+-------------------------------------------------------------------
 Thu Jun  4 06:17:02 UTC 2026 - Jiri Slaby <jslaby@suse.cz>
 
 - Update to 2.10.0

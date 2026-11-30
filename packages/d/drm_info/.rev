@@ -87,4 +87,20 @@ plasma, esp. when problem lays somewhere in DRM.</comment>
 - clean up .spec file</comment>
     <requestid>1357088</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>310378c03f79ece4511742d8a60f940b</srcmd5>
+    <version>2.11.0</version>
+    <time>1796045265</time>
+    <user>anag_factory</user>
+    <comment>- Update to 2.11.0
+  - Add pager integration
+  - Add support for the BACKGROUND_COLOR CRTC property
+  - Improve property pretty-printing:
+    * Use floating-point numbers with raw hex values for SRC_* properties
+    * Print RANGE raw values in hex when the data field is populated
+    * Fix data type assumptions when pretty-printing RANGE and SIGNED_RANGE
+      properties
+    * Add newline separator in ENUM property pretty-printing</comment>
+    <requestid>1401532</requestid>
+  </revision>
 </revisionlist>

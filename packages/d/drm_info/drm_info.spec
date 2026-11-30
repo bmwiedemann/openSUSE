@@ -17,7 +17,7 @@
 
 
 Name:           drm_info
-Version:        2.10.0
+Version:        2.11.0
 Release:        0
 Summary:        Small utility to dump info about DRM devices
 License:        MIT
@@ -29,7 +29,7 @@ BuildRequires:  ninja
 BuildRequires:  pkg-config
 BuildRequires:  pkgconfig(json-c) >= 0.14
 BuildRequires:  pkgconfig(libdisplay-info)
-BuildRequires:  pkgconfig(libdrm) >= 2.4.104
+BuildRequires:  pkgconfig(libdrm) >= 2.4.134
 BuildRequires:  pkgconfig(libpci)
 BuildRequires:  python3-base
 BuildRequires:  scdoc
