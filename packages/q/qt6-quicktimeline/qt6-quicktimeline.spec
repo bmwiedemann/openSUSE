@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtquicktimeline-everywhere-src
 %define tar_suffix %{nil}
@@ -27,7 +27,7 @@
 %endif
 #
 Name:           qt6-quicktimeline%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 module for creating keyframe-based animations
 License:        GPL-3.0-only
@@ -78,6 +78,7 @@ Development files for the Qt 6 QuickTimeline library.
 %package private-devel
 Summary:        Non-ABI stable API for the Qt 6 QuickTimeline Library
 Requires:       cmake(Qt6QuickTimeline) = %{real_version}
+Requires:       cmake(Qt6QuickTimelineBlendTrees) = %{real_version}
 
 %description private-devel
 This package provides private headers of libQt6QuickTimeline that do not have
