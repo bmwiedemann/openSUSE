@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtwayland-everywhere-src
 %define tar_suffix %{nil}
@@ -33,7 +33,7 @@
 %global with_opengl 1
 %endif
 Name:           qt6-wayland%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 Wayland libraries and tools
 # The wayland compositor files are GPL-3.0-or-later
@@ -139,6 +139,11 @@ Requires:       cmake(Qt6GuiPrivate) = %{real_version}
 Requires:       cmake(Qt6QmlPrivate) = %{real_version}
 Requires:       cmake(Qt6QuickPrivate) = %{real_version}
 Requires:       cmake(Qt6WaylandCompositor) = %{real_version}
+Requires:       cmake(Qt6WaylandCompositorIviapplication) = %{real_version}
+Requires:       cmake(Qt6WaylandCompositorPresentationTime) = %{real_version}
+Requires:       cmake(Qt6WaylandCompositorWLShell) = %{real_version}
+Requires:       cmake(Qt6WaylandCompositorXdgShell) = %{real_version}
+Requires:       cmake(Qt6WaylandGlobalPrivate) = %{real_version}
 
 %description -n qt6-waylandcompositor-private-devel
 This package provides private headers of libQt6WaylandCompositor that do not
