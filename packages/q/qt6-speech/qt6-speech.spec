@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtspeech-everywhere-src
 %define tar_suffix %{nil}
@@ -27,7 +27,7 @@
 %endif
 #
 Name:           qt6-speech%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 TextToSpeech Library and Plugin
 License:        GPL-2.0-only OR LGPL-3.0-only OR GPL-3.0-only
@@ -71,6 +71,7 @@ The QTextToSpeech class provides a convenient access to text-to-speech engines.
 %package -n qt6-texttospeech-devel
 Summary:        Qt 6 TextToSpeech library - Development files
 Requires:       libQt6TextToSpeech6 = %{version}
+Requires:       cmake(Qt6Multimedia) = %{real_version}
 Requires:       cmake(Qt6QmlIntegration) = %{real_version}
 
 %description -n qt6-texttospeech-devel
