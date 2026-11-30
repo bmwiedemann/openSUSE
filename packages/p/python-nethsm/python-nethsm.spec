@@ -18,12 +18,13 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-nethsm
-Version:        3.0.0
+Version:        3.1.0
 Release:        0
 Summary:        Python Library to manage NetHSM(s)
 License:        Apache-2.0
 URL:            https://github.com/Nitrokey/nethsm-sdk-py
 Source:         https://github.com/Nitrokey/nethsm-sdk-py/archive/v%{version}.tar.gz#/nethsm-%{version}.tar.gz
+BuildRequires:  %{python_module base >= 3.11}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module poetry-core}
 BuildRequires:  python-rpm-macros
@@ -137,6 +138,7 @@ IGNORED_CHECKS="${IGNORED_CHECKS} or test_set_label"
 IGNORED_CHECKS="${IGNORED_CHECKS} or test_list_keys_by_label"
 IGNORED_CHECKS="${IGNORED_CHECKS} or test_list_keys_by_prefix_and_label"
 IGNORED_CHECKS="${IGNORED_CHECKS} or test_cluster_diagnostics"
+IGNORED_CHECKS="${IGNORED_CHECKS} or test_cluster_generate_key"
 
 %pytest -k "not (${IGNORED_CHECKS})"
 

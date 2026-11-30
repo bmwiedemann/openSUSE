@@ -103,4 +103,12 @@
     <comment>update to 3.0.0, required by pynitrokey</comment>
     <requestid>1379359</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>ae4ff7ef809736016a133192d3a581ce</srcmd5>
+    <version>3.1.0</version>
+    <time>1796045162</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401408</requestid>
+  </revision>
 </revisionlist>
