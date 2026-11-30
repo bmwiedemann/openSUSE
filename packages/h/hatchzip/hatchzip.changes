@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Sun Nov 29 07:24:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.11:
+  * Security: progress files the user did not write are no longer
+    trusted, so a planted one can no longer make "Extract to
+    folder" truncate the archive and overwrite files in its
+    output folder (GHSA-4cc7-h3c8-3xm8)
+  * Settings window with every option in one place; Simplified
+    Chinese and Turkish translations, following the system
+    language
+  * Extract only selected entries, keeping the archive; offer to
+    extract the archives found inside, one level deep
+    (--nested on the command line)
+  * Extract native split ZIP sets (.z01, .z02, ...) in place;
+    extract multi-frame .tar.zst and .tar.bz2 in place with
+    every checksum verified before anything is freed
+  * Machine-readable output: list --json and check --json;
+    smaller reserve offered when that is all that blocks the run
+  * Vendor the locked dependency tree (new bzip2, zstd, time and
+    sys-locale crates; sevenz-rust2 0.25.0, lzma-rust2 0.25.0,
+    rfd 0.18.0)
+  * Rebase hatchzip-no-unrar.patch for the new bzip2 archive
+    types
+
+-------------------------------------------------------------------
 Tue Nov 10 07:35:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.10:

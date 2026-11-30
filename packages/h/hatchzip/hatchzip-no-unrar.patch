@@ -1,7 +1,7 @@
 diff -uNr a/crates/core/Cargo.toml b/crates/core/Cargo.toml
 --- a/crates/core/Cargo.toml
 +++ b/crates/core/Cargo.toml
-@@ -32,12 +32,6 @@
+@@ -39,12 +39,6 @@
  # Comparing names the way filesystems fold them: APFS, HFS+ and casefolded
  # ext4 folders treat the NFC and NFD forms of a name as one.
  unicode-normalization = "0.1.24"
@@ -14,7 +14,7 @@ diff -uNr a/crates/core/Cargo.toml b/crates/core/Cargo.toml
  # The RAR 5 password check value and header key, PBKDF2-HMAC-SHA256, and
  # AES-CBC for encrypted RAR headers; all already in the tree through zip and
  # sevenz-rust2.
-@@ -75,7 +69,7 @@
+@@ -82,7 +76,7 @@
  # RAR archives, decoded by UnRAR. Off by default: without it the build is
  # open source throughout and needs no C++ compiler, and a RAR archive is
  # refused before anything is touched. The release builds turn it on.
@@ -30,8 +30,8 @@ diff -uNr a/packaging/linux/io.github.xevrion.hatchzip.desktop b/packaging/linux
  Icon=io.github.xevrion.hatchzip
  Terminal=false
  Categories=Utility;Archiving;Compression;
--MimeType=application/zip;application/x-zip-compressed;application/x-7z-compressed;application/x-tar;application/x-compressed-tar;application/x-xz-compressed-tar;application/vnd.rar;application/x-rar;application/x-rar-compressed;
-+MimeType=application/zip;application/x-zip-compressed;application/x-7z-compressed;application/x-tar;application/x-compressed-tar;application/x-xz-compressed-tar;
+-MimeType=application/zip;application/x-zip-compressed;application/x-7z-compressed;application/x-tar;application/x-compressed-tar;application/x-bzip2-compressed-tar;application/x-bzip-compressed-tar;application/x-xz-compressed-tar;application/vnd.rar;application/x-rar;application/x-rar-compressed;
++MimeType=application/zip;application/x-zip-compressed;application/x-7z-compressed;application/x-tar;application/x-compressed-tar;application/x-bzip2-compressed-tar;application/x-bzip-compressed-tar;application/x-xz-compressed-tar;
  Keywords=zip;7z;tar;unzip;extract;archive;split;
 diff -uNr a/packaging/linux/io.github.xevrion.hatchzip.metainfo.xml b/packaging/linux/io.github.xevrion.hatchzip.metainfo.xml
 --- a/packaging/linux/io.github.xevrion.hatchzip.metainfo.xml
@@ -40,14 +40,14 @@ diff -uNr a/packaging/linux/io.github.xevrion.hatchzip.metainfo.xml b/packaging/
        <li>Checks that the extraction fits before it changes anything</li>
        <li>Keeps a margin of free space the whole way through</li>
        <li>Can be stopped or crash at any moment and continues where it left off</li>
--      <li>Reads ZIP, 7z, tar, tar.gz, tar.xz, RAR and split archives</li>
-+      <li>Reads ZIP, 7z, tar, tar.gz, tar.xz and split archives</li>
+-      <li>Reads ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, RAR and split archives</li>
++      <li>Reads ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz and split archives</li>
      </ul>
      <p>
        The archive is gone when the extraction finishes. For an archive that
-@@ -63,9 +63,6 @@
-     <mediatype>application/x-tar</mediatype>
-     <mediatype>application/x-compressed-tar</mediatype>
+@@ -65,9 +65,6 @@
+     <mediatype>application/x-bzip2-compressed-tar</mediatype>
+     <mediatype>application/x-bzip-compressed-tar</mediatype>
      <mediatype>application/x-xz-compressed-tar</mediatype>
 -    <mediatype>application/vnd.rar</mediatype>
 -    <mediatype>application/x-rar</mediatype>

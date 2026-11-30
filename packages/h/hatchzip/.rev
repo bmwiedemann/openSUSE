@@ -23,4 +23,12 @@
     <comment>Update to 0.1.10</comment>
     <requestid>1396477</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>f877ce04021a43572738537b88211b10</srcmd5>
+    <version>0.1.11</version>
+    <time>1796045183</time>
+    <user>anag_factory</user>
+    <comment>Update hatchzip to 0.1.11: untrusted progress files no longer trusted (GHSA-4cc7-h3c8-3xm8), settings window, selected-entries and nested extraction.</comment>
+    <requestid>1401420</requestid>
+  </revision>
 </revisionlist>

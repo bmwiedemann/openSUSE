@@ -17,7 +17,7 @@
 
 
 Name:           hatchzip
-Version:        0.1.10
+Version:        0.1.11
 Release:        0
 Summary:        Archive extractor that needs free space for the extracted files only
 # Legal-Review-Notice: UnRAR is not built or shipped: unrar-ng-sys is
@@ -31,13 +31,11 @@ Source0:        %{name}-%{version}.tar.zst
 # Codec and fuzz-corpus test archives embed a Windows game/tool.exe fixture;
 # the libloading crate ships its Windows-only test DLLs. All are read only
 # by tests, never built, loaded or shipped on Linux.
-# Source-Binary-Exception: hatchzip-0.1.10.tar.zst:**/tests/fixtures/** -- test-data: upstream codec and RAR test vectors, read only by the test suite
-# Source-Binary-Exception: hatchzip-0.1.10.tar.zst:**/src/archive/fixtures/** -- test-data: upstream xz decoder test vectors, read only by unit tests
-# Source-Binary-Exception: hatchzip-0.1.10.tar.zst:**/fuzz/corpus/** -- test-data: fuzz corpus archives, read only by fuzz targets and tests
+# Source-Binary-Exception: hatchzip-0.1.11.tar.zst:**/tests/fixtures/** -- test-data: upstream codec and RAR test vectors, read only by the test suite
+# Source-Binary-Exception: hatchzip-0.1.11.tar.zst:**/src/archive/fixtures/** -- test-data: upstream xz decoder test vectors, read only by unit tests
+# Source-Binary-Exception: hatchzip-0.1.11.tar.zst:**/fuzz/corpus/** -- test-data: fuzz corpus archives, read only by fuzz targets and tests
 # Source-Binary-Exception: vendor.tar.zst:vendor/libz-rs-sys-*/src/test-data/* -- test-data: libz-rs-sys gzip decoder test vector, read only by its tests
 # Source-Binary-Exception: vendor.tar.zst:vendor/libloading-*/tests/*.dll -- test-data: fixtures loaded only by libloading's Windows-only tests, never on Linux
-# Source-Binary-Exception: vendor.tar.zst:vendor/sevenz-rust2-*/tests/** -- test-data: sevenz-rust2's own test archives, read only by its test suite
-# Source-Binary-Exception: vendor.tar.zst:vendor/sevenz-rust2-*/examples/** -- test-data: sevenz-rust2 example input archive, read only by its examples
 Source1:        vendor.tar.zst
 # PATCH-FIX-OPENSUSE hatchzip-no-unrar.patch -- Build without UnRAR, and claim no RAR support in the desktop metadata
 Patch0:         hatchzip-no-unrar.patch
