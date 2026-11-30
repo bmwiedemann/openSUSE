@@ -2129,4 +2129,26 @@ CVE-2026-17084: Don't consider Unicode codepoint attributes
   CVE-2026-116566-getaddrinfo-null-bytes.patch</comment>
     <requestid>1400215</requestid>
   </revision>
+  <revision rev="79" vrev="3">
+    <srcmd5>68184aaf52c4f8ea4f80d83d5dfb0d1f</srcmd5>
+    <version>3.11.18</version>
+    <time>1796045075</time>
+    <user>anag_factory</user>
+    <comment>- CVE-2026-115791: Prevent shadowing stdlib in gzip/tarfile/zipfile
+  CLI (bsc#1290431)
+  CVE-2026-115791-prevent-shadowing-stdlib.patch
+
+- CVE-2026-19552: Check hostname in ssl.get_server_certificate
+  with custom ca_certs (bsc#1290435)
+  CVE-2026-19552-ssl-get_server_certificate-hostname.patch
+
+- CVE-2026-16052: Refuse ';' in all cookie attributes except
+  Comment (bsc#1290439)
+  CVE-2026-16052-Morsel-refuse-semicolon.patch
+
+- CVE-2026-124249: Check cookie policy before deleting expired
+  cookies in http.cookiejar (bsc#1290433)
+  CVE-2026-124249-cookiejar-expired-cookie-policy.patch</comment>
+    <requestid>1401213</requestid>
+  </revision>
 </revisionlist>
