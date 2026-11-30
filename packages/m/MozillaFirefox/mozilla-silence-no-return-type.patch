@@ -700,27 +700,6 @@ diff --git a/third_party/libwebrtc/modules/congestion_controller/goog_cc/goog_cc
                                                   GoogCcConfig goog_cc_config)
      : env_(config.env),
        safe_reset_on_route_change_("Enabled"),
-diff --git a/third_party/libwebrtc/modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.h b/third_party/libwebrtc/modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.h
---- a/third_party/libwebrtc/modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.h
-+++ b/third_party/libwebrtc/modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.h
-@@ -58,16 +58,17 @@ class GoogCcScreamNetworkController : pu
- 
-   bool SupportsEcnAdaptation() const override {
-     switch (mode_) {
-       case Mode::kGoogCcWithEct1:
-         return !ecn_ce_seen_;
-       case Mode::kScreamAfterCe:
-         return true;
-     }
-+    return false;
-   }
- 
-  private:
-   NetworkControlUpdate MaybeRunOnAllControllers(
-       absl::AnyInvocable<NetworkControlUpdate(NetworkControllerInterface&)>
-           update);
- 
-   Environment env_;
 diff --git a/third_party/libwebrtc/modules/desktop_capture/linux/wayland/screencast_portal.cc b/third_party/libwebrtc/modules/desktop_capture/linux/wayland/screencast_portal.cc
 --- a/third_party/libwebrtc/modules/desktop_capture/linux/wayland/screencast_portal.cc
 +++ b/third_party/libwebrtc/modules/desktop_capture/linux/wayland/screencast_portal.cc
@@ -827,7 +806,7 @@ diff --git a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_format.cc b/third
 diff --git a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender.cc b/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender.cc
 --- a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender.cc
 +++ b/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender.cc
-@@ -145,16 +145,17 @@ bool IsNonVolatile(RTPExtensionType type
+@@ -148,16 +148,17 @@ bool IsNonVolatile(RTPExtensionType type
  #if defined(WEBRTC_MOZILLA_BUILD)
      case kRtpExtensionCsrcAudioLevel:
        // TODO: Mozilla implement for CsrcAudioLevel
@@ -839,12 +818,12 @@ diff --git a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender.cc b/third
 +  return false;
  }
  
- bool HasBweExtension(const RtpHeaderExtensionMap& extensions_map) {
-   return extensions_map.IsRegistered(kRtpExtensionTransportSequenceNumber) ||
-          extensions_map.IsRegistered(kRtpExtensionTransportSequenceNumber02) ||
-          extensions_map.IsRegistered(kRtpExtensionAbsoluteSendTime) ||
-          extensions_map.IsRegistered(kRtpExtensionTransmissionTimeOffset);
- }
+ // Returns the number of padding bytes to put in each padding packet when
+ // `bytes_left` bytes of padding are left to generate.
+ size_t PaddingBytesInPacket(bool audio,
+                             size_t bytes_left,
+                             size_t max_payload_size) {
+   if (audio) {
 diff --git a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender_video.cc b/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender_video.cc
 --- a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender_video.cc
 +++ b/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender_video.cc

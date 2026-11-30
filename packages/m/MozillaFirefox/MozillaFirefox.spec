@@ -28,9 +28,9 @@
 # orig_suffix b3
 # major 69
 # mainver %%major.99
-%define major          159
-%define mainver        %major.0.1
-%define orig_version   159.0.1
+%define major          161
+%define mainver        %major.0
+%define orig_version   161.0
 %define orig_suffix    %{nil}
 %define update_channel release
 %define branding       1
@@ -52,12 +52,7 @@
 %bcond_with only_print_mozconfig
 
 # define if ccache should be used or not
-%define useccache     1
-
-# ccache doesn't work with pgo
-%if 0%{?do_profiling}
 %define useccache     0
-%endif
 
 # ccache doesn't work with pgo
 %if 0%{?do_profiling}
@@ -133,8 +128,8 @@ BuildRequires:  libstdc++6-devel-gcc13
 BuildRequires:  gcc15-c++
 BuildRequires:  libstdc++6-devel-gcc15
 %endif
-BuildRequires:  cargo1.94
-BuildRequires:  rust1.94
+BuildRequires:  cargo1.95
+BuildRequires:  rust1.95
 %if 0%{useccache} != 0
 BuildRequires:  ccache
 %endif
@@ -144,7 +139,7 @@ BuildRequires:  libiw-devel
 BuildRequires:  libproxy-devel
 BuildRequires:  makeinfo
 BuildRequires:  mozilla-nspr-devel >= 4.40
-BuildRequires:  mozilla-nss-devel >= 3.131
+BuildRequires:  mozilla-nss-devel >= 3.133
 BuildRequires:  nasm >= 2.14
 BuildRequires:  nodejs >= 12.22.12
 %if 0%{?sle_version} >= 120000 && 0%{?sle_version} < 150000
