@@ -17,7 +17,7 @@
 
 
 Name:           docker-compose
-Version:        5.8.0
+Version:        5.8.1
 Release:        0
 Summary:        Define and run multi-container applications with Docker
 License:        Apache-2.0
@@ -28,6 +28,7 @@ BuildRequires:  go1.26 >= 1.26.11
 # can be used with podman by setting
 # DOCKER_SOCK and DOCKER_HOST
 Requires:       (docker or podman)
+Suggests:       podman
 
 %description
 Docker Compose is a tool for running multi-container applications on Docker
