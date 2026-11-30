@@ -129,4 +129,14 @@
 - Drop obsolete distutils macro and Group tags.</comment>
     <requestid>1400508</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>ce3027cc1f171167fc79d056c171f302</srcmd5>
+    <version>3.0.2</version>
+    <time>1796045277</time>
+    <user>anag_factory</user>
+    <comment>- Update to 3.0.2:
+  * Remove broken &quot;Edit on GitHub&quot; links from the documentation
+  * Sync release notes documentation page with the CHANGELOG (symlink)</comment>
+    <requestid>1401552</requestid>
+  </revision>
 </revisionlist>
