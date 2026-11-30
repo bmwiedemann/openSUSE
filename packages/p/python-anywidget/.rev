@@ -234,4 +234,18 @@
 - Initial release of 0.6.3.</comment>
     <requestid>1322580</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>45047b7d1264a67d02b1842bbf372d4d</srcmd5>
+    <version>0.11.0</version>
+    <time>1796045248</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.11.0
+  * Allow initialize to return an exports object (#974)
+  * Add signal (AbortSignal) to initialize and render props for
+    lifecycle cleanup (#974)
+  * Add host.getWidget and host.getModel for widget composition
+    (#974)
+  * Updated dependencies (js)</comment>
+    <requestid>1401481</requestid>
+  </revision>
 </revisionlist>

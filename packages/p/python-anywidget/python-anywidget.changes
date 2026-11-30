@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sun Nov 29 18:26:41 UTC 2026 - Ben Greiner <code@bnavigator.de>
+
+- Update to 0.11.0
+  * Allow initialize to return an exports object (#974)
+  * Add signal (AbortSignal) to initialize and render props for
+    lifecycle cleanup (#974)
+  * Add host.getWidget and host.getModel for widget composition
+    (#974)
+  * Updated dependencies (js)
+
+-------------------------------------------------------------------
 Mon Dec  1 21:59:15 UTC 2025 - Dirk Müller <dmueller@suse.com>
 
 - update 0.9.21:

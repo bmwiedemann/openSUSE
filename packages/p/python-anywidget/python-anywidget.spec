@@ -1,7 +1,7 @@
 #
 # spec file for package python-anywidget
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,16 +16,16 @@
 #
 
 
-%define distver 0.9.21
+%define distver 0.11
 Name:           python-anywidget
-Version:        0.9.21
+Version:        0.11.0
 Release:        0
 Summary:        Custom jupyter widgets made easy
 License:        MIT
 URL:            https://github.com/manzt/anywidget
 Source:         https://files.pythonhosted.org/packages/source/a/anywidget/anywidget-%{version}.tar.gz
-BuildRequires:  %{python_module base >= 3.8}
-BuildRequires:  %{python_module hatch-jupyter-builder}
+BuildRequires:  %{python_module base >= 3.10}
+BuildRequires:  %{python_module hatch-jupyter-builder >= 0.5}
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
 BuildRequires:  jupyter-rpm-macros
@@ -39,14 +39,14 @@ BuildRequires:  %{python_module pydantic}
 BuildRequires:  %{python_module pytest-cov}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module typing-extensions >= 4.2.0}
-BuildRequires:  %{python_module watchfiles}
+BuildRequires:  %{python_module watchfiles >= 1.1.0}
 # /SECTION
 BuildRequires:  fdupes
 Requires:       python-ipywidgets >= 7.6.0
 Requires:       python-psygnal >= 0.8.1
 Requires:       python-typing-extensions >= 4.2.0
 Suggests:       python-comm >= 0.1.0
-Suggests:       python-watchfiles >= 0.18.0
+Suggests:       python-watchfiles >= 1.1.0
 Provides:       python-anywidget = %{version}-%{release}
 BuildArch:      noarch
 %python_subpackages
