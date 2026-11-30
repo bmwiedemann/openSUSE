@@ -17,7 +17,7 @@
 
 
 Name:           QtDMM
-Version:        26.2
+Version:        26.4.1
 Release:        0
 Summary:        DMM Readout Software Including a Configurable Recorder
 License:        GPL-3.0-only
@@ -61,7 +61,7 @@ refer to the preset table.
 %ctest
 
 %files
-%doc CHANGELOG
+%doc CHANGELOG.md
 %{_bindir}/qtdmm
 %{_mandir}/man1/qtdmm.1%{?ext_man}
 %{_licensedir}/qtdmm/
