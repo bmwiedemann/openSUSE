@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtremoteobjects-everywhere-src
 %define tar_suffix %{nil}
@@ -30,7 +30,7 @@
 %global __requires_exclude qt6qmlimport\\(TimeExample\\)
 #
 Name:           qt6-remoteobjects%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt6 RemoteObjects Library
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
@@ -73,9 +73,7 @@ The Qt 6 RemoteObjects library.
 Summary:        Qt 6 RemoteObjects library - Development files
 Requires:       libQt6RemoteObjects6 = %{version}
 Requires:       qt6-remoteobjects-tools = %{version}
-Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6Network) = %{real_version}
-Requires:       cmake(Qt6Qml) = %{real_version}
 
 %description devel
 Development files for the Qt 6 RemoteObjects library.
