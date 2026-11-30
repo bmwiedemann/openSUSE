@@ -53,4 +53,29 @@
     <comment>1</comment>
     <requestid>1396283</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>1d3df713ee3697b93bf35e2b74e7c1a5</srcmd5>
+    <version>13.3.1</version>
+    <time>1796045296</time>
+    <user>anag_factory</user>
+    <comment>- Update to 13.3.1:
+  Features:
+  * mise: install 'gcil' only upon 'menu:gcil' tasks use (a7c7c3a)
+  * pages: allow 'PAGES_LOCAL_ADDRESS' local serve address override (13801a3)
+  * updates: prevent updates lookup in a nested 'gcil' execution (de37d9d)
+  Bug Fixes:
+  * pages: ignore generated 'variables.css' PDF variables in watched files (0e4fd11)
+  Documentation:
+  * mkdocs: add book table of contents to the PDF documentation (afc0d49)
+  * mkdocs: add header title to the PDF book table of contents (b0066b8)
+  * mkdocs: convert collapsible blocks to admonitions in the PDF documentation (f89afa4)
+  * mkdocs: fix admonitions right border clipping in the PDF documentation (87358ce)
+  * mkdocs, requirements: migrate to 'mkdocs-exporter' 7.0.0 (6c11a4e)
+  * prepare: prevent partial coverage reports in pages (144f597)
+  * prepare: disable PDF export of the 'about/coverage' page (0aa96da)
+  * readme, hooks: improve PDF pages isolations (4cee6fc)
+  Test:
+  * mise, commands: remove coverage of 'mise' environment specific sources (14a8b07)</comment>
+    <requestid>1401565</requestid>
+  </revision>
 </revisionlist>
