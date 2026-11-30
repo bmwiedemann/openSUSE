@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtcoap-everywhere-src
 %define tar_suffix %{nil}
@@ -27,7 +27,7 @@
 %endif
 #
 Name:           qt6-coap%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 CoAP client module
 License:        GPL-3.0-or-later
@@ -70,9 +70,9 @@ Development files for the Qt 6 CoAP library.
 
 %package private-devel
 Summary:        Non-ABI stable API for the Qt 6 CoAP library
-BuildRequires:  cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6Coap) = %{real_version}
-Requires:       cmake(Qt6Network) = %{real_version}
+Requires:       cmake(Qt6CorePrivate) = %{real_version}
+Requires:       cmake(Qt6NetworkPrivate) = %{real_version}
 
 %description private-devel
 This package provides private headers of libQt6Coap that do not have any
