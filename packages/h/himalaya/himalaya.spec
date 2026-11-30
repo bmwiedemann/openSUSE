@@ -21,7 +21,7 @@
 %global himalaya_features maildir
 
 Name:           himalaya
-Version:        2.2.1
+Version:        3.0.0
 Release:        0
 Summary:        Command-line interface for email management
 #SourceLicense:  MIT

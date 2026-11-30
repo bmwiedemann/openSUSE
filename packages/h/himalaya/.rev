@@ -252,4 +252,13 @@
     $search. Flag clauses are refused, Graph accepting no $filter beside</comment>
     <requestid>1383693</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>59471dae8d2f4bd1f0b78365b283e39a</srcmd5>
+    <version>3.0.0</version>
+    <time>1796054706</time>
+    <user>anag_factory</user>
+    <comment>- Update to 3.0.0:
+  See https://github.com/pimalaya/himalaya/releases/tag/v3.0.0</comment>
+    <requestid>1401643</requestid>
+  </revision>
 </revisionlist>
