@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<services>
+  <service name="obs_scm" mode="manual">
+    <param name="scm">git</param>
+    <param name="url">https://gitlab.gnome.org/World/read-it-later.git</param>
+    <param name="revision">0.6.3</param>
+    <param name="versionformat">@PARENT_TAG@+@TAG_OFFSET@</param>
+    <param name="versionrewrite-pattern">v?(.*)\+0</param>
+    <param name="versionrewrite-replacement">\1</param>
+    <param name="filename">read-it-later</param>
+  </service>
+  <service name="set_version" mode="manual"/>
+  <service name="tar" mode="manual"/>
+  <service name="recompress" mode="manual">
+    <param name="file">*.tar</param>
+    <param name="compression">xz</param>
+  </service>
+  <service name="cargo_vendor" mode="manual">
+    <param name="srcdir">read-it-later</param>
+    <param name="update">true</param>
+    <param name="filter">true</param>
+    <param name="compression">xz</param>
+  </service>
+</services>
