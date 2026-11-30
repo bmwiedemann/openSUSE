@@ -351,4 +351,12 @@
     <comment>Qt 6.12.0 (forwarded request 1384293 from krop)</comment>
     <requestid>1384401</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>8b3f4603638588966b2e837637729874</srcmd5>
+    <version>6.12.1</version>
+    <time>1796045101</time>
+    <user>anag_factory</user>
+    <comment>Qt 6.12.1 (forwarded request 1400441 from krop)</comment>
+    <requestid>1400913</requestid>
+  </revision>
 </revisionlist>
