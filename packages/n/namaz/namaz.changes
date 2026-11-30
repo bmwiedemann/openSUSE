@@ -1,0 +1,11 @@
+-------------------------------------------------------------------
+Mon Nov 30 06:19:42 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Add namaz-arch-update-test.patch: skip the update asset test on
+  architectures for which upstream publishes no release assets.
+
+-------------------------------------------------------------------
+Mon Nov 30 05:27:38 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Initial package (version 1.1.13).
+

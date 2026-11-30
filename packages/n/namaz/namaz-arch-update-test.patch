@@ -1,0 +1,15 @@
+--- a/ui/tests/tst_dialogs.cpp
++++ b/ui/tests/tst_dialogs.cpp
+@@ -720,6 +720,12 @@
+ }
+ 
+ void DialogTest::updateCheckerSelectsAsset() {
++    const QString arch = UpdateChecker::currentArchitecture();
++    if (arch != QStringLiteral("x86_64")
++        && arch != QStringLiteral("aarch64")) {
++        QSKIP("Upstream publishes update assets only for x86_64 and aarch64");
++    }
++
+     UpdateChecker::Release release;
+     release.assets = {
+         {QStringLiteral("Namaz-1.2.3-x86_64.AppImage"),
