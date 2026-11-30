@@ -304,4 +304,12 @@
   * CVE-2026-114366.patch</comment>
     <requestid>1395858</requestid>
   </revision>
+  <revision rev="39" vrev="1">
+    <srcmd5>6ff13300453894dafb5b197864402865</srcmd5>
+    <version>6.12.1</version>
+    <time>1796045059</time>
+    <user>anag_factory</user>
+    <comment>Qt 6.12.1 (forwarded request 1400441 from krop)</comment>
+    <requestid>1400934</requestid>
+  </revision>
 </revisionlist>
