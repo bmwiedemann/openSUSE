@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Nov 29 19:53:09 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- Fix build with PHP 8.6
+  + psr-fix-build-PHP-8.6.patch
+
+-------------------------------------------------------------------
 Sun Apr 27 19:21:08 UTC 2025 - Arjen de Korte <suse+build@de-korte.org>
 
 - Fix deprecate implicitly nullable parameter types

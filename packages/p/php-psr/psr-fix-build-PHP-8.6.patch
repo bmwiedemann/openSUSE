@@ -1,0 +1,24 @@
+diff -purN a/tests/PsrLogLoggerAwareTrait.phpt b/tests/PsrLogLoggerAwareTrait.phpt
+--- a/tests/PsrLogLoggerAwareTrait.phpt	2021-12-11 19:27:48.000000000 +0100
++++ b/tests/PsrLogLoggerAwareTrait.phpt	2026-11-29 20:45:20.718531791 +0100
+@@ -21,6 +21,6 @@ var_dump(class_uses($aware, false));
+ --EXPECT--
+ bool(true)
+ array(1) {
+-  ["PsrExt\Log\LoggerAwareTrait"]=>
+-  string(27) "PsrExt\Log\LoggerAwareTrait"
++  ["Psr\Log\LoggerAwareTrait"]=>
++  string(24) "Psr\Log\LoggerAwareTrait"
+ }
+diff -purN a/tests/PsrLogLoggerTrait.phpt b/tests/PsrLogLoggerTrait.phpt
+--- a/tests/PsrLogLoggerTrait.phpt	2021-12-11 19:27:48.000000000 +0100
++++ b/tests/PsrLogLoggerTrait.phpt	2026-11-29 20:45:36.533706285 +0100
+@@ -84,6 +84,6 @@ string(10) "no context"
+ array(0) {
+ }
+ array(1) {
+-  ["PsrExt\Log\LoggerTrait"]=>
+-  string(22) "PsrExt\Log\LoggerTrait"
++  ["Psr\Log\LoggerTrait"]=>
++  string(19) "Psr\Log\LoggerTrait"
+ }

@@ -1,7 +1,7 @@
 #
 # spec file for package php-psr
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -41,6 +41,8 @@ Source0:        https://pecl.php.net/get/%{pkg_name}-%{version}.tgz
 Source1:        php-%{pkg_name}-rpmlintrc
 # PATCH-FIX-UPSTREAM - https://github.com/jbboehr/php-psr/commit/4d959c5c006504379c68cdffac6fa0a2cae3bed4
 Patch1:         psr-explicit-nullable-types-php84.patch
+# PATCH-FIX-OPENSUSE - fix build with PHP 8.6
+Patch2:         psr-fix-build-PHP-8.6.patch
 BuildRequires:  %{php_name}-devel >= 7.3.0
 BuildRequires:  gcc
 Requires:       php(api) = %{php_core_api}
@@ -50,7 +52,11 @@ Requires:       php(zend-abi) = %{php_zend_api}
 This extension provides the accepted PSR interfaces, so they can be used in an extension.
 
 %prep
-%autosetup -p1 -n %{pkg_name}-%{version}
+%setup -q -n %{pkg_name}-%{version}
+%patch -p1 -P 1
+%if %{pkg_vcmp %{php_name}-devel >= 8.6}
+%patch -p1 -P 2
+%endif
 
 %build
 export CFLAGS="%{optflags} -fvisibility=hidden"
