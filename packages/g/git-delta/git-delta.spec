@@ -17,7 +17,7 @@
 
 
 Name:           git-delta
-Version:        0.22.0
+Version:        0.23.0
 Release:        0
 Summary:        A syntax-highlighter for git and diff output
 License:        MIT

@@ -210,4 +210,22 @@
   * tui config #2360</comment>
     <requestid>1399865</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>b6b77e58cee9b80233e680bf67dd0bde</srcmd5>
+    <version>0.23.0</version>
+    <time>1796045294</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.23.0:
+  * Fix typo in README #2359
+  * Allow TUI to display merge conflicts #2364
+  * Publish to pypi #2369
+  * Fix side-#2371
+  * Merge conflicts (dandavison/delta-gitu#15)
+  * Show a changed line once in difftastic's view when the screen is too narrow
+    for side-by-side (dandavison/delta-gitu#13)
+  * Fix crashes and wrong-file staging/discarding for unusual file names (dandavison/delta-gitu#12)
+  * Retain blank lines between hunks (dandavison/delta-gitu#16)
+  * Head each file with its diffstat row when delta's file-style contains diffstat</comment>
+    <requestid>1401562</requestid>
+  </revision>
 </revisionlist>
