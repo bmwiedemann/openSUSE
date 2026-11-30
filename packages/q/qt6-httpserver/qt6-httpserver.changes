@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Nov 24 13:37:14 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.12.1
+  https://www.qt.io/blog/qt-6.12.1-released
+- Drop patch:
+  * CVE-2026-110944-qthttpserver-6.12-0001.diff
+
+-------------------------------------------------------------------
 Wed Nov  4 07:47:28 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Add upstream change (CVE-2026-110944)

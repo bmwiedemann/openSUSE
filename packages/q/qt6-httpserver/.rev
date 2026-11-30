@@ -248,4 +248,12 @@
   * CVE-2026-110944-qthttpserver-6.12-0001.diff</comment>
     <requestid>1394836</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>7c25e45a87e3633663fbd40262cdcd67</srcmd5>
+    <version>6.12.1</version>
+    <time>1796045063</time>
+    <user>anag_factory</user>
+    <comment>Qt 6.12.1</comment>
+    <requestid>1400941</requestid>
+  </revision>
 </revisionlist>
