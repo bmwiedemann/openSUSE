@@ -7,4 +7,12 @@
     <comment>New package chronytop 0.6.2: btop-style TUI for monitoring a chrony NTP server</comment>
     <requestid>1401268</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>10c6b7d410a6a50a17dcaf1994af9641</srcmd5>
+    <version>0.7.0</version>
+    <time>1796045157</time>
+    <user>anag_factory</user>
+    <comment>Update chronytop to 0.7.0: space out offender fetches on busy servers, raise default offenders threshold to 1000 packets.</comment>
+    <requestid>1401403</requestid>
+  </revision>
 </revisionlist>
