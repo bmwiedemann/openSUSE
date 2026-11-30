@@ -6,7 +6,7 @@
 Index: editorconfig-core-lua-0.3.0/CMakeLists.txt
 ===================================================================
 --- editorconfig-core-lua-0.3.0.orig/CMakeLists.txt	2019-10-04 19:06:29.000000000 +0200
-+++ editorconfig-core-lua-0.3.0/CMakeLists.txt	2025-10-10 11:39:03.526268594 +0200
++++ editorconfig-core-lua-0.3.0/CMakeLists.txt	2026-11-25 20:15:49.188418661 +0100
 @@ -24,7 +24,8 @@
  # POSSIBILITY OF SUCH DAMAGE.
  #
@@ -17,16 +17,20 @@ Index: editorconfig-core-lua-0.3.0/CMakeLists.txt
  
  project(editorconfig-core-lua VERSION 0.3.0 LANGUAGES C)
  
-@@ -35,7 +36,7 @@
+@@ -35,8 +36,10 @@
  include(GNUInstallDirs)
  
  find_package(EditorConfig REQUIRED)
 -set(Lua_FIND_VERSION 5.2) # minimum Lua version
-+set(Lua_FIND_VERSION 5.1) # minimum Lua version
- find_package(Lua REQUIRED)
+-find_package(Lua REQUIRED)
++if(NOT LUA_INCLUDE_DIR)
++    set(Lua_FIND_VERSION 5.1) # minimum Lua version
++    find_package(Lua REQUIRED)
++endif()
  
  set(CMAKE_C_STANDARD 99)
-@@ -55,6 +56,7 @@
+ set(CMAKE_C_STANDARD_REQUIRE ON)
+@@ -55,6 +58,7 @@
  )
  target_link_libraries(editorconfig_lua
      ${EDITORCONFIG_LIBRARIES}
@@ -37,7 +41,7 @@ Index: editorconfig-core-lua-0.3.0/CMakeLists.txt
 Index: editorconfig-core-lua-0.3.0/editorconfig_lua.c
 ===================================================================
 --- editorconfig-core-lua-0.3.0.orig/editorconfig_lua.c	2019-10-04 19:06:29.000000000 +0200
-+++ editorconfig-core-lua-0.3.0/editorconfig_lua.c	2025-10-10 11:38:53.210693172 +0200
++++ editorconfig-core-lua-0.3.0/editorconfig_lua.c	2026-11-25 19:55:04.207477043 +0100
 @@ -6,10 +6,10 @@
   * modification, are permitted provided that the following conditions are met:
   *

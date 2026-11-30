@@ -26,7 +26,7 @@ Group:          Development/Libraries/Other
 URL:            https://github.com/editorconfig/editorconfig-core-lua
 Source:         https://github.com/editorconfig/%{mod_name}/archive/v%{version}.tar.gz#/%{mod_name}-%{version}.tar.gz
 # PATCH-FIX-OPENSUSE build-with-lua51.patch gh#editorconfig/editorconfig-core-lua!5 mcepl@suse.com
-# make package building with Lua 5.1 and LuaJIT
+# make package building with Lua 5.1 and LuaJIT, and with Lua 5.5 on CMake < 4.3
 Patch0:         build-with-lua51.patch
 BuildRequires:  %{flavor}-devel
 BuildRequires:  %{flavor}-luafilesystem

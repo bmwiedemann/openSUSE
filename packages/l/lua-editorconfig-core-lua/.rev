@@ -62,4 +62,16 @@
     <comment>- Enable build for Lua 5.5.</comment>
     <requestid>1336173</requestid>
   </revision>
+  <revision rev="8" vrev="8">
+    <srcmd5>2c46fdd5029cfa60ab2b2c466ecc7d90</srcmd5>
+    <version>0.3.0</version>
+    <time>1796045139</time>
+    <user>anag_factory</user>
+    <comment>update build-with-lua51.patch
+
+Do not call find_package(Lua) when LUA_INCLUDE_DIR is already
+set, fixing the build for Lua 5.5 on distributions with CMake &lt;
+4.3.</comment>
+    <requestid>1401366</requestid>
+  </revision>
 </revisionlist>

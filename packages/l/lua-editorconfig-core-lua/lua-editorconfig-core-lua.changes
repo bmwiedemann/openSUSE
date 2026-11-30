@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Nov 25 19:16:26 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Update build-with-lua51.patch: do not call find_package(Lua)
+  when LUA_INCLUDE_DIR is already set, fixing the build for
+  Lua 5.5 on distributions with CMake < 4.3.
+
+-------------------------------------------------------------------
 Sat Feb 28 02:14:35 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Enable build for Lua 5.5.
