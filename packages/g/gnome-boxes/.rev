@@ -936,4 +936,18 @@
   needed for gnome-boxes to use qemu.</comment>
     <requestid>1357102</requestid>
   </revision>
+  <revision rev="113" vrev="1">
+    <srcmd5>4a3ccd65bfaefd4e4c26232d187ed0cf</srcmd5>
+    <version>50.1</version>
+    <time>1796045298</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 50.1:
+  * Update Boxes homepage links to useboxes.org
+  * Remove duplicate desktop-id launchable tag in appstream metainfo
+  * Replace some obsolete wiki.gnome.org URIs
+  * Update bugtracker URL
+  * Assistant: Drop libvirt kvm checks on config initialization
+  * Updated translations.</comment>
+    <requestid>1401573</requestid>
+  </revision>
 </revisionlist>
