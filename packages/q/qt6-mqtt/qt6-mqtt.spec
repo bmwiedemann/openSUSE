@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtmqtt-everywhere-src
 %define tar_suffix %{nil}
@@ -27,7 +27,7 @@
 %endif
 #
 Name:           qt6-mqtt%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 Module to implement MQTT protocol version 3.1 and 3.1.1
 License:        GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -65,12 +65,14 @@ Qt library to implement MQTT protocol version 3.1 and 3.1.1
 Summary:        Qt 6 Mqtt library - Development files
 Requires:       libQt6Mqtt6 = %{version}
 Requires:       cmake(Qt6Network) = %{real_version}
+Requires:       cmake(Qt6WebSockets) = %{real_version}
 
 %description devel
 Development files for the Qt 6 Mqtt library.
 
 %package private-devel
 Summary:        Non-ABI stable API for the Qt 6 Mqtt library
+Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6Mqtt) = %{real_version}
 
 %description private-devel
