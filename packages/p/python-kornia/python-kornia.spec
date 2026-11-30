@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-kornia
-Version:        0.9.0
+Version:        0.9.2
 Release:        0
 Summary:        Differentiable computer vision library for PyTorch
 License:        Apache-2.0
@@ -29,6 +29,9 @@ BuildRequires:  %{python_module kornia-rs >= 0.2.0}
 BuildRequires:  %{python_module numpy >= 1.21}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module torch >= 2.5.1}
+# WORKAROUND: torch lacks Requires: python-typing_extensions on
+# python3.14, breaking the %%check import; drop once torch is fixed.
+BuildRequires:  %{python_module typing_extensions}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 Requires:       python-kornia-rs >= 0.2.0
@@ -63,7 +66,7 @@ acceleration.
 # suite hangs with no single test clearly responsible).
 %python_expand PYTHONPATH=%{buildroot}%{$python_sitelib} $python -B -c "import kornia; assert kornia.__version__ == '%{version}', kornia.__version__"
 
-%files %{python_files}
+%files %python_files
 %license LICENSE
 %doc README.md
 %{python_sitelib}/kornia

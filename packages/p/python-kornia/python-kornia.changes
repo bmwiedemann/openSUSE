@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Thu Nov 19 07:28:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.9.2:
+  * Faster kornia.feature with fewer host-device syncs
+    (outputs unchanged): LightGlue matching, XFeat, ALIKED,
+    DISK, LoFTR, LAFDescriptor, AdaLAM and ONNX LightGlue
+  * Bug fixes: LoFTR float16 attention overflow, 3D crop
+    float16/bfloat16 voxels, rotate3d under autocast,
+    raw_to_rgb Bayer samples, So3 Jacobian NaNs
+  * Behaviour change: Boxes now validates every element of
+    a list input and raises ValueError on mixed int/float
+
+-------------------------------------------------------------------
+Sat Nov 14 07:45:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.9.1:
+  * Bug-fix release with 192 fixes across augmentation,
+    geometry, feature, filters, color, losses and contrib
+  * Correctness: exact Euclidean distance_transform,
+    scipy-matching get_tps_transform, matplotlib-like
+    apply_colormap, HausdorffERLoss and Normalize fixes
+  * Faster kornia.feature: ALIKED ~1.5x, XFeat matching
+    faster, batched match_xfeat up to 3.8x on CUDA,
+    descriptor matchers up to 7.7x on MPS
+  * New image-matching guide with pipeline and matcher
+    benchmarks; clearer docstrings and exports
+  * 31 behaviour fixes: silently-wrong inputs now raise;
+    some values, shapes and dtypes corrected
+- Add BuildRequires: python-typing_extensions (workaround: torch
+  lacks the Requires on python3.14, breaking %check import).
+
+-------------------------------------------------------------------
 Sun Oct 25 20:37:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.9.0:
