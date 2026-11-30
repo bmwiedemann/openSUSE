@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Nov 25 18:47:40 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add cmake_lua55.patch: do not call find_package(Lua) when
+  LUA_INCLUDE_DIR is already set, fixing the build on Lua 5.5 with
+  CMake < 4.3.
+
+-------------------------------------------------------------------
 Wed Jan 28 14:03:05 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Upgrade to 2.1.0.16:

@@ -1,0 +1,32 @@
+---
+ CMakeLists.txt |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+Index: lua-cjson-2.1.0.16/CMakeLists.txt
+===================================================================
+--- lua-cjson-2.1.0.16.orig/CMakeLists.txt	2026-11-26 11:57:25.350314503 +0100
++++ lua-cjson-2.1.0.16/CMakeLists.txt	2026-11-26 11:57:25.475669769 +0100
+@@ -15,7 +15,9 @@
+         FORCE)
+ endif()
+ 
+-find_package(Lua REQUIRED)
++if(NOT LUA_INCLUDE_DIR)
++    find_package(Lua REQUIRED)
++endif()
+ include_directories(${LUA_INCLUDE_DIR})
+ 
+ if(NOT USE_INTERNAL_FPCONV)
+@@ -51,7 +53,11 @@
+ endif()
+ 
+ set(_MODULE_LINK "${CMAKE_THREAD_LIBS_INIT}")
+-get_filename_component(_lua_lib_dir ${LUA_LIBRARY} PATH)
++if(LUA_LIBRARY)
++    get_filename_component(_lua_lib_dir "${LUA_LIBRARY}" PATH)
++else()
++    set(_lua_lib_dir "${CMAKE_INSTALL_LIBDIR}")
++endif()
+ 
+ if(APPLE)
+     set(CMAKE_SHARED_MODULE_CREATE_C_FLAGS

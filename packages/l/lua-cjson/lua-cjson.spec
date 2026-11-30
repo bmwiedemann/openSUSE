@@ -27,6 +27,10 @@ Source:         https://github.com/openresty/lua-%{mod_name}/archive/refs/tags/%
 # PATCH-FIX-UPSTREAM test_environment.patch gh#mpx/lua-cjson#75 mcepl@suse.com
 # Make it possible for tests to be influenced by the variables
 Patch0:         test_environment.patch
+# PATCH-FIX-OPENSUSE cmake_lua55.patch mcepl@suse.com
+# Do not call find_package(Lua) when LUA_INCLUDE_DIR is already provided
+# (CMake < 4.3 FindLua.cmake rejects Lua 5.5 headers).
+Patch1:         cmake_lua55.patch
 BuildRequires:  lua-macros
 BuildRequires:  %{flavor}-devel
 Requires:       %{flavor}
@@ -52,7 +56,7 @@ This is the Lua extension package for JSON encoding/decoding.
 %build
 export CFLAGS="%{optflags}"
 %cmake \
-    -H.. -DCMAKE_C_FLAGS="%{optflags}" \
+    -DCMAKE_C_FLAGS="%{optflags}" \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
     -DCMAKE_VERBOSE_MAKEFILE=ON -DCMAKE_COLOR_MAKEFILE=OFF \
     -DBUILD_STATIC_LIBS=OFF -DCMAKE_INSTALL_DO_STRIP=OFF \

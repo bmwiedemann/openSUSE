@@ -76,4 +76,15 @@
 - Enable lua55 build.</comment>
     <requestid>1335532</requestid>
   </revision>
+  <revision rev="6" vrev="2">
+    <srcmd5>023e53e713c5eeb9212b15f9386cbd64</srcmd5>
+    <version>2.1.0.16</version>
+    <time>1796045137</time>
+    <user>anag_factory</user>
+    <comment>add cmake_lua55.patch
+
+Do not call find_package(Lua) when LUA_INCLUDE_DIR is already
+set, fixing the build on Lua 5.5 with CMake &lt; 4.3.</comment>
+    <requestid>1401365</requestid>
+  </revision>
 </revisionlist>
