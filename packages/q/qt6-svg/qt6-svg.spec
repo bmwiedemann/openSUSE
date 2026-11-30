@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtsvg-everywhere-src
 %define tar_suffix %{nil}
@@ -27,7 +27,7 @@
 %endif
 #
 Name:           qt6-svg%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Classes for rendering and displaying SVG drawings
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
@@ -82,8 +82,6 @@ Summary:        Non-ABI stable API for the Qt 6 SVG libraries
 Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6GuiPrivate) = %{real_version}
 Requires:       cmake(Qt6Svg) = %{real_version}
-Requires:       cmake(Qt6SvgWidgets) = %{real_version}
-Requires:       cmake(Qt6WidgetsPrivate) = %{real_version}
 
 %description private-devel
 This package provides private headers of libQt6Svg that do not have any
