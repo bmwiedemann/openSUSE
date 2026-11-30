@@ -1,7 +1,7 @@
 #
 # spec file for package python-mechanize
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -19,23 +19,21 @@
 %define modname mechanize
 %{?sle15_python_module_pythons}
 Name:           python-mechanize
-Version:        0.4.10
+Version:        0.4.11
 Release:        0
 Summary:        Stateful programmatic web browsing
 License:        BSD-3-Clause AND (BSD-3-Clause OR ZPL-2.1)
 URL:            https://github.com/python-mechanize/mechanize
 Source:         https://files.pythonhosted.org/packages/source/m/mechanize/%{modname}-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM https://github.com/python-mechanize/mechanize/pull/102
-Patch1:         0001-Fix-CookieTests-following-fix-for-CPython-130631.patch
 BuildRequires:  %{python_module Twisted}
-BuildRequires:  %{python_module html5lib}
+BuildRequires:  %{python_module html5lib >= 0.999999999}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  %{python_module zope.interface}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       python-html5lib
+Requires:       python-html5lib >= 0.999999999
 BuildArch:      noarch
 %python_subpackages
 
