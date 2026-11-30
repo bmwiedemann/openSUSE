@@ -18,7 +18,7 @@
 
 
 Name:           voms
-Version:        2.1.3
+Version:        2.1.4
 Release:        0
 Summary:        The Virtual Organisation Membership Service
 License:        Apache-2.0
@@ -35,19 +35,17 @@ authorization purposes.
 
 %package -n libvomsapi1
 Summary:        The Virtual Organisation Membership Service C++ APIs
-Group:          System/Libraries
-BuildRequires:  gcc-c++
-
 BuildRequires:  bison
 BuildRequires:  docbook-xsl-stylesheets
 BuildRequires:  doxygen
-BuildRequires:  libexpat-devel
-BuildRequires:  libopenssl-devel
+# Needed for macro fdupes
+BuildRequires:  fdupes
+BuildRequires:  gcc-c++
 BuildRequires:  libtool
 BuildRequires:  libxslt
 BuildRequires:  pkgconfig
-# Needed for macro fdupes
-BuildRequires:  fdupes
+BuildRequires:  pkgconfig(expat)
+BuildRequires:  pkgconfig(openssl)
 
 %description -n libvomsapi1
 The Virtual Organization Membership Service (VOMS) is an attribute authority
@@ -62,10 +60,9 @@ will bind to.
 
 %package devel
 Summary:        Virtual Organization Membership Service Development Files
-Group:          Development/Libraries/C and C++
 Requires:       automake
-Requires:       libopenssl-devel
 Requires:       libvomsapi1%{?_isa} = %{version}-%{release}
+Requires:       pkgconfig(openssl)
 
 %description devel
 The Virtual Organization Membership Service (VOMS) is an attribute authority
@@ -79,7 +76,6 @@ This package provides header files for programming with the VOMS libraries.
 
 %package doc
 Summary:        Virtual Organization Membership Service Documentation
-Group:          Documentation
 BuildArch:      noarch
 
 %description doc
@@ -87,7 +83,6 @@ Documentation for the Virtual Organization Membership Service APIs.
 
 %package clients
 Summary:        Virtual Organization Membership Service Clients
-Group:          Applications/Internet
 Requires:       libvomsapi1%{?_isa} = %{version}-%{release}
 
 %description clients
@@ -115,7 +110,7 @@ find . '(' -name '*.h' -o -name '*.c' -o -name '*.cpp' -o \
 %make_install
 
 # Remove la files
-rm %{buildroot}%{_libdir}/*.la
+find %{buildroot} -type f -name "*.la" -delete -print
 
 # Remove server specific files
 rm \
@@ -153,9 +148,6 @@ rm -f %{buildroot}%{_docdir}/%{name}-%{version}/VOMS_CC_API/html/installdox
 # Handle duplicate files
 %fdupes %{buildroot}%{_docdir}
 
-%check
-make check
-
 %ldconfig_scriptlets -n libvomsapi1
 
 %posttrans
@@ -171,7 +163,7 @@ fi
 %doc %dir %{_docdir}/%{name}-%{version}
 %doc %{_docdir}/%{name}-%{version}/vomses.template
 %doc %{_docdir}/%{name}-%{version}/AUTHORS
-%doc %{_docdir}/%{name}-%{version}/LICENSE
+%license %{_docdir}/%{name}-%{version}/LICENSE
 
 %files devel
 %{_libdir}/libvomsapi.so
@@ -192,10 +184,10 @@ fi
 %{_bindir}/voms-proxy-list
 %{_bindir}/voms-verify
 
-%{_mandir}/man1/voms-proxy-destroy.1.gz
-%{_mandir}/man1/voms-proxy-fake.1.gz
-%{_mandir}/man1/voms-proxy-info.1.gz
-%{_mandir}/man1/voms-proxy-init.1.gz
-%{_mandir}/man1/voms-proxy-list.1.gz
+%{_mandir}/man1/voms-proxy-destroy.1%{?ext_man}
+%{_mandir}/man1/voms-proxy-fake.1%{?ext_man}
+%{_mandir}/man1/voms-proxy-info.1%{?ext_man}
+%{_mandir}/man1/voms-proxy-init.1%{?ext_man}
+%{_mandir}/man1/voms-proxy-list.1%{?ext_man}
 
 %changelog

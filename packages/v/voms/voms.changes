@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sun Nov 22 16:08:10 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 2.1.4:
+  * Add support for OpenSSL 4.
+  * Remove support for OpenSSL versions older than 1.1.
+  * Fall back to SHA-256 for signatures instead of SHA-1.
+  * Improve the check that certificate and private key match.
+  * Remove Windows, smart card, Globus, class adds and the
+    DejaGnu testsuite.
+  * Build in C++17 mode; improve const-correctness.
+- Spec file cleanup:
+  * Drop Group tags.
+  * BuildRequire pkgconfig(openssl) and pkgconfig(expat), and
+    Require pkgconfig(openssl) in -devel, instead of the -devel
+    packages.
+  * Drop %check: upstream no longer ships a testsuite.
+
+-------------------------------------------------------------------
 Tue Mar 24 22:53:46 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 2.1.3:
