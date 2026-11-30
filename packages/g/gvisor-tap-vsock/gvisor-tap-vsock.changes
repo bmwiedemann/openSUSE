@@ -1,4 +1,43 @@
 -------------------------------------------------------------------
+Mon Nov 30 04:54:33 UTC 2026 - Bharti Gautam <bharti.gautam@suse.com>
+
+- Update to version 0.9.1:
+  * dhcp: bound search domains by client message size and MTU
+  * build(deps): bump the golang-x group across 1 directory with 2 updates
+  * dns: answer NODATA when a name has no record of the requested type
+  * tap: drop frames shorter than an Ethernet header
+  * build(deps): bump golang.org/x/mod
+  * build(deps): bump the golang-x group across 1 directory with 2 updates
+  * transport: Use go-winio for hvsock instead of linuxkit/virtsock
+  * virtualnetwork: simplify DialContextTCP
+  * build(deps): bump github.com/mdlayher/vsock from 1.3.0 to 1.4.0
+  * build(deps): bump github.com/onsi/ginkgo/v2 from 2.33.1 to 2.34.0
+  * dns: report upstream lookup failures as SERVFAIL, not NXDOMAIN
+  * virtualnetwork: use a high-resolution clock for TCP on Windows
+  * dns: follow host DNS server changes for forwarded queries
+  * Allow bootfile dhcp option
+  * build(deps): bump golang.org/x/net
+  * build(deps): bump the golang-x group across 1 directory with 2 updates
+  * ci: run sshclient unit tests on Windows
+  * sshclient: close bastion connection when its setup fails
+  * sshclient: close listener when SSH setup fails
+  * sshclient: remove stale unix socket files in SetupForwards
+  * sshclient: fix socket cleanup in SetupForwards
+  * sshclient: share forward setup between gvproxy and win-sshproxy
+  * win-sshproxy: make setupProxies match gvproxy setupForwards
+  * gvproxy: extract setupForwards() from run()
+  * change qemu package installation from 'qemu-kvm' to 'qemu-system-x86'
+  * Handle AAAA DNS records with go resolver
+  * build(deps): bump github.com/golangci/golangci-lint/v2 in /tools
+  * build(deps): bump github.com/Microsoft/go-winio from 0.6.2 to 0.6.4
+  * forwarder: send ICMP echo replies from the address that the VM pinged
+  * forwarder: stop forwarding pings that the stack answers itself
+  * build(deps): bump github.com/onsi/ginkgo/v2 from 2.33.0 to 2.33.1
+  * virtualnetwork: add DialContextTCPFrom to propagate source IP
+  * build(deps): bump the golang-x group with 4 updates
+  * stdio: reap the child process on Close
+
+-------------------------------------------------------------------
 Mon Oct 26 04:20:35 UTC 2026 - Yash Maurya <yash.maurya@suse.com>
 
 - Update to version 0.9.0:
