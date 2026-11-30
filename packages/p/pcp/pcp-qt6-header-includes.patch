@@ -1,0 +1,44 @@
+Description: qed: explicitly include QFile and QFileInfo for Qt 6.12+
+ In Qt 6.12.1 (qtbase commit 1a000288b81a / 01b5c94efcbc),
+ <QtGui/qabstractfileiconprovider.h> and <QtWidgets/qfileiconprovider.h>
+ no longer include <QtCore/qfileinfo.h> and only forward-declare QFileInfo.
+ .
+ Explicitly include <QFile> and <QFileInfo> in qed_fileiconprovider.h,
+ qed_fileiconprovider.cpp, and qed_recorddialog.cpp to fix compilation
+ errors with incomplete type QFileInfo and undeclared QFile.
+Author: Dominique Leuenberger <dimstar@opensuse.org>
+Forwarded: no
+
+--- a/src/libpcp_qed/src/qed_fileiconprovider.cpp
++++ b/src/libpcp_qed/src/qed_fileiconprovider.cpp
+@@ -14,6 +14,8 @@
+  */
+ #include "qed_fileiconprovider.h"
+ #include "qed_console.h"
++#include <QFile>
++#include <QFileInfo>
+
+ #define DESPERATE 0
+
+--- a/src/libpcp_qed/src/qed_fileiconprovider.h
++++ b/src/libpcp_qed/src/qed_fileiconprovider.h
+@@ -16,6 +16,8 @@
+ #define QED_FILEICONPROVIDER_H
+
+ #include <QApplication>
++#include <QFile>
++#include <QFileInfo>
+ #include <QFileIconProvider>
+
+ class QedFileIconProvider : public QFileIconProvider
+--- a/src/libpcp_qed/src/qed_recorddialog.cpp
++++ b/src/libpcp_qed/src/qed_recorddialog.cpp
+@@ -19,6 +19,8 @@
+ #include <QMessageBox>
+ #include <QDoubleValidator>
+ #include <QRegularExpression>
++#include <QFile>
++#include <QFileInfo>
+
+ #include "qed_app.h"
+ #include "qed_console.h"

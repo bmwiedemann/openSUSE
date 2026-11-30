@@ -757,4 +757,12 @@ This is needed so that the rpm hack to update config.sub works (forwarded reques
     <comment>1</comment>
     <requestid>1382878</requestid>
   </revision>
+  <revision rev="81" vrev="5">
+    <srcmd5>4ac0cb0cfaaeabcebc25a4e5f63aadac</srcmd5>
+    <version>6.3.8</version>
+    <time>1796045070</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401595</requestid>
+  </revision>
 </revisionlist>

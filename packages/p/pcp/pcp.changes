@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Nov 30 09:29:32 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add pcp-qt6-header-includes.patch: explicitly include QFile and QFileInfo for Qt 6.12+ compatibility.
+
+-------------------------------------------------------------------
 Tue Oct  6 15:06:56 UTC 2026 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
 - Treat 32-bit arm as 32-bit x86 aka disable perl
@@ -119,7 +124,7 @@ Tue Apr 28 00:49:51 UTC 2026 - Martin Schreiner <martin.schreiner@suse.com>
 - wrap 24 Perl-based PMDA subpackages in disable_perl guards:
   activemq, bind2, bonding, dbping, ds389, ds389log, gpfs, gpsd,
   lustre, memcache, mysql, named, netfilter, news, nginx, oracle,
-  pdns, postfix, redis, rsyslog, samba, slurm, vmware, zimbra 
+  pdns, postfix, redis, rsyslog, samba, slurm, vmware, zimbra
 - changes from 6.3.8:
   * libpcp_web: fix selection and testing of exact match filtering
   * pmproxy: add After:valkey to the pmproxy systemd unit file
@@ -150,7 +155,7 @@ Fri May  2 11:47:02 UTC 2025 - David Disseldorp <ddiss@suse.de>
 -------------------------------------------------------------------
 Wed Apr 30 13:56:01 UTC 2025 - Cathy Hu <cathy.hu@suse.com>
 
-- Add missing dependencies for selinux-policy-targeted in 
+- Add missing dependencies for selinux-policy-targeted in
   %post for pcp-selinux (bsc#1242052)
 
 -------------------------------------------------------------------
@@ -454,7 +459,7 @@ Tue May 14 20:25:32 UTC 2024 - Martin Schreiner <martin.schreiner@suse.com>
 -------------------------------------------------------------------
 Tue May 14 15:36:47 UTC 2024 - Cathy Hu <cathy.hu@suse.com>
 
-- Enable custom pcp-selinux module (bsc#1223260) 
+- Enable custom pcp-selinux module (bsc#1223260)
 
 -------------------------------------------------------------------
 Mon Apr 15 10:51:06 UTC 2024 - Dirk Müller <dmueller@suse.com>

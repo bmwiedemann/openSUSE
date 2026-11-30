@@ -110,6 +110,8 @@ Patch18:        pcp-CVE-2026-16530-4.patch
 Patch19:        pcp-CVE-2026-16530-5.patch
 Patch20:        pcp-CVE-2026-16530-6.patch
 Patch21:        pcp-CVE-2026-16531.patch
+# PATCH-FIX-UPSTREAM pcp-qt6-header-includes.patch -- Include QFile and QFileInfo explicitly for Qt 6.12+
+Patch22:        pcp-qt6-header-includes.patch
 
 %global disable_selinux 0
 %if 0%{?suse_version} < 1600
