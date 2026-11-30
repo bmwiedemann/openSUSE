@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Nov 30 05:01:01 UTC 2026 - Maurizio Galli <maurizio.galli@suse.com>
+
+- Update to version 4.20.1+git0.d28f761:
+  * Fix the slow start-up of Wayland session (bsc#1247542)
+    * obsoletes 0001-Fix-the-slow-start-up-of-Wayland-session-bsc-1247542.patch
+- Removed 0001-Fix-the-slow-start-up-of-Wayland-session-bsc-1247542.patch
+- Moved source from discontinued code.opensuse.org to Github 
+
+
+-------------------------------------------------------------------
 Wed Aug 27 11:46:07 UTC 2025 - Takashi Iwai <tiwai@suse.com>
 
 - Fix slow start on Wayland (bsc#1247542):

@@ -1,4 +1,6 @@
 <servicedata>
 <service name="tar_scm">
                 <param name="url">https://code.opensuse.org/xfce/xfce4-branding-openSUSE.git</param>
-              <param name="changesrevision">d2555b347d0dfc4a37340672a800837512d42772</param></service></servicedata>
+              <param name="changesrevision">d2555b347d0dfc4a37340672a800837512d42772</param></service><service name="tar_scm">
+                <param name="url">https://github.com/openSUSE/xfce4-branding-openSUSE.git</param>
+              <param name="changesrevision">d28f761596bf9271fbf97892fff6ccfabc1c6204</param></service></servicedata>

@@ -1426,4 +1426,12 @@
 - Make dependency on gtk2-metatheme-* optional (bsc#1237185) (forwarded request 1301576 from tiwai)</comment>
     <requestid>1301580</requestid>
   </revision>
+  <revision rev="98" vrev="1">
+    <srcmd5>19cad75e9671a785d9f42738e09df937</srcmd5>
+    <version>4.20.1+git0.d28f761</version>
+    <time>1796045322</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401584</requestid>
+  </revision>
 </revisionlist>
