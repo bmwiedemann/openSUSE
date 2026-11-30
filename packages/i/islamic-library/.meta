@@ -1,0 +1,11 @@
+<package name="islamic-library" project="openSUSE:Factory">
+  <title>Offline Quran, hadith collections and prayer lessons</title>
+  <description>
+Islamic Library is a native Linux application for reading the Quran with
+translations and tafsir, browsing hadith collections in Arabic and Russian,
+and learning the prayer step by step. Everything is stored locally: no
+account, no telemetry and no network connection are required. The data core
+is written in Rust and exposed through a C ABI to a Qt 6 Widgets frontend.
+  </description>
+  <url>https://github.com/ikhlasulov/islamic-library</url>
+</package>
