@@ -40,4 +40,14 @@
     <comment></comment>
     <requestid>1248940</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>07038a3d23e74aa52284f1540a3941e9</srcmd5>
+    <version>0.10.0</version>
+    <time>1796045248</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.10.0
+  * Fix the build hook with hatchling 1.32.3, fix other CI issues
+    #148 (@jtpio, @Yann-P)</comment>
+    <requestid>1401482</requestid>
+  </revision>
 </revisionlist>
