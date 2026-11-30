@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Fri Nov 20 12:25:00 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Set Version to 20261120.
+- Drop the cinnamon Recommends blueberry and hypnotix (Linux Mint-only
+  applications not shipped in Factory) and hexchat (discontinued upstream).
+- Add Recommends blueman (the Factory-shipped Bluetooth manager) and drawing to
+  cinnamon.
+- Fix duplicate pattern-order 1350: cinnamon_basis moves to 1345 (basis sorts
+  before the desktop).
+- Convert the legacy Provides and Obsoletes blocks to the
+  obsolete_legacy_pattern macro (cinnamon, cinnamon_basis).
+- Group dependencies into labelled SECTION blocks and normalise with spec-
+  cleaner 1.3.2 (drop the Group tags, full-mode alphabetical sort).
+
+-------------------------------------------------------------------
 Fri Nov 13 10:49:24 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - No longer recommend deprecated yast for default installations.

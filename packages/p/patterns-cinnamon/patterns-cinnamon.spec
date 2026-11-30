@@ -1,7 +1,7 @@
 #
 # spec file for package patterns-cinnamon
 #
-# Copyright (c) 2021 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,14 +17,12 @@
 
 
 Name:           patterns-cinnamon
-Version:        202021205
+Version:        20261120
 Release:        0
 Summary:        Patterns for Installation (Cinnamon)
 License:        GPL-2.0-or-later AND LGPL-2.1-only
-Group:          Metapackages
 URL:            https://github.com/openSUSE/patterns
 Source0:        %{name}-rpmlintrc
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  patterns-rpm-macros
 
 %description
@@ -37,52 +35,38 @@ This particular package contains the Cinnamon patterns.
 ################################################################################
 
 %package cinnamon
-%pattern_graphicalenvironments
 Summary:        Cinnamon Desktop Environment
-Group:          Metapackages
 Provides:       pattern() = cinnamon
 Provides:       pattern-icon() = pattern-cinnamon
 Provides:       pattern-order() = 1350
 Provides:       pattern-visible()
-
 Requires:       pattern() = cinnamon_basis
-
 Requires:       pattern() = x11
 Recommends:     pattern() = office
-
-Provides:       patterns-openSUSE-cinnamon = %{version}
-Obsoletes:      patterns-openSUSE-cinnamon < %{version}
-
-#
-# cinnamon Recommanded applications
-#
-# doc viewer, img viewer, video player, music player
-Recommends:     xviewer
-Recommends:     pix
+# blueberry is not shipped in Factory; use blueman instead (blueberry is a Mint fork of blueman)
+Recommends:     blueman
+Recommends:     drawing
+%pattern_graphicalenvironments
+%{obsolete_legacy_pattern cinnamon}
+# SECTION Doc viewer, image viewer, video and music players
 Recommends:     celluloid
+Recommends:     pix
 Recommends:     rhythmbox
-
-# other utilities
-Recommends:     gnome-screenshot
-Recommends:     simple-scan
-Recommends:     gnote
+Recommends:     xviewer
+# /SECTION
+# SECTION Other utilities
 Recommends:     baobab
-Recommends:     hexchat
-Recommends:     seahorse
-Recommends:     blueberry
 Recommends:     colord
-Recommends:     gucharmap
-Recommends:     gnome-calendar
 Recommends:     gnome-calculator
+Recommends:     gnome-calendar
 Recommends:     gnome-disk-utility
 Recommends:     gnome-font-viewer
-Recommends:     hypnotix
-
-# Replaced by blueberry
-# Recommends:     gnome-bluetooth
-
-# Missing on openSUSE
-# Recommends:     drawing
+Recommends:     gnome-screenshot
+Recommends:     gnote
+Recommends:     gucharmap
+Recommends:     seahorse
+Recommends:     simple-scan
+# /SECTION
 
 %description cinnamon
 Cinnamon is a modern Linux desktop which provides advanced innovative
@@ -96,82 +80,64 @@ powerful and flexible.
 ################################################################################
 
 %package cinnamon_basis
-%pattern_graphicalenvironments
 Summary:        Cinnamon Base System
-Group:          Metapackages
 Provides:       pattern() = cinnamon_basis
 Provides:       pattern-extends() = cinnamon
 Provides:       pattern-icon() = pattern-cinnamon
-Provides:       pattern-order() = 1350
+Provides:       pattern-order() = 1345
 Requires:       pattern() = basesystem
 Requires:       pattern() = x11
-Provides:       patterns-openSUSE-cinnamon_basis = %{version}
-Obsoletes:      patterns-openSUSE-cinnamon_basis < %{version}
-
-#
-# Core functionality packages 
-#
+%pattern_graphicalenvironments
+%{obsolete_legacy_pattern cinnamon_basis}
+# SECTION Core functionality packages
 Requires:       cinnamon
 Requires:       cinnamon-control-center
 Requires:       cinnamon-screensaver
 Requires:       cinnamon-session
 Requires:       cinnamon-settings-daemon
 Requires:       cjs
-
-#
-# Display manager with cinnamon customization
-#
+# /SECTION
+# SECTION Display manager with cinnamon customization
 Recommends:     lightdm
 Recommends:     lightdm-slick-greeter
-
-#
-# Themes
-#
+# /SECTION
+# SECTION Themes
 Recommends:     mint-x-icon-theme
 Recommends:     mint-y-icon-theme
-
-#
-# Bare minimum cinnamon applications, like terminal, text editor, file managers, doc reader....
-#
-Recommends:     gnome-terminal
-Recommends:     xed
-Recommends:     nemo
-Recommends:     xreader
-
+# /SECTION
+# SECTION Bare minimum cinnamon applications: terminal, text editor, file manager, doc reader
+Recommends:     MozillaFirefox
 Recommends:     file-roller
 Recommends:     gnome-system-monitor
-Recommends:     MozillaFirefox
-
-# Default Nemo Extensions on Linux Mint
-Recommends:     nemo-preview
+Recommends:     gnome-terminal
+Recommends:     nemo
+Recommends:     xed
+Recommends:     xreader
+# /SECTION
+# SECTION Default Nemo extensions on Linux Mint
 Recommends:     nemo-fileroller
-
-#
-# Some low level functionalities
-#
-Recommends:     xdg-user-dirs-gtk
-Recommends:     polkit-default-privs
+Recommends:     nemo-preview
+# /SECTION
+# SECTION Low level functionality
 Recommends:     avahi
-Recommends:     yelp
 Recommends:     desktop-data-openSUSE
-Recommends:     gnome-online-accounts
 Recommends:     gnome-keyring
 Recommends:     gnome-keyring-pam
+Recommends:     gnome-online-accounts
+Recommends:     polkit-default-privs
 Recommends:     shared-mime-info
-
-# cinnamon have special support for qt applications
+Recommends:     xdg-user-dirs-gtk
+Recommends:     yelp
+# /SECTION
+# SECTION Cinnamon has special support for Qt applications
 Recommends:     qt5ct
-
-#
-# Brandings
-#
-Suggests:       wallpaper-branding-openSUSE
-Suggests:       lightdm-slick-greeter-branding-openSUSE
-Suggests:       gio-branding-openSUSE
-
-# `desktop-branding` will Suggest: cinnamon-branding-openSUSE
-# also openSUSE's branding may need some rework (which is back to the days of openSUSE 4x.x)
+# /SECTION
+# SECTION Brandings: desktop-branding will Suggest cinnamon-branding-openSUSE
 Suggests:       desktop-branding
+Suggests:       gio-branding-openSUSE
+Suggests:       lightdm-slick-greeter-branding-openSUSE
+Suggests:       wallpaper-branding-openSUSE
+# /SECTION
 
 %description cinnamon_basis
 Base packages for the cinnamon Desktop Environment
