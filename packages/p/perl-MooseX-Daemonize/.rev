@@ -78,4 +78,13 @@
     <comment></comment>
     <requestid>755148</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>ca2c74a52244ae8ab0c4f6d5927de239</srcmd5>
+    <version>0.220.0</version>
+    <time>1796045226</time>
+    <user>anag_factory</user>
+    <comment>- Normalize CPAN version
+  See https://github.com/openSUSE/cpanspec/issues/47 for details</comment>
+    <requestid>1401450</requestid>
+  </revision>
 </revisionlist>

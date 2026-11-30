@@ -1,7 +1,7 @@
 #
 # spec file for package perl-MooseX-Daemonize
 #
-# Copyright (c) 2019 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,24 +16,26 @@
 #
 
 
-Name:           perl-MooseX-Daemonize
-Version:        0.22
-Release:        0
 %define cpan_name MooseX-Daemonize
-Summary:        Role for daemonizing your Moose based application
+Name:           perl-MooseX-Daemonize
+Version:        0.220.0
+Release:        0
+# 0.22 -> normalize -> 0.220.0
+%define cpan_version 0.22
 License:        Artistic-1.0 OR GPL-1.0-or-later
-Group:          Development/Libraries/Perl
-Url:            https://metacpan.org/release/%{cpan_name}
-Source0:        https://cpan.metacpan.org/authors/id/E/ET/ETHER/%{cpan_name}-%{version}.tar.gz
+Summary:        Role for daemonizing your Moose based application
+URL:            https://metacpan.org/release/%{cpan_name}
+Source0:        https://cpan.metacpan.org/authors/id/E/ET/ETHER/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  perl
 BuildRequires:  perl-macros
 BuildRequires:  perl(Devel::AssertOS)
-BuildRequires:  perl(Devel::CheckOS) >= 1.63
-BuildRequires:  perl(File::Path) >= 2.080000
-BuildRequires:  perl(Module::Build::Tiny) >= 0.034
+BuildRequires:  perl(Devel::CheckOS) >= 1.630
+BuildRequires:  perl(File::Path) >= 2.08
+BuildRequires:  perl(Module::Build)
+BuildRequires:  perl(Module::Build::Tiny) >= 0.34
 BuildRequires:  perl(Module::Metadata)
 BuildRequires:  perl(Moose)
 BuildRequires:  perl(Moose::Role)
@@ -46,7 +48,7 @@ BuildRequires:  perl(Test::Fatal)
 BuildRequires:  perl(Test::Moose)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(namespace::autoclean)
-Requires:       perl(File::Path) >= 2.080000
+Requires:       perl(File::Path) >= 2.08
 Requires:       perl(Moose)
 Requires:       perl(Moose::Role)
 Requires:       perl(Moose::Util::TypeConstraints)
@@ -55,6 +57,13 @@ Requires:       perl(MooseX::Getopt::OptionTypeMap)
 Requires:       perl(MooseX::Types::Path::Class)
 Requires:       perl(Sub::Exporter)
 Requires:       perl(namespace::autoclean)
+Provides:       perl(MooseX::Daemonize) = %{version}
+Provides:       perl(MooseX::Daemonize::Core) = %{version}
+Provides:       perl(MooseX::Daemonize::Pid) = %{version}
+Provides:       perl(MooseX::Daemonize::Pid::File) = %{version}
+Provides:       perl(MooseX::Daemonize::WithPidFile) = %{version}
+Provides:       perl(Test::MooseX::Daemonize) = %{version}
+%undefine       __perllib_provides
 %{perl_requires}
 
 %description
@@ -63,7 +72,7 @@ responds appropriately to Signals. This module provides a set of basic
 roles as an infrastructure to do that.
 
 %prep
-%setup -q -n %{cpan_name}-%{version}
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
 
 %build
 perl Build.PL --installdirs=vendor
@@ -77,7 +86,6 @@ perl Build.PL --installdirs=vendor
 %perl_gen_filelist
 
 %files -f %{name}.files
-%defattr(-,root,root,755)
 %doc Changes CONTRIBUTING examples IDEAS README
 %license LICENCE
 
