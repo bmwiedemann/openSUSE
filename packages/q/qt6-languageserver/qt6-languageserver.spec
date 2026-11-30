@@ -16,14 +16,14 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define short_name qtlanguageserver
 %define tar_name qtlanguageserver-everywhere-src
 %define tar_suffix %{nil}
 #
 Name:           qt6-languageserver
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Implementation of the Language Server Protocol
 License:        GPL-2.0-only OR LGPL-3.0-only OR GPL-3.0-only
@@ -42,9 +42,10 @@ the JsonRpc 2.0 protocol.
 
 %package -n qt6-languageserver-devel-static
 Summary:        LSP implementation for Qt6
+Requires:       cmake(Qt6CorePrivate) = %{real_version}
+Requires:       cmake(Qt6JsonRpcPrivate) = %{real_version}
 Provides:       qt6-languageserver-private-devel = %{version}
 Obsoletes:      qt6-languageserver-private-devel < %{version}
-Requires:       cmake(Qt6JsonRpcPrivate) = %{real_version}
 Obsoletes:      libQt6LanguageServer6 < 6.8.1
 
 %description -n qt6-languageserver-devel-static
@@ -54,6 +55,7 @@ This library does not have any ABI or API guarantees.
 
 %package -n qt6-jsonrpc-devel-static
 Summary:        JsonRpc 2.0 protocol implementation
+Requires:       cmake(Qt6Core) = %{real_version}
 Provides:       qt6-jsonrpc-private-devel = %{version}
 Obsoletes:      libQt6JsonRpc6 < 6.8.1
 Obsoletes:      qt6-jsonrpc-private-devel < %{version}
