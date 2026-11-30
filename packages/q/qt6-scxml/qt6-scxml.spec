@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define short_name qtscxml
 %define tar_name qtscxml-everywhere-src
@@ -31,7 +31,7 @@
 %global __requires_exclude qt6qmlimport\\((Calculator|InvokeExample|Mediaplayer|TrafficLightApplication)\\)
 #
 Name:           qt6-scxml%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        SCXML (state machine notation) compiler and related tools
 License:        GPL-2.0-only OR GPL-3.0-or-later OR LGPL-3.0-only
@@ -74,11 +74,10 @@ The Qt 6 Scxml library.
 
 %package devel
 Summary:        Qt 6 Scxml library - Development files
-# ScxmlTools requires the scxmlc executable
-Requires:       %{name} = %{version}
 Requires:       libQt6Scxml6 = %{version}
+# ScxmlTools requires the scxmlc executable
+Requires:       qt6-scxml = %{version}
 Requires:       cmake(Qt6Core) = %{real_version}
-Requires:       cmake(Qt6Qml) = %{real_version}
 
 %description devel
 Development files for the Qt 6 Scxml library.
@@ -87,6 +86,7 @@ Development files for the Qt 6 Scxml library.
 Summary:        Non-ABI stable API for the Qt 6 Scxml library
 Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6Scxml) = %{real_version}
+Requires:       cmake(Qt6ScxmlGlobalPrivate) = %{real_version}
 
 %description private-devel
 This package provides private headers of libQt6Scxml that do not have any
@@ -125,7 +125,6 @@ The Qt 6 StateMachine library.
 Summary:        Qt 6 StateMachine library - Development files
 Requires:       libQt6StateMachine6 = %{version}
 Requires:       cmake(Qt6Gui) = %{real_version}
-Requires:       cmake(Qt6ScxmlGlobalPrivate) = %{real_version}
 
 %description -n qt6-statemachine-devel
 Development files for the Qt 6 StateMachine library.
