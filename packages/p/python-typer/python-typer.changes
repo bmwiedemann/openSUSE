@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Nov 27 14:00:55 UTC 2026 - Matthias Bach <marix@marix.org>
+
+- Update to 0.29.3
+  * Ensure that allow_dash works with a Path annotation.
+
+-------------------------------------------------------------------
 Fri Nov 20 22:21:01 UTC 2026 - Matthias Bach <marix@marix.org>
 
 - Update to 0.29.2

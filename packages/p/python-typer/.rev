@@ -659,4 +659,13 @@
 - Make minimum dependency versions explicit.</comment>
     <requestid>1399616</requestid>
   </revision>
+  <revision rev="43" vrev="1">
+    <srcmd5>a6431c3631a4b5d6cded0f7dae93c89a</srcmd5>
+    <version>0.29.3</version>
+    <time>1796045080</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.29.3
+  * Ensure that allow_dash works with a Path annotation.</comment>
+    <requestid>1401317</requestid>
+  </revision>
 </revisionlist>
