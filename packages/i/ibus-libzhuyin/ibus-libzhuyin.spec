@@ -1,7 +1,7 @@
 #
 # spec file for package ibus-libzhuyin
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           ibus-libzhuyin
-Version:        1.10.3
+Version:        1.10.4
 Release:        0
 Summary:        Zhuyin engine based on libzhuyin for IBus
 License:        GPL-2.0-only
