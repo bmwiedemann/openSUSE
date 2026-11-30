@@ -17,9 +17,9 @@
 #
 
 
-%define tar_ver 566
+%define tar_ver 569
 Name:           scite
-Version:        5.6.6
+Version:        5.6.9
 Release:        0
 Summary:        Source Code Editor based on Scintilla
 License:        MIT
@@ -28,7 +28,7 @@ Source0:        https://www.scintilla.org/%{name}%{tar_ver}.tgz
 # PATCH-FEATURE-OPENSUSE scite-use-system-scintilla.patch badshah400@gmail.com -- Compile against system scintilla library
 Patch0:         scite-use-system-scintilla.patch
 BuildRequires:  gcc-c++ >= 11.2
-BuildRequires:  libscintilla-devel >= 5.6.6
+BuildRequires:  libscintilla-devel >= 5.6.9
 BuildRequires:  make
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(gail-3.0)

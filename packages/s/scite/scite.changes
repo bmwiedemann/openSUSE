@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sat Nov 28 18:41:46 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
+
+- Update to version 5.6.9:
+  * No documented changes.
+- Changes from version 5.6.8:
+  * Restore clear.before.execute behaviour for Find in Files on
+    GTK. 
+- Changes from version 5.6.7:
+  * Fix Find in Files bug where matching final line in file
+    without final new line showed a NUL in the output pane. Ensure
+    text found after a NUL on a line in binary mode. 
+
+-------------------------------------------------------------------
 Wed Sep 16 17:38:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 5.6.6:
