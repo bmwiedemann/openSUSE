@@ -21,7 +21,7 @@
 %define	modname icalendar
 %{?sle15_python_module_pythons}
 Name:           python-%{modname}
-Version:        7.3.0
+Version:        7.3.2
 Release:        0
 Summary:        Python parser/generator of iCalendar files package
 License:        BSD-2-Clause
