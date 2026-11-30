@@ -23,7 +23,7 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-mutmut
-Version:        3.8.1
+Version:        3.9.0
 Release:        0
 Summary:        Python mutation testing
 License:        BSD-3-Clause

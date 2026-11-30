@@ -167,4 +167,12 @@ rpmlint 0 errors 0 badness.</comment>
     <comment>Update to 3.8.1.</comment>
     <requestid>1393707</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>74d016b7912678ef1a6f0809fa56754d</srcmd5>
+    <version>3.9.0</version>
+    <time>1796045152</time>
+    <user>anag_factory</user>
+    <comment>Update python-mutmut to 3.9.0: spawn isolation for Windows, mutants_dir and preload_modules options, faster cached runs, Protocol and match-case fixes.</comment>
+    <requestid>1401405</requestid>
+  </revision>
 </revisionlist>

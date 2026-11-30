@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sun Nov 29 06:25:29 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.9.0:
+  * Run natively on Windows: new "spawn" process isolation,
+    automatic on Windows with fork/forkserver fallback
+  * New mutants_dir, disable_mutation_types and preload_modules
+    config options, plus mutmut.is_mutmut_generated_name helper
+    for tests that inspect modules or classes
+  * Re-run mutants when tests are edited or added; browse hides
+    mutants shadowed by a surviving code-removing mutant
+  * Much faster fully-cached runs: throttle the status line
+    redraw (58k mutants: 286 s down to 69 s)
+  * Do not mutate typing.Protocol classes; fix type_check_command
+    crashes on generated "# type: ignore" comments
+  * Fix killed-vs-suspicious verdicts, mutmut apply into
+    same-named functions, pragma handling, unary-operator
+    parentheses and match-case pattern mutants
+  * Fix stats-collection crashes (dataclass frames, subprocess
+    runs, GC re-entry segfault) and hangs on worker death
+
+-------------------------------------------------------------------
 Thu Oct 29 10:14:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.8.1:
