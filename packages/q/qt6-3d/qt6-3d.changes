@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Nov 24 13:36:58 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.12.1
+  https://www.qt.io/blog/qt-6.12.1-released
+- Drop patch, merged upstream:
+  * CVE-2026-111487.patch
+
+-------------------------------------------------------------------
 Sat Oct 31 11:33:50 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Add upstream change:

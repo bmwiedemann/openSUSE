@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qt3d-everywhere-src
 %define tar_suffix %{nil}
@@ -27,15 +27,13 @@
 %endif
 #
 Name:           qt6-3d%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 3D Library
 License:        GPL-2.0-only OR LGPL-3.0-only OR GPL-3.0-only
 URL:            https://www.qt.io
 Source0:        https://download.qt.io/official_releases/qt/%{short_version}/%{real_version}%{tar_suffix}/submodules/%{tar_name}-%{real_version}%{tar_suffix}.tar.xz
 Source99:       qt6-3d-rpmlintrc
-# PATCH-FIX-UPSTREAM
-Patch0:         CVE-2026-111487.patch
 BuildRequires:  pkgconfig
 BuildRequires:  cmake(Qt6Concurrent) = %{real_version}
 BuildRequires:  cmake(Qt6Core) = %{real_version}
@@ -258,7 +256,6 @@ The Qt 6 3DQuick library.
 Summary:        Development files for the Qt 6 3DQuick library
 Requires:       libQt63DQuick6 = %{version}
 Requires:       cmake(Qt63DCore) = %{real_version}
-Requires:       cmake(Qt63DCorePrivate) = %{real_version}
 Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6Quick) = %{real_version}
@@ -333,7 +330,7 @@ Development files for the Qt 6 3DQuickExtras library.
 
 %package -n qt6-3dquickextras-private-devel
 Summary:        Non-ABI stable API for the Qt 6 3DQuickExtras library
-Requires:       cmake(Qt63DExtras) = %{real_version}
+Requires:       cmake(Qt63DExtrasPrivate) = %{real_version}
 Requires:       cmake(Qt63DQuickExtras) = %{real_version}
 Requires:       cmake(Qt63DQuickPrivate) = %{real_version}
 Requires:       cmake(Qt63DRenderPrivate) = %{real_version}
@@ -446,22 +443,21 @@ The Qt 6 3DQuickScene3D library.
 %package -n qt6-3dquickscene3d-devel
 Summary:        Development files for the Qt 6 3DQuickScene3D library
 Requires:       libQt63DQuickScene3D6 = %{version}
+Requires:       cmake(Qt63DAnimation) = %{real_version}
 Requires:       cmake(Qt63DCore) = %{real_version}
-Requires:       cmake(Qt63DQuick) = %{real_version}
+Requires:       cmake(Qt63DInput) = %{real_version}
+Requires:       cmake(Qt63DLogic) = %{real_version}
 Requires:       cmake(Qt63DRender) = %{real_version}
 Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 
 %description -n qt6-3dquickscene3d-devel
 Development files for the Qt 6 3DQuickScene3D library.
 
 %package -n qt6-3dquickscene3d-private-devel
 Summary:        Non-ABI stable API for the Qt 6 3DQuickScene3D library
-Requires:       cmake(Qt63DCorePrivate) = %{real_version}
 Requires:       cmake(Qt63DQuickScene3D) = %{real_version}
-Requires:       cmake(Qt63DRenderPrivate) = %{real_version}
-Requires:       cmake(Qt6CorePrivate) = %{real_version}
-Requires:       cmake(Qt6QmlPrivate) = %{real_version}
 
 %description -n qt6-3dquickscene3d-private-devel
 This package provides private headers of libQt63DQuickScene3D that do not have
@@ -507,6 +503,10 @@ The Qt 6 3dQuickLogic library.
 %package -n qt6-3dquicklogic-private-devel
 Summary:        Non-ABI stable API for the Qt 6 3DQuickLogic library
 Requires:       libQt63DQuickLogic6 = %{version}
+Requires:       cmake(Qt63DCore) = %{real_version}
+Requires:       cmake(Qt63DLogic) = %{real_version}
+Requires:       cmake(Qt6Gui) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
 
 %description -n qt6-3dquicklogic-private-devel
 This package provides private headers of libQt63DQuickLogic that do not have any
