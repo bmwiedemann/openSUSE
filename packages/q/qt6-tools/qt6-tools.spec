@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qttools-everywhere-src
 %define tar_suffix %{nil}
@@ -30,7 +30,7 @@
 %global __requires_exclude qt6qmlimport\\(qtexamples.*
 #
 Name:           qt6-tools%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        Qt 6 Tools libraries and tools
 # Legal:
@@ -151,9 +151,7 @@ Summary:        Qt 6 Help library - Development files
 Requires:       libQt6Help6 = %{version}
 Requires:       cmake(Qt6Concurrent) = %{real_version}
 Requires:       cmake(Qt6Gui) = %{real_version}
-Requires:       cmake(Qt6Network) = %{real_version}
 Requires:       cmake(Qt6Sql) = %{real_version}
-Requires:       cmake(Qt6Tools) = %{real_version}
 Requires:       cmake(Qt6Widgets) = %{real_version}
 
 %description -n qt6-help-devel
@@ -161,7 +159,6 @@ Development files for the Qt6 Help library.
 
 %package -n qt6-help-private-devel
 Summary:        Non-ABI stable API for the Qt 6 Help library
-Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6Help) = %{real_version}
 
 %description -n qt6-help-private-devel

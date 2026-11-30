@@ -502,4 +502,12 @@
     <comment>Qt 6.12.0</comment>
     <requestid>1384607</requestid>
   </revision>
+  <revision rev="63" vrev="1">
+    <srcmd5>9ec918679bf232277899af3be3985149</srcmd5>
+    <version>6.12.1</version>
+    <time>1796045050</time>
+    <user>anag_factory</user>
+    <comment>Qt 6.12.1 (forwarded request 1400441 from krop)</comment>
+    <requestid>1400929</requestid>
+  </revision>
 </revisionlist>
