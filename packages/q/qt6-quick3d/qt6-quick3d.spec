@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define tar_name qtquick3d-everywhere-src
 %define tar_suffix %{nil}
@@ -30,7 +30,7 @@
 %global __requires_exclude qt6qmlimport\\((LightmapFile|Quick3DAssets|VirtualAssistant\\.Constants|robotassistant|.*Example|xr_shared|VFExtension).*
 #
 Name:           qt6-quick3d%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        API for creating 3D content and 3D user interfaces based on Qt Quick
 License:        GPL-3.0-only
@@ -146,10 +146,7 @@ Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6Quick3D) = %{real_version}
 Requires:       cmake(Qt6Quick3DAssetImport) = %{real_version}
-Requires:       cmake(Qt6Quick3DAssetImportPrivate) = %{real_version}
-Requires:       cmake(Qt6Quick3DPrivate) = %{real_version}
 Requires:       cmake(Qt6Quick3DRuntimeRender) = %{real_version}
-Requires:       cmake(Qt6Quick3DRuntimeRenderPrivate) = %{real_version}
 Requires:       cmake(Qt6QuickTimeline) = %{real_version}
 
 %description -n qt6-quick3dassetutils-devel
@@ -180,7 +177,7 @@ Summary:        Qt6 Quick3DEffects library - Development files
 Requires:       libQt6Quick3DEffects6 = %{version}
 Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6Quick) = %{real_version}
-Requires:       cmake(Qt6Quick3DPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick3D) = %{real_version}
 
 %description -n qt6-quick3deffects-devel
 Development files for the Qt 6 Quick3DEffects library.
@@ -194,16 +191,20 @@ The Qt 6 Quick3DHelpers library.
 %package -n qt6-quick3dhelpers-devel
 Summary:        Qt6 Quick3DHelpers library - Development files
 Requires:       libQt6Quick3DHelpers6 = %{version}
+Requires:       cmake(Qt6Concurrent) = %{real_version}
+Requires:       cmake(Qt6Gui) = %{real_version}
 Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6Quick) = %{real_version}
-Requires:       cmake(Qt6Quick3DPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick3D) = %{real_version}
 
 %description -n qt6-quick3dhelpers-devel
 Development files for the Qt 6 Quick3DHelpers library.
 
 %package -n qt6-quick3dhelpers-private-devel
 Summary:        Non-ABI stable API for the Qt 6 Quick3DHelpers library
+Requires:       cmake(Qt6GuiPrivate) = %{real_version}
 Requires:       cmake(Qt6Quick3DHelpers) = %{real_version}
+Requires:       cmake(Qt6Quick3DPrivate) = %{real_version}
 
 %description -n qt6-quick3dhelpers-private-devel
 This package provides private headers of libQt6Quick3DHelpers that do not
@@ -220,7 +221,7 @@ Summary:        Qt6 Quick3DHelpersImpl library - Development files
 Requires:       libQt6Quick3DHelpersImpl6 = %{version}
 Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6Quick) = %{real_version}
-Requires:       cmake(Qt6Quick3DPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick3D) = %{real_version}
 
 %description -n qt6-quick3dhelpersimpl-devel
 Development files for the Qt 6 Quick3DHelpersImpl library.
@@ -268,6 +269,10 @@ The Qt 6 Quick3DParticles library.
 %package -n qt6-quick3dparticles-devel
 Summary:        Qt6 Quick3DParticles library - Development files
 Requires:       libQt6Quick3DParticles6 = %{version}
+Requires:       cmake(Qt6Gui) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
+Requires:       cmake(Qt6Quick3D) = %{real_version}
 Requires:       cmake(Qt6Quick3DAssetImport) = %{real_version}
 Requires:       cmake(Qt6Quick3DRuntimeRender) = %{real_version}
 
@@ -303,6 +308,7 @@ Requires:       cmake(Qt6Qml) = %{real_version}
 Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       cmake(Qt6Quick3D) = %{real_version}
 Requires:       cmake(Qt6Quick3DAssetImport) = %{real_version}
+Requires:       cmake(Qt6Quick3DParticles) = %{real_version}
 Requires:       cmake(Qt6Quick3DRuntimeRender) = %{real_version}
 
 %description -n qt6-quick3dparticleeffects-devel
@@ -331,7 +337,6 @@ Summary:        Non-ABI stable API for the Qt 6 Quick3DRuntimeRender library
 Requires:       cmake(Qt6Quick3DRuntimeRender) = %{real_version}
 Requires:       cmake(Qt6Quick3DUtilsPrivate) = %{real_version}
 Requires:       cmake(Qt6QuickPrivate) = %{real_version}
-Requires:       cmake(Qt6ShaderToolsPrivate) = %{real_version}
 
 %description -n qt6-quick3druntimerender-private-devel
 This package provides private headers of libQt6Quick3DRuntimeRender that do not
@@ -372,6 +377,14 @@ Adds OpenXR support for applications using QtQuick3D.
 %package -n qt6-quick3dxr-private-devel
 Summary:        Qt 6 Quick3DXr library - Development files
 Requires:       libQt6Quick3DXr6 = %{version}
+Requires:       cmake(Qt6CorePrivate) = %{real_version}
+Requires:       cmake(Qt6Gui) = %{real_version}
+Requires:       cmake(Qt6GuiPrivate) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6QmlPrivate) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
+Requires:       cmake(Qt6Quick3D) = %{real_version}
+Requires:       cmake(Qt6QuickPrivate) = %{real_version}
 
 %description -n qt6-quick3dxr-private-devel
 Development files for the Qt 6 Quick3DXr library.
