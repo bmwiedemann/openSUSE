@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sun Nov 29 21:26:43 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 2.8.3:
+  * Added ub26 and python3.14 support for Docker container #1431
+  * Python Python3.13, 3.14, 3.15 support update #1425
+  * SW validate set to True by default #1422
+  * ncclient version update 0.7.1 #1433
+  * Doc update for SW halt #1426
+
+-------------------------------------------------------------------
 Tue Oct  6 03:33:42 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 2.8.2:
@@ -74,7 +84,7 @@ Mon Oct 28 05:41:18 UTC 2024 - Steve Kowalik <steven.kowalik@suse.com>
 Wed Apr 17 12:37:53 UTC 2024 - Markéta Machová <mmachova@suse.com>
 
 - Update to 2.7.1
-  * Added customer juniper paramiko module as a dependency which 
+  * Added customer juniper paramiko module as a dependency which
     supported aes128 and aes257 cipher #1299
 - Create no-six.patch to get rid of six dependency.
 

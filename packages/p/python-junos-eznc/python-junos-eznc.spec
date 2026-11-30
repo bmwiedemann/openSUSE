@@ -19,7 +19,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-junos-eznc
-Version:        2.8.2
+Version:        2.8.3
 Release:        0
 Summary:        Junos 'EZ' automation for non-programmers
 License:        Apache-2.0
