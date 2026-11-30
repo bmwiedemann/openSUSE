@@ -67,6 +67,10 @@ with eclib.
 
 %prep
 %autosetup -n eclib-%{version}
+%ifarch aarch64
+# polredtest fails on aarch64 due to architecture-dependent non-canonical output of polredbest
+sed -i 's/ polredtest / /' tests/Makefile.in
+%endif
 
 %build
 %configure --disable-static

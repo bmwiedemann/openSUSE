@@ -9,4 +9,12 @@
 </comment>
     <requestid>1401122</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>e67c9ea8b6e318aa0912040d536e6bfd</srcmd5>
+    <version>20261021</version>
+    <time>1796045372</time>
+    <user>anag_factory</user>
+    <comment>- Fix build on aarch64</comment>
+    <requestid>1401633</requestid>
+  </revision>
 </revisionlist>
