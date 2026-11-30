@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Mon Nov 30 07:29:10 UTC 2026 - Egbert Eich <eich@suse.com>
+
+- Enable feature `bundled-ca-roots`
+  This feature enables the gateway configuration `additional_ca_bundle`
+  in section `openshell.supervisor.network` which allows to provide
+  local certificate bundles to be passed to the supervisor.
+
+-------------------------------------------------------------------
 Tue Nov 24 17:08:07 UTC 2026 - Egbert Eich <eich@suse.com>
 
 - Update to version 0.1.10

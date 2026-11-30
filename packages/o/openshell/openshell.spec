@@ -64,7 +64,7 @@
 # invocation: that is what drops bundled-ca-roots. The only crate that would
 # pull openshell-supervisor-network back in with its default features is the
 # mxc driver, which is not built.
-%global server_features --no-default-features --features %{z3_features}%{gw_drivers}%{gw_telemetry}
+%global server_features --no-default-features --features %{z3_features}%{gw_drivers}%{gw_telemetry},bundled-ca-roots
 
 # The sandbox runtime is side-loaded into workload containers built from
 # images OpenShell did not build, so it must not depend on the image's libc:

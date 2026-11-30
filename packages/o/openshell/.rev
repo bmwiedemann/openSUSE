@@ -85,4 +85,15 @@ in other words, it is fully portable and hardware independent.</comment>
       process has finished no longer fails with `sandbox is not</comment>
     <requestid>1400512</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>96435c1b79c5588d1b9924aef595dd7c</srcmd5>
+    <version>0.1.10</version>
+    <time>1796045369</time>
+    <user>anag_factory</user>
+    <comment>- Enable feature `bundled-ca-roots`
+  This feature enables the gateway configuration `additional_ca_bundle`
+  in section `openshell.supervisor.network` which allows to provide
+  local certificate bundles to be passed to the supervisor.</comment>
+    <requestid>1401624</requestid>
+  </revision>
 </revisionlist>
