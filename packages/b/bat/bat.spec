@@ -17,7 +17,7 @@
 
 
 Name:           bat
-Version:        0.26.1
+Version:        0.27.0
 Release:        0
 Summary:        A cat(1) clone with syntax highlighting and Git integration
 License:        Apache-2.0 OR MIT
