@@ -618,4 +618,22 @@ No LGPL-2.1+ licenses found in package (forwarded request 105656 from babelworx)
     <comment></comment>
     <requestid>1314003</requestid>
   </revision>
+  <revision rev="80" vrev="1">
+    <srcmd5>752cc4f338cf2ccd6549ebf24ffec829</srcmd5>
+    <version>3.50.0</version>
+    <time>1796045374</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.50.0:
+  * Interface_view: Don't try to interact with defunct accessible
+  * Fix use of deprecated / removed pkg_resources
+  * Fix support for running local installations
+  * Interface view: Better handling of section update exceptions
+  * Interface view: Handle Hyperlink not having linked objects
+  * Fix TypeError in HasLabelName validator
+  * Declare support for GNOME Shell 49, 50 and 51
+  * Data: Update bugtracker URL from /issues to /-/work_items
+  * Fix missing IPython terminal module imports
+  * Fix window size growing with client-side decorations</comment>
+    <requestid>1401639</requestid>
+  </revision>
 </revisionlist>

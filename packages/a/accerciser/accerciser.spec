@@ -17,13 +17,13 @@
 
 
 Name:           accerciser
-Version:        3.48.0
+Version:        3.50.0
 Release:        0
 Summary:        Accessibility debugging tool
 License:        BSD-3-Clause
 Group:          Development/Tools/Other
 URL:            https://wiki.gnome.org/Apps/Accerciser
-Source0:        https://download.gnome.org/sources/accerciser/3.48/%{name}-%{version}.tar.xz
+Source0:        https://download.gnome.org/sources/accerciser/3.50/%{name}-%{version}.tar.xz
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  fdupes
