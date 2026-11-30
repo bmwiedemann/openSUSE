@@ -17,12 +17,15 @@
 
 
 Name:           python-uncalled-for
-Version:        0.6.2
+Version:        0.6.3
 Release:        0
 Summary:        Async-friendly dependency injection for Python
 License:        MIT
 URL:            https://github.com/chrisguidry/uncalled-for
 Source:         https://files.pythonhosted.org/packages/source/u/uncalled_for/uncalled_for-%{version}.tar.gz
+# test_function_caches.py imports cloudpickle (upstream dev floor >= 3.1.3,
+# Factory ships 3.1.2 whose dumps/loads API is long stable)
+BuildRequires:  %{python_module cloudpickle}
 BuildRequires:  %{python_module hatch-vcs}
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
@@ -58,7 +61,7 @@ function parameters as dependencies and have them resolved automatically.
 # package (asyncio_mode=auto stays in effect from pyproject.toml).
 %pytest -o addopts="--import-mode=importlib"
 
-%files %{python_files}
+%files %python_files
 %license LICENSE
 %doc README.md
 %{python_sitelib}/uncalled_for

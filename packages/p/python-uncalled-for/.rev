@@ -55,4 +55,12 @@
     <comment>Update python-uncalled-for to 0.6.2: hold cached functions weakly, fix unbounded growth</comment>
     <requestid>1398595</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>53af18f4354e1e7a47315b608ae17c1d</srcmd5>
+    <version>0.6.3</version>
+    <time>1796045264</time>
+    <user>anag_factory</user>
+    <comment>Update python-uncalled-for to 0.6.3: FunctionCache memoization fix (closes #38), new cloudpickle test BR.</comment>
+    <requestid>1401536</requestid>
+  </revision>
 </revisionlist>

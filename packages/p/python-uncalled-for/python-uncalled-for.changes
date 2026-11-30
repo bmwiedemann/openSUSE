@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Nov 30 06:13:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.6.3:
+  * FunctionCache now stores each plain function's cached values on
+    the function itself instead of a WeakKeyDictionary, so cached
+    values referencing their function no longer keep it alive for
+    the life of the process (closes #38)
+  * New BuildRequires: cloudpickle for the new
+    tests/test_function_caches.py (upstream dev floor >= 3.1.3;
+    Factory's 3.1.2 suffices for the dumps/loads test)
+
+-------------------------------------------------------------------
 Thu Nov 19 07:29:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.6.2:
