@@ -1,0 +1,4 @@
+<package name="obs-service-cpm_cache" project="openSUSE:Factory">
+  <title>OBS Service CPM Cache</title>
+  <description>An OBS source service that downloads and archives dependencies managed by CPM.cmake, allowing CMake projects to build offline.</description>
+</package>
