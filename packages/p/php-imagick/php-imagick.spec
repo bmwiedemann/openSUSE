@@ -47,6 +47,8 @@ Patch10:        imagick-xfail-test014.patch
 Patch11:        imagick-skip-test024.patch
 # PATCH-FIX-OPENSUSE - skip test for ImageMagick >= 7.1.2 due to changes in security policy `SVG'
 Patch12:        imagick-skip-test243.patch
+# PATCH-FIX-UPSTREAM - XtOffsetOf removed in PHP 8.6
+Patch13:        imagick-xtoffsetof-removed-PHP-8.6.patch
 BuildRequires:  %{php_name}-devel >= 7.0.1
 BuildRequires:  ImageMagick-devel >= 6.5.3.10
 BuildRequires:  ghostscript-fonts-std

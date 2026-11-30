@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Nov 29 18:28:51 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- XtOffsetOf removed in PHP 8.6 (gh#imagick/imagick#795)
+  + imagick-xtoffsetof-removed-PHP-8.6.patch
+
+-------------------------------------------------------------------
 Fri Mar  6 14:49:44 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
 
 - Skip test that is failing for Imagick >= 7.1.2.15
