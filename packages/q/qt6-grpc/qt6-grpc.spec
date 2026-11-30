@@ -16,7 +16,7 @@
 #
 
 
-%define real_version 6.12.0
+%define real_version 6.12.1
 %define short_version 6.12
 %define short_name qtgrpc
 %define tar_name qtgrpc-everywhere-src
@@ -31,7 +31,7 @@
 %global __requires_exclude qt6qmlimport\\((qtgrpc\\.examples.*|QtGrpcChat).*
 #
 Name:           qt6-grpc%{?pkg_suffix}
-Version:        6.12.0
+Version:        6.12.1
 Release:        0
 Summary:        gRPC and Protobuf generator and bindings for Qt framework
 License:        GPL-3.0-or-later
@@ -71,6 +71,8 @@ Summary:        Qt 6 Grpc library - Development files
 Requires:       libQt6Grpc6 = %{version}
 Requires:       cmake(Qt6Network) = %{real_version}
 Requires:       cmake(Qt6Protobuf) = %{real_version}
+Requires:       cmake(Qt6QmlNetwork) >= %{real_version}
+Requires:       cmake(Qt6Quick) >= %{real_version}
 Requires:       pkgconfig(grpc++)
 
 %description devel
@@ -79,6 +81,7 @@ Development files for the Qt 6 Grpc library.
 %package private-devel
 Summary:        Non-ABI stable API for the Qt 6 Grpc Library
 Requires:       cmake(Qt6Grpc) = %{real_version}
+Requires:       cmake(Qt6GrpcQuick) >= %{real_version}
 
 %description private-devel
 This package provides private headers of libQt6Grpc that do not have any
@@ -100,6 +103,9 @@ The Qt 6 Protobuf library.
 Summary:        Qt 6 Protobuf library - Development files
 Requires:       libQt6Protobuf6 = %{version}
 Requires:       cmake(Qt6Core) = %{real_version}
+Requires:       cmake(Qt6Gui) = %{real_version}
+Requires:       cmake(Qt6Qml) = %{real_version}
+Requires:       cmake(Qt6Quick) = %{real_version}
 Requires:       pkgconfig(protobuf)
 
 %description -n qt6-protobuf-devel
@@ -107,7 +113,12 @@ Development files for the Qt 6 Protobuf library.
 
 %package -n qt6-protobuf-private-devel
 Summary:        Non-ABI stable API for the Qt 6 Protobuf Library
+Requires:       cmake(Qt6CorePrivate) = %{real_version}
 Requires:       cmake(Qt6Protobuf) = %{real_version}
+Requires:       cmake(Qt6ProtobufQtCoreTypes) = %{real_version}
+Requires:       cmake(Qt6ProtobufQtGuiTypes) = %{real_version}
+Requires:       cmake(Qt6ProtobufQuick) = %{real_version}
+Requires:       cmake(Qt6ProtobufWellKnownTypes) = %{real_version}
 
 %description -n qt6-protobuf-private-devel
 This package provides private headers of libQt6Protobuf that do not have any
