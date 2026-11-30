@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Sun Nov 29 21:28:05 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 2.6.2:
+  * A header whose value is `None` is no longer sent as the
+    literal string `None`. `geventhttpclient.requests` leaves such
+    a header out, like `requests` does, and a `None` in the request
+    headers also drops the session header of the same name. Every
+    other surface (`HTTPClient`, `geventhttpclient.httpx`) raises
+    a `TypeError`, like `httpx` does.
+  * Python 3.15 is supported explicitly
+  * Type annotations across the package, with a `py.typed` marker
+  * Basic auth added: `BasicAuth("user", "pass")`
+  * Requests compatibility improved: `history`, `elapsed`,
+    `cookies`, `links`, `encoding`, `iter_content()`, `iter_lines()`,
+    `json()`, `bool()`, `close()` and `raise_for_status` with the response
+    attached `insecure` on `UserAgent`, for TLS targets without a verified
+    chain
+  * `CompatRequest` derives from `urllib.request.Request`, so
+    cookie jars work without workarounds
+  * Requests with `body=None` sent an empty chunked body
+  * Require Python 3.11 or newer and a working `ssl` module;
+    `urllib3` is no longer a dependency
+  * `read()` and `readline()` return `bytes` instead of
+    `bytearray`, `readline()` on a released response raises
+    `HTTPConnectionClosed`
+  * Header fragments decode as latin-1; the previous UTF-8
+    decoding crashed the interpreter on non-UTF-8 header bytes
+  * The body parameter of `delete()` and `trace()` works again
+  * `Expect: 100-continue` handling and interim 1xx responses
+  * CONNECT tunneling with Basic proxy authentication via
+    `proxy_user` and `proxy_password`
+  * Chunked transfer encoding for request bodies, used
+    automatically for bodies of unknown length
+  * The llhttp parser moved to v9.4.3, including the
+    CVE-2024-27982 fix
+
+-------------------------------------------------------------------
 Mon Mar 23 08:24:32 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
 
 - Update to 2.3.9
@@ -24,7 +61,7 @@ Mon Dec 29 21:45:41 UTC 2025 - Andreas Prittwitz <m4ng4n@gmx.de>
   * Fixed failing tests test_simple_ssl, test_timeout_on_connect,
     test_network_timeout and test_verify_self_signed_fail
     by copying missing files to tests directory and deleting
-    geventhttpclient-%{version}/tests/ coming from the 
+    geventhttpclient-%{version}/tests/ coming from the
     github tarball
   * Update GitHub action versions, build using Python 3.14, update
     cibuildwheel to 3.3.0 by @cyberw in #237
@@ -38,19 +75,19 @@ Mon Dec 29 21:45:41 UTC 2025 - Andreas Prittwitz <m4ng4n@gmx.de>
    * Fix Headers.extend by @ml31415 in #231
 
  - Changes in 2.3.4
-   * test: Increase the read of the TLS handshake in 
+   * test: Increase the read of the TLS handshake in
      sni_checker_server() by @sebastianas in #228
 
  - Changes in 2.3.3
    * Fixed github action publishing issue
    * Fixed #225
-   * Move project source back to src/geventhttpclient 
+   * Move project source back to src/geventhttpclient
      by @ml31415 in #220
 
 -------------------------------------------------------------------
 Wed Oct 15 13:15:40 UTC 2025 - Jordi Massaguer <jmassaguerpla@suse.com>
 
-- Fix build for 15.7: Use the right python version 
+- Fix build for 15.7: Use the right python version
 
 -------------------------------------------------------------------
 Wed Aug 20 06:54:38 UTC 2025 - Max Lin <mlin@suse.com>

@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-geventhttpclient
-Version:        2.3.9
+Version:        2.6.2
 Release:        0
 Summary:        HTTP client library for gevent
 License:        MIT
@@ -30,11 +30,13 @@ BuildRequires:  %{python_module Brotli}
 BuildRequires:  %{python_module certifi}
 BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module dpkt}
-BuildRequires:  %{python_module gevent}
+BuildRequires:  %{python_module gevent >= 25.9}
+BuildRequires:  %{python_module httplib2}
 BuildRequires:  %{python_module pip}
+BuildRequires:  %{python_module pytest-rerunfailures}
 BuildRequires:  %{python_module pytest}
-BuildRequires:  %{python_module setuptools}
-BuildRequires:  %{python_module urllib3}
+BuildRequires:  %{python_module setuptools >= 77}
+BuildRequires:  %{python_module setuptools_scm >= 8}
 BuildRequires:  %{python_module wheel}
 %if 0%{?suse_version} <= 1500
 BuildRequires:  python-mock
@@ -43,8 +45,7 @@ BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 Requires:       python-Brotli
 Requires:       python-certifi
-Requires:       python-gevent
-Requires:       python-urllib3
+Requires:       python-gevent >= 25.9
 %python_subpackages
 
 %description
@@ -70,6 +71,7 @@ rm -rf geventhttpclient-%{version}/tests/
 %endif
 
 %build
+export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_wheel
 
 %install

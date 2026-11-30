@@ -155,4 +155,41 @@
     <comment></comment>
     <requestid>1342004</requestid>
   </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>8baf307b99e2705cff78fcefa2876a66</srcmd5>
+    <version>2.6.2</version>
+    <time>1796045252</time>
+    <user>anag_factory</user>
+    <comment>- update to 2.6.2:
+  * A header whose value is `None` is no longer sent as the
+    literal string `None`. `geventhttpclient.requests` leaves such
+    a header out, like `requests` does, and a `None` in the request
+    headers also drops the session header of the same name. Every
+    other surface (`HTTPClient`, `geventhttpclient.httpx`) raises
+    a `TypeError`, like `httpx` does.
+  * Python 3.15 is supported explicitly
+  * Type annotations across the package, with a `py.typed` marker
+  * Basic auth added: `BasicAuth(&quot;user&quot;, &quot;pass&quot;)`
+  * Requests compatibility improved: `history`, `elapsed`,
+    `cookies`, `links`, `encoding`, `iter_content()`, `iter_lines()`,
+    `json()`, `bool()`, `close()` and `raise_for_status` with the response
+    attached `insecure` on `UserAgent`, for TLS targets without a verified
+    chain
+  * `CompatRequest` derives from `urllib.request.Request`, so
+    cookie jars work without workarounds
+  * Requests with `body=None` sent an empty chunked body
+  * Require Python 3.11 or newer and a working `ssl` module;
+    `urllib3` is no longer a dependency
+  * `read()` and `readline()` return `bytes` instead of
+    `bytearray`, `readline()` on a released response raises
+    `HTTPConnectionClosed`
+  * Header fragments decode as latin-1; the previous UTF-8
+    decoding crashed the interpreter on non-UTF-8 header bytes
+  * The body parameter of `delete()` and `trace()` works again
+  * `Expect: 100-continue` handling and interim 1xx responses
+  * CONNECT tunneling with Basic proxy authentication via
+    `proxy_user` and `proxy_password`
+  * Chunked transfer encoding for request bodies, used</comment>
+    <requestid>1401496</requestid>
+  </revision>
 </revisionlist>
