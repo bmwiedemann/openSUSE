@@ -65,4 +65,12 @@
     <comment>Update pspg to 5.9.1: fix possible crash on correct input data.</comment>
     <requestid>1399721</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>1bd4e2627ee0dc43d63a06b190203119</srcmd5>
+    <version>5.9.2</version>
+    <time>1796045267</time>
+    <user>anag_factory</user>
+    <comment>Update pspg to 5.9.2: fix possible crashes when input has bad format.</comment>
+    <requestid>1401534</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Nov 29 05:18:59 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 5.9.2:
+  - fix possible crashes when input has bad format
+
+-------------------------------------------------------------------
 Mon Nov  2 23:14:09 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 5.9.1:
