@@ -17,7 +17,7 @@
 
 
 Name:           librime
-Version:        1.17.0
+Version:        1.18.0
 Release:        0
 Summary:        Rime Input Method Engine
 License:        BSD-3-Clause
@@ -26,8 +26,7 @@ URL:            https://github.com/rime/librime
 Source:         https://github.com/rime/%{name}/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # PATCH-FIX-OPENSUSE librime-boost166.patch i@marguerite.su -- leap's gcc7 has no <filesystem>
 Patch0:         librime-boost166.patch
-# PATCH-FIX-UPSTREAM librime-fix-gcc14-cpp20-compat.patch hillwood@opensuse.org -- Fix C++20 compilation errors
-Patch1:         librime-fix-gcc14-cpp20-compat.patch
+Patch1:         librime-1.18.0-shared-spdlog.patch
 BuildRequires:  capnproto >= 0.7.0
 BuildRequires:  cmake >= 3.1.0
 BuildRequires:  gcc-c++
@@ -45,6 +44,7 @@ BuildRequires:  libkyotocabinet-devel
 BuildRequires:  marisa-devel
 BuildRequires:  opencc-devel >= 1.0.2
 BuildRequires:  pkgconfig
+BuildRequires:  spdlog-devel
 BuildRequires:  xorg-x11-proto-devel
 BuildRequires:  yaml-cpp-devel
 BuildRequires:  zlib-devel
@@ -110,7 +110,8 @@ This package provides private headers of Rime to build plugins.
   -DINSTALL_PRIVATE_HEADERS=On \
   -DENABLE_EXTERNAL_PLUGINS=On \
   -DBUILD_MERGED_PLUGINS=On \
-  -DENABLE_LOGGING=On
+  -DENABLE_LOGGING=On \
+  -DENABLE_THREADING=On
 %cmake_build
 
 %install

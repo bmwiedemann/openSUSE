@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sat Nov 28 13:51:59 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- Update version to 1.18.0
+  * refactor(simplifier): extract rime::Opencc into opencc.h / opencc.cc
+  * perf(prism): reduce temporary key copies during search
+  * refactor: support c++20
+  * perf(deploy): compile independent dictionaries in parallel when
+    ENABLE_THREADING is ON
+  * perf(user_dict): in-memory sorted cache for user dictionary queries
+  * perf(dict): reduce memory usage during compilation
+  * perf(dict): make DictEntryIterator iteration O(log n) per entry
+  * perf(dict): speed up dictionary compilation and reduce memory usage
+  * refactor(logging): replace glog with spdlog facade
+  * chore: pacify compiler warnings
+  * perf(poet): reduce work in sentence search
+  * perf(dict): reduce deployment memory usage
+  * perf(dict): more readable dedup algorithm
+- Drop  librime-fix-gcc14-cpp20-compat.patch
+- Add librime-1.18.0-shared-spdlog.patch: use system spdlog
+
+-------------------------------------------------------------------
 Thu Aug 13 14:32:01 UTC 2026 - Hillwood Yang <hillwood@opensuse.org>
 
 - Update version to 1.17.0
