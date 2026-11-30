@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Tue Nov 24 13:37:30 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.12.1
+  https://www.qt.io/blog/qt-6.12.1-released
+- Drop patches:
+  * CVE-2026-100140-qt5compat-6.12-0001.diff
+  * CVE-2026-100140-qt5compat-6.12-0002.diff
+  * CVE-2026-100140-qt5compat-6.12-0003.diff
+  * CVE-2026-100140-qt5compat-6.12-0004.diff
+
+-------------------------------------------------------------------
 Tue Nov  3 17:58:43 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Add upstream changes (CVE-2026-100140, boo#1289130)

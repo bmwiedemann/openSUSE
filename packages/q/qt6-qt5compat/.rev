@@ -371,4 +371,12 @@
   * CVE-2026-100140-qt5compat-6.12-0004.diff</comment>
     <requestid>1394760</requestid>
   </revision>
+  <revision rev="47" vrev="1">
+    <srcmd5>a5ded01b5c7f08c07b8e18fb2c5709fd</srcmd5>
+    <version>6.12.1</version>
+    <time>1796045064</time>
+    <user>anag_factory</user>
+    <comment>Qt 6.12.1</comment>
+    <requestid>1400943</requestid>
+  </revision>
 </revisionlist>
