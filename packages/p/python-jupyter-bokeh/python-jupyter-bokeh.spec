@@ -1,7 +1,7 @@
 #
 # spec file for package python-jupyter-bokeh
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,9 +17,9 @@
 
 
 # .0 s get truncated
-%define distver 4.0.5
+%define distver 4.1
 Name:           python-jupyter-bokeh
-Version:        4.0.5
+Version:        4.1.0
 Release:        0
 Summary:        A Jupyter extension for rendering Bokeh content
 License:        BSD-3-Clause
@@ -31,7 +31,8 @@ BuildRequires:  %{python_module hatchling >= 1.5.0}
 BuildRequires:  %{python_module jupyterlab >= 4.0.0}
 BuildRequires:  %{python_module pip}
 BuildRequires:  fdupes
-BuildRequires:  jupyter-rpm-macros
+BuildRequires:  jupyter-jupyterlab-filesystem
+BuildRequires:  jupyter-notebook-filesystem
 BuildRequires:  python-rpm-macros
 Requires:       jupyter-bokeh = %{version}-%{release}
 Requires:       (python-bokeh >= 3 with python-bokeh < 4)
@@ -55,7 +56,7 @@ Suggests:       python3-jupyter-bokeh
 %description -n jupyter-bokeh
 A Jupyter extension for rendering Bokeh content within Jupyter.
 
-This package provides the jupyter labextension
+This package provides the jupyter labextension and nbextension
 
 %prep
 %autosetup -p1 -n jupyter_bokeh-%{version}
@@ -66,12 +67,14 @@ This package provides the jupyter labextension
 %install
 %pyproject_install
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
+%fdupes %{buildroot}%{_jupyter_prefix}
 
 #%%check
 # no upstream python tests
 
 %files -n jupyter-bokeh
 %{_jupyter_labextensions_dir3}/@bokeh
+%{_jupyter_nbextension_dir}/jupyter_bokeh
 
 %files %{python_files}
 %{python_sitelib}/jupyter_bokeh
