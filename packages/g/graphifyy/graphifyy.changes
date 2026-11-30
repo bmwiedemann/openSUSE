@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sun Nov 29 06:25:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.123:
+  * New import-cycles surfaces: graphify cycles CLI and
+    import_cycles MCP tool, reported shortest-first
+  * New native Claude Code and Codex plugin manifests (additive)
+  * Semantic cache entries sharded by hash prefix for faster
+    lookup on large graphs (storage layout only, no rebuild)
+  * GRAPHIFY_CLAUDE_CLI_ARGS passes extra arguments through
+    to Claude; query source paths can be excluded before traversal
+  * Extractor accuracy: TypeScript declared-typed receivers,
+    generic tagged-template calls and JS/TS barrel preservation;
+    C++ export-macro blanking no longer fires in comments or
+    strings; Bash command-substitution calls, script-dir idiom
+    and tracked directory variables
+  * Incremental extraction keeps unresolved dynamic import()
+    targets instead of dropping the node and its edge
+  * AST cache schema 58 to 59: TypeScript, C++ and Bash inputs
+    re-extract on the first build after upgrading
+  * Robustness: null MCP tool arguments, Cypher exporter fixes,
+    gh cwd handling; ASCII fast-paths in serve/export (output
+    byte-identical)
+
+-------------------------------------------------------------------
 Sat Nov 28 07:09:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.122 (folds the 0.9.121 train):

@@ -176,4 +176,12 @@
 - Skip wall-clock perf test in %check: flakes on slow workers, upstream loosened it post-0.9.122.</comment>
     <requestid>1401265</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>a47cbb42711d0039edcd55c38731719d</srcmd5>
+    <version>0.9.123</version>
+    <time>1796045180</time>
+    <user>anag_factory</user>
+    <comment>Update graphifyy to 0.9.123: import-cycles CLI/MCP, plugin manifests, cache sharding, extractor fixes.</comment>
+    <requestid>1401410</requestid>
+  </revision>
 </revisionlist>
