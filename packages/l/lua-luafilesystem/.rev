@@ -109,4 +109,12 @@
   - Assorted improvements for Windows</comment>
     <requestid>1328697</requestid>
   </revision>
+  <revision rev="13" vrev="2">
+    <srcmd5>77935b8abf69dd46cdaf302e2780e8e5</srcmd5>
+    <version>1.9.0</version>
+    <time>1796045127</time>
+    <user>anag_factory</user>
+    <comment>- Don't make your own replacement of %%lua_provides, use `lua-macros` instead.</comment>
+    <requestid>1401358</requestid>
+  </revision>
 </revisionlist>

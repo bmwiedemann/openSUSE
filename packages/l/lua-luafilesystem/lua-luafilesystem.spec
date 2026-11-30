@@ -21,12 +21,6 @@
 %define pversion 1.9.0
 %define _pversion 1_9_0
 
-%if %{undefined lua_provides}
-%define lua_provides \
-Provides: lua-%{mod_name} = %{version}-%{release} \
-Obsoletes: lua-%{mod_name} < %{version}-%{release}
-%endif
-
 Version:        %{pversion}
 Release:        0
 Summary:        Filesystem support for Lua
@@ -34,6 +28,7 @@ License:        MIT
 Group:          Development/Libraries/Other
 URL:            https://lunarmodules.github.io/luafilesystem/
 Source:         https://github.com/lunarmodules/luafilesystem/archive/v%{_pversion}.tar.gz#/%{mod_name}-%{version}.tar.gz
+BuildRequires:  lua-macros
 BuildRequires:  %{flavor}-devel
 Requires:       %{flavor}
 %lua_provides
