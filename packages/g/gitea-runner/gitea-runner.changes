@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Mon Nov 30 09:47:35 UTC 2026 - Elisei Roca <eroca@suse.com>
+
+- Update to version 6.1.0:
+  * enhance: run JavaScript actions on a pinned Node.js (#1400)
+  * fix: composite action masks, systempaths option and locked action clones (#1424)
+  * fix: upload artifacts directly when jobs cannot reach the runner's cache (#1425)
+  * enhance: add host.stable_workdir for predictable host job paths (#1402)
+  * feat: add `runner.action_replacements` to rewrite step `uses` (#1417)
+  * enhance: align job execution closer to GitHub Actions (#1421)
+
+-------------------------------------------------------------------
 Mon Nov 23 08:25:17 UTC 2026 - Elisei Roca <eroca@suse.com>
 
 - Update to version 6.0.1:
