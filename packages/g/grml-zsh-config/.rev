@@ -308,4 +308,19 @@
   * zshrc: fix dreadme and dchange</comment>
     <requestid>1375508</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>ab1113ad8b667bc2be737e3027734b01</srcmd5>
+    <version>0.21.0</version>
+    <time>1796045290</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.21.0:
+  * grmlzshrc.doc: remove hidiff()
+  * tmux.conf: add 'notes' to bind-key commands
+  * tmux.conf: remove tmate support
+  * zshrc: remove live-only grml-remote-support
+  * skel/zshrc: fix ROT13 alias (R)
+  * tmux: sync colors with screen config
+  * tmux: color username blue for non-root</comment>
+    <requestid>1401561</requestid>
+  </revision>
 </revisionlist>

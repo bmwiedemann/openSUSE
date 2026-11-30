@@ -17,7 +17,7 @@
 
 
 Name:           grml-zsh-config
-Version:        0.20.2
+Version:        0.21.0
 Release:        0
 Summary:        Zsh config ujed by grml
 License:        GPL-2.0-only

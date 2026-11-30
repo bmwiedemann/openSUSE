@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Nov 30 08:15:00 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 0.21.0:
+  * grmlzshrc.doc: remove hidiff()
+  * tmux.conf: add 'notes' to bind-key commands
+  * tmux.conf: remove tmate support
+  * zshrc: remove live-only grml-remote-support
+  * skel/zshrc: fix ROT13 alias (R)
+  * tmux: sync colors with screen config
+  * tmux: color username blue for non-root
+
+-------------------------------------------------------------------
 Thu Sep  3 05:54:52 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 0.20.2:
