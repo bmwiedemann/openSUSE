@@ -1,7 +1,7 @@
 #
 # spec file for package smenu
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           smenu
-Version:        1.5.0
+Version:        1.6.0
 Release:        0
 Summary:        A standard input word picker
 License:        GPL-2.0-only
