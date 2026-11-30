@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Nov 26 18:37:05 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream test suite in %check with ctest
+  (116 of 133 pass; 17 self-skip because their optional
+  test fonts are not in the tarball).
+
+-------------------------------------------------------------------
 Tue Jun 16 08:51:27 UTC 2026 - Cliff Zhao <qzhao@suse.com>
 
 - Add fontforge-fix-buffer-overflow-in-SCDefWidthVal.patch:

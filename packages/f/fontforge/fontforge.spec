@@ -134,6 +134,9 @@ rm %{buildroot}%{_docdir}/%{name}/html/.buildinfo
 rm %{buildroot}%{_docdir}/%{name}/html/.nojekyll
 %fdupes -s %{buildroot}%{_datadir}/%{name}
 
+%check
+%ctest
+
 %post -p /sbin/ldconfig
 %postun -p /sbin/ldconfig
 
