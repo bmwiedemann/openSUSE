@@ -1,4 +1,51 @@
 -------------------------------------------------------------------
+Sun Nov 29 17:49:26 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
+
+- Update to version 4.0.4:
+  * Fixed restart = wannierise restart from checkpoint (previously
+    U matrix was incorrectly overwritten)
+    [gh#wannier-developers/wannier90#759]
+  * w90_get_proj returns default s = 0 for non-spinor runs
+    [gh#wannier-developers/wannier90#749]
+  * In MPI runs wannier90.x ends a fatal error through
+    mpi_finalize or mpi_abort, so that the launcher reports a
+    nonzero exit status (mpich could report success)
+    [gh#wannier-developers/wannier90#756]
+  * Fixed segfaults in MPI builds using the mpif.h interface (due
+    to incorrect status object sizing)
+    [gh#wannier-developers/wannier90#763]
+  * wannier90.h has its own extern "C" guards, C++ programs should
+    include it directly (fixes compilation with mpich)
+    [gh#wannier-developers/wannier90#753]
+  * The constrained-centres table in seedname.wout lists only the
+    constraint targets (fractional coordinates)
+    [gh#wannier-developers/wannier90#765]
+  * Worked around two nvfortran 25.1 bugs at -O2 and above
+    (internal compiler error in disentangle.F90, segfault during
+    wannierisation) [gh#wannier-developers/wannier90#745]
+  * CMake: w90chk2chk.x and w90spn2spn.x are always built,
+    installed and exported; the regression tests can be configured
+    on their own against an installed Wannier90
+    [gh#wannier-developers/wannier90#763]
+  * CMake: the pkg-config file is correct for absolute install
+    directories [gh#wannier-developers/wannier90#746]
+  * Tutorial 23 (silicon G0W0): pseudo/Si_ONCV_PBE-1.0.upf is
+    replaced by pseudo/Si.pbe-nc.UPF, generated with ld1.x of
+    Quantum ESPRESSO 7.5; inputs and reference eigenvalues updated
+    [gh#wannier-developers/wannier90#768]
+  * Test suite fixes:
+    - testw90_example26 (selective localisation) is skipped, being
+      sensitive to numerical noise
+      [gh#wannier-developers/wannier90#767]
+    - final_spreads and omegaD tolerances raised to 1e-5
+      [gh#wannier-developers/wannier90#745]
+    - default timeout raised to 3600 s
+      [gh#wannier-developers/wannier90#763]
+- Drop wannier90-pkgconfig-paths.patch: fixed upstream.
+- Restore %check section for 32-bit systems after upstream fixes
+  to tests.
+
+-------------------------------------------------------------------
 Mon Nov  9 16:12:59 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 4.0.3:

@@ -60,14 +60,12 @@
 
 %define libname lib%{pname}_4%{?my_suffix}
 Name:           %{pname}%{?my_suffix}
-Version:        4.0.3
+Version:        4.0.4
 Release:        0
 Summary:        A library for generating maximally-localized Wannier functions
 License:        LGPL-2.1-or-later
 URL:            http://www.wannier.org/
 Source:         https://github.com/wannier-developers/wannier90/archive/refs/tags/v%{version}.tar.gz#/%{pname}-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM wannier90-pkgconfig-paths.patch badshah400@gmail.com -- Fix paths in pkgconfig variables
-Patch0:         wannier90-pkgconfig-paths.patch
 # PATCH-FIX-UPSTREAM gh#wannier-developers/wannier90#371 badshah400@gmail.com -- Ignore rank mismatch issues when building openmpi flavours with gfortran, as recommended in upstream bug report
 Patch2:         wannier90-fix-parallel-compilation.patch
 BuildRequires:  blas-devel
@@ -112,8 +110,7 @@ efficiency and accuracy.
 This package provides files needed for developing against wannier90.
 
 %prep
-%autosetup -N -n %{pname}-%{version}
-%autopatch -p1 -M 2
+%autosetup -p1 -n %{pname}-%{version}
 
 %build
 %if %{with mpi}
@@ -132,15 +129,11 @@ source %{my_bindir}/mpivars.sh
 %install
 %cmake_install
 
-# Tests are wrecked on i586; don't even bother
-%ifnarch %ix86
 %check
 %if %{with mpi}
 source %{my_bindir}/mpivars.sh
 %endif
 %ctest
-%endif
-#
 
 %ldconfig_scriptlets -n %{libname}
 

@@ -83,4 +83,12 @@
 * Update shlib package name for openmpi flavours in keeping with upstream change (drop &quot;_mpi&quot; suffix).</comment>
     <requestid>1396382</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>4ae0d23adb96d97e6a405457fb2341b5</srcmd5>
+    <version>4.0.4</version>
+    <time>1796045311</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401579</requestid>
+  </revision>
 </revisionlist>
