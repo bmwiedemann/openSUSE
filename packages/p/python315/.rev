@@ -538,4 +538,26 @@ covered).</comment>
   CVE-2026-116566-reject-null-bytes-getaddrinfo.patch</comment>
     <requestid>1400065</requestid>
   </revision>
+  <revision rev="25" vrev="3">
+    <srcmd5>d31d37e14d8e1eaf4d8a7bc1644b7664</srcmd5>
+    <version>3.15.2</version>
+    <time>1796045257</time>
+    <user>anag_factory</user>
+    <comment>- CVE-2026-115791: Prevent shadowing stdlib in
+  gzip/tarfile/zipfile CLI (GH-161706) (bsc#1290431)
+  CVE-2026-115791-prevent-shadowing-stdlib.patch
+
+- CVE-2026-19552: Check hostname in ssl.get_server_certificate
+  with custom ca_certs (GH-161507) (bsc#1290435)
+  CVE-2026-19552-ssl-get_server_certificate-hostname.patch
+
+- CVE-2026-16052: Refuse ';' in all cookie attributes except
+  Comment (GH-161711) (bsc#1290439)
+  CVE-2026-16052-cookie-semicolon-attributes.patch
+
+- CVE-2026-124249: Check cookie policy before deleting expired
+  cookies in http.cookiejar (GH-161570) (bsc#1290433)
+  CVE-2026-124249-cookiejar-delete-expired.patch</comment>
+    <requestid>1401515</requestid>
+  </revision>
 </revisionlist>
