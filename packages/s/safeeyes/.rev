@@ -298,4 +298,16 @@
   * Update translations</comment>
     <requestid>1400498</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>6d1cf25f8e8d2513adb6f6a981ae1762</srcmd5>
+    <version>3.6.3</version>
+    <time>1796045284</time>
+    <user>anag_factory</user>
+    <comment>- Update to 3.6.3:
+  * Fix do not disturb behavior for wlroots-based environments (#926)
+  * Don't build RPM on pull request
+  * Fix #924 (#925)
+  * Fix #924</comment>
+    <requestid>1401559</requestid>
+  </revision>
 </revisionlist>
