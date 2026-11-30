@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Nov 25 12:05:28 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Run the test flavour against the preferred Lua interpreter
+  (lua_pref macro, falling back to lua55) instead of the hardcoded
+  lua54.
+
+-------------------------------------------------------------------
 Fri Jan 23 21:37:25 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Enable lua55 build.
