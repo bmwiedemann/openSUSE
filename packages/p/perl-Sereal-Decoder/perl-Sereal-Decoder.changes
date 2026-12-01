@@ -1,4 +1,60 @@
 -------------------------------------------------------------------
+Sun Nov 29 14:18:05 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 7.9.0 (7.009)
+   see /usr/share/doc/packages/perl-Sereal-Decoder/Changes
+
+  7.009
+      * Make the Zstd re-entrancy test independent of hash order and
+        temporary reference counts, and distinguish compression levels.
+      * Fix false regression-test failures on older Perls and builds
+        with extended-precision NVs (issues #352 and #353).
+      * Fix bundled Zstd builds on Windows without a Unix rm command.
+      * Expand portability CI. Require regeneration, CPAN Testers review
+        and successful CI for the release commit before publication.
+  7.008
+      * Speed up small-varint decoding and arrays of untracked scalar
+        values. Reduce temporary allocations and stack usage while
+        preserving recursion limits, aliasing and readonly options.
+      * Reuse Zstd decompression contexts on reusable decoders instead of
+        allocating a context for each packet.
+      * Preserve readonly and integer aliasing options when THAW callbacks
+        reuse the decoder.
+      * Avoid calling is_utf8_string() with zero-length inputs when
+        validating empty UTF-8 strings and hash keys.
+        Thanks to Steffen Mueller for these improvements and fixes.
+      * Keep Zstd regression coverage active with older or absent Encoders
+        by using stored packets for Decoder tests.
+  7.007
+      * Fix bundled Zstd build races under parallel make that can cause
+        malformed archives and linker failures. Build the archive once
+        before linking while preserving incremental rebuilds.
+      * Exclude the archive itself and unrelated object files from its
+        inputs. Replace existing archives to remove stale members.
+  7.006
+      * Fix option lookup in cloned Perl threads, including children that
+        outlive their parent thread. Give each interpreter its own option
+        lookup data. Preserve builds with older Perl XS parsers.
+        Thanks to Steffen Mueller.
+  7.005
+      * Fix a false native long-double test failure on Intel macOS with
+        older Perls. Use Config's myuname value to identify the CPU and
+        recognize compatible native packets. Decoding behavior is unchanged.
+  7.004
+      * Update bundled zstd to 1.6.0, including upstream security fixes.
+      * Update bundled miniz to 3.1.2, including guards against inflate
+        infinite loops on invalid Huffman codes.
+      * Add invalid-Huffman regression tests that check packet rejection
+        and decoder reuse. Accept decompression errors from older external
+        miniz libraries without requiring a particular error code.
+      * Correct the documented default key order for
+        validate_sereal_checksum() and the interaction between
+        no_bless_objects and no_thaw_objects.
+      * Clarify checksum helper arguments, defaults and return values.
+        Document the helpers as exportable functions after the methods.
+        Explain when changes to defaults affect functions and objects.
+
+-------------------------------------------------------------------
 Mon Nov 16 13:44:40 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 7.3.0 (7.003)

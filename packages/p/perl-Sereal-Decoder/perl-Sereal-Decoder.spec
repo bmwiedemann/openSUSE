@@ -18,10 +18,10 @@
 
 %define cpan_name Sereal-Decoder
 Name:           perl-Sereal-Decoder
-Version:        7.3.0
+Version:        7.9.0
 Release:        0
-# 7.003 -> normalize -> 7.3.0
-%define cpan_version 7.003
+# 7.009 -> normalize -> 7.9.0
+%define cpan_version 7.009
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Binary serialization module for Perl (decoder part)
 URL:            https://metacpan.org/release/%{cpan_name}
