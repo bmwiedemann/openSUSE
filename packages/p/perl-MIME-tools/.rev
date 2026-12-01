@@ -405,4 +405,18 @@
   	  into returning an empty string instead of a plausible filename.</comment>
     <requestid>1393667</requestid>
   </revision>
+  <revision rev="44" vrev="1">
+    <srcmd5>b8bbb10908fcdc8605919d67867d4c63</srcmd5>
+    <version>5.523.0</version>
+    <time>1796140723</time>
+    <user>anag_factory</user>
+    <comment>- updated to 5.523.0 (5.523)
+   see /usr/share/doc/packages/perl-MIME-tools/ChangeLog
+  5.523	  2026-11-22  Dianne Skoll &lt;dianne@skoll.ca&gt;
+  	* VERSION 5.523 RELEASED
+  	* Fix quadratic-time-complexity operation in MIME parameter
+  	  parsing that could result in a DoS.  Bug found and fixed by EZO
+    	  Labs Security.</comment>
+    <requestid>1401700</requestid>
+  </revision>
 </revisionlist>

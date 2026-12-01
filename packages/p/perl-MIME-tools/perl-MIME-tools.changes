@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Nov 23 16:03:46 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 5.523.0 (5.523)
+   see /usr/share/doc/packages/perl-MIME-tools/ChangeLog
+
+  5.523	  2026-11-22  Dianne Skoll <dianne@skoll.ca>
+
+  	* VERSION 5.523 RELEASED
+
+  	* Fix quadratic-time-complexity operation in MIME parameter
+  	  parsing that could result in a DoS.  Bug found and fixed by EZO
+    	  Labs Security.
+
+-------------------------------------------------------------------
 Wed Oct 28 11:23:13 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 5.522.0 (5.522)

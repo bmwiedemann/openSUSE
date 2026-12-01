@@ -18,10 +18,10 @@
 
 %define cpan_name MIME-tools
 Name:           perl-MIME-tools
-Version:        5.522.0
+Version:        5.523.0
 Release:        0
-# 5.522 -> normalize -> 5.522.0
-%define cpan_version 5.522
+# 5.523 -> normalize -> 5.523.0
+%define cpan_version 5.523
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Tools to manipulate MIME messages
 URL:            https://metacpan.org/release/%{cpan_name}
