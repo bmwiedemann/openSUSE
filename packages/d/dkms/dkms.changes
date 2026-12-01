@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Nov 21 16:26:16 UTC 2026 - Alexandru Gabriel Bradatan <alex.bradatan85@yahoo.it>
+
+- Update to version 3.4.5
+  * Fix ldtarball loading only one kernel from a multi-kernel tarball
+  * do_install: count all pre-existing copies of a module
+  * Install to /extra on TencentOS and OpenCloudOS
+
+-------------------------------------------------------------------
 Tue Nov 10 10:32:39 UTC 2026 - Michal Suchanek <msuchanek@suse.de>
 
 - Update to version 3.4.4

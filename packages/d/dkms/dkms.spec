@@ -17,7 +17,7 @@
 
 
 Name:           dkms
-Version:        3.4.4
+Version:        3.4.5
 Release:        0
 Summary:        Dynamic Kernel Module Support Framework
 License:        GPL-2.0-only
