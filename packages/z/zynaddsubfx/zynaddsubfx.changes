@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec  1 13:34:25 UTC 2026 - Dave Plater <davejplater@gmail.com>
+
+- Fix build against mxml4 with Debian patch:
+  0001-Support-MXML4-if-available.patch
+
+-------------------------------------------------------------------
 Wed Apr  1 12:25:13 UTC 2026 - Dave Plater <davejplater@gmail.com>
 
 - Fix gcc16 build with 0001-Bump-C-version-to-C-20.patch.

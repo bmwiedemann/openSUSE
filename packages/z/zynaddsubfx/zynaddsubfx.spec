@@ -27,6 +27,7 @@ Source0:        https://sourceforge.net/projects/%{name}/files/%{name}/%{version
 Patch0:         zynaddsubfx-buildflags.patch
 Patch1:         fix-missing-include.patch
 Patch2:         0001-Bump-C-version-to-C-20.patch
+Patch3:         0001-Support-MXML4-if-available.patch
 BuildRequires:  cmake
 BuildRequires:  dssi
 BuildRequires:  fltk-devel
@@ -43,7 +44,11 @@ BuildRequires:  pkgconfig(fftw3l)
 BuildRequires:  pkgconfig(jack)
 BuildRequires:  pkgconfig(liblo)
 BuildRequires:  pkgconfig(libpulse)
+%if 0%{?suse_version} > 1610
+BuildRequires:  pkgconfig(mxml4)
+%else
 BuildRequires:  pkgconfig(mxml)
+%endif
 BuildRequires:  pkgconfig(ntk) >= 1.3.1001
 BuildRequires:  pkgconfig(ntk_gl) >= 1.3.1001
 BuildRequires:  pkgconfig(ntk_images) >= 1.3.1001

@@ -148,4 +148,12 @@ Remove dependency on lash and add pulse audio support.
     <comment></comment>
     <requestid>1344105</requestid>
   </revision>
+  <revision rev="17" vrev="5">
+    <srcmd5>cd8584817181ed0501ffa2f19b1b7a27</srcmd5>
+    <version>3.0.6</version>
+    <time>1796140847</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401913</requestid>
+  </revision>
 </revisionlist>
