@@ -18,7 +18,7 @@
 
 Name:           libcue
 %define lname	libcue2
-Version:        2.4.3
+Version:        2.4.4
 Release:        0
 Summary:        CUE sheet parsing library
 License:        GPL-2.0-only

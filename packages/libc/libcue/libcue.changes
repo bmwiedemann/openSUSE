@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Nov 27 00:15:37 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2.4.4
+  * parser: never store a negative track length or pre-gap
+
+-------------------------------------------------------------------
 Fri Nov 20 15:45:14 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - add license
