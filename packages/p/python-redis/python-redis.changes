@@ -1,4 +1,240 @@
 -------------------------------------------------------------------
+Sun Nov 22 11:40:37 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 8.1.0:
+  * # Changes
+  * ### Async maintenance notifications
+  * redis-py now supports server-pushed **maintenance
+    notifications** in the asyncio stack for both
+  * standalone and cluster clients, bringing the async client to
+    parity with the sync implementation.
+  * When a Redis deployment signals maintenance events (such as
+    node migration or failover windows), the
+  * async client reacts through the maintenance-notifications
+    handler (`redis/maint_notifications.py` and
+  * its async integration under `redis/asyncio/`), allowing
+    applications to adapt connection handling
+  * during maintenance without downtime.
+  * ### Expanded command coverage
+  * This release adds a batch of new command surfaces across core
+    data types and modules:
+  * **Lists** — `LMOVEM` / `BLMOVEM` for moving multiple elements
+    between lists (#4174).
+  * **Sets** — `SDIFFCARD` and `SUNIONCARD` cardinality commands
+    (#4171).
+  * **Streams** — `MAXCOUNT` / `MAXSIZE` options for `XREAD` and
+    `XREADGROUP` (#4173).
+  * **Time Series** — `TS.READ` (#4170), `TS.QUERYLABELS`
+    (#4197), `TS.NRANGE` / `TS.NREVRANGE` (#4163),
+  * and an `exclude_empty` (`EXCLUDEEMPTY`) option for
+    `TS.MRANGE` / `TS.MREVRANGE` (#4188).
+  * **Search** — `FT.ALIASLIST` (#4198) and a `COLLECT` reducer
+    for aggregations (#4179).
+  * **Sentinel** — replica sentinel aliases (#4127).
+  * Add replica sentinel aliases
+  * Add TS.NRANGE and TS.NREVRANGE support to the timeseries
+    command surface
+  * feat: add TS.READ command support to the timeseries module
+  * feat: add SDIFFCARD and SUNIONCARD command support
+  * feat: add MAXCOUNT/MAXSIZE support to XREAD and XREADGROUP
+  * feat: add LMOVEM and BLMOVEM commands for moving multiple
+    list elements
+  * feat: add async maintenance-notifications support for
+    standalone and cluster clients
+  * feat: add COLLECT reducer support to search aggregations
+  * feat: add exclude_empty (EXCLUDEEMPTY) option to TS.MRANGE
+    and TS.MREVRANGE
+  * feat: add TS.QUERYLABELS support to the timeseries command
+    surface
+  * feat: add FT.ALIASLIST support
+  * ## ⚠️ Experimental
+  * feat: add client-side HIMPORT fieldset support for standalone
+    and cluster clients
+  * The feature considered unstable and **public API might be
+    changed in the future minor version**
+  * fix: detect closed pooled connection without consuming
+    pending push data (RESP3 + hiredis)
+  * Fix Sentinel pool capacity loss after failover
+  * fix: Restore NEVER_DECODE option for FT.SEARCH with
+    protocol=3
+  * Decode ACL LOG string values on the default RESP3 legacy
+    callback
+  * fix: Fixed double decoding issue with unquote()
+  * Fix lat/lon swap in search querystring geo() helper
+  * Fix FIELDNAME alias dropping first character of un-prefixed
+    fields
+  * ci: report test duration metrics to Grafana Cloud (PAWS)
+  * fix(hiredis): raise ConnectionError instead of AttributeError
+    on concurrent disconnect
+  * docs: consolidate AI-agent guidance into root AGENTS.md and
+    portable agents/skills
+  * Bump actions/checkout from 6 to 7
+  * Bump rojopolis/spellcheck-github-actions from 0.60.0 to
+    0.62.0
+  * test(search): add multi-language RediSearch coverage, re-
+    enable search module pipeline tests, add 8.10 to CI matrix
+  * Remove stale "connection" arg from get_resolved_ip docstring
+  * Add context manager support to ConnectionPool
+  * test: add unit tests for cluster key_slot hash-tag logic
+  * Add unit tests for string helper utilities
+  * test: add unit tests for decode_field_value
+  * Add unit tests for extract_expire_flags and truncate_text
+  * fix: add close()/aclose() to Sentinel to release sentinel
+    client pools
+  * test: add FT.SEARCH server-timeout coverage for return and
+    fail policies
+  * test: run the standard suite against an external Redis
+    Enterprise database
+  * build: bump Read the Docs build.os from ubuntu-20.04 to
+    ubuntu-24.04
+  * fix: add missing type annotations to LockError and
+    RedisClusterException
+  * test: add VectorField RERANK serialization tests for sync and
+    async search
+  * We'd like to thank all the contributors who worked on this
+    release!
+  * @LOGESHWAR123 @kiryazovi-redis @Stunned1 @eeshsaxena @sean-
+    kim05 @Brumbelow @Sanjays2402 @nazarli-shabnam @chuenchen309
+    @petyaslavova
+- update to 8.0.1:
+  * Fix Unix socket maintenance notification handling and tests
+  * Fix async cluster node connection release on write errors
+  * Fixed async MultiDBClient with underlying RedisCluster
+  * Fix hiredis readiness checks for high file descriptors
+  * fix(search): parse RESP3 FT.SEARCH responses with bytes-typed
+    keys
+  * Fixing pubsub's listen method to be blocking.
+  * fix(asyncio): release pooled connection when Pipeline.reset()
+    is cancelled
+  * Avoid per-check fd allocation in hiredis _socket_can_read() —
+    use poll() instead of a per-call selector
+  * Updating PyJWT dependency.
+  * Update CI badge in README.md
+  * Add missing url query argument parser for ssl_min_version
+  * ci: least-privilege permissions on spellcheck (read) and
+    stale-issues (job-level write for actions/stale)
+  * Bumping github-versions actions
+  * Updating lib version + supported Redis versions in README.md
+    + updating the Redis versions in CI test matrix
+  * We'd like to thank all the contributors who worked on this
+    release!
+  * @violuke @mokashang @arpitjain099 @coredumperror @elena-
+    kolevska @vladvildanov @petyaslavova
+- update to 7.4.1:
+  * Preserve explicit None for client metadata config
+  * Updating PyJWT dependency.
+  * Addressing dependency vulnerabilities and flaky test fixes
+    (source diff)
+  * We'd like to thank all the contributors who worked on this
+    release!
+
+-------------------------------------------------------------------
+Tue Apr 14 02:57:31 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Add missing BuildRequires/Suggests on xxhash.
+- Skip more cluster tests.
+- Actually delete remove-mock.patch.
+
+-------------------------------------------------------------------
+Fri Apr 10 11:59:03 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 7.4.0:
+  * Fix AttributeError in cluster metrics recording when
+    connection is None or ClusterNode object instance is used to
+    extract the connection info
+  * Fixing security concern in __repr__ methods for
+    ConnectionPools - passwords might leak in plain text logs
+  * Refactored connection count and SCH metric collection
+  * -Refactored health check logic for MultiDBClient
+  * Expose basic Otel classes and functions to be importable
+    through redis.observability to match the examples in the
+    readthedocs
+- update to 7.3.0:
+  * **OpenTelemetry Native Metrics Support for asynchronous
+    clients**
+  * Added comprehensive OpenTelemetry metrics support for
+    asynchronous clients following the OpenTelemetry Database
+    Client Semantic Conventions.
+  * Command metrics: Operation duration with retry tracking
+  * Connection basic: Connection count and creation time
+  * Resiliency: Errors, handoffs, timeout relaxation
+  * Connection advanced: Wait time and use time
+  * Pubsub metrics: Published and received messages
+  * Stream metrics: Processing duration and maintenance
+    notifications
+- update to 7.2.1:
+  * Handle connection attributes conditionally for metrics and
+    set connection data on exceptions in cluster error handling
+  * Fixing error handling of connection buffer purging of closed
+    connections. Enabling troubleshooting logging for maintenance
+    notifications e2e tests.
+  * Fix protocol validation: replace finally with else and store
+    parsed int
+  * Return copies from _get_free/in_use_connections and fix async
+    _mock
+  * Add missing shard channel message types to async PubSub
+  * Fix issues with ClusterPipeline connection management
+  * fix(pubsub): avoid UnicodeDecodeError on reconnect with
+    binary channel names
+  * Hold references to ClusterNode disconnect task
+  * remove remaining imports of typing_extensions
+- update to 7.2.0:
+  * This release introduces comprehensive support for Redis
+    Enterprise Cluster maintenance notifications via
+    SMIGRATING/SMIGRATED push notifications. The client now
+    automatically handles slot migrations by:
+  * Relaxing timeouts during migration (SMIGRATING) to prevent
+    false failures
+  * Triggering cluster state reloads upon completion (SMIGRATED)
+  * Enabling seamless operations during Redis Enterprise
+    maintenance windows
+  * **OpenTelemetry Native Metrics Support**
+  * Added comprehensive OpenTelemetry metrics support following
+    the OpenTelemetry Database Client Semantic Conventions.
+  * Metric groups include:
+  * Command metrics: Operation duration with retry tracking
+  * Connection basic: Connection count and creation time
+  * Resiliency: Errors, handoffs, timeout relaxation
+  * Connection advanced: Wait time and use time
+  * Pubsub metrics: Published and received messages
+  * Stream metrics: Processing duration and maintenance
+    notifications
+  * Added OTel instrumentation and metrics export for sync client
+  * Add maintenance notifications support for OSS API cluster
+    clients
+  * Adding hotkeys commands support.
+  * Adds support for the new Idempotent Producers feature in
+    Redis 8.6
+  * Adding support for vrange command.
+  * Added a local digest command to the client to execute the
+    XXH3 locally…
+  * Add DriverInfo class for upstream driver tracking
+  * Add ssl_password support to async Redis client
+  * Add ssl_ca_path support to async Redis client
+  * Remove Python 3.9 support. Add Python 3.14 support.
+  * Sync readme with 7.0.1 and update lib version to latest
+    stable released version - 7.0.1
+  * Bump rojopolis/spellcheck-github-actions from 0.52.0 to
+    0.53.0
+  * Bump actions/upload-artifact from 4 to 5
+  * Bump github/codeql-action from 3 to 4
+  * Fixing flaky tests
+  * Update 8.4 RC image tag to 8.4-RC1-pre.2 for pipeline test
+    matrix
+  * Add missing f-string when returning an error.
+  * Adding latest 8.4 image to test matrix. Updating the Hybrid
+    VSIM query format to be in sync with spec after srv issue was
+    fixed.
+  * Expand cluster READ_COMMANDS with additional read-only
+    commands and reorganize the list of commands by category
+  * Update Type Hints for List Command Parameters from str to
+    KeyT
+  * Changing log level to be debug for failed maintenance
+    notification enablement when enabled='auto'
+  * Added custom event handler section
+- drop remove-mock.patch (obsolete)
+
+-------------------------------------------------------------------
 Tue Nov  4 21:43:15 UTC 2025 - Antonio Teixeira <antonio.teixeira@suse.com>
 
 - Rewrite logic for skipping tests
@@ -25,7 +261,7 @@ Mon Nov  3 03:55:06 UTC 2025 - Steve Kowalik <steven.kowalik@suse.com>
     + Adding new ExternalAuthProviderError that will be raised when we
       receive 'problem with LDAP service' response from server.
   * Experimental Features
-    + Multi-database client implementation 
+    + Multi-database client implementation
   * Breaking changes
     + Adding abstract method declaration for cache property setter in
       EvictionPolicyInterface

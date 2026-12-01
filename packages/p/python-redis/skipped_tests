@@ -4,6 +4,17 @@ skipped_tests=(
     # ssl: no stunnel with certs from docker container, fails at test collection
     -m='not (onlycluster or redismod or ssl)'
 
+    # more cluster tests
+    --ignore=tests/maint_notifications/test_cluster_maint_notifications_handling.py
+    --ignore=tests/maint_notifications/test_async_cluster_maint_notifications_handling.py
+
+    # multidb integration tests need a cluster and a second standalone database
+    --deselect=tests/test_multidb/test_integration.py::TestMultiDbClientIntegration::test_ping_against_two_databases
+    --deselect=tests/test_asyncio/test_multidb/test_integration.py::TestMultiDbClientIntegration::test_ping_against_two_databases
+
+    # requires TLS certificates from upstream docker setup
+    --deselect=tests/test_cache.py::TestSSLCache
+
     # broken tests in ppc64le
     --deselect=tests/test_commands.py::TestRedisCommands::test_geopos
     --deselect=tests/test_commands.py::TestRedisCommands::test_georadius
@@ -43,6 +54,10 @@ skipped_tests=(
     # Tests that may require more set up and are ignored in upstream CI pipelines
     --ignore=tests/test_scenario
     --ignore=tests/test_asyncio/test_scenario
+
+    # Requires more than 1 running sentinel
+    --deselect=tests/test_asyncio/test_sentinel.py::test_sentinel_commands_with_strict_redis_client
+    --deselect=tests/test_sentinel.py::test_sentinel_commands_with_strict_redis_client
 )
 
 valkey_skipped_tests=(

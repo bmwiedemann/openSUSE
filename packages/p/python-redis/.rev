@@ -610,4 +610,12 @@
       grepping for known major versions when adding the needed cli options</comment>
     <requestid>1315971</requestid>
   </revision>
+  <revision rev="49" vrev="1">
+    <srcmd5>cb04a7106f164523442cb8424790a245</srcmd5>
+    <version>8.1.0</version>
+    <time>1796140699</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1401441</requestid>
+  </revision>
 </revisionlist>

@@ -1,7 +1,7 @@
 #
 # spec file for package python-redis
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -32,7 +32,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-redis%{psuffix}
-Version:        7.0.1
+Version:        8.1.0
 Release:        0
 Summary:        Python client for Redis key-value store
 License:        MIT
@@ -42,20 +42,16 @@ Source0:        https://files.pythonhosted.org/packages/source/r/redis/redis-%{v
 Source1:        sentinel.conf
 Source2:        skipped_tests
 Patch0:         increase-test-timeout.patch
-# PATCH-FIX-UPSTREAM Based on gh#redis/redis-py#3830
-Patch1:         remove-mock.patch
 Patch2:         test_add_elem_no_quant.patch
-BuildRequires:  %{python_module async-timeout >= 4.0.2 if %python-base < 3.11.3}
-BuildRequires:  %{python_module base >= 3.7}
+BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module hatchling}
-BuildRequires:  %{python_module numpy}
-BuildRequires:  %{python_module packaging}
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  psmisc
 BuildRequires:  python-rpm-macros
 %if %{with test}
+BuildRequires:  %{python_module numpy}
+BuildRequires:  %{python_module packaging}
 BuildRequires:  %{python_module pybreaker >= 1.4}
 BuildRequires:  %{python_module pytest-asyncio}
 BuildRequires:  %{python_module pytest-cov}
@@ -63,10 +59,12 @@ BuildRequires:  %{python_module pytest-mock}
 BuildRequires:  %{python_module pytest-timeout}
 BuildRequires:  %{python_module redis = %{version}}
 BuildRequires:  %{python_module redis-entraid}
+BuildRequires:  %{python_module xxhash >= 3.6.0}
 BuildRequires:  redis
 %endif
-Requires:       (python-async-timeout >= 4.0.2 if python-base < 3.11.3)
-Recommends:     python-hiredis >= 1.0.0
+Requires:       (python-async-timeout >= 4.0.3 if python-base < 3.11.3)
+Recommends:     python-hiredis >= 3.2.0
+Recommends:     python-xxhash >= 3.6.0
 Recommends:     redis
 BuildArch:      noarch
 %python_subpackages
@@ -79,7 +77,6 @@ The Python interface to the Redis key-value store.
 %ifarch s390x
 %patch -P 0 -p1
 %endif
-%patch -P 1 -p1
 %patch -P 2 -p1
 
 %if %{without test}
