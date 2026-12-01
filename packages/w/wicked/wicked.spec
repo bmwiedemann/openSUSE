@@ -18,7 +18,7 @@
 
 %define		release_prefix  %{?snapshot:%{snapshot}}%{!?snapshot:0}
 Name:           wicked
-Version:        0.6.80
+Version:        0.6.81
 Release:        %{release_prefix}.0.0
 Summary:        Network configuration infrastructure
 License:        GPL-2.0-or-later
@@ -26,7 +26,6 @@ Group:          System/Management
 URL:            https://github.com/openSUSE/wicked
 Source0:        %{name}-%{version}.tar.bz2
 Source1:        wicked-rpmlintrc
-Patch1:         0001-capture-fix-two-OOB-reads-in-ni_capture_inspect_udp.patch
 #
 # Upstream First - openSUSE Build Service Policy:
 #
@@ -44,7 +43,7 @@ BuildRequires:  make
 BuildRequires:  gawk
 %if %{with wicked_devel}
 # libwicked-%%{version}.so shlib package compatible match for wicked-devel
-Provides:       libwicked-0_6_80 = %{version}-%{release}
+Provides:       libwicked-0_6_81 = %{version}-%{release}
 %endif
 # uninstall obsolete libwicked-0-6 (libwicked-0.so.6, wicked < 0.6.60)
 Provides:       libwicked-0-6 = %{version}
@@ -186,6 +185,7 @@ Specification 1.0 and convert it to wicked configuration.
 Summary:        Network configuration infrastructure - systemd service
 Group:          System/Management
 Requires(pre):  %name = %{version}
+Requires(preun): %name = %{version}
 Requires:       sysconfig >= 0.81.0
 Provides:       /sbin/ifup
 Provides:       service(network)
@@ -206,7 +206,7 @@ Summary:        Network configuration infrastructure - Development files
 Group:          Development/Libraries/C and C++
 Requires:       dbus-1-devel
 Requires:       libnl3-devel
-Requires:       libwicked-0_6_80 = %{version}-%{release}
+Requires:       libwicked-0_6_81 = %{version}-%{release}
 
 %description devel
 Wicked is a network configuration infrastructure incorporating a number
@@ -218,7 +218,6 @@ This package provides the wicked development files.
 
 %prep
 %setup
-%autopatch -p1
 
 %build
 test -x ./configure || autoreconf --force --install
@@ -355,6 +354,7 @@ popd
 
 %post service
 %{service_add_post wicked.service}
+%if 0%{?suse_version} < 1600
 # See bnc#843526: presets do not apply for upgrade / are not sufficient
 #                 to handle sysconfig-network|wicked -> wicked migration
 _id=`readlink /etc/systemd/system/network.service 2>/dev/null` || :
@@ -364,6 +364,7 @@ case "${_id##*/}" in
 	/usr/bin/systemctl --force enable wicked.service || :
 ;;
 esac
+%endif
 
 %preun service
 # stop the daemons on removal

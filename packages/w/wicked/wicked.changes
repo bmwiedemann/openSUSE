@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Fri Nov 27 09:11:04 UTC 2026 - Marius Tomaschewski <mt@suse.com>
+
+- Update to version 0.6.81
+  - dhcp6: fix lease expiry on a confirm past renewal time
+    (gh#openSUSE/wicked#1094)
+  - dhcp6: use the packet source address as server address;
+    run `wicked ifdown --release <ifname>` before a downgrade
+    (gh#openSUSE/wicked#1093)
+  - nanny: add missing binding state name (gh#openSUSE/wicked#1092)
+  - nanny: fix hotplug of dependent devices (bsc#1242049,gh#openSUSE/wicked#1090)
+  - make: improve dist and rpmbuild targets (gh#openSUSE/wicked#1091)
+  - testing: fix ifbind.sh option and path handling
+    (gh#openSUSE/wicked#1089)
+  - update: don't defer an already finished job (gh#openSUSE/wicked#1088)
+  - logging: use debug syslog priority for config xml
+    (gh#openSUSE/wicked#1087)
+  - ethtool: introduce an ioctl monitor filter, disable eee by default
+    (gh#openSUSE/wicked#1083)
+  - spec: skip auto-enable migration hook on 16.x, require wicked in
+    wicked-service preun (gh#openSUSE/wicked#1084,gh#openSUSE/wicked#1085)
+  - configure: avoid unnecessary -lanl and -ldl flags
+    (gh#openSUSE/wicked#1081)
+  - dhcp4: resume fsm on link-up while in down state
+    (bsc#1265576,gh#openSUSE/wicked#1080)
+  - capture: fix two OOB reads in ni_capture_inspect_udp_header
+    (bsc#1274627,CVE-2026-71401,CVE-2026-71402,gh#openSUSE/wicked#1079)
+    [- 0001-capture-fix-two-OOB-reads-in-ni_capture_inspect_udp.patch]
+  - client, dracut: fix unused-but-set-variable warnings
+    (gh#openSUSE/wicked#1078)
+
+-------------------------------------------------------------------
 Thu Aug 20 14:20:41 UTC 2026 - Marius Tomaschewski <mt@suse.com>
 
 - Fix two OOB reads in ni_capture_inspect_udp_header and improve:
