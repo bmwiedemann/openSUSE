@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Fri Nov 27 13:06:38 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- update to 5.3.2:
+  * Added official support for Python 3.15.
+  * Support deferred annotations in Python 3.14+ (FunctionMaker
+    copies annotations without evaluating them).
+  * FunctionMaker now preserves positional-only parameters.
+  * Reimplemented getfullargspec on inspect.signature without
+    following __wrapped__.
+  * Preserved each layer of __wrapped__ when stacking decorators
+    or wrapping an already decorated caller.
+  * Generator functions decorated with a generator caller now
+    return the value returned by the caller.
+  * Fixed FunctionMaker.create raising a SyntaxError when
+    signature contains a return annotation.
+  * Fixed dispatch_on error handling when called with an
+    unregistered object() instance or for virtual ancestors of
+    types that cannot be subclassed.
+  * Decorating functools.partial no longer alters the original
+    partial.
+
+-------------------------------------------------------------------
 Sun Jun 14 09:46:50 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 5.3.1:

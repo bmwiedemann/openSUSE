@@ -20,11 +20,10 @@
 #
 %{?sle15_python_module_pythons}
 Name:           python-decorator
-Version:        5.3.1
+Version:        5.3.2
 Release:        0
 Summary:        Decorators for Humans
 License:        BSD-2-Clause
-Group:          Development/Languages/Python
 URL:            https://github.com/micheles/decorator
 Source:         https://files.pythonhosted.org/packages/source/d/decorator/decorator-%{version}.tar.gz
 BuildRequires:  %{python_module pip}
