@@ -896,4 +896,21 @@
   * Updated translations.</comment>
     <requestid>1398104</requestid>
   </revision>
+  <revision rev="69" vrev="1">
+    <srcmd5>861735df9b2001386c7d49e07fb67a53</srcmd5>
+    <version>51.5.0</version>
+    <time>1796140781</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 51.5.0:
+  * [Servers] Anime-Sama (FR): Update
+  * [Servers] Asura Scans (EN): Update
+  * [Servers] Manga Mana (FR): Disabled
+  * [Servers] MangaWorld (IT): Update
+  * [Servers] NHentai (EN//JA/ZH): Update
+  * [Servers] Phenix Scans (FR): Disabled
+  * Updated translations.
+- Rebase convert-to-modern-colorthief.patch.
+- Add AppStream BuildRequires: new depenency for the test suite.</comment>
+    <requestid>1401824</requestid>
+  </revision>
 </revisionlist>

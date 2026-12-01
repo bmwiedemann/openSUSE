@@ -1,8 +1,10 @@
 Index: komikku/komikku/models/database/mangas.py
 ===================================================================
---- komikku.orig/komikku/models/database/mangas.py
-+++ komikku/komikku/models/database/mangas.py
-@@ -13,7 +13,7 @@ from pathlib import Path
+diff --git a/komikku/models/database/mangas.py b/komikku/models/database/mangas.py
+index 7b18d109..f50c9276 100644
+--- a/komikku/models/database/mangas.py
++++ b/komikku/models/database/mangas.py
+@@ -12,7 +12,7 @@ from pathlib import Path
  import shutil
  import time
  
@@ -11,7 +13,7 @@ Index: komikku/komikku/models/database/mangas.py
  from PIL import Image
  from PIL import ImageFilter
  from PIL import ImageStat
-@@ -135,7 +135,7 @@ class Manga:
+@@ -134,7 +134,7 @@ class Manga:
                  if '@define-color' not in data:
                      return data
  
@@ -20,10 +22,10 @@ Index: komikku/komikku/models/database/mangas.py
          if len(palette) != 2:
              # Single color image?
              return None
-Index: komikku/komikku/utils.py
-===================================================================
---- komikku.orig/komikku/utils.py
-+++ komikku/komikku/utils.py
+diff --git a/komikku/utils.py b/komikku/utils.py
+index b76720ed..d7da6998 100644
+--- a/komikku/utils.py
++++ b/komikku/utils.py
 @@ -18,7 +18,7 @@ import re
  import subprocess
  import traceback
@@ -33,14 +35,14 @@ Index: komikku/komikku/utils.py
  import gi
  try:
      from jxlpy import JXLImagePlugin  # noqa: F401
-Index: komikku/requirements.txt
-===================================================================
---- komikku.orig/requirements.txt
-+++ komikku/requirements.txt
-@@ -4,7 +4,7 @@
- 
+diff --git a/requirements.txt b/requirements.txt
+index b180b933..f1a4168e 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -5,7 +5,7 @@
  beautifulsoup4
  brotli >= 1.2.0
+ colorlog
 -colorthief
 +modern_colorthief
  dateparser >= 1.1.6

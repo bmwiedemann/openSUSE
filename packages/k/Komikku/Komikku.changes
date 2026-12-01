@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Nov 30 11:23:56 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 51.5.0:
+  * [Servers] Anime-Sama (FR): Update
+  * [Servers] Asura Scans (EN): Update
+  * [Servers] Manga Mana (FR): Disabled
+  * [Servers] MangaWorld (IT): Update
+  * [Servers] NHentai (EN//JA/ZH): Update
+  * [Servers] Phenix Scans (FR): Disabled
+  * Updated translations.
+- Rebase convert-to-modern-colorthief.patch.
+- Add AppStream BuildRequires: new depenency for the test suite.
+
+-------------------------------------------------------------------
 Tue Nov 17 08:52:38 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 51.4.0:
