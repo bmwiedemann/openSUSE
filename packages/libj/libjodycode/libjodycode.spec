@@ -19,13 +19,15 @@
 %global _lto_cflags %{_lto_cflags} -ffat-lto-objects
 %define c_lib   libjodycode4
 Name:           libjodycode
-Version:        4.1.2
+Version:        4.3
 Release:        0
 Summary:        Shared code used by several utilities written by Jody Bruchon
 License:        MIT
 Group:          Development/Libraries/C and C++
 URL:            https://codeberg.org/jbruchon/libjodycode
 Source0:        https://codeberg.org/jbruchon/libjodycode/archive/v%{version}.tar.gz
+# PATCH-FIX-UPSTREAM -- mvetter@suse.com -- https://github.com/jbruchon/libjodycode/pull/1
+Patch0:         libjodycode-include-errno.patch
 BuildRequires:  gcc
 BuildRequires:  make
 
@@ -48,7 +50,7 @@ Group:          System/Libraries
 libjodycode is a software code library containing code shared among several of the programs written by Jody Bruchon such as imagepile, jdupes, winregfs, and zeromerge. These shared pieces of code were copied between each program as they were updated. As the number of programs increased and keeping these pieces of code synced became more annoying, the decision was made to combine all of them into a single reusable shared library.
 
 %prep
-%setup -q -n %name
+%autosetup -p1 -n %{name}
 
 %build
 %make_build
@@ -61,8 +63,7 @@ libjodycode is a software code library containing code shared among several of t
 
 %files -n %{c_lib}
 %license LICENSE.txt
-%{_libdir}/libjodycode.so.4
-%{_libdir}/libjodycode.so.%{version}
+%{_libdir}/libjodycode.so.*
 
 %files -n libjodycode-devel
 %doc CHANGES.txt README.md

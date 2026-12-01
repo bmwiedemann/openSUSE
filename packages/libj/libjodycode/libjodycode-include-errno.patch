@@ -1,0 +1,12 @@
+https://github.com/jbruchon/libjodycode/pull/1
+
+--- a/size_suffix_funcs.c
++++ b/size_suffix_funcs.c
+@@ -7,6 +7,7 @@
+ #include <stddef.h>
+ #include <stdint.h>
+ #include <inttypes.h>
++#include <errno.h>
+ #include "libjodycode.h"
+ 
+ #define MAX_SIZE_DECIMALS 9

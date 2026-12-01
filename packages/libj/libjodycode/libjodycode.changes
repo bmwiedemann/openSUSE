@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Nov 25 08:19:37 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 4.3:
+  * Add size suffix helpers: jc_int64_to_sizestr, jc_sizestr_to_int64
+  * Add return error codes for new size suffix helper functions
+- Add libjodycode-include-errno.patch
+
+-------------------------------------------------------------------
+Wed Nov 25 08:19:10 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 4.2:
+  * Add jc_read,write,fread,fwrite,fgets,fputs
+  * Add jc_ferror,feof,strerror,utime,chmod
+  * Add jc_strto{l,ll,ul,ull} family
+  * Removed jc_get_errdesc()
+  * Fix lots of issues with error messages and codes
+  * dir.c: fix a logic bug for FindClose()
+  * Fix strneq() for zero-length strings
+  * Fix jc_numeric_strcmp
+  * Fix a minor nttime error
+  * Add init_project.sh to skeleton for easy new project spin-up
+
+-------------------------------------------------------------------
 Sat Apr 18 12:33:41 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 4.1.2:
