@@ -92,4 +92,12 @@ NixOS, FreeBSD and Void all ship 0.2.0, so the tag stands.</comment>
     <comment>Update soapy-airspy to 0.2.1 (printf-format fix, cmake warning cleanup).</comment>
     <requestid>1384069</requestid>
   </revision>
+  <revision rev="10" vrev="2">
+    <srcmd5>8b205bba6e515aa14d81d92eb91363f8</srcmd5>
+    <version>0.2.1</version>
+    <time>1796140741</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401727</requestid>
+  </revision>
 </revisionlist>

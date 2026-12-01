@@ -17,7 +17,7 @@
 #
 
 
-%define soapy_modver 0.8-3
+%define soapy_modver 0.9
 %define soapy_modname soapysdr%{soapy_modver}-module-airspy
 Name:           soapy-airspy
 Version:        0.2.1
