@@ -386,6 +386,7 @@ unsorted:
   - aalto-xml 
   - aalto-xml-javadoc 
   - ab-av1 
+  - abbaye 
   - abcde 
   - abcm2ps 
   - abi-compliance-checker 
@@ -2041,6 +2042,7 @@ unsorted:
   - capstone-doc 
   - carat 
   - cardpeek 
+  - cardsy 
   - cargo 
   - cargo-audit 
   - cargo-audit-advisory-db 
@@ -8806,6 +8808,7 @@ unsorted:
   - iscsi-formula 
   - isl-devel 
   - isl-devel-32bit 
+  - islamic-library 
   - iso-codes-devel 
   - iso-country-flags-png 
   - isorelax 
@@ -9443,6 +9446,7 @@ unsorted:
   - jujutsu 
   - jujutsu-bash-completion 
   - jujutsu-fish-completion 
+  - jujutsu-nushell-completion 
   - jujutsu-zsh-completion 
   - juk 
   - juk-lang 
@@ -11405,7 +11409,7 @@ unsorted:
   - libSingular-devel 
   - libSoQt20 
   - libSoapyOsmoSDR0 
-  - libSoapySDR0_8-3 
+  - libSoapySDR0_9 
   - libSoundTouch1-32bit 
   - libSoundTouchDll1 
   - libStatTimer2 
@@ -13863,9 +13867,9 @@ unsorted:
   - libhydrogen-core-devel 
   - libhyphen0-32bit 
   - libhyprcursor0 
-  - libhyprgraphics5 
+  - libhyprgraphics6 
   - libhyprlang2 
-  - libhyprtoolkit6 
+  - libhyprtoolkit7 
   - libhyprutils13 
   - libhyprwire3 
   - libi2c0 
@@ -13920,6 +13924,8 @@ unsorted:
   - libigfxcmrt7 
   - libigloo-devel 
   - libigloo0 
+  - libigraph-devel 
+  - libigraph4 
   - libiio 
   - libiio-daemon 
   - libiio-devel 
@@ -15947,6 +15953,8 @@ unsorted:
   - librvngabw-0_0-0 
   - librvngabw-devel 
   - librvngabw-devel-doc 
+  - librw-devel 
+  - librw0 
   - librxp0 
   - librxtx2 
   - librygel-core-2_8-0 
@@ -19597,6 +19605,7 @@ unsorted:
   - nagios-theme-switcher 
   - nagios-www 
   - nagios-www-dch 
+  - namaz 
   - namdhinggo-fonts 
   - nano-icinga2 
   - nano-plugin-conky 
@@ -20121,6 +20130,7 @@ unsorted:
   - obs-service-cdi1.65_containers_meta 
   - obs-service-cdi1.66_containers_meta 
   - obs-service-compose_kiwi_description 
+  - obs-service-cpm_cache 
   - obs-service-docker_label_helper 
   - obs-service-download_assets 
   - obs-service-download_files 
@@ -26072,6 +26082,8 @@ unsorted:
   - python313-idle 
   - python313-ifaddr 
   - python313-ifconfig-parser 
+  - python313-igraph 
+  - python313-igraph-devel 
   - python313-igwn-auth-utils 
   - python313-igwn-ligolw 
   - python313-igwn-ligolw-devel 
@@ -27807,6 +27819,7 @@ unsorted:
   - python313-sphinx-sitemap 
   - python313-sphinx-tabs 
   - python313-sphinx-theme-builder 
+  - python313-sphinx-ux-badges 
   - python313-sphinx-version-warning 
   - python313-sphinx_press_theme 
   - python313-sphinx_rtd_theme 
@@ -30194,6 +30207,8 @@ unsorted:
   - python314-idna 
   - python314-ifaddr 
   - python314-ifconfig-parser 
+  - python314-igraph 
+  - python314-igraph-devel 
   - python314-igwn-auth-utils 
   - python314-igwn-ligolw 
   - python314-igwn-ligolw-devel 
@@ -31978,6 +31993,7 @@ unsorted:
   - python314-sphinx-sitemap 
   - python314-sphinx-tabs 
   - python314-sphinx-theme-builder 
+  - python314-sphinx-ux-badges 
   - python314-sphinx-version-warning 
   - python314-sphinx_press_theme 
   - python314-sphinx_rtd_theme 
@@ -33267,6 +33283,7 @@ unsorted:
   - rang-devel 
   - range-v3-devel 
   - ranger 
+  - rankwidth 
   - rapid-photo-downloader 
   - rapid-photo-downloader-lang 
   - rapidcsv-devel 
@@ -33336,6 +33353,8 @@ unsorted:
   - re2j-javadoc 
   - reactive-streams-jvm 
   - reactive-streams-jvm-javadoc 
+  - read-it-later 
+  - read-it-later-lang 
   - read-only-root-fs-volatile 
   - readcd 
   - readline-devel 
