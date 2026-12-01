@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:50:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.60.2 (crosses 1.60.0 and 1.60.1, both
+  GitHub-only with no PyPI sdist):
+  * Open on Cloud: check a local workflow against Comfy Cloud
+    and offer to open it there; Deploy offered for missing
+    models with the Build named; missing models downloadable
+    from the error overlay; Cloud check consent gains Don't
+    ask again
+  * Fetch layer retries idempotent requests on
+    429/502/503/504
+  * Canvas: rich widget nodes re-resolved after an undo
+    reload; widget references to deleted media cleared; grown
+    autogrow groups convert to subgraphs keeping links; Load3D
+    viewer kept across undo; MKV workflow import
+  * Agent: pending questions and approvals shown in the tab
+    title; reply asset previews hardened; chats a truncated
+    thread list did fetch are shown
+  * Corrupt PNG metadata decompression contained; media
+    lightbox no longer trusts preview_url
+  * 1.60.2 backports: empty node-templates file treated as no
+    templates; legacy VideoHelperSuite comment metadata
+    imports; Save As prompts before replacing an unknown
+    server file; cursor-following node cancelled on tab
+    switch
+  * Upstream's Comfy Agent, billing, cloud and website changes
+    in this range are cloud-only and land in source this
+    package does not ship
+  * Vendored DOMPurify 3.4.13 -> 3.4.17 (hardening and
+    IN_PLACE-mode fixes; this build sanitizes in default
+    mode)
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+- No packaging change: setup.py still declares no runtime
+  requirements
+
+-------------------------------------------------------------------
 Wed Nov 25 08:56:18 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.59.15 (backport fixes only on core/1.59):
