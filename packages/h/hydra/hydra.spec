@@ -15,16 +15,14 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-%global git_rev bccaea140e3215aa9c9182da916ca9fb72696b63
-
 Name:           hydra
-Version:        9.7+git20.gbccaea1
+Version:        9.9
 Release:        0
 Summary:        A network logon cracker with support for many different services
 License:        AGPL-3.0-only
 Group:          Productivity/Networking/Diagnostic
 URL:            https://github.com/vanhauser-thc/thc-hydra
-Source0:        https://github.com/vanhauser-thc/thc-hydra/archive/%{git_rev}/%{name}-%{version}.tar.gz
+Source0:        https://github.com/vanhauser-thc/thc-hydra/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  desktop-file-utils
@@ -38,10 +36,12 @@ BuildRequires:  pkgconfig(libgcrypt)
 BuildRequires:  pkgconfig(libidn)
 BuildRequires:  pkgconfig(libmariadb)
 BuildRequires:  pkgconfig(libmemcached)
+BuildRequires:  pkgconfig(libpcre2-8)
 BuildRequires:  pkgconfig(libpq)
 BuildRequires:  pkgconfig(libssh)
 BuildRequires:  pkgconfig(libsvn_client)
 BuildRequires:  pkgconfig(ncurses)
+BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(smbclient)
 %if 0%{?suse_version} > 1600
 BuildRequires:  bson-devel
@@ -71,7 +71,11 @@ Requires:       hydra = %{version}-%{release}
 XHydra is a GTK graphical frontend for the Hydra network login cracker.
 
 %prep
-%autosetup -n thc-%{name}-%{git_rev} -p1
+%autosetup -n thc-%{name}-%{version} -p1
+
+# Drop the hardcoded _FORTIFY_SOURCE=2, it clashes with the value
+# from the distribution build flags
+sed -i 's/ -D_FORTIFY_SOURCE=2//' configure
 
 %build
 %configure --fhs DATADIR=/share/hydra

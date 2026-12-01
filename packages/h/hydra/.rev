@@ -136,4 +136,31 @@ Binary file hydra-9.7.tar.gz (revision 4) deleted</comment>
 - Update to version 9.7+git20.gbccaea1:</comment>
     <requestid>1374768</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>af764d6261fcec97d8aba3ecc6d017c2</srcmd5>
+    <version>9.9</version>
+    <time>1796140758</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 9.9:
+  * Many security fixes: hydra.restore deserialization validation,
+    output/restore files opened 0600 with O_NOFOLLOW,
+    async-signal-safe signal handlers, and numerous module buffer
+    overflow and NULL dereference fixes
+  * NTLM encoding vulnerability fixes
+  * http-form: clear cookies and drop Authorization header on
+    cross-host redirects, clearer error for malformed h=/H= headers
+  * ssh: warn at runtime if libssh is older than 0.10.6
+    (CVE-2025-4877)
+  * ftp: report servers that require TLS
+  * dpl4hydra: switch to HTTPS and sanitize VENDOR
+  * hydra-wizard.sh: build a properly quoted argument array
+  * Full changelog at /usr/share/doc/packages/hydra/CHANGES
+- Switch from a git snapshot to the upstream release tarball.
+- Add explicit BuildRequires for openssl and pcre2, which configure
+  checks for directly.
+- Drop the hardcoded -D_FORTIFY_SOURCE=2 from configure, to fix the
+  &quot;_FORTIFY_SOURCE redefined&quot; warnings and use the distribution
+  build flags.</comment>
+    <requestid>1401775</requestid>
+  </revision>
 </revisionlist>

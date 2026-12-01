@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Mon Nov 30 00:00:00 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 9.9:
+  * Many security fixes: hydra.restore deserialization validation,
+    output/restore files opened 0600 with O_NOFOLLOW,
+    async-signal-safe signal handlers, and numerous module buffer
+    overflow and NULL dereference fixes
+  * NTLM encoding vulnerability fixes
+  * http-form: clear cookies and drop Authorization header on
+    cross-host redirects, clearer error for malformed h=/H= headers
+  * ssh: warn at runtime if libssh is older than 0.10.6
+    (CVE-2025-4877)
+  * ftp: report servers that require TLS
+  * dpl4hydra: switch to HTTPS and sanitize VENDOR
+  * hydra-wizard.sh: build a properly quoted argument array
+  * Full changelog at /usr/share/doc/packages/hydra/CHANGES
+- Switch from a git snapshot to the upstream release tarball.
+- Add explicit BuildRequires for openssl and pcre2, which configure
+  checks for directly.
+- Drop the hardcoded -D_FORTIFY_SOURCE=2 from configure, to fix the
+  "_FORTIFY_SOURCE redefined" warnings and use the distribution
+  build flags.
+
+-------------------------------------------------------------------
 Mon Aug 31 00:00:00 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
 
 - Split the GTK frontend into the xhydra subpackage so that the
