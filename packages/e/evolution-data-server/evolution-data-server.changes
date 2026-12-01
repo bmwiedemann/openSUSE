@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Fri Nov 27 09:47:55 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 3.62.2:
+  * Miscellaneous: WebDAV: Add option to not use sync-collection extension
+  * Bugs fixed:
+    + Calendar: Limit which local files are inlined in components
+    + test-cal-cache-search: Correct time value
+    + Camel: Use locale-independent case conversion for protocol data
+    + Maildir: Support the ‘P’ (passed/forwarded) flag in file names
+    + Correct Camel installed tests
+    + Address book: Notify views about every bulk-modified contact
+    + ECache: Fix double free of objects_stmt in e_cache_init_tables() in error
+      path
+    + ECalBackendFile: Remove the save idle before saving in dispose
+    + ECalBackendFile: Fix a possible use-after-free in the custom file monitor
+      handler
+    + Camel: Use CRLF in MIME parts data
+  * Updated translations.
+- Drop evolution-data-server-camel-installed-tests.patch: fixed upstream.
+
+-------------------------------------------------------------------
 Thu Nov 26 06:21:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Replace evolution-data-server-camel-installed-tests.patch with

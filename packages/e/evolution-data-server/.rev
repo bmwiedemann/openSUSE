@@ -2614,4 +2614,28 @@ New stable rel</comment>
   patch when updating to 3.62.2.</comment>
     <requestid>1400762</requestid>
   </revision>
+  <revision rev="280" vrev="1">
+    <srcmd5>2080eb605a9526aec90d815cc18efce5</srcmd5>
+    <version>3.62.2</version>
+    <time>1796140710</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.62.2:
+  * Miscellaneous: WebDAV: Add option to not use sync-collection extension
+  * Bugs fixed:
+    + Calendar: Limit which local files are inlined in components
+    + test-cal-cache-search: Correct time value
+    + Camel: Use locale-independent case conversion for protocol data
+    + Maildir: Support the ‘P’ (passed/forwarded) flag in file names
+    + Correct Camel installed tests
+    + Address book: Notify views about every bulk-modified contact
+    + ECache: Fix double free of objects_stmt in e_cache_init_tables() in error
+      path
+    + ECalBackendFile: Remove the save idle before saving in dispose
+    + ECalBackendFile: Fix a possible use-after-free in the custom file monitor
+      handler
+    + Camel: Use CRLF in MIME parts data
+  * Updated translations.
+- Drop evolution-data-server-camel-installed-tests.patch: fixed upstream.</comment>
+    <requestid>1401571</requestid>
+  </revision>
 </revisionlist>
