@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Nov 25 15:02:02 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.de>
+
+- Add blender-cmake-4.5.patch to make it compile with new cmake-4.5
+
+-------------------------------------------------------------------
 Fri Nov 13 20:42:18 UTC 2026 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
 - BuildRequires: sse2neon-devel to fix aarch64 build

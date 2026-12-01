@@ -139,6 +139,7 @@ Patch2:         octree-missing-fstream.patch
 Patch3:         assert.patch
 # PATCH-FIX-UPSTREAM - fix linking with system audaspace
 Patch4:         daf9b2ba60305497684412bf864e7de2f9a467e3.patch
+Patch5:         blender-cmake-4.5.patch
 BuildRequires:  %{py3pkg}-devel
 BuildRequires:  %{py3pkg}-numpy-devel
 BuildRequires:  %{py3pkg}-requests
