@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Nov 29 15:08:58 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
+
+- update to version 0.13.5:
+  * typing: Type hints for pyright
+  * fix: Avoid certain charsets when decoding untrusted input
+
+-------------------------------------------------------------------
 Mon Aug 11 14:01:21 UTC 2025 - Markéta Machová <mmachova@suse.com>
 
 - Make the libalternatives transition conditional
