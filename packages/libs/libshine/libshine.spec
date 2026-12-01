@@ -1,7 +1,7 @@
 #
 # spec file for package libshine
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,16 +17,15 @@
 
 
 %define oname   shine
-%define libver  3
+%define libver  4
 Name:           libshine
-Version:        3.1.1
+Version:        4.0.0
 Release:        0
 Summary:        MP3 encoding library
 License:        LGPL-2.0-only
 Group:          System/Libraries
 URL:            https://github.com/toots/shine
-Source0:        https://github.com/toots/shine/releases/download/%{version}/%{oname}-%{version}.tar.gz
-Patch1:         libshine-gcc15-fixes.patch
+Source0:        %{url}/releases/download/%{version}/%{oname}-%{version}.tar.gz
 BuildRequires:  pkgconfig
 
 %description
@@ -90,6 +89,7 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %doc ChangeLog README.md README.old
 %dir %{_includedir}/%{oname}
 %{_includedir}/%{oname}/layer3.h
+%{_includedir}/%{oname}/shine.h
 %{_libdir}/%{name}.so
 %{_libdir}/pkgconfig/%{oname}.pc
 
