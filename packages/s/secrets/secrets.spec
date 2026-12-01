@@ -23,13 +23,14 @@
 %define         psuffix %nil
 %endif
 Name:           secrets%{psuffix}
-Version:        14.1
+Version:        14.2
 Release:        0
 Summary:        A password manager for GNOME
 License:        GPL-3.0-only
 URL:            https://gitlab.gnome.org/World/secrets
 Source0:        secrets-%{version}.tar.xz
 Patch0:         fix-test.patch
+Patch1:         secrets-metainfo.patch
 BuildRequires:  appstream-glib
 BuildRequires:  desktop-file-utils
 BuildRequires:  meson >= 0.64.0
