@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Mon Nov 30 14:40:20 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.2.26
+  New Features
+  * add a mips64->aarch64 dynamic recompiler.
+  * add a ppc32->aarch64 dynamic recompiler.
+  * add arm64 recompilers to stable.
+  Bug Fixes
+  * Fix CVE-2022-47012: uninitialized error buffer in gen_eth_init.
+  * arm64 recompiler optimizations and fixes.
+  * arm64 recompiler work.
+
+-------------------------------------------------------------------
 Sun Sep 13 06:42:50 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2.2.25
