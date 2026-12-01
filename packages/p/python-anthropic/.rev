@@ -420,4 +420,12 @@ claude-sonnet-4-5 is deprecated. No new dependencies.
     <comment>Update python-anthropic to 2.14.0: Google-managed data controls, proxy/trust_env fix, enum docs.</comment>
     <requestid>1400521</requestid>
   </revision>
+  <revision rev="40" vrev="1">
+    <srcmd5>b3b22698302d9a7ccc903b8579b3d76f</srcmd5>
+    <version>2.15.0</version>
+    <time>1796140804</time>
+    <user>anag_factory</user>
+    <comment>Update python-anthropic to 2.15.0: Admin API additions, credential-refresh fixes, retired Sonnet 4.5 removal.</comment>
+    <requestid>1401866</requestid>
+  </revision>
 </revisionlist>

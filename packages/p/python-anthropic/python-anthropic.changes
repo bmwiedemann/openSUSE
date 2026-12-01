@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:48:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.15.0:
+  * API: add api_key_requester_unconfirmed error code to Admin;
+    add cost report size limit errors and user_profile_cleared
+    for workspace updates
+  * Fix credentials refresh after a 401 even if a hook changes the
+    Authorization header, also dropping the cached token with
+    max_retries=0; stop processes sharing one login from refreshing
+    each other's tokens in a loop; tighten argument checks in
+    structured output helpers
+  * Remove retired Claude Sonnet 4.5 models; clarify fast mode beta
+    header and compliance review policy category docs
+
+-------------------------------------------------------------------
 Wed Nov 25 08:55:59 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.14.0:
