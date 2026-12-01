@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Nov 26 10:54:18 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit and integration tests with --enable-cmocka
+  and make check, using softhsm as the software token. Add the
+  test-only BuildRequires libcmocka-devel, softhsm, openssl and xxd.
+  test-pkcs11-tool-test-threads.sh self-skips (no smartcard reader).
+  The tests are enabled for Tumbleweed and Leap 16 and newer only.
+
+-------------------------------------------------------------------
 Thu Jun 11 11:40:26 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - added patches

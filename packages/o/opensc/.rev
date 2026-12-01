@@ -518,4 +518,12 @@
     <comment>CVE-2026-10275, [bsc#1267246], (CVE-2026-40528, [bsc#1266963]) (forwarded request 1358723 from pgajdos)</comment>
     <requestid>1359045</requestid>
   </revision>
+  <revision rev="66" vrev="3">
+    <srcmd5>f0725e4c612b056ecd23f729d24b3027</srcmd5>
+    <version>0.27.1</version>
+    <time>1796140727</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401707</requestid>
+  </revision>
 </revisionlist>

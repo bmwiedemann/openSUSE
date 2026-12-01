@@ -23,7 +23,6 @@ Version:        0.27.1
 Release:        0
 Summary:        Smart Card Utilities
 License:        LGPL-2.1-or-later
-Group:          Productivity/Security
 URL:            https://github.com/OpenSC/OpenSC/wiki
 Source:         https://github.com/OpenSC/OpenSC/releases/download/%{version}/%{name}-%{version}.tar.gz
 Source1:        baselibs.conf
@@ -39,15 +38,22 @@ BuildRequires:  automake
 BuildRequires:  docbook-xsl-stylesheets
 BuildRequires:  libxslt
 BuildRequires:  pkgconfig
-BuildRequires:  readline-devel
-BuildRequires:  zlib-devel
 BuildRequires:  pkgconfig(bash-completion)
-BuildRequires:  pkgconfig(libeac)  >= 0.9
+BuildRequires:  pkgconfig(libeac) >= 0.9
 BuildRequires:  pkgconfig(libpcsclite) >= 1.8.22
 BuildRequires:  pkgconfig(openssl) >= 1.0.1
+BuildRequires:  pkgconfig(zlib)
+# readline-devel in Leap 15.6 ships no readline.pc or history.pc
+BuildRequires:  readline-devel
 Requires:       pcsc-lite
 # There is no more devel package.
 Obsoletes:      opensc-devel < %{version}
+%if 0%{?suse_version} > 1500
+BuildRequires:  openssl
+BuildRequires:  softhsm
+BuildRequires:  xxd
+BuildRequires:  pkgconfig(cmocka)
+%endif
 
 %description
 OpenSC provides a set of utilities to access smart cards. It mainly
@@ -66,7 +72,6 @@ may require third party proprietary software.
 
 %package bash-completion
 Summary:        Bash Completion for %{name}
-Group:          Productivity/Security
 Requires:       %{name} = %{version}
 Requires:       bash-completion
 Supplements:    (%{name} and bash-completion)
@@ -84,8 +89,19 @@ Bash completion script for %{name}.
   --docdir=%{_docdir}/%{name} \
   --disable-static \
   --enable-doc \
+%if 0%{?suse_version} > 1500
+  --enable-cmocka \
+%endif
   --disable-silent-rules
 %make_build
+
+%if 0%{?suse_version} > 1500
+%check
+# Upstream does not probe the library pkcs11 directory; set P11LIB so
+# the softhsm tests also run on 32-bit builds.
+export P11LIB=%{_libdir}/pkcs11/libsofthsm2.so
+%make_build check
+%endif
 
 %install
 %make_install
