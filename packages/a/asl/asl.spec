@@ -16,7 +16,7 @@
 #
 
 
-%define rev 317
+%define rev 318
 Name:           asl
 Version:        1.42_bld%{rev}
 Release:        0

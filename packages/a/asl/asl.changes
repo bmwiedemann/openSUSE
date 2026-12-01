@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Nov 30 21:44:11 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 142-bld318
+  Bugfix
+  * Correct a couple of spelling and formatting errors in manual
+    pages.
+  * Nameless symbols within a macro body may only resolve to
+    nameless symbols in same body.
+  Addition
+  * Add -dateformat and -timeformat command line options.
+
+-------------------------------------------------------------------
 Tue Nov 24 05:45:57 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 142-bld317
