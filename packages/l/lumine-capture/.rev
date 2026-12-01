@@ -7,4 +7,12 @@
     <comment>New package lumine-capture 0.3.0: screenshot and annotation tool for Wayland with built-in offline OCR. Upstream author submitting. Builds against system onnxruntime, crates vendored via obs-service-cargo.</comment>
     <requestid>1393889</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>e38c7cbdf43c5b3e41eb9d1b0db35b9c</srcmd5>
+    <version>0.5.1</version>
+    <time>1796140787</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.5.1</comment>
+    <requestid>1401840</requestid>
+  </revision>
 </revisionlist>

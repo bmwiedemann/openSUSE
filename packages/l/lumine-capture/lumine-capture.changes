@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Tue Dec  1 08:40:30 UTC 2026 - Netflate <netflate@gmail.com>
+
+- Update to 0.5.1:
+  * Fix capture on sway, wayfire, labwc and other wlroots compositors
+  * Fix lag when dragging a selection
+  * GNOME: the extension closes the Activities overview before capture
+  * back key: closes popovers, ends text edits, returns from drawing
+    tools to the selection tool
+
+-------------------------------------------------------------------
+Sat Nov 28 08:00:00 UTC 2026 - Netflate <netflate@gmail.com>
+
+- Update to 0.5.0:
+  * GNOME support, with an optional GNOME Shell extension
+  * Window selection: hover a window and click to capture it
+  * Active window capture (-w) on COSMIC, Hyprland and niri
+  * OCR: Devanagari, Tamil, Telugu and Hebrew models
+  * Selection size label, L brings back the last region
+  * Fix build with newer cargo (ort 2.0.0-rc.15)
+- Ship the GNOME Shell extension
+
+-------------------------------------------------------------------
+Mon Nov 16 04:00:00 UTC 2026 - Netflate <netflate@gmail.com>
+
+- Update to 0.4.0:
+  * Scrolling capture: scroll a page and get one long screenshot
+  * Editor window for pictures bigger than the screen (--edit)
+  * Save as PNG, WebP, AVIF or JPEG (-F, file_format)
+  * Pin: zoom with the wheel, opacity with Ctrl+wheel
+  * Color picker without the editor (-p)
+  * Input methods in the text tool (text-input-v3)
+  * Sharp UI on fractional scaling
+  * OCR fixes for small selections and lookalike letters
+- Build with nasm for faster AVIF encoding
+
+-------------------------------------------------------------------
 Tue Oct 20 12:00:00 UTC 2026 - Netflate <netflate@gmail.com>
 
 - Initial package, version 0.3.0
