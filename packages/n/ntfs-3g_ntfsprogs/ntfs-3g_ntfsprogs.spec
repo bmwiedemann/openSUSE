@@ -16,19 +16,19 @@
 #
 
 
-%define sover 91
+%define sover 92
 %if 0%{?suse_version} >= 1550
 %define sbindir %{_sbindir}
 %else
 %define sbindir /sbin
 %endif
 Name:           ntfs-3g_ntfsprogs
-Version:        2026.9.28
+Version:        2026.11.30
 Release:        0
 Summary:        NTFS Support in Userspace
 License:        GPL-2.0-or-later
 URL:            https://github.com/tuxera/ntfs-3g/
-Source:         https://tuxera.com/opensource/%{name}-%{version}.tgz
+Source:         https://www.tuxera.com/opensource/%{name}-%{version}.tgz
 BuildRequires:  gcc
 BuildRequires:  gnutls-devel
 BuildRequires:  make
@@ -84,7 +84,7 @@ Summary:        NTFS Utilities
 License:        GPL-2.0-or-later
 
 %description -n ntfsprogs
-The ntfsprogs includes utilities for doing all required tasks to NTFS
+The ntfsprogs package includes utilities for doing all required tasks to NTFS
 partitions. In general, just run a utility without any command line
 options to display the version number and usage syntax.
 
@@ -93,12 +93,16 @@ Summary:        NTFS Utilities which can damage your filesystem such that Window
 License:        GPL-2.0-or-later
 
 %description -n ntfsprogs-extra
-These are programs which are considered non-functional or only test-oriented.  They are kept in the source
-tarball so that volunteers can capitalize on them for improvement.
+These are programs which are considered non-functional or only test-oriented.
+They are kept in the source tarball so that volunteers can capitalize on them
+for improvement.
 
-In particular ntfsck is just a place holder.  Distributions are expected not to recommend inserting a positive value in the last field of %{_sysconfdir}/fstab for ntfs partitions.
+In particular ntfsck is just a placeholder.  Distributions are expected not to
+recommend inserting a positive value in the last field of %{_sysconfdir}/fstab
+for ntfs partitions.
 
-They have been orphaned for ten years and are unlikely to be upgraded (except ntfsfallocate, if there is some demand).
+They have been orphaned for ten years and are unlikely to be upgraded (except
+ntfsfallocate, if there is some demand).
 
 %prep
 %autosetup -n ntfs-3g-%{version} -p1
@@ -134,8 +138,7 @@ src/ntfs-3g.probe --readonly  $TESTFS
 src/ntfs-3g.probe --readwrite $TESTFS
 rm -v $TESTFS
 
-%post -n libntfs-3g%{sover} -p /sbin/ldconfig
-%postun -n libntfs-3g%{sover} -p /sbin/ldconfig
+%ldconfig_scriptlets -n libntfs-3g%{sover}
 
 %files -n ntfs-3g
 %doc AUTHORS ChangeLog CREDITS NEWS README

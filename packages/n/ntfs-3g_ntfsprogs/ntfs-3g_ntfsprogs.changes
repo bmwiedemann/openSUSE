@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Nov 30 09:45:15 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 2026.11.30 (bsc#1291822):
+  * Fix build regression when configured with `--enable-xattr-
+    mappings`.
+  * If you have an unpatched security issue to report for
+    `ntfs-3g`, then please follow the process outlined here:
+- update to 2026.11.23:
+  * Various fixes for security issues and non-security bugs.
+  * Fixes for many common compiler warnings.
+  * Support for recent versions of libfuse.
+  * In addition to the **NTFS-3G** team, we'd like to thank
+    Andres Berbescu, Elias Hasas, hextheshadow, Vivek Parikh,
+    Hafiz Farhad, Joshua Smith, Jérémy Jean, Jay Vadayath, Nozomi
+    Labs and Nguyen Dinh Hai for reporting bugs that were fixed
+    in this release.
+  * If you have an unpatched security issue to report for
+    `ntfs-3g`, then please follow the process outlined here:
+  * https://www.tuxera.com/security-advisories/
+
+-------------------------------------------------------------------
 Sun Oct 18 05:38:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2026.9.28 (including the 2026.9.18 security
@@ -95,7 +116,7 @@ Tue Jul 14 14:26:30 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
 -------------------------------------------------------------------
 Sat May  9 17:24:12 UTC 2026 - Martin Schreiner <martin.schreiner@suse.com>
 
-- Remove last remnants of update-alternatives. 
+- Remove last remnants of update-alternatives.
 
 -------------------------------------------------------------------
 Fri Apr 17 22:20:45 UTC 2026 - Scott Reeves <sreeves@suse.com>
@@ -136,8 +157,8 @@ Sun May 29 19:51:01 UTC 2022 - Dirk Müller <dmueller@suse.com>
   * Improved defence against improper use of options
   * Updated the documentation
   * CVE-2022-30783, CVE-2022-30785, CVE-2022-30787
-  * CVE-2021-46790, CVE-2022-30784, CVE-2022-30786, 
-  * CVE-2022-30788, CVE-2022-30789 
+  * CVE-2021-46790, CVE-2022-30784, CVE-2022-30786,
+  * CVE-2022-30788, CVE-2022-30789
 
 -------------------------------------------------------------------
 Tue Aug 31 14:59:59 UTC 2021 - Michael Gorse <mgorse@suse.com>
@@ -304,7 +325,7 @@ Thu Jan  1 22:16:09 UTC 2015 - meissner@suse.com
 -------------------------------------------------------------------
 Tue Nov 18 22:18:43 UTC 2014 - crrodriguez@opensuse.org
 
-- Enable ACL support 
+- Enable ACL support
 - Buildrequire libuuid-devel and hwinfo-devel, silences build warning
   about the need of that libraries.
 
@@ -361,12 +382,12 @@ Mon May 20 02:40:34 UTC 2013 - Greg.Freemyer@gmail.com
 -------------------------------------------------------------------
 Mon Apr 15 13:32:48 UTC 2013 - idonmez@suse.com
 
-- Add Source URL, see https://en.opensuse.org/SourceUrls 
+- Add Source URL, see https://en.opensuse.org/SourceUrls
 
 -------------------------------------------------------------------
 Thu Jan 31 21:04:14 UTC 2013 - badshah400@gmail.com
 
-- Add ntfs-3g_ntfsprogs-use-caution-with-fastboot.patch to 
+- Add ntfs-3g_ntfsprogs-use-caution-with-fastboot.patch to
   prevent partitions with metadata cached in Windows (when
   FastBoot is enabled) from being mounted; patch taken from
   upstream git and rebased (bnc#798337 / rh#859373).
@@ -700,7 +721,7 @@ Mon Dec  7 13:17:33 CET 2009 - vuntz@opensuse.org
 -------------------------------------------------------------------
 Thu Oct 29 18:00:09 UTC 2009 - crrodriguez@opensuse.org
 
-- fix buggy calls to update-alternatives part of [bnc#544199] 
+- fix buggy calls to update-alternatives part of [bnc#544199]
 
 -------------------------------------------------------------------
 Sat May  9 14:11:34 CEST 2009 - crrodriguez@suse.de
@@ -717,7 +738,7 @@ Tue Apr  7 20:35:37 CEST 2009 - vuntz@novell.com
     enabled.
   + Fix: Volume could be potentially corrupted or the driver
     crashed after a partial write or hardware error.
-  + Fix: The driver could crash handling highly fragmented files. 
+  + Fix: The driver could crash handling highly fragmented files.
 
 -------------------------------------------------------------------
 Fri Mar 27 11:04:42 CET 2009 - vuntz@novell.com
@@ -745,7 +766,7 @@ Fri Mar 27 11:04:42 CET 2009 - vuntz@novell.com
   + Change: Improved volume consistency and recovery if the storage
     device was unsafely detached or powered down.
   + Change: Less disk space usage.
-  + New: The version/-V command line option has been added. 
+  + New: The version/-V command line option has been added.
 - Use makeinstall
 
 -------------------------------------------------------------------
@@ -768,7 +789,7 @@ Thu Feb 12 02:31:27 CET 2009 - vuntz@novell.com
     on Linux.
   + A volume having unclean journal file is recovered and mounted
     by default. The 'norecover' mount option can be used to disable
-    this behavior. 
+    this behavior.
 
 -------------------------------------------------------------------
 Sun Feb  1 18:10:44 EST 2009 - mboman@suse.de
@@ -806,7 +827,7 @@ Mon Jan 05 17:30:48 CET 2009 - mboman@suse.de
 Mon Oct 27 17:30:48 CET 2008 - ro@suse.de
 
 - changed flavored requires to a simple PreReq
-  (the former are not really supported by all tools) 
+  (the former are not really supported by all tools)
 
 -------------------------------------------------------------------
 Mon Oct 27 16:54:28 CET 2008 - vuntz@novell.com
@@ -834,7 +855,7 @@ Wed Oct 22 14:14:56 CEST 2008 -  vuntz@novell.com
   + Change: No external dependency on librt anymore when internal
     FUSE is used (default on Linux).
   + Change: The default compiler is gcc.
-  + Change: Internal FUSE further shrank by 10%. 
+  + Change: Internal FUSE further shrank by 10%.
 - Use update-alternatives to provide /sbin/mount.ntfs and the
   relevant man page, /usr/share/man/man8/mount.ntfs.8.gz.
 - Add volume.policy.mount_filesystem to the fdi file, since it's
@@ -849,7 +870,7 @@ Wed Oct 22 14:14:56 CEST 2008 -  vuntz@novell.com
 -------------------------------------------------------------------
 Wed Oct 15 13:13:22 CEST 2008 - dkukawka@suse.de
 
-- Added fdi file for ntfs-3g. For more info, read comments in the 
+- Added fdi file for ntfs-3g. For more info, read comments in the
   new file.
 
 -------------------------------------------------------------------
@@ -897,7 +918,7 @@ Wed Mar 19 18:10:39 CET 2008 - bk@suse.de
   - Fix: unprivileged mount failed if user had rights for everything
     except the FUSE device file.
   - Fix: the 'dev' and 'suid' mount options weren't useable before
-  - Change from ENOTEMPTY to EEXIST on rmdir of non-empty directories 
+  - Change from ENOTEMPTY to EEXIST on rmdir of non-empty directories
 
 -------------------------------------------------------------------
 Mon Mar  3 19:14:18 CET 2008 - bk@suse.de
@@ -933,7 +954,7 @@ Wed Sep 26 14:22:32 CEST 2007 - bk@suse.de
 Thu Sep 13 17:00:18 CEST 2007 - bk@suse.de
 
 - Update to version 1.913
-  - Fix too rigid hibernation check which unneccesarily refused mount 
+  - Fix too rigid hibernation check which unneccesarily refused mount
   - Free disk space calculation was highly CPU intensive during writes.
     This could reduce write performance severely, especially for huge
     volumes if a file manager or desktop applet regularly polled for
@@ -946,12 +967,12 @@ Thu Sep 13 17:00:18 CEST 2007 - bk@suse.de
     after the creation of many thousands of other files. Previous disk
     space defragmentation is highly adviced for the best possible speed.
     File level defragmentation is not enough.
-  - improved concurrent write performance. 
+  - improved concurrent write performance.
 
 -------------------------------------------------------------------
 Mon Aug 27 13:10:58 CEST 2007 - bk@suse.de
 
-- Update to version 1.826: 
+- Update to version 1.826:
   * fix: utime() also updated the timestamp of the parent directory
   * fix: ignore the "volume dirty" bit because its real meaning is
     "check the volume". The fact of the real dirtiness is stored in
@@ -961,7 +982,7 @@ Mon Aug 27 13:10:58 CEST 2007 - bk@suse.de
 -------------------------------------------------------------------
 Fri Aug 10 17:14:42 CEST 2007 - bk@suse.de
 
-- Update to version 1.810: 
+- Update to version 1.810:
   fix: file rename changed the modification time of some files which
        prevented tools like rsync from preserving the timestamp
   fix: unmount (fusermount -u) was denied for an unprivileged user
@@ -974,7 +995,7 @@ Fri Aug 10 17:14:42 CEST 2007 - bk@suse.de
   fix: permissions checking was turned on if umask, fmask and dmask
        was set to the default 000 value.
   change: manual update, added Windows filename compatibility section
-  change: lots of logging improvements 
+  change: lots of logging improvements
 
 -------------------------------------------------------------------
 Thu Jul 26 21:05:44 CEST 2007 - coolo@suse.de
@@ -986,7 +1007,7 @@ Fri Jul 13 15:56:16 CEST 2007 - bk@suse.de
 
 - Update to version 1.710:
   change: more troubleshooting hints if a volume can't be mounted
-  change: logging improvements 
+  change: logging improvements
   fix: move, rename and hard link could return "input/output error"
   fix: very rare, recoverable directory corruption
 - Do not obsolete ntfsprogs-fuse and do not provide mount.ntfs
@@ -1002,9 +1023,9 @@ Tue Jul  3 17:43:16 CEST 2007 - bk@suse.de
   fix: any kind of file size change failure returned "Operation not permitted"
   fix: a file close failure was not always reported
   fix: an unmount failure was not always reported
-  fix: if the $MFT Bitmap wasn't up-to-date file creation always gave "Input/output error" 
+  fix: if the $MFT Bitmap wasn't up-to-date file creation always gave "Input/output error"
   fix: converting very long file names to Unicode may have failed
-  fix: syslog messages didn't show the low level error detail  
+  fix: syslog messages didn't show the low level error detail
 
 -------------------------------------------------------------------
 Wed Jun  6 12:33:59 CEST 2007 - bk@suse.de

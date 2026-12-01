@@ -305,4 +305,41 @@ Please forward to 12.3</comment>
     <comment>1</comment>
     <requestid>1385996</requestid>
   </revision>
+  <revision rev="39" vrev="1">
+    <srcmd5>ab4e1df1149affc7d1df9717a490b395</srcmd5>
+    <version>2026.11.30</version>
+    <time>1796141956</time>
+    <user>anag_factory</user>
+    <comment>- update to 2026.11.30 (bsc#1291822):
+  * Fix build regression when configured with `--enable-xattr-
+    mappings`.
+  * If you have an unpatched security issue to report for
+    `ntfs-3g`, then please follow the process outlined here:
+- update to 2026.11.23:
+  * Various fixes for security issues and non-security bugs.
+  * Fixes for many common compiler warnings.
+  * Support for recent versions of libfuse.
+  * In addition to the **NTFS-3G** team, we'd like to thank
+    Andres Berbescu, Elias Hasas, hextheshadow, Vivek Parikh,
+    Hafiz Farhad, Joshua Smith, Jérémy Jean, Jay Vadayath, Nozomi
+    Labs and Nguyen Dinh Hai for reporting bugs that were fixed
+    in this release.
+  * If you have an unpatched security issue to report for
+    `ntfs-3g`, then please follow the process outlined here:
+  * https://www.tuxera.com/security-advisories/
+
+- Remove last remnants of update-alternatives.
+  * CVE-2021-46790, CVE-2022-30784, CVE-2022-30786,
+  * CVE-2022-30788, CVE-2022-30789
+- Enable ACL support
+- Add Source URL, see https://en.opensuse.org/SourceUrls
+- Add ntfs-3g_ntfsprogs-use-caution-with-fastboot.patch to
+- fix buggy calls to update-alternatives part of [bnc#544199]
+  + Fix: The driver could crash handling highly fragmented files.
+  + New: The version/-V command line option has been added.
+    this behavior.
+  (the former are not really supported by all tools)
+  + Change: Internal FUSE further shrank by 10%.</comment>
+    <requestid>1401730</requestid>
+  </revision>
 </revisionlist>
