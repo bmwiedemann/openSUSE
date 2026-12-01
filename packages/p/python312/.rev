@@ -2304,4 +2304,28 @@ CVE-2026-3276-On2-unicodedata-normalize.patch
   CVE-2026-116566-getaddrinfo-null-bytes.patch</comment>
     <requestid>1400212</requestid>
   </revision>
+  <revision rev="59" vrev="3">
+    <srcmd5>08995725f091c876da42bea8f4342039</srcmd5>
+    <version>3.12.16</version>
+    <time>1796140670</time>
+    <user>anag_factory</user>
+    <comment>Fixes for multiple CVEs (bsc#1290431, bsc#1290435, bsc#1290439, bsc#1290433)
+
+- CVE-2026-115791: Prevent shadowing stdlib in
+  gzip/tarfile/zipfile CLI (bsc#1290431)
+  CVE-2026-115791-prevent-shadowing-stdlib.patch
+
+- CVE-2026-19552: Check hostname in ssl.get_server_certificate
+  with custom ca_certs (bsc#1290435)
+  CVE-2026-19552-ssl-check-hostname.patch
+
+- CVE-2026-16052: Refuse ';' in all cookie attributes except
+  Comment (bsc#1290439)
+  CVE-2026-16052-cookies-refuse-semicolon.patch
+
+- CVE-2026-124249: Check cookie policy before deleting expired
+  cookies in http.cookiejar (bsc#1290433)
+  CVE-2026-124249-cookiejar-delete-expired.patch</comment>
+    <requestid>1401357</requestid>
+  </revision>
 </revisionlist>

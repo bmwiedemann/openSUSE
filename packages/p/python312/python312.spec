@@ -225,6 +225,18 @@ Patch82:        CVE-2026-116566-getaddrinfo-null-bytes.patch
 # PATCH-FIX-UPSTREAM CVE-2026-103995-http-framing-validation.patch bsc#1288328 mcepl@suse.com
 # Validate http.client Content-Length and chunk-size per RFC 9112
 Patch83:        CVE-2026-103995-http-framing-validation.patch
+# PATCH-FIX-UPSTREAM CVE-2026-124249-cookiejar-delete-expired.patch bsc#1290433 mcepl@suse.com
+# Check cookie policy before deleting expired cookies in http.cookiejar
+Patch84:        CVE-2026-124249-cookiejar-delete-expired.patch
+# PATCH-FIX-UPSTREAM CVE-2026-16052-cookies-refuse-semicolon.patch bsc#1290439 mcepl@suse.com
+# Refuse ';' in all cookie attributes except Comment
+Patch85:        CVE-2026-16052-cookies-refuse-semicolon.patch
+# PATCH-FIX-UPSTREAM CVE-2026-19552-ssl-check-hostname.patch bsc#1290435 mcepl@suse.com
+# Check hostname in ssl.get_server_certificate with custom ca_certs
+Patch86:        CVE-2026-19552-ssl-check-hostname.patch
+# PATCH-FIX-UPSTREAM CVE-2026-115791-prevent-shadowing-stdlib.patch bsc#1290431 mcepl@suse.com
+# Prevent shadowing stdlib in gzip/tarfile/zipfile CLI
+Patch87:        CVE-2026-115791-prevent-shadowing-stdlib.patch
 ### END OF PATCHES
 BuildRequires:  autoconf-archive
 BuildRequires:  automake
