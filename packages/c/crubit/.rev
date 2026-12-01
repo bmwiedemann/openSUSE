@@ -7,4 +7,14 @@
     <comment>dependency for chromium 158</comment>
     <requestid>1401281</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>1de47b71e19e13e89d06100aa5b03a89</srcmd5>
+    <version>0.20261106</version>
+    <time>1796140745</time>
+    <user>anag_factory</user>
+    <comment>- Enable build on riscv64
+- add esbuild and typescript here to reduce turnaround time
+  in chromium build</comment>
+    <requestid>1401744</requestid>
+  </revision>
 </revisionlist>
