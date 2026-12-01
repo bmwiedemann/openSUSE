@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Nov 30 19:56:07 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- Update to version 8.6
+  * Fix build with PHP 8.5 and 8.6: use Zend/zend_smart_string.h, adapt
+    to the new PS_OPEN_ARGS signature, replace removed zval_dtor() and
+    wrong-parameter-count macros, and drop deprecated ini usage (#118, #120)
+  * Implement the session handlers PHP 8.6 requires (PS_CREATE_SID_FUNC,
+    PS_VALIDATE_SID_FUNC), with a new session_strict_mode test and updated
+    session tests (#122)
+  * Add a POSIX poll() I/O implementation alongside select(), fixing the
+    *** buffer overflow detected ***: terminated abort (#101)
+  * Handle file descriptors equal to or higher than FD_SETSIZE, which
+    cannot be used with select() (#100)
+  * Add composer.json to enable installation with PIE (#116)
+  * Update package.xml (removed cloudfile) and raise the GitHub Actions
+    workflow timeout
+- Remove upstreamed patches
+  - memcache-fix-build-PHP-8.5.patch
+  - memcache-clean-deprecated-ini.patch
+
+-------------------------------------------------------------------
 Tue Nov 11 18:38:52 UTC 2025 - Arjen de Korte <suse+build@de-korte.org>
 
 - Fix failing test pecl63142.phpt

@@ -1,7 +1,7 @@
 #
 # spec file for package php-memcache
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -31,7 +31,7 @@ ExclusiveArch:  do-not-build
 %endif
 
 Name:           %{php_name}-%{pkg_name}
-Version:        8.2
+Version:        8.6
 Release:        0
 Summary:        PHP Memcache client Extension
 License:        PHP-3.0
@@ -41,10 +41,6 @@ Source0:        https://github.com/websupport-sk/pecl-memcache/archive/refs/tags
 Source10:       php-memcache-rpmlintrc
 # PATCH-FIX-OPENSUSE: fix unit tests that don't work on OBS
 Patch1:         fixup-unit-tests.patch
-# PATCH-FIX-UPSTREAM https://github.com/websupport-sk/pecl-memcache/pull/118
-Patch2:         memcache-fix-build-PHP-8.5.patch
-# PATCH-FIX-UPSTREAM https://github.com/websupport-sk/pecl-memcache/pull/120
-Patch3:         memcache-clean-deprecated-ini.patch
 %if 0%{?suse_version} > 1500
 BuildRequires:  %{php_name}-cli
 %endif

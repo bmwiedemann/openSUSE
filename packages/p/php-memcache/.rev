@@ -88,4 +88,29 @@
     <comment></comment>
     <requestid>1317182</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>fcf64bac99895b2b315f6ffa2c4b64a5</srcmd5>
+    <version>8.6</version>
+    <time>1796140785</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 8.6
+  * Fix build with PHP 8.5 and 8.6: use Zend/zend_smart_string.h, adapt
+    to the new PS_OPEN_ARGS signature, replace removed zval_dtor() and
+    wrong-parameter-count macros, and drop deprecated ini usage (#118, #120)
+  * Implement the session handlers PHP 8.6 requires (PS_CREATE_SID_FUNC,
+    PS_VALIDATE_SID_FUNC), with a new session_strict_mode test and updated
+    session tests (#122)
+  * Add a POSIX poll() I/O implementation alongside select(), fixing the
+    *** buffer overflow detected ***: terminated abort (#101)
+  * Handle file descriptors equal to or higher than FD_SETSIZE, which
+    cannot be used with select() (#100)
+  * Add composer.json to enable installation with PIE (#116)
+  * Update package.xml (removed cloudfile) and raise the GitHub Actions
+    workflow timeout
+- Remove upstreamed patches
+  - memcache-fix-build-PHP-8.5.patch
+  - memcache-clean-deprecated-ini.patch
+</comment>
+    <requestid>1401834</requestid>
+  </revision>
 </revisionlist>
