@@ -18,10 +18,10 @@
 
 %define cpan_name Net-DNS
 Name:           perl-Net-DNS
-Version:        1.570.0
+Version:        1.580.0
 Release:        0
-# 1.57 -> normalize -> 1.570.0
-%define cpan_version 1.57
+# 1.58 -> normalize -> 1.580.0
+%define cpan_version 1.58
 License:        MIT
 Summary:        Perl Interface to the Domain Name System
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -82,8 +82,8 @@ Provides:       perl(Net::DNS::Mailbox) = 2002.0.0
 Provides:       perl(Net::DNS::Mailbox1035)
 Provides:       perl(Net::DNS::Mailbox2535)
 Provides:       perl(Net::DNS::Nameserver) = 2002.0.0
-Provides:       perl(Net::DNS::Packet) = 2003.0.0
-Provides:       perl(Net::DNS::Parameters) = 2059.0.0
+Provides:       perl(Net::DNS::Packet) = 2067.0.0
+Provides:       perl(Net::DNS::Parameters) = 2066.0.0
 Provides:       perl(Net::DNS::Question) = 2002.0.0
 Provides:       perl(Net::DNS::RR) = 2037.0.0
 Provides:       perl(Net::DNS::RR::A) = 2003.0.0
@@ -99,6 +99,7 @@ Provides:       perl(Net::DNS::RR::CERT) = 2042.0.0
 Provides:       perl(Net::DNS::RR::CNAME) = 2003.0.0
 Provides:       perl(Net::DNS::RR::CSYNC) = 2003.0.0
 Provides:       perl(Net::DNS::RR::DELEG) = 2053.0.0
+Provides:       perl(Net::DNS::RR::DELEGPARAM) = 2066.0.0
 Provides:       perl(Net::DNS::RR::DHCID) = 2003.0.0
 Provides:       perl(Net::DNS::RR::DNAME) = 2003.0.0
 Provides:       perl(Net::DNS::RR::DNSKEY) = 2059.0.0
@@ -152,9 +153,9 @@ Provides:       perl(Net::DNS::RR::PTR) = 2002.0.0
 Provides:       perl(Net::DNS::RR::PX) = 2003.0.0
 Provides:       perl(Net::DNS::RR::RESINFO) = 2003.0.0
 Provides:       perl(Net::DNS::RR::RP) = 2002.0.0
-Provides:       perl(Net::DNS::RR::RRSIG) = 2059.0.0
+Provides:       perl(Net::DNS::RR::RRSIG) = 2066.0.0
 Provides:       perl(Net::DNS::RR::RT) = 2003.0.0
-Provides:       perl(Net::DNS::RR::SIG) = 2057.0.0
+Provides:       perl(Net::DNS::RR::SIG) = 2066.0.0
 Provides:       perl(Net::DNS::RR::SMIMEA) = 2003.0.0
 Provides:       perl(Net::DNS::RR::SOA) = 2002.0.0
 Provides:       perl(Net::DNS::RR::SPF) = 2003.0.0
@@ -163,7 +164,7 @@ Provides:       perl(Net::DNS::RR::SSHFP) = 2003.0.0
 Provides:       perl(Net::DNS::RR::SVCB) = 2043.0.0
 Provides:       perl(Net::DNS::RR::TKEY) = 2035.0.0
 Provides:       perl(Net::DNS::RR::TLSA) = 2003.0.0
-Provides:       perl(Net::DNS::RR::TSIG) = 2060.0.0
+Provides:       perl(Net::DNS::RR::TSIG) = 2066.0.0
 Provides:       perl(Net::DNS::RR::TXT) = 2003.0.0
 Provides:       perl(Net::DNS::RR::URI) = 2003.0.0
 Provides:       perl(Net::DNS::RR::X25) = 2002.0.0
@@ -194,7 +195,7 @@ Requires:       perl(warnings) >= 1.05
 %description
 Net::DNS is a collection of Perl modules that act as a Domain Name System
 (DNS) resolver. It allows the programmer to perform DNS queries that are
-beyond the capabilities of "gethostbyname" and "gethostbyaddr".
+beyond the capabilities of 'gethostbyname()' and 'gethostbyaddr()'.
 
 The programmer should be familiar with the structure of a DNS packet and
 the zone file presentation format described in RFC1035.

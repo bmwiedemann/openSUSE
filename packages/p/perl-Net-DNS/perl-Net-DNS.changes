@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Fri Nov 20 14:02:22 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.580.0 (1.58)
+   see /usr/share/doc/packages/perl-Net-DNS/Changes
+
+  **** 1.58 Nov 20, 2026
+
+	Implement DELEGPARAM as clone of DELEG RR.
+
+    Fix rt.cpan.org #183247
+    	Query ID predictable from a short sequence of observations
+    	[CVE-2026-101340]
+
+-------------------------------------------------------------------
 Wed Sep  2 09:42:43 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.570.0 (1.57)
@@ -11,6 +25,9 @@ Wed Sep  2 09:42:43 UTC 2026 - Tina Müller <timueller+perl@suse.de>
         CVE-2026-81928 bsc#1278084
   Fix rt.cpan.org #180773
         UNIX resolver can fail in taint mode
+  Fix rt.cpan.org #179945
+    	Remote code injection via EDNS EXTENDED ERROR
+    	[CVE-2026-64193] [bsc#1272212]
 
 -------------------------------------------------------------------
 Sat Jul 18 07:10:45 UTC 2026 - Tina Müller <timueller+perl@suse.de>

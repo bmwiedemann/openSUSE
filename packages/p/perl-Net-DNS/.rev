@@ -711,4 +711,22 @@ Personally I would make this even &quot;required&quot; instead of
         UNIX resolver can fail in taint mode</comment>
     <requestid>1375360</requestid>
   </revision>
+  <revision rev="87" vrev="1">
+    <srcmd5>2c1ed15447d9bb70c390e05adbee3236</srcmd5>
+    <version>1.580.0</version>
+    <time>1796140686</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.580.0 (1.58)
+   see /usr/share/doc/packages/perl-Net-DNS/Changes
+  **** 1.58 Nov 20, 2026
+	Implement DELEGPARAM as clone of DELEG RR.
+    Fix rt.cpan.org #183247
+    	Query ID predictable from a short sequence of observations
+    	[CVE-2026-101340]
+
+  Fix rt.cpan.org #179945
+    	Remote code injection via EDNS EXTENDED ERROR
+    	[CVE-2026-64193] [bsc#1272212]</comment>
+    <requestid>1401090</requestid>
+  </revision>
 </revisionlist>
