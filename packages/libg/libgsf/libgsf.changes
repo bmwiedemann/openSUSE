@@ -1,8 +1,19 @@
 -------------------------------------------------------------------
+Fri Nov 27 07:17:04 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.14.61:
+  * Fix reading empty OLE2 streams.
+  * Deal with newer compiler warnings.
+  * Introspection fixes
+  * Major test improvements
+  * General code review and hardening
+  * Fix crash in introspection bindings when gsf_input_read fails.
+
+-------------------------------------------------------------------
 Wed Sep 30 06:28:23 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 1.14.60:
-  + Morten: Fix ABW for ole2.
+  + Fix ABW for ole2.
 
 -------------------------------------------------------------------
 Mon Sep 21 07:43:01 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
