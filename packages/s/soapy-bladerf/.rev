@@ -119,4 +119,12 @@ added dependency.</comment>
     <comment>Update to 0.4.4: FIR filter + DAC Trim on BladeRF 2.0</comment>
     <requestid>1397532</requestid>
   </revision>
+  <revision rev="11" vrev="2">
+    <srcmd5>7960743139fa6e7e04ba931cfa2edb2d</srcmd5>
+    <version>0.4.4</version>
+    <time>1796140740</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401726</requestid>
+  </revision>
 </revisionlist>
