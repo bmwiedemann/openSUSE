@@ -628,6 +628,7 @@ unsorted:
   - angelfish 
   - angelfish-lang 
   - angelscript-devel 
+  - anomaly-hex 
   - ansible 
   - ansible-11 
   - ansible-12 
@@ -4606,6 +4607,8 @@ unsorted:
   - freeipmi-devel 
   - freeipmi-ipmidetectd 
   - freeipmi-ipmiseld 
+  - freeorion 
+  - freeorion-data 
   - freeradius-client 
   - freeradius-client-devel 
   - freeradius-client-libs 
@@ -16069,7 +16072,7 @@ unsorted:
   - libshibsp-lite12 
   - libshibsp12 
   - libshine-devel 
-  - libshine3 
+  - libshine4 
   - libshout-devel 
   - libshout-idjc 
   - libshout-idjc-devel 
@@ -34231,6 +34234,9 @@ unsorted:
   - sad 
   - safeeyes 
   - safeeyes-lang 
+  - sagemath 
+  - sagemath-devel 
+  - sagemath-doc 
   - saidar 
   - saja-cascadia-code-fonts 
   - sakura 
@@ -34763,21 +34769,21 @@ unsorted:
   - soapy-remote-server 
   - soapy-sdr 
   - soapy-sdr-devel 
-  - soapysdr0.8-3-module-airspy 
   - soapysdr0.8-3-module-airspyhf 
   - soapysdr0.8-3-module-audio 
-  - soapysdr0.8-3-module-bladerf 
   - soapysdr0.8-3-module-fcdpp 
-  - soapysdr0.8-3-module-hackrf 
-  - soapysdr0.8-3-module-lms7 
-  - soapysdr0.8-3-module-mirisdr 
-  - soapysdr0.8-3-module-osmosdr 
   - soapysdr0.8-3-module-plutosdr 
   - soapysdr0.8-3-module-redpitaya 
-  - soapysdr0.8-3-module-remote 
-  - soapysdr0.8-3-module-rtlsdr 
-  - soapysdr0.8-3-module-uhd 
-  - soapysdr0.8-3-module-xtrx 
+  - soapysdr0.9-module-airspy 
+  - soapysdr0.9-module-bladerf 
+  - soapysdr0.9-module-hackrf 
+  - soapysdr0.9-module-lms7 
+  - soapysdr0.9-module-mirisdr 
+  - soapysdr0.9-module-osmosdr 
+  - soapysdr0.9-module-remote 
+  - soapysdr0.9-module-rtlsdr 
+  - soapysdr0.9-module-uhd 
+  - soapysdr0.9-module-xtrx 
   - sobby 
   - socat-extra 
   - soci-devel 
