@@ -18,13 +18,13 @@
 
 %define soname 0
 Name:           libgme
-Version:        0.6.5
+Version:        0.6.6
 Release:        0
 Summary:        Collection of video game music file emulators
 License:        LGPL-2.1-or-later
 Group:          System/Libraries
 URL:            https://github.com/libgme/game-music-emu
-Source0:        https://github.com/libgme/game-music-emu/releases/download/%{version}/%{name}-%{version}-src.tar.gz
+Source0:        https://github.com/libgme/game-music-emu/archive/refs/tags/%{version}.tar.gz#/game-music-emu-%{version}.tar.gz
 Source1:        baselibs.conf
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -70,7 +70,7 @@ The developmental files that must be installed in order to compile applications
 which use libgme.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n game-music-emu-%{version}
 sed -i 's/\r$//' changes.txt design.txt gme.txt license.txt readme.txt
 
 %build

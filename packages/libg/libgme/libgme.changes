@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sun Nov 29 08:00:27 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 0.6.6
+  * Fixed crashes when playing some AY files that attempts to
+    trigger address writes before its initialisation.
+  * Fixed a crash when attempting to play too short AY files.
+  * Fixed crashes when playing some GBS files that cause the
+    negative time value.
+  * Fixed a crash when playing a VGM file with the PSG clock lower
+    than allowed.
+  * Fixed a crash when playing an SPC file where program may
+    request out-of-range sample offset.
+  * Added bound check for VGM commands to avoid reading anything
+    after end of the stream.
+  * Fixed a crash on attempt to mute NSF voices indexes more than
+    16.
+  * Added support for SP2 format (#152).
+  * Implemented the Famicom Disk System bank switching and RAM area
+    support. (#134).
+  * Improved the work of the KSS support (#143).
+  * Added conversion of UCS-2 metadata strings into UTF-8 format
+    (#145).
+
+-------------------------------------------------------------------
 Tue Apr 21 06:56:49 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 0.6.5
