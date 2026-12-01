@@ -297,4 +297,12 @@
   * 0001-Fix-CVE-2026-4367-Out-of-bounds-read-in-xpmNextWord.patch</comment>
     <requestid>1385479</requestid>
   </revision>
+  <revision rev="22" vrev="2">
+    <srcmd5>fcd49c8ae63905b35eaa1eeab9412330</srcmd5>
+    <version>3.5.20</version>
+    <time>1796141947</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401654</requestid>
+  </revision>
 </revisionlist>

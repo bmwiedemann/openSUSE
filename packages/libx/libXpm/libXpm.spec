@@ -17,6 +17,14 @@
 
 
 %define lname	libXpm4
+# The test suite needs ncompress for the .Z pixmap cases. Run the tests
+# only on Tumbleweed and Factory (suse_version >= 1699); all SLE, Leap
+# and SLFO builds stay unchanged. ncompress is missing for i586 in
+# Factory, so the i586 skip is arch-wide: Tumbleweed and Factory i586
+# share one expansion and both run the suite without the .Z cases.
+%if 0%{?is_opensuse} && 0%{?suse_version} >= 1699
+%define with_unit_tests 1
+%endif
 Name:           libXpm
 Version:        3.5.20
 Release:        0
@@ -34,8 +42,16 @@ BuildRequires:  /usr/bin/gzip
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
+%if 0%{?with_unit_tests}
+%ifnarch %{ix86}
+BuildRequires:  ncompress
+%endif
+%endif
 
 BuildRequires:  pkgconfig
+%if 0%{?with_unit_tests}
+BuildRequires:  pkgconfig(glib-2.0)
+%endif
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xext)
 BuildRequires:  pkgconfig(xextproto)
@@ -89,16 +105,43 @@ regard to its format.
 
 %prep
 %autosetup -p1
+%if 0%{?with_unit_tests}
+%ifarch %{ix86}
+# ncompress is missing for i586 in Factory. The skip is arch-wide
+# because Tumbleweed and Factory i586 share one expansion. Drop the .Z
+# test data and compile out the .Z writer checks; the library keeps its
+# XPM_PATH_COMPRESS support.
+grep -q 'compress -f pixmaps' test/Makefile.am || {
+  echo 'compress lines not found in test/Makefile.am'
+  exit 1
+}
+sed -i '/compress -f pixmaps/d' test/Makefile.am
+grep -q '#ifdef XPM_PATH_COMPRESS' test/XpmWrite.c || {
+  echo 'XPM_PATH_COMPRESS checks not found in test/XpmWrite.c'
+  exit 1
+}
+sed -i 's/^#ifdef XPM_PATH_COMPRESS$/#if 0/' test/XpmWrite.c
+%endif
+%endif
 
 %build
 autoreconf -fi
 export XPM_PATH_COMPRESS=%{_bindir}/compress
+%if 0%{?with_unit_tests}
+%configure --disable-static --enable-unit-tests
+%else
 %configure --disable-static
+%endif
 %make_build
 
 %install
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
+
+%if 0%{?with_unit_tests}
+%check
+%make_build check
+%endif
 
 %post -n %{lname} -p /sbin/ldconfig
 %postun -n %{lname} -p /sbin/ldconfig

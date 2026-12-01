@@ -1,4 +1,31 @@
 -------------------------------------------------------------------
+Mon Nov 30 12:39:50 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Restrict the test block to Tumbleweed and Factory. The condition is
+  now suse_version >= 1699; SLE 16.0, SLE 16.1, Leap 16.0 and SLFO
+  keep the old spec.
+
+-------------------------------------------------------------------
+Sat Nov 28 12:00:50 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the test suite on i586 without the .Z cases. The i586 skip is
+  arch-wide because Tumbleweed and Factory i586 share one expansion;
+  ncompress is missing in Factory i586. Keep the ncompress
+  BuildRequires and the .Z test data on the other architectures only.
+
+-------------------------------------------------------------------
+Sat Nov 28 11:37:35 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests on Tumbleweed and Factory: build with
+  --enable-unit-tests and run them with make check. Add ncompress and
+  pkgconfig(glib-2.0) BuildRequires for the tests. The test block is
+  limited to Tumbleweed and Factory (suse_version 1699 and later);
+  SLE 15, SLE 16, Leap and SLFO builds are unchanged.
+- ncompress is only a build-time dependency for %check. The runtime
+  Suggests: /usr/bin/compress and XPM_PATH_COMPRESS handling are
+  unchanged.
+
+-------------------------------------------------------------------
 Sat Oct 17 12:32:10 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
 
 - Update to 3.5.20
