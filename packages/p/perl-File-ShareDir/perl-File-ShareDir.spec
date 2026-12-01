@@ -1,7 +1,7 @@
 #
 # spec file for package perl-File-ShareDir
 #
-# Copyright (c) 2020 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,26 +16,30 @@
 #
 
 
-Name:           perl-File-ShareDir
-Version:        1.118
-Release:        0
 %define cpan_name File-ShareDir
-Summary:        Locate per-dist and per-module shared files
+Name:           perl-File-ShareDir
+Version:        1.118.0
+Release:        0
+# 1.118 -> normalize -> 1.118.0
+%define cpan_version 1.118
 License:        Artistic-1.0 OR GPL-1.0-or-later
-Group:          Development/Libraries/Perl
+Summary:        Locate per-dist and per-module shared files
 URL:            https://metacpan.org/release/%{cpan_name}
-Source0:        https://cpan.metacpan.org/authors/id/R/RE/REHSACK/%{cpan_name}-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/R/RE/REHSACK/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  perl
 BuildRequires:  perl-macros
-BuildRequires:  perl(Class::Inspector) >= 1.12
-BuildRequires:  perl(File::Path) >= 2.080000
+BuildRequires:  perl(Class::Inspector) >= 1.120
+BuildRequires:  perl(File::Path) >= 2.08
+BuildRequires:  perl(File::ShareDir::Install) >= 0.130
 BuildRequires:  perl(Test::More) >= 0.90
-Requires:       perl(Class::Inspector) >= 1.12
+Requires:       perl(Class::Inspector) >= 1.120
+Provides:       perl(File::ShareDir) = %{version}
+%undefine       __perllib_provides
 Recommends:     perl(List::MoreUtils) >= 0.428
-Recommends:     perl(Params::Util) >= 1.07
+Recommends:     perl(Params::Util) >= 1.70
 %{perl_requires}
 # MANUAL BEGIN
 # because File::ShareDir::Install is in inc/ it won't be seen as a
@@ -71,7 +75,7 @@ and limit yourself to access as a filehandle.
 The problem to solve is really quite simple.
 
   1. Write the data files to the system at install time.
-  
+
   2. Know where you put them at run-time.
 
 Perl's install system creates an "auto" directory for both every
@@ -85,12 +89,13 @@ But the same mechanism is available to any dist or module to store any sort
 of data.
 
 %prep
-%setup -q -n %{cpan_name}-%{version}
-find . -type f ! -path "*/t/*" ! -name "*.pl" ! -path "*/bin/*" ! -path "*/script/*" ! -name "configure" -print0 | xargs -0 chmod 644
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
+
+find . -type f ! -path "*/t/*" ! -name "*.pl" ! -path "*/bin/*" ! -path "*/script/*" ! -path "*/scripts/*" ! -name "configure" -print0 | xargs -0 chmod 644
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor
-make %{?_smp_mflags}
+%make_build
 
 %check
 make test
@@ -101,8 +106,7 @@ make test
 %perl_gen_filelist
 
 %files -f %{name}.files
-%defattr(-,root,root,755)
-%doc Changes README.md testrules.yml
+%doc Changes README.md
 %license LICENSE
 
 %changelog

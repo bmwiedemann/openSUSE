@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Nov 29 13:08:14 UTC 2026 - Tina Müller <tina.mueller@suse.com>
+
+- Normalize CPAN version
+
+  See https://github.com/openSUSE/cpanspec/issues/47 for details
+
+-------------------------------------------------------------------
 Thu Oct 22 03:13:44 UTC 2020 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.118
