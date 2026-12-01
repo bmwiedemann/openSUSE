@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Oct  9 18:40:26 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Ignore test result with unsupported libabigail-tools-3.x
+
+-------------------------------------------------------------------
 Mon Mar 23 09:21:09 UTC 2026 - Tobias Klausmann <tobias.klausmann@freenet.de>
 
 - Fix cmake *tagets.cmake and zlib.pc for the compat build, as the target dir

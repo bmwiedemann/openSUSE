@@ -137,15 +137,22 @@ export LD_LIBRARY_PATH=%{buildroot}/%{_libdir}
 %global __cmake_builddir %{_vpath_builddir}
 export CC=gcc
 export CFLAGS="%{optflags} -fPIC"
+export CHOST=%{target_cpu}-%{cpu_vendor}-linux-gnu
+rv=0
 %if %{with zlib_compat}
-CHOST=%{target_cpu}-%{cpu_vendor}-linux-gnu sh test/abicheck.sh --zlib-compat
+sh test/abicheck.sh --zlib-compat || rv=$?
 %else
-CHOST=%{target_cpu}-%{cpu_vendor}-linux-gnu sh test/abicheck.sh
+sh test/abicheck.sh || rv=$?
+%endif
+unset CHOST
+# Ignore $rv when combination is unsupported
+# <https://github.com/zlib-ng/zlib-ng/issues/2463>
+%if %{rpm_vercmp %version <= 2.3.3} && %{pkg_vcmp libabigail-tools < 3}
+test "$rv" = 0
 %endif
 %endif
 
-%post -n libz-ng%{?compat_suffix}%{soversion} -p /sbin/ldconfig
-%postun -n libz-ng%{?compat_suffix}%{soversion} -p /sbin/ldconfig
+%ldconfig_scriptlets -n libz-ng%{?compat_suffix}%{soversion}
 
 %files -n libz-ng%{?compat_suffix}%{soversion}
 %if %{with zlib_compat}
