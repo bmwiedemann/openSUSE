@@ -729,4 +729,13 @@
     <comment>1</comment>
     <requestid>1399621</requestid>
   </revision>
+  <revision rev="60" vrev="1">
+    <srcmd5>2797e238e8affd608ea81690c7315fa9</srcmd5>
+    <version>1.85.4</version>
+    <time>1796140703</time>
+    <user>anag_factory</user>
+    <comment>- update to 1.85.4:
+  * This release contains refinements, improvements, and bug fixes</comment>
+    <requestid>1401493</requestid>
+  </revision>
 </revisionlist>

@@ -1,7 +1,6 @@
 #
 # spec file for package python-grpcio
 #
-# Copyright (c) 2026 SUSE LLC
 # Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
@@ -20,7 +19,7 @@
 %global modname grpcio
 %{?sle15_python_module_pythons}
 Name:           python-grpcio
-Version:        1.85.3
+Version:        1.85.4
 Release:        0
 Summary:        HTTP/2-based Remote Procedure Call implementation
 License:        Apache-2.0
@@ -34,7 +33,7 @@ Patch2:         xxhash-ppc64le-gcc7.patch
 Patch3:         fix-return-values.patch
 # PATCH-FIX_UPSTREAM https://github.com/grpc/grpc/pull/43935
 Patch4:         noweakca.patch
-BuildRequires:  %{python_module Cython >= 3.1.1}
+BuildRequires:  %{python_module Cython >= 3.2}
 BuildRequires:  %{python_module devel >= 3.9}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module protobuf >= 7.35.1}

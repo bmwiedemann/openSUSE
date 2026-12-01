@@ -10,11 +10,11 @@ Fix some terrible code.
  src/core/lib/promise/inter_activity_mutex.h |    2 ++
  3 files changed, 8 insertions(+)
 
-Index: grpcio-1.78.0/src/core/call/call_state.h
+Index: grpcio-1.85.4/src/core/call/call_state.h
 ===================================================================
---- grpcio-1.78.0.orig/src/core/call/call_state.h
-+++ grpcio-1.78.0/src/core/call/call_state.h
-@@ -155,6 +155,7 @@ class CallState {
+--- grpcio-1.85.4.orig/src/core/call/call_state.h
++++ grpcio-1.85.4/src/core/call/call_state.h
+@@ -158,6 +158,7 @@ class CallState {
        case ClientToServerPullState::kTerminated:
          return "Terminated";
      }
@@ -22,7 +22,7 @@ Index: grpcio-1.78.0/src/core/call/call_state.h
    }
    template <typename Sink>
    friend void AbslStringify(Sink& out, ClientToServerPullState state) {
-@@ -185,6 +186,7 @@ class CallState {
+@@ -188,6 +189,7 @@ class CallState {
        case ClientToServerPushState::kFinished:
          return "Finished";
      }
@@ -30,7 +30,7 @@ Index: grpcio-1.78.0/src/core/call/call_state.h
    }
    template <typename Sink>
    friend void AbslStringify(Sink& out, ClientToServerPushState state) {
-@@ -235,6 +237,7 @@ class CallState {
+@@ -241,6 +243,7 @@ class CallState {
        case ServerToClientPullState::kTerminated:
          return "Terminated";
      }
@@ -38,7 +38,7 @@ Index: grpcio-1.78.0/src/core/call/call_state.h
    }
    template <typename Sink>
    friend void AbslStringify(Sink& out, ServerToClientPullState state) {
-@@ -275,6 +278,7 @@ class CallState {
+@@ -281,6 +284,7 @@ class CallState {
        case ServerToClientPushState::kFinished:
          return "Finished";
      }
@@ -46,7 +46,7 @@ Index: grpcio-1.78.0/src/core/call/call_state.h
    }
    template <typename Sink>
    friend void AbslStringify(Sink& out, ServerToClientPushState state) {
-@@ -305,6 +309,7 @@ class CallState {
+@@ -311,6 +315,7 @@ class CallState {
        case ServerTrailingMetadataState::kPulledCancel:
          return "PulledCancel";
      }
@@ -54,10 +54,10 @@ Index: grpcio-1.78.0/src/core/call/call_state.h
    }
    template <typename Sink>
    friend void AbslStringify(Sink& out, ServerTrailingMetadataState state) {
-Index: grpcio-1.78.0/src/core/channelz/channelz.h
+Index: grpcio-1.85.4/src/core/channelz/channelz.h
 ===================================================================
---- grpcio-1.78.0.orig/src/core/channelz/channelz.h
-+++ grpcio-1.78.0/src/core/channelz/channelz.h
+--- grpcio-1.85.4.orig/src/core/channelz/channelz.h
++++ grpcio-1.85.4/src/core/channelz/channelz.h
 @@ -183,6 +183,7 @@ class BaseNode : public DualRefCounted<B
        case EntityType::kMetricsDomainStorage:
          return "metrics_domain_storage";
@@ -66,10 +66,10 @@ Index: grpcio-1.78.0/src/core/channelz/channelz.h
    }
  
    static std::optional<EntityType> KindToEntityType(absl::string_view kind) {
-Index: grpcio-1.78.0/src/core/lib/promise/inter_activity_mutex.h
+Index: grpcio-1.85.4/src/core/lib/promise/inter_activity_mutex.h
 ===================================================================
---- grpcio-1.78.0.orig/src/core/lib/promise/inter_activity_mutex.h
-+++ grpcio-1.78.0/src/core/lib/promise/inter_activity_mutex.h
+--- grpcio-1.85.4.orig/src/core/lib/promise/inter_activity_mutex.h
++++ grpcio-1.85.4/src/core/lib/promise/inter_activity_mutex.h
 @@ -307,6 +307,8 @@ class InterActivityMutex {
          case State::kMovedFrom:
            LOG(FATAL) << "Mutex acquirer already moved from";
