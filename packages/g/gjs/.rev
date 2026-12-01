@@ -1910,4 +1910,18 @@ New stable rel</comment>
     <comment>Push GNOME 51.1</comment>
     <requestid>1385403</requestid>
   </revision>
+  <revision rev="128" vrev="1">
+    <srcmd5>41e95e24590daacedca2ef3e84f13daf</srcmd5>
+    <version>1.90.2</version>
+    <time>1796140710</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.90.2:
+  * Second bugfix release for GNOME 51. This release contains several bug fixes
+    for code coverage
+  * Closed bugs and merge request:
+    + Coverage: Allow output from parallel tests to the same directory
+    + Fix recursive_delete_dir cleanup failure
+    + Coverage: Don't overwrite files with the same content</comment>
+    <requestid>1401572</requestid>
+  </revision>
 </revisionlist>
