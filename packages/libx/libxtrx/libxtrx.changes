@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Nov 30 14:10:27 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI.
+
+-------------------------------------------------------------------
 Sat Nov 14 08:36:22 UTC 2026 - Wojciech Kazubski <wk@ire.pw.edu.pl>
 
 - Disable xtrx_fft also for Leap 16.1.
@@ -29,7 +34,7 @@ Sun Feb 13 12:09:15 UTC 2022 - Wojciech Kazubski <wk@ire.pw.edu.pl>
 Thu Jul 15 15:21:28 UTC 2021 - Wojciech Kazubski <wk@ire.pw.edu.pl>
 
 - Builds with SoapySDR 0.8
-- Patch 0001-Fix-test_xtrx_soapy-build-issue.patch removed (not 
+- Patch 0001-Fix-test_xtrx_soapy-build-issue.patch removed (not
   needed for build now)
 
 -------------------------------------------------------------------
