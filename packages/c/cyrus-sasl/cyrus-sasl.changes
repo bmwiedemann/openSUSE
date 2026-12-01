@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sat Nov 28 16:14:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream GSSAPI tests with make check on Tumbleweed and
+  Leap 16 in the primary cyrus-sasl build. Five tests run (GSSAPI,
+  channel binding, GSS-SPNEGO) and pass on x86_64 and i586. Add the
+  test-only BuildRequires libverto-libev1, python3,
+  pkgconfig(nss_wrapper) and pkgconfig(socket_wrapper).
+- Add 0015-Use-selected-SASL-mechanism-in-GSSAPI-test.patch to the
+  primary cyrus-sasl spec so the SPNEGO cases use the selected SASL
+  mechanism.
+
+-------------------------------------------------------------------
 Tue Nov 17 12:01:29 UTC 2026 - Peter Varkoly <varkoly@suse.com>
 
 - Use %autosetup

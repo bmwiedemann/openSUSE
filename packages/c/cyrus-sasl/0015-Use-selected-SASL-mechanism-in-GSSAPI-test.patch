@@ -1,0 +1,11 @@
+--- a/tests/t_gssapi_srv.c
++++ b/tests/t_gssapi_srv.c
+@@ -114,7 +114,7 @@
+     len = 8192;
+     recv_string(sd, buf, &len, false);
+ 
+-    r = sasl_server_start(conn, "GSSAPI", buf, len, &data, &len);
++    r = sasl_server_start(conn, sasl_mech, buf, len, &data, &len);
+     if (r != SASL_OK && r != SASL_CONTINUE) {
+ 	saslerr(r, "starting SASL negotiation");
+ 	printf("\n%s\n", sasl_errdetail(conn));

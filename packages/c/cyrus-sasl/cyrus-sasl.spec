@@ -39,12 +39,19 @@ Patch11:        remove-senceless-log.patch
 Patch12:        cyrus-sasl-digestmd5-quote-overflow.patch
 Patch13:        0013-Add-Channel-Binding-support-for-GSSAPI-GSS-SPNEGO.patch
 Patch14:        0014-Add-support-for-setting-max-ssf-0-to-GSS-SPNEGO.patch
+Patch15:        0015-Use-selected-SASL-mechanism-in-GSSAPI-test.patch
 BuildRequires:  gdbm-devel
 BuildRequires:  krb5-mini-devel
 BuildRequires:  libtool
 BuildRequires:  openssl-devel
 BuildRequires:  pam-devel
 BuildRequires:  pkgconfig
+%if 0%{?suse_version} > 1500
+BuildRequires:  libverto-libev1
+BuildRequires:  python3
+BuildRequires:  pkgconfig(nss_wrapper)
+BuildRequires:  pkgconfig(socket_wrapper)
+%endif
 Conflicts:      cyrus-sasl-bdb
 %ifarch ppc64
 # bug437293
@@ -214,6 +221,11 @@ rm -f %{buildroot}/%{_mandir}/man8/testsaslauthd*
 rm -f %{buildroot}%{_sbindir}/saslauthd
 rm -f %{buildroot}%{_sbindir}/testsaslauthd
 find %{buildroot} -type f -name "*.la" -delete -print
+
+%if 0%{?suse_version} > 1500
+%check
+%make_build check
+%endif
 
 %pre
 #Convert password file from berkely into gdbm
