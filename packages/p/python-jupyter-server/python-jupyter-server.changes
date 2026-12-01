@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Nov 29 18:21:26 UTC 2026 - Ben Greiner <code@bnavigator.de>
+
+- Add jupyter-server-pr1717-tornado6.6.patch
+  * Fix test failures from tornado 6.6 and newer 
+  * gh#jupyter-server/jupyter_server#1717
+
+-------------------------------------------------------------------
 Sat Oct 17 15:17:15 UTC 2026 - Martin Pluskal <martin@pluskal.org>
 
 - Update to 2.21.1:

@@ -38,6 +38,8 @@ License:        BSD-3-Clause
 URL:            https://jupyter-server.readthedocs.io
 # SourceRepository: https://github.com/jupyter-server/jupyter_server
 Source:         https://files.pythonhosted.org/packages/source/j/jupyter_server/jupyter_server-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM jupyter-server-pr1717-tornado6.6.patch gh#jupyter-server/jupyter_server#1717
+Patch0:         https://github.com/jupyter-server/jupyter_server/pull/1717.patch#/jupyter-server-pr1717-tornado6.6.patch
 BuildRequires:  %{python_module base >= 3.8}
 BuildRequires:  %{python_module hatch-jupyter-builder >= 0.8.1}
 BuildRequires:  %{python_module hatchling >= 1.11}

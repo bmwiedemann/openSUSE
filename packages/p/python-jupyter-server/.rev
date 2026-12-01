@@ -858,4 +858,15 @@
     <comment>1</comment>
     <requestid>1385851</requestid>
   </revision>
+  <revision rev="50" vrev="2">
+    <srcmd5>5ff5727df7b1a55729c69f74fc701be4</srcmd5>
+    <version>2.21.1</version>
+    <time>1796140732</time>
+    <user>anag_factory</user>
+    <comment>- Add jupyter-server-pr1717-tornado6.6.patch
+  * Fix test failures from tornado 6.6 and newer 
+  * gh#jupyter-server/jupyter_server#1717
+</comment>
+    <requestid>1401480</requestid>
+  </revision>
 </revisionlist>
