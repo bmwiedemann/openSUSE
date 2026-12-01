@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  1 08:03:38 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add 708ae043312d519c5f02360a458edb4dfec11670.patch: fix build failure with PyQt >= 6.12.0 caused by duplicated QMap<int, int> definition (gh#qgis/QGIS#68119).
+
+-------------------------------------------------------------------
 Wed Oct 21 08:03:59 UTC 2026 - Dirk Stoecker <opensuse@dstoecker.de>
 
 - fix build with Qt >= 6.12.0 (patch 47ab0643e3c158476dd01dee13e7dff8eab59274.patch)
@@ -202,7 +207,7 @@ Wed Nov 26 19:30:17 UTC 2025 - Enno Tensing <tenno+suse@suij.in>
   * Fixes a memory leak in QgsCircularString::transform()
     (commit fb0c18b)
   * Precompiled headers can now be disabled (commit 96ffced)
-  * Fixes various other issues 
+  * Fixes various other issues
 
 -------------------------------------------------------------------
 Sat Nov 22 21:24:02 CET 2025 - Stanislav Brabec <sbrabec@suse.com>
@@ -374,14 +379,14 @@ Tue Aug 20 11:56:05 UTC 2024 - Enno Tensing <tenno+suse@suij.in>
 
 - update to 3.38.2
   See https://github.com/qgis/QGIS/compare/final-3_38_1...final-3_38_2
-  for commits between 3.38.1 and 3.38.2 
+  for commits between 3.38.1 and 3.38.2
 
 -------------------------------------------------------------------
 Tue Jul 30 12:50:56 UTC 2024 - Enno Tensing <tenno+suse@suij.in>
 
 - update to 3.38.1; Upstream does not provide a detailed changelog
   See https://github.com/qgis/QGIS/compare/final-3_38_0...final-3_38_1
-  for commits between 3.38.0 and 3.38.1 
+  for commits between 3.38.0 and 3.38.1
 
 -------------------------------------------------------------------
 Fri Jul 12 15:39:10 UTC 2024 - Enno Tensing <tenno+suse@suij.in>
@@ -420,7 +425,7 @@ Thu Oct  5 12:05:10 UTC 2023 - Dirk Stoecker <opensuse@dstoecker.de>
 -------------------------------------------------------------------
 Tue Sep 12 04:48:06 UTC 2023 - Steve Kowalik <steven.kowalik@suse.com>
 
-- Remove unneeded {Build,}Requires on python3-future. 
+- Remove unneeded {Build,}Requires on python3-future.
 
 -------------------------------------------------------------------
 Tue Jul 25 06:35:09 UTC 2023 - Guillaume GARDET <guillaume.gardet@opensuse.org>
@@ -484,7 +489,7 @@ Fri Mar  3 12:18:11 UTC 2023 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 Sat Jan 28 16:05:59 UTC 2023 - Dirk Müller <dmueller@suse.com>
 
 - update to 3.28.3:
-  * bugfix release 
+  * bugfix release
 
 -------------------------------------------------------------------
 Wed Jan  4 16:20:48 UTC 2023 - Dirk Stoecker <opensuse@dstoecker.de>
@@ -547,7 +552,7 @@ Fri Nov  5 12:28:10 UTC 2021 - Ben Greiner <code@bnavigator.de>
 -------------------------------------------------------------------
 Fri Oct 22 08:17:30 UTC 2021 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
-- Update to 3.20.3 (monthly bugfix) 
+- Update to 3.20.3 (monthly bugfix)
 
 -------------------------------------------------------------------
 Tue Sep  7 09:13:17 UTC 2021 - Guillaume GARDET <guillaume.gardet@opensuse.org>
@@ -846,7 +851,7 @@ Sat Apr  6 20:00:18 UTC 2019 - Bruno Friedmann <bruno@ioda-net.ch>
 - Remove postgresql-server-devel build require, add
   -DPOSTGRES_INCLUDE_DIR=%{_includedir}/pgsql to enable libpq
 - Force proj6 usage (gdal 2.4.1 and grass 7.6.1 are proj6 ready)
-  + Remove all proj5 dependencies 
+  + Remove all proj5 dependencies
 
 -------------------------------------------------------------------
 Thu Apr  4 08:23:55 UTC 2019 - Christophe Giboudeaux <christophe@krop.fr>
@@ -862,7 +867,7 @@ Fri Mar 22 08:01:47 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 -------------------------------------------------------------------
 Wed Feb 27 21:02:18 UTC 2019 - Bruno Friedmann <bruno@ioda-net.ch>
 
-- Update to 3.6.0 version 
+- Update to 3.6.0 version
 - Cleanup of spec and history
 - Added libexiv2-devel as new BuildRequires
 - Fix python3-GDAL new name
@@ -906,12 +911,12 @@ Fri Oct 19 14:46:55 UTC 2018 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 -------------------------------------------------------------------
 Mon Sep 17 16:10:56 UTC 2018 - Bruno Friedmann <bruno@ioda-net.ch>
 
-- Update to version 3.2.3 (monthy bug fix release) 
+- Update to version 3.2.3 (monthy bug fix release)
 
 -------------------------------------------------------------------
 Tue Aug 21 13:13:39 UTC 2018 - Bruno Friedmann <bruno@ioda-net.ch>
 
-- Update to 3.2.2 (monthly bug fix release) 
+- Update to 3.2.2 (monthly bug fix release)
 - Packaging
   + Add the 3 main database component to buildrequires and requires
     So future version can open auth db and others without cryptic
@@ -941,8 +946,8 @@ Tue Jul 17 07:11:33 UTC 2018 - bruno@ioda-net.ch
 -------------------------------------------------------------------
 Mon Jun 11 14:24:54 UTC 2018 - bruno@ioda-net.ch
 
-- Added patch fix_grass_qt511.patch fix_3d_qt511.patch 
-  to fix build with QT5 > 5.11 
+- Added patch fix_grass_qt511.patch fix_3d_qt511.patch
+  to fix build with QT5 > 5.11
 
 -------------------------------------------------------------------
 Fri Jun  8 11:49:08 UTC 2018 - ernst@pleiszenburg.de
@@ -995,12 +1000,12 @@ Wed Dec 13 15:39:27 UTC 2017 - mpluskal@suse.com
 -------------------------------------------------------------------
 Tue Dec 12 19:43:32 UTC 2017 - nrochard@gmail.com
 
-- Update to 2.18.15 
+- Update to 2.18.15
 
 -------------------------------------------------------------------
 Mon Nov 13 20:11:24 UTC 2017 - bruno@ioda-net.ch
 
-- Update to 2.8.14 (Qgis 2.8 will become the new ltr soon) 
+- Update to 2.8.14 (Qgis 2.8 will become the new ltr soon)
 
 -------------------------------------------------------------------
 Thu Oct 26 13:14:38 UTC 2017 - bruno@ioda-net.ch
@@ -1013,17 +1018,17 @@ Thu Oct 26 13:14:38 UTC 2017 - bruno@ioda-net.ch
 -------------------------------------------------------------------
 Wed Sep 20 11:28:25 UTC 2017 - dassau@gbd-consult.de
 
-- Update to 2.18.13 
+- Update to 2.18.13
 
 -------------------------------------------------------------------
 Thu Aug 24 16:10:15 UTC 2017 - nrochard@gmail.com
 
-- Update to 2.18.12 
+- Update to 2.18.12
 
 -------------------------------------------------------------------
 Fri Jul 28 09:43:11 UTC 2017 - nrochard@gmail.com
 
-- Update to 2.18.11 
+- Update to 2.18.11
 
 -------------------------------------------------------------------
 Tue Jun 27 06:49:30 UTC 2017 - nrochard@gmail.com
@@ -1041,15 +1046,15 @@ Fri Jun 23 13:06:44 UTC 2017 - nrochard@gmail.com
 -------------------------------------------------------------------
 Mon Jun 19 14:19:20 UTC 2017 - bruno@ioda-net.ch
 
-- Packaging 
-  + Remove non existent requires only python-qscintilla is needed, 
+- Packaging
+  + Remove non existent requires only python-qscintilla is needed,
     the qt4 and qt5 variant will requires the right -sip subpackage
   + Move python-qt4-devel to -devel package
 
 -------------------------------------------------------------------
 Tue May 30 12:43:39 UTC 2017 - nrochard@gmail.com
 
-- Update to 2.18.9 
+- Update to 2.18.9
 
 -------------------------------------------------------------------
 Tue Apr 25 07:08:24 UTC 2017 - nrochard@gmail.com
@@ -1060,14 +1065,14 @@ Tue Apr 25 07:08:24 UTC 2017 - nrochard@gmail.com
 Tue Apr 11 19:06:09 UTC 2017 - bruno@ioda-net.ch
 
 - Update to 2.18.6
-- Packaging: 
+- Packaging:
   + remove merged upstream-85a0db2-additionnal-fix-sip.patch
   + Add full source url + md5
 
 -------------------------------------------------------------------
 Thu Mar  2 07:51:52 UTC 2017 - bruno@ioda-net.ch
 
-- Packaging: 
+- Packaging:
   + Add upstream-85a0db2-additionnal-fix-sip.patch for sip 4.19.1
     exclusively applied for TW
 
@@ -1080,7 +1085,7 @@ Mon Feb 27 12:52:57 UTC 2017 - nrochard@gmail.com
 Wed Jan 18 10:32:58 UTC 2017 - nrochard@gmail.com
 
 - Update to 2.18.3
-- Packaging : 
+- Packaging :
   + added upstream-2c43568-qt_bug.patch to fix build errors on Leap
 
 -------------------------------------------------------------------
@@ -1116,12 +1121,12 @@ Thu Sep  8 11:45:09 UTC 2016 - nrochard@gmail.com
 -------------------------------------------------------------------
 Mon Aug  1 07:44:09 UTC 2016 - dassau@gbd-consult.de
 
-- Update to 2.16.1 
+- Update to 2.16.1
 
 -------------------------------------------------------------------
 Mon Jul 11 12:16:18 UTC 2016 - dassau@gbd-consult.de
 
-- Update to 2.16.0 
+- Update to 2.16.0
 
 -------------------------------------------------------------------
 Mon May 23 07:06:36 UTC 2016 - nrochard@gmail.com
@@ -1136,7 +1141,7 @@ Mon May  2 13:54:53 UTC 2016 - nrochard@gmail.com
 -------------------------------------------------------------------
 Tue Mar 29 09:03:21 UTC 2016 - dassau@gbd-consult.de
 
-- Update to 2.14.1 
+- Update to 2.14.1
 
 -------------------------------------------------------------------
 Mon Mar 21 10:10:54 UTC 2016 - nrochard@gmail.com
@@ -1146,7 +1151,7 @@ Mon Mar 21 10:10:54 UTC 2016 - nrochard@gmail.com
 -------------------------------------------------------------------
 Wed Mar 16 15:27:38 UTC 2016 - dassau@gbd-consult.de
 
-- Update to 2.14.0 
+- Update to 2.14.0
 
 -------------------------------------------------------------------
 Fri Jan 15 13:51:27 UTC 2016 - nrochard@gmail.com
@@ -1171,7 +1176,7 @@ Tue Dec  1 07:56:38 UTC 2015 - nrochard@gmail.com
 -------------------------------------------------------------------
 Mon Nov  2 09:54:37 UTC 2015 - dassau@gbd-consult.de
 
-- New QGIS release 2.12.0 
+- New QGIS release 2.12.0
 
 -------------------------------------------------------------------
 Sat Aug 01 14:07:00 UTC 2015 - tzotsos@opensuse.org
@@ -1191,7 +1196,7 @@ Fri Jun 26 13:10:55 UTC 2015 - dassau@gbd-consult.de
 -------------------------------------------------------------------
 Wed Jun 24 09:42:29 UTC 2015 - dassau@gbd-consult.de
 
-- obsolete qgis2-plugin-grass 
+- obsolete qgis2-plugin-grass
 
 -------------------------------------------------------------------
 Tue Jun 16 14:31:54 UTC 2015 - dassau@gbd-consult.de
@@ -1211,7 +1216,7 @@ Thu Jun 11 13:48:08 UTC 2015 - dassau@gbd-consult.de
 -------------------------------------------------------------------
 Tue May 19 07:45:39 UTC 2015 - dassau@gbd-consult.de
 
-- small update desktop file 
+- small update desktop file
 
 -------------------------------------------------------------------
 Mon May 11 07:10:47 UTC 2015 - dassau@gbd-consult.de
@@ -1242,37 +1247,37 @@ Sun Nov 30 01:45:00 UTC 2014 - tzotsos@opensuse.org
 -------------------------------------------------------------------
 Wed Nov  5 08:45:59 UTC 2014 - dassau@gbd-consult.de
 
-- obsolet grass7 - use grass stable package instead 
+- obsolet grass7 - use grass stable package instead
 
 -------------------------------------------------------------------
 Wed Nov  5 08:35:24 UTC 2014 - dassau@gbd-consult.de
 
-- added python-wxWidgets as dependency 
+- added python-wxWidgets as dependency
 
 -------------------------------------------------------------------
 Wed Nov  5 08:24:51 UTC 2014 - dassau@gbd-consult.de
 
-- added libqscintilla dependencies 
+- added libqscintilla dependencies
 
 -------------------------------------------------------------------
 Wed Nov  5 07:57:41 UTC 2014 - dassau@gbd-consult.de
 
-- New QGIS release 2.6 
+- New QGIS release 2.6
 
 -------------------------------------------------------------------
 Tue Jul  1 07:51:00 UTC 2014 - dassau@gbd-consult.de
 
-- New QGIS release 2.4 
+- New QGIS release 2.4
 
 -------------------------------------------------------------------
 Sat Feb 22 10:23:16 UTC 2014 - dassau@gbd-consult.de
 
-- New QGIS release 2.2  
+- New QGIS release 2.2
 
 -------------------------------------------------------------------
 Thu Jan  9 11:00:22 UTC 2014 - nrochard@gmail.com
 
-- fix spatialite support for python plugin 
+- fix spatialite support for python plugin
 
 -------------------------------------------------------------------
 Sat Nov 30 00:39:24 UTC 2013 - hpj@urpla.net
@@ -1289,12 +1294,12 @@ Thu Nov 28 01:11:39 UTC 2013 - hpj@urpla.net
 -------------------------------------------------------------------
 Tue Nov  5 08:25:46 UTC 2013 - tzotsos@opensuse.org
 
-- Added python-psycopg2 as requirement 
+- Added python-psycopg2 as requirement
 
 -------------------------------------------------------------------
 Mon Nov  4 17:31:59 UTC 2013 - dassau@gbd-consult.de
 
-- clean up  
+- clean up
 
 -------------------------------------------------------------------
 Mon Nov  4 11:24:24 UTC 2013 - dassau@gbd-consult.de
@@ -1304,15 +1309,15 @@ Mon Nov  4 11:24:24 UTC 2013 - dassau@gbd-consult.de
 -------------------------------------------------------------------
 Wed Sep 25 15:34:20 UTC 2013 - dassau@gbd-consult.de
 
-- added python-matplotlib as requirement 
+- added python-matplotlib as requirement
 
 -------------------------------------------------------------------
 Wed Sep 11 08:05:44 UTC 2013 - dassau@gbd-consult.de
 
-- update to version 2.0.1, because of swisstopo acknowledgement for 
-  the splash screen and small bug fixes 
+- update to version 2.0.1, because of swisstopo acknowledgement for
+  the splash screen and small bug fixes
 
 -------------------------------------------------------------------
 Mon Sep  9 14:18:59 UTC 2013 - dassau@gbd-consult.de
 
-- start building qgis packages for version 2.x 
+- start building qgis packages for version 2.x

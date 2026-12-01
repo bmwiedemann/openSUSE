@@ -53,6 +53,8 @@ Patch2:         qgis-fix-cmake-findpdal.patch
 Patch3:         spatialindex210.diff
 # PATCH-FIX-UPSTREAM - fix build with Qt >= 6.12.0
 Patch4:         https://github.com/qgis/QGIS/commit/47ab0643e3c158476dd01dee13e7dff8eab59274.patch
+# PATCH-FIX-UPSTREAM - fix build failure with PyQt >= 6.12.0 caused by duplicated QMap<int, int> definition (gh#qgis/QGIS#68119)
+Patch5:         https://github.com/qgis/QGIS/commit/708ae043312d519c5f02360a458edb4dfec11670.patch
 BuildRequires:  %{mypython}-GDAL
 BuildRequires:  %{mypython}-Jinja2
 BuildRequires:  %{mypython}-OWSLib
