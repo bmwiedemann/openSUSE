@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:50:56 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.148 (templates grow 716 to 735, crosses
+  0.1.144, 0.1.145, 0.1.146 and 0.1.147):
+  * Adds 19 template JSONs: 5 ByteDance Seed Audio 1.5
+    (stem separation, T2A, TA2A, video dubbing and
+    translation), 3 Hunyuan3D 3.6 and 3 Tripo 3.5
+    image/multiview/text-to-3D, 3 Magi-2 (I2V, R2V, T2V),
+    plus Creatify Aurora 2 avatar, Gemini decision,
+    HeyGen voice instant clone, Meshy image-to-relief
+    and TypeSafe JEV decision
+  * 0.1.146 and 0.1.148 re-save recent templates and
+    refresh the search indexes; no template removed
+- No code or dependency change: the sdist still declares no
+  runtime requirements
+
+-------------------------------------------------------------------
 Tue Nov 24 06:31:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.143 (templates grow 711 to 716, crosses
