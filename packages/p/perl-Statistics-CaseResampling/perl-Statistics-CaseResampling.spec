@@ -18,10 +18,10 @@
 
 %define cpan_name Statistics-CaseResampling
 Name:           perl-Statistics-CaseResampling
-Version:        0.180.0
+Version:        1.10.0
 Release:        0
-# 0.18 -> normalize -> 0.180.0
-%define cpan_version 0.18
+# 1.01 -> normalize -> 1.10.0
+%define cpan_version 1.01
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Efficient resampling and calculation of medians with confidence intervals
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -37,8 +37,9 @@ Provides:       perl(Statistics::CaseResampling) = %{version}
 The purpose of this (XS) module is to calculate the median (or in principle
 also other statistics) with confidence intervals on a sample. To do that,
 it uses a technique called bootstrapping. In a nutshell, it resamples the
-sample a lot of times and for each resample, it calculates the median. From
-the distribution of medians, it then calculates the confidence limits.
+sample a lot of times and for each resample, it calculates the statistic.
+From the distribution of resampled statistics, it then calculates the
+confidence limits.
 
 In order to implement the confidence limit calculation, various other
 functions had to be implemented efficiently (both algorithmically efficient

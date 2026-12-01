@@ -60,4 +60,41 @@
     - Update author contact details to cpan@steffen-mueller.net.</comment>
     <requestid>1394671</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>4a9b8b445a12ea93857637ccdfc140d7</srcmd5>
+    <version>1.10.0</version>
+    <time>1796140722</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.10.0 (1.01)
+   see /usr/share/doc/packages/perl-Statistics-CaseResampling/Changes
+  1.01  Fri Nov 27 23:54:00 2026
+    - Remove duplicate Perl definition of Statistics::CaseResampling::RdGen::CLONE_SKIP
+      from CaseResampling.pm (already provided by XS in RdGen.xs.inc), fixing the
+      &quot;Subroutine ... redefined&quot; warning under perl -w (GH #3).
+    - Fix Neumaier compensated summation in cs_mean() / mean() on 32-bit x86
+      (x87 extended precision, FLT_EVAL_METHOD != 0) by rounding the running sum
+      to double before computing the compensation term.
+    - Preserve $Config{ccflags} (e.g. -D_FILE_OFFSET_BITS=64) when enabling strict
+      warning flags in .github/workflows/ci.yml (fixes 32-bit CI binary handshake
+      mismatch).
+  1.00  Fri Nov 27 11:45:00 2026
+    - [BREAKING] Fix two-sided alpha/2 tail probabilities and Type 7 quantile
+      interpolation in simple_confidence_limits_from_samples() and
+      median_simple_confidence_limits() (previously used one-sided alpha
+      tails and truncated 1-based indices, giving 90% CIs at confidence=0.95
+      and inverted limits for confidence &lt; 0.5).
+    - [BREAKING] Use Hyndman-Fan Type 7 linear interpolation for median(),
+      first_quartile(), and third_quartile() (averaging the two middle
+      elements for even N in median(), median_absolute_deviation(),
+      resample_medians(), and median_simple_confidence_limits()).
+    - [BREAKING] Fix domain checks on normal/erf helpers:
+        * Widen approx_erf_inv() from (0, 1) to its true domain (-1, 1).
+        * Enforce alpha in (0, 1] in alpha_to_nsigma() and nsigma &gt;= 0 in
+          nsigma_to_alpha(), rejecting out-of-range and NaN inputs.
+    - [BREAKING] Croak cleanly on empty samples in mean(), median(),
+      median_absolute_deviation(), first_quartile(), third_quartile(),
+      median_simple_confidence_limits(), and
+      simple_confidence_limits_from_samples() instead of silently returning 0.</comment>
+    <requestid>1401698</requestid>
+  </revision>
 </revisionlist>
