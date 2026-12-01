@@ -54,4 +54,24 @@
     <comment>1</comment>
     <requestid>1376216</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>f1d9c9cbed6adb8515f9f1530be07ea4</srcmd5>
+    <version>1.14.0</version>
+    <time>1796141953</time>
+    <user>anag_factory</user>
+    <comment>- add license
+
+- Update to version 1.14.0:
+  * Support metavar (gh#tqdm/shtab#264).
+  * Fix zsh registration of compdef after compinit
+    (gh#tqdm/shtab#277).
+  * Fix zsh single-pattern glob (gh#tqdm/shtab#271).
+  * Tidy pty shell tests (partially gh#tqdm/shtab#243,
+    gh#tqdm/shtab#209)
+  * Fix powershell case-sensitivity (gh#tqdm/shtab#276).
+  * Fix powershell positionals after optionals
+    (gh#tqdm/shtab#269).
+  * Lazy logging string fixes (gh#tqdm/shtab#265).</comment>
+    <requestid>1401694</requestid>
+  </revision>
 </revisionlist>

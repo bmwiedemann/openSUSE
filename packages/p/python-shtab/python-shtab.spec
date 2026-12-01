@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-shtab
-Version:        1.12.1
+Version:        1.14.0
 Release:        0
 Summary:        Automagic shell tab completion for Python CLI applications
 License:        Apache-2.0
@@ -67,6 +67,7 @@ Automagic shell tab completion for Python CLI applications
 
 %files %{python_files}
 %doc README.rst
+%license LICENCE
 %python_alternative %{_bindir}/shtab
 %{python_sitelib}/shtab
 %{python_sitelib}/shtab-%{version}.dist-info

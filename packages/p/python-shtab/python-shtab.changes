@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Mon Nov 30 14:40:25 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- add license
+
+-------------------------------------------------------------------
+Sat Nov 28 19:55:58 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
+
+- Update to version 1.14.0:
+  * Support metavar (gh#tqdm/shtab#264).
+  * Fix zsh registration of compdef after compinit
+    (gh#tqdm/shtab#277).
+  * Fix zsh single-pattern glob (gh#tqdm/shtab#271).
+  * Tidy pty shell tests (partially gh#tqdm/shtab#243,
+    gh#tqdm/shtab#209)
+  * Fix powershell case-sensitivity (gh#tqdm/shtab#276).
+  * Fix powershell positionals after optionals
+    (gh#tqdm/shtab#269).
+  * Lazy logging string fixes (gh#tqdm/shtab#265).
+
+-------------------------------------------------------------------
 Sat Sep  5 08:37:38 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 1.12.1:
