@@ -23,7 +23,7 @@
 %global import_path     %{provider_prefix}
 
 Name:           amazon-cloudwatch-agent
-Version:        1.300074.0
+Version:        1.300075.0+20261127_a4ebad03
 Release:        0
 Summary:        Amazon CloudWatch Agent
 License:        MIT

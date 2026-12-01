@@ -194,4 +194,12 @@
   (bsc#1289425, CVE-2026-97045) (forwarded request 1395095 from glaubitz)</comment>
     <requestid>1395109</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>c67e3cc56c89a6495a738996bc65c44c</srcmd5>
+    <version>1.300075.0+20261127_a4ebad03</version>
+    <time>1796140733</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401719</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Fri Nov 27 15:44:35 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to version 1.300075.0+20261126_7daa14c8
+  * Otel bump v0.165.1 (#2410) (bsc#1290736, CVE-2026-128085)
+    (bsc#1292124, CVE-2026-128086)
+  * fix(scripts): fail with named missing tools instead of a
+    silent GKE/AKS fallback (#2382)
+- from version 1.300075
+  * [OpenTelemetry] Add OTLP profiles support to the opentelemetry
+    otlp section: profiles are sent to CloudWatch with the same
+    cloud, host, and Kubernetes resource attributes as metrics,
+    logs, and traces
+  * [ContainerInsights] Add device-to-pod correlation for GPU,
+    AWS Neuron, and Elastic Fabric Adapter (EFA) devices allocated
+    with Kubernetes Dynamic Resource Allocation (DRA)
+  * [Logs] Split log messages larger than the 1 MB log event limit
+    into consecutive log events instead of truncating them
+  * [Logs] Fix log batches with non-UTF-8 content being rejected by
+    CloudWatch Logs and dropped
+  * [ContainerInsights] Fix per-core Neuron metrics reporting zero
+    on nodes running more than one Neuron runtime
+  * [Metrics] Fix the netstat input dropping a collection interval
+    when a process exits during collection
+- from version 1.300074.1
+  * [Agent] Build the agent with Go 1.27.3
+  * [Container] Remove root certificates that are no longer trusted
+    from the container image CA bundle
+- Remove stale Go module version overrides in _service file
+
+-------------------------------------------------------------------
 Thu Nov  5 08:19:54 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
 
 - Update to version 1.300074.0
