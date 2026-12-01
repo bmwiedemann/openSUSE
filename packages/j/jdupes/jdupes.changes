@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Wed Nov 25 08:16:32 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 1.31.3:
+  * NOTE: this version requires libjodycode 4.2 or higher
+  * Stabilize output; same input data set should produce same sorted output
+  * Add -K/--break-links option to "undo" hard links (doesn't restore metadata)
+  * Add -b/--hash-db-opts to pass hashdb-specific options
+  * Add -b backup=name to back up existing hashdb when writing a new one
+  * Add -b cleanup to scan hashdb for changed/deleted files and clean them out
+
+-------------------------------------------------------------------
+Wed Nov 25 08:16:02 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 1.31.2:
+  * Change warnings to cause exit status to be failure, not success
+  * hashdb: restored functionality, has been 100% broken since v1.28.0
+  * hashdb: better status messages
+  * hashdb: remove global read permissions when writing for security
+  * json: add libjodycode version to output
+  * WANRING: This version fails some Debian package tests; use at your own risk
+
+-------------------------------------------------------------------
+Wed Nov 25 08:15:48 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 1.31.1:
+  * Fix hash database behavior for hard linking
+
+-------------------------------------------------------------------
+Wed Nov 25 08:15:00 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 1.31.0:
+  * Fix issue where hash database entries are written even if invalidated
+
+-------------------------------------------------------------------
 Tue Aug 26 13:47:41 UTC 2025 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Remove the workaround to place a symlink into libjodycode: this
