@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:50:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.1.6:
+  * Nineteen new webp previews for API templates: Creatify
+    Aurora avatar, Gemini and Typesafe decisions, HeyGen voice
+    clone, Meshy relief, Magi2 i2v/r2v/t2v, ByteDance Seed
+    Audio five (stem separation, t2a, ta2a, dubbing,
+    translation), Hunyuan3D image/multiview/text to model,
+    Tripo image/multiview/text to model
+  * One new provider logo (creatify)
+
+-------------------------------------------------------------------
 Tue Nov 24 06:48:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package (version 0.1.2): third media assets bundle
