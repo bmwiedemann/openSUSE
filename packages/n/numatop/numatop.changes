@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Nov 30 13:12:21 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream tests in %check (make check). The mgen tests
+  bind to CPU1, so add _constraints requesting 2 processors.
+
+-------------------------------------------------------------------
 Thu Oct 16 14:21:47 UTC 2025 - Vlastimil Babka <vbabka@suse.com>
 
 - common-Ignore-samples-for-exiting-tasks.patch: segfault fix

@@ -70,6 +70,10 @@ make %{?_smp_mflags} LDFLAGS="-lncursesw -lncurses"
 %install
 %make_install
 
+%check
+# mgen binds to CPU1, so the build needs at least 2 CPUs (_constraints)
+%make_build check
+
 %files
 %defattr(-,root,root)
 %{_bindir}/%{name}
