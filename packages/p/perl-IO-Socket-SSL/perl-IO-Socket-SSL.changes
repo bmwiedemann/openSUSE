@@ -1,4 +1,74 @@
 -------------------------------------------------------------------
+Thu Nov 19 10:18:27 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- added patches
+  CVE-2026-129891: it can let an on-path attacker choose the installed public suffix list because update_self_from_url fetches it over cleartext HTTP with no integrity check. [bsc#1290791]
+  CVE-2026-129892: allow code injection via a fetched list line [bsc#1290790]
+  * perl-IO-Socket-SSL-CVE-2026-129891,129892.patch
+
+-------------------------------------------------------------------
+Sat Jun 27 08:06:00 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.99.0 (2.099)
+   see /usr/share/doc/packages/perl-IO-Socket-SSL/Changes
+
+  2.099 2026/06/26
+  - Close socket by default on failed SSL handshake when created with new, but
+    keep open when upgrading from existing socket with start_SSL. This restores
+    old behavior which was accidentally broken.
+
+-------------------------------------------------------------------
+Wed Jan  7 05:46:11 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.98.0 (2.098)
+   see /usr/share/doc/packages/perl-IO-Socket-SSL/Changes
+
+  2.098 2026/01/06
+  - Another fix to issue #175 to make sure that an unblessed sockets gets
+    blessed in place instead of using new_from_fd. Document that it will
+    not retain original class with unblessed sockets on error, since this
+    never worked anyway (there is no native unbless)
+  2.097 2026/01/06
+  - fix issue #175 with upgrading from plain socket (no object) by using
+    correct fdopen mode +< instead of <+
+  2.096 2026/01/04
+  - Allow stacking TLS layers with SSL_usebio
+    This also allows LWP (after patches) to access https site through TLS
+    enabled proxy
+
+-------------------------------------------------------------------
+Fri Jul 11 05:38:00 UTC 2025 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.95.0 (2.095)
+   see /usr/share/doc/packages/perl-IO-Socket-SSL/Changes
+
+  2.095 2025/07/10
+  - regression: make sysread set buffer to empty string again when returning
+    EOf. Fixes #171
+
+-------------------------------------------------------------------
+Thu Jun 19 05:33:58 UTC 2025 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.94.0 (2.094)
+   see /usr/share/doc/packages/perl-IO-Socket-SSL/Changes
+
+  2.094 2025/06/18
+  - fixed memory leak introduced in 2.092
+  2.093 2025/06/17
+  - Another rework for one-sided SSL shutdown, to a) implement a useful and secure
+    behavior and b) without affecting existing applications. 2.092 had still
+    unwanted side effects
+  2.092 2025/06/16
+  - rework implementation and behavior for one-sided SSL shutdown. Implementation
+    in 2.091 lead to some problems with Net::FTP and others.
+  2.091 2025/06/11
+  - fix behavior on one-sided SSL shutdown. If the application continued
+    to read after half-closing the SSL connection this could result in reading
+    encrypted data (i.e. close notify, SSL session tickets ...).
+    See documentation of stop_SSL for detailed description of handling
+    half-closed SSL connections.
+
+-------------------------------------------------------------------
 Tue Jun  3 05:35:44 UTC 2025 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 2.90.0 (2.090)

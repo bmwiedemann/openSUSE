@@ -1,7 +1,7 @@
 #
 # spec file for package perl-IO-Socket-SSL
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,21 +18,22 @@
 
 %define cpan_name IO-Socket-SSL
 Name:           perl-IO-Socket-SSL
-Version:        2.90.0
+Version:        2.99.0
 Release:        0
-# 2.090 -> normalize -> 2.90.0
-%define cpan_version 2.090
+# 2.099 -> normalize -> 2.99.0
+%define cpan_version 2.099
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Nearly transparent SSL encapsulation for IO::Socket::INET
 URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/S/SU/SULLR/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
+# CVE-2026-129891: it can let an on-path attacker choose the installed public suffix list because update_self_from_url fetches it over cleartext HTTP with no integrity check. [bsc#1290791]|CVE-2026-129892: allow code injection via a fetched list line [bsc#1290790]
+Patch0:       perl-IO-Socket-SSL-CVE-2026-129891,129892.patch
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
-#BuildRequires:  perl(Mozilla::CA)
 BuildRequires:  perl(Net::SSLeay) >= 1.460
-#Requires:       perl(Mozilla::CA)
 Requires:       perl(Net::SSLeay) >= 1.460
 Provides:       perl(IO::Socket::SSL) = %{version}
 Provides:       perl(IO::Socket::SSL::Intercept) = 2.56.0

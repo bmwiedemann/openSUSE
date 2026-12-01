@@ -931,4 +931,41 @@
   - public_suffix now preserves trailing dot #167</comment>
     <requestid>1282221</requestid>
   </revision>
+  <revision rev="105" vrev="1">
+    <srcmd5>98f8ff505dc31b58c4fd71d606a41f90</srcmd5>
+    <version>2.99.0</version>
+    <time>1796140676</time>
+    <user>anag_factory</user>
+    <comment>- added patches
+  CVE-2026-129891: it can let an on-path attacker choose the installed public suffix list because update_self_from_url fetches it over cleartext HTTP with no integrity check. [bsc#1290791]
+  CVE-2026-129892: allow code injection via a fetched list line [bsc#1290790]
+  * perl-IO-Socket-SSL-CVE-2026-129891,129892.patch
+
+- updated to 2.99.0 (2.099)
+   see /usr/share/doc/packages/perl-IO-Socket-SSL/Changes
+  2.099 2026/06/26
+  - Close socket by default on failed SSL handshake when created with new, but
+    keep open when upgrading from existing socket with start_SSL. This restores
+    old behavior which was accidentally broken.
+
+- updated to 2.98.0 (2.098)
+   see /usr/share/doc/packages/perl-IO-Socket-SSL/Changes
+  2.098 2026/01/06
+  - Another fix to issue #175 to make sure that an unblessed sockets gets
+    blessed in place instead of using new_from_fd. Document that it will
+    not retain original class with unblessed sockets on error, since this
+    never worked anyway (there is no native unbless)
+  2.097 2026/01/06
+  - fix issue #175 with upgrading from plain socket (no object) by using
+    correct fdopen mode +&lt; instead of &lt;+
+  2.096 2026/01/04
+  - Allow stacking TLS layers with SSL_usebio
+    This also allows LWP (after patches) to access https site through TLS
+    enabled proxy
+
+- updated to 2.95.0 (2.095)
+   see /usr/share/doc/packages/perl-IO-Socket-SSL/Changes
+  2.095 2025/07/10</comment>
+    <requestid>1399973</requestid>
+  </revision>
 </revisionlist>
