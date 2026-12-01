@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Nov 30 08:00:18 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream test suite (make check) in %check on
+  suse_version >= 1600. The 26 tests were already built and were
+  never run. No new BuildRequires.
+- On s390x, test-agent-msg-filter and test-smartcard are listed in
+  XFAIL_TESTS (big-endian bugs in the tests and in
+  smartcard-channel-client.cpp), so a fix shows up as XPASS.
+
+-------------------------------------------------------------------
 Mon Oct 19 14:23:01 MDT 2026 - carnold@suse.com
 
 - bsc#1285876 - VUL-0: CVE-2026-105958: spice: heap corruption due

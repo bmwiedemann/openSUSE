@@ -427,4 +427,12 @@
     <comment>Upstream fixes for security bugs bsc#1285876 CVE-2026-105958, and bsc#1285875 CVE-2026-105959</comment>
     <requestid>1386382</requestid>
   </revision>
+  <revision rev="49" vrev="4">
+    <srcmd5>d1d1a3c709ef4b4901197b7a97b783c2</srcmd5>
+    <version>0.16.0</version>
+    <time>1796141948</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401669</requestid>
+  </revision>
 </revisionlist>

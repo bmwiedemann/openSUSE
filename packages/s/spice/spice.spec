@@ -133,6 +133,19 @@ make %{?_smp_mflags}
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
 
+%if 0%{?suse_version} >= 1600
+%check
+%ifarch s390x
+# Big-endian: test-agent-msg-filter builds its header in host order.
+# test-smartcard assumes the documented little-endian channel format
+# and exposes a host-order VSCMsgHeader in smartcard-channel-client.cpp.
+# Keep both running as expected failures so a fix shows up as XPASS.
+%make_build check XFAIL_TESTS="test-agent-msg-filter test-smartcard"
+%else
+%make_build check
+%endif
+%endif
+
 %post -n %{libname} -p /sbin/ldconfig
 %postun -n %{libname} -p /sbin/ldconfig
 
