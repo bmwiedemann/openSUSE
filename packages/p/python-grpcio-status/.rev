@@ -128,4 +128,17 @@
   * align with grpcio 1.84.1 update</comment>
     <requestid>1392484</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>381b9b1015e92f5b9f1b62dc158d5a12</srcmd5>
+    <version>1.85.4</version>
+    <time>1796140716</time>
+    <user>anag_factory</user>
+    <comment>- update to 1.85.4:
+  * This release contains refinements, improvements, and bug fixes
+  * Fixed a deadlock that could freeze the entire Python process
+    when closing a channel (synchronous API) while gRPC's
+    background threads were running Python callbacks
+    (for example, call credentials plugins). (#43961)</comment>
+    <requestid>1401454</requestid>
+  </revision>
 </revisionlist>

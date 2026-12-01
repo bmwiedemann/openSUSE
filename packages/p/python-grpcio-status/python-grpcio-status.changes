@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sun Nov 29 13:42:24 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 1.85.4:
+  * This release contains refinements, improvements, and bug fixes
+  * Fixed a deadlock that could freeze the entire Python process
+    when closing a channel (synchronous API) while gRPC's
+    background threads were running Python callbacks
+    (for example, call credentials plugins). (#43961)
+
+-------------------------------------------------------------------
 Sun Oct 25 16:31:21 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.84.1:
