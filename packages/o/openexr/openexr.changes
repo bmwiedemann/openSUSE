@@ -39,6 +39,7 @@ Mon Nov  2 08:13:42 UTC 2026 - Guillaume GARDET <guillaume.gardet@opensuse.org>
   * Fix build issues on powerpc
   * Fix for absolute paths for libm in OpenEXRTargets.cmake
   * Fix for running on Windows 7 involving CreateFile2
+- fixes CVE-2026-13346 [bsc#1292140]
 
 -------------------------------------------------------------------
 Sun Oct 18 05:58:05 UTC 2026 - Martin Pluskal <martin@pluskal.org>

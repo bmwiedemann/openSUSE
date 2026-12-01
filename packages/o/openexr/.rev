@@ -1218,4 +1218,12 @@ No GPL licensed files found in the package (forwarded request 136251 from babelw
     Integer overflow in legacy OpenEXR.OutputFile.writePixels() causes heap over-read</comment>
     <requestid>1398638</requestid>
   </revision>
+  <revision rev="88" vrev="2">
+    <srcmd5>2f6c518da2ef956227dbaf256bf458f2</srcmd5>
+    <version>3.5.4</version>
+    <time>1796141940</time>
+    <user>anag_factory</user>
+    <comment>[bsc#1292140], CVE-2026-13346</comment>
+    <requestid>1401586</requestid>
+  </revision>
 </revisionlist>
