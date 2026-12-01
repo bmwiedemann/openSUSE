@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Tue Dec  1 11:42:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.3.0:
+  * infra: new filters for terraform, nix, ansible and opentofu
+  * tracking: measure recall output by invocation
+  * cargo: strip ANSI codes before parsing install output, parse
+    combined filters as TOML table
+  * db: follow the newer rusqlite API (root crate now 0.43)
+  * git: keep status entries after a path spelling the clean-tree
+    sentence, list local branches for a plain git branch only,
+    byte fidelity for blob SHAs and peeling syntax in git show
+  * hooks: fail closed on unreadable Gemini settings, gate rewrite
+    hooks on 0.25.0, pass -- to rtk rewrite in every delegate
+  * permissions: deny and ask rules survive line continuations
+    and joined readings
+  * make, jj, nix, pnpm, search, parser, proxy, gain and telemetry
+    fixes; many more, see upstream's release notes for the full
+    list
+- Refresh the vendored dependencies (346 crates); licence tag
+  unchanged (single foldhash 0.2.0 now)
+- Rebase rtk-unbundle-sqlite.patch for rusqlite 0.34 -> 0.43,
+  toml 1.2 and toml_edit 0.25 (still needed, upstream still
+  bundles); rtk-no-deny-warnings.patch still applies unchanged
+
+-------------------------------------------------------------------
 Fri Nov 20 06:30:23 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.2.1:

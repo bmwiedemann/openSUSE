@@ -179,4 +179,12 @@ Local aarch64 build green, 3517 tests pass, rpmlint 0 badness.</comment>
     <comment>Update rtk to 1.2.1: ureq 3 migration, quick-xml 0.42, ratatui 0.30, proxy/hook/tracking fixes.</comment>
     <requestid>1399610</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>5f6aaf79beca4ced2fcfba0a04da308b</srcmd5>
+    <version>1.3.0</version>
+    <time>1796140829</time>
+    <user>anag_factory</user>
+    <comment>Update rtk to 1.3.0: new terraform/nix/ansible/opentofu filters, rusqlite 0.43, re-vendored.</comment>
+    <requestid>1401886</requestid>
+  </revision>
 </revisionlist>

@@ -17,17 +17,17 @@
 
 
 Name:           rtk
-Version:        1.2.1
+Version:        1.3.0
 Release:        0
 Summary:        CLI proxy that reduces LLM token consumption of dev commands
 # Legal-Review-Notice: rtk itself is Apache-2.0, but the binary statically links
 # the vendored Rust dependencies, so the tag below covers the whole linked set.
-# - Re-derived on the 1.2.1 re-vendor with "cargo tree --offline -p rtk
-#   --no-default-features -e normal" (343 vendored, 163 linked).
+# - Re-derived on the 1.3.0 re-vendor with "cargo tree --offline -p rtk
+#   --no-default-features -e normal" (346 vendored, 166 linked).
 # - MPL-2.0: colored, option-ext.
 # - Unicode-3.0: unicode-ident (ICU gone with ureq 3). ISC:
 #   rustls-webpki, untrusted, ring; CDLA-Permissive-2.0: webpki-roots.
-# - BSD-3-Clause: subtle and encoding_rs. Zlib: foldhash 0.1.5 and 0.2.0
+# - BSD-3-Clause: subtle and encoding_rs. Zlib: foldhash 0.2.0
 #   (via rusqlite and ratatui).
 # - MIT: thirty-one MIT-only crates (rusqlite, libsqlite3-sys, ...).
 # Every dual/triple "OR" expression in the graph is satisfied by Apache-2.0 or MIT,
