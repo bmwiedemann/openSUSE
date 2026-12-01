@@ -18,10 +18,10 @@
 
 %define cpan_name Convert-ASN1
 Name:           perl-Convert-ASN1
-Version:        0.360.0
+Version:        0.370.0
 Release:        0
-# 0.36 -> normalize -> 0.360.0
-%define cpan_version 0.36
+# 0.37 -> normalize -> 0.370.0
+%define cpan_version 0.37
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Convert between perl data structures and ASN.1 encoded packets
 URL:            https://metacpan.org/release/%{cpan_name}
