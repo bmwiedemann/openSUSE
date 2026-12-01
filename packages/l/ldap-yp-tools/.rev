@@ -34,4 +34,12 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1379682</requestid>
   </revision>
+  <revision rev="5" vrev="2">
+    <srcmd5>51aa31e9b80246145de9cebc360e275e</srcmd5>
+    <version>1.14</version>
+    <time>1796140797</time>
+    <user>anag_factory</user>
+    <comment>- Make semicolon also starting a comment line in sssd.conf for ldapcat</comment>
+    <requestid>1401843</requestid>
+  </revision>
 </revisionlist>

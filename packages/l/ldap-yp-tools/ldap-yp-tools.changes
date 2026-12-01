@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  1 09:44:12 UTC 2026 - Dr. Werner Fink <werner@suse.de>
+
+- Make semicolon also starting a comment line in sssd.conf for ldapcat
+
+-------------------------------------------------------------------
 Tue Sep 15 12:31:21 UTC 2026 - Dr. Werner Fink <werner@suse.de>
 
 - Update ldap-yp-tools to version 1.14

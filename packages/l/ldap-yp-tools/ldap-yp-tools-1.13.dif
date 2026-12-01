@@ -1,7 +1,7 @@
 ---
  common/common.h    |    4 ++++
- ldapcat/ldapcat.in |    4 ++++
- 2 files changed, 8 insertions(+)
+ ldapcat/ldapcat.in |    6 +++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
 --- common/common.h
 +++ common/common.h	2022-01-25 09:39:42.244333821 +0000
@@ -40,3 +40,12 @@
  				version	=> 3,
  				))) {
  		$@ = "Unable to init for $server: $@\n";
+@@ -905,7 +909,7 @@ sub read_ini
+ 
+ 	while (<FILE>) {
+ 		chomp;
+-		s/#.*|^\s+|\s+$//;
++		s/[;#].*|^\s+|\s+$//;
+ 		if (length $_ and $_ =~ /^\[\s*(.*?)\s*\]/) {
+ 			$section = $1;
+ 			next;
