@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-jedi
-Version:        0.20.0
+Version:        0.20.1
 Release:        0
 Summary:        An autocompletion tool for Python
 License:        MIT AND Python-2.0

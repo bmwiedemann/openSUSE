@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sun Nov 29 14:01:48 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 0.20.1:
+  * Avoid loading an executable path from project.json
+  * Avoid changing the global recursion limit
+  * Support for async pytest fixtures
+  * Work better with PEP 695 type parameter syntax
+
+-------------------------------------------------------------------
 Sun May 17 21:38:28 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.20.0:

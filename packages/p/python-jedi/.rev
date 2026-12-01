@@ -438,4 +438,16 @@
   * Support for TypeAlias, generics for type[...] and tuple[...]</comment>
     <requestid>1353633</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>b66f9ee8512b5c236a7d5d31fceaa6b2</srcmd5>
+    <version>0.20.1</version>
+    <time>1796140702</time>
+    <user>anag_factory</user>
+    <comment>- update to 0.20.1:
+  * Avoid loading an executable path from project.json
+  * Avoid changing the global recursion limit
+  * Support for async pytest fixtures
+  * Work better with PEP 695 type parameter syntax</comment>
+    <requestid>1401458</requestid>
+  </revision>
 </revisionlist>
