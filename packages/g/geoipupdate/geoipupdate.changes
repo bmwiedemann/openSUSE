@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Nov 30 10:09:37 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream Go unit tests in %check (go test ./...). The
+  tests use a local httptest server, no network is needed.
+
+-------------------------------------------------------------------
 Tue Jul 21 11:31:09 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to 8.0.0:

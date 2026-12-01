@@ -84,6 +84,13 @@ sed -ri \
 mkdir %{buildroot}%{_tmpfilesdir}
 install -m 0644 %{SOURCE6} %{buildroot}%{_tmpfilesdir}/%{name}.conf
 
+%check
+%if 0%{?suse_version} >= 1500
+export GOCACHE=$(pwd -P)/.gocache
+export GOFLAGS='-mod=vendor'
+go test -v ./...
+%endif
+
 %if 0%{?suse_version} >= 1500
 %pre
 %service_add_pre %{name}.service %{name}.timer
