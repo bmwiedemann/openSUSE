@@ -1699,4 +1699,13 @@
 </comment>
     <requestid>1398966</requestid>
   </revision>
+  <revision rev="58" vrev="1">
+    <srcmd5>e34dab3cf6f1036b053db569da2c32be</srcmd5>
+    <version>9.19.1</version>
+    <time>1796140678</time>
+    <user>anag_factory</user>
+    <comment>- Update to 9.19.1
+  * Themes load when IPython runs from a zip file</comment>
+    <requestid>1400970</requestid>
+  </revision>
 </revisionlist>
