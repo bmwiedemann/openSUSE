@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Jun  2 13:56:41 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Don't define %lua_value, use the one defined in macros.lua
+
+-------------------------------------------------------------------
 Fri Feb 27 09:15:57 CET 2026 - Matej Cepl <mcepl@suse.com>
 
 - Don't fiddle with regexps, but use a macro

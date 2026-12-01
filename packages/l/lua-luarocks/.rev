@@ -191,4 +191,12 @@
 - Enable lua55 build.</comment>
     <requestid>1335777</requestid>
   </revision>
+  <revision rev="19" vrev="3">
+    <srcmd5>e350aecd3c4f0cbe8836e3e0cf6a14b5</srcmd5>
+    <version>3.13.0</version>
+    <time>1796140693</time>
+    <user>anag_factory</user>
+    <comment>- Don't define %lua_value, use the one defined in macros.lua</comment>
+    <requestid>1401360</requestid>
+  </revision>
 </revisionlist>

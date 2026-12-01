@@ -21,11 +21,6 @@
 %define mod_name luarocks
 # Remove file dependency on the interpreter
 %alternatives_requires_exclude
-%if "%{flavor}" == "luajit"
-%define lua_value  52
-%else
-%define lua_value  %(echo "%{flavor}" |sed -e 's:lua::')
-%endif
 Version:        3.13.0
 Release:        0
 Summary:        A deployment and management system for Lua modules
@@ -33,6 +28,8 @@ License:        MIT
 Group:          Development/Languages/Other
 URL:            https://luarocks.org
 Source0:        https://luarocks.org/releases/%{mod_name}-%{version}.tar.gz
+# PATCH-FIX-OPENSUSE lib64.patch gh#luarocks/luarocks!1863 mcepl@suse.com
+# Use /usr/lib64 for the library directory, when it exists
 Patch0:         lib64.patch
 BuildRequires:  %{flavor}-devel
 BuildRequires:  %{flavor}-compat-5.3
