@@ -1,4 +1,31 @@
 -------------------------------------------------------------------
+Wed Nov 25 07:49:15 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Limit the zstd payload compression to 4 threads on 32-bit: on
+  big OBS workers the i586 build ran out of address space while
+  writing the packages
+
+-------------------------------------------------------------------
+Thu Nov 19 15:22:54 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Move systemd-measure (from udev), systemd-keyutil and
+  systemd-sbsign (from systemd-experimental, not experimental
+  upstream) to the main package: offline tools used by ukify (PCR
+  policies, --pcr-certificate, signing) and by sdbootutil
+
+-------------------------------------------------------------------
+Wed Nov 18 07:41:36 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Move systemd-pcrlock@.service from experimental to udev, next to
+  systemd-pcrlock.socket (leftover of the move in 257.9)
+
+-------------------------------------------------------------------
+Fri Nov 13 15:32:18 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Move the NvPCR definitions, systemd-tpm2-setup and systemd-tpm2-generator
+  out from the experimental sub-package to udev, next to the services using them
+
+-------------------------------------------------------------------
 Mon Nov  9 15:11:33 UTC 2026 - Franck Bui <fbui@suse.com>
 
 - Temporarily add 5003-hostname-setup-label-the-default-hostname-hint-file.patch
@@ -8,6 +35,13 @@ Mon Nov  9 15:11:33 UTC 2026 - Franck Bui <fbui@suse.com>
 Thu Nov  5 15:43:30 UTC 2026 - Franck Bui <fbui@suse.com>
 
 - Import commit 63511d7283d7d0e2a2fc28075481afaf1a7be8f5 (merge of v262.2)
+
+  This update includes the following fixes:
+
+    d9eb8f29eb core: only import loader-measured credentials on TDX (bsc#1288667)
+    59b433cc2a nsresourced: refuse O_TMPFILE where named files are refused (bsc#1289571)
+    c20ee1bfc2 udev: raise priority of post event source above device monitor (bsc#1272638)
+    4aea5ef8e9 udev: lower priority of events triggered by device monitor (bsc#1272638)
 
   For a complete list of changes, visit:
   https://github.com/openSUSE/systemd/compare/f408418369c8d20f9025b39c03f4ece2a0ee7041...63511d7283d7d0e2a2fc28075481afaf1a7be8f5
