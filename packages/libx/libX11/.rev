@@ -810,4 +810,12 @@ additions, including new UTF-8 compose sequences for:
   * u_xkb-Check-the-keysym-range-in-_XkbReadKeyActions-CVE.patch</comment>
     <requestid>1385482</requestid>
   </revision>
+  <revision rev="64" vrev="2">
+    <srcmd5>830e344d791047fc3466455bc1b90894</srcmd5>
+    <version>1.8.14</version>
+    <time>1796141947</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401631</requestid>
+  </revision>
 </revisionlist>

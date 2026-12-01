@@ -34,6 +34,11 @@ Patch2:         en-locales.diff
 Patch3:         u_no-longer-crash-in-XVisualIDFromVisual.patch
 BuildRequires:  fdupes
 BuildRequires:  libtool
+%if 0%{?suse_version} > 1500
+# Keep the literal path: OBS does not expand the _bindir macro in
+# BuildRequires.
+BuildRequires:  /usr/bin/perl
+%endif
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(inputproto)
 BuildRequires:  pkgconfig(kbproto)
@@ -151,6 +156,11 @@ popd
 
 %ldconfig_scriptlets -n libX11-6
 %ldconfig_scriptlets -n libX11-xcb1
+
+%if 0%{?suse_version} > 1500
+%check
+%make_build check
+%endif
 
 %files -n libX11-6
 %{_libdir}/libX11.so.6*

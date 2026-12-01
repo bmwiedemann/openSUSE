@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Nov 27 12:50:01 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream make check in %check (suse_version > 1500 only).
+  It validates the shipped Compose data files with compose-check.pl.
+- Add the perl interpreter as a build dependency; without it
+  nls/Makefile.am skips the test and make check runs no tests.
+
+-------------------------------------------------------------------
 Sat Oct 17 12:05:51 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
 
 - Update to 1.8.13; this release includes:
