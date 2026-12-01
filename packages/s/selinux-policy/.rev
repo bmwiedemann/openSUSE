@@ -2604,4 +2604,12 @@ Needs to go together with libsemanage change</comment>
   * Allow sdbootutil_t to manage /var/lib/sdbootutil (bsc#1281087)</comment>
     <requestid>1397981</requestid>
   </revision>
+  <revision rev="185" vrev="1">
+    <srcmd5>7fe7e5a6909ce99cb4a38a7d6fdd85bf</srcmd5>
+    <version>20261127</version>
+    <time>1796140689</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401137</requestid>
+  </revision>
 </revisionlist>

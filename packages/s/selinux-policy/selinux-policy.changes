@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Fri Nov 27 14:45:46 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 20261127:
+  * Replace deprecated hostname interface for wicked (bsc#1289683)
+  * Allow systemd-sleep to read sysctls (bsc#1290958)
+  * Label /dev/accel/accelNN with accelerator_device_t
+  * Allow gnome-remote-desktop read and write tpm devices
+  * Label fish_indent and fish_key_reader with shell_exec_t
+  * tuned: Allow tuned-ppd to use libffi's memfd trampolines
+  * Allow boinc read net sysctls
+  * Allow sysadm gpg_role()
+  * Update gpg_role() with rlimitinh and unix_stream_socket perms
+  * Update bind binaries optional suffixes for legibility
+  * Allow Modern Desktop Display Manager to function as a display manager
+  * Allow bare -9 suffix for bind binaries in bind.fc
+  * Label /usr/local/share/fonts with fonts_t
+  * Allow power-profiles-daemon dbus chat with systemd-logind
+  * Revert "Allow virtqemud domain transition on udev execution"
+  * Add 2 more classes to files_mounton_all_mountpoints()
+  * Revert "Allow init mounton system dbus pid socket files"
+  * Allow init_t to manage systemd hostnamed files (bsc#1289683)
+  * NetworkManager_t replace deprecated systemd_hostnamed_manage_config (bsc#1289683)
+  * Split systemd_hostnamed_manage_config interface (bsc#1289683)
+  * Label /var/log/nvtopps with xserver_log_t
+  * Allow systemd-hostnamed open hwdb database
+  * Have systemd-ssh-generator use dev_read_vsock()
+
+-------------------------------------------------------------------
 Mon Nov 16 17:59:08 UTC 2026 - Filippo Bonazzi <filippo.bonazzi@suse.com>
 
 - Update to version 20261116:
