@@ -17,7 +17,7 @@
 
 
 Name:           liferea
-Version:        2.0.3
+Version:        2.0.4
 Release:        0
 Summary:        Linux Feed Reader
 License:        GPL-2.0-only
@@ -29,8 +29,10 @@ Patch0:         liferea-opensuse-feeds.patch
 BuildSystem:    meson
 BuildRequires:  meson
 BuildRequires:  intltool
+BuildRequires:  gsettings-backend-dconf
 BuildRequires:  pkgconfig(gobject-introspection-1.0)
 ExcludeArch:    %{ix86}
+
 
 %description
 Liferea is an abbreviation for Linux Feed Reader. It is a news
