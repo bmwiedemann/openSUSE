@@ -28,14 +28,16 @@ Source0:        https://archive.xfce.org/src/xfce/xfwm4/4.20/%{name}-%{version}.
 Source1:        xfwm4.xml
 # PATCH-FIX-OPENSUSE 0001-add-missing-include.patch -- add missing prototype detected by building with gcc-14 on Tumbleweed.
 Patch01:        0001-add-missing-include.patch
+# PATCH-FIX-UPSTREAM 0002-link-libxfce4util.patch -- settings dialogs use libxfce4util directly; libxfce4ui >= 4.21 no longer exports -lxfce4util.
+Patch02:        0002-link-libxfce4util.patch
 BuildRequires:  exo-tools
 BuildRequires:  fdupes
 BuildRequires:  gdk-pixbuf-loader-rsvg
 BuildRequires:  gettext >= 0.19.8
 BuildRequires:  hicolor-icon-theme
-BuildRequires:  libXRes1
 BuildRequires:  update-desktop-files
 BuildRequires:  xfce4-dev-tools
+BuildRequires:  pkgconfig(epoxy) >= 1.0
 BuildRequires:  pkgconfig(glib-2.0) >= 2.72.0
 BuildRequires:  pkgconfig(gtk+-3.0) >= 3.24.0
 BuildRequires:  pkgconfig(ice)
@@ -43,8 +45,9 @@ BuildRequires:  pkgconfig(libstartup-notification-1.0) >= 0.5
 BuildRequires:  pkgconfig(libwnck-3.0) >= 3.14
 BuildRequires:  pkgconfig(libxfce4kbd-private-3) >= 4.12.0
 BuildRequires:  pkgconfig(libxfce4ui-2) >= 4.12.0
-BuildRequires:  pkgconfig(libxfce4util-1.0)
+BuildRequires:  pkgconfig(libxfce4util-1.0) >= 4.8.0
 BuildRequires:  pkgconfig(libxfconf-0) >= 4.13.0
+BuildRequires:  pkgconfig(presentproto) >= 1.1
 BuildRequires:  pkgconfig(sm)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xcomposite) >= 0.2
@@ -55,6 +58,7 @@ BuildRequires:  pkgconfig(xinerama)
 BuildRequires:  pkgconfig(xpresent) >= 1.0
 BuildRequires:  pkgconfig(xrandr)
 BuildRequires:  pkgconfig(xrender)
+BuildRequires:  pkgconfig(xres)
 Recommends:     %{name}-lang = %{version}
 Suggests:       xfwm4-themes
 Provides:       xfwm4-doc = %{version}

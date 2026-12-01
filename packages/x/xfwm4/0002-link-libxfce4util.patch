@@ -1,0 +1,41 @@
+Link xfwm4-settings and xfwm4-tweaks-settings against libxfce4util.
+
+Both programs call libxfce4util directly but relied on libxfce4ui-2.pc
+pulling in -lxfce4util, which newer libxfce4ui no longer does.
+
+--- a/settings-dialogs/Makefile.am
++++ b/settings-dialogs/Makefile.am
+@@ -55,6 +55,7 @@
+ 	$(GTK_LIBS) \
+ 	$(GLIB_LIBS) \
+ 	$(DBUS_GLIB_LIBS) \
++	$(LIBXFCE4UTIL_LIBS) \
+ 	$(LIBXFCE4UI_LIBS) \
+ 	$(LIBXFCE4KBD_PRIVATE_LIBS) \
+ 	$(LIBXFCONF_LIBS)
+@@ -80,6 +81,7 @@
+ 	$(GTK_LIBS) \
+ 	$(GLIB_LIBS) \
+ 	$(DBUS_GLIB_LIBS) \
++	$(LIBXFCE4UTIL_LIBS) \
+ 	$(LIBXFCE4UI_LIBS) \
+ 	$(LIBXFCONF_LIBS)
+ 
+--- a/settings-dialogs/Makefile.in
++++ b/settings-dialogs/Makefile.in
+@@ -505,6 +505,7 @@
+ 	$(GTK_LIBS) \
+ 	$(GLIB_LIBS) \
+ 	$(DBUS_GLIB_LIBS) \
++	$(LIBXFCE4UTIL_LIBS) \
+ 	$(LIBXFCE4UI_LIBS) \
+ 	$(LIBXFCE4KBD_PRIVATE_LIBS) \
+ 	$(LIBXFCONF_LIBS)
+@@ -530,6 +531,7 @@
+ 	$(GTK_LIBS) \
+ 	$(GLIB_LIBS) \
+ 	$(DBUS_GLIB_LIBS) \
++	$(LIBXFCE4UTIL_LIBS) \
+ 	$(LIBXFCE4UI_LIBS) \
+ 	$(LIBXFCONF_LIBS)
+ 

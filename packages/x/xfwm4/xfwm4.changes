@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Oct 15 07:55:02 UTC 2026 - Maurizio Galli <maurizio.galli@suse.com>
+
+- Add 0002-link-libxfce4util.patch: link xfwm4-settings and
+  xfwm4-tweaks-settings against libxfce4util, which libxfce4ui-2
+  no longer pulls in; fixes "DSO missing from command line" build
+  failure
+- Spec cleanup: replace libXRes1 with pkgconfig(xres); add
+  explicit pkgconfig(epoxy) and pkgconfig(presentproto)
+  BuildRequires; require libxfce4util >= 4.8.0
+
+-------------------------------------------------------------------
 Sun Dec 15 14:46:32 UTC 2024 - Manfred Hollstein <manfred.h@gmx.net>
 
 - Update version to 4.20.0:
