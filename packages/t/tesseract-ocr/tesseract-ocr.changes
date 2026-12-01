@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Thu Nov 26 18:06:56 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 5.5.5:
+  * Security-hardening release: fixes nine security advisories
+    covering crafted images and model files (crashes, endless
+    loops, timeouts, heap out-of-bounds accesses)
+  * Layout analysis finds more text: inside scan borders,
+    between leaders, at image edges, small words between lines
+    of very large text, rows made from two columns
+  * PDF output gets a valid ToUnicode CMap; two cases of
+    invalid PAGE XML output fixed
+  * Faster LSTM code with more SIMD functions for ARM64 and
+    x86_64
+  * New, off by default: multi-column (newspaper) pages can be
+    recognized column by column (-c textord_auto_columns=1);
+    bold, italic and underlined words estimated for the LSTM
+    engine (-c lstm_font_attributes=1), written to hOCR, ALTO
+    and PAGE output
+
+-------------------------------------------------------------------
 Thu Oct 29 10:16:18 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 5.5.4:
