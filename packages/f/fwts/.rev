@@ -1386,4 +1386,12 @@
     <comment>Update to 26.09.00</comment>
     <requestid>1382199</requestid>
   </revision>
+  <revision rev="92" vrev="1">
+    <srcmd5>5e391997b462330f086c84ebae7f66de</srcmd5>
+    <version>26.11.00</version>
+    <time>1796140824</time>
+    <user>anag_factory</user>
+    <comment>Update fwts to 26.11.00: ACPICA 20260930, tpmevlog PCR replay, PCC region handler, IORT/klog fixes.</comment>
+    <requestid>1401871</requestid>
+  </revision>
 </revisionlist>

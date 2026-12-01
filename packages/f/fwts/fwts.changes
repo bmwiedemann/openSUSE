@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:48:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 26.11.00:
+  * ACPICA: update to version 20260930.
+  * tpmevlog: check event log bounds before reading variable
+    fields and mark the replay invalid after a parsing failure.
+  * tpmevlog: support saved event logs (--tpm-event-log) and PCR
+    snapshots (--tpm-pcrs), replay firmware PCRs 0-7 and compare
+    the supported SHA-1/256/384/512 banks, warning on
+    unrecognized event types.
+  * libfwtsacpica: install a region handler for PCC operation
+    regions, fixing AE_NOT_EXIST failures on power meter methods
+    such as _GAI, _GHL and _PMM.
+  * acpi: iort: validate Named Component node flags against the
+    node revision instead of rejecting every nonzero value.
+  * brs-i: fadt: fix the RISC-V architecture check.
+  * klog: recognize many new kernel firmware error messages and
+    match the generic ACPI Error rule last.
+
+-------------------------------------------------------------------
 Sat Oct  3 05:35:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 26.09.00:
