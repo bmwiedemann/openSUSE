@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Mon Nov 30 10:40:05 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 2026.11.29:
+  * When handling a HTTP "POST" command (to set up RTSP-over-HTTP tunneling),
+    make sure that we disable any RTP/RTCP-over-TCP streaming that we might
+    have already set up on the input socket.
+- Changes from version 2026.11.27:
+  * Updated the "RTSPServer" code to reject HTTP "GET" and "POST" requests (used
+    to set up RTSP-over-HTTP tunneling) if we have already set up a
+    RTSP-over-HTTP tunnel. Also, protect against sockets being created but not
+    freed if we handle multiple "POST" requests.
+- Changes from version 2026.11.22:
+  * Made "OnDemandServerMediaSubsession" a little more bulletproof against some
+    potential memory leaks.
+  * Replaced more calls to "sprintf()" with calls to "snprintf()".
+  * Performed the annual update of the copyright years near the start of each
+    file.
+
+-------------------------------------------------------------------
 Mon Nov  9 04:50:17 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 2026.11.08:
