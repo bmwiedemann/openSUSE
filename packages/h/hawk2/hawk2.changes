@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Tue Dec  1 13:22:54 UTC 2026 - Aleksei Burlakov <aburlakov@suse.com>
+
+- Bump gems:
+  * connection_pool-3.0.3.gem
+  * fast_gettext-4.3.0.gem
+  * gettext_i18n_rails-2.4.0.gem
+  * json-3.2.0.gem
+  * kramdown-2.6.1.gem
+  * puma-8.1.4.gem
+  * rack-3.2.9.gem
+  * sorbet-runtime-0.6.13734.gem
+  * tilt-2.10.0.gem
+  * websocket-driver-0.9.1.gem
+  * websocket-extensions-0.3.0.gem 
+
+-------------------------------------------------------------------
 Fri Nov 13 13:14:55 UTC 2026 - Aleksei Burlakov <aburlakov@suse.com>
 
 - Refresh fix-mtime.patch for sprockets 4.4.1
