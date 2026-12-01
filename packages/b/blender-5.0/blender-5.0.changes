@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Nov 25 15:02:29 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.de>
+
+- Add blender-cmake-4.5.patch to make it compile with new cmake-4.5
+
+-------------------------------------------------------------------
 Thu Jul 16 20:50:49 UTC 2026 - Lubos Kocman <lubos.kocman@suse.com>
 
 - Add Apache-2.0 WITH Trademark-Clause and Apache-2.0 licenses

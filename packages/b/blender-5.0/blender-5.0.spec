@@ -126,6 +126,7 @@ Patch1:         cmake_manpage_fix.patch
 # PATCH-FIX-OPENSUSE on 15.6 fstream is not included indirectly pull it in directly here
 Patch2:         octree-missing-fstream.patch
 Patch3:         assert.patch
+Patch4:         blender-cmake-4.5.patch
 BuildRequires:  %{py3pkg}-devel
 BuildRequires:  %{py3pkg}-numpy-devel
 BuildRequires:  %{py3pkg}-requests
