@@ -116,4 +116,18 @@ Fix URL to use upstream GitHub release tarball as Source0</comment>
   * feat: Enable UTF-8 mode on Windows by @CommandMC in #92 </comment>
     <requestid>1385709</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>2d792407fe7f0601a56ff3e24de13581</srcmd5>
+    <version>1.4.1</version>
+    <time>1796140767</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.4.1 (skipping 1.4.0):
+  * Avoid hanging or damaging installations when a patch fails or
+    a download is cancelled
+  * Handle missing exclude files and harden failed updates
+  * From 1.4.0: add file exclusion support, v2 bitness support,
+    safer cached chunk cleanup, and lower download polling/copy
+    overhead </comment>
+    <requestid>1401793</requestid>
+  </revision>
 </revisionlist>
