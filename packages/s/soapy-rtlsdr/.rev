@@ -138,4 +138,12 @@ points at the repo rather than the wiki; copyright header.</comment>
     <comment>Update soapy-rtlsdr to the 0.3.4 release tag (folds the Blog V4 snapshot; prefix follows SoapySDR root).</comment>
     <requestid>1384884</requestid>
   </revision>
+  <revision rev="12" vrev="2">
+    <srcmd5>8a380d60cf00ca7df2a19d1e78e6ded9</srcmd5>
+    <version>0.3.4</version>
+    <time>1796140737</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401723</requestid>
+  </revision>
 </revisionlist>
