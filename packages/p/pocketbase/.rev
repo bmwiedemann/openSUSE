@@ -108,4 +108,16 @@
     <comment>1</comment>
     <requestid>1385564</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>aad4eb8c997ba1a3009d5c8b00a376ef</srcmd5>
+    <version>0.40.6</version>
+    <time>1796140759</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.40.6:
+  * Added fileblob bucket escape checks and a configurable limit on
+    source image dimensions when generating thumbnails
+  * Updated golang.org/x, goja, and related dependencies
+  * Fixed minor UI issues</comment>
+    <requestid>1401774</requestid>
+  </revision>
 </revisionlist>

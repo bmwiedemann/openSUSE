@@ -18,7 +18,7 @@
 
 
 Name:           pocketbase
-Version:        0.40.5
+Version:        0.40.6
 Release:        0
 Summary:        Open Source realtime backend
 License:        MIT
