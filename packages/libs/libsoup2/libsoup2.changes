@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Nov 25 21:33:20 UTC 2026 - Michael Gorse <mgorse@suse.com>
+
+- Add libsoup2-server-test-timeouts.patch: fix intermittent server
+  test timeouts (glgo#GNOME/libsoup#379).
+
+-------------------------------------------------------------------
 Fri Nov 20 19:57:36 UTC 2026 - Michael Gorse <mgorse@suse.com>
 
 - Add libsoup2-CVE-2026-66339-2.patch: Pass cached proxy

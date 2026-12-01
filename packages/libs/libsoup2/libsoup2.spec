@@ -138,6 +138,8 @@ Patch54:        libsoup2-CVE-2026-66339-2.patch
 Patch55:        libsoup2-CVE-2026-66337.patch
 # PATCH-FIX-UPSTREAM libsoup2-CVE-2026-3099.patch bsc#1258781 mgorse@suse.com -- auth-domain-digest: Check nonce validity.
 Patch56:        libsoup2-CVE-2026-3099.patch
+# PATCH-FIX-UPSTREAM libsoup2-server-test-timeouts.patch mgorse@suse.com -- fix intermittent server test timeouts.
+Patch57:        libsoup2-server-test-timeouts.patch
 
 BuildRequires:  glib-networking
 BuildRequires:  meson >= 0.50
