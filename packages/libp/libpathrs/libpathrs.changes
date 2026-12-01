@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Nov 30 03:46:13 UTC 2026 - Aleksa Sarai <cyphar@cyphar.com>
+
+- Update to libpathrs v0.2.7. Upstream release notes:
+  <https://github.com/cyphar/libpathrs/releases/tag/v0.2.7>
+
+  This issue resolves some assertion issues when running on older or custom
+  kernels.
+
+-------------------------------------------------------------------
 Sat Sep  5 13:30:21 UTC 2026 - Aleksa Sarai <cyphar@cyphar.com>
 
 - Update to libpathrs v0.2.6. Upstream release notes:
