@@ -29,6 +29,7 @@ Source1:        http://download.savannah.gnu.org/releases/%{name}/%{name}-%{vers
 Source2:        %{name}.keyring
 # https://cgit.git.savannah.nongnu.org/cgit/dmidecode.git/commit/?id=566922aed8f865553aac053bbc43a9a1d3e3594a
 Patch1:         dmidecode-Display-slot-information-for-EDSFF.patch
+Patch2:         dmidecode-fix-pmic0-rcd-revision-number-decoding.patch
 BuildRequires:  xz
 ExclusiveArch:  %ix86 ia64 x86_64 %arm aarch64 riscv64
 

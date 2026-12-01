@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Nov 30 09:24:30 UTC 2026 - Jean Delvare <jdelvare@suse.com>
+
+- Fix DDR5 PMIC0/RCD revision numbers (bsc#1271572)
+  * dmidecode-fix-pmic0-rcd-revision-number-decoding.patch
+
+-------------------------------------------------------------------
 Tue Sep  1 08:40:47 UTC 2026 - Michal Suchanek <msuchanek@suse.de>
 
 - Display slot information for EDSFF (jsc#NVIDIA-68)

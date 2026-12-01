@@ -495,4 +495,12 @@ Partial support for SMBIOS 3.3.0:
     <comment>1</comment>
     <requestid>1375092</requestid>
   </revision>
+  <revision rev="52" vrev="3">
+    <srcmd5>456ee2bacd710be3a56c0a79879f4712</srcmd5>
+    <version>3.7</version>
+    <time>1796141946</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401627</requestid>
+  </revision>
 </revisionlist>
