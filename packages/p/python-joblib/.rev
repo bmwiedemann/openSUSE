@@ -472,4 +472,12 @@
   * fix-generator-unordered-lock.patch, merged upstream</comment>
     <requestid>1374993</requestid>
   </revision>
+  <revision rev="36" vrev="2">
+    <srcmd5>e9aa475edd677535e83198211199883a</srcmd5>
+    <version>1.6.0</version>
+    <time>1796140677</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1400955</requestid>
+  </revision>
 </revisionlist>

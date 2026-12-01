@@ -95,13 +95,15 @@ DISABLED_TESTS="test_multithreaded_parallel_termination_resource_tracker_silent 
                 test_child_raises_parent_exits_cleanly or \
                 test_nested_loop_error_in_grandchild_resource_tracker_silent or \
                 test_parallel_call_cached_function_defined_in_jupyter"
-if [ $(python3 -c 'import sys; print(sys.byteorder)') != "little" ]; then
-  DISABLED_TESTS+=" or test_joblib_pickle_across_python_versions or \
-		test_hash_numpy_noncontiguous or \
+# big-endian architectures; %%ifarch cannot be used here, because
+# for noarch packages %%_target_cpu is always "noarch"
+%if "%{_host_cpu}" == "s390x" || "%{_host_cpu}" == "ppc64" || "%{_host_cpu}" == "ppc"
+DISABLED_TESTS+=" or test_joblib_pickle_across_python_versions or \
+                test_hash_numpy_noncontiguous or \
                 test_hashes_are_different_between_c_and_fortran_contiguous_arrays or \
                 test_hashes_stay_the_same_with_numpy_objects or \
                 test_non_contiguous_array_pickling"
-fi
+%endif
 %pytest -k "not ($DISABLED_TESTS)"
 
 %files %{python_files}

@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Nov 19 16:06:38 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Fix the big-endian test exclusions in %check: the byte order
+  was detected by calling `python3`, which does not exist in
+  build roots without the default python3 symlink (e.g. SLFO),
+  so the exclusions were silently skipped and
+  test_joblib_pickle_across_python_versions_with_mmap failed on
+  s390x. Check %{_host_cpu} instead (%ifarch does not work in
+  noarch packages).
+
+-------------------------------------------------------------------
 Tue Sep  1 04:28:52 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 1.6.0:
