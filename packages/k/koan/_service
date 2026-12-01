@@ -7,7 +7,7 @@
     <param name="extract">koan.spec</param>
     <param name="exclude">tests*</param>
 -->
-    <param name="revision">main</param>
+    <param name="revision">v3.3.1</param>
     <param name="versionformat">@PARENT_TAG@+git@TAG_OFFSET@</param>
     <param name="versionrewrite-pattern">v(.*?)(\+git0)?$</param>
   </service>

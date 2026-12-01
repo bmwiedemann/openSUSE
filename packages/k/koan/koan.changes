@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Sat Oct 17 17:22:52 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 3.3.1:
+  * Port the OpenVZ ovz-install helper from bash into Python inside
+    koan.virt.openvz so packaged OpenVZ container installs work
+    without an external script.
+  * Fix koan --update-files failing with an unknown curl option due
+    to a trailing space in the "--output" argument.
+  * Fix a Python 3 TypeError when merging dict.keys() views in
+    OpenVZ start_install() by using a set union.
+  * Treat libvirt domain state 4 (shutting down) as "running" in
+    VIRT_STATE_NAME_MAP to avoid a race condition while waiting for
+    a VM to shut down.
+  * Preserve custom HTTP ports in get_install_tree_from_autoinst()
+    by formatting the autoinstall URL with http_server instead of
+    server.
+  * Add a --version flag to the koan CLI, migrate koan and
+    cobbler-register argument parsing from optparse to argparse,
+    and switch to setuptools console_scripts entrypoints in
+    koan.cli.
+  * Move the hypervisor installation backends into the koan.virt
+    subpackage (xen, qemu, openvz, vmw, image).
+  * Derive package version via setuptools_scm.
+- Add python-setuptools_scm BuildRequires, set
+  SETUPTOOLS_SCM_PRETEND_VERSION, enable the pytest %check suite,
+  run %fdupes, and drop obsolete debbuild conditionals.
+
+-------------------------------------------------------------------
 Fri Jun 13 10:26:43 UTC 2025 - Nico Krapp <nico.krapp@suse.com>
 
 - Update to 3.0.1+git68
