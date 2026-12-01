@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Wed Nov 25 19:56:40 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- CVE-2026-115791: Prevent shadowing stdlib in
+  gzip/tarfile/zipfile CLI (bsc#1290431)
+   CVE-2026-115791-cli-stdlib-shadowing.patch
+
+-------------------------------------------------------------------
+Wed Nov 25 19:54:42 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- CVE-2026-19552: Check hostname in ssl.get_server_certificate
+  with custom ca_certs (bsc#1290435)
+   CVE-2026-19552-ssl-hostname.patch
+
+-------------------------------------------------------------------
+Wed Nov 25 19:53:12 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- CVE-2026-16052: Refuse semicolons in cookie attributes except
+  Comment (bsc#1290439)
+   CVE-2026-16052-cookie-attributes.patch
+
+-------------------------------------------------------------------
+Wed Nov 25 19:52:42 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- CVE-2026-124249: Check cookie policy before deleting expired
+  cookies (bsc#1290433)
+   CVE-2026-124249-cookie-policy.patch
+
+-------------------------------------------------------------------
 Mon Nov 23 11:58:47 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - CVE-2026-103995: gh-150751: validate http.client

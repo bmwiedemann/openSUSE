@@ -243,6 +243,18 @@ Patch58:        CVE-2026-116566-getaddrinfo-null-bytes.patch
 # PATCH-FIX-UPSTREAM CVE-2026-103995-http-client-length.patch bsc#1288328 mcepl@suse.com
 # gh-150751: validate http.client Content-Length and chunk-size
 Patch59:        CVE-2026-103995-http-client-length.patch
+# PATCH-FIX-UPSTREAM CVE-2026-124249-cookie-policy.patch bsc#1290433 mcepl@suse.com
+# Check cookie policy before deleting expired cookies
+Patch60:        CVE-2026-124249-cookie-policy.patch
+# PATCH-FIX-UPSTREAM CVE-2026-16052-cookie-attributes.patch bsc#1290439 mcepl@suse.com
+# Refuse semicolons in cookie attributes except Comment
+Patch61:        CVE-2026-16052-cookie-attributes.patch
+# PATCH-FIX-UPSTREAM CVE-2026-19552-ssl-hostname.patch bsc#1290435 mcepl@suse.com
+# Check hostname in ssl.get_server_certificate with custom ca_certs
+Patch62:        CVE-2026-19552-ssl-hostname.patch
+# PATCH-FIX-UPSTREAM CVE-2026-115791-cli-stdlib-shadowing.patch bsc#1290431 mcepl@suse.com
+# Prevent shadowing stdlib in gzip/tarfile/zipfile CLI
+Patch63:        CVE-2026-115791-cli-stdlib-shadowing.patch
 #### Python 3.14 END OF PATCHES
 BuildRequires:  autoconf-archive
 BuildRequires:  automake
