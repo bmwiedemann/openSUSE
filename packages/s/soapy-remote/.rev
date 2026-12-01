@@ -195,4 +195,12 @@ Built locally on Tumbleweed/aarch64; rpmlint reports 0 errors, 0 warnings,
     <comment>Update soapy-remote to 0.5.4: stream/RPC robustness fixes</comment>
     <requestid>1397529</requestid>
   </revision>
+  <revision rev="14" vrev="2">
+    <srcmd5>8b62efa746f6b815362eb068d4ee0972</srcmd5>
+    <version>0.5.4</version>
+    <time>1796140738</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401724</requestid>
+  </revision>
 </revisionlist>
