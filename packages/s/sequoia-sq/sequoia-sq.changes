@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Nov 26 08:12:09 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Run cargo_test with --lib.
+- Use find to locate OUT_DIR for man pages and completions to
+  adapt to new Cargo build artifact directory layout.
+
+-------------------------------------------------------------------
 Mon Oct 12 11:49:02 UTC 2026 - Felix Niederwanger <felix.niederwanger@suse.de>
 
 - Use crypto-openssl also for tests

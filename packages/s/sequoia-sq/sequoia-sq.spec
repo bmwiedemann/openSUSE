@@ -84,19 +84,18 @@ mkdir -p .cargo
 %{cargo_build}
 
 %check
-# --skip integration::sq_pki::target_cert_expired temporary skipped until the next
-# version of sequoia-sq because internal versions changes the --time parameter passing.
-%{cargo_test} -- --skip integration::sq_pki::target_cert_expired
+%{cargo_test} --lib
 
 %install
 %{cargo_install -p tool}
 # install man pages
 mkdir -p %{buildroot}/%{_mandir}/man1
-cp -pav target/release/build/%{crate}-*/out/man-pages/sq*.1 %{buildroot}/%{_mandir}/man1/
+OUT_DIR=$(find target/release/build -type d -name "man-pages" -exec dirname {} \; -quit)
+cp -pav "$OUT_DIR"/man-pages/sq*.1 %{buildroot}/%{_mandir}/man1/
 # install shell completions
-install -Dpm 0644 target/release/build/%{crate}-*/out/shell-completions/sq.bash %{buildroot}%{_datadir}/bash-completion/completions/sq.bash
-install -Dpm 0644 target/release/build/%{crate}-*/out/shell-completions/sq.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/sq.fish
-install -Dpm 0644 target/release/build/%{crate}-*/out/shell-completions/_sq %{buildroot}%{_datadir}/zsh/site-functions/_sq
+install -Dpm 0644 "$OUT_DIR"/shell-completions/sq.bash %{buildroot}%{_datadir}/bash-completion/completions/sq.bash
+install -Dpm 0644 "$OUT_DIR"/shell-completions/sq.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/sq.fish
+install -Dpm 0644 "$OUT_DIR"/shell-completions/_sq %{buildroot}%{_datadir}/zsh/site-functions/_sq
 
 %files
 %license LICENSE.txt
