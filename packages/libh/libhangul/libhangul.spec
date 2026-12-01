@@ -32,6 +32,7 @@ BuildRequires:  intltool
 BuildRequires:  libexpat-devel
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(check)
 
 %description
 Hangul input library used by scim-hangul and ibus-hangul
@@ -86,6 +87,10 @@ export CXXFLAGS="%{optflags}"
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
 %find_lang %{name}
+
+%check
+%make_build -C test check
+cat test/test.log
 
 %post -n %{name}%{soname} -p /sbin/ldconfig
 %postun -n %{name}%{soname} -p /sbin/ldconfig

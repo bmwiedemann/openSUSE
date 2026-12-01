@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec  1 01:41:42 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: add pkgconfig(check) and run the
+  test suite from the test directory in %check.
+
+-------------------------------------------------------------------
 Sun Jun 22 03:28:35 UTC 2025 - Marguerite Su <i@marguerite.su>
 
 - Update to version 0.2.0
