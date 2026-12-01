@@ -26,7 +26,7 @@
 %bcond_without tests
 
 Name:           libpkgmanifest
-Version:        0.5.9
+Version:        0.6.2
 Release:        0
 Summary:        Library for working with RPM manifests
 License:        LGPL-2.1-or-later
@@ -37,6 +37,7 @@ BuildRequires:  gcc-c++ >= 10.1
 BuildRequires:  pkgconf-pkg-config
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(yaml-cpp) >= 0.7.0
+BuildRequires:  pkgconfig(rpm)
 
 %if %{with tests}
 BuildRequires:  pkgconfig(gmock)
@@ -83,7 +84,7 @@ RPM package manifest files.
 
 %files -n %{libname}
 %{_libdir}/%{name}.so.%{libsoversion}
-%license LICENSE
+%license COPYING.LIB
 %doc README.md
 
 # -----------------------------------------------------------------

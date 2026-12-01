@@ -15,4 +15,12 @@
     <comment>- Drop Werror to fix build on 32-bit arches</comment>
     <requestid>1328689</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>ca1af87321b4be9140cc2c79fbab4f35</srcmd5>
+    <version>0.6.2</version>
+    <time>1796140703</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401463</requestid>
+  </revision>
 </revisionlist>
