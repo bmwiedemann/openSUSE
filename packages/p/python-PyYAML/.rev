@@ -342,4 +342,22 @@
     3.14 and free-threading (experimental)</comment>
     <requestid>1308072</requestid>
   </revision>
+  <revision rev="38" vrev="1">
+    <srcmd5>c27fd1ffa27649a7e0399b948149ab49</srcmd5>
+    <version>6.0.4</version>
+    <time>1796141954</time>
+    <user>anag_factory</user>
+    <comment>- spec file fixes
+
+- Update to 6.0.4:
+  * Fixed exponential merge key expansion denial of service via
+    duplicate anchor aliases in `&lt;&lt;` merge processing (upstream
+    issue #897): a sub-KB document could previously trigger
+    millions of element extensions and exhaust CPU and memory
+    during safe loading
+  * Exposed libyaml 0.2.6 recursion control API (no-op when
+    building against older libyaml)
+  * Added support for Python 3.15, dropped EoL Python 3.8 and 3.9</comment>
+    <requestid>1401696</requestid>
+  </revision>
 </revisionlist>

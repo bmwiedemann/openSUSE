@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Mon Nov 30 14:41:56 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- spec file fixes
+
+-------------------------------------------------------------------
+Sat Nov 28 06:56:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 6.0.4:
+  * Fixed exponential merge key expansion denial of service via
+    duplicate anchor aliases in `<<` merge processing (upstream
+    issue #897): a sub-KB document could previously trigger
+    millions of element extensions and exhaust CPU and memory
+    during safe loading
+  * Exposed libyaml 0.2.6 recursion control API (no-op when
+    building against older libyaml)
+  * Added support for Python 3.15, dropped EoL Python 3.8 and 3.9
+
+-------------------------------------------------------------------
 Mon Sep 29 21:29:11 UTC 2025 - Dirk Müller <dmueller@suse.com>
 
 - update to 6.0.3:

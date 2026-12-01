@@ -1,7 +1,7 @@
 #
 # spec file for package python-PyYAML
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-PyYAML
-Version:        6.0.3
+Version:        6.0.4
 Release:        0
 Summary:        YAML parser and emitter for Python
 License:        MIT
@@ -29,8 +29,9 @@ BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
-BuildRequires:  libyaml-devel
+BuildRequires:  pkgconfig
 BuildRequires:  python-rpm-macros
+BuildRequires:  pkgconfig(yaml-0.1)
 %python_subpackages
 
 %description
@@ -44,7 +45,7 @@ supports standard YAML tags and provides Python-specific tags that
 allow to represent an arbitrary Python object.
 
 PyYAML is applicable for a broad range of tasks from complex
-configuration files to object serialization and persistance.
+configuration files to object serialization and persistence.
 
 %prep
 %autosetup -p1 -n pyyaml-%{version}
@@ -53,8 +54,7 @@ configuration files to object serialization and persistance.
 export CFLAGS="%{optflags}"
 export PYYAML_FORCE_CYTHON=1
 %pyproject_wheel
-# Fix example permissions.
-find examples/ -type f | xargs chmod a-x
+find examples/ -type f -exec chmod a-x {} +
 
 %install
 %pyproject_install
@@ -67,7 +67,7 @@ ulimit -Sn 2048
 %endif
 %{python_expand PYTHONPATH=%{buildroot}%{$python_sitearch} $python tests/legacy_tests/test_all.py}
 
-%files %{python_files}
+%files %python_files
 %license LICENSE
 %doc CHANGES README.md examples/
 %{python_sitearch}/yaml
