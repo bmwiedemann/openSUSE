@@ -1422,4 +1422,23 @@
     <comment>Push GNOME 51.1</comment>
     <requestid>1385397</requestid>
   </revision>
+  <revision rev="160" vrev="1">
+    <srcmd5>a85d05609b827fa250e4a8303c0c15b1</srcmd5>
+    <version>3.62.2</version>
+    <time>1796140709</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.62.2:
+  * Bug Fixes:
+    + m365: Speed up online directory searches
+    + m365: Retry batch requests when the response envelope is unparseable
+    + EWS: Do not drop password of a shared connection in try_credentials()
+    + EWS: Fix NTLM auth failure of the offline address book download
+  * Miscellaneous: EWS: Retry requests after ErrorServerBusy returned with HTTP
+    status 500
+  * Updated translations.
+
+    - Add a per-folder coalescing gate for sync and refresh
+    - camel: Do not save the folder summary in the subclass dispose</comment>
+    <requestid>1401570</requestid>
+  </revision>
 </revisionlist>
