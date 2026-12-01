@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Mon Nov 30 08:33:41 UTC 2026 - Dr. Werner Fink <werner@suse.de>
+
+- Add ncurses patch 20261128
+  + add linux7.1 and linux7.x (adapted from patch by Alexey Gladkov) -TD
+  + fix compiler-warnings in link_test when configured for traces.
+  + correct call to getopt in test-driver for captoinfo (report by
+    Igor Sobrado Delgad).
+
+-------------------------------------------------------------------
+Thu Nov 26 09:52:17 UTC 2026 - Dr. Werner Fink <werner@suse.de>
+
+- Add ncurses patch 20261121
+  + in-progress work on new mouse functions
+  + add uclinux to CF_SHARED_OPTS (report/patch by Yegor Yefremov).
+  + add check for buffer-overflow in infocmp "-i" option (report/testcase
+    by Martin Mirchev).
+  + fix spop() underflow in lib_tparm.c (report/testcase by Chen Mengda).
+
+-------------------------------------------------------------------
 Mon Nov 16 11:21:58 UTC 2026 - Dr. Werner Fink <werner@suse.de>
 
 - Add ncurses patch 20261114

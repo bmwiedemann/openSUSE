@@ -5982,4 +5982,23 @@
     copies (patch by Martin Mirchev).</comment>
     <requestid>1397899</requestid>
   </revision>
+  <revision rev="346" vrev="119">
+    <srcmd5>c2b8974081ccd2a293a7e207136a4282</srcmd5>
+    <version>unknown</version>
+    <time>1796140674</time>
+    <user>anag_factory</user>
+    <comment>- Add ncurses patch 20261128
+  + add linux7.1 and linux7.x (adapted from patch by Alexey Gladkov) -TD
+  + fix compiler-warnings in link_test when configured for traces.
+  + correct call to getopt in test-driver for captoinfo (report by
+    Igor Sobrado Delgad).
+
+- Add ncurses patch 20261121
+  + in-progress work on new mouse functions
+  + add uclinux to CF_SHARED_OPTS (report/patch by Yegor Yefremov).
+  + add check for buffer-overflow in infocmp &quot;-i&quot; option (report/testcase
+    by Martin Mirchev).
+  + fix spop() underflow in lib_tparm.c (report/testcase by Chen Mengda).</comment>
+    <requestid>1401656</requestid>
+  </revision>
 </revisionlist>
