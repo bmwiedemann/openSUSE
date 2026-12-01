@@ -29,7 +29,7 @@
 %define torch_ver_lt 2.15
 %{?sle15_python_module_pythons}
 Name:           python-torchvision
-Version:        0.29.1
+Version:        0.29.2
 Release:        0
 Summary:        Image datasets, models and transforms for PyTorch
 # Legal-Review-Notice: ships a bundled giflib 5.2.2 (MIT) under
@@ -109,7 +109,7 @@ find %{buildroot} -name '*.py' ! -perm /111 -exec sed -i '1{/^#!/d}' {} +
 cd %{_tmppath}
 %python_expand PYTHONPATH=%{buildroot}%{$python_sitearch} $python -B -c "import torchvision; assert torchvision.__version__ == '%{version}', torchvision.__version__; from torchvision import ops, transforms, io"
 
-%files %{python_files}
+%files %python_files
 %license LICENSE
 %doc README.md
 %{python_sitearch}/torchvision

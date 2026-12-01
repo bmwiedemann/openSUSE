@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Thu Oct 29 12:19:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.29.2 (built against python-torch 2.14.x):
+  * Harden dataset archive extraction against path traversal
+    outside the target directory (pytorch/vision#9694)
+  * Check inputs of the CPU roi_align, roi_pool, ps_roi_align
+    and ps_roi_pool kernels: out-of-range batch indices and
+    bad shapes now raise instead of touching memory out of
+    bounds (pytorch/vision#9684)
+  * CVE-2026-137507: path traversal in _extract_tar()
+    allows writing outside the extraction directory (boo#1292111)
+  * No new features; still compatible with PyTorch 2.14 and
+    later. Packagers only ship one py3-none wheel per
+    platform now (pytorch/vision#9643)
+
+-------------------------------------------------------------------
 Fri Oct  2 05:50:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.29.1 (built against python-torch 2.14.0):

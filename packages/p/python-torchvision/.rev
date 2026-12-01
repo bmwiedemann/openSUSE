@@ -81,4 +81,12 @@ Fri Aug 21 08:47:56 UTC 2026 - Martin Pluskal &lt;mpluskal@suse.com&gt;
     <comment>Update to 0.29.1, an upstream patch release with no user-visible changes, built against python-torch 2.14.0. Upstream relaxes its torch pin from torch==2.14.0 to torch&gt;=2.14, declaring torchvision ABI stable w.r.t. PyTorch 2.14; our &gt;=2.14.0 and &lt;2.15 bounds are unchanged and now match that.</comment>
     <requestid>1382023</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>6831ce1b7704ea1998b3c321433e4387</srcmd5>
+    <version>0.29.2</version>
+    <time>1796140841</time>
+    <user>anag_factory</user>
+    <comment>Update python-torchvision to 0.29.2: path traversal fix in archive extraction (boo#1292111).</comment>
+    <requestid>1401889</requestid>
+  </revision>
 </revisionlist>
