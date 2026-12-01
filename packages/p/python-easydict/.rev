@@ -16,4 +16,12 @@ Changes: Initial package of python-easydict 1.13: access dict values as attribut
     <comment>Update to 1.14</comment>
     <requestid>1396397</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>e916410808de0943e83d075cbbd6bce2</srcmd5>
+    <version>1.15</version>
+    <time>1796140806</time>
+    <user>anag_factory</user>
+    <comment>Update python-easydict to 1.15: allow non-string keys without setting attributes.</comment>
+    <requestid>1401862</requestid>
+  </revision>
 </revisionlist>

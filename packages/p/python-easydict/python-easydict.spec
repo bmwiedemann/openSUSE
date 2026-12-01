@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-easydict
-Version:        1.14
+Version:        1.15
 Release:        0
 Summary:        Access dict values as attributes (works recursively)
 License:        LGPL-3.0-only

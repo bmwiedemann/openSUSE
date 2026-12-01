@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:49:50 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.15:
+  * Allow non-string keys without setting attributes: init,
+    update and pop no longer raise TypeError on non-string
+    keys; nested values under such keys still convert
+    recursively
+
+-------------------------------------------------------------------
 Mon Nov  9 18:13:10 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.14:
