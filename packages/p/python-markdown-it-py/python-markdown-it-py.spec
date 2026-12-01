@@ -23,18 +23,18 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-markdown-it-py
-Version:        4.2.0
+Version:        4.3.0
 Release:        0
 Summary:        Python port of markdown-it Markdown parsing
 License:        MIT
 URL:            https://github.com/executablebooks/markdown-it-py/
 Source:         https://github.com/executablebooks/markdown-it-py/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-BuildRequires:  %{python_module flit-core}
-BuildRequires:  %{python_module mdurl}
+BuildRequires:  %{python_module flit-core >= 3.4}
+BuildRequires:  %{python_module mdurl >= 0.1}
 BuildRequires:  %{python_module pip}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       python-mdurl
+Requires:       python-mdurl >= 0.1
 Suggests:       python-mdit-py-plugins
 BuildArch:      noarch
 %if %{with libalternatives}
@@ -45,7 +45,7 @@ Requires(post): update-alternatives
 Requires(postun): update-alternatives
 %endif
 # SECTION tests
-BuildRequires:  %{python_module linkify-it-py}
+BuildRequires:  %{python_module linkify-it-py >= 1}
 BuildRequires:  %{python_module pytest-regressions}
 BuildRequires:  %{python_module pytest}
 # /SECTION

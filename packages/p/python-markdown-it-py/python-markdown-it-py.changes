@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sun Nov 29 21:22:43 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 4.3.0:
+  * This release fixes two quadratic-time parsing paths that let
+    crafted input stall rendering for minutes (security),
+  * aligns several parsing rules with CommonMark 0.31.2 and
+    markdown-it 15.0.x, turns parser rules that never advance into a `RuntimeError`
+    instead of an infinite loop, makes rendering linear on PyPy
+    and free-threaded CPython, and adds support for Python 3.14.
+  * Python 3.10 is still supported.
+  * If you write plugins or render rules, or edit
+    `SyntaxTreeNode` trees, please read the upgrade notes at the
+    end.
+  * Fix quadratic-time inline parsing of long runs of
+    characters that start an inline rule without completing one
+    (such as `&`, `<`, `~` or incomplete entities), which let a
+    few hundred kilobytes of input stall rendering for seconds to
+    minutes, in #423, thanks to @hdimer
+  * Reject unterminated inline HTML (`<!--`, `<?`, `<!CDATA[`,
+    `<!X`) in constant time when `html` is enabled (as in the
+    default `commonmark` preset), instead of rescanning to the
+    end of the input for every opener
+
+-------------------------------------------------------------------
 Thu May 28 04:21:10 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 4.2.0:

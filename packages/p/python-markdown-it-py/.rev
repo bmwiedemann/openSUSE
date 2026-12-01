@@ -135,4 +135,31 @@
     strikethrough</comment>
     <requestid>1355508</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>e5f3d7a92e905560edbbc066aeee050d</srcmd5>
+    <version>4.3.0</version>
+    <time>1796140705</time>
+    <user>anag_factory</user>
+    <comment>- update to 4.3.0:
+  * This release fixes two quadratic-time parsing paths that let
+    crafted input stall rendering for minutes (security),
+  * aligns several parsing rules with CommonMark 0.31.2 and
+    markdown-it 15.0.x, turns parser rules that never advance into a `RuntimeError`
+    instead of an infinite loop, makes rendering linear on PyPy
+    and free-threaded CPython, and adds support for Python 3.14.
+  * Python 3.10 is still supported.
+  * If you write plugins or render rules, or edit
+    `SyntaxTreeNode` trees, please read the upgrade notes at the
+    end.
+  * Fix quadratic-time inline parsing of long runs of
+    characters that start an inline rule without completing one
+    (such as `&amp;`, `&lt;`, `~` or incomplete entities), which let a
+    few hundred kilobytes of input stall rendering for seconds to
+    minutes, in #423, thanks to @hdimer
+  * Reject unterminated inline HTML (`&lt;!--`, `&lt;?`, `&lt;!CDATA[`,
+    `&lt;!X`) in constant time when `html` is enabled (as in the
+    default `commonmark` preset), instead of rescanning to the
+    end of the input for every opener</comment>
+    <requestid>1401502</requestid>
+  </revision>
 </revisionlist>
