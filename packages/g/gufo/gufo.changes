@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Mon Nov 30 11:45:06 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- Updated to version 0.38.1
+  * inkling2: end forced single tool calls cleanly
+  * cli: finalize extension store and registry facades
+  * serve: compute WebSocket accept key without OpenSSL
+  * Release notes: https://github.com/gufo-org/gufo/releases/tag/v0.38.1
+- Updated to version 0.38.0
+  * core: BREAKING: parse safetensors headers in Rust
+  * remove dead code, unused DeepSeek V4 kernels and
+    GUFO_HOST/GUFO_PORT aliases
+  * qwen: accept the Qwen3 pre-tokenizer split
+  * serve: add the rerank capability and gufo serve
+    rerank
+  * serve: accept Open WebUI call context items and
+    response options in realtime conversations
+  * serve: transcribe conversation turns and accept
+    Open WebUI realtime sessions
+  * serve: export Prometheus metrics from ASR and
+    embedding servers
+  * serve: export request queue and first-token latency
+    histograms
+  * bench: abort interface rounds after worker launch
+    failure
+  * bench: account for cached tokens in partial prompt
+    timings
+  * cache: clear resident source flags after demotion
+  * cache: evict disk checkpoints when metadata fills
+    its allowance
+  * cache: keep checkpoints out of state-page sheds
+    while a restore reads them
+  * ext: keep cgroup memory sampling under its root
+- Update generated using pbuild-ai
+
+-------------------------------------------------------------------
 Thu Nov 26 11:33:25 UTC 2026 - Adrian Schröter <adrian@suse.de>
 
 - make it possible to configure (and run) multiple instances

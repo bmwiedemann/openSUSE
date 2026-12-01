@@ -4,6 +4,9 @@
 ## Default:        "127.0.0.1"
 ## ServiceRestart: gufo
 #
+# NOTE: These are global settings. 
+#       Model specific settings should be done in /etc/gufo
+#
 # set it to 0.0.0.0 for global network access
 #
 GUFO_HOST="127.0.0.1"
