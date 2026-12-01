@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Nov 26 01:38:52 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 4.5.17
+  - 2b54aeb1324 Fix #166740: Particles: Slow hair distribution with
+    few faces
+
+-------------------------------------------------------------------
 Thu Nov 19 18:32:51 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.de>
 
 - Add blender-4.5-cmake-4.5.patch to fix build with CMake 4.5
