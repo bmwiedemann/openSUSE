@@ -17,7 +17,7 @@
 
 
 Name:           yast2-trans
-Version:        84.87.20261121.264d72c581
+Version:        84.87.20261126.67bfc1d8ce
 Release:        0
 Summary:        YaST2 - Translation Container Package
 License:        GPL-2.0-or-later
