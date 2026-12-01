@@ -1,0 +1,9 @@
+<services>
+  <service name="format_spec_file" mode="manual" />
+  <service name="download_files" mode="manual" />
+  <service name="cargo_vendor" mode="manual">
+     <param name="src">anomaly-hex-*.tar.gz</param>
+     <param name="compression">zst</param>
+     <param name="update">false</param>
+  </service>
+</services>

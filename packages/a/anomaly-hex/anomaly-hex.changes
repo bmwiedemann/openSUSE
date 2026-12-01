@@ -1,0 +1,21 @@
+-------------------------------------------------------------------
+Mon Nov 30 13:48:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Initial package of Hex 3.5.2, local-first voice dictation
+  by Anomaly: hold a key, speak, and it types, with on-device
+  recognition and optional voice commands on Linux.
+- Binary renamed to anomaly-hex: Factory's hex owns /usr/bin/hex.
+- Speech models download on first run; none ship in this package.
+- Syntax highlighting in diffs and code views is disabled (plain
+  rendering, anomaly-hex-disable-rune-kit-syntax.patch):
+  rune-kit's syntax feature needs a prebuilt lexer wasm with no
+  published sources (PATCH-FIX-OPENSEUSE).
+- One localhost timing test skipped in %check: it asserts a <2s
+  round-trip and flakes at 2.01-2.06s on loaded shared workers.
+- Requires hicolor-icon-theme at runtime and owns
+  %{_datadir}/icons/hicolor/ for the shipped icons.
+- ExcludeArch riscv64: upstream updater/linux.rs defines its
+  TARGET download constants for known triples only (upstream
+  portability gap, not spec-fixable).
+
+

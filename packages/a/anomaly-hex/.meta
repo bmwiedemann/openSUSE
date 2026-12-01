@@ -1,0 +1,7 @@
+<package name="anomaly-hex" project="openSUSE:Factory">
+  <title>Local voice dictation</title>
+  <description>Hex is local-first voice dictation by Anomaly: hold a key, speak, and it
+types. Recognition runs on the device, with optional voice commands on
+Linux. Speech models download on first run; none ship in this package.</description>
+  <url>https://github.com/anomalyco/hex</url>
+</package>
