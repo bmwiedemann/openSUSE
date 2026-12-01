@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Nov 12 23:29:50 UTC 2026 - Harshvardhan Sharma <harshvardhan.sharma@suse.com>
+
+- Skip test_workers_fail_fast in %%check: it expects parallel
+  workers and fails on build hosts with 2 CPUs (bsc#1290201)
+
+-------------------------------------------------------------------
 Sat Oct 31 22:51:47 UTC 2026 - Harshvardhan Sharma <harshvardhan.sharma@suse.com>
 
 - Update to 26.10.0:

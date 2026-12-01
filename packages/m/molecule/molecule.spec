@@ -196,6 +196,8 @@ IGNORED_CHECKS="${IGNORED_CHECKS} or test_env_var_cli_precedence[env_report_only
 IGNORED_CHECKS="${IGNORED_CHECKS} or test_env_var_cli_precedence[env_borders_only]"
 IGNORED_CHECKS="${IGNORED_CHECKS} or test_env_var_cli_precedence[no_env_cli_report_only]"
 IGNORED_CHECKS="${IGNORED_CHECKS} or test_collection_directory_property"
+# expects parallel workers: with --workers cpus-1 a 2-CPU build host runs sequentially
+IGNORED_CHECKS="${IGNORED_CHECKS} or test_workers_fail_fast"
 
 %pytest -k "not (${IGNORED_CHECKS})" -W ignore:'There is no current event loop'
 %endif
