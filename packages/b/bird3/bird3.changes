@@ -1,4 +1,46 @@
 -------------------------------------------------------------------
+Mon Nov 30 19:43:53 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 3.4.1
+  * BGP: Allocate buffer for notification data in bgp_error().
+  * BGP: Fix crash in dump resources.
+  * BGP: Fix endianess in version mismatch error notification.
+  * BGP: Fix interface range option.
+  * BGP: Fix memory leaks of hostname capability.
+  * BGP: Hotfix for listen socket cleanup.
+  * BGP: Run external TX from event.
+  * BMP: Fix crash on stalled connection.
+  * BMP: Fix race condition of shutdown on both sides.
+  * OSPF: Fix special case of receiving self-originated network-LSA.
+  * RAdv: Fix protocol template handling for RDNSS/DNSSL/custom
+    options.
+  * RIP: Improve checks for authenticated packets.
+  * EVPN: Fix handling of BUM routes in route notifications.
+  * Kernel: Fix route update when recycling route IDs.
+  * RPKI: Fix handling of ASPA PDUs with strange length.
+  * RPKI: Fix string buffer handling in rpki_log_packet().
+  * BFD: Hotfix for request reference cleanup.
+  * CLI: Fix crashes on premature socket close.
+  * Filter: Fix out-of-range bit access in trie.
+  * Filter: Reset the parser state on each parse.
+  * Filter: Store a function's body in the symbol it defines.
+  * IO: Init random seed in threads.
+  * Lib: Fix race condition in mslab.
+  * Lib: Fix stack overflow in bt_fmt_bytestr().
+  * Lockfree journal: Fix item size handling.
+  * Lockfree journal: Remove unnecessary seq_cst ordering.
+  * Nest: Fix IPv6 prefix handling in flowspec validation.
+  * Nest: Fix NULL-pointer access in route export.
+  * Nest: Fix over-read in ea_list_copy().
+  * Nest: Fix zero-sized VLA in ea_do_prune().
+  * Proto: Cleanup must be called from a clean context.
+  * Table: Fix route ID map update for obsolete routes in merged
+    export.
+  * Table: Fix sentinel node leak.
+  * Thread status: Fix improbable use-after-free.
+  * Doc: Fix type of weight parameter of static route.
+
+-------------------------------------------------------------------
 Tue Oct 13 06:22:15 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to versoin 3.4.0
