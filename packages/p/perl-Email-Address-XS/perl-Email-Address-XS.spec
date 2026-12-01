@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Email-Address-XS
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,10 +18,10 @@
 
 %define cpan_name Email-Address-XS
 Name:           perl-Email-Address-XS
-Version:        1.50.0
+Version:        1.60.0
 Release:        0
-# 1.05 -> normalize -> 1.50.0
-%define cpan_version 1.05
+# 1.06 -> normalize -> 1.60.0
+%define cpan_version 1.06
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Parse and format RFC 5322 email addresses and groups
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -43,6 +43,13 @@ generate a string value for those headers from a list of email addresses
 objects. Module is backward compatible with at
 https://tools.ietf.org/html/rfc2822 and at
 https://tools.ietf.org/html/rfc822.
+
+This module supports also _Internationalized Email Headers_ compatible with
+at https://tools.ietf.org/html/rfc6532. All _internationalized_ strings
+should be expressed in UNICODE (sequence of ordinals / code points), which
+is the correct Perl way and not in a some encoded form (UTF-8, UTF-16,
+legacy 8-bit, etc...). Note that all UNICODE code points above 'U+FF' are
+accepted.
 
 Parser and formatter functionality is implemented in XS and uses shared
 code from Dovecot IMAP server.

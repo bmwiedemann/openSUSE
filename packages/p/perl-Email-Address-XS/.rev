@@ -24,4 +24,15 @@
   See https://github.com/openSUSE/cpanspec/issues/47 for details</comment>
     <requestid>1309342</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>6df60c78f30554753a2973fcc10ab5fa</srcmd5>
+    <version>1.60.0</version>
+    <time>1796140713</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.60.0 (1.06)
+   see /usr/share/doc/packages/perl-Email-Address-XS/Changes
+  1.06  Thu Nov 05 13:39:23 2026
+  	- fix formatting phrase input which contains &quot;=?&quot; substring but is not MIME word (CVE-2026-120362) [bsc#1292248]</comment>
+    <requestid>1401638</requestid>
+  </revision>
 </revisionlist>
