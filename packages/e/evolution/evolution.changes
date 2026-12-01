@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Fri Nov 27 09:52:48 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 3.62.2:
+  * Bug Fixes:
+    + mail-notification: Pass activation ID from the notification to the window
+    + Calendar: Handle 'week' duration in repeated reminder interval
+    + EMessageList: Do not auto-select on newly arrived mail
+    + Mail: Freeze when a Search Folder source folder is renamed to the same
+      name
+    + EWebView: Prevent a memory reallocation when setting the CORS allow list
+  * Updated translations.
+
+-------------------------------------------------------------------
 Fri Oct  9 09:43:15 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 3.62.1:
