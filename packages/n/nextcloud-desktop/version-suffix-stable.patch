@@ -1,0 +1,11 @@
+--- desktop-35.0.5/VERSION.cmake
++++ desktop-35.0.5/VERSION.cmake
+@@ -33,7 +33,7 @@
+ # Define default suffixes if not set
+ # ------------------------------------
+ if(NOT DEFINED MIRALL_VERSION_SUFFIX)
+-    set(MIRALL_VERSION_SUFFIX "daily")  # e.g. beta1, rc1, etc.
++    set(MIRALL_VERSION_SUFFIX "stable")  # e.g. beta1, rc1, etc.
+ endif()
+ 
+ if(NOT DEFINED MIRALL_VERSION_BUILD)

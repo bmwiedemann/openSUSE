@@ -1,4 +1,52 @@
 -------------------------------------------------------------------
+Tue Dec  1 13:09:39 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add nextcloud-desktop-qt6.12-QFileInfo.patch: include QFileInfo in asyncimageresponse.cpp for Qt 6.12+ (gh#nextcloud/desktop#11456).
+
+-------------------------------------------------------------------
+Tue Dec  1 06:44:07 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
+
+- Update to 35.0.5:
+  * Add a default configuration for selective sync
+    (gh#nextcloud/desktop#11210)
+  * Skip redundant metadata writes during paginated ingestion
+    (gh#nextcloud/desktop#11241)
+  * Show only kept read-only items in activities
+    (gh#nextcloud/desktop#11244)
+  * Generate internal links from Global Scale capabilities
+    (gh#nextcloud/desktop#11196)
+  * Show the classic context menu on Linux
+    (gh#nextcloud/desktop#11250)
+  * Do not forward request bodies on cross-origin redirects
+    (gh#nextcloud/desktop#11252)
+  * Encode the user agent as UTF-8
+    (gh#nextcloud/desktop#11273)
+  * Skip bundle warnings for packages on the ignore list
+    (gh#nextcloud/desktop#11286)
+  * Add Keka extraction temporary files to the exclusion list
+    (gh#nextcloud/desktop#11251)
+  * Allow adding items to a folder only when permitted by the
+    server (gh#nextcloud/desktop#11255)
+  * Set content type to application/octet-stream on chunked
+    uploads (gh#nextcloud/desktop#11366)
+  * Prevent overflow in progress ETA calculations
+    (gh#nextcloud/desktop#11367)
+  * Avoid filename clashes during E2EE filedrop migration
+    (gh#nextcloud/desktop#11395)
+  * Improve notify-push handling for instances with numeric
+    prefixes in their names (gh#nextcloud/desktop#11405)
+  * Suppress problem reports for intentionally ignored items
+    (gh#nextcloud/desktop#11413)
+  * Update the craft commit for stable-35.0
+    (gh#nextcloud/desktop#11415)
+  * Keep local items when stat operations fail instead of
+    deleting them (gh#nextcloud/desktop#11416)
+  * Remove legacy client files after installing versioned files
+    (gh#nextcloud/desktop#11420)
+- Add version-suffix-stable.patch: change update channel to
+  stable.
+
+-------------------------------------------------------------------
 Thu Nov  5 08:55:33 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
 
 - Update to 35.0.3
@@ -7,7 +55,7 @@ Thu Nov  5 08:55:33 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
   * Update the Brotli version in craftmaster
     (gh#nextcloud/desktop#11225)
   * Update the AppImage Docker image for stable-35.0
-    (gh#nextcloud/desktop#11222) 
+    (gh#nextcloud/desktop#11222)
 
 -------------------------------------------------------------------
 Tue Nov  3 15:29:32 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
@@ -54,7 +102,7 @@ Fri Oct 30 06:45:43 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
   * Update the Nextcloud development environment link in README
     (gh#nextcloud/desktop#11149)
   * Do not write through local symlinks during sync
-    (gh#nextcloud/desktop#11151) 
+    (gh#nextcloud/desktop#11151)
 
 -------------------------------------------------------------------
 Tue Oct 13 05:41:04 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
@@ -325,75 +373,75 @@ Tue Oct 13 05:41:04 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
   * Use smarter eliding for long display names in the system tray
     (gh#nextcloud/desktop#10915)
   * Fix invalid filename checks in the filename dialog
-    (gh#nextcloud/desktop#10843) 
+    (gh#nextcloud/desktop#10843)
 
 -------------------------------------------------------------------
 Tue Oct  6 14:18:41 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to version 34.0.5:
   * [stable-34.0] fix(macOS): Use NSOpenPanel to grant sync
-    folder access 
+    folder access
     (gh#nextcloud/desktop#10851)
   * [stable-34.0] fix(macOS): Position tray account popup
     adjacent to menu bar
     (gh#nextcloud/desktop#10852)
   * [stable-34.0] fix(windows): Pass extended \?\ paths to QFile
-    for ordinary files in Filesystem::rename 
+    for ordinary files in Filesystem::rename
     (gh#nextcloud/desktop#10860)
   * [stable-34.0] fix(file-provider): Make change batch delivery
-    idempotent 
+    idempotent
     (gh#nextcloud/desktop#10854)
-  * [stable-34.0] fix(reuse): Remove unneeded xcscheme 
+  * [stable-34.0] fix(reuse): Remove unneeded xcscheme
     (gh#nextcloud/desktop#10862)
-  * [stable-34.0] Updated Xcode Scheme Reference in Documentation 
+  * [stable-34.0] Updated Xcode Scheme Reference in Documentation
     (gh#nextcloud/desktop#10865)
   * [stable-34.0] Fix: notification text for a lock timeout set to
-    zero minutes 
+    zero minutes
     (gh#nextcloud/desktop#10879)
   * [stable-34.0] fix(search): Replace non-existent component in
-    unified search result item 
+    unified search result item
     (gh#nextcloud/desktop#10889)
-  * [stable-34.0] docs(cli): group command-line help options 
+  * [stable-34.0] docs(cli): group command-line help options
     (gh#nextcloud/desktop#10898)
-  * [stable-34.0] Fix Workspace Debug Build on macOS 27 
+  * [stable-34.0] Fix Workspace Debug Build on macOS 27
     (gh#nextcloud/desktop#10899)
   * [stable-34.0] fix(invalid-filename): Fix paths used for check
-    in invalid filename dialog 
+    in invalid filename dialog
     (gh#nextcloud/desktop#10918)
-  * [stable-34.0] fix(systray): smarter elide mode for long 
-    display name 
+  * [stable-34.0] fix(systray): smarter elide mode for long
+    display name
     (gh#nextcloud/desktop#10923)
   * [stable-34.0] fix(file-provider): (Re)discover XPC service for
-    restored (previously missing) domain 
+    restored (previously missing) domain
     (gh#nextcloud/desktop#10935)
   * [stable-34.0] fix(file-provider): Manage lifecycle of XPC
-    connections to File Provider extensions 
+    connections to File Provider extensions
     (gh#nextcloud/desktop#10942)
   * [stable-34.0] fix(finder-sync): Normalise paths received from
-    Finder Sync extension over XPC 
+    Finder Sync extension over XPC
     (gh#nextcloud/desktop#10948)
   * [stable-34.0] fix(macOS): Address tray popup wrong
-    reactivation on icon click 
+    reactivation on icon click
     (gh#nextcloud/desktop#10949)
   * [stable-34.0] fix(file-provider): Fix handling of item renamed
-    into excluded pattern 
+    into excluded pattern
     (gh#nextcloud/desktop#10952)
-  * [stable-34.0] Bugfix/mgallien/file delete various fixes 
+  * [stable-34.0] Bugfix/mgallien/file delete various fixes
     (gh#nextcloud/desktop#10975)
   * [stable-34.0] fix(auth): Do not migrate public link accounts
-    to webflow 
+    to webflow
     (gh#nextcloud/desktop#10958)
   * [stable-34.0] fix(tray): prevent duplicate disconnected
-    account actions 
+    account actions
     (gh#nextcloud/desktop#10984)
   * Chore/mgallien/update craft (gh#nextcloud/desktop#0982)
-  * [stable-34.0] fix(tray): Do not build Qt tray tests on macOS 
+  * [stable-34.0] fix(tray): Do not build Qt tray tests on macOS
     (gh#nextcloud/desktop#11003)
   * [stable-34.0] fix(file-provider): Keep modified contents
-    unuploaded after upload failure 
+    unuploaded after upload failure
     (gh#nextcloud/desktop#11005)
-  * [stable-34.0] fix(file-provider): Forward the domain when 
-    fetching thumbnails 
+  * [stable-34.0] fix(file-provider): Forward the domain when
+    fetching thumbnails
     (gh#nextcloud/desktop#11007)
 
 -------------------------------------------------------------------
@@ -459,7 +507,7 @@ Wed Sep 16 16:12:13 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
   * Treat 404 responses for items pending deletion as valid
     (gh#nextcloud/desktop#10827)
   * Fix deletion of files in read-only sync folders
-    (gh#nextcloud/desktop#10835) 
+    (gh#nextcloud/desktop#10835)
 
 -------------------------------------------------------------------
 Wed Aug 26 11:42:10 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
@@ -500,34 +548,34 @@ Wed Aug 19 15:53:01 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     QStringBuilder.
     (gh#nextcloud/desktop#10557)
   * [stable-34.0] fix(socketapi): defer move item dialog out of
-    socket read loop. 
+    socket read loop.
     (gh#nextcloud/desktop#10578)
-  * [stable-34.0] fix(windows): Prevent reupload of placeholder 
+  * [stable-34.0] fix(windows): Prevent reupload of placeholder
     dirs deleted remotely
     (gh#nextcloud/desktop#10585)
   * [stable-34.0] fix(macOS): present tray popup before app
-    activation 
+    activation
     (gh#nextcloud/desktop#10593)
-  * [stable-34.0] fix(macos): Get actual user home directory 
-    correctly 
+  * [stable-34.0] fix(macos): Get actual user home directory
+    correctly
     (gh#nextcloud/desktop#10573)
-  * [stable-34.0] fix(windows): properly test for locked files 
+  * [stable-34.0] fix(windows): properly test for locked files
     (gh#nextcloud/desktop#10603)
   * [stable-34.0] fix(wizard): align reauthentication with account
-    setup 
+    setup
     (gh#nextcloud/desktop#10605)
   * [stable-34.0] fix(macOS): compare FinderSync broker
-    application versions 
+    application versions
     (gh#nextcloud/desktop#10606)
   * [stable-34.0] fix(tray): restore pause and resume sync action
     (gh#nextcloud/desktop#10607)
   * [stable-34.0] Feature/config not interactive migrated to
-    nextcloud cmd 
+    nextcloud cmd
     (gh#nextcloud/desktop#10608)
   * [stable-34.0] fix(file-provider): Clean up stale chunked
-    upload chunks 
+    upload chunks
     (gh#nextcloud/desktop#10617)
-  * [stable-34.0] Bugfix/sync new files on windows 
+  * [stable-34.0] Bugfix/sync new files on windows
     (gh#nextcloud/desktop#10626)
 
 -------------------------------------------------------------------
@@ -544,7 +592,7 @@ Wed Aug  5 19:15:06 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     Network
     (gh#nextcloud/desktop#10484)
   * [stable-34.0] chore(common): print filename if error occurs
-    in file locking check. 
+    in file locking check.
     (gh#nextcloud/desktop#10482)
   * [stable-34.0] fix(activity): File details menu fixes
     (gh#nextcloud/desktop#10490)
@@ -611,9 +659,9 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     (gh#nextcloud/desktop#9510)
   * fix: remove hard-coded app name from sync folder path
     (gh#nextcloud/desktop#9515)
-  * Fix #7009: Remove leftover .msi and msi.log after update 
+  * Fix #7009: Remove leftover .msi and msi.log after update
     (gh#nextcloud/desktop#8980)
-  * fix: disable server version check (<7.0) 
+  * fix: disable server version check (<7.0)
     (gh#nextcloud/desktop#9475)
   * feat(macOS): QtWebEngine Switch
     (gh#nextcloud/desktop#9517)
@@ -625,16 +673,16 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
   * chore: test upload of a locked file inside a remote
     deleted folder
     (gh#nextcloud/desktop#9336)
-  * feature: new settings UI 
+  * feature: new settings UI
     (gh#nextcloud/desktop#9419)
   * Bugfix/e2ee fixes for hardware certificate end to end
     encryption
     (gh#nextcloud/desktop#9514)
-  * test(integration): add tests for FileActionsModel. 
+  * test(integration): add tests for FileActionsModel.
     (gh#nextcloud/desktop#9518)
   * fix(macOS): fix crash for FileProviderSettings
     (gh#nextcloud/desktop#9540)
-  * fix: load app icons for external sites app 
+  * fix: load app icons for external sites app
     (gh#nextcloud/desktop#9542)
   * fix: suppress duplicate "The log output cannot be saved"
     popups
@@ -677,7 +725,7 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     to 2.17.0
     (gh#nextcloud/desktop#9583)
   * fix: Robustly parse file action responses and handle
-    tooltip/URL children 
+    tooltip/URL children
     (gh#nextcloud/desktop#9547)
   * fix(propagateuploadng): do not encode davUrl
     (gh#nextcloud/desktop#9588)
@@ -706,7 +754,7 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
   * fix(read-only): make the parent folder writable before
     deleting a file
     (gh#nextcloud/desktop#9655)
-  * feature(icon/ai): improved Nextcloud Assistant icon 
+  * feature(icon/ai): improved Nextcloud Assistant icon
     (gh#nextcloud/desktop#9658)
   * fix(macOS): Fix developer build
     (gh#nextcloud/desktop#9667)
@@ -731,15 +779,15 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
   * chore: improve one translated string
     (gh#nextcloud/desktop#9692)
   * fix(asyncimageresponse): enhance check for received SVG
-    response 
+    response
     (gh#nextcloud/desktop#9697)
-  * fix(gui/settings): use different palette colour for 
-    backgrounds 
+  * fix(gui/settings): use different palette colour for
+    backgrounds
     (gh#nextcloud/desktop#9703)
   * fix(integration): only call parseEndpoints if fileId is
-    not empty. 
+    not empty.
     (gh#nextcloud/desktop#9701)
-  * chore(legalnotice): update copyright year 
+  * chore(legalnotice): update copyright year
     (gh#nextcloud/desktop#9717)
   * chore(deps): bump actions/cache from 5.0.3 to 5.0.4
     (gh#nextcloud/desktop#9668)
@@ -748,7 +796,7 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
   * Improve Sandbox Migration Experience
     (gh#nextcloud/desktop#9720)
   * fix(windows/vfs): do not create DB record for invalid
-    virtual items 
+    virtual items
     (gh#nextcloud/desktop#9737)
   * fix(windows/vfs): automated test for Windows VFS case
     clash items
@@ -758,7 +806,7 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     (gh#nextcloud/desktop#9744)
   * fix(macOS): Sparkle Sandboxing
     (gh#nextcloud/desktop#9752)
-  * Chore/remove compilation warning qt 6.10 
+  * Chore/remove compilation warning qt 6.10
     (gh#nextcloud/desktop#9749)
   * chore: systemd service is now wanted by graphical target
     (gh#nextcloud/desktop#9758)
@@ -775,20 +823,20 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
   * fix(gui): use native QLineEdit styling for server address
     (gh#nextcloud/desktop#9801)
   * fix(windows/vfs): ensure critical logs are going to be
-    produced 
+    produced
     (gh#nextcloud/desktop#9800)
   * Bugfix/remove useless output debug at start
     (gh#nextcloud/desktop#9792)
   * chore(deps): bump cpp-linter/cpp-linter-action from 2.17.0
-    to 2.17.1 
+    to 2.17.1
     (gh#nextcloud/desktop#9799)
   * fix: remove unused COPY_SECUREFILEDROP_LINK socket command
     (gh#nextcloud/desktop#9808)
   * fix(folderman): disconnect slotFolderCanSyncChanged when
-    unloading folder. 
+    unloading folder.
     (gh#nextcloud/desktop#9813)
   * Remove Windows Shell/Explorer pinning fallback commands from
-    SocketApi 
+    SocketApi
     (gh#nextcloud/desktop#9819)
   * fix(macOS): Open app settings on necessity of sandbox
     folder migration
@@ -811,17 +859,17 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
   * chore(deps): bump actions/cache from 5.0.4 to 5.0.5
     (gh#nextcloud/desktop#9832)
   * chore(deps): bump cpp-linter/cpp-linter-action from 2.17.1
-    to 2.18.0 
+    to 2.18.0
     (gh#nextcloud/desktop#9831)
   * feature(file-provider): Open folder tray window header button
     (gh#nextcloud/desktop#9857)
-  * chore(i18n): Change group folder to team folder 
+  * chore(i18n): Change group folder to team folder
     (gh#nextcloud/desktop#9866)
   * feat(loginFlow): delay initialization of web view page until
     needed (gh#nextcloud/desktop#9874)
   * Push File Ignore List
     (gh#nextcloud/desktop#9884)
-  * fix(sharing): parse received timestamp from expiration date 
+  * fix(sharing): parse received timestamp from expiration date
     (gh#nextcloud/desktop#9882)
   * Fix "Always keep downloaded"
     (gh#nextcloud/desktop#9890)
@@ -830,36 +878,36 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     (gh#nextcloud/desktop#9897)
   * Replaced decoration asset for items to keep downloaded
     (gh#nextcloud/desktop#9900)
-  * chore: uses known working zlib 1.3.1 release 
+  * chore: uses known working zlib 1.3.1 release
     (gh#nextcloud/desktop#9905)
   * Run time switch for debug logging
     (gh#nextcloud/desktop#9904)
-  * fix(cfapi): avoid creation of db records if CfExecute failed 
+  * fix(cfapi): avoid creation of db records if CfExecute failed
     (gh#nextcloud/desktop#9912)
   * fix(upload): skip locked files during upload to avoid errors
     (gh#nextcloud/desktop#9810)
   * chore(github): enhance pull request template with a checklist.
     (gh#nextcloud/desktop#9925)
-  * chore: update CODEOWNERS file. 
+  * chore: update CODEOWNERS file.
     (gh#nextcloud/desktop#9926)
-  * chore(i18n): Added nbsp before ellipsis 
+  * chore(i18n): Added nbsp before ellipsis
     (gh#nextcloud/desktop#9943)
-  * fix(translation): string for time display 
+  * fix(translation): string for time display
     (gh#nextcloud/desktop#9960)
-  * fix(win32): unlock file after acquiring a lock 
+  * fix(win32): unlock file after acquiring a lock
     (gh#nextcloud/desktop#9962)
   * Remove obsolete launch agent after installation
     (gh#nextcloud/desktop#9976)
   * Exclude Bundles and Packages from Synchronization
     (gh#nextcloud/desktop#9971)
-  * fix: settings dialog minimum size 
+  * fix: settings dialog minimum size
     (gh#nextcloud/desktop#9982)
   * fix(editLocally): evaluate lock-record DB call outside
-    Q_ASSERT 
+    Q_ASSERT
     (gh#nextcloud/desktop#9973)
   * Fix File Provider Item Eviction
     (gh#nextcloud/desktop#9981)
-  * fix logger for stdout 
+  * fix logger for stdout
     (gh#nextcloud/desktop#9975)
   * Fix Open Local Folder
     (gh#nextcloud/desktop#10008)
@@ -867,14 +915,14 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     hierarchies
     (gh#nextcloud/desktop#10009)
   * fix: Refactor visitedDirectory handling in
-    MaterializedEnumerationObserver 
+    MaterializedEnumerationObserver
     (gh#nextcloud/desktop#10011)
-  * perf(rename): cache fileExists results in 
+  * perf(rename): cache fileExists results in
     PropagateLocalRename::start
     (gh#nextcloud/desktop#9999)
   * Check Quota before File Provider Item Upload
     (gh#nextcloud/desktop#10014)
-  * fix: remove admin recall feature 
+  * fix: remove admin recall feature
     (gh#nextcloud/desktop#10017
   * Prevent duplicate database records for the same file provider
     item
@@ -882,11 +930,11 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
   * Disable file provider on macOS 13 Ventura
     (gh#nextcloud/desktop#10021)
   * fix(file-provider): detect lock changes during working
-    set enumeration. 
+    set enumeration.
     (gh#nextcloud/desktop#10002)
   * Fix Content Policy Inheritance for New Items
     (gh#nextcloud/desktop#10038)
-  * fix(logs): change update channel log severity to info 
+  * fix(logs): change update channel log severity to info
     (gh#nextcloud/desktop#10037)
   * Restored and updated (some) file provider translations
     (gh#nextcloud/desktop#10041)
@@ -899,7 +947,7 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     (gh#nextcloud/desktop#10046)
   * Reconciled file provider domain names
     (gh#nextcloud/desktop#10051)
-  * fix: use branded icons also for dev builds 
+  * fix: use branded icons also for dev builds
     (gh#nextcloud/desktop#10050)
   * Enable "Sync now" button
     (gh#nextcloud/desktop#10055)
@@ -913,60 +961,60 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     (gh#nextcloud/desktop#10061)
   * New remote items inherit content policy
     (gh#nextcloud/desktop#10063)
-  * feat: tray redesign 
+  * feat: tray redesign
     (gh#nextcloud/desktop#9977)
   * Updated documentation for contributors on macOS
     (gh#nextcloud/desktop#10083)
   * chore(deps): bump webiny/action-conventional-commits from
-    1.3.1 to 1.4.2 
+    1.3.1 to 1.4.2
     (gh#nextcloud/desktop#9922)
   * chore(deps): bump actions/stale from 10.2.0 to 10.3.0
     (gh#nextcloud/desktop#10077)
   * fix(lscoljob): disable Qt's decompression check to allow
-    listing of really large folders again 
+    listing of really large folders again
     (gh#nextcloud/desktop#9988)
   * fix(tray): show correct sync status icon in macOS account
-    popup. 
+    popup.
     (gh#nextcloud/desktop#10094)
   * fix(logs): further clarify update channel selection logging
-    and logic 
+    and logic
     (gh#nextcloud/desktop#10058)
   * Re-enumerate file provider items after app updates
     (gh#nextcloud/desktop#10068)
   * fix(networkjobs): move processEvents after reply reads in
-    LsColJob 
+    LsColJob
     (gh#nextcloud/desktop#10093)
-  * chore: update CONTRIBUTING.md. 
+  * chore: update CONTRIBUTING.md.
     (gh#nextcloud/desktop#10105)
-  * feat(UI): Account wizard redesign 
+  * feat(UI): Account wizard redesign
     (gh#nextcloud/desktop#10030)
-  * chore(deps): bump actions/checkout from 6.0.2 to 6.0.3 
+  * chore(deps): bump actions/checkout from 6.0.2 to 6.0.3
     (gh#nextcloud/desktop#10107)
   * fix: evaluate notify-push ids and only start sync if the ids
-    are know 
+    are know
     (gh#nextcloud/desktop#10104)
   * feat(agents): add some more details on what we want for
-    c++ code 
+    c++ code
     (gh#nextcloud/desktop#10091)
   * Updated API calls NextcloudKit dependency to breaking changes
     in 7.3.3
     (gh#nextcloud/desktop#10109)
-  * fix: do not trigger false remote wipe message 
+  * fix: do not trigger false remote wipe message
     (gh#nextcloud/desktop#10110)
-  * fix: Add missing icons to buttons on Plasma 
+  * fix: Add missing icons to buttons on Plasma
     (gh#nextcloud/desktop#10121)
-  * fix(agents): correct from AGPL to GPL. 
+  * fix(agents): correct from AGPL to GPL.
     (gh#nextcloud/desktop#10124)
-  * fix: Account Wizard UX fixes 
+  * fix: Account Wizard UX fixes
     (gh#nextcloud/desktop#10114)
-  * chore(readme): add link to the CONTRIBUTING.md. 
+  * chore(readme): add link to the CONTRIBUTING.md.
     (gh#nextcloud/desktop#10126)
   * Updated macOS App Icon
     (gh#nextcloud/desktop#10113)
-  * fix(filedetails): use correct path for fetching file tags 
+  * fix(filedetails): use correct path for fetching file tags
     (gh#nextcloud/desktop#10067)
   * fix(common): preserve Windows Explorer custom folder icons
-    during migration. 
+    during migration.
     (gh#nextcloud/desktop#9872)
   * fix(macOS): fall back to SVG + ECM pipeline for branded builds
     (gh#nextcloud/desktop#10141)
@@ -974,19 +1022,19 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     extensions(gh#nextcloud/desktop#10142)
   * fix(ci): Use macOS 26 runners for GitHub actions.
     (gh#nextcloud/desktop#10144)
-  * feat(UI): Updated settings dialog UI 
+  * feat(UI): Updated settings dialog UI
     (gh#nextcloud/desktop#10031)
-  * fix: reduce logging 
+  * fix: reduce logging
     (gh#nextcloud/desktop#10152)
-  * fix: do not double translate string 
+  * fix: do not double translate string
     (gh#nextcloud/desktop#10149)
-  * fix: AppToken was not removed 
+  * fix: AppToken was not removed
     (gh#nextcloud/desktop#10153)
-  * fix(gui): add maybe_unused attribute to parameter. 
+  * fix(gui): add maybe_unused attribute to parameter.
     (gh#nextcloud/desktop#10151)
-  * chore(i18n): Delete .tx/nextcloud.client-desktop directory 
+  * chore(i18n): Delete .tx/nextcloud.client-desktop directory
     (gh#nextcloud/desktop#10155)
-  * fix: updated link to instructions for KDE Craft. 
+  * fix: updated link to instructions for KDE Craft.
     (gh#nextcloud/desktop#10161)
   * fix(l10n): Update translations from Transifex
     (gh#nextcloud/desktop#10158)
@@ -998,151 +1046,151 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     (gh#nextcloud/desktop#10130)
   * Replace Qt Multimedia with a native audio abstraction
     (gh#nextcloud/desktop#10098)
-  * Bugfix/noid/single app on linux using d bus 
+  * Bugfix/noid/single app on linux using d bus
     (gh#nextcloud/desktop#10088)
   * fix(file-provider): prevent data loss when parent folder moves
-    during sync. 
+    during sync.
     (gh#nextcloud/desktop#10134)
   * [stable-34.0] fix(file-provider): invalidate lock tokens when
-    file paths change. 
+    file paths change.
     (gh#nextcloud/desktop#10185)
-  * [stable-34.0] Fix initial menu bar extra sync status 
+  * [stable-34.0] Fix initial menu bar extra sync status
     (gh#nextcloud/desktop#10191)
-  * [stable-34.0] chore(macOS): Removed obsolete SwiftNIO 
-    dependency 
+  * [stable-34.0] chore(macOS): Removed obsolete SwiftNIO
+    dependency
     (gh#nextcloud/desktop#10194)
-  * [stable-34.0] fix(#10177): Unblock menu bar extra 
+  * [stable-34.0] fix(#10177): Unblock menu bar extra
     (gh#nextcloud/desktop#10195)
-  * [stable-34.0] Movable wizard window 
+  * [stable-34.0] Movable wizard window
     (gh#nextcloud/desktop#10197)
   * [stable-34.0] fix(gui): prevent nullptr dereference when VFS
     mode is unavailable (gh#nextcloud/desktop#10199)
   * [stable-34.0] fix(vfs/windows): use proper relative local path
-    for DB records 
+    for DB records
     (gh#nextcloud/desktop#10207)
   * [stable-34.0] chore(agents): add guideline for verifiable
-    claims in contributions. 
+    claims in contributions.
     (gh#nextcloud/desktop#10201)
-  * [stable-34.0] Relabel "virtual files" as "File Provider" 
+  * [stable-34.0] Relabel "virtual files" as "File Provider"
     (gh#nextcloud/desktop#10209)
-  * [stable-34.0] fix(libsync): folder move or rename data loss. 
+  * [stable-34.0] fix(libsync): folder move or rename data loss.
     (gh#nextcloud/desktop#10218)
-  * [stable-34.0] fix: build error with OpenSSL 4.0 
+  * [stable-34.0] fix: build error with OpenSSL 4.0
     (gh#nextcloud/desktop#10228)
   * [stable-34.0] fix(#10216): Prevent app nap and silent kill
     (gh#nextcloud/desktop#10231)
   * [stable-34.0] fix(UI): read OCC_UPDATE_URL only for dev builds
     (gh#nextcloud/desktop#10240)
   * [stable-34.0] feat(tray): move logout and remove to settings
-    menu 
+    menu
     (gh#nextcloud/desktop#10239)
-  * [stable-34.0] fix(gui): remove gap after status messages 
+  * [stable-34.0] fix(gui): remove gap after status messages
     (gh#nextcloud/desktop#10247)
-  * [stable-34.0] Bugfix/end to end encryption 
+  * [stable-34.0] Bugfix/end to end encryption
     (gh#nextcloud/desktop#10249)
   * [stable-34.0] Correct Remote Change Propagation to File
-    Provider Framework 
+    Provider Framework
     (gh#nextcloud/desktop#10254)
-  * [stable-34.0] Support Adobe Lock Files 
+  * [stable-34.0] Support Adobe Lock Files
     (gh#nextcloud/desktop#10265)
-  * [stable-34.0] Confine Enumeration (master) 
+  * [stable-34.0] Confine Enumeration (master)
     (gh#nextcloud/desktop#10267)
   * [stable-34.0] fix: parsing ] in ignore list in File Provider
-    correctly 
+    correctly
     (gh#nextcloud/desktop#10270)
-  * [stable-34.0] Remove QtWebEngine 
+  * [stable-34.0] Remove QtWebEngine
     (gh#nextcloud/desktop#10278)
   * [stable-34.0] Fix crash due to
-    FILEPROVIDER_OBSERVER_TOO_MANY_ITEMS 
+    FILEPROVIDER_OBSERVER_TOO_MANY_ITEMS
     (gh#nextcloud/desktop#10285)
   * [stable-34.0] fix(cmd,csync): don't silently ignore a missing
-    --exclude file 
+    --exclude file
     (gh#nextcloud/desktop#10291)
   * [stable-34.0] fix(logs): prints the Qt platform name
-    at startup 
+    at startup
     (gh#nextcloud/desktop#10287)
-  * [stable-34.0] Prevent crash on wake (Ticket#96101255) 
+  * [stable-34.0] Prevent crash on wake (Ticket#96101255)
     (gh#nextcloud/desktop#10294)
   * [stable-34.0] chore: disable building with Qt WebEngine in
-    craft settings 
+    craft settings
     (gh#nextcloud/desktop#10296)
   * [stable-34.0] "Edit locally" in Web → Reveal in Finder
-    on macOS 
+    on macOS
     (gh#nextcloud/desktop#10305)
   * [stable-34.0] feature(signup): migrate simple-signup to
     standard browser (gh#nextcloud/desktop#10311)
-  * [stable-34.0] Bugfix/noid/fix account provisioning 
+  * [stable-34.0] Bugfix/noid/fix account provisioning
     (gh#nextcloud/desktop#10319)
   * [stable-34.0] feat(tray): Migrate TrayWindow to the new tray
     user menu (gh#nextcloud/desktop#10321)
-  * [stable-34.0] Support Adobe InDesign safe save 
+  * [stable-34.0] Support Adobe InDesign safe save
     (gh#nextcloud/desktop#10324)
-  * [stable-34.0] fix: translation strings 
+  * [stable-34.0] fix: translation strings
     (gh#nextcloud/desktop#10330)
   * [stable-34.0] fix: load existing accounts before creating
-    a new one 
+    a new one
     (gh#nextcloud/desktop#10327)
-  * [stable-34.0] fix: Don't recursively call processEvents 
+  * [stable-34.0] fix: Don't recursively call processEvents
     (gh#nextcloud/desktop#10333)
-  * [stable-34.0] fix(UI): validate E2EE file names 
+  * [stable-34.0] fix(UI): validate E2EE file names
     (gh#nextcloud/desktop#10337)
   * [stable-34.0] fix(exclude): avoid trying to read patterns
-    from file when reading failed 
+    from file when reading failed
     (gh#nextcloud/desktop#10341)
   * [stable-34.0] Enable removal of downloaded items on a folder
     (gh#nextcloud/desktop#10342)
   * [stable-34.0] fix: "dismiss" string and showing of chat
-    message in tray preview 
+    message in tray preview
     (gh#nextcloud/desktop#10346)
   * [stable-34.0] fix(TransifexStringCatalogSanitizer): Hardening
-    to prevent data loss 
+    to prevent data loss
     (gh#nextcloud/desktop#10347)
-  * [stable-34.0] feature: add search dialog to new tray menu 
+  * [stable-34.0] feature: add search dialog to new tray menu
     (gh#nextcloud/desktop#10349)
   * [stable-34.0] fix: do not allow scheme change for push
-    notifications 
+    notifications
     (gh#nextcloud/desktop#10352)
-  * [stable-34.0] Feature/governance labels integration 
+  * [stable-34.0] Feature/governance labels integration
     (gh#nextcloud/desktop#10353)
   * [stable-34.0] chore: cleanup some unused capability/sharing
     methods (gh#nextcloud/desktop#10355)
   * [stable-34.0] perf(activity): cache singleton pointers and
-    avoid string concat in hot path 
+    avoid string concat in hot path
     (gh#nextcloud/desktop#10358)
   * [stable-34.0] fix(tray): Fix macOS material choice for tray
-    menu background 
+    menu background
     (gh#nextcloud/desktop#10364)
-  * [stable-34.0] Improve FinderSync Extension handling 
+  * [stable-34.0] Improve FinderSync Extension handling
     (gh#nextcloud/desktop#10368)
   * [stable-34.0] feat(governance): update governance API for
-    latest changes 
+    latest changes
     (gh#nextcloud/desktop#10383)
   * [stable-34.0] Check for file provider upload size mismatch
     (gh#nextcloud/desktop#10384)
   * [stable-34.0] chore: @claucambra is a new code owner
     (gh#nextcloud/desktop#10386)
-  * [stable-34.0] Improved upload chunk integrity 
+  * [stable-34.0] Improved upload chunk integrity
     (gh#nextcloud/desktop#10387)
   * [stable-34.0] Improved file provider switch user experience
     (gh#nextcloud/desktop#10388)
   * [stable-34.0] refactor(gui/search): build as a proper QML
-    module 
+    module
     (gh#nextcloud/desktop#10391)
   * [stable-34.0] Detect upload conflicts with an If-Match
-    precondition 
+    precondition
     (gh#nextcloud/desktop#10394)
   * [stable-34.0] feat: Handle AutoCAD lock files in classic sync
     (gh#nextcloud/desktop#10396)
   * [stable-34.0] feat(fileprovider): Handle AutoCAD lock files
     (gh#nextcloud/desktop#10397)
   * [stable-34.0] chore: Add performance test/results requirement
-    for perf PRs in PR template 
+    for perf PRs in PR template
     (gh#nextcloud/desktop#10401)
   * [stable-34.0] feat: Handle Adobe lock files
-    (InDesign, Premiere) in classic sync 
+    (InDesign, Premiere) in classic sync
     (gh#nextcloud/desktop#10402)
   * [stable-34.0] fix(folderwatcher): ignore events for stale
-    inotify watch descriptors 
+    inotify watch descriptors
     (gh#nextcloud/desktop#10403)
   * [stable-34.0] fix(macOS): Prevent stripping of application
     name components following a dot in Sparkle update notices
@@ -1150,41 +1198,41 @@ Fri Jul 31 20:58:55 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
   * Updated macOS dependencies for stable-34.0
     (gh#nextcloud/desktop#10415)
   * [stable-34.0] fix(file-provider): Remove the misleading size
-    check for uploads again 
+    check for uploads again
     (gh#nextcloud/desktop#10412)
   * [stable-34.0] feat(ui): Add context menus to text fields
     (gh#nextcloud/desktop#10418)
   * [stable-34.0] feat: refactor activity window into own folder
-    structure 
+    structure
     (gh#nextcloud/desktop#10419)
   * [stable-34.0] Add a reset button in the app settings
     (gh#nextcloud/desktop#10421)
-  * [stable-34.0] Bugfix/end to end encryption various fixes 
+  * [stable-34.0] Bugfix/end to end encryption various fixes
     (gh#nextcloud/desktop#10423)
   * [stable-34.0] fix: Search and Activity dialog not showing
     (gh#nextcloud/desktop#10436)
   * [stable-34.0] feat: Handle Affinity lock files in classic sync
     (gh#nextcloud/desktop#10441)
   * [stable-34.0] fix(edit-locally): Correctly handle edit-locally
-    request URLs with punycode hosts 
+    request URLs with punycode hosts
     (gh#nextcloud/desktop#10440)
   * [stable-34.0] fix(file-provider): Do not continue polling ETag
-    from file provider when account is disabled 
+    from file provider when account is disabled
     (gh#nextcloud/desktop#10448)
   * [stable-34.0] Don't drop all remote changes when one folder
-    read fails 
+    read fails
     (gh#nextcloud/desktop#10450)
   * [stable-34.0] fix(agents): ensure agents follow proper testing
-    practices 
+    practices
     (gh#nextcloud/desktop#10449)
   * [stable-34.0] fix(file-provider): Ensure path comparisons are
-    done on equal normalization 
+    done on equal normalization
     (gh#nextcloud/desktop#10454)
   * [stable-34.0] fix(governance): makes desktop UI closer to the
-    files web UI 
+    files web UI
     (gh#nextcloud/desktop#10455)
   * [stable-34.0] Do not vend .allowsExcludingFromSync capability
-    on items 
+    on items
     (gh#nextcloud/desktop#10458)
 - Update BuildRequires cmake(Qt6Core), minimum version is 6.10.0
 
@@ -1206,7 +1254,7 @@ Mon Jun 29 15:52:10 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
     (gh#nextcloud/desktop#10256)
   * Confine enumeration logic
     (gh#nextcloud/desktop#10261)
- 
+
 -------------------------------------------------------------------
 Wed Jun 24 05:03:54 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
 
@@ -1232,7 +1280,7 @@ Wed Jun 24 05:03:54 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
     (gh#nextcloud/desktop#10210)
   * Prevent data loss when folders are moved or renamed
     (gh#nextcloud/desktop#10219)
- 
+
 -------------------------------------------------------------------
 Tue May 19 15:19:36 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
@@ -1252,12 +1300,12 @@ Tue May 19 15:19:36 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
     (gh#nextcloud/desktop#9963)
   * double background in settings navigation
     (gh#nextcloud/desktop#10046)
-    
+
 -------------------------------------------------------------------
 Tue May  5 03:33:27 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
 
 - Update to version 33.0.4:
-  * Revert change from PR #9917 (gh#nextcloud/desktop#9961) 
+  * Revert change from PR #9917 (gh#nextcloud/desktop#9961)
 
 -------------------------------------------------------------------
 Tue Apr 28 03:38:46 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
@@ -1296,17 +1344,17 @@ Tue Apr 28 03:38:46 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
   * Add runtime switch for debug logging
     (gh#nextcloud/desktop#9913)
   * Skip locked files during upload to avoid errors
-    (gh#nextcloud/desktop#9917) 
+    (gh#nextcloud/desktop#9917)
 
 -------------------------------------------------------------------
 Thu Apr  2 04:40:54 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
 
 - Update to version 33.0.2 with minor updates for macOS and Windows:
   * fix(macOS): Sparkle Sandboxing (gh#nextcloud/desktop#9752)
-  * fix(macOS): Fix background update check incorrectly calling 
-    Sparkle when automaticallyChecksForUpdates is NO 
+  * fix(macOS): Fix background update check incorrectly calling
+    Sparkle when automaticallyChecksForUpdates is NO
     (gh#nextcloud/desktop#9744)
-  * fix(windows/vfs): automated test for Windows VFS case clash 
+  * fix(windows/vfs): automated test for Windows VFS case clash
     items (gh#nextcloud/desktop#9741)
 
 -------------------------------------------------------------------
@@ -1326,7 +1374,7 @@ Tue Mar 31 05:10:40 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
   * Update QLabel text property to avoid translation
     (gh#nextcloud/desktop#9673)
   * Update copyright year
-    (gh#nextcloud/desktop#9717) 
+    (gh#nextcloud/desktop#9717)
 
 -------------------------------------------------------------------
 Tue Mar 24 12:46:04 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
@@ -1732,7 +1780,7 @@ Tue Mar 24 12:46:04 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
 * fix(read-only): make the parent folder writable before deleting
   a file (gh#nextcloud/desktop#9656)
 * feature(icon/ai): improved Nextcloud Assistant icon
-  (gh#nextcloud/desktop#9659) 
+  (gh#nextcloud/desktop#9659)
 
 -------------------------------------------------------------------
 Fri Mar 20 08:00:50 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
@@ -1792,7 +1840,7 @@ Fri Jan 23 06:48:10 UTC 2026 - Natasha Ament <stacheldrahtje@gmail.com>
   * Remove Ubuntu Plucky and add Resolute
     (gh#nextcloud/desktop#9355)
   * Bundle OpenGL drivers in the AppImage
-    (gh#nextcloud/desktop#9365) 
+    (gh#nextcloud/desktop#9365)
 
 -------------------------------------------------------------------
 Tue Jan 20 09:23:10 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
@@ -1811,25 +1859,25 @@ Tue Jan 20 09:23:10 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 Tue Dec 16 08:11:45 UTC 2025 - Natasha Ament <stacheldrahtje@gmail.com>
 
 - Update to version 4.0.4:
-  * Server notifications can now be dismissed from the activity list 
+  * Server notifications can now be dismissed from the activity list
     (gh#nextcloud/desktop#9222)
   * Fixed File Drop not working (gh#nextcloud/desktop#9195)
-  * The account wizard now displays a more clear error message if 
+  * The account wizard now displays a more clear error message if
     the server is in maintenance mode (gh#nextcloud/desktop#9226)
-  * Fixed a crash when removing a sync folder 
+  * Fixed a crash when removing a sync folder
     (gh#nextcloud/desktop#9183)
-  * Fixed enforcement of the enterprise update channel 
+  * Fixed enforcement of the enterprise update channel
     (gh#nextcloud/desktop#9139)
-  * Keep track of the previous client version in the config to 
-    allow better handling of configuration upgrades 
+  * Keep track of the previous client version in the config to
+    allow better handling of configuration upgrades
     (gh#nextcloud/desktop#9204)
-  * Fixed configuration migration dialog being shown if no legacy 
+  * Fixed configuration migration dialog being shown if no legacy
     configuration was found (gh#nextcloud/desktop#9190)
-  * Fixed a crash when calculating checksums 
+  * Fixed a crash when calculating checksums
     (gh#nextcloud/desktop#9221)
-  * Reduced log verbosity when deleting folder contents 
+  * Reduced log verbosity when deleting folder contents
     (gh#nextcloud/desktop#9243)
-  * Fixed redirect handling after Qt6 migration 
+  * Fixed redirect handling after Qt6 migration
     (gh#nextcloud/desktop#9247)
   * refactor: Use correct string overload (gh#nextcloud/desktop#8992)
   * chore: Removed unused build scripts (gh#nextcloud/desktop#9245)
@@ -1845,7 +1893,7 @@ Thu Dec  4 06:00:38 UTC 2025 - Natasha Ament <stacheldrahtje@gmail.com>
   * The user info will no longer be fetched twice during client
     startup (gh#nextcloud/desktop#9141)
   * Removed undocumented socketapi commands
-    (gh#nextcloud/desktop#9169) 
+    (gh#nextcloud/desktop#9169)
 
 -------------------------------------------------------------------
 Tue Nov 25 16:16:28 UTC 2025 - Atri Bhattacharya <badshah400@gmail.com>
@@ -1880,7 +1928,7 @@ Tue Nov 25 16:16:28 UTC 2025 - Atri Bhattacharya <badshah400@gmail.com>
 -------------------------------------------------------------------
 Tue Oct 28 09:26:59 UTC 2025 - Natasha Ament <stacheldrahtje@gmail.com>
 
-- Update to 4.0.1: 
+- Update to 4.0.1:
   * chore(xcode): set xcode target to Debug only for dev builds
     (gh#nextcloud/desktop#8912)
   * fix(directory): ignore listing entry for the iterated directory
@@ -1987,56 +2035,56 @@ Sun Oct 19 12:35:28 UTC 2025 - Christophe Marin <christophe@krop.fr>
 Fri Oct 10 09:53:45 UTC 2025 - Natasha Ament <stacheldrahtje@gmail.com>
 
 - Update to 3.17.3:
-  * fix(syncstatussummary): do not attempt to fetch VFS state for 
+  * fix(syncstatussummary): do not attempt to fetch VFS state for
     accounts without VFS enabled (gh#nextcloud/desktop#8764)
   * Bugfix/make text entirely readable (gh#nextcloud/desktop#8772)
-  * fix(proxy): only clean legacy proxy settings after migrating 
+  * fix(proxy): only clean legacy proxy settings after migrating
     all accounts. (gh#nextcloud/desktop#8826)
-  * fix(accountsettings): do not to initialize e2ee if account is 
+  * fix(accountsettings): do not to initialize e2ee if account is
     disconnected. (gh#nextcloud/desktop#8827)
-  * fix(asyncimageresponse): fetch remote resources in the same 
-    thread as Account (gh#nextcloud/desktop#8859) 
+  * fix(asyncimageresponse): fetch remote resources in the same
+    thread as Account (gh#nextcloud/desktop#8859)
 
 -------------------------------------------------------------------
 Wed Sep 17 05:24:10 UTC 2025 - Natasha Ament <stacheldrahtje@gmail.com>
 
 - Update to 3.17.2:
-  * fix(FileProviderExt): do not report syncing state when trying 
+  * fix(FileProviderExt): do not report syncing state when trying
     to delete trash items (gh#nextcloud/desktop#8629)
-  * fix(generalsettings): change remote pollinterval 
-    spinBox-minimum from 30 to 5 seconds, to align with configfile 
+  * fix(generalsettings): change remote pollinterval
+    spinBox-minimum from 30 to 5 seconds, to align with configfile
     (gh#nextcloud/desktop#8644)
-  * Add CMake option to disable account migration 
+  * Add CMake option to disable account migration
     (gh#nextcloud/desktop#8649)
-  * feat(wizard): allow to set proxy settings when setting 
+  * feat(wizard): allow to set proxy settings when setting
     up a new account (gh#nextcloud/desktop#8648)
-  * fix(userstatusselector): avoid setting default emoji when 
+  * fix(userstatusselector): avoid setting default emoji when
     only setting a message (gh#nextcloud/desktop#8672)
-  * chore(log): use proper log level when the Qt client side is 
+  * chore(log): use proper log level when the Qt client side is
     disconnected (gh#nextcloud/desktop#8723)
-  * fix(activityItemContent): make text color light on 
+  * fix(activityItemContent): make text color light on
     activityItem activeFocus (gh#nextcloud/desktop#8731)
-  * fix(ActivityList): attach vertical scrollbar, having minimum 
-    width and thumbsize, to the right of the traymenu 
+  * fix(ActivityList): attach vertical scrollbar, having minimum
+    width and thumbsize, to the right of the traymenu
     (gh#nextcloud/desktop#8732)
-  * fix: Added clearance of NextcloudKit account error state 
+  * fix: Added clearance of NextcloudKit account error state
     on injection of credentials. (gh#nextcloud/desktop#8730)
-  * feat(gui): inform the user about untrusted certs with HSTS 
+  * feat(gui): inform the user about untrusted certs with HSTS
     (gh#nextcloud/desktop#8736)
-  * Bugfix/crash dump log on fatal logs (gh#nextcloud/desktop#8752) 
+  * Bugfix/crash dump log on fatal logs (gh#nextcloud/desktop#8752)
 
 -------------------------------------------------------------------
 Tue Aug 19 13:59:07 UTC 2025 - Natasha Ament <stacheldrahtje@gmail.com>
 
 - Update to 3.17.1:
-  * fix(cfapi): set up connections before requesting hydration 
+  * fix(cfapi): set up connections before requesting hydration
     (gh#nextcloud/desktop#8583)
-  * fix(cfapi): only log process info if it's present 
+  * fix(cfapi): only log process info if it's present
     (gh#nextcloud/desktop#8586)
   * fix(i18n): Fix grammar (gh#nextcloud/desktop#8593)
   * Updated NextcloudFileProviderKit (gh#nextcloud/desktop#8601)
-  * feat: set LocalizedResourceName for sync folders. 
-    (gh#nextcloud/desktop#8613) 
+  * feat: set LocalizedResourceName for sync folders.
+    (gh#nextcloud/desktop#8613)
 
 -------------------------------------------------------------------
 Thu Aug 14 10:06:23 UTC 2025 - Atri Bhattacharya <badshah400@gmail.com>
@@ -2065,46 +2113,46 @@ Thu Jun 19 18:29:56 UTC 2025 - Atri Bhattacharya <badshah400@gmail.com>
 Tue Jun  3 15:57:21 UTC 2025 - Natasha Ament <stacheldrahtje@gmail.com>
 
 - Update to version 3.16.5:
-   * revert: remove duplicated code when copying legacy config 
+   * revert: remove duplicated code when copying legacy config
      to new path. (gh#nextcloud/desktop#8233)
-   * fix(migration): migrate general network settings. 
+   * fix(migration): migrate general network settings.
      (gh#nextcloud/desktop#8308)
-   * fix(delete): fix move to trash in read-only folders 
+   * fix(delete): fix move to trash in read-only folders
      (gh#nextcloud/desktop#8312)
-   * fix(AppImage): bundle client translations 
-     (gh#nextcloud/desktop#8313) 
-   * fix(appimage): move VFS plugins to AppDir 
+   * fix(AppImage): bundle client translations
+     (gh#nextcloud/desktop#8313)
+   * fix(appimage): move VFS plugins to AppDir
      (gh#nextcloud/desktop#8317)
-   * feat(mac-crafter): retry code-signing attempts 
+   * feat(mac-crafter): retry code-signing attempts
      (gh#nextcloud/desktop#8316)
-   * fix(rename): avoid failing hard when rename is rejected 
+   * fix(rename): avoid failing hard when rename is rejected
      by server (gh#nextcloud/desktop#8323)
-   * fix(readonly): enable MOVE rollback when folder is 
+   * fix(readonly): enable MOVE rollback when folder is
      read-only (gh#nextcloud/desktop#8324)
-   * fix(readonly): apply ACL also to files inside read-only 
+   * fix(readonly): apply ACL also to files inside read-only
      folders (gh#nextcloud/desktop#8325)
-   * fix(permissions): handle properly CanRead permission from 
+   * fix(permissions): handle properly CanRead permission from
      server (gh#nextcloud/desktop#8327)
-   * fix(filesystem): only change folder permissions if required 
+   * fix(filesystem): only change folder permissions if required
      (gh#nextcloud/desktop#8328)
-   * fix(lockfilejobs): ensure using correct file path 
+   * fix(lockfilejobs): ensure using correct file path
      (gh#nextcloud/desktop#8332)
-    
+
 -------------------------------------------------------------------
 Mon Apr 28 14:41:16 UTC 2025 - RN <R_Nik_C@proton.me>
 
 - Update to version 3.16.4:
-   * pin Craft revision to a specific commit 
+   * pin Craft revision to a specific commit
      (gh#nextcloud/desktop#8194)
-   * Bugfix/filesystem remove file not working 
+   * Bugfix/filesystem remove file not working
      (gh#nextcloud/desktop#8197)
-   * revert to QFile::remove to remove single files 
+   * revert to QFile::remove to remove single files
      (gh#nextcloud/desktop#8198)
-   * Bugfix/do not crash when propagating changes with move or 
+   * Bugfix/do not crash when propagating changes with move or
      rename (gh#nextcloud/desktop#8199)
-   * fix(assert): remove runtime assert that could crash production 
+   * fix(assert): remove runtime assert that could crash production
      builds (gh#nextcloud/desktop#8211)
-   * fix(gui): resize sharee search results list dependent on 
+   * fix(gui): resize sharee search results list dependent on
      required space (gh#nextcloud/desktop#8214)
 
 -------------------------------------------------------------------
@@ -2176,34 +2224,34 @@ Wed Mar 19 18:08:30 UTC 2025 - Natasha Ament <stacheldrahtje@gmail.com>
    * make version.cmake more readable (gh#nextcloud/desktop#7986)
    * remove gcc and clang build checks (gh#nextcloud/desktop#8025)
    * Bugfix/input pin title too wide (gh#nextcloud/desktop#8042)
-   * explicitly set colours for header items 
+   * explicitly set colours for header items
      (gh#nextcloud/desktop#8049)
-   * Bugfix/highlight too bright appimage 
-     (gh#nextcloud/desktop#8051) 
+   * Bugfix/highlight too bright appimage
+     (gh#nextcloud/desktop#8051)
 
 -------------------------------------------------------------------
 Fri Mar 14 14:34:26 UTC 2025 - Natasha Ament <stacheldrahtje@gmail.com>
 
 - Update to version 3.16.1:
-   * remove unused capture of this in one lambda 
+   * remove unused capture of this in one lambda
      (gh#nextcloud/desktop#7985)
    * fix setups that use basic auth (gh#nextcloud/desktop#7993)
-   * use our own Craft cache for macOS builds 
+   * use our own Craft cache for macOS builds
      (gh#nextcloud/desktop#8003)
-   * Bugfix/do not warn about invalid files in not synced folders 
+   * Bugfix/do not warn about invalid files in not synced folders
      (gh#nextcloud/desktop#8001)
-   * Fix version detection by the Ubuntu/Debian build script 
+   * Fix version detection by the Ubuntu/Debian build script
      (gh#nextcloud/desktop#8008)
-   * gui/wizard: Integrate macOS VFS (File Provider) configuration 
+   * gui/wizard: Integrate macOS VFS (File Provider) configuration
      into account wizard (gh#nextcloud/desktop#8006)
-   * gui/tray: Hide resume all menu item when no local sync folders 
+   * gui/tray: Hide resume all menu item when no local sync folders
      are configured (gh#nextcloud/desktop#8011)
    * display reshares in sharing dialog (gh#nextcloud/desktop#8013)
-   * Add option to disable virtual files syncing on Windows. 
+   * Add option to disable virtual files syncing on Windows.
      (gh#nextcloud/desktop#8002)
    * Fix build when BUILD_WEBENGINE=OFF (gh#nextcloud/desktop#8015)
-   * ensure user receiving an encrypted share maintain 
-     proper state (gh#nextcloud/desktop#8017) 
+   * ensure user receiving an encrypted share maintain
+     proper state (gh#nextcloud/desktop#8017)
 
 -------------------------------------------------------------------
 Mon Mar 10 17:06:26 UTC 2025 - RN <R_Nik_C@proton.me>
@@ -2465,71 +2513,71 @@ Mon Mar 10 15:42:31 UTC 2025 - RN <R_Nik_C@proton.me>
 Tue Jan  7 15:20:47 UTC 2025 - RN <R_Nik_C@proton.me>
 
 - Update to version 3.15.3:
-  * Bugfix/catch exceptions to prevent crash 
+  * Bugfix/catch exceptions to prevent crash
     (gh#nextcloud/desktop#7705)
   * Bugfix/elidedtext (gh#nextcloud/desktop#7706)
-  * Call setDesktopFileName without `.desktop` suffix 
+  * Call setDesktopFileName without `.desktop` suffix
     (gh#nextcloud/desktop#7707)
-  * add a simple github action workflow to build test the 
+  * add a simple github action workflow to build test the
     documentation (gh#nextcloud/desktop#7709)
   * Fix filename of fix-macosvfs-file-sharing.png
     (gh#nextcloud/desktop#7712)
   * Fix .netrc parsing (gh#nextcloud/desktop#7714)
   * Bugfix/do not always free up storage windows shortcuts
     (gh#nextcloud/desktop#7715)
-  * fix dev application name to keep a consitant migration 
-    behaviour for the dev and prod build 
+  * fix dev application name to keep a consitant migration
+    behaviour for the dev and prod build
     (gh#nextcloud/desktop#7722)
-  * ensure proper read write access to root folder and db files 
+  * ensure proper read write access to root folder and db files
     (gh#nextcloud/desktop#7726)
-  * gui/tray: Fix colour for secondary text items being too pale 
+  * gui/tray: Fix colour for secondary text items being too pale
     (gh#nextcloud/desktop#7727)
 
 -------------------------------------------------------------------
 Tue Dec 17 05:59:24 UTC 2024 - Natasha Ament <stacheldrahtje@gmail.com>
 
 - Update to version 3.15.2:
-  * chore(i18n): Corrected spelling and improved grammar 
+  * chore(i18n): Corrected spelling and improved grammar
     (gh#nextcloud/desktop#7666)
   * improvement of error message (gh#nextcloud/desktop#7671)
-  * Fix a bug preventing sync root in folder on drive roots 
+  * Fix a bug preventing sync root in folder on drive roots
     (gh#nextcloud/desktop#7672)
-  * Bugfix/lnk folder virtual files (gh#nextcloud/desktop#7673) 
+  * Bugfix/lnk folder virtual files (gh#nextcloud/desktop#7673)
 
 -------------------------------------------------------------------
 Fri Dec 13 13:27:38 UTC 2024 - RN <R_Nik_C@proton.me>
 
 - Update to version 3.15.1:
-  * fix regressions in automated tests for bulk upload 
+  * fix regressions in automated tests for bulk upload
     (gh#nextcloud/desktop#7588)
-  * when updating a virtual file after lock/unlock: avoid setting 
+  * when updating a virtual file after lock/unlock: avoid setting
     modtime (gh#nextcloud/desktop#7587)
-  * mac-crafter: Fix codesigning of app bundle when auto-updater is 
+  * mac-crafter: Fix codesigning of app bundle when auto-updater is
     excluded (gh#nextcloud/desktop#7617)
   * Fix text strings (gh#nextcloud/desktop#7598)
   * gui/tray: Fix tray window corners (gh#nextcloud/desktop#7618)
   * gui/tray: Fix activity icon colours (gh#nextcloud/desktop#7619)
-  * when locking a file set If-Match header to ensure etag is 
+  * when locking a file set If-Match header to ensure etag is
     correct (gh#nextcloud/desktop#7620)
-  * Bugfix/handle windows directory junction 
+  * Bugfix/handle windows directory junction
     (gh#nextcloud/desktop#7621)
-  * gui: Remove content margins account settings subsections 
+  * gui: Remove content margins account settings subsections
     (gh#nextcloud/desktop#7624)
   * Disable legacy import dialog (gh#nextcloud/desktop#7627)
   * chore(i18n): Aligned error messages (gh#nextcloud/desktop#7628)
-  * gui/tray: Ensure colour of featured app icon is consistent with 
+  * gui/tray: Ensure colour of featured app icon is consistent with
     other header buttons (gh#nextcloud/desktop#7629)
-  * doc: Rename first header on macos vfs doc entry, fixing title 
+  * doc: Rename first header on macos vfs doc entry, fixing title
     in index (gh#nextcloud/desktop#7630)
-  * mac-crafter: Close isExecutable command outpipe file handle 
+  * mac-crafter: Close isExecutable command outpipe file handle
     after use (gh#nextcloud/desktop#7631)
   * Bug fix import of unbranded account (gh#nextcloud/desktop#7637)
-  * improve definition of MIRALL_VERSION_SUFFIX and 
+  * improve definition of MIRALL_VERSION_SUFFIX and
     MIRALL_VERSION_BUILD (gh#nextcloud/desktop#7638)
   * Backport/7642/stable 3.15 (gh#nextcloud/desktop#7643)
-  * optionally install PDB files when building them 
+  * optionally install PDB files when building them
     (gh#nextcloud/desktop#7645)
-  * Include folders when displaying the local metadata about a 
+  * Include folders when displaying the local metadata about a
     conflict. (gh#nextcloud/desktop#7646)
   * Fix: correctly detects network drive. (gh#nextcloud/desktop#7648)
 
@@ -2805,21 +2853,21 @@ Mon Nov 18 11:47:48 UTC 2024 - Atri Bhattacharya <badshah400@gmail.com>
 Mon Nov  4 20:38:53 UTC 2024 - RN <R_Nik_C@proton.me>
 
 - Update to version 3.14.3:
-  * create a permanent log of delete actions 
+  * create a permanent log of delete actions
     (gh#nextcloud/desktop#7381)
-  * detect the terms of service app is requiring the user to sign 
+  * detect the terms of service app is requiring the user to sign
     them (gh#nextcloud/desktop#7386)
-  * content access denied error during discovery: verify server 
+  * content access denied error during discovery: verify server
     access (gh#nextcloud/desktop#7392)
-  * properly detect need to sign terms of service state 
+  * properly detect need to sign terms of service state
     (gh#nextcloud/desktop#7396)
-  * improve again state tracking with terms of service app 
+  * improve again state tracking with terms of service app
     (gh#nextcloud/desktop#7406)
-  * Change defaults of promptDeleteFiles to false 
+  * Change defaults of promptDeleteFiles to false
     (gh#nextcloud/desktop#7411)
   * Update share link for AppImage tool (gh#nextcloud/desktop#7440)
   * Bugfix update channels (gh#nextcloud/desktop#7443)
-  * Only display server name in multiple override servers dropdown 
+  * Only display server name in multiple override servers dropdown
     (gh#nextcloud/desktop#7424)
 
 -------------------------------------------------------------------
@@ -2897,14 +2945,14 @@ Sat Sep 14 05:24:42 UTC 2024 - Natasha Ament <stacheldrahtje@gmail.com>
 - Update to version 3.13.4:
 
   * Fix release kind detection (gh#nextcloud/desktop#7034)
-  * docs: conf file option moveToTrash is no longer Linux specific 
+  * docs: conf file option moveToTrash is no longer Linux specific
     (gh#nextcloud/desktop#7047)
-  * only add Encrypt context menu entry for top folder in settings 
+  * only add Encrypt context menu entry for top folder in settings
     dialog (gh#nextcloud/desktop#7063)
   * add missing exception handling (gh#nextcloud/desktop#7081)
-  * do not ignore paths containing 2 "#" characters 
+  * do not ignore paths containing 2 "#" characters
     (gh#nextcloud/desktop#7087)
-  * Narrow down ReadWrite folder permission to owner 
+  * Narrow down ReadWrite folder permission to owner
     (gh#nextcloud/desktop#7092)
   * Bugfix/delete read only remnants folders (
     gh#nextcloud/desktop#7107)
@@ -2914,31 +2962,31 @@ Sat Sep 14 05:24:42 UTC 2024 - Natasha Ament <stacheldrahtje@gmail.com>
 Mon Aug 26 19:22:30 UTC 2024 - RN <R_Nik_C@proton.me>
 
 - Update to version 3.13.3:
-  * Fix permanent freeze upon opening macOS VFS settings 
+  * Fix permanent freeze upon opening macOS VFS settings
     (gh#nextcloud/desktop#6894)
   * Remove Ubuntu Mantic, add Oracular (gh#nextcloud/desktop#6909)
   * Optimize Ubuntu/Debian build (gh#nextcloud/desktop#6910)
-  * Fix clickable area of macOS VFS settings checkboxes 
+  * Fix clickable area of macOS VFS settings checkboxes
     (gh#nextcloud/desktop#6932)
   * Bugfix/backport kde fix 313 (gh#nextcloud/desktop#6800)
-  * Fix visibility of info buttons and details when updater is 
+  * Fix visibility of info buttons and details when updater is
     disabled in general settings (gh#nextcloud/desktop#6931)
   * fix doc configuration file (gh#nextcloud/desktop#6953)
-  * forward the redirected signal from QNetworkReply to detect them 
+  * forward the redirected signal from QNetworkReply to detect them
     (gh#nextcloud/desktop#6972)
   * Fix crash: web flow credential dialog is deleted when closing it
     (gh#nextcloud/desktop#6976)
   * List sync folders in the file explorer with user's username
     (gh#nextcloud/desktop#6978)
   * Bugfix/signup with provider page (gh#nextcloud/desktop#6977)
-  * prevent event loop reentrance when handling ENCRYPT socket 
+  * prevent event loop reentrance when handling ENCRYPT socket
     requests (gh#nextcloud/desktop#6979)
-  * Make multiple notifications text translatable 
+  * Make multiple notifications text translatable
     (gh#nextcloud/desktop#6995)
   * Bugfix/delete readonly folders (gh#nextcloud/desktop#7014)
-  * Bugfix/hide encrypt from context menu 
+  * Bugfix/hide encrypt from context menu
     (gh#nextcloud/desktop#7018)
-  * Bugfix/remove read only folders in read only folders 
+  * Bugfix/remove read only folders in read only folders
     (gh#nextcloud/desktop#7021)
 
 -------------------------------------------------------------------
@@ -3119,13 +3167,13 @@ Wed Apr 24 10:05:22 UTC 2024 - Atri Bhattacharya <badshah400@gmail.com>
 Fri Mar 29 06:49:34 UTC 2024 - Natasha Ament <stacheldrahtje@gmail.com>
 
 - Update to version 3.12.3:
-  * use the proper name when reading system exclude config file by 
+  * use the proper name when reading system exclude config file by
     (gh#nextcloud/desktop#6586)
-  * context menu: do not recursively check pin and availability 
+  * context menu: do not recursively check pin and availability
     states by (gh#nextcloud/desktop#6587)
-  * properly compute if a folder is top level or child extern 
+  * properly compute if a folder is top level or child extern
     mounted by (gh#nextcloud/desktop#6590)
-  * adjust AppImage build script to the new build image 
+  * adjust AppImage build script to the new build image
     by (gh#nextcloud/desktop#6591)
 
 -------------------------------------------------------------------
@@ -3167,30 +3215,30 @@ Thu Mar  7 17:22:06 UTC 2024 - Natasha Ament <stacheldrahtje@gmail.com>
 
 - Update to version 3.12.1:
   * Feature/detect open files (gh#nextcloud/desktop#6444)
-  * Settings dialog. Nextcloud version label should be visible 
-    even if auto-updates are turned off in config. 
+  * Settings dialog. Nextcloud version label should be visible
+    even if auto-updates are turned off in config.
     (gh#nextcloud/desktop#6460)
-  * Use 'FindMimeFromData' from Win API instead of QMimeDatabase() 
-    functions to get the mimetype. Prevents freeze from VFS 
+  * Use 'FindMimeFromData' from Win API instead of QMimeDatabase()
+    functions to get the mimetype. Prevents freeze from VFS
     placeholders. (gh#nextcloud/desktop#6475)
-  * VFS. CfAPI. Provide detailed error message for leading '#' 
+  * VFS. CfAPI. Provide detailed error message for leading '#'
     placeholder update failure. (gh#nextcloud/desktop#6476)
-  * E2EE. Allow decryption v1.0 and v1.1 folders. 
+  * E2EE. Allow decryption v1.0 and v1.1 folders.
     (gh#nextcloud/desktop#6478)
-  * Fix crash when deleting a local sync folder during sync. 
+  * Fix crash when deleting a local sync folder during sync.
     (gh#nextcloud/desktop#6481)
-  * add extra logs to investigate lock type issues 
+  * add extra logs to investigate lock type issues
     (gh#nextcloud/desktop#6465)
-  * Client Status Reporting. Only report statuses listed on the server. 
+  * Client Status Reporting. Only report statuses listed on the server.
     (gh#nextcloud/desktop#6494)
   * Bugfix/e2ee v2 non-root sync (gh#nextcloud/desktop#6496)
   * Bugfix. E2ee misleading log fix. (gh#nextcloud/desktop#6499)
   * Bugfix/expandable folder status model (gh#nextcloud/desktop#6505)
-  * Bugfix. Federated share activity show 'Decline' action button. 
+  * Bugfix. Federated share activity show 'Decline' action button.
     (gh#nextcloud/desktop#6506)
-  * when moving a file, checks that it exists at origin or 
+  * when moving a file, checks that it exists at origin or
     destination (gh#nextcloud/desktop#6509)
- 
+
 -------------------------------------------------------------------
 Sun Feb 18 17:41:51 UTC 2024 - Atri Bhattacharya <badshah400@gmail.com>
 
@@ -3878,7 +3926,7 @@ Tue Feb  7 12:28:05 UTC 2023 - ecsos <ecsos@opensuse.org>
   - Feature/move shellextensions to root installdir in #5295
   - Improve backup dark mode palette for Windows in #5298
   - Allow setting up an account with apppasword and folder via command-line arguments. For deployment. in #5296
-  - Update file's metadata in the local database when the etag changes while file remains unchanged. 
+  - Update file's metadata in the local database when the etag changes while file remains unchanged.
     Fix subsequent conflict when locking and unlocking. in #5293
   - Fix warnings on QPROPERTY-s in #5286
   - Replace now deprecated FSEventStreamScheduleWithRunLoop with FSEventStreamSetDispatchQueue in #5272
@@ -4494,7 +4542,7 @@ Sun Jun 27 16:49:55 UTC 2021 - Christophe Giboudeaux <christophe@krop.fr>
 Fri Jun 25 10:55:39 UTC 2021 - ecsos <ecsos@opensuse.org>
 
 - Update to 3.2.3
-  - desktop#3359 [stable-3.2] Block Virtual Files for partition 
+  - desktop#3359 [stable-3.2] Block Virtual Files for partition
     root sync folders.
   - desktop#3375 [stable-3.2] Add remote folder prefix for renaming
     in a non-root local folder.
@@ -4531,7 +4579,7 @@ Thu Apr 29 14:40:22 UTC 2021 - ecsos <ecsos@opensuse.org>
     navigation panel on Windows.
   - desktop#3151 [stable-3.2] Windows MSI. Do not allow installing
     Nextcloud client on < Windows 10 or < 1709
-  - desktop#3211 [stable-3.2] fix errors when calling 
+  - desktop#3211 [stable-3.2] fix errors when calling
     CfRegisterSyncRoot by setting more fields
   - desktop#3212 [stable-3.2] add info in the installation page
     about the supported server versions
@@ -4545,7 +4593,7 @@ Thu Apr  8 18:18:51 UTC 2021 - ecsos <ecsos@opensuse.org>
 
 - Update to 3.2.0
   - No changelog from upstream at this time.
-- Drop nextcloud-desktop-fix-rpath.patch because RPATH no more in 
+- Drop nextcloud-desktop-fix-rpath.patch because RPATH no more in
   CMakeLists.
 - Changes from 3.2.0-rc3
   - desktop#3015 Update documentation for the account wizard
@@ -4633,7 +4681,7 @@ Thu Apr  8 18:18:51 UTC 2021 - ecsos <ecsos@opensuse.org>
   - desktop#2972 Do no include glib.h with extern C
   - desktop#2979 Do not include glib.h with extern C (2)
   - desktop#2986 Bump version to 3.1.81
-  
+
 -------------------------------------------------------------------
 Sat Feb 20 10:24:03 UTC 2021 - Paolo Stivanin <info@paolostivanin.com>
 
@@ -4645,9 +4693,9 @@ Sat Feb 20 10:24:03 UTC 2021 - Paolo Stivanin <info@paolostivanin.com>
 - This also fix security issues:
   - (boo#1184770, CVE-2021-22879, NC-SA-2021-008 , CWE-99)
     Nextcloud Desktop Client prior to 3.1.3 is vulnerable to resource
-    injection by way of missing validation of URLs, allowing a 
+    injection by way of missing validation of URLs, allowing a
     malicious server to execute remote commands.
-    User interaction is needed for exploitation. 
+    User interaction is needed for exploitation.
 
 -------------------------------------------------------------------
 Thu Jan 28 17:31:58 UTC 2021 - ecsos <ecsos@opensuse.org>
@@ -4742,7 +4790,7 @@ Sat Oct 31 09:18:19 UTC 2020 - ecsos <ecsos@opensuse.org>
   - desktop#2524 [stable-3.0] Handle ask for optional password capability
   - desktop#2533 [stable-3.0] Repair the Windows build
   - desktop#2567 [stable-3.0] Fix share dialog animation for enforced password policy
-  - desktop#2570 [stable-3.0] Fix crash when clicking on folder with status 403 in 
+  - desktop#2570 [stable-3.0] Fix crash when clicking on folder with status 403 in
     the main dialog.
   - desktop#2576 [stable-3.0] Avoid depth infinity propfind for e2ee
   - desktop#2577 [stable-3.0] Expose branding values to qtquick
@@ -4775,7 +4823,7 @@ Thu Sep 24 18:18:06 UTC 2020 - ecsos <ecsos@opensuse.org>
   - desktop#2463 Use native text rendering for qml windows
   - desktop#2465 Allow server URL to be pre-defined without enforcing it
   - desktop#2471 Force tooltip wrap mode because it's not enabled in Qt 5.12...
-    
+
 -------------------------------------------------------------------
 Thu Sep 24 18:18:06 UTC 2020 - ecsos <ecsos@opensuse.org>
 
@@ -4798,7 +4846,7 @@ Thu Sep 24 18:18:06 UTC 2020 - ecsos <ecsos@opensuse.org>
   - desktop#2463 [stable-3.0] Use native text rendering for qml windows
   - desktop#2465 [stable-3.0] Allow server URL to be pre-defined without enforcing it
   - desktop#2471 [stable-3.0] Force tooltip wrap mode because it's not enabled in Qt 5.12...
-    
+
 -------------------------------------------------------------------
 Fri Aug 28 17:58:16 UTC 2020 - ecsos <ecsos@opensuse.org>
 
@@ -4979,9 +5027,9 @@ Mon Feb 17 07:16:57 UTC 2020 - ecsos@opensuse.org
     of PropfindJob
   - desktop#1770 l10n: Changed grammar and triple dots to ellipsis
   - desktop#1767 l10n: Changed spelling of user name to username
-  - desktop#1765 Start the client in background if activated 
+  - desktop#1765 Start the client in background if activated
     by D-Bus
-  - desktop#1764 Do not install files related to cloud providers 
+  - desktop#1764 Do not install files related to cloud providers
     under Xenial
   - desktop#1763 Make sure that the libcloudprovider integration is
     using a valid D-Bus path
@@ -5004,12 +5052,12 @@ Mon Feb 17 07:16:57 UTC 2020 - ecsos@opensuse.org
 Wed Dec 25 15:06:19 UTC 2019 - ecsos@opensuse.org
 
 - Update to 2.6.2
-  - desktop#1456 Revert DEFAULT_REMOTE_POLL_INTERVAL back from 5 
+  - desktop#1456 Revert DEFAULT_REMOTE_POLL_INTERVAL back from 5
     seconds to 30 seconds
-  - desktop#1459 Use user-provided username in displayName() - 
+  - desktop#1459 Use user-provided username in displayName() -
     Fix #836
   - desktop#1462 Fix typo
-  - desktop#1471 Build with libcloudproviders on debian and in the 
+  - desktop#1471 Build with libcloudproviders on debian and in the
     AppImage
   - desktop#1487 Fix tests for Windows platform
   - desktop#1523 Merge the list of ignored files/symlinks into one
@@ -5025,12 +5073,12 @@ Wed Dec 25 15:06:19 UTC 2019 - ecsos@opensuse.org
     (Notarization)
   - desktop#1629 Build for Debian stable and oldstable
   - desktop#1641 Happy new year
-  - desktop#1644 Fall back to old login flow on GS as this is not 
+  - desktop#1644 Fall back to old login flow on GS as this is not
     yet ready
   - desktop#1645 [stable-2.6] macOS build: Avoid the Get-Task-Allow
     Entitlement (Notarization)
   - desktop#1646 Fix remote wipe keychain storage (issue #1592)
-  - desktop#1647 Fix copyright year in MacOSXBundleInfo.plist.in 
+  - desktop#1647 Fix copyright year in MacOSXBundleInfo.plist.in
     for 2019
   - desktop#1651 Fix macOS GUI (Qt 5.12)
   - desktop#1664 Windows: Workaround for storing >= 4k (4096 bit)
@@ -5041,32 +5089,32 @@ Fri Nov  8 19:17:41 UTC 2019 - Alexei Sorokin <sor.alexei@meowr.ru>
 
 - Rename 100-nextcloud-client-sync-inotify.conf to
   99-nextcloud-client-sync-inotify.conf (boo#1155457).
-  
+
 -------------------------------------------------------------------
 Tue Nov  5 08:48:40 UTC 2019 - ecsos@opensuse.org
 
 - Update to 2.6.1
   - desktop#1032 Changed max GUI bandwidth limits
-  - desktop#1039 Add sync date next to "Synchronized with local 
+  - desktop#1039 Add sync date next to "Synchronized with local
     folder"
   - desktop#1149 Slideshow buttons
   - desktop#1214 Fix qt warning about registering a URL sheme first.
-  - desktop#1231 Issue #1216: added sync-exclude entry for emacs 
+  - desktop#1231 Issue #1216: added sync-exclude entry for emacs
     recovery files
   - desktop#1240 Race condition in the remote size loading logic
   - desktop#1409 Review of msvc/gcc warnings -> code cleanup,
     prevention of implicit casts, variadic macros
   - desktop#1414 Fix double slashes
-  - desktop#1420 Fixing E2E CSR transmission failure for new 
+  - desktop#1420 Fixing E2E CSR transmission failure for new
     connections
-  - desktop#1441 Fixed missing 'translatable' exclusions, added 
+  - desktop#1441 Fixed missing 'translatable' exclusions, added
     missing window titles
-  - desktop#1461 Checks if exclude file is empty before creating 
+  - desktop#1461 Checks if exclude file is empty before creating
     the regular expressions.
   - desktop#1465 Add server info to menu
   - desktop#1474 Fixed grammar
   - desktop#1477 Prevent jumping of tray menu
-  - desktop#1478 Don't run connection wizard when quitting the 
+  - desktop#1478 Don't run connection wizard when quitting the
     application
   - desktop#1481 Avoiding copying in range-based loops
   - desktop#1495 Add a 'Content-Length: 0' header to initial POST
@@ -5075,14 +5123,14 @@ Tue Nov  5 08:48:40 UTC 2019 - ecsos@opensuse.org
   - desktop#1520 Pick from upstream: Update qtmacgoodies for an OSX
     crash fix #6930
   - desktop#1522 * fix for issue no. #1351
-  - desktop#1523 Merge the list of ignored files/symlinks into one 
+  - desktop#1523 Merge the list of ignored files/symlinks into one
     Activity notification.
   - desktop#1527 Update submodules for Qt 5.12.5 (qtmacgoodies)
-  - desktop#1554 Fix duplicate items in Apps menu 
+  - desktop#1554 Fix duplicate items in Apps menu
     (a bug introduced in #1477)
   - desktop#1573 Fix #1182
   - desktop#1579 Fix remote wipe when a proxy is configured.
-  - desktop#1580 Fix updater message: Download link instead of 
+  - desktop#1580 Fix updater message: Download link instead of
     "use the system's update
 
 -------------------------------------------------------------------
@@ -5139,15 +5187,15 @@ Mon Jul 22 21:55:32 UTC 2019 - ecsos@opensuse.org
     translation support
   - desktop#1191 Share link fixing
   - desktop#1200 New drone config
-  - desktop#1201 Uses configuraion to determine if it should show 
+  - desktop#1201 Uses configuraion to determine if it should show
     empty folder popup.
   - desktop#1212 Simplify cmake command to make copy-pastable
   - desktop#1234 Updated default remote poll to 5 seconds #1115
   - desktop#1239 Fix memory leak with device pointer
-  - desktop#1241 Added a nice UI for the E2E-enabled account first 
+  - desktop#1241 Added a nice UI for the E2E-enabled account first
     connect
   - desktop#1245 This should fix issue #1000
-  - desktop#1247 Adds parameter to retrieve shares with its 
+  - desktop#1247 Adds parameter to retrieve shares with its
     reshares.
   - desktop#1251 Fixed typo
   - desktop#1253 Fixed typo in "certificate"

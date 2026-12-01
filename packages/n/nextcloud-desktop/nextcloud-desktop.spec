@@ -24,7 +24,7 @@
 %endif
 
 Name:           nextcloud-desktop
-Version:        35.0.3
+Version:        35.0.5
 Release:        0
 Summary:        Nextcloud desktop synchronisation client
 License:        GPL-2.0-or-later AND LGPL-3.0-or-later
@@ -33,6 +33,10 @@ URL:            https://nextcloud.com/
 Source:         https://github.com/nextcloud/desktop/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        sysctl-sync-inotify.conf
 Source2:        README.vfs.md
+# PATCH-FIX-UPSTREAM version-suffix-stable.patch stacheldrahtje@ament-teusink.eu -- Change update channel to stable (from daily)
+Patch0:         version-suffix-stable.patch
+# PATCH-FIX-UPSTREAM nextcloud-desktop-qt6.12-QFileInfo.patch gh#nextcloud/desktop#11456 -- include QFileInfo for Qt 6.12+
+Patch1:         nextcloud-desktop-qt6.12-QFileInfo.patch
 BuildRequires:  fdupes
 BuildRequires:  glibc-devel
 BuildRequires:  gobject-introspection-devel
