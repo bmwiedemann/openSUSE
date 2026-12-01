@@ -1,8 +1,8 @@
-Index: netcat-openbsd-1.229/netcat.c
+Index: netcat-openbsd-1.239/netcat.c
 ===================================================================
---- netcat-openbsd-1.229.orig/netcat.c	2025-06-04 07:36:53.985608901 +0000
-+++ netcat-openbsd-1.229/netcat.c	2025-06-04 07:37:13.091297946 +0000
-@@ -1990,6 +1990,21 @@ connection_info(const char *host, const
+--- netcat-openbsd-1.239.orig/netcat.c
++++ netcat-openbsd-1.239/netcat.c
+@@ -2002,6 +2002,21 @@ connection_info(const char *host, const
  	fprintf(stderr, " %s port [%s/%s] succeeded!\n", port, proto, service);
  }
  
@@ -22,9 +22,9 @@ Index: netcat-openbsd-1.229/netcat.c
 +}
 +
  void
- set_common_sockopts(int s, const struct sockaddr* sa)
+ set_common_sockopts(int s, const struct sockaddr* sa, socklen_t sa_len)
  {
-@@ -2084,6 +2099,8 @@ set_common_sockopts(int s, const struct
+@@ -2096,6 +2111,8 @@ set_common_sockopts(int s, const struct
  			errx(1, "can't set IPv6 min hop count (unavailable)");
  #endif
  	}

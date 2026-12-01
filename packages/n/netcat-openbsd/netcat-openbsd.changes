@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Fri Nov 27 13:23:04 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to upstream version 1.239 (OpenBSD 8.0):
+  * Add support for SOCKS v.4A via -X 4A.
+  * Support TLS ALPN configuration option alpn.
+  * Add DiffServ Voice-Admit (va) traffic class keyword.
+  * Use strtonum for port validation during service lookup.
+  * Fix HTTP proxy response header parsing.
+  * Debian patches refreshed for 1.239.
+  * Fix buffer overread in set_common_sockopts() for TCP MD5SIG
+    (set-TCP-MD5SIG-correctly-for-client-connections.patch).
+- Spec file modernized and cleaned:
+  * Drop obsolete Group tag.
+  * Use %make_build macro.
+  * Switch Source0 to https.
+  * Add PATCH-FIX-OPENSUSE tags for all patches.
+- Refreshed SUSE patches:
+  * port-select-on-connect.patch
+  * enable-udp-ip_recverr.patch
+
+-------------------------------------------------------------------
 Wed Jun  4 07:38:37 UTC 2025 - Peter Simons <psimons@suse.com>
 
 - Update netcat to upstream version 1.229.

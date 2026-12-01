@@ -1,8 +1,8 @@
-Index: netcat-openbsd-1.229/netcat.c
+Index: netcat-openbsd-1.239/netcat.c
 ===================================================================
---- netcat-openbsd-1.229.orig/netcat.c	2025-06-04 07:36:38.214088834 +0000
-+++ netcat-openbsd-1.229/netcat.c	2025-06-04 07:36:53.985608901 +0000
-@@ -1228,7 +1228,10 @@ remote_connect(const char *host, const c
+--- netcat-openbsd-1.239.orig/netcat.c
++++ netcat-openbsd-1.239/netcat.c
+@@ -1235,7 +1235,10 @@ remote_connect(const char *host, const c
  			ahints.ai_flags = AI_PASSIVE;
  			if ((error = getaddrinfo(sflag, pflag, &ahints, &ares)))
  				errx(1, "getaddrinfo: %s", gai_strerror(error));

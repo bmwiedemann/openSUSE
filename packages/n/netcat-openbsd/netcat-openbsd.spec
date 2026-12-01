@@ -1,7 +1,7 @@
 #
 # spec file for package netcat-openbsd
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,32 +17,49 @@
 
 
 Name:           netcat-openbsd
-Version:        1.229
+Version:        1.239
 Release:        0
 Summary:        TCP/IP swiss army knife
 License:        BSD-3-Clause
-Group:          Productivity/Networking/Other
 URL:            https://www.openbsd.org/cgi-bin/cvsweb/src/usr.bin/nc/
-Source0:        http://deb.debian.org/debian/pool/main/n/netcat-openbsd/netcat-openbsd_%{version}.orig.tar.gz
-# Debian patches from: http://http.debian.net/debian/pool/main/n/netcat-openbsd/netcat-openbsd_%{version}-2.debian.tar.xz
+Source0:        https://deb.debian.org/debian/pool/main/n/netcat-openbsd/netcat-openbsd_%{version}.orig.tar.gz
+# Debian patches from: https://deb.debian.org/debian/pool/main/n/netcat-openbsd/netcat-openbsd_%%{version}-1.debian.tar.xz
+# PATCH-FIX-OPENSUSE port-to-linux-with-libbsd.patch -- port to Linux with libbsd from Debian
 Patch0:         port-to-linux-with-libbsd.patch
+# PATCH-FIX-OPENSUSE build-without-TLS-support.patch -- build without TLS support from Debian
 Patch1:         build-without-TLS-support.patch
+# PATCH-FIX-OPENSUSE connect-timeout.patch -- fix connect timeout from Debian
 Patch2:         connect-timeout.patch
+# PATCH-FIX-OPENSUSE get-sev-by-name.patch -- lookup service by name from Debian
 Patch3:         get-sev-by-name.patch
+# PATCH-FIX-OPENSUSE send-crlf.patch -- flag to translate terminal line feeds to CRLF from Debian
 Patch4:         send-crlf.patch
+# PATCH-FIX-OPENSUSE quit-timer.patch -- flag to specify a quit timer from Debian
 Patch5:         quit-timer.patch
+# PATCH-FIX-OPENSUSE udp-scan-timeout.patch -- fix UDP scan timeout from Debian
 Patch6:         udp-scan-timeout.patch
+# PATCH-FIX-OPENSUSE dccp-support.patch -- DCCP support from Debian
 Patch7:         dccp-support.patch
+# PATCH-FIX-OPENSUSE broadcast-support.patch -- broadcast support from Debian
 Patch8:         broadcast-support.patch
+# PATCH-FIX-OPENSUSE serialized-handling-multiple-clients.patch -- serialized handling of multiple clients from Debian
 Patch9:         serialized-handling-multiple-clients.patch
+# PATCH-FIX-OPENSUSE set-TCP-MD5SIG-correctly-for-client-connections.patch -- fix TCP MD5SIG from Debian
 Patch10:        set-TCP-MD5SIG-correctly-for-client-connections.patch
+# PATCH-FIX-OPENSUSE destination-port-list.patch -- specify list of destination ports from Debian
 Patch11:        destination-port-list.patch
+# PATCH-FIX-OPENSUSE use-flags-to-specify-listen-address.patch -- use -s/-p flags to specify listening address from Debian
 Patch12:        use-flags-to-specify-listen-address.patch
+# PATCH-FIX-OPENSUSE make-getnameinfo-errors-nonfatal-in-report_sock.patch -- nonfatal getnameinfo errors in report_sock from Debian
 Patch13:        make-getnameinfo-errors-nonfatal-in-report_sock.patch
+# PATCH-FIX-OPENSUSE abstract-unix-domain-socket.patch -- abstract UNIX domain socket support from Debian
 Patch14:        abstract-unix-domain-socket.patch
+# PATCH-FIX-OPENSUSE misc-failures-and-features.patch -- miscellaneous fixes from Debian
 Patch15:        misc-failures-and-features.patch
 # SUSE patches
+# PATCH-FIX-OPENSUSE port-select-on-connect.patch -- bind address no port support
 Patch20:        port-select-on-connect.patch
+# PATCH-FIX-OPENSUSE enable-udp-ip_recverr.patch -- enable ICMP errors for UDP
 Patch21:        enable-udp-ip_recverr.patch
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(libbsd)
@@ -67,7 +84,7 @@ for IPv6, proxies, and Unix sockets.
 %autosetup -p1
 
 %build
-make %{?_smp_mflags} \
+%make_build \
   CFLAGS="%{optflags} -fvisibility=hidden"
 
 %install
