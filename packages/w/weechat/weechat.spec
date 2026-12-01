@@ -17,7 +17,7 @@
 
 
 Name:           weechat
-Version:        4.10.4
+Version:        4.10.5
 Release:        0
 Summary:        Multi-protocol extensible Chat Client
 License:        GPL-3.0-or-later
