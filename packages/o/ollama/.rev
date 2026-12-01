@@ -1077,4 +1077,41 @@ because we don't need git-web and the other stuff here (forwarded request 125417
   * OpenAI endpoints keep packaged sampler defaults</comment>
     <requestid>1397135</requestid>
   </revision>
+  <revision rev="74" vrev="1">
+    <srcmd5>2c276ca98fd3fcbd34c2a69e8805cca3</srcmd5>
+    <version>0.40.19</version>
+    <time>1796140719</time>
+    <user>anag_factory</user>
+    <comment>- Updated to version 0.40.19
+  * inkling2: faster short histories, draft proposals and conv
+    snapshots
+  * mlxrunner: compact Engram history buffers
+  * Bumped llama-server
+  * Release notes: https://github.com/ollama/ollama/releases/tag/v0.40.19
+- Update generated using pbuild-ai
+
+- Updated to version 0.40.18
+  * Updated llama.cpp to b12651
+  * Removed JetPack 5 support
+  * Release notes: https://github.com/ollama/ollama/releases/tag/v0.40.18
+- Update generated using pbuild-ai
+
+- Updated to version 0.40.17
+  * ollama launch claude supports Claude Code deferred tool loading
+    so MCP tools load on demand
+  * ollama launch opencode sets thinking options from the model
+    metadata
+  * ollama launch pi refreshes Pi's model list after sign-in
+    and passes along prompt arguments
+  * ollama launch chatgpt --restore asks before switching profiles
+    and preserves settings and chat history
+  * running ollama with no args in a non-interactive shell prints
+    help instead of erroring
+  * Ctrl+C or Ctrl+G in a multiline block leaves multiline mode
+    instead of swallowing the next line
+  * changing the context shift setting no longer reloads the model
+  * Vulkan uses mmap for integrated GPUs, fixing pinned-memory
+    allocation failures on shared-memory GPUs</comment>
+    <requestid>1401645</requestid>
+  </revision>
 </revisionlist>

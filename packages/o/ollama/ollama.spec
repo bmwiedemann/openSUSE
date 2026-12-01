@@ -23,9 +23,9 @@
 %global jobs 4
 %endif
 
-%global llama_cpp_version b12111
-%global mlx_version 54a70511f4ea151378d03b657a4fdd823386ea38
-%global mlx_c_version 57731b00e8bed710e0750e7356da9f18f8eb3e20
+%global llama_cpp_version b12734
+%global mlx_version fc344c986c4169d99f76b5d95ae6b4a58a359a63
+%global mlx_c_version a26f2d584a14ec619ae8db9a09be03becd47598a
 
 %{bcond_with cuda}
 %if 0%{?suse_version} >= 1610
@@ -82,7 +82,7 @@ ExclusiveArch:  SKIP_IT
 %define cuda_version %{cuda_version_major}-%{cuda_version_minor}
 
 Name:           ollama
-Version:        0.40.16
+Version:        0.40.19
 Release:        0
 Summary:        Tool for running AI models on-premise
 License:        MIT
@@ -97,16 +97,16 @@ Source5:        %{name}-rpmlintrc
 
 #!RemoteAsset: git+https://github.com/ggml-org/llama.cpp#%{llama_cpp_version}
 #!CreateArchive
-Source10:       llama.cpp-main.tar.xz
+Source10:       llama.cpp-%{llama_cpp_version}.tar.xz
 
 #!RemoteAsset: git+https://github.com/ml-explore/mlx#%{mlx_version}
 #!CreateArchive
-Source11:       mlx-main.tar.xz
+Source11:       mlx-%{mlx_version}.tar.xz
 
 # Pinned vendored revision.
 #!RemoteAsset: git+https://github.com/ml-explore/mlx-c#%{mlx_c_version}
 #!CreateArchive
-Source12:       mlx-c-main.tar.xz
+Source12:       mlx-c-%{mlx_c_version}.tar.xz
 
 Patch1:         disable-llama.cpp-ui.patch
 BuildRequires:  ccache
@@ -225,6 +225,7 @@ Ollama plugin module for ROCm.
 mkdir git-modules
 pushd git-modules
 mkdir llama.cpp mlx mlx-c
+# --strip-components=1 to keep ccache in effect
 tar xf %{S:10} --strip-components=1 -C llama.cpp
 tar xf %{S:11} --strip-components=1 -C mlx
 tar xf %{S:12} --strip-components=1 -C mlx-c

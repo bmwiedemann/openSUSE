@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Mon Nov 30 11:52:45 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- Updated to version 0.40.19
+  * inkling2: faster short histories, draft proposals and conv
+    snapshots
+  * mlxrunner: compact Engram history buffers
+  * Bumped llama-server
+  * Release notes: https://github.com/ollama/ollama/releases/tag/v0.40.19
+- Update generated using pbuild-ai
+
+-------------------------------------------------------------------
+Tue Nov 24 17:08:46 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- Updated to version 0.40.18
+  * Updated llama.cpp to b12651
+  * Removed JetPack 5 support
+  * Release notes: https://github.com/ollama/ollama/releases/tag/v0.40.18
+- Update generated using pbuild-ai
+
+-------------------------------------------------------------------
+Mon Nov 23 07:15:42 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- Updated to version 0.40.17
+  * ollama launch claude supports Claude Code deferred tool loading
+    so MCP tools load on demand
+  * ollama launch opencode sets thinking options from the model
+    metadata
+  * ollama launch pi refreshes Pi's model list after sign-in
+    and passes along prompt arguments
+  * ollama launch chatgpt --restore asks before switching profiles
+    and preserves settings and chat history
+  * running ollama with no args in a non-interactive shell prints
+    help instead of erroring
+  * Ctrl+C or Ctrl+G in a multiline block leaves multiline mode
+    instead of swallowing the next line
+  * changing the context shift setting no longer reloads the model
+  * Vulkan uses mmap for integrated GPUs, fixing pinned-memory
+    allocation failures on shared-memory GPUs
+  * API tool definitions keep unsupported JSON schema keywords
+  * disabling thinking maps to the model's lowest reasoning level
+    instead of being ignored
+  * Release notes: https://github.com/ollama/ollama/releases/tag/v0.40.17
+- Update generated using pbuild-ai
+
+-------------------------------------------------------------------
 Tue Nov 10 07:40:35 UTC 2026 - Adrian Schröter <adrian@suse.de>
 
 - Updated to version 0.40.16
