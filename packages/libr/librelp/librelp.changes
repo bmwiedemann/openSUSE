@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Nov 27 12:54:30 UTC 2026 - Thomas Blume <Thomas.Blume@suse.com>
+
+- VUL-0: CVE-2026-132888: librelp: certificate validation bypass in 
+  certvalid TLS authentication mode (bsc#1292059)
+  * add 0001-Fix-GnuTLS-certvalid-verification.patch
+
+-------------------------------------------------------------------
 Sat Aug 22 14:20:47 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.13.0:

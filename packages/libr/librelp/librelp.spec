@@ -25,6 +25,11 @@ License:        GPL-3.0-or-later
 Group:          Development/Libraries/C and C++
 URL:            http://www.librelp.com/
 Source:         http://download.rsyslog.com/librelp/%{name}-%{version}.tar.gz
+Patch0:         0001-Fix-GnuTLS-certvalid-verification.patch
+BuildRequires:  autoconf
+BuildRequires:  autoconf-archive
+BuildRequires:  automake
+BuildRequires:  libtool
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(gnutls) >= 2.0.0
 BuildRequires:  pkgconfig(openssl)
@@ -101,7 +106,8 @@ provide ample opportunity to extend the protocol without affecting existing
 applications.
 
 %prep
-%setup -q
+%autosetup -p1
+autoreconf -fiv
 
 %build
 %configure \

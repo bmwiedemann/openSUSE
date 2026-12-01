@@ -378,4 +378,12 @@ No indication of GPL-3.0 ^only^ files in package. Fedora also using GPL-3.0+ (fo
     client connections, including on OpenSSL 3.x.</comment>
     <requestid>1373091</requestid>
   </revision>
+  <revision rev="46" vrev="2">
+    <srcmd5>727fe06adad8ab59b136451b977c3268</srcmd5>
+    <version>1.13.0</version>
+    <time>1796141944</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401606</requestid>
+  </revision>
 </revisionlist>
