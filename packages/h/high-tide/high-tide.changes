@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec  1 09:10:20 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.13.0:
+  * Add offline downloads; the music cache is now encrypted
+  * Add search suggestions in Explore
+  * Add fade on pause/play and volume control by scrolling on the cover
+  * Add TIDAL playback keyboard shortcuts
+  * Play On: show device type, work through firewalls, check DLNA
+    supported formats and sample rate
+  * Show album volumes and album year/type on artist pages
+  * Allow hiding albums from an artist page
+  * Keep the album cover cache under 500 MB
+  * Fix crashes and memory use of animated covers
+  * Fix queue panel jumping after removing a song
+  * Fix albums shown twice on artist pages 
+
+-------------------------------------------------------------------
 Sat Nov 28 01:32:55 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Initial package 1.12.0
