@@ -1,0 +1,53 @@
+From: Boychev <svetlin.boychev@suse.com>
+Date: Mon, 30 Nov 2026 14:00:00 +0000
+Subject: [PATCH] Support pre-Python-3.8 AST literal nodes in safe_eval_filter
+
+In Python 3.8+, all literal constants in the AST were unified into
+ast.Constant. However, on older Python versions such as Python 3.6
+(used in SLE 15), string literals are parsed as ast.Str, numbers as
+ast.Num, True/False/None as ast.NameConstant, and bytes as ast.Bytes.
+
+When safe_eval_filter was introduced in 0.1.83, _eval_filter_ast_node
+only handled ast.Constant, causing builds on Python 3.6 to fail with:
+ValueError: Unsupported expression type in filter: Str
+when evaluating filter_rules expressions containing string literals.
+
+This patch adds fallback support for ast.Str, ast.Num, ast.NameConstant,
+and ast.Bytes when running on Python < 3.8.
+---
+ ssg/utils.py | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+--- a/ssg/utils.py
++++ b/ssg/utils.py
+@@ -5,6 +5,7 @@
+ from __future__ import absolute_import
+ 
+ import ast
++import sys
+ import multiprocessing
+ import os
+ import re
+@@ -1027,6 +1028,22 @@ def _eval_filter_ast_node(node, context)
+         raise ValueError(
+             "Unsupported constant type in filter expression: {}".format(
+                 type(node.value).__name__))
++    elif sys.version_info < (3, 8) and isinstance(node, ast.Str):
++        return node.s
++    elif sys.version_info < (3, 8) and isinstance(node, ast.Num):
++        if isinstance(node.n, (int, float)):
++            return node.n
++        raise ValueError(
++            "Unsupported constant type in filter expression: {}".format(
++                type(node.n).__name__))
++    elif sys.version_info < (3, 8) and isinstance(node, ast.NameConstant):
++        if isinstance(node.value, (bool, type(None))):
++            return node.value
++        raise ValueError(
++            "Unsupported constant type in filter expression: {}".format(
++                type(node.value).__name__))
++    elif sys.version_info < (3, 8) and isinstance(node, ast.Bytes):
++        return node.s
+     elif isinstance(node, (ast.List, ast.Tuple)):
+         return [_eval_filter_ast_node(elt, context) for elt in node.elts]
+     elif isinstance(node, ast.Name):

@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Mon Nov 30 14:30:00 UTC 2026 - Boychev <svetlin.boychev@suse.com>
+
+- Fix build failure on SLE15 SP6 (Python 3.6 AST compatibility):
+  * Add ssg-fix-python36-ast.patch: Support pre-Python-3.8 AST
+    literal nodes (Str, Num, NameConstant, Bytes) in safe_eval_filter
+- Fix SLE16 unpackaged files error:
+  * Package AlmaLinux 9 HTML tables in scap-security-guide-redhat
+- Fix duplicate file packaging warning for tencentos4
+
+-------------------------------------------------------------------
+Mon Nov 30 12:34:40 UTC 2026 - Boychev <svetlin.boychev@suse.com>
+
+- updated to 0.1.83: (jsc#ECO-3319)
+    - SLEM6: Create General profile
+    - SLEM6: Add PCIDSS4 profile
+    - SLE15 update STIG version to V2R9
+    - SLEM5 update STIG version to V1R5
+    - Add UOS Desktop 20 product
+    - Add UOS Desktop 25 product
+    - Add UOS Server 25 product
+    - Update Ubuntu 24.04 STIG profile from V1R5 to V1R6
+    - RHEL8: Update DISA STIG from v2r8 to v2r9
+    - RHEL9: Update DISA STIG from v2r9 to v2r10
+    - RHEL9: Update DISA STIG from v2r9 to v2r10
+    - Various updates for SLE 12/15/16
+    - Various updates for SLEM 5/6
+
+-------------------------------------------------------------------
 Tue Sep 15 11:16:59 UTC 2026 - Boychev <svetlin.boychev@suse.com>
 
 - updated to 0.1.82: (jsc#ECO-3319)

@@ -42,7 +42,7 @@
 %endif
 
 Name:           scap-security-guide
-Version:        0.1.82
+Version:        0.1.83
 Release:        0
 Summary:        XCCDF files for SUSE Linux and openSUSE
 License:        BSD-3-Clause
@@ -51,6 +51,7 @@ URL:            https://github.com/ComplianceAsCode/content
 Packager:       SUSE Security Team <security@suse.de>
 %endif
 Source:         https://github.com/ComplianceAsCode/content/archive/v%{version}.tar.gz
+Patch0:         ssg-fix-python36-ast.patch
 
 # explicit require what is needed by the detection logic in the scripts
 Requires:       coreutils
@@ -217,6 +218,7 @@ Note that the included profiles are community supplied and not officially suppor
 
 %prep
 %setup -q -n content-%version
+%patch -P 0 -p1
 
 # Remove CIS profiles
 find products -type f -name 'cis*.profile' -delete
@@ -275,6 +277,9 @@ cmake   -DCMAKE_INSTALL_PREFIX=%{_prefix} \
         -DSSG_PRODUCT_UBUNTU2204=ON \
         -DSSG_PRODUCT_UBUNTU2604=OFF \
         -DSSG_PRODUCT_UOS20=OFF \
+        -DSSG_PRODUCT_UOSDESKTOP20=OFF \
+        -DSSG_PRODUCT_UOSDESKTOP25=OFF \
+        -DSSG_PRODUCT_UOSSERVER25=OFF \
         -DSSG_PRODUCT_VSEL=OFF \
         -DSSG_PRODUCT_EKS=OFF \
         -DSSG_PRODUCT_WRLINUX8=OFF \
@@ -334,6 +339,7 @@ make install DESTDIR=%buildroot
 %doc %{_datadir}/doc/scap-security-guide/guides/ssg-rh*
 %doc %{_datadir}/doc/scap-security-guide/guides/ssg-tencentos*
 %dir %{_datadir}/doc/scap-security-guide/tables/
+%doc %{_datadir}/doc/scap-security-guide/tables/table-alma*
 %doc %{_datadir}/doc/scap-security-guide/tables/table-ol*
 %doc %{_datadir}/doc/scap-security-guide/tables/table-rh*
 %dir %{_datadir}/doc/scap-security-guide/
@@ -343,7 +349,7 @@ make install DESTDIR=%buildroot
 %dir %{_datadir}/scap-security-guide/bash/
 %dir %{_datadir}/scap-security-guide/kickstart/
 %{_datadir}/scap-security-guide/*/*alma*
-%{_datadir}/scap-security-guide/*/*centos*
+%{_datadir}/scap-security-guide/*/centos*
 %{_datadir}/scap-security-guide/*/*cs9*
 %{_datadir}/scap-security-guide/*/*cs10*
 %{_datadir}/scap-security-guide/*/*fedora*
