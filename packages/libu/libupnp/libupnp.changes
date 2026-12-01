@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sat Nov 28 22:27:38 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2.2.6
+  * upnpapi: guard SOAP callback registration with webserver
+  * Accept empty CDATA sections in the XML parser
+
+-------------------------------------------------------------------
+Fri Nov 27 09:03:00 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 22.2.5
+  * Fixed issues:
+  * A GET with a TE header got a chunked response with no chunks.
+  * A failed UpnpOpenHttpConnection() or UpnpOpenHttpPost() no
+    longer returns a handle.
+  * A UPNP_USING_CHUNKED body was sent without chunk sizes or the
+    last chunk.
+  * ixmlElement_setAttributeNS() with another prefix changed the
+    prefix but kept the old qualified name.
+  * Do not free a node name twice when ixml runs out of memory.
+
+-------------------------------------------------------------------
 Thu Nov 19 10:46:51 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 22.2.4

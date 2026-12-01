@@ -488,4 +488,12 @@
     <comment>- Update to release 22.2.4</comment>
     <requestid>1398684</requestid>
   </revision>
+  <revision rev="59" vrev="1">
+    <srcmd5>b4dd84c4040cae235005fa45c661f8fd</srcmd5>
+    <version>22.2.6</version>
+    <time>1796140692</time>
+    <user>anag_factory</user>
+    <comment>- Update to release 2.2.6</comment>
+    <requestid>1401354</requestid>
+  </revision>
 </revisionlist>
