@@ -34,8 +34,8 @@
 
 %define _name   ibus
 Name:           %{_name}%{?nsuffix}
-Version:        1.5.35~rc1
-%global _version 1.5.35-rc1
+Version:        1.5.35
+%global _version 1.5.35
 Release:        0
 Summary:        The "Intelligent Input Bus" input method
 License:        LGPL-2.1-or-later

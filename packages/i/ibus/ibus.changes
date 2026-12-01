@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sun Nov 29 09:19:34 UTC 2026 - Cliff Zhao <qzhao@suse.com>
+
+- Update version to 1.5.35:
+  * Implement Meson support 9d4863f bc6a485 c0d1e32 013ff73 2e901bb 59cccd3 2c29673 b9b2a93 6369139 33a1916 8708795 26aaf13 6a7ddfb 4e0a342 d8240a4 4e0a342 d8240a4 25f693a 56e84af 7b1f2e4 a1387a8 9d17552 2534675 38b6583 041d182
+  * Support use-system-keymap setting in Wayland input-method cbaffca 6796a3d ce066c8 3796af7
+  * Support XKB latch keys in Wayland input-method 84aaf61 df8230f 056b3e5 22ca37a b60b540 00abb9b 232c4ac
+  * Support forwarding key events in Wayland input-method V2 0dfc7e0
+  * Fix ibus command in Plasma Wayland 6.7 06e1978 fdcb903 72f915a
+  * Update ibusunicodegen.h with Unicode 18.0.0 e754f01
+  * Fix build issues 6d3a98b 9e3e3e3 81ac95e ac3a917 d60f162 7b907a6 9bdc917 e27e3ea 859433f 287317d 8a18a53 067de1c
+  * Fix CI issues 44e22e5 1a0d9a6 68e1dcc c0e290d 3d5ee47 6b8ad53 e675040
+  * Fix GTK4 SEGV in Xorg c534999
+  * Call setlocale() in ibus-x11 aeca3e8
+ * Disable Unicode input with Ctrl-Shift-u twice 3768387 
+
+-------------------------------------------------------------------
 Mon Oct 26 16:36:40 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 1.5.35~rc1:
