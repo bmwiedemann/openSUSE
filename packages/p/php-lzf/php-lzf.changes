@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Nov 30 19:34:44 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- Fix build with PHP 8.6
+  + lzf-fix-build-PHP-8.6.patch
+
+-------------------------------------------------------------------
 Sat Dec 10 10:32:12 UTC 2022 - Arjen de Korte <suse+build@de-korte.org>
 
 - Remove php7 build for Tumbleweed (PHP 7.4 has reached EOL)

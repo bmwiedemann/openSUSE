@@ -39,6 +39,8 @@ License:        PHP-3.01
 Group:          Productivity/Networking/Web/Servers
 URL:            https://pecl.php.net/package/%{pkg_name}
 Source:         https://pecl.php.net/get/%{pkg_name}-%{version}.tgz
+# PATCH-FIX-UPSTREAM - fix for extended php_stream_filter_ops with seek method in PHP 8.6
+Patch1:         lzf-fix-build-PHP-8.6.patch
 BuildRequires:  %{php_name}-devel
 Provides:       php-%{pkg_sname} = %{version}
 Requires:       php(api) = %{php_core_api}
@@ -48,7 +50,7 @@ Requires:       php(zend-abi) = %{php_zend_api}
 This package handles LZF de/compression.
 
 %prep
-%setup -q -n %{pkg_name}-%{version}
+%autosetup -p1 -n %{pkg_name}-%{version}
 
 %build
 export CFLAGS="%{optflags} -fvisibility=hidden"
