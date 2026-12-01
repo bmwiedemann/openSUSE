@@ -16,7 +16,7 @@
 #
 
 Name:           python-comfyui-embedded-docs
-Version:        0.5.17
+Version:        0.5.18
 Release:        0
 Summary:        Embedded documentation for ComfyUI nodes
 License:        GPL-3.0-only
@@ -50,7 +50,7 @@ find . -type f -exec chmod a-x {} +
 %check
 %python_expand PYTHONPATH=%{buildroot}%{$python_sitelib} $python -B -c "import comfyui_embedded_docs"
 
-%files %{python_files}
+%files %python_files
 %doc README.md
 %license LICENSE
 %{python_sitelib}/comfyui_embedded_docs

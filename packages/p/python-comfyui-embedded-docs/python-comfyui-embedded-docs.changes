@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:56:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.5.18:
+  * New node docs: Video Deflicker, OpenRouter Muse, Seedance 2.5
+    Flash, HeyGen Avatar 6, Kling 4.0, SenseNova, Creatify,
+    Tripo Smart UV, decision and Pruna nodes, TypeSafe Jev
+    Yes/No, Choice, Pick Image and Score nodes, Meshy N1 and
+    Image to Relief, OpenAI ChatGPT V2 and MAGI-2 pages
+  * Document ElevenLabs SFX v3, the relaxed HeyGen voice_id and
+    the Instant Clone deprecation; Meshy task IDs now accept
+    STRING, plus Recraft Vectorizer Pro, Pruna turbo rate and
+    the OpenRouter model list; Tripo v2.5 retirement notes
+  * Align Inputs parameter names with the ComfyUI frontend
+    across all locales; CI now fails a PR when a name drifts
+  * Deprecate the earlier OpenAI chat pages in favor of ChatGPT
+    V2; note Gemini 4 Neon and the Claude prompt limits
+  * Many more fixes and improvements; see upstream release notes
+    for the full list
+
+-------------------------------------------------------------------
 Sun Nov 15 07:40:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.5.17:

@@ -108,4 +108,12 @@ counts exactly 1018 node directories, and no file ships executable.</comment>
     <comment>Update python-comfyui-embedded-docs to 0.5.17: new node docs, Seedance deprecations, translation refresh.</comment>
     <requestid>1397671</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>7a3a10ec7b9769dc245748f0c678ce69</srcmd5>
+    <version>0.5.18</version>
+    <time>1796140811</time>
+    <user>anag_factory</user>
+    <comment>Update python-comfyui-embedded-docs to 0.5.18: new node docs, frontend-aligned Inputs names, deprecations</comment>
+    <requestid>1401872</requestid>
+  </revision>
 </revisionlist>
