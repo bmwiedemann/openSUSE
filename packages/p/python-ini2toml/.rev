@@ -140,4 +140,13 @@
   * Support tomlkit 0.15.0 by not using dumps()</comment>
     <requestid>1357048</requestid>
   </revision>
+  <revision rev="15" vrev="5">
+    <srcmd5>62c18000036553c70f6982d2c9848357</srcmd5>
+    <version>0.15</version>
+    <time>1796140682</time>
+    <user>anag_factory</user>
+    <comment>- Add patch support-tomlkit-0.15.1.patch:
+  * Fix extra leading newlines in multiline strings with tomlkit &gt;= 0.15.1.</comment>
+    <requestid>1401004</requestid>
+  </revision>
 </revisionlist>

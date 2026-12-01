@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Nov 27 00:38:52 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Add patch support-tomlkit-0.15.1.patch:
+  * Fix extra leading newlines in multiline strings with tomlkit >= 0.15.1.
+
+-------------------------------------------------------------------
 Thu Jun  4 04:49:56 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Add patch support-tomlkit-0.15.0.patch:

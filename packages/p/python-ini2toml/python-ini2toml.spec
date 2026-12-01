@@ -60,6 +60,8 @@ URL:            https://github.com/abravalheri/ini2toml/
 Source:         https://files.pythonhosted.org/packages/source/i/ini2toml/ini2toml-%{version}.tar.gz
 # PATCH-FIX-UPSTREAM gh#abravalheri/ini2toml#132
 Patch0:         support-tomlkit-0.15.0.patch
+# PATCH-FIX-UPSTREAM (closed) gh#abravalheri/ini2toml#134
+Patch1:         support-tomlkit-0.15.1.patch
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools_scm}
 BuildRequires:  %{python_module setuptools}
