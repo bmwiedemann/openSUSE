@@ -1,0 +1,36 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Fix ambiguous QList::append calls with Qt 6.12+
+
+In Qt 6.12, QList::append gained new overloads (such as taking QList<T>&&).
+Passing a braced initializer list causes the compiler to find multiple
+ambiguous candidate overloads between QList::append(const BookmarkItem&)
+and QList::append(QList<BookmarkItem>&&).
+
+Explicitly construct BookmarkItem to eliminate ambiguity.
+---
+ src/frontend/bookmarks/cbookmarkindex.cpp       | 2 +-
+ src/frontend/searchdialog/csearchresultview.cpp | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+--- a/src/frontend/searchdialog/csearchresultview.cpp
++++ b/src/frontend/searchdialog/csearchresultview.cpp
+@@ -227,7 +227,7 @@ QMimeData *
+         return nullptr;
+     BTMimeData::ItemList bookmarks;
+     for (auto const * const i : items)
+-        bookmarks.append({m_module->name(), i->text(0), {}});
++        bookmarks.append(BookmarkItem{m_module->name(), i->text(0), {}});
+     return new BTMimeData(std::move(bookmarks));
+ }
+
+--- a/src/frontend/bookmarks/cbookmarkindex.cpp
++++ b/src/frontend/bookmarks/cbookmarkindex.cpp
+@@ -349,7 +349,7 @@ QMimeData * CBookmarkIndex::mimeData(QLi
+             CSwordModuleInfo * const module =
+                     m_bookmarksModel->module(widgetItem);
+             const QString moduleName = module ? module->name() : QString();
+-            bookmarks.append({moduleName,
++            bookmarks.append(BookmarkItem{moduleName,
+                               m_bookmarksModel->key(widgetItem),
+                               m_bookmarksModel->description(widgetItem)});
+         }

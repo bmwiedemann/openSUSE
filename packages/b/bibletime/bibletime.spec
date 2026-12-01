@@ -31,6 +31,8 @@ Source0:        https://github.com/bibletime/bibletime/releases/download/v%{vers
 Source1:        bibletime-rpmlintrc
 # FIX-PATCH-UPSTREAM fix build with gcc16 (boo#1261805)
 Patch0:         fix-build-gcc16.patch
+# PATCH-FIX-UPSTREAM fix ambiguous QList::append with Qt 6.12+
+Patch1:         bibletime-qt6.12-append-ambiguity.patch
 BuildRequires:  cmake >= 3.25
 BuildRequires:  curl-devel
 BuildRequires:  fdupes

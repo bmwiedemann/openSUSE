@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  1 11:30:23 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add bibletime-qt6.12-append-ambiguity.patch: fix ambiguous QList::append calls with Qt 6.12+.
+
+-------------------------------------------------------------------
 Thu Apr  9 19:59:32 UTC 2026 - Cor Blom <cornelis@solcon.nl>
 
 - Add fix-build-gcc16.patch (boo#1261805)
@@ -225,12 +230,12 @@ Tue Dec 31 14:59:44 UTC 2013 - lars@linux-schulserver.de
 - update to 2.10.0:
   + Enhancements:
   ++ Uses Sword library version 1.7.
-  ++ Added Find context menu for search within each window. Matching 
+  ++ Added Find context menu for search within each window. Matching
      words are highlighted and navigated using next or previous buttons.
   ++ Added support for HTTP, HTTPS, SFTP transports in BibleTime.
   ++ Implemented saving of font family and size in HTML commentary editor.
   + Bugs fixed:
-  ++ Fixed problem where certain alternate versification bibles did not 
+  ++ Fixed problem where certain alternate versification bibles did not
      display old testament.
   ++ Fixed Windows Control Panel version was to be correct.
   ++ Fixed search analysis save dialog filters.
@@ -238,7 +243,7 @@ Tue Dec 31 14:59:44 UTC 2013 - lars@linux-schulserver.de
   ++ Optimized and enhanced search analysis to output proper XHTML.
   ++ Fixed widget ending up disabled after removing install source.
   ++ Mag Window uses current module if no default cross reference is set.
-  ++ Fixed a bug in the HTML commentary editor which resulted in text 
+  ++ Fixed a bug in the HTML commentary editor which resulted in text
      formatting from the cursor to be applied to the whole selection.
   ++ Allow comboxboxes on config dialog desk page to resize.
   ++ Fixed some lexicons never working.
@@ -314,7 +319,7 @@ Sat Dec 18 18:49:32 UTC 2010 - lars@linux-schulserver.de
   + Made BibleTime handle missing default template gracefully
   + Made the "Remove modules" confirmation dialog a bit prettier
   + Fixed a crash triggered by an assertion in legacy code
-  + Fix main window toolbar key changer to save a modified entry 
+  + Fix main window toolbar key changer to save a modified entry
     in Personal Commentary
 
 -------------------------------------------------------------------
@@ -323,11 +328,11 @@ Thu Oct 21 07:29:39 UTC 2010 - lars@linux-schulserver.de
 - update to 2.7.3:
   + Backported "Fixed invalid bibletimerc creation; removed unused
     CResMgr::init_tr()." by Jaak Ristioja
-  + Backported "Fix crash opening first window in manual arrangement 
+  + Backported "Fix crash opening first window in manual arrangement
     mode." by Gary Holmlund.
-  + Backported "Fixed a bug that caused some users home directories 
+  + Backported "Fixed a bug that caused some users home directories
     to be deleted" by Jaak Ristioja.
-  + Backported "Save the "grouping" setting of the Bookshelf" 
+  + Backported "Save the "grouping" setting of the Bookshelf"
     by Gary Holmlund.
 
 -------------------------------------------------------------------
@@ -335,29 +340,29 @@ Fri Jul  9 21:49:08 UTC 2010 - lars@linux-schulserver.de
 
 - update to 2.7:
   + Fix bug #2969498 : Resize bug in magnification area
-  + Fix main window view menu so that shortcuts can be assigned 
+  + Fix main window view menu so that shortcuts can be assigned
     to them.
-  + Modified retranslateUi to work correctly with the shortcut 
+  + Modified retranslateUi to work correctly with the shortcut
     editor
-  + Add option to show toolbar on main window instead of 
+  + Add option to show toolbar on main window instead of
     text windows
 
 -------------------------------------------------------------------
 Sun Mar 28 21:25:12 UTC 2010 - lars@linux-schulserver.de
 
 - update to 2.6:
-  + Fixed an issue causing data loss when closing the main window, 
-    because open sub-windows were not properly queried for unsaved 
+  + Fixed an issue causing data loss when closing the main window,
+    because open sub-windows were not properly queried for unsaved
     changes.
-  + Refactored the module unlocking GUI to provide more info on 
-    failures and made opening a locked module also initiate the 
+  + Refactored the module unlocking GUI to provide more info on
+    failures and made opening a locked module also initiate the
     unlocking procedure.
-  + Fixed a bug that some display/filter settings were not applied 
-    on startup 
+  + Fixed a bug that some display/filter settings were not applied
+    on startup
   + Add tabbed window arrangement mode
   + Fix problems with manual arrangement mode
   + Implemented a menu item and tool button for opening installed works
-  + Refactored a couple of other dialogs to use the new bookshelf model. 
+  + Refactored a couple of other dialogs to use the new bookshelf model.
     This means they now also have search and grouping fields.
   + Refactored search dialog module chooser dialog
 - removed all patches
@@ -385,9 +390,9 @@ Sun Dec 13 15:47:03 UTC 2009 - lars@linux-schulserver.de
   + Improved search dialog
   + Added "get list of install sources from server" functionality
   + BibleTime can now open TEI modules
-  + Added new feature called "Change location". It is a shortcut 
-    (Ctrl-L) that changes the focus to the toolbar field for the 
-    bible reference or book location. 
+  + Added new feature called "Change location". It is a shortcut
+    (Ctrl-L) that changes the focus to the toolbar field for the
+    bible reference or book location.
     This is like the Ctrl-L feature of FireFox.
   + Add shortcut page to config settings dialog
 - fix build for fedora
@@ -398,7 +403,7 @@ Thu Jul 23 15:01:08 CEST 2009 - lars@linux-schulserver.de
 - update to 2.0.1:
   + Completed the port to QT. KDE is no longer required.
   + Use default browser instead of just konqueror or firefox.
-  + Use docking windows instead of splitters for the left 
+  + Use docking windows instead of splitters for the left
     side windows.
   + Add Czech translation
   + Add Hungarian Handbook translation
@@ -437,7 +442,7 @@ Mon Dec 15 15:58:59 CET 2008 - lars@linux-schulserver.de
 -------------------------------------------------------------------
 Thu Jun 12 17:33:12 CEST 2008 - lars@linux-schulserver.de
 
-- added 
+- added
   Recommends:     sword-bible
   Recommends:     sword-commentary
 
