@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Nov 30 14:56:18 UTC 2026 - Lukas Müller <expeehaa@outlook.com>
+
+- Update to version 20261130.
+  Changelog: https://github.com/rbenv/ruby-build/releases/tag/v20261130
+  * Use OpenSSL 3.5.9 or 3.0.22 for definitions that vendored older OpenSSL 3.0 by @hsbt in #2655
+  * Add JRuby 9.4.16.0 by @headius in #2656
+  * Add TruffleRuby 40.1.0 by @nirvdrum in #2657
+
+-------------------------------------------------------------------
 Thu Nov 19 01:26:56 UTC 2026 - Lukas Müller <expeehaa@outlook.com>
 
 - Update to version 20261119.
