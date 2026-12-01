@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec 01 00:22:37 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Update to version 0.1.7:
+  * Release drmcru 0.1.7
+  * Mark dynamic config overrides uncertain and match Limine UKI prefix fallback
+  * Improve Hyprland mode switch matching and Lua config parser
+  * Fix TUI input modifiers, selection resets, and per-frame provenance caching
+  * Fix timing preset baseline state, interlaced parity, and blanking field edits
+  * Fix EDID VIC table, VESA dummy slots, CTA contiguity, and timing totals
+  * Harden privileged boot transaction, staging, and override inspection
+  * Preserve fractional refresh when saving timing presets
+  * Port CRU's detailed timing presets
+  * Bound EDID imports, reserve pkexec exit codes, shellcheck in CI
+
+-------------------------------------------------------------------
 Mon Nov 02 13:11:07 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
 
 - Update to version 0.1.6:

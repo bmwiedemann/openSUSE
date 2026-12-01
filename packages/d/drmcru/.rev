@@ -22,4 +22,22 @@
   * Move mkinitcpio EDID entries into a dedicated drop-in</comment>
     <requestid>1394503</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>9ca8caffcd3f3a33cd9a9cc92107dbb2</srcmd5>
+    <version>0.1.7</version>
+    <time>1796140766</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.1.7:
+  * Release drmcru 0.1.7
+  * Mark dynamic config overrides uncertain and match Limine UKI prefix fallback
+  * Improve Hyprland mode switch matching and Lua config parser
+  * Fix TUI input modifiers, selection resets, and per-frame provenance caching
+  * Fix timing preset baseline state, interlaced parity, and blanking field edits
+  * Fix EDID VIC table, VESA dummy slots, CTA contiguity, and timing totals
+  * Harden privileged boot transaction, staging, and override inspection
+  * Preserve fractional refresh when saving timing presets
+  * Port CRU's detailed timing presets
+  * Bound EDID imports, reserve pkexec exit codes, shellcheck in CI</comment>
+    <requestid>1401794</requestid>
+  </revision>
 </revisionlist>
