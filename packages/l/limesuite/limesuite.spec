@@ -24,7 +24,7 @@
 %define sonamever 23.11-1
 %define sover 23_11-1
 %define libname libLimeSuite%{sover}
-%define soapy_modver 0.8-3
+%define soapy_modver 0.9
 Name:           limesuite
 Version:        23.11.0
 Release:        0

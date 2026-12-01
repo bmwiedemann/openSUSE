@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  1 11:27:42 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI.
+
+-------------------------------------------------------------------
 Wed Aug 26 15:16:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Ship the shared library under its SONAME libLimeSuite.so.23.11-1
@@ -298,14 +303,14 @@ Fri Oct  5 16:28:11 UTC 2018 - mardnh@gmx.de
   * Fix incorrect TBB gain control behaviour under certain
     conditions
   * Disable GFIR coefficient ordering based on oversampling when
-    coefficient count is to high 
+    coefficient count is to high
   * Remove late timestamp reset commands from Rx streaming loop
-  
+
   LimeSuiteGUI:
   * Update board controls panel
   * Add LPF coefficient calculation controls for GFIRs to TxTSP
     and RxTSP tabs
-  
+
   Other changes:
   * LimeSDR-USB v1.4 updated to r2.18 gateware
   * LimeSDR-Mini updated to r1.27 gateware
@@ -323,12 +328,12 @@ Wed Jun 13 14:47:42 UTC 2018 - mardnh@gmx.de
   * Made automatic Tx gain calibrations less frequent
   * Fixed some issues with GFIR usage
   * Some fixes for LimeSDR-QPCIe
-  
+
   SoapyLMS changes:
   * Fixed writeSetting to not throw every time
   * Added 'skipCal' stream argument to disable calibration
   * Added 'CALIBRATE' setting for writeSetting()
-  
+
   Other changes:
   * Added LimeSDR-USB support to LimeQuickTest
   * Added sample format and Tx sync selection to FFTviewer
@@ -369,12 +374,12 @@ Fri Apr  6 12:43:21 UTC 2018 - mardnh@gmx.de
   * Do not tune NCO when LO is within tuning range
   * Filter BW reported to match filtersCalibration
   * Function implementations changed to use same code as LMS API
-  
+
   LimeSuiteGUI changes:
   * Added log levels
   * Added additional controls to SPI panel
   * Reduced number of programming modes in Programming panel
-  
+
   LimeSuite library changes:
   * Added LimeSDR-Mini programming
   * Changed default settings for LimeSDR-Mini
@@ -384,7 +389,7 @@ Fri Apr  6 12:43:21 UTC 2018 - mardnh@gmx.de
   * Fix B channel only streaming
   * Fixed LMS7002M::GetPathRFE for LNAH case
   * Fixed CGEN not tuning to 484-487 MHz
-  
+
   LMS API changes:
   * LMS_Open() can no longer succeed without connecting to hardware
   * LMS_Disconnect() and LMS_IsOpen() are now deprecated because of above change
@@ -394,7 +399,7 @@ Fri Apr  6 12:43:21 UTC 2018 - mardnh@gmx.de
   * Fix Rx NCO direction flip (downconvert flag used to set Rx NCO to upconvert)
   * Disabling LPF is now same as setting it to maximum bandwidth
   * Extented gain range for LMS_SetGaindB()
-  
+
   Other changes:
   * Reduce SIMD flags when packaging for x86
   * LimeSDR-USB v1.4 updated to r2.15 gateware
@@ -439,7 +444,7 @@ Thu Oct 19 18:16:31 UTC 2017 - mardnh@gmx.de
   * Initial support for LimeSDR-Mini
   LimeSuiteGUI changes:
   * Added scrollbars
-  * Fix multiple crashes that occured when board is not connected 
+  * Fix multiple crashes that occured when board is not connected
   * Bring window to front when trying to open already opened window
   * Some cosmetic GUI changes
   * Added default config button to GUI
@@ -457,15 +462,15 @@ Sun Oct  1 15:14:09 UTC 2017 - mardnh@gmx.de
   SoapyLMS changes:
   - SoapyLMS7 caches stream enable and disables on close
   - Fixed late packet reporting in SoapyLMS7 stream status
-  
+
   LMS API changes:
   - Added simple GPIO example utilizing functions from LimeSuite.h
   - Fixed WriteStream() end of burst flushing in fifo.h
   - Fixed abs() overload compiler issue in lms7_device.cpp
   - Removed private include in mcu_program/host_src/main.cpp
   - Fixed error checking bug causing compilation error on MacOS in
-    LMS_GetGaindB() and LMS_GetNormalizedGain() 
-  
+    LMS_GetGaindB() and LMS_GetNormalizedGain()
+
   Other changes:
   - LimeSDR v1.4 updated to r2.10 gateware
 
@@ -476,19 +481,19 @@ Sun Oct  1 15:14:09 UTC 2017 - mardnh@gmx.de
   - Improved MCU calibration procedures
   - Initial support for LimeSDR-QPCIe
   - Changed format to 16 bit for data transfer when float (non-native) format
-    is selected in API 
-  
+    is selected in API
+
   LMS API changes:
   - Added external reference clock(LMS_CLOCK_EXTREF) configuration to
-    LMS_SetClockFreq()  
+    LMS_SetClockFreq()
   - Change LMS_SetGaindB() and LMS_SetNormalizedGain() to select optimal
     TBB gain for TX
   - Fixed LMS_GetStreamStatus() not returning some status values
-  
+
   LimeSuiteGUI changes:
   - Unified read/write params in board controls panel
   - Fixed some GUI fields not updating correctly/reporting wrong values
-  
+
   Other changes:
   - LimeSDR v1.4 updated to r2.9 gateware
   - Added LMS API doxygen generation to CMake
@@ -506,7 +511,7 @@ Wed Jun 21 13:13:54 UTC 2017 - mardnh@gmx.de
   - LMS_CalibrateRP_BIAS
   - LMS_CalibrateTxGain
   - LMS_SetClockFreqWithSpurCancelation
-  
+
   General changes:
   - SoapyLMS7 - added getMasterClockRates()
   - SoapyLMS7 - added getSampleRateRange()

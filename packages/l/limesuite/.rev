@@ -393,4 +393,12 @@ and 0 badness, matching the current Factory baseline. There is no
 baselibs.conf in this package.</comment>
     <requestid>1373851</requestid>
   </revision>
+  <revision rev="24" vrev="5">
+    <srcmd5>c5480bf919d42a79c56c1fd58719f5dd</srcmd5>
+    <version>23.11.0</version>
+    <time>1796140827</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401881</requestid>
+  </revision>
 </revisionlist>
