@@ -18,11 +18,11 @@
 
 %bcond_without test
 
-%define spd_version 2.61
-%define sa_version 4.0.1
+%define spd_version 2.62
+%define sa_version 4.0.2
 %define sa_float %(echo %{sa_version} | awk -F. '{ printf "%d.%03d%03d", $1, $2, $3 }')
 %define perl_float %(echo %{perl_version} | awk -F. '{ printf "%d.%03d", $1, $2 }')
-%define rules_revision 1916528
+%define rules_revision 1928015
 
 %define SPAMPD spampd-%{spd_version}
 
@@ -50,6 +50,7 @@ Source101:      https://downloads.apache.org/spamassassin/source/Mail-SpamAssass
 # Keyring downloaded from https://www.apache.org/dist/spamassassin/KEYS
 Source102:      spamassassin.keyring
 Source103:      %{name}-rpmlintrc
+Source104:      README.md
 Patch1:         patch-PgSQL
 Patch2:         patch-URIDNSBL
 Patch6:         bnc#582111.diff

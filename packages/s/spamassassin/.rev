@@ -810,4 +810,36 @@
 </comment>
     <requestid>1239052</requestid>
   </revision>
+  <revision rev="94" vrev="1">
+    <srcmd5>d9144403753deacccfb46d6dc25c34e5</srcmd5>
+    <version>4.0.2</version>
+    <time>1796140680</time>
+    <user>anag_factory</user>
+    <comment>I found that the update t0 4.0.2 was never synced to Factory.
+This might fix bsc#1289553
+
+- update to patch release version 4.0.2
+  - Add subs to HeaderEval plugin to detect invalid address headers
+  - TxRep data when using a SQL backend might be wrong because of
+    a bug in SpamAssassin 4.0.1, TxRep score can be limited with new
+    txrep_min_score and txrep_max_score configuration options
+    or you can remove email entries from TxRep database.
+  - Redis replication is now supported, Redis connection parameters
+    are splitted between read_only and read_write. Old syntax is still supported.
+  - Internal Mail::SpamAssassin::GeoDB module now also supports
+    IP::Geolocation::MMDB Perl module.
+  - Improved detection of MIME headers
+  - Improved parsing of CSS color values
+  - Added &quot;replace_rules&quot; support to Mail::SpamAssassin::Plugin::HashBL
+  - CNAME dns records are resolved and domains added to &quot;uri_detail_list&quot;
+  - New Mail::SpamAssassin::Plugin::Redirectors plugin
+    This plugin looks for URLs redirected by a list of URL redirector
+    services.
+  - improved handling of IDN domains
+- Update to spampd 2.62:
+  - Fixed that SpamPD shares the same socket to redist between children
+  - Fix option names in configuration parameter validation methods
+  - Do not set up logging if only showing debug info</comment>
+    <requestid>1400988</requestid>
+  </revision>
 </revisionlist>
