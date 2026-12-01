@@ -70,4 +70,27 @@
     <comment></comment>
     <requestid>903049</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>baffcf081d68e320eef97dbb010bd0a8</srcmd5>
+    <version>1.280.0</version>
+    <time>1796141955</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.280.0 (1.28)
+   see /usr/share/doc/packages/perl-Data-Dump/Changes
+  2026-11-23  Breno G. de Oliveira &lt;garu@cpan.org&gt;
+     Release 1.28
+     Fix regex tests in older perls.
+  2026-11-23  Breno G. de Oliveira &lt;garu@cpan.org&gt;
+     Release 1.27
+     Skip some regexp tests in older perls.
+  2026-11-20  Breno G. de Oliveira &lt;garu@cpan.org&gt;
+     Release 1.26
+     Quote sigils in regexp so eval'ing the dump doesn't interpolate (CVE-2026-133443).
+     Recognize modern regexp modifiers.
+     Fix test in cygwin (failure reported by PJACKLAM)
+     Add parens to keys %! call to avoid warning on perl 5.8 (HAARG)
+     Dump core booleans with !!1 and !!0 notation (LEONERD)
+     Don't use vars, use our (HAARG)</comment>
+    <requestid>1401701</requestid>
+  </revision>
 </revisionlist>

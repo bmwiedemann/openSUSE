@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Data-Dump
 #
-# Copyright (c) 2021 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,16 +18,26 @@
 
 %define cpan_name Data-Dump
 Name:           perl-Data-Dump
-Version:        1.25
+Version:        1.280.0
 Release:        0
-Summary:        Pretty printing of data structures
+# 1.28 -> normalize -> 1.280.0
+%define cpan_version 1.28
 License:        Artistic-1.0 OR GPL-1.0-or-later
+Summary:        Pretty printing of data structures
 URL:            https://metacpan.org/release/%{cpan_name}
-Source0:        https://cpan.metacpan.org/authors/id/G/GA/GARU/%{cpan_name}-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/G/GA/GARU/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
+Provides:       perl(Data::Dump) = %{version}
+Provides:       perl(Data::Dump::FilterContext)
+Provides:       perl(Data::Dump::Filtered)
+Provides:       perl(Data::Dump::Trace) = 0.20.0
+Provides:       perl(Data::Dump::Trace::Call)
+Provides:       perl(Data::Dump::Trace::Wrapper)
+%undefine       __perllib_provides
 %{perl_requires}
 
 %description
@@ -50,7 +60,7 @@ data that is more complex or there is a lot of it, line breaks are
 automatically added to keep it easy to read.
 
 %prep
-%autosetup  -n %{cpan_name}-%{version}
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor
