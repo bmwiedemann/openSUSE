@@ -77,12 +77,17 @@ This package provides development headers for OpenCC.
 %cmake \
   -DBUILD_OPENCC_JIEBA_PLUGIN=OFF \
   -DCMAKE_SKIP_RPATH=OFF \
+  -DENABLE_GTEST=ON \
+  -DINSTALL_GTEST=OFF \
   -DUSE_SYSTEM_RAPIDJSON=ON
 %make_jobs
 
 %install
 %cmake_install
 find %{buildroot} -name "*.a" -delete -print
+
+%check
+%ctest
 
 %post -n libopencc1_4 -p /sbin/ldconfig
 %postun -n libopencc1_4 -p /sbin/ldconfig

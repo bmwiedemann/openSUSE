@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  1 01:01:42 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: build with -DENABLE_GTEST=ON and
+  run them with %ctest. The bundled GoogleTest and the Jieba plugin
+  used by the integration test are built but not installed.
+
+-------------------------------------------------------------------
 Sat Oct 17 15:57:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.4.2 (C++ SOVERSION 1.2 -> 1.4, lib package renamed
