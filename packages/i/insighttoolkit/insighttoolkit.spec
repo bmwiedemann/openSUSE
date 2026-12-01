@@ -37,7 +37,7 @@
 # Tests disabled because they require downloading separate data files
 %bcond_with tests
 Name:           insighttoolkit
-Version:        5.4.7
+Version:        5.4.8
 Release:        0
 Summary:        Toolkit for scientific image processing, segmentation, and registration
 License:        Apache-2.0
