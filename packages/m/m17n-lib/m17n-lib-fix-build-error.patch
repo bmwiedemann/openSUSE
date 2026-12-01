@@ -1,0 +1,12 @@
+diff -r a/example/minputtest.c b/example/minputtest.c
+--- a/example/minputtest.c
++++ b/example/minputtest.c
+@@ -264,7 +264,7 @@
+   return true;
+ }
+ 
+-static bool
++static void
+ print_candidate_list (const char **list, size_t length)
+ {
+   fprintf (stderr, "  (\n");

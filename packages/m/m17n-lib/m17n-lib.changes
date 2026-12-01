@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Nov 30 11:39:56 UTC 2026 - Cliff Zhao <qzhao@suse.com>
+
+- Update m17n-lib.spec:
+  Add sig file from upstream. avoid factory-auto script check failure.
+
+-------------------------------------------------------------------
+Wed Nov 25 09:06:13 UTC 2026 - Cliff Zhao <qzhao@suse.com>
+
+- Update to 1.8.7:
+  * Avoid uninitialized buffer on invalid UTF-8 lead bytes (Thanks to Chamod Anuradha <chamodanu12@gmail.com>)
+  * Fix crash when using zh-zhuyin (Thanks to Qijia Liu <liumeo@pku.edu.cn>)
+    (See: https://lists.nongnu.org/archive/html/m17n-list/2026-09/msg00000.html)
+  * Fix "Heap Use-Aftdebugsourcefiles.lister-Free" bug.
+  * Fix "Parser NULL-pointer Dereference" bug.
+  * Fix "Parser Infinite Loop" bug.
+- Add m17n-lib-fix-build-error.patch:
+  * Fix 1.8.7 grammer error which will failed the building in openSUSE.
+- Add "-g" build flag to avoid Empty debugsourcefiles warning in openSUSE.
+- Replace the %setup macro with %autosetup.
+
+-------------------------------------------------------------------
 Thu Nov 12 03:34:22 UTC 2026 - Cliff Zhao <qzhao@suse.com>
 
 - Update m17n-lib-rpmlintrc:

@@ -18,14 +18,16 @@
 
 %define	appdefdir  %{_datadir}/X11
 Name:           m17n-lib
-Version:        1.8.5
+Version:        1.8.7
 Release:        0
 Summary:        Multilingual Text Processing Library for the C Language
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            https://www.nongnu.org/m17n/
 Source0:        http://download.savannah.gnu.org/releases/m17n/%{name}-%{version}.tar.gz
-Source1:        m17n-lib-rpmlintrc
-Source2:        baselibs.conf
+Source1:        http://download.savannah.gnu.org/releases/m17n/%{name}-%{version}.tar.gz.sig
+Source2:        m17n-lib-rpmlintrc
+Source3:        baselibs.conf
+Patch1:         m17n-lib-fix-build-error.patch
 BuildRequires:  fdupes
 BuildRequires:  libotf-devel
 BuildRequires:  pkgconfig
@@ -65,11 +67,13 @@ Requires:       glibc-devel
 A multilingual text processing library for the C language
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 %configure \
-  --disable-static
+  --disable-static \
+  CFLAGS="%{optflags} -g"
+
 # Not thread safe at all
 %make_build -j1
 
