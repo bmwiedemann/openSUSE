@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Nov 26 15:16:32 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.290.0 (1.29)
+   see /usr/share/doc/packages/perl-Event/Changes
+
+  1.29 2026-11-25
+  - fix casting error on Win32 (#6) - thanks @twata1
+
+-------------------------------------------------------------------
 Fri Apr 30 03:07:09 UTC 2021 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.28

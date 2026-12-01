@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Event
 #
-# Copyright (c) 2021 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,16 +18,35 @@
 
 %define cpan_name Event
 Name:           perl-Event
-Version:        1.28
+Version:        1.290.0
 Release:        0
-Summary:        Event loop processing
+# 1.29 -> normalize -> 1.290.0
+%define cpan_version 1.29
 License:        Artistic-1.0 OR GPL-1.0-or-later
+Summary:        Event loop processing
 URL:            https://metacpan.org/release/%{cpan_name}
-Source0:        https://cpan.metacpan.org/authors/id/E/ET/ETJ/%{cpan_name}-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/E/ET/ETJ/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        perl-Event-rpmlintrc
 Source2:        cpanspec.yml
+Source100:      README.md
 BuildRequires:  perl
 BuildRequires:  perl-macros
+Provides:       perl(Event) = %{version}
+Provides:       perl(Event::Event::Dataful)
+Provides:       perl(Event::Event::Io)
+Provides:       perl(Event::MakeMaker)
+Provides:       perl(Event::Watcher)
+Provides:       perl(Event::Watcher::Tied)
+Provides:       perl(Event::generic)
+Provides:       perl(Event::generic::Source)
+Provides:       perl(Event::group)
+Provides:       perl(Event::idle)
+Provides:       perl(Event::io)
+Provides:       perl(Event::signal)
+Provides:       perl(Event::timer)
+Provides:       perl(Event::type)
+Provides:       perl(Event::var)
+%undefine       __perllib_provides
 %{perl_requires}
 
 %description
@@ -79,7 +98,7 @@ target events are generated on a schedule that depends on the operation of
 the event loop.
 
 %prep
-%autosetup  -n %{cpan_name}-%{version}
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor OPTIMIZE="%{optflags}"

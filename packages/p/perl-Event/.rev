@@ -224,4 +224,15 @@
     <comment></comment>
     <requestid>890291</requestid>
   </revision>
+  <revision rev="31" vrev="1">
+    <srcmd5>2c3ac7d8fd4464b79284fa7b757f5778</srcmd5>
+    <version>1.290.0</version>
+    <time>1796140723</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.290.0 (1.29)
+   see /usr/share/doc/packages/perl-Event/Changes
+  1.29 2026-11-25
+  - fix casting error on Win32 (#6) - thanks @twata1</comment>
+    <requestid>1401699</requestid>
+  </revision>
 </revisionlist>
