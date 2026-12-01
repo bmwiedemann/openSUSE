@@ -18,6 +18,14 @@
 
 %global _lto_cflags %{?_lto_cflags} -ffat-lto-objects
 %define sover   5
+
+# The 15.7 repository builds against SLE 15 SP7. Keep that build unchanged
+# and enable the tests in Factory and newer only.
+%if 0%{?suse_version} > 1500
+%global capstone_tests ON
+%else
+%global capstone_tests OFF
+%endif
 Name:           capstone
 Version:        5.0.9
 Release:        0
@@ -87,7 +95,7 @@ This package contains the Capstone bindings for Python.
     -DBUILD_SHARED_LIBS=ON \
     -DBUILD_STATIC_LIBS=ON \
     -DCAPSTONE_BUILD_CSTEST=OFF \
-    -DCAPSTONE_BUILD_TESTS=OFF
+    -DCAPSTONE_BUILD_TESTS=%{capstone_tests}
 %cmake_build
 
 cd .. # back to the main source directory
@@ -117,6 +125,14 @@ sed -e '/^archive/d' -e 's|^libdir=.*|libdir=%{_libdir}|' \
 %fdupes %{buildroot}
 
 %ldconfig_scriptlets -n libcapstone%{sover}
+
+%if 0%{?suse_version} > 1500
+%check
+# The test binaries link against the shared library in the build tree.
+export LD_LIBRARY_PATH="$PWD/build${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+cd build
+ctest --output-on-failure
+%endif
 
 %files
 %license LICENSE*.TXT

@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sat Nov 28 17:19:09 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: build them with
+  -DCAPSTONE_BUILD_TESTS=ON and run them with ctest in %check.
+
+-------------------------------------------------------------------
 Fri Nov 13 08:54:27 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 5.0.9 (also covers 5.0.7 and 5.0.8):
