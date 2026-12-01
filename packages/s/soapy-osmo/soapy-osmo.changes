@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Nov 30 14:11:02 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI.
+
+-------------------------------------------------------------------
 Sun Oct 11 09:24:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.2.6:
@@ -114,7 +119,7 @@ Fri May  5 13:01:57 UTC 2017 - mardnh@gmx.de
   * Added setFrequencyCorrection() and getFrequencyCorrection()
   * Added getBandwidthRange() and getSampleRateRange()
   * Support for optional gain range step in type conversions
-  
+
 -------------------------------------------------------------------
 Wed Apr 19 21:48:16 UTC 2017 - mardnh@gmx.de
 

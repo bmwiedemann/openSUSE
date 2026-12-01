@@ -19,7 +19,7 @@
 
 #
 %define sover 0
-%define soapy_modver 0.8-3
+%define soapy_modver 0.9
 %bcond_with mod_freesrp
 Name:           soapy-osmo
 Version:        0.2.6

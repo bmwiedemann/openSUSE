@@ -135,4 +135,12 @@ No version change: 0.2.5 is the current upstream tag.</comment>
     <comment>Update soapy-osmo to 0.2.6 (rfspace off by default, gr-osmosdr refresh).</comment>
     <requestid>1384070</requestid>
   </revision>
+  <revision rev="15" vrev="2">
+    <srcmd5>60a12022c8405da5b393733f1163eef1</srcmd5>
+    <version>0.2.6</version>
+    <time>1796140739</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401725</requestid>
+  </revision>
 </revisionlist>
