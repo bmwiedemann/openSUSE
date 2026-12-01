@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Nov 30 16:04:40 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Update to version 0.3.0:
+  * Working-copy commit and the unified pull-request surface for
+    OBS and Gitea.
+  * Local builds run the build engine inside the container,
+    rootless by default.
+  * Transport body cap raised from 10 MiB to 100 MiB; job history
+    sorted newest first.
+  * Point the upstream URL at geckonia/geectl (repository moved).
+
+-------------------------------------------------------------------
 Thu Nov 26 14:56:47 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Drop the (OBS + src.opensuse.org) parenthetical from the Summary

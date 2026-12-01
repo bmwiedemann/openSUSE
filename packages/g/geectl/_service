@@ -1,9 +1,9 @@
 <services>
     <service name="tar_scm" mode="disabled">
-        <param name="url">https://github.com/scarabeusiv/geectl</param>
+        <param name="url">https://github.com/geckonia/geectl</param>
         <param name="scm">git</param>
         <param name="exclude">.git</param>
-        <param name="revision">v0.2.2</param>
+        <param name="revision">v0.3.0</param>
         <param name="versionformat">@PARENT_TAG@</param>
         <param name="versionrewrite-pattern">v(.*)</param>
     </service>

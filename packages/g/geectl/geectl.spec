@@ -17,11 +17,11 @@
 
 
 Name:           geectl
-Version:        0.2.2
+Version:        0.3.0
 Release:        0
 Summary:        CLI for openSUSE packaging workflows
 License:        Apache-2.0
-URL:            https://github.com/scarabeusiv/geectl
+URL:            https://github.com/geckonia/geectl
 Source0:        %{name}-%{version}.tar.zst
 Source1:        vendor.tar.zst
 BuildRequires:  cargo-packaging
