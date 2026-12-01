@@ -68,6 +68,8 @@ Summary:        Perl bindings for hivex
 BuildRequires:  perl(ExtUtils::MakeMaker)
 BuildRequires:  perl(IO::Stringy)
 BuildRequires:  perl(Test::More)
+BuildRequires:  perl(Test::Pod) >= 1.00
+BuildRequires:  perl(Test::Pod::Coverage) >= 1.00
 Requires:       perl = %{perl_version}
 %{perl_requires}
 
@@ -147,6 +149,15 @@ mv t %{name}.files
 rm -f %{buildroot}/%{_libdir}/*.{l,}a
 touch %{name}.lang
 %find_lang %{name}
+
+%check
+# The perl and python test scripts each run as a single automake test.
+# Print their logs to get the individual results into the build log.
+%make_build check LD_RUN_PATH= INSTALLDIRS=vendor || {
+	find . \( -name test-suite.log -o -name 'run-*-tests.log' \) -exec cat {} +
+	exit 1
+}
+cat perl/run-perl-tests.log python/run-python-tests.log
 
 %post -n libhivex0 -p /sbin/ldconfig
 %postun -n libhivex0 -p /sbin/ldconfig

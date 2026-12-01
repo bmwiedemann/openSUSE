@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Nov 30 13:11:43 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream test suite in %check (make check): the C tests,
+  the OCaml, Perl and Python binding tests. Add Test::Pod and
+  Test::Pod::Coverage to BuildRequires for the Perl pod tests.
+
+-------------------------------------------------------------------
 Fri Nov 20 18:31:08 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - fix typos
