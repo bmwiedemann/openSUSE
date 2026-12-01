@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sat Oct 24 18:58:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version v1.9.1-flannel3:
+  * containernetworking plugins 1.8.0 -> 1.9.1
+  * Upstream now builds with Go 1.26; container images move
+    to alpine 3.24 with pinned digests and checksum
+    verification for downloads
+  * Test-only updates: ginkgo 2.32.0, gomega 1.42.1,
+    jsonparser 1.1.2
+  * CVE-2025-47911: golang.org/x/net/html quadratic parsing
+    complexity via vendored x/net 0.43.0 -> 0.56.0 (boo#1251489)
+  * CVE-2025-58190: golang.org/x/net/html excessive memory use
+    in ParseFragment via vendored x/net 0.43.0 -> 0.56.0
+    (boo#1251690)
+  * CVE-2026-33186: grpc-go authorization bypass via missing
+    leading slash in :path validation via vendored grpc
+    1.69.0 -> 1.82.1 (boo#1260299)
+  * is not affected by CVE-2025-22872 (boo#1241840): vendored
+    golang.org/x/net is 0.56.0, above the 0.38.0 fix
+- Require golang(API) >= 1.26 matching upstream's go directive
+
+-------------------------------------------------------------------
 Fri Dec 26 11:05:02 UTC 2025 - Enno Gotthold <egotthold@suse.com>
 
 - Update to version v1.8.0-flannel2:

@@ -17,17 +17,16 @@
 
 
 %define cni_dir %{_libexecdir}/cni
-
 Name:           cni-plugin-flannel
-Version:        1.8.0
+Version:        1.9.1
 Release:        0
 Summary:        A CNI network plugin that is powered by flannel
 License:        Apache-2.0
 URL:            https://github.com/flannel-io/cni-plugin
 Source0:        cni-plugin-%{version}.tar.gz
 Source1:        vendor.tar.gz
+BuildRequires:  golang(API) >= 1.26
 BuildRequires:  golang-packaging
-BuildRequires:  golang(API) >= 1.16
 Requires:       flannel
 
 %description
