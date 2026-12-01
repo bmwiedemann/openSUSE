@@ -41,6 +41,8 @@ Patch1:         0002-use-system-curl.patch
 Patch2:         0003-use-system-pugixml.patch
 # PATCH-FIX-OPENSUSE 0004-use-system-libsodium.patch -- Build against the system libsodium
 Patch3:         0004-use-system-libsodium.patch
+# PATCH-FIX-UPSTREAM 0005-fix-ambiguous-concealrun-append.patch -- Fix ambiguous ConcealRun append with Qt 6.12+
+Patch4:         0005-fix-ambiguous-concealrun-append.patch
 BuildRequires:  cargo >= 1.99
 BuildRequires:  cmake >= 3.21
 BuildRequires:  gcc-c++
@@ -99,6 +101,7 @@ cd ..
 %patch -P 1 -p1
 %patch -P 2 -p1
 %patch -P 3 -p1
+%patch -P 4 -p1
 
 # Build-time dependencies that upstream fetches from the network
 mkdir -p %{_builddir}/vnote-deps

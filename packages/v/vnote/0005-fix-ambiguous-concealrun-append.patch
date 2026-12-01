@@ -1,0 +1,90 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Fix ambiguous QList/QVector append with Qt 6.12+
+
+In Qt 6.12, QList::append gained new overloads (such as taking QList<T>&&).
+Passing a braced initializer list with nested {} for QString or nested types
+causes the compiler to find multiple ambiguous candidate overloads between
+QList::append(const T&) and QList::append(QList<T>&&).
+
+Explicitly construct the element types to eliminate ambiguity.
+---
+ libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp | 4 ++--
+ src/widgets/editors/imagesizeedits.cpp                | 2 +-
+ src/utils/markdownhtmlrenderer.cpp                    | 2 +-
+ src/models/searchresultmodel.cpp                      | 2 +-
+ src/controllers/viewareacontroller.cpp                | 4 ++--
+ 5 files changed, 7 insertions(+), 7 deletions(-)
+
+--- a/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp
++++ b/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp
+@@ -2818,7 +2818,7 @@
+         finder.toPreviousBoundary();
+       }
+       snapshot.m_runs.append(
+-          {hiddenStart, int(block.position() + finder.position()), shorten->m_replacement});
++          TextDocumentLayout::ConcealRun{hiddenStart, int(block.position() + finder.position()), shorten->m_replacement});
+       group.m_format = compactFormat;
+       group.m_tooltip = true;
+     } else {
+@@ -2835,7 +2835,7 @@
+           valid = false;
+           break;
+         }
+-        snapshot.m_runs.append({span.m_startPos, span.m_endPos, {}});
++        snapshot.m_runs.append(TextDocumentLayout::ConcealRun{span.m_startPos, span.m_endPos, {}});
+       }
+       if (!valid) {
+         snapshot.m_runs.resize(group.m_firstRun);
+--- a/src/widgets/editors/imagesizeedits.cpp
++++ b/src/widgets/editors/imagesizeedits.cpp
+@@ -81,7 +81,7 @@
+         // still swallows its separator.
+         const int floor =
+             attr.m_attrStart >= insertAt ? qMax(p_regionStart, insertAt) : p_regionStart;
+-        edits.append({widenRemovalStart(p_content, floor, attr.m_attrStart), attr.m_attrEnd, {}});
++        edits.append(SpanEdit{widenRemovalStart(p_content, floor, attr.m_attrStart), attr.m_attrEnd, {}});
+       }
+       first = false;
+     }
+--- a/src/utils/markdownhtmlrenderer.cpp
++++ b/src/utils/markdownhtmlrenderer.cpp
+@@ -20,7 +20,7 @@
+   QVector<MarkdownHtmlHeading> headings;
+   headings.reserve(p_headings.size());
+   for (const auto &heading : p_headings)
+-    headings.append({heading.m_startLine, heading.m_level, heading.m_title, {}});
++    headings.append(MarkdownHtmlHeading{heading.m_startLine, heading.m_level, heading.m_title, {}});
+ 
+   HeadingSlugger slugger;
+   const auto byRenderOrder = [](const vte::md::HeadingInfo &p_left,
+--- a/src/models/searchresultmodel.cpp
++++ b/src/models/searchresultmodel.cpp
+@@ -275,7 +275,7 @@
+       auto &lineRows = rows.m_lines[line.m_lineNumber];
+       if (lineRows.m_row < 0) {
+         lineRows.m_row = target.m_lineMatches.size();
+-        target.m_lineMatches.append({line.m_lineNumber, line.m_lineText, {}});
++        target.m_lineMatches.append(SearchLineMatch{line.m_lineNumber, line.m_lineText, {}});
+       } else if (target.m_lineMatches[lineRows.m_row].m_lineText != line.m_lineText) {
+         // Conflicting snapshots cannot be merged into one trustworthy replacement address.
+         return {};
+--- a/src/controllers/viewareacontroller.cpp
++++ b/src/controllers/viewareacontroller.cpp
+@@ -92,7 +92,7 @@
+   QVector<qsizetype> ancestors;
+   nodes.reserve(p_outline.m_headings.size() + 1);
+   ancestors.reserve(p_outline.m_headings.size());
+-  nodes.append({QStringLiteral("root"), p_title, {}, 0});
++  nodes.append(Node{QStringLiteral("root"), p_title, {}, 0});
+   qsizetype headingOneCount = 0;
+   for (qsizetype index = 0; index < p_outline.m_headings.size(); ++index) {
+     const auto &heading = p_outline.m_headings[index];
+@@ -115,7 +115,7 @@
+     const qsizetype parent = ancestors.isEmpty() ? 0 : ancestors.back();
+     const qsizetype child = nodes.size();
+     nodes[parent].children.append(child);
+-    nodes.append({QStringLiteral("h%1").arg(index), heading.m_name, {}, heading.m_level});
++    nodes.append(Node{QStringLiteral("h%1").arg(index), heading.m_name, {}, heading.m_level});
+     ancestors.append(child);
+   }
+   if (nodes.size() == 1) {

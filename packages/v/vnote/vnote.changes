@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  1 07:53:23 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add 0005-fix-ambiguous-concealrun-append.patch: fix ambiguous ConcealRun append with Qt 6.12+.
+
+-------------------------------------------------------------------
 Sat Nov 14 11:01:25 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
 
 - Use the system libcurl, pugixml and libsodium instead of the
