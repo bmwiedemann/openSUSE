@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Mon Nov 30 11:39:56 UTC 2026 - Cliff Zhao <qzhao@suse.com>
+
+- Update m17n-lib.spec:
+  Add sig file from upstream. avoid factory-auto script check failure.
+
+-------------------------------------------------------------------
+Wed Nov 25 10:25:55 UTC 2026 - Cliff Zhao <qzhao@suse.com>
+
+- Update to 1.8.19:
+  vi-telex.mim: improvements by nguyenphivn <vietphi.dang@gmail.com>:
+    * check the initial pair against the consonant typed last
+    * keep an initial d in the preedit for late-d
+    * late-d only for a d that is the sole initial
+    * fix late-d and escapes with the initial in the preedit
+
+-------------------------------------------------------------------
 Sat Aug 22 20:14:38 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.8.14:

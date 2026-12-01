@@ -17,13 +17,14 @@
 
 
 Name:           m17n-db
-Version:        1.8.14
+Version:        1.8.19
 Release:        0
 Summary:        Database Needed by the m17n Library m17n-lib
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND LicenseRef-SUSE-Public-Domain AND MIT
 Group:          System/I18n/Japanese
 URL:            https://www.m17n.org/m17n-lib/
 Source0:        http://download.savannah.gnu.org/releases/m17n/%{name}-%{version}.tar.gz
+Source1:        http://download.savannah.gnu.org/releases/m17n/%{name}-%{version}.tar.gz.sig
 Patch0:         bnc429430-ar-kbd.patch
 
 BuildRequires:  glibc-i18ndata
