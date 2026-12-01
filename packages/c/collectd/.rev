@@ -456,4 +456,29 @@ Packaging :
   anyway. (forwarded request 1375814 from jengelh)</comment>
     <requestid>1376135</requestid>
   </revision>
+  <revision rev="53" vrev="4">
+    <srcmd5>434dbaa35616ff34f4af1cc4a03e5f89</srcmd5>
+    <version>5.12.0.382.g2cd055fe</version>
+    <time>1796140845</time>
+    <user>anag_factory</user>
+    <comment>Enable the upstream unit tests with a %check that runs make check.
+The tests cover the core utils and the plugin tests for the plugins
+built here, and run after %install, so they do not change the shipped
+RPM. No new BuildRequires.
+
+The check is limited to Tumbleweed and Leap 16 (suse_version &gt; 1500)
+because the shared spec also builds Leap 15 and SLE 15, which stay
+unchanged. It is excluded on s390 and s390x because test_plugin_smart
+does not support them, so those arches intentionally keep no
+build-time tests, matching Fedora. The other targets cannot run the
+check for pre-existing reasons in the devel: Tumbleweed i586 fails on
+missing java plugin files, ppc64le is unresolvable, armv7l is broken,
+and SLE 15 SP7, RHEL 7, ScientificLinux 7 and Fedora Rawhide are
+unresolvable (RHEL 7 is disabled).
+
+This is a test-only change with no bug reference. Tumbleweed x86_64
+and Leap 16.0/16.1 x86_64 pass 45 test entries (32 distinct
+programs), aarch64 and ppc64le pass 41 entries (28 programs). (forwarded request 1401880 from bzoltan1)</comment>
+    <requestid>1401905</requestid>
+  </revision>
 </revisionlist>

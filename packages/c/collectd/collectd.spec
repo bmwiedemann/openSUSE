@@ -767,6 +767,14 @@ ln -s %{_sbindir}/service %{buildroot}%{_sbindir}/rc%{name}
     strip-all-nondeterminism %{buildroot}%{_datadir}/collectd/java/
 %endif
 
+%if 0%{?suse_version} > 1500
+# test_plugin_smart does not support s390/s390x, see the Fedora spec
+%ifnarch s390 s390x
+%check
+%make_build check
+%endif
+%endif
+
 %preun
 %service_del_preun %{name}.service
 

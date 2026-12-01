@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:43:34 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream unit tests via make check. Skip them on s390
+  and s390x, where test_plugin_smart is not supported (same as
+  Fedora).
+
+-------------------------------------------------------------------
 Fri Sep  4 14:03:23 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Delete unused libnetlink-devel buildrequires. Netlink is enabled
