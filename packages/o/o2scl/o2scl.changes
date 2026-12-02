@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Mon Nov 30 13:28:36 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
+
+- Update to version 0.931:
+  * Added experimental CUDA support for 1D FFTs and matrix
+    inversion.
+  * Created a matrix inversion class which automatically switches
+    between CPU/GPU methods.
+  * Fix to nucleus_rmf.
+  * Modified unicode conversions to use Boost locale.
+  * Fixed typo in table::subtable().
+  * Updated Python interface for eos_tov and nstar_rot.
+  * Improved OpenMP support in some vector functions.
+  * Improvements to classify_python, fermion_rel, ex_eos_gibbs,
+    ex_eos_crust, columnify, auto_format, nucleus, nucmass_ame,
+  * Update handling of quark objects in eos_quark_njl and
+    children.
+- Add BuildRequires: libboost_locale-devel.
+- Add `-lquadmath` to ldflags for x86, otherwise tests fail with
+  missing references.
+- Fix incorrect HDF5 flags passed to CXXFLAGS for Leap 16.X.
+- Drop no longer used CXXFLAGS.
+
+-------------------------------------------------------------------
 Mon May 11 15:21:55 UTC 2026 - Andreas Schwab <schwab@suse.de>
 
 - Do not require libquadmath for riscv64
