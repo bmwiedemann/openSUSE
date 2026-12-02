@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Tue Nov 24 16:19:15 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 1.26:
+  * bmon: fall back to speedometer when the terminal is too small
+    or is resized below the minimum (tput from ncurses-utils,
+    now Recommends).
+  * Use "pkill -9 -f" argument order in the Ctrl-C traps.
+  * Fix find predicate grouping in the code effect.
+  * sshart: use mktemp -d instead of a predictable /tmp/hollywood
+    and drop ssh-keygen -b 1024 (security).
+  * Spec file cleanup (spec-cleaner).
+
+-------------------------------------------------------------------
 Sun Feb 15 10:15:50 UTC 2026 - Sebastian Wagner <sebix@sebix.at>
 
 - remove obsolete patch libexec_fix.patch

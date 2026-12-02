@@ -16,61 +16,56 @@
 #
 
 
-#
-
 Name:           hollywood
-Version:        1.25
+Version:        1.26
 Release:        0
 Summary:        Program to fill the console with Hollywood melodrama technobabble
 License:        Apache-2.0 AND CC0-1.0
-Group:          Amusements/Toys/Other
 URL:            https://launchpad.net/hollywood
 Source:         https://github.com/dustinkirkland/hollywood/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
-# PATCH-FIX-OPENSUSE libexec_fix.patch -- rewrite module paths from /usr/lib/ to /usr/libexec/
+Requires:       %{name}-data
+Requires:       man
+Requires:       moreutils
+# for /usr/bin/pygmentize
+Requires:       python3-Pygments
+Requires:       tmux
 Recommends:     apg
 Recommends:     bmon
 Recommends:     byobu
-# in debian: bsdmainutils
-Recommends:     util-linux
 Recommends:     ccze
 Recommends:     cmatrix
 Recommends:     coreutils
 Recommends:     htop
 Recommends:     jp2a
 Recommends:     mlocate
-Requires:       moreutils
 Recommends:     mplayer
+Recommends:     ncurses-utils
 Recommends:     openssh-client
 Recommends:     speedometer
 Recommends:     tree
-Requires:       %name-data
-Requires:       man
-# for /usr/bin/pygmentize
-Requires:       python3-Pygments
-Requires:       tmux
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
+# in debian: bsdmainutils
+Recommends:     util-linux
 BuildArch:      noarch
 
 %package data
 Summary:        Data files for hollywood
 License:        CC0-1.0
-Group:          Amusements/Toys/Other
 
 %package -n wallstreet
 Summary:        Program to fill the console with Wall Street-like news and stats
 License:        Apache-2.0
-Group:          Amusements/Toys/Other
+# perl -pe in the w3m widget; --perl would explode this list
+Requires:       perl-base
+Requires:       wget
 Recommends:     byobu
 Recommends:     caca-utils
+# unavailable:
+Recommends:     jp2a
 Recommends:     newsbeuter
-Requires:       perl-base
 Recommends:     rsstail
 # unavailable
 Recommends:     ticker
-Requires:       wget
 Recommends:     w3m
-# unavailable:
-Recommends:     jp2a
 
 %description
 This utility will split the console into a multiple panes of genuine
@@ -88,31 +83,32 @@ and statistics, like any good computer screen on Wall Street.
 %prep
 %autosetup -p0
 sed -i '1s/env //' bin/* lib/*/*
+# bin/* must point at ../libexec, where the widgets are installed
 sed -i 's/lib/libexec/' bin/*
 
 %build
 
 %install
-install -Dm 0755 -t %buildroot/%_bindir bin/hollywood
-install -Dm 0755 -t %buildroot/%_libexecdir/hollywood/ lib/hollywood/*
-install -Dm 0644 -t %buildroot/%_mandir/man1/ share/man/man1/hollywood.1
-install -Dm 0644 -t %buildroot/%_datarootdir/hollywood/ share/hollywood/*
+install -Dm 0755 -t %{buildroot}/%{_bindir} bin/hollywood
+install -Dm 0755 -t %{buildroot}/%{_libexecdir}/hollywood/ lib/hollywood/*
+install -Dm 0644 -t %{buildroot}/%{_mandir}/man1/ share/man/man1/hollywood.1
+install -Dm 0644 -t %{buildroot}/%{_datarootdir}/hollywood/ share/hollywood/*
 
-install -Dm 0755 bin/wallstreet %buildroot/%_bindir
-install -Dm 0755 -t %buildroot/%_libexecdir/wallstreet/ lib/wallstreet/*
-install -Dm 0644 -t %buildroot/%_datarootdir/wallstreet share/wallstreet/*
+install -Dm 0755 bin/wallstreet %{buildroot}/%{_bindir}
+install -Dm 0755 -t %{buildroot}/%{_libexecdir}/wallstreet/ lib/wallstreet/*
+install -Dm 0644 -t %{buildroot}/%{_datarootdir}/wallstreet share/wallstreet/*
 
 %files
-%_bindir/hollywood
-%_libexecdir/hollywood/
-%_mandir/man1/hollywood.1*
+%{_bindir}/hollywood
+%{_libexecdir}/hollywood/
+%{_mandir}/man1/hollywood.1%{?ext_man}
 
 %files data
-%_datarootdir/hollywood
+%{_datarootdir}/hollywood
 
 %files -n wallstreet
-%_bindir/wallstreet
-%_libexecdir/wallstreet/
-%_datarootdir/wallstreet
+%{_bindir}/wallstreet
+%{_libexecdir}/wallstreet/
+%{_datarootdir}/wallstreet
 
 %changelog
