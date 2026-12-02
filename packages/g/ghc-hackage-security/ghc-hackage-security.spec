@@ -51,7 +51,6 @@ BuildRequires:  ghc-transformers-devel
 BuildRequires:  ghc-zlib-devel
 ExcludeArch:    %{ix86}
 %if %{with ghc_prof}
-BuildRequires:  ghc-Cabal-prof
 BuildRequires:  ghc-Cabal-syntax-prof
 BuildRequires:  ghc-base-prof
 BuildRequires:  ghc-base16-bytestring-prof
@@ -74,6 +73,7 @@ BuildRequires:  ghc-transformers-prof
 BuildRequires:  ghc-zlib-prof
 %endif
 %if %{with tests}
+BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-QuickCheck-devel
 BuildRequires:  ghc-aeson-devel
 BuildRequires:  ghc-tasty-devel
@@ -84,6 +84,7 @@ BuildRequires:  ghc-text-devel
 BuildRequires:  ghc-unordered-containers-devel
 BuildRequires:  ghc-vector-devel
 %if %{with ghc_prof}
+BuildRequires:  ghc-Cabal-prof
 BuildRequires:  ghc-QuickCheck-prof
 BuildRequires:  ghc-aeson-prof
 BuildRequires:  ghc-tasty-hunit-prof
@@ -147,6 +148,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 %autosetup -p1 -n %pkg_name-%{version}
 
 %build
+%define cabal_configure_options -fcabal-syntax
 %ghc_lib_build
 
 %install
