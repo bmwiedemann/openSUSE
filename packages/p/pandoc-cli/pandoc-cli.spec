@@ -61,7 +61,7 @@ convert between markup formats.
 %autosetup -p1
 
 %build
-%define cabal_configure_options -flua -fserver
+%define cabal_configure_options -f-nightly -flua -frepl -fserver
 %ghc_bin_build
 
 %install
