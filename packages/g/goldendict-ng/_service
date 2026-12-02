@@ -4,8 +4,8 @@
     <param name="filename">goldendict-ng</param>
     <param name="scm">git</param>
     <param name="url">https://github.com/xiaoyifang/goldendict-ng.git</param>
-    <param name="version">26.11.0</param>
-    <param name="revision">v26.11.0</param>
+    <param name="version">26.11.1</param>
+    <param name="revision">v26.11.1</param>
     <param name="exclude">winlibs/*</param>
     <param name="submodules">disable</param>
   </service>

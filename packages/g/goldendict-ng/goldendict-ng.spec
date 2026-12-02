@@ -21,7 +21,7 @@
 %define gcc_ver 11
 %endif
 Name:           goldendict-ng
-Version:        26.11.0
+Version:        26.11.1
 Release:        0
 Summary:        Dictionary Lookup Program
 License:        GPL-3.0-only AND GPL-3.0-or-later
