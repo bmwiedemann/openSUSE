@@ -250,4 +250,12 @@ supported as a compiler.</comment>
     <comment>update for ghc-9.14.1</comment>
     <requestid>1399056</requestid>
   </revision>
+  <revision rev="31" vrev="3">
+    <srcmd5>8c17de84ea034b784baa5c4be73dd729</srcmd5>
+    <version>1.1.5</version>
+    <time>1796227177</time>
+    <user>anag_factory</user>
+    <comment>version update</comment>
+    <requestid>1401929</requestid>
+  </revision>
 </revisionlist>
