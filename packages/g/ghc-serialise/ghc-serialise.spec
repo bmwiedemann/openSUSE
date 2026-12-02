@@ -133,6 +133,7 @@ cabal-tweak-dep-ver containers '< 0.8' '< 0.9'
 cabal-tweak-dep-ver time '< 1.15' '< 1.16'
 
 %build
+%define cabal_configure_options -fnewtime15
 %ghc_lib_build
 
 %install
