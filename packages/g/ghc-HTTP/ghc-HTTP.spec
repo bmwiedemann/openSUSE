@@ -130,6 +130,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
+%define cabal_configure_options -f-conduit10 -f-warn-as-error -f-warp-tests
 %ghc_lib_build
 
 %install
