@@ -73,6 +73,12 @@ sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
 
+%if 0%{?suse_version} > 1500
+%check
+export LD_LIBRARY_PATH="$PWD/.libs:$PWD/ykcore/.libs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+%make_build check
+%endif
+
 %post
 %{?udev_rules_update:%udev_rules_update}
 

@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  2 06:27:37 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit test suite with make check on Tumbleweed
+  and Leap 16 and later.
+
+-------------------------------------------------------------------
 Mon Jun  7 11:36:46 UTC 2021 - Jan Engelhardt <jengelh@inai.de>
 
 - Drop --with-pic (no effect with --disable-static)
