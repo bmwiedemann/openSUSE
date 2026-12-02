@@ -92,6 +92,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
+%define cabal_configure_options -fno-donna -ftest-doctests -ftest-hlint -ftest-properties
 %ghc_lib_build
 
 %install
