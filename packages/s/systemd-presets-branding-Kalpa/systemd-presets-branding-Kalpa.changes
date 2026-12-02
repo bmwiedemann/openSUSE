@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec  2 14:51:02 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
+
+- Enable plasmalogin.service to go along with plasma-login-manager
+- remove sddm.service
+
+-------------------------------------------------------------------
+Tue Jul  1 12:18:28 UTC 2025 - Stefan Dirsch <sndirsch@suse.com>
+
+- enable switcheroo-control.service (boo#1244097)
+
+-------------------------------------------------------------------
 Tue Jun 24 08:36:26 UTC 2025 - Shawn Dunn <sfalken@opensuse.org>
 
 - Removed Conflicts with systemd-presets-branding-microos

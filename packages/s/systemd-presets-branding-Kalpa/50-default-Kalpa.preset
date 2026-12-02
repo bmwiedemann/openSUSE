@@ -6,5 +6,6 @@ disable purge-kernels.service
 enable lastlog2-import.service
 # Kalpa packages
 disable display-manager-legacy.service
-enable sddm.service
+enable plasmalogin.service
+enable switcheroo-control.service
 enable zramswap.service

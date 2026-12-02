@@ -1,7 +1,9 @@
 #
-# spec file for package systemd-presets-branding-Aeon
+# spec file for package systemd-presets-branding-Kalpa
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2023 Shawn W Dunn <sfalken@kalpadesktop.org>
+# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2025 SUSE LLC
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -19,7 +21,7 @@
 %define generic_name systemd-presets-branding
 
 Name:           systemd-presets-branding-Kalpa
-Version:        20250624
+Version:        20261202
 Release:        0
 Summary:        Systemd default presets for Kalpa Desktop
 License:        MIT
@@ -38,6 +40,7 @@ Conflicts:      systemd-presets-branding
 Provides:       systemd-presets-branding = %{version}
 Obsoletes:      systemd-presets-branding-CAASP < 15.1
 Obsoletes:	systemd-presets-branding-MicroOS < 20231005
+Conflicts:      systemd-presets-branding-MicroOS
 BuildArch:      noarch
 
 %description

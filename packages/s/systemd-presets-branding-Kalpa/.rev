@@ -42,4 +42,15 @@
     <comment>- Removed Conflicts with systemd-presets-branding-microos</comment>
     <requestid>1288188</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>666227e834102e2ae78f55c3473e8155</srcmd5>
+    <version>20261202</version>
+    <time>1796227630</time>
+    <user>anag_factory</user>
+    <comment>- Enable plasmalogin.service to go along with plasma-login-manager
+- remove sddm.service
+
+- enable switcheroo-control.service (boo#1244097)</comment>
+    <requestid>1402453</requestid>
+  </revision>
 </revisionlist>
