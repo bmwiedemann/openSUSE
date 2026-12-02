@@ -16,9 +16,10 @@
 #
 
 
+%define __builder ninja
 %define _name PrismLauncher
 Name:           prismlauncher-cracked
-Version:        11.0.3
+Version:        11.1.1
 Release:        0
 Summary:        A custom launcher for Minecraft
 License:        GPL-3.0-only AND Apache-2.0 AND LGPL-3.0-only AND OFL-1.1 AND LGPL-2.1-only AND MIT AND BSD-3-Clause
@@ -29,6 +30,7 @@ BuildRequires:  extra-cmake-modules
 BuildRequires:  gcc-c++
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  java-17-devel
+BuildRequires:  ninja
 BuildRequires:  pkgconfig
 BuildRequires:  cmake(Qt6Concurrent)
 BuildRequires:  cmake(Qt6Core)
@@ -39,12 +41,13 @@ BuildRequires:  cmake(Qt6OpenGL)
 BuildRequires:  cmake(Qt6Test)
 BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  cmake(Qt6Xml)
+BuildRequires:  cmake(cmark)
+BuildRequires:  cmake(tomlplusplus)
 BuildRequires:  pkgconfig(gamemode)
+BuildRequires:  pkgconfig(gl)
 BuildRequires:  pkgconfig(libarchive)
-BuildRequires:  pkgconfig(libcmark)
 BuildRequires:  pkgconfig(libqrencode)
 BuildRequires:  pkgconfig(scdoc)
-BuildRequires:  pkgconfig(tomlplusplus)
 BuildRequires:  pkgconfig(zlib)
 # libQt6Svg6 needed to render SVG icons in the resource provider dialogs.
 Requires:       libQt6Svg6
@@ -70,6 +73,7 @@ sed -i -e 's|\$ORIGIN/||' -e 's/\${TODAY}/unknown/' CMakeLists.txt
 sed -i -e '/Launcher_MSA_CLIENT_ID/d' -e '/Launcher_CURSEFORGE_API_KEY/d' CMakeLists.txt
 
 %build
+export CMAKE_GENERATOR="Ninja"
 %cmake -LA \
        -DLauncher_BUILD_PLATFORM="openSUSE" \
        -DLauncher_QT_VERSION_MAJOR="6"
