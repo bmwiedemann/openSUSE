@@ -82,8 +82,9 @@ This package provides the Haskell %{pkg_name} profiling library.
 %autosetup -p1 -n %pkg_name-%{version}
 
 %build
+%define cabal_configure_options -favx2 -favx512 -fsse2 -fsse41
 %ifnarch x86_64
-%define cabal_configure_options -f "-avx2 -avx512 -sse2 -sse41"
+%define cabal_configure_options -f-avx2 -f-avx512 -f-sse2 -f-sse41
 %endif
 %ghc_lib_build
 
