@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Wed Dec 02 10:45:24 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.135.0:
+  No changes in: gofrog, jfrog-cli-security
+  * Bug Fixes
+    - [build-info-go] RTECO-2330 - Use resolved
+      PackageId/AssemblyName as the dotnet build-info module ID
+      #437
+    - [build-info-go] RTECO-2728 - Support PEP 621 dependencies in
+      Poetry projects #438
+    - [jfrog-cli] RTECO-2728 - Support Poetry PEP 621 [project]
+      dependencies in jf audit #3768
+    - [jfrog-cli-artifactory] Allow .slnx in native nuget commands
+      when nuget.exe >= 7.0.0 #606
+  * Internal Changes
+    - [jfrog-cli-core] RTECO-2746 - Bump Go to 1.27.4 #1633
+  * Other Changes
+    - [jfrog-cli] RTECO-0000 - Include build-info extractor changes
+      in cross-repo release notes c17d9770f86a
+    - [jfrog-cli] RTECO-2330-dotnet build-info module ID from
+      PackageId/AssemblyName #3755
+    - [jfrog-cli] RTECO-2746 - Allowing fork PR checkout in the
+      Cargo, Ruby and checksum workflows #3779
+    - [jfrog-cli] RTECO-2746 - Adding access-token-verify feature
+      #3758
+    - [jfrog-cli-core] RTECO-2746 - Fixing log calls that pass
+      format directives to Print-style functions #1631
+    - [jfrog-cli-core] RTECO-2746 - Adding access token verify
+      command #1632
+    - [jfrog-client-go] RTECO-0000 - Use macos-15 for macOS test
+      runners #1412
+    - [jfrog-client-go] RTECO-2746 - Adding access token
+      verification support #1406
+
+-------------------------------------------------------------------
 Thu Nov 26 05:48:34 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.134.0:
