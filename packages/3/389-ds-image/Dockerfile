@@ -18,6 +18,7 @@
 #!BuildTag: opensuse/389-ds:%%389ds_version%%-%RELEASE%
 #!BuildTag: opensuse/389-ds:%%389ds_version%%
 #!BuildTag: opensuse/389-ds:3.3
+#!BuildTag: opensuse/389-ds:3
 #!BuildTag: opensuse/389-ds:latest
 
 #!BuildRelease: 35
