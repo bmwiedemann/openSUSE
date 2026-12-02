@@ -110,4 +110,12 @@ Supersedes SR 1374701.</comment>
     <comment>Update soapy-audio to 0.2.0: bundled RtAudio 6.0.1, RtAudio 6 API compat, opaque device IDs, EXTERNAL_RTAUDIO option.</comment>
     <requestid>1399600</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>47e7001075dda1ce5d8672896e84fb2b</srcmd5>
+    <version>0.2.0</version>
+    <time>1796227569</time>
+    <user>anag_factory</user>
+    <comment>Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI</comment>
+    <requestid>1402297</requestid>
+  </revision>
 </revisionlist>

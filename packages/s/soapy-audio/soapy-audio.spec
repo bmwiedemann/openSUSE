@@ -18,7 +18,7 @@
 
 
 # SoapySDR module ABI directory; must track soapy-sdr.
-%define soapy_modver 0.8-3
+%define soapy_modver 0.9
 %define soapy_modname soapysdr%{soapy_modver}-module-audio
 Name:           soapy-audio
 # Upstream tags releases again; track the tag.
