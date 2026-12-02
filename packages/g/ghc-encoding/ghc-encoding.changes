@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Nov 30 18:15:10 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update list of configured Cabal flags.
+
+-------------------------------------------------------------------
+Sat Nov 28 20:12:51 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update encoding to version 0.10.4.
+  Changes from 0.10.3 to 0.10.4
+  ---------------------------
+
+  * fix clash with `containers-0.8.1`.
+
+-------------------------------------------------------------------
 Thu Nov 19 20:53:10 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update build for ghc-rpm-macros >= 2.9.2.

@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.10.3
+Version:        0.10.4
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        A library for various character encodings
@@ -94,6 +94,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 %autosetup -p1 -n %pkg_name-%{version}
 
 %build
+%define cabal_configure_options -f-generate-encodings
 %ghc_lib_build
 
 %install
