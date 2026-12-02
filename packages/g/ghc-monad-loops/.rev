@@ -98,4 +98,12 @@ I am sorry, I apparently missed that change in my previous submission sr#623812.
     <comment>update for ghc-9.14.1</comment>
     <requestid>1399256</requestid>
   </revision>
+  <revision rev="13" vrev="13">
+    <srcmd5>56a89e09a505b159ea1c8faf92eafa08</srcmd5>
+    <version>0.4.3</version>
+    <time>1796227289</time>
+    <user>anag_factory</user>
+    <comment>version update</comment>
+    <requestid>1401997</requestid>
+  </revision>
 </revisionlist>
