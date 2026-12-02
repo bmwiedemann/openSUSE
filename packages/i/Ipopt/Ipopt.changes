@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Mon Nov 30 17:54:59 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
+
+- Update to version 3.14.20:
+  * Call MPI_Init() with NULL instead of dummy arguments to fix
+    SIGSEGV with MPICH >= 4.3.1 [gh#coin-or/Ipopt#846].
+  * Fixed a use-after-free in Spral interface where attempting to
+    solve a second system with the same structurally singular
+    matrix would end up trying to use an old numeric factorization
+    using data from an already freed symbolic factorization
+    [gh#coin-or/Ipopt#848].
+  * Fixed that the limit on filter resets was not effective
+    [gh#coin-or/Ipopt#860]. To restore previous behavior, set
+    option max_filter_resets to an high value.
+  * Removed unnecessary include of iostream header
+    [gh#coin-or/Ipopt#856].
+  * Removed global variable Wallclock_firstCall_
+    [gh#coin-or/Ipopt#857]. WallclockTime() now returns time since
+    the Epoch instead of the first call.
+  * Global variable copyright_message_printed is now thread-local.
+    The copyright message will be printed once per thread now.
+
+-------------------------------------------------------------------
 Mon Aug  4 14:47:33 UTC 2025 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 3.14.19:
