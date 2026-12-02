@@ -2004,4 +2004,41 @@ Regularly scheduled major release. (forwarded request 1186324 from develop7)</co
     <comment>- Mercurial 7.2.4</comment>
     <requestid>1370728</requestid>
   </revision>
+  <revision rev="227" vrev="1">
+    <srcmd5>539158a9f629c382a6cd0458ffe64629</srcmd5>
+    <version>7.2.5</version>
+    <time>1796227148</time>
+    <user>anag_factory</user>
+    <comment>- fix description typo
+
+- Added profile.d files that set the HGZSTDPOLICY environment variable to force
+  Mercurial to use the system-provided zstandard Python module.
+
+- Mercurial 7.2.5
+  This release fixes security issues in the **vendored** zstd library used by all
+  builds and in the dependencies of the Rust extensions.
+  Note that some packaged versions of Mercurial use the system's zstd, which is
+  hopefully patched. Mercurial 7.2 added support for `HGZSTDPOLICY=system` if
+  you want to switch to the system one (see `hg help environment.HGZSTDPOLICY`).
+  + Security
+    * Upgrade the vendored zstd to 1.6.0 for CVE-2026-124851 (62da765eb74a)
+    * rust: upgrade zstd to 1.6.0 for CVE-2026-124851 and RUSTSEC-2026-0391,
+      RUSTSEC-2026-0395 to RUSTSEC-2026-0406 (8085ca21083d)
+    * rust: upgrade dependencies with security advisories (d5381e5de884)
+  + Better checks of incoming data
+    `server.validate` is now the clear option to check the integrity of incoming
+    data, at the cost of extra processing. Here are more details:
+    * Add a `storage.revlog.validate-incoming-content` option to check the content
+      of every incoming revision against its node id. This only applies to
+      incoming bundles: stream clones and some extensions may still skip
+      validation (7faacae20434)
+    * `server.validate` now enables `storage.revlog.validate-incoming-content` by
+      default unless it is explicitly disabled, which can further slow down
+      unbundling on servers using it (cfdfa04b728a)
+    * The preexisting `storage.revlog.validate-delta-base` is refocused on
+      validating the local content used during bundle ingestion. For historical
+      reasons, it still enables `storage.revlog.validate-incoming-content` unless
+      that option is set explicitly (7faacae20434)</comment>
+    <requestid>1402102</requestid>
+  </revision>
 </revisionlist>

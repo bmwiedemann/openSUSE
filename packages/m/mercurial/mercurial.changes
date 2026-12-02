@@ -1,4 +1,105 @@
 -------------------------------------------------------------------
+Tue Dec  1 13:30:42 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- fix description typo
+
+-------------------------------------------------------------------
+Tue Dec  1 00:11:32 UTC 2026 - Sean Baggaley <me@drinkybird.net>
+
+- Added profile.d files that set the HGZSTDPOLICY environment variable to force
+  Mercurial to use the system-provided zstandard Python module.
+
+-------------------------------------------------------------------
+Mon Nov 30 22:57:56 UTC 2026 - Sean Baggaley <me@drinkybird.net>
+
+- Mercurial 7.2.5
+
+  This release fixes security issues in the **vendored** zstd library used by all
+  builds and in the dependencies of the Rust extensions.
+
+  Note that some packaged versions of Mercurial use the system's zstd, which is
+  hopefully patched. Mercurial 7.2 added support for `HGZSTDPOLICY=system` if
+  you want to switch to the system one (see `hg help environment.HGZSTDPOLICY`).
+
+  + Security
+    * Upgrade the vendored zstd to 1.6.0 for CVE-2026-124851 (62da765eb74a)
+    * rust: upgrade zstd to 1.6.0 for CVE-2026-124851 and RUSTSEC-2026-0391,
+      RUSTSEC-2026-0395 to RUSTSEC-2026-0406 (8085ca21083d)
+    * rust: upgrade dependencies with security advisories (d5381e5de884)
+
+  + Better checks of incoming data
+    `server.validate` is now the clear option to check the integrity of incoming
+    data, at the cost of extra processing. Here are more details:
+
+    * Add a `storage.revlog.validate-incoming-content` option to check the content
+      of every incoming revision against its node id. This only applies to
+      incoming bundles: stream clones and some extensions may still skip
+      validation (7faacae20434)
+    * `server.validate` now enables `storage.revlog.validate-incoming-content` by
+      default unless it is explicitly disabled, which can further slow down
+      unbundling on servers using it (cfdfa04b728a)
+    * The preexisting `storage.revlog.validate-delta-base` is refocused on
+      validating the local content used during bundle ingestion. For historical
+      reasons, it still enables `storage.revlog.validate-incoming-content` unless
+      that option is set explicitly (7faacae20434)
+    * Speed up unbundling with `storage.revlog.validate-delta-base` (65a5fe0f06bf +
+      712a5b3e1b6f)
+    * Fix the error message when applying a corrupt bundle (b6e9fab712b0)
+
+  + Bug fixes
+    * rebase: keep the filelog ancestry of both sides when rebasing a merge. Files
+      that the destination did not touch used to be recorded as descending from the
+      second parent only, making annotate incorrect (851f240301e5)
+    * dirstate: fix a crash on update of files of 2 GiB or more (c0765d7ca84c)
+    * Fix pushes over HTTP hanging when authentication is requested mid-request
+      (dcb006ad7550)
+    * Fix stale head information in branchmap v3 (6bf2b1b5f089)
+    * Keep the branchmap in "pure" topo-mode after destroying revisions
+      (7d3f31934ee2)
+    * Fix `hg debug-repair-issue6528` on filelogs with long names (8de96775477c)
+    * templater: make `localdate(date)` use the offset in effect at that date
+      (c7bdca99cf23)
+    * Fix `ui` attributes like `ui.verbose` not following config overrides, and
+      show the full description in histedit's first curses patch view
+      (723c44287974 + 1273cb20b682)
+    * chg: honor the client's umask with the Rust extensions and detect changes to
+      `RUST_LOG` (b26c13e71f01 + 1d35604a0469)
+    * convert: warn again about non-UTF-8 Subversion file URLs on Python 3.12+
+      (89441355f952)
+    * perf: abort the fncache commands on repositories without fncache
+      (45713bd17396)
+
+  + Changegroup v4 and delta-info (experimental)
+    * Fix copy metadata being lost when converting from changegroup v4, causing
+      issue6528 (dc0887723930)
+    * Fix the Python check for the metadata flag of delta-info filelogs
+      (4fd31a43b832)
+    * Fix reading changegroup v4 bundles as repositories (`hg incoming`, pulling
+      from a strip backup, ...) (e9fea427e4b4 + af42298da2c4)
+    * Fix a server crash on push after a changegroup v4 pull (54382c41f659)
+    * Reject changegroup versions not supported by the repository (d698622a7615)
+    * lfs and remotefilelog shallow repositories no longer advertize support for
+      changegroup v4 (054d23cfee5f + 684459c4a41c)
+    * Fix `hg debugbundle --all` crashing on changegroup v4 full texts
+      (cb8bb1e3c2bb)
+
+  + rhg
+    * Ignore `ui.formatted` in plain mode (479d64b7f923)
+    * Confirm purge when `extensions.purge` is disabled with `!` (541f10bde531)
+
+  + Platforms and packaging
+    * Support for Python 3.15 with wheels for all platforms, and with OpenSSL 4.0
+    * Windows installers are built and tested again
+    * `--pure` builds no longer need a C compiler (3d099089598b)
+
+  + Miscellaneous
+    * convert: add a `convert.p4.enable` option to disable the Perforce source
+      (87a54a421fb1)
+    * Many help text fixes and improvements
+    * The Windows and macOS CI have been reworked to be more easily maintainable
+    * A bunch of fixes and improvements to the test runner and CI stability
+
+-------------------------------------------------------------------
 Tue Aug 11 15:20:22 UTC 2026 - Sean Baggaley <me@drinkybird.net>
 
 - Mercurial 7.2.4
@@ -376,24 +477,24 @@ Fri Sep 12 09:47:22 UTC 2025 - Sean Baggaley <sean@csnxs.uk>
 
   A scheduled minor release containing only one series that is relevant for
   these notes.
-  
+
   The series fixes the way we detect non-critical repository corruption due to
   issue6528 because, unfortunately, the fix for issue6528 was itself buggy.
-  
+
   This means that if your repo had the on-the-fly rewrite option on
   (which is the default), too many file revisions will have been marked
   as having metadata, potentially costing you a bit of performance
   because Mercurial will look for metadata that isn't there.
-  
+
   **Your repository will behave completely fine by not doing anything**, and we
   even have work well underway that changes how we flag file revisions
   with metadata, removing the root of this problem entirely.
-  
+
   If you want to fix this however, as with the original issue, this problem is
   contagious across the wire so you need to first upgrade to 7.1.1 to get the
   correct on-the-fly rewrite, and then run the `hg debug-repair-issue6528` command
   to repair your clone. Consult the help of this command for more options.
-  
+
    * issue6528: fix the detection of metadata from delta
    * issue6528: avoid creating an intermediate bytes object
    * issue6528: don't process snapshot as patches
@@ -431,7 +532,7 @@ Mon Aug  4 20:11:10 UTC 2025 - Sean Baggaley <me@drinkybird.net>
   + New Features
     * share: add a `--share-source` argument to `hg root`
     * fastexport: make it possible to ignore `.gitmodules` in the source repository
-  
+
   + Many Rust-related changes
     * rust-revset: support resolving `wdir()`
     * rhg: allow `--repo` as abbreviation for `--repository`
@@ -441,17 +542,17 @@ Mon Aug  4 20:11:10 UTC 2025 - Sean Baggaley <me@drinkybird.net>
     * rust-annotate: support `--rev wdir()`
     * rust-annotate: allow `--follow`
     * rhg: document known rough edges for the sake of users and packagers
-  
+
   + Better profiling options, Rust tracebacks and tracing framework
     * profiling: support writing profiles to a directory
     * tracing: add a way of calling the Rust tracing framework from Python
     * rust-errors: add support for a runtime-configured backtrace
     * dispatch: enable Rust traceback processing when using `--tracing`
-  
+
   + Improvement to debug commands
     * debugcommands: bring over functionality from debugshell extension
     * debugindexdot: add flags for more control over graph
-  
+
   + Other noteworthy performance work
     * `rhg annotate` is up to 61 times faster in certain pathological cases
     * Improved performance of the low-level Rust storage primitive
@@ -460,30 +561,30 @@ Mon Aug  4 20:11:10 UTC 2025 - Sean Baggaley <me@drinkybird.net>
     * merge: improve detection of subrepos in Rust fast path
     * Improved the delta encoding algorithm by avoiding computation, using better heuristics and folding deltas
     * hgtags-fnode-cache: fast path full warm when no tag exists
-  
+
   + Developer tooling
     * setup-dev-tools: add a first version of script that install dev tools
     * setup-dev-tools: add make target to format the working copy using `fix`
     * setup-dev-tools: add make target to format the current stack using `fix`
-  
+
   + New Experimental Features
     Following last version's "update from null", this is a Rust version of the update logic when all tracked files are clean and we are not merging. It is on by default if you have Rust enabled: if you encounter any problems use `rust.update-from-clean=no` to disable it, and please let us know what the problem is.
-  
+
     * rust: add an "update from clean" fast-path
-  
+
     New flags are being added to the revlog and transmitted over the network to help with copytracing and delta encoding.
-  
+
     * revlog: introduce a `FLAG_FILELOG_META` revlog flag and requirements
     * changegroup: use `REVIDX_HASMETA` in changegroup '04'
     * revlog: add a delta-info-flag requirements
     * changegroup: transmit snapshot level information in cg4
     * delta-search: add a option to ignore suspicious delta
-  
+
     A temporary store encoding that should only exist for one version of Mercurial, until we get a better solution to a very specific problem that you probably don't have.
-  
+
     * store: add a first version of a "plain" encoding
     * rust: add support for plain encoding
-  
+
   + Bug Fixes
     * diff: fix function name context detection (issue6965)
     * merge: filter ambiguous files and/or wait for fs tick in `applyupdates`
@@ -499,30 +600,30 @@ Mon Aug  4 20:11:10 UTC 2025 - Sean Baggaley <me@drinkybird.net>
     * dispatch: `chdir` back to original `cwd` in `_dispatch`
     * ui: avoid a str interpolation into bytes crash in `fixconfig()`
     * contrib-hgk: use plain ascii `(C)` instead of latin1 symbol"
-  
+
   + Backwards Compatibility Changes
     * fastexport: add support for Git subrepositories (BC)
     * pycompat: drop support for Python 3.8 (BC)
     * annotate: use exit code 255 for missing files
     * contrib: delete debugshell extension
     * rust: update minimum Rust supported version to 1.85.1 for the 7.1 cycle
-  
+
   + Internal API Changes
     * revlog: add "writable" parameter to revlog
     * revlog: enforce that filelog get the `writable` parameter passed
-  
+
   + Miscellaneous
     As with every release for a while, there were a ton of patches helping with adding typing information to our Python code, and catching bugs while doing so. The Pytype CI job itself was upgraded to be more helpful.
-  
+
     We've migrated our Rust<->Python bridge from using the deprecated `rust-cpython` to the new standard `PyO3`.
-  
+
     * rust: remove `hg-cpython`
     * rust: move from `log` to `tracing`-based logging
-  
+
     We've upgraded our CI to be much easier to update, more up-to-date and use smaller images
-  
+
     * ci: switch the "checks" job to a "v3.0" images
-  
+
     Other mentions
     * debugnodemap: print a message when no action was specified
     * pyproject: SPDX license expression and license-files (PEP 639)
@@ -531,7 +632,7 @@ Mon Aug  4 20:11:10 UTC 2025 - Sean Baggaley <me@drinkybird.net>
     * rust-pyo3: raise proper Exceptions in more cases
     * rust-dependencies: upgrade `which` dependency
     * rust: move README from rst to md
-    * contrib: add support for rhel10 
+    * contrib: add support for rhel10
 
 -------------------------------------------------------------------
 Tue Jul 15 18:53:13 UTC 2025 - Sean Baggaley <me@drinkybird.net>
@@ -665,7 +766,7 @@ Wed Mar  5 22:29:56 UTC 2025 - Sean Baggaley <me@drinkybird.net>
   out of schedule release to fix a regression introduced in 6.9.2
 
   * fix processing of superfluous requirements specified for streamclone
-    in clone bundle manifest 
+    in clone bundle manifest
 
 -------------------------------------------------------------------
 Fri Feb 28 22:31:43 UTC 2025 - Sean Baggaley <me@drinkybird.net>
@@ -726,24 +827,24 @@ Wed Nov 20 15:03:51 UTC 2024 - Andrei Dziahel <develop7@develop7.info>
 - Mercurial 6.9
   + Backwards Compatibility Changes
     * This release drops support for Python 3.6 and 3.7.
-    * Starting with this release and hopefully for the forseeable future, 
+    * Starting with this release and hopefully for the forseeable future,
       we are now building wheels for most architectures.
-      /!\ Note that for Rust users installing via `pip` or `pipx`, you will 
-      need to specify `--no-binary` to continue using Rust since we do not yet 
-      package the Rust compilation in our wheels. We plan on fixing 
+      /!\ Note that for Rust users installing via `pip` or `pipx`, you will
+      need to specify `--no-binary` to continue using Rust since we do not yet
+      package the Rust compilation in our wheels. We plan on fixing
       this for 7.0.
-    * Python 3.13 changed how it handles docstrings (namely removing uniform 
-      leading whitespace for every line), which forced us to align the 
-      representation of our help text with this new behavior across 
-      all versions. Due to this and a lack of time and expertise from 
-      contributors, a lot of existing translations could be missing. The 
-      effort of i18n in general has died down many years ago, but if this 
+    * Python 3.13 changed how it handles docstrings (namely removing uniform
+      leading whitespace for every line), which forced us to align the
+      representation of our help text with this new behavior across
+      all versions. Due to this and a lack of time and expertise from
+      contributors, a lot of existing translations could be missing. The
+      effort of i18n in general has died down many years ago, but if this
       matters to you, feel free to send your contributions.
 
 
   + New Features
     * exchange: improve computation of relevant markers for large repos
-    * Add a Rust fast-path to speed up update (also for `clone`) from null 
+    * Add a Rust fast-path to speed up update (also for `clone`) from null
       (up to 4x faster)
     * Introduced a new rev-branch-cache version (v2) that is mmap-resistant
     * The branchmap's performance was improved
@@ -755,13 +856,13 @@ Wed Nov 20 15:03:51 UTC 2024 - Andrei Dziahel <develop7@develop7.info>
     * revlog: use mmap by default is pre-population is available
     * mmap: populate the mapping by default
     * mmap: populate mapping in a background thread
-  + Experimental features 
-    * merge: add a config to allow conflict-free merge of changes 
+  + Experimental features
+    * merge: add a config to allow conflict-free merge of changes
       on adjacent lines
-  + Bug Fixes 
+  + Bug Fixes
     * `config.server.validate` now also works on narrowed repositories
     * convert: fix various leaked file descriptors
-    * stream: prefer keeping an open file handle to volatile file 
+    * stream: prefer keeping an open file handle to volatile file
       instead of copy
     * dummysmtpd: fix EOF handling on newer versions of OpenSSL
     * cext: correct the argument handling of `b85encode()`
@@ -772,23 +873,23 @@ Wed Nov 20 15:03:51 UTC 2024 - Andrei Dziahel <develop7@develop7.info>
     * phabricator: correct the default value of `phabhunk.corpus`
     * linelog: correct the default value of `annotateresult.lines`
     * largefiles: avoid a potentially undefined variable in exception case
-    * httppeer: move a variable to avoid a bad reference before 
+    * httppeer: move a variable to avoid a bad reference before
       assignment warning
     * httppeer: avoid another bad reference before assignment warning
     * tests: use packaging from setuptools instead of deprecated distutils
     * manifest: type and fix unhexlify
-    * manifest: align some vfs option access on the fact we might 
+    * manifest: align some vfs option access on the fact we might
       not have options
-    * scmutils: read the requires file before writing to avoid 
+    * scmutils: read the requires file before writing to avoid
       unnecessary rewrite
     * debugsparse: stop taking the store lock
     * sparse: reliably avoid writing to store without a lock
-    * largefiles: sync up `largefilesdirstate` methods with `dirstate` 
+    * largefiles: sync up `largefilesdirstate` methods with `dirstate`
       base class
-    * shelve: raise an error when loading a corrupt state file in 
+    * shelve: raise an error when loading a corrupt state file in
       an impossible case
     * monotone: replace %s interpolation with appropriate numeric specifiers
-    * shelve: consistently convert exception to bytes 
+    * shelve: consistently convert exception to bytes
       via `stringutil.forcebytestr`
     * remotefilelog: honor the `--format` arg of the `debugindex` command
     * remotefilelog: adapt the `debugindex` command to past API changes
@@ -800,11 +901,11 @@ Wed Nov 20 15:03:51 UTC 2024 - Andrei Dziahel <develop7@develop7.info>
     * bundlerepo: fix mismatches with repository and revlog classes
     * revlog: make `clearcaches()` signature consistent with ManifestRevlog
     * unionrepo: fix mismatches with revlog classes
-    * keepalive: fix a signature mismatch for 
+    * keepalive: fix a signature mismatch for
       a http.client.HTTPResponse subclass
     * lfs: fix various signature mismatches for vfs subclasses
     * store: fix a signature mismatch for a vfs subclass
-    * util: avoid a leaked file descriptor in `util.makelock()` 
+    * util: avoid a leaked file descriptor in `util.makelock()`
       exceptional case
     * statichttprepo: fix `httprangereader.read()` for py3
     * util: make `mmapread()` work on Windows again
@@ -814,9 +915,9 @@ Wed Nov 20 15:03:51 UTC 2024 - Andrei Dziahel <develop7@develop7.info>
     * upgrade: disable using the parallel workers optimization on macOS
     * doc: generate separate commands/topics/extension pages
     * extdiff: don't run gui programs when in a cli-only environment
-    * clonebundles: stop shell quoting `HGCB_BUNDLE_BASENAME` 
+    * clonebundles: stop shell quoting `HGCB_BUNDLE_BASENAME`
       environment variable
-    * streamclone: disable the volatile file open handle optimization 
+    * streamclone: disable the volatile file open handle optimization
       on Windows
     * pytype: add relative timestamp to the output if `ts` is available
     * hgweb: skip logging ConnectionAbortedError
@@ -825,7 +926,7 @@ Wed Nov 20 15:03:51 UTC 2024 - Andrei Dziahel <develop7@develop7.info>
   + Miscellaneous
     * http: reuse Python's implementation of read/readline/readinto
     * http: use urllib's cookie handler
-    * rev-branch-cache: schedule a write of the "v2" format if we 
+    * rev-branch-cache: schedule a write of the "v2" format if we
       read from "v1"
     * rev-branch-cache: have debugupdatecache warm rbc too
     * rev-branch-cache: reenable memory mapping of the revision data

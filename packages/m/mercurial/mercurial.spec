@@ -37,7 +37,7 @@
 %endif
 
 Name:           mercurial
-Version:        7.2.4
+Version:        7.2.5
 Release:        0
 Summary:        Scalable Distributed SCM
 License:        GPL-2.0-or-later
@@ -45,6 +45,8 @@ Group:          Development/Tools/Version Control
 URL:            https://www.mercurial-scm.org/
 Source:         https://www.mercurial-scm.org/release/mercurial-%{version}.tar.gz
 Source1:        cacerts.rc
+Source2:        mercurial.sh
+Source3:        mercurial.csh
 Source99:       mercurial-rpmlintrc
 Patch0:         mercurial-hgk-path-fix.diff
 # PATCH-FIX-OPENSUSE mercurial-locale-path-fix.patch saschpe@suse.de -- locales are found in /usr/share/locale
@@ -55,10 +57,12 @@ BuildRequires:  %{python_module setuptools_scm >= 8.1}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  %{python_module xml}
+BuildRequires:  %{python_module zstandard}
 BuildRequires:  %{pythons}
 BuildRequires:  fdupes
 Requires:       %{pprefix}-curses
 Requires:       %{pprefix}-xml
+Requires:       %{pprefix}-zstandard
 Provides:       hg = %{version}
 BuildRequires:  %{python_module docutils}
 %if 0%{?sles_version}
@@ -99,10 +103,10 @@ This package contains Rust-based features for Mercurial:
   functionality of mercurial in Rust, e.g. ancestry computations in
   revision graphs, status or pull discovery.
 - rhg: a pure Rust implementation of Mercurial, with a fallback mechanism for
-  unsupported invocations. It reuses the logic `hg-core` but
+  unsupported invocations. It reuses the logic of `hg-core` but
   completely forgoes interaction with Python.
 
-These features are varying degrees of experimental and come with caveats.
+These features are experimental and come with some caveats.
 See 'hg help rust' (accessible without this package)
 or the documentation files in this package for more information.
 
@@ -169,6 +173,11 @@ install -Dm0644 %{SOURCE1} %{buildroot}%{_sysconfdir}/mercurial/hgrc.d/cacerts.r
 mkdir -p %{buildroot}%{_datadir}/mercurial
 cp -a tests/. %{buildroot}%{_datadir}/mercurial/tests
 
+# environment variable overrides
+mkdir -p %{buildroot}%{_sysconfdir}/profile.d/
+install -m 644 %{SOURCE2} %{buildroot}%{_sysconfdir}/profile.d/
+install -m 644 %{SOURCE3} %{buildroot}%{_sysconfdir}/profile.d/
+
 %if %{with rust}
 # set modulepolicy that would usually be set by setup.py
 echo 'modulepolicy = b"rust+c-allow"' > %{buildroot}%{python_sitearch}/mercurial/__modulepolicy__.py
@@ -229,6 +238,8 @@ mv i18n.py.bak %{buildroot}%{python_sitearch}/mercurial/i18n.py
 %{python_sitearch}/hgext3rd
 %{python_sitearch}/mercurial
 %{python_sitearch}/mercurial-%{version}*-info
+%{_sysconfdir}/profile.d/mercurial.sh
+%{_sysconfdir}/profile.d/mercurial.csh
 
 %if %{with rust}
 %exclude %{python_sitearch}/mercurial/pyo3_rustext.so
