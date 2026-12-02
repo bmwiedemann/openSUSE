@@ -188,4 +188,12 @@ See: http://lists.opensuse.org/archive/opensuse-factory/2014-03/msg00332.html</c
     <comment>update for ghc-9.14.1</comment>
     <requestid>1399153</requestid>
   </revision>
+  <revision rev="24" vrev="7">
+    <srcmd5>ecc3dadeecfcf19cd25f887418111979</srcmd5>
+    <version>1.0</version>
+    <time>1796227220</time>
+    <user>anag_factory</user>
+    <comment>version update</comment>
+    <requestid>1401964</requestid>
+  </revision>
 </revisionlist>
