@@ -1,4 +1,97 @@
 -------------------------------------------------------------------
+Wed Dec 02 05:44:41 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.134.0:
+  * Features
+    - feat(artifact-registry): add --apt to login (8eb25a31)
+    - feat(artifact-registry): add login --dnf for RPM repositories
+      (part 2/3) (44945e43)
+    - feat(artifact-registry): exchange the CI/CD ID token with a
+      CI_JOB_TOKEN fallback (part 2/8) (e1379e59)
+    - feat(artifact-registry): fetch and verify RPM repository
+      signing keys (part 1/3) (1ee9a8a2)
+    - feat(artifact-registry): print a systemd timer for login
+      --apt (9cc1527e)
+    - feat(artifact-registry): report build attribution on
+      exchanged tokens (part 1/8) (1ea44017)
+    - feat(df): apply the project's unreachable fallback when
+      GitLab is down (a2cb0a19)
+    - feat(list): accept relative dates in date flags (134e511d)
+    - feat(minder): match tool calls against a policy snapshot
+      (f645967f)
+    - feat(minder): report a hook glab that is missing or has no
+      minder command (3f4a2256)
+    - feat(minder): reuse the GitLab session recorded for each
+      project (cad2a13c)
+    - feat(minder): split agent sessions by the project they worked
+      in (998a2c20)
+    - feat(repo): paginate project listings on request (8433e840)
+    - feat(repo): support configured hosts in clone paths
+      (7128adaf)
+    - feat: add --job flag to extract job script in config compile
+      (0cbbacce)
+  * Bug Fixes
+    - fix(ci): reduce API calls in ci status --live (eed5d552)
+    - fix(cmdutils): parse MR and issue URLs with one-character
+      path segments (03401d6e)
+    - fix(cmdutils): show WrapError details above the error
+      (1bc08029)
+    - fix(df): add mvn as an alias and fail on an unknown
+      subcommand (bcad7190)
+    - fix(df): join Maven settings prolog lines before the encoding
+      check (f587cff9)
+    - fix(govern): find Claude Code settings and transcripts under
+      CLAUDE_CONFIG_DIR [3 of 6] (cb4ca3df)
+    - fix(iostreams): synchronize pager shutdown (2408ef7e)
+    - fix(minder): refuse setup and uninstall from coding agents
+      (c4f49e63)
+    - fix(mr): explain missing local refs when using --fill
+      (f882f535)
+    - fix(repo): exclude archived push target candidates (0f40f446)
+  * Documentation
+    - docs(deploy-token): clarify group and token status (5495c1cd)
+    - docs(df): say the stored fallback needs git and a checkout
+      (8b006a6d)
+    - docs: align CONTRIBUTING.md with the merge request
+      expectations (8ed1efac)
+    - docs: pass the MR ID to every mr note command in AGENTS.md
+      (7fa41e94)
+    - docs: set expectations for merge requests, including
+      AI-assisted ones (2d1172fc)
+    - docs: tighten security fix wording and point agents at MR
+      expectations (ed6bf6f1)
+  * Maintenance
+    - chore(codeowners): let Artifact Registry staff approve AR
+      paths (193be6d2)
+    - chore: let gitlab-bot approve low and medium risk merge
+      requests again (52145a32)
+    - ci: run release and signing jobs only in the canonical
+      project (5a98dfd8)
+    - refactor(cmdutils): share the context-aware wait through the
+      Factory (8efc4dc9)
+    - refactor(update): inject dependencies for update checks
+      (6f4a3e48)
+  * Dependencies
+    - chore(deps): update dependency markdownlint-cli2 to v0.24.2
+      (6fb367f0)
+    - chore(deps): update module charm.land/bubbletea/v2 to v2.1.2
+      (26a03336)
+    - chore(deps): update module charm.land/bubbletea/v2 to v2.1.2
+      (bd2fbc3f)
+    - chore(deps): update module github.com/yuin/goldmark/v2 to
+      v2.1.16 (a6443b51)
+    - chore(deps): update module
+      gitlab.com/gitlab-org/api/client-go/v3 to v3.57.0 (5a38cc08)
+    - chore(deps): update module
+      gitlab.com/gitlab-org/api/client-go/v3 to v3.58.0 (0a380c37)
+    - chore(deps): update module
+      gitlab.com/gitlab-org/api/client-go/v3 to v3.59.0 (31ca43f5)
+  * Others
+    - perf: query terminal background at most once per process
+      (89bf11e6)
+    - test(cli): cover process exit codes (2f2d807d)
+
+-------------------------------------------------------------------
 Thu Nov 26 05:56:35 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.133.0:
