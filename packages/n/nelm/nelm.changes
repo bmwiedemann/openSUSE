@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Wed Dec 02 05:59:15 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.32.0:
+  * Features
+    - chart: refuse charts that require werf v3 or Nelm v2 (#808)
+      (0b61853)
+  * Bug Fixes
+    - do not report a just-updated Deployment ready before its
+      rollout (#844) (073b9c3)
+- Update to version 1.31.3:
+  * Bug Fixes
+    - stop leaking informers and their caches after tracking
+      (1db96ad)
+    - stop resource elimination waiting from missing deletions and
+      hanging when WatchListClient is enabled (1db96ad)
+- Update to version 1.31.2:
+  * Bug Fixes
+    - show and apply saved plans that contain a blind apply (#766)
+      (7d1c80c), closes #746
+- Update to version 1.31.1:
+  * Bug Fixes
+    - recreate StatefulSet and other custom-validated kinds on
+      immutable field change (#733) (7d2829e)
+- Update to version 1.31.0:
+  * Features
+    - action: return rendered resources from ReleaseInstall (#718)
+      (312d2f2)
+    - expose operation graph in progress report (#717) (7bf3d70)
+
+-------------------------------------------------------------------
 Thu Nov 05 15:16:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.30.4:
