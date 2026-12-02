@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec  1 00:38:31 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests and run them with ctest (51
+  tests on x86_64, 64 with the libical-glib flavor). Add python3
+  and python3-gobject for the libical-glib test scripts. Only for
+  suse_version > 1500 so older builds are unchanged.
+
+-------------------------------------------------------------------
 Sun Mar 30 20:24:46 UTC 2025 - Dirk Müller <dmueller@suse.com>
 
 - update to 3.0.20:

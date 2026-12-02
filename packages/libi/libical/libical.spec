@@ -1,7 +1,7 @@
 #
 # spec file for package libical
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -58,6 +58,10 @@ BuildRequires:  pkgconfig(gobject-2.0)
 BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  pkgconfig(libical)
 BuildRequires:  pkgconfig(libxml-2.0)
+%if 0%{?suse_version} > 1500
+BuildRequires:  python3
+BuildRequires:  python3-gobject
+%endif
 %endif
 %if %{without glib}
 %description -n libical
@@ -163,7 +167,8 @@ This package provides the gobject-introspection bindings for libical-glib.
 %else
   -DICAL_GLIB=false \
 %endif
-  -DSHARED_ONLY=true
+  -DSHARED_ONLY=true \
+  -DLIBICAL_BUILD_TESTING=true
 %cmake_build
 
 %install
@@ -178,6 +183,11 @@ rm %{buildroot}%{_libdir}/libicalss.so*
 rm %{buildroot}%{_libdir}/libicalss_cxx.so*
 rm %{buildroot}%{_libdir}/libicalvcal.so*
 rm %{buildroot}%{_libdir}/pkgconfig/libical.pc
+%endif
+
+%if 0%{?suse_version} > 1500
+%check
+%ctest
 %endif
 
 %if %{without glib}
