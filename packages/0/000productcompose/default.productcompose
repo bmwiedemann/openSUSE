@@ -7572,7 +7572,8 @@ packagesets:
    - libyaml-0-2 # reason: opensuse_kalpa:patterns-kalpa-base
    - libyaml-cpp0_9 # reason: opensuse_kalpa:patterns-kalpa-base
    - libyuv0 # reason: opensuse_kalpa:patterns-kalpa-base
-   - libz-ng-compat1 # reason: opensuse_kalpa:patterns-kalpa-base
+   - libz-ng-compat1 # reason: opensuse_kalpa:suse-module-tools-scriptlets
+   - libz1 # reason: opensuse_kalpa:patterns-kalpa-base
    - libzck1 # reason: opensuse_kalpa:patterns-kalpa-base
    - libzimg2 # reason: opensuse_kalpa:patterns-kalpa-base
    - libzip5 # reason: opensuse_kalpa:patterns-kalpa-base
@@ -7629,6 +7630,8 @@ packagesets:
    - partitionmanager # reason: opensuse_kalpa:patterns-kalpa-base
    - passt # reason: opensuse_kalpa:patterns-kalpa-base
    - passt-selinux # reason: opensuse_kalpa:patterns-kalpa-base
+   - patterns-base-minimal_base # reason: opensuse_kalpa:patterns-kalpa-base
+   - patterns-base-selinux # reason: opensuse_kalpa:patterns-kalpa-base
    - patterns-kalpa-base # reason: opensuse_kalpa:patterns-kalpa-base
    - pciutils # reason: opensuse_kalpa:patterns-kalpa-base
    - perl # reason: opensuse_kalpa:patterns-kalpa-base
@@ -7658,6 +7661,8 @@ packagesets:
    - plasma6-desktop # reason: opensuse_kalpa:patterns-kalpa-base
    - plasma6-desktop-emojier # reason: opensuse_kalpa:patterns-kalpa-base
    - plasma6-integration-plugin # reason: opensuse_kalpa:patterns-kalpa-base
+   - plasma6-login-manager # reason: opensuse_kalpa:patterns-kalpa-base
+   - plasma6-login-manager-kcm # reason: opensuse_kalpa:patterns-kalpa-base
    - plasma6-nm # reason: opensuse_kalpa:patterns-kalpa-base
    - plasma6-nm-openconnect # reason: opensuse_kalpa:patterns-kalpa-base
    - plasma6-nm-openvpn # reason: opensuse_kalpa:patterns-kalpa-base
@@ -7742,9 +7747,6 @@ packagesets:
    - samba-client-libs # reason: opensuse_kalpa:patterns-kalpa-base
    - samba-libs # reason: opensuse_kalpa:patterns-kalpa-base
    - sane-backends # reason: opensuse_kalpa:patterns-kalpa-base
-   - sddm-greeter-qt6 # reason: opensuse_kalpa:patterns-kalpa-base
-   - sddm-kcm6 # reason: opensuse_kalpa:patterns-kalpa-base
-   - sddm-qt6 # reason: opensuse_kalpa:patterns-kalpa-base
    - sed # reason: opensuse_kalpa:patterns-kalpa-base
    - selinux-autorelabel # reason: opensuse_kalpa:patterns-kalpa-base
    - selinux-policy # reason: opensuse_kalpa:patterns-kalpa-base
@@ -7885,8 +7887,6 @@ packagesets:
    - xkeyboard-config # reason: opensuse_kalpa:patterns-kalpa-base
    - xmessage # reason: opensuse_kalpa:patterns-kalpa-base
    - xmlcharent # reason: opensuse_kalpa:patterns-kalpa-base
-   - xorg-x11-server # reason: opensuse_kalpa:patterns-kalpa-base
-   - xorg-x11-server-Xvfb # reason: opensuse_kalpa:patterns-kalpa-base
    - xprop # reason: opensuse_kalpa:patterns-kalpa-base
    - xrdb # reason: opensuse_kalpa:patterns-kalpa-base
    - xset # reason: opensuse_kalpa:patterns-kalpa-base
