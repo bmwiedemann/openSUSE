@@ -164,7 +164,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 cabal-tweak-dep-ver base '<4.22' '<5'
 
 %build
-%define cabal_configure_options -f-with_datezone -fwith_alsa -fwith_dbus -fwith_inotify -fwith_mpd -fwith_mpris -fwith_nl80211 -fwith_weather -fwith_xpm
+%define cabal_configure_options -f-all_extensions -f-with_datezone -f-with_iwlib -f-with_kraken -f-with_shared -f-with_xrender -fwith_alsa -fwith_dbus -fwith_inotify -fwith_mpd -fwith_mpris -fwith_nl80211 -fwith_rtsopts -fwith_threaded -fwith_uvmeter -fwith_weather -fwith_xpm
 %ghc_lib_build
 
 %install
