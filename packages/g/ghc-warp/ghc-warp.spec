@@ -135,6 +135,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 %autosetup -p1 -n %pkg_name-%{version}
 
 %build
+%define cabal_configure_options -f-network-bytestring -f-warp-debug -fallow-sendfilefd -finclude-warp-version -fx509
 %ghc_lib_build
 
 %install
