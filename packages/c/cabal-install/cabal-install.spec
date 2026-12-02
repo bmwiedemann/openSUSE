@@ -184,6 +184,7 @@ cp -p %{SOURCE1} %{name}.cabal
 cabal-tweak-dep-ver open-browser '< 0.5' '< 0.6'
 
 %build
+%define cabal_configure_options -f-git-rev -f-lukko -fnative-dns
 %ghc_lib_build
 
 %install
