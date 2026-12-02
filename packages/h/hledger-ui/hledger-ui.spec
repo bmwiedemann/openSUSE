@@ -146,6 +146,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 cp -p %{SOURCE1} %{name}.cabal
 
 %build
+%define cabal_configure_options -f-debug
 %ghc_lib_build
 
 %install
