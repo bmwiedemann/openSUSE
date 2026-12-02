@@ -1,7 +1,17 @@
 -------------------------------------------------------------------
+Tue Dec  1 18:29:55 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.0.18
+  * Bugfixes: Some QUIC, DCCP, and SCTP parameter handling fixes.
+  * Bugfix: DCCP default needs to set a frame rate as well.
+  * A few more fixes.
+  * Bugfix: Fixed another missing case for MPTCP.
+  * Bugfix: Also perform graceful shutdown for MPTCP.
+
+-------------------------------------------------------------------
 Tue Nov 24 19:49:01 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
-- Update to version 2.0.16
+- Update to version 2.0.17
   * Further build system improvements.
   * Fix FD leak.
 
