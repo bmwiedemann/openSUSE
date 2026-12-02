@@ -21,7 +21,7 @@
 %define sover_gig  14
 %define sover_akai 0
 Name:           libgig
-Version:        4.6.0
+Version:        4.6.1
 Release:        0
 Summary:        Library for loading Gigasampler and DLS Level 1/2 files
 License:        GPL-2.0-or-later
