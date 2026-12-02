@@ -26,7 +26,7 @@ Summary:        Operating system and hypervisor information management library
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 Group:          Development/Libraries/C and C++
 URL:            https://gitlab.com/libosinfo/libosinfo
-Source0:        https://releases.pagure.org/libosinfo/%{name}-%{version}.tar.xz
+Source0:        %{name}-%{version}.tar.xz
 # https://gitlab.com/libosinfo/libosinfo/-/commit/0adf38535637ec668e658d43f04f60f11f51574f
 Patch0:         libosinfo-libxml2-2.14.patch
 Patch1:         Add-osinfo_firmware_is_recommended.patch
@@ -112,11 +112,14 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %find_lang %{name} %{?no_lang_C}
 %endif
 
+%check
+%meson_test
+
 %ldconfig_scriptlets -n libosinfo-1_0-0
 
 %files
 %license COPYING
-%doc ChangeLog README
+%doc README
 %{_bindir}/osinfo-detect
 %{_bindir}/osinfo-install-script
 %{_bindir}/osinfo-query

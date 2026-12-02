@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec  1 14:44:47 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Migrate to _service managed source: the original pagure site has been shut
+  down. Grabbing sources now from gitlab.com.
+
+-------------------------------------------------------------------
+Tue Dec  1 09:54:20 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: run the meson test suite in
+  %check. 19 test targets pass on x86_64 and i586.
+
+-------------------------------------------------------------------
 Tue Feb 10 11:06:34 MST 2026 - carnold@suse.com
 
 - jsc#PED-14636 - UEFI as default for new VMs 

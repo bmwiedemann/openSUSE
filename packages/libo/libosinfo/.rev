@@ -488,4 +488,16 @@ New package for Factory, dependency for gnome-boxes. Hardware seems to be the be
     <comment>jsc#PED-14636 - UEFI as default for new VMs. This adds a new API allowing OS database definitions to recommend UEFI as a default firmware.</comment>
     <requestid>1332310</requestid>
   </revision>
+  <revision rev="57" vrev="4">
+    <srcmd5>1b009268cb7cc9f9cd2ee6f91fc735bd</srcmd5>
+    <version>1.12.0</version>
+    <time>1796227146</time>
+    <user>anag_factory</user>
+    <comment>- Migrate to _service managed source: the original pagure site has been shut
+  down. Grabbing sources now from gitlab.com.
+
+- Enable the upstream unit tests: run the meson test suite in
+  %check. 19 test targets pass on x86_64 and i586.</comment>
+    <requestid>1402074</requestid>
+  </revision>
 </revisionlist>
