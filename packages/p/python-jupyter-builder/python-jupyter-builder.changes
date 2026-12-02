@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  1 15:11:49 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add jupyter-builder-offline-core-meta.patch: fallback to system JupyterLab core metadata when offline or remote download fails.
+
+-------------------------------------------------------------------
 Wed Nov 25 15:49:07 UTC 2026 - Ben Greiner <code@bnavigator.de>
 
 - Initial specfile for v1.3.0

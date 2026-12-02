@@ -8,4 +8,12 @@
 * temporarily disabled pytest because of missing packages (copier): Fixing GHSA-8w8w-78q2-76qw has priority.</comment>
     <requestid>1400604</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>b74345973a76dc6d59c5542bc85ec8fd</srcmd5>
+    <version>1.3.0</version>
+    <time>1796227578</time>
+    <user>anag_factory</user>
+    <comment>forward</comment>
+    <requestid>1402304</requestid>
+  </revision>
 </revisionlist>

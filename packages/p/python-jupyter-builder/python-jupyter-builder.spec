@@ -23,6 +23,8 @@ Summary:        JupyterLab build tools
 License:        BSD-3-Clause
 URL:            https://github.com/jupyterlab/jupyter-builder
 Source:         https://files.pythonhosted.org/packages/source/j/jupyter-builder/jupyter_builder-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM jupyter-builder-offline-core-meta.patch -- Fallback to system JupyterLab core metadata when offline/remote download fails
+Patch0:         jupyter-builder-offline-core-meta.patch
 BuildRequires:  python-rpm-macros
 BuildRequires:  %{python_module hatch-nodejs-version >= 0.3.2}
 BuildRequires:  %{python_module hatchling >= 1.21.1}

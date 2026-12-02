@@ -1,0 +1,67 @@
+--- a/jupyter_builder/core_path.py
++++ b/jupyter_builder/core_path.py
+@@ -7,6 +7,7 @@
+ import json
+ import logging
+ import os
++import sys
+ import re
+ import tarfile
+ import urllib.error
+@@ -58,12 +59,38 @@
+         return bytes(resp.read())
+
+
++def _get_system_core_meta() -> Path | None:
++    env_override = os.environ.get("JUPYTERLAB_CORE_PACKAGE_JSON")
++    if env_override:
++        p = Path(env_override)
++        if p.exists():
++            return p
++    try:
++        import jupyterlab
++        staging_pkg = Path(jupyterlab.__file__).parent / "staging" / "package.json"
++        if staging_pkg.exists():
++            return staging_pkg
++    except Exception:
++        pass
++    for candidate in [
++        Path(sys.prefix) / "share" / "jupyter" / "lab" / "staging" / "package.json",
++        Path("/usr/share/jupyter/lab/staging/package.json"),
++        Path("/usr/share/jupyter/lab/static/package.json"),
++    ]:
++        if candidate.exists():
++            return candidate
++    return None
++
++
+ def get_core_meta(
+     version: str | None = None,
+     ext_path: str | os.PathLike[str] | None = None,
+     logger: logging.Logger | None = None,
+ ) -> str:
+     """Return the path to the core package JSON, downloading it if needed."""
++    env_override = os.environ.get("JUPYTERLAB_CORE_PACKAGE_JSON")
++    if env_override and Path(env_override).exists():
++        return str(Path(env_override).resolve())
+     if version is not None:
+         # Accept both "vX.Y.Z" and "X.Y.Z" for an explicitly requested version, as
+         # well as npm range specifiers such as "4", "4.5" or "^4.3.6 || ^3.6.8".
+@@ -102,6 +129,17 @@
+                 return str(github_cache_file)
+             _download_github_core_meta(_github_ref(github_version), github_cache_file)
+         except urllib.error.URLError as github_error:
++            sys_core = _get_system_core_meta()
++            if sys_core is not None:
++                if logger:
++                    logger.warning(
++                        "Could not resolve @jupyterlab/core-meta remotely (%s; %s); "
++                        "falling back to system JupyterLab core metadata at %s",
++                        npm_error,
++                        github_error,
++                        sys_core,
++                    )
++                return str(sys_core)
+             msg = (
+                 f"Could not resolve @jupyterlab/core-meta for requested version "
+                 f"{requested_version!r}: not found on the npm registry "
