@@ -81,6 +81,7 @@ cp -p %{SOURCE1} %{name}.cabal
 chmod a-x {README,AUTHORS,ChangeLog,ChangeLog.old}
 
 %build
+%define cabal_configure_options -f-regression -fbase3
 %ghc_bin_build
 
 %install
