@@ -1,7 +1,7 @@
 #
 # spec file for package ibus-hangul
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -62,6 +62,11 @@ ln -sf %{_ibus_libexecdir}/ibus-setup-hangul %{buildroot}%{_bindir}/ibus-setup-h
 
 %find_lang %{name}
 %fdupes %{buildroot}
+
+%check
+# The GUI test in tests/ needs a live X display and an ibus session.
+# Skip it with the upstream DISABLE_GUI_TESTS switch.
+%make_build check DISABLE_GUI_TESTS="ibus-hangul"
 
 %files -f %{name}.lang
 # /usr/share/licenses is not owned by any package on SLE 12 SP2 and older

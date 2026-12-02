@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  1 21:57:03 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests in %check. The GUI test in tests/
+  needs a live X display and an ibus session, so skip it with the
+  upstream DISABLE_GUI_TESTS switch.
+
+-------------------------------------------------------------------
 Sun May  4 13:23:23 UTC 2025 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Replace obsolete gnome-common with libtool BuildRequires.
