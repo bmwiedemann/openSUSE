@@ -144,6 +144,11 @@ This package contains the plugin for SDL output support.
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
 
+%if 0%{?suse_version} > 1500
+%check
+%make_build check
+%endif
+
 %post   -n libmpg123-%{sover} -p /sbin/ldconfig
 %postun -n libmpg123-%{sover} -p /sbin/ldconfig
 %post   -n libout123-%{sover} -p /sbin/ldconfig

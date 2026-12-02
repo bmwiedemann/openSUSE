@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  1 05:32:34 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests with %check running make check.
+
+-------------------------------------------------------------------
 Mon Aug  3 11:05:06 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
 
 - Update to version 1.33.7
