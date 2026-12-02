@@ -1,4 +1,133 @@
 -------------------------------------------------------------------
+Wed Dec 02 05:45:54 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.15.1:
+  * New Features
+    - feat: support highlight function in #339
+    - feat: support toHTML function in #340
+    - feat: publish images to GHCR and add GHCR hook in #336
+  * Bug Fixes
+    - fix: single trailing newline at end of generated docs in #368
+  * Other Changes
+    - fix(release): use built-in GITHUB_TOKEN and add
+      workflow_dispatch in #387
+    - fix(release): use github-native changelog in GoReleaser in
+      #388
+    - fix: escape backticks in default values in #386
+    - feat: support include function in #338
+  * - Update to version 1.15.0:
+  * Highlights
+    - Customizable column renderer templates (#260): Override
+      rendering for individual Markdown and HTML values table
+      columns
+      (chart.value{Key,Type,Default,Description}ColumnRender{Md,Html}).
+    - Configurable @section sorting (#309): Added
+      --sort-sections-order / -r (alphanum or file, default file).
+    - Bug fixes: Report the configured --output-file path when
+      opening the output file fails (#279), and change the
+      maintainers table header from Url to URL (#296).
+    - Toolchain & dependency updates: Built with Go 1.26 and Alpine
+      3.24; upgraded helm.sh/helm/v3 to v3.22.1 and
+      github.com/spf13/viper to v1.21.0 (#376, removing the
+      indirect hashicorp/hcl dependency).
+  * Upgrade Notes
+    - Maintainers table header: Charts with a Maintainers table
+      will see | Url | change to | URL | on regeneration (#296).
+    - Reverted change: #308 (feat: make strict mode work with new
+      style comments on values) was merged and subsequently
+      reverted (b9f76ef) prior to release, so it is not included in
+      v1.15.0.
+  * Features & Fixes
+    - feat: Add column renderer templates for all columns in #260
+    - Add command flag to sort sections alphabetically in #309
+    - fix: use URL to respect natural language linter (textlint) in
+      #296
+    - fix: display correct output file on error in #279
+  * Docs, CI & Maintenance
+    - docs(README): add mise alternate installation documentation
+      in #302
+    - chore: Changed to use digests for GH actions in #253
+    - chore: add gosec in #304
+    - chore: adds script to check example charts diff and a github
+      action to run it in #311
+    - chore: require Apache-2.0 inbound licensing and DCO sign-off
+      in #374
+    - chore(deps): upgrade github.com/spf13/viper to v1.21.0 in
+      #376
+    - fix(release): modernize the GoReleaser pipeline in #375
+  * Dependencies
+    - chore(deps): bump docker/setup-buildx-action from 3.4.0 to
+      3.6.1 in #261
+    - chore(deps): bump docker/login-action from 3.2.0 to 3.3.0 in
+      #259
+    - chore(deps): bump docker/setup-qemu-action from 3.1.0 to
+      3.2.0 in #257
+    - chore(deps): bump actions/setup-go from 5.0.1 to 5.0.2 in
+      #256
+    - chore(deps): bump helm.sh/helm/v3 from 3.15.2 to 3.15.3 in
+      #255
+    - chore(deps): bump github.com/Masterminds/sprig/v3 from 3.2.3
+      to 3.3.0 in #265
+    - chore(deps): bump docker/setup-buildx-action from 3.6.1 to
+      3.7.1 in #270
+    - chore(deps): bump crazy-max/ghaction-import-gpg from 6.1.0 to
+      6.2.0 in #273
+    - chore(deps): bump actions/setup-go from 5.0.2 to 5.1.0 in
+      #274
+    - chore(deps): bump goreleaser/goreleaser-action from 6.0.0 to
+      6.1.0 in #278
+    - chore(deps): bump github.com/spf13/cobra from 1.8.1 to 1.10.2
+      in #324
+    - chore(deps): bump github.com/sirupsen/logrus from 1.9.3 to
+      1.9.4 in #323
+    - chore(deps): bump helm.sh/helm/v3 from 3.15.3 to 3.20.0 in
+      #322
+    - chore(deps): bump docker/login-action from 3.3.0 to 4.0.0 in
+      #321
+    - chore(deps): bump github.com/stretchr/testify from 1.9.0 to
+      1.11.1 in #320
+    - chore(deps): bump goreleaser/goreleaser-action from 6.1.0 to
+      7.0.0 in #319
+    - chore(deps): bump docker/setup-qemu-action from 3.2.0 to
+      4.0.0 in #317
+    - chore(deps): bump alpine from 3.20 to 3.23 in #316
+    - chore(deps): bump actions/checkout from 4.1.7 to 6.0.2 in
+      #315
+    - chore(deps): bump crazy-max/ghaction-import-gpg from 6.2.0 to
+      7.0.0 in #314
+    - chore(deps): bump actions/setup-go from 5.1.0 to 6.4.0 in
+      #330
+    - chore(deps): bump helm.sh/helm/v3 from 3.20.0 to 3.20.1 in
+      #329
+    - chore(deps): bump docker/setup-buildx-action from 3.7.1 to
+      4.0.0 in #328
+    - chore(deps): bump actions/checkout from 6.0.2 to 6.0.3 in
+      #354
+    - chore(deps): bump docker/setup-qemu-action from 4.0.0 to
+      4.1.0 in #353
+    - chore(deps): bump goreleaser/goreleaser-action from 7.0.0 to
+      7.2.2 in #348
+    - chore(deps): bump docker/login-action from 4.0.0 to 4.2.0 in
+      #347
+    - chore(deps): bump docker/setup-buildx-action from 4.0.0 to
+      4.1.0 in #346
+    - chore(deps): bump alpine from 3.23 to 3.24 in #356
+    - chore(deps): bump helm.sh/helm/v3 from 3.20.1 to 3.21.2 in
+      #358
+    - chore(deps): bump helm.sh/helm/v3 from 3.21.2 to 3.22.1 in
+      #384
+    - chore(deps): bump actions/setup-go from 6.4.0 to 7.1.0 in
+      #379
+    - chore(deps): bump actions/checkout from 6.0.3 to 7.0.1 in
+      #382
+    - chore(deps): bump docker/setup-qemu-action from 4.1.0 to
+      4.4.0 in #383
+    - chore(deps): bump docker/login-action from 4.2.0 to 4.8.0 in
+      #385
+    - chore(deps): bump github.com/gobwas/glob from 0.2.3 to 1.1.0
+      in #378
+
+-------------------------------------------------------------------
 Thu Jul 11 07:44:40 UTC 2024 - opensuse_buildservice@ojkastl.de
 
 - Update to version 1.14.2:

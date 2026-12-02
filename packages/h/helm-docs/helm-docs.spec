@@ -1,7 +1,7 @@
 #
 # spec file for package helm-docs
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,26 +16,30 @@
 #
 
 
-%define __arch_install_post export NO_BRP_STRIP_DEBUG=true
-
 Name:           helm-docs
-Version:        1.14.2
+Version:        1.15.1
 Release:        0
 Summary:        A tool for automatically generating markdown documentation for helm charts
 License:        GPL-3.0-only
 URL:            https://github.com/norwoodj/helm-docs
 Source:         helm-docs-%{version}.tar.gz
 Source1:        vendor.tar.gz
-BuildRequires:  go >= 1.22
+BuildRequires:  golang(API) >= 1.26
 
 %description
-The helm-docs tool auto-generates documentation from helm charts into markdown files. The resulting files contain metadata about their respective chart and a table with each of the chart's values, their defaults, and an optional description parsed from comments.
+The helm-docs tool auto-generates documentation from helm charts into markdown
+files. The resulting files contain metadata about their respective chart and a
+table with each of the chart's values, their defaults, and an optional
+description parsed from comments.
 
-The markdown generation is entirely gotemplate driven. The tool parses metadata from charts and generates a number of sub-templates that can be referenced in a template file (by default README.md.gotmpl). If no template file is provided, the tool has a default internal template that will generate a reasonably formatted README.
+The markdown generation is entirely gotemplate driven. The tool parses metadata
+from charts and generates a number of sub-templates that can be referenced in a
+template file (by default README.md.gotmpl). If no template file is provided,
+the tool has a default internal template that will generate a reasonably
+formatted README.
 
 %prep
-%setup -q
-%setup -q -T -D -a 1
+%autosetup -p 1 -a 1
 
 %build
 go build \
