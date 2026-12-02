@@ -2,7 +2,7 @@ Format: 3.0 (quilt)
 Source: ibus-typing-booster
 Binary: ibus-typing-booster
 Architecture: all
-Version: 2.31.5-1
+Version: 2.31.6-1
 Maintainer: Debian Input Method Team <debian-input-method@lists.debian.org>
 Uploaders: Boyuan Yang <byang@debian.org>
 Homepage: https://mike-fabian.github.io/ibus-typing-booster/
@@ -19,11 +19,11 @@ Build-Conflicts: myspell-es
 Package-List:
  ibus-typing-booster deb utils optional arch=all
 Checksums-Sha1:
- 342461c1fc441df01a83eef46640952a12bbc910 14895536 ibus-typing-booster_2.31.5.orig.tar.gz
- e3a8e56bff4775909ce4f1660638d96c0f99a1f2 6280 ibus-typing-booster_2.31.5-1.debian.tar.xz
+ 3b8e32717b94c733ac6e1750dfa1c4695432b1db 14924100 ibus-typing-booster_2.31.6.orig.tar.gz
+ 5a2f0434393f39bbdadc4a93eab48ada419a34fd 6276 ibus-typing-booster_2.31.6-1.debian.tar.xz
 Checksums-Sha256:
- 937d63842eecd136cbcdac772b8b35fa881c0812719a86dc76dcdc281d6df963 14895536 ibus-typing-booster_2.31.5.orig.tar.gz
- dce93df1c2290bc6020fa1afe63e55398191ec49f29e7eacd9840aeea616293a 6280 ibus-typing-booster_2.31.5-1.debian.tar.xz
+ db24369ced17360ea0d82f61d5620b825da1f14b1c085efc2d87d8e82efadce5 14924100 ibus-typing-booster_2.31.6.orig.tar.gz
+ 7bc1466205dccf93aa53dcb8f0752e95d0dc0624b7850f7c964884867925c165 6276 ibus-typing-booster_2.31.6-1.debian.tar.xz
 Files:
- 472c0c9b64532239506da3bb1aa1314b 14895536 ibus-typing-booster_2.31.5.orig.tar.gz
- f20ff79ed385fe89a53d1ab1c0cf4f55 6280 ibus-typing-booster_2.31.5-1.debian.tar.xz
+ c5c8928fc7eaf50b3df1175d60e8139a 14924100 ibus-typing-booster_2.31.6.orig.tar.gz
+ 49a392fda2de0e5308b933ca48017989 6276 ibus-typing-booster_2.31.6-1.debian.tar.xz
