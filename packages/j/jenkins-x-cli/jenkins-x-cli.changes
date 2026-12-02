@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 02 05:46:21 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 3.17.130:
+  * chore(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4
+
+-------------------------------------------------------------------
 Thu Nov 19 05:49:37 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 3.17.129:
