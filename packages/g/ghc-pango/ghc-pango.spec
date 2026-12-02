@@ -107,6 +107,7 @@ cabal-tweak-dep-ver Cabal '< 3.15' '< 3.17'
 cabal-tweak-dep-ver containers '< 0.8' '< 0.9'
 
 %build
+%define cabal_configure_options -fnew-exception
 %ghc_lib_build
 
 %install
