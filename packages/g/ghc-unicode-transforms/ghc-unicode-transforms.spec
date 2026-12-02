@@ -92,6 +92,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
+%define cabal_configure_options -f-bench-show -f-dev -f-has-icu -f-has-llvm -f-use-gauge
 %ghc_lib_build
 
 %install
