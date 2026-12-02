@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-awscrt
-Version:        0.38.0
+Version:        0.38.1
 Release:        0
 Summary:        A common runtime for AWS Python projects
 License:        Apache-2.0
@@ -26,35 +26,35 @@ URL:            https://github.com/awslabs/aws-crt-python
 Source:         %{url}/archive/v%{version}.tar.gz#/awscrt-%{version}.tar.gz
 # PATCH-FIX-OPENSUSE skip-test-requiring-network.patch nforro@redhat.com -- one test requires internet connection, skip it
 Patch:          skip-test-requiring-network.patch
-BuildRequires:  python-rpm-macros
-BuildRequires:  cmake(aws-c-auth)
-BuildRequires:  cmake(aws-c-cal)
-BuildRequires:  cmake(aws-checksums)
-BuildRequires:  cmake(aws-c-common)
-BuildRequires:  cmake(aws-c-compression)
-BuildRequires:  cmake(aws-c-event-stream)
-BuildRequires:  cmake(aws-c-http)
-BuildRequires:  cmake(aws-c-mqtt)
-BuildRequires:  cmake(aws-c-io)
-BuildRequires:  cmake(aws-c-s3)
-BuildRequires:  cmake(aws-c-sdkutils)
-BuildRequires:  cmake(s2n)
+# PATCH-FIX-OPENSUSE fix-put-response-content-length.patch jbaier@suse.com -- local test server answers PUT without Content-Length, which hangs with aws-c-http >= 1.3.1
+Patch1:         fix-put-response-content-length.patch
+BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
-BuildRequires:  %{python_module wheel}
-BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module websockets}
+BuildRequires:  %{python_module wheel}
+BuildRequires:  ca-certificates-mozilla
 BuildRequires:  fdupes
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  openssl-devel
-BuildRequires:  ca-certificates-mozilla
-
+BuildRequires:  python-rpm-macros
+BuildRequires:  cmake(aws-c-auth)
+BuildRequires:  cmake(aws-c-cal)
+BuildRequires:  cmake(aws-c-common)
+BuildRequires:  cmake(aws-c-compression)
+BuildRequires:  cmake(aws-c-event-stream)
+BuildRequires:  cmake(aws-c-http)
+BuildRequires:  cmake(aws-c-io)
+BuildRequires:  cmake(aws-c-mqtt)
+BuildRequires:  cmake(aws-c-s3)
+BuildRequires:  cmake(aws-c-sdkutils)
+BuildRequires:  cmake(aws-checksums)
+BuildRequires:  cmake(s2n)
 %python_subpackages
 
 %description
 A common runtime for AWS Python projects
-
 
 %prep
 %autosetup -p1 -n aws-crt-python-%{version}
@@ -80,6 +80,4 @@ A common runtime for AWS Python projects
 %{python_sitearch}/awscrt
 %{python_sitearch}/awscrt-*-info
 
-
 %changelog
-
