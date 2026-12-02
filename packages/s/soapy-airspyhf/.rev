@@ -94,4 +94,12 @@ Supersedes SR 1374702.</comment>
     <comment>Update soapy-airspyhf to the 0.2.1 release tag (replaces the snapshot).</comment>
     <requestid>1384067</requestid>
   </revision>
+  <revision rev="3" vrev="2">
+    <srcmd5>7055c85a19eb6cecda26b723fead2fad</srcmd5>
+    <version>0.2.1</version>
+    <time>1796227567</time>
+    <user>anag_factory</user>
+    <comment>Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI</comment>
+    <requestid>1402296</requestid>
+  </revision>
 </revisionlist>
