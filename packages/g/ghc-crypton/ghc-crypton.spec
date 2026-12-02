@@ -97,6 +97,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
+%define cabal_configure_options -f-check_alignment -f-old_toolchain_inliner -f-support_sse -finteger-gmp -fsupport_aesni -fsupport_deepseq -fsupport_pclmuldq -fsupport_s2n_bignum -fuse_target_attributes
 %ghc_lib_build
 
 %install
