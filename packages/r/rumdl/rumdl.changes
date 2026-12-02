@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec 02 05:45:24 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.3.10:
+  * Fixed
+    - rules: handle MkDocs list indentation, figure IDs and pipe
+      prose (3000b21)
+    - config: accept hyphenated Azure and link modes and the MD025
+      title pattern alias (345d526)
+
+-------------------------------------------------------------------
 Sun Nov 29 06:17:07 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.3.9:
