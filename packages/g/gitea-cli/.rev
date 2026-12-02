@@ -119,4 +119,41 @@ suitable for local development and CI.</comment>
       edit --add-reviewer/--remove-reviewer and pr review</comment>
     <requestid>1401079</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>e29c4231e6df0fa71340d2fc5ddf8306</srcmd5>
+    <version>2.1.0</version>
+    <time>1796227608</time>
+    <user>anag_factory</user>
+    <comment>- Add fix-release-command-tree-after-run.patch: release the
+  command tree after Execute so that cobra's global flag
+  completion map does not retain it (fixes the OOM kill of the
+  internal/app test binary in %check on s390x).
+
+- update to 2.1.0:
+  gt 2.1.0 adds `gt skill` to install agent skills from
+  repositories, a persistent setting to turn off update
+  notifications and webhook names, and fixes many edge cases
+  found while testing against Gitea 28.
+  - Features
+    - `gt skill` (preview) installs agent skills (directories
+      with a `SKILL.md`) from a repository on any Gitea instance,
+      or a public repository on github.com, into the skills
+      directory of a coding agent such as GitHub Copilot,
+      Claude Code, Cursor or Codex. Like `gh skill`, it offers
+      `install`, `list`, `preview` and `update`, picks the agent
+      with `--agent` and the location with `--scope project|user`
+      or `--dir`. Installed skills record where they came from,
+      and `gt skill update` refuses a repository whose ID
+      changed, so a re-registered name is not trusted. As with
+      `gh skill`, the command is a preview and not covered by the
+      compatibility promise #59.
+    - `gt config set update_notifier disabled` turns the release
+      check off for good, without `GITEA_CLI_NO_UPDATE_NOTIFIER`
+      in the shell profile. The environment variable keeps
+      working and shows as the source in `gt config get
+      update_notifier --show-source` #134.
+    - `gt webhook create` and `gt webhook edit` take `--name`;
+      `--name=` clears it #136.</comment>
+    <requestid>1402381</requestid>
+  </revision>
 </revisionlist>

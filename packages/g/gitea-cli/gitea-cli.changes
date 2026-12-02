@@ -1,4 +1,99 @@
 -------------------------------------------------------------------
+Wed Dec  2 11:00:07 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add fix-release-command-tree-after-run.patch: release the
+  command tree after Execute so that cobra's global flag
+  completion map does not retain it (fixes the OOM kill of the
+  internal/app test binary in %check on s390x).
+
+-------------------------------------------------------------------
+Tue Dec  1 23:22:46 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- update to 2.1.0:
+  gt 2.1.0 adds `gt skill` to install agent skills from
+  repositories, a persistent setting to turn off update
+  notifications and webhook names, and fixes many edge cases
+  found while testing against Gitea 28.
+  - Features
+    - `gt skill` (preview) installs agent skills (directories
+      with a `SKILL.md`) from a repository on any Gitea instance,
+      or a public repository on github.com, into the skills
+      directory of a coding agent such as GitHub Copilot,
+      Claude Code, Cursor or Codex. Like `gh skill`, it offers
+      `install`, `list`, `preview` and `update`, picks the agent
+      with `--agent` and the location with `--scope project|user`
+      or `--dir`. Installed skills record where they came from,
+      and `gt skill update` refuses a repository whose ID
+      changed, so a re-registered name is not trusted. As with
+      `gh skill`, the command is a preview and not covered by the
+      compatibility promise #59.
+    - `gt config set update_notifier disabled` turns the release
+      check off for good, without `GITEA_CLI_NO_UPDATE_NOTIFIER`
+      in the shell profile. The environment variable keeps
+      working and shows as the source in `gt config get
+      update_notifier --show-source` #134.
+    - `gt webhook create` and `gt webhook edit` take `--name`;
+      `--name=` clears it #136.
+  - Fixes
+    - `gt auth login` waits for the browser to receive the OAuth
+      callback response before shutting down the callback server,
+      which fixes intermittent EOF errors in the browser #130.
+    - `--dry-run` shows boolean fields such as
+      `must_change_password` instead of `[REDACTED]`, and a
+      secret shorter than 8 characters is no longer redacted
+      inside words such as \"password\" or in URLs #137.
+    - `gt commit list` lists no commits for an empty repository
+      instead of a raw HTTP 409, and for a `--path` that no
+      commit changed instead of blaming the ref; it names a
+      missing ref. `gt commit compare` refuses extra `...`
+      segments before any request #137.
+    - `gt pr create` no longer pushes a head branch that is
+      behind its remote copy, and refuses your own login as
+      reviewer and an empty `--title` before creating the pull
+      request #137.
+    - `gt pr edit` refuses the head branch as the new base,
+      `gt pr merge` refuses `--subject` and `--body` for
+      rebase and fast-forward-only merges, `gt pr review
+      resolve`/`unresolve` check that the comment belongs to
+      the pull request, `gt pr checkout` reuses the branch of
+      an earlier checkout once the head branch is deleted, and
+      `gt pr list` fails on an unknown `--assignee` instead of
+      listing nothing #137.
+    - `gt browse` refuses issue number 0, `gt repo create`
+      refuses `/NAME` without an owner, `branch delete` and `tag
+      delete` refuse a name given twice, `tag create` says when
+      the repository is empty, and `branch protect --dry-run`
+      shows the update the real run sends for an existing rule
+      #137.
+    - `gt release edit` refuses a new target for a published
+      release whose tag exists, which Gitea would not move, and
+      `gt run download` refuses artifact entries that differ only
+      in case before extracting #137.
+    - `gt admin org create` applies
+      `--repo-admins-can-change-team-access`, which the admin
+      endpoint ignores #137.
+    - `gt doctor` warns instead of failing for a `GITEA_TOKEN`
+      without `read:user` #137.
+    - `gt api` keeps an error response in `--output-file`,
+      and exits 1 for an unreadable `-F @file` as it does for
+      `--input` #137.
+    - `gt repo list` no longer shows a repository on two pages
+      when the server hides counted items, and an empty page past
+      the first is named instead of reported as an empty list
+      #137.
+    - Smaller fixes to usage errors and help text: `issue move`
+      names the missing argument, the help of `label create
+      --archived` and `label edit --archived` says what it
+      does, `notification mark-read --all --dry-run` no longer
+      reports no matches, `config` asks for `HOST/OWNER` when an
+      extension owner is only an instance URL, `schema` tells a
+      command whose JSON fields vary from one without JSON, and
+      `search` checks its flags before looking up the account
+      #137.
+- Remove upstreamed patch:
+  - oauth-callback-graceful-shutdown.patch
+
+-------------------------------------------------------------------
 Thu Nov 19 10:28:21 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Add oauth-callback-graceful-shutdown.patch: shut down the OAuth

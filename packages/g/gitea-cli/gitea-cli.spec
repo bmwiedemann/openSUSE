@@ -16,16 +16,17 @@
 #
 
 Name:           gitea-cli
-Version:        2.0.0
+Version:        2.1.0
 Release:        0
 Summary:        Command-line client for Gitea
 License:        MIT
 URL:            https://gitea.com/gitea/cli
 Source0:        https://gitea.com/gitea/cli/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
-# PATCH-FIX-UPSTREAM oauth-callback-graceful-shutdown.patch mcepl@cepl.eu
-# Let the OAuth callback response finish before closing its server
-Patch0:         oauth-callback-graceful-shutdown.patch
+# PATCH-FIX-UPSTREAM fix-release-command-tree-after-run.patch mcepl@cepl.eu
+# Release the command tree after Execute so that cobra's global
+# completion map cannot retain it (OOM in %%check on s390x)
+Patch0:         fix-release-command-tree-after-run.patch
 BuildRequires:  git-core
 BuildRequires:  golang(API) >= 1.27
 BuildRequires:  golang-packaging

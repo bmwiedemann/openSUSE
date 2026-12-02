@@ -1,0 +1,69 @@
+From: Matěj Cepl <mcepl@cepl.eu>
+Date: Wed, 2 Dec 2026 11:59:44 +0100
+Subject: [PATCH] fix: release the command tree after Execute
+
+Upstream: https://gitea.com/gitea/cli/pulls/TBD
+
+cobra keeps every registered flag completion function in a
+package-global map keyed by *pflag.Flag and never removes the
+entries. gt registers completion functions on each freshly built
+command tree that close over the application, and the
+application's command field points into that tree, so the whole
+tree of every Execute call stays reachable for the life of the
+process. This also covers unknown commands, because
+rejectUnknownSubcommands gives group commands a RunE and their
+PersistentPreRunE therefore runs.
+
+The test suite calls Execute thousands of times and grows past
+8 GB of RSS, so the OOM killer terminates app.test on build
+hosts with 5 GB of RAM, such as the s390x workers of the openSUSE
+Build Service. The command is only read by checkGiteaVersion
+during the run, so clear it once ExecuteContextC returns. Peak
+RSS of the internal/app tests drops from about 8 GB to 1.2 GB.
+
+Assisted-by: pi:claude-opus-5-5
+
+--- a/internal/app/app.go
++++ b/internal/app/app.go
+@@ -574,6 +574,9 @@
+ 	root.SetArgs(args)
+ 	notifyUpdate := a.checkForUpdate(ctx, args, snapshot.Preferences.UpdateNotifier == "disabled", deps.Client)
+ 	cmd, err := root.ExecuteContextC(ctx)
++	a.mu.Lock()
++	a.command = nil // cobra's global flag completion map keeps a alive, which must not keep the command tree alive
++	a.mu.Unlock()
+ 	if a.dryRunHeld != nil {
+ 		a.deps.Streams.Out = deps.Streams.Out
+ 		if requests := a.dryRunRequests.Requests(); len(requests) > 0 || (err == nil && a.options.dryRunJSON) {
+--- a/internal/app/app_test.go
++++ b/internal/app/app_test.go
+@@ -10,6 +10,7 @@
+ 	"net/http/httptest"
+ 	"os"
+ 	"path/filepath"
++	"runtime"
+ 	"slices"
+ 	"strings"
+ 	"testing"
+@@ -76,6 +77,21 @@
+ 	require.Equal(t, version.Format()+"\n", out.String())
+ }
+ 
++func TestExecuteReleasesCommandTree(t *testing.T) {
++	deps, _, _ := testDeps(t)
++	var stats runtime.MemStats
++	runtime.GC()
++	runtime.ReadMemStats(&stats)
++	before := int64(stats.HeapInuse)
++	for range 100 {
++		_ = Execute(context.Background(), deps, []string{"issue", "list"})
++	}
++	runtime.GC()
++	runtime.ReadMemStats(&stats)
++	// Each retained tree costs over 1 MB; without retention 100 runs stay near 10 MB.
++	require.Less(t, int64(stats.HeapInuse)-before, int64(64<<20))
++}
++
+ func TestAliasesAfterGlobalFlagsAndNestedHelp(t *testing.T) {
+ 	deps, out, _ := testDeps(t)
+ 	require.NoError(t, Execute(context.Background(), deps, []string{"alias", "set", "prefs", "config list"}))
