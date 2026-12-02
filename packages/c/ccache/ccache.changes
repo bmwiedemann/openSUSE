@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:51:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 4.14.4
+  * Fix stale direct mode hits from headers under indented MSVC
+    include directives
+  * Fix false hits on changed macros in MSVC precompiled headers
+  * Fall back to the compiler for options producing or consuming
+    C++20 modules and for MSVC /dynamicdeopt
+  * Fix -v reporting include search paths from earlier compilations
+  * Preserve hyperlinks in GCC diagnostics
+  * Fix preprocessing with prefix_command_cpp and multiple -arch
+  * Fix compiler identification when used as launcher via symlink
+  * Fall back to the compiler when DEPENDENCIES_OUTPUT,
+    SUNPRO_DEPENDENCIES, CL or _CL_ are set
+  * Fix /dev/null handling on cache hits with file_clone
+    or hard_link
+  * Harden cache writes, result serialization and timestamp
+    handling
+  * Test suite and Windows reliability improvements
+
+-------------------------------------------------------------------
 Mon Nov  9 08:23:25 UTC 2026 - Jiri Slaby <jslaby@suse.cz>
 
 - Update to 4.14.3

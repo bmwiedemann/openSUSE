@@ -30,7 +30,7 @@
 %bcond_with test
 %endif
 Name:           ccache
-Version:        4.14.3
+Version:        4.14.4
 Release:        0
 Summary:        A Fast C/C++ Compiler Cache
 License:        GPL-3.0-or-later
@@ -65,7 +65,7 @@ BuildRequires:  gcc11-c++
 BuildRequires:  pkgconfig(hiredis) >= 0.13.3
 %endif
 %if %{with test}
-BuildRequires:  doctest-devel >= 2.4.6
+BuildRequires:  pkgconfig(doctest) >= 2.4.6
 %endif
 
 %description

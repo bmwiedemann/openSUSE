@@ -1020,4 +1020,28 @@ Merged into the devel project as jirislaby/d-t-b-ccache PR #2.</comment>
     cache hard linking</comment>
     <requestid>1396269</requestid>
   </revision>
+  <revision rev="92" vrev="1">
+    <srcmd5>d39d78f805e63c76d8354ce8f712d57f</srcmd5>
+    <version>4.14.4</version>
+    <time>1796227144</time>
+    <user>anag_factory</user>
+    <comment>- Update to 4.14.4
+  * Fix stale direct mode hits from headers under indented MSVC
+    include directives
+  * Fix false hits on changed macros in MSVC precompiled headers
+  * Fall back to the compiler for options producing or consuming
+    C++20 modules and for MSVC /dynamicdeopt
+  * Fix -v reporting include search paths from earlier compilations
+  * Preserve hyperlinks in GCC diagnostics
+  * Fix preprocessing with prefix_command_cpp and multiple -arch
+  * Fix compiler identification when used as launcher via symlink
+  * Fall back to the compiler when DEPENDENCIES_OUTPUT,
+    SUNPRO_DEPENDENCIES, CL or _CL_ are set
+  * Fix /dev/null handling on cache hits with file_clone
+    or hard_link
+  * Harden cache writes, result serialization and timestamp
+    handling
+  * Test suite and Windows reliability improvements</comment>
+    <requestid>1401874</requestid>
+  </revision>
 </revisionlist>
