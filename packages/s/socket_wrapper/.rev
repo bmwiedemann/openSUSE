@@ -300,4 +300,16 @@ Note: socket_wrapper fails if built on 'lamb'</comment>
 </comment>
     <requestid>1321694</requestid>
   </revision>
+  <revision rev="31" vrev="1">
+    <srcmd5>b0da7fc5852001c8ae725bb038b74f3d</srcmd5>
+    <version>1.5.3</version>
+    <time>1796227140</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.5.3
+  * Test for UDP broadcast
+  * Raised the maximum of wrapped interfaces from 64 to 128
+  * Scan the socket directory only once per broadcast
+</comment>
+    <requestid>1401837</requestid>
+  </revision>
 </revisionlist>

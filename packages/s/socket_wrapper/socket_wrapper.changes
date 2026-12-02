@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec  1 08:45:18 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Update to version 1.5.3
+  * Test for UDP broadcast
+  * Raised the maximum of wrapped interfaces from 64 to 128
+  * Scan the socket directory only once per broadcast
+
+-------------------------------------------------------------------
 Tue Dec  9 09:11:43 UTC 2025 - Andreas Schneider <asn@cryptomilk.org>
 
 - Update to version 1.5.2
