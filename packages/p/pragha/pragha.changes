@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:50:42 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
+
+- Only BuildRequire: pkgconfig(libclastfm) on Slowroll or
+  Tumbleweed; Leap doesn't provide the required packages.
+
+-------------------------------------------------------------------
 Thu Sep 18 13:18:21 UTC 2025 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Drop rygel-devel BuildRequires, what pragha checks for is

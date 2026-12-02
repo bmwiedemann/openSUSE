@@ -1,7 +1,7 @@
 #
 # spec file for package pragha
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -48,7 +48,9 @@ BuildRequires:  pkgconfig(keybinder-3.0)
 BuildRequires:  pkgconfig(libcddb)
 BuildRequires:  pkgconfig(libcdio)
 BuildRequires:  pkgconfig(libcdio_paranoia) >= 0.90
+%if 0%{?suse_version} >= 1699
 BuildRequires:  pkgconfig(libclastfm) >= 0.5
+%endif
 BuildRequires:  pkgconfig(libglyr)
 BuildRequires:  pkgconfig(libmtp)
 BuildRequires:  pkgconfig(libnotify)
