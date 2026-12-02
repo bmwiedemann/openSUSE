@@ -1,4 +1,73 @@
 -------------------------------------------------------------------
+Tue Dec  1 18:00:37 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 13.3.0 
+  - features
+    - PR: feat: use node:22-bookworm in forgejo-runner exec by
+      default rather than 20-bullseye
+  - bug fixes
+    - PR: fix: prevent the usage of unsanitized user data in step
+      script path names
+    - PR: fix: prevent extremely large expression parsing through
+      actionlint
+    - PR: fix: update lxc-helpers to v1.1.5
+    - PR: fix(plugin): remove custom dialer for unix sockets
+    - PR: fix: workaround lxc sudo bug
+    - PR: fix: exponential growth in the runner's secret-mask list
+      w/ composite actions
+    - PR: fix: set container daemon socket to "-" if the default
+      socket is not available
+  - other
+    - PR: chore: exempt cascading-pr from "AI" compliance check
+    - PR: test: fix flakyness in tests
+    - PR: Update go.opentelemetry.io/otel (indirect) to v1.47.0
+      [SECURITY]
+    - PR: Update golang.org/x/net (indirect) to v0.62.0 [SECURITY]
+    - PR: Update https://data.forgejo.org/actions/setup-forgejo
+      action to v3.2.9
+    - PR: Update go toolchain directive to v1.26.11 [SECURITY]
+    - PR: Update https://data.forgejo.org/actions/cascading-pr
+      action to v2.5.0
+
+-------------------------------------------------------------------
+Thu Nov 19 15:50:13 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 13.2.2
+  - bug fixes
+    - PR: fix: isolate cache writes of pull request triggered
+      reusable workflows
+    - PR: fix: update lxc-helpers to v1.1.4
+    - PR: fix(ci): install pre-commit via apt
+  - other
+    - PR: test: make linuxBind tests pass on machines with SELinux
+
+-------------------------------------------------------------------
+Thu Oct 29 22:34:20 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 13.2.1
+  - PR: Update dependency buildx to v0.37.2
+  - PR: Update module github.com/moby/moby/client to v0.6.1
+  - PR: Update module github.com/docker/cli to v29.8.2+incompatible
+  - PR: Update dependency forgejo-runner-service-yq to v4.54.1
+  - PR: chore: workaround intermittent docker error on
+    multiplatform tests
+  - PR: chore: upgrade test environment from bookworm -> trixie
+  - PR: Update module
+    github.com/golangci/golangci-lint/v2/cmd/golangci-lint to
+    v2.14.0
+  - PR: chore: require AI Agreement conformance statement for PRs
+  - PR: Update module golang.org/x/time to v0.16.0
+  - PR: Update module google.golang.org/grpc to v1.84.0
+  - PR: Update
+    https://data.forgejo.org/forgejo/forgejo-build-publish action
+    to v5.8.0
+  - PR: Update https://data.forgejo.org/actions/setup-forgejo
+    action to v3.2.6
+  - PR: Update module github.com/vektra/mockery/v3 to v3.8.0
+  - PR: Update forgejo-runner to v13.2.0
+  - PR: Update module golang.org/x/term to v0.46.0
+
+-------------------------------------------------------------------
 Sat Sep 19 00:17:31 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 13.2.0

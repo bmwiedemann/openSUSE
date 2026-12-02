@@ -730,4 +730,41 @@
     <comment>1</comment>
     <requestid>1379587</requestid>
   </revision>
+  <revision rev="54" vrev="1">
+    <srcmd5>798185a6d15a08d4831c757e8f08d7a3</srcmd5>
+    <version>13.3.0</version>
+    <time>1796227507</time>
+    <user>anag_factory</user>
+    <comment>- Update to 13.3.0 
+  - features
+    - PR: feat: use node:22-bookworm in forgejo-runner exec by
+      default rather than 20-bullseye
+  - bug fixes
+    - PR: fix: prevent the usage of unsanitized user data in step
+      script path names
+    - PR: fix: prevent extremely large expression parsing through
+      actionlint
+    - PR: fix: update lxc-helpers to v1.1.5
+    - PR: fix(plugin): remove custom dialer for unix sockets
+    - PR: fix: workaround lxc sudo bug
+    - PR: fix: exponential growth in the runner's secret-mask list
+      w/ composite actions
+    - PR: fix: set container daemon socket to &quot;-&quot; if the default
+      socket is not available
+  - other
+    - PR: chore: exempt cascading-pr from &quot;AI&quot; compliance check
+    - PR: test: fix flakyness in tests
+    - PR: Update go.opentelemetry.io/otel (indirect) to v1.47.0
+      [SECURITY]
+    - PR: Update golang.org/x/net (indirect) to v0.62.0 [SECURITY]
+    - PR: Update https://data.forgejo.org/actions/setup-forgejo
+      action to v3.2.9
+    - PR: Update go toolchain directive to v1.26.11 [SECURITY]
+    - PR: Update https://data.forgejo.org/actions/cascading-pr
+      action to v2.5.0
+
+- Update to 13.2.2
+  - bug fixes (forwarded request 1402104 from darix)</comment>
+    <requestid>1402136</requestid>
+  </revision>
 </revisionlist>
