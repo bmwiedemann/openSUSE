@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:12:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 3.4.12 (3.x maintenance release with
+  security and bug fixes, no API or dependency changes):
+  * Quote tool names and descriptions safely in generated
+    SKILL.md files
+  * Keep provider required_scopes when a custom token verifier
+    is passed
+  * OAuth clients with a pre-registered client_id can pass
+    issuer so credentials are only sent to that authorization
+    server
+- Switch from update-alternatives to libalternatives
+
+-------------------------------------------------------------------
 Sun Oct 25 20:32:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.4.11 (3.x maintenance release):

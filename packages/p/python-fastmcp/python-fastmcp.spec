@@ -16,8 +16,13 @@
 #
 
 
+%if 0%{?suse_version} > 1500
+%bcond_without libalternatives
+%else
+%bcond_with libalternatives
+%endif
 Name:           python-fastmcp
-Version:        3.4.11
+Version:        3.4.12
 Release:        0
 Summary:        The fast, Pythonic way to build MCP servers and clients
 License:        Apache-2.0
@@ -61,6 +66,9 @@ BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 Requires:       %{python_flavor}-fastmcp-slim = %{version}
 BuildArch:      noarch
+%if %{with libalternatives}
+BuildRequires:  alts
+%endif
 %python_subpackages
 
 %description
@@ -101,8 +109,12 @@ Requires:       python-uncalled-for >= 0.2.0
 Requires:       python-uvicorn >= 0.35
 Requires:       python-watchfiles >= 1.0.0
 Requires:       python-websockets >= 15.0.1
+%if %{with libalternatives}
+Requires:       alts
+%else
 Requires(post): update-alternatives
 Requires(postun): update-alternatives
+%endif
 
 %description slim
 FastMCP is the fast, Pythonic way to build Model Context Protocol (MCP)
@@ -115,8 +127,12 @@ Summary:        Stdio bridge for remote MCP servers
 Requires:       %{python_flavor}-fastmcp-slim = %{version}
 # imported directly by fastmcp_remote.cli, not just pulled in via fastmcp-slim
 Requires:       python-anyio
+%if %{with libalternatives}
+Requires:       alts
+%else
 Requires(post): update-alternatives
 Requires(postun): update-alternatives
+%endif
 
 %description remote
 fastmcp-remote is FastMCP's standalone stdio bridge for remote MCP servers.
@@ -168,11 +184,17 @@ popd
 %postun slim
 %python_uninstall_alternative fastmcp
 
+%pre slim
+%python_libalternatives_reset_alternative fastmcp
+
 %post remote
 %python_install_alternative fastmcp-remote
 
 %postun remote
 %python_uninstall_alternative fastmcp-remote
+
+%pre remote
+%python_libalternatives_reset_alternative fastmcp-remote
 
 %files %{python_files}
 %license LICENSE

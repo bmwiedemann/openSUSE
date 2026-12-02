@@ -107,4 +107,12 @@ no-dependency-on python-base false positives). source_validator clean.</comment>
     <comment>Update python-fastmcp to 3.4.11.</comment>
     <requestid>1392565</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>aa512145c5e007b36779ccbca0af7bed</srcmd5>
+    <version>3.4.12</version>
+    <time>1796227615</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1402378</requestid>
+  </revision>
 </revisionlist>
