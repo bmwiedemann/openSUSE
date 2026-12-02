@@ -1,4 +1,361 @@
 -------------------------------------------------------------------
+Sun Nov 29 11:26:28 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 1.0.84:
+  * General
+    - test(server): add regression test for Service targetPort
+      copied into container port name (#24549)
+    - [Server] Guard unchecked registryManager nil pointer
+      dereferences, nil logger panics, and missing content-type
+      headers in GetSMPServiceMeshes (#23871)
+    - [Server] Guard nil provider and nil request body in
+      CloneMesheryFilterHandler (#23626)
+    - [Server] Preserve non-404 retry errors after resolving
+      Grafana datasource names in QueryRange (#24443)
+    - [Server] Sanitize the design name used as the OCI image name
+      (#24444)
+    - [Server] Optimize planner graph in-degree calculation and
+      cycle detection (#24406)
+    - [Server] Require matching cluster CA trust in trusted-context
+      exemption (#24365)
+    - fix(server): normalize null events and countBySeverityLevel
+      in GetEvents (#24133)
+    - [Server] Treat zero CredentialID as anonymous in Prometheus
+      and Grafana telemetry handlers (#24322)
+    - [server] Fix stack-copy value drop of KubernetesServerID in
+      DiscoverAction and stale FSM context on kubeconfig re-import
+      (#24278)
+    - fix(server): return 400 for malformed JSON on workspace and
+      user preference endpoints (#23788)
+    - [Server] Add security edge cases and remove redundant tests
+      for SanitizeOrderInput (#24253)
+    - [Server] Bound concurrent visitor execution in parallel
+      process planner (#24272)
+    - fix(server): record kubeconfig discovery errors only for
+      selected contexts (#24235)
+    - [Server] Guard planner Queue.Dequeue against empty-queue
+      panic and fix RWMutex read locks (#24137)
+    - fix(server): harden provider package download and atomic
+      extraction (#23574)
+    - [Server] Guard planner queue dequeue against empty slice
+      panic (#24177)
+    - fix(server): guard filter and catalog handlers against nil
+      pointer dereferences on JSON null body (#24052)
+    - [Server] Disjoin relationship invalidation check to allow
+      deletion of semantically invalid relationships (#24091)
+      (#24092)
+  * Meshery CLI
+    - docs(mesheryctl): update workspace command Long description
+      and Examples (#22757)
+    - fix(mesheryctl): validate positional arguments and trim
+      whitespace in model build (#24552)
+    - [mesheryctl] Enforce exact argument validation and guard
+      whitespace in design deploy (#24513)
+    - [mesheryctl] Standardize timestamp formatting in
+      organization, environment, and workspace list commands
+      (#24497)
+    - fix(mesheryctl): enforce exact positional argument validation
+      in system dashboard (#24238)
+    - fix(mesheryctl): reject positional arguments and trim file
+      flag in design import (#24499)
+    - fix(mesheryctl): allow istio-vet for Istio regardless of
+      adapter location (#24529)
+    - [mesheryctl] Enforce exact argument validation in version
+      (#24102)
+    - test(mesheryctl): verify adapter validate request payload and
+      sync call count (#24361)
+    - [mesheryctl] Fix stale config used by system reset (#24459)
+    - [mesheryctl] Show required model name in model export
+      synopsis (#24458)
+    - fix(mesheryctl): reject unexpected positional arguments in
+      system status (#24442)
+    - [mesheryctl] Support generic remote URLs in design delete
+      (#23593)
+    - fix(mesheryctl): remove duplicate word from context switch
+      help (#24113)
+    - [mesheryctl] Support generic remote URLs in design apply
+      (#23252)
+    - [mesheryctl] Check the selected context in IsMesheryRunning
+      (#24409)
+    - fix(mesheryctl): validate pagination flags in environment and
+      organization list commands (#24354)
+    - fix(mesheryctl): clarify token name usage (#24371)
+    - [mesheryctl] Verify HTTP status code and use SafeClose in
+      version command (#24306) (#24308)
+    - [mesheryctl] Enforce maximum positional argument bounds in
+      system context view (#24057)
+    - [mesheryctl] Guard Kubernetes version parsing against slice
+      bounds panic and nil dereference (#24280)
+    - [mesheryctl] Enforce exact argument validation in system
+      restart and stop (#24152)
+    - [mesheryctl] Enforce exact argument validation in system
+      check (#24169)
+    - [mesheryctl] Enforce exact argument validation in system
+      start (#24271)
+    - [mesheryctl] Add configurable --pagesize flag to perf profile
+      and perf result (#23320)
+    - [mesheryctl] Add testGroup Allure traceability tokens to
+      workspace BATS test suite (#24251)
+    - [mesheryctl] Guard deployment version parsing against slice
+      bounds panic (#24241)
+    - fix(server): report Kubernetes import outcomes in the
+      connection wizard and skip exec contexts in uploads (#23852)
+    - test(mesheryctl): add unit tests for adapter validate
+      (#24215)
+    - test(mesheryctl): add unit tests for mesheryctl version
+      command (#24116)
+    - [mesheryctl] Display Meshery endpoint in system status for
+      Docker deployments (#24146)
+    - [mesheryctl] Update model init synopsis to include required
+      model-name argument (#24181)
+    - [mesheryctl] Verify HTTP status code and use SafeClose in
+      GetLatestVersionForMesheryctl (#24123) (#24124)
+    - [mesheryctl] Support deleting performance profiles by UUID
+      (#24173)
+    - test(mesheryctl): add table-driven tests for system update
+      and delete argument validation (#24165)
+    - [mesheryctl] Validate fetched connection on view by UUID
+      (#24138)
+    - [mesheryctl] Prevent index out of range panic in
+      FindClosestArg on empty args (#24132)
+  * Maintenance
+    - fix(docs): publish docs.meshery.io under the Pages size limit
+      and move previews to meshery/docs-preview (#23341)
+    - [CI] Default DISCOURSE_URL to HTTPS and strip trailing
+      slashes in fetch_meeting_minutes.sh (#24504)
+    - [Docs] Fix DCO sign-off links to removed CONTRIBUTING.md
+      sections (#24286)
+    - [mesheryctl] Add testGroup Allure traceability tokens to
+      workspace BATS test suite (#24251)
+    - [CI] Honor docs, website, and CI exemptions in the
+      no-mistakes gate (#24222)
+    - chore: accept individual DCO remediation commits (#24210)
+    - fix(ui): reset selected model when category changes (#24095)
+  * Documentation
+    - [Docs] Fix typos and grammatical phrasing in Policies and
+      Relationships guides (#24540)
+    - [Docs] Add copy buttons to REST API endpoint URLs and bare
+      pre blocks (#24573)
+    - fix(docs): publish docs.meshery.io under the Pages size limit
+      and move previews to meshery/docs-preview (#23341)
+    - [Docs] Fix broken ref links to creating a Meshery design
+      guide (#24555)
+    - [Docs] Add newcomers attendance for Mella (week of
+      11-26-2026) (#24547)
+    - [Docs] Link Broker and MeshSync CRD definitions from the
+      Operator CRDs reference (#24548)
+    - docs(clipboard): add copy button to all standard Hugo fenced
+      code blocks (#24505)
+    - [Docs] Fix typos and table alignment in Providers and Docs
+      Structure guides (#24515)
+    - [Docs] Trim whitespace in docs search query before loading
+      search index (#24514)
+    - [Docs] Fix invalid rgba typo in --brand-color-secondary-50
+      (#24460)
+    - fix(server): guard nil handlers and propagate structured
+      errors in profile persister (#23657)
+    - [Docs] Fix missing comma in contributing-adapters guide
+      (#24466)
+    - [mesheryctl] Show required model name in model export
+      synopsis (#24458)
+    - [Docs] Clarify Linux ISO step in Hyper-V instructions
+      (#24439)
+    - [Docs] Replace dead Hyper-V link in Windows contributing
+      guide (#24434)
+    - fix(mesheryctl): remove duplicate word from context switch
+      help (#24113)
+    - [Docs] Add Permissions Spreadsheet links to Authorization
+      page (#24372) (#24397)
+    - docs(build): verify Dart Sass speaks embedded protocol in
+      check-deps (#24399)
+    - fix(mesheryctl): clarify token name usage (#24371)
+    - [Server] Parse POLICY_EVAL_TIMEOUT as a Go duration, not
+      nanoseconds (#24335)
+    - [Docs] Fix DCO sign-off links to removed CONTRIBUTING.md
+      sections (#24286)
+    - docs: add OCI registry push and pull examples (#24275)
+    - [mesheryctl] Add configurable --pagesize flag to perf profile
+      and perf result (#23320)
+    - fix(server): report Kubernetes import outcomes in the
+      connection wizard and skip exec contexts in uploads (#23852)
+    - fix(server): reject exec, auth-provider and file-path
+      Kubernetes credentials (#24233)
+    - fix(server): reject file-path credentials in uploaded
+      kubeconfigs (#24230)
+    - [CI] Honor docs, website, and CI exemptions in the
+      no-mistakes gate (#24222)
+    - docs: fix outdated adapter contributing link (#24199)
+    - chore: accept individual DCO remediation commits (#24210)
+    - [Server] Check selector model in Rego mutator-based
+      relationship identification. (#24071)
+    - [mesheryctl] Update model init synopsis to include required
+      model-name argument (#24181)
+    - [Docs] Fix the adapter template link in
+      contributing-adapters.md (#24202)
+    - [Server] Change the UI HTML ETag when the HTML file changes
+      (#23982)
+    - [Docs] Update stale UI file paths in extensibility/ui.md
+      (#24172)
+    - fix(server): sanitize system database ordering parameters
+      (#24078)
+    - fix(ui): reset selected model when category changes (#24095)
+    - [Docs] Add language tags to untagged code fences (#24119)
+- update to 1.0.83:
+  * General
+    - fix(server): compare core semver so kanvas builds are not
+      flagged outdated (#24110)
+    - [Server] Introduce DataLoader in Addons GraphQL resolvers to
+      eliminate sequential N+1 database queries (#24063)
+    - [Server] Decouple Provider God Node in GraphQL resolvers and
+      handlers using targeted micro-interfaces (#24008)
+    - [Server] Assert JSON response envelope and error codes in
+      workspace handler tests (#24003)
+    - [Server] Validate connectionId and reject zero-UUID in
+      controller status handlers (#23996)
+    - [Models] Re-apply relationship selector names reverted by the
+      model sync (#23986)
+    - [Tests] Assert credential response payload and MeshKit 404
+      error envelope in GetUserCredentialByID handler tests
+      (#23966)
+    - [Server] Remove stale TODOs and dead commented code in
+      meshmodel core register.go (#23953)
+    - [Server] Secure multi-pattern delete handler and bound
+      request payload (#23928)
+    - [Server] Stop copying the component schema into every
+      MeshSync resource row (#23910)
+    - [Server] Wait for the MeshSync events subscription before Run
+      returns (#23892)
+  * Meshery CLI
+    - [Docs] Fix broken image references and shortcode paths in
+      documentation (#24115)
+    - [mesheryctl] Fix model build validation with root-level files
+      (#24096)
+    - [mesheryctl] Migrate live WriteTokenFile tests and remove
+      orphaned legacy files (#24097)
+    - [mesheryctl] Guard nil environment page and fallback empty
+      description in environment list (#23947)
+    - fix(mesheryctl): harden logout token handling (#23934)
+    - [mesheryctl] Guard nil workspace page and lookup responses in
+      workspace list and view (#23950)
+    - fix(mesheryctl): reject blank workspace and environment names
+      (#23941)
+    - [mesheryctl] Guard nil responses in model and component list
+      commands (#23948)
+  * Maintenance
+    - [CI] Require a green no-mistakes run before merging code pull
+      requests (#23831)
+  * Documentation
+    - [Docs] Fix broken image references and shortcode paths in
+      documentation (#24115)
+    - [mesheryctl] Fix model build validation with root-level files
+      (#24096)
+    - fix(ui): upgrade Sistent to v0.24.3 (#23994)
+    - [Docs] Add human-contributor onboarding guide for No-Mistakes
+      quality gate (#24081)
+    - [Docs] Remove non-existent mesheryctl policy command from
+      policies page (#24075)
+    - [Server] Recover from planner parallel process panics to
+      prevent channel starvation deadlocks (#24031)
+    - fix(mesheryctl): harden logout token handling (#23934)
+    - [Server] Persist and validate design version on create and
+      import (#23961)
+    - fix(server): contain panics in HTTP handlers and
+      auto-registration (#23988)
+    - fix: keep mobile sidebar open when expanding nested sections
+      (#23960)
+    - [Docs] Restore vertical spacing between header and
+      breadcrumbs (#23942)
+    - [Docs] Fix 404 error and navigation in documentation version
+      selector (#23931)
+    - [Docs] Correct deployment-mode precedence and describe the
+      shipped controllers UI (#23695)
+    - [Docs] Name the UserPrefs extension point by its key,
+      userPrefs (#23693)
+    - [Server] Use INSTANCE_ID from the environment instead of
+      panicking at boot (#23919)
+    - [Server] Drop the unread MeshSync subscription from
+      SubscribeToBroker (#23889)
+    - [CI] Require a green no-mistakes run before merging code pull
+      requests (#23831)
+- update to 1.0.82:
+  * General
+    - Revert "[Server] Prevent MeshSync cache loss when the resync
+      handler is unavailable" (#23896)
+    - [Server] Prevent MeshSync cache loss when the resync handler
+      is unavailable (#23878)
+    - [Server] Guard nil provider, validate path UUIDs, and
+      propagate status codes in pattern handlers (#23891)
+    - [Server] Bound request body size and guard against DoS in
+      MeshModelGenerationHandler (#23864)
+    - [Server] Fix MeshSync flush handling for disconnected
+      connections and nil handler (#23846)
+    - [Server] Introduce DataLoaders in GraphQL resolvers to
+      resolve N+1 query bottleneck (#22851)
+    - [Server] Import a raw .wasm filter from a URL (#23842)
+    - [Server] Resolve array wildcard paths during policy mutation
+      and deletion cleanup (#23670)
+  * Meshery CLI
+    - [mesheryctl] Validate model search positional arguments
+      (#22565)
+    - [mesheryctl] Fix profile lookup when paginating performance
+      results (#22775)
+    - [mesheryctl] Do not parse a registry summary when model
+      generate skips registration (#23868)
+    - [mesheryctl] Fail system check --adapter for an adapter that
+      is not configured (#23849)
+    - [mesheryctl] Keep the current context when system reset uses
+      --context (#23653)
+    - [mesheryctl] Show each design's file in the design deploy
+      selection prompt (#23286)
+    - [mesheryctl] Include container names in Kubernetes logs
+      (#23847)
+    - [mesheryctl] Keep the callback URL when system update
+      upgrades the Helm charts (#23845)
+  * Maintenance
+    - [CI] Replace actions/first-interaction with github-script in
+      welcome workflow (#23803)
+  * Documentation
+    - [Server] Guard unchecked nil provider dereferences, nil
+      logger panics, and unbounded body reads in UserTestPreference
+      handlers (#23861)
+    - fix(server): keep Meshery Operator installed across
+      shared-cluster connection lifecycle (#23261)
+    - fix(server):Reject oversized telemetry responses (#22762)
+    - [mesheryctl] Fix profile lookup when paginating performance
+      results (#22775)
+    - [Server] Restrict filter URL imports to public destinations
+      (#23874)
+    - [Docs] Adjust mobile content padding to prevent sidebar
+      toggle button overlap (#23859)
+- update to 1.0.81:
+  * General
+    - [Server] Run load tests against every configured endpoint URL
+      (#23822)
+    - [Server] Return 404 Not Found for non-existent Kubernetes
+      context in GetContext and DeleteContext (#23824)
+    - [Server] Add timeout bounds and context propagation for
+      Kubernetes cluster discovery (#23812)
+    - [Server] Consolidate K8sContext credential redaction helpers
+      and guard nil input (#23799)
+    - fix(models): use exact registered names in relationship
+      selectors (#23808)
+  * Meshery CLI
+    - [mesheryctl] Make SafeClose nil-safe and handle uninitialized
+      logger (#23830)
+    - [mesheryctl] Report a null server version in system check
+      instead of panicking (#23817)
+    - [mesheryctl] Show N/A for a component with no model in
+      component list (#23818)
+    - [mesheryctl] Treat a null design lookup as not found in
+      design apply (#23816)
+    - [mesheryctl] Treat a null response as no filters in filter
+      list (#23815)
+    - [mesheryctl] Treat a null response as an empty page in perf
+      profile and perf result (#23814)
+    - [mesheryctl] Handle non-directory --path in model init
+      (#23805)
+
+-------------------------------------------------------------------
 Tue Nov 17 05:47:58 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 1.0.80:
