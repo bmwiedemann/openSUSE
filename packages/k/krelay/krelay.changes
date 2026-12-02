@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Wed Dec 02 06:12:54 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.2.2:
+  * refactor: resolve targets in pkg/resolve (#124)
+  * refactor: open relay streams through a tunnel type (#123)
+  * refactor: isolate the client-server wire protocol in
+    pkg/protocol (#122)
+  * ci: push the server image with each release and default the
+    client to it (#121)
+  * fix(client): make targets-file lines default to --address
+    (#120)
+  * fix(server): stop leaking a goroutine per UDP session (#119)
+  * fix(client): release finished streams from the port-forward
+    connection (#118)
+
+-------------------------------------------------------------------
 Sat Nov 28 11:22:39 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.2.1:
