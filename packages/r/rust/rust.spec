@@ -18,7 +18,7 @@
 
 
 %global version_suffix 1.100
-%global version_current 1.100.0
+%global version_current 1.100.1
 
 %define obsolete_rust_versioned() \
 Obsoletes:      %{1}1.99%{?2:-%{2}} \

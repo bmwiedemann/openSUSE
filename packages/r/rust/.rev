@@ -1033,4 +1033,12 @@ See SR#946556</comment>
     <comment>1</comment>
     <requestid>1398322</requestid>
   </revision>
+  <revision rev="122" vrev="1">
+    <srcmd5>5dcc017f692253603910aa8064f0f5fa</srcmd5>
+    <version>1.100.1</version>
+    <time>1796227134</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.100.1 - for details see the rust1.100 package</comment>
+    <requestid>1401807</requestid>
+  </revision>
 </revisionlist>
