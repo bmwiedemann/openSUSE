@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec  1 19:34:34 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Update to version 0.3.1:
+  * Refuse cleanup from a non-home source on submit: cleanup now
+    applies to home sources only.
+  * Branch: add --with-rpmcrab to inject the rpmcrab stanza into
+    the branch project.
+  * Maintenance: refuse writes into maintained products.
+  * Build: add --summarize for build logs, a judged-scope build
+    verdict leaf, a truncated-soname audit, and an
+    install-conflict file-list diff over built RPMs.
+  * Request: add the forward-check leaf and refuse duplicate
+    forwards; report source staleness in show.
+  * Changelog validate: add V13 upstream-release coverage and
+    flag a .changes entry body of only URLs.
+  * Services: move _service modes to manual and run disabled
+    services under localrun.
+  * Local builds: install git in the build container; precommit
+    refuses a .obscpio beside a tarball.
+
+-------------------------------------------------------------------
 Mon Nov 30 16:04:40 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Update to version 0.3.0:

@@ -21,4 +21,14 @@ Geectl is a machine-first CLI for openSUSE packaging workflows: one uniform comm
 - Upstream URL pointed at geckonia/geectl (repository moved).</comment>
     <requestid>1401757</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>5076db83147e16bb2cdb91b5533fa0f0</srcmd5>
+    <version>0.3.1</version>
+    <time>1796227504</time>
+    <user>anag_factory</user>
+    <comment>Update geectl to 0.3.1
+- Staging: devel project update, no staging
+- Rebuilds: geectl</comment>
+    <requestid>1402121</requestid>
+  </revision>
 </revisionlist>
