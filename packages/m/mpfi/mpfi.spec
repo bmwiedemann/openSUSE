@@ -1,7 +1,7 @@
 #
 # spec file for package mpfi
 #
-# Copyright (c) 2019 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,16 +18,13 @@
 
 Name:           mpfi
 %define lname	libmpfi0
-Version:        1.5.4
+Version:        1.5.5
 Release:        0
 Summary:        Multi-precision floating-point interval arithmetic computation library
 License:        LGPL-2.1-or-later
 Group:          Productivity/Scientific/Math
 URL:            https://gitlab.inria.fr/mpfi/mpfi
-# gforge is gone and replaced by gitlab; tarballs apparently not retained
-#Source:         https://gforge.inria.fr/frs/download.php/file/38111/mpfi-1.5.4.tgz
-Source:         %name-%version.tgz
-Patch1:         0001-incorret-types-corrected.patch
+Source:         https://gitlab.inria.fr/mpfi/mpfi/-/archive/1.5.5/mpfi-1.5.5.tar.gz
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  gmp-devel >= 4.1.0
@@ -76,15 +73,15 @@ This subpackage provides the development headers and libraries for it.
 
 %build
 ./autogen.sh
-%configure --disable-static
+%configure --disable-static --docdir="/tmp/ignore"
 %make_build
 
 %install
 %make_install
-rm -f "%buildroot/%_libdir"/*.la
+rm -Rf "%buildroot/tmp" "%buildroot/%_libdir"/*.la
 
 %check
-#make check #upstream broke it in 1.5.4
+%make_build check
 
 %ldconfig_scriptlets -n %lname
 
@@ -100,6 +97,7 @@ rm -f "%buildroot/%_libdir"/*.la
 %files devel
 %_includedir/mpfi*.h
 %_libdir/libmpfi.so
+%_libdir/pkgconfig/*.pc
 %_infodir/mpfi.info*
 %license COPYING*
 

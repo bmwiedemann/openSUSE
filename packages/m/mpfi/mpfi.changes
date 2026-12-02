@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec  2 11:51:34 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 1.5.5
+  * Faster arithmetic: temporaries only when the result is also an
+    operand.
+  * Elementary functions evaluated once on point intervals.
+  * Faster argument reduction for trigonometric functions.
+  * Bug fixes: atan2, infinite loop in trigonometric functions for
+    tiny arguments, memory leaks (sec, csc, cot, blow), blow,
+    cmp_*, fr_div, sub_si, log2p1/log10p1 with MPFR < 4.2, inexact
+    flags, signed zeros.
+- Delete 0001-incorret-types-corrected.patch (merged)
+
+-------------------------------------------------------------------
 Sat Nov  2 22:31:23 UTC 2024 - Jan Engelhardt <jengelh@inai.de>
 
 - Add 0001-incorret-types-corrected.patch
