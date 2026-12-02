@@ -272,4 +272,33 @@
   + Security Hardening (forwarded request 1384865 from rrahl0)</comment>
     <requestid>1384866</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>2dece12c4158d77291da98cdafa9fd46</srcmd5>
+    <version>55.0</version>
+    <time>1796227597</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 55.0:
+  + AArch64 Nested Virtualization
+  + VFIO Peer-to-Peer DMA with dma-buf
+  + CPU Hotplug for SEV-SNP Guests on KVM
+  + vsock SEQPACKET Support
+  + Higher vCPU Limit on AArch64
+  + pvmemcontrol Improvements
+  + Snapshot/Restore and Live Migration Improvements
+  + New Command-Line and API Options
+  + Notable Performance Improvements
+  + Host kernels older than 6.8 are no longer supported
+  + Intel TDX support has been removed, pending a new implementation
+  + The --platform options serial_number and uuid and the generic
+    vhost-user option virtio_id have been removed
+  + The ignored file option of --memory has been removed
+  + Legacy VFIO (container/group) is deprecated
+  + ACPI memory hotplug is deprecated
+  + --no-shutdown is deprecated
+  + The net_fds, vfio_fds and iommufd_fd options of restore and
+    receive-migration are deprecated
+  + Restoring a VM with VFIO devices through their saved device
+    paths is no longer supported (forwarded request 1402366 from rrahl0)</comment>
+    <requestid>1402367</requestid>
+  </revision>
 </revisionlist>
