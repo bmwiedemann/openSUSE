@@ -209,4 +209,13 @@
     <comment></comment>
     <requestid>1296398</requestid>
   </revision>
+  <revision rev="26" vrev="4">
+    <srcmd5>3dc55ce0ff0a59e0691525afd5c208d1</srcmd5>
+    <version>1.12</version>
+    <time>1796227564</time>
+    <user>anag_factory</user>
+    <comment>- Modernize macro usage (autosetup, ldconfig_scriptlets)
+- Enable the upstream CMake test suite</comment>
+    <requestid>1402302</requestid>
+  </revision>
 </revisionlist>

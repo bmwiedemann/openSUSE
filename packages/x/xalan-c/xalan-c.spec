@@ -1,7 +1,7 @@
 #
 # spec file for package xalan-c
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -70,7 +70,7 @@ Language (XPath).
 This package contains files needed for development with Xalanc
 
 %prep
-%setup -q -n xalan_c-%{version}
+%autosetup -p1 -n xalan_c-%{version}
 
 %build
 %if 0%{?suse_version} > 1600
@@ -92,8 +92,10 @@ chmod a+x conf*
 %install
 %cmake_install
 
-%post   -n %{_libname} -p /sbin/ldconfig
-%postun -n %{_libname} -p /sbin/ldconfig
+%check
+%ctest
+
+%ldconfig_scriptlets -n %{_libname}
 
 %files
 %license LICENSE

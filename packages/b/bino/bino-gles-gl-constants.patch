@@ -1,0 +1,39 @@
+Define the desktop-GL sized internal-format / pixel-format enumerators
+(GL_R16, GL_RG16, GL_RGB16, GL_RGBA16, GL_BGRA) that the OpenGL ES headers
+do not provide. Bino's OpenGL ES code paths already use these at run time,
+where they are supplied by EXT_texture_norm16 and the BGRA texture-format
+extension; only the compile-time declarations are missing when building
+against GLES (e.g. on aarch64). Each is guarded with #ifndef so it stays
+a no-op where the desktop GL headers already define it.
+
+--- a/src/tools.hpp
++++ b/src/tools.hpp
+@@ -60,6 +60,28 @@
+     #define GL_LINEAR_MIPMAP_LINEAR GL_LINEAR
+ #endif
+ 
++// Some fixups for OpenGL ES: the GLES headers do not define these
++// desktop-GL sized internal-format / pixel-format enumerators. The values
++// are the standard ones from the OpenGL registry; at run time they are
++// provided by EXT_texture_norm16 and the BGRA texture-format extension,
++// which the ES code paths below already rely on. Guarded with #ifndef so
++// they are a no-op when the desktop GL headers already define them.
++#ifndef GL_R16
++# define GL_R16 0x822A
++#endif
++#ifndef GL_RG16
++# define GL_RG16 0x822C
++#endif
++#ifndef GL_RGB16
++# define GL_RGB16 0x8054
++#endif
++#ifndef GL_RGBA16
++# define GL_RGBA16 0x805B
++#endif
++#ifndef GL_BGRA
++# define GL_BGRA 0x80E1
++#endif
++
+ // Some fixups for WebGL
+ // TODO: these are not correct; each case hase to be fixed individually
+ #ifdef Q_OS_WASM

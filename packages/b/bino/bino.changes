@@ -1,0 +1,15 @@
+-------------------------------------------------------------------
+Mon Nov 30 20:43:37 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Initial package, version 2.8.
+  * Play stereoscopic 3D videos and images.
+  * Support 180 and 360 degree surround videos and multiple 3D
+    display modes.
+  * Build the HTML manual and man page only where pandoc is
+    available (not on i586).
+  * Add bino-gles-gl-constants.patch to define desktop-GL
+    enumerators missing from OpenGL ES headers (fixes the aarch64
+    build).
+  * BuildRequire hicolor-icon-theme so the icon directories are
+    owned during the filelist check.
+

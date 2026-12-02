@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec  2 08:40:42 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Modernize macro usage (autosetup, ldconfig_scriptlets)
+
+-------------------------------------------------------------------
+Wed Dec  2 05:08:45 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream CMake test suite and run it with %ctest. The
+  test binaries are already built by %cmake_build, so no test
+  helper is installed. 21 tests pass on x86_64 and i586. A %check
+  added in 2007 for the autotools build was reverted the same day;
+  1.12 uses CMake and ctest.
+
+-------------------------------------------------------------------
 Fri Jul 25 12:23:26 UTC 2025 - ecsos <ecsos@opensuse.org>
 
 - Fix build error under Leap. Package can not build with 
