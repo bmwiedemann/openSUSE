@@ -174,4 +174,26 @@
     <comment></comment>
     <requestid>1309594</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>6ee5fbe29b582a887f5f30aad909a8ae</srcmd5>
+    <version>0.7.0</version>
+    <time>1796227600</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.7.0:
+  + Redesigned extension details, unifying local and web information in a single view
+  + Search installed extensions from the GNOME Shell overview
+  + Show extension errors in a dedicated dialog
+  + Supported GNOME versions are now shown in a dialog, including the installed version
+  + Selection mode to manage several installed extensions at once
+  + Open extension folders in Files and copy the path of system extensions
+  + Animated screenshots
+  + Bring back filtering of unsupported extensions
+  + Detect when GNOME Shell is not running
+  + Faster loading thanks to response and image caching
+  + Accessibility improvements
+  + Fix many crashes and memory leaks
+  + Latest platform updates
+  + Translation updates (forwarded request 1402364 from rrahl0)</comment>
+    <requestid>1402365</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec  2 10:35:23 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
+
+- Update to version 0.7.0:
+  + Redesigned extension details, unifying local and web information in a single view
+  + Search installed extensions from the GNOME Shell overview
+  + Show extension errors in a dedicated dialog
+  + Supported GNOME versions are now shown in a dialog, including the installed version
+  + Selection mode to manage several installed extensions at once
+  + Open extension folders in Files and copy the path of system extensions
+  + Animated screenshots
+  + Bring back filtering of unsupported extensions
+  + Detect when GNOME Shell is not running
+  + Faster loading thanks to response and image caching
+  + Accessibility improvements
+  + Fix many crashes and memory leaks
+  + Latest platform updates
+  + Translation updates
+
+-------------------------------------------------------------------
 Tue Oct  7 11:34:38 UTC 2025 - Richard Rahl <rrahl0@opensuse.org>
 
 - update to version 0.6.5:
