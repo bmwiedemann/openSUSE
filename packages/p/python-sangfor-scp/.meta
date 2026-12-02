@@ -1,0 +1,5 @@
+<package name="python-sangfor-scp" project="openSUSE:Factory">
+  <title>Python client for the Sangfor Cloud Platform (SCP) Open-API</title>
+  <description>Python client library for the Sangfor Cloud Platform Open-API, with the scp-health platform health report command.</description>
+  <url>https://github.com/erelbi/sangfor-scp</url>
+</package>

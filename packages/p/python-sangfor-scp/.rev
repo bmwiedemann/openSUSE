@@ -1,0 +1,10 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>6c9b24ccb80fd31f9091644205975571</srcmd5>
+    <version>0.4.5</version>
+    <time>1796227154</time>
+    <user>anag_factory</user>
+    <comment>New package python-sangfor-scp 0.4.5: Python client for the Sangfor Cloud Platform (SCP) Open-API, with the scp-health command (read-only health report for an SCP cloud). MIT licensed, noarch, offline test suite runs in %check. Accepted into Cloud:Tools via SR#1394559; builds on Factory there with no rpmlint errors or warnings.</comment>
+    <requestid>1401746</requestid>
+  </revision>
+</revisionlist>
