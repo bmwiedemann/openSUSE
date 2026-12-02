@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.2.33
+Version:        0.2.34
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Cross platform library for the sendfile system call
@@ -49,6 +49,7 @@ BuildRequires:  ghc-easy-file-devel
 BuildRequires:  ghc-hspec-devel
 BuildRequires:  ghc-process-devel
 BuildRequires:  ghc-resourcet-devel
+BuildRequires:  ghc-stm-devel
 %if %{with ghc_prof}
 BuildRequires:  ghc-HUnit-prof
 BuildRequires:  ghc-conduit-extra-prof
@@ -58,6 +59,7 @@ BuildRequires:  ghc-easy-file-prof
 BuildRequires:  ghc-hspec-prof
 BuildRequires:  ghc-process-prof
 BuildRequires:  ghc-resourcet-prof
+BuildRequires:  ghc-stm-prof
 %endif
 %endif
 
@@ -99,6 +101,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 %autosetup -p1 -n %pkg_name-%{version}
 
 %build
+%define cabal_configure_options -f-fallback -fallow-bsd
 %ghc_lib_build
 
 %install

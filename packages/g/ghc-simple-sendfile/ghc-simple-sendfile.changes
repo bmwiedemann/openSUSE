@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Nov 30 18:15:52 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update simple-sendfile to version 0.2.34.
+  ## 0.2.34
+
+  * Add give-up variants: sendfileWith and friends
+    [#54](https://github.com/kazu-yamamoto/simple-sendfile/pull/54)
+
+-------------------------------------------------------------------
+Mon Nov 30 18:15:51 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update list of configured Cabal flags.
+
+-------------------------------------------------------------------
 Thu Nov 19 20:55:04 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update build for ghc-rpm-macros >= 2.9.2.
