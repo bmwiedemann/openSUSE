@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sat Nov 28 06:44:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.2.1:
+  * New Arm64 MPAM L2_MAX/L3_MAX schemata checks, SVA CD
+    hardware Access/Dirty check, and opt-in mixed PASID attach test
+  * New resctrl filesystem, NOHZ idle-core, cacheable PFNMAP and
+    PNP0D15 xHCI binding tests
+  * New --collect-nv-bug-report option for nvidia-bug-report.sh
+  * Fix NVIDIA GPU PCI domain handling; skip Arm-only checks (SPE,
+    FF-A, IPC) and denied ASPM writes on other hosts
+  * Scheduler errors on dependency cycles; verified
+    dependency ranges
+- New pydantic >= 2.11 runtime dependency (YAML config validation);
+  PyYAML floor is now >= 6.0.4, packaging floor >= 22.0
+- Refresh greenlit-ste-test-endianness.patch (offset only)
+
+-------------------------------------------------------------------
 Fri Oct 30 08:13:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.1.2:

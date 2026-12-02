@@ -18,7 +18,7 @@
 
 %define pythons %{primary_python}
 Name:           greenlit
-Version:        3.1.2
+Version:        3.2.1
 Release:        0
 Summary:        Test framework for Linux distributions on NVIDIA platforms
 # Legal-Review-Notice:
@@ -37,17 +37,19 @@ Source0:        %{url}/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.t
 Source99:       %{name}-rpmlintrc
 # PATCH-FIX-OPENSUSE greenlit-ste-test-endianness.patch martin@pluskal.org -- skip a host-byte-order test on big-endian hosts
 Patch0:         greenlit-ste-test-endianness.patch
-BuildRequires:  %{python_module PyYAML}
-BuildRequires:  %{python_module packaging}
+BuildRequires:  %{python_module PyYAML >= 6.0.4}
+BuildRequires:  %{python_module packaging >= 22.0}
+BuildRequires:  %{python_module pydantic >= 2.11}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       %{primary_python}-PyYAML
-Requires:       %{primary_python}-packaging
-Requires:       kmod
+Requires:       %{primary_python}-PyYAML >= 6.0.4
+Requires:       %{primary_python}-packaging >= 22.0
+Requires:       %{primary_python}-pydantic >= 2.11
 Requires:       pciutils
 Requires:       procps
 Requires:       util-linux
+Requires:       pkgconfig(kmod)
 Recommends:     (kernel-64kb-devel if kernel-64kb)
 Recommends:     (kernel-default-devel if (kernel-default or kernel-default-base))
 Recommends:     (kernel-longterm-devel if kernel-longterm)

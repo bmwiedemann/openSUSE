@@ -13,11 +13,9 @@ Signed-off-by: Martin Pluskal <martin@pluskal.org>
  tests/modules/test_nested_ste.py | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/tests/modules/test_nested_ste.py b/tests/modules/test_nested_ste.py
-index 5113e21..e26034a 100644
 --- a/tests/modules/test_nested_ste.py
 +++ b/tests/modules/test_nested_ste.py
-@@ -573,6 +573,9 @@ class TestNestedSteTrigger(GLTTestBase):
+@@ -576,6 +576,9 @@ class TestNestedSteTrigger(GLTTestBase):
          self.assertNotEqual(s1dss_w0, s2bypass_eats_w0)
          self.assertNotEqual(s1dss_w1, s2bypass_eats_w1)
  
