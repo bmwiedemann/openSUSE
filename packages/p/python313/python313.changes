@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Nov 30 18:08:03 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add reference for bsc#1266669 (CVE-2026-8643) to the list of
+  changes for update to 3.13.14.
+
+-------------------------------------------------------------------
 Wed Nov 25 19:58:53 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - CVE-2026-115791: gh-161705: Prevent shadowing stdlib in
@@ -1542,7 +1548,8 @@ Wed Jun 17 13:00:34 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
       respectively, even when the target slice is empty.
     - gh-143008: Fix race conditions when re-initializing
       a io.TextIOWrapper object.
-    - gh-150685: Update bundled pip to 26.1.2
+    - gh-150685: Update bundled pip to 26.1.2 (bsc#1266669,
+      CVE-2026-8643)
     - gh-150406: Fix a possible crash occurring during socket
       module initialization when the system is out of memory on
       platforms without a reentrant gethostbyname.

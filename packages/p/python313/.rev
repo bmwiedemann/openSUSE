@@ -1527,4 +1527,12 @@ CVE-2026-17084: Don't consider Unicode codepoint attributes
   CVE-2026-124249-cookiejar-delete-expired.patch</comment>
     <requestid>1401511</requestid>
   </revision>
+  <revision rev="52" vrev="4">
+    <srcmd5>7ef38a1f01532df30fc5e7efa9a08b53</srcmd5>
+    <version>3.13.18</version>
+    <time>1796227249</time>
+    <user>anag_factory</user>
+    <comment>add reference for bsc#1266669 (CVE-2026-8643) to the list of changes for update to 3.13.14.</comment>
+    <requestid>1402097</requestid>
+  </revision>
 </revisionlist>
