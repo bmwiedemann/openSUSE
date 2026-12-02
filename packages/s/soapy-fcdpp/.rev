@@ -97,4 +97,12 @@ Supersedes SR 1374707.</comment>
     <comment>Refresh soapy-fcdpp snapshot to 96c31ed.</comment>
     <requestid>1392563</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>225f791bc078bb2c08feecdd6ace0360</srcmd5>
+    <version>0.2.0~git20261010.96c31ed</version>
+    <time>1796227570</time>
+    <user>anag_factory</user>
+    <comment>Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI</comment>
+    <requestid>1402298</requestid>
+  </revision>
 </revisionlist>

@@ -18,7 +18,7 @@
 
 
 # SOAPY_SDR_ABI_VERSION; the module dir is ABI-keyed, so this must track soapy-sdr
-%define soapy_modver 0.8-3
+%define soapy_modver 0.9
 %define soapy_modname soapysdr%{soapy_modver}-module-fcdpp
 Name:           soapy-fcdpp
 # Keep in sync with _service; upstream last tagged 0.1.1 in 2019
