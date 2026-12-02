@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Tue Dec  1 18:18:31 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.4.0
+  * age-keygen now defaults to post-quantum keys. age now warns on
+    any use of legacy non-PQ keys.
+  * New stanzas for hardware plugin recipients
+    Encrypting to age1tag1... and age1tagpq1... recipients now
+    produces the new p256tagv2 and mlkem768p256tagv2 stanzas. The
+    tag in the previous stanzas made it possible to link files
+    encrypted to the same recipient by brute-forcing 2³² values,
+    without knowledge of the recipient.
+  * Hardware plugins need to be updated to decrypt files encrypted
+    with this version.
+  * age-inspect(1) now recognizes the recipient types of more
+    plugins, and ignores the random stanzas that rage adds to every
+    file, which made them all report "unknown".
+  Fixes and hardening
+  * The armor reader no longer buffers a line of unbounded length
+    before rejecting it (#756).
+  * Encrypt now refuses to write headers with more than 1024
+    recipients, which could never be decrypted (#767).
+  * age(1) now refuses to write to the same file it is reading from
+    standard input (#766).
+  * Control characters in plugin messages and errors are now
+    replaced before being printed to the terminal (#769).
+  * Decryption now makes no allocations per chunk (#753).
+
+-------------------------------------------------------------------
 Tue Sep  1 12:58:48 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 1.3.2

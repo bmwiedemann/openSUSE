@@ -18,7 +18,7 @@
 
 
 Name:           age
-Version:        1.3.2
+Version:        1.4.0
 Release:        0
 Summary:        A file encryption tool
 License:        BSD-3-Clause
@@ -27,8 +27,8 @@ URL:            https://github.com/FiloSottile/age
 #Git-Clone:     https://github.com/FiloSottile/age.git
 Source:         https://github.com/FiloSottile/age/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
-BuildRequires:  go
 BuildRequires:  golang-packaging
+BuildRequires:  golang(API) >= 1.25
 %{go_provides}
 
 %description
