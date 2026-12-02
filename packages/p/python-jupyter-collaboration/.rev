@@ -254,4 +254,287 @@
   * Update to TypeScript 5.9 #576 (@jtpio, @krassowski)</comment>
     <requestid>1355499</requestid>
   </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>7c3c265ff570317605f9bcb381f587fe</srcmd5>
+    <version>5.0.4</version>
+    <time>1796227578</time>
+    <user>anag_factory</user>
+    <comment>- Update to 5.0.4
+  * Improve Collaborative Cursor UI #623 (@arjxn-py,
+    @SylvainCorlay, @davidbrochart, @krassowski, @martinRenou)
+- Release 5.0.3
+  * Make errorReason required to show exact reason to client #622
+    (@nakul-py, @davidbrochart, @krassowski, @martinRenou)
+- Release 5.0.2
+  * Export components from collaboration package #619
+    (@martinRenou, @davidbrochart)
+  * Fix file rename #618 (@davidbrochart, @djangoliv)
+- Release 5.0.1
+  * Fix file rename #617 (@davidbrochart, @krassowski)
+- Release 5.0.0
+  ## Enhancements made
+  * Use jupyter-ydoc's aset_progressively #607 (@davidbrochart,
+    @MUFFANUJ, @krassowski)
+  * Show dialog when document initialization times out #596
+    (@davidbrochart, @krassowski)
+  * Add a &quot;Show diff&quot; option when an unresolvable conflict is
+    detected on out of band change #589 (@krassowski,
+    @davidbrochart, @jtpio, @martinRenou, @trungleduc)
+  * Reduce noisy monitor logs #588 (@Darshan808, @davidbrochart,
+    @krassowski)
+  * Configurable session_store_path #586 (@jtpio, @Darshan808,
+    @davidbrochart)
+  ## Bugs fixed
+  * Start serving WebSocket after document initialization #603
+    (@davidbrochart, @krassowski)
+  * Do not crash on out of band change when room is disconnected
+    and ystore deleted (or no-op) #584 (@krassowski,
+    @davidbrochart)
+  ## Maintenance and upkeep improvements
+  * Fix mypy #614 (@krassowski, @davidbrochart)
+  * Upgrade jupyter-builder to v1.2.0 #613 (@krassowski, @jtpio)
+  * ci: drop the || &lt;cmd&gt; --lf test retry #612 (@Carreau,
+    @krassowski)
+  * Switch pre-commit to language: system #609 (@jtpio,
+    @krassowski)
+  * Upgrade jupyter-ydoc v4.0.0 &amp; jupyterlab v4.6.0, use
+    jupyter-builder #606 (@davidbrochart, @krassowski)
+  * Migrate ESLint to v9 + adopt @jupyter/eslint-plugin #602
+    (@Darshan808, @krassowski)
+  * Use jupyter-ydoc v4 #587 (@davidbrochart, @krassowski)
+- update to 4.4.1:
+  * Do not crash on out of band change when room is disconnected
+    and ystore deleted (or no-op) #584 (@krassowski)
+  * Fix UI tests workflow on `4.4.x` branch #592 (@krassowski)
+  * The following people contributed discussions, new ideas, code
+    and documentation contributions, and review.
+- Update to 4.4.0
+  ## New features added
+  * Make document provider pluggable #558 (@davidbrochart, @Copilot,
+    @SylvainCorlay, @krassowski, @martinRenou)
+  ## Enhancements made
+  * Side Panel: respect avatar_url #582 (@martinRenou, @brichet, @krassowski)
+  * Add create: bool argument to get_document() API #569 (@abbbe,
+    @Darshan808, @krassowski, @mediamead)
+  * Export editor facet to allow settings cursors from third party extensions
+    #562 (@brichet, @davidbrochart, @krassowski)
+  * Improve UX for reconnecting after server restart #548 (@Darshan808,
+    @davidbrochart, @krassowski)
+  * Use jupyter-ydoc's aget/aset #544 (@davidbrochart, @krassowski)
+  ## Bugs fixed
+  * Depend on IDocumentManager instead of fetching settings directly #574
+    (@jtpio, @krassowski)
+  * Fix content duplication when document room goes away #571 (@krassowski,
+    @Copilot, @SylvainCorlay, @davidbrochart)
+  * Fix the share button in the top area #570 (@jtpio, @brichet,
+    @davidbrochart)
+  * Skip redundant aset on out-of-band changes #556 (@jordanhboxer, @Hnasar,
+    @claude, @davidbrochart, @krassowski)
+  * Fix error handling on corrupted files #550 (@krassowski, @Copilot,
+    @davidbrochart)
+  ## Maintenance and upkeep improvements
+  * Align JupyterLab version in one more place #581 (@krassowski, @jtpio)
+  * Test using stable versions #580 (@krassowski, @brichet)
+  * Update to the newer check-jsonschema pre-commit hook #579 (@jtpio,
+    @krassowski)
+  * Update to TypeScript 5.9 #576 (@jtpio, @krassowski)
+  * Rename check release upload artifact #575 (@jtpio, @krassowski)
+  * Require Python 3.10, update classifiers #572 (@jtpio, @krassowski)
+  * Disable postinstall scripts #565 (@krassowski, @davidbrochart)
+  * Update httpx-ws &gt;=0.9.0 #561 (@davidbrochart, @krassowski)
+  * Enable Ruff E, F, I rules and lint codebase #553 (@Darshan808,
+    @krassowski)
+  * Update snapshots after JupyterLab 4.5.6 release #551 (@krassowski,
+    @Darshan808)
+  * Disambiguate log messages #543 (@Carreau, @krassowski)
+- Update to 4.2.1
+  ## Bugs fixed
+  * Save immediately when triggering manual save #540 (@Carreau,
+    @krassowski)
+  * Use serverSettings for API requests #539 (@krassowski, @jtpio)
+  ## Maintenance and upkeep improvements
+  * Add testing on Python 3.14 #541 (@Carreau, @krassowski)
+  * Update snapshots bot checkout and permission check #536
+    (@martinRenou, @davidbrochart, @krassowski)
+  * Update shared link icon snapshot to fix UI tests #534
+    (@krassowski, @davidbrochart)
+  * Improve file watcher cancellation message and increase test
+    coverage #533 (@krassowski, @davidbrochart)
+  * Fix tests hanging on CI due to pytest configured to turn
+    warnings into errors #531 (@krassowski, @davidbrochart)
+  * Add a test for file watcher cleanup after delay #529
+    (@krassowski, @davidbrochart)
+- Releaes 4.2.0
+  ## Enhancements made
+  * Stop file watcher on persistent errors #520 (@krassowski)
+  ## Bugs fixed
+  * RtcContentProvider: depend on DefaultDrive rather than on the
+    RestContentProvider for routing get() and save() #525
+    (@martinRenou)
+  * Enable TempFileYStore to work with Jupyter Lab #519
+    (@Darshan808)
+  * Fix bug with saving of files with DOS line endings by
+    normalizing them before loading to ydoc #449 (@BaukJ)
+  ## Maintenance and upkeep improvements
+  * Bump JupyterLab packages to 4.5.0 #524 (@martinRenou)
+  * Update snapshots #521 (@krassowski)
+- update to 4.1.2:
+  * Fix saving after renames #511
+  * Fix handling of `hubHost` #501
+  * Define `ICollaborativeContentProvider` as inheriting from
+    `IContentProvider` #499
+  * Bump `pycrdt-websocket` to `v0.16.0`
+- Update to 4.1.0
+  ## Enhancements made
+  * Add dialog to update user info #482 (@brichet)
+  * Respect autosave setting in RTC backend #479 (@Darshan808)
+  * Add a UI to let users share their servers to other users and
+    groups #438 (@Hyrla)
+  ## Bugs fixed
+  * Fix confirmation on manual saving #490 (@krassowski)
+  * Fix translation loading in share link dialog #488 (@krassowski)
+- Update to 4.0.2
+  * Force analysis of pycrdt_websocket imports, fix types #476
+    (@krassowski)
+  * Fix cleanup logic and suppress repetitive error logs #475
+    (@Darshan808)
+  * Reset dirty state only when the file is saved #472
+    (@Darshan808)
+- Release 4.0.1
+  * Fix version pins in bump script #461 (@brichet)
+  * Fix empty collaborators list when file without icon is opened
+    #465 (@krassowski)
+  * Fix jupyterlab dependency dropped by the version bump script
+    #463 (@krassowski)
+- Release 4.0.0
+  ## Enhancements made
+  * Gracefully handling non-existing fork room #420 (@trungleduc)
+  * Use content providers to remove RTC prefix #418 (@krassowski)
+  * Users item toolbar #379 (@brichet)
+  ## Bugs fixed
+  * Skip saving non-writable files #457 (@Darshan808)
+  * Fix collaborators panel breaking on opening files without known
+    extension #427 (@krassowski)
+  * Fix Timeline Slider Visibility in Status Bar for Certain
+    Documents #423 (@Meriem-BenIsmail)
+  * Fix duplicate collaborator entries in collaboration panel #422
+    (@nzinfo)
+- Ignore an unraisable exception occuring on python 3.13
+  (test_room_handler_doc_client_should_cleanup_room_file)
+- Update to 3.1.0
+  * Update with jupyter-ydoc v3.0.2 #412 (@davidbrochart)
+  * Add fork API #410 (@trungleduc)
+- Release 3.0.1
+  ## Bugs fixed
+  * Fix timeline feature error when base url is set #402
+    (@Meriem-BenIsmail)
+  * Fix open path error with timeline feature #401
+    (@Meriem-BenIsmail)
+  ## Maintenance and upkeep improvements
+  * Replace flake8, pyupgrade, isort and black with ruff #407
+    (@davidbrochart)
+  * Fix tests #404 (@davidbrochart)
+  * Update CI #396 (@trungleduc)
+- Update to 3.0.0
+- This is a metapackge now, depending on:
+  * python-jupyter-collaboration_ui
+  * python-jupyter-docprovider
+  * python-jupyter-server-ydoc
+- Update to 2.1.5
+  * Backport 'Initialize and update the ydoc path property' #342
+    #357 (@brichet)
+  * [2.x] Support @jupyter/ydoc 2.x #316 (@fcollonval)
+- update to 2.1.4:
+  * Backport 'Update jupyter_ydoc and pycrdt_websocket
+    dependencies' #367 #376 (@brichet)
+  * Backport 'Fix model format' #368 #369 (@davidbrochart)
+  * Backport 'Fix ignoring AnyIO warnings in tests' #359 #362
+    (@brichet)
+  * Backport 'Fix mypy' #358 #361 (@brichet)
+- Update to 2.1.2
+  * Start ystore in a task #302 (@davidbrochart)
+  * adding await ystore start method in prepare method #299
+    (@jzhang20133)
+  * Backport 'handle exception when websocket server start room
+    failed' #289 #298 (@jzhang20133)
+  * Backport 'Log (instead of raise) exceptions when running as a
+    server extension' #295 #297 (@Zsailer)
+- Update to 2.0.11
+  ## Enhancements made
+  * Make user's cursor &quot;tooltip-on-hover&quot; faster and wider #259
+    (@jzhang20133)
+  ## Bugs fixed
+  * Fix releaser #268 (@davidbrochart)
+  * Fix slow room opening #264 (@davidbrochart)
+  * Use WebSocket _room_id attribute directly #266 (@davidbrochart)
+- Release 2.0.6
+  ## Enhancements made
+  * Make user's cursor &quot;tooltip-on-hover&quot; faster and wider #259
+    (@jzhang20133)
+  ## Bugs fixed
+  * Fix slow room opening #264 (@davidbrochart)
+- Release 2.0.5
+  * Fix concurrent room initialization #255 (@davidbrochart)
+- Release 2.0.4
+  * adding awareness event when open and close websockets #246
+    (@jzhang20133)
+- Update to 2.0.3
+  * Fix cancellation of file save operation #241 (@davidbrochart)
+  * Call get with options of type IFetchOptions #238
+    (@davidbrochart)
+- Release 2.0.2
+  * Handle last_modified only in FileLoader #232 (@davidbrochart)
+  * Fix file saving #231 (@davidbrochart)
+- Fix python39-ipython removal fallout
+  * Don't require jupyterlab to build
+  * Don't test on python39
+- Update to 2.0.1
+  * Revert PR #170 #228 (@davidbrochart)
+- Update to 2.0.0
+  * Adds a flag to disable RTC #177 (@hbcarlos)
+  * Improves chat #173 (@hbcarlos)
+  * Adds restore and ovewrite messages #170 (@hbcarlos)
+  * Improves error handling when the file does not exist #175
+    (@hbcarlos)
+  * Use fileId instead of path in the store #174 (@hbcarlos)
+  * Adds restore and ovewrite messages #170 (@hbcarlos)
+- Ignore that pycrdt is still in incubation phase
+  gh#jupyter-server/jupyter_ydoc#211
+- Update to 1.2.1
+  ## Maintenance and upkeep improvements
+  * Fix CI (Backport #221 into 1.x) #224 (@martinRenou)
+  * Fix for last_modified being None #223 (@martinRenou)
+- Release 1.2.0
+  ## Maintenance and upkeep improvements
+  * Backport #172 on branch 1.x (Remove print) #188 (@fcollonval)
+- Release 1.1.0
+  ## Enhancements made
+  * Backport #177: Adds a flag to disable RTC #178 (@hbcarlos)
+- Release 1.0.1
+  * Support ypy-websocket v0.12 #168 (@davidbrochart)
+  * Chat subprotocol #167 (@hbcarlos)
+- Suggest primary python package -- boo#1214354
+- Update to 1.0.0
+  * Remove spurious ' #156 (@krassowski)
+  * Add share link feature #150 (@fcollonval)
+  * Improve code architecture #146 (@fcollonval)
+  * Add logger for file editor #145 (@fcollonval)
+  * Emit events for collaborative sessions #139 (@hbcarlos)
+  * Support file types #154 (@hbcarlos)
+  * Fix injecting user menu bar in top bar. #149 (@fcollonval)
+  * Wait for the document to be synced #148 (@fcollonval)
+  * Fix asyncio.Task type for python&lt;=3.8 #143 (@davidbrochart)
+  * ... many more during 1.0.0alpha*: See CHANGELOG.md
+- Use the new jupyter-collaboration name, obsolete the old names
+  jupyter-server-ydoc and jupyterlab-rtc
+- Update to jupyter_server_ydoc 0.8.0
+  * Creates document session #108 (@hbcarlos)
+- Downgrade to v0.6.1
+  * jupyterlab, the only consumer, requires jupyter-server-ydoc&lt;0.7
+  * v0.6.2 has been yanked
+- Initial specfile for v0.7
+- Last version to use the name jupyter-server-ydoc
+</comment>
+    <requestid>1402308</requestid>
+  </revision>
 </revisionlist>

@@ -1,7 +1,64 @@
 -------------------------------------------------------------------
+Wed Nov 25 15:31:37 UTC 2026 - Ben Greiner <code@bnavigator.de>
+
+- Update to 5.0.4
+  * Improve Collaborative Cursor UI #623 (@arjxn-py,
+    @SylvainCorlay, @davidbrochart, @krassowski, @martinRenou)
+- Release 5.0.3
+  * Make errorReason required to show exact reason to client #622
+    (@nakul-py, @davidbrochart, @krassowski, @martinRenou)
+- Release 5.0.2
+  * Export components from collaboration package #619
+    (@martinRenou, @davidbrochart)
+  * Fix file rename #618 (@davidbrochart, @djangoliv)
+- Release 5.0.1
+  * Fix file rename #617 (@davidbrochart, @krassowski)
+- Release 5.0.0
+  ## Enhancements made
+  * Use jupyter-ydoc's aset_progressively #607 (@davidbrochart,
+    @MUFFANUJ, @krassowski)
+  * Show dialog when document initialization times out #596
+    (@davidbrochart, @krassowski)
+  * Add a "Show diff" option when an unresolvable conflict is
+    detected on out of band change #589 (@krassowski,
+    @davidbrochart, @jtpio, @martinRenou, @trungleduc)
+  * Reduce noisy monitor logs #588 (@Darshan808, @davidbrochart,
+    @krassowski)
+  * Configurable session_store_path #586 (@jtpio, @Darshan808,
+    @davidbrochart)
+  ## Bugs fixed
+  * Start serving WebSocket after document initialization #603
+    (@davidbrochart, @krassowski)
+  * Do not crash on out of band change when room is disconnected
+    and ystore deleted (or no-op) #584 (@krassowski,
+    @davidbrochart)
+  ## Maintenance and upkeep improvements
+  * Fix mypy #614 (@krassowski, @davidbrochart)
+  * Upgrade jupyter-builder to v1.2.0 #613 (@krassowski, @jtpio)
+  * ci: drop the || <cmd> --lf test retry #612 (@Carreau,
+    @krassowski)
+  * Switch pre-commit to language: system #609 (@jtpio,
+    @krassowski)
+  * Upgrade jupyter-ydoc v4.0.0 & jupyterlab v4.6.0, use
+    jupyter-builder #606 (@davidbrochart, @krassowski)
+  * Migrate ESLint to v9 + adopt @jupyter/eslint-plugin #602
+    (@Darshan808, @krassowski)
+  * Use jupyter-ydoc v4 #587 (@davidbrochart, @krassowski)
+
+-------------------------------------------------------------------
+Mon Jul  6 11:16:40 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 4.4.1:
+  * Do not crash on out of band change when room is disconnected
+    and ystore deleted (or no-op) #584 (@krassowski)
+  * Fix UI tests workflow on `4.4.x` branch #592 (@krassowski)
+  * The following people contributed discussions, new ideas, code
+    and documentation contributions, and review.
+
+-------------------------------------------------------------------
 Thu May 28 01:49:41 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
-- Update to 4.4.0 
+- Update to 4.4.0
   ## New features added
   * Make document provider pluggable #558 (@davidbrochart, @Copilot,
     @SylvainCorlay, @krassowski, @martinRenou)
