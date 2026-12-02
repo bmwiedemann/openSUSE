@@ -85,6 +85,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 cabal-tweak-dep-ver base '<4.22' '<4.23'
 
 %build
+%define cabal_configure_options -fpkg-config
 %ghc_lib_build
 
 %install
