@@ -130,6 +130,7 @@ cabal-tweak-dep-ver base '< 4.22' '< 4.23'
 cabal-tweak-dep-ver containers '< 0.8' '< 0.9'
 
 %build
+%define cabal_configure_options -foptimize-gmp
 %ghc_lib_build
 
 %install
