@@ -8617,4 +8617,41 @@ always built-in because vim has direct perl dependencies anyway.
     <comment>1</comment>
     <requestid>1385247</requestid>
   </revision>
+  <revision rev="410" vrev="1">
+    <srcmd5>a0fea0ebe8e1baa79b905090b6dc5d43</srcmd5>
+    <version>9.2.1439</version>
+    <time>1796227142</time>
+    <user>anag_factory</user>
+    <comment>- Update to 9.2.1439:
+  * Security fixes: socketserver permission checks (GHSA-p99j-mfjp-r4cg),
+    heap-buffer-overflow with two SOFO sections in spell files
+    (GHSA-26qr-jvfj-hcwm), command execution via CSS omni completion
+    (GHSA-pp46-p33v-78rf) and the powershell ftplugin
+    (GHSA-cgcr-vx5v-wf6q), &quot;tagsecure&quot; bypass via escapes in tags files
+    (GHSA-j6wv-2276-36jq), and MS-Windows jobs running from the
+    current directory (GHSA-6mf5-6cf6-hf9c)
+  * Fix a crash with a crafted undo file, heap-buffer-overflows in
+    tree_count_words(), nested &quot;winfixwidth&quot; windows and when restoring
+    the cursor in a terminal, and a netbeans getText overflow
+  * Fix many use-after-free and crash issues involving List/Dict
+    changes from callbacks (sort(), uniq(), map(), string(),
+    indexof(), matchfuzzy()), :unlockvar, garbage collection, and the
+    Python and Lua interfaces
+  * Many Vim9 fixes for enums, type aliases, tuples, generics and
+    locked lists
+  * Better error messages for chained comparisons and a missing &quot;)&quot;
+  * GTK4, Wayland and image/popup placement fixes
+  * Faster parsing of nested dictionaries, reading files with very long
+    lines and readdirex() on slow name services
+  * Cmdline CTRL-R + and CTRL-R * use the clipboard provider
+  * New filetypes: Ascend C, HuJSON
+  * Runtime updates (vim, fortran, swift, zsh, go, help and doc syntax
+    and ftplugin fixes) and updated French, German and Italian
+    translations
+  * Many more fixes and improvements; see upstream release notes
+
+- Update to 9.2.1286:
+  * Fix use-after-free when garbage collecting with a pending</comment>
+    <requestid>1401856</requestid>
+  </revision>
 </revisionlist>

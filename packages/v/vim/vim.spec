@@ -17,7 +17,7 @@
 
 
 %define pkg_version 9.2
-%define patchlevel 1202
+%define patchlevel 1439
 %define patchlevel_compact %{patchlevel}
 %define VIM_SUBDIR vim92
 %define site_runtimepath %{_datadir}/vim/site
