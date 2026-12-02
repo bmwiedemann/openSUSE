@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Mon Nov 30 09:21:30 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
+
+- Update to version 2.1.5:
+  * Added
+    - Plotting: Legends now include the error bands by default (if
+      enabled).
+    - Plotting: Added `LegendSymbolXSize` and `LegendSymbolYSize`
+      to steer the length of the legend symbol handle. Introduced
+      `LegendSymbolBoxLength` and `LegendSymbolBoxHeight` to steer
+      the dimensions of the surrounding box.
+    - Added support for asymmetric stats uncertainties in HEPData
+      converter
+  * Fixed
+    - Fix borked `HDF_LIBS` containing semicolons between linker
+      flags, as returned by autoconf on some platforms.
+    - Configure no longer requires a shared `libpython` in order
+      to build the Python extension module, which broke builds
+      against CPython 3.15 installations that ship the headers
+      without one.
+    - Fix output precision being ignored when writing YODA files,
+      potentially causing numerical precision loss during round
+      trips.
+  * Changed
+    - Adding pre-read checking of input-file existence to
+      `yodadiff`.
+    - Suppress header line from `yodals -l` output, making parsing
+      easier.
+
+-------------------------------------------------------------------
 Thu Sep 17 08:04:08 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 2.1.4:

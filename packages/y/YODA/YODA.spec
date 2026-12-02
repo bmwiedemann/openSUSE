@@ -24,7 +24,7 @@
 %endif
 %define so_name lib%{name}-%(echo %{version} | tr '.' '_')
 Name:           YODA
-Version:        2.1.4
+Version:        2.1.5
 Release:        0
 Summary:        A small set of data analysis classes for MC event generator validation analyses
 License:        GPL-2.0-only
