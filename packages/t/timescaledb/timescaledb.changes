@@ -1,4 +1,80 @@
 -------------------------------------------------------------------
+Tue Dec  1 20:17:38 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 2.32.2
+  This release contains performance improvements and bug fixes
+  since the 2.32.1 release. We recommend that you upgrade at the
+  next available opportunity.
+
+  - Bugfixes
+    - #10487 Race condition because of different planner and
+      execution snapshots
+    - #11070 Fix missing snapshot when a job worker exits before
+      the scheduler sees it start
+    - #11091 Fix a NULL tenant value disabling granular refresh
+      tracking on other hypertables
+    - #11134 Fix scheduler warning when cancelling a job whose
+      worker already exited
+    - #11136 Do not use search_path for chunk constraint operators
+    - #11140 Fix "more than one bgw job stat found" error in
+      alter_job
+    - #11149 Fix sporadic "function returned NULL" error when
+      inserting creates a chunk on a hypertable with row triggers
+    - #11150 Fix telemetry failing with "certificate verify failed"
+      on Windows
+    - #11170 Require table ownership in create_hypertable
+    - #11210 Fix ALTER DATABASE RENAME, ALTER DATABASE SET
+      TABLESPACE and CREATE DATABASE TEMPLATE failing because the
+      database is in use by its scheduler
+    - #11226 Fix crash in vectorized aggregation with polymorphic
+      functions
+    - #11020 Create NOT NULL constraint on continuous aggregate
+      materialization hypertables on PG18
+    - #11213 Block background jobs owned by a superuser when the
+      database owner is not a superuser
+
+-------------------------------------------------------------------
+Thu Nov 19 19:25:15 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 2.32.1
+  This release contains performance improvements, bug and security
+  fixes since the 2.32.0 release. We recommend that you upgrade at
+  the next available opportunity.
+
+  This release is compatible with the latest PostgreSQL minor
+  releases, 18.7, 17.12 and 16.16 (announcement) and above, and is
+  fully backward compatible with older Postgres minor versions.
+  Previous TimescaleDB patch versions are affected by a background
+  worker issue on these newer PostgreSQL minor releases: every job
+  run by the scheduler fails. We strongly recommend that, before
+  upgrading PostgreSQL, you first upgrade TimescaleDB to this
+  version.
+
+  Bugfixes:
+  - #10971, #11086 Keep the wait after a job crash when the
+    scheduler reloads jobs
+  - #11015 Fix background jobs failing on new PostgreSQL minor
+    releases
+  - #11019 Fix internal error when a job commits inside run_job
+  - #11028 Create chunk indexes without switching to the catalog
+    owner
+  - #11029 Analyze expressions of columns added to continuous
+    aggregates as the calling user
+  - #11031 Create indexes on continuous aggregates as the calling
+    user
+  - #11032 Add foreign keys to chunks as the chunk owner
+  - #11035 Do not switch to catalog owner for constraint drops and
+    view updates
+  - #11037 Only switch to catalog owner to create tables in the
+    internal schema
+  - #11042 Check ownership before validating a unique index on a
+    compressed chunk
+  - #11036 Do not switch to catalog owner when setting chunk
+    replica identity
+  - #11094 Fix update to 2.28.0 failing with leftover
+    materialization ranges of dropped continuous aggregates
+
+-------------------------------------------------------------------
 Thu Nov 12 13:47:53 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 2.32.0
