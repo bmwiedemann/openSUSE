@@ -87,4 +87,12 @@
     <comment></comment>
     <requestid>1360705</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>d135eec3340712af4d26bf902a17693d</srcmd5>
+    <version>26.08</version>
+    <time>1796227594</time>
+    <user>anag_factory</user>
+    <comment>Update pgn-extract to 26.08: -# and -d interaction fixes, arguments.json, --json and -Wxlalgc/-Wxolalgc handling</comment>
+    <requestid>1402355</requestid>
+  </revision>
 </revisionlist>

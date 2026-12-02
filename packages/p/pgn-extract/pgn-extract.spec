@@ -17,13 +17,12 @@
 #
 
 
-%define mver    26-04
+%define mver    26-08
 Name:           pgn-extract
-Version:        26.04
+Version:        26.08
 Release:        0
 Summary:        A CLI program for manipulating PGN files
 License:        GPL-3.0-or-later
-Group:          Amusements/Games/Board/Chess
 URL:            https://www.cs.kent.ac.uk/people/staff/djb/pgn-extract/
 Source0:        https://www.cs.kent.ac.uk/~djb/pgn-extract/pgn-extract-%{mver}.tgz
 Source100:      %{name}.changes
@@ -45,7 +44,7 @@ For a full description of pgn-extract's functionality see
 %{_docdir}/%{name}/help.html.
 
 %prep
-%autosetup -p1 -n %{name}
+%autosetup -p1 -n %{name}-%{mver}
 
 %build
 CFLAGS="%{optflags}" make

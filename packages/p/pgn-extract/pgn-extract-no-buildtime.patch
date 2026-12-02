@@ -1,8 +1,6 @@
-Index: pgn-extract/argsfile.c
-===================================================================
---- pgn-extract.orig/argsfile.c
-+++ pgn-extract/argsfile.c
-@@ -289,8 +289,8 @@ usage_and_exit(void)
+--- a/argsfile.c
++++ b/argsfile.c
+@@ -291,8 +291,8 @@ usage_and_exit(void)
      const char **data = help_data;
  
      fprintf(GlobalState.logfile,

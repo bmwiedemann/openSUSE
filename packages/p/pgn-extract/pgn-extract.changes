@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:22:49 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 26.08:
+  * Version 26.08: fixes to the interaction between -# and -d,
+    adds a machine-readable arguments.json for programmatic
+    integration, and improves the --json output.
+  * Version 26.07: added -Wxlalgc and -Wxolalgc, and -Wfen with
+    --plylimit now limits the plies output.
+  * Version 26.06: bug fix for long games with variations requiring
+    positional matches.
+  * Version 26.05: added --summary; stdin is no longer buffered
+    when connected to a tty, so output appears immediately.
+
+-------------------------------------------------------------------
 Fri Jun 19 09:53:08 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to 26.04
@@ -140,4 +154,3 @@ Sun Jan 28 13:59:29 UTC 2018 - aloisio@gmx.com
 Sun Feb  7 01:56:01 UTC 2010 - packman@links2linux.de - 16.7
 
 - initial package, version 16.7
-
