@@ -75,4 +75,41 @@ Local build green on openSUSE_Tumbleweed/aarch64, rpmlint 0 errors / 0 warnings.
     <comment>1</comment>
     <requestid>1385249</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>aebeead5d5e92facdebf7f2ca16e0695</srcmd5>
+    <version>0.82.0</version>
+    <time>1796227584</time>
+    <user>anag_factory</user>
+    <comment>- update to 0.82.0 (GHSA-wh99-5qx8-cgh4, GHSA-p39g-3xw6-83jx,
+    GHSA-p398-cgqf-c48x):
+  * Accept AWS GovCloud regions and s3 bucket-subdomain
+    wildcards
+  * Unify platform commands and automatic enrollment
+  * Approvals for allow_domain endpoints
+  * Add session terminal recording (NEP-0010)
+  * Add phantom_format to custom credentials
+  * Match AWS operations in endpoint_policy on aws_auth routes
+  * Derive aws_auth signing region from request host for
+    wildcard upstreams
+  * Select aws_auth signing profile by placeholder access key ID
+  * Network approval for plain-HTTP forward requests
+  * Add nono login and logout commands
+  * Unix-socket webhook transport and network approvals in nono
+    proxy
+  * Support approval elevation for AF_UNIX pathname sockets
+  * Record proxy audit events live to audit log
+  * Simplify remote session display and selector layout
+  * Allow mise to read ~/.tool-versions
+  * Explain unavailable managed credentials to clients
+  * Omit credential failure bodies for HTTP/1.1 HEAD
+  * Distinguish credential capture failures in HTTP responses
+  * Normalize trailing slash in endpoint rule paths
+  * Skip synthetic _EP_ env vars for endpoint-filtered routes
+  * Scope macOS process-exec to the read set
+  * Enforce endpoint rules on plain-HTTP forward requests
+  * Strip hop headers when the colon is spaced
+  * Keep exact-file directory bypasses literal
+  * Fail upstream connections that go silent</comment>
+    <requestid>1402314</requestid>
+  </revision>
 </revisionlist>

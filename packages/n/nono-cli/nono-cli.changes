@@ -1,4 +1,66 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:13:11 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 0.82.0 (GHSA-wh99-5qx8-cgh4, GHSA-p39g-3xw6-83jx,
+    GHSA-p398-cgqf-c48x):
+  * Accept AWS GovCloud regions and s3 bucket-subdomain
+    wildcards
+  * Unify platform commands and automatic enrollment
+  * Approvals for allow_domain endpoints
+  * Add session terminal recording (NEP-0010)
+  * Add phantom_format to custom credentials
+  * Match AWS operations in endpoint_policy on aws_auth routes
+  * Derive aws_auth signing region from request host for
+    wildcard upstreams
+  * Select aws_auth signing profile by placeholder access key ID
+  * Network approval for plain-HTTP forward requests
+  * Add nono login and logout commands
+  * Unix-socket webhook transport and network approvals in nono
+    proxy
+  * Support approval elevation for AF_UNIX pathname sockets
+  * Record proxy audit events live to audit log
+  * Simplify remote session display and selector layout
+  * Allow mise to read ~/.tool-versions
+  * Explain unavailable managed credentials to clients
+  * Omit credential failure bodies for HTTP/1.1 HEAD
+  * Distinguish credential capture failures in HTTP responses
+  * Normalize trailing slash in endpoint rule paths
+  * Skip synthetic _EP_ env vars for endpoint-filtered routes
+  * Scope macOS process-exec to the read set
+  * Enforce endpoint rules on plain-HTTP forward requests
+  * Strip hop headers when the colon is spaced
+  * Keep exact-file directory bypasses literal
+  * Fail upstream connections that go silent
+  * Support kitty release and repeat events in detach matcher
+  * Pause the PTY relay for network approval prompts
+  * Network approval backends
+  * Detect Landlock ABI up to V9, keep enforcement at V6
+  * Include denial_category in proxy deny log lines
+  * Add rtk_state group
+  * Opt-in namespace isolation (NEP-0004)
+  * Require fully qualified package profile names
+  * Skip approval requests for ungrantable procfs paths
+  * Read only the ELF regions the exec gate parses
+  * Redeem phantoms inside Basic credentials on token endpoints
+  * Add pathname Unix socket policy diagnostics
+  * Prevent UTF-8 nonce parsing panic
+  * Deny io_uring during AF_UNIX mediation
+  * Rewrite form-urlencoded OAuth token responses
+  * Answer 407 when an unauthenticated CONNECT arrives with an
+    upstream proxy
+  * Honor connect ports in supervised mode
+  * Simplify package profile listing for fully qualified names
+  * Redact proxy audit paths, reasons, and upstream URLs
+  * Retain ownership of credential command children
+  * Resolve wrapper exec targets after env assignments
+  * Keep --log-file output under --silent
+  * Tolerate skew in certificates
+  * Resolve the Authorization phantom on token endpoint requests
+  * Grant system_read_linux_core access to
+    /var/lib/ca-certificates
+  * Use HTTP/1.1 for AWS intercept routes
+
+-------------------------------------------------------------------
 Fri Oct 16 14:37:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.80.0 (skips 0.79.0):
