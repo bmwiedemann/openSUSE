@@ -37,24 +37,20 @@
 %bcond_with zchunk
 %endif
 Name:           librepo
-Version:        1.20.0
+Version:        1.22.1
 Release:        0
 Summary:        Repodata downloading library
 License:        LGPL-2.1-or-later
 Group:          Development/Libraries/C and C++
 URL:            https://github.com/rpm-software-management/librepo
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-#pull 4 commits from upstream master to fix GPG signature checks for repo metadata
-Patch0:         0001-gpgme-Improve-handling-of-expired-GPG-signatures-wit.patch
-Patch1:         0002-PGP-define-shared-error-message-constants-for-both.patch
-Patch2:         0003-gpgme-report-Signing-key-not-found-when-signing-key.patch
-Patch3:         0004-test-verify-missing-key-error-message-consistency.patch
+
 BuildRequires:  cmake
 BuildRequires:  doxygen
 BuildRequires:  pkgconfig
 BuildRequires:  python-rpm-macros
 BuildRequires:  pkgconfig(check)
-BuildRequires:  pkgconfig(glib-2.0) >= 2.28.0
+BuildRequires:  pkgconfig(glib-2.0) >= 2.66
 BuildRequires:  pkgconfig(gpgme)
 BuildRequires:  pkgconfig(libcrypto)
 BuildRequires:  pkgconfig(libcurl) >= 7.52.0

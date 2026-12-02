@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Mon Nov 30 12:56:23 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.22.1:
+  * Fixes:
+    + Make downloading a repository signature uncached, the same as we already
+      download the repository metadata file. This should decrease a probability
+      that the signature won't match the metadata file.
+    + Fix compiler warnings with libxml2-2.14.0.
+- Update version dependencies according to meson.build.
+- Drop upstream applied patches:
+  * 0001-gpgme-Improve-handling-of-expired-GPG-signatures-wit.patch
+  * 0002-PGP-define-shared-error-message-constants-for-both.patch
+  * 0003-gpgme-report-Signing-key-not-found-when-signing-key.patch
+  * 0004-test-verify-missing-key-error-message-consistency.patch
+
+-------------------------------------------------------------------
 Fri Jul 17 07:41:56 UTC 2026 - Radoslav Kolev <radoslav.kolev@suse.com>
 
 - Pull some fixes from upstream master to fix GPG check of repo metadata
