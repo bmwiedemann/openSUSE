@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Nov 25 14:51:07 UTC 2026 - Ali Abdallah <ali.abdallah@suse.com>
+
+- Update test to allow zstd 1.6.0
+
+- Added patch:
+ * update-test-for-zstd-1.6.0.patch
+
+-------------------------------------------------------------------
 Fri Jul 17 04:15:25 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.de>
 
 - Really build against system libzstd again: %pyproject_wheel does

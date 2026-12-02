@@ -198,4 +198,14 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1367574</requestid>
   </revision>
+  <revision rev="23" vrev="3">
+    <srcmd5>12fae1c463b055a0fb0642a4d0ad737e</srcmd5>
+    <version>0.25.0</version>
+    <time>1796227128</time>
+    <user>anag_factory</user>
+    <comment>Update test to allow zstd 1.6.0
+- Added patch:
+ * update-test-for-zstd-1.6.0.patch</comment>
+    <requestid>1400881</requestid>
+  </revision>
 </revisionlist>
