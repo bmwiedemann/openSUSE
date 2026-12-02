@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Fri Nov 27 13:11:03 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 1.46.3:
+  * bugfix:codedeploy: Tighten file permissions for on-premises
+    instance configuration file written by "aws deploy install".
+- from version 1.46.2:
+  * bugfix:credentials: Include web identity token in credential
+    cache key to prevent collisions across tokens for same role.
+  * bugfix:TLS: Remove "AAA Certificate Services" root from
+    vendored CA bundle.
+- from version 1.46.1:
+  * enhancement:CodeArtifact: Update npm login to write
+    configuration directly to .npmrc.
+  * enhancement:SSM SessionManager: Add warning message for
+    outdated SessionManagerPlugin version.
+- from version 1.46.0:
+  * feature:dependencies: Vendor botocore and s3transfer.
+- Packaging changes:
+  * Rebase ac_relax-depends.patch to relax requirements and declare
+    botocore and s3transfer.
+  * Unvendor botocore and s3transfer in %prep (remove vendored
+    copies and TopLevelImportAliasFinder).
+  * Keep python-botocore and python-s3transfer in Requires (update
+    botocore floor to >= 1.43.62); drop unused python-six.
+  * Add jmespath, python-dateutil, and urllib3 to Requires.
+  * Drop obsolete botocore.vendored sed cleanup in %prep.
+  * Modernize spec file with spec-cleaner.
+
+-------------------------------------------------------------------
 Wed Aug 19 19:03:51 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
 
 - Update to 1.45.64
