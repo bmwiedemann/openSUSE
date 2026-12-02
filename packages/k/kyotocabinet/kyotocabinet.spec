@@ -122,7 +122,7 @@ rm -rf %{buildroot}%{_datadir}/kyotocabinet
 rm -rf %{buildroot}%{_libdir}/libkyotocabinet.a
 
 %check
-# make check
+%make_build check
 
 %post   -n libkyotocabinet%{soname} -p /sbin/ldconfig
 %postun -n libkyotocabinet%{soname} -p /sbin/ldconfig

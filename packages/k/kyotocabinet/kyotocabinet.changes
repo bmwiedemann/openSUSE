@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  1 02:46:26 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite in %check with make check.
+
+-------------------------------------------------------------------
 Thu Oct 16 13:51:22 UTC 2025 - Dr. Werner Fink <werner@suse.de>
 
 - Add bug number bsc#1252197 
