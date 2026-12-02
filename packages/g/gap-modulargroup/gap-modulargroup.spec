@@ -17,7 +17,7 @@
 
 
 Name:           gap-modulargroup
-Version:        2.0.3
+Version:        2.1.0
 Release:        0
 Summary:        GAP: Finite-index subgroups of (P)SL(2,Integers)
 License:        GPL-3.0-or-later

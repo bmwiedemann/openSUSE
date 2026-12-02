@@ -1,8 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  2 11:01:26 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2.1.0
+  * It is now possible to actually call LiftToSL2Z
+
+-------------------------------------------------------------------
 Thu Jun 18 05:29:36 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.0.3
-  * No changelog was provided
+  * Rename WordGeneratorsOfGroup to GeneratorsOfGroup
 
 -------------------------------------------------------------------
 Mon Jun 15 16:10:03 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
