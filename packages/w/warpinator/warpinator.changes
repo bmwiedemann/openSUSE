@@ -1,10 +1,28 @@
 -------------------------------------------------------------------
+Mon Nov 30 12:52:45 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
+
+- Update to version 2.0.8:
+  * Updated translations.
+- Changes from version 2.0.7:
+  * manual-connect.ui: Allow copy/paste of ip addresses.
+  * Updated translations.
+- Changes from version 2.0.6:
+  * remote_registration.py: Fix TypeError when logging a failed
+    cert request (gh#linuxmint/warpinator#262)
+  * Fix invalid IPv6 fallback address
+    (gh#linuxmint/warpinator#258)
+  * Handle missing IPv4 netmask during discovery
+    (gh#linuxmint/warpinator#260)
+  * warpinator.py: Clear starting flag on a failed start, reset
+    menu item
+
+-------------------------------------------------------------------
 Thu Sep 24 15:59:00 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 2.0.5:
   * landlock: Ignore kernel patch suffixes
-    (gh#linuxmintwarpinator#261).
-  * Add fake/malicious websites (gh#linuxmintwarpinator#257).
+    (gh#linuxmint/warpinator#261).
+  * Add fake/malicious websites (gh#linuxmint/warpinator#257).
 
 -------------------------------------------------------------------
 Tue Jun 30 08:37:10 UTC 2026 - Dirk Müller <dmueller@suse.com>
