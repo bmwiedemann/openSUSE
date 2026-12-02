@@ -175,4 +175,12 @@
     <comment>Update fresh-editor to version 0.5.9</comment>
     <requestid>1398433</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>d7829cc28cd19e4aab4f3f70bf12462b</srcmd5>
+    <version>0.5.10</version>
+    <time>1796227603</time>
+    <user>anag_factory</user>
+    <comment>Update fresh-editor to 0.5.10: terminal and Markdown images, Program Resume, Orchestrator dock, CVE-2026-115905 fix</comment>
+    <requestid>1402362</requestid>
+  </revision>
 </revisionlist>

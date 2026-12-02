@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:44:11 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 0.5.10:
+  * Images in the integrated terminal (kitty graphics protocol),
+    in Markdown compose mode and for image files.
+  * Program Resume (OSC 7577): Fresh tells supporting terminals
+    how to reopen it, and its own terminals restore the running
+    program.
+  * Orchestrator dock: pin workspaces to the top and group them by
+    when they were last used; Orchestrator: Open now opens the
+    dock search.
+  * Open in Default App in the explorer and tab context menus,
+    which plugins can extend.
+  * vi mode: ZZ/ZQ, d^, d;, d,, +/-, _, counted finds and d%.
+  * Markdown code-block renderers can print colours in compose
+    mode.
+  * Logs no longer grow while idle; RUST_LOG can lower the log
+    level.
+  * Terminal scrollback holds its place while output continues,
+    and scrolling to the end resumes following.
+  * Review Diff, Workboard and Orchestrator fixes, and dependency
+    updates.
+  * Fix CVE-2026-115905: the zip crate extracted entries under
+    local-header names that can differ from the central
+    directory, so an archive could be checked under one set of
+    names and written under another; fresh-update now rejects
+    such archives and zip is updated past the fix
+    (bsc#1287906, GHSA-m665-v7pm-7grj).
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list.
+
+-------------------------------------------------------------------
 Wed Nov 18 13:59:06 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 0.5.9:
