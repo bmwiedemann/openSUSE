@@ -40,6 +40,9 @@ Source1:        vendor.tar.zst
 Source3:        %{name}-rpmlintrc
 BuildRequires:  cargo-packaging
 BuildRequires:  rust+cargo >= 1.79
+%if 0%{?is_opensuse} && 0%{?suse_version} == 1699
+BuildRequires:  curl
+%endif
 # For system linker
 Requires:       gcc
 ExclusiveArch:  %{rust_tier1_arches}
@@ -113,6 +116,24 @@ ls %{buildroot}%{_bindir}/rustup
 install -D -d -m 0755 %{buildroot}%{_datadir}/zsh/site-functions
 %{buildroot}%{_bindir}/rustup completions zsh > %{buildroot}%{_datadir}/zsh/site-functions/_rustup
 %{buildroot}%{_bindir}/rustup completions zsh cargo > %{buildroot}%{_datadir}/zsh/site-functions/_cargo
+
+%check
+%if 0%{?is_opensuse} && 0%{?suse_version} == 1699
+export RUSTUP_CI=1
+# Cargo 1.100 keeps test binaries under target/debug/build/rustup/*/out and
+# the test harness looks for rustup-init next to them.
+%{cargo_test} --no-default-features --features test,reqwest-rustls-tls --no-run
+for d in target/debug/build/rustup/*/out; do
+    if [ -d "$d" ] && [ ! -e "$d/rustup-init" ]; then
+        ln target/debug/rustup-init "$d/rustup-init"
+    fi
+done
+# Skip the static root certificate generator, it connects to hosts on the
+# internet. Skip the SOCKS proxy test, it builds a reqwest client directly
+# and needs a default rustls provider, which the rustls-only build does not
+# install.
+%{cargo_test} --no-default-features --features test,reqwest-rustls-tls -- --skip suite::static_roots::store_static_roots --skip download::tests::reqwest::socks_proxy_request
+%endif
 
 %files
 %{_bindir}/rustup

@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Nov 26 11:00:55 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite with cargo test.
+  Skip the static root certificate generator (needs network) and the
+  SOCKS proxy test (needs a default rustls provider). Add curl for the
+  rustup-init.sh help test. Tests run only on Tumbleweed, where the
+  build results are visible, so Leap and SLE builds are unchanged.
+
+-------------------------------------------------------------------
 Tue Nov 03 16:40:17 UTC 2026 - william.brown@suse.com
 
 - Update to version 1.29.3~0:
