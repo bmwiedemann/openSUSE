@@ -231,4 +231,12 @@ new dep of securemem lib</comment>
     <comment>update for ghc-9.14.1</comment>
     <requestid>1399245</requestid>
   </revision>
+  <revision rev="28" vrev="5">
+    <srcmd5>fe235ff90c230cc3b1a8bb2b298f1155</srcmd5>
+    <version>0.18.0</version>
+    <time>1796227282</time>
+    <user>anag_factory</user>
+    <comment>version update</comment>
+    <requestid>1401994</requestid>
+  </revision>
 </revisionlist>
