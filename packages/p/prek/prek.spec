@@ -17,7 +17,7 @@
 
 
 Name:           prek
-Version:        0.5.12
+Version:        0.6.0
 Release:        0
 Summary:        Reimagined version of pre-commit, built in Rust
 License:        MIT
