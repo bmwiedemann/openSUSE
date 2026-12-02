@@ -183,6 +183,13 @@ rm %{buildroot}/%{_sysconfdir}/bogofilter.cf.example
 # files, which 1.2.5 leaves in the source tree
 find %{buildroot} -name '.dirstamp' -delete
 
+# checks were dropped in 2015 when one spec built every backend with
+# --program-suffix; each flavor now builds on its own and passes
+%if 0%{?suse_version} > 1500
+%check
+%make_build check VERBOSE=
+%endif
+
 %if "%{flavor}" == "kyotocabinet"
 %post -n %{_name}-kyotocabinet
 %{_sbindir}/update-alternatives --install %{_bindir}/bogofilter bogofilter %{_bindir}/bogofilter-kyotocabinet 10 \

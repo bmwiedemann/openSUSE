@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec  1 18:46:42 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: run make check after the build.
+  The tests were dropped in 2015 because building all backends with
+  --program-suffix in one spec broke the test harness. Each backend
+  is now its own multibuild flavor, where the suite passes.
+- The suite skips 2 to 3 of its own tests (valgrind, leak checker,
+  transactional probe), depending on the backend.
+
+-------------------------------------------------------------------
 Sat Jul 25 19:12:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.2.5:

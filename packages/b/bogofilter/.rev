@@ -396,4 +396,12 @@ Thanks Martin for the alternatives implementation!
     <comment>Update to version 1.2.5: KyotoCabinet const-ness fix (also speeds up LMDB/SQLite3 full-database operations), memory leaks plugged in bogoutil/bogotune, static library builds removed upstream. Drops bogofilter-kyotocabinet.patch (backend is upstream now) and the autoreconf step; switches to the .tar.xz tarball. All three multibuild flavors built clean.</comment>
     <requestid>1367785</requestid>
   </revision>
+  <revision rev="38" vrev="2">
+    <srcmd5>ae6e1d065aaa8b5bb9868cf7fde0b3e0</srcmd5>
+    <version>1.2.5</version>
+    <time>1796227150</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1402122</requestid>
+  </revision>
 </revisionlist>
