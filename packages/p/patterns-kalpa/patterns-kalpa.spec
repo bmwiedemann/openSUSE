@@ -46,6 +46,7 @@ Provides:       pattern-visible()
 # need to require it as recommends are off
 Requires:       pattern() = update_test
 %endif
+Requires:       pattern() = selinux
 
 ### Base System Requirements
 Requires:       aaa_base
@@ -178,6 +179,7 @@ Requires:       ntfsprogs
 Requires:       container-selinux
 Requires:       policycoreutils
 Requires:       policycoreutils-python-utils
+Requires:       selinux-autorelabel
 Requires:       selinux-policy-targeted
 Requires:       selinux-tools
 
@@ -338,8 +340,8 @@ Requires:       plasma6-desktop-emojier
 Requires:       plasma6-systemmonitor
 Requires:       plasma6-workspace-wallpapers
 Requires:       qt6-imageformats
-Requires:       sddm-qt6
-Requires:       sddm-kcm6
+Requires:       plasma6-login-manager
+Requires:       plasma6-login-manager-kcm
 # Needed for proper theming support with GTK Flatpaks
 Requires:       xdg-desktop-portal-gtk
 Requires:       xdg-desktop-portal-kde6

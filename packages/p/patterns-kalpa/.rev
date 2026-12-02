@@ -185,4 +185,14 @@
 </comment>
     <requestid>1384819</requestid>
   </revision>
+  <revision rev="21" vrev="2">
+    <srcmd5>8a25ab1187c7e89b8db2be10b55a73fa</srcmd5>
+    <version>6.1.2</version>
+    <time>1796227632</time>
+    <user>anag_factory</user>
+    <comment>- Switch to plasma-login-manager
+- Add missing Requires for selinux functionality on freshly
+  installed systems</comment>
+    <requestid>1402454</requestid>
+  </revision>
 </revisionlist>
