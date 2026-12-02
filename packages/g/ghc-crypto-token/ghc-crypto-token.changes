@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Nov 30 04:08:55 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update crypto-token to version 0.2.2.
+  ## 0.2.2
+
+  * Rotate secrets by an RTS timer, with no thread of its own
+    [#2](https://github.com/kazu-yamamoto/crypto-token/pull/2)
+
+-------------------------------------------------------------------
 Sat Nov 21 01:37:17 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update crypto-token to version 0.2.1 revision 1.
