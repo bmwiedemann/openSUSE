@@ -218,4 +218,15 @@
            Reported in GitHub #22</comment>
     <requestid>1396024</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>5e22886c131810ee2ba0a18b908086dd</srcmd5>
+    <version>3.920.0</version>
+    <time>1796227587</time>
+    <user>anag_factory</user>
+    <comment>- updated to 3.920.0 (3.92)
+   see /usr/share/doc/packages/perl-Locale-Codes/Changes
+  3.91  2026-12-01  sbeck
+    -  NEW CODE(s)</comment>
+    <requestid>1402349</requestid>
+  </revision>
 </revisionlist>

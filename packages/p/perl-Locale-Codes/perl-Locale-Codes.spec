@@ -18,10 +18,10 @@
 
 %define cpan_name Locale-Codes
 Name:           perl-Locale-Codes
-Version:        3.910.0
+Version:        3.920.0
 Release:        0
-# 3.91 -> normalize -> 3.910.0
-%define cpan_version 3.91
+# 3.92 -> normalize -> 3.920.0
+%define cpan_version 3.92
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Distribution of modules to handle locale codes
 URL:            https://metacpan.org/release/%{cpan_name}
