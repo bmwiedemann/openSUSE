@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Nov 30 13:54:03 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: run test/ with pytest in %check
+  for every python flavor (suse_version > 1500 only). Skip
+  test_create_mb_policy.py, test_mba_parsing.py and
+  test_tenant_timeout_initialization (18 tests), they need
+  tpm2.0-tools, which is not built for i586. Add the test
+  BuildRequires.
+
+-------------------------------------------------------------------
 Tue Nov 03 10:26:23 UTC 2026 - aplanas@suse.com
 
 - Fix ownership of packaged files (bsc#1289196)

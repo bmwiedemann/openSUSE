@@ -459,4 +459,12 @@
     keylime user and group exist before installation (forwarded request 1394659 from aplanas)</comment>
     <requestid>1394661</requestid>
   </revision>
+  <revision rev="57" vrev="3">
+    <srcmd5>54dfcd55462d00b8828f8fccedc27cfb</srcmd5>
+    <version>7.14.3</version>
+    <time>1796227130</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1401751</requestid>
+  </revision>
 </revisionlist>
