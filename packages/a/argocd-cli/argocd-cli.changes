@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec 02 05:46:29 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 3.6.4:
+  * fix(cli): clean up temporary directory in PrintDiff
+    (cherry-pick #31153 for 3.6) (#31313)
+  * chore(deps): update docker.io/library/ubuntu:26.04 docker
+    digest to d66b366 (release-3.6) (#31278)
+
+-------------------------------------------------------------------
 Wed Nov 25 05:47:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 3.6.3:
