@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec 02 13:33:10 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 1.7.2:
+  * chore(version): bump version
+  * fix(compositor): wait for display GPUs held by another DRM master (#206)
+  * ci(release): require approved OpenPGP tag signatures
+  * docs(security): add trusted maintainer signing key
+  * chore(flake): update flake.lock
+  * chore(flake): update flake.lock
+  * chore(flake): update flake.lock
+  * ci(workflows): remove Cachix and flake update workflows
+
+-------------------------------------------------------------------
 Fri Nov 20 15:37:16 UTC 2026 - Khang Lê <neyfua@proton.me>
 
 - Update to version 1.7.1:
