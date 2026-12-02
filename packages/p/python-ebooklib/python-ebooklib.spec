@@ -18,13 +18,12 @@
 
 %define         _name ebooklib
 Name:           python-ebooklib
-Version:        0.20
+Version:        0.21
 Release:        0
 Summary:        Ebook library which can handle EPUB2/EPUB3 format
 License:        AGPL-3.0-or-later
 URL:            https://github.com/aerkalov/ebooklib
 Source0:        https://files.pythonhosted.org/packages/source/e/%{_name}/%{_name}-%{version}.tar.gz
-Patch0:         remove-six.patch
 BuildRequires:  %{python_module lxml}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pygments}
@@ -33,18 +32,14 @@ BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  python-rpm-macros
 Requires:       python-lxml
-%if 0%{?suse_version} < 1600
-ExclusiveArch:  do_not_build
-%else
 BuildArch:      noarch
-%endif
 %python_subpackages
 
 %description
 %{summary}.
 
 %prep
-%autosetup -p1 -n %{_name}-%{version}
+%autosetup -n %{_name}-%{version}
 
 %build
 %pyproject_wheel

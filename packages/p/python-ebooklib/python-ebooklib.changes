@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Tue Dec  1 21:01:10 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
+
+- Update to version 0.21:
+  + Update README.md with list of popular projects using eboolib
+  + EpubWriter: use the mtime option as the date_time value of zip metadata
+  + Remove Python 2.x support
+  + Write dcterms:modified as UTC time
+  + fix: generate unique ids for multiple authors
+  + Security: Path traversal in Directory.read() via crafted epub manifest
+  + Do not use the content encoding as a media type
+  + Document spine-first reading order and stable resource tail
+  + Fix ty typecheck failure in sourcecode plugin
+  + Fix automatic page-list extraction to require pagebreak semantics
+  + Fix chapter loss for Unicode XHTML with encoding declarations
+  + fix: select EPUB 3 nav by namespaced epub:type tokens, with lone-nav fallback
+  + Fix semantic navigation selection during EPUB import
+  + Return an empty list for missing metadata namespaces
+  + fix: preserve leading body text but ignore whitespace-only text
+  + Preserve text directly inside chapter body elements
+  + Preserve cover page IDs and filenames from the manifest
+  + fix: avoid duplicate generated item IDs, with docs
+  + Avoid collisions when assigning automatic item IDs
+  + fix: read empty or malformed NCX as an empty TOC list
+  + Read an empty NCX map as an empty table of contents
+  + fix: respect package unique-identifier when reading metadata
+  + Respect the package unique-identifier when reading metadata
+  + test against Python 3.15
+- remove remove-six.patch, as upstream removed it themselves
+
+-------------------------------------------------------------------
 Wed Jan 21 00:20:36 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
 
 - initial package
