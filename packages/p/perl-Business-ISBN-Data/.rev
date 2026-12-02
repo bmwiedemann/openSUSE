@@ -949,4 +949,19 @@
   	* data update for 2026-11-01</comment>
     <requestid>1398398</requestid>
   </revision>
+  <revision rev="77" vrev="1">
+    <srcmd5>58d3ff583662654baaafd95a6cf5cba6</srcmd5>
+    <version>20261128.1.0</version>
+    <time>1796227133</time>
+    <user>anag_factory</user>
+    <comment>- updated to 20261128.1.0 (20261128.001)
+   see /usr/share/doc/packages/perl-Business-ISBN-Data/Changes
+  20261128.001 2026-11-28T20:19:00Z
+  	* data update for 2026-11-28
+  20261126.001 2026-11-26T17:48:45Z
+  	* data update for 2026-11-26
+  20261120.001 2026-11-23T15:31:18Z
+  	* data update for 2026-11-23</comment>
+    <requestid>1401788</requestid>
+  </revision>
 </revisionlist>
