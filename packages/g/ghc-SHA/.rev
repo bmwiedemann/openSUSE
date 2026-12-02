@@ -102,4 +102,12 @@ dep of pandoc</comment>
     <comment>update for ghc-9.14.1</comment>
     <requestid>1399047</requestid>
   </revision>
+  <revision rev="13" vrev="10">
+    <srcmd5>208a5fdca8f90a46939ca600e48e503e</srcmd5>
+    <version>1.6.4.4</version>
+    <time>1796227170</time>
+    <user>anag_factory</user>
+    <comment>version update</comment>
+    <requestid>1401924</requestid>
+  </revision>
 </revisionlist>
