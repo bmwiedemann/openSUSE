@@ -980,4 +980,12 @@ This is a less intrusive change than the original https://build.opensuse.org/req
     <comment>1</comment>
     <requestid>1397879</requestid>
   </revision>
+  <revision rev="115" vrev="1">
+    <srcmd5>0c6ed76a43f41813b9f085eed8f0d357</srcmd5>
+    <version>3.34.1</version>
+    <time>1796227626</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1402441</requestid>
+  </revision>
 </revisionlist>

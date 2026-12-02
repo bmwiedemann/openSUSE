@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Wed Dec  2 08:46:52 UTC 2026 - Yifan Jiang <yfjiang@suse.com>
+
+- Make libfreerdp3-3 require the matching libwinpr3-3 and librdtk0-0
+  versions and libfreerdp-server-proxy3-3 the matching libfreerdp3-3
+  version: the soname dependencies alone allowed mixing 3.34.1
+  libraries with older ones, failing with undefined symbol
+  winpr_i18n_enable_translation
+- Add the missing CVE and bugzilla references to the 3.22.0 to
+  3.33.1 changelog entries
+- Update to version 3.34.1:
+  * Minor bug and regression fix release:
+    + [codec,dsp] fix GSM610 context reset with SOXR (#14361)
+    + [channels,rdpdr] fix windows hotplug for more than one connection
+      (#14362)
+    + [server,shadow] log the certificate error only on failure (#14365)
+    + AAD error code signed, JWT parameter order, SDL RAIL
+      SDL_WINDOW_HIGH_PIXEL_DENSITY (#14368)
+    + [client,android] clipboard fixes and a per-bookmark option (#14350)
+    + [client,X11] relay clipboard files between FreeRDP clients (#14297)
+- Update to version 3.34.0:
+  * Major feature and bugfix release:
+    + Shadow server now supports wayland-mutter / windows / macos
+    + [experimental] AV2 codec support
+    + [experimental] HEVC codec support
+    + [experimental] server side UDP support
+    + SDL client now has a debug overlay
+    + Issues uncovered by the Anthropic OSS scanner have been addressed
+    + New CMake options: WITH_SHADOW_MUTTER, WITH_GFX_AV2,
+      WITH_RDPEUDP_SERVER, WITH_SDL_AUDIO; WITH_AOM and WITH_DAV1D now depend
+      on WITH_GFX_AV1
+  * CVE:
+    + Advisories are not yet published upstream, monitor
+      https://github.com/FreeRDP/FreeRDP/security/advisories for updates
+
+-------------------------------------------------------------------
 Sun Nov 15 14:30:32 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Run the upstream unit tests: pass -DBUILD_TESTING=ON to CMake so
@@ -34,7 +69,7 @@ Wed Nov 11 21:22:21 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
     + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-m6hp-4798-x78x
     + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-9c9j-2r7q-5gx2
     + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-ch3p-5r9r-w86p
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-76c4-7552-ffhv
+    + CVE-2026-134763 (bsc#1291673, GHSA-76c4-7552-ffhv)
     + [channels,cliprdr] send empty format list
     + [server,shadow] ignore the alpha byte when comparing X11 captures
     + [client, ios] Add text clipboard, several fixes for ios clients.
@@ -179,19 +214,20 @@ Tue Nov  3 09:36:27 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
       and feedback for bugs/regressions/... was huge, so we will do a patch
       release with all the papercuts and bug still in the backlog soon.
   * CVE:
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-hhfh-fvm7-7w65
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-pq35-c472-69w2
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-v7hr-xh82-79p7
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-9r9q-9r7p-4mr6
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-76c4-7552-ffhv
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-j5pq-cm28-qm6v
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-2hm9-2h5q-x525
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-hj6g-r86h-wrcg
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-fw6x-h8gw-778w
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-q8p6-8mmj-j4ph
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-r664-f94r-rgg6
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-4g67-jhpc-q5xp
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-8m87-jj8p-2fqc
+    + CVE-2026-137453 (bsc#1292152, GHSA-hhfh-fvm7-7w65)
+    + CVE-2026-137460 (bsc#1292143, GHSA-pq35-c472-69w2)
+    + CVE-2026-137459 (bsc#1292144, GHSA-v7hr-xh82-79p7)
+    + CVE-2026-137458 (bsc#1292145, GHSA-9r9q-9r7p-4mr6)
+    + CVE-2026-134763 (bsc#1291673, GHSA-76c4-7552-ffhv)
+    + CVE-2026-137457 (bsc#1292146, GHSA-j5pq-cm28-qm6v)
+    + CVE-2026-137456 (bsc#1292147, GHSA-2hm9-2h5q-x525)
+    + CVE-2026-137455 (bsc#1292150, GHSA-hj6g-r86h-wrcg)
+    + CVE-2026-125394 (bsc#1289845, bsc#1289847, GHSA-fw6x-h8gw-778w)
+    + CVE-2026-137077 (bsc#1292121, GHSA-q8p6-8mmj-j4ph)
+    + CVE-2026-137454 (bsc#1292151, GHSA-r664-f94r-rgg6)
+    + CVE-2026-137462 (bsc#1292141, GHSA-4g67-jhpc-q5xp)
+    + CVE-2026-137461 (bsc#1292142, GHSA-8m87-jj8p-2fqc)
+    + CVE-2026-137452 (bsc#1292153)
     + [core,nla] report NTLM rejected
     + [codec,av1] fix colours of decoded YUV444 frames
     + [core,peer] skip disconnect sequence when MCS not established
@@ -276,51 +312,51 @@ Mon Oct 19 11:38:51 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 3.32.2:
   * ## CVE:
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-4g67-jhpc-q5xp
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-799q-hjgw-g55g
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-cg4f-57hc-v7w7
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-rrp5-666j-g6gp
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-wg7g-gx9g-r96c
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-f53w-3364-jr35
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-66mr-7wc7-23vc
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-hqf8-95c7-6r92
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-8g9g-hqqp-fw69
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-jq25-3374-4262
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-7qw2-8h66-pvpw
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-5j39-x36c-x9pm
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-6p3w-fv52-cf24
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-4qq4-qwxq-49m8
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-x7w3-32ch-x2jq
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-v3q2-qjvf-7rqw
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-4vh4-3pc3-32p7
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-x4x6-2hrm-hvq9
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-8rjm-m7xg-mg6m
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-xc85-4mqc-xgcx
+    + CVE-2026-137462 (bsc#1292141, GHSA-4g67-jhpc-q5xp)
+    + CVE-2026-121386 (bsc#1289445, GHSA-799q-hjgw-g55g)
+    + CVE-2026-121395 (bsc#1289454, GHSA-cg4f-57hc-v7w7)
+    + CVE-2026-121388 (bsc#1289447, GHSA-rrp5-666j-g6gp)
+    + CVE-2026-121387 (bsc#1289446, GHSA-wg7g-gx9g-r96c)
+    + CVE-2026-121950 (bsc#1289518, GHSA-f53w-3364-jr35)
+    + CVE-2026-121389 (bsc#1289448, GHSA-66mr-7wc7-23vc)
+    + CVE-2026-121390 (bsc#1289449, GHSA-hqf8-95c7-6r92)
+    + CVE-2026-121391 (bsc#1289450, GHSA-8g9g-hqqp-fw69)
+    + CVE-2026-121392 (bsc#1289451, GHSA-jq25-3374-4262)
+    + CVE-2026-121393 (bsc#1289452, GHSA-7qw2-8h66-pvpw)
+    + CVE-2026-121394 (bsc#1289453, GHSA-5j39-x36c-x9pm)
+    + CVE-2026-121396 (bsc#1289455, GHSA-6p3w-fv52-cf24)
+    + CVE-2026-121951 (bsc#1289552, GHSA-4qq4-qwxq-49m8)
+    + CVE-2026-121397 (bsc#1289456, GHSA-x7w3-32ch-x2jq)
+    + CVE-2026-121398 (bsc#1289457, GHSA-v3q2-qjvf-7rqw)
+    + CVE-2026-121399 (bsc#1289458, GHSA-4vh4-3pc3-32p7)
+    + CVE-2026-121400 (bsc#1289459, GHSA-x4x6-2hrm-hvq9)
+    + CVE-2026-121401 (bsc#1289460, GHSA-8rjm-m7xg-mg6m)
+    + CVE-2026-121952 (bsc#1289572, GHSA-xc85-4mqc-xgcx)
+    + CVE-2026-121953 (bsc#1289586, GHSA-6wqx-rv3q-vcxp)
+    + CVE-2026-121954 (bsc#1289590, GHSA-fg78-v8j5-8697)
+    + CVE-2026-121955 (bsc#1289591, GHSA-983v-jp34-f3fm)
+    + CVE-2026-121956 (bsc#1289598, GHSA-2557-79qc-6gfr)
+    + CVE-2026-121957 (bsc#1289594, GHSA-xjhw-2r55-m95g)
+    + CVE-2026-121958 (bsc#1289595, GHSA-m59q-wm7v-mp57)
+    + CVE-2026-121959 (bsc#1289596, GHSA-x26g-fp9v-c2pg)
+    + CVE-2026-121402 (bsc#1289461, GHSA-c426-ppvf-jpfg)
+    + CVE-2026-121403 (bsc#1289462, GHSA-5qqp-5ffm-m3p9)
+    + CVE-2026-121404 (bsc#1289463, GHSA-fqcj-rwww-2498)
+    + CVE-2026-121405 (bsc#1289466, GHSA-r387-jjq3-87hv)
+    + CVE-2026-121406 (bsc#1289467, GHSA-2c9x-4gr7-hrwx)
+    + CVE-2026-121407 (bsc#1289468, GHSA-x8vp-ff7m-294g)
+    + CVE-2026-121960 (bsc#1289599, GHSA-3pg4-5r42-wxvj)
+    + CVE-2026-121961 (bsc#1289600, GHSA-qw7w-hhxq-763c)
+    + CVE-2026-121408 (bsc#1289469, GHSA-w897-ffhv-5j7g)
+    + CVE-2026-121409 (bsc#1289470, GHSA-3hf9-w6hr-hf9j)
+    + CVE-2026-121962 (bsc#1289601, GHSA-j536-qc58-pmf8)
+    + CVE-2026-121410 (bsc#1289471, GHSA-fqw6-jf2h-6fj6)
+    + CVE-2026-121963 (bsc#1289602, GHSA-cx9c-q4jc-wm6c)
+    + CVE-2026-121411 (bsc#1289472, GHSA-wffv-rjv2-h2x2)
+    + CVE-2026-121964 (bsc#1289603, GHSA-q82v-5wjg-6h57)
+    + CVE-2026-121412 (bsc#1289473, GHSA-m7xq-5f7v-hjvw)
     + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-v85m-wg84-5ffh
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-6wqx-rv3q-vcxp
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-fg78-v8j5-8697
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-983v-jp34-f3fm
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-2557-79qc-6gfr
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-xjhw-2r55-m95g
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-m59q-wm7v-mp57
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-x26g-fp9v-c2pg
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-c426-ppvf-jpfg
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-5qqp-5ffm-m3p9
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-fqcj-rwww-2498
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-r387-jjq3-87hv
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-2c9x-4gr7-hrwx
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-x8vp-ff7m-294g
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-3pg4-5r42-wxvj
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-qw7w-hhxq-763c
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-w897-ffhv-5j7g
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-3hf9-w6hr-hf9j
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-j536-qc58-pmf8
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-fqw6-jf2h-6fj6
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-cx9c-q4jc-wm6c
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-wffv-rjv2-h2x2
     + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-jqf4-4p68-4p43
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-q82v-5wjg-6h57
-    + Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-m7xq-5f7v-hjvw
   * ## What's Changed:
     + [channels,urbdrc] fix missing input range check
     + [channel,urbdrc] revert device reset and cancel
@@ -407,12 +443,12 @@ Tue Sep 29 07:34:53 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
     - AAudio backend for android
     - iOS client updates
   + CVE:
-    - GHSA-9qqc-m43j-g4r2
-    - https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-3m9q-g533-rqjq
-    - https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-262p-h989-vmpv
-    - https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-5xjc-c64q-m8r6
-    - https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-f3vg-h45x-6wgf
-    - https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-c49c-xm94-5qf3
+    - CVE-2026-109240 (bsc#1285096, GHSA-9qqc-m43j-g4r2)
+    - CVE-2026-114045 (bsc#1286438, GHSA-3m9q-g533-rqjq)
+    - CVE-2026-114044 (GHSA-262p-h989-vmpv)
+    - CVE-2026-114042 (bsc#1286424, GHSA-5xjc-c64q-m8r6)
+    - CVE-2026-114043 (bsc#1286426, GHSA-f3vg-h45x-6wgf)
+    - CVE-2026-114041 (GHSA-c49c-xm94-5qf3)
 
 -------------------------------------------------------------------
 Mon Sep 28 14:23:43 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
@@ -455,79 +491,80 @@ Mon Sep 28 14:23:43 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
       issues) ## CVE Note: Advisories will be published days/weeks
       after the release, so links are 404 until then.
     - By Opensec Intelligence
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-xq87-9rrm-6wqw
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-3rvr-qvx8-rj23
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-pvgq-84w2-93ph
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-xm53-352c-57jw
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-3mq5-xh88-9v62
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-mqxv-c882-m8w9
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-q6pp-28g8-xqjc
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-jgw9-wqvx-j495
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-5cgr-vmp8-fmvj
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-m7g5-gw57-cwcr
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-pjxv-5j98-cqx4
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-pw4j-ff39-9vjm
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-87v8-2gwr-ww9j
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-h7fx-22wv-4cg8
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-996j-34w6-5hgm
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-52xc-5973-w5vv
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-qjwp-c855-hc69
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-4ww8-3vqm-jgcf
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-96rv-gf42-7wq9
+    - CVE-2026-111374 (bsc#1285743, GHSA-xq87-9rrm-6wqw)
+    - CVE-2026-111375 (GHSA-3rvr-qvx8-rj23)
+    - CVE-2026-111376 (GHSA-pvgq-84w2-93ph)
+    - CVE-2026-111377 (bsc#1285747, GHSA-xm53-352c-57jw)
+    - CVE-2026-110829 (bsc#1285633, GHSA-3mq5-xh88-9v62)
+    - CVE-2026-110830 (bsc#1285634, GHSA-mqxv-c882-m8w9)
+    - CVE-2026-114046 (bsc#1286440, GHSA-q6pp-28g8-xqjc)
+    - CVE-2026-110831 (bsc#1285640, GHSA-jgw9-wqvx-j495)
+    - CVE-2026-110832 (bsc#1285641, GHSA-5cgr-vmp8-fmvj)
+    - CVE-2026-110833 (bsc#1285651, GHSA-m7g5-gw57-cwcr)
+    - CVE-2026-114047 (bsc#1286442, GHSA-pjxv-5j98-cqx4)
+    - CVE-2026-110834 (bsc#1285652, GHSA-pw4j-ff39-9vjm)
+    - CVE-2026-110835 (bsc#1285665, GHSA-87v8-2gwr-ww9j)
+    - CVE-2026-110836 (bsc#1285662, GHSA-h7fx-22wv-4cg8)
+    - CVE-2026-109678 (bsc#1285382, GHSA-996j-34w6-5hgm)
+    - CVE-2026-110837 (bsc#1285661, GHSA-52xc-5973-w5vv)
+    - CVE-2026-109679 (bsc#1285383, GHSA-qjwp-c855-hc69)
+    - CVE-2026-109680 (bsc#1285384, GHSA-4ww8-3vqm-jgcf)
+    - CVE-2026-109938 (bsc#1285385, GHSA-96rv-gf42-7wq9)
     - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-9qr4-rgq4-jfp8
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-cq4m-gwc5-w8rc
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-q9p9-j22r-577p
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-2jfv-j3wx-5cg4
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-g8jw-gv54-r94p
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-7vfc-chg9-q5r8
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-f46f-pxh9-w2rh
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-pg3f-chj4-mrw6
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-f526-rq4j-5ch8
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-8rpr-jjjg-5qv6
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-cmgx-558f-vh67
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-m998-cvfm-9444
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-99p4-8j24-wvj4
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-97pf-pwp3-2wrv
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-27m7-gwhh-6hhf
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-qpfh-m9w6-xf2x
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-q56j-jjh6-38jf
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-f554-v4xw-5j39
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-chh2-527f-x255
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-xf45-j844-588v
+    - CVE-2026-109939 (bsc#1285386, GHSA-cq4m-gwc5-w8rc)
+    - CVE-2026-109243 (bsc#1285116, GHSA-q9p9-j22r-577p)
+    - CVE-2026-109244 (bsc#1285117, GHSA-2jfv-j3wx-5cg4)
+    - CVE-2026-109940 (bsc#1285387, GHSA-g8jw-gv54-r94p)
+    - CVE-2026-109941 (bsc#1285388, GHSA-7vfc-chg9-q5r8)
+    - CVE-2026-109942 (bsc#1285389, GHSA-f46f-pxh9-w2rh)
+    - CVE-2026-109943 (bsc#1285515, GHSA-pg3f-chj4-mrw6)
+    - CVE-2026-109944 (bsc#1285514, GHSA-f526-rq4j-5ch8)
+    - CVE-2026-109945 (bsc#1285512, GHSA-8rpr-jjjg-5qv6)
+    - CVE-2026-111880 (bsc#1286028, GHSA-cmgx-558f-vh67)
+    - CVE-2026-110838 (bsc#1285656, GHSA-m998-cvfm-9444)
+    - CVE-2026-110839 (bsc#1285655, GHSA-99p4-8j24-wvj4)
+    - CVE-2026-109946 (bsc#1285511, GHSA-97pf-pwp3-2wrv)
+    - CVE-2026-111881 (bsc#1286124, GHSA-27m7-gwhh-6hhf)
+    - CVE-2026-111378 (bsc#1285748, GHSA-qpfh-m9w6-xf2x)
+    - CVE-2026-109947 (bsc#1285510, GHSA-q56j-jjh6-38jf)
+    - CVE-2026-109948 (bsc#1285508, GHSA-f554-v4xw-5j39)
+    - CVE-2026-109949 (bsc#1285507, GHSA-chh2-527f-x255)
+    - CVE-2026-109950 (bsc#1285506, GHSA-xf45-j844-588v)
     - By @DavidKorczynski
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-qq23-mqmv-pc65
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-jhxw-3hj9-9hqh
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-h44v-39x6-9xvg
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-6vjv-4hm3-6698
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-c3rh-2hv6-7hf2
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-jp2r-gm4v-wvq2
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-gvq8-v2fm-ffxv
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-jhv5-m83m-hxhq
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-grvc-qhhp-7h6m
+    - CVE-2026-109952 (bsc#1285504, GHSA-qq23-mqmv-pc65)
+    - CVE-2026-109953 (bsc#1285503, GHSA-jhxw-3hj9-9hqh)
+    - CVE-2026-109245 (bsc#1285121, GHSA-h44v-39x6-9xvg)
+    - CVE-2026-109246 (bsc#1285142, GHSA-6vjv-4hm3-6698)
+    - CVE-2026-109247 (bsc#1285143, GHSA-c3rh-2hv6-7hf2)
+    - CVE-2026-109248 (bsc#1285179, GHSA-jp2r-gm4v-wvq2)
+    - CVE-2026-109249 (bsc#1285181, GHSA-gvq8-v2fm-ffxv)
+    - CVE-2026-109250 (bsc#1285184, GHSA-jhv5-m83m-hxhq)
+    - CVE-2026-109251 (bsc#1285187, GHSA-grvc-qhhp-7h6m)
     - By @programmervuln
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-26cc-wjh8-hjw6
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-945c-qq5h-jqwp
+    - CVE-2026-111381 (bsc#1285751, GHSA-26cc-wjh8-hjw6)
+    - CVE-2026-111379 (bsc#1285749, GHSA-945c-qq5h-jqwp)
     - By @HAN-BAMBO
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-93g7-296p-j77j
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-6rj3-rf6g-3vw5
+    - CVE-2026-109252 (bsc#1285403, GHSA-93g7-296p-j77j)
+    - CVE-2026-109253 (bsc#1285406, GHSA-6rj3-rf6g-3vw5)
     - By @kimaiden1984-boop
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/HSA-wf3x-658c-52m5
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/HSA-2hhg-8xx6-v73w
+    - CVE-2026-109256 (bsc#1285413, GHSA-wf3x-658c-52m5)
+    - CVE-2026-109257 (bsc#1285415, GHSA-2hhg-8xx6-v73w)
     - By @jimaf
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-g4wg-67xq-8q53
+    - CVE-2026-109951 (bsc#1285505, GHSA-g4wg-67xq-8q53)
     - By @thawkahant
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-72qv-gcph-rfwf
+    - CVE-2026-111380 (GHSA-72qv-gcph-rfwf)
     - By @smaeljaish771
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-vqxm-9w7c-hvvx
+    - CVE-2026-109254 (bsc#1285407, GHSA-vqxm-9w7c-hvvx)
     - By @D7EAD
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-hxw3-57rq-3v4m
+    - CVE-2026-109255 (bsc#1285408, GHSA-hxw3-57rq-3v4m)
     - By @manus-use
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-f4pf-pgp4-f2r3
+    - CVE-2026-111382 (bsc#1285752, GHSA-f4pf-pgp4-f2r3)
     - By @router0mail
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-4mpr-hmqx-83q8
+    - CVE-2026-109242 (bsc#1285115, GHSA-4mpr-hmqx-83q8)
     - By mail
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-x7v7-9jp5-wqj2
-    - Https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-83g2-gf92-5c4g
+    - CVE-2026-109241 (bsc#1285097, GHSA-x7v7-9jp5-wqj2)
+    - CVE-2026-111373 (bsc#1285742, GHSA-83g2-gf92-5c4g)
+    - CVE-2026-109676 (bsc#1285380)
 
 -------------------------------------------------------------------
 Mon Sep 21 09:02:08 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
@@ -556,28 +593,28 @@ Thu Aug 27 19:36:21 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
     decoder which will result in faster client graphics for
     AVC/H264 sessions
   + CVE:
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-c5gr-hmqp-pwj4
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-h5w2-q35j-443h
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-m85m-3qxv-63h5
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-r9pv-ffph-6gg6
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-ffjr-p229-hpch
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-4464-r7qj-pgrx
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-2vf2-grvj-6g8x
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-hg4r-vv53-vwf8
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-57h7-vw2f-2f9x
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-v649-94v2-p72q
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-j5mq-3349-gwmm
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-23pf-q83q-x45r
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-pj8w-fh79-f438
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-vccg-35r5-8jrf
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-w9qg-g24r-77f6
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-f5p6-88mh-59vg
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-hw7p-5h2r-83gq
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-r7jx-j9h7-j4xj
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-6mpx-c8rj-whj5
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-x7v6-xfx3-52j6
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-9jcm-x588-gh26
-    https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-q65v-4w7q-hx3r
+    CVE-2026-91950 (bsc#1280883, GHSA-c5gr-hmqp-pwj4)
+    CVE-2026-91951 (bsc#1280885, GHSA-h5w2-q35j-443h)
+    CVE-2026-91952 (bsc#1280886, GHSA-m85m-3qxv-63h5)
+    CVE-2026-91953 (bsc#1280887, GHSA-r9pv-ffph-6gg6)
+    CVE-2026-91954 (bsc#1280888, GHSA-ffjr-p229-hpch)
+    CVE-2026-91955 (bsc#1280890, GHSA-4464-r7qj-pgrx)
+    CVE-2026-91964 (bsc#1280959, GHSA-2vf2-grvj-6g8x)
+    CVE-2026-91956 (bsc#1280891, GHSA-hg4r-vv53-vwf8)
+    CVE-2026-85090 (bsc#1278713, GHSA-57h7-vw2f-2f9x)
+    CVE-2026-85089 (bsc#1278712, GHSA-v649-94v2-p72q)
+    CVE-2026-91957 (bsc#1280892, GHSA-j5mq-3349-gwmm)
+    CVE-2026-91958 (bsc#1280893, GHSA-23pf-q83q-x45r)
+    CVE-2026-91959 (bsc#1280894, GHSA-pj8w-fh79-f438)
+    CVE-2026-91960 (bsc#1280965, GHSA-vccg-35r5-8jrf)
+    CVE-2026-91961 (bsc#1280964, GHSA-w9qg-g24r-77f6)
+    CVE-2026-91962 (bsc#1280962, GHSA-f5p6-88mh-59vg)
+    CVE-2026-91963 (bsc#1280961, GHSA-hw7p-5h2r-83gq)
+    CVE-2026-91946 (bsc#1280877, GHSA-r7jx-j9h7-j4xj)
+    CVE-2026-91947 (bsc#1280878, GHSA-6mpx-c8rj-whj5)
+    CVE-2026-91949 (bsc#1280880, GHSA-x7v6-xfx3-52j6)
+    CVE-2026-91948 (bsc#1280879, GHSA-9jcm-x588-gh26)
+    CVE-2026-91945 (bsc#1280876, GHSA-q65v-4w7q-hx3r)
   + Lots of other changes, please see upstream changelog:
     https://github.com/FreeRDP/FreeRDP/releases/tag/3.31.0
 - Add pkgconfig(aom), pkgconfig(dav1d) and pkgconfig(libyuv)
@@ -605,9 +642,9 @@ Thu Jul 23 04:00:53 UTC 2026 - Glen Masgai <glen.masgai@gmail.com>
 - Update to version 3.30.0:
   + Security, bugfix and maintenance release.
   + CVE fixes:
-    * CVE-XXXX-XXXXX (GHSA-m37j-jcr2-8gcc)
-    * CVE-XXXX-XXXXX (GHSA-vv64-95pc-vj9v)
-    * CVE-XXXX-XXXXX (GHSA-rqgv-grx4-xm6x)
+    * CVE-2026-68579 (GHSA-m37j-jcr2-8gcc)
+    * CVE-2026-73242 (bsc#1275297, GHSA-vv64-95pc-vj9v)
+    * CVE-2026-73241 (bsc#1275298, GHSA-rqgv-grx4-xm6x)
   + Changes:
     * Logon info update (#13060)
     * Websocket regression fix (#13064)
@@ -621,28 +658,28 @@ Thu Jul 23 04:00:53 UTC 2026 - Glen Masgai <glen.masgai@gmail.com>
 - Update to version 3.29.0:
   + Security, bugfix and maintenance release.
   + CVE fixes:
-    * CVE-XXXX-XXXXX (GHSA-43hh-p3vw-hfx3)
-    * CVE-XXXX-XXXXX (GHSA-ph3q-f9w8-7jf3)
-    * CVE-XXXX-XXXXX (GHSA-mwwh-mhp9-q7vm)
-    * CVE-XXXX-XXXXX (GHSA-whq8-c3v3-p8v8)
-    * CVE-XXXX-XXXXX (GHSA-hgj8-g595-wfc6)
-    * CVE-XXXX-XXXXX (GHSA-8v6m-2cmc-chx9)
-    * CVE-XXXX-XXXXX (GHSA-5wr6-8m8j-3h7f)
-    * CVE-XXXX-XXXXX (GHSA-89c6-jjrw-96h4)
-    * CVE-XXXX-XXXXX (GHSA-8xqm-wp3f-rfp9)
-    * CVE-XXXX-XXXXX (GHSA-jm8r-22j6-4m4v)
-    * CVE-XXXX-XXXXX (GHSA-2c6r-4pr4-9x8m)
-    * CVE-XXXX-XXXXX (GHSA-qmvw-52ph-q5pv)
-    * CVE-XXXX-XXXXX (GHSA-34hq-hwjw-q8v3)
-    * CVE-XXXX-XXXXX (GHSA-33gg-h66j-3697)
-    * CVE-XXXX-XXXXX (GHSA-vxp3-7g6q-rq2w)
-    * CVE-XXXX-XXXXX (GHSA-v89x-pc32-hqr7)
-    * CVE-XXXX-XXXXX (GHSA-pfxq-3qmw-8vjx)
-    * CVE-XXXX-XXXXX (GHSA-78jj-45vh-jpm5)
-    * CVE-XXXX-XXXXX (GHSA-69xf-pqrw-596x)
-    * CVE-XXXX-XXXXX (GHSA-8jj2-67pg-j6mg)
-    * CVE-XXXX-XXXXX (GHSA-qrxx-7g3c-j6w3)
-    * CVE-XXXX-XXXXX (GHSA-cj9v-h4hq-29jr)
+    * CVE-2026-66402 (bsc#1273241, GHSA-43hh-p3vw-hfx3)
+    * CVE-2026-67288 (bsc#1273247, GHSA-ph3q-f9w8-7jf3)
+    * CVE-2026-67289 (bsc#1273248, GHSA-mwwh-mhp9-q7vm)
+    * CVE-2026-67290 (bsc#1273324, GHSA-whq8-c3v3-p8v8)
+    * CVE-2026-67291 (bsc#1273326, GHSA-hgj8-g595-wfc6)
+    * CVE-2026-67292 (bsc#1273296, GHSA-8v6m-2cmc-chx9)
+    * CVE-2026-67293 (bsc#1273315, GHSA-5wr6-8m8j-3h7f)
+    * CVE-2026-67294 (bsc#1273322, GHSA-89c6-jjrw-96h4)
+    * CVE-2026-67295 (bsc#1273450, GHSA-8xqm-wp3f-rfp9)
+    * CVE-2026-67296 (bsc#1273329, GHSA-jm8r-22j6-4m4v)
+    * CVE-2026-67297 (bsc#1273332, GHSA-2c6r-4pr4-9x8m)
+    * CVE-2026-67298 (bsc#1273342, GHSA-qmvw-52ph-q5pv)
+    * CVE-2026-67299 (bsc#1273409, GHSA-34hq-hwjw-q8v3)
+    * CVE-2026-67300 (bsc#1273424, GHSA-33gg-h66j-3697)
+    * CVE-2026-67301 (bsc#1273416, GHSA-vxp3-7g6q-rq2w)
+    * CVE-2026-67302 (bsc#1273459, GHSA-v89x-pc32-hqr7)
+    * CVE-2026-67303 (bsc#1273494, GHSA-pfxq-3qmw-8vjx)
+    * CVE-2026-67304 (bsc#1273412, GHSA-78jj-45vh-jpm5)
+    * CVE-2026-68580 (bsc#1273410, GHSA-69xf-pqrw-596x)
+    * CVE-2026-66401 (bsc#1273224, GHSA-8jj2-67pg-j6mg)
+    * CVE-2026-67306 (bsc#1273499, GHSA-qrxx-7g3c-j6w3)
+    * CVE-2026-67305 (GHSA-cj9v-h4hq-29jr)
   + Changes:
     * [client,sdl] Handle requested clipboard MIME formats (#13007)
     * [client,x11] Fix RAIL HiDef window maximize (#13010)
@@ -690,14 +727,16 @@ Sun Jul 12 04:24:58 UTC 2026 - Glen Masgai <glen.masgai@gmail.com>
     * CMake preset support making it easier to create a working build configuration,
       see https://github.com/FreeRDP/FreeRDP/wiki/Compilation#presets
   + CVE fixes:
-    * CVE-XXXX-XXXXX (GHSA-pjqx-v446-x7fc)
-    * CVE-2026-63652 (GHSA-9g22-w2gr-vcmp)
-    * CVE-XXXX-XXXXX (GHSA-f27x-frr8-j9hc)
-    * CVE-2026-63633 (GHSA-72j9-356v-88xq)
-    * CVE-2026-63117 (GHSA-v64m-xxfw-hrv6)
+    * CVE-2026-64620 (bsc#1273122, GHSA-pjqx-v446-x7fc)
+    * CVE-2026-63652 (bsc#1276364, GHSA-9g22-w2gr-vcmp)
+    * CVE-2026-64621 (bsc#1273123, GHSA-f27x-frr8-j9hc)
+    * CVE-2026-63633 (bsc#1276377, GHSA-72j9-356v-88xq)
+    * CVE-2026-63117 (bsc#1276376, GHSA-v64m-xxfw-hrv6)
     * CVE-2026-57158 (bsc#1271305)
     * CVE-2026-57157 (bsc#1271304)
     * CVE-2026-57156 (bsc#1271303)
+    * CVE-2026-64624 (bsc#1273124)
+    * CVE-2026-109677 (bsc#1285381)
 
   + Changes:
     * feat(client): Modernize iOS client. (iFreeRDP) (#12949)
@@ -811,11 +850,12 @@ Thu Jun 18 03:31:15 UTC 2026 - Glen Masgai <glen.masgai@gmail.com>
     * Some client side statistics logging API was added. By default prints a (trace) log at the
       end of a session, but it can be queried at any time for some connection details.
   + CVE fixes:
-    * CVE-2026-55194
-    * CVE-2026-55193
-    * CVE-2026-55192
-    * CVE-2026-55191
-    * CVE-2026-55648
+    * CVE-2026-55194 (bsc#1276373)
+    * CVE-2026-55193 (bsc#1276372)
+    * CVE-2026-55192 (bsc#1276334)
+    * CVE-2026-55191 (bsc#1276371)
+    * CVE-2026-55648 (bsc#1276375)
+    * CVE-2026-55564 (bsc#1276374)
   + Changes:
     * Call winpr_InitializeSSL in TestWinPRUtils/TestNTLM (#12746)
     * [core,codec] Fix invalid overlap check (#12753)
@@ -1006,7 +1046,7 @@ Wed May 20 03:15:55 UTC 2026 - Glen Masgai <glen.masgai@gmail.com>
     * (sdl3): Fix oversized window on HiDPI Wayland (#12635)
     * [cache,bitmap] fix off-by-one in bitmap_cache_put bounds check (#12651)
     * [winpr,sspi] free fields buffer immediately (#12654)
-    * [codec,dsp] fix fencepost error in dsp_ima_clamp_step (#12655)
+    * [codec,dsp] fix fencepost error in dsp_ima_clamp_step (#12655, bsc#1263080)
 
 -------------------------------------------------------------------
 Tue Apr 14 20:41:44 UTC 2026 - Dennis Duda <seri@seri.tools>
@@ -1090,14 +1130,14 @@ Mon Mar 23 09:06:22 UTC 2026 - Yifan Jiang <yfjiang@suse.com>
     * Improved smartcard support
     * proxy now supports RFX graphics mode
   + Security Advisories
-    * CVE-2026-29774
-    * CVE-2026-29775
-    * CVE-2026-29776
-    * CVE-2026-31806
-    * CVE-2026-31883
-    * CVE-2026-31884
-    * CVE-2026-31885
-    * CVE-2026-31897
+    * CVE-2026-29774 (bsc#1259689)
+    * CVE-2026-29775 (bsc#1259684)
+    * CVE-2026-29776 (bsc#1259692)
+    * CVE-2026-31806 (bsc#1259653)
+    * CVE-2026-31883 (bsc#1259679)
+    * CVE-2026-31884 (bsc#1259680)
+    * CVE-2026-31885 (bsc#1259686)
+    * CVE-2026-31897 (bsc#1259693)
   + Changes
     * Attribute nodiscard related chanes (#12325, #12360, #12395, #12406,
       #12421, #12426, #12177, #12403, #12405, #12407, #12409, #12408,
@@ -1163,17 +1203,21 @@ Mon Mar 23 09:06:21 UTC 2026 - Yifan Jiang <yfjiang@suse.com>
 - Update to 3.23.0
   + We've received in depth analysis of FreeRDP client code and
     have addressed shortcomings uncovered by these.
-    * CVE-2026-26965
-    * CVE-2026-26955
-    * CVE-2026-26271
-    * CVE-2026-25997
-    * CVE-2026-25959
-    * CVE-2026-25955
-    * CVE-2026-25954
-    * CVE-2026-25953
-    * CVE-2026-25952
-    * CVE-2026-25942
-    * CVE-2026-25941
+    * CVE-2026-26965 (bsc#1258985)
+    * CVE-2026-26955 (bsc#1258982)
+    * CVE-2026-26271 (bsc#1258979)
+    * CVE-2026-25997 (bsc#1258977)
+    * CVE-2026-25959 (bsc#1258976)
+    * CVE-2026-25955 (bsc#1258973)
+    * CVE-2026-25954 (bsc#1258924)
+    * CVE-2026-25953 (bsc#1258923)
+    * CVE-2026-25952 (bsc#1258921)
+    * CVE-2026-25942 (bsc#1258920)
+    * CVE-2026-25941 (bsc#1258919)
+    * CVE-2026-26986 (bsc#1258967)
+    * CVE-2026-27015 (bsc#1258987)
+    * CVE-2026-27950 (bsc#1258941)
+    * CVE-2026-27951 (bsc#1258939)
   + Changes
     * Sdl cleanup (#12202)
     * [client,sdl] do not apply window offset (#12205)
@@ -1243,19 +1287,20 @@ Sun Feb  1 02:06:37 UTC 2026 - Yifan Jiang <yfjiang@suse.com>
     * We've received CVE reports, check
       https://github.com/FreeRDP/FreeRDP/security/advisories for more details!
       @Keryer reported an issue affecting client and proxy:
-      * CVE-2026-23948
+      * CVE-2026-23948 (bsc#1258001)
       @ehdgks0627 did some more fuzzying and found quite a number of client side bugs.
-      * CVE-2026-24682
-      * CVE-2026-24683
-      * CVE-2026-24676
-      * CVE-2026-24677
-      * CVE-2026-24678
-      * CVE-2026-24684
-      * CVE-2026-24679
-      * CVE-2026-24681
-      * CVE-2026-24675
-      * CVE-2026-24491
-      * CVE-2026-24680
+      * CVE-2026-24682 (bsc#1257989)
+      * CVE-2026-24683 (bsc#1257990)
+      * CVE-2026-24676 (bsc#1257983)
+      * CVE-2026-24677 (bsc#1257984)
+      * CVE-2026-24678 (bsc#1257985)
+      * CVE-2026-24684 (bsc#1257991)
+      * CVE-2026-24679 (bsc#1257986)
+      * CVE-2026-24681 (bsc#1257988)
+      * CVE-2026-24675 (bsc#1257982)
+      * CVE-2026-24491 (bsc#1257981)
+      * CVE-2026-24680 (bsc#1257987)
+      * CVE-2026-56297 (bsc#1271071)
 - Changes from version 3.21.0
   * [core,info] fix missing NULL check (#12157)
   * [gateway,tsg] fix TSG_PACKET_RESPONSE parsing (#12161)

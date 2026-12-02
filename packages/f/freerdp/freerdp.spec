@@ -42,7 +42,7 @@
 %define uwac_package %{uwac_version}-%{uwac_version}
 
 Name:           freerdp
-Version:        3.33.1
+Version:        3.34.1
 Release:        0
 Summary:        Remote Desktop Viewer Client
 License:        Apache-2.0
@@ -181,6 +181,11 @@ This package contains the following plugins for the proxy server:
 %package -n lib%{name}%{libfreerdp_package}
 Summary:        Remote Desktop Viewer client library
 Group:          System/Libraries
+# libfreerdp uses new libwinpr symbols in each release, the soname
+# dependency alone allows mixing with an older libwinpr
+Requires:       libwinpr%{libfreerdp_package} = %{version}-%{release}
+# libfreerdp-shadow links librdtk, keep both from the same build
+Requires:       librdtk%{rdtk_package} = %{version}-%{release}
 
 %description -n lib%{name}%{libfreerdp_package}
 FreeRDP is a client-side implementation of the Remote Desktop Protocol (RDP)
@@ -265,6 +270,7 @@ This package contains the development files for RDTK.
 %package -n lib%{name}-server-proxy%{libfreerdp_package}
 Summary:        FreeRDP Server Proxy library
 Group:          System/Libraries
+Requires:       lib%{name}%{libfreerdp_package} = %{version}-%{release}
 
 %description -n lib%{name}-server-proxy%{libfreerdp_package}
 This package contains the FreeRDP Server Proxy library files.
