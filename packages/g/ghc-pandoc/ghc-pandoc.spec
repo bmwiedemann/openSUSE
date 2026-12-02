@@ -263,8 +263,10 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %prep
 %autosetup -p1 -n %pkg_name-%{version}
+cabal-tweak-dep-ver tls '< 2.6' '< 2.7'
 
 %build
+%define cabal_configure_options -fembed_data_files -fhttp
 %ghc_lib_build
 
 %install
