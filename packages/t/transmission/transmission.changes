@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  1 14:06:11 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add transmission-qt6.12-QFile.patch: include QFile in DetailsDialog.cc for Qt 6.12+.
+
+-------------------------------------------------------------------
 Fri Oct 23 11:08:21 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 4.1.4:

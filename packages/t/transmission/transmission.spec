@@ -43,6 +43,8 @@ Source98:       transmission-user.conf
 Source99:       %{name}.rpmlintrc
 # PATCH-FEATURE-OPENSUSE harden_transmission-daemon.service.patch
 Patch0:         harden_transmission-daemon.service.patch
+# PATCH-FIX-UPSTREAM transmission-qt6.12-QFile.patch -- include QFile in DetailsDialog.cc for Qt 6.12+
+Patch1:         transmission-qt6.12-QFile.patch
 BuildRequires:  alts
 BuildRequires:  cmake
 BuildRequires:  fdupes

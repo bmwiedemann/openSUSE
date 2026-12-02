@@ -1229,4 +1229,12 @@
       on some desktops.</comment>
     <requestid>1392421</requestid>
   </revision>
+  <revision rev="115" vrev="2">
+    <srcmd5>be844af73a6ce856c6ebc6eaa68174ca</srcmd5>
+    <version>4.1.4</version>
+    <time>1796227491</time>
+    <user>anag_factory</user>
+    <comment>- Add transmission-qt6.12-QFile.patch: include QFile in DetailsDialog.cc for Qt 6.12+.</comment>
+    <requestid>1402092</requestid>
+  </revision>
 </revisionlist>
