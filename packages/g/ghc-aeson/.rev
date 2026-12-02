@@ -502,4 +502,12 @@ See: http://lists.opensuse.org/archive/opensuse-factory/2014-03/msg00332.html</c
     <comment>update for ghc-9.14.1</comment>
     <requestid>1399052</requestid>
   </revision>
+  <revision rev="53" vrev="3">
+    <srcmd5>171f2f3c4d97854125c2ef3acde8b9cb</srcmd5>
+    <version>2.2.5.1</version>
+    <time>1796227174</time>
+    <user>anag_factory</user>
+    <comment>version update</comment>
+    <requestid>1401926</requestid>
+  </revision>
 </revisionlist>
