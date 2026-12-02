@@ -402,4 +402,41 @@ See also https://github.com/cpan-authors/XML-Parser/pull/99 (forwarded request 1
         blessed-glob-handle code path covered by PR #269</comment>
     <requestid>1354454</requestid>
   </revision>
+  <revision rev="42" vrev="1">
+    <srcmd5>eb87ca9c1ca3febee060a9b509d913b3</srcmd5>
+    <version>2.610.0</version>
+    <time>1796227132</time>
+    <user>anag_factory</user>
+    <comment>- updated to 2.610.0 (2.61)
+   see /usr/share/doc/packages/perl-XML-Parser/Changes
+  2.61 2026-11-29 (by Todd Rinaldo)
+    Fixes:
+      - PR #307 Don't load encoding maps from the current working
+        directory. The encoding name in an XML declaration is
+        attacker-controlled; removing curdir from @Encoding_Path and
+        closing the bare-name fallback in load_encoding() prevents
+        directory-planted .enc files from being loaded
+      - PR #295 GH #277 Fix OOB heap read in convert_to_unicode via
+        crafted encoding map. Bounds-check the prefix index from the
+        bytemap before indexing enc-&gt;prefixes[]; also validate at load
+        time that every bytemap entry marked as a prefix index is less
+        than pfxsize
+      - PR #291 GH #281 Add MaxEntitySize option (default 10 MB) to
+        limit LWP external entity fetches and prevent unbounded memory
+        consumption
+      - PR #303 GH #299 Find MSVC-built libexpat.lib during expat
+        detection on Windows; fall back to probing 'libexpat' on
+        MSWin32 and propagate the name to Expat/Makefile.PL
+      - PR #292 GH #280 Use xml_escape() in Stream.pm Start handler
+        instead of manual regex substitutions to escape attribute values
+      - PR #290 GH #282 Prevent RETVAL SV leak in XML_LoadEncoding when
+        croak fires; mortalize RETVAL immediately after creation and
+        remove dead NULL checks after Newx calls
+      - PR #287 Fix escaping of CR/LF/TAB in Stream style attribute
+        value serialization so round-trip parsing cannot silently
+        corrupt whitespace
+      - PR #271 Validate PrefixMap bmap_start bounds in XML_LoadEncoding;
+        reject the encoding file if bmap_start + len exceeds bmsize</comment>
+    <requestid>1401786</requestid>
+  </revision>
 </revisionlist>

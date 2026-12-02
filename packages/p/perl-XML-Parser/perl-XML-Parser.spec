@@ -18,10 +18,10 @@
 
 %define cpan_name XML-Parser
 Name:           perl-XML-Parser
-Version:        2.590.0
+Version:        2.610.0
 Release:        0
-# 2.59 -> normalize -> 2.590.0
-%define cpan_version 2.59
+# 2.61 -> normalize -> 2.610.0
+%define cpan_version 2.61
 #Upstream: Artistic-1.0 or GPL-1.0-or-later
 License:        Artistic-2.0
 Summary:        Perl module for parsing XML documents
@@ -60,10 +60,10 @@ given as extra arguments to the parse methods, in which case they override
 options given at XML::Parser creation time.
 
 The behavior of the parser is controlled either by 'STYLES' and/or
-'HANDLERS' options, or by setHandlers method. These all provide mechanisms
-for XML::Parser to set the handlers needed by XML::Parser::Expat. If
-neither 'Style' nor 'Handlers' are specified, then parsing just checks the
-document for being well-formed.
+'HANDLERS' options, or by the setHandlers method. These all provide
+mechanisms for XML::Parser to set the handlers needed by
+XML::Parser::Expat. If neither 'Style' nor 'Handlers' are specified, then
+parsing just checks the document for being well-formed.
 
 When underlying handlers get called, they receive as their first parameter
 the _Expat_ object, not the Parser object.
