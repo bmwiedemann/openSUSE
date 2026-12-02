@@ -127,6 +127,14 @@ Patch112:       cups-2.4.2-additional_policies.patch
 #  resulting in a temporary Denial of Service"
 # https://bugzilla.suse.com/show_bug.cgi?id=1284911
 Patch113:       cups-2.4.20-CVE-2026-107655.patch
+# Patch114 cups-2.4.20-CVE-2026-107885.patch is based on
+# https://github.com/OpenPrinting/cups/commit/6c61d23f5523055ec4374465e85d1dec9396994f
+# backported to CUPS 2.4.20 to fix CVE-2026-107885
+# "Incomplete Send-Document request globally suppresses job submission timeouts, allowing unauthenticated DoS"
+# https://github.com/OpenPrinting/cups/security/advisories/GHSA-hhw5-qqmc-p6rg
+# "CUPS through 2.4.20 contains a resource-exhaustion vulnerability in the submission-timeout handling of cupsdCheckJobs()"
+# https://bugzilla.suse.com/show_bug.cgi?id=1284797
+Patch114:       cups-2.4.20-CVE-2026-107885.patch
 # Build Requirements:
 BuildRequires:  dbus-1-devel
 BuildRequires:  fdupes
@@ -374,6 +382,14 @@ printer drivers for CUPS.
 #  resulting in a temporary Denial of Service"
 # https://bugzilla.suse.com/show_bug.cgi?id=1284911
 %patch -P 113 -b CVE-2026-107655.orig
+# Patch114 cups-2.4.20-CVE-2026-107885.patch is based on
+# https://github.com/OpenPrinting/cups/commit/6c61d23f5523055ec4374465e85d1dec9396994f
+# backported to CUPS 2.4.20 to fix CVE-2026-107885
+# "Incomplete Send-Document request globally suppresses job submission timeouts, allowing unauthenticated DoS"
+# https://github.com/OpenPrinting/cups/security/advisories/GHSA-hhw5-qqmc-p6rg
+# "CUPS through 2.4.20 contains a resource-exhaustion vulnerability in the submission-timeout handling of cupsdCheckJobs()"
+# https://bugzilla.suse.com/show_bug.cgi?id=1284797
+%patch -P 114 -b CVE-2026-107885.orig
 
 %build
 # Remove ".SILENT" rule for verbose build output

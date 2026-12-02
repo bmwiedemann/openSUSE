@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Tue Dec  1 11:55:13 UTC 2026 - Johannes Meixner <jsmeix@suse.com>
+
+- cups-2.4.20-CVE-2026-107885.patch is based on
+  https://github.com/OpenPrinting/cups/commit/6c61d23f5523055ec4374465e85d1dec9396994f
+  backported to CUPS 2.4.20 to fix CVE-2026-107885
+  "Incomplete Send-Document request globally suppresses
+   job submission timeouts, allowing unauthenticated DoS"
+  https://github.com/OpenPrinting/cups/security/advisories/GHSA-hhw5-qqmc-p6rg
+  "CUPS through 2.4.20 contains a resource-exhaustion vulnerability
+   in the submission-timeout handling of cupsdCheckJobs()"
+  (bsc#1284797)
+
+-------------------------------------------------------------------
 Fri Nov 20 09:05:13 UTC 2026 - Johannes Meixner <jsmeix@suse.com>
 
 - cups-2.4.20-CVE-2026-107655.patch is
