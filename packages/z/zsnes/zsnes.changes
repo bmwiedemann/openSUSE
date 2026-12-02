@@ -1,0 +1,45 @@
+-------------------------------------------------------------------
+Fri Nov  6 07:25:01 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Switch to the xyproto ZSNES 2 fork and update to 2.3.8:
+  * Port the original x86 assembly to C and support 64-bit
+    x86 and AArch64 systems.
+  * Use SDL3 and PipeWire, and install upstream desktop
+    integration, icons, and AppStream metadata.
+  * Include upstream headless tests in the build.
+  * Map RPM target architectures to the CPU families and bitness
+    expected by the upstream build system.
+- Remove obsolete patches for the original 1.51 sources:
+  * 0003-gcc-4.3-ftbfs.patch
+  * 0004-manpage-in-usr-share-man.patch
+  * 0012-Fix-build-with-gcc-4.7.patch
+
+-------------------------------------------------------------------
+Thu Sep 25 06:27:20 UTC 2014 - stefan@fam-elser.de
+
+- Changed dependencies for SLES 11 SP3
+
+-------------------------------------------------------------------
+Mon Jul 29 05:55:52 UTC 2013 - stefan@fam-elser.de
+
+- Added PNG support
+- Added some configure parameters to solve crashes while saving and loading states
+
+-------------------------------------------------------------------
+Wed Mar 13 13:18:00 UTC 2013 - stefan@fam-elser.de
+
+- wrote a new spec file
+- add new patches from debian
+- deleted not necessarys patches
+  zsnes-1.51-libao-thread.patch
+  zsnes-1.51-libpng.patch
+- added a .desktop file
+
+-------------------------------------------------------------------
+Sat Jun 11 17:59:34 UTC 2011 - dmacvicar@suse.de
+
+- fix build: add some patches from gentoo
+- remove libao support which causes segfault
+ 
+
+
