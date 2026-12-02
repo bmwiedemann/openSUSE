@@ -2411,7 +2411,7 @@ packagesets:
    - libnotify4 # reason: dvd:openSUSE-release
    - libnpth0 # reason: dvd:openSUSE-release
    - libnss_usrfiles2 # reason: dvd:openSUSE-release
-   - libntfs-3g91 # reason: dvd:patterns-base-console
+   - libntfs-3g92 # reason: dvd:patterns-base-console
    - libntlm0 # reason: dvd:patterns-gnome-gnome
    - libnuma1 # reason: dvd:patterns-base-console
    - libnumbertext-1_0-0 # reason: dvd:openSUSE-release
@@ -5585,7 +5585,7 @@ packagesets:
    - libnotify4 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libnpth0 # reason: opensuse_microos:patterns-containers-runtime_podman
    - libnss_usrfiles2 # reason: opensuse_microos:patterns-base-hardware
-   - libntfs-3g91 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
+   - libntfs-3g92 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libnuma1 # reason: opensuse_microos:patterns-base-hardware
    - libnvme1 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libnvme3-1 # reason: opensuse_microos:patterns-microos-onlyDVD
@@ -7327,7 +7327,7 @@ packagesets:
    - libnotify4 # reason: opensuse_kalpa:patterns-kalpa-base
    - libnpth0 # reason: opensuse_kalpa:patterns-kalpa-base
    - libnss_usrfiles2 # reason: opensuse_kalpa:patterns-kalpa-base
-   - libntfs-3g91 # reason: opensuse_kalpa:patterns-kalpa-base
+   - libntfs-3g92 # reason: opensuse_kalpa:patterns-kalpa-base
    - libnuma1 # reason: opensuse_kalpa:patterns-kalpa-base
    - libnvme1 # reason: opensuse_kalpa:patterns-kalpa-base
    - liboapv11 # reason: opensuse_kalpa:patterns-kalpa-base
