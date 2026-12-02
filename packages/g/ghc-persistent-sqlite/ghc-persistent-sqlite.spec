@@ -46,7 +46,8 @@ BuildRequires:  ghc-transformers-devel
 BuildRequires:  ghc-unliftio-core-devel
 BuildRequires:  ghc-unordered-containers-devel
 BuildRequires:  glibc-devel
-BuildRequires:  sqlite3-devel
+BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(sqlite3)
 ExcludeArch:    %{ix86}
 %if %{with ghc_prof}
 BuildRequires:  ghc-aeson-prof
@@ -100,7 +101,8 @@ Summary:        Haskell %{pkg_name} library development files
 Requires:       %{name} = %{version}-%{release}
 Requires:       ghc-compiler = %{ghc_version}
 Requires:       glibc-devel
-Requires:       sqlite3-devel
+Requires:       pkgconfig
+Requires:       pkgconfig(sqlite3)
 Requires(post): ghc-compiler = %{ghc_version}
 Requires(postun): ghc-compiler = %{ghc_version}
 
@@ -131,7 +133,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 %autosetup -p1 -n %pkg_name-%{version}
 
 %build
-%define cabal_configure_options -fsystemlib
+%define cabal_configure_options -f-build-sanity-exe -f-use-stat3 -ffull-text-search -fhave-usleep -fjson1 -fsystemlib -furi-filenames -fuse-pkgconfig -fuse-stat4
 %ghc_lib_build
 
 %install
