@@ -71,4 +71,12 @@ Supersedes SR 1374695.</comment>
     <comment>Update soapy-redpitaya to 0.1.2 (cmake compat, drops the adopted downstream patch).</comment>
     <requestid>1384071</requestid>
   </revision>
+  <revision rev="3" vrev="2">
+    <srcmd5>e0f83f98633ac3ad0cf141022cf770d5</srcmd5>
+    <version>0.1.2</version>
+    <time>1796227574</time>
+    <user>anag_factory</user>
+    <comment>Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI</comment>
+    <requestid>1402300</requestid>
+  </revision>
 </revisionlist>
