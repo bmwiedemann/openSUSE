@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Wed Dec 02 05:59:43 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.4.43:
+  * Bug Fixes
+    - 3a06a78: fix(go): update charm.land/bubbletea/v2
+      (v2.1.3 → v2.2.0)
+- Update to version 2.4.42:
+  * Bug Fixes
+    - 01a887a: fix(go): update charm.land/bubbletea/v2
+      (v2.1.2 → v2.1.3)
+    - c1ea116: fix(go): update k8s.io/apimachinery
+      (v0.37.2 → v0.37.3)
+    - de05b26: fix(go): update k8s.io/client-go
+      (v0.37.2 → v0.37.3)
+
+-------------------------------------------------------------------
 Tue Nov 24 10:07:04 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.4.41:
