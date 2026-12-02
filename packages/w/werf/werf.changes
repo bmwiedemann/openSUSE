@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec 02 05:58:32 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.85.0:
+  * Features
+    - deploy: refuse to deploy charts that require werf v3 (#8141)
+      (5ace974)
+  * Bug Fixes
+    - build, buildah: stop failed builds leaking working containers
+      (#8148) (a7d140a)
+    - build: keep git files that differ only by case intact on
+      macOS (#8166) (15af887)
+    - build: stop git mappings failing on a stale .gitmodules entry
+      (#8164) (bd0be13)
+
+-------------------------------------------------------------------
 Wed Nov 18 15:08:51 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.84.1:
