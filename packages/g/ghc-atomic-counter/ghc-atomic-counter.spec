@@ -88,6 +88,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 %autosetup -p1 -n %pkg_name-%{version}
 
 %build
+%define cabal_configure_options -f-dev -f-no-cmm
 %ghc_lib_build
 
 %install
