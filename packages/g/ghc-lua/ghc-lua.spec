@@ -30,6 +30,8 @@ Source0:        https://hackage.haskell.org/package/%pkg_name-%{version}/%pkg_na
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-base-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
+BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(lua5.4)
 ExcludeArch:    %{ix86}
 %if %{with ghc_prof}
 BuildRequires:  ghc-base-prof
@@ -54,6 +56,8 @@ system-wide Lua installation can be linked instead.
 Summary:        Haskell %{pkg_name} library development files
 Requires:       %{name} = %{version}-%{release}
 Requires:       ghc-compiler = %{ghc_version}
+Requires:       pkgconfig
+Requires:       pkgconfig(lua5.4)
 Requires(post): ghc-compiler = %{ghc_version}
 Requires(postun): ghc-compiler = %{ghc_version}
 
@@ -83,6 +87,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 %autosetup -p1 -n %pkg_name-%{version}
 
 %build
+%define cabal_configure_options -f-apicheck -f-cross-compile -f-lua_32bits -fallow-unsafe-gc -fexport-dynamic -fpkg-config -fsystem-lua
 %ghc_lib_build
 
 %install
