@@ -17,7 +17,7 @@
 
 
 Name:           GeoLite2
-Version:        2026.11.01
+Version:        2026.12.01
 Release:        0
 Summary:        Free Geolocation Data
 License:        CC-BY-SA-4.0
