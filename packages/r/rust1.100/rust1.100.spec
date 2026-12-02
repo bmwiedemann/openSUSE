@@ -18,7 +18,7 @@
 
 
 %global version_suffix 1.100
-%global version_current 1.100.0
+%global version_current 1.100.1
 %global version_previous 1.99.1
 
 %if 0%{?gcc_version} < 15 && 0%{?suse_version} < 1600

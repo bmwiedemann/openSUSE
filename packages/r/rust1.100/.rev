@@ -7,4 +7,13 @@
     <comment>New package rust1.100</comment>
     <requestid>1398894</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>faa27cd2eb07f064152fe94ade0173fd</srcmd5>
+    <version>1.100.1</version>
+    <time>1796227134</time>
+    <user>anag_factory</user>
+    <comment>- Update to rust1.100.1
+- Release notes can be found externally: https://github.com/rust-lang/rust/releases/tag/1.100.1</comment>
+    <requestid>1401806</requestid>
+  </revision>
 </revisionlist>
