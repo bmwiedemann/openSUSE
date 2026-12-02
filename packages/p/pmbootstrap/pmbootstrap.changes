@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec  2 08:16:50 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 3.13.0
+  * pmb: apply Nura rebranding.
+  * pmb.helpers.git: Hardcode pmaports in migrate_upstream_remote().
+  * pmb: Add migration to nura.eco domain.
+  * pmb.helpers.git: Clean up get_upstream_remote().
+  * pmb.helpers.git: Improve docstring for migrate_upstream_remote().
+  * pmb.config.apk_tools_min_version: add v3.25/update.
+  * pmb.helpers.package: Make depends_recurse() return a set.
+  * test.conftest.pmaports: require pmaports to exist.
+
+-------------------------------------------------------------------
 Fri Oct 16 14:25:20 UTC 2026 - Martin Pluskal <martin@pluskal.org>
 
 - Update to version 3.12.1 (hotfix release):

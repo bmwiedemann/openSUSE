@@ -21,9 +21,9 @@
 
 
 %define         pythons %{primary_python}
-%define         commit 7d23010a125ca7386fec4e390d14128b6c24d266
+%define         commit cdac09a6c5b3e895495e738ef8be2c0544cadbee
 Name:           pmbootstrap
-Version:        3.12.1
+Version:        3.13.0
 Release:        0
 Summary:        Sophisticated chroot/build/flash tool to develop and install postmarketOS
 License:        GPL-3.0-or-later
