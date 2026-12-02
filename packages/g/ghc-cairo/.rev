@@ -63,4 +63,12 @@
     <comment>update for ghc-9.14.1</comment>
     <requestid>1399097</requestid>
   </revision>
+  <revision rev="9" vrev="3">
+    <srcmd5>48a0afe0c23896e4df24ae95da49bc9a</srcmd5>
+    <version>0.13.12.0</version>
+    <time>1796227193</time>
+    <user>anag_factory</user>
+    <comment>version update</comment>
+    <requestid>1401946</requestid>
+  </revision>
 </revisionlist>
