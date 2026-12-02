@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  2 10:01:40 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 3.2.6
+  * Tracks are locked while mixing them, fixing potential
+    multi-threaded race conditions
+  * Fixed array index bug in MIX_SetTrack3DPosition()
+  * Fixed 32-bit timidity output
+
+-------------------------------------------------------------------
 Sat Oct 31 15:24:22 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to release 3.2.4:

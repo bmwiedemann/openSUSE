@@ -19,7 +19,7 @@
 
 %define sover	0
 Name:           SDL3_mixer
-Version:        3.2.4
+Version:        3.2.6
 Release:        0
 Summary:        SDL3 sound mixer library
 License:        Zlib
@@ -63,6 +63,8 @@ Requires:       lib%{name}%{sover} = %{version}
 A multi-channel audio mixer. It supports 4 channels of 16-bit stereo
 audio, plus a single channel of music, mixed by the MikMod MOD,
 Timidity MIDI, and mpg123 MP3 libraries.
+
+This library is only intended for use with trusted content.
 
 %prep
 %autosetup -p1
