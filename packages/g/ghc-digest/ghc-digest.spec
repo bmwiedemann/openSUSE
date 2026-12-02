@@ -79,6 +79,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 %autosetup -p1 -n %pkg_name-%{version}
 
 %build
+%define cabal_configure_options -f-have_arm64_crc32c -f-have_mm_prefetch -f-have_sse42 -f-have_strong_getauxval -f-have_weak_getauxval -fhave_builtin_prefetch -fpkg-config
 %ghc_lib_build
 
 %install
