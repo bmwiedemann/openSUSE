@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Nov 30 00:00:00 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 1.8.8:
+  * Add some alignment optimizations to make performance more
+    consistent for short inputs.
+  * Fix a soundness issue in blake3_xof_many_avx512, which is
+    public but hidden (for benchmarks). Callers using the
+    documented API are unaffected.
+  * Hash::to_hex and Hash::from_hex are more likely to be
+    constant time.
+
+-------------------------------------------------------------------
 Sun Aug 30 22:44:46 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
 
 - Update to version 1.8.7:

@@ -70,4 +70,19 @@
   * Remove the arrayref dependency.</comment>
     <requestid>1374765</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>456491c060cab72d5075af9361bb6e27</srcmd5>
+    <version>1.8.8</version>
+    <time>1796227131</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.8.8:
+  * Add some alignment optimizations to make performance more
+    consistent for short inputs.
+  * Fix a soundness issue in blake3_xof_many_avx512, which is
+    public but hidden (for benchmarks). Callers using the
+    documented API are unaffected.
+  * Hash::to_hex and Hash::from_hex are more likely to be
+    constant time.</comment>
+    <requestid>1401777</requestid>
+  </revision>
 </revisionlist>
