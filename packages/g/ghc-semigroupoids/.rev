@@ -277,4 +277,12 @@ A 'Category' is any 'Semigroupoid' for which the Yoneda lemma holds.</comment>
     <comment>update for ghc-9.14.1</comment>
     <requestid>1399314</requestid>
   </revision>
+  <revision rev="31" vrev="3">
+    <srcmd5>37f190c8e0ff4205a2f2b5e833212640</srcmd5>
+    <version>6.0.2</version>
+    <time>1796227341</time>
+    <user>anag_factory</user>
+    <comment>version update</comment>
+    <requestid>1402020</requestid>
+  </revision>
 </revisionlist>
