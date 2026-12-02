@@ -1,4 +1,58 @@
 -------------------------------------------------------------------
+Tue Dec  1 12:00:00 UTC 2026 - cunix@mail.de
+
+- detect rust version >= 1.100 to find build assets
+- drop .obscpio source (same content as .tar.gz file)
+
+-------------------------------------------------------------------
+Thu Nov 12 17:46:30 UTC 2026 - Andrei Dziahel <develop7@develop7.info>
+
+* drop upstreamed reproducible.patch
+* rage 0.12.1:
+  - Armored files that contain an empty final line are now
+    correctly rejected.
+* rage 0.12.0:
+  - Support for the new native age recipient types age1tag1.. and
+    age1tagpq1..
+  - MSRV is now 1.74.0.
+  - age 0.12.0:
+  - New native age recipient types age::tag::Recipient and
+    age::tagpq::Recipient (encryption-only), plus
+    age::encrypted::EncryptedIdentity and
+    age::plugin::ResolveError.
+  - Migrated to base64 0.22 and i18n-embed 0.16.
+  - age::IdentityFile::into_identities now returns a Send +
+    Sync-able boxed Identity, re-enabling cross-thread uses of
+    IdentityFile that were unintentionally disabled in 0.11.0.
+  - age::plugin methods Identity::default_for_plugin,
+    RecipientPluginV1::new, and IdentityPluginV1::new now
+    return Result<Self, ResolveError>.
+  - All public error enums are now non-exhaustive; removed
+    MissingPlugin variants from age::EncryptError,
+    age::DecryptError, and age::cli_common::ReadError.
+  - age-core 0.12.0:
+    + Added age_core::primitives::{bech32_encode,
+      bech32_encode_to_fmt, bech32_decode, hpke_seal, hpke_open}.
+  - age-plugin 0.7.0:
+    + MSRV is now 1.74.0; migrated to age-core 0.12.
+* rage 0.11.4 (backport of the fixes in 0.12.1):
+  - age 0.11.5 (same as in 0.12.1)
+* rage 0.11.3:
+  - Parsing of recipient and identity files now returns an error
+    if the input is larger than the limit, instead of silently
+    truncating.
+  - age 0.11.4
+* rage 0.11.2:
+  - Recipient and identity files are now limited to at most
+    16 MiB, and SSH keys are now limited to at most 16 kiB,
+    matching the Go implementation.
+  - Plugin encryption and decryption no longer panic when a
+    plugin sends certain invalid responses.
+  - Decryption with an encrypted SSH key no longer panics when
+    given an empty passphrase.
+  - age 0.11.3
+
+-------------------------------------------------------------------
 Fri Jun 13 16:55:22 UTC 2025 - Bernhard Wiedemann <bwiedemann@suse.com>
 
 - Add reproducible.patch for deterministic translations (boo#1244083)

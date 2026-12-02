@@ -1,7 +1,7 @@
 #
 # spec file for package rage-encryption
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,10 +17,11 @@
 
 
 %{?!rust_tier1_arches:%global rust_tier1_arches x86_64 aarch64}
+%define _buildshell /bin/bash
 
 Name:           rage-encryption
 #               This will be set by osc services, that will run after this.
-Version:        0.11.1+0
+Version:        0.12.1+0
 Release:        0
 Summary:        X25519-based, simple, modern, and secure file encryption tool
 #               If you know the license, put it's SPDX string here.
@@ -32,12 +33,11 @@ Group:          Productivity/Security
 URL:            https://github.com/str4d/rage
 Source0:        rage-%{version}.tar.gz
 Source1:        vendor.tar.zst
-Patch0:         reproducible.patch
 %if %{suse_version} > 1500
 BuildRequires:  cargo-packaging
 %endif
 # Requires >1.59 for thread::available_parallelism
-BuildRequires:  cargo >= 1.59
+BuildRequires:  cargo >= 1.74
 BuildRequires:  libzstd-devel
 BuildRequires:  vendored_licenses_packager
 # for feature mount
@@ -111,19 +111,38 @@ cargo test %{build_args}
 %install
 pushd target/release
 
+# since rustc version 1.100 assets are in build directory
+cargo_build_dir=""
+version_middle=$(rustc --version | grep --extended-regexp --only-matching --regex \(1\\.[0-9]+\))
+version_minor=${version_middle//1.}
+if [[ $version_minor -ge 100 ]]
+  then echo rustc minor version is $version_minor; cargo_build_dir="build/"
+  else echo rustc has older minor version: $version_minor
+fi
+
 # Install each part of the tool and their respective completions.
 for i in "" -keygen -mount; do
   install -D -m 0755 rage$i %{buildroot}%{_bindir}/rage$i
-  install -D -p -m 644 completions/rage$i.bash %{buildroot}%{_datadir}/bash-completion/completions/rage$i
-  install -D -p -m 644 completions/_rage$i  %{buildroot}%{_datadir}/zsh/site-functions/_rage$i
-  install -D -p -m 644 completions/rage$i.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/rage$i.fish
+  install -D -p -m 644 "$cargo_build_dir"completions/rage$i.bash %{buildroot}%{_datadir}/bash-completion/completions/rage$i
+  install -D -p -m 644 "$cargo_build_dir"completions/_rage$i  %{buildroot}%{_datadir}/zsh/site-functions/_rage$i
+  install -D -p -m 644 "$cargo_build_dir"completions/rage$i.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/rage$i.fish
 done
+
+if [[ e"$cargo_build_dir" != e ]]
+  then
+    pushd build
+fi
 
 pushd manpages
 mv es_AR es  # es_AR doesn't seem to be a correct manpage locale
 find . -name "*.1.gz" -exec install -Dpm644 {} %{buildroot}%{_mandir}/{} \;
 popd
 popd
+
+if [[ e"$cargo_build_dir" != e ]]
+  then
+    popd
+fi
 
 %vendored_licenses_packager_install
 %find_lang rage{,-keygen,-mount} rage.lang --with-man --all-name
