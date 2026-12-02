@@ -1,7 +1,7 @@
 #
 # spec file for package ghc-directory-ospath-streaming
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -103,6 +103,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
+%define cabal_configure_options -fos-string
 %ghc_lib_build
 
 %install
