@@ -80,4 +80,12 @@ Supersedes SR 1374737.</comment>
     <comment>Update to 0.2.4 with libiio 1.x port (scan/context/attrs/streaming); 16.0/s390x still on libiio 0.26 there.</comment>
     <requestid>1396136</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>5a7658a1ae2d542f4a31a322f43de892</srcmd5>
+    <version>0.2.4</version>
+    <time>1796227572</time>
+    <user>anag_factory</user>
+    <comment>Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI</comment>
+    <requestid>1402299</requestid>
+  </revision>
 </revisionlist>

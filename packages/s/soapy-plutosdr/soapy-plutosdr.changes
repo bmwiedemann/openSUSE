@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Nov 30 14:11:09 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI.
+
+-------------------------------------------------------------------
 Sun Nov  8 09:30:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Add soapy-plutosdr-libiio1-includedir.patch: search the
