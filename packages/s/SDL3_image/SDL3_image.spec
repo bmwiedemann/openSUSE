@@ -18,7 +18,7 @@
 
 Name:           SDL3_image
 %define lname	libSDL3_image0
-Version:        3.4.8
+Version:        3.4.10
 Release:        0
 Summary:        Simple DirectMedia Layer image loading library
 License:        Zlib
@@ -63,6 +63,8 @@ Requires:       %lname = %version
 This is a library to load images of various formats as SDL
 surfaces. This library supports the BMP, PPM, PCX, GIF, JPEG, PNG,
 TIFF and WEBP formats.
+
+Note that this library is only intended for use with trusted content.
 
 %prep
 %autosetup -p1
