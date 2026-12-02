@@ -129,6 +129,11 @@ sed -i "s|@@LIBDIR@@|%{_libdir}|g" src/common/cfgfiles.c
 install -Dm 0755 %{SOURCE1} %{buildroot}%{_libdir}/hexchat/$(basename %{SOURCE1})
 %find_lang %{name}
 
+%check
+%if 0%{?suse_version} > 1500
+%meson_test
+%endif
+
 %files
 %license COPYING
 %doc readme.md

@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:47:58 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the Fishlim and translation meson tests in %check for
+  Tumbleweed. Leap 15, SLE 15 and SLE 12 builds are unchanged.
+
+-------------------------------------------------------------------
 Wed Jul 29 08:26:23 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Fix build against Perl 5.44: pass -Dc_std=gnu99 to meson. Perl
