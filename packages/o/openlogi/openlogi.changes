@@ -1,0 +1,12 @@
+-------------------------------------------------------------------
+Sat Nov 14 09:03:32 UTC 2026 - Kim DaeHyun <kernalix7@kodenet.io>
+
+- Address hardware package review:
+- Normalize spec formatting with spec-cleaner.
+- Use RPM setup macros for bundled source archives.
+- Remove redundant desktop-file validation and build dependency.
+
+-------------------------------------------------------------------
+Wed Nov 11 07:47:48 UTC 2026 - Kim DaeHyun <kernalix7@kodenet.io>
+
+- Initial packaging of OpenLogi 0.9.0 for openSUSE
