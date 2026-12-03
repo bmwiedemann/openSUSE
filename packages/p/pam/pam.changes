@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec 01 17:08:43 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Update to version 1.7.4:
+  * pam_timestamp: make the name test independent of the host filesystem
+  * pam_faillock: fix the return-value test build on 32-bit systems
+  * Prepare for 1.7.4 release
+  * po: update .pot and .po files
+  * po: update translations using Weblate (Latvian)
+  * po: update translations using Weblate (Catalan)
+  * po: update translations using Weblate (Bulgarian)
+  * pam_umask: reject malformed configured masks
+  * maint: update release procedure
+  * meson: build PAM modules for return-value tests
+  * libpamc: fix out-of-bounds write when listing multiple agents
+  * pam_unix: test hash selection and bcrypt generation
+  * pam_unix: recognize bcrypt and retain blowfish as an alias
+  * libpam_internal: check that usr_conf_dir is not NULL
+  * pam_modutil_getlogin: detect at build time whether getlogin() is broken
+  * pam_timestamp_check: allow embedded dots in usernames
+  * pam_timestamp: reject unsafe usernames before building cache paths
+  * pam_timestamp: improve timestamp path error diagnostics
+  * pam_timestamp: move the PAM_RUSER check into a helper
+
+-------------------------------------------------------------------
 Thu Nov 19 10:46:41 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
 
 - Update to version 1.7.3+git55:
