@@ -71,6 +71,9 @@ BuildRequires:  libmemcached-devel
 BuildRequires:  libmysqld-devel
 BuildRequires:  libsodium-devel
 BuildRequires:  ncurses-devel
+%if 0%{?suse_version} > 1500
+BuildRequires:  netcfg
+%endif
 BuildRequires:  openldap2-devel
 BuildRequires:  pam-devel
 BuildRequires:  pcre2-devel
@@ -78,6 +81,9 @@ BuildRequires:  pkg-config
 BuildRequires:  postgresql-devel
 BuildRequires:  sqlite3-devel
 BuildRequires:  unixODBC-devel
+%if 0%{?suse_version} > 1500
+BuildRequires:  pkgconfig(check)
+%endif
 BuildRequires:  pkgconfig(libssl)
 #
 BuildRequires:  systemd-rpm-macros
@@ -181,6 +187,9 @@ export CXXFLAGS="$CFLAGS"
     --enable-redis \
 %endif
     --enable-shadow \
+%if 0%{?suse_version} > 1500
+    --enable-tests=nonetwork \
+%endif
     --with-lastlog \
     --with-includes="%{_includedir}/mysql:%{_includedir}/pgsql" \
     --with-shared="${PROFTPD_SHARED_MODS}" \
@@ -221,6 +230,33 @@ install -D -m 0644 %{S:14} %{buildroot}%{_tmpfilesdir}/%{name}.conf
 %fdupes -s %{buildroot}%{_sysconfdir}/%{name}
 
 %find_lang %{name}
+
+%if 0%{?suse_version} > 1500
+%check
+# Run the C API tests. The Perl integration suite is not maintained
+# upstream and needs Test::Unit, so it is not run here.
+# The redis suite needs a running Redis server, which the build
+# environment does not provide; run every other suite.
+# CI=1 is the upstream switch for the host name and reverse DNS
+# checks in the netaddr and netacl suites.
+suites=$(sed -n 's/^[[:space:]]*{ "\([a-z0-9_]*\)",[[:space:]]*tests_get_.*/\1/p' tests/api/tests.c | grep -v '^redis$')
+[ -n "$suites" ] || { echo "tests/api/tests.c: suite list not found"; exit 1; }
+set -- $suites
+first=$1
+shift
+PR_TEST_SUITE="$first" make -C tests api-tests
+cd tests
+for suite in "$@"; do
+  case "$suite" in
+    netaddr|netacl)
+      CI=1 PR_TEST_SUITE="$suite" ./api-tests
+      ;;
+    *)
+      PR_TEST_SUITE="$suite" ./api-tests
+      ;;
+  esac
+done
+%endif
 
 %pre
 %service_add_pre %{name}.service

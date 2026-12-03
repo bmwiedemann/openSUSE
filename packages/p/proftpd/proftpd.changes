@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Nov 27 13:41:47 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream C API tests in %check on Tumbleweed and newer
+  (suse_version > 1500): build with --enable-tests=nonetwork and
+  add the check and netcfg build requirements.
+- Do not run the redis suite (68 checks, needs a server) or the
+  Perl integration suite (needs Test::Unit, not packaged).
+- Use the upstream CI=1 switch for 8 host name and reverse DNS
+  assertions in the netaddr and netacl suites.
+
+-------------------------------------------------------------------
 Mon Nov  9 17:35:13 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Apply "CVE-2026-35025.patch" to add the mod_procfs module from
