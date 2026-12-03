@@ -1,0 +1,4 @@
+<servicedata>
+<service name="tar_scm">
+                <param name="url">https://github.com/argoproj/argo-workflows.git</param>
+              <param name="changesrevision">21748f1a8b8df09c8f8b1d8d3c8d701d93991f29</param></service></servicedata>
