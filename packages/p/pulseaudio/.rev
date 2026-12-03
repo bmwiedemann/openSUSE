@@ -1655,4 +1655,18 @@ WANTED for 13.1 - Part of the BLUEZ5 stack (forwarded request 202417 from dimsta
 - pulseaudio-setup is no longer required by pulseaudio.</comment>
     <requestid>1349762</requestid>
   </revision>
+  <revision rev="208" vrev="8">
+    <srcmd5>2bcfdbdeffc012d93a1169c8b9a22941</srcmd5>
+    <version>17.0</version>
+    <time>1796302557</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream unit tests: build with -Dtests=true and run
+  them with %meson_test.
+- Backport the upstream cpu-volume-test fix for invalid sample
+  alignments (issue 3803), which otherwise crashes the ORC test:
+  pulseaudio-cpu-volume-test-align.patch
+- The flist-test disabled in 2007 for ppc (libatomic-ops) is still
+  built but not run by the meson test suite.</comment>
+    <requestid>1402344</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Tue Dec  1 09:43:42 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: build with -Dtests=true and run
+  them with %meson_test.
+- Backport the upstream cpu-volume-test fix for invalid sample
+  alignments (issue 3803), which otherwise crashes the ORC test:
+  pulseaudio-cpu-volume-test-align.patch
+- The flist-test disabled in 2007 for ppc (libatomic-ops) is still
+  built but not run by the meson test suite.
+
+-------------------------------------------------------------------
 Thu Apr 23 08:24:12 UTC 2026 - Antonio Larrosa <alarrosa@suse.com>
 
 - Do not run setup-pulseaudio on %post. Everything should work

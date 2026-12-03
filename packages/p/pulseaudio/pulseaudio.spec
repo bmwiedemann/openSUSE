@@ -63,6 +63,8 @@ Patch6:         pulseaudio-old-systemd-workaround.patch
 Patch7:         pulseaudio-dump-module-Ignore-invalid-module-init-tools.patch
 Patch8:         pulseaudio-replace-port-device-UCM-context-assertion-with-an-error.patch
 Patch9:         pulseaudio-check-UCM-verb-before-working-with-device-status.patch
+# PATCH-FIX-UPSTREAM fix impossible alignments in cpu-volume-test (issue 3803)
+Patch10:        pulseaudio-cpu-volume-test-align.patch
 BuildRequires:  alsa-devel >= 1.0.19
 BuildRequires:  bluez-devel >= 5
 BuildRequires:  fdupes
@@ -342,6 +344,7 @@ System user for PulseAudio
 %patch -P7 -p1
 %patch -P8 -p1
 %patch -P9 -p1
+%patch -P10 -p1
 
 %build
 %meson \
@@ -349,6 +352,7 @@ System user for PulseAudio
       -Dhal-compat=false   \
       -Dgsettings=enabled  \
       -Dgstreamer=enabled  \
+      -Dtests=true         \
       -Ddoxygen=false      \
       -Dsystem_user=pulse  \
       -Dsystem_group=pulse \
@@ -408,6 +412,9 @@ install -Dm0644 %{SOURCE10} %{buildroot}%{_sysusersdir}/system-user-pulse.conf
 
 %find_lang %{name}
 %python3_fix_shebang
+
+%check
+%meson_test
 
 %pre -n system-user-pulse -f pulseaudio.pre
 
