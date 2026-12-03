@@ -16,7 +16,7 @@
 #
 
 
-%bcond_with coccinelle_testsuite
+%bcond_without coccinelle_testsuite
 %define build_flavor @BUILD_FLAVOR@%nil
 %if "%build_flavor" == ""
 ExclusiveArch:  aarch64 ppc64le riscv64 s390x x86_64
