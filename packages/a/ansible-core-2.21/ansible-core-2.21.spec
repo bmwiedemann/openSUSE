@@ -43,7 +43,7 @@
 %endif
 
 Name:           ansible-core-2.21
-Version:        2.21.6
+Version:        2.21.7
 Release:        0
 Summary:        Radically simple IT automation
 License:        GPL-3.0-or-later
