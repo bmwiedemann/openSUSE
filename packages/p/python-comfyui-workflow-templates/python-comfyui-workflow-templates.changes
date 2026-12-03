@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:10:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.11.124 (crosses 0.11.119, 0.11.120, 0.11.121,
+  0.11.122 and 0.11.123):
+  * Pins move to core 0.3.414, json 0.1.149 and
+    media-assets-03 0.1.7; the shim ships no manifest and
+    its code is unchanged, so the RPM keeps floors instead
+    of the upstream == pins (core/json/assets-03 floors
+    raised to the new siblings, assets-01 aligned to 0.1.48)
+  * media-assets-02 floor held at 0.1.4: upstream pins
+    0.1.36, which is not packaged yet
+  * Content delta rides the bundles: ByteDance OmniHuman 2.0
+    talking avatar, VEED Fabric H3 talking photo and Bria
+    Upscale Exact templates, plus model-note and i18n fixes
+- Spec cleanup: use braced %{python_files}
+
+-------------------------------------------------------------------
 Wed Nov 25 08:57:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.11.118:
@@ -452,4 +469,3 @@ Fri Aug 21 08:51:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
   * python-comfyui-workflow-templates-media-image = 0.3.160
   * python-comfyui-workflow-templates-media-other = 0.3.229
   * python-comfyui-workflow-templates-media-assets-01 = 0.1.30
-
