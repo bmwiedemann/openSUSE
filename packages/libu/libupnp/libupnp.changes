@@ -1,7 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  2 10:27:32 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 22.3.0
+  * Check the XML alias under the lock that takes its reference
+  * Keep virtual directory requests within the HTTP limits
+
+-------------------------------------------------------------------
 Sat Nov 28 22:27:38 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
-- Update to release 2.2.6
+- Update to release 22.2.6
   * upnpapi: guard SOAP callback registration with webserver
   * Accept empty CDATA sections in the XML parser
 
