@@ -63,4 +63,13 @@
     <comment></comment>
     <requestid>1000528</requestid>
   </revision>
+  <revision rev="9" vrev="3">
+    <srcmd5>f9306e97882bb1a95da7d38a3f561276</srcmd5>
+    <version>1.6.1</version>
+    <time>1796302519</time>
+    <user>anag_factory</user>
+    <comment>Enable the upstream unit tests and run them with make check.
+</comment>
+    <requestid>1402175</requestid>
+  </revision>
 </revisionlist>

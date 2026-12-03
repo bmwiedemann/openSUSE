@@ -1,7 +1,7 @@
 #
 # spec file for package libmypaint
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -136,10 +136,13 @@ chmod -x README.md
 %find_lang %{name} %{?no_lang_C}
 find %{buildroot} -type f -name "*.la" -delete -print
 
-%post -n %{shlib} -p /sbin/ldconfig
-%postun -n %{shlib} -p /sbin/ldconfig
-%post -n %{geglshlib} -p /sbin/ldconfig
-%postun -n %{geglshlib} -p /sbin/ldconfig
+%if 0%{?suse_version} > 1500
+%check
+%make_build check
+%endif
+
+%ldconfig_scriptlets -n %{shlib}
+%ldconfig_scriptlets -n %{geglshlib}
 
 %files -n %{shlib}
 %{_libdir}/%{name}.so.*
