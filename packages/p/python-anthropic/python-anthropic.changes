@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:09:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.16.0:
+  * API: support Claude Managed Agents on Amazon Bedrock; new
+    storage_not_ready error code
+  * Tools: session tool runner and environment worker gain
+    max_concurrent_calls for concurrent session-thread calls
+  * Environments: claim a work item before serving it; lost leases
+    log a failure instead of raising, memory files also upload on
+    idle and subagent skills download too
+  * Tools: a timed-out or cancelled bash call kills the shell and
+    its background jobs, long output spills to a file (30k chars
+    inline, 295s limit); cancelled tools wait at most 150s on stop
+  * Performance: construct stream events directly instead of
+    reflectively; generate a model JSON schema once per call
+
+-------------------------------------------------------------------
 Tue Dec  1 10:48:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.15.0:

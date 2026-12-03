@@ -4,5 +4,6 @@
 Anthropic REST API from any Python 3.9+ application. It includes type
 definitions for all request params and response fields, and offers both
 synchronous and asynchronous clients powered by httpx.</description>
+  <devel project="devel:languages:python" package="python-anthropic"/>
   <url>https://github.com/anthropics/anthropic-sdk-python</url>
 </package>
