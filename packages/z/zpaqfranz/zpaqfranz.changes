@@ -1,4 +1,31 @@
 -------------------------------------------------------------------
+Thu Dec  3 10:58:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 66.1:
+  * Bundled zstd 1.5.7 -> 1.6.0 for the -m8 back ends, including
+    the new -m8l default level: -m8l archives are a little smaller
+    than 65.24 ones and stay fully compatible both ways
+  * CVE-2026-124851: bundled zstd streaming decoder could expose
+    uninitialized memory on malformed input, fixed by the update
+    to 1.6.0
+  * -index now works with -wim and -tar: the state of the last run
+    is kept beside the index, so follow-up runs read only what
+    changed
+  * A full disk during backup no longer leaves a cut part behind
+    as good: the archive is put back as it was, and testbackup
+    now detects such parts
+  * Many serious extraction and restore fixes (ignored -to
+    destination, mysqlrestore renaming the wrong database, two
+    runs writing one archive, SFX -force leaving stale tails)
+  * Faster -tar metadata reads, -turbo on long zero runs and
+    several list commands; -timestamp now gives byte-identical
+    archives on repeated runs
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list
+- Drop TODO.md from %doc: removed upstream.
+- Update the bundled(zstd) Provides to 1.6.0.
+
+-------------------------------------------------------------------
 Fri Nov 27 09:58:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 65.24:

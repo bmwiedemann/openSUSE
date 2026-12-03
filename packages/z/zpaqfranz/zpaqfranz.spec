@@ -17,7 +17,7 @@
 
 
 Name:           zpaqfranz
-Version:        65.24
+Version:        66.1
 Release:        0
 Summary:        A journaling, incremental, deduplicating archiver
 # Legal-Review-Notice: zpaqfranz is a single-translation-unit program that
@@ -38,7 +38,7 @@ Summary:        A journaling, incremental, deduplicating archiver
 #  - the libtomcrypt AES is "public domain OR WTFPL" - we elect public domain.
 #  - Entry 17 (Twofish by Niels Ferguson, Ferguson-Twofish) was removed
 #    upstream in 65.20, so it is no longer part of this tag.
-#  - zstd 1.5.7 (entry 28), the -m8 backend: BSD-3-Clause.
+#  - zstd 1.6.0 (entry 28), the -m8 backend: BSD-3-Clause.
 #  - postami 0.3.0 / zippami (entry 29), the "work email" SMTP client and the
 #    "work zip" writer: MIT, the licence of the rest of this file.
 #  - mbedTLS 3.6.4 (entry 30), the amalgamation inside that client:
@@ -81,7 +81,7 @@ Provides:       bundled(libdivsufsort-lite) = 2.00
 Provides:       bundled(mbedtls) = 3.6.4
 Provides:       bundled(monocypher) = 4.0.2
 Provides:       bundled(xxhash)
-Provides:       bundled(zstd) = 1.5.7
+Provides:       bundled(zstd) = 1.6.0
 
 %description
 Swiss army knife for backup and disaster recovery, like 7z or RAR on
@@ -94,7 +94,7 @@ time machine, but much more efficiently.
 sed -i 's/\r$//' CHANGELOG.md COPYING
 
 %build
-%set_build_flags
+%{set_build_flags}
 # Upstream's Makefile does not know about s390x and strips the executable, so
 # the single translation unit is compiled directly.
 g++ $CXXFLAGS $LDFLAGS \
@@ -127,7 +127,7 @@ install -Dpm 0644 man/%{name}.1 %{buildroot}%{_mandir}/man1/%{name}.1
 ./zpaqfranz v test.zpaq
 
 %files
-%doc CHANGELOG.md README.md TODO.md
+%doc CHANGELOG.md README.md
 %license LICENSE COPYING
 %{_bindir}/%{name}
 %{_mandir}/man1/%{name}.1%{?ext_man}
