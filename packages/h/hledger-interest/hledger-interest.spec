@@ -19,12 +19,13 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           hledger-interest
-Version:        2.0.0
+Version:        2.1.0
 Release:        0
 Summary:        Computes interest for a given account
 License:        BSD-3-Clause
 URL:            https://hackage.haskell.org/package/%{name}
 Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
+Source1:        https://hackage.haskell.org/package/%{name}-%{version}/revision/1.cabal#/%{name}.cabal
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-Decimal-devel
 BuildRequires:  ghc-base-devel
@@ -129,6 +130,7 @@ per line, starting in column 1; > rates: 0.05 or 5%%; hledger comments allowed >
 
 %prep
 %autosetup -p1
+cp -p %{SOURCE1} %{name}.cabal
 
 %build
 %ghc_bin_build
