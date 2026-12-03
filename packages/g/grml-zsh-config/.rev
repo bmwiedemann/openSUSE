@@ -323,4 +323,16 @@
   * tmux: color username blue for non-root</comment>
     <requestid>1401561</requestid>
   </revision>
+  <revision rev="27" vrev="1">
+    <srcmd5>43610b691445df530eaa20826bf1cede</srcmd5>
+    <version>0.21.1</version>
+    <time>1796302761</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.21.1:
+  * Drop minimal-shell
+  * Remove unused /etc/grml/sysexits-sh
+  * Remove unused /etc/grml_nocolors
+  * Remove really old .hgrc skel file</comment>
+    <requestid>1402643</requestid>
+  </revision>
 </revisionlist>

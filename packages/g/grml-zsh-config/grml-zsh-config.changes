@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec  3 08:02:35 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 0.21.1:
+  * Drop minimal-shell
+  * Remove unused /etc/grml/sysexits-sh
+  * Remove unused /etc/grml_nocolors
+  * Remove really old .hgrc skel file
+
+-------------------------------------------------------------------
 Mon Nov 30 08:15:00 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 0.21.0:
