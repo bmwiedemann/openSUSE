@@ -24,6 +24,8 @@ Summary:        Python extensible i3status wrapper
 License:        BSD-3-Clause
 URL:            https://github.com/ultrabug/py3status
 Source:         https://github.com/ultrabug/py3status/archive/%{version}.tar.gz#/py3status-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM 2a299b1b42d7f14e2786e0249ec6403b67d102c1 core: fix usage of deprecated pkg_resources
+Patch0:         py3status-importlib-metadata.patch
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest}
@@ -31,7 +33,6 @@ BuildRequires:  %{python_module pyudev >= 0.21.0}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       python-setuptools
 Requires(post): update-alternatives
 Requires(postun):update-alternatives
 Recommends:     i3status
@@ -56,7 +57,7 @@ py3status has a standalone mode allowing to bypass i3status when you need
 a py3status-modules-only i3bar.
 
 %prep
-%setup -q -n py3status-%{version}
+%autosetup -p1 -n py3status-%{version}
 
 %build
 %pyproject_wheel

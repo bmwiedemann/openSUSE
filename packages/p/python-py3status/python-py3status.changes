@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Nov 25 18:14:05 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add py3status-importlib-metadata.patch: Replace deprecated
+  pkg_resources with importlib.metadata (commit 2a299b1b).
+
+-------------------------------------------------------------------
 Fri Apr  4 12:28:11 UTC 2025 - Dawid Adam <nyslay@gmail.com>
 
 - update to 3.61:
