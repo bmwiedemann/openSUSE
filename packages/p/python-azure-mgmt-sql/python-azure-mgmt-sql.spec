@@ -16,11 +16,11 @@
 #
 
 
-%define realversion 4.0.0
+%define realversion 5.0.0b2
 
 %{?sle15_python_module_pythons}
 Name:           python-azure-mgmt-sql
-Version:        4.0.0.0
+Version:        5.0.0~b2
 Release:        0
 Summary:        Microsoft Azure SQL Management Client Library
 License:        MIT

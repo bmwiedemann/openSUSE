@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Nov 18 12:05:02 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- New upstream release
+  + Version 5.0.0b2
+  + For detailed information about changes see the
+    CHANGELOG.md file provided with this package
+- Override upstream version with 5.0.0~b2
+
+-------------------------------------------------------------------
 Mon Jul  6 12:28:49 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
 
 - New upstream release
