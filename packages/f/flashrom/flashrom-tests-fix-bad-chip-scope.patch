@@ -1,0 +1,62 @@
+Keep the bad-chip mock alive for the whole test.
+
+setup_bad_chip() created the mock chip as a local variable and stored a
+pointer to it in the flash context. The pointer dangled after the
+helper returned, so read_chip_bad_status_test and
+write_chip_bad_status_test read freed stack memory on aarch64 and
+failed instead of returning ERROR_FLASHROM_PREPARE_FLASH_ACCESS. Let
+the caller own the mock, as in current upstream.
+
+--- a/tests/chip.c
++++ b/tests/chip.c
+@@ -772,7 +772,7 @@
+ 	free(newcontents);
+ }
+ 
+-static void setup_bad_chip(struct flashrom_flashctx *flashctx)
++static void setup_bad_chip(struct flashrom_flashctx *flashctx, struct flashchip *mock_chip)
+ {
+ 	/* This test injectors are not expected to be called, because the
+ 	 * chip has known bad test status and chip_safety_check should fail
+@@ -781,10 +781,9 @@
+ 	g_test_read_injector = NULL;
+ 	g_test_erase_injector[0] = NULL;
+ 
+-	struct flashchip mock_chip = chip_bad;
+ 	const char *param = ""; /* Default values for all params. */
+ 
+-	setup_chip(flashctx, &mock_chip, param, NULL);
++	setup_chip(flashctx, mock_chip, param, NULL);
+ }
+ 
+ void erase_chip_bad_status_test(void **state)
+@@ -792,7 +791,8 @@
+ 	(void) state; /* unused */
+ 
+ 	struct flashrom_flashctx flashctx = {0};
+-	setup_bad_chip(&flashctx);
++	struct flashchip mock_chip = chip_bad;
++	setup_bad_chip(&flashctx, &mock_chip);
+ 
+ 	printf("flashrom_flash_erase called: ");
+ 	assert_int_equal(ERROR_FLASHROM_PREPARE_FLASH_ACCESS, flashrom_flash_erase(&flashctx));
+@@ -806,7 +806,8 @@
+ 	(void) state; /* unused */
+ 
+ 	struct flashrom_flashctx flashctx = {0};
+-	setup_bad_chip(&flashctx);
++	struct flashchip mock_chip = chip_bad;
++	setup_bad_chip(&flashctx, &mock_chip);
+ 
+ 	unsigned long size = chip_bad.total_size * 1024;
+ 	unsigned char *buf = calloc(size, sizeof(unsigned char));
+@@ -827,7 +828,8 @@
+ 	(void) state; /* unused */
+ 
+ 	struct flashrom_flashctx flashctx = {0};
+-	setup_bad_chip(&flashctx);
++	struct flashchip mock_chip = chip_bad;
++	setup_bad_chip(&flashctx, &mock_chip);
+ 
+ 	unsigned long size = chip_bad.total_size * 1024;
+ 	uint8_t *const newcontents = malloc(size);

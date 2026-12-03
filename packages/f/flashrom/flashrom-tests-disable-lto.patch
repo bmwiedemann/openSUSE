@@ -1,0 +1,22 @@
+Disable LTO for the unit test executable.
+
+The cmocka tests mock internal functions with the linker --wrap
+option. With -flto the compiler resolves these calls before the final
+link, so the wrappers are bypassed and default_spi_read_test_success
+recurses endlessly. The test binaries are not installed, so building
+them without LTO does not affect the shipped package.
+
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -126,9 +126,10 @@
+     '-fdata-sections',
+     '-U_FORTIFY_SOURCE',
+     '-DFLASHROM_TEST',
++    '-fno-lto',
+   ],
+   export_dynamic : true,
+-  link_args : mocks + link_args,
++  link_args : mocks + link_args + ['-fno-lto'],
+   dependencies : [cmocka_dep, flashrom_test_dep, threads_dep],
+ )
+ test('cmocka test flashrom', flashrom_tests)

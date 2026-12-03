@@ -24,6 +24,11 @@ License:        GPL-2.0-only
 Group:          Development/Tools/Other
 URL:            https://www.flashrom.org/
 Source0:        %{name}-%{version}.tar.xz
+Patch0:         flashrom-tests-disable-lto.patch
+# Backport of upstream commit
+# 0a5d23d4b8c7cd090eefdf39ebfe1d9a7360c386
+# "tests/chip: Move the mock chip for bad status tests to the caller".
+Patch1:         flashrom-tests-fix-bad-chip-scope.patch
 BuildRequires:  git
 BuildRequires:  meson >= 0.56.0
 BuildRequires:  pkgconfig
@@ -101,13 +106,16 @@ This package contains the headers needed to compile against libflashrom.
 
 %build
 %meson \
-    -Dtests=disabled -Dgenerate_authors_list=disabled
+    -Dtests=enabled -Dgenerate_authors_list=disabled
 %meson_build
 
 %install
 %meson_install
 rm %{buildroot}%{_libdir}/libflashrom.a
 rm %{buildroot}%{_datadir}/doc/%{name}/html/.buildinfo
+
+%check
+%meson_test --verbose
 
 %post -n libflashrom1 -p /sbin/ldconfig
 %postun -n libflashrom1 -p /sbin/ldconfig

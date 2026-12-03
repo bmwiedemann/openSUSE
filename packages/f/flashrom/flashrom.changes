@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec  2 07:59:34 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add flashrom-tests-fix-bad-chip-scope.patch so the bad-chip tests
+  keep their mock chip alive on aarch64.
+
+-------------------------------------------------------------------
+Wed Dec  2 07:42:27 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: build with -Dtests=enabled and
+  run them with %meson_test.
+- Add flashrom-tests-disable-lto.patch, the cmocka tests use
+  linker wrappers and fail with -flto.
+
+-------------------------------------------------------------------
 Wed Sep  2 09:30:34 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 1.8.0+git0.90b6b437:
