@@ -33,7 +33,7 @@
 %endif
 
 Name:           azure-cli%{?psuffix}
-Version:        2.92.0
+Version:        2.94.0
 Release:        0
 Summary:        Microsoft Azure CLI 2.0
 License:        MIT
@@ -81,7 +81,7 @@ Requires:       %{pythons}-azure-mgmt-compute >= 34.1.0
 Requires:       %{pythons}-azure-mgmt-containerinstance >= 10.2.0~b1
 Requires:       %{pythons}-azure-mgmt-containerregistry >= 15.1.0~b3
 Requires:       %{pythons}-azure-mgmt-containerregistrytasks >= 1.0.0~b1
-Requires:       %{pythons}-azure-mgmt-containerservice >= 41.8.0
+Requires:       %{pythons}-azure-mgmt-containerservice >= 41.9.0
 Requires:       %{pythons}-azure-mgmt-cosmosdb >= 10.0.0
 Requires:       %{pythons}-azure-mgmt-datalake-store >= 1.1.0~b1
 Requires:       %{pythons}-azure-mgmt-datamigration >= 10.0.0
@@ -94,7 +94,7 @@ Requires:       %{pythons}-azure-mgmt-imagebuilder >= 1.3.0
 Requires:       %{pythons}-azure-mgmt-iotcentral >= 10.0.0b1
 Requires:       %{pythons}-azure-mgmt-iothub >= 5.0.0~b1
 Requires:       %{pythons}-azure-mgmt-iothubprovisioningservices >= 1.1.0
-Requires:       %{pythons}-azure-mgmt-keyvault >= 14.0.1
+Requires:       %{pythons}-azure-mgmt-keyvault >= 14.1.0
 Requires:       %{pythons}-azure-mgmt-loganalytics >= 13.0.0
 Requires:       %{pythons}-azure-mgmt-managementgroups >= 1.0.0
 Requires:       %{pythons}-azure-mgmt-maps >= 2.0.0
@@ -109,7 +109,7 @@ Requires:       %{pythons}-azure-mgmt-postgresqlflexibleservers >= 3.0.0~b3
 Requires:       %{pythons}-azure-mgmt-privatedns >= 1.0.0
 Requires:       %{pythons}-azure-mgmt-rdbms >= 10.2.0b17
 Requires:       %{pythons}-azure-mgmt-recoveryservices >= 4.2.0
-Requires:       %{pythons}-azure-mgmt-recoveryservicesbackup >= 11.1.0
+Requires:       %{pythons}-azure-mgmt-recoveryservicesbackup >= 11.2.0
 Requires:       %{pythons}-azure-mgmt-recoveryservicesbackup-passivestamp >= 1.0.0~b1
 Requires:       %{pythons}-azure-mgmt-redhatopenshift >= 3.0.0
 Requires:       %{pythons}-azure-mgmt-redis >= 14.5.0
@@ -126,9 +126,9 @@ Requires:       %{pythons}-azure-mgmt-servicefabric >= 2.1.0
 Requires:       %{pythons}-azure-mgmt-servicefabricmanagedclusters >= 2.1.0~b3
 Requires:       %{pythons}-azure-mgmt-servicelinker >= 1.2.0~b3
 Requires:       %{pythons}-azure-mgmt-signalr >= 2.0.0~b2
-Requires:       %{pythons}-azure-mgmt-sql >= 4.0.0b22
+Requires:       %{pythons}-azure-mgmt-sql >= 5.0.0~b2
 Requires:       %{pythons}-azure-mgmt-sqlvirtualmachine >= 1.0.0b5
-Requires:       %{pythons}-azure-mgmt-storage >= 25.0.0
+Requires:       %{pythons}-azure-mgmt-storage >= 25.3.0
 Requires:       %{pythons}-azure-mgmt-synapse >= 2.1.0b5
 Requires:       %{pythons}-azure-mgmt-trafficmanager >= 1.0.0
 Requires:       %{pythons}-azure-mgmt-web >= 11.0.0
