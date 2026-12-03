@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec  2 19:05:21 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update cabal-install to version 3.18.2.0.
+  A detailed list of changes can be found in the release notes:
+  * https://github.com/haskell/cabal/blob/master/release-notes/cabal-install-3.18.2.0.md
+  * https://github.com/haskell/cabal/blob/master/release-notes/cabal-install-3.18.1.0.md
+  * https://github.com/haskell/cabal/blob/master/release-notes/cabal-install-3.16.1.0.md
+
+- ghc 9.14.1 ships older versions of Cabal and semaphore-compat than
+  cabal-install requires. We bundle Cabal 3.18.2.0, Cabal-syntax
+  3.18.2.0, semaphore-compat 2.0.1, hooks-exe 3.18, and the libraries
+  that have to be built against them, cabal-install-solver 3.18.1.0 and
+  hackage-security 0.6.4.0. We also bundle all libraries that nothing
+  but cabal-install uses: HTTP 4000.5.0, atomic-counter 0.1.2.4,
+  cryptohash-sha256 0.11.102.1, directory-ospath-streaming 0.3, echo
+  0.1.4, ed25519 0.0.5.0, resolv 0.2.0.3, and tar 0.7.2.0. All of them
+  are linked statically into the cabal executable.
+  The cabal-install library is no longer shipped.
+
+-------------------------------------------------------------------
 Mon Nov 30 18:14:40 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update list of configured Cabal flags.

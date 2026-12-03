@@ -16,209 +16,168 @@
 #
 
 
-%global pkg_name cabal-install
-%bcond_with ghc_prof
-%bcond_with tests
-Name:           %pkg_name
-Version:        3.16.0.0
+# cabal-install 3.18 needs newer versions of Cabal and semaphore-compat than
+# ghc ships. We build those libraries, all libraries that have to be built
+# against them, and all libraries that nothing but cabal-install uses into a
+# private package database and link them statically into the cabal
+# executable. None of the bundled libraries are installed.
+%global Cabal_ver 3.18.2.0
+%global semaphore_compat_ver 2.0.1
+%global hooks_exe_ver 3.18
+%global solver_ver 3.18.1.0
+%global atomic_counter_ver 0.1.2.4
+%global directory_ospath_streaming_ver 0.3
+%global tar_ver 0.7.2.0
+%global cryptohash_sha256_ver 0.11.102.1
+%global ed25519_ver 0.0.5.0
+%global hackage_security_ver 0.6.4.0
+%global echo_ver 0.1.4
+%global resolv_ver 0.2.0.3
+%global HTTP_ver 4000.5.0
+# The bundled libraries in build order.
+%global bundled Cabal-syntax-%{Cabal_ver} Cabal-%{Cabal_ver} semaphore-compat-%{semaphore_compat_ver} hooks-exe-%{hooks_exe_ver} cabal-install-solver-%{solver_ver} atomic-counter-%{atomic_counter_ver} directory-ospath-streaming-%{directory_ospath_streaming_ver} tar-%{tar_ver} cryptohash-sha256-%{cryptohash_sha256_ver} ed25519-%{ed25519_ver} hackage-security-%{hackage_security_ver} echo-%{echo_ver} resolv-%{resolv_ver} HTTP-%{HTTP_ver}
+
+# Configure all packages with --user and let Setup programs see the user
+# package database that holds the bundled libraries.
+%global ghc_subpackaging 1
+
+Name:           cabal-install
+Version:        3.18.2.0
 Release:        0
-%global pkgver %pkg_name-%{version}
 Summary:        The command-line interface for Cabal and Hackage
-License:        BSD-3-Clause
+License:        Apache-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND MIT
 URL:            https://hackage.haskell.org/package/%{name}
 Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%{name}-%{version}/revision/5.cabal#/%{name}.cabal
+Source1:        https://hackage.haskell.org/package/Cabal-syntax-%{Cabal_ver}/Cabal-syntax-%{Cabal_ver}.tar.gz
+Source2:        https://hackage.haskell.org/package/Cabal-%{Cabal_ver}/Cabal-%{Cabal_ver}.tar.gz
+Source3:        https://hackage.haskell.org/package/semaphore-compat-%{semaphore_compat_ver}/semaphore-compat-%{semaphore_compat_ver}.tar.gz
+Source4:        https://hackage.haskell.org/package/hooks-exe-%{hooks_exe_ver}/hooks-exe-%{hooks_exe_ver}.tar.gz
+Source5:        https://hackage.haskell.org/package/cabal-install-solver-%{solver_ver}/cabal-install-solver-%{solver_ver}.tar.gz
+Source6:        https://hackage.haskell.org/package/hackage-security-%{hackage_security_ver}/hackage-security-%{hackage_security_ver}.tar.gz
+Source7:        https://hackage.haskell.org/package/atomic-counter-%{atomic_counter_ver}/atomic-counter-%{atomic_counter_ver}.tar.gz
+Source8:        https://hackage.haskell.org/package/directory-ospath-streaming-%{directory_ospath_streaming_ver}/directory-ospath-streaming-%{directory_ospath_streaming_ver}.tar.gz
+Source9:        https://hackage.haskell.org/package/tar-%{tar_ver}/tar-%{tar_ver}.tar.gz
+Source10:       https://hackage.haskell.org/package/cryptohash-sha256-%{cryptohash_sha256_ver}/cryptohash-sha256-%{cryptohash_sha256_ver}.tar.gz
+Source11:       https://hackage.haskell.org/package/ed25519-%{ed25519_ver}/ed25519-%{ed25519_ver}.tar.gz
+Source12:       https://hackage.haskell.org/package/echo-%{echo_ver}/echo-%{echo_ver}.tar.gz
+Source14:       https://hackage.haskell.org/package/resolv-%{resolv_ver}/resolv-%{resolv_ver}.tar.gz
+Source15:       https://hackage.haskell.org/package/HTTP-%{HTTP_ver}/HTTP-%{HTTP_ver}.tar.gz
+# Hackage revisions of the bundled .cabal files.
+Source20:       https://hackage.haskell.org/package/directory-ospath-streaming-%{directory_ospath_streaming_ver}/revision/1.cabal#/directory-ospath-streaming.cabal
+Source21:       https://hackage.haskell.org/package/cryptohash-sha256-%{cryptohash_sha256_ver}/revision/6.cabal#/cryptohash-sha256.cabal
+Source22:       https://hackage.haskell.org/package/ed25519-%{ed25519_ver}/revision/9.cabal#/ed25519.cabal
+Source23:       https://hackage.haskell.org/package/HTTP-%{HTTP_ver}/revision/1.cabal#/HTTP.cabal
+BuildRequires:  alex
 BuildRequires:  chrpath
 BuildRequires:  ghc-Cabal-devel
-BuildRequires:  ghc-Cabal-syntax-devel
-BuildRequires:  ghc-HTTP-devel
 BuildRequires:  ghc-array-devel
 BuildRequires:  ghc-async-devel
 BuildRequires:  ghc-base-devel
 BuildRequires:  ghc-base16-bytestring-devel
+BuildRequires:  ghc-base64-bytestring-devel
 BuildRequires:  ghc-binary-devel
 BuildRequires:  ghc-bytestring-devel
-BuildRequires:  ghc-cabal-install-solver-devel
 BuildRequires:  ghc-containers-devel
-BuildRequires:  ghc-cryptohash-sha256-devel
+BuildRequires:  ghc-deepseq-devel
 BuildRequires:  ghc-directory-devel
-BuildRequires:  ghc-echo-devel
 BuildRequires:  ghc-edit-distance-devel
 BuildRequires:  ghc-exceptions-devel
+BuildRequires:  ghc-file-io-devel
 BuildRequires:  ghc-filepath-devel
-BuildRequires:  ghc-hackage-security-devel
 BuildRequires:  ghc-mtl-devel
+BuildRequires:  ghc-network-devel
 BuildRequires:  ghc-network-uri-devel
 BuildRequires:  ghc-open-browser-devel
+BuildRequires:  ghc-os-string-devel
 BuildRequires:  ghc-parsec-devel
 BuildRequires:  ghc-pretty-devel
 BuildRequires:  ghc-process-devel
 BuildRequires:  ghc-random-devel
 BuildRequires:  ghc-regex-base-devel
 BuildRequires:  ghc-regex-posix-devel
-BuildRequires:  ghc-resolv-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
 BuildRequires:  ghc-safe-exceptions-devel
-BuildRequires:  ghc-semaphore-compat-devel
 BuildRequires:  ghc-stm-devel
-BuildRequires:  ghc-tar-devel
+BuildRequires:  ghc-template-haskell-devel
 BuildRequires:  ghc-text-devel
 BuildRequires:  ghc-time-devel
+BuildRequires:  ghc-transformers-devel
 BuildRequires:  ghc-unix-devel
 BuildRequires:  ghc-zlib-devel
+# The cabal-install library is no longer shipped.
+Obsoletes:      ghc-%{name} < %{version}-%{release}
+Obsoletes:      ghc-%{name}-devel < %{version}-%{release}
+Obsoletes:      ghc-%{name}-doc < %{version}-%{release}
 ExcludeArch:    %{ix86}
-%if %{with ghc_prof}
-BuildRequires:  ghc-Cabal-prof
-BuildRequires:  ghc-Cabal-syntax-prof
-BuildRequires:  ghc-HTTP-prof
-BuildRequires:  ghc-array-prof
-BuildRequires:  ghc-async-prof
-BuildRequires:  ghc-base-prof
-BuildRequires:  ghc-base16-bytestring-prof
-BuildRequires:  ghc-binary-prof
-BuildRequires:  ghc-bytestring-prof
-BuildRequires:  ghc-cabal-install-solver-prof
-BuildRequires:  ghc-containers-prof
-BuildRequires:  ghc-cryptohash-sha256-prof
-BuildRequires:  ghc-directory-prof
-BuildRequires:  ghc-echo-prof
-BuildRequires:  ghc-edit-distance-prof
-BuildRequires:  ghc-exceptions-prof
-BuildRequires:  ghc-filepath-prof
-BuildRequires:  ghc-hackage-security-prof
-BuildRequires:  ghc-mtl-prof
-BuildRequires:  ghc-network-uri-prof
-BuildRequires:  ghc-open-browser-prof
-BuildRequires:  ghc-parsec-prof
-BuildRequires:  ghc-pretty-prof
-BuildRequires:  ghc-process-prof
-BuildRequires:  ghc-random-prof
-BuildRequires:  ghc-regex-base-prof
-BuildRequires:  ghc-regex-posix-prof
-BuildRequires:  ghc-resolv-prof
-BuildRequires:  ghc-safe-exceptions-prof
-BuildRequires:  ghc-semaphore-compat-prof
-BuildRequires:  ghc-stm-prof
-BuildRequires:  ghc-tar-prof
-BuildRequires:  ghc-text-prof
-BuildRequires:  ghc-time-prof
-BuildRequires:  ghc-unix-prof
-BuildRequires:  ghc-zlib-prof
-%endif
-%if %{with tests}
-BuildRequires:  ghc-Cabal-QuickCheck-devel
-BuildRequires:  ghc-Cabal-described-devel
-BuildRequires:  ghc-Cabal-tests-devel
-BuildRequires:  ghc-Cabal-tree-diff-devel
-BuildRequires:  ghc-QuickCheck-devel
-BuildRequires:  ghc-pretty-show-devel
-BuildRequires:  ghc-silently-devel
-BuildRequires:  ghc-tagged-devel
-BuildRequires:  ghc-tasty-devel
-BuildRequires:  ghc-tasty-expected-failure-devel
-BuildRequires:  ghc-tasty-golden-devel
-BuildRequires:  ghc-tasty-hunit-devel
-BuildRequires:  ghc-tasty-quickcheck-devel
-BuildRequires:  ghc-tree-diff-devel
-%if %{with ghc_prof}
-BuildRequires:  ghc-Cabal-QuickCheck-prof
-BuildRequires:  ghc-Cabal-described-prof
-BuildRequires:  ghc-Cabal-tests-prof
-BuildRequires:  ghc-Cabal-tree-diff-prof
-BuildRequires:  ghc-QuickCheck-prof
-BuildRequires:  ghc-pretty-show-prof
-BuildRequires:  ghc-silently-prof
-BuildRequires:  ghc-tagged-prof
-BuildRequires:  ghc-tasty-expected-failure-prof
-BuildRequires:  ghc-tasty-golden-prof
-BuildRequires:  ghc-tasty-hunit-prof
-BuildRequires:  ghc-tasty-prof
-BuildRequires:  ghc-tasty-quickcheck-prof
-BuildRequires:  ghc-tree-diff-prof
-%endif
-%endif
 
 %description
 The 'cabal' command-line program simplifies the process of managing Haskell
 software by automating the fetching, configuration, compilation and
 installation of Haskell libraries and programs.
 
-%package -n ghc-%{name}
-Summary:        Haskell %{name} library
-
-%description -n ghc-%{name}
-This package provides the Haskell %{name} shared library.
-
-%package -n ghc-%{name}-devel
-Summary:        Haskell %{name} library development files
-Requires:       ghc-%{name} = %{version}-%{release}
-Requires:       ghc-compiler = %{ghc_version}
-Requires(post): ghc-compiler = %{ghc_version}
-Requires(postun): ghc-compiler = %{ghc_version}
-
-%description -n ghc-%{name}-devel
-This package provides the Haskell %{name} library development files.
-
-%package -n ghc-%pkg_name-doc
-Summary:        Haskell %{pkg_name} library documentation
-Requires:       ghc-filesystem
-BuildArch:      noarch
-
-%description -n ghc-%pkg_name-doc
-This package provides the Haskell %{pkg_name} library documentation.
-
-%if %{with ghc_prof}
-%package -n ghc-%pkg_name-prof
-Summary:        Haskell %{pkg_name} profiling library
-Requires:       ghc-%pkg_name-devel = %{version}-%{release}
-Supplements:    (ghc-%pkg_name-devel and ghc-prof)
-
-%description -n ghc-%pkg_name-prof
-This package provides the Haskell %{pkg_name} profiling library.
-%endif
-
-
 %prep
-%autosetup -p1
-cp -p %{SOURCE1} %{name}.cabal
-cabal-tweak-dep-ver open-browser '< 0.5' '< 0.6'
+%setup -q -c -T -a0 -a1 -a2 -a3 -a4 -a5 -a6 -a7 -a8 -a9 -a10 -a11 -a12 -a14 -a15
+cp -p %{SOURCE20} directory-ospath-streaming-%{directory_ospath_streaming_ver}/
+cp -p %{SOURCE21} cryptohash-sha256-%{cryptohash_sha256_ver}/
+cp -p %{SOURCE22} ed25519-%{ed25519_ver}/
+cp -p %{SOURCE23} HTTP-%{HTTP_ver}/
+# Cabal and cabal-install exclude process-1.6.26.1, which ghc ships, because
+# it segfaults on macOS (https://github.com/haskell/cabal/issues/11465). Linux
+# is not affected.
+for i in Cabal-%{Cabal_ver} %{name}-%{version}; do
+  pushd $i
+  cabal-tweak-dep-ver process '< 1.6.24 || == 1.6.26.0 || >= 1.6.26.2 && < 1.7' '< 1.7'
+  popd
+done
+# Collect the license files of all packages. hooks-exe and semaphore-compat
+# ship none.
+cp -p %{name}-%{version}/LICENSE LICENSE
+for i in %{bundled}; do
+  for f in $i/LICENSE*; do
+    if [ -f "$f" ]; then
+      cp -p "$f" "$(basename "$f" | sed -e "s/^LICENSE/LICENSE.$i/")"
+    fi
+  done
+done
 
 %build
-%define cabal_configure_options -f-git-rev -f-lukko -fnative-dns
-%ghc_lib_build
+HOME=$PWD
+for i in %{bundled}; do
+  name=$(echo $i | sed -e 's/\(.*\)-.*/\1/')
+  ver=$(echo $i | sed -e 's/.*-\(.*\)/\1/')
+  # The flags match those of the package set; ghc ships Cabal-syntax 3.16,
+  # too, so hackage-security must be pinned to the bundled version.
+  case $name in
+    atomic-counter)             cabal_configure_extra_options="-f-dev -f-no-cmm" ;;
+    directory-ospath-streaming) cabal_configure_extra_options="-fos-string" ;;
+    cryptohash-sha256)          cabal_configure_extra_options="-f-exe -fuse-cbits" ;;
+    ed25519)                    cabal_configure_extra_options="-fno-donna -f-test-doctests -f-test-hlint -f-test-properties" ;;
+    hackage-security)           cabal_configure_extra_options="-fCabal-syntax --constraint=Cabal-syntax==%{Cabal_ver}" ;;
+    echo)                       cabal_configure_extra_options="-f-example" ;;
+    HTTP)                       cabal_configure_extra_options="-f-conduit10 -f-warn-as-error -f-warp-tests" ;;
+    *)                          cabal_configure_extra_options= ;;
+  esac
+  cd $i
+  %ghc_lib_build_without_haddock -P $name $ver
+  ./Setup register --inplace
+  cd ..
+done
+cd %{name}-%{version}
+cabal_configure_extra_options="-f-git-rev -f-legacy-comparison -fnative-dns"
+%ghc_bin_build
 
 %install
-%ghc_lib_install
-%ghc_fix_rpath %pkg_name-%{version}
+cd %{name}-%{version}
+%ghc_bin_install
+# Drop the cabal-install library; only the executable is shipped.
+rm -rf %{buildroot}%{ghclibdir}
 mkdir -p %{buildroot}%{_mandir}/man1
 %{buildroot}%{_bindir}/cabal man --raw >%{buildroot}%{_mandir}/man1/cabal.1
 
-%check
-%cabal_test
-
-%post -n ghc-%{name}-devel
-%ghc_pkg_recache
-
-%postun -n ghc-%{name}-devel
-%ghc_pkg_recache
-
 %files
-%license LICENSE
-%doc ChangeLog.md README.md
+%license LICENSE LICENSE.*
+%doc %{name}-%{version}/ChangeLog.md %{name}-%{version}/README.md
 %{_bindir}/cabal
 %{_mandir}/man1/cabal.1%{?ext_man}
-
-%files -n ghc-%{name} -f ghc-%{name}.files
-%license LICENSE
-
-%files -n ghc-%{name}-devel -f ghc-%{name}-devel.files
-%doc ChangeLog.md README.md
-
-%files -n ghc-%pkg_name-doc -f ghc-%pkg_name-doc.files
-%license LICENSE
-
-%if %{with ghc_prof}
-%files -n ghc-%pkg_name-prof -f ghc-%pkg_name-prof.files
-%endif
 
 %changelog
