@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Nov 20 17:24:27 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream Docker engine and CLI Go unit tests in a new
+  %check section. The integration, libnetwork and graphdriver suites
+  are excluded because they need a running daemon, network namespaces
+  or kernel mounts that are not available in the build environment.
+  Add git-core as a BuildRequires for the git-based build tests.
+
+-------------------------------------------------------------------
 Mon Nov  2 07:57:03 UTC 2026 - Madhankumar Chellamuthu <madhankumar.chellamuthu@suse.com>
 
 - Update to Docker 29.9.2. See upstream changelog online at
