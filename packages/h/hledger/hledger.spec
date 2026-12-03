@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           %pkg_name
-Version:        1.52.4
+Version:        2.0
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Command-line interface for the hledger accounting system
@@ -34,6 +34,7 @@ BuildRequires:  ghc-Diff-devel
 BuildRequires:  ghc-aeson-devel
 BuildRequires:  ghc-ansi-terminal-devel
 BuildRequires:  ghc-base-devel
+BuildRequires:  ghc-blaze-html-devel
 BuildRequires:  ghc-bytestring-devel
 BuildRequires:  ghc-cmdargs-devel
 BuildRequires:  ghc-containers-devel
@@ -47,18 +48,18 @@ BuildRequires:  ghc-haskeline-devel
 BuildRequires:  ghc-hledger-lib-devel
 BuildRequires:  ghc-http-client-devel
 BuildRequires:  ghc-http-types-devel
-BuildRequires:  ghc-lucid-devel
 BuildRequires:  ghc-math-functions-devel
 BuildRequires:  ghc-megaparsec-devel
 BuildRequires:  ghc-microlens-devel
 BuildRequires:  ghc-modern-uri-devel
 BuildRequires:  ghc-mtl-devel
+BuildRequires:  ghc-open-browser-devel
+BuildRequires:  ghc-pretty-devel
 BuildRequires:  ghc-process-devel
 BuildRequires:  ghc-regex-tdfa-devel
 BuildRequires:  ghc-req-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
 BuildRequires:  ghc-safe-devel
-BuildRequires:  ghc-shakespeare-devel
 BuildRequires:  ghc-split-devel
 BuildRequires:  ghc-tabular-devel
 BuildRequires:  ghc-tasty-devel
@@ -79,6 +80,7 @@ BuildRequires:  ghc-Diff-prof
 BuildRequires:  ghc-aeson-prof
 BuildRequires:  ghc-ansi-terminal-prof
 BuildRequires:  ghc-base-prof
+BuildRequires:  ghc-blaze-html-prof
 BuildRequires:  ghc-bytestring-prof
 BuildRequires:  ghc-cmdargs-prof
 BuildRequires:  ghc-containers-prof
@@ -92,17 +94,17 @@ BuildRequires:  ghc-haskeline-prof
 BuildRequires:  ghc-hledger-lib-prof
 BuildRequires:  ghc-http-client-prof
 BuildRequires:  ghc-http-types-prof
-BuildRequires:  ghc-lucid-prof
 BuildRequires:  ghc-math-functions-prof
 BuildRequires:  ghc-megaparsec-prof
 BuildRequires:  ghc-microlens-prof
 BuildRequires:  ghc-modern-uri-prof
 BuildRequires:  ghc-mtl-prof
+BuildRequires:  ghc-open-browser-prof
+BuildRequires:  ghc-pretty-prof
 BuildRequires:  ghc-process-prof
 BuildRequires:  ghc-regex-tdfa-prof
 BuildRequires:  ghc-req-prof
 BuildRequires:  ghc-safe-prof
-BuildRequires:  ghc-shakespeare-prof
 BuildRequires:  ghc-split-prof
 BuildRequires:  ghc-tabular-prof
 BuildRequires:  ghc-tasty-prof
