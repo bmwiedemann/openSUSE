@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Thu Dec  3 06:09:33 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 2.20.12:
+  https://github.com/ansible/ansible/blob/v2.20.12/changelogs/CHANGELOG-v2.20.rst
+  * Security Fixes
+    - ansible-galaxy collection install - fix validating the
+      collection name before using it to build the installation
+      path. (CVE-2026-130644)
+  * Bugfixes
+    - ansible-test - Fix the --include option for integration
+      tests. Previously this option accepted an argument but could
+      be overridden by positional argument processing. (#87839)
+
+-------------------------------------------------------------------
 Fri Nov  6 08:45:45 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 2.20.11:
