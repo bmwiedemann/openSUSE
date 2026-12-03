@@ -1,0 +1,7 @@
+<package name="md4qt" project="openSUSE:Factory">
+  <title>C++ library for parsing Markdown</title>
+  <description>md4qt is a C++ library for parsing Markdown.
+md4qt supports CommonMark 0.31.2 Spec, and some GitHub extensions, such as
+tables, footnotes, tasks lists, strikethroughs, LaTeX Maths injections, GitHub's auto-links.</description>
+  <url>https://invent.kde.org/libraries/md4qt</url>
+</package>
