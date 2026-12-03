@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec  2 20:27:56 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to 20261202.0
+  * Fixed a buffer overflow issue that may crash the program. It's
+    strongly suggested to upgrade, because buffer overflow issue,
+    if further exploited, may lead to security issues.
+
+-------------------------------------------------------------------
 Mon Jun 26 20:23:46 UTC 2023 - Dirk Müller <dmueller@suse.com>
 
 - update to 20230206.0:
