@@ -430,4 +430,13 @@ checksums. Data only, no code or dependency change.</comment>
 - Needs sr#1400206 (json 0.1.143) first.</comment>
     <requestid>1400207</requestid>
   </revision>
+  <revision rev="36" vrev="1">
+    <srcmd5>1dfc1d3626aac3dfbb7cf7c89463d847</srcmd5>
+    <version>0.3.414</version>
+    <time>1796302740</time>
+    <user>anag_factory</user>
+    <comment>Update python-comfyui-workflow-templates-core to 0.3.414.
+- Stage with sr#1402621 (json) and sr#1402622 (media-assets-03).</comment>
+    <requestid>1402623</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:10:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.414 (manifest grows 716 to 738 entries,
+  crosses 0.3.409, 0.3.410, 0.3.411, 0.3.412 and 0.3.413):
+  * Adds 22 entries: 5 ByteDance Seed Audio 1.5 (stem
+    separation, T2A, TA2A, video dubbing and translation),
+    OmniHuman 2.0, VEED Fabric H3, Bria Upscale Exact, 3
+    Hunyuan3D 3.6 and 3 Tripo 3.5 image/multiview/text-to-3D,
+    3 Magi-2 (I2V, R2V, T2V), Creatify Aurora 2 avatar,
+    Gemini and TypeSafe JEV decisions, HeyGen voice clone
+    and Meshy image-to-relief
+  * Loader code unchanged; json floor raised to 0.1.149,
+    which ships the three new workflow JSONs this manifest
+    names
+
+-------------------------------------------------------------------
 Tue Nov 24 06:32:56 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.3.408 (manifest grows 711 to 716, crosses
@@ -533,4 +549,3 @@ Fri Aug 21 08:51:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package (version 0.3.315): core helpers (manifest loading
   and asset path resolution) for ComfyUI workflow templates.
-
