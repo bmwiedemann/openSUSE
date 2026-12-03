@@ -27,7 +27,7 @@
  
  static void wpa_bss_tmp_disallow_timeout(void *eloop_ctx, void *timeout_ctx);
  static void wpas_verify_ssid_beacon(void *eloop_ctx, void *timeout_ctx);
-@@ -8940,6 +8956,8 @@ int wpa_supplicant_run(struct wpa_global
+@@ -9029,6 +9045,8 @@ int wpa_supplicant_run(struct wpa_global
  	eloop_register_signal_terminate(wpa_supplicant_terminate, global);
  	eloop_register_signal_reconfig(wpa_supplicant_reconfig, global);
  

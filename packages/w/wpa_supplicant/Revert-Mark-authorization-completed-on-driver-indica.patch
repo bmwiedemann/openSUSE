@@ -12,7 +12,7 @@ This reverts commit 41638606054a09867fe3f9a2b5523aa4678cbfa5.
 
 --- a/wpa_supplicant/events.c
 +++ b/wpa_supplicant/events.c
-@@ -4925,23 +4925,14 @@ static int wpa_supplicant_event_assoc(st
+@@ -4909,23 +4909,14 @@ static int wpa_supplicant_event_assoc(st
  		    wpa_key_mgmt_wpa_psk(wpa_s->key_mgmt)) ||
  		   ((wpa_s->drv_flags2 & WPA_DRIVER_FLAGS2_OWE_OFFLOAD_STA) &&
  		    wpa_s->key_mgmt == WPA_KEY_MGMT_OWE)) {

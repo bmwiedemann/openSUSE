@@ -11,7 +11,7 @@ Subject: [PATCH] dump certificate as PEM in debug mode
 
 --- a/src/crypto/tls_openssl.c
 +++ b/src/crypto/tls_openssl.c
-@@ -2806,6 +2806,19 @@ static int tls_verify_cb(int preverify_o
+@@ -2835,6 +2835,19 @@ static int tls_verify_cb(int preverify_o
  	debug_print_cert(err_cert, buf);
  	X509_NAME_oneline(X509_get_subject_name(err_cert), buf, sizeof(buf));
  

@@ -1,4 +1,43 @@
 -------------------------------------------------------------------
+Wed Dec  2 08:15:45 UTC 2026 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
+
+- Update to v2.12.1:
+  * fix issues in SAE processing that could result in process
+    termination or use of freed memory and double freeing a heap
+    allocation
+  * fix beacon reporting to avoid cases that could result in an
+    infinite loop or unbounded memory consumption
+  * EAP-TTLS: fix bounds checking for AVPs to avoid reading beyond the
+    end of a buffer, fix a potential double free on unexpected
+    EAP-Message AVPs
+  * fix parsing of group keys in WNM sleep mode exit
+  * restrict access and allowed locations for writing configuration
+    files (see the new -x command line argument); this applies to both
+    the main wpa_supplicant configuration file and EAP-FAST PAC file
+  * fix processing of P2PS ASP service queries to avoid reading beyond
+    then end of a buffer
+  * fix SAE-PK KEK derivation for groups 20 and 21
+  * fix DPP PKEX processing to not read beyond the buffer
+  * fix cases where an unexpected DPP message could result in process
+    termination in AP/P2P GO mode
+  * use the newer wolfSSL API for EAP-FAST ticket handling
+    (CVE-2026-137307, bsc#1292185)
+  * fix Wi-Fi Direct R2 use of PMKSA caches to avoid a sequence that
+    could result in accessing out-of-bounds memory
+  * fix DPP-over-TCP cases that could result in using freed memory or
+    dereferencing a NULL pointer
+  * fix a potential NULL pointer deferencing in PASN with unexpected
+    wrapped FILS data contents
+  * fix Session-Identifier derivation for EAP-SAKE
+  * various other security improvements and hardening, and general fixes
+- Drop included patches
+  * RADIUS-Fix-Message-Authenticator-attribute-validatio.patch
+- Refresh patches
+  * Revert-Mark-authorization-completed-on-driver-indica.patch
+  * wpa_supplicant-dump-certificate-as-PEM-in-debug-mode.diff
+  * wpa_supplicant-sigusr1-changes-debuglevel.patch
+
+-------------------------------------------------------------------
 Tue Nov 10 08:40:00 UTC 2026 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
 
 - Add D-Bus-Drop-leftover-allow-send_interface-for-root.patch:

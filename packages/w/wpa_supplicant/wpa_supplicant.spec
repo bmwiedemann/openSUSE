@@ -17,7 +17,7 @@
 
 
 Name:           wpa_supplicant
-Version:        2.12
+Version:        2.12.1
 Release:        0
 Summary:        WPA supplicant implementation
 License:        BSD-3-Clause
@@ -37,8 +37,6 @@ Patch2:         wpa_supplicant-sigusr1-changes-debuglevel.patch
 Patch3:         wpa_supplicant-alloc_size.patch
 Patch5:         wpa_supplicant-dump-certificate-as-PEM-in-debug-mode.diff
 Patch6:         Revert-Mark-authorization-completed-on-driver-indica.patch
-# UPSTREAM-FIX fix https://w1.fi/security/2026-5
-Patch7:         RADIUS-Fix-Message-Authenticator-attribute-validatio.patch
 # Leftover from upstream df9e2c2a55ee, flagged by rpmlint
 Patch8:         D-Bus-Drop-leftover-allow-send_interface-for-root.patch
 BuildRequires:  pkgconfig

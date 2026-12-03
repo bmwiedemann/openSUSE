@@ -913,4 +913,21 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1398131</requestid>
   </revision>
+  <revision rev="106" vrev="1">
+    <srcmd5>3cd65126b0292a8f259e6a670ebe6715</srcmd5>
+    <version>2.12.1</version>
+    <time>1796302541</time>
+    <user>anag_factory</user>
+    <comment>- Update to v2.12.1:
+  * use the newer wolfSSL API for EAP-FAST ticket handling
+    (CVE-2026-137307, bsc#1292185)
+- Drop included patches
+  * RADIUS-Fix-Message-Authenticator-attribute-validatio.patch
+- Refresh patches
+  * Revert-Mark-authorization-completed-on-driver-indica.patch
+  * wpa_supplicant-dump-certificate-as-PEM-in-debug-mode.diff
+  * wpa_supplicant-sigusr1-changes-debuglevel.patch
+</comment>
+    <requestid>1402303</requestid>
+  </revision>
 </revisionlist>
