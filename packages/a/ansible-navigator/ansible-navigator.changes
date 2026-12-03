@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Nov 26 06:02:47 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 26.11.1:
+  * fix: stabilize config action and integration tests for CI in
+    #2183
+  * fix(test): stabilize config welcome tmux waits for CI in #2185
+  * fix(ci): download tox log artifacts before merge in check job
+    in #2188
+
+-------------------------------------------------------------------
 Thu Nov  5 18:47:53 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 26.11.0:

@@ -38,7 +38,7 @@
 %endif
 
 Name:           ansible-navigator
-Version:        26.11.0
+Version:        26.11.1
 Release:        0
 Summary:        A text-based user interface (TUI) for Ansible
 License:        Apache-2.0
