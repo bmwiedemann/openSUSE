@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec  3 07:40:23 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Downgrade to previous upstream release
+  + Version 15.0.0b6
+  + Required to unbreak Azure CLI packages
+  + For detailed information about changes see the
+    CHANGELOG.md file provided with this package
+- Override upstream version with 15.0.0~b6
+
+-------------------------------------------------------------------
 Mon Nov 16 09:53:16 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
 
 - New upstream release
