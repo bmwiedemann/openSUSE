@@ -34,6 +34,7 @@ Source:         ftp://ftp.gnustep.org/pub/gnustep/core/%{name}-%{version}.tar.gz
 Source1:        ftp://ftp.gnustep.org/pub/gnustep/core/%{name}-%{version}.tar.gz.sig
 Source2:        %{name}-rpmlintrc
 Patch:          gnustep-base-fix_GCC15.patch
+Patch1:         gnustep-base-tests-network.patch
 BuildRequires:  fdupes
 BuildRequires:  gcc-objc
 BuildRequires:  gmp-devel
@@ -96,6 +97,7 @@ using the GNUstep Base Library.
 %autosetup -N
 %if 0%{?suse_version} >= 1600
 %patch -p1 -P 0
+%patch -p1 -P 1
 %endif
 find . -type f -name "*.swp" -delete
 
@@ -179,9 +181,12 @@ chmod 755 %{buildroot}%{profile_dir}/%{gs_userstart}
 # save disk space: symlink duplicates
 %fdupes -s %{buildroot}
 
-# Comment out checks because they break building on some systems. The NSOperation test seems to loop infinite.
-#%check
-#make check
+# Tests read the built-in timezone data from the install tree.
+%if 0%{?suse_version} >= 1600
+%check
+export GNUSTEP_UNINSTALLED_LIBRARY_DIRECTORY="%{buildroot}%{_libdir}/GNUstep"
+%make_build check
+%endif
 
 %post   -n %{lname} -p /sbin/ldconfig
 %postun -n %{lname} -p /sbin/ldconfig

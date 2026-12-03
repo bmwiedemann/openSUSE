@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec  2 19:59:31 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests with make check on Tumbleweed
+  (suse_version >= 1600). Tests were disabled in 2015 because the
+  NSOperation test could loop forever; it passes in current runs.
+- Add gnustep-base-tests-network.patch to mark the external network
+  tests as hopeful. In %check, set
+  GNUSTEP_UNINSTALLED_LIBRARY_DIRECTORY to the build root so the
+  timezone data is found.
+
+-------------------------------------------------------------------
 Fri Oct 10 14:13:54 UTC 2025 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Add gnustep-base-fix_GCC15.patch: Fix build with gcc 15, borrow
