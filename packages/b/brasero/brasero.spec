@@ -27,6 +27,8 @@ Group:          Productivity/Multimedia/CD/Record
 URL:            http://gnome.org/projects/brasero
 Source:         %{name}-%{version}.tar.xz
 
+BuildRequires:  AppStream
+BuildRequires:  desktop-file-utils
 BuildRequires:  fdupes
 # Needed, as we provide a git snapshot
 BuildRequires:  gnome-common
@@ -197,6 +199,12 @@ rm %{buildroot}%{_datadir}/locale/en@shaw/LC_MESSAGES/*
 find %{buildroot} -type f -name "*.la" -delete -print
 %find_lang %{name} %{?no_lang_C}
 %fdupes %{buildroot}/%{_prefix}
+
+%check
+# Same checks as the upstream meson test() entries in data/meson.build.
+desktop-file-validate data/brasero.desktop
+appstreamcli validate --no-net data/org.gnome.Brasero.metainfo.xml
+glib-compile-schemas --strict --dry-run data/
 
 %ldconfig_scriptlets
 %ldconfig_scriptlets -n libbrasero-burn3-1

@@ -772,4 +772,15 @@
   + Updated translations.</comment>
     <requestid>1381361</requestid>
   </revision>
+  <revision rev="101" vrev="2">
+    <srcmd5>dc35e9a5ec3dde67c2b04c05885ba0db</srcmd5>
+    <version>3.12.4</version>
+    <time>1796302606</time>
+    <user>anag_factory</user>
+    <comment>- Run the upstream metadata tests from data/meson.build: validate
+  the generated desktop file and AppStream metainfo, and check the
+  GSettings schema. Add AppStream and desktop-file-utils
+  BuildRequires.</comment>
+    <requestid>1402471</requestid>
+  </revision>
 </revisionlist>
