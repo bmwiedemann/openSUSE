@@ -16,15 +16,15 @@
 #
 
 
-%define git_commit d312084a33036416c787e829395aa72208a8a781
+%define git_commit 507a45c477c7e258b5ae1721c64e226040ad6379
 %define variant %{nil}
 
 %include %_sourcedir/kernel-spec-macros
 
 Name:           kernel-syms
-Version:        7.3.6
+Version:        7.3.7
 %if 0%{?is_kotd}
-Release:        <RELEASE>.gd312084
+Release:        <RELEASE>.g507a45c
 %else
 Release:        0
 %endif

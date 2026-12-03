@@ -18,8 +18,8 @@
 
 
 %define srcversion 7.3
-%define patchversion 7.3.6
-%define git_commit d312084a33036416c787e829395aa72208a8a781
+%define patchversion 7.3.7
+%define git_commit 507a45c477c7e258b5ae1721c64e226040ad6379
 %define variant %{nil}
 %define compress_modules zstd
 %define compress_vmlinux xz
@@ -40,9 +40,9 @@
 %(chmod +x %_sourcedir/{guards,apply-patches,check-for-config-changes,group-source-files.pl,split-modules,modversions,kabi.pl,arch-symbols,check-module-license,splitflist,mergedep,moddep,modflist,kernel-subpackage-build})
 
 Name:           kernel-64kb
-Version:        7.3.6
+Version:        7.3.7
 %if 0%{?is_kotd}
-Release:        <RELEASE>.gd312084
+Release:        <RELEASE>.g507a45c
 %else
 Release:        0
 %endif
