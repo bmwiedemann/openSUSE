@@ -89,4 +89,25 @@ Depends on sr#1164320</comment>
     <comment>- Build against KMime from Frameworks (forwarded request 1373576 from favogt)</comment>
     <requestid>1373577</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>47d59a6b2689df5f6f5759e0d6bb6c63</srcmd5>
+    <version>1.7.0</version>
+    <time>1796307319</time>
+    <user>anag_factory</user>
+    <comment>- Update to 1.7.0
+  * Notes in subfolders are now accessible from the command bar
+  * Images in the editor don't get comically large anymore
+  * Marknote doesn't crash anymore when moving some notes
+  * You don't get stuck anymore when editing tables if they are
+    the last block
+  * Notes don't get duplicated anymore when renaming the
+    currently open one
+  * You can not accidentally override Notes anymore when switching
+    between notebooks to quickly
+- Update minimum kf6_version, qt6_version and KF6KirigamiAddons
+  requirements  
+- Drop kpim6_version requirement
+- Add md4qt build dependency (forwarded request 1402682 from Kieltux)</comment>
+    <requestid>1402690</requestid>
+  </revision>
 </revisionlist>

@@ -16,13 +16,12 @@
 #
 
 
-%define kf6_version 6.8.0
-%define qt6_version 6.6.0
-%define kpim6_version 6.1.0
+%define kf6_version 6.27.0
+%define qt6_version 6.9.0
 
 %bcond_without released
 Name:           marknote
-Version:        1.6.0
+Version:        1.7.0
 Release:        0
 Summary:        Rich text notes editor
 License:        GPL-2.0-or-later
@@ -41,7 +40,7 @@ BuildRequires:  cmake(KF6I18n) >= %{kf6_version}
 BuildRequires:  cmake(KF6IconThemes) >= %{kf6_version}
 BuildRequires:  cmake(KF6ItemModels) >= %{kf6_version}
 BuildRequires:  cmake(KF6Kirigami) >= %{kf6_version}
-BuildRequires:  cmake(KF6KirigamiAddons) >= 1.11.0
+BuildRequires:  cmake(KF6KirigamiAddons) >= 1.13.0
 BuildRequires:  cmake(KF6Mime) >= %{kf6_version}
 BuildRequires:  cmake(KF6Notifications) >= %{kf6_version}
 BuildRequires:  cmake(KF6Runner) >= %{kf6_version}
@@ -54,8 +53,9 @@ BuildRequires:  cmake(Qt6QuickControls2) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Svg) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
 BuildRequires:  cmake(md4c)
+BuildRequires:  cmake(md4qt)
 Requires:       kf6-kirigami-imports >= %{kf6_version}
-Requires:       kirigami-addons6 >= 1.11.0
+Requires:       kirigami-addons6 >= 1.13.0
 Requires:       qt6-declarative-imports >= %{qt6_version}
 
 %description
@@ -86,7 +86,7 @@ making it easy to use your notes outside of Marknote as well as inside the app.
 %{_kf6_applicationsdir}/org.kde.marknote.desktop
 %{_kf6_appstreamdir}/org.kde.marknote.metainfo.xml
 %{_kf6_bindir}/marknote
-%{_kf6_debugdir}/marknote.categories
+%{_kf6_configkcfgdir}/marknotesettings.kcfg
 %{_kf6_iconsdir}/hicolor/scalable/apps/org.kde.marknote.svg
 %{_kf6_notificationsdir}/marknote.notifyrc
 %{_kf6_sharedir}/krunner/dbusplugins/plasma-runner-marknote.desktop
