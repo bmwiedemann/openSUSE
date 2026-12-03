@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  2 20:29:51 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 20261202.0
+  * Bump the UDPspeeder library to latest version.
+  * Include the buffer overflow fix. It's strongly suggested to
+    upgrade, because buffer overflow issue, if further exploited,
+    may lead to security issues.
+
+-------------------------------------------------------------------
 Sun Aug 27 13:59:15 UTC 2023 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 20230206.0
