@@ -20,7 +20,7 @@
 %define lname   com.github.finefindus.eyedropper
 
 Name:           eyedropper
-Version:        2.2.1
+Version:        2.2.2
 Release:        0
 Summary:        Pick and format colors
 License:        GPL-3.0-or-later
@@ -35,7 +35,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  meson
 BuildRequires:  python3-gobject
 BuildRequires:  pkgconfig(gtk4) >= 4.22.0
-BuildRequires:  pkgconfig(libadwaita-1) >= 1.7.0
+BuildRequires:  pkgconfig(libadwaita-1) >= 1.9
 
 %description
 An application to pick and format colors.
