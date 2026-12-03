@@ -16,14 +16,14 @@
 #
 
 
-%define gfx_aarch64_version 580.196.07
+%define gfx_aarch64_version 580.196.11
 
 %ifarch aarch64
 %define gfx_version %gfx_aarch64_version
 %else
-%define gfx_version 580.196.07
+%define gfx_version 580.196.11
 %endif
-%define cuda_version 580.196.07
+%define cuda_version 580.196.11
 
 %global flavor @BUILD_FLAVOR@%{?nil}
 
@@ -68,8 +68,8 @@ Group:          System/Kernel
 URL:            https://github.com/NVIDIA/open-gpu-kernel-modules/
 #Source0:        https://github.com/NVIDIA/open-gpu-kernel-modules/archive/refs/tags/%{version}.tar.gz#/open-gpu-kernel-modules-%{version}.tar.gz
 Source0:        open-gpu-kernel-modules-%{version}.tar.gz
-# This is defined at build, not for 'osc service run download_files` or
-# factory_auto. This both sources are seen outside of the build but only
+# This is defined at build, not for 'osc service run download_files' or
+# factory_auto. Both sources are seen outside of the build but only
 # the matching one will be included in the srpm for the respective flavor.
 %if %{undefined linux_arch}
 #Source16:       https://github.com/NVIDIA/open-gpu-kernel-modules/archive/refs/tags/%{cuda_version}.tar.gz#/open-gpu-kernel-modules-%{cuda_version}.tar.gz
@@ -98,9 +98,8 @@ Source14:       group-source-files.pl
 Source15:       kmp-trigger.sh
 Source17:       kmp-post.sh
 Source18:       Check4WrongSupplements.sh
-%ifnarch aarch64
-Patch1:         fix-objtool-warnings.patch
-%endif
+Patch0:         fix-objtool-warnings.patch
+Patch1:         linux-7.4.patch
 BuildRequires:  %{kernel_module_package_buildreqs}
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
@@ -116,7 +115,7 @@ BuildRequires:  kernel-syms-azure
 %endif
 %endif
 %if 0%{?is_opensuse} && 0%{?suse_version} >= 1699
-# build KPMs for kernel-longterm in Factory
+# build KMPs for kernel-longterm in Factory
 BuildRequires:  kernel-syms-longterm
 %endif
 ExcludeArch:    %ix86 s390x ppc64le
@@ -147,7 +146,7 @@ ExcludeArch:    %ix86 s390x ppc64le
 	  echo "Provides:  nvidia-open-driver-G06-signed-${f}-devel(%mykind)"; \
 	  echo "Conflicts: nvidia-open-driver-G06-signed-${f}-devel(%otherkind)"; \
 	  echo "%description -n %{name}-${f}-devel"; \
-	  echo "Provide build requiresments to build against %{name}"; \
+	  echo "Provide build requirements to build against %{name}"; \
 	  echo "%files -n %{name}-${f}-devel -f files-${f}"; \
       done)}
 
@@ -155,7 +154,7 @@ ExcludeArch:    %ix86 s390x ppc64le
 %define version_major %(i=%{version}; echo ${i%%%%.*})
 Summary:        Prefer the signed open driver when installing CUDA
 Requires:       nvidia-open-driver-G06-signed-cuda-kmp
-# This avoids the package being uninstallable when the CUDA repo is unavaliable preventing problems in staging
+# This avoids the package being uninstallable when the CUDA repo is unavailable preventing problems in staging
 # Hard code version 555.42.06 as this requires is only needed for this version
 # but since this meta package should apply to all versions.
 Requires:       ( nvidia-compute-G06 = 555.42.06 if ( cuda-drivers = 555.42.06 or cuda-drivers-%version_major = 555.42.06) )
@@ -178,7 +177,7 @@ Simply run: `zypper install --no-recommends cuda-runtime-<version> nv-prefer-sig
 %description
 This package provides the open-source NVIDIA kernel module driver
 for GeForce 16 series (GTX 16xx) and newer GPUs, i.e. Turing GPU family
-and newer (Turing, Ampere, Ada Lavelace, Hopper, Blackwell, ...).
+and newer (Turing, Ampere, Ada Lovelace, Hopper, Blackwell, ...).
 This driver variant is meant to be used when using the GFX repository
 below
 
@@ -191,7 +190,7 @@ for user-space driver installation.
 %description -n nvidia-open-driver-G06-signed-cuda-kmp-default
 This package provides the open-source NVIDIA kernel module driver
 for GeForce 16 series (GTX 16xx) and newer GPUs, i.e. Turing GPU family
-and newer (Turing, Ampere, Ada Lavelace, Hopper, Blackwell, ...).
+and newer (Turing, Ampere, Ada Lovelace, Hopper, Blackwell, ...).
 This driver variant is meant to be used when using the CUDA repository
 below
 
@@ -205,7 +204,7 @@ for user-space driver installation.
 %description -n nvidia-open-driver-G06-signed-cuda-kmp-longterm
 This package provides the open-source NVIDIA kernel module driver
 for GeForce 16 series (GTX 16xx) and newer GPUs, i.e. Turing GPU family
-and newer (Turing, Ampere, Ada Lavelace, Hopper, Blackwell, ...).
+and newer (Turing, Ampere, Ada Lovelace, Hopper, Blackwell, ...).
 This driver variant is meant to be used when using the CUDA repository
 below
 
@@ -237,7 +236,11 @@ ls -l %{_sourcedir}
 /bin/sh -x %{_sourcedir}/Check4WrongSupplements.sh %{_rpmdir}
 
 %prep
-%autosetup -p1 -n open-gpu-kernel-modules-%{version}
+%setup -n open-gpu-kernel-modules-%{version}
+%ifnarch aarch64
+%patch -P 0 -p1
+%endif
+%patch -P 1 -p1
 
 set -- *
 mkdir source
@@ -248,10 +251,10 @@ pushd %_sourcedir
 chmod 755 my-find-supplements*
 %if %{with cuda}
 # make sure it's empty for -cuda variant
-rm  pci_ids-%{version}
+rm pci_ids-%{version}
 touch  pci_ids-%{version}
 %endif
-# symlink the %pci_id_file to the one, that rpmbuild generates, to enable my-find-supplement to succeed properly
+# symlink the %pci_id_file to the one that rpmbuild generates to enable my-find-supplements to properly succeed
 # boo#1190210
 ln -sv pci_ids-%{version} pci_ids-%{version}_k%{kbuildver}
 popd

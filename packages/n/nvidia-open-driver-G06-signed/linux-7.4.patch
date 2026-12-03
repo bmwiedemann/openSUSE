@@ -1,0 +1,152 @@
+Index: open-gpu-kernel-modules-580.196.07/kernel-open/nvidia-uvm/uvm_hmm.c
+===================================================================
+--- open-gpu-kernel-modules-580.196.07.orig/kernel-open/nvidia-uvm/uvm_hmm.c
++++ open-gpu-kernel-modules-580.196.07/kernel-open/nvidia-uvm/uvm_hmm.c
+@@ -3971,9 +3971,17 @@ bool uvm_hmm_must_use_sysmem(uvm_va_bloc
+     // TODO: Bug 3660968: add support for file-backed migrations.
+     // TODO: Bug 3368756: add support for transparent huge page migrations.
+     return !vma_is_anonymous(vma) ||
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++           (!vma_is_mm_managed(vma) || vma_is_fixed_mapping(vma)) ||
++#else
+            (vma->vm_flags & VM_SPECIAL) ||
++#endif
+            vma_is_dax(vma) ||
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++           vma_is_hugetlb(vma);
++#else
+            is_vm_hugetlb_page(vma);
++#endif
+ }
+ 
+ #endif // UVM_IS_CONFIG_HMM()
+Index: open-gpu-kernel-modules-580.196.07/kernel-open/conftest.sh
+===================================================================
+--- open-gpu-kernel-modules-580.196.07.orig/kernel-open/conftest.sh
++++ open-gpu-kernel-modules-580.196.07/kernel-open/conftest.sh
+@@ -4265,7 +4265,12 @@ compile_test() {
+             # in v6.11.
+             #
+             CODE="
++            #include <linux/version.h>
++            #if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++            #include <drm/clients/drm_fbdev_helper.h>
++            #else
+             #include <drm/drm_fb_helper.h>
++            #endif
+             #if defined(NV_DRM_DRM_FBDEV_GENERIC_H_PRESENT)
+             #include <drm/drm_fbdev_generic.h>
+             #endif
+@@ -4285,7 +4290,12 @@ compile_test() {
+             # 1000634477d8 ("drm/fbdev-ttm:Convert to client-setup") in v6.13.
+             #
+             CODE="
++            #include <linux/version.h>
++            #if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++            #include <drm/clients/drm_fbdev_helper.h>
++            #else
+             #include <drm/drm_fb_helper.h>
++            #endif
+             #if defined(NV_DRM_DRM_FBDEV_TTM_H_PRESENT)
+             #include <drm/drm_fbdev_ttm.h>
+             #endif
+@@ -4307,7 +4317,12 @@ compile_test() {
+             # in linux-next b86711c6d6e2.
+             #
+             CODE="
++            #include <linux/version.h>
++            #if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++            #include <drm/clients/drm_fbdev_helper.h>
++            #else
+             #include <drm/drm_fb_helper.h>
++            #endif
+             #if defined(NV_DRM_DRM_CLIENT_SETUP_H_PRESENT)
+             #include <drm/drm_client_setup.h>
+             #elif defined(NV_DRM_CLIENTS_DRM_CLIENT_SETUP_H_PRESENT)
+Index: open-gpu-kernel-modules-580.196.07/kernel-open/nvidia-drm/nvidia-drm-drv.c
+===================================================================
+--- open-gpu-kernel-modules-580.196.07.orig/kernel-open/nvidia-drm/nvidia-drm-drv.c
++++ open-gpu-kernel-modules-580.196.07/kernel-open/nvidia-drm/nvidia-drm-drv.c
+@@ -64,8 +64,13 @@
+ #endif
+ 
+ #if defined(NV_DRM_FBDEV_AVAILABLE)
++#include <linux/version.h>
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++#include <drm/clients/drm_fbdev_helper.h>
++#else
+ #include <drm/drm_fb_helper.h>
+ #endif
++#endif
+ 
+ #if defined(NV_DRM_DRM_CLIENT_SETUP_H_PRESENT)
+ #include <drm/drm_client_setup.h>
+Index: open-gpu-kernel-modules-580.196.07/kernel-open/nvidia-drm/nvidia-drm-crtc.c
+===================================================================
+--- open-gpu-kernel-modules-580.196.07.orig/kernel-open/nvidia-drm/nvidia-drm-crtc.c
++++ open-gpu-kernel-modules-580.196.07/kernel-open/nvidia-drm/nvidia-drm-crtc.c
+@@ -44,6 +44,8 @@
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_color_mgmt.h>
+ 
++#include <linux/version.h>
++
+ /*
+  * The two arrays below specify the PQ EOTF transfer function that's used to
+  * convert from PQ encoded L'M'S' fixed-point to linear LMS FP16. This transfer
+@@ -1912,6 +1914,7 @@ static int nv_drm_plane_atomic_get_prope
+     return -EINVAL;
+ }
+ 
++#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 4, 0)
+ /**
+  * nv_drm_plane_atomic_reset - plane state reset hook
+  * @plane: DRM plane
+@@ -1942,6 +1945,7 @@ static void nv_drm_plane_atomic_reset(st
+         kfree(nv_plane_state);
+     }
+ }
++#endif
+ 
+ 
+ static struct drm_plane_state *
+@@ -2056,7 +2060,11 @@ static const struct drm_plane_funcs nv_p
+     .update_plane           = drm_atomic_helper_update_plane,
+     .disable_plane          = drm_atomic_helper_disable_plane,
+     .destroy                = nv_drm_plane_destroy,
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++    .atomic_create_state    = drm_atomic_helper_plane_create_state,
++#else
+     .reset                  = nv_drm_plane_atomic_reset,
++#endif
+     .atomic_get_property    = nv_drm_plane_atomic_get_property,
+     .atomic_set_property    = nv_drm_plane_atomic_set_property,
+     .atomic_duplicate_state = nv_drm_plane_atomic_duplicate_state,
+@@ -2143,6 +2151,7 @@ static inline struct nv_drm_crtc_state *
+ }
+ 
+ 
++#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 4, 0)
+ /**
+  * nv_drm_atomic_crtc_reset - crtc state reset hook
+  * @crtc: DRM crtc
+@@ -2172,6 +2181,7 @@ static void nv_drm_atomic_crtc_reset(str
+         kfree(nv_state);
+     }
+ }
++#endif
+ 
+ /**
+  * nv_drm_atomic_crtc_duplicate_state - crtc state duplicate hook
+@@ -2265,7 +2275,11 @@ static void nv_drm_atomic_crtc_destroy_s
+ static struct drm_crtc_funcs nv_crtc_funcs = {
+     .set_config             = drm_atomic_helper_set_config,
+     .page_flip              = drm_atomic_helper_page_flip,
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++    .atomic_create_state    = drm_atomic_helper_crtc_create_state,
++#else
+     .reset                  = nv_drm_atomic_crtc_reset,
++#endif
+     .destroy                = nv_drm_crtc_destroy,
+     .atomic_get_property    = nv_drm_atomic_crtc_get_property,
+     .atomic_set_property    = nv_drm_atomic_crtc_set_property,

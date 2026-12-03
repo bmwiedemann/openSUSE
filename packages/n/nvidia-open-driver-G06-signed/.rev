@@ -1113,4 +1113,21 @@
 - added CVEs for security release 580.178.04 ((bsc#1270255)</comment>
     <requestid>1387218</requestid>
   </revision>
+  <revision rev="98" vrev="1">
+    <srcmd5>142d2581a720a0addb7fd697c263ff65</srcmd5>
+    <version>580.196.11</version>
+    <time>1796302576</time>
+    <user>anag_factory</user>
+    <comment>- update CUDA and non-CUDA variants to 580.196.11 (boo#1291928)
+
+- re-enable linux-7.4.patch for everyone (after fixing it)
+
+- only enable linux-7.4.patch for upcoming SLE 16.2 and TW
+
+- linux-7.4.patch
+  * fix build against upcoming Linux 7.4
+
+- fix description typos</comment>
+    <requestid>1401790</requestid>
+  </revision>
 </revisionlist>
