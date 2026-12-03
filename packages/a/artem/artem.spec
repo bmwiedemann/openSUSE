@@ -1,7 +1,7 @@
 #
 # spec file for package artem
 #
-# Copyright (c) 2024 mantarimay
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -14,6 +14,16 @@
 
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
+# Copyright (c) 2024 mantarimay
+#
+# All modifications and additions to the file contributed by third parties
+# remain the property of their copyright owners, unless otherwise agreed
+# upon. The license for this file, and modifications and additions to the
+# file, is the same license as for the pristine package itself (unless the
+# license for the pristine package is not an Open Source License, in which
+# case the license is the MIT License). An "Open Source License" is a
+# license that conforms to the Open Source Definition (Version 1.9)
+# published by the Open Source Initiative.
 
 
 Name:           artem
@@ -40,16 +50,11 @@ use colors. It supports .jpeg, .png, .gif, .webp and many more.
 %{cargo_build}
 
 %install
-install -Dm755 target/release/%{name} -t \
-    %{buildroot}%{_bindir}
-install -Dm644 target/release/build/%{name}-*/out/%{name}.1 -t \
-    %{buildroot}%{_mandir}/man1
-install -Dm644 target/release/build/%{name}-*/out/%{name}.bash -t \
-    %{buildroot}%{_datadir}/bash-completion/completions
-install -Dm644 target/release/build/%{name}-*/out/%{name}.fish -t \
-    %{buildroot}%{_datadir}/fish/vendor_completions.d
-install -Dm644 target/release/build/%{name}-*/out/_%{name} -t \
-    %{buildroot}%{_datadir}/zsh/site-functions
+install -Dm755 target/release/%{name} -t %{buildroot}%{_bindir}
+install -Dm644 $(find target/release/build -name "%{name}.1") -t %{buildroot}%{_mandir}/man1
+install -Dm644 $(find target/release/build -name "%{name}.bash") -t %{buildroot}%{_datadir}/bash-completion/completions
+install -Dm644 $(find target/release/build -name "%{name}.fish") -t %{buildroot}%{_datadir}/fish/vendor_completions.d
+install -Dm644 $(find target/release/build -name "_%{name}") -t %{buildroot}%{_datadir}/zsh/site-functions
 
 %check
 
@@ -63,4 +68,3 @@ install -Dm644 target/release/build/%{name}-*/out/_%{name} -t \
 %{_datadir}/zsh
 
 %changelog
-
