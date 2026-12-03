@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec 03 05:45:16 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.5.5:
+  * apk: Refresh discovered repository keys after ten minutes
+    (#2714)
+  * fix(apk): allow an explicit opt-in for a plain-HTTP
+    repository's own JWKS (#2712)
+  * apk: track every selected version of an origin (#2688)
+  * build(deps): bump chainguard.dev/sdk from 0.3.8 to 0.4.3
+    (#2713)
+  * build(deps): bump chainguard.dev/sdk from 0.2.20 to 0.3.8
+    (#2710)
+  * build(deps): bump google.golang.org/api from 0.316.0 to 0.317.0
+    (#2711)
+  * build(deps): bump k8s.io/apimachinery from 0.37.2 to 0.37.3
+    (#2709)
+  * build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4
+    (#2708)
+  * build(deps): bump the codeql group with 2 updates (#2707)
+  * Resolve against in-memory repositories, not the repositories
+    file (#2702)
+
+-------------------------------------------------------------------
 Wed Dec 02 05:43:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.5.4:
