@@ -6838,4 +6838,12 @@ v2:
 * use updated ninja from crubit package on 15.7</comment>
     <requestid>1401282</requestid>
   </revision>
+  <revision rev="563" vrev="1">
+    <srcmd5>1e622b4cfc7ad85adff51550d3be3934</srcmd5>
+    <version>158.0.8127.107</version>
+    <time>1796302585</time>
+    <user>anag_factory</user>
+    <comment>Chromium 158.0.8127.107 (boo#1292642)</comment>
+    <requestid>1402284</requestid>
+  </revision>
 </revisionlist>

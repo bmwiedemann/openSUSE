@@ -1,4 +1,238 @@
 -------------------------------------------------------------------
+Wed Dec  2 07:53:00 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- Chromium 158.0.8127.107 (boo#1292642):
+  * CVE-2026-141751: Use after free in Writing Assistance 
+  * CVE-2026-141729: Buffer overflow in ANGLE 
+  * CVE-2026-141885: Buffer overflow in ANGLE 
+  * CVE-2026-141809: Improper input validation in GPU 
+  * CVE-2026-141857: Use after free in Web Authentication (Passkeys & Security Keys) 
+  * CVE-2026-141692: Out of bounds write in ANGLE 
+  * CVE-2026-141691: Use after free in ANGLE 
+  * CVE-2026-141690: Use after free in Editing 
+  * CVE-2026-141887: Improper state validation in ANGLE 
+  * CVE-2026-141687: Use after free in SVG 
+  * CVE-2026-141877: Integer overflow in Skia 
+  * CVE-2026-141728: Use after free in Animation 
+  * CVE-2026-141840: Use after free in Auth 
+  * CVE-2026-141839: Use after free in IndexedDB 
+  * CVE-2026-141683: Use after free in Canvas 
+  * CVE-2026-141847: Use after free in Skia 
+  * CVE-2026-141896: Use after free in Fonts 
+  * CVE-2026-141903: Use after free in Layout 
+  * CVE-2026-141764: Out of bounds read in Blink 
+  * CVE-2026-141711: Use after free in Navigation 
+  * CVE-2026-141722: Use after free in Preload 
+  * CVE-2026-141848: Use after free in WebXR 
+  * CVE-2026-141872: Buffer overflow in V8 
+  * CVE-2026-141900: Out of bounds read in Network 
+  * CVE-2026-141810: Incorrect reference resolution in FileSystem 
+  * CVE-2026-141762: Incorrect authorization in Input 
+  * CVE-2026-141805: Use after free in Selection 
+  * CVE-2026-141787: Out of bounds read in WebGL 
+  * CVE-2026-141763: Uninitialized resource in WebGL 
+  * CVE-2026-141831: Type confusion in Accessibility 
+  * CVE-2026-141733: Buffer overflow in V8 
+  * CVE-2026-141686: Buffer overflow in Chromecast 
+  * CVE-2026-141718: Use after free in ServiceWorker 
+  * CVE-2026-141811: Missing authorization in Notifications 
+  * CVE-2026-141707: Use after free in Blink AI 
+  * CVE-2026-141725: Use after free in Browser 
+  * CVE-2026-141819: Use after free in ServiceWorker 
+  * CVE-2026-141875: Use after free in Layout 
+  * CVE-2026-141743: Use after free in WebGPU 
+  * CVE-2026-141856: Use after free in XR 
+  * CVE-2026-141841: Out of bounds write in ANGLE 
+  * CVE-2026-141826: Race condition in Actor 
+  * CVE-2026-141808: Use after free in WebXR 
+  * CVE-2026-141698: Use after free in Track 
+  * CVE-2026-141851: Information leak in Core 
+  * CVE-2026-141782: Use after free in Bluetooth 
+  * CVE-2026-141859: Use after free in FedCM 
+  * CVE-2026-141732: Use after free in Skia 
+  * CVE-2026-141807: Uninitialized resource in ANGLE 
+  * CVE-2026-141871: Uninitialized resource in Skia 
+  * CVE-2026-141799: Uninitialized resource in GPU 
+  * CVE-2026-141835: Buffer overflow in Skia 
+  * CVE-2026-141771: Out of bounds read in Skia 
+  * CVE-2026-141775: Buffer overflow in Skia 
+  * CVE-2026-141760: Out of bounds write in Loader 
+  * CVE-2026-141849: Uninitialized resource in GPU 
+  * CVE-2026-141884: Use after free in FedCM 
+  * CVE-2026-141715: Type confusion in Bindings 
+  * CVE-2026-141783: Use after free in Extensions 
+  * CVE-2026-141714: Use after free in FedCM 
+  * CVE-2026-141827: Uninitialized resource in Viz 
+  * CVE-2026-141769: Race condition in FileSystem 
+  * CVE-2026-141726: Out of bounds read in FileSystem 
+  * CVE-2026-141766: Use after free in Network 
+  * CVE-2026-141836: Use after free in Object 
+  * CVE-2026-141883: Use after free in Extensions 
+  * CVE-2026-141858: Use after free in WebRTC 
+  * CVE-2026-141781: Out of bounds write in V8 
+  * CVE-2026-141855: Integer overflow in WebAudio 
+  * CVE-2026-141829: Use after free in Compositing 
+  * CVE-2026-141738: Use after free in ANGLE 
+  * CVE-2026-141834: Buffer overflow in Skia 
+  * CVE-2026-141794: Use after free in DOM 
+  * CVE-2026-141785: Use after free in ANGLE 
+  * CVE-2026-141866: Security issue in V8 
+  * CVE-2026-141716: Memory corruption in V8 
+  * CVE-2026-141818: Missing authorization in V8 
+  * CVE-2026-141815: Out of bounds read in Compositing 
+  * CVE-2026-141853: Uninitialized resource in Dawn 
+  * CVE-2026-141713: Improper resource exposure in Focus 
+  * CVE-2026-141880: Uninitialized resource in Skia 
+  * CVE-2026-141704: Out of bounds read in Skia 
+  * CVE-2026-141844: Use after free in QUIC 
+  * CVE-2026-141754: Type confusion in V8 
+  * CVE-2026-141899: Buffer overflow in Autofill 
+  * CVE-2026-141720: Use after free in Media 
+  * CVE-2026-141814: Buffer overflow in V8 
+  * CVE-2026-141739: Missing authorization in ServiceWorker 
+  * CVE-2026-141888: Use after free in ServiceWorker 
+  * CVE-2026-141740: Incorrect reference resolution in Cache 
+  * CVE-2026-141893: Race condition in Dawn 
+  * CVE-2026-141721: Use after free in Loader 
+  * CVE-2026-141727: Use after free in Paint 
+  * CVE-2026-141879: Use after free in GarbageCollection 
+  * CVE-2026-141724: Use after free in DOM 
+  * CVE-2026-141797: Use after free in Editing 
+  * CVE-2026-141892: Uninitialized resource in ANGLE 
+  * CVE-2026-141736: Buffer overflow in ANGLE 
+  * CVE-2026-141864: Origin validation error in Media 
+  * CVE-2026-141881: Use after free in Animation 
+  * CVE-2026-141822: Out of bounds read in Cache 
+  * CVE-2026-141749: Type confusion in V8 
+  * CVE-2026-141796: Use after free in Skia 
+  * CVE-2026-141752: Use after free in Forms 
+  * CVE-2026-141717: Use after free in Forms 
+  * CVE-2026-141753: Out of bounds write in Dawn 
+  * CVE-2026-141755: Type confusion in ANGLE 
+  * CVE-2026-141816: Race condition in Loader 
+  * CVE-2026-141906: Out of bounds read in FileSystem 
+  * CVE-2026-141802: Missing authorization in Workers 
+  * CVE-2026-141788: Out of bounds read in Storage 
+  * CVE-2026-141895: Code injection in V8 
+  * CVE-2026-141776: Type confusion in V8 
+  * CVE-2026-141889: Use after free in Plugins 
+  * CVE-2026-141801: Use after free in Media 
+  * CVE-2026-141833: Uninitialized resource in ANGLE 
+  * CVE-2026-141741: Out of bounds write in Tint 
+  * CVE-2026-141745: Incorrect authorization in StreamsAPI 
+  * CVE-2026-141803: Out of bounds write in Dawn 
+  * CVE-2026-141746: Use after free in DOM 
+  * CVE-2026-141747: Use after free in Input 
+  * CVE-2026-141731: Inappropriate implementation in Network 
+  * CVE-2026-141734: Incomplete cleanup in CacheStorage 
+  * CVE-2026-141843: Use after free in PDF 
+  * CVE-2026-141861: Use after free in Browser 
+  * CVE-2026-141712: Use after free in Accessibility 
+  * CVE-2026-141882: Use after free in Input 
+  * CVE-2026-141902: Use after free in V8 
+  * CVE-2026-141772: Use after free in Prerender 
+  * CVE-2026-141786: Use after free in ServiceWorker 
+  * CVE-2026-141904: Improper input validation in Navigation 
+  * CVE-2026-141701: Use after free in Chromoting 
+  * CVE-2026-141688: Out of bounds read in Dawn 
+  * CVE-2026-141780: Type confusion in V8 
+  * CVE-2026-141689: Buffer overflow in IndexedDB 
+  * CVE-2026-141837: Use after free in PictureInPicture 
+  * CVE-2026-141823: Use after free in Accessibility 
+  * CVE-2026-141908: Use after free in FedCM 
+  * CVE-2026-141779: Uninitialized resource in Skia 
+  * CVE-2026-141681: Concurrent execution using shared resource with improper synchronization in Loader 
+  * CVE-2026-141784: Integer overflow in Skia 
+  * CVE-2026-141684: Use after free in DOM 
+  * CVE-2026-141868: Use after free in History 
+  * CVE-2026-141860: Use after free in DOM 
+  * CVE-2026-141817: Use after free in Paint 
+  * CVE-2026-141845: Race condition in Editing 
+  * CVE-2026-141723: Improper state validation in Script 
+  * CVE-2026-141756: Privilege elevation in Bindings 
+  * CVE-2026-141757: Use after free in Blink 
+  * CVE-2026-141870: Use after free in Cast 
+  * CVE-2026-141774: Use after free in Safebrowsing 
+  * CVE-2026-141894: Missing authorization in Workers 
+  * CVE-2026-141778: Use after free in Skia 
+  * CVE-2026-141758: Use after free in Blink 
+  * CVE-2026-141748: Type confusion in V8 
+  * CVE-2026-141832: Uninitialized resource in Paint 
+  * CVE-2026-141789: Out of bounds write in V8 
+  * CVE-2026-141791: Type confusion in V8 
+  * CVE-2026-141792: Out of bounds read in V8 
+  * CVE-2026-141793: Type confusion in V8 
+  * CVE-2026-141795: Type confusion in V8 
+  * CVE-2026-141798: Buffer overflow in V8 
+  * CVE-2026-141693: Type confusion in V8 
+  * CVE-2026-141695: Out of bounds read in V8 
+  * CVE-2026-141697: Type confusion in V8 
+  * CVE-2026-141873: Use after free in Blink 
+  * CVE-2026-141700: Use after free in Linux Toolkit Theming 
+  * CVE-2026-141706: Information leak in Skia 
+  * CVE-2026-141699: Uninitialized resource in Skia 
+  * CVE-2026-141680: Incorrect authorization in SiteIsolation 
+  * CVE-2026-141750: Use after free in Services 
+  * CVE-2026-141874: Use after free in Views 
+  * CVE-2026-141777: Out of bounds write in Dawn 
+  * CVE-2026-141765: Use after free in Forms 
+  * CVE-2026-141710: Use after free in SurfaceCapture 
+  * CVE-2026-141898: Use after free in FileSystem 
+  * CVE-2026-141744: Out of bounds read in Video 
+  * CVE-2026-141901: Improper state validation in V8 
+  * CVE-2026-141890: Integer overflow in GPU 
+  * CVE-2026-141863: Concurrent execution using shared resource with improper synchronization in CSS 
+  * CVE-2026-141804: Use after free in Mobile 
+  * CVE-2026-141825: Out of bounds write in Tint 
+  * CVE-2026-141682: Type confusion in Sources 
+  * CVE-2026-141867: Type confusion in Turbolev 
+  * CVE-2026-141702: Use after free in PageInfo 
+  * CVE-2026-141854: Incorrect authorization in V8 
+  * CVE-2026-141737: Out of bounds read in Skia 
+  * CVE-2026-141869: Use after free in Ozone 
+  * CVE-2026-141838: Type confusion in Sources 
+  * CVE-2026-141813: Type confusion in V8 
+  * CVE-2026-141708: Use after free in Encrypted 
+  * CVE-2026-141709: Use after free in Inline 
+  * CVE-2026-141719: Use after free in Browser 
+  * CVE-2026-141705: Use after free in Selection 
+  * CVE-2026-141897: Use after free in Encrypted 
+  * CVE-2026-141790: Use after free in History 
+  * CVE-2026-141685: Use after free in Input 
+  * CVE-2026-141742: Use after free in Autofill 
+  * CVE-2026-141694: Incorrect authorization in WebUI 
+  * CVE-2026-141850: Use after free in V8 
+  * CVE-2026-141830: Use after free in Payments 
+  * CVE-2026-141862: Type confusion in V8 
+  * CVE-2026-141907: Out of bounds read in Internationalization 
+  * CVE-2026-141820: Use after free in WebCodecs 
+  * CVE-2026-141759: Buffer overflow in Skia 
+  * CVE-2026-141703: Use after free in V8 
+  * CVE-2026-141761: Buffer overflow in WebCodecs 
+  * CVE-2026-141876: Type confusion in V8 
+  * CVE-2026-141767: Out of bounds write in V8 
+  * CVE-2026-141821: Race condition in V8 
+  * CVE-2026-141768: Use after free in V8 
+  * CVE-2026-141905: Concurrent execution using shared resource with improper synchronization in V8 
+  * CVE-2026-141730: Race condition in V8 
+  * CVE-2026-141828: Out of bounds read in V8 
+  * CVE-2026-141846: Use after free in V8 
+  * CVE-2026-141865: Out of bounds write in V8 
+  * CVE-2026-141812: Use after free in V8 
+  * CVE-2026-141886: Type confusion in V8 
+  * CVE-2026-141852: Integer overflow in V8 
+  * CVE-2026-141735: Use after free in V8 
+  * CVE-2026-141891: Information leak in Input 
+  * CVE-2026-141773: Out of bounds write in V8 
+  * CVE-2026-141696: Missing authorization in V8 
+  * CVE-2026-141770: Concurrent execution using shared resource with improper synchronization in V8 
+  * CVE-2026-141806: Incorrect authorization in FileSystem 
+  * CVE-2026-141800: Incorrect authorization in FileSystem 
+  * CVE-2026-141842: Incorrect authorization in FileSystem 
+  * CVE-2026-141824: Uninitialized resource in V8 
+  * CVE-2026-141878: Incomplete cleanup in Build 
+
+-------------------------------------------------------------------
 Fri Nov 27 19:13:34 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - require gn >= 0.20261113
