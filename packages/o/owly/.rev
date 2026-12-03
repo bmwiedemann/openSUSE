@@ -15,4 +15,12 @@
     <comment>Update owly to 0.4.3: multi-photo receive, AWDL browse, transfer and test-card fixes.</comment>
     <requestid>1399738</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>15f6209948af32937a420c345b5b5eeb</srcmd5>
+    <version>0.5.0</version>
+    <time>1796307323</time>
+    <user>anag_factory</user>
+    <comment>Update owly to 0.5.0.</comment>
+    <requestid>1402695</requestid>
+  </revision>
 </revisionlist>

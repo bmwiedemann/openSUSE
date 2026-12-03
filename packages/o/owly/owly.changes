@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Thu Dec  3 11:07:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.5.0:
+  * Intel 8265 works both ways with unicast-groups and
+    rejoin quirks; AX211 gains experimental concurrent mode
+  * Decline Ask with 401 so iPhones show it at once;
+    close drained uploads and preserve AWDL slot phase
+  * Parse incoming AirDrop BLE advertisements with contact
+    hashes; report Atheros AR9271 compatibility
+  * Keep the station a monitor when wpa_supplicant turns it
+    back; hardware reports for RTL8188FTV, 9560 and BE200
+
+-------------------------------------------------------------------
 Sun Nov 22 09:45:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.4.3:
@@ -30,4 +43,3 @@ Wed Oct 28 13:17:09 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 - Install owlyd in /usr/libexec/owly, not upstream's /usr/lib/owly:
   SELinux labels that lib_t, so systemd would run owlyd as init_t,
   which may not use nl80211, and owlyd would find no Wi-Fi card
-
