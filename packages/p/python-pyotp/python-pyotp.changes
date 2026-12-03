@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec  3 07:53:51 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.12.4
+  * Emit InsecureSecretWarning for short OTP secrets (#213).
+
+-------------------------------------------------------------------
+Wed Dec  2 19:56:35 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.12.3
+  * Accept 80-bit OTP seeds and warn below 128 bits (#212).
+
+-------------------------------------------------------------------
 Fri Nov 27 12:22:15 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2.12.2
