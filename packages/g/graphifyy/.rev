@@ -184,4 +184,12 @@
     <comment>Update graphifyy to 0.9.123: import-cycles CLI/MCP, plugin manifests, cache sharding, extractor fixes.</comment>
     <requestid>1401410</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>6704be03526d288711517cea56795f08</srcmd5>
+    <version>0.9.124</version>
+    <time>1796302768</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1402667</requestid>
+  </revision>
 </revisionlist>

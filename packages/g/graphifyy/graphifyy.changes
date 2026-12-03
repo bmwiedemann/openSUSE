@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:12:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.124:
+  * GitHub Actions workflow run: steps parsed as bash;
+    Smarty .tpl templates classified as documents
+  * New install platform: MiniMax Code
+  * Extractor accuracy: Swift switch-case modifiers, Apex dotted
+    and generic return types, TypeScript callable-property and
+    destructured receivers, Bash sourced-script variable base,
+    Python function-local imports no longer re-exported
+  * Incremental correctness: unchanged importers re-extracted,
+    barrel re-resolve, salted-id includes preserved
+  * Export and report hardening (to_canvas, to_cypher, to_json,
+    report, analyze, cluster)
+  * CLI: clone help layout, query over-budget on document graphs,
+    Windows Python launcher detection
+  * AST cache schema 59 to 60: Swift, Apex, Python, Bash and
+    GitHub Actions inputs re-extract on the first build
+
+-------------------------------------------------------------------
 Sun Nov 29 06:25:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.123:
@@ -523,4 +543,3 @@ Wed Sep 23 14:46:43 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
     pin); same-relation edge collisions keep EXTRACTED
   * Intra-module Go imports_from edges repoint onto real file
     nodes; Cargo introspection finds subdir manifests
-
