@@ -1797,4 +1797,12 @@ on leap 15.6, selinux-policy-devel doesn't exist
     <comment>1</comment>
     <requestid>1401061</requestid>
   </revision>
+  <revision rev="59" vrev="1">
+    <srcmd5>f29f69b81c6cc7fc589da2bcd2bd17c7</srcmd5>
+    <version>4.0.9+git0.ed504443</version>
+    <time>1796302663</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1402559</requestid>
+  </revision>
 </revisionlist>

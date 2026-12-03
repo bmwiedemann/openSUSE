@@ -1,0 +1,568 @@
+From 5383699683ff26feaa4d7a46d30597f36a361273 Mon Sep 17 00:00:00 2001
+From: Samuel Cabrero <scabrero@suse.com>
+Date: Fri, 27 Nov 2026 17:18:27 +0100
+Subject: [PATCH 1/2] Fix QR greeter compatibility with GNOME Shell 51
+
+GNOME Shell 51 changed authentication prompt layout and widget APIs,
+causing the QR greeter to fail or leave device-login messages clipped
+after repeated authentication attempts. Device-flow URLs enclosed in
+backticks also prevented QR generation, and unsupported CSS values
+produced warnings. Preserve readable sign-in instructions and QR
+rendering without disrupting older prompt layouts.
+
+Signed-off-by: Samuel Cabrero <scabrero@suse.com>
+Assisted-By: GPT-6
+(cherry picked from commit eb2d56e3b6ed80d81a048d2ce6a80193ebed03e0)
+---
+ .../extension.js                              | 56 ++++++++-----
+ .../extension.test.js                         | 79 +++++++++++++++++++
+ .../metadata.json                             |  2 +-
+ .../qrselection.js                            |  2 +-
+ .../qrselection.test.js                       |  5 ++
+ .../stylesheet.css                            |  8 +-
+ 6 files changed, 125 insertions(+), 27 deletions(-)
+ create mode 100644 src/qr-greeter/src/qr-greeter@himmelblau-idm.org/extension.test.js
+
+diff --git a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/extension.js b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/extension.js
+index 57f8156e..de43e1f0 100644
+--- a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/extension.js
++++ b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/extension.js
+@@ -1,14 +1,15 @@
+ import St from 'gi://St';
+ import Clutter from 'gi://Clutter';
+ import GLib from 'gi://GLib';
+-import Pango from 'gi://Pango';
+ import Gio from 'gi://Gio';
+ import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
+ import * as AuthPromptModule from 'resource:///org/gnome/shell/gdm/authPrompt.js';
++import * as Config from 'resource:///org/gnome/shell/misc/config.js';
+ import { QrCode, Ecc } from './qrcodegen.js';
+ import { selectDeviceFlowUrl, URL_RE } from './qrselection.js';
+ 
+ const GdmAuthPrompt = AuthPromptModule.AuthPrompt;
++const shellMajorVersion = Number.parseInt(Config.PACKAGE_VERSION, 10);
+ 
+ // Track active temp files for cleanup
+ let activeTotpTempFiles = new Set();
+@@ -236,28 +237,35 @@ export default class QrGreeterExtension extends Extension {
+             }
+             origSetMessage.call(this, displayMessage, styleClass);
+ 
+-            if (this._message) {
+-                this._message.clutter_text.line_wrap = true;
+-                this._message.clutter_text.set_line_alignment(Pango.Alignment.CENTER);
+-                this._message.set_width(-1);
+-                this._message.set_x_expand(false);
+-                this._message.set_x_align(Clutter.ActorAlign.CENTER);
++            // GNOME 51 may retain the previous message's allocated height on
++            // retries. Reserve enough height for all wrapped lines.
++            if (shellMajorVersion >= 51 && this._message) {
++                const label = this._message;
++                label.set_height(-1);
++                if (displayMessage) {
++                    const width = label.get_width();
++                    if (width > 0) {
++                        const [, naturalHeight] = label.get_preferred_height(width);
++                        label.set_height(naturalHeight);
++                    }
++                }
+             }
+ 
+             if (!this._qrVBox) {
+-                const parent = this._message.get_parent();
+-                parent.remove_child(this._message);
++                // GNOME 51 owns the message label in _inputWell. Do not
++                // reparent it: attach our content to the same container.
++                const parent = this._message?.get_parent() || this._inputWell;
++                if (!parent) return;
+ 
+                 const vbox = new St.BoxLayout({
+-                    vertical: true,
++                    orientation: Clutter.Orientation.VERTICAL,
+                     x_expand: false,
+                     y_expand: false,
+                     x_align: Clutter.ActorAlign.CENTER,
+                     style_class: 'qr-vbox'
+                 });
+                 this._qrVBox = vbox;
+-
+-                vbox.add_child(this._message);
++                vbox.hide();
+ 
+                 const qrContainer = new St.Widget({
+                     style_class: 'qr-code-container',
+@@ -284,7 +292,10 @@ export default class QrGreeterExtension extends Extension {
+                 this._qrLabel = qrLabel;
+                 vbox.add_child(qrLabel);
+ 
+-                parent.add_child(vbox);
++                if (this._message?.get_parent() === parent)
++                    parent.insert_child_above(vbox, this._message);
++                else
++                    parent.add_child(vbox);
+             }
+ 
+             // Clean up any previous TOTP temp file
+@@ -302,8 +313,9 @@ export default class QrGreeterExtension extends Extension {
+                     this._totpTempFile = tempFilePath;
+                     activeTotpTempFiles.add(tempFilePath);
+                     const fileUri = `file://${tempFilePath}`;
+-                    this._qrContainer.set_style(`background-image: url('${fileUri}'); background-size: contain; background-repeat: no-repeat; background-position: center;`);
++                    this._qrContainer.set_style(`background-image: url('${fileUri}'); background-size: 128px 128px; background-repeat: no-repeat;`);
+                     this._qrContainer.show();
++                    this._qrVBox.show();
+                     if (this._qrCodeLabel) this._qrCodeLabel.hide();
+                     this._qrLabel.set_text(this._qrBtLabel || "Scan with your authenticator app");
+                     this._qrLabel.show();
+@@ -312,6 +324,7 @@ export default class QrGreeterExtension extends Extension {
+                     if (this._qrContainer) this._qrContainer.hide();
+                     if (this._qrCodeLabel) this._qrCodeLabel.hide();
+                     if (this._qrLabel) this._qrLabel.hide();
++                    if (!this._fidoIcon?.visible) this._qrVBox.hide();
+                 }
+                 this._qrBtActive = true;
+                 return;
+@@ -333,21 +346,21 @@ export default class QrGreeterExtension extends Extension {
+                     const baseLayer = new St.Widget({
+                         width: 160,
+                         height: 80,
+-                        style: `background-image: url('file://${svgPath}'); background-size: contain; background-repeat: no-repeat; background-position: center;`,
++                        style: `background-image: url('file://${svgPath}'); background-size: 160px 80px; background-repeat: no-repeat;`,
+                     });
+ 
+                     const touchLayer = new St.Widget({
+                         width: 160,
+                         height: 80,
+                         opacity: 0,
+-                        style: `background-image: url('file://${touchSvgPath}'); background-size: contain; background-repeat: no-repeat; background-position: center;`,
++                        style: `background-image: url('file://${touchSvgPath}'); background-size: 160px 80px; background-repeat: no-repeat;`,
+                     });
+ 
+                     container.add_child(baseLayer);
+                     container.add_child(touchLayer);
+                     this._fidoIcon = container;
+                     this._fidoTouchLayer = touchLayer;
+-                    this._qrVBox.insert_child_below(this._fidoIcon, this._message);
++                    this._qrVBox.insert_child_at_index(this._fidoIcon, 0);
+ 
+                     this.connect('destroy', () => {
+                         if (this._fidoPulseTimer) {
+@@ -379,6 +392,7 @@ export default class QrGreeterExtension extends Extension {
+                     });
+                 }
+                 this._fidoIcon.show();
++                this._qrVBox.show();
+                 if (!this._qrBtActive) {
+                     if (this._qrContainer) this._qrContainer.hide();
+                     if (this._qrCodeLabel) this._qrCodeLabel.hide();
+@@ -408,8 +422,9 @@ export default class QrGreeterExtension extends Extension {
+                     this._totpTempFile = tempFilePath; // Track for cleanup on this instance
+                     activeTotpTempFiles.add(tempFilePath); // Track globally for extension disable
+                     const fileUri = `file://${tempFilePath}`;
+-                    this._qrContainer.set_style(`background-image: url('${fileUri}'); background-size: contain; background-repeat: no-repeat; background-position: center;`);
++                    this._qrContainer.set_style(`background-image: url('${fileUri}'); background-size: 128px 128px; background-repeat: no-repeat;`);
+                     this._qrContainer.show();
++                    this._qrVBox.show();
+                     if (this._qrCodeLabel) this._qrCodeLabel.hide();
+                     this._qrLabel.set_text(isTotpQr ? "Scan with your phone to set up TOTP" : "Scan with your phone to set up Hello TOTP");
+                     this._qrLabel.show();
+@@ -445,8 +460,9 @@ export default class QrGreeterExtension extends Extension {
+                             this._totpTempFile = tempFilePath;
+                             activeTotpTempFiles.add(tempFilePath);
+                             const fileUri = `file://${tempFilePath}`;
+-                            this._qrContainer.set_style(`background-image: url('${fileUri}'); background-size: contain; background-repeat: no-repeat; background-position: center;`);
++                            this._qrContainer.set_style(`background-image: url('${fileUri}'); background-size: 128px 128px; background-repeat: no-repeat;`);
+                             this._qrContainer.show();
++                            this._qrVBox.show();
+                             if (this._qrCodeLabel) {
+                                 if (userCode) {
+                                     this._qrCodeLabel.set_text(userCode);
+@@ -474,6 +490,8 @@ export default class QrGreeterExtension extends Extension {
+                     if (this._qrLabel) this._qrLabel.hide();
+                 }
+             }
++            if (!this._qrContainer.visible && !this._fidoIcon?.visible)
++                this._qrVBox.hide();
+         };
+ 
+         console.log("Himmelblau QR Greeter: GdmAuthPrompt.setMessage patched.");
+diff --git a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/extension.test.js b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/extension.test.js
+new file mode 100644
+index 00000000..a2598689
+--- /dev/null
++++ b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/extension.test.js
+@@ -0,0 +1,79 @@
++/** Regression tests for the QR greeter's GNOME authentication prompt layout. */
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {test} from 'node:test';
++import {runInNewContext} from 'node:vm';
++
++const source = readFileSync(new URL('./extension.js', import.meta.url), 'utf8');
++const start = source.indexOf('            if (!this._qrVBox) {');
++const end = source.indexOf('            // Clean up any previous TOTP temp file', start);
++const createLayout = source.slice(start, end);
++
++class Actor {
++    constructor(props = {}) {
++        Object.assign(this, props);
++        this.children = [];
++        this.parent = null;
++        this.visible = true;
++    }
++
++    add_child(child) {
++        assert.equal(child.parent, null);
++        child.parent = this;
++        this.children.push(child);
++    }
++
++    insert_child_above(child, sibling) {
++        const index = this.children.indexOf(sibling);
++        assert.notEqual(index, -1);
++        assert.equal(child.parent, null);
++        child.parent = this;
++        this.children.splice(index + 1, 0, child);
++    }
++
++    get_parent() {
++        return this.parent;
++    }
++
++    hide() { this.visible = false; }
++    show() { this.visible = true; }
++}
++
++// Verify GNOME 51's input well retains ownership of its message label.
++test('QR container is attached beside the GNOME 51 message label', () => {
++    const well = new Actor();
++    const message = new Actor();
++    well.add_child(message);
++    const prompt = {_inputWell: well, _message: message};
++    const context = {
++        St: {BoxLayout: Actor, Widget: Actor, Label: Actor},
++        Clutter: {ActorAlign: {CENTER: 1}, Orientation: {VERTICAL: 1}},
++    };
++
++    runInNewContext(`(function () { ${createLayout} })`, context).call(prompt);
++
++    assert.equal(message.get_parent(), well);
++    assert.equal(prompt._qrVBox.get_parent(), well);
++    assert.equal(prompt._qrVBox.orientation, context.Clutter.Orientation.VERTICAL);
++    assert.deepEqual(well.children, [message, prompt._qrVBox]);
++    assert.equal(prompt._qrContainer.get_parent(), prompt._qrVBox);
++    assert.equal(prompt._qrLabel.get_parent(), prompt._qrVBox);
++    assert.equal(prompt._qrVBox.visible, false);
++    assert.equal(message.visible, true);
++});
++
++// Verify QR layout initialization works even when GNOME's label is temporarily unparented.
++test('QR container initializes when the message label has no parent', () => {
++    const well = new Actor();
++    const prompt = {_inputWell: well, _message: new Actor()};
++    const context = {
++        St: {BoxLayout: Actor, Widget: Actor, Label: Actor},
++        Clutter: {ActorAlign: {CENTER: 1}, Orientation: {VERTICAL: 1}},
++    };
++
++    runInNewContext(`(function () { ${createLayout} })`, context).call(prompt);
++
++    assert.equal(prompt._qrVBox.get_parent(), well);
++    assert.equal(prompt._qrContainer.get_parent(), prompt._qrVBox);
++    assert.equal(prompt._qrVBox.visible, false);
++});
+diff --git a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/metadata.json b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/metadata.json
+index 0ff63a56..efe2ea1c 100644
+--- a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/metadata.json
++++ b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/metadata.json
+@@ -3,7 +3,7 @@
+   "name": "Himmelblau QR Greeter",
+   "description": "Adds a QR code to authentication prompts when a URL is detected.",
+   "version": 1,
+-  "shell-version": ["45", "46", "47", "48", "49", "50"],
++  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+   "session-modes": ["gdm", "unlock-dialog"],
+   "donations": { "opencollective" : "himmelblau" }
+ }
+diff --git a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/qrselection.js b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/qrselection.js
+index c9de0a10..80d71712 100644
+--- a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/qrselection.js
++++ b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/qrselection.js
+@@ -1,4 +1,4 @@
+-const URL_RE = /https?:\/\/[^\s<>"')\]]+/g;
++const URL_RE = /https?:\/\/[^\s<>"'`)\]]+/g;
+ 
+ function extractUrls(message, urlRegex = URL_RE) {
+     if (!message) {
+diff --git a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/qrselection.test.js b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/qrselection.test.js
+index 8cf434c7..60d0c789 100644
+--- a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/qrselection.test.js
++++ b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/qrselection.test.js
+@@ -34,6 +34,11 @@ function run() {
+     });
+     assertEqual(selectionBase.url, baseUrl, 'falls back to base url');
+     assertFalse(selectionBase.usedComplete, 'marks base url used');
++
++    // Broker messages wrap device-login URLs in Markdown backticks.
++    const brokerMessage = 'To sign in, use a web browser to open the page `https://login.microsoft.com/device` and enter the code `BESBK78A2`.';
++    const selectionBroker = selectDeviceFlowUrl(brokerMessage);
++    assertEqual(selectionBroker.url, 'https://login.microsoft.com/device', 'extracts backtick-quoted URL');
+ }
+ 
+ run();
+diff --git a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/stylesheet.css b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/stylesheet.css
+index 58976a9c..aa38ca42 100644
+--- a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/stylesheet.css
++++ b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/stylesheet.css
+@@ -1,5 +1,6 @@
+ .qr-vbox {
+     spacing: 10px;
++    padding-top: 8px;
+ }
+ 
+ .qr-code-container {
+@@ -7,13 +8,10 @@
+     height: 128px;
+     max-width: 128px;
+     max-height: 128px;
+-    margin-left: auto;
+-    margin-right: auto;
+ 
+     background-color: #ffffff;
+     background-repeat: no-repeat;
+-    background-size: contain;
+-    background-position: center;
++    background-size: 128px 128px;
+ 
+     border-radius: 6px;
+     box-shadow: 0 0 8px rgba(0,0,0,0.3);
+@@ -22,8 +20,6 @@
+ 
+ .qr-user-code {
+     width: 128px;
+-    margin-left: auto;
+-    margin-right: auto;
+     padding: 3px 0;
+ 
+     background-color: #000000;
+-- 
+2.56.1
+
+
+From 2eb7dbd00eb3540c5965051b204e818a9621e0e0 Mon Sep 17 00:00:00 2001
+From: Samuel Cabrero <scabrero@suse.com>
+Date: Fri, 27 Nov 2026 18:37:34 +0100
+Subject: [PATCH 2/2] Include enrollment QR dependency in stable greeter
+ packages
+
+The GNOME 51 compatibility patch imports enrollmentqr.js unconditionally. Without the module in the stable branch and its package assets, GNOME Shell fails to load the extension before any authentication message can be displayed.
+
+Signed-off-by: Samuel Cabrero <scabrero@suse.com>
+
+Assisted-By: GPT-6
+---
+ src/qr-greeter/Cargo.toml                     |  2 +
+ src/qr-greeter/scripts/transpile-legacy.py    | 10 +++
+ .../enrollmentqr.js                           | 60 ++++++++++++++
+ .../enrollmentqr.test.js                      | 81 +++++++++++++++++++
+ 4 files changed, 153 insertions(+)
+ create mode 100644 src/qr-greeter/src/qr-greeter@himmelblau-idm.org/enrollmentqr.js
+ create mode 100644 src/qr-greeter/src/qr-greeter@himmelblau-idm.org/enrollmentqr.test.js
+
+diff --git a/src/qr-greeter/Cargo.toml b/src/qr-greeter/Cargo.toml
+index 97b58141..88867bad 100644
+--- a/src/qr-greeter/Cargo.toml
++++ b/src/qr-greeter/Cargo.toml
+@@ -25,6 +25,7 @@ assets = [
+   ["target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/extension.js", "usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/extension.js", "644"],
+   ["target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/qrcodegen.js", "usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/qrcodegen.js", "644"],
+   ["target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/qrselection.js", "usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/qrselection.js", "644"],
++  ["target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/enrollmentqr.js", "usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/enrollmentqr.js", "644"],
+   ["target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/metadata.json", "usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/metadata.json", "644"],
+   ["target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/stylesheet.css", "usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/stylesheet.css", "644"],
+   ["target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/security-key.svg", "usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/security-key.svg", "644"],
+@@ -38,6 +39,7 @@ assets = [
+   { source = "target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/extension.js", dest = "/usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/extension.js", mode = "644" },
+   { source = "target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/qrcodegen.js", dest = "/usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/qrcodegen.js", mode = "644" },
+   { source = "target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/qrselection.js", dest = "/usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/qrselection.js", mode = "644" },
++  { source = "target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/enrollmentqr.js", dest = "/usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/enrollmentqr.js", mode = "644" },
+   { source = "target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/metadata.json", dest = "/usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/metadata.json", mode = "644" },
+   { source = "target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/stylesheet.css", dest = "/usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/stylesheet.css", mode = "644" },
+   { source = "target/release/qr-greeter-build/qr-greeter@himmelblau-idm.org/security-key.svg", dest = "/usr/share/gnome-shell/extensions/qr-greeter@himmelblau-idm.org/security-key.svg", mode = "644" },
+diff --git a/src/qr-greeter/scripts/transpile-legacy.py b/src/qr-greeter/scripts/transpile-legacy.py
+index 20d22d9d..4b9f14f6 100644
+--- a/src/qr-greeter/scripts/transpile-legacy.py
++++ b/src/qr-greeter/scripts/transpile-legacy.py
+@@ -286,6 +286,16 @@ def main():
+     with open(qrselection_dst, 'w') as f:
+         f.write(transpiled)
+ 
++    # The extension imports enrollmentqr.js on startup, including in legacy GJS.
++    enrollment_src = src_dir / "enrollmentqr.js"
++    enrollment = enrollment_src.read_text().replace(
++        "import { QrCode, Ecc } from './qrcodegen.js';",
++        "const Me = imports.misc.extensionUtils.getCurrentExtension();\n"
++        "const QrCode = Me.imports.qrcodegen.QrCode;\n"
++        "const Ecc = Me.imports.qrcodegen.Ecc;",
++    ).replace("export function ", "function ")
++    (legacy_dir / "enrollmentqr.js").write_text(enrollment)
++
+     # Transpile qrcodegen.js
+     qrcodegen_src = src_dir / "qrcodegen.js"
+     qrcodegen_dst = legacy_dir / "qrcodegen.js"
+diff --git a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/enrollmentqr.js b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/enrollmentqr.js
+new file mode 100644
+index 00000000..84a2b82e
+--- /dev/null
++++ b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/enrollmentqr.js
+@@ -0,0 +1,60 @@
++import { QrCode, Ecc } from './qrcodegen.js';
++
++// This payload comes from the bounded PNG decoder in the PAM client. Keep the
++// same bounds here because PAM messages are also a presentation boundary.
++export function enrollmentQr(encoded, decodeBase64) {
++    if (!encoded || encoded.length > 2732 || !/^[A-Za-z0-9+/]*={0,2}$/.test(encoded))
++        throw new Error('Invalid enrollment QR');
++    const bytes = decodeBase64(encoded);
++    if (bytes.length === 0 || bytes.length > 2048)
++        throw new Error('Invalid enrollment QR');
++    // Strict UTF-8 decoding also works in legacy GJS without TextDecoder.
++    const payload = decodeURIComponent(Array.from(bytes, byte =>
++        '%' + byte.toString(16).padStart(2, '0')).join(''));
++    if (/[\u0000-\u001f\u007f-\u009f]/.test(payload))
++        throw new Error('Invalid enrollment QR');
++    return QrCode.encodeText(payload, Ecc.MEDIUM);
++}
++
++export function paintEnrollmentQr(cr, width, height, qr) {
++    const border = 4;
++    const scale = Math.floor(Math.min(width, height) / (qr.size + border * 2));
++    if (scale < 1) throw new Error('Enrollment QR area is too small');
++    const left = Math.floor((width - qr.size * scale) / 2);
++    const top = Math.floor((height - qr.size * scale) / 2);
++    cr.setSourceRGB(1, 1, 1);
++    cr.paint();
++    cr.setSourceRGB(0, 0, 0);
++    for (let y = 0; y < qr.size; y++) {
++        for (let x = 0; x < qr.size; x++) {
++            if (qr.getModule(x, y))
++                cr.rectangle(left + x * scale, top + y * scale, scale, scale);
++        }
++    }
++    cr.fill();
++}
++
++// The prompt is reused between attempts; its extra children are not reset by GDM.
++export function bindEnrollmentQrLifetime(prompt, area) {
++    const connections = [];
++    const connect = (object, signal, callback) => {
++        connections.push([object, object.connect(signal, callback)]);
++    };
++    const clear = () => area.destroy();
++    for (const signal of ['reset', 'cancelled', 'failed', 'destroy'])
++        connect(prompt, signal, clear);
++    connect(prompt, 'notify::visible', () => {
++        if (!prompt.visible) clear();
++    });
++    connect(prompt._userVerifier, 'verification-failed', (_verifier, service) => {
++        if (service === 'gdm-password') clear();
++    });
++    connect(prompt._userVerifier, 'verification-complete', clear);
++    area.connect('destroy', () => {
++        for (const [object, id] of connections) {
++            // GDM may have already disposed the verifier during prompt destruction.
++            try { object.disconnect(id); } catch (_) { }
++        }
++        connections.length = 0;
++    });
++}
+diff --git a/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/enrollmentqr.test.js b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/enrollmentqr.test.js
+new file mode 100644
+index 00000000..45d920bd
+--- /dev/null
++++ b/src/qr-greeter/src/qr-greeter@himmelblau-idm.org/enrollmentqr.test.js
+@@ -0,0 +1,81 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { enrollmentQr, paintEnrollmentQr, bindEnrollmentQrLifetime } from './enrollmentqr.js';
++
++const encode = text => Buffer.from(text).toString('base64');
++const decode = text => new Uint8Array(Buffer.from(text, 'base64'));
++
++test('enrollment QR accepts UTF-8 payloads and draws an opaque quiet border', () => {
++    const qr = enrollmentQr(encode('otpauth://totp/Exemple:élise?secret=JBSWY3DPEHPK3PXP'), decode);
++    const rectangles = [];
++    const colors = [];
++    let painted = false;
++    let filled = false;
++    paintEnrollmentQr({
++        setSourceRGB: (...rgb) => colors.push(rgb),
++        paint: () => { painted = true; },
++        rectangle: (...rect) => rectangles.push(rect),
++        fill: () => { filled = true; },
++    }, 256, 256, qr);
++    assert.equal(painted && filled, true);
++    assert.deepEqual(colors, [[1, 1, 1], [0, 0, 0]]);
++    assert.ok(rectangles.length > 0);
++    for (const [x, y, w, h] of rectangles) {
++        assert.ok(Number.isInteger(x) && Number.isInteger(y));
++        assert.ok(x >= w * 4 && y >= h * 4);
++        assert.ok(x + w <= 256 - w * 4 && y + h <= 256 - h * 4);
++    }
++});
++
++test('enrollment QR rejects malformed, control-bearing, and oversized data', () => {
++    for (const encoded of ['', '!!!!', encode('hello\nworld'), encode('x'.repeat(2049)), '/w=='])
++        assert.throws(() => enrollmentQr(encoded, decode));
++});
++
++class Signals {
++    constructor() { this.handlers = new Map(); this.nextId = 0; this.visible = true; }
++    connect(signal, callback) { this.handlers.set(++this.nextId, [signal, callback]); return this.nextId; }
++    disconnect(id) { this.handlers.delete(id); }
++    emit(signal, ...args) {
++        for (const [id, [name, callback]] of [...this.handlers]) {
++            if (name === signal && this.handlers.has(id)) callback(this, ...args);
++        }
++    }
++    destroy() { this.destroyed = true; this.emit('destroy'); this.handlers.clear(); }
++}
++
++test('enrollment QR is removed on every auth teardown and disconnects its handlers', () => {
++    for (const signal of ['reset', 'cancelled', 'failed', 'destroy', 'notify::visible',
++        'verification-failed', 'verification-complete', 'replacement', 'disable']) {
++        const prompt = new Signals();
++        prompt._userVerifier = new Signals();
++        const area = new Signals();
++        bindEnrollmentQrLifetime(prompt, area);
++        if (signal.startsWith('verification-')) prompt._userVerifier.emit(signal, 'gdm-password');
++        else if (['replacement', 'disable'].includes(signal)) area.destroy();
++        else {
++            prompt.visible = false;
++            prompt.emit(signal);
++        }
++        assert.equal(area.destroyed, true, signal);
++        assert.equal(prompt.handlers.size, 0, signal);
++        assert.equal(prompt._userVerifier.handlers.size, 0, signal);
++        prompt.emit('reset');
++    }
++});
++
++test('QR survives prompts and polling, and a reused prompt cleans up the next QR', () => {
++    const prompt = new Signals();
++    prompt._userVerifier = new Signals();
++    for (let attempt = 0; attempt < 2; attempt++) {
++        const area = new Signals();
++        bindEnrollmentQrLifetime(prompt, area);
++        for (const signal of ['prompted', 'next', 'notify::visible']) prompt.emit(signal);
++        prompt._userVerifier.emit('show-message');
++        prompt._userVerifier.emit('verification-failed', 'gdm-fingerprint');
++        assert.equal(area.destroyed, undefined);
++        prompt.emit('reset');
++        assert.equal(area.destroyed, true);
++        assert.equal(prompt.handlers.size, 0);
++    }
++});
+-- 
+2.56.1
+

@@ -21,9 +21,3 @@
 # Moving the dependency to "the runtime users of the library" as the policy
 # suggests would not help: nothing else uses the library, nsswitch does.
 addFilter("libnss_himmelblau2.*: W: shlib-fixed-dependency")
-
-# himmelblau-selinux requires selinux-policy-devel on purpose: the policy module
-# is compiled from the shipped sources at install time (posttrans), against the
-# policy installed on the host, as there is no prebuilt module that fits every
-# distribution's base policy.
-addFilter("himmelblau.*: E: devel-dependency selinux-policy-devel")

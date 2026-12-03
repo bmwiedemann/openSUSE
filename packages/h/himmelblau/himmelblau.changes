@@ -1,4 +1,118 @@
 -------------------------------------------------------------------
+Fri Nov 27 08:56:25 UTC 2026 - Samuel Cabrero <scabrero@suse.de>
+
+- Update to version 4.0.9+git0.ed504443:
+  * cargo vet
+  * Skip integration for single-pass cargo-vet reviews (#2025)
+  * cargo audit
+  * Set libhimmelblau to 0.8.45 in Cargo.toml
+  * Skip the account lookup without an allow list (#1932)
+  * Fix Nix builds by removing the portable-atomic mask
+  * Fix console builds with minimal Jiff-backed humantime shim
+  * cargo vet
+  * Fix CI installer failure
+  * Answer name service lookups without waiting on the network
+  * fix: use systemd HSM credential during startup
+  * [4.x] fix: use systemd HSM credential during startup
+  * feat(fedora): Add support for fedora45
+  * Update to libhimmelblau 0.8.45
+  * cargo vet
+  * cargo audit
+  * Version 4.0.9
+  * selinux: allow sshd_t and confined admins to reach himmelblaud (#1962)
+  * broker, sso: fail fast on a locked screen and reply with errors (#1987)
+  * Isolate distro version compliance checks (#1961)
+  * Enable programs.chromium so the Chromium SSO extension is installed (#1937)
+  * Enable Intune SSO in the Nix o365 wrapper with auth.intune.enabled (#1936)
+  * selinux: give himmelblau.conf its own type so clients cannot read the token cache (#1966)
+  * Skip encrypted PIN helper on legacy systemd (#1967)
+  * Fix the NixOS try_unseal PAM rule's module path (#1939)
+  * fix: Authentication fails with TAP (#1925)
+  * Show Entra's reason when a new password is refused (#1904)
+  * fix: keep daemon tests in place
+  * deps(rust): bump the all-cargo-updates group across 1 directory with 6 updates
+  * chore: refresh cargo vet metadata
+
+-------------------------------------------------------------------
+Fri Nov 27 08:55:41 UTC 2026 - Samuel Cabrero <scabrero@suse.de>
+
+- Remove the Debian family and Fedora/EL authselect handling from
+  the spec file.
+- Build the SELinux policy module at build time and install it
+  with the standard SELinux RPM macros. himmelblau now requires
+  himmelblau-selinux if selinux-policy-base is installed.
+- himmelblau-sshd-config: ship the sshd configuration as a drop-in
+  in /usr/etc/ssh/sshd_config.d if supported and do not
+  modify /etc/ssh/sshd_config anymore.
+- Do not start himmelblaud and himmelblaud-tasks at install time
+  anymore and drop the live system detection. Enable them with
+  "systemctl enable --now himmelblaud.service himmelblaud-tasks.service".
+- Drop the removal of unit files in /etc/systemd/system that were
+  only installed by upstream's own v1.4 packages.
+- Move an old himmelblau.conf.rpmsave aside before the local
+  configuration of releases up to 3.x is restored on upgrade, so
+  a stale file is not restored by mistake.
+- himmelblau-sso-policies: do not change the Firefox and Thunderbird
+  policies.json files at install time, as they are owned by the
+  administrator. Add /usr/libexec/himmelblau/sso-policies, which merges
+  the extension into them with the argument "add" and removes it with
+  "remove". The URLs are read from the example files. See README.SUSE.
+  Entries merged by previous versions are left in place. Betterbird is
+  not handled anymore. The Chrome and Chromium policies are not changed.
+- himmelblau-qr-greeter: ship the dconf files enabling the extension
+  for the GDM login screen and for the lock screen in the package. The
+  scriptlet creates /etc/dconf/profile/gdm and /etc/dconf/profile/user
+  if they do not exist, as the profile of gdm has no system database,
+  and runs "dconf update". The Debian handling is dropped. See
+  README.SUSE.
+  Install all files of the extension, except the test files, so new
+  files like enrollmentqr.js are not missed.
+- Keep the state and the caches on uninstall, like sssd does. Do not
+  delete /var/lib/himmelblaud, the caches or the AccountsService
+  entries of Entra ID users anymore.
+- Do not ship the rchimmelblaud, rchimmelblaud_tasks and
+  rchimmelblau_broker symlinks. They pointed to the daemon binaries
+  and not to a service.
+- Do not strip the binaries by hand, so the debuginfo and debugsource
+  packages are generated.
+- Use the systemd and ldconfig RPM macros, drop the desktop database
+  and icon cache scriptlets handled by file triggers and drop the
+  runtime requirements on make, man and policycoreutils.
+- Drop the Group tag, the conditionals for other distributions and
+  unused build requirements.
+- Do not ship the empty himmelblaud.if SELinux interface file.
+- Mark the configuration files in /etc as %%config(noreplace), require
+  the same version of himmelblau in himmelblau-qr-greeter and do not
+  own directories of hicolor-icon-theme.
+- Drop the Provides for names of other distributions and of
+  unrelated packages (aad-cli, aad-common, authd, authd-msentraid,
+  libpam-aad, libnss-aad, intune-portal, linux-entra-sso) and the
+  Recommends and Suggests for himmelblau-apparmor, himmelblau-orchestrator
+  and cron, which are not part of this package. Recommend
+  system-user-tss, as tpm2-tss is not a package name in openSUSE.
+- Ship the license file in all packages, install the documentation
+  with the %%doc macro, group the install commands and use macros for
+  paths. README is now installed as README.md.
+- Build with Python 3.11 on SLE 15, as the default python3 is too old
+  for the build scripts. Add himmelblau-python-env.patch to select the
+  interpreter with the PYTHON environment variable.
+- himmelblau-qr-greeter: add himmelblau-qr-greeter-gnome51.patch to
+  list GNOME Shell 51 in the extension metadata, as Tumbleweed ships
+  it and the extension was rejected as incompatible.
+- Use the tmpfiles RPM macro.
+- Install the documentation in /usr/share/doc/packages.
+- pam-himmelblau: enable the module with pam-config on the first
+  installation only, never on upgrades, and remove it when the
+  package is uninstalled. The authselect, aad-tool and manual edits
+  of the PAM configuration are dropped. See README.SUSE.
+- libnss_himmelblau2 only uses nsswitch-config. It does not modify
+  /etc/nsswitch.conf with sed anymore. An nsswitch.conf managed by
+  the administrator is not changed, see README.SUSE.
+- Only install the nsswitch snippet and run nsswitch-config where the
+  tool exists (Tumbleweed). On other distributions the NSS module is
+  not enabled by the package.
+
+-------------------------------------------------------------------
 Fri Nov 27 00:51:07 UTC 2026 - William Brown <william.brown@suse.com>
 
 - bsc#1291943 - Remove donation links that are not allowed in packaging policy
