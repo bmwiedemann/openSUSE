@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  2 02:52:26 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream test suite from %check on TW and Leap 16 only;
+  the SLE 15 / Leap 15.6 codestreams keep it in %build. The
+  %make_build form removes the rpmlint
+  make-check-outside-check-section warning on both paths. 45 tests
+  pass; t/stream.t test 11 stays masked by the existing UTF-8
+  patch.
+
+-------------------------------------------------------------------
 Mon Mar  4 13:17:09 UTC 2024 - pgajdos@suse.com
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated

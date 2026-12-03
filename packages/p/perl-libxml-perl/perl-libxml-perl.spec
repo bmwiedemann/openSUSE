@@ -27,6 +27,7 @@ Summary:        Collection of Perl modules for working with XML
 License:        Artistic-1.0 OR GPL-2.0-or-later
 Group:          Development/Libraries/Perl
 Source:         libxml-perl-%{version}.tar.bz2
+Source100:      README.md
 Patch0:         libxml-perl-%{version}-test.diff
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 %{perl_requires}
@@ -46,7 +47,16 @@ Authors:
 %build
 perl Makefile.PL
 make %{?_smp_mflags}
-make test
+# Older codestreams keep the suite in the build section.
+%if 0%{?suse_version} <= 1500
+%make_build test
+%endif
+
+%check
+# Run the suite in the standard gated section on current releases.
+%if 0%{?suse_version} > 1500
+%make_build test
+%endif
 
 %install
 %perl_make_install

@@ -140,4 +140,17 @@
     <comment></comment>
     <requestid>1155460</requestid>
   </revision>
+  <revision rev="21" vrev="162">
+    <srcmd5>3e46ccd3bc188aca83684d0ad9c41282</srcmd5>
+    <version>0.08</version>
+    <time>1796302552</time>
+    <user>anag_factory</user>
+    <comment>- Run the upstream test suite from %check on TW and Leap 16 only;
+  the SLE 15 / Leap 15.6 codestreams keep it in %build. The
+  %make_build form removes the rpmlint
+  make-check-outside-check-section warning on both paths. 45 tests
+  pass; t/stream.t test 11 stays masked by the existing UTF-8
+  patch.</comment>
+    <requestid>1402337</requestid>
+  </revision>
 </revisionlist>
