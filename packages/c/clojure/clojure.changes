@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Thu Dec  3 07:55:57 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 1.12.8:
+  * This release replaces the change in Clojure 1.12.7 re the serialization
+    issue detailed in GHSA-x4c4-68gp-vrhc.
+  * Function serialization is always allowed
+  * Removes system property clojure.serializable.fns
+  * Adds system property clojure.deserialize.code with values true/false/unknown
+  * Adds dynamic var *deserialize-code*, initialized from system property to
+    true/false/:unknown, default=false
+  * In function deserialization:
+    + If var is true, allow deserialization to continue
+    + If var is false, throw IOException preventing deserialization
+    + If var is :unknown, throw RuntimeException to alert developer that a code
+      path is not explicitly protecting deserialization, for diagnostic use
+  * CLJ-2998 - Code deserialization control
+
+-------------------------------------------------------------------
 Thu Nov 19 08:03:26 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 1.12.7:

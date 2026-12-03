@@ -383,4 +383,25 @@
     x arbitrary code on deserialization (GHSA-x4c4-68gp-vrhc)</comment>
     <requestid>1398597</requestid>
   </revision>
+  <revision rev="35" vrev="1">
+    <srcmd5>e9929fb20616aeeec1a2774f8ed36670</srcmd5>
+    <version>1.12.8</version>
+    <time>1796302712</time>
+    <user>anag_factory</user>
+    <comment>- Update to 1.12.8:
+  * This release replaces the change in Clojure 1.12.7 re the serialization
+    issue detailed in GHSA-x4c4-68gp-vrhc.
+  * Function serialization is always allowed
+  * Removes system property clojure.serializable.fns
+  * Adds system property clojure.deserialize.code with values true/false/unknown
+  * Adds dynamic var *deserialize-code*, initialized from system property to
+    true/false/:unknown, default=false
+  * In function deserialization:
+    + If var is true, allow deserialization to continue
+    + If var is false, throw IOException preventing deserialization
+    + If var is :unknown, throw RuntimeException to alert developer that a code
+      path is not explicitly protecting deserialization, for diagnostic use
+  * CLJ-2998 - Code deserialization control</comment>
+    <requestid>1402638</requestid>
+  </revision>
 </revisionlist>
