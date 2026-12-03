@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec  3 08:15:54 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 0.30.2
+ *  Added Custom Skill Builder
+  * Added a casual play compatibility fix specific for Sunlust Map24
+  * Fixed freelook tracking for dsdademos
+  * Fixed effect palettes not persisting after video mode changes
+  * Fixed automap line traces replaying after rewind
+  * Fixed Hexen bug that could break demo playback with vanilla Hexen
+  * Fixed incorrect load order when playing back demos
+
+-------------------------------------------------------------------
 Mon Oct 19 11:32:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Refresh v0.30.1 tarball: upstream re-rolled the v0.30.1 tag,
