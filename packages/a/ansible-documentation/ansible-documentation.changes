@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Thu Dec 03 05:54:12 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.22.1:
+  * ci: refresh docs build dependencies (#4233)
+  * ci: refresh dev dependencies (#4239)
+  * ci: refresh dev dependencies (#4230)
+  * Update current Ansible releases (#4226) (#4227)
+  * ci: refresh dev dependencies (#4217)
+  * Clarify definition of magic variables in documentation (#4189)
+    (#4210)
+  * Fix formatting issue in MAINTAINERS.md (#4213) (#4214)
+  * Add the Ansible community 15.0.0 porting guide (#4203) (#4204)
+  * ci: refresh dev dependencies (#4200)
+  * Correct behavior on missing vars_files list (#4114) (#4194)
+  * Fix broken link in the Distributing collections page (#4188)
+    (#4190)
+  * docs: fix broken Galaxy namespace link (#4155) (#4183)
+  * Fix incorrect command option reference in the "Distributing
+    collections" page (#4166) (#4175)
+  * Drop redundant tilde in the "Contributing to the Ansible
+    Documentation" page (#4168) (#4173)
+  * Fix missing indentation of list item content in "Distributing
+    collections" (#4170) (#4171)
+  * ci: refresh dev dependencies (#4162)
+  * Add the Ansible community 14.6.0 porting guide (#4152) (#4153)
+  * MAINTAINERS.md: add issue/PR triage section (#4127) (#4147)
+  * Add the Ansible community 15.0.0b1 porting guide (#4143)
+    (#4144)
+  * docs: fix typos in contribution guide and manual template
+    (#4135) (#4138)
+  * Remove auto_legacy interpreter discovery modes removed in
+    ansible-core 2.21 (#4120) (#4136)
+
+-------------------------------------------------------------------
 Fri Nov 06 12:53:38 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.22.0:
