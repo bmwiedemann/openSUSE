@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec  2 03:25:13 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream test suite with meson test. Tests were dropped
+  when the meson port landed in 2023; meson supports the suite and
+  it runs 65 tests: 41 pass, 24 expected failures. Add python3 for
+  the test scripts.
+
+-------------------------------------------------------------------
 Wed Aug 26 07:25:52 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - update to 0.32.10

@@ -34,6 +34,7 @@ Patch0:         001-serd-docdir.patch
 BuildRequires:  fdupes
 BuildRequires:  meson
 BuildRequires:  pkgconfig
+BuildRequires:  python3
 %if %{with docs}
 BuildRequires:  %{python_module sphinxygen}
 BuildRequires:  doxygen
@@ -77,8 +78,9 @@ for i in `grep -rl "%{_bindir}/env python"`;do sed -i '1s/^#!.*/#!\/usr\/bin\/py
 %meson \
 %if %{without docs}
     -Ddocs=disabled \
-    -Dman_html=disabled
+    -Dman_html=disabled \
 %endif
+    -Dtests=enabled
 %meson_build
 
 %install
@@ -87,6 +89,9 @@ for i in `grep -rl "%{_bindir}/env python"`;do sed -i '1s/^#!.*/#!\/usr\/bin\/py
 %fdupes -s %{buildroot}%{_docdir}
 
 %ldconfig_scriptlets -n libserd-0-%{sover}
+
+%check
+%meson_test
 
 %files -n serdi
 %license COPYING
