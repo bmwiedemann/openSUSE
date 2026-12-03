@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Thu Dec  3 00:08:31 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.14.0:
+  * Fix the window never loading without GStreamer's GTK 4 plugin
+  * Add an option to blur menus and dialogs
+  * Go back to a played song when it is clicked in the queue
+  * Start cached songs without waiting for TIDAL
+  * Fix volume, seeking and device discovery with Play On
+  * Fix slowdown while the queue panel is open
+- Recommend gstreamer-plugins-rs, needed for moving album covers
+- Require typelib(GstPbutils), used for DLNA playback
+
+-------------------------------------------------------------------
 Tue Dec  1 09:10:20 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Update to version 1.13.0:

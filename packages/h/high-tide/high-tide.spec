@@ -18,7 +18,7 @@
 
 %define appid io.github.nokse22.high-tide
 Name:           high-tide
-Version:        1.13.0
+Version:        1.14.0
 Release:        0
 Summary:        Libadwaita client for the TIDAL music streaming service
 License:        GPL-3.0-or-later
@@ -49,11 +49,14 @@ Requires:       python3-tidalapi
 Requires:       typelib(Adw) = 1
 Requires:       typelib(Graphene) = 1.0
 Requires:       typelib(Gst) = 1.0
+Requires:       typelib(GstPbutils) = 1.0
 Requires:       typelib(Gtk) = 4.0
 Requires:       typelib(Secret) = 1
 Requires:       typelib(Xdp) = 1.0
 # AAC streams (low/high quality) need an AAC decoder
 Recommends:     gstreamer-plugins-libav
+# gtk4paintablesink, for moving album covers
+Recommends:     gstreamer-plugins-rs
 # JACK audio output option
 Suggests:       gstreamer-plugins-good-jack
 BuildArch:      noarch

@@ -15,4 +15,12 @@
     <comment>Update to 1.13.0</comment>
     <requestid>1401842</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>102595473cc647e709b3122bde356da1</srcmd5>
+    <version>1.14.0</version>
+    <time>1796302669</time>
+    <user>anag_factory</user>
+    <comment>Update to 1.14.0, fixes the window not loading without gstreamer-plugins-rs</comment>
+    <requestid>1402562</requestid>
+  </revision>
 </revisionlist>
