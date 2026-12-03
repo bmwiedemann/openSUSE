@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Nov 26 06:06:05 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 26.11.1:
+  * fix: respect skip_list for yaml[comments] during --fix (#5177)
+
+-------------------------------------------------------------------
 Sat Nov  7 22:47:59 UTC 2026 - Harshvardhan Sharma <harshvardhan.sharma@suse.com>
 
 - On SLE 16, require filelock >= 3.18.0, the version SLE 16 ships,

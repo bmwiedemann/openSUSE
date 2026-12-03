@@ -56,7 +56,7 @@
 
 %global lib_name ansiblelint
 Name:           ansible-lint
-Version:        26.11.0
+Version:        26.11.1
 Release:        0%{?dist}
 Summary:        Best practices checker for Ansible
 License:        MIT

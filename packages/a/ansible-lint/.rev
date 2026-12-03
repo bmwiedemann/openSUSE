@@ -713,4 +713,12 @@ Fixes the failing builds for ansible-lint (see SR#1006256)</comment>
     <comment>1</comment>
     <requestid>1396162</requestid>
   </revision>
+  <revision rev="89" vrev="1">
+    <srcmd5>6e6aa872da02df73f353682eb7effa74</srcmd5>
+    <version>26.11.1</version>
+    <time>1796302747</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1402609</requestid>
+  </revision>
 </revisionlist>
