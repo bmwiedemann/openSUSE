@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:11:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.60.3:
+  * Execution: route websocket updates to their workflow
+  * Agent: no false seed-control report for a removed pack,
+    auth failures tagged with the empty credential rail,
+    modifier+Escape ignored in the composer stop handler,
+    flash the Desktop window while waiting on the user
+  * Vendored DOMPurify unchanged at 3.4.17
+- Spec cleanup: fix the stale vendored-DOMPurify version in
+  a spec comment; canonical %files bracing
+
+-------------------------------------------------------------------
 Tue Dec  1 10:50:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.60.2 (crosses 1.60.0 and 1.60.1, both
@@ -560,4 +573,3 @@ Fri Aug 21 08:51:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package (version 1.49.6): official ComfyUI frontend
   static assets shipped as a Python package.
-

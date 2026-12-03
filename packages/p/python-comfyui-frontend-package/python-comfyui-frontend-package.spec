@@ -16,14 +16,14 @@
 #
 
 Name:           python-comfyui-frontend-package
-Version:        1.60.2
+Version:        1.60.3
 Release:        0
 Summary:        Official ComfyUI frontend as a Python package
 # Legal-Review-Notice: sdist ships no LICENSE file; upstream
 # Comfy-Org/ComfyUI_frontend declares GPL-3.0-only in package.json
 License:        GPL-3.0-only
 # The static/ tree is a prebuilt browser bundle and vendors DOMPurify
-# (3.4.13 here, grep DOMPurify.version in static/assets). Check its
+# (3.4.17 here, grep DOMPurify.version in static/assets). Check its
 # advisories on every bump -- they do not show up as ComfyUI_frontend CVEs.
 URL:            https://github.com/Comfy-Org/ComfyUI_frontend
 Source0:        https://files.pythonhosted.org/packages/source/c/comfyui_frontend_package/comfyui_frontend_package-%{version}.tar.gz
@@ -56,7 +56,7 @@ export COMFYUI_FRONTEND_VERSION=%{version}
 %check
 %python_expand PYTHONPATH=%{buildroot}%{$python_sitelib} $python -B -c "import comfyui_frontend_package"
 
-%files %python_files
+%files %{python_files}
 %doc README.md
 %{python_sitelib}/comfyui_frontend_package
 %{python_sitelib}/comfyui_frontend_package-%{version}.dist-info

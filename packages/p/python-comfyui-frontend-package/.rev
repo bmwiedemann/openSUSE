@@ -342,4 +342,12 @@ warnings, 0 badness; %check imports under python3.13 and python3.14.</comment>
     <comment>Update python-comfyui-frontend-package to 1.60.2: 1.60 line features, fetch-layer retries, canvas and agent fixes, DOMPurify 3.4.13 -&gt; 3.4.17.</comment>
     <requestid>1401869</requestid>
   </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>0e9813c31280ee394bcc917c6aa3e3d4</srcmd5>
+    <version>1.60.3</version>
+    <time>1796302744</time>
+    <user>anag_factory</user>
+    <comment>Update python-comfyui-frontend-package to 1.60.3.</comment>
+    <requestid>1402625</requestid>
+  </revision>
 </revisionlist>
