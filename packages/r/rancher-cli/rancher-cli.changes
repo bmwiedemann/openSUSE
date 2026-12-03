@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Thu Dec 03 05:44:46 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.16.0:
+  * Update Rancher refs to v2.16.0 (#839)
+  * Update dependency go to v1.27.4 (#824)
+  * make releases be manually published (#793)
+  * Update Renovate configuration (#798)
+  * Update module golang.org/x/sync to v0.25.0 (#773)
+  * [main] Dependency bumps for main HEAD (#800)
+  * [main] Dependency bumps for main HEAD (#792)
+  * Select the auth config by name rather than only by type. (#743)
+  * create draft release for immutable releases (#769)
+  * Update module github.com/tidwall/gjson to v1.20.0 (#780)
+  * Update registry.suse.com/bci/bci-base Docker tag to v16.0
+    (#781)
+  * Update Go toolchain to v1.27.3 (#772)
+  * [main] Dependency bumps for main HEAD (#778)
+  * Fix broken tests due to timezones. (#779)
+  * [main] Dependency bumps for main HEAD (#721)
+  * Fix rancher kubectl failing when a custom CA is configured
+    (#711)
+  * Add the auth get-token command for kubeconfigs naming the
+    Rancher user (#698)
+  * Add Renovate release branch support (#678)
+  * [main] Dependency bumps for main HEAD (#665)
+  * Update module github.com/urfave/cli/v3 to v3.11.0 (#595)
+  * chore(deps): update module github.com/stretchr/testify to
+    v1.12.0 (#647)
+  * Update GitHub Actions (#631)
+  * Open the OAuth authorize URL on Windows without a shell (#657)
+  * Dependency bumps (#645)
+  * Replace ghodss/yaml with sigs.k8s.io/yaml (#643)
+  * Add ext.cattle.io/v1 token support (#632)
+
+-------------------------------------------------------------------
 Wed Nov 25 05:59:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.15.4:
