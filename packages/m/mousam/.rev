@@ -97,4 +97,25 @@
   * Updated translations.</comment>
     <requestid>1398617</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>f51b10380fd705b654f30f4342f8acb7</srcmd5>
+    <version>3.1.0</version>
+    <time>1796302615</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.1.0:
+  * Update readme screenshots
+  * Enhance README with Smart Weather Overview details
+  * Fix overview rules, emit weather signals on the main loop, and add tests
+  * Refactor: move shared logic into dedicated core modules
+  * Refactor: make fetching testable and let WeatherStore own fetch state
+  * Refactor UI components to streamline data handling and visuals
+  * Refactor: reorganise the source into core, services, state and ui packages
+  * Docs: describe the package layout and move screenshots into docs/
+  * Overview: open for news instead of on a timer, merge related messages, one
+    notification per topic
+  * Smarter weather overview, more reliable loading, and a cleaner codebase
+  * Fix CI to maintain Flatpak installation on a volume
+- Add python3-gobject BuildRequires: dependency to run the test suite.</comment>
+    <requestid>1402503</requestid>
+  </revision>
 </revisionlist>

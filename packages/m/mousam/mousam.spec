@@ -17,7 +17,7 @@
 
 
 Name:           mousam
-Version:        3.0.0
+Version:        3.1.0
 Release:        0
 Summary:        A lightweight weather app
 License:        GPL-3.0-or-later
@@ -30,6 +30,7 @@ BuildRequires:  meson
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
 BuildRequires:  python3-base >= 3.8
+BuildRequires:  python3-gobject
 BuildRequires:  python3-requests
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libadwaita-1)
