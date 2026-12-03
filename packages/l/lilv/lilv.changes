@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 01:36:53 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: add a %check section that runs
+  the meson test suite. 33 tests pass on Tumbleweed x86_64 and
+  i586.
+
+-------------------------------------------------------------------
 Mon Jun 29 06:00:37 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.28.0:

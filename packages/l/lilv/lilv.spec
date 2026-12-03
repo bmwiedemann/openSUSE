@@ -114,6 +114,9 @@ mkdir -p %{buildroot}%{_datadir}/bash-completion/completions/
 mv %{buildroot}%{_sysconfdir}/bash_completion.d/lilv %{buildroot}%{_datadir}/bash-completion/completions/
 rmdir %{buildroot}%{_sysconfdir}/bash_completion.d
 
+%check
+%meson_test
+
 %post -n liblilv-0-%{sover} -p /sbin/ldconfig
 %postun -n liblilv-0-%{sover} -p /sbin/ldconfig
 
