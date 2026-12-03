@@ -205,4 +205,13 @@
 - remove static libraries</comment>
     <requestid>1324609</requestid>
   </revision>
+  <revision rev="24" vrev="2">
+    <srcmd5>ac35128faa531bf59b2eeff24cf5159a</srcmd5>
+    <version>0.2.14</version>
+    <time>1796302538</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream unit tests and run them with make check.
+  10 tests pass.</comment>
+    <requestid>1402301</requestid>
+  </revision>
 </revisionlist>

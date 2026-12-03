@@ -1,7 +1,7 @@
 #
 # spec file for package libdatrie
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -55,7 +55,7 @@ trie, as proposed by Junichi Aoe.
 This package contains the development files for libdatrie.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 autoreconf -fiv
@@ -68,8 +68,10 @@ autoreconf -fiv
 %make_install
 rm -f %{buildroot}%{_libdir}/libdatrie.la
 
-%post -n libdatrie1 -p /sbin/ldconfig
-%postun -n libdatrie1 -p /sbin/ldconfig
+%check
+LD_LIBRARY_PATH=../datrie/.libs %make_build check
+
+%ldconfig_scriptlets -n libdatrie1
 
 %files -n libdatrie1
 %license COPYING
