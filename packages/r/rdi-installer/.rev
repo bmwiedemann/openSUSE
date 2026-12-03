@@ -70,4 +70,18 @@
   * Don't run rdii-set-default-loader-entry on MicroOS</comment>
     <requestid>1393391</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>4d83e920599a68f581f7184b4e0dcee9</srcmd5>
+    <version>1.3.2</version>
+    <time>1796302580</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.3.2:
+  * Release version 1.3.2
+  * Use import-pubring.pgp (/etc and /usr/lib)
+
+- Update to version 1.3.1:
+  * Release version 1.3.1
+  * Fix waitpid() call in case it got interrrupted</comment>
+    <requestid>1402458</requestid>
+  </revision>
 </revisionlist>

@@ -16,7 +16,7 @@
 #
 
 Name:           rdi-installer
-Version:        1.3.0
+Version:        1.3.2
 Release:        0
 Summary:        Utility to write disk images to hard disk
 License:        MIT
