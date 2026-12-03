@@ -19,7 +19,7 @@
 %define sle_version 0
 Name:           SDL3
 %define lname   libSDL3-0
-Version:        3.4.20
+Version:        3.4.22
 Release:        0
 Summary:        Simple DirectMedia Layer Library
 License:        Zlib

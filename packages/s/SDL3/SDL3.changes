@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:53:46 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 3.4.22
+  * Added sensor fusion support for the AYN Thor.
+  * Added HIDAPI support for the 8BitDo Ultimate 2C Wired
+    Controller.
+  * Added support for the 8BitDo 2.4G Wireless Controller in
+    Bluetooth mode.
+  * Added support for the Flydigi Vader 5S Pro in Bluetooth mode
+  * Added trigger rumble support for the Flydigi Vader 4 and 5 Pro
+    controllers.
+  * Use the current video mode for fullscreen desktop windows on
+    KMSDRM; also use the largest refresh rate for fullscreen video
+    modes on KMSDRM by default.
+  * Fixed getting refresh rate of 0 for high refresh rate video
+    modes on KMSDRM and X11.
+  * Fixed SDL_COPY_BLEND_PREMULTIPLIED when rendering geometry with
+    the software renderer.
+  * Fixed color key matching for RGBX pixel formats.
+  * Fixed an infinite loop when intersecting lines and rectangles.
+  * Fixed Joy-Con charging grips showing up as Switch 2 Joy-Cons.
+  * Fixed detection of the Apple TV remote menu button.
+
+-------------------------------------------------------------------
 Tue Nov  3 20:51:39 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 3.4.20
