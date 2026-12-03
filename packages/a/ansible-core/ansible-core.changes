@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Thu Dec  3 06:02:36 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 2.22.1:
+  https://github.com/ansible/ansible/blob/v2.22.1/changelogs/CHANGELOG-v2.22.rst
+  * Minor Changes
+    - ansible-test - Update base and default containers.
+  * Security Fixes
+    - ansible-galaxy collection install - fix validating the
+      collection name before using it to build the installation
+      path. (CVE-2026-130644)
+  * Bugfixes
+    - ansible-test - Fix the --include option for integration
+      tests. Previously this option accepted an argument but could
+      be overridden by positional argument processing. (#87839)
+    - password hashing - correct the size of the crypt_data
+      structure passed to crypt_r, which was too small for the
+      glibc definition and could allow the library to write past
+      the end of the buffer.
+
+-------------------------------------------------------------------
 Fri Nov  6 13:00:14 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 2.22.0:
