@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Thu Dec  3 07:59:06 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 6.3.0:
+  What's new:
+  * Custom CSS. Point Whatsie at your own CSS file in Settings > Appearance to
+    restyle WhatsApp Web. It applies on the next reload. The file must be plain
+    CSS: a Stylus or LESS userstyle has to be compiled first and its
+    @-moz-document wrapper removed. (#401)
+  * Time zone override. If message times come out wrong, you can now pick the
+    time zone WhatsApp Web uses in Settings. It stays on System default unless
+    you change it and takes effect after a restart. (#403)
+  * Hide the Meta AI button. A new option in Settings > Appearance, off by
+    default, removes the Meta AI entry and the Ask Meta AI tile. (#421)
+  * European Portuguese interface translation. The language list now shows
+    Português (Brasil) and Português (Portugal) separately. (#412)
+  Fixes:
+  * No more reloads of a working page. The connection check could decide the
+    connection was lost and reload WhatsApp Web while it was working fine.
+    (#423)
+  * Notification clicks restore a minimised window under Wayland. (#415)
+  * The tray icon appears when the tray starts after Whatsie. Started at login,
+    Whatsie could beat the panel and run without a tray icon for the whole
+    session. (#419)
+  * No more occasional crash on exit. (#410)
+  * Unlocking with the passcode no longer freezes the window. On some systems
+    an unlock took several seconds, or much longer on slow machines. (#407)
+  * The Settings button no longer opens a copy of the status viewer. (#409)
+  * Privacy blur covers the chat list again, after a WhatsApp Web change broke it. (#416)
+
+-------------------------------------------------------------------
 Tue Nov 10 08:47:40 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 6.2.0:
