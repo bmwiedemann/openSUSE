@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:14:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.5.0 (includes 0.4.6):
+  * Apple Silicon GPUs detected on Asahi Linux
+  * Linux ARM Mali support via Panfrost and Panthor; Intel Mac
+    GPU monitoring; NVML v2 device memory on Linux and WSL
+  * Compare two recordings, keeping a mid-run memory spike
+    visible; replay jumps to the peak memory frame (P)
+  * llama-server sleep handling: no longer kept awake by polling,
+    sleeping state reported; summary temp/power mislabels fixed
+  * UI waits for poll results; VRAM peak shows its sample time
+
+-------------------------------------------------------------------
 Sun Nov 22 09:38:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.4.5:
@@ -89,4 +102,3 @@ Mon Nov  9 10:20:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 Mon Nov  9 08:51:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package 0.3.4
-

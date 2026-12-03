@@ -48,4 +48,12 @@
     <comment>Update gputaskman to 0.4.5: vLLM token rates, --version flag, Intel Xe temp, GGUF cap, llama-server fixes.</comment>
     <requestid>1399722</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>43380f9a6f4c4339dc443ef03b0e647a</srcmd5>
+    <version>0.5.0</version>
+    <time>1796302758</time>
+    <user>anag_factory</user>
+    <comment>Update gputaskman to 0.5.0: Asahi Apple Silicon support, ARM Mali and Intel Mac monitoring, NVML v2 memory, compare recordings.</comment>
+    <requestid>1402644</requestid>
+  </revision>
 </revisionlist>
