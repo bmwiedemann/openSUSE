@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 07:29:09 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 2026.12.01:
+  * Fixed a bug that could cause "MatroskaFileParser" to get into an infinite
+    loop when trying to parse some malformed files.
+
+-------------------------------------------------------------------
 Mon Nov 30 10:40:05 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 2026.11.29:
