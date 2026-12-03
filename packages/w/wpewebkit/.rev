@@ -356,4 +356,26 @@
   * Fix several crashes and rendering issues.</comment>
     <requestid>1400231</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>65f07c94a592c9564e4df2fba4e327f1</srcmd5>
+    <version>2.54.4</version>
+    <time>1796302618</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 2.54.4:
+  + Handle setting the WPE_INPUT_HINT_NO_SPELLCHECK when the spell checking
+    input hint is not set for input elements.
+  + Improve memory usage when reading WebSocket incoming data blobs into
+    ArrayBuffer.
+  + Improve handling of critical memory pressure conditions.
+  + Workaround GL/EGL fence file descriptor leak in certain versions of the
+    Nvidia proprietary GPU driver.
+  + Fix fullscreen video playback in Reddit and potentially other video
+    sites.
+  + Fix gamepad input not delivered when web views are mapped and visible,
+    but not focused.
+  + Fix the build with release logging disabled.
+  + Fix the build when using the bundled libsysprof-capture library.
+  + Fix several crashes and rendering issues.</comment>
+    <requestid>1402514</requestid>
+  </revision>
 </revisionlist>
