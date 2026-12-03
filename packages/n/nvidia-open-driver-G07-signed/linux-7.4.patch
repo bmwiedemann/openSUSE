@@ -1,0 +1,83 @@
+Index: open-gpu-kernel-modules-620.70.06/kernel-open/nvidia-uvm/uvm_hmm.c
+===================================================================
+--- open-gpu-kernel-modules-620.70.06.orig/kernel-open/nvidia-uvm/uvm_hmm.c
++++ open-gpu-kernel-modules-620.70.06/kernel-open/nvidia-uvm/uvm_hmm.c
+@@ -4040,9 +4040,17 @@ bool uvm_hmm_must_use_sysmem(uvm_va_bloc
+     // TODO: Bug 3660968: add support for file-backed migrations.
+     // TODO: Bug 3368756: add support for transparent huge page migrations.
+     return !vma_is_anonymous(vma) ||
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++           (!vma_is_mm_managed(vma) || vma_is_fixed_mapping(vma)) ||
++#else
+            (vma->vm_flags & VM_SPECIAL) ||
++#endif
+            vma_is_dax(vma) ||
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++           vma_is_hugetlb(vma);
++#else
+            is_vm_hugetlb_page(vma);
++#endif
+ }
+ 
+ static NV_STATUS hmm_ats_pte_snapshot_locked(uvm_va_block_t *va_block,
+Index: open-gpu-kernel-modules-620.70.06/kernel-open/conftest.sh
+===================================================================
+--- open-gpu-kernel-modules-620.70.06.orig/kernel-open/conftest.sh
++++ open-gpu-kernel-modules-620.70.06/kernel-open/conftest.sh
+@@ -4554,7 +4554,12 @@ compile_test() {
+             # in v6.11.
+             #
+             CODE="
++            #include <linux/version.h>
++            #if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++            #include <drm/clients/drm_fbdev_helper.h>
++            #else
+             #include <drm/drm_fb_helper.h>
++            #endif
+             #if defined(NV_DRM_DRM_FBDEV_GENERIC_H_PRESENT)
+             #include <drm/drm_fbdev_generic.h>
+             #endif
+@@ -4574,7 +4579,12 @@ compile_test() {
+             # 1000634477d8 ("drm/fbdev-ttm:Convert to client-setup") in v6.13.
+             #
+             CODE="
++            #include <linux/version.h>
++            #if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++            #include <drm/clients/drm_fbdev_helper.h>
++            #else
+             #include <drm/drm_fb_helper.h>
++            #endif
+             #if defined(NV_DRM_DRM_FBDEV_TTM_H_PRESENT)
+             #include <drm/drm_fbdev_ttm.h>
+             #endif
+@@ -4596,7 +4606,12 @@ compile_test() {
+             # in linux-next b86711c6d6e2.
+             #
+             CODE="
++            #include <linux/version.h>
++            #if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++            #include <drm/clients/drm_fbdev_helper.h>
++            #else
+             #include <drm/drm_fb_helper.h>
++            #endif
+             #if defined(NV_DRM_DRM_CLIENT_SETUP_H_PRESENT)
+             #include <drm/drm_client_setup.h>
+             #elif defined(NV_DRM_CLIENTS_DRM_CLIENT_SETUP_H_PRESENT)
+Index: open-gpu-kernel-modules-620.70.06/kernel-open/nvidia-drm/nvidia-drm-drv.c
+===================================================================
+--- open-gpu-kernel-modules-620.70.06.orig/kernel-open/nvidia-drm/nvidia-drm-drv.c
++++ open-gpu-kernel-modules-620.70.06/kernel-open/nvidia-drm/nvidia-drm-drv.c
+@@ -64,8 +64,13 @@
+ #endif
+ 
+ #if defined(NV_DRM_FBDEV_AVAILABLE)
++#include <linux/version.h>
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++#include <drm/clients/drm_fbdev_helper.h>
++#else
+ #include <drm/drm_fb_helper.h>
+ #endif
++#endif
+ 
+ #if defined(NV_DRM_DRM_CLIENT_SETUP_H_PRESENT)
+ #include <drm/drm_client_setup.h>

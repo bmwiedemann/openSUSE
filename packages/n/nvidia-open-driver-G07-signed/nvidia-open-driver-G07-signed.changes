@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Thu Nov 26 16:18:26 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- update non-CUDA variant to 620.73.04 (boo#1291941)
+- update CUDA variant to 620.70.10
+
+-------------------------------------------------------------------
+Mon Nov  9 14:54:11 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- re-enable linux-7.4.patch for everyone (after fixing it)
+
+-------------------------------------------------------------------
+Mon Nov  9 14:36:26 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- only enable linux-7.4.patch for upcoming SLE 16.2 and TW
+
+-------------------------------------------------------------------
+Mon Nov  9 10:38:31 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- linux-7.4.patch
+  * fix build against upcoming Linux 7.4
+
+-------------------------------------------------------------------
 Wed Nov  4 19:58:07 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
 
 - update non-CUDA and CUDA variant to 620.70.06 (boo#1289478)

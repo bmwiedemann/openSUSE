@@ -269,4 +269,20 @@
   * supersedes Fixing-build-against-SLE16.1-Kernel.patch</comment>
     <requestid>1395071</requestid>
   </revision>
+  <revision rev="27" vrev="1">
+    <srcmd5>ef52c090d55405cf8aecae84ab5c1617</srcmd5>
+    <version>620.73.04</version>
+    <time>1796302574</time>
+    <user>anag_factory</user>
+    <comment>- update non-CUDA variant to 620.73.04 (boo#1291941)
+- update CUDA variant to 620.70.10
+
+- re-enable linux-7.4.patch for everyone (after fixing it)
+
+- only enable linux-7.4.patch for upcoming SLE 16.2 and TW
+
+- linux-7.4.patch
+  * fix build against upcoming Linux 7.4</comment>
+    <requestid>1401789</requestid>
+  </revision>
 </revisionlist>
