@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        2.13
+Version:        3.1
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        A declarative terminal user interface library
@@ -41,6 +41,7 @@ BuildRequires:  ghc-filepath-devel
 BuildRequires:  ghc-hashable-devel
 BuildRequires:  ghc-microlens-devel
 BuildRequires:  ghc-microlens-mtl-devel
+BuildRequires:  ghc-microlens-platform-devel
 BuildRequires:  ghc-microlens-th-devel
 BuildRequires:  ghc-mtl-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
@@ -69,6 +70,7 @@ BuildRequires:  ghc-exceptions-prof
 BuildRequires:  ghc-filepath-prof
 BuildRequires:  ghc-hashable-prof
 BuildRequires:  ghc-microlens-mtl-prof
+BuildRequires:  ghc-microlens-platform-prof
 BuildRequires:  ghc-microlens-prof
 BuildRequires:  ghc-microlens-th-prof
 BuildRequires:  ghc-mtl-prof
@@ -100,10 +102,10 @@ world!" > > main :: IO () > main = simpleMain ui
 
 To get started, see:
 
-* <https://github.com/jtdaugherty/brick/blob/master/README.md The README>
+* <https://github.com/jtdaugherty/brick/blob/main/README.md The README>
 
-* The <https://github.com/jtdaugherty/brick/blob/master/docs/guide.rst Brick
-user guide>
+* The <https://github.com/jtdaugherty/brick/blob/main/docs/guide.rst Brick user
+guide>
 
 * The demonstration programs in the 'programs' directory
 
