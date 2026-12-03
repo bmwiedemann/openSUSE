@@ -20,14 +20,13 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        1.52.4
+Version:        2.0
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        A library providing the core functionality of hledger
 License:        GPL-3.0-or-later
 URL:            https://hackage.haskell.org/package/%pkg_name
 Source0:        https://hackage.haskell.org/package/%pkg_name-%{version}/%pkg_name-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%pkg_name-%{version}/revision/1.cabal#/%{pkg_name}.cabal
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-Decimal-devel
 BuildRequires:  ghc-Glob-devel
@@ -38,6 +37,7 @@ BuildRequires:  ghc-array-devel
 BuildRequires:  ghc-base-devel
 BuildRequires:  ghc-blaze-html-devel
 BuildRequires:  ghc-blaze-markup-devel
+BuildRequires:  ghc-blaze-svg-devel
 BuildRequires:  ghc-bytestring-devel
 BuildRequires:  ghc-call-stack-devel
 BuildRequires:  ghc-cassava-devel
@@ -54,7 +54,6 @@ BuildRequires:  ghc-extra-devel
 BuildRequires:  ghc-file-embed-devel
 BuildRequires:  ghc-filepath-devel
 BuildRequires:  ghc-hashtables-devel
-BuildRequires:  ghc-lucid-devel
 BuildRequires:  ghc-megaparsec-devel
 BuildRequires:  ghc-microlens-devel
 BuildRequires:  ghc-microlens-th-devel
@@ -65,10 +64,12 @@ BuildRequires:  ghc-process-devel
 BuildRequires:  ghc-regex-tdfa-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
 BuildRequires:  ghc-safe-devel
+BuildRequires:  ghc-safe-exceptions-devel
 BuildRequires:  ghc-tabular-devel
 BuildRequires:  ghc-tasty-devel
 BuildRequires:  ghc-tasty-hunit-devel
 BuildRequires:  ghc-template-haskell-devel
+BuildRequires:  ghc-temporary-devel
 BuildRequires:  ghc-terminal-size-devel
 BuildRequires:  ghc-text-devel
 BuildRequires:  ghc-these-devel
@@ -89,6 +90,7 @@ BuildRequires:  ghc-array-prof
 BuildRequires:  ghc-base-prof
 BuildRequires:  ghc-blaze-html-prof
 BuildRequires:  ghc-blaze-markup-prof
+BuildRequires:  ghc-blaze-svg-prof
 BuildRequires:  ghc-bytestring-prof
 BuildRequires:  ghc-call-stack-prof
 BuildRequires:  ghc-cassava-megaparsec-prof
@@ -105,7 +107,6 @@ BuildRequires:  ghc-extra-prof
 BuildRequires:  ghc-file-embed-prof
 BuildRequires:  ghc-filepath-prof
 BuildRequires:  ghc-hashtables-prof
-BuildRequires:  ghc-lucid-prof
 BuildRequires:  ghc-megaparsec-prof
 BuildRequires:  ghc-microlens-prof
 BuildRequires:  ghc-microlens-th-prof
@@ -114,11 +115,13 @@ BuildRequires:  ghc-parser-combinators-prof
 BuildRequires:  ghc-pretty-simple-prof
 BuildRequires:  ghc-process-prof
 BuildRequires:  ghc-regex-tdfa-prof
+BuildRequires:  ghc-safe-exceptions-prof
 BuildRequires:  ghc-safe-prof
 BuildRequires:  ghc-tabular-prof
 BuildRequires:  ghc-tasty-hunit-prof
 BuildRequires:  ghc-tasty-prof
 BuildRequires:  ghc-template-haskell-prof
+BuildRequires:  ghc-temporary-prof
 BuildRequires:  ghc-terminal-size-prof
 BuildRequires:  ghc-text-prof
 BuildRequires:  ghc-these-prof
@@ -186,7 +189,6 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %prep
 %autosetup -p1 -n %pkg_name-%{version}
-cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
 %define cabal_configure_options -f-debug
