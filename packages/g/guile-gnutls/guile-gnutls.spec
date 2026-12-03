@@ -17,12 +17,12 @@
 
 
 Name:           guile-gnutls
-Version:        5.0.2
+Version:        5.0.3
 Release:        0
 Summary:        Guile bindings to GnuTLS
 License:        LGPL-2.1-or-later
 Group:          Development/Libraries/Other
-URL:            https://gitlab.com/gnutls/guile
+URL:            https://codeberg.org/guile-gnutls/guile-gnutls
 Source0:        https://ftp.gnu.org/gnu/gnutls/guile-gnutls-%{version}.tar.gz
 Source1:        https://ftp.gnu.org/gnu/gnutls/guile-gnutls-%{version}.tar.gz.sig
 # curl 'https://josefsson.org/key-20190320.txt' | gpg --import - | gpg --export -a "51722B08FE4745A2" > guile-gnutls.keyring

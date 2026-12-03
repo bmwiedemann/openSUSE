@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  2 21:50:54 UTC 2026 - Giacomo Leidi <giacomo.leidi@suse.com>
+
+- Update to version 5.0.3 and point URL to the Codeberg upstream:
+  * Bind gnutls_certificate_set_x509_trust_dir,
+    gnutls_certificate_set_x509_system_trust, and
+    gnutls_privkey_derive_secret.
+  * Fix GC-related crash in scm_gnutls_session_record_port.
+
+-------------------------------------------------------------------
 Mon Jul  6 08:27:00 UTC 2026 - Pedro Monreal <pmonreal@suse.com>
 
 - Update to 5.0.2:
