@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec  1 08:40:52 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- require open ImageMagick security policy for tests
+
+-------------------------------------------------------------------
+Fri Nov 27 10:40:54 UTC 2026 - Markéta Machová <mmachova@suse.com>
+
+- update to 0.7.3
+  * Ensure a WandError exception is raised when attempting to get
+    or set an image property without any images loaded.
+  * [TEST] Removed itertools.product() calls in unit tests.
+  * [TEST] Rewrote assertions for Image.clear() unit test.
+
+-------------------------------------------------------------------
 Sun Jun 28 14:36:28 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.7.2:

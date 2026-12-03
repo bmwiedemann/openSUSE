@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-Wand
-Version:        0.7.2
+Version:        0.7.3
 Release:        0
 Summary:        Ctypes-based simple MagickWand API binding for Python
 License:        MIT
@@ -28,6 +28,7 @@ Source:         https://files.pythonhosted.org/packages/source/W/Wand/wand-%{ver
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
+BuildRequires:  ImageMagick-config-7-upstream-open
 BuildRequires:  ImageMagick-devel
 BuildRequires:  fdupes
 BuildRequires:  fftw3-devel

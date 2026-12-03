@@ -135,4 +135,18 @@
   * Fixed de-synced offsets during file read operations.</comment>
     <requestid>1362178</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>8ec655b227b35351438a944f19297f53</srcmd5>
+    <version>0.7.3</version>
+    <time>1796302544</time>
+    <user>anag_factory</user>
+    <comment>- require open ImageMagick security policy for tests
+- update to 0.7.3
+  * Ensure a WandError exception is raised when attempting to get
+    or set an image property without any images loaded.
+  * [TEST] Removed itertools.product() calls in unit tests.
+  * [TEST] Rewrote assertions for Image.clear() unit test.
+</comment>
+    <requestid>1402305</requestid>
+  </revision>
 </revisionlist>
