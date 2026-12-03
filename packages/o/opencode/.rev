@@ -544,4 +544,12 @@ aarch64, all 5 patches still apply.</comment>
     <comment>Update opencode to 2.3.2: keep crate Cargo.lock, exclude stale vendor copy breaking --offline --locked pty helper build.</comment>
     <requestid>1398971</requestid>
   </revision>
+  <revision rev="35" vrev="2">
+    <srcmd5>8dacabbd71ff0a9f804b2d742fb01473</srcmd5>
+    <version>2.3.2</version>
+    <time>1796309105</time>
+    <user>anag_factory</user>
+    <comment>Correct tree-sitter-javascript-wasm pin to 0.25.0 (fixes the Factory unresolvable)</comment>
+    <requestid>1402707</requestid>
+  </revision>
 </revisionlist>

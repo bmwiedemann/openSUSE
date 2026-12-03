@@ -33,11 +33,10 @@
 %global fff_version 0.10.5
 %global bun_pty_version 0.4.11
 %global photon_version 0.3.4
-# The tree-sitter grammars @opentui/core highlights with. The modules come
-# from the tree-sitter-<lang>-wasm packages at these versions (its own
-# parsers-config.ts pins javascript 0.25.0 and markdown 0.5.1; the
-# highlight queries were checked against the packaged releases).
-%global ts_javascript_version 0.23.1
+# The tree-sitter grammars @opentui/core 0.8.4 highlights with (its
+# parsers-config.ts pins javascript 0.25.0); the modules come from the
+# tree-sitter-<lang>-wasm packages at these versions.
+%global ts_javascript_version 0.25.0
 %global ts_typescript_version 0.23.2
 %global ts_markdown_version 0.5.3
 %global ts_zig_version 1.1.2

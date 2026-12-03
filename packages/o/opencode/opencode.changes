@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec  3 10:06:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Correct tree-sitter-javascript-wasm pin 0.23.1 -> 0.25.0
+  to match Factory and @opentui/core 0.8.4's parsers-config.ts pin.
+  Fixes the Factory unresolvable (got version 0.25.0-1.1).
+
+-------------------------------------------------------------------
 Fri Nov 20 11:14:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Fix pty helper build: keep the crate's Cargo.lock, excluding
@@ -1002,4 +1009,3 @@ Sun Aug  9 18:52:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
   grammars are downloaded from GitHub on first use and loaded as code. The
   five shipped as real assets still work. Set
   OPENCODE_ALLOW_GRAMMAR_DOWNLOAD=1 for upstream behaviour.
-
