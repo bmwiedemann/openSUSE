@@ -27,12 +27,16 @@ URL:            https://github.com/kmscon/kmscon
 Source:         %{name}-%{version}.tar.xz
 # PATCH-FIX-UPSTREAM https://github.com/kmscon/kmscon/pull/623
 Patch1:         0001-Drop-use-of-libdir-for-usr-lib-pam.d.patch
+# PATCH-FIX-OPENSUSE test-only fixes, will be sent upstream
+Patch2:         0001-tests-fix-test-build-and-netlink-handling.patch
 # PATCH-FIX-DOWNSTREAM
 Patch100:       0001-Reapply-service-Revert-to-agetty-for-showing-issue.patch
 BuildRequires:  docbook-xsl-stylesheets
+BuildRequires:  gnu-free-fonts
 BuildRequires:  meson
 BuildRequires:  pkg-config
 BuildRequires:  xsltproc
+BuildRequires:  pkgconfig(check)
 BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(freetype2)
@@ -72,7 +76,7 @@ need to install this package and its dependencies.
 %build
 # Disable 3D renderer, pulls in a dependency on Mesa into the main binary
 # Use TERM=linux for the time being (https://github.com/kmscon/kmscon/issues/411)
-%meson -Dtests=false -Dlibseat=enabled -Dterm=linux -Drenderer_gltex=disabled -Dvideo_drm3d=disabled
+%meson -Dtests=true -Dlibseat=enabled -Dterm=linux -Drenderer_gltex=disabled -Dvideo_drm3d=disabled
 %meson_build
 
 %install
@@ -80,6 +84,9 @@ need to install this package and its dependencies.
 
 # Remove example config from /etc, we use %%doc
 rm %{buildroot}%{_sysconfdir}/kmscon/kmscon.conf.example
+
+%check
+%meson_test
 
 %pre
 %service_add_pre %{name}.service
