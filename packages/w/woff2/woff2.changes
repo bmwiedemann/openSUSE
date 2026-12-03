@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:31:37 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.0.3:
+  * Build & Dependencies:
+    + Update bundled Brotli submodule to v1.2.1
+    + Add missing `<stdint.h>` include in `include/woff2/output.h` for GCC 15+
+      and C++ modules
+    + Update `cmake_minimum_required` to `3.5.0` for CMake 4 compatibility
+    + Bump `WOFF2_VERSION` / `SOVERSION` to `1.0.3`
+  * Features & Limits:
+    + Add `overlapSimpleBitmap` encoder/decoder support
+    + Increase default max output size to 128 MB
+  * Security & Bug Fixes:
+    + Ensure `endPtsOfContours` is monotonic and check for overflow
+    + Fix undefined type-punning when loading/storing words
+    + Check for overflow when decoding `glyf`
+- Drop woff2-fix-overflow-when-decoding-glyf.patch: fixed upstream.
+- Drop woff2-gcc15.patch: fixed upstream.
+- Bump soname define and baselibs to 1_0_3 following upstream.
+
+-------------------------------------------------------------------
 Sat Mar 22 09:39:43 UTC 2025 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Use ldconfig_scriptlets macro for post(un) handling.

@@ -1,7 +1,7 @@
 #
 # spec file for package woff2
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,10 +16,10 @@
 #
 
 
-%define soname 1_0_2
+%define soname 1_0_3
 
 Name:           woff2
-Version:        1.0.2
+Version:        1.0.3
 Release:        0
 Summary:        Web Open Font Format 2.0 library
 License:        MIT
@@ -27,12 +27,8 @@ URL:            https://github.com/google/woff2
 Source0:        https://github.com/google/woff2/archive/v%{version}/%{name}-%{version}.tar.gz
 Source99:       baselibs.conf
 
-# PATCH-FIX-UPSTREAM woff2-fix-overflow-when-decoding-glyf.patch -- Check for overflow when decoding glyf
-Patch0:         woff2-fix-overflow-when-decoding-glyf.patch
 # PATCH-FIX-OPENSUSE install-executables.patch -- Install woff tools
 Patch1:         install-executables.patch
-# PATCH-FIX-UPSTREAM woff2-gcc15.patch -- Fix build with gcc15 https://github.com/google/woff2/pull/176
-Patch2:         woff2-gcc15.patch
 
 BuildRequires:  cmake >= 3.5
 BuildRequires:  gcc-c++
