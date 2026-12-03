@@ -273,4 +273,12 @@
     <comment>- Update to release 1.3.2</comment>
     <requestid>1374971</requestid>
   </revision>
+  <revision rev="35" vrev="2">
+    <srcmd5>c559b1335a33b651b2914c75aa3e6ea4</srcmd5>
+    <version>1.3.2</version>
+    <time>1796302562</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream unit tests and run them with make check.</comment>
+    <requestid>1402354</requestid>
+  </revision>
 </revisionlist>
