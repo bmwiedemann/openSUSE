@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Thu Dec  3 08:38:17 UTC 2026 - Edgar Aichinger <edogawa@aon.at>
+
+- Update to 4.17.0
+  * Added
+    - Add Sinhala (si_LK) locale (#360) @RavinduPabasara
+    - Add support for Python 3.16 (#515) @hugovk
+  
+  * Changed
+    - Drop support for EOL Python 3.10 (#440) @hugovk
+    - Omit .po line numbers to prevent churn when code shifts (#517) @hugovk
+    - Defer importing math in filesize.py (#397) @hugovk
+  
+  * Fixed
+    - Correct clamp annotations for callable formatters and None (#516) @hugovk, @lohitredddy
+    - Complete missing Simplified Chinese translations (#472) @Plastic-time
+    - Correct Chinese quadrillion translations (#473) @Plastic-time
+    - Fix untranslated filesize units and compile catalogs in tox (#514) @hugovk
+    - Fix OverflowError in naturaltime/precisedelta for far-future dates (#479) @tamsk-91, @hugovk
+    - Use "sonra" for future times in Turkish (#501) @emincan2000
+    - Use Turkish numeric separators (#465) @emrehangorgec
+    - Fix Persian future-time wording and locale metadata (#461) @AliEmami81
+    - Translate byte-size labels into Persian (#464) @AliEmami81
+    - Complete and fix the Bengali (bn_BD) translation (#471) @Drakunal
+    - Fix naturaldelta truncating years instead of rounding (#295) @ArmaanjeetSandhu, @hugovk
+    - Fix intword() rounding carry for very large numbers (#346) @binggao1230
+    - Fix naturaldelta doctest (#402) @hugovk
+    - Support general iterables in natural_list (#381) @Pxnzerr
+    - Fix translation loss during catalog updates (#391) @BenYang12, @hugovk
+    - Fix metric() showing an extra significant digit on rounding carry (#359) @vidigoat, @hugovk
+    - Fix intcomma overflow for large Python integers (#392) @Yananix
+    - Remove the leftover format placeholder from intword units (#382) @VenishPaneliya, @hugovk
+    - Use a comma as the fr_FR decimal separator (#378) @ckarnell
+    - Return non-finite floats unchanged from naturaldelta (#334) @uttam12331, @hugovk, @pre-commit-ci[bot]
+    - Fix fractional() emitting degenerate output when the fraction rounds to a whole (#354) @semx, Sergey Sannikov
+
+-------------------------------------------------------------------
 Sun Jul  5 10:33:40 UTC 2026 - Edgar Aichinger <edogawa@aon.at>
 
 - Update to 4.16.0
