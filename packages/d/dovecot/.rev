@@ -169,4 +169,15 @@
 - (jsc#PED-14857) Fix packages for Immutable Mode - dovecot</comment>
     <requestid>1324259</requestid>
   </revision>
+  <revision rev="14" vrev="4">
+    <srcmd5>2d29d58f6cd65f4a75e4f6e0510754a4</srcmd5>
+    <version>2.4</version>
+    <time>1796302785</time>
+    <user>anag_factory</user>
+    <comment>- Update to tmpfiles.d file to 
+  
+  /run/dovecot/login/ 0750 root dovenull
+  At least on dovecot 2.4 this is needed</comment>
+    <requestid>1402697</requestid>
+  </revision>
 </revisionlist>

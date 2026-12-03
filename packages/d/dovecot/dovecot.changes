@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec  3 11:45:13 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to tmpfiles.d file to 
+  
+  /run/dovecot/login/ 0750 root dovenull
+
+  At least on dovecot 2.4 this is needed
+
+-------------------------------------------------------------------
 Tue Dec 23 10:28:14 UTC 2025 - Peter Varkoly <varkoly@suse.com>
 
 - Use sysuser-tools
