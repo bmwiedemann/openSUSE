@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Wed Dec  2 15:54:55 UTC 2026 - Pavel Dostál <pdostal@suse.com>
+
+- Update to version 2.106.0:
+  * Neutralize C1 control characters in terminal output (gh api,
+    repo read-file, codespace ports, agent-task view, skill
+    install/search, verbose HTTP logging).
+  * Reject skill updates resolved to a different repository.
+  * Require the JupyterLab port to be private before forwarding.
+  * Preserve gh run view log output after lines longer than 64 KiB.
+  * On GitHub Enterprise Server before 3.23, fall back to a
+    non-expiring token with a warning instead of erroring with
+    invalid_scope.
+  * Keep a token that another process refreshed when a refresh
+    token is rejected.
+  * gh auth logout now revokes the OAuth token and clears saved
+    HTTPS credentials; --no-revoke keeps the local-only logout.
+
+-------------------------------------------------------------------
 Thu Nov 19 00:13:02 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
 
 - Update to version 2.105.0:

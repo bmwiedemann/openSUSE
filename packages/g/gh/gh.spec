@@ -20,14 +20,14 @@
 %define goflags "-buildmode=pie -trimpath -mod=vendor -modcacherw"
 %define sname cli
 Name:           gh
-Version:        2.105.0
+Version:        2.106.0
 Release:        0
 Summary:        The official CLI for GitHub
 License:        MIT
 URL:            https://cli.github.com/
 Source0:        %{sname}-%{version}.tar.zst
 Source1:        vendor.tar.gz
-# PATCH-FIX-OPENSUSE gh-bump-x-net.patch bsc#1285291 -- golang.org/x/net 0.60.0 (CVE-2026-78669); drop once upstream ships it
+# Source-Binary-Exception: cli-*.tar.zst:cli-*/pkg/cmd/attestation/test/data/gh_2.60.1_windows_arm64.zip!bin/gh.exe -- other-platform: Windows arm64 test fixture, never run on Linux
 BuildRequires:  fish
 # spec-cleaner --perl would explode this into perl(Git::SVN::*) modules; git-core is a tool dep here, not a perl one
 BuildRequires:  git-core
