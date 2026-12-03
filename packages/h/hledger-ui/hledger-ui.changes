@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  2 01:19:54 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update hledger-ui to version 2.0.
+  Upstream has edited the change log file since the last release in
+  a non-trivial way, i.e. they did more than just add a new entry
+  at the top. You can review the file at:
+  http://hackage.haskell.org/package/hledger-ui-2.0/src/CHANGES.md
+
+-------------------------------------------------------------------
 Mon Nov 30 18:16:16 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update list of configured Cabal flags.

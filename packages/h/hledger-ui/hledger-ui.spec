@@ -18,15 +18,15 @@
 
 %global pkg_name hledger-ui
 %bcond_with ghc_prof
+%bcond_with tests
 Name:           %pkg_name
-Version:        1.52.4
+Version:        2.0
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Terminal interface for the hledger accounting system
 License:        GPL-3.0-or-later
 URL:            https://hackage.haskell.org/package/%{name}
 Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%{name}-%{version}/revision/1.cabal#/%{name}.cabal
 BuildRequires:  chrpath
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-ansi-terminal-devel
@@ -41,7 +41,6 @@ BuildRequires:  ghc-doclayout-devel
 BuildRequires:  ghc-extra-devel
 BuildRequires:  ghc-filepath-devel
 BuildRequires:  ghc-fsnotify-devel
-BuildRequires:  ghc-githash-devel
 BuildRequires:  ghc-hledger-devel
 BuildRequires:  ghc-hledger-lib-devel
 BuildRequires:  ghc-megaparsec-devel
@@ -61,6 +60,7 @@ BuildRequires:  ghc-unix-devel
 BuildRequires:  ghc-vector-devel
 BuildRequires:  ghc-vty-crossplatform-devel
 BuildRequires:  ghc-vty-devel
+BuildRequires:  ghc-vty-unix-devel
 ExcludeArch:    %{ix86}
 %if %{with ghc_prof}
 BuildRequires:  ghc-ansi-terminal-prof
@@ -75,7 +75,6 @@ BuildRequires:  ghc-doclayout-prof
 BuildRequires:  ghc-extra-prof
 BuildRequires:  ghc-filepath-prof
 BuildRequires:  ghc-fsnotify-prof
-BuildRequires:  ghc-githash-prof
 BuildRequires:  ghc-hledger-lib-prof
 BuildRequires:  ghc-hledger-prof
 BuildRequires:  ghc-megaparsec-prof
@@ -94,6 +93,15 @@ BuildRequires:  ghc-unix-prof
 BuildRequires:  ghc-vector-prof
 BuildRequires:  ghc-vty-crossplatform-prof
 BuildRequires:  ghc-vty-prof
+BuildRequires:  ghc-vty-unix-prof
+%endif
+%if %{with tests}
+BuildRequires:  ghc-tasty-devel
+BuildRequires:  ghc-tasty-hunit-devel
+%if %{with ghc_prof}
+BuildRequires:  ghc-tasty-hunit-prof
+BuildRequires:  ghc-tasty-prof
+%endif
 %endif
 
 %description
@@ -143,7 +151,6 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %prep
 %autosetup -p1
-cp -p %{SOURCE1} %{name}.cabal
 
 %build
 %define cabal_configure_options -f-debug
@@ -155,6 +162,9 @@ cp -p %{SOURCE1} %{name}.cabal
 
 install -Dm644 %{name}.1 %{buildroot}%{_mandir}/man1/%{name}.1
 install -Dm644 %{name}.info %{buildroot}%{_infodir}/%{name}.info
+
+%check
+%cabal_test
 
 %post -n ghc-%{name}-devel
 %ghc_pkg_recache
