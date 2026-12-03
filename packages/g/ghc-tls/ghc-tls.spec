@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        2.6.4
+Version:        2.6.5
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        TLS protocol native implementation
