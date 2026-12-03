@@ -962,4 +962,18 @@ last submission had wrong tar ball for unknown reason</comment>
     <comment>1</comment>
     <requestid>1398674</requestid>
   </revision>
+  <revision rev="97" vrev="1">
+    <srcmd5>99f98ba3c30f865c29d973a0ccea0b93</srcmd5>
+    <version>0.49.1</version>
+    <time>1796302591</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.49.1:
+  * Fix testsuite failure in build environment
+
+- Update to version 0.49:
+  * Export an empty home directory for the test
+  * skip fsmonitor as well
+  * Fix Git ignore handling in submodule and worktree checkouts</comment>
+    <requestid>1402465</requestid>
+  </revision>
 </revisionlist>
