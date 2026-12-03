@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  2 10:07:37 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 9.0.0
+  * Read large decimal exponents in full.
+  * Parse integers of up to 7 digits with a single SWAR step.
+  * Parse hexadecimal floating-point numbers with chars_format::hex.
+  * Add performance hints: `unpredictable_sign`,
+    `assume_round_to_nearest`, `short_numbers`.
+
+-------------------------------------------------------------------
 Sun Nov 22 08:17:21 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 8.4.0
