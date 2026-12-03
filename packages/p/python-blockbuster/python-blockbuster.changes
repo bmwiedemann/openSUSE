@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Nov 25 01:31:30 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Touch a file in /tmp to fix a test failure. 
+
+-------------------------------------------------------------------
 Mon Nov  9 20:25:05 UTC 2026 - Danilo Spinella <danilo.spinella@suse.com>
 
 - Update to 1.5.29:

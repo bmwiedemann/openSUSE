@@ -70,6 +70,8 @@ Notes:
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
 
 %check
+# test_os_scandir needs at least one file in /tmp to not fail
+touch /tmp/blockbuster-dummy
 # test_ssl_socket needs internet connection
 # benchmarks/ needs pytest-benchmark; only collect the real tests
 %pytest tests/ -k "not test_ssl_socket"
