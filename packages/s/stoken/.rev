@@ -58,4 +58,23 @@
   * Remove bashisms (Alon Bar-Lev) (forwarded request 1113400 from amanzini)</comment>
     <requestid>1113410</requestid>
   </revision>
+  <revision rev="7" vrev="2">
+    <srcmd5>6c143cfbd6d6ad9867430dea92d00db7</srcmd5>
+    <version>0.93</version>
+    <time>1796302532</time>
+    <user>anag_factory</user>
+    <comment>Enable the upstream unit tests.
+
+Run make check in %check for Tumbleweed and newer (suse_version &gt;
+1500). The suite has 10 pipe tests covering token encode/decode for
+v2, v3 and v4 tokens, sdtid import/export and MAC alignment. No new
+BuildRequires. Leap 15.x and SLE 12 keep their current build.
+
+Tumbleweed/Factory and 16.0 build and pass 10 tests on x86_64, i586,
+aarch64, ppc64le and s390x. 16.1 is disabled in the devel project (its
+branch build still passed 10 tests). armv7l and the SLE 15/SLE 12
+repositories are broken, disabled or unresolvable there, so they are
+out of scope. (forwarded request 1402188 from bzoltan1)</comment>
+    <requestid>1402288</requestid>
+  </revision>
 </revisionlist>

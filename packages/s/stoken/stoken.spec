@@ -1,7 +1,7 @@
 #
 # spec file for package stoken
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -94,6 +94,11 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}-gui.desktop
 # Remove stuff we don't need
 find %{buildroot} -type f -name "*.la" -delete -print
 rm -fr %{buildroot}%{_datarootdir}/doc/%{name}
+
+%if 0%{?suse_version} > 1500
+%check
+%make_build check
+%endif
 
 %post -n %{soname} -p /sbin/ldconfig
 %postun -n %{soname} -p /sbin/ldconfig
