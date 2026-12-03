@@ -21,7 +21,8 @@ PreReq:         /usr/bin/enc2xs
 Version:        0.23
 Release:        0
 Url:            http://search.cpan.org/~autrijus/Encode-HanExtra-0.23/
-Source0:        http://search.cpan.org/CPAN/authors/id/A/AU/AUDREYT/Encode-HanExtra-0.23.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/A/AU/AUDREYT/Encode-HanExtra-0.23.tar.gz
+Source100:      README.md
 Patch1:         HanExtra-include-sort.patch
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 Summary:        Extra sets of Chinese encodings
@@ -48,6 +49,11 @@ them.
 sed -i -e 's/use inc::Module::Install;/use lib q[.];\nuse inc::Module::Install;/' Makefile.PL
 CFLAGS="$RPM_OPT_FLAGS" perl Makefile.PL
 make %{?_smp_mflags}
+
+%check
+%if 0%{?suse_version} > 1500
+%make_build test
+%endif
 
 %install
 install -d $RPM_BUILD_ROOT/%{perl_archlib}

@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec  2 10:22:58 UTC 2026 - Tina Müller <tina.mueller@suse.com>
+
+- Fix url to source (search.cpan.org is deprecated)
+
+-------------------------------------------------------------------
+Wed Dec  2 02:18:03 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests for Tumbleweed and Leap 16
+  builds (make test).
+
+-------------------------------------------------------------------
 Mon Mar  4 12:51:02 UTC 2024 - pgajdos@suse.com
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated

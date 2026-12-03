@@ -179,4 +179,15 @@
     <comment></comment>
     <requestid>1155434</requestid>
   </revision>
+  <revision rev="26" vrev="91">
+    <srcmd5>8e040b38910519d8e32cb2293b81df6c</srcmd5>
+    <version>0.23</version>
+    <time>1796302564</time>
+    <user>anag_factory</user>
+    <comment>- Fix url to source (search.cpan.org is deprecated)
+
+- Enable the upstream unit tests for Tumbleweed and Leap 16
+  builds (make test).</comment>
+    <requestid>1402357</requestid>
+  </revision>
 </revisionlist>
