@@ -18,16 +18,14 @@
 
 
 Name:           libecpint
-Version:        v1.0.7+git20230218.8e788d4
+Version:        1.1.0
 Release:        0
 %global         sover 1
 Summary:        Efficient evaluation of integrals over ab initio effective core potentials
 License:        MIT
 Group:          Productivity/Scientific/Chemistry
 URL:            https://github.com/robashaw/libecpint
-Source0:        %{name}-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM libecpint-link-cerfcpp.patch -- link against cerf::cerfcpp for C++ dawson symbol
-Patch0:         libecpint-link-cerfcpp.patch
+Source0:        https://github.com/robashaw/libecpint/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 BuildRequires:  cmake >= 3.12
 BuildRequires:  doxygen
@@ -92,9 +90,9 @@ This package contains development headers and libraries for libecpint
 %cmake_install
 
 %check
-# https://github.com/robashaw/libecpint/issues/27
+# https://github.com/robashaw/libecpint/issues/90
 %ifarch %ix86
-%global testargs --exclude-regex Type1Test2
+%global testargs --exclude-regex Analytic
 %endif
 %ctest %{?testargs}
 

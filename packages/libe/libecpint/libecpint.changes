@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Tue Dec  1 01:41:02 UTC 2026 - Christoph Junghans <junghans@votca.org>
+
+- Update to version v1.1.0:
+  * cmake: migrate C++ standard to targets by @junghans in
+    gh#robashaw/libecpint#59
+  * Joss citation by @JGrantHill in gh#robashaw/libecpint#63
+  * minimal windows install and osx_arm64 cross-compile changes by @loriab
+    in gh#robashaw/libecpint#62
+  * Fix azure-pipelines workflow by @robashaw in gh#robashaw/libecpint#74
+  * cmake: build example as part of tests by @junghans in
+    gh#robashaw/libecpint#61
+  * Fix clang build on azure by @robashaw in gh#robashaw/libecpint#75
+  * Use cerf::cerfcpp target with libcerf 3 (fixes gh#robashaw/libecpint#65)
+    by @opoplawski in #66
+  * build/CI: restore CI (Azure image + GoogleTest) and fix GoogleTest lib64
+    path by @susilehtola in gh#robashaw/libecpint#70
+  * fix: type-1 ECP integrals collapsing to zero for steep ECPs by
+    @susilehtola in gh#robashaw/libecpint#71
+  * Fix: small numerical issue with hess-test-2 by @robashaw in
+    gh#robashaw/libecpint#76
+  * correctness & portability hardening (Bessel small-z, FAC guard, FAST_POW
+    assert, VLA removal) by @susilehtola in gh#robashaw/libecpint#72
+  * performance: radial-quadrature allocation & indirection cleanups by
+    @susilehtola in gh#robashaw/libecpint#73
+  * Adds clang-format for consistency by @robashaw in
+    gh#robashaw/libecpint#77
+  * Efficiency improvements and better shell-pair screening by @robashaw in
+    gh#robashaw/libecpint#78
+  * Fix inaccurate type-2 ECP integrals for off-centre shell pairs (high L,
+    diffuse primitives, unrolled-kernel precision) and spurious quadrature
+    convergence by @loriab in gh#robashaw/libecpint#81
+  * B-field derivatives by @jkn93 in gh#robashaw/libecpint#57
+  * Performance fixes and test suite refactor by @robashaw in
+    gh#robashaw/libecpint#84
+- Drop libecpint-link-cerfcpp.patch, merged upstream
+
+-------------------------------------------------------------------
 Mon Nov 16 15:50:00 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Add libecpint-link-cerfcpp.patch: link against cerf::cerfcpp when
