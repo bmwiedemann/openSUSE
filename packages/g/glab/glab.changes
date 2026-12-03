@@ -1,4 +1,42 @@
 -------------------------------------------------------------------
+Thu Dec 03 05:48:19 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.135.0:
+  * Features
+    - feat(artifact-registry): add --go to login (07f83fed)
+    - feat(artifact-registry): install checked apt keys in login
+      --apt (ffb8fbda)
+    - feat(artifact-registry): refresh the dnf token on a systemd
+      timer (part 3/3) (9eb2af89)
+    - feat(artifact-registry): use the token the CI/CD template
+      exports (part 3/8) (58227f82)
+    - feat(df): accept npx, pnpx, yarnpkg and uvx (02869e7f)
+    - feat(df): accept pip3, python -m pip and bundler (e6c8341c)
+    - feat(minder): offer glab minder setup after commands in
+      governed projects (9d742343)
+  * Bug Fixes
+    - fix(df): check gems whose name contains a hyphen before a
+      digit (7872c25b)
+    - fix(df): check scoped npm tarballs that repeat the scope in
+      the filename (7a4e3dd7)
+    - fix(minder): sync completed sessions again when their agent
+      resumes them (f754fe79)
+    - fix(variable): quote values and check keys in export env and
+      export output (c351c937)
+  * Maintenance
+    - ci: fetch the full history for the commit lint job (2e581b74)
+    - refactor: remove package-level flag variables in commands
+      (d9e3371d)
+  * Dependencies
+    - chore(deps): update module charm.land/bubbletea/v2 to v2.1.3
+      (041a7447)
+    - chore(deps): update module k8s.io/apimachinery to v0.37.3
+      (e5c88b96)
+  * Others
+    - test(govern): wait out ETXTBSY before running fake opencode
+      (baa8083e)
+
+-------------------------------------------------------------------
 Wed Dec 02 05:44:41 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.134.0:
