@@ -1,4 +1,42 @@
 -------------------------------------------------------------------
+Wed Dec  2 20:22:35 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.8.4
+  benchmark
+  * refactored benchmark infrastructure to include
+    benchmark-specific metadata, description, and keywords;
+    following autotest methodology.
+  * added more efficient progression of trials setting to meet
+    target runtime.
+  * xbenchmark: added '-o' option to write results to a JSON file.
+  buffer
+  * window: updading write() method to be substantially more
+    efficient, using contiguous input blocks (up to 10 times
+    faster).
+  * cbuffer: fixed write index not wrapping in write() when the
+    buffer is filled exactly to capacity, corrupting subsequent
+    push() indices.
+  filter
+  * firfilt: removing unnecessary variable-length array.
+  * iirfilt: replacing element-by-element copy with memmove.
+  framing
+  * frame64: moving generator polynomial definition to global
+    header, and noting that the existing polynomial is flawed, but
+    maintained for backwards compatibility.
+  matrix
+  * cleaning up manual element-by-element calls with memmove()
+    and memset().
+  * improved speed for multiplications by re-ordering operations.
+  * added benchmarks to test optimizations.
+  multichannel
+  * firpfbch, firpfbch2, firpfbchr: added interface to support
+    filter bandwidth specification independent of number of
+    channels and.
+  * decimation rate
+  * firpfbch: adding access methods for retrieving type, number of
+    channels, and sub-filter length.
+
+-------------------------------------------------------------------
 Sun Sep 27 08:38:20 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 1.8.3
