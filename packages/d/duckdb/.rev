@@ -1,0 +1,10 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>2ab4cefe55561b4a15fdac8f0b35930c</srcmd5>
+    <version>1.5.6</version>
+    <time>1796302582</time>
+    <user>anag_factory</user>
+    <comment>DuckDB is the devel-project package for the ongoing 1.5.6 Factory submission addressing reviewer feedback on bundled dependencies. The bundled components were audited individually, the spec now documents why suitable system substitutions are not available for this release, and the bundled dependency metadata has been corrected. The package has been validated successfully on the primary Tumbleweed builds.</comment>
+    <requestid>1402187</requestid>
+  </revision>
+</revisionlist>

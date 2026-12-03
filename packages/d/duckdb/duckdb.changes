@@ -1,0 +1,28 @@
+-------------------------------------------------------------------
+Mon Nov 30 20:25:00 UTC 2026 - Jason <gnujason@opensuse.org>
+
+- Add the required license declaration to duckdb.spec.
+
+-------------------------------------------------------------------
+Mon Nov 30 14:26:00 UTC 2026 - Jason <gnujason@opensuse.org>
+
+- Add the required %changelog section marker to duckdb.spec.
+
+-------------------------------------------------------------------
+Mon Nov 30 12:41:22 UTC 2026 - Jason <gnujason@opensuse.org>
+
+- Document why DuckDB retains the bundled third-party components.
+- Declare the bundled code in both the CLI and shared-library packages.
+- Drop the unused Snowball marker and scope the jemalloc marker to
+  64-bit builds.
+- Record the bundled fmt version and use the canonical cpp-httplib
+  marker with the version in the source archive.
+
+-------------------------------------------------------------------
+Wed Oct  7 00:56:44 UTC 2026 - Jason <gnujason@opensuse.org>
+
+- Update to version 1.5.6.
+- Build a correctly versioned shared library from the upstream release archive.
+- Package the CMake configuration and development headers; drop the static library.
+- Enable a focused API unittest during package checks.
+- Declare licenses and bundled third-party libraries.
