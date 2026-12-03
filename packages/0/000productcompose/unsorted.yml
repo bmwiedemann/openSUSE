@@ -904,6 +904,10 @@ unsorted:
   - archivemount-ng 
   - ardour 
   - ardour-lang 
+  - argo-workflows 
+  - argo-workflows-bash-completion 
+  - argo-workflows-fish-completion 
+  - argo-workflows-zsh-completion 
   - argocd-autopilot 
   - argocd-autopilot-bash-completion 
   - argocd-autopilot-fish-completion 
@@ -1671,6 +1675,7 @@ unsorted:
   - bovo-lang 
   - bowtie 
   - bowtie2 
+  - boxed-cpp-devel 
   - boxfort 
   - boxfort-devel 
   - bpf2go 
@@ -3620,6 +3625,8 @@ unsorted:
   - dualsensectl 
   - dub 
   - duc 
+  - duckdb 
+  - duckdb-devel 
   - duf 
   - duktape-devel 
   - dumb 
@@ -5440,6 +5447,9 @@ unsorted:
   - ghc-blaze-markup 
   - ghc-blaze-markup-devel 
   - ghc-blaze-markup-doc 
+  - ghc-blaze-svg 
+  - ghc-blaze-svg-devel 
+  - ghc-blaze-svg-doc 
   - ghc-bloomfilter 
   - ghc-bloomfilter-devel 
   - ghc-bloomfilter-doc 
@@ -5472,9 +5482,6 @@ unsorted:
   - ghc-cabal-doctest 
   - ghc-cabal-doctest-devel 
   - ghc-cabal-doctest-doc 
-  - ghc-cabal-install 
-  - ghc-cabal-install-devel 
-  - ghc-cabal-install-doc 
   - ghc-cabal-install-solver 
   - ghc-cabal-install-solver-devel 
   - ghc-cabal-install-solver-doc 
@@ -12800,6 +12807,7 @@ unsorted:
   - libdruntime-ldc113 
   - libdrvproxy2 
   - libdsdcc1 
+  - libduckdb1_5 
   - libduktape207-32bit 
   - libdumb2 
   - libdv 
@@ -14504,6 +14512,7 @@ unsorted:
   - libmca_common_dstore1 
   - libmcpp0 
   - libmd-devel 
+  - libmd4qt5_5 
   - libmdb3 
   - libmdbsql3 
   - libmdmp-devel 
@@ -16676,7 +16685,7 @@ unsorted:
   - libunicap2 
   - libunicode-devel 
   - libunicode-tools 
-  - libunicode0_6 
+  - libunicode0_9 
   - libuninameslist-devel 
   - libuninameslist1 
   - libunistring-devel 
@@ -16990,12 +16999,12 @@ unsorted:
   - libwmime4 
   - libwnck-devel 
   - libwnck-tools 
-  - libwoff2common1_0_2 
-  - libwoff2common1_0_2-32bit 
-  - libwoff2dec1_0_2 
-  - libwoff2dec1_0_2-32bit 
-  - libwoff2enc1_0_2 
-  - libwoff2enc1_0_2-32bit 
+  - libwoff2common1_0_3 
+  - libwoff2common1_0_3-32bit 
+  - libwoff2dec1_0_3 
+  - libwoff2dec1_0_3-32bit 
+  - libwoff2enc1_0_3 
+  - libwoff2enc1_0_3-32bit 
   - libwordcut0 
   - libwpd-devel 
   - libwpd-devel-doc 
@@ -18658,6 +18667,7 @@ unsorted:
   - mcstrans 
   - md4c 
   - md4c-devel 
+  - md4qt-devel 
   - mda-lv2 
   - mdadm-doc 
   - mdbook 
@@ -20685,6 +20695,7 @@ unsorted:
   - openldap2-devel-static 
   - openldap2-doc 
   - openlibm-devel 
+  - openlogi 
   - openmarkup 
   - openmarkup-javadoc 
   - openmarkup-manual 
@@ -33396,6 +33407,7 @@ unsorted:
   - redumper 
   - reflectasm 
   - reflectasm-javadoc 
+  - reflection-cpp-devel 
   - reflections 
   - reflections-javadoc 
   - regal 
@@ -34290,6 +34302,8 @@ unsorted:
   - saxon10-scripts 
   - saxpath 
   - saxpath-javadoc 
+  - sayonara 
+  - sayonara-lang 
   - sazanami-fonts 
   - sbc-devel 
   - sbcl 
@@ -46558,6 +46572,7 @@ unsorted:
   - upmpdcli-tidal 
   - upmpdcli-uprcl 
   - upplay 
+  - upscayl-ncnn 
   - upsm 
   - upx 
   - uranium-firmware-lulzbot 
