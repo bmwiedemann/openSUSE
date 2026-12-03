@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:10:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.1.7:
+  * Four new webp previews for the OmniHuman 2.0, VEED
+    Fabric H3 and Bria Upscale Exact templates
+- Spec cleanup: use braced %{python_files}
+
+-------------------------------------------------------------------
 Tue Dec  1 10:50:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.1.6:
@@ -23,4 +31,3 @@ Tue Nov 24 06:48:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
     sync_so, veed)
   * Pulled in unconditionally by comfyui-workflow-templates
     0.11.118
-

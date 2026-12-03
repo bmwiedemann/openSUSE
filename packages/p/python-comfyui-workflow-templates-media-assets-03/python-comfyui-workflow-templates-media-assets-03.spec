@@ -16,7 +16,7 @@
 #
 
 Name:           python-comfyui-workflow-templates-media-assets-03
-Version:        0.1.6
+Version:        0.1.7
 Release:        0
 Summary:        ComfyUI workflow template media assets bundle 03
 # Legal-Review-Notice: sdist ships no LICENSE file; PKG-INFO declares
@@ -49,7 +49,7 @@ Media assets bundle 03 for ComfyUI workflow templates.
 %check
 %python_expand PYTHONPATH=%{buildroot}%{$python_sitelib} $python -B -c "import comfyui_workflow_templates_media_assets_03"
 
-%files %python_files
+%files %{python_files}
 %{python_sitelib}/comfyui_workflow_templates_media_assets_03
 %{python_sitelib}/comfyui_workflow_templates_media_assets_03-%{version}.dist-info
 
