@@ -1,7 +1,7 @@
 #
 # spec file for package taradino
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           taradino
-Version:        20251222
+Version:        20261129
 Release:        0
 Summary:        SDL port of the Rise of the Triad engine
 License:        GPL-2.0-or-later
@@ -50,37 +50,33 @@ individual collision objects.
 %autosetup -p1
 
 %build
-export CFLAGS="%optflags -fno-strict-aliasing"
-srcdir="$PWD"
-%define __builddir darkwar
 %cmake
 %cmake_build
 
-cd "$srcdir/"
-%define __builddir huntbgin
-%cmake -DTARADINO_SHAREWARE:BOOL=ON -DTARADINO_SUFFIX:STRING=huntbgin
-%cmake_build
-
 %install
-srcdir="$PWD"
-%define __builddir darkwar
 %cmake_install
 
-cd "$srcdir/"
-%define __builddir huntbgin
-%cmake_install
-
-ln -sv taradino "%buildroot/%_bindir/rott"
-ln -sv taradino-huntbgin "%buildroot/%_bindir/rott-huntbgin"
-rm -fv "%buildroot/%_defaultdocdir/%name/COPYING"
+b="%buildroot"
+mkdir -p "$b/%_libexecdir/%name"
+mv "$b/%_bindir/taradino" "$b/%_libexecdir/%name/"
+cat >"$b/%_bindir/taradino" <<-EOF
+	#!/bin/sh
+	export XMODIFIERS=@im=none
+	exec %_libexecdir/%name/taradino "$@"
+EOF
+chmod a+x "$b/%_bindir/taradino"
+ln -sv taradino "$b/%_bindir/rott"
+cd "$b/%_defaultdocdir/%name/"
+rm -fv CHANGELOG.md COPYING README.md
 
 %files
 %_bindir/rott*
 %_bindir/taradino*
+%_libexecdir/%name/
 %_mandir/man6/taradino*
 %_datadir/applications/*.desktop
 %_datadir/icons/*
-%doc README.md doc/cheats.txt doc/cmdline.txt
+%doc CHANGELOG.md README.md doc/cheats.txt doc/cmdline.txt
 %license COPYING
 
 %changelog

@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Thu Dec  3 08:23:23 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 20261129
+  * The game now renders at 640x400 (aspect ratio corrected)
+    instead of 640x480, and the user interface is scaled
+    accordingly, including the status bar, messages, LED progress
+    bars and the crosshair
+  * The engine is now using the DOSBox OPL3 emulator with two chips
+    and the DMXOPL bank for music synthesis with libADLMIDI. Also,
+    get back to a linear music volume scale, matched against
+    SDL2_Mixer with the FluidSynth backend
+  * Fix a crash when toggling mouselook in the extended options
+    menu while no game is running.
+- Dropped /usr/bin/taradino-huntbgin, as the HUNT Begins level set
+  can be selected from the standard executable's main menu
+  since a while.
+- XMODIFIERS=@im=none is set at program start to workaround
+  <https://github.com/libsdl-org/sdl2-compat/issues/496>.
+
+-------------------------------------------------------------------
 Mon Dec 22 14:55:15 UTC 2025 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 20251222
