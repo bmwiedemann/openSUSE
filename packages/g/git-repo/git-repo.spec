@@ -17,7 +17,7 @@
 
 
 Name:           git-repo
-Version:        2.74
+Version:        2.74.1
 Release:        0
 Summary:        The Multiple Git Repository Tool
 License:        Apache-2.0

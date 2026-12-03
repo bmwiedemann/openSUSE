@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Nov 25 20:02:48 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
+
+- Update to version 2.74.1:
+  * project: fast-forward tracking ref from prefetch
+  * sync: add repo.smartsyncdefault checkout policy
+  * init, sync: persist --manifest-depth across syncs
+  * manifest: default sync-tags to false when depth is set
+
+-------------------------------------------------------------------
 Tue Nov 17 20:03:40 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
 
 - Update to version 2.74:
