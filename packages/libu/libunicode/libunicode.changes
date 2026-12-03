@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec  2 15:21:43 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Update to version 0.9.5:
+  * Unicode 17.0.0 data
+  * Strict UTF-8 validation in from_utf8() and scan_text()
+  * New grapheme cluster width API and Unicode normalization
+  * Bump soname to libunicode0_9
+- Drop the range-v3 BuildRequires, no longer used upstream
+- Add libunicode-0.9.5-glibcxx-debug.patch to restrict debug
+  iterators to Debug builds, keeping RelWithDebInfo ABI-compatible
+  with the system Catch2
+- Keep the conformance tests disabled: they need UCD 17.0.0 test
+  data, while Factory ships unicode-ucd 18.0.0
+
+-------------------------------------------------------------------
 Wed Jan  1 13:22:59 UTC 2025 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - update to version 0.6.0

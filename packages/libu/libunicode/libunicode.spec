@@ -1,7 +1,7 @@
 #
 # spec file for package libunicode
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2025 Andreas Stieger <Andreas.Stieger@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
@@ -18,27 +18,28 @@
 
 
 %define ver     0
-%define mayor   6
+%define mayor   9
 %define lname   libunicode%{ver}_%{mayor}
 %define sover   %{ver}.%{mayor}
 %define force_gcc_version 13
 Name:           libunicode
-Version:        0.6.0
+Version:        0.9.5
 Release:        0
 Summary:        Modern C++20 Unicode library
 License:        Apache-2.0
 URL:            https://github.com/contour-terminal/libunicode
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+# PATCH-FIX-OPENSUSE libunicode-0.9.5-glibcxx-debug.patch -- debug iterators in RelWithDebInfo break the system Catch2 ABI
+Patch0:         libunicode-0.9.5-glibcxx-debug.patch
 BuildRequires:  c++_compiler
 BuildRequires:  cmake
-BuildRequires:  unicode-ucd >= 16.0.0
+BuildRequires:  unicode-ucd >= 17.0.0
 BuildRequires:  cmake(Catch2) >= 3.3.0
-BuildRequires:  cmake(range-v3)
+ExclusiveArch:  x86_64 aarch64
 %if 0%{?suse_version} < 1600
 BuildRequires:  gcc%{?force_gcc_version}
 BuildRequires:  gcc%{?force_gcc_version}-c++
 %endif
-ExclusiveArch:  x86_64 aarch64
 
 %description
 
@@ -85,6 +86,8 @@ export CXX="g++-%{?force_gcc_version}"
 %install
 %cmake_install
 
+# Conformance tests need the matching UCD 17.0.0 test data, but Factory
+# ships unicode-ucd 18.0.0, so they fail on the data version skew.
 #check
 #ctest
 
@@ -92,7 +95,7 @@ export CXX="g++-%{?force_gcc_version}"
 
 %files -n %{lname}
 %license LICENSE
-%doc README.md Changelog.md
+%doc README.md
 %{_libdir}/%{name}*.so.%{sover}*
 
 %files devel
