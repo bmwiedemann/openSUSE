@@ -1,0 +1,5 @@
+<package name="boxed-cpp" project="openSUSE:Factory">
+  <title>Boxing primitive types in C++</title>
+  <description>This is a small header-only library for easing primitive type boxing in C++.</description>
+  <url>https://github.com/contour-terminal/boxed-cpp</url>
+</package>

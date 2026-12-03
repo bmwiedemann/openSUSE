@@ -1,0 +1,12 @@
+-------------------------------------------------------------------
+Wed Dec  2 15:27:32 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Update to version 1.4.3:
+  * Add std::formatter support and update the existing
+    fmt::formatter specialization
+
+-------------------------------------------------------------------
+Fri Dec 22 01:23:02 UTC 2023 - Muhammad Akbar Yanuar Mantari <mantarimay@pm.me>
+
+- Initial package
+
