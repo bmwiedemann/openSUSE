@@ -29,6 +29,14 @@ Source99:       baselibs.conf
 BuildRequires:  c_compiler
 BuildRequires:  meson
 BuildRequires:  pkgconfig
+# scipy is not available in Leap 16
+%if 0%{?suse_version} >= 1699
+BuildRequires:  python3-numpy-devel
+BuildRequires:  python3-scipy
+BuildRequires:  python3-setuptools
+BuildRequires:  pkgconfig(python3)
+BuildRequires:  pkgconfig(python3-embed)
+%endif
 
 %description
 Low Complexity Communication Codec (LC3).
@@ -77,6 +85,12 @@ This package provides all the necessary files for development with
 %meson_install
 
 %ldconfig_scriptlets -n %{lc3soname}
+
+%check
+# the meson build defines no tests; make test is the only upstream target
+%if 0%{?suse_version} >= 1699
+%make_build V=@ test
+%endif
 
 %files -n %{lc3soname}
 %license LICENSE
