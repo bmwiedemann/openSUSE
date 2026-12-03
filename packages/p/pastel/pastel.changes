@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Nov 26 07:48:43 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Use find to locate shell completions and man page to adapt to
+  new Cargo build artifact directory layout.
+
+-------------------------------------------------------------------
 Sat Feb 21 22:12:53 UTC 2026 - Muhammad Akbar Yanuar Mantari <mantarimay@pm.me>
 
 - Update to version 0.12.0:

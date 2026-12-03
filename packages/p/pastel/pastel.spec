@@ -2,7 +2,7 @@
 # spec file for package pastel
 #
 # Copyright (c) 2026 mantarimay
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -55,13 +55,13 @@ This package provides the documentation for pastel.
 %install
 install -Dm755 target/release/%{name} -t %{buildroot}%{_bindir}
 
-install -Dm644 target/release/build/%{name}*/out/*.? -t \
+install -Dm644 target/release/build/%{name}/*/out/%{name}*.1 -t \
     %{buildroot}%{_mandir}/man1
-install -Dm644 target/release/build/%{name}*/out/%{name}.bash -t \
+install -Dm644 target/release/build/%{name}/*/out/%{name}.bash -t \
     %{buildroot}%{_datadir}/bash-completion/completions
-install -Dm644 target/release/build/%{name}*/out/%{name}.fish -t \
+install -Dm644 target/release/build/%{name}/*/out/%{name}.fish -t \
     %{buildroot}%{_datadir}/fish/vendor_completions.d
-install -Dm644 target/release/build/%{name}*/out/_%{name} -t \
+install -Dm644 target/release/build/%{name}/*/out/_%{name} -t \
     %{buildroot}%{_datadir}/zsh/site-functions
 
 %files
