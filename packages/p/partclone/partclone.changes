@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Thu Dec  3 11:00:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.56:
+  * clone: fix source-read EOF on a partial last block in dd
+    and device-to-device modes: clamp the tail read at the
+    source device end and zero-fill the padded remainder
+    instead of aborting at the final block (device-to-device
+    variant of gh#Thomas-Tsai/partclone#321)
+  * dd: use the absolute chunk offset in the ddd rescue path
+    instead of the chunk-relative size (latent: the DD build
+    exposes no rescue option, so the path is unreachable)
+  * Documentation and release-process only: RELEASING.md
+    updates, CI gate exclusion for the check suite
+
+-------------------------------------------------------------------
 Fri Nov 27 09:55:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.3.55:
@@ -423,4 +438,3 @@ Fri Sep 17 02:24:55 UTC 2010 - highwaystar.ru@gmail.com
 
 - initial build for openSUSE
 - not all filesystems supported yet
-

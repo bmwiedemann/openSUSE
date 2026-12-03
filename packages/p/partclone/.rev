@@ -349,4 +349,12 @@ verified to resolve via osc buildinfo on i586, x86_64, Leap 16.0 and 16.1.</comm
     <comment>Update partclone to 0.3.55: fix big-endian bitmap tail-truncation losing last blocks (e.g. NTFS on s390x).</comment>
     <requestid>1401075</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>8cf7359002cc0001d74de71410a98454</srcmd5>
+    <version>0.3.56</version>
+    <time>1796302783</time>
+    <user>anag_factory</user>
+    <comment>Update partclone to 0.3.56.</comment>
+    <requestid>1402693</requestid>
+  </revision>
 </revisionlist>
