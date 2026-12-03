@@ -15,4 +15,12 @@
     <comment>Update mcp-grafana to 2.4.0: notebooks tools, X-Ray and Azure Monitor opt-ins, query_datasource renderer, config file support.</comment>
     <requestid>1400303</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>d13e167fbd5f9161475e3a0203327b0c</srcmd5>
+    <version>2.5.0</version>
+    <time>1796307327</time>
+    <user>anag_factory</user>
+    <comment>Update mcp-grafana to 2.5.0.</comment>
+    <requestid>1402694</requestid>
+  </revision>
 </revisionlist>

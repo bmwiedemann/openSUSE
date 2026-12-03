@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Thu Dec  3 11:01:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.5.0:
+  * Database Observability tools in opt-in dbo11y category:
+    instances, sessions, top queries, query details and
+    recommendations
+  * New query_tempo_exceptions groups Tempo error spans;
+    query_azure_monitor_metrics queries Azure Monitor metrics
+  * get_dashboard_panel_queries returns legendFormat;
+    get_query_examples supports Tempo; render_grafana_app draws
+    stat panels and shows the chart picker first
+  * Fix query_prometheus endTime default, get_datasource UID
+    lookup, single-quoted JSONPath and schema-aware errors
+  * Match Grafana variable formats and ClickHouse quoting;
+    report legacy string datasource refs and span links
+  * Harden path handling: escape rule, dashboard and Kubernetes
+    identifiers as one segment and reject dot segments
+  * Bound the datasource fallback cache, fix log-tool-calls
+    delay, validate assertion and incident inputs
+
+-------------------------------------------------------------------
 Tue Nov 24 13:19:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.4.0:
@@ -35,4 +56,3 @@ Wed Nov 11 15:15:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
   --usage-stats=enabled or GRAFANA_USAGE_STATS=enabled
 - Build with Go 1.26 as upstream does: Go 1.27 TLS ClientHellos are
   reset by F5 BIG-IP and Palo Alto middleboxes (golang/go#81199)
-
