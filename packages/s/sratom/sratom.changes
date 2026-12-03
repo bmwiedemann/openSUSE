@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 03:52:46 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream meson unit tests with %meson_test; 3/3
+  unit tests pass. The waf test run was dropped when the package
+  switched to meson in 2023; the meson suite still exists.
+
+-------------------------------------------------------------------
 Mon May  4 14:27:46 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.6.22:

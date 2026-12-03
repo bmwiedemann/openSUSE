@@ -65,6 +65,9 @@ Development files for libsratom.
 %install
 %meson_install
 
+%check
+%meson_test
+
 %ldconfig_scriptlets -n libsratom-0-%{sover}
 
 %files -n libsratom-0-%{sover}
