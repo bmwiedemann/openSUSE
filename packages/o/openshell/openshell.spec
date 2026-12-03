@@ -59,7 +59,7 @@
 %else
 %global gw_telemetry %{nil}
 %endif
-%global gw_drivers openshell-gateway/compute-driver-docker,openshell-gateway/compute-driver-podman,openshell-gateway/compute-driver-kubernetes
+%global gw_drivers driver-launcher,compute-driver-kubernetes
 # --no-default-features also applies to openshell-supervisor in the shared
 # invocation: that is what drops bundled-ca-roots. The only crate that would
 # pull openshell-supervisor-network back in with its default features is the
@@ -78,7 +78,7 @@
 %global debug_package %{nil}
 
 Name:           openshell
-Version:        0.1.10
+Version:        0.1.11
 # Release carries the revision of this spec file
 Release:        0
 Summary:        Sandboxed runtime for autonomous AI agents
@@ -246,6 +246,7 @@ export Z3_SYS_Z3_HEADER=%{_includedir}/z3.h
 export OPENSHELL_IMAGE_TAG=%{version}
 cargo build --offline --release %{?_smp_mflags} -p openshell-cli
 cargo build --offline --release %{?_smp_mflags} -p openshell-prover-cli -p openshell-gateway -p openshell-supervisor %{server_features}
+cargo build --offline --release -j8 -p openshell-driver-docker -p openshell-driver-podman
 # the sandbox runtime as a static PIE; see rust_triple above.
 RUSTFLAGS="${RUSTFLAGS:-} -C target-feature=+crt-static" \
     cargo build --offline --release %{?_smp_mflags} --target %{rust_triple} -p openshell-sandbox
@@ -258,10 +259,11 @@ install -Dpm 0755 target/release/openshell-prover  %{buildroot}%{_bindir}/opensh
 install -Dpm 0755 target/release/openshell-gateway %{buildroot}%{_bindir}/openshell-gateway
 install -Dpm 0755 target/release/openshell-supervisor %{buildroot}%{_bindir}/openshell-supervisor
 install -Dpm 0755 target/%{rust_triple}/release/openshell-sandbox %{buildroot}%{_bindir}/openshell-sandbox
-
+install -Dpm 0755 target/release/%{name}-driver-podman %{buildroot}%{_libexecdir}/%{name}/%{name}-driver-podman
+install -Dpm 0755 target/release/%{name}-driver-docker %{buildroot}%{_libexecdir}/%{name}/%{name}-driver-docker
 install -Dpm 0644 deploy/rpm/gateway.toml.default    %{buildroot}%{_datadir}/%{name}-gateway/gateway.toml.default
 install -Dpm 0644 deploy/rpm/gateway.toml.default.v1 %{buildroot}%{_datadir}/%{name}-gateway/gateway.toml.default.v1
-install -Dpm 0755 deploy/rpm/migrate-gateway-config.sh %{buildroot}%{_libexecdir}/%{name}-gateway-migrate-config
+install -Dpm 0755 deploy/rpm/migrate-gateway-config.sh %{buildroot}%{_libexecdir}/%{name}/%{name}-gateway-migrate-config
 install -d %{buildroot}%{_docdir}/%{name}-gateway
 install -pm 0644 deploy/rpm/QUICKSTART.md deploy/rpm/CONFIGURATION.md deploy/rpm/TROUBLESHOOTING.md \
     %{buildroot}%{_docdir}/%{name}-gateway/
@@ -319,7 +321,9 @@ install -Dpm 0644 openshell-gateway.8 %{buildroot}%{_mandir}/man8/openshell-gate
 %{buildroot}%{_bindir}/openshell --version
 %{buildroot}%{_bindir}/openshell-prover --version
 %{buildroot}%{_bindir}/openshell-gateway --version
+ln -s %{buildroot}%{_libexecdir}/%{name}/%{name}-driver-podman %{buildroot}%{_bindir}
 %{buildroot}%{_bindir}/openshell-gateway config preflight --path %{buildroot}%{_datadir}/%{name}-gateway/gateway.toml.default
+rm %{buildroot}%{_bindir}/%{name}-driver-podman
 %{buildroot}%{_bindir}/openshell-supervisor --version
 %{buildroot}%{_bindir}/openshell-sandbox --version
 # the sandbox runtime must run inside any root filesystem: no dynamic loader,
@@ -353,9 +357,12 @@ readelf -d %{buildroot}%{_bindir}/openshell-supervisor | grep -q 'NEEDED.*libc\.
 %files gateway
 %license LICENSE THIRD-PARTY-NOTICES
 %doc %{_docdir}/%{name}-gateway/
+%dir %{_libexecdir}/%{name}
 %{_bindir}/openshell-gateway
 %{_userunitdir}/%{name}-gateway.service
-%{_libexecdir}/%{name}-gateway-migrate-config
+%{_libexecdir}/%{name}/%{name}-gateway-migrate-config
+%{_libexecdir}/%{name}/%{name}-driver-podman
+%{_libexecdir}/%{name}/%{name}-driver-docker
 %dir %{_datadir}/%{name}-gateway
 %{_datadir}/%{name}-gateway/gateway.toml.default
 %{_datadir}/%{name}-gateway/gateway.toml.default.v1

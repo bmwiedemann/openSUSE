@@ -1,4 +1,78 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:17:04 UTC 2026 - Egbert Eich <eich@suse.com>
+
+- Update to version 0.1.11
+  - Upgrade notes
+    - SSH host key verification: clients now verify the sandbox
+      SSH host key on every connection and refuse connections
+      they cannot verify. Sandboxes without a published fingerprint
+      are refused until the gateway is upgraded or the sandbox
+      is stopped and started. SSH config entries from earlier
+      releases must be regenerated. Set `OPENSHELL_SSH_REQUIRE_HOST_KEY=0`
+      to connect without verification (with a warning). SSH
+      commands fail if the OpenShell config directory path contains
+      `"`, `${`, a newline or a backslash; set `XDG_CONFIG_HOME`
+      to a path without them.
+    - SSH session tokens no longer appear in OpenSSH process
+      arguments for sandbox connections, file transfers and port
+      forwards. Custom proxy commands using the old hidden `--token`
+      option must be regenerated. Older gateways keep using the
+      existing token flow.
+    - VM, Podman and Docker sandboxes now run through separate
+      driver binaries launched by the gateway and installed next
+      to it. `gateway_port` (Podman) and `guest_tls_ca` are now
+      rejected in driver tables; a legacy `gateway_port` is dropped
+      with a warning. `driver_dir` should be moved to
+      `[openshell.gateway]` (the old location is deprecated).
+      Stopping the gateway under a service manager now stops
+      sandboxes through the driver before the driver exits.
+    - A credential token endpoint with a literal `^` in its path
+      is now refused as ambiguous and must be reconfigured by its
+      owner; existing grants remain readable.
+  * Bug fixes
+    - Sandbox egress no longer fails with EIO on kernels older
+      than 6.4 (regression introduced in 0.1.10).
+    - Policy reloads and credential changes no longer close every
+      open connection; connections are re-checked against the new
+      rules and closed only if treated differently. Cached policy
+      DNS answers keep working across policy changes.
+    - `scp` and `sftp` transfers to a sandbox now finish as soon
+      as the copy is done instead of stalling 30 seconds and
+      exiting with status 74.
+    - SSH connections no longer occasionally fail with a database
+      unique-violation error due to session name collisions.
+    - Sandbox status updates from compute drivers now retry after
+      a concurrent write instead of staying stale for up to a
+      minute.
+    - Integer per-sandbox driver settings now keep their integer
+      type instead of failing to parse.
+    - The VM driver now limits how much data it extracts when
+      preparing a registry bootstrap image (10 GiB default,
+      configurable with `bootstrap_extraction_max_bytes`).
+    - The sandbox now warns when its orphan reaper cannot work
+      on kernels without `CONFIG_PROC_CHILDREN`; a crashing
+      workload launcher now stops with a clear error and detection
+      finding instead of appearing healthy.
+    - In-progress nonblocking connects are no longer logged as
+      denied network notifications, removing false warnings from
+      Node.js workloads.
+  * Features
+    - Sandbox application routes now support HTTP/2, allowing
+      native gRPC services to be exposed.
+    - Credential-expiry options now also accept ISO 8601 timestamps
+      with a UTC offset, alongside Unix epoch milliseconds and
+      RFC 3339.
+    - Shared supervisors now look up route owners on demand, so
+      their updates no longer grow with the size of the pool.
+  * Security
+    - Updated `curve25519-dalek` to 5.1.0 (RUSTSEC-2026-0620).
+- Modified features to reflect changes in compute driver
+  enablement: the k8s driver still gets built in while docker
+  and podman are built separately.
+- Fudged around the search path requirements of the gateway
+  to rescue the configuration template check.
+
+-------------------------------------------------------------------
 Mon Nov 30 07:29:10 UTC 2026 - Egbert Eich <eich@suse.com>
 
 - Enable feature `bundled-ca-roots`

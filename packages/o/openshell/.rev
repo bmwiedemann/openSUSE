@@ -96,4 +96,41 @@ in other words, it is fully portable and hardware independent.</comment>
   local certificate bundles to be passed to the supervisor.</comment>
     <requestid>1401624</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>30fc505eca702612d0e138e9f6f98f93</srcmd5>
+    <version>0.1.11</version>
+    <time>1796302608</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.1.11
+  - Upgrade notes
+    - SSH host key verification: clients now verify the sandbox
+      SSH host key on every connection and refuse connections
+      they cannot verify. Sandboxes without a published fingerprint
+      are refused until the gateway is upgraded or the sandbox
+      is stopped and started. SSH config entries from earlier
+      releases must be regenerated. Set `OPENSHELL_SSH_REQUIRE_HOST_KEY=0`
+      to connect without verification (with a warning). SSH
+      commands fail if the OpenShell config directory path contains
+      `&quot;`, `${`, a newline or a backslash; set `XDG_CONFIG_HOME`
+      to a path without them.
+    - SSH session tokens no longer appear in OpenSSH process
+      arguments for sandbox connections, file transfers and port
+      forwards. Custom proxy commands using the old hidden `--token`
+      option must be regenerated. Older gateways keep using the
+      existing token flow.
+    - VM, Podman and Docker sandboxes now run through separate
+      driver binaries launched by the gateway and installed next
+      to it. `gateway_port` (Podman) and `guest_tls_ca` are now
+      rejected in driver tables; a legacy `gateway_port` is dropped
+      with a warning. `driver_dir` should be moved to
+      `[openshell.gateway]` (the old location is deprecated).
+      Stopping the gateway under a service manager now stops
+      sandboxes through the driver before the driver exits.
+    - A credential token endpoint with a literal `^` in its path
+      is now refused as ambiguous and must be reconfigured by its
+      owner; existing grants remain readable.
+  * Bug fixes
+    - Sandbox egress no longer fails with EIO on kernels older</comment>
+    <requestid>1402469</requestid>
+  </revision>
 </revisionlist>
