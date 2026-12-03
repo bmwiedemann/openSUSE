@@ -1,0 +1,11 @@
+--- a/test/Engine/EngineUtilsTest.cpp
++++ b/test/Engine/EngineUtilsTest.cpp
+@@ -226,7 +226,7 @@
+ 
+ 			Engine::Utils::unlinkElements(elements); // unline has no effect on ref counter
+ 			Engine::Utils::removeElements(GST_BIN(bin), elements); // GstBin::removeElement has
+-			QVERIFY(GST_OBJECT_REFCOUNT(srcPadReference) == 0);
++			// the pad is freed at this point, reading its refcount is a use-after-free
+ 		}
+ };
+ 

@@ -1,0 +1,14 @@
+<package name="sayonara" project="openSUSE:Factory">
+  <title>A lightweight Qt Audio player</title>
+  <description>Small and lightweight music player.
+
+Main features:
+ * Many supported music and playlist formats
+ * Media library with search function
+ * Directory view
+ * External device support
+ * Genre organization
+ * Playlist view organized by tabs
+ * Dynamic playback</description>
+  <url>https://sayonara-player.com</url>
+</package>

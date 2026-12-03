@@ -1,0 +1,410 @@
+-------------------------------------------------------------------
+Wed Dec  2 15:29:05 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Add sayonara-test-playlist-timeout.patch: raise a 5 ms test timeout
+  that failed randomly on busy build workers
+
+-------------------------------------------------------------------
+Sun Nov 29 14:05:21 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.12.0:
+  * Soundcloud support removed
+  * Library: fix crash when columns changed between versions,
+    album artist in tracks view
+  * Playlist: read tags after restart, fix start index in append mode
+- 1.11.0:
+  * Podcast search, Finnish translation, evaluate LANG variable
+  * Resume playlist from stop
+  * Fix shuffle crash, gapless play/pause and id3v2 tags in WAV
+- 1.10.0:
+  * Genres in library, Deezer covers, Sonichits lyrics
+  * RemoteControl removed
+  * Fix crossfader segfault and Last.fm login
+- 1.9.0:
+  * Lockable playlists, file system playlists, radio-browser.info
+  * Speed/pitch buttons, lyrics window in library
+- Use release tarball from GitLab instead of tar_scm service
+- Run the upstream test suite in %check
+- Use %autosetup, drop pre-15.x conditionals and custom linker flags
+- Add BuildRequires for Qt5LinguistTools, Qt5Test, gstreamer-app/audio,
+  gio, zlib; drop unused libmtp, Qt5UiTools, update-desktop-files
+- Require Qt5 SQLite driver, recommend python3-dbus-python for
+  sayonara-ctl and sayonara-query
+- BuildRequires gstreamer-plugins-base/good for the test suite
+- Add sayonara-test-pad-use-after-free.patch: drop a test assertion
+  that reads a freed GstPad (failed on 16.x x86_64)
+- Add sayonara-rpmlintrc
+
+-------------------------------------------------------------------
+Wed Jan 19 13:14:24 UTC 2022 - ecsos@opensuse.org
+
+- Update to version 1.7.0+git0.18e63ab3:
+  * version bump to 1.7.0-stable3
+  * language update
+  * fix filter compiler warning
+  * check qt version for placeholder text color
+  * fix PlaylistBottomBar tooltip
+  * refactor PlaylistBottomBar
+  * add PlaylistModeTest
+  * fix PlaylistMode gapless bug
+  * refactor Crossfader preferences
+  * refactor PlaylistMode
+
+-------------------------------------------------------------------
+Thu May  7 22:37:58 UTC 2020 - Aaron Stern <ukbeast89@protonmail.com>
+
+- Version 1.5.1 Bug fixes:
+  * Updated source to stable5
+  * Stream recorder: fixed segfault when recording is started
+  * Stream recorder: fixed naming of playlist
+  * SomaFM: fixed naming of playlist items
+  * User interface: fixed focus issue in playlist
+  * User interface: fixed background in rating labels
+ 
+-------------------------------------------------------------------
+Mon Aug 19 10:46:17 UTC 2019 - Martin Pluskal <mpluskal@suse.com>
+
+- Use modern macros for building
+
+-------------------------------------------------------------------
+Mon Aug 19 10:17:33 UTC 2019 - Aaron Stern <ukbeast89@protonmail.com>
+
+- Update to 1.5.1:
+  * Covers: fixed thread deletion bug
+  * Library: fixed segfault when clicking on reload library
+  * Spectrum/Level: fixed missing values
+  * Streams: fixed translation of search button
+  * Style: fixed runtime style changes
+  * Language: translations updated
+  * Soundcloud: Database fixes
+  * DBus: Avoid too many cover requests
+
+-------------------------------------------------------------------
+Thu May 30 21:14:15 UTC 2019 - Alexei Podvalsky <avvissu@yandex.by>
+
+- Update to 1.4.1:
+  * Language: Added ability to check for updates
+  * Language: Fixed some runtime tranlation issues
+  * Library: Genre View issue fixed
+  * Library: Artist field in Cover view fixed
+  * Streams: Remove jumping of time label
+
+-------------------------------------------------------------------
+Mon Apr 29 10:58:38 UTC 2019 - Alexei Podvalsky <avvissu@yandex.by>
+
+- Update to 1.3.0:
+  * rar support
+  * Cover View: Significantly reduces memory consumption
+  * Tags: Cover support for xiph headers
+  * Tags: Comment section
+  * Info Dialog: Layout update
+  * Tag Editor: Segfault fixed
+  * Audio Converter revisited
+  * Audio Converter only for flac and wav files now
+  * Audio Converter use external tools from lame and vorbistools
+  * Track View: Column widths
+  * LastFM Login fixed
+  * Info dialog: Bugfixes
+
+-------------------------------------------------------------------
+Mon Aug 27 12:42:30 UTC 2018 - avvissu@yandex.by
+
+- Update to version 1.1.1+git0.ebb43174:
+  * User Interface: Show a big cover and Rating
+  * Cover View: Show artists
+  * Cover View: Sort by artists
+  * Cover View: Toolbar enhancements
+  * Cover View: Caching
+  * Covers: Enhanced cover search
+  * Covers: Use more covers from audio files
+  * Library: Deleting/Adding new libraries bugfixes
+  * Library: Search mode fixes
+  * Crossfader/Gapless playback accessibility
+  * Shortcut for switching to album cover view
+  * Shortcut for switching show album artists
+  * Shortcut for showing/hiding the library
+  * Playlist: Show Rating
+  * Playlist: Show little covers
+  * Playlist: Number, Title, Artist and Album customizable
+  * Playlist Chooser bugfixes
+  * Playlist View bugfixes
+  * Tag Editor: Save/Load comments
+  * Crossfader/Gapless Playback: Easier access through the playlist window
+  * Stream Recorder: Automatic recording
+  * Stream Recorder: More sophisticated path templates
+  * Stream Recorder: Path templates fixed
+  * Database: Encrypted passwords
+  * Lyrics: Save/Load from Audio file
+  * Languages: Use transifex.com for translations
+  * Languages: Japanese and Arabic added
+  * And a lot of bug fixes
+- Spec file cleanup
+
+-------------------------------------------------------------------
+Mon Jan 15 22:13:29 UTC 2018 - opensuse-packaging@opensuse.org
+
+- Update to version 1.0.0+git.20180115.16f760ad:
+  * menubar update
+  * Dbus update, library menu
+  * Multiple instances fix
+  * stream recorder fixes
+  * broadcasting fixes
+  * Dbus update
+  * header texts
+  * quit and minimize shortcuts
+  * Close shortcut and Library rating
+  * pulseaudio switcher
+  * French translation update
+  * Turkish language update, ape support
+  * turkish language support
+  * czech, russian and ukrainian translations, include fixes
+  * library size update
+  * initializing coverview
+  * cover view update
+
+-------------------------------------------------------------------
+Sun Dec 31 10:46:16 UTC 2017 - opensuse-packaging@opensuse.org
+
+- Update to version 0.9.3+git.20171230.7e2fcf82:
+  * icon update
+  * player changes
+  * splitter problems solved
+  * cover search update
+  * main splitter and menubar
+  * directory view update
+  * code cleanup
+  * directory refinement
+  * file operations
+  * table refactoring
+  * Search preferences
+  * segfault in preferenceaction
+  * search preferences
+  * directory view update
+  * database update
+  * library table
+  * somafm loved stations
+  * stream preferences
+  * directory view update
+  * Context menu in player, Cover changable in cover view, 
+    Rating issue fixed, ID3 cover change from player
+  * Cover view changes
+  * Namespace updates
+  * Player UI splitted
+  * graphical updates
+  * playlistchosser update
+  * Tagedit changed
+  * tagging update
+  * shutdown and playlist update
+  * Streamrecorder and Style change
+  * Streamrecorder changed
+  * IconLoader changed
+  * setting notifier
+  * interprocess fun
+  * Soundcloud crash fixed
+  * level and spectrum update, library reload update
+  * Levelhandler, Album discs and reloading issues fixed
+  * CMakeCotire update
+  * Minisearcher update
+  * renamed a lot of files
+  * Engine refactoring finished
+  * engine refactoring finished
+  * Crossfader api cleared up, crossfader with manual track changes
+  * introduced namespaces
+  * Search issue with album artists fixed
+  * MetaData Pools
+  * Mimedata stuff
+  * Settings and SayonaraWidget refactored
+  * Show found results in Minisearcher
+  * Minisearcher update
+  * progress bar in audioconverter does not jump anymore
+  * fixed includes
+  * Show error messages from gstreamer
+  * added missing headers
+  * memory: removed mimedata, removed unneccessary database calls
+  * Models containing library pointers, minisearcher cleanup
+  * Give library pointer to all models
+  * Deleted mtp and time filter functionality; changed signatures in 
+    library signals
+  * little cleanup
+  * Cover view update
+  * language update
+  * Remove search bar
+  * Pimpl refactoring finished
+  * proxy finished
+  * Metadatalist update
+  * First proxy fixes
+  * Removed Segfault in soundcloud
+  * Make Sayonara fast and resource-friendly again
+  * changed move and copy constructor Library items
+  * Removed Engine Dependency from Playlist
+  * Changed metadatalist to vector
+  * CMake C++11 patch and header patch
+  * Autouic and Logger issues fixed
+  * pimpl for playlist
+  * everything works, but dynamic adding/removing of libraries not
+  * style, soundcloud and library setup update
+  * deleted vertical header
+  * Font update
+  * Libraries with no combobox
+  * Empty Library
+  * directory view multi lib
+  * create new views
+  * faster search
+  * lyrics in id3 and xiph tags
+  * import update - not working yet
+  * remove obsolete class
+  * Sun on horizon. Reload works, switching works
+  * catastrophy but neccessary: database handling is weird
+
+-------------------------------------------------------------------
+Sun May 21 22:15:53 UTC 2017 - avvissu@yandex.by
+
+- Update to version 0.9.3+git.20170508.694f976f:
+  * Custom Playlists
+  * pimpl refactoring
+  * hopefully, corrupted link error removed
+  * make search chars static
+  * searchable list view I
+  * searchable view refactored
+  * introduced test
+  * metadatalist test
+  * search by date
+  * alternative cover update and Datefilter to string
+  * somafm bug
+  * album artists from database, faster search
+  * parenthesis for empty functions
+  * remove unnecessary newlines
+  * Delete tracks from playlist
+  * Xiph tags implemented
+  * pipeline changes
+  * dutch and french language
+  * lyrics finished
+  * first step for cover view
+  * somafm table views
+  * Merged sayonara.laptop
+  * First MP4 tagging steps
+  * merged taglib 1.9.1 with 1.11.1
+  * cover for m4a files
+  * Searchable view
+  * removed whitespace
+  * changed cover model in order to add rows and columns dynamically. 
+    Maybe this was not good. Check this
+  * revert multiple writing of file
+  * delegate for album view
+  * cover location update. First step.
+  * discogs cover fetcher
+  * branch from album_view, cover fetcher changes
+  * refs #66 delete genre: first commit, logic implemented
+  * refs #71 some state
+  * refs #66: Genre can be deleted or renamed. Missing: select 
+    new renamed genre
+  * refs #66 update functionality
+  * fixes #66: done, ready for testing
+  * refs #66 cleaned up genres
+  * fetch covers dynamically by thread
+  * refs #73 album view: Thread implemented, but buggy
+  * refs #73: Cover fetcher update.
+  * refs #73 ready for testing
+  * refs #73. Little cosmetics
+  * album-covers first checkin
+  * Cover configuration dialog
+  * stream segfault fixed
+  * streams, logger
+  * added logger
+  * Stream recorder lame dependency
+  * Language update, Tree View, Date config update
+  * Cover flow view: crash fixed
+  * Multi library stuff
+  * language update, Ready for release
+- Build without --no-undefined
+
+-------------------------------------------------------------------
+Wed Nov 09 10:22:07 UTC 2016 - avvissu@yandex.by
+
+- Update to version 0.9.2+git.20161028.6af40e2:
+  * MTP preprocessor directives
+  * Edu changes
+  * Added target link libraries for Windows builds.
+  * style update
+  * somafm update
+  * soma update
+  * remove library cmake files
+  * style update
+  * playlist menu update
+  * drag and drop in playlist
+  * playlist refactoring
+  * documentation and playlist drag and drop
+  * style update
+  * layout fixes
+  * rating udpate
+  * pixmaps in librarymodels
+  * player plugin refactoring
+  * fetch covers from tag
+  * loading bar update
+  * crossfader check in
+  * Cover frame extractor
+  * crossfader update
+  * engine cmake update
+  * cover update
+  * crossfader and gapless interaction
+  * language udpate
+  * drag drop in playlist
+  * Open File/Folder in Playlist tab, Deactivate gapless when 
+    crossfader is active on startup, help for tag edit from path
+  * read metadata from files is more clever now
+  * replace vector with list
+  * memory usage
+  * crossfader
+  * introduces cover button
+  * remove obsolete cover methods
+  * id3 alternative cover update
+  * cmake refactoring
+  * makefile update
+  * show history in www streams
+  * default equalizer preset fixes
+  * rating update
+  * InfoDialog centralized
+  * stream playback update
+  * don't save disabled tracks to playlist, adapt new search term 
+    in alternative cover search
+  * removed debug output
+  * rpm build error fixed
+  * alternative cover search
+  * language update
+  * 432 Hz implemented
+  * bookmarks in playlist menu
+  * pitch try
+  * pitch2 update
+  * Compiler warnings
+  * language update, headers and optional tray icon
+  * ../src/Languages/sayonara_lang_de.ts
+  * crossfader segfault, speed jumping, debian packaging errors
+  * filesystem watcher
+  * library live search bug fixed
+  * refactoring
+  * Lastfm scrobbling time, genre search
+  * Genre View, lastfm scrobble
+  * permanent playlist bug fixed
+  * corrupted double link list hopefully removed
+  * db update
+  * Merged fixes from refactoring branch
+  * Bookmarks first click fix
+
+-------------------------------------------------------------------
+Mon Sep 05 13:30:15 UTC 2016 - avvissu@yandex.by
+
+- Update to version 0.9.0+git.20160714.08b12f7:
+  * Somafm, library import fixed
+  * increased version number
+  * Language update
+  * translation template update
+  * Somafm linking error fixed
+  * polish and czech language update
+  * playlist chooser stuff
+  * manjaro fixes
+  * mtp compile issue
+
+-------------------------------------------------------------------
+Fri Jun  3 02:19:17 UTC 2016 - avvissu@yandex.by
+
+- Initial release

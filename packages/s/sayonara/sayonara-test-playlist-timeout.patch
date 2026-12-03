@@ -1,0 +1,11 @@
+--- a/test/Playlist/LocalPathPlaylistCreatorTest.cpp
++++ b/test/Playlist/LocalPathPlaylistCreatorTest.cpp
+@@ -170,7 +170,7 @@
+ 		{
+ 			auto spy = QSignalSpy(creator, &LocalPathPlaylistCreator::sigAllPlaylistsCreated);
+ 
+-			QVERIFY(spy.wait(5));
++			QVERIFY(spy.wait(5000));
+ 			QCOMPARE(spy.count(), 1);
+ 		}
+ 

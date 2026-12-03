@@ -1,0 +1,4 @@
+# libQt5Sql5-sqlite is the Qt SQLite driver plugin loaded at runtime
+# (QSQLITE), not a linked library. sayonara cannot open its database
+# without it.
+addFilter("explicit-lib-dependency libQt5Sql5-sqlite")
