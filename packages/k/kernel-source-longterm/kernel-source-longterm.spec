@@ -17,8 +17,8 @@
 
 
 %define srcversion 6.18
-%define patchversion 6.18.65
-%define git_commit 76fc19619f51ff0e3c16385007193b5f88c6e156
+%define patchversion 6.18.66
+%define git_commit bf724a7490b39975038a4482974be9c26e9ea515
 %define variant -longterm%{nil}
 %define gcc_package gcc
 %define gcc_compiler gcc
@@ -28,9 +28,9 @@
 %(chmod +x %_sourcedir/{guards,apply-patches,check-for-config-changes,group-source-files.pl,split-modules,modversions,kabi.pl,arch-symbols,check-module-license,splitflist,mergedep,moddep,modflist,kernel-subpackage-build})
 
 Name:           kernel-source-longterm
-Version:        6.18.65
+Version:        6.18.66
 %if 0%{?is_kotd}
-Release:        <RELEASE>.g76fc196
+Release:        <RELEASE>.gbf724a7
 %else
 Release:        0
 %endif

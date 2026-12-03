@@ -1225,4 +1225,12 @@ known issue: KMPs not yet propetly supported</comment>
     <comment>update longterm</comment>
     <requestid>1400224</requestid>
   </revision>
+  <revision rev="154" vrev="1">
+    <srcmd5>57a0f2b0cf587c16328119fc7c4956d4</srcmd5>
+    <version>6.18.66</version>
+    <time>1796302535</time>
+    <user>anag_factory</user>
+    <comment>update longterm</comment>
+    <requestid>1402294</requestid>
+  </revision>
 </revisionlist>

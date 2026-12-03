@@ -16,15 +16,15 @@
 #
 
 
-%define git_commit 76fc19619f51ff0e3c16385007193b5f88c6e156
+%define git_commit bf724a7490b39975038a4482974be9c26e9ea515
 %define variant -longterm%{nil}
 
 %include %_sourcedir/kernel-spec-macros
 
 Name:           kernel-syms-longterm
-Version:        6.18.65
+Version:        6.18.66
 %if 0%{?is_kotd}
-Release:        <RELEASE>.g76fc196
+Release:        <RELEASE>.gbf724a7
 %else
 Release:        0
 %endif
