@@ -1,4 +1,37 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:21:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.173.0:
+  * Custom status lines align left, center, right or spread across
+    the terminal width; terminal Markdown gains multiline Mermaid
+    labels, underbraces in display equations and \widetilde
+  * MCP connection sharing is now on by default, with support for
+    older local servers that require initialize first
+  * Sync/command and MCP hooks can set onFailure to block, so a
+    failed PreToolUse check stops the tool from running
+  * Administrators can block daemon updates via
+    features.daemon_updates=false; OAuth endpoints are discovered
+    automatically when config_server.oauth is omitted
+  * Sidebar previews refresh on file change; pasted image paths are
+    copied privately; Agents overview refreshes Cloud threads
+  * Task mentions fuzzy-match visible titles; running threads pick
+    up new approval requirements and Guardian policies on reload
+  * WebSocket rejection reasons surface even on stalled uploads
+- Carry codex-bump-gix-0.90.patch (upstream still at gix 0.89.0):
+  re-vendor keeps gix-commitgraph 0.42.0 (boo#1290404); licence
+  set re-derived from the new vendor tree and unchanged
+
+-------------------------------------------------------------------
+Tue Dec  1 12:23:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- CVE-2026-123533: gix-commitgraph denial of service on a crafted
+  commit-graph file (boo#1290404)
+- Re-vendor for the above: gix 0.89.0 -> 0.90.0 with its lockstep
+  gix-* siblings so the lock reaches the fixed gix-commitgraph
+  0.42.0 (codex-bump-gix-0.90.patch); licence set re-derived
+  from the new vendor tree and unchanged.
+
+-------------------------------------------------------------------
 Tue Nov 24 07:04:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.172.0:
@@ -770,4 +803,3 @@ Sun Aug 16 17:07:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 - Build with LTO off and codegen-units 16: upstream's thin LTO plus
   the distribution's -C debuginfo=2 needs 43 GB RSS in a single
   rustc, more than any build worker provides
-

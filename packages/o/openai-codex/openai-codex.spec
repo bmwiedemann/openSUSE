@@ -17,7 +17,7 @@
 
 
 Name:           openai-codex
-Version:        0.172.0
+Version:        0.173.0
 Release:        0
 Summary:        OpenAI Codex coding agent for the terminal
 # Legal-Review-Notice: upstream codex is Apache-2.0. Everything after that
@@ -142,6 +142,12 @@ Summary:        OpenAI Codex coding agent for the terminal
 #   1.1.0, second der/pem-rfc7468 copies): tag unchanged by this bump.
 # - Newly linked webpki-root-certs is CDLA-Permissive-2.0, already
 #   carried; gix-commitgraph stays 0.41.0 (boo#1290404 still open).
+# - 0.173.0: 803 third-party crates in the codex-cli closure (802
+#   tallied, aws-lc-sys itemised separately as before).
+# - Tally Apache-2.0 561, MIT 181, Unicode-3.0 20, MPL-2.0 12, ISC 7,
+#   BSD-3-Clause 9, Zlib 5, 0BSD 2, rest as before: tag unchanged.
+# - v8/bindgen/protoc/diplomat strays stay out via Patch0; gix 0.90.0
+#   carry-forward keeps commitgraph 0.42.0 (boo#1290404 fixed).
 License:        Apache-2.0 AND MIT AND Unicode-3.0 AND MPL-2.0 AND ISC AND BSD-3-Clause AND Zlib AND BSD-2-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND bzip2-1.0.6 AND 0BSD
 URL:            https://github.com/openai/codex
 Source0:        https://github.com/openai/codex/archive/refs/tags/rust-v%{version}.tar.gz#/codex-rust-v%{version}.tar.gz
@@ -166,6 +172,8 @@ Patch1:         codex-no-startup-update-check.patch
 Patch2:         codex-system-libzstd.patch
 # PATCH-FIX-OPENSUSE codex-disable-daemon-auto-update.patch mpluskal@suse.com -- distribution policy: the managed daemon must not replace the packaged binary with an upstream download
 Patch3:         codex-disable-daemon-auto-update.patch
+# PATCH-FIX-OPENSUSE codex-bump-gix-0.90.patch mpluskal@suse.com -- bump gix 0.89.0 -> 0.90.0 so the lock reaches the fixed gix-commitgraph 0.42.0 (boo#1290404)
+Patch4:         codex-bump-gix-0.90.patch
 BuildRequires:  cargo
 BuildRequires:  cargo-packaging >= 1.2.0
 BuildRequires:  cmake

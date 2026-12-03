@@ -1,0 +1,24 @@
+From: Martin Pluskal <mpluskal@suse.com>
+Subject: Bump gix 0.89.0 -> 0.90.0 for the gix-commitgraph security fix
+
+gix-commitgraph below 0.42.0 parses commit-graph files unsafely:
+a crafted commit-graph can denial-of-service the reader
+(CVE-2026-123533) (boo#1290404).  gix pins its gix-commitgraph in
+lockstep (0.89.0 wants ^0.41.0, 0.90.0 wants ^0.42.0), so the
+manifest has to move for the lockfile to reach the fixed
+gix-commitgraph 0.42.0.  The matching Cargo.lock ships inside
+vendor.tar.zst.
+
+Downstream security backport, not suitable for upstream submission.
+
+--- a/codex-rs/Cargo.toml
++++ b/codex-rs/Cargo.toml
+@@ -402,7 +402,7 @@
+ flate2 = "1.1.8"
+ futures = { version = "0.3", default-features = false }
+ gethostname = "1.1.0"
+-gix = { version = "0.89.0", default-features = false, features = ["sha1"] }
++gix = { version = "0.90.0", default-features = false, features = ["sha1"] }
+ gix-url = "0.40.0"
+ glob = "0.3"
+ globset = "0.4"

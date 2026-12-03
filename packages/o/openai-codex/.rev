@@ -597,4 +597,12 @@ Fixes the OOM that declined 0.157.0: the 16 GB x86_64 workers are too small for 
     <comment>Update openai-codex to 0.172.0: thread links, task-group navigation, Bedrock setup, gRPC code mode.</comment>
     <requestid>1400275</requestid>
   </revision>
+  <revision rev="30" vrev="1">
+    <srcmd5>e40c71eb877aa3b22471e2001fc469a8</srcmd5>
+    <version>0.173.0</version>
+    <time>1796316150</time>
+    <user>anag_factory</user>
+    <comment>Update openai-codex to 0.173.0.</comment>
+    <requestid>1402696</requestid>
+  </revision>
 </revisionlist>
