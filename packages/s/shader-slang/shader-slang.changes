@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec  3 03:36:00 UTC 2026 - Joshua Gagen <joshuagagen@gmail.com>
+
+- Move runtime-loaded libslang-glsl-module and libslang-glslang
+  from -devel to the library package; slangc segfaults without
+  them since source embedding was dropped (boo#1292945)
+
+-------------------------------------------------------------------
 Tue Sep 29 09:16:18 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2026.18.3

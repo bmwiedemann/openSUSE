@@ -7,4 +7,14 @@
     <comment></comment>
     <requestid>1384666</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>60d64313e8c2f301e3208d9c6f0bf443</srcmd5>
+    <version>2026.18.3</version>
+    <time>1796302751</time>
+    <user>anag_factory</user>
+    <comment>- Move runtime-loaded libslang-glsl-module and libslang-glslang
+  from -devel to the library package; slangc segfaults without
+  them since source embedding was dropped (boo#1292945)</comment>
+    <requestid>1402645</requestid>
+  </revision>
 </revisionlist>

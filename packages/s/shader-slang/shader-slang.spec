@@ -33,7 +33,7 @@ BuildRequires:  dos2unix
 BuildRequires:  fast_float-devel
 BuildRequires:  glslang-devel
 BuildRequires:  pkg-config
-BuildRequires:  spirv-headers
+BuildRequires:  spirv-headers >= 1.6.4+sdk350
 BuildRequires:  spirv-tools
 BuildRequires:  vulkan-headers
 BuildRequires:  cmake(unordered_dense)
@@ -135,10 +135,14 @@ rm -fv "$b/%_bindir/gfx.slang" "$b/%_bindir/slang.slang"
 
 %files -n %lname
 %_libdir/lib*.so.*
+%_libdir/libslang-glsl-module-%version.so
+%_libdir/libslang-glslang-%version.so
 
 %files devel
 %_includedir/slang*
 %_libdir/*.so
+%exclude %_libdir/libslang-glsl-module-%version.so
+%exclude %_libdir/libslang-glslang-%version.so
 %_libdir/cmake/
 %_libdir/pkgconfig/*.pc
 %_libdir/slang-standard*
