@@ -358,4 +358,13 @@ one warning is a pre-existing hidden-file entry present in 0.36.0 too.</comment>
     <comment>Update comfyui to 0.46.0: LTX AlphaGen nodes, Qwen3-1.7B, router moves, VRAM fix.</comment>
     <requestid>1399706</requestid>
   </revision>
+  <revision rev="19" vrev="1">
+    <srcmd5>58e0d2867e9f364907e4dd27f267226a</srcmd5>
+    <version>0.47.0</version>
+    <time>1796302745</time>
+    <user>anag_factory</user>
+    <comment>Update comfyui to 0.47.0.
+- Stage with sr#1402625 (frontend-package).</comment>
+    <requestid>1402626</requestid>
+  </revision>
 </revisionlist>

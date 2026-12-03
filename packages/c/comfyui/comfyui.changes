@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:11:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.47.0:
+  * New nodes: ModelMergeMiniMaxH3, Smart UV (Tripo),
+    Ideogram 4.6, MAGI-2 and Hunyuan3D 3.6 3D nodes,
+    Gemini Decision and ChatGPT V2 nodes, Seed Audio 1.5,
+    SFX v3; streaming text previews in TextGenerateV2
+  * SPZ v4 support in File3DToSplat; w3/w5 quantization
+    formats; wavelet method for Transfer Color
+  * Memory: lower Flux activation memory for UltraTex
+    sequences; VBAR pins released on failed module cast
+  * Fixes: Wan 2.2 VAE strips on MPS, Video Deflicker warp
+    on MPS, missing custom-nodes dirs no longer crash
+    startup, Marigold V2 blueprint sampling, EXIF rotation
+  * Regression test for the CVE-2024-12882 model-download
+    SSRF fix
+  * Track upstream dependency floors: frontend-package
+    1.59.15, embedded-docs 0.5.18, comfy-kitchen 0.2.42,
+    av 17.1.0 (templates floor stays 0.11.111: Factory
+    ships 0.11.118, below the new 0.11.123 pin)
+  * Updates in 0.46.1, 0.46.2, 0.46.3 and 0.46.4 (partner
+    nodes and workflow-template updates, no separate
+    release notes)
+  * Many more fixes and improvements; see upstream release
+    notes for the full list
+- Both patches still apply against the new sources
+
+-------------------------------------------------------------------
 Sat Nov 21 07:09:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.46.0:
@@ -399,4 +427,3 @@ Fri Aug 21 09:01:47 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
     $XDG_DATA_HOME/comfyui (or ~/.local/share/comfyui)
   * Already includes the 0.28.0 security fixes:
     CVE-2026-56670, CVE-2026-56671, CVE-2026-56672, CVE-2026-56673
-
