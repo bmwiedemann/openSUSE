@@ -4740,4 +4740,12 @@ Use SUSE- proprietary prefix until SPDX upstream accepts ImageMagick as license 
     <comment>[bsc#1289692], CVE-2026-123273</comment>
     <requestid>1396495</requestid>
   </revision>
+  <revision rev="359" vrev="1">
+    <srcmd5>9ae530d4bfaa1e279b8a66c8c7784b44</srcmd5>
+    <version>7.1.2.36</version>
+    <time>1796302569</time>
+    <user>anag_factory</user>
+    <comment>[bsc#1292857], [bsc#1292858], [bsc#1292859], [bsc#1292861], [bsc#1292863], [bsc#1292864], [bsc#1292865], [bsc#1292866], [bsc#1292867], [bsc#1292868], [bsc#1292869], [bsc#1292870], [bsc#1292871], [bsc#1292872], [bsc#1292873], [bsc#1292874], [bsc#1292876], [bsc#1292878], [bsc#1292879], [bsc#1292880], [bsc#1292881], [bsc#1292882], [bsc#1292883], [bsc#1292885], [bsc#1292886], [bsc#1292887], [bsc#1292889], CVE-2026-140351, CVE-2026-140352, CVE-2026-140353, CVE-2026-140354, CVE-2026-140355, CVE-2026-140356, CVE-2026-140357, CVE-2026-140358, CVE-2026-140359, CVE-2026-140360, CVE-2026-140361, CVE-2026-140362, CVE-2026-140363, CVE-2026-140364, CVE-2026-140366, CVE-2026-140367, CVE-2026-140368, CVE-2026-140369, CVE-2026-140370, CVE-2026-140371, CVE-2026-140372, CVE-2026-140373, CVE-2026-140374, CVE-2026-140375, CVE-2026-140376, CVE-2026-140377, CVE-2026-140378</comment>
+    <requestid>1402492</requestid>
+  </revision>
 </revisionlist>

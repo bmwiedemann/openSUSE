@@ -21,7 +21,7 @@
 %define debug_build    0
 %define asan_build     0
 %define mfr_version    7.1.2
-%define mfr_revision   35
+%define mfr_revision   36
 %define quantum_depth  16
 %define source_version %{mfr_version}-%{mfr_revision}
 %define clibver        10
@@ -59,9 +59,6 @@ Patch1:         ImageMagick-configuration-SUSE.patch
 # library installation
 Patch2:         ImageMagick-library-installable-in-parallel.patch
 Patch3:         ImageMagick-s390x-disable-tests.patch
-# 16-bit samples byte-swapped in PNG->TIFF [bsc#1282560]
-# https://github.com/ImageMagick/ImageMagick/issues/9095
-Patch4:         ImageMagick-tiff-correct-endianess.patch
 
 BuildRequires:  chrpath
 BuildRequires:  dejavu-fonts

@@ -1,7 +1,7 @@
-Index: ImageMagick-7.1.2-35/config/policy-SUSE.xml
+Index: ImageMagick-7.1.2-36/config/policy-SUSE.xml
 ===================================================================
---- ImageMagick-7.1.2-35.orig/config/policy-SUSE.xml
-+++ ImageMagick-7.1.2-35/config/policy-SUSE.xml
+--- ImageMagick-7.1.2-36.orig/config/policy-SUSE.xml
++++ ImageMagick-7.1.2-36/config/policy-SUSE.xml
 @@ -64,7 +64,7 @@
    <policy domain="resource" name="disk" value="2GiB"/>
  
@@ -27,13 +27,17 @@ Index: ImageMagick-7.1.2-35/config/policy-SUSE.xml
  
    <!-- Prevent access to file descriptors. -->
    <policy domain="path" rights="none" pattern="[Ff][Dd\]:*"/>
-@@ -139,6 +139,22 @@
+@@ -142,9 +142,26 @@
  
    <!-- Fail if the target path is a symbolic link. -->
    <policy domain="system" name="symlink"
 -          rights="none" pattern="follow"/>
 +          rights="read" pattern="follow"/>
  
+   <!-- Treat filenames with percent signs (%) as plain text rather than
+        formatting placeholders. -->
+   <policy domain="system" name="filename:literal" value="true"/>
++
 +  <!-- Disable insecure coders by default -->
 +  <policy domain="coder" rights="none" pattern="EPHEMERAL" />
 +  <policy domain="coder" rights="none" pattern="URL" />

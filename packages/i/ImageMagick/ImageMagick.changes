@@ -1,4 +1,57 @@
 -------------------------------------------------------------------
+Mon Nov 23 07:29:10 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- version update to 7.1.2.36
+  * MagickCore: tile the vertical resize filter #9094
+  * Bump the codeql-action group across 1 directory with 3 updates #9114
+  * Fix ScaleQuantumToAny() mapping every positive sample to full range in HDRI builds #9112
+  * Fix signed/unsigned comparison in ReadLibRawProfiles() that breaks the Windows build #9113
+  * Clip out-of-gamut colors in ConvertXYZToRGB() instead of shifting all channels #9109
+  * Never decode a JPEG smaller than the jpeg:size hint #9110
+  * map indexed pixels to colormap colors in ReadASEImage #9105
+  * Remove -support from the magick usage text, magick does not accept it #9106
+  * clamp ScaleQuantumToAny at 64-bit depth in non-HDRI builds #9101
+  * Parse SVG path arc flags as single digits #9096
+  * Slide the StatisticImage neighborhood along each row #9085
+  * escape mvg comment token in WriteSVGImage #9086
+  * reject negative thumbnail length in WriteTHUMBNAILImage #9087
+  * terminate the xcf magic buffer before reading the version #9088
+  * MagickCore: do not clip new resize rows against uninitialized memory #9083
+  * Parse SVG path arc flags as single digits (#9096) #9092
+- modified patches
+  * ImageMagick-configuration-SUSE.patch (refreshed)
+  * ImageMagick-library-installable-in-parallel.patch (refreshed)
+- deleted patches
+  * ImageMagick-tiff-correct-endianess.patch (upstreamed)
+- fixes CVE-2026-140351 [bsc#1292857]
+        CVE-2026-140352 [bsc#1292858]
+        CVE-2026-140353 [bsc#1292859]
+        CVE-2026-140354 [bsc#1292861]
+        CVE-2026-140355 [bsc#1292863]
+        CVE-2026-140356 [bsc#1292864]
+        CVE-2026-140357 [bsc#1292865]
+        CVE-2026-140358 [bsc#1292866]
+        CVE-2026-140359 [bsc#1292867]
+        CVE-2026-140360 [bsc#1292868]
+        CVE-2026-140361 [bsc#1292869]
+        CVE-2026-140362 [bsc#1292870]
+        CVE-2026-140363 [bsc#1292871]
+        CVE-2026-140364 [bsc#1292872]
+        CVE-2026-140366 [bsc#1292873]
+        CVE-2026-140367 [bsc#1292874]
+        CVE-2026-140368 [bsc#1292876]
+        CVE-2026-140369 [bsc#1292878]
+        CVE-2026-140370 [bsc#1292879]
+        CVE-2026-140371 [bsc#1292880]
+        CVE-2026-140372 [bsc#1292881]
+        CVE-2026-140373 [bsc#1292882]
+        CVE-2026-140374 [bsc#1292883]
+        CVE-2026-140375 [bsc#1292885]
+        CVE-2026-140376 [bsc#1292886]
+        CVE-2026-140377 [bsc#1292887]
+        CVE-2026-140378 [bsc#1292889]
+
+-------------------------------------------------------------------
 Wed Nov  4 13:50:48 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - added patches [bsc#1282560]
@@ -109,6 +162,26 @@ Tue Nov  3 10:12:10 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
   * Updated configure. 9ec53fd
   * Updated the dependencies. acaf7e4
 - fixes CVE-2026-123273 [bsc#1289692]
+        CVE-2026-130651 [bsc#1291003]
+        CVE-2026-130652 [bsc#1291006]
+        CVE-2026-130653 [bsc#1291024]
+        CVE-2026-130654 [bsc#1291025]
+        CVE-2026-130655 [bsc#1291026]
+        CVE-2026-130656 [bsc#1291027]
+        CVE-2026-130657 [bsc#1291032]
+        CVE-2026-130658 [bsc#1291034]
+        CVE-2026-130659 [bsc#1291036]
+        CVE-2026-130660 [bsc#1291037]
+        CVE-2026-130661 [bsc#1291038]
+        CVE-2026-130662 [bsc#1291040]
+        CVE-2026-130663 [bsc#1291041]
+        CVE-2026-130664 [bsc#1291043]
+        CVE-2026-130665 [bsc#1291044]
+        CVE-2026-130666 [bsc#1291046]
+        CVE-2026-130667 [bsc#1291058]
+        CVE-2026-130668 [bsc#1291059]
+        CVE-2026-130669 [bsc#1291060]
+        CVE-2026-130670 [bsc#1291061]
 
 -------------------------------------------------------------------
 Fri Oct 16 17:57:14 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
