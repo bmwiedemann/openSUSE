@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:10:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.149:
+  * Adds 3 workflow JSONs: ByteDance OmniHuman 2.0 talking
+    avatar, VEED Fabric H3 talking photo and Bria Upscale
+    Exact, plus refreshed locale indexes and an updated
+    seedvr2 upscale workflow
+- Spec cleanup: use braced %{python_files}
+
+-------------------------------------------------------------------
 Tue Dec  1 10:50:56 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.148 (templates grow 716 to 735, crosses
@@ -479,4 +489,3 @@ Fri Aug 21 08:51:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package (version 0.1.50): workflow template JSON
   definitions for the ComfyUI template picker.
-
