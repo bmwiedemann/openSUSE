@@ -729,4 +729,14 @@
   tailscale SSH. (forwarded request 1397801 from fcrozat)</comment>
     <requestid>1397812</requestid>
   </revision>
+  <revision rev="63" vrev="2">
+    <srcmd5>9de97d9e1f5e7986a894fcd5a503d6c8</srcmd5>
+    <version>1.104.7</version>
+    <time>1796307329</time>
+    <user>anag_factory</user>
+    <comment>- Drop PrivateDevice from tailscaled.service, it is causing
+  issue with tailscale SSH in the event users need to access
+  specific devices for administrative tasks for instance. (forwarded request 1402402 from fcrozat)</comment>
+    <requestid>1402699</requestid>
+  </revision>
 </revisionlist>

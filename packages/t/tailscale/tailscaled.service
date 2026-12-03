@@ -18,7 +18,6 @@ CacheDirectory=tailscale
 CacheDirectoryMode=0750
 Type=notify
 # https://en.opensuse.org/openSUSE:Security_Features#Systemd_hardening_effort
-PrivateDevices=true
 ProtectClock=true
 ProtectControlGroups=true
 ProtectHostname=true

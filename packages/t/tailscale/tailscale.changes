@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 12:51:56 UTC 2026 - Frederic Crozat <fcrozat@suse.com>
+
+- Drop PrivateDevice from tailscaled.service, it is causing
+  issue with tailscale SSH in the event users need to access
+  specific devices for administrative tasks for instance.
+
+-------------------------------------------------------------------
 Sun Nov 15 21:34:11 UTC 2026 - Frederic Crozat <fcrozat@suse.com>
 
 - Drop ProtectHome from tailscaled.service, it is breaking
