@@ -1495,6 +1495,7 @@ unsorted:
   - bind-modules-sqlite3 
   - bindfs 
   - bing 
+  - bino 
   - binsider 
   - binutils-devel 
   - binutils-devel-32bit 
@@ -1523,8 +1524,6 @@ unsorted:
   - bitmap 
   - bitstream-vera-fonts 
   - bittwist 
-  - bitwarden 
-  - bitwarden-sdk-internal 
   - bitwise 
   - bk 
   - bkcrack 
@@ -11536,7 +11535,7 @@ unsorted:
   - libXxf86vm-devel 
   - libXxf86vm-devel-32bit 
   - libXxf86vm1-32bit 
-  - libYODA-2_1_4 
+  - libYODA-2_1_5 
   - libZXing4-32bit 
   - liba2ps1 
   - liba52-0-32bit 
@@ -11722,10 +11721,6 @@ unsorted:
   - libada16-32bit 
   - libada7 
   - libada7-32bit 
-  - libadapta-1-0 
-  - libadapta-devel 
-  - libadapta-docs 
-  - libadapta-lang 
   - libaddrxlat-devel 
   - libaddrxlat3 
   - libadios2-2_12 
@@ -19938,7 +19933,6 @@ unsorted:
   - noctalia-greeter 
   - noctalia-qs 
   - noctalia-shell 
-  - nodejs-bitwarden-sdk-internal 
   - nodejs-common 
   - nodejs-default 
   - nodejs-devel-default 
@@ -20836,8 +20830,6 @@ unsorted:
   - opus-tools 
   - opusfile-devel 
   - oqs-provider 
-  - orage 
-  - orage-lang 
   - oras 
   - oras-bash-completion 
   - oras-fish-completion 
@@ -23138,8 +23130,6 @@ unsorted:
   - plasma6-keyboard-kcm 
   - plasma6-kup 
   - plasma6-kup-lang 
-  - plasma6-login-manager 
-  - plasma6-login-manager-kcm 
   - plasma6-mobile 
   - plasma6-mobile-lang 
   - plasma6-nano 
@@ -27677,6 +27667,7 @@ unsorted:
   - python313-sambacc 
   - python313-samplerate 
   - python313-sane 
+  - python313-sangfor-scp 
   - python313-sarge 
   - python313-sarif-om 
   - python313-sat-search 
@@ -31841,6 +31832,7 @@ unsorted:
   - python314-sambacc 
   - python314-samplerate 
   - python314-sane 
+  - python314-sangfor-scp 
   - python314-sarge 
   - python314-sarif-om 
   - python314-sat-search 
@@ -34769,17 +34761,17 @@ unsorted:
   - soapy-remote-server 
   - soapy-sdr 
   - soapy-sdr-devel 
-  - soapysdr0.8-3-module-airspyhf 
-  - soapysdr0.8-3-module-audio 
-  - soapysdr0.8-3-module-fcdpp 
-  - soapysdr0.8-3-module-plutosdr 
-  - soapysdr0.8-3-module-redpitaya 
   - soapysdr0.9-module-airspy 
+  - soapysdr0.9-module-airspyhf 
+  - soapysdr0.9-module-audio 
   - soapysdr0.9-module-bladerf 
+  - soapysdr0.9-module-fcdpp 
   - soapysdr0.9-module-hackrf 
   - soapysdr0.9-module-lms7 
   - soapysdr0.9-module-mirisdr 
   - soapysdr0.9-module-osmosdr 
+  - soapysdr0.9-module-plutosdr 
+  - soapysdr0.9-module-redpitaya 
   - soapysdr0.9-module-remote 
   - soapysdr0.9-module-rtlsdr 
   - soapysdr0.9-module-uhd 
@@ -46128,7 +46120,6 @@ unsorted:
   - txnupd-maintenance-tools 
   - txt2man 
   - typelib-1_0-Accounts-1_0 
-  - typelib-1_0-Adap-1 
   - typelib-1_0-AppStream-1.0 
   - typelib-1_0-AppStream-compose-1.0 
   - typelib-1_0-AppStreamGlib-1_0 
@@ -47436,8 +47427,6 @@ unsorted:
   - xfburn-lang 
   - xfce4-battery-plugin 
   - xfce4-battery-plugin-lang 
-  - xfce4-datetime-plugin 
-  - xfce4-datetime-plugin-lang 
   - xfce4-dev-tools 
   - xfce4-notifyd-branding-upstream 
   - xfce4-notifyd-theme-adapta 
@@ -48044,6 +48033,7 @@ unsorted:
   - zsh 
   - zsh-htmldoc 
   - zsh-sh 
+  - zsnes 
   - zstd-gzip 
   - zstd-jni 
   - zstd-jni-javadoc 
