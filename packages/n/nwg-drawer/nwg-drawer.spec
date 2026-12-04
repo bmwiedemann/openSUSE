@@ -17,7 +17,7 @@
 
 
 Name:           nwg-drawer
-Version:        0.7.5
+Version:        0.7.6
 Release:        0
 Summary:        Wlroots application drawer
 License:        MIT
