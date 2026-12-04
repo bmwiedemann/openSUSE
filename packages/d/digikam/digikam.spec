@@ -16,14 +16,14 @@
 #
 
 
-%define kf6_version 6.0.0
-%define qt6_version 6.4.0
+%define kf6_version 6.5.0
+%define qt6_version 6.5.0
 
-%define soversion 9_1_0
+%define soversion 9_2_0
 %bcond_without released
 %bcond_with    apidocs
 Name:           digikam
-Version:        9.1.0
+Version:        9.2.0
 Release:        0
 Summary:        A KDE Photo Manager
 License:        GPL-2.0-or-later
@@ -33,6 +33,8 @@ Source0:        https://download.kde.org/stable/digikam/%{version}/digiKam-%{ver
 Source1:        https://download.kde.org/stable/digikam/%{version}/digiKam-%{version}.tar.xz.sig
 Source2:        digikam.keyring
 %endif
+# PATCH-FIX-UPSTREAM digikam-fix-cmake-typos.patch - https://invent.kde.org/graphics/digikam/-/commit/6746eb55c917a6e2483f0d5a451f9bd4209af709
+Patch0:         digikam-fix-cmake-typos.patch
 BuildRequires:  bison
 BuildRequires:  fdupes
 BuildRequires:  flex
@@ -60,6 +62,7 @@ BuildRequires:  cmake(KF6Service) >= %{kf6_version}
 BuildRequires:  cmake(KF6Solid) >= %{kf6_version}
 BuildRequires:  cmake(KF6Sonnet) >= %{kf6_version}
 BuildRequires:  cmake(KF6ThreadWeaver) >= %{kf6_version}
+BuildRequires:  cmake(KF6Wallet) >= %{kf6_version}
 BuildRequires:  cmake(KF6WindowSystem) >= %{kf6_version}
 BuildRequires:  cmake(KF6XmlGui) >= %{kf6_version}
 BuildRequires:  cmake(KPim6Akonadi)
@@ -172,24 +175,13 @@ The main digikam libraries that are being shared between showfoto and digikam
 %lang_package
 
 %prep
-%setup -q -n digikam-%{version}
+%autosetup -p1
 
 %build
 %cmake_kf6 \
-  -DBUILD_WITH_QT6:BOOL=TRUE \
   -DENABLE_AKONADICONTACTSUPPORT:BOOL=TRUE \
   -DENABLE_APPSTYLES:BOOL=TRUE \
-  -DENABLE_KFILEMETADATASUPPORT:BOOL=TRUE \
-  -DENABLE_MEDIAPLAYER:BOOL=TRUE \
-  -DSSE3_FOUND:BOOL=FALSE \
-  -DSSE4_1_FOUND:BOOL=FALSE \
-  -DSSE4_2_FOUND:BOOL=FALSE \
-  -DSSSE3_FOUND:BOOL=FALSE \
-%ifarch x86_64 %{?x86_64}
-  -DSSE2_FOUND:BOOL=TRUE
-%else
-  -DSSE2_FOUND:BOOL=FALSE
-%endif
+  -DENABLE_KFILEMETADATASUPPORT:BOOL=TRUE
 
 %kf6_build
 
