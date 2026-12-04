@@ -86,6 +86,11 @@ babl is a dynamic, any to any, pixel format translation library.
 %install
 %meson_install
 
+%check
+%if 0%{?suse_version} > 1500
+%meson_test
+%endif
+
 %post -n libbabl-0_1-0 -p /sbin/ldconfig
 %postun -n libbabl-0_1-0 -p /sbin/ldconfig
 
