@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Wed Dec  2 12:44:41 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Update to version 2.0.4
+  * Fixed `fail_msg()` and `cm_print_error()` failing to build with GCC in
+    strict ISO C modes (`-std=c99`, `-std=c11`) when called without variadic
+    arguments, a regression introduced in 2.0.3
+
+-------------------------------------------------------------------
+Tue Dec  1 09:07:25 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Update to version 2.0.3
+  * The `count` argument of functions that accept `EXPECT_*` values is now
+    signed
+  * Replaced obsolete `CMAKE_COMPILER_IS_GNUCC` with `CMAKE_C_COMPILER_ID`
+  * Added `-Wsign-conversion` to the `PICKY_DEVELOPER` build mode
+  * Fixed crash in `assert_string_equal()` and `assert_string_not_equal()`
+    when passed `NULL`; they now report a test failure (#118)
+  * Fixed access attribute with GCC 10 (#115)
+  * Fixed `-Werror` build failures:
+    - Clang 17+ warning about the GNU `##__VA_ARGS__` extension in
+      `fail_msg()` and `cm_print_error()`
+    - Clang `_Generic` C11 extension warning caused by glibc's `strstr()`
+      and `strchr()` macros in C99 builds
+    - GCC `-Wclobbered` warning in `cmocka_run_one_test_or_fixture()`
+  * Fixed `-Wsign-conversion` warnings in the library, including on 32-bit
+    x86 where `__LINE__` is now kept as `size_t` and printed with `%zu`
+  * Fixed another typo in `CMOCKA_DISABLE_DEPRECATION_WARNINGS`
+
+-------------------------------------------------------------------
 Tue Jan 13 06:56:03 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
 
 - Update to version 2.0.2

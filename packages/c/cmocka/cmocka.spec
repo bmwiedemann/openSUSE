@@ -24,7 +24,7 @@
 %endif
 
 Name:           cmocka
-Version:        2.0.2
+Version:        2.0.4
 Release:        0
 Summary:        Lightweight library to simplify and generalize unit tests for C
 License:        Apache-2.0
