@@ -1,7 +1,7 @@
 #
 # spec file for package mint-y-icon-theme
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,7 +18,7 @@
 
 %define _name   Mint-Y
 Name:           mint-y-icon-theme
-Version:        1.8.3
+Version:        1.9.8
 Release:        0
 Summary:        Mint-Y icon theme
 License:        CC-BY-SA-4.0 AND GPL-3.0-or-later
