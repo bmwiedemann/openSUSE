@@ -87,4 +87,12 @@
     padding to Z bytes' (harmless but annoying, #951) (forwarded request 1303325 from munix9)</comment>
     <requestid>1303385</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>5c3581cb305485dbe5a048b39b13006a</srcmd5>
+    <version>2.7.0</version>
+    <time>1796394311</time>
+    <user>anag_factory</user>
+    <comment>- Update gocryptfs.keyring (forwarded request 1402840 from munix9)</comment>
+    <requestid>1402841</requestid>
+  </revision>
 </revisionlist>

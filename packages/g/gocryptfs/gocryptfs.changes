@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Thu Dec  3 18:20:07 UTC 2026 - munix9@googlemail.com
+
+- Update gocryptfs.keyring
+
+-------------------------------------------------------------------
+Thu Dec  3 16:33:54 UTC 2026 - munix9@googlemail.com
+
+- Update to version 2.7.0:
+  * -sharedstorage: use byte-range locks to make concurrent access
+    from multiple mounts safe (#754, #56)
+  * MacOS: normalize Unicode file names in forward mode (store as
+    NFC, present as NFD) (#850, #992)
+  * Fix data corruption (EIO on all later operations) when a file
+    was truncated through node.Setattr while another handle had it
+    open (#1024)
+  * Fix permission denied when copying a read-only directory (#964)
+  * Use READDIR instead of READDIRPLUS by default for faster
+    directory listings, add -readdirplus flag to get the old
+    behavior (5b2881e7)
+  * Add -noxattr flag which ignores all xattr operations (#987)
+  * Expose file birth time via statx (Linux 6.6+) (#868)
+  * -reverse: add xattr support (#827)
+  * -reverse: fix gocryptfs.longname.*.name files missing with
+    some -exclude patterns (#686)
+  * -reverse: hide custom -config file located inside CIPHERDIR (#1009)
+  * Add basic FreeBSD support (4fa21dcb)
+
+- Disable '-buildmode=pie' on the ppc64 and ppc64le archs
+
+-------------------------------------------------------------------
 Tue Sep  9 09:30:27 UTC 2025 - munix9@googlemail.com
 
 - Update to version 2.6.1:

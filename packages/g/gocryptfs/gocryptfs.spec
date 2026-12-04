@@ -28,7 +28,7 @@
 %endif
 
 Name:           gocryptfs
-Version:        2.6.1
+Version:        2.7.0
 Release:        0
 Summary:        Encrypted overlay filesystem written in Go
 License:        MIT
@@ -71,7 +71,12 @@ This package contains the documentation files for gocryptfs.
 %autosetup -n %{name}_v%{version}_src-deps -p1
 
 %build
-export GOFLAGS="-mod=vendor -buildmode=pie -trimpath"
+%ifarch ppc64 ppc64le
+BUILDMOD=""
+%else
+BUILDMOD="-buildmode=pie"
+%endif
+export GOFLAGS="-mod=vendor $BUILDMOD -trimpath"
 ./build.bash
 
 %install
