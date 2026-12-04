@@ -19,7 +19,7 @@
 
 %global majorversion 2
 %global minorversion 15
-%global patchversion 2
+%global patchversion 4
 %global majorminorversion %{majorversion}.%{minorversion}
 %global nsversion %{majorversion}.0
 
@@ -37,8 +37,6 @@ License:        MIT
 Group:          System/Packages
 URL:            https://github.com/fedora-modularity/libmodulemd
 Source0:        %{url}/releases/download/%{libmodulemd_version}/modulemd-%{libmodulemd_version}.tar.xz
-Patch0:         https://github.com/fedora-modularity/libmodulemd/commit/89d4afb3.patch
-Patch1:         https://github.com/fedora-modularity/libmodulemd/commit/e33ecf1c.patch
 
 BuildRequires:  %{python_module gobject}
 BuildRequires:  gcc
