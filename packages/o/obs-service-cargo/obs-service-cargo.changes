@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec  3 21:23:45 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Add Requires: zstd: cargo_vendor needs the zstd tool to read
+  .tar.zst tarballs; the package only pulled in libzstd.
+
+-------------------------------------------------------------------
 Tue Nov 17 12:25:32 UTC 2026 - Soc Virnyl Estela <uncomfyhalomacro@opensuse.org>
 
 - Update to version 7.3.0:

@@ -33,6 +33,7 @@ BuildRequires:  pkgconfig(openssl)
 # Version with fixed vendor filterer
 Requires:       cargo-vendor-filterer >= 0.5.16
 Requires:       (cargo or rustup)
+Requires:       zstd
 # At 0.6.0, vendor was introduced so we obsolete versions before that
 Conflicts:      obs-service-cargo_vendor
 Obsoletes:      obs-service-cargo_vendor
