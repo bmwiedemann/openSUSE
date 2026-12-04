@@ -27,6 +27,7 @@ Source:         https://download.gnome.org/sources/libgsf/1.14/%{name}-%{version
 
 BuildRequires:  intltool
 BuildRequires:  libbz2-devel
+BuildRequires:  perl(XML::Parser)
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(gdk-pixbuf-2.0)
 BuildRequires:  pkgconfig(gio-2.0) >= 2.26.0
@@ -34,6 +35,8 @@ BuildRequires:  pkgconfig(glib-2.0) >= 2.26.0
 BuildRequires:  pkgconfig(gobject-2.0) >= 2.26.0
 BuildRequires:  pkgconfig(gobject-introspection-1.0) >= 1.0.0
 BuildRequires:  pkgconfig(libxml-2.0) >= 2.4.16
+BuildRequires:  unzip
+BuildRequires:  valgrind
 Requires:       libgsf-1-114
 
 %description
@@ -105,6 +108,12 @@ with structured file formats.
 %make_install
 %find_lang %{name}
 find %{buildroot} -type f -name "*.la" -delete -print
+
+%check
+# unzip provides unzip/zipinfo for the perl harness, perl(XML::Parser)
+# is used by LibGsfTest.pm, and valgrind runs the four valgrind tests
+# (t8000, t8020, t8040, t8050). All three are in BuildRequires.
+%make_build check
 
 %ldconfig_scriptlets 1-114
 

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Nov 28 17:48:23 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite with %check and make check. Add
+  unzip, perl(XML::Parser) and valgrind BuildRequires for the perl
+  and valgrind tests. All 44 tests pass on x86_64 and i586.
+
+-------------------------------------------------------------------
 Fri Nov 27 07:17:04 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 1.14.61:

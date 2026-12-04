@@ -672,4 +672,14 @@
   + Fix ABW for ole2.</comment>
     <requestid>1401576</requestid>
   </revision>
+  <revision rev="85" vrev="2">
+    <srcmd5>7933607f61b067330dfb0c85b29018dc</srcmd5>
+    <version>1.14.61</version>
+    <time>1796394235</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream test suite with %check and make check. Add
+  unzip, perl(XML::Parser) and valgrind BuildRequires for the perl
+  and valgrind tests. All 44 tests pass on x86_64 and i586.</comment>
+    <requestid>1402502</requestid>
+  </revision>
 </revisionlist>
