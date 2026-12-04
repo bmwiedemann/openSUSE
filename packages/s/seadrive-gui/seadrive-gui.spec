@@ -18,7 +18,7 @@
 
 
 Name:           seadrive-gui
-Version:        3.0.27
+Version:        3.0.28
 Release:        0
 Summary:        GUI part of seafile drive
 License:        GPL-3.0-only
@@ -30,8 +30,6 @@ Patch1:         fix-cmake-exec-name.patch
 Patch2:         fix-return-value.patch
 # PATCH-FIX-UPSTREAM
 Patch3:         issue446.patch
-# PATCH-FIX-UPSTREAM
-Patch4:         fix-cmake-link-signature.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  cmake

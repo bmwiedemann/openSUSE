@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec  3 19:40:47 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 3.0.28:
+  * Return absolute file path to seadrive extension (#516)
+  * Update vcpkg (#519)
+  * Fix issues with opening local files on mac (#518)
+  * Opening local files on Linux (#520)
+  * Fix build error on Qt6 (#522)
+  * Update i18n (#521)
+- Drop fix-cmake-link-signature.patch (merged upstream)
+
+-------------------------------------------------------------------
 Tue Oct 20 12:59:02 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to 3.0.27:
