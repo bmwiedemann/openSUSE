@@ -39,6 +39,7 @@ tar:
 	# End patches section \
 	# Patches for Go modules go after here \
 	patch --no-backup-if-mismatch -p1 -i ../../0002-Bump-golang.org-x-sys-to-0.50.0.patch; \
+	patch --no-backup-if-mismatch -p1 -i ../../0004-Bump-github.com-elazarl-goproxy-to-1.9.4.patch; \
 	# End of Go modules patches section \
 	go mod download; \
 	go mod verify; \

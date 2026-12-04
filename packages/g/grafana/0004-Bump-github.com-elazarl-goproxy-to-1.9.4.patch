@@ -1,0 +1,41 @@
+From 7a5624940c8d35145a19b83a96d8109543917479 Mon Sep 17 00:00:00 2001
+From: Witek Bedyk <wbedyk@suse.com>
+Date: Thu, 3 Dec 2026 13:25:02 +0100
+Subject: [PATCH] Bump github.com/elazarl/goproxy to version 1.9.4
+
+---
+ go.mod | 2 +-
+ go.sum | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/go.mod b/go.mod
+index ee03728012b..1a9d1213668 100644
+--- a/go.mod
++++ b/go.mod
+@@ -411,7 +411,7 @@ require (
+ 	github.com/dolthub/maphash v0.1.0 // indirect
+ 	github.com/ebitengine/purego v0.10.0 // indirect
+ 	github.com/edsrzf/mmap-go v1.2.1-0.20241212181136-fad1cd13edbd // indirect
+-	github.com/elazarl/goproxy v1.8.0 // indirect
++	github.com/elazarl/goproxy v1.9.4 // indirect
+ 	github.com/emirpasic/gods v1.18.1 // indirect
+ 	github.com/envoyproxy/go-control-plane/envoy v1.37.0 // indirect
+ 	github.com/envoyproxy/protoc-gen-validate v1.3.3 // indirect
+diff --git a/go.sum b/go.sum
+index dd3ac7e7a24..be068f089e8 100644
+--- a/go.sum
++++ b/go.sum
+@@ -1174,8 +1174,8 @@ github.com/edsrzf/mmap-go v1.2.1-0.20241212181136-fad1cd13edbd h1:I4PrRZuNMeDP3V
+ github.com/edsrzf/mmap-go v1.2.1-0.20241212181136-fad1cd13edbd/go.mod h1:19H/e8pUPLicwkyNgOykDXkJ9F0MHE+Z52B8EIth78Q=
+ github.com/efficientgo/core v1.0.0-rc.3 h1:X6CdgycYWDcbYiJr1H1+lQGzx13o7bq3EUkbB9DsSPc=
+ github.com/efficientgo/core v1.0.0-rc.3/go.mod h1:FfGdkzWarkuzOlY04VY+bGfb1lWrjaL6x/GLcQ4vJps=
+-github.com/elazarl/goproxy v1.8.0 h1:dt561rX7UAYMeFRLtzFx6uQGl2TpL1dr6uCG23nFQSY=
+-github.com/elazarl/goproxy v1.8.0/go.mod h1:b5xm6W48AUHNpRTCvlnd0YVh+JafCCtsLsJZvvNTz+E=
++github.com/elazarl/goproxy v1.9.4 h1:ZZiS1yMKnIUDnQ3zEQLyfXTDt7jPZnXYm9XgQo/GCI4=
++github.com/elazarl/goproxy v1.9.4/go.mod h1:THdE5ix2clxX9lZzcICPpZ67d6CdrPZxdOYsNgU5e30=
+ github.com/emicklei/go-restful v0.0.0-20170410110728-ff4f55a20633/go.mod h1:otzb+WCGbkyDHkqmQmT5YD2WR4BBwUdeQoFo8l/7tVs=
+ github.com/emicklei/go-restful/v3 v3.11.0/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
+ github.com/emicklei/go-restful/v3 v3.13.0 h1:C4Bl2xDndpU6nJ4bc1jXd+uTmYPVUwkD6bFY/oTyCes=
+-- 
+2.51.0
+

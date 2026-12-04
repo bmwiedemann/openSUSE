@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec  3 12:50:24 UTC 2026 - Witek Bedyk <witold.bedyk@suse.com>
+
+- CVE-2026-133185: Bump github.com/elazarl/goproxy to version 1.9.4
+                   to fix predictable MITM leaf certificate private
+                   keys (bsc#1291353)
+- Add 0004-Bump-github.com-elazarl-goproxy-to-1.9.4.patch
+
+-------------------------------------------------------------------
 Wed Nov 18 16:02:57 UTC 2026 - Witek Bedyk <witold.bedyk@suse.com>
 
 - Bump golang.org/x/sys to version 0.50.0 to fix ppc64le build

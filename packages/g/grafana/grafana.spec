@@ -40,6 +40,7 @@ Source5:        Makefile
 Source6:        0001-Add-source-code-reference.patch
 Patch2:         0002-Bump-golang.org-x-sys-to-0.50.0.patch
 Patch3:         0003-Use-bash-instead-of-env.patch
+Patch4:         0004-Bump-github.com-elazarl-goproxy-to-1.9.4.patch
 BuildRequires:  fdupes
 BuildRequires:  git-core
 BuildRequires:  golang(API) >= 1.26
