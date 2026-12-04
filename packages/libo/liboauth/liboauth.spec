@@ -84,6 +84,11 @@ make install DESTDIR=%{buildroot}
 # empty dependency libs
 rm -f %{buildroot}%{_libdir}/liboauth.la
 
+%if 0%{?suse_version} > 1500
+%check
+%make_build check
+%endif
+
 %post   -n %{libname} -p /sbin/ldconfig
 
 %postun -n %{libname} -p /sbin/ldconfig
