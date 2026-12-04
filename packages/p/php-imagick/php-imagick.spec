@@ -41,14 +41,20 @@ Source0:        https://pecl.php.net/get/%{pkg_name}-%{version}.tgz
 Source1:        php-%{pkg_name}-rpmlintrc
 # SUSE: Make build reproduceable
 Patch0:         imagick-reproducible.patch
+# PATCH-FIX-UPSTREAM - XtOffsetOf removed in PHP 8.6
+Patch1:         imagick-xtoffsetof-removed-PHP-8.6.patch
 # PATCH-FIX-OPENSUSE - test expected to fail because of resource limits in policy.xml
 Patch10:        imagick-xfail-test014.patch
 # PATCH-FIX-OPENSUSE - skip test for Imagick >= 7.1.2 due to changes in similarity
 Patch11:        imagick-skip-test024.patch
+#
+# The patches below are not applied by autosetup/autosetup, but depending on the version of
+# ImageMagick installed
+#
 # PATCH-FIX-OPENSUSE - skip test for ImageMagick >= 7.1.2 due to changes in security policy `SVG'
-Patch12:        imagick-skip-test243.patch
-# PATCH-FIX-UPSTREAM - XtOffsetOf removed in PHP 8.6
-Patch13:        imagick-xtoffsetof-removed-PHP-8.6.patch
+Patch20:        imagick-skip-test243.patch
+# PATCH-FIX-OPENSUSE - skip test for ImageMagick >= 7.1.2 as it is broken since 7.1.2.36
+Patch21:        imagick-skip-test151.patch
 BuildRequires:  %{php_name}-devel >= 7.0.1
 BuildRequires:  ImageMagick-devel >= 6.5.3.10
 BuildRequires:  ghostscript-fonts-std
@@ -65,11 +71,12 @@ the ImageMagick API.
 
 %prep
 %autosetup -n %{pkg_name}-%{version} -N
-# Patch 12 is only needed for ImageMagick >= 7.1.2.15
-%if %{pkg_vcmp ImageMagick < 7.1.2.15}
-%autopatch -p1 -M 11
-%else
-%autopatch -p1
+%autopatch -p1 -M 19
+%if %{pkg_vcmp ImageMagick >= 7.1.2.15}
+%patch -p1 -P 20
+%endif
+%if %{pkg_vcmp ImageMagick >= 7.1.2.36}
+%patch -p1 -P 21
 %endif
 
 # fix script-without-shebang/spurious-executable-perm

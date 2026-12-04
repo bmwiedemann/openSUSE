@@ -1,0 +1,12 @@
+diff -purN a/tests/151_Imagick_subImageMatch_basic.phpt b/tests/151_Imagick_subImageMatch_basic.phpt
+--- a/tests/151_Imagick_subImageMatch_basic.phpt	2025-11-26 22:38:21.000000000 +0100
++++ b/tests/151_Imagick_subImageMatch_basic.phpt	2026-12-03 23:08:11.372686632 +0100
+@@ -2,7 +2,7 @@
+ Test Imagick, subImageMatch
+ --SKIPIF--
+ <?php
+-$imageMagickRequiredVersion=0x687;
++$imageMagickBelowVersion=0x712;
+ require_once(dirname(__FILE__) . '/skipif.inc');
+ ?>
+ --FILE--
