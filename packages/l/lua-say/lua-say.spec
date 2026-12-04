@@ -19,7 +19,7 @@
 
 %define flavor @BUILD_FLAVOR@
 %if "%{flavor}" == "test"
-%define flavor lua54
+%define flavor %{?lua_pref}%{!?lua_pref:lua55}
 %bcond_without test
 %else
 %bcond_with test
