@@ -124,4 +124,14 @@
     enough).</comment>
     <requestid>1265508</requestid>
   </revision>
+  <revision rev="12" vrev="2">
+    <srcmd5>e21aba65e8f0aa590b757d54a889d366</srcmd5>
+    <version>20240903</version>
+    <time>1796394239</time>
+    <user>anag_factory</user>
+    <comment>Drop a redundant suse_version guard from %check. The devel project
+builds only 15.7 and newer, so the guard was always true. No behavior
+change for any built target. (forwarded request 1402741 from bzoltan1)</comment>
+    <requestid>1402785</requestid>
+  </revision>
 </revisionlist>

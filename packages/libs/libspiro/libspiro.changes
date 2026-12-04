@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec  3 14:27:37 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Drop a redundant suse_version guard from %check. This devel project
+  builds only newer codestreams, so the guard was always true.
+
+-------------------------------------------------------------------
+Wed Dec  2 01:22:04 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: run make check.
+
+-------------------------------------------------------------------
 Sun Mar 30 10:45:40 UTC 2025 - Dirk Müller <dmueller@suse.com>
 
 - update to 20240903:
