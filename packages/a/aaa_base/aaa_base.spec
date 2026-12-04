@@ -33,7 +33,7 @@ BuildRequires:  git-core
 %endif
 
 Name:           aaa_base
-Version:        84.87+git20260924.144354a1%{git_version}
+Version:        84.87+git20261202.da2d237%{git_version}
 Release:        0
 Summary:        openSUSE Base Package
 License:        GPL-2.0-or-later
@@ -154,10 +154,10 @@ mkdir -p %{buildroot}%{_fillupdir}
 %endif
 
 %pre
-%service_add_pre soft-reboot-cleanup.service
+%service_add_pre create-import-pubring.path create-import-pubring.service soft-reboot-cleanup.service
 
 %preun
-%service_del_preun soft-reboot-cleanup.service
+%service_del_preun create-import-pubring.path create-import-pubring.service soft-reboot-cleanup.service
 
 %post
 export LC_ALL=C
@@ -186,10 +186,10 @@ fi
 
 %{fillup_only -n proxy}
 %tmpfiles_create soft-reboot-cleanup.conf
-%service_add_post soft-reboot-cleanup.service
+%service_add_post create-import-pubring.path create-import-pubring.service soft-reboot-cleanup.service
 
 %postun
-%service_del_postun_without_restart soft-reboot-cleanup.service
+%service_del_postun_without_restart create-import-pubring.path create-import-pubring.service soft-reboot-cleanup.service
 
 %pre extras
 %service_add_pre backup-rpmdb.service backup-rpmdb.timer backup-sysconfig.service backup-sysconfig.timer check-battery.service check-battery.timer setup-systemd-proxy-env.path setup-systemd-proxy-env.service
@@ -254,7 +254,9 @@ fi
 /usr/etc/profile.d/terminal.csh
 /usr/etc/security/pam_env.conf.d/xdg.conf
 /usr/lib/environment.d/50-xdg.conf
+/usr/lib/systemd/system/create-import-pubring.*
 /usr/lib/systemd/system/soft-reboot-cleanup.service
+/usr/libexec/create-import-pubring
 /usr/libexec/soft-reboot-cleanup
 %{_tmpfilesdir}/soft-reboot-cleanup.conf
 %config /etc/shells
@@ -284,7 +286,8 @@ fi
 /usr/lib/base-scripts/backup-rpmdb
 /usr/lib/base-scripts/backup-sysconfig
 /usr/lib/base-scripts/check-battery
-/usr/lib/systemd/system/[bc]*
+/usr/lib/systemd/system/backup-*
+/usr/lib/systemd/system/check-*
 /usr/lib/systemd/system/setup-systemd-proxy-env.*
 %ghost %dir /var/adm/backup/rpmdb
 %ghost %dir /var/adm/backup/sysconfig

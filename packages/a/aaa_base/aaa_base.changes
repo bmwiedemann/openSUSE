@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 02 15:19:04 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Update to version 84.87+git20261202.da2d237:
+  * Add script to generate systemd/import-pubring
+  * Drop Group tags, mark subpackages noarch, rework rpmlintrc
+
+-------------------------------------------------------------------
 Mon Oct 26 07:32:15 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Remove the /etc/init.d/boot.local and /etc/init.d/after.local ghost
