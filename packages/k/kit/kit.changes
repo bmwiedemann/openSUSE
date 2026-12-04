@@ -1,4 +1,677 @@
 -------------------------------------------------------------------
+Thu Dec  3 15:51:40 UTC 2026 - Egbert Eich <eich@suse.com>
+
+- Update to version 0.147.0
+  * Features
+    - acp:
+      - Permissions, client file system and terminal access, slash
+        commands, plans and auth error reporting are now supported.
+      - The ACP server supports switching the model of a session.
+      - A new ACP server mode is available (`kit acp`).
+    - agent:
+      - Failed streaming steps resume after transient errors.
+    - agents:
+      - Named agent definitions can restrict the tools each agent
+        may use.
+    - app:
+      - Token counts and context fill update after every step.
+    - auth:
+      - Kit starts without API keys, and a `/connect` dialog lets
+        you enter a key.
+      - OpenAI ChatGPT/Codex OAuth authentication is available
+        alongside Anthropic authentication.
+    - codemode:
+      - A new code mode tool runs JavaScript that can call other
+        tools.
+    - compaction:
+      - Compaction uses adaptive budgets, estimates tokens for all
+        message parts and anchors its summaries.
+      - On context overflow errors, Kit compacts the context
+        automatically and retries.
+      - Compaction handles split turns, tracks files and keeps the
+        history intact.
+      - Compaction summaries stream as they are generated.
+    - config:
+      - A `noOAuth` flag skips OAuth for public MCP servers.
+      - Custom models can each have their own `baseUrl` and `apiKey`.
+      - Custom models can be added through the config file.
+      - Environment variables can be set in the MCP config.
+      - Bash tool timeouts can be set in `kit.yml`.
+    - core:
+      - A todo tool, stored in the session, is now built in.
+    - daemon:
+      - A daemon mode provides remote sessions over iroh.
+      - Sessions can be detached, reattached and shared between
+        several clients.
+      - When a daemon runs, sessions are detachable by default.
+      - Local sessions, a session multiplexer and a hub for several
+        hosts are available.
+      - Remote access is granted through pairing.
+      - You can paste images into remote sessions, and an image
+        preview is shown.
+      - The tunnel transport now runs inside the Kit process instead
+        of in a separate sidecar.
+      - Sessions continue to run when the daemon restarts.
+      - Only one daemon instance can run. Use `kit daemon status`
+        to check it, and a systemd user service is provided.
+      - One endpoint serves several sessions, and each session shuts
+        down on its own.
+    - extensions:
+      - New context functions: Abort, IsIdle, Compact,
+        SendMultimodalMessage, GetSessionUsage, GetSystemPrompt and
+        GetTheme.
+      - New hooks and events: OnLLMUsage, SetState, a more detailed
+        AgentEndEvent, OnMCPToolsReady, ToolOutputEvent, OnContextPrepare,
+        OnModelChange, OnBeforeFork, OnBeforeSessionSwitch and
+        OnBeforeCompact.
+      - Extensions can read environment variables, and a GitHub
+        handler extension is included.
+      - Extensions can render custom widgets, and widgets can fill
+        the full height of the transcript.
+      - Extensions can add custom header and footer regions, and
+        widget slots for content that stays on screen.
+      - Hooks for a presentation mode are available.
+      - Extensions reload when their files change, and `/reload-ext`
+        reloads them on demand.
+      - New examples: a popup terminal with a persistent shell,
+        preferred models, subagent monitoring, a subagent widget,
+        a kit-kit meta-agent and go-edit-lint.
+      - Extensions can read the terminal size, the thinking level
+        and the turn state.
+      - Inline bash in the editor is expanded in interactive mode.
+      - Extensions can read model pricing and OAuth status.
+      - The decide API is available to extensions and uses a
+        configured default model.
+      - Keyboard shortcut registration and dispatch are more robust.
+      - Extensions can be loaded from a system-wide directory.
+      - Subagent monitor panes show the agent name.
+      - Extensions can render tools in their own way, intercept the
+        editor, and register and switch themes.
+      - Extensions can show interactive prompts (select, confirm
+        and input) and modal overlay dialogs.
+      - Extensions can manage sessions and persistence, and access
+        editor text and the status bar.
+      - Slash commands from extensions support tab completion of
+        arguments.
+      - Extensions can be installed from git with `kit install`.
+      - Extensions get tool and model management, options, an event
+        bus, LLM completion and steer mode.
+      - New APIs: UIVisibility and GetContextStats.
+      - Extensions can suspend the TUI and render custom messages.
+    - github:
+      - The GitHub integration works end to end through a core
+        command and an action.
+    - hooks:
+      - OnPrepareStep can set the tool choice for each step.
+      - Hooks can send feedback to the LLM.
+    - jobs:
+      - Background jobs are available, and the conversation continues
+        when they report events.
+    - mcp:
+      - OAuth is supported for remote MCP servers.
+      - MCP servers can be loaded and unloaded while Kit runs.
+      - Embedded resources in prompt messages are handled.
+    - models:
+      - An `apiModelName` field is available in the custom model
+        config.
+      - Experimental mode controls are available in the TUI.
+      - Each model can have its own default generation parameters
+        and system prompt.
+      - Reasoning levels, tiered pricing and model status come from
+        the model catalog.
+      - Bedrock and Vertex can be configured in Kit's own config
+        files.
+      - Opencode providers receive an `x-opencode-session` header.
+      - Each model can have its own reasoning effort levels.
+      - Kit warns about output cut off at the max-tokens limit and
+        works to prevent it.
+      - Model aliases for Anthropic, OpenAI and Google Gemini are
+        updated.
+      - Claude models are supported on Google Vertex AI.
+      - The OpenAI Responses API is supported for codex, gpt-5, o3
+        and o4 models.
+      - Frequency penalty and presence penalty can be set.
+      - Thinking models are supported, with configurable reasoning
+        levels.
+      - Model validation only gives warnings, an update-models
+        command is available, and Vercel is a new provider.
+      - Model names now use `provider/model` instead of `provider:model`.
+      - The model catalog now comes from models.dev, and OpenAI-compatible
+        providers are routed automatically.
+      - The selected model and thinking level are kept across
+        sessions.
+      - Kit sends prompt caching hints automatically to reduce cost.
+      - Azure OpenAI and Google Gemini are supported as providers.
+    - prompts:
+      - `$+` marks a required variadic argument, and code is no
+        longer treated as a placeholder.
+      - Prompts and extensions in the XDG config directory reload
+        automatically.
+      - Pi-style prompt templates are supported.
+      - Custom prompts and skills reload when their files change.
+    - read:
+      - Image files are returned to the model as images it can view.
+    - sandbox:
+      - An official Kit sandbox image is available.
+    - session:
+      - Local and remote sessions can be managed.
+      - Shared sessions include the system prompt and the model.
+      - A `/share` command and a session viewer are available.
+      - Session management: picker, history, `/name`, `/export` and
+        `/import`.
+      - Empty sessions are deleted automatically on shutdown and
+        on `/resume`.
+      - `/new` and `/fork` create a new session file.
+      - The `/history` command is available.
+    - shell:
+      - Output of bang commands is streamed in colour.
+      - `!` and `!!` prefixes run shell commands, and a spinner
+        shows while they run.
+      - The bash tool asks interactively for a sudo password.
+    - skills:
+      - Skills can be activated with `/<name>`.
+      - Skills fully comply with the agentskills.io specification.
+    - subagent:
+      - `/kill-subagent` stops running subagents.
+      - Child sessions are linked to their parent session and can
+        be resumed.
+      - An invalid model gives an error immediately instead of
+        silently falling back to another model.
+      - Subagents can be nested, and extra subagents wait in a
+        queue.
+      - You can inspect the conversations of child agents.
+      - Subagents are fully supported for delegating tasks, and
+        they now run in the Kit process instead of as subprocesses.
+    - ui:
+      - New slash commands: `/copy`, `/edit` with a fuzzy file
+        picker, `/retry`, `/undo`, `/model`, `/theme` (22 built-in
+        themes) and `/help` as a modal sheet.
+      - Emoji autocomplete with `:shortcode` in the input editor.
+      - Session and tree selectors have a bordered container and
+        improved styling.
+      - Images show as horizontal tiles, as half-block thumbnails
+        or through the Kitty graphics protocol, and a modal shows
+        the full image.
+      - Long lines in ls output and in streamed bash output are
+        truncated.
+      - `/model` opens as an overlay and lists all models. Models
+        without credentials are disabled.
+      - A subagent status bar and run picker are available, and
+        subagents use the same live view as the parent agent.
+      - The startup wordmark is animated, and the startup banner
+        lists loaded extensions.
+      - `/skill:<name>` commands autocomplete.
+      - The steer keybinding is now the leader chord Ctrl+X s, and
+        Ctrl+X e opens the external `$EDITOR`.
+      - Syntax colours come from the theme.
+      - Live activity has its own row, and the surrounding elements
+        are less prominent.
+      - `@file` tokens in user messages are highlighted.
+      - Text can be selected with the mouse character by character
+        and copied. The selection stays after a copy and also sets
+        PRIMARY.
+      - The TUI layout and animations now use bloom.
+      - Prompts that take arguments fill the input instead of being
+        submitted automatically.
+      - `/resume` and `/import` render the session history.
+      - Scrollback is repainted when the theme changes.
+      - Info commands open as modal sheets that support mouse
+        selection.
+      - Subagent results show a clean summary instead of raw output.
+      - Bash output streams in the TUI with a command header, and
+        its height is limited.
+      - `/new <prompt>` is supported.
+      - Kit warns when a provider reports no token usage.
+      - Alt-screen mode is fully supported, with scrollback kept
+        in memory.
+      - Images can be pasted from the clipboard with Ctrl+V, and
+        copy and paste works like in Crush.
+      - `@file` autocomplete attaches files to the context, detects
+        MIME types and supports MCP resources.
+      - Pressing ESC twice cancels tool calls and keeps tool calls
+        and results paired.
+      - Tools run in parallel, and the status display shows several
+        tools at once.
+      - The theme selection is kept across sessions.
+      - A KITT-style theme system with unified markdown colours and
+        a scanning animation is available.
+      - Token usage updates after each step of a multi-step turn.
+    - Other:
+      - `--bare` runs Kit without project context.
+      - `@file` references work in non-interactive mode.
+      - Kit identifies itself as KIT in requests.
+      - System prompts are supported.
+      - A built-in HTTP feature is available.
+      - A clear error message is shown for gpt-codex-spark models.
+      - A hooks system for lifecycle events is available.
+  * Bug Fixes
+    - acp:
+      - The ACP server follows the ACP v1 specification.
+      - `mcpServers` defaults to an empty array for clients that
+        leave it out.
+      - Configured thinking defaults are kept for new sessions.
+      - The startup message no longer appears in the stdio output.
+      - Extensions work in ACP mode.
+    - agent:
+      - Tools added or removed in the middle of a turn take effect
+        at the next LLM step.
+      - Streaming is more resilient, and retries are safe.
+      - Anthropic prompt caching is effective.
+      - Kit recovers when a provider rejects image tool results.
+      - Overload errors are retried.
+      - Tool call arguments are tracked correctly for parallel
+        calls.
+    - anthropic:
+      - `output_config.effort` is sent for models that support
+        effort levels.
+      - Conflicting temperature and top_p settings are cleared.
+      - No more than 4 cache_control blocks are sent.
+    - app:
+      - The layout resets after a widget is removed.
+      - Queued messages are sent after `/compact` completes.
+      - `ctx.NewSession` waits until the agent is idle.
+    - auth:
+      - OAuth credentials work in ACP mode, and tokens refresh
+        automatically.
+    - compaction:
+      - The API token baseline is kept after compaction.
+    - config:
+      - The default model is claude-sonnet-5-5.
+    - core:
+      - Bash streaming no longer stalls on very long lines, and
+        bash output is no longer cut off.
+      - The read tool returns an error when used on a directory.
+    - daemon:
+      - A lone Escape key is delivered without waiting for more
+        input.
+      - Sockets are found across different runtime environments.
+      - Hosted sessions get the caller's full environment.
+      - The terminal is handed back correctly, the alt screen is
+        kept, and no sidecar process is left behind.
+      - Ctrl-V works under the kitty keyboard protocol, and the
+        detach chord works with kitty.
+      - Session size and truecolor are kept across attach.
+      - The connection stays open when you switch sessions.
+      - The pairing window stays open after a failed attempt, and
+        approvals after it expires are rejected.
+      - Remote sessions are listed on attach, and the client terminal
+        is forwarded.
+      - Shared sessions grow again when their smallest client leaves.
+      - Terminal modes and capabilities are sent to clients that
+        attach in the middle of a session.
+      - Sessions shut down in a predictable way across daemon
+        restarts.
+      - New sessions from the picker start on the connected host.
+      - Input works again after a picker closes.
+      - The client terminal is cleaned up after a remote session
+        ends.
+      - Scrolling works in reattached and busy sessions.
+    - extensions:
+      - go-edit-lint runs once per turn.
+      - Subagents start without blocking and return a usable handle.
+      - Hot reload no longer causes deadlocks or data races.
+      - Blocked or disabled tools tell the LLM the reason.
+      - Extensions report the model in use.
+      - Logging respects log levels.
+      - The manifest is preserved on update.
+      - Extension names come from the immediate parent directory
+        of `main.go`.
+    - kit:
+      - Subagent child instances stream their output.
+      - Runtime prompt changes are kept when you switch models.
+    - mcp:
+      - OAuth settings apply to servers added at runtime.
+      - Connections are released when tool discovery fails.
+      - MCP tool failures are reported as soft errors instead of
+        stopping the agent.
+      - Readable text from MCP tool results is shown instead of raw
+        JSON.
+      - A null `required` field in MCP tool schemas no longer breaks
+        the OpenAI API.
+      - JSON Schema draft-07 exclusive bounds are converted to
+        draft-04.
+    - models:
+      - gpt-5.4 reasoning levels are supported and adjusted
+        automatically.
+      - New OpenAI models, gpt-6 and later, and opencode gpt-* and
+        grok-* models use the Responses API.
+      - Models without pricing are no longer shown as free.
+      - Stored OpenAI OAuth credentials take priority over API keys.
+      - The removed Copilot default model is replaced.
+      - Thinking and prompt caching work for Claude on Bedrock and
+        Vertex.
+      - Custom provider models and bare model names are saved
+        correctly.
+      - Opencode models use the correct provider API.
+    - ollama:
+      - The model is no longer reloaded on every run.
+    - session:
+      - Session writes are more robust: locking, rollback, fsync,
+        protection against circular parent references, and recovery
+        from damaged lines.
+      - Sessions with lines longer than 1 MiB can be listed.
+      - Extension data is kept across compaction.
+      - `/tree` and `/fork` keep the context.
+      - Reasoning blocks are shown when you resume a session.
+      - Completed messages and tool calls are kept when you cancel
+        with ESC.
+    - skills:
+      - Symlinked entries in skill directories are followed.
+      - Skills with empty activation are supported.
+    - startup:
+      - The model selector opens when a provider error occurs.
+    - steer:
+      - Steering messages are kept for the whole turn and are never
+        dropped.
+      - Pasted images are included in steering messages.
+    - subagent:
+      - The resume session ID appears in the tool result.
+      - Duplicate MCP tool names and unnecessary reloads no longer
+        occur.
+      - Subagents no longer fail at once because the parent context
+        has ended, and they no longer use the parent's deadline.
+      - Kit recovers from bad model names in subagents, and bare
+        model names use the parent's provider.
+    - tui:
+      - Log output goes to a file so it does not corrupt the TUI.
+    - ui:
+      - Token usage and context tracking are accurate across steps,
+        cache tokens and model switches.
+      - Blocks are aligned, sized consistently and wrapped to the
+        terminal width.
+      - Mouse selection no longer drifts with reasoning blocks,
+        extension widgets, code blocks or streaming.
+      - Wide markdown tables fit the chat width.
+      - Usage costs are hidden for subscription OAuth providers.
+      - Ctrl+C clears the input first and must be pressed twice to
+        quit.
+      - Messages are no longer rendered twice after reasoning-only
+        responses or interrupted turns.
+      - Slash commands run in the TUI instead of being sent to the
+        LLM.
+      - Queued messages show as styled blocks with a QUEUED badge.
+      - The transcript resizes when the input grows, and textarea
+        inputs have no character limit.
+      - MCP tools appear in `/tools` and the status bar after they
+        finish loading.
+      - Spinner, herald typography and colours update when the theme
+        changes.
+      - Tool error output is shown in a caution block.
+      - The TUI adapts to any terminal size.
+      - Long lines in tool output are truncated, and shell output
+        is limited to 20 lines.
+      - ESC cancels the agent response.
+      - The reasoning duration counter stops when the answer starts.
+    - usage:
+      - The context monitor stays current between responses.
+    - watcher:
+      - New subdirectories are watched for skill and prompt reload.
+    - Other:
+      - `<think>` tags from Qwen and DeepSeek models are handled
+        in the stream.
+      - Malformed properties no longer cause a crash.
+      - Sending tool results to Anthropic and Google no longer
+        crashes.
+      - The edit tool maps fuzzy matches correctly and generates
+        correct diffs.
+      - The bash tool no longer hangs on long-running or background
+        processes.
+      - Commands run with bash as `SHELL`.
+      - The vim interceptor stays active in both modes, so Esc
+        returns to normal mode.
+      - `.wav` files use the `audio/wav` MIME type.
+      - `reasoning_content` is omitted from OpenAI messages when
+        empty.
+- What was new in version 0.146.0
+  * Features
+    - acp: Add permissions, client file system and terminal access,
+      slash commands, plans and authentication error reporting. Add
+      the ACP server mode.
+    - acpserver: Support selecting the model of a session.
+    - agent: Resume failed streaming steps after transient errors.
+    - agents: Add named agent definitions with per-agent tool
+      restrictions.
+    - app: Update token counts and context fill after every step.
+    - auth: Allow starting without API keys and add a /connect
+      dialog to enter keys.
+    - codemode: Add a code mode tool that runs JavaScript which
+      calls other tools.
+    - compaction: Add adaptive budgets, full-part token estimation
+      and anchored summaries. Compact automatically and retry on
+      context overflow errors. Stream compaction summaries. Improve
+      compaction with split-turn handling, file tracking and
+      non-destructive persistence.
+    - config: Add a noOAuth flag to skip OAuth on public MCP servers.
+      Support a per-model baseUrl and apiKey for custom models.
+      Support custom models in the config file. Support environment
+      variables in the MCP configuration. Make bash tool timeouts
+      configurable in kit.yml.
+    - daemon: Add a daemon mode with iroh remote sessions. Support
+      detaching, reattaching and shared multi-client sessions.
+      Support image paste with image preview over remote sessions.
+      Add local sessions, a session multiplexer and a multi-host
+      hub. Make detachable sessions the default when a daemon runs.
+      Add pairing-based remote access. Replace the kit-tunnel sidecar
+      with an in-process go-iroh transport. Sessions now survive a
+      daemon restart. Run multiple sessions over one endpoint with
+      per-session teardown. Add a single-instance lock and a systemd
+      user service.
+    - extensions: Add Abort, IsIdle, Compact, SendMultimodalMessage,
+      GetSessionUsage and GetSystemPrompt to the extension context.
+      Add a GitHub handler extension and environment variable access.
+      Add OnLLMUsage, SetState, an enriched AgentEndEvent and
+      OnMCPToolsReady. Add ctx.GetTheme() to read the active theme.
+      Add custom widget rendering and let widgets fill the transcript
+      height. Add hooks for a presentation mode. Add hot-reload
+      with file watching and the /reload-ext command. Add popup-terminal,
+      preferred-models, kit-kit meta-agent, subagent-widget, subagent
+      monitoring, go-edit-lint and kit-telegram examples. Add
+      terminal size, thinking level and turn state APIs. Expand
+      inline bash in the editor in interactive mode. Expose
+      ToolOutputEvent, model pricing, OAuth status and the decide
+      API with a configured default model. Harden keyboard shortcut
+      registration and dispatch. Load extensions from a system-wide
+      directory. Show the agent name in subagent monitor panes. Add
+      custom header and footer regions, custom tool rendering, an
+      editor interceptor system, widget slots, modal overlay dialogs
+      and interactive prompts (select, confirm, input). Add an API
+      to register and switch themes. Add an extension testing
+      package. Add OnContextPrepare, OnModelChange, OnBeforeFork,
+      OnBeforeSessionSwitch and OnBeforeCompact events and ctx.Exit().
+      Add session management, persistence, editor text and status
+      bar APIs. Add tool and model management, options, an event
+      bus, LLM completion, steer mode and 10 example extensions.
+      Add UIVisibility and GetContextStats APIs. Add keyboard
+      shortcuts and tab completion for extension slash commands.
+      Add rich tool metadata to extension events. Add the kit install
+      command for git-based extension distribution.
+    - github: Make the GitHub integration work end-to-end with a
+      core command and an action.
+    - hooks: Expose the per-step tool choice with OnPrepareStep.
+      Let hooks give feedback to the LLM. Add a hooks system for
+      lifecycle events.
+    - jobs: Add background jobs and event-driven continuation.
+    - mcp: Add OAuth support for remote MCP servers. Add dynamic
+      loading and unloading of MCP servers. Handle embedded resources
+      in prompt messages.
+    - models: Add an apiModelName field to the custom model
+      configuration. Add experimental mode controls to the TUI. Add
+      per-model generation parameter defaults and per-model system
+      prompts. Add catalog-driven reasoning levels, tiered pricing
+      and status. Configure Bedrock and Vertex in Kit's own files.
+      Send the x-opencode-session header to opencode providers.
+      Support model-specific reasoning effort levels. Show and
+      prevent silent max-tokens truncation. Change the model notation
+      from provider:model to provider/model. Use models.dev as the
+      model catalog and route OpenAI-compatible providers automatically.
+      Add advisory model validation and the vercel provider. Add
+      Google Vertex AI support for Claude models. Add OpenAI Responses
+      API support for codex, gpt-5, o3 and o4 models. Update model
+      aliases for Anthropic, OpenAI and Google Gemini. Persist the
+      model selection and thinking level across sessions. Add
+      thinking model support with configurable reasoning levels.
+      Add frequency-penalty and presence-penalty parameters. Add
+      automatic prompt caching. Add the Azure OpenAI provider and
+      Google Gemini support. Add OpenAI ChatGPT/Codex OAuth
+      authentication. Show a clear error message for gpt-codex-spark
+      models.
+    - prompts: Add the $+ required variadic and skip code in
+      placeholders. Reload prompts and extensions from the XDG
+      configuration automatically. Add Pi-style prompt templates.
+    - read: Return image files to the model as viewable images.
+    - session: Add local and remote session management. Include the
+      system prompt and model in shared sessions. Let compaction
+      create a new leaf with no parent. Add the /share command and
+      a session viewer. Add a session picker, history, /name, /export
+      and /import. Remove empty sessions on shutdown and on /resume.
+    - shell: Stream coloured output for bang commands. Add the !
+      and !! shell command prefixes with a spinner.
+    - skills: Activate skills with /<name>. Comply fully with the
+      agentskills.io specification. Reload custom prompts and skills
+      on file change.
+    - subagent: Add /kill-subagent to stop running subagents. Link
+      child sessions to the parent and support resume. Return an
+      early error for an invalid model. Support nested subagents
+      and concurrency queuing. Add native child conversation
+      inspection. Add first-class subagent support for task delegation.
+      Run subagents in-process.
+    - ui: Add the /copy, /edit, /retry, /undo, /history and /theme
+      slash commands. Add :shortcode emoji autocomplete, @file
+      autocomplete and smart @ attachments with MIME detection and
+      MCP resource support. Add bordered containers to the session
+      and tree selectors. Add horizontal image tiles and a full
+      image preview modal. Render image previews with the Kitty
+      graphics protocol and half-block thumbnails. Truncate lines
+      in the ls tool and bash streaming output. Add a reusable popup
+      list and show /model as an overlay. List all models in /model
+      and disable models that lack credentials. Add a subagent
+      status bar and a run picker. Animate the startup wordmark.
+      Autocomplete /skill:<name> slash commands. Change the steer
+      keybinding to the Ctrl+X s chord. Add mid-turn steering.
+      Derive syntax colours from the theme. Give live activity its
+      own row. Highlight @file tokens in user messages. Implement
+      character-level mouse text selection and copy and set PRIMARY.
+      Add graceful quit with /quit and Ctrl+C. Open the external
+      $EDITOR with the Ctrl+X e chord. Add message navigation and
+      an inspector (Ctrl+X m). Populate the input instead of
+      submitting prompts with arguments. Render session history on
+      /resume and /import. Repaint the scrollback on theme changes.
+      Show /help and info commands as modal sheets. Show clean
+      summaries for subagent results and show subagents with the
+      same live view as the parent. Stream bash output. Support
+      /new <prompt>. Make /new and /fork create a new session file.
+      Warn when the provider reports no token usage. List loaded
+      extensions in the startup banner. Add 22 built-in themes with
+      file-based discovery and persist the theme selection. Add
+      clipboard image paste (Ctrl+V) and copy and paste support.
+      Implement a full alt screen mode with in-memory scrollback.
+      Enable parallel tool execution with a multi-tool status
+      display. Cancel tool calls with double ESC. Replace the spinner
+      with a scanning animation.
+    - Add a --bare mode to run without project context.
+    - Add multi-edit support to the edit tool.
+    - Add an interactive sudo password prompt for the bash tool.
+    - Add a message window to prevent overloading the context.
+    - Add builtin HTTP functionality.
+  * Bug Fixes
+    - acp: Default mcpServers to an empty array. Follow the ACP v1
+      specification. Preserve configured thinking defaults for new
+      sessions. Remove the startup message from stdio output. Make
+      extensions work in ACP mode.
+    - agent: Honor tool additions and removals at the next LLM step.
+      Improve streaming resilience and safe retries. Make Anthropic
+      prompt caching effective. Recover when the provider rejects
+      image tool results. Retry overload errors. Track tool call
+      arguments correctly for parallel calls.
+    - anthropic: Send output_config.effort for effort-graded models.
+    - app: Reset the layout after a widget removal. Flush queued
+      messages after /compact. Make ctx.NewSession wait for the
+      agent to be idle.
+    - auth: Support OAuth credentials in ACP mode and refresh tokens
+      automatically.
+    - compaction: Preserve the API token baseline after compaction.
+    - config: Default to claude-sonnet-5-5.
+    - core: Stop truncating bash output. Return an error when the
+      read tool is used on a directory. Fix the jobs_list schema.
+    - daemon: Deliver an idle Escape immediately. Discover sockets
+      across runtime environments. Give hosted sessions the caller's
+      full environment. Keep the alt screen and hand the terminal
+      back correctly. Handle Ctrl-V and the detach chord under the
+      kitty keyboard protocol. Keep session size, truecolor and
+      terminal modes across attach. Keep the connection alive across
+      a session switch. Keep the pairing window alive after a failed
+      attempt and reject expired approvals. List remote sessions
+      on attach. Refresh terminal capabilities in live sessions.
+      Regrow a shared session when its smallest client leaves. Shut
+      sessions down deterministically across daemon restarts. Start
+      new sessions on the connected host from the picker.
+    - extensions: Batch go-edit-lint per turn. Make subagent spawn
+      non-blocking. Prevent TUI callback deadlocks and data races.
+      Report the model in use. Let the LLM see the reason for blocked
+      tools. Skip test files and non-extension directories. Respect
+      log levels. Preserve the manifest Include on update.
+    - kit: Enable streaming for subagents. Keep runtime prompt
+      changes across a model switch. Resolve the system-prompt file
+      path correctly.
+    - mcp: Propagate the OAuth configuration for servers added at
+      runtime. Release connections when tool discovery fails. Report
+      MCP tool failures as soft errors.
+    - models: Add gpt-5.4 reasoning level support. Route new OpenAI,
+      gpt-6+, opencode gpt-* and grok-* models to the Responses
+      API. Distinguish unpriced models from free models. Prefer
+      stored OpenAI OAuth over API keys. Replace the removed copilot
+      default model. Route auto-discovered providers by wire protocol.
+      Fix thinking and prompt caching for Claude on Bedrock and
+      Vertex.
+    - ollama: Stop reloading the model on every run.
+    - session: List sessions with lines longer than 1 MiB. Make
+      step persistence all-or-nothing. Prevent circular parent
+      references. Improve lock and ownership handling.
+    - skills: Follow symlinks in skill directories. Support empty
+      activation.
+    - startup: Open the model selector on provider errors.
+    - steer: Keep steering messages for the whole turn.
+    - subagent: Show the resume session id in the tool result.
+      Prevent duplicate MCP tool names. Prevent instant failure
+      from dead parent contexts.
+    - tui: Redirect log output to a file to prevent display corruption.
+    - ui: Fix token usage and context tracking including cache
+      tokens. Improve message layout, alignment, wrapping and
+      background fills. Fix mouse selection drift and offsets. Fit
+      wide markdown tables to the chat width. Hide usage costs for
+      subscription OAuth providers. Execute slash commands locally
+      instead of sending them to the LLM. Require a double Ctrl+C
+      to quit and clear the input first. Remove input character
+      limits. Show MCP tools in /tools after asynchronous loading.
+      Show pasted image previews. Stop duplicating responses after
+      an interrupted turn. Render queued messages as styled blocks.
+      Refresh the spinner and typography on theme changes.
+    - watcher: Watch new subdirectories for skill and prompt reload.
+      Remove debug logging that corrupts the TUI.
+    - Fix lost context with /tree and /fork.
+    - ESC now cancels the agent response and preserves completed
+      messages and tool calls.
+    - Correct token usage and cost tracking.
+    - Clear conflicting temperature and top_p for Anthropic and
+      limit cache_control blocks to 4.
+    - Fix crashes with tool results for Anthropic and Google.
+    - Handle think tags from Qwen and DeepSeek models.
+    - Prevent the bash tool from hanging on background processes.
+    - Prevent null required fields in MCP tool schemas.
+    - Render reasoning blocks when resuming sessions.
+    - Make the TUI responsive to terminal resizing.
+    - Restore scrolling in reattached and busy sessions.
+    - Clean the client terminal after a remote session exits.
+    - Include pasted images in steering messages.
+    - Inherit the parent provider for bare model names in subagents.
+
+-------------------------------------------------------------------
+Mon Nov 30 22:37:09 UTC 2026 - Egbert Eich <eich@suse.com>
+
+- Add Recommends for xclip: this is used to communicate with the
+  clipboard since kit intercepts mouse events.
+
+-------------------------------------------------------------------
 Thu Nov 26 17:35:31 UTC 2026 - Egbert Eich <eich@suse.com>
 
 - Update to version 0.145.0

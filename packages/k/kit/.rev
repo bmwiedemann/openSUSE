@@ -44,4 +44,41 @@
       - Custom models can set their own `baseUrl` and `apiKey`.</comment>
     <requestid>1401130</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>c6bf12af56b95c68364f04c966f2b1ac</srcmd5>
+    <version>0.147.0</version>
+    <time>1796394310</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.147.0
+  * Features
+    - acp:
+      - Permissions, client file system and terminal access, slash
+        commands, plans and auth error reporting are now supported.
+      - The ACP server supports switching the model of a session.
+      - A new ACP server mode is available (`kit acp`).
+    - agent:
+      - Failed streaming steps resume after transient errors.
+    - agents:
+      - Named agent definitions can restrict the tools each agent
+        may use.
+    - app:
+      - Token counts and context fill update after every step.
+    - auth:
+      - Kit starts without API keys, and a `/connect` dialog lets
+        you enter a key.
+      - OpenAI ChatGPT/Codex OAuth authentication is available
+        alongside Anthropic authentication.
+    - codemode:
+      - A new code mode tool runs JavaScript that can call other
+        tools.
+    - compaction:
+      - Compaction uses adaptive budgets, estimates tokens for all
+        message parts and anchors its summaries.
+      - On context overflow errors, Kit compacts the context
+        automatically and retries.
+      - Compaction handles split turns, tracks files and keeps the
+        history intact.
+      - Compaction summaries stream as they are generated.</comment>
+    <requestid>1402806</requestid>
+  </revision>
 </revisionlist>

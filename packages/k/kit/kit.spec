@@ -18,7 +18,7 @@
 %{bcond_with vulncheck}
 
 Name:           kit
-Version:        0.145.0
+Version:        0.147.0
 Release:        0
 Summary:        A CLI host application for the Model Context Protocol (MCP)
 License:        MIT and Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause
@@ -26,6 +26,7 @@ URL:            https://github.com/mark3labs/kit
 Source0:        https://github.com/mark3labs/kit/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
 Patch100:       Limit-internal-tools-to-subagent-provide-adapted-system-prompt.patch
+Recommends:     xclip
 BuildRequires:  golang(API) >= 1.26
 %if %{with vulncheck}
 BuildRequires:  jq
