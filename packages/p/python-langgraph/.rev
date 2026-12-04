@@ -182,4 +182,12 @@ Built locally on aarch64: rpmlint 0 errors, 0 warnings, 0 badness.</comment>
     <comment>Update python-langgraph to 1.2.24: handle REMOVE_ALL_MESSAGES, fix None-checkpoint replay TypeError</comment>
     <requestid>1399723</requestid>
   </revision>
+  <revision rev="20" vrev="1">
+    <srcmd5>2c8936efd03af14b51184a54092080a3</srcmd5>
+    <version>1.2.25</version>
+    <time>1796394304</time>
+    <user>anag_factory</user>
+    <comment>Update python-langgraph to 1.2.25.</comment>
+    <requestid>1402836</requestid>
+  </revision>
 </revisionlist>

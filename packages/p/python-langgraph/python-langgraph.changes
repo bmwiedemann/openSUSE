@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Thu Dec  3 17:00:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.2.25:
+  * Give add_messages writes and StateGraph input message
+    ids before they are stored, keeping grouped transcripts
+    consistent.
+  * Stream tool events live when stream_mode="tools" is the
+    only mode requested; before, they arrived together when
+    the step ended unless messages, custom or subgraphs was
+    also set.
+  * List "tools" in the public StreamMode type with a typed
+    ToolsStreamPart/ToolsPayload for version v2 stream parts.
+
+-------------------------------------------------------------------
 Sun Nov 22 09:38:19 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.2.24:
