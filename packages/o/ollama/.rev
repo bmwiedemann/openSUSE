@@ -1114,4 +1114,24 @@ because we don't need git-web and the other stuff here (forwarded request 125417
     allocation failures on shared-memory GPUs</comment>
     <requestid>1401645</requestid>
   </revision>
+  <revision rev="75" vrev="1">
+    <srcmd5>93bc75b309d7885f465e3ea1c4b26993</srcmd5>
+    <version>0.40.21</version>
+    <time>1796394335</time>
+    <user>anag_factory</user>
+    <comment>- Updated to version 0.40.21
+  * Add Qwen4-35B-A3B support
+  * Updated llama.cpp to b12973
+  * Document licenses field in the show API
+  * Release notes: https://github.com/ollama/ollama/releases/tag/v0.40.21
+- Updated to version 0.40.20
+  * Add Medgemma 2 support
+  * Gemma 4 respects larger image budgets
+  * Update Gemma 4 tool-call handling
+  * ollama launch claude fixes local model context limits
+  * ollama show supports multiple licenses
+  * Update OpenAI-compatible completion endpoint handling
+- Update generated using pbuild-ai</comment>
+    <requestid>1402950</requestid>
+  </revision>
 </revisionlist>

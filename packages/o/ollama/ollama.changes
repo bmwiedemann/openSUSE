@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Fri Dec  4 05:42:36 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- Updated to version 0.40.21
+  * Add Qwen4-35B-A3B support
+  * Updated llama.cpp to b12973
+  * Document licenses field in the show API
+  * Release notes: https://github.com/ollama/ollama/releases/tag/v0.40.21
+- Updated to version 0.40.20
+  * Add Medgemma 2 support
+  * Gemma 4 respects larger image budgets
+  * Update Gemma 4 tool-call handling
+  * ollama launch claude fixes local model context limits
+  * ollama show supports multiple licenses
+  * Update OpenAI-compatible completion endpoint handling
+- Update generated using pbuild-ai
+
+-------------------------------------------------------------------
 Mon Nov 30 11:52:45 UTC 2026 - Adrian Schröter <adrian@suse.de>
 
 - Updated to version 0.40.19

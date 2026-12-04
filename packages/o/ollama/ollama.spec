@@ -23,8 +23,8 @@
 %global jobs 4
 %endif
 
-%global llama_cpp_version b12734
-%global mlx_version fc344c986c4169d99f76b5d95ae6b4a58a359a63
+%global llama_cpp_version b12973
+%global mlx_version 6a4891e5bc7e26dbe992a552eeffc9f0e397e5e3
 %global mlx_c_version a26f2d584a14ec619ae8db9a09be03becd47598a
 
 %{bcond_with cuda}
@@ -82,7 +82,7 @@ ExclusiveArch:  SKIP_IT
 %define cuda_version %{cuda_version_major}-%{cuda_version_minor}
 
 Name:           ollama
-Version:        0.40.19
+Version:        0.40.21
 Release:        0
 Summary:        Tool for running AI models on-premise
 License:        MIT
@@ -422,12 +422,12 @@ patchelf --set-rpath '%{_libdir}/ollama' "%{buildroot}%{_bindir}/%{name}" || tru
      cpu-skylakex \
      cpu-sse42 \
      cpu-x64 \
+%if %{with rocm}
+    hip \
+%endif
 %endif
 %if %{with vulkan}
     vulkan \
-%endif
-%if %{with rocm}
-    hip \
 %endif
 %if %{with cuda}
     cuda \
@@ -470,10 +470,12 @@ exit 0
 %endif
 
 %if "%{flavor}" == "rocm"
+%ifarch x86_64
 %files rocm
 %dir %{_libdir}/ollama
 %{_libdir}/ollama/rocblas
 %{_libdir}/ollama/libggml-hip.so
+%endif
 %endif
 
 %if "%{flavor}" == ""
