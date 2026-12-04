@@ -863,4 +863,13 @@
     <comment>Switch to tar.xz post git scm move</comment>
     <requestid>1342979</requestid>
   </revision>
+  <revision rev="99" vrev="3">
+    <srcmd5>05e8b9f85a223e5836d5f9a3d06947d3</srcmd5>
+    <version>4.20.1</version>
+    <time>1796394226</time>
+    <user>anag_factory</user>
+    <comment>- Run the upstream meson test suite in %check. The eight tests
+  verify that every gettext .po file is valid UTF-8.</comment>
+    <requestid>1402477</requestid>
+  </revision>
 </revisionlist>

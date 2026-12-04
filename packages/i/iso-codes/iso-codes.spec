@@ -70,6 +70,9 @@ translations in gettext .po form.
 %find_lang iso_4217 %{name}.lang
 %find_lang iso_15924 %{name}.lang
 
+%check
+%meson_test
+
 %files -f %{name}.lang
 %license LICENSES/*
 %doc CHANGELOG.md README.md
