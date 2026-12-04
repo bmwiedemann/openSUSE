@@ -19,7 +19,6 @@
 
 %define flavor @BUILD_FLAVOR@
 %define mod_name lua-ev
-%define lua_value  %(echo "%{flavor}" |sed -e 's:lua::')
 %define upversion 1.5
 %define libev_sover 1
 %bcond_with public_lib

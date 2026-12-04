@@ -67,4 +67,12 @@
     <comment>Enable lua55 build</comment>
     <requestid>1335787</requestid>
   </revision>
+  <revision rev="8" vrev="8">
+    <srcmd5>ae25cde1659cccd12793172e4bb2eb98</srcmd5>
+    <version>1.5</version>
+    <time>1796394359</time>
+    <user>anag_factory</user>
+    <comment>drop redundant local %lua_value definition</comment>
+    <requestid>1403003</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sun Nov 29 01:01:51 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Drop redundant local %lua_value definition.
+
+-------------------------------------------------------------------
 Fri Jan 23 21:38:33 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Enable lua55 build.
