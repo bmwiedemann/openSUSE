@@ -19,13 +19,15 @@
 %define library_name libstemmer1d
 
 Name:           snowball
-Version:        3.2.0
+Version:        3.2.1
 Release:        0
 Summary:        Snowball compiler and stemming algorithms
 License:        BSD-3-Clause
 URL:            https://snowballstem.org
 Source:         https://github.com/snowballstem/snowball/archive/v%{version}.tar.gz#/snowball-%{version}.tar.gz
 Source1:        libstemmer.ver
+# Test data for the compiler and the stemming algorithms.
+Source2:        https://github.com/snowballstem/snowball-data/archive/019921c3a41c2b70063ee3feb215a00c8e594597.tar.gz#/snowball-data-019921c3a41c2b70063ee3feb215a00c8e594597.tar.gz
 # PATCH-FIX-OPENSUSE build-options.diff Stefano Rivera <stefanor@debian.org> -- Honor build flags passed as command line arguments.
 Patch0:         build-options.diff
 # PATCH-FIX-OPENSUSE shared-library.diff Stefano Rivera <stefanor@debian.org> -- Build libstemmer as a shared library.
@@ -95,6 +97,8 @@ This package holds the development files for libstemmer.
 %autosetup -p1
 mkdir -p debian
 cp %{S:1} debian/
+tar -xf %{SOURCE2}
+mv snowball-data-019921c3a41c2b70063ee3feb215a00c8e594597 ../snowball-data
 
 %build
 %make_build CFLAGS="%{optflags}"
@@ -104,6 +108,11 @@ install -D -m 0755 -d                   %{buildroot}%{_libdir}
 cp -a libstemmer.so*                    %{buildroot}%{_libdir}
 install -D -m 0644 include/libstemmer.h %{buildroot}%{_includedir}/libstemmer.h
 install -D -m 0755 stemwords            %{buildroot}%{_bindir}/stemwords
+
+%check
+# The check targets share a temporary file, so run them serially.
+export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
+%make_build -j1 check
 
 %post   -n %{library_name} -p /sbin/ldconfig
 %postun -n %{library_name} -p /sbin/ldconfig
