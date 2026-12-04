@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Fri Dec 04 08:00:18 UTC 2026 - XLiang@suse.com
+
+- Update to version 5.1.0+20261204.73b73aa2:
+  * fix(sbd): check SBD_SYNC_RESOURCE_STARTUP and keep SBD_PACEMAKER=no
+  * fix(sbd): skip disk backstore formulas when SBD_PACEMAKER is enabled
+  * docs(sbd): extend timeout formulas from cluster init to cluster health
+
+-------------------------------------------------------------------
+Fri Dec 04 06:51:29 UTC 2026 - XLiang@suse.com
+
+- Update to version 5.1.0+20261204.f969ce27:
+  * refactor(report): use LogFormat enum for the log timestamp format
+  * fix(report): detect log timestamp format per file instead of via global state
+
+-------------------------------------------------------------------
+Fri Nov 27 10:24:02 UTC 2026 - XLiang@suse.com
+
+- Update to version 5.1.0+20261127.30b905cb:
+  * refactor(ptest): drop obsolete ptest binary, make simulate the primary command
+
+-------------------------------------------------------------------
+Fri Nov 27 08:42:42 UTC 2026 - nicholas.yang@suse.com
+
+- Update to version 5.1.0+20261127.88b584fc:
+  * feat(migration): enforce corosync secauth and authkey check and fix (jsc#PED-17449)
+  * refactor(corosync): break circular dependencies across corosync, bootstrap and qdevice
+  * feat(bootstrap): block disabling `secauth` or `crypto_hash` from profiles.yml (jsc#PED-17449)
+  * feat(corosync): set `secauth: on` in the `corosync.conf` template (jsc#PED-17449)
+  * feat(profiles): let corosync pick its default cryptography algorithms (jsc#PED-17449)
+  * feat(bootstrap): drop legacy udp/udpu transport (jsc#PED-17449)
+
+-------------------------------------------------------------------
 Thu Nov 19 09:56:43 UTC 2026 - XLiang@suse.com
 
 - Update to version 5.1.0+20261119.3c9d86d6:
