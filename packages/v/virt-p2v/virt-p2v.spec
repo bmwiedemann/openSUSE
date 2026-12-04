@@ -55,6 +55,11 @@ BuildRequires:  m4
 # Test suite requirements.
 ####BuildRequires: /usr/bin/qemu-nbd
 BuildRequires:  qemu-tools
+# virt-p2v checks for nbdkit before it parses the command line.
+# openSUSE scope: SLE 16/SLFO test enablement is a follow-up.
+%if 0%{?suse_version} > 1500 && 0%{?is_opensuse}
+BuildRequires:  nbdkit
+%endif
 
 # https://fedoraproject.org/wiki/Packaging:No_Bundled_Libraries#Packages_granted_exceptions
 Provides:       bundled(gnulib)
@@ -95,12 +100,15 @@ To convert virtual machines from other hypervisors, see virt-v2v.
   --disable-gnulib-tests
 %make_build
 
-#%check
-#
-#if ! make check; then
-#    cat test-suite.log
-#    exit 1
-#fi
+# openSUSE scope: SLE 16/SLFO test enablement is a follow-up.
+%if 0%{?suse_version} > 1500 && 0%{?is_opensuse}
+%check
+# nbdkit is installed in /usr/sbin, which is not in the build PATH.
+# Run the tests directly.  The test suite prepends a valgrind wrapper
+# only when valgrind is installed, and otherwise sets VG to a command
+# that does not exist.  valgrind is not needed to run the tests.
+PATH="%{_sbindir}:$PATH" %make_build check VG=
+%endif
 
 %install
 %make_install

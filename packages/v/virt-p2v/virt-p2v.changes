@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 22:08:05 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite on Tumbleweed, Slowroll and
+  Leap 16: run make check in %check and add nbdkit as a build
+  dependency for the command line test.
+
+-------------------------------------------------------------------
 Thu Nov 19 12:58:49 UTC 2026 - Giacomo Comes <gcomes.obs@gmail.com>
 
 - add patch dependencies.patch
