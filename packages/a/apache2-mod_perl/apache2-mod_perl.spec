@@ -1,7 +1,7 @@
 #
 # spec file for package apache2-mod_perl
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2025 Andreas Stieger <Andreas.Stieger@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
@@ -19,7 +19,7 @@
 
 %define srcname mod_perl
 Name:           apache2-mod_perl
-Version:        2.0.13
+Version:        2.0.14
 Release:        0
 Summary:        Embedded Perl for Apache
 License:        Apache-2.0

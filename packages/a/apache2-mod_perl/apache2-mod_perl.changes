@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sun Nov 29 05:32:46 UTC 2026 - Martin Schreiner <martin.schreiner@suse.com>
+
+- Update to 2.0.14:
+  * Check offset in mpxs_Apache2__RequestRec_write()
+    (CVE-2026-116799, bsc#1291252)
+  * Use SvPV_nolen() with apr_pstrdup() for ERRSV handling where
+    necessary (CVE-2026-116772, bsc#1291253)
+  * In modperl_perl_global_svpv_save()/restore(), use a full copy
+    of the SV so that undef and reference values of $/ are
+    preserved faithfully
+    (CVE-2026-116043, bsc#1291254, CVE-2026-116021, bsc#1291255)
+  * Check len in mpxs_Apache2__Module_loaded()
+    (CVE-2026-116032, bsc#1291256)
+  * Use apr_palloc() in
+    mpxs_Apache2__RequestRec_set_basic_credentials()
+    (CVE-2026-116005, bsc#1291257)
+  * Abort when necessary in modperl_interp_new() and
+    modperl_list_new (CVE-2026-116001, bsc#1291258)
+  * Use I32 rather than int for 'namelen' argument, fixing an
+    incompatible function pointer error/warning in a 32-bit build
+
+-------------------------------------------------------------------
 Wed Mar 19 16:16:42 UTC 2025 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - removed unneeded pcre build dependency
