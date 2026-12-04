@@ -452,4 +452,18 @@
   * Updated translations.</comment>
     <requestid>1401574</requestid>
   </revision>
+  <revision rev="30" vrev="2">
+    <srcmd5>9b31a31a1147c14666a94c844af16f44</srcmd5>
+    <version>2.2.4</version>
+    <time>1796394244</time>
+    <user>anag_factory</user>
+    <comment>- Updated package metadata:
+  * Updated package description
+  * Removed no longer used dependencies
+  * Updated required versions of binary dependencies
+  * Added Python modules required by plugins as recommended dependencies
+  * Removed NEWS and README.md files from the build (not meant to be included)
+  * Added BUGS file to the build</comment>
+    <requestid>1402719</requestid>
+  </revision>
 </revisionlist>

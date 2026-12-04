@@ -19,7 +19,7 @@
 Name:           gnome-commander
 Version:        2.2.4
 Release:        0
-Summary:        A file manager for the GNOME desktop environment
+Summary:        A file manager using dual-panel layout
 License:        GPL-2.0-or-later
 Group:          Productivity/File utilities
 URL:            https://gnome.pages.gitlab.gnome.org/gnome-commander/
@@ -35,28 +35,22 @@ BuildRequires:  fdupes
 BuildRequires:  itstool
 BuildRequires:  meson
 BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(exiv2) >= 0.14
-BuildRequires:  pkgconfig(gdk-pixbuf-2.0)
-BuildRequires:  pkgconfig(gio-2.0)
-BuildRequires:  pkgconfig(glib-2.0) >= 2.66.0
-BuildRequires:  pkgconfig(gmodule-2.0) >= 2.0.0
-BuildRequires:  pkgconfig(gobject-2.0)
-BuildRequires:  pkgconfig(gobject-introspection-1.0)
-BuildRequires:  pkgconfig(gtk4)
-BuildRequires:  pkgconfig(libgsf-1) >= 1.12.0
-BuildRequires:  pkgconfig(poppler-glib) >= 0.18
-BuildRequires:  pkgconfig(taglib) >= 1.4
-BuildRequires:  pkgconfig(vte-2.91-gtk4)
+BuildRequires:  pkgconfig(glib-2.0) >= 2.80.0
+BuildRequires:  pkgconfig(gtk4) >= 4.14.0
+BuildRequires:  pkgconfig(vte-2.91-gtk4) >= 0.76.0
 Provides:       %{name}-doc = %{version}
 Obsoletes:      %{name}-doc < 1.14.1
-# For xdg-su
-Recommends:     xdg-utils
+# For plugins
+Recommends:     python3-ExifRead
+Recommends:     python3-mutagen
+Recommends:     python3-pypdf
 
 %description
-GNOME Commander is a "two-pane" graphical file manager for the Linux
-desktop using GNOME libraries. In addition to basic file manager
-functions, the program is also an FTP client and can browse SMB
-networks.
+Gnome Commander is a “dual-panel” graphical file manager.
+It features separate tabs for each panel,
+setting up custom device buttons, bookmark manager, fully integrated
+commandline, file quick search, an internal image viewer, a powerful
+batch renaming tool, and FTP and Samba access.
 
 %lang_package
 
@@ -83,7 +77,7 @@ appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/*.metainfo.xml
 
 %files
 %license COPYING
-%doc NEWS README.md AUTHORS
+%doc AUTHORS BUGS
 %{_datadir}/help/C/%{name}
 %{_datadir}/metainfo/org.gnome.gnome-commander.metainfo.xml
 %{_bindir}/gnome-commander

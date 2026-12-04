@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec  2 00:24:52 UTC 2026 - Wladimir Palant <utfsuse@palant.de>
+
+- Updated package metadata:
+  * Updated package description
+  * Removed no longer used dependencies
+  * Updated required versions of binary dependencies
+  * Added Python modules required by plugins as recommended dependencies
+  * Removed NEWS and README.md files from the build (not meant to be included)
+  * Added BUGS file to the build
+
+-------------------------------------------------------------------
 Thu Nov 26 12:09:17 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 2.2.4:
@@ -1506,4 +1517,3 @@ Fri Sep  1 22:42:38 CEST 2006 - jhargadon@suse.de
 Tue Mar  7 14:52:32 CET 2006 - sbrabec@suse.cz
 
 - New SuSE package, version 1.1.7.
-
