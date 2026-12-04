@@ -40,4 +40,13 @@
   * fix(docs): quickstart parameters for ` get_query_answers()`</comment>
     <requestid>1355076</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>640c18f5825fdfd53933a4cb5175fe35</srcmd5>
+    <version>2.0.0</version>
+    <time>1796394260</time>
+    <user>anag_factory</user>
+    <comment>- version 2.0.0
+  * UPdate to Orthanc API 1.13.1 with Python Plugin 7.1</comment>
+    <requestid>1402756</requestid>
+  </revision>
 </revisionlist>

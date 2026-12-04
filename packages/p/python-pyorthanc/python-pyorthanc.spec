@@ -20,7 +20,7 @@
 %define modname pyorthanc
 %{?sle15_python_module_pythons}
 Name:           python-%{modname}
-Version:        1.23.0
+Version:        2.0.0
 Release:        0
 Summary:        A comprehensive Python client for Orthanc
 License:        MIT
