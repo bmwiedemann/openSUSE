@@ -308,4 +308,12 @@
     <comment>1</comment>
     <requestid>1394303</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>105800896828e56de15c5801b85d7903</srcmd5>
+    <version>1.10.12</version>
+    <time>1796394354</time>
+    <user>anag_factory</user>
+    <comment>Update to 1.10.12: fixes CVE-2026-133305 (credential leak on cross-host redirects, boo#1290967)</comment>
+    <requestid>1402997</requestid>
+  </revision>
 </revisionlist>

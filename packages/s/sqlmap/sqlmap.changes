@@ -1,4 +1,31 @@
 -------------------------------------------------------------------
+Fri Dec  4 10:00:20 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 1.10.12:
+  * CVE-2026-133305: user-supplied Cookie and Authorization headers
+    were forwarded to a different host when following a redirect
+    (boo#1290967)
+  * Added support for HAR (HTTP Archive) log files via -l
+  * Preserved non-default ports and custom Host headers in HTTP and
+    WebSocket requests, and kept WebSocket responses on normal
+    closure
+  * Added -T for --graphql dumps
+  * Fixed SQL queries losing duplicate rows, ignoring LIMIT/OFFSET
+    and dropping MIN()/MAX() fields
+  * Fixed -p matching inside other parameter names (e.g. id in
+    x-id), --cookie-del handling and --live-cookies overwriting a
+    Cookie parameter
+  * Fixed anti-CSRF token extraction with '+' and in JSON/XML
+    bodies
+  * Fixed HTTP/2 not storing cookies, ignoring --ignore-redirects
+    and skipping non-Basic HTTP authentication
+  * Fixed own --oob-server falling back to public out-of-band
+    services
+  * Fixed SSTI, XXE, HQL and JSON/XML payload encoding issues
+  * Sped up boolean-based blind dumps; fixed crashes in --procs,
+    --load-cookies and -s with a non-existent directory
+
+-------------------------------------------------------------------
 Sat Oct 31 14:33:42 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 1.10.11:
