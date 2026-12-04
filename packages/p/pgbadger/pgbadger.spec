@@ -31,7 +31,7 @@
 %endif
 
 Name:           pgbadger
-Version:        13.3
+Version:        13.4
 Release:        0
 License:        MIT
 Summary:        A fast PostgreSQL log analyzer
@@ -66,6 +66,7 @@ Requires:       perl(Getopt::Long)
 Requires:       perl(IO::File)
 Requires:       perl(IO::Handle)
 Requires:       perl(IO::Pipe)
+Requires:       perl(JSON::XS)
 Requires:       perl(Socket)
 Requires:       perl(Storable)
 Requires:       perl(Text::Wrap)
