@@ -16,7 +16,7 @@
 #
 
 
-%define lname libSPIRV-Tools-2026_4_rc2
+%define lname libSPIRV-Tools-2026_5_rc1
 
 # Leap 15 and SLES 15 defaults to GCC 7, which does not have stable C++17 ABI.
 # See https://bugzilla.suse.com/show_bug.cgi?id=1235697
@@ -25,8 +25,8 @@
 %endif
 
 Name:           spirv-tools
-Version:        2026.4~rc2
-%define rversion 2026.4.rc2
+Version:        2026.5~rc1
+%define rversion 2026.5.rc1
 Release:        0
 Summary:        API and commands for processing SPIR-V modules
 License:        Apache-2.0
@@ -35,6 +35,7 @@ URL:            https://github.com/KhronosGroup/SPIRV-Tools
 Source:         https://github.com/KhronosGroup/SPIRV-Tools/archive/refs/tags/v%rversion.tar.gz
 Source9:        baselibs.conf
 Patch1:         ver.diff
+Patch2:         0001-spirv-val-Add-SPV_AMDX_multi_level_acceleration_stru.patch
 BuildRequires:  bison
 BuildRequires:  cmake >= 3.17.2
 BuildRequires:  gcc%{?gcc_version} >= 9
@@ -42,7 +43,7 @@ BuildRequires:  gcc%{?gcc_version}-c++ >= 9
 BuildRequires:  pkg-config
 BuildRequires:  python3-base
 BuildRequires:  python3-xml
-BuildRequires:  spirv-headers >= 1.202609.0
+BuildRequires:  spirv-headers >= 1.202609.0+git16
 
 %description
 The package includes an assembler, binary module parser,

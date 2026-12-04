@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Wed Dec  2 10:49:39 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2026.5~rc1
+  * Optimizer:
+  * Added pass to convert uniform buffers to push constants.
+  * Added nonwritable-propagation pass.
+  * Added constant folding for more GLSL.std.450 extended
+    instructions, including SAbs and FAbs.
+  * Added OpMemberDecorateIdEXT support.
+  * Allow SPV_KHR_float_controls in local optimizations.
+  * Validator:
+  * Add ray tracing and ray query checks: static
+    RayQuery/RayTracing values, RayQuery in structs, OpCopyObject
+    of RayQuery, RT Volatile memory model, and SER capability
+    requirements.
+  * Add Vulkan checks: Image mask 04865, OpUndef result type,
+    banned OpConstantNull, StencilRefReplacingEXT, Bool in
+    PhysicalStorageBuffer, and Component of array-of-arrays.
+  * Add OpenCL checks: reject Initializer for Workgroup OpVariable
+    and printf format pointers to arrays.
+  * Disassembler:
+  * Fix crash when reordering blocks with missing branch targets.
+- Add 0001-spirv-val-Add-SPV_AMDX_multi_level_acceleration_stru.patch
+
+-------------------------------------------------------------------
 Sat Sep 12 19:58:39 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2026.4~rc2

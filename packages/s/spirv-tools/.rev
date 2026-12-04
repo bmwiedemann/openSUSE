@@ -493,4 +493,12 @@ join Staging:E</comment>
     <comment>- Update to release 2026.4~rc2</comment>
     <requestid>1378312</requestid>
   </revision>
+  <revision rev="62" vrev="1">
+    <srcmd5>6fea165417a4db04ac696c01befb1c2f</srcmd5>
+    <version>2026.5~rc1</version>
+    <time>1796394203</time>
+    <user>anag_factory</user>
+    <comment>- Update to release 2026.5~rc1</comment>
+    <requestid>1402387</requestid>
+  </revision>
 </revisionlist>
