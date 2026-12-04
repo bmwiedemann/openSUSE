@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Fri Dec  4 06:24:32 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.18.5.5:
+  * P2P hardening: remove DNS seed discovery, cap concurrent
+    pingbacks per subnet, track peerlist connection attempts by
+    address, and fix handshake failure handling
+  * Warn when ZMQ RPC or PUB is exposed to untrusted clients
+  * Fix epee HTTP header boundary detection and scan position, a
+    TLS write queue data race, and the EC certificate build with
+    OpenSSL 4
+  * Align alt-chain timestamp validation and reject truncated
+    varints
+  * Handle INT64_MIN in the portable binary archive
+  * wallet2: accept omitted key images when already synchronized
+  * Refresh bundled supercop code and built-in block checkpoints
+    (3819000)
+  * Spec cleanup: use pkgconfig() form for ldns, readline and
+    unbound BuildRequires
+
+-------------------------------------------------------------------
 Thu Oct 15 16:31:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.18.5.4:
@@ -3593,4 +3613,3 @@ Tue Dec 13 17:55:11 UTC 2016 - marec@detebe.org
 Sun Sep 11 18:52:50 UTC 2016 - marec@detebe.org
 
 - initial package build
-

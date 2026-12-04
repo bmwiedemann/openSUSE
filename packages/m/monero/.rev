@@ -42,4 +42,12 @@
     <comment>Update monero to 0.18.5.4. Devel builds green on Factory x86_64/aarch64/ppc64le (no ccache infra failure); s390x still building. Note: VUL sweep not done, no bugwarden in this env.</comment>
     <requestid>1385068</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>0b609a42e6e113ae7738ad8f86ce0bc8</srcmd5>
+    <version>0.18.5.5</version>
+    <time>1796394333</time>
+    <user>anag_factory</user>
+    <comment>Update monero to 0.18.5.5: P2P hardening, epee/OpenSSL 4 fixes, checkpoints 3819000</comment>
+    <requestid>1402942</requestid>
+  </revision>
 </revisionlist>

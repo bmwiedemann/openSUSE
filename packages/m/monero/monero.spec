@@ -36,7 +36,7 @@
 %define description_text_3 Security: Using the power of a distributed peer-to-peer consensus network, every transaction on the network is cryptographically secured. Individual wallets have a 24 word mnemonic seed that is only displayed once, and can be written down to backup the wallet. Wallet files are encrypted with a passphrase to ensure they are useless if stolen.
 %define description_text_4 Untraceability: By taking advantage of ring signatures, a special property of a certain type of cryptography, Monero is able to ensure that transactions are not only untraceable, but have an optional measure of ambiguity that ensures that transactions cannot easily be tied back to an individual user or computer.
 Name:           monero
-Version:        0.18.5.4
+Version:        0.18.5.5
 Release:        0
 Summary:        P2P digital currency
 License:        MIT
@@ -45,7 +45,6 @@ Source0:        %{name}-%{version}.tar.gz
 BuildRequires:  cmake >= 3.0
 BuildRequires:  cppzmq-devel
 BuildRequires:  gcc-c++ >= 4.7.3
-BuildRequires:  ldns-devel >= 1.6.17
 BuildRequires:  libboost_chrono-devel
 BuildRequires:  libboost_date_time-devel
 BuildRequires:  libboost_filesystem-devel
@@ -56,18 +55,20 @@ BuildRequires:  libboost_serialization-devel
 BuildRequires:  libboost_thread-devel
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
-BuildRequires:  readline-devel
 BuildRequires:  shadow
-BuildRequires:  unbound-devel >= 1.4.16
 BuildRequires:  pkgconfig(expat) >= 1.1
 BuildRequires:  pkgconfig(hidapi-hidraw)
+BuildRequires:  pkgconfig(history)
+BuildRequires:  pkgconfig(ldns) >= 1.6.17
 BuildRequires:  pkgconfig(libcrypto)
 BuildRequires:  pkgconfig(libevent) >= 2.0
 BuildRequires:  pkgconfig(liblzma)
 BuildRequires:  pkgconfig(libsodium)
 BuildRequires:  pkgconfig(libssl)
+BuildRequires:  pkgconfig(libunbound) >= 1.4.16
 BuildRequires:  pkgconfig(libunwind)
 BuildRequires:  pkgconfig(protobuf)
+BuildRequires:  pkgconfig(readline)
 
 %description
 %{description_text_1}
