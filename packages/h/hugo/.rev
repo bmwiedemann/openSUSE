@@ -2227,4 +2227,41 @@
   * releaser: Prepare repository for 0.171.0-DEV (forwarded request 1398240 from jfkw)</comment>
     <requestid>1398243</requestid>
   </revision>
+  <revision rev="121" vrev="1">
+    <srcmd5>191019f8b45fadb268799e32a9995b7d</srcmd5>
+    <version>0.171.0</version>
+    <time>1796394268</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.171.0:
+  * releaser: Bump versions for release of 0.171.0
+  * common/paths: Strip hash sign (#) from sanitized paths
+  * hugolib: Fix nil pointer in page Key with debug logging on rebuild
+  * helpers: Fix FormatByteCount for values below 1 GB
+  * resources/images: Add images.Meta filter
+  * tpl/strings: Make truncate return string for string input
+  * Fix --printPathWarnings to detect aliases overwriting pages
+  * cache/dynacache: Rework partition sizing and memory-constrained eviction
+  * markup/highlight: Cache highlighted code across sites
+  * Use Lang as the tiebreaker for sorting pages with the same language weight
+  * resources/page: Deprecate hugo.IsExtended and make it return true
+  * build(deps): bump golang.org/x/tools from 0.52.0 to 0.53.0
+  * build(deps): bump github.com/tdewolff/minify/v2 from 2.24.25 to 2.25.0
+  * build(deps): bump github.com/bits-and-blooms/bitset
+  * tpl/tplimpl: Store suffix-only templates once per media type
+  * build(deps): bump go.opentelemetry.io/otel/sdk from 1.45.0 to 1.47.0
+  * markup/goldmark: Adjust the ToC writer setup
+  * markup/goldmark: Reuse one buffered writer when building the TOC
+  * hugolib: Reuse content for pages with tables across output formats
+  * resources/page: Guard reversed bounds in permalink slices
+  * markup/goldmark: Make renderHooks.{image,link}.useEmbedded always default to fallback
+  * common/urls: Format IPv6 hosts in BaseURL.WithPort
+  * tpl/collections: Compare time.Time values by instant in intersect
+  * Make shared resource picking stable between builds
+  * hugolib: Fix role resource leak when the role is set in the filename
+  * deps: Update github.com/bep/golocales v0.2.0 =&gt; v0.4.0
+  * all: Rename ErrFeatureNotAvailable to ErrExecNotFound
+  * tpl/tplimpl: Fix inconsistent goat rendering in non-HTML output formats
+  * resources: Fix useResourceCacheWhen fallback when PostCSS is not found (forwarded request 1402770 from jfkw)</comment>
+    <requestid>1402776</requestid>
+  </revision>
 </revisionlist>
