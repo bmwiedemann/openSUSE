@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec  1 23:48:16 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests with %check and make check. The
+  keyring and cancel tests skip without a DBus session; running
+  them would also need the Python 2 mock secret service, which
+  Tumbleweed no longer ships.
+
+-------------------------------------------------------------------
 Thu Sep 16 01:58:16 UTC 2021 - Stanislav Brabec <sbrabec@suse.com>
 
 - Remove obsolete translation-update-upstream support

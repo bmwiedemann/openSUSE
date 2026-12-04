@@ -356,4 +356,15 @@
     <comment>Scripted push from GNOME:Factory</comment>
     <requestid>930913</requestid>
   </revision>
+  <revision rev="46" vrev="10">
+    <srcmd5>4142698439b78de7cf227ee67180f8c3</srcmd5>
+    <version>3.12.0</version>
+    <time>1796394228</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream unit tests with %check and make check. The
+  keyring and cancel tests skip without a DBus session; running
+  them would also need the Python 2 mock secret service, which
+  Tumbleweed no longer ships.</comment>
+    <requestid>1402479</requestid>
+  </revision>
 </revisionlist>

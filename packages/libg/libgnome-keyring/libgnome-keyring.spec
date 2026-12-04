@@ -93,6 +93,12 @@ make %{?_smp_mflags} V=1
 find %{buildroot} -type f -name "*.la" -delete -print
 %fdupes %{buildroot}
 
+%check
+# The keyring and cancel tests skip because no DBus session is
+# available in the build. Running them would also need the Python 2
+# mock secret service, which Tumbleweed no longer ships.
+%make_build check
+
 %post -n libgnome-keyring0 -p /sbin/ldconfig
 %postun -n libgnome-keyring0 -p /sbin/ldconfig
 
