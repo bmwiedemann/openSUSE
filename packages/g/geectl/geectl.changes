@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Thu Dec  3 20:07:28 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Add geectl-osc-compat subpackage: /usr/bin/osc symlink activating
+  the osc compatibility shim, Conflicts: osc
+
+-------------------------------------------------------------------
+Thu Dec  3 16:51:40 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Update to version 0.3.2:
+  * Request filing: refuse version downgrades, over-long request
+    text, filing to scmsync-fed targets and to a devel project
+    from a non-devel source; refuse new hard dependencies missing
+    from Factory; verify the target carries the package; omit
+    <options> when filing without cleanup.
+  * Local builds: force --clean on a rerun after a failed build;
+    per-invocation build root; spawn-retry budget; GWDG mirror
+    retries; SELinux and transport fixes.
+  * Changelog validation: close the V9-V16 gaps and add --git-ref.
+  * Remote: add the devel-packages query, versions-across-products
+    and the maintainers-union leaves; read package-meta over the
+    authenticated route.
+  * Auth and config: Bearer takes precedence over Basic with 401
+    failing closed; import every oscrc login section.
+  * Commit: sync package meta from spec after landing; add a
+    compact osc compatibility shim; adopt an existing osc working
+    copy (.osc/) as a geectl working copy.
+
+-------------------------------------------------------------------
 Tue Dec  1 19:34:34 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Update to version 0.3.1:
