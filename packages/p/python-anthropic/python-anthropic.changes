@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Thu Dec  3 20:43:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.17.0:
+  * API: beta analytics project listing in the new projects
+    experience; new organization_url_fetch_disabled error code
+  * Client: do not retry a dropped body when x-should-retry is
+    false; connection errors name host, cause and timeout
+  * Middleware now sees the client's default headers including
+    credentials (redact when logging); workspace and user-profile
+    IDs removable via omit
+  * Streaming and JSONL drops raise anthropic.APIConnectionError
+    (APITimeoutError on timeout) instead of httpx2 errors
+  * Structured outputs: parse(), tool runner and threads return
+    the base ParsedMessage class (picklable, no [TypeVar] repr);
+    output_format schema is transformed once
+  * Parse keeps a field description beside a $ref in the sent
+    schema; hand-written allOf schemas with conflicting
+    descriptions may now be rejected
+  * Tools: error results carry the error's whole message;
+    replace_all over max_file_bytes leaves the file unchanged
+  * Environments: write/edit fails when the memory store does
+    not save; background sync tries time out after 30 seconds
+  * Credentials: plain-http token exchange only for exactly
+    localhost/127.0.0.1/::1; base-URL password kept out of errors
+  * More client, docs and internal cleanups; see upstream's
+    release notes for the full list
+
+-------------------------------------------------------------------
 Wed Dec  2 09:09:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.16.0:
