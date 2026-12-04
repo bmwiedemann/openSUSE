@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Net-Server
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,16 +18,84 @@
 
 %define cpan_name Net-Server
 Name:           perl-Net-Server
-Version:        2.014
+Version:        2.18.0
 Release:        0
+# 2.018 -> normalize -> 2.18.0
+%define cpan_version 2.018
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Extensible Perl internet server
 URL:            https://metacpan.org/release/%{cpan_name}
-Source0:        https://cpan.metacpan.org/authors/id/R/RH/RHANDOM/%{cpan_name}-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/B/BB/BBB/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
+# PATCH-FIX-UPSTREAM https://github.com/rhandom/perl-net-server/issues/46
+Patch0:         Net-Server-2.018-Fix-Net-Server-IP-sanity-check-for-AI_ADDRCONFIG.patch
+# CVE-2026-124290: CPU exhaustion in read_until loop on EOF [bsc#]
+Patch1:         perl-Net-Server-CVE-2026-124290.patch
+# CVE-2026-124291: Indefinite server hold via TLS handshake without timeout [bsc#]
+Patch2:         perl-Net-Server-CVE-2026-124291.patch
+# CVE-2026-124292: Symlink vulnerability in root-opened log/pid files [bsc#]
+Patch3:         perl-Net-Server-CVE-2026-124292.patch
+# CVE-2026-124293: Detached thread count ignores max_servers [bsc#]
+Patch4:         perl-Net-Server-CVE-2026-124293.patch
+# CVE-2026-124294: Regex unanchored alternations in allow_deny rules [bsc#]
+Patch5:         perl-Net-Server-CVE-2026-124294.patch
+# CVE-2026-124295: Malformed request kills worker via re-thrown error [bsc#]
+Patch6:         perl-Net-Server-CVE-2026-124295.patch
+# CVE-2026-124296: Out-of-memory abort in exec_cgi via untrusted Content-Length [bsc#]
+Patch7:         perl-Net-Server-CVE-2026-124296.patch
+# CVE-2026-124297: Client certificate verification skipped [bsc#]
+Patch8:         perl-Net-Server-CVE-2026-124297.patch
+# CVE-2026-124298: Retains root's group privileges if group is not set [bsc#]
+Patch9:         perl-Net-Server-CVE-2026-124298.patch
+# CVE-2026-124299: chroot called without chdir allowing traversal [bsc#]
+Patch10:         perl-Net-Server-CVE-2026-124299.patch
+# CVE-2026-124300: Timeout alarm (SIGALRM) in handler terminates process [bsc#]
+Patch11:         perl-Net-Server-CVE-2026-124300.patch
+# CVE-2026-124301: Process exhaustion: child returning to accept loop [bsc#]
+Patch12:         perl-Net-Server-CVE-2026-124301.patch
+# CVE-2026-124302: Double free of TLS session when socket is closed twice [bsc#]
+Patch13:         perl-Net-Server-CVE-2026-124302.patch
+# CVE-2026-124303: Stale OpenSSL errors cause fatal die on unclean disconnect [bsc#]
+Patch14:         perl-Net-Server-CVE-2026-124303.patch
+# CVE-2026-124304: getline returns empty string instead of undef on EOF [bsc#]
+Patch15:         perl-Net-Server-CVE-2026-124304.patch
+# CVE-2026-124305: World-readable lock_file allows local DoS via flock [bsc#]
+Patch16:         perl-Net-Server-CVE-2026-124305.patch
+# CVE-2026-124306: Path traversal bypasses reverse-proxy ACLs [bsc#]
+Patch17:         perl-Net-Server-CVE-2026-124306.patch
+# CVE-2026-135843: Blocked write during response ignores timeout alarm [bsc#]
+Patch18:         perl-Net-Server-CVE-2026-135843.patch
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
+Provides:       perl(Net::Server) = %{version}
+Provides:       perl(Net::Server::Daemonize) = 0.60.0
+Provides:       perl(Net::Server::Fork)
+Provides:       perl(Net::Server::HTTP)
+Provides:       perl(Net::Server::INET)
+Provides:       perl(Net::Server::INET::Handle)
+Provides:       perl(Net::Server::IP)
+Provides:       perl(Net::Server::Log::Log::Log4perl)
+Provides:       perl(Net::Server::Log::Sys::Syslog)
+Provides:       perl(Net::Server::MultiType)
+Provides:       perl(Net::Server::Multiplex)
+Provides:       perl(Net::Server::Multiplex::MUX)
+Provides:       perl(Net::Server::PSGI)
+Provides:       perl(Net::Server::PreFork)
+Provides:       perl(Net::Server::PreForkSimple)
+Provides:       perl(Net::Server::Proto)
+Provides:       perl(Net::Server::Proto::SSL)
+Provides:       perl(Net::Server::Proto::SSLEAY)
+Provides:       perl(Net::Server::Proto::TCP)
+Provides:       perl(Net::Server::Proto::UDP)
+Provides:       perl(Net::Server::Proto::UNIX)
+Provides:       perl(Net::Server::Proto::UNIXDGRAM)
+Provides:       perl(Net::Server::SIG) = 0.30.0
+Provides:       perl(Net::Server::Single)
+Provides:       perl(Net::Server::Thread)
+Provides:       perl(Net::Server::TiedHandle)
+%undefine       __perllib_provides
 %{perl_requires}
 
 %description
@@ -59,9 +127,9 @@ concept of an flock serialized accept when accepting on multiple ports
 serialization).
 
 %prep
-%autosetup  -n %{cpan_name}-%{version}
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
 
-find . -type f ! -path "*/t/*" ! -name "*.pl" ! -path "*/bin/*" ! -path "*/script/*" ! -name "configure" -print0 | xargs -0 chmod 644
+find . -type f ! -path "*/t/*" ! -name "*.pl" ! -path "*/bin/*" ! -path "*/script/*" ! -path "*/scripts/*" ! -name "configure" -print0 | xargs -0 chmod 644
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor

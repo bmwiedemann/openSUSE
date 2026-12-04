@@ -1,0 +1,12 @@
+diff -ruN Net-Server-2.018.orig/lib/Net/Server/IP.pm Net-Server-2.018/lib/Net/Server/IP.pm
+--- Net-Server-2.018.orig/lib/Net/Server/IP.pm	2026-02-18 04:40:41.000000000 +0100
++++ Net-Server-2.018/lib/Net/Server/IP.pm	2026-05-18 17:00:00.000000000 +0200
+@@ -52,7 +52,7 @@
+         for (@try) { last if $pkg; eval{local $^W=0;require $pm->($_);die "Circular ISA" if $_->isa(__PACKAGE__);$pkg=$_} or $err .= $@=~/^(.*)/ && "\n[$_] ($!) $1"; }
+         if ($pkg) {
+             my $args = { Listen=>1 };
+-            if (not $pkg->new(LocalAddr=>"[::]", Listen=>1) or not $pkg->new(LocalAddr=>"127.0.0.1", Listen=>1)) { # Simple ephemeral sanity pre-check didn't even work
++            if (not $pkg->new(LocalAddr=>"[::]", Listen=>1) or not $pkg->new(LocalAddr=>"127.0.0.1", Listen=>1) or ($pkg->isa("IO::Socket::IP") and not $pkg->new(LocalAddr=>"::1", Listen=>1, Family=>AF_INET6))) { # Simple ephemeral sanity pre-check didn't even work
+                 if ($pkg->new(LocalAddr=>"[::]", Listen=>1, GetAddrInfoFlags => 0) or $pkg->new(LocalAddr=>"127.0.0.1", Listen=>1, GetAddrInfoFlags => 0)) { # Yet DOES work without doing that getaddrinfo AI_ADDRCONFIG AF_NETLINK SOCK_RAW sendto RTM_GETADDR recvmsg interferfaces pre-check boogie dance?
+                     $fake_danger = 1; $@ = ""; # Flag to remember this special network configuration. Pretend like there is no error.
+                 } else {

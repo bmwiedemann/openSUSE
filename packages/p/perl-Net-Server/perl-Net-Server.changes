@@ -1,4 +1,138 @@
 -------------------------------------------------------------------
+Mon Nov 30 14:57:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- added patches
+  CVE-2026-124290: CPU exhaustion in read_until loop on EOF [bsc#1292252]
+  * perl-Net-Server-CVE-2026-124290.patch
+  CVE-2026-124291: Indefinite server hold via TLS handshake without timeout [bsc#1292253]
+  * perl-Net-Server-CVE-2026-124291.patch
+  CVE-2026-124292: Symlink vulnerability in root-opened log/pid files [bsc#1292254]
+  * perl-Net-Server-CVE-2026-124292.patch
+  CVE-2026-124293: Detached thread count ignores max_servers [bsc#1292255]
+  * perl-Net-Server-CVE-2026-124293.patch
+  CVE-2026-124294: Regex unanchored alternations in allow_deny rules [bsc#1292256]
+  * perl-Net-Server-CVE-2026-124294.patch
+  CVE-2026-124295: Malformed request kills worker via re-thrown error [bsc#1292257]
+  * perl-Net-Server-CVE-2026-124295.patch
+  CVE-2026-124296: Out-of-memory abort in exec_cgi via untrusted Content-Length [bsc#1292258]
+  * perl-Net-Server-CVE-2026-124296.patch
+  CVE-2026-124297: Client certificate verification skipped [bsc#1292259]
+  * perl-Net-Server-CVE-2026-124297.patch
+  CVE-2026-124298: Retains root's group privileges if group is not set [bsc#1292260]
+  * perl-Net-Server-CVE-2026-124298.patch
+  CVE-2026-124299: chroot called without chdir allowing traversal [bsc#1292261]
+  * perl-Net-Server-CVE-2026-124299.patch
+  CVE-2026-124300: Timeout alarm (SIGALRM) in handler terminates process [bsc#1292249]
+  * perl-Net-Server-CVE-2026-124300.patch
+  CVE-2026-124301: Process exhaustion: child returning to accept loop [bsc#1292262]
+  * perl-Net-Server-CVE-2026-124301.patch
+  CVE-2026-124302: Double free of TLS session when socket is closed twice [bsc#1292263]
+  * perl-Net-Server-CVE-2026-124302.patch
+  CVE-2026-124303: Stale OpenSSL errors cause fatal die on unclean disconnect [bsc#1292264]
+  * perl-Net-Server-CVE-2026-124303.patch
+  CVE-2026-124304: getline returns empty string instead of undef on EOF [bsc#1292250]
+  * perl-Net-Server-CVE-2026-124304.patch
+  CVE-2026-124305: World-readable lock_file allows local DoS via flock [bsc#1292265]
+  * perl-Net-Server-CVE-2026-124305.patch
+  CVE-2026-124306: Path traversal bypasses reverse-proxy ACLs [bsc#1292251]
+  * perl-Net-Server-CVE-2026-124306.patch
+  CVE-2026-135843: Blocked write during response ignores timeout alarm [bsc#1292266]
+  * perl-Net-Server-CVE-2026-135843.patch
+
+-------------------------------------------------------------------
+Fri Jun 19 10:49:52 UTC 2026 - Tina Müller <tina.mueller@suse.com>
+
+- Add Net-Server-2.018-Fix-Net-Server-IP-sanity-check-for-AI_ADDRCONFIG.patch
+  https://github.com/rhandom/perl-net-server/issues/46
+
+-------------------------------------------------------------------
+Wed Apr  8 20:16:16 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.18.0 (2.018)
+   see /usr/share/doc/packages/perl-Net-Server/Changes
+
+  2.018  Feb 17 2026
+          - Add more ipv6_package tests.
+          - Fix t/Options.t to expect 0.0.0.0 on IPv4-Only systems.
+          - Get rid of requires_ipv6() sniffing.
+          - Make Proto->object always return a single object.
+          - Honor {ipv6_package} config preference even for IPv*.
+  2.017  Feb 08 2026
+          - Thanks to Paul Evans <pevans@cpan.org> "<LeoNerd>" hint
+            about IO::Socket rudely force importing random symbols.
+          * Warn clean IO::Socket::INET6 "Subroutine redefined" spewage.
+          - Thanks to Grok4 xAI for conjuring up several patches.
+          - Thanks to Rob Brown <bbb@cpan.org> for applying patches.
+          - Various test suite framework improvements.
+          * Make test suites return non-zero upon failure.
+          * Fix IPv6 pre-check for tests.
+          * Timeout test server if client crashes, instead of rudely
+            mooching on the listen port forever in the background.
+          * Warn clean for older MakeMaker, such as 6.30.
+          - Fix POD errors.
+          - Allow static Proto methods to be imported as normal routines.
+          - Create Net::Server::IP compatibility wrapper module.
+          - Honor {ipv6_package} config preference more reliably.
+          - GetAddrInfoFlags compatibility patch for systems with spoofed
+            networks on loopback interfaces using IO::Socket::IP.
+          * Now IPv4 & IPv6 finally works with OpenVZ or fake loopback or
+            venet0 or even on IPv6-only machines even without public
+            routability for that AF_* Address Family. These used to fail.
+          - Handle special IPv6 behaviors, like OpenBSD and WinXP.
+          - Emulate IO::Socket::IP {V6Only} behavior for IO:Socket::INET6.
+          - Fall back to IO::Socket::INET if no IPv6 module available.
+          - Various SSLEAY fixes:
+          * Add more SSLEAY tests to help with debugging.
+          * Fixed errors on older Net::SSLeay < 1.49.
+          * Fix tied SYSREAD $scalar input syntax instead of only ref \$scalar
+            sysread FILEHANDLE,SCALAR,LENGTH,OFFSET
+          * Fix SSLEAY->read_until logic
+          * Fixed some errors with newer Net::SSLeay & OpenSSL 3.x:
+   167772454. error:0A000126:SSL routines::unexpected eof while reading
+   167772567. error:0A000197:SSL routines::shutdown while in init
+          - Get test suite to pass cleanly on all variations tested:
+          * Linux Kernel: 2.6.18, 3.10.0, 4.18.0, 5.14.0, 6.2.16, 6.8.0
+          * Flavor: Ubuntu 24.04, Debian 12, Fedora 42, RHEL5/6/7/8/9
+          * WinDoze: Cygwin, MinGW64, WinXP, Win7, Win10, Win11, GitBash
+          * Other OS: OpenBSD, Darwin, MacOSX, FreeBSD
+          * OpenSSL 0.9.8e, 1.0.1e, 1.0.2k, 1.1.1k, 3.2.2, 3.5.1
+          * Hypervisor: OpenVZ, KVM, VirtualBox, VirtIO, VMWare, Docker
+          * Dual-Stack Networks: IPv4, IPv6, IPv*, IPv4-Only, IPv6-Only
+          * Perl: 5.8.8 5.10.1 5.16.3 5.26.3 5.32.1 5.34.1 5.36.0 5.38.2 5.40.2
+          * Net::SSLeay: 1.30, 1.35, 1.55, 1.88, 1.94
+          * Socket: 1.78, 1.82, 1.97, 1.99, 2.010, 2.027, 2.031, 2.040
+          * Socket6: None, 0.19, 0.23, 0.28, 0.29
+          * IO::Socket::IP: None, 0.21, 0.38, 0.41
+          * IO::Socket::INET6: None 2.51 2.56 2.66 2.67 2.69 2.72 2.73
+  2.016  Jan 26 2026
+          - Honor platform-provided IPV6_V6ONLY value.
+          - Fix $xflags NIx_* logic emulation.
+          - Make stub honor wantarray context invocation.
+          - Don't require ipv6_package to run routines.
+          - Show correct line num if stub routine dies.
+          - Warn clean safe_* routines.
+          - Avoid "string" eval.
+          - Allow caller to import any Proto routine.
+          - Allow to import all exportable Socket macros.
+  2.015  Jan 21 2026
+          - Compatibility fix to work with MakeMaker prior to 6.58.
+            (Pull Request #35 by Gabor Szabo <gabor@szabgab.com>)
+          - Update META info from dzil. (rt #94977)
+          - Compatibility fix to work with Net::SSLeay prior to 1.34.
+            (Pull Request #38 by Petr Pisar <ppisar@redhat.com>)
+          - Multiplex fix for Perl 5.40.x (rt #172029)
+          - Compatibility fix to work with Socket.pm prior to 1.93.
+          - Remove all bindv6only sniffing. Always use setsockopt to
+            set IPV6_V6ONLY flag appropriately based on {ipv}.
+          - Honor {ipv6_package} preference, if specified.
+          - Fix to work without deprecated "Socket6.pm" module.
+            (IO::Socket::IP can handle everything now.)
+          - Fix {reverse_lookups} with {udp_true}.
+          - Fix tests where "localhost" is not listed as IPv6 loopback.
+          - Add more various {ipv} and NO_IPV6 tests.
+          - Fix comments, wordings, messages, and POD. (rt #85052)
+
+-------------------------------------------------------------------
 Wed Mar 15 09:51:13 UTC 2023 - Tina Müller <tina.mueller@suse.com>
 
 - Remove patch fix-UDB-receiving-in-Fork-server.patch, has been fixed

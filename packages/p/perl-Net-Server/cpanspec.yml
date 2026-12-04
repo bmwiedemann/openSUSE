@@ -7,8 +7,8 @@
 #sources:
 #  - source1
 #  - source2
-#patches:
-#  bar.patch:
+patches:
+  Net-Server-2.018-Fix-Net-Server-IP-sanity-check-for-AI_ADDRCONFIG.patch: -p1 PATCH-FIX-UPSTREAM https://github.com/rhandom/perl-net-server/issues/46
 #  baz.patch: PATCH-FIX-OPENSUSE
 #preamble: |-
 # BuildRequires:  gcc-c++

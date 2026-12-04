@@ -226,4 +226,41 @@
     <comment></comment>
     <requestid>1072072</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>b3e30add08cb119c79ef40cf1e59d865</srcmd5>
+    <version>2.18.0</version>
+    <time>1796394211</time>
+    <user>anag_factory</user>
+    <comment>- added patches
+  CVE-2026-124290: CPU exhaustion in read_until loop on EOF [bsc#1292252]
+  * perl-Net-Server-CVE-2026-124290.patch
+  CVE-2026-124291: Indefinite server hold via TLS handshake without timeout [bsc#1292253]
+  * perl-Net-Server-CVE-2026-124291.patch
+  CVE-2026-124292: Symlink vulnerability in root-opened log/pid files [bsc#1292254]
+  * perl-Net-Server-CVE-2026-124292.patch
+  CVE-2026-124293: Detached thread count ignores max_servers [bsc#1292255]
+  * perl-Net-Server-CVE-2026-124293.patch
+  CVE-2026-124294: Regex unanchored alternations in allow_deny rules [bsc#1292256]
+  * perl-Net-Server-CVE-2026-124294.patch
+  CVE-2026-124295: Malformed request kills worker via re-thrown error [bsc#1292257]
+  * perl-Net-Server-CVE-2026-124295.patch
+  CVE-2026-124296: Out-of-memory abort in exec_cgi via untrusted Content-Length [bsc#1292258]
+  * perl-Net-Server-CVE-2026-124296.patch
+  CVE-2026-124297: Client certificate verification skipped [bsc#1292259]
+  * perl-Net-Server-CVE-2026-124297.patch
+  CVE-2026-124298: Retains root's group privileges if group is not set [bsc#1292260]
+  * perl-Net-Server-CVE-2026-124298.patch
+  CVE-2026-124299: chroot called without chdir allowing traversal [bsc#1292261]
+  * perl-Net-Server-CVE-2026-124299.patch
+  CVE-2026-124300: Timeout alarm (SIGALRM) in handler terminates process [bsc#1292249]
+  * perl-Net-Server-CVE-2026-124300.patch
+  CVE-2026-124301: Process exhaustion: child returning to accept loop [bsc#1292262]
+  * perl-Net-Server-CVE-2026-124301.patch
+  CVE-2026-124302: Double free of TLS session when socket is closed twice [bsc#1292263]
+  * perl-Net-Server-CVE-2026-124302.patch
+  CVE-2026-124303: Stale OpenSSL errors cause fatal die on unclean disconnect [bsc#1292264]
+  * perl-Net-Server-CVE-2026-124303.patch
+  CVE-2026-124304: getline returns empty string instead of undef on EOF [bsc#1292250]</comment>
+    <requestid>1402416</requestid>
+  </revision>
 </revisionlist>
