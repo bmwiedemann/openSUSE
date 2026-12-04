@@ -28,6 +28,8 @@ URL:            https://gitlab.gnome.org/GNOME/libmediaart
 Source0:        https://download.gnome.org/sources/libmediaart/1.9/%{name}-%{version}.tar.xz
 
 BuildRequires:  gcc-c++
+# Image loaders used by gdk-pixbuf for the unit tests
+BuildRequires:  glycin-loaders
 BuildRequires:  gobject-introspection-devel >= 1.30.0
 BuildRequires:  gtk-doc
 BuildRequires:  meson
@@ -86,6 +88,9 @@ extraction and lookup for applications on the desktop.
 
 %install
 %meson_install
+
+%check
+%meson_test
 
 %post -n libmediaart-2_0-0 -p /sbin/ldconfig
 %postun -n libmediaart-2_0-0 -p /sbin/ldconfig

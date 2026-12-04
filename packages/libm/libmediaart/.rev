@@ -146,4 +146,14 @@
     <comment></comment>
     <requestid>1249813</requestid>
   </revision>
+  <revision rev="17" vrev="2">
+    <srcmd5>7f94873f6ec3e092fc801e781e8a7f28</srcmd5>
+    <version>1.9.7</version>
+    <time>1796394230</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream unit tests with %meson_test and add the
+  glycin-loaders BuildRequires for the image formats the tests
+  exercise.</comment>
+    <requestid>1402480</requestid>
+  </revision>
 </revisionlist>
