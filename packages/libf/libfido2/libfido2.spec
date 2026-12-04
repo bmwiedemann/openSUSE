@@ -93,6 +93,7 @@ This package contains the udev rules for FIDO2 compatible devices.
 %cmake \
     -DCBOR_LIBRARY_DIRS=%{_libdir} \
     -DBUILD_EXAMPLES=OFF \
+    -DBUILD_TESTS=ON \
     -DNFC_LINUX=ON
 %cmake_build
 
@@ -106,6 +107,16 @@ mkdir -p %{buildroot}%{_udevrulesdir}
 install -m 0644 udev/70-u2f.rules %{buildroot}%{_udevrulesdir}/70-fido2.rules
 
 find %{buildroot} -type f -name "*.a" -delete -print
+
+%check
+# The upstream regress suite uses mock devices and needs no hardware.
+# regress_compress is static-library-only and is not built because the
+# distro builds shared-only; no test was skipped or removed.
+# SLE 15 (and Leap 15.x) stay unchanged; SLE 15 gets the tests in its
+# maintenance update.
+%if 0%{?suse_version} > 1500
+%ctest
+%endif
 
 %post   -n %{name}-%{sover} -p /sbin/ldconfig
 %postun -n %{name}-%{sover} -p /sbin/ldconfig

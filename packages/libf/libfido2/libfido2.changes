@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec  1 15:13:09 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream regress tests with %ctest in %check. The
+  suite uses mock devices and needs no hardware. Regression tests
+  were disabled in 2018 by fix-release-build.patch as proposed by
+  upstream; that patch was dropped in 0.4.0 and the current suite
+  passes.
+
+-------------------------------------------------------------------
 Thu Sep  3 14:02:51 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
 
 - Drop USE_HIDAPI, as it produces a race condition (bsc#1234010)
