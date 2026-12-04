@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  1 22:16:56 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream meson test (autest) in %check. It is the only
+  upstream test and a build and link smoke check. Enabled for
+  suse_version > 1500 so SLE 15 and Leap 15 stay unchanged.
+
+-------------------------------------------------------------------
 Fri Mar 28 12:26:06 UTC 2025 - Stefan Dirsch <sndirsch@suse.com>
 
 - replaced fix-sed-for-manpages.patch with upstream patch

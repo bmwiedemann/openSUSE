@@ -1,7 +1,7 @@
 #
 # spec file for package libXau
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -86,6 +86,11 @@ in %{lname}.
 %install
 %meson_install
 %fdupes %{buildroot}/%{_prefix}
+
+%check
+%if 0%{?suse_version} > 1500
+%meson_test
+%endif
 
 %post -n %{lname} -p /sbin/ldconfig
 %postun -n %{lname} -p /sbin/ldconfig
