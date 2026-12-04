@@ -392,4 +392,12 @@
     <comment>[bsc#1285066], CVE-2026-103658</comment>
     <requestid>1384641</requestid>
   </revision>
+  <revision rev="47" vrev="1">
+    <srcmd5>d145fa060e17cb3e27a1222775825562</srcmd5>
+    <version>0.60.8.3</version>
+    <time>1796394240</time>
+    <user>anag_factory</user>
+    <comment>[bsc#1284337], [bsc#1284338], [bsc#1284339], [bsc#1285066], CVE-2026-103658, CVE-2026-75818, CVE-2026-75819, CVE-2026-75820</comment>
+    <requestid>1402999</requestid>
+  </revision>
 </revisionlist>

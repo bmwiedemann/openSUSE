@@ -1,4 +1,31 @@
 -------------------------------------------------------------------
+Fri Dec  4 09:35:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- version update to 0.60.8.3:
+  * Fix CVE-2026-75818 [bsc#1284337], CVE-2026-75819 [bsc#1284338]
+    and CVE-2026-75820 [bsc#1284339].
+  * Fix CVE-2026-103658 [bsc#1285066] (arbitrary code execution via
+    crafted dictionary file).
+  * Fix various other memory problems.
+  * Fix various typos in documentation.
+  * Remove unused MySpell example code.
+- drop patches fixed upstream:
+  * aspell-CVE-2026-75818.patch
+  * aspell-CVE-2026-75819.patch
+  * aspell-CVE-2026-75820.patch
+  * aspell-CVE-2026-103658.patch
+
+-------------------------------------------------------------------
+Sat Nov 28 15:46:50 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite on Tumbleweed and newer: run the
+  standalone harness in test/ during %check. It builds a private
+  copy and checks the suggestion engine against the pinned
+  2018.04.16 English dictionary, supplied as test data.
+- Add bzip2, diffutils and perl(IPC::System::Simple) build
+  requirements for the harness.
+
+-------------------------------------------------------------------
 Tue Oct 13 15:10:09 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - added patches

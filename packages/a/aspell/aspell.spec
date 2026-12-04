@@ -17,7 +17,7 @@
 
 
 Name:           aspell
-Version:        0.60.8.2
+Version:        0.60.8.3
 Release:        0
 Summary:        A Spell Checker
 License:        GFDL-1.1-or-later AND SUSE-BSD-Mark-Modifications AND LGPL-2.1-only AND HPND
@@ -27,16 +27,12 @@ Source0:        https://ftp.gnu.org/gnu/aspell/%{name}-%{version}.tar.gz
 Source1:        https://ftp.gnu.org/gnu/aspell/%{name}-%{version}.tar.gz.sig
 Source2:        %{name}.keyring
 Source100:      baselibs.conf
+# Test data for the upstream test harness; the expected suggestion
+# results in test/suggest are pinned to this dictionary version. It is
+# shipped in the source package on all targets and is not installed.
+Source200:      https://ftp.gnu.org/gnu/aspell/dict/en/aspell6-en-2018.04.16-0.tar.bz2
 # PATCH-FIX-OPENSUSE aspell-quotes.patch lmichnovic@suse.cz -- Fix command execution in script "run-with-aspell"
 Patch1:         aspell-quotes.patch
-# CVE-2026-75818: heap-based buffer overflow in the decompressor in `prog/prezip.c` can lead to memory corruption and process crash [bsc#1284337]
-Patch2:         aspell-CVE-2026-75818.patch
-# CVE-2026-75820: integer truncation in `WritableDict::add() ` of ` modules/speller/default/writable.cpp` can lead to heap corruption [bsc#1284339]
-Patch3:         aspell-CVE-2026-75820.patch
-# CVE-2026-75819: out-of-bounds read in `ReadOnlyDict::load()` of `readonly_ws.cpp` can lead to heap memory disclosure or application crash [bsc#1284338]
-Patch4:         aspell-CVE-2026-75819.patch
-# CVE-2026-103658: Arbitrary code execution via crafted dictionary file [bsc#1285066]
-Patch5:         aspell-CVE-2026-103658.patch
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  libtool
@@ -48,6 +44,12 @@ Suggests:       aspell-ispell
 Suggests:       aspell-spell
 Provides:       pspell = %{version}
 Obsoletes:      pspell < %{version}
+# Test harness dependencies, used only on Tumbleweed and newer.
+%if 0%{?suse_version} > 1500
+BuildRequires:  bzip2
+BuildRequires:  diffutils
+BuildRequires:  perl(IPC::System::Simple)
+%endif
 
 %description
 GNU Aspell is a spell checker planned to eventually replace Ispell. It
@@ -145,6 +147,23 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %fdupes -s %{buildroot}
 
 %find_lang %{name}
+
+%check
+%if 0%{?suse_version} > 1500
+# The tests are a standalone harness in test/ that builds a private
+# static copy and compares suggestions against pinned data. Its
+# out-of-tree configure refuses a source tree that is already
+# configured by the main build. Run it from a copy made after install
+# and then distcleaned, so the original source tree used for the
+# documentation and file list stays intact. Place the pinned dictionary
+# tarball in the copy so it does not download it.
+rm -rf ../aspell-check
+cp -a . ../aspell-check
+cd ../aspell-check
+%make_build distclean
+cp %{SOURCE200} test/aspell6-en-2018.04.16-0.tar.bz2
+%make_build -C test
+%endif
 
 %post
 %install_info --info-dir=%{_infodir} %{_infodir}/%{name}.info%{ext_info}
