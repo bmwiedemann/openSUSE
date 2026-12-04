@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec  2 11:35:57 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Replace bundled pip-20.0.2 wheel (which is incompatible with
+  Python 3.12, it requires removed modules imp, distutils, and
+  pkgutil.ImpImporter, so ensurepip failed and broke
+  test_peg_generator) with pip-26.2.2-py3-none-any.whl from the
+  openSUSE python-pip package (uses the system CA bundle
+  /etc/ssl/ca-bundle.pem).
+- Drop unused setuptools-67.7.2 wheel; ensurepip in Python 3.12
+  no longer bundles setuptools.
+
+-------------------------------------------------------------------
+Tue Dec  1 16:55:45 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Update bundled pip wheels to pip-20.0.2-py2.py3-none-any.whl
+  patched from SUSE:SLE-15-SP4:Update/python3-pip
+  Fixing also bsc#1262429 CVE-2026-3219, bsc#1273094
+  CVE-2026-13346, bsc#1273091 CVE-2026-13346, bsc#1274743
+  CVE-2026-1703, bsc#1273090 CVE-2026-13346, bsc#1266669
+  CVE-2026-8643, and bsc#1276903 or bsc#1277271.
+
+-------------------------------------------------------------------
 Wed Nov 25 20:36:53 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - CVE-2026-115791: Prevent shadowing stdlib in

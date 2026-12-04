@@ -141,6 +141,10 @@ Source20:       idle3.appdata.xml
 # 3. mkdir Vendor && mv usr/include/* Vendor/
 # 4. tar cJf bluez-devel-vendor.tar.xz Vendor/
 Source21:       bluez-devel-vendor.tar.xz
+
+# Fixed bundled pip wheel (from the openSUSE python-pip package)
+Source31:       pip-26.2.2-py3-none-any.whl
+
 Source98:       python312-rpmlintrc
 # Tarball is signed by the GPG key of Pablo Galindo Salgado (0x64E628F8D684696D)
 # https://keybase.io/pablogsal/pgp_keys.asc?fingerprint=a035c8c19219ba821ecea86b64e628f8d684696d
@@ -490,6 +494,13 @@ if test -z "$QUILT_COMMAND" ; then
 
     # Add vendored bluez-devel files
     tar xvf %{SOURCE21}
+
+    # Replace bundled pip wheel with the updated one
+    rm -v Lib/ensurepip/_bundled/*.whl
+    PIPVER=$(basename %{SOURCE31}|cut -d- -f2)
+    cp -v %{SOURCE31} Lib/ensurepip/_bundled/pip-${PIPVER}-py3-none-any.whl
+    sed -E -i -e "s/^(\s*_PIP_VERSION\s+=\s+)\"[0-9.]+\"/\1\"${PIPVER}\"/" \
+        Lib/ensurepip/__init__.py
 fi
 
 %build

@@ -2328,4 +2328,26 @@ CVE-2026-3276-On2-unicodedata-normalize.patch
   CVE-2026-124249-cookiejar-delete-expired.patch</comment>
     <requestid>1401357</requestid>
   </revision>
+  <revision rev="60" vrev="4">
+    <srcmd5>f5abc31f10efeba0368c4affe8eb5b40</srcmd5>
+    <version>3.12.16</version>
+    <time>1796394209</time>
+    <user>anag_factory</user>
+    <comment>- Replace bundled pip-20.0.2 wheel (which is incompatible with
+  Python 3.12, it requires removed modules imp, distutils, and
+  pkgutil.ImpImporter, so ensurepip failed and broke
+  test_peg_generator) with pip-26.2.2-py3-none-any.whl from the
+  openSUSE python-pip package (uses the system CA bundle
+  /etc/ssl/ca-bundle.pem).
+- Drop unused setuptools-67.7.2 wheel; ensurepip in Python 3.12
+  no longer bundles setuptools.
+
+- Update bundled pip wheels to pip-20.0.2-py2.py3-none-any.whl
+  patched from SUSE:SLE-15-SP4:Update/python3-pip
+  Fixing also bsc#1262429 CVE-2026-3219, bsc#1273094
+  CVE-2026-13346, bsc#1273091 CVE-2026-13346, bsc#1274743
+  CVE-2026-1703, bsc#1273090 CVE-2026-13346, bsc#1266669
+  CVE-2026-8643, and bsc#1276903 or bsc#1277271.</comment>
+    <requestid>1402404</requestid>
+  </revision>
 </revisionlist>
