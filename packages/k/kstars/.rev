@@ -1342,4 +1342,14 @@
     <comment>1</comment>
     <requestid>1382221</requestid>
   </revision>
+  <revision rev="157" vrev="1">
+    <srcmd5>67182169d5d89eca89c006922c298c46</srcmd5>
+    <version>3.8.6</version>
+    <time>1796394319</time>
+    <user>anag_factory</user>
+    <comment>- Update to 3.8.6:
+  * https://invent.kde.org/education/kstars/-/compare/stable-3.8.5...stable-3.8.6
+- Drop removal of libhtmesh.a, upstream no longer installs it</comment>
+    <requestid>1402856</requestid>
+  </revision>
 </revisionlist>

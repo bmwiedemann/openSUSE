@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec  3 19:43:06 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 3.8.6:
+  * https://invent.kde.org/education/kstars/-/compare/stable-3.8.5...stable-3.8.6
+- Drop removal of libhtmesh.a, upstream no longer installs it
+
+-------------------------------------------------------------------
 Fri Oct  2 04:20:11 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to 3.8.5:
