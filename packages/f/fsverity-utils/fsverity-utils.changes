@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 07:52:48 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests with make check, which builds and
+  runs the digest, hash algorithm and signature test programs and
+  exercises the fsverity command line.
+
+-------------------------------------------------------------------
 Tue Mar 24 21:28:12 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.7:

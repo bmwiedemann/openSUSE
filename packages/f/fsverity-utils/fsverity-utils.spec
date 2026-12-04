@@ -67,6 +67,11 @@ and library files.
 
 rm %{buildroot}/%{_libdir}/libfsverity.a
 
+%if 0%{?suse_version} > 1500
+%check
+%make_build check USE_SHARED_LIB=1
+%endif
+
 %post -n libfsverity0 -p /sbin/ldconfig
 %postun -n libfsverity0 -p /sbin/ldconfig
 
