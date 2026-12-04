@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec  1 18:17:36 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Build the upstream C test suite (qrcodegen-test) in %build and run
+  it in %check. 521 test cases.
+
+-------------------------------------------------------------------
 Fri Nov  7 07:52:18 UTC 2025 - Fridrich Strba <fstrba@suse.com>
 
 - Building also the Java implementation

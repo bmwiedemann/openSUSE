@@ -1,7 +1,7 @@
 #
 # spec file for package QR-Code-generator
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -111,6 +111,12 @@ pushd ../java
 ant jar javadoc
 popd
 
+# Build the C test here; %check only runs it.
+export CFLAGS="%{optflags}"
+pushd ../c
+%make_build qrcodegen-test
+popd
+
 %install
 %cmake_install
 
@@ -131,6 +137,13 @@ popd
 
 %ldconfig_scriptlets -n %{libcname}
 %ldconfig_scriptlets -n %{libcppname}
+
+%check
+# The test binary was built in %build without NDEBUG, so the assert()
+# based checks are active.
+pushd c
+./qrcodegen-test
+popd
 
 %files %{python_files}
 %license Readme.markdown
