@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  1 11:43:31 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests with make check. The %check was
+  dropped with the 0.16.3 update, without a stated reason. The
+  current 0.17.1 suite passes.
+
+-------------------------------------------------------------------
 Fri Jan 10 10:35:42 UTC 2025 - Samuel Cabrero <scabrero@suse.de>
 
 - Remove unnecessary build dependency libpackagekit-glib2-devel

@@ -76,6 +76,11 @@ PATH=$PATH:%{_prefix}/lib/mit/bin
 %find_lang %{name}
 ln -s %{_sbindir}/service %{buildroot}%{_sbindir}/rc%{name}
 
+%if 0%{?suse_version} > 1500
+%check
+%make_build check
+%endif
+
 %pre
 if [ -f %{_localstatedir}/lib/systemd/migrated/%{name} ]; then
 %service_add_pre %{name}.service
