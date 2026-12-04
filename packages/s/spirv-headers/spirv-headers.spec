@@ -16,6 +16,13 @@
 #
 
 
+# The git repo is a hodgepodge.
+# CMakeLists.txt's project() line contains 1.5.5, but this is outdated.
+# The SPIR-V version is 1.6.4 (include/spirv/unified1/spirv.core.grammar.json)
+# Most recent git tag is v1.202609.0, but that sorts lower than v2026.08.0.
+# They add vulkan-sdk tags that reflect the Vulkan version (1.4),
+# and the independently increasing toolchain release number (363).
+
 # Leap 15 and SLES 15 defaults to GCC 7, which does not have stable C++17 ABI.
 # See https://bugzilla.suse.com/show_bug.cgi?id=1235697
 %if 0%{?suse_version} < 1600
@@ -23,13 +30,16 @@
 %endif
 
 Name:           spirv-headers
-Version:        1.202609.0
+Version:        1.202609.0+git16
+%define innerver 1.4.363
+%define rev fb1379425b16e58dcbdda7be0f8604a7f5cdce78
 Release:        0
 Summary:        Machine-readable files from the SPIR-V registry
 License:        MIT
 Group:          Development/Libraries/C and C++
 URL:            https://github.com/KhronosGroup/SPIRV-Headers
-Source:         https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/v%version.tar.gz
+Source:         https://github.com/KhronosGroup/SPIRV-Headers/archive/%rev.tar.gz
+#Source:         https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-%innerver.0.tar.gz
 BuildArch:      noarch
 BuildRequires:  cmake >= 2.8
 BuildRequires:  fdupes
@@ -47,7 +57,7 @@ registry. This includes:
 * The XML registry file.
 
 %prep
-%autosetup -n SPIRV-Headers-%version
+%autosetup -n SPIRV-Headers-%rev -p1
 
 %build
 %cmake \

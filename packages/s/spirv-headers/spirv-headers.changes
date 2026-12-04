@@ -1,7 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec  2 10:36:00 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to snapshot 1.202609.0+git16 (fb13794)
+  * Added NonSemanticGraphDebugInfo instruction set.
+  * Added ArmExperimentalMLOperations instruction set.
+  * Added Pred as a new SPIR-V source language.
+  * Implemented Samsung Intrinsic decoration.
+  * New extensions: SPV_AMD_weak_linkage, SPV_KHR_opacity_micromap,
+    SPV_EXT_split_barrier, SPV_NV_cooperative_matrix_decode_vector,
+    SPV_EXT_ocp_microscaling_types, SPV_QCOM_multiple_wait_queues,
+    SPV_QCOM_image_processing3,
+    SPV_EXT_cooperative_matrix_maintenance1,
+    SPV_QCOM_bfloat16_muladd, SPV_QCOM_subgroup_size.
+  * Added support for SPV_INTEL_subgroup_bitcast_shuffle,
+    SPV_INTEL_pause extensions.
+
+-------------------------------------------------------------------
 Sat Sep 12 20:18:38 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
-- Update to relesae 1.202609.0
+- Update to release 1.202609.0
   * Add Java output
   * Add SPV_EXT_cooperative_matrix_maintenance1,
     SPV_QCOM_bfloat16_muladd, SPV_QCOM_subgroup_size
