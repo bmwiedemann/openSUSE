@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec  3 19:40:03 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 3.0.28:
+  * python: import rpcclient relatively in the seadrive package (#45)
+
+-------------------------------------------------------------------
 Thu Nov  5 08:06:17 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update fuse3.patch to handle fuse3's changed runtime defaults:
