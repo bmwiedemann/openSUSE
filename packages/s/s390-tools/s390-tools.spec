@@ -101,6 +101,8 @@ Patch905:       s390-tools-Remove-phmac_s390.patch
 ###
 Patch910:       s390-tools-ALP-zdev-live.patch
 ###
+Patch920:       s390-tools-rust-cargo-build-dir.patch
+###
 
 BuildRequires:  curl-devel
 BuildRequires:  gcc
@@ -108,6 +110,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  gettext-tools
 BuildRequires:  glib2-devel
 BuildRequires:  zlib-devel
+BuildRequires:  zstd
 ### Cargo / Rust (common for s390x and x86_64)
 BuildRequires:  rust  >= 1.85.0
 BuildRequires:  cargo >= 1.85.0
@@ -121,6 +124,7 @@ BuildRequires:  openssl-devel >= 1.1.1l
 BuildRequires:  dracut
 BuildRequires:  fuse3-devel
 BuildRequires:  glibc-devel-static
+BuildRequires:  glibc-gconv-modules-extra
 BuildRequires:  kernel-zfcpdump
 BuildRequires:  libcryptsetup-devel >= 2.8.2
 BuildRequires:  libjson-c-devel
@@ -147,6 +151,7 @@ Requires:       coreutils
 Requires:       util-linux
 %ifarch s390x
 Requires:       gawk
+Requires:       glibc-gconv-modules-extra
 Requires:       iproute2
 Requires:       makedumpfile
 Requires:       perl-base
@@ -372,7 +377,7 @@ EOF
 mkdir -p %{buildroot}/boot/zipl
 mkdir -p %{buildroot}%{_sysconfdir}/zkey/repository
 
-%make_install \
+%make_install %{?_smp_mflags} \
      ARCH=s390x \
      ZFCPDUMP_DIR=%{_prefix}/lib/s390-tools/zfcpdump \
      DISTRELEASE=%{rbrelease} \
@@ -708,7 +713,7 @@ export KERNELIMAGE_MAKEFLAGS="%{?_smp_mflags}"
      HAVE_DRACUT=1
 
 %install
-%make_install \
+%make_install %{?_smp_mflags} \
      DISTRELEASE=%{rbrelease} \
      SYSTEMDSYSTEMUNITDIR=%{_unitdir} \
      UDEVRUNDIR=/run/udev \
@@ -726,9 +731,10 @@ export KERNELIMAGE_MAKEFLAGS="%{?_smp_mflags}"
 
 # --- Shell Completions ---
 # Using wildcards prevents the need to manually list every new completion file
+%dir %{_datadir}/bash-completion
+%dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/*
 %dir %{_datadir}/zsh
-%{_datadir}/zsh/*
 %dir %{_datadir}/zsh/site-functions
 %{_datadir}/zsh/site-functions/_*
 

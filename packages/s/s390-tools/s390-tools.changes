@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Thu Dec  3 09:00:14 UTC 2026 - Nikolay Gueorguiev <nikolay.gueorguiev@suse.com>
+
+- Added BuildRequires and Requires (bsc#1292799)
+  * BuildRequires:  glibc-gconv-modules-extra
+  * Requires:       glibc-gconv-modules-extra
+- Added BuildRequires
+  * BuildRequires:  zstd
+- Added flags %{?_smp_mflags} to %make_install
+- Fix installation of shell completions with cargo >= 1.100 
+  (several build-script out directories per package)
+  * s390-tools-rust-cargo-build-dir.patch
+- Re-vendor-ed vendor.tar.zst
+
+-------------------------------------------------------------------
 Fri Nov 20 17:41:05 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - include license
