@@ -68,4 +68,14 @@
   (gh#mpeterv/luacheck!238)</comment>
     <requestid>1368062</requestid>
   </revision>
+  <revision rev="7" vrev="2">
+    <srcmd5>e429bb0d7cbb1591894f33ba745ffb79</srcmd5>
+    <version>1.2.0</version>
+    <time>1796394358</time>
+    <user>anag_factory</user>
+    <comment>drop local %lua_value definition in favour of central definition in lua-macros
+
+- Use %{lua_exec} in %check instead of unversioned lua.</comment>
+    <requestid>1403002</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Nov 29 01:01:31 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Drop local %lua_value definition in favour of central
+  definition in lua-macros.
+- Use %{lua_exec} in %check instead of unversioned lua.
+
+-------------------------------------------------------------------
 Wed Jul 22 09:58:40 UTC 2026 - Michal Suchanek <msuchanek@suse.de>
 
 - Lua 5.5 support

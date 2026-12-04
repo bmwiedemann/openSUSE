@@ -21,11 +21,6 @@
 %define mod_name luacheck
 # Remove file dependency on the interpreter
 %alternatives_requires_exclude
-%if "%{flavor}" == "luajit"
-%define lua_value  52
-%else
-%define lua_value  %(echo "%{flavor}" |sed -e 's:lua::')
-%endif
 Version:        1.2.0
 Release:        0
 Summary:        Command-line tool for linting and static analysis of Lua code
@@ -92,7 +87,7 @@ ln -sf %{_sysconfdir}/alternatives/luacheck %{buildroot}%{_bindir}/luacheck
 %check
 LUA_PATH='%{lua_noarchdir}/?.lua;%{lua_noarchdir}/?/init.lua'
 export LUA_PATH="%{buildroot}%{lua_noarchdir}/?.lua;%{buildroot}%{lua_noarchdir}/?/init.lua;${LUA_PATH}"
-lua %{buildroot}%{_bindir}/luacheck-%{flavor} src/
+%{lua_exec} %{buildroot}%{_bindir}/luacheck-%{flavor} src/
 
 %post
 %{_sbindir}/update-alternatives --install %{_bindir}/luacheck luacheck %{_bindir}/luacheck-%{flavor} %{lua_value}
