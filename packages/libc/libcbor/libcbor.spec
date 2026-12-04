@@ -116,6 +116,11 @@ cp %{SOURCE1} %{buildroot}%{_mandir}/man3
 %cmake_install
 %endif
 
+%if "%{flavor}" != "doc"
+%check
+%ctest
+%endif
+
 %post -n %{lname} -p /sbin/ldconfig
 %postun -n %{lname} -p /sbin/ldconfig
 

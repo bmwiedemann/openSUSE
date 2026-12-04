@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec  1 13:28:02 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream unit tests in %check with ctest. They are
+  already built with -DWITH_TESTS=ON.
+
+-------------------------------------------------------------------
 Thu May  7 05:56:47 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.14.0:
