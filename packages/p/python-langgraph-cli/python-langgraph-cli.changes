@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec  3 17:00:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.4.45:
+  * Accept unchanged create-only flags when updating an
+    Agent Server.
+
+-------------------------------------------------------------------
 Thu Nov 26 18:06:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.4.44:

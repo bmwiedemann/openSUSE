@@ -95,4 +95,12 @@
     <comment>Update python-langgraph-cli to 0.4.44: deploy list --json gains URL, empty secrets omitted, BYOC deploy with API key only.</comment>
     <requestid>1400957</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>3fc017be93d1bc795b8cdbb0aeb42e7e</srcmd5>
+    <version>0.4.45</version>
+    <time>1796394303</time>
+    <user>anag_factory</user>
+    <comment>Update python-langgraph-cli to 0.4.45.</comment>
+    <requestid>1402815</requestid>
+  </revision>
 </revisionlist>
