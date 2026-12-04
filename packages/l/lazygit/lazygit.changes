@@ -1,4 +1,313 @@
 -------------------------------------------------------------------
+Thu Dec 03 11:49:26 UTC 2026 - ecsos@opensuse.org
+
+- Update to version 0.67.0:
+  * Update docs and schema for release
+  * Update language files
+  * Ignore .lazygit.yml files in parent directories if git tracks them
+  * Add IsTrackedByEnclosingRepo
+  * Let callers ignore config files with a ShouldIgnore function
+  * Add tests for a .lazygit.yml that a submodule's superproject tracks
+  * Show toasts above waiting statuses
+  * Undo resets and pulls with a hard reset
+  * Fix undo and redo of pulls that rebase
+  * Extract the pattern for the reflog entry that starts a rebase
+  * Undo cherry-picks and merges that had conflicts with a hard reset
+  * Fix undo and redo of cherry-picks, reverts and merges
+  * Fix undo and redo of rebases continued with git < 2.39
+  * Add a test showing that undo ignores a rebase continued with git < 2.39
+  * Add tests showing that undoing a reset or pull leaves changes staged
+  * Add tests showing that undo mishandles pulls that rebase
+  * Add tests showing that undo skips cherry-picks, reverts and merges
+  * Remove extra dot from docs/README.md
+  * Bump peter-evans/create-pull-request from 8.1.1 to 8.1.3
+  * Bump goreleaser/goreleaser-action from 7.2.3 to 7.3.0
+  * Bump github.com/cli/go-gh/v2 from 2.16.2 to 2.17.0
+  * Bump github.com/xo/terminfo from 1.2.0 to 1.3.1
+  * Bump golang.org/x/sync from 0.24.0 to 0.25.0
+  * Bump golang.org/x/sys from 0.49.0 to 0.50.0
+  * Bump github.com/gookit/color from 1.6.1 to 1.6.3
+  * Retract v0.66.4, a snapshot of a development branch
+  * Check for updates in dev builds that are based on a release
+  * Offer to install updates for builds made with go install
+  * Show the version in the bottom-right corner with a leading "v"
+  * Add a dev doc with a test plan for update checks
+  * Move Binary Releases section to the top of the Installation section
+  * Use the lowercase OS name in the archive name for Debian and Ubuntu
+  * Install lazygit into ~/.local/bin in the instructions for Debian and Ubuntu
+  * Explain in the README how to install a release that updates itself
+  * Show the update menu after a check if the user hasn't done anything yet
+  * Add optional Skip hook to CreateMenuOptions
+  * Record when the user last pressed a key, clicked, scrolled or pasted
+  * Install updates without asking if update.method is "background"
+  * Add "Skip this version" to the update menu
+  * Add "Remind me tomorrow" to the update menu
+  * Don't show the update menu at startup if update.method is never
+  * Show the update menu at startup when there is an update
+  * Ask for a restart in the note after an update was installed
+  * Open the update menu when the user clicks the note
+  * Show a note in the bottom-right corner when there is an update
+  * Check for updates once a day
+  * Don't block switching repos while checking for or installing an update
+  * Document that WithWaitingStatus and WithInlineStatus count as busy and pause refreshes
+  * Move WithInlineStatus into IWaitingStatus
+  * Move the waiting status functions out of IPopupHandler
+  * Don't let two lazygit instances replace the executable at the same time
+  * Say so if an update was installed since lazygit started
+  * Link to the release notes from the update menu
+  * Show the command that updates lazygit for package managers that we know
+  * Offer to install an update only for our release archives
+  * Install updates with the functions from the earlier commits
+  * Show the result of checking for an update with `u`
+  * Explain why `u` can't check for updates in a dev build
+  * Call the update helper directly from the keybinding of `u`
+  * Remove the update check at startup
+  * Use os.Executable instead of the osext package
+  * Add a function that removes files that an earlier update left behind
+  * Replace the executable on Windows too
+  * Add functions that replace the executable with a new binary
+  * Add a function that downloads a release archive and extracts lazygit
+  * Add a function that returns the URL of a release archive
+  * Add a function that asks GitHub for the latest lazygit version
+  * Add a String method to VersionNumber
+  * Recognize builds made with go install from a release
+  * Don't treat release archives in other package managers' folders as ours
+  * Recognize installs by Homebrew, Scoop, winget and Chocolatey
+  * Add a way to tell how lazygit was installed
+  * Show whether a build from a git checkout has uncommitted changes
+  * Show which release a build from a git checkout is based on
+  * Show the release and commit of builds made with go install from a branch
+  * Report the version of builds made with go install from a release
+  * Add tests for mergeBuildInfo
+  * Pass Go's build info into mergeBuildInfo
+  * Ignore hyperlinks' escape sequences when wrapping text for a view
+  * Add a test showing that wrapping text for a view breaks hyperlinks
+  * Add e2e-race justfile target
+  * Show the line below a hunk when scrolling to it
+  * Show as much of a hunk as fits when navigating to it
+  * Add tests for hunks that are cut off after navigating to them
+  * Render the main view again after resizing the side panels
+  * Show a resize pointer while hovering over or dragging the side panel boundary
+  * Deprecate the gui.sidePanelWidth config
+  * Pick up side panel sizes from other instances when the window gets focus
+  * Let integration tests change state.yml like another lazygit instance
+  * Let the user resize the side panels by dragging them with the mouse
+  * Let integration tests hover the mouse and check the width of a view
+  * Extract building the window arrangement args into a method
+  * Let clients see mouse events before the views do
+  * Add a way to highlight one edge of a view's frame
+  * Lay out the side panels with sizes from state.yml
+  * Extract the size of the info section into a function
+  * Name the layouts that show both the side panels and the main view
+  * Don't shrink the side panels in portrait mode when the main view is split
+  * Add a test for portrait mode with the main view split side by side
+  * Let the test driver's reads on the UI thread wait until lazygit is idle
+  * Update AGENTS.md
+  * Switch to stefanhaller's tcell fork
+  * Scroll views sideways with the horizontal mouse wheel
+  * Add ScrollWheelLeft and ScrollWheelRight to the integration test driver
+  * Let shift+wheel scroll sideways without delay
+  * Hold back horizontal events at the start of a mouse wheel gesture
+  * Keep a mouse wheel gesture on the axis that it started on
+  * Extract dispatchMouseEvent from onKey
+  * Let the branches view stop scrolling sideways at the end of its content
+  * Compute the width of a branch's row except its name in one place
+  * Stop scrolling sideways with H and L at the end of the content
+  * Extract afterScrollingSideways from ListController.scrollHorizontal
+  * Stop refocusing a list view when scrolling it sideways with H or L
+  * Simplify the code
+  * Remove the padding in front of the current worktree's star
+  * Run the race detector job with Go 1.27
+  * Take the custom patch only once when moving it to an earlier commit
+  * Lock the custom patch's files while reading or changing them
+  * Render each file of the custom patch from the entry at hand
+  * Update AGENTS.md
+  * Replace the PR template with a note about the contribution policy
+  * Update AGENTS.md
+  * Add official Fedora package
+  * Take a relative -f path as relative to the directory lazygit starts in
+  * Select an absolute filter path when entering a commit in a worktree
+  * Add a test showing that a relative -f path ignores the start directory
+  * Add a test showing that an absolute filter path isn't selected in a worktree
+  * README.md: Update Sponsors
+  * Show the update-ref todos of a stack while dragging commits
+  * Add a test for dragging commits past the edges of the commits view
+  * Stop at branch boundaries when moving commits up or down
+  * Remove the moving of todos by a number of rows outside of a rebase
+  * Keep the branch boundaries inside a moved range of commits
+  * Add a rebase that moves commits on top of a given commit
+  * Add a test showing that moving commits of two branches breaks the stack
+  * Extract the rule for which branches can be part of a stack
+  * Toggle a commit file in the custom patch on double-click
+  * Toggle the staging of a file on double-click again
+  * Fix the nvim-remote editor preset for nushell 0.117
+  * Make the cells of a view a third smaller
+  * Give each line of a view its cells in one allocation of the right size
+  * Skip grapheme segmentation for ASCII text written to a view
+  * Reuse the slice of CSI parameters for the next escape sequence
+  * Don't allocate a slice of cells for every character written to a view
+  * Add a test for erasing to the end of a line copied from another view
+  * Add benchmarks for writing to a view
+  * Check for merge conflicts without flattening the selection
+  * Build the Replacer for EscapeSpecialChars only once
+  * Write state.yml atomically
+  * Lock state.yml while reading or updating it
+  * Don't rewrite state.yml if an update doesn't change it
+  * Read state.yml whenever lazygit reads or updates the app state
+  * Add tests showing that lazygit instances lose each other's state changes
+  * Replace GetAppState and SaveAppState with ReadAppState and UpdateAppState
+  * Exclude the current repo from the recent repos menu by its path
+  * Log errors from saving state.yml instead of returning them
+  * Remove the unused AppState field from Common
+  * Start with the default app state if state.yml can't be parsed
+  * Add a test showing that lazygit doesn't start if state.yml is broken
+  * Move the AppState code into its own file
+  * Remove Warp and Tuple sponsor banners from README
+  * Show the short hash and subject of a detached HEAD in the new branch prompt
+  * Add a test showing that the new branch prompt shows the full hash of a detached HEAD
+  * Extract CommitDescription from Commit.Description
+  * Show the hash and subject of a detached HEAD in the branches panel
+  * Add a test showing that the branches panel has no hash or subject for a detached HEAD
+  * Fix the comment about the Name of a detached HEAD
+  * Show a readable name for a detached HEAD in the status panel
+  * Add tests showing that the status panel shows a commit hash for a detached HEAD
+  * Allow merging into a detached HEAD
+  * Use a readable name for a detached HEAD in the rebase and merge menus
+  * Remove the "Become a sponsor" link from the status panel's main view
+  * Remove the "Donate" and "Ask Question" links from the status bar
+  * Change OpenLinkFailure test to not use the Donate link
+  * Show the current search match in full where it overlaps other matches
+  * Speed up drawing a view with many search matches
+  * Add tests for drawing search matches
+  * Don't show search matches and hovered hyperlinks in the inclusion gutter
+  * Add tests for search matches and hyperlinks scrolled under the gutter
+  * Add a benchmark for drawing a view with many search matches
+  * Let benchmarks use WithSimulationScreen
+  * Ignore SIGHUP in the index.lock test hook before forking
+  * Unexport IsPasting
+  * Drop pasted keys for views without an OnPaste handler
+  * Let the search prompt receive pasted text in one piece
+  * Let prompts receive pasted text in one piece
+  * Let a menu's filter receive pasted text in one piece
+  * Add a test for pasting text into the keybindings menu
+  * Extract what the prompt and menu filter editors do after an edit
+  * Remove hard line breaks from text pasted into the commit description
+  * Add a test for pasting a wrapped commit message into the summary
+  * Return a description driver from Popup.CommitDescriptionPanel
+  * Don't start the description with an empty line when pasting a message
+  * Handle text pasted into the commit message panel in one piece
+  * Let views receive pasted text in one piece
+  * Add a test for pasting a multi-line commit message into the summary
+  * Add a test for pasting text into the commit description
+  * Add support for pasting text in integration tests
+  * Remove hard line breaks when pasting a commit message from the clipboard
+  * Add a test for pasting a commit message that has hard line breaks
+  * Check the auto-wrap config inside the helper that removes hard line breaks
+  * Add "Clear commit message" to the commit menu
+  * Add "Copy commit message to clipboard" to the commit menu
+  * Extract a helper that joins summary and description into a message
+  * Change the commit menu's key for pasting a commit message to `V`
+  * Withhold paste events while input is blocked
+  * Add a test for pasting while input is blocked
+  * Rename bufferedKeyEvents to bufferedInputEvents
+  * Remove a stray comment line
+  * Wait for the files refresh before committing after staging all files
+  * Extract a helper that stages all files and then runs a handler
+  * End a squash merge when the user discards all of its changes
+  * Use the squash merge message when committing a squash merge
+  * Let the user continue or abort a squash merge
+  * Identify the operation to continue or abort by its working tree state
+  * Discard edits on top of staged changes when aborting a merge or cherry-pick
+  * Disable squash merging while there are staged changes
+  * Add a test for squash merging while there are staged changes
+  * Show the patches that "git am" hasn't applied yet
+  * Return the reason why todos can't be edited from a single function
+  * Show a "git am" in progress, and let the user continue, skip or abort it
+  * Describe the operation in progress with a translated phrase
+  * Recognize a rebase that couldn't commit a pick, and continue it
+  * Add a test for a stopped rebase being shown as a cherry-pick
+  * Don't repeat a continue or skip that a lock error stopped partway
+  * Add a test for a lock error partway through skipping in a rebase
+  * Abort and redo a cherry-pick or revert that a lock error stopped
+  * Add a test for a lock error partway through a cherry-pick
+  * Show a cherry-pick or revert as in progress if only .git/sequencer exists
+  * Add a test for a cherry-pick that stops before it applies a commit
+  * Resume a pull whose rebase a lock error stopped partway through
+  * Add a test for a lock error partway through a pull with rebase
+  * Resume a rebase that a lock error stopped partway through
+  * Add a test for a lock error partway through a rebase
+  * Turn runSkipEditorCommand into a function that only sets up the editor
+  * Let a git command decide how to recover from a lock error
+  * Extract the check for a rescheduled rebase command into a helper
+  * Add a security policy
+  * Make "go to bottom" in a divergence view stop at the last remote commit
+  * Make "go to bottom" stop at the bad, current and good commits of a bisect
+  * Make "go to bottom" stop at the beginning of each branch of a stack
+  * Pass only the branch name to BranchesBelow
+  * Make "go to bottom" in the commits panel stop at the first todo
+  * Don't let "go to bottom" in the commits panel go up
+  * Add a test showing that "go to bottom" in the commits panel can go up
+  * Unify the "go to bottom" logic of the two commit list contexts
+  * Don't mark branches merged into a local main branch in the commits list
+  * Extract finding the commits merged into a local main branch
+  * Move BranchesBelowInStack to a new branchstack package
+  * Scroll the commits panel sideways to a search match that was off screen
+  * Extract View.scrollSidewaysToSearchResult
+  * Add a test showing that commits search doesn't scroll to an off-screen match
+  * Keep the current search match when it is on the selected line
+  * Add a test showing that a refresh loses the second match on a line
+  * Keep the current search match when a view without a selection refreshes
+  * Add a test showing that a refresh resets the search in a commit log
+  * Choose the current search match after a refresh as after moving the selection
+  * Give View.Search its own choice of the match to start at
+  * Add a test showing that a refresh changes the current search match
+  * Bump github.com/kr/logfmt to latest main
+  * Keep the conflicts popup open after moving a patch into a new commit
+  * Unify the handlers for moving a patch into a new commit
+  * Avoid conflicts and duplicate lines when moving a patch into a new commit before
+  * Avoid conflicts and duplicate lines when moving a patch to an earlier commit
+  * Add a function to change which commit a rebase todo picks
+  * Disable moving a patch between a merge commit and another commit
+  * Add a test demonstrating that the conflicts popup disappears
+  * Add tests demonstrating bugs when moving a patch to an earlier commit
+  * Don't offer to push or pull branches merged into a local main branch
+  * Ask git which commits a bisect hasn't ruled out yet
+  * Add tests showing that some commits to bisect lack the "?" mark
+  * Show the result of a finished bisect instead of the bisect menu
+  * Add tests showing that the bisect menu offers marks once a bisect is done
+  * Show the mark of the last tested commit once a bisect is done
+  * Add a test showing that a finished bisect labels the last commit "current"
+  * Select the first bad commit once a bisect is done
+  * Add tests showing that a finished bisect doesn't select the first bad commit
+  * Focus the commits panel at startup when a bisect is in progress
+  * Offer the bisect menu in more views than the commits panel
+  * Let the bisect controller work with any context that has a selected ref
+  * Don't call the selected commit "current" before bisecting starts
+  * Split the bisect menu for before and while bisecting
+  * Add a test showing that the bisect menu mislabels the selected commit
+  * Load the commits down to the current bisect commit
+  * Add a test showing that a current bisect commit far down isn't selected
+  * Load all commits when the selection is near the end of the loaded ones
+  * Pass the number of commits to load to the commit loader
+  * Unify the code that loads all commits when scrolling near the end
+  * Show the log of HEAD until both a good and a bad commit are known
+  * Add a test showing that a checkout before bisecting doesn't update the log
+  * Select the current bisect commit whenever it changes
+  * Scroll a newly conflicted commit into view in background refreshes
+  * Add a test showing that a background refresh doesn't scroll to a conflict
+  * Re-render the commits view in the same UI-thread hop as its model update
+  * Fix the parameter names of Shell.StartBisect
+  * Write all integration test coverage to LAZYGIT_GOCOVERDIR
+  * Fix a typo in a comment in run_integration_tests.sh
+  * Remove the Go Report Card badge
+  * Stop collecting test coverage on CI
+  * Stop uploading test coverage to Codacy
+  * Bump golangci-lint to 2.15.0
+  * Discard the error of Pipeline.Wait explicitly in a test
+  * Take the Go version for releases from go.mod
+  * Check that the fork's release.yml matches upstream's
+
+-------------------------------------------------------------------
 Mon Nov 09 10:16:40 UTC 2026 - ecsos@opensuse.org
 
 - Update to version 0.66.3:
