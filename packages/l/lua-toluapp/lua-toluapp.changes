@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Nov 29 01:02:15 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Drop local %lua_value definition in favour of central
+  definition in lua-macros.
+- Derive %lua_suffix from %lua_version using Lua macro instead
+  of calling unversioned lua and hardcoding flavour conditionals.
+
+-------------------------------------------------------------------
 Thu Jan 22 18:49:43 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Add option to build for lua55.

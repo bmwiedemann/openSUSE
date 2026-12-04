@@ -18,24 +18,7 @@
 
 %define flavor @BUILD_FLAVOR@
 %define mod_name toluapp
-%define lua_suffix %(lua -e 'print(_VERSION)' | cut -d ' ' -f 2 |sed -e 's:\.:_:')
-%if "%{flavor}" == "luajit"
-%define lua_value  52
-%else
-%define lua_value  %(echo "%{flavor}" |sed -e 's:lua::')
-%endif
-%if "%{flavor}" == "luajit"
-%define lua_suffix 5_1
-%endif
-%if "%{flavor}" == "lua53"
-%define lua_suffix 5_3
-%endif
-%if "%{flavor}" == "lua54"
-%define lua_suffix 5_4
-%endif
-%if "%{flavor}" == "lua55"
-%define lua_suffix 5_5
-%endif
+%define lua_suffix %{lua:print(((rpm.expand("%{lua_version}")):gsub("%.", "_")))}
 Version:        1.0.93
 Release:        0
 Summary:        C/C++ with Lua Integration Tool

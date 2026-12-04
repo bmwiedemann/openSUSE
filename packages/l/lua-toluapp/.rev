@@ -113,4 +113,17 @@
     <comment>Add option to build for lua55.</comment>
     <requestid>1329646</requestid>
   </revision>
+  <revision rev="14" vrev="14">
+    <srcmd5>82c7325c356357331d5cddda53ae74f9</srcmd5>
+    <version>1.0.93</version>
+    <time>1796394357</time>
+    <user>anag_factory</user>
+    <comment>Clean up before switching the default Lua
+
+- Drop local %lua_value definition in favour of central
+  definition in lua-macros.
+- Derive %lua_suffix from %lua_version using Lua macro instead
+  of calling unversioned lua and hardcoding flavour conditionals.</comment>
+    <requestid>1403001</requestid>
+  </revision>
 </revisionlist>
