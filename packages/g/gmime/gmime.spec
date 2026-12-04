@@ -21,7 +21,7 @@
 # Define a so version
 %define so_ver 3_0
 Name:           gmime
-Version:        3.2.15
+Version:        3.2.16
 Release:        0
 Summary:        MIME Parser and Utility Library
 License:        LGPL-2.1-or-later
@@ -29,6 +29,7 @@ Group:          Productivity/Networking/Email/Utilities
 URL:            https://github.com/jstedfast/gmime/
 Source:         https://github.com/jstedfast/gmime/releases/download/%{version}/%{name}-%{version}.tar.xz
 BuildRequires:  gobject-introspection-devel >= 1.30.0
+BuildRequires:  gpg2
 BuildRequires:  gtk-doc
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(gio-2.0)
@@ -84,6 +85,9 @@ the Multipurpose Internet Mail Extension (MIME).
 %install
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
+
+%check
+%make_build check
 
 %ldconfig_scriptlets -n libgmime-%{so_ver}-0
 
