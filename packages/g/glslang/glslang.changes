@@ -1,4 +1,42 @@
 -------------------------------------------------------------------
+Wed Dec  2 10:22:25 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 16.7.0
+  * Implemented `GL_EXT_clip_cull_distance`,
+    `GL_ARB_cull_distance`, and
+    `GL_AMDX_multi_level_acceleration_structure` extensions.
+  * Added the `emitSourceFileName` SPIR-V option, the `-gN`
+    standalone flag, and the `emit_source_file_name` C interface
+    field. These emit the source file name without the source text.
+  * Now allows `location` on inputs and outputs at any GLSL version
+    for SPIR-V output.
+  * Allowing multiple declarations of the same SPIR-V execution
+    mode with different arguments.
+  * Built-in Functions and Variables: Added `ballotAMD` from
+    `GL_AMD_gcn_shader`, added integer sampler overloads of the
+    texture footprint functions in
+    `GL_NV_shader_texture_footprint`, and added
+    `gl_out[].gl_ViewportIndex` & `gl_Layer` for
+    `GL_NV_viewport_array2` in tessellation control shaders.
+  * Allow unsized descriptor heap arrays and unsized last members
+    of heap blocks in ESSL 3.10 and later.
+  * Bindless Textures: Allow assignment of samplers and images
+    under `GL_ARB_bindless_texture`.
+  * HLSL: Reject a non-struct template type in `TextureBuffer`,
+    reject mismatched `Append()` argument in
+    `finalizeAppendMethods`, reject out-of-range sizes for vector
+    and matrix templates, reject nested function definitions,
+    reject multiple semantics on one declaration, and reject `case`
+    and `default` labels outside a `switch`.
+
+-------------------------------------------------------------------
+Tue Dec  1 21:06:25 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: build the GoogleTest suite with
+  -DGLSLANG_TESTS=ON -DALLOW_EXTERNAL_GTEST=ON, add gtest and gmock
+  BuildRequires and run the tests with ctest.
+
+-------------------------------------------------------------------
 Tue Sep 15 11:35:27 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 16.6.0

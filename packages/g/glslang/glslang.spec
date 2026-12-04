@@ -22,7 +22,7 @@
 %endif
 
 Name:           glslang
-Version:        16.6.0
+Version:        16.7.0
 Release:        0
 Summary:        OpenGL and OpenGL ES shader front end and validator
 License:        BSD-3-Clause
@@ -37,7 +37,9 @@ BuildRequires:  fdupes
 BuildRequires:  gcc%{?gcc_version} >= 13
 BuildRequires:  gcc%{?gcc_version}-c++ >= 13
 BuildRequires:  python3-base
-BuildRequires:  spirv-tools-devel >= 2026.4~rc2
+BuildRequires:  spirv-tools-devel >= 2026.5~rc1
+BuildRequires:  pkgconfig(gmock)
+BuildRequires:  pkgconfig(gtest)
 
 %description
 glslang is a compiler front end for the OpenGL ES and OpenGL shading
@@ -98,7 +100,8 @@ but which some downstream packages rely on.
 %cmake -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--as-needed -Wl,-z,now" \
 	-DCMAKE_C_COMPILER="gcc%{?gcc_version:-%{gcc_version}}" \
 	-DCMAKE_CXX_COMPILER="g++%{?gcc_version:-%{gcc_version}}" \
-	-DALLOW_EXTERNAL_SPIRV_TOOLS:BOOL=ON -DENABLE_OPT:BOOL=ON
+	-DALLOW_EXTERNAL_SPIRV_TOOLS:BOOL=ON -DENABLE_OPT:BOOL=ON \
+	-DGLSLANG_TESTS:BOOL=ON -DALLOW_EXTERNAL_GTEST:BOOL=ON
 %make_build
 
 %install
@@ -142,6 +145,9 @@ for i in libHLSL libOGLCompiler; do
 done
 
 %fdupes %buildroot/%_prefix
+
+%check
+%ctest --verbose
 
 %ldconfig_scriptlets -n %lname
 
