@@ -78,6 +78,7 @@ BuildRequires:  python3-base >= 3.5
 BuildRequires:  python3-docutils
 # gdbus-codegen is run during the build, so we need python3-xml
 BuildRequires:  python3-xml
+BuildRequires:  timezone
 BuildRequires:  xsltproc
 # Needed for gresource
 BuildRequires:  pkgconfig(libelf) >= 0.8.12
@@ -478,8 +479,20 @@ sed -i "s/1.32.1/1.32/" docs/reference/meson.build
 %endif
 
 %check
-### FIXME ### Figure out how to run the "stable tests" only ref info from upstream.
-#%%meson_test
+%if "%{flavor}" == ""
+# Run the upstream test suite. The default Meson test setup already
+# excludes the suites upstream marks as flaky or failing.
+%{__meson} test -C %{_vpath_builddir} %{?_smp_mflags} --print-errorlogs \
+    --exclude gdbus-peer --exclude gdbus-address-get-session \
+    --exclude memory-monitor-psi-env-set
+# The build root has no machine ID and the build user cannot create one.
+# The MemoryMonitor test is temporarily flaky upstream (GNOME/glib#4017).
+# Run the excluded binaries with only those test cases skipped, so the
+# rest of them still run.
+%{__meson} test -C %{_vpath_builddir} %{?_smp_mflags} --print-errorlogs \
+    gdbus-peer gdbus-address-get-session memory-monitor-psi-env-set \
+    --test-args="-s /gdbus/codegen-peer-to-peer -s /gdbus/x11-autolaunch -s /memory-monitor-psi-env-set/write-env-null"
+%endif
 
 %if "%{flavor}" == "doc"
 %files

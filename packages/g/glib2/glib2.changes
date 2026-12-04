@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Nov 27 12:55:34 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite in %check. Tests were left off when
+  the package switched to Meson in 2019; the default Meson setup now
+  excludes the flaky and failing suites upstream marks. Add the
+  timezone build requirement for the date and time tests and skip the
+  two GDBus test cases that need a machine ID, which the build root
+  does not have, plus the flaky MemoryMonitor write-env-null test
+  (GNOME/glib#4017).
+
+-------------------------------------------------------------------
 Wed Nov 25 17:04:25 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 2.90.2:

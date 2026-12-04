@@ -2642,4 +2642,18 @@ Extra note: I see glib2 in G:N is missing its link - manual merge needed after a
       characters” to glib-2-90</comment>
     <requestid>1400655</requestid>
   </revision>
+  <revision rev="313" vrev="2">
+    <srcmd5>b88b4da970cfbcde441bf1a77fa8fe87</srcmd5>
+    <version>2.90.2</version>
+    <time>1796394221</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream test suite in %check. Tests were left off when
+  the package switched to Meson in 2019; the default Meson setup now
+  excludes the flaky and failing suites upstream marks. Add the
+  timezone build requirement for the date and time tests and skip the
+  two GDBus test cases that need a machine ID, which the build root
+  does not have, plus the flaky MemoryMonitor write-env-null test
+  (GNOME/glib#4017).</comment>
+    <requestid>1402473</requestid>
+  </revision>
 </revisionlist>
