@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec  1 21:22:53 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Re-enable the test suite (still excluded on loongarch64). Tests
+  were disabled in 1.6.10 because they timed out (upstream #92).
+  Raise the meson timeout to 60s with --timeout-multiplier 2, as
+  upstream did for #92. Keep the retry for the known flakiness.
+
+-------------------------------------------------------------------
 Wed Sep 30 10:14:55 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update version dependencies according to meson.build.

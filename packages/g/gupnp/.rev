@@ -1551,4 +1551,15 @@ Changes from version 1.3.0:
     <comment>- Update version dependencies according to meson.build.</comment>
     <requestid>1381740</requestid>
   </revision>
+  <revision rev="91" vrev="3">
+    <srcmd5>86c56facf0cbb375de6477c1e5db979c</srcmd5>
+    <version>1.6.10</version>
+    <time>1796394225</time>
+    <user>anag_factory</user>
+    <comment>- Re-enable the test suite (still excluded on loongarch64). Tests
+  were disabled in 1.6.10 because they timed out (upstream #92).
+  Raise the meson timeout to 60s with --timeout-multiplier 2, as
+  upstream did for #92. Keep the retry for the known flakiness.</comment>
+    <requestid>1402476</requestid>
+  </revision>
 </revisionlist>

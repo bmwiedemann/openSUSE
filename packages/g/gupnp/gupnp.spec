@@ -22,7 +22,6 @@
 
 Name:           gupnp
 Version:        1.6.10
-###FIXME### Reenable tests, disabled ver 1.6.10, https://gitlab.gnome.org/GNOME/gupnp/-/work_items/92
 Release:        0
 Summary:        Implementation of the UPnP specification
 License:        LGPL-2.1-or-later
@@ -130,9 +129,9 @@ mv %{buildroot}%{_datadir}/doc/%{name}-%{sover} %{buildroot}%{_docdir}
 
 # The test cannot be completed on loongarch64 due to architectural limitations
 %ifnarch loongarch64
-# Tests temp disabled, https://gitlab.gnome.org/GNOME/gupnp/-/work_items/92
-%dnl %check
-%dnl %meson_test || (%meson_test)
+# Raise the test timeout to 60s (upstream issue #92, fixed after 1.6.10)
+%check
+%meson_test --timeout-multiplier 2 || (%meson_test --timeout-multiplier 2)
 %endif
 
 %files -n libgupnp-%{soname}
