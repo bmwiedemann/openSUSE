@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec  3 14:28:19 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite in %check on Tumbleweed, limited
+  to the tests that work without networking. Add test-only
+  BuildRequires: netcfg, perl(App::Prove) and perl(Test::Command).
+  Leap 16 lacks perl(Test::Command) and is unchanged.
+
+-------------------------------------------------------------------
 Fri Jan  2 10:07:15 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 5.5:

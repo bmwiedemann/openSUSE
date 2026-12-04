@@ -30,6 +30,13 @@ Source3:        http://david.schweikert.ch/gpg-pubkey.txt#/%{name}.keyring
 Requires(pre):  permissions
 %endif
 
+%if 0%{?suse_version} >= 1699
+# Tumbleweed only: Leap 16 does not ship perl(Test::Command).
+BuildRequires:  netcfg
+BuildRequires:  perl(App::Prove)
+BuildRequires:  perl(Test::Command)
+%endif
+
 %description
 FPing is a ping-like program that uses the Internet Control Message
 Protocol (ICMP) echo request to determine if a target host is
@@ -49,12 +56,32 @@ Unlike ping, FPing is meant to be used in scripts. Its output is
 designed to be easy to parse.
 
 %prep
-%setup -q
+%autosetup
 
 %build
 %configure \
 	--enable-safe-limits
 %make_build
+
+%check
+%if 0%{?suse_version} >= 1699
+# The OBS build environment has no networking.
+export SKIP_IPV6=1
+export PATH="%{_builddir}/%{name}-%{version}/src:$PATH"
+prove -v \
+	ci/test-01-basics.pl \
+	ci/test-02-help.pl \
+	ci/test-03-forbidden.pl \
+	ci/test-06-options-f-h.pl \
+	ci/test-10-option-u-x.pl \
+	ci/test-11-unpriv.pl \
+	ci/test-12-option-type.pl \
+	ci/test-14-ping-internet-hosts.pl \
+	ci/test-15-netdata.pl \
+	ci/test-issue-377.pl \
+	ci/test-issue-56.pl \
+	ci/test-issue-58.pl
+%endif
 
 %install
 %make_install
