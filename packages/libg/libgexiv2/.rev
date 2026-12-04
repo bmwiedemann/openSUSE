@@ -458,4 +458,16 @@
 - Add libtool as explicit BuildRequires to avoid implicit</comment>
     <requestid>1382832</requestid>
   </revision>
+  <revision rev="52" vrev="2">
+    <srcmd5>9a065426e5a04c5cc8685cf75b9d74dc</srcmd5>
+    <version>0.14.7</version>
+    <time>1796394228</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream tests: build with -Dtests=true and run them
+  with %meson_test. On Tumbleweed the python3 bindings are
+  disabled, so only the C regression test runs. The tests were
+  lost in the 2018 switch from autotools to meson; upstream added
+  the meson tests option in 0.14.1.</comment>
+    <requestid>1402478</requestid>
+  </revision>
 </revisionlist>

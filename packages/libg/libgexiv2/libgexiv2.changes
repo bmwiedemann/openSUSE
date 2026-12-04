@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec  1 23:38:42 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream tests: build with -Dtests=true and run them
+  with %meson_test. On Tumbleweed the python3 bindings are
+  disabled, so only the C regression test runs. The tests were
+  lost in the 2018 switch from autotools to meson; upstream added
+  the meson tests option in 0.14.1.
+
+-------------------------------------------------------------------
 Tue Oct  6 11:14:07 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 0.14.7:

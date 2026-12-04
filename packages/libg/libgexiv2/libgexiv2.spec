@@ -99,12 +99,16 @@ This package provides the Python 3 bindings for the libgexiv2 library.
 %build
 %meson \
 	-Dintrospection=true \
+	-Dtests=true \
         -Dpython3=%[ %{with python3} ? "true" : "false" ] \
 	%{nil}
 %meson_build
 
 %install
 %meson_install
+
+%check
+%meson_test
 
 %ldconfig_scriptlets -n libgexiv2-2
 
