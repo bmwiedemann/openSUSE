@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  2 11:48:59 UTC 2026 - Takashi Iwai <tiwai@suse.com>
+
+- Fix bogus warnings for extended modules for Rust (bsc#1290766):
+  0020-libkmod-elf-Support-extended-modversions.patch
+
+-------------------------------------------------------------------
 Tue Nov 24 13:38:23 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 34.4

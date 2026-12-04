@@ -844,4 +844,13 @@ new try</comment>
     <comment>- Update to release 34.4</comment>
     <requestid>1400310</requestid>
   </revision>
+  <revision rev="93" vrev="2">
+    <srcmd5>4df6daa8409517556a2d4ce44d1abd56</srcmd5>
+    <version>34.4</version>
+    <time>1796394206</time>
+    <user>anag_factory</user>
+    <comment>- Fix bogus warnings for extended modules for Rust (bsc#1290766):
+  0020-libkmod-elf-Support-extended-modversions.patch</comment>
+    <requestid>1402399</requestid>
+  </revision>
 </revisionlist>
