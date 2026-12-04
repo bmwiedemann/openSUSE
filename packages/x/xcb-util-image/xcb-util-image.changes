@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec  2 05:42:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: run make check in %check. The
+  test_swap test is the only registered test and needs no X server.
+  Limit the section to suse_version > 1500 so SLE 15 builds are
+  unchanged.
+
+-------------------------------------------------------------------
 Tue Oct 18 21:25:31 UTC 2022 - Stefan Dirsch <sndirsch@suse.com>
 
 - Update to version 0.4.1

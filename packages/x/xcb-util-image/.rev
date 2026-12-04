@@ -105,4 +105,12 @@
   * autogen.sh: use exec instead of waiting for configure to finish</comment>
     <requestid>1029882</requestid>
   </revision>
+  <revision rev="10" vrev="2">
+    <srcmd5>508c2aa405fe90d8aa704c47e764d98f</srcmd5>
+    <version>0.4.1</version>
+    <time>1796394202</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1402377</requestid>
+  </revision>
 </revisionlist>
