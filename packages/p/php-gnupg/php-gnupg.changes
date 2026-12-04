@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec  1 20:00:34 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- Fix build with PHP 8.6
+  + gnupg-fix-build-with-PHP-8.6.patch
+
+-------------------------------------------------------------------
 Fri Aug  8 19:13:22 UTC 2025 - Arjen de Korte <suse+build@de-korte.org>
 
 - Update to 1.5.4

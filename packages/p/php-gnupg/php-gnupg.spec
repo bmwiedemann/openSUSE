@@ -39,6 +39,8 @@ Group:          Productivity/Networking/Web/Servers
 URL:            https://pecl.php.net/gnupg
 Source0:        https://pecl.php.net/get/%{pkg_name}-%{version}.tgz
 Source1:        php-%{pkg_name}-rpmlintrc
+# PATCH-FIX-UPSTREAM - fix build with PHP 8.6
+Patch1:         gnupg-fix-build-with-PHP-8.6.patch
 BuildRequires:  %{php_name}-devel
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(gpgme)
@@ -61,6 +63,9 @@ export CXXFLAGS="%{optflags} -fno-strict-aliasing"
 %make_build
 
 %check
+%if %{pkg_vcmp %{php_name}-devel >= 8.6}
+export TEST_PHP_ARGS="$TEST_PHP_ARGS -j1"
+%endif
 %make_build PHP_EXECUTABLE=%{__php} NO_INTERACTION=1 test
 
 %install
