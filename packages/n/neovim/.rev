@@ -1874,4 +1874,19 @@ FIXES (LSP):
   + tui: don't treat ESC preceding repeat/release as ALT (forwarded request 1384863 from rrahl0)</comment>
     <requestid>1384864</requestid>
   </revision>
+  <revision rev="93" vrev="1">
+    <srcmd5>b0909fee41156ebcb592fb2d39099c4a</srcmd5>
+    <version>0.12.7</version>
+    <time>1796394323</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.12.7:
+  + lsp: use root_dir as cmd CWD
+  + lsp: refresh document-pull buffers on workspace/diagnostic/refresh
+  + runtime: anonymous SID &lt;script&gt; crash
+  + runtime: reject anonymous SIDs in :scriptnames
+  + secure: path with newline can forge a trust record
+  + secure: reject control chars in a trusted path
+  + [security]: code injection via rmd syntax pattern (forwarded request 1402873 from rrahl0)</comment>
+    <requestid>1402874</requestid>
+  </revision>
 </revisionlist>

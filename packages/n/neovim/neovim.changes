@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec  3 20:42:50 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
+
+- Update to version 0.12.7:
+  + lsp: use root_dir as cmd CWD
+  + lsp: refresh document-pull buffers on workspace/diagnostic/refresh
+  + runtime: anonymous SID <script> crash
+  + runtime: reject anonymous SIDs in :scriptnames
+  + secure: path with newline can forge a trust record
+  + secure: reject control chars in a trusted path
+  + [security]: code injection via rmd syntax pattern
+
+-------------------------------------------------------------------
 Wed Oct 14 22:49:32 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
 
 - Update to version 0.12.6:
