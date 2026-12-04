@@ -718,4 +718,19 @@ but bit-reproducible build results are always preferrable. (forwarded request 83
     <comment> (forwarded request 942280 from iznogood)</comment>
     <requestid>942321</requestid>
   </revision>
+  <revision rev="92" vrev="5">
+    <srcmd5>55960a1e10a56e7313e715e71c54806b</srcmd5>
+    <version>1.26.4</version>
+    <time>1796394243</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream conformance test suite: run it under Xvfb and
+  add xvfb-run, xorg-x11-server-Xvfb and dejavu-fonts
+  BuildRequires. Skip actor-shader-effect, which fails on upstream
+  CI.
+- Add clutter-text-do-not-emit-signal-on-finalization.patch to
+  avoid touching the text buffer during finalization with glib
+  2.75. Tests were disabled in 2014 because the suite needs a
+  display; Xvfb now provides one.</comment>
+    <requestid>1402718</requestid>
+  </revision>
 </revisionlist>

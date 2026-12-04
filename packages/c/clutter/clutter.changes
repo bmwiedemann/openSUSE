@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Wed Dec  2 18:58:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream conformance test suite: run it under Xvfb and
+  add xvfb-run, xorg-x11-server-Xvfb and dejavu-fonts
+  BuildRequires. Skip actor-shader-effect, which fails on upstream
+  CI.
+- Add clutter-text-do-not-emit-signal-on-finalization.patch to
+  avoid touching the text buffer during finalization with glib
+  2.75. Tests were disabled in 2014 because the suite needs a
+  display; Xvfb now provides one.
+
+-------------------------------------------------------------------
 Thu Dec 23 17:20:29 UTC 2021 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Add cd4c50db38ea9421deb83f25935a27531aa756a9.patch: wayland:

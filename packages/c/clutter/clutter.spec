@@ -27,10 +27,15 @@ Source0:        https://download.gnome.org/sources/clutter/1.26/%{name}-%{versio
 Source99:       baselibs.conf
 # PATCH-FIX-UPSTREAM cd4c50db38ea9421deb83f25935a27531aa756a9.patch -- wayland: Protect against enter events for empty surfaces
 Patch0:         https://gitlab.gnome.org/GNOME/clutter/-/commit/cd4c50db38ea9421deb83f25935a27531aa756a9.patch
+# clutter-text-do-not-emit-signal-on-finalization.patch -- patch by an upstream contributor (Marco Trevisan), carried by Debian; do not touch the text buffer during finalization (glib 2.75)
+Patch1:         clutter-text-do-not-emit-signal-on-finalization.patch
 
+BuildRequires:  dejavu-fonts
 BuildRequires:  fdupes
 BuildRequires:  pkgconfig
 BuildRequires:  xmlto
+BuildRequires:  xorg-x11-server-Xvfb
+BuildRequires:  xvfb-run
 BuildRequires:  pkgconfig(atk) >= 2.5.3
 BuildRequires:  pkgconfig(cairo) >= 1.14.0
 BuildRequires:  pkgconfig(cogl-1.0) >= 1.21.2
@@ -125,8 +130,16 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %fdupes %{buildroot}
 
 %check
-# make check disabled, as clutter needs access to $DISPLAY to actually work
-# make %{?_smp_mflags} check V=1
+# tests/conform is the only non-interactive test suite
+# actor-shader-effect is disabled upstream as it fails on CI, see tests/conform/meson.build
+export CLUTTER_BACKEND=x11
+xvfb-run -a -s "-screen 0 1280x1024x24" make -C tests/conform \
+  %{?_smp_mflags} check V=1 \
+  TESTS="actor-anchors actor-destroy actor-graph actor-invariants actor-iter \
+  actor-layout actor-meta actor-offscreen-limit-max-size \
+  actor-offscreen-redirect actor-paint-opacity actor-pick actor-size \
+  text binding-pool color events-touch interval model script-parser units \
+  animator behaviours group rectangle texture"
 
 %post -n libclutter-1_0-0 -p /sbin/ldconfig
 %postun -n libclutter-1_0-0 -p /sbin/ldconfig
