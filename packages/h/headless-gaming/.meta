@@ -1,0 +1,7 @@
+<package name="headless-gaming" project="openSUSE:Factory">
+  <title>Headless Gaming is a GTK4 desktop application that prepares, starts and stops an isolated headless Sway + Sunshine gaming session on Linux.</title>
+  <description>Headless Gaming is a GTK4 desktop application that prepares, starts and stops an isolated headless Sway + Sunshine gaming session on Linux.
+
+The graphical interface always runs on your normal host desktop. It never runs inside the headless session. When you press START, the application generates a set of systemd user units and starts them; the session keeps running until you press STOP (or stop the target unit manually).</description>
+  <url>https://github.com/Jonatas-Goncalves/Headless-Gaming</url>
+</package>

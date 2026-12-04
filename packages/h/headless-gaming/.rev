@@ -1,0 +1,19 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>8f229643830843c4a1f518fbd503ff5a</srcmd5>
+    <version>1.0.0</version>
+    <time>1796394270</time>
+    <user>anag_factory</user>
+    <comment>Headless Gaming is a lightweight GTK4 application that orchestrates isolated,
+headless Wayland game-streaming sessions on top of Sway, PipeWire, and Sunshine.
+
+Provides a native GTK4 frontend to configure and launch isolated headless gaming
+sessions using Sway (headless Wayland backend), Sunshine, and PipeWire via hardened systemd user slices and units, avoiding the need for physical dummy display plugs or interfering with the user's main desktop environment.
+
+Why it belongs in openSUSE Factory:
+- Fills a practical gap for Linux desktop users running game streaming (Sunshine/Moonlight) without needing dummy HDMI/DisplayPort plugs or disrupting their primary desktop session.
+- Integrates cleanly with openSUSE's core stack by generating hardened systemd user units (target, resource slice with CPU affinity/memory limits, and dedicated services) alongside proper udev input rules and AppStream metadata.
+- (MIT licensed) with clean C/GTK4 packaging and zero bundled dependencies.</comment>
+    <requestid>1402772</requestid>
+  </revision>
+</revisionlist>
