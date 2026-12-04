@@ -1547,4 +1547,12 @@ to Staging:F with it</comment>
   * ncrypto-missing-INT_MAX.patch</comment>
     <requestid>1376963</requestid>
   </revision>
+  <revision rev="179" vrev="5">
+    <srcmd5>d1ce415123a0c4ae978a81d26d85af1a</srcmd5>
+    <version>37.10.2</version>
+    <time>1796394321</time>
+    <user>anag_factory</user>
+    <comment>Fix build with gn &gt;= 0.20261007: add gn-check_includes_strict.patch</comment>
+    <requestid>1402857</requestid>
+  </revision>
 </revisionlist>

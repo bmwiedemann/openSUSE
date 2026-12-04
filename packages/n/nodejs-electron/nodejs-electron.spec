@@ -392,6 +392,7 @@ Patch3227:      text_break_iterator-icu78-breakAllLineBreakClassTable-should-be-
 Patch3228:      quiche-quiche_buffer_allocator-missing-memcpy.patch
 Patch3229:      remote_syscall_arg_handler-missing-PATH_MAX.patch
 Patch3230:      ncrypto-missing-INT_MAX.patch
+Patch3231:      gn-check_includes_strict.patch
 
 # Patches to re-enable upstream force disabled features.
 # There's no sense in submitting them but they may be reused as-is by other packagers.
@@ -410,7 +411,7 @@ BuildRequires:  dragonbox-devel
 BuildRequires:  flatbuffers-compiler
 %endif
 BuildRequires:  flatbuffers-devel
-BuildRequires:  gn >= 0.1807
+BuildRequires:  gn >= 0.20260730
 BuildRequires:  gperf
 %if %{with system_histogram}
 BuildRequires:  HdrHistogram_c-devel

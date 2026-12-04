@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Nov 18 14:50:50 UTC 2026 - Bernhard M. Wiedemann <bwiedemann@suse.com>
+
+- Add gn-check_includes_strict.patch to fix build with gn >= 0.20261007,
+  which enables check_includes_strict by default and then omits order-only
+  deps on generated headers (e.g. perfetto wire_protocol.gen.h)
+
+-------------------------------------------------------------------
 Thu Sep 10 14:56:54 UTC 2026 - Bruno Pitrus <brunopitrus@hotmail.com>
 
 - Add patches to fix ftbfs
