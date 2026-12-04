@@ -113,7 +113,7 @@ mkdir -p %{buildroot}%{_docdir}/%{name}-%{sover}
 mv %{buildroot}%{_datadir}/doc/%{name}-%{sover} %{buildroot}%{_docdir}
 
 %check
-#%%meson_test
+%meson_test
 
 %ldconfig_scriptlets -n libgssdp-%{soname}
 

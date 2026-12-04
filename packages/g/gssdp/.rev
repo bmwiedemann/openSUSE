@@ -484,4 +484,15 @@
   + Fix binding to unicast sockets (Regression introduced by 1.6.5)</comment>
     <requestid>1361894</requestid>
   </revision>
+  <revision rev="62" vrev="2">
+    <srcmd5>b8fe73e69df71beabc17899fdd5d1935</srcmd5>
+    <version>1.6.6</version>
+    <time>1796394224</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream unit tests with %meson_test. The tests had
+  been disabled in 2019 and again in 2022 because they failed on
+  the unstable branch; the current stable release passes them on
+  x86_64 and i586.</comment>
+    <requestid>1402475</requestid>
+  </revision>
 </revisionlist>
