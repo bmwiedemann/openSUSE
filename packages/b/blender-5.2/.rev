@@ -55,4 +55,12 @@
     <comment>Build fix for aarch64</comment>
     <requestid>1397876</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>a22ff44e9f2f9f542c57dde31cd485be</srcmd5>
+    <version>5.2.5</version>
+    <time>1796394318</time>
+    <user>anag_factory</user>
+    <comment>Add blender-cmake-4.5.patch to make it compile with new cmake-4.5</comment>
+    <requestid>1402850</requestid>
+  </revision>
 </revisionlist>

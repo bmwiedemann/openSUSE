@@ -111,7 +111,7 @@
 %global pkg_name blender
 
 Name:           blender-5.2
-Version:        5.2.4
+Version:        5.2.5
 Release:        0
 Summary:        A 3D Modelling And Rendering Package
 License:        GPL-2.0-or-later
@@ -137,6 +137,7 @@ Patch1:         cmake_manpage_fix.patch
 # PATCH-FIX-OPENSUSE on 15.6 fstream is not included indirectly pull it in directly here
 Patch2:         octree-missing-fstream.patch
 Patch3:         assert.patch
+Patch4:         blender-cmake-4.5.patch
 BuildRequires:  %{py3pkg}-devel
 BuildRequires:  %{py3pkg}-numpy-devel
 BuildRequires:  %{py3pkg}-requests

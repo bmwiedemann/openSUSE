@@ -1,4 +1,182 @@
 -------------------------------------------------------------------
+Thu Nov 26 01:40:30 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 5.2.5
+  - f4272a0caf5 Fix #165595: glTF: Reset cache at end of export
+    process - backport 5.2
+  - 8d682a34d0f Fix: VSE: 5.2 Backport: Update media presence and
+    clear caches for "Find Missing Files"
+  - 711f2964a78 Fix #161105: Crashes activating deleted/missing
+    assets
+  - 5f39840823e Fix #164060: Crash after renaming a brush asset in
+    a second Blender session
+  - 481ad0aaa41 Fix #165564: Cycles crashes when using path guiding
+    and SSS
+  - c6e1ae63ed8 Fix #163307: Crash with path guiding in volumes
+  - feacf82e0c6 Fix #165260: Cycles: Bad motion blur on changing
+    number of curves
+  - 859a9bdfabf Fix #165276: Cycles geometry nodes instances on
+    empties getting jumbled
+  - 80eea0fb665 Fix #165666: Crash animating color management
+    display out of range
+  - ba1a27d4a01 Fix #165471: Cycles: No render display when the
+    selected pass is missing
+  - 7047ae39e0a Fix #127893: Cycles: OptiX OSL illegal address
+    error with many closures
+  - c93a6ab9d33 Fix #164740: Cycles: Vector Blur creates an outline
+    when using depth
+  - e2fa60e0f40 Fix: Cycles: Issues with emissive curves and shadow
+    linking
+  - c70b810642a Fix #162997: Cycles viewport stutters when cursor
+    wrapping occurs
+  - 0fece2e647f Fix: Cycles: Potential crash when number of shaders
+    in the scene changes
+  - 238ea4d510a Fix: Cycles: Don't report errors for image texture
+    nodes without images
+  - 49fc626e8b5 Fix #163245: Cycles crashes with an Empty as
+    viewport local camera
+  - e7c5126631f Fix: Preview icons stuck loading after a render or
+    editor operator
+  - c505859b9bd Fix: Cycles: Vertex domain custom normals lost with
+    velocity motion blur
+  - 1181c71465f Fix #163010: Preview icons stuck loading after undo
+    on unchanged ID
+  - 1a1c24229c1 Fix #162582: Cycles crash vith small render on
+    multiple devices
+  - 5e0ddd10b34 Refactor: Cycles: Change multi-device buffer split
+    from foreach to function
+  - 27046869554 Fix #162716: Custom normals lost with motion blur
+    from velocity attribute
+  - fb3a899c129 Fix: Cycles: OSL compilation unnecessary memory
+    usage
+  - 6f9ac389792 Fix: Cycles: OSL compilation issues with multiple
+    render sessions
+  - 38b0e78c570 Refactor: Cycles: Replace OSL optimize_all_groups
+    with own implementation
+  - 6f636365c97 Fix #165359: Cycles: OSL texture crash with
+    persistent data
+  - 4831acf994f Fix: Cycles: Various ubsan warnings running tests
+  - b9f5f1f2c72 Fix: Cycles: Cache limiter deleting resources that
+    are in use
+  - e76bb76b003 Fix: Cycles: Wrong shadow/volume render result with
+    texture cache miss
+  - 3880b3f4d37 Fix: Cycles: Volume missing in next render after
+    cancelling
+  - 5ba719a143d Fix #166217: Cycles: Crashes changing denoisers
+  - 7e32fbb9efa Fix #166156: Cycles Metal texture cache stall with
+    cache eviction
+  - 5dfd8e1fa20 Refactor: Cycles: Tweak texture cache tile load
+    claiming
+  - 389027fd3ff Fix #164570: Cycles: Excessive memory usage with
+    parallel tx generation
+  - 039282006cf Refactor: Cycles: Add utility to limit parallel
+    tasks by memory usage
+  - d5402745ebc Refactor: Cycles: Improve tx generation error
+    handling and cancellation
+  - 479b2668e39 Fix: Cycles: Unnecessary slow compression of some
+    TIFF tx files
+  - 631a31f3594 Fix: Cycles: Texture cache wrong tile padding for
+    small mip levels
+  - a44254c0df8 Fix #165827: Cycles viewport HDRI EXR file wrong
+    colorspace
+  - f0d70fed3eb Fix: Cycles: Multi-GPU image info resize race with
+    texture cache
+  - e2e421c9d14 Refactor: Cycles: Deduplicate image_info update
+    code between GPUs
+  - 0c6745980ac Fix #164397: Cycles: Texture cache mip issue with
+    channel packed images
+  - f33aab62e8c Fix #164952: Cycles: Multi-GPU texture cache images
+    randomly black
+  - af9d27ae5ae Fix: Cycles: Wrong logic reading tx tiles with more
+    than 4 channels
+  - 99f97fd3c54 Fix: Cycles: Gray alpha images with straight alpha
+    not associated
+  - 9de21850539 Fix: Cycles: Multi device memory map race condition
+  - a04444cc741 Fix: Cycles: Texture cache issue with host memory
+    fallback
+  - 926e82ed080 Fix: Cycles: Potential race conditions with tile
+    descriptors
+  - e15d1d8b867 Fix: Cycles: CPU texture cache misses unnecessarily
+    uploads GPU tiles
+  - 9088dd24e35 Fix: Cycles: CPU texture cache race condition
+  - c23624c712b Fix #164952: Cycles: Texture cache race conditions
+    with multiple devices
+  - ca51528823f Fix: Cycles: Texture cache issues with distributed
+    GPU memory
+  - 3a77701272e Fix: Cycles: Ensure integrator working memory is
+    not host mapped
+  - 20a51ffebe5 Fix: PLY: Import failing for empty binary elements
+    with unknown types
+  - 9f9584a80c9 Fix: PLY: Import dropping empty rows of skipped
+    ASCII elements
+  - 9bd69ce50c4 Fix: PLY: Don't assume index 0 for missing ASCII
+    face and tristrips index
+  - 59510e25fb1 Fix: PLY: Import reading list with unknown count
+    type as scalar property
+  - b51641a3566 Fix: PLY: Import reading unknown format as ASCII
+  - 2f9e9810154 Fix: PLY: Import reading uint properties as signed
+    int
+  - 7ea77390f63 Fix: PLY: Import reporting unknown error instead of
+    actual error
+  - e48c0e71aec Fix: PLY: Import wrong edges for vertex indices
+    above 2  - 24
+  - 12f7db26a42 Fix: PLY: Misaligned ASCII vertex and edge values
+    with list properties
+  - bf8561d191b Fix: PLY: Import failing or reading past end of
+    file for skipped elements
+  - 06528a03386 Fix: PLY: Import hang with huge ASCII list count
+    before face vertex indices
+  - 9c7fefdebff Fix: PLY: Import crash with malformed files and
+    huge element counts
+  - 796f7944958 Fix: PLY: Import of empty or internal custom
+    attribute names
+  - 85e7932ca2a Fix: PLY: Import undefined behavior with NaN or
+    huge float list counts
+  - a7e861ef470 Fix: PLY: Import out of bounds access with
+    truncated or huge binary lists
+  - 26f80fb7f48 Fix: PLY: Import crash with negative ASCII
+    tristrips count
+  - b5b427bcbe2 Fix: PLY: Import using uninitialized format type
+    without format line
+  - 663a8902be4 Fix: PLY: Import crash with invalid element count
+  - adbd19a7a1e Fix: PLY: Import out of bounds access with property
+    before element
+  - 03617f73484 Fix: PLY: Import out of bounds access with multiple
+    vertex elements
+  - 642d438bf66 Fix #166369: Node tools in remote repositories not
+    supported
+  - 47c2514b4bd Fix #164276: Crash evaluating mesh vertex animation
+  - 23981feb330 Fix #166498: Cycles: Light that doesn't cast shadow
+    renders black in volume
+  - e2bdd00435c Fix: VSE: Scene strip size ignores resolution
+    percentage
+  - 41b41a1f5a0 Fix: VSE: Multicam strips wrongly occlude strips
+    below them
+  - 9440b832740 Fix #166418: Asset without preview is invisible
+    when drawn in asset shelf
+  - ebb7874b011 Fix: Geometry Nodes: Utilities/Sound menu doesn't
+    draw asset catalogs
+  - f6305f03887 Fix #166497: Hair particles selected when far from
+    cursor
+  - 721e5fa4860 Fix: VSE: Alpha Under discards emissive color in
+    float images
+  - 0900bbae968 Fix: VSE: Compositor strips hide node groups that
+    don't have modifier trait
+  - 57206fa4684 Fix #166289: Cycles: do not require derivatives for
+    unused shaders
+  - a168e078073 Fix #164348: VSE: Retiming speed label disappears
+    at left view edge
+  - 2de8e09111d Fix #140875: EEVEE: Grease Pencil color switch
+    stutter
+  - 2316d88e338 Fix #157038: Grease Pencil: Set `fill_opacity` when
+    setting stroke type
+
+-------------------------------------------------------------------
+Wed Nov 25 15:00:19 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.de>
+
+- Add blender-cmake-4.5.patch to make it compile with new cmake-4.5
+
+-------------------------------------------------------------------
 Fri Nov 13 20:41:29 UTC 2026 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
 - BuildRequires: sse2neon-devel to fix aarch64 build
