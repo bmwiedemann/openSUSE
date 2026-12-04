@@ -40,6 +40,8 @@ BuildRequires:  pkgconfig(libadwaita-1) >= 1.4
 BuildRequires:  pkgconfig(libnotify) >= 0.7.0
 BuildRequires:  pkgconfig(libudev)
 BuildRequires:  pkgconfig(upower-glib) >= 0.99.14
+# Fake BlueZ and UPower services for the integration tests
+BuildRequires:  python3-python-dbusmock
 # Require bluez (mandatory, as per readme, bnc#622946)
 Requires:       bluez >= 5
 # ensure BT is enabled at startup (glgo#GNOME/gnome-bluetooth#110)
@@ -110,6 +112,9 @@ This package provides the necessary files for development with GNOME Bluetooth.
 %meson_install
 %find_lang %{name}-3.0 %{?no_lang_C}
 %fdupes %{buildroot}%{_prefix}
+
+%check
+%meson_test
 
 %ldconfig_scriptlets -n libgnome-bluetooth-3_0-13
 %ldconfig_scriptlets -n libgnome-bluetooth-ui-3_0-13

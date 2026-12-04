@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 08:59:07 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests with %meson_test.
+- Add python3-python-dbusmock BuildRequires so the integration
+  tests run against fake BlueZ and UPower D-Bus services.
+
+-------------------------------------------------------------------
 Sat Apr 18 09:31:16 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 47.2:
