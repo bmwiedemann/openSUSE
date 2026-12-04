@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  1 14:56:52 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test-utils unit test with %meson_test.
+
+-------------------------------------------------------------------
 Wed Sep 30 14:03:29 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update version dependencies according to meson.build.

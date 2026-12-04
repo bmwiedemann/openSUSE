@@ -136,6 +136,9 @@ rm %{buildroot}%{_datadir}/glib-2.0/schemas/org.gnome.nm-applet.gschema.xml
 %ldconfig_scriptlets -n %{name}%{sover}
 %ldconfig_scriptlets -n %{name}-gtk4-%{sover}
 
+%check
+%meson_test
+
 %files -n %{name}%{sover}
 %license COPYING
 %doc NEWS
