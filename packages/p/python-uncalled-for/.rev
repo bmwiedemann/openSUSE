@@ -63,4 +63,12 @@
     <comment>Update python-uncalled-for to 0.6.3: FunctionCache memoization fix (closes #38), new cloudpickle test BR.</comment>
     <requestid>1401536</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>080462cb91f82d82d68cc5bab137dc59</srcmd5>
+    <version>0.6.4</version>
+    <time>1796394275</time>
+    <user>anag_factory</user>
+    <comment>Update python-uncalled-for to 0.6.4: callables without __name__, await-only-when-awaitable.</comment>
+    <requestid>1402778</requestid>
+  </revision>
 </revisionlist>

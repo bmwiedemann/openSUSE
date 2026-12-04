@@ -1,4 +1,5 @@
 <package name="python-uncalled-for" project="openSUSE:Factory">
   <title>uncalled-for</title>
   <description></description>
+  <devel project="devel:languages:python" package="python-uncalled-for"/>
 </package>

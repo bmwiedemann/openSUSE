@@ -17,7 +17,7 @@
 
 
 Name:           python-uncalled-for
-Version:        0.6.3
+Version:        0.6.4
 Release:        0
 Summary:        Async-friendly dependency injection for Python
 License:        MIT
@@ -61,7 +61,7 @@ function parameters as dependencies and have them resolved automatically.
 # package (asyncio_mode=auto stays in effect from pyproject.toml).
 %pytest -o addopts="--import-mode=importlib"
 
-%files %python_files
+%files %{python_files}
 %license LICENSE
 %doc README.md
 %{python_sitelib}/uncalled_for

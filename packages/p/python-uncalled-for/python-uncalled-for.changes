@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Thu Dec  3 10:58:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.6.4:
+  * Accept callable objects that have no __name__ or __qualname__,
+    reading type hints and async-ness from the underlying function
+  * Resolve dependencies of decorated callables and skip
+    partial-bound ones
+  * Await a wrapped call's result only when it is awaitable
+  * Tests covering behaviors promised by the 0.6.3 docs
+  * Development-only switch of the type checker from pyright to ty,
+    no runtime impact
+
+-------------------------------------------------------------------
 Mon Nov 30 06:13:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.6.3:
