@@ -1731,4 +1731,25 @@
   the main window appearing when starting in the system tray.</comment>
     <requestid>1399902</requestid>
   </revision>
+  <revision rev="46" vrev="1">
+    <srcmd5>59e79f18733c8b08ebcc4ef29bc69748</srcmd5>
+    <version>1.7.4</version>
+    <time>1796394242</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.7.4:
+  * Fixed malformed archive handling in bundled 7-Zip decoders (CVE-2017-17969,
+    CVE-2023-31102)
+  * Fixed latex injection vulnerabilities, arbitrary file read surviving the
+    1.7.0 fix (CVE-2026-138299)
+  * Prevent crash on open from malformed XML attributes (CVE-2026-138300)
+  * Prevent local file read in HTML paste/import image fetch
+  * Fixed regression - start on system tray docking no longer working
+  * Fixed regression - colour picker no longer working in node properties
+    dialog
+  * Fixed numbered list renumbering after indentation
+  * Fixed pasting images from hotlink-protected pages
+  * Added CLI node selection by ID and duplication
+- Drop cherrytree-start-hidden.patch: fixed upstream.</comment>
+    <requestid>1402717</requestid>
+  </revision>
 </revisionlist>

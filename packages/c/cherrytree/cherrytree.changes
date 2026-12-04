@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:08:40 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 1.7.4:
+  * Fixed malformed archive handling in bundled 7-Zip decoders (CVE-2017-17969,
+    CVE-2023-31102)
+  * Fixed latex injection vulnerabilities, arbitrary file read surviving the
+    1.7.0 fix (CVE-2026-138299)
+  * Prevent crash on open from malformed XML attributes (CVE-2026-138300)
+  * Prevent local file read in HTML paste/import image fetch
+  * Fixed regression - start on system tray docking no longer working
+  * Fixed regression - colour picker no longer working in node properties
+    dialog
+  * Fixed numbered list renumbering after indentation
+  * Fixed pasting images from hotlink-protected pages
+  * Added CLI node selection by ID and duplication
+- Drop cherrytree-start-hidden.patch: fixed upstream.
+
+-------------------------------------------------------------------
 Thu Nov 19 18:00:37 UTC 2026 - PhobosK <phobosk@fastmail.fm>
 
 - Add cherrytree-start-hidden.patch: Backport upstream fix to prevent
