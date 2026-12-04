@@ -17,7 +17,7 @@
 
 
 Name:           python-langchain-core
-Version:        1.8.5
+Version:        1.9.0
 Release:        0
 Summary:        Building applications with LLMs through composability
 License:        MIT
@@ -33,6 +33,7 @@ Requires:       python-PyYAML >= 5.3
 Requires:       python-certifi >= 2026.10.19
 Requires:       python-httpx >= 0.23.0
 Requires:       python-jsonpatch >= 1.33
+Requires:       python-jsonpointer >= 1.9
 Requires:       python-langchain-protocol >= 0.0.22
 Requires:       python-langsmith >= 0.14.9
 Requires:       python-packaging >= 23.2
@@ -48,6 +49,7 @@ BuildRequires:  %{python_module certifi >= 2026.10.19}
 BuildRequires:  %{python_module freezegun}
 BuildRequires:  %{python_module httpx >= 0.23.0}
 BuildRequires:  %{python_module jsonpatch >= 1.33}
+BuildRequires:  %{python_module jsonpointer >= 1.9}
 BuildRequires:  %{python_module langchain-protocol >= 0.0.22}
 BuildRequires:  %{python_module langsmith >= 0.14.9}
 BuildRequires:  %{python_module numpy}

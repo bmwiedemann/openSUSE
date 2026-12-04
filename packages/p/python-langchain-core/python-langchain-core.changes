@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Thu Dec  3 17:24:56 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.9.0:
+  * Every BaseMessage carries an id by default, with
+    auto-generated defaults prepared; streamed chunks no
+    longer split transcripts that group by id.
+  * Standardize more content-block shapes in content_blocks
+    and resolve block translators for hyphenated provider
+    names.
+  * Expose prompt-cache policies in model profiles.
+  * 1.8.6: replace retiring Claude 4.5 models; decode JSON
+    Pointer escapes in dereference_refs.
+  * Add python-jsonpointer >= 1.9 requirement for JSON Pointer
+    escape decoding in dereference_refs.
+
+-------------------------------------------------------------------
 Thu Nov 26 18:07:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.8.5:

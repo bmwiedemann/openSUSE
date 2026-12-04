@@ -326,4 +326,12 @@ Built and checked locally on aarch64: 2076 tests pass under python3.13 and
     <comment>Update python-langchain-core to 1.8.5: Fix streamed chunks reusing provider message id, v3 docs wording.</comment>
     <requestid>1401399</requestid>
   </revision>
+  <revision rev="33" vrev="1">
+    <srcmd5>9d714bf6225a5cbe926c147de4782df6</srcmd5>
+    <version>1.9.0</version>
+    <time>1796394306</time>
+    <user>anag_factory</user>
+    <comment>Update python-langchain-core to 1.9.0.</comment>
+    <requestid>1402907</requestid>
+  </revision>
 </revisionlist>
