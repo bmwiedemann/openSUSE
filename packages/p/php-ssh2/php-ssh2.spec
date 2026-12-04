@@ -31,7 +31,7 @@ ExclusiveArch:  do-not-build
 %endif
 
 Name:           %{php_name}-%{pkg_name}
-Version:        1.6.0
+Version:        1.6.1
 Release:        0
 Summary:        PHP bindings for the libssh2 library
 License:        PHP-3.01

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Nov 29 19:06:13 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- Update to 1.6.1:
+  * Allow building with libssh2 above 1.9.0. But with libssh2 below
+    1.11.0 ssh2_send_signal() method will not be avaiable.
+
+-------------------------------------------------------------------
 Sat Nov 14 19:35:02 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
 
 - Update to 1.6.0:
