@@ -26,7 +26,7 @@
 %global make_flags CFLAGS="%{build_cflags}" DEBUG="" V="echo" PREFIX=%{buildroot}%{_prefix} USE_SYSTEMD=yes BUILD_TLS=yes BUILD_RDMA=yes
 
 Name:           valkey
-Version:        9.2.0
+Version:        9.2.1
 Release:        0
 Summary:        Persistent key-value database
 License:        BSD-3-Clause
@@ -76,7 +76,7 @@ Provides:       valkey(modules_abi)%{?_isa} = %{valkey_modules_abi}
 %description
 Valkey is an advanced key-value store. It is similar to memcached but the dataset
 is not volatile, and values can be strings, exactly like in memcached,
-but also lists, sets, and ordered sets. All this data types can be manipulated
+but also lists, sets, and ordered sets. All these data types can be manipulated
 with atomic operations to push/pop elements, add/remove elements, perform server
 side union, intersection, difference between sets, and so forth. It supports many
 different kinds of sorting abilities.
