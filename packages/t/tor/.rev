@@ -1350,4 +1350,41 @@ Update to 0.4.9.13:
       the congestion control algorithm = defense in depth</comment>
     <requestid>1380293</requestid>
   </revision>
+  <revision rev="138" vrev="1">
+    <srcmd5>f0e9911738e69263155585ce75155e01</srcmd5>
+    <version>0.4.9.18</version>
+    <time>1796394331</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.4.9.18
+  * Directory authority changes (client, relay, service):
+    + Add sekhmet as a new directory authority, replacing bastet
+      (same operator, new computer). Closes ticket 41495.
+  * Major bugfixes (security):
+    + Mark the P-224 TLS key negotiation group as optional, so OpenSSL
+      4.x no longer rejects our entire group list and falls back to its
+      defaults. Fixes bug 41477; bugfix on 0.4.8.17. Tracked as
+      TROVE-2026-074.
+    + Require autoconf 2.70 or later to avoid misinterpreting
+      deprecated-syntax warnings and skipping compiler hardening options
+      like -fPIE. Fixes bug 41482; bugfix on 0.2.3.17-beta. Tracked as
+      TROVE-2026-076.
+  * Major bugfixes (relays):
+    + Fix a memory leak on a cpuworker error path that could be
+      triggered by a client. Fixes bug 41442; bugfix on 0.4.9.9.
+  * Minor features (security, TLS):
+    + Support ML-KEM768 post-quantum key agreement with LibreSSL 4.4.0
+      or later. Closes ticket 41300.
+  * Minor features (directory authority):
+    + Add the AuthDirHSDir option to always vote the HSDir flag for
+      matching relays. Closes ticket 41493.
+  * Minor features (fallbackdir):
+    + Regenerate fallback directories generated on December 02, 2026.
+  * Minor features (geoip data):
+    + Update the geoip files to match the IPFire Location Database, as
+      retrieved on 2026/12/02.
+  * Minor features (metrics port):
+    + New metrics on the MetricsPort with static build information such
+      as operating system name, tor version, and git revision. Closes</comment>
+    <requestid>1402939</requestid>
+  </revision>
 </revisionlist>
