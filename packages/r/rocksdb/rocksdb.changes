@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Fri Dec  4 09:58:33 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- update to 11.14.0:
+  * Added DB::SplitDB(), DeleteSplitRanges() and MergeDB() to move
+    column-family key ranges into a new or existing DB.
+  * Added experimental live tuning of DB options
+    (StartLiveTuneCycle(), LiveTuneAdvisor) and an experimental
+    IndexFactory for SST indexes.
+  * Added BlobDB support for remote compaction, with local fallback
+    when a remote blob result fails validation.
+  * MultiGet with async_io now reads direct-IO blocks
+    asynchronously and charges async reads to the rate limiter.
+  * CreateColumnFamily() now runs the same table factory validation
+    as DB::Open() and fails early.
+  * Fixed data loss from a reused obsolete WAL truncated while its
+    old writer was still open (recycle_log_file_num > 0).
+  * Fixed format_version=8 with ReverseBytewiseComparator missing
+    keys; files written by 11.10-11.13 are read correctly now.
+  * Fixed several blob direct write failure paths and SST creation
+    times that could defer periodic compaction and TTL.
+  * DB::GetSnapshot()/ReleaseSnapshot() no longer take the DB mutex
+    on a read-write primary.
+  * See upstream's release notes for the full list.
+
+-------------------------------------------------------------------
 Wed Nov  4 16:01:59 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - update to 11.13.2:

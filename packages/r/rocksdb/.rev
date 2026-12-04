@@ -314,4 +314,12 @@ The conflict with mariadb is still a problem. Debian solved this by making maria
     <comment>1</comment>
     <requestid>1396114</requestid>
   </revision>
+  <revision rev="40" vrev="1">
+    <srcmd5>69ab7da8f023f8cbc66a75c2d5b8303f</srcmd5>
+    <version>11.14.0</version>
+    <time>1796394355</time>
+    <user>anag_factory</user>
+    <comment>Update to 11.14.0: live tuning, SplitDB/MergeDB, BlobDB remote compaction, WAL and ReverseBytewise fixes; soname unchanged</comment>
+    <requestid>1402998</requestid>
+  </revision>
 </revisionlist>
