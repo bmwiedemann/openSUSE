@@ -2571,4 +2571,30 @@ New stable rel</comment>
   DisplayLink/evdi. (bsc#1291211, glgo#GNOME/mutter!5372)</comment>
     <requestid>1400485</requestid>
   </revision>
+  <revision rev="276" vrev="1">
+    <srcmd5>523961bb3f1892445e83279aa1aabebf</srcmd5>
+    <version>51.2</version>
+    <time>1796394232</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 51.2:
+  * Improve screen capture frame rate in some cases
+  * Track damage for secondary GPU copy buffers
+  * Preserve RGB range and color mode when copying monitor config
+  * Handle forward progress without painting when power saving
+  * Fall back to presentation times for timelines
+  * Fix handling of commit target time when merging state
+  * Avoid reading mapped CPU copy destinations
+  * Fix blending backgrounds with alpha channel
+  * Fix rendering on DisplayLink monitors
+  * Fix drag icons being blurry with fractional scaling
+  * Fix interlaced mode refresh rate
+  * Fix change suppression for async brightness updates
+  * Fix screencast artifacts with some clients on NVIDIA
+  * Show on-screen keyboard immediately when tapping input field
+  * Fixed crashes
+  * Misc. bug fixes and cleanups
+  * Updated translations.
+- Drop mutter-fix-evdi-leak.patch: fixed upstream.</comment>
+    <requestid>1402482</requestid>
+  </revision>
 </revisionlist>
