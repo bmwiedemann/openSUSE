@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec  3 05:03:59 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.380.0 (0.38)
+   see /usr/share/doc/packages/perl-Spreadsheet-ParseXLSX/Changes
+
+  0.38  2026-12-02
+
+       - Merge pull request #28 from mithnb/master
+       - Multi line data is not being handled correctly
+
+-------------------------------------------------------------------
 Wed Jun 17 10:04:05 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.370.0 (0.37)

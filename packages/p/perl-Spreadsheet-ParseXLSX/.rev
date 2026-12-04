@@ -67,4 +67,16 @@
        - fixed build on open suse by adding NoLWP to XML::Twig constructor</comment>
     <requestid>1360009</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>ad9bd4f5b2307f174cfe2e7072e0a5fc</srcmd5>
+    <version>0.380.0</version>
+    <time>1796394350</time>
+    <user>anag_factory</user>
+    <comment>- updated to 0.380.0 (0.38)
+   see /usr/share/doc/packages/perl-Spreadsheet-ParseXLSX/Changes
+  0.38  2026-12-02
+       - Merge pull request #28 from mithnb/master
+       - Multi line data is not being handled correctly</comment>
+    <requestid>1402995</requestid>
+  </revision>
 </revisionlist>

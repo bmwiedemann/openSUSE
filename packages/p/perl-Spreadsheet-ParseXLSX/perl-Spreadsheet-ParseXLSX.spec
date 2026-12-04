@@ -18,10 +18,10 @@
 
 %define cpan_name Spreadsheet-ParseXLSX
 Name:           perl-Spreadsheet-ParseXLSX
-Version:        0.370.0
+Version:        0.380.0
 Release:        0
-# 0.37 -> normalize -> 0.370.0
-%define cpan_version 0.37
+# 0.38 -> normalize -> 0.380.0
+%define cpan_version 0.38
 License:        MIT
 Summary:        Parse XLSX files
 URL:            https://metacpan.org/release/%{cpan_name}
