@@ -34,6 +34,8 @@ Group:          Development/Languages/Other
 URL:            https://wiki.gnome.org/Projects/Vala
 Source0:        https://download.gnome.org/sources/vala/0.56/%{name}-%{version}.tar.xz
 BuildRequires:  bison
+# dbus-run-session, needed by the D-Bus tests
+BuildRequires:  dbus-1-daemon
 BuildRequires:  fdupes
 BuildRequires:  flex
 BuildRequires:  glib2-devel >= 2.48.0
@@ -140,6 +142,11 @@ This package contains the libvaladoc development files.
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
 %fdupes %{buildroot}%{_datadir}
+
+%check
+# unset VALAFLAGS, stale values break the runner (GNOME/vala issue 1416)
+unset VALAFLAGS
+%make_build check
 
 %ldconfig_scriptlets -n libvala-%{vala_libversion}-0
 %if %{with graphviz}

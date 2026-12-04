@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  2 04:53:00 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite with make check.
+  Add dbus-1-daemon for the D-Bus tests.
+
+-------------------------------------------------------------------
 Mon Mar 30 15:46:46 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 0.56.19:

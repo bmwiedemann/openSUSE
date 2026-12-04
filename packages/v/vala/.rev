@@ -1340,4 +1340,13 @@ I'm sure nobody is going to miss that :) (forwarded request 1208100 from dimstar
     <comment>GNOME 50 early fixes</comment>
     <requestid>1346784</requestid>
   </revision>
+  <revision rev="146" vrev="2">
+    <srcmd5>8c15ad5a9cda996e96f4f78099d0bf94</srcmd5>
+    <version>0.56.19</version>
+    <time>1796394233</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream test suite with make check.
+  Add dbus-1-daemon for the D-Bus tests.</comment>
+    <requestid>1402483</requestid>
+  </revision>
 </revisionlist>
