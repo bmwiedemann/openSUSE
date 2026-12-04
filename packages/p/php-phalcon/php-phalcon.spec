@@ -31,7 +31,7 @@ ExclusiveArch:  do-not-build
 %endif
 
 Name:           %{php_name}-%{pkg_name}
-Version:        5.23.0
+Version:        5.24.1
 Release:        0
 Summary:        PHP Extension Module
 License:        BSD-3-Clause
@@ -71,7 +71,7 @@ EOF
 
 %files
 %defattr(644,root,root,755)
-%license LICENSE.txt
+%license LICENSE
 %doc CODE_OF_CONDUCT.md CODE_OWNERS.TXT
 %config(noreplace) %{php_cfgdir}/%{pkg_name}.ini
 %{php_extdir}/%{pkg_name}.so
