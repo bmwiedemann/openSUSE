@@ -250,4 +250,13 @@ Python flavour (3.13 + 3.14), rpmlint 0 badness.</comment>
     <comment>Update python-langchain-anthropic to 1.7.13: custom HTTP/SDK clients, model profiles refresh.</comment>
     <requestid>1400964</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>39e0d07db0fa0329514f0f53ae5e07ce</srcmd5>
+    <version>1.8.0</version>
+    <time>1796394307</time>
+    <user>anag_factory</user>
+    <comment>Update python-langchain-anthropic to 1.8.0
+- langchain-core &gt;= 1.9.0 already in devel</comment>
+    <requestid>1403013</requestid>
+  </revision>
 </revisionlist>

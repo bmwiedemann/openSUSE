@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec  3 20:43:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.8.0:
+  * Add AnthropicPauseTurnMiddleware that finishes paused turns
+  * Replace the retiring Claude 4.5 models and refresh the model
+    profile data; model profiles now expose prompt-cache policies
+  * Raise the langchain-core floor to >= 1.9.0 (upstream pins
+    < 2.0.0)
+
+-------------------------------------------------------------------
 Thu Nov 26 18:07:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.7.13:
@@ -242,4 +252,3 @@ Wed Jul 22 13:36:59 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 Sun Jun 28 00:00:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package python-langchain-anthropic 1.4.8
-
