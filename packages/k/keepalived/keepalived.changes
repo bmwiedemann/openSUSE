@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  1 00:48:47 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Build and run the upstream regression tests from test/ in %check
+  on Tumbleweed and newer: auth_hmac wire vectors and the
+  check_regex partial-match test. There is no make check target.
+
+-------------------------------------------------------------------
 Thu Jul 23 15:51:50 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Remove unused sha1 configure option

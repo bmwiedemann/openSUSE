@@ -176,6 +176,18 @@ if ! grep -q "#define _WITH_LVS_ *1" lib/config.h; then
     exit 1
 fi
 
+%if 0%{?suse_version} > 1500
+# Upstream ships standalone regression tests in test/. It has no make check
+# target, so build and run the two self-checking C tests explicitly.
+# tcp_server and tcp_client are manual network helpers. genhash-test.sh needs
+# a local HTTP server and python2, and netns-test.sh, mk_if, mk_lots,
+# ncat_resp.sh and ci/ are namespace, interface or CI helpers that need root
+# or a live network. None of those are run here.
+%make_build -C test auth_hmac_test regex_partial_test
+./test/auth_hmac_test
+./test/regex_partial_test
+%endif
+
 %pre  -f %{name}.pre
 %service_add_pre %{name}.service
 
