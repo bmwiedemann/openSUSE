@@ -225,4 +225,41 @@
         macOS Perls. Make the magical-array child test portable on Windows.</comment>
     <requestid>1399974</requestid>
   </revision>
+  <revision rev="20" vrev="1">
+    <srcmd5>fe63a88811b21ca938a8ceab49a2ee5e</srcmd5>
+    <version>7.9.0</version>
+    <time>1796394349</time>
+    <user>anag_factory</user>
+    <comment>- updated to 7.9.0 (7.009)
+   see /usr/share/doc/packages/perl-Sereal-Encoder/Changes
+  7.009
+      * Fix string deduplication builds on threaded Perl 5.14 and 5.16.
+      * Fix bundled Zstd builds on Windows without a Unix rm command.
+      * Expand portability CI. Require regeneration, CPAN Testers review
+        and successful CI for the release commit before publication.
+  7.008
+      * Speed up scalar, string and small-varint encoding, and reduce
+        stack usage by keeping larger helpers out of the hot path.
+      * Reduce allocation overhead for dedupe_strings and
+        aliased_dedupe_strings with a single C string table. Preserve
+        binary/UTF-8 distinctions and reference tracking.
+      * Reuse Zstd compression contexts on reusable encoders for payloads
+        up to 512 KiB, avoiding repeated context allocation.
+      * Improve buffer growth and container preallocation. Limit retained
+        buffers on reusable encoders to 1 MiB after large payloads, and
+        strengthen buffer size and overflow checks.
+      * Preserve compression levels when FREEZE callbacks reuse the
+        encoder.
+      * Fix builds with assertions enabled on Perl 5.36 and later.
+        Thanks to Steffen Mueller for these improvements and fixes.
+  7.007
+      * Fix bundled Zstd build races under parallel make that can cause
+        malformed archives and linker failures. Build the archive once
+        before linking while preserving incremental rebuilds.
+      * Exclude the archive itself and unrelated object files from its
+        inputs. Replace existing archives to remove stale members.
+  7.006
+      * Fix option lookup in cloned Perl threads, including children that</comment>
+    <requestid>1402994</requestid>
+  </revision>
 </revisionlist>
