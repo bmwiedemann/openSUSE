@@ -5192,6 +5192,7 @@ unsorted:
   - geectl 
   - geectl-bash-completion 
   - geectl-fish-completion 
+  - geectl-osc-compat 
   - geectl-zsh-completion 
   - geeqie 
   - geeqie-lang 
@@ -8143,6 +8144,7 @@ unsorted:
   - hdspconf 
   - hdsploader 
   - hdspmixer 
+  - headless-gaming 
   - headmore 
   - headroom 
   - headroom-proxy 
@@ -11405,7 +11407,7 @@ unsorted:
   - libSM-devel 
   - libSM-devel-32bit 
   - libSM6-32bit 
-  - libSPIRV-Tools-2026_4_rc2-32bit 
+  - libSPIRV-Tools-2026_5_rc1-32bit 
   - libSampleICC-devel 
   - libSampleICC2 
   - libSavitar-devel 
@@ -12708,9 +12710,9 @@ unsorted:
   - libdcap_quoteprov1 
   - libdcmtk21 
   - libddcutil-devel 
-  - libdeal_II9_7_1 
-  - libdeal_II9_7_1-openmpi4 
-  - libdeal_II9_7_1-openmpi5 
+  - libdeal_II9_8_0 
+  - libdeal_II9_8_0-openmpi4 
+  - libdeal_II9_8_0-openmpi5 
   - libdebuginfod-devel 
   - libdebuginfod-dummy-devel 
   - libdebuginfod1-dummy 
@@ -12736,7 +12738,7 @@ unsorted:
   - libdicom1 
   - libdict-devel 
   - libdict1_0 
-  - libdigikamcore9_1_0 
+  - libdigikamcore9_2_0 
   - libdirac_decoder0 
   - libdirac_decoder0-32bit 
   - libdirac_encoder0 
@@ -46572,6 +46574,8 @@ unsorted:
   - upmpdcli-tidal 
   - upmpdcli-uprcl 
   - upplay 
+  - upscaler 
+  - upscaler-lang 
   - upscayl-ncnn 
   - upsm 
   - upx 
