@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Nov 25 09:56:17 UTC 2026 - ecsos <ecsos@opensuse.org>
+
+- Update to 6.6.10
+  ## BUGFIX:
+  * Fix SMTP address literal normalization that would attempt to normalize
+    text addresses of two German transport clubs and one insurance company.
+      The SMTP address literal (dotted-quad) normalization that was introduced
+    in 6.5.6 was broken and would attempt to normalize domains that were only
+    using letters a to f, or x, and digits, to IPv4 dotted-quads.  Cause
+    was a faulty return value check for inet_aton(), which also wasn't adding
+    value over an inet_pton() check -- resulting in a normalization of something
+    that was not a dotted-quad or IPv4 address literal acceptable for RFC-5321
+    or its predecessors RFC-2821 or RFC-821 in the first place.
+      The faulty inet_aton() check has been removed.
+      While here, add t.smtp to test this function for regressions.
+  ## TRANSLATION UPDATES
+  * lv:    Rihards Priedītis [Latvian]
+
+-------------------------------------------------------------------
 Sun Oct 11 16:34:39 UTC 2026 - ecsos <ecsos@opensuse.org>
 
 - Update to 6.6.9
