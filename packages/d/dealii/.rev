@@ -119,4 +119,15 @@
     <comment></comment>
     <requestid>1353386</requestid>
   </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>174a04d993c570ea1f4ae8b720c7a783</srcmd5>
+    <version>9.8.0</version>
+    <time>1796394273</time>
+    <user>anag_factory</user>
+    <comment>Forwarded request #1402215 from badshah400
+
+* Update to version 9.8.0.
+* Drop dealii-disable-parallel-doc-build.patch: upstream doxygen issue resolved as of its version 1.13.</comment>
+    <requestid>1402765</requestid>
+  </revision>
 </revisionlist>

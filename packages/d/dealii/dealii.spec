@@ -1,7 +1,7 @@
 #
 # spec file for package dealii
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -19,7 +19,7 @@
 %global flavor @BUILD_FLAVOR@%{nil}
 
 %define __builder ninja
-%define sover 9.7.1
+%define sover 9.8.0
 %define shlibver %(echo %{sover} | tr "." "_")
 %define srcname dealii
 
@@ -79,15 +79,13 @@
 %endif
 
 Name:           %{pname}
-Version:        9.7.1
+Version:        9.8.0
 Release:        0
 Summary:        A Finite Element Differential Equations Analysis Library
 License:        LGPL-2.1-or-later
 URL:            https://www.dealii.org/
 Source:         https://github.com/dealii/dealii/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 # NOTE: serial arpack-ng even if parpack is available (see gh#dealii/dealii#10197)
-# PATCH-FEATURE-OPENSUSE dealii-disable-parallel-doc-build.patch badshah400@gmail.com -- Disable parallel doc build for reproducibility; upstream doxygen issue https://github.com/doxygen/doxygen/issues/11138
-Patch:          dealii-disable-parallel-doc-build.patch
 BuildRequires:  arpack-ng-devel
 BuildRequires:  blas-devel
 BuildRequires:  cmake
