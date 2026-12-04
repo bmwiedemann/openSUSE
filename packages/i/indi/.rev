@@ -431,4 +431,13 @@
 </comment>
     <requestid>1397108</requestid>
   </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>4115db8c935139a3df4b832e93600fec</srcmd5>
+    <version>2.2.6</version>
+    <time>1796394312</time>
+    <user>anag_factory</user>
+    <comment>- Update to 2.2.6
+  * https://github.com/indilib/indi/releases/tag/v2.2.6</comment>
+    <requestid>1402855</requestid>
+  </revision>
 </revisionlist>
