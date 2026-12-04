@@ -678,4 +678,41 @@ not all subpackages need the full blurb. (forwarded request 530874 from jengelh)
     parameter of the translation functions has been deprecated.</comment>
     <requestid>1376128</requestid>
   </revision>
+  <revision rev="68" vrev="1">
+    <srcmd5>52e3661e9a88ede41b8d634beb722f33</srcmd5>
+    <version>3.40.0</version>
+    <time>1796394209</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.40.0:
+  * Bug fixes:
+    + Fix back-translation of multind rules with multi-cell indicators, so that
+      UEB words like ~AB~ or ~LLC~ written with ⠰⠠⠠ come back in capitals
+    + Back-translate capitals passages (~begcapsphrase~ and ~endcapsphrase~)
+    + When the indicators of a multind rule don't fit the cells it matched, the
+      other rules for those cells are tried instead of swallowing the cell
+    + A ~context~ rule that consumes nothing no longer fills the output buffer
+      in back-translation
+    + Fix several memory safety issues:
+      - Out-of-bounds reads from malformed ~swap~ rule offsets
+      - A buffer overflow in ~listDir~ for long directory names on
+        ~LOUIS_TABLEPATH~,
+      - A cursor remapping error and input over-read in ~compbrlAtCursor~ mode.
+      - Buffer overflows in ~lou_checkyaml~ with long table queries.
+      - A stack overflow when compiling deeply nested ~include~ statements.
+      - Memory and file handle leaks when table metadata is rejected.
+  * Braille table improvements:
+    + Add a Kyrgyz uncontracted table. The Cyrillic letter definitions it shares
+      with other tables are in ~cyrillicLetterDef6Dots.uti~ and
+      ~cyrillicTableLatinCompatibility.uti~.
+    + Add ~uk-eu.utb~, an uncontracted Ukrainian table that also covers the
+      letters of most European languages
+    + Update the Spanish grade 0 and grade 1 tables to the current standards of
+      the Comisión Braille Española. ~es.tbl~ is merged into
+      ~es-g1.ctb~. New tables for chess (~es-chess.utb~), 8-dot mathematics
+      (~es-math-8dots.utb~) and 8-dot chemistry (~es-chem-8dots.utb~), and
+      entry tables for Galician (~gl.tbl~) and Basque (~eu.tbl~). The
+      mathematics and chemistry tables need a build with 32-bit Unicode.
+    + Update the Spanish grade 2 table to version 3 of the CBE document</comment>
+    <requestid>1402412</requestid>
+  </revision>
 </revisionlist>

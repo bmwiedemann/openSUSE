@@ -19,16 +19,18 @@
 %define pythons python3
 %define sover 20
 Name:           liblouis
-Version:        3.39.0
+Version:        3.40.0
 Release:        0
 Summary:        Two-way braille translator
 License:        GPL-3.0-or-later AND LGPL-2.1-or-later
 Group:          Productivity/Other
 URL:            http://liblouis.io/
-Source0:        https://github.com/liblouis/liblouis/releases/download/v%{version}/liblouis-%{version}.tar.gz
+Source0:        %{name}-%{version}.tar.xz
 BuildRequires:  fdupes
+BuildRequires:  libtool
 BuildRequires:  libyaml-devel
 BuildRequires:  m4
+BuildRequires:  makeinfo
 BuildRequires:  pkgconfig
 BuildRequires:  python-rpm-macros
 BuildRequires:  python3
@@ -128,6 +130,7 @@ This subpackage contains the Python3 bindings.
 %autosetup -p1
 
 %build
+autoreconf -fiv
 %configure --disable-static --enable-ucs4
 %make_build
 
