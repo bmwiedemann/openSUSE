@@ -19,7 +19,7 @@
 %define lib_ver 39.0.0
 %define so_ver 39
 Name:           simdutf
-Version:        9.5.0
+Version:        9.5.1
 Release:        0
 Summary:        Unicode validation and transcoding at billions of characters per second
 

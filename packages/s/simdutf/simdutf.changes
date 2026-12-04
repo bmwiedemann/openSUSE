@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec  1 08:46:08 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 9.5.1:
+  * Base64: keep the fixed-line path off clean inputs (icelake, arm64)
+
+-------------------------------------------------------------------
 Tue Nov 24 07:27:51 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 9.5.0:

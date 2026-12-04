@@ -235,4 +235,13 @@
   changes.</comment>
     <requestid>1400243</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>e3f06fdd253b40b12159a72497fdec9a</srcmd5>
+    <version>9.5.1</version>
+    <time>1796394236</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 9.5.1:
+  * Base64: keep the fixed-line path off clean inputs (icelake, arm64)</comment>
+    <requestid>1402504</requestid>
+  </revision>
 </revisionlist>
