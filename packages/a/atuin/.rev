@@ -1723,4 +1723,12 @@
     <comment>Update to version 18.25.1 (forwarded request 1399629 from develop7)</comment>
     <requestid>1399630</requestid>
   </revision>
+  <revision rev="50" vrev="1">
+    <srcmd5>de603f529f5f07007f01896d34edd486</srcmd5>
+    <version>18.26.0</version>
+    <time>1796394325</time>
+    <user>anag_factory</user>
+    <comment>Update to version 18.26.0 (forwarded request 1402891 from develop7)</comment>
+    <requestid>1402892</requestid>
+  </revision>
 </revisionlist>
