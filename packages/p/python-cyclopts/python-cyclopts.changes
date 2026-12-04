@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Thu Dec  3 16:57:29 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 5.7.1:
+  * 5.6.0: apply builtin coercion rules (hex ints,
+    durations, ISO dates) to subclasses of int, datetime
+    and timedelta; report invalid Decimal/Fraction, unknown
+    time zones and bad slices as CoercionError.
+  * 5.7.0: parse datetime.time and UTC offsets into
+    datetime.timezone; negative fractions read as values.
+  * 5.7.1: treat typing.LiteralString as str;
+    validators.Path matches multi-part extensions like
+    tar.gz.
+
+-------------------------------------------------------------------
 Wed Nov 25 08:54:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 5.5.3 (PyPI release 2026-11-24):
