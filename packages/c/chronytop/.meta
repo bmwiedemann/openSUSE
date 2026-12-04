@@ -8,5 +8,6 @@ tracking, bandwidth, and CPU and memory use (including chronyd's).
 Panels resize with the terminal and can be shown or hidden. chronytop talks
 to chronyd directly over its Unix command socket, or over UDP with -host,
 so chronyc is not needed.</description>
+  <devel project="network:time" package="chronytop"/>
   <url>https://github.com/geerlingguy/chronytop</url>
 </package>

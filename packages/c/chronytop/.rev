@@ -15,4 +15,12 @@
     <comment>Update chronytop to 0.7.0: space out offender fetches on busy servers, raise default offenders threshold to 1000 packets.</comment>
     <requestid>1401403</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>9063cdb4b3b2f869aa1a3c604579e6d3</srcmd5>
+    <version>0.7.1</version>
+    <time>1796398808</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.7.1</comment>
+    <requestid>1403031</requestid>
+  </revision>
 </revisionlist>

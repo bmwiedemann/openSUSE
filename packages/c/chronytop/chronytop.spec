@@ -17,7 +17,7 @@
 
 
 Name:           chronytop
-Version:        0.7.0
+Version:        0.7.1
 Release:        0
 Summary:        TUI for chrony NTP time server monitoring
 License:        MIT

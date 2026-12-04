@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec  4 12:47:18 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.7.1:
+  * Only redraw the parts of the screen that changed instead of
+    the full frame, cutting per-frame traffic (about 9.5 KB at
+    120x40) on quiet servers; press Ctrl-L to force a full redraw
+  * Set the go directive in go.mod to a toolchain version so
+    building with an older toolchain fetches the right one
+
+-------------------------------------------------------------------
 Sun Nov 29 06:25:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.7.0:
