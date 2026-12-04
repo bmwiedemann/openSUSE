@@ -3230,4 +3230,12 @@
     <comment>Security Update. Fix for bsc#1290016 CVE-2024-21963 XSA-524, bsc#1290020 CVE-2024-36350,CVE-2024-36357,CVE-2026-0004 XSA-525</comment>
     <requestid>1398712</requestid>
   </revision>
+  <revision rev="382" vrev="1">
+    <srcmd5>e1704b5379ff083d65936b95ee2af3a9</srcmd5>
+    <version>4.22.1_02</version>
+    <time>1796394218</time>
+    <user>anag_factory</user>
+    <comment>Update to version 4.22.1 bug fix release. Includes fix for bsc#1292041 CVE-2026-119781,CVE-2026-119782,CVE-2026-119783 (XSA-535)</comment>
+    <requestid>1402463</requestid>
+  </revision>
 </revisionlist>

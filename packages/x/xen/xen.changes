@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Mon Nov 30 11:29:28 MST 2026 - carnold@suse.com
+
+- Update to Xen 4.22.1 bug fix release
+  This release fixes the following security issue and other
+  upstream bugs.
+- bsc#1292041 - VUL-0: CVE-2026-119781,CVE-2026-119782,
+  CVE-2026-119783: xen: x86: Incorrect ordering of page-freeing
+  and p2m flush (XSA-535)
+- Drop patches contained in new tarball
+  6a71bd97-xen-page_alloc-ensure-TLB-flush-is-done-ahead-of-page-scrubbing.patch
+  6a759f74-emul-cope-with-internal-handlers-returning-X86EMUL_RETRY.patch
+  6a8f18ad-pass-through-disallow-pt_irq_create_bind-on-dying-domains.patch
+  6aa28713-xen-sched-core-kill-unarmed-timers-on-sched_init_vcpu-failure.patch
+  6aad1183-tools-xenstored-fix-live-update-with-watches-specifying-depth.patch
+  6abbdd30-amd-Fix-inverted-condition-in-zenbleed_use_chickenbit.patch
+  6abbe079-pv-map-each-vCPUs-root-page-table-in-its-per-domain-area.patch
+  6abbe20c-gnttab-address-fallout-from-XSA-501.patch
+  6abbe28e-vmx-Rework-#DB-intercept-logic-to-fix-VMEntry-failure-with-BTF.patch
+  6abceba2-xen-sched-core-skip-missing-vcpu-slots-in-sched_move_domain.patch
+  6abcebd8-vmx-Handle-TDX-instruction-exit-reasons.patch
+  6abcec00-boot-Force-error-checking-for-reserve_e820_ram.patch
+  6ae9cd89-gnttab-complete-checking-in-gnttab_copy_buf_valid.patch
+  6ae9cd89-gnttab-move-only-local-domain-may-copy-by-frame-check.patch
+  6af35c5a-AMD-IOMMU-allocate-at-least-one-spare-device-table-entry.patch
+  6af35c5a-spec-ctrl-Extend-TSA-SQ-L1-mitigations-to-Zen5-CPUs.patch
+  6af35c5a-spec-ctrl-Mitigate-the-new-TSA-Fill-variant.patch
+  6af35c5a-spec-ctrl-Rename-tsa_calculations.patch
+  6afc7aa7-AMD-IOMMU-correct-devtab-size-writing.patch
+
+-------------------------------------------------------------------
 Wed Nov 18 15:21:23 MST 2026 - carnold@suse.com
 
 - bsc#1290016 - VUL-0: CVE-2024-21963: xen: AMD IOMMU Out-of-Bounds

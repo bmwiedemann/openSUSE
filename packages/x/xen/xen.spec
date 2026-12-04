@@ -30,7 +30,7 @@
 
 Name:           xen
 ExclusiveArch:  %ix86 x86_64 aarch64
-%define xen_build_dir xen-4.22.0-testing
+%define xen_build_dir xen-4.22.1-testing
 #
 %define with_gdbsx 0
 %define with_dom0_support 0
@@ -126,12 +126,12 @@ BuildRequires:  pesign-obs-integration
 BuildRequires:  python-rpm-macros
 Provides:       installhint(reboot-needed)
 
-Version:        4.22.0_10
+Version:        4.22.1_02
 Release:        0
 Summary:        Xen Virtualization: Hypervisor (aka VMM aka Microkernel)
 License:        GPL-2.0-only
 Group:          System/Kernel
-Source0:        xen-4.22.0-testing-src.tar.bz2
+Source0:        xen-4.22.1-testing-src.tar.bz2
 Source1:        stubdom.tar.bz2
 Source2:        mini-os.tar.bz2
 Source9:        xen.changes
@@ -161,25 +161,6 @@ Source10183:    xen_maskcalc.py
 # For xen-libs
 Source99:       baselibs.conf
 # Upstream patches
-Patch1:         6a8f18ad-pass-through-disallow-pt_irq_create_bind-on-dying-domains.patch
-Patch2:         6a759f74-emul-cope-with-internal-handlers-returning-X86EMUL_RETRY.patch
-Patch3:         6a71bd97-xen-page_alloc-ensure-TLB-flush-is-done-ahead-of-page-scrubbing.patch
-Patch4:         6aa28713-xen-sched-core-kill-unarmed-timers-on-sched_init_vcpu-failure.patch
-Patch5:         6abceba2-xen-sched-core-skip-missing-vcpu-slots-in-sched_move_domain.patch
-Patch6:         6abcebd8-vmx-Handle-TDX-instruction-exit-reasons.patch
-Patch7:         6abcec00-boot-Force-error-checking-for-reserve_e820_ram.patch
-Patch8:         6aad1183-tools-xenstored-fix-live-update-with-watches-specifying-depth.patch
-Patch9:         6abbdd30-amd-Fix-inverted-condition-in-zenbleed_use_chickenbit.patch
-Patch10:        6abbe079-pv-map-each-vCPUs-root-page-table-in-its-per-domain-area.patch
-Patch11:        6abbe20c-gnttab-address-fallout-from-XSA-501.patch
-Patch12:        6abbe28e-vmx-Rework-#DB-intercept-logic-to-fix-VMEntry-failure-with-BTF.patch
-Patch13:        6ae9cd89-gnttab-complete-checking-in-gnttab_copy_buf_valid.patch
-Patch14:        6ae9cd89-gnttab-move-only-local-domain-may-copy-by-frame-check.patch
-Patch15:        6af35c5a-AMD-IOMMU-allocate-at-least-one-spare-device-table-entry.patch
-Patch16:        6af35c5a-spec-ctrl-Rename-tsa_calculations.patch
-Patch17:        6af35c5a-spec-ctrl-Extend-TSA-SQ-L1-mitigations-to-Zen5-CPUs.patch
-Patch18:        6af35c5a-spec-ctrl-Mitigate-the-new-TSA-Fill-variant.patch
-Patch19:        6afc7aa7-AMD-IOMMU-correct-devtab-size-writing.patch
 # Our platform specific patches
 Patch400:       xen-destdir.patch
 Patch401:       vif-bridge-no-iptables.patch
