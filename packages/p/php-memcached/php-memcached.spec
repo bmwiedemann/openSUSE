@@ -1,7 +1,7 @@
 #
 # spec file for package php-memcached
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -38,6 +38,8 @@ License:        PHP-3.01
 Group:          Productivity/Networking/Web/Servers
 URL:            https://pecl.php.net/package/memcached
 Source0:        https://pecl.php.net/get/%{pkg_name}-%{version}.tgz
+# PATCH-FIX-UPSTREAM - fix build on PHP 8.6+
+Patch1:         memcached-fix-build-PHP-8.6.patch
 BuildRequires:  %{php_name}-devel
 %if 0%{?suse_version} > 1500
 BuildRequires:  fastlzlib-devel
@@ -57,7 +59,7 @@ This extension uses libmemcached library to provide API for
 communicating with memcached servers.
 
 %prep
-%autosetup -n %{pkg_name}-%{version}
+%autosetup -p1 -n %{pkg_name}-%{version}
 
 %build
 export CFLAGS="%{optflags} -fvisibility=hidden"
@@ -73,6 +75,9 @@ export CFLAGS="%{optflags} -fvisibility=hidden"
 %check
 %if "%{php_name}" == "php7"
 export TEST_PHP_ARGS="$TEST_PHP_ARGS -d extension=%{php_extdir}/json.so"
+%endif
+%if %{pkg_vcmp %{php_name}-devel >= 8.6}
+export TEST_PHP_ARGS="$TEST_PHP_ARGS -j1"
 %endif
 
 if [ -x %{_sbindir}/memcached ]; then

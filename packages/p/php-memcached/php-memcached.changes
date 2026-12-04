@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Nov 30 19:49:17 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- Fix build on PHP 8.6+ (gh#php-memcached-dev/php-memcached#580)
+  + memcached-fix-build-PHP-8.6.patch
+
+-------------------------------------------------------------------
 Thu Oct 23 20:51:35 UTC 2025 - Arjen de Korte <suse+build@de-korte.org>
 
 - Update to 3.4.0
