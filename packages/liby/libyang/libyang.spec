@@ -33,6 +33,12 @@ Patch0:         libyang-CVE-2026-41401.patch
 Patch1:         libyang-CVE-2026-44673.patch
 # CVE-2026-115327: an uninitialized pointer free vulnerability in lydxml_env_netconf_rpc() in src/parser_xml.c [bsc#1286830]
 Patch2:         libyang-CVE-2026-115327.patch
+# CVE-2026-136908: a release of invalid pointer vulnerability in ly_in_memory() and ly_in_memory_chunk() in src/in.c [bsc#1291853]
+Patch3:         libyang-CVE-2026-136908.patch
+# CVE-2026-136905: an incomplete cleanup vulnerability in ly_out_reset() in src/out.c [bsc#1291848]
+Patch4:         libyang-CVE-2026-136905.patch
+# CVE-2026-136907: a return of wrong status code vulnerability in ly_in_filepath() in src/in.c [bsc#1291851]|CVE-2026-136906: a file descriptor leak in ly_in_new_filepath() and ly_in_filepath() in src/in.c that fails to close descriptors when file mapping fails [bsc#1291850]
+Patch5:         libyang-CVE-2026-136907,136906.patch
 BuildRequires:  cmake
 BuildRequires:  doxygen
 BuildRequires:  fdupes
