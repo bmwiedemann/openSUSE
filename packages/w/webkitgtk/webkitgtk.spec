@@ -62,7 +62,7 @@ ExclusiveArch:  do-not-build
 %endif
 
 Name:           webkit%{_gtknamesuffix}
-Version:        2.54.3
+Version:        2.54.4
 Release:        0
 Summary:        Library for rendering web content, GTK+ Port
 License:        BSD-3-Clause AND LGPL-2.0-or-later
@@ -78,8 +78,6 @@ Patch0:         reproducibility.patch
 Patch2:         webkitgtk-skia-s390x.patch
 # PATCH-FIX-UPSTREAM riscv-platformenable.patch gh#Webkit/Webkit#64268
 Patch3:         riscv-platformenable.patch
-# PATCH-FIX-UPSTREAM webkit2gtk3-skia-build-fix.patch webkit#332157 mgorse@suse.com -- fix a build failure.
-Patch4:         webkit2gtk3-skia-build-fix.patch
 
 BuildRequires:  Mesa-libEGL-devel
 BuildRequires:  Mesa-libGL-devel
