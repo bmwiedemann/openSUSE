@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  2 17:12:34 UTC 2026 - Holden Fried <holden@opensuse.org>
+
+- Update to v0.84.1:
+
+  * [management] Make synthesised proxy-access policy IDs unique
+    per target (#8796) (#8803)
+  * [management] Fix group conversion on account fallback path for
+    nmap components (#8792) (#8802) 
+
+-------------------------------------------------------------------
 Sat Nov 28 04:20:48 UTC 2026 - Holden Fried <holden@opensuse.org>
 
 - Refresh service-install-cli-change.patch for new changes
