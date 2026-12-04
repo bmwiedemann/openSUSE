@@ -151,6 +151,13 @@ cp doc/catalog doc/*htm html
 find . -name .cvsignore | xargs rm
 find unicode -name Makefile\* -print -delete
 
+%check
+# Run only the passing tests: catalog-2 and af-7..af-11 are upstream's
+# SHOWSTOPPERS. Unset the system catalog; modern automake treats the
+# trailing $(SHELL) as a command, so it is dropped.
+%make_build -C tests check SHOWSTOPPERS= \
+  TESTS_ENVIRONMENT='SGML_CATALOG_FILES= top_srcdir=.. PATH=.:../nsgmls:../sgmlnorm:../sx:../spent:../spcat:../spam:$$PATH ONSGMLS=onsgmls OSGMLNORM=osgmlnorm'
+
 %post
 /sbin/ldconfig
 sgml-register-catalog -a %{sgml_dir}/CATALOG.opensp >/dev/null 2>&1 || :

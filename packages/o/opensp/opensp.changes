@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  2 02:27:39 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream tests: run make check with the upstream
+  SHOWSTOPPERS list cleared, so the 17 passing tests run and the
+  six known failures stay off. Clear SGML_CATALOG_FILES so the
+  build root's incomplete system catalog data does not change the
+  test output.
+
+-------------------------------------------------------------------
 Tue Apr 28 09:14:47 UTC 2026 - Yunus Acar <yunus.acar@suse.com>
 
 - jsc#PED-14846: Move CATALOG files into /usr/share/sgml
