@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec  1 19:37:11 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests with make check. Skip the timeout
+  tests because they are timing based and flaky on busy builders.
+
+-------------------------------------------------------------------
 Wed May 19 14:41:50 UTC 2021 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Drop baselibs.conf: multilib support is only generated for libs

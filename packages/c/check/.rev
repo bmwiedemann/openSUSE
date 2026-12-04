@@ -305,4 +305,13 @@
     <comment>Scripted push from GNOME:Next (forwarded request 894771 from dimstar)</comment>
     <requestid>894783</requestid>
   </revision>
+  <revision rev="36" vrev="3">
+    <srcmd5>3911ddf4bf0bc5019d23bbde3bf84e96</srcmd5>
+    <version>0.15.2</version>
+    <time>1796394220</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream unit tests with make check. Skip the timeout
+  tests because they are timing based and flaky on busy builders.</comment>
+    <requestid>1402472</requestid>
+  </revision>
 </revisionlist>

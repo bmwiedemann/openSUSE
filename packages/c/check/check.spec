@@ -73,8 +73,11 @@ autoreconf -fiv
 export CFLAGS="%{optflags} -std=gnu99"
 export CXXFLAGS="%{optflags} -std=gnu99"
 export FFLAGS="%{optflags} -std=gnu99"
+# The timeout tests depend on wall-clock timing and fail on busy
+# builders, so leave them out (same as Fedora).
 %configure \
-    --disable-static
+    --disable-static \
+    --disable-timeout-tests
 %make_build docdir=%{_docdir}/%{name}
 
 %install
@@ -84,6 +87,10 @@ find %{buildroot} -type f -name "*.la" -delete -print
 
 # We package these either with %%license or %%doc macros
 rm %{buildroot}%{_docdir}/%{name}/{COPYING.LESSER,ChangeLog,NEWS,README}
+
+%check
+export LD_LIBRARY_PATH=$PWD/src/.libs
+%make_build check
 
 %post -n %{libname} -p /sbin/ldconfig
 
