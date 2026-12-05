@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 04 14:18:39 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Update to version 20261202.dcaeae1:
+  * Use import-pubring.pgp (/etc and /usr/lib)
+
+-------------------------------------------------------------------
 Wed Oct 28 11:31:54 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
 
 - Update to version 20261028.0a629c2:

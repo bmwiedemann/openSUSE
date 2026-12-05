@@ -62,4 +62,13 @@
   * Provide rdii-pubkey-setup.service to import pubkeys into import-pubring.gpg</comment>
     <requestid>1393416</requestid>
   </revision>
+  <revision rev="8" vrev="8">
+    <srcmd5>cdfd3bafcd84f89f6fcabcf64f9bf2bb</srcmd5>
+    <version>unknown</version>
+    <time>1796494206</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 20261202.dcaeae1:
+  * Use import-pubring.pgp (/etc and /usr/lib)</comment>
+    <requestid>1403064</requestid>
+  </revision>
 </revisionlist>
