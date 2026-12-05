@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Thu Dec  3 20:54:50 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.8.0:
+  * MCP 2026-07-28 stateless protocol, mcp.json schema, /model
+    lists unloaded llama.cpp models, OpenRouter image models
+    for codemode generation
+  * Extension API: pi.appendUsage(), decision models for
+    classify(), custom session directories; three breaking
+    extension-author changes (Git Bash transport, session-dir
+    handling, openrouter-images rename)
+  * CVE-2026-137199: cross-spawn command injection via batch
+    files on Windows; cross-spawn 7.0.6 -> 7.1.2
+  * CVE-2026-140008: minimatch quadratic compile time on long
+    wildcard patterns; minimatch 11.0.3 -> 11.0.9
+  * CVE-2026-140007: minimatch memory exhaustion via unbounded
+    global pattern cache; minimatch 11.0.3 -> 11.0.9
+  * CVE-2026-140006: minimatch.escape() output matching more or
+    less than the literal input; minimatch 11.0.3 -> 11.0.9
+  * Default model kimi-k2.7-code replaced by kimi-k3.1-pro;
+    many TUI, provider-retry and dialog fixes; see upstream's
+    release notes for the full list
+  * Undici stays at 8.12.4, already carried in the vendored tree
+- Refresh the vendored node_modules 1.7.0 -> 1.8.0: the seven
+  @earendil-works packages move to 1.8.0 (pi-schema is now also
+  a direct dependency) with the cross-spawn and minimatch bumps
+  riding along. The dev and optional platform addons stay out,
+  and the pi-tui 1.8.0 tarball is repacked without its prebuilt
+  .node files, so the payload is still built from source
+  throughout
+  * The licence union is unchanged
+  * The url extension stays out of the rebuilt quickjs-wasi
+    tree, as before: ada is C++ and the only wasm32-wasip1
+    libc++.a around is non-PIC, so it cannot link
+  * The LICENSE file now names 2026 Earendil Inc. as copyright
+    holder
+
+-------------------------------------------------------------------
 Sat Nov 28 07:02:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.7.0:
@@ -755,4 +792,3 @@ Tue Aug 11 17:56:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 - Drop source maps, TypeScript declarations and documentation
   screenshots, none of which are useful at runtime
 - Ship the example extensions in a separate subpackage
-

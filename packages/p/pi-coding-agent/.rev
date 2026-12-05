@@ -376,4 +376,14 @@ Built and checked locally on aarch64: rpmlint 0 errors, 0 warnings,
     <comment>Update pi-coding-agent to 1.7.0: terminal session resume, codemode image generation, telemetry removal, provider fixes.</comment>
     <requestid>1401261</requestid>
   </revision>
+  <revision rev="25" vrev="1">
+    <srcmd5>295adfeba9a49fe108dbf65e2e823bf2</srcmd5>
+    <version>1.8.0</version>
+    <time>1796494189</time>
+    <user>dimstar_suse</user>
+    <comment>Update pi-coding-agent to 1.8.0
+- Fixes CVE-2026-137199 (cross-spawn 7.1.2) and CVE-2026-140006/7/8 (minimatch 11.0.9)
+- Licence union unchanged; Leap 16 unresolvable pre-existing (toolchain)</comment>
+    <requestid>1402879</requestid>
+  </revision>
 </revisionlist>

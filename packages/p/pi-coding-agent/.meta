@@ -1,4 +1,5 @@
 <package name="pi-coding-agent" project="openSUSE:Factory">
   <title>Minimal terminal coding agent</title>
   <description>pi is a terminal coding agent, extended with TypeScript extensions, skills, prompt templates and themes.</description>
+  <devel project="devel:tools" package="pi-coding-agent"/>
 </package>
