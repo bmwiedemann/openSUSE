@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 15:41:08 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add ExcludeArch: %{ix86}: Upstream binwalk v3 explicitly only supports 64-bit targets.
+
+-------------------------------------------------------------------
 Thu Jul 31 15:09:59 UTC 2025 - Eyad Issa <eyadlorenzo@gmail.com>
 
 - Switch upsteam to the original repository
