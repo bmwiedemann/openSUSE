@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec  5 14:42:19 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.36.7+rke2r1:
+  * This release updates Kubernetes to v1.36.7, and fixes a number
+    of issues.
+  * Details see
+    https://github.com/rancher/rke2/releases/tag/v1.36.7+rke2r1
+
+-------------------------------------------------------------------
 Tue Nov 24 05:32:52 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.36.6+rke2r2:
