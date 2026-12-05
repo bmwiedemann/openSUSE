@@ -4,4 +4,5 @@
 policy that the client can neither see nor change. The policy is read once at
 startup from a TOML file and decides, per bug, which capabilities a client is
 granted.</description>
+  <devel project="devel:tools" package="bugwarden"/>
 </package>

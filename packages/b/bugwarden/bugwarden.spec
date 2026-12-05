@@ -17,7 +17,7 @@
 
 
 Name:           bugwarden
-Version:        0.8.0
+Version:        0.8.1
 Release:        0
 Summary:        MCP server for Bugzilla with operator-controlled security guards
 # Apache-2.0 plus the vendored crates statically linked into the binary

@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sat Dec  5 15:17:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.8.1:
+  * Gate closed_writes_denials on tool class, not on the guard
+    verdict: during an audit outage a read touching private
+    comments, filtered search rows or scrubbed links no longer
+    answers differently from a clean one (GHSA-3j74-r7cw-3xgq)
+  * Scrub see_also links that use an uppercase URL scheme: they
+    previously survived the host match and disclosed the hidden
+    bug
+  * Bound the HTTP graceful shutdown with a deadline, so a
+    half-sent request no longer holds the process past SIGTERM
+    and skips the OTLP flush
+  * Resolve the caller identity once per call and carry the
+    audit cell in the call scope (vetted-pipeline refactor)
+- Vendored url 2.5.9 for RUSTSEC-2026-0592 (Url::origin()
+  stack overflow on nested blob: URLs, GHSA-hrj5-67jp-wqp9);
+  rmcp 3.12.0; sha2, toml and pin-project-lite patch bumps
+  and the jiff 0.2 -> 1.0 major bump.
+- Re-vendor with upstream's Cargo.lock (update=false); the
+  prebuilt Windows objects in ring and aws-lc-sys stay declared
+  other-platform.
+
+-------------------------------------------------------------------
 Tue Nov 17 16:22:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.8.0:
@@ -195,4 +219,3 @@ Mon Jul 27 16:40:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
   * worked example policy installed as %config(noreplace)
     /etc/bugwarden/policy.toml; the server only reads a policy named
     explicitly with --policy or BUGWARDEN_POLICY
-

@@ -172,4 +172,12 @@ workaround was added, because the fix belongs in the test helper.</comment>
 - Fixes RUSTSEC-2026-0543 via the chrono to jiff switch.</comment>
     <requestid>1399607</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>e23adba252261bac4a1def8448b9fa80</srcmd5>
+    <version>0.8.1</version>
+    <time>1796494380</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 0.8.1: closed_writes_denials tool-class gate (GHSA-3j74-r7cw-3xgq), see_also scrub, shutdown deadline; url 2.5.9, rmcp 3.12.0, jiff 1.0.</comment>
+    <requestid>1403277</requestid>
+  </revision>
 </revisionlist>
