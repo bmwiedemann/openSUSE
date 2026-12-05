@@ -1,7 +1,7 @@
 #
 # spec file for package libnet
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,6 +17,9 @@
 
 
 %define libname libnet9
+%if 0%{?suse_version} > 1500
+%global enable_tests --enable-tests
+%endif
 Name:           libnet
 Version:        1.3
 Release:        0
@@ -29,6 +32,9 @@ BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  doxygen
 BuildRequires:  libtool
+%if 0%{?suse_version} > 1500
+BuildRequires:  pkgconfig(cmocka)
+%endif
 
 %description
 Libnet is an API to help with the construction and handling of network
@@ -82,7 +88,8 @@ CFLAGS="%{optflags} -Wall -Wno-unused" \
 %configure \
     --disable-static \
     --with-pic \
-    --with-link-layer=linux
+    --with-link-layer=linux \
+    %{?enable_tests}
 %make_build
 
 %install
@@ -96,6 +103,16 @@ rm -rf sample/
 mv sample_doc sample
 find doc/  -name "Makefile*" -o -name ".libs" | xargs rm -rf
 rm -rf %{buildroot}/usr/share/doc/%{name}
+
+%check
+%if 0%{?suse_version} > 1500
+# Run the udld unit tests only. test/ethernet.c uses LIBNET_LINK_ADV,
+# which needs a raw socket, and test/Makefile.am wraps the suite in
+# "unshare -mrun test/setup.sh" to create a dummy interface. That script
+# is missing from the 1.3 tarball and the build environment cannot create
+# the namespace. Override TESTS_ENVIRONMENT so cmocka emits TAP output.
+%make_build -C test check TESTS=udld TESTS_ENVIRONMENT="CMOCKA_MESSAGE_OUTPUT=TAP"
+%endif
 
 %post -n %{libname} -p /sbin/ldconfig
 %postun -n %{libname} -p /sbin/ldconfig

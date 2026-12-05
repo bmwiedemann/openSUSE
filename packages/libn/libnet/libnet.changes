@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  2 13:34:33 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream cmocka unit tests: configure with
+  the --enable-tests option and run make check in %check. Only the
+  udld tests run because the ethernet test needs a raw socket and a
+  dummy interface.
+- Add the test-only BuildRequires pkgconfig(cmocka) for builds with
+  suse_version > 1500.
+
+-------------------------------------------------------------------
 Tue Oct 24 07:03:46 UTC 2023 - Paolo Stivanin <info@paolostivanin.com>
 
 - update to 1.3:

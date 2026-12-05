@@ -272,4 +272,24 @@
     <comment></comment>
     <requestid>1119885</requestid>
   </revision>
+  <revision rev="35" vrev="2">
+    <srcmd5>f36de5425c6604f5e79eff97e6572b94</srcmd5>
+    <version>1.3</version>
+    <time>1796494150</time>
+    <user>dimstar_suse</user>
+    <comment>Enable the upstream cmocka unit tests: configure with --enable-tests
+and run make check in %check. Only the udld tests run because the
+ethernet test needs a raw socket and a dummy interface created in an
+unshare namespace, which the build environment does not provide.
+
+Add a test-only build dependency on cmocka for builds with
+suse_version &gt; 1500, so the SLE 15 build is unchanged.
+
+10 tests pass on Tumbleweed x86_64, i586, aarch64, armv7l and
+ppc64le, and on Leap 16.0/16.1 x86_64. Debian_12 is excluded by
+the devel project. Factory zSystems s390x is blocked on dependency
+builds (doxygen, cmocka). The 15.7 (SLE 15 SP7) repository is
+guarded and keeps its old behaviour. (forwarded request 1402509 from bzoltan1)</comment>
+    <requestid>1402661</requestid>
+  </revision>
 </revisionlist>
