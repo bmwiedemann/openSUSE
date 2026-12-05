@@ -1,7 +1,7 @@
 #
 # spec file for package libvirt-glib
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2011 Dominique Leuenberger, Amsterdam, The Netherlands.
 #
 # All modifications and additions to the file contributed by third parties
@@ -136,6 +136,9 @@ should be able to integrate other virtualization mechanisms if needed
 %meson_install
 %find_lang %{name}
 %fdupes %{buildroot}/%{_datadir}/gtk-doc/
+
+%check
+%meson_test
 
 %post -n libvirt-glib-1_0-0 -p /sbin/ldconfig
 %postun -n libvirt-glib-1_0-0 -p /sbin/ldconfig
