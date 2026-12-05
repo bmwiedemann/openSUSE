@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:08:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.13 (includes 0.1.12):
+  * Swedish translation; the app now speaks seven languages
+  * Recognise archives by their own file name, not their folder,
+    so a ZIP inside a folder named like backup.tar.old opens
+    as a ZIP
+  * GUI: clicking empty space in the contents list clears the
+    selection, like in Finder and Explorer
+  * Resume a run even when the archive path is typed in another
+    letter case; sizes just under a unit boundary show as
+    1.0 MB, not 1000.0 KB
+  * Drag files or folders out of the archive into Finder or
+    Explorer (Linux not supported yet); macOS-only Finder
+    right-click menu
+  * Russian translation; the app now follows the system language
+    in six languages
+  * macOS-only: signed and notarized builds with a new
+    drag-to-Applications install window
+  * Vendor the locked dependency tree (anyhow, clap, ctrlc, syn
+    and zip patch releases; no new crates)
+
+-------------------------------------------------------------------
 Sun Nov 29 07:24:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.11:
@@ -82,4 +105,3 @@ Fri Oct 30 16:39:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
   * Add hatchzip-zip-ntfs-mtime.patch: take the modification time
     of a ZIP entry from its NTFS field, which 7-Zip writes, so the
     file is no longer off by the time zone
-

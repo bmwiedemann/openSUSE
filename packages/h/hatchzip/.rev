@@ -31,4 +31,13 @@
     <comment>Update hatchzip to 0.1.11: untrusted progress files no longer trusted (GHSA-4cc7-h3c8-3xm8), settings window, selected-entries and nested extraction.</comment>
     <requestid>1401420</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>a7b3253fd97c36de66664cbbd50ac9be</srcmd5>
+    <version>0.1.13</version>
+    <time>1796494279</time>
+    <user>dimstar_suse</user>
+    <comment>Update hatchzip to 0.1.13: seven-language GUI, filename-based detection, drag-out, signed macOS builds.
+- 16.1/ppc64le OOMs in %check like pre-existing Factory_PowerPC; unjudged arch.</comment>
+    <requestid>1403176</requestid>
+  </revision>
 </revisionlist>
