@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Fri Dec 04 17:12:04 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 5.9.0:
+  * feat(cli): use EC384 (P384) as default key types (#3441)
+  * Add DNS provider for Cloud.ru Evolution (#3439)
+  * chore: replace huaweicloud-sdk-go-v3 with a fork (#3438)
+  * Add DNS provider for Nanelo (#3437)
+  * Add DNS provider for Muumuu Domain (#3435)
+  * Add DNS providers for Gransy related brands (#3434)
+  * Add DNS provider for Noris Network (#3433)
+  * Add DNS provider for site.eu (#3431)
+  * Add DNS provider for NodeRings (#3421)
+  * Add DNS provider for Contabo (#3429)
+  * tests: parse multipart form (#3432)
+  * dinahosting: fix error handling (#3430)
+
+-------------------------------------------------------------------
 Wed Dec 02 06:07:47 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 5.8.2:

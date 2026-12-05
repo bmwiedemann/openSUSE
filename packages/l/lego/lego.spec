@@ -17,7 +17,7 @@
 
 
 Name:           lego
-Version:        5.8.2
+Version:        5.9.0
 Release:        0
 Summary:        Let's Encrypt/ACME client and library written in Go
 License:        MIT
