@@ -17,7 +17,7 @@
 
 
 Name:           open-code-review
-Version:        1.13.10
+Version:        1.14.9
 Release:        0
 Summary:        AI-powered code review CLI
 License:        Apache-2.0 AND BSD-3-Clause AND MIT

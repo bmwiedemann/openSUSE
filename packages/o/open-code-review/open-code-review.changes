@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Dec  4 14:58:20 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Update to 1.14.9:
+  * feat(llm): add JSON provider catalog output
+  * fix(llmloop): apply context limits to tool-less retries
+  * refactor(analysis): identify the OCR build and narrow context reads
+  * chore(providers): refresh built-in provider models
+  * perf(scan): reuse the binary sniff buffer across files
+- Refresh vendored Go modules for the new dependencies
+
+-------------------------------------------------------------------
 Sun Nov 15 20:33:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.13.10:
