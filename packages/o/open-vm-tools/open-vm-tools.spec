@@ -17,20 +17,6 @@
 #
 
 
-# vgauth is enabled for openSUSE Factory, Leap 42.1, SLES12SP1 and later releases (which include xml-security-c and xerces-c)
-%if 0%{?suse_version} >= 1500 || 0%{?sle_version} >= 0120100
-%bcond_without vgauth
-%else
-%bcond_with vgauth
-%endif
-
-# vmblock-fuse.service requires systemd >= 228 which is in openSUSE Factory, SLES12SP2 and Leap 42.2 (see bsc#985773)
-%if 0%{?suse_version} >= 1500 || 0%{?sle_version} >= 0120200
-    %bcond_without vmblockfuseservice
-%else
-    %bcond_with vmblockfuseservice
-%endif
-
 # exclude AMD PCnet32 LANCE pci.id from Supplements list [bnc#397554]
 %define __find_supplements sh -c '/usr/lib/rpm/find-supplements %{name} | grep -v pci:v00001022d00002000'
 
@@ -54,7 +40,6 @@ Source7:        tools.conf
 Source8:        vgauthd.service
 Source9:        vmblock-fuse.service
 BuildRequires:  gcc-c++
-# don't use pkgconfig(gtk+-2.0) so we can build on SLE
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  doxygen
@@ -67,15 +52,6 @@ BuildRequires:  libtool
 BuildRequires:  openssl-devel
 BuildRequires:  pam-devel
 BuildRequires:  procps-devel
-%if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 150300
-BuildRequires:  containerd-devel
-BuildRequires:  grpc-devel
-BuildRequires:  libcurl-devel
-BuildRequires:  protobuf-devel
-%define         arg_containerinfo --enable-containerinfo=yes
-%else
-%define         arg_containerinfo --enable-containerinfo=no
-%endif
 %if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 150300
 BuildRequires:  glibc >= 2.27
 BuildRequires:  libtirpc-devel
@@ -94,45 +70,14 @@ BuildRequires:  xorg-x11-devel
 %endif
 BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  pkgconfig(libudev)
-%if %{with vgauth}
 # vgauth requires xmlsec1 + libxml2 - or - xerces-c + xml-security-c
 # The preferred combination is xmlsec1 and libxml2
 
 # Use xmlsec1 instead of xml-security-c where available.
 # If using xmlsec1, also need to use libxmlsec1-openssl1
-%if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 0120300
 BuildRequires:  libxml2-devel
 BuildRequires:  pkgconfig(xmlsec1)
-%if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 0150400
 Requires:       libxmlsec1-openssl1 >= 1.2.37
-%else
-%if 0%{?sle_version} == 0120400 || 0%{?sle_version} == 0120500
-Requires:       libxmlsec1-openssl1 >= 1.2.37
-%else
-Requires:       libxmlsec1-openssl1 >= 1.2.28
-%endif
-%endif
-%define         arg_xmlsec1 --enable-xmlsec1
-%else
-# Leap 42.1 and 42.2 supports xmlsec1 and libxmlsec1-openssl1 but 12 SP1 and
-# SP2 do not.
-%if 0%{?is_opensuse} && 0%{?sle_version} >= 0120100
-BuildRequires:  libxml2-devel
-BuildRequires:  pkgconfig(xmlsec1)
-Requires:       libxmlsec1-openssl1
-%define         arg_xmlsec1 --enable-xmlsec1
-%else
-BuildRequires:  xml-security-c-devel
-BuildRequires:  pkgconfig(xerces-c)
-%define         arg_xmlsecurity --enable-xmlsecurity
-%endif
-%endif
-
-%else
-# not using vgauth
-%define arg_xmlsecurity --without-xmlsecurity
-%define arg_xerces --without-xerces
-%endif
 # vmhgfs is always built so fuse is no longer optional
 %if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 0150400
 BuildRequires:  fuse3-devel
@@ -163,6 +108,10 @@ ExclusiveArch:  %ix86 x86_64 aarch64
 Patch0:         pam-vmtoolsd.patch
 Patch1:         detect-suse-location.patch
 Patch2:         glibc243.patch
+Patch3:         open-vm-tools-vmware-user-suid-wrapper.patch
+Patch102443:    open-vm-tools-abseil-clang18-102443.patch
+Patch1291191:   CVE-2026-123917-VGAuth-updates.patch
+Patch1291192:   CVE-2026-123918-1130-1310-VGAuth-updates.patch
 
 %if 0%{?suse_version} >= 1500
 %systemd_ordering
@@ -245,14 +194,27 @@ Requires:       libvmtools0 = %{version}
 Those are the development headers for libvmtools. They are needed
 if you intend to create own plugins for vmtoolsd.
 
-%if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 150300
+%if 0%{?suse_version} > 1500 || 0%{?sle_version} > 150500
 %package        containerinfo
 Summary:        Container Info Plugin
 Group:          System Environment/Libraries
 Requires:       %{name}%{?_isa} = %{version}-%{release}, curl
 
+BuildRequires:  containerd-devel
+BuildRequires:  grpc-devel
+BuildRequires:  libcurl-devel
+BuildRequires:  protobuf-devel
+%define         arg_containerinfo --enable-containerinfo=yes
 %description    containerinfo
 This package interfaces with the container runtime to retrieve a list of containers running on a Linux guest
+%post containerinfo
+systemctl try-restart vmtoolsd.service || :
+%postun containerinfo
+systemctl try-restart vmtoolsd.service || :
+%files containerinfo
+%{_libdir}/%{name}/plugins/vmsvc/libcontainerInfo.so
+%else
+%define         arg_containerinfo --enable-containerinfo=no
 %endif
 
 %prep
@@ -266,6 +228,10 @@ sed -i -e "s/\r//" README
 %patch -P 0 -p2
 %patch -P 1 -p2
 %patch -P 2 -p2
+%patch -P 3 -p2
+%patch -P 102443 -p2
+%patch -P 1291191 -p2
+%patch -P 1291192 -p2
 
 %build
 autoreconf -fi
@@ -281,30 +247,17 @@ autoreconf -fi
 # (this is because of 'g_static_mutex_init' usage which is now deprecated)
 export CFLAGS="%{optflags} -Wno-unused-local-typedefs -Wno-unused-but-set-variable -Wno-deprecated-declarations -Wno-sizeof-pointer-memaccess -Wno-cpp -fPIE"
 export CXXFLAGS="%{optflags} -Wno-unused-local-typedefs -Wno-unused-but-set-variable -Wno-deprecated-declarations -Wno-sizeof-pointer-memaccess -Wno-cpp -fPIE"
-%if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 150400
-export LDFLAGS="-pie -ltirpc -lgrpc -labsl_synchronization -labsl_log_internal_check_op -labsl_log_internal_nullguard -labsl_log_internal_message"
-%else
-%if 0%{?sle_version} >= 150300
-export LDFLAGS="-pie -ltirpc"
-%else
-export LDFLAGS="-pie"
-%endif
-%endif
 # Required for version 9.4.0
 export CUSTOM_PROCPS_NAME=procps
 autoreconf -fi
 echo 'HTML_TIMESTAMP=NO' >> docs/api/doxygen.conf
-# In the latest official tarballs, configure is not marked executable
-chmod 755 configure
 %configure \
     --without-kernel-modules \
     --without-root-privileges \
     %{?arg_x} \
     --disable-dependency-tracking \
     --with-gtk3 \
-    %{?arg_xmlsec1} \
-    %{?arg_xmlsecurity} \
-    %{?arg_xerces} \
+    --with-xmlsec1 \
     --with-udev-rules-dir=%{_udevrulesdir} \
     --enable-resolutionkms \
     --enable-servicediscovery \
@@ -312,7 +265,7 @@ chmod 755 configure
     --enable-salt-minion \
     --disable-static \
     %{?arg_containerinfo}
-make
+%make_build
 
 %install
 %make_install
@@ -339,18 +292,11 @@ rm -f docs/api/build/html/FreeSans.ttf
 # install systemd init scripts and symlinks
 install -p -m 644 -D %{SOURCE2} %{buildroot}%{_unitdir}/vmtoolsd.service
 ln -sf service %{buildroot}%{_sbindir}/rcvmtoolsd
-%if %{with vmblockfuseservice}
 install -p -m 644 -D %{SOURCE9} %{buildroot}%{_unitdir}/vmblock-fuse.service
 ln -sf service %{buildroot}%{_sbindir}/rcvmblock-fuse
-%endif
-%if %{with vgauth}
 install -p -m 644 -D %{SOURCE8} %{buildroot}%{_unitdir}/vgauthd.service
 ln -sf service %{buildroot}%{_sbindir}/rcvgauthd
 mkdir -p %{buildroot}%{_var}/lib/vmware
-%else
-# if vgauth is not enabled, it must be removed from vmtoolsd.service
-sed -i '/vgauth/d' %{buildroot}%{_unitdir}/vmtoolsd.service
-%endif
 
 %if %{with_X}
 # vmware-user is started by vmware-user-suid-wrapper by xdg-autostart
@@ -369,11 +315,6 @@ sed -i '/openSUSE/,+2d' %{buildroot}%{_sysconfdir}/vmware-tools/tools.conf
 # Thus we drop the 'original' autostartup
 rm %{buildroot}%{_sysconfdir}/xdg/autostart/vmware-user.desktop
 
-%endif
-
-# modprobe configuration for vmnics - only include if before SLE-12
-%if 0%{?suse_version} < 1315
-install -D -m 0644 %{SOURCE6} %{buildroot}%{_sysconfdir}/modprobe.d/50-vmnics.conf
 %endif
 
 %pre
@@ -401,27 +342,19 @@ done
 %verifyscript desktop
 %verify_permissions -e /usr/bin/vmware-user-suid-wrapper
 
-%if %{with vmblockfuseservice}
 %pre desktop
 %service_add_pre vmblock-fuse.service
-%endif
 
 %post desktop
 %set_permissions /usr/bin/vmware-user-suid-wrapper
-%if %{with vmblockfuseservice}
 %service_add_post vmblock-fuse.service
-%endif
 /sbin/ldconfig
 
 %preun desktop
-%if %{with vmblockfuseservice}
 %service_del_preun vmblock-fuse.service
-%endif
 
 %postun desktop
-%if %{with vmblockfuseservice}
 %service_del_postun vmblock-fuse.service
-%endif
 /sbin/ldconfig
 
 %endif
@@ -431,9 +364,7 @@ systemctl try-restart vmtoolsd.service || :
 
 %preun
 %service_del_preun vmtoolsd.service
-%if %{with vgauth}
 %service_del_preun vgauthd.service
-%endif
 # Tell VMware that open-vm-tools is being uninstalled
 if [ "$1" = "0" -a \
  -e %{_bindir}/vmware-checkvm -a \
@@ -444,9 +375,7 @@ fi
 
 %postun
 %service_del_postun vmtoolsd.service
-%if %{with vgauth}
 %service_del_postun vgauthd.service
-%endif
 /sbin/ldconfig
 
 %postun sdmp
@@ -456,14 +385,6 @@ systemctl try-restart vmtoolsd.service || :
 %post -n libvmtools0 -p /sbin/ldconfig
 
 %postun -n libvmtools0 -p /sbin/ldconfig
-
-%if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 150300
-%post containerinfo
-systemctl try-restart vmtoolsd.service || :
-
-%postun containerinfo
-systemctl try-restart vmtoolsd.service || :
-%endif
 
 %files
 %if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 150300
@@ -520,11 +441,6 @@ systemctl try-restart vmtoolsd.service || :
 %{_udevrulesdir}/99-vmware-scsi-udev.rules
 %config(noreplace) %{_sysconfdir}/vmware-tools/tools.conf
 %config(noreplace) %{_sysconfdir}/vmware-tools/tools.conf.example
-%if 0%{?suse_version} < 1315
-%dir %{_sysconfdir}/modprobe.d
-%config %{_sysconfdir}/modprobe.d/50-vmnics.conf
-%endif
-%if %{with vgauth}
 %dir %{_var}/lib/vmware
 %{_bindir}/VGAuthService
 %{_bindir}/vmware-vgauth-cmd
@@ -533,13 +449,10 @@ systemctl try-restart vmtoolsd.service || :
 %dir %{_sysconfdir}/vmware-tools/vgauth/schemas
 %config(noreplace) %{_sysconfdir}/vmware-tools/vgauth.conf
 %config(noreplace) %{_sysconfdir}/vmware-tools/vgauth/schemas/*
-%endif
 %{_datadir}/%{name}/
 %{_unitdir}/vmtoolsd.service
-%if %{with vgauth}
 %{_unitdir}/vgauthd.service
 %{_sbindir}/rcvgauthd
-%endif
 %{_sbindir}/rcvmtoolsd
 %exclude %{_libdir}/*.so
 
@@ -553,10 +466,8 @@ systemctl try-restart vmtoolsd.service || :
 %{_bindir}/vmware-user-autostart-wrapper
 %{_bindir}/vmware-vmblock-fuse
 %{_bindir}/vmwgfxctrl
-%if %{with vmblockfuseservice}
 %{_unitdir}/vmblock-fuse.service
 %{_sbindir}/rcvmblock-fuse
-%endif
 
 %endif
 
@@ -582,9 +493,7 @@ systemctl try-restart vmtoolsd.service || :
 %{_libdir}/libhgfs.so.*
 %{_libdir}/libDeployPkg.so.*
 %{_libdir}/libguestStoreClient.so.*
-%if %{with vgauth}
 %{_libdir}/libvgauth.so.*
-%endif
 
 %files -n libvmtools-devel
 %doc docs/api/build/*
@@ -593,10 +502,5 @@ systemctl try-restart vmtoolsd.service || :
 %{_libdir}/pkgconfig/vmguestlib.pc
 %{_includedir}/libDeployPkg
 %{_libdir}/pkgconfig/libDeployPkg.pc
-
-%if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 150300
-%files containerinfo
-%{_libdir}/%{name}/plugins/vmsvc/libcontainerInfo.so
-%endif
 
 %changelog

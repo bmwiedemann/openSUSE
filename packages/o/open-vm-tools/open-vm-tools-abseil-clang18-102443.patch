@@ -1,0 +1,12 @@
+https://github.com/llvm/llvm-project/issues/102443
+--- a/open-vm-tools/services/plugins/containerInfo/Makefile.am
++++ b/open-vm-tools/services/plugins/containerInfo/Makefile.am
+@@ -61,7 +61,7 @@ libcontainerInfo_la_SOURCES += containers.grpc.pb.cc
+ libcontainerInfo_la_SOURCES += containerInfo_grpc.cc
+ 
+ libcontainerInfo_la_CPPFLAGS += ${grpcxx_CFLAGS}
+-libcontainerInfo_la_LIBADD += -lprotobuf
++libcontainerInfo_la_LIBADD += -lprotobuf -labsl_synchronization -labsl_log_internal_check_op -labsl_log_internal_nullguard -labsl_log_internal_message
+ libcontainerInfo_la_LIBADD += ${grpcxx_LIBS}
+ 
+ tasks.grpc.pb.cc containers.grpc.pb.cc: %.grpc.pb.cc : %.proto %.pb.cc

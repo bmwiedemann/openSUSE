@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Thu Nov 26 12:34:56 UTC 2026 - olaf@aepfle.de
+
+- remove stale configure handling
+- remove stale LDFLAGS
+- remove stale pre-SLE12 code
+- remove stale gtk2 comment
+- adjust xmlsec1 configure option
+- move everything related to containerd into a single section
+- build vgauth unconditionally
+- build vmblockfuseservice unconditionally
+- build with _smp_mflags
+- add open-vm-tools-abseil-clang18-102443.patch
+- add open-vm-tools-vmware-user-suid-wrapper.patch
+- fix denial-of-service vulnerability in VGAuth service
+  (bsc#1291191 CVE-2026-123917 bsc#1291192 CVE-2026-123918)
+  CVE-2026-123917-VGAuth-updates.patch
+  CVE-2026-123918-1130-1310-VGAuth-updates.patch
+
+-------------------------------------------------------------------
 Fri Oct 16 14:10:13 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
 
 - Fix build with containerd 2.3.3 (boo#1284086):

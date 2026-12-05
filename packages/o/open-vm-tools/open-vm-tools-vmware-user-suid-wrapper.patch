@@ -1,0 +1,10 @@
+--- a/open-vm-tools/vmware-user-suid-wrapper/Makefile.am
++++ b/open-vm-tools/vmware-user-suid-wrapper/Makefile.am
+@@ -24,6 +24,7 @@ vmware_user_suid_wrapper_SOURCES =
+ vmware_user_suid_wrapper_SOURCES += main.c
+ vmware_user_suid_wrapper_SOURCES += wrapper-@TARGET_OS@.c
+ 
++vmware_user_suid_wrapper_LDFLAGS = -pie
+ vmware_user_suid_wrapper_LDADD =
+ vmware_user_suid_wrapper_LDADD += ../lib/vmSignal/libVmSignal.la
+ 
