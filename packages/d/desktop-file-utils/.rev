@@ -590,4 +590,12 @@
   * Manpage fixes (fdo#76, fdo#77) (KlfJoat).</comment>
     <requestid>1398234</requestid>
   </revision>
+  <revision rev="77" vrev="2">
+    <srcmd5>1c2dfb7fc341d69e9bc508e1ba50923c</srcmd5>
+    <version>0.29</version>
+    <time>1796494162</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1402767</requestid>
+  </revision>
 </revisionlist>

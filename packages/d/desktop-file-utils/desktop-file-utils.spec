@@ -76,6 +76,9 @@ touch %{buildroot}%{_datadir}/applications/mimeinfo.cache \
 install -d -m 755 %{buildroot}/%{_unitdir}
 install -m 644 %{SOURCE4} %{buildroot}%{_unitdir}
 
+%check
+%meson_test
+
 %filetriggerin -- %{_datadir}/applications
 %{_bindir}/update-desktop-database --quiet %{_datadir}/applications || true
 %{_bindir}/suse-update-mime-defaults || true
