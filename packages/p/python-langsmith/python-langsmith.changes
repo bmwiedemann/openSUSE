@@ -1,4 +1,43 @@
 -------------------------------------------------------------------
+Fri Dec  4 12:48:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.16.8:
+  * 0.16.8: stream SQL query results on request; verify
+    sandbox proxy callbacks against the callback keys; render
+    Google ADK traces correctly in Trajectory
+  * 0.16.7: record annotation-queue finals as feedback, split
+    Disagreed from Completed; let MCP agents set up online
+    evaluation and automation; sandbox SSE timeout configurable
+    with caller-supplied command IDs, yamux keepalive; keep
+    voice audio under the OTLP request size limit
+  * 0.16.6: publish sandbox command and network log OpenAPI
+    contracts
+  * 0.16.5: generate organization data planes; finalize
+    Anthropic streams with required JSON buffers
+  * No new runtime dependencies; both downstream patches
+    still apply unchanged
+- Disable test_warning_message_when_not_retryable in %check:
+  offline buildroot adds extra warnings, so the exact-one
+  warning assertion sees three (aarch64 red, x86_64 green).
+
+-------------------------------------------------------------------
+Wed Dec  2 09:08:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.16.4:
+  * Python: trace every MCP client and server with
+    configure_mcp
+  * Annotation queues: add open and waiting_on_others
+    item lists
+  * Context Hub stores binary and large files, and Git
+    mirrors
+  * Evaluators: add a trajectory evaluator type for
+    raven-1
+  * Sandbox: gate nested virtualization behind an
+    entitlement
+  * No new runtime dependencies; both downstream
+    patches still apply unchanged
+
+-------------------------------------------------------------------
 Mon Nov 30 06:20:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.16.3:

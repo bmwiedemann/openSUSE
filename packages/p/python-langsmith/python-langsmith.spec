@@ -17,7 +17,7 @@
 
 
 Name:           python-langsmith
-Version:        0.16.3
+Version:        0.16.8
 Release:        0
 Summary:        Client library for the LangSmith LLM tracing and evaluation platform
 License:        MIT
@@ -110,11 +110,12 @@ export PYTHONPATH="$PWD/tests/httpx2_alias${PYTHONPATH:+:$PYTHONPATH}"
 # Unit tests only: --ignore wrappers/sandbox/cli/evaluation, client and
 # helper files (optional providers, langchain-core cycle, upstream skip,
 # git-only bench), plus fragile -k deselects (concurrency, wall-clock, races).
-%pytest tests/unit_tests -p no:langsmith_plugin --ignore tests/unit_tests/wrappers --ignore tests/unit_tests/sandbox --ignore tests/unit_tests/cli --ignore tests/unit_tests/evaluation --ignore tests/unit_tests/test_async_client.py --ignore tests/unit_tests/test_client.py --ignore tests/unit_tests/test_run_helpers.py --ignore tests/unit_tests/test_hybrid_tracing.py --ignore tests/unit_tests/test_background_thread.py -k 'not test_client_gc and not test_git_info and not test_as_runnable and not test_admission_under_concurrency and not test_extract_string_nodes_scales_linearly and not test_langchain_tool_attributes_reach_otel_spans and not test_refresh_failure_keeps_stale and not test_app_loop_does_not_back_off and not test_warning_lists_every_run_in_the_batch'
-# test_warning_lists_every_run_in_the_batch: offline buildroot adds /info DNS
-# failure + compression-fallback warnings, so _only_warning sees 3 not 1.
+%pytest tests/unit_tests -p no:langsmith_plugin --ignore tests/unit_tests/wrappers --ignore tests/unit_tests/sandbox --ignore tests/unit_tests/cli --ignore tests/unit_tests/evaluation --ignore tests/unit_tests/test_async_client.py --ignore tests/unit_tests/test_client.py --ignore tests/unit_tests/test_run_helpers.py --ignore tests/unit_tests/test_hybrid_tracing.py --ignore tests/unit_tests/test_background_thread.py -k 'not test_client_gc and not test_git_info and not test_as_runnable and not test_admission_under_concurrency and not test_extract_string_nodes_scales_linearly and not test_langchain_tool_attributes_reach_otel_spans and not test_refresh_failure_keeps_stale and not test_app_loop_does_not_back_off and not test_warning_lists_every_run_in_the_batch and not test_warning_message_when_not_retryable'
+# test_warning_lists_every_run_in_the_batch,
+# test_warning_message_when_not_retryable: offline buildroot adds extra
+# warnings, so _only_warning sees 3 not 1 (aarch64 red, x86_64 green).
 
-%files %python_files
+%files %{python_files}
 %doc README.md
 %{python_sitelib}/langsmith
 %{python_sitelib}/langsmith-%{version}.dist-info

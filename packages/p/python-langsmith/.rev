@@ -595,4 +595,12 @@ consumer passes the removed arguments.
     <comment>1</comment>
     <requestid>1401543</requestid>
   </revision>
+  <revision rev="49" vrev="1">
+    <srcmd5>0e6a184a86a2fe1a0dedb95fc186f2b8</srcmd5>
+    <version>0.16.8</version>
+    <time>1796494222</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langsmith to 0.16.8: sandbox streaming, MCP eval, annotation queues, OpenAPI contracts.</comment>
+    <requestid>1403096</requestid>
+  </revision>
 </revisionlist>
