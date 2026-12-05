@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Thu Dec  3 20:44:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.150 (templates grow 738 to 750):
+  * Adds 12 template JSONs: 3 FLUX 3.1 (text-to-image,
+    image edit, bounding boxes), 2 FishAudio (S3 Pro TTS,
+    Transcribe 2 Pro), 2 OpenAI GPT Image 2.6 (flare GIF,
+    sunburst SVG) and 2 Pruna Video 2 Pro (avatar,
+    reference), plus Flux video upscale, LTX video
+    compositing and Seedance 2.5 blockout-to-video
+  * Clears stale painter inputs in 4 templates (Bria eraser
+    and genfill, Anima inpainting, MOSS color depth) and
+    refreshes all search indexes
+- No code or dependency change: the sdist still declares no
+  runtime requirements
+
+-------------------------------------------------------------------
 Wed Dec  2 09:10:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.149:
