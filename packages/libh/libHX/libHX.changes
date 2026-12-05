@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec  3 10:27:01 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 5.7
+  * string: fix wrong result for `HX_basename("")`
+  * opt: add new flag HXOPT_NOABBR
+  * io: drop fixed-size buffers from HX_mkdir, HX_shconfig_pv
+  * io: make HX_copy_dir actually work
+
+-------------------------------------------------------------------
 Tue Nov 24 20:57:42 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - install a license file

@@ -710,4 +710,12 @@ Try submission again, hoping that the service validator is updated on the server
 - Update to release 5.6</comment>
     <requestid>1400403</requestid>
   </revision>
+  <revision rev="90" vrev="1">
+    <srcmd5>e3595294f9d3bf8fb0c79f94e6e06658</srcmd5>
+    <version>5.7</version>
+    <time>1796494151</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 5.7</comment>
+    <requestid>1402673</requestid>
+  </revision>
 </revisionlist>
