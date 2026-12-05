@@ -1,4 +1,64 @@
 -------------------------------------------------------------------
+Fri Dec  4 11:42:25 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
+
+- Update to version 1.34.1
+  * compat: build fix on win32 without unistd.h (stray define,
+    sorry)
+  version 1.34.0:
+  ports/cmake:
+  * now versioned library files.
+    This raises the minimum CMake version to 3.27.
+  * fmt123.h: Check for obviously invalid encoding in
+    MPG123_ENC_SIZE() via the MPG123_ENC_ANY mask.
+  libmpg123:
+  * Also parse UFID and include it among TXXX fields in
+    mpg123_id3v2.extra with description = owner and text =
+    hex-encoded bytes
+  * Parse ID3v2 URL frames (W...) and put them into
+    mpg123_id3v2.text.
+  * Parse ID3v2 WXXX and put it into mpg123_id3v2.extra.
+  * Parse ID3v2 MCID and put it into mpg123_id3v2.text.
+  * Move USLT from .text into .extra, where it belongs. Entries
+    in .text
+    are supposed to be unique on frame ID.
+  * mpg123-id3dump: Ignore language and descript for text frames
+    printout, add language to extra, where it belongs (depending
+    on frame). Avoids lots of unnecessary "language()". Fixed
+    text frames never show description nor language, extra texts
+    and comments always show them.
+  * out123: Report filter setup for --verbose.
+  * compat: use _read and _write for MSVCRT to silence compiler
+    warnings  
+  version 1.33.8:
+  libmpg123:
+  * avoid possibly dangerous runtime NEON check on ARM where
+    NEON code generation is active or the auxval hwcaps are
+    available.
+    Not the full fix for the general case yet.
+  * DLL-export off_t wrappers regardless of build system by
+    ensuring MPG123_EXPORT on wrapper definitions.
+  * Fixes around handling of mixed blocks and intensity stereo.
+    This includes an invalid read in mpg123_moreinfo usage,
+    which is a normally inactive feature for the mp3x frame
+    analyzer. The decoder is now theoretically more correct,
+    fixing long-standing inaccuracies in layer III decoding,
+    but no real-world encoded files have been found which would
+    be affected by this. Synthetic fuzzer files are what we got.
+    The moreinfo extraction got also a bit more useful due to
+    some reworking for applying the fixes.
+  * Catch overflows inside the mpg123 handle for layer III when
+    accessing gainpow2.
+  * Be nice to the C compiler and define layer I scale_index as
+    1D like it is accessed.
+  - libsyn123: Also DLL-export off_t wrappers.
+
+-------------------------------------------------------------------
+Thu Dec  3 14:27:37 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Drop a redundant suse_version guard from %check. This devel project
+  builds only newer codestreams, so the guard was always true.
+
+-------------------------------------------------------------------
 Tue Dec  1 05:32:34 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream unit tests with %check running make check.

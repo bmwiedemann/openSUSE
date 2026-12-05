@@ -18,7 +18,7 @@
 
 %define sover   0
 Name:           mpg123
-Version:        1.33.7
+Version:        1.34.1
 Release:        0
 Summary:        Console MPEG audio player and decoder library
 License:        LGPL-2.1-only
@@ -144,17 +144,12 @@ This package contains the plugin for SDL output support.
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
 
-%if 0%{?suse_version} > 1500
 %check
 %make_build check
-%endif
 
-%post   -n libmpg123-%{sover} -p /sbin/ldconfig
-%postun -n libmpg123-%{sover} -p /sbin/ldconfig
-%post   -n libout123-%{sover} -p /sbin/ldconfig
-%postun -n libout123-%{sover} -p /sbin/ldconfig
-%post   -n libsyn123-%{sover} -p /sbin/ldconfig
-%postun -n libsyn123-%{sover} -p /sbin/ldconfig
+%ldconfig_scriptlets -n libmpg123-%{sover}
+%ldconfig_scriptlets -n libout123-%{sover}
+%ldconfig_scriptlets -n libsyn123-%{sover}
 
 %files
 %doc NEWS README
