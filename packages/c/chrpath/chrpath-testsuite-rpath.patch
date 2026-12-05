@@ -1,0 +1,31 @@
+--- a/testsuite/Makefile.am	2024-10-31 16:19:27.000000000 +0000
++++ b/testsuite/Makefile.am	2026-12-01 19:47:14.274785063 +0000
+@@ -2,7 +2,7 @@
+ 
+ # This test fail on some archs.  Not sure how to write it in a portable
+ # way. [pere 2004-09-18]
+-RPATH = $(LDRPATH)/usr/local/lib
++RPATH = $(LDRPATH)/opt/chrpath/lib
+ 
+ noinst_PROGRAMS = prog
+ 
+--- a/testsuite/runtest.sh	2024-10-31 16:19:27.000000000 +0000
++++ b/testsuite/runtest.sh	2026-12-01 19:47:14.274987158 +0000
+@@ -37,7 +37,7 @@
+     echo "success: chrpath on non-existant file failed."
+ fi
+ 
+-if $CHRPATH -l prog | grep -q 'R.*PATH=.*/usr/local/lib' ; then
++if $CHRPATH -l prog | grep -q 'R.*PATH=.*/opt/chrpath/lib' ; then
+     echo "success: chrpath listed current rpath."
+ else
+     echo "error: chrpath unable to list current rpath."
+@@ -54,7 +54,7 @@
+ fi
+ 
+ # I wish inserting a larger path would work, but it doesn't yet
+-if $CHRPATH -r '/usr/lib:/usr/local/lib' prog > /dev/null ; then
++if $CHRPATH -r '/usr/lib:/opt/chrpath/lib' prog > /dev/null ; then
+     echo "success: chrpath changed rpath to larger path."
+ else
+     echo "error: chrpath unable to change rpath to larger path."

@@ -139,4 +139,12 @@
     <comment></comment>
     <requestid>1294973</requestid>
   </revision>
+  <revision rev="21" vrev="2">
+    <srcmd5>e11bd6fd6ec0ee44a43830e7d508969f</srcmd5>
+    <version>0.18</version>
+    <time>1796494165</time>
+    <user>dimstar_suse</user>
+    <comment>Full cleanup: name chrpath-testsuite-rpath.patch in changelog, drop Group, refresh tarball</comment>
+    <requestid>1402783</requestid>
+  </revision>
 </revisionlist>

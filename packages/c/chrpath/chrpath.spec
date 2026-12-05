@@ -22,9 +22,9 @@ Version:        0.18
 Release:        0
 Summary:        Modifies the dynamic library load path of compiled programs and libraries
 License:        GPL-2.0-or-later
-Group:          Development/Tools/Building
 URL:            https://codeberg.org/pere/chrpath
 Source:         https://codeberg.org/pere/chrpath/archive/release-%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Patch0:         chrpath-testsuite-rpath.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 
@@ -35,6 +35,8 @@ rpath is supported. It cannot extend or add an rpath.
 
 %prep
 %autosetup -p1 -n %{name}
+# SUSE drops rpath entries below /usr/local at link time, so the
+# testsuite uses /opt/chrpath/lib instead.
 
 %build
 autoreconf -fiv
@@ -45,7 +47,9 @@ autoreconf -fiv
 %make_install doc_DATA=""
 
 %check
-# %%make_build check
+%if 0%{?suse_version} > 1500
+%make_build check
+%endif
 
 %files
 %license COPYING AUTHORS

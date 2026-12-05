@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Wed Dec  2 20:13:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Add missing changelog mention of chrpath-testsuite-rpath.patch:
+  the patch retargets the upstream testsuite rpath from
+  /usr/local/lib to /opt/chrpath/lib, which SUSE strips at link
+  time.
+- Spec cleanup: drop obsolete Group: tag; refresh tarball to
+  current upstream compression (extracted contents identical).
+
+-------------------------------------------------------------------
+Tue Dec  1 19:36:59 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream testsuite in %check. The 2016 cleanup dropped
+  the test build because it failed: SUSE strips the /usr/local
+  rpath at link time. The test uses /opt/chrpath/lib now and
+  passes.
+
+-------------------------------------------------------------------
 Sun Jul 20 11:57:16 UTC 2025 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - Update to version 0.18:
@@ -40,18 +58,17 @@ Wed Oct  5 12:30:19 UTC 2011 - uli@suse.com
 - cross-build fix: use %__cc, %configure macros
 
 -------------------------------------------------------------------
-Fri Oct 27 18:24:00 CEST 2006 - dmueller@suse.de
+Fri Oct 27 18:24:00 UTC 2006 - dmueller@suse.de
 
 - don't build as root
 
 -------------------------------------------------------------------
-Thu Jul 20 16:19:09 CEST 2006 - schwab@suse.de
+Thu Jul 20 16:19:09 UTC 2006 - schwab@suse.de
 
 - Don't call autoconf.
 
 -------------------------------------------------------------------
-Thu Feb  2 11:43:44 CET 2006 - jw@suse.de
+Thu Feb  2 11:43:44 UTC 2006 - jw@suse.de
 
 - initial version 0.13
   used for fixing MainActor-5
-
