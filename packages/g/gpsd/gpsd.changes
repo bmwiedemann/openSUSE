@@ -1,4 +1,46 @@
 -------------------------------------------------------------------
+Wed Dec  2 20:18:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Remove orphaned upstreamed patches left after 3.28 update:
+  * 1a6bb7b.patch
+  * 4c06658.patch
+  * 5581ba1.patch
+  * 5a9c44a4.patch
+- Spec cleanup with spec-cleaner:
+  * Drop obsolete Group tags.
+  * Convert libcap-devel and ncurses-devel to pkgconfig form,
+    trimmed to the providers the sources use.
+- Rewrap the previous entry to the line limit (format-only,
+  content unchanged).
+
+-------------------------------------------------------------------
+Tue Nov 24 19:54:39 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- Update to version 3.28
+  * Add support, and regression, for Oncore M12
+  * gpsfake no longer leaves SHMs behind.
+  * ppsthread memory leak stopped
+  * -l option added to gpsdctl to log to stderr instead of syslog
+  * Erickson GRU 04 support added.
+  * Default Garmin Text driver off, deprecate it.
+  * Fix a lot of buffer over runs.
+  * Fix a stack overread on a long unrecognized client command.
+  * AI bug reprots from  Mehtab zafar, "Xchg Labs", OSSFUzz,
+    security@mzfr.me and more.
+  * CASIC driver: decode time and satellites, add speed, rate and
+    mode switchers.  Regression for the Quectel L76K (AT6558).
+  * Do a better job of obfuscating USER:PASS in URIs (device path).
+  * Check NMEA message validity in parse_nmea()
+  * API to version 17.0, library to 33.0.0
+  * Replace probelematic POSIX isXXXXX() functions with our
+    ISXXXXX() macros.
+- Remove upstreamed patches
+  * 5a9c44a4.patch
+  * 4c06658.patch
+  * 5581ba1.patch
+  * 1a6bb7b.patch
+
+-------------------------------------------------------------------
 Wed Sep 23 10:22:10 UTC 2026 - Martin Jungblut Schreiner <martinjungblut@gmail.com>
 
 - Fix for gpsprof arbitrary OS command execution via code injection in
@@ -696,7 +738,7 @@ Sat Oct 15 12:21:55 UTC 2011 - andrea.turrini@gmail.com
 - fixed typos in gpsd.spec
 
 -------------------------------------------------------------------
-Sat May 14 14:00:06 CEST 2011 - dmueller@suse.de
+Sat May 14 14:00:06 UTC 2011 - dmueller@suse.de
 
 - move libgpsd.so.0 from the shlib subpackage to the main package,
   as it fileconflicts with other versions of it. the library is
@@ -782,7 +824,7 @@ Tue Oct 26 13:20:00 UTC 2010 - jreuter@novell.com
     arbitrary specified data to clients.
 
 -------------------------------------------------------------------
-Sat Mar 27 02:43:46 CET 2010 - vuntz@opensuse.org
+Sat Mar 27 02:43:46 UTC 2010 - vuntz@opensuse.org
 
 - Update to version 2.92:
   + Fix a packaging error: the python library module was omitted
@@ -859,12 +901,12 @@ Tue Dec  8 14:13:09 UTC 2009 - jreuter@novell.com
 - Make libgps and python modules subpackages
 
 -------------------------------------------------------------------
-Sun Aug  9 12:43:26 CEST 2009 - coolo@novell.com
+Sun Aug  9 12:43:26 UTC 2009 - coolo@novell.com
 
 - use new python macros
 
 -------------------------------------------------------------------
-Mon Nov 24 12:05:49 CET 2008 - jreuter@suse.de
+Mon Nov 24 12:05:49 UTC 2008 - jreuter@suse.de
 
 - Disable TrueNorth Technologies device support, it breaks
   autodection (bnc#448002)
@@ -873,25 +915,25 @@ Mon Nov 24 12:05:49 CET 2008 - jreuter@suse.de
   command line options for gpsd.
 
 -------------------------------------------------------------------
-Wed Nov 19 12:14:42 CET 2008 - jreuter@suse.de
+Wed Nov 19 12:14:42 UTC 2008 - jreuter@suse.de
 
 - Sleep a second before setting the default device in udev
   script to give gpsd some time to set up the TCP socket
 
 -------------------------------------------------------------------
-Thu Oct 23 15:06:28 CEST 2008 - jreuter@suse.de
+Thu Oct 23 15:06:28 UTC 2008 - jreuter@suse.de
 
 - Disable start of gpsd by udev rule by default and add sysconfig
   variable to enable it if desired (bnc#432420)
 
 -------------------------------------------------------------------
-Thu Apr 24 13:24:50 CEST 2008 - jreuter@suse.de
+Thu Apr 24 13:24:50 UTC 2008 - jreuter@suse.de
 
 - Fix RPM group tag for devel package
 - Cleanup spec file
 
 -------------------------------------------------------------------
-Sat Mar 22 20:02:15 CET 2008 - lrupp@suse.de
+Sat Mar 22 20:02:15 UTC 2008 - lrupp@suse.de
 
 - update to 2.37
   Fixes:
@@ -910,7 +952,7 @@ Sat Mar 22 20:02:15 CET 2008 - lrupp@suse.de
 - PreReq coreutils and fillup_prereq for postinstall
 
 -------------------------------------------------------------------
-Fri Jan 18 16:41:27 CET 2008 - jreuter@suse.de
+Fri Jan 18 16:41:27 UTC 2008 - jreuter@suse.de
 
 - updated to 2.36
   * Integrated Garmin Simple Text Protocol driver from Peter Slansky.
@@ -920,22 +962,22 @@ Fri Jan 18 16:41:27 CET 2008 - jreuter@suse.de
 - Submit to STABLE for 11.0
 
 -------------------------------------------------------------------
-Thu Dec 13 15:05:00 CET 2007 - opensuse@dstoecker.de
+Thu Dec 13 15:05:00 UTC 2007 - opensuse@dstoecker.de
 
 - updated to 2.35
 
 -------------------------------------------------------------------
-Tue Nov 20 14:38:48 CET 2007 - anschneider@suse.de
+Tue Nov 20 14:38:48 UTC 2007 - anschneider@suse.de
 
 - update udev rules and script
 
 -------------------------------------------------------------------
-Fri Jun 29 16:31:27 CEST 2007 - anschneider@suse.de
+Fri Jun 29 16:31:27 UTC 2007 - anschneider@suse.de
 
 - Spec file cleanup
 
 -------------------------------------------------------------------
-Sun Dec 17 13:21:22 CEST 2006 - anschneider@suse.de
+Sun Dec 17 13:21:22 UTC 2006 - anschneider@suse.de
 
 - update to version 2.34:
   * Fix for byte-swapping of Zodiac control messages on big-endian hardware.
@@ -957,6 +999,6 @@ Sun Dec 17 13:21:22 CEST 2006 - anschneider@suse.de
   * Fixed buggy parsing and generation of PGRME.
 
 -------------------------------------------------------------------
-Mon Jun 05 10:44:57 CEST 2006 - anschneider@suse.de
+Mon Jun 05 10:44:57 UTC 2006 - anschneider@suse.de
 
 - Initial package

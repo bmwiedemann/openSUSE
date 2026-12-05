@@ -16,16 +16,15 @@
 #
 
 
-%define         sover 32
+%define         sover 33
 %define         libgps libgps%{sover}
 %define         libQgps libQgpsmm%{sover}
 %define         _udevdir %(pkg-config --variable udevdir udev)
 Name:           gpsd
-Version:        3.27.5
+Version:        3.28
 Release:        0
 Summary:        Service daemon for mediating access to a GPS
 License:        BSD-3-Clause
-Group:          Hardware/Other
 URL:            https://gpsd.gitlab.io/gpsd/
 Source0:        https://download-mirror.savannah.gnu.org/releases/gpsd/%{name}-%{version}.tar.xz
 Source1:        rules.gpsd
@@ -38,19 +37,10 @@ Patch1:         harden_gpsdctl@.service.patch
 # PATCH-FIX-UPSTREAM update-desktop-files.patch bugno mcepl@suse.com
 # update .desktop files with SUSE fixes
 Patch2:         update-desktop-files.patch
-# PATCH-FIX-UPSTREAM - https://gitlab.com/gpsd/gpsd/-/work_items/404
-Patch3:         https://github.com/ntpsec/gpsd/commit/5581ba1.patch
-Patch4:         https://github.com/ntpsec/gpsd/commit/1a6bb7b.patch
-Patch5:         https://github.com/ntpsec/gpsd/commit/4c06658.patch
-# PATCH-FIX-UPSTREAM CVE-2026-60122 bsc#1280016 gpsprof code injection via
-# SKY.satellites[].used - https://gitlab.com/gpsd/gpsd/-/work_items/406
-Patch6:         https://github.com/ntpsec/gpsd/commit/5a9c44a4.patch
 BuildRequires:  chrpath
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  hicolor-icon-theme
-BuildRequires:  libcap-devel
-BuildRequires:  ncurses-devel
 BuildRequires:  pkgconfig
 BuildRequires:  python-rpm-macros
 BuildRequires:  python3-base
@@ -66,8 +56,12 @@ BuildRequires:  pkgconfig(Qt6Widgets)
 BuildRequires:  pkgconfig(bluez)
 BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(gtk+-3.0)
+BuildRequires:  pkgconfig(libcap)
 BuildRequires:  pkgconfig(libusb-1.0)
+BuildRequires:  pkgconfig(ncurses)
+BuildRequires:  pkgconfig(ncursesw)
 BuildRequires:  pkgconfig(python3)
+BuildRequires:  pkgconfig(tinfo)
 BuildRequires:  pkgconfig(udev)
 Requires:       udev
 Requires(pre):  %fillup_prereq
@@ -97,7 +91,6 @@ and replugged.
 
 %package devel
 Summary:        Client libraries in C and Python for talking to a running gpsd or GPS
-Group:          Development/Libraries/C and C++
 Requires:       %{libgps}
 Requires:       %{name} = %{version}
 Requires:       pkgconfig
@@ -111,7 +104,6 @@ need to have gpsd installed for it to work.
 
 %package qt6-devel
 Summary:        Development files for libQgpsmm
-Group:          Development/Libraries/C and C++
 Requires:       %{libQgps}
 Requires:       gpsd-devel = %{version}
 # TODO: 2023-09-18 The Qt5 wrapper was split from gpsd-devel, replace the
@@ -124,7 +116,6 @@ This package provides headers files for the gpsd Qt5 library.
 
 %package -n %{libgps}
 Summary:        Shared library for GPS applications
-Group:          System/Libraries
 
 %description -n %{libgps}
 This package provides the shared library for gpsd and other GPS aware
@@ -132,7 +123,6 @@ applications.
 
 %package -n %{libQgps}
 Summary:        Shared Qt library for GPS applications
-Group:          System/Libraries
 
 %description -n %{libQgps}
 This package provides the shared Qt library for gpsd and other GPS aware
@@ -140,7 +130,6 @@ applications.
 
 %package -n python3-gpsd
 Summary:        Client libraries in C and Python3 for talking to a running gpsd or GPS
-Group:          Development/Libraries/Python
 Requires:       %{name} = %{version}
 
 %description -n python3-gpsd
@@ -149,7 +138,6 @@ You will need to have gpsd installed for it to work.
 
 %package clients
 Summary:        Example clients for gpsd
-Group:          Hardware/Other
 Requires:       python3-cairo
 Requires:       python3-gobject
 Requires:       python3-gobject-Gdk

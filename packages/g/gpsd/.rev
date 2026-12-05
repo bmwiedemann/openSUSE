@@ -1144,4 +1144,12 @@ For more please read usr/share/doc/packages/gpsd/NEWS
     <comment>1</comment>
     <requestid>1380151</requestid>
   </revision>
+  <revision rev="73" vrev="1">
+    <srcmd5>613a6cbf7e1a03d9e39d7ba68c727e67</srcmd5>
+    <version>3.28</version>
+    <time>1796494170</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1402812</requestid>
+  </revision>
 </revisionlist>
