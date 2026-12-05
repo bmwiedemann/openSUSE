@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 11:48:24 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: pass --enable-unit-tests and
+  --with-glib to configure, then run them with make check. Add
+  pkgconfig(glib-2.0) for the GLib based test programs.
+
+-------------------------------------------------------------------
 Fri Feb 28 20:00:22 UTC 2025 - Stefan Dirsch <sndirsch@suse.com>
 
 - removed u_pkgconfig-file-move-sm-from-private-to-public-Requir.patch

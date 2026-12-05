@@ -1,7 +1,7 @@
 #
 # spec file for package libXt
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -34,6 +34,7 @@ BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 #git#BuildRequires:	autoconf >= 2.60, automake, libtool
 BuildRequires:  fdupes
 BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(ice)
 BuildRequires:  pkgconfig(kbproto)
 BuildRequires:  pkgconfig(sm)
@@ -87,13 +88,17 @@ in %lname.
 %autosetup -p1
 
 %build
-%configure --docdir=%_docdir/%name --disable-static
+%configure --docdir=%_docdir/%name --disable-static \
+  --enable-unit-tests --with-glib
 make %{?_smp_mflags}
 
 %install
 make install DESTDIR="%buildroot"
 rm -f "%buildroot/%_libdir"/*.la
 %fdupes %buildroot/%_prefix
+
+%check
+%make_build check
 
 %post -n %lname -p /sbin/ldconfig
 
