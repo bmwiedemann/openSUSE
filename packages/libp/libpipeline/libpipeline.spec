@@ -1,7 +1,7 @@
 #
 # spec file for package libpipeline
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -27,7 +27,9 @@ URL:            https://www.nongnu.org/libpipeline/
 Source0:        https://download.savannah.nongnu.org/releases/%{name}/%{name}-%{version}.tar.gz
 Source1:        https://download.savannah.nongnu.org/releases/%{name}/%{name}-%{version}.tar.gz.asc
 Source2:        %{name}.keyring
+BuildRequires:  coreutils
 BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(check) >= 0.9.10
 
 %description
 libpipeline is a C library for setting up and running pipelines of
@@ -77,6 +79,9 @@ export CFLAGS="%{optflags} $(getconf LFS_CFLAGS)"
 %install
 %make_install
 rm -vf %{buildroot}%{_libdir}/libpipeline.la
+
+%check
+%make_build check
 
 %post -n %{lname} -p /sbin/ldconfig
 %postun -n %{lname} -p /sbin/ldconfig

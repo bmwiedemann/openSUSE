@@ -164,4 +164,21 @@
   * Use C23-style `nullptr`.</comment>
     <requestid>1208863</requestid>
   </revision>
+  <revision rev="17" vrev="2">
+    <srcmd5>5ae749f9141f4417ed9949603ec2d266</srcmd5>
+    <version>1.5.8</version>
+    <time>1796494146</time>
+    <user>dimstar_suse</user>
+    <comment>Enable the upstream unit tests.
+
+Build-require pkgconfig(check) &gt;= 0.9.10 and coreutils, then run
+the tests with make check. The tests invoke coreutils, and the
+explicit requirement also selects coreutils over uutils-coreutils
+on 16.1. No skips are needed. The 7 test programs pass 7/7 on
+every Tumbleweed, Factory, 16.0 and 16.1 repository that built.
+Tumbleweed aarch64 and Factory riscv64 are blocked (the devel
+targets are blocked or building), and SLE_16.0 s390x is disabled
+in the devel project. (forwarded request 1402560 from bzoltan1)</comment>
+    <requestid>1402614</requestid>
+  </revision>
 </revisionlist>

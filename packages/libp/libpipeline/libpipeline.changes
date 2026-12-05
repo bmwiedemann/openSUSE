@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  2 16:54:08 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests and run make check.
+- Build-require pkgconfig(check) >= 0.9.10 and coreutils.
+
+-------------------------------------------------------------------
 Fri Oct 18 11:42:38 UTC 2024 - Dr. Werner Fink <werner@suse.de>
 
 - Update to 1.5.8 (27 August 2024):
