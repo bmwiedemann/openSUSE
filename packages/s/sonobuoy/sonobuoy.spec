@@ -17,14 +17,14 @@
 
 
 Name:           sonobuoy
-Version:        0.57.5
+Version:        0.57.6
 Release:        0
 Summary:        Conformance test suite for diagnosing a Kubernetes cluster
 License:        Apache-2.0
 URL:            https://github.com/vmware-tanzu/sonobuoy
 Source:         sonobuoy-%{version}.tar.gz
 Source1:        vendor.tar.gz
-BuildRequires:  go1.26 >= 1.26.4
+BuildRequires:  go1.26 >= 1.26.11
 
 %description
 Sonobuoy is a diagnostic tool that makes it easier to understand the state of a
