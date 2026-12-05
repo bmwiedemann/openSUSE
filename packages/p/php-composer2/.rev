@@ -583,4 +583,12 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1400601</requestid>
   </revision>
+  <revision rev="43" vrev="1">
+    <srcmd5>c9384f4ec9a6a42b1ca066f034d9e8bd</srcmd5>
+    <version>2.11.3</version>
+    <time>1796494274</time>
+    <user>dimstar_suse</user>
+    <comment>GHSA-374h-4mh9-7rpm</comment>
+    <requestid>1403163</requestid>
+  </revision>
 </revisionlist>

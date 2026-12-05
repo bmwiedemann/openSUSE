@@ -17,7 +17,7 @@
 
 
 Name:           php-composer2
-Version:        2.11.2
+Version:        2.11.3
 Release:        0
 Summary:        Dependency Management for PHP
 License:        MIT
@@ -68,8 +68,8 @@ echo '{}' > vendor/composer/installed.json
 %build
 # Build the phar file using our environment-driven Compiler
 export COMPOSER_VERSION="%{version}"
-# Hardcode a fixed and reproducible release date for version 2.11.2
-export COMPOSER_DATE="2026-11-10 09:24:59"
+# Hardcode a fixed and reproducible release date for version 2.11.3
+export COMPOSER_DATE="2026-11-24 10:14:18"
 echo 'phar.readonly=Off' > php.ini
 PHPRC=./php.ini php -d phar.readonly=Off -r 'require "src/bootstrap.php"; $c = new Composer\Compiler(); $c->compile();'
 

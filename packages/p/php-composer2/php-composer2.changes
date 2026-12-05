@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Fri Dec  4 19:07:21 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to 2.11.3:
+  * Security: Fixed arbitrary code execution when running in a
+    directory with malicious composer.json/vendor
+    (GHSA-374h-4mh9-7rpm).
+  * Security: Fixed package metadata rendered as console markup,
+    preventing invalid style tags from breaking commands
+    (gh#composer/composer#13292).
+  * Security: Fixed repository URL credentials showing up in
+    download error messages when curl is unavailable
+    (gh#composer/composer#13266).
+  * Improved performance of security advisory filtering and
+    package loading when repository lacks requested packages.
+  * Fixed audit ignoring policy.advisories.audit setting.
+  * Fixed plugin autoloading failing when plugin requires root
+    package and custom installer is not loaded yet.
+  * Fixed outdated reporting less stable versions when
+    installed version is in cooldown period.
+  * Fixed status reporting unmodified path repository packages
+    as changed.
+  * Fixed warnings when GitHub API returns file without
+    encoding.
+
+-------------------------------------------------------------------
 Wed Nov 18 15:15:13 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to 2.11.2:
