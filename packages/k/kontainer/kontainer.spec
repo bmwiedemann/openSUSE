@@ -1,7 +1,7 @@
 #
 # spec file for package kontainer
 #
-# Copyright (c) 2026 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -15,10 +15,11 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
+
 %define appid io.github.DenysMb.Kontainer
 
 Name:           kontainer
-Version:        1.6.2
+Version:        1.7.0
 Release:        0
 Summary:        A management tool built with Qt6 and KDE Frameworks 6
 License:        GPL-3.0-or-later
@@ -27,23 +28,23 @@ Source:         %{name}-%{version}.tar.gz
 
 BuildRequires:  cmake >= 3.20
 BuildRequires:  gcc-c++
-BuildRequires:  cmake(Qt6Core)
-BuildRequires:  cmake(Qt6Gui)
-BuildRequires:  cmake(Qt6Quick)
-BuildRequires:  cmake(Qt6QuickControls2)
-BuildRequires:  cmake(Qt6Widgets)
-BuildRequires:  cmake(Qt6Qml)
-BuildRequires:  cmake(Qt6Test)
-BuildRequires:  cmake(KF6Kirigami)
-BuildRequires:  cmake(KF6KirigamiAddons)
-BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6CoreAddons)
-BuildRequires:  cmake(KF6QQC2DesktopStyle)
+BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6Kirigami)
+BuildRequires:  cmake(KF6KirigamiAddons)
+BuildRequires:  cmake(KF6QQC2DesktopStyle)
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6Gui)
+BuildRequires:  cmake(Qt6Qml)
+BuildRequires:  cmake(Qt6Quick)
+BuildRequires:  cmake(Qt6QuickControls2)
+BuildRequires:  cmake(Qt6Test)
+BuildRequires:  cmake(Qt6Widgets)
 
 %description
-Kontainer is a container/application management tool designed with Kirigami, 
+Kontainer is a container/application management tool designed with Kirigami,
 leveraging Qt6 and KDE Frameworks 6.
 
 %lang_package
@@ -52,7 +53,7 @@ leveraging Qt6 and KDE Frameworks 6.
 %autosetup -p1
 
 %build
-%cmake 
+%cmake
 
 %cmake_build
 

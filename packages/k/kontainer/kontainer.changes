@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Fri Dec 04 20:03:44 UTC 2026 - RN <R_Nik_C@proton.me>
+
+- Update to version 1.7.0:
+  * Add support for creating and managing Kapsule containers alongside
+    Distrobox containers
+  * Add a shared image selection interface with search and custom image
+    support for both backends
+  * Add Simplified Chinese and Ukrainian translations
+  * CI: Run KDE Tests
+  * Feat: Improve container creation UX with centered loading indicator
+  * Fix: Disable container actions when engine is unavailable
+  * Feat: Warn users when Podman or Docker is not installed
+
+-------------------------------------------------------------------
 Sun Sep 27 14:53:03 UTC 2026 - RN <R_Nik_C@proton.me>
 
 - Update to version 1.6.2:

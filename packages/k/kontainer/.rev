@@ -7,4 +7,22 @@
     <comment>Kontainer is a distrobox gui, container/application management tool designed with Kirigami, leveraging Qt6 and KDE Frameworks 6.</comment>
     <requestid>1386929</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>e8d96912f9bd8a2e959ff41ce5cfa195</srcmd5>
+    <version>1.7.0</version>
+    <time>1796494276</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.7.0:
+  * Add support for creating and managing Kapsule containers alongside
+    Distrobox containers
+  * Add a shared image selection interface with search and custom image
+    support for both backends
+  * Add Simplified Chinese and Ukrainian translations
+  * CI: Run KDE Tests
+  * Feat: Improve container creation UX with centered loading indicator
+  * Fix: Disable container actions when engine is unavailable
+  * Feat: Warn users when Podman or Docker is not installed
+</comment>
+    <requestid>1403173</requestid>
+  </revision>
 </revisionlist>
