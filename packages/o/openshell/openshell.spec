@@ -296,7 +296,7 @@ Wants=podman.socket
 
 [Service]
 Type=exec
-ExecStartPre=%{_libexecdir}/%{name}-gateway-migrate-config %%E/openshell/gateway.toml %{_datadir}/%{name}-gateway/gateway.toml.default %{_datadir}/%{name}-gateway/gateway.toml.default.v1
+ExecStartPre=%{_libexecdir}/%{name}/%{name}-gateway-migrate-config %%E/openshell/gateway.toml %{_datadir}/%{name}-gateway/gateway.toml.default %{_datadir}/%{name}-gateway/gateway.toml.default.v1
 ExecStartPre=%{_bindir}/%{name}-gateway config preflight
 Environment=OPENSHELL_LOCAL_TLS_DIR=%%h/.local/state/openshell/tls
 ExecStartPre=%{_bindir}/%{name}-gateway generate-certs --output-dir ${OPENSHELL_LOCAL_TLS_DIR} --server-san host.openshell.internal

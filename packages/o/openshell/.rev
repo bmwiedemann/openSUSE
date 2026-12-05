@@ -133,4 +133,12 @@ in other words, it is fully portable and hardware independent.</comment>
     - Sandbox egress no longer fails with EIO on kernels older</comment>
     <requestid>1402469</requestid>
   </revision>
+  <revision rev="6" vrev="2">
+    <srcmd5>c4e31d68376b3d1190f68292b375516b</srcmd5>
+    <version>0.1.11</version>
+    <time>1796494227</time>
+    <user>dimstar_suse</user>
+    <comment>- Fix fallout of a directory change during last update.</comment>
+    <requestid>1403105</requestid>
+  </revision>
 </revisionlist>
