@@ -350,4 +350,12 @@ warnings, 0 badness; %check imports under python3.13 and python3.14.</comment>
     <comment>Update python-comfyui-frontend-package to 1.60.3.</comment>
     <requestid>1402625</requestid>
   </revision>
+  <revision rev="29" vrev="1">
+    <srcmd5>cd4eff2c49c342586f6891b357e3f3cd</srcmd5>
+    <version>1.61.13</version>
+    <time>1796494194</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-frontend-package to 1.61.13: deployments progress, canvas, workflow and agent fixes.</comment>
+    <requestid>1403041</requestid>
+  </revision>
 </revisionlist>

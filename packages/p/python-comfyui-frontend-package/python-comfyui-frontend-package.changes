@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Fri Dec  4 12:50:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.61.13 (crosses 1.61.1 through 1.61.12, all
+  GitHub-only with no PyPI sdist):
+  * Deployments: plain-words failed-build toast; progress
+    on Issues button and tabs; Run reads Building/Deploying
+  * Canvas: 1% minimum zoom; aligned slot anchors; full-res
+    previews for focused nodes; mask editor v2; Alt-drop
+    loads media; locale-aware number inputs
+  * Workflows: Ask agent on unresolvable missing model; fixed
+    combo serialization; hand edits while panel closed;
+    authoritative approval snapshots
+  * Agent: server-side chat delete; hold Input needed to
+    deadline; drafts survive reload; minted workflows stay
+    in the originating tab
+  * Hardening: reject non-http(s) Markdown hrefs; refuse
+    credentialed settings redirects; load3d preview caps
+  * Cloud-only Agent, billing and website changes land in
+    source this package does not ship
+  * Vendored DOMPurify stays 3.4.17; setup.py byte-identical,
+    so still no RPM Requires
+  * Many more fixes; see upstream's release notes
+
+-------------------------------------------------------------------
 Wed Dec  2 09:11:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.60.3:
