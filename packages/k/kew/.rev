@@ -318,4 +318,43 @@
     <comment>1</comment>
     <requestid>1392278</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>5d0cd1a1ed3de1199cc35baf7f83faeb</srcmd5>
+    <version>4.4.3</version>
+    <time>1796494277</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 4.4.3
+  + Enhancements
+    - Added error message if kew fails to play song because it's missing or corrupt. By @Erwin-Iosef.
+    - Erase whole words from search query with Ctrl+Backspace. By @Erwin-Iosef. Suggested by @yeka1063.
+    - Add build option DEBUG=3 mode which has fsanitize=thread enabled. By @ravachol.
+  + Bug Fixes
+    - Fix kew sometimes hanging at the end of a song. By @ravachol.
+    - Fix scrollbar not scrolling all the way. By @ravachol.
+    - Bumped miniaudio to v0.11.26. By @ravachol.
+    - Fix error message in some cases disappearing before the 3 second timeout. By @Erwin-Iosef.
+    - Revert change that made some options stop working. By @Erwin-Iosef. Reported by @washingmachine55.
+    - Fix use after return in visualization build cmd functions. By @ravachol.
+    - Fix data race related to seek_elapsed. By @ravachol.
+    - Fix data race related to visualizations running variable. By @ravachol.
+    - Fix data race related to visualizations mode variable. By @ravachol.
+    - Fix passthrough for forced coverStyle inside tmux. By @rdocksey.
+- Update to version 4.4.2
+  + Enhancements
+    - Winamp-style (projectm/milkdrop) visualizations on linux through a new plugin, pmstream. By @ravachol.
+      How to install: https://codeberg.org/ravachol/pmstream
+    - Fuzzy search. By @superb-striker.
+    - Track if visualizations are enabled. By @ravachol.
+    - Improved search result hierarchy and folder navigation. By @superb-striker.
+    - Remembers your library sort order. By @ravachol. Suggested by @kase.
+    - New settings visualizationsFps, visualizationsShowPresetInfo. By @ravachol.
+  + Bug Fixes
+    - Fixed many minor issues in the UI layer. By @ravachol.
+    - Bumped miniaudio to v0.11.25. By @ravachol. Suggested by @Surneval.
+    - In playlist the 100th song was off by a column. By @ehatch.
+    - Fix scrolling glitch in playlist view. By @arrbrants.
+    - Re-enable name scrolling in playlist view. By @ravachol and @arrbrants.
+</comment>
+    <requestid>1403172</requestid>
+  </revision>
 </revisionlist>
