@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_without tests
 Name:           %pkg_name
-Version:        0.11.0
+Version:        0.12.0
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Shell script analysis tool
@@ -42,7 +42,6 @@ BuildRequires:  ghc-fgl-devel
 BuildRequires:  ghc-filepath-devel
 BuildRequires:  ghc-mtl-devel
 BuildRequires:  ghc-parsec-devel
-BuildRequires:  ghc-process-devel
 BuildRequires:  ghc-regex-tdfa-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
 BuildRequires:  ghc-transformers-devel
@@ -63,7 +62,6 @@ BuildRequires:  ghc-fgl-prof
 BuildRequires:  ghc-filepath-prof
 BuildRequires:  ghc-mtl-prof
 BuildRequires:  ghc-parsec-prof
-BuildRequires:  ghc-process-prof
 BuildRequires:  ghc-regex-tdfa-prof
 BuildRequires:  ghc-transformers-prof
 %endif
@@ -117,10 +115,9 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %prep
 %autosetup -p1
-cabal-tweak-dep-ver Diff '< 1.1' '< 3'
-cabal-tweak-dep-ver QuickCheck '< 2.17' '< 2.20'
 
 %build
+%define cabal_configure_options -f-dev-mode
 %ghc_lib_build
 
 %install
