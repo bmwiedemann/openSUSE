@@ -56,6 +56,8 @@ BuildRequires:  pam-devel
 BuildRequires:  pkgconfig
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  sysuser-tools
+BuildRequires:  perl(Test::Harness)
+BuildRequires:  perl(Test::More)
 BuildRequires:  pkgconfig(libHX)
 BuildRequires:  pkgconfig(libselinux)
 Requires(post): %fillup_prereq
@@ -114,6 +116,9 @@ install -m644 %{SOURCE3} %{buildroot}%{_fillupdir}
 mkdir -p %{buildroot}%{_sysusersdir}
 install -m 0644 %{SOURCE6} %{buildroot}%{_sysusersdir}/
 install -D -m 0644 %{SOURCE7} %{buildroot}%{_tmpfilesdir}/%{name}.conf
+
+%check
+%make_build test
 
 %pre -f at.pre
 %service_add_pre atd.service

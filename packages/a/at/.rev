@@ -695,4 +695,12 @@ I already created a maintenance request for 12.2 - #142949 (forwarded request 14
     <comment></comment>
     <requestid>1350997</requestid>
   </revision>
+  <revision rev="88" vrev="5">
+    <srcmd5>a0e8c5b80edd18302e433c19007ab3b4</srcmd5>
+    <version>3.2.5</version>
+    <time>1796494155</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1402731</requestid>
+  </revision>
 </revisionlist>

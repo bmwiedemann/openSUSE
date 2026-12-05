@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  1 14:43:47 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream timespec parser test suite in %check and add
+  the perl(Test::More) and perl(Test::Harness) BuildRequires it
+  needs.
+
+-------------------------------------------------------------------
 Thu Apr 30 11:54:15 UTC 2026 - Marius Grossu <marius.grossu@suse.com>
 
 - Use systemd-tmpfiles to create spool structure [jsc#PED-14783]
