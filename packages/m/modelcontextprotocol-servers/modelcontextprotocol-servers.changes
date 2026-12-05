@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sat Dec  5 15:10:43 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to release 2.7.0:
+  * mcp-server-filesystem 2.4.2: five confinement fixes:
+    --read-only-dir bypass on case-insensitive mounts
+    (GHSA-74fx-4rhc-wgcp), via move_file and intermediate
+    symlinks (GHSA-wvx6-97c6-mr3g), NFC-twin symlink race in
+    create_directory (GHSA-xchx-7969-4mm4), non-UTF-8 directory
+    resolving to a sibling symlink (GHSA-v9mf-5f74-gfqh) and
+    symlink errors leaking outside paths (GHSA-6ffx-f875-85xq);
+    require minimatch 11.0.8 or later, fixing CVE-2026-140008
+    (quadratic compile, GHSA-cf2h-pxjq-68xw) and CVE-2026-140007
+    (cache retention, GHSA-hqmv-qgp3-jx75) in the vendored copy
+  * mcp-server-memory 2.2.3: planted symlink at the memory file
+    leaks its target on save (GHSA-72p8-6x4x-6673), refreshLock
+    symlink race touches files outside the memory file
+    (GHSA-8qfg-5898-h84g); read tools now error when the memory
+    file directory is missing instead of returning an empty graph
+  * mcp-server-everything 2.4.1: gzip-file-as-resource memory
+    DoS via one-byte HTTP chunks (GHSA-669j-gr7x-36h5)
+  * mcp-server-sequential-thinking 2.2.1: packaging and
+    documentation changes only
+
+-------------------------------------------------------------------
 Sat Nov 28 06:47:59 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to release 2.6.0:
@@ -45,4 +69,3 @@ Wed Nov 11 07:25:23 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
     first-segment colon in suffix references (bsc#1286297)
 - mcp-server-memory: keep the graph under XDG_DATA_HOME by
   default, the location next to the server code is not writable
-
