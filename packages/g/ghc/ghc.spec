@@ -14,10 +14,10 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-%define full_version 9.14.1
-%define short_version 9.14.1
+%define full_version 9.14.2
+%define short_version 9.14.2
 
-# ghc 9.14.1 supports LLVM 13 to 20. llvm19 is available on Tumbleweed,
+# ghc 9.14.2 supports LLVM 13 to 23. llvm19 is available on Tumbleweed,
 # Leap 16.0 (SLFO), and Leap 16.1 (Backports).
 %global llvm_major 19
 %global llvm_tools LLC=%{_bindir}/llc-%{llvm_major} OPT=%{_bindir}/opt-%{llvm_major} LLVMAS=%{_bindir}/clang-%{llvm_major}
@@ -28,46 +28,30 @@
 %bcond releasebuild 1
 %endif
 
-%bcond_without hadrian
+# always built with hadrian; %%ghc_gen_filelists from ghc-rpm-macros reads with_hadrian
+%global with_hadrian 1
 
-%if 0
-# disabled because of https://github.com/opensuse-haskell/configuration/issues/92
-# bcond_without for production builds: enable debuginfo
-%bcond_without ghc_debuginfo
-%define _find_debuginfo_opts --no-ar-files
-%endif
-
-%if %{without ghc_debuginfo}
+# debuginfo disabled because of https://github.com/opensuse-haskell/configuration/issues/92
 %undefine _enable_debug_packages
-%endif
 
-# build profiling libraries
-# build haddock
-# perf production build (disable for quick build)
-%if %{with quickbuild}
-%undefine with_haddock
-%bcond_with perf_build
-%else
 %bcond_without haddock
 %bcond_without manual
-%bcond_without perf_build
-%endif
 
+# ghc-rpm-macros sets with_ghc_prof to 0, which %%{with ghc_prof} still treats as enabled
 %undefine with_ghc_prof
 
 %global ghc_llvm_archs s390x
-%global ghc_unregisterized_arches noarch loongarch64
 
-%global Cabal_ver 3.16.0.0
-%global base_ver 4.22.0.0
-%global directory_ver 1.3.10.0
-%global file_io_ver 0.1.5
+%global Cabal_ver 3.16.1.0
+%global base_ver 4.22.1.0
+%global directory_ver 1.3.11.0
+%global file_io_ver 0.1.6
 %global ghc_bignum_ver 1.4
 %global ghc_compact_ver 0.1.0.0
-%global ghc_version_for_lib 9.1401.0
+%global ghc_version_for_lib 9.1402.0
 %global ghc_platform_ver 0.1.0.0
 %global ghc_toolchain_ver 0.1.0.0
-%global haddock_api_ver 2.33.0
+%global haddock_api_ver 2.33.1
 %global hpc_ver 0.7.0.2
 %global rts_ver 1.0.3
 %global xhtml_ver 3000.2.2.1
@@ -88,8 +72,6 @@ Source7:        runghc.man
 Patch1:         ghc-gen_contents_index-haddock-path.patch
 # https://ghc.haskell.org/trac/ghc/ticket/15689
 Patch2:         ghc-Cabal-install-PATH-warning.patch
-# https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15438
-Patch3:         ghc-sphinx-9.patch
 Patch200:       ghc-hadrian-s390x-rts--qg.patch
 
 
@@ -101,14 +83,12 @@ BuildRequires:  hadrian
 BuildRequires:  ghc-rpm-macros-extra => 2.9.1
 BuildRequires:  glibc-devel
 BuildRequires:  gmp-devel
-BuildRequires:  libelf-devel
 BuildRequires:  libffi-devel
 BuildRequires:  libtool
 # Needed on all architectures: configure records the LLVM tool paths in the
 # settings file only if it can run them and they have a supported version.
 BuildRequires:  clang%{llvm_major}
 BuildRequires:  llvm%{llvm_major}
-BuildRequires:  memory-constraints
 BuildRequires:  ncurses-devel
 BuildRequires:  pkgconfig
 BuildRequires:  python3
@@ -121,9 +101,6 @@ Requires:       %{name}-ghc-devel = %{version}-%{release}
 Requires:       %{name}-ghc-heap-devel = %{version}-%{release}
 Requires:       %{name}-ghci-devel = %{version}-%{release}
 Requires:       %{name}-hpc-devel = %{hpc_ver}-%{release}
-%if %{without ghc_debuginfo}
-%undefine _enable_debug_packages
-%endif
 %if %{with manual}
 BuildRequires:  python3-Sphinx
 %endif
@@ -178,7 +155,7 @@ The GHC libraries are provided by ghc-devel.
 To install all of GHC install package ghc.
 
 
-%if %{with haddock} || (%{with hadrian} && %{with manual})
+%if %{with haddock} || %{with manual}
 %package doc
 Summary:        Haskell library documentation meta package
 License:        BSD-3-Clause
@@ -219,23 +196,21 @@ BuildArch:      noarch
 This package provides the User Guide and Haddock manual.
 %endif
 
-
 %global ghc_version_override %{version}
 %global ghc_pkg_c_deps ghc-compiler = %{ghc_version_override}-%{release}
-%global version %{ghc_version_override}
 #!ForceMultiversion
 %ghc_lib_subpackage -d Cabal-%{Cabal_ver}
 %ghc_lib_subpackage -d Cabal-syntax-%{Cabal_ver}
 %ghc_lib_subpackage -d array-0.5.8.0
-%ghc_lib_subpackage -d -c gmp-devel,libffi-devel,libdw-devel,libelf-devel,libnuma-devel base-%{base_ver}
+%ghc_lib_subpackage -d -c gmp-devel,libffi-devel,libnuma-devel base-%{base_ver}
 %ghc_lib_subpackage -d binary-0.8.9.3
 %ghc_lib_subpackage -d bytestring-0.12.2.0
-%ghc_lib_subpackage -d containers-0.8
-%ghc_lib_subpackage -d deepseq-1.5.1.0
+%ghc_lib_subpackage -d containers-0.8.1
+%ghc_lib_subpackage -d deepseq-1.5.2.0
 %ghc_lib_subpackage -d directory-%{directory_ver}
-%ghc_lib_subpackage -d exceptions-0.10.11
+%ghc_lib_subpackage -d exceptions-0.10.12
 %ghc_lib_subpackage -d file-io-%{file_io_ver}
-%ghc_lib_subpackage -d filepath-1.5.4.0
+%ghc_lib_subpackage -d filepath-1.5.5.0
 %ghc_lib_subpackage -d -x ghc-%{ghc_version_override}
 %ghc_lib_subpackage -d -x ghc-bignum-%{ghc_bignum_ver}
 %ghc_lib_subpackage -d -x ghc-boot-%{ghc_version_override}
@@ -248,22 +223,22 @@ This package provides the User Guide and Haddock manual.
 %ghc_lib_subpackage -d -x ghci-%{ghc_version_override}
 %ghc_lib_subpackage -d haddock-library-1.11.0
 %ghc_lib_subpackage -d haddock-api-%{haddock_api_ver}
-%ghc_lib_subpackage -d haskeline-0.8.3.0
+%ghc_lib_subpackage -d haskeline-0.8.5.0
 %ghc_lib_subpackage -d -x hpc-%{hpc_ver}
 %ghc_lib_subpackage -d mtl-2.3.1
-%ghc_lib_subpackage -d os-string-2.0.8
+%ghc_lib_subpackage -d os-string-2.0.10
 %ghc_lib_subpackage -d parsec-3.1.18.0
 %ghc_lib_subpackage -d pretty-1.1.3.6
-%ghc_lib_subpackage -d process-1.6.26.1
-%ghc_lib_subpackage -d semaphore-compat-1.0.0
+%ghc_lib_subpackage -d process-1.6.30.0
+%ghc_lib_subpackage -d semaphore-compat-2.0.1
 %ghc_lib_subpackage -d stm-2.5.3.1
 %ghc_lib_subpackage -d template-haskell-2.24.0.0
 %ghc_lib_subpackage -d template-haskell-lift-0.1.0.0
 %ghc_lib_subpackage -d template-haskell-quasiquoter-0.1.0.0
 %ghc_lib_subpackage -d -c ncurses-devel terminfo-0.4.1.7
-%ghc_lib_subpackage -d text-2.1.3
+%ghc_lib_subpackage -d text-2.1.4
 %ghc_lib_subpackage -d time-1.15
-%ghc_lib_subpackage -d transformers-0.6.1.2
+%ghc_lib_subpackage -d transformers-0.6.3.0
 %ghc_lib_subpackage -d unix-2.8.8.0
 %ghc_lib_subpackage -d xhtml-%{xhtml_ver}
 
@@ -284,7 +259,6 @@ except the ghc library, which is installed by the toplevel ghc metapackage.
 %setup -q
 %patch -P 1 -p1
 %patch -P 2 -p1
-%patch -P 3 -p1
 
 %ifarch ppc64le s390x
 %patch -P 200 -p1
@@ -310,11 +284,7 @@ python3 boot.source --hadrian
   --libexecdir=%{_libexecdir} --localstatedir=%{_localstatedir} \
   --sharedstatedir=%{_sharedstatedir} --mandir=%{_mandir} \
   --docdir=%{_docdir}/%{name}-%{version} \
-  --with-system-libffi  --disable-ld-override \
-%ifarch %{ghc_unregisterized_arches}
-  --enable-unregisterised \
-%endif
-%{nil}
+  --with-system-libffi  --disable-ld-override
 
 %undefine _ghcdynlibdir
 
@@ -358,14 +328,6 @@ for i in $(find %{buildroot} -type f -executable -exec sh -c "file {} | grep -q 
   chrpath -d $i
 done
 
-
-%if %{with haddock}
-# remove short hashes
-for d in %{buildroot}%{ghc_html_libraries_dir}/*/; do
-  mv $d $(echo $d | sed -e "s/\(.*\)-.*/\\1/")
-done
-%endif
-
 # containers src moved to a subdir
 cp -p libraries/containers/containers/LICENSE libraries/containers/LICENSE
 # hack for Cabal-syntax/LICENSE
@@ -390,9 +352,9 @@ for i in %{ghc_packages_list}; do
   echo "%%license libraries/$name/LICENSE" >> %{name}-$name.files
 done
 
-echo "%%dir %{ghclibdir}" >> %{name}-base%{?_ghcdynlibdir:-devel}.files
-echo "%%dir %{ghcliblib}" >> %{name}-base%{?_ghcdynlibdir:-devel}.files
-echo "%%dir %ghclibplatform" >> %{name}-base%{?_ghcdynlibdir:-devel}.files
+echo "%%dir %{ghclibdir}" >> %{name}-base.files
+echo "%%dir %{ghcliblib}" >> %{name}-base.files
+echo "%%dir %ghclibplatform" >> %{name}-base.files
 
 %ghc_gen_filelists ghc %{ghc_version_override}
 %ghc_gen_filelists ghc-bignum %{ghc_bignum_ver}
@@ -421,9 +383,7 @@ for i in %{buildroot}%{ghclibplatform}/libHSrts*ghc%{ghc_version}.so; do
   echo $i >> %{name}-base.files
 done
 echo "%{_sysconfdir}/ld.so.conf.d/%{name}.conf" >> %{name}-base.files
-if [ -f %{buildroot}%{ghcliblib}/package.conf.d/system-cxx-std-lib-1.0.conf ]; then
 ls -d %{buildroot}%{ghcliblib}/package.conf.d/system-cxx-std-lib-1.0.conf >> %{name}-base-devel.files
-fi
 
 sed -i -e "s|^%{buildroot}||g" %{name}-base*.files
 sed -i -e "s|%{buildroot}||g" %{buildroot}%{_bindir}/*
@@ -448,7 +408,6 @@ rm %{buildroot}%{ghclibdir}/lib/package.conf.d/.stamp
 rm %{buildroot}%{ghclibdir}/lib/package.conf.d/*.conf.copy
 
 # https://gitlab.haskell.org/ghc/ghc/-/issues/24121
-#rm %{buildroot}%{ghclibdir}/share/doc/%{ghcplatform}/*/LICENSE
 # something ugly in haddock build it's copy of ghc docu in totaly wrong place, similiary to license files
 rm -Rf %{buildroot}%{ghclibdir}/share
 
@@ -460,7 +419,6 @@ rm -Rf %{buildroot}%{ghclibdir}/share
 export LANG=C.utf8
 export LD_LIBRARY_PATH=$(realpath %{buildroot}%{ghclibplatform}):
 GHC=%{buildroot}%{ghclibdir}/bin/ghc
-# Do some very simple tests that the compiler actually works
 rm -rf testghc
 mkdir testghc
 echo 'main = putStrLn "Foo"' > testghc/foo.hs
@@ -496,9 +454,9 @@ $GHC --info
 %{_bindir}/ghc-%{version}
 %{_bindir}/ghc-pkg-%{version}
 %{_bindir}/ghci-%{version}
-%{_bindir}/hp2ps-%{?with_hadrian:ghc-}%{version}
-%{_bindir}/hpc-%{?with_hadrian:ghc-}%{version}
-%{_bindir}/hsc2hs-%{?with_hadrian:ghc-}%{version}
+%{_bindir}/hp2ps-ghc-%{version}
+%{_bindir}/hpc-ghc-%{version}
+%{_bindir}/hsc2hs-ghc-%{version}
 %{_bindir}/runghc-%{version}
 %{_bindir}/runhaskell-%{version}
 %{_bindir}/ghc
@@ -554,7 +512,7 @@ $GHC --info
 %{_bindir}/haddock-ghc-%{version}
 %{ghcliblib}/html
 %{ghcliblib}/latex
-%if %{with haddock} || (%{with hadrian} && %{with manual})
+%if %{with haddock} || %{with manual}
 %{ghc_html_libraries_dir}/prologue.txt
 %endif
 %if %{with haddock}
@@ -563,13 +521,10 @@ $GHC --info
 %verify(not size mtime) %{ghc_html_libraries_dir}/quick-jump.css
 %verify(not size mtime) %{ghc_html_libraries_dir}/synopsis.png
 %endif
-%if %{with manual} && %{without hadrian}
-%{_mandir}/man1/ghc.1%{?ext_man}
-%endif
 
 %files devel
 
-%if %{with haddock} || (%{with hadrian} && %{with manual})
+%if %{with haddock} || %{with manual}
 %files doc
 %{ghc_html_dir}/index.html
 
@@ -589,13 +544,7 @@ $GHC --info
 %if %{with manual}
 %files manual
 %{ghc_html_dir}/users_guide
-%if %{with hadrian}
 %{ghc_html_dir}/Haddock
-%else
-%if %{with haddock}
-%{ghc_html_dir}/haddock
-%endif
-%endif
 %endif
 
 %changelog

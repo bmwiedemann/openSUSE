@@ -1,4 +1,60 @@
 -------------------------------------------------------------------
+Thu Dec  3 13:18:22 UTC 2026 - Ondřej Súkup <mimi.vx@gmail.com>
+
+- update to 9.14.2
+  * Many code generation fixes, including register allocator bugs
+    that could corrupt vector registers, AArch64, PPC and RISC-V
+    native code generator miscompilations, and a wrong fold of
+    multiplication, division and remainder by out-of-range powers
+    of two
+  * Fixes for demand analysis, the specialiser, CorePrep and tag
+    inference bugs that could cause run-time crashes or segfaults
+  * Overloaded functions are specialised as effectively as in
+    earlier releases again (GHC#26831)
+  * Associated type family and data family instance changes now
+    trigger recompilation of dependent modules
+  * Fixed exponential-time desugaring of nested case expressions
+  * -fdiagnostics-as-json output now includes the rendered message
+  * GHCi gains -fimport-loaded-targets and can load modules after
+    startup again
+  * The LLVM backend now supports LLVM 13 to 23
+  * RTS fixes for deadlocks in black hole handling, crashes in the
+    compacting and nonmoving garbage collectors, a parallel GC race
+    on AArch64 and eventlog races
+  * The bytecode interpreter uses computed goto dispatch and no
+    longer limits the size of unboxed tuples on 64-bit platforms
+  * base keeps the exception context when rethrowing in
+    modifyIOError, mapException, hGetLine, hClose and others
+  * Haddock documentation directories no longer contain the package
+    hash (GHC#26635)
+  * The User's Guide builds with Sphinx 9.1 (GHC#26810)
+  * Updated bundled libraries: Cabal 3.16.1.0, containers 0.8.1,
+    deepseq 1.5.2.0, directory 1.3.11.0, exceptions 0.10.12,
+    file-io 0.1.6, filepath 1.5.5.0, haddock-api 2.33.1,
+    haskeline 0.8.5.0, os-string 2.0.10, process 1.6.30.0,
+    semaphore-compat 2.0.1, text 2.1.4, transformers 0.6.3.0
+  * Full changelog at:
+    https://downloads.haskell.org/~ghc/9.14.2/docs/users_guide/9.14.2-notes.html
+
+- Packaging changes:
+  * Drop ghc-sphinx-9.patch, included in 9.14.2.
+  * Stop renaming the library documentation directories. Upstream no
+    longer adds a hash, so the rename stripped the version instead
+    and the ghc-*-doc packages no longer matched the haddock-html
+    paths in the package database.
+  * Build loongarch64 registerised, GHC 9.14 has a native code
+    generator for LoongArch.
+  * Drop the libelf-devel build dependency and the libdw-devel and
+    libelf-devel requirements of ghc-base-devel. GHC is built without
+    DWARF unwinding support, so nothing links against libdw or libelf.
+  * Clean up the spec file: remove the never-enabled debuginfo,
+    quickbuild and perf_build switches, the hadrian switch and the
+    code paths for building without hadrian, a duplicate
+    _enable_debug_packages undefine, an always-true check for
+    system-cxx-std-lib-1.0.conf, the unused memory-constraints build
+    dependency and commented-out code.
+
+-------------------------------------------------------------------
 Wed Nov 25 10:37:30 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Fix the LLVM dependencies:

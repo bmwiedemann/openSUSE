@@ -1231,4 +1231,12 @@ Please wait for SR #249835 (ghc-bootstrap).</comment>
     <comment>version update</comment>
     <requestid>1401142</requestid>
   </revision>
+  <revision rev="124" vrev="1">
+    <srcmd5>a14e5bf27639acd7698de453a5de757c</srcmd5>
+    <version>9.14.2</version>
+    <time>1796494183</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1402869</requestid>
+  </revision>
 </revisionlist>
