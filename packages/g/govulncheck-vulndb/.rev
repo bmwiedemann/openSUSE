@@ -2620,4 +2620,41 @@
   * GO-2026-6859 CVE-2026-97054 (forwarded request 1397220 from jfkw)</comment>
     <requestid>1397221</requestid>
   </revision>
+  <revision rev="115" vrev="1">
+    <srcmd5>446aac977959ef76f809987f69b0ba81</srcmd5>
+    <version>0.0.20261204T211245</version>
+    <time>1796494285</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.0.20261204T211245 2026-12-04T21:12:45Z.
+  Refs jsc#PED-11136
+  Go CVE Numbering Authority IDs added or updated with aliases:
+  * GO-2022-1164 CVE-2022-43996 GHSA-xxfx-w2rw-gh63
+  * GO-2024-2974 CVE-2024-39696 GHSA-q6hg-6m9x-5g9c
+  * GO-2024-3172 CVE-2024-33662 GHSA-9mjw-79r6-c9m8
+  * GO-2026-4806 CVE-2026-33413 GHSA-q8m4-xhhv-38mg
+  * GO-2026-4808 CVE-2026-33343 GHSA-rfx7-8w68-q57q
+  * GO-2026-5072 CVE-2026-42296 GHSA-3775-99mw-8rp4
+  * GO-2026-5102 CVE-2026-45021 GHSA-3vcp-chfh-f6r2
+  * GO-2026-5143 CVE-2026-44849 GHSA-5fxq-qcf3-244w
+  * GO-2026-5148 CVE-2026-40886 GHSA-5jv8-h7qh-rf5p
+  * GO-2026-5217 CVE-2026-44850 GHSA-7fw3-x4r2-g7wc
+  * GO-2026-5221 CVE-2026-40885 GHSA-7h3j-592v-jcrp
+  * GO-2026-5235 CVE-2026-42295 GHSA-7vf8-2cr6-54mf
+  * GO-2026-5333 CVE-2026-44884 GHSA-cqpq-2fgr-8mvc
+  * GO-2026-5359 CVE-2026-28377 GHSA-ffqx-q65f-36jf
+  * GO-2026-5462 CVE-2026-42294 GHSA-jcc8-g2q4-9fxq
+  * GO-2026-5479 CVE-2026-40883 GHSA-jrq5-hg6x-j6g3
+  * GO-2026-5480 CVE-2026-44883 GHSA-jvp4-q659-95mj
+  * GO-2026-5498 CVE-2026-44885 GHSA-m8fg-67j7-cx4v
+  * GO-2026-5505 CVE-2026-44882 GHSA-mgq6-4x29-88r3
+  * GO-2026-5527 CVE-2026-42183 GHSA-p4gq-3vxj-f4jq
+  * GO-2026-5528 CVE-2026-21728 GHSA-p4r4-xvrq-gvmc
+  * GO-2026-5633 CVE-2026-44881 GHSA-rpgq-m5fp-32wr
+  * GO-2026-5639 CVE-2026-44848 GHSA-rrmm-9v76-h3p4
+  * GO-2026-5751 CVE-2026-42297 GHSA-xchc-cqwg-g76q
+  * GO-2026-6010 CVE-2026-50166 GHSA-v95x-xhq5-4929
+  * GO-2026-6013 CVE-2026-52724 GHSA-wvmp-6r4v-j6cv
+  * GO-2026-6223 CVE-2026-54526 GHSA-48p8-g2fx-3wwm (forwarded request 1403190 from jfkw)</comment>
+    <requestid>1403193</requestid>
+  </revision>
 </revisionlist>
