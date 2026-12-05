@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 03 13:41:22 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Update to version 4.0+git33:
+  * Drop printenv.service
+  * Remove import-pubring
+
+-------------------------------------------------------------------
 Thu Oct 15 11:13:46 UTC 2026 - Fabian Vogt <fvogt@suse.com>
 
 - Update to version 4.0+git31:

@@ -532,4 +532,14 @@
   * import-pubring: use temp dir and kill agents afterwards</comment>
     <requestid>1384999</requestid>
   </revision>
+  <revision rev="55" vrev="1">
+    <srcmd5>06b421ee55fc318cb48692dbb9174801</srcmd5>
+    <version>4.0+git33</version>
+    <time>1796494153</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 4.0+git33:
+  * Drop printenv.service
+  * Remove import-pubring</comment>
+    <requestid>1402724</requestid>
+  </revision>
 </revisionlist>
