@@ -756,4 +756,17 @@
     <comment>1</comment>
     <requestid>1400818</requestid>
   </revision>
+  <revision rev="63" vrev="1">
+    <srcmd5>91ac6819d8800e4636e5d5bf9c5a3383</srcmd5>
+    <version>4.7.8</version>
+    <time>1796494250</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 4.7.8:
+  * This update fixes crashes relating to spanner elements and 
+    instrumental parts. It also improves the MuseHub integration.
+    To learn more, see the full announcements for 4.7.8 at
+    https://musescore.org/en/4.7.8
+</comment>
+    <requestid>1403138</requestid>
+  </revision>
 </revisionlist>

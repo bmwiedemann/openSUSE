@@ -33,7 +33,7 @@
 %bcond_with    fdk_aac
 
 Name:           musescore
-Version:        4.7.7
+Version:        4.7.8
 Release:        0
 Summary:        A WYSIWYG music score typesetter
 # Licenses in MuseScore are a mess. To help other maintainers I give the following overview:
@@ -76,7 +76,7 @@ Patch2:         unbundle-fdkaac.patch
 %if %{without fdk_aac}
 Patch3:         disable-aac.patch
 %endif
-# Firx for building with Qt 6.12, taken from NixOs
+# Fix for building with Qt 6.12, taken from NixOs
 Patch4:         qmlcachegen-unity-build.diff
 BuildRequires:  cmake
 BuildRequires:  fdupes
