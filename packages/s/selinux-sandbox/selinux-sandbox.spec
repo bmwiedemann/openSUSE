@@ -17,22 +17,20 @@
 
 
 Name:           selinux-sandbox
-Version:        3.11
+Version:        3.12
 Release:        0
 Summary:        SELinux sandbox helper
 License:        GPL-2.0-or-later
 Group:          System/Management
 URL:            https://github.com/SELinuxProject/selinux/wiki
-Source0:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{name}-%{version}.tar.gz
-Source1:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{name}-%{version}.tar.gz.asc
+Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz
+Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz.asc
 Source2:        selinux-sandbox.keyring
 Source3:        SANDBOX-README.md
 # PATCH-FEATURE-OPENSUSE sandbox_seunshare_move_usr_bin.patch bsc#1268256
 Patch1:         sandbox_seunshare_move_usr_bin.patch
 # PATCH-FEATURE-OPENSUSE man_correct_package_name.patch bsc#1272976
 Patch2:         man_correct_package_name.patch
-# PATCH-FEATURE-NOT-SUBMITTED sandbox-fix-cleanup.patch https://bugzilla.redhat.com/show_bug.cgi?id=2481569
-Patch10:        sandbox-fix-cleanup.patch
 BuildRequires:  libcap-ng-devel
 BuildRequires:  libselinux-devel
 Requires:       python3-policycoreutils = %{version}
