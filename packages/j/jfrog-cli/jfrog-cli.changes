@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Fri Dec 04 17:13:05 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.136.0:
+  No changes in: archiver, build-info-go, gofrog,
+  jfrog-cli-application, jfrog-cli-artifactory, jfrog-cli-evidence,
+  jfrog-cli-platform-services, jfrog-cli-security, jfrog-client-go
+  * Bug Fixes
+    - [jfrog-cli] Fix ShellCheck SC2336 failure in
+      darwin-sign-and-notarize.sh #3784
+  * Other Changes
+    - [jfrog-cli] Derive release-notes modules from go.mod instead
+      of a hardcoded list 46aaf550373a
+    - [jfrog-cli-core] JFMIG-156 - Omit rclass from the
+      transfer-files Max Unique Snapshots/… #1639
+
+-------------------------------------------------------------------
 Wed Dec 02 10:45:24 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.135.0:
