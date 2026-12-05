@@ -17,14 +17,12 @@
 
 
 Name:           guile-curl
-Version:        1.0.0
+Version:        1.0.1
 Release:        0
 Summary:        CURL bindings for GNU Guile
 License:        GPL-3.0-or-later
 URL:            https://github.com/spk121/guile-curl
 Source0:        https://github.com/spk121/guile-curl/archive/v%{version}.tar.gz
-# PATCH-FIX-OPENSUSE guile-curl-blob-empty-clear.patch -- clear blob options with NULL since libcurl 8.x refuses zero-length blobs (curl commit 956e1ae)
-Patch0:         guile-curl-blob-empty-clear.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  gcc
@@ -66,7 +64,7 @@ find %{buildroot} -type f -name "*.la" -delete -print
 
 %files
 %license COPYING
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS README.md
 %dir %{_datadir}/doc/guile-curl
 %{_datadir}/doc/guile-curl/*
 %dir %{_datadir}/guile/site/*

@@ -1,4 +1,5 @@
 <package name="guile-curl" project="openSUSE:Factory">
   <title></title>
   <description></description>
+  <devel project="devel:languages:misc" package="guile-curl"/>
 </package>

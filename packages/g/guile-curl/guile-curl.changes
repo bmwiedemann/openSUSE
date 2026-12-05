@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sat Dec  5 06:06:35 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.0.1:
+  * Restore 'httppost as another name for 'mimepost: same field
+    list, same MIME request, deprecated curl_formadd stays removed.
+    New code should use 'mimepost.
+  * Empty bytevector or string now clears a blob option such as
+    sslcert-blob; newer libcurl rejects empty blobs, so unsetting
+    raised an error before.
+  * Install the module, its compiled form and the extension in the
+    directories Guile reports, so Guile finds them without setup;
+    new configure option --with-gnu-filesystem-hierarchy keeps the
+    previous GNU layout under --prefix.
+  * curl-error-string now always describes curl-error-code, even
+    after a rejected setopt outside a transfer; legacy error names
+    such as CURLE_OPERATION_TIMEOUTED are now defined.
+  * Fix ./bootstrap with autotools running autopoint; build and
+    test on Debian GNU/Hurd in CI.
+- Drop guile-curl-blob-empty-clear.patch: upstream adopted the same
+  empty-blob fix.
+
+-------------------------------------------------------------------
 Tue Nov 24 07:00:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.0.0:

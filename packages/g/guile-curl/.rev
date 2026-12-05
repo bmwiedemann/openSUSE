@@ -15,4 +15,12 @@
     <comment>Forward guile-curl 1.0.0 to Factory</comment>
     <requestid>1401289</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>83e33c11b230664a91c6e345fb747e5b</srcmd5>
+    <version>1.0.1</version>
+    <time>1796494287</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 1.0.1</comment>
+    <requestid>1403207</requestid>
+  </revision>
 </revisionlist>
