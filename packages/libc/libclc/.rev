@@ -612,4 +612,12 @@
 - require llvm23 also for sle16</comment>
     <requestid>1385169</requestid>
   </revision>
+  <revision rev="41" vrev="2">
+    <srcmd5>d7ce57d5ef81baf637b2ff32d2b63a53</srcmd5>
+    <version>0.2.0+llvm23.1.0</version>
+    <time>1796494175</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1402935</requestid>
+  </revision>
 </revisionlist>

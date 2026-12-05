@@ -38,7 +38,7 @@ BuildRequires:  clang%{_libclc_llvm}-devel
 BuildRequires:  cmake
 BuildRequires:  llvm%{_libclc_llvm}-devel
 BuildRequires:  python3-base
-BuildRequires:  pkgconfig(LLVMSPIRVLib)
+BuildRequires:  spirv-llvm-translator
 BuildArch:      noarch
 
 %description

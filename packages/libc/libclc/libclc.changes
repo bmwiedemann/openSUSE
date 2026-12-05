@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Thu Dec  3 22:50:07 UTC 2026 - Aaron Puchert <aaronpuchert@alice-dsl.net>
+
+- Adapt requirement for llvm-spirv to package split in Factory.
+
+-------------------------------------------------------------------
 Sun Oct  4 22:03:38 UTC 2026 - Aaron Puchert <aaronpuchert@alice-dsl.net>
 
 - Update to version 23.1.0.
