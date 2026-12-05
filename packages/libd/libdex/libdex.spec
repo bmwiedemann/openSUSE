@@ -20,7 +20,7 @@
 %bcond_with profiling
 
 Name:           libdex
-Version:        1.2.0
+Version:        1.2.1
 Release:        0
 Summary:        Library supporting "Deferred Execution" for GNOME and GTK
 License:        LGPL-2.1-or-later

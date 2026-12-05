@@ -114,4 +114,40 @@
     <comment>Push GNOME 51.1</comment>
     <requestid>1385445</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>11da5d58cac4de286e681da5b3dd0d83</srcmd5>
+    <version>1.2.1</version>
+    <time>1796494293</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.2.1:
+  * Release POSIX AIO backends when their contexts are finalized
+  * Fix io_uring read and write error reporting
+  * Retry io_uring submissions left pending after a failed or partial submit
+  * Ensure task group cancellation reaches every child
+  * Reject adding a future to more than one task group at a time
+  * Keep child futures alive while chaining them to a task group
+  * Release cancelled task group children and avoid processing them twice
+  * Keep channel payloads alive until delivery completes
+  * Keep coroutine data alive until pending work completes after cancellation,
+    and fix completion racing with coroutine suspension
+  * Fix dex_future_all() reporting success after an earlier child rejection
+  * Handle spurious wakeups when waiting for futures on native threads
+  * Fix a future reference leak when dex_thread_wait_for() is called from a
+    scheduler thread
+  * Release callback data promptly when a block returns its input future
+  * Release block callback data on its captured scheduler, including skipped
+    callbacks and blocks released from another thread
+  * Keep native thread callback data alive through completion and release
+    thread pool callback data on the submitting scheduler
+  * Fix races between D-Bus signal delivery and cancellation, and avoid
+    generating unused signal helpers for interfaces without signals
+  * Fix generated D-Bus signal masks and string-array handling, and reject
+    interfaces with more than 31 signals
+  * Fix Windows builds by guarding Unix file descriptor watch support
+  * Correct coroutine introspection annotations and task group API availability
+  * Expand regression tests for future sets, cancellation, and callback data
+    lifetime, and fix D-Bus test startup ordering
+  * Fix accidental use of autofree/autoptr</comment>
+    <requestid>1403231</requestid>
+  </revision>
 </revisionlist>
