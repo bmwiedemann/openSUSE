@@ -1,4 +1,37 @@
 -------------------------------------------------------------------
+Fri Dec  4 11:25:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Version update to 4.31.0:
+  * Move bare tilde-digit expansion to PL3 (rule 932271).
+  * Move positional-parameter branch to PL3 sibling (rule 932200).
+  * Breaking changes: prevent substring matches in allowed HTTP
+    methods (#4960) and wrap allowed HTTP versions in pipes
+    (rule 920430, #4970). In crs-setup.conf, tx.allowed_methods
+    and tx.allowed_http_versions must now be wrapped in pipes.
+  * Detect command evasions using uninitialized variable suffixes
+    ($u).
+  * Block UA of php2shell PoC and bots; block output of phpinfo().
+  * Detect session_destroy error messages (rule 953100).
+  * Detect more MySQL/MariaDB error messages in response body.
+  * Block files with .lock extension and WS FTP log files.
+  * Block user-agent header containing literal 'useragent'.
+  * Fix false positives in rules 932260, 932180, 953100, 932120.
+- Changes from 4.30.0:
+  * Inspect REQUEST_FILENAME in RCE (932) rules to close
+    path-based command injection bypass (GHSA-575j-qr6p-9763).
+  * Lowercase charset parameter to prevent mixed-case allow-list
+    bypass (rule 920480, GHSA-89h9-2j8h-9gp2).
+  * Collect every _charset_ value so secondary values cannot
+    shadow disallowed charsets (922100, GHSA-qmx4-jfcv-fgww).
+  * Close trailing-slash bypass of upload extension check
+    (V29-260924).
+  * Detect Active Directory DS command-line tools (rule 932380).
+  * Detect Velocity and FreeMarker directive syntax (rule 934200).
+  * Detect common selinux command usage.
+  * Add .claude to restricted files; add Mozilla/6.0 scanner UA.
+  * Allow application/*+json and AWS JSON content types by default.
+
+-------------------------------------------------------------------
 Fri Aug 28 08:40:48 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - version update to 4.29.0
