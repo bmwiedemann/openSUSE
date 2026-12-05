@@ -1,4 +1,123 @@
 -------------------------------------------------------------------
+Sat Dec  5 14:27:32 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 4.3.2
+  - Incompatible changes
+    - Worker heartbeats: a worker that loses heartbeats is now
+      terminated by default. heartbeats_loss_max defaults to 12, so
+      with the default interval the worker gets SIGTERM after about
+      4 minutes. Set it to 0 to turn this off
+    - Strict HTTP framing: the HTTP parser refuses ambiguous
+      framing. This covers a repeated (even equal), empty, split or
+      continued Content-Length, Transfer-Encoding together with
+      Content-Length, a request coding list that does not end in
+      chunked, and a second Transfer-Encoding after chunked. It
+      accepts only HTTP/1.x with one-digit versions and three-digit
+      status codes. It refuses control bytes in header values and
+      reason phrases, malformed chunk sizes and URLs over 64K. Map
+      and lua_http fetches now fail on such replies
+    - HTTP methods: lua_http raises an error on an unknown, legacy
+      or non-string method instead of sending POST or GET. The
+      check commands (GET and POST) and the controller answer any
+      other method with 405 and an Allow field. The proxy forwards
+      the client's method to backends and refuses request URLs that
+      do not parse
+  - Features
+    - RBL: a new BSNREP From domain reputation rule for
+      dnsbl.bsnsoft-hostings.de, disabled by default. Its good
+      classes score only through composites with DMARC_POLICY_ALLOW
+  - Bug fixes
+    - Critical: rspamd ignores bytes after a completed HTTP
+      message. Before this, two requests in one segment made rspamd
+      read freed memory. The HTTP parser now reads the body of a
+      message with an Upgrade header. Before this, scans ran on an
+      empty body, and map and lua_http fetches returned nothing
+    - HTTP parser and client: methods are matched by exact
+      position, and URLs with a scheme but no host fail. Both used
+      to allow out-of-bounds reads before authentication. The
+      parser reads the body of a CONNECT request and completes 1xx
+      and 304 replies at the end of the headers. It applies
+      Content-Length and Transfer-Encoding values that start on a
+      continuation line and keeps folds as whitespace. Outgoing
+      messages send Host first. They send Content-Length only with
+      a body or for POST, PUT, PATCH and QUERY (RFC 9110), and
+      control bytes in headers and reason phrases become spaces.
+      The QUERY method is supported. rspamc no longer crashes on a
+      reply without a reason phrase, and it reports only the final
+      reason after 100 Continue
+    - Proxy: query arguments are copied verbatim when Shm and File
+      are stripped, and decoded keys are cut at NUL. Before this,
+      an encoded value could become a real Shm argument or a line
+      break at the backend. Hop-by-hop Upgrade, HTTP2-Settings,
+      Proxy-Connection, TE and Trailer headers are no longer
+      forwarded, and Transfer-Encoding from backends is no longer
+      relayed
+    - Lua coroutines: a coroutine symbol keeps its state per call.
+      Before this, two tasks suspended in one symbol crashed the
+      worker. Callbacks run on pool threads, so a collected or
+      suspended coroutine no longer crashes the worker. This covers
+      maps, pool destructors, expressions, upstream watchers,
+      spawned processes, spf, dkim, udp, fuzzy requests, control
+      handlers and plain symbols. Sync DNS, HTTP, TCP and Redis
+      calls outside a suspendable coroutine raise an error. Before
+      this, they caused NULL dereferences, aborts or yields of
+      another coroutine. Coroutines waiting in sync HTTP, TCP,
+      Redis and sleep calls wake when their task ends or the
+      connection closes, and each sync operation holds the task. A
+      TCP, UDP, HTTP or Redis request or coroutine symbol cancelled
+      by a task timeout gives its symbol back, so dependent symbols
+      are no longer skipped. A periodic is planned again after a
+      Lua error and never starts while its previous run is
+      suspended. task:add_timer is refused on a finishing task. A
+      DNS callback runs before its session event is removed
+    - Lua API: lua_redis takes one reply per sync command, so
+      SUBSCRIBE no longer makes exec() hang. It releases a command
+      on its reply; add_cmd without exec used to hold the task
+      until its timeout. lua_http returns a copy of opaque_body in
+      sync requests and calls the callback once on a failed send.
+      It also reports the real error of a failed start. A numeric
+      symbol result is used as its weight; 0.5 used to insert
+      nothing and 2.7 became 2. Results of wrong types are skipped
+      instead of killing the worker. Refused arguments release
+      their references, errors and objects; add_map without a url
+      used to abort rspamd. Leaks are fixed in dns, http, kann, map
+      and udp calls
+    - Config lifetime and tools: a task releases its config after
+      its pool, and task:set_cfg holds a reference, so the live
+      config can no longer be freed. load_rspamd_config in lua_util
+      returns the config on success and keeps the caller's
+      rspamd_config global. add_periodic raises an error on a
+      config without a thread pool, and coro symbols run there as
+      plain ones; both used to crash. lua_worker gives each control
+      command its own session and id and releases a replaced
+      handler. rspamadm reads Lua results while the thread is held
+      and fails code suspended without a session. statconvert
+      checks Redis replies, and fuzzyconvert is fixed. Statistics
+      refuse a Redis backend or learn cache whose Lua init fails,
+      where every message used to fail. Learning goes on when the
+      cache check fails
+    - PDF: font, cmap and content stream caches stay out of parsed
+      dictionaries. Before this, a file with 150 fonts held a
+      worker until it was killed, and an inline font could stop
+      text extraction. Objects are told apart from inline
+      dictionaries with dict, major or stream keys; JavaScript and
+      launch actions used to be missed. /Predictor is found in
+      referenced and per-filter /DecodeParms. Only escaped letters
+      and digits in names count as obfuscation, so font names such
+      as /Identity#2DH no longer give PDF_SUSPICIOUS
+    - Modules: dkim adds the final CRLF to the relaxed body hash of
+      a body that ends in spaces without a line break. reputation
+      applies exclusion_map to all selectors and checks generic
+      exclusions before the backend lookup. Before this, the map
+      was ignored or broke the ip, dkim and url rules. rbl no
+      longer registers a return code named after the rule twice
+      with symbols_prefixes. ratelimit passes the bucket expire to
+      Redis as an integer; with Lua 5.3+, expire = 2d used to fail
+      every check and update. forged_recipients trims Delivered-To
+      in linear time, where a run of spaces used to take seconds of
+      CPU
+
+-------------------------------------------------------------------
 Sun Nov 22 20:51:20 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 4.3.1
