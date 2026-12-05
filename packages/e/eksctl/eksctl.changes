@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Fri Dec 04 17:11:57 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.233.0:
+  * Features
+    - Add IAM Workload Identity support to pod identity
+      associations (#8938)
+    - Add support for AmazonLinux2027 (#8920)
+  * Maintenance
+    - Stop publishing to the weaveworks/homebrew-tap Homebrew tap.
+      Install from the AWS tap instead (#8943)
+  * Dependencies
+    - Build(deps): Bump the kubernetes group across 1 directory
+      with 11 updates (#8935)
+    - Build(deps): Bump the aws-sdk group with 18 updates (#8934)
+    - Build(deps): Bump the actions-minor-patch group with 7
+      updates (#8933)
+    - Build(deps): Bump github.com/onsi/ginkgo/v2 from 2.33.1 to
+      2.34.0 in the test-tooling group (#8932)
+
+-------------------------------------------------------------------
 Fri Nov 20 05:38:28 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.232.0:
