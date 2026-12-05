@@ -27,7 +27,7 @@
 %bcond_with uim
 %endif
 Name:           mlterm
-Version:        3.9.5
+Version:        3.9.6
 Release:        0
 Summary:        Multilingual Terminal Emulator for X and Wayland
 License:        BSD-3-Clause

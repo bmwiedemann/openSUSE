@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Fri Dec  4 16:50:53 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to version 3.9.6:
+  * Support KMSDRM in linux framebuffer.
+  * Add --igncsi/ignored_csi_list option.
+  * Add --decscusr/allow_decscusr option.
+  * Add --cursor/cursor_style option.
+  * Enable --imcolor/im_cursor_color option by default.
+  * Security fixes: GHSA-hm5h-prh4-xcxv, GHSA-f28h-6h59-mm6f.
+  * Check NumLock state in starting mlterm-fb on linux.
+  * Fix copying and pasting text longer than 4096 characters.
+  * Fix cursor position in preediting text.
+  * Fix delaying connection to fcitx server.
+  * Various bug fixes (gh#arakiken/mlterm#74,
+    gh#arakiken/mlterm#171, gh#arakiken/mlterm#176,
+    gh#arakiken/mlterm#177, gh#arakiken/mlterm#180,
+    gh#arakiken/mlterm#184).
+
+-------------------------------------------------------------------
 Fri Aug 28 10:45:54 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - version update to 3.9.5

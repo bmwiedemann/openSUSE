@@ -904,4 +904,12 @@
     <comment>version update to 3.9.5</comment>
     <requestid>1374344</requestid>
   </revision>
+  <revision rev="60" vrev="1">
+    <srcmd5>06767426983d3a6ed8511bd767f2412c</srcmd5>
+    <version>3.9.6</version>
+    <time>1796494233</time>
+    <user>dimstar_suse</user>
+    <comment>GHSA-f28h-6h59-mm6f, GHSA-hm5h-prh4-xcxv</comment>
+    <requestid>1403120</requestid>
+  </revision>
 </revisionlist>
