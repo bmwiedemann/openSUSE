@@ -1347,4 +1347,17 @@
 </comment>
     <requestid>1398835</requestid>
   </revision>
+  <revision rev="105" vrev="1">
+    <srcmd5>f659007103e19f1e715052bfb60fa80a</srcmd5>
+    <version>2.74.2</version>
+    <time>1796494268</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 2.74.2:
+  - Fixes
+    * fix: Make push command push unconditionally
+    * fix: Don't create source dir if it doesn't already exist in chezmoi git command
+    * fix: Handle BusyBox-based distros in install script
+</comment>
+    <requestid>1403119</requestid>
+  </revision>
 </revisionlist>
