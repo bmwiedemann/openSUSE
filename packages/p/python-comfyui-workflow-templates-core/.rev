@@ -439,4 +439,13 @@ checksums. Data only, no code or dependency change.</comment>
 - Stage with sr#1402621 (json) and sr#1402622 (media-assets-03).</comment>
     <requestid>1402623</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>d8514f048220495ccf6310b919b630a1</srcmd5>
+    <version>0.3.415</version>
+    <time>1796494194</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-core to 0.3.415: manifest grows 738-&gt;750, json floor raised to 0.1.150.
+- Needs sr#1403026 (python-comfyui-workflow-templates-json 0.1.150) first.</comment>
+    <requestid>1403034</requestid>
+  </revision>
 </revisionlist>

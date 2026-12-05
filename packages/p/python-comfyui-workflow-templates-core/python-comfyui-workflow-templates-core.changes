@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec  3 20:45:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.415 (manifest grows 738 to 750 entries):
+  * Adds 12 entries, all owned by the media-assets-03 bundle:
+    three BFL FLUX 3.1 (image, edit, bounding boxes), two
+    FishAudio (S3 Pro text-to-speech, Transcribe 2 Pro), Flux
+    video upscale, LTX video compositing, two OpenAI GPT Image
+    2.6 (Flare GIF, Sunburst SVG), two Pruna P Video 2 Pro
+    (avatar, reference) and Seedance 2.5 blockout-to-video
+  * Refreshes 4 existing templates (two Bria, Anima
+    inpainting, MOSS color depth) and the 15 search indexes
+  * Raise the json floor to >= 0.1.150: the 12 new template
+    JSONs ship only there (hash-verified; the refreshed index
+    hashes are rewritten when the json sdist is built and
+    match no published build)
+- No code change: loader.py is byte-identical and the sdist
+  still declares no runtime requirements
+- The 12 new previews live in media-assets-03 past the
+  packaged 0.1.7, so those entries stay preview-less until
+  that separately-maintained bundle updates; no new Requires
+  is added rather than made unresolvable
+
+-------------------------------------------------------------------
 Wed Dec  2 09:10:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.3.414 (manifest grows 716 to 738 entries,
