@@ -264,4 +264,13 @@
     <comment>Switch to tar.xz post git scm move</comment>
     <requestid>1342988</requestid>
   </revision>
+  <revision rev="32" vrev="3">
+    <srcmd5>35ce4402892e128f548ac0b68bed1659</srcmd5>
+    <version>1.8.3</version>
+    <time>1796494158</time>
+    <user>dimstar_suse</user>
+    <comment>- Enable the upstream unit tests: build with -D tests=true and run
+  them under xvfb-run with meson test. Add xvfb-run BuildRequires.</comment>
+    <requestid>1402746</requestid>
+  </revision>
 </revisionlist>

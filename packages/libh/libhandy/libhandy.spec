@@ -33,6 +33,7 @@ Source0:        %{name}-%{version}.tar.xz
 BuildRequires:  meson >= 0.49.0
 BuildRequires:  pkgconfig
 BuildRequires:  vala
+BuildRequires:  xvfb-run
 %if 0%{?with_glade}
 BuildRequires:  pkgconfig(gladeui-2.0)
 %endif
@@ -98,7 +99,7 @@ libhandy widgets in Glade.
 	-D introspection=enabled \
 	-D vapi=true \
 	-D gtk_doc=true \
-	-D tests=false \
+	-D tests=true \
 	-D examples=false \
 	-D glade_catalog=%{?with_glade:enabled}%{?!with_glade:disabled} \
 	%{nil}
@@ -107,6 +108,10 @@ libhandy widgets in Glade.
 %install
 %meson_install
 %find_lang %{name}
+
+%check
+export NO_AT_BRIDGE=1
+xvfb-run -a %{__meson} test -C %{_vpath_builddir} %{?_smp_mflags} --print-errorlogs
 
 %ldconfig_scriptlets -n %{shlib}
 

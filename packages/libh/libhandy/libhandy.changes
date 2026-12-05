@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  2 21:17:14 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: build with -D tests=true and run
+  them under xvfb-run with meson test. Add xvfb-run BuildRequires.
+
+-------------------------------------------------------------------
 Fri Mar 20 16:12:39 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Migrate to xz compression and manual service run
