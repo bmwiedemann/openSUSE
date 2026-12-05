@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Fri Dec 04 22:11:14 UTC 2026 - Alexey Kolos <lioli7k@gmail.com>
+
+- Update to version 0.27.3
+- Fixes:
+  * Logic bug when setting __LOAD_PROFILE__
+  * Better info on forked systemctl
+  * Work around foreground request issues
+  * Hide printf errors trying to write into closed descriptors when session is being terminated
+  * Kmscon handling is needed in both kms and fb modes
+  * Guard kmscon DRM master handling
+
+-------------------------------------------------------------------
 Mon Nov 09 23:04:17 UTC 2026 - Alexey Kolos <lioli7k@gmail.com>
 
 - Update to version 0.27.2
