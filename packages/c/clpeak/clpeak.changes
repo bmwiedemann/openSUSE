@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec  5 08:55:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.1.1:
+  * LiteRT backend: detect the GPU backend from the compiled
+    model's tensor buffer requirements instead of scraping
+    LiteRT log lines, which could mislabel WebGPU and Vulkan
+    accelerators as OpenCL and bypass WebGPU-specific guards.
+  * LiteRT backend: tighten the runtime-loaded library check
+    and clean up GPU backend detection.
+
+-------------------------------------------------------------------
 Thu Nov 26 18:06:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.1.0:
@@ -704,4 +715,3 @@ Tue Oct 07 19:52:41 UTC 2014 - mardnh@gmx.de
   + Avoid OsLib setenv. It is not implemented in 4.2.2 Create a jni function to call setenv
   + Remove trailing white-spaces Update README. Android app available
   + Nexus-5 & Moto-G results
-

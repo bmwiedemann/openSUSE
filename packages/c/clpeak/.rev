@@ -368,4 +368,12 @@ license=(&quot;Unlicense&quot;), stale for every version since 2023 and not foll
     <comment>Update clpeak to 3.1.0: new WebGPU backend on dlopened webgpu.h runtime, app and mobile build changes only otherwise.</comment>
     <requestid>1400963</requestid>
   </revision>
+  <revision rev="27" vrev="1">
+    <srcmd5>d9777acb3426f97530900bdeb8f06ac0</srcmd5>
+    <version>3.1.1</version>
+    <time>1796494291</time>
+    <user>dimstar_suse</user>
+    <comment>Update clpeak to 3.1.1 (LiteRT GPU backend detection fixes)</comment>
+    <requestid>1403223</requestid>
+  </revision>
 </revisionlist>
