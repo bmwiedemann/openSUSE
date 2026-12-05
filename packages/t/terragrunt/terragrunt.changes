@@ -1,4 +1,90 @@
 -------------------------------------------------------------------
+Fri Dec 04 17:27:42 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.2.4:
+  Large update with lots of features, please check the release
+  notes for descriptions and examples
+  https://github.com/gruntwork-io/terragrunt/releases/tag/v1.2.4
+  * Features
+    - feat: Adding mcp command fs-rw capability in #7451
+    - feat: Extending tips for reads in #7452
+    - feat(outputs-block): add nullable outputs and fix hcl
+      validate checks in #7401
+    - feat: add commands variable behind commands-variable
+      experiment in #7423
+    - feat: Adding variables-block size tip in #7453
+    - feat: Adding to_slash and from_slash HCL functions behind the
+      slash-fns experiment in #7466
+    - feat: Adding hcl validate --outputs-mocked check for
+      dependency outputs in #7465
+    - feat: Adding support for declared values blocks in scaffold
+      in #7464
+    - feat: Adding values validation block in #7468
+    - feat(outputs-block): add output types, per-output mock
+      strategy and stack units in #7428
+  * Bug Fixes
+    - fix: Matching OpenTofu for Azure OIDC token sources in #7446
+    - fix(config): log locals decode errors in the path.download
+      check in #7437
+    - fix: Addressing no-dot-terragrunt-cache stabilization
+      criteria in #7421
+    - fix: Addressing otel-logs stabilization criteria in #7429
+    - fix: Fixing engine TRACEPARENT in #7462
+    - fix: Fixing zip symlink chain escape in #7463
+    - fix: Keeping a Git expression boundary when another filter is
+      present in #7502
+    - fix: Using the OpenTofu sensitive mark in diagnostic
+      expression values in #7507
+    - fix: Treating -detailed-exitcode=true like -detailed-exitcode
+      in #7508
+    - fix: Deep merging feature blocks with scalar defaults in
+      #7509
+    - fix: Fixing BubbleTea tests on Windows in #7525
+  * Refactors
+    - refactor(telemetry): enable otel-logs with a WithLogs option
+      in #7455
+  * Documentation
+    - docs: clean up released version gates for v1.2.3 in #7435
+    - docs: Linking feedback discussions for auth-provider-cache,
+      empty-dependency-outputs, and values-block in #7443
+    - docs: Checking off checkboxes for experiments in #7438
+    - docs: Ticking remaining criteria for graduated experiments in
+      #7439
+    - docs: Retargeting v1.3.0 docs and changelog entries to v1.2.4
+      in #7459
+  * Tests
+    - test: Adding offline cache suite that runs Terragrunt with no
+      network in #7467
+    - test: Removing serial pins from stack generation tests and
+      adding a parallel generation race test in #7469
+    - test: Replacing TestRunAllFail with an in-memory feature flag
+      test in #7513
+  * Chores
+    - chore: Adding odgrim as a CODEOWNER in #7436
+    - chore: Fixing release asset verification display in #7432
+    - chore: Linking the compared commits in the benchmark summary
+      in #7431
+    - chore: azure fixes in #7449
+    - chore: Notify on fuzz failures in #7457
+    - chore: Adding stack generate benchmark in #7456
+    - chore: Hiding autoinclude values in the variables-block tip
+      in #7458
+    - chore(deps): bump jdx/mise-action from 5.2.6 to 5.2.9 in
+      #7424
+    - chore(deps): bump the go-dependencies group with 10 updates
+      in #7425
+    - chore(deps): bump the js-dependencies group across 1
+      directory with 5 updates in #7426
+    - chore: Updating dependabot so it's monthly in #7470
+    - chore: offline-cas criteria addressed in #7503
+    - chore(deps): bump sigstore/cosign-installer from 4.1.3 to
+      4.1.4 in #7474
+    - chore(deps): bump the go-dependencies group with 12 updates
+      in #7477
+    - chore(deps): bump DavidAnson/markdownlint-cli2-action in
+      #7475
+
+-------------------------------------------------------------------
 Sat Nov 28 13:46:39 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.2.3:
