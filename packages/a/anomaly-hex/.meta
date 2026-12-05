@@ -3,5 +3,6 @@
   <description>Hex is local-first voice dictation by Anomaly: hold a key, speak, and it
 types. Recognition runs on the device, with optional voice commands on
 Linux. Speech models download on first run; none ship in this package.</description>
+  <devel project="science:machinelearning" package="anomaly-hex"/>
   <url>https://github.com/anomalyco/hex</url>
 </package>

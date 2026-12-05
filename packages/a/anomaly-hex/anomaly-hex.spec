@@ -17,13 +17,14 @@
 
 
 Name:           anomaly-hex
-Version:        3.5.2
+Version:        3.6.0
 Release:        0
 Summary:        Local voice dictation
 # Legal-Review-Notice: upstream is MIT; the binary statically links the
-# vendored Rust dependencies, re-derived on the 3.5.2 vendor.
+# vendored Rust dependencies, re-derived on the 3.6.0 vendor.
 # - MPL-2.0: symphonia 0.5.5 and its codec/format/metadata siblings
 #   (via rodio), opuscule 0.2.2, option-ext 0.2.0 (via dirs).
+# - MPL-2.0: spellbook 0.4.2, via rune's mandatory rune-spell dep.
 # - CDLA-Permissive-2.0: webpki-root-certs 1.0.10, Mozilla root data
 #   embedded through ureq's TLS stack; no GPL/LGPL/AGPL in the graph.
 # - MPL-2.0 section 3.2 is satisfied: vendor.tar.zst ships in the src.rpm.

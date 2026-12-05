@@ -7,4 +7,12 @@
     <comment>New package anomaly-hex 3.5.2: local-first voice dictation, on-device recognition.</comment>
     <requestid>1401666</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>549cacd82d4573b89b0bbb54df655b3a</srcmd5>
+    <version>3.6.0</version>
+    <time>1796494280</time>
+    <user>dimstar_suse</user>
+    <comment>Update anomaly-hex to 3.6.0: Cleanup graduates out of Labs, Mandarin-English ASR, CJK support, faster paste.</comment>
+    <requestid>1403179</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec  4 15:27:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.6.0:
+  * Cleanup graduates out of Labs and turns on by default with a
+    new on-device Span-CRF model, 24-hour clock formatting and
+    paired spoken quotes.
+  * Languages: Mandarin-English code-switching (Qwen3-ASR 1.7B),
+    Simplified/Traditional conversion, CJK spacing, Turkish UI,
+    MCP server docs and HF_ENDPOINT mirrors.
+  * Audio: faster paste, pause-chunk pre-encoding, Bluetooth mic
+    release while idle, flat multi-hour meeting CPU/RAM, and Linux
+    AirPods direct capture (Labs).
+  * Fixes: echo-suppression lag detection, silence detection,
+    trailing-silence truncation, clock-time misreads, vocab caps,
+    SHA-256 receipts for cleanup upgrades; daemons quit with the
+    Linux session.
+- Re-vendor for 3.6.0 (transcribe.cpp 762cd9f9, new
+  ferrous-opencc, tract-onnx, rustfft, zeroize); wasm/libc.a strip
+  and rune-kit no-syntax patch re-applied unchanged.
+- Legal-Review-Notice re-derived on the 3.6.0 vendor (adds MPL-2.0
+  spellbook 0.4.2 via rune-spell); License tag unchanged.
+
+-------------------------------------------------------------------
 Mon Nov 30 13:48:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package of Hex 3.5.2, local-first voice dictation
@@ -17,5 +40,3 @@ Mon Nov 30 13:48:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 - ExcludeArch riscv64: upstream updater/linux.rs defines its
   TARGET download constants for known triples only (upstream
   portability gap, not spec-fixable).
-
-
