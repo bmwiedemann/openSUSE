@@ -28,6 +28,9 @@ URL:            https://www.librdf.org/%{name}/
 Source0:        https://download.librdf.org/source/%{name}-%{version}.tar.gz
 Source99:       baselibs.conf
 Patch0:         rasqal-0.9.33-pcre2.patch
+%if 0%{?suse_version} > 1500
+Patch1:         rasqal-0.9.33-raptor2-stringbuffer.patch
+%endif
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  bison
@@ -93,6 +96,11 @@ autoreconf -fiv
 %install
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
+
+%check
+%if 0%{?suse_version} > 1500
+%make_build check
+%endif
 
 %ldconfig_scriptlets -n lib%{name}%{sonum}
 

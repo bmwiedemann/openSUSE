@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  2 03:24:20 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- add rasqal-0.9.33-raptor2-stringbuffer.patch:
+  * adapt to API contract change from CVE-2025-71436 (bsc#1286364)
+    so string literals and GROUP_CONCAT work again.
+- Enable the upstream test suite with %make_build check on
+  suse_version > 1500.
+
+-------------------------------------------------------------------
 Sun Nov 15 21:08:41 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - spec cleanups

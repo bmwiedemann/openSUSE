@@ -265,4 +265,16 @@
 - remove unneeded static libraries and libtool archives.</comment>
     <requestid>1397798</requestid>
   </revision>
+  <revision rev="35" vrev="5">
+    <srcmd5>aa4e47cf68fcdd8bc08f2de890f2cc5d</srcmd5>
+    <version>0.9.33</version>
+    <time>1796494181</time>
+    <user>dimstar_suse</user>
+    <comment>- add rasqal-0.9.33-raptor2-stringbuffer.patch:
+  * adapt to API contract change from CVE-2025-71436 (bsc#1286364)
+    so string literals and GROUP_CONCAT work again.
+- Enable the upstream test suite with %make_build check on
+  suse_version &gt; 1500.</comment>
+    <requestid>1402966</requestid>
+  </revision>
 </revisionlist>

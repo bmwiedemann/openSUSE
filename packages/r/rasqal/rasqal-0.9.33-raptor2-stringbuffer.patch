@@ -1,0 +1,96 @@
+Fix raptor2 stringbuffer size arguments
+
+raptor2 2.0.16 with the CVE-2025-71436 (bsc#1286364) fix now requires
+raptor_stringbuffer_copy_to_string() to receive the full buffer size
+including the NUL terminator. rasqal passed the content length, so the
+copy failed and the caller got an empty or NULL result.
+
+Pass len + 1 at every call site. This fixes SPARQL string literals, the
+algebra test utility and GROUP_CONCAT.
+
+The same change should go upstream.
+
+--- rasqal-0.9.33.orig/src/rasqal_expr_strings.c
++++ rasqal-0.9.33/src/rasqal_expr_strings.c
+@@ -671,7 +671,7 @@
+   if(!result_str)
+     goto failed;
+   
+-  if(raptor_stringbuffer_copy_to_string(sb, result_str, len))
++  if(raptor_stringbuffer_copy_to_string(sb, result_str, len + 1))
+     goto failed;
+   
+   raptor_free_stringbuffer(sb);
+--- rasqal-0.9.33.orig/src/rasqal_rowsource_aggregation.c
++++ rasqal-0.9.33/src/rasqal_rowsource_aggregation.c
+@@ -364,7 +364,7 @@
+     if(!str)
+       return NULL;
+     
+-    if(raptor_stringbuffer_copy_to_string(b->sb, str, len)) {
++    if(raptor_stringbuffer_copy_to_string(b->sb, str, len + 1)) {
+       RASQAL_FREE(char*, str);
+       return NULL;
+     }
+--- rasqal-0.9.33.orig/src/sparql_lexer.c
++++ rasqal-0.9.33/src/sparql_lexer.c
+@@ -2672,7 +2672,7 @@
+                     YY_REPORT_ERROR_EOF("Out of memory");
+ 
+                   raptor_stringbuffer_copy_to_string(rqe->sb,
+-                                                     RASQAL_GOOD_CAST(unsigned char*, yylval->name), len);
++                                                     RASQAL_GOOD_CAST(unsigned char*, yylval->name), len + 1);
+                   yylval->name[len] = '\0';
+ 
+                   raptor_free_stringbuffer(rqe->sb);
+@@ -2739,7 +2739,7 @@
+                   if(!yylval->name)
+                     YY_REPORT_ERROR_EOF("Out of memory");
+ 
+-                  raptor_stringbuffer_copy_to_string(rqe->sb, RASQAL_GOOD_CAST(unsigned char*, yylval->name), len);
++                  raptor_stringbuffer_copy_to_string(rqe->sb, RASQAL_GOOD_CAST(unsigned char*, yylval->name), len + 1);
+                   yylval->name[len] = '\0';
+ 
+                   raptor_free_stringbuffer(rqe->sb);
+--- rasqal-0.9.33.orig/src/sparql_lexer.l
++++ rasqal-0.9.33/src/sparql_lexer.l
+@@ -566,7 +566,7 @@
+                     YY_REPORT_ERROR_EOF("Out of memory");
+ 
+                   raptor_stringbuffer_copy_to_string(rqe->sb,
+-                                                     RASQAL_GOOD_CAST(unsigned char*, yylval->name), len);
++                                                     RASQAL_GOOD_CAST(unsigned char*, yylval->name), len + 1);
+                   yylval->name[len] = '\0';
+ 
+                   raptor_free_stringbuffer(rqe->sb);
+@@ -620,7 +620,7 @@
+                   if(!yylval->name)
+                     YY_REPORT_ERROR_EOF("Out of memory");
+ 
+-                  raptor_stringbuffer_copy_to_string(rqe->sb, RASQAL_GOOD_CAST(unsigned char*, yylval->name), len);
++                  raptor_stringbuffer_copy_to_string(rqe->sb, RASQAL_GOOD_CAST(unsigned char*, yylval->name), len + 1);
+                   yylval->name[len] = '\0';
+ 
+                   raptor_free_stringbuffer(rqe->sb);
+--- rasqal-0.9.33.orig/tests/algebra/convert_graph_pattern.c
++++ rasqal-0.9.33/tests/algebra/convert_graph_pattern.c
+@@ -97,7 +97,7 @@
+   
+   len=raptor_stringbuffer_length(sb);
+   string=(unsigned char*)malloc(len+1);
+-  raptor_stringbuffer_copy_to_string(sb, (unsigned char*)string, len);
++  raptor_stringbuffer_copy_to_string(sb, (unsigned char*)string, len + 1);
+ 
+   tidy:
+   if(sb)
+--- rasqal-0.9.33.orig/utils/read_files.c
++++ rasqal-0.9.33/utils/read_files.c
+@@ -105,7 +105,7 @@
+   
+   string = (unsigned char*)rasqal_alloc_memory(len + 1);
+   if(string) {
+-    raptor_stringbuffer_copy_to_string(sb, string, len);
++    raptor_stringbuffer_copy_to_string(sb, string, len + 1);
+     if(len_p)
+       *len_p = len;
+   }
