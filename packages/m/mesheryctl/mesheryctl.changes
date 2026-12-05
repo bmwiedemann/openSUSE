@@ -1,4 +1,238 @@
 -------------------------------------------------------------------
+Sat Dec  5 14:29:23 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 1.0.86:
+  * General
+    - feat(server): add Content-Security-Policy header to UI
+      responses (#25036)
+    - fix(server): validate component schemas with kin-openapi
+      instead of qri-io/jsonschema (#24949)
+    - fix(mesheryctl): validate token provider against active
+      context (#25033)
+    - [Server] Guard nil handler, logger, and request body in
+      ServerEventConfiguration handlers (#25020)
+    - [Server] Reject nil user UUID and guard logger in user
+      handlers (#24240)
+    - [UI] Remove 14 stale Relay-generated .graphql.js artifacts
+      (#24986)
+    - [Server] Reject nil registrationId and guard nil dependencies
+      in CancelConnectionRegister (#24984)
+    - fix(server): guard nil pointers and errors in
+      getMeshModelSummary (Fixes #24917) (#24973)
+    - fix(relationships): trim whitespace-padded model name in
+      relationship view (#24967)
+    - [mesheryctl] Reject null environment list responses in
+      structured output (#24933)
+    - fix(mesheryctl): reject empty or whitespace-only argument in
+      connection view (#24962)
+    - [Server] Query MeshSync tables and guard nil DB/logger in
+      getTelemetryComps (#24957)
+    - [Server] Reject nil organization UUID and guard logger in
+      GetUsersKeys (#24121)
+    - [UI] Restore Sistent formatters in dashboard resource detail
+      view (#24885)
+    - [Docs] Fix stale image paths and escaped quotes in Image
+      Handling guide (#24945)
+    - fix(ui): normalize audit paths across platforms (#24905)
+    - fix(server): fix races, NATS leaks, and nil safety in
+      SubscribeToBroker (#24888)
+    - Docs/fix integration tests table light mode (#24922)
+    - [Server] Reject nil and zero UUIDs in requirePathUUID helper
+      (#24073)
+    - [Server] Validate path UUIDs, handle not found, and propagate
+      status codes in schedule handlers (#23952)
+    - [UI] Migrate Playwright E2E suite, page objects, and config
+      to TypeScript (#24900)
+    - [Server] Handle missing metadata, empty cluster IDs, and nil
+      DB in SelectivelyFetchNamespaces (#24890)
+    - fix(mesheryctl): respect --all=false in context view (#24896)
+    - fix(server): prevent data race and schema pollution in
+      component validation (#24531) (#24533)
+    - fix(server): guard nil ContainerStatus.Started in
+      GetDataPlaneState (#24745)
+    - [Server] Require matching exec cluster extension in
+      trusted-context exemption (#24369)
+    - [Docs] Fix broken historical release links in ROADMAP.md
+      (#24731)
+    - docs: fix README installation links and heading formatting
+      (#24726)
+    - [Docs] Fix invalid README markup and accessibility (#24720)
+  * Meshery CLI
+    - fix(mesheryctl): consolidate perf apply parameter resolution
+      and validation (#22876)
+    - docs(mesheryctl): remove unsupported meshery target from
+      registry publish help text and examples (#23402)
+    - fix(mesheryctl): prevent panic on empty perf subcommand
+      (#24375)
+    - fix(mesheryctl): validate model import sources (#24839)
+    - docs(mesheryctl): update adapter command help text,
+      documentation URL, and examples (#23199)
+    - [mesheryctl] Enforce exact argument validation in system
+      status (#23397)
+    - fix(mesheryctl): honor absolute registry generate output
+      paths (#24847)
+    - [mesheryctl] Enforce exact argument validation in system
+      config subcommands (#24390)
+    - feat(mesheryctl): add registry init command to scaffold model
+      sources (#24543)
+    - [mesheryctl] Prevent nil pointer panic and naked type
+      assertions in relationship generate (#24727)
+    - [mesheryctl] Match performance profile names exactly in perf
+      apply and perf result (#24769)
+    - fix(mesheryctl): accept Local auth when the context has no
+      provider set (#24757)
+    - [mesheryctl] Preserve server error and prevent panic in perf
+      profile (#22785)
+    - refactor(pattern): use MeshKit map converters (#24701)
+    - fix(mesheryctl): reject whitespace-only token names (#24722)
+    - [mesheryctl] Prevent nil pointer dereference and silent
+      success in registry generate (#24200)
+    - [mesheryctl] Enforce structured MeshKit argument validation
+      in filter delete (#24669)
+    - feat(mesheryctl): add structured environment list output
+      (#24675)
+    - fix(mesheryctl): improve design view argument validation
+      (#24632)
+    - fix(mesheryctl): reject blank workspace view arguments and
+      trim input (#24523)
+  * Maintenance
+    - [CI] Migrate integration test mesh configuration to Registry
+      identifier (#21665)
+    - [CI] Fix malformed release-ver condition in multi-platform
+      workflow (#24774)
+    - [CI] Fix spreadsheet_uri override, commit_author, and run
+      link in generate_keys workflow (#24833)
+    - [CI] Remove invalid queue key from concurrency block in
+      publish-allure-report workflow (#24834)
+    - [mesheryctl] Enforce exact argument validation in system
+      config subcommands (#24390)
+    - test(ui): add Playwright E2E tests for the Dashboard (#24746)
+  * Documentation
+    - [Docs] Remove retired GraphQL subscriptions and removed
+      queries from reference (#24794)
+    - fix(mesheryctl): consolidate perf apply parameter resolution
+      and validation (#22876)
+    - docs(mesheryctl): remove unsupported meshery target from
+      registry publish help text and examples (#23402)
+    - [Docs] Add missing alt attributes in compatibility matrix
+      shortcodes (#24788)
+    - [Docs] Fix broken links, typos, and phrasing in
+      build-and-release guide (#24775)
+    - [Docs] Add troubleshooting guidance for no-mistakes quality
+      gate pitfalls (#24881)
+    - [Docs] Fix the Network Policy Playground link in the
+      relationships shortcode (#24872)
+    - [Docs] Add cert-manager certificate guidance to production
+      security hardening (#24814)
+    - [Docs] Mention WSL 2 requirement for Docker Desktop on
+      Windows (#24865)
+    - [Docs] Fix dark mode logo switching for model component
+      badges (#23832)
+    - [Docs] Clarify spreadsheet credential setup for mesheryctl
+      (#24857)
+    - fix(mesheryctl): validate model import sources (#24839)
+    - [Server] Guard nil provider dereference in
+      DiscoverAction.Execute (#24778)
+    - [Docs] Fix grammar and spacing typos in Environments concept
+      guide (#24838)
+    - [Docs] Add descriptive alt attributes to production and
+      upgrade diagrams (#24832)
+    - fix(server): harden event persistence and SSE streams
+      (#24721)
+    - fix(docs): match light mode hyperlink color to sidebar text
+      color (#24575)
+    - feat(mesheryctl): add registry init command to scaffold model
+      sources (#24543)
+    - [Docs] Quick Start: explain kubeconfig, context, Scoop and
+      out-of-cluster in Quick … (#24567)
+    - docs: fix broken Hugo ref targets in extensibility API and
+      compatibility docs (#24805)
+    - [Docs] Fix misplaced description, extension key, and phrasing
+      in UI extensibility guide (#24793)
+    - [Docs] Fix malformed shortcode closing comment delimiters in
+      shortcode-examples (#24776)
+    - [Docs] Fix stale Hugo ref shortcodes to leaf-bundle pages
+      (#24201)
+    - [Docs] Guard document.currentScript against null in
+      terminal.js (#24786)
+    - [Docs] Add missing alt attributes on integration test table
+      icons (#24787)
+    - [Docs] Fix broken table row in
+      reference/extensibility/_index.md (#24780)
+    - fix: improve event correlation and organization context
+      (#24724)
+    - [Docs] Fix hero logo top spacing on docs homepage (#24603)
+    - [Docs] Fix broken anchor links in Minikube installation and
+      upgrades guides (#24539)
+    - [Docs] Fix typos and phrasing in GraphQL API reference
+      (#24536)
+    - [Docs] Fix broken internal ref links in Logical Concepts and
+      Registry guides (#24554)
+    - [Docs] Guard against null element in terminal inView and
+      handle storage errors in navbar (#24538)
+    - fix(mesheryctl): reject whitespace-only token names (#24722)
+    - [Docs] Standardize raw path cross-references to Hugo ref
+      shortcodes in contributing guides (#24557)
+    - [docs] Make model import animation responsive (#24672)
+    - feat(mesheryctl): add structured environment list output
+      (#24675)
+    - fix(mesheryctl): improve design view argument validation
+      (#24632)
+    - fix(server): preserve MeshSync cache on resync failure and
+      recheck live broker replacement (#24292)
+- update to 1.0.85:
+  * General
+    - [Server] Optimize MeshModel duplicate resolution and guard
+      nil model dereference (#24643)
+    - [Server] Propagate context.Context in pattern planner to
+      prevent goroutine leaks (#24453)
+    - fix(server): return database initialization errors instead of
+      a nil handler (#24597)
+    - [Server] Reject nil UUID and guard logger in connection
+      definition handlers (#24168)
+  * Meshery CLI
+    - feat(mesheryctl): add system signup command for Layer5 Cloud
+      account sign-up (#24666)
+    - [mesheryctl] Enforce exact argument validation in connection
+      delete (#23572)
+    - [mesheryctl] Enforce exact argument validation in system
+      uninstall (#24211)
+    - docs(mesheryctl): update connection command Long description
+      and Examples (#22795)
+    - docs(mesheryctl): update filter command Long description and
+      Examples (#22949)
+    - fix(mesheryctl): validate positional arguments in system
+      logout (#24565)
+    - fix(server): add SSE id framing and Last-Event-ID replay
+      (#24431)
+  * Maintenance
+    - [mesheryctl] Enforce exact argument validation in system
+      uninstall (#24211)
+  * Documentation
+    - feat(mesheryctl): add system signup command for Layer5 Cloud
+      account sign-up (#24666)
+    - [Docs] Use a theme text color for tab labels (#24658)
+    - [Docs] Use solid theme surface color for active tab styles
+      (#24678)
+    - [Docs] Use translucent hex backgrounds for alert-danger and
+      alert-suc… (#24668)
+    - [docs] Correct relationship policy viewing guidance (#24662)
+    - [Docs] Fix grammar and formatting in error conventions guide
+      (#24660)
+    - [Docs] Fix typo and phrasing in contributing models guide
+      (#24659)
+    - [Docs] Update connection creation steps in connections
+      concept page (#24646)
+    - [Docs] Fix grammar typos in General Contribution Flow section
+      on Contributing page (#24642)
+    - fix(server): add SSE id framing and Last-Event-ID replay
+      (#24431)
+    - [Docs] Fix broken relref link to CLI tests in controllers
+      config guide (#24580)
+    - [Docs] Fix bundle ref links and typos in contributing models
+      guides (#24587)
+
+-------------------------------------------------------------------
 Sun Nov 29 11:26:28 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 1.0.84:
