@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Dec  4 09:07:32 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- move license file to the licensedir
+
+-------------------------------------------------------------------
+Tue Dec  1 22:56:35 UTC 2026 - James Fehlig <jfehlig@suse.com>
+
+- Update to 12.10.0
+  - Add all new APIs and constants in libvirt 12.10.0
+
+-------------------------------------------------------------------
 Tue Nov  3 22:32:15 UTC 2026 - James Fehlig <jfehlig@suse.com>
 
 - Update to 12.9.0
@@ -741,7 +752,7 @@ Mon Apr  3 04:45:02 UTC 2017 - jfehlig@suse.com
 - Update to 3.2.0
   - Add all new APIs and constants in libvirt 3.2.0
   - FATE#319684, FATE#321335, FATE#321349
-  
+
 -------------------------------------------------------------------
 Fri Mar  3 15:06:02 UTC 2017 - jfehlig@suse.com
 
@@ -757,7 +768,7 @@ Thu Feb  2 23:37:49 UTC 2017 - jfehlig@suse.com
 - SLE12 SP1 FATEs merged via version updates of the Factory
   libvirt-python package:
   FATE#314466, FATE#314497, FATE#315157, FATE#318383
-  
+
 -------------------------------------------------------------------
 Thu Jan 19 19:04:30 UTC 2017 - jfehlig@suse.com
 

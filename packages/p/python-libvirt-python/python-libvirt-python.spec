@@ -23,7 +23,7 @@
 %{?sle15_python_module_pythons}
 Name:           python-libvirt-python
 URL:            https://libvirt.org/
-Version:        12.9.0
+Version:        12.10.0
 Release:        0
 Summary:        Library providing a virtualization API
 License:        LGPL-2.1-or-later
@@ -72,7 +72,8 @@ export CFLAGS="%{optflags}"
 %pytest_arch
 
 %files %{python_files}
-%doc README COPYING examples/
+%doc README examples/
+%license COPYING
 %{python_sitearch}/libvirt*
 %{python_sitearch}/libvirt_python-%{version}.dist-info
 %pycache_only %{python_sitearch}/__pycache__/libvirt*

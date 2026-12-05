@@ -1196,4 +1196,15 @@ fix a jira reference in the changelog.
   - Add all new APIs and constants in libvirt 12.9.0</comment>
     <requestid>1394812</requestid>
   </revision>
+  <revision rev="109" vrev="1">
+    <srcmd5>8514390577c47841d98aea5c5fcb013b</srcmd5>
+    <version>12.10.0</version>
+    <time>1796494179</time>
+    <user>dimstar_suse</user>
+    <comment>- move license file to the licensedir
+
+- Update to 12.10.0
+  - Add all new APIs and constants in libvirt 12.10.0</comment>
+    <requestid>1402961</requestid>
+  </revision>
 </revisionlist>
