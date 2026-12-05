@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  2 11:37:50 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests with make check, which builds
+  and runs the test/Array allocation checks.
+
+-------------------------------------------------------------------
 Sun Mar  3 03:34:58 UTC 2024 - Stefan Dirsch <sndirsch@suse.com>
 
 - Update to version 1.1.5

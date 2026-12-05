@@ -94,6 +94,9 @@ make %{?_smp_mflags}
 make install DESTDIR="%buildroot"
 rm -f "%buildroot/%_libdir"/*.la
 
+%check
+%make_build check
+
 %post -n %lname -p /sbin/ldconfig
 
 %postun -n %lname -p /sbin/ldconfig

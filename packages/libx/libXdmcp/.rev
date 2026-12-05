@@ -129,4 +129,12 @@
   * gitlab CI: add xz-utils to container for &quot;make distcheck&quot;</comment>
     <requestid>1154347</requestid>
   </revision>
+  <revision rev="13" vrev="2">
+    <srcmd5>6c5d19ad6eeb58336e8d5d5043cecd7a</srcmd5>
+    <version>1.1.5</version>
+    <time>1796494147</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1402649</requestid>
+  </revision>
 </revisionlist>
