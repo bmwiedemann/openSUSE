@@ -1,8 +1,8 @@
-Index: mariadb-10.4.32/scripts/mysql_install_db.sh
+Index: mariadb-13.1.2/scripts/mysql_install_db.sh
 ===================================================================
---- mariadb-10.4.32.orig/scripts/mysql_install_db.sh
-+++ mariadb-10.4.32/scripts/mysql_install_db.sh
-@@ -494,20 +494,22 @@ if test -n "$user"
+--- mariadb-13.1.2.orig/scripts/mysql_install_db.sh
++++ mariadb-13.1.2/scripts/mysql_install_db.sh
+@@ -499,20 +499,22 @@ if test -n "$user"
  then
    if test -z "$srcdir" -a "$in_rpm" -eq 0 -a -d "$pamtooldir/auth_pam_tool_dir"
    then

@@ -9,7 +9,7 @@ Index: support-files/mariadb.logrotate.sh
 ===================================================================
 --- support-files/mariadb.logrotate.sh.orig
 +++ support-files/mariadb.logrotate.sh
-@@ -32,6 +32,14 @@
+@@ -54,6 +54,14 @@
      then
        @bindir@/mariadb-admin $EXTRAPARAM --local flush-error-log \
          flush-engine-log flush-general-log flush-slow-log

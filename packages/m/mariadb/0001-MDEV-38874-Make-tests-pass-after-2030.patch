@@ -18,10 +18,11 @@ See https://reproducible-builds.org/ for why this matters.
  mysql-test/suite/versioning/t/sysvars.test   |  2 +-
  7 files changed, 35 insertions(+), 35 deletions(-)
 
-diff --git a/mysql-test/main/mysqldump.result b/mysql-test/main/mysqldump.result
---- a/mysql-test/main/mysqldump.result
-+++ b/mysql-test/main/mysqldump.result
-@@ -4700,43 +4700,43 @@
+Index: mariadb-13.1.2/mysql-test/main/mysqldump.result
+===================================================================
+--- mariadb-13.1.2.orig/mysql-test/main/mysqldump.result
++++ mariadb-13.1.2/mysql-test/main/mysqldump.result
+@@ -4779,43 +4779,43 @@ drop table words2;
  create database first;
  use first;
  set time_zone = 'UTC';
@@ -78,7 +79,7 @@ diff --git a/mysql-test/main/mysqldump.result b/mysql-test/main/mysqldump.result
  drop database third;
  set time_zone = 'SYSTEM';
  use test;
-@@ -4865,12 +4865,12 @@
+@@ -4942,12 +4942,12 @@ DROP DATABASE mysqldump_test_db;
  #
  TRUNCATE mysql.event;
  USE test;
@@ -93,7 +94,7 @@ diff --git a/mysql-test/main/mysqldump.result b/mysql-test/main/mysqldump.result
  TRUNCATE mysql.event;
  SHOW EVENTS;
  Db	Name	Definer	Time zone	Type	Execute at	Interval value	Interval field	Starts	Ends	Status	Originator	character_set_client	collation_connection	Database Collation
-@@ -4966,7 +4966,7 @@
+@@ -5043,7 +5043,7 @@ Bug #34861 - mysqldump with --tab gives
  CREATE TABLE t1 (f1 INT);
  CREATE TRIGGER tr1 BEFORE UPDATE ON t1 FOR EACH ROW SET @f1 = 1;
  CREATE PROCEDURE pr1 () SELECT "Meow";
@@ -102,7 +103,7 @@ diff --git a/mysql-test/main/mysqldump.result b/mysql-test/main/mysqldump.result
  Warnings:
  Warning	1105	Event scheduler is switched off, use SET GLOBAL event_scheduler=ON to enable it.
  
-@@ -4975,7 +4975,7 @@
+@@ -5052,7 +5052,7 @@ Trigger	Event	Table	Statement	Timing	Cre
  tr1	UPDATE	t1	SET @f1 = 1	BEFORE	#		root@localhost	latin1	latin1_swedish_ci	latin1_swedish_ci
  SHOW EVENTS;
  Db	Name	Definer	Time zone	Type	Execute at	Interval value	Interval field	Starts	Ends	Status	Originator	character_set_client	collation_connection	Database Collation
@@ -111,7 +112,7 @@ diff --git a/mysql-test/main/mysqldump.result b/mysql-test/main/mysqldump.result
  SELECT name,body FROM mysql.proc WHERE NAME = 'pr1';
  name	body
  pr1	SELECT "Meow"
-@@ -5003,7 +5003,7 @@
+@@ -5080,7 +5080,7 @@ Trigger	Event	Table	Statement	Timing	Cre
  tr1	UPDATE	t1	SET @f1 = 1	BEFORE	#		root@localhost	latin1	latin1_swedish_ci	latin1_swedish_ci
  SHOW EVENTS;
  Db	Name	Definer	Time zone	Type	Execute at	Interval value	Interval field	Starts	Ends	Status	Originator	character_set_client	collation_connection	Database Collation
@@ -120,7 +121,7 @@ diff --git a/mysql-test/main/mysqldump.result b/mysql-test/main/mysqldump.result
  SELECT name,body FROM mysql.proc WHERE NAME = 'pr1';
  name	body
  pr1	SELECT "Meow"
-@@ -5779,7 +5779,7 @@
+@@ -5856,7 +5856,7 @@ CREATE TRIGGER `trig
  one` BEFORE INSERT ON `tab
  one` FOR EACH ROW SET NEW.a = 1;
  CREATE EVENT `event
@@ -129,7 +130,7 @@ diff --git a/mysql-test/main/mysqldump.result b/mysql-test/main/mysqldump.result
  Warnings:
  Warning	1105	Event scheduler is switched off, use SET GLOBAL event_scheduler=ON to enable it.
  SHOW TABLES FROM bug25717383;
-@@ -6957,7 +6957,7 @@
+@@ -7030,7 +7030,7 @@ DROP DATABASE test1;
  create function f1() returns int return 1;
  create function f2() returns int return 2;
  update mysql.proc set body='return no_such_var' where db='test' and name='f1';
@@ -138,19 +139,20 @@ diff --git a/mysql-test/main/mysqldump.result b/mysql-test/main/mysqldump.result
  Warnings:
  Warning	1105	Event scheduler is switched off, use SET GLOBAL event_scheduler=ON to enable it.
  update mysql.event set body ='select not_a_value' where db='test' and name='e1';
-@@ -6985,7 +6985,7 @@
- /*!50003 SET @saved_time_zone      = @@time_zone */ ;
- /*!50003 SET time_zone             = 'SYSTEM' */ ;
+@@ -7058,7 +7058,7 @@ SET sql_mode              = '';
+ SET @saved_time_zone      = @@time_zone;
+ SET time_zone             = 'SYSTEM';
  DELIMITER ;;
--/*!50106 CREATE*/ /*!50117 DEFINER=`root`@`localhost`*/ /*!50106 EVENT `e1` ON SCHEDULE EVERY 1 YEAR STARTS '2030-01-01 00:00:00' ON COMPLETION NOT PRESERVE ENABLE DO select not_a_value 
-+/*!50106 CREATE*/ /*!50117 DEFINER=`root`@`localhost`*/ /*!50106 EVENT `e1` ON SCHEDULE EVERY 1 YEAR STARTS '2080-01-01 00:00:00' ON COMPLETION NOT PRESERVE ENABLE DO select not_a_value 
- */ ;;
+-CREATE DEFINER=`root`@`localhost` EVENT `e1` ON SCHEDULE EVERY 1 YEAR STARTS '2030-01-01 00:00:00' ON COMPLETION NOT PRESERVE ENABLE DO select not_a_value
++CREATE DEFINER=`root`@`localhost` EVENT `e1` ON SCHEDULE EVERY 1 YEAR STARTS '2080-01-01 00:00:00' ON COMPLETION NOT PRESERVE ENABLE DO select not_a_value
+ ;;
  DELIMITER ;
- /*!50003 SET time_zone             = @saved_time_zone */ ;
-diff --git a/mysql-test/main/mysqldump.test b/mysql-test/main/mysqldump.test
---- a/mysql-test/main/mysqldump.test
-+++ b/mysql-test/main/mysqldump.test
-@@ -1788,7 +1788,7 @@
+ SET time_zone             = @saved_time_zone;
+Index: mariadb-13.1.2/mysql-test/main/mysqldump.test
+===================================================================
+--- mariadb-13.1.2.orig/mysql-test/main/mysqldump.test
++++ mariadb-13.1.2/mysql-test/main/mysqldump.test
+@@ -1780,7 +1780,7 @@ use first;
  set time_zone = 'UTC';
  
  ## prove one works (with spaces and tabs on the end)
@@ -159,7 +161,7 @@ diff --git a/mysql-test/main/mysqldump.test b/mysql-test/main/mysqldump.test
  show events;
  show create event ee1;
  --exec $MYSQL_DUMP --default-character-set=utf8mb4 --events first > $MYSQLTEST_VARDIR/tmp/bug16853-1.sql
-@@ -1803,8 +1803,8 @@
+@@ -1795,8 +1795,8 @@ show create event ee1;
  
  ## prove three works (with spaces and tabs on the end)
  # start with one from the previous restore
@@ -170,7 +172,7 @@ diff --git a/mysql-test/main/mysqldump.test b/mysql-test/main/mysqldump.test
  show events;
  --exec $MYSQL_DUMP --default-character-set=utf8mb4 --events second > $MYSQLTEST_VARDIR/tmp/bug16853-2.sql
  drop database second;
-@@ -1912,7 +1912,7 @@
+@@ -1904,7 +1904,7 @@ DROP DATABASE mysqldump_test_db;
  TRUNCATE mysql.event;
  
  USE test;
@@ -179,7 +181,7 @@ diff --git a/mysql-test/main/mysqldump.test b/mysql-test/main/mysqldump.test
  SHOW EVENTS;
  --exec $MYSQL_DUMP --default-character-set=utf8mb4 --skip-events --all-databases > $MYSQLTEST_VARDIR/tmp/bug29938.sql
  
-@@ -2057,7 +2057,7 @@
+@@ -2049,7 +2049,7 @@ SET @@GLOBAL.CONCURRENT_INSERT = @OLD_CO
  CREATE TABLE t1 (f1 INT);
  CREATE TRIGGER tr1 BEFORE UPDATE ON t1 FOR EACH ROW SET @f1 = 1;
  CREATE PROCEDURE pr1 () SELECT "Meow";
@@ -188,7 +190,7 @@ diff --git a/mysql-test/main/mysqldump.test b/mysql-test/main/mysqldump.test
  
  --echo
  --replace_column 6 #
-@@ -2519,7 +2519,7 @@
+@@ -2511,7 +2511,7 @@ one` BEFORE INSERT ON `tab
  one` FOR EACH ROW SET NEW.a = 1;
  
  CREATE EVENT `event
@@ -197,7 +199,7 @@ diff --git a/mysql-test/main/mysqldump.test b/mysql-test/main/mysqldump.test
  
  SHOW TABLES FROM bug25717383;
  --replace_column 6 #
-@@ -2994,7 +2994,7 @@
+@@ -2986,7 +2986,7 @@ DROP DATABASE test1;
  create function f1() returns int return 1;
  create function f2() returns int return 2;
  update mysql.proc set body='return no_such_var' where db='test' and name='f1';
@@ -206,10 +208,11 @@ diff --git a/mysql-test/main/mysqldump.test b/mysql-test/main/mysqldump.test
  update mysql.event set body ='select not_a_value' where db='test' and name='e1';
  create table t1 (i int);
  --replace_result mariadb-dump.exe mariadb-dump
-diff --git a/mysql-test/suite/events/events_2.result b/mysql-test/suite/events/events_2.result
---- a/mysql-test/suite/events/events_2.result
-+++ b/mysql-test/suite/events/events_2.result
-@@ -2,12 +2,12 @@
+Index: mariadb-13.1.2/mysql-test/suite/events/events_2.result
+===================================================================
+--- mariadb-13.1.2.orig/mysql-test/suite/events/events_2.result
++++ mariadb-13.1.2/mysql-test/suite/events/events_2.result
+@@ -2,12 +2,12 @@ set sql_mode="";
  drop database if exists events_test;
  create database events_test;
  use events_test;
@@ -224,10 +227,11 @@ diff --git a/mysql-test/suite/events/events_2.result b/mysql-test/suite/events/e
  drop event e_26;
  create event e_26 on schedule at NULL disable do set @a = 5;
  ERROR HY000: Incorrect AT value: 'NULL'
-diff --git a/mysql-test/suite/events/events_2.test b/mysql-test/suite/events/events_2.test
---- a/mysql-test/suite/events/events_2.test
-+++ b/mysql-test/suite/events/events_2.test
-@@ -18,7 +18,7 @@
+Index: mariadb-13.1.2/mysql-test/suite/events/events_2.test
+===================================================================
+--- mariadb-13.1.2.orig/mysql-test/suite/events/events_2.test
++++ mariadb-13.1.2/mysql-test/suite/events/events_2.test
+@@ -18,7 +18,7 @@ use events_test;
  # mysql.event intact checking end
  #
  
@@ -236,10 +240,11 @@ diff --git a/mysql-test/suite/events/events_2.test b/mysql-test/suite/events/eve
  select db, name, body, definer, convert_tz(execute_at, 'UTC', 'SYSTEM'), on_completion from mysql.event;
  drop event e_26;
  --error ER_WRONG_VALUE
-diff --git a/mysql-test/suite/versioning/r/sysvars.result b/mysql-test/suite/versioning/r/sysvars.result
---- a/mysql-test/suite/versioning/r/sysvars.result
-+++ b/mysql-test/suite/versioning/r/sysvars.result
-@@ -12,10 +12,10 @@
+Index: mariadb-13.1.2/mysql-test/suite/versioning/r/sysvars.result
+===================================================================
+--- mariadb-13.1.2.orig/mysql-test/suite/versioning/r/sysvars.result
++++ mariadb-13.1.2/mysql-test/suite/versioning/r/sysvars.result
+@@ -12,10 +12,10 @@ system_versioning_asof	DEFAULT
  select * from t;
  a
  2
@@ -252,10 +257,11 @@ diff --git a/mysql-test/suite/versioning/r/sysvars.result b/mysql-test/suite/ver
  select * from t;
  a
  2
-diff --git a/mysql-test/suite/versioning/t/insert.test b/mysql-test/suite/versioning/t/insert.test
---- a/mysql-test/suite/versioning/t/insert.test
-+++ b/mysql-test/suite/versioning/t/insert.test
-@@ -139,7 +139,7 @@
+Index: mariadb-13.1.2/mysql-test/suite/versioning/t/insert.test
+===================================================================
+--- mariadb-13.1.2.orig/mysql-test/suite/versioning/t/insert.test
++++ mariadb-13.1.2/mysql-test/suite/versioning/t/insert.test
+@@ -139,7 +139,7 @@ insert into t1(x, row_start, row_end) va
  --error ER_WRONG_VERSIONING_RANGE
  insert into t1(x, row_start, row_end) values (7, '1980-01-01 00:00:11', '1980-01-01 00:00:11');
  insert into t1(x, row_start) values (8, '1980-01-01 00:00:22');
@@ -264,10 +270,11 @@ diff --git a/mysql-test/suite/versioning/t/insert.test b/mysql-test/suite/versio
  --error ER_WRONG_VERSIONING_RANGE
  insert into t1(x, row_end) values (9, '1980-01-01 00:00:33');
  
-diff --git a/mysql-test/suite/versioning/t/sysvars.test b/mysql-test/suite/versioning/t/sysvars.test
---- a/mysql-test/suite/versioning/t/sysvars.test
-+++ b/mysql-test/suite/versioning/t/sysvars.test
-@@ -8,7 +8,7 @@
+Index: mariadb-13.1.2/mysql-test/suite/versioning/t/sysvars.test
+===================================================================
+--- mariadb-13.1.2.orig/mysql-test/suite/versioning/t/sysvars.test
++++ mariadb-13.1.2/mysql-test/suite/versioning/t/sysvars.test
+@@ -8,7 +8,7 @@ show global variables like 'system_versi
  show variables like 'system_versioning_asof';
  select * from t;
  

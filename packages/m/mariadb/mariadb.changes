@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec  1 17:03:35 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 13.1.2 (first Stable/GA release of 13.1 series):
+    https://mariadb.com/docs/release-notes/community-server/13.1/13.1.2
+    https://mariadb.com/docs/release-notes/community-server/changelogs/13.1/13.1.2
+  * Add support for negative privileges via DENY statement.
+  * Support MySQL-compatible JSON arrow operators (-> and ->>).
+  * Add automatic range partitioning via INTERVAL clause on
+    RANGE COLUMNS.
+  * Default 'utf8' alias changed to map to 'utf8mb4'.
+  * Enhanced JSON_TABLE with nested structure support.
+  * Allow enabling/disabling Adaptive Hash Index per table or index.
+  * Add innodb_table_lock_on_full_scan to optimize full table scans.
+  * mariadbd: add --validate-config flag.
+  * mariadb-dump: avoid dumping generated columns by default.
+
+-------------------------------------------------------------------
 Tue Oct 20 21:24:46 UTC 2026 - Antonio Teixeira <antonio.teixeira@suse.com>
 
 - Add remove-git-dependency.patch

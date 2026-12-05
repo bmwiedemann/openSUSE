@@ -1,8 +1,8 @@
-Index: b/storage/duckdb/cmake/duckdb.cmake
+Index: mariadb-13.1.2/storage/duckdb/cmake/duckdb.cmake
 ===================================================================
---- a/storage/duckdb/cmake/duckdb.cmake
-+++ b/storage/duckdb/cmake/duckdb.cmake
-@@ -95,6 +95,10 @@ ExternalProject_Add(duckdb_build
+--- mariadb-13.1.2.orig/storage/duckdb/cmake/duckdb.cmake
++++ mariadb-13.1.2/storage/duckdb/cmake/duckdb.cmake
+@@ -105,6 +105,10 @@ ExternalProject_Add(duckdb_build
      -DCMAKE_BUILD_TYPE=${_DUCKDB_BUILD_TYPE}
      -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
      -DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}

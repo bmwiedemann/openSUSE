@@ -52,7 +52,7 @@
 %bcond_with    galera
 %endif
 Name:           mariadb
-Version:        13.0.2
+Version:        13.1.2
 Release:        0
 Summary:        Server part of MariaDB
 License:        SUSE-GPL-2.0-with-FLOSS-exception

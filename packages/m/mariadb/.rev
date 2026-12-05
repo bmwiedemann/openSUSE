@@ -2178,4 +2178,12 @@ I am aware of the git for packaging, but this file does not seem to be tracked t
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1393625</requestid>
   </revision>
+  <revision rev="170" vrev="1">
+    <srcmd5>255aa3c39808dacc63f9f8da0e5476ca</srcmd5>
+    <version>13.1.2</version>
+    <time>1796494154</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1402730</requestid>
+  </revision>
 </revisionlist>

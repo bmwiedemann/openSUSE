@@ -1,8 +1,8 @@
-Index: b/cmake/install_layout.cmake
+Index: mariadb-13.1.2/cmake/install_layout.cmake
 ===================================================================
---- a/cmake/install_layout.cmake
-+++ b/cmake/install_layout.cmake
-@@ -166,13 +166,8 @@ SET(INSTALL_SYSTEMD_UNITDIR_RPM
+--- mariadb-13.1.2.orig/cmake/install_layout.cmake
++++ mariadb-13.1.2/cmake/install_layout.cmake
+@@ -167,12 +167,7 @@ SET(INSTALL_SYSTEMD_UNITDIR_RPM
  SET(INSTALL_SYSTEMD_SYSUSERSDIR_RPM     "/usr/lib/sysusers.d")
  SET(INSTALL_SYSTEMD_TMPFILESDIR_RPM     "/usr/lib/tmpfiles.d")
  SET(INSTALL_RUNDIR_RPM                  "/run")
@@ -16,4 +16,3 @@ Index: b/cmake/install_layout.cmake
  SET(INSTALL_PAMDATADIR_RPM              "/etc/security")
  
  #
- # DEB layout
