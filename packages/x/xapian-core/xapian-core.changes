@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Thu Nov 19 12:36:56 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
+
+- add pkgconfig(icu-uc) >= 54.1 to the requirements of libxapian-devel
+
+-------------------------------------------------------------------
+Thu Nov 19 12:10:14 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
+
+- update to version 2.1.0
+  * for a full list of changes see either /usr/share/doc/packages/xapian-core/NEWS
+    or https://xapian.org/docs/xapian-core-2.1.0/NEWS
+- increase sonum from 30 to 45, so libxapian30 becomes libxapian45
+  * adopt baselibs.conf
+- require pkgconfig(icu-uc) >= 54.1 for building to enable ICU
+  support in Xapian
+- set BuildArch to noarch for xapian-core-doc and xapian-core-examples
+
+-------------------------------------------------------------------
 Fri Oct  2 05:44:28 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
 
 - update to version 1.4.32
