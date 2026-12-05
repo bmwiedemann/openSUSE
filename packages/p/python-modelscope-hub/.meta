@@ -3,5 +3,6 @@
   <description>Python SDK and CLI to download, upload and manage models, datasets,
 Studio spaces, skills and MCP servers on ModelScope Hub. Provides a
 HubApi class and the modelscope-hub and ms-hub commands.</description>
+  <devel project="science:machinelearning" package="python-modelscope-hub"/>
   <url>https://github.com/modelscope/modelscope_hub</url>
 </package>

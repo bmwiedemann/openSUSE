@@ -237,4 +237,12 @@ source_validator clean.</comment>
     <comment>Update python-modelscope-hub to 0.7.2: snapshot task identifiers, cached dataset meta, real commit refs, kernels lock API.</comment>
     <requestid>1400305</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>abafd4bada6bb224aa095cc1e325baec</srcmd5>
+    <version>0.7.3</version>
+    <time>1796494201</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-modelscope-hub to 0.7.3: kernels commit-lock fetch and repo_info, Studio OAuth app config and secret/variable descriptions.</comment>
+    <requestid>1403044</requestid>
+  </revision>
 </revisionlist>
