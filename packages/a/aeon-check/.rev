@@ -75,4 +75,13 @@
   * Correct tpm2-measure-pcr typo</comment>
     <requestid>1307891</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>7f59c16b5ed8bded8487334afc528234</srcmd5>
+    <version>1.0.10</version>
+    <time>1796494206</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.0.10:
+  * Address gh#AeonDesktop/project#38 and gh#AeonDesktop/project#82</comment>
+    <requestid>1403058</requestid>
+  </revision>
 </revisionlist>
