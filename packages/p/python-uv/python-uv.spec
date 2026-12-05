@@ -36,13 +36,13 @@
 %global build_rustflags -C linker=clang -C link-arg=-fuse-ld=%{_bindir}/mold -C link-arg=-Wl,-z,relro,-z,now -C debuginfo=1 -C incremental=false -C strip=none
 %endif
 Name:           %{origname}%{psuffix}
-Version:        0.13.10
+Version:        0.13.12
 Release:        0
 Summary:        A Python package installer and resolver, written in Rust
 # Legal-Review-Notice: uv itself is "Apache-2.0 OR MIT", but the binary
-# statically links the vendored Rust dependencies. Re-derived on the 0.13.10
+# statically links the vendored Rust dependencies. Re-derived on the 0.13.12
 # re-vendor with "cargo tree --offline -p uv -e normal" over the vendored
-#  - 480 unique crates, same name set as 0.13.9 modulo version bumps; the copyleft licences in the linked graph are:
+#  - 507 unique crates; the copyleft licences in the linked graph are:
 #  - MPL-2.0 from astral-pubgrub, astral-version-ranges and option-ext
 #    (the last via shellexpand -> dirs -> dirs-sys),
 #  - priority-queue, which is "LGPL-3.0-or-later OR MPL-2.0" - we elect
@@ -197,7 +197,7 @@ export CARGO_PROFILE_RELEASE_STRIP=false
 # The test flavour runs the Rust workspace suite: 87 of the 90 workspace
 # members. Three crates are excluded, each for a reason that no amount of
 # packaging can fix:
-#  - uv, the CLI integration suite (132 test files under crates/uv/tests).
+#  - uv, the CLI integration suite (134 test files under crates/uv/tests).
 #    It resolves against the real package index and downloads managed
 #    CPython interpreters; an OBS build chroot has no network.
 #  - uv-dev, whose generate_sysconfig_mappings test fetches
@@ -283,7 +283,7 @@ export CARGO_PROFILE_RELEASE_STRIP=false
 %python_libalternatives_reset_alternative uv
 %python_libalternatives_reset_alternative uvx
 
-%files %python_files
+%files %{python_files}
 %license LICENSE-*
 %doc README.md
 %python_alternative %{_bindir}/uv

@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Thu Dec  3 17:12:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.13.12:
+  * 0.13.11: require preview features recorded in uv.lock
+    before resolving with --frozen; uv check selects ty 1.x
+    by default; PEP 825 wheel variant markers accepted;
+    credential, version-normalization, tar-executable-bit
+    and activation-script fixes.
+  * 0.13.12: managed CPython 3.11-3.16 builds move to
+    OpenSSL 3.5.10; warn on version-scoped overrides
+    targeting dynamic local packages.
+  * No new runtime dependencies; vendored crates refreshed
+    via cargo_vendor (quinn-proto 0.11.19, rustls 0.23.47,
+    both already above their advisory floors).
+
+-------------------------------------------------------------------
 Wed Nov 25 09:36:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.13.10 (upstream release 2026-11-24):
