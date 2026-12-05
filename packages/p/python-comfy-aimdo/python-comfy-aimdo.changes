@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Fri Dec  4 06:10:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.6.2:
+  * Native allocator only: make malloc-graph walks iterative
+    (src/malloc-graph.c), fixing Windows stack overflow on deep
+    graphs that left cleanup half-done and crashed the next run
+    (upstream issues #125 and #138)
+  * The pure-Python fallback shipped by this package is unchanged
+- Keep comfy-aimdo-detect-vendor-without-local-version.patch
+  (control.py unchanged, still applies cleanly)
+
+-------------------------------------------------------------------
 Thu Nov 26 18:08:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.6.1:
@@ -143,4 +155,3 @@ Fri Aug 21 08:59:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
   * Pure-Python fallback; native CUDA/HIP allocator is not built
     (needs CUDA 12.8+ and a CUDA-enabled PyTorch)
   * Require python-torch >= 2.8.0
-

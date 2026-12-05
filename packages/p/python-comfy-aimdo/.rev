@@ -160,4 +160,12 @@ unchanged and is still needed. Factory's comfyui floor (&gt;= 0.4.15) satisfied.
     <comment>Update python-comfy-aimdo to 0.6.1: use_stream() preserves original exception on failed stream restore; new stream-restore error tests.</comment>
     <requestid>1400961</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>c70dc02bf433d1133b3dddd5c1811537</srcmd5>
+    <version>0.6.2</version>
+    <time>1796494191</time>
+    <user>dimstar_suse</user>
+    <comment>Forward python-comfy-aimdo 0.6.2 to Factory: malloc-graph walks iterative, Windows stack overflow fix (native-only)</comment>
+    <requestid>1402938</requestid>
+  </revision>
 </revisionlist>
