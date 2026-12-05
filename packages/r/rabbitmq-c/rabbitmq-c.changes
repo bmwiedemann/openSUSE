@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec  4 17:24:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to 0.18.1:
+  * Security: Fix heap buffer over-read in amqp_read_message when
+    a content header frame with a non-basic class id is received;
+    AMQP_STATUS_BAD_AMQP_DATA is now returned (found by OSS-Fuzz).
+  * Add fuzz_read_message OSS-Fuzz fuzzer target for socket message
+    reading.
+
+-------------------------------------------------------------------
 Fri Sep 25 12:42:53 UTC 2026 - Petr Gajdos <pgajdos@suse.com> + gemini
 
 - Update to 0.18.0:

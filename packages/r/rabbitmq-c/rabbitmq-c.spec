@@ -20,7 +20,7 @@
 %global libname     librabbitmq
 %global majsonum    4
 Name:           rabbitmq-c
-Version:        0.18.0
+Version:        0.18.1
 Release:        0
 Summary:        Client library for AMQP
 License:        MIT
