@@ -194,4 +194,40 @@
   * ext: keep cgroup memory sampling under its root</comment>
     <requestid>1401890</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>6edbe9f504835c94b642189dee414bb3</srcmd5>
+    <version>0.40.0</version>
+    <time>1796494217</time>
+    <user>dimstar_suse</user>
+    <comment>- Updated to version 0.40.0
+  * BREAKING: parse every gufo command line in Rust with clap
+  * BREAKING: run gufo extension and model in Rust
+  * BREAKING: dispatch gufo in Rust, port gufo eval
+  * BREAKING: inkling2 removes the DSpark drafter; DFlash2 only
+  * loom: run Loom SDK 0.3.0 (hrx-system v0.3.0)
+  * qwen38-flash-next: add incoai's DFlash2 drafter
+    (--speculative dflash2)
+  * qwen4-35b-a3b: add the Qwen4 35B-A3B model
+  * cache: keep resumed conversation's newest disk checkpoint
+  * ext: pin extension template to a compatible Gufo release
+  * mem: let threads share the state page pool; run the
+    remap barrier where addresses are reused
+  * qwen38-flash-next: clean up executor state after a
+    failed forward
+  * qwen38-flash-next: keep cache captures off the execution
+    stream while a peer records a decode graph
+  * qwen: honor ignore_merges in the qwen4 pre-tokenizer
+  * cache/perf: cut eviction rescans and sweep re-stats;
+    index claims and refcounts in the DiskStore
+  * inkling2/perf: 256-token tiles, fused loop controllers
+    and F16 intermediate rows
+  * qwen38-flash-next/perf: continue greedy copy past history
+  * cli: run gufo decide, transcribe, speak and video in Rust
+  * sampling: move the CPU sampler numeric core to Rust
+  * serving: move wiring into src/serving; split launch by
+    modality
+  * Release notes: https://github.com/gufo-org/gufo/releases/tag/v0.40.0
+- Update generated using pbuild-ai</comment>
+    <requestid>1403213</requestid>
+  </revision>
 </revisionlist>

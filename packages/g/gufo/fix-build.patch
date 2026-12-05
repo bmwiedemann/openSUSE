@@ -1,0 +1,36 @@
+--- a/src/models/inkling2/hip/dflash2.hip.orig	2026-12-04 13:13:50.964892675 +0100
++++ a/src/models/inkling2/hip/dflash2.hip	2026-12-04 13:14:18.337225211 +0100
+@@ -1367,8 +1367,7 @@
+     o[n * 512 + rr * 32 + l] = byte;
+   }
+   if (t == 0) {
+-    *(__half*)(o + 1280 + rr * 4) = hd;
+-    *(__half*)(o + 1280 + rr * 4 + 2) = hm;
++    *(__half2*)(o + 1280 + rr * 4) = __halves2half2(hd, hm);
+   }
+ }
+ 
+--- a/src/models/qwen4_35b_a3b/kernels/rocm/dflash2.hip.orig	2026-12-04 15:27:29.337197072 +0100
++++ a/src/models/qwen4_35b_a3b/kernels/rocm/dflash2.hip	2026-12-04 15:27:55.345917624 +0100
+@@ -1426,8 +1426,7 @@
+     o[n * 512 + rr * 32 + l] = byte;
+   }
+   if (t == 0) {
+-    *(__half*)(o + 1280 + rr * 4) = hd;
+-    *(__half*)(o + 1280 + rr * 4 + 2) = hm;
++    *(__half2*)(o + 1280 + rr * 4) = __halves2half2(hd, hm);
+   }
+ }
+ 
+--- a/src/models/qwen38_flash_next/kernels/rocm/dflash2.hip.orig	2026-12-04 15:47:52.023742554 +0100
++++ a/src/models/qwen38_flash_next/kernels/rocm/dflash2.hip	2026-12-04 15:48:11.092375124 +0100
+@@ -1426,8 +1426,7 @@
+     o[n * 512 + rr * 32 + l] = byte;
+   }
+   if (t == 0) {
+-    *(__half*)(o + 1280 + rr * 4) = hd;
+-    *(__half*)(o + 1280 + rr * 4 + 2) = hm;
++    *(__half2*)(o + 1280 + rr * 4) = __halves2half2(hd, hm);
+   }
+ }
+ 

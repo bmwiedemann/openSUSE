@@ -17,7 +17,7 @@
 
 
 Name:           gufo
-Version:        0.38.1
+Version:        0.40.0
 Release:        0
 Summary:        Local inference engine for AMD Strix Halo hardware
 License:        MIT
@@ -32,6 +32,10 @@ Source5:        vendor.tar.zst
 #!CreateArchive
 Source6:        configs.tar.zst
 Source7:        README.SUSE
+
+# seems only to be needed by older clang 22.
+# not anymore with 23 from rocm preview
+Patch1:         fix-build.patch
 
 ExclusiveArch:  x86_64
 

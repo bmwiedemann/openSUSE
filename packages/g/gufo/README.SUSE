@@ -17,9 +17,11 @@ Before starting a model instance it must get downloaded. The pre-configured mode
 can be downloaded for example with
 
  # su -s /bin/sh - gufo
- # gufo model import qwen27-q4
+ # gufo model install qwen4-35b-a3b-q4
 
 Afterwards the engine can get started via
 
- # systemctl start gufo@qwen27-q4
+ # systemctl start gufo@qwen4-35b-a3b-q4
+
+Qwen4 35b-a3b-q4 is configured to be available on port 8011 by default.
 
