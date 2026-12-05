@@ -121,9 +121,7 @@ echo 'techpreview.ZYPP_SINGLE_RPMTRANS=1' >> /usr/etc/zypp/zypp.conf.d/singletra
 #======================================
 # Add default kernel boot options
 #--------------------------------------
-serialconsole='console=ttyS0,115200'
-
-cmdline=('quiet' 'loglevel=2' 'systemd.show_status=0' "${serialconsole}" 'console=tty0' 'vt.global_cursor_default=0')
+cmdline=('quiet' 'loglevel=2' 'systemd.show_status=0' 'console=tty0' 'vt.global_cursor_default=0')
 
 ignition_platform='metal'
 

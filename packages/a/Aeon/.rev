@@ -60,4 +60,12 @@
     <comment>1</comment>
     <requestid>1382973</requestid>
   </revision>
+  <revision rev="8" vrev="8">
+    <srcmd5>60b6923545fd6ac60918b6c5372e769b</srcmd5>
+    <version>0.1.0</version>
+    <time>1796494204</time>
+    <user>dimstar_suse</user>
+    <comment>- Stop configuring serial (doesn't work without getty-generator)</comment>
+    <requestid>1403050</requestid>
+  </revision>
 </revisionlist>

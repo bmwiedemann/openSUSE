@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Dec  4 11:33:51 UTC 2026 - Richard Brown <rbrown@suse.com>
+
+- Stop configuring serial (doesn't work without getty-generator)
+
+-------------------------------------------------------------------
 Wed Oct  7 06:52:34 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Mark Aeon as exclusively for x86_64. Aarch64 is the closest to building, but
