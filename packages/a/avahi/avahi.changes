@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec  3 14:21:13 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Reference build-db by the v0.8 ref (f060abe) instead of master.
+
+-------------------------------------------------------------------
+Fri Nov 27 04:28:51 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: build with --enable-tests and run
+  the avahi-core and Python bindings tests in %check. The 3 avahi-core
+  tests and the Python bindings test pass.
+
+-------------------------------------------------------------------
 Thu Jul 16 17:06:58 UTC 2026 - Michael Gorse <mgorse@suse.com>
 
 - Add avahi-CVE-2025-59529.patch: limit the number of simple
@@ -40,7 +52,7 @@ Tue Jan 13 04:23:18 UTC 2026 - Cliff Zhao <qzhao@suse.com>
 -------------------------------------------------------------------
 Tue Jan 13 04:23:18 UTC 2026 - Cliff Zhao <qzhao@suse.com>
 
-- Add avahi-CVE-2025-68471.patch: 
+- Add avahi-CVE-2025-68471.patch:
   Backport 9c6eb53 from upstream, fix DoS bug by changing assert to
   return.
   (CVE-2025-68471, bsc#1256500)
@@ -717,7 +729,7 @@ Thu Jun 23 18:45:12 UTC 2016 - mgorse@suse.com
 -------------------------------------------------------------------
 Fri May 20 10:07:48 UTC 2016 - alarrosa@suse.com
 
-- Update to GNOME 3.20.2 (Fate#318572) 
+- Update to GNOME 3.20.2 (Fate#318572)
 - Added License field in spec file.
 
 -------------------------------------------------------------------
@@ -820,7 +832,7 @@ Mon Feb  4 16:59:54 CET 2013 - sbrabec@suse.cz
 -------------------------------------------------------------------
 Mon Jan 28 10:01:28 UTC 2013 - rmilasan@suse.com
 
-- Add avahi-move-everything-to-run.patch: move everything 
+- Add avahi-move-everything-to-run.patch: move everything
   (socket and pid files) to /run.
 
 -------------------------------------------------------------------
@@ -1044,7 +1056,7 @@ Wed Sep  1 13:23:37 CEST 2010 - vuntz@opensuse.org
 -------------------------------------------------------------------
 Mon Jun 21 12:04:15 UTC 2010 - lnussel@suse.de
 
-- also check ipv6 case in avahi-0.6.25-fixcrash.patch 
+- also check ipv6 case in avahi-0.6.25-fixcrash.patch
 
 -------------------------------------------------------------------
 Wed Jun 16 11:19:57 UTC 2010 - lnussel@suse.de
@@ -1127,7 +1139,7 @@ Sun Feb  1 23:36:41 CET 2009 - vuntz@novell.com
 -------------------------------------------------------------------
 Fri Jan 16 12:01:12 CET 2009 - ro@suse.de
 
-- readd libavahi-common.la, breaks > 100 packages if done this way 
+- readd libavahi-common.la, breaks > 100 packages if done this way
 
 -------------------------------------------------------------------
 Wed Jan 14 14:17:05 CET 2009 - sbrabec@suse.cz
@@ -1159,7 +1171,7 @@ Tue Jan  6 12:57:35 EST 2009 - mboman@suse.de
 - Remove avahi-dnsconfd-netconfig.patch. Fixed upstream
 
 -------------------------------------------------------------------
-Wed Dec 17 09:10:32 CET 2008 - mauro@suse.de 
+Wed Dec 17 09:10:32 CET 2008 - mauro@suse.de
 
 - Added bnc_459007.patch to fix bnc#459007
   + Fixes CVE-2008-5081
@@ -1198,7 +1210,7 @@ Fri Sep 12 10:09:45 CEST 2008 - aj@suse.de
 -------------------------------------------------------------------
 Fri Sep  5 00:58:19 CEST 2008 - ro@suse.de
 
-- add Required-Stop to initscripts 
+- add Required-Stop to initscripts
 
 -------------------------------------------------------------------
 Mon Sep  1 10:22:46 CEST 2008 - meissner@suse.de
@@ -1275,7 +1287,7 @@ Wed Jan 30 17:13:23 CET 2008 - sbrabec@suse.cz
 -------------------------------------------------------------------
 Mon Jan 21 15:08:05 CET 2008 - ro@suse.de
 
-- same for libavahi-glib1 and libavahi-ui0 
+- same for libavahi-glib1 and libavahi-ui0
 
 -------------------------------------------------------------------
 Sun Jan 20 19:14:33 CET 2008 - ro@suse.de
@@ -1290,7 +1302,7 @@ Wed Dec 19 16:33:02 CET 2007 - jpr@suse.de
     * Documentation and example code updates
     * Support for registering the Avahi documentation in devhelp
       (needs manual setup)
-    * Added a new component libavahi-gobject, which is a 
+    * Added a new component libavahi-gobject, which is a
       GObjectified version of the Avahi API
     * Major BSD compatibility improvements
     * avahi-ui: Allow overwriting of pretty service name by the
@@ -1301,13 +1313,13 @@ Wed Dec 19 16:33:02 CET 2007 - jpr@suse.de
     * Add FreeBSD kqueue support for watching /etc/avahi/services
     * Use search domain from /etc/resolv.conf as additional browse
       domains.
-    * No longer return a conflict error when two local applications 
+    * No longer return a conflict error when two local applications
       register identical RRs.
     * Properly find alternative service/host names for very long names
     * DNS name compression fix (Sjoerd Simons)
     * Fedora init script order fix
     * Several fixes to make gcc produces less warnings
-    * Minor other updates 
+    * Minor other updates
 - Package avahi-discover-standalone in gtk-utils with its glade files
 
 -------------------------------------------------------------------
@@ -1383,12 +1395,12 @@ Thu Jul  5 17:38:41 CEST 2007 - maw@suse.de
 
 - Don't remove libavahi-common.la, because many things depend on it
 - Make avahi-mono require gtk-sharp2.
-- Update avahi-gacdir.patch, fixing the build on biarch platforms. 
+- Update avahi-gacdir.patch, fixing the build on biarch platforms.
 
 -------------------------------------------------------------------
 Thu Jul  5 02:19:19 CEST 2007 - maw@suse.de
 
-- Remove some extraneous comments in the .spec file. 
+- Remove some extraneous comments in the .spec file.
 
 -------------------------------------------------------------------
 Tue Jul  3 12:17:48 CDT 2007 - maw@suse.de
@@ -1413,12 +1425,12 @@ Wed Jun  6 14:09:40 CEST 2007 - sbrabec@suse.cz
 -------------------------------------------------------------------
 Thu May 24 01:29:15 CEST 2007 - ro@suse.de
 
-- fix some rpmlint errors (call ldconfig in post scripts) 
+- fix some rpmlint errors (call ldconfig in post scripts)
 
 -------------------------------------------------------------------
 Tue Mar 27 17:25:07 CEST 2007 - crivera@suse.de
 
-- Improve libdns_sd compat support.  This helps fix 214887. 
+- Improve libdns_sd compat support.  This helps fix 214887.
 
 -------------------------------------------------------------------
 Mon Mar 26 12:23:04 CEST 2007 - rguenther@suse.de
@@ -1438,14 +1450,14 @@ Fri Mar  9 23:10:02 CET 2007 - crivera@suse.de
 - Install avahi.firewill in /etc/sysconfig/SuSEfirewall2.d/services
   instead of /usr/share/SuSEfirewall2/services.  This allows avahi
   to build again.  This also depends on the latest dbus-1-python
-  submission being approved. 
+  submission being approved.
 
 -------------------------------------------------------------------
 Tue Feb 27 17:45:31 CET 2007 - crivera@suse.de
 
 - Remove netdev patch in favor of using the configure parameter
   instead.  This also fixes a similar issue with the autoipd group
-  and user.  This fixes 237145. 
+  and user.  This fixes 237145.
 
 -------------------------------------------------------------------
 Mon Feb 26 18:27:52 CET 2007 - crivera@suse.de
@@ -1486,7 +1498,7 @@ Wed Jan 31 23:20:35 CET 2007 - ro@suse.de
 -------------------------------------------------------------------
 Fri Jan 26 01:35:53 CET 2007 - ro@suse.de
 
-- add mono-devel to build requires to make mono-reqprov work 
+- add mono-devel to build requires to make mono-reqprov work
 
 -------------------------------------------------------------------
 Wed Jan 24 15:33:20 CET 2007 - sbrabec@suse.cz
@@ -1584,7 +1596,7 @@ Mon Sep 18 22:50:04 CEST 2006 - jhargadon@suse.de
 - Fix random seed initialization
 - Install SFTP static service file by default
 - Other minor code cleanups
-- removed upstreamed patches 
+- removed upstreamed patches
 
 -------------------------------------------------------------------
 Sun Sep  3 11:34:13 CEST 2006 - aj@suse.de
@@ -1605,7 +1617,7 @@ Wed Aug 16 11:55:15 CEST 2006 - cthiel@suse.de
 Mon Aug 14 11:47:41 CEST 2006 - thoenig@suse.de
 
 - Add patch avahi-dbus-api-fix-thoenig-01.patch: Use
-  dbus_connection_close, not dbus_connection_disconnect 
+  dbus_connection_close, not dbus_connection_disconnect
 
 -------------------------------------------------------------------
 Fri Aug 11 21:02:19 CEST 2006 - cthiel@suse.de
@@ -1618,7 +1630,7 @@ Sun Aug  6 13:16:20 CEST 2006 - cthiel@suse.de
 
 - fixed build by adding avahi-0.6.10-pygtk-hack.patch to hack around an
   unfavorable configure check
- 
+
 -------------------------------------------------------------------
 Mon Jul  3 17:37:35 CEST 2006 - schwab@suse.de
 
@@ -1710,13 +1722,13 @@ Mon Jan 16 17:22:36 CET 2006 - sbrabec@suse.cz
 Tue Dec 20 15:36:49 CET 2005 - ro@suse.de
 
 - fix build with dbus-1 0.60
-- added libxml2-python to nfb 
+- added libxml2-python to nfb
 
 -------------------------------------------------------------------
 Fri Dec 16 19:22:21 CET 2005 - rml@suse.de
 
 - Move libdns_sd.so to avahi-compat-mDNSResponder from
-  avahi-compat-mDNSResponder-devel (fix up requires/provides) 
+  avahi-compat-mDNSResponder-devel (fix up requires/provides)
 
 -------------------------------------------------------------------
 Fri Dec  2 16:35:32 CET 2005 - sbrabec@suse.cz
@@ -1752,14 +1764,14 @@ Wed Nov 30 18:05:00 CET 2005 - sbrabec@suse.cz
 -------------------------------------------------------------------
 Wed Oct 12 18:40:49 CEST 2005 - ro@suse.de
 
-- use gnome2-devel-packages in nfb and cleanup nfb 
+- use gnome2-devel-packages in nfb and cleanup nfb
 - fix build of sharp part on x86_64
 
 -------------------------------------------------------------------
 Mon Oct 10 18:31:12 CEST 2005 - ro@suse.de
 
 - removed restart_on_update in postinstall
-  (only needed in postuninstall) 
+  (only needed in postuninstall)
 
 -------------------------------------------------------------------
 Thu Oct  6 15:19:48 CEST 2005 - jpr@suse.de

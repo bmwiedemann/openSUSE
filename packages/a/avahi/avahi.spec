@@ -90,7 +90,7 @@ Source9:        avahi-autoipd.README.SUSE
 Source13:       avahi.sysusers
 Source14:       avahi-autoipd.sysusers
 # File missing from 0.8 tarball
-Source12:       https://raw.githubusercontent.com/lathiat/avahi/master/service-type-database/build-db
+Source12:       https://raw.githubusercontent.com/avahi/avahi/f060abe/service-type-database/build-db
 Source100:      attributes
 Source102:      baselibs.conf
 Source103:      avahi-rpmlintrc
@@ -613,6 +613,7 @@ export PYTHON=%{_bindir}/$python
 	--enable-xmltoman\
 	--with-dbus-sys=%{_datadir}/dbus-1/system.d \
 %if %{build_core}
+	--enable-tests\
 	--enable-compat-libdns_sd\
 	--enable-compat-howl\
 	--enable-libevent\
@@ -756,6 +757,16 @@ rmdir %{buildroot}/%{_datadir}/avahi
 %endif
 %endif
 %fdupes %{buildroot}/%{_libdir}
+
+%check
+%if %{build_core}
+# A top-level make check fails in po/: %build leaves the
+# avahi-python-<python> copies that intltool-update rejects. Run the
+# directories that carry TESTS; these are the only two in 0.8, so
+# re-check the list on version bumps.
+%make_build -C avahi-core check
+%make_build -C avahi-python/avahi check
+%endif
 
 %pre -f avahi.pre
 %service_add_pre avahi-dnsconfd.service avahi-daemon.service
