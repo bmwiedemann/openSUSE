@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec  4 21:31:35 UTC 2026 - Lukas Müller <expeehaa@outlook.com>
+
+- Update to version 20261204.1.
+  Changelog: https://github.com/rbenv/ruby-build/releases/tag/v20261204.1
+  * Add TruffleRuby 40.1.1 by @nirvdrum in #2659
+- Changes from version 20261204:
+  Changelog: https://github.com/rbenv/ruby-build/releases/tag/v20261204
+  * Update JRuby versions for security release by @headius in #2658
+
+-------------------------------------------------------------------
 Mon Nov 30 14:56:18 UTC 2026 - Lukas Müller <expeehaa@outlook.com>
 
 - Update to version 20261130.
