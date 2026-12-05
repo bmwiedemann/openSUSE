@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12
+  - User-visible changes:
+    - Added a --multiple-decls option to checkpolicy and libsepol to allow a
+      type or type attribute to be declared more than once, with the
+      declarations merged, mirroring the secilc option of the same name.
+  - Security/hardening changes:
+    - Significantly strengthened validation of binary and source policies in
+      libsepol and checkpolicy, including checks on policy versions, symbol
+      and scope tables, permissions, MLS components and levels, type aliases,
+      and path, port and other labeling fields; invalid or malformed policy
+      data is rejected instead of being processed unsafely. checkpolicy now
+      also validates the policy database before writing it.
+    - Added overflow, bounds and allocation checks across libsepol,
+      libsemanage, libselinux, checkpolicy and secilc.
+  - Notable bug fixes:
+    - checkpolicy: fix double free of fstype in define_genfs_context_helper
+    - checkpolicy: fix operator precedence in flavor check
+    - checkpolicy: reject self as a type alias name
+    - checkpolicy: preserve policy type when reading a binary module
+- Source URLs: upstream tags are prefixed with "v" now
+
+-------------------------------------------------------------------
+Wed Dec  2 13:07:50 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- keyring: update bachradsusi.gpg for next release 
+
+-------------------------------------------------------------------
 Mon Jul  6 12:23:06 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.11

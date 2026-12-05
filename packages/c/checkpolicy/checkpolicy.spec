@@ -16,16 +16,16 @@
 #
 
 
-%define libsepol_ver 3.11
+%define libsepol_ver 3.12
 Name:           checkpolicy
-Version:        3.11
+Version:        3.12
 Release:        0
 Summary:        SELinux policy compiler
 License:        GPL-2.0-or-later
 Group:          Productivity/Security
 URL:            https://github.com/SELinuxProject/selinux
-Source0:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{name}-%{version}.tar.gz
-Source1:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{name}-%{version}.tar.gz.asc
+Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz
+Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz.asc
 Source2:        checkpolicy.keyring
 Source3:        checkpolicy-tests.tar.gz
 BuildRequires:  bison
