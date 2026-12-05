@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 04 17:11:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.66.1:
+  * build(deps): bump chainguard.dev/apko to v1.5.6 for
+    GHSA-8w38-mp5q-mp8m (#2774)
+  * fix(container): resolve bubblewrap layer links inside the guest
+    root (#2773)
+  * sca: scan only kernel module files for vermagic (#2758)
+
+-------------------------------------------------------------------
 Thu Nov 26 05:41:22 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.66.0:
