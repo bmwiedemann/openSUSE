@@ -48,6 +48,10 @@ BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(dri2proto)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xext)
+%if 0%{?suse_version} > 1500
+BuildRequires:  xorg-x11-server-Xvfb
+BuildRequires:  xvfb-run
+%endif
 
 %description
 This package contains the libvdpau wrapper library and the libvdpau_trace
@@ -115,6 +119,12 @@ VDPAU_LIBS="-L%{buildroot}/%{_libdir} -lvdpau -lX11"
 popd
 
 cp %{_sourcedir}/README .
+
+%check
+# Xvfb and this test are only enabled for the newer codestreams.
+%if 0%{?suse_version} > 1500
+xvfb-run -a %{__meson} test -C %{_vpath_builddir} %{?_smp_mflags} --print-errorlogs
+%endif
 
 %post -n libvdpau1 -p /sbin/ldconfig
 %postun -n libvdpau1 -p /sbin/ldconfig

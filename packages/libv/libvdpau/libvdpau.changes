@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  2 14:49:48 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit test: run meson test under Xvfb.
+  Add xvfb-run and xorg-x11-server-Xvfb to BuildRequires.
+
+-------------------------------------------------------------------
 Sun Jan 18 18:52:01 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
 
 - Update to vdpauinfo 1.5

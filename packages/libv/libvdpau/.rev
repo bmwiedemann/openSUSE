@@ -411,4 +411,12 @@
 - supersedes U_Support-AV1.patch</comment>
     <requestid>1327963</requestid>
   </revision>
+  <revision rev="43" vrev="6">
+    <srcmd5>82fd566ec235f46d82065263371df1e4</srcmd5>
+    <version>1.5</version>
+    <time>1796494149</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1402653</requestid>
+  </revision>
 </revisionlist>
