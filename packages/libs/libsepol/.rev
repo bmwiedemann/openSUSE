@@ -546,4 +546,45 @@
     <comment>selinux toolchain 3.11</comment>
     <requestid>1364577</requestid>
   </revision>
+  <revision rev="64" vrev="1">
+    <srcmd5>68f0ab9d3f8b0927d9d38eaf9e9d7a32</srcmd5>
+    <version>3.12</version>
+    <time>1796494141</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.12
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12
+  - Fixes security vulnerabilities in libsepol: GHSA-r6m6-f5mx-4g63
+  - User-visible changes:
+    - Added a --multiple-decls option to checkpolicy and libsepol to allow a
+      type or type attribute to be declared more than once, with the
+      declarations merged, mirroring the secilc option of the same name.
+    - Dropped support for kernel policy versions older than 30 (Linux v4.3)
+      and modular policy versions older than 18 in libsepol; this affects
+      building, converting and analyzing policies that use older versions.
+      libselinux no longer probes legacy /selinux and /proc nodes for
+      selinuxfs, making Linux v3.0 the minimum supported kernel version
+      (#468).
+  - Security/hardening changes:
+    - Significantly strengthened validation of binary and source policies in
+      libsepol and checkpolicy, including checks on policy versions, symbol
+      and scope tables, permissions, MLS components and levels, type aliases,
+      and path, port and other labeling fields; invalid or malformed policy
+      data is rejected instead of being processed unsafely. checkpolicy now
+      also validates the policy database before writing it.
+    - Added overflow, bounds and allocation checks across libsepol,
+      libsemanage, libselinux, checkpolicy and secilc.
+  - Development-relevant changes:
+    - Added fuzzers and bad-data tests for policy, module, CIL, file-context
+      and package processing; expanded fuzzing documentation and seed corpora.
+  - Notable bug fixes:
+    - libsepol/cil: Fix double free in cil_deny.c
+    - libsepol: Prevent OOB access of array when copying scope information
+    - libsepol: Prevent NULL dereference in hierarchy_add_type_callback
+    - libsepol: fix permission value collision when linking an undeclared
+      class
+- Source URLs: upstream tags are prefixed with &quot;v&quot; now
+- keyring: update bachradsusi.gpg for next release 
+-</comment>
+    <requestid>1402967</requestid>
+  </revision>
 </revisionlist>
