@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec  3 08:43:27 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.6.0
+  * Raise required version of libmongocrypt from 1.20.0 to 1.21.0
+    to support In-Use Encryption (corresponds to the CMake option:
+    'ENABLE_CLIENT_SIDE_ENCRYPTION').
+  * The 'prefixPreview', 'suffixPreview', and 'substringPreview'
+    query types are no longer supported by In-Use Encryption and
+    now return an error. Use the 'prefix', 'suffix', and 'substring'
+    query types instead.
+  * The minimum supported MongoDB Server version is raised from
+    4.2 to 4.4.
+    This is in accordance with MongoDB Software Lifecycle.
+  New Features
+  * Add the 'srvAllowedHostsSuffix' URI option.
+  * Support HTTP proxies for In-Use Encryption KMS connections by
+    setting a KMS connect callback (mongoc_kms_connect_callback_t)
+    with 'mongoc_client_encryption_opts_set_kms_connect_callback'
+    or 'mongoc_auto_encryption_opts_set_kms_connect_callback'.
+  Improvements
+  * Allow valid SRV hostnames with fewer than three labels.
+
+-------------------------------------------------------------------
 Thu Nov 26 09:18:16 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2.5.10
