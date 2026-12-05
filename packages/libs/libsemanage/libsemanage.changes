@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12
+  - Fixes security vulnerabilities in libsemanage: GHSA-jvcf-rc9g-vh7r (bsc#1291898)
+  - User-visible changes:
+    - Added support for read-only policy module store roots in libsemanage via
+      a new semanage.conf ro-store-root option: vendor modules can be shipped
+      under /usr/lib/selinux and are searched after the writable store-root
+      when reading, while the writable store contains only the local
+      customizations. Module listings span every store root and modules owned
+      by a read-only store cannot be removed or enabled. semanage.conf itself
+      is now searched under both /etc and /usr/lib.
+    - semodule and other libsemanage users now block on the module store lock
+      by default instead of giving up after five seconds, making overlapping
+      semodule transactions from rpm scriptlets or configuration management
+      reliable (#181).
+    - Added a semanage.conf option to sort file_contexts.local by specificity
+      so that the most specific local file-context customization wins instead
+      of the most recently added one (#40).
+    - Hardening of sandbox, libselinux, and libsemanage
+  - Security/hardening changes:
+    - Added overflow, bounds and allocation checks across libsepol,
+      libsemanage, libselinux, checkpolicy and secilc.
+  - Notable bug fixes:
+    - libsemanage: prevent file-context injection via crafted NSS strings
+    - libsemanage: escape regex metacharacters when substituting NSS strings
+    - libsemanage: user_base_parse: prevent OOB read on truncated config
+    - libsemanage/genhomedircon: reject users with a relative home directory
+- Source URLs: upstream tags are prefixed with "v" now
+
+-------------------------------------------------------------------
+Wed Dec  2 13:07:50 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- keyring: update bachradsusi.gpg for next release 
+
+--------------------------------------------------------------------
 Mon Jul  6 15:16:46 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.11

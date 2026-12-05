@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12
+  - Notable bug fixes:
+    - libsemanage: treat module data as bytes in the Python bindings
+    - libsemanage: initialize Python module buffers before argument
+      conversion
+- Source URLs: upstream tags are prefixed with "v" now
+
+-------------------------------------------------------------------
+Wed Dec  2 13:07:50 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- keyring: update bachradsusi.gpg for next release 
+
+--------------------------------------------------------------------
 Mon Jul  6 15:16:46 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.11
