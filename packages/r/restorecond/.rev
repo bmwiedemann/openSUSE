@@ -198,4 +198,27 @@
     <comment>selinux toolchain 3.11</comment>
     <requestid>1364572</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>9e3da7300921c086054bbed45e7d36dd</srcmd5>
+    <version>3.12</version>
+    <time>1796494197</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.12
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12
+  - Security/hardening changes:
+    - Hardened sandbox, newrole, restorecond and mcstrans handling of
+      commands, temporary files, signals and configuration data, including
+      constant-time comparison of shadow password hashes in newrole, bounded
+      Include nesting depth in mcstrans, a hardened mcstrans systemd service
+      file, and use of openat2() where available in sandbox/seunshare,
+      restorecond and selinux_restorecon(3).
+  - Notable bug fixes:
+    - restorecond: switch terminate to sig_atomic_t for async-signal-safety
+    - restorecond: copy homedir to avoid overwrite by later getpw*() calls
+    - restorecond: fix type of utmpwatcher_handle()
+- Source URLs: upstream tags are prefixed with &quot;v&quot; now
+- keyring: update bachradsusi.gpg for next release 
+-</comment>
+    <requestid>1402970</requestid>
+  </revision>
 </revisionlist>

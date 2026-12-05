@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12
+  - Security/hardening changes:
+    - Hardened sandbox, newrole, restorecond and mcstrans handling of
+      commands, temporary files, signals and configuration data, including
+      constant-time comparison of shadow password hashes in newrole, bounded
+      Include nesting depth in mcstrans, a hardened mcstrans systemd service
+      file, and use of openat2() where available in sandbox/seunshare,
+      restorecond and selinux_restorecon(3).
+  - Notable bug fixes:
+    - restorecond: switch terminate to sig_atomic_t for async-signal-safety
+    - restorecond: copy homedir to avoid overwrite by later getpw*() calls
+    - restorecond: fix type of utmpwatcher_handle()
+- Source URLs: upstream tags are prefixed with "v" now
+
+-------------------------------------------------------------------
+Wed Dec  2 13:07:50 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- keyring: update bachradsusi.gpg for next release 
+
+--------------------------------------------------------------------
 Mon Jul  6 15:08:26 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.11
