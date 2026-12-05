@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 04 16:55:27 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 0.27.0:
+  * Toggle reverse DNS while tracing (#192).
+  * fix(deps): update cookie to 0.18.3 (#188).
+  * fix(deps): update url for RUSTSEC-2026-0592 (#187).
+
+-------------------------------------------------------------------
 Sun Nov 15 12:21:54 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 0.26.0:
