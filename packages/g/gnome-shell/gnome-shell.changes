@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Wed Dec  2 08:31:40 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 51.2:
+  * Remember previous keyboard backlight level
+  * Do not rely on AccountsService to recover username
+  * Do not forward space character when waking up lock screen
+  * Tweak caret style
+  * Do not treat removal of external network connections as failure
+  * Fix password entry sometimes not showing after suspend
+  * Do not block when deactivating network connections
+  * Fix glitch in top bar workspace indicator
+  * Fix notifications getting stuck when updated during hiding
+  * Misc. bug fixes and cleanups
+  * Updated translations.
+
+-------------------------------------------------------------------
 Fri Nov 13 20:36:17 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Pull in xdg-desktop-portal-gtk and xdg-desktop-portal-gnome by default:

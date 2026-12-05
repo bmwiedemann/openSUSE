@@ -21,7 +21,7 @@
 %define mutter_req 51.0
 
 Name:           gnome-shell
-Version:        51.1
+Version:        51.2
 Release:        0
 Summary:        GNOME Shell
 # shew extension is LGPL 2.1; gnome-shell-extension-tool is GPL-3.0-or-later

@@ -2792,4 +2792,23 @@ Upstream applied and then reverted gnome-shell-animations-speedup.patch for the 
   for sandboxing and UI decorations.</comment>
     <requestid>1400238</requestid>
   </revision>
+  <revision rev="297" vrev="1">
+    <srcmd5>880b2ee4826e6203e535636056da0a83</srcmd5>
+    <version>51.2</version>
+    <time>1796494157</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 51.2:
+  * Remember previous keyboard backlight level
+  * Do not rely on AccountsService to recover username
+  * Do not forward space character when waking up lock screen
+  * Tweak caret style
+  * Do not treat removal of external network connections as failure
+  * Fix password entry sometimes not showing after suspend
+  * Do not block when deactivating network connections
+  * Fix glitch in top bar workspace indicator
+  * Fix notifications getting stuck when updated during hiding
+  * Misc. bug fixes and cleanups
+  * Updated translations.</comment>
+    <requestid>1402745</requestid>
+  </revision>
 </revisionlist>
