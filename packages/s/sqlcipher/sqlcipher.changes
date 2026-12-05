@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Fri Dec  4 11:39:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 4.21.0:
+  * Fix rare cache corruption where rollback of a schema change
+    could fail with SQLITE_CORRUPT though the database is intact
+  * Allow initialization via SQLITE_EXTRA_INIT_MUTEXED to avoid
+    a race between concurrent connections
+  * Block on page size mismatch between plaintext header and
+    the current SQLCipher context
+  * Block PRAGMA cipher_migrate when the main database is
+    read-only
+  * Keep URI parameters when cipher_migrate reopens the main
+    database
+  * Skip automatic cleanup when keyed connections remain open
+    at process exit
+  * Generate the random salt on first-page encryption under VFS
+    file preallocation
+
+-------------------------------------------------------------------
 Tue Oct 27 18:37:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 4.20.0:
@@ -391,4 +410,3 @@ Wed Dec 18 15:40:13 UTC 2013 - goedhart.martijn@gmail.com
 Wed Dec 18 15:31:39 UTC 2013 - goedhart.martijn@gmail.com
 
 - Update to 8d0acdb (2013-12-06)
-

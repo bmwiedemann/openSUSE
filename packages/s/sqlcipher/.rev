@@ -291,4 +291,12 @@
     <comment>Update sqlcipher to 4.20.0.</comment>
     <requestid>1393175</requestid>
   </revision>
+  <revision rev="27" vrev="1">
+    <srcmd5>8f27967a8cb913399c86ef74423be4fa</srcmd5>
+    <version>4.21.0</version>
+    <time>1796494200</time>
+    <user>dimstar_suse</user>
+    <comment>Update sqlcipher to 4.21.0</comment>
+    <requestid>1403018</requestid>
+  </revision>
 </revisionlist>
