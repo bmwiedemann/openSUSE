@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec  4 10:38:37 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 9.11.0
+  - Ardour 9.11 is now available, and is primarily a bugfix release
+    to address some crashing issues with a variety of VST3 plugins.
+    As usual, though, there are some quality of life improvements,
+    notably for users of Novation Launchkey MK4 users.
+
+-------------------------------------------------------------------
 Wed Nov 11 13:03:59 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 9.10.0
