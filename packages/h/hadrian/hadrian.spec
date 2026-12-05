@@ -16,7 +16,7 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-%global ghc_ver 9.14.0.20251128
+%global ghc_ver 9.14.2
 
 Name:           hadrian
 Version:        0.1.0.0
