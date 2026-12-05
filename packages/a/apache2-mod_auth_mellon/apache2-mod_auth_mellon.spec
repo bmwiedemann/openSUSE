@@ -1,7 +1,7 @@
 #
 # spec file for package apache2-mod_auth_mellon
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,7 +18,7 @@
 
 %define upstream_name mod_auth_mellon
 Name:           apache2-mod_auth_mellon
-Version:        0.19.1
+Version:        0.19.2
 Release:        0
 Summary:        A SAML 2.0 authentication module for the Apache Server
 License:        GPL-2.0-or-later

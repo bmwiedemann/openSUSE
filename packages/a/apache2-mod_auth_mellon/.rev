@@ -50,4 +50,12 @@
   * Documentation cleanups and improvements. (forwarded request 1230113 from pgajdos)</comment>
     <requestid>1232178</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>1601e566dee2cd9683265c2c90804488</srcmd5>
+    <version>0.19.2</version>
+    <time>1796494269</time>
+    <user>dimstar_suse</user>
+    <comment>CVE-2026-133166</comment>
+    <requestid>1403156</requestid>
+  </revision>
 </revisionlist>
