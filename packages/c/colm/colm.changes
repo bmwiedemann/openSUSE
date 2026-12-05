@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 16:50:15 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add colm-fix-cfc_seek-signature.patch: Fix cfc_seek callback signature for 32-bit architectures (fopencookie expects off64_t *offset).
+
+-------------------------------------------------------------------
 Fri Jul  8 12:50:08 UTC 2022 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
 - Backport patches to fix signed/unsigned char usage on Arm:

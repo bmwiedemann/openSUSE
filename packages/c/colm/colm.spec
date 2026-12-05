@@ -1,7 +1,7 @@
 #
 # spec file for package colm
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -31,6 +31,8 @@ Patch2:         reproducible.diff
 Patch3:         e1f1c598.patch
 Patch4:         6895f7d1.patch
 Patch5:         9f0ac141.patch
+# PATCH-FIX-UPSTREAM colm-fix-cfc_seek-signature.patch -- Fix cfc_seek callback signature for 32-bit architectures
+Patch6:         colm-fix-cfc_seek-signature.patch
 BuildRequires:  asciidoc
 BuildRequires:  gcc-c++
 BuildRequires:  libtool
