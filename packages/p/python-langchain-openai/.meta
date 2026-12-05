@@ -6,5 +6,6 @@ openai SDK.
 It provides chat models, LLMs, embeddings and tokenization helpers that let
 the OpenAI and Azure OpenAI services be used as components in the LangChain
 ecosystem.</description>
+  <devel project="devel:languages:python" package="python-langchain-openai"/>
   <url>https://github.com/langchain-ai/langchain</url>
 </package>

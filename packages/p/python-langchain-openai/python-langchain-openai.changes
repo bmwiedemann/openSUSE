@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Fri Dec  4 03:01:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.8.6:
+  * Fix pushing StructuredPrompt | ChatOpenAI to the LangSmith
+    Prompt Hub (400 since 1.7.4): the structured-output refusal
+    check now lives inside the parser step instead of its own
+    step, so the chain is prompt | model | parser again
+  * Model profiles expose prompt-cache policies (implicit/explicit
+    caching, supported TTLs, minimum tokens, breakpoint limits)
+  * Refresh OpenAI model profile data
+- Raise the langchain-core requirement to 1.9.0, as upstream does
+
+-------------------------------------------------------------------
 Fri Nov 20 06:24:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.8.5 (includes 1.8.4):

@@ -227,4 +227,12 @@ The new azure-identity extra is not required: the import is guarded and falls ba
     <comment>Update python-langchain-openai to 1.8.5: retryable in-stream server errors, streamed Responses tool-call fix, normalized finish reason.</comment>
     <requestid>1399604</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>6a7ecf55fbbf1ea249fc34a883b1394a</srcmd5>
+    <version>1.8.6</version>
+    <time>1796494214</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langchain-openai to 1.8.6: Prompt Hub structured-output fix, prompt-cache model profiles, core floor 1.9.0.</comment>
+    <requestid>1403077</requestid>
+  </revision>
 </revisionlist>
