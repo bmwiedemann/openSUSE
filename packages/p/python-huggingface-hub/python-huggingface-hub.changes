@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec  4 18:13:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.6.0:
+  * Manage resource groups from CLI and Python API
+    (hf resource-groups create/update/delete/assign)
+  * New hf billing credits commands and HfApi credit APIs
+  * Deploy Inference Endpoints by region (us/eu); vendor
+    deprecated, hardware lists one entry per instance
+    (breaking: hardware loses vendor/region/status)
+  * Jobs take scheduling_timeout, show hardware availability,
+    filter running jobs server-side, retry transient waits
+  * Harden downloads: reject unsafe commit hash and ETag,
+    stop following metadata-carrying /resolve redirects
+  * hf auth login re-logs in when already logged in;
+    add hf auth whoami --raw
+  * Inference Providers: drop retired helpers, route chat
+    through the router (breaking)
+  * Telemetry opt-out forwarded to hf_xet (floor 1.8.0);
+    cache, bucket, upload and CLI fixes
+- No new runtime dependencies or console scripts, so the
+  existing packaging still applies
+
+-------------------------------------------------------------------
 Thu Nov 26 18:11:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.5.0:
