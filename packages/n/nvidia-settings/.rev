@@ -194,4 +194,12 @@ make use of %ldconfig_scriptlets</comment>
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1393658</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>dce9ba0dc351724338f65d5ea563e67f</srcmd5>
+    <version>580.196.11</version>
+    <time>1796494164</time>
+    <user>dimstar_suse</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1402780</requestid>
+  </revision>
 </revisionlist>
