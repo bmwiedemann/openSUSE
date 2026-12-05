@@ -30,6 +30,8 @@ Source1:        https://waterlander.net/dos2unix/files/%{name}-%{version}.tar.gz
 Source2:        %{name}.keyring
 Provides:       unix2dos = %{version}
 Obsoletes:      unix2dos < %{version}
+BuildRequires:  perl(Test::Harness)
+BuildRequires:  perl(Test::Simple)
 
 %description
 Dos2unix is used to convert plain text from DOS (CR/LF) format. Mac2unix
@@ -50,6 +52,12 @@ export RPM_OPT_FLAGS
 %make_install docdir=%{_defaultdocdir}/%{name} HTMLEXT="html"
 %find_lang dos2unix --all-name --with-man
 rm %{buildroot}%{_defaultdocdir}/%{name}/COPYING.txt
+
+%check
+# %prep drops the exec bit, but the suite needs it to probe locales.
+# glibc-locale is not required; the suite uses the locales present.
+chmod +x test/chk_loc.sh
+%make_build test
 
 %files -f dos2unix.lang
 %license COPYING.txt
