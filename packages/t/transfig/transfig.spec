@@ -40,10 +40,13 @@ Patch43:        fig2dev-3.2.6-fig2mpdf.patch
 Patch44:        fig2dev-3.2.6-fig2mpdf-doc.patch
 Patch45:        transfig-gcc14.patch
 Patch47:        0001-Use-native-fig2dev-pdf-output-instead-of-epstopdf.patch
+BuildRequires:  autoconf
 BuildRequires:  fdupes
+BuildRequires:  ghostscript
 BuildRequires:  libjpeg-devel
 BuildRequires:  libpng-devel
 BuildRequires:  netpbm
+BuildRequires:  rgb
 BuildRequires:  sharutils
 #!BuildIgnore:  texlive-tex4ht
 BuildRequires:  texlive-courier
@@ -55,6 +58,7 @@ BuildRequires:  tex(8r.enc)
 BuildRequires:  tex(beamer.cls)
 BuildRequires:  tex(german.sty)
 BuildRequires:  tex(multimedia.sty)
+BuildRequires:  tex(pict2e.sty)
 BuildRequires:  tex(times.sty)
 BuildRequires:  tex(xmpmulti.sty)
 Provides:       fig2dev
@@ -184,6 +188,11 @@ pushd fig2mpdf/doc
 popd
 
 %fdupes %{buildroot}
+
+%check
+# The suite skips its install check when INSTALLCHECK=no, because %check
+# runs against the build tree, not against installed files.
+%make_build check
 
 %files
 %defattr(-,root,root)

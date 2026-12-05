@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Nov 27 16:16:07 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream autotest suite with make check.
+- Add BuildRequires for autoconf, ghostscript, rgb and tex(pict2e.sty)
+  needed to rebuild and run the test suite.
+- 116 tests pass, 1 test is skipped (install check).
+
+-------------------------------------------------------------------
 Fri May 16 09:32:21 UTC 2025 - Dr. Werner Fink <werner@suse.de>
 
 - Work around bug in obs service
