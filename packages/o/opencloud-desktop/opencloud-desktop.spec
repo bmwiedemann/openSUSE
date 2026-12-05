@@ -17,10 +17,10 @@
 
 
 # LibreGraph version to build against (statically):
-%define libregraph_version 1.0.7
+%define libregraph_version 1.0.8
 %global __requires_exclude qt6qmlimport\\(eu\\.OpenCloud\\.*
 Name:           opencloud-desktop
-Version:        4.0.0 
+Version:        5.0.0
 Release:        0
 Summary:        The OpenCloud synchronization client
 License:        GPL-2.0-only AND GPL-3.0-only
@@ -41,7 +41,7 @@ BuildRequires:  cmake(Qt6Concurrent)
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Gui)
-BuildRequires:  cmake(Qt6Keychain) >= 0.12.0
+BuildRequires:  cmake(Qt6Keychain) >= 0.13.0
 BuildRequires:  cmake(Qt6LinguistTools)
 BuildRequires:  cmake(Qt6Network)
 BuildRequires:  cmake(Qt6Quick)
@@ -157,9 +157,9 @@ rm -rf \
 
 %files -n libopencloudsync0
 %{_libdir}/libOpenCloudLibSync.so.0
-%{_libdir}/libOpenCloudLibSync.so.4.*
+%{_libdir}/libOpenCloudLibSync.so.5.*
 %{_libdir}/libOpenCloudResources.so.0
-%{_libdir}/libOpenCloudResources.so.4.*
+%{_libdir}/libOpenCloudResources.so.5.*
 
 %files -n libopencloudsync-devel
 %{_libdir}/libOpenCloudLibSync.so
