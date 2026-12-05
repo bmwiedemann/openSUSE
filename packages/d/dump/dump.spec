@@ -44,6 +44,9 @@ BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  pkgconfig(zlib)
 Suggests:       %{name}-rmt = %{version}
 Suggests:       mt
+BuildRequires:  gcc-c++
+BuildRequires:  pkgconfig(catch2)
+BuildRequires:  pkgconfig(catch2-with-main)
 
 %description
 The dump package contains both dump and restore.  Dump examines files
@@ -81,6 +84,7 @@ export CFLAGS="%{optflags} -fcommon"
   --with-rmtpath=%{_bindir} \
   --enable-werror=no
 %make_build
+%make_build -C faketape faketape_test
 
 %install
 %make_install
@@ -88,6 +92,11 @@ mv examples/encrypted_rmt .
 # Also provide ermt as an rmt implementation
 ln -s %{_bindir}/ermt %{buildroot}%{_bindir}/rmt
 ln -s %{_mandir}/man1/ermt.1 %{buildroot}%{_mandir}/man1/rmt.1
+
+%check
+# Upstream leaves TESTS unset: its testing/ integration scripts need root/FUSE
+# and are export-ignored from the release tarball. Only the unit suite runs.
+./faketape/faketape_test
 
 %if 0%{?suse_version} <= 1600 || 0%{?suse_version} >= 1699
 %post rmt
