@@ -1,0 +1,31 @@
+-------------------------------------------------------------------
+Thu Dec  3 11:26:23 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Use the upstream tarball directly instead of SCM services
+
+-------------------------------------------------------------------
+Wed Dec  2 15:29:27 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Update to version 0.8.0.9335:
+  * Add GUI tabs, split panes and saved layouts
+  * Add command blocks, output folding and Ctrl+click opening
+    of URLs and paths
+  * Add kitty graphics animations, ReGIS and text-sizing
+    protocol support
+  * Add hint mode and pixel-based smooth scrolling
+  * Improve terminal throughput and reflow/resize handling
+- Build against system libraries instead of fetching them
+  with CPM
+- Disable utempter support, utempter-devel is not available
+  in Factory
+
+-------------------------------------------------------------------
+Fri Aug  9 09:52:46 UTC 2024 - Muhammad Akbar Yanuar Mantari <mantarimay@pm.me>
+
+- Add conditional build for leap with force gcc version
+
+-------------------------------------------------------------------
+Tue Oct 10 21:02:12 UTC 2023 - Muhammad Akbar Yanuar Mantari <mantarimay@pm.me>
+
+- Initial package
+
