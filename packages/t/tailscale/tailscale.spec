@@ -17,7 +17,7 @@
 
 
 Name:           tailscale
-Version:        1.104.7
+Version:        1.106.4
 Release:        0
 Summary:        The easiest, most secure way to use WireGuard and 2FA
 License:        Apache-2.0 AND BSD-3-Clause AND MIT AND BSD-2-Clause AND ISC AND (FTL OR GPL-2.0-or-later)

@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Fri Dec  4 10:10:32 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.106.4
+  tailscale status --verbose shows a hybrid-pq label, and tailscale
+  status --json reports "Protocol": "wg-v1-ts-pqh-v1", when the
+  connection to another node is using ML-KEM-768 (Noise IKhfs).
+
+-------------------------------------------------------------------
+Thu Dec  3 00:22:16 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.106.3
+  Note: 1.106.0, 1.106.1, and 1.106.2 were release candidates
+  intended for testing only.
+
+  - WireGuard handshakes between supported peers include ML-KEM-768
+    (Noise IKhfs), protecting against store now, decrypt later
+    post-quantum attacks.
+  - Auto generation of ID tokens for the workload identity
+    federation authentication flow is supported on Microsoft Azure.
+  - The auth-exchange-attempts flag in tailscale up specifies the
+    number of workload identity federation or OAuth client token
+    exchange flow attempts.
+  - An issue where client logs could stop uploading after a network
+    outage until Tailscale was restarted is resolved.
+  - An issue where tailscale status briefly displayed irrelevant
+    health warnings during Tailscale startup is resolved.
+  - Throughput improves when Tailscale communicates with multiple
+    peers concurrently.
+  - An issue where tailscale status failed to report when a newer
+    Tailscale version was available is resolved.
+
+-------------------------------------------------------------------
 Wed Dec  2 12:51:56 UTC 2026 - Frederic Crozat <fcrozat@suse.com>
 
 - Drop PrivateDevice from tailscaled.service, it is causing

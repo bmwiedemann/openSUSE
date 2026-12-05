@@ -739,4 +739,35 @@
   specific devices for administrative tasks for instance. (forwarded request 1402402 from fcrozat)</comment>
     <requestid>1402699</requestid>
   </revision>
+  <revision rev="64" vrev="1">
+    <srcmd5>65e9e8076d1ae76b864041461434c4ff</srcmd5>
+    <version>1.106.4</version>
+    <time>1796494259</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.106.4
+  tailscale status --verbose shows a hybrid-pq label, and tailscale
+  status --json reports &quot;Protocol&quot;: &quot;wg-v1-ts-pqh-v1&quot;, when the
+  connection to another node is using ML-KEM-768 (Noise IKhfs).
+
+- Update to version 1.106.3
+  Note: 1.106.0, 1.106.1, and 1.106.2 were release candidates
+  intended for testing only.
+  - WireGuard handshakes between supported peers include ML-KEM-768
+    (Noise IKhfs), protecting against store now, decrypt later
+    post-quantum attacks.
+  - Auto generation of ID tokens for the workload identity
+    federation authentication flow is supported on Microsoft Azure.
+  - The auth-exchange-attempts flag in tailscale up specifies the
+    number of workload identity federation or OAuth client token
+    exchange flow attempts.
+  - An issue where client logs could stop uploading after a network
+    outage until Tailscale was restarted is resolved.
+  - An issue where tailscale status briefly displayed irrelevant
+    health warnings during Tailscale startup is resolved.
+  - Throughput improves when Tailscale communicates with multiple
+    peers concurrently.
+  - An issue where tailscale status failed to report when a newer
+    Tailscale version was available is resolved. (forwarded request 1402990 from darix)</comment>
+    <requestid>1403136</requestid>
+  </revision>
 </revisionlist>
