@@ -18,7 +18,7 @@
   -->
   <overwrite>
     <conditions>
-      <package>zig0.16:test</package>
+      <package>zig0.17:test</package>
     </conditions>
     <hardware>
       <memory>

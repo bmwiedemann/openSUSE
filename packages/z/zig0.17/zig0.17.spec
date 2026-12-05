@@ -17,7 +17,7 @@
 
 
 %global version_suffix 0.17
-%global version_current 0.17.0
+%global version_current 0.17.1
 %global origname zig%{version_suffix}
 # @BUILD_FLAVOR@ is substituted TEXTUALLY by obs-build, so it is empty for the
 # default flavor - hence the %%{nil}.  The %%else branch MUST define psuffix or
@@ -33,7 +33,7 @@
 %endif
 %global _lto_cflags %{nil}
 %global __builder   ninja
-# LLVM 21 is a hard requirement
+# LLVM 22 is a hard requirement
 %define clang_ver 22
 %if 0%{?suse_version} >= 1600
 %ifnarch aarch64
@@ -58,6 +58,9 @@ Source0:        https://ziglang.org/download/%{version}/zig-%{version}.tar.xz
 Source1:        macros.zig
 Source2:        zig%{version_suffix}-rpmlintrc
 Source99:       series
+# Source-Binary-Exception: zig-*.tar.xz:zig-*/stage1/zig1.wasm -- bootstrap: stage1 compiler builds zig2 and compiler_rt from source because this CMake build has no packaged-Zig bootstrap input
+# Source-Binary-Exception: zig-*.tar.xz:zig-*/lib/std/compress/xz/testdata/*.xz -- test-data: compressed ELF fixtures are only read by xz decoder tests
+# Source-Binary-Exception: zig-*.tar.xz:zig-*/lib/std/tar/testdata/*.tar -- test-data: malformed tar fixtures are only read by tar parser tests
 # PATCH-FIX-OPENSUSE 0000-remove-lld-in-cmakelist.patch boo#1193892 -- openSUSE ships no
 # lld%%{clang_ver}-devel, so LLD cannot be linked into the compiler.  Stop CMake from
 # looking for it.  Patch0/1/2 exist solely to work around that missing package; drop all
@@ -86,7 +89,8 @@ Patch3:         skip-localhost-test.patch
 # to https://codeberg.org/ziglang/zig, so there is no live upstream reference to give.
 # Keep _constraints' memory request above the value set here.
 Patch4:         bump_max_rss.patch
-
+# PATCH-FIX-OPENSUSE fix-CVE-2026-107891-wasi-libc.patch CVE-2026-107891 -- backport af6c78e344 to wasi-libc's separate regcomp.c
+Patch5:         fix-CVE-2026-107891-wasi-libc.patch
 BuildRequires:  (gcc13-c++ if gcc13)
 BuildRequires:  (gcc14-c++ if gcc14)
 BuildRequires:  (gcc15-c++ if gcc15)
@@ -99,14 +103,8 @@ BuildRequires:  glibc
 BuildRequires:  glibc-devel
 BuildRequires:  glibc-devel-32bit
 BuildRequires:  help2man
-BuildRequires:  liburing-devel
 BuildRequires:  lld%{?clang_ver}
 BuildRequires:  llvm%{?clang_ver}-devel
-# spec-cleaner DEVIATION: it wants to relocate this block below ExclusiveArch, which would
-# orphan the only conditional BuildRequires away from every other one.  Keep it here.
-%if %{with mold}
-BuildRequires:  mold
-%endif
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
 BuildRequires:  zstd
@@ -115,6 +113,9 @@ BuildRequires:  pkgconfig(zlib)
 # llvm-config is missing targets for ppc and arm architectures.
 # ExcludeArch:    ppc64 ppc64le %%arm %%ix86
 ExclusiveArch:  x86_64 aarch64 riscv64 %{mips64}
+%if %{with mold}
+BuildRequires:  mold
+%endif
 # The test flavor ships no binary package at all, so it must not advertise any of
 # the runtime deps or the zig/zig-implementation providers - OBS reads those for
 # scheduling even though rpmbuild produces nothing here.
@@ -161,7 +162,7 @@ Summary:        Zig Standard Library
 #     LGPL-2.1-or-later, ...).  A WITH exception is part of the grant and is kept.
 #  4. An OR is a choice offered to us: only the branch we elect is declared, never the
 #     branch we do not.
-#  5. A public domain dedication is declared SUSE-Public-Domain, openSUSE's spelling.
+#  - A public domain dedication is declared LicenseRef-SUSE-Public-Domain (SPDX LicenseRef).
 #  6. A grant that cannot be mapped to an id rpmlint accepts is omitted, never replaced by
 #     a near match.
 #  7. The surviving ids are AND-joined in case insensitive alphabetical order.
@@ -193,7 +194,7 @@ Summary:        Zig Standard Library
 #  * lib/libc/include/generic-netbsd/sys/acl.h still tags itself BSD-2-Clause-FreeBSD, a
 #    retired id.  The "views and conclusions" paragraph that used to distinguish it is not
 #    in the file, so it counts as BSD-2-Clause and no new term is needed.
-License:        Apache-2.0 WITH LLVM-exception AND APSL-1.1 AND APSL-2.0 AND Beerware AND BSD-1-Clause AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause AND CDDL-1.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later WITH Linux-syscall-note AND GPL-2.0-only WITH Linux-syscall-note AND GPL-2.0-or-later WITH Linux-syscall-note AND GPL-3.0-or-later WITH GCC-exception-3.1 AND Inner-Net-2.0 AND ISC AND LGPL-2.0-or-later WITH Linux-syscall-note AND LGPL-2.1-only WITH Linux-syscall-note AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH Linux-syscall-note AND MIT AND MIT-CMU AND NCSA AND RSA-MD AND SUSE-Public-Domain AND ZPL-2.1
+License:        Apache-2.0 WITH LLVM-exception AND APSL-1.1 AND APSL-2.0 AND Beerware AND BSD-1-Clause AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause AND CDDL-1.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later WITH Linux-syscall-note AND GPL-2.0-only WITH Linux-syscall-note AND GPL-2.0-or-later WITH Linux-syscall-note AND GPL-3.0-or-later WITH GCC-exception-3.1 AND Inner-Net-2.0 AND ISC AND LGPL-2.0-or-later WITH Linux-syscall-note AND LGPL-2.1-only WITH Linux-syscall-note AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH Linux-syscall-note AND MIT AND MIT-CMU AND NCSA AND RSA-MD AND LicenseRef-SUSE-Public-Domain AND ZPL-2.1
 Conflicts:      zig-libs < %{version_current}
 Provides:       zig-libs = %{version_current}
 Provides:       zig-libs-implementation = %{version_current}
@@ -307,7 +308,7 @@ cp -p lib/libcxx/LICENSE.TXT                           bundled-licenses/LICENSE.
 cp -p lib/libcxxabi/LICENSE.TXT                        bundled-licenses/LICENSE.libcxxabi
 cp -p lib/libunwind/LICENSE.TXT                        bundled-licenses/LICENSE.libunwind
 install -d %{buildroot}%{_docdir}/%{name}
-mv %{buildroot}/usr/doc/langref.html \
+mv %{buildroot}%{_prefix}/doc/langref.html \
   %{buildroot}%{_docdir}/%{name}/langref.html
 %endif
 

@@ -7,4 +7,27 @@
     <comment>needed for ghostty</comment>
     <requestid>1393916</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>00297a7ddefc115c0b59ffa5fa350845</srcmd5>
+    <version>0.17.1</version>
+    <time>1796494210</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 0.17.1:
+  * Fix compiler crash and miscompilation regressions in LLVM
+    codegen, @bitCast, @reduce, x86_64 ABI and vector handling
+  * Fix build-system dependency fetching, --fork handling and cache
+    invalidation
+  * Fix ELF, Mach-O and SPARC linking plus std.Io, HTTP and crypto
+    edge cases
+- CVE-2026-107891: musl regcomp integer overflows could cause
+  undersized allocations and out-of-bounds heap writes
+  * fix-CVE-2026-107891-wasi-libc.patch
+- Fix _constraints: the test-flavour 12G memory overwrite still
+  targeted zig0.16:test after the fork; point it at zig0.17:test
+- Spec cleanup:
+  * Drop the unused liburing build dependency
+  * Normalize the bundled public-domain identifier to
+    LicenseRef-SUSE-Public-Domain</comment>
+    <requestid>1403071</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Thu Nov 26 20:17:29 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.17.1:
+  * Fix compiler crash and miscompilation regressions in LLVM
+    codegen, @bitCast, @reduce, x86_64 ABI and vector handling
+  * Fix build-system dependency fetching, --fork handling and cache
+    invalidation
+  * Fix ELF, Mach-O and SPARC linking plus std.Io, HTTP and crypto
+    edge cases
+- CVE-2026-107891: musl regcomp integer overflows could cause
+  undersized allocations and out-of-bounds heap writes
+  * fix-CVE-2026-107891-wasi-libc.patch
+- Fix _constraints: the test-flavour 12G memory overwrite still
+  targeted zig0.16:test after the fork; point it at zig0.17:test
+- Spec cleanup:
+  * Drop the unused liburing build dependency
+  * Normalize the bundled public-domain identifier to
+    LicenseRef-SUSE-Public-Domain
+
+-------------------------------------------------------------------
 Fri Oct 30 13:32:22 UTC 2026 - C Aasted <dezzadk@gmail.com>
 
 - Update to 0.17.0:
