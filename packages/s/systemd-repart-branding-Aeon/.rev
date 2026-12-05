@@ -55,4 +55,13 @@
     <comment></comment>
     <requestid>1332420</requestid>
   </revision>
+  <revision rev="8" vrev="8">
+    <srcmd5>3ab38ab62f41b4a668c1226bd7b618f8</srcmd5>
+    <version>20240404</version>
+    <time>1796494203</time>
+    <user>dimstar_suse</user>
+    <comment>- Enable nodatacow for /var
+  Fixes https://github.com/AeonDesktop/Project/issues/38</comment>
+    <requestid>1403048</requestid>
+  </revision>
 </revisionlist>

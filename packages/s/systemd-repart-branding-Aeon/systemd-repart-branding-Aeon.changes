@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec  4 11:47:49 UTC 2026 - Richard Brown <rbrown@suse.com>
+
+- Enable nodatacow for /var
+  Fixes https://github.com/AeonDesktop/Project/issues/38 
+
+-------------------------------------------------------------------
 Tue Feb 10 22:59:58 UTC 2026 - Tobias Görgens <suse.snooper541@passmail.net>
 
 - Exclude /var/tmp/ from copy list
