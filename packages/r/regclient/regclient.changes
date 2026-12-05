@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Fri Dec 04 17:23:43 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.12.0:
+  * Security:
+    - Verify blob digests on tar reader close. (PR 1160)
+  * Breaking:
+    - Errors previously generated in a blob read have been moved to
+      the blob close. (PR 1160)
+  * Features:
+    - Support overriding the hostname with regctl --host. (PR 1157)
+  * Fixes:
+    - Retry 503 (service unavailable). (PR 1150)
+    - docker credential helper overrides store. (PR 1153)
+    - Token can override credential helper. (PR 1154)
+    - Support ARM v6 and AMD64 variants. (PR 1156)
+    - Redirect hardening against blind SSRF. (PR 1159)
+
+-------------------------------------------------------------------
 Wed Oct 21 05:05:28 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.11.7:
