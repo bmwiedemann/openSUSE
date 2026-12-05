@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 21:58:03 UTC 2026 - Aaron Puchert <aaronpuchert@alice-dsl.net>
+
+- Update to version 23.1.7.
+  * This release contains bug-fixes for the LLVM 23.1.0 release.
+    This release is API and ABI compatible with 23.1.0.
+
+-------------------------------------------------------------------
 Tue Nov 17 21:44:50 UTC 2026 - Aaron Puchert <aaronpuchert@alice-dsl.net>
 
 - Update to version 23.1.6.
