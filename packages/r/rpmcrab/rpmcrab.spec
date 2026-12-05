@@ -10,16 +10,16 @@
 # case the license is the MIT License). In either case, the license is the
 # MIT License.
 #
-# Please submit bugfixes or comments via https://github.com/plusky/rpmcrab/issues
+# Please submit bugfixes or comments via https://github.com/geckonia/rpmcrab/issues
 #
 
 Name:           rpmcrab
-Version:        0.4.4
+Version:        0.4.5
 Release:        0
 Summary:        Rust rewrite of rpmlint
 License:        GPL-2.0-or-later
-URL:            https://github.com/plusky/rpmcrab
-Source:         https://github.com/plusky/rpmcrab/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+URL:            https://github.com/geckonia/rpmcrab
+Source:         https://github.com/geckonia/rpmcrab/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # Vendored per bump with the cargo_vendor service in _service
 # (filter=true strips the Windows-only import libraries no Linux
 # target reads); regenerate with `geectl local-build service-run
