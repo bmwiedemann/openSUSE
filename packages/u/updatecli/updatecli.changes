@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Fri Dec 04 17:25:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.126.0:
+  * Features
+    - feat(actions): add forcelabelcreation to create missing
+      labels (GitHub only) (#10869)
+    - feat(cmd): add --local-checkout to diff to read the local
+      checkout instead of a clone (#11601)
+    - feat: allow manifest:// for path relative to a
+      manifest (#11567)
+    - feat(compose): add the compose validate command (#11589)
+  * Bug Fixes
+    - fix(autodiscovery): skip directories that cannot be
+      read (#11414)
+    - fix(github): keep the pull request open when commitusingapi
+      resets the branch (#11548)
+    - fix(gitlabsearch): add structure squash to keep custom
+      parameters (#11518)
+    - fix(azuredevopssearch): keep spec credentials over
+      environment variables (#11599)
+    - fix: read values file from current directory after one from
+      another directory (#11552)
+    - fix: embed Windows asInvoker application manifest to prevent
+      UAC elevation prompt (#11547)
+    - feat(npm): allow opting into deprecated versions (#11554)
+  * Maintenance
+    - chore(dockerfile): upgrade node version (#11588)
+    - deps(go): bump module github.com/drone/go-scm to
+      v1.42.23 (#11587)
+    - deps: bump Updatecli GH action to v3.12.0 (#11577)
+    - deps(go): bump module github.com/moby/buildkit to
+      v0.35.1 (#11571)
+    - install Updatecli gha workflows v0.125.0 (#11533)
+
+-------------------------------------------------------------------
 Sat Nov 28 11:17:17 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.125.0:
