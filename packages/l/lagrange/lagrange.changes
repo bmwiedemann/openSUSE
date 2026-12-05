@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec  4 22:35:07 UTC 2026 - Adam Mizerski <adam@mizerski.pl>
+
+- update to 2.0.5
+  - Fixed: Import may duplicate trashed bookmarks. Previously created duplicates
+    are now removed.
+  - Improved speed of importing bookmarks.
+
+-------------------------------------------------------------------
 Thu Nov 26 16:44:07 UTC 2026 - Adam Mizerski <adam@mizerski.pl>
 
 - update to 2.0.4
