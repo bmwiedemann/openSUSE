@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Wed Dec  2 15:16:25 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Fix Source0 to the GitHub release download URL; the previous URL
+  returns 404.
+- Run the 8 upstream test programs with make check, serially since
+  they share user-dict.dat. No new BuildRequires.
+
+-------------------------------------------------------------------
+Sat Nov 28 13:48:54 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- Drop fix-build-on-gcc14+.patch, upstream fixed
+
+-------------------------------------------------------------------
+Sat Nov 28 12:52:55 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- Update version to 1.1.1(1.2.0+git20180916+1.1.1)
+  * Unbreak ABI incompatibility with exposed Gee.ArrayList
+- Changes in 1.1.0
+  * Make commit-unhandled ignore incomplete kana
+  * Update preedit on commit-unhandled command
+  * Avoid upper letter insertion when modifiers are active
+    and no commands are assigned
+  * Return to abbrev mode on abort if abbrev preedit is not
+    empty
+  * Make "-to-latin" part of abort-to-latin(-unhandled)
+    effective only when "abort" part is no-op
+  * Make completion order customizable
+  * Fix invalid escape in JSON file
+  * Don't overwrite state.output when end_dict_edit
+  * Fix okuri-ari entry dictionary edit
+  * Fix keymaps for AZIK and ACT
+  * Handle completion in abbrev mode
+  * Uniquify completion candidates
+  * Add callbacks API for clipboard access
+
+-------------------------------------------------------------------
 Sun May  4 12:57:03 UTC 2025 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Replace obsolete gnome-common with libtool BuildRequires.

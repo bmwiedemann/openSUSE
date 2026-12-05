@@ -1,7 +1,7 @@
 #
 # spec file for package libskk
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 %define sover 0
-%define real_version 1.0.5
+%define real_version 1.1.1
 Name:           libskk
 # Note this is 1.0.5 release version
 # Some package maintainer once specified wrong version number
@@ -28,12 +28,10 @@ Summary:        A statistical language model based Japanese input method engine
 License:        GPL-3.0-or-later
 Group:          System/I18n/Japanese
 URL:            https://github.com/ueno/libskk
-Source0:        %{name}-%{real_version}.tar.xz
+Source0:        https://github.com/ueno/libskk/releases/download/%{real_version}/%{name}-%{real_version}.tar.xz
 Source1:        %{name}-%{real_version}.tar.xz.sig
 Source99:       baselibs.conf
 Patch0:         libskk-typlib-dependencies.patch
-# PATCH-FIX-UPSTREAM fix-build-on-gcc14+.patch hillwood@opensuse.org - Support gcc 14+
-Patch1:         fix-build-on-gcc14+.patch
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  gobject-introspection-devel
@@ -104,6 +102,11 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %find_lang %{name}
 
 %fdupes %{buildroot}/%{_prefix}
+
+%check
+# The test programs share user-dict.dat in one directory, so run them
+# serially.
+%make_build -j1 check
 
 %post -n %{name}%{sover} -p /sbin/ldconfig
 %postun -n %{name}%{sover} -p /sbin/ldconfig

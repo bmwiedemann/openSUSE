@@ -87,4 +87,12 @@
     <comment>- Replace obsolete gnome-common with libtool BuildRequires. (forwarded request 1274240 from iznogood)</comment>
     <requestid>1274534</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>400eb7652203cf37db5b86541a21ed7e</srcmd5>
+    <version>1.2.0+git20180916+1.1.1</version>
+    <time>1796494213</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1403079</requestid>
+  </revision>
 </revisionlist>
