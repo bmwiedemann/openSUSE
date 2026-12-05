@@ -378,4 +378,12 @@ CVE-2025-47947 (boo#1243978) (forwarded request 1282154 from AndreasStieger)</co
     <comment>see if you woulnd't force people to submit using --noservice this would not happen (forwarded request 1300030 from AndreasStieger)</comment>
     <requestid>1300032</requestid>
   </revision>
+  <revision rev="38" vrev="1">
+    <srcmd5>fa28c5c639e1f8670ce33d77d275530c</srcmd5>
+    <version>2.9.15</version>
+    <time>1796494272</time>
+    <user>dimstar_suse</user>
+    <comment>GHSA-2vqc-36qp-ccmw, GHSA-4j47-8qcr-jf59, GHSA-5pww-8rfg-9crf, GHSA-cxqf-vgrr-xxrv, GHSA-jx3r-phvx-2jmj, GHSA-qrch-pjfr-9g47</comment>
+    <requestid>1403161</requestid>
+  </revision>
 </revisionlist>

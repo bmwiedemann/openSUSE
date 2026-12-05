@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Fri Dec  4 18:53:35 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to version 2.9.15:
+  * Fix t:htmlEntityDecode to decode all ASCII named HTML
+    entities (GHSA-cxqf-vgrr-xxrv).
+  * Use secure value for host verification in remote rules
+    download (GHSA-2vqc-36qp-ccmw).
+  * Add guard to check XML parser context pointer before use
+    (GHSA-jx3r-phvx-2jmj).
+  * Fix t:removeComments behavior with adjacent comments
+    (GHSA-qrch-pjfr-9g47).
+  * Fix t:base64DecodeExt to handle URL-safe alphabet characters
+    (GHSA-4j47-8qcr-jf59).
+  * Fix multipart Content-Disposition handling for filename* and
+    duplicated filename parameters (GHSA-5pww-8rfg-9crf).
+  * Fix ctl:ruleRemoveTargetByTag not removing XML attributes.
+  * Re-apply lost fix for collection_unpack value_len underflow.
+  * Fix heap buffer overflow in acmp pm.
+  * Fix undefined behavior in ip_tree code.
+  * Update libinjection to version 4 final.
+  * Add Lua 5.5 support when available.
+  * Drop NGINX support from v2 codebase.
+- Rebase apache2-mod_security2-no_rpath.diff.
+
+-------------------------------------------------------------------
 Wed Aug  6 18:25:52 UTC 2025 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - update to 2.9.12:
