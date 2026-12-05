@@ -329,4 +329,14 @@ Single upstream bug fix; no dependency or packaging changes.
 - TW x86_64/aarch64 green; 16.1/x86_64 blocked, same in devel (pre-existing)</comment>
     <requestid>1402876</requestid>
   </revision>
+  <revision rev="33" vrev="1">
+    <srcmd5>299b877642d85bc7fc8a008b4d9e8458</srcmd5>
+    <version>5.7.2</version>
+    <time>1796494218</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-cyclopts to 5.7.2
+- .changes carries per-fix bullets for all five upstream fixes; no new deps
+- TW x86_64/aarch64 + 16.1/x86_64 green</comment>
+    <requestid>1403087</requestid>
+  </revision>
 </revisionlist>
