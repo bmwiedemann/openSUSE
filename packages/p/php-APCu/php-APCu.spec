@@ -1,7 +1,7 @@
 #
 # spec file for package php-APCu
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -41,6 +41,12 @@ URL:            https://pecl.php.net/package/%{pkg_name}
 Source:         https://pecl.php.net/get/%{pkg_sname}-%{version}.tgz
 Source1:        apcu.ini
 Source2:        php-%{pkg_name}-rpmlintrc
+# PATCH-FIX-UPSTREAM - fix build against PHP 8.6 (EMPTY_SWITCH_DEFAULT_CASE removed)
+Patch1:         APCu-fix-build-with-PHP-8.6-1.patch
+# PATCH-FIX-UPSTREAM - replace XtOffsetOf() with offsetof() for PHP 8.6
+Patch2:         APCu-fix-build-with-PHP-8.6-2.patch
+# PATCH-FIX-UPSTREAM - simplify console output helpers to macros over php_error_docref
+Patch3:         APCu-fix-build-with-PHP-8.6-3.patch
 BuildRequires:  %{php_name}-devel >= 7.0
 Requires:       php(api) = %{php_core_api}
 Requires:       php(zend-abi) = %{php_zend_api}
@@ -53,7 +59,7 @@ for the deployment of Zend Optimizer+ as the primary solution to opcode
 caching in future versions of PHP.
 
 %prep
-%setup -q -n %{pkg_sname}-%{version}
+%autosetup -p1 -n %{pkg_sname}-%{version}
 
 %build
 export CFLAGS="%{optflags} -fvisibility=hidden"
