@@ -80,6 +80,11 @@ accesses to detect grace periods after which memory reclamation is possible.
 rm -rf "%{buildroot}%{_datadir}/doc"
 find %{buildroot} -type f -name "*.la" -delete -print
 
+%check
+%if 0%{?suse_version} > 1500
+%make_build check
+%endif
+
 %post   -n liburcu%{soname} -p /sbin/ldconfig
 %postun -n liburcu%{soname} -p /sbin/ldconfig
 
