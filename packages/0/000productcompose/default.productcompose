@@ -1553,7 +1553,7 @@ packagesets:
    - libSDL3-0 # reason: dvd:openSUSE-release
    - libSDL_gfx16 # reason: dvd:patterns-gnome-gnome
    - libSM6 # reason: dvd:openSUSE-release
-   - libSPIRV-Tools-2026_4_rc2 # reason: dvd:openSUSE-release
+   - libSPIRV-Tools-2026_5_rc1 # reason: dvd:openSUSE-release
    - libSoundTouch1 # reason: dvd:patterns-gnome-gnome
    - libSvtAv1Enc4 # reason: dvd:openSUSE-release
    - libUsageEnvironment3 # reason: dvd:patterns-kde-kde
@@ -5182,7 +5182,7 @@ packagesets:
    - libSDL2-2_0-0 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libSDL3-0 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libSM6 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
-   - libSPIRV-Tools-2026_4_rc2 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
+   - libSPIRV-Tools-2026_5_rc1 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libSvtAv1Enc4 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libUsageEnvironment3 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libX11-6 # reason: opensuse_microos:patterns-microos-onlyDVD
@@ -6939,7 +6939,7 @@ packagesets:
    - libSDL2-2_0-0 # reason: opensuse_kalpa:patterns-kalpa-base
    - libSDL3-0 # reason: opensuse_kalpa:patterns-kalpa-base
    - libSM6 # reason: opensuse_kalpa:patterns-kalpa-base
-   - libSPIRV-Tools-2026_4_rc2 # reason: opensuse_kalpa:patterns-kalpa-base
+   - libSPIRV-Tools-2026_5_rc1 # reason: opensuse_kalpa:patterns-kalpa-base
    - libSvtAv1Enc4 # reason: opensuse_kalpa:patterns-kalpa-base
    - libUsageEnvironment3 # reason: opensuse_kalpa:patterns-kalpa-base
    - libX11-6 # reason: opensuse_kalpa:patterns-kalpa-base
