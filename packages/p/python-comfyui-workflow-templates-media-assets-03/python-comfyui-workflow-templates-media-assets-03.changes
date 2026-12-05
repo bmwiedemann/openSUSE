@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec  3 20:43:43 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.1.8:
+  * Fourteen new webp previews for API templates: BFL Flux
+    3.1 three (image bboxes, image edit, t2i), FishAudio
+    two (S3 Pro text to speech, Transcribe 2 Pro), Flux
+    video upscale, LTX video compositing two, OpenAI GPT
+    Image 2.6 two (flare gif, sunburst svg), Pruna P Video
+    2 Pro two (avatar, reference), Seedance 2.5 blockout
+    to video two
+
+-------------------------------------------------------------------
 Wed Dec  2 09:10:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.1.7:
