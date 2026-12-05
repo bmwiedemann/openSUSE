@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  2 11:43:58 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: build with --enable-unit-tests
+  and run them with make check. Add pkgconfig(glib-2.0)
+  BuildRequires for the test harness. Do not run EditResStream on
+  32-bit: an upstream test bug assumes sizeof(long) for the 64-bit
+  protocol ids. The skip is temporary.
+
+-------------------------------------------------------------------
 Thu Jan 29 02:42:12 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
 
 - Update to version 1.3.1

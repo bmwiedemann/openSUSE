@@ -143,4 +143,12 @@ of these interfaces.</comment>
 - supersedes u_int-to-pointer-cast.patch</comment>
     <requestid>1329746</requestid>
   </revision>
+  <revision rev="16" vrev="2">
+    <srcmd5>841217321b49ed1c276d1b759ae70826</srcmd5>
+    <version>1.3.1</version>
+    <time>1796494149</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1402651</requestid>
+  </revision>
 </revisionlist>

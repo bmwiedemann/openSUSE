@@ -31,6 +31,9 @@ Source1:        baselibs.conf
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 #git#BuildRequires:	autoconf >= 2.60, automake, libtool
 BuildRequires:  pkgconfig
+%if 0%{?suse_version} > 1500
+BuildRequires:  pkgconfig(glib-2.0) >= 2.46
+%endif
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xext)
 BuildRequires:  pkgconfig(xextproto)
@@ -87,12 +90,27 @@ in libXmu6 and libXmuu1.
 %autosetup -p1
 
 %build
+%if 0%{?suse_version} > 1500
+%configure --docdir=%{_docdir}/%{name} --disable-static --enable-unit-tests
+%else
 %configure --docdir=%_docdir/%name --disable-static
+%endif
 make %{?_smp_mflags}
 
 %install
 make install DESTDIR="%buildroot"
 rm -f "%buildroot/%_libdir"/*.la
+
+%if 0%{?suse_version} > 1500
+%check
+# EditResStream expects ids to be sizeof(long), but the stream uses 64-bit
+# CARD64 values, so the test fails on 32-bit architectures. Skip it there.
+%ifarch %{ix86}
+%make_build check TESTS="CursorName Lower ReadBitmapData reallocarray StrToBS StrToGrav StrToJust StrToLong StrToOrnt StrToShap"
+%else
+%make_build check
+%endif
+%endif
 
 %post   -n libXmu6 -p /sbin/ldconfig
 
