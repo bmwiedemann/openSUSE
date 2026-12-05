@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec  1 22:49:13 UTC 2026 - James Fehlig <jfehlig@suse.com>
+
+- Update to libvirt 12.10.0
+  - CVE-2026-119151
+  - Many incremental improvements and bug fixes, see
+    https://libvirt.org/news.html#v12-10-0-2026-12-01
+
+-------------------------------------------------------------------
 Mon Nov  2 22:45:26 UTC 2026 - James Fehlig <jfehlig@suse.com>
 
 - Update to libvirt 12.9.0
