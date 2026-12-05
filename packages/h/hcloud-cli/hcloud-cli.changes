@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 04 17:11:38 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.72.1:
+  * Bug Fixes
+    - server: no indexed path for screenshots with watch and
+      overwrite (#1563) (62a83bd)
+
+-------------------------------------------------------------------
 Thu Dec 03 05:45:40 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.72.0:
