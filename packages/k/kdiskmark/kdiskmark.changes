@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 15:09:47 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add kdiskmark-fix-32bit-statfs.patch: Fix narrowing conversion on 32-bit architectures (gh#JonMagon/KDiskMark#185).
+
+-------------------------------------------------------------------
 Sun Jun 14 00:42:04 UTC 2026 - pallas wept <pallaswept@proton.me>
 
 - Update to version 3.3.0
@@ -79,7 +84,7 @@ Tue Sep 06 21:51:53 UTC 2022 - Dmitry Sidorov <jonmagon@gmail.com>
   * Pre-create a benchmark file only once before tests
   * Bring back the ability to specify the directory manually
   * Localization updated
-  
+
 -------------------------------------------------------------------
 Wed Aug 24 18:43:14 UTC 2022 - Dmitry Sidorov <jonmagon@gmail.com>
 
@@ -95,7 +100,7 @@ Wed Aug 24 18:43:14 UTC 2022 - Dmitry Sidorov <jonmagon@gmail.com>
   * Button to refresh the storage list
   * Turkish and Hungarian localization
   * The occupied space is displayed instead of free space
-  
+
 -------------------------------------------------------------------
 Sun Mar 20 14:42:32 UTC 2022 - Christophe Giboudeaux <christophe@krop.fr>
 
@@ -110,7 +115,7 @@ Sun Oct 31 21:51:05 UTC 2021 - Dmitry Sidorov <jonmagon@gmail.com>
   * Fixed display of units above bars
   * The pause between tests selector has been moved to the settings window
   * Default value for threads of the first RND test is now one
-  
+
 -------------------------------------------------------------------
 Tue Jul 27 14:50:15 UTC 2021 - Dmitry Sidorov <jonmagon@gmail.com>
 
@@ -132,7 +137,7 @@ Thu Jan 28 21:00:47 UTC 2021 - andy great <andythe_great@pm.me>
 - Update to version 2.1.1.
   * Fix directory selection.
 - Remove explicit-lib-dependency libaio.
-  
+
 -------------------------------------------------------------------
 Wed Dec 30 18:34:34 UTC 2020 - Dmitry Sidorov <jonmagon@gmail.com>
 
@@ -141,7 +146,7 @@ Wed Dec 30 18:34:34 UTC 2020 - Dmitry Sidorov <jonmagon@gmail.com>
 - Prevent adding the same directory multiple times
 - Hide status bar
 - Fix directory selection dialog
-- Fix benchmark won't run 
+- Fix benchmark won't run
 
 -------------------------------------------------------------------
 Thu Nov 19 12:18:53 UTC 2020 - Dmitry Sidorov <jonmagon@gmail.com>

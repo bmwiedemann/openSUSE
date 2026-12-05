@@ -1,7 +1,7 @@
 #
 # spec file for package kdiskmark
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2020, Dmitry Sidorov <jonmagon@gmail.com>
 #
 # All modifications and additions to the file contributed by third parties
@@ -25,15 +25,17 @@ Summary:        A simple open-source disk benchmark tool for Linux distros
 License:        GPL-3.0-only
 URL:            https://github.com/JonMagon/KDiskMark
 Source0:        %{url}/releases/download/%{version}/kdiskmark-%{version}-source.tar.gz
+# PATCH-FIX-UPSTREAM kdiskmark-fix-32bit-statfs.patch gh#JonMagon/KDiskMark#185 -- Fix narrowing conversion on 32-bit architectures
+Patch0:         kdiskmark-fix-32bit-statfs.patch
 BuildRequires:  extra-cmake-modules
 BuildRequires:  gcc-c++
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  update-desktop-files
 BuildRequires:  cmake(PolkitQt6-1)
-BuildRequires:  cmake(Qt6LinguistTools)
-BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  cmake(Qt6DBus)
+BuildRequires:  cmake(Qt6LinguistTools)
 BuildRequires:  cmake(Qt6Network)
+BuildRequires:  cmake(Qt6Widgets)
 Requires:       fio
 Provides:       bundled(singleapplication) = %{_singleapplication_version}
 
@@ -41,7 +43,7 @@ Provides:       bundled(singleapplication) = %{_singleapplication_version}
 KDiskMark is an HDD and SSD benchmark tool with a very friendly graphical user interface.
 
 %prep
-%autosetup
+%autosetup -p1
 
 %build
 %cmake
