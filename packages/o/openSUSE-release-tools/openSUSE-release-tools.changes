@@ -1,4 +1,47 @@
 -------------------------------------------------------------------
+Fri Nov 27 15:17:27 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261127.ce686a53:
+  * CI: Fix name of python3-Flask (capital F)
+
+-------------------------------------------------------------------
+Thu Nov 26 11:57:01 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261126.e8c5451b:
+  * check_source_tests: allow both download_files failure messages in test_source_urls
+
+-------------------------------------------------------------------
+Thu Nov 26 11:48:04 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261126.b218598c:
+  * CI: add pyzstd and flask to testenv-tumbleweed
+  * More CI moves to 16.0
+
+-------------------------------------------------------------------
+Thu Nov 26 09:37:29 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261126.45ce2045:
+  * gocd: Change server port replacement from 8154 to 8153
+
+-------------------------------------------------------------------
+Fri Nov 20 09:09:19 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261120.7f609e07:
+  * Move miniobs container to Leap 16.0
+
+-------------------------------------------------------------------
+Thu Nov 19 09:07:45 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261119.e00557a2:
+  * plat/gitea.py: map COMMENT review state to 'new' and handle unknown states Fixes #3314
+
+-------------------------------------------------------------------
+Wed Nov 18 13:22:24 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261118.132704ca:
+  * docker_publisher.py: Set opensuse/leap:16.1 as latest
+
+-------------------------------------------------------------------
 Tue Nov 03 09:56:06 UTC 2026 - opensuse-releaseteam@opensuse.org
 
 - Update to version 20261103.4d61b3c3:

@@ -4799,4 +4799,12 @@ The toolset consists of a variety of stand-alone scripts, review bots, osc plugi
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1396486</requestid>
   </revision>
+  <revision rev="562" vrev="1">
+    <srcmd5>722f95b1304af225bb88244d3d22b5d3</srcmd5>
+    <version>20261127.ce686a53</version>
+    <time>1796494226</time>
+    <user>dimstar_suse</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1403101</requestid>
+  </revision>
 </revisionlist>
