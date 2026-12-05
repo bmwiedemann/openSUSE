@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec  2 11:48:55 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.0.5
+  Bug Fixes
+  * parse: preserve missing-key dict values (#435).
+  * streaming: preserve #text on streamed items (#421).
+  * unparse: honor custom attr_prefix for xmlns declaration dicts
+    (#422).
+  * unparse: preserve exact namespace URI keys (#431).
+  * unparse: preserve literal comment text (#423).
+  * unparse: preserve mapping values (#433).
+
+-------------------------------------------------------------------
 Fri Mar 13 20:42:04 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.0.4:
