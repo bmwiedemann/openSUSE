@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec  4 21:20:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.62.0:
+  * CLI: honor disabled extensions on session resume; show
+    verified elicitation requesters
+  * Preserve tool errors across session reloads; emit the
+    buffered OpenAI tool call on [DONE]
+  * Point the Perplexity provider at the Agent API; drop the
+    shut-down Groq models and default to gpt-oss-120b
+  * Handle Google output-token-limit stops; include OpenAI
+    reasoning tokens reported outside completion_tokens; warn
+    when reasoning consumes the output-token budget
+  * Compare MCP proxy secrets in constant time; cap shell
+    capture memory with a concurrent drain task
+- Refresh the vendored dependencies (1106 crates vendored, zip
+  9.8.2 -> 9.9.0)
+- Re-strip the Windows-only prebuilt objects from the new
+  vendoring (aws-lc-sys prebuilt-nasm and ring pregenerated
+  objects, 43 files with their .cargo-checksum.json entries);
+  only test fixtures remain, still covered by the
+  Source-Binary-Exception lines
+
+-------------------------------------------------------------------
 Thu Nov 26 18:18:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.61.1:

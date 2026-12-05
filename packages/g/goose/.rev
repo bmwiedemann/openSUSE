@@ -301,4 +301,12 @@ all changelog gates clean.
     <comment>Update goose to 1.61.1: session import hardening, vendoring refresh</comment>
     <requestid>1400966</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>699aa4b365c57c885c2a729722ea4612</srcmd5>
+    <version>1.62.0</version>
+    <time>1796494283</time>
+    <user>dimstar_suse</user>
+    <comment>Update goose to 1.62.0: CLI/session/provider fixes, vendored refresh + Windows prebuilt re-strip.</comment>
+    <requestid>1403185</requestid>
+  </revision>
 </revisionlist>

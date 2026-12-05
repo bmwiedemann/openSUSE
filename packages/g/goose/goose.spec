@@ -18,18 +18,18 @@
 
 %global goose_features aws-providers,otel,rustls-tls,system-keyring,disable-update
 Name:           goose
-Version:        1.61.1
+Version:        1.62.0
 Release:        0
 Summary:        Extensible open source AI agent that automates engineering tasks
 # Legal-Review-Notice: the tag below covers the whole linked set (the shipped
 # binary statically links its vendored Rust dependencies), derived as:
 # - "cargo tree --offline -p goose-cli -e normal --no-default-features
-#   --features %%{goose_features}" over the vendored tree (1102 crates vendored).
-# - Linked: 487 third-party crates plus the nine goose workspace crates (the
+#   --features %%{goose_features}" over the vendored tree (1106 crates vendored).
+# - Linked: 491 third-party crates plus the nine goose workspace crates (the
 #   code-mode, local-inference and cuda branches are not built).
 # - The cudaforge git dependency is unused (only the cuda branch needs it).
 # - Elections: Apache-2.0 where offered else MIT; no other "OR" adds an id:
-#   Unlicense/MIT x7 to MIT, adler2/ryu to Apache-2.0, LLVM-exception untaken.
+#   Unlicense/MIT x9 to MIT, adler2/ryu to Apache-2.0, LLVM-exception untaken.
 # - LGPL-3.0-or-later from ansi_colours (via bat); MPL-2.0 from option-ext;
 #   Unicode-3.0 from the ICU crates, unicode-ident and friends.
 # - CDLA-Permissive-2.0 from webpki-roots; ISC from rustls-webpki, untrusted,
@@ -37,7 +37,7 @@ Summary:        Extensible open source AI agent that automates engineering tasks
 # - BSD-3-Clause from ten: subtle, brotli, encoding_rs, matchit, the alloc pair,
 #   the zstd trio and aws-lc-sys (brotli-decompressor elects MIT instead).
 # - Zlib from foldhash and zlib-rs; MIT-0 from borrow-or-share; bzip2-1.0.6
-#   from libbz2-rs-sys; MIT from the 101 MIT-only crates.
+#   from libbz2-rs-sys; MIT from the 106 MIT-only crates.
 # Upstream removed Nostr session sharing in this release (the goose/nostr
 # feature and session/nostr_share.rs are gone), so the bitcoin_hashes/secp256k1
 # crates that carried the previous CC0-1.0 entry left the linked graph with it.
