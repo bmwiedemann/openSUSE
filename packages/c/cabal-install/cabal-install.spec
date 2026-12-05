@@ -16,13 +16,12 @@
 #
 
 
-# cabal-install 3.18 needs newer versions of Cabal and semaphore-compat than
-# ghc ships. We build those libraries, all libraries that have to be built
-# against them, and all libraries that nothing but cabal-install uses into a
-# private package database and link them statically into the cabal
-# executable. None of the bundled libraries are installed.
+# cabal-install 3.18 needs a newer version of Cabal than ghc ships. We build
+# those libraries, all libraries that have to be built against them, and all
+# libraries that nothing but cabal-install uses into a private package database
+# and link them statically into the cabal executable. None of the bundled
+# libraries are installed.
 %global Cabal_ver 3.18.2.0
-%global semaphore_compat_ver 2.0.1
 %global hooks_exe_ver 3.18
 %global solver_ver 3.18.1.0
 %global atomic_counter_ver 0.1.2.4
@@ -35,7 +34,7 @@
 %global resolv_ver 0.2.0.3
 %global HTTP_ver 4000.5.0
 # The bundled libraries in build order.
-%global bundled Cabal-syntax-%{Cabal_ver} Cabal-%{Cabal_ver} semaphore-compat-%{semaphore_compat_ver} hooks-exe-%{hooks_exe_ver} cabal-install-solver-%{solver_ver} atomic-counter-%{atomic_counter_ver} directory-ospath-streaming-%{directory_ospath_streaming_ver} tar-%{tar_ver} cryptohash-sha256-%{cryptohash_sha256_ver} ed25519-%{ed25519_ver} hackage-security-%{hackage_security_ver} echo-%{echo_ver} resolv-%{resolv_ver} HTTP-%{HTTP_ver}
+%global bundled Cabal-syntax-%{Cabal_ver} Cabal-%{Cabal_ver} hooks-exe-%{hooks_exe_ver} cabal-install-solver-%{solver_ver} atomic-counter-%{atomic_counter_ver} directory-ospath-streaming-%{directory_ospath_streaming_ver} tar-%{tar_ver} cryptohash-sha256-%{cryptohash_sha256_ver} ed25519-%{ed25519_ver} hackage-security-%{hackage_security_ver} echo-%{echo_ver} resolv-%{resolv_ver} HTTP-%{HTTP_ver}
 
 # Configure all packages with --user and let Setup programs see the user
 # package database that holds the bundled libraries.
@@ -50,7 +49,6 @@ URL:            https://hackage.haskell.org/package/%{name}
 Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
 Source1:        https://hackage.haskell.org/package/Cabal-syntax-%{Cabal_ver}/Cabal-syntax-%{Cabal_ver}.tar.gz
 Source2:        https://hackage.haskell.org/package/Cabal-%{Cabal_ver}/Cabal-%{Cabal_ver}.tar.gz
-Source3:        https://hackage.haskell.org/package/semaphore-compat-%{semaphore_compat_ver}/semaphore-compat-%{semaphore_compat_ver}.tar.gz
 Source4:        https://hackage.haskell.org/package/hooks-exe-%{hooks_exe_ver}/hooks-exe-%{hooks_exe_ver}.tar.gz
 Source5:        https://hackage.haskell.org/package/cabal-install-solver-%{solver_ver}/cabal-install-solver-%{solver_ver}.tar.gz
 Source6:        https://hackage.haskell.org/package/hackage-security-%{hackage_security_ver}/hackage-security-%{hackage_security_ver}.tar.gz
@@ -97,6 +95,7 @@ BuildRequires:  ghc-regex-base-devel
 BuildRequires:  ghc-regex-posix-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
 BuildRequires:  ghc-safe-exceptions-devel
+BuildRequires:  ghc-semaphore-compat-devel
 BuildRequires:  ghc-stm-devel
 BuildRequires:  ghc-template-haskell-devel
 BuildRequires:  ghc-text-devel
@@ -116,21 +115,12 @@ software by automating the fetching, configuration, compilation and
 installation of Haskell libraries and programs.
 
 %prep
-%setup -q -c -T -a0 -a1 -a2 -a3 -a4 -a5 -a6 -a7 -a8 -a9 -a10 -a11 -a12 -a14 -a15
+%setup -q -c -T -a0 -a1 -a2 -a4 -a5 -a6 -a7 -a8 -a9 -a10 -a11 -a12 -a14 -a15
 cp -p %{SOURCE20} directory-ospath-streaming-%{directory_ospath_streaming_ver}/
 cp -p %{SOURCE21} cryptohash-sha256-%{cryptohash_sha256_ver}/
 cp -p %{SOURCE22} ed25519-%{ed25519_ver}/
 cp -p %{SOURCE23} HTTP-%{HTTP_ver}/
-# Cabal and cabal-install exclude process-1.6.26.1, which ghc ships, because
-# it segfaults on macOS (https://github.com/haskell/cabal/issues/11465). Linux
-# is not affected.
-for i in Cabal-%{Cabal_ver} %{name}-%{version}; do
-  pushd $i
-  cabal-tweak-dep-ver process '< 1.6.24 || == 1.6.26.0 || >= 1.6.26.2 && < 1.7' '< 1.7'
-  popd
-done
-# Collect the license files of all packages. hooks-exe and semaphore-compat
-# ship none.
+# Collect the license files of all packages. hooks-exe ships none.
 cp -p %{name}-%{version}/LICENSE LICENSE
 for i in %{bundled}; do
   for f in $i/LICENSE*; do

@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec  4 07:13:13 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Build with ghc 9.14.2, which ships semaphore-compat 2.0.1 and
+  process 1.6.30.0. semaphore-compat is no longer bundled, and the
+  patch that relaxed the process bound of Cabal and cabal-install
+  is no longer needed.
+
+-------------------------------------------------------------------
 Wed Dec  2 19:05:21 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update cabal-install to version 3.18.2.0.
