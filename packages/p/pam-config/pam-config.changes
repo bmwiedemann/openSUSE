@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 03 13:11:31 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Update to version 2.15:
+  * Release version 2.15
+  * Finish pam_himmelblau module near the top of the stack
+    (Commit a5fe836 was incomplete)
+
+-------------------------------------------------------------------
 Sun Oct 25 16:19:34 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Replace the deprecated PreReq tags with Requires(post): pam
@@ -20,7 +28,7 @@ Sun Oct 25 16:19:34 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 Mon Feb 16 14:12:40 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
 
 - Update to version 2.14+git.20260216:
-  * Define  constructors ordering
+  * Define constructors ordering
 
 -------------------------------------------------------------------
 Tue Jan 20 10:59:52 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
