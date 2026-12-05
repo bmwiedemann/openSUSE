@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Fri Dec  4 18:39:14 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to version 2.4.20.5:
+  * Fix crash of parent process at shutdown with
+    OIDCPassUserInfoAs.
+  * Linear-time parsing of form-encoded parameters and query
+    strings to prevent DoS via CPU/memory exhaustion.
+  * Cache deletion now clears entries stored under previous
+    passphrases after rotation.
+  * Refuse AES GCM encrypted JWTs when authentication tags are
+    not 128 bits (mitigating cjose issues).
+  * Fix server crash on unauthenticated back-channel logout
+    tokens missing an "iss" claim with OIDCMetadataDir.
+  * Restrict "Require claim" to matching exact claim names.
+  * Ensure validated "iss" claims cannot be overridden by
+    userinfo.
+  * Scrub sensitive request headers in every case and format.
+  * Mask sensitive headers and tokens in debug logs by default.
+  * Accept only HTTP/HTTPS redirect targets to prevent script
+    execution via javascript: URLs.
+  * Prevent command execution via "exec:" prefix in OP metadata
+    (GHSA-j3g4-73w8-p842).
+  * Bind cached OAuth 2.0 token validation results to verifiers
+    (GHSA-gwg9-pmp9-m6wv).
+  * Do not recycle user context in sub-requests or internal
+    redirects (GHSA-98m5-m556-8684).
+  * Fix JWT signature verification with cjose >= 0.8.0.
+  * Add OIDCRefreshAccessTokenInterval directive.
+
+-------------------------------------------------------------------
 Mon Aug 24 11:17:35 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - Update to version 2.4.20.2 (08/10/2026)
