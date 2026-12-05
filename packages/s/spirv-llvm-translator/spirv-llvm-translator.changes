@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec  2 22:03:48 UTC 2026 - Aaron Puchert <aaronpuchert@alice-dsl.net>
+
+- Update to version 23.1.4.
+  * Translate branch weight metadata to and from
+    `OpBranchConditional`.
+  * Emit SPV_EXT_bfloat16_arithmetic instead of
+    SPV_INTEL_bfloat16_arithmetic.
+  * Reject FPRoundingMode on SPV_INTEL_fp_conversions opcodes.
+- Add Emit-SPV_EXT_bfloat16_arithmetic-instead-of-SPV_INTEL.patch
+  to temporarily revert the switch to SPV_EXT_bfloat16_arithmetic.
+  (Does not build yet.)
+- Move llvm-spirv binary into main package. It's useful separately.
+
+-------------------------------------------------------------------
 Sun Nov  1 22:24:14 UTC 2026 - Aaron Puchert <aaronpuchert@alice-dsl.net>
 
 - Update to version 23.1.3.

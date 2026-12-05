@@ -1,0 +1,273 @@
+From b5b8fce1604ee82ab8f5bced7e7c7961b5bd4de4 Mon Sep 17 00:00:00 2001
+From: Viktoria Maximova <viktoria.maksimova@intel.com>
+Date: Thu, 19 Nov 2026 18:28:52 +0100
+Subject: [PATCH] [Backport to 23] Emit SPV_EXT_bfloat16_arithmetic instead of
+ SPV_INTEL_bfloat16_arithmetic (#3966) (#4175)
+
+---
+ include/LLVMSPIRVExtensions.inc               |  1 +
+ lib/SPIRV/SPIRVUtil.cpp                       |  6 +--
+ lib/SPIRV/SPIRVWriter.cpp                     |  4 +-
+ lib/SPIRV/libSPIRV/SPIRVEntry.h               |  4 +-
+ lib/SPIRV/libSPIRV/SPIRVEnum.h                |  3 +-
+ lib/SPIRV/libSPIRV/SPIRVModule.cpp            |  4 +-
+ lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h         |  2 +-
+ lib/SPIRV/libSPIRV/spirv_internal.hpp         |  3 --
+ spirv-headers-tag.conf                        |  2 +-
+ .../bfloat16_math.ll                          | 17 +++++++--
+ .../vload_vstore.ll                           |  2 +-
+ .../reader_compat.spt                         | 37 +++++++++++++++++++
+ 12 files changed, 63 insertions(+), 22 deletions(-)
+ rename test/extensions/{INTEL/SPV_INTEL_bfloat16_arithmetic => EXT/SPV_EXT_bfloat16_arithmetic}/bfloat16_math.ll (94%)
+ rename test/extensions/{INTEL/SPV_INTEL_bfloat16_arithmetic => EXT/SPV_EXT_bfloat16_arithmetic}/vload_vstore.ll (98%)
+ create mode 100644 test/extensions/INTEL/SPV_INTEL_bfloat16_arithmetic/reader_compat.spt
+
+diff --git a/include/LLVMSPIRVExtensions.inc b/include/LLVMSPIRVExtensions.inc
+index c1bf59a4cd..afe1c77fc8 100644
+--- a/include/LLVMSPIRVExtensions.inc
++++ b/include/LLVMSPIRVExtensions.inc
+@@ -88,6 +88,7 @@ EXT(SPV_INTEL_subgroup_matrix_multiply_accumulate_float8)
+ EXT(SPV_INTEL_subgroup_scaled_matrix_multiply_accumulate)
+ EXT(SPV_KHR_bfloat16)
+ EXT(SPV_INTEL_bfloat16_arithmetic)
++EXT(SPV_EXT_bfloat16_arithmetic)
+ EXT(SPV_INTEL_ternary_bitwise_function)
+ EXT(SPV_INTEL_int4)
+ EXT(SPV_INTEL_function_variants)
+diff --git a/lib/SPIRV/SPIRVUtil.cpp b/lib/SPIRV/SPIRVUtil.cpp
+index ac3cfd65d7..31c0771060 100644
+--- a/lib/SPIRV/SPIRVUtil.cpp
++++ b/lib/SPIRV/SPIRVUtil.cpp
+@@ -1999,8 +1999,7 @@ bool checkTypeForSPIRVExtendedInstLowering(IntrinsicInst *II, SPIRVModule *BM) {
+       NumElems = VecTy->getNumElements();
+       Ty = VecTy->getElementType();
+     }
+-    if (Ty->isBFloatTy() &&
+-        BM->hasCapability(internal::CapabilityBFloat16ArithmeticINTEL))
++    if (Ty->isBFloatTy() && BM->hasCapability(CapabilityBFloat16ArithmeticEXT))
+       return true;
+     if ((!Ty->isFloatTy() && !Ty->isDoubleTy() && !Ty->isHalfTy()) ||
+         (!BM->hasCapability(CapabilityVectorAnyINTEL) &&
+@@ -2019,8 +2018,7 @@ bool checkTypeForSPIRVExtendedInstLowering(IntrinsicInst *II, SPIRVModule *BM) {
+       NumElems = VecTy->getNumElements();
+       Ty = VecTy->getElementType();
+     }
+-    if (Ty->isBFloatTy() &&
+-        BM->hasCapability(internal::CapabilityBFloat16ArithmeticINTEL))
++    if (Ty->isBFloatTy() && BM->hasCapability(CapabilityBFloat16ArithmeticEXT))
+       return true;
+     if ((!Ty->isIntegerTy()) ||
+         (!BM->hasCapability(CapabilityVectorAnyINTEL) &&
+diff --git a/lib/SPIRV/SPIRVWriter.cpp b/lib/SPIRV/SPIRVWriter.cpp
+index 4132956967..bf164c5f00 100644
+--- a/lib/SPIRV/SPIRVWriter.cpp
++++ b/lib/SPIRV/SPIRVWriter.cpp
+@@ -4450,7 +4450,7 @@ SPIRVValue *LLVMToSPIRVBase::transIntrinsicInst(IntrinsicInst *II,
+   case Intrinsic::fmuladd: {
+     Type *Ty = II->getType();
+     if (Ty->isBFloatTy())
+-      BM->addCapability(internal::CapabilityBFloat16ArithmeticINTEL);
++      BM->addCapability(CapabilityBFloat16ArithmeticEXT);
+     break;
+   }
+   default:
+@@ -5940,7 +5940,7 @@ SPIRVValue *LLVMToSPIRVBase::transDirectCallInst(CallInst *CI,
+     if (const auto *FirstArg = F->getArg(0)) {
+       const auto *Type = FirstArg->getType();
+       if (Type->isBFloatTy())
+-        BM->addCapability(internal::CapabilityBFloat16ArithmeticINTEL);
++        BM->addCapability(CapabilityBFloat16ArithmeticEXT);
+     }
+     if (DemangledName.find("__spirv_ocl_printf") != StringRef::npos) {
+       auto *FormatStrPtr = cast<PointerType>(CI->getArgOperand(0)->getType());
+diff --git a/lib/SPIRV/libSPIRV/SPIRVEntry.h b/lib/SPIRV/libSPIRV/SPIRVEntry.h
+index 27dcef0bd0..b1cbb54567 100644
+--- a/lib/SPIRV/libSPIRV/SPIRVEntry.h
++++ b/lib/SPIRV/libSPIRV/SPIRVEntry.h
+@@ -954,8 +954,8 @@ class SPIRVCapability : public SPIRVEntryNoId<OpCapability> {
+     case CapabilityFunctionVariantsINTEL:
+     case CapabilitySpecConditionalINTEL:
+       return ExtensionID::SPV_INTEL_function_variants;
+-    case internal::CapabilityBFloat16ArithmeticINTEL:
+-      return ExtensionID::SPV_INTEL_bfloat16_arithmetic;
++    case CapabilityBFloat16ArithmeticEXT:
++      return ExtensionID::SPV_EXT_bfloat16_arithmetic;
+     case CapabilityRoundedDivideSqrtINTEL:
+       return ExtensionID::SPV_INTEL_rounded_divide_sqrt;
+     case internal::CapabilityDeviceBarrierINTEL:
+diff --git a/lib/SPIRV/libSPIRV/SPIRVEnum.h b/lib/SPIRV/libSPIRV/SPIRVEnum.h
+index 539e05475d..95f7733948 100644
+--- a/lib/SPIRV/libSPIRV/SPIRVEnum.h
++++ b/lib/SPIRV/libSPIRV/SPIRVEnum.h
+@@ -227,8 +227,7 @@ template <> inline void SPIRVMap<SPIRVCapabilityKind, SPIRVCapVec>::init() {
+                {CapabilityBFloat16TypeKHR, CapabilityCooperativeMatrixKHR});
+   ADD_VEC_INIT(CapabilityInt4CooperativeMatrixINTEL,
+                {CapabilityInt4TypeINTEL, CapabilityCooperativeMatrixKHR});
+-  ADD_VEC_INIT(internal::CapabilityBFloat16ArithmeticINTEL,
+-               {CapabilityBFloat16TypeKHR});
++  ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
+   ADD_VEC_INIT(internal::CapabilityAtomicInt16CompareExchangeINTEL,
+                {CapabilityInt16});
+   ADD_VEC_INIT(internal::CapabilityInt16AtomicsINTEL,
+diff --git a/lib/SPIRV/libSPIRV/SPIRVModule.cpp b/lib/SPIRV/libSPIRV/SPIRVModule.cpp
+index 18e8810091..b9cf7a221f 100644
+--- a/lib/SPIRV/libSPIRV/SPIRVModule.cpp
++++ b/lib/SPIRV/libSPIRV/SPIRVModule.cpp
+@@ -1760,7 +1760,7 @@ SPIRVInstruction *SPIRVModuleImpl::addBinaryInst(Op TheOpCode, SPIRVType *Type,
+                                                  SPIRVValue *Op2,
+                                                  SPIRVBasicBlock *BB) {
+   if (Type->isTypeFloat(16, FPEncodingBFloat16KHR) && TheOpCode != OpDot)
+-    addCapability(internal::CapabilityBFloat16ArithmeticINTEL);
++    addCapability(CapabilityBFloat16ArithmeticEXT);
+   return addInstruction(SPIRVInstTemplateBase::create(
+                             TheOpCode, Type, getId(),
+                             getVec(Op1->getId(), Op2->getId()), BB, this),
+@@ -1786,7 +1786,7 @@ SPIRVModuleImpl::addUnaryInst(Op TheOpCode, SPIRVType *TheType, SPIRVValue *Op,
+                               SPIRVInstruction *InsertBefore) {
+   if (TheType->isTypeFloat(16, FPEncodingBFloat16KHR) &&
+       (TheOpCode == OpFNegate || isUnaryPredicateOpCode(TheOpCode)))
+-    addCapability(internal::CapabilityBFloat16ArithmeticINTEL);
++    addCapability(CapabilityBFloat16ArithmeticEXT);
+   return addInstruction(
+       SPIRVInstTemplateBase::create(TheOpCode, TheType, getId(),
+                                     getVec(Op->getId()), BB, this),
+diff --git a/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h b/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h
+index 4104cc5f64..0f704224cb 100644
+--- a/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h
++++ b/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h
+@@ -699,7 +699,7 @@ template <> inline void SPIRVMap<Capability, std::string>::init() {
+   add(CapabilityInt4CooperativeMatrixINTEL, "Int4CooperativeMatrixINTEL");
+   add(CapabilityFunctionVariantsINTEL, "FunctionVariantsINTEL");
+   add(CapabilitySpecConditionalINTEL, "SpecConditionalINTEL");
+-  add(internal::CapabilityBFloat16ArithmeticINTEL, "BFloat16ArithmeticINTEL");
++  add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
+   add(CapabilityFloat8EXT, "Float8EXT");
+   add(CapabilityFloat8CooperativeMatrixEXT, "Float8CooperativeMatrixEXT");
+   add(internal::CapabilitySigmoidINTEL, "SigmoidINTEL");
+diff --git a/lib/SPIRV/libSPIRV/spirv_internal.hpp b/lib/SPIRV/libSPIRV/spirv_internal.hpp
+index 391dc6eb62..564e9e1d9e 100644
+--- a/lib/SPIRV/libSPIRV/spirv_internal.hpp
++++ b/lib/SPIRV/libSPIRV/spirv_internal.hpp
+@@ -108,7 +108,6 @@ enum InternalCapability {
+   ICapabilityFloat4E2M1CooperativeMatrixINTEL = 6213,
+   ICapabilityFloatConversionsFtoFINTEL = 6215,
+   ICapabilityFloatConversionsFtoSINTEL = 6216,
+-  ICapabilityBFloat16ArithmeticINTEL = 6226,
+   ICapabilityCooperativeMatrixOffsetInstructionsINTEL = 6238,
+   ICapabilityAtomicBFloat16AddINTEL = 6255,
+   ICapabilityAtomicBFloat16MinMaxINTEL = 6256,
+@@ -290,8 +289,6 @@ constexpr Capability CapabilityTokenTypeINTEL =
+     static_cast<Capability>(ICapTokenTypeINTEL);
+ constexpr Capability CapabilityGlobalVariableDecorationsINTEL =
+     static_cast<Capability>(ICapGlobalVariableDecorationsINTEL);
+-constexpr Capability CapabilityBFloat16ArithmeticINTEL =
+-    static_cast<Capability>(ICapabilityBFloat16ArithmeticINTEL);
+ 
+ constexpr ExecutionMode ExecutionModeNamedSubgroupSizeINTEL =
+     static_cast<ExecutionMode>(IExecModeNamedSubgroupSizeINTEL);
+diff --git a/spirv-headers-tag.conf b/spirv-headers-tag.conf
+index c10d046927..2f32015e17 100644
+--- a/spirv-headers-tag.conf
++++ b/spirv-headers-tag.conf
+@@ -1 +1 @@
+-cb42dec3830d3ac67fa449ecdc0c0f73d5e74498
++5c6004e758e0c80185ef2cee93ae5c10fa342a5b
+diff --git a/test/extensions/INTEL/SPV_INTEL_bfloat16_arithmetic/bfloat16_math.ll b/test/extensions/EXT/SPV_EXT_bfloat16_arithmetic/bfloat16_math.ll
+similarity index 94%
+rename from test/extensions/INTEL/SPV_INTEL_bfloat16_arithmetic/bfloat16_math.ll
+rename to test/extensions/EXT/SPV_EXT_bfloat16_arithmetic/bfloat16_math.ll
+index 5732690be0..d0a54e96f2 100644
+--- a/test/extensions/INTEL/SPV_INTEL_bfloat16_arithmetic/bfloat16_math.ll
++++ b/test/extensions/EXT/SPV_EXT_bfloat16_arithmetic/bfloat16_math.ll
+@@ -1,21 +1,30 @@
+ ; RUN: llvm-as %s -o %t.bc
+-; RUN: llvm-spirv %t.bc --spirv-ext=+SPV_KHR_bfloat16 --spirv-ext=+SPV_INTEL_bfloat16_arithmetic -o %t.spv
++; RUN: llvm-spirv %t.bc --spirv-ext=+SPV_KHR_bfloat16 --spirv-ext=+SPV_EXT_bfloat16_arithmetic -o %t.spv
+ ; RUN: llvm-spirv %t.spv -to-text -o - | FileCheck %s --check-prefix=CHECK-SPIRV
+ 
+ ; RUN: llvm-spirv -r %t.spv -o %t.rev.bc
+ ; RUN: llvm-dis %t.rev.bc -o - | FileCheck %s --check-prefix=CHECK-LLVM
+ 
+ ; RUN: not llvm-spirv %t.bc --spirv-ext=+SPV_KHR_bfloat16 2>&1 >/dev/null | FileCheck %s --check-prefix=CHECK-ERROR
+-; RUN: not llvm-spirv %t.bc --spirv-ext=+SPV_INTEL_bfloat16_arithmetic 2>&1 >/dev/null | FileCheck %s --check-prefix=CHECK-ERROR
++; RUN: not llvm-spirv %t.bc --spirv-ext=+SPV_EXT_bfloat16_arithmetic 2>&1 >/dev/null | FileCheck %s --check-prefix=CHECK-ERROR
+ ; CHECK-ERROR: RequiresExtension: Feature requires the following SPIR-V extension:
+ 
++; Enabling both SPV_INTEL_bfloat16_arithmetic and SPV_EXT_bfloat16_arithmetic
++; must still only produce the EXT extension and capability.
++; RUN: llvm-spirv %t.bc --spirv-ext=+SPV_KHR_bfloat16 --spirv-ext=+SPV_INTEL_bfloat16_arithmetic --spirv-ext=+SPV_EXT_bfloat16_arithmetic -o %t.both.spv
++; RUN: llvm-spirv %t.both.spv -to-text -o - | FileCheck %s --check-prefix=CHECK-BOTH-ENABLED
++; CHECK-BOTH-ENABLED: Capability BFloat16ArithmeticEXT
++; CHECK-BOTH-ENABLED: Extension "SPV_EXT_bfloat16_arithmetic"
++; CHECK-BOTH-ENABLED-NOT: BFloat16ArithmeticINTEL
++; CHECK-BOTH-ENABLED-NOT: SPV_INTEL_bfloat16_arithmetic
++
+ source_filename = "bfloat16.cpp"
+ target datalayout = "e-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-n8:16:32:64"
+ target triple = "spirv64-unknown-unknown"
+ 
+ ; CHECK-SPIRV: Capability BFloat16TypeKHR
+-; CHECK-SPIRV: Capability BFloat16ArithmeticINTEL
+-; CHECK-SPIRV: Extension "SPV_INTEL_bfloat16_arithmetic"
++; CHECK-SPIRV: Capability BFloat16ArithmeticEXT
++; CHECK-SPIRV: Extension "SPV_EXT_bfloat16_arithmetic"
+ ; CHECK-SPIRV: Extension "SPV_KHR_bfloat16"
+ ; CHECK-SPIRV: 4 TypeFloat [[BFLOAT:[0-9]+]] 16 0
+ ; CHECK-SPIRV: 5 Function [[#]] [[#]] [[#]] [[#]]
+diff --git a/test/extensions/INTEL/SPV_INTEL_bfloat16_arithmetic/vload_vstore.ll b/test/extensions/EXT/SPV_EXT_bfloat16_arithmetic/vload_vstore.ll
+similarity index 98%
+rename from test/extensions/INTEL/SPV_INTEL_bfloat16_arithmetic/vload_vstore.ll
+rename to test/extensions/EXT/SPV_EXT_bfloat16_arithmetic/vload_vstore.ll
+index 7b742b3f3a..1f6431e2c2 100644
+--- a/test/extensions/INTEL/SPV_INTEL_bfloat16_arithmetic/vload_vstore.ll
++++ b/test/extensions/EXT/SPV_EXT_bfloat16_arithmetic/vload_vstore.ll
+@@ -1,5 +1,5 @@
+ ; RUN: llvm-as %s -o %t.bc
+-; RUN: llvm-spirv %t.bc -spirv-text -o %t.spt --spirv-ext=+SPV_KHR_bfloat16,+SPV_INTEL_bfloat16_arithmetic
++; RUN: llvm-spirv %t.bc -spirv-text -o %t.spt --spirv-ext=+SPV_KHR_bfloat16,+SPV_EXT_bfloat16_arithmetic
+ ; RUN: FileCheck < %t.spt %s --check-prefix=CHECK-SPIRV
+ ; RUN: llvm-spirv -to-binary %t.spt -o %t.spv
+ ; TODO: reenable the validation once the BFloat16 type is supported in ExtInst.
+diff --git a/test/extensions/INTEL/SPV_INTEL_bfloat16_arithmetic/reader_compat.spt b/test/extensions/INTEL/SPV_INTEL_bfloat16_arithmetic/reader_compat.spt
+new file mode 100644
+index 0000000000..ff2e5f199f
+--- /dev/null
++++ b/test/extensions/INTEL/SPV_INTEL_bfloat16_arithmetic/reader_compat.spt
+@@ -0,0 +1,37 @@
++; RUN: llvm-spirv -to-binary %s -o %t.spv
++; RUN: llvm-spirv -r %t.spv -o %t.rev.bc
++; RUN: llvm-dis %t.rev.bc -o - | FileCheck %s
++
++; The writer no longer emits SPV_INTEL_bfloat16_arithmetic (it emits
++; SPV_EXT_bfloat16_arithmetic instead), but the reader must still accept
++; modules produced by older tools that declare the INTEL extension name.
++; The capability itself is a single enumerant shared by both extensions,
++; so no special-casing is needed for it.
++
++; CHECK: %r = fadd bfloat %a, %b
++
++119734787 65536 393230 9 0
++2 Capability Addresses
++2 Capability Linkage
++2 Capability Kernel
++2 Capability BFloat16TypeKHR
++2 Capability BFloat16ArithmeticEXT
++9 Extension "SPV_INTEL_bfloat16_arithmetic"
++6 Extension "SPV_KHR_bfloat16"
++5 ExtInstImport 1 "OpenCL.std"
++3 MemoryModel 2 2
++3 Source 0 0
++4 Name 4 "test"
++3 Name 5 "a"
++3 Name 6 "b"
++3 Name 8 "r"
++6 Decorate 4 LinkageAttributes "test" Export
++4 TypeFloat 2 16 0
++5 TypeFunction 3 2 2 2
++5 Function 2 4 0 3
++3 FunctionParameter 2 5
++3 FunctionParameter 2 6
++2 Label 7
++5 FAdd 2 8 5 6
++2 ReturnValue 8
++1 FunctionEnd
