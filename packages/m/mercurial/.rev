@@ -2041,4 +2041,12 @@ Regularly scheduled major release. (forwarded request 1186324 from develop7)</co
       that option is set explicitly (7faacae20434)</comment>
     <requestid>1402102</requestid>
   </revision>
+  <revision rev="228" vrev="1">
+    <srcmd5>20e4f0ad0ce36dc5c456fd1dd715c811</srcmd5>
+    <version>7.2.6</version>
+    <time>1796494158</time>
+    <user>dimstar_suse</user>
+    <comment>- Mercurial 7.2.6</comment>
+    <requestid>1402750</requestid>
+  </revision>
 </revisionlist>

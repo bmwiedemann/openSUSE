@@ -1,4 +1,242 @@
 -------------------------------------------------------------------
+Thu Dec  3 14:15:22 UTC 2026 - Sean Baggaley <me@drinkybird.net>
+
+- Mercurial 7.2.6
+
+  This is a critical security release, **all users should upgrade immediately**.
+
+  It fixes multiple high impact vulnerabilities that can synergize with each
+  other. This includes:
+
+  - integrity check bypass (Mercurial ≥7.1)
+  - symlink traversal during file system write (Mercurial ≥2.6 (or below?))
+  - arbitrary code execution (since mostly forever)
+  - remote code execution (since mostly forever)
+
+  Most issues below need data crafted by an attacker: a repository, a bundle or
+  a clone bundle. You are exposed if you clone, pull, unbundle or apply patches
+  from a source you do not fully trust. Servers that untrusted people can push to
+  are exposed too: some server-side validation might get bypassed, and some
+  custom server-side processing might trigger arbitrary code execution from
+  seemingly harmless read-only operations. In addition, unpatched servers might
+  contribute to propagating malicious data, or directly contribute to serving
+  malicious payloads executing arbitrary code on clients' machines.
+
+  For each issue, we explain what is at stake, which versions are affected and
+  what you can do besides upgrading.
+
+  No new upstream releases are planned for older lines. We are doing
+  our best to provide any backported patches to specific distributions on request.
+
+  These issues are also documented on https://mercurial-scm.org/security.
+
+  + HG-SA-2026-001: Arbitrary code execution via archive and others
+
+    A changeset can be crafted to contain invalid files such as `.hg/hgrc`, or to
+    write files to arbitrary locations through symlinks.
+
+    While Mercurial prevents such malicious commits from being checked out on disk (e.g.
+    through `hg update` or `hg revert`), they could easily be exported by various
+    vectors (`hg archive`, `hgweb`, `hg export`, …) and exchanged between
+    repositories.
+
+    Modifying a repository's hgrc allows injecting configuration for hooks and
+    extensions leading to the execution of arbitrary code.
+
+    Writing files through symlinks allows for tampering with arbitrary parts of the file
+    system outside of the working copy.
+
+    - `hg archive` happily produced tar and zip archives containing those files or
+      symlink writes; this includes archives downloaded from hgweb
+    - `hg cat --output` could write the content to these paths
+    - `hg export` and `hg diff` produce patches touching these paths, which tools
+      other than Mercurial would apply without checking
+
+    The archive exports are especially problematic as some commands, like `hg id`,
+    are supported inside such archives and are guaranteed to be "inert". However, if
+    a `.hg/` exists within the archive, it is considered a Mercurial repository and
+    **arbitrary code execution may happen through config**.
+
+    Mercurial also accepted changesets with `.hg` paths when pulling, unbundling,
+    stream cloning or cloning locally, and sent them on, so a server could relay
+    them to its users without ever checking them out.
+
+    This release closes the hole at several levels:
+
+    - Commands such as `hg archive` and `hg cat` now check every file path they
+      operate on.
+    - Archives produced by Mercurial now implement multiple techniques to prevent
+      symlink traversal on decompression (explicit repository creation, writing
+      symlinks after other content, …) to produce tarballs that are safe to extract
+      by more vulnerable tools and file systems.
+    - Storage: content for invalid file paths can no longer be stored, accessed or
+      exchanged. This also applies to more "niche" transfer options such as
+      `static-http` and `stream-clone`.
+
+    Improvements in what we produce are ultimately limited by what consumes it.
+    Patches from `hg export` and `hg diff` can still be used to write through
+    symlinks in some situations. Applying them safely is up to the tool applying
+    them. While `hg import` detects writes through symlinks and refuses them, GNU
+    `patch` (2.8.1 at least) accepts them.
+
+    **Affected versions:** all versions before 7.2.6. `hg archive` and the like have
+    never checked these paths in tar and zip archives.
+
+    **Until you can upgrade** (7.2.6 fixes the issue, except as noted below):
+
+    - Do not run `hg archive` or `hg cat --output` on revisions from a source you
+      do not trust.
+    - On servers, disable archive downloads (`web.allow-archive`) for repositories
+      that untrusted people can push to. It is already off by default.
+    - Look for `.hg` paths in a repository with, for example, the following
+      command (this does not detect the symlink variant):
+
+      ```
+      hg manifest --all | grep -iE '(^|/)\.hg\.?(/|$)'
+      ```
+
+    **Still true after upgrading:**
+
+    - Apply patches from untrusted changesets with `hg import`, not with `patch`.
+    - Archives made before the upgrade are not fixed by it: one holding a
+      `.hg/hgrc` extracts to a directory that any version of `hg` reads as a
+      repository with that configuration. Do not run `hg` inside archives of
+      untrusted repositories made with an earlier version, and extract them with a
+      tool that refuses to write through symlinks.
+    - If a command now aborts with `path contains illegal component: .hg/...`, the
+      repository holds a malicious changeset that was accepted before the upgrade.
+
+    This was reported by Taylor Campbell from the NetBSD project.
+
+  + HG-SA-2026-002: Integrity check bypass through cache poisoning
+
+    Mercurial has always been very strict about checking the integrity of stored
+    content it exposes to users. However, a bug introduced in Mercurial 7.1 made it
+    possible to poison an in-memory cache with non-validated content that could
+    be later reused in the same process as if it was validated.
+
+    This can lead to the wrong content being checked out to disk or validation
+    hooks running on dishonest content.
+
+    The only known way to exploit this bug was through unbundling content. So a
+    carefully crafted bundle could trigger such undetected use of a tampered
+    manifest. Operations that combine unbundling and use of the content in the same
+    process (such as `hg clone`, `hg pull -u` or `hg unbundle -u`) are prime
+    vectors for such attacks.
+
+    **Affected versions:** 7.1 (e5f96573f1ed) to 7.2.5.
+
+    A change in 7.2.5 (dcce5189661e) accidentally blocked the known attack vector
+    by evicting the poisoned value from the cache before it can be accessed.
+    Version 7.2.6 fixes the underlying issue, extinguishing any possible unknown
+    vector.
+
+    The Rust version of the code drops the poisoned cache sooner. The
+    poisoned value can only be used within the transaction applying the malicious
+    bundle (typically, it would affect what hooks can see).
+
+    **Until you can upgrade** (7.2.6 fixes the issue):
+
+    - Set `storage.revlog.validate-delta-base = yes`, which rejects such bundles
+      by checking the content used to compute deltas. Pulls and unbundles will be
+      slower.
+    - Otherwise, update the working copy in a separate command: use `hg pull` then
+      `hg update` instead of `hg pull -u`, and `hg clone -U` then `hg update`
+      instead of `hg clone`. The separate command reads the data from disk and
+      detects the corruption. This does not protect in-process hooks running
+      during the pull itself.
+    - Disabling clone bundles with `ui.clonebundles = no` removes one delivery
+      vector when cloning from a server you trust but whose clone bundles are
+      hosted elsewhere.
+
+    This was found by Pierre-Yves David, from the Mercurial project itself.
+
+  + HG-SA-2026-003: Writing through a symlink during a parallel update
+
+    As mentioned above, Mercurial audits every write on the file system for symlink
+    traversal.
+
+    This systematic auditing suffered from a small race window when multiple
+    workers were performing file system operations. A malicious changeset could
+    artificially extend this race window to reliably exploit it and bypass the
+    symlink auditing.
+
+    Like for HG-SA-2026-001, symlink traversal allows for writing configuration to
+    the `.hg/hgrc` file (for arbitrary code execution), or for writing outside of the
+    working copy altogether.
+
+    Combined with HG-SA-2026-002, this exploit can be triggered when accessing
+    content that was expected to be trusted.
+
+    **Affected versions:** all versions from 2.6 to 7.2.5.
+
+    The Rust fast path for updating from a clean working copy (which isn't used in
+    every case) already created symlinks first and is only affected by the
+    intra-symlink race.
+
+    Mercurial 7.2.6 now creates symlinks in multiple independent batches that
+    guarantee that the race windows around auditing cannot be exploited when using
+    multiple workers.
+
+    **Until you can upgrade** (7.2.6 fixes the issue):
+
+    - Set `experimental.merge.checkpathconflicts = yes`. Updates might be slower.
+    - Disable parallel updates when updating to revisions from a source you do
+      not trust, `hg clone` included: set `worker.enabled = no`, or
+      `worker.numcpus = 1` before 4.6. Updates of many files will be slower.
+
+    This was reported by Thomas Chauchefoin from Trail of Bits.
+
+  + HG-SA-2026-004: Config injection through malformed `.hgsub`
+
+    Improper neutralization of CRLF in malformed subrepository URLs stored in
+    `.hgsub` can inject arbitrary configuration in secondary Mercurial repositories
+    implicitly created in the background by various Mercurial commands and
+    operations. This exploit does not require the malicious revision to be checked
+    out, and can be triggered through local revisions or unapplied bundles from local
+    and remote sources.
+
+    As usual, configuration injection can result in arbitrary code execution. The
+    ability to trigger this bug from seemingly harmless operations on remote
+    content, or to easily trigger it on remote servers, opens various vectors for
+    Remote Code Execution.
+
+    The vectors to trigger this bug are varied, numerous and don't need to
+    explicitly operate on subrepositories, nor to have the subrepository
+    pre-existing on disk. Operations as simple as `hg diff --change`, `hg log
+    --patch` or `hg cat --rev` can trigger it. This applies transitively to most
+    hglib implementations and command server clients.
+
+    Like HG-SA-2026-003, this vulnerability combines well with HG-SA-2026-002.
+
+    In addition to the `.hgsub` vector, cloning a malicious local path or creating a
+    share from a repository with a malicious default path could trigger similar
+    issues and result in configuration injection. These vectors are
+    significantly harder to exploit but were patched in 7.2.6 too.
+
+    **Affected versions:** all versions before 7.2.6. Unlike the symlink-related
+    vulnerabilities above, this one is also 100% effective on Windows.
+
+    The clone vector predates subrepositories, which came in 1.3.
+
+    **Until you can upgrade** (7.2.6 fixes the issue):
+
+    - Disable Mercurial subrepositories with `subrepos.hg:allowed = no` (or all of
+      them with `subrepos.allowed = no`) unless you need them. These options
+      have existed since 4.4.1.
+    - Make sure scripts calling `hg clone` or `hg share` never pass paths that
+      contain line breaks.
+    - Unplug your computer from the internet and step away from your keyboard
+
+    This was reported by Özgün Kültekin from WakeField.
+
+  + Bug fixes
+    * A failure to create a symlink in the working copy is now reported as a regular
+      error. It used to crash with a traceback.
+    * Directory renames can no longer create invalid file paths during in-memory
+      merge.
+
+-------------------------------------------------------------------
 Tue Dec  1 13:30:42 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - fix description typo
