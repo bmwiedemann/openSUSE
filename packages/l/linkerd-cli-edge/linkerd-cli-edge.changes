@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Fri Dec 04 17:13:12 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 26.12.1:
+  * perf: optimize local discovery and cleanup. Fixed typo and
+    updated comments. (#15836)
+  * perf: bound how often a probe is allowed to run. (#15837)
+  * chore: add better error types to help with observability.
+    (#15830)
+  * chore: add automated ai reviews of dependabot (#15822)
+  * fix(inject): JSON-escape patch metadata values (#15814)
+
+-------------------------------------------------------------------
 Sat Nov 28 11:20:59 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 26.11.3:
