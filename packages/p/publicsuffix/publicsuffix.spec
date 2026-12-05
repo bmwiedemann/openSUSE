@@ -18,7 +18,7 @@
 
 
 Name:           publicsuffix
-Version:        20261022
+Version:        20261203
 Release:        0
 Summary:        Cross-vendor public domain suffix database
 License:        MPL-2.0

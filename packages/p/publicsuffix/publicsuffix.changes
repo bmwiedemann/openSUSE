@@ -1,4 +1,184 @@
 -------------------------------------------------------------------
+Fri Dec 04 03:02:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 20261203:
+  * Add *.hercules.cloud and remove hercules-app.com (Hercules)
+    (#3730)
+  * Updating organization information ( FurryBox -> TransFur.io )
+    (#3719)
+  * Add mysoftr.app (#3655)
+  * Add applippli.site (#3722)
+  * Add elf.site (Elfsight) (#3720)
+  * Add *.xver.run (XVer Cloud) (#3721)
+  * Add 1sol.pk to the PRIVATE section for independent storefronts
+    (#3696)
+  * Add hidns.cc to public suffix list (#3698)
+  * Add visordeploy.com to public suffix list (#3692)
+  * Add lifedb.host (Unbound) to PRIVATE section (#3705)
+  * feat(psl): add dyn.ninja private suffix (#3709)
+  * Change strw.app to *.strw.app for Strawberry Browser Inc.
+    (#3710)
+  * Add zzo.kr to the PRIVATE section (#3715)
+  * Add Draftbit: draftbit.dev, draftbit.page (#3609)
+  * Add pdaspace.cz (PDAT s.r.o.) (#3718)
+  * Add myxclade.com and api.myxclade.com for xclade Inc. (#3671)
+  * Add QuantiCX user content domains (#3670)
+  * Add brainerce.app (#3646)
+  * Add zite.so (Zite) (#3658)
+  * Add artifen.site (Artifen) (#3664)
+  * Add abasthan.app (#3643)
+  * Add flypod.page (#3627)
+  * Add *.loop32.app (Loop32) (#3620)
+  * Add ferrite.run (Ferrite) (#3667)
+  * Add threadedstack.dev (ThreadedStack): app previews of WMR
+    users (#3678)
+  * Add deepdynamic.space (DeepDynamic Inc) to PRIVATE section
+    (#3685)
+  * Add deed.page (#3523)
+  * Add Fresha section with freshasite.com (#3253)
+  * Add runable.site and runable.tech (#3659)
+  * Bump golang.org/x/net from 0.62.0 to 0.63.0 in /tools (#3683)
+  * Bump actions/setup-go (#3684)
+  * Add tnas.online (TerraMaster) (#3686)
+  * Add eureka.zone to Omnibond Systems, LLC. (#3681)
+  * Add lambforge.app (Lambforge) (#3669)
+  * Add agental.site (#3679)
+  * Add aiwebinfra.app (AiWebInfra) (#3630)
+  * Add xport.free, xport.host, xport.sh to the PRIVATE section
+    (#3654)
+  * Add spheron.live (Spheron) (#3648)
+  * Add softr.app (#3402)
+  * Add relumesite.ai (Relume) to PRIVATE section (#3404)
+  * Add phronusercontent.com (Phron) (#3571)
+  * Add staticrun.app (Static.run) (#3645)
+  * Remove leapcell.app and entire leapcell.io section (#3661)
+  * Add strw.app for Strawberry Browser Inc. (#3668)
+  * Add atoms.world and pub.atoms.world (#3625)
+  * Add fs.kg, bg5.net and is-a.si (PublicFreeSuffix) to the
+    PRIVATE section (#3603)
+  * Add fusebase.site to the Public Suffix List (#3572)
+  * Add bonto.page (#3573)
+  * docs: Add pre-submission blocker checks for AI agents to
+    AGENTS.md (#3601)
+  * Add Hostney (hostney.app, hostney.cloud) (#3564)
+  * Add wirechunk.site to the PRIVATE section (#3662)
+  * Add entrypages.net (Entry) (#3663)
+  * Add pymaia.app (#3577)
+  * Add Infusion (infusion-ai.cloud) to the PRIVATE section (#3562)
+  * Bump golang.org/x/text from 0.43.0 to 0.44.0 in /tools (#3629)
+  * docs: typo fixes (#3619)
+  * Add mythex.app (Mythex) (#3617)
+  * Add agric.bw, me.bw, shop.bw - new second-level domains for bw
+    (#3206)
+  * psltool: reject CR and Unicode line separators inside PSL lines
+    (#3535)
+  * Bump github.com/creachadair/mds from 0.31.0 to 0.32.0 in /tools
+    (#3585)
+  * Bump github.com/creachadair/command from 0.2.12 to 0.2.13 in
+    /tools (#3584)
+  * docs: clarify that PSL inclusion is not a security endorsement
+    (#3600)
+  * Bump github.com/creachadair/taskgroup from 0.14.4 to 0.14.5 in
+    /tools (#3583)
+  * Bump peter-evans/create-pull-request (#3582)
+  * Add faable.link (Faable) (#3509)
+  * Add greybull.site (Greybull) (#3516)
+  * Remove Adimo (#3429)
+  * psltool: reject IDNA deviation characters in suffixes (#3642)
+  * psltool: report suffixes outside of the ICANN and PRIVATE
+    sections (#3641)
+  * Remove leapcell.dev, leapcell.online entries from
+    public_suffix_list.dat (#3202)
+  * Validate ICANN gTLD entries before rendering them into the PSL
+    (#3462)
+  * Add shared hosting boundaries for Atlassian production domains
+    (#3395)
+  * Add onhomemade.com (Homemade) (#3639)
+  * Add EFM Networks (ipTIME) DDNS domains (#3394)
+  * Add shipstatic.com (#3403)
+  * Remove set-and-forget Jelastic entries (diadem, mircloud)
+    (#3433)
+  * Add blacktops.app and blacktops.page (Blacktops, Inc.) (#3657)
+  * Label PRs that fail the security.txt or DNS validation checks
+  * tools/internal/parser: validate security.txt in online checks
+  * Add sites.aspirethemes.com (Aspire Themes) (#3647)
+  * Add GoDaddy private suffixes: host.cloud, airoapp.ai (#3488)
+  * util: gTLD data autopull updates for 2026-11-20T22:06:55 UTC
+    (#3638)
+  * Add fj.kg (#3597)
+  * Add wordsmithmcpcontent.com (Wordsmith AI) (#3628)
+  * Organization Information Update  (#3631)
+  * Add *.prairielearn-user-content.com (PrairieLearn) (#3623)
+  * Add pvf.cc, kz.ci and xyz.ci for FreeDns (#3604)
+  * Add nippy.site (#3610)
+  * Add mailerpage.io and subscribepage.io (MailerLite) (#3612)
+  * docs: Migrate wiki pages to `./docs` (#3602)
+  * Add *.uncld.dev (Uncloud) to PRIVATE section (#3461)
+  * Add kliv.site (Kliv) (#3474)
+  * Add prod.enter.pro (Converge AI) (#3613)
+  * Add Gcore private domains: fastedge.app, gcorecdn.com (#3493)
+  * Add *.2na.am (Tuna) (#3567)
+  * Add solidres.page (#3570)
+  * Add ceero.site (Ceero ApS) (#3580)
+  * Add ginta.page (#3586)
+  * Add loc.cc to the PRIVATE section (#3596)
+  * feat: add apps.devs.ai to private suffixes (#3599)
+  * Add terramind.io (Terramind) to the PRIVATE section (#3579)
+  * Add Show Corporation domains (co.fo, com.fo, wz.io, wz.org)
+    (#3595)
+  * Add space.fast and view.fast to the PRIVATE section (#3498)
+  * Add ddns.ge to PRIVATE section (#3427)
+  * Add sail.box (Sail Research Co.) (#3591)
+  * Add ninjaneer-sites.com (#3588)
+  * Add xwx.me (#3593)
+  * Remove Imagine domains (#3447)
+  * Add voati.host (Voati) (#3590)
+  * Add omgs.page (#3549)
+  * Add bearly.sh to the PRIVATE section (#3534)
+  * Add myoxypages.com (OxyPages) (#3537)
+  * Add agilevibes.app (Agile Developer) (#3559)
+  * Add sm.run (#3529)
+  * Add reliantpreview.dev, reliantlabs.dev and
+    sites.reliantlabs.dev (Reliant Labs) (#3507)
+  * Update dynv6 registration (#3437)
+  * Add mymagic.page (Magic Pages) (#3499)
+  * Add app.amba.host, cdn.amba.host, fn.amba.host and go.amba.host
+    (Amba) (#3444)
+  * Add crbts.app (Curia) (#3456)
+  * Add medusajs.site domain to public list (#3560)
+  * Run PSL validation under pull_request_target with request
+    limits
+  * psltool: report section and suffix uniqueness errors in
+    ValidateOffline (#3463)
+  * Add rwx.run (RWX) to PRIVATE section (#3405)
+  * Add modelence.app cloud.modelence.app sandbox.modelence.app
+    (#3372)
+  * Go test fixes
+  * Fix Go CI tests
+  * Add vibekit.page (#3557)
+  * Add abyme.dev (#3558)
+  * Add cloudzyro.app (#3375)
+  * Add gov.de (Government of Germany) (#3538)
+  * Add ship.place (#3475)
+  * Add prod.page (BlitzWorks) (#3525)
+  * Add ad.vn, ap.vn & on.vn to public suffix list for .vn ccTLD
+    (#3351)
+  * Bump golang.org/x/net from 0.61.0 to 0.62.0 in /tools (#3532)
+  * Add docsflowy.site to the PRIVATE section (#3472)
+  * Add sliplane.app (#3468)
+  * Add auth.lovable.app to the Lovable private section (#3510)
+  * Consolidate xAI + Cursor -> SpaceXSI and add new grok.bot
+    suffixes (#3438)
+  * Add sanity.studio and sanity.run (Sanity) to PRIVATE section
+    (#3383)
+  * Add linkyhost.page (#3418)
+  * Add manus.space (Butterfly Effect Pte. Ltd.) (#3391)
+  * Add pagelemon.dev (Page Lemon) (#3396)
+  * util: gTLD data autopull updates for 2026-10-30T19:51:02 UTC
+    (#3497)
+  * Bump golang.org/x/net from 0.60.0 to 0.61.0 in /tools (#3459)
+
+-------------------------------------------------------------------
 Sun Oct 25 20:37:59 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 20261022:
