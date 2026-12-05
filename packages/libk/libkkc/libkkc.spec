@@ -49,6 +49,7 @@ BuildRequires:  json-glib-devel >= 0.14.0
 BuildRequires:  libgee-devel >= 0.12.0
 BuildRequires:  marisa-devel
 BuildRequires:  pkg-config
+BuildRequires:  python3-marisa
 BuildRequires:  vala >= 0.16.0
 BuildRequires:  xz
 
@@ -140,6 +141,9 @@ popd
 %fdupes %{buildroot}%{_datadir}/%{name}
 
 %find_lang %{name}
+
+%check
+%make_build check
 
 %post -n %{name}%{soname} -p /sbin/ldconfig
 

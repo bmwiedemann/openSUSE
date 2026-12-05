@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 16:26:26 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream test suite in %check. Make the python3-marisa
+  dependency explicit; marisa-devel already pulls it in for the
+  test data generator.
+
+-------------------------------------------------------------------
 Tue Sep 22 12:24:46 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
 
 - Add patch from Fedora to fix build with GCC16:
