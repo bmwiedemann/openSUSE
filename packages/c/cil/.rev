@@ -74,4 +74,26 @@
     <comment>selinux toolchain 3.11</comment>
     <requestid>1364574</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>1650b1c79fb0962134d37286d098af48</srcmd5>
+    <version>3.12</version>
+    <time>1796494195</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.12
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12
+  - Security/hardening changes:
+    - Added overflow, bounds and allocation checks across libsepol,
+      libsemanage, libselinux, checkpolicy and secilc.
+  - Development-relevant changes:
+    - Added fuzzers and bad-data tests for policy, module, CIL, file-context
+      and package processing; expanded fuzzing documentation and seed corpora.
+  - Notable bug fixes:
+    - secilc: Use size_t for file sizes
+- Drop 1270622-Fix-double-free-in-secilcheck.patch (bsc#1270622), merged
+  upstream
+- Source URLs: upstream tags are prefixed with &quot;v&quot; now
+- keyring: update bachradsusi.gpg for next release 
+-</comment>
+    <requestid>1402963</requestid>
+  </revision>
 </revisionlist>
