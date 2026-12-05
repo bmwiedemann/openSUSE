@@ -30,37 +30,35 @@
 %endif
 
 %define libaudit_ver     2.2
-%define libsepol_ver     3.11
-%define libsemanage_ver  3.11
-%define libselinux_ver   3.11
+%define libsepol_ver     3.12
+%define libsemanage_ver  3.12
+%define libselinux_ver   3.12
 %define setools_ver      4.1.1
 Name:           policycoreutils
-Version:        3.11
+Version:        3.12
 Release:        0
 Summary:        SELinux policy core utilities
 License:        GPL-2.0-or-later
 Group:          Productivity/Security
 URL:            https://github.com/SELinuxProject/selinux
-Source0:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{name}-%{version}.tar.gz
-Source1:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{name}-%{version}.tar.gz.asc
+Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz
+Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz.asc
 Source2:        policycoreutils.keyring
-Source3:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/selinux-python-%{version}.tar.gz
-Source4:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/selinux-python-%{version}.tar.gz.asc
-Source5:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/semodule-utils-%{version}.tar.gz
-Source6:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/semodule-utils-%{version}.tar.gz.asc
+Source3:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-python-%{version}.tar.gz
+Source4:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-python-%{version}.tar.gz.asc
+Source5:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/semodule-utils-%{version}.tar.gz
+Source6:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/semodule-utils-%{version}.tar.gz.asc
 Source13:       newrole.pam
-Source14:       https://github.com/SELinuxProject/selinux/releases/download/%{version}/selinux-gui-%{version}.tar.gz
-Source15:       https://github.com/SELinuxProject/selinux/releases/download/%{version}/selinux-gui-%{version}.tar.gz.asc
-Source16:       https://github.com/SELinuxProject/selinux/releases/download/%{version}/selinux-dbus-%{version}.tar.gz
-Source17:       https://github.com/SELinuxProject/selinux/releases/download/%{version}/selinux-dbus-%{version}.tar.gz.asc
+Source14:       https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-gui-%{version}.tar.gz
+Source15:       https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-gui-%{version}.tar.gz.asc
+Source16:       https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-dbus-%{version}.tar.gz
+Source17:       https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-dbus-%{version}.tar.gz.asc
 Source20:       policycoreutils-rpmlintrc
 Source21:       sepolgen.conf
 Patch0:         make_targets.patch
 Patch2:         get_os_version.patch
 Patch3:         run_init.pamd.patch
-Patch4:         usr_etc.patch
 # PATCH-FIX-UPSTREAM cahu@suse.de bsc#1271645 2026-07-17 upstream patch, can be dropped in next release 
-Patch5:		1271645-drop-tmp-cleanup.patch
 BuildRequires:  audit-devel >= %{libaudit_ver}
 BuildRequires:  bison
 BuildRequires:  dbus-1-glib-devel
@@ -212,8 +210,6 @@ semodule_utils_pwd="$PWD/semodule-utils-%{version}"
 %patch -P0 -p1
 %patch -P2 -p2 -d selinux-python-%{version}
 %patch -P3 -p1
-%patch -P4 -p1
-%patch -P5 -p2
 mv ${setools_python_pwd}/audit2allow ${setools_python_pwd}/chcat ${setools_python_pwd}/semanage ${setools_python_pwd}/sepolgen ${setools_python_pwd}/sepolicy .
 mv ${semodule_utils_pwd}/semodule_expand ${semodule_utils_pwd}/semodule_link ${semodule_utils_pwd}/semodule_package .
 

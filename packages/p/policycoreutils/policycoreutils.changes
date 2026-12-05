@@ -1,4 +1,51 @@
 -------------------------------------------------------------------
+Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12
+  - Fixes security vulnerabilities in newrole: GHSA-5x46-m349-ccgh (bsc#1291835), GHSA-r6x4-p3xh-v976 (bsc#1291828), GHSA-fqvm-r5xf-5g32 (bsc#1291829), GHSA-7wv5-qfrr-wx45 (bsc#1291824)
+  - Fixes security vulnerabilities in semanage: GHSA-634v-6r3g-q866 (bsc#1291836)
+  - Fixes security vulnerabilities in fixfiles: GHSA-647q-jhqw-6p4w (CVE-2026-19079)
+  - User-visible changes:
+    - semodule and other libsemanage users now block on the module store lock
+      by default instead of giving up after five seconds, making overlapping
+      semodule transactions from rpm scriptlets or configuration management
+      reliable (#181).
+    - setfiles now uses all available CPU cores by default, honors the
+      RESTORECON_THREADS environment variable, enables
+      SELINUX_RESTORECON_REALPATH by default so that files are labeled based
+      on their canonical pathname (#540), and provides a new -j option to skip
+      files with multiple hard links.
+    - fixfiles passes -I and -D through to setfiles/restorecon, omits excluded
+      mounts from the relabel list, and no longer performs the obsolete /tmp
+      cleanup.
+  - Security/hardening changes:
+    - Hardened sandbox, newrole, restorecond and mcstrans handling of
+      commands, temporary files, signals and configuration data, including
+      constant-time comparison of shadow password hashes in newrole, bounded
+      Include nesting depth in mcstrans, a hardened mcstrans systemd service
+      file, and use of openat2() where available in sandbox/seunshare,
+      restorecond and selinux_restorecon(3).
+  - Development-relevant changes:
+    - Added pyproject.toml build configuration for the libselinux and sepolicy
+      Python modules.
+  - Notable bug fixes:
+    - newrole: fix minor leaks and uninitialized status
+    - python/semanage: fix permissive add with bytes module bindings
+    - policycoreutils/setfiles: reject invalid -T arguments
+    - policycoreutils/run_init: handle NULL from crypt() in non-PAM build
+    - python/sepolicy: escape literal paths written to generated .fc files
+- Drop 1271645-drop-tmp-cleanup.patch (bsc#1271645), merged upstream
+- Drop usr_etc.patch, merged upstream (sestatus reads vendor settings via
+  libeconf)
+- Source URLs: upstream tags are prefixed with "v" now
+
+-------------------------------------------------------------------
+Wed Dec  2 13:07:50 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- keyring: update bachradsusi.gpg for next release 
+
+-------------------------------------------------------------------
 Fri Jul 17 11:33:32 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Drop /tmp cleanup to avoid TOCTOU issues (bsc#1271645)

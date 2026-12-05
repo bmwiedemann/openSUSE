@@ -781,4 +781,12 @@ sepolgen: Add back attributes flag to fix exception crash from Dan Walsh.
     <comment>toctou issue fix</comment>
     <requestid>1366399</requestid>
   </revision>
+  <revision rev="93" vrev="1">
+    <srcmd5>db1ec9909fb7d38f5e11244d424f4f84</srcmd5>
+    <version>3.12</version>
+    <time>1796494142</time>
+    <user>dimstar_suse</user>
+    <comment>3.12 update</comment>
+    <requestid>1402969</requestid>
+  </revision>
 </revisionlist>
