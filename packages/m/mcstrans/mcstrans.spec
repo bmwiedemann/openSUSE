@@ -17,16 +17,15 @@
 
 
 Name:           mcstrans
-Version:        3.11
+Version:        3.12
 Release:        0
 Summary:        SELinux Translation Daemon
 License:        GPL-2.0-or-later
 Group:          System/Management
 URL:            https://github.com/SELinuxProject/selinux/wiki
-Source0:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{name}-%{version}.tar.gz
-Source1:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{name}-%{version}.tar.gz.asc
+Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz
+Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz.asc
 Source2:        mcstrans.keyring
-Patch2:         harden_mcstrans.service.patch
 BuildRequires:  aaa_base
 BuildRequires:  libcap-devel
 BuildRequires:  libselinux-devel >= 1.30.3
@@ -53,7 +52,6 @@ from internal representations to user defined representation.
 
 %prep
 %setup -q
-%patch -P2 -p1
 
 %build
 export CFLAGS="%{optflags}"

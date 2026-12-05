@@ -349,4 +349,29 @@
     <comment>selinux toolchain 3.11</comment>
     <requestid>1364578</requestid>
   </revision>
+  <revision rev="43" vrev="1">
+    <srcmd5>1c12964a98c23c63e22538ab521ac401</srcmd5>
+    <version>3.12</version>
+    <time>1796494196</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.12
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12
+  - Security/hardening changes:
+    - Hardened sandbox, newrole, restorecond and mcstrans handling of
+      commands, temporary files, signals and configuration data, including
+      constant-time comparison of shadow password hashes in newrole, bounded
+      Include nesting depth in mcstrans, a hardened mcstrans systemd service
+      file, and use of openat2() where available in sandbox/seunshare,
+      restorecond and selinux_restorecon(3).
+  - Notable bug fixes:
+    - mcstrans: defer SIGTERM cleanup to the main loop
+    - mcstrans: fix inverted alias skip check in compute_trans_from_raw()
+    - mcstrans: escape config text spliced into build_regexps() patterns
+- Drop harden_mcstrans.service.patch, the hardening options are upstream now
+  (ExecStart=/sbin/mcstransd works through the /sbin -&gt; usr/sbin symlink)
+- Source URLs: upstream tags are prefixed with &quot;v&quot; now
+- keyring: update bachradsusi.gpg for next release 
+-</comment>
+    <requestid>1402968</requestid>
+  </revision>
 </revisionlist>
