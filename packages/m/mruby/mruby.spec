@@ -112,6 +112,7 @@ done
 
 install -d "%{buildroot}%{_includedir}"
 cp -a include/* "%{buildroot}%{_includedir}/"
+cp -a build/host/include/* "%{buildroot}%{_includedir}/"
 
 %post   -p /sbin/ldconfig -n libmruby%{sover}
 %post   -p /sbin/ldconfig -n libmruby_core%{sover}

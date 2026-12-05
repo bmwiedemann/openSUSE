@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Nov 17 09:29:32 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.de>
+
+- Install generated mruby/presym headers in mruby-devel; <mruby.h>
+  includes <mruby/presym/id.h> since 4.0.0 (fixes e.g. tsc)
+
+-------------------------------------------------------------------
 Mon Sep 14 09:51:13 UTC 2026 - Ferdinand Thiessen <rpm@fthiessen.de>
 
 - Properly define documentation files
