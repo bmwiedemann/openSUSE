@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Fri Dec  4 03:01:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.125:
+  * Faster cold builds with byte-identical output: each file read
+    once, each Python file parsed once, symbol facts fanned out
+    to a worker pool
+  * TypeScript: calls resolve through local function aliases;
+    generic type parameters no longer spurious type references
+  * Python: PEP 695 generic type parameters skipped when
+    collecting type references
+  * Watch: an unchanged importer is re-extracted once its awaited
+    module appears
+  * Robustness: NaN/Infinity sanitized in to_json, safe edge
+    weight coercion, structured MCP numeric-argument errors,
+    malformed graph data guarded across dedup, report and exports
+  * AST cache schema 60 to 61: TypeScript and Python inputs
+    re-extract on the first build after upgrading
+
+-------------------------------------------------------------------
 Wed Dec  2 09:12:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.124:
