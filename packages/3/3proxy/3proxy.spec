@@ -21,15 +21,14 @@
 %define _group  proxy
 %define _home   %{_localstatedir}/lib/%{name}
 Name:           3proxy
-Version:        1.0.4
+Version:        1.0.5
 Release:        0
 Summary:        Tiny proxy servers set
 License:        Apache-2.0 OR BSD-3-Clause OR GPL-2.0-or-later OR LGPL-2.1-or-later
 URL:            https://github.com/%{name}/%{name}
 Source0:        https://github.com/%{name}/%{name}/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
-Source1:        %{name}.service
-Source2:        %{name}-socks.firewalld
-Source3:        %{name}.cfg
+Source1:        %{name}.cfg
+Source2:        %{name}.service
 BuildRequires:  cmake
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
@@ -60,9 +59,8 @@ rm %{buildroot}{%{_bindir}/add3proxyuser,%{_prefix}/%{_sysconfdir}/%{name}/%{nam
 mkdir -p %{buildroot}%{_localstatedir}/log/%{name}
 mkdir -p %{buildroot}%{_sysconfdir}/%{name}
 mkdir -p %{buildroot}%{_home}
-install -Dpm0644 %{SOURCE1} %{buildroot}%{_unitdir}/%{name}.service
-install -Dpm0644 %{SOURCE2} %{buildroot}%{_prefix}/lib/firewalld/services/%{name}-socks.xml
-install -Dpm0660 %{SOURCE3} %{buildroot}%{_sysconfdir}/%{name}/%{name}.cfg
+install -Dpm0660 %{SOURCE1} %{buildroot}%{_sysconfdir}/%{name}/%{name}.cfg
+install -Dpm0644 %{SOURCE2} %{buildroot}%{_unitdir}/%{name}.service
 
 %pre
 getent group %{_group} &> /dev/null || groupadd -r %{_group}
@@ -89,7 +87,6 @@ getent passwd %{_user} &> /dev/null || %{_sbindir}/useradd -rc 'User for tiny pr
 %{_mandir}/man5/%{name}.cfg.5%{?ext_man}
 %{_mandir}/man8/%{name}{,_crypt}.8%{?ext_man}
 %{_unitdir}/%{name}.service
-%{_prefix}/lib/firewalld
 %dir %attr(-,%{_user},%{_group}) %{_home}
 %dir %attr(-,%{_user},%{_group}) %{_localstatedir}/log/%{name}
 

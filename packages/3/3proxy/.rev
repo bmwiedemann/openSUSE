@@ -142,4 +142,14 @@
   * https://github.com/3proxy/3proxy/releases/tag/1.0.4</comment>
     <requestid>1399620</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>22f3b19f54d6bb2c91d98e337cc0188f</srcmd5>
+    <version>1.0.5</version>
+    <time>1796494301</time>
+    <user>dimstar_suse</user>
+    <comment>- Deleted 3proxy-socks.firewalld (socks.xml included in firewalld).
+- Updated to 1.0.5
+  * https://github.com/3proxy/3proxy/releases/tag/1.0.5</comment>
+    <requestid>1403251</requestid>
+  </revision>
 </revisionlist>
