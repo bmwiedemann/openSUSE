@@ -16,28 +16,25 @@
 #
 
 
-%define libsepol_ver 3.11
+%define libsepol_ver 3.12
 Name:           libselinux
-Version:        3.11
+Version:        3.12
 Release:        0
 Summary:        SELinux runtime library and utilities
 License:        LicenseRef-SUSE-Public-Domain
 Group:          Development/Libraries/C and C++
 URL:            https://github.com/SELinuxProject/selinux/wiki/Releases
-Source0:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{name}-%{version}.tar.gz
-Source1:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{name}-%{version}.tar.gz.asc
+Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz
+Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz.asc
 Source2:        libselinux.keyring
 Source3:        selinux-ready
 Source4:        baselibs.conf
 # PATCH-FIX-UPSTREAM Include <sys/uio.h> for readv prototype
 Patch4:         readv-proto.patch
-Patch5:         skip_cycles.patch
 # PATCH-FIX-UPSTREAM python3.8-compat.patch mcepl@suse.com
 # Make linking working even when default pkg-config doesn’t provide -lpython<ver>
 Patch6:         python3.8-compat.patch
 Patch7:         swig4_moduleimport.patch
-# PATCH-FIX-UPSTREAM libselinux-Replace-PyString_FromString-with-PyUnicod.patch bsc#1275512
-Patch8:         libselinux-Replace-PyString_FromString-with-PyUnicod.patch
 BuildRequires:  fdupes
 BuildRequires:  libsepol-devel >= %{libsepol_ver}
 BuildRequires:  libsepol-devel-static >= %{libsepol_ver}

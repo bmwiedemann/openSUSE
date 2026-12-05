@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12
+  - Development-relevant changes:
+    - Added pyproject.toml build configuration for the libselinux and
+      sepolicy Python modules.
+  - Notable bug fixes:
+    - libselinux: fix Python binding for security_load_policy()
+    - libselinux: let Python own policy_open descriptor cleanup
+    - libselinux/audit2why: check CPython allocations in analyze()
+- Drop skip_cycles.patch, merged upstream
+- Drop libselinux-Replace-PyString_FromString-with-PyUnicod.patch
+  (bsc#1275512), merged upstream
+- Do not package the top-level selinux.py (and its __pycache__) that the 3.12
+  wheel installs, it is identical to selinux/__init__.py
+- Source URLs: upstream tags are prefixed with "v" now
+
+-------------------------------------------------------------------
+Wed Dec  2 13:07:50 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- keyring: update bachradsusi.gpg for next release 
+
+--------------------------------------------------------------------
 Tue Aug 18 10:31:50 UTC 2026 - Robert Frohl <rfrohl@suse.com>
 
 - fix swig 4.5.0 compatibility (bsc#1275512).

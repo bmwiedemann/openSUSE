@@ -18,29 +18,26 @@
 
 %{?sle15_python_module_pythons}
 %define python_subpackage_only 1
-%define libsepol_ver 3.11
+%define libsepol_ver 3.12
 %define upname libselinux
 Name:           libselinux-bindings
-Version:        3.11
+Version:        3.12
 Release:        0
 Summary:        SELinux runtime library and utilities
 License:        LicenseRef-SUSE-Public-Domain
 Group:          Development/Libraries/C and C++
 URL:            https://github.com/SELinuxProject/selinux/wiki/Releases
-Source0:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{upname}-%{version}.tar.gz
-Source1:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/%{upname}-%{version}.tar.gz.asc
+Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{upname}-%{version}.tar.gz
+Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{upname}-%{version}.tar.gz.asc
 Source2:        libselinux.keyring
 Source3:        selinux-ready
 Source4:        baselibs.conf
 # PATCH-FIX-UPSTREAM Include <sys/uio.h> for readv prototype
 Patch4:         readv-proto.patch
-Patch5:         skip_cycles.patch
 # PATCH-FIX-UPSTREAM python3.8-compat.patch mcepl@suse.com
 # Make linking working even when default pkg-config doesn’t provide -lpython<ver>
 Patch6:         python3.8-compat.patch
 Patch7:         swig4_moduleimport.patch
-# PATCH-FIX-UPSTREAM libselinux-Replace-PyString_FromString-with-PyUnicod.patch bsc#1275512
-Patch8:         libselinux-Replace-PyString_FromString-with-PyUnicod.patch
 BuildRequires:  %{python_module build}
 BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module pip}
@@ -120,6 +117,10 @@ mkdir -p %{buildroot}%{_includedir}
 mkdir -p %{buildroot}%{_sbindir}
 %{python_expand :
 make DESTDIR=%{buildroot} LIBDIR="%{_libdir}" SHLIBDIR="/%{_lib}" PYTHON=$python LIBSEPOLA=%{_libdir}/libsepol.a install-pywrap V=1
+# the 3.12 wheel also installs a top-level selinux.py (and pip byte-compiles it), identical to
+# selinux/__init__.py and shadowed by it
+rm -f %{buildroot}%{$python_sitearch}/selinux.py %{buildroot}%{$python_sitearch}/__pycache__/selinux.*.pyc
+rmdir --ignore-fail-on-non-empty %{buildroot}%{$python_sitearch}/__pycache__
 make DESTDIR=%{buildroot} LIBDIR="%{_libdir}" SHLIBDIR="/%{_lib}" PYTHON=$python LIBSEPOLA=%{_libdir}/libsepol.a install-rubywrap V=1
 }
 

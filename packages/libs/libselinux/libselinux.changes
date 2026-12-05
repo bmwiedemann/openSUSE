@@ -1,4 +1,68 @@
 -------------------------------------------------------------------
+Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12
+  - Fixes security vulnerabilities in libselinux: GHSA-3jvh-rwmv-9vmp (bsc#1291899)
+  - User-visible changes:
+    - Introduced a fallback configuration-root search in libselinux: the
+      config file, binary policies, contexts/*, seusers, file_contexts and
+      other runtime files are now looked up under /etc/selinux first and then
+      under /usr/lib/selinux (the fallback list is overridable at build time),
+      supporting hermetic-/usr and factory-reset systems where /etc is empty
+      at boot.
+    - Added support for UTF-8 in file-context specifications (can be disabled
+      at build time with DISABLE_UTF=y).
+    - Allowed a '*' whole-component wildcard in file_contexts.subs_dist/.subs
+      substitution rules, e.g. to remap systemd-sysext/confext staging trees
+      (#491).
+    - Added -r, -i and -V options to sefcontext_compile to omit precompiled
+      regular expressions from the output (PCRE2 only) and to report
+      regular-expression and compiled format information.
+    - Dropped support for kernel policy versions older than 30 (Linux v4.3)
+      and modular policy versions older than 18 in libsepol; this affects
+      building, converting and analyzing policies that use older versions.
+      libselinux no longer probes legacy /selinux and /proc nodes for
+      selinuxfs, making Linux v3.0 the minimum supported kernel version
+      (#468).
+    - Hardening of sandbox, libselinux, and libsemanage
+  - Security/hardening changes:
+    - Added overflow, bounds and allocation checks across libsepol,
+      libsemanage, libselinux, checkpolicy and secilc.
+    - Fixed a regular-expression denial of service (ReDoS) in file-context
+      matching and made PCRE2 JIT compilation opt-in.
+    - Hardened sandbox, newrole, restorecond and mcstrans handling of
+      commands, temporary files, signals and configuration data, including
+      constant-time comparison of shadow password hashes in newrole, bounded
+      Include nesting depth in mcstrans, a hardened mcstrans systemd service
+      file, and use of openat2() where available in sandbox/seunshare,
+      restorecond and selinux_restorecon(3).
+    - Improved thread safety in libselinux: the AVC now uses pthread mutexes
+      by default when no locking callbacks are set, making
+      selinux_check_access(3) and related interfaces thread-safe, with similar
+      serialization of the class/permission string mapping and status page
+      handling (#287, #335, #336).
+  - Development-relevant changes:
+    - Added fuzzers and bad-data tests for policy, module, CIL, file-context
+      and package processing; expanded fuzzing documentation and seed corpora.
+  - Notable bug fixes:
+    - libselinux: prevent path traversal via crafted username in getseuser()
+    - libselinux: fix SEGV in JIT matching of recursive patterns in partial
+      mode
+    - libselinux: fix infinite loop and missing errno in partial <<none>>
+      lookup
+    - libselinux: fix incorrect regexp anchoring
+- Drop skip_cycles.patch, merged upstream
+- Drop libselinux-Replace-PyString_FromString-with-PyUnicod.patch
+  (bsc#1275512), merged upstream
+- Source URLs: upstream tags are prefixed with "v" now
+
+-------------------------------------------------------------------
+Wed Dec  2 13:07:50 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- keyring: update bachradsusi.gpg for next release 
+
+--------------------------------------------------------------------
 Tue Aug 18 10:31:50 UTC 2026 - Robert Frohl <rfrohl@suse.com>
 
 - fix swig 4.5.0 compatibility (bsc#1275512).
