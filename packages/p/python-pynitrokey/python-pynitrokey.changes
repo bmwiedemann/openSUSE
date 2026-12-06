@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sun Nov 29 06:31:08 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 15.0.0:
+  This release adds support for NetHSM v5.1 and for the FIDO2
+  minPinLength and alwaysUv features that will be available in
+  Nitrokey 3 firmware v2.0.0.
+  * What's Changed
+    - Update for nethsm v5.1-pre1 in #814
+    - Add test for hacker device when checking for genuine in #815
+    - docs: Add udev rules to packaging docs in #818
+    - fido2: Add pin config and alwaysUv commands in #819
+    - Update dependencies in #822
+    - Update for NetHSM v5.1 and release v0.15.0 in #824
+
+-------------------------------------------------------------------
 Thu Oct 29 06:00:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 14.0.1:
