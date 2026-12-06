@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec  5 00:12:47 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.9.1:
+  * Fix RemoveMessage equality: removals targeting different
+    messages no longer compare equal when their ids look
+    auto-generated, so list.remove cannot drop the wrong one.
+  * LangChainTracer sends an explicit cancelled/interrupted run
+    status (ExpectedCancellation marker, ls_run_status attribute).
+  * Cleanups after the Python 3.10 support removal.
+
+-------------------------------------------------------------------
 Thu Dec  3 17:24:56 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.9.0:

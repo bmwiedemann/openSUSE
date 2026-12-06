@@ -334,4 +334,12 @@ Built and checked locally on aarch64: 2076 tests pass under python3.13 and
     <comment>Update python-langchain-core to 1.9.0.</comment>
     <requestid>1402907</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>1c4eaf35f3b5cc5a25acf176190dc634</srcmd5>
+    <version>1.9.1</version>
+    <time>1796594934</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langchain-core to 1.9.1: RemoveMessage equality fix, tracer cancelled status, post-3.10 cleanups.</comment>
+    <requestid>1403462</requestid>
+  </revision>
 </revisionlist>

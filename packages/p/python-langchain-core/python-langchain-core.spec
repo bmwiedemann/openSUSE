@@ -17,7 +17,7 @@
 
 
 Name:           python-langchain-core
-Version:        1.9.0
+Version:        1.9.1
 Release:        0
 Summary:        Building applications with LLMs through composability
 License:        MIT
