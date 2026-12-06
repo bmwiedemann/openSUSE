@@ -329,7 +329,6 @@
     <package name="dovecot24-backend-pgsql" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
     <package name="dovecot24-backend-sqlite" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
     <package name="dovecot24-fts" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
-    <package name="dovecot24-fts-flatcurve" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
     <package name="dracut" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="dracut-pcr-signature" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
     <package name="drkonqi6" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
@@ -2013,7 +2012,7 @@
     <package name="libgpod-lang" supportstatus="unsupported"/> <!-- reason: dvd:amarok -->
     <package name="libgpod-tools" supportstatus="unsupported"/> <!-- reason: dvd:amarok -->
     <package name="libgpod4" supportstatus="unsupported"/> <!-- reason: dvd:amarok -->
-    <package name="libgps32" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
+    <package name="libgps33" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="libgraphene-1_0-0" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="libgraphite2-3" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="libgravatar" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
@@ -2828,7 +2827,7 @@
     <package name="libwrap0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="libwtmpdb0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="libx86emu3" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome_yast -->
-    <package name="libxapian30" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
+    <package name="libxapian45" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="libxcb-composite0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="libxcb-cursor0" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="libxcb-damage0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
