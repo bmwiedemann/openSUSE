@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sat Dec  5 00:12:35 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.9.0:
+  * Add stream_chunk_timeout to ChatAnthropic: async streams raise
+    StreamChunkTimeoutError after 120 seconds without a chunk
+    (configurable via the constructor or
+    LANGCHAIN_ANTHROPIC_STREAM_CHUNK_TIMEOUT_S; sync and
+    non-streaming calls are unchanged)
+  * Respect custom HTTP client timeouts and accept
+    anthropic.Timeout on ChatAnthropic; timeout=None disables
+    timeouts
+  * Forward credentials and auth_token to the anthropic client and
+    omit an empty api_key, so keyless deployments (e.g. workload
+    identity federation) use the SDK credential resolution
+- Dependency floors unchanged: langchain-core >= 1.9.0 already
+  required since 1.8.0 and satisfied by devel and Factory (1.9.0)
+
+-------------------------------------------------------------------
 Thu Dec  3 20:43:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.8.0:

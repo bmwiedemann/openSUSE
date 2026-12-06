@@ -259,4 +259,12 @@ Python flavour (3.13 + 3.14), rpmlint 0 badness.</comment>
 - langchain-core &gt;= 1.9.0 already in devel</comment>
     <requestid>1403013</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>3a369ce8123386a1782b914d49fc9f84</srcmd5>
+    <version>1.9.0</version>
+    <time>1796594935</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langchain-anthropic to 1.9.0: stream chunk timeout, custom HTTP timeouts, keyless credential pass-through.</comment>
+    <requestid>1403464</requestid>
+  </revision>
 </revisionlist>
