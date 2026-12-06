@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Sun Dec  6 19:20:43 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 1.17.6:
+  - Added
+    - [PKG-BREAK] passkey: store and use passkeys (WebAuthn
+      credentials) (#3709) (#3565)
+  - Changed
+    - [PKG-BREAK] pkg/passkey: The package was reworked into a
+      complete WebAuthn authenticator. CreateCredential,
+      Credential.GetAssertion, CredentialFlags, ClientData.CredType
+      and Response are gone. Use Authenticator.Register and
+      Authenticator.Authenticate to perform ceremonies, or New,
+      Credential.Attest and Credential.Assert to create and use a
+      credential directly. Credential no longer exposes an
+      *ecdsa.PrivateKey but a crypto.Signer.
+  - Fixed
+    - Limit process to allowed paths (#3763)
+    - age: fall back to /dev/tty and pass ttytype/lc-ctype to
+      pinentry (#3728) (#1879)
+    - completion: complete secret arguments in fish for cat and
+      aliases (#3729)
+    - completion: do not call missing helpers when bash script runs
+      in zsh (#3737)
+    - completion: preserve secret paths in OpenBSD ksh (#3757)
+    - gitfs: disable SSH ControlPath on Android/Termux and use
+      dynamic TMPDIR (#3731) (#2856)
+    - gpg: accept exit status 2 when decryption reports
+      DECRYPTION_OKAY (#3727) (#2973)
+    - gpg: preserve subkey fingerprints and usability across
+      recipients, encrypt, and fsck (#3730) (#1107, #909)
+    - gpg: surface libgpg-error source on decryption failure
+      (#3732) (#2523)
+    - store: validate the destination secret name when linking
+      (#3755)
+    - sync: print the store sync message once (#3761)
+    - sync: suppress success output after store failures (#3758)
+
+-------------------------------------------------------------------
+Sat Dec  5 17:06:17 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Set GO=go in make_args so CGO_ENABLED=0 is not forced, allowing
+  external linking required by -buildmode=pie on 32-bit
+  architectures.
+
+-------------------------------------------------------------------
 Sun Nov 22 19:50:24 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 1.17.5:
@@ -491,7 +536,7 @@ Wed Mar 20 23:51:17 UTC 2024 - Marcus Rueckert <mrueckert@suse.de>
 -------------------------------------------------------------------
 Wed Mar 20 23:45:38 UTC 2024 - Marcus Rueckert <mrueckert@suse.de>
 
-- make us ignore the git hash and just use the tag as revision 
+- make us ignore the git hash and just use the tag as revision
 
 -------------------------------------------------------------------
 Sun Mar 17 12:44:30 UTC 2024 - Joshua Smith <smolsheep@opensuse.org>

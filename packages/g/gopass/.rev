@@ -238,4 +238,15 @@
     <comment>- Update to 1.17.5:</comment>
     <requestid>1399807</requestid>
   </revision>
+  <revision rev="18" vrev="1">
+    <srcmd5>4f6352df2477ba1b3b98d2970ce47854</srcmd5>
+    <version>1.17.6</version>
+    <time>1796594864</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 1.17.6:
+- Set GO=go in make_args so CGO_ENABLED=0 is not forced, allowing
+  external linking required by -buildmode=pie on 32-bit
+  architectures.</comment>
+    <requestid>1403471</requestid>
+  </revision>
 </revisionlist>
