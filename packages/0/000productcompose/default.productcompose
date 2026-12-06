@@ -377,7 +377,6 @@ packagesets:
    - dovecot24-backend-pgsql # reason: dvd:patterns-server-mail_server
    - dovecot24-backend-sqlite # reason: dvd:patterns-server-mail_server
    - dovecot24-fts # reason: dvd:patterns-server-mail_server
-   - dovecot24-fts-flatcurve # reason: dvd:patterns-server-mail_server
    - dracut # reason: dvd:patterns-kde-kde
    - dracut-pcr-signature # reason: dvd:patterns-media-rest_cd_core
    - drkonqi6 # reason: dvd:patterns-kde-kde
@@ -2061,7 +2060,7 @@ packagesets:
    - libgpod-lang # reason: dvd:amarok
    - libgpod-tools # reason: dvd:amarok
    - libgpod4 # reason: dvd:amarok
-   - libgps32 # reason: dvd:patterns-kde-kde
+   - libgps33 # reason: dvd:patterns-kde-kde
    - libgraphene-1_0-0 # reason: dvd:openSUSE-release
    - libgraphite2-3 # reason: dvd:openSUSE-release
    - libgravatar # reason: dvd:patterns-kde-kde
@@ -2876,7 +2875,7 @@ packagesets:
    - libwrap0 # reason: dvd:patterns-gnome-gnome
    - libwtmpdb0 # reason: dvd:patterns-gnome-gnome
    - libx86emu3 # reason: dvd:patterns-gnome-gnome_yast
-   - libxapian30 # reason: dvd:patterns-kde-kde
+   - libxapian45 # reason: dvd:patterns-kde-kde
    - libxcb-composite0 # reason: dvd:patterns-kde-kde
    - libxcb-cursor0 # reason: dvd:openSUSE-release
    - libxcb-damage0 # reason: dvd:patterns-kde-kde
@@ -5450,7 +5449,7 @@ packagesets:
    - libgpgme45 # reason: opensuse_microos:patterns-containers-runtime_podman
    - libgpgmepp7 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libgpm2 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
-   - libgps32 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
+   - libgps33 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libgraphene-1_0-0 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libgraphite2-3 # reason: opensuse_microos:patterns-microos-onlyDVD
    - libgroupsock33 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
@@ -7199,7 +7198,7 @@ packagesets:
    - libgpgme45 # reason: opensuse_kalpa:patterns-kalpa-base
    - libgpgmepp7 # reason: opensuse_kalpa:patterns-kalpa-base
    - libgpm2 # reason: opensuse_kalpa:patterns-kalpa-base
-   - libgps32 # reason: opensuse_kalpa:patterns-kalpa-base
+   - libgps33 # reason: opensuse_kalpa:patterns-kalpa-base
    - libgraphene-1_0-0 # reason: opensuse_kalpa:patterns-kalpa-base
    - libgraphite2-3 # reason: opensuse_kalpa:patterns-kalpa-base
    - libgroupsock33 # reason: opensuse_kalpa:patterns-kalpa-base

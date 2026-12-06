@@ -2707,6 +2707,7 @@ unsorted:
   - containers-systemd 
   - containment-rpm 
   - containment-tik-img-to-rpm 
+  - contour-terminal 
   - contractor 
   - contrast 
   - contrast-lang 
@@ -3549,6 +3550,7 @@ unsorted:
   - dotconf-devel 
   - double-conversion-devel 
   - dovecot24-devel 
+  - dovecot24-fts-flatcurve 
   - dovecot24-fts-solr 
   - doxx 
   - doxygen 
@@ -11155,7 +11157,7 @@ unsorted:
   - libQXmppQt6-devel 
   - libQZint-devel 
   - libQZint2_16 
-  - libQgpsmm32 
+  - libQgpsmm33 
   - libQt53DAnimation-devel 
   - libQt53DAnimation5 
   - libQt53DCore-devel 
@@ -34909,6 +34911,7 @@ unsorted:
   - spirv-cross 
   - spirv-cross-devel 
   - spirv-headers 
+  - spirv-llvm-translator 
   - spirv-tools 
   - spirv-tools-devel 
   - spirv-tools-devel-32bit 
