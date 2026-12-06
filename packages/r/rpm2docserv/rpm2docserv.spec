@@ -21,7 +21,7 @@
 %endif
 
 Name:           rpm2docserv
-Version:        20261006.d75a629
+Version:        20261206.6701262
 Release:        0
 Summary:        Make manpages from RPMs accessible in a web browser
 License:        Apache-2.0

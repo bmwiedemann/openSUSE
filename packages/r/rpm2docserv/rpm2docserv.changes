@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sun Dec  6 13:20:48 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Update leap.idx:
+  - remove Leap-15.6
+  - add Leap-16.1
+
+-------------------------------------------------------------------
+Sun Dec 06 13:20:20 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Update to version 20261206.6701262:
+  * Update go dependencies
+
+-------------------------------------------------------------------
 Tue Oct 06 10:37:23 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
 
 - Update to version 20261006.d75a629:
