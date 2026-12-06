@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 05 20:25:31 UTC 2026 - Elisei Roca <eroca@suse.com>
+
+- Update to version 6.2.0:
+  * fix: leave out the post step of a composite action whose steps have none (#1433)
+  * fix: harden job isolation and bound runner memory (#1434)
+  * enhance: add `latest` to `runner.node_version` (#1429)
+
+-------------------------------------------------------------------
 Mon Nov 30 09:47:35 UTC 2026 - Elisei Roca <eroca@suse.com>
 
 - Update to version 6.1.0:

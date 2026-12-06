@@ -17,7 +17,7 @@
 
 
 Name:           gitea-runner
-Version:        6.1.0
+Version:        6.2.0
 Release:        0
 Summary:        Gitea Runner for Gitea Actions
 License:        MIT
