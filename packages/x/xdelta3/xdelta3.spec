@@ -1,7 +1,7 @@
 #
 # spec file for package xdelta3
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,14 +17,14 @@
 
 
 Name:           xdelta3
-Version:        3.1.0
+Version:        3.2.2
 Release:        0
 Summary:        A diff utility which works with binary files
-License:        Apache-2.0 AND GPL-2.0-only
-URL:            https://github.com/jmacd/xdelta-gpl
+License:        Apache-2.0
+URL:            https://github.com/jmacd/xdelta
 Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
+BuildRequires:  cmake
 BuildRequires:  gcc-c++
-BuildRequires:  python3
 BuildRequires:  pkgconfig(liblzma)
 # xdelta is being dropped
 Provides:       xdelta = %{version}
@@ -37,53 +37,59 @@ binary files.  These changes (delta files) are similar to the output of the
 changes between files.  The "delta files" that Xdelta3 manages are
 stored in RFC3284 (VCDIFF) format.
 
+%package -n libxdelta3-3
+Summary:        VCDIFF (RFC 3284) delta compression library
+Group:          System/Libraries
+
+%description -n libxdelta3-3
+Xdelta3 is a library and command-line tool for delta compression using
+VCDIFF/RFC 3284 streams.
+
 %package devel
-Summary:        Header files for %{name}
+Summary:        Development files for %{name}
+Group:          Development/Libraries/C and C++
+Requires:       libxdelta3-3 = %{version}
 
 %description devel
-%{summary}.
+This package contains development files and headers for %{name}.
 
 %prep
-%autosetup
+%autosetup -p1
 
 %build
-%configure
-%ifarch ppc64 s390x
-%define do_profiling 0
-%endif
-%if %{do_profiling}
-  %make_build CFLAGS="%{optflags} %{cflags_profile_generate}" CXXFLAGS="%{optflags} %{cflags_profile_generate}"
-  ./xdelta3 test
-  %make_build clean
-  %make_build CFLAGS="%{optflags} %{cflags_profile_feedback}" CXXFLAGS="%{optflags} %{cflags_profile_feedback}"
-%else
-  %make_build CFLAGS="%{optflags}" CXXFLAGS="%{optflags}"
-%endif
+%cmake \
+  -DBUILD_SHARED_LIBS=ON \
+  -DXD3_ARMOR=OFF
+%cmake_build
 
 %install
-%make_install
+%cmake_install
 
 # Create compat symlinks
-ln -sv %{_bindir}/xdelta3 \
-  %{buildroot}%{_bindir}/xdelta
-ln -sv %{_mandir}/man1/xdelta3.1 \
-  %{buildroot}%{_mandir}/man1/xdelta.1
-
-# installing header files
-find . -maxdepth 1 -type f -name "*.h" -exec install -t %{buildroot}%{_includedir}/%{name} -Dpm0644 {} +
+ln -sv xdelta3 %{buildroot}%{_bindir}/xdelta
+ln -sv xdelta3.1 %{buildroot}%{_mandir}/man1/xdelta.1
 
 %check
-./xdelta3regtest
+%ctest
+
+%ldconfig_scriptlets -n libxdelta3-3
 
 %files
-%license COPYING
-%doc README.md
+%license LICENSE
+%doc NEWS README.md
 %{_bindir}/xdelta
 %{_bindir}/xdelta3
 %{_mandir}/man1/xdelta.1%{?ext_man}
 %{_mandir}/man1/xdelta3.1%{?ext_man}
 
+%files -n libxdelta3-3
+%license LICENSE
+%{_libdir}/libxdelta3.so.*
+
 %files devel
-%{_includedir}/%{name}
+%{_includedir}/xdelta3.h
+%{_libdir}/libxdelta3.so
+%{_libdir}/pkgconfig/xdelta3.pc
+%{_libdir}/cmake/xdelta3/
 
 %changelog

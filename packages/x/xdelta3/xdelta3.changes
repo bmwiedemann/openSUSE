@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Fri Dec  4 10:45:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Version update to 3.2.2:
+  * Handle allocation failures throughout the encoder, decoder,
+    merge, and application-header paths.
+  * Require the complete XZ magic signature before invoking
+    external decompression.
+- Changes from 3.2.1:
+  * Support standard input as the source file when encoding
+    or decoding.
+  * Reject invalid armor streams before decoding and harden
+    application-header file-name handling.
+  * Correct secondary-compression status and header reporting,
+    and accept documented smaller source-window sizes.
+  * Restore C++ regression suite.
+  * Install the reusable library and public headers, document
+    CMake consumer workflows.
+  * Show command help when invoked without arguments from an
+    interactive terminal.
+- Changes from 3.2.0:
+  * Switch to CMake build system.
+  * Upstream license changed to Apache-2.0.
+  * Add reusable xdelta3 shared library.
+  * Add xdelta3.pc pkg-config file and CMake package configs.
+  * Disable FGK adaptive-Huffman secondary compression by default.
+- Packaging changes:
+  * Migrate build from Autotools to CMake (%cmake, %cmake_build,
+    %cmake_install, %ctest).
+  * Update upstream URL and Source0 to github.com/jmacd/xdelta.
+  * Update License tag to Apache-2.0 and package LICENSE.
+  * Create libxdelta3-3 shared library subpackage with ldconfig
+    scriptlets per shared library packaging policy.
+  * Drop custom two-phase Profile-Guided Optimization (PGO) logic.
+  * Drop obsolete BuildRequires: python3.
+
+-------------------------------------------------------------------
 Wed Oct 29 13:24:37 UTC 2025 - Richard Rahl <rrahl0@opensuse.org>
 
 - update URL and Sourceurl, as both don't exist anymore
