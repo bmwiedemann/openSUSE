@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec  6 10:29:01 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 3.01
+  * testsuite: test the group structure rather than specific
+    generators
+
+-------------------------------------------------------------------
 Thu Aug 20 07:34:23 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.99
