@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 20:21:39 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Do not set CGO_ENABLED=0 on 32-bit architectures (%{ix86}, %{arm}) as -buildmode=pie requires external (cgo) linking there.
+
+-------------------------------------------------------------------
 Sat Sep 14 07:56:50 UTC 2024 - opensuse_buildservice@ojkastl.de
 
 - Update to version 0.1.4:

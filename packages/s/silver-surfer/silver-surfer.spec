@@ -1,7 +1,7 @@
 #
 # spec file for package silver-surfer
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -65,7 +65,10 @@ sed -i '/^\sversion/ s/0.1.0/%{version}/' main.go
 sed -i "/^\scommit/ s/none/${COMMIT_HASH}/" main.go
 sed -i "/^\sdate/ s/unknown/${BUILD_DATE}/" main.go
 
-CGO_ENABLED=0 go build \
+%ifnarch %{ix86} %{arm}
+export CGO_ENABLED=0
+%endif
+go build \
    -mod=vendor \
    -buildmode=pie \
    -o bin/%{executable_name} .

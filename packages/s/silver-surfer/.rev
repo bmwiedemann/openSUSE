@@ -7,4 +7,12 @@
     <comment>new package silver-surfer (aka kubedd): Kubernetes objects api-version compatibility checker</comment>
     <requestid>1201060</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>7c6e4147c1ceecd327788bd9deacc294</srcmd5>
+    <version>0.1.4</version>
+    <time>1796594892</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1403396</requestid>
+  </revision>
 </revisionlist>
