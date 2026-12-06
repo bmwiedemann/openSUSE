@@ -15,8 +15,8 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-%global version_suffix 0.15
-%global version_current 0.15.2
+%global version_suffix 0.17
+%global version_current 0.17.0
 %bcond_without  macro
 
 Name:           zig
