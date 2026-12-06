@@ -2,7 +2,7 @@
 # spec file for package notcurses
 #
 # Copyright (c) 2026 SUSE LLC and contributors
-# Copyright (c) 2020-2025, Martin Hauke <mardnh@gmx.de>
+# Copyright (c) 2020-2026, Martin Hauke <mardnh@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -24,7 +24,7 @@
 %bcond_without  pandoc
 %endif
 Name:           notcurses
-Version:        3.0.17
+Version:        3.0.18
 Release:        0
 Summary:        Character graphics and TUI library
 License:        Apache-2.0
