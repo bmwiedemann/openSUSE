@@ -29,8 +29,10 @@ Source0:        https://github.com/apalrd/tayga/archive/refs/tags/%{version}.tar
 Source1:        tayga_setup_tun
 Source2:        tayga_destroy_tun
 Patch0:         harden-services.patch
+# PATCH-FIX-UPSTREAM tayga-32bit-test-sizeof.patch -- Fix test_config_init sizeof check on 32-bit platforms
+Patch1:         tayga-32bit-test-sizeof.patch
 BuildRequires:  gcc%{?force_gcc_version}
-ExcludeArch:    %{arm} %{i586}
+ExcludeArch:    %{arm}
 
 %description
 TAYGA is an out-of-kernel stateless NAT64 implementation for Linux that uses
@@ -43,10 +45,10 @@ dedicated NAT64 hardware would be overkill.
 sed -i 's|%{_localstatedir}/db/tayga|%{_localstatedir}/lib/tayga|g' tayga.conf.example
 
 %build
-%make_build CFLAGS="%{optflags}" RELEASE=1 CC="gcc%{?force_gcc_version:-%{force_gcc_version}}"
+%make_build CFLAGS="%{optflags} -D_TIME_BITS=64 -D_FILE_OFFSET_BITS=64" RELEASE=1 CC="gcc%{?force_gcc_version:-%{force_gcc_version}}"
 
 %check
-%make_build test CFLAGS="%{optflags} -Wno-error=unused-but-set-variable -Wno-error=discarded-qualifiers"
+%make_build test CFLAGS="%{optflags} -D_TIME_BITS=64 -D_FILE_OFFSET_BITS=64 -Wno-error=unused-but-set-variable -Wno-error=discarded-qualifiers"
 
 %install
 install -d %{buildroot}%{_var}/lib/tayga

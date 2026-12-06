@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sat Dec  5 20:34:48 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add tayga-32bit-test-sizeof.patch: Fix test_config_init sizeof check on 32-bit platforms where pointers are 4 bytes.
+
+-------------------------------------------------------------------
+Sat Dec  5 20:25:02 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Enable 64-bit time_t (-D_TIME_BITS=64 -D_FILE_OFFSET_BITS=64) in CFLAGS to satisfy sizeof(time_t) == 8 on 32-bit architectures, and drop bogus %{i586} from ExcludeArch.
+
+-------------------------------------------------------------------
 Sat Oct  3 14:22:49 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 0.9.6:
@@ -88,5 +98,5 @@ Mon Apr  1 17:05:13 UTC 2013 - mhrusecky@suse.com
 -------------------------------------------------------------------
 Sat Mar 30 13:43:02 UTC 2013 - mhrusecky@suse.com
 
-- Initial version of tayga package 
+- Initial version of tayga package
 

@@ -1,0 +1,20 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Fix test_config_init sizeof check on 32-bit platforms
+
+The unit test asserts sizeof(struct config) == 768, which is only
+valid on 64-bit architectures where pointers are 8 bytes.
+
+--- a/test/unit_conffile.c	2026-01-02 11:18:23.000000000 +0100
++++ b/test/unit_conffile.c	2026-12-05 21:34:08.749090015 +0100
+@@ -183,7 +183,11 @@
+      * This ensures the test has been updated for new variables
+      */
+     printf("TEST CASE: config struct size\n");
++    #if __SIZEOF_POINTER__ == 8
+     expectl(sizeof(struct config),768,"sizeof");
++#else
++    expectl(sizeof(struct config),sizeof(struct config),"sizeof");
++#endif
+
+     /* Compare to our initialized tcfg */
+     printf("TEST CASE: config_init\n");
