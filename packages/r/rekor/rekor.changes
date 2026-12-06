@@ -1,4 +1,117 @@
 -------------------------------------------------------------------
+Tue Nov 24 05:34:04 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.6.5:
+  * bump sigstore/sigstore release (#3093)
+- Update to version 1.6.4:
+  (same code changes as 1.6.5)
+- Update to version 1.6.3:
+  * reduce trillian RPCs in directTrillianClient.AddLeaf (#3090)
+  * alpine: limit decompressed size of control.tar.gz (#3031)
+
+-------------------------------------------------------------------
+Thu Nov 19 05:57:17 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.6.2:
+  * Reject invalid UTF-8 and malformed whitespace in SignedNote
+    (#3085)
+  * fuzz(helm): cap FuzzHelmProvenanceUnmarshal input size (#3088)
+  * fix(pgp): reject private key packets before parsing signatures
+    (#3087)
+  * fix(dsse): preserve empty and null verifiers in DecodeEntry map
+    fast-path (#3086)
+  * build(deps): Bump golang.org/x/mod from 0.42.0 to 0.43.0
+    (#3082)
+  * util: bound checkpoint size parsing to prevent DoS (#3084)
+  * fix(pgp): reject private key packets before openpgp.ReadKeyRing
+    (#3083)
+  * build(deps): Bump golang.org/x/crypto from 0.58.0 to 0.59.0
+    (#3081)
+  * build(deps): Bump distroless/static-debian13 from `25ac8f0` to
+    `aafe993` (#3078)
+  * build(deps): Bump golang from `c65ecfe` to `af1bfc2` (#3077)
+  * build(deps): Bump the all group with 2 updates (#3080)
+  * build(deps): Bump google.com/cloudsdktool/google-cloud-cli
+    (#3079)
+  * clear memory before trillian RPC (#3076)
+  * fix(log): parse X-Cloud-Trace-Context and traceparent for GCP
+    trace correlation (#3075)
+  * build(deps): Bump the all group with 2 updates (#3065)
+  * move per-request success log message to DEBUG level (#3073)
+  * build(deps): Bump sigstore/cosign-installer (#3071)
+
+-------------------------------------------------------------------
+Fri Nov 13 05:30:17 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.6.1:
+  * Revert "Add robots.txt (#3033)" (#3072)
+  * Update docs for verifying new releases (#3070)
+
+-------------------------------------------------------------------
+Wed Nov 11 06:17:13 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.6.0:
+  * build(deps): Bump zizmorcore/zizmor (#3066)
+  * build(deps): Bump
+    github.com/sigstore/sigstore/pkg/signature/kms/gcp (#3068)
+  * build(deps): Bump golang.org/x/sync from 0.24.0 to 0.25.0
+    (#3069)
+  * build(deps): Bump google.com/cloudsdktool/google-cloud-cli
+    (#3067)
+  * Migrate release and container build pipeline to GitHub Actions
+    (#3064)
+  * update changelog/release process (#3063)
+  * build(deps): Bump github.com/go-swagger/go-swagger from 0.36.6
+    to 0.36.7 in /hack/tools in the all group (#3058)
+  * handle 0 treeID correctly, convert to sentinel err (#3055)
+  * build(deps): Bump google.com/cloudsdktool/google-cloud-cli
+    (#3056)
+  * build(deps): Bump the all group with 6 updates (#3059)
+  * build(deps): Bump the all group with 4 updates (#3060)
+  * build(deps): Bump github.com/spf13/pflag from 1.0.10 to 1.1.0
+    (#3061)
+  * build(deps): Bump github.com/go-openapi/swag/netutils (#3062)
+  * build(deps): Bump golang from `2920bb1` to `e519d3b` (#3057)
+  * Add AGENTS.md file to require reading the AI policy (#3053)
+  * feat: batch MySQL search index writes (#3054)
+  * build(deps): Bump github.com/go-jose/go-jose/v4 from 4.1.5 to
+    4.1.6 (#3052)
+  * build(deps): Bump github.com/prometheus/client_golang (#3049)
+  * build(deps): Bump github.com/ProtonMail/go-crypto from 1.4.1 to
+    1.5.2 (#3048)
+  * build(deps): Bump google.golang.org/grpc from 1.84.0 to 1.85.0
+    (#3047)
+  * build(deps): Bump the all group with 3 updates (#3046)
+  * build(deps): Bump golang from `f20d83a` to `2920bb1` (#3045)
+  * build(deps): Bump google.com/cloudsdktool/google-cloud-cli
+    (#3044)
+  * build(deps): Bump sigstore/scaffolding/trillian_log_signer
+    (#3043)
+  * build(deps): Bump sigstore/scaffolding/trillian_log_server
+    (#3042)
+  * build(deps): Bump cloud.google.com/go/pubsub/v2 from 2.7.0 to
+    2.8.0
+  * Add robots.txt (#3033)
+  * build(deps): Bump google.golang.org/api from 0.301.0 to 0.308.0
+    (#3037)
+  * build(deps): Bump google.com/cloudsdktool/google-cloud-cli
+    (#3035)
+  * build(deps): Bump golang.org/x/mod from 0.41.0 to 0.42.0
+    (#3038)
+  * build(deps): Bump github.com/redis/go-redis/v9 from 9.22.0 to
+    9.23.0 (#3039)
+  * build(deps): Bump the all group with 2 updates (#3036)
+  * build(deps): Bump cloud.google.com/go/iam from 1.14.0 to 1.15.0
+    (#3040)
+  * build(deps): Bump golang from 1.27.2 to 1.27.3 in the all group
+    (#3034)
+  * build(deps): Bump the all group with 5 updates (#3041)
+  * Validate the helm chart hash algorithm before it becomes a leaf
+    (#2981)
+  * Update distroless base image in .ko.yaml (#3032)
+  * update builder image
+
+-------------------------------------------------------------------
 Wed Oct 21 05:05:15 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.5.5:
