@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec  6 08:36:37 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 4.6.9
+  * This release fixes several security defects.
+  * It also adds support for building with meson.
+
+-------------------------------------------------------------------
 Tue Aug  4 08:22:27 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 4.6.8
