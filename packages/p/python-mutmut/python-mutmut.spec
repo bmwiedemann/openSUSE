@@ -23,7 +23,7 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-mutmut
-Version:        3.9.0
+Version:        3.10.0
 Release:        0
 Summary:        Python mutation testing
 License:        BSD-3-Clause
@@ -57,6 +57,10 @@ BuildRequires:  %{python_module inline-snapshot}
 BuildRequires:  %{python_module libcst >= 1.8.5}
 BuildRequires:  %{python_module pytest >= 6.2.5}
 BuildRequires:  %{python_module pytest-asyncio}
+# Upstream dev wants pytest-xdist >= 3.8.0, but the packaged e2e
+# test only needs "-n 2" (long available), so leave it unversioned
+# for Leap 16.1 (has 3.6.1).
+BuildRequires:  %{python_module pytest-xdist}
 BuildRequires:  %{python_module setproctitle >= 1.3.7}
 BuildRequires:  %{python_module textual >= 1.0.0}
 # mutmut uses git as a soft dependency for change detection; without it the
@@ -70,9 +74,6 @@ Python mutation testing.
 
 %prep
 %autosetup -p1 -n mutmut-%{version}
-# Upstream pins uv_build>=0.12.3,<1 but the tree has 0.11.7:
-# relax the pin and build against the system backend.
-sed -i -E 's/"uv_build>=[0-9.]+,<[0-9.]+"/"uv_build"/' pyproject.toml
 
 %build
 %pyproject_wheel
@@ -104,7 +105,7 @@ sed -i -E 's/"uv_build>=[0-9.]+,<[0-9.]+"/"uv_build"/' pyproject.toml
 %pre
 %python_libalternatives_reset_alternative mutmut
 
-%files %python_files
+%files %{python_files}
 %doc README.rst
 %license LICENSE
 %python_alternative %{_bindir}/mutmut

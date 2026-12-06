@@ -175,4 +175,12 @@ rpmlint 0 errors 0 badness.</comment>
     <comment>Update python-mutmut to 3.9.0: spawn isolation for Windows, mutants_dir and preload_modules options, faster cached runs, Protocol and match-case fixes.</comment>
     <requestid>1401405</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>2034b9c4bc0b2559d9c8905a7cb0bb68</srcmd5>
+    <version>3.10.0</version>
+    <time>1796594937</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-mutmut to 3.10.0: xdist-distributed runs, faster trampolines, forkserver and pattern fixes.</comment>
+    <requestid>1403467</requestid>
+  </revision>
 </revisionlist>
