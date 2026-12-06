@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Sun Dec  6 08:02:25 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
+
+- Update to version 2026.12.06
+  * utils: Deprecate encodeArgument
+  * utils: Deprecate long_to_bytes and bytes_to_long
+  * utils: LenientJSONDecoder: Fix error reporting
+  * utils: PagedList: Fix empty slices
+  * utils: fix_xml_ampersands: Fix numeric character references
+  * utils: js_to_json: Fix line comment removal
+  * utils: random_user_agent: Bump version range 151-157 =>
+    152-158
+  * utils: remove_dot_segments: Fix missing leading slashes
+  * utils: smuggle_url: Prevent input data mutation
+  * utils: unified_timestamp: Fix AM/PM and timezone parsing
+  * utils: xpath_element: Fix empty XPath list errors
+  * Calculate aspect ratio for DASH formats using SAR
+  * Consider byte ranges when deduplicating formats
+  * Fix parsing of ISM timestamp and duration
+  * Pass HTTP headers when checking formats
+  * ebay: live: Add extractor
+  * facebook: Fix description extraction when logged-in
+  * facebook: Support browser impersonation
+  * mgtv: Support share URLs
+  * niconico: Extract heatmap
+  * rutube: Surface error messages given by the site
+  * screenrec: Fix m3u8 formats extraction
+  * servus: Fix DASH formats extraction
+  * studyflix: Add extractor
+  * whowatch: Rework extractor
+  * youtube: Add another web_embedded fallback
+  * youtube: Adjust default player clients
+  * youtube: Rework player JS handling
+  * youtube: Update ejs to 0.9.0
+  * youtube tab: Support show and course lockups
+  * zdf: channel: Fix extraction for certain shows
+  * ffmpeg: Fix ffprobe debug label
+  * urllib: Avoid buffer copies when checking EOF
+  * urllib: Close file responses after read(-1)
+  * urllib: Preserve reasons in compressed responses
+  * urllib: Remove Authorization header on HTTP redirect
+  * urllib: Remove Proxy-Authorization header on HTTP redirect
+  * urllib: Simplify connection setup
+  * websockets: Fix connection context handling
+
+-------------------------------------------------------------------
 Tue Nov 24 07:48:24 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
 
 - Update to version 2026.11.23
