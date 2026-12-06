@@ -27,7 +27,7 @@
 %endif
 
 Name:           xfce4-screenshooter
-Version:        1.11.3
+Version:        1.11.4
 Release:        0
 Summary:        Screenshot Tool for the Xfce Desktop
 License:        GPL-2.0-or-later
@@ -55,6 +55,7 @@ BuildRequires:  pkgconfig(libxfconf-0) >= %{xfce_version}
 BuildRequires:  pkgconfig(pango) >= 1.44.0
 %if %{with wayland_support}
 BuildRequires:  pkgconfig(gdk-wayland-3.0) >= 3.24.0
+BuildRequires:  pkgconfig(gtk-layer-shell-0) >= 0.7.0
 BuildRequires:  pkgconfig(wayland-client) >= 1.20
 BuildRequires:  pkgconfig(wayland-protocols) >= 1.37
 BuildRequires:  pkgconfig(wayland-scanner) >= 1.20

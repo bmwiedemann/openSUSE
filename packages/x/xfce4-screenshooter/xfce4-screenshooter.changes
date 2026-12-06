@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Fri Dec  4 15:21:28 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
+
+- Update to 1.11.4
+  * wayland: Enable copy to clipboard using libxfce4ui store method
+  * Fix active window screenshot when scale > 1x
+  * Return non-zero in case of errors
+  * Capture contents of SSD windows even if covered or out of screen
+    (#99)
+  * Add guard to avoid calling nmap with 2nd argument as 0
+  * I18n: Update po/LINGUAS list
+  * wayland: Take scale into consideration
+  * Use g_object_unref instead of g_free
+  * Comply with wlr-screencopy's y_invert flag
+  * build: Fix typo in optimization level
+  * Validate loaded action (#139)
+  * Translation Updates
+
+-------------------------------------------------------------------
 Wed May 20 15:29:44 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
 
 - Rewrite wayland conditionals as bcond_with/bcond_without
