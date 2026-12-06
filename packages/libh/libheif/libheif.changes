@@ -206,6 +206,12 @@ Tue Oct 13 15:03:35 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
       values above their declared bit depth.
   * For hardening, bug fixes and behavior changes, please see:
     https://github.com/strukturag/libheif/releases/tag/v1.23.6
+- fixes CVE-2026-142499 [bsc#1292949]
+        CVE-2026-142500 [bsc#1292950]
+        CVE-2026-142501 [bsc#1292951]
+        CVE-2026-142502 [bsc#1292952]
+        CVE-2026-142503 [bsc#1292953]
+        CVE-2026-142504 [bsc#1292954]
 
 -------------------------------------------------------------------
 Mon Sep 28 20:17:30 UTC 2026 - Dirk Müller <dmueller@suse.com>
