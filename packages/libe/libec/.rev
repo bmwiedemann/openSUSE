@@ -17,4 +17,12 @@
     <comment>- Fix build on aarch64</comment>
     <requestid>1401633</requestid>
   </revision>
+  <revision rev="3" vrev="3">
+    <srcmd5>a0b998a01e9a9e3b47d687525efe597c</srcmd5>
+    <version>20261021</version>
+    <time>1796594929</time>
+    <user>dimstar_suse</user>
+    <comment>fix tests via patch</comment>
+    <requestid>1403447</requestid>
+  </revision>
 </revisionlist>

@@ -25,6 +25,7 @@ License:        GPL-2.0-or-later
 Group:          Productivity/Scientific/Math
 URL:            https://github.com/JohnCremona/eclib
 Source0:        https://github.com/JohnCremona/eclib/releases/download/v%{version}/eclib-%{version}.tar.bz2
+Patch0:         polredtest.patch
 BuildRequires:  binutils
 BuildRequires:  boost-devel
 BuildRequires:  flint-devel
@@ -66,11 +67,7 @@ Development headers and library files for developing applications
 with eclib.
 
 %prep
-%autosetup -n eclib-%{version}
-%ifarch aarch64
-# polredtest fails on aarch64 due to architecture-dependent non-canonical output of polredbest
-sed -i 's/ polredtest / /' tests/Makefile.in
-%endif
+%autosetup -n eclib-%{version} -p1
 
 %build
 %configure --disable-static
