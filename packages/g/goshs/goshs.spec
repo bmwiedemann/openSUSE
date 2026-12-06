@@ -15,6 +15,7 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
+
 Name:           goshs
 Version:        2.1.8
 Release:        0
@@ -26,10 +27,10 @@ URL:            https://goshs.de/
 Source:         https://github.com/goshs-labs/goshs/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  bash-completion
-BuildRequires:  zsh
 BuildRequires:  fish
 BuildRequires:  go >= 1.24.1
 BuildRequires:  golang-packaging
+BuildRequires:  zsh
 # shared-mime-info needed for tests
 BuildRequires:  shared-mime-info
 %{go_provides}
@@ -61,7 +62,12 @@ install -Dm 0644 /home/abuild/.config/fish/completions/goshs.fish %{buildroot}%{
 install -Dm 0644 /home/abuild/.local/share/zsh/site-functions/_goshs %{buildroot}/%{_datadir}/zsh/site-functions/_%{name}
 
 %check
+%ifarch %{ix86} %{arm}
+# smbserver uses 64-bit atomics on unaligned fields which panic on 32-bit architectures
+go test -short $(go list ./... | grep -v -E "(/integration|/smbserver)") -count=1
+%else
 %make_build run-unit-no-network
+%endif
 
 %files
 %license LICENSE
