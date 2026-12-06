@@ -4434,4 +4434,13 @@
     <comment>1</comment>
     <requestid>1402461</requestid>
   </revision>
+  <revision rev="524" vrev="1">
+    <srcmd5>ef7cbd41a649f59a5ff4a8d6a417fae3</srcmd5>
+    <version>84.87+git20261204.f689729</version>
+    <time>1796594838</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 84.87+git20261204.f689729:
+  * Remove text/x-comma-separated-values from mime.types</comment>
+    <requestid>1403081</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 04 15:23:25 UTC 2026 - Ruediger Oertel <ro@suse.com>
+
+- Update to version 84.87+git20261204.f689729:
+  * Remove text/x-comma-separated-values from mime.types
+
+-------------------------------------------------------------------
 Wed Dec 02 15:19:04 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
 
 - Update to version 84.87+git20261202.da2d237:
