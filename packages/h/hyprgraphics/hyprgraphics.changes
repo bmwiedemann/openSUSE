@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sat Dec  5 15:23:01 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
+
+- Update to version 0.8.0:
+  - ABI breaking update:
+    * build: add giflib dependency
+    * helpers: add Memory.hpp
+    * image: accept a stylesheet for svgs
+    * image: add gif decoder
+    * image: add gif format detection
+    * image: add raw pixel buffer support
+    * image: add save and encode with png, jpeg and bmp
+    * image: add webp, jxl and avif encoding
+    * image: drop dangling mime data from loaded surfaces
+    * image: fix alpha handling in bmp and jxl loaders
+    * image: load gifs into CImage
+    * resource: expose the loaded image in image resources
+    * tests: add gif loading and animation tests
+    * tests: add image encoding tests
+  - Add giflib-devel as build dependency
+
+-------------------------------------------------------------------
 Sat Nov 28 17:29:24 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
 
 - Update to version 0.7.0:

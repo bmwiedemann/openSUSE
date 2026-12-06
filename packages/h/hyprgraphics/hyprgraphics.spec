@@ -17,10 +17,10 @@
 #
 
 
-%define sover 6
+%define sover 7
 
 Name:           hyprgraphics
-Version:        0.7.0
+Version:        0.8.0
 Release:        0
 Summary:        Hyprland graphics / resource utilities
 License:        BSD-3-Clause
@@ -30,6 +30,7 @@ BuildRequires:  Mesa-libGL-devel
 BuildRequires:  Mesa-libGLESv3-devel
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
+BuildRequires:  giflib-devel
 BuildRequires:  pkg-config
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(hyprutils) >= 0.8.0
