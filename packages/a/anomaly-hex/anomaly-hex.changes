@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sat Dec  5 21:32:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.6.1:
+  * API (Labs, off by default): expose the active meeting id in
+    `hex status` and `meeting-stop`, lifecycle events on
+    `/meetings/events`, plus live levels and final transcript
+    progress.
+  * Labs (off by default): rise-and-fall dictation sound set,
+    and 48 kHz stereo AirPods capture on macOS.
+  * Fixes on macOS (screenshots, meeting naming). On Linux this
+    release ships the same Labs-gated API and sound-set additions;
+    the AirPods stereo capture and screenshot/meeting-naming fixes
+    are macOS-only.
+
+-------------------------------------------------------------------
 Fri Dec  4 15:27:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.6.0:

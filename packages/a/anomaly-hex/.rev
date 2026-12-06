@@ -15,4 +15,12 @@
     <comment>Update anomaly-hex to 3.6.0: Cleanup graduates out of Labs, Mandarin-English ASR, CJK support, faster paste.</comment>
     <requestid>1403179</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>29f1cc905d9845d53eb055f0b62693bb</srcmd5>
+    <version>3.6.1</version>
+    <time>1796594882</time>
+    <user>dimstar_suse</user>
+    <comment>Update anomaly-hex to 3.6.1: Labs meeting events/status API, rise-and-fall sound set, macOS fixes.</comment>
+    <requestid>1403351</requestid>
+  </revision>
 </revisionlist>
