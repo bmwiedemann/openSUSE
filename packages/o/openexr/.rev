@@ -1226,4 +1226,12 @@ No GPL licensed files found in the package (forwarded request 136251 from babelw
     <comment>[bsc#1292140], CVE-2026-13346</comment>
     <requestid>1401586</requestid>
   </revision>
+  <revision rev="89" vrev="1">
+    <srcmd5>cc8c6e607304a00d4a38c47fb74968e5</srcmd5>
+    <version>3.5.5</version>
+    <time>1796594829</time>
+    <user>dimstar_suse</user>
+    <comment>Version update to 3.5.5</comment>
+    <requestid>1403024</requestid>
+  </revision>
 </revisionlist>

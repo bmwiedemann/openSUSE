@@ -25,7 +25,7 @@
 %global force_gcc_version 14
 %endif
 Name:           openexr
-Version:        3.5.4
+Version:        3.5.5
 Release:        0
 Summary:        Utilities for working with HDR images in OpenEXR format
 License:        BSD-3-Clause

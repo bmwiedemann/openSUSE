@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Fri Dec  4 11:55:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Version update to 3.5.5:
+  * Hardened header parsing: clean up after failed attribute
+    reads.
+  * Fix handling of corrupt DWA-compressed images.
+  * Fix integer overflow bugs in RgbaLut::apply, deep sample-count
+    table offsets, and CompositeDeepScanLine pixel index.
+  * Reject zero-length deep scanline sample-count tables.
+  * Add buffer-size check in the HTJ2K header writer.
+  * Fix DECREASING_Y chunk offsets and x-subsampled row stride in
+    legacy Python OutputFile.writePixels().
+  * Compute lossy HTJ2K LUTs on demand rather than at startup.
+  * Add support for splitting tiled multiview images in
+    exrmultipart.
+
+-------------------------------------------------------------------
 Thu Nov 19 09:24:30 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - version update to 3.5.4
