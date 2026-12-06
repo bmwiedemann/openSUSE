@@ -38,6 +38,8 @@ URL:            https://github.com/AFLplusplus/AFLplusplus
 Source:         https://github.com/AFLplusplus/AFLplusplus/archive/v%{version}.tar.gz
 Source1:        afl-rpmlintrc
 Patch1:         afl-3.0c-fix-paths.patch
+# PATCH-FIX-UPSTREAM afl-fix-32bit-int128.patch -- Fix 32-bit compilation by replacing __uint128_t with __builtin_mul_overflow
+Patch2:         afl-fix-32bit-int128.patch
 BuildRequires:  gcc-c++
 BuildRequires:  (clang >= 17)
 %ifarch x86_64
@@ -83,6 +85,7 @@ use cases - say, common image parsing or file compression libraries.
 %prep
 %setup -q -n AFLplusplus-%version
 %patch -P1 -p1
+%patch -P2 -p1
 sed -i 's|#!/usr/bin/env bash|#!/bin/bash|g' afl-cmin.bash
 
 %build

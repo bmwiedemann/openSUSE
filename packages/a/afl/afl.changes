@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 16:57:22 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add afl-fix-32bit-int128.patch: Fix 32-bit compilation by replacing __uint128_t with __builtin_mul_overflow.
+
+-------------------------------------------------------------------
 Wed Sep  2 14:35:15 UTC 2026 - Marcus Meissner <meissner@suse.com>
 
 - Version ++5.03c (release)
@@ -606,7 +611,7 @@ Mon Jun 10 08:12:20 UTC 2024 - Marcus Meissner <meissner@suse.com>
     - fix memory leak on shmem testcase usage (thanks to @ndrewh)
     - minor fix to collect coverage -C (thanks to @bet4it)
   * Fixed a shmem mmap bug (that rarely came up on MacOS)
-  * libtokencap: script generate_libtoken_dict.sh added by @a-shvedov 
+  * libtokencap: script generate_libtoken_dict.sh added by @a-shvedov
 
 -------------------------------------------------------------------
 Mon Apr 15 09:44:22 UTC 2024 - Marcus Meissner <meissner@suse.com>
@@ -964,7 +969,7 @@ Tue Jun 28 14:32:52 UTC 2022 - Marcus Meissner <meissner@suse.com>
 -------------------------------------------------------------------
 Sat Jun  4 13:26:34 UTC 2022 - Aaron Puchert <aaronpuchert@alice-dsl.net>
 
-- Add llvm14-fix-build.patch: fix build with LLVM 14. 
+- Add llvm14-fix-build.patch: fix build with LLVM 14.
 
 -------------------------------------------------------------------
 Wed Feb 23 22:21:07 UTC 2022 - Aaron Puchert <aaronpuchert@alice-dsl.net>
@@ -1060,41 +1065,41 @@ Sun Sep 26 11:04:42 UTC 2021 - Marcus Meissner <meissner@suse.com>
 Mon Jul 19 12:49:59 UTC 2021 - Marcus Meissner <meissner@suse.com>
 
 - updated to 3.14c
-  - afl-fuzz:                                                                                                                                                                                
-    - fix -F when a '/' was part of the parameter                                                                                                                                            
-    - fixed a crash for cmplog for very slow inputs                                                                                                                                          
-    - fix for AFLfast schedule counting                                                                                                                                                      
-    - removed implied -D determinstic from -M main                                                                                                                                           
-    - if the target becomes unavailable check out out/default/error.txt                                                                                                                      
-      for an indicator why                                                                                                                                                                   
-    - AFL_CAL_FAST was a dead env, now does the same as AFL_FAST_CAL                                                                                                                         
-    - reverse read the queue on resumes (more effective)                                                                                                                                     
-    - fix custom mutator trimming                                                                                                                                                            
-  - afl-cc:                                                                                                                                                                                  
-    - Update to COMPCOV/laf-intel that speeds up the instrumentation                                                                                                                         
-      process a lot - thanks to Michael Rodler/f0rki for the PR!                                                                                                                             
-    - Fix for failures for some sized string instrumentations                                                                                                                                
-    - Fix to instrument global namespace functions in c++                                                                                                                                    
-    - Fix for llvm 13                                                                                                                                                                        
-    - support partial linking                                                                                                                                                                
-    - do honor AFL_LLVM_{ALLOW/DENY}LIST for LTO autodictionary and DICT2FILE                                                                                                                
-    - We do support llvm versions from 3.8 to 5.0 again                                                                                                                                      
-  - frida_mode:                                                                                                                                                                              
-    - several fixes for cmplog                                                                                                                                                               
-    - remove need for AFL_FRIDA_PERSISTENT_RETADDR_OFFSET                                                                                                                                    
-    - less coverage collision                                                                                                                                                                
-    - feature parity of aarch64 with intel now (persistent, cmplog,                                                                                                                          
-      in-memory testcases, asan)                                                                                                                                                             
-  - afl-cmin and afl-showmap -i do now descend into subdirectories                                                                                                                           
-    (like afl-fuzz does) - note that afl-cmin.bash does not!                                                                                                                                 
-  - afl_analyze:                                                                                                                                                                             
-    - fix timeout handling                                                                                                                                                                   
-    - add forkserver support for better performance                                                                                                                                          
-  - ensure afl-compiler-rt is built for gcc_module                                                                                                                                           
-  - always build aflpp_driver for libfuzzer harnesses                                                                                                                                        
-  - added `AFL_NO_FORKSRV` env variable support to                                                                                                                                           
-    afl-cmin, afl-tmin, and afl-showmap, by @jhertz                                                                                                                                          
-  - removed outdated documents, improved existing documentation                                                                                                                              
+  - afl-fuzz:
+    - fix -F when a '/' was part of the parameter
+    - fixed a crash for cmplog for very slow inputs
+    - fix for AFLfast schedule counting
+    - removed implied -D determinstic from -M main
+    - if the target becomes unavailable check out out/default/error.txt
+      for an indicator why
+    - AFL_CAL_FAST was a dead env, now does the same as AFL_FAST_CAL
+    - reverse read the queue on resumes (more effective)
+    - fix custom mutator trimming
+  - afl-cc:
+    - Update to COMPCOV/laf-intel that speeds up the instrumentation
+      process a lot - thanks to Michael Rodler/f0rki for the PR!
+    - Fix for failures for some sized string instrumentations
+    - Fix to instrument global namespace functions in c++
+    - Fix for llvm 13
+    - support partial linking
+    - do honor AFL_LLVM_{ALLOW/DENY}LIST for LTO autodictionary and DICT2FILE
+    - We do support llvm versions from 3.8 to 5.0 again
+  - frida_mode:
+    - several fixes for cmplog
+    - remove need for AFL_FRIDA_PERSISTENT_RETADDR_OFFSET
+    - less coverage collision
+    - feature parity of aarch64 with intel now (persistent, cmplog,
+      in-memory testcases, asan)
+  - afl-cmin and afl-showmap -i do now descend into subdirectories
+    (like afl-fuzz does) - note that afl-cmin.bash does not!
+  - afl_analyze:
+    - fix timeout handling
+    - add forkserver support for better performance
+  - ensure afl-compiler-rt is built for gcc_module
+  - always build aflpp_driver for libfuzzer harnesses
+  - added `AFL_NO_FORKSRV` env variable support to
+    afl-cmin, afl-tmin, and afl-showmap, by @jhertz
+  - removed outdated documents, improved existing documentation
 
 -------------------------------------------------------------------
 Thu Jul 15 19:29:19 UTC 2021 - Peace Peters <peacepeters.pp@gmail.com>
@@ -1249,75 +1254,75 @@ Tue Mar 16 07:43:01 UTC 2021 - Marcus Meissner <meissner@suse.com>
 Mon Mar  1 09:43:40 UTC 2021 - Marcus Meissner <meissner@suse.com>
 
 - update to 3.10c
-  - Mac OS ARM64 support                                                                                                                                                                     
-  - Android support fixed and updated by Joey Jiaojg - thanks!                                                                                                                               
-  - New selective instrumentation option with __AFL_COVERAGE_* commands                                                                                                                      
-    to be placed in the source code.                                                                                                                                                         
-    Check out instrumentation/README.instrument_list.md                                                                                                                                      
-  - afl-fuzz                                                                                                                                                                                 
-    - Making AFL_MAP_SIZE (mostly) obsolete - afl-fuzz now learns on                                                                                                                         
-      start the target map size                                                                                                                                                              
-    - upgraded cmplog/redqueen: solving for floating point, solving                                                                                                                          
-      transformations (e.g. toupper, tolower, to/from hex, xor,                                                                                                                              
-      arithmetics, etc.). This is costly hence new command line option                                                                                                                       
-      `-l` that sets the intensity (values 1 to 3). Recommended is 2.                                                                                                                        
-    - added `AFL_CMPLOG_ONLY_NEW` to not use cmplog on initial seeds                                                                                                                         
-      from `-i` or resumes (these have most likely already been done)                                                                                                                        
-    - fix crash for very, very fast targets+systems (thanks to mhlakhani                                                                                                                     
-      for reporting)                                                                                                                                                                         
-    - on restarts (`-i`)/autoresume (AFL_AUTORESUME) the stats are now                                                                                                                       
-      reloaded and used, thanks to Vimal Joseph for this patch!                                                                                                                              
-    - changed the meaning of '+' of the '-t' option, it now means to                                                                                                                         
-      auto-calculate the timeout with the value given being the max                                                                                                                          
-      timeout. The original meaning of skipping timeouts instead of                                                                                                                          
-      abort is now inherent to the -t option.                                                                                                                                                
-    - if deterministic mode is active (`-D`, or `-M` without `-d`) then                                                                                                                      
-      we sync after every queue entry as this can take very long time                                                                                                                        
-      otherwise                                                                                                                                                                              
-    - added minimum SYNC_TIME to include/config.h (30 minutes default)                                                                                                                       
-    - better detection if a target needs a large shared map                                                                                                                                  
-    - fix for `-Z`                                                                                                                                                                           
-    - fixed a few crashes                                                                                                                                                                    
-    - switched to an even faster RNG                                                                                                                                                         
-    - added hghwng's patch for faster trace map analysis                                                                                                                                     
-    - printing suggestions for mistyped `AFL_` env variables                                                                                                                                 
-    - added Rust bindings for custom mutators (thanks @julihoh)                                                                                                                              
-  - afl-cc                                                                                                                                                                                   
-    - allow instrumenting LLVMFuzzerTestOneInput                                                                                                                                             
-    - fixed endless loop for allow/blocklist lines starting with a                                                                                                                           
-      comment (thanks to Zherya for reporting)                                                                                                                                               
-    - cmplog/redqueen now also tracks floating point, _ExtInt() + 128bit                                                                                                                     
-    - cmplog/redqueen can now process basic libc++ and libstdc++                                                                                                                             
-      std::string comparisons (no position or length type variants)                                                                                                                          
-    - added support for __afl_coverage_interesting() for LTO and our                                                                                                                         
-      own PCGUARD (llvm 10.0.1+), read more about this function and                                                                                                                          
-      selective coverage in instrumentation/README.instrument_list.md                                                                                                                        
-    - added AFL_LLVM_INSTRUMENT option NATIVE for native clang pc-guard                                                                                                                      
-      support (less performant than our own), GCC for old afl-gcc and                                                                                                                        
-      CLANG for old afl-clang                                                                                                                                                                
-    - fixed a potential crash in the LAF feature                                                                                                                                             
-    - workaround for llvm bitcast lto bug                                                                                                                                                    
-    - workaround for llvm 13                                                                                                                                                                 
-  - qemuafl                                                                                                                                                                                  
-    - QASan (address sanitizer for Qemu) ported to qemuafl!                                                                                                                                  
-      See qemu_mode/libqasan/README.md                                                                                                                                                       
-    - solved some persistent mode bugs (thanks Dil4rd)                                                                                                                                       
-    - solved an issue when dumping the memory maps (thanks wizche)                                                                                                                           
-    - Android support for QASan                                                                                                                                                              
-  - unicornafl                                                                                                                                                                               
-    - Substantial speed gains in python bindings for certain use cases                                                                                                                       
-    - Improved rust bindings                                                                                                                                                                 
-    - Added a new example harness to compare python, c and rust bindings                                                                                                                     
-  - afl-cmin and afl-showmap now support the -f option                                                                                                                                       
-  - afl_plot now also generates a graph on the discovered edges                                                                                                                              
-  - changed default: no memory limit for afl-cmin and afl-cmin.bash                                                                                                                          
-  - warn on any _AFL and __AFL env vars.                                                                                                                                                     
-  - set AFL_IGNORE_UNKNOWN_ENVS to not warn on unknown AFL_... env vars                                                                                                                      
-  - added dummy Makefile to instrumentation/                                                                                                                                                 
-  - Updated utils/afl_frida to be 5% faster, 7% on x86_x64                                                                                                                                   
-  - Added `AFL_KILL_SIGNAL` env variable (thanks @v-p-b)                                                                                                                                     
-  - @Edznux added a nice documentation on how to use rpc.statsd with                                                                                                                         
-    afl++ in docs/rpc_statsd.md, thanks!                                                                                                                                                     
+  - Mac OS ARM64 support
+  - Android support fixed and updated by Joey Jiaojg - thanks!
+  - New selective instrumentation option with __AFL_COVERAGE_* commands
+    to be placed in the source code.
+    Check out instrumentation/README.instrument_list.md
+  - afl-fuzz
+    - Making AFL_MAP_SIZE (mostly) obsolete - afl-fuzz now learns on
+      start the target map size
+    - upgraded cmplog/redqueen: solving for floating point, solving
+      transformations (e.g. toupper, tolower, to/from hex, xor,
+      arithmetics, etc.). This is costly hence new command line option
+      `-l` that sets the intensity (values 1 to 3). Recommended is 2.
+    - added `AFL_CMPLOG_ONLY_NEW` to not use cmplog on initial seeds
+      from `-i` or resumes (these have most likely already been done)
+    - fix crash for very, very fast targets+systems (thanks to mhlakhani
+      for reporting)
+    - on restarts (`-i`)/autoresume (AFL_AUTORESUME) the stats are now
+      reloaded and used, thanks to Vimal Joseph for this patch!
+    - changed the meaning of '+' of the '-t' option, it now means to
+      auto-calculate the timeout with the value given being the max
+      timeout. The original meaning of skipping timeouts instead of
+      abort is now inherent to the -t option.
+    - if deterministic mode is active (`-D`, or `-M` without `-d`) then
+      we sync after every queue entry as this can take very long time
+      otherwise
+    - added minimum SYNC_TIME to include/config.h (30 minutes default)
+    - better detection if a target needs a large shared map
+    - fix for `-Z`
+    - fixed a few crashes
+    - switched to an even faster RNG
+    - added hghwng's patch for faster trace map analysis
+    - printing suggestions for mistyped `AFL_` env variables
+    - added Rust bindings for custom mutators (thanks @julihoh)
+  - afl-cc
+    - allow instrumenting LLVMFuzzerTestOneInput
+    - fixed endless loop for allow/blocklist lines starting with a
+      comment (thanks to Zherya for reporting)
+    - cmplog/redqueen now also tracks floating point, _ExtInt() + 128bit
+    - cmplog/redqueen can now process basic libc++ and libstdc++
+      std::string comparisons (no position or length type variants)
+    - added support for __afl_coverage_interesting() for LTO and our
+      own PCGUARD (llvm 10.0.1+), read more about this function and
+      selective coverage in instrumentation/README.instrument_list.md
+    - added AFL_LLVM_INSTRUMENT option NATIVE for native clang pc-guard
+      support (less performant than our own), GCC for old afl-gcc and
+      CLANG for old afl-clang
+    - fixed a potential crash in the LAF feature
+    - workaround for llvm bitcast lto bug
+    - workaround for llvm 13
+  - qemuafl
+    - QASan (address sanitizer for Qemu) ported to qemuafl!
+      See qemu_mode/libqasan/README.md
+    - solved some persistent mode bugs (thanks Dil4rd)
+    - solved an issue when dumping the memory maps (thanks wizche)
+    - Android support for QASan
+  - unicornafl
+    - Substantial speed gains in python bindings for certain use cases
+    - Improved rust bindings
+    - Added a new example harness to compare python, c and rust bindings
+  - afl-cmin and afl-showmap now support the -f option
+  - afl_plot now also generates a graph on the discovered edges
+  - changed default: no memory limit for afl-cmin and afl-cmin.bash
+  - warn on any _AFL and __AFL env vars.
+  - set AFL_IGNORE_UNKNOWN_ENVS to not warn on unknown AFL_... env vars
+  - added dummy Makefile to instrumentation/
+  - Updated utils/afl_frida to be 5% faster, 7% on x86_x64
+  - Added `AFL_KILL_SIGNAL` env variable (thanks @v-p-b)
+  - @Edznux added a nice documentation on how to use rpc.statsd with
+    afl++ in docs/rpc_statsd.md, thanks!
 
 -------------------------------------------------------------------
 Tue Dec 15 09:18:09 UTC 2020 - Marcus Meissner <meissner@suse.com>
@@ -1388,81 +1393,81 @@ Tue Dec 15 09:18:09 UTC 2020 - Marcus Meissner <meissner@suse.com>
 Sat Sep  5 08:43:19 UTC 2020 - Marcus Meissner <meissner@suse.com>
 
 - updated to 2.68c
-  - added the GSoC excellent afl++ grammar mutator by Shengtuo to our                                                                                                                        
-    custom_mutators/ (see custom_mutators/README.md) - or get it here:                                                                                                                       
-    https://github.com/AFLplusplus/Grammar-Mutator                                                                                                                                           
-  - a few QOL changes for Apple and its outdated gmake                                                                                                                                       
-  - afl-fuzz:                                                                                                                                                                                
-    - fix for auto dictionary entries found during fuzzing to not throw out                                                                                                                  
-      a -x dictionary                                                                                                                                                                        
-    - added total execs done to plot file                                                                                                                                                    
-    - AFL_MAX_DET_EXTRAS env variable added to control the amount of                                                                                                                         
-      deterministic dict entries without recompiling.                                                                                                                                        
-    - AFL_FORKSRV_INIT_TMOUT env variable added to control the time to wait                                                                                                                  
-      for the forkserver to come up without the need to increase the overall                                                                                                                 
-      timeout.                                                                                                                                                                               
-    - bugfix for cmplog that results in a heap overflow based on target data                                                                                                                 
-      (thanks to the magma team for reporting!)                                                                                                                                              
-    - write fuzzing setup into out/fuzzer_setup (environment variables and                                                                                                                   
-      command line)                                                                                                                                                                          
-  - custom mutators:                                                                                                                                                                         
-    - added afl_custom_fuzz_count/fuzz_count function to allow specifying                                                                                                                    
-      the number of fuzz attempts for custom_fuzz                                                                                                                                            
-  - llvm_mode:                                                                                                                                                                               
-    - ported SanCov to LTO, and made it the default for LTO. better                                                                                                                          
-      instrumentation locations                                                                                                                                                              
-    - Further llvm 12 support (fast moving target like afl++ :-) )                                                                                                                           
-    - deprecated LLVM SKIPSINGLEBLOCK env environment                                                                                                                                        
+  - added the GSoC excellent afl++ grammar mutator by Shengtuo to our
+    custom_mutators/ (see custom_mutators/README.md) - or get it here:
+    https://github.com/AFLplusplus/Grammar-Mutator
+  - a few QOL changes for Apple and its outdated gmake
+  - afl-fuzz:
+    - fix for auto dictionary entries found during fuzzing to not throw out
+      a -x dictionary
+    - added total execs done to plot file
+    - AFL_MAX_DET_EXTRAS env variable added to control the amount of
+      deterministic dict entries without recompiling.
+    - AFL_FORKSRV_INIT_TMOUT env variable added to control the time to wait
+      for the forkserver to come up without the need to increase the overall
+      timeout.
+    - bugfix for cmplog that results in a heap overflow based on target data
+      (thanks to the magma team for reporting!)
+    - write fuzzing setup into out/fuzzer_setup (environment variables and
+      command line)
+  - custom mutators:
+    - added afl_custom_fuzz_count/fuzz_count function to allow specifying
+      the number of fuzz attempts for custom_fuzz
+  - llvm_mode:
+    - ported SanCov to LTO, and made it the default for LTO. better
+      instrumentation locations
+    - Further llvm 12 support (fast moving target like afl++ :-) )
+    - deprecated LLVM SKIPSINGLEBLOCK env environment
 
 -------------------------------------------------------------------
 Wed Aug 19 14:35:25 UTC 2020 - Marcus Meissner <meissner@suse.com>
 
 - updated to 2.67c
-  - Support for improved afl++ snapshot module:                                                                                                                                              
-    https://github.com/AFLplusplus/AFL-Snapshot-LKM                                                                                                                                          
-  - Due to the instrumentation needing more memory, the initial memory sizes                                                                                                                 
-    for -m have been increased                                                                                                                                                               
-  - afl-fuzz:                                                                                                                                                                                
-     - added -F option to allow -M main fuzzers to sync to foreign fuzzers,                                                                                                                  
-       e.g. honggfuzz or libfuzzer                                                                                                                                                           
-     - added -b option to bind to a specific CPU                                                                                                                                             
-     - eliminated CPU affinity race condition for -S/-M runs                                                                                                                                 
-     - expanded havoc mode added, on no cycle finds add extra splicing and                                                                                                                   
-       MOpt into the mix                                                                                                                                                                     
-     - fixed a bug in redqueen for strings and made deterministic with -s                                                                                                                    
-  - llvm_mode:                                                                                                                                                                               
-     - now supports llvm 12                                                                                                                                                                  
-     - support for AFL_LLVM_ALLOWLIST/AFL_LLVM_DENYLIST (previous                                                                                                                            
-       AFL_LLVM_WHITELIST and AFL_LLVM_INSTRUMENT_FILE are deprecated and                                                                                                                    
-       are matched to AFL_LLVM_ALLOWLIST). The format is compatible to llvm                                                                                                                  
-       sancov, and also supports function matching :)                                                                                                                                        
-     - added neverzero counting to trace-pc/pcgard                                                                                                                                           
-     - fixes for laf-intel float splitting (thanks to mark-griffin for                                                                                                                       
-       reporting)                                                                                                                                                                            
-     - fixes for llvm 4.0                                                                                                                                                                    
-     - skipping ctors and ifuncs for instrumentation                                                                                                                                         
-     - LTO: switch default to the dynamic memory map, set AFL_LLVM_MAP_ADDR                                                                                                                  
-            for a fixed map address (eg. 0x10000)                                                                                                                                            
-     - LTO: improved stability for persistent mode, no other instrumentation                                                                                                                 
-            has that advantage                                                                                                                                                               
-     - LTO: fixed autodict for long strings                                                                                                                                                  
-     - LTO: laf-intel and redqueen/cmplog are now applied at link time                                                                                                                       
-            to prevent llvm optimizing away the splits                                                                                                                                       
-     - LTO: autodictionary mode is a fixed default now                                                                                                                                       
-     - LTO: instrim instrumentation disabled, only classic support used                                                                                                                      
-            as it is always better                                                                                                                                                           
-     - LTO: env var AFL_LLVM_DOCUMENT_IDS=file will document which edge ID                                                                                                                   
-            was given to which function during compilation                                                                                                                                   
-     - LTO: single block functions were not implemented by default, fixed                                                                                                                    
-     - LTO: AFL_LLVM_SKIP_NEVERZERO behaviour was inversed, fixed                                                                                                                            
-     - setting AFL_LLVM_LAF_SPLIT_FLOATS now activates                                                                                                                                       
-       AFL_LLVM_LAF_SPLIT_COMPARES                                                                                                                                                           
-     - support for -E and -shared compilation runs                                                                                                                                           
-  - added honggfuzz mangle as a custom mutator in custom_mutators/honggfuzz                                                                                                                  
-  - added afl-frida gum solution to examples/afl_frida (mostly imported                                                                                                                      
-    from https://github.com/meme/hotwax/)                                                                                                                                                    
-  - small fixes to afl-plot, afl-whatsup and man page creation                                                                                                                               
-  - new README, added FAQ                                                                                                                                                                    
+  - Support for improved afl++ snapshot module:
+    https://github.com/AFLplusplus/AFL-Snapshot-LKM
+  - Due to the instrumentation needing more memory, the initial memory sizes
+    for -m have been increased
+  - afl-fuzz:
+     - added -F option to allow -M main fuzzers to sync to foreign fuzzers,
+       e.g. honggfuzz or libfuzzer
+     - added -b option to bind to a specific CPU
+     - eliminated CPU affinity race condition for -S/-M runs
+     - expanded havoc mode added, on no cycle finds add extra splicing and
+       MOpt into the mix
+     - fixed a bug in redqueen for strings and made deterministic with -s
+  - llvm_mode:
+     - now supports llvm 12
+     - support for AFL_LLVM_ALLOWLIST/AFL_LLVM_DENYLIST (previous
+       AFL_LLVM_WHITELIST and AFL_LLVM_INSTRUMENT_FILE are deprecated and
+       are matched to AFL_LLVM_ALLOWLIST). The format is compatible to llvm
+       sancov, and also supports function matching :)
+     - added neverzero counting to trace-pc/pcgard
+     - fixes for laf-intel float splitting (thanks to mark-griffin for
+       reporting)
+     - fixes for llvm 4.0
+     - skipping ctors and ifuncs for instrumentation
+     - LTO: switch default to the dynamic memory map, set AFL_LLVM_MAP_ADDR
+            for a fixed map address (eg. 0x10000)
+     - LTO: improved stability for persistent mode, no other instrumentation
+            has that advantage
+     - LTO: fixed autodict for long strings
+     - LTO: laf-intel and redqueen/cmplog are now applied at link time
+            to prevent llvm optimizing away the splits
+     - LTO: autodictionary mode is a fixed default now
+     - LTO: instrim instrumentation disabled, only classic support used
+            as it is always better
+     - LTO: env var AFL_LLVM_DOCUMENT_IDS=file will document which edge ID
+            was given to which function during compilation
+     - LTO: single block functions were not implemented by default, fixed
+     - LTO: AFL_LLVM_SKIP_NEVERZERO behaviour was inversed, fixed
+     - setting AFL_LLVM_LAF_SPLIT_FLOATS now activates
+       AFL_LLVM_LAF_SPLIT_COMPARES
+     - support for -E and -shared compilation runs
+  - added honggfuzz mangle as a custom mutator in custom_mutators/honggfuzz
+  - added afl-frida gum solution to examples/afl_frida (mostly imported
+    from https://github.com/meme/hotwax/)
+  - small fixes to afl-plot, afl-whatsup and man page creation
+  - new README, added FAQ
 
 -------------------------------------------------------------------
 Thu Jul  2 09:59:38 UTC 2020 - Marcus Meissner <meissner@suse.com>
@@ -1491,7 +1496,7 @@ Thu Jul  2 09:59:38 UTC 2020 - Marcus Meissner <meissner@suse.com>
     - the default instrumentation is now PCGUARD if the llvm version is >= 7,
       as it is faster and provides better coverage. The original afl
       instrumentation can be set via AFL_LLVM_INSTRUMENT=AFL. This is
-      automatically done when the instrument_file list feature is used. 
+      automatically done when the instrument_file list feature is used.
     - PCGUARD mode is now even better because we made it collision free - plus
       it has a fixed map size, so it is also faster! :)
     - some targets want a ld variant for LD that is not gcc/clang but ld,
@@ -1623,7 +1628,7 @@ Sun Apr 12 11:04:35 UTC 2020 - Marcus Meissner <meissner@suse.com>
                the last 5 queue entries
       - rare: puts focus on queue entries that hits rare branches, also ignores
               runtime
-  - llvm_mode: 
+  - llvm_mode:
     - added SNAPSHOT feature (using https://github.com/AFLplusplus/AFL-Snapshot-LKM)
     - added Control Flow Integrity sanitizer (AFL_USE_CFISAN)
     - added AFL_LLVM_INSTRUMENT option to control the instrumentation type
@@ -1666,57 +1671,57 @@ Fri Feb 28 14:09:26 UTC 2020 - Marcus Meissner <meissner@suse.com>
 Tue Feb 25 12:04:22 UTC 2020 - Marcus Meissner <meissner@suse.com>
 
 - updated to 2.61c
-  - use -march=native if available                                                                                                                                                           
-  - most tools now check for mistyped environment variables                                                                                                                                  
-  - gcc 10 is now supported                                                                                                                                                                  
-  - the memory safety checks are now disabled for a little more speed during                                                                                                                 
-    fuzzing (only affects creating queue entries), can be toggled in config.h                                                                                                                
-  - afl-fuzz:                                                                                                                                                                                
-     - MOpt out of bounds writing crash fixed                                                                                                                                                
-     - now prints the real python version support compiled in                                                                                                                                
-     - set stronger performance compile options and little tweaks                                                                                                                            
-     - Android: prefer bigcores when selecting a CPU                                                                                                                                         
-     - CmpLog forkserver                                                                                                                                                                     
-     - Redqueen input-2-state mutator (cmp instructions only ATM)                                                                                                                            
-     - all Python 2+3 versions supported now                                                                                                                                                 
-     - changed execs_per_sec in fuzzer_stats from "current" execs per second                                                                                                                 
-       (which is pointless) to total execs per second                                                                                                                                        
-     - bugfix for dictionary insert stage count (fix via Google repo PR)                                                                                                                     
-     - added warning if -M is used together with custom mutators with _ONLY option                                                                                                           
-     - AFL_TMPDIR checks are now later and better explained if they fail                                                                                                                     
-  - llvm_mode                                                                                                                                                                                
-     - InsTrim: three bug fixes:                                                                                                                                                             
-        1. (minor) no pointless instrumentation of 1 block functions                                                                                                                         
-        2. (medium) path bug that leads a few blocks not instrumented that                                                                                                                   
-           should be                                                                                                                                                                         
-        3. (major) incorrect prev_loc was written, fixed!                                                                                                                                    
-  - afl-clang-fast:                                                                                                                                                                          
-     - show in the help output for which llvm version it was compiled for                                                                                                                    
-     - now does not need to be recompiled between trace-pc and pass                                                                                                                          
-       instrumentation. compile normally and set AFL_LLVM_USE_TRACE_PC :)                                                                                                                    
-     - LLVM 11 is supported                                                                                                                                                                  
-     - CmpLog instrumentation using SanCov (see llvm_mode/README.cmplog)                                                                                                                     
-  - afl-gcc, afl-clang-fast, afl-gcc-fast:                                                                                                                                                   
-     - experimental support for undefined behaviour sanitizer UBSAN                                                                                                                          
-       (set AFL_USE_UBSAN=1)                                                                                                                                                                 
-     - the instrumentation summary output now also lists activated sanitizers                                                                                                                
-     - afl-as: added isatty(2) check back in                                                                                                                                                 
-     - added AFL_DEBUG (for upcoming merge)                                                                                                                                                  
-  - qemu_mode:                                                                                                                                                                               
-     - persistent mode is now also available for arm and aarch64                                                                                                                             
-     - CmpLog instrumentation for QEMU (-c afl-fuzz command line option)                                                                                                                     
-       for x86, x86_64, arm and aarch64                                                                                                                                                      
-     - AFL_PERSISTENT_HOOK callback module for persistent QEMU                                                                                                                               
-       (see examples/qemu_persistent_hook)                                                                                                                                                   
-     - added qemu_mode/README.persistent.md documentation                                                                                                                                    
-     - AFL_ENTRYPOINT noew has instruction granularity                                                                                                                                       
-  - afl-cmin is now a sh script (invoking awk) instead of bash for portability                                                                                                               
-    the original script is still present as afl-cmin.bash                                                                                                                                    
-  - afl-showmap: -i dir option now allows processing multiple inputs using the                                                                                                               
-     forkserver. This is for enhanced speed in afl-cmin.                                                                                                                                     
-  - added blacklist and whitelisting function check in all modules of llvm_mode                                                                                                              
-  - added fix from Debian project to compile libdislocator and libtokencap                                                                                                                   
-  - libdislocator: AFL_ALIGNED_ALLOC to force size alignment to max_align_t                                                                                                                  
+  - use -march=native if available
+  - most tools now check for mistyped environment variables
+  - gcc 10 is now supported
+  - the memory safety checks are now disabled for a little more speed during
+    fuzzing (only affects creating queue entries), can be toggled in config.h
+  - afl-fuzz:
+     - MOpt out of bounds writing crash fixed
+     - now prints the real python version support compiled in
+     - set stronger performance compile options and little tweaks
+     - Android: prefer bigcores when selecting a CPU
+     - CmpLog forkserver
+     - Redqueen input-2-state mutator (cmp instructions only ATM)
+     - all Python 2+3 versions supported now
+     - changed execs_per_sec in fuzzer_stats from "current" execs per second
+       (which is pointless) to total execs per second
+     - bugfix for dictionary insert stage count (fix via Google repo PR)
+     - added warning if -M is used together with custom mutators with _ONLY option
+     - AFL_TMPDIR checks are now later and better explained if they fail
+  - llvm_mode
+     - InsTrim: three bug fixes:
+        1. (minor) no pointless instrumentation of 1 block functions
+        2. (medium) path bug that leads a few blocks not instrumented that
+           should be
+        3. (major) incorrect prev_loc was written, fixed!
+  - afl-clang-fast:
+     - show in the help output for which llvm version it was compiled for
+     - now does not need to be recompiled between trace-pc and pass
+       instrumentation. compile normally and set AFL_LLVM_USE_TRACE_PC :)
+     - LLVM 11 is supported
+     - CmpLog instrumentation using SanCov (see llvm_mode/README.cmplog)
+  - afl-gcc, afl-clang-fast, afl-gcc-fast:
+     - experimental support for undefined behaviour sanitizer UBSAN
+       (set AFL_USE_UBSAN=1)
+     - the instrumentation summary output now also lists activated sanitizers
+     - afl-as: added isatty(2) check back in
+     - added AFL_DEBUG (for upcoming merge)
+  - qemu_mode:
+     - persistent mode is now also available for arm and aarch64
+     - CmpLog instrumentation for QEMU (-c afl-fuzz command line option)
+       for x86, x86_64, arm and aarch64
+     - AFL_PERSISTENT_HOOK callback module for persistent QEMU
+       (see examples/qemu_persistent_hook)
+     - added qemu_mode/README.persistent.md documentation
+     - AFL_ENTRYPOINT noew has instruction granularity
+  - afl-cmin is now a sh script (invoking awk) instead of bash for portability
+    the original script is still present as afl-cmin.bash
+  - afl-showmap: -i dir option now allows processing multiple inputs using the
+     forkserver. This is for enhanced speed in afl-cmin.
+  - added blacklist and whitelisting function check in all modules of llvm_mode
+  - added fix from Debian project to compile libdislocator and libtokencap
+  - libdislocator: AFL_ALIGNED_ALLOC to force size alignment to max_align_t
 
 -------------------------------------------------------------------
 Sun Feb  9 16:12:14 UTC 2020 - Marcus Meissner <meissner@suse.com>
@@ -1857,7 +1862,7 @@ Thu Oct 17 12:58:02 UTC 2019 - Richard Brown <rbrown@suse.com>
 -------------------------------------------------------------------
 Sun Jun 23 17:44:06 UTC 2019 - Marcus Meissner <meissner@suse.com>
 
-- updated to afl++ 2.52c version, community fork. It integrates 
+- updated to afl++ 2.52c version, community fork. It integrates
   various community patches.
   - community patches to make llvm_mode and qemu_mode faster, plus new features and bugfixes
   - qemu upgraded to 3.1
@@ -2120,16 +2125,16 @@ Mon Mar 28 19:11:03 UTC 2016 - mpluskal@suse.com
 
 - Update to 2.09b
   * Made several documentation updates.
-  * Added some visual indicators to promote and simplify the use 
+  * Added some visual indicators to promote and simplify the use
     of -Z.
 - Changes for 2.08b
-  * Added explicit support for -m32 and -m64 for llvm_mode. 
+  * Added explicit support for -m32 and -m64 for llvm_mode.
     Inspired by a request from Christian Holler.
-  * Added a new benchmarking option, as requested by Kostya 
+  * Added a new benchmarking option, as requested by Kostya
     Serebryany.
 - Changes for 2.07b
-  * Added CPU affinity option (-Z) on Linux. With some caution, 
-    this can offer a significant (10%+) performance bump and 
+  * Added CPU affinity option (-Z) on Linux. With some caution,
+    this can offer a significant (10%+) performance bump and
     reduce jitter. Proposed by Austin Seipp.
   * Updated afl-gotcpu to use CPU affinity where supported.
   * Fixed confusing CPU_TARGET error messages with QEMU build.
@@ -2137,9 +2142,9 @@ Mon Mar 28 19:11:03 UTC 2016 - mpluskal@suse.com
 - Changes for 2.06b
   * Worked around LLVM persistent mode hiccups with -shared code.
     Contributed by Christian Holler.
-  * Added __AFL_COMPILER as a convenient way to detect that 
-    something is built under afl-gcc / afl-clang / afl-clang-fast 
-    and enable custom optimizations in your code. Suggested by 
+  * Added __AFL_COMPILER as a convenient way to detect that
+    something is built under afl-gcc / afl-clang / afl-clang-fast
+    and enable custom optimizations in your code. Suggested by
     Pedro Corte-Real.
   * Upstreamed several minor changes developed by Franjo Ivancic to
     allow AFL to be built as a library. This is fairly use-specific
@@ -2190,7 +2195,7 @@ Wed Feb 10 20:25:47 UTC 2016 - astieger@suse.com
 Sat Dec 19 15:45:22 UTC 2015 - mpluskal@suse.com
 
 - Update to 1.96b
-  * Added -fpic to CFLAGS for the clang plugin, as suggested by 
+  * Added -fpic to CFLAGS for the clang plugin, as suggested by
 		Hanno Boeck.
   * Made another clang change (IRBuilder) suggested by Jeff Trull.
   * Fixed several typos, spotted by Jakub Wilk.
@@ -2248,7 +2253,7 @@ Wed Sep  2 07:57:31 UTC 2015 - astieger@suse.com
 Sun Aug 30 23:40:19 UTC 2015 - astieger@suse.com
 
 - afl 1.88b:
-  * Make AFL_EXIT_WHEN_DONE work in non-tty mode. 
+  * Make AFL_EXIT_WHEN_DONE work in non-tty mode.
 
 -------------------------------------------------------------------
 Thu Aug 27 14:32:46 UTC 2015 - astieger@suse.com
@@ -2270,13 +2275,13 @@ Wed Aug  5 13:46:26 UTC 2015 - mpluskal@suse.com
   * Fixed a garbled sentence in notes on parallel fuzzing.
   * Fixed a minor glitch in afl-cmin.
 - Changes for 1.84b
-  * Made SIMPLE_FILES behave as expected when naming backup 
+  * Made SIMPLE_FILES behave as expected when naming backup
     directories for crashes and hangs.
   * Added the total number of favored paths to fuzzer_stats.
-  * Made afl-tmin, afl-fuzz, and afl-cmin reject negative values 
-    passed to -t and -m, since they generally won't work as 
+  * Made afl-tmin, afl-fuzz, and afl-cmin reject negative values
+    passed to -t and -m, since they generally won't work as
     expected.
-  * Made a fix for no lahf / sahf support on older versions of 
+  * Made a fix for no lahf / sahf support on older versions of
     FreeBSD.
 
 -------------------------------------------------------------------
@@ -2293,7 +2298,7 @@ Sat Jun 13 10:41:30 UTC 2015 - astieger@suse.com
   * Updated persistent mode documentation
   - Tweaked AFL_PERSISTENT to force AFL_NO_VAR_CHECK.
 - afl 1.81b:
-  * Added persistent mode for in-process fuzzing. 
+  * Added persistent mode for in-process fuzzing.
   * in-place resume code to preserve crashes/README.txt.
 
 -------------------------------------------------------------------
@@ -2329,7 +2334,7 @@ Fri May  8 13:05:09 UTC 2015 - astieger@suse.com
 - afl 1.77b:
   * additional fuzzing functionality
   * reduce number of duplicates
-  * documentation updates  
+  * documentation updates
   * qemu_mode with qemu 2.3.0
 
 -------------------------------------------------------------------
@@ -2429,7 +2434,7 @@ Thu Apr  9 13:12:37 UTC 2015 - astieger@suse.com
   * Made assorted updates to docs.
 - includes changes from 1.59b
   * Imported Laszlo Szekeres' experimental LLVM instrumentation into
-    experimental/llvm_instrumentation. I'll work on including it in the 
+    experimental/llvm_instrumentation. I'll work on including it in the
     "mainstream" version soon.
 - updates afl-1.46b-nodate.patch
 

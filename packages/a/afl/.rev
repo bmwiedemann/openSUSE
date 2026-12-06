@@ -1827,4 +1827,12 @@
       time (forwarded request 1375434 from msmeissn)</comment>
     <requestid>1375439</requestid>
   </revision>
+  <revision rev="99" vrev="2">
+    <srcmd5>b960d17ba863296f5a6a0090047b07d3</srcmd5>
+    <version>5.03c</version>
+    <time>1796594857</time>
+    <user>dimstar_suse</user>
+    <comment>Fix 32-bit compilation by replacing __uint128_t with __builtin_mul_overflow (forwarded request 1403293 from dimstar)</comment>
+    <requestid>1403297</requestid>
+  </revision>
 </revisionlist>
