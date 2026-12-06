@@ -17,7 +17,7 @@
 
 
 Name:           binaryen
-Version:        133
+Version:        134.a
 Release:        0
 Summary:        Compiler infrastructure and toolchain library for WebAssembly
 # Legal-Review-Notice: code compiled in besides upstream's Apache-2.0:
@@ -110,6 +110,7 @@ Development files for lib%{name}.
 %{_bindir}/wasm-as
 %{_bindir}/wasm-ctor-eval
 %{_bindir}/wasm-dis
+%{_bindir}/wasm-embed
 %{_bindir}/wasm-emscripten-finalize
 %{_bindir}/wasm-fuzz-lattices
 %{_bindir}/wasm-fuzz-types

@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Fri Dec  4 12:49:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 134.a:
+  * New wasm-embed tool: embed WebAssembly modules in JavaScript
+    files, or extract embedded modules back out; replaces the
+    embed_wasms.py and extract_wasms.py helper scripts
+  * New wasm-reduce --js mode reduces modules embedded in JS files
+  * New optimization passes: StripRefiningCasts, MarkNoReturn,
+    RelaxNullability, HeapUntangling, --constant-arrays-to-data,
+    and Heap2Local2, a graph-based escape analysis pass that
+    replaces Heap2Local
+  * wasm-split splits immutable globals; WAT parser fixes; label
+    names round-trip through the name section
+  * C API: correct the BinaryenRefNull type signature; JS API
+    gains struct/array get_s/get_u accessors and
+    BinaryenAddFunctionWithHeapType
+  * wasm2js: memory.grow returns -1 on failure; support elem.drop
+  * Repair invalid DWARF scope ranges after transforms; keep tag
+    heap types when reading binaries
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list
+- Ship the new wasm-embed binary
+
+-------------------------------------------------------------------
 Mon Sep 28 14:19:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 133:

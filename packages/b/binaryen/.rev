@@ -15,4 +15,12 @@
     <comment>Update to 133, fixing CVE-2025-14956, CVE-2025-14957 and CVE-2026-8257 (boo#1255447, boo#1255448, boo#1264834); declare the licences of the bundled LLVM and FP16 code.</comment>
     <requestid>1381193</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>4b013198a16d89d2f32461b2dc87ad70</srcmd5>
+    <version>134.a</version>
+    <time>1796594830</time>
+    <user>dimstar_suse</user>
+    <comment>Update binaryen to 134.a: new wasm-embed tool, wasm-reduce --js mode, new optimization passes.</comment>
+    <requestid>1403051</requestid>
+  </revision>
 </revisionlist>
