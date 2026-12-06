@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 06 07:17:18 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 0.27.1:
+  * Preserve config ownership on save (#194).
+
+-------------------------------------------------------------------
 Fri Dec 04 16:55:27 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 0.27.0:
