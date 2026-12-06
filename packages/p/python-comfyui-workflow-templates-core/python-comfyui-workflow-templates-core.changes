@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sun Dec  6 00:03:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.416 (manifest grows 750 to 753 entries):
+  * Adds 3 entries, all owned by the media-assets-03 bundle:
+    two Gemini 3.8 Flash (text-to-dialog, text-to-speech)
+    and LTX video shot edit
+  * Refreshes 1 existing template (ByteDance OmniHuman 2.0
+    workflow JSON) and the 15 search indexes
+  * Raise the json floor to >= 0.1.151: the 3 new template
+    JSONs ship only there (hash-verified)
+- No code change: loader.py is byte-identical and the sdist
+  still declares no runtime requirements
+- The 3 new previews live in media-assets-03 past the
+  packaged 0.1.8, so those entries stay preview-less until
+  it lands; no new Requires for preview-only files
+
+-------------------------------------------------------------------
 Thu Dec  3 20:45:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.3.415 (manifest grows 738 to 750 entries):
