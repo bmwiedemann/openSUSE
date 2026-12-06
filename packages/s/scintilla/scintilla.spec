@@ -16,9 +16,9 @@
 #
 
 
-%define so_ver 5.6
-%define _ver %{so_ver}.9
-%define tar_ver 569
+%define so_ver 5.7
+%define _ver %{so_ver}.0
+%define tar_ver 570
 %define libname libscintilla5
 Name:           scintilla
 Version:        %{_ver}
@@ -89,8 +89,7 @@ find %{buildroot} -type f -name "*.la" -delete -print
 
 rmdir %{buildroot}%{_includedir}/%{name}/src || :
 
-%post -n %{libname} -p %run_ldconfig
-%postun -n %{libname} -p %run_ldconfig
+%ldconfig_scriptlets -n %{libname}
 
 %files -n %{libname}
 %license License.txt

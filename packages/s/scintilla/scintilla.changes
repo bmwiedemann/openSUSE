@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec  6 02:59:20 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
+
+- Update to version 5.7.0:
+  * Fix paste into virtual space in SC_MULTIPASTE_EACH mode.
+    Notepad++ issue [gh#notepad-plus-plus/notepad-plus-plus#18606]
+  * Fix extraneous area drawn in blob background colour for hidden
+    escape sequences. Notepad++ Issue
+    [gh#notepad-plus-plus/notepad-plus-plus#18638]
+  * Don't draw very thin (0.0001 pixel) indicators which may be
+    due to hidden text. 
+
+-------------------------------------------------------------------
 Sat Nov 28 18:35:11 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 5.6.9:
