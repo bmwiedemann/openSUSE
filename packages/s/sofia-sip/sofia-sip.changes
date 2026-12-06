@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Sat Dec  5 12:10:14 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 1.13.20:
+  * nta:
+    + Ensure forked transactions are removed from parent's fork list
+    + Do not call PRACK callbacks of a destroyed server transaction
+    + Terminate tagged forks when the original INVITE receives a final response
+  * su: Keep home flags when su_home_move() regrows the destination table
+  * msg:
+    + Bound the delimiter scan in msg_multipart_parse() by the body end
+    + Handle extraction failures in msg_multipart_parse()
+    + Correct the delimiter fragments in msg_multipart_parse()
+    + Compute the preamble length from the first delimiter
+  * tests: Cover multipart bodies that end early or carry unparsable parts
+  * nua: parse inbound multipart bodies into the request home, not the handle
+    home
+  * Fix build error with OpenSSL 4.0
+
+-------------------------------------------------------------------
 Wed Oct 28 08:08:37 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 1.13.19:
