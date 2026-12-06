@@ -1,0 +1,220 @@
+From 3f996c1afa4e91b478866dc325a40130be95ed24 Mon Sep 17 00:00:00 2001
+From: Arvin Schnell <aschnell@suse.de>
+Date: Wed, 2 Dec 2026 16:18:35 +0100
+Subject: [PATCH 4/4] libparted: Moved some asserts before dereferencing
+
+Without -fno-delete-null-pointer-checks the compiler will remove NULL
+checks if the pointer is dereferenced first. This change makes sure that
+any PED_ASSERT NULL check comes before the variable block in the
+functions.
+
+In the future make sure to add asserts on function arguments at the top
+of the function, just in case the compiler option is disabled.
+
+Signed-off-by: Brian C. Lane <bcl@redhat.com>
+---
+ libparted/arch/beos.c      |  4 ++--
+ libparted/arch/linux.c     | 16 +++++++---------
+ libparted/disk.c           |  6 +++---
+ libparted/fs/hfs/probe.c   |  5 ++---
+ libparted/fs/r/fat/count.c |  6 +++---
+ libparted/fs/r/hfs/probe.c |  5 ++---
+ libparted/labels/mac.c     |  4 ++--
+ libparted/unit.c           |  4 ++--
+ 8 files changed, 23 insertions(+), 27 deletions(-)
+
+diff --git a/libparted/arch/beos.c b/libparted/arch/beos.c
+index 67a2cfc..0f47845 100644
+--- a/libparted/arch/beos.c
++++ b/libparted/arch/beos.c
+@@ -562,12 +562,12 @@ beos_write (PedDevice* dev, const void* buffer, PedSector start,
+ static PedSector
+ beos_check (PedDevice* dev, void* buffer, PedSector start, PedSector count)
+ {
++	PED_ASSERT(dev != NULL);
++
+ 	BEOSSpecific*	arch_specific = BEOS_SPECIFIC(dev);
+ 	PedSector		done = 0;
+ 	int				status;
+ 
+-	PED_ASSERT(dev != NULL);
+-
+ 	if (lseek(arch_specific->fd, start * dev->sector_size, SEEK_SET)
+ 		!= start * dev->sector_size)
+ 		return 0;
+diff --git a/libparted/arch/linux.c b/libparted/arch/linux.c
+index 9b9e7b1..c5d5cd0 100644
+--- a/libparted/arch/linux.c
++++ b/libparted/arch/linux.c
+@@ -1824,13 +1824,11 @@ llseek (unsigned int fd, loff_t offset, unsigned int whence)
+ static int
+ _device_seek (const PedDevice* dev, PedSector sector)
+ {
+-        LinuxSpecific*  arch_specific;
+-
+-        PED_ASSERT (dev->sector_size % PED_SECTOR_SIZE_DEFAULT == 0);
+         PED_ASSERT (dev != NULL);
++        PED_ASSERT (dev->sector_size % PED_SECTOR_SIZE_DEFAULT == 0);
+         PED_ASSERT (!dev->external_mode);
+ 
+-        arch_specific = LINUX_SPECIFIC (dev);
++        LinuxSpecific* arch_specific = LINUX_SPECIFIC (dev);
+ 
+ #if SIZEOF_OFF_T < 8
+         if (sizeof (off_t) < 8) {
+@@ -1881,13 +1879,13 @@ static int
+ linux_read (const PedDevice* dev, void* buffer, PedSector start,
+             PedSector count)
+ {
++        PED_ASSERT (dev != NULL);
++        PED_ASSERT (dev->sector_size % PED_SECTOR_SIZE_DEFAULT == 0);
++
+         LinuxSpecific*          arch_specific = LINUX_SPECIFIC (dev);
+         PedExceptionOption      ex_status;
+         void*                   diobuf = NULL;
+ 
+-        PED_ASSERT (dev != NULL);
+-        PED_ASSERT (dev->sector_size % PED_SECTOR_SIZE_DEFAULT == 0);
+-
+         if (_get_linux_version() < KERNEL_VERSION (2,6,0)) {
+                 /* Kludge.  This is necessary to read/write the last
+                    block of an odd-sized disk, until Linux 2.5.x kernel fixes.
+@@ -2124,13 +2122,13 @@ linux_write (PedDevice* dev, const void* buffer, PedSector start,
+ static PedSector
+ linux_check (PedDevice* dev, void* buffer, PedSector start, PedSector count)
+ {
++        PED_ASSERT(dev != NULL);
++
+         LinuxSpecific*  arch_specific = LINUX_SPECIFIC (dev);
+         PedSector       done = 0;
+         int             status;
+         void*           diobuf;
+ 
+-        PED_ASSERT(dev != NULL);
+-
+         if (!_device_seek (dev, start))
+                 return 0;
+ 
+diff --git a/libparted/disk.c b/libparted/disk.c
+index e0cf3d9..d9d7083 100644
+--- a/libparted/disk.c
++++ b/libparted/disk.c
+@@ -2395,6 +2395,9 @@ int
+ ped_disk_maximize_partition (PedDisk* disk, PedPartition* part,
+ 			     const PedConstraint* constraint)
+ {
++	PED_ASSERT (disk != NULL);
++	PED_ASSERT (part != NULL);
++
+ 	PedGeometry	old_geom;
+ 	PedSector	global_min_start;
+ 	PedSector	global_max_end;
+@@ -2403,9 +2406,6 @@ ped_disk_maximize_partition (PedDisk* disk, PedPartition* part,
+ 	PedPartition*	ext_part = ped_disk_extended_partition (disk);
+ 	PedConstraint*	constraint_any;
+ 
+-	PED_ASSERT (disk != NULL);
+-	PED_ASSERT (part != NULL);
+-
+ 	if (part->type & PED_PARTITION_LOGICAL) {
+ 		PED_ASSERT (ext_part != NULL);
+ 		global_min_start = ext_part->geom.start;
+diff --git a/libparted/fs/hfs/probe.c b/libparted/fs/hfs/probe.c
+index 870fd8c..f875124 100644
+--- a/libparted/fs/hfs/probe.c
++++ b/libparted/fs/hfs/probe.c
+@@ -38,10 +38,9 @@
+ int
+ hfsc_can_use_geom (PedGeometry* geom)
+ {
+-	PedDevice* dev;
+-
+-	dev = geom->dev;
+ 	PED_ASSERT (geom != NULL);
++
++	PedDevice* dev = geom->dev;
+ 	PED_ASSERT (dev != NULL);
+ 
+ 	if (dev->sector_size != PED_SECTOR_SIZE_DEFAULT) {
+diff --git a/libparted/fs/r/fat/count.c b/libparted/fs/r/fat/count.c
+index d6d3963..99a4f89 100644
+--- a/libparted/fs/r/fat/count.c
++++ b/libparted/fs/r/fat/count.c
+@@ -157,6 +157,9 @@ flag_traverse_fat (PedFileSystem* fs, const char* chain_name, FatCluster start,
+ */
+ static int
+ flag_traverse_dir (FatTraverseInfo* trav_info) {
++	PED_ASSERT (trav_info != NULL);
++	PED_ASSERT (strlen(trav_info->dir_name) < 4083);
++
+ 	PedFileSystem*		fs = trav_info->fs;
+ 	FatDirEntry*		this_entry;
+ 	FatTraverseInfo*	subdir_trav_info;
+@@ -165,9 +168,6 @@ flag_traverse_dir (FatTraverseInfo* trav_info) {
+ 	FatCluster		first_cluster;
+ 	PedSector		size;
+ 
+-	PED_ASSERT (trav_info != NULL);
+-	PED_ASSERT (strlen(trav_info->dir_name) < 4083);
+-
+ 	strcpy (file_name, trav_info->dir_name);
+ 	file_name_start = file_name + strlen (file_name);
+ 
+diff --git a/libparted/fs/r/hfs/probe.c b/libparted/fs/r/hfs/probe.c
+index 86869dd..46f2d72 100644
+--- a/libparted/fs/r/hfs/probe.c
++++ b/libparted/fs/r/hfs/probe.c
+@@ -38,10 +38,9 @@
+ int
+ hfsc_can_use_geom (PedGeometry* geom)
+ {
+-	PedDevice* dev;
+-
+-	dev = geom->dev;
+ 	PED_ASSERT (geom != NULL);
++
++	PedDevice* dev = geom->dev;
+ 	PED_ASSERT (dev != NULL);
+ 
+ 	if (dev->sector_size != PED_SECTOR_SIZE_DEFAULT) {
+diff --git a/libparted/labels/mac.c b/libparted/labels/mac.c
+index 277374f..cba67f2 100644
+--- a/libparted/labels/mac.c
++++ b/libparted/labels/mac.c
+@@ -1491,11 +1491,11 @@ _disk_count_partitions (PedDisk* disk)
+ static int
+ add_metadata_part (PedDisk* disk, PedSector start, PedSector end)
+ {
++	PED_ASSERT (disk != NULL);
++
+ 	PedPartition*		new_part;
+ 	PedConstraint*		constraint_any = ped_constraint_any (disk->dev);
+ 
+-	PED_ASSERT (disk != NULL);
+-
+ 	new_part = ped_partition_new (disk, PED_PARTITION_METADATA, NULL,
+ 				      start, end);
+ 	if (!new_part)
+diff --git a/libparted/unit.c b/libparted/unit.c
+index d177bfb..79109fc 100644
+--- a/libparted/unit.c
++++ b/libparted/unit.c
+@@ -195,13 +195,13 @@ ped_strdup (const char *str)
+ char*
+ ped_unit_format_custom_byte (const PedDevice* dev, PedSector byte, PedUnit unit)
+ {
++	PED_ASSERT (dev != NULL);
++
+ 	char buf[100];
+ 	PedSector sector = byte / dev->sector_size;
+ 	double d, w;
+ 	int p;
+ 
+-	PED_ASSERT (dev != NULL);
+-
+ 	/* CHS has a special comma-separated format. */
+ 	if (unit == PED_UNIT_CHS) {
+ 		const PedCHSGeometry *chs = &dev->bios_geom;
+-- 
+2.56.1
+

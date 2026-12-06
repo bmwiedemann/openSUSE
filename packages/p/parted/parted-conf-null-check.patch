@@ -1,0 +1,30 @@
+From 0caae9dd1cdb74b66d5680073ed5c9d84ceefc22 Mon Sep 17 00:00:00 2001
+From: Arvin Schnell <aschnell@suse.de>
+Date: Wed, 2 Dec 2026 16:18:36 +0100
+Subject: [PATCH 3/4] configure.ac: add -fno-delete-null-pointer-checks
+
+This disables the compiler optimization that can remove NULL pointer
+tests like those we use in PED_ASSERT. If a pointer is dereferenced
+before the PED_ASSERT check it would be optimized out which could lead
+to a segfault instead of the parted assertion.
+
+Signed-off-by: Brian C. Lane <bcl@redhat.com>
+---
+ configure.ac | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/configure.ac b/configure.ac
+index 2783530..3a5fcfa 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -249,6 +249,7 @@ if test "$gl_gcc_warnings" = yes; then
+   AC_DEFINE([GNULIB_PORTCHECK], [1], [enable some gnulib portability checks])
+ fi
+ 
++gl_WARN_ADD([-fno-delete-null-pointer-checks])
+ 
+ 
+ AC_CHECK_SIZEOF([off_t], [64], [
+-- 
+2.56.1
+

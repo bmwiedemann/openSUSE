@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 04 06:53:55 CET 2026 - aschnell@suse.com
+
+- fix segmentation fault in fs fat code (bsc#1291912)
+  added patches:
+  - libparted-null-check.patch
+  - libparted-move-asserts.patch
+  - parted-conf-null-check.patch
+
+-------------------------------------------------------------------
 Mon Oct 26 11:44:43 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Drop Obsoletes: libparted0 from libparted2. The libparted.so.0

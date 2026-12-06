@@ -1,0 +1,44 @@
+From 80bc25cc6e4a3d3f21ce57ae9ca26a0eb34647ef Mon Sep 17 00:00:00 2001
+From: Arvin Schnell <aschnell@suse.de>
+Date: Wed, 2 Dec 2026 16:18:34 +0100
+Subject: [PATCH 2/4] fat: Add explicit null check to fat resize
+
+This fixes a problem with corrupt disk images by adding checks so that
+NULL isn't passed to subsequent functions.
+
+Signed-off-by: Brian C. Lane <bcl@redhat.com>
+---
+ libparted/fs/r/fat/count.c  | 2 ++
+ libparted/fs/r/fat/resize.c | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/libparted/fs/r/fat/count.c b/libparted/fs/r/fat/count.c
+index 296b676..d6d3963 100644
+--- a/libparted/fs/r/fat/count.c
++++ b/libparted/fs/r/fat/count.c
+@@ -241,6 +241,8 @@ fat_collect_cluster_info (PedFileSystem* fs) {
+ 	if (fs_info->fat_type == FAT_TYPE_FAT32) {
+ 		trav_info = fat_traverse_begin (fs, fs_info->root_cluster,
+ 						"\\");
++		if (trav_info == NULL)
++			return 0;
+ 		if (!flag_traverse_dir (trav_info))
+ 			return 0;
+ 		if (!flag_traverse_fat (fs, "\\", fs_info->root_cluster,
+diff --git a/libparted/fs/r/fat/resize.c b/libparted/fs/r/fat/resize.c
+index d5f8758..976e16c 100644
+--- a/libparted/fs/r/fat/resize.c
++++ b/libparted/fs/r/fat/resize.c
+@@ -180,7 +180,8 @@ fat_convert_directory (FatOpContext* ctx, FatTraverseInfo* old_trav,
+ 				&& old_dir_entry->name [0] != '.') {
+ 			sub_old_dir_trav
+ 			    = fat_traverse_directory (old_trav, old_dir_entry);
+-			if (!sub_old_dir_trav) return 0;
++			if (!sub_old_dir_trav)
++				return 0;
+ 			sub_new_dir_trav
+ 			    = fat_traverse_directory (new_trav, new_dir_entry);
+ 			if (!sub_new_dir_trav) {
+-- 
+2.56.1
+

@@ -54,6 +54,10 @@ Patch34:        libparted-canonicalize-dev-md-paths.patch
 Patch36:        libparted-linux-pmem-path.patch
 # bsc#1164260
 Patch37:        parted-print-max-partitions-for-yast.patch
+# bsc#1291912
+Patch40:	libparted-null-check.patch
+Patch41:	libparted-move-asserts.patch
+Patch42:	parted-conf-null-check.patch
 # bsc#1164907
 # Fatresize
 Patch100:       parted-fatresize-autoconf.patch
