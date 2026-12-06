@@ -413,4 +413,12 @@ entries are re-sorted. Data only, no code or dependency change.</comment>
     <comment>Update python-comfyui-workflow-templates-json to 0.1.150: 12 new template JSONs (FLUX 3.1, FishAudio, GPT Image 2.6, Pruna Video 2 Pro).</comment>
     <requestid>1403030</requestid>
   </revision>
+  <revision rev="39" vrev="1">
+    <srcmd5>3db9a0e874d790537487783ff0e89a3b</srcmd5>
+    <version>0.1.151</version>
+    <time>1796594879</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 0.1.151: 3 new templates, OmniHuman 2.0 fix, refreshed indexes</comment>
+    <requestid>1403345</requestid>
+  </revision>
 </revisionlist>
