@@ -19,7 +19,7 @@
 %define executable_name ah
 
 Name:           artifacthub-cli
-Version:        1.24.0
+Version:        1.25.0
 Release:        0
 Summary:        CLI for Artifact Hub
 License:        Apache-2.0

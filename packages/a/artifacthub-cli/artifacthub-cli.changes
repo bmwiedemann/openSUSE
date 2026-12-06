@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Sat Dec 05 18:13:45 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.25.0:
+  * added: Support for more Git hosting services (Codeberg, Gitea,
+    Gitee, SourceHut and self-hosted instances)
+  * added: Support for Git repositories urls under subgroups or
+    custom paths
+  * added: Trivy server preflight check and failures circuit
+    breaker in scanner
+  * added: Option to set extra annotations on db-migrator job
+    (chart)
+  * added: Option to set Trivy scan cache max size (chart)
+  * added: Options to set Trivy liveness and readiness probes
+    (chart)
+  * changed: Leave snapshots pending when Trivy server is
+    unavailable
+  * changed: Clear Trivy scan cache on startup when Trivy version
+    changes (chart)
+  * changed: Limit the size of the files read from Git repositories
+  * changed: Reject package names that could be used to build paths
+  * fixed: KubeArmor and Gatekeeper install instructions
+  * fixed: Dead links in the docs
+  * security: Limit authentication attempts per account
+  * security: Confine repository file reads to the clone
+
+-------------------------------------------------------------------
 Wed Nov 18 05:56:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.24.0:
