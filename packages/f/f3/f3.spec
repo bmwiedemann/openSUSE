@@ -1,7 +1,6 @@
 #
 # spec file for package f3
 #
-# Copyright (c) 2026 SUSE LLC
 # Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
@@ -25,6 +24,8 @@ License:        GPL-3.0-only
 Group:          Hardware/Other
 URL:            http://oss.digirati.com.br/f3/
 Source:         https://github.com/AltraMayor/f3/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM f3-fix-32bit-min.patch gh#AltraMayor/f3#291 -- Fix build on 32-bit architectures
+Patch0:         f3-fix-32bit-min.patch
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(libparted)
 BuildRequires:  pkgconfig(libudev)
@@ -42,7 +43,7 @@ algorithm. Some extra tools are also provided, among them one for using
 the actual storage capacity of fake drives as safely as possible.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 # workaround for libargp problem. see:

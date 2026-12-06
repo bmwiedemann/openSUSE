@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 15:07:47 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add f3-fix-32bit-min.patch: Fix build on 32-bit architectures (gh#AltraMayor/f3#291).
+
+-------------------------------------------------------------------
 Wed Jul  8 09:19:20 UTC 2026 - Olav Reinert <seroton10@gmail.com>
 
 - upgrade to version 10.0:
@@ -51,7 +56,7 @@ Thu Jan 17 14:44:25 UTC 2019 - t.gruner@katodev.de
     * fix compilation issues on non-Linux OSs
     * f3write: make parameter --max-write-rate work precisely
     * f3probe: change default reset type to RT_NONE
-- remove remove-ownership-setting.patch (accepted upstream, pull request #75) 
+- remove remove-ownership-setting.patch (accepted upstream, pull request #75)
 
 -------------------------------------------------------------------
 Wed Feb  7 00:09:53 UTC 2018 - seroton10@gmail.com
