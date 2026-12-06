@@ -18,7 +18,7 @@
 
 
 Name:           sshamble
-Version:        0.5.1
+Version:        0.5.2
 Release:        0
 Summary:        Security testing toolset for SSH
 License:        BSD-2-Clause
