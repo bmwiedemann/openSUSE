@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sun Dec  6 00:01:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 5.7.3 (PyPI release 2026-12-05):
+  * Large decimal values for an int parameter keep their precision
+    instead of being rounded through a float
+  * A field annotated with a bare typing.Final takes its type from
+    its default instead of raising
+  * Parameters annotated as object (including list[object] and
+    *args: object) receive the token string instead of raising
+  * Config error messages include the command keys in the location
+    they name
+  * A command invoked by an alias reads config and environment
+    variables under its primary name, and its help page lists the
+    env var that is actually read; config written under an alias
+    name is no longer read and must move to the primary name
+
+-------------------------------------------------------------------
 Fri Dec  4 15:16:18 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 5.7.2:

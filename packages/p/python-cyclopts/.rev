@@ -339,4 +339,12 @@ Single upstream bug fix; no dependency or packaging changes.
 - TW x86_64/aarch64 + 16.1/x86_64 green</comment>
     <requestid>1403087</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>46fd98523fb555fe82a1359759e4eee6</srcmd5>
+    <version>5.7.3</version>
+    <time>1796594931</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-cyclopts to 5.7.3: five bug fixes for int precision, Final, object params, config errors, alias handling.</comment>
+    <requestid>1403458</requestid>
+  </revision>
 </revisionlist>
