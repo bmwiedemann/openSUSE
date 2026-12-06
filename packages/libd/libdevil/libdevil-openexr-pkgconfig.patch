@@ -1,0 +1,26 @@
+From openSUSE packaging: detect OpenEXR 3 via pkg-config. Upstream's bundled
+FindOpenEXR module only knows the OpenEXR 1/2 layout (top-level headers,
+IlmImf/IlmThread/Iex/Half libraries) and silently disables EXR support
+against OpenEXR 3 (headers under OpenEXR/, libOpenEXR). Try pkg-config first,
+fall back to the legacy module. References: none (openSUSE-specific build fix)
+
+--- a/DevIL/src-IL/CMakeLists.txt
++++ b/DevIL/src-IL/CMakeLists.txt
+@@ -78,7 +78,16 @@
+ #find_package(Squish)
+ find_package(libSquish)
+ find_package(NVTT)      # NVidia texture tools
+-find_package(OpenEXR)
++# Upstream's FindOpenEXR module only knows the OpenEXR 1/2 layout
++# (top-level headers, IlmImf library); try pkg-config first so that
++# OpenEXR 3 (headers under OpenEXR/, libOpenEXR) is detected as well.
++find_package(PkgConfig QUIET)
++if(PKG_CONFIG_FOUND)
++    pkg_check_modules(OPENEXR QUIET OpenEXR)
++endif()
++if(NOT OPENEXR_FOUND)
++    find_package(OpenEXR)
++endif()
+ #find_package(LCMS)
+ find_package(LCMS2)
+ find_package(MNG)

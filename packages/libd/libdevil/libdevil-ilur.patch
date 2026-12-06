@@ -1,0 +1,17 @@
+From OpenMandriva devil package (adapted): build and install the ilur tool,
+which upstream's CMake files leave out (the 1.7.8 autotools build shipped it).
+References: https://github.com/OpenMandrivaAssociation/devil (DevIL-1.8.0-sonames.patch)
+
+--- a/DevIL/src-ILU/CMakeLists.txt
++++ b/DevIL/src-ILU/CMakeLists.txt
+@@ -52,6 +52,10 @@
+ 	IL
+ )
+ 
++add_executable(ilur ilur/ilur.c)
++target_link_libraries(ilur ILU IL)
++install(TARGETS ilur DESTINATION bin)
++
+ # generate pkg-config file
+ # TODO: add Requires.private or Libs.private
+ # (needed to support static linking?)

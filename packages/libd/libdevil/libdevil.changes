@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Sun Oct 18 09:27:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.8.0, the first upstream release in eight years:
+  * New KTX texture format support
+  * New iluSepia and iluEqualize2 image functions
+  * Much updated CMake build system
+  * Various bugfixes
+- Switch the build from autotools to CMake, following upstream
+- Build libILUT without its OpenGL, SDL and X11 backends, as Arch,
+  Debian and OpenMandriva do
+- The info manual, devil_cpp_wrapper.hpp and ilu_region.h are gone
+- Drop obsolete patches:
+  * DevIL-1.7.8-CVE-2009-3994.patch (fixed upstream)
+  * DevIL-1.7.8-libpng14.patch (upstream uses the new libpng API)
+  * DevIL-1.7.8-gcc5.patch (upstream guards restrict for C++ now)
+  * jp2-remove-use-of-uchar-define.patch (JPEG2000 stays disabled)
+- Refresh DevIL-1.7.8-return-random-data.patch and
+  libdevil-openexr3.patch for the new tree
+- Add patches:
+  * libdevil-soversion.patch (SOVERSION 1, from upstream)
+  * libdevil-ilur.patch (build and install ilur)
+  * libdevil-c++17.patch (drop 'register')
+  * libdevil-openexr-pkgconfig.patch (find OpenEXR 3)
+  * libdevil-mng-pkgconfig.patch (find libmng)
+- JPEG2000 and LCMS support stay disabled as in 1.7.8
+- Spec cleanup: drop Group tags and unused BuildRequires, use
+  %ldconfig_scriptlets
+
+-------------------------------------------------------------------
 Thu Feb 29 16:07:16 UTC 2024 - pgajdos@suse.com
 
 - Use %patch -P N instead of deprecated %patchN

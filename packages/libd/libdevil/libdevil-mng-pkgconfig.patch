@@ -1,0 +1,26 @@
+From openSUSE packaging: keep MNG support enabled. The bundled FindMNG
+module looks for mng.h, but libmng installs libmng.h, so find_package(MNG)
+silently disables the format. Detect it via pkg-config first, keep the
+bundled module as the fallback.
+References: none (openSUSE-specific build fix)
+
+--- a/DevIL/src-IL/CMakeLists.txt
++++ b/DevIL/src-IL/CMakeLists.txt
+@@ -90,7 +90,16 @@
+ endif()
+ #find_package(LCMS)
+ find_package(LCMS2)
+-find_package(MNG)
++# The bundled FindMNG looks for mng.h, which libmng does not install,
++# so MNG support would be silently disabled; detect libmng via pkg-config.
++if(PKG_CONFIG_FOUND)
++    pkg_check_modules(MNG QUIET libmng)
++endif()
++if(MNG_FOUND)
++    set(MNG_INCLUDE_DIR ${MNG_INCLUDE_DIRS})
++else()
++    find_package(MNG)
++endif()
+ # TODO: check for libmng, others?
+ 
+ # TODO: WDP requires Microsoft HD Photo Device Porting Kit 1.0

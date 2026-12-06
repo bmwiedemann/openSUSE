@@ -1,8 +1,10 @@
-Index: devil-1.7.8/src-IL/include/il_exr.h
-===================================================================
---- devil-1.7.8.orig/src-IL/include/il_exr.h	2009-03-08 08:10:08.000000000 +0100
-+++ devil-1.7.8/src-IL/include/il_exr.h	2021-04-14 12:28:09.841522523 +0200
-@@ -63,8 +63,8 @@ class ilIStream : public Imf::IStream
+Reworked for the 1.8.0 tree from the 1.7.8 libdevil-openexr3.patch: OpenEXR 3
+removed Imf::Int64, use uint64_t instead. (Original patch by pgajdos@suse.com,
+2021, for OpenEXR 3.)
+
+--- a/DevIL/src-IL/include/il_exr.h
++++ b/DevIL/src-IL/include/il_exr.h
+@@ -63,8 +63,8 @@
  		virtual bool	read (char c[/*n*/], int n);
  		// I don't think I need this one, since we are taking care of the file handles ourselves.
  		//virtual char *	readMemoryMapped (int n);
@@ -13,7 +15,7 @@ Index: devil-1.7.8/src-IL/include/il_exr.h
  		virtual void	clear ();
  
  	protected:
-@@ -79,8 +79,8 @@ class ilOStream : public Imf::OStream
+@@ -79,8 +79,8 @@
  		virtual void	write (const char c[/*n*/], int n);
  		// I don't think I need this one, since we are taking care of the file handles ourselves.
  		//virtual char *	readMemoryMapped (int n);
@@ -24,11 +26,9 @@ Index: devil-1.7.8/src-IL/include/il_exr.h
  
  	protected:
  
-Index: devil-1.7.8/src-IL/src/il_exr.cpp
-===================================================================
---- devil-1.7.8.orig/src-IL/src/il_exr.cpp	2009-03-08 08:10:09.000000000 +0100
-+++ devil-1.7.8/src-IL/src/il_exr.cpp	2021-04-14 12:28:09.841522523 +0200
-@@ -143,9 +143,9 @@ bool ilIStream::read(char c[], int n)
+--- a/DevIL/src-IL/src/il_exr.cpp
++++ b/DevIL/src-IL/src/il_exr.cpp
+@@ -143,9 +143,9 @@
  
  
  //@TODO: Make this work with 64-bit values.
@@ -40,7 +40,7 @@ Index: devil-1.7.8/src-IL/src/il_exr.cpp
  
  	// itell only returns a 32-bit value!
  	Pos = itell();
-@@ -156,7 +156,7 @@ Imf::Int64 ilIStream::tellg()
+@@ -156,7 +156,7 @@
  
  // Note that there is no return value here, even though there probably should be.
  //@TODO: Make this work with 64-bit values.
@@ -49,7 +49,7 @@ Index: devil-1.7.8/src-IL/src/il_exr.cpp
  {
  	// iseek only uses a 32-bit value!
  	iseek((ILint)Pos, IL_SEEK_SET);  // I am assuming this is seeking from the beginning.
-@@ -309,9 +309,9 @@ void ilOStream::write(const char c[], in
+@@ -309,9 +309,9 @@
  }
  
  //@TODO: Make this work with 64-bit values.
@@ -61,7 +61,7 @@ Index: devil-1.7.8/src-IL/src/il_exr.cpp
  
  	// itellw only returns a 32-bit value!
  	Pos = itellw();
-@@ -321,7 +321,7 @@ Imf::Int64 ilOStream::tellp()
+@@ -321,7 +321,7 @@
  
  // Note that there is no return value here, even though there probably should be.
  //@TODO: Make this work with 64-bit values.
