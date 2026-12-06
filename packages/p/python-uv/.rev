@@ -3443,4 +3443,12 @@ licence set is unchanged. Both flavors build green on aarch64.</comment>
     <comment>Update python-uv to 0.13.12: uv.lock preview gating, ty 1.x default, PEP 825 markers, managed CPython on OpenSSL 3.5.10, credential/version fixes.</comment>
     <requestid>1403098</requestid>
   </revision>
+  <revision rev="144" vrev="1">
+    <srcmd5>a571db93ec50dda6330b3493653f9401</srcmd5>
+    <version>0.13.13</version>
+    <time>1796594932</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-uv to 0.13.13: trusted-publishing fixes, proxy-index previews, re-vendored, licences unchanged.</comment>
+    <requestid>1403460</requestid>
+  </revision>
 </revisionlist>

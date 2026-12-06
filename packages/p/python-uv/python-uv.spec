@@ -36,7 +36,7 @@
 %global build_rustflags -C linker=clang -C link-arg=-fuse-ld=%{_bindir}/mold -C link-arg=-Wl,-z,relro,-z,now -C debuginfo=1 -C incremental=false -C strip=none
 %endif
 Name:           %{origname}%{psuffix}
-Version:        0.13.12
+Version:        0.13.13
 Release:        0
 Summary:        A Python package installer and resolver, written in Rust
 # Legal-Review-Notice: uv itself is "Apache-2.0 OR MIT", but the binary
@@ -194,7 +194,7 @@ export CARGO_PROFILE_RELEASE_STRIP=false
 
 %if %{with test}
 %check
-# The test flavour runs the Rust workspace suite: 87 of the 90 workspace
+# The test flavour runs the Rust workspace suite: 88 of the 91 workspace
 # members. Three crates are excluded, each for a reason that no amount of
 # packaging can fix:
 #  - uv, the CLI integration suite (134 test files under crates/uv/tests).

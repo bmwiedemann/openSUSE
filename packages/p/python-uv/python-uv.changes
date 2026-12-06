@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sat Dec  5 21:34:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.13.13 (upstream release 2026-12-04):
+  * Enhancements: wasm32-pyemscripten_2026_0 target triple
+    (plus a 2025_0 alias); correct inline-metadata hint when
+    a PEP 723 script references an undeclared index.
+  * Preview: proxy indexes by URL or environment
+    (UV_PROXY_INDEX); tool upgrade merges proxy settings;
+    lock-without-metadata and wheel-variants gating.
+  * Fixes: no Sigstore credentials for trusted publishing;
+    redacted signing credentials; auth-policy, re-resolve,
+    markers, HTTP-status and lock-validation fixes.
+  * New internal crate uv-sigstore; docs fixes.
+  * No new runtime dependencies; vendored crates refreshed
+    via cargo_vendor (console 0.16.7, ctrlc 3.5.4,
+    reflink-copy 0.1.34, rustc-hash 2.1.4, rustls 0.23.48,
+    signal-hook-registry 1.4.9, sync_wrapper 1.0.3, which
+    8.0.7; graph stays 507 crates, same copyleft set).
+
+-------------------------------------------------------------------
 Thu Dec  3 17:12:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.13.12:
