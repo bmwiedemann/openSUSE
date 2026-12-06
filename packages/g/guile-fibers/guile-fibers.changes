@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  2 21:00:00 UTC 2026 - Giacomo Leidi <giacomo.leidi@suse.com>
+
+- Update to version 2.0.0:
+  * Use a monotonic clock for sleep; timer-operation was removed
+    (incompatible change).
+  * New (fibers ivars) module with write-once synchronous variables.
+  * Fix timer, memory leak, and thread-safety bugs (1.4.x releases).
+
+-------------------------------------------------------------------
 Fri Nov 17 20:33:30 UTC 2023 - Bernhard Wiedemann <bwiedemann@suse.com>
 
 - do sequential build for reproducible .go files (boo#1102408)
