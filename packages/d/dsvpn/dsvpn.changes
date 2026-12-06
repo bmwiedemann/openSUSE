@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Sun Dec  6 13:54:56 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.0.0
+  * Fixed a busy loop on Linux and the BSDs when stdin is a closed
+    pipe or a hung-up terminal (cron, echo pw | sudo -S dsvpn ...).
+  * Firewall rules are now removed when the server cannot bind its
+    port.
+  * A full TCP send buffer no longer blocks the event loop.
+  * TCP_NODELAY is now always set on the tunnel connection.
+  * Faster encryption on Apple Silicon.
+  * Updated Charm.
+  * Builds with current Zig.
+
+-------------------------------------------------------------------
 Wed Oct  7 16:34:08 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.1.5:
