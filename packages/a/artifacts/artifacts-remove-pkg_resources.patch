@@ -1,0 +1,42 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Date: Wed, 25 Nov 2026 18:25:00 +0000
+Subject: [PATCH] Remove dependency on pkg_resources in setup.py
+
+pkg_resources was removed in setuptools 84.0.0. Replace
+pkg_resources.parse_requirements() with direct line reading from
+requirements.txt to eliminate the removed dependency.
+---
+ setup.py | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+--- a/setup.py
++++ b/setup.py
+@@ -4,7 +4,6 @@
+ 
+ import glob
+ import os
+-import pkg_resources
+ import sys
+ 
+ try:
+@@ -187,16 +186,10 @@ def parse_requirements_from_file(path):
+   requirements = []
+   if os.path.isfile(path):
+     with open(path, 'r') as file_object:
+-      file_contents = file_object.read()
+-
+-    for requirement in pkg_resources.parse_requirements(file_contents):
+-      try:
+-        name = str(requirement.req)
+-      except AttributeError:
+-        name = str(requirement)
+-
+-      if not name.startswith('pip '):
+-        requirements.append(name)
++      for line in file_object:
++        line = line.strip()
++        if line and not line.startswith('#') and not line.startswith('pip'):
++          requirements.append(line)
+ 
+   return requirements
+ 

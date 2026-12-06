@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Nov 25 19:50:23 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add artifacts-remove-pkg_resources.patch: Remove dependency on
+  removed pkg_resources in setup.py.
+
+-------------------------------------------------------------------
 Tue Jul 15 06:24:38 UTC 2025 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Use pyproject macros to build and install.

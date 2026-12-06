@@ -1,7 +1,7 @@
 #
 # spec file for package artifacts
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -29,6 +29,7 @@ Source0:        https://github.com/ForensicArtifacts/artifacts/releases/download
 Source1:        https://github.com/ForensicArtifacts/artifacts/releases/download/%{timestamp}/artifacts-%{timestamp}.tar.gz.asc
 # Key 0xD9625E5D7AD0177E by Joachim Metz https://github.com/joachimmetz
 Source2:        %{name}.keyring
+Patch0:         artifacts-remove-pkg_resources.patch
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 #BuildRequires:  python3-packaging
@@ -67,7 +68,7 @@ design, said programs should work directly with the YAML files
 themselves and not use these Python modules.
 
 %prep
-%setup -q -n artifacts-%{timestamp}
+%autosetup -p1 -n artifacts-%{timestamp}
 
 %build
 %pyproject_wheel
