@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec  6 18:05:23 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.16.9:
+  * Add Azure OpenAI as a decision-model provider; publish
+    the sandbox architecture field; use a distinct user agent
+    for the Python AsyncClient
+  * Annotation queues: restore legacy single-review
+    completion for service accounts
+  * No new runtime dependencies; both downstream patches
+    still apply unchanged
+
+-------------------------------------------------------------------
 Fri Dec  4 12:48:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.16.8:
