@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec  6 14:00:15 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add zeitgeist-xapian2.patch: support Xapian 2.0+ (debian#1145933,
+  patch by Olly Betts).
+
+-------------------------------------------------------------------
 Fri Aug  9 12:15:59 UTC 2024 - Richard Rahl <rrahl0@opensuse.org>
 
 - update to 1.0.4:
@@ -755,13 +761,13 @@ Mon May 10 16:50:17 CEST 2010 - dimstar@opensuse.org
 Wed Jan 20 11:44:23 UTC 2010 - awafaa@opensuse.org
 
 - Update to version 0.3.2:
-  + Added FindEvents, optimized shorthand for 
+  + Added FindEvents, optimized shorthand for
     GetEvents(FindEventIds(…)).
   + Fixed DeleteEvents and make it ignore bad requests.
-  + Fixed GetEvents not to raise an exception when called with an 
+  + Fixed GetEvents not to raise an exception when called with an
     empty list.
   + ZeitgeistClient.get_version() now returns a Python list.
-  + Some code refactoring, documentation changes and other little 
+  + Some code refactoring, documentation changes and other little
     fixes.
 
 -------------------------------------------------------------------

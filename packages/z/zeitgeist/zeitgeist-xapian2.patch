@@ -1,0 +1,50 @@
+From: Olly Betts <olly@survex.com>
+Date: Fri, 28 Aug 2026 12:00:00 +0000
+Subject: Support Xapian 2.0+
+Bug-Debian: https://bugs.debian.org/1145933
+Upstream: no, upstream repository inactive
+
+Replace removed Xapian 1.x APIs with their modern Xapian 2 replacements:
+- Xapian::InMemory::open() -> Xapian::WritableDatabase("", Xapian::DB_BACKEND_INMEMORY)
+- add_valuerangeprocessor -> add_rangeprocessor
+- NumberValueRangeProcessor -> NumberRangeProcessor
+
+--- a/extensions/fts++/indexer.cpp
++++ b/extensions/fts++/indexer.cpp
+@@ -60,8 +60,8 @@
+   {
+     if (zeitgeist_utils_using_in_memory_database ())
+     {
+-      this->db = new Xapian::WritableDatabase;
+-      this->db->add_database (Xapian::InMemory::open ());
++      this->db = new Xapian::WritableDatabase ("",
++                                               Xapian::DB_BACKEND_INMEMORY);
+     }
+     else
+     {
+@@ -112,10 +112,10 @@
+         FILTER_PREFIX_SUBJECT_STORAGE);
+     this->query_parser->add_prefix ("category", FILTER_PREFIX_XDG_CATEGORY);
+
+-    this->query_parser->add_valuerangeprocessor (
+-        new Xapian::NumberValueRangeProcessor (VALUE_EVENT_ID, "id"));
+-    this->query_parser->add_valuerangeprocessor (
+-        new Xapian::NumberValueRangeProcessor (VALUE_TIMESTAMP, "ms", false));
++    this->query_parser->add_rangeprocessor (
++        new Xapian::NumberRangeProcessor (VALUE_EVENT_ID, "id"));
++    this->query_parser->add_rangeprocessor (
++        new Xapian::NumberRangeProcessor (VALUE_TIMESTAMP, "ms", Xapian::RP_SUFFIX));
+
+     this->query_parser->set_default_op (Xapian::Query::OP_AND);
+     this->query_parser->set_database (*this->db);
+@@ -215,8 +215,8 @@
+
+     if (zeitgeist_utils_using_in_memory_database ())
+     {
+-      this->db = new Xapian::WritableDatabase;
+-      this->db->add_database (Xapian::InMemory::open ());
++      this->db = new Xapian::WritableDatabase ("",
++                                               Xapian::DB_BACKEND_INMEMORY);
+     }
+     else
+     {

@@ -7,4 +7,12 @@
     <comment></comment>
     <requestid>1223020</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>788aad54f59e193933677faf2144e025</srcmd5>
+    <version>1.0.4</version>
+    <time>1796594921</time>
+    <user>dimstar_suse</user>
+    <comment>Support Xapian 2.0+ (debian#1145933) (forwarded request 1403436 from dimstar)</comment>
+    <requestid>1403442</requestid>
+  </revision>
 </revisionlist>
