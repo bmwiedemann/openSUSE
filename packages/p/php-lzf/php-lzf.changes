@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec  5 20:07:08 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- Update to release 1.7.1
+  * fix for extended php_stream_filter_ops with seek method in PHP 8.6
+- Remove upstreamed patch
+  - lzf-fix-build-PHP-8.6.patch
+
+-------------------------------------------------------------------
 Mon Nov 30 19:34:44 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
 
 - Fix build with PHP 8.6
