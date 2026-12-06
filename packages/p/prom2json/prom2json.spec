@@ -1,7 +1,7 @@
 #
 # spec file for package prom2json
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -64,7 +64,9 @@ The official bash completion script for %{name}, generated during the build.
 # Build the binary.
 export VERSION=%{version}
 export COMMIT=%{commit}
+%ifnarch %{ix86} %{arm}
 export CGO_ENABLED=0
+%endif
 go build \
    -mod=vendor \
    -buildmode=pie \

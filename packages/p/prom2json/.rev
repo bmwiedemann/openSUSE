@@ -26,4 +26,12 @@
     <comment>- Fix syntax to fix build with RPM 4.20. (forwarded request 1243108 from dimstar)</comment>
     <requestid>1243143</requestid>
   </revision>
+  <revision rev="4" vrev="3">
+    <srcmd5>b337f0a3c311b6823200f9edb54ed2c1</srcmd5>
+    <version>1.3.2</version>
+    <time>1796594871</time>
+    <user>dimstar_suse</user>
+    <comment>Do not set CGO_ENABLED=0 on 32-bit architectures (%{ix86}, %{arm}) as -buildmode=pie requires external (cgo) linking there (forwarded request 1403301 from dimstar)</comment>
+    <requestid>1403322</requestid>
+  </revision>
 </revisionlist>

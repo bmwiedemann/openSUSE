@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 17:17:07 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Do not set CGO_ENABLED=0 on 32-bit architectures (%{ix86}, %{arm}) as -buildmode=pie requires external (cgo) linking there.
+
+-------------------------------------------------------------------
 Tue Feb  4 12:35:07 UTC 2025 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Fix syntax to fix build with RPM 4.20.
