@@ -20,7 +20,7 @@
 
 %define soname  libWildMidi2
 Name:           wildmidi
-Version:        0.5.0
+Version:        0.5.1
 Release:        0
 Summary:        Softsynth midi player
 License:        GPL-3.0-or-later
@@ -75,8 +75,10 @@ make %{?_smp_mflags}
 install -d %{buildroot}%{_sysconfdir}/wildmidi
 install -m 644 %{SOURCE1} %{buildroot}%{_sysconfdir}/wildmidi
 
-%post -n %{soname} -p /sbin/ldconfig
-%postun -n %{soname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{soname}
+
+%check
+%ctest
 
 %files
 %license COPYING docs/license/GPLv3.txt

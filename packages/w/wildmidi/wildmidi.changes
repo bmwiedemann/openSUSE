@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Sun Dec  6 07:43:29 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Use ldconfig_scriptlets macro.
+- Run testsuite.
+
+-------------------------------------------------------------------
+Sun Dec  6 07:38:59 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 0.5.1
+  * add playlist support with shuffle and playlist repeat.
+  * Add Yamaha MA FM synthesis for SMAF, plus HandyPhone score
+    support.
+  * Add CC1 modulation wheel (vibrato) support.
+  * Add MA-7 SMAF/SEQU decoding support.
+  * Smaf sampled voices.
+  * Fix signed-integer-overflow UB in big-endian 32-bit reads across
+    the format parsers.
+  * Bound variable-length shift and clamp float→uint casts in the
+    parsers.
+  * Fix sf2 volume control, note release, and sparse-bank patch
+    fallback.
+  * tsf.h: update to TinySoundFont2.
+  * sf2: update TinySoundFont2.
+  * Bound type-0 MIDI and MUS parser reads.
+  * xmi2mid: rescale merged tracks to one division; accept bare
+    FORM XMID.
+  * f_xmidi: bounds-check the XDIR and CAT headers
+    (GHSA-q6qq-chjw-j24r).
+  * sf2: drop TSF voices after FastSeek/SongSeek.
+  * midi: bound VLQ, Note On and Roland SysEx reads
+    (GHSA-fwqg-wj77-pwv6).
+  * hmi, xmi, gus: fix HMI offset wrap (GHSA-rw5v-rj65-2xrg), bound
+    XMI EVNT reads, fix GUS envelope rate.
+  * gus_pat: don't cast an infinite envelope rate to int32_t.
+
+-------------------------------------------------------------------
 Sat Jul 25 08:09:02 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 0.5.0
