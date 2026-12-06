@@ -2,7 +2,7 @@
   <service name="obs_scm" mode="manual">
     <param name="scm">git</param>
     <param name="url">https://github.com/BuddiesOfBudgie/budgie-backgrounds.git</param>
-    <param name="revision">e2e314bef84fca804e1bd802898c7c7e72629de1</param>
+    <param name="revision">4f41180850c005eea0951c25f671b3bcf532b70b</param>
     <param name="versionformat">@PARENT_TAG@+@TAG_OFFSET@</param>
     <param name="versionrewrite-pattern">v?(.*)\+0</param>
     <param name="changesgenerate">enable</param>

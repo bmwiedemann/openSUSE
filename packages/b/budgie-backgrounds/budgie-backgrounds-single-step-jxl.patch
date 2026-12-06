@@ -1,0 +1,16 @@
+--- a/scripts/optimizeImage.sh
++++ b/scripts/optimizeImage.sh
+@@ -1,9 +1,8 @@
+ #!/bin/sh
+ 
+-INPUT="$1"
++# ImageMagick 7.1.2.33 refuses input paths containing "..", so resolve it first
++INPUT=$(realpath "$1")
+ OUTPUT="$2"
+ 
+-cp "$INPUT" "$OUTPUT" || exit 1
+-
+-mogrify -format jxl -strip "$OUTPUT" || exit 2
+-mogrify -resize 3840x2160^ "$OUTPUT" || exit 3
++# one decode and one encode; the output format is taken from the .jxl suffix
++magick "$INPUT" -strip -resize 3840x2160^ "$OUTPUT" || exit 1

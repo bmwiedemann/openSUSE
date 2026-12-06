@@ -1,7 +1,7 @@
 #
 # spec file for package budgie-backgrounds
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,15 +17,14 @@
 
 
 Name:           budgie-backgrounds
-Version:        3.0
+Version:        4.1
 Release:        0
 Summary:        The default background set for the Budgie Desktop
 License:        CC0-1.0
-Group:          System/GUI/Other
 URL:            https://github.com/BuddiesOfBudgie/budgie-backgrounds
 Source0:        %{name}-%{version}.tar.xz
-# https://github.com/BuddiesOfBudgie/budgie-backgrounds/commit/82067426f1dde366e9c9038fdbe457c2527525dd
-Patch0:         budgie-backgrounds-no-jhead.patch
+# PATCH-FIX-OPENSUSE budgie-backgrounds-single-step-jxl.patch -- convert with one magick call, mogrify -resize on the intermediate JXL fails with ImageMagick 7.1.2.33
+Patch0:         budgie-backgrounds-single-step-jxl.patch
 BuildRequires:  ImageMagick
 BuildRequires:  meson
 BuildArch:      noarch

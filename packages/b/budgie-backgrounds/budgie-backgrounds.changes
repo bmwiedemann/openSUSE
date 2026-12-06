@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Oct 17 16:29:16 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 4.1:
+  * Remove redundant mogrify quality reduction step on JXL images.
+- Changes from version 4.0:
+  * Convert and install background images in JPEG XL (JXL) format
+    and drop the jhead build dependency.
+  * Add Merritt Island backgrounds (Perched Shrike, Pondering
+    Heron, Sunning Anhinga) and The Spices of Life background.
+- Drop budgie-backgrounds-no-jhead.patch: merged upstream.
+- Add budgie-backgrounds-single-step-jxl.patch: convert each image with
+  a single magick call. The second mogrify run on the intermediate JXL
+  fails with ImageMagick 7.1.2.33 ("no encode delegate"), which broke
+  the build.
+
+-------------------------------------------------------------------
 Wed Aug 27 10:05:41 UTC 2025 - pgajdos@suse.com
 
 - added patches [bsc#1243819]
