@@ -200,4 +200,12 @@
     <comment>Update graphifyy to 0.9.125</comment>
     <requestid>1402916</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>78ee0104b8384edf66d90ea5ec54ce32</srcmd5>
+    <version>0.9.127</version>
+    <time>1796594876</time>
+    <user>dimstar_suse</user>
+    <comment>Update graphifyy to 0.9.127: terse lookup commands, extractor fixes, schema 61 to 63.</comment>
+    <requestid>1403341</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sat Dec  5 21:32:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.127 (folds the 0.9.126 train):
+  * New terse file:line lookup commands: def, callers, callees,
+    chain, importers, tests and outline; skill templates route
+    precise lookups to them, query stays for broad questions
+  * Extractor accuracy: Java interface dispatch to implementers;
+    VB.NET cross-file calls; Dart/Rust generic type parameters
+    no longer spurious type references; C++ qualified-type
+    binding; bash source through loaded-file variables; JS
+    non-declarator require() edges; Python shadowed-name calls
+  * Incremental correctness: added-file takeovers re-extract
+    the right importers; stale cache hits replayed fresh;
+    same-stem stylesheet imports no longer false self-cycles
+  * Same-output performance: pooled resolution, indexed
+    labels, streamed hashing
+  * Robustness: null/empty markers and edge weights handled
+    in export, report and analyze paths
+  * AST cache schema 61 to 63: affected languages re-extract
+    once after upgrading
+  * %check: skip test_hyperedge_toggle_and_alpha_scaling_5787;
+    it needs the node binary, absent from the build root
+
+-------------------------------------------------------------------
 Fri Dec  4 03:01:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.125:
