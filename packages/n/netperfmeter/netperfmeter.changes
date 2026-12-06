@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sun Dec  6 08:29:48 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.0.19
+  * Data handling improvements.
+  * Bugfix: ExtractVectors parsing fix.
+  * Bugfix: CreateSummary/CombinedSummary separator handling fix.
+  * Bugfix: Modules lookup fix.
+  * Bugfix: SCTP multi-streaming flow clean-up fix.
+  * QUIC improvement: Check TLS files immediately on startup, to
+    ensure they are readable during the handshake.
+  * Improved helper scripts for QUIC tests.
+
+-------------------------------------------------------------------
 Tue Dec  1 18:29:55 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2.0.18
