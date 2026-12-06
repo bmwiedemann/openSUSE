@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sat Dec  5 14:44:05 UTC 2026 - Marcus Meissner <meissner@suse.com>
+
+- updated to 12.0-rc1 release
+  - Cross-process rendering on macOS OpenGL.
+  - Performance improvements in GdiPlus.
+  - Support for TCP/IP congestion notifications.
+  - Various bug fixes.
+- update staging to 12.0-rc1 release
+
+-------------------------------------------------------------------
 Sat Nov 28 16:38:13 UTC 2026 - Marcus Meissner <meissner@suse.com>
 
 - updated to 11.23 release
