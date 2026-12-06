@@ -1,4 +1,42 @@
 -------------------------------------------------------------------
+Sun Nov  8 15:44:38 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Update to version 0.11.4 
+  Breaking changes:
+  * A definition for an interface that has been previously loaded
+    now adds to the previous definition instead of clearing it by
+    default. Plugins that change interface definitions will
+    need to be updated.
+  Bug fixes:
+  * Fixed mission NPCs with cloaking devices remaining perpetually
+    cloaked, using up all their fuel and making escort missions
+    impossible to complete.
+  * Externally docked fighters will no longer be drawn with engine
+    flares and will use the carrier's cloak state.
+  * Fixed various issues with the new Ka'het and Successor
+    missions.
+    - Return to Meligara in the Ritilas system to continue the
+      new Ka'het missions.
+    - The "Destroy sensor probes" mission from the Successors
+      will clear itself from your active missions the next time
+      you land on Qasa-Sija-Iri.
+  * Fixed a potential soft-lock that could occur when giving the
+    Unfettered the jump drive on your flagship when you have no
+    other drives installed and there is no outfitter on the planet.
+  Content and features:
+  * Weapons that only have negative damage values will no longer
+    provoke ships they hit.
+  * While in the outfitter, it is no longer possible to move an
+    outfit to cargo if it is larger than any single cargo hold
+    from the available ships in your fleet.
+  * Adjusted how play time is tracked. The game now tracks time
+    per-pilot and globally instead of just per-save file.
+    Time spent with the game open but without the game window in
+    focus is now tracked separately as idle play time.
+  * Added a button to the trading panel to move all outfits
+    from cargo to storage.
+
+-------------------------------------------------------------------
 Sun Jul  5 18:58:01 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to version 0.11.2

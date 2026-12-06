@@ -216,4 +216,12 @@
 - Drop Leap 15 workarounds, Leap 15 is EOL (forwarded request 1363903 from Kieltux)</comment>
     <requestid>1364001</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>473c659e83c54d1bf195ca3e0ca08fda</srcmd5>
+    <version>0.11.4</version>
+    <time>1796594844</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1403274</requestid>
+  </revision>
 </revisionlist>
