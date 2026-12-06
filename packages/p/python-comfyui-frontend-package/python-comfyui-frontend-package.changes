@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sun Dec  6 00:00:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.61.14:
+  * Agent: frame Agent-built nodes when returning to a workflow
+    tab left empty
+  * Agent: keep a new chat on a just-saved tab from being
+    swapped for an older chat
+  * Vendored DOMPurify unchanged at 3.4.17; setup.py
+    byte-identical, so still no RPM Requires
+
+-------------------------------------------------------------------
 Fri Dec  4 12:50:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.61.13 (crosses 1.61.1 through 1.61.12, all
