@@ -31,4 +31,12 @@
     <comment>Update python-comfyui-workflow-templates-media-assets-03 to 0.1.8: 14 new webp previews for the 12 new 0.1.150 templates.</comment>
     <requestid>1403032</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>a1f1b3334612f8b8ef411e932187b557</srcmd5>
+    <version>0.1.9</version>
+    <time>1796594877</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 0.1.9</comment>
+    <requestid>1403343</requestid>
+  </revision>
 </revisionlist>
