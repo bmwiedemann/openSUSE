@@ -44,4 +44,12 @@
   * docs: update man page (forwarded request 1303439 from ph03nix)</comment>
     <requestid>1303743</requestid>
   </revision>
+  <revision rev="3" vrev="2">
+    <srcmd5>ea9f2698d6405971a2b2fb95ee8af7dd</srcmd5>
+    <version>0.9.1</version>
+    <time>1796594869</time>
+    <user>dimstar_suse</user>
+    <comment>Do not set CGO_ENABLED=0 on 32-bit architectures (%{ix86}, %{arm}) as -buildmode=pie requires external (cgo) linking there (forwarded request 1403294 from dimstar)</comment>
+    <requestid>1403321</requestid>
+  </revision>
 </revisionlist>
