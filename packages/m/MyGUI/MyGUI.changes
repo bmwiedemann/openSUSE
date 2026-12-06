@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sun Oct 18 09:29:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.5.3:
+  * CMake modernization with imported targets; Ogre render
+    system kept (upstream default is now OpenGL 3.x)
+  * XML parser replaced with pugixml, UString reimplemented
+    on UTF8-CPP
+  * New Vulkan and OpenSceneGraph backends, widget rotation,
+    MSDF fonts, headless FontConverter tool, AdvancedDemos
+    split off
+  * Plugin support and the legacy plugins removed
+  * Const-correct Any/UserData accessors, obsolete APIs removed
+  * Many more fixes and improvements; see upstream release notes
+- Packaging: libMyGUIEngine soname 3.4.3 -> 3.5.3,
+  libMyGUICommon* subpackage dropped (static now, no external
+  consumer); obsolete APIs left enabled for the openmw consumer;
+  OIS/boost deps dropped for pugixml/sdl2; upstream-pinned utf8cpp
+  4.1.1 vendored until packaged
+
+-------------------------------------------------------------------
 Sat Oct 11 15:31:14 UTC 2025 - Arjen de Korte <suse+build@de-korte.org>
 
 - Boost.System is headers only since 1.69

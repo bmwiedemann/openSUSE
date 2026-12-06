@@ -1,7 +1,7 @@
 #
 # spec file for package MyGUI
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2014 B1 Systems GmbH, Vohburg, Germany.
 #
 # All modifications and additions to the file contributed by third parties
@@ -18,34 +18,36 @@
 
 
 %define capname MYGUI
-%define _sover  3_4_3
+%define _sover  3_5_3
 Name:           MyGUI
-Version:        3.4.3
+Version:        3.5.3
 Release:        0
 Summary:        A GUI library for Ogre Rendering Engine
 License:        MIT
-Group:          Development/Tools/GUI Builders
-URL:            http://mygui.info/
-Source:         https://github.com/MyGUI/mygui/archive/MyGUI%{version}.tar.gz
+URL:            https://mygui.info/
+Source:         https://github.com/MyGUI/mygui/archive/v%{version}.tar.gz#/MyGUI%{version}.tar.gz
 Source1:        %{name}.png
+# UTF8-CPP v4.1.1 (exact version pinned by upstream CMake): not packaged in
+# Factory, so vendored and fed to the build via FETCHCONTENT_SOURCE_DIR_UTFCPP
+# to keep the build offline. Drop once utf8cpp lands in Factory and switch to
+# -DMYGUI_USE_SYSTEM_UTF8CPP=ON plus BuildRequires: utf8cpp-devel.
+Source2:        utf8cpp-4.1.1.tar.gz
 Source99:       %{name}-rpmlintrc
-BuildRequires:  boost-devel
 BuildRequires:  cmake
 BuildRequires:  dejavu
-BuildRequires:  dos2unix
 BuildRequires:  doxygen
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  graphviz
-BuildRequires:  libOIS-devel
-BuildRequires:  libX11-devel
 BuildRequires:  ogre-devel
 BuildRequires:  pkgconfig
-BuildRequires:  unzip
 BuildRequires:  update-desktop-files
-BuildRequires:  (libboost_system-devel if boost-devel < 1.89)
 BuildRequires:  pkgconfig(freetype2)
+BuildRequires:  pkgconfig(pugixml)
+BuildRequires:  pkgconfig(sdl2)
 BuildRequires:  pkgconfig(uuid)
+BuildRequires:  pkgconfig(x11)
+BuildRequires:  pkgconfig(zlib)
 
 %description
 MyGUI is a library for creating Graphical User Interfaces (GUIs)
@@ -54,10 +56,7 @@ for games and 3D applications.
 MyGUI has overlays for text and for simple rectangles, allowing
 uniting them in one batch.
 
-The library supports plugins that allow you to create
-dynamically-loaded custom controls or subsystems. Most subsystems are
-expandable with plugins without the need to touch the core code. All
-resources and settings are described in XML files. It is possible to
+All resources and settings are described in XML files. It is possible to
 load resources like fonts, cursors, images, skins, etc. Forms
 (layouts) via dynamically by using XML files.
 
@@ -65,7 +64,6 @@ This package contains ImageSetViewer and LayoutEditor.
 
 %package demo
 Summary:        Some demo applications for MyGUI
-Group:          Development/Tools/GUI Builders
 Requires:       %{name} = %{version}
 
 %description demo
@@ -76,7 +74,6 @@ This package contains some demo applications for package MyGUI.
 
 %package -n libMyGUIEngine%{_sover}
 Summary:        Shared library for MyGUI
-Group:          System/Libraries
 
 %description -n libMyGUIEngine%{_sover}
 MyGUI is a library for creating Graphical User Interfaces (GUIs)
@@ -84,19 +81,8 @@ for games and 3D applications.
 
 This package contains the shared library for package MyGUI.
 
-%package -n libMyGUICommon%{_sover}
-Summary:        Shared library for MyGUI
-Group:          System/Libraries
-
-%description -n libMyGUICommon%{_sover}
-MyGUI is a library for creating Graphical User Interfaces (GUIs)
-for games and 3D applications.
-
-This package contains the shared library used by most MyGUI tools and demos.
-
 %package tools
 Summary:        Tools applications for MyGUI
-Group:          Development/Tools/GUI Builders
 Requires:       %{name} = %{version}
 
 %description tools
@@ -107,14 +93,12 @@ This package contains tools applications for package MyGUI.
 
 %package devel
 Summary:        Development files for MyGUI
-Group:          Development/Libraries/C and C++
 Requires:       %{name} = %{version}
-Requires:       libMyGUICommon%{_sover} = %{version}
 Requires:       libMyGUIEngine%{_sover} = %{version}
-Requires:       libOIS-devel
 Requires:       libOgreMain-devel
 Requires:       pkgconfig
 Requires:       pkgconfig(freetype2)
+Requires:       pkgconfig(pugixml)
 Requires:       pkgconfig(uuid)
 
 %description devel
@@ -126,7 +110,6 @@ applications that want to make use of MyGUI.
 
 %package devel-doc
 Summary:        Development documentation for MyGUI
-Group:          Documentation/HTML
 BuildArch:      noarch
 
 %description devel-doc
@@ -136,32 +119,33 @@ for games and 3D applications.
 This subpackage contains the development documentation for MyGUI.
 
 %prep
-%setup -q -n mygui-%{name}%{version}
+%setup -q -n mygui-%{version}
 %autopatch -p1
+# vendor the upstream-pinned utf8cpp for the offline build (see Source2)
+tar xzf %{SOURCE2}
 
 %build
 %cmake \
-  -DMYGUI_STATIC=OFF \
   -DMYGUI_USE_FREETYPE=ON \
-  -DMYGUI_BUILD_PLUGINS=ON \
-  -DMYGUI_BUILD_TOOLS=ON \
-  -DMYGUI_BUILD_WRAPPER=OFF \
   -DMYGUI_INSTALL_TOOLS=ON \
   -DMYGUI_INSTALL_DEMOS=ON \
-  -DMYGUI_INSTALL_DOCS=ON \
-  -DMYGUI_INSTALL_MEDIA=ON \
-  -DMYGUI_DONT_USE_OBSOLETE=ON \
-  -DMYGUI_FULL_RPATH=OFF \
+  -DMYGUI_RENDERSYSTEM=3 \
+  -DMYGUI_BUILD_RENDERSYSTEMS=3 \
+  -DMYGUI_USE_SYSTEM_PUGIXML=ON \
+  -DFETCHCONTENT_SOURCE_DIR_UTFCPP=%{_builddir}/mygui-%{version}/utfcpp-4.1.1 \
+  -DMYGUI_BUILD_DOCS=ON \
+  -DMYGUI_BUILD_UNITTESTS=OFF \
+  -DOGRE_CONFIG_DIR=%{_datadir}/OGRE \
   -DCMAKE_SKIP_RPATH=ON \
-  -DCMAKE_BUILD_TYPE=release \
-  -DOGRE_CONFIG_DIR=%{_datadir}/OGRE
+  -DCMAKE_BUILD_TYPE=release
+# -DMYGUI_DONT_USE_OBSOLETE is intentionally off (upstream default): the sole
+# consumer openmw still uses the compat overloads (e.g. the 3-arg
+# ILayerNode::addToRenderItem).
 
 %cmake_build
-
-pushd ../Docs
-  doxygen -s -g Doxyfile 2> /dev/null
-  doxygen Doxyfile
-popd
+cmake --build . --target api-docs
+# the api-docs target writes into the build dir; relocate so %%doc picks it up
+cp -r Docs/html ../Docs/html
 
 %install
 %cmake_install
@@ -242,30 +226,31 @@ EOF
   %suse_update_desktop_file -i $i Development GUIDesigner
 done
 
-# remove unwanted files
-rm -r %{buildroot}%{_datadir}/%{capname}/Media/UnitTests
+# remove unwanted files (UnitTests are already excluded from install by
+# upstream's Media/CMakeLists.txt)
 rm -r %{buildroot}%{_datadir}/%{capname}/Media/Wrapper/WrapperBaseApp
+
+# Common, the Ogre platform and the tools' EditorFramework helper all build
+# static now and have no external consumer (openmw links only MyGUIEngine),
+# so keep the static archives out of the packages
+rm -f %{buildroot}%{_libdir}/*.a
 
 %fdupes -s %{buildroot}
 
-%post -n libMyGUIEngine%{_sover} -p /sbin/ldconfig
-%postun -n libMyGUIEngine%{_sover} -p /sbin/ldconfig
-
-%post -n libMyGUICommon%{_sover} -p /sbin/ldconfig
-%postun -n libMyGUICommon%{_sover} -p /sbin/ldconfig
+%ldconfig_scriptlets -n libMyGUIEngine%{_sover}
 
 %files
 %doc README.md
 %license COPYING.MIT
-%{_libdir}/Plugin_*.so
 %{_datadir}/%{capname}/
 %exclude %{_datadir}/%{capname}/Media/Demos/
 %exclude %{_datadir}/%{capname}/Media/Tools/
 
 %files devel
 %{_includedir}/%{capname}/
-%{_libdir}/lib*.so
+%{_libdir}/libMyGUIEngine.so
 %{_libdir}/pkgconfig/*.pc
+%{_libdir}/cmake/MyGUI/
 
 %files devel-doc
 %doc Docs/html/*
@@ -273,19 +258,20 @@ rm -r %{buildroot}%{_datadir}/%{capname}/Media/Wrapper/WrapperBaseApp
 %files -n libMyGUIEngine%{_sover}
 %{_libdir}/libMyGUIEngine.so.*
 
-%files -n libMyGUICommon%{_sover}
-%{_libdir}/libMyGUICommon.so.*
-
 %files demo
 %{_bindir}/%{name}-Demo_*
 %{_datadir}/%{capname}/Media/Demos/
 
 %files tools
 %{_bindir}/%{name}.sh
+%{_bindir}/FontConverter
 %{_bindir}/FontEditor
 %{_bindir}/ImageEditor
 %{_bindir}/LayoutEditor
 %{_bindir}/SkinEditor
+# The tools' private EditorFramework helper builds shared with an unversioned
+# SONAME upstream, so it ships in the tools package (see %%files tools).
+%{_libdir}/libEditorFramework.so*
 %{_datadir}/%{capname}/Media/Tools/
 %{_datadir}/applications/FontEditor.desktop
 %{_datadir}/applications/ImageEditor.desktop
