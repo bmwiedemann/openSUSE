@@ -52,6 +52,8 @@ Source0:        https://github.com/FreeRDP/FreeRDP/releases/download/%{version}/
 Source1:        https://github.com/FreeRDP/FreeRDP/releases/download/%{version}/%{name}-%{version}.tar.gz.asc
 Source2:        %{name}.keyring
 Source3:        freerdp-rpmlintrc
+# PATCH-FIX-UPSTREAM freerdp-sdl3-event-guard.patch yfjian@suse.com -- fix SDL3 client build with SDL 3.4.x
+Patch0:         freerdp-sdl3-event-guard.patch
 BuildRequires:  chrpath
 BuildRequires:  cmake >= 2.8
 BuildRequires:  cups-devel
@@ -338,6 +340,13 @@ export CXX=g++-12
         -DWITH_XTEST=ON \
         -DWITH_XV=ON \
         -DWITH_ZLIB=ON \
+%dnl WITH_AOM and WITH_DAV1D (AV1 encoder/decoder) and WITH_YUV (libyuv) only
+%dnl matter for the GFX AV1 codec. Since 3.34.0, WITH_AOM and WITH_DAV1D are
+%dnl forced OFF unless WITH_GFX_AV1=ON, and libyuv is only used by the AV1/AV2
+%dnl codec code, so these three flags have no effect in this build. They are
+%dnl kept so that AV1 can be switched on later by adding -DWITH_GFX_AV1=ON.
+%dnl WITH_GFX_AV1 stays off: upstream marks it experimental with an unstable
+%dnl ABI/API, and it only works with FreeRDP based servers.
         -DWITH_AOM=ON \
         -DWITH_DAV1D=ON \
         -DWITH_YUV=ON \

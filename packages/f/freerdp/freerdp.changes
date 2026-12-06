@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Sun Dec  6 08:05:44 UTC 2026 - Yifan Jiang <yfjiang@suse.com>
+
+- Add freerdp-sdl3-event-guard.patch: fix the SDL3 client build
+  with SDL 3.4.x, the SDL_EVENT_WINDOW_SETTINGS_CHANGED,
+  SDL_EVENT_GAMEPAD_CAPSENSE_* and
+  SDL_EVENT_NOTIFICATION_ACTION_INVOKED events are guarded with
+  SDL 3.5.0 instead of 3.4.22 (upstream commit afaa5ee)
+
+-------------------------------------------------------------------
+Fri Dec  4 00:21:24 UTC 2026 - Yifan Jiang <yfjiang@suse.com>
+
+- Add more codec support explaination in the spec
+
+-------------------------------------------------------------------
 Wed Dec  2 08:46:52 UTC 2026 - Yifan Jiang <yfjiang@suse.com>
 
 - Make libfreerdp3-3 require the matching libwinpr3-3 and librdtk0-0

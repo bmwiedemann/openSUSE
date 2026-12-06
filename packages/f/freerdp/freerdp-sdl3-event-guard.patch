@@ -1,0 +1,23 @@
+From afaa5ee40d601be137da26370f5a8340bb5f0a07 Mon Sep 17 00:00:00 2001
+From: Armin Novak <armin.novak@thincast.com>
+Date: Wed, 2 Dec 2026 15:45:36 +0100
+Subject: [PATCH] [client,sdl] guard events with unknown target
+
+use target release 3.5.0 for events with unknown target release.
+---
+ client/SDL/SDL3/sdl_utils.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/client/SDL/SDL3/sdl_utils.cpp b/client/SDL/SDL3/sdl_utils.cpp
+index b61d97971779..9874622fa36f 100644
+--- a/client/SDL/SDL3/sdl_utils.cpp
++++ b/client/SDL/SDL3/sdl_utils.cpp
+@@ -295,7 +295,7 @@ namespace sdl::utils
+ 			EV_CASE_STR(SDL_EVENT_PINCH_UPDATE);
+ 			EV_CASE_STR(SDL_EVENT_PINCH_END);
+ #endif
+-#if SDL_VERSION_ATLEAST(3, 4, 22)
++#if SDL_VERSION_ATLEAST(3, 5, 0)
+ 			EV_CASE_STR(SDL_EVENT_WINDOW_SETTINGS_CHANGED);
+ 			EV_CASE_STR(SDL_EVENT_GAMEPAD_CAPSENSE_TOUCH);
+ 			EV_CASE_STR(SDL_EVENT_GAMEPAD_CAPSENSE_RELEASE);
