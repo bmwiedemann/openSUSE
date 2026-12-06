@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Dec  4 11:16:15 UTC 2026 - Bernhard Voelker <mail@bernhard-voelker.de>
+
+- Rebuild after clisp version mismatch for 'xindy.mem'.
+
+-------------------------------------------------------------------
 Fri Nov  8 16:30:23 UTC 2024 - Jan Engelhardt <jengelh@inai.de>
 
 - Hard-require matching clisp version / force rebuilds
@@ -46,7 +51,6 @@ Fri Jun 22 22:20:53 UTC 2012 - jengelh@inai.de
 - Update to new upstream release 2.4
 * No changelog provided (only moved from 2.4~pre1 to 2.4 anyway)
 
--------------------------------------------------------------------
 Thu Jan 27 15:56:56 UTC 2011 - jengelh@medozas.de
 
 - Change RPM group to one of the known ones

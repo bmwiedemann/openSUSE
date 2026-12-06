@@ -126,4 +126,13 @@
 - Merge xindy-doc back into xindy</comment>
     <requestid>1222871</requestid>
   </revision>
+  <revision rev="16" vrev="4">
+    <srcmd5>93c22b71ceac55a5f993dc7061f539bd</srcmd5>
+    <version>2.5.1</version>
+    <time>1796594918</time>
+    <user>dimstar_suse</user>
+    <comment>- Rebuild after clisp version mismatch for 'xindy.mem'.
+/usr/lib64/clisp-2.49.95+/base/lisp.run: initialization file `/usr/lib64/xindy/xindy.mem' was not created by this version of CLISP runtime (forwarded request 1403016 from berny)</comment>
+    <requestid>1403441</requestid>
+  </revision>
 </revisionlist>

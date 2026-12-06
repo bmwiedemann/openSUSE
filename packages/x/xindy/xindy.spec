@@ -1,7 +1,7 @@
 #
 # spec file for package xindy
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -24,7 +24,7 @@ License:        GPL-2.0-or-later
 Group:          Productivity/Text/Utilities
 URL:            http://xindy.org/
 #DL-URL:	http://ctan.org/tex-archive/indexing/xindy/
-Source:         ftp://ctan.org/tex-archive/indexing/xindy/base/xindy-2.5.1.tar.gz
+Source:         https://ctan.org/tex-archive/indexing/xindy/base/xindy-2.5.1.tar.gz
 Patch1:         fix-FHS.dpatch.diff
 Patch2:         help-option.dpatch.diff
 Patch3:         1000_Unescaped-left-brace-deprecated-in-regexps.diff
