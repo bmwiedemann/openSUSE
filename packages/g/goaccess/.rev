@@ -1012,4 +1012,41 @@
   * Fixed the same log source being processed twice when it was passed more</comment>
     <requestid>1378239</requestid>
   </revision>
+  <revision rev="41" vrev="1">
+    <srcmd5>1949f240355911b76d1196b0540f2d65</srcmd5>
+    <version>1.13</version>
+    <time>1796671778</time>
+    <user>anag_factory</user>
+    <comment>- Update to 1.13:
+  * Added an IP Version panel with IPv4/IPv6 request, visitor, and bandwidth
+    statistics, without requiring a geolocation database.
+  * Added `--include-asn` to limit requests to specified Autonomous System
+    Numbers. It can be repeated, accepts numeric or AS-prefixed values, and
+    requires a GeoIP2 ASN database.
+  * Added Norwegian Bokmål and Norwegian Nynorsk translations.
+  * Added overall comparisons with `--compare-window`, showing changes from the
+    preceding period in the terminal and HTML reports. Comparisons use
+    completed log hours or days, excluding the hour or day in progress. Windows
+    range from one hour to 30 days, with persisted history bounded by the
+    configured limit and comparison totals and chart samples available in JSON
+    output.
+  * Added support for Apache `%{cache-status}e` messages through `%C`,
+    including a separate INVALIDATED cache status.
+  * Applied `--anonymize-ip` before storing host data while preserving distinct
+    visitor counts. Anonymized databases now keep an automatically generated
+    IP_PRIVACY.key, which must be retained with database backups. 
+  * Escaped control characters in CSV fields, including Unicode C1 controls, so
+    they remain visible without being interpreted by terminals.
+  * Fixed a data race on the overall counters when invalid lines are parsed with multiple jobs.
+  * Fixed building outside the source directory when the source tree is
+    read-only by keeping temporary report assets in the build directory.
+  * Fixed GeoIP names being cut in the middle of a UTF-8 character, and invalid
+    UTF-8 from log entries making JSON, HTML, and CSV reports unreadable by
+    strict parsers.
+  * Fixed geolocation city entries being merged across countries, including
+    missing cities labeled &quot;N/A City&quot; and cities sharing the same name.
+  * Fixed JSON field paths when parsing nested objects, arrays, and member names containing dots.
+  * Fixed log lines being dropped, or parsing hanging, when a parsing thread</comment>
+    <requestid>1403580</requestid>
+  </revision>
 </revisionlist>
