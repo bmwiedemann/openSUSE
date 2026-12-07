@@ -1772,4 +1772,14 @@ Index: vte-0.84.1.tar.xz
 Binary file vte-0.84.1.tar.xz (revision 176) deleted</comment>
     <requestid>1400242</requestid>
   </revision>
+  <revision rev="178" vrev="1">
+    <srcmd5>d84bf2c78d44000b1482e3946e7c7d51</srcmd5>
+    <version>0.84.3</version>
+    <time>1796654973</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.84.3:
+  * build: Post release version bump
+  * ci: Update</comment>
+    <requestid>1403238</requestid>
+  </revision>
 </revisionlist>
