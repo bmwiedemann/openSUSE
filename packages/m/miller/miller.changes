@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Sun Nov 29 23:20:56 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
+
+- Update to version 6.23.1+git20261128.4d17679b3:
+  * release.sh: upload tarball sha256, clean up local copies, refresh index (#2337)
+  * Stop CSV and TSV input after downstream cancellation (#2335)
+  * Prepare 6.23.1 release
+  * Merge commit from fork
+  * docs: clarify English-only datetime names and fixed formats (#2333)
+  * Run non-windows regression cases on non-Windows platforms (#2332)
+  * Add SECURITY.md with private vulnerability reporting instructions (#2331)
+  * Add `unsparsify --from-header` to fill ragged short rows from the input header (#2308)
+  * fix(strptime): avoid slice panics on short input and validate literal after %e (#2330)
+  * Keep document key order for YAML input (#2328) (#2329)
+  * fix: super minor typo (#2315)
+  * Bump go.yaml.in/yaml/v3 from 3.0.5 to 3.0.6 (#2324)
+  * Bump the codeql-action group with 3 updates (#2325)
+  * Bump github.com/klauspost/compress from 1.20.4 to 1.20.5 (#2326)
+
+-------------------------------------------------------------------
 Mon Nov 23 00:13:26 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
 
 - Update to version 6.23.0+git20261122.3c59ceefe:
