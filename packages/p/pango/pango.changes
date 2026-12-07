@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Fri Dec  4 20:53:40 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.58.3:
+  * Bugs fixed:
+    + Build fails with clang 23: -Werror=unused-but-set-variable now includes
+      -Wunused-but-set-global
+    + (AISLE-2026-0117-00021) Unvalidated attribute byte ranges can drive
+      out-of-bounds log attribute writes
+    + (AISLE-2026-0117-00017) Letter-spacing attributes can overflow the fixed
+      HarfBuzz feature buffer during shaping
+    + Text drawn with a foreground-alpha attribute through PangoCairo in a
+      GtkDrawingArea makes GtkLabels in other windows render blank
+    + PangoRenderComponent has same bit used twice
+    + Pango_parse_stretch() reads uninitialised width when parsing fails
+    + Update expected test results
+    + Don't build fribidi docs in ci
+    + Stop using G_GNUC_CONST in _get_type functions
+    + Layout: Use romn baseline horizontally
+    + Pin subprojects
+    + Build: Pull in fontconfig dep fixes
+    + Attributes: Describe AttrIterator copy and free functions
+    + More alpha trouble
+    + Layout: avoid repeated work when wrapping large layouts
+- Update version dependencies according to meson.build.
+
+-------------------------------------------------------------------
 Wed Aug  5 22:25:57 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 1.58.2:

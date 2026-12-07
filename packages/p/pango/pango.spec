@@ -17,7 +17,7 @@
 
 
 Name:           pango
-Version:        1.58.2
+Version:        1.58.3
 Release:        0
 Summary:        Library for Layout and Rendering of Text
 License:        LGPL-2.1-or-later
@@ -30,13 +30,13 @@ Source99:       baselibs.conf
 BuildRequires:  c++_compiler
 BuildRequires:  meson >= 1.2.0
 BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(cairo) >= 1.18
-BuildRequires:  pkgconfig(fontconfig) >= 2.17
+BuildRequires:  pkgconfig(cairo) >= 1.18.0
+BuildRequires:  pkgconfig(fontconfig) >= 2.17.0
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(fribidi) >= 1.0.6
 BuildRequires:  pkgconfig(glib-2.0) >= 2.88
 BuildRequires:  pkgconfig(gobject-2.0) >= 2.88
-BuildRequires:  pkgconfig(gobject-introspection-1.0)
+BuildRequires:  pkgconfig(gobject-introspection-1.0) >= 1.83.2
 BuildRequires:  pkgconfig(harfbuzz) >= 11.0.0
 BuildRequires:  pkgconfig(libthai) >= 0.1.9
 BuildRequires:  pkgconfig(xft) >= 2.0.0
