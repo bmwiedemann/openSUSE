@@ -64,4 +64,13 @@
   Bump circl to 1.6.3</comment>
     <requestid>1358271</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>0492096341228de72665237b9bf43958</srcmd5>
+    <version>1.2.0</version>
+    <time>1796671780</time>
+    <user>anag_factory</user>
+    <comment>- Update to 1.2.0:
+  * Post-quantum cryptography (PQC) algorithms #11</comment>
+    <requestid>1403603</requestid>
+  </revision>
 </revisionlist>
