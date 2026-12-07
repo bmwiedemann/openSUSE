@@ -29,18 +29,18 @@
 %endif
 
 Name:           libseccomp%namesuf
-Summary:        A Seccomp (mode 2) helper library
-Group:          Development/Libraries/C and C++
-Version:        2.6.1
+Version:        2.6.2
 Release:        0
 License:        LGPL-2.1-only
+Summary:        A Seccomp (mode 2) helper library
+Group:          Development/Libraries/C and C++
 URL:            https://github.com/seccomp/libseccomp
 Source:         https://github.com/seccomp/libseccomp/releases/download/v%version/libseccomp-%version.tar.gz
 Source2:        https://github.com/seccomp/libseccomp/releases/download/v%version/libseccomp-%version.tar.gz.asc
 Source3:        %pname.keyring
 Source99:       baselibs.conf
-Patch0:         python-pip-packages.patch
-Patch1:         make-python-build.patch
+Patch1:         python-pip-packages.patch
+Patch2:         make-python-build.patch
 Patch3:         modernize-python-build.patch
 BuildRequires:  autoconf
 BuildRequires:  automake >= 1.11
@@ -190,6 +190,7 @@ export LD_LIBRARY_PATH="$PWD/src/.libs"
 %_mandir/man1/scmp_sys_resolver.1%{?ext_man}
 
 %else
+
 %files %{python_files seccomp}
 %python_sitearch/seccomp*.so
 %python_sitearch/seccomp-%{version}*-info

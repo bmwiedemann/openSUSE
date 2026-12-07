@@ -397,4 +397,12 @@
 - replace deprecated 'setup.py install' with PEP 517 wheel install</comment>
     <requestid>1374322</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>c1bc2f387d92dec6bda2afcef6edc71a</srcmd5>
+    <version>2.6.2</version>
+    <time>1796654967</time>
+    <user>anag_factory</user>
+    <comment>- Update to release 2.6.2</comment>
+    <requestid>1403417</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sun Dec  6 10:34:29 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2.6.2
+  * Fixed issue where incorrect accumulator reloads can lead to
+    erroneous actions. [GHSA-35x7-vh54-jvqf]
+  * Fixed issue where libseccomp can enter an infinite loop during
+    the adding of rules with complex arguments.
+    [GHSA-qxh5-4cq9-6mjx]
+  * Fixed issue where libseccomp generates erroneous BPF where the
+    syscall number is not loaded prior to comparing against it.
+    [GHSA-q75f-27j4-2h7j]
+  * Fixed issue where libseccomp can crash when
+    seccomp_transaction_reject() is called without a preceding
+    seccomp_transaction_start(). [GHSA-84vx-jqqr-h4f2]
+
+-------------------------------------------------------------------
 Thu Aug 27 12:49:02 UTC 2026 - Matej Cepl <mcepl@suse.com>
 
 - `python` build should not install non-Python files.
