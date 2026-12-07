@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Mon Dec  7 12:45:51 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 4.12.2
+  * Fix wrong results when the character table of a group orders
+    its conjugacy classes differently from the group, or `Irr` does
+    not start with the trivial character, as with the CCTab
+    package. This affected `WedderburnDecomposition`,
+    `SimpleAlgebraByCharacter`, `GaloisRepsOfCharacters`,
+    `DefectGroupsOfPBlock` and `LocalIndicesOfCyclotomicAlgebra`.
+
+-------------------------------------------------------------------
 Tue Aug 18 10:39:29 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 4.12.1
