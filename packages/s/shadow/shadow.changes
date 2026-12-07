@@ -329,7 +329,7 @@ Thu Mar 20 06:48:16 UTC 2025 - Michael Vetter <mvetter@suse.com>
 - Update to 4.17.4:
   * Revert "lib/, src/: Use local time for human-readable dates"
   * lib/getdate.y: Ignore time-zone information and use UTC
-  * src/chfn.c: Partially revert "lib/, src/: Use strsep(3) instead of its pattern"
+  * src/chfn.c: Partially revert "lib/, src/: Use strsep(3) instead of its pattern" (bsc#1290614)
   * src/chfn.c: Use stpsep() instead of its pattern
   * src/chfn.c: Add local variable to refer to the separated field
   * src/chfn.c: copy_field(): Rename local variable

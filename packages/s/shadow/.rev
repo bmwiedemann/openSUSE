@@ -1490,4 +1490,12 @@
     <comment>  * new[ug]idmap(1) (bsc#1290538, CVE-2026-135901)</comment>
     <requestid>1400539</requestid>
   </revision>
+  <revision rev="94" vrev="3">
+    <srcmd5>2f65319d666cee344c8b3d54444c5d98</srcmd5>
+    <version>4.20.4</version>
+    <time>1796654965</time>
+    <user>anag_factory</user>
+    <comment>  * src/chfn.c: Partially revert &quot;lib/, src/: Use strsep(3) instead of its pattern&quot; (bsc#1290614)</comment>
+    <requestid>1403605</requestid>
+  </revision>
 </revisionlist>
