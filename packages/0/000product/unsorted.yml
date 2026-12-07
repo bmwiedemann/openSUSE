@@ -3433,6 +3433,7 @@ unsorted:
   - distcc-server 
   - distribution-gpg-keys 
   - distribution-logos-openSUSE 
+  - distribution-logos-openSUSE-Aeon 
   - distribution-logos-openSUSE-Kubic 
   - distribution-logos-openSUSE-Slowroll 
   - distribution-registry 
@@ -11070,8 +11071,7 @@ unsorted:
   - libMagickWand-7_Q16HDRI10-32bit 
   - libMpvQt4 
   - libMrm4 
-  - libMyGUICommon3_4_3 
-  - libMyGUIEngine3_4_3 
+  - libMyGUIEngine3_5_3 
   - libOIS-devel 
   - libOIS1_6_0 
   - libOPNMIDI1 
@@ -13877,7 +13877,7 @@ unsorted:
   - libhydrogen-core-devel 
   - libhyphen0-32bit 
   - libhyprcursor0 
-  - libhyprgraphics6 
+  - libhyprgraphics7 
   - libhyprlang2 
   - libhyprtoolkit7 
   - libhyprutils13 
@@ -15356,7 +15356,7 @@ unsorted:
   - libprimecount-devel 
   - libprimecount9 
   - libprimesieve-devel 
-  - libprimesieve12 
+  - libprimesieve13 
   - libprofiler0 
   - libproj25 
   - libprojectM3 
@@ -17157,6 +17157,7 @@ unsorted:
   - libxcrypt-devel-static 
   - libxcvt 
   - libxcvt-devel 
+  - libxdelta3-3 
   - libxdg-basedir-devel 
   - libxdg-basedir1 
   - libxdigest0 
