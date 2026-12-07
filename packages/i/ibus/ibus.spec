@@ -85,6 +85,7 @@ BuildRequires:  libtool
 BuildRequires:  pkgconfig
 BuildRequires:  python3-dbus-python-devel
 BuildRequires:  python3-gobject-devel
+BuildRequires:  setxkbmap
 BuildRequires:  unicode-ucd
 BuildRequires:  pkgconfig(dbus-glib-1)
 BuildRequires:  pkgconfig(dconf) >= 0.7.5
@@ -94,6 +95,7 @@ BuildRequires:  pkgconfig(python3)
 # copy_deep method is supported since 0.31.1
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  x11-tools
+BuildRequires:  xvfb-run
 BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(vapigen)
 BuildRequires:  pkgconfig(xkbcommon)
@@ -254,6 +256,20 @@ cp -r %{SOURCE11} .
 
 # non-parallel to have reproducible results in spite of non-deterministic build scripts https://github.com/ibus/ibus/issues/2272
 make
+
+%if ! 0%{?with_gtk4}
+%check
+# ibus-compose needs a display and a window manager (upstream 'wm'
+# test dependency), skipped like in the Fedora build.
+# ibus-share needs a valid machine-id, which the build VM does not have.
+skip="ibus-compose ibus-share"
+%ifarch %{ix86}
+# test-deserialize.py segfaults on i586 in GLib.Variant.__del__ after a
+# g_atomic_ref_count_dec assertion. It passes on x86_64.
+skip="$skip test-deserialize.py"
+%endif
+xvfb-run -a make check DISABLE_GUI_TESTS="$skip"
+%endif
 
 %install
 %make_install

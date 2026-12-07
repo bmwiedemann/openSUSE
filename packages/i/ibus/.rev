@@ -1261,4 +1261,12 @@ This update also contains a patch for usability improvement for 13.1. (forwarded
     <comment>1</comment>
     <requestid>1401456</requestid>
   </revision>
+  <revision rev="142" vrev="2">
+    <srcmd5>bcaf9b5ad5d810e384b8e183a65f1dcf</srcmd5>
+    <version>1.5.35</version>
+    <time>1796654973</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1403279</requestid>
+  </revision>
 </revisionlist>

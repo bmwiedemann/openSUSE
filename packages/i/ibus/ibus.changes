@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Nov 30 18:07:11 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream unit tests in %check (make check under
+  xvfb-run). Skip ibus-compose (needs a window manager),
+  ibus-share (the build VM has no valid machine-id) and, on
+  i586 only, test-deserialize.py (segfaults on i586). Add
+  BuildRequires setxkbmap and xvfb-run.
+
+-------------------------------------------------------------------
 Sun Nov 29 09:19:34 UTC 2026 - Cliff Zhao <qzhao@suse.com>
 
 - Update version to 1.5.35:
