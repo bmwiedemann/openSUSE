@@ -283,4 +283,13 @@ Redis 8.0.0 supported atomic HGETDEL, HGETEX and HSETEX, and AGPL-3.0-only licen
     <comment>8.12.0</comment>
     <requestid>1400540</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>3698f51dee5247fb8de7debea4938748</srcmd5>
+    <version>8.12.1</version>
+    <time>1796654968</time>
+    <user>anag_factory</user>
+    <comment>- Updated redis to 8.12.1
+  * https://github.com/redis/redis/releases/tag/8.12.1</comment>
+    <requestid>1403110</requestid>
+  </revision>
 </revisionlist>
