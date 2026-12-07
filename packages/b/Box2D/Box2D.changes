@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec  1 18:18:45 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: build the static test binary
+  against the enkiTS 1.12 tarball and run it in %check. Tests were
+  disabled in 2021 because doctest did not build with glibc 2.34
+  (boo#1189082); 3.x no longer uses doctest. On 32-bit x86 the test
+  build uses SSE math for the determinism tests.
+
+-------------------------------------------------------------------
 Wed Oct 21 16:55:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Fix i586 build: enable SSE/SSE2 on 32-bit x86, the 3.x sources

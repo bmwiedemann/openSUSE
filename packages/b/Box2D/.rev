@@ -116,4 +116,12 @@ It's a necessary dependency for qml-box2d and thus newer gcompris-qt</comment>
 </comment>
     <requestid>1387088</requestid>
   </revision>
+  <revision rev="7" vrev="2">
+    <srcmd5>0519c665390c08bd02683bf4c8d9ba3c</srcmd5>
+    <version>3.1.1</version>
+    <time>1796654974</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1403281</requestid>
+  </revision>
 </revisionlist>
