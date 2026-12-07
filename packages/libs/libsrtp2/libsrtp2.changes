@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec  6 10:24:44 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2.8.3
+  * Reject cryptex with RFC 6904 header encryption in AEAD
+    unprotect.
+
+-------------------------------------------------------------------
 Fri Nov 20 15:27:29 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.8.2
