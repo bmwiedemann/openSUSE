@@ -23,7 +23,7 @@
 
 %define rname kirigami-addons
 Name:           kirigami-addons6
-Version:        1.16.1
+Version:        1.16.2
 Release:        0
 Summary:        Add-ons for the Kirigami framework
 License:        LGPL-3.0-only

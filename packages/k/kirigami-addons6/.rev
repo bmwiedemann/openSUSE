@@ -145,4 +145,15 @@
   https://carlschwan.eu/2026/11/06/kirigami-addons-1.16.1/</comment>
     <requestid>1396072</requestid>
   </revision>
+  <revision rev="19" vrev="1">
+    <srcmd5>411aab9207ccda352efb3531129dc50d</srcmd5>
+    <version>1.16.2</version>
+    <time>1796654971</time>
+    <user>anag_factory</user>
+    <comment>- Update to 1.16.2 
+  * https://carlschwan.eu/2026/12/04/kirigami-addons-1.16.2/
+  * Like the previous release, this release mainly includes
+    small bugfixes and some visual polish. (forwarded request 1403209 from Kieltux)</comment>
+    <requestid>1403226</requestid>
+  </revision>
 </revisionlist>
