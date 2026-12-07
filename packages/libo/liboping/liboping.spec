@@ -121,7 +121,16 @@ sed -i 's/-${am__api_version}//g' configure
 aclocal && automake
 %configure \
     --with-perl-bindings="INSTALLDIRS=vendor"
+%if 0%{?suse_version} > 1500
+%make_build -C src
+%endif
 %make_build -C bindings perl/Makefile
+%if 0%{?suse_version} > 1500
+# MakeMaker records the build tree in RPATH, which packaging checks reject.
+grep -q 'LD_RUN_PATH="$(LD_RUN_PATH)"' bindings/perl/Makefile || {
+    echo "no LD_RUN_PATH link prefix in bindings/perl/Makefile"; exit 1; }
+sed -i 's|LD_RUN_PATH="$(LD_RUN_PATH)" ||' bindings/perl/Makefile
+%endif
 
 %make_build
 
@@ -133,6 +142,11 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %perl_process_packlist
 
 rm -f "%{buildroot}%{_localstatedir}/adm/perl-modules/%{name}"
+
+%check
+%if 0%{?suse_version} > 1500
+LD_LIBRARY_PATH=../../src/.libs make -C bindings/perl test
+%endif
 
 %post   -n liboping%{soname} -p /sbin/ldconfig
 %postun -n liboping%{soname} -p /sbin/ldconfig

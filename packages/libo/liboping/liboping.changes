@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec  2 01:07:22 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream Perl binding tests (bindings/perl) in %check
+  with LD_LIBRARY_PATH pointing at the built library.
+- Build liboping before the Perl binding so it links against the
+  library instead of shipping unresolved symbols.
+
+-------------------------------------------------------------------
 Thu Feb 29 18:37:20 UTC 2024 - pgajdos@suse.com
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated
