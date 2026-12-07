@@ -17,7 +17,7 @@
 
 
 Name:           gap-orb
-Version:        5.1.0
+Version:        5.1.1
 Release:        0
 Summary:        GAP: Methods to enumerate Orbits
 License:        GPL-3.0-or-later

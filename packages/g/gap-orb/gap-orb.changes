@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec  7 12:48:54 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 5.1.1
+  * Warn about deep Schreier trees only on failure, and only on
+    InfoOrb level 2.
+
+-------------------------------------------------------------------
 Tue Mar 31 20:46:50 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 5.1.0
