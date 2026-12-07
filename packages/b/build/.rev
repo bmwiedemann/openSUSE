@@ -2160,4 +2160,41 @@ Changes:
 - Pass BUILD_BUILDTIME to the vm</comment>
     <requestid>1384289</requestid>
   </revision>
+  <revision rev="187" vrev="1">
+    <srcmd5>dd394ca556ad54c98ea1ed1fb43b7ae2</srcmd5>
+    <version>20261204</version>
+    <time>1796654970</time>
+    <user>anag_factory</user>
+    <comment>- runservices: add --help and reject unknown options
+- download_assets:
+  * add --bundle option
+  * add --createarchive option
+  * also update dir assets that are already present
+- build-recipe-docker: ignore obscpio files when preparing the webcache
+- Prefix warnings with &quot;warning: &quot;
+- Fix tar --sort option test
+- Allow slashes in the tag part of the url (i.e. the fragment)
+- sbom: raise cyclone DX version to 1.6
+
+- ccache: fix caching when tooling calls ccache itself
+- chroot: set the max data size as soft limit
+- Add BuildFlags: rpm-installtime for reproducible rpmdb
+- obs-docker-support: clean old repository data of our obs_repository
+- generate_sbom:
+  * add support for package dependencies
+  * support filelist generation for --product and --rpmmd
+  * cummulate CONTAINS relations for spdx3
+  * generate a pseudo package for installation repositories
+  * use 'install' as package purpose for --rpmmd
+  * pass the vcs and disturl via the rootpkg
+- obs-docker-support: remove the Index.db datebase if it did not exist before
+- general refactoring of code
+
+- SBOM:
+  * fix SPDXv3 format
+  * export VCS and DISTURL also to SBOMs of kiwi and docker builds
+
+- SBOM:</comment>
+    <requestid>1403212</requestid>
+  </revision>
 </revisionlist>

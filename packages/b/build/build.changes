@@ -1,4 +1,50 @@
 -------------------------------------------------------------------
+Fri Dec  4 08:46:13 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- runservices: add --help and reject unknown options
+- download_assets:
+  * add --bundle option
+  * add --createarchive option
+  * also update dir assets that are already present
+- build-recipe-docker: ignore obscpio files when preparing the webcache
+- Prefix warnings with "warning: "
+- Fix tar --sort option test
+- Allow slashes in the tag part of the url (i.e. the fragment)
+- sbom: raise cyclone DX version to 1.6
+
+-------------------------------------------------------------------
+Wed Oct 14 12:35:58 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- ccache: fix caching when tooling calls ccache itself
+- chroot: set the max data size as soft limit
+- Add BuildFlags: rpm-installtime for reproducible rpmdb
+- obs-docker-support: clean old repository data of our obs_repository
+- generate_sbom:
+  * add support for package dependencies
+  * support filelist generation for --product and --rpmmd
+  * cummulate CONTAINS relations for spdx3
+  * generate a pseudo package for installation repositories
+  * use 'install' as package purpose for --rpmmd
+  * pass the vcs and disturl via the rootpkg
+- obs-docker-support: remove the Index.db datebase if it did not exist before
+- general refactoring of code
+
+-------------------------------------------------------------------
+Thu Sep 10 09:46:56 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- SBOM:
+  * fix SPDXv3 format
+  * export VCS and DISTURL also to SBOMs of kiwi and docker builds
+
+-------------------------------------------------------------------
+Tue Sep  8 08:53:23 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- SBOM:
+  * Allow to create reduced SBOM of containers via 
+    #!SbomNoFilesGeneration
+  * --no-pretty switch for stripping whitespace
+
+-------------------------------------------------------------------
 Tue Sep  1 08:56:40 UTC 2026 - Adrian Schröter <adrian@suse.de>
 
 - generate_sbom:

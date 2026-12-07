@@ -1,5 +1,5 @@
 pkgname=build
-pkgver=20260901
+pkgver=20261204
 pkgrel=0
 pkgdesc="Build packages in a reproducible way"
 arch=('i686' 'x86_64')
