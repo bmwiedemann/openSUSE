@@ -18,7 +18,7 @@
 
 Name:           spandsp
 %define lname	libspandsp4
-Version:        3.1.1
+Version:        3.1.2
 Release:        0
 Summary:        A DSP library for Telephony and SoftFAX
 License:        GPL-2.0-only AND LGPL-2.1-only
