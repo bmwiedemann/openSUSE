@@ -742,4 +742,14 @@ CVE-2026-47783, [bsc#1265873], CVE-2026-47784, [bsc#1265881]</comment>
 - update to 1.6.44: [bsc#1270716]</comment>
     <requestid>1369291</requestid>
   </revision>
+  <revision rev="77" vrev="1">
+    <srcmd5>5707e7501fa63a7f58c2c34cc6ad6c38</srcmd5>
+    <version>1.6.46</version>
+    <time>1796654969</time>
+    <user>anag_factory</user>
+    <comment>Forwarded request #1403102 from pgajdos
+
+update to 1.6.46</comment>
+    <requestid>1403165</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Fri Dec  4 13:15:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- update to 1.6.46:
+  * proto: incr on all-space value leaks old mem
+  * proto: close conn on invalid set lengths
+  * crawler: fix accidental multiple crawler threads
+  * tls: restrict session resumption contexts
+  * proto: fix cases where binkeys are unescaped
+  * core: restrict protocols more when auth is in use
+  * tls: use noref method for peer cert
+  * proxy: mutator combine step
+  * proxy: rctx:tls_peer_ext(nid)
+
+-------------------------------------------------------------------
 Mon Aug  3 13:22:24 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - update to 1.6.45:
