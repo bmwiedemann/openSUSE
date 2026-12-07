@@ -42,7 +42,7 @@ selected words, if any, to standard output.
     || (0%{?rhel_version} > 600)
 %make_build
 %else
-make %{?_smp_mflags}
+%make_build
 %endif
 
 %package tests
@@ -52,7 +52,7 @@ Requires:       smenu
 BuildArch:      noarch
 
 %description tests
-This packages contains some scripts and a number of tests to check the
+This package contains some scripts and a number of tests to check the
 %{name} tool.
 
 %install
@@ -66,13 +66,9 @@ make install DESTDIR="%{?buildroot}"
 %doc tests
 
 %files
-%attr(0755,root,root) %{_bindir}/*
-%if 0%{?sle_version} < 120300
-%doc COPYRIGHT
-%else
 %license COPYRIGHT
-%endif
+%{_bindir}/smenu
 %doc examples README.rst FAQ
-%{_mandir}/man1/*
+%{_mandir}/man1/smenu.1%{?ext_man}
 
 %changelog
