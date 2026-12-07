@@ -1362,4 +1362,15 @@ goes in line with 946250</comment>
     <comment>- Update to release 2.13.2</comment>
     <requestid>1396912</requestid>
   </revision>
+  <revision rev="156" vrev="2">
+    <srcmd5>03e276084ff09a203d30b79670d55b1f</srcmd5>
+    <version>2.13.2</version>
+    <time>1796654975</time>
+    <user>anag_factory</user>
+    <comment>- Backport upstream patch to use systemctl to signal SSSD on log
+  rotation on systemd systems; (bsc#1246537); Rename patch
+  logrotate.patch to
+  0017-LOG-Use-systemctl-to-signal-SSSD-on-log-rotation.patch</comment>
+    <requestid>1403316</requestid>
+  </revision>
 </revisionlist>

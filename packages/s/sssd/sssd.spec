@@ -35,8 +35,8 @@ Patch11:        krb-noversion.diff
 Patch12:        harden_sssd-ifp.service.patch
 Patch13:        harden_sssd-kcm.service.patch
 Patch14:        symvers.patch
-Patch15:        logrotate.patch
 Patch16:        0016-UsrEtc.patch
+Patch17:        0017-LOG-Use-systemctl-to-signal-SSSD-on-log-rotation.patch
 BuildRequires:  autoconf >= 2.59
 BuildRequires:  automake
 BuildRequires:  bc

@@ -1,0 +1,111 @@
+From aaf8b0be0fb5e5ce101b9436c2611a9e84a4c498 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Alejandro=20L=C3=B3pez?= <allopez@redhat.com>
+Date: Fri, 13 Nov 2026 17:52:15 +0100
+Subject: [PATCH] LOG: Use systemctl to signal SSSD on log rotation on systemd
+ systems.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+On systemd systems the logrotate postrotate script now runs
+
+    systemctl kill --signal=HUP --kill-whom=main \
+        sssd.service sssd-kcm.service
+
+instead of signaling the monitor via its PID file and sssd_kcm by
+process name. Both variants are kept in the script and selected at
+runtime by a SYSTEMD flag, whose value is substituted at build time
+from the HAVE_SYSTEMD_UNIT conditional in Makefile.am.
+
+As the file was generated both by config.status and by the
+replace_script rule, it has been dropped from AC_CONFIG_FILES so that
+the Makefile rule is the only generator, and logrotate.in added to
+EXTRA_DIST. As a side effect @pidpath@ is now fully expanded.
+
+:fixes: bz#2372533 - Use `systemctl kill` in logrotate postrotate script
+
+Assisted-By: Claude Code (Opus 5)
+Reviewed-by: Jakub Vávra <jvavra@redhat.com>
+---
+ Makefile.am               |  8 +++++++-
+ configure.ac              |  1 -
+ src/examples/logrotate.in | 12 ++++++++++--
+ 3 files changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/Makefile.am b/Makefile.am
+index 4b88893da..a2c84ea4b 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -99,6 +99,9 @@ if HAVE_SYSTEMD_UNIT
+ ifp_dbus_exec_comment = \# If system is configured to use systemd ifp service ("SystemdService=") then "Exec=" and "User=" options are not used
+ ifp_dbus_exec_cmd = $(sssdlibexecdir)/sssd_ifp --socket-activated
+ ifp_systemdservice = SystemdService=sssd-ifp.service
++# Let the logrotate postrotate script ask systemd to deliver SIGHUP, this way
++# the PID file isn't required and 'sssd_kcm' isn't signaled by name.
++logrotate_systemd = yes
+ # SSSD requires a configuration file (either /etc/sssd/sssd.conf,
+ # or some snippet under /etc/sssd/sssd.conf.d/) to be present.
+ if HAVE_VENDORDIR
+@@ -129,6 +132,7 @@ else
+ ifp_dbus_exec_comment = \# "sss_signal" is used to force SSSD monitor to trigger "sssd_ifp" reconnection to dbus
+ ifp_dbus_exec_cmd = $(sssdlibexecdir)/sss_signal
+ ifp_systemdservice =
++logrotate_systemd = no
+ endif # HAVE_SYSTEMD_UNIT
+ 
+ secdbpath = @secdbpath@
+@@ -5346,7 +5350,8 @@ edit_cmd = $(SED) \
+         -e 's|@sssdconfdir[@]|$(sssdconfdir)|g' \
+         -e 's|@secdbpath[@]|$(secdbpath)|g' \
+         -e 's|@dbpath[@]|$(dbpath)|g' \
+-        -e 's|@gpocachepath[@]|$(gpocachepath)|g'
++        -e 's|@gpocachepath[@]|$(gpocachepath)|g' \
++        -e 's|@logrotate_systemd[@]|$(logrotate_systemd)|g'
+ 
+ replace_script = \
+     @rm -f $@ $@.tmp; \
+@@ -5356,6 +5361,7 @@ replace_script = \
+     mv $@.tmp $@
+ 
+ EXTRA_DIST += \
++    src/examples/logrotate.in \
+     src/sysv/systemd/sssd.service.in \
+     src/sysv/systemd/sssd-nss.socket.in \
+     src/sysv/systemd/sssd-nss.service.in \
+diff --git a/configure.ac b/configure.ac
+index 1a98150f3..c74b19279 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -579,7 +579,6 @@ AC_CONFIG_FILES([Makefile contrib/sssd.spec src/examples/rwtab src/doxy.config
+                  contrib/sssd-pcsc.rules contrib/90-sssd-token-access.rules
+                  contrib/sssd-realmd.rules
+                  contrib/sssd-tmpfiles.conf
+-                 src/examples/logrotate
+                  src/sysv/sssd src/sysv/gentoo/sssd src/sysv/gentoo/sssd-kcm
+                  po/Makefile.in src/man/Makefile src/tests/cwrap/Makefile
+                  src/tests/test_CA/Makefile
+diff --git a/src/examples/logrotate.in b/src/examples/logrotate.in
+index d4352c4e3..e74d2e44a 100644
+--- a/src/examples/logrotate.in
++++ b/src/examples/logrotate.in
+@@ -8,7 +8,15 @@
+     delaycompress
+     su @SSSD_USER@ @SSSD_USER@
+     postrotate
+-        /bin/kill -HUP `cat @pidpath@/sssd.pid 2>/dev/null` 2> /dev/null || true
+-        /bin/pkill -HUP sssd_kcm 2> /dev/null || true
++        # A generic postrotate script that can be used with and without systemd.
++        # The decision whether systemd is supported is made at build time and
++        # hardcoded in the installed script.
++        SYSTEMD="@logrotate_systemd@"
++        if [ "$SYSTEMD" = "yes" ]; then
++            systemctl kill --signal=HUP --kill-whom=main sssd.service sssd-kcm.service 2>/dev/null || true
++        else
++            kill -HUP $(cat @pidpath@/sssd.pid 2>/dev/null) 2> /dev/null || true
++            pkill -HUP sssd_kcm 2> /dev/null || true
++        fi
+     endscript
+ }
+-- 
+2.56.1
+

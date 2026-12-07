@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec  4 15:26:20 UTC 2026 - Samuel Cabrero <scabrero@suse.de>
+
+- Backport upstream patch to use systemctl to signal SSSD on log
+  rotation on systemd systems; (bsc#1246537); Rename patch
+  logrotate.patch to
+  0017-LOG-Use-systemctl-to-signal-SSSD-on-log-rotation.patch
+
+-------------------------------------------------------------------
 Mon Nov  9 13:01:18 UTC 2026 - Samuel Cabrero <scabrero@suse.de>
 
 - Update to release 2.13.2
