@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Dec  7 11:18:33 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- update to version 20261115:
+  * Update LDP man-pages to 6.18 and various translation updates.
+  * Add translations for wsdd and sysstat.
+  * Update rsync manual pages.
+  * Drop fdutils as it was removed upstream.
+  * Various formatting and typo fixes.
+
+-------------------------------------------------------------------
 Sat Aug 22 20:36:06 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to version 20260815:

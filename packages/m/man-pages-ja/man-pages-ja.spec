@@ -17,7 +17,7 @@
 
 
 Name:           man-pages-ja
-Version:        20260815
+Version:        20261115
 Release:        0
 Summary:        LDP Manual Pages (Japanese)
 License:        Apache-2.0 AND BSD-3-Clause AND BSD-4-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND GFDL-1.1-only AND GFDL-1.2-only AND GFDL-1.3-only
@@ -126,7 +126,6 @@ for dir in \
     e2fsprogs \
     eject \
     expect \
-    fdutils \
     fetchmail \
     file \
     flex \
@@ -168,12 +167,14 @@ for dir in \
     reiserfsprogs \
     rp-pppoe \
     rpm \
+    rsync \
     rssh \
     sendmail \
     setserial \
     smartmontools \
     sudo \
     sysklogd \
+    sysstat \
     tcp_wrappers \
     tcpdump \
     tcsh \
@@ -181,6 +182,7 @@ for dir in \
     util-linux \
     uudeview \
     vsftpd \
+    wsdd \
     wu-ftpd \
     xinetd \
     yp-tools \
