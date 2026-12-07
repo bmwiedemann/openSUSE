@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sun Dec  6 10:23:16 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2026.5
+  * Added options to generate NonSemantic.Shader.DebugInfo.100
+    debug info. glslc: -gV, or -gVS to also embed the shader source.
+  * C API: The shaderc_result_get_* functions now accept a null
+    result, as returned when allocation fails.
+  * Fix crash when given invalid SPIR-V assembly text.
+  * Harden against malformed or oversized input.
+
+-------------------------------------------------------------------
+Wed Dec  2 03:32:24 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: build them with CMake and run
+  them with %ctest. Add the gmock, gtest and spirv-tools build
+  requirements the test suite needs.
+- Provide the shaderc, spirv-tools and glslang versions in the
+  glslc --version output, as the tests expect.
+- Fix the output file name for an input without a known shader
+  extension when the path contains a dot in a directory name.
+- Add 0002-Tests-with-system-third-party-libs.patch,
+  0003-glslc-Fix-object-file-name-for-extensionless-input.patch
+
+-------------------------------------------------------------------
 Tue Sep 15 11:33:41 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2026.4

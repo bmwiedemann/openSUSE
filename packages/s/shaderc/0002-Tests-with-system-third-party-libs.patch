@@ -1,0 +1,63 @@
+--- a/cmake/utils.cmake
++++ b/cmake/utils.cmake
+@@ -18,7 +18,7 @@
+   target_include_directories(${TARGET} PRIVATE
+     ${gmock_SOURCE_DIR}/include
+     ${gtest_SOURCE_DIR}/include)
+-  target_link_libraries(${TARGET} PRIVATE gmock gtest_main)
++  target_link_libraries(${TARGET} PRIVATE gmock gtest gtest_main)
+ endfunction(shaderc_use_gmock)
+ 
+ function(shaderc_default_c_compile_options TARGET)
+--- a/glslc/test/CMakeLists.txt
++++ b/glslc/test/CMakeLists.txt
+@@ -24,6 +24,7 @@
+   # These tests use the glslc executable, so they can only run if
+   # glslc has been built.
+   if(${SHADERC_ENABLE_EXECUTABLES})
++    find_program(SPIRV_DIS_EXECUTABLE NAMES spirv-dis REQUIRED)
+     set(ARGS --test-dir ${CMAKE_CURRENT_SOURCE_DIR})
+     if (${SHADERC_ENABLE_HLSL})
+       list(APPEND ARGS --has-hlsl)
+@@ -31,7 +32,7 @@
+     add_test(NAME glslc_tests
+       COMMAND ${Python_EXECUTABLE}
+       ${CMAKE_CURRENT_SOURCE_DIR}/glslc_test_framework.py
+-      $<TARGET_FILE:glslc_exe> $<TARGET_FILE:spirv-dis>
++      $<TARGET_FILE:glslc_exe> ${SPIRV_DIS_EXECUTABLE}
+       ${ARGS})
+ 
+   endif()
+--- a/glslc/test/expect.py
++++ b/glslc/test/expect.py
+@@ -63,7 +63,7 @@
+     """
+     if filename[-5:] not in ['.vert', '.frag', '.tesc', '.tese',
+                              '.geom', '.comp', '.spvasm']:
+-        return filename.rsplit('.', 1)[0] + '.' + extension
++        return os.path.splitext(filename)[0] + '.' + extension
+     else:
+         return filename + '.' + extension
+ 
+--- a/libshaderc/CMakeLists.txt
++++ b/libshaderc/CMakeLists.txt
+@@ -103,7 +103,7 @@
+ 
+ shaderc_add_tests(
+   TEST_PREFIX shaderc_combined
+-  LINK_LIBS shaderc_combined ${CMAKE_THREAD_LIBS_INIT}
++  LINK_LIBS shaderc_combined glslang SPIRV SPIRV-Tools SPIRV-Tools-opt ${CMAKE_THREAD_LIBS_INIT}
+   INCLUDE_DIRS include ${shaderc_SOURCE_DIR}/libshaderc_util/include ${glslang_SOURCE_DIR}
+                ${spirv-tools_SOURCE_DIR}/include
+                ${SPIRV-Headers_SOURCE_DIR}/include
+--- a/libshaderc_util/CMakeLists.txt
++++ b/libshaderc_util/CMakeLists.txt
+@@ -49,7 +49,7 @@
+ find_package(Threads)
+ target_link_libraries(shaderc_util PRIVATE
+   glslang SPIRV
+-  SPIRV-Tools-opt ${CMAKE_THREAD_LIBS_INIT})
++  SPIRV-Tools SPIRV-Tools-opt ${CMAKE_THREAD_LIBS_INIT})
+ 
+ shaderc_add_tests(
+   TEST_PREFIX shaderc_util

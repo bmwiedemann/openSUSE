@@ -23,7 +23,7 @@
 %endif
 
 Name:           shaderc
-Version:        2026.4
+Version:        2026.5
 Release:        0
 Summary:        A collection of tools, libraries and tests for shader compilation
 License:        Apache-2.0
@@ -33,14 +33,21 @@ URL:            https://github.com/google/shaderc
 Source:         https://github.com/google/shaderc/archive/v%version.tar.gz
 Source99:       baselibs.conf
 Patch1:         0001-Use-system-third-party-libs.patch
+Patch2:         0002-Tests-with-system-third-party-libs.patch
+Patch3:         0003-glslc-Fix-object-file-name-for-extensionless-input.patch
 BuildRequires:  cmake >= 2.8.12
 BuildRequires:  gcc%{?gcc_version} >= 13
 BuildRequires:  gcc%{?gcc_version}-c++ >= 13
-BuildRequires:  glslang-devel >= 16.6
+BuildRequires:  glslang-devel >= 16.7
 BuildRequires:  glslang-nonstd-devel
 BuildRequires:  python3-base
-BuildRequires:  spirv-headers >= 1.202609.0
-BuildRequires:  spirv-tools-devel >= 2026.4~rc2
+BuildRequires:  spirv-headers >= 1.202609.0+git16
+BuildRequires:  spirv-tools
+BuildRequires:  spirv-tools-devel >= 2026.5~rc1
+BuildRequires:  pkgconfig(gmock)
+BuildRequires:  pkgconfig(gmock_main)
+BuildRequires:  pkgconfig(gtest)
+BuildRequires:  pkgconfig(gtest_main)
 
 %description
 A collection of tools, libraries and tests for shader compilation.
@@ -73,12 +80,15 @@ Shaderc wraps around core functionality in glslang and SPIRV-Tools
 %prep
 %autosetup -p1
 chmod a+x utils/update_build_version.sh
-echo "\"%version\"" >glslc/src/build-version.inc
+{
+	echo "\"shaderc %version\\n\""
+	echo "\"spirv-tools $(rpm -q --qf '%%{VERSION}' spirv-tools)\\n\""
+	echo "\"glslang $(rpm -q --qf '%%{VERSION}' glslang-devel)\\n\""
+} >glslc/src/build-version.inc
 
 %build
 export CXXFLAGS="%{optflags} -I%_includedir/External"
-%cmake -DSHADERC_SKIP_TESTS=ON \
-	-DCMAKE_C_COMPILER="gcc%{?gcc_version:-%{gcc_version}}" \
+%cmake -DCMAKE_C_COMPILER="gcc%{?gcc_version:-%{gcc_version}}" \
 	-DCMAKE_CXX_COMPILER="g++%{?gcc_version:-%{gcc_version}}"
 %cmake_build
 
@@ -87,6 +97,9 @@ export CXXFLAGS="%{optflags} -I%_includedir/External"
 # Remove static libraries and their pkgconfig files
 rm %buildroot/%_libdir/*.a
 rm %buildroot/%_libdir/pkgconfig/shaderc_{static,combined}.pc
+
+%check
+%ctest
 
 %ldconfig_scriptlets -n %lname
 
