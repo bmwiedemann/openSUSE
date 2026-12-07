@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sun Dec  6 02:55:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 20261205:
+  * psltool: refuse security.txt redirects that drop https (#3674)
+  * Add cans.page (Popcan) (#3751)
+  * Add suddn.page (Suddn) (#3750)
+  * Add nanou.page (#3747)
+  * psltool: _psl TXT checks now exempt only legacy rules (#3723)
+  * Add foundable.app (Foundable) (#3748)
+  * Add preview.vekrunapp.com (Vekrun) (#3749)
+  * Add WeWeb production/staging/editor-canvas domains (#3744)
+  * Add Lightning AI (*.litng.ai) (#3691)
+  * Add SkyScribe to public suffix list (#3707)
+  * PR template: require all abuse contact methods (#3616)
+  * Add digicompute.dev (DigiBuffer) (#3702)
+  * Add kgdrop.com to the PRIVATE section (#3699)
+  * Add bigscoots-staging.com (#3713)
+  * Add html2site.com and c-om.kr to Yave networks entry (#3724)
+  * Create CLAUDE.md as alias for AGENTS.md
+  * Framer: add frmr.app and framersandbox.com (#3536)
+
+-------------------------------------------------------------------
 Fri Dec 04 03:02:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 20261203:

@@ -1987,4 +1987,12 @@ list.</comment>
     <comment>Update publicsuffix to 20261203 (weekly list refresh).</comment>
     <requestid>1402912</requestid>
   </revision>
+  <revision rev="133" vrev="1">
+    <srcmd5>62ab9a3eafef18de4712c898af05a769</srcmd5>
+    <version>20261205</version>
+    <time>1796654978</time>
+    <user>anag_factory</user>
+    <comment>Update publicsuffix to 20261205 (weekly list refresh).</comment>
+    <requestid>1403353</requestid>
+  </revision>
 </revisionlist>
