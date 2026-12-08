@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec  1 09:36:17 UTC 2026 - Fabian Vogt <fabian@ritter-vogt.de>
+
+- Update to 6.8.4:
+  * New bugfix release
+  * For more details see https://kde.org/announcements/plasma/6/6.8.4
+- Changes since 6.8.3:
+  * handlebuttonevents: unregister idle timeouts of a previous dark wakeup
+  * The DimDisplay action only exists while a display with brightness control does. When the last one disappears, Core::refreshActions() deletes the action, and with it the knowledge that it has dimmed. Its dimming limit stays in ScreenBrightnessController though. The action created for the returning display has nothing to undo on wake-up, and the leftover limit gets applied to the returning display, so it stays at 30%. (kde#513809,kde#528077)
+  * suspendsession: Fall back to plain sleep if the sleep mode is unavailable (kde#500841,kde#498298)
+  * daemon: Don't stack Battery Critical notifications after resume (kde#520491)
+  * suspendcontroller: classify network device and Bluetooth wakeups as Network
+  * Update version for new release 6.8.4
+
+-------------------------------------------------------------------
 Wed Nov 11 08:32:23 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update plasma.keyring
