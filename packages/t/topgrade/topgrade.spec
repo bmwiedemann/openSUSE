@@ -17,7 +17,7 @@
 
 
 Name:           topgrade
-Version:        17.16.0
+Version:        18.0.0
 Release:        0
 Summary:        Upgrade all the things
 License:        GPL-3.0-only
