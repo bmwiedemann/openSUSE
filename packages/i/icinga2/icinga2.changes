@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec 07 10:20:55 UTC 2026 - ecsos@opensuse.org
+
+- Update to version 2.16.7:
+  * Version bump for v2.16.7
+  * Add upgrading documentation for v2.16.7
+  * Changelog for v2.16.7
+  * Bump OpenSSL shipped for Windows to v3.5.10
+  * Wrap mysql/postgresql SELinux rules in optional_policy blocks
+  * Containerfile: Use Icinga 2 Plugin Container
+  * Mail notification scripts: prevent command injection from recipient address
+  * ObjectQueryHandler: check permissions for object names included in used_by
+  * Document changes to sanitization in `GraphiteWriter` and `OpenTsdbWriter`
+  * Sanitize control characters in `OpenTsdbWriter`'s output
+  * Sanitize control characters in `GraphiteWriter`'s output
+  * Fix include order and whitespace for clang-format
+  * win-dev.ps1: don't install Chocolatey on GitHub Actions
+  * win-dev.ps1: download win_flex_bison from packages.icinga.com
+  * Workaround for debian:12 (linux/386) GitHub action
+  * Remove note on Windows build revisions from upgrading docs
+
+-------------------------------------------------------------------
 Wed Oct 28 12:59:57 UTC 2026 - ecsos@opensuse.org
 
 - Update to version 2.16.6:

@@ -16,7 +16,7 @@
 #
 
 Name:           icinga2
-Version:        2.16.6
+Version:        2.16.7
 Release:        0
 Summary:        Network monitoring application
 License:        GPL-3.0-or-later
