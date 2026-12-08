@@ -60,6 +60,8 @@ BuildRequires:  cmake(KF6XmlGui)
 BuildRequires:  cmake(Qt6Concurrent)
 BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6DataVisualization)
+BuildRequires:  cmake(Qt6Graphs)
+BuildRequires:  cmake(Qt6GraphsWidgets)
 BuildRequires:  cmake(Qt6Gui)
 BuildRequires:  cmake(Qt6Keychain)
 BuildRequires:  cmake(Qt6Network)
@@ -83,11 +85,7 @@ Requires:       qt6-declarative-imports
 Requires:       qt6-positioning-imports
 Requires:       qt6-sql-sqlite
 Recommends:     /usr/bin/dbus-send
-%if 0%{?suse_version} > 1500
 Recommends:     indi
-%else
-Recommends:     libindi
-%endif
 Recommends:     xplanet
 
 %description
@@ -98,15 +96,9 @@ simulation of the night sky, for any time and location on Earth.
 
 %prep
 %autosetup -p1
-# remove Catalan docs due to https://invent.kde.org/education/kstars/-/issues/186
-%if %{pkg_vcmp cmake(KF6DocTools) < 5.92}
-rm -r po/ca/docs po/ca@valencia/docs
-%endif
 
 %build
-%cmake_kf6 \
-  -DBUILD_WITH_QT6:BOOL=TRUE \
-  -DBUILD_QT5:BOOL=FALSE
+%cmake_kf6
 
 %kf6_build
 

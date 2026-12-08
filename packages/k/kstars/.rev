@@ -1352,4 +1352,12 @@
 - Drop removal of libhtmesh.a, upstream no longer installs it</comment>
     <requestid>1402856</requestid>
   </revision>
+  <revision rev="158" vrev="2">
+    <srcmd5>ba0460385352c05f65ceb71c50750f17</srcmd5>
+    <version>3.8.6</version>
+    <time>1796749982</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1403760</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec  5 06:49:46 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Add build dependency cmake(Qt6Graphs), cmake(Qt6GraphsWidgets), 
+  enables the Ekos Aberration Inspector and the FITS Viewer
+  3D star profile viewer.
+- Clean-up spec file: obsolete parameters for building and
+  packaging
+
+-------------------------------------------------------------------
 Thu Dec  3 19:43:06 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to 3.8.6:
