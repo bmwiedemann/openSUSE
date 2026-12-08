@@ -187,4 +187,14 @@ https://github.com/nodejs/node/commit/ae1801eb55</comment>
 	 CVE-2026-16728, CVE-2026-16729)</comment>
     <requestid>1398842</requestid>
   </revision>
+  <revision rev="7" vrev="2">
+    <srcmd5>b30c41b99485ddeec822c377edf82cff</srcmd5>
+    <version>26.13.1</version>
+    <time>1796749800</time>
+    <user>anag_factory</user>
+    <comment>- icu_791.patch: fix test with icu 79.1 (bsc#1289933)
+
+- s390x-z13.patch: patch to allow s390x z13 usage (bsc#1289267)</comment>
+    <requestid>1403059</requestid>
+  </revision>
 </revisionlist>

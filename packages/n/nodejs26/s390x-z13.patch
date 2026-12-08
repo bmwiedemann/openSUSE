@@ -1,0 +1,286 @@
+Index: node-v26.13.1/common.gypi
+===================================================================
+--- node-v26.13.1.orig/common.gypi
++++ node-v26.13.1/common.gypi
+@@ -634,8 +634,8 @@
+                 'ldflags': [ '-m64', '-mcpu=power9' ],
+               }],
+               [ 'host_arch=="s390x" and OS=="linux"', {
+-                'cflags': [ '-m64', '-march=z14' ],
+-                'ldflags': [ '-m64', '-march=z14' ],
++                'cflags': [ '-m64', '-march=z13' ],
++                'ldflags': [ '-m64', '-march=z13' ],
+               }],
+               [ 'host_arch=="riscv64" and OS=="linux"', {
+                 'cflags': [ '-march=rv64gc' ],
+@@ -663,8 +663,8 @@
+                 'ldflags': [ '-m64', '-mcpu=power9' ],
+               }],
+               [ 'target_arch=="s390x" and OS=="linux"', {
+-                'cflags': [ '-m64', '-march=z14' ],
+-                'ldflags': [ '-m64', '-march=z14' ],
++                'cflags': [ '-m64', '-march=z13' ],
++                'ldflags': [ '-m64', '-march=z13' ],
+               }],
+               [ 'target_arch=="riscv64" and OS=="linux"', {
+                 'cflags': [ '-march=rv64gc' ],
+@@ -860,7 +860,7 @@
+           '-fvisibility=default',
+           '-fzos-le-char-mode=ascii',
+           '-m64',
+-          '-march=z14',
++          '-march=z13',
+           '-mzos-target=zosv2r5',
+         ],
+         'ldflags': [
+Index: node-v26.13.1/deps/v8/BUILD.gn
+===================================================================
+--- node-v26.13.1.orig/deps/v8/BUILD.gn
++++ node-v26.13.1/deps/v8/BUILD.gn
+@@ -1624,7 +1624,7 @@ config("toolchain") {
+     if (host_byteorder == "little") {
+       defines += [ "V8_TARGET_ARCH_S390X_LE_SIM" ]
+     } else if (!v8_target_is_simulator && current_os != "zos") {
+-      cflags += [ "-march=z14" ]
++      cflags += [ "-march=z13" ]
+     }
+   }
+   if (v8_current_cpu == "ppc64") {
+Index: node-v26.13.1/deps/v8/src/codegen/external-reference.cc
+===================================================================
+--- node-v26.13.1.orig/deps/v8/src/codegen/external-reference.cc
++++ node-v26.13.1/deps/v8/src/codegen/external-reference.cc
+@@ -4,6 +4,7 @@
+ 
+ #include "src/codegen/external-reference.h"
+ 
++#include <cmath>
+ #include <optional>
+ 
+ #include "include/cppgc/allocation.h"
+@@ -1214,6 +1215,43 @@ FUNCTION_REFERENCE_WITH_TYPE(ieee754_tan
+ FUNCTION_REFERENCE_WITH_TYPE(ieee754_pow_function, math::pow,
+                              BUILTIN_FP_FP_CALL)
+ 
++static double ieee754_fmin_double(double x, double y) {
++  if (std::isnan(x)) return x;
++  if (std::isnan(y)) return y;
++  if (x == 0 && y == 0 && (std::signbit(x) || std::signbit(y))) return -0.0;
++  return std::fmin(x, y);
++}
++
++static double ieee754_fmax_double(double x, double y) {
++  if (std::isnan(x)) return x;
++  if (std::isnan(y)) return y;
++  if (x == 0 && y == 0 && (!std::signbit(x) || !std::signbit(y))) return +0.0;
++  return std::fmax(x, y);
++}
++
++static float ieee754_fmin_float(float x, float y) {
++  if (std::isnan(x)) return x;
++  if (std::isnan(y)) return y;
++  if (x == 0 && y == 0 && (std::signbit(x) || std::signbit(y))) return -0.0f;
++  return std::fmin(x, y);
++}
++
++static float ieee754_fmax_float(float x, float y) {
++  if (std::isnan(x)) return x;
++  if (std::isnan(y)) return y;
++  if (x == 0 && y == 0 && (!std::signbit(x) || !std::signbit(y))) return +0.0f;
++  return std::fmax(x, y);
++}
++
++FUNCTION_REFERENCE_WITH_TYPE(ieee754_fmin_double_function, ieee754_fmin_double,
++                             BUILTIN_FP_FP_CALL)
++FUNCTION_REFERENCE_WITH_TYPE(ieee754_fmax_double_function, ieee754_fmax_double,
++                             BUILTIN_FP_FP_CALL)
++FUNCTION_REFERENCE_WITH_TYPE(ieee754_fmin_float_function, ieee754_fmin_float,
++                             BUILTIN_FP_FP_CALL)
++FUNCTION_REFERENCE_WITH_TYPE(ieee754_fmax_float_function, ieee754_fmax_float,
++                             BUILTIN_FP_FP_CALL)
++
+ #if defined(V8_USE_LIBM_TRIG_FUNCTIONS)
+ ExternalReference ExternalReference::ieee754_sin_function() {
+   static_assert(
+Index: node-v26.13.1/deps/v8/src/codegen/external-reference.h
+===================================================================
+--- node-v26.13.1.orig/deps/v8/src/codegen/external-reference.h
++++ node-v26.13.1/deps/v8/src/codegen/external-reference.h
+@@ -167,6 +167,10 @@ enum class IsolateFieldId : uint8_t;
+   V(ieee754_sinh_function, "base::ieee754::sinh")                              \
+   V(ieee754_tan_function, "base::ieee754::tan")                                \
+   V(ieee754_tanh_function, "base::ieee754::tanh")                              \
++  V(ieee754_fmin_double_function, "ieee754_fmin_double")                        \
++  V(ieee754_fmax_double_function, "ieee754_fmax_double")                        \
++  V(ieee754_fmin_float_function, "ieee754_fmin_float")                          \
++  V(ieee754_fmax_float_function, "ieee754_fmax_float")                          \
+   V(insert_remembered_set_function, "Heap::InsertIntoRememberedSetFromCode")   \
+   V(invalidate_prototype_chains_function,                                      \
+     "JSObject::InvalidatePrototypeChains()")                                   \
+Index: node-v26.13.1/deps/v8/src/codegen/s390/macro-assembler-s390.cc
+===================================================================
+--- node-v26.13.1.orig/deps/v8/src/codegen/s390/macro-assembler-s390.cc
++++ node-v26.13.1/deps/v8/src/codegen/s390/macro-assembler-s390.cc
+@@ -83,8 +83,9 @@ void MacroAssembler::DoubleMax(DoubleReg
+ 
+   bind(&return_nan);
+   /* If left or right are NaN, adbr propagates the appropriate one.*/
+-  adbr(left_reg, right_reg);
+-  b(&return_left, Label::kNear);
++  ldr(result_reg, left_reg);
++  adbr(result_reg, right_reg);
++  b(&done, Label::kNear);
+ 
+   bind(&return_right);
+   if (right_reg != result_reg) {
+@@ -122,8 +123,7 @@ void MacroAssembler::DoubleMin(DoubleReg
+   /* At this point, both left and right are either 0 or -0. */
+   /* N.B. The following works because +0 + -0 == +0 */
+   /* For min we want logical-or of sign bit: -(-L + -R) */
+-  lcdbr(left_reg, left_reg);
+-  ldr(result_reg, left_reg);
++  lcdbr(result_reg, left_reg);
+   if (left_reg == right_reg) {
+     adbr(result_reg, right_reg);
+   } else {
+@@ -134,8 +134,9 @@ void MacroAssembler::DoubleMin(DoubleReg
+ 
+   bind(&return_nan);
+   /* If left or right are NaN, adbr propagates the appropriate one.*/
+-  adbr(left_reg, right_reg);
+-  b(&return_left, Label::kNear);
++  ldr(result_reg, left_reg);
++  adbr(result_reg, right_reg);
++  b(&done, Label::kNear);
+ 
+   bind(&return_right);
+   if (right_reg != result_reg) {
+@@ -179,8 +180,9 @@ void MacroAssembler::FloatMax(DoubleRegi
+ 
+   bind(&return_nan);
+   /* If left or right are NaN, aebr propagates the appropriate one.*/
+-  aebr(left_reg, right_reg);
+-  b(&return_left, Label::kNear);
++  ldr(result_reg, left_reg);
++  aebr(result_reg, right_reg);
++  b(&done, Label::kNear);
+ 
+   bind(&return_right);
+   if (right_reg != result_reg) {
+@@ -219,8 +221,7 @@ void MacroAssembler::FloatMin(DoubleRegi
+   /* At this point, both left and right are either 0 or -0. */
+   /* N.B. The following works because +0 + -0 == +0 */
+   /* For min we want logical-or of sign bit: -(-L + -R) */
+-  lcebr(left_reg, left_reg);
+-  ldr(result_reg, left_reg);
++  lcebr(result_reg, left_reg);
+   if (left_reg == right_reg) {
+     aebr(result_reg, right_reg);
+   } else {
+@@ -231,8 +232,9 @@ void MacroAssembler::FloatMin(DoubleRegi
+ 
+   bind(&return_nan);
+   /* If left or right are NaN, aebr propagates the appropriate one.*/
+-  aebr(left_reg, right_reg);
+-  b(&return_left, Label::kNear);
++  ldr(result_reg, left_reg);
++  aebr(result_reg, right_reg);
++  b(&done, Label::kNear);
+ 
+   bind(&return_right);
+   if (right_reg != result_reg) {
+Index: node-v26.13.1/deps/v8/src/compiler/backend/s390/code-generator-s390.cc
+===================================================================
+--- node-v26.13.1.orig/deps/v8/src/compiler/backend/s390/code-generator-s390.cc
++++ node-v26.13.1/deps/v8/src/compiler/backend/s390/code-generator-s390.cc
+@@ -1987,23 +1987,39 @@ CodeGenerator::CodeGenResult CodeGenerat
+       __ lcgr(i.OutputRegister(), i.InputRegister(0));
+       break;
+     case kS390_MaxFloat:
+-      __ FloatMax(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
+-                  i.InputDoubleRegister(1));
++      if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_1)) {
++        __ FloatMax(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
++                    i.InputDoubleRegister(1));
++      } else {
++        ASSEMBLE_IEEE754_BINOP(fmax_float);
++      }
+       break;
+     case kS390_MaxDouble:
+-      __ DoubleMax(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
+-                   i.InputDoubleRegister(1));
++      if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_1)) {
++        __ DoubleMax(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
++                     i.InputDoubleRegister(1));
++      } else {
++        ASSEMBLE_IEEE754_BINOP(fmax_double);
++      }
+       break;
+     case kS390_MinFloat:
+-      __ FloatMin(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
+-                  i.InputDoubleRegister(1));
++      if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_1)) {
++        __ FloatMin(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
++                    i.InputDoubleRegister(1));
++      } else {
++        ASSEMBLE_IEEE754_BINOP(fmin_float);
++      }
+       break;
+     case kS390_FloatNearestInt:
+       __ NearestIntF32(i.OutputDoubleRegister(), i.InputDoubleRegister(0));
+       break;
+     case kS390_MinDouble:
+-      __ DoubleMin(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
+-                   i.InputDoubleRegister(1));
++      if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_1)) {
++        __ DoubleMin(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
++                     i.InputDoubleRegister(1));
++      } else {
++        ASSEMBLE_IEEE754_BINOP(fmin_double);
++      }
+       break;
+     case kS390_AbsDouble:
+       __ lpdbr(i.OutputDoubleRegister(), i.InputDoubleRegister(0));
+Index: node-v26.13.1/node.gypi
+===================================================================
+--- node-v26.13.1.orig/node.gypi
++++ node-v26.13.1/node.gypi
+@@ -91,7 +91,7 @@
+       'cflags': [ '-mcpu=power9' ],
+     }],
+     [ 'OS=="linux" and target_arch=="s390x"', {
+-      'cflags': [ '-march=z14' ],
++      'cflags': [ '-march=z13' ],
+     }],
+     [ 'node_enable_d8=="true"', {
+       'dependencies': [ 'tools/v8_gypfiles/d8.gyp:d8' ],
+Index: node-v26.13.1/test/wpt/test-wasm-jsapi.mjs
+===================================================================
+--- node-v26.13.1.orig/test/wpt/test-wasm-jsapi.mjs
++++ node-v26.13.1/test/wpt/test-wasm-jsapi.mjs
+@@ -1,4 +1,5 @@
+ // Flags: --experimental-wasm-modules
++import * as common from '../common/index.mjs';
+ import * as fixtures from '../common/fixtures.mjs';
+ import { ok } from 'node:assert';
+ import { WPTRunner } from '../common/wpt.js';
+@@ -19,4 +20,6 @@ if (supportsSimd) {
+   runner.setFlags(['--experimental-wasm-modules']);
+ 
+   runner.runJsTests();
++} else {
++  common.skip('Wasm SIMD unsupported');
+ }
+Index: node-v26.13.1/tools/v8_gypfiles/toolchain.gypi
+===================================================================
+--- node-v26.13.1.orig/tools/v8_gypfiles/toolchain.gypi
++++ node-v26.13.1/tools/v8_gypfiles/toolchain.gypi
+@@ -316,7 +316,7 @@
+               'V8_TARGET_ARCH_S390_LE_SIM',
+             ],
+           }, {
+-            'cflags': [ '-march=z14' ],
++            'cflags': [ '-march=z13' ],
+           }],
+           ],
+       }],  # s390x

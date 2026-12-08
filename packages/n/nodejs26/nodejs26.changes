@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec  4 13:28:41 UTC 2026 - Adam Majer <adam.majer@suse.de>
+
+- icu_791.patch: fix test with icu 79.1 (bsc#1289933)
+
+-------------------------------------------------------------------
+Tue Dec  1 09:06:23 UTC 2026 - Adam Majer <adam.majer@suse.de>
+
+- s390x-z13.patch: patch to allow s390x z13 usage (bsc#1289267)
+
+-------------------------------------------------------------------
 Thu Nov 12 14:46:39 UTC 2026 - Adam Majer <adam.majer@suse.de>
 
 - Update to 26.13.1:

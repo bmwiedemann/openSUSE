@@ -1,7 +1,7 @@
-Index: node-v26.12.1/deps/v8/src/regexp/gen-regexp-special-case.cc
+Index: node-v26.13.1/deps/v8/src/regexp/gen-regexp-special-case.cc
 ===================================================================
---- node-v26.12.1.orig/deps/v8/src/regexp/gen-regexp-special-case.cc
-+++ node-v26.12.1/deps/v8/src/regexp/gen-regexp-special-case.cc
+--- node-v26.13.1.orig/deps/v8/src/regexp/gen-regexp-special-case.cc
++++ node-v26.13.1/deps/v8/src/regexp/gen-regexp-special-case.cc
 @@ -76,6 +76,10 @@ void PrintSpecial(std::ofstream& out) {
          if (c == i) {
            continue;
@@ -23,3 +23,25 @@ Index: node-v26.12.1/deps/v8/src/regexp/gen-regexp-special-case.cc
            CHECK_EQ(canonical, RegExpCaseFolding::Canonicalize(c2));
          }
        }
+Index: node-v26.13.1/test/parallel/test-intl.js
+===================================================================
+--- node-v26.13.1.orig/test/parallel/test-intl.js
++++ node-v26.13.1/test/parallel/test-intl.js
+@@ -65,7 +65,7 @@ if (!common.hasIntl) {
+   // Use the GMT time zone
+   const GMT = 'Etc/GMT';
+ 
+-  // Construct an English formatter. Should format to "Jan 70"
++  // Construct an English formatter. Should format to "Jan 70" or "Jan ’70" since icu 79.1
+   const dtf = new Intl.DateTimeFormat(['en'], {
+     timeZone: GMT,
+     month: 'short',
+@@ -89,7 +89,7 @@ if (!common.hasIntl) {
+   // Check with toLocaleString
+   {
+     const localeString = dtf.format(date0);
+-    assert.strictEqual(localeString, 'Jan 70');
++    assert.match(localeString, /Jan ’?70/);
+   }
+   // Options to request GMT
+   const optsGMT = { timeZone: GMT };

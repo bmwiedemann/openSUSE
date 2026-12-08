@@ -125,6 +125,7 @@ Patch5:         icu_781.patch
 Patch6:         icu_791.patch
 Patch7:         npm-line-truncation.patch
 Patch8:         ffi_32bit.patch
+Patch9:         s390x-z13.patch
 
 ## Patches specific to SUSE and openSUSE
 # PATCH-FIX-OPENSUSE -- set correct path for dtrace if it is built
