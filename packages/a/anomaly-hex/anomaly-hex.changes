@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Tue Dec  8 00:11:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.7.0:
+  * Cohere Transcribe 2/2 Nano via transcribe.cpp 0.6.0
+    (14 languages, autodetect, 10 ms timestamps, custom
+    cohere_v2 GGUF imports).
+  * Annotate: WebP contact sheets (6-12x smaller), numbered
+    badges, 1.5 s auto-send hold, grouped marks, rolling
+    background transcription and --json output.
+  * Single-edge desktop layout, new C-plus first-run demo;
+    drops SenseVoice Small downloads (reference-only
+    license), completes and bundles notices.
+  * Labs: shorter Nemotron chunks; meeting-record id and
+    started_at_ms in status.
+  * Fixes: dictation hot path, Bluetooth mic start tone,
+    trailing words and quiet tails, hung Linux GPU across
+    kernel-only updates, meeting hardening; the rest is
+    macOS/Windows-only.
+- Re-vendor for 3.7.0 (transcribe.cpp 0.4.1->0.6.0, rune
+  pin 9d4b46->ba5908, new webp stack); re-applied wasm
+  strip, rebased anomaly-hex-disable-rune-kit-syntax.patch.
+
+-------------------------------------------------------------------
 Sat Dec  5 21:32:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.6.1:

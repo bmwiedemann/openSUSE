@@ -23,4 +23,12 @@
     <comment>Update anomaly-hex to 3.6.1: Labs meeting events/status API, rise-and-fall sound set, macOS fixes.</comment>
     <requestid>1403351</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>7b835491af6d264fb82974601f8d466c</srcmd5>
+    <version>3.7.0</version>
+    <time>1796750072</time>
+    <user>anag_factory</user>
+    <comment>Update anomaly-hex to 3.7.0: Cohere Transcribe 2/2 Nano via transcribe.cpp 0.6.0, Annotate WebP overhaul, desktop refresh.</comment>
+    <requestid>1403812</requestid>
+  </revision>
 </revisionlist>
