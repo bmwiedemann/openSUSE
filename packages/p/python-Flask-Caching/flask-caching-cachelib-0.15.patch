@@ -1,0 +1,20 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Fix test_client_override_reflected_on_cachelib_methods for cachelib >= 0.15
+References: https://github.com/pallets-eco/flask-caching/issues
+
+cachelib < 0.15 uses setex(), while cachelib >= 0.15 uses set(ex=...).
+Define set() on DummyWriteClient to avoid AttributeError when running
+under newer cachelib.
+
+--- a/tests/test_backend_cache.py
++++ b/tests/test_backend_cache.py
+@@ -213,6 +213,10 @@ class TestRedisCacheClientsOverride:
+         EXPECTED_GET_MANY_VALUES = ["bacon", "spam", "eggs"]
+
+         class DummyWriteClient:
++            # cachelib < 0.15 uses setex(), >= 0.15 uses set(ex=...)
++            def set(self, *args, **kwargs):
++                return "spam"
++
+             def setex(self, *args, **kwargs):
+                 return "spam"

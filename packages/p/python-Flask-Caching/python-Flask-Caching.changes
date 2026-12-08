@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec  8 14:13:10 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Deselect flaky test_memoize_when_using_args_unpacking.
+
+-------------------------------------------------------------------
+Tue Dec  8 14:07:11 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add flask-caching-cachelib-0.15.patch: Fix test_client_override_reflected_on_cachelib_methods for cachelib >= 0.15.
+
+-------------------------------------------------------------------
 Tue May  6 06:00:07 UTC 2025 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 2.3.1:
@@ -69,4 +79,4 @@ Wed Jun  3 02:41:23 UTC 2020 - Arun Persaud <arun@gmx.de>
 -------------------------------------------------------------------
 Sat May  2 11:58:00 UTC 2020 - Petr Cervinka <petr@cervinka.net>
 
-- Initial version 
+- Initial version

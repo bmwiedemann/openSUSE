@@ -52,4 +52,12 @@
   * UWSGICache is not officially supported anymore and moved to the user</comment>
     <requestid>1274779</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>9287828df0e6fd8b790ce9e2976fd23b</srcmd5>
+    <version>2.3.1</version>
+    <time>1796761291</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1404105</requestid>
+  </revision>
 </revisionlist>
