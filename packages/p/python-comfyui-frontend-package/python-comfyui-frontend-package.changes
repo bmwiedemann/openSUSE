@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Mon Dec  7 03:00:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.61.15 (backport fixes on core/1.61, all agent):
+  * Agent: paid badge on the Meet Comfy Agent card
+  * Agent: place a node still following the cursor before the
+    agent panel takes focus
+  * Agent: skip the reopen refresh while the bound workflow
+    tab is inactive; let Desktop decide when the agent opens
+    by itself; hold a local send while the agent restarts
+    ComfyUI
+  * Agent: download progress, keep nodes with empty combo
+    options, literal single tildes
+  * Ask a signed-in user to run again, not to sign in, on a
+    first partner-node refusal
+  * Vendored DOMPurify unchanged at 3.4.17; setup.py
+    byte-identical, so still no RPM Requires
+
+-------------------------------------------------------------------
 Sun Dec  6 00:00:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.61.14:

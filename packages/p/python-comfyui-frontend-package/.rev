@@ -366,4 +366,12 @@ warnings, 0 badness; %check imports under python3.13 and python3.14.</comment>
     <comment>Update python-comfyui-frontend-package to 1.61.14: agent chat and Agent-built nodes fixes.</comment>
     <requestid>1403349</requestid>
   </revision>
+  <revision rev="31" vrev="1">
+    <srcmd5>bb1447b4d825330b3bb316d6c61b4386</srcmd5>
+    <version>1.61.15</version>
+    <time>1796749840</time>
+    <user>anag_factory</user>
+    <comment>Update python-comfyui-frontend-package to 1.61.15: agent badge, node placement, download progress fixes.</comment>
+    <requestid>1403498</requestid>
+  </revision>
 </revisionlist>
