@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Mon Dec 07 05:58:17 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.1.24:
+  * fix(cli): reject a non-boolean value for showspinner and
+    verify-tls in zli config set (#4806)
+  * fix(cli): require a config file argument for zot scrub and zxp
+    config (#4805)
+  * fix(cli): detect the same root directory spelled differently
+    (#4676)
+  * fix(cli): don't panic listing an image index without manifests
+    (#4675)
+  * chore(deps): bump the go-dependencies group with 18 updates
+    (#4813)
+  * chore(deps): bump the go-dependencies group with 9 updates
+    (#4761)
+  * chore(deps): bump the github-actions group with 6 updates
+    (#4742)
+  * chore(deps): bump the go-dependencies group with 15 updates
+    (#4722)
+  * chore(deps): bump go.opentelemetry.io/otel/sdk/log from 0.21.0
+    to 1.47.0 (#4709)
+  * chore(deps): bump the go-dependencies group with 17 updates
+    (#4704)
+
+-------------------------------------------------------------------
 Fri Nov 06 08:18:41 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.1.23:
