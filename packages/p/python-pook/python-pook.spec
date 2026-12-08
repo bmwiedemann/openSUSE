@@ -24,11 +24,10 @@
 %define psuffix %{nil}
 %bcond_with test
 %endif
-
 # requires python-aiohttp
 %{?sle15_python_module_pythons}
 Name:           python-pook%{?psuffix}
-Version:        2.1.6
+Version:        2.2.0
 Release:        0
 Summary:        HTTP traffic mocking and expectations
 License:        MIT
@@ -47,14 +46,15 @@ Requires:       python-xmltodict >= 0.11.0
 BuildArch:      noarch
 %if %{with test}
 # SECTION test requirements
-BuildRequires:  %{python_module pook = %{version}}
 BuildRequires:  %{python_module aiohttp >= 3.10}
 BuildRequires:  %{python_module async-timeout >= 4.0}
 BuildRequires:  %{python_module falcon >= 4.0}
 BuildRequires:  %{python_module furl >= 0.5.6}
 BuildRequires:  %{python_module httpx >= 0.26}
+BuildRequires:  %{python_module httpx2 >= 2.12}
 BuildRequires:  %{python_module jsonschema >= 2.5.1}
-BuildRequires:  %{python_module mocket >= 3.12.2}
+BuildRequires:  %{python_module mocket >= 3.15.0}
+BuildRequires:  %{python_module pook = %{version}}
 BuildRequires:  %{python_module pytest >= 8.3}
 BuildRequires:  %{python_module pytest-asyncio >= 1.3.0}
 BuildRequires:  %{python_module pytest-pook >= 0.1.0b0}

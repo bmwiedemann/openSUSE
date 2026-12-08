@@ -6,34 +6,11 @@
  src/pook/interceptors/urllib3.py |    9 ++++-----
  5 files changed, 51 insertions(+), 17 deletions(-)
 
-Index: pook-2.1.6/src/pook/interceptors/_httpx.py
+Index: pook-2.2.0/src/pook/interceptors/aiohttp.py
 ===================================================================
---- pook-2.1.6.orig/src/pook/interceptors/_httpx.py
-+++ pook-2.1.6/src/pook/interceptors/_httpx.py
-@@ -35,12 +35,14 @@ class HttpxInterceptor(BaseInterceptor):
-         else:
-             transport_cls = SyncTransport
- 
--        def handler(client, *_):
--            return transport_cls(self, client, _original_transport_for_url)
--
-         try:
-+            # Resolve the original function before patching
-+            original_func = self.resolve_path(path)
-+
-+            def handler(client, *_):
-+                return transport_cls(self, client, original_func)
-+
-             patcher = mock.patch(path, handler)
--            _original_transport_for_url = patcher.get_original()[0]  # type: ignore[var-annotated]
-             patcher.start()
-         except Exception:
-             pass
-Index: pook-2.1.6/src/pook/interceptors/aiohttp.py
-===================================================================
---- pook-2.1.6.orig/src/pook/interceptors/aiohttp.py
-+++ pook-2.1.6/src/pook/interceptors/aiohttp.py
-@@ -84,10 +84,14 @@ class AIOHTTPInterceptor(BaseInterceptor
+--- pook-2.2.0.orig/src/pook/interceptors/aiohttp.py	2026-12-04 09:47:49.000000000 +0100
++++ pook-2.2.0/src/pook/interceptors/aiohttp.py	2026-12-06 21:08:24.934891018 +0100
+@@ -85,10 +85,14 @@
              return super_request(session, *args, **kwargs)
  
          try:
@@ -50,29 +27,17 @@ Index: pook-2.1.6/src/pook/interceptors/aiohttp.py
              # Start patching function calls
              patcher.start()
          except Exception:
-@@ -116,6 +120,11 @@ class SimpleContent(EmptyStreamReader):
- 
- 
- def HTTPResponse(session: aiohttp.ClientSession, *args, **kw):
-+    import inspect
-+    sig = inspect.signature(session._response_class.__init__)
-+    if "stream_writer" in sig.parameters:
-+        kw.setdefault("stream_writer", mock.Mock())
-+
-     return session._response_class(
-         *args,
-         request_info=mock.Mock(),
-Index: pook-2.1.6/src/pook/interceptors/base.py
+Index: pook-2.2.0/src/pook/interceptors/base.py
 ===================================================================
---- pook-2.1.6.orig/src/pook/interceptors/base.py
-+++ pook-2.1.6/src/pook/interceptors/base.py
+--- pook-2.2.0.orig/src/pook/interceptors/base.py	2026-12-04 09:47:49.000000000 +0100
++++ pook-2.2.0/src/pook/interceptors/base.py	2026-12-06 21:08:24.935000513 +0100
 @@ -1,4 +1,5 @@
  from abc import ABCMeta, abstractmethod
 +import importlib
  
  
  class BaseInterceptor:
-@@ -9,6 +10,29 @@ class BaseInterceptor:
+@@ -9,6 +10,29 @@
  
      __metaclass__ = ABCMeta
  
@@ -102,11 +67,11 @@ Index: pook-2.1.6/src/pook/interceptors/base.py
      def __init__(self, engine):
          self.patchers = []
          self.engine = engine
-Index: pook-2.1.6/src/pook/interceptors/http.py
+Index: pook-2.2.0/src/pook/interceptors/http.py
 ===================================================================
---- pook-2.1.6.orig/src/pook/interceptors/http.py
-+++ pook-2.1.6/src/pook/interceptors/http.py
-@@ -98,28 +98,27 @@ class HTTPClientInterceptor(BaseIntercep
+--- pook-2.2.0.orig/src/pook/interceptors/http.py	2026-12-04 09:47:49.000000000 +0100
++++ pook-2.2.0/src/pook/interceptors/http.py	2026-12-06 21:08:24.935082897 +0100
+@@ -98,28 +98,27 @@
          return mockres
  
      def _patch(self, path):
@@ -151,20 +116,11 @@ Index: pook-2.1.6/src/pook/interceptors/http.py
              patcher.start()
          except Exception:
              # Exceptions may accur due to missing package
-Index: pook-2.1.6/src/pook/interceptors/urllib3.py
+Index: pook-2.2.0/src/pook/interceptors/urllib3.py
 ===================================================================
---- pook-2.1.6.orig/src/pook/interceptors/urllib3.py
-+++ pook-2.1.6/src/pook/interceptors/urllib3.py
-@@ -94,7 +94,7 @@ class FakeChunkedResponseBody:
- 
-         return chunk
- 
--    def readline(self):
-+    def readline(self, *args, **kwargs):
-         return self.read_chunk(whole=True)
- 
-     def read(self, amt=-1):
-@@ -166,24 +166,23 @@ class Urllib3Interceptor(BaseInterceptor
+--- pook-2.2.0.orig/src/pook/interceptors/urllib3.py	2026-12-04 09:47:49.000000000 +0100
++++ pook-2.2.0/src/pook/interceptors/urllib3.py	2026-12-06 21:08:24.935167826 +0100
+@@ -170,24 +170,23 @@
          )
  
      def _patch(self, path):
@@ -172,16 +128,14 @@ Index: pook-2.1.6/src/pook/interceptors/urllib3.py
 -            # Flag that the current request as urllib3 intercepted
 -            headers = headers or {}
 -            headers[URLLIB3_BYPASS] = "1"
--
++        try:
++            # Resolve the original function before patching
++            original_func = self.resolve_path(path)
+ 
 -            # Call request interceptor
 -            return self._on_request(
 -                urlopen, path, conn, method, url, body=body, headers=headers, **kw
 -            )
--
-         try:
-+            # Resolve the original function before patching
-+            original_func = self.resolve_path(path)
-+
 +            def handler(conn, method, url, body=None, headers=None, **kw):
 +                # Flag that the current request as urllib3 intercepted
 +                headers = headers or {}
@@ -191,7 +145,8 @@ Index: pook-2.1.6/src/pook/interceptors/urllib3.py
 +                return self._on_request(
 +                    original_func, path, conn, method, url, body=body, headers=headers, **kw
 +                )
-+
+ 
+-        try:
              # Create a new patcher for Urllib3 urlopen function
              # used as entry point for all the HTTP communications
              patcher = mock.patch(path, handler)
@@ -202,11 +157,11 @@ Index: pook-2.1.6/src/pook/interceptors/urllib3.py
              patcher.start()
          except Exception:
              # Exceptions may accur due to missing package
-Index: pook-2.1.6/src/pook/matchers/headers.py
+Index: pook-2.2.0/src/pook/matchers/headers.py
 ===================================================================
---- pook-2.1.6.orig/src/pook/matchers/headers.py
-+++ pook-2.1.6/src/pook/matchers/headers.py
-@@ -16,19 +16,16 @@ class HeadersMatcher(BaseMatcher):
+--- pook-2.2.0.orig/src/pook/matchers/headers.py	2026-12-04 09:47:49.000000000 +0100
++++ pook-2.2.0/src/pook/matchers/headers.py	2026-12-06 21:08:24.935276619 +0100
+@@ -16,19 +16,16 @@
      @BaseMatcher.matcher
      def match(self, req):
          for key in self.expectation:
@@ -230,3 +185,26 @@ Index: pook-2.1.6/src/pook/matchers/headers.py
  
              # Compare header value
              if not self.compare(expected_value, actual_value, regex_expr=True):
+Index: pook-2.2.0/src/pook/interceptors/_httpx_common.py
+===================================================================
+--- pook-2.2.0.orig/src/pook/interceptors/_httpx_common.py	2026-12-04 09:47:49.000000000 +0100
++++ pook-2.2.0/src/pook/interceptors/_httpx_common.py	2026-12-06 21:08:57.610661368 +0100
+@@ -24,12 +24,14 @@
+     async_transport_cls: ClassVar[type]
+ 
+     def _patch(self, path, transport_cls):
+-        def handler(client, *_):
+-            return transport_cls(self, client, _original_transport_for_url)
+-
+         try:
++            # Resolve the original function before patching
++            original_func = self.resolve_path(path)
++
++            def handler(client, *_):
++                return transport_cls(self, client, original_func)
++
+             patcher = mock.patch(path, handler)
+-            _original_transport_for_url = patcher.get_original()[0]  # type: ignore[var-annotated]
+             patcher.start()
+         except Exception:
+             pass

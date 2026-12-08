@@ -1,4 +1,37 @@
 -------------------------------------------------------------------
+Sun Dec  6 20:06:45 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Update to 2.2.0:
+  - What's Changed
+    - interceptors: add support for the httpx2 client, by
+      @jharibo in #190
+    - interceptors/aiohttp: support aiohttp 3.14 (stream_writer),
+      by @mcepl in #183 (fixes #184)
+    - interceptors/aiohttp: fix response.text() when the reply
+      has no charset, by @jharibo in #190 (fixes #185)
+    - interceptors/urllib3: fix mocked chunked responses on
+      urllib3 2.8 (TypeError from
+      FakeChunkedResponseBody.readline()), by @jharibo in #190
+    - matchers/query: match repeated query parameters such as
+      ?x=a&x=b against a list, in order, by @bensynapse in #187
+    - matchers/query: match numeric values such as params({"n":
+      1}) against ?n=1, by @SAY-5 in #182 (fixes #109)
+    - matchers/query: match empty values such as
+      params({"cursor": ""}) against ?cursor=, by @xiehuanyi in
+      #188, suggested by @plaes (fixes #181)
+    - Support Python 3.15, by @jharibo in #190
+  Query matching is now stricter in two cases, so some tests that
+  passed before may now fail: a list must match the exact number
+  of values sent (["a", "a"] no longer matches ?x=a), and an
+  empty value requires the parameter to be present (a mock for
+  ?x= no longer matches a request without x).
+- Refresh fix_tests.patch:
+  - Remove upstreamed stream_writer hunk.
+  - Adapt httpx mock for _httpx_common.py.
+- Update test requirements in spec file from pyproject.toml
+  (add python-httpx2, bump python-mocket).
+
+-------------------------------------------------------------------
 Mon Nov 16 10:55:20 UTC 2026 - Daniel Garcia <daniel.garcia@suse.com>
 
 - Update fix_tests.patch to support latest urllib3, this fixes the
