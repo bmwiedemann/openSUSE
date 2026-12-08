@@ -17,14 +17,14 @@
 
 
 Name:           kubectl-retina
-Version:        1.3.3
+Version:        1.3.4
 Release:        0
 Summary:        CLI for the Retina Kubernetes network observability platform
 License:        MIT
 URL:            https://github.com/microsoft/retina
 Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
-BuildRequires:  golang(API) >= 1.26
+BuildRequires:  go1.26 >= 1.26.8
 
 %description
 Retina is a cloud-agnostic, open-source Kubernetes network observability

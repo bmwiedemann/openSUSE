@@ -1,4 +1,79 @@
 -------------------------------------------------------------------
+Tue Dec 08 05:44:40 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.3.4:
+  * deps: refresh Azure Linux image pins and Go builder (#3025)
+  * fix(capture): restrict the download pod and always delete it
+    (#3024)
+  * deps: bump the aws-sdk group across 1 directory with 3 updates
+    (#3022)
+  * deps: bump windows/servercore from `f1a9140` to `f1a9140` in
+    /controller in the windows-base group across 1 directory
+    (#3020)
+  * deps: bump github.com/aws/aws-sdk-go-v2 from 1.48.0 to 1.48.1
+    (#3023)
+  * deps: bump the azurelinux-base group across 3 directories with
+    1 update (#3019)
+  * fix(win-startup): Fix legacy windows startup (#3017)
+  * deps: bump the golang-base group across 7 directories with 1
+    update (#3018)
+  * deps: bump @types/react from 19.2.18 to 19.3.3 in /site (#3021)
+  * deps: Update openssl and gpgme versions (#3016)
+  * deps: bump github.com/gopacket/gopacket from 1.8.0 to 1.8.1
+    (#3015)
+  * deps: bump the aws-sdk group across 1 directory with 2 updates
+    (#3001)
+  * deps: bump http-proxy-middleware from 2.0.10 to 2.0.12 in /site
+    (#3014)
+  * deps: bump terser from 5.46.0 to 5.51.4 in /site (#3013)
+  * deps: bump cross-spawn from 7.0.5 to 7.1.2 in /site (#3011)
+  * deps: bump ws from 7.5.11 to 7.5.14 in /site (#3012)
+  * deps: bump sigs.k8s.io/cloud-provider-azure/pkg/azclient from
+    0.26.3 to 0.26.4 in the azure-sdk group (#3008)
+  * deps: bump the azurelinux-base group across 3 directories with
+    1 update (#3000)
+  * deps: bump github.com/aws/aws-sdk-go-v2/service/s3 from 1.115.0
+    to 1.116.0 (#3002)
+  * deps: bump github.com/gopacket/gopacket from 1.7.7 to 1.8.0
+    (#3003)
+  * deps: bump the golang-base group across 7 directories with 1
+    update (#2999)
+  * feat(win25): Adding Windows Server 2025 Dockerfile andbuild
+    support (#2975)
+  * fix(helm): make operator nodes and cilium-config RBAC opt-in
+    (#2988)
+  * deps: bump github.com/aws/aws-sdk-go-v2/service/s3 from
+    1.114.10 to 1.115.0 (#2997)
+  * fix(e2e): migrate Azure Monitor workspace client to
+    armmonitorworkspaces (#2993)
+  * deps: update site dependencies and image packages (#2992)
+  * deps: bump the aws-sdk group with 2 updates (#2990)
+  * deps: bump sigs.k8s.io/cloud-provider-azure/pkg/azclient from
+    0.26.2 to 0.26.3 in the azure-sdk group (#2991)
+  * feat(operator): dual-stack CiliumEndpoints for Windows pods
+    (#2958)
+  * deps: bump sigs.k8s.io/cloud-provider-azure/pkg/azclient from
+    0.23.2 to 0.26.2 (#2979)
+  * deps: bump github.com/Azure/azure-sdk-for-go/sdk/azidentity
+    from 1.14.1 to 1.15.0 (#2981)
+  * feat(operator): Windows-only endpoints and reuse of
+    cilium-operator identities (#2957)
+  * fix(helm): add name to retina agent service port (#2419)
+  * fix(helm): remove broken hubble-ui backend health probes
+    (#2601)
+  * deps: bump github.com/Azure/azure-sdk-for-go/sdk/storage/azblob
+    from 1.8.0 to 1.8.3 in the azure-sdk group across 1 directory
+    (#2940)
+  * deps: bump github.com/prometheus/common from 0.73.1 to 0.74.0
+    (#2976)
+  * deps: bump the golang-base group across 7 directories with 1
+    update (#2977)
+  * deps: bump the aws-sdk group across 1 directory with 3 updates
+    (#2972)
+  * deps: bump github.com/aws/aws-sdk-go-v2 from 1.47.8 to 1.48.0
+    (#2973)
+
+-------------------------------------------------------------------
 Thu Nov 19 05:50:42 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.3.3:
