@@ -23,6 +23,8 @@ Summary:        Low-level library to interact with keepass databases
 License:        GPL-3.0-only
 URL:            https://github.com/libkeepass/pykeepass
 Source:         %{url}/archive/refs/tags/v%{version}.tar.gz#/pykeepass-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM pyotp-test-fix.patch dimstar@opensuse.org -- Drop assertion pertaining to pyotp which is not compatible with updated pyotp
+Patch0:         pyotp-test-fix.patch
 BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pyotp}

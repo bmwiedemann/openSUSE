@@ -1,0 +1,11 @@
+--- /dev/fd/63	2026-12-05 13:21:57.227479908 +0100
++++ pykeepass-4.2.0/tests/tests.py	2026-12-05 13:21:57.227479908 +0100
+@@ -152,8 +152,6 @@
+         results = self.kp.find_entries(otp='OTPSECRETT', regex=True)
+         self.assertEqual(len(results), 1)
+         self.assertEqual('foobar_entry', results[0].title)
+-        import pyotp
+-        self.assertEqual(len(pyotp.parse_uri(results[0].otp).now()), 6)
+ 
+     def test_find_entries(self):
+         results = self.kp.find_entries(title='Root_entry', regex=True)
