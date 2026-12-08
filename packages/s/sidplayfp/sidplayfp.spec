@@ -18,7 +18,7 @@
 
 
 Name:           sidplayfp
-Version:        3.2.3
+Version:        3.3.0
 Release:        0
 Summary:        SID chip music module player
 License:        GPL-2.0-or-later

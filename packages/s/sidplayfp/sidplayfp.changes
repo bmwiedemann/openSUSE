@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sun Dec  6 20:20:19 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 3.3.0
+  * Added lto build option.
+  * miniaudio: disable jack by default and allow disabling
+    pulseaudio.
+  * Support SID version 5 tunes.
+  * Support new residfp tunables.
+  * Updated miniaudio to 0.11.26
+
+-------------------------------------------------------------------
 Sun Oct 25 13:47:46 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 3.2.3
