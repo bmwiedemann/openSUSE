@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec  8 07:11:50 UTC 2026 - Jiri Slaby <jslaby@suse.cz>
+
+- Update to 5.5.0
+  * Replace legacy `theory_seq` string/sequence solver with
+    `theory_nseq` by default (`smt.string_solver=seq` remains an alias
+    for `nseq`; `empty` remains available).
+  * Introduce plugin-based `stx::search_tree` engine with
+    iterative-deepening DFS, in-place trail backtracking, and modular
+    facets for word equations/disequalities, length arithmetic, regex
+    membership, negated containment, and higher-order sequences.
+  * Integrate new regex equivalence, split-set, and Parikh/power
+    algorithms developed with TU Wien, plus partial Lean formalization
+    under `lean/Z3SeqProofs`.
+  * Improve `QF_SLIA` regex and word-equation solving performance,
+    derivative guard evaluation, witness search bounds, and local
+    regular-language rewrites.
+  * Expose `theory_nseq` search derivations as sequence proof objects
+    and generalize preprocessing via simplifier plugins.
+  * Remove legacy `theory_seq` internals, parameters, and `QF_BVRE` fallback paths.
+  * Fix model construction/evaluation caches, higher-order
+    (`map`/`fold`) regressions, cancellation handling, and
+    arithmetic/regex overflow edge cases.
+
+-------------------------------------------------------------------
 Thu Nov 12 07:02:20 UTC 2026 - Jiri Slaby <jslaby@suse.cz>
 
 - Update to 5.4.1

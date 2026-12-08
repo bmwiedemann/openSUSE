@@ -639,4 +639,31 @@ test-z3 link against a 6 GB disk constraint.
     permissions (#11630, #11642)</comment>
     <requestid>1397013</requestid>
   </revision>
+  <revision rev="52" vrev="1">
+    <srcmd5>a140f9c3058a881fcd34e27ad7b4560a</srcmd5>
+    <version>5.5.0</version>
+    <time>1796750123</time>
+    <user>anag_factory</user>
+    <comment>- Update to 5.5.0
+  * Replace legacy `theory_seq` string/sequence solver with
+    `theory_nseq` by default (`smt.string_solver=seq` remains an alias
+    for `nseq`; `empty` remains available).
+  * Introduce plugin-based `stx::search_tree` engine with
+    iterative-deepening DFS, in-place trail backtracking, and modular
+    facets for word equations/disequalities, length arithmetic, regex
+    membership, negated containment, and higher-order sequences.
+  * Integrate new regex equivalence, split-set, and Parikh/power
+    algorithms developed with TU Wien, plus partial Lean formalization
+    under `lean/Z3SeqProofs`.
+  * Improve `QF_SLIA` regex and word-equation solving performance,
+    derivative guard evaluation, witness search bounds, and local
+    regular-language rewrites.
+  * Expose `theory_nseq` search derivations as sequence proof objects
+    and generalize preprocessing via simplifier plugins.
+  * Remove legacy `theory_seq` internals, parameters, and `QF_BVRE` fallback paths.
+  * Fix model construction/evaluation caches, higher-order
+    (`map`/`fold`) regressions, cancellation handling, and
+    arithmetic/regex overflow edge cases.</comment>
+    <requestid>1403858</requestid>
+  </revision>
 </revisionlist>
