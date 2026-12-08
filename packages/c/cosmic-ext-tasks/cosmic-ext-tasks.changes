@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 09:25:27 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add cosmic-ext-tasks-wl-clipboard-rs-type-inference.patch: Fix wl-clipboard-rs compilation with Rust 1.83+ never-type fallback.
+
+-------------------------------------------------------------------
 Thu Aug 13 08:14:16 UTC 2026 - rrahl0@opensuse.org
 
 - Update to version 0.3.1:

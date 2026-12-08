@@ -25,6 +25,8 @@ License:        GPL-3.0-only
 URL:            https://github.com/cosmic-utils/tasks
 Source0:        %{name}-%{version}.tar.zst
 Source1:        vendor.tar.zst
+# PATCH-FIX-UPSTREAM Fix wl-clipboard-rs compilation with Rust 1.83+ never-type fallback
+Patch0:         cosmic-ext-tasks-wl-clipboard-rs-type-inference.patch
 BuildRequires:  c++_compiler
 BuildRequires:  cargo-packaging
 BuildRequires:  fdupes
@@ -42,7 +44,9 @@ BuildRequires:  pkgconfig(xkbcommon)
 %{summary}.
 
 %prep
-%autosetup -a1
+%autosetup -a1 -p1
+new_hash=$(sha256sum vendor/wl-clipboard-rs-0.7.0/src/copy.rs | cut -d' ' -f1)
+sed -i -e "s/\"5888747756b71bf48d6a2ce4ba1471bb1bcae00853457f9b9d20f1a362c6d207\"/\"$new_hash\"/" vendor/wl-clipboard-rs-0.7.0/.cargo-checksum.json
 
 %build
 just build-release

@@ -1,0 +1,19 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Fix wl-clipboard-rs compilation with Rust 1.83+ never-type fallback
+References: https://github.com/rust-lang/rust/issues/148922
+
+In Rust 1.83+, never-type inference changes cause Result<_, _> in
+results.into_iter().collect() to fail with E0277. Explicitly annotate
+the collection target as Result<(), _>.
+
+--- a/vendor/wl-clipboard-rs-0.7.0/src/copy.rs
++++ b/vendor/wl-clipboard-rs-0.7.0/src/copy.rs
+@@ -431,7 +431,7 @@ impl<H: CopyHandler> Drop for ServingWlC
+         }
+
+         // Return the error, if any.
+-        let result: Result<_, _> = results.into_iter().collect();
++        let result: Result<(), _> = results.into_iter().collect();
+         result?;
+
+         // Check if an error occurred during data transfer.
