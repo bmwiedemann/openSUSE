@@ -1,4 +1,44 @@
 -------------------------------------------------------------------
+Tue Dec  8 20:12:59 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.94.0 (published 2026-12-08;
+  no intermediate release):
+  * New `--max-cost N` credit guard: checks the
+    backend's fixed credit quote before submission
+    using the same resolved parameters and uploaded
+    media URLs; rejects unavailable, invalid or
+    usage-estimated quotes, `compare` requires a
+    quote for every model before checking the total
+  * Directory batches (including interactive batch
+    mode) reject `--max-cost`; run individual capped
+    operations instead; multi-input mode preserves
+    the cap; commands without the flag unchanged
+  * cli.js 1173906 -> 1178397 bytes; manifest
+    dependencies unchanged
+- Re-vendor unchanged: 71 tarballs, licences
+  unchanged, no copyleft
+- Node.js 22 floor stands
+
+-------------------------------------------------------------------
+Mon Dec  7 15:20:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.93.1 (published 2026-12-07;
+  no intermediate release):
+  * `extend` is now generic video extension: any
+    catalog extend model (seedance, ltx, grok,
+    minimax), not VEO-only; `--times` chaining is
+    gone, feed `--json` URL back for another pass;
+    new `-p/--prompt` where the model accepts one
+  * cli.js 1172197 -> 1173906 bytes, no `fflate`;
+    manifest drops `fflate` and `overrides` block
+- Re-vendor: 71 tarballs (was 72, fflate gone):
+  @inquirer/* patches, @oclif/core 5.1.12->5.1.17,
+  brace-expansion 5.1.0->5.1.4, minimatch
+  11.0.9->11.0.10, fast-wrap-ansi 0.2.2->0.2.4;
+  licences unchanged, no copyleft
+- Node.js 22 floor stands
+
+-------------------------------------------------------------------
 Sat Nov 28 06:48:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.92.0 (crosses 2.91.1, both published

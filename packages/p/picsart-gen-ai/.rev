@@ -315,4 +315,12 @@ unchanged; re-vendoring moves ansi-regex 6.3.0 -&gt; 6.4.0.
     <comment>Update picsart-gen-ai to 2.92.0: oclif 5, raised transitive minimums, reworked audit wiring.</comment>
     <requestid>1401264</requestid>
   </revision>
+  <revision rev="19" vrev="1">
+    <srcmd5>29cad65c12c5d67b780b6e74a63ee8a6</srcmd5>
+    <version>2.94.0</version>
+    <time>1796765066</time>
+    <user>dimstar_suse</user>
+    <comment>Update picsart-gen-ai to 2.94.0: new --max-cost credit guard; generic video extend from 2.93.1.</comment>
+    <requestid>1404117</requestid>
+  </revision>
 </revisionlist>
