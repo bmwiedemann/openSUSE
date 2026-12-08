@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Tue Dec  1 09:35:44 UTC 2026 - Fabian Vogt <fabian@ritter-vogt.de>
+
+- Update to 6.8.4:
+  * New bugfix release
+  * For more details see https://kde.org/announcements/plasma/6/6.8.4
+- Changes since 6.8.3:
+  * Update version for new release 6.8.4
+  * applets/kimpanel: fix setting custom font
+  * applets/taskmanager: don't disable maxStripe spinbox if it's 1
+  * applets/pager: Avoid resetting the model on window thumbnail clicks (kde#505574)
+  * lockscreen: Hide a revealed password as soon as it is submitted (kde#491550)
+  * applets/kicker, kickoff: Use Plasma text colors for launcher icon previews (kde#525301)
+  * gamecontroller: fix controller button state index
+  * containments/desktop: Keep rename field clicks from reaching the icons (kde#517584)
+  * applets/kickoff: Show items as pressed only while their menu is open (kde#505920)
+  * lockscreen: stop authenticating while the UI is hidden
+  * Revert "containments/desktop: don't reset press position onModelReset"
+  * applets/taskmanager: Wrap long labels on the Appearance settings page (kde#505337)
+  * Fix automount
+  * applets/kickoff: fix separators with pseudo-vim key bindings
+  * containments_desktop: Don't forward numpad keys to KRunner (kde#528338)
+  * applets/window-list: fix compact representation on desktop
+  * foldermodel: Make mappableUrl more tolerant (kde#507060)
+  * applets/window-list: fix endless representation loop (kde#527314)
+  * Update version for new release 6.8.4
+  * Shell package: open the sidebar on its own screen again (kde#528201)
+  * applets/taskmanager: fix textual popup in RtL
+
+-------------------------------------------------------------------
 Wed Nov 11 08:32:13 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update plasma.keyring
