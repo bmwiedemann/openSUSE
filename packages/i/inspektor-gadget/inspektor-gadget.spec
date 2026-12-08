@@ -17,7 +17,7 @@
 
 
 Name:           inspektor-gadget
-Version:        0.58.1
+Version:        0.59.0
 Release:        0
 Summary:        An eBPF tool and systems inspection framework
 License:        Apache-2.0
