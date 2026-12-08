@@ -21,7 +21,7 @@
 
 %global make_args PREFIX=%{_prefix} GOPASS_REVISION=v%{version} GO="go"
 Name:           gopass
-Version:        1.17.6
+Version:        1.17.7
 Release:        0
 %global pkg_version %{version}
 Summary:        The slightly more awesome standard unix password manager for teams

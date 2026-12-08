@@ -249,4 +249,21 @@
   architectures.</comment>
     <requestid>1403471</requestid>
   </revision>
+  <revision rev="19" vrev="1">
+    <srcmd5>a3c9a41cda871ad6194c02e71c37852a</srcmd5>
+    <version>1.17.7</version>
+    <time>1796750048</time>
+    <user>anag_factory</user>
+    <comment>- Update to 1.17.7:
+  - clone: exit non-zero when the cloned repo is not a password
+    store (#3769)
+  - editor: read edit.editor from per-user config only (#3773)
+  - harden recipient ID handling (#3772)
+  - mount: fail with an error when removing a mount fails (#3767)
+  - recipients: do not add a recipient whose public key failed to
+    import (#3768)
+  - setup: export public key with mode 0644 instead of 0o6444
+    (#3770)</comment>
+    <requestid>1403795</requestid>
+  </revision>
 </revisionlist>
