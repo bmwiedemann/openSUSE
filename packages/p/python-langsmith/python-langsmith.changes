@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec  8 16:58:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.16.10:
+  * Stop the DeprecationWarning raised on import on Python 3.14
+    (asyncio.iscoroutinefunction is deprecated there); drop
+    langsmith-python314-iscoroutinefunction.patch, upstream
+    fixed it the same way
+  * Move the v1 SaaS sunset to Feb 15, 2027
+  * No new runtime dependencies; the uuid-utils 1.0
+    compatibility patch still applies unchanged
+
+-------------------------------------------------------------------
 Sun Dec  6 18:05:23 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.16.9:

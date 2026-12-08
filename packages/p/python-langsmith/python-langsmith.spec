@@ -17,14 +17,12 @@
 
 
 Name:           python-langsmith
-Version:        0.16.9
+Version:        0.16.10
 Release:        0
 Summary:        Client library for the LangSmith LLM tracing and evaluation platform
 License:        MIT
 URL:            https://github.com/langchain-ai/langsmith-python
 Source:         https://files.pythonhosted.org/packages/source/l/langsmith/langsmith-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM langsmith-python314-iscoroutinefunction.patch mpluskal@suse.com -- use inspect.iscoroutinefunction(), the asyncio alias is deprecated in Python 3.14, gh#langchain-ai/langsmith-sdk#3347
-Patch0:         langsmith-python314-iscoroutinefunction.patch
 # PATCH-FIX-OPENSUSE langsmith-uuid-utils-1.0-compat.patch mpluskal@suse.com -- support uuid-utils 1.0 uuid7(nanoseconds=...); 0.x timestamp=/nanos= removed, breaks %check with TypeError
 Patch1:         langsmith-uuid-utils-1.0-compat.patch
 BuildRequires:  %{python_module hatch-fancy-pypi-readme}

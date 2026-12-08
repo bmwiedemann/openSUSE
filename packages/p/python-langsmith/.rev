@@ -611,4 +611,12 @@ consumer passes the removed arguments.
     <comment>Update python-langsmith to 0.16.9: Azure decision model, sandbox arch, AsyncClient UA, annotation-queue fix</comment>
     <requestid>1403469</requestid>
   </revision>
+  <revision rev="51" vrev="1">
+    <srcmd5>fd73cc864ab027ea68284ea22dff3dd8</srcmd5>
+    <version>0.16.10</version>
+    <time>1796759472</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langsmith to 0.16.10: py3.14 import DeprecationWarning fix, v1 sunset 2027-02-15</comment>
+    <requestid>1404049</requestid>
+  </revision>
 </revisionlist>
