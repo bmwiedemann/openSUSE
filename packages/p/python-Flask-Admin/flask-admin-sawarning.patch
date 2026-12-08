@@ -1,0 +1,36 @@
+From: RikrdoAll <rickparreira@gmail.com>
+Subject: Fix SAWarning in shared in-memory SQLite test fixtures
+References: https://github.com/flask-admin/flask-admin/issues/2974
+References: https://github.com/flask-admin/flask-admin/pull/2975
+
+`uri=true` is required for the pysqlite driver to honor the `mode`/`cache`
+query string arguments; without it they're silently dropped (newer
+SQLAlchemy raises SAWarning instead).
+
+--- a/flask_admin/tests/sqla/conftest.py
++++ b/flask_admin/tests/sqla/conftest.py
+@@ -23,10 +23,12 @@ def app():
+     yield app
+
+
++SHARED_MEMORY_SQLITE_URI = "sqlite:///file:mem?mode=memory&cache=shared&uri=true"
++
++
+ @pytest.fixture(params=sqla_db_exts)
+ def sqla_db_ext_with_binds(request, app_with_binds):
+-    uri = "sqlite:///file:mem?mode=memory&cache=shared"
+-    configure_sqla(app_with_binds, uri, request)
++    configure_sqla(app_with_binds, SHARED_MEMORY_SQLITE_URI, request)
+
+     # Instantiate the provider (SQLAProvider or SQLALiteProvider)
+     p = request.param()
+@@ -42,8 +44,8 @@ def app_with_binds(app):
+     app.config["SQLALCHEMY_BINDS"] = {"other": "sqlite:///"}
+     # flask-sqlalchemy-lite
+     app.config["SQLALCHEMY_ENGINES"] = {
+-        "default": "sqlite:///file:mem?mode=memory&cache=shared",
+-        "other": "sqlite:///file:mem?mode=memory&cache=shared",
++        "default": SHARED_MEMORY_SQLITE_URI,
++        "other": SHARED_MEMORY_SQLITE_URI,
+     }
+     yield app

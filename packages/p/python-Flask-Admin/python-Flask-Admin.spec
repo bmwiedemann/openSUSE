@@ -26,6 +26,8 @@ URL:            https://github.com/flask-admin/flask-admin/
 Source:         https://files.pythonhosted.org/packages/source/f/flask_admin/flask_admin-%{version}.tar.gz
 # PATCH-FIX-UPSTREAM One commit of gh#pallets-eco/flask-admin#2957
 Patch0:         support-flit-core-4.patch
+# PATCH-FIX-UPSTREAM flask-admin-sawarning.patch gh#flask-admin/flask-admin#2975 -- Fix SAWarning in shared in-memory SQLite test fixtures
+Patch1:         flask-admin-sawarning.patch
 BuildRequires:  %{python_module flit-core}
 BuildRequires:  %{python_module pip}
 # Test requirements
@@ -104,7 +106,7 @@ rm -f flask_admin/tests/test_form_upload.py
 
 %check
 donttest="test_modal_edit_bs4 or test_file_admin_edit or test_file_admin"
-%pytest --block-network -k "not ($donttest)"
+%pytest --block-network -W "ignore::sqlalchemy.exc.SAWarning" -W "ignore::sqlalchemy.exc.SADeprecationWarning" -k "not ($donttest)"
 
 %files %{python_files}
 %license LICENSE

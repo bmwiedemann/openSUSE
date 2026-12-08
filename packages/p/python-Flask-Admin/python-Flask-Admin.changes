@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec  8 13:59:26 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Ignore all sqlalchemy.exc.SQLAlchemyWarning in %check (covers SADeprecationWarning).
+
+-------------------------------------------------------------------
+Tue Dec  8 13:57:07 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add flask-admin-sawarning.patch: Fix SAWarning in shared in-memory SQLite test fixtures (gh#flask-admin/flask-admin#2975).
+
+-------------------------------------------------------------------
 Wed Oct 14 01:53:02 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Add patch support-flit-core-4.patch:

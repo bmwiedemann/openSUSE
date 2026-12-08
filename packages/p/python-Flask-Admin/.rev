@@ -249,4 +249,12 @@
   * Support building with flit-core 4.</comment>
     <requestid>1384695</requestid>
   </revision>
+  <revision rev="22" vrev="3">
+    <srcmd5>0639304d22580feb2fe797e59c4b315b</srcmd5>
+    <version>2.2.0</version>
+    <time>1796761283</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1404100</requestid>
+  </revision>
 </revisionlist>
