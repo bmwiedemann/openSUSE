@@ -35,7 +35,7 @@
     %define prefer_nftables 0
 %endif
 Name:           criu
-Version:        4.2.1
+Version:        4.3.1
 Release:        0
 Summary:        Checkpoint/Restore In Userspace Tools
 License:        GPL-2.0-only

@@ -1,4 +1,59 @@
 -------------------------------------------------------------------
+Tue Dec  8 13:59:50 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 4.3.1 (bsc#1293747, CVE-2026-119614):
+  * criu: external mount key delimiter injection allows host path
+    bind-mount on restore
+  - Fix external plugin handling: keep key and value separate
+    and match keys exactly
+- Update to 4.3:
+  - Add LZ4 memory page compression for dump and restore,
+    with RPC/libcriu options, crit support and benchmarks
+  - Expose memory page compression settings and version the
+    compressed page image format for 32- and 64-bit builds
+  - Add page-server TLS support, including RPC/libcriu
+    options and an image encryption feature check
+  - Add an async restore daemon that parallelizes memfd and
+    anonymous shared memory content restore
+  - Add --image-io-mode to allow O_DIRECT pages image I/O
+  - Allow dumps and restores to stream images over RPC,
+    including parent snapshots and --auto-dedup
+  - Restore parent snapshots when streaming and honour the
+    parent snapshot on a streamed dump
+  - Add SCM_CREDENTIALS/ucred support for unix sockets and
+    netlink messages, and always dump the inet socket uid
+  - Fix sk-queue handling of SCM_RIGHTS and SCM_CREDENTIALS
+    in one packet plus several related corner cases
+  - Rework the CUDA plugin: add a CUDA Driver API backend,
+    backend selection and GPU device mapping on restore,
+    with restore thread monitoring and timeouts
+  - Add a DUMP_FINISH plugin hook, plugin option argv
+    passing and exact inventory name matching
+  - Improve AppArmor handling with a runtime fallback and
+    load the suspend policy in the target namespace
+  - Add arm64 GCS (guarded control stack) support
+  - Add statmount support in compel and kerndat
+  - Clone the /sys/fs/cgroup mount when dumping cgroup v2
+    and restore cgroup namespaces in ignore mode
+  - Add libcriu APIs: lazy pages, leave stopped, stream,
+    log to stderr, display stats and cgroup wrappers
+  - Fix restore of fifos, disarmed timerfds, dead-thread
+    POSIX timers, file locks and soccr TCP window details
+  - Fix numerous memory and file descriptor leaks across
+    crtools, pstree, cgroup, page-pipe and plugins
+  - Fix cgroup path bounds, nftables name truncation and
+    parsing of long mountinfo entries
+  - Fix aio, tty, pidfd and restore error paths, including
+    pid namespace teardown after failed restores
+  - Extend crit and coredump tooling and add compression
+    and service-client benchmarks under contrib
+  - Add extensive "Under the Hood" developer documentation
+    plus image and workload security guides
+  - Overhaul CI: migrate to GitHub Actions and Lima VMs,
+    add a linux-next workflow and test sharding
+  - Add many zdtm tests for the fixed and new features
+
+-------------------------------------------------------------------
 Mon Aug  3 11:12:40 UTC 2026 - Takashi Iwai <tiwai@suse.com>
 
 - Update to criu 4.2.1:
