@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sat Dec 05 12:58:36 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.28.1:
+  * Switch serde_yaml to yaml_serde
+  * Run `cargo update` to update lock dependencies
+  * cargo: update rustix to 1.1.5
+  * Bump the all group across 1 directory with 9 updates (#430)
+  * update libc crate to >=0.2.187
+  * Bump the all group with 4 updates (#422)
+  * Bump skim from 4.7.0 to 5.1.0 (#421)
+  * Bump the all group across 1 directory with 4 updates (#420)
+  * Bump serde_json in the all group across 1 directory (#414)
+  * Update skim to 4.7.0 (#416)
+
+-------------------------------------------------------------------
 Fri May 29 05:54:28 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.28.0:
