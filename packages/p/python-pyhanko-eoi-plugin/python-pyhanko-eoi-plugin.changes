@@ -1,0 +1,16 @@
+-------------------------------------------------------------------
+Tue Dec  8 11:52:48 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.de>
+
+-  0.1.3+git20251006.832b0ad
+- Fetch the sources via obs_scm _service
+
+-------------------------------------------------------------------
+Fri Dec  4 18:00:00 UTC 2026 - bwiedemann@suse.de
+
+- Hardlink duplicate files with %fdupes.
+
+-------------------------------------------------------------------
+Thu Dec  3 20:00:00 UTC 2026 - bwiedemann@suse.de
+
+- Initial package, version 0.1.3 from git commit
+  832b0ad195372a9f2cc98c47399adaee1492cd01.

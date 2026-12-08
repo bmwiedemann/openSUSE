@@ -1,0 +1,41 @@
+pyHanko eOI plugin
+==================
+
+This package adds the "eoi" subcommand to the pyHanko PDF signing CLI.
+It signs PDFs with a Slovenian eOI card through the OpenSC PKCS#11
+module.  It is the free-software alternative to SETCCE proXSign for
+scripted or command-line signing.
+
+Requirements
+------------
+
+  * slovenian-eid (OpenSC configuration and trust anchors)
+  * pyHanko, pyhanko-cli and python-pkcs11 (installed as dependencies)
+  * a CCID smart card reader and the eOI card
+
+Usage
+-----
+
+List the available signing subcommands; "eoi" should appear:
+
+  pyhanko sign addsig --help
+
+Sign a PDF with the qualification signature certificate:
+
+  pyhanko sign addsig --field Sig1 eoi \
+      --lib /usr/lib64/opensc-pkcs11.so input.pdf output.pdf
+
+The command prompts for the Sig PIN.  The result is a non-repudiable
+qualified electronic signature; only run it on files you intend to sign.
+
+The token labels exposed by OpenSC depend on the eOI application that is
+enabled.  With the slovenian-eid configuration the high-security
+application is used ("Podpis in prijava").  If the plugin cannot find the
+token, check "pkcs11-tool -L" first.
+
+Legal note
+----------
+
+The signature is legally equivalent to a handwritten signature where
+Slovenian and EU law recognise qualified electronic signatures.  Use it
+with the same care as a physical signature.

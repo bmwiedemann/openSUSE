@@ -1,0 +1,12 @@
+<services>
+  <service name="obs_scm" mode="manual">
+    <param name="url">https://github.com/msetina/pyhanko-eoi-plugin</param>
+    <param name="scm">git</param>
+    <param name="filename">pyhanko-eoi-plugin</param>
+    <param name="revision">832b0ad195372a9f2cc98c47399adaee1492cd01</param>
+    <param name="versionformat">0.1.3+git%cd.%h</param>
+    <param name="exclude">.github</param>
+  </service>
+  <service name="set_version" mode="buildtime"/>
+  <service name="tar" mode="buildtime"/>
+</services>
