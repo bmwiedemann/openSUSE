@@ -20,7 +20,7 @@
 Name:           voms
 Version:        2.1.4
 Release:        0
-Summary:        The Virtual Organisation Membership Service
+Summary:        The Virtual Organization Membership Service
 License:        Apache-2.0
 URL:            https://wiki.italiangrid.it/VOMS
 Source:         https://github.com/italiangrid/voms/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -34,7 +34,7 @@ certificates and SAML assertions used in the Grid environment for
 authorization purposes.
 
 %package -n libvomsapi1
-Summary:        The Virtual Organisation Membership Service C++ APIs
+Summary:        The Virtual Organization Membership Service C++ APIs
 BuildRequires:  bison
 BuildRequires:  docbook-xsl-stylesheets
 BuildRequires:  doxygen
