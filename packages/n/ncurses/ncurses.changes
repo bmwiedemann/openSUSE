@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec  7 08:33:37 UTC 2026 - Dr. Werner Fink <werner@suse.de>
+
+- Add ncurses patch 20261205
+  + add minitel1-l12 entries (patch by Alexandre Montaron).
+  + fix memory leak in test/sp_tinfo.c
+  + fix allocation of rgb names in test/picsmap.c
+  + fix a memory leak when newterm fails (report/patch by David Nichols)
+
+-------------------------------------------------------------------
 Mon Nov 30 08:33:41 UTC 2026 - Dr. Werner Fink <werner@suse.de>
 
 - Add ncurses patch 20261128

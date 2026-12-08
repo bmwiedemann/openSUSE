@@ -143,7 +143,7 @@
  esac
  done
 --- configure
-+++ configure	2026-11-09 08:21:24.399169898 +0000
++++ configure	2026-12-07 08:34:02.235178023 +0000
 @@ -8695,7 +8695,7 @@ echo $ECHO_N "checking for an rpath opti
  		fi
  		;;
@@ -187,7 +187,7 @@
  	else
  		# when not using weak symbols but with_reentrant,
  		# add 't' to the library suffix on all platforms
-@@ -29696,12 +29703,12 @@ cat >>$cf_edit_man <<CF_EOF
+@@ -29700,12 +29707,12 @@ cat >>$cf_edit_man <<CF_EOF
  		echo "? missing rename for \$cf_source"
  		cf_target="\$cf_source"
  	fi
@@ -202,7 +202,7 @@
  	sed	-f "$cf_man_alias" \\
  CF_EOF
  
-@@ -29711,7 +29718,7 @@ cat >>$cf_edit_man <<CF_EOF
+@@ -29715,7 +29722,7 @@ cat >>$cf_edit_man <<CF_EOF
  CF_EOF
  else
  cat >>$cf_edit_man <<CF_EOF
@@ -211,7 +211,7 @@
  CF_EOF
  fi
  
-@@ -29767,7 +29774,7 @@ cat >>$cf_edit_man <<CF_EOF
+@@ -29771,7 +29778,7 @@ cat >>$cf_edit_man <<CF_EOF
  		mv \$TMP.$cf_manpage_so_strip \$TMP
  	fi
  	fi
@@ -220,7 +220,7 @@
  CF_EOF
  fi
  
-@@ -29776,31 +29783,31 @@ case "$MANPAGE_FORMAT" in
+@@ -29780,31 +29787,31 @@ case "$MANPAGE_FORMAT" in
  cat >>$cf_edit_man <<CF_EOF
  	if test "\$form" = format ; then
  		# BSDI installs only .0 suffixes in the cat directories
@@ -259,7 +259,7 @@
  				for cf_alias in \$aliases
  				do
  					if test "\$section" = 1 ; then
-@@ -29810,7 +29817,7 @@ cat >>$cf_edit_man <<CF_EOF
+@@ -29814,7 +29821,7 @@ cat >>$cf_edit_man <<CF_EOF
  
  					if test "$MANPAGE_SYMLINKS" = yes ; then
  						if test -f "\$cf_alias\${suffix}" ; then
@@ -268,7 +268,7 @@
  							then
  								continue
  							fi
-@@ -29820,18 +29827,18 @@ CF_EOF
+@@ -29824,18 +29831,18 @@ CF_EOF
  case "x$LN_S" in
  (*-f)
  cat >>$cf_edit_man <<CF_EOF
@@ -290,7 +290,7 @@
  						echo ".so \$cf_source" >\$TMP
  CF_EOF
  if test -n "$cf_manpage_compress" ; then
-@@ -29851,9 +29858,9 @@ cat >>$cf_edit_man <<CF_EOF
+@@ -29855,9 +29862,9 @@ cat >>$cf_edit_man <<CF_EOF
  			)
  		)
  	elif test "\$verb" = removing ; then
@@ -303,7 +303,7 @@
  		)
  		test -d "\$cf_subdir\${section}" &&
  		test -n "\$aliases" && (
-@@ -29874,6 +29881,7 @@ cat >>$cf_edit_man <<CF_EOF
+@@ -29878,6 +29885,7 @@ cat >>$cf_edit_man <<CF_EOF
  #		echo ".hy 0"
  		cat \$TMP
  	fi
@@ -761,7 +761,7 @@
  
 --- test/test.priv.h
 +++ test/test.priv.h	2025-07-14 07:33:47.039416894 +0000
-@@ -1219,12 +1219,12 @@ extern char *_nc_strstr(const char *, co
+@@ -1223,12 +1223,12 @@ extern char *_nc_strstr(const char *, co
  #endif
  
  /* out-of-band values for representing absent capabilities */

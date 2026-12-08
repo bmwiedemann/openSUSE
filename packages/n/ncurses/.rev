@@ -6001,4 +6001,16 @@
   + fix spop() underflow in lib_tparm.c (report/testcase by Chen Mengda).</comment>
     <requestid>1401656</requestid>
   </revision>
+  <revision rev="347" vrev="120">
+    <srcmd5>1e70a2f2bb95e19fa21a843d5f6d786d</srcmd5>
+    <version>unknown</version>
+    <time>1796749795</time>
+    <user>anag_factory</user>
+    <comment>- Add ncurses patch 20261205
+  + add minitel1-l12 entries (patch by Alexandre Montaron).
+  + fix memory leak in test/sp_tinfo.c
+  + fix allocation of rgb names in test/picsmap.c
+  + fix a memory leak when newterm fails (report/patch by David Nichols)</comment>
+    <requestid>1403590</requestid>
+  </revision>
 </revisionlist>
