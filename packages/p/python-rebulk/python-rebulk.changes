@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec  8 10:49:48 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
+
+- Update to version 6.0.4
+  Bug Fixes:
+  * match: Give each Match its own tags list
+  Documentation:
+  * Add a logo, favicon and social card to the docs site
+  * Add llms.txt for AI agents
+  * Center the README logo on the title
+  * Improve site indexing by search engines and AI agents
+  * Show the logo before the README title
+  * Size the README logo to the title height
+  * Use a pixel-aligned /b/ favicon
+  Testing:
+  * Keep the docs build script out of pytest collection
+
+-------------------------------------------------------------------
 Sun Nov 22 10:14:29 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
 
 - Update to version 6.0.3
