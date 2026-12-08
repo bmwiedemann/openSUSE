@@ -1,0 +1,144 @@
+Maintaining this package
+========================
+
+oh-my-pi is a TypeScript/Bun CLI backed by a Rust N-API native addon
+(omp-natives). Upstream releases ship ~300 MB standalone executables created by
+`bun build --compile` (which embed a full copy of Bun plus a gzip-compressed
+`.node` addon). This package builds both halves from source instead and runs
+the bundled CLI (`cli.js`) on the system `/usr/bin/bun` runtime.
+
+
+What is being packaged
+----------------------
+
+- `omp-natives` (`crates/natives`): compiled from Rust source into
+  `pi_natives.linux-{x64,arm64}.node` and version-stamped with
+  `scripts/stamp-native-version.ts --no-sign`.
+- Coding-agent CLI (`packages/coding-agent`): bundled offline with
+  `packages/coding-agent/scripts/bundle-dist.ts` (alongside the generated HTML
+  export viewer from `packages/collab-web` and stats client archive from
+  `packages/stats`).
+- Runtime wrapper (`%{_bindir}/omp`): launches `/usr/bin/bun` against the
+  bundled `cli.js` from an empty directory (`%{omp_libdir}/empty`) with a
+  preload shim (`%{omp_libdir}/omp-preload.js`) that restores `OMP_LAUNCH_CWD`.
+  Bun always reads `bunfig.toml` from its initial working directory and ignores
+  `--config` for `preload` entries; starting in an empty directory prevents an
+  unrelated project's `bunfig.toml` from breaking `omp`.
+
+
+Regenerating the sources
+------------------------
+
+After updating `revision` in `_service`, run in order:
+
+  1. osc service manualrun             # fetches Source0 (tar_scm + set_version + recompress) and Source1 (cargo_vendor)
+  2. ./node_vendor                     # builds Source2 (node-vendor.tar.zst)
+
+`tar_scm` clones/updates the upstream checkout in `oh-my-pi/` and emits the
+tarball compressed to `oh-my-pi-%{version}.tar.zst` by `recompress` (`Source0`).
+Both `cargo_vendor` and `./node_vendor` read from that `oh-my-pi/` checkout
+(pass `--srcdir` to `./node_vendor` if running from an unpacked tarball
+instead).
+
+`./node_vendor` is a standalone generator, not an OBS source service: it needs
+network access and Bun to populate `node_modules` from `bun.lock` without
+running lifecycle scripts (`--ignore-scripts`). Commit `node-vendor.tar.zst`
+together with the updated `_service` / source archive; `%prep` verifies
+`node-vendor.sha256` against `package.json`, `bun.lock`, `bunfig.toml`,
+`patches/*.patch`, and all workspace manifests in `Source0`.
+
+
+Source1 - Rust crates (`cargo_vendor`)
+--------------------------------------
+
+`cargo_vendor` runs with `update=false` and `respect-lockfile=true` so the
+exact pinned crate versions in `Cargo.lock` are preserved. Workspace crates
+under `crates/vendor/*` referenced via `[patch.crates-io]` remain inside
+`Source0`.
+
+`vendor.tar.zst` merges upstream's `.cargo/config.toml` into the generated
+vendor config, reintroducing nightly-only `[unstable]`, `fingerprint`, and
+`trim-paths` keys. `%prep` therefore unpacks `Source1` after `%autosetup -p1`
+and rewrites `.cargo/config.toml` with only `[env]` and the `[source]`
+vendoring settings so stable Cargo 1.100 accepts it.
+
+In `%build`, `CFLAGS` and `CXXFLAGS` strip `-flto` because Rust's linker cannot
+link GCC LTO static archives emitted by bundled C/C++ `-sys` crates
+(`opusic-sys`, `onig_sys`, `pcre2-sys`). `PCRE2_SYS_STATIC=1` mirrors upstream's
+build (`nix/native.nix`), `CMAKE_POLICY_VERSION_MINIMUM=3.5` keeps `opusic-sys`
+compatible with CMake 4+, and `ZSTD_SYS_USE_PKG_CONFIG=1` links system
+`libzstd`. Audio (`libpulse`, `libasound`) and Wayland capture (`libpipewire`)
+are `dlopen`ed at runtime by `omp-natives` rather than linked at build time.
+`RUSTC_BOOTSTRAP=1` is exported so vendored `xutf` can use
+`#![feature(portable_simd)]` and `#![feature(stmt_expr_attributes)]` on
+Factory's stable `rustc`.
+`omp-natives` links the vendored `opusic-sys` static archive into a shared
+N-API library. `%build` adds `-fPIC` to `CFLAGS` and `CXXFLAGS`; without it,
+the linker rejects `celt.c.o` relocations against `stderr`.
+
+
+Source2 - JS/TS dependencies (`node-vendor.tar.zst`)
+----------------------------------------------------
+
+`obs-service-node_modules` only parses npm `package-lock.json`, whereas
+upstream uses `bun.lock` workspaces and `patchedDependencies` (`patches/`).
+`node_vendor` runs `bun install --frozen-lockfile --ignore-scripts
+--backend=copyfile` in a temporary directory and archives the hoisted
+`node_modules` tree (plus any workspace-local `node_modules` and
+`node-vendor.sha256`).
+
+The archive is usable across both `x86_64` and `aarch64`: none of the build
+scripts invoked during `%build` (`gen:export-viewer`, `gen:bundle`,
+`stamp-native-version.ts`) execute platform-specific `.node` binaries from
+`node_modules` — all JS/TS/CSS bundling runs directly through Bun's built-in
+bundler.
+
+
+Runtime layout
+--------------
+
+The bundled CLI and native addon are installed under
+`%{omp_libdir}/node_modules/@oh-my-pi/{pi-coding-agent,pi-natives}` rather than
+a flat directory:
+
+- `packages/coding-agent` checks whether `import.meta.dir` contains a
+  `node_modules` segment (`isSourceCheckout()` / `runtime-identity.ts`) to
+  distinguish a packaged install from a git development checkout.
+- `packages/natives/native/loader-state.js` resolves `pi_natives.linux-*.node`
+  from `@oh-my-pi/pi-natives/native/` and enforces that its stamped version
+  matches `packages/natives/package.json#version`.
+
+Optional inference packages (`@huggingface/transformers`, `fastembed`,
+`onnxruntime-node`) remain external and are not bundled into the RPM, matching
+upstream's binary and npm packaging (`ALWAYS_EXTERNAL` in `bundle-dist.ts`).
+
+
+Patches
+-------
+
+- `0001-rust-stable-compatibility.patch`:
+  Upstream pins a Rust nightly toolchain in `rust-toolchain.toml` and sets
+  `rust-version = "1.101"` in `Cargo.toml`. While `RUSTC_BOOTSTRAP=1` unlocks
+  `portable_simd` for vendored `xutf`, this patch keeps workspace crates
+  compatible with Factory's `rustc` 1.100:
+  1. Lowers workspace `rust-version` from `1.101` to `1.100` (checked by Cargo
+     regardless of `RUSTC_BOOTSTRAP`).
+  2. Drops `#![feature(alloc_error_hook)]` and `set_alloc_error_hook` in
+     `crates/natives` (OOM crash-log formatting only).
+  3. Replaces `#![feature(process_setsid)]` (`CommandExt::setsid`) in
+     `crates/builtins` and `crates/vcs` with `CommandExt::pre_exec` calling
+     `libc::setsid()` directly (matching `crates/shell`).
+  Drop once upstream removes those gates or Factory ships Rust 1.101+ with
+  `process_setsid` stabilized.
+
+- `0002-bundle-runtime-externals.patch`:
+  Clears `RUNTIME_EXTERNAL` (`puppeteer-core`, `@babel/parser`) in
+  `packages/coding-agent/scripts/bundle-dist.ts` so both are bundled into
+  `dist/cli.js` (including the `patches/puppeteer-core@25.18.1.patch` fix) and
+  no third-party `node_modules` tree has to be shipped at runtime.
+
+- `0003-disable-system-self-update.patch`:
+  Extends `canSelfUpdate()` in `packages/coding-agent/src/cli/update-cli.ts`
+  (which already disables self-updates for `/nix/store`) to return `false` when
+  installed under `/usr`, preventing `omp update` or auto-update from trying to
+  modify RPM-managed files.

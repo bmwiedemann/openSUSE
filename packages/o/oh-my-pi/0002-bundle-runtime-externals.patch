@@ -1,0 +1,11 @@
+--- a/packages/coding-agent/scripts/bundle-dist.ts
++++ b/packages/coding-agent/scripts/bundle-dist.ts
+@@ -39,7 +39,7 @@
+ // import would load the unpatched npm package in users' installs (currently
+ // @ark/schema is patched, so it — and arktype, which pulls @ark/schema — stay
+ // bundled).
+-const RUNTIME_EXTERNAL = ["puppeteer-core", "@babel/parser"];
++const RUNTIME_EXTERNAL: readonly string[] = [];
+ 
+ async function runCommand(command: string[]): Promise<void> {
+ 	const proc = Bun.spawn(command, {

@@ -1,0 +1,616 @@
+-------------------------------------------------------------------
+Mon Dec 07 07:11:03 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 19.4.8:
+  * test(coding-agent): stubbed guided-goal check in queued steer test
+  * chore: bump version to 19.4.8
+  * fix: repaired release checks after native chromium device id move
+  * feat(natives): add native chromium process control for browser-relay on Windows
+  * chore: rewrite changelog
+  * test(coding-agent): added missing context mocks to slash-command and focus-view tests
+  * fix(coding-agent/modes): kept the Tern composer bar stable and clickable during startup
+  * feat(tray): sent the done card's agent count to the host
+  * fix(predict): kept n-gram completions after smollm stopped
+  * fix(builtins): cleared read-only attribute for files in windows rm
+  * fix(coding-agent): moved mnemopi store work off the main thread
+  * fix(session): restored retries during speculative handoffs
+  * fix(mnemopi): capped memory links and stopped edge reads scanning by type
+  * fix(browser): kept element methods on tab.id(n) inside tab.run
+  * docs(changelog): moved merged fix entries under unreleased
+  * test(session): closed history.db before the temp agent dir was removed
+  * docs(changelog): credited merged fixes to their pull requests
+  * docs(changelog): moved merged fix entries under unreleased
+  * test(coding-agent): gave the queued-input harness the settle waits rpc needs
+  * docs(changelog): moved merged fix entries under unreleased
+  * docs(changelog): moved merged fix entries under unreleased
+  * refactor(coding-agent): imported gitlab host helpers from utils/gitlab
+  * revert(catalog): dropped signingEndpoint change superseded on main
+  * fix(shell): tracked noted rows by id instead of searching their detail
+  * fix(coding-agent): rendered a running job's trace in place on the job's state, not a missing status
+  * fix(coding-agent): escape U+0085/U+2028/U+2029 in JSON-lines output
+  * feat(browser-relay): added chill to restart chrome without debug infobar
+  * feat(coding-agent): rendered the startup changelog as a native card
+  * fix(shell): collapsed only repeated bindings of one setter
+  * docs(coding-agent): credited #22057 in the changelog
+  * docs(coding-agent): credited #22055 in the changelog
+  * fix(shell): annotated a setter's row once per variable with its latest value
+  * fix(coding-agent): kept a backgrounded bash card on its trace view between frames
+  * fix(agent): discarded stop-boundary asides when the follow-up drain throws
+  * fix(coding-agent): held a deferred Python abort until every deferred phase resumes
+  * fix(coding-agent): cancelled a ! command when Esc lands during its user_bash hook
+  * fix(coding-agent): waited for cancelled eval and loop-condition commands before exit
+  * fix(coding-agent): reported a rejecting async extension shortcut instead of crashing
+  * test(collab): restored spies first and bounded host teardown in afterEach
+  * test(collab): captured the real publishCollabHost at module load
+  * feat(coding-agent): made the `.` and `c` continue shortcuts configurable
+  * docs(coding-agent): added the #22040 changelog credit
+  * docs(coding-agent): added the #22039 changelog credit
+  * fix(coding-agent): stopped goal continuations from firing into a closing session
+  * fix(coding-agent): refetched usage after a model switch during an in-flight fetch
+  * fix(tui): measured non-ASCII widths with the native engine
+  * fix(catalog): regenerated compat rules for qwen4 template ladder
+  * fix(catalog): gave local qwen4 templates their low/high/xhigh effort ladder
+  * chore(ai): blank line before Fixed section in CHANGELOG entry
+  * fix(coding-agent): normalize conflict:// reads to their backing file in batch ordering
+  * docs(coding-agent): keep one conflict:// changelog line and credit #22018
+  * test(coding-agent): build the conflict batch-write session with toolSession
+  * docs(coding-agent): shorten the conflict:// changelog entry to one line
+  * fix(coding-agent): order same-file conflict:// writes and fail no-op resolves
+  * fix(changelog): restore released sections and move fix to Unreleased
+  * fix(test): address review feedback on recent-output test
+  * docs(changelog): noted kept subagent output lines
+  * fix(task): keep real exit-code and wall-time lines in the task card
+  * fix(ai,catalog): narrow unknown source filter to agent proxies, preserve narration, dedupe compat
+  * fix(coding-agent): ran the leftover reminder's late job-pid read through the same ancestry checks
+  * fix(builtins): took a back-reference after \| under sed --posix
+  * test(builtins): added sed --posix tests for a back-reference after \|
+  * docs(natives): credited #21905 in the CHANGELOG
+  * fix(builtins): refused a back-reference to a group of another alternative
+  * docs(coding-agent): credited #21942 in the changelog
+  * fix(coding-agent): kept a running async job's new children out of the leftover-process reminder
+  * docs(natives): link the CHANGELOG entries to PR 21941
+  * fix(ai): keep antigravity-cli conversations live across provider image-budget clamping
+  * fix(natives): replug the X11 pointer for any pair not listed before the probe
+  * docs(changelog): add #21936 entries for ai and catalog
+  * fix(ai,catalog): drop unsigned cross-wire Claude thinking and honor signingEndpoint override
+  * fix(builtins): narrowed the OS-text fix to touch, mkdir and rm
+  * docs(natives): note the X11 first-input crash fix
+  * fix(natives): plug the X11 background pointer after a new master pair
+  * test(natives): check the unprimed scroll without a constructed error
+  * perf(natives): compute iPhone Mirroring wheel steps as they are sent
+  * docs(natives): link the CHANGELOG entries to PR 21928
+  * docs(natives): link the CHANGELOG entries to PR 21923
+  * style(natives): align primer test event fields
+  * fix(natives): scroll iPhone Mirroring the whole distance asked for in the background
+  * fix(natives): keep iPhone Mirroring scrolls unprimed after takeover
+  * docs(natives): linked #21917 in its CHANGELOG line
+  * fix(builtins): printed the OS's text, not a fixed one, for raw errnos in env, entr, flock, watchexec, direnv, touch, mkdir and rm
+  * fix(coding-agent): give up every claim on the outgoing session when a switch fails closed
+  * docs(session): name the failed-switch lease exceptions
+  * fix(coding-agent): kept the matrix rules for ask tables with merged cells
+  * fix(coding-agent): give up the session lease when a failed switch cannot change the cwd back
+  * fix(coding-agent): ignored hidden inputs when listing ask table options by row and captioned a group whose first row has no text
+  * fix(tui): skip replayed prompt marks over SSH
+  * fix(tui): drop stale marks from a replay not yet written
+  * fix(tui): skip replayed prompt marks in VS Code under tmux
+  * refactor(tui): rely on terminal detection for VS Code
+  * fix(tui): spot VS Code by TERM_PROGRAM for replays
+  * docs: shorten OSC 133 changelog entries
+  * fix(tui): skip replayed prompt marks in VS Code
+  * docs(coding-agent): credit OSC 133 replay fix
+  * fix(tui): mark prompts again after history replay
+  * fix(coding-agent): asked a rowspan cell beside ask table row options as their question
+  * fix(coding-agent): labeled ask table row options by row when one row's only text sits beside another control
+  * fix(edit): classified a refused tag before its reply issued the current tag
+  * fix(coding-agent): labeled one-per-row ask table options by their row, not the column header
+  * fix(edit): kept evicted tags from this session out of the unknown-tag reply
+  * fix(coding-agent): give up every claim on a session whose journal was replaced
+  * test(coding-agent): drove the skipped reply check through a linked worker's real sync timeout
+  * fix(antigravity): address review — keep disk history on retirement, cover idle-stop with tests
+  * fix(antigravity): recycle idle ACP subprocesses and evict stale session hosts
+  * fix(coding-agent): skip only the invalid entry of models.yml, not the whole file
+  * fix(coding-agent): revalidate the file before a rollback restores its claim
+  * docs(coding-agent): credited #21833 in the changelog
+  * test(coding-agent): covered the skipped reply check and gave the worker wait test its own timeout
+  * fix(coding-agent): kept a late sync reply in the wait listing from ending its worker
+  * fix(browser): stop inherited Promise writes from replacing the global
+  * docs(changelog): credit the browser promise tracking fix
+  * fix(browser): isolate promise tracking from concurrent model requests
+  * fix(coding-agent): share detached session claims across pending nested switches
+  * docs(coding-agent): credited #21801 in the changelog
+  * fix(coding-agent): reported each owed RPC prompt_result with its own outcome while input stays queued
+  * test(coding-agent): caught an RPC prompt_result owed or taken from a later run while input stays queued
+  * fix(coding-agent): hand the old session's lease over only as a switch returns
+  * docs(coding-agent): linked #21811 in its CHANGELOG line
+  * fix(coding-agent): keep the current session's lease when a switch fails or is refused
+  * docs(coding-agent): credited #21770 in the changelog
+  * fix(coding-agent): closed each RPC busy report with session_settled, also when no run starts
+  * test(coding-agent): caught RPC waitForSettled() hanging after an admitted prompt drops before agent_start
+  * docs(coding-agent): linked #21804 in its CHANGELOG line
+  * fix(session): purged history and stats rows after a partial indexed delete
+  * fix(coding-agent): address PR #21798 review feedback
+  * docs(changelog): add PR #21798 attribution
+  * fix(coding-agent): adopt startup tool signature and prompt roster after a no-op reconcileBuiltinTools
+  * fix(coding-agent): track security.enabled on atomic PromptSurface instead of pre-commit closure state
+  * fix(coding-agent): force prompt rebuild on non-empty tool-gate deltas and single-render security.enabled
+  * docs(coding-agent): add changelog entry for PR #21793
+  * fix(coding-agent): skip system prompt rebuild on no-op tool-gate reconciles
+  * fix(coding-agent): map glab OAuth invalid_grant errors to host-specific login guidance
+  * test(coding-agent): read the extension refusal row's file once, without an existence check
+  * fix(session): purged an SDK session's own recap journal on TUI delete
+  * fix(coding-agent): counted a late-failing RPC session change as detaching the run even when a hook turn streams
+  * fix(coding-agent): refuse to revive an effort-hint subagent onto a model that cannot honor task.maxEffort
+  * docs(coding-agent): linked #21760 in its CHANGELOG line
+  * fix(coding-agent): kept a goal continuation turn counted when an RPC session change is refused
+  * docs(coding-agent): credited #21681 in the changelog
+  * fix(coding-agent): reported an RPC prompt dropped before dispatch as its own drop
+  * test(coding-agent): caught RPC prompts that an abort drops before dispatch reading a later run's result
+  * fix(coding-agent): keep forced yield state on the session
+  * docs(coding-agent): linked #21688 in its CHANGELOG line
+  * docs(coding-agent): credit terminal yield fix
+  * fix(coding-agent): wait for earlier tools before terminal yield
+  * fix(coding-agent): keep task.maxEffort on an effort-hint subagent revived from its stored session
+  * fix(coding-agent): preserve compaction aliases in their native slot
+  * docs(coding-agent): credited the encrypted compaction CHANGELOG line to #21619
+  * fix(coding-agent): preserve encrypted OpenAI compaction on disk
+  * docs(changelog): attribute judgment Bifrost served-model entries
+  * fix(judgment): treat declared free served-model rates as priced
+  * fix(judgment): price each split request at its own route and drop the bifrost catalog lookup
+  * fix(judgment): price Bifrost-routed native judgments at the served model
+  * fix(catalog): kept Copilot rows when rebuilding Ergo
+  * docs(changelog): take main's changelog and keep the PR's own entry
+  * fix(coding-agent): keep __proto__ ids when judgment cache lookup fails
+  * fix(coding-agent): keep __proto__ question ids in eval judgment bridge maps
+  * fix(coding-agent): keep __proto__ question ids in judgment wrapper and cache maps
+  * style(ai): format judgment question-file import
+  * refactor(ai): one idMap constructor for judgment id maps
+  * docs(ai): changelog entry for judgment __proto__ question ids (#21502)
+  * fix(ai): keep __proto__ question ids in judgment answer maps
+  * fix(collab): check a transcript's identity on every continued read
+  * docs: credit #21460 in the CHANGELOGs
+  * fix(collab): restart a transcript read that a rewrite invalidated
+  * fix(ai): handled Ergo reasoning siblings and bundled rows
+  * fix(ai): addressed Ergo review findings
+  * docs(ai): linked Ergo changelog entry to PR #21439
+  * fix(ai): replayed one reasoning form for Bedrock Ergo
+  * docs(ai): noted Ergo reasoning summaries in changelog
+  * fix(ai): showed Ergo reasoning summaries on Bedrock
+  * fix(input-controller): guard staged RTFD recovery
+  * test(input-controller): cover RTFD clipboard edge cases
+  * docs(coding-agent): note RTFD clipboard paste fix
+  * fix(input-controller): recover RTFD clipboard text
+  * test(coding-agent): cover staged RTFD text pastes
+  * docs(changelog): trimmed and credited #21346's kill-walk entry
+  * refactor(builtins): put lsof's mount lookups behind its platform module
+  * docs(changelog): named the macOS text of the -f name match of #21335
+  * docs(changelog): noted the -f name match of #21335
+  * fix(shell): found children by parent pid when /proc lost a thread list
+  * fix(builtins): matched -f by name where a process has no command line, as the system tools do
+  * test(builtins): matched a zombie under -f by its bracketed name, as procps-ng does
+  * refactor(builtins): named the rsync chmod symlink-leaf choice
+  * docs(changelog): credited #21303 in the rsync SIGUSR1 entry
+  * fix(builtins): matched lsof's file-system operands on overlayfs by mount
+  * fix(builtins): refused rsync -K chmod through a dir symlink with ELOOP
+  * fix(builtins): reported SIGUSR1 for an rsync local half stopped in setup
+  * fix(session): kept an SDK session's idle recaps in its own agent dir
+
+-------------------------------------------------------------------
+Mon Dec 07 07:08:00 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 19.4.7:
+  * chore: bump version to 19.4.7
+  * chore: bump version to 19.4.7
+  * chore: bump version to 19.4.7
+  * style(shell): rustfmt nested.rs import order
+  * docs(coding-agent): tidy dropOnCloseIfEmpty comments
+  * fix(coding-agent): drop ACP stubs only on session/close
+  * fix(vcs): created worktrees from a bare repository natively
+  * fix(coding-agent): drop unprompted ACP session stubs from history
+  * fix(ai,catalog): read the Copilot AI-credit frame on Chat Completions
+  * fix(task): reported subagents that ended without answering
+  * fix(ai): honored omitThinking for Cursor models
+  * fix(coding-agent): address stack review findings
+  * test(coding-agent): complete the TerminalCapabilities fixture in the prompt-images test
+  * style: format system-prompt-at-imports test
+  * Merge PR #17871: feat(robomp): skip PR review for configured bot authors (@djdembeck)
+  * Merge PR #18169: fix(robomp): make agent event history limit configurable (@djdembeck)
+  * Merge PR #21577: test(shell): wrote each program a test runs from a child sh (@sjawhar)
+  * feat(coding-agent): expose subagent completion estimate in the async job snapshot (#15338, @ff-zeno)
+  * Merge PR #14208: feat(extensions): expose context breakdown to extensions (@listellm)
+  * Merge PR #18494: feat(agent): parent root telemetry spans to the TRACEPARENT env context (@AlexShum22)
+  * Merge PR #21558: fix(coding-agent): allow an intentional empty commit through the eval commit API (@JamieJ5926)
+  * docs(coding-agent): changelog entries for #16073 and #21212
+  * Merge PR #18591: feat(slash): add /cd as an alias of /move (@iacore)
+  * Merge PR #21212: fix(eval): accept functions.<name> as an alias for tool.<name> (@aktanazat)
+  * Merge PR #16073: feat(coding-agent): export the guided-goal interview kickoff for RPC/SDK hosts (@oyty)
+  * fix(catalog): send Anthropic cache_control for Claude behind LiteLLM (#19927, @cassfij)
+  * Merge PR #19015: feat(coding-agent): show a subagent's automatic retry in running task rows (@wolfiesch)
+  * feat(web-search): default Exa to lite search with highlights; exa.searchMode: full keeps summaries (#21444, @Xytronix)
+  * fix(coding-agent): let omp worktree add hand bare repositories to git (#21995, @Xytronix)
+  * Merge PR #21077: fix(coding-agent): started language servers with the project's Python venv activated (@XL-Lewis)
+  * Merge PR #21700: fix(coding-agent): refresh session fuzzy matches when the full listing arrives (@jchanghong023)
+  * Merge PR #18486: fix(mistral): map model_length stop reason (@its-benjamin)
+  * Merge PR #16644: fix(ai): accept one complete tool call JSON object followed by stray closing braces (@Komzpa)
+  * Merge PR #19185: feat(coding-agent): drew sent prompts' attached images in the terminal (@Skare69)
+  * Merge PR #21563: feat(coding-agent): add repeatable --skill <path> flag (@JamieJ5926)
+  * Merge PR #21570: fix(coding-agent): keep the captured loop prompt when input steers a loop (#7348) (@JamieJ5926)
+  * Merge PR #10785: fix(coding-agent): support quoted paths with spaces in /export argument parsing (@oleg494)
+  * Merge PR #21986: fix(mnemopi): recall legacy banks whose WAL sidecars are missing (@holny)
+  * Merge PR #21402: fix(shell): export functions in both BASH_FUNC spellings (@jchanghong023)
+  * Merge PR #17294: fix(coding-agent): expand @path imports in APPEND_SYSTEM.md and SYSTEM.md (@Abelo9996)
+  * Merge PR #21939: fix(coding-agent): keep wire tool descriptions when custom prompt omits tool inventory (@y0usaf)
+  * Merge PR #21789: fix(coding-agent): admitted no RPC goal continuation turn into a run paused on background work (@sjawhar)
+  * Merge PR #21963: fix(coding-agent): defer --model ids with a colon that is not a thinking level (@rolandrabben-prog)
+  * Merge PR #20049: perf(coding-agent): cap direct-child repo scan in scratch dirs (@arfoux)
+  * docs(secrets): documented the auto default and auto/on/off modes
+  * fix(agent): match ordinary turns' tool_choice and history replay in V2 compaction
+  * fix(tui): released a held dock in a frame that already replays
+  * fix(agent): keep live-context remote compaction failures on the fallback path
+  * fix(tui): replayed history when a dismissed dock panel would leave blank rows
+  * fix(agent): send the live provider context in OpenAI remote compaction
+  * docs(coding-agent): dropped changelog entries already on main
+  * fix(coding-agent): released a disposed card's run and covered the weak trace binding
+  * fix(coding-agent): held a bash result's native run weakly from the transcript
+  * docs(coding-agent): dropped changelog entries already on main
+  * docs(tui): deduplicated the changelog entry after rebase
+  * fix(coding-agent): unlisted viewer rows before disposing their calls and covered block removal
+  * docs(coding-agent): credited the tool card disposal fix
+  * fix(coding-agent): disposed tool cards with their transcript blocks
+  * fix(coding-agent): kept the edit tool out of its session dispose callback
+  * fix(coding-agent): held the edit tool weakly from its session dispose callback
+  * fix(coding-agent): scoped advisor tool cleanup to its slate and covered edit session release
+  * fix(natives): released the edit session's URL resolver once the session closed or applied
+  * fix(tui): kept a computation disposed by its epoch read or a throwing cleanup from running or retaining its closure
+  * fix(tui): released a disposed computation's closure so old frames are not kept alive
+  * fix(coding-agent): laid out /tree over the branches the filter shows
+  * fix(coding-agent): corrected tokensAfter after a compaction only when a rescue ran
+  * fix(coding-agent): counted the eval state note in a frame rescue's tokensAfter
+  * docs(coding-agent): link the CHANGELOG entries to PR 21926
+  * fix(coding-agent): counted the eval state note in tokensAfter before writing the compaction
+  * fix(tui): detected truecolor in local Windows consoles without WT_SESSION
+  * docs(task): tighten wording per review
+  * docs(yield): tighten wording per review
+  * docs(read): tighten wording per review
+  * chore(coding-agent): describe the narrowed worktree add routing in the changelog
+  * fix(coding-agent): route only a leading worktree add and check bare ancestors
+  * fix(coding-agent): leave worktree adds after a cd to git
+  * docs(coding-agent): credited #22000 in the changelog
+  * fix(coding-agent): leave git worktree add to git when its target is not a checkout
+  * fix(nix): dropped the native addon's own store path from the omp closure
+  * fix(changelog): move bash 4.2 fix under Unreleased
+  * fix(shell): reuse shared exported-function parser in host env filter
+  * fix(shell): import each exported function once and cover both environment spellings
+  * docs(changelog): noted the bash 4.2 exported-function fix
+  * fix(shell): export functions in both BASH_FUNC spellings
+  * chore(changelog): keep only this PR's attributed entry
+  * fix(ui): consume late completion rejection after picker closes
+  * docs: note resume fuzzy refresh in changelog
+  * fix(coding-agent): refresh session fuzzy matches when the full listing arrives
+  * fix(coding-agent): add worktrees from bare repositories through git
+  * fix(robomp): audited pre-execute host-tool rejections and required classify_pr before review
+  * fix(tui): sent lone UTF-16 surrogates to Tern as U+FFFD
+  * fix(ai): fell back from chat-template reasoning effort on its 5xx render failure
+  * fix(iso): skipped unmounting overlayfs workspaces that are no longer mounted
+  * fix(coding-agent): retried daemon upgrades the daemon declined while busy
+  * fix(coding-agent): reported raw read line numbers from the returned lines
+  * fix(coding-agent): kept pi-native gateway rosters when reloading the model cache
+  * docs(coding-agent): linked the legacy bank changelog entry to its PR
+  * fix(mnemopi): recalled legacy banks whose WAL sidecars are missing
+  * fix(read): address review feedback
+  * fix(yield): address review feedback
+  * docs(coding-agent): add the changelog entry for #21983
+  * docs(coding-agent): add the changelog entry for #21982
+  * fix(read): explain empty raw ranges past eof
+  * fix(yield): say when string data is not valid JSON
+  * docs(coding-agent): credit #21963 in the changelog entry
+  * fix(coding-agent): defer --model ids with a colon that is not a thinking level
+  * fix(coding-agent): keep wire tool descriptions when custom prompt omits tool inventory
+  * docs(coding-agent): linked #21789 in its CHANGELOG line
+  * fix(coding-agent): admitted no RPC goal continuation turn into a run paused on background work
+  * docs(shell): fixed testkit::program rustdoc links
+  * docs(changelog): take main's changelog and keep the PR's own entry
+  * feat: expose context breakdown to extensions
+  * docs(changelog): take main's changelog and keep the PR's own entry
+  * feat(coding-agent): drew sent prompts' attached images in the terminal
+  * docs(changelog): take main's changelog and keep the PR's own entry
+  * fix(task): restore narrowed skills from owner roots and claude packages
+  * fix(task): keep skills allowlists across revival and plugin upgrades
+  * docs(changelog): add the agent skills allowlist entry
+  * feat(task): let agent definitions limit the skills their subagents see
+  * docs(changelog): take main's changelog and keep the PR's own entry
+  * docs(changelog): take main's changelog and keep the PR's own entry
+  * docs(changelog): take main's changelog and keep the PR's own entry
+  * docs(changelog): credit #8766 and #21246 on their PR lines
+  * docs(changelog): take main's changelog and keep the PR's own entry
+  * docs(coding-agent): link the loop input changelog entry to PR #21570
+  * fix(coding-agent): keep --skill paths across skill reloads
+  * docs(coding-agent): changelog entry for --skill <path>
+  * feat(coding-agent): add repeatable --skill <path> flag
+  * docs(coding-agent): credit PR #21558 in the empty-commit changelog entry
+  * fix(coding-agent): allow an intentional empty commit through the eval commit API
+  * fix(coding-agent): keep the captured loop prompt when input steers a loop (#7348)
+  * test(shell): wrote each program a test runs from a child sh
+  * refactor(web-search): always send the Exa lite search type
+  * docs(coding-agent): link the changelog entry to #21444
+  * feat(web-search): use Exa lite search with highlights as snippets
+  * fix(eval): accept functions.<name> as an alias for tool.<name>
+  * docs(coding-agent): credited #21077 in changelog
+  * test(coding-agent): covered venv activation for language servers
+  * fix(coding-agent): started language servers with the project's Python venv activated
+  * docs(agent): moved the TRACEPARENT changelog entry back under Unreleased
+  * fix(agent): parse TRACEPARENT without relying on a registered global propagator
+  * docs(agent): credit #18494 in changelog
+  * feat(agent): parented root telemetry spans to the TRACEPARENT env context
+  * test(coding-agent): consolidate active-repo cap regression
+  * docs(changelog): attribute PR #20049
+  * perf(coding-agent): cap direct-child repo scan in scratch dirs
+  * feat(robomp): skip PR review for configured bot authors
+  * test(robomp): pin max_event_history overflow boundary through the real client
+  * fix(robomp): make agent event history limit configurable
+  * docs: move changelog entries to Unreleased
+  * fix(coding-agent): guard the retry record and stop claiming the retry was sent
+  * fix(coding-agent): cut the retry error with previewLine and log the JobSnapshot field
+  * fix(coding-agent): bound and sanitize the retry error on task rows
+  * docs: credit changelog entry
+  * feat(coding-agent): show a subagent's automatic retry in running task rows
+  * docs(changelog): credit /cd alias to PR #18591
+  * feat(slash): /cd as an alias of /move
+  * docs: credit #18486 in changelog
+  * fix(mistral): map model_length stop reason and align mistral-large-4 reasoning ladder
+  * docs(changelog): list #16644 under Unreleased
+  * test(coding-agent): cover discovered APPEND_SYSTEM.md imports through buildSessionOptions
+  * fix(coding-agent): expand @path imports in APPEND_SYSTEM.md and SYSTEM.md
+  * fix(ai): accept one complete tool-call JSON object followed by stray closers
+  * feat(coding-agent): export the guided-goal interview kickoff
+  * fix(coding-agent): attribute task completion estimates by subagent id
+  * docs(coding-agent): attribute async job completion estimate changelog entry
+  * feat(coding-agent): expose subagent completion estimate in the async job snapshot
+  * fix(coding-agent): support quoted paths in /export and split export args on all whitespace
+
+-------------------------------------------------------------------
+Sun Dec 06 16:53:28 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 19.4.6:
+  * chore: bump version to 19.4.6
+  * docs(natives): filed the open -R entry under Unreleased
+  * docs(changelog): clarify commit() result entry
+  * fix(builtins): routed macos open -R through /usr/bin/open
+  * fix(ghidra): ran the managed pyghidra worker without a console
+  * fix(tui): set alternate scroll only while the alternate screen is up
+  * fix(coding-agent): held find withdrawal behind an in-flight first request
+  * fix(coding-agent): listed mcp resources on a bare mcp:// read
+  * fix(coding-agent): stopped flagging Windows paths and @ mentions as secrets
+  * fix(catalog): stopped replaying unsigned thinking to a declared signing endpoint
+  * fix(compaction): advanced past a failed native compaction instead of replaying it
+  * docs: filed merged PR changelog entries under Unreleased
+  * fix(coding-agent): kept backticks in app names from breaking the apps.open note
+  * ci(ci): triggered CI when only the shared TypeScript config changes
+  * fix(ai,coding-agent): stopped holding agent.db's write lock while waiting on the OS vault
+  * docs(coding-agent): add the changelog entry for #21979
+  * fix(commit): document the fields commit() returns
+  * docs(coding-agent): dropped changelog entries for frecency repairs no release needed
+  * test(natives): trimmed the WPF wheel step bound test to its boundaries
+  * refactor(coding-agent): simplified the job-limit holder list and its tests
+  * docs(coding-agent): linked the frecency column changelog entry to its PR
+  * fix(coding-agent): added every missing frecency column to v7 usage tables
+  * fix(coding-agent): kept 'Nothing produced yet' and asserted the output contract, not wording
+  * test(coding-agent): covered a tan that ends on a provider error
+  * test(coding-agent): covered the todo-reminder reply with a real session and kept restated reports once
+  * fix(tui): read the Windows console in batches so terminal image pastes are fast
+  * fix(coding-agent): kept bookkeeping entries out of the /tree and rewind branch graphs
+  * fix(coding-agent): ended a todo-reminder reply at a synthetic prompt
+  * fix(coding-agent): closed a todo-reminder reply with its last prose instead of its first
+  * fix(coding-agent): counted server work in a failed todo-reminder reply message
+  * fix(coding-agent): ended a todo-reminder reply at new input and kept it open through paused turns
+  * fix(coding-agent): stopped agent:// promising output from main agents
+  * fix(coding-agent): kept a cancelled or sidecar-shadowed tan report out of agent://
+  * docs(coding-agent): credited the changelog entry
+  * docs(coding-agent): credited the changelog entry
+  * fix(coding-agent): published a finished /tan's report to agent://
+  * fix(coding-agent): kept an agent's report when a todo reminder only gets its todos marked done
+  * docs(natives,coding-agent): link the CHANGELOG entries to PR 21929
+  * docs(coding-agent): link the CHANGELOG entries to PR 21922
+  * docs(natives): link the CHANGELOG entries to PR 21919
+  * docs(natives): say listed window in the focusedWindow changelog entry
+  * fix(natives,coding-agent): return the user's app as inFrontOf and word the note as measured
+  * fix(coding-agent): stop session stream reads at the opened size and start them small
+  * fix(natives,coding-agent): report when an app opened in the background came in front of the user's
+  * fix(natives): read the macOS front app from the window server when listing windows
+  * perf(coding-agent): read large sessions through one reused buffer and yield via setImmediate
+  * fix(coding-agent): added frecency_at to v7 usage tables that lack it
+  * refactor(catalog): share the Qwen4 wire contract on alibaba-token-plan
+  * chore(catalog): add the changelog entry for the Token Plan limits fix
+  * fix(catalog): cover qwen4-max and newer models on alibaba-token-plan
+  * docs(natives): record the released WPF scroll regression fix
+  * test(natives): scale WPF scroll fixtures to their wheel settings
+  * refactor(natives): trim WPF scroll plans and document their bound
+  * fix(natives): document qualified wheel refusals and format propagation
+  * refactor(natives): propagate a refused WPF scroll plan
+  * fix(natives): retain wheel fallback on ineligible WPF routes
+  * fix(natives): preserve WPF wheel range refusals and prepare both axes
+  * style(natives): format the WPF scroll step bound
+  * fix(natives): refuse oversized WPF scrolls before sending input
+  * docs(natives): link the CHANGELOG entries to PR 21896
+  * docs(natives): note corrected Windows takeover refusal
+  * refactor(coding-agent): retain existing takeover guidance
+  * fix(natives): preserve existing takeover refusal diagnoses
+  * fix(natives): remember held input at the Windows takeover deadline
+  * test(coding-agent): pinned each DeepSeek switch row's shape premise
+  * test(coding-agent): pin DeepSeek's text view over a re-render after a model switch
+  * docs: sync zh-CN README with English README
+  * fix(coding-agent): showed owner ids quoted, escaped and cut in the job-limit refusal
+  * fix(shell): kept read -t on here-documents and here-strings bash passes through a pipe
+  * docs(coding-agent): credited #21864 in the changelog
+  * fix(coding-agent): counted ownerless jobs apart from the holders in the job-limit refusal
+  * fix(shell): ignored read -t on regular files, as bash does
+  * fix(browser): named the process holding the shared browser profile
+  * fix(coding-agent): counted the job-limit holders only when the limit refuses, and covered the holders past the listed eight
+  * docs(coding-agent): credited #21834 in the changelog
+  * fix(coding-agent): kept ownerless jobs apart from an agent named like their label in the job-limit refusal
+  * fix(coding-agent): named the agents holding the running jobs when the background job limit refuses one
+
+-------------------------------------------------------------------
+Sun Dec 06 16:51:00 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 19.4.5:
+  * chore: bump version to 19.4.5
+  * fix(scripts): ran bun2nix with `bun x` so Windows releases do not hang
+  * fix(browser-relay): re-emptied a late foreign commit in opaque-origin frames by load count
+  * fix(coding-agent): addressed review of the CI timing flake fixes
+  * fix(coding-agent): fixed the races behind tests that flaked in CI on timing
+  * fix(coding-agent): stored frecency as a bounded decayed count
+  * fix(coding-agent): kept __proto__ usage keys ordinary and folded v6-window uses into frecency
+  * feat(coding-agent): ranked slash-command autocomplete by frecency
+  * refactor(mnemopi): dropped the unused useSynonyms option from clipRecallContent
+  * fix(ai): kept post-spend reports and notified the broker on reconciled resets
+  * fix(autolearn): made the capture cap a setting and announced stopped captures
+  * fix(ai): kept uncovered limits when reconciling a lost Claude reset
+  * fix(ai): dropped restored limits from a reset account's cached usage report
+  * fix(autolearn): capped detached capture at ten model turns
+  * fix(autolearn): bounded repeated tool calls in the capture turn
+  * test(coding-agent): parsed the whole relaunch argv in the restart tests
+  * test(builtins): waited out the sleep child's exec before pgrep and lsof match its name
+  * test(mnemopi): made the coverage ordering case fail without the coverage pass, offline
+  * docs(mnemopi): credited #21851 in the changelog
+  * fix(coding-agent): stopped flagging non-ascii pasted prose as secrets
+  * fix(mnemopi): shared the recall word pattern and honored useSynonyms when clipping a preview
+
+-------------------------------------------------------------------
+Sun Dec  6 09:18:56 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Use thin LTO and 16 codegen units for omp-natives release build
+  (CARGO_PROFILE_RELEASE_LTO=thin,
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16) to avoid rustc OOM on
+  OBS aarch64 workers.
+
+-------------------------------------------------------------------
+Sat Dec  5 09:03:38 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Build oh-my-pi from source instead of packaging
+prebuilt binaries:
+  * Switch _service from download_files to obs_scm and cargo_vendor.
+  * Compile omp-natives (.node addon) from Rust source with
+    0001-rust-stable-compatibility.patch for stable rustc.
+  * Add node_vendor and node-vendor.tar.zst for offline JS dependencies;
+    bundle the CLI via bundle-dist.ts and run on system bun.
+  * Add 0002-bundle-runtime-externals.patch to inline puppeteer-core 
+    and @babel/parser into dist/cli.js.
+  * Add 0003-disable-system-self-update.patch to disable self-update
+    under /usr.
+  * Add README.SUSE documenting source regeneration and packaging layout.
+
+-------------------------------------------------------------------
+Fri Dec 04 02:26:22 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 19.4.3:
+  * chore: bump version to 19.4.3
+  * fix(rust): clear Windows-only clippy errors that block the release gate
+  * docs(vfs): point discover_git_roots_with at the cached discovery
+  * fix(vfs): map only MSYS directories of a verified Git root
+  * fix(shell): one MSYS path resolver for the Windows shell and its utilities
+  * feat(signing): moved release signing from esigner to cloud kms
+  * style(ast): rustfmt is_doc_comment
+  * style: format browser-interactions test
+  * fix(browser): refuse a focus handoff into a modal dialog, shadow roots included
+  * fix(browser): count a focus handoff only when the target took focus first
+  * fix(browser): keep the modal check on a focus handoff; disarm after a ready download wait
+  * fix(coding-agent): fix the native/unit CI failures hosted runners hit
+  * test(daemon): write the corrupt-store fixture with Bun.write
+  * fix(ci): restore main's type check, clippy and daemon client test
+  * docs(changelog): drop the duplicate #16623 entry; main's fix landed first
+  * fix: address review of batch PR #21624
+  * fix: address review of the p2 merge batch
+  * refactor(secrets): one readable-name check for pasted names and file stems
+  * docs(coding-agent): keep one changelog entry for the memory snapshot fix
+  * docs(changelog): take main's changelog and keep the PR's own entry
+  * fix(coding-agent): scope the recorded memory snapshot to its memory root
+  * docs(coding-agent): changelog entry for resumed memory snapshot (#21557)
+  * fix(tui): preserved the setup sign-in prompt in short terminals
+  * refactor(coding-agent): trim the plan review cursor change
+  * fix(coding-agent): reuse the recorded memory snapshot on resume
+  * fix(coding-agent): drew the login link outside the dialog box
+  * docs(changelog): take main's changelog and keep the PR's own entry
+  * fix(coding-agent): reset the plan annotation cursor when the body row count changes
+  * docs(changelog): take main's changelog and keep the PR's own entry
+  * fix(coding-agent): keep Down walking a plan that fits
+  * fix(coding-agent): draw the plan review annotation cursor row
+  * fix(coding-agent): draw the plan review annotation row once the cursor walks below the top
+  * fix(coding-agent): put the plan review annotation on the top visible row after a resize
+  * fix(coding-agent): keep the plan review annotation on its plan line when the view height shrinks
+  * fix(coding-agent): walk the plan review annotation cursor down before leaving the body
+  * fix(coding-agent): keep the plan review annotation on the top row after page scrolls
+  * docs(coding-agent): credit the plan review annotation fix in the changelog
+  * fix(coding-agent): reset the plan review annotation cursor on external edits
+  * fix(coding-agent): annotate the plan line under a cursor so the final lines are reachable
+  * test(coding-agent): reproduce plan review annotation missing the final lines
+  * feat(ai): aligned claude code oauth wire with 2.1.336 and its new betas
+  * fix(coding-agent): streamed redacted output and sse frames under secrets
+  * refactor(natives)!: removed the unused TtyWriter
+  * fix(tui): ended terminal writes only between escape sequences
+  * fix(tui): resent the native surface in place when tern loses a message
+  * fix(shell): deferred shell visualization and replay
+  * fix(shell): bounded file-change previews off the ui thread
+  * fix(tui): kept stray stdout writes off the terminal while the TUI runs
+  * fix(models): shared cooldowns for unavailable local servers
+  * fix(git): sped up tag sorting
+  * fix(coding-agent): bounded chart labels to the viewport
+  * fix(coding-agent): bounded semibold chart labels by dejavu bold
+  * fix(coding-agent): sized chart labels for dejavu sans advances
+  * fix: address Codex review on advisors, skill metadata and title prefix
+  * fix(daemon): launch anyway when the launch-claim lock itself is unusable
+  * fix(agent-url): hide the peer roster from subagents with peer messaging off
+  * fix(launch): don't drop a newer quiet service's lease record on a stale retake
+  * fix: address Codex review on retaken quiet leases and cross-instance guidance
+  * fix(coding-agent): place /fork pane|tab in Herdr desktop terminals through hc (#21387)
+  * fix(tui): repaint Herdr desktop resizes in place under WSL and Orca
+  * fix: reviewer P3s on the second sweep
+  * fix: address roboomp review on the second sweep
+  * fix(skills): keep the prompt's hidden-skill snapshot when a session reset clears hides
+  * fix: address Codex review on the second sweep
+  * fix(launch): forget an ownerless lease once its name is owned, unleased or ended
+  * fix(launch): retake leases of ownerless services after a daemon reconnect
+  * fix: sweep of 11 open issues (settings, subagents, daemon, extensions)
+  * fix(lsp): scoped servers outside the session cwd to their own project
+  * fix(lsp): found root markers for files outside the session cwd
+  * docs: list supportsNoneToolChoice among Anthropic compat keys
+  * fix(catalog): apply MiniMax-M4 mandatory thinking on every host
+  * fix(browser): treat a process without signalCode as running
+  * fix: restart retained Python kernels on passthrough change; treat signal-killed apps as exited
+  * fix(ai,catalog): address PR #21592 review feedback
+  * fix: re-key retained Python kernels on env passthrough; skip TS triple-slash directives as doc comments
+  * docs(changelog): add #21592 attribution for MiniMax-M4
+  * feat(catalog,ai): add MiniMax-M4 and tighten MiniMax Anthropic handling
+  * fix(tui): enabled alternate scroll so the wheel scrolls report pages in iTerm2
+  * fix(coding-agent): loaded context files at a dot-named project root
+  * fix: drop worktree auto-reclaim (#13202); bind Esc stop confirmation to its turn
+  * fix: key Python runtimes by resolved env; keep a listening daemon alive
+  * feat(coding-agent): used tern's stencil account without a login
+  * test(coding-agent): ran eval write journaling against a private daemon
+  * build(coding-agent/scripts): branded compiled Windows executables with omp icon and version info
+  * chore(collab-web): replaced favicons and og-image with omp.sh assets
+  * fix(coding-agent): required filename evidence before skipping tokens
+  * fix(coding-agent): kept grouped tokens flagged after file name exemption
+  * fix(task): serialize isolation reclaim with slot claims
+  * fix(coding-agent): stopped flagging pasted file names as secrets
+  * fix: scope new settings to the session and fix PR CI regressions
+  * fix(acp): journal ACP permission approvals
+  * fix(extensions): journal every tool approval exactly once
+  * fix(mcp): make /mcp disable stick for a server enabled past its platforms
+  * fix: address review nits on the issue sweep
+  * fix: sweep of 31 open issues across coding-agent, natives and tooling
+  * fix(eval): point a prelude approval's journal records at the eval call
+  * refactor(extensions): let the approval broker report every approval
+  * fix(tui): keep ConPTY out of the Herdr desktop in-place resize rule
+  * docs(tui): changelog for Herdr desktop resize repaint (#21099)
+  * fix(tui): repaint in place on resize in Herdr desktop panes
+  * test(tui): cover in-place resize inside a Herdr desktop terminal
+  * fix(extensions): give the ACP gate's approval events an approvalId, prompt and by
+  * refactor(extensions): settle tool approvals in one ApprovalBroker
+  * fix(extensions): render the approval prompt only for a dialog or approval handlers
+  * docs(changelog): link the approval entry to #21356
+  * feat(extensions): let extensions answer tool approvals
+
+-------------------------------------------------------------------
+Thu Dec  3 16:35:58 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Initial commit 

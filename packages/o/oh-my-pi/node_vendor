@@ -1,0 +1,83 @@
+#!/bin/bash
+# Produce the JS/TS dependency tarball, node-vendor.tar.zst.
+#
+# Run by the maintainer on a version bump, from the package directory. This is
+# not an OBS source service: it needs network access, Bun, and disk, none of
+# which belong in an OBS build.
+#
+# The archive holds hoisted node_modules as `bun install` lays it out without
+# running lifecycle scripts, plus node-vendor.sha256 so %prep can verify the
+# unpacked tree still matches package.json, bun.lock, workspace manifests, and
+# patches/ from Source0.
+#
+# Run after updating Source0 / oh-my-pi/:
+#     ./node_vendor
+# then commit node-vendor.tar.zst alongside the updated tarball.
+
+set -euo pipefail
+
+outdir="."
+srcdir="oh-my-pi"
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --srcdir)   srcdir="$2"; shift 2 ;;
+        --outdir)   outdir="$2"; shift 2 ;;
+        *) echo "$0: unknown option: $1" >&2; exit 1 ;;
+    esac
+done
+
+[ -d "$outdir" ] || {
+    echo "$0: output directory not found: $outdir" >&2
+    exit 1
+}
+abs_outdir=$(cd "$outdir" && pwd)
+
+[ -f "$srcdir/package.json" ] && [ -f "$srcdir/bun.lock" ] || {
+    echo "$0: $srcdir/package.json or bun.lock not found; pass --srcdir <dir>" >&2
+    exit 1
+}
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/omp-node-vendor.XXXXXXXX")
+trap 'rm -rf "$work"' EXIT
+
+echo "installing JS dependencies from $srcdir"
+cp "$srcdir/package.json" "$srcdir/bun.lock" "$srcdir/bunfig.toml" "$work/"
+cp -a "$srcdir/patches" "$work/"
+
+for pkg in "$srcdir"/packages/*/package.json "$srcdir/python/robomp/web/package.json"; do
+    rel="${pkg#"$srcdir"/}"
+    install -Dm0644 "$pkg" "$work/$rel"
+done
+
+(
+    cd "$work"
+    bun install --frozen-lockfile --ignore-scripts --backend=copyfile
+)
+
+# The lockfile must stay untouched so node-vendor.sha256 describes Source0.
+cmp "$work/bun.lock" "$srcdir/bun.lock"
+
+(
+    cd "$work"
+    shopt -s nullglob
+    sha256sum package.json bun.lock bunfig.toml patches/*.patch packages/*/package.json python/robomp/web/package.json >node-vendor.sha256
+)
+
+# Verify patched puppeteer-core landed in hoisted node_modules.
+test -d "$work/node_modules/puppeteer-core"
+
+archive="node-vendor.tar.zst"
+echo "packing $archive"
+(
+    cd "$work"
+    shopt -s nullglob
+    entries=(node_modules node-vendor.sha256)
+    for d in packages/*/node_modules python/robomp/web/node_modules; do
+        [ -e "$d" ] && entries+=("$d")
+    done
+    tar --sort=name --format=gnu --mtime=@0 --owner=0 --group=0 --numeric-owner \
+        -I 'zstd -19 -T0' -cf "$abs_outdir/$archive.tmp" "${entries[@]}"
+)
+mv "$abs_outdir/$archive.tmp" "$abs_outdir/$archive"
+
+echo "wrote $outdir/$archive ($(du -h "$abs_outdir/$archive" | cut -f1))"

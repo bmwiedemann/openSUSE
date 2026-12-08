@@ -1,0 +1,12 @@
+--- a/packages/coding-agent/src/cli/update-cli.ts
++++ b/packages/coding-agent/src/cli/update-cli.ts
+@@ -305,7 +305,8 @@ function tryRealpath(p: string): string | undefined {
+  */
+ export async function canSelfUpdate(): Promise<boolean> {
+ 	if (isSourceCheckout()) return false;
+-	if (isPathInDirectory(isCompiledBinary() ? process.execPath : import.meta.dir, NIX_STORE_DIR)) return false;
++	const installDir = isCompiledBinary() ? process.execPath : import.meta.dir;
++	if (isPathInDirectory(installDir, NIX_STORE_DIR) || isPathInDirectory(installDir, "/usr")) return false;
+ 	return (await managedInstallName(process.execPath)) === undefined;
+ }
+ 
