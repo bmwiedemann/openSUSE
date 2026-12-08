@@ -23,7 +23,7 @@
 %define lib_p256m   libp256m
 %define _rname      mbedtls
 Name:           mbedtls-3
-Version:        3.6.7
+Version:        3.6.8
 Release:        0
 Summary:        Libraries for crypto and SSL/TLS protocols
 License:        Apache-2.0 OR GPL-2.0-or-later
@@ -94,8 +94,12 @@ Requires:       %{lib_everest} = %{version}
 Requires:       %{lib_p256m} = %{version}
 Requires:       %{lib_tls} = %{version}
 Requires:       %{lib_x509} = %{version}
-Conflicts:      mbedtls-devel >= 4
-Conflicts:      mbedtls-devel < 3
+Conflicts:      pkgconfig(mbedcrypto) < 3
+Conflicts:      pkgconfig(mbedcrypto) >= 4
+Conflicts:      pkgconfig(mbedtls) < 3
+Conflicts:      pkgconfig(mbedtls) >= 4
+Conflicts:      pkgconfig(mbedx509) < 3
+Conflicts:      pkgconfig(mbedx509) >= 4
 Provides:       mbedtls-devel = %{version}-%{release}
 
 %description devel

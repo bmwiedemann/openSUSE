@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Mon Dec  7 12:47:31 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- update to 3.6.8: security release fixing TLS, X.509
+  and side-channel flaws (21 CVEs):
+  * TLS handshake flaws incl auth bypass and SNI
+    bypass (CVE-2026-93843, CVE-2026-115491,
+    CVE-2026-93831, CVE-2026-116375, CVE-2026-115490
+    (boo#1293708), CVE-2026-93776, CVE-2026-93777,
+    CVE-2026-93844, CVE-2026-115488)
+  * X.509 and crypto flaws incl overflow and CRL
+    issues (CVE-2026-116462, CVE-2026-90469,
+    CVE-2026-90475, CVE-2026-93845, CVE-2026-50582,
+    CVE-2026-90470, CVE-2026-115489 (boo#1293709))
+  * Spectre and timing side channels
+    (CVE-2026-115493 (boo#1293707), CVE-2026-93833,
+    CVE-2026-93835, CVE-2026-93842, CVE-2026-115492)
+  * new CMake config options, getrandom() PSA init
+- spec cleanup: pkgconfig() conflicts (spec-cleaner)
+
+-------------------------------------------------------------------
 Mon Jul 13 15:43:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - update to 3.6.7:

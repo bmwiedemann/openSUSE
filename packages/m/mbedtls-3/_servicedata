@@ -1,6 +1,4 @@
 <servicedata>
-  <service name="tar_scm">
-    <param name="url">https://github.com/Mbed-TLS/mbedtls.git</param>
-    <param name="changesrevision">068ff080b369adfac81509f9b57b2afabaf82dc5</param>
-  </service>
-</servicedata>
+<service name="tar_scm">
+                <param name="url">https://github.com/Mbed-TLS/mbedtls.git</param>
+              <param name="changesrevision">82e69999f91126589a28b70dd75b69fbcabe2711</param></service></servicedata>

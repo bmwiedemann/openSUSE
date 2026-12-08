@@ -15,4 +15,14 @@
     <comment>update to 3.6.7 - upstream security release fixing 16 CVEs (remote buffer overflows CVE-2026-50580/-35336/-50713, use-after-free CVE-2026-50579, X.509 CA-bit forgery CVE-2026-49300, RSA/ECC side channels, and more). ABI-compatible: sonames unchanged. Changelog also references the openSUSE bugs for the 3.6.6 CVE batch (boo#1261448-boo#1261527) this package carries. Built + ctest green on aarch64.</comment>
     <requestid>1365402</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>e507e5a21c9f21378b0fea878d5e0dae</srcmd5>
+    <version>3.6.8</version>
+    <time>1796750032</time>
+    <user>anag_factory</user>
+    <comment>Update mbedtls-3 to 3.6.8: security release fixing 21 CVEs
+- boo#1293707 CVE-2026-115493, boo#1293708 CVE-2026-115490, boo#1293709 CVE-2026-115489
+- openSUSE_Factory/x86_64 not built: repo stalled on OBS</comment>
+    <requestid>1403793</requestid>
+  </revision>
 </revisionlist>
