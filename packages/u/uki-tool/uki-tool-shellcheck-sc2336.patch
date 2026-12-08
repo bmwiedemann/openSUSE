@@ -1,0 +1,20 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Use cp -R instead of cp -r to appease ShellCheck SC2336
+References: https://www.shellcheck.net/wiki/SC2336
+
+ShellCheck SC2336 warns that 'cp -r' behavior is implementation-defined
+in POSIX sh. Use 'cp -R' to pass build_verify in build.sh.
+
+Index: unified-kernel-image-tool-1.5.0+1.g563332e/tests/vm.sh
+===================================================================
+--- unified-kernel-image-tool-1.5.0+1.g563332e.orig/tests/vm.sh
++++ unified-kernel-image-tool-1.5.0+1.g563332e/tests/vm.sh
+@@ -46,7 +46,7 @@ VM_BOOTED_CHECK="(automatic login)"
+ vm_setup() {
+     src_dir="$1"
+     test_dir="$2"
+-    cp -r "${src_dir}/tests/mkosi"/* "${test_dir}"/
++    cp -R "${src_dir}/tests/mkosi"/* "${test_dir}"/
+     # Tips to get sources into the build
+     ln -s "${src_dir}" "${test_dir}/mkosi.skeleton"
+ }

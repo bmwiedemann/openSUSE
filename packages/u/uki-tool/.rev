@@ -55,4 +55,17 @@
     <comment>Release to 1.5.0 with SC2048 fix</comment>
     <requestid>1279737</requestid>
   </revision>
+  <revision rev="8" vrev="2">
+    <srcmd5>39cc608d86da2fa2cc7e971490ac26a8</srcmd5>
+    <version>1.5.0+1.g563332e</version>
+    <time>1796766214</time>
+    <user>dimstar_suse</user>
+    <comment>- Add uki-tool-shellcheck-sc2336.patch: Use cp -R to appease ShellCheck SC2336.
+
+- Add requires to squashfs
+  * Use the archive name given by the git project
+- Add patch 0001-grub2-check-kernel-version-only-when-add-initrd.patch
+  * Fix the line parser in build</comment>
+    <requestid>1404095</requestid>
+  </revision>
 </revisionlist>

@@ -26,6 +26,8 @@ Summary:        Tool for the UKI and static-initrd project
 License:        MIT
 URL:            https://github.com/keentux/unified-kernel-image-tool.git
 Source:         %{archive_name}-%{version}.tar.xz
+# PATCH-FIX-UPSTREAM uki-tool-shellcheck-sc2336.patch dimstar@opensuse.org -- Use cp -R to appease ShellCheck SC2336
+Patch0:         uki-tool-shellcheck-sc2336.patch
 BuildArch:      noarch
 BuildRequires:  ShellCheck
 BuildRequires:  bash-sh
@@ -50,8 +52,6 @@ Requires:       rpm
 Requires:       squashfs
 # Require to have lsinitrd
 Requires:       dracut
-
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 
 %description
 Tool that regroups useful command dealing with the Unified Kernel Image (UKI)

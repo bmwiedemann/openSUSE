@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 18:53:09 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add uki-tool-shellcheck-sc2336.patch: Use cp -R to appease ShellCheck SC2336.
+
+-------------------------------------------------------------------
 Sat May 24 09:37:15 UTC 2025 - Valentin Lefebvre <valentin.lefebvre@suse.com>
 
 - Update to version 1.5.0+1.g563332e:
@@ -222,7 +227,7 @@ Mon Sep 25 08:41:28 UTC 2023 - valentin.lefebvre@suse.com
 -------------------------------------------------------------------
 Wed Jul 12 09:58:52 UTC 2023 - Valentin Lefebvre <valentin.lefebvre@suse.com>
 
-- Add requires to squashfs 
+- Add requires to squashfs
 
 -------------------------------------------------------------------
 Wed Jul 12 09:18:41 UTC 2023 - Valentin Lefebvre <valentin.lefebvre@suse.com>
@@ -230,12 +235,12 @@ Wed Jul 12 09:18:41 UTC 2023 - Valentin Lefebvre <valentin.lefebvre@suse.com>
 - Update to 0.2.1
   * Add extension format squashfs
 - specfile
-  * Use the archive name given by the git project 
+  * Use the archive name given by the git project
 
 -------------------------------------------------------------------
 Tue Jun  6 15:40:52 UTC 2023 - Valentin Lefebvre <valentin.lefebvre@suse.com>
 
-- Add patch 0001-grub2-check-kernel-version-only-when-add-initrd.patch 
+- Add patch 0001-grub2-check-kernel-version-only-when-add-initrd.patch
 
 -------------------------------------------------------------------
 Tue Jun  6 08:29:13 UTC 2023 - Valentin Lefebvre <valentin.lefebvre@suse.com>
@@ -244,7 +249,7 @@ Tue Jun  6 08:29:13 UTC 2023 - Valentin Lefebvre <valentin.lefebvre@suse.com>
   * Add grub2 command
   * Update documentation
   * Update uki installation path
-  * Fix the line parser in build 
+  * Fix the line parser in build
 
 -------------------------------------------------------------------
 Tue May  9 06:50:48 UTC 2023 - Valentin Lefebvre <valentin.lefebvre@suse.com>
