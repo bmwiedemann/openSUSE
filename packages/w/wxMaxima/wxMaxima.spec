@@ -16,14 +16,14 @@
 #
 
 
-# Test fails
-# https://github.com/wxMaxima-developers/wxmaxima/issues/1775
-%bcond_without tests
 %define X_display ":98"
 %define __builder ninja
 %define tarname wxmaxima
+# Test fails
+# https://github.com/wxMaxima-developers/wxmaxima/issues/1775
+%bcond_without tests
 Name:           wxMaxima
-Version:        26.10.0
+Version:        26.12.0
 Release:        0
 Summary:        Graphical User Interface for the maxima Computer Algebra System
 License:        GPL-2.0-or-later
@@ -39,26 +39,41 @@ BuildRequires:  hicolor-icon-theme
 BuildRequires:  maxima >= 5.30.0
 BuildRequires:  maxima-exec-sbcl
 BuildRequires:  ninja
+BuildRequires:  pkgconfig
 BuildRequires:  po4a
 BuildRequires:  wxGTK3-devel >= 3.1.5
 BuildRequires:  pkgconfig(fribidi)
 # gnuplot is needed for plotting
 Requires:       gnuplot
 Requires:       maxima >= 5.30.0
-Recommends:     %{name}-lang
+ExcludeArch:    ppc64 ppc64le
+%lang_package
 # SECTION For tests
 %if %{with tests}
 BuildRequires:  appstream-glib
 BuildRequires:  xvfb-run
 %endif
 # /SECTION
-ExcludeArch:    ppc64 ppc64le
-
-%lang_package
 
 %description
 wxMaxima is a GUI for the computer algebra system maxima
 based on wxWidgets.
+
+%package fish-completion
+Summary:        Fish shell completions for wxmaxima cmdline utils
+Requires:       fish
+Recommends:     (wxMaxima and fish)
+
+%description fish-completion
+This package provides Fish shell completions for wxmaxima cmdline utils.
+
+%package zsh-completion
+Summary:        Zsh shell completions for wxmaxima cmdline utils
+Requires:       zsh
+Recommends:     (wxMaxima and zsh)
+
+%description zsh-completion
+This package provides Zsh shell completions for wxmaxima cmdline utils.
 
 %prep
 %autosetup -p1 -n %{tarname}-Version-%{version}
@@ -104,12 +119,21 @@ popd
 %{_datadir}/icons/hicolor/*/apps/io.github.wxmaxima_developers.wxMaxima.*
 %{_datadir}/icons/hicolor/*/mimetypes/text-x-wx*.svg
 %{_datadir}/applications/*.desktop
-%{_datadir}/bash-completion/completions/wxmaxima
+%{_datadir}/bash-completion/completions/*
 %{_datadir}/metainfo/*.appdata.xml
 %{_mandir}/man1/wxm*%{ext_man}
 %{_mandir}/*/man1/wxm*%{ext_man}
 %{_datadir}/mime/packages/*.xml
 %{_datadir}/pixmaps/*
+
+%files fish-completion
+%dir %{_datadir}/fish
+%dir %{_datadir}/fish/vendor_completions.d
+%{_datadir}/fish/vendor_completions.d/*.fish
+
+%files zsh-completion
+%dir %{_datadir}/zsh/site-functions
+%{_datadir}/zsh/site-functions/_wxmaxima
 
 %files lang -f %{name}.lang
 
