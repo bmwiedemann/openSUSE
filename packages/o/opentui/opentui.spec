@@ -22,7 +22,7 @@
 # Upstream's build.zig refuses to run on anything but this exact version, and
 # the Zig releases it brackets are not source compatible, so a range would be
 # a lie. When Factory moves on, this package has to be rebased, not relaxed.
-%global zig_version 0.17.0
+%global zig_version 0.17.1
 # The npm names for the platform the native library is built for. OpenTUI
 # resolves it as @opentui/core-<platform>-<arch>/libopentui.so, using Node's
 # names for both, not the RPM ones.
@@ -37,7 +37,7 @@
 %global ffmpeg_version 9.0.2
 %global zlib_version 1.3.2
 Name:           opentui
-Version:        0.8.4
+Version:        0.9.12
 Release:        0
 Summary:        Library for building terminal user interfaces
 # MIT upstream; everything below is compiled into libopentui.so: miniaudio
@@ -81,7 +81,7 @@ Provides:       bundled(miniaudio) = 0.11.22
 Provides:       bundled(stb) = 2.18
 Provides:       bundled(uucode) = 0.2.0
 Provides:       bundled(wuffs) = 0.3
-Provides:       bundled(yoga) = 3.2.1
+Provides:       bundled(yoga) = 3.2.2~git41118bd
 Provides:       bundled(zlib) = %{zlib_version}
 # Upstream supports no other architecture: SUPPORTED_TARGETS in
 # packages/native/build.zig lists only x86_64 and aarch64.
@@ -298,10 +298,11 @@ for pkg in core keymap solid; do
             scripts/bench-js-node.ts scripts/native-symbols.ts \
             scripts/native-symbols.test.ts scripts/package-native-symbols.ts \
             scripts/variants.ts scripts/reconciler-benchmark.ts \
-            scripts/branch-cov.ts scripts/branch-cov-map.ts \
-            scripts/branch-cov-preload.ts scripts/native-abi.ts \
-            scripts/native-abi-pointers.ts scripts/native-abi.zig \
-            scripts/native-scene.fixture.tsx
+            scripts/branch-cov.ts scripts/branch-cov-preload.ts \
+            scripts/branch-cov.test.ts scripts/native-abi.ts \
+            scripts/native-abi-rust.ts scripts/native-abi-pointers.ts \
+            scripts/native-abi.test.ts scripts/native-abi.zig \
+            scripts/rust-tables.ts scripts/native-scene.fixture.tsx
       rmdir scripts 2>/dev/null || :
       find . -name '*.test.ts' -delete
       find . -name '__snapshots__' -type d -prune -exec rm -rf {} +

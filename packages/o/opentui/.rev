@@ -109,4 +109,12 @@ opentui = 0.5.14 exactly.</comment>
     <comment>Update to 0.8.4 (restores deleted devel package; unblocks opencode 2.3.0 which pins 0.8.4 exactly)</comment>
     <requestid>1397590</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>dac882da8ef19d6cf69893da3d27fd61</srcmd5>
+    <version>0.9.12</version>
+    <time>1796749835</time>
+    <user>anag_factory</user>
+    <comment>Update opentui to 0.9.12: native markdown engine, renderer fixes, zig 0.17.1 floor.</comment>
+    <requestid>1403496</requestid>
+  </revision>
 </revisionlist>

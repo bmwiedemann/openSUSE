@@ -3,4 +3,5 @@
   <description>OpenTUI is a library for building terminal user interfaces. Layout, text
 shaping, buffer diffing and rendering are done by a native core written in
 Zig, which TypeScript programs drive over FFI.</description>
+  <devel project="devel:tools:building" package="opentui"/>
 </package>
