@@ -43,15 +43,13 @@
 %endif
 
 Name:           ansible
-Version:        15.0.0
+Version:        15.1.0
 Release:        0
 Summary:        Radically simple IT automation
 License:        GPL-3.0-or-later
 URL:            https://ansible.com/
 Source:         https://files.pythonhosted.org/packages/source/a/ansible/ansible-%{version}.tar.gz
 Source99:       %{name}-rpmlintrc
-# PATCH-FIX-UPSTREAM bsc#1285531 gh#ansible-collections/google.cloud#785 ansible-doc --list crash; drop once the packaged google.cloud includes it
-Patch0:         google-cloud-documentation-short_description-first.patch
 BuildRequires:  python-rpm-macros
 BuildRequires:  %{ansible_python}-base >= 3.10
 BuildRequires:  %{ansible_python}-setuptools
