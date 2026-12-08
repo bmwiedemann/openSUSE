@@ -1,0 +1,22 @@
+--- a/third_party/etcpak/etcpak/ProcessRGB.cpp
++++ b/third_party/etcpak/etcpak/ProcessRGB.cpp
+@@ -3193,6 +3193,8 @@
+     case 14:
+     case 15:
+         return 5;
++    default:
++        return 0;
+     }
+ }
+ 
+--- a/libs/gag/src/EtcpakSse41.cpp
++++ b/libs/gag/src/EtcpakSse41.cpp
+@@ -5,7 +5,7 @@
+ // file defines no encoders and available() reports none.
+ #include "EtcpakSse41.h"
+ 
+-#if defined(__SSE4_1__) && (defined(__x86_64__) || defined(__i386__)) && (defined(__GNUC__) || defined(__clang__))
++#if defined(__SSE4_1__) && defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+ #define GLOB2_ETCPAK_SSE41 1
+ // Every system header the encoders include, first, so their include guards
+ // keep them out of the namespace below.

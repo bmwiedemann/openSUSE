@@ -1,0 +1,37 @@
+-------------------------------------------------------------------
+Wed Nov 25 15:15:35 UTC 2026 - Bradley Arsenault <glob2-devel@nongnu.org>
+
+- Use fish as a build dependency for completion directory ownership.
+
+-------------------------------------------------------------------
+Mon Nov 23 22:55:00 UTC 2026 - Globulation 2 maintainers <glob2-devel@nongnu.org>
+
+- Update to 0.11.7.0.
+- Build with CMake against system SDL3 and FFmpeg.
+- Use VP9/Opus recording and a source-built, pinned asset encoder.
+- Drop superseded SCons and SDL 1.x patches.
+- Fix strict return-type compilation and use portable texture compression on i586.
+- Own the directories used by the fish shell completion.
+
+-------------------------------------------------------------------
+Sun Aug  9 20:38:11 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.de>
+
+- Drop the libboost_system check from glob2_SConstruct.patch and the
+  matching BuildRequires: it was added because Boost.Thread used to
+  pull in the Boost.System DSO.  Boost.System has been header-only
+  since Boost 1.69 and the stub library is gone as of Boost 1.88.
+
+-------------------------------------------------------------------
+Sun Nov 17 14:17:24 UTC 2024 - hui <sturm-fr@web.de>
+
+- fixed buildrequires,exchanged deprecated %patchN with %patch -P N
+
+-------------------------------------------------------------------
+Sat Feb  4 06:46:55 UTC 2023 - Carsten Ziepke <kieltux@gmail.com>
+
+- Rebase glob2_SConstruct.patch, added pthread
+
+-------------------------------------------------------------------
+Mon Sep 20 09:31:49 UTC 2021 - Matthias Mailänder <mailaender@opensuse.org>
+
+- initial packaging of version 0.9.4.4
