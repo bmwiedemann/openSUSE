@@ -17,14 +17,14 @@
 
 
 Name:           k9s
-Version:        0.51.0
+Version:        0.60.0
 Release:        0
 Summary:        Curses based terminal UI for Kubernetes clusters
 License:        Apache-2.0
 URL:            https://github.com/derailed/k9s
 Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
-BuildRequires:  go1.25 >= 1.25.1
+BuildRequires:  go1.26 >= 1.26.10
 ExcludeArch:    %{ix86}
 
 %description
