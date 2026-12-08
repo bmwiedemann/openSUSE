@@ -1,7 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec  8 09:14:09 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add amp-wl-clipboard-rs-type-inference.patch: Fix wl-clipboard-rs compilation with Rust 1.83+ never-type fallback.
+
+-------------------------------------------------------------------
 Tue Jan 13 16:39:36 UTC 2026 - Andreas Prittwitz <m4ng4n@gmx.de>
 
-- Fix build on openSUSE Tumbleweed by a source refresh. A service 
+- Fix build on openSUSE Tumbleweed by a source refresh. A service
   run was all that was needed.
 
 -------------------------------------------------------------------
@@ -56,4 +61,4 @@ Thu Feb 29 13:31:03 UTC 2024 - Enrico Belleri <kilgore.trout@idesmi.eu>
 -------------------------------------------------------------------
 Mon Mar  8 17:53:37 UTC 2021 - Enrico Belleri <idesmi@protonmail.com>
 
-- initial package @ 1485e4b25757df22f53af8109c39b6197c61de5a- 
+- initial package @ 1485e4b25757df22f53af8109c39b6197c61de5a-

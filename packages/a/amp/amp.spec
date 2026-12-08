@@ -24,6 +24,8 @@ License:        GPL-3.0-only
 URL:            https://github.com/jmacdonald/amp
 Source0:        %{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
+# PATCH-FIX-UPSTREAM Fix wl-clipboard-rs compilation with Rust 1.83+ never-type fallback
+Patch0:         amp-wl-clipboard-rs-type-inference.patch
 BuildRequires:  cargo-packaging
 BuildRequires:  cmake
 BuildRequires:  git-core
@@ -35,7 +37,9 @@ Text editor written in Rust, that aims to take the core interaction model of Vim
 simplify it, and bundle in the essential features required for a modern text editor.
 
 %prep
-%autosetup -a1
+%autosetup -a1 -p1
+new_hash=$(sha256sum vendor/wl-clipboard-rs-0.7.0/src/copy.rs | cut -d' ' -f1)
+sed -i -e "s/\"5888747756b71bf48d6a2ce4ba1471bb1bcae00853457f9b9d20f1a362c6d207\"/\"$new_hash\"/" vendor/wl-clipboard-rs-0.7.0/.cargo-checksum.json
 
 %build
 %{cargo_build}
