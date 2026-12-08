@@ -138,6 +138,9 @@ export PATH=$PWD/my-bin:$PATH
 %install
 %meson_install
 
+# Ensure the plugin dir skeleton exists even if no plugin is installed
+mkdir -p %{buildroot}%{_libdir}/radare2/%{version}
+
 chrpath -d %{buildroot}%{_bindir}/r2sdb
 
 # Conflict with snobol4 package
@@ -188,6 +191,11 @@ export PATH="$PWD/%{_vpath_builddir}/binr/radare2:$PATH"
 %{_bindir}/rax2
 
 %{_libdir}/libr_*.so.*
+
+# Own the plugin dir skeleton so packaged plugins (e.g. r2dec) do not
+# have to claim it themselves.
+%dir %{_libdir}/radare2
+%dir %{_libdir}/radare2/%{version}
 
 %dir %{_datadir}/radare2
 %dir %{_datadir}/radare2/%{version}

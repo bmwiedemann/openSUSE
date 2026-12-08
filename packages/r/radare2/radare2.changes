@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec  6 00:00:00 UTC 2026 - Michele Pagot <michele.pagot@suse.com>
+
+- Own the plugin directory skeleton (%{_libdir}/radare2/%{version}) so
+  packaged plugins (e.g. r2dec) do not have to claim it themselves.
+
+-------------------------------------------------------------------
 Sun Nov  8 11:48:35 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
 
 - Add big-openssl-i586.patch: fix 64-bit integer conversions and
