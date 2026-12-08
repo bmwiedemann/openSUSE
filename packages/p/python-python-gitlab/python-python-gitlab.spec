@@ -17,7 +17,7 @@
 
 
 Name:           python-python-gitlab
-Version:        9.0.0
+Version:        9.0.1
 Release:        0
 Summary:        Python module for interacting with the GitLab API
 License:        LGPL-3.0-only

@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Fri Dec  4 17:24:49 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 9.0.1:
+  * Bug Fixes
+    - api: Strip GitLab token headers on cross-origin redirects
+      (cd238c1)
+    - cli: Expose the required job artifact path (22c70f8)
+  * Documentation
+    - wikis: Say the wiki list is not paginated (c5b345f)
+  * Additional Release Information
+    - api: The PRIVATE-TOKEN and JOB-TOKEN headers are no longer
+      sent when a request is redirected to a different host, port
+      or scheme. A request that relied on the token reaching the
+      redirect target, for example a GitLab instance that redirects
+      to a new hostname, is no longer authenticated there. Use the
+      new URL when creating the Gitlab object.
+
+-------------------------------------------------------------------
 Sun Nov 29 06:27:49 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 9.0.0:
