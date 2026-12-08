@@ -1,0 +1,10 @@
+<services>
+  <service name="download_files" mode="manual"/>
+  <service name="go_modules" mode="manual"/>
+  <service name="node_modules" mode="manual">
+    <param name="legacy-container">true</param>
+    <param name="cpio">node_modules.obscpio</param>
+    <param name="output">node_modules.spec.inc</param>
+    <param name="source-offset">10000</param>
+  </service>
+</services>

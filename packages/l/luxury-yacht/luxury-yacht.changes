@@ -1,0 +1,32 @@
+-------------------------------------------------------------------
+Sun Dec  6 10:07:06 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 2.12.1:
+  * Copy files to and from containers (Pod Actions menu or Shell tab;
+    needs tar and find or ls in the container)
+  * Open Logs, Open Events, Edit YAML and Open Shell in right-click
+    context menus
+  * New "Preserve background" theme option, per-window themes that
+    follow each window's cluster, swatch-based tint picker
+  * YAML search shows match count and position, keeps its query while
+    editing; YAML can no longer be modified in readonly mode
+  * Colors of logs and terminals update immediately on appearance changes
+- prune-node-deps.sh: also drop react-docgen (Storybook only)
+- Expand the package description
+
+-------------------------------------------------------------------
+Thu Nov 26 01:00:15 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Initial package luxury-yacht 2.11.0:
+  * Kubernetes cluster manager built with Go and Wails v3,
+    using the system GTK 4 and WebKitGTK 6.0
+  * Go modules vendored with go_modules, npm packages with
+    node_modules (offline local-npm-registry install)
+  * prune-node-deps.sh drops unused lint, typecheck and Storybook
+    tools and other platforms' prebuilt binaries from the frontend
+    lockfile (about 940 MB of npm tarballs)
+  * Self-updater and Sentry error reporting disabled: no updater
+    targets or DSN in the embedded build metadata, package marker
+    installed in /usr/share/luxury-yacht/install.json
+  * Reproducible build metadata timestamp from SOURCE_DATE_EPOCH
+  * Built for x86_64 and aarch64 only (native frontend build tools)

@@ -1,0 +1,6 @@
+<package name="luxury-yacht" project="openSUSE:Factory">
+  <title>Desktop application for managing Kubernetes clusters</title>
+  <description>Luxury Yacht is a desktop application for managing Kubernetes clusters and
+resources. It uses the clusters configured in kubeconfig files and renders
+its interface with the system GTK 4 and WebKitGTK.</description>
+</package>

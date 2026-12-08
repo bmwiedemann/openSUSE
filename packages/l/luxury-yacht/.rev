@@ -1,0 +1,10 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>1ee49d1ff87eac1a5b440f5ffaa553d4</srcmd5>
+    <version>2.12.1</version>
+    <time>1796749853</time>
+    <user>anag_factory</user>
+    <comment>New package: luxury-yacht 2.12.1, desktop app for managing Kubernetes clusters. Go and npm deps are vendored; self-updater and Sentry are disabled.</comment>
+    <requestid>1403420</requestid>
+  </revision>
+</revisionlist>
