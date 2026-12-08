@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Nov 30 16:21:21 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream unit tests in %check with %ctest. Skip
+  AsyncIo/AncillaryMessageHandler (the kernel enables SO_TIMESTAMP
+  lazily, so the first packet can arrive without a timestamp). On
+  s390x also skip two timing tests (monotonic clocks match each
+  other, InterruptedTimer) that exceeded their limits on the build
+  workers.
+
+-------------------------------------------------------------------
 Fri Jul 10 04:57:04 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
 
   * kj: tolerate ERROR_INVALID_FUNCTION from

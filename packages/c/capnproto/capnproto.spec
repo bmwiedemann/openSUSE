@@ -66,6 +66,23 @@ This package provides development headers for capnproto.
 
 %prep
 %autosetup -n %{name}-c++-%{version}
+# Skip test cases that cannot pass reliably in the build environment. Each one
+# is turned into an unused function so that it is not registered.
+disable_test() {  # file pattern name
+  grep -q -- "$2" "$1" || { echo "'$2' not in $1"; exit 1; }
+  sed -i "s|$2|__attribute__((unused)) static void disabled_$3() {|" "$1"
+}
+# The kernel enables SO_TIMESTAMP lazily (net_enable_timestamp defers the first
+# user to a workqueue), so the first packet can arrive without a timestamp. The
+# test expects the control message on its first read and failed once on 16.0
+# (async-io-test.c++:366, passes on the other repos).
+disable_test src/kj/async-io-test.c++ 'TEST(AsyncIo, AncillaryMessageHandler) {' ancillary_message_handler
+%ifarch s390x
+# On the s390x build workers the coarse monotonic clock lagged the precise one
+# by 163 ms (limit 40 ms) and a 100 ms timer took 205 ms (limit 120 ms).
+disable_test src/kj/time-test.c++ 'KJ_TEST("monotonic clocks match each other") {' monotonic_clocks
+disable_test src/kj/async-unix-test.c++ 'TEST(AsyncUnixTest, InterruptedTimer) {' interrupted_timer
+%endif
 
 %build
 %if %{with clang}
@@ -83,6 +100,9 @@ export CXXFLAGS="${optflags} -std=c++20"
 %install
 %cmake_install
 find %{buildroot}%{_libdir} -type f \( -name "*.a" -o -name "*.la" \) -delete -print
+
+%check
+%ctest --verbose
 
 %post -n libcapnp-%{_libver} -p /sbin/ldconfig
 %postun -n libcapnp-%{_libver} -p /sbin/ldconfig
