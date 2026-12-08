@@ -1,4 +1,98 @@
 -------------------------------------------------------------------
+Tue Dec 08 17:03:15 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.136.0:
+  * Features
+    - feat(artifact-registry): add a GOAUTH helper for Go
+      (1a41cda8)
+    - feat(artifact-registry): add a per-job token cache (part 6/8)
+      (858fc1e1)
+    - feat(artifact-registry): present the CI/CD ID token in
+      get-token (part 4/8) (be2b634d)
+    - feat(artifact-registry): present the CI/CD ID token in login
+      (part 5/8) (dc7b092a)
+    - feat(auth): use the built-in OAuth client ID on self-managed
+      and Dedicated (19669933)
+    - feat(changelog): use the root commit as --from when there are
+      no tags (1675cb4b)
+    - feat(ci): add --fail-on-manual to ci status for manual jobs
+      (f6837984)
+    - feat(ci): watch specific pipelines and trace jobs
+    - feat(cmdutils): suggest -R when run outside a Git repository
+      (47eac74d)
+    - feat(commands): boolean flag shell completions (e2b85f93)
+    - feat(df): support the Gradle Wrapper (565f8a1a)
+    - feat(df): support the Maven Wrapper (2f8a1fc2)
+    - feat(issue): add note update subcommand (2bd3dbf0)
+    - feat(minder): fetch and save the policy snapshot of a project
+      (b272bb09)
+    - feat(minder): match each simple command in a shell command
+      (79196478)
+    - feat(minder): match normalised forms of file paths (43b6399a)
+    - feat(mr): add --merge-after to create and update (a391bee3)
+  * Bug Fixes
+    - fix(api): fail fast on a 429 that asks to wait for the whole
+      window (21035462)
+    - fix(api): start pager only after the first response arrives
+      (4351d994)
+    - fix(artifact-registry): send no telemetry from go-auth
+      (c7b45492)
+    - fix(ci): display pipeline stages in configured order
+      (279b9d5f)
+    - fix(ci): name the missing pipeline in ci status and print
+      errors once (607815e9)
+    - fix(df): box the summary title and drop the trailing rule
+      (96de1526)
+    - fix(df): check Maven .exe, .zip, .tar.gz and other non-jar
+      artifacts (c093efa8)
+    - fix(df): check npm registries on localhost (986ad4c2)
+    - fix(df): keep gradle.properties from routing Gradle around
+      the firewall (1c6da314)
+    - fix(df): keep the CI summary readable at any width (658aa99f)
+    - fix(df): pass glab's proxy to pip on the command line with
+      --isolated (3d56540f)
+    - fix(duo): download x64-baseline binary on Intel macOS
+      (daba4e89)
+    - fix(govern): don't upload activity from while AI Governance
+      was off (44194d60)
+    - fix(govern): read the fallback sync job's settings as launchd
+      and systemd do [4 of 6] (88459fdc)
+    - fix(minder): resolve the project of every folder the way glab
+      resolves the repository (5670a0c7)
+    - fix(mr create): print the repo error once when run outside a
+      repo (e7c59589)
+    - fix(mr create): use --repo as source project when local
+      remote is not a fork (c8a96cf2)
+    - fix(run): unwrap the underlying error in CmdError (7fb943a0)
+    - fix(snap): point git at its staged helpers and templates
+      (6122ab76)
+  * Documentation
+    - docs(df): say which verdict each accent caller passes
+      (0ccf5194)
+  * Maintenance
+    - refactor(skills): inject installed skill discovery locations
+      (82d0b614)
+  * Dependencies
+    - chore(deps): update charm.land/fang/v2 to v2.1.0 (03ed774d)
+    - chore(deps): update dependency @commitlint/cli to ^21.3.0
+      (44f305c6)
+    - chore(deps): update dependency
+      @commitlint/config-conventional to ^21.3.0 (87ee0320)
+    - chore(deps): update dependency @commitlint/format to ^21.3.0
+      (01b239a9)
+    - chore(deps): update module
+      gitlab.com/gitlab-org/api/client-go/v3 to v3.60.0 (a7fec2b2)
+    - chore(deps): update module
+      gitlab.com/gitlab-org/api/client-go/v3 to v3.62.0 (161d17df)
+    - chore(deps): update module k8s.io/client-go to v0.37.3
+      (b8ef0f82)
+  * Others
+    - test(df): keep a Maven expression out of a subtest name
+      (9c13f591)
+    - test(minder): check the tool call policy catalog vectors
+      (e82d1b34)
+
+-------------------------------------------------------------------
 Thu Dec 03 05:48:19 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.135.0:
