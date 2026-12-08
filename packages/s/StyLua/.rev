@@ -171,4 +171,12 @@
     files being formatted, recursively going upwards until reaching the current</comment>
     <requestid>1230949</requestid>
   </revision>
+  <revision rev="17" vrev="2">
+    <srcmd5>aefff811d80871d0a5a9c2fd7336732d</srcmd5>
+    <version>2.0.2</version>
+    <time>1796765029</time>
+    <user>dimstar_suse</user>
+    <comment>Forward fixed StyLua from devel:languages:lua to openSUSE:Factory (export CARGO_BIN_EXE_stylua in %check).</comment>
+    <requestid>1404090</requestid>
+  </revision>
 </revisionlist>

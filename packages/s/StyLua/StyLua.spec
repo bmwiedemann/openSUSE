@@ -45,6 +45,9 @@ consistent code style.
 %{cargo_install} --all-features
 
 %check
+# assert_cmd cannot locate the binary with the new Cargo build-dir
+# layout, so point the CLI tests at the installed one
+export CARGO_BIN_EXE_stylua="%{buildroot}%{_bindir}/%{_bin_name}"
 %{cargo_test} --all-features
 
 %files
