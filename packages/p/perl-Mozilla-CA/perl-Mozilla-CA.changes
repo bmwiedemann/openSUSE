@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sat Dec  5 14:25:06 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 20261204.0.0 (20261204)
+   see /usr/share/doc/packages/perl-Mozilla-CA/Changes
+
+  20261204
+    - Update from Mozilla repository to 2026-12-04
+    - Removed certificates:
+      - Buypass Class 2 Root CA
+        sha256: 9a114025197c5bb95d94e63d55cd43790847b646b23cdf11ada4a00eff15fb48
+      - Buypass Class 3 Root CA
+        sha256: edf7ebbca27a2a384d387b7d4010c666e2edb4843e4c29b4ae1d5b9332e6b24d
+      - Certigna Root CA
+        sha256: d48d3d23eedb50a459e55197601c27774b9d7b18c94d5a059511a10250b93168
+      - QuoVadis Root CA 1 G3
+        sha256: 8a866fd1b276b57e578e921c65828a2bed58e9f2f288054134b7f1f4bfc9cc74
+      - QuoVadis Root CA 3 G3
+        sha256: 88ef81de202eb018452e43f864725cea5fbd1fc2d9d205730709c5d8b8690f46
+
+-------------------------------------------------------------------
 Sat Nov  7 14:05:26 UTC 2026 - Tina Müller <tina.mueller@suse.com>
 
 - Update Mozilla-CA-20240730-Redirect-to-ca-certificates-bundle.patch
