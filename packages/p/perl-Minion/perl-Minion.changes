@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sat Dec  5 14:24:11 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 13.0.0 (13.0)
+   see /usr/share/doc/packages/perl-Minion/Changes
+
+  13.0  2026-12-04
+    - Added dark mode to Mojolicious::Plugin::Minion::Admin.
+    - Added job slot utilization gauge to the dashboard of Mojolicious::Plugin::Minion::Admin.
+    - Added worker rack to the dashboard of Mojolicious::Plugin::Minion::Admin.
+    - Added next schedule countdown to the dashboard of Mojolicious::Plugin::Minion::Admin.
+    - Added CSRF protection to Mojolicious::Plugin::Minion::Admin.
+    - Added task argument to backoff callback in Minion and auto_retry_job method in Minion::Backend. Callbacks with
+      signatures need to be updated to sub ($retries, $task = undef) {...}.
+    - Changed stats and history endpoints of Mojolicious::Plugin::Minion::Admin to /api/stats and /api/history.
+    - Improved history, list_jobs, list_workers, lock, repair and stats performance of Minion::Backend::Pg.
+    - Improved Mojolicious::Plugin::Minion::Admin to be a single page app built with Vue.js.
+    - Improved Mojolicious::Plugin::Minion::Admin with a new design.
+    - Improved Mojolicious::Plugin::Minion::Admin to allow filtering jobs by tasks not registered in the current process.
+    - Improved Minion::Backend::Pg to not connect to the database on construction.
+
+-------------------------------------------------------------------
 Wed Jul 22 08:41:09 UTC 2026 - Dominik Heidler <dheidler@suse.de>
 
 - Remove mojo-pg-dependency-workaround.patch

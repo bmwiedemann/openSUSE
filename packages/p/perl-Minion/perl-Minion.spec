@@ -18,10 +18,10 @@
 
 %define cpan_name Minion
 Name:           perl-Minion
-Version:        12.0.0
+Version:        13.0.0
 Release:        0
-# 12.0 -> normalize -> 12.0.0
-%define cpan_version 12.0
+# 13.0 -> normalize -> 13.0.0
+%define cpan_version 13.0
 License:        Artistic-2.0
 Summary:        Job queue
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -35,9 +35,6 @@ BuildRequires:  perl(Mojolicious) >= 9.0
 BuildRequires:  perl(YAML::XS) >= 0.670
 Requires:       perl(Mojolicious) >= 9.0
 Requires:       perl(YAML::XS) >= 0.670
-Provides:       perl(LinkCheck)
-Provides:       perl(LinkCheck::Controller::Links)
-Provides:       perl(LinkCheck::Task::CheckLinks)
 Provides:       perl(Minion) = %{version}
 Provides:       perl(Minion::Backend)
 Provides:       perl(Minion::Backend::Pg)
@@ -90,7 +87,7 @@ make test
 %perl_gen_filelist
 
 %files -f %{name}.files
-%doc Changes examples README.md
+%doc Changes examples package.json package-lock.json README.md SECURITY.md
 %license LICENSE
 
 %changelog
