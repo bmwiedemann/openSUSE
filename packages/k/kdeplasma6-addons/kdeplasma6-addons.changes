@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec  1 09:35:12 UTC 2026 - Fabian Vogt <fabian@ritter-vogt.de>
+
+- Update to 6.8.4:
+  * New bugfix release
+  * For more details see https://kde.org/announcements/plasma/6/6.8.4
+- Changes since 6.8.3:
+  * applets/quicklaunch: fix opening popup on drag
+  * applets/quicklaunch: fix external drops
+  * applets/weather: prevent removal callbacks during shutdown (kde#528997)
+  * applets/quicklaunch: fix drag&drop in popup mode (kde#528822)
+  * applets/webbrowser: fix setting custom home page
+  * Update version for new release 6.8.4
+
+-------------------------------------------------------------------
 Wed Nov 11 08:32:01 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update plasma.keyring
