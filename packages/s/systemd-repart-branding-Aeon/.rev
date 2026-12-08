@@ -64,4 +64,14 @@
   Fixes https://github.com/AeonDesktop/Project/issues/38</comment>
     <requestid>1403048</requestid>
   </revision>
+  <revision rev="9" vrev="9">
+    <srcmd5>20cd5d96c348f636674708d4e05aa10e</srcmd5>
+    <version>20240404</version>
+    <time>1796750041</time>
+    <user>anag_factory</user>
+    <comment>- Exclude copying /var/lib/tik to avoid duplicating migration data
+  Fixes https://github.com/AeonDesktop/Project/issues/84
+</comment>
+    <requestid>1403794</requestid>
+  </revision>
 </revisionlist>
