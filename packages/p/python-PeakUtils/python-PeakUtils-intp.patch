@@ -1,0 +1,37 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Use np.intp instead of np.int64 for index array dtypes
+
+NumPy indexing routines (such as np.where) return index arrays
+with dtype np.intp, which is 64-bit on 64-bit platforms and
+32-bit on 32-bit platforms. Using np.int64 causes test failures
+on 32-bit architectures.
+---
+ peakutils/peak.py          | 2 +-
+ tests/peakutils_test.py    | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+--- a/peakutils/peak.py
++++ b/peakutils/peak.py
+@@ -52,7 +52,7 @@ def indexes(y, thres=0.3, min_dist=1, th
+
+     # check if the signal is totally flat
+     if len(zeros) == len(y) - 1:
+-        return np.array([], dtype=np.int64)
++        return np.array([], dtype=np.intp)
+
+     if len(zeros):
+         # compute first order difference of zero indexes
+--- a/tests/peakutils_test.py
++++ b/tests/peakutils_test.py
+@@ -138,10 +138,10 @@ class TypesTest(unittest.TestCase):
+         x2 = [5, 5, 5]
+
+         out1 = peakutils.indexes(x1)
+-        self.assertEqual(out1.dtype, np.int64)
++        self.assertEqual(out1.dtype, np.intp)
+
+         out2 = peakutils.indexes(x2)
+-        self.assertEqual(out2.dtype, np.int64)
++        self.assertEqual(out2.dtype, np.intp)
+
+ class Baseline(unittest.TestCase):

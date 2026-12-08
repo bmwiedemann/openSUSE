@@ -1,7 +1,7 @@
 #
 # spec file for package python-PeakUtils
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -24,6 +24,8 @@ Summary:        Peak detection utilities for 1D data
 License:        MIT
 URL:            https://bitbucket.org/lucashnegri/peakutils
 Source:         https://files.pythonhosted.org/packages/source/p/peakutils/peakutils-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM python-PeakUtils-intp.patch -- Use np.intp instead of np.int64 for index array dtypes
+Patch0:         python-PeakUtils-intp.patch
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
