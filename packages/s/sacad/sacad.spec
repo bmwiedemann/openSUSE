@@ -17,7 +17,7 @@
 
 
 Name:           sacad
-Version:        3.0.5
+Version:        3.0.6
 Release:        0
 Summary:        Search and download music album covers
 License:        MPL-2.0
