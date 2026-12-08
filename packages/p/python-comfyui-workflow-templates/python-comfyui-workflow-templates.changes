@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sun Dec  6 00:23:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.11.126 (crosses 0.11.125): metadata-only
+  release, the re-export shim code is unchanged, only the
+  bundle pins move, to core 0.3.416, json 0.1.151 and
+  media-assets-03 0.1.9
+- Raise the bundle floors upstream moved: core >= 0.3.416,
+  json >= 0.1.151 and media-assets-03 >= 0.1.9; the content
+  delta rides the bundles and is recorded in those packages
+  (media-assets-02 floor held at 0.1.4: upstream pins 0.1.36,
+  which is not packaged yet)
+
+-------------------------------------------------------------------
 Wed Dec  2 09:10:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.11.124 (crosses 0.11.119, 0.11.120, 0.11.121,
