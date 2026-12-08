@@ -18,7 +18,7 @@
 
 
 Name:           rehex
-Version:        0.64.0
+Version:        0.65.0
 Release:        0
 Summary:        Reverse Engineers' Hex Editor
 License:        GPL-2.0-only
@@ -32,6 +32,7 @@ BuildRequires:  lua-busted
 BuildRequires:  perl-Template-GD
 BuildRequires:  pkgconfig
 BuildRequires:  update-desktop-files
+BuildRequires:  wxWidgets-devel
 BuildRequires:  zip
 BuildRequires:  pkgconfig(capstone)
 BuildRequires:  pkgconfig(jansson)
@@ -41,7 +42,6 @@ BuildRequires:  pkgconfig(botan-3)
 %else
 BuildRequires:  pkgconfig(botan-2)
 %endif
-BuildRequires:  wxWidgets-devel
 
 %description
 A hex heditor with a number of features for analysing and annotating
@@ -74,6 +74,8 @@ export CXXFLAGS="$CFLAGS"
 %{_libdir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
+%{_datadir}/icons/hicolor/*/mimetypes/application-vnd.solemnwarning.rehex-workspace.png
+%{_datadir}/mime/packages/rehex-workspace.xml
 %dir %{_datadir}/rehex
 %{_datadir}/rehex/rehex.htb
 

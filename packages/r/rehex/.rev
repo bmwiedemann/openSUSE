@@ -305,4 +305,28 @@
   * Add reset to defaults button to preferences dialog.</comment>
     <requestid>1344929</requestid>
   </revision>
+  <revision rev="20" vrev="1">
+    <srcmd5>4a014a127a5823c2b7d8b1dd9199c632</srcmd5>
+    <version>0.65.0</version>
+    <time>1796749899</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.65.0:
+ * Add options for controlling how changed bytes are displayed (#283).
+ * Add SetDataType() template function (#270).
+ * Fix DPI scaling of text in main view (#284).
+ * Save application state at session end and restore when application
+   is next started.
+ * Add option to save application windows at exit and restore when
+   the application is next started.
+ * Add &quot;Save Workspace&quot; and &quot;Open Workspace&quot; commands to save/restore
+   open documents in the current window.
+ * Close all windows when the &quot;Exit&quot; command is selected.
+ * Fix compilation error from when using Capstone 6.0 (#288).
+ * Improve display of selection length in status bar and allow toggling
+   offset/length base or insert/overwrite by clicking appropriate area
+   of status bar (#289).
+ * Display annotated data types when comparing files (#161).
+ * Fix tab key navigation (#291).</comment>
+    <requestid>1403595</requestid>
+  </revision>
 </revisionlist>

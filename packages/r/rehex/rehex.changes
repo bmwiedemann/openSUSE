@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec  7 08:17:35 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 0.65.0:
+ * Add options for controlling how changed bytes are displayed (#283).
+ * Add SetDataType() template function (#270).
+ * Fix DPI scaling of text in main view (#284).
+ * Save application state at session end and restore when application
+   is next started.
+ * Add option to save application windows at exit and restore when
+   the application is next started.
+ * Add "Save Workspace" and "Open Workspace" commands to save/restore
+   open documents in the current window.
+ * Close all windows when the "Exit" command is selected.
+ * Fix compilation error from when using Capstone 6.0 (#288).
+ * Improve display of selection length in status bar and allow toggling
+   offset/length base or insert/overwrite by clicking appropriate area
+   of status bar (#289).
+ * Display annotated data types when comparing files (#161).
+ * Fix tab key navigation (#291).
+
+-------------------------------------------------------------------
 Tue Apr  7 09:05:13 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 0.64.0:
