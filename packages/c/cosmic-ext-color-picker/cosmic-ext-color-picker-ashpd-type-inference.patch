@@ -1,0 +1,19 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Fix ashpd compilation with Rust 1.83+ never-type fallback
+References: https://github.com/rust-lang/rust/issues/148922
+
+In Rust 1.83+, never-type inference changes cause unconstrained deserialization
+types in call() to fall back to !, which does not implement Deserialize or Type.
+Explicitly annotate call::<()>.
+
+--- a/vendor/ashpd-0.9.2/src/desktop/clipboard.rs
++++ b/vendor/ashpd-0.9.2/src/desktop/clipboard.rs
+@@ -71,7 +71,7 @@ impl<'a> Clipboard<'a> {
+         mime_types: &[&str],
+     ) -> Result<()> {
+         let options = SetSelectionOptions { mime_types };
+-        self.0.call("SetSelection", &(session, options)).await?;
++        self.0.call::<()>("SetSelection", &(session, options)).await?;
+
+         Ok(())
+     }

@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 09:20:44 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add cosmic-ext-color-picker-ashpd-type-inference.patch: Fix ashpd compilation with Rust 1.83+ never-type fallback.
+
+-------------------------------------------------------------------
 Fri May 23 15:05:58 UTC 2025 - Richard Rahl <rrahl0@opensuse.org>
 
 - update to 1.1.0:
