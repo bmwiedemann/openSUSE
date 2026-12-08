@@ -1,4 +1,57 @@
 -------------------------------------------------------------------
+Tue Dec  8 05:37:37 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 0.31.0:
+  Added:
+  * Encoder: two ISO/IEC 15444-2 (Part 2) extensions. Ckernel=irrev53
+    (cod_params::transformation = 2) encodes with the irreversible 5/3 of
+    Table G.4, defined in an ATK marker. Cdfs=B,B,H,H,H (experimental,
+    openhtj2k_encoder::set_decomposition()) encodes an arbitrary decomposition
+    (Annex F), written as a DFS marker: levels in both directions followed by
+    levels transformed horizontally only, as for 4:2:2 video with wide code-blocks
+    such as 512x8. Each sub-band's step size follows the energy of its synthesis
+    basis. Both work with the HT and Part 1 block coders, through both entry
+    points, and are refused with Qfactor and JP2 output; vertical-only
+    levels, and levels in both directions after horizontal ones, are not supported
+    yet. Without these options the encoder writes the same bytes as before.
+  * Transcoder: -order LRCP|RLCP|RPCL|PCRL|CPRL sets the progression order of
+    the output, in both directions (library: progression, a
+    transcode_progression, in transcode_options and
+    transcode_to_part1_options). The output decodes to the same image in every
+    order. An input that declares a profile other than Profile 0 or 1 (in Rsiz,
+    in the CPF of an HTJ2K input, or in a PRF marker segment: digital cinema,
+    broadcast, IMF, ...) is refused, since such a profile may require its own
+    order, unless -drop_profile (library: drop_profile) is given; the output
+    then declares no profile (Part 2 capability bits are kept), and the
+    transcoder prints a warning naming it (library: dropped_profile). Profile 0
+    and 1, whose restrictions (ISO/IEC 15444-1 Table A.45) set no order, are
+    kept. A tile whose packets would take more steps to write in the new order
+    than the decoder's budget allows is refused before any is written. The two
+    option structs have new fields, so code built against an earlier header must
+    be rebuilt.
+  Removed:
+  * Encoder: the experimental -rate option and its library functions,
+    openhtj2k_encoder::set_target_size() and set_target_sizes(), which cut the
+    code-blocks to a target size, in quality layers with the Part 1 block coder.
+    Programs that call them have to drop the calls. Encodes without them give the
+    same bytes as before.
+  Fixed:
+  * Decoder: a codestream with many progression order changes (POC) in its main
+    header and many tiles was refused only after its tiles had taken the whole
+    progression-step budget (the larger of 2^28 steps and 64 per codestream
+    byte): 1.6 s for a 65 KB codestream, 21-27 s on slower CI runners. It is now
+    refused before any tile is set up, from the steps that each tile taking the
+    main-header changes takes at least. A decode of a row window, which sets up
+    only some of the tiles, now refuses such a codestream as well.
+  * Decoder: the packet progressions go over every layer, resolution and
+    component of a progression order change, also where a tile-component has no
+    samples and so no packets, and those loops did not count against the
+    progression-step budget. A 12 KB codestream with empty tile-components, 4096
+    components and 65535 layers kept the decoder busy for 86 s (more with more
+    components or tiles). The budget now counts those loops, and a change past
+    the resolutions the components have, or without a component, is skipped.
+
+-------------------------------------------------------------------
 Thu Nov 26 08:28:23 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 0.30.0:
