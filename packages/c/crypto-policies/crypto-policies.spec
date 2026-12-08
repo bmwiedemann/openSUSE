@@ -76,6 +76,10 @@ Patch9:         crypto-policies-Disable-umac-128-in-DEFAULT-FUTURE-and-BSI-opens
 Patch10:        configure-python-interpreter.patch
 #
 Patch11:        0001-CNSA-1.0-support.patch
+# PATCH-FIX-UPSTREAM: PQC for openssh
+Patch12:        openssh-add-mldsa44-ed25519.patch
+# PATCH-FIX-OPENSUSE: Default to PQC for openssh
+Patch13:        openssh-default-to-mldsa44-ed25519.patch
 BuildRequires:  %{python}-base >= 3.11
 %if %{with manbuild}
 BuildRequires:  asciidoc
@@ -103,7 +107,7 @@ Recommends:     crypto-policies-scripts
 %endif
 Conflicts:      gnutls < 3.8.8
 Conflicts:      nss < 3.101
-Conflicts:      openssh < 9.9p1
+Conflicts:      openssh < 10.6
 Conflicts:      openssl < 3.0.2
 #!BuildIgnore:  crypto-policies
 BuildArch:      noarch

@@ -1,3 +1,12 @@
+------------------------------------------------------------------
+Fri Dec  4 21:17:44 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- add openssh-add-mldsa44-ed25519.patch:
+  openssh: add mldsa44-ed25519 and mldsa44-ed25519-cert
+           signature algorithms
+- add openssh-default-to-mldsa44-ed25519.patch:
+  openssh: enable and prioritize MLDSA44-ED25519
+
 -------------------------------------------------------------------
 Fri Nov 20 20:57:56 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
