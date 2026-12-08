@@ -165,4 +165,12 @@
 - 0001-tests-fix-test-build-and-netlink-handling.patch: added</comment>
     <requestid>1402680</requestid>
   </revision>
+  <revision rev="20" vrev="3">
+    <srcmd5>1efdd8ab169e51918ff7e08f92ef0438</srcmd5>
+    <version>10.1.2</version>
+    <time>1796750155</time>
+    <user>anag_factory</user>
+    <comment>Revert last SR, was done without review</comment>
+    <requestid>1403987</requestid>
+  </revision>
 </revisionlist>

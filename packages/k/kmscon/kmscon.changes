@@ -1,16 +1,4 @@
 -------------------------------------------------------------------
-Wed Dec  2 16:11:53 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
-
-- Enable the upstream unit tests: build with -Dtests=true and
-  run them with meson test. Add pkgconfig(check) and gnu-free-fonts
-  so the font tests have a font to match. Add a patch for the
-  xkbcommon include path of test_bbulk and to let test_issue handle
-  an empty issue file or a missing NETLINK_ROUTE socket. Tests were
-  not built since 2025 (-Dtests=false, r8) and now build and pass.
-  Both test fixes will be sent upstream.
-- 0001-tests-fix-test-build-and-netlink-handling.patch: added
-
--------------------------------------------------------------------
 Tue Nov 17 10:04:31 UTC 2026 - Fabian Vogt <fvogt@suse.com>
 
 - Update to version 10.1.2:
