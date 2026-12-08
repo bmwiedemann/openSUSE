@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec 07 05:48:42 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.5.0:
+  * Features
+    - add trigger command palette action to cron jobs view
+    - roll back deployment to the selected replica set revision
+    - add jump-to-owner navigation
+    - view consumers of the highlighted resource
+  * Bug Fixes
+    - fix Ctrl and mouse ScrollUp behaviour
+
+-------------------------------------------------------------------
 Mon Nov 16 05:38:01 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.4.0:
