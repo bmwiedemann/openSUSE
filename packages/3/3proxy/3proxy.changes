@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec  7 08:03:06 UTC 2026 - Илья Индиго <ilya@ilya.top>
+
+- Fixed run service (an unfortunate lapse in attention).
+
+-------------------------------------------------------------------
 Sat Dec  5 14:14:39 UTC 2026 - Илья Индиго <ilya@ilya.top>
 
 - Deleted 3proxy-socks.firewalld (socks.xml included in firewalld).

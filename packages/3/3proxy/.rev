@@ -152,4 +152,12 @@
   * https://github.com/3proxy/3proxy/releases/tag/1.0.5</comment>
     <requestid>1403251</requestid>
   </revision>
+  <revision rev="12" vrev="2">
+    <srcmd5>9b91a0ced91bc333da752a97fee8fba8</srcmd5>
+    <version>1.0.5</version>
+    <time>1796749880</time>
+    <user>anag_factory</user>
+    <comment>- Fixed run service (an unfortunate lapse in attention).</comment>
+    <requestid>1403576</requestid>
+  </revision>
 </revisionlist>

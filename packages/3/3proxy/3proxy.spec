@@ -47,7 +47,7 @@ based on username, client IP, target IP, day time, day of week, etc.
 
 %prep
 %autosetup -p1
-sed -i -e 's/USER/%{_user}/' -e 's/GROUP/%{_group}/' %{SOURCE1}
+sed -i -e 's/USER/%{_user}/' -e 's/GROUP/%{_group}/' %{SOURCE2}
 
 %build
 export CMAKE_GENERATOR=Ninja
