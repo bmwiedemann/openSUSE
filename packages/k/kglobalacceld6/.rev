@@ -407,4 +407,12 @@
     <comment>Plasma 6.8.3</comment>
     <requestid>1396767</requestid>
   </revision>
+  <revision rev="52" vrev="1">
+    <srcmd5>53c159e96d0f69e2e4820f44901d781e</srcmd5>
+    <version>6.8.4</version>
+    <time>1796751249</time>
+    <user>anag_factory</user>
+    <comment>Plasma 6.8.4, untested, now with plasma6-kup link fixed (forwarded request 1403676 from Vogtinator)</comment>
+    <requestid>1403703</requestid>
+  </revision>
 </revisionlist>
