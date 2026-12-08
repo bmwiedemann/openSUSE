@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Mon Dec  7 17:59:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.2.0:
+  * config: enable target compatibility tool filters by default
+  * kubernetes: keep the namespace for lowercase kinds
+  * Add alert-rule and silence management tools
+  * Support cluster CA served over HTTPS via kubeconfig extension
+  * obs: support redacting reverse proxy in front of Tempo
+  * Kiali: namespaces allowlist
+  * Add korrel8r toolset
+  * kubevirt: add run policy support to VM lifecycle management,
+    do not annotate vm_clone as idempotent
+  * mcp: evaluate target compatibility filters concurrently
+    under startup budget
+  * obs: probe Loki gateway readiness with tenant header
+
+-------------------------------------------------------------------
 Mon Nov 16 20:33:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.1.3:
@@ -27,4 +44,3 @@ Wed Nov 11 18:55:29 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 Wed Nov 11 15:14:29 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package, version 0.1.2
-

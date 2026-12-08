@@ -16,7 +16,7 @@
 #
 
 Name:           kubernetes-mcp-server
-Version:        0.1.3
+Version:        0.2.0
 Release:        0
 Summary:        Generic Kubernetes MCP server
 # Legal-Review-Notice: binary links MPL-2.0 vendor code:
