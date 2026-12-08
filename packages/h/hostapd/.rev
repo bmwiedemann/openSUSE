@@ -542,4 +542,16 @@ ChangeLog for hostapd since 2.4:
 </comment>
     <requestid>1399894</requestid>
   </revision>
+  <revision rev="55" vrev="1">
+    <srcmd5>d61cca6a0e78fe0369e43b368a9a56dd</srcmd5>
+    <version>2.12.2</version>
+    <time>1796749943</time>
+    <user>anag_factory</user>
+    <comment>- Update to 2.12.2
+- Update to 2.12.1
+- Remove RADIUS-Fix-Message-Authenticator-attribute-validatio.patch
+  included in v2.12.1.
+</comment>
+    <requestid>1403646</requestid>
+  </revision>
 </revisionlist>

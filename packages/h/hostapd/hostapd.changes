@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Mon Dec  7 13:04:03 UTC 2026 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
+
+- Update to 2.12.2:
+  * fix a likely theoretical case of use of freed memory in group key
+    rekeying
+  * fix bounds checking in MACsec/PAE message debug printing
+  * reduce debug logging of sensitive information without -K on the
+    command line
+  * fix various security issues in testing tools
+    (only applicable with CONFIG_OPTIONS_TESTING=y, EAP-SIM DB, and
+    hlr_auc_gw)
+- Update to 2.12.1:
+  * EAP-TTLS: fix bounds checking for AVPs to avoid reading beyond the
+    end of a buffer, fix a potential double free on unexpected
+    EAP-Message AVPs
+  * RADIUS: fix an issue in Message-Authenticator validation that could
+    result in process termination on receiving a malformed message
+  * fix parsing of link reconfiguration to avoid reading beyond the end
+    of a buffer
+  * fix off-by-one out-of-bounds read in NAN USD frame parsing
+  * EAP-PEAP: fix bounds checking for SoH TLV, fix key derivation with
+    TLS 1.3 cryptobinding
+  * fix SAE-PK KEK derivation for groups 20 and 21
+  * fix SAE password tracking for cases where STAs change the password
+    they use
+  * fix RSN overriding to not require RSN Selection element when a STA
+    uses the SNonce cookie
+  * fix FT resource request processing to avoid cass that could end up
+    writing beyond the end of a buffer
+  * fix FT VLAN ID determination with ft_psk_generate_local=1
+  * fix DPP PKEX processing to not read beyond the buffer
+  * fix DPP-over-TCP cases that could result in using freed memory or
+    dereferencing a NULL pointer
+  * limit PMKSA caching to cases that use the same AKMP as the one that
+    was used when the PMKSA was created
+  * clear FT PMK-R0/R1 cache entries on RADIUS DAS disconnect
+  * use the newer wolfSSL API for EAP-FAST ticket handling
+  * fix Session-Identifier derivation for EAP-SAKE
+  * fix per-STA random IGTK generation for GTK/IGTK-disabled cases to
+    not use uninitialized stack memory
+  * various other security improvements and hardening, and general fixes
+- Remove RADIUS-Fix-Message-Authenticator-attribute-validatio.patch
+  included in v2.12.1.
+
+-------------------------------------------------------------------
 Mon Nov 23 09:09:26 UTC 2026 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
 
 - Add RADIUS-Fix-Message-Authenticator-attribute-validatio.patch
