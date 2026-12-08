@@ -1,4 +1,52 @@
 -------------------------------------------------------------------
+Tue Dec 08 13:10:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.4.0:
+  * Breaking Changes
+    - Rust callers that construct MD060Config with every field must
+      add empty_cell: rumdl_lib::rules::EmptyCell::Single or end
+      the literal with ..Default::default() (316d600)
+  * Added
+    - For Mintlify projects, set empty-cell = "padded" under
+      [MD060] with style = "compact" and the default padding width
+      of 1 to write empty cells as |  |. The default single setting
+      writes | |, matching mdformat.
+    - config: detect the mkdocs flavor from mkdocs.yml and
+      zensical.toml (9cc6fd5)
+    - Enable MD099 to prefer literal Unicode characters over safe
+      HTML character references. Enable MD100 to flag likely
+      unnecessary punctuation escapes in prose (0344cc0)
+    - Enable MD098 to flag disable comments that omit rule
+      selectors (9d52da1)
+  * Fixed
+    - Require serde_json 1.0.157 or later to address JSON
+      validation and stack overflow advisories (2da04ed).
+    - lists: use parser ownership to format nested and MDX lists
+      (99fa479)
+    - tables: preserve row prefixes during table repairs (f18c4d0)
+    - MD060: preserve table indentation inside JSX components
+      (d3a041d)
+    - MD013: preserve sibling list items after fenced JSX examples
+      (225e93e)
+    - myst: keep targets attached to tables and fences (6832628)
+    - MD044: key the violation cache by flavor (741f79d)
+    - MD052: recognize reference definitions after Jinja control
+      tags (b6393f1)
+    - lsp: find the reflow action's inline MD013 settings by the
+      document's flavor (0c527f2)
+    - lsp: select files without the discovered config under
+      editorOnly (029c2e4)
+    - lsp: offer fence languages by the MD040 settings diagnostics
+      use (b6ed0d0)
+    - lsp: read no config file under rumdl server --no-config
+      (b638f2b)
+    - lsp: ignore the discovered config under editorOnly without
+      editor settings (7d7725f)
+    - cache: key cached reports by the file's flavor (62889f2)
+    - MD007: apply MkDocs list indentation to per-file-flavor files
+      (03c33b1)
+
+-------------------------------------------------------------------
 Sat Dec 05 13:01:25 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.3.11:
