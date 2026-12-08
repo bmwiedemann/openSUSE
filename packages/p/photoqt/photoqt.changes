@@ -1,4 +1,45 @@
 -------------------------------------------------------------------
+Tue Dec  1 16:35:57 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Update to 5.5: 
+  * add: support for OpenSlide images
+  * add: write support for DevIL and libvips image plugins
+  * add: command line option to open the file dialog at specified
+    folder
+  * add: caching of image dimensions in simple sqlite database
+  * improve: new more efficient and responsive masonry view
+  * improve: possibility to link filedialog thumbnail images and
+    thumbnail bar images size settings
+  * improve: add option to increase upper limit of thumbnail
+    image sizes
+  * improve: new self hosted map service based on OpenStreetMap
+    data
+  * improve: add entries to preserve zoom/mirror/rotation to
+    integrated menubar
+  * improve: on Escape key, when any menu anywhere is open, then
+    close it and do nothing else
+  * improve: completely hide slideshow controls when the mouse
+    has not moved in at least 2 seconds
+  * improve: better ImageMagick/GraphicsMagick memory and
+    temporary file handling
+  * improve: new appimage recipe with proper zsync info and
+    signature
+  * improve: Windows install scripts
+  * fix/improve: new (advanced) slider element
+  * fix: show/hide file icon in file dialog views
+  * fix: ensure grid view always spans full width
+  * fix: navigation buttons in file dialog did not show the right
+    context menu
+  * fix: interacting with an image in the map explorer did not
+    update the map accordingly
+- Add BuildRequires pkgconfig(libffmpegthumbnailer) to use
+  ffmpegthumbnailer's C++ API instead of calling the executable
+- Add BuildRequires pkgconfig(zxing) and enable QR and barcodes
+  detection
+- Add BuildRequires pkgconfig(yaml-cpp) to enable support
+  for extensions
+
+-------------------------------------------------------------------
 Sat Aug  1 08:13:12 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to 5.4.1: 

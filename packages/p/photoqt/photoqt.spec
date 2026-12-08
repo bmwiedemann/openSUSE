@@ -17,7 +17,7 @@
 
 
 Name:           photoqt
-Version:        5.4.1
+Version:        5.5
 Release:        0
 Summary:        A Qt-based image viewer
 License:        GPL-2.0-or-later
@@ -45,10 +45,13 @@ BuildRequires:  cmake(Qt6UiTools)
 BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  pkgconfig(exiv2)
 BuildRequires:  pkgconfig(libarchive)
+BuildRequires:  pkgconfig(libffmpegthumbnailer)
 BuildRequires:  pkgconfig(libraw)
 BuildRequires:  pkgconfig(mpv)
 BuildRequires:  pkgconfig(poppler-qt6)
 BuildRequires:  pkgconfig(pugixml)
+BuildRequires:  pkgconfig(yaml-cpp)
+BuildRequires:  pkgconfig(zxing)
 BuildRequires:  qt6-imageformats-devel 
 Requires:       qt6-sql-sqlite
 Requires:       qt6-location
@@ -64,7 +67,8 @@ PhotoQt is a configurable image viewer.
 %build
 %cmake -DCRYPTKEY:STRING=4242 \
        -DWITH_CHROMECAST=OFF \
-       -DWITH_ZXING=OFF \
+       -DWITH_FFMPEGTHUMBNAILER=ON \
+       -DWITH_OPENSLIDE=OFF \
        -DCMAKE_SKIP_RPATH=ON
 
 %make_build
