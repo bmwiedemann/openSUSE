@@ -22,11 +22,13 @@ Name:           kontainer
 Version:        1.7.0
 Release:        0
 Summary:        A management tool built with Qt6 and KDE Frameworks 6
-License:        GPL-3.0-or-later
+License:        CC0-1.0 AND GPL-3.0-or-later AND MIT
 URL:            https://invent.kde.org/denysmb/Kontainer
 Source:         %{name}-%{version}.tar.gz
 
+BuildRequires:  AppStream
 BuildRequires:  cmake >= 3.20
+BuildRequires:  extra-cmake-modules
 BuildRequires:  gcc-c++
 BuildRequires:  cmake(KF6CoreAddons)
 BuildRequires:  cmake(KF6I18n)
@@ -42,6 +44,11 @@ BuildRequires:  cmake(Qt6Quick)
 BuildRequires:  cmake(Qt6QuickControls2)
 BuildRequires:  cmake(Qt6Test)
 BuildRequires:  cmake(Qt6Widgets)
+
+Requires:       distrobox
+Requires:       kf6-kirigami-imports
+Requires:       kf6-qqc2-desktop-style
+Requires:       kirigami-addons6
 
 %description
 Kontainer is a container/application management tool designed with Kirigami,
