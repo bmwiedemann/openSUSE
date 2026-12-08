@@ -27,7 +27,7 @@
 %bcond_without released
 
 Name:           plasma6-kup
-Version:        6.8.3
+Version:        6.8.4
 Release:        0
 Summary:        A KDE-based frontend for the bup backup software
 License:        GPL-2.0-or-later
