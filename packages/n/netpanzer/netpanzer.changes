@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sat Nov 28 17:19:20 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Update to version 0.9.2
+  * Security
+     + Dedicated servers treated clients that had not finished
+       joining as the local player, which let them run admin
+       server commands (kick, map change and so on) without the
+       admin password. Messages other than connect messages from
+       clients without a player slot are now dropped. Reported
+       by Dickson Wu (SEAL & CertiK) (gh#netpanzer/netpanzer#295)
+  * Bugs Fixed
+     + Fix container-overflow when deleting all particles
+       (gh#netpanzer/netpanzer#287)
+     + Fix libintl detection on macOS
+       (gh#netpanzer/netpanzer#285)
+     + Disable SDL2 subproject test build
+       (gh#netpanzer/netpanzer#280)
+- Drop Leap 15 workarounds, Leap 15 is EOL
+ 
+-------------------------------------------------------------------
 Tue Mar 31 09:04:00 UTC 2026 - Andy Alt <arch_stanton5995@proton.me>
 
 - Update to version 0.9.1

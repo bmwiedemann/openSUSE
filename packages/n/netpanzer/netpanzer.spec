@@ -16,12 +16,8 @@
 #
 
 
-# use GCC 13 for Leap 15.x
-%if 0%{?suse_version} < 1600
-%global force_gcc_version 13
-%endif
 Name:           netpanzer
-Version:        0.9.1
+Version:        0.9.2
 Release:        0
 Summary:        An Online Multiplayer Tactical Warfare Game
 License:        GPL-2.0-or-later
@@ -29,7 +25,7 @@ Group:          Amusements/Games/Strategy/Real Time
 URL:            https://netpanzer.io/
 Source:         %{name}-%{version}.tar.gz
 BuildRequires:  fdupes
-BuildRequires:  gcc%{?force_gcc_version}-c++
+BuildRequires:  gcc-c++
 BuildRequires:  gettext
 BuildRequires:  lua51
 BuildRequires:  meson >= 0.59.0
@@ -54,10 +50,6 @@ time.
 %autosetup -n %{name}-%{version}
 
 %build
-%if 0%{?force_gcc_version}
-export CXX="g++-%{force_gcc_version}"
-%endif
-
 %meson \
 	-Ddocdir=%{_docdir}/%{name} \
 	--buildtype=release \
