@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Dec  7 05:51:41 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 4.3.3 (bsc#1293662, GHSA-qjw6-785x-f32h,
+  GHSA-57p9-mwjh-ccg7, GHSA-h9jf-x595-f46h):
+  * test(registry): don't assume an empty credentials store in
+    EmptyScopeMatchesNothing (#33019) cd79a89
+  * fix(downloader): pass getter options when fetching cached
+    provenance 06c5608
+
+-------------------------------------------------------------------
 Thu Nov 19 07:37:50 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update vendor.tar to address:

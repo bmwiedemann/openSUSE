@@ -1491,4 +1491,17 @@ changes the CVE reference from the (what was previously the helm bug and is now 
     truncation bypass using Unicode replacement characters</comment>
     <requestid>1398590</requestid>
   </revision>
+  <revision rev="125" vrev="1">
+    <srcmd5>e89eb36d52afb48e142cfda7fd61297a</srcmd5>
+    <version>4.3.3</version>
+    <time>1796749921</time>
+    <user>anag_factory</user>
+    <comment>- update to 4.3.3 (bsc#1293662, GHSA-qjw6-785x-f32h,
+  GHSA-57p9-mwjh-ccg7, GHSA-h9jf-x595-f46h):
+  * test(registry): don't assume an empty credentials store in
+    EmptyScopeMatchesNothing (#33019) cd79a89
+  * fix(downloader): pass getter options when fetching cached
+    provenance 06c5608</comment>
+    <requestid>1403620</requestid>
+  </revision>
 </revisionlist>
