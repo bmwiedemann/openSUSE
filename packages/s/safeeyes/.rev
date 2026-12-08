@@ -310,4 +310,14 @@
   * Fix #924</comment>
     <requestid>1401559</requestid>
   </revision>
+  <revision rev="27" vrev="1">
+    <srcmd5>7471f9f9962cc1a9eed54f325ea6bf58</srcmd5>
+    <version>3.7.0</version>
+    <time>1796749888</time>
+    <user>anag_factory</user>
+    <comment>- Update to 3.7.0:
+  * Test whether screen was actually locked or not #928
+  * Release X11 keyboard grab before locking screen #927</comment>
+    <requestid>1403584</requestid>
+  </revision>
 </revisionlist>

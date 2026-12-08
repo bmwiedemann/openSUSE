@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec  7 08:23:51 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 3.7.0:
+  * Test whether screen was actually locked or not #928
+  * Release X11 keyboard grab before locking screen #927
+
+-------------------------------------------------------------------
 Mon Nov 30 08:13:23 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 3.6.3:
