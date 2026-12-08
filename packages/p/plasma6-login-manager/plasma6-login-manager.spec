@@ -29,7 +29,7 @@
 %bcond_without released
 %bcond_without x11
 Name:           plasma6-login-manager
-Version:        6.8.3
+Version:        6.8.4
 Release:        0
 Summary:        QML based login manager for the Plasma Desktop
 License:        GPL-2.0-or-later AND GPL-3.0-or-later

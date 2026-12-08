@@ -3,5 +3,6 @@
   <description>Plasma Login provides a display manager for KDE Plasma and with a new frontend
 providing a greeter, wallpaper plugin integration and a System Settings
 configuration module (KCM).</description>
+  <devel project="KDE:Frameworks" package="plasma6-login-manager"/>
   <url>https://invent.kde.org/plasma/plasma-login-manager</url>
 </package>
