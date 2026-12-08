@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Tue Dec  8 00:01:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.10.1:
+  * Support Amazon Ergo
+  * ChatBedrock formats standard image and file blocks for
+    Anthropic models
+  * BedrockRerank accepts top_n=None
+  * ChatBedrockConverse uses valid tool names when replaying
+    history and handles non-string ClientError codes
+  * ChatAnthropicBedrock structured output avoids forced tool
+    choice for prefixed model IDs
+  * Refreshed the bundled Bedrock model profile data
+  * langgraph-checkpoint-aws fixes: a failed Valkey read is not
+    an empty thread, valkey list with filter and limit set, and
+    DynamoDB pending-write ordering
+- Raise the langchain-core floor to >= 1.9.1 per upstream
+
+-------------------------------------------------------------------
 Fri Nov 20 06:24:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.10.0:

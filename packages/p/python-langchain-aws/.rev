@@ -274,4 +274,12 @@ No dependency floor changes.
     <comment>Update python-langchain-aws to 1.10.0: ultrafast tier, GPT-6.2 Sol/Astra, reasoning tokens, sdk v0.13.</comment>
     <requestid>1398956</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>2e71789954773c4aa6412eca7ff24066</srcmd5>
+    <version>1.10.1</version>
+    <time>1796749869</time>
+    <user>anag_factory</user>
+    <comment>Update python-langchain-aws to 1.10.1: Amazon Ergo support, ChatBedrock/Converse and BedrockRerank fixes, refreshed model profiles.</comment>
+    <requestid>1403800</requestid>
+  </revision>
 </revisionlist>

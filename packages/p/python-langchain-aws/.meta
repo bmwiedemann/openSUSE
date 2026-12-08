@@ -3,5 +3,6 @@
   <description>This package contains the LangChain integrations with AWS, connecting
 LangChain to AWS services such as Amazon Bedrock, SageMaker, Neptune and
 Kendra.</description>
+  <devel project="devel:languages:python" package="python-langchain-aws"/>
   <url>https://github.com/langchain-ai/langchain-aws</url>
 </package>
