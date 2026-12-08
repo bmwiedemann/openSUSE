@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec  7 14:46:03 UTC 2026 - Stefan Brüns <stefan.bruens@rwth-aachen.de>
+
+- Add missing libmedfwrap to devel package Requires.
+
+-------------------------------------------------------------------
 Fri Nov 20 09:35:00 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
 
 - Stop downloading the Fedora patches via URLs in the spec file and

@@ -115,6 +115,7 @@ This package contains the python bindings
 Requires:       hdf5-devel >= 1.12.1
 Requires:       libmed%{sover} = %{version}
 Requires:       libmedC%{sover} = %{version}
+Requires:       libmedfwrap%{sover} = %{version}
 Requires:       libmedimport0 = %{version}
 Summary:        Libmed development files
 Group:          Development/Libraries/C and C++
