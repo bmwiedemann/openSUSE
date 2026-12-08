@@ -1,7 +1,7 @@
 #
 # spec file for package cosmic-ext-applet-clipboard-manager
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -25,6 +25,8 @@ License:        GPL-3.0-only
 URL:            https://github.com/wiiznokes/clipboard-manager
 Source0:        %{name}-%{version}.tar.zst
 Source1:        vendor.tar.zst
+# PATCH-FIX-UPSTREAM Fix wl-clipboard-rs compilation with Rust 1.83+ never-type fallback
+Patch0:         cosmic-ext-applet-clipboard-manager-wl-clipboard-rs-type-inference.patch
 BuildRequires:  cargo-packaging
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  just
@@ -41,7 +43,9 @@ rapidity and security.
 Currently support storing the history on disk, search, delete
 
 %prep
-%autosetup -a1
+%autosetup -a1 -p1
+new_hash=$(sha256sum vendor/wl-clipboard-rs/src/copy.rs | cut -d' ' -f1)
+sed -i -e "s/\"a45031f14a5e1ebef7f4c90fd6c6a4aab5b704700d6ce0840cce537acb399f4d\"/\"$new_hash\"/" vendor/wl-clipboard-rs/.cargo-checksum.json
 
 %build
 just build-release

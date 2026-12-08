@@ -40,4 +40,12 @@
 - update upstream url (forwarded request 1207344 from rrahl0)</comment>
     <requestid>1207345</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>c266f1198edb86f4a2b4c879228fac4d</srcmd5>
+    <version>0.1.0+git20241008.f349d15</version>
+    <time>1796752468</time>
+    <user>anag_factory</user>
+    <comment>Fix wl-clipboard-rs compilation with Rust 1.83+ never-type fallback. (forwarded request 1403895 from dimstar)</comment>
+    <requestid>1403990</requestid>
+  </revision>
 </revisionlist>
