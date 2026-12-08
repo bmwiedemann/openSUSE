@@ -1,4 +1,46 @@
 -------------------------------------------------------------------
+Tue Dec 08 06:08:05 UTC 2026 - william.brown@suse.com
+
+- Update to version 1.12.3~git0.164fe1731:
+  * Release 1.12.3
+  * Allow account expire/valid from in migrations (#4766)
+  * SECURITY - HIGH: Kanidm user ssh keys may collide with local user ssh keys.
+  * unixd: Abort txn log from warning to debug (#4765)
+  * Allow interruption of unix streams (#4754)
+  * Fix salt handling (#4740)
+  * Fix radius container build
+
+-------------------------------------------------------------------
+Thu Nov 26 01:09:59 UTC 2026 - william.brown@suse.com
+
+- Update to version 1.12.2~git0.dc87d9a14:
+  * Release 1.12.2
+  * Deprecate filetime (#4735)
+  * Apply patch level 3
+  * Sort OAuth2 Applications by Display Name (#4724)
+  * Properly handle reloads without skipping events. (#4723)
+
+-------------------------------------------------------------------
+Fri Nov 13 07:08:08 UTC 2026 - william.brown@suse.com
+
+- Update to version 1.12.1~git0.fb052e535:
+  * Release 1.12.1
+  * Resolve another possible SCIM filter exhaustion
+  * Correct defect in replication certificate issuance (#4713)
+  * Reduce noise from monitoring of sockets (#4714)
+  * 20261110 radius vlan optout (#4701)
+  * Name must include the gid as well (#4710)
+  * Update for Clippy 1.100 (#4711)
+  * Add note in service_accounts.md about token generation (#4681)
+  * Add get-yield-attributes and get-credential-portal system sync commands (#4690)
+  * 20261110 prevent unixd cache loss (#4708)
+  * Update radius example with custom attributes. (#4700)
+  * typo in troubleshooting.md example (#4695)
+  * Resolve missing access rule in migrations (#4684)
+  * Add supporting service files (#4682)
+  * Fix broken link in pam_and_nsswitch.md (#4679)
+
+-------------------------------------------------------------------
 Sun Nov 01 03:34:39 UTC 2026 - william.brown@suse.com
 
 - Update to version 1.12.0~git0.a52b723ce:
