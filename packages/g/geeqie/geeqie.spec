@@ -17,7 +17,7 @@
 
 
 Name:           geeqie
-Version:        3.4
+Version:        3.5
 Release:        0
 Summary:        Lightweight Gtk+ based image viewer
 License:        GPL-2.0-or-later
@@ -101,6 +101,7 @@ rm %{buildroot}%{_docdir}/%{name}/COPYING
 %{_datadir}/metainfo/org.geeqie.Geeqie.metainfo.xml
 %{_prefix}/lib/geeqie/
 %{_mandir}/man1/geeqie.1%{?ext_man}
+%{_defaultdocdir}/%{name}/
 
 %files lang -f %{name}.lang
 
