@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec  1 12:27:31 UTC 2026 - Robert Schweikert <rjschwei@suse.com>
+
+- Update requires to include the ssh server (bsc#1290588)
+  + When the oslogin feature in GCE is enabled the agent will write
+    information to the sshd configuration file using the include directive.
+    This requires at least version 8.2 of the ssh server.
+
+-------------------------------------------------------------------
 Thu Nov 12 21:03:54 UTC 2026 - Robert Schweikert <rjschwei@suse.com>
 
 - Fix the source URL

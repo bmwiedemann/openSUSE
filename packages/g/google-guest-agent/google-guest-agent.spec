@@ -33,6 +33,7 @@ Patch0:         disable_google_dhclient_script.patch
 BuildRequires:  golang(API) = 1.26
 Requires:       google-guest-configs
 Requires:       google-guest-oslogin >= 20231003
+Requires:       openssh-server >= 8.2
 Provides:       google-compute-engine-init = %{version}
 Obsoletes:      google-compute-engine-init < %{version}
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
