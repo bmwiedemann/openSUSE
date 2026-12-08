@@ -1,4 +1,47 @@
 -------------------------------------------------------------------
+Tue Dec  8 07:28:33 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
+
+- Update to version 1.8.7:
+  * fix: honor release settings over inherited templates without
+    modifying them by @cansentay in #2918
+  * fix(maputil): parse nested list indexes in --state-values-set
+    keys by @r0c0y in #2917
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/config from
+    1.33.21 to 1.33.22 by @dependabot[bot] in #2920
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/service/s3 from
+    1.116.0 to 1.116.1 by @dependabot[bot] in #2919
+  * docs: drop the removed delete and charts subcommands by
+    @PRIMITIFA in #2922
+  * fix: apply the parent environment kubeContext in sub-helmfiles
+    that inherit environments by @r0c0y in #2928
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/config from
+    1.33.22 to 1.33.23 by @dependabot[bot] in #2926
+  * fix: keep the equals sign of flags with an explicitly empty
+    value by @Branson404 in #2924
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/service/s3 from
+    1.116.1 to 1.117.0 by @dependabot[bot] in #2929
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/config from
+    1.33.23 to 1.33.24 by @dependabot[bot] in #2931
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/service/s3 from
+    1.117.0 to 1.117.1 by @dependabot[bot] in #2930
+  * fix: apply release set values in write-values by @pcbeingused33
+    in #2923
+  * build(deps): bump helm-diff to v3.15.16 and vals to v0.52.0 by
+    @yxxhero in #2932
+  * fix: make --enforce-needs-are-installed work with namespaces
+    and kube contexts by @David-Uka in #2916
+  * docs: fix doctor note that mentions a non-existent --log-output
+    flag by @PRIMITIFA in #2933
+  * fix(state): resolve relative paths in a base from the base's
+    directory by @r0c0y in #2921
+  * fix: render subhelmfile values using the parent context by
+    @ViktorBystrov72 in #2889
+  * test: cover helmDefaults precedence against the inherited
+    environment kubeContext by @yxxhero in #2851
+  * build(deps): bump github.com/helmfile/vals from 0.52.0 to
+    0.53.0 by @yxxhero in #2934
+
+-------------------------------------------------------------------
 Sat Nov 28 09:33:28 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
 
 - Update to version 1.8.6:
