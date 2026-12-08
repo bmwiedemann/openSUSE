@@ -23,7 +23,7 @@
 
 %bcond_without released
 Name:           sddm-kcm6
-Version:        6.8.3
+Version:        6.8.4
 Release:        0
 Summary:        A sddm control module for KDE
 License:        GPL-2.0-only
