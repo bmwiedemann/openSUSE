@@ -1,7 +1,7 @@
 #
 # spec file for package sbsigntools
 #
-# Copyright (c) 2026 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -26,6 +26,8 @@ Source:         %{name}-%{version}.tar.gz
 Patch0:         test-binary-format.patch
 # fix gcc16 build failure
 Patch1:         sbsigntools-gcc16.patch
+# PATCH-FIX-UPSTREAM sbsigntools-objcopy-format.patch dimstar@opensuse.org -- Use -O instead of --target for objcopy
+Patch2:         sbsigntools-objcopy-format.patch
 BuildRequires:  binutils-devel
 BuildRequires:  libuuid-devel
 BuildRequires:  openssl-devel

@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 16:40:28 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add sbsigntools-objcopy-format.patch: Use -O instead of --target in tests/Makefile.am.
+
+-------------------------------------------------------------------
 Wed Feb 18 11:15:46 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - added patches [bsc#1256984]
@@ -49,7 +54,7 @@ Wed Apr 28 16:11:39 UTC 2021 - rpm@fthiessen.de
 -------------------------------------------------------------------
 Mon Apr 27 11:50:40 UTC 2020 - Martin Loviska <mloviska@suse.com>
 
-- Remove GROUP from spec file 
+- Remove GROUP from spec file
 
 -------------------------------------------------------------------
 Fri Apr 24 12:47:49 UTC 2020 - fvogt@suse.com
