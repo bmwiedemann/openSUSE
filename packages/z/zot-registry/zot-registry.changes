@@ -1,4 +1,181 @@
 -------------------------------------------------------------------
+Mon Dec 07 05:59:28 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.1.24:
+  * fix(search): include package paths in the CVE diff (#4827)
+  * fix: miscellaneous fixes (#4824)
+  * fix(log): always write audit entries regardless of main log
+    level (#4823)
+  * test(blackbox): let cold Trivy scans finish before the write
+    timeout (#4825)
+  * fix(meta): date artifacts without an image config by their
+    created annotation (#4820)
+  * fix(zb): reject an unknown output format and src-ips with
+    src-cidr (#4819)
+  * fix(storage): register dedupe copies and hand off origins
+    conditionally (#4610)
+  * chore(deps): bump the go-dependencies group with 18 updates
+    (#4813)
+  * perf(storage): hash session uploads while they are written
+    (#4811)
+  * fix(ci): name the Kind image when copying from the OCI layout
+    (#4812)
+  * fix(zb): exit after --version, list tests without a URL, reject
+    concurrency 0 (#4804)
+  * fix(cli): reject a non-boolean value for showspinner and
+    verify-tls in zli config set (#4806)
+  * fix(meta): rebuild the newest image when its tag moves (#4808)
+  * fix(meta): keep the legacy cosign .sig entry when a .sbom tag
+    follows (#4809)
+  * fix: index and sync a tag named with its own digest (#4803)
+  * fix(cli): require a config file argument for zot scrub and zxp
+    config (#4805)
+  * fix(sync): log requests filtered out by content rules at debug
+    level (#4802)
+  * fix(sync): skip unchanged legacy Cosign signatures (#4796)
+  * fix(search): use the best matching base manifest in the CVE
+    diff (#4798)
+  * fix(sync): strip only whole path segments for stripPrefix
+    (#4800)
+  * feat(build): use the Distroless CA bundle and publish opt-in
+    nonroot tags (#4772)
+  * fix(meta): skip the user profile write when the groups did not
+    change (#4792)
+  * fix(meta): verify signatures outside the meta database (#4787)
+  * fix(zxp): authenticate to a zot server that restricts its
+    metrics (#4778)
+  * fix(search): don't overflow the page end for a large limit
+    (#4780)
+  * fix(api): serve the satisfiable part of a multi-range request
+    (#4781)
+  * fix(meta): recover incomplete repo metadata at startup (#4776)
+  * fix(gc): preserve unchanged repository indexes (#4775)
+  * chore: bump zui version to the latest available (#4773)
+  * fix: prune empty local namespace directories at startup (#4769)
+  * fix(zb): split --auth-creds at the first colon only (#4766)
+  * fix(search): break sort ties so pages don't repeat or skip
+    results (#4764)
+  * fix: protect recovered tags during the pull retention window
+    (#4757)
+  * fix(scripts): pass --debug to regctl and check prerequisites in
+    build_multiarch_image.sh (#4762)
+  * ci: reduce CI build cache pressure and persist benchmark
+    baselines as… (#4758)
+  * chore(deps): bump the go-dependencies group with 9 updates
+    (#4761)
+  * test(blackbox): cover the write of small files on S3 (#4755)
+  * test(blackbox): cover the referrers listing on S3 (#4753)
+  * test(blackbox): cover requests for a repository excluded from
+    sync (#4751)
+  * fix: `zot verify` requires the config file argument (#4732)
+  * perf(storage): read manifests concurrently when listing
+    referrers (#4746)
+  * fix(sync): log soft on-demand sync misses at debug level
+    (#4749)
+  * perf(storage): write small S3 files with a single PutObject
+    (#4740)
+  * chore(deps): bump the github-actions group with 6 updates
+    (#4742)
+  * chore: bump zui version (#4736)
+  * fix(api): mint an anonymous bearer token for credential-less
+    requests (#4726)
+  * docs: fix doubled words in comments (#4734)
+  * fix(storage): keep nested repos; reject reserved layout leaves
+    (#4720)
+  * fix(storage): skip malformed dedupe cache paths (#4728)
+  * chore: fix dependabot alerts (#4731)
+  * test(blackbox): keep oras fixtures out of the shared checkout
+    (#4730)
+  * test: avoid GetFreePort where no listener needs that port
+    (#4729)
+  * test(api): cover WSLc docker engine User-Agent on /v2/
+    challenge (#4725)
+  * docs: fix broken relative links (#4719)
+  * fix(storage): preserve storage errors during blob finalization
+    (#4723)
+  * chore(deps): bump the go-dependencies group with 15 updates
+    (#4722)
+  * test(api): lock CEL policies that freeze selected image tags
+    (#4717)
+  * docs: fix typos (#4718)
+  * feat(sync): add manifestCheckTimeout to bound on-demand
+    upstream manifest requests (#4701)
+  * perf(storage): enable sendfile for local blob GETs (#4715)
+  * feat(apikey): let admins revoke all API keys of a user (#4710)
+  * fix(gc): only collect repositories the local scale-out member
+    owns (#4713)
+  * feat(mgmt): add API to run garbage collection on demand (#4522)
+  * fix(api): stop browsers caching Basic auth credentials across
+    UI logout (#4711)
+  * fix(storage): find repositories whose names end in blobs,
+    .uploads or .sync (#4714)
+  * feat(api): enforce maxRepoBytes at blob upload and share size
+    projection (#4651)
+  * chore(deps): bump go.opentelemetry.io/otel/sdk/log from 0.21.0
+    to 1.47.0 (#4709)
+  * test: cover agentregistry to zot to kagent pipeline on kind
+    (#4708)
+  * feat(lint): add skipSyncedImages to not lint images copied by
+    sync (#4697)
+  * feat(sync): download streamed blobs a client waits on with
+    priority (#4613)
+  * fix(retention): date a tag by its own push, not by the first
+    push of … (#4703)
+  * fix(api): challenge expired bearer tokens with
+    error="invalid_token" (#4702)
+  * chore(deps): bump the go-dependencies group with 17 updates
+    (#4704)
+  * feat(sync): add an exclude list of repos a registry never syncs
+    (#4693)
+  * feat(apikey): apikeyMaxLifetime caps the lifetime of API keys
+    (#4690)
+  * fix(apikey): refuse to create API keys with API key
+    authentication (#4685)
+  * fix(authz): skip failDelay when a denied request carried no
+    credentials (#4681)
+  * ci: stop Performance regression check restoring Clustering test
+    data (#4687)
+  * docs(examples): expirationDate is RFC 3339 (#4684)
+  * chore(deps): bump the github-actions group with 6 updates
+    (#4686)
+  * fix(storage): keep MetaDB consistent after manifest blob
+    cleanup errors (#4663)
+  * fix(storage): defer GC MetaDB pruning until index commit
+    (#4680)
+  * chore: fix dependabot alerts (#4679)
+  * feat(sync): never check stored tags upstream with a negative
+    manifestCheckInterval (#4646)
+  * fix(common): return false from DirExists when stat fails
+    (#4674)
+  * fix(cli): detect the same root directory spelled differently
+    (#4676)
+  * fix(cli): don't panic listing an image index without manifests
+    (#4675)
+  * feat(storage): record per-operation storage timing as a
+    histogram (#4607)
+  * fix(storage): clean up committed S3 upload objects (#4606)
+  * fix(sync): check synced blobs against their descriptor size
+    (#4624)
+  * fix(meta): restore overwritten tags after MetaDB update failure
+    (#4650)
+  * fix(api): reject a final chunk whose range and length disagree
+    (#4664)
+  * fix(api): reject an invalid n on the catalog (#4644)
+  * fix(search): return the results after the offset when no limit
+    is set (#4659)
+  * fix(lint): enable the lint extension by default when it is
+    configured (#4657)
+  * fix(storage): check the catalog last name before looking it up
+    (#4652)
+  * test(scheduler): check generator order instead of task log
+    order (#4661)
+  * test(events): check the recorder is kept instead of counting
+    connections (#4660)
+  * build: set the image source annotation to the zot repo (#4653)
+  * chore(deps): bump the github-actions group with 4 updates
+    (#4655)
+
+-------------------------------------------------------------------
 Fri Nov 06 08:18:44 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.1.23:
