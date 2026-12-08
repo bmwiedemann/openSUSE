@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec 08 05:43:52 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.3.2:
+  * chore: better output (#1703)
+  * fix: report the time a group ran, not the sum of its jobs
+    (#1700)
+  * fix: ignore slash-only root (#1685)
+  * fix: use zero separated files where possible (#1702)
+  * ai: add PR description requirement
+  * fix: handle CHA sequence for indented output (#1698)
+  * docs: describe --file together with --all-files correctly
+    (#1692)
+  * fix: match root directory on a path boundary (#1695)
+  * chore: summary as table (#1691)
+  * chore: print info logs distinctly (#1690)
+
+-------------------------------------------------------------------
 Sat Dec 05 12:59:06 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.3.1:
