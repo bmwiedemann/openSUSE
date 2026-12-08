@@ -1,0 +1,12 @@
+<package name="mcpfs" project="openSUSE:Factory">
+  <title>Expose MCP servers as a read-only filesystem</title>
+  <description>mcpfs exposes one or more MCP servers as a read-only filesystem: open
+resources and skill files with normal Unix tools, and run each mounted tool
+as a shell command. It mounts locally with Linux FUSE, or serves the share
+to a Linux guest over vhost-user virtio-fs with a small guest helper.
+
+This package ships all three upstream binaries: the FUSE mount tool
+(mcpfs-fusefs), the virtio-fs backend (mcpfs-virtiofs) and the guest helper
+(mcpfs). Upstream marks it a developer demo, not production ready.</description>
+  <url>https://github.com/openai/mcpfs</url>
+</package>

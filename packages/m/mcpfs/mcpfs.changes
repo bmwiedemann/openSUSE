@@ -1,0 +1,11 @@
+-------------------------------------------------------------------
+Mon Dec  7 13:25:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Initial package of mcpfs 0.1.0, upstream's initial release.
+- Exposes MCP servers as a read-only filesystem: resources and
+  skills open with normal Unix tools, tools run as shell commands.
+- Ships all three upstream binaries: mcpfs-fusefs for local FUSE
+  mounts, mcpfs-virtiofs as the vhost-user backend for guests, and
+  mcpfs as the guest helper.
+- Upstream ships no release tarball: the source is the release
+  commit, dependencies vendored through obs-service-cargo.
