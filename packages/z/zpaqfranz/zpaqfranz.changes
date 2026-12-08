@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Tue Dec  8 16:59:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 66.2:
+  * -wim images are faster: the last-run state lives in blocks
+    of its own and reads in a moment, with a bar on slow reads
+  * -wimcheck fix: a changed block could keep old bytes while the
+    state took the new hash; now the whole block goes in as read
+  * -tar fixes: names changing hard-link group (issue 388) are read
+    again; -tar with -crc32/-nochecksum keeps metadata with the
+    default hash instead of none
+  * Experimental Komla JPEG mode (-jpg): ~25% smaller at ~10 MB/s,
+    each file decoded back and compared; new work jpg2komla and
+    komla2jpg; archives stay readable as .komla without -jpg
+  * -index goes in the folder of the archive; it works with -chunk
+    and -franzen, and empty runs write nothing
+  * cloud handles multipart archives, with new cloudbackup,
+    cloudimage and cloudtar; SFTP reports failures and retries once
+  * Credits gained entry 32 (Komla, MIT), already in the License
+    tag; Legal-Review-Notice count updated
+  * Many more fixes; see upstream's release notes for the full list
+
+-------------------------------------------------------------------
 Thu Dec  3 10:58:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 66.1:
