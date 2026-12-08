@@ -17,7 +17,7 @@
 
 
 Name:           python-langchain-openai
-Version:        1.8.6
+Version:        1.8.7
 Release:        0
 Summary:        An integration package connecting OpenAI and LangChain
 License:        MIT

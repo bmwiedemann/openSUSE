@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sun Dec  6 00:00:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.8.7:
+  * Bound the async stream-open wait with `stream_chunk_timeout`
+    (120 seconds by default, covering retries and backoff):
+    ChatOpenAI now raises StreamChunkTimeoutError instead of
+    waiting on the OpenAI SDK default timeout when no response
+    headers arrive
+
+-------------------------------------------------------------------
 Fri Dec  4 03:01:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.8.6:

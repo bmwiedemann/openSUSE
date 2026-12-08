@@ -235,4 +235,12 @@ The new azure-identity extra is not required: the import is guarded and falls ba
     <comment>Update python-langchain-openai to 1.8.6: Prompt Hub structured-output fix, prompt-cache model profiles, core floor 1.9.0.</comment>
     <requestid>1403077</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>ad1b5cd1f02a1035ad04f17b7b982e53</srcmd5>
+    <version>1.8.7</version>
+    <time>1796749863</time>
+    <user>anag_factory</user>
+    <comment>Update python-langchain-openai to 1.8.7: bound async stream-open wait with stream_chunk_timeout.</comment>
+    <requestid>1403479</requestid>
+  </revision>
 </revisionlist>
