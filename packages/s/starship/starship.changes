@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Mon Dec  7 06:24:55 UTC 2026 - Dead Mozay <dead_mozay@opensuse.org>
+
+- Update to version 1.28.0:
+  * Features:
+    - add support for Scaleway.
+    - aws: display module when a credential server is in use.
+    - battery: add paused_symbol for paused charging state.
+    - improve rust version detection.
+  * Bug Fixes:
+    - cli: accept negative status code arguments.
+    - directory: apply before_repo_root_style 
+      without repo_root_style.
+    - fish: correct helix keymap name in right prompt.
+    - git_commit: return None on unborn HEAD when repo has 
+      no commits.
+    - golang: trim experiment suffix from Go version.
+    - improve conditional-formatting across several modules.
+    - java: Capture full Java version.
+    - jujutsu: Support bookmark names JJ surrounds 
+      with " on printing.
+    - kubernetes: show module when detect_env_vars matches 
+      alongside a scan config.
+    - maven: detect a project by its .mvn directory again.
+    - php: show the version when php is a batch file shim.
+    - preserve queued entries when directory scans time out.
+    - remove terminal control characters from untrusted prompt text.
+    - zsh: avoid glob grouping in ZSH_VERSION check for sh_glob 
+      compatibility.
+    - CVE-2026-123533 The fix is included in the release boo#1290396. 
+
+-------------------------------------------------------------------
 Mon Oct 19 09:11:37 UTC 2026 - Dead Mozay <dead_mozay@opensuse.org>
 
 - Update to version 1.27.0:
