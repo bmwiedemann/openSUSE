@@ -1,4 +1,54 @@
 -------------------------------------------------------------------
+Sun Dec  6 07:27:09 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 7.0.0
+  Main window redesign
+  * New header showing the ensemble (EId, channel, frequency,
+    country), signal bars from the SNR, the selected TII
+    transmitter, EWS, SPI activity (EPG / SI / LOGO) and the DAB
+    clock with a localized date.
+  * New "now playing" card with the station logo (or a placeholder
+    with the service's initials), the programme type and the running
+    EPG programme with a progress bar.
+  * Dynamic Label Plus display in labeled rows: Artist/Title (or
+    Programme/Host), a clickable Homepage link and further tags
+    (album, news, weather, …) that rotate.
+  * Tool buttons are grouped into a dock (SERVICE DATA / RECORDING /
+    ANALYSIS).
+  Service list and Ensemble List
+  * Service list shows station logos and running programmes, has
+    filter chips, a filter text field and favorite stars. The
+    favorite button and the up/down buttons were removed.
+  * Ensemble List: favorites and notes per ensemble, a filter text
+    field, filter chips with counts, entry statistics, sort arrows
+    and scan progress on the scan button.
+  * After a scan, the service that was playing before is selected
+    again.
+  * Separate minimum file size for ETI files when adding folders.
+  Audio and decoding
+  * Iterative Viterbi/Reed-Solomon decoding for DAB+.
+  * Automatic volume leveling (L button) and a new loudness
+    (EBU R128, LUFS) and stereo correlation meter.
+  EPG / SPI / MOT
+  * EPG is always received in the background and cached
+    persistently. The "Receive EPG in background" setting was
+    removed.
+  * XMLTV export replaces the old EPG decoder. Tooltips show the
+    received time range, and outdated programme data are marked.
+  * SPI data groups in X-PAD are supported, and SPI activity is
+    shown before the directory is complete.
+  * New options to save slides, other MOT objects (file type
+    detected automatically) and EPG, plus an optional flat folder
+    with hard-linked slides.
+  Configuration
+  * Reorganized configuration dialog, and every tooltip shows the
+    default value.
+  * "Set to Defaults" dialog where you choose what to reset,
+    including an option to delete the cache folder.
+  Other
+  * Drag and drop of files and folders for playback.
+
+-------------------------------------------------------------------
 Mon Nov 16 18:28:53 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 6.0.0
