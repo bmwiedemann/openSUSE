@@ -428,4 +428,12 @@ Without this, the theme can't be selected:
     <comment>Plasma 6.8.3</comment>
     <requestid>1396817</requestid>
   </revision>
+  <revision rev="54" vrev="1">
+    <srcmd5>b8e110ce5e9868914e407866b78363d4</srcmd5>
+    <version>6.8.4</version>
+    <time>1796751345</time>
+    <user>anag_factory</user>
+    <comment>Plasma 6.8.4, untested, now with plasma6-kup link fixed (forwarded request 1403676 from Vogtinator)</comment>
+    <requestid>1403750</requestid>
+  </revision>
 </revisionlist>
