@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec  1 09:36:23 UTC 2026 - Fabian Vogt <fabian@ritter-vogt.de>
+
+- Update to 6.8.4:
+  * New bugfix release
+  * For more details see https://kde.org/announcements/plasma/6/6.8.4
+- Changes since 6.8.3:
+  * QuickStyle: Fix crash with fetching properties (kde#528662)
+  * Use and store StylePropertyGroup as shared_ptr rather than raw pointer (kde#528917)
+  * UnionStyle: When drawing itemPixmap, use antialiasing (kde#527511)
+  * ProgressBarElement: Return empty rect for zero or smaller progress (kde#528919)
+  * MenuItemElement: Remove ContentsSizeIncludesAveragePadding
+  * Update version for new release 6.8.4
+
+-------------------------------------------------------------------
 Wed Nov 11 08:32:25 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update plasma.keyring
