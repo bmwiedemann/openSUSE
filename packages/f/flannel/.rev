@@ -289,4 +289,12 @@ includes - Bump the etcd group with 4 updates (#2455), includes fix for CVE-2026
     <comment>1</comment>
     <requestid>1392646</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>1fc0deb4715f7dbff4f1cc49c97ea6b8</srcmd5>
+    <version>0.28.11</version>
+    <time>1796749860</time>
+    <user>anag_factory</user>
+    <comment>Update to version 0.28.11</comment>
+    <requestid>1403568</requestid>
+  </revision>
 </revisionlist>

@@ -22,7 +22,7 @@
   %define _fillupdir %{_localstatedir}/adm/fillup-templates
 %endif
 Name:           flannel
-Version:        0.28.10
+Version:        0.28.11
 Release:        0
 Summary:        An etcd backed network fabric for containers
 License:        Apache-2.0

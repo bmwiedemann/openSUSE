@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Mon Dec  7 07:36:24 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
+
+- Update to version 0.28.11:
+  * Prepare Flannel v0.28.11 release (#2626)
+  * build(deps): bump Azure/setup-helm from 5.0.1 to 5.1.0 (#2625)
+  * subnet/kube: emit lease update when one IP family changes (#2610)
+  * build(deps): bump docker/login-action from 4.7.0 to 4.8.0 (#2615)
+  * build(deps): bump the other-go-modules group across 1 directory with 5 updates (#2624)
+  * vxlan: re-apply known leases after the device is recreated (#2618)
+  * functional: create the kube test CA certificate as a CA (#2621)
+  * build(deps): bump the tencent group with 2 updates (#2611)
+  * build(deps): bump the tencent group across 1 directory with 2 updates (#2603)
+  * build(deps): bump docker/login-action from 4.6.0 to 4.7.0 (#2604)
+  * build(deps): bump github/codeql-action/upload-sarif (#2607)
+  * build(deps): bump the etcd group with 4 updates (#2602)
+  * build(deps): bump the tencent group across 1 directory with 2 updates (#2597)
+  * build(deps): bump ossf/scorecard-action from 2.4.4 to 2.5.0 (#2600)
+  * build(deps): bump github/codeql-action/upload-sarif (#2601)
+  * build: add loong64 (LoongArch) build support (#2585)
+  * build(deps): bump the other-go-modules group across 1 directory with 4 updates (#2596)
+  * build(deps): bump actions/upload-artifact from 7.0.1 to 7.0.2 (#2594)
+
+- v0.28.11 release upgraded golang.org/x/net to v0.61.0, which fixes CVE-2026-78669 (excessive CPU consumption from repeated HTTP/2 initial window changes, bsc#1285290)
+
+-------------------------------------------------------------------
 Sat Oct 24 19:09:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.28.10:
