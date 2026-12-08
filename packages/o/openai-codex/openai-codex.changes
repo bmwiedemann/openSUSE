@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec  4 12:58:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.174.0:
+  * Start a Cloud chat with `codex --cloud`, per-project
+    environment memory; Agent Command Center docks task list
+  * Review /diff beside chat, full-line citations, inline Markdown
+    images in replies
+  * Reasoning summaries Auto/Concise/Detailed/None, OpenAI default
+    Auto; /status tabbed usage and permissions report
+  * Guided Vertex AI and gateway setup, gateway catalog from
+    /models endpoint
+  * Cloud reconnect recovers replies and drafts; read-only keeps
+    restrictions, sandbox symlink enforcement
+  * Multiline paste, bidirectional text, ripgrep 16.0.0, signed
+    plugin archives
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list
+- Carry codex-bump-gix-0.90.patch (upstream still at gix 0.89.0):
+  re-vendor keeps gix-commitgraph 0.42.0 (boo#1290404); licence
+  set re-derived from the new vendor tree and unchanged; rebase
+  codex-drop-v8-code-mode.patch for upstream tool-call-id
+
+-------------------------------------------------------------------
 Wed Dec  2 09:21:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.173.0:

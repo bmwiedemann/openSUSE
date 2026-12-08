@@ -32,7 +32,7 @@ Downstream-only distribution policy, not suitable for upstream submission.
 
 --- a/codex-rs/Cargo.toml
 +++ b/codex-rs/Cargo.toml
-@@ -28,9 +28,7 @@
+@@ -29,9 +29,7 @@
      "install-context",
      "codex-backend-openapi-models",
      "code-mode",
@@ -42,15 +42,15 @@ Downstream-only distribution policy, not suitable for upstream submission.
      "plugin-host",
      "codex-home",
      "cloud-config",
-@@ -120,7 +118,6 @@
-     "user-input",
+@@ -124,7 +122,6 @@
      "user-verification",
+     "tool-call-id",
      "tools",
 -    "v8-poc",
      "websocket-auth",
      "websocket-client",
      "windows-sandbox-rs/tests/support",
-@@ -213,7 +210,6 @@
+@@ -222,7 +219,6 @@
  codex-cloud-tasks-mock-client = { path = "cloud-tasks-mock-client" }
  codex-code-mode = { path = "code-mode" }
  codex-code-mode-protocol = { path = "code-mode-protocol" }
@@ -58,7 +58,7 @@ Downstream-only distribution policy, not suitable for upstream submission.
  codex-plugin-host = { path = "plugin-host" }
  codex-home = { path = "codex-home" }
  codex-http-client = { path = "http-client" }
-@@ -568,7 +564,6 @@
+@@ -590,7 +586,6 @@
  url = "2"
  urlencoding = "2.1"
  uuid = "1"
@@ -66,7 +66,7 @@ Downstream-only distribution policy, not suitable for upstream submission.
  vt100 = "0.16.2"
  vtparse = "0.6.2"
  walkdir = "2.5.0"
-@@ -688,7 +683,6 @@
+@@ -711,7 +706,6 @@
  sqlx-sqlite = { git = "https://github.com/transact-rs/sqlx", rev = "10462fa4414c6c7f1ed1d39bb31678e3b726878c" }
  tokio-tungstenite = { git = "https://github.com/openai-oss-forks/tokio-tungstenite", rev = "7a920470d62138955446b64220c7609e46ad770e" }
  tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "e19950ef7828cb311e6d51a6bedcebf0192e055c" }
