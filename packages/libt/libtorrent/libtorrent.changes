@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sun Dec  6 23:25:11 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 0.16.29
+  * Some security issues have been fixed
+
+-------------------------------------------------------------------
+Fri Nov 13 15:05:23 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 0.16.28
+  * Keep user-added trackers flagged as extra when loading them
+    from resume data.
+  * Fixed random crashes with inet6 peers
+    <https://bugzilla.redhat.com/show_bug.cgi?id=2491495>
+  * Remember a stop request that arrives while the thread is not
+    polling.
+  * Add an IPv6 DHT (BEP 32), a get_peers walk for announces, and
+    IPv6 PEX.
+  * Rotate a torrent's download slots when all of them are held.
+
+-------------------------------------------------------------------
 Fri Oct 30 00:23:04 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 0.16.27
