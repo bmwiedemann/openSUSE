@@ -1,5 +1,5 @@
 <services>
-  <service name="obs_scm" mode="manual">
+  <service name="tar_scm" mode="manual">
     <param name="url">https://git.deuxfleurs.fr/Deuxfleurs/garage.git</param>
     <param name="scm">git</param>
     <param name="exclude">.git</param>
@@ -8,17 +8,30 @@
     <param name="versionrewrite-pattern">v(.*)</param>
     <param name="changesgenerate">disable</param>
   </service>
+  <service name="tar_scm" mode="manual">
+    <param name="url">https://git.deuxfleurs.fr/Deuxfleurs/garage-webadmin.git</param>
+    <param name="scm">git</param>
+    <param name="exclude">.git</param>
+    <param name="versionformat">@PARENT_TAG@</param>
+    <param name="revision">v0.2.2</param>
+    <param name="versionrewrite-pattern">v(.*)</param>
+    <param name="changesgenerate">disable</param>
+  </service>
+  <service name="recompress" mode="manual">
+    <param name="file">*.tar</param>
+    <param name="compression">zst</param>
+  </service>
   <service name="set_version" mode="manual">
   </service>
   <service name="cargo_vendor" mode="manual">
     <param name="update">true</param>
     <param name="srcdir">garage</param>
   </service>
-  <!-- services below are running at buildtime -->
-  <service name="tar" mode="buildtime">
-  </service>
-  <service name="recompress" mode="buildtime">
-    <param name="file">*.tar</param>
-    <param name="compression">gz</param>
+  <service name="node_modules" mode="manual">
+    <param name="input">garage-webadmin/package-lock.json</param>
+    <param name="cpio">node_modules.obscpio</param>
+    <param name="output">node_modules.spec.inc</param>
+    <param name="source-offset">10000</param>
+    <param name="legacy-container">true</param>
   </service>
 </services>

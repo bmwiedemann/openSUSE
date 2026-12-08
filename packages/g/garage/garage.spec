@@ -17,7 +17,10 @@
 
 
 %global default_features system-libs,metrics,lmdb,sqlite,k2v
-%global additional_features ,consul-discovery,kubernetes-discovery,telemetry-otlp
+%global additional_features ,consul-discovery,kubernetes-discovery,telemetry-otlp,webadmin
+
+%define webadmin_version 0.2.2
+%define webadmin_dir     garage-webadmin-%{webadmin_version}
 
 Name:           garage
 Version:        2.6.0
@@ -25,13 +28,16 @@ Release:        0
 Summary:        S3-compatible object store for small self-hosted geo-distributed deployments
 License:        AGPL-3.0-only
 URL:            https://git.deuxfleurs.fr/Deuxfleurs/garage
-Source0:        %{name}-%{version}.tar.gz
+Source0:        %{name}-%{version}.tar.zst
 Source1:        vendor.tar.zst
 Source2:        %{name}.service
+Source3:        %{webadmin_dir}.tar.zst
+Source4:        node_modules.spec.inc
 Source21:       system-user-%{name}.conf
 Patch0:         make-the-default-path-match-our-package.patch
 BuildRequires:  cargo >= 1.77
 BuildRequires:  cargo-packaging
+BuildRequires:  local-npm-registry
 BuildRequires:  protobuf-devel
 BuildRequires:  sysuser-tools
 BuildRequires:  zstd
@@ -54,9 +60,15 @@ servers are unreachable. Garage also focuses on being lightweight, easy to
 operate, and highly resilient to machine failures.
 
 %prep
-%autosetup -p 1 -a 1
+%setup -a 1 -a 3
+%autopatch -p1
 
 %build
+pushd %{webadmin_dir}
+local-npm-registry %{_sourcedir} install --include=dev --legacy-peer-deps
+npm run build:integrated
+export GARAGE_WEBADMIN_DIST=${PWD}/dist/
+popd
 # Use protoc from protobuf-devel package
 export PROTOC=protoc
 %{cargo_build} --no-default-features --features=%{default_features}%{additional_features}

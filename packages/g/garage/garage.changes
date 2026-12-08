@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Wed Nov 25 19:37:19 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- switch to tar_scm to have compressed archives out of the box. 
+
+-------------------------------------------------------------------
+Wed Nov 25 19:10:45 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Switch from %autosetup to %setup + %autopatch:
+  %autosetup only supports a single `-a` parameter.
+- enable the new builtin webadmin feature:
+  - package sources from
+    https://git.deuxfleurs.fr/Deuxfleurs/garage-webadmin.git
+    and collect all the needed node modules.
+  - new BuildRequires for local-npm-registry
+
+  You can find the webadmin on the admin API server under /ui/.
+
+-------------------------------------------------------------------
 Tue Nov 24 16:44:12 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 2.6.0
