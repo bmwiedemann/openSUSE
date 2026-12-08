@@ -1,4 +1,187 @@
 -------------------------------------------------------------------
+Mon Nov 30 13:02:57 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.27 → 3.2.28
+
+-------------------------------------------------------------------
+Mon Nov 30 13:02:10 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Fix documentation for boxbuild runtime
+
+  The last commit switched to the official boxbuild runtime
+  but the documentation was not updated. This commit fixes it
+
+-------------------------------------------------------------------
+Mon Nov 30 12:56:07 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Switch to official boxbuild runtime
+
+  The runtime container for kiwi boxbuild is maintained
+  in the Virtualization:Appliances:SelfContained:runtime
+  project.
+
+-------------------------------------------------------------------
+Wed Nov 25 16:51:35 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add AWS SDK to claude firecracker image
+
+  AWS SDK is needed to support using claude through AWS bedrock
+
+-------------------------------------------------------------------
+Wed Nov 25 10:50:29 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.26 → 3.2.27
+
+-------------------------------------------------------------------
+Tue Nov 24 12:44:37 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Fix runroot setup for podman-pilot
+
+  Make sure for rootless podman a runroot directory is used
+  that is part of the selinux context. Typically systemd
+  controlled and used by podman itself we chose /run/user/$UID/flakes
+  and only if that path does not exist, e.g. no systemd around
+  we fallback to the former home based location.
+  This Fixes #203
+
+-------------------------------------------------------------------
+Tue Nov 24 12:34:47 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.25 → 3.2.26
+
+-------------------------------------------------------------------
+Wed Nov 18 11:41:16 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Allow to modify default options in bubblewrap
+
+  flake-ctl bubblewrap register now has a --no-opt flag that
+  leaves a standard option out of the registration. This
+  allows to drop default options if they would harm the
+  functionality of the registered application
+
+-------------------------------------------------------------------
+Sat Nov 14 17:25:47 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.24 → 3.2.25
+
+-------------------------------------------------------------------
+Sat Nov 14 17:25:30 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Fix style setup
+
+-------------------------------------------------------------------
+Sat Nov 14 17:00:48 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.23 → 3.2.24
+
+-------------------------------------------------------------------
+Sat Nov 14 17:00:08 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Load Algolia Experiences library
+
+-------------------------------------------------------------------
+Sat Nov 14 16:08:18 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.22 → 3.2.23
+
+-------------------------------------------------------------------
+Sat Nov 14 16:06:52 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Update documentation
+
+  Adapt style and layout to look more clean. Also add the
+  Algolia search index which is much better than the
+  theme implemented local search
+
+-------------------------------------------------------------------
+Tue Nov 10 12:35:26 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.21 → 3.2.22
+
+-------------------------------------------------------------------
+Tue Nov 10 12:27:14 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Fix spec file
+
+  With the last change I used the %ghost attr in the wrong order.
+  Also realized many indentation issues with mixed indent from
+  past changes on the triggerun code
+
+-------------------------------------------------------------------
+Tue Nov 10 11:58:41 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.20 → 3.2.21
+
+-------------------------------------------------------------------
+Mon Nov 09 19:09:33 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Fix package with rpmlint fixes
+
+  Several warning from rpmlint that can be fixed
+
+-------------------------------------------------------------------
+Sat Nov 07 23:22:13 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add llama firecracker image to appstore
+
+  For testing and learning with Qwen3.5-4B-3D-Coder-Q4_K_M
+  pre installed
+
+-------------------------------------------------------------------
+Fri Nov 06 14:45:27 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.19 → 3.2.20
+
+-------------------------------------------------------------------
+Fri Nov 06 10:22:22 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Replace unmaintained YAML crates by serde-saphyr
+
+  serde_yaml (0.8 and 0.9) and yaml-rust are no longer maintained,
+  and unsafe-libyaml, pulled in by serde_yaml 0.9, is archived
+  (RUSTSEC-2024-0320, RUSTSEC-2024-0449). All crates of the workspace
+  now use serde-saphyr, which parses in safe Rust.
+
+  The drop-in files of a registration no longer need the round trip
+  through yaml-rust to resolve duplicate keys. serde-saphyr resolves
+  them with its LastWins policy while deserializing. A registration
+  has to be exactly one yaml document now. More than one used to be
+  silently cut down to the first, which ignored a drop-in file
+  starting with '---'.
+
+  Files written by former versions are read the same way, tests
+  cover the registration templates and the network state file.
+
+  Fixes #193
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+-------------------------------------------------------------------
+Fri Nov 06 09:51:54 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add more options to restrict outgoing traffic
+
+  So far only the --egress-deny option existed which allowed to
+  restrict link-local and private networks. However, this might
+  not be enough give that some e.g. LLMs reach out to endpoints
+  like cloud storage to store information which might be unwanted.
+  To cover this more flexible A new --egress-allow option was added
+  and further entry forms for both egress options. Details
+  how to use and combine the options were added to the documentation
+  and man pages. With regards to AI workloads the best practices
+  chapter was updated accordingly.
+
+  Documentation and examples were produced by AI and reviewed
+  by myself.
+
+  Assisted-by: Claude:claude-opus-4-6
+
+-------------------------------------------------------------------
+Fri Nov 06 09:07:19 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Update fedora firecracker image
+
+-------------------------------------------------------------------
 Thu Nov 05 15:10:52 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
 
 - Bump version: 3.2.18 → 3.2.19
@@ -314,6 +497,25 @@ Sat Oct 24 17:45:13 CEST 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
 
   flake-ctl firecracker pull --kis-image now accepts a
   local archive as well as an https URL.
+
+-------------------------------------------------------------------
+Thu Oct 22 17:33:25 CEST 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add support for persisted mount points
+
+  A flake called by root can now keep mounts made inside
+  its bubblewrap sandbox after it exits. When activated through
+  the new registration option --persist-mounts all mounts
+  performed by the application stay mounted on the host.
+
+  The sandbox of such a flake is created by the bubblewrap-pilot
+  command of the helper. The helper takes the directories from the
+  registration like the layers, starts the pilot in a child process
+  instead of replacing itself with it, and passes the info and block
+  pipes for bwrap to the pilot through the environment. Once the
+  sandbox has terminated, the helper attaches the mounts to the host.
+
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
 -------------------------------------------------------------------
 Thu Oct 22 09:42:51 CEST 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
