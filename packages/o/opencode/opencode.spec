@@ -25,7 +25,7 @@
 # The TypeScript and libopentui.so talk over a private FFI ABI with no
 # versioning of its own, so the runtime opentui package must be the
 # release this tree pins. %%prep checks that this still matches.
-%global opentui_version 0.8.4
+%global opentui_version 0.9.12
 # The two native libraries loaded through bun:ffi at run time. Both ABIs are
 # private to the TypeScript that ships in the vendor tree, so the packages
 # are required at exactly the version that tree was generated from; %%prep
@@ -33,7 +33,7 @@
 %global fff_version 0.10.5
 %global bun_pty_version 0.4.11
 %global photon_version 0.3.4
-# The tree-sitter grammars @opentui/core 0.8.4 highlights with (its
+# The tree-sitter grammars @opentui/core 0.9.12 highlights with (its
 # parsers-config.ts pins javascript 0.25.0); the modules come from the
 # tree-sitter-<lang>-wasm packages at these versions.
 %global ts_javascript_version 0.25.0
@@ -49,6 +49,10 @@
 # The pty helper (@opencode/pty 0.6.0, packages/process-daemon) is built
 # from source in %%build instead of shipping upstream's prebuilt binaries.
 %global opencode_pty_version 0.6.0
+# The machine link's QUIC transport (@number0/iroh 1.2.0). Its npm packages
+# hold only prebuilt .node modules, so nothing ships: Patch5 forces the
+# no-build branch and the vendor tree's entries are stripped.
+%global iroh_version 1.2.0
 # Ghostty revision the helper's build.rs pins (packages/process-daemon
 # ghostty-revision), and the zig that builds its libghostty-vt. Ghostty's
 # build.zig.zon sets minimum_zig_version 0.16.0, so this is an equality
@@ -64,21 +68,21 @@
 %global node_arch arm64
 %endif
 Name:           opencode
-Version:        2.3.2
+Version:        2.4.4
 Release:        0
 Summary:        AI coding agent for the terminal
 # opencode itself is MIT. The npm dependency tree is compiled into the
 # executable, so its licences are part of the binary; see README.SUSE-maint
 # for how the expression below is derived and rechecked on a bump.
-# Legal-Review-Notice: rederived for 2.3.2 from the declared license
-# field of all 346 vendor-tarball packages.
-# - 349 store entries (one is the symlink farm, not a package); several
+# Legal-Review-Notice: rederived for 2.4.4 from the declared license
+# field of all 308 vendor-tarball packages.
+# - 309 store entries (one is the symlink farm, not a package); several
 #   names resolve at two versions, same as before.
-# - Keep list names 349 entries; the two @opencode/pty-linux-* entries
-#   are stripped after pruning, so the tarball holds two fewer.
-# - SPDX set: MIT 190, Apache-2.0 66, ISC 65, BlueOak-1.0.0 9, rest as
+# - Keep list names 313 entries; stripped post-prune: the two
+#   @opencode/pty-linux-* and two @number0/iroh-linux-* (4x MIT).
+# - SPDX set: MIT 171, Apache-2.0 52, ISC 61, BlueOak-1.0.0 8, rest as
 #   before (BSD-2-Clause 8, BSD-3-Clause 2, 0BSD/CC0/CC-BY singles).
-# - The two @opentui/core-linux-* 0.8.4 entries declare MIT AND
+# - The two @opentui/core-linux-* 0.9.12 entries declare MIT AND
 #   LGPL-2.1-or-later (FFmpeg video support, built in its own package).
 # - Their prebuilt .so files are deleted from the tree; the runtime
 #   loads the opentui package's build, so no copyleft ships here.
@@ -138,7 +142,7 @@ Source5:        %{name}-vendor-keep.txt
 Source6:        README.SUSE-maint
 # Header-only N-API wrapper @parcel/watcher's addon is compiled against.
 Source11:       https://registry.npmjs.org/node-addon-api/-/node-addon-api-%{node_addon_api_version}.tgz
-# The pty helper crate (packages/process-daemon from the 2.3.2 tree).
+# The pty helper crate (packages/process-daemon from the 2.4.4 tree).
 Source20:       %{name}-process-daemon-%{version}.tar.zst
 # Its locked cargo closure, from the cargo_vendor service (_service,
 # respect-lockfile) with the non-Linux weight stripped afterwards (see
@@ -158,8 +162,8 @@ Source22:       ghostty-ab0b9da9.tar.zst
 # compiled from in %%build.
 Source30:       https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.25.10.tar.gz#/tree-sitter-0.25.10.tar.gz
 # Upstream's build script fails unless bun satisfies a caret range around the
-# version it pins. The tag and Factory agree on 1.4.4 for now, so the check
-# passes and the patch stays a guard for the next skew; without it a bun
+# version it pins. The tag pins 1.4.4 and Factory has 1.4.5, so the check
+# warns and the patch stays a guard for the next skew; without it a bun
 # move would fail the build. The patch warns instead, because both versions
 # float and the check is upstream's convenience rather than a real
 # incompatibility (the build is Bun.build() plus shell calls, and %%check
@@ -179,6 +183,9 @@ Patch3:         %{name}-no-grammar-download.patch
 # package external only turns that provider off. See README.SUSE-maint.
 # PATCH-FIX-OPENSUSE %{name}-externalize-claude-agent-sdk.patch mpluskal@suse.com -- proprietary SDK must not be compiled in, upstream will not drop it
 Patch4:         %{name}-externalize-claude-agent-sdk.patch
+# No prebuilt Iroh QUIC module ships: force the no-build branch, machines fall back to WebSockets. See README.SUSE-maint.
+# PATCH-FIX-OPENSUSE %{name}-no-iroh-prebuilt.patch mpluskal@suse.com -- prebuilt QUIC module must not be compiled in, upstream embeds it knowingly
+Patch5:         %{name}-no-iroh-prebuilt.patch
 # No floor. Which bun upstream wants changes with every release and Patch0
 # turns a mismatch into a warning; a floor here would be a guess at which
 # older bun still works, and the package is a git snapshot anyway, so
@@ -704,6 +711,11 @@ assert hashlib.sha256(ours).hexdigest().encode() in exe, "from-source pty sha256
 EOF
 test ! -e node_modules/.bun/@opencode+pty-linux-x64-gnu@%{opencode_pty_version}/node_modules/@opencode/pty-linux-x64-gnu/bin/opencode-pty
 test ! -e node_modules/.bun/@opencode+pty-linux-arm64-gnu@%{opencode_pty_version}/node_modules/@opencode/pty-linux-arm64-gnu/bin/opencode-pty
+# The Iroh QUIC modules are stripped from the vendor tree (see above), so
+# their absence is asserted the same way: Patch5 takes the no-build branch,
+# so there is nothing left to embed and the payload table above stays put.
+test ! -e node_modules/.bun/@number0+iroh-linux-x64-gnu@%{iroh_version}/node_modules/@number0/iroh-linux-x64-gnu/iroh.linux-x64-gnu.node
+test ! -e node_modules/.bun/@number0+iroh-linux-arm64-gnu@%{iroh_version}/node_modules/@number0/iroh-linux-arm64-gnu/iroh.linux-arm64-gnu.node
 # Every language the descriptors now point at the distribution for: the
 # module loads in the web-tree-sitter runtime opencode ships, its
 # highlights.scm compiles against it, and a parse works. A query naming a

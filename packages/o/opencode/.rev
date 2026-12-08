@@ -552,4 +552,13 @@ aarch64, all 5 patches still apply.</comment>
     <comment>Correct tree-sitter-javascript-wasm pin to 0.25.0 (fixes the Factory unresolvable)</comment>
     <requestid>1402707</requestid>
   </revision>
+  <revision rev="36" vrev="1">
+    <srcmd5>1ee3bd88417826e4a6280df3f6e47ffb</srcmd5>
+    <version>2.4.4</version>
+    <time>1796749836</time>
+    <user>anag_factory</user>
+    <comment>Update opencode to 2.4.4: automations, new TUI theme, opentui 0.9.12 lockstep, drop prebuilt Iroh.
+- Needs sr#1403496 (opentui 0.9.12) first.</comment>
+    <requestid>1403587</requestid>
+  </revision>
 </revisionlist>

@@ -1,0 +1,34 @@
+No prebuilt Iroh QUIC module ships: force the no-build branch instead.
+
+@number0/iroh-linux-{x64,arm64}-gnu ships only a prebuilt
+iroh.linux-<arch>.gnu.node, which a distribution package must not
+compile in (opencode_vendor strips the two store entries, like the
+@opencode/pty-linux-* helpers). Upstream embeds the module for
+every target but Intel Macs (irohBindingPlugin in this file) and
+takes `undefined` there as Iroh being unavailable; this patch
+extends that branch to every target, so the server logs "Machines
+connect over WebSockets only: Iroh is unavailable" and machine
+links use the WebSocket route. Building iroh-ffi from source
+would need its whole QUIC/cargo closure vendored and wired like
+the pty helper; revisit when that exists. The feature itself
+stays behind experimental.machines either way.
+
+Not sent upstream: upstream ships the prebuilt knowingly.
+
+--- a/packages/cli/script/build.ts
++++ b/packages/cli/script/build.ts
+@@ -169,10 +169,10 @@
+   }
+   // The machine link's Iroh binding: this target's native package is embedded, and a target with none (Intel Macs)
+   // gets `undefined`, which the server takes as Iroh being unavailable.
+-  const irohPackage =
+-    item.os === "darwin" && item.arch === "x64"
+-      ? undefined
+-      : `@number0/iroh-${item.os}-${item.arch}${item.os === "linux" ? `-${item.abi === "musl" ? "musl" : "gnu"}` : item.os === "win32" ? "-msvc" : ""}`
++  // No target takes the native package: its prebuilt .node files do not
++  // ship (see above), so every build takes the no-build branch and machine
++  // links connect over WebSockets only.
++  const irohPackage = undefined
+   const irohBindingPlugin: BunPlugin = {
+     name: "iroh-binding",
+     setup(build) {

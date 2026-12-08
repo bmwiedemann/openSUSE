@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Fri Dec  4 13:01:47 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.4.4:
+  * Automations: schedule prompts, scripts or shell commands on a
+    timer, cron or MCP-server event, managed with /automation
+    (opt out with "automations": false); new generate_video tool,
+    image tool renamed experimental_image_generate->generate_image.
+  * HTTP hooks can answer model requests directly; long shell
+    output keeps both ends when truncated; MCP servers negotiate
+    the newest protocol first; saved webfetch approvals now cover
+    that site only.
+  * New default TUI theme (opencode-classic keeps the old colors);
+    TUI plugins need @opentui/core 0.9.4+, satisfied by 0.9.12.
+  * Many more fixes; see upstream's notes for the full list.
+- Move with upstream @opentui/core 0.8.4 -> 0.9.12 (exact
+  Requires); re-trace the dependency closure (keep 349 -> 313).
+- Re-extract the slimmed source and process-daemon crate; pty
+  helper stays 0.6.0 from source, cargo vendor unchanged.
+- New opencode-no-iroh-prebuilt.patch for the prebuilt Iroh QUIC
+  modules: strip the @number0/iroh-linux-* entries and force the
+  no-build branch, so machine links use WebSockets only. Correct
+  the claude-agent-sdk patch header; other patches apply as-is.
+
+-------------------------------------------------------------------
 Thu Dec  3 10:06:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Correct tree-sitter-javascript-wasm pin 0.23.1 -> 0.25.0

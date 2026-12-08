@@ -218,8 +218,8 @@ The remaining two patches are unrelated to the network.
 
 opencode-relax-bun-version.patch carries the version skew instead. Upstream's
 build script fails unless bun satisfies a caret range around the version in
-the packageManager field: 2.2.7 pins bun@1.4.4 and Factory has
-1.4.4, so the check passes and the patch stays a guard for the next
+the packageManager field: 2.4.4 pins bun@1.4.4 and Factory has
+1.4.5, so the check warns and the patch stays a guard for the next
 skew. Without the patch a bun move would fail the
 build. The patch turns it into a warning because both versions float
 independently, a distribution ships one bun, and the check is upstream's
@@ -267,21 +267,22 @@ Licensing
 
 The dependency tree is compiled into the executable, so its licences are part
 of the binary and the License: tag has to cover all of them.
-As of 2.2.7, across the 346 shipped packages:
+As of 2.4.4, across the 308 shipped packages:
 
-    MIT 190, Apache-2.0 66, ISC 65, BlueOak-1.0.0 9, BSD-2-Clause 8,
+    MIT 171, Apache-2.0 52, ISC 61, BlueOak-1.0.0 8, BSD-2-Clause 8,
     BSD-3-Clause 2, 0BSD 1, CC0-1.0 1, CC-BY-3.0 1, CC-BY-4.0 1,
-    plus the two @opentui/core-linux-* 0.8.3 entries declaring
+    plus the two @opentui/core-linux-* 0.9.12 entries declaring
     MIT AND LGPL-2.1-or-later (was MIT at 0.8.0; opentui 0.8.3
     decodes video in native code via FFmpeg, built from source in
     its own package). Their prebuilt .so files are deleted from
     the tree and the runtime loads the opentui package's build,
     whose own License tag carries the LGPL grant, so no copyleft
     ships here and there are no proprietary packages. The retraced
-    keep list names 349
-entries; the tarball holds two fewer because opencode_vendor strips the
-@opencode/pty-linux-* entries after pruning (both MIT, superseded by the
-from-source pty build). Two declarations are inconsistent and neither
+    keep list names 313
+entries; the tarball holds four fewer because opencode_vendor strips the
+two @opencode/pty-linux-* and the two @number0/iroh-linux-* entries after
+pruning (all four MIT, superseded by the from-source pty build and the
+no-build Iroh branch respectively). Two declarations are inconsistent and neither
 matters: @npmcli/redact says ISC and ships MIT text, abbrev says ISC and its
 LICENSE says "ISC OR MIT".
 
@@ -302,9 +303,9 @@ subpath packages at the same depth as its own manifest - zod's v3/v4/mini,
 solid-js's h/html/store/universal/web, effect's ai-docs, diff's esm/cjs, and
 tslib's modules - and those manifests carry no name, no version and no license
 field. Counting the first package.json found per entry therefore reports
-dozens of unlicensed packages that are not packages at all (434 files for
-348 packages at 2.2.7); take the manifest
-whose name matches the entry instead.
+dozens of unlicensed packages that are not packages at all; take the manifest
+whose name matches the entry instead. (372 files for
+308 packages at 2.4.4.)
 Separately, poe-oauth 0.0.8 (no license field, no LICENSE file in the npm
 tarball, MIT granted by the root LICENSE of github.com/poe-platform/poe-code)
 left the closure after 1.18.32 and is no longer shipped; if it comes back the
@@ -331,7 +332,7 @@ one of these ways:
 
   - Embedded, built here from source: the pty helper behind the shell
     tool's persistent terminals. %build compiles packages/process-daemon
-    0.5.0 (Source20, MIT) with `cargo build --release --offline --locked`
+    0.6.0 (Source20, MIT) with `cargo build --release --offline --locked`
     against its locked cargo closure (Source21, from the cargo_vendor
     service in _service) and exports the result as OPENCODE_PTY_BIN, which
     packages/cli/script/build.ts embeds as its bun file-table entry (the
@@ -437,6 +438,15 @@ one of these ways:
     replaced by the package's files and upstream's two edits to the glue
     (patches/@silvia-odwyer%2Fphoton-node@*.patch: bundle under bun, read
     the module from where opencode embeds it) are re-applied by %prep.
+
+  - Deliberately absent: the machine link's Iroh QUIC transport. Its npm
+    packages (@number0/iroh-linux-*) hold only prebuilt .node modules, so
+    opencode_vendor strips the two store entries (like the pty helpers)
+    and opencode-no-iroh-prebuilt.patch forces the no-build branch on
+    every target: the server logs "Machines connect over WebSockets only"
+    and machine links use the WebSocket route. The feature stays behind
+    experimental.machines either way; revisit when iroh-ffi can be built
+    from source and wired like the pty helper.
 
 The shell tool's command parser is upstream's own portable scanner
 (packages/core/src/shell/scan.ts): the web-tree-sitter route the
