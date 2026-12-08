@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 08:49:37 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Replace pkgconfig(appstream-glib) with pkgconfig(appstream) BuildRequires, matching meson.build requirement.
+
+-------------------------------------------------------------------
 Thu May 21 19:59:41 UTC 2026 - Lukas Müller <expeehaa@outlook.com>
 
 - Update to version 0.14.2:

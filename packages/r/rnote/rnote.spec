@@ -33,7 +33,7 @@ BuildRequires:  fdupes
 BuildRequires:  meson >= 1.0
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(alsa)
-BuildRequires:  pkgconfig(appstream-glib)
+BuildRequires:  pkgconfig(appstream)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires:  pkgconfig(libxml-2.0)
