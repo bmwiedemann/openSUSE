@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec  8 12:08:10 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.2:
+  * Fix include_prerelease making prereleases compare equal to the
+    release: the option no longer changes how versions compare, it
+    only decides whether prereleases may match a range, matching
+    node-semver (gh#podhmo/python-node-semver#57)
+  * Ignore build metadata in the lower bound of a hyphen range
+    (gh#podhmo/python-node-semver#57)
+  * Include tests in source distributions
+
+-------------------------------------------------------------------
 Tue Jun 23 13:29:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.1:

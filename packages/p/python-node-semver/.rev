@@ -100,4 +100,12 @@
     <comment>Update to 0.9.1 (handle invalid versions in valid(), gh#54).</comment>
     <requestid>1361374</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>5f1ecc6f53b749ecd3e189b6e0efd4b4</srcmd5>
+    <version>0.9.2</version>
+    <time>1796750139</time>
+    <user>anag_factory</user>
+    <comment>Update python-node-semver to 0.9.2: include_prerelease compare fix, hyphen-range build-metadata fix, tests in sdist.</comment>
+    <requestid>1403934</requestid>
+  </revision>
 </revisionlist>
