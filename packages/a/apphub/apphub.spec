@@ -1,7 +1,7 @@
 #
 # spec file for package apphub
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -25,6 +25,8 @@ License:        MIT
 URL:            https://github.com/cosmic-utils/app-hub
 Source0:        %{name}-%{version}.tar.zst
 Source1:        vendor.tar.zst
+# PATCH-FIX-UPSTREAM Fix ashpd compilation with Rust 1.83+ never-type fallback
+Patch0:         apphub-ashpd-type-inference.patch
 BuildRequires:  cargo-packaging
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  just
@@ -36,7 +38,9 @@ BuildRequires:  pkgconfig(xkbcommon)
 %{summary}.
 
 %prep
-%autosetup -a1
+%autosetup -a1 -p1
+new_hash=$(sha256sum vendor/ashpd-0.9.2/src/desktop/clipboard.rs | cut -d' ' -f1)
+sed -i -e "s/\"ff3465f9f47f988c3a5b05dfdf303020943fd020589eae8632746a6bbc11fd5b\"/\"$new_hash\"/" vendor/ashpd-0.9.2/.cargo-checksum.json
 
 %build
 just build-release

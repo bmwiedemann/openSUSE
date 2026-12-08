@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 09:18:33 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add apphub-ashpd-type-inference.patch: Fix ashpd compilation with Rust 1.83+ never-type fallback.
+
+-------------------------------------------------------------------
 Fri Dec 06 02:04:56 UTC 2024 - rrahl0@opensuse.org
 
 - Update to version 1.0.0~alpha.2+26:

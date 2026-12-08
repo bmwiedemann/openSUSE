@@ -21,4 +21,12 @@
 </comment>
     <requestid>1228835</requestid>
   </revision>
+  <revision rev="3" vrev="2">
+    <srcmd5>39245dff32503150848ea7a6b2ef90a5</srcmd5>
+    <version>1.0.0~alpha.2+26</version>
+    <time>1796752478</time>
+    <user>anag_factory</user>
+    <comment>Fix ashpd compilation with Rust 1.83+ never-type fallback. (forwarded request 1403896 from dimstar)</comment>
+    <requestid>1403994</requestid>
+  </revision>
 </revisionlist>
