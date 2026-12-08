@@ -16,10 +16,8 @@
 #
 
 
-%define vers    25.12
-
 Name:           rosegarden
-Version:        26.06
+Version:        26.12
 Release:        0
 License:        GPL-2.0-or-later
 Summary:        Midi, Audio And Notation Editor

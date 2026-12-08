@@ -508,4 +508,12 @@ Only recommend jack to allow pipewire jack to be installed.
     <comment></comment>
     <requestid>1357096</requestid>
   </revision>
+  <revision rev="55" vrev="1">
+    <srcmd5>382c651765902dadf03b8d11f6eb2bd8</srcmd5>
+    <version>26.12</version>
+    <time>1796749843</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1403505</requestid>
+  </revision>
 </revisionlist>
