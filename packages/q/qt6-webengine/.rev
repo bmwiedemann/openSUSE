@@ -498,4 +498,12 @@
 - Drop enable-memory-barriers.patch</comment>
     <requestid>1397540</requestid>
   </revision>
+  <revision rev="61" vrev="2">
+    <srcmd5>983a2439c9da73498f7adaa46cfd5d6a</srcmd5>
+    <version>6.140.0</version>
+    <time>1796749802</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1403849</requestid>
+  </revision>
 </revisionlist>

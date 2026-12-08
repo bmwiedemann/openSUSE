@@ -54,6 +54,7 @@ Patch0:         CVE-2026-107080.patch
 # Patches 100-200 are openSUSE and/or non-upstream(able) patches #
 Patch100:       rtc-dont-use-h264.patch
 Patch101:       QtWebEngine_6.8_skip_xnnpack.patch
+Patch201:       v8-icu-79-case-equivalence.patch
 BuildRequires:  Mesa-KHR-devel
 BuildRequires:  bison
 BuildRequires:  clang
@@ -80,7 +81,7 @@ BuildRequires:  qt6-gui-private-devel >= %{lts_version}
 BuildRequires:  qt6-quick-private-devel >= %{lts_version}
 BuildRequires:  qt6-widgets-private-devel >= %{lts_version}
 # Leap 16 only provides rust 1.98.0
-%if 0%{?suse_version} > 1600
+%if 0%{?suse_version} > 1610
 BuildRequires:  rust >= 1.98.1
 BuildRequires:  rust-bindgen >= 0.72.1
 %endif
