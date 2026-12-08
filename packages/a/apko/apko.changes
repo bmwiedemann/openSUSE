@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec 07 05:47:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.5.8:
+  * build: add WithTarTee render option to LayerPlan.Render (#2725)
+  * build(deps): bump chainguard.dev/sdk from 0.4.5 to 0.4.15
+    (#2724)
+  * build(deps): bump chainguard.dev/sdk from 0.4.3 to 0.4.5
+    (#2718)
+  * build(deps): bump github.com/charmbracelet/log from 1.0.0 to
+    1.0.1 (#2719)
+
+-------------------------------------------------------------------
 Fri Dec 04 17:11:10 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.5.7:
