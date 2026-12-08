@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 07 05:48:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.66.2:
+  * fix(checks): correct the reviewer prompt's pre_existing and
+    summary wording (#2771)
+
+-------------------------------------------------------------------
 Fri Dec 04 17:11:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.66.1:
