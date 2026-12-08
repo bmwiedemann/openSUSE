@@ -1,0 +1,28 @@
+diff --git a/ws/hub.go b/ws/hub.go
+index 2fb1334..3ef4530 100644
+--- a/ws/hub.go
++++ b/ws/hub.go
+@@ -211,6 +211,11 @@ func (h *Hub) sendCatchup(client *Client) {
+ 	if data == nil {
+ 		return
+ 	}
++	h.mu.RLock()
++	defer h.mu.RUnlock()
++	if !h.clients[client] {
++		return
++	}
+ 	select {
+ 	case client.send <- data:
+ 	default:
+@@ -224,6 +229,11 @@ func (h *Hub) sendCatchupRaw(sub chan []byte) {
+ 	if data == nil {
+ 		return
+ 	}
++	h.mu.RLock()
++	defer h.mu.RUnlock()
++	if !h.subscribers[sub] {
++		return
++	}
+ 	select {
+ 	case sub <- data:
+ 	default:

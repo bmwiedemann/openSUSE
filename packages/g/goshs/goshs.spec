@@ -17,7 +17,7 @@
 
 
 Name:           goshs
-Version:        2.1.8
+Version:        2.1.9
 Release:        0
 Summary:        A simple HTTP server
 License:        MIT
@@ -26,6 +26,7 @@ URL:            https://goshs.de/
 #Git-Clone:     https://github.com/goshs-labs/goshs.git
 Source:         https://github.com/goshs-labs/goshs/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
+Source2:        fix-ws-sendcatchup-race.patch
 BuildRequires:  bash-completion
 BuildRequires:  fish
 BuildRequires:  go >= 1.24.1

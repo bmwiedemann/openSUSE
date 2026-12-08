@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Mon Dec  7 17:30:14 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Add patch:
+  * fix-ws-sendcatchup-race.patch
+
+-------------------------------------------------------------------
+Mon Dec  7 17:10:09 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.1.9
+  * Changes to handler headers to make short payloads work again.
+    Does not contradict fix for previous fix against xxs.
+  * Fix GHSA-56r8-c6f2-jxhp: enforce --ip-whitelist on the SMB
+    server (#372).
+  * Fix GHSA-qjjr, GHSA-grm2 (dup GHSA-pw36), GHSA-jghp and
+    GHSA-3vjf (#355).
+  * Fix GHSA-826r-wj9m-pgcv (#364).
+  * Fix GHSA-rqv7-6c67-mgjf and GHSA-hhv7-wp66-4vfv (#360).
+  * Fix seven security advisories (2026-12-07 batch) (#374).
+  * fixing security advisories (#363).
+  * Parse trusted proxies when no IP whitelist is configured (#373).
+  * cloudeflared tunnel with localhost.run fallback, as localhost.run
+    changed its terms (#362).
+
+-------------------------------------------------------------------
 Sat Dec  5 17:09:30 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Skip smbserver unit tests on 32-bit architectures (%{ix86}, %{arm}) due to unaligned 64-bit atomic operations in go-smb2.
