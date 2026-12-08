@@ -23,4 +23,12 @@
     <comment>Update to 1.14.0, fixes the window not loading without gstreamer-plugins-rs</comment>
     <requestid>1402562</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>5f7394b41f8041d1d1217f3638f7c70b</srcmd5>
+    <version>1.15.0</version>
+    <time>1796749842</time>
+    <user>anag_factory</user>
+    <comment>Update to 1.15.0</comment>
+    <requestid>1403500</requestid>
+  </revision>
 </revisionlist>

@@ -18,7 +18,7 @@
 
 %define appid io.github.nokse22.high-tide
 Name:           high-tide
-Version:        1.14.0
+Version:        1.15.0
 Release:        0
 Summary:        Libadwaita client for the TIDAL music streaming service
 License:        GPL-3.0-or-later

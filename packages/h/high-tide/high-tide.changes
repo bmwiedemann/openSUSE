@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Mon Dec  7 03:54:54 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.15.0:
+  * Add album release date to song credits
+  * Fix queue, history and slider going wrong near the end of a song
+    and while paused
+  * Fix playback restarting or stopping silently after a sound setting
+    change or on a song that can't be loaded
+  * Fix window freezes when Play/Shuffle fetches songs and in the
+    "Recently added" order
+  * Fix long playlists and albums only playing or sorting the songs
+    loaded so far
+  * Fix pages staying on "Loading..." when they can't be fetched
+  * Fix login dialog errors, and logout or account switching keeping
+    the previous account's favourites, downloads and plays
+  * Fix High Tide not starting without a network
+  * Fix several download and cache issues
+  * Fix plays being counted wrongly for TIDAL, Last.fm and ListenBrainz
+  * Fix lyrics, My Activity and Cast playback issues
+  * Fix a crash from widgets being destroyed on a worker thread
+
+-------------------------------------------------------------------
 Thu Dec  3 00:08:31 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Update to version 1.14.0:
