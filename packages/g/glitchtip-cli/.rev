@@ -1,0 +1,18 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>a822b02c6b212f9afe788d79680c06b4</srcmd5>
+    <version>1.0.1~git20260604.d3f990d</version>
+    <time>1796749927</time>
+    <user>anag_factory</user>
+    <comment>New package glitchtip-cli, the command-line client of GlitchTip, an open source
+error tracker compatible with the Sentry SDKs.
+
+Packaged from the unreleased commit d3f990d after 1.0.0, because in 1.0.0
+&quot;login --url&quot; does not save the URL and later commands send the auth token to
+sentry.io (glitchtip/glitchtip#104). The version 1.0.1~git20260604.d3f990d
+sorts before the next release.
+
+Crates vendored with cargo_vendor; %check runs upstream's test suite.</comment>
+    <requestid>1403622</requestid>
+  </revision>
+</revisionlist>

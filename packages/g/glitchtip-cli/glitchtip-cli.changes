@@ -1,0 +1,12 @@
+-------------------------------------------------------------------
+Fri Dec  4 17:15:03 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Describe what the package does in the summary and description
+
+-------------------------------------------------------------------
+Thu Dec  3 14:19:26 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Initial package of glitchtip-cli, the command-line client of
+  GlitchTip, at the unreleased commit d3f990d after 1.0.0: it fixes
+  "login --url" not saving the URL, which made later commands send
+  the token to the sentry.io default

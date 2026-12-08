@@ -1,0 +1,9 @@
+<services>
+  <service name="download_files" mode="manual"/>
+  <service name="cargo_vendor" mode="manual">
+    <param name="src">glitchtip-cli-d3f990db41d8d05c9450855dad2715ec77ecdd97.tar.gz</param>
+    <param name="compression">zst</param>
+    <param name="update">false</param>
+    <param name="respect-lockfile">true</param>
+  </service>
+</services>
