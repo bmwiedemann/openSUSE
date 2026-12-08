@@ -342,4 +342,12 @@ Built and checked locally on aarch64: 2076 tests pass under python3.13 and
     <comment>Update python-langchain-core to 1.9.1: RemoveMessage equality fix, tracer cancelled status, post-3.10 cleanups.</comment>
     <requestid>1403462</requestid>
   </revision>
+  <revision rev="35" vrev="1">
+    <srcmd5>1c338a457766486518123582912f280d</srcmd5>
+    <version>1.9.2</version>
+    <time>1796749866</time>
+    <user>anag_factory</user>
+    <comment>Update python-langchain-core to 1.9.2: cancelled async chat-model runs (ainvoke/abatch/agenerate) now end their tracer runs instead of staying pending.</comment>
+    <requestid>1403554</requestid>
+  </revision>
 </revisionlist>

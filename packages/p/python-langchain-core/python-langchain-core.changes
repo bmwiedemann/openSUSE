@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Dec  7 06:45:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.9.2:
+  * Fix cancelled async chat-model calls (ainvoke, abatch,
+    agenerate) leaving LangSmith runs pending: unfinished prompts
+    now report the cancellation to the tracer, finished ones keep
+    their success or error, and the call still raises
+    CancelledError.
+
+-------------------------------------------------------------------
 Sat Dec  5 00:12:47 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.9.1:
