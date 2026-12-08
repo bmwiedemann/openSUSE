@@ -164,4 +164,12 @@
   * Nushell: complete only directories for z, instead of all files. (forwarded request 1363796 from mimi_vx)</comment>
     <requestid>1363797</requestid>
   </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>d4375d15c87cc7c918aff5bf8aa95a99</srcmd5>
+    <version>0.11.0</version>
+    <time>1796749936</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1403631</requestid>
+  </revision>
 </revisionlist>
