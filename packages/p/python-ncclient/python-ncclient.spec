@@ -18,7 +18,7 @@
 
 %{?sle15allpythons}
 Name:           python-ncclient
-Version:        0.7.1
+Version:        0.7.2
 Release:        0
 Summary:        Python library for NETCONF clients
 License:        Apache-2.0

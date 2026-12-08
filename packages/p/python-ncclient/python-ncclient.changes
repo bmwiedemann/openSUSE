@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Sun Dec  6 08:17:02 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 0.7.2
+  * added auth_handler support.
+  * call_home: set SO_REUSEADDR and close the listening socket.
+  * Preserve RSA-SHA2 host key algorithms for RSA known_hosts
+    entries.
+  * Fix RaiseMode.ERRORS handling for multiple RPC errors.
+  * Decode inbound UTF-8 only after NETCONF message assembly.
+  * Fix TLS reads stranded in the decrypted record buffer.
+  * Preserve queued hello framing across capability negotiation.
+  * Shigechika feat/configurable banner auth timeout.
+
+-------------------------------------------------------------------
 Sun Mar 15 16:22:17 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 0.7.1
