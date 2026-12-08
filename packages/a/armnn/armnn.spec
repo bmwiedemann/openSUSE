@@ -68,6 +68,8 @@ Group:          Development/Libraries/Other
 URL:            https://developer.arm.com/products/processors/machine-learning/arm-nn
 Source0:        https://github.com/ARM-software/armnn/archive/v%{version}.tar.gz#/armnn-%{version}.tar.gz
 Source1:        armnn-rpmlintrc
+# PATCH-FIX-UPSTREAM armnn-cmake-3.31-source-group.patch dimstar@opensuse.org -- Fix CMake 3.31+ source_group syntax error
+Patch0:         armnn-cmake-3.31-source-group.patch
 BuildRequires:  ComputeLibrary-devel >= %{version_major}.%{version_minor}
 BuildRequires:  cmake >= 3.22
 BuildRequires:  gcc-c++

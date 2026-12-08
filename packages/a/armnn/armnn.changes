@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 09:54:12 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add armnn-cmake-3.31-source-group.patch: Fix CMake 3.31+ source_group syntax error.
+
+-------------------------------------------------------------------
 Fri Jul 31 07:24:40 UTC 2026 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
 - Update to 26.07:
@@ -15,7 +20,7 @@ Thu Apr  9 13:14:23 UTC 2026 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 -------------------------------------------------------------------
 Thu Sep 25 06:50:02 UTC 2025 - Ana Guerrero <ana.guerrero@suse.com>
 
-- Remove BuildRequires on libboost_system-devel, removed on boost 1.89 
+- Remove BuildRequires on libboost_system-devel, removed on boost 1.89
   (bsc#1249599)
 
 -------------------------------------------------------------------
@@ -262,7 +267,7 @@ Fri May 21 06:55:48 UTC 2021 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
 - Update to 21.05:
   * Changelog: https://github.com/ARM-software/armnn/releases/tag/v21.05
-  * Main changes: 
+  * Main changes:
     - new capabilities to allow users attain higher performance by:
       * Making the Arm NN Core thread safe opening the possibility of
       running multiple inferences on the same model in parallel
@@ -335,7 +340,7 @@ Thu Sep  3 11:18:40 UTC 2020 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 -------------------------------------------------------------------
 Wed Jun 17 07:19:10 UTC 2020 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
-- Build only where ComputeLibrary is built: 
+- Build only where ComputeLibrary is built:
   aarch64 armv7 and x86_64
 
 -------------------------------------------------------------------
@@ -356,7 +361,7 @@ Thu Jun  4 09:51:23 UTC 2020 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 Thu May 28 15:10:11 UTC 2020 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
 - Apply boost link fixes only for armnn_extra_tests
-- Apply patches for armnn_extra_tests only when 
+- Apply patches for armnn_extra_tests only when
   armnn_extra_tests is built
 
 -------------------------------------------------------------------
@@ -444,7 +449,7 @@ Fri Dec  6 13:45:57 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 -------------------------------------------------------------------
 Mon Nov 25 14:16:29 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
-- tensorflow-devel package now includes *.pb.* files, so 
+- tensorflow-devel package now includes *.pb.* files, so
   remove TensorFlow parser build workaround:
   * armnn-fix_tensorflow_link.patch
 
@@ -486,7 +491,7 @@ Mon Oct  7 13:00:59 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 -------------------------------------------------------------------
 Tue Oct  1 19:04:50 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
-- Add ONNX Parser support (disabled by default as there is no 
+- Add ONNX Parser support (disabled by default as there is no
   official ONNX package yet)
 
 -------------------------------------------------------------------
@@ -516,14 +521,14 @@ Wed Sep 18 11:53:30 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 Wed Sep 18 09:57:39 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
 - Add patches to make UnitTests to pass on armv7:
-  * armnn-fix_arm32.patch 
-  * armnn-fix_arm32_dep.patch 
+  * armnn-fix_arm32.patch
+  * armnn-fix_arm32_dep.patch
 
 -------------------------------------------------------------------
 Thu Sep  5 11:22:41 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
-- Disable TensorFlow as on 15.1 only x86_64 succeed and on TW we 
-  have incompatibility with protobuf (3.8.0 in TW and 
+- Disable TensorFlow as on 15.1 only x86_64 succeed and on TW we
+  have incompatibility with protobuf (3.8.0 in TW and
   Tensorflow uses 3.6.1 internally) - boo#1151150
 
 -------------------------------------------------------------------
@@ -535,7 +540,7 @@ Thu Sep  5 07:25:16 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
   * armnn-fix_quantizer_link.patch
   * armnn-fix_caffe_parser_with_new_protobuf.patch
 - Refresh patch:
-  * armnn-generate-versioned-library.patch 
+  * armnn-generate-versioned-library.patch
 - Drop patches not needed anymore:
   * armnn-remove_broken_std_move.patch
   * armnn-fix_build_with_gcc9.patch
@@ -550,7 +555,7 @@ Wed Sep  4 16:15:58 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 Tue Jun 18 11:54:48 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
 - Fix build in Tumbleweed, with latest protobuf:
-  * armnn-fix_caffe_parser_with_new_protobuf.patch 
+  * armnn-fix_caffe_parser_with_new_protobuf.patch
 
 -------------------------------------------------------------------
 Tue Jun 11 14:17:34 UTC 2019 - Guillaume GARDET <guillaume.gardet@opensuse.org>
