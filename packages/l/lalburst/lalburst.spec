@@ -116,11 +116,7 @@ This package provides the necessary files for using LAL Burst with octave.
 %endif
 
 %prep
-# Upstream commits are -p1 against the full lalsuite, but -p2 against individual lal* pkgs
-%autosetup -N
-%patch -P1 -p1
-%patch -P2 -p2
-%patch -P3 -p1
+%autosetup -p1
 
 %build
 export SWIG_FEATURES="-w999"

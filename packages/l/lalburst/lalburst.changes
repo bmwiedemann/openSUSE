@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 08:28:55 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Drop leftover %patch calls for removed patches 2 and 3 and switch to %autosetup -p1.
+
+-------------------------------------------------------------------
 Tue Aug 11 02:23:22 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Remove unneeded BuildRequires on python-py.
