@@ -1,4 +1,166 @@
 -------------------------------------------------------------------
+Tue Dec 08 05:44:21 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.12.0:
+  * fix: return STS session token size fields and support
+    MinimumSessionTokenSize
+  * fix: reject sessions whose role has been deleted or recreated
+  * fix: implement GetPart to read single parts of multipart
+    uploads
+  * fix: parse and enforce the conditional date headers the way S3
+    does
+  * fix: don't forward expected bucket owner headers upstream in
+    s3proxy copies
+  * fix: prevent UploadPart from resurrecting aborted uploads or
+    returning 500
+  * test: add HTML status report, easier log locating, for local
+    parallel runs
+  * feat: compute crc64nvme checksums with the accelerated
+    implementation
+  * fix: update webui e2e test PostgreSQL tmpfs mount for version
+    19
+  * chore(deps): bump the webui-e2e-images group across 1 directory
+    with 2 updates
+  * fix: fsync tags and object lock attributes written after
+    publish
+  * chore(deps): bump the dev-dependencies group with 23 updates
+  * chore(deps-dev): bump the webui-e2e group
+  * chore(deps): bump the actions group with 2 updates
+  * fix: accept POST object forms signed up to 7 days ago
+  * feat: add image and video preview to the WebUI explorer
+  * fix: reject object keys through symlinks that lead outside of
+    the bucket in posix
+  * fix: support s3:authType and s3:signatureAge condition keys in
+    bucket policies
+  * Merge pull request #2695 from
+    pcbeingused333/fix/sidecar-prefix-2685
+  * fix: make posix delete markers empty files instead of keeping
+    the version's data
+  * fix: align posix tag counts with opened object
+  * feat: let embedders wrap the server listeners
+  * fix: report delete markers in GetObject and HeadObject as S3
+    does
+  * feat: add bandwidth limits
+  * fix: recover rabbitmq event sender after connection loss
+  * fix: make Vault IAM session limit checks independent of session
+    count
+  * fix: start ListObjectVersions walks at the prefix directory
+  * fix: retry transient download failures in CI jobs
+  * fix: link rdma wrapper archives by path for Go 1.27.4 and fix a
+    probe test race
+  * fix: map request-targets rejected by fasthttp 1.79 to S3 errors
+  * chore(deps): bump the dev-dependencies group with 13 updates
+  * chore(deps-dev): bump the webui-e2e group
+  * chore(deps): bump the webui-e2e-images group
+  * chore(deps): bump github/codeql-action
+  * fix: bound non-streaming request bodies per action and read
+    them only after authentication
+  * test(posix): restore the previous log writer and check the
+    inherit upload keeps its O_TMPFILE
+  * fix: return ErrUnsupported from the renameInDir stub and rewrap
+    its doc comment
+  * fix: authorize the copy source as the object the backend reads
+  * fix: list only S3 accounts in LDAP ListUserAccounts
+  * fix: bound the unsigned streaming payload trailer to the read
+    buffer
+  * fix(posix): cache a failed probe open only when the upload
+    opens in the probe's directory
+  * refactor: wrap renameat errors and use a build-tagged support
+    const
+  * fix: honor encoding-type=url in ListMultipartUploads and
+    ListObjectVersions
+  * fix: retry MkdirAll when Mkdir reports a parent is not a
+    directory
+  * test: pin the values-free policy to the per-call slot of New
+  * feat: add STS AssumeRole to the standalone IAM service
+  * fix(posix): remember a filesystem without O_TMPFILE in the
+    probe
+  * fix(posix): reject an unchanged self copy before the preRead
+    hook
+  * azure: call GetUserDelegationCredential on the service client
+    inline; reword novaluesclient doc
+  * test: run the chained gateway race tests from one file and add
+    a GetObject pass
+  * test: cover the azure values-free context policy directly
+  * test: disable retries in azure SAS transport tests through
+    client options
+  * fix: azure backend sends requests under a values-free context
+  * chore(deps): bump the dev-dependencies group across 1 directory
+    with 29 updates
+  * chore(deps-dev): bump the webui-e2e group
+  * chore(deps): bump keycloak/keycloak
+  * fix(posix): probe in the bucket's temp dir and don't fail
+    uploads on probe errors
+  * rdma: check the RC target name like the request URI
+  * fix: run the host-style parser before the debug logger
+  * fix: refuse anonymous GetObjectAttributes like AWS
+  * fix(scoutfs): reject a glacier mode copy of an offline object
+  * test: compare synced directory paths in
+    TestFsyncConcurrentDelete
+  * fix(posix): probe O_TMPFILE once per bucket on a separate file
+  * fix: publish synced objects relative to the retained parent
+    handle
+  * fix(posix): drop the sidecar cleanup of a deleted self copy
+  * feat: add OpenID Connect single sign-on to the WebUI
+  * test: remove unneeded duplicate unit test runs
+  * fix: include UploadId in CompleteMultipartUpload
+    InvalidPartOrder error
+  * fix(posix): recheck the xattr probe result after opening an
+    O_TMPFILE
+  * fix(posix): use a named temp file when O_TMPFILE can't hold
+    xattrs
+  * fix: retain parent directory handles before publishing synced
+    objects
+  * fix: size a small POST Object file the same wherever the reads
+    end
+  * fix(posix): return NoSuchKey when a self copy's object is
+    deleted
+  * test(posix): cover a self copy's object changing under the lock
+  * fix: do not wait for the client to size a POST Object file over
+    the max
+  * fix: never give a backend a POST Object length shorter than the
+    file
+  * fix: use the size of a POST Object file when its end is already
+    read
+  * fix(posix): hash a self copy's checksum outside the publish
+    lock
+  * fix(posix): hash the whole object when a self copy changes the
+    checksum
+  * test: prevent go from unnecessary proxy pinging
+  * fix: retry MkdirAll when the Lstat after an EEXIST finds a
+    parent gone (#2648)
+  * feat(posix): add opt-in inheritance of directory default ACLs
+  * fix: race on the fasthttp request context in the s3proxy
+    backend
+  * fix(posix): read the GetObject ETag from the opened object
+  * fix: strip SAS tokens from azure per-blob transport errors
+  * fix: refuse a POST Object file that the request proposes under
+    the min
+  * fix: do not send a POST Object file under the min to the
+    backend
+  * fix: refuse a negative size in the POST Object size range
+  * fix: refuse an empty POST Object file under the min of the size
+    range
+  * fix: give the backend one byte over the max of the POST Object
+    size range
+  * test: check that the file reader gives no more than the max
+  * fix: give the backend no more than the POST Object size range
+    allows
+  * test: multipart testing for part replacement, checksum validity
+  * test: check the POST Object size range against the file alone
+  * fix: check the POST Object size range against the file as it is
+    read
+  * fix: return S3's MaxPostPreDataLengthExceeded message and limit
+  * fix: read the POST Object form as S3 does
+  * fix: accept a POST Object file part without a filename
+  * chore(deps): bump the dev-dependencies group with 26 updates
+  * chore(deps): bump the actions group with 2 updates
+  * fix: require s3:GetObject along with s3:GetObjectAttributes
+  * fix: wait for the gateway's answer in the aborted upload tests
+  * feat: add --allow-any-region to accept requests signed for any
+    region
+
+-------------------------------------------------------------------
 Sat Nov 07 16:34:46 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.11.0:
