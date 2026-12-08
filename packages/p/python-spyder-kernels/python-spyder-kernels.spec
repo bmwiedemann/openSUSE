@@ -43,7 +43,7 @@ BuildRequires:  %{python_module anyio}
 BuildRequires:  %{python_module cloudpickle}
 BuildRequires:  %{python_module flaky}
 BuildRequires:  %{python_module h5py}
-BuildRequires:  %{python_module ipykernel >= 6.29.3 with %python-ipykernel < 7}
+BuildRequires:  %{python_module ipykernel >= 6.29.3 with %python-ipykernel < 7.5}
 BuildRequires:  %{python_module ipython >= 8.15 with %python-ipython < 10}
 BuildRequires:  %{python_module jupyter_client >= 7.4.9 with %python-jupyter_client < 9}
 BuildRequires:  %{python_module matplotlib}
@@ -68,7 +68,7 @@ Requires:       python-pyxdg >= 0.26
 Requires:       python-pyzmq >= 24
 Requires:       python-traitlets >= 5.14.3
 Requires:       python-wurlitzer >= 1.0.3
-Requires:       (python-ipykernel >= 6.29.3 with python-ipykernel < 7)
+Requires:       (python-ipykernel >= 6.29.3 with python-ipykernel < 7.5)
 Requires:       (python-ipython >= 8.15 with python-ipython < 10)
 Requires:       (python-jupyter_client >= 7.4.9 with python-jupyter_client < 9)
 # gh#spyder-ide/spyder#20789

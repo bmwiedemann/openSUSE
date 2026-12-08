@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 03 10:14:28 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Allow ipykernel 7.4.0 to make the package resolvable in Factory:
+  relax the upper bound from <7 to <7.5 for both BuildRequires and
+  Requires.
+  Upstream still caps at <7 (PR 589), and master caps at <7.3.0
+  because 7.3 makes Spyder segfault on exit. After a quick smoke
+  test this doesn't seem to be the case.
+
+-------------------------------------------------------------------
 Sun Nov 15 09:51:48 UTC 2026 - Ben Greiner <code@bnavigator.de>
 
 - Update to 3.1.7
