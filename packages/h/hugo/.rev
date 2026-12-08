@@ -2264,4 +2264,37 @@
   * resources: Fix useResourceCacheWhen fallback when PostCSS is not found (forwarded request 1402770 from jfkw)</comment>
     <requestid>1402776</requestid>
   </revision>
+  <revision rev="122" vrev="1">
+    <srcmd5>f2b3394f4ab2d9dd20764c8ad981e63a</srcmd5>
+    <version>0.171.2</version>
+    <time>1796749993</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.171.2:
+  * releaser: Bump versions for release of 0.171.2
+  * modules: Restrict symlinked module node_modules mounts to WorkingDir
+  * hugofs,hexec: Treat Windows directory junctions as symlinks
+  * identity: Make Finder cache depth-aware and use BFS
+  * hugolib: Fix panic on rebuild after failed build of an added page
+  * Update AGENTS.md
+  * releaser: Prepare repository for 0.172.0-DEV
+
+- Update to version 0.171.1:
+  * releaser: Bump versions for release of 0.171.1
+  * hugolib/sitesmatrix: Add benchmarks for CompareDistance
+  * hugolib: Fix shared page resource links to a copy in another role
+  * hmaps: Fix KeysSorted to return the sorted keys
+  * resources/page/pagemeta: Reject `..` in content adapter paths and slugs
+  * parser/metadecoders: Don't read `#+SETUPFILE` in Org front matter and data
+  * hugofs: Fix include-only mount filters on direct file lookups
+  * Escape shortcode output inside HTML tags
+  * hugolib: Fix shared resources in non-Markdown bundles
+  * markup/goldmark: Hide EnableDefault from JSON output
+  * resources: Don't inline CSS @import of quoted external URLs
+  * resources: Fix duplicate CSS @import in same file inlined twice
+  * Don't let themes read or write outside of themselves
+  * deps: Upgrade github.com/spf13/afero v1.15.0 =&gt; v1.16.1
+  * tpl/tplimpl: Fix fragment handling in embedded render hooks
+  * releaser: Prepare repository for 0.172.0-DEV (forwarded request 1403769 from jfkw)</comment>
+    <requestid>1403770</requestid>
+  </revision>
 </revisionlist>
