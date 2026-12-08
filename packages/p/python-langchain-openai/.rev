@@ -243,4 +243,12 @@ The new azure-identity extra is not required: the import is guarded and falls ba
     <comment>Update python-langchain-openai to 1.8.7: bound async stream-open wait with stream_chunk_timeout.</comment>
     <requestid>1403479</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>6da8cd20f1693e0a7bada5105e5aabf2</srcmd5>
+    <version>1.8.8</version>
+    <time>1796763945</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 1.8.8</comment>
+    <requestid>1404112</requestid>
+  </revision>
 </revisionlist>

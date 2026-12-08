@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  8 20:09:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.8.8:
+  * Fix Responses tools to send `strict: false` when `strict`
+    is unset
+
+-------------------------------------------------------------------
 Sun Dec  6 00:00:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.8.7:
