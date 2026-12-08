@@ -1,0 +1,16 @@
+<services>
+  <service name="tar_scm" mode="manual">
+    <param name="url">https://github.com/openSUSE/barrel.git</param>
+    <param name="scm">git</param>
+    <param name="filename">barrel</param>
+    <param name="version">0.3.3</param>
+    <param name="revision">e5ce0360f06785725e696fb2620a48e8faf80134</param>
+    <param name="exclude">.git*</param>
+    <param name="extract">package/barrel.changes</param>
+  </service>
+  <service name="recompress" mode="manual">
+    <param name="file">*.tar</param>
+    <param name="compression">xz</param>
+  </service>
+  <service name="set_version" mode="manual"/>
+</services>

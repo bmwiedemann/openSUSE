@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec  7 09:21:36 UTC 2026 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
+
+- Fix segfault when accessing commands without subcommands
+- Fix use after free when given block devices depend on each other
+  (e.g. "create raid1 --force /dev/sdd /dev/sdd1")
+- Add sanity check when loading pools json file
+- Fix quoting and memory checks in readline completion
+- Avoid NULL argument name in completion helper
+- Add Russian translation
+- version 0.3.3
+
+-------------------------------------------------------------------
 Mon Sep 14 10:36:01 UTC 2026 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
 
 - Make auto completion context aware (e.g., volume group names and mount points)
