@@ -1,4 +1,352 @@
 -------------------------------------------------------------------
+Tue Dec 08 17:20:59 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.15.0:
+  * Highlights
+    - Cluster API is now using Golang 1.26, CR v0.25, CT v0.23
+    - Graduations:
+      - PriorityQueue and ReconcilerRateLimiting feature gates to
+        GA (#14079)
+      - ClusterTopology to beta and enabled per default (#14398)
+      - MachineTaintPropagation feature gate to beta and enabled
+        per default (#14395)
+    - Improvements to in-place updates
+      - CanUpdateMachine and CanUpdateMachineSet extension can set
+        a new field in the response to inform CAPI when an update
+        affects availability,
+      - thus allowing extension authors to avoid creating a spare
+        VM when it is considered safe (#14200, #14195)
+      - CanUpdateMachine and CanUpdateMachineSet extension can
+        return allowedOperations, allowing extension authors to
+        define constraints for how the rollout can be performed by
+        CAPI (#14367, #14378)
+      - CanUpdateMachine and CanUpdateMachineSet extension can
+        return RetryAfterSeconds, thus supporting decisions taking
+        a long time (#14350, #14378)
+      - UpdateMachine extension can now return a detailed
+        updateStatus, thus surfacing in CAPI more details about the
+        update progress (#14385)
+    - Support for in-place updates for clusters with a single
+      control plane machine (by combining the features above)
+    - MachineHealthCheck improvements
+      - MHC now supports CEL-based health check rules, thus
+        allowing CAPI users to express more sophisticated health
+        checking rules (#14297)
+    - ClusterClass improvements
+      - Support for ClusterClass without template objects (#14092)
+    - KCP remediation improvements
+      - Improved matching between etcd member to machine being
+        deleted by KCP and avoid deleting learners after Node
+        registration
+      - both extending the number of race conditions that can be
+        automatically detected and managed by CAPI (#14258, #14199)
+      - Improved management of remediation retries, providing a
+        stronger foundation for dealing with Machine issues.
+        - KCP should not remediate machines unhealthy since before
+          MinHealthyPeriod expires (#14331)
+        - Reset MaxRetry and the remediation sequence when the KCP
+          spec changes (#14369)
+        - Reset MaxRetry and the remediation sequence when starting
+          in-place update (#14458)
+    - MachineDeployment improvements
+      - Fix max-surge check-in rollout-planner (#13983)
+      - Handle rollout edge cases (#14312)
+      - Improve rollout planner code & test (#14201, #14226,
+        #14260)
+    - Performance at scale and reduce memory footprint
+      - Introduce DynamicCache to reduce static memory allocation
+        for unstructured objects (#13803)
+        - CAPI -50%, KCP -37% for 1K clusters, 27K machines
+      - Optimize memory usage for conversion and ssa.Patch (#14075,
+        #14085)
+    - Logging improvements
+      - Add Log rate limiting to reduce log noise (#14422)
+      - Also #14413, #14445, #14420, #14425, #14438, #14257
+    - Book improvements
+      - A long due reshuffle/refresh of the Cluster API
+        documentation, with a cleaner a simpler split between user
+        guide (the documentation
+      - for CAPI users), and the developer guide (the documentation
+        for contributors/providers/extension authors).
+    - New providers
+      - cluster-api-provider-exoscale (#14306)
+      - cluster-api-provider-kairos (#14045)
+      - cluster-api-provider-kairos-fleet (#14046)
+  * Deprecation Warning
+    Important:
+    The v1beta1 API version in core Cluster API, CABPK and KCP is
+    on track to be unserved in CAPI v1.16. All the consumers of
+    this API version should migrate to v1beta2 ASAP.
+    - Utils for the Cluster API v1beta1 condition types (condition
+      helpers, patch helper etc.) will be removed as a next step.
+    - All the status.deprecated fields existing in v1beta2 types
+      (used for v1beta1 down conversions) types will be removed as
+      a next step.
+    Support for the Cluster API v1beta1 contract versions is on
+    track to be dropped in CAPI v1.16. Provider should start
+    implementing the v1beta2 contract ASAP.  For additional details
+    for providers, please take a look at Cluster API v1.15 compared
+    to v1.14.
+  * Proposals
+    - ClusterClass: Add proposal for worker version pinning in
+      Cluster API managed topologies (#13892)
+    - Documentation/Core: Update in-place update proposal to add
+      support for allowedOperations and retryAfterSeconds (#14035)
+  * Breaking Changes
+    - CAPD: Remove Docker resources (#14000)
+    - Dependency: Bump to controller-runtime v0.25 /
+      controller-tools v0.22 (#14188)
+  * New Features
+    - clusterctl: Add cluster-api-provider-exoscale to the built-in
+      infrastructure provider list (#14306)
+    - clusterctl: Add cluster-api-provider-kairos to the built-in
+      bootstrap and control plane provider list (#14045)
+    - clusterctl: Add cluster-api-provider-kairos-fleet to the
+      built-in infrastructure provider list (#14046)
+    - Security: Add --tls-curve-preferences flag to manager options
+      (#14157)
+  * Bug Fixes
+    - clusterctl/Security: Point the huawei provider to its
+      relocated repository (#14239)
+    - clusterctl: Convert CAPI resources in generic Lists (#14090)
+    - clusterctl: Fix move for CRD kinds ending in "List" (#14489)
+    - clusterctl: Let delete finish a delete that failed part way
+      (#14380)
+  * Others
+    - clusterctl: Bump cert-manager to v1.21.1 (#14010)
+    - clusterctl: Bump cert-manager to v1.21.2 (#14233)
+    - clusterctl: Bump cert-manager to v1.21.3 (#14428)
+    - clusterctl: Clusterctl tree should not group machines with
+      different version (#14433)
+    - clusterctl: Fix clusterctl listing of resources whose kind
+      ends in List (#14348)
+    - clusterctl: Remove dead provider-namespace Secret discovery
+      code (#14451)
+    - clusterctl: Reset global viper state in viperReader Set test
+      (#14284)
+  * Dependencies added
+    - cloud.google.com/go/auth: v0.18.2
+    - github.com/apapsch/go-jsonmerge/v2: v2.0.0
+    - github.com/go-openapi/analysis: v0.25.5
+    - github.com/go-openapi/errors: v0.22.8
+    - github.com/go-openapi/loads: v0.25.0
+    - github.com/go-openapi/runtime/server-middleware: v0.30.0
+    - github.com/go-openapi/runtime: v0.33.0
+    - github.com/go-openapi/spec: v0.22.9
+    - github.com/go-openapi/strfmt: v0.27.0
+    - github.com/go-openapi/swag/cmdutils: v0.29.1
+    - github.com/go-openapi/swag/conv: v0.29.1
+    - github.com/go-openapi/swag/fileutils: v0.29.1
+    - github.com/go-openapi/swag/jsonutils/fixtures_test: v0.29.1
+    - github.com/go-openapi/swag/jsonutils: v0.29.1
+    - github.com/go-openapi/swag/loading: v0.29.1
+    - github.com/go-openapi/swag/mangling: v0.29.1
+    - github.com/go-openapi/swag/netutils: v0.29.1
+    - github.com/go-openapi/swag/pools: v0.29.1
+    - github.com/go-openapi/swag/stringutils: v0.29.1
+    - github.com/go-openapi/swag/typeutils: v0.29.1
+    - github.com/go-openapi/swag/yamlutils: v0.29.1
+    - github.com/go-openapi/testify/enable/yaml/v2: v2.6.1
+    - github.com/go-openapi/testify/v2: v2.6.1
+    - github.com/go-openapi/validate: v0.26.1
+    - github.com/google/go-github/v92: v92.0.0
+    - github.com/google/s2a-go: v0.1.9
+    - github.com/googleapis/enterprise-certificate-proxy: v0.3.11
+    - github.com/oapi-codegen/runtime: v1.6.0
+    - github.com/oklog/ulid/v2: v2.1.1
+    - go.opentelemetry.io/otel/exporters/stdout/stdouttrace: v1.45.0
+    - go.opentelemetry.io/otel/log: v1.47.0
+  * Dependencies changed
+    - cel.dev/expr: v0.25.1 → v0.25.2
+    - github.com/Azure/go-ansiterm: 306776e → faa5f7b
+    - github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp:
+      v1.32.0 → v1.33.0
+    - github.com/chzyer/readline: v1.5.1 → 2972be2
+    - github.com/coredns/corefile-migration: v1.0.34 → v1.0.36
+    - github.com/emicklei/go-restful/v3: v3.13.0 → v3.14.0
+    - github.com/felixge/httpsnoop: v1.0.4 → v1.1.0
+    - github.com/fsnotify/fsnotify: v1.9.0 → v1.10.1
+    - github.com/fxamacker/cbor/v2: v2.9.0 → v2.9.3
+    - github.com/go-openapi/jsonpointer: v0.21.0 → v1.0.0
+    - github.com/go-openapi/jsonreference: v0.20.2 → v1.0.1
+    - github.com/go-openapi/swag: v0.23.0 → v0.29.1
+    - github.com/go-viper/mapstructure/v2: v2.4.0 → v2.5.0
+    - github.com/golang-jwt/jwt/v5: v5.3.0 → v5.3.1
+    - github.com/google/cel-go: v0.29.0 → v0.30.0
+    - github.com/google/gnostic-models: v0.7.0 → v0.7.1
+    - github.com/googleapis/gax-go/v2: v2.0.5 → v2.17.0
+    - github.com/grpc-ecosystem/grpc-gateway/v2: v2.28.0 → v2.30.0
+    - github.com/ianlancetaylor/demangle: f615e6b → 5e5cf60
+    - github.com/klauspost/compress: v1.18.0 → v1.19.1
+    - github.com/moby/term: v0.5.0 → v0.5.2
+    - github.com/olekukonko/tablewriter: v1.1.4 → v1.1.5
+    - github.com/onsi/ginkgo/v2: v2.32.0 → v2.34.0
+    - github.com/onsi/gomega: v1.42.1 → v1.44.0
+    - github.com/prometheus/client_golang: v1.23.2 → v1.24.1
+    - github.com/prometheus/client_model: v0.6.2 → v0.6.3
+    - github.com/prometheus/common: v0.67.5 → v0.70.1
+    - github.com/prometheus/procfs: v0.19.2 → v0.21.1
+    - github.com/sirupsen/logrus: v1.9.3 → v1.9.4
+    - github.com/spf13/pflag: v1.0.10 → v1.1.0
+    - github.com/spiffe/go-spiffe/v2: v2.6.0 → v2.7.0
+    - github.com/stretchr/objx: v0.5.2 → v0.5.3
+    - github.com/stretchr/testify: v1.11.1 → v1.12.1
+    - go.etcd.io/bbolt: v1.4.3 → v1.5.0
+    - go.etcd.io/etcd/api/v3: v3.6.14 → v3.7.4
+    - go.etcd.io/etcd/client/pkg/v3: v3.6.14 → v3.7.4
+    - go.etcd.io/etcd/client/v3: v3.6.14 → v3.7.4
+    - go.etcd.io/etcd/pkg/v3: v3.6.8 → v3.7.0
+    - go.etcd.io/etcd/server/v3: v3.6.8 → v3.7.0
+    - go.etcd.io/raft/v3: v3.6.0 → v3.7.0
+    - go.opentelemetry.io/contrib/detectors/gcp: v1.43.0 → v1.44.0
+    - go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc:
+      v0.65.0 → v0.70.0
+    - go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp:
+      v0.65.0 → v0.70.0
+    - go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc:
+      v1.43.0 → v1.47.0
+    - go.opentelemetry.io/otel/exporters/otlp/otlptrace:
+      v1.43.0 → v1.47.0
+    - go.opentelemetry.io/otel/metric: v1.43.0 → v1.47.0
+    - go.opentelemetry.io/otel/sdk/metric: v1.43.0 → v1.47.0
+    - go.opentelemetry.io/otel/sdk: v1.43.0 → v1.47.0
+    - go.opentelemetry.io/otel/trace: v1.43.0 → v1.47.0
+    - go.opentelemetry.io/otel: v1.43.0 → v1.47.0
+    - go.opentelemetry.io/proto/otlp: v1.10.0 → v1.11.0
+    - go.yaml.in/yaml/v2: v2.4.3 → v2.4.4
+    - go.yaml.in/yaml/v3: v3.0.4 → v3.0.5
+    - golang.org/x/crypto: v0.53.0 → v0.58.0
+    - golang.org/x/exp: 944ab1f → 746e56f
+    - golang.org/x/mod: v0.37.0 → v0.41.0
+    - golang.org/x/net: v0.56.0 → v0.62.0
+    - golang.org/x/oauth2: v0.36.0 → v0.38.0
+    - golang.org/x/sync: v0.22.0 → v0.24.0
+    - golang.org/x/sys: v0.46.0 → v0.49.0
+    - golang.org/x/term: v0.44.0 → v0.47.0
+    - golang.org/x/text: v0.40.0 → v0.43.0
+    - golang.org/x/time: v0.14.0 → v0.15.0
+    - golang.org/x/tools: v0.47.0 → v0.51.0
+    - golang.org/x/xerrors: 5ec99f8 → 9bdfabe
+    - google.golang.org/genproto/googleapis/api: afd174a → 8a89bd6
+    - google.golang.org/genproto/googleapis/rpc: afd174a → 8a89bd6
+    - google.golang.org/grpc: v1.82.1 → v1.83.2
+    - google.golang.org/protobuf: f2248ac → v1.36.12
+    - k8s.io/api: v0.36.3 → v0.37.3
+    - k8s.io/apiextensions-apiserver: v0.36.3 → v0.37.3
+    - k8s.io/apimachinery: v0.36.3 → v0.37.3
+    - k8s.io/apiserver: v0.36.3 → v0.37.3
+    - k8s.io/client-go: v0.36.3 → v0.37.3
+    - k8s.io/cluster-bootstrap: v0.36.3 → v0.37.3
+    - k8s.io/code-generator: v0.36.3 → v0.37.3
+    - k8s.io/component-base: v0.36.3 → v0.37.3
+    - k8s.io/gengo/v2: ec3ebc5 → 25e2208
+    - k8s.io/kms: v0.36.3 → v0.37.3
+    - k8s.io/kube-openapi: 43fb72c → be32def
+    - k8s.io/streaming: v0.36.3 → v0.37.3
+    - k8s.io/utils: b8788ab → cf1189d
+    - sigs.k8s.io/apiserver-network-proxy/konnectivity-client:
+      v0.34.0 → v0.36.0
+    - sigs.k8s.io/controller-runtime: v0.24.1 → v0.25.3
+  * Dependencies removed
+    - github.com/antihax/optional: v1.0.0
+    - github.com/creack/pty: v1.1.9
+    - github.com/gogo/protobuf: v1.3.2
+    - github.com/google/go-github/v82: v82.0.0
+    - github.com/josharian/intern: v1.0.0
+    - github.com/kisielk/errcheck: v1.5.0
+    - github.com/mailru/easyjson: v0.7.7
+    - github.com/matttproud/golang_protobuf_extensions: v1.0.1
+    - github.com/stoewer/go-strcase: v1.3.0
+    - github.com/yuin/goldmark: v1.4.13
+    - golang.org/x/telemetry: 59b4966
+
+-------------------------------------------------------------------
+Tue Dec 08 17:08:21 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.14.5:
+  * New Features
+    - ClusterCache: Allow configured exec providers in ClusterCache
+      (#14527)
+    - Machine: Implement Machine status.version (#14529)
+  * Bug Fixes
+    - CABPK: Read the control plane only for templated files
+      (#14482)
+    - CI: Address permafailing MD links job (#14476)
+    - KCP: Fix KCP remediation with external etcd (#14539)
+  * Others
+    - Devtools: Move .markdownlinkcheck.json to hack/config
+      (#14511)
+    - Security: Bump go to 1.26.11 (#14521)
+    - Security: Bump OpenTelemetry to v1.47.0 (#14519)
+    - Security: Improve GitHub actions security (#14541)
+  * Dependencies added
+    - github.com/apapsch/go-jsonmerge/v2: v2.0.0
+    - github.com/go-openapi/analysis: v0.25.5
+    - github.com/go-openapi/errors: v0.22.8
+    - github.com/go-openapi/loads: v0.25.0
+    - github.com/go-openapi/runtime/server-middleware: v0.30.0
+    - github.com/go-openapi/runtime: v0.33.0
+    - github.com/go-openapi/spec: v0.22.9
+    - github.com/go-openapi/strfmt: v0.27.0
+    - github.com/go-openapi/swag/cmdutils: v0.28.0
+    - github.com/go-openapi/swag/conv: v0.28.0
+    - github.com/go-openapi/swag/fileutils: v0.28.0
+    - github.com/go-openapi/swag/jsonutils/fixtures_test: v0.28.0
+    - github.com/go-openapi/swag/jsonutils: v0.28.0
+    - github.com/go-openapi/swag/loading: v0.28.0
+    - github.com/go-openapi/swag/mangling: v0.28.0
+    - github.com/go-openapi/swag/netutils: v0.28.0
+    - github.com/go-openapi/swag/pools: v0.28.0
+    - github.com/go-openapi/swag/stringutils: v0.28.0
+    - github.com/go-openapi/swag/typeutils: v0.28.0
+    - github.com/go-openapi/swag/yamlutils: v0.28.0
+    - github.com/go-openapi/testify/enable/yaml/v2: v2.6.0
+    - github.com/go-openapi/testify/v2: v2.6.0
+    - github.com/go-openapi/validate: v0.26.1
+    - github.com/oapi-codegen/runtime: v1.6.0
+    - github.com/oklog/ulid/v2: v2.1.1
+    - go.opentelemetry.io/otel/exporters/stdout/stdouttrace:
+      v1.45.0
+    - go.opentelemetry.io/otel/log: v1.47.0
+  * Dependencies changed
+    - github.com/felixge/httpsnoop: v1.0.4 → v1.1.0
+    - github.com/go-openapi/jsonpointer: v0.21.0 → v1.0.0
+    - github.com/go-openapi/jsonreference: v0.20.2 → v1.0.0
+    - github.com/go-openapi/swag: v0.23.0 → v0.28.0
+    - github.com/go-viper/mapstructure/v2: v2.4.0 → v2.5.0
+    - github.com/grpc-ecosystem/grpc-gateway/v2: v2.29.0 → v2.30.0
+    - github.com/stretchr/objx: v0.5.2 → v0.5.3
+    - github.com/stretchr/testify: v1.11.1 → v1.12.1
+    - go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc:
+      v0.65.0 → v0.70.0
+    - go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp:
+      v0.65.0 → v0.70.0
+    - go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc:
+      v1.45.0 → v1.47.0
+    - go.opentelemetry.io/otel/exporters/otlp/otlptrace:
+      v1.45.0 → v1.47.0
+    - go.opentelemetry.io/otel/metric: v1.45.0 → v1.47.0
+    - go.opentelemetry.io/otel/sdk/metric: v1.45.0 → v1.47.0
+    - go.opentelemetry.io/otel/sdk: v1.45.0 → v1.47.0
+    - go.opentelemetry.io/otel/trace: v1.45.0 → v1.47.0
+    - go.opentelemetry.io/otel: v1.45.0 → v1.47.0
+    - go.yaml.in/yaml/v3: v3.0.4 → v3.0.5
+    - golang.org/x/crypto: v0.57.0 → v0.58.0
+    - golang.org/x/net: v0.60.0 → v0.62.0
+    - golang.org/x/sync: v0.23.0 → v0.24.0
+    - golang.org/x/sys: v0.48.0 → v0.49.0
+    - golang.org/x/telemetry: a038080 → ed294f9
+    - golang.org/x/term: v0.46.0 → v0.47.0
+    - golang.org/x/text: v0.42.0 → v0.43.0
+    - golang.org/x/tools: v0.49.0 → v0.51.0
+    - google.golang.org/genproto/googleapis/api: 6ac0973 → 8a89bd6
+    - google.golang.org/genproto/googleapis/rpc: 6ac0973 → 8a89bd6
+    - google.golang.org/protobuf: f2248ac → v1.36.12
+  * Dependencies Removed
+    - github.com/antihax/optional: v1.0.0
+    - github.com/creack/pty: v1.1.9
+
+-------------------------------------------------------------------
 Wed Nov 04 10:18:55 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.14.4:
