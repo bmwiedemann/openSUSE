@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Mon Dec  7 21:05:19 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.5.2 (includes 0.5.1):
+  * Asahi Apple Silicon: per-process mapped-memory "~" estimate
+    within 20 ms budget, max clock from OPP table, SMC
+    temperature/power sensors; tidy unified-memory output
+  * Legacy Radeon hwmon support; AMD ADL falls back to OverdriveN
+    v7 when PMLog export is missing
+  * Show hidden and unattributed VRAM rows, new AI+video kind,
+    shorter Handy label; color each half of combined X+Y kinds
+  * VRAM line layout: fixed free/shared(RAM) columns shared
+    across GPUs, ellipsis cut in narrow terminals
+  * vLLM: support explicit container metrics endpoints
+  * Recording robustness: keep complete snapshots before a
+    truncated UTF-16 line; replay shows "~" estimates
+
+-------------------------------------------------------------------
 Wed Dec  2 09:14:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.5.0 (includes 0.4.6):

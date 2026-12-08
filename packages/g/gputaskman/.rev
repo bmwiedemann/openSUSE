@@ -56,4 +56,12 @@
     <comment>Update gputaskman to 0.5.0: Asahi Apple Silicon support, ARM Mali and Intel Mac monitoring, NVML v2 memory, compare recordings.</comment>
     <requestid>1402644</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>bcb192de02aaa4bc0c6ea8caf063ef08</srcmd5>
+    <version>0.5.2</version>
+    <time>1796750076</time>
+    <user>anag_factory</user>
+    <comment>Update gputaskman to 0.5.2: Asahi mapped-memory, Radeon hwmon/ADL fallback, hidden VRAM, layout, vLLM endpoints.</comment>
+    <requestid>1403814</requestid>
+  </revision>
 </revisionlist>
