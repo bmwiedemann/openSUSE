@@ -175,4 +175,51 @@
     <comment>1</comment>
     <requestid>1404022</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>26d6e1f061c05313475c4132ef21055f</srcmd5>
+    <version>1.6.0</version>
+    <time>1796759487</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.6.0
+  * KJ HTTP: validate request URL and status text before
+    serializing
+  * KJ HTTP: reject whitespace between header name and colon
+  * KJ HTTP: reject obsolete line folding
+  * Fix infinite recursion in KJ_CONTEXT when evaluating
+    parameters throws
+  * fix offset overflow in schema loader struct validation
+  * fix off-by-one write to membersByDiscriminant in schema
+    validator
+  * Limit nesting depth when lexing textual capnp schemas
+  * Clamp rpc Exception type enum.
+  * fix segment size overflow in message readers
+  * Document security issues fixed in Cap'n Proto v1.5.
+  * Fix KJ_CONTEXT throwing test with -fno-exceptions.
+  * Fix new warning about whitespace when defining a literal
+    suffix operator
+  * Fix pkgconfig bindings.
+  * Only install kj-tls pkg-config file with OpenSSL
+  * Fix conditional install of kj-tls.pc in autotools build
+  * Verify libkj-tls and kj-tls.pc are installed together
+  * Fix racy deadlock in detached cross-thread event test
+  * Address code review comments
+  * test: Fix KJ_NO_EXCEPTIONS check
+  * kj: fix atomicAddRef non-atomic read
+  * kj: Fix non-atomic reads of futex state
+  * SchemaLoader: validate group scope identity and propagate
+    group size
+  * Reject RSV1 on WebSocket control and continuation frames
+  * uaf fix in test
+  * kj-tls tests: Put host names in subjectAltName of test certs.
+  * refcount-test: Don't use std::this_thread.
+  * Advertise Accept-Ranges so the Workers cache answers Range
+    requests
+  * Apply data offset in ListBuilder::getPointerElement() to
+    match ListReader
+  * Document security issues fixed in Cap'n Proto v1.6.0
+  * Fix SchemaLoader group-scope tests under -fno-exceptions.
+- Add openssl as build requirement
+</comment>
+    <requestid>1404068</requestid>
+  </revision>
 </revisionlist>

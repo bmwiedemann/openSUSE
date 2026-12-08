@@ -22,9 +22,9 @@
 %bcond_with clang
 %endif
 
-%define _libver 1_5_0
+%define _libver 1_6_0
 Name:           capnproto
-Version:        1.5.0
+Version:        1.6.0
 Release:        0
 Summary:        A Data Serialization Format
 License:        MIT
@@ -38,6 +38,7 @@ BuildRequires:  clang-devel
 BuildRequires:  gcc7-c++
 %endif
 BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(openssl)
 Requires:       libcapnp-%{_libver} = %{version}
 
 %description
@@ -121,6 +122,8 @@ find %{buildroot}%{_libdir} -type f \( -name "*.a" -o -name "*.la" \) -delete -p
 %{_libdir}/libcapnpc.so.%{version}
 %{_libdir}/libcapnp-json.so.%{version}
 %{_libdir}/libcapnp-websocket.so.%{version}
+%{_libdir}/libkj-gzip.so.%{version}
+%{_libdir}/libkj-tls.so.%{version}
 %{_libdir}/libkj-test.so.%{version}
 %{_libdir}/libkj.so.%{version}
 %{_libdir}/libkj-async.so.%{version}
@@ -134,6 +137,8 @@ find %{buildroot}%{_libdir} -type f \( -name "*.a" -o -name "*.la" \) -delete -p
 %{_libdir}/libcapnpc.so
 %{_libdir}/libcapnp-json.so
 %{_libdir}/libcapnp-websocket.so
+%{_libdir}/libkj-gzip.so
+%{_libdir}/libkj-tls.so
 %{_libdir}/libkj-test.so
 %{_libdir}/libkj-async.so
 %{_libdir}/libkj-http.so
