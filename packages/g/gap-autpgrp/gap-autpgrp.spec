@@ -17,7 +17,7 @@
 
 
 Name:           gap-autpgrp
-Version:        1.13.0
+Version:        1.13.1
 Release:        0
 Summary:        GAP: Computing the Automorphism Group of a p-Group
 License:        GPL-2.0-or-later
@@ -27,7 +27,7 @@ URL:            https://gap-packages.github.io/autpgrp/
 Source:         https://github.com/gap-packages/autpgrp/releases/download/v%version/autpgrp-%version.tar.gz
 BuildRequires:  gap-rpm-devel
 BuildArch:      noarch
-Requires:       gap-core >= 4.7
+Requires:       gap-core >= 4.12
 
 %description
 The AutPGrp package introduces a new function to compute the
