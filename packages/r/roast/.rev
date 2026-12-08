@@ -531,4 +531,24 @@ package called `obs-service-recomprizz`.</comment>
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1308419</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>2c6579fa2119cb7ccd789edf79a5f68d</srcmd5>
+    <version>11.0.0</version>
+    <time>1796749906</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 11.0.0:
+  * chore: bump to version 11.0.0
+  * chore: update tests
+  * chore: handle empty patterns
+  * chore: handle new function signatures
+  * chore: add rust-toolchain.toml
+  * chore: cleanup manifest files and put all dependencies in workspace manifest
+
+- Update to version 10.2.1:
+  * chore: bump to v10.2.1
+  * chore(cleanup): spit out the list of removed tags
+  * fix: prevent `/` as custom workdir.
+  * fix: ensure that the workdir is deleted</comment>
+    <requestid>1403604</requestid>
+  </revision>
 </revisionlist>
