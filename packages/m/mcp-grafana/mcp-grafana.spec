@@ -17,7 +17,7 @@
 
 
 Name:           mcp-grafana
-Version:        2.5.0
+Version:        2.6.0
 Release:        0
 Summary:        MCP server for Grafana
 License:        Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND MPL-2.0
@@ -26,8 +26,8 @@ Source0:        https://github.com/grafana/mcp-grafana/archive/refs/tags/v%{vers
 Source1:        vendor.tar.gz
 # PATCH-FIX-OPENSUSE mcp-grafana-usage-stats-opt-in.patch -- no usage stats by default
 Patch0:         mcp-grafana-usage-stats-opt-in.patch
-# go1.27 ClientHello is reset by F5/Palo Alto TLS middleboxes (golang/go#81199)
-BuildRequires:  golang(API) = 1.26
+# Upstream builds releases with Go 1.27.4 for TLS compatibility with F5/Palo Alto middleboxes (golang/go#81199)
+BuildRequires:  golang(API) = 1.27
 
 %description
 A Model Context Protocol (MCP) server for Grafana. It provides access to

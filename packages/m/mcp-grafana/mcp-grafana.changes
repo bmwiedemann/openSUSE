@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec  8 16:58:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.6.0:
+  * Interactive charts across data sources enabled by default
+    (dsquery): explore, save charts to dashboards or notebooks,
+    compact time picker and status alerts
+  * New opt-in `errortracking` category, Git Sync dashboard saves,
+    multiple server auth tokens and optional tool filtering by
+    caller permissions
+  * Fix end-time rounding, PostgreSQL macros as UTC, per-call
+    identity lookup, token file reload, Loki label escaping and
+    Prometheus instant-query timing
+  * Harden on-behalf-of token scoping and namespace cache
+    isolation; chart colors and Grafana Renderer 0.22.1
+  * Build with Go 1.27 (upstream go 1.27.3 floor)
+
+-------------------------------------------------------------------
 Thu Dec  3 11:01:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.5.0:
