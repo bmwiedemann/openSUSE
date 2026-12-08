@@ -1,0 +1,5 @@
+<package name="python-zxing-cpp" project="openSUSE:Factory">
+  <title>Python wrapper bindings for the C++ port of ZXing</title>
+  <description>Python wrapper bindings for ZXing-C++ (&quot;zebra crossing&quot;) is an open-source, multi-format linear/matrix barcode image processing library implemented in C++.</description>
+  <url>https://pypi.org/project/zxing-cpp/</url>
+</package>
