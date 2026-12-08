@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<services>
+  <service name="tar_scm" mode="manual">
+    <param name="url">https://github.com/reinauer/WinUAE</param>
+    <param name="revision">back-to-the-roots</param>
+    <param name="scm">git</param>
+    <param name="versionformat">0.0.0+%cd_%h</param>
+  </service>
+  <service name="recompress" mode="disabled">
+    <param name="file">WinUAE-*.tar</param>
+    <param name="compression">gz</param>
+  </service>
+</services>

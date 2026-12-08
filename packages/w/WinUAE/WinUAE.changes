@@ -1,0 +1,1008 @@
+-------------------------------------------------------------------
+Wed Dec  2 07:18:58 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to version 0.0.0+20261201_d2006145
+  * ci: add fork-only Unix package workflows
+  * od-unix: report activity while configuration dialogs are open
+  * od-unix: report activity while configuration dialogs are open
+  * Copy the exact string length in indirect trap_put_string
+  * Fix caps lock sync
+  * Partial Permedia 2 texture unit emulation, just enough to support next P96 version.
+  * Small 86box Voodoo updates
+  * Keep DMA pointer low bits on AGA wide fetches
+  * Block low-bit carry in wide AGA DMA updates
+  * Fix fmode=1/2/3 bitplane pointer added emulation
+  * ECS Denise superhires emulation refactored and implemented undocumented
+    features: order of pixel "descrambling", sprites (attachment, difference
+    between sprites 0 to 3 and 4 to 7), collisions. NOTE: ECS Denise seems
+    to have internal timing problem/temperature sensitivity when detecting
+    collisions, this needs future testing.
+  * Rebase on WinUAE 6.0.4 Beta 24
+  * Correction to previous fix: ECS Denise sprite horizontal bit hiding first
+    pixel of sprite also ignores collisions.
+  * readser() returns unsigned byte. 9-bit mode 0xa8 was expanded to signed int.
+  * Voodoo 3: flush texture cache if writing to LFB and address was part of cached texture.
+  * MMU emulation mode physical bus error fix. Bus error stack frame should
+    have original logical fault address stored, not MMU translated physical address.
+  * MMU 68040/060 MOVE16 physical bus error fix
+  * bsdsocket: share guest socket semantics across host adapters
+  * bsdsocket: allow unprivileged ICMP on Darwin
+  * bsdsocket: consume persistent Winsock stream errors
+  * bsdsocket: implement shared network database lookups
+  * serial: match the unsigned-byte read interface on Unix
+  * cpummu: preserve MOVES access attributes on hardware faults
+  * main: guard Ethernet logging with the packet backend
+  * statusbar: support builds without PowerPC
+  * Only confirm directory filesystem file/directory existing. Validate parent pointer.
+  * Permedia 2 fixes (MMIO read, FIFO)
+  * Validate CD device function pointers.
+  * Fix borderblank ends 1 shres pixel early.
+  * 68060 unimplemented datatype exception fixes
+  * Missing ECS superhires odd plane BPLCON1 scrolling implemented.
+  * AROMS ROM update
+  * Temporarily log time query
+  * Rebase on WinUAE 6.0.4 Beta 25
+  * Fix ECS Denise superhires filtered lores.
+  * ci: add fork-only Unix package workflows
+- from version 0.0.0+20261122_0f2e2159
+  * custom: count each line once while RTG disables the chipset
+  * ci: add fork-only Unix package workflows
+  * cpu: mark locals that must survive a TRY with TRY_VOLATILE
+  * Don't reinit display if detecting change from interlace to non-lace
+    but interlace wasn't previously detected
+  * Fix display vertical start in some filter modes (yet again)
+  * x86: ignore bridge accesses outside the decoded windows
+  * x86: time the PC sound stream without sound output too
+  * od-unix: upload padded frames without repacking them
+  * vid_ncr: let the secondary bank address the whole 64k window in mode 6
+  * vid_inmos: scale the G300/G364 display start to VRAM rows
+  * pci: decode the legacy VGA memory window for VGA boards
+  * pcem: S3 word and long reads of the MMIO registers
+  * pcem: let S3 CR43 bit 7 double the display width
+  * Fast mode border drawing didn't do edge blanking
+  * Add RP mode change notification
+  * Add logging if rendering buffer overflow still happens
+  * RP update
+  * Fix remove interlace artifacts again
+  * AROS ROM update
+  * Fix Graffiti
+  * 86box: import 86Box sources
+  * 86box: build the imported sources as C++
+  * x86: run the bridgeboard, ATonce and DraCo PC side on 86Box
+  * gfxboard: run the RTG boards on 86Box's video cards
+  * pcem: remove
+  * 86box: import the dynamic recompiler
+  * 86box: build the recompiler as C++
+  * x86: run 486 bridgeboard CPUs on 86Box's recompiler
+  * x86: run the 386 bridgeboard CPUs on the recompiler too
+  * 86box: build the x86 recompiler in the MSVC project
+  * gfxboard: use the Voodoo's code generator on ARM64 too
+  * 86box: show the whole RTG display area regardless of blanking
+  * vid_ncr: let the secondary bank address the whole 64k window in mode 6
+  * 86box: honour the SC1502x RGB/BGR select in 24-bit modes
+  * vid_inmos: scale the G300/G364 display start to VRAM rows
+  * 86box: rebuild the 15/16-bit colour tables only when the R/B order changes
+  * 86box: copy only the redrawn lines of an RTG frame
+  * Fix possible genlock buffer overflow
+  * Always recalculate doubling multipliers
+  * Fix OpalVision
+  * od-unix: make stripslashes() strip trailing slashes
+  * od-unix: keep ROMs writable in protect_roms() when ROM writes are enabled
+  * win32: clamp the screenshot minimum height with the vertical resolution
+  * od-unix: build the bsdsocket hostent in the trap context and grow it as needed
+  * Fix HAM-E, improve Graffiti
+  * Fix Video DAC 18 display port adapter
+  * Fix AVideo 12/24
+  * od-unix/qt: keep one QApplication for the whole process
+  * od-unix/qt: add a desktop style setting for the Qt UI
+  * ci: build the Unix packages with the desktop style by default
+  * od-unix/qt: settings window fixes
+  * od-unix: rebuild the input mapping after copy_prefs() on reset
+  * od-unix/qt: restore the desktop font when loading a config
+  * 86box: clear the 16550 receive timeout with the receiver FIFO
+  * 86box: let the PC side's mice send input
+  * x86: size 86Box's sound buffers to WinUAE's mixing chunk
+  * 86box: double the pixels in the 15/16/24 bpp lowres renderers
+  * traps: fence the uaeboard indirect trap hand-over
+  * rtg (unix): subtract the board start in the RTG RAM CPU accessors
+  * Define core debug and tuning globals in core
+  * od-unix: read the portable win32.* settings from Windows configs
+  * od-unix/qt: keep one QApplication for the whole process
+  * od-unix/qt: add a desktop style setting for the Qt UI
+  * od-unix/qt: settings window fixes
+  * od-unix: rebuild the input mapping after copy_prefs() on reset
+  * od-unix/qt: restore the desktop font when loading a config
+  * Better drawing buffer limit check
+  * Really check drawing buffer bounds
+  * x86: preserve timer IRQs across AT PIC initialization
+  * x86: fix SCAMP shadow and EMS mapping flags
+  * 86box: keep inline timer helpers outside C linkage
+  * Provide no-op fallbacks in core when uaescsi, bsdsocket or cpuboard are disabled
+  * Move the log timestamp helper into core
+  * Share the natmem memory manager between Windows and Unix
+  * od-unix: let the Qt GUI font test link the win32.* allowlist
+  * Enable JIT direct on Unix ARM64 and x86-64 hosts
+  * od-unix: keep JIT direct off on x86-64 until it is tested
+  * Added more RP mode change notifications
+  * FireCracker24 and DCTV horizontal update
+  * atonce: map the BIOS into the banks above 8MB
+  * Refactored ObtainSocket/ReleaseSocket data structure.
+    Fixed ObtainSocket() not releasing the socket.
+  * Add COPYING file
+  * atonce: hold off the idle refresh until the 286 programs the video
+  * pci: Fix Mediator 4000 memory window selection
+  * unix: use local time for directory drive file dates
+  * Share the winuae.ini registry code between Windows and Unix
+  * Move the CD audio player (cda_play) into core
+  * Replace FS-UAE's portability headers and vm.cpp with GPL-2.0-or-later versions
+  * Rebase on WinUAE 6.0.4 Beta 20
+  * filesys: dispose of a vanished directory's cached contents with it
+  * jit/arm64: keep the code cache in branch range when enabled at runtime
+  * pci: route legacy VGA memory to the S3 ViRGE board
+  * rethink_intreq() should be called first to keep interrupt event ordering correct
+  * x86: backport the 86Box master_irq PIC cascade change
+  * "Always stretch PAL as NTSC": move display up by 4 lines
+  * "Remove interlace artifacts" update
+  * Update to checking if programmed mode is valid
+  * "Remove interlace artifacts" last line fix
+  * "Always stretch PAL as NTSC" adjusted to 5 lines.
+  * Rebase on WinUAE 6.0.4 Beta 21
+  * Fix fast drawing mode genlock transparency in right border
+  * 86box: backport the Voodoo robustness fixes
+  * 86box: backport two x86 exception fixes
+  * cpu: fix the cycle unit computed from a custom CPU frequency
+  * Fix TV overscan modes
+  * Fix fast drawing mode + genlock/TV overscan modes
+  * Drawing buffer checks
+  * rethink_intreq() more correct fix
+  * NTSC "no-LOL" mode fix
+  * Fix fast drawing mode + NTSC glitches in first/last lines.
+  * 86box MSVC project reorganization
+  * fpp: charge FPU execution time in cycle-exact mode
+  * gfxboard: rename the pcem glue to gfxchip
+  * Rebase on WinUAE 6.0.4 Beta 22
+  * gfxboard: give each 86Box graphics chip its own glue state
+  * FPU: FCMP of equal infinities compares equal
+  * JIT: FCMP of equal infinities compares equal
+  * FPU: keep infinities and NaNs in extended precision with JIT FPU
+  * FPU: FPSR writes keep all condition codes with JIT FPU
+  * JIT: ARM64 keeps infinities and NaNs in extended precision
+  * JIT: 32-bit ARM keeps infinities and NaNs in extended precision
+  * JIT: x86 loads zeros, infinities and NaNs from extended precision
+  * cpu: use sigsetjmp() for TRY in plain C builds
+  * bsdsock (unix): fail lookup with TRY_AGAIN when interrupted
+  * Keep only unmapped win32.* lines when saving a Unix config
+  * Skip the border genlock clear when the genlock row is full
+  * Index Graffiti control data by the consumed source line
+  * Clip OpalVision and ColorBurst pixel writes to the row width
+  * Bound Graffiti decoding and output by the row width
+  * Close a shared native socket only after its last owner releases it
+  * Apply compatible win32.* settings on hardware-only linked loads
+  * Measure the HAM left border clear from its start pointer
+  * 86box: let the Voodoo FIFO thread stop while a swap is pending
+  * Fix PCI BIOS accesses
+  * Keep the RTC running when the bridgeboard CMOS file is new
+  * Reset the mouse polling state when the PC devices close
+  * Put the grayscale intensity in the green channel too
+  * Reset the music cursor with the sound cursor
+  * Start the x86 Sound Blaster settings sentinel at -1
+  * od-unix: scale native screens like the Windows filter panel
+  * Keep the x86-64 PC pointer out of DBcc temporaries
+  * Keep the x86-64 PC pointer out of FBcc temporaries
+  * blkdev: share CD subchannel decoding across host backends
+  * rommgr: share ROM scan filename filtering between hosts
+  * rommgr: share ROM discovery and keyring retries between hosts
+  * clipboard: share guest transfers and IFF codecs between hosts
+  * Fix ancient LHA buffer overlow
+  * clipboard: avoid Windows min macro expansion in shared codec
+  * bsdsock_unix: map IPv4 multicast socket options by their real size
+  * uaenet: share packet workers and device lookup between hosts
+  * Emulation bugs found by amitorture (CIA, sound boards, FPU speed, RTC, ECS superhires)
+  * AROS ROM update
+  * Share screenshot cropping and file naming between hosts
+  * Share window focus pause handling in od-generic
+  * unix: pause and resume sound however emulation is paused
+  * qt: generate Quickstart settings from core presets
+  * cfgfile: retain the allocation when parsing mount flags
+  * cfgfile: share mount formatting with the Qt launcher
+  * qt: delegate ordinary settings to the core config parser
+  * unix: close the hardware-only defaults guard
+  * Fix project file
+  * Escape CD paths that have comma in file name and also includes extra parameters
+  * build: close the focus source filter entry
+  * cpu: share processor selection rules across frontends
+  * cfgfile: share mount prefix parsing with Qt
+  * hardfile: share image discovery and geometry defaults
+  * 68030 MMU: undo RTE fixup on the A7 the resumed instruction used
+  * Do not let 68030 MMU fault frames carry stale register fixups
+  * ncr710: report the DMA FIFO byte offset relative to DBC
+  * unix: match Windows BYTE and WORD signedness
+  * midi: pass the unsigned byte directly to the parser
+  * win32_uaenet.cpp: do not try to free const data, header case fix. The header
+    case fixes are for cross-compilation purposes (case sensitive file systems).
+  * main: share portable command-line switches between hosts
+  * midi: share the output stream parser between hosts
+  * bsdsocket: share resolver result conversion between hosts
+  * build: group socket result tests before host threading tests
+  * hardfile: share host image caching and bounds checks
+  * hardfile: preserve virtual capacity when growing host images
+  * unix: share serial baud and TCP endpoint helpers
+  * serial: share the Amiga UART implementation between hosts
+  * serial: service pending host writes on every scanline
+  * config: share portable host settings between Windows and Unix
+  * copy multicast addresses byte for byte on Windows
+  * Dragging and dropping config file on Configuration panel: set
+    config name and description from dropped file.
+  * Added od-generic to shared MSVC folder
+  * bsdsocket: share IPv4 text conversion and bound guest strings
+  * core: replace Windows includes with target interfaces
+  * core: share defaults for optional host hooks and archives
+  * Workaround for strange RDP RAWINPUT keyboard bug
+  * logging: share console capture and formatted output
+  * screenshots: share indexed palette construction
+  * avi: share audio timing and PCM resampling
+  * prefs: use neutral names for shared host settings
+  * filesys: Use Amiberry-compatible POSIX metadata
+  * cdrom: Share native CD controls and raw read assembly
+  * filesys: Decode decomposed Latin-1 host filenames
+  * filesys: Credit Frode Solheim for the .uaem metadata scheme
+  * tools: sign macOS bundles inside-out for Developer ID notarization
+  * unix: Match the x86 JIT extend flag layout
+  * unix: Enable direct JIT memory access on Linux x86-64
+  * debugger: Isolate the native socket transport
+  * sampler: Share channel selection and guest sample conversion
+  * unix: Enable direct JIT memory access on macOS x86-64
+  * Update MSVC project
+  * Do not create empty configuration.cache
+  * Fast drawing mode + superhires on hires was always filtered, even
+    if filtered lores was not ticked.
+  * Force filter setting defaults when "default" filter is selected.
+  * core: Isolate native plugin and peripheral host calls
+  * blkdev: Discover native CD drives through host hooks
+  * core: Route native services through host interfaces
+  * build: Give the Windows library loader a unique object name
+  * vm: Leave room near macOS x86 globals for JIT allocations
+  * printer: Separate host fonts and native page output
+  * printer: Keep the PNG output option in shared code
+  * graphics: share native and RTG scaling geometry
+  * input: share default mappings, keymaps and hotkey policy
+  * rtg (unix): blit transparent rectangles into the destination RenderInfo
+  * rtg (unix): add no resolutions with rtg_noautomodes
+  * rtg (unix): fire the uaegfx vblank while the native display is shown
+  * Removed unused variables
+  * rtg (unix): keep the hardware sprite and vblank interrupt in savestates
+  * rtg (unix): report the uaegfx pixel clock like Windows
+  * picasso96: stop the overlay FA_Colors32 table at its terminator
+  * picasso96: bound the overlay tag list walk
+  * picasso96: check the destination of BlitRect and the planar blits
+  * picasso96: use the uaegfx board memory for the lower split screen
+  * picasso96: fetch the indirect BlitTemplate data that is used
+  * framebufferboards: copy only the visible width of Harlequin and Rainbow II rows
+  * Support ECS superhires sprite/bitplane priorities.
+  * P96: keep the split position across display reopen and restore
+  * rtg: share the Picasso96 guest interface definitions
+  * sound: Share buffer preparation and clock correction
+  * rtg (unix): use the Windows uaegfx display IDs
+  * amitorture fixes
+  * amitorture fixes
+  * picasso96: keep the destination pitch in BlitRect
+  * picasso96: bound the direct BlitTemplate source read
+  * picasso96: handle SetPanning without a BitMapExtra
+  * picasso96: keep the hardware sprite image inside its buffer
+  * picasso96: check the overlay bitmap and attribute changes
+  * picasso96: use the blit format in InvertRect checks
+  * Add AppStream metadata
+  * picasso96: complement only the pixel in 24-bit COMP blits
+  * rtg: share the RTG pixel format conversion
+  * Replace the remaining GPL-2.0-only headers
+  * Fix Remove interlace artifacts vertical scrolling glitches
+  * picasso96: wrap RTG scanout at the end of the board memory
+  * Fixed autoclip screenshots
+  * Validate ext adf track count and mark unused tracks as empty.
+  * picasso96: give 1024x600 a fixed mode ID
+  * Fix missing PCMCIA NE2000 CISTPL_END, update configuration register setup.
+  * Some 68040+ CE mode instructions shared 68020 timings. 68060 gencpu RTE
+    update that was missed previously.
+  * Rebase on WinUAE 6.0.4 Beta 23
+  * SIOCGIF NULL checks
+  * statusbar: share Windows fields and fix Unix click coordinates
+  * Resolve all ECS superhires sprite pixels in filtered hires output
+  * Keep the declared ext adf header count for track data offsets
+  * Emulate only disk DMA special cases in accurate CPU modes
+  * cpummu: report 68060 hardware bus errors as RE/WE in the FSLW
+  * pci: optionally end PCI master aborts with a bus error
+  * 68020 CE timing updates
+  * pci: brace the master abort guards
+  * pci: decode legacy VGA ports only while I/O space is enabled
+  * Validate module structure
+  * Fix lha validation off-by-one
+  * Removed unused variables
+  * Prowizard project file update
+  * Fix HD floppy gap length
+  * bsdsock_unix: FIOGETOWN and FIOSETOWN were swapped
+  * od-unix: return previous values from atomic bit operations
+  * od-unix: identify the main thread before dispatching callbacks
+  * build: use QEMU 11.1.3 for the bundled PPC plugin
+  * traps: free_host_trap_context decremented the wrong counter
+  * trap_put_string/trap_get_string maxlen was ignored in copy loops.
+  * Fix bsdsocket emulation host_gethostname
+  * Save and restore write protection state
+  * ci: add fork-only Unix package workflows
+  * od-unix: report activity while configuration dialogs are open
+- Add %{_datadir}/metainfo/net.winuae.WinUAE.metainfo.xml in %files section
+
+-------------------------------------------------------------------
+Sun Oct 25 17:53:42 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to version 0.0.0+20261025_d6df32aa
+  * ci: add fork-only Unix package workflows
+  * filesys: move open file keys to the renamed object
+  * bsdsock_unix: allocate at least an int for socket options
+  * Rename advanced custom "ROM board" to "Custom ROM Board #x".
+  * Fix warnings
+  * Clear Advanced custom ROMs if either or both address boxes are empty
+  * custom: check Copper memory watchpoints without DMA debugging
+  * custom: save the real RGA slots in pipeline order
+  * Moved CIA TOD counting to hsync/vsync check functions
+  * Remove interlace artifacts partial fix
+  * Remove interlace artifacts update
+  * Rebase on WinUAE 6.0.4 Beta 17
+  * Halve host cursor sprite height only when SSCAN2 is enabled
+  * Recompute cached CIA sync gates when genlock phase toggles or on reset
+  * Match CIA-A TOD field phase in fast vsync path
+  * Advance display line during fake hsync
+  * Move fast mode CIA-B TOD increment from check_vsyncs() to check_vsyncs_fast()
+  * Call check_vsyncs_fast() once per equal line
+  * MMU 68040/68060: use write fast-cache entry's cache state on write hits
+  * MMU 68030: set mmu030_cache_state from ATC entry in generic get/put paths
+  * filesys: move open file keys to the renamed object
+  * bsdsock_unix: allocate at least an int for socket options
+  * debug: add optional loopback GDB server
+  * debug: support standard GDB range stepping
+  * debug: report the memory map to GDB clients
+  * AROS ROM updated
+  * Fix native display start line
+  * Fix A2024
+  * Fix incorrectly visible NTSC artifacts
+  * Rebase on WinUAE 6.0.4 Beta 18
+  * debug: build the GDB server only with GDBSERVER
+  * Report GDB FPU registers as unavailable
+  * Pause the PPC CPU while GDB has the emulation stopped
+  * Keep debugger reads in debug() from triggering memwatch points
+  * List ROMIN banks in the GDB memory map
+  * Reject GDB breakpoints and watchpoints beyond the 24-bit address space
+  * Do not start the GDB server with the threaded CPU
+  * Document the GDB server's FPU register and 24-bit limits
+  * debug: add WinUAE monitor commands for remote clients
+  * debug: stop at AmigaDOS program entries and report segments
+  * debug: expose Exec tasks and existing execution controls
+  * debug: capture CPU exceptions for remote diagnosis
+  * ci: build Windows binaries with the preinstalled Visual Studio
+  * Reject special monitor frames whose origin precedes the buffer
+  * Scale the genlock image origin by the source pixel width
+  * debug: add remote DMA watchpoints and watch predicates
+  * debug: add frame-start checkpoint save and restore
+  * debug: capture bounded guest diagnostic output
+  * debug: route remote guest input through shared input handlers
+  * debug: add remote range watchpoints with instruction fetches
+  * debug: limit range watch values to the memwatch widths
+  * Keep a reset requested at the debugger's restart stop
+  * debug: follow the core code style in the GDB server changes
+  * Fix 15bit lores PCem/86box RTG boards
+  * Fix filter border blanking and make it optional
+  * Filter blanking GUI support
+  * Fixed NTSC fix
+  * Defer GDB session destruction until poll unwinds after reset
+  * Stop a cancelled input sequence before later steps run
+  * Flush Denise before a monitor screenshot
+  * Report locked MMU accesses as read-modify-write
+  * Preserve guest output truncation across the 1024-byte boundary
+  * Bound monitor task replies before the remote packet limit
+  * Report ROMIN banks as ROM in the monitor memory map
+  * Match memwatch ranges against every byte of an access
+  * Bound monitor history replies before the remote packet limit
+  * Report checkpoint save failures
+  * Disassemble instructions that end a memory bank
+  * cfgfile: find gfxcard_type names past gaps in the board IDs
+  * Stretch PAL as NTSC option
+  * Rebase on WinUAE 6.0.4 Beta 19
+  * Fix NTSC LOF handling
+  * "Always stretch PAL as NTSC" didn't work without "Always stretch NTSC" mode.
+  * "Always stretch PAL as NTSC" vertical height matches normal NTSC
+  * od-unix: follow the set_custom_limits() signature change
+  * Restore filter blanking to filter modes that b19 missed
+  * AUTOSCALE_INTEGER is not blanked
+  * od-unix: add the filter blanking option
+  * A2065: chip addresses need A15, honour CSR3 BSWP for frame data
+  * A2065: swap frame bytes by address, keep BSWP across ignored CSR3 writes
+  * slirp: tftp: refuse requests when no prefix is configured
+  * slirp: fix ip_reass() with fragments in external mbuf storage
+  * slirp: grow the mbuf for frames larger than the MTU (CVE-2007-5729)
+  * ne2000: bound ring buffer registers and packet memory accesses
+  * slirp: use the header length of the reassembled datagram
+  * esp: bound command buffer transfers, handle missing current device
+  * slirp: disable protocol emulation by default
+  * pcem: fix CPL on ring-0 call gate transitions
+  * esp: keep the selection command buffer out of the stack
+  * slirp: fix buffer overflows in tcp_emu()
+  * pcem: don't read past the end of the SB DSP read FIFO
+  * cirrus: fix blit bounds clipping and remaining VRAM overruns
+  * slirp: cap urgent data to what is actually buffered
+  * zip: reject over-long file names, comments and extra fields
+  * pcem: don't take a pending trap after an abort in the dynarec interpreter
+  * cirrus: fix packed 24-bit left side skip in colour expansion and pattern fills
+  * slirp: check UDP and BOOTP packet lengths
+  * kbmcu: make the 6805 ASLX opcode operate on X
+  * lha: bound Huffman table decoding
+  * pcem: keep the Matrox extended start address bits on CRTC writes
+  * vga: stop text mode drawing at the end of VRAM
+  * slirp: never use the UDP list head as a socket (CVE-2014-3640)
+  * kbmcu: implement MOVX in the 8048 core
+  * chd: validate hunk map entries before following them
+  * pcem: update Nuked OPL3 to 1.8
+  * lsi: limit empty SCRIPTS opcodes, fix message in with zero byte count
+  * slirp: drop output queue references to freed sockets
+  * kbmcu: add XCHD and undocumented 0x01 to the 8048 core
+  * chd: check compressed payload lengths in the FLAC and CD codecs
+  * pcem: port Voodoo blending and LFB write fixes
+  * es1370: check frame count against buffer size, reload sample counter
+  * slirp: do not touch a socket after soread() failed
+  * kbmcu: port Altirra's 8048 timer/counter and interrupt rework
+  * chd: validate header sizes and the hunk map when opening
+  * tinyxml2: fix character reference range check
+  * tms34010: write all 32 bits in 32-bit pixel writes
+  * unix: fetch Lua 5.4.9
+  * ppc: remove the PearPC remnants
+  * ppc: give the dummy implementation the QEMU lock and interrupt hooks
+  * Select matching native/RTG filter settings also when switching without window reopen.
+  * ci: add fork-only Unix package workflows
+  * od-unix/qt: keep one QApplication for the whole process
+  * od-unix/qt: add a desktop style setting for the Qt UI
+  * ci: build the Unix packages with the desktop style by default
+  * od-unix/qt: settings window fixes
+  * od-unix: rebuild the input mapping after copy_prefs() on reset
+  * od-unix/qt: restore the desktop font when loading a config
+
+-------------------------------------------------------------------
+Mon Oct 12 17:59:38 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to version 0.0.0+20261011_45f01daf
+  * ci: add Unix package workflows
+  * od-unix: add Qt debugger state pane
+  * od-unix: enable CAPS IPF image support
+  * od-unix: protect ROMs without breaking ARM64 JIT
+  * od-unix: restore missing floppy recovery dialog
+  * od-unix: enable video grab backend
+  * od-unix: add ffmpeg video grab support
+  * ci: build FFmpeg video grab
+  * od-unix: wire state-file controls to runtime
+  * tools: add portable Ubuntu AppImage build
+  * ci: add portable Ubuntu AppImage build
+  * unix: add FloppyBridge real drive support
+  * ci: verify AppImage FloppyBridge payload
+  * unix: enable special monitor emulation
+  * unix: enable uaenative.library
+  * unix: enable Epson printer emulation
+  * unix: enable Lua scripting
+  * unix: render LaserDisc text overlays
+  * unix: include C string declarations for FloppyBridge
+  * lua: Preserve Windows library linkage
+  * appimage: Bundle Wayland decoration runtime
+  * ci: Rebuild and verify decorated AppImage
+  * floppybridge: Fix Linux DrawBridge baud setup
+  * build: bundle external floppy-drive sounds
+  * ci: verify bundled floppy-drive sounds
+  * qt: expose external floppy-drive sound sets
+  * unix: open the Qt debugger by default
+  * unix: keep debugger windows responsive
+  * unix: fix kickstart ROM persistence and list ROMs by name
+  * unix: clear RAM sizes set to "None" in launcher config
+  * unix: reset uaegfx board state on machine reset
+  * unix: apply the full launcher config on start and reset
+  * unix: implement quickstart ROM selection
+  * unix: reset launcher UI to defaults before loading a config
+  * od-unix: update mirrored beta version
+  * qt: provide prefs adapter test stubs
+  * build: update bundled dependencies
+  * unix: fix TCP serial 8-bit framing
+  * Fix Merlin RTG board hardware mouse cursor offset
+  * Piccolo and PiccoloSD64 8-bit colors fixed. PiccoloSD64 32-bit mode swapped color components fixed.
+  * Fix Permedia 2 hardware blitter linedraw
+  * Statusline drawing cleanup
+  * Activate CD OSD immediately at startup
+  * Optimize delayed custom write handling
+  * ne2000: validate host frame size before reading its header
+  * ethernet: never deliver a card its own frames back
+  * Fix PlanarToDirect plane mask
+  * Fix 24-bit BlitRect
+  * Optimize Copper RGA slot checks
+  * Avoid steady-state Copper cycle reads
+  * BlitPattern small INVERSVID optimization
+  * Fix executable rom loader
+  * Write-enable executable loaded roms (can have data/bss hunks), disable JIT ROM write protection
+    if roms are write-enabled. Write enable all ROM regions, not just F8-FF.
+  * CVPPC monitor autoswitch
+  * Add C0 and C1 to blitter logging
+  * Use LTS selected hresolution, not current hresolution which may not be change when mode is about
+    to change. Fixes random crashes when switching to RTG mode without also closing native screen.
+  * Flush render queue first if display parameters are about to change.
+  * CVPPC (Permedia2) DPMS support, now switching back from RTG to native mode also autoswitches monitors.
+  * Automatically add G-REX if CSMK3/CSPPC/BPPC and CVPPPC/BVPPC is configured  without any PCI bridges.
+  * Added GUI manual monitor switch to RTG panel and systray menu. Previously manual
+    switch was only possible using input remapping and END+F9.
+  * Recalculate scanline max drawing limit also during mid scanline mode changes.
+  * Added missing B0000-B7FFFF ROM space direct access support.
+  * Rebase on WinUAE 6.0.4 Beta 11
+  * Fast CPU mode + RTG + recent P96 with disable Amiga video selected didn't recalculate internal video rates.
+  * RIPPLE: Add support for RIPPLE's bank select logic
+  * Flashrom: mask command addresses
+  * RIPPLE: Implement flash support like the real thing
+  * tidy up flashrom changes
+  * Freezer custom ROM WIP
+  * DeMoN cart support. WIP.
+  * Fix dual 2x8 flash ROM support
+  * DeMoN cart fixes
+  * Fix writing to 2x8 flash
+  * Add support for .A1000 roms
+  * Don't add uae aros extra ram if secondary 1M ROM space is in use. Fix secondary 1M allocation when
+    loading ROM as an executable.
+  * Defer clock sync until OS heartbeat
+  * CustomResize update
+  * Fix z debugger command
+  * Check uaegfx special case (this really should be unified in the future)
+  * Make sure all pending unaligned delays are processed when switching to fast mode.
+  * Forgotten power led dim/turns off completely option on the fly change support.
+  * Update hsync variables also in fast mode.
+  * Normal/fast mode hsync cycle count selection
+  * cputester: cache disable option
+  * Rebase on WinUAE 6.0.4 Beta 12
+  * If fast mode and programmed mode: skip hsync counting if sync start or end is out of range.
+  * cputester: add nocache to help text.
+  * Cleanup
+  * Support virtual mouse driver on the fly change
+  * ev_misc event handler optimization
+  * cputester: fix Ad8r/PC8r word displacement extension to long
+  * cputester: fix byte size -(A7) calculation
+  * cputester: fix 64-bit compilation warnings
+  * Save floppy speed to statefile
+  * Add statefile read validation helper routine
+  * Prevent stuck blank state.
+  * Do not do LOL adjustments if buffer is not valid.
+  * Make CHK2/CMP2 N/V flag probes wrap-safe (signed overflow UB).
+  * ARM64 JIT: demote trap blocks by opcode class, not wholesale.
+  * Fix AGA SPRxDATAx data write/armed enable delay difference
+  * Do not inject absolute mouse position to AmigaOS if absolute positions have not been received from host side.
+  * Erase hidden lines in fast drawing mode, they can be visible in before filtering screenshots.
+  * Fix 1-2 pixel drawing buffer overwrite
+  * Separate blanking and clipping filter limits.
+  * COPJMPx resets copper state latches immediately
+  * Clean up horizontal_changed/vertical_changed
+  * Fix manual filter backwards compatibility
+  * Move OCS Denise blanking/hiding to chipset renderer. Filter hack causes side-effects with some filter configurations.
+  * Blitter stuck handling improved
+  * Debugger breakpoint disable/enable option
+  * Another manual filter backwards compatibiliy fix
+  * Clear also buf1 and buf2. Fast drawing modes only check buf1, not xlinebuffer.
+  * Make really sure denise thread is flushed before reseting display settings
+  * Clear OCS Denise blanking bug state when fast mode drawing
+  * Fix 68030 MMU pipeline fill bug. Use new opcode data instead of possible stale data in stack frame.
+  * Fast mode VB check update
+  * Untested uaegfx BlitRectTransparent support
+  * Removed unneeded border check
+  * cputester: simplified FPU tester wip
+  * Make sure internal_pixel_cnt stays negative (invalid) after possible drawing has completed
+  * Fix ECS Denise programmed mode blanking based dispkay positioning
+  * Removed obsolete variables
+  * Fix unstable NTSC display width detection
+  * OCS Denise + NTSC manual filter backwards compatibility fix
+  * Manual filter backwards compatibility fix (vertical/interlace)
+  * Fix fast mode vsync counting and mode change detection
+  * AROMS ROM updated
+  * Workaround for relative path "fixed" built-in AROS ROM path
+  * Rebase on WinUAE 6.0.4 Beta 13
+  * Fix warpboot_delay config file load
+  * Debugger command line ';' split
+  * Initialize debugger when called from debug_parser
+  * One more manual filter backwards compatibility fix
+  * Fix initial PAL/NTSC display variables, detect also single line VB changes if not interlace mode.
+  * Fix native vsync counting when RTG mode is active
+  * Reimplement emulation of copper bugs (was not yet added to 6.1 chipset rewrite)
+  * Include calculated horizontal and vertical in log message
+  * Fix screenshot positioning in normal overscan mode
+  * Check horizontal doubling every frame, to detect change even if no Denise registers are modifed.
+  * Debugger updates
+  * Change A2410 VRAM to 1M (Other 1M is for programs and overlay only),, fixes forced hardreset when doing soft reset.
+  * Rebase on WinUAE 6.0.4 Beta 14
+  * unix: enable special monitor emulation
+  * unix: enable uaenative.library
+  * build: share feature macros between winuae_core and Qt frontend
+  * unix: enable Lua scripting
+  * od-unix: track Picasso refresh rate
+  * od-unix: wire state-file controls to runtime
+  * unix: fix kickstart ROM persistence and list ROMs by name
+  * unix: clear RAM sizes set to "None" in launcher config
+  * unix: reset uaegfx board state on machine reset
+  * unix: apply the full launcher config on start and reset
+  * unix: implement quickstart ROM selection
+  * unix: reset launcher UI to defaults before loading a config
+  * qt: provide prefs adapter test stubs
+  * unix: render LaserDisc text overlays
+  * unix: fix TCP serial 8-bit framing
+  * unix: process pending input actions while paused
+  * od-unix: add Qt debugger state pane
+  * od-unix: apply recursive ROM scan setting
+  * unix: open the Qt debugger by default
+  * od-unix: mirror Windows ROM scan depth handling
+  * unix: keep debugger windows responsive
+  * Fix RTG transparent blits (BlitRectTransparent)
+  * Fix BlitRectTransparent RenderInfo register and install its BoardInfo callback
+  * Fix quoted argument splitting in the debugger command parser
+  * Fix zero random FPU divisor in cputest fpu_random
+  * Include demux hook 40 in the obsolete-hook guard
+  * Keep long access for 24-bit transparent blits, special-case the last pixel
+  * Clear conflict2 when recycling RGA slots
+  * Apply suffix-based AROS detection to the MAPROM guard
+  * Compare against the actual positive int32 boundary
+  * Mask unused pixel bits when matching the transparency key
+  * Resume immediate blits when DMA is re-enabled
+  * Print the exclusive end of the searched range
+  * Serialize the second RGA conflict pointer
+  * Detect overlap on zero-pitch repeated lines in transparent blits
+  * Revert "Serialize the second RGA conflict pointer"
+  * Fix serial port stuck receive interrupt
+  * Fix AGA superhires 1 pixel offset borderblanking background color stripe
+  * Fix JIT + 80-bit FPU mode
+  * When selecting MIDI device, try to match name/id first before falling back to device index.
+    Add logging. Do not allocate MIDI IN partially if allocation fails.
+  * Audio DSR (reset pointer) always also generates DMA request. Check only DMA request when
+    parsing DMAL in Agnus side.
+  * Fix short/long field selection when calculating sound rate.
+  * tools: add portable Ubuntu AppImage build
+  * appimage: bundle Wayland decoration runtime
+  * jit: preserve ARM64 PC state without a direct memory mapping
+  * build: bundle external floppy-drive sounds
+  * od-unix: enable CAPS IPF image support
+  * od-unix: protect ROM banks with page-aligned allocations
+  * od-unix: restore missing floppy recovery dialog
+  * qt: expose external floppy-drive sound sets
+  * Fix bitplane and sprite DMA memwatch breakpoints
+  * joyportdefault config file option, selects default keyboard layout or none when selected game
+    controller is removed
+  * Rebase on WinUAE 6.0.4 Beta 15
+  * unix: add FloppyBridge real drive support
+  * unix: enable Epson printer emulation
+  * od-unix: enable video grab backend
+  * od-unix: add ffmpeg video grab support
+  * bugfix(floppybridge): add manual floppybridge build with specified source and output settings
+    also update the pkgver to the current short commit id
+  * 68030 MMU: MOVES must use the _state accessors in the CE table too
+  * 68030 data cache: burst fill translates with the access's function code
+  * Fix UHRES, emulate undocumented UHRES write mode.
+  * Fix non-CE mode approximate blitter speed
+  * Sync Unix beta version
+  * Fix Unix port follow-up regressions
+  * sana2: don't let an unread packet hold up the receive queue
+  * sana2: accept multicast frames the guest registered
+  * sana2: give transmit its own scratch buffer
+  * cpu: 68030 MMU — a deferred prefetch fault is taken when the word is consumed
+  * cpu: 68030 MMU — undo address register fixups when a prefetch fault restarts the instruction
+  * cpu: 68030 MMU — a frame $A RTE leaves the next opcode in IRC before replaying the write
+  * WIP DMAL shifter cycle-accurate emulation
+  * Make sure drawing is done and surface is unlocked before switching modes
+  * WIP DMAL shifter cycle-accurate emulation part 2
+  * Latch UHRES DMA reads into the chipset bus
+  * cputestgen: fix crashes and invalid header writes
+  * Restore fullscreen mode only if configuted mode is still fullscreen.
+  * Make sure Denise side thread is idle
+  * Emulate previously unknown copper cycle allocation special case
+  * DMAL cycle allocation update.
+  * Copper DMACON on/off delay fix
+  * Trigger no signal state if scanline length changes +-2 or more
+  * Update emulator internal vsync generation
+  * Rebase on WinUAE 6.0.4 Beta 16
+  * Fix A1000 EHB Agnus/Denise model selection
+  * Undocumented OCS Denise Burst BPL1DAT access behavior improved
+  * Detect too large vertical sync. Require multiple horizontal changes before triggering resync.
+  * 68040/68060 MMU: debug memory reads select instruction or data space by FC bit 1
+  * od-unix: mirror WINUAEBETA 16 from win32.h
+  * 68030 MMU: split misaligned MOVES accesses when the data cache is off
+  * 68030 MMU: regenerate cpuemu_35.cpp for the MOVES _state accessors
+  * od-unix: a reset must not free the UAE Boot ROM
+  * 68030 MMU: without data cache emulation, retried accesses go to memory
+  * A2065/Ariadne: a receive buffer error doesn't stop the receiver
+  * version: consolidate version metadata in a shared header
+  * debug_safe_addr(): restore regs.s when the MMU translation faults
+  * ARM JIT: handle shift counts 32-63 in register shifts
+  * Fix horizontal centering offset calculation
+  * Undo the line's centering shift when latching the pixel origin
+  * unix: reuse cached FFmpeg frames for repeated requests
+  * unix: honor gfx_vsync and disable vsync during warp mode
+  * unix: preserve per-frame vsync and reset backend state
+  * od-unix: initialize shared memory slots once at startup
+  * od-unix: preserve loaded ROM allocations across resets
+  * unix: use shared version metadata in builds and packaging
+  * Default to WASAPI if all sound drivers are disabled.
+  * Check also denise_spr_nr_armed before unnecessarily calling select_lts
+  * Relax display start positiong restrictions
+  * ENABLE_MULTITHREADED_DENISE was accidentally cleared
+  * cmake: allow separately packaged QEMU-UAE plugins
+  * rtg: Correct planar minterms and guest-order pixel masks
+  * rtg: Handle overlapping, masked and transparent rectangle blits
+  * rtg: Route legacy uaelib drawing and sprite hooks
+  * rtg: Implement split-screen scanout on Unix
+  * rtg: Add P96 memory-window overlays on Unix
+  * IDE: order the ide thread's interrupt handoff
+  * Removed obsolete CHM help. Fixed links for new help site redirection
+  * Keep demuxing genlock audio on repeated FFmpeg frame requests
+  * Fix RTG BLIT_SWAP pixel width and masked BLIT_NOTSRC
+  * Fall back to the interpreter for FMOVEM EAs the ARM JIT cannot compile
+  * Fix word/byte PCI config space reads reading from non-existing board.
+  * Fixed BlitRectTransparent parameters. Only SRC ROP is needed for transparent blits.
+  * ci: add fork-only Unix package workflows
+  * filesys: move open file keys to the renamed object
+  * bsdsock_unix: allocate at least an int for socket options
+  * od-unix: seed Qt launcher from default.uae at startup
+  * cmake: name the Unix binary winuae
+  * od-unix: match Windows GUI button semantics in runtime (F12) UI
+  * od-unix: persist host settings in winuae.ini
+  * od-unix: fix config values lost in the Qt launcher round trip
+  * od-unix: ship starter filter presets
+  * cmake: probe for a system 7-Zip/LZMA SDK before fetching
+  * cfgfile: handle missing command line option values
+  * od-unix: enable threaded CPU support
+  * od-unix: show controller-backed hardfiles like Windows
+  * filesys: handle OS4 examinedata fallback packets
+  * prowizard: update integrated ripper to 1.70a
+  * prowizard: fix GnuPlayer sample buffer size
+  * Fix ModeInfo PixelClock calculation
+  * Vortex ATonce plus merge
+  * Fix compilation
+  * Ariadne 2 EEPROM stored MAC is byteswapped
+  * Emulate TDMD/DPOLL correctly (Fixes Linux Ariadne driver), add
+    full packet logging, option to disable mac replacement,  b8 fix.
+  * Fix byteswapping (Ariadne II and X-Surf Linux drivers work), add
+    full packet logging.
+  * RTG mode active + invalid/no sync chipset mode: show RTG state
+    in status bar.
+  * Support RTG integer scaling 1/x Filter panel option.
+  * ppc: flush QEMU JIT after 68k cache changes
+  * device_add_main_thread_callback() receive buffer check
+  * Change ROM selection to checkbox
+  * Print to file
+  * Write to extended ADF fix long/short track support
+  * Rebase on WinUAE 6.0.4 Beta 9
+  * slirp: harden restart and DNS handling
+  * a2065: drop frames that cannot fit receive ring
+  * od-unix: mirror Windows GUI option gating in Qt launcher
+  * cmake: own the qemu-uae plugin provisioning
+  * od-unix: add Scale2x GLSL scaler to the shader pipeline
+  * packaging: add Arch Linux PKGBUILD
+  * od-unix: preserve Qt runtime config on restart
+  * build: require compatible FLAC for CHD
+  * package: detach stale WinUAE DMG mounts
+  * qt: restart from in-memory runtime config
+  * qt: preserve symlink paths from file pickers
+  * qt: select active CD image slot from mounts
+  * qt: stop adding uaescsimode on config save
+  * qt: preserve known expansion board options
+  * video: log Unix shader scaler mode
+  * cmake: build ATonce support on Unix
+  * qt: show beta version and build date in About
+  * packaging: build libmpeg2 into macOS deps for CD32 FMV
+  * cmake: expect the sibling qemu-uae plugin tree as ../qemu-uae
+  * qt: let Cmd+Q close the launcher on macOS
+  * a4091: fix 53C710 register and FIFO tests
+  * BPLCON0 ERSY set: disable syncs immediately also if fastest possible CPU
+    even if memory cycle-exact is set. KS 1.3 CPU delay loop in genlock
+    detection is too short if CPU is too fast.
+  * lsi53c710: reject illegal group-3 SCRIPTS opcodes
+  * a4091: emulate 53C710 SCSI loopback pins
+  * Fix SDMAC address space mirroring
+  * scsi: wait for queued DMA data
+  * scsi: match WD33C93 register behavior
+  * scsi: handle SDMAC access edge cases
+  * AGA bitplane and sprite storage and shift registers are now always full
+    64-bit to match real hardware behavior. Side-effects caused by FMODE
+    changes mid scanline are now accurately emulated.
+  * Add default configuration, adf etc paths to Windows file/directory dialogs.
+    If dialog is opened when CTRL key is pressed, ignore possible Paths panel
+    default path.
+  * Cleanup
+  * 16-bit to 64-bit AGA BPLxDAT/SPRxDAT conversion cleanup and FMODE=0 fix.
+    (both lower 16-bits are zerored)
+  * Small BlitTemplate inversion optimization
+  * Fix 24-bit BltTemplate + complement drawing mode
+  * 68030 MMU MMU030_REG_FIXUP possible fix when bus error handler exceptions
+    are stacked.
+  * Dynamic OSD led positioning (No more gaps in place of disabled leds)
+  * 68030 MMU MMU030_REG_FIXUP possible fix when bus error handler exceptions
+    are stacked for 030c path
+  * 68030 MMU fixes (Restore opcode, if RTE causes new bus error, new stack frame
+    would have stored wrong opcode, check correct variable for FMOVEM special case)
+  * Fix Retina (NCR77C32BLT)  transparent color expansion. Transparency masking
+    is after ROP calculation.
+  * S3 Trio line draw fix
+  * Rebase on WinUAE 6.0.4 Beta 10
+  * ci: add Unix package workflows
+  * od-unix: add Qt debugger state pane
+  * od-unix: enable CAPS IPF image support
+  * od-unix: protect ROMs without breaking ARM64 JIT
+  * od-unix: restore missing floppy recovery dialog
+  * od-unix: enable video grab backend
+  * od-unix: add ffmpeg video grab support
+  * ci: build FFmpeg video grab
+  * od-unix: wire state-file controls to runtime
+  * tools: add portable Ubuntu AppImage build
+  * ci: add portable Ubuntu AppImage build
+  * unix: add FloppyBridge real drive support
+  * ci: verify AppImage FloppyBridge payload
+  * unix: enable special monitor emulation
+  * unix: enable uaenative.library
+  * unix: enable Epson printer emulation
+  * unix: enable Lua scripting
+  * unix: render LaserDisc text overlays
+  * unix: include C string declarations for FloppyBridge
+  * lua: Preserve Windows library linkage
+  * appimage: Bundle Wayland decoration runtime
+  * ci: Rebuild and verify decorated AppImage
+  * floppybridge: Fix Linux DrawBridge baud setup
+  * build: bundle external floppy-drive sounds
+  * ci: verify bundled floppy-drive sounds
+  * qt: expose external floppy-drive sound sets
+  * unix: open the Qt debugger by default
+  * unix: keep debugger windows responsive
+  * unix: fix kickstart ROM persistence and list ROMs by name
+  * unix: clear RAM sizes set to "None" in launcher config
+  * unix: reset uaegfx board state on machine reset
+  * unix: apply the full launcher config on start and reset
+  * unix: implement quickstart ROM selection
+  * unix: reset launcher UI to defaults before loading a config
+  * od-unix: update mirrored beta version
+  * qt: provide prefs adapter test stubs
+  * build: update bundled dependencies
+  * unix: fix TCP serial 8-bit framing
+- Add lua54-devel to BuildRequires
+- Add pkgconfig(freetype2) to BuildRequires
+- Pass -DWINUAE_UNIX_BUNDLE_DRIVE_SOUNDS=OFF to %cmake
+- Pass -DWINUAE_UNIX_WITH_FLOPPYBRIDGE=OFF to %cmake
+- Pass -DWINUAE_UNIX_BUILD_FLOPPYBRIDGE_PLUGIN=OFF to %cmake
+
+-------------------------------------------------------------------
+Fri Jun 19 07:30:22 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to version 0.0.0+20260617_05229402
+  * clipboard: expose host text polling hook
+  * target: add startup and plugin hooks
+  * od-unix: add platform support layer
+  * od-unix: add SDL runtime backend
+  * od-unix: add Qt configuration frontend
+  * od-unix: add RTG and capture backends
+  * od-unix: add storage and media backends
+  * od-unix: add host device backends
+  * od-unix: add desktop metadata
+  * tools: add Unix smoke tests
+  * tools: add macOS packaging helpers
+  * tools: add package dependency helpers
+  * clipboard: expose host text polling hook
+  * slirp: harden restart and DNS handling
+  * target: add startup and plugin hooks
+  * od-unix: add platform support layer
+  * od-unix: add SDL runtime backend
+  * od-unix: add Qt configuration frontend
+  * od-unix: add RTG and capture backends
+  * od-unix: add storage and media backends
+  * od-unix: add host device backends
+  * od-unix: add desktop metadata
+  * tools: add Unix smoke tests
+  * tools: add macOS packaging helpers
+  * tools: add package dependency helpers
+  * configs: add Unix example configurations
+  * docs: add Unix parity notes
+  * packaging: add Debian install hooks
+  * cmake: add Unix build wiring
+  * ci: add Unix package workflows
+  * target: share WinUAE build date with Unix
+  * bsdsocket: preserve Unix trap context for host calls
+  * a2065: drop frames that cannot fit receive ring
+  * od-unix: mirror Windows GUI option gating in Qt launcher
+  * od-unix: seed Qt launcher from default.uae at startup
+  * cmake: name the Unix binary winuae
+  * od-unix: match Windows GUI button semantics in runtime (F12) UI
+  * cmake: own the qemu-uae plugin provisioning
+  * cmake: do not rerun the qemu-uae builder once the plugin exists
+  * od-unix: persist host settings in winuae.ini
+  * od-unix: fix config values lost in the Qt launcher round trip
+  * od-unix: mirror Windows display page gating
+  * od-unix: ship starter filter presets
+  * cmake: probe for a system 7-Zip/LZMA SDK before fetching
+  * od-unix: add Scale2x GLSL scaler to the shader pipeline
+  * docs: add Unix parity notes
+  * packaging: add Debian install hooks
+  * cmake: add Unix build wiring
+  * target: share WinUAE build date with Unix
+  * bsdsocket: preserve Unix trap context for host calls
+  * Add queue for functions that must be called from main thread
+  * Fix UAESND frame sizing and mono panning
+  * Add UAESND capture ABI support
+  * Harden UAESND capture diagnostics
+  * "Internal CCK counter changed to 64-bit" didn't update counter
+    variable to 64-bit.
+  * slirp: harden restart and DNS handling
+  * ci: add Unix package workflows
+  * a2065: drop frames that cannot fit receive ring
+  * od-unix: mirror Windows GUI option gating in Qt launcher
+  * od-unix: seed Qt launcher from default.uae at startup
+  * cmake: name the Unix binary winuae
+  * od-unix: match Windows GUI button semantics in runtime (F12) UI
+  * cmake: own the qemu-uae plugin provisioning
+  * od-unix: persist host settings in winuae.ini
+  * od-unix: fix config values lost in the Qt launcher round trip
+  * od-unix: ship starter filter presets
+  * cmake: probe for a system 7-Zip/LZMA SDK before fetching
+  * od-unix: add Scale2x GLSL scaler to the shader pipeline
+  * cfgfile: handle missing command line option values
+  * od-unix: enable threaded CPU support
+  * od-unix: show controller-backed hardfiles like Windows
+  * packaging: add Arch Linux PKGBUILD
+  * prowizard: update integrated ripper to 1.70a
+  * prowizard: fix GnuPlayer sample buffer size
+- Drop lzma-sdk-devel from BuildRequires
+
+-------------------------------------------------------------------
+Sat Jun 13 09:37:05 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to version 0.0.0+20260612_e8612c4e
+  * ethernet: defer NIC receive injection to hsync
+  * prowizard: avoid duplicate htonl and _cdecl definitions
+  * prowizard: use C++ linkage for host callbacks
+  * Removed #ifdef __cplusplus
+  * Removed remaining ARM64EC project file blocks
+  * A1060 2.07 BIOS added to ROM scanner
+  * jit: split x86 compiler files into platform directory
+  * jit: add ARM host mapping hooks
+  * Merge Amiberry JIT ARM64 changes
+  * Fix UAESND stream volume handling
+  * Rebase on WinUAE 6.0.4 Beta 8
+  * Fix AMD LANCE chip ID byteswap
+  * clipboard: expose host text polling hook
+  * slirp: harden restart and DNS handling
+  * target: add startup and plugin hooks
+  * od-unix: add platform support layer
+  * od-unix: add SDL runtime backend
+  * od-unix: add Qt configuration frontend
+  * od-unix: add RTG and capture backends
+  * od-unix: add storage and media backends
+  * od-unix: add host device backends
+  * od-unix: add desktop metadata
+  * tools: add Unix smoke tests
+  * tools: add macOS packaging helpers
+  * tools: add package dependency helpers
+  * configs: add Unix example configurations
+  * docs: add Unix parity notes
+  * packaging: add Debian install hooks
+  * cmake: add Unix build wiring
+  * ci: add Unix package workflows
+  * target: share WinUAE build date with Unix
+  * bsdsocket: preserve Unix trap context for host calls
+  * a2065: drop frames that cannot fit receive ring
+  * od-unix: mirror Windows GUI option gating in Qt launcher
+  * od-unix: seed Qt launcher from default.uae at startup
+  * cmake: name the Unix binary winuae
+  * od-unix: match Windows GUI button semantics in runtime (F12) UI
+  * cmake: own the qemu-uae plugin provisioning
+  * cmake: do not rerun the qemu-uae builder once the plugin exists
+  * od-unix: persist host settings in winuae.ini
+  * od-unix: fix config values lost in the Qt launcher round trip
+  * od-unix: mirror Windows display page gating
+  * od-unix: ship starter filter presets
+  * cmake: probe for a system 7-Zip/LZMA SDK before fetching
+  * od-unix: add Scale2x GLSL scaler to the shader pipeline
+- Drop EXPANSION_CARD_PARITY.md from %docs section, removed upstream
+- Drop UNIX_RUNTIME_PARITY.md from %docs section, removed upstream
+- Pass -DWINUAE_UNIX_WITH_PPC_QEMU=OFF to %cmake
+- Rename winuae_unix to winuae in %install section
+
+-------------------------------------------------------------------
+Sat Jun  6 08:15:57 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Initial import of WinUAE 0.0.0+20260604_709ccbbf
