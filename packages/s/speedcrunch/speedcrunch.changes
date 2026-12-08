@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Mon Dec  7 19:08:13 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Update to 1.2.0
+  * https://github.com/heldercorreia/speedcrunch/releases/tag/v1.2.0
+  Highlights
+  * SpeedCrunch starts much faster on Windows, even with many
+    saved tabs.
+  * Set your own keyboard shortcuts for common actions.
+  * Change the app's look in one step with the Classic, Modern,
+    and Hybrid presets.
+  * Choose what happens when you launch SpeedCrunch while it's
+    already running. Bring an open window forward, open
+    a new window, or add a tab.
+  * Find answers to common questions in the new FAQ.
+
+-------------------------------------------------------------------
 Fri Oct 23 14:55:52 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to 1.1.0

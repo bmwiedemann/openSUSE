@@ -17,7 +17,7 @@
 
 
 Name:           speedcrunch
-Version:        1.1.0
+Version:        1.2.0
 Release:        0
 Summary:        Calculator with history display, keyboard-oriented
 License:        GPL-2.0-or-later
@@ -41,7 +41,8 @@ scrollable display.
 
 %build
 cd src
-%cmake_qt6
+%cmake_qt6 \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON
 
 %qt6_build
 cd ..
