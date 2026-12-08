@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec  3 13:50:45 UTC 2026 - Cor Blom <cornelis@solcon.nl>
+
+- Update Requires because of changes in PyQt6 packaging
+  (boo#1289131)
+
+-------------------------------------------------------------------
 Sun Jun 28 21:33:00 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 4.0.7:

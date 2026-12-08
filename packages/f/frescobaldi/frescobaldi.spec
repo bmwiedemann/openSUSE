@@ -41,11 +41,11 @@ BuildRequires:  fdupes
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  python-rpm-macros
 BuildRequires:  update-desktop-files
+Requires:       %mypython-PyQt6-Pdf
+Requires:       %mypython-PyQt6-WebEngine
 Requires:       %mypython-PyQt6-sip
 Requires:       %mypython-ly
 Requires:       %mypython-qpageview >= 1.0.0
-Requires:       %mypython-qt6
-Requires:       %mypython-qtwebengine-qt6
 Requires:       lilypond
 Recommends:     %mypython-pycups
 Recommends:     libportmidi2
