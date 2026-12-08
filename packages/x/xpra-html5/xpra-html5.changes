@@ -1,4 +1,74 @@
 -------------------------------------------------------------------
+Tue Dec 01 17:43:58 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
+
+- Update to version 22.1:
+  * bump version + update the release notes
+  * send the display name requested in the session namespace
+  * honour the 'rgb_format' pixel option
+  * lz4.decode: use the compressed data length as source length
+  * this is the new LTS branch that goes with xpra v7
+  * update dates
+  * cleaner layout
+  * the start command area needs more space
+  * when icon fails to load, use noicon.png
+  * not available for win32 or macos
+  * Fix Node 22 CI test invocation
+  * Keep audio capabilities in the asynchronous exchange
+  * fix submenu show/hide, start menu, and top toolbar
+  * skip delta frames quietly while waiting for a key frame
+  * start audio from the speaker button click
+  * paint scaled video frames over the whole window area
+  * don't wait forever for a decoded video frame
+  * #227 crop padded video frames before painting them on Safari
+  * enable offscreen decoding on Safari 26+
+  * add node unit tests to ci workflow
+  * Obfuscate credentials in logs by default with a source-only override
+  * Send the clipboard origin and always offer text as UTF8_STRING
+  * Show the server platform name from the modern platform capabilities
+  * update the release notes
+  * Document Xpra 7+ compatibility and manual validation results
+  * Preserve PNG clipboard bytes and request IDs in clipboard replies
+  * Detect inherited clipboard and connection APIs for modern capabilities
+  * Complete chunked downloads with optional transfer IDs and correct file metadata
+  * Decode floating point values in server information packets
+  * Advertise packet encoder lists and bound the initial hello size
+  * Negotiate asynchronous audio and modernize remaining protocol packets
+  * Migrate clipboard data, file transfer and printer capabilities
+  * Send modern keyboard and pointer events
+  * Use modern window, cursor and display packets and capabilities
+  * Require Xpra 7.0 or later and advertise the modern protocol
+  * generate uuids with the same length and format as the python client
+  * request the server features
+  * support the window border provided by the server
+  * remove RHEL 7 support
+  * release the Alt key which closes the window preview
+  * release all the keys still pressed when the page loses focus
+  * send the Menu key as `Menu`
+  * don't send browser keycodes as X11 keysyms
+  * expose the minimum protocol version in the hello
+  * remove the mpeg1 encoding and the jsmpeg decoder
+  * remove the muxed video encodings
+  * use the h264 high profile
+  * don't ask for h264 'fast-decode' tuning
+  * #425 release the buttons released outside the page area
+  * draw attention to the speaker icon when audio is available (#430)
+  * #231 offscreen decode worker: re-enable the scroll encoding
+  * #231 offscreen decode worker: paint scroll rectangles from a snapshot
+  * #231 offscreen decode worker: get the scroll vectors from the client options
+  * add support for the window resize counter
+  * simplify and remove some more horrid formatting
+  * oops: forgot to bump the version in the debian build scripts
+  * #426 honor the server's colour range for WebCodecs video
+  * version bump
+  * cleaner / simpler branching
+  * bump version and move changelog entries where they belong
+  * update the release notes
+  * keep using the legacy 'keymap-changed' packet for older servers, for now
+  * #424 support rencoding Map objects
+  * xpra 6.5 new prefix
+  * #420 use the new keyboard packet
+
+-------------------------------------------------------------------
 Wed Mar 18 13:48:07 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
 
 - Update to version 20:
