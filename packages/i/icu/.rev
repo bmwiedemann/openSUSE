@@ -793,4 +793,12 @@ Jan added the patch name of all changed patches.</comment>
     <comment>- Update to release 78.3</comment>
     <requestid>1340855</requestid>
   </revision>
+  <revision rev="99" vrev="1">
+    <srcmd5>3faab888917ff6c543ce5280d031bfa3</srcmd5>
+    <version>79.1</version>
+    <time>1796749797</time>
+    <user>anag_factory</user>
+    <comment>- Update to release 79.1</comment>
+    <requestid>1392219</requestid>
+  </revision>
 </revisionlist>

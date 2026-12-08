@@ -17,8 +17,8 @@
 
 
 # what icu thinks the package is
-%define amajor 78
-%define aversion 78.3
+%define amajor 79
+%define aversion 79.1
 # for the rare case that SUSE needs to workaround ABI breaks:
 %define sonum %amajor
 # like sonum, but with underscore
@@ -31,7 +31,7 @@
 %endif
 # icu-versioning.diff needs update for new Version too
 Name:           icu
-Version:        78.3
+Version:        79.1
 Release:        0
 Summary:        International Components for Unicode
 License:        Unicode-3.0
@@ -44,6 +44,7 @@ Source3:        https://github.com/unicode-org/icu/releases/download/release-%ve
 Source4:        https://github.com/unicode-org/icu/releases/download/release-%version/icu4c-%version-docs.zip.asc
 Source5:        %name.keyring
 Source100:      baselibs.conf
+Source101:      tzver.cpp
 Patch4:         icu-fix-install-mode-files.diff
 Patch6:         icu-error-reporting.diff
 Patch7:         icu-avoid-x87-excess-precision.diff
@@ -54,7 +55,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  pkg-config
 BuildRequires:  python3-base
 BuildRequires:  unzip
-Provides:       bundled(timezone) = 2026a
+Provides:       bundled(timezone-icu) = 2026e
 
 %description
 ICU is a set of C and C++ libraries that provide extensive Unicode and locale
@@ -136,9 +137,9 @@ This package contains the HTML documentation.
 
 # docs are special
 mkdir html
-pushd html/
+cd html/
 unzip %SOURCE3
-popd
+cd -
 
 %build
 cd source
@@ -152,7 +153,7 @@ export CFLAGS="$CXXFLAGS"
 	--with-data-packaging=archive
 %make_build VERBOSE=1
 # Build the other endianess, too.
-pushd data/
+cd data/
 %if %be_platform
 cp in/icudt%{amajor}l.dat out/
 %else
@@ -160,7 +161,7 @@ LD_LIBRARY_PATH="../lib:../stubdata:../tools/ctestfw:$LD_LIBRARY_PATH" \
 	../bin/icupkg -tb in/icudt%{amajor}l.dat out/icudt%{amajor}b.dat
 ! cmp in/icudt%{amajor}l.dat out/icudt%{amajor}b.dat
 %endif
-popd
+cd -
 
 %install
 b="%buildroot"
