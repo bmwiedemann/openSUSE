@@ -1,7 +1,7 @@
 #
 # spec file for package python-lhafile
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,13 +18,16 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-lhafile
-Version:        0.3.1
+Version:        0.4.1
 Release:        0
 Summary:        LHA archive support for Python
 License:        BSD-3-Clause
 Group:          Development/Languages/Python
 URL:            https://github.com/FrodeSolheim/python-lhafile/
-Source:         https://files.pythonhosted.org/packages/source/l/lhafile/lhafile-%{version}.tar.gz
+Source:         https://github.com/FrodeSolheim/python-lhafile/archive/refs/tags/v%{version}.tar.gz#/lhafile-%{version}.tar.gz
+## SECTION test requirements
+BuildRequires:  %{python_module pytest}
+## /SECTION
 BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
@@ -39,7 +42,7 @@ The interface is similar to the zipfile module in the regular
 Python distribution.
 
 %prep
-%setup -q -n lhafile-%{version}
+%autosetup
 
 %build
 export CFLAGS="%{optflags}"
@@ -48,6 +51,9 @@ export CFLAGS="%{optflags}"
 %install
 %pyproject_install
 %python_expand %fdupes %{buildroot}%{$python_sitearch}
+
+%check
+%pytest_arch
 
 %files %{python_files}
 %license COPYING.txt
