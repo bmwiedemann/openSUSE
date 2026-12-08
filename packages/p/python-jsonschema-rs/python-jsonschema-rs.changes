@@ -1,0 +1,7 @@
+-------------------------------------------------------------------
+Tue Dec  8 03:08:35 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Initial release of 0.64.1.
+- Add patch support-serde_json-1.0.155.patch:
+  * fix: Compilation error with the arbitrary-precision feature and
+    serde_json 1.0.155

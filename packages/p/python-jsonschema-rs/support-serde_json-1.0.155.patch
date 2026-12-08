@@ -1,0 +1,48 @@
+From 89241a599b1b4fd7253d0c22c4b2a9956f3c411b Mon Sep 17 00:00:00 2001
+From: Dmitry Dygalo <dmitry@dygalo.dev>
+Date: Sun, 6 Dec 2026 20:11:06 +0100
+Subject: [PATCH] fix: Compilation error with the arbitrary-precision feature
+ and serde_json 1.0.155
+
+---
+ CHANGELOG.md                                            | 1 +
+ crates/jsonschema-py/CHANGELOG.md                       | 1 +
+ crates/jsonschema-rb/CHANGELOG.md                       | 1 +
+ crates/jsonschema/src/canonical/ir/bound_cardinality.rs | 6 +++++-
+ crates/jsonschema/src/canonical/ir/bound_integer.rs     | 6 +++++-
+ 5 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/crates/jsonschema/src/canonical/ir/bound_cardinality.rs b/crates/jsonschema/src/canonical/ir/bound_cardinality.rs
+index 3bae80658..3d85c5e07 100644
+--- a/crates/jsonschema/src/canonical/ir/bound_cardinality.rs
++++ b/crates/jsonschema/src/canonical/ir/bound_cardinality.rs
+@@ -18,7 +18,11 @@ impl BoundCardinality {
+         {
+             match num_traits::ToPrimitive::to_u64(&self.0) {
+                 Some(value) => serde_json::Number::from(value),
+-                None => serde_json::Number::from_string_unchecked(self.0.to_string()),
++                None => self
++                    .0
++                    .to_string()
++                    .parse()
++                    .expect("an integer is a JSON number"),
+             }
+         }
+     }
+diff --git a/crates/jsonschema/src/canonical/ir/bound_integer.rs b/crates/jsonschema/src/canonical/ir/bound_integer.rs
+index 3df464e1e..acd764cd9 100644
+--- a/crates/jsonschema/src/canonical/ir/bound_integer.rs
++++ b/crates/jsonschema/src/canonical/ir/bound_integer.rs
+@@ -36,7 +36,11 @@ impl BoundInteger {
+         {
+             match num_traits::ToPrimitive::to_i64(&self.0) {
+                 Some(value) => serde_json::Number::from(value),
+-                None => serde_json::Number::from_string_unchecked(self.0.to_string()),
++                None => self
++                    .0
++                    .to_string()
++                    .parse()
++                    .expect("an integer is a JSON number"),
+             }
+         }
+     }
