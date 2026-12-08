@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 14:19:56 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Deselect db2/db4/model_class2/model_class4 (MappedAsDataclass) broken under SQLAlchemy 2.1+ (gh#pallets-eco/flask-sqlalchemy#1420).
+
+-------------------------------------------------------------------
 Fri Nov 15 13:23:23 UTC 2024 - Nico Krapp <nico.krapp@suse.com>
 
 - temporarily disable tests that are broken with SLQAlchemy 2.0.36
@@ -7,7 +12,7 @@ Fri Nov 15 13:23:23 UTC 2024 - Nico Krapp <nico.krapp@suse.com>
 -------------------------------------------------------------------
 Wed Oct 30 02:33:57 UTC 2024 - Steve Kowalik <steven.kowalik@suse.com>
 
-- Ignore ResourceWarning during pytest to avoid a Python 3.13 failure. 
+- Ignore ResourceWarning during pytest to avoid a Python 3.13 failure.
 
 -------------------------------------------------------------------
 Thu Feb  1 05:13:58 UTC 2024 - Steve Kowalik <steven.kowalik@suse.com>

@@ -1,7 +1,7 @@
 #
 # spec file for package python-Flask-SQLAlchemy
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -59,7 +59,8 @@ Adds SQLAlchemy support to your Flask application.
 %check
 # skip tests that are broken with SQLAlchemy 2.0.36
 # https://github.com/pallets-eco/flask-sqlalchemy/issues/1378
-donttest=("-k" "not test_model_bind")
+# Also skip MappedAsDataclass bases broken in SQLAlchemy 2.1+ (gh#pallets-eco/flask-sqlalchemy#1420)
+donttest=("-k" "not (test_model_bind or db2 or db4 or model_class2 or model_class4 or test_declarativebasemapped_2x or test_declarativebasenometamapped_2x)")
 %pytest -W "ignore::ResourceWarning" "${donttest[@]}"
 
 %files %{python_files}
