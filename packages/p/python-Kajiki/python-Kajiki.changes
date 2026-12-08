@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec  5 18:05:44 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Run %%pytest targeting tests/ directory to avoid docs/ doctests
+  that hardcode 64-bit sys.maxsize, allowing test suite to run and
+  pass on 32-bit builders for this noarch package.
+
+-------------------------------------------------------------------
 Tue Apr  7 21:34:55 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.0.2:

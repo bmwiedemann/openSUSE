@@ -66,10 +66,8 @@ other textual content for output generation on the web.)
 %python_uninstall_alternative kajiki
 
 %check
-# tests fail on 32-bit platform as they expect 64-bit int
-%ifnarch %arm32 %ix86 s390 ppc
-%pytest
-%endif
+# Only run unit tests; docs/ contains doctests hardcoding 64-bit maxint
+%pytest tests
 
 %files %{python_files}
 %python_alternative %{_bindir}/kajiki
