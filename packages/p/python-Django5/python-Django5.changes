@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Mon Dec  7 14:25:46 UTC 2026 - Markéta Machová <mmachova@suse.com>
+
+- Update to 5.2.20
+  * CVE-2026-124827: Server-side file-write via RasterField assignment
+    (bsc#1292901)
+  * CVE-2026-132092: Potential SQL injection in range and in lookups
+    (bsc#1292899)
+  * CVE-2026-115868: Potential cross-site scripting vulnerability in
+    truncatechars_html (bsc#1292897)
+  * CVE-2026-125673: Potential cache poisoning via dot segments in
+    request paths (bsc#1292898)
+  * CVE-2026-119642: Information leakage in admin changelist via “pk”
+    alias for OneToOneField (bsc#1292896)
+  * CVE-2026-127929: Information leakage in admin changelist via
+    reverse relations (bsc#1292900)
+  * CVE-2026-132809: Heap buffer overflow in OGRGeometry.wkb
+    (bsc#1292895)
+  * Fixed a regression in Django 5.2.19 where a RecursionError from a
+    GeoJSON value was not reraised as a ValidationError by the
+    GeometryField form field
+
+-------------------------------------------------------------------
 Mon Nov  9 13:40:15 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - Update to 5.2.19

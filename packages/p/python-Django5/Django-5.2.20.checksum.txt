@@ -1,0 +1,70 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+This file contains MD5, SHA1, and SHA256 checksums for the
+source-code tarball and wheel files of Django 5.2.20, released December 2, 2026.
+
+It also includes the commit hash of the release tag, identifying the exact
+source revision the artifacts were built from.
+
+To use this file, you will need a working install of PGP or other
+compatible public-key encryption software. You will also need to have
+the Django release manager's public key in your keyring. This key has
+the ID ``131403F4D16D8DC7`` and can be imported from GitHub, for example, if
+using the open-source GNU Privacy Guard implementation of PGP:
+
+    curl https://github.com/jacobtylerwalls.gpg | gpg --import -
+
+Once the key is imported, verify this file:
+
+    gpg --verify Django-5.2.20.checksum.txt
+
+Once you have verified this file, you can use normal MD5, SHA1, or SHA256
+checksumming applications to generate the checksums of the Django
+package and compare them to the checksums listed below.
+
+Release packages
+================
+
+https://www.djangoproject.com/download/5.2.20/tarball/
+https://www.djangoproject.com/download/5.2.20/wheel/
+
+MD5 checksums
+=============
+
+e866ee5b5b34aa26613aa1021589a2fe  django-5.2.20.tar.gz
+9c6bd7e50d7ad8bbb5b060cbf40d1811  django-5.2.20-py3-none-any.whl
+
+SHA1 checksums
+==============
+
+ed3267c268648d37d12e4bdc4d5bc39f428cd622  django-5.2.20.tar.gz
+d60174f96e8c9d0d1b377e820d06093e2506381a  django-5.2.20-py3-none-any.whl
+
+SHA256 checksums
+================
+
+37a2895b4039ad388ffc8fb62603aba497b0c2fe884eb40ead3e8ad7a3ccad57  django-5.2.20.tar.gz
+3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0  django-5.2.20-py3-none-any.whl
+
+Git tag
+=======
+
+The 5.2.20 tag points to commit 54df3f09f88092c5de84791051dbb421fce5443c.
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAEBCAA5FiEEU9RpQuAGoqPu3IvIExQD9NFtjccFAmsQBe8bFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMCwzAAoJEBMUA/TRbY3HM8YP/its+evkhPKgbbtwiY1w
+6zoPGOSIjSckzdZR2ooS59EFa76GHabqKcKpLZyUjW/qNx/REj4No28+zjSpIB45
+pYyQ2oaHaisb3mzXQMlIIHnXuHjtnNXolBepTqHYmUPxdHtYfhkoqqUUdCI/D+u/
+YLkOjgVVsQH/L6JWpeZJ/Ra11x6vN+ajsRYJCZ8IxF1QMVrlBy1UbceDbVyGVBuF
+9Wp10suyetw7rZ2Ukda4xcc/R1SGZXyrYUPaG6njdfAH5ctqjsLZECtx9/pXr9o2
+SSziemyrriXalYU/4I2UIrFK8bVfkdhkeCfq0+mjuahVjcekgdFyMkHF5FhsRfBM
+zkwVjK5VDu3LXN5AZHWCxCRkbNtTWy7hlBGOt6lfydyIKmqnOba1+1/OvRvLbtqK
+S7KgU7le/N0++hx4KDlxBLriN6nFsH/sQVnvWX6IHaz9I2jv0jQv536jLBLwSsqj
+IujHqU9/GoreuM5aegtil4QyigT1ONiqqRxJqJKLEdavPQi8dd4NxvFvYS4y3+Po
+I/zygiglvbLL/R+yLqxzetmyJKQqgLq7zdrBBMM4rGn3lnUMq7Q8qIuWpg3gBpf0
+ZIV+f2ZyFQXQQ+UxOllffvwRQCz7+mWbGQRrIjkvBU1LEXG3vOvkG9WGVOyK6aM4
+79hqab1b9hnOT3nYdhkkv4+G
+=gnVI
+-----END PGP SIGNATURE-----
