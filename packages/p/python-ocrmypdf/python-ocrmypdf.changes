@@ -1,4 +1,54 @@
 -------------------------------------------------------------------
+Mon Dec  7 19:11:54 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Removed unused packages from Requires:
+  * python-deprecation >= 2.1.0
+  * python-reportlab >= 3.6.8
+
+-------------------------------------------------------------------
+Sun Dec 06 08:18:57 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 17.15.1:
+  * pypdfium: keep to the scan's grid only when its pixels are
+    square to 0.2%.
+  * pypdfium: render 1-bit pages without smoothing or dithering.
+  * RapidOCR: also split tall boxes over table columns that it
+    could not read.
+  * Release notes: RapidOCR reads narrow table columns upright.
+  * RapidOCR: split tall boxes over columns of short table cells
+    into rows.
+- Update to version 17.15.0:
+  * RapidOCR: a single character is never a vertical line.
+  * RapidOCR: keep scanned table rules' blurred edges out of a
+    cell's ink.
+  * RapidOCR: fit a wide table row's slope to its cells.
+  * RapidOCR: keep every text region on dense pages.
+  * RapidOCR: keep row fit robust to wide cells, misread case,
+    struck text.
+  * RapidOCR: fit table rows to one geometry.
+  * Fix pypdfium cutting pages cropped in one dimension.
+  * Draw form fields when rasterizing and converting to PDF/A.
+  * Drop the runtime patch of fpdf2.
+  * Fix errors hidden during detailed page analysis.
+  * Analyze text in Symbol and ZapfDingbats fonts.
+  * Stop replacing pdfminer.six's font classes.
+  * Resolve input, output and sidecar targets with IOTarget.
+  * Warn instead of failing when explicit PDF/A would remove a form.
+  * Fail when --pages names no page that exists.
+  * fix: keep form fields when PDF/A conversion would drop them.
+  * fix: allow --sidecar to stdout when reading input from stdin.
+- Update to version 17.14.2:
+  * Shrink large pages with a Lanczos filter before RapidOCR.
+  * OCR vector-only pages instead of skipping them under image
+    preprocessing.
+  * Add a resource PDF that keeps an explicit destination array.
+  * Keep links whose /D is an explicit destination array.
+- Update to version 17.14.1:
+  * Stub engine creation in RapidOCR download environment test.
+  * Let RapidOCR models be kept in a chosen directory.
+  * Warn when --pages names pages beyond the end of the document.
+
+-------------------------------------------------------------------
 Mon Nov  9 10:13:12 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 17.14.0:

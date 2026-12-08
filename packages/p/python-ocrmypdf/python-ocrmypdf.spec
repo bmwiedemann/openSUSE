@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-ocrmypdf
-Version:        17.14.0
+Version:        17.15.1
 Release:        0
 Summary:        OCRmyPDF adds an OCR text layer to scanned PDF files
 License:        MPL-2.0
@@ -27,7 +27,6 @@ URL:            https://github.com/ocrmypdf/OCRmyPDF
 Source:         OCRmyPDF-%{version}.tar.xz
 BuildRequires:  %{python_module Pillow >= 12}
 BuildRequires:  %{python_module base >= 3.10}
-BuildRequires:  %{python_module deprecation >= 2.1.0}
 BuildRequires:  %{python_module hatch_vcs}
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module img2pdf >= 0.5}
@@ -47,7 +46,6 @@ BuildRequires:  python-rpm-macros
 # upstream use Requires:  ghostscript >= 10.01.2
 Requires:       ghostscript >= 9.55
 Requires:       python-Pillow >= 10.0.1
-Requires:       python-deprecation >= 2.1.0
 Requires:       python-fpdf2 >= 2.8.0
 Requires:       python-img2pdf >= 0.5
 Requires:       python-packaging >= 20
@@ -55,7 +53,6 @@ Requires:       python-pdfminer.six >= 20220319
 Requires:       python-pikepdf >= 10.0.0
 Requires:       python-pluggy >= 1
 Requires:       python-pydantic >= 2.11.9
-Requires:       python-reportlab >= 3.6.8
 Requires:       python-rich >= 13
 Requires:       python-typing_extensions >= 4.15.0
 Requires:       python-uharfbuzz >= 0.53.2
