@@ -24,12 +24,27 @@ echo "Configure image: [$kiwi_iname]..."
 #======================================
 # Setup baseproduct link
 #--------------------------------------
-suseSetupProduct
+### 20261130, smb
+# DEPRECATED: suseSetupProduct() is obsolete
+# [
+# The SUSE specific baseproduct link is setup by the
+# installation of the respective release package.
+# ]
+#####
+#suseSetupProduct
 
 #======================================
 # Import repositories' keys
 #--------------------------------------
-suseImportBuildKey
+### 20261130, smb
+# DEPRECATED: suseImportBuildKey() is obsolete
+# [
+# Signing keys are imported into the image by kiwi.
+# Use the <signing key="..."/> element of the
+# repository source or the --signing-key option
+# ]
+#####
+#suseImportBuildKey
 
 #======================================
 # Add repos from control.xml
