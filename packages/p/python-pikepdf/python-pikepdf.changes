@@ -1,4 +1,43 @@
 -------------------------------------------------------------------
+Sun Dec  6 08:25:49 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 10.18.4
+  * Fixed a ValueError when reading an outline (bookmarks) with an
+    item that has both /Dest and /A, which the PDF specification
+    does not allow. By default, Pdf.open_outline() now uses /Dest,
+    ignores /A with a warning, and keeps the stored /A unless the
+    item's destination is changed, since viewers disagree on which
+    entry wins. Passing strict=True raises OutlineStructureError
+    instead.
+  * Editing metadata with {meth}pikepdf.Pdf.open_metadata on a PDF
+    that has a Document Info dictionary but no XMP metadata no
+    longer deletes the Document Info entries that were not edited,
+    such as /Creator and /CreationDate.  XMP is now filled from
+    Document Info when the with block is entered.  {issue}760
+  * {attr}pikepdf.form.TextField.max_length now finds an inherited
+    /MaxLen past null entries, and reads a real /MaxLen as an
+    integer. A /MaxLen that is negative or not a number now
+    raises ValueError or TypeError when the field is filled, unless
+    the form was opened with ignore_max_length=True.  The extended
+    appearance generator requires /MaxLen on combed fields, draws
+    no more characters than there are cells, and draws nothing in a
+    zero-length comb. {issue}748
+  * {attr}pikepdf.PdfImage.colorspace now returns /Separation for
+    an image in a /Separation colour space, or an /Indexed one based
+    on it, as it returns /DeviceN for /DeviceN. Previously it raised
+    NotImplementedError, although {attr}pikepdf.PdfImage.mode was
+    already 'Separation'.
+  * Images in /Separation and /DeviceN colour spaces now get the
+    default /Decode arrays given by ISO 32000-2 Table 88 instead of
+    raising NotImplementedError.
+  * Fixed a rare crash, or a wrong value, when reading an item of a
+    list or mapping of PDF objects, such as the operands that
+    {func}pikepdf.parse_content_stream returns or the mapping that
+    {meth}pikepdf.Page.get_images returns, while another thread or a
+    finalizer changed the same list or mapping. pikepdf now copies
+    the item before it does anything that could let other code run.
+
+-------------------------------------------------------------------
 Fri Nov 27 08:35:12 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 10.18.3
