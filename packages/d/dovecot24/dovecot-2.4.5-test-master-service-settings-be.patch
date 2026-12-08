@@ -1,0 +1,45 @@
+From: Noah Meyerhans <noahm@debian.org>
+Subject: Work around test failure on big-endian architectures (adapted)
+
+The manually constructed test input lays out differently on big endian,
+so two cases fail with a different parser error than expected. This is
+the Debian workaround:
+https://salsa.debian.org/debian/dovecot/-/raw/master/debian/patches/work-around-test-failure-on-big-endian-architectures.patch
+Thread: https://dovecot.org/mailman3/archives/list/dovecot@dovecot.org/message/FZBVU55TK5332SMZSSDNWIVJCWGUAJQS/
+This is not a permanent fix. Unlike Debian, only the big endian build
+drops the two cases.
+
+--- a/src/lib-master/test-master-service-settings.c
++++ b/src/lib-master/test-master-service-settings.c
+@@ -171,6 +171,7 @@
+ 	       "\x00\x00\x00"),
+ 	  "Area too small when reading uint of 'settings count'" },
+ 
++#ifndef WORDS_BIGENDIAN /* offset depends on CPU endianness; see upstream bug */
+ 	/* settings keys are truncated */
+ 	{ DATA("DOVECOT-CONFIG\t1.0\n"
+ 	       NUM64("\x2C") // full size
+@@ -187,6 +188,7 @@
+ 	       "N\x00" // block name
+ 	       NUM32("\x01")), // settings count
+ 	  "'setting key' points outside area" },
++#endif
+ 
+ 	/* filter count is truncated */
+ 	{ DATA("DOVECOT-CONFIG\t1.0\n"
+@@ -227,6 +229,7 @@
+ 	       "\x00\x00\x00\x00\x00\x00\x00"), // filter settings size
+ 	  "Area too small when reading size of 'filter settings size'" },
+ 
++#ifndef WORDS_BIGENDIAN /* offset depends on CPU endianness; see upstream bug */
+ 	/* filter settings is truncated */
+ 	{ DATA("DOVECOT-CONFIG\t1.0\n"
+ 	       NUM64("\x3A") // full size
+@@ -246,6 +249,7 @@
+ 	       NUM32("\x01") // filter count
+ 	       NUM64("\x10")), // filter settings size
+ 	  "'filter settings size' points outside area" },
++#endif
+ 	/* filter error is missing */
+ 	{ DATA("DOVECOT-CONFIG\t1.0\n"
+ 	       NUM64("\x47") // full size

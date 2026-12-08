@@ -256,4 +256,34 @@ bugowner: varkoly</comment>
   restore the man pages</comment>
     <requestid>1374494</requestid>
   </revision>
+  <revision rev="21" vrev="3">
+    <srcmd5>2fbdfe5d1d88a5ad051694b10f883f36</srcmd5>
+    <version>2.4.5</version>
+    <time>1796749931</time>
+    <user>anag_factory</user>
+    <comment>- Build C++ code with -std=gnu++17: required by Xapian 2.0+ headers
+  which use std::string_view throughout the public API.
+
+- Enable the upstream tests by default and run make check for dovecot
+  and the pigeonhole testsuite. Add fixes from upstream, Fedora and
+  Debian for xxh64 hashing on big endian, the ostream multiplex
+  backpressure test, the 32bit fatal_array test and the signed 32bit
+  time_t limit. Skip test-imap-client-hibernate because its Unix
+  socket path exceeds the sockaddr_un limit in the OBS build
+  directory, and drop two binary config test cases on big endian.
+  Tests were turned off in June 2025 during the update for
+  bsc#1245075; the current 2.4.5 release passes them on x86_64 and
+  i586.
+  Add upstream patches:
+    dovecot-2.4.5-xxh64-endian.patch
+    dovecot-2.4.5-test-ostream-multiplex-pipe.patch
+    dovecot-2.4.5-test-array-32bit.patch
+    dovecot-2.4.5-test-master-service-settings-be.patch
+    dovecot-2.4.5-time-t-max-bits.patch
+
+  restore the man pages
+- make apparmor conditional more readable
+  argon password scheme. This is now no longer supported on sle12</comment>
+    <requestid>1403899</requestid>
+  </revision>
 </revisionlist>

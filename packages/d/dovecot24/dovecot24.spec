@@ -41,7 +41,7 @@
 %bcond_with apparmor
 %bcond_with textcat
 %endif
-%bcond_with run_tests
+%bcond_without run_tests
 
 %if 0%{?suse_version} < 1600
 %global force_gcc_version   15
@@ -62,12 +62,14 @@ Source4:        https://pigeonhole.dovecot.org/releases/%{dovecot_branch}/%{dove
 Source12:       dovecot24.keyring
 Source13:       dovecot-2.4.configfiles
 Source15:       dovecot.conf
-# PATCH-FIX-OPENSUSE - boo#932386
 Patch0:         dovecot-2.3.0-dont_use_etc_ssl_certs.patch
-# PATCH-FIX-OPENSUSE - use lua-dkjson instead of lua-json
 Patch1:         dovecot-2.4.0-lua_json.patch
-# PATCH-FIX-OPENSUSE
 Patch2:         dovecot-2.3.17-env_script_interpreter.patch
+Patch3:         dovecot-2.4.5-xxh64-endian.patch
+Patch4:         dovecot-2.4.5-test-ostream-multiplex-pipe.patch
+Patch5:         dovecot-2.4.5-test-array-32bit.patch
+Patch6:         dovecot-2.4.5-test-master-service-settings-be.patch
+Patch7:         dovecot-2.4.5-time-t-max-bits.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  bison
@@ -307,6 +309,7 @@ gzip -9v ChangeLog
 export CC="gcc-%{?force_gcc_version}"
 export CXX="g++-%{?force_gcc_version}"
 %endif
+export CXXFLAGS="%{optflags} -std=gnu++17"
 
 # export CFLAGS="%%{optflags} -Wno-sign-compare"
 # ./autogen.sh
@@ -359,7 +362,17 @@ popd
 
 %if %{with run_tests}
 %check
+# test-imap-client-hibernate cannot run here: its imap-hibernate Unix
+# socket path under the OBS build directory is longer than the 108 byte
+# sockaddr_un limit, so net_listen_unix() fails with ENAMETOOLONG.
+imap_make=src/imap/Makefile
+grep -q '^am__EXEEXT_1 = test-imap-client-hibernate' "$imap_make" || \
+	{ echo "test-imap-client-hibernate not in $imap_make"; exit 1; }
+sed -i 's/^am__EXEEXT_1 = .*/am__EXEEXT_1 =/' "$imap_make"
 %make_build check
+# The pigeonhole testsuite executes doveconf, which is not installed in
+# the build environment. Point it at the in-tree build.
+export DOVECONF_PATH="$PWD/src/config/doveconf"
 %make_build -C %{dovecot_pigeonhole_source_dir} test
 %endif
 

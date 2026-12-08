@@ -1,0 +1,46 @@
+From ede33afdbeef1f27b5da846a84e2e06c01fda455 Mon Sep 17 00:00:00 2001
+From: Aki Tuomi <aki.tuomi@open-xchange.com>
+Date: Mon, 12 Oct 2026 15:59:49 +0000
+Subject: [PATCH] build: Don't depend on removed TIME_T_SIGNED define in
+ gmtime_max
+
+The define was dropped, so 32-bit builds got TIME_T_MAX_BITS=32 instead
+of 31, which breaks time_max_safe_value() and with it time_add_secs()
+and time_sub_secs(). time_t is required to be signed, so always treat a
+32-bit one as 31 bits.
+
+The configure hunk is the same change applied to the generated
+configure script, because this package does not run autoreconf.
+
+Based-on-patch-by: Paul Howarth <paul@city-fan.org>
+---
+--- a/m4/gmtime_max.m4
++++ b/m4/gmtime_max.m4
+@@ -21,12 +21,10 @@
+              Let's just do the same as Cyrus folks and limit it to 40 bits. */
+           bits = 40;
+         }
+-        #ifdef TIME_T_SIGNED
+         if (bits == 32) {
+           /* Signed 32-bit time_t is essentially the same as unsigned 31-bit time_t */
+           bits = 31;
+         }
+-        #endif
+     
+         f = fopen("conftest.temp", "w");
+         if (f == NULL) {
+--- a/configure
++++ b/configure
+@@ -29089,12 +29089,10 @@
+              Let's just do the same as Cyrus folks and limit it to 40 bits. */
+           bits = 40;
+         }
+-        #ifdef TIME_T_SIGNED
+         if (bits == 32) {
+           /* Signed 32-bit time_t is essentially the same as unsigned 31-bit time_t */
+           bits = 31;
+         }
+-        #endif
+ 
+         f = fopen("conftest.temp", "w");
+         if (f == NULL) {

@@ -1,8 +1,34 @@
 -------------------------------------------------------------------
+Sun Dec  6 12:34:58 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Build C++ code with -std=gnu++17: required by Xapian 2.0+ headers
+  which use std::string_view throughout the public API.
+
+-------------------------------------------------------------------
+Sun Nov 22 22:08:53 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream tests by default and run make check for dovecot
+  and the pigeonhole testsuite. Add fixes from upstream, Fedora and
+  Debian for xxh64 hashing on big endian, the ostream multiplex
+  backpressure test, the 32bit fatal_array test and the signed 32bit
+  time_t limit. Skip test-imap-client-hibernate because its Unix
+  socket path exceeds the sockaddr_un limit in the OBS build
+  directory, and drop two binary config test cases on big endian.
+  Tests were turned off in June 2025 during the update for
+  bsc#1245075; the current 2.4.5 release passes them on x86_64 and
+  i586.
+  Add upstream patches:
+    dovecot-2.4.5-xxh64-endian.patch
+    dovecot-2.4.5-test-ostream-multiplex-pipe.patch
+    dovecot-2.4.5-test-array-32bit.patch
+    dovecot-2.4.5-test-master-service-settings-be.patch
+    dovecot-2.4.5-time-t-max-bits.patch
+
+-------------------------------------------------------------------
 Fri Aug 28 19:39:45 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Replace the dovecot pigeonhole tarballs with the new ones and
-  restore the man pages 
+  restore the man pages
 
 -------------------------------------------------------------------
 Fri Aug 28 12:04:17 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
@@ -632,7 +658,7 @@ Tue Dec 23 08:11:59 UTC 2025 - Marcus Rueckert <mrueckert@suse.de>
   0001-lib-regex-Separate-maximum-capture-groups-and-match-.patch
   0002-lib-regex-Set-DREGEX_MAX_MATCHES-to-library-default.patch
   0003-lib-regex-Limit-number-of-capture-groups-correctly.patch
-  
+
 - ------------------------------------------------------------------
 Wed Oct 29 12:16:37 UTC 2025 - Marcus Rueckert <mrueckert@suse.de>
 
@@ -857,7 +883,7 @@ Wed Feb 26 06:48:16 UTC 2025 - Peter Varkoly <varkoly@suse.com>
 -------------------------------------------------------------------
 Thu Feb  6 16:38:09 UTC 2025 - Marcus Rueckert <mrueckert@suse.de>
 
-- make apparmor conditional more readable 
+- make apparmor conditional more readable
 
 -------------------------------------------------------------------
 Wed Feb  5 14:28:06 UTC 2025 - Peter Varkoly <varkoly@suse.com>
@@ -1191,7 +1217,7 @@ Tue Jun 14 14:17:29 UTC 2022 - Michael Ströder <michael@stroeder.com>
   * doveadm deduplicate: Non-duplicate mails were deleted. v2.3.19 regression.
   * auth: Crash would occur when iterating multiple backends.
     Fixes: Panic: file userdb-blocking.c: line 125 (userdb_blocking_iter_next): assertion failed: (ctx->conn != NULL)
-  
+
 -------------------------------------------------------------------
 Tue May 10 17:55:17 UTC 2022 - Arjen de Korte <suse+build@de-korte.org>
 
@@ -1874,7 +1900,7 @@ Thu Mar  4 10:28:11 UTC 2021 - Michael Ströder <michael@stroeder.com>
   Pigeonhole 0.5.14
   * IMAP FILTER command: cmd-filter-sieve - Do not allow NIL as
     script name argument.
-  
+
 -------------------------------------------------------------------
 Thu Feb  4 07:06:00 UTC 2021 - Arjen de Korte <suse+build@de-korte.org>
 
@@ -2091,7 +2117,7 @@ Tue Sep 15 10:26:44 UTC 2020 - Arjen de Korte <suse+build@de-korte.org>
 Mon Aug 31 15:25:03 UTC 2020 - Marcus Rueckert <mrueckert@suse.de>
 
 - libsodium is not strictly required, it is only required for the
-  argon password scheme. This is now no longer supported on sle12 
+  argon password scheme. This is now no longer supported on sle12
 
 -------------------------------------------------------------------
 Wed Aug 12 13:57:05 UTC 2020 - Arjen de Korte <suse+build@de-korte.org>
