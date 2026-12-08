@@ -16,144 +16,255 @@
 #
 
 
-# older boost versions (<= 1.66) available on openSUSE <= 15.5 break
-# compilation because openmw uses -std=c++20 and these older boost versions
-# are not compatible with it
-# 1.69 is the first boost version that is supposed to work with C++ 20:
+%bcond_with use_git_version
+
+%if %{with use_git_version}
+%define min_cmake_version 3.28
+%define openmw_commit ed60b8c351a0f0b6a71ad19aae019b800bdd1832
+%define glm_version 1.0.1
+%if 0%{?suse_version} >= 1699
+# only Tumbleweed has glm-dev >= 1.0.1
+%bcond_without use_system_glm
+%else
+%bcond_with use_system_glm
+%endif
+%else
+%define min_cmake_version 3.16
+%endif
+
+# The first boost version that supports C++ 20 is v1.69
 %define min_boost_version 1.69
 # RCs have archive_ver different than version
-%define archive_ver 0.51.0
+%define archive_ver 52-rc2
+# commits / versions below are the one used in extern/CMakeLists.txt for vendored libs
+%define osg_commit e568aace1e62de021df9955c62429cbe55516fd3
+%define recastnavigation_commit 03259f3287ff8330f0d66fcd98d022edddffaa97
+# used for components tests. Commit is the one used in apps/components_tests/CMakeLists.txt
+%define omwgame_commit 8966dab24692555eec720c854fb0f73d108070cd
+%define mygui_version 3.4.3
+
+%bcond_with use_system_mygui
+%bcond_with use_system_osg
+%bcond_with use_system_recastnavigation
+%ifarch %{ix86}
+%bcond_with run_tests
+%else
+%bcond_without run_tests
+%endif
+
 Name:           openmw
-Version:        0.51.0
+Version:        0.52rc2
 Release:        0
-Summary:        Reimplementation of The Elder Scrolls III: Morrowind
-License:        GPL-3.0-only AND MIT
-Group:          Amusements/Games/RPG
+Summary:        OpenMW is an open-source open-world RPG game engine that supports playing Morrowind
+# Licenses for openmw and bundled libraries in this order:
+# openmw AND OpenSceneGraph AND miscellaneous extern code AND bundled fonts
+License:        GPL-3.0-only AND LGPL-2.1-only WITH WxWindows-exception-3.1 AND MIT AND OFL-1.1-RFN
 URL:            https://www.openmw.org
+%if %{with use_git_version}
+Source:         https://github.com/OpenMW/openmw/archive/%{openmw_commit}.tar.gz#/openmw-%{openmw_commit}.tar.gz
+Source3:        https://github.com/g-truc/glm/archive/refs/tags/%{glm_version}.tar.gz#/glm-%{glm_version}.tar.gz
+%else
 Source:         https://github.com/OpenMW/openmw/archive/refs/tags/%{name}-%{archive_ver}.tar.gz
-Source2:        %{name}.rpmlintrc
-BuildRequires:  MyGUI-devel >= 3.2.1
-BuildRequires:  cmake
-BuildRequires:  doxygen
+%endif
+Source1:        https://github.com/OpenMW/osg/archive/%{osg_commit}.tar.gz#/osg.tar.gz
+Source2:        https://github.com/OpenMW/recastnavigation/archive/%{recastnavigation_commit}.tar.gz#/recastnavigation.tar.gz
+%if %{without use_system_mygui}
+Source4:        https://github.com/MyGUI/mygui/archive/refs/tags/MyGUI%{mygui_version}.tar.gz
+%endif
+Source10:       https://gitlab.com/OpenMW/example-suite/-/raw/%{omwgame_commit}/data/template.omwgame
+Source11:       %{name}.rpmlintrc
+BuildRequires:  cmake >= %{min_cmake_version}
 BuildRequires:  fdupes
 BuildRequires:  libboost_filesystem-devel >= %{min_boost_version}
 BuildRequires:  libboost_headers-devel >= %{min_boost_version}
 BuildRequires:  libboost_iostreams-devel >= %{min_boost_version}
 BuildRequires:  libboost_program_options-devel >= %{min_boost_version}
 BuildRequires:  libboost_regex-devel >= %{min_boost_version}
-BuildRequires:  update-desktop-files
-BuildRequires:  pkgconfig(Qt6Core)
-BuildRequires:  pkgconfig(Qt6Linguist)
-BuildRequires:  pkgconfig(Qt6Network)
-BuildRequires:  pkgconfig(Qt6OpenGLWidgets)
-BuildRequires:  pkgconfig(Qt6Svg)
-BuildRequires:  pkgconfig(Qt6Widgets)
-BuildRequires:  pkgconfig(bullet) >= 2.83.0
+BuildRequires:  pkgconfig
+BuildRequires:  cmake(Bullet) >= 2.83.0
+BuildRequires:  cmake(OpenAL)
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6Linguist)
+BuildRequires:  cmake(Qt6Network)
+BuildRequires:  cmake(Qt6OpenGLWidgets)
+BuildRequires:  cmake(Qt6Svg)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  cmake(lz4)
+BuildRequires:  cmake(sdl2)
+BuildRequires:  cmake(yaml-cpp)
+BuildRequires:  pkgconfig(fontconfig)
+# needed on aarch64 for some reason, to pull Mesa-libGL-devel
+BuildRequires:  pkgconfig(gl)
+%if %{with use_git_version}
+%if %{with use_system_glm}
+BuildRequires:  pkgconfig(glm) >= %{glm_version}
+%endif
+%endif
 BuildRequires:  pkgconfig(icu-i18n)
 BuildRequires:  pkgconfig(icu-uc)
-BuildRequires:  pkgconfig(libavdevice)
-BuildRequires:  pkgconfig(libavformat)
-BuildRequires:  pkgconfig(libavutil)
-BuildRequires:  pkgconfig(liblz4)
-BuildRequires:  pkgconfig(libswscale)
 BuildRequires:  pkgconfig(libunshield)
 BuildRequires:  pkgconfig(luajit)
-BuildRequires:  pkgconfig(openal)
-BuildRequires:  pkgconfig(openscenegraph) >= 3.2
-BuildRequires:  pkgconfig(openthreads) >= 3.2
-BuildRequires:  pkgconfig(recastnavigation) >= 1.6.0
-BuildRequires:  pkgconfig(sdl2)
 BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  pkgconfig(tinyxml)
-BuildRequires:  pkgconfig(yaml-cpp)
+%if %{with run_tests}
+BuildRequires:  gmock >= 1.10
+BuildRequires:  gtest >= 1.10
+%endif
+%if 0%{?suse_version} >= 1699
+# Tumbleweed. Will use whatever current version of ffmpeg-?-mini-devel providing 'pkgconfig(libav*)'
+BuildRequires:  pkgconfig(libavcodec)
+BuildRequires:  pkgconfig(libavformat)
+BuildRequires:  pkgconfig(libavutil)
+BuildRequires:  pkgconfig(libswresample)
+BuildRequires:  pkgconfig(libswscale)
+%else
+# Leap 16 and 16.1. Cannot use pkgconfig(libav*) resolving to ffmpeg-7-mini-devel
+# as it makes one of the audio test in openmw-tests fail
+BuildRequires:  ffmpeg-7-libavcodec-devel
+BuildRequires:  ffmpeg-7-libavformat-devel
+BuildRequires:  ffmpeg-7-libavutil-devel
+BuildRequires:  ffmpeg-7-libswresample-devel
+BuildRequires:  ffmpeg-7-libswscale-devel
+%endif
+%if %{with use_system_osg}
+BuildRequires:  pkgconfig(openscenegraph) >= 3.2
 Requires:       OpenSceneGraph-plugin-collada
 Requires:       OpenSceneGraph-plugins
-Requires(post): desktop-file-utils
-Requires(postun): desktop-file-utils
-%if 0%{?sle_version} >= 150400 && 0%{?sle_version} < 160000 && 0%{?is_opensuse}
-BuildRequires:  gcc11
-BuildRequires:  gcc11-c++
 %else
-BuildRequires:  gcc-c++
+BuildRequires:  collada-dom-devel
+BuildRequires:  pkgconfig(freetype2)
+BuildRequires:  pkgconfig(libjpeg)
+BuildRequires:  pkgconfig(libpng)
+BuildRequires:  pkgconfig(xinerama)
+Provides:       bundled(OpenSceneGraph-OpenMW) = 3.6
+%endif
+%if %{with use_system_recastnavigation}
+BuildRequires:  cmake(recastnavigation) >= 1.6.0
+%else
+Provides:       bundled(recastnavigation) = 1.6
+%endif
+%if %{with use_system_mygui}
+BuildRequires:  (pkgconfig(MYGUI) >= 3.2.1 and pkgconfig(MYGUI) <= %{mygui_version})
+%else
+Provides:       bundled(MyGUI) = %{mygui_version}
 %endif
 
 %description
-OpenMW is a new and modern engine based on the one that runs the 2002 open-world RPG Morrowind. The engine (OpenMW) will come with its own editor (OpenCS) which will allow the user to edit or create their own games. Both OpenCS and OpenMW are written from scratch and aren’t made to support any third party programs the original Morrowind engine uses to improve its functionality.
-To give you a better idea of what this project is about, here are some of the aims for the future of the OpenMW engine:
-
-  * Be a full-featured reimplementation of the Morrowind engine.
-  * Run natively on Windows, Linux and MacOS X.
-  * Support all existing content, including Tribunal, Bloodmoon and all user created mods (in case they don’t
-     use external programs).
-  * Allow much greater modability: change game rules, create new spell effects, etc. through scripting.
-  * Fix system design bugs, like save-game “doubling” problem.
-  * Improve the interface and journal system.
-  * Improved graphics by taking advantage of more modern hardware.
-  * Support to improve game mechanics, physics, combat and AI.
-  * (Possibly) Support to implement multiplayer
-  * (Possibly) Support to run on mobile devices.
-
-NOTE(!!!): Playing Morrowind with this engine STILL REQUIRES one to own the Morrowind data files.
-
-OpenCS will support the editing of all OpenMW features. We aim for the editor to stay fully up-to-date with the corresponding OpenMW version, allowing the user to edit any newly implemented features. Post v1.0 features are going to be the use of OpenCS as a debugging tool for OpenMW content and the support for editor plugins.
-These are files that add to the editor code, improving its functionality to allow it to have some nice extras.
-The OpenCS is not based on the editing tool which came with the original Morrowind game, it is a program made by modders for modders. Important properties of the OpenCS are:
-
- * non-blocking
- * multi-threaded
- * multi-document support
- * multi-view support
- * high scalability
- * customisable GUI
+OpenMW is an open-source open-world RPG game engine that supports
+playing Morrowind by Bethesda Softworks.
+You need to own the game for OpenMW to play Morrowind.
+OpenMW also comes with OpenMW-CS, a replacement for Bethesda's Construction Set.
 
 %prep
+%if %{with use_git_version}
+%autosetup -p1 -n %{name}-%{openmw_commit}
+%else
 %autosetup -p1 -n %{name}-%{name}-%{archive_ver}
-cp 'files/data/fonts/DejaVuFontLicense.txt' ./DejaVuFontLicense.txt
+%endif
 
-## fix __DATE__ and __TIME__
-STATIC_BUILDTIME=$(LC_ALL=C date -u -r %{_sourcedir}/%{name}.changes '+%%H:%%M')
-STATIC_BUILDDATE=$(LC_ALL=C date -u -r %{_sourcedir}/%{name}.changes '+%%b %%e %%Y')
+%if %{without use_system_osg}
+if ! grep %{osg_commit} extern/CMakeLists.txt > /dev/null; then
+    echo "osg_commit does not match the commit in extern/CMakeLists.txt"
+    exit 1
+fi
+tar xf %{SOURCE1} -C %{_builddir}
+%endif
 
-%define _sed_work sed -i -e 's/__DATE__/"$STATIC_BUILDDATE"/' -e 's/__TIME__/"$STATIC_BUILDTIME"/'
-%{_sed_work} apps/launcher/maindialog.cpp
-# Fix line endings
-for file in tables.tex main.tex recordtypes.tex filters.tex creating_file.tex files_and_directories.tex windows.tex; do
-	sed -i "s/\r$//" "manual/opencs/$file"
-done
+%if %{without use_system_recastnavigation}
+if ! grep %{recastnavigation_commit} extern/CMakeLists.txt > /dev/null; then
+    echo "recastnavigation_commit does not match the commit in extern/CMakeLists.txt"
+    exit 1
+fi
+tar xf %{SOURCE2} -C %{_builddir}
+%endif
 
-# remove references to boost system
-sed -i s/system\)$/\)/ CMakeLists.txt
-sed -i s/Boost::system// components/CMakeLists.txt
+%if %{with use_git_version}
+%if %{without use_system_glm}
+if ! grep "https://github.com/g-truc/glm/archive/refs/tags/%{glm_version}.tar.gz" extern/CMakeLists.txt > /dev/null; then
+    echo "glm_version does not match the version in extern/CMakeLists.txt"
+    exit 1
+fi
+tar xf %{SOURCE3} -C %{_builddir}
+%endif
+%endif
+
+%if %{without use_system_mygui}
+if ! grep "https://github.com/MyGUI/mygui/archive/refs/tags/MyGUI%{mygui_version}" extern/CMakeLists.txt > /dev/null; then
+    echo "mygui_version does not match the version in extern/CMakeLists.txt"
+    exit 1
+fi
+tar xf %{SOURCE4} -C %{_builddir}
+%endif
+
+%if %{with run_tests}
+if ! grep %{omwgame_commit} apps/components_tests/CMakeLists.txt > /dev/null; then
+    echo "omwgame_commit does not match the commit in apps/components_tests/CMakeLists.txt"
+    exit 1
+fi
+
+%if %{without use_git_version}
+# removed hard-coded download of template.omwgame used for components tests
+sed -i '133,137d' apps/components_tests/CMakeLists.txt
+%endif
+
+%endif
+
+cp files/data/fonts/*FontLicense.txt .
 
 %build
-%if 0%{?sle_version} >= 150400 && 0%{?sle_version} < 160000 && 0%{?is_opensuse}
-export CC="gcc-11"
-export CXX="g++-11"
-%endif
-# -DBT_USE_DOUBLE_PRECISION should be discovered by cmake from bullet config, but it's not.
 
+# -fsigned-char is needed for components-tests to pass on aarch64 and riscv64 (on x86_64 it is the default)
 %cmake \
-       -DCMAKE_C_FLAGS="%{optflags} -DBT_USE_DOUBLE_PRECISION" \
-       -DCMAKE_CXX_FLAGS="%{optflags} -DBT_USE_DOUBLE_PRECISION" \
-       -DGLOBAL_DATA_PATH="%{_datadir}/" \
-       -DMORROWIND_DATA_FILES="%{_datadir}/%{name}/data/" \
-       -DOPENMW_RESOURCE_FILES="%{_datadir}/%{name}/resources/" \
-       -DUSE_SYSTEM_TINYXML="ON" \
-       -DDESIRED_QT_VERSION=5 \
-       -DCMAKE_POLICY_DEFAULT_CMP0063=NEW \
-       -DCMAKE_CXX_VISIBILITY_PRESET=hidden \
-       -DCMAKE_VISIBILITY_INLINES_HIDDEN=1 \
-       -DOPENMW_USE_SYSTEM_RECASTNAVIGATION="ON" \
-       -DOPENMW_USE_SYSTEM_ICU="ON"
+       -DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir} \
+       -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
+%if %{without use_system_osg}
+       -DFETCHCONTENT_SOURCE_DIR_OSG=%{_builddir}/osg-%{osg_commit} \
+       -DOPENMW_USE_SYSTEM_OSG=OFF \
+%else
+       -DOPENMW_USE_SYSTEM_OSG=ON \
+%endif
+%if %{without use_system_recastnavigation}
+       -DFETCHCONTENT_SOURCE_DIR_RECASTNAVIGATION=%{_builddir}/recastnavigation-%{recastnavigation_commit} \
+       -DOPENMW_USE_SYSTEM_RECASTNAVIGATION=OFF \
+%else
+       -DOPENMW_USE_SYSTEM_RECASTNAVIGATION=ON \
+%endif
+%if %{with use_git_version}
+%if %{with use_system_glm}
+       -DOPENMW_USE_SYSTEM_GLM=ON \
+%else
+       -DFETCHCONTENT_SOURCE_DIR_GLM=%{_builddir}/glm-%{glm_version} \
+%endif
+%endif
+%if %{without use_system_mygui}
+       -DOPENMW_USE_SYSTEM_MYGUI=OFF \
+       -DFETCHCONTENT_SOURCE_DIR_MYGUI=%{_builddir}/mygui-MyGUI%{mygui_version} \
+%endif
+%if %{with run_tests}
+       -DCMAKE_CXX_FLAGS="%{optflags} -fsigned-char" \
+%if %{with use_git_version}
+       -DTEMPLATE_OMWGAME_URL=file://%{SOURCE10} \
+%else
+%endif
+       -DBUILD_OPENMW_TESTS=ON \
+       -DBUILD_OPENCS_TESTS=ON \
+       -DBUILD_COMPONENTS_TESTS=ON \
+       -DOPENMW_USE_SYSTEM_GOOGLETEST=ON \
+%endif
+       -DUSE_SYSTEM_TINYXML=ON
 
-%make_build
+%if %{without use_git_version}
+%if %{with run_tests}
+test_data_dir=apps/components_tests/data
+mkdir -p "$test_data_dir"
+cp %{SOURCE10} "$test_data_dir"
+%endif
+%endif
+
+%cmake_build
 
 %install
 %cmake_install
-
-## set the default data location
-sed -i -e 's#data="?global?.*$#data="%{_datadir}/%{name}/data"#' \
- %{buildroot}%{_sysconfdir}/%{name}/%{name}.cfg || exit 1
 
 ## Install data
 cp -pr files/launcher %{buildroot}%{_datadir}/%{name}/resources/ || exit 1
@@ -161,32 +272,29 @@ cp -pr files/launcher %{buildroot}%{_datadir}/%{name}/resources/ || exit 1
 ## Install docs
 rm -f manual/opencs/.gitignore
 rm -Rf %{buildroot}%{_datadir}/licenses/%{name}
+rm %{buildroot}%{_defaultdocdir}/%{name}/LICENSE.txt
 
 ## fix location of appdata
 mkdir -p %{buildroot}/%{_datadir}/appdata
 mv %{buildroot}/%{_datadir}/metainfo/* %{buildroot}/%{_datadir}/appdata/
 rm -Rf %{buildroot}/%{_datadir}/metainfo
 
-%suse_update_desktop_file org.openmw.launcher
-%suse_update_desktop_file org.openmw.cs
 %fdupes %{buildroot}%{_datadir}
 
-%post
-/sbin/ldconfig
-%desktop_database_post
-
-%postun
-/sbin/ldconfig
-%desktop_database_postun
+%if %{with run_tests}
+%check
+# run OpenMW's provided tests
+cd %{__builddir}
+./components-tests
+./%{name}-tests
+./%{name}-cs-tests
+%endif
 
 %files
-%license LICENSE DejaVuFontLicense.txt
-%doc README.md
-%doc CHANGELOG.md
-%doc AUTHORS.md
+%license LICENSE DejaVuFontLicense.txt DemonicLettersFontLicense.txt MysticCardsFontLicense.txt
+%doc README.md CHANGELOG.md AUTHORS.md
 
 %doc manual/opencs/*
-%config %{_sysconfdir}/%{name}/defaults-cs.bin
 %{_bindir}/%{name}-cs
 
 %dir %{_datadir}/%{name}
@@ -196,10 +304,10 @@ rm -Rf %{buildroot}/%{_datadir}/metainfo
 %{_datadir}/%{name}/*
 %dir %{_datadir}/appdata
 %{_datadir}/appdata/openmw.appdata.xml
-%config(noreplace) %{_sysconfdir}/%{name}/openmw.cfg
-%config(noreplace) %{_sysconfdir}/%{name}/gamecontrollerdb*.txt
-%config %{_sysconfdir}/%{name}/defaults.bin
-
+%{_sysconfdir}/%{name}/openmw.cfg
+%{_sysconfdir}/%{name}/gamecontrollerdb.txt
+%{_sysconfdir}/%{name}/defaults.bin
+%{_sysconfdir}/%{name}/defaults-cs.bin
 %{_bindir}/bsatool
 %{_bindir}/esmtool
 %{_bindir}/niftest

@@ -1086,4 +1086,15 @@
     <comment>Update to version 0.51.0</comment>
     <requestid>1360663</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>87185131ed7c97c2dd86942d39ab7f20</srcmd5>
+    <version>0.52rc2</version>
+    <time>1796749909</time>
+    <user>anag_factory</user>
+    <comment>- fix compilation issue, compiling with vendored MyGUI as TW's is too recent
+- huge spec file overhaul
+- update to 0.52rc2
+</comment>
+    <requestid>1403602</requestid>
+  </revision>
 </revisionlist>
