@@ -208,4 +208,12 @@
     <comment>Update graphifyy to 0.9.127: terse lookup commands, extractor fixes, schema 61 to 63.</comment>
     <requestid>1403341</requestid>
   </revision>
+  <revision rev="27" vrev="1">
+    <srcmd5>6e41c9b15598ef714906c34e14ed2b99</srcmd5>
+    <version>0.9.128</version>
+    <time>1796750098</time>
+    <user>anag_factory</user>
+    <comment>Update graphifyy to 0.9.128: terse lookup fixes, Python overload, Go vendor, incremental fixes.</comment>
+    <requestid>1403829</requestid>
+  </revision>
 </revisionlist>

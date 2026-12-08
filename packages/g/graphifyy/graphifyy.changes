@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec  8 03:16:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.128:
+  * Terse lookup fixes: callers rg cross-check handles Windows
+    drive paths and colons, runs over the whole language family;
+    commands documented in the README; --graph=PATH equals form
+    honored in query, path and explain
+  * Python: @overload-ed functions and methods located at the
+    implementation instead of the first stub
+  * Go: module-root vendor/ packages resolved by import path;
+    imported types matched against Go declarations only;
+    blank-identifier files keep their own file node
+  * Incremental correctness: unchanged-file definitions kept
+    over same-id copies, widening-added files get collision
+    partners, Go embeds edges and type constraints in context
+  * Same-output performance: single graph parse during watch
+    reconcile, skipped Markdown reconcile, indexed saved labels
+  * AST cache schema 63 to 65: Python and Go inputs re-extract
+    once after upgrading
+
+-------------------------------------------------------------------
 Sat Dec  5 21:32:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.127 (folds the 0.9.126 train):
