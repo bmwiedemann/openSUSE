@@ -352,4 +352,20 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1401183</requestid>
   </revision>
+  <revision rev="31" vrev="1">
+    <srcmd5>17921ad9bd03466914742fa5e4bd0247</srcmd5>
+    <version>3.22.2</version>
+    <time>1796749919</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.22.2 (bsc#1293662, GHSA-qjw6-785x-f32h,
+  GHSA-57p9-mwjh-ccg7, GHSA-h9jf-x595-f46h):
+  * [dev-v3] test(registry): don't assume an empty credentials store in EmptyScopeMatchesNothing (#33020)
+  * Merge commit from fork
+  * Merge commit from fork
+  * Merge commit from fork
+  * Merge commit from fork
+  * Merge commit from fork
+  * Merge commit from fork</comment>
+    <requestid>1403619</requestid>
+  </revision>
 </revisionlist>

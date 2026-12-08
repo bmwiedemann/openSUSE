@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Mon Dec 07 10:21:28 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- Update to version 3.22.2 (bsc#1293662, GHSA-qjw6-785x-f32h,
+  GHSA-57p9-mwjh-ccg7, GHSA-h9jf-x595-f46h):
+  * [dev-v3] test(registry): don't assume an empty credentials store in EmptyScopeMatchesNothing (#33020)
+  * Merge commit from fork
+  * Merge commit from fork
+  * Merge commit from fork
+  * Merge commit from fork
+  * Merge commit from fork
+  * Merge commit from fork
+
+-------------------------------------------------------------------
 Fri Nov 20 17:02:48 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update vendor.tar to address:
