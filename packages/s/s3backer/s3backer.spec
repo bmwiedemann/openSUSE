@@ -1,7 +1,7 @@
 #
 # spec file for package s3backer
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -69,6 +69,7 @@ s3backer can also function as a Network Block Device (NBD) plug-in.
 
 %build
 export SUSE_ASNEEDED=0
+export CFLAGS="%{optflags} -D_FILE_OFFSET_BITS=64"
 
 # This is needed so /usr/sbin/nbdkit, etc. will be found by AC_PATH_PROGS
 export PATH="${PATH}:%{_sbindir}"
