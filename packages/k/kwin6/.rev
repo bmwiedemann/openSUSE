@@ -532,4 +532,12 @@
   * 0001-drm-open-eacces-retry.patch</comment>
     <requestid>1400377</requestid>
   </revision>
+  <revision rev="66" vrev="1">
+    <srcmd5>53eea544cede628ada82f9ff23334f0c</srcmd5>
+    <version>6.8.4</version>
+    <time>1796751272</time>
+    <user>anag_factory</user>
+    <comment>Plasma 6.8.4, untested, now with plasma6-kup link fixed (forwarded request 1403676 from Vogtinator)</comment>
+    <requestid>1403715</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,37 @@
 -------------------------------------------------------------------
+Tue Dec  1 09:30:45 UTC 2026 - Fabian Vogt <fabian@ritter-vogt.de>
+
+- Update to 6.8.4:
+  * New bugfix release
+  * For more details see https://kde.org/announcements/plasma/6/6.8.4
+- Too many changes, listing only bug fixes:
+  * compositor: pass sync fd to importScanoutBuffer (kde#529626)
+  * scene/surfaceitem_wayland: make primaryView() more accurate (kde#529231)
+  * Revert "drm: Use IN_FENCE_FD whenever available" (kde#529635)
+  * workspace: check dpms wakeup with backend outputs instead of logical outputs (kde#518271)
+  * compositor: fall back to a software renderer if backend init fails (kde#528849)
+  * Allow desktop window activation only on current output (kde#500904)
+  * xwayland: Avoid waiting for hostname lookups during window destruction (kde#523909)
+  * outputconfigurationstore: store the native size mode (kde#529143)
+  * wayland/surface: only merge the pointer lock hint when it was committed (kde#527675)
+  * plugins/wobblywindows: Perform integration step with fixed steps (kde#525465)
+  * plugins/slide: Don't restart the slide back on a stale gesture cancel (kde#529224)
+  * backends/libinput: only process device add events on startup (kde#528936)
+  * scene/workspacescene: fix findOverlayCandidates with opacity on items (kde#528954)
+  * utils: Unmap asynchronously (kde#523813)
+  * backends/drm: restore hardware brightness after disabling HDR (kde#526345)
+  * plugins/squash: Animate windows without icon geometry (kde#516180)
+  * qpa: Avoid warnings when setting window masks (kde#527934)
+  * xdgshellwindow: always allow windows to be un-fullscreened (kde#518754)
+  * input: only init backends after InputRedirection (kde#528824)
+  * effects: Draw the window when capturing a crossfade snapshot (kde#528239)
+  * backends/drm: add missing fallback for vrr and tearing with legacy modesetting (kde#528579)
+  * wayland/colormanagement: ignore invalid mastering display primaries (kde#528428)
+- Drop patches, now upstream:
+  * 0001-backends-libinput-only-process-device-add-events-on-.patch
+  * 0001-input-only-init-backends-after-InputRedirection.patch
+
+-------------------------------------------------------------------
 Tue Nov 24 19:07:58 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Add upstream changes:
