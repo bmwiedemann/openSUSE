@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Mon Dec  7 01:31:51 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 3.1.0:
+  * Drop support for Python 3.9
+  * Isolate check failure state per thread and aggregate across
+    parent/child threads for parallel test plugins
+  * Release completed thread context wrappers without cyclic GC
+  * Keep custom check context messages separate across nested, saved, or
+    threaded contexts
+  * Preserve pytest source highlighting for assertions failing after a
+    soft check
+  * Prevent check.raises() from consuming one-shot iterables of
+    expected exceptions
+  * Report failed checks correctly in unittest.IsolatedAsyncioTestCase
+  * Truncate long local values in pseudo tracebacks with -l/-lv, keeping
+    full values with -lvv
+  * Show relative paths in pseudo tracebacks from log_failures
+  * Fix call_on_fail() registration, -x with check.raises(), and
+    pytest-reportlog compatibility
+- Refresh patch pytest-check-no-new-classifiers.patch
+
+-------------------------------------------------------------------
 Sun Apr 12 17:41:06 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 2.8.0:

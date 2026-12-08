@@ -146,4 +146,29 @@
   * (examples) Switch decorator usage in</comment>
     <requestid>1346225</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>8b3260b75edbb891d9afa19e1fc7ab63</srcmd5>
+    <version>3.1.0</version>
+    <time>1796749832</time>
+    <user>anag_factory</user>
+    <comment>- Update to 3.1.0:
+  * Drop support for Python 3.9
+  * Isolate check failure state per thread and aggregate across
+    parent/child threads for parallel test plugins
+  * Release completed thread context wrappers without cyclic GC
+  * Keep custom check context messages separate across nested, saved, or
+    threaded contexts
+  * Preserve pytest source highlighting for assertions failing after a
+    soft check
+  * Prevent check.raises() from consuming one-shot iterables of
+    expected exceptions
+  * Report failed checks correctly in unittest.IsolatedAsyncioTestCase
+  * Truncate long local values in pseudo tracebacks with -l/-lv, keeping
+    full values with -lvv
+  * Show relative paths in pseudo tracebacks from log_failures
+  * Fix call_on_fail() registration, -x with check.raises(), and
+    pytest-reportlog compatibility
+- Refresh patch pytest-check-no-new-classifiers.patch</comment>
+    <requestid>1403493</requestid>
+  </revision>
 </revisionlist>

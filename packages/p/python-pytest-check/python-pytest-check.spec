@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-pytest-check
-Version:        2.8.0
+Version:        3.1.0
 Release:        0
 Summary:        A pytest plugin that allows multiple failures per test
 License:        MIT
@@ -26,13 +26,15 @@ URL:            https://github.com/okken/pytest-check
 Source:         https://files.pythonhosted.org/packages/source/p/pytest-check/pytest_check-%{version}.tar.gz
 # Only include this patch for 15.6 and 16.0 builds
 Patch0:         pytest-check-no-new-classifiers.patch
-BuildRequires:  %{python_module base >= 3.9}
+BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module hatchling}
+BuildRequires:  %{python_module packaging}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest >= 7.0.0}
 BuildRequires:  %{python_module typing-extensions >= 4.12.2 if %python-base < 3.11}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
+Requires:       python-packaging
 Requires:       python-pytest >= 7.0.0
 %if %{python_version_nodots} < 311
 Requires:       python-typing-extensions >= 4.12.2
