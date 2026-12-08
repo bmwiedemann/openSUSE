@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec  1 09:36:08 UTC 2026 - Fabian Vogt <fabian@ritter-vogt.de>
+
+- Update to 6.8.4:
+  * New bugfix release
+  * For more details see https://kde.org/announcements/plasma/6/6.8.4
+- Changes since 6.8.3:
+  * runners/appstream: Use QThread::msleep instead of nested event loop (kde#529388)
+  * timezoneselector: Silence undefined property access
+  * applets/lock_logout: fix keyboard shortcut (kde#500462)
+  * Drop clipboard test
+  * wallpapers/image: Fix incomplete/partial image package case
+  * ksplash: Use splash layer shell scope
+  * applets/kicker: expose Plasma text color for launcher previews
+  * kicker: Show a name for recent folders without a file name (kde#516894)
+  * devicenotifier: Fix crash when a busy device is unplugged (kde#526537)
+  * shell: update the available screen area when a panel is removed (kde#525374)
+  * shell: don't un-maximize an open settings window when opening it again (kde#414650)
+  * Notifications: fix assert due to invalid indices
+  * kcms/soundtheme: Elide comment of a soundtheme
+  * applets/mediacontroller: Fix size of blurred background
+  * libklookandfeel: Fix font detection in global theme defaults
+  * Update version for new release 6.8.4
+
+-------------------------------------------------------------------
 Wed Nov 11 08:32:21 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update plasma.keyring
