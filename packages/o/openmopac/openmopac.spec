@@ -17,16 +17,17 @@
 
 %define         libname  libmopac2
 Name:           openmopac
-Version:        23.2.5
+Version:        23.2.6
 Release:        0
 Summary:        Molecular Orbital PACkage
 License:        Apache-2.0
 URL:            https://openmopac.github.io
 Source0:        mopac-%{version}.tar.gz
-BuildRequires:  blas-devel
 BuildRequires:  cmake
-BuildRequires:  lapack-devel
+BuildRequires:  pkgconfig
 BuildRequires:  python3-numpy-devel
+BuildRequires:  pkgconfig(blas)
+BuildRequires:  pkgconfig(lapack)
 # mopac7 is obsolete version of same software
 Provides:       mopac7 = %{version}
 Obsoletes:      mopac7 < %{version}
@@ -35,7 +36,6 @@ BuildRequires:  gcc-fortran
 %else
 BuildRequires:  gcc14-fortran
 %endif
-
 
 %description
 MOPAC is a computational chemistry software package that implements a

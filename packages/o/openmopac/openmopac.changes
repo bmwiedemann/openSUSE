@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Fri Dec  4 12:50:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 23.2.6:
+  * HTML output: ship jsmol-launcher scripts and show a message
+    when JSmol cannot be loaded without a local server
+  * Fix MDI forces sign and stress sign convention and unit
+    conversion
+  * Fix MOZYME bond-order overflow, ESP segfault and several API
+    bugs
+  * Fix Windows CI Python detection and improve density access
+    locality
+
+-------------------------------------------------------------------
 Fri May 22 10:01:31 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 23.2.5:

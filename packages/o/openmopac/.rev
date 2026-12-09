@@ -24,4 +24,12 @@
     <comment>Update to 23.2.5 (accumulated 23.2.x series)</comment>
     <requestid>1360612</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>904c75b2869d307300a8b49168cd9af5</srcmd5>
+    <version>23.2.6</version>
+    <time>1796841390</time>
+    <user>anag_factory</user>
+    <comment>Update to version 23.2.6</comment>
+    <requestid>1404221</requestid>
+  </revision>
 </revisionlist>
