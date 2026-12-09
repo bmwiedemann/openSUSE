@@ -19,7 +19,7 @@
 %global pkg_name skylighting
 %bcond_with ghc_prof
 Name:           ghc-%pkg_name
-Version:        0.15.0.1
+Version:        0.15.1
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Syntax highlighting library
