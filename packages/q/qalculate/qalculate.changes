@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Fri Dec  4 12:45:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to version 5.13.2:
+  * Fix compilation warnings, errors, and crashes with deep
+    recursive evaluation with clang and libc.
+  * Avoid crash with factorial of integer > 50000000 on Windows.
+- Changes from 5.13.1:
+  * Fix crash when calculating e^x=ln(x) with real x assumption.
+- Changes from 5.13.0:
+  * Add ymd() function returning calendar years, months, and days
+    between two dates.
+  * Option to use underscore as digit group separator.
+  * Detect functions (plot, save, export, load) in user functions
+    when deciding to disable calculate-as-you-type or dual
+    approximation.
+  * Cap maximum size (1 MB) for downloaded exchange rates file.
+  * Speed up loading of exchange rates (~25% faster qalc startup).
+  * Fix segfault on completion to shorter strings (e.g. rho to ρ).
+  * Fix NULL pointer dereference in Calculator::parseToExpression()
+    on prefix queries with unit expressions beginning with
+    b? or d?.
+  * Fix trigonometric functions with function argument when angle
+    unit is not radians.
+  * Simplify asin(sin(x)), acos(cos(x)), and atan(tan(x)) to x
+    when appropriate.
+  * Fix infinite loop in integrate() with zero exponent.
+  * Fix stack overflow on evaluation of deeply recursive
+    expressions.
+
+-------------------------------------------------------------------
 Tue Aug  4 04:02:42 UTC 2026 - pallas wept <pallaswept@proton.me>
 
 - Update to version 5.12
