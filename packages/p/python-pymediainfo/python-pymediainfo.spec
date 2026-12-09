@@ -1,7 +1,7 @@
 #
 # spec file for package python-pymediainfo
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -55,7 +55,8 @@ This module is a Python wrapper for the mediainfo library.
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
 
 %check
-%pytest
+# test_parse_cover_data fails with MediaInfoLib 26.10 (gh#MediaArea/MediaInfoLib#2744)
+%pytest -k "not test_parse_cover_data"
 
 %files %{python_files}
 %doc README.md

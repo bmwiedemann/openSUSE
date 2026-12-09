@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 16:34:58 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Deselect test_parse_cover_data due to MediaInfoLib 26.10 regression.
+
+-------------------------------------------------------------------
 Thu Feb 13 05:27:03 UTC 2025 - Luigi Baldoni <aloisio@gmx.com>
 
 - Update to version 7.0.1
