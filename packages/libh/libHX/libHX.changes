@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec  7 12:33:17 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 5.8
+  * `HXproc_run_async` etc. now internally use `posix_spawn`
+    when possible
+
+-------------------------------------------------------------------
 Thu Dec  3 10:27:01 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 5.7

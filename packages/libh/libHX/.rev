@@ -718,4 +718,12 @@ Try submission again, hoping that the service validator is updated on the server
     <comment>- Update to release 5.7</comment>
     <requestid>1402673</requestid>
   </revision>
+  <revision rev="91" vrev="1">
+    <srcmd5>130dd0fa4f7b9973ca8d00032cd80bb5</srcmd5>
+    <version>5.8</version>
+    <time>1796841242</time>
+    <user>anag_factory</user>
+    <comment>- Update to release 5.8</comment>
+    <requestid>1403635</requestid>
+  </revision>
 </revisionlist>
