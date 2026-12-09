@@ -91,6 +91,10 @@ but which some downstream packages rely on.
 %prep
 %autosetup -n glslang-%version -p1
 
+# delete broken tests <https://github.com/KhronosGroup/glslang/issues/2797>
+# (indexValue check is nonsense on both LE and BE)
+perl -i -lpe 's{"array.frag",}{}g' gtests/AST.FromFile.cpp
+
 %build
 %global _lto_cflags %{?_lto_cflags} -ffat-lto-objects
 # (gh#3052 #3311 #3312 #3593) -- supposedly handled better in

@@ -539,4 +539,12 @@
     <comment>- Update to release 16.7.0</comment>
     <requestid>1402388</requestid>
   </revision>
+  <revision rev="67" vrev="2">
+    <srcmd5>98d5a7585a154691588df3ad5be1b2a8</srcmd5>
+    <version>16.7.0</version>
+    <time>1796841292</time>
+    <user>anag_factory</user>
+    <comment>- Disable broken array.frag test</comment>
+    <requestid>1404031</requestid>
+  </revision>
 </revisionlist>
