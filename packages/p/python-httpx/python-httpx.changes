@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Mon Dec  7 11:11:01 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Update to 0.29.0:
+  * Minimum supported Python version is now 3.10
+    (gh#encode/httpx#3832)
+  * Expose FunctionAuth from the public API
+    (gh#encode/httpx#3699)
+- Drop support-chardet6-response-autodetect.patch (merged
+  upstream).
+- Update dependencies to match pyproject.toml:
+  * Require Python >= 3.10
+  * Require httpcore >= 1.0.0
+  * Recommend Brotli >= 1.2.0 for bounded decompression
+- CVE-2026-142228: Bound the memory of decoding compressed
+  responses (bsc#1293117, gh#encode/httpx#3889)
+  CVE-2026-142228-unbounded-decompression.patch
+
+-------------------------------------------------------------------
 Thu Sep 24 02:34:19 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Add patch support-click-8.5.0.patch:

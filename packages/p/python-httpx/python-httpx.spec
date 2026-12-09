@@ -33,25 +33,24 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-httpx%{psuffix}
-Version:        0.28.1
+Version:        0.29.0
 Release:        0
 Summary:        Python HTTP client with async support
 License:        BSD-3-Clause
 URL:            https://github.com/encode/httpx
 Source:         https://github.com/encode/httpx/archive/%{version}.tar.gz#/httpx-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM support-chardet6-response-autodetect.patch gh#encode/httpx!3773 mcepl@suse.com
-# Allow also Windows-1252 as an alternative to ISO-8859-1 (for chardet 6.0)
-Patch0:         support-chardet6-response-autodetect.patch
 # PATCH-FIX-UPSTREAM support-chardet6-client-autodetect.patch bugno mcepl@suse.com
 # fixes the two remaining client-side failures in tests/client/test_client.py
 # one test now accepts either autodetected label
 # the miswired “explicit encoding” test now actually uses default_encoding="ISO-8859-1"
-Patch1:         support-chardet6-client-autodetect.patch
+Patch0:         support-chardet6-client-autodetect.patch
 # PATCH-FIX-OPENSUSE Do not use CliRunner.isolated_filesystem
-Patch2:         support-click-8.5.0.patch
+Patch1:         support-click-8.5.0.patch
 # PATCH-FIX-OPENSUSE Filter logs due to pytest 9.1 changes
-Patch3:         support-pytest-9.1.patch
-BuildRequires:  %{python_module base >= 3.7}
+Patch2:         support-pytest-9.1.patch
+# PATCH-FIX-UPSTREAM CVE-2026-142228-unbounded-decompression.patch bsc#1293117 gh#encode/httpx#3889
+Patch3:         CVE-2026-142228-unbounded-decompression.patch
+BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module hatch-fancy-pypi-readme}
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
@@ -59,9 +58,9 @@ BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 Requires:       python-anyio >= 4
 Requires:       python-certifi
-Requires:       python-httpcore >= 0.18.0
+Requires:       python-httpcore >= 1.0.0
 Requires:       python-idna >= 2.0
-Recommends:     python-Brotli
+Recommends:     python-Brotli >= 1.2.0
 Recommends:     python-Pygments >= 2
 Recommends:     python-click >= 8
 Recommends:     python-h2 >= 3.0
@@ -76,7 +75,7 @@ Requires(postun): update-alternatives
 BuildArch:      noarch
 # SECTION test requirements
 %if %{with test}
-BuildRequires:  %{python_module Brotli}
+BuildRequires:  %{python_module Brotli >= 1.2.0}
 BuildRequires:  %{python_module Pygments >= 2}
 BuildRequires:  %{python_module chardet >= 5.0}
 BuildRequires:  %{python_module click >= 8}
