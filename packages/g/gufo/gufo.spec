@@ -17,12 +17,12 @@
 
 
 Name:           gufo
-Version:        0.40.0
+Version:        0.41.0
 Release:        0
 Summary:        Local inference engine for AMD Strix Halo hardware
 License:        MIT
 URL:            https://github.com/gufo-org/gufo
-Source:         https://github.com/gufo-org/gufo/archive/refs/tags/v%{version}.tar.gz#/gufo-%{version}.tar.gz
+Source:         gufo-%{version}.tar.gz
 Source1:        gufo.service
 Source2:        90-gufo.preset
 Source3:        sysconfig.%{name}

@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Tue Dec  8 19:10:09 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- Updated and added configs for qwen4 27b q4 & q8, qwen4-35b-a3b-q8,
+  deepseek41flash
+
+-------------------------------------------------------------------
+Tue Dec  8 18:11:57 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- Updated to version 0.41.0
+  * Release v0.41.0 adds DeepSeek V4.1 Flash and a Qwen4 35B-A3B Q8KXL
+    variant, and runs RadixArk's DFlash2 drafter on Qwen4 35B-A3B,
+    which gives 8% to 10% higher aggregate decode throughput than the
+    built-in MTP head from one to eight users. Qwen4 35B-A3B Q4 also
+    decodes and prefills about 2% faster. ...
+  * models: remove DeepSeek V4 Flash (#1715)
+  * cache: add --cache-ram-reserve-bytes to leave a fixed RAM reserve
+    (#1736) (5ad594b)
+  * cache: add DiskStore removal observer and raise manifest limits
+    (#1560) (8e9b297)
+  * deepseek41flash: add DeepSeek V4.1 Flash (#1640) (81e7031)
+  * model: add gufo model clean and opt-in cleanup in model sync
+    (#1788) (57e2812)
+  * prof: report per-stage union and exclusive GPU time (#1760)
+    (3500cdb)
+  * qwen38-flash-next: add Stages lifecycle and output reduction hooks
+    (#1561) (b06368a)
+  * Release notes: https://github.com/gufo-org/gufo/releases/tag/v0.41.0
+- Update generated using pbuild-ai
+
+-------------------------------------------------------------------
 Fri Dec  4 13:41:47 UTC 2026 - Adrian Schröter <adrian@suse.de>
 
 - Updated to version 0.40.0
