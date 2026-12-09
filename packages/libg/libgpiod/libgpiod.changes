@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec  8 17:31:59 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Version update to 2.3.2:
+  * Do not require a C++ compiler when not building C++ bindings.
+  * Fix fully static linking in Meson.
+  * Fix the SPDX license header for libgpiodbus.
+
+-------------------------------------------------------------------
 Fri Oct 23 16:39:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.3.1:

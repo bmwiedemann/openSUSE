@@ -31,7 +31,7 @@
 # Enable python
 %bcond_without libgpiod_python
 Name:           libgpiod
-Version:        2.3.1
+Version:        2.3.2
 Release:        0
 Summary:        C library and tools for interacting with the linux GPIO character device
 License:        LGPL-2.1-or-later
