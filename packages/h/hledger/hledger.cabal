@@ -1,0 +1,378 @@
+cabal-version: 2.2
+
+-- This file has been generated from package.yaml by hpack version 0.39.6.
+--
+-- see: https://github.com/sol/hpack
+
+name:           hledger
+version:        2.0
+x-revision: 1
+synopsis:       Command-line interface for the hledger accounting system
+description:    The command-line interface for the hledger accounting system.
+                Its basic function is to read a plain text file describing
+                financial transactions and produce useful reports.
+                .
+                hledger is a robust, cross-platform set of tools for tracking money,
+                time, or any other commodity, using double-entry accounting and a
+                simple, editable file format, with command-line, terminal and web
+                interfaces. It is a Haskell rewrite of Ledger, and one of the leading
+                implementations of Plain Text Accounting. Read more at:
+                <https://hledger.org>
+category:       Finance, Console
+stability:      stable
+homepage:       http://hledger.org
+bug-reports:    http://bugs.hledger.org
+author:         Simon Michael <simon@joyful.com>
+maintainer:     Simon Michael <simon@joyful.com>
+license:        GPL-3.0-or-later
+license-file:   LICENSE
+build-type:     Simple
+tested-with:
+    ghc==9.6.7, ghc==9.8.4, ghc==9.10.3, ghc==9.12.4, ghc==9.14.1
+extra-source-files:
+    CHANGES.md
+    README.md
+    quickref.txt
+    shell-completion/hledger-completion.bash
+    test/unittest.hs
+    embeddedfiles/hledger-accounts.md
+    embeddedfiles/hledger-add.md
+    embeddedfiles/hledger-aregister.md
+    embeddedfiles/hledger-balance.md
+    embeddedfiles/hledger-balancesheet.md
+    embeddedfiles/hledger-import.md
+    embeddedfiles/hledger-incomestatement.md
+    embeddedfiles/hledger-print.md
+    embeddedfiles/hledger-ui.md
+    embeddedfiles/hledger-web.md
+    embeddedfiles/hledger.md
+    embeddedfiles/hledger.1
+    embeddedfiles/hledger.txt
+    embeddedfiles/hledger.info
+    embeddedfiles/hledger-ui.1
+    embeddedfiles/hledger-ui.txt
+    embeddedfiles/hledger-ui.info
+    embeddedfiles/hledger-web.1
+    embeddedfiles/hledger-web.txt
+    embeddedfiles/hledger-web.info
+    embeddedfiles/file-layouts/simple/main.journal
+    embeddedfiles/file-layouts/default/main.journal
+    embeddedfiles/file-layouts/default/accounts.journal
+    embeddedfiles/file-layouts/default/commodities.journal
+    embeddedfiles/file-layouts/default/payees.journal
+    embeddedfiles/file-layouts/default/data/getdata
+    embeddedfiles/file-layouts/default/data/bankofireland-checking.csv
+    embeddedfiles/file-layouts/default/data/archive/README.md
+    embeddedfiles/file-layouts/default/prices/getprices
+    embeddedfiles/file-layouts/default/rules/bankofireland-checking.csv.rules
+    embeddedfiles/file-layouts/years/2026.journal
+    embeddedfiles/file-layouts/years/all.journal
+    Hledger/Cli/Commands/Accounts.txt
+    Hledger/Cli/Commands/Activity.txt
+    Hledger/Cli/Commands/Add.txt
+    Hledger/Cli/Commands/Aregister.txt
+    Hledger/Cli/Commands/Balance.txt
+    Hledger/Cli/Commands/Balancesheet.txt
+    Hledger/Cli/Commands/Balancesheetequity.txt
+    Hledger/Cli/Commands/Cashflow.txt
+    Hledger/Cli/Commands/Check.txt
+    Hledger/Cli/Commands/Close.txt
+    Hledger/Cli/Commands/Codes.txt
+    Hledger/Cli/Commands/Commodities.txt
+    Hledger/Cli/Commands/Descriptions.txt
+    Hledger/Cli/Commands/Diff.txt
+    Hledger/Cli/Commands/Files.txt
+    Hledger/Cli/Commands/Get.txt
+    Hledger/Cli/Commands/Help.txt
+    Hledger/Cli/Commands/Holdings.txt
+    Hledger/Cli/Commands/Import.txt
+    Hledger/Cli/Commands/Incomestatement.txt
+    Hledger/Cli/Commands/Init.txt
+    Hledger/Cli/Commands/Notes.txt
+    Hledger/Cli/Commands/Payees.txt
+    Hledger/Cli/Commands/Prices.txt
+    Hledger/Cli/Commands/Print.txt
+    Hledger/Cli/Commands/Register.txt
+    Hledger/Cli/Commands/Rewrite.txt
+    Hledger/Cli/Commands/Repl.txt
+    Hledger/Cli/Commands/Roi.txt
+    Hledger/Cli/Commands/Run.txt
+    Hledger/Cli/Commands/Setup.txt
+    Hledger/Cli/Commands/Stats.txt
+    Hledger/Cli/Commands/Tags.txt
+    Hledger/Cli/Commands/Transactions.txt
+
+source-repository head
+  type: git
+  location: https://github.com/hledgerorg/hledger
+
+flag debug
+  description: Build with GHC 9.10+ stack traces enabled
+  manual: True
+  default: False
+
+library
+  exposed-modules:
+      Hledger.Cli
+      Hledger.Cli.Anchor
+      Hledger.Cli.Anon
+      Hledger.Cli.Chart
+      Hledger.Cli.CliOptions
+      Hledger.Cli.Commands
+      Hledger.Cli.Commands.Accounts
+      Hledger.Cli.Commands.Activity
+      Hledger.Cli.Commands.Add
+      Hledger.Cli.Commands.Aregister
+      Hledger.Cli.Commands.Balance
+      Hledger.Cli.Commands.Balancesheet
+      Hledger.Cli.Commands.Balancesheetequity
+      Hledger.Cli.Commands.Cashflow
+      Hledger.Cli.Commands.Check
+      Hledger.Cli.Commands.Close
+      Hledger.Cli.Commands.Codes
+      Hledger.Cli.Commands.Commodities
+      Hledger.Cli.Commands.Descriptions
+      Hledger.Cli.Commands.Diff
+      Hledger.Cli.Commands.Files
+      Hledger.Cli.Commands.Get
+      Hledger.Cli.Commands.Help
+      Hledger.Cli.Commands.Holdings
+      Hledger.Cli.Commands.Import
+      Hledger.Cli.Commands.Incomestatement
+      Hledger.Cli.Commands.Init
+      Hledger.Cli.Commands.Notes
+      Hledger.Cli.Commands.Payees
+      Hledger.Cli.Commands.Prices
+      Hledger.Cli.Commands.Print
+      Hledger.Cli.Commands.Quickref
+      Hledger.Cli.Commands.Register
+      Hledger.Cli.Commands.Rewrite
+      Hledger.Cli.Commands.Roi
+      Hledger.Cli.Commands.Run
+      Hledger.Cli.Commands.Setup
+      Hledger.Cli.Commands.Stats
+      Hledger.Cli.Commands.Tags
+      Hledger.Cli.Commands.Transactions
+      Hledger.Cli.CompoundBalanceCommand
+      Hledger.Cli.Conf
+      Hledger.Cli.DocFiles
+      Hledger.Cli.GitInfo
+      Hledger.Cli.Script
+      Hledger.Cli.Utils
+      Hledger.Cli.Version
+      Hledger.Cli.Xirr
+  other-modules:
+      Hledger.Cli.Commands.Balance.Internal
+      Paths_hledger
+  autogen-modules:
+      Paths_hledger
+  hs-source-dirs:
+      ./
+  ghc-options: -Wall -Wno-incomplete-uni-patterns -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind -optP-Wno-nonportable-include-path
+  cpp-options: -DVERSION="2.0"
+  build-depends:
+      Decimal >=0.5.1
+    , Diff >=1.0
+    , aeson >=2.2.5.1 && <2.4
+    , ansi-terminal >=0.9
+    , base >=4.18 && <4.23
+    , blaze-html
+    , bytestring
+    , cmdargs >=0.10
+    , containers >=0.5.9
+    , data-default >=0.5
+    , directory
+    , extra >=1.7.11
+    , filepath
+    , githash >=0.1.6.2
+    , hashable >=1.2.4
+    , haskeline >=0.6
+    , hledger-lib ==2.0.*
+    , http-client
+    , http-types
+    , math-functions >=0.3.3.0
+    , megaparsec >=7.0.0 && <9.8 || >=9.8.1 && <9.9
+    , microlens >=0.4
+    , modern-uri >=0.3
+    , mtl >=2.2.1
+    , open-browser >=0.4
+    , pretty
+    , process
+    , regex-tdfa
+    , req
+    , safe >=0.3.20
+    , split >=0.1
+    , tabular >=0.2
+    , tasty >=1.2.3
+    , temporary
+    , text >=1.2.4.1
+    , text-ansi >=0.2.1
+    , time >=1.5
+    , timeit
+    , transformers
+    , unordered-containers
+    , utf8-string >=0.3.5
+    , utility-ht >=0.0.13
+    , wizards >=1.0
+  default-language: GHC2021
+  if (flag(debug))
+    cpp-options: -DDEBUG
+
+executable hledger
+  main-is: hledger-cli.hs
+  other-modules:
+      Paths_hledger
+  autogen-modules:
+      Paths_hledger
+  hs-source-dirs:
+      app
+  ghc-options: -Wall -Wno-incomplete-uni-patterns -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind -optP-Wno-nonportable-include-path -threaded -rtsopts -with-rtsopts=-T
+  cpp-options: -DVERSION="2.0"
+  build-depends:
+      Decimal >=0.5.1
+    , aeson >=2.2.5.1 && <2.4
+    , ansi-terminal >=0.9
+    , base >=4.18 && <4.23
+    , bytestring
+    , cmdargs >=0.10
+    , containers >=0.5.9
+    , data-default >=0.5
+    , directory
+    , extra >=1.7.11
+    , filepath
+    , githash >=0.1.6.2
+    , haskeline >=0.6
+    , hledger
+    , hledger-lib ==2.0.*
+    , http-client
+    , http-types
+    , math-functions >=0.3.3.0
+    , megaparsec >=7.0.0 && <9.8 || >=9.8.1 && <9.9
+    , microlens >=0.4
+    , mtl >=2.2.1
+    , open-browser >=0.4
+    , process
+    , regex-tdfa
+    , req
+    , safe >=0.3.20
+    , split >=0.1
+    , tabular >=0.2
+    , tasty >=1.2.3
+    , temporary
+    , text >=1.2.4.1
+    , text-ansi >=0.2.1
+    , time >=1.5
+    , timeit
+    , transformers
+    , unordered-containers
+    , utf8-string >=0.3.5
+    , utility-ht >=0.0.13
+    , wizards >=1.0
+  default-language: GHC2021
+  if (flag(debug))
+    cpp-options: -DDEBUG
+
+test-suite unittest
+  type: exitcode-stdio-1.0
+  main-is: unittest.hs
+  hs-source-dirs:
+      test
+  ghc-options: -Wall -Wno-incomplete-uni-patterns -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind -optP-Wno-nonportable-include-path
+  cpp-options: -DVERSION="2.0"
+  build-depends:
+      Decimal >=0.5.1
+    , aeson >=2.2.5.1 && <2.4
+    , ansi-terminal >=0.9
+    , base >=4.18 && <4.23
+    , bytestring
+    , cmdargs >=0.10
+    , containers >=0.5.9
+    , data-default >=0.5
+    , directory
+    , extra >=1.7.11
+    , filepath
+    , githash >=0.1.6.2
+    , haskeline >=0.6
+    , hledger
+    , hledger-lib ==2.0.*
+    , http-client
+    , http-types
+    , math-functions >=0.3.3.0
+    , megaparsec >=7.0.0 && <9.8 || >=9.8.1 && <9.9
+    , microlens >=0.4
+    , mtl >=2.2.1
+    , open-browser >=0.4
+    , process
+    , regex-tdfa
+    , req
+    , safe >=0.3.20
+    , split >=0.1
+    , tabular >=0.2
+    , tasty >=1.2.3
+    , temporary
+    , text >=1.2.4.1
+    , text-ansi >=0.2.1
+    , time >=1.5
+    , timeit
+    , transformers
+    , unordered-containers
+    , utf8-string >=0.3.5
+    , utility-ht >=0.0.13
+    , wizards >=1.0
+  default-language: GHC2021
+  if (flag(debug))
+    cpp-options: -DDEBUG
+
+benchmark bench
+  type: exitcode-stdio-1.0
+  main-is: bench.hs
+  hs-source-dirs:
+      bench
+  ghc-options: -Wall -Wno-incomplete-uni-patterns -Wno-missing-signatures -Wno-orphans -Wno-type-defaults -Wno-unused-do-bind -optP-Wno-nonportable-include-path
+  cpp-options: -DVERSION="2.0"
+  build-depends:
+      Decimal >=0.5.1
+    , aeson >=2.2.5.1 && <2.4
+    , ansi-terminal >=0.9
+    , base >=4.18 && <4.23
+    , bytestring
+    , cmdargs >=0.10
+    , containers >=0.5.9
+    , criterion
+    , data-default >=0.5
+    , directory
+    , extra >=1.7.11
+    , filepath
+    , githash >=0.1.6.2
+    , haskeline >=0.6
+    , hledger
+    , hledger-lib ==2.0.*
+    , html
+    , http-client
+    , http-types
+    , math-functions >=0.3.3.0
+    , megaparsec >=7.0.0 && <9.8 || >=9.8.1 && <9.9
+    , microlens >=0.4
+    , mtl >=2.2.1
+    , open-browser >=0.4
+    , process
+    , regex-tdfa
+    , req
+    , safe >=0.3.20
+    , split >=0.1
+    , tabular >=0.2
+    , tasty >=1.2.3
+    , temporary
+    , text >=1.2.4.1
+    , text-ansi >=0.2.1
+    , time >=1.5
+    , timeit
+    , transformers
+    , unordered-containers
+    , utf8-string >=0.3.5
+    , utility-ht >=0.0.13
+    , wizards >=1.0
+  buildable: False
+  default-language: GHC2021
+  if (flag(debug))
+    cpp-options: -DDEBUG
