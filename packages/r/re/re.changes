@@ -1,4 +1,37 @@
 -------------------------------------------------------------------
+Wed Dec  9 18:39:03 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 4.14.0
+  Security Fixes
+  * GHSA-mx42-5mhg-xqhv
+  * GHSA-mwj2-vwrx-5qvm
+  * GHSA-rhf8-6q7v-jwgc
+  * GHSA-84rg-qrg9-xc4c
+  * GHSA-8453-rw9w-vjqc
+  * GHSA-5c2h-vmpx-gjjc
+  Changes
+  * main,httpauth: cast atomic values in printf arguments.
+  * sipsess: pass BYE request to close handler.
+  * sip: do not send a request canceled during DNS resolution.
+  * sip: fail a request when its TCP connection closes.
+  * sip/transp: fix use-after-free in connection queue loops.
+  * sip/dialog: refactor route offset handling.
+  * test: sipauth - pass buffer size to mbuf_read_str.
+  * ice: send a connectivity check every Ta.
+  * sipreg: add Contact rewrite from Via received/rport.
+  * sip: bound SIP start-line parsing to avoid quadratic CPU cost.
+  * fmt/regex: add start and end match anchor expression.
+  * sip: free a request released before any response.
+  * sip/transp: set optional origin header for ws/wss connections.
+  * test: handle ESKIPPED avoids retest to fail.
+  * sip/auth: fix broken stale nonce servers.
+  * srtp: harden receive path against forged and replayed packets.
+  * async: clear the work arg before calling the callback.
+  * sip: clean up websock logging.
+  * tls/openssl/sni: fix x509_match_alt_name octet double free and
+    ASN1 leak.
+
+-------------------------------------------------------------------
 Wed Nov  4 20:29:01 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 4.13.0
