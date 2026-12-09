@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec  8 20:10:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.10.2:
+  * Add AgentCore Payments checkout middleware (beta):
+    AgentCorePaymentsCheckoutMiddleware with create_checkout and
+    get_payment_intent tools plus a backend client, behind the
+    new payments extra (bedrock-agentcore >= 1.30.0)
+
+-------------------------------------------------------------------
 Tue Dec  8 00:01:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.10.1:

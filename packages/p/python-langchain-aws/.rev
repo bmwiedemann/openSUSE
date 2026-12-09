@@ -282,4 +282,12 @@ No dependency floor changes.
     <comment>Update python-langchain-aws to 1.10.1: Amazon Ergo support, ChatBedrock/Converse and BedrockRerank fixes, refreshed model profiles.</comment>
     <requestid>1403800</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>42db984689ded4620023955d1ea04df0</srcmd5>
+    <version>1.10.2</version>
+    <time>1796841322</time>
+    <user>anag_factory</user>
+    <comment>Update to 1.10.2: AgentCore Payments checkout middleware (beta); runtime deps unchanged</comment>
+    <requestid>1404114</requestid>
+  </revision>
 </revisionlist>
