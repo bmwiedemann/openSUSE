@@ -55,12 +55,12 @@
 
 %if %{with bpf} && 0%{?suse_version}
 %if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 150600 || (0%{?sle_version} == 150500 && 0%{?is_opensuse})
-%global llvm_version 17
+%global older_sle_llvm_version 17
 %else
 %if 0%{?sle_version} >= 150300
-%global llvm_version 16
+%global older_sle_llvm_version 16
 %else
-%global llvm_version 13
+%global older_sle_llvm_version 13
 %endif
 %endif
 %endif
@@ -142,13 +142,13 @@ BuildRequires:  npm >= 18
 
 %if %{with bpf}
 %if 0%{?suse_version}
-# Use latest llvm/clang on TW
-%if 0%{?suse_version} == 1699
+# Use latest llvm/clang on TW and sufficiently new SLESes/Leaps
+%if 0%{?suse_version} > 1610
 BuildRequires:  clang
 BuildRequires:  llvm
 %else
-BuildRequires:  clang%{?llvm_version}
-BuildRequires:  llvm%{?llvm_version}
+BuildRequires:  clang%{?older_sle_llvm_version}
+BuildRequires:  llvm%{?older_sle_llvm_version}
 %if 0%{?sle_version} == 150500 && !0%{?is_opensuse}
 BuildRequires:  llvm16-libclang13
 %endif

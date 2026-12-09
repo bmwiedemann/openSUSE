@@ -255,4 +255,12 @@ causing crashes in libbpfgo.</comment>
     <comment>1</comment>
     <requestid>1398720</requestid>
   </revision>
+  <revision rev="29" vrev="2">
+    <srcmd5>0e954218037b4c95020a919f1f94cc22</srcmd5>
+    <version>0.77.3.0.git141.b1612b50b</version>
+    <time>1796841435</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404272</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Nov 27 15:51:30 UTC 2026 - Martin Jambor <mjambor@suse.com>
+
+- Stop dragging old LLVM 17 to new SLESes and Leaps.
+
+-------------------------------------------------------------------
 Fri Nov 13 15:14:42 UTC 2026 - Darragh O'Reilly <doreilly@suse.com>
 
 - Update to version 0.77.3.0.git141.b1612b50b:
