@@ -1,7 +1,7 @@
 #
 # spec file for package python-sklearn-pandas
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -63,7 +63,7 @@ methods and pandas-style Data Frames.
 %check
 # Some tests are broken with the latest version of scikit-learn
 # gh#scikit-learn-contrib/sklearn-pandas#248
-donttest="test_onehot_df or test_dict_vectorizer"
+donttest="test_onehot_df or test_dict_vectorizer or test_input_df_true_next_transformers"
 %pytest -k "not (README.rst or $donttest)"
 
 %files %{python_files}

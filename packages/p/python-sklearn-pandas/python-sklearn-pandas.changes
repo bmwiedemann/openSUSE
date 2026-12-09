@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 17:10:55 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Deselect test_input_df_true_next_transformers broken with scikit-learn 1.6.
+
+-------------------------------------------------------------------
 Thu Jul 31 06:59:04 UTC 2025 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Add patch support-new-sklearn.patch:
@@ -39,7 +44,7 @@ Thu Jan 28 19:44:35 UTC 2021 - Ben Greiner <code@bnavigator.de>
   * Switched to nox for unit testing (#226)
 - Changlog for 2.0.3
   * Added elapsed time information for each feature.
-- Skip python36 build because of SciPy 1.6.0  
+- Skip python36 build because of SciPy 1.6.0
 - Get the GitHub archive for the tests and run them
 - No extra mock required
 

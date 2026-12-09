@@ -83,4 +83,12 @@
   * Support sklearn &gt;= 1.7 changes.</comment>
     <requestid>1296707</requestid>
   </revision>
+  <revision rev="11" vrev="5">
+    <srcmd5>dfadb505d5297aaa50176cc6e3b6bacf</srcmd5>
+    <version>2.2.0</version>
+    <time>1796841358</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404201</requestid>
+  </revision>
 </revisionlist>
