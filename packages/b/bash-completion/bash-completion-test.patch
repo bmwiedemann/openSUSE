@@ -1,31 +1,6 @@
-commit d1a48426003deab06fc9c7296503712ba9da1349
-Author: Werner Fink <werner@suse.de>
-Date:   Wed Sep 30 11:29:27 2026 +0200
-
-    Expand variables instead of escaping them
-    
-    I had several bug reports all with similar content:
-    
-    ```
-    export SCRATCH_AREA=/dev/shm
-    ls $SCR<tab>
-    ls \$SCRATCH_AREA/
-    ```
-    
-    Signed-off-by: Werner Fink <werner@suse.de>
-
-Merged former patches
-* FOO-dir-completion-boo905348.patch
-* backtick-completion-boo940835.patch
-* backticks-bsc963140.patch
-* respect-variables-boo940837.patch
-to this one for a possible pull request
-
-diff --git bash_completion bash_completion
-index 35586606..d71b5b73 100644
 --- a/bash_completion
-+++ b/bash_completion
-@@ -1303,6 +1303,7 @@ _comp_quote_compgen()
++++ b/bash_completion	2026-12-08 11:59:57.759043415 +0000
+@@ -1327,6 +1327,7 @@ _comp_quote_compgen()
  _comp_compgen_filedir()
  {
      _comp_compgen_tilde && return
@@ -33,7 +8,7 @@ index 35586606..d71b5b73 100644
  
      local -a toks
      local _dir="" _filenames="" _xspec=""
-@@ -2015,6 +2016,56 @@ _comp_compgen_tilde()
+@@ -2039,6 +2040,56 @@ _comp_compgen_tilde()
      return 1
  }
  
@@ -90,7 +65,7 @@ index 35586606..d71b5b73 100644
  # Expand string starting with tilde (~)
  # We want to expand ~foo/... to /home/foo/... to avoid problems when
  # word-to-complete starting with a tilde is fed to commands and ending up
-@@ -3206,8 +3257,19 @@ _comp_compgen_commands()
+@@ -3235,8 +3286,19 @@ _comp_compgen_commands()
  # @since 2.12
  _comp_complete_longopt()
  {
@@ -112,8 +87,21 @@ index 35586606..d71b5b73 100644
  
      case "${prev,,}" in
          --help | --usage | --version)
-diff --git completions-core/cd.bash completions-core/cd.bash
-index 4b0307a1..e1805472 100644
+@@ -3286,10 +3348,12 @@ _comp_complete_longopt()
+ complete -F _comp_complete_longopt \
+     a2ps awk base{32,64,nc} bash bc bison cat chroot colordiff comm cp csplit \
+     cut date df diff dir du enscript expand fmt fold gperf grep grub head irb \
+-    ld ldd less ln ls m4 mkdir mkfifo mknod mv netstat nl nm numfmt objcopy \
+-    objdump od paste pr ptx readelf readlink realpath rm rmdir sed seq shar \
++    ld ldd less ln m4 mkfifo mknod mv netstat nl nm numfmt objcopy \
++    objdump od paste pr ptx readelf readlink realpath sed seq shar \
+     shred shuf sort split stat strip sum sync tac tail tee texindex touch tr \
+     uname unexpand uniq units vdir wc who
++complete -F _comp_complete_longopt -o bashdefault -o default -o filenames ls ll la l ls-l lf
++complete -F _comp_complete_longopt -o bashdefault -o default -o filenames mkdir rm rmdir
+ 
+ # @since 2.12
+ declare -Ag _comp_xspecs
 --- a/completions-core/cd.bash
 +++ b/completions-core/cd.bash
 @@ -64,7 +64,16 @@ _comp_cmd_cd__compgen_cdpath()
@@ -124,7 +112,7 @@ index 4b0307a1..e1805472 100644
 +    _comp_initialize -- "$@" || {
 +        if [[ ${#COMPREPLY[@]} -eq 1 ]]; then
 +            local i=${COMPREPLY[0]}
-+            if [[ "$i" == "$cur" && $i != "*/" ]]; then
++            if [[ "$i" == "$cur" && $i != */ ]]; then
 +                _comp_compgen_dollar "$i" || return
 +                COMPREPLY[0]="${i%%/}/"
 +            fi
@@ -134,9 +122,28 @@ index 4b0307a1..e1805472 100644
  
      if [[ $cur == -* ]]; then
          _comp_compgen_help -c help "$1"
-diff --git test/t/test_dollar.py test/t/test_dollar.py
-new file mode 100644
-index 00000000..b7443699
+--- a/test/t/test_core.py
++++ b/test/t/test_core.py	2026-09-30 09:56:04.988991516 +0000
+@@ -0,0 +1,19 @@
++import pytest
++from conftest import assert_bash_exec
++
++@pytest.mark.bashcomp(cmd=None, temp_cwd=True)
++class TestBoo717151:
++    COMMANDS = ["cat", "cp", "mkdir", "mv", "rm", "ls"]
++
++    @pytest.mark.parametrize("cmd", COMMANDS)
++    def test_directory_completion_no_extra_space_boo717151(self, bash, cmd):
++        """Test directory completion appends slash instead of space (boo#717151)."""
++        from conftest import PS1
++
++        assert_bash_exec(bash, "mkdir -p test_dir_boo717151")
++
++        bash.send(f"{cmd} test_dir_boo\t")
++        bash.expect(r"test_dir_boo717151/")
++
++        bash.sendintr()
++        bash.expect_exact(PS1)
 --- a/test/t/test_dollar.py
 +++ b/test/t/test_dollar.py
 @@ -0,0 +1,67 @@
@@ -206,4 +213,35 @@ index 00000000..b7443699
 +            bash.expect_exact(PS1)
 +
 +            assert_bash_exec(bash, "unset SCRATCH_AREA")
++            bash.delaybeforesend = old_delay
+--- a/test/t/test_ls.py
++++ b/test/t/test_ls.py	2026-09-30 11:39:58.301243109 +0000
+@@ -38,3 +38,28 @@ class TestLs:
+         completion = assert_complete(bash, "ls ~%s" % part)
+         assert completion == full[len(part) :]
+         assert completion.endswith(" ")
++
++    @pytest.mark.bashcomp(temp_cwd=True)
++    def test_glob_expansion_offer_more_than_only_first_file(self, bash):
++        """~Test fallback to glob expansion for ls (opensuse #889319)."""
++        from conftest import PS1
++
++        assert_bash_exec(bash, "touch graphviz-gvedit.spec graphviz.spec other_file.txt")
++
++        old_delay = bash.delaybeforesend
++        bash.delaybeforesend = 0.05
++
++        try:
++            bash.send("ls *spec\t")
++     
++            bash.expect(r"graphviz-gvedit\.spec")
++            bash.expect(r"graphviz\.spec")
++  
++            bash.expect_exact("ls *spec")
++
++            assert "other_file.txt" not in bash.before
++
++        finally:
++            bash.sendintr()
++            bash.expect_exact(PS1)
 +            bash.delaybeforesend = old_delay

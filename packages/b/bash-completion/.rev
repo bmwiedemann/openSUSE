@@ -708,4 +708,41 @@
   be removed like adb and the fallbacks like bts</comment>
     <requestid>1381879</requestid>
   </revision>
+  <revision rev="67" vrev="1">
+    <srcmd5>f5ad26607d33851c1cf966b7e4e1f65e</srcmd5>
+    <version>2.19.0</version>
+    <time>1796841283</time>
+    <user>anag_factory</user>
+    <comment>- Update to 2.19.0: 
+  NOTE: Upstream is not willingly or able to fix long standing bugs
+  Features
+    *sum: treat uppercase variant of *sums as checksum file (941f472)
+    awless: add 3rd-party fallback completion loader (c70b75b)
+    aws: add 3rd-party fallback completion loader (1522dac)
+    curl: add more option arg (non-)completions (ee74f36)
+    dockerfmt: add fallback 3rd party completion loader (0f9e255)
+    flutter: add 3rd-party fallback completion loader (ad988d0)
+    go: add 3rd-party fallback completion loader (9030f99)
+    herdr: add 3rd-party fallback completion loader (4097523)
+    hermes: add 3rd party fallback completion loader (eff6adf)
+    jq: complete *.ndjson input files (5ffa3d7)
+    jq: complete *.ndjson input files (a5fd0dc)
+    node: add fallback 3rd party completion loader (0eb8681)
+    nono: add 3rd party fallback completion loader (11e1f90)
+    pandoc: add fallback 3rd party completion loader (dbfb252)
+    pass-cli: add fallback 3rd party completion loader (e2848b1)
+    pew: add 3rd-party fallback completion loader (906735d)
+    pipx: add 3rd-party fallback completion loader (4ad8970)
+    prek: add fallback 3rd party completion loader (23361e3)
+    sbx: add fallback 3rd party completion loader (da92dce)
+    sudo: recognize --preserve-env taking an arg (a33deaa)
+    svu: add fallback 3rd party completion loader (4fccd7f)
+    taplo: add fallback 3rd party completion loader (a8f687e)
+    topgrade: add fallback 3rd party completion loader (c285005)
+    xh: add 3rd party fallback completion loader (f5c4c0d)
+    zizmor: add fallback 3rd party completion loader (864ce41)
+  Bug Fixes
+    _modules: exclude source trees from kernel module lookup (#1736) (43d0dc5)</comment>
+    <requestid>1403957</requestid>
+  </revision>
 </revisionlist>

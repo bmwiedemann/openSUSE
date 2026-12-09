@@ -17,7 +17,8 @@
 
 
 %global flavor @BUILD_FLAVOR@%{nil}
-%bcond_without  debug
+%bcond_with     debug
+%bcond_without  testsonly
 
 %if "%{flavor}" == "doc"
 %define build_core 0
@@ -31,7 +32,7 @@
 
 %global _name   bash-completion
 Name:           %{_name}%{?nsuffix}
-Version:        2.18.0
+Version:        2.19.0
 Release:        0
 %if %{build_core}
 Summary:        Programmable Completion for Bash
@@ -44,29 +45,18 @@ Provides:       bash-completion:%{_defaultdocdir}/%{_name}/AUTHORS
 URL:            https://github.com/scop/bash-completion/
 Source0:        https://github.com/scop/bash-completion/releases/download/%{version}/%{_name}-%{version}.tar.xz
 Source1:        bash-completion-rpmlintrc
-# PATCH-FIX-UPSTREAM bnc#717151 -- Terminal tab autocompletion error
-Patch0:         %{_name}-2.4.patch
-# PATCH-FIX-SUSE boo#905348 -- tab completion with shell variable changes command line with backslash
-# PATCH-FIX-SUSE boo#940835
-# PATCH-FIX-SUSE boo#963140
-# PATCH-FIX-SUSE boo#940837, bsc#959299
-Patch3:         dollar-completion-boo905348-boo940835-boo963140-boo940837.patch
+# PATCH-CHECK-SUSE check for older bugs now fixed upstream
+Patch0:         bash-completion-test.patch
 # PATCH-FIX-SUSE
 Patch4:         qdbus-qt5.patch
-# PATCH-FIX-SUSE boo#889319
-Patch5:         ls-completion-boo889319.patch
 # PATCH-FIX-SUSE bsc#946875
 Patch7:         LVM-completion-bsc946875.patch
-# PATCH-FIX-SUSE boo#958462
-Patch9:         rm-completion-smart-boo958462.patch
 # PATCH-FIX-SUSE boo#1090515
 Patch11:        bash-completion-2.7-unRAR-remove.patch
 # PATCH-FIX-SUSE boo#1190929
 Patch13:        boo1190929-9af4afd0.patch
 # PATCH-FIX-SUSE boo#1199724
 Patch14:        bsc1199724-modules.patch
-# PATCH-FIX-SUSE boo#1221414 -- shells/bash-completion: Bug
-Patch15:        boo1221414-scp.patch
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
 BuildArch:      noarch
@@ -111,10 +101,21 @@ package bash-completion.
 %else
 %setup -q -n %{_name}-%{version}
 typeset -i i=0
+set +x
 for p_file in %{patches}; do
     : $((i++))
     echo "Apply patch $p_file with suffix .p$i ..."
+%if %{without testsonly}
     %{__patch} -p1 -b -z .p${i} --fuzz=%{_default_patch_fuzz} %{_default_patch_flags} < "$p_file"
+%else
+    if grep -q /test/t/ "$p_file"; then
+	echo "... but only test part of $p_file ..."
+	sed -nr '\@^--- .*/test/t/@,$p' "$p_file" | \
+	    %{__patch} -p1 -b -z .p${i} --fuzz=%{_default_patch_fuzz} %{_default_patch_flags}
+    else
+	%{__patch} -p1 -b -z .p${i} --fuzz=%{_default_patch_fuzz} %{_default_patch_flags} < "$p_file" || :
+    fi
+%endif
 done
 %endif
 

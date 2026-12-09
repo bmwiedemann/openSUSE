@@ -1,4 +1,67 @@
 -------------------------------------------------------------------
+Mon Dec  7 14:31:19 UTC 2026 - Dr. Werner Fink <werner@suse.de>
+
+- Update to 2.19.0: 
+  NOTE: Upstream is not willingly or able to fix long standing bugs
+  Features
+    *sum: treat uppercase variant of *sums as checksum file (941f472)
+    awless: add 3rd-party fallback completion loader (c70b75b)
+    aws: add 3rd-party fallback completion loader (1522dac)
+    curl: add more option arg (non-)completions (ee74f36)
+    dockerfmt: add fallback 3rd party completion loader (0f9e255)
+    flutter: add 3rd-party fallback completion loader (ad988d0)
+    go: add 3rd-party fallback completion loader (9030f99)
+    herdr: add 3rd-party fallback completion loader (4097523)
+    hermes: add 3rd party fallback completion loader (eff6adf)
+    jq: complete *.ndjson input files (5ffa3d7)
+    jq: complete *.ndjson input files (a5fd0dc)
+    node: add fallback 3rd party completion loader (0eb8681)
+    nono: add 3rd party fallback completion loader (11e1f90)
+    pandoc: add fallback 3rd party completion loader (dbfb252)
+    pass-cli: add fallback 3rd party completion loader (e2848b1)
+    pew: add 3rd-party fallback completion loader (906735d)
+    pipx: add 3rd-party fallback completion loader (4ad8970)
+    prek: add fallback 3rd party completion loader (23361e3)
+    sbx: add fallback 3rd party completion loader (da92dce)
+    sudo: recognize --preserve-env taking an arg (a33deaa)
+    svu: add fallback 3rd party completion loader (4fccd7f)
+    taplo: add fallback 3rd party completion loader (a8f687e)
+    topgrade: add fallback 3rd party completion loader (c285005)
+    xh: add 3rd party fallback completion loader (f5c4c0d)
+    zizmor: add fallback 3rd party completion loader (864ce41)
+  Bug Fixes
+    _modules: exclude source trees from kernel module lookup (#1736) (43d0dc5)
+    apt-get: handle options after subcommands (b7b7573)
+    apt-get: handle options after subcommands (87631cd), closes #1690
+    avoid consuming stdin on remote scp/ssh/rsync completion wait (30f9da8)
+    chronyc: nounset error when a command has no arguments to offer (b5ce2b9)
+    do not export functions and variables with set -a (ca868af), closes #1422
+    ipmitool: nounset error when no subcommand is given (35074da)
+    iscsiadm: nounset error when words[2] is not a known mode (c69d5d3)
+    make: exclude .NOTINTERMEDIATE and .WAIT from target completion (#1715) (6feb28c)
+    make: offer phony targets as-is instead of collapsing them (b29d4ea), closes #1219
+    make: properly skip the "Not a target" block in the helper AWK (6bb9953)
+    opencode: make 3rd party fallback loader work with v2 too (b111f5c)
+    rdesktop: avoid nounset error when --help yields no options (8f4ecc3)
+    rpcdebug: avoid nounset error for -s/-c without -m (3b90e25)
+    rpmbuild: avoid nounset error when no build mode is given (1820c96)
+    scp,sftp: query ssh for -c ciphers (7150f45)
+    scp: respect completion-ignore-case for local paths (78ad4a9)
+    scp: use less remote filename escaping where supported (d6ad3ce)
+    sudo: do not offer completions after --help/--version (35df24e)
+- Port patches
+  * bsc1199724-modules.patch
+- Remove patches as now fixed or partly fixed
+  * boo1221414-scp.patch
+  * bash-completion-2.4.patch
+  * ls-completion-boo889319.patch
+  * rm-completion-smart-boo958462.patch
+  * dollar-completion-boo905348-boo940835-boo963140-boo940837.patch
+    most now part of bash-completion-test.patch
+- Add new patch to support further expansion of variables
+  * bash-completion-test.patch
+
+-------------------------------------------------------------------
 Thu Oct  1 11:04:18 UTC 2026 - Dr. Werner Fink <werner@suse.de>
 
 - Based on the new fallback feature: split old delete list of

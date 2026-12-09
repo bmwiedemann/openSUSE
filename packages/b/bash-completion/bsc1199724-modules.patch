@@ -6,12 +6,16 @@ Index: bash-completion-2.17.0/bash_completion
 ===================================================================
 --- bash-completion-2.17.0.orig/bash_completion
 +++ bash-completion-2.17.0/bash_completion
-@@ -2345,7 +2345,7 @@ _comp_compgen_kernel_modules()
-     local _modpath=/lib/modules/$1
-     _comp_compgen_split -- "$(command ls -RL "$_modpath" 2>/dev/null |
-         command sed -ne 's/^\(.*\)\.k\{0,1\}o\(\.[gx]z\)\{0,1\}$/\1/p' \
+@@ -2320,10 +2371,10 @@ _comp_compgen_kernel_modules()
+         \( -path "$_modpath/build" -o -path "$_modpath/source" \) -prune -o \
+         \( -name '*.ko' -o -name '*.o' \
+         -o -name '*.ko.[gx]z' -o -name '*.o.[gx]z' \
+-        -o -name '*.ko.zst' \) -print 2>/dev/null |
++        -o -name '*.ko.zst' -o -name '*.ko.bz2' \) -print 2>/dev/null |
+         command sed -ne 's/.*\///' \
+             -e 's/^\(.*\)\.k\{0,1\}o\(\.[gx]z\)\{0,1\}$/\1/p' \
 -            -e 's/^\(.*\)\.ko\.zst$/\1/p')"
-+            -e 's/^\(.*\)\.ko\.zst$/\1/p' -e 's/^\(.*\)\.ko\.bz2$/\1/p')"
++            -e 's/^\(.*\)\.ko\.zst$/\1/p'  -e 's/^\(.*\)\.ko\.bz2$/\1/p')"
  }
  
  # This function completes on inserted kernel modules
