@@ -1,0 +1,5 @@
+<package name="guile-bstructs" project="openSUSE:Factory">
+  <title>Efficient binary structures for Guile</title>
+  <description>Guile-bstructs provides an efficient implementation of low-level binary
+structures for Guile Scheme, inspired by Chez Scheme's ftypes.</description>
+</package>

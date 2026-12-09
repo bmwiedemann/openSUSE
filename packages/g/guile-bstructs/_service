@@ -1,0 +1,14 @@
+<services>
+  <service name="tar_scm" mode="manual">
+    <param name="url">https://git.dthompson.us/guile-bstructs.git</param>
+    <param name="scm">git</param>
+    <param name="revision">v0.2.0</param>
+    <param name="version">0.2.0</param>
+    <param name="filename">guile-bstructs</param>
+    <param name="exclude">.git</param>
+  </service>
+  <service name="recompress" mode="manual">
+    <param name="file">*.tar</param>
+    <param name="compression">gz</param>
+  </service>
+</services>
