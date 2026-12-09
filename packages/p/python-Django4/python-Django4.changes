@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Tue Dec  8 12:55:10 UTC 2026 - Markéta Machová <mmachova@suse.com>
+
+- Add security patches:
+  * CVE-2026-124827: Server-side file-write via RasterField assignment
+    (bsc#1292901)
+    * CVE-2026-124827.patch
+  * CVE-2026-132092: Potential SQL injection in range and in lookups
+    (bsc#1292899)
+    * CVE-2026-132092.patch
+  * CVE-2026-125673: Potential cache poisoning via dot segments in
+    request paths (bsc#1292898)
+    * CVE-2026-125673.patch
+  * CVE-2026-119642: Information leakage in admin changelist via “pk”
+    alias for OneToOneField (bsc#1292896)
+    * CVE-2026-119642.patch
+  * CVE-2026-127929: Information leakage in admin changelist via
+    reverse relations (bsc#1292900)
+    * CVE-2026-127929.patch
+  * CVE-2026-132809: Heap buffer overflow in OGRGeometry.wkb
+    (bsc#1292895)
+    * CVE-2026-132809.patch
+- Add CVE-2026-111362-followup.patch to fix a regression introduced
+  by the mentioned CVE fix
+
+-------------------------------------------------------------------
 Mon Nov  9 14:12:51 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - Add security patches:

@@ -106,6 +106,20 @@ Patch29:        CVE-2026-111362.patch
 Patch30:        CVE-2026-113593.patch
 # PATCH-FIX-UPSTREAM CVE-2026-114582.patch bsc#1289350
 Patch31:        CVE-2026-114582.patch
+# PATCH-FIX-UPSTREAM https://github.com/django/django/commit/33d2e5948a0bd365d1f41901bf7e44ec25ec6101 Fixed #37491 -- Reraised RecursionError as ValueError for deeply nested GeoJSON.
+Patch32:        CVE-2026-111362-followup.patch
+# PATCH-FIX-UPSTREAM CVE-2026-124827.patch bsc#1292901
+Patch33:        CVE-2026-124827.patch
+# PATCH-FIX-UPSTREAM CVE-2026-132092.patch bsc#1292899
+Patch34:        CVE-2026-132092.patch
+# PATCH-FIX-UPSTREAM CVE-2026-125673.patch bsc#1292898
+Patch35:        CVE-2026-125673.patch
+# PATCH-FIX-UPSTREAM CVE-2026-119642.patch bsc#1292896
+Patch36:        CVE-2026-119642.patch
+# PATCH-FIX-UPSTREAM CVE-2026-127929.patch bsc#1292900
+Patch37:        CVE-2026-127929.patch
+# PATCH-FIX-UPSTREAM CVE-2026-132809.patch bsc#1292895
+Patch38:        CVE-2026-132809.patch
 BuildRequires:  %{python_module Jinja2 >= 2.9.2}
 BuildRequires:  %{python_module Pillow >= 6.2.0}
 BuildRequires:  %{python_module PyYAML}
