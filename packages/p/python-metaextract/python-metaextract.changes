@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 15:58:17 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add metaextract-setuptools-has-ext-modules.patch: Normalize has_ext_modules to bool for setuptools >= 72 (upstream commit eb296512).
+
+-------------------------------------------------------------------
 Wed Oct  2 11:17:35 UTC 2024 - Matej Cepl <mcepl@cepl.eu>
 
 - Add tests-tests_require.patch fixing broken tests
@@ -28,7 +33,7 @@ Thu Oct 13 15:05:49 UTC 2022 - Thomas Bechtold <thomasbechtold@jpberlin.de>
 -------------------------------------------------------------------
 Thu Sep 29 16:10:29 UTC 2022 - Yogalakshmi Arunachalam <yarunachalam@suse.com>
 
-- Update to Version 1.0.8: 
+- Update to Version 1.0.8:
   * Merge pull request #15 from toabctl/gh-instead-of-travis
   * Move from Travis CI to github actions
   * Merge pull request #14 from toabctl/drop-pytest-runner

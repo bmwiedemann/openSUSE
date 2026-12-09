@@ -1,0 +1,75 @@
+From: Thomas Bechtold <thomasbechtold@jpberlin.de>
+Subject: Normalize has_ext_modules to bool for setuptools >= 72
+References: https://github.com/toabctl/metaextract/commit/eb296512d0b181297bbf68ce069e80b0ece4fbef
+
+setuptools >= 72 returns False instead of None for has_ext_modules()
+which broke the tests. Convert has_ext_modules to bool and update test
+expectations.
+
+--- a/metaextract/metaextract.py
++++ b/metaextract/metaextract.py
+@@ -70,6 +70,10 @@ class SetupPyDistribution(object):
+                 data['{}'.format(func.replace('get_', ''))] = getattr(
+                     self.distribution, func)()
+
++        # setuptools >= 72 returns False instead of None
++        if 'has_ext_modules' in data:
++            data['has_ext_modules'] = bool(data['has_ext_modules'])
++
+         data_with_version = {
+             'version': DATA_VERSION,
+             'data': data
+--- a/metaextract/tests/test_metaextract.py
++++ b/metaextract/tests/test_metaextract.py
+@@ -146,7 +146,7 @@ class TestMetaExtract(object):
+             "setuptools_simple", {
+                 'entry_points': None, 'extras_require': {'extra1': ['pkg1']},
+                 'install_requires': ['bar', 'foo'], 'python_requires': None,
+-                'setup_requires': [], 'has_ext_modules': None,
++                'setup_requires': [], 'has_ext_modules': False,
+                 'scripts': None, 'data_files': None}
+         ),
+         (
+@@ -154,21 +154,21 @@ class TestMetaExtract(object):
+                 'entry_points': None, 'extras_require': {
+                     'extra1': ['pkg1'], 'extra2': ['pkg2', 'pkg3']},
+                 'install_requires': ['bar', 'foo'], 'python_requires': None,
+-                'setup_requires': [], 'has_ext_modules': None,
++                'setup_requires': [], 'has_ext_modules': False,
+                 'scripts': None, 'data_files': None}
+         ),
+         (
+             "setuptools_simple_unicode_and_header", {
+                 'entry_points': None, 'extras_require': {},
+                 'install_requires': ['bar', 'foo'], 'python_requires': None,
+-                'setup_requires': [], 'has_ext_modules': None,
++                'setup_requires': [], 'has_ext_modules': False,
+                 'scripts': None, 'data_files': None}
+         ),
+         (
+             "setuptools_full", {
+                 'install_requires': ['bar', 'foo'], 'setup_requires': [],
+                 'python_requires': '>=2.6,!=3.0.*,!=3.1.*,!=3.2.*',
+-                'has_ext_modules': None, 'scripts': ['scripts/testpkg'],
++                'has_ext_modules': False, 'scripts': ['scripts/testpkg'],
+                 'data_files': [
+                     ['man/man1', ['doc/testpkg.1']],
+                     ['share/doc/testpgk',
+@@ -194,7 +194,7 @@ class TestMetaExtract(object):
+         ),
+         (
+             "distutils_simple",
+-            {'data_files': None, 'has_ext_modules': None, 'scripts': None,
++            {'data_files': None, 'has_ext_modules': False, 'scripts': None,
+              'version': '1.0'}
+         ),
+         (
+@@ -206,7 +206,7 @@ class TestMetaExtract(object):
+             {'entry_points': {'console_scripts': ['entry2 = pkg1:main']},
+              'extras_require': {}, 'install_requires': [],
+              'python_requires': None, 'setup_requires': ['pbr>=1.0'],
+-             'has_ext_modules': None, 'scripts': None, 'data_files': None,
++             'has_ext_modules': False, 'scripts': None, 'data_files': None,
+              'version': '1'}
+         ),
+         (

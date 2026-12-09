@@ -1,7 +1,7 @@
 #
 # spec file for package python-metaextract
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -28,6 +28,8 @@ Source:         https://github.com/toabctl/metaextract/archive/%{version}.tar.gz
 # PATCH-FIX-UPSTREAM tests-tests_require.patch gh#toabctl/metaextract#20 mcepl@suse.com
 # Fix failing tests
 Patch0:         tests-tests_require.patch
+# PATCH-FIX-UPSTREAM metaextract-setuptools-has-ext-modules.patch gh#toabctl/metaextract#eb296512 -- Normalize has_ext_modules to bool for setuptools >= 72
+Patch1:         metaextract-setuptools-has-ext-modules.patch
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
