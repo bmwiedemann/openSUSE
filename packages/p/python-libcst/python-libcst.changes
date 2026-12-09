@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sun Nov 29 21:46:33 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 1.9.0:
+  * Add support for Python 3.15 by @AlexWaygood and @thatch in
+    https://github.com/Instagram/LibCST/pull/1454 and
+    https://github.com/Instagram/LibCST/pull/1456
+  * Add `CodemodCommand` helpers for adding and removing imports
+  * Recognize Python 3.14 parser configurations
+  * Allow a trailing comma after `**rest` in class patterns
+  * Document the new `CodemodCommand` import helpers
+  * Fix the `tokenize` function's docstring grammar
+  * Remove the retired macOS 13 runner from CI
+- drop support-py315.patch (upstream)
+
+-------------------------------------------------------------------
 Thu Jul 23 07:42:16 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - add support-py315.patch to support py315

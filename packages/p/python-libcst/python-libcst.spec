@@ -27,15 +27,13 @@
 %define modname libcst
 %{?sle15_python_module_pythons}
 Name:           python-libcst%{psuffix}
-Version:        1.8.6
+Version:        1.9.0
 Release:        0
 Summary:        Python 3.5+ concrete syntax tree with AST-like properties
 License:        MIT
 URL:            https://github.com/Instagram/LibCST
 Source0:        https://files.pythonhosted.org/packages/source/l/libcst/%{modname}-%{version}.tar.gz
 Source1:        vendor.tar.zst
-# PATCH-FIX-UPSTREAM https://github.com/Instagram/LibCST/pull/1454
-Patch1:         support-py315.patch
 BuildRequires:  %{python_module base >= 3.9}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools-rust}

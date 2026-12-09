@@ -204,4 +204,12 @@
     <comment>- add support-py315.patch to support py315</comment>
     <requestid>1367641</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>a49023e1907ecfbd3acd4b747f338c5e</srcmd5>
+    <version>1.9.0</version>
+    <time>1796841231</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1403486</requestid>
+  </revision>
 </revisionlist>
