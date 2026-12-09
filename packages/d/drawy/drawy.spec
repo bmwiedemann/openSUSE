@@ -17,11 +17,11 @@
 
 
 %define kf6_version 6.19.0
-%define qt6_version 6.9.0
+%define qt6_version 6.10.0
 
 %bcond_without released
 Name:           drawy
-Version:        1.0.2
+Version:        1.1.0
 Release:        0
 Summary:        Whiteboard application
 License:        GPL-3.0-or-later
@@ -44,6 +44,7 @@ BuildRequires:  cmake(KF6Crash) >= %{kf6_version}
 BuildRequires:  cmake(KF6DocTools) >= %{kf6_version}
 BuildRequires:  cmake(KF6I18n) >= %{kf6_version}
 BuildRequires:  cmake(KF6IconThemes) >= %{kf6_version}
+BuildRequires:  cmake(KF6Sonnet) >= %{kf6_version}
 BuildRequires:  cmake(KF6SyntaxHighlighting) >= %{kf6_version}
 BuildRequires:  cmake(KF6UserFeedback) >= %{kf6_version}
 BuildRequires:  cmake(KF6WidgetsAddons) >= %{kf6_version}

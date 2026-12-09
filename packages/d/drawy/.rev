@@ -23,4 +23,42 @@
     <comment>Update to 1.0.2</comment>
     <requestid>1362166</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>b875b17838ca1ee64b5b0a2b3a2fc779</srcmd5>
+    <version>1.1.0</version>
+    <time>1796850390</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 1.1.0
+  * Thanks to Abdelhadi Wael, text editing has been overhauled
+    with rich text formatting (bold, italic, underline,
+    strikethrough, font family, alignment, and lists), word
+    wrapping, undo/redo, spell checking, HTML paste with clickable
+    hyperlinks, and improved Input Method (IME) support.
+  * Added multi-page support, allowing you to create, switch
+    between, rename, and save multiple pages in a single document.
+  * Improved the freehand drawing experience by making strokes
+    look and feel much better than before
+  * Added trackpad pinch-to-zoom and horizontal canvas scrolling
+    using Shift + scroll.
+  * Added the ability to lock and unlock items to prevent
+    accidental selection, movement, or editing.
+  * Added support for exporting only the selected elements
+    as an image.
+  * Added a partially contained selection mode and made overlap
+    selection the default behavior.
+  * Added a &quot;What's New&quot; dialog to highlight recent changes.
+  * Added KDE User Feedback integration and Undo/Redo tooltips
+    (kde#519894), along with various UI consistency improvements.
+  * Allowed dragging items directly without selecting them first,
+    and improved resizing for multiple objects.
+  * Fixed an issue where basic shapes could not be changed once
+    selected (kde#519895).
+  * Fixed transform handle hit boxes to scale consistently with
+    zoom, and prevented lines from jumping when clicking a handle.
+  * Fixed image aspect ratio preservation, multi-item
+    drag-and-drop positioning, and incorrect initial canvas
+    scaling on launch.
+- Add build dependency cmake(KF6Sonnet) (forwarded request 1404449 from Kieltux)</comment>
+    <requestid>1404455</requestid>
+  </revision>
 </revisionlist>
