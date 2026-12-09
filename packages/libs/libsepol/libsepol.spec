@@ -29,6 +29,8 @@ Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{v
 Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz.asc
 Source2:        libsepol.keyring
 Source3:        baselibs.conf
+# PATCH-FIX-UPSTREAM can be dropped when this is merged: https://github.com/fedora-selinux/selinux-policy/pull/3545
+Patch0:         0001-Revert-libsepol-check-all-declaring-blocks-when-enab.patch
 BuildRequires:  flex
 BuildRequires:  pkgconfig
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
@@ -89,7 +91,7 @@ needed for developing applications that manipulate binary SELinux
 policies.
 
 %prep
-%setup -q
+%autosetup -p 2 -n libsepol-%{version}
 
 %build
 %global _lto_cflags %{_lto_cflags} -ffat-lto-objects

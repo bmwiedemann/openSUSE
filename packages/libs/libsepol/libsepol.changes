@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec  8 09:19:59 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Revert typealias change to allow existing policy to build
+  - can be dropped once this issue is resolved:
+    https://github.com/fedora-selinux/selinux-policy/pull/3545
+  - 0001-Revert-libsepol-check-all-declaring-blocks-when-enab.patch 
+
+-------------------------------------------------------------------
 Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12

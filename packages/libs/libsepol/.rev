@@ -587,4 +587,16 @@
 -</comment>
     <requestid>1402967</requestid>
   </revision>
+  <revision rev="65" vrev="2">
+    <srcmd5>77aaaebca085beb4bf69ee75ae001c24</srcmd5>
+    <version>3.12</version>
+    <time>1796841303</time>
+    <user>anag_factory</user>
+    <comment>- Revert typealias change to allow existing policy to build
+  - can be dropped once this issue is resolved:
+    https://github.com/fedora-selinux/selinux-policy/pull/3545
+  - 0001-Revert-libsepol-check-all-declaring-blocks-when-enab.patch 
+</comment>
+    <requestid>1403905</requestid>
+  </revision>
 </revisionlist>
