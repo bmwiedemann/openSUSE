@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec  9 11:14:18 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 1.5.7
+  * Add `PointsOfQuadraticVariety`, which `Points` now uses for
+    quadratic varieties, computing the points via the associated
+    polar space.
+  * Fix polynomial variable names of polar spaces (`x1` instead of
+    `x_1`) depending on which polar spaces were created before over
+    the same field.
+  * Fix `IsFlagTransitiveGeometry` for rank 4 or more, which
+    reported some geometries with several orbits on flags as
+    flag-transitive.
+
+-------------------------------------------------------------------
 Thu Jul 27 12:41:42 UTC 2023 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 1.5.6

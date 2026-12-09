@@ -1,7 +1,7 @@
 #
 # spec file for package gap-fining
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           gap-fining
-Version:        1.5.6
+Version:        1.5.7
 Release:        0
 Summary:        GAP: Finite Incidence Geometry
 License:        GPL-2.0-or-later
@@ -28,10 +28,9 @@ Source:         https://github.com/gap-packages/FinInG/releases/download/v%versi
 BuildRequires:  fdupes
 BuildRequires:  gap-rpm-devel
 BuildArch:      noarch
-Requires:       gap-core >= 4.10
+Requires:       gap-core >= 4.13
 Requires:       gap-cvec >= 2.7.6
 Requires:       gap-forms >= 1.2.5
-Requires:       gap-gapdoc >= 1.6.3
 Requires:       gap-genss >= 1.6.6
 Requires:       gap-grape >= 4.8.2
 Requires:       gap-orb >= 4.8.3
