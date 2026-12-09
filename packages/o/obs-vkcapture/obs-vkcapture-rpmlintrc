@@ -1,0 +1,2 @@
+# Vulkan implicit layer loaded dynamically via JSON manifest, not linked directly
+addFilter("obs-vkcapture.*: W: no-soname /usr/lib.*/libVkLayer_obs_vkcapture\.so")

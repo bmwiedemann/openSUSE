@@ -1,0 +1,59 @@
+-------------------------------------------------------------------
+Wed Dec  9 00:17:06 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Merge libobs_vkcapture and libobs_glcapture subpackages into main package
+  and obsolete old subpackages
+  * Drop unused ffmpeg-8 build dependencies and guard obs-vkcapture-32bit
+  recommends on x86_64
+  * Point Source0 to upstream tag URL and remove manual strip in %install
+  * Add obs-vkcapture-rpmlintrc to filter libVkLayer_obs_vkcapture alerts
+
+-------------------------------------------------------------------
+Mon Dec  7 21:33:44 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Own %{_libdir}/obs-plugins directory in %files to fix unowned directory check 
+
+-------------------------------------------------------------------
+Sat Oct 10 19:55:45 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Update to version 1.5.6:
+  * Fix crash when used together with low latency layer
+  * Add OBS_VKCAPTURE_NAME env variable that allows to change game name
+
+-------------------------------------------------------------------
+Sat Mar  7 13:17:29 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Fix missing runtime dependencies:
+  * Add explicit Requires for libobs_glcapture and libobs_vkcapture 
+    to the main package to ensure all capture layers are installed 
+    together.
+  * Ensure version matching between subpackages using %{version} 
+    macro to prevent ABI mismatch. 
+
+-------------------------------------------------------------------
+Sat Mar  7 13:04:41 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Improve spec file to meet Factory/openSUSE packaging standards:
+  * Remove %global __requires_exclude for libobs to allow proper
+    automatic dependency generation.
+  * Add simde-devel and fdupes to BuildRequires.
+  * Use %cmake and %cmake_build macros instead of manual directory
+    handling for better architecture support.
+  * Add manual strip command in %install to fix rpmlint warnings
+    about unstripped binaries in non-standard library paths.
+  * Use %fdupes to remove duplicate binaries and reduce package size.
+  * Fix directory ownership by explicitly declaring %dir for:
+    /usr/share/obs, /usr/share/vulkan, and plugin subdirectories.
+  * Improve subpackage metadata by adding missing %dir entries for
+    libobs_glcapture.
+  * Clean up %files section for better scannability and compliance. 
+
+-------------------------------------------------------------------
+Sat Mar  7 12:30:32 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Enable build for aarch64
+
+-------------------------------------------------------------------
+Sat Mar  7 12:25:04 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Initial release 
