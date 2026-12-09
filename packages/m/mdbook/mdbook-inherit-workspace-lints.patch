@@ -1,0 +1,17 @@
+From: Guillaume Gomez <contact@guillaume-gomez.fr>
+Subject: Fix new cargo/clippy missing_lints_inheritance warnings
+References: https://github.com/rust-lang/mdBook/commit/7a8d704af52fece87f37f37478df7d9c6be2e8ca
+
+Cargo 1.83+ warns if workspace members do not declare [lints] workspace = true.
+This unexpected stderr output causes snapshot comparison failures in
+preprocessor::failing_preprocessor and preprocessor::nop_preprocessor.
+
+--- a/examples/remove-emphasis/mdbook-remove-emphasis/Cargo.toml
++++ b/examples/remove-emphasis/mdbook-remove-emphasis/Cargo.toml
+@@ -14,3 +14,6 @@ serde_json.workspace = true
+ name = "mdbook-remove-emphasis"
+ # This is tested through a separate test from the main package.
+ test = false
++
++[lints]
++workspace = true

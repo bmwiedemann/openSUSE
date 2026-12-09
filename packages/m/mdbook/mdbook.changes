@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 15:48:59 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add mdbook-inherit-workspace-lints.patch: Fix new cargo missing_lints_inheritance warnings in examples (upstream commit 7a8d704a).
+
+-------------------------------------------------------------------
 Sat Oct 31 15:39:17 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 0.5.4:

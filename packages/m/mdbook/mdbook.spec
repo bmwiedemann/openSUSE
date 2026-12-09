@@ -24,6 +24,8 @@ License:        (Apache-2.0 OR MIT) AND Unicode-3.0 AND (Apache-2.0 OR BSL-1.0) 
 URL:            https://github.com/rust-lang/mdBook
 Source0:        mdBook-%{version}.tar.zst
 Source1:        vendor.tar.zst
+# PATCH-FIX-UPSTREAM mdbook-inherit-workspace-lints.patch gh#rust-lang/mdBook#7a8d704a -- Fix new cargo missing_lints_inheritance warnings
+Patch0:         mdbook-inherit-workspace-lints.patch
 BuildRequires:  cargo
 BuildRequires:  cargo-packaging
 BuildRequires:  zstd
@@ -33,7 +35,7 @@ ExclusiveArch:  %{rust_tier1_arches}
 mdbook is a utility to create books from Markdown files
 
 %prep
-%autosetup -a1 -n mdBook-%{version}
+%autosetup -a1 -p1 -n mdBook-%{version}
 
 %build
 %{cargo_build} --all-features
