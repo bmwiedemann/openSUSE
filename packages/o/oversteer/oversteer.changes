@@ -1,0 +1,44 @@
+-------------------------------------------------------------------
+Tue Dec  8 17:31:22 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Use unversioned/python_module dependencies instead of hardcoded
+  python311 packages so the build follows the default Python
+  runtime on openSUSE Tumbleweed.
+  * Replace hardcoded paths with RPM macros in %%files
+  (%%{_bindir} and %%{_udevrulesdir}).
+  * Update Source URL to point to the upstream release archive
+  with local tarball anchor. 
+
+-------------------------------------------------------------------
+Mon Dec  7 23:02:39 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Switch Source tag to local archive filename (%{name}-%{version}.tar.gz) 
+
+-------------------------------------------------------------------
+Wed Sep  4 17:55:49 UTC 2024 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Update to version 0.8.3
+  * Initial Support for Cammus C5 Wheel by @spikerguy in #185
+  * Removed device_manager.py swap file by @jo5huajohn in #187
+  * fix(udev): use new driver name by @jinnko in #194
+  * Add Thrustmaster TS-XW Racing Wheel by @yassineimounachen in #200
+  * Flatpak Port by @jo5huajohn in #198
+  * Flatpak submission fixes by @jo5huajohn in #211
+  * Fix thrustmaster udev driver key by @adam820 in #212 
+
+-------------------------------------------------------------------
+Sat Aug 31 01:49:20 UTC 2024 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Update to version 0.8.2
+  * Fix missing dependency recommends
+  * Fix build paths to clean build errors
+
+-------------------------------------------------------------------
+Thu Apr  1 14:50:02 UTC 2021 - Matthias Mailänder <mailaender@opensuse.org>
+
+- Update to version 0.6
+
+-------------------------------------------------------------------
+Sun Feb  9 15:41:13 UTC 2020 - Luigi Baldoni <aloisio@gmx.com>
+
+- Initial package (v0.4)

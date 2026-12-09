@@ -1,0 +1,16 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>beb2cd4e475399d88d86b06ce26fbcc2</srcmd5>
+    <version>0.8.3</version>
+    <time>1796841314</time>
+    <user>anag_factory</user>
+    <comment>- Use unversioned/python_module dependencies instead of hardcoded
+  python311 packages so the build follows the default Python
+  runtime on openSUSE Tumbleweed.
+  * Replace hardcoded paths with RPM macros in %%files
+  (%%{_bindir} and %%{_udevrulesdir}).
+  * Update Source URL to point to the upstream release archive
+  with local tarball anchor. </comment>
+    <requestid>1404096</requestid>
+  </revision>
+</revisionlist>
