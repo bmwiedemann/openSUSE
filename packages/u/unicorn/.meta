@@ -1,0 +1,22 @@
+<package name="unicorn" project="openSUSE:Factory">
+  <title>Multi-CPU emulator engine based on QEMU</title>
+  <description>Unicorn is a lightweight multi-platform, multi-architecture CPU emulator
+framework.
+
+Highlight features:
+
+   * Multi-architectures: Arm, Arm64 (Armv8), M68K, Mips, Sparc
+     &amp; X86 (X86_64 included).
+   * Clean/simple/lightweight/intuitive architecture-neutral API.
+   * Implemented in pure C language, with bindings for Rust, Haskell,
+     Ruby, Python, Java, Go, .NET, Delphi/Pascal &amp; MSVC available.
+   * Native support for Windows &amp; *nix (with Mac OSX, Linux, *BSD
+     &amp; Solaris confirmed).
+   * High performance by using Just-In-Time compiler technique.
+   * Support fine-grained instrumentation at various levels.
+   * Thread-safe by design.
+   * Distributed under free software license GPLv2.
+
+</description>
+  <url>http://www.unicorn-engine.org</url>
+</package>

@@ -1,0 +1,262 @@
+-------------------------------------------------------------------
+Sun Dec  6 07:06:26 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Use SPDX format to in the License: tag of the spec file.
+
+-------------------------------------------------------------------
+Tue Dec  1 19:05:38 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.1.4
+  * bindings/zig: Fix sample_riscv_zig partial writes and logging.
+  * Fix physical address truncation on 32-bit systems with
+    addressing extensions.
+  * bindings: ruby: fix unexpected uc_query result pointer type.
+  * bindings: ruby: fix version identifier to 2.1.3.
+  * feat(arm): add an `ESR` register.
+  * fix(rust): watch all source and header files.
+  * feat(rust): improve ARM CP register ergonomics.
+  * fix(m68k): correct SR register read.
+  * fix(python): catch `BaseException` in wrappers instead of
+    `Exception`.
+  * Remove the size limit for memory read and write (revamped).
+  * Loongarch port.
+  * S390x registers.
+  * Add from_handle_with_data method.
+  * Make Unicorn struct clone-able.
+  * Add Display and Error impl for uc_error for Rust bindings.
+  * Add edge generated callback.
+  * Correctly restore skip_sync_pc_on_exit.
+  * Added CFG check and standalone flag for .NET binding.
+  * qemu/configure: make strings command can be redefined.
+  * fix x86 pc.
+  * fix incorrect ret of trampoline 'closure' in
+    'alloc_code_gen_buffer'.
+  * reset invalid_error before ram_block_add.
+  * add uc_mem_read_virtual.
+  * Minor fixes for vmem apis.
+  * glib_compat/glib_compact: Clear the buffer in g_hash_table_resize.
+  * Enable install for rust bindings.
+  * Remove ninja installation from macos runners.
+  * Bump cmake minimum required version to 3.10.
+  * Add support for clangarm64.
+  * Revert "glib_compat/glib_compact: Clear the buffer in
+    g_hash_table_resize.
+  * Python bindings: Use ABI3 wheels.
+  * concurrent control.
+- Update to version 2.1.3
+  Fix & Improvements
+  * Several security issues fixes.
+  * Introduce importlib_resources for py3.8 (EOL already).
+  * Mips64 improvemtns.
+  * mips related fixes and implement a few registers.
+  * x86 default cpu model is changed to `UC_CPU_X86_HASWELL` and
+    remove a few quirks.
+  * Fix CR4 implementation.
+  * Fix python bindings break changes by adding back
+    'ctl_tlb_mode'.
+- Update to version 2.1.2
+  * py3.8 support is brought back, python2 wheels are built and
+    test as well and we migrate to cibuildwheel.
+  * Several polish to python bindings and implement new API.
+  * Revert previous break changes that return UC_ERR_ARG for
+    non-existing registers. Now this prints a warning. We urge all
+    users relying on this behavior to fix code as soon as possible.
+  * Fix several segment faults, including a few long-standing
+    random segfault issues.
+  * Revive previous unicorn 1 test suite and related refactoring.
+  * Optimize memory handling and notdirty writes for faster memory
+    access and snapshots, especially useful for fuzzing.
+  * RISC-V API updates.
+  * fix UC_HOOK_MEM_READ on aarch64.
+  * Support UC_TCG_OP_FLAG_CMP for ARM.
+  * An alternative tag prefixed with "v" is added for golang
+    compatibility.
+  Fix & Improvements
+  * Implement UC_ARM64_REG_WSP.
+  * reg_read_batch and reg_write_batch.
+  * Fix pc sync issue for SPARC, MIPS, x86. This also fixes PC sync
+    issue within UC_HOOK_BLOCK hooks.
+  * Make i386 instructions RDTSC and RDTSCP hookable.
+  * Allow Statically Linking in Go.
+  * Rust bindings improvements.
+  * Patch multiple UC_HOOK_MEM callbacks for unaligned access.
+  * Fix UC_MEM_FETCH_PROT for data read.
+  * Remove more Unicorn 1 hacks to improve performance.
+  * Docs & unit test updates.
+  * Allow uc_ctl_set_page_size() for arm64.
+  * mips16 fix.
+  * Fix UC_HOOK_MEM on arm32.
+  * Fix heap buffer overflow in op_cksm function.
+- Update to version 2.1.1
+  * Remove pkg_resources usage.
+  * Fix wheels distribution for x86_64 macos.
+  * Fix redundant wheel hacks.
+- Update to version 2.1.0
+  Highlights
+  * Revive QEMU logs, now we have '-DUNICORN_LOGGING=yes' to enable
+    all qemu logs.
+  * Faster (up to 40x) write performance by not always doing
+    'store_helper' and cleaning page locks.
+  * Brand new python bindings, with strongly typed and many
+    improvements.
+  * We bring python2 compatibility back.
+  * We now fully support M1, both building and a pre-built wheel.
+  * We support snapshot memory now, with a very low overhead
+    copy-on-write fashion.
+  * An option to bypass MMU is also added, check our FAQ.
+  * A brand new (and modern) java bindings.
+  * We have zig integrated.
+  * Now Unicorn no longer allocates 2GB memory for every instance.
+    The memory will be only committed once used and the upper limit
+    can be adjusted with 'uc_ctl'.
+  Fixes & Improvements
+  * RISCV improvements, but we still have a long way to go.
+  * cmake improvements.
+  * Various python bindings fix and improvements.
+  * Rust bindings.
+  * TCG backend fixes.
+  * PPC32 fixes.
+  * Improvements to avoid simulator detection.
+- Drop patch
+  * openSUSE-unicorn-python-rm-distutils.patch (not longer needed).
+
+-------------------------------------------------------------------
+Wed Jan  3 10:30:13 UTC 2024 - Sarah Kriesch <sarah.kriesch@opensuse.org>
+
+- Adopt source URL
+
+-------------------------------------------------------------------
+Sat Dec 30 17:51:15 UTC 2023 - Sarah Kriesch <sarah.kriesch@opensuse.org>
+
+- Add "-latomic" linker flag to fix #1840
+
+-------------------------------------------------------------------
+Sat Dec 30 16:31:10 UTC 2023 - Ben Greiner <code@bnavigator.de>
+
+- Fix the python bindings, ensure pure platform tag for
+  installability on non-x86 distributions by adding
+  openSUSE-unicorn-python-rm-distutils.patch
+- Fix the sover
+
+-------------------------------------------------------------------
+Sun Dec 17 15:46:35 UTC 2023 - Sarah Kriesch <sarah.kriesch@opensuse.org>
+
+- Update to version 2.0.1
+  * No longer require Python to build
+  * Fix recursive UC_HOOK_MEM callbacks for cross pages access
+  * Remove UC_ERR_TIMEOUT, so timeout on uc_emu_start() is not considered error
+  * Added UC_QUERY_TIMEOUT to query exit reason
+  * Fix UAF when deleting hook while in hook callback
+  * Ensure that hooks are unaffected by a request to stop emulation.
+  * Fix block hooks being called twice after an early exit from execution.
+  * Add cmake option to build Unicorn as a static library
+  * Fix error handling of mmap()
+  * uc_emu_start() can be reentrant
+  * Fix naming conflicts when built with systemd
+  * Add uc_context_free() API
+  * Fix Java binding compilation
+  * Fix build with LLVM on Powerpc64(le)
+  * cmake: enable UNICORN_HAS_ARMEB when ARM is on
+  * Fix wrong sync after UC_ERR_[READ, WRITE, FETCH]_[UNMAPPED, PROT]
+  * Support querying architecture mode besides arm
+  * Fix pausing within Thumb2 ITE blocks
+  * Python: Remove UC_ERR_TIMEOUT
+  * Rust binding
+  * Update ISA of all existing architectures
+  * Support 2 new architectures in PowerPC & RISCV
+  * Set "zip_false" and "is_pure" to "False" to avoid issues on some 
+    Linux distributions.
+  * Link to libm to make sure our libraries work.
+  * Support to read ST registers in rust bindings.
+  * Fix a memory leak in uc_close
+  * Support hooking CPUID instruction.
+  * New API: uc_ctl, by which you could control CPU models, TB caches 
+    or multiple exits etc.
+  * New Hook: UC_HOOK_EDGE_GENERATED, UC_HOOK_TCG_OPCODE
+  * RISCV CSR read/write.
+  * Support reading MIPS hi/lo regs.
+  * OSS Fuzzing building support.
+  * MSVC 32bit and Android build support.
+  * Introduce clang-format.
+  * Add a go.mod for go bindings.
+  * Use binary search to find mappings.
+  * Fix tb not invalidated when exiting.
+  * Fix bindings makefile.
+  * Fix uc_mem_protect not working.
+  * Rust bindings improvements. 
+  * Allow R/W to cp15 registers.
+  * Fix wrong MMIO offset for 32bit targets.
+  * Support nested uc_emu_start calls without context save/restore
+  * Allow writing to CPSR to switch bank registers.
+  * CPUID hook now may return a bool to indicate whether skipping 
+    the CPUID instruction.
+  * Correctly generate static archives for the static build and have 
+    CI auto-tested.
+  * Rust bindings revised.
+  * Compatible with clang-cl compiler.
+  * Fix exits wrongly removed in nested uc_emu_start
+  * Fix wrong internal states on nested uc_emu_start.
+  * TriCore Support
+  * Build both shared library and static archive as unicorn1 does.
+  * Fix the value collision between UC_MODE_ARMBE8 and UC_MODE_ARM926
+  * Advance PPC32 PC.
+  * Fix python sdist and add aarch64 Linux wheels. 
+    Note pip can build Unicorn2 on M1 now!
+  * C# binding is refined and upgraded to .Net 6.
+  * Fix endianness when writing PPC32 CR register.
+  * Fix the endianness detection in tests.
+  * Support building & running on BE hosts.
+  * SystemZ (aka. s390x) support.
+  * ARM/AARCH64 coprocessor registers read/write support.
+  * Correctly support ARM big endian and drops armeb-softmmu and 
+    aarch64eb-softmmu
+  * Support reads and writes over all Arm SIMD registers
+  * RISCV:
+    - Update pc when exiting execution.
+    - Add RISCV control status registers to enable floating.
+    - After ecall, pc not advanced.
+  * X86: 
+    - Support read/write STN registers and X64 base regs
+    - Fix 64bit fstenv
+    - Fix IP value of 16bit mode
+    - Fix FPIP & FTST instructions
+  * ARM64: 
+    - Support some new registers
+    - Fix APSR handling
+    - Support Arm BE8 mode
+- Remove patch unicorn.gcc.patch
+- Enable s390x and PPC
+- Remove python-setuptools and python-devel from BuildRequires
+
+-------------------------------------------------------------------
+Tue Dec 14 14:14:14 UTC 2021 - ohering@suse.de
+
+- Add python-rpm-macros (bsc#1180125)
+
+-------------------------------------------------------------------
+Thu Apr 20 13:58:25 UTC 2017 - aloisio@gmx.com
+
+- Update to version 1.0.1
+  * Properly handle selected-architecture build.
+  * Fix compilation issues on PPC & S390x.
+  * Fix a memory leak on uc_mem_protect().
+  * ARM:
+    + Support big-endian mode.
+    + Correct instruction size of Thumb/Thumb2 code.
+    + Support read/write APSR register.
+  * ARM64:
+    + Support read/write NEON registers.
+    + Support read/write NZCV registers.
+  * Mips: Support read/write Mips64 registers.
+  * X86: Support read/write MSR.
+  * Haskell binding: update to the latest API.
+  * Python: allow not having PATH setup.
+
+- Dropped unicorn-fix_aarch64_test.patch and
+  unicorn-fix_tcg.patch (merged upstream)
+
+-------------------------------------------------------------------
+Fri Feb 24 08:58:22 UTC 2017 - aloisio@gmx.com
+
+- Initial package (1.0)
+
