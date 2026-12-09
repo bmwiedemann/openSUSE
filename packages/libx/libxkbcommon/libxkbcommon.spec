@@ -23,7 +23,7 @@
 %endif
 
 Name:           libxkbcommon
-Version:        1.13.2
+Version:        1.13.3
 Release:        0
 Summary:        Library for handling xkb descriptions
 License:        MIT

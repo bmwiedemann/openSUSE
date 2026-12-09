@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Dec  7 12:51:23 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 1.13.3
+  * Updated keysyms case mappings to cover Unicode 18
+  * Fixed signed integer overflow in reference counters
+    and use-after-free on wraparound.
+  * Overlong encodings and code points beyond U+10FFFF are now
+    rejected.
+
+-------------------------------------------------------------------
 Mon Jun  1 04:03:35 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 1.13.2
