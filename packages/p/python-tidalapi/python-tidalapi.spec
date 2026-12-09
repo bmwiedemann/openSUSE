@@ -18,31 +18,25 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-tidalapi
-Version:        0.8.11
+Version:        0.9.0
 Release:        0
 Summary:        Unofficial API for the TIDAL music streaming service
 License:        LGPL-3.0-or-later
 URL:            https://github.com/EbbLabs/python-tidal
 Source:         https://files.pythonhosted.org/packages/source/t/tidalapi/tidalapi-%{version}.tar.gz
-BuildRequires:  %{python_module base >= 3.9}
+BuildRequires:  %{python_module base >= 3.11}
 BuildRequires:  %{python_module isodate >= 0.7.2}
 BuildRequires:  %{python_module mpegdash >= 0.4.1}
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module poetry-core}
-BuildRequires:  %{python_module pyaes >= 1.6.1}
+BuildRequires:  %{python_module poetry-core >= 2.0.0}
 BuildRequires:  %{python_module python-dateutil >= 2.8.2}
-BuildRequires:  %{python_module ratelimit >= 2.2.1}
 BuildRequires:  %{python_module requests >= 2.32.3}
-BuildRequires:  %{python_module typing_extensions >= 4.12.2}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 Requires:       python-isodate >= 0.7.2
 Requires:       python-mpegdash >= 0.4.1
-Requires:       python-pyaes >= 1.6.1
 Requires:       python-python-dateutil >= 2.8.2
-Requires:       python-ratelimit >= 2.2.1
 Requires:       python-requests >= 2.32.3
-Requires:       python-typing_extensions >= 4.12.2
 BuildArch:      noarch
 %python_subpackages
 

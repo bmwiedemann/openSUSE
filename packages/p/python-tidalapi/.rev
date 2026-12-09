@@ -7,4 +7,12 @@
     <comment>New package, needed by high-tide.</comment>
     <requestid>1400890</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>5bd9012c797cb16d7c306a9bf580266b</srcmd5>
+    <version>0.9.0</version>
+    <time>1796841351</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.9.0. Needs Python 3.11+, drops pyaes, ratelimit and typing_extensions. high-tide 1.16.0 needs this version.</comment>
+    <requestid>1404183</requestid>
+  </revision>
 </revisionlist>
