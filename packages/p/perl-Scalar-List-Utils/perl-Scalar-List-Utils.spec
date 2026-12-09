@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Scalar-List-Utils
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,10 +18,10 @@
 
 %define cpan_name Scalar-List-Utils
 Name:           perl-Scalar-List-Utils
-Version:        1.700.0
+Version:        1.710.0
 Release:        0
-# 1.70 -> normalize -> 1.700.0
-%define cpan_version 1.70
+# 1.71 -> normalize -> 1.710.0
+%define cpan_version 1.71
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Common Scalar and List utility subroutines
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -30,11 +30,11 @@ Source1:        cpanspec.yml
 Source100:      README.md
 BuildRequires:  perl
 BuildRequires:  perl-macros
-Provides:       perl(List::Util) = 1.70
-Provides:       perl(List::Util::XS) = 1.70
+Provides:       perl(List::Util) = 1.71
+Provides:       perl(List::Util::XS) = 1.71
 Provides:       perl(Scalar::List::Utils) = %{version}
-Provides:       perl(Scalar::Util) = 1.70
-Provides:       perl(Sub::Util) = 1.70
+Provides:       perl(Scalar::Util) = 1.71
+Provides:       perl(Sub::Util) = 1.71
 %undefine       __perllib_provides
 %{perl_requires}
 

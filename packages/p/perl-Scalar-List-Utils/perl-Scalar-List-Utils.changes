@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sat Dec  5 14:26:04 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.710.0 (1.71)
+   see /usr/share/doc/packages/perl-Scalar-List-Utils/Changes
+
+  1.71 -- 2026-12-04
+  	[CHANGES]
+  	 * Various small cosmetic modernisations and updates to documentation:
+  	    + Add `=for highlighter` Pod declarations
+  	    + Ensure all code examples in Pod end in semicolons
+  	    + Document that several Scalar::Util functions are now just aliases
+  	      to `builtin` functions
+  	 * Unit-test that `List::Util::head` and `tail` return copies of input
+  	   values and not aliases
+  	 * Document and add TODO tests of the remaining list-selection
+  	   functions which currently do return aliases
+
+-------------------------------------------------------------------
 Tue Oct 14 12:23:56 UTC 2025 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.700.0 (1.70)

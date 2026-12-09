@@ -272,4 +272,24 @@
   	   back to perl at version 5.41.6</comment>
     <requestid>1312560</requestid>
   </revision>
+  <revision rev="30" vrev="1">
+    <srcmd5>da3b280d5e30b9823826ed613912d23f</srcmd5>
+    <version>1.710.0</version>
+    <time>1796841239</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.710.0 (1.71)
+   see /usr/share/doc/packages/perl-Scalar-List-Utils/Changes
+  1.71 -- 2026-12-04
+  	[CHANGES]
+  	 * Various small cosmetic modernisations and updates to documentation:
+  	    + Add `=for highlighter` Pod declarations
+  	    + Ensure all code examples in Pod end in semicolons
+  	    + Document that several Scalar::Util functions are now just aliases
+  	      to `builtin` functions
+  	 * Unit-test that `List::Util::head` and `tail` return copies of input
+  	   values and not aliases
+  	 * Document and add TODO tests of the remaining list-selection
+  	   functions which currently do return aliases</comment>
+    <requestid>1403610</requestid>
+  </revision>
 </revisionlist>
