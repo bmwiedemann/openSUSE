@@ -1,0 +1,12 @@
+--- a/src/api/errmsg.c
++++ b/src/api/errmsg.c
+@@ -44,7 +44,8 @@
+   N_("libgcrypt version mismatch"),
+   N_("Initialization of libproxy failed"),
+   N_("Initialization of libcurl failed"),
+-  N_("Initialization of liblua failed")
++  N_("Initialization of liblua failed"),
++  NULL
+ };
+ 
+ static const gchar *inv_code_msg = N_("An invalid error code");

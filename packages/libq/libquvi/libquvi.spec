@@ -33,6 +33,9 @@ Patch0:         %{name}-stable-build-date.patch
 Patch1:         %{name}-%{version}-lua-5.2.patch
 # PATCH-FIX-UPSTREAM libquvi-autoconf-2.70.patch dimstar@opensuse.org -- Fix build with autconfig 2.70
 Patch2:         libquvi-autoconf-2.70.patch
+# PATCH-FIX-OPENSUSE libquvi-errmsg-null.patch -- Terminate the error
+# message table. Fixes an out-of-bounds read in quvi_errmsg().
+Patch3:         libquvi-errmsg-null.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
@@ -80,6 +83,7 @@ touch -d "$(sed -n '2s/ - .*$//p' <%{_sourcedir}/%{name}.changes)" stamp-build-t
 fi
 %patch -P 1 -p1
 %patch -P 2 -p1
+%patch -P 3 -p1
 
 %build
 export CFLAGS="%{optflags} -DLUA_COMPAT_MODULE"
@@ -91,6 +95,10 @@ make %{?_smp_mflags}
 %install
 %make_install
 find %{buildroot}%{_libdir} -name '*.la' -type f -delete -print
+
+%check
+# Tests that need network access return early unless TEST_INTERNET is set.
+%make_build check
 
 %post -n libquvi%{soname} -p /sbin/ldconfig
 

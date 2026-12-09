@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec  2 13:58:52 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite: run make check in %check.
+  gtester reports 35 cases OK, but 30 network-gated cases return
+  early because TEST_INTERNET is unset. Only the 5 offline cases
+  exercise code in the build environment.
+- Add libquvi-errmsg-null.patch: terminate the error message
+  table. quvi_errmsg() read past the array and returned the wrong
+  message. This is a local fix with no upstream report.
+
+-------------------------------------------------------------------
 Fri Mar  1 08:55:44 UTC 2024 - pgajdos@suse.com
 
 - Use %patch -P N instead of deprecated %patchN.
