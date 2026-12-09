@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  9 08:22:26 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.2.0:
+  * Runtime version reporting lets applications query the version of the loaded
+    audio library. OpenShot uses it to display the audio library version in its
+    About dialog.
+  * Binary compatibility retains shared library version 10 and preserves the
+    existing JUCE exports on Windows.
+
+-------------------------------------------------------------------
 Sun Nov  1 01:40:30 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 1.0.2:
