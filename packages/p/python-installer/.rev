@@ -134,4 +134,19 @@
   * Use pathlib.Path.commonpath() rather than commonprefix.</comment>
     <requestid>1382902</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>1040d079c80ae819f3909d07f4b372ef</srcmd5>
+    <version>1.1.0</version>
+    <time>1796841262</time>
+    <user>anag_factory</user>
+    <comment>- Update to 1.1.0:
+  * Add early return when there are no optimization levels to compile
+    bytecode for
+  * Avoid building a `pathlib.Path` object for each record entry
+  * Declare support for Python 3.15
+  * Use `os.path.commonpath` instead of `os.path.commonprefix` to address
+    deprecation warnings on Python 3.15
+- Drop patch do-not-use-commonprefix.patch, merged upstream.</comment>
+    <requestid>1403817</requestid>
+  </revision>
 </revisionlist>

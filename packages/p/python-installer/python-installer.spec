@@ -26,20 +26,18 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-installer%{pkg_suffix}
-Version:        1.0.1
+Version:        1.1.0
 Release:        0
 Summary:        A library for installing Python wheels
 License:        MIT
 URL:            https://github.com/pypa/installer
 Source:         https://github.com/pypa/installer/archive/refs/tags/%{version}.tar.gz#/installer-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM Based on gh#pypa/installer#345
-Patch0:         do-not-use-commonprefix.patch
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module flit-core >= 3.11}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 %if %{with test}
-BuildRequires:  %{python_module installer}
+BuildRequires:  %{python_module installer = %{version}}
 BuildRequires:  %{python_module pytest}
 %endif
 BuildArch:      noarch
