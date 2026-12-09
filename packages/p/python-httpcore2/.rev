@@ -112,4 +112,41 @@
     header.</comment>
     <requestid>1399741</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>9c21dd128c87011493732d8d28bd3df6</srcmd5>
+    <version>2.18.1</version>
+    <time>1796841289</time>
+    <user>anag_factory</user>
+    <comment>- update to 2.18.1:
+  * Only set `ssl.VERIFY_X509_PARTIAL_CHAIN` and
+    `ssl.VERIFY_X509_STRICT` on the default Linux SSL context on
+    Python 3.13+, matching stdlib `ssl.create_default_context()`
+    on Python 3.11 and 3.12.
+  * Map mid-stream `ssl.SSLError` exceptions to `ReadError` and
+    `WriteError` in `AnyIOStream.read()` and
+    `AnyIOStream.write()`.
+  * Export `AutoBackend` from the top-level `httpcore2` package.
+  * Set `ssl.VERIFY_X509_PARTIAL_CHAIN` and
+    `ssl.VERIFY_X509_STRICT` on the default Linux SSL context
+    created by `httpcore2.default_ssl_context()`, matching Python
+    3.13+ `ssl.create_default_context()`.
+  * Use the local HTTP/2 stream limit (`100`) when the server's
+    initial `SETTINGS` frame omits
+    `SETTINGS_MAX_CONCURRENT_STREAMS`. Previously, requests
+    remained serialized one at a time against servers that omit
+    this setting, such as Node.js defaults.
+  * Stop raising `AttributeError: 'lazy_import' object has no
+    attribute '__module__'` when `httpcore2` is imported with
+    `PYTHON_LAZY_IMPORTS=all` on Python 3.15. `truststore` 0.10.5
+    has its own failure in this mode, fixed in
+    sethmlarson/truststore#265 and not yet released.
+  * Check whether the server closed an idle HTTP/1.1 connection
+    when the connection is reused, instead of polling every idle
+    connection on every request. The time per request no longer
+    grows with the number of idle connections: with 100 of them
+    it drops from about 2.6 ms to 0.3 ms. A connection that the
+    server closed now stays in the pool until it is reused, its
+    keep-alive expires, or it is evicted, and `has_expired()` no</comment>
+    <requestid>1403988</requestid>
+  </revision>
 </revisionlist>
