@@ -213,4 +213,12 @@ Built green on aarch64 and x86_64, both flavors.</comment>
     <comment>Update to 0.34.0</comment>
     <requestid>1400525</requestid>
   </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>525d9e6db62809664898de755d57958d</srcmd5>
+    <version>0.35.0</version>
+    <time>1796841393</time>
+    <user>anag_factory</user>
+    <comment>Update to version 0.35.0</comment>
+    <requestid>1404212</requestid>
+  </revision>
 </revisionlist>

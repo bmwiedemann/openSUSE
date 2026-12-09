@@ -48,7 +48,7 @@
 %define         acl_version 52.6.0
 %bcond_without  libalternatives
 Name:           python-vllm%{psuffix}
-Version:        0.34.0
+Version:        0.35.0
 Release:        0
 Summary:        A high-throughput and memory-efficient inference and serving engine for LLMs
 License:        Apache-2.0
@@ -68,7 +68,7 @@ Source12:       https://github.com/ARM-software/ComputeLibrary/archive/refs/tags
 Patch0:         vllm-relax-cpu-requirements.patch
 # PATCH-FIX-OPENSUSE vllm-cpu-disable-rust-frontend.patch -- do not build the ~575-crate Rust frontend (unvendorable offline; runtime-optional)
 Patch1:         vllm-cpu-disable-rust-frontend.patch
-# PATCH-FIX-UPSTREAM fix-CVE-2026-105922.patch https://github.com/vllm-project/vllm/pull/57762 (open/unmerged as of 2026-11-17, MRV2 half ported onto 0.34.0, MRV1 hunk dropped) -- CVE-2026-105922: treat prompt-embedding positions as invalid token IDs so penalty kernels do not index stale CPU token buffer contents
+# PATCH-FIX-UPSTREAM fix-CVE-2026-105922.patch https://github.com/vllm-project/vllm/pull/57762 (open/unmerged as of 2026-11-17, MRV2 half ported onto 0.35.0, MRV1 hunk dropped) -- CVE-2026-105922: treat prompt-embedding positions as invalid token IDs so penalty kernels do not index stale CPU token buffer contents
 Patch2:         fix-CVE-2026-105922.patch
 BuildRequires:  %{python_module Jinja2}
 # Runtime modules imported eagerly by "import vllm" (needed for the %%check smoke test).
@@ -115,11 +115,9 @@ Requires:       python-cachetools
 Requires:       python-cbor2
 Requires:       python-certifi >= 2026.10.19
 Requires:       python-cloudpickle
-# Upstream pins compressed-tensors == 0.17.0, but an exact RPM pin breaks the
-# package every time the devel project moves.  Every symbol vllm imports from
-# compressed_tensors exists unchanged in both 0.17.1 and 0.18.0 (the only delta
-# on that surface is an added TransformConfig.merge()), so carry a floor.
-Requires:       python-compressed-tensors >= 0.17.1
+# Upstream pins compressed-tensors == 0.20.1; carry a floor at what Factory
+# ships instead of an exact pin.
+Requires:       python-compressed-tensors >= 0.20.1
 # Optional torch.compile debugging helper, imported lazily inside
 # vllm/compilation only when compilation debug dumps are enabled.
 Requires:       python-depyf >= 0.20.0
@@ -131,12 +129,9 @@ Requires:       python-ijson
 Requires:       python-jsonschema >= 4.23.0
 Requires:       python-lark >= 1.2.2
 Requires:       python-llguidance >= 1.7.0
-# One of the optional structured-output backends, LazyLoader-imported only when
-# a request selects it.
-Requires:       python-lm-format-enforcer >= 0.11.3
 # Upstream asks for mcp >= 2.0.0 because 0.30.0 reads the SDK 2.x snake_case
 # tool schema (Tool.input_schema, InitializeResult.server_info).  Factory only
-# carries 1.28.1, and an unsatisfiable Requires would leave this package
+# carries 1.30.0, and an unsatisfiable Requires would leave this package
 # uninstallable, so keep it unversioned: mcp is imported lazily and solely by
 # the optional "--tool-server" integration, the one feature that needs 2.x.
 Requires:       python-mcp
@@ -147,7 +142,7 @@ Requires:       python-multidict >= 6.9.1
 Requires:       python-numba >= 0.65.0
 Requires:       python-numpy
 Requires:       python-openai >= 2.25.0
-# Upstream 0.31.0 asks for oss-harmony >= 0.0.11, a fork shipping the same
+# Upstream 0.35.0 asks for oss-harmony >= 0.0.11, a fork shipping the same
 # openai_harmony module with embedded vocabularies.  Factory carries only
 # openai-harmony, which provides that same module, so keep requiring it:
 # vllm-relax-cpu-requirements.patch maps the requirement back in the wheel
@@ -194,11 +189,11 @@ Requires:       python-tokenizers >= 0.23.2
 # there and only makes the package uninstallable until it is bumped by hand.
 Requires:       python-torch >= 2.12.0
 Requires:       python-tqdm
-# Upstream caps <5.23.0; Factory has 5.23.0, strip cap like fastapi.
+# Upstream caps <5.26.0; Factory has 5.24.1, strip cap like fastapi.
 Requires:       python-transformers >= 5.16.1
 Requires:       python-typing_extensions >= 4.10
 Requires:       python-watchfiles
-Requires:       python-xgrammar >= 0.2.8
+Requires:       python-xgrammar >= 0.2.9
 # Limited to the arches python-torch is built for.
 ExclusiveArch:  x86_64 aarch64 riscv64
 %if %{with cpu_kernels}
@@ -334,7 +329,7 @@ export VLLM_TARGET_DEVICE=%{vllm_target_device}
 # Migrate an install that still carries the old update-alternatives symlink.
 %python_libalternatives_reset_alternative vllm
 
-%files %python_files
+%files %{python_files}
 %doc README.md
 %license LICENSE
 %python_alternative %{_bindir}/vllm

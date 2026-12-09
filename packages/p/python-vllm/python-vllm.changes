@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec  8 12:14:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.35.0:
+  * Security: fix CVE-2026-139818 (boo#1292385):
+    domain-separate content digests and caller uuids in
+    multimodal hashes (#66473); 0.34.0 and earlier affected
+  * Breaking: remove the lm-format-enforcer backend upstream
+    (#69564); drop the python-lm-format-enforcer requirement
+  * CPU: native AArch64 top-k/top-p kernels, split oversized
+    spans, DeepSeekV3 x86 int4/int8 MoE experts
+  * Dependencies: compressed-tensors 0.20.1, xgrammar 0.2.9
+    floors (both match Factory); upstream transformers cap
+    <5.26.0 keeps Factory's 5.24.1 in range (spec stays
+    uncapped); tokenizers stays 0.23.2 as Factory lags
+    upstream 0.23.3
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+- Rebase vllm-relax-cpu-requirements.patch onto 0.35.0 (new
+  compressed-tensors/xgrammar/transformers pins, torchcodec
+  comment, lm-format-enforcer hunk dropped upstream)
+- Keep carrying fix-CVE-2026-105922.patch (upstream PR #57762
+  still open): rebased onto 0.35.0, PENALTIES_BLOCK_SIZE gone
+
+-------------------------------------------------------------------
 Tue Nov 17 16:42:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.34.0:
