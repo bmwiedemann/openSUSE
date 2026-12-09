@@ -18,8 +18,9 @@
 
 %global pkg_name parser-combinators
 %bcond_with ghc_prof
+%bcond_with tests
 Name:           ghc-%pkg_name
-Version:        1.3.1
+Version:        1.4.0
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Lightweight package providing commonly useful parser combinators
@@ -32,6 +33,18 @@ BuildRequires:  ghc-rpm-macros >= 2.9.2
 ExcludeArch:    %{ix86}
 %if %{with ghc_prof}
 BuildRequires:  ghc-base-prof
+%endif
+%if %{with tests}
+BuildRequires:  ghc-QuickCheck-devel
+BuildRequires:  ghc-containers-devel
+BuildRequires:  ghc-deepseq-devel
+BuildRequires:  ghc-hspec-devel
+%if %{with ghc_prof}
+BuildRequires:  ghc-QuickCheck-prof
+BuildRequires:  ghc-containers-prof
+BuildRequires:  ghc-deepseq-prof
+BuildRequires:  ghc-hspec-prof
+%endif
 %endif
 
 %description
@@ -76,6 +89,9 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %install
 %ghc_lib_install
+
+%check
+%cabal_test
 
 %post devel
 %ghc_pkg_recache

@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sat Dec  5 20:50:09 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update parser-combinators to version 1.4.0.
+  ## Parser combinators 1.4.0
+
+  * Moved the test suite into the `parser-combinators` package and made it
+    independent of Megaparsec. The `parser-combinators-tests` package is
+    discontinued. [PR
+    90](https://github.com/mrkkrp/parser-combinators/pull/90).
+
+  * `makeExprParser` no longer tries, for every term, the kinds of operators
+    that a level of the table does not have. Expression parsers in the
+    benchmarks allocate up to 61% less and retire up to 39% fewer
+    instructions. [PR
+    94](https://github.com/mrkkrp/parser-combinators/pull/94).
+
+-------------------------------------------------------------------
 Mon Nov 30 18:15:38 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update list of configured Cabal flags.
