@@ -880,4 +880,12 @@ set is unchanged. Built locally on aarch64 (openSUSE_Factory_ARM).</comment>
     34 removed); oui.txt and pnp.ids refreshed</comment>
     <requestid>1396152</requestid>
   </revision>
+  <revision rev="98" vrev="1">
+    <srcmd5>040f4b3db9d3814f19e6c1bca3c0af79</srcmd5>
+    <version>0.414</version>
+    <time>1796841255</time>
+    <user>anag_factory</user>
+    <comment>Update hwdata to 0.414: pci.ids 2026.12.03, usb.ids 2026.11.25 refresh.</comment>
+    <requestid>1403670</requestid>
+  </revision>
 </revisionlist>

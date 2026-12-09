@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec  5 11:59:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.414:
+  * pci.ids refreshed to the 2026.12.03 snapshot (401 lines added,
+    57 removed), with five new vendor ids
+  * usb.ids refreshed to the 2026.11.25 snapshot; oui.txt refreshed
+
+-------------------------------------------------------------------
 Tue Nov  3 18:31:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.413:
@@ -607,13 +615,13 @@ Sat Apr 15 18:32:08 UTC 2017 - mpluskal@suse.com
 - Cleanup spec file with spec-cleaner
 
 -------------------------------------------------------------------
-Mon Sep 28 12:26:29 CEST 2015 - mc@suse.de
+Mon Sep 28 12:26:29 UTC 2015 - mc@suse.de
 
 - version 0.282
 - updated pci, usb and vendor ids
 
 -------------------------------------------------------------------
-Sat Sep 13 15:26:28 CEST 2014 - mc@suse.de
+Sat Sep 13 15:26:28 UTC 2014 - mc@suse.de
 
 - version 0.269
 - updated pci, usb and vendor ids
@@ -632,7 +640,6 @@ Sat Jan 18 17:33:07 UTC 2014 - mc@suse.com
 - remove blacklist.conf
 
 -------------------------------------------------------------------
-Sat Jan 18 11:47:47 CET 2014 - mc@suse.de
+Sat Jan 18 11:47:47 UTC 2014 - mc@suse.de
 
 - initial release
-
