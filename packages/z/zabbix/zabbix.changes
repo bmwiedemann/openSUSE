@@ -1,4 +1,131 @@
 -------------------------------------------------------------------
+Sat Dec  5 12:33:57 UTC 2026 - Boris Manojlovic <boris@steki.net>
+
+- Fix zabbix-java-gateway.service: ExecStart pointed to the
+  non-existent /usr/bin/zabbix_java_gateway (installed as
+  /usr/bin/zabbix-java-gateway), so the service could not start;
+  restore the openSUSE systemd hardening settings and fix its
+  Description
+- Fix apache2 configuration: grant access to /usr/share/zabbix (the
+  frontend returned 403 even with the ZABBIX flag enabled), deny
+  app/conf/include/local/vendor like upstream, set the PHP limits
+  the frontend setup checks for
+- Replace zabbix-6.0.12-netsnmp-fixes.patch with
+  zabbix-netsnmp-disable-md5.patch: the old patch guarded the MD5
+  case with "#ifdef usmHMACMD5AuthProtocol", which is a variable and
+  never a macro, so SNMPv3 MD5 authentication was disabled even where
+  net-snmp supports it; now it is excluded only when net-snmp is
+  built with NETSNMP_DISABLE_MD5
+- system-user-zabbix: create the home directories /var/lib/zabbix and
+  /var/lib/zabbixs, fix the description of the zabbixs user
+- Fix broken "Provides: user(...)" line
+- Update README.SUSE: current package names and documentation links,
+  how to enable the frontend, SQLite proxy database location,
+  unsupported database versions
+
+-------------------------------------------------------------------
+Thu Dec  3 09:59:06 UTC 2026 - Boris Manojlovic <boris@steki.net>
+
+- Update to version 7.0.32 LTS
+- Cumulative update from 7.0.28 to 7.0.32 including all intermediate releases
+- Drop vendor.tar.gz overlay: upstream 7.0.32 already vendors
+  golang.org/x/net v0.57.0 (bsc#1267045, CVE-2026-25680,
+  CVE-2026-25681, CVE-2026-27136, CVE-2026-42502, CVE-2026-42506
+  fixed upstream); keep the go_modules _service as mode="disabled"
+  for future vendored dependency overrides
+- Refresh zabbix-reproducible-jar-mtime.patch (applied with fuzz)
+- Update %files for bundled logback-core/logback-classic 1.5.25
+  (was 1.5.16)
+
+- New Features and Improvements
+  + ZBXNEXT-10786 Updated maximum supported TimescaleDB version to 2.30 API Server
+  + ZBXNEXT-10451 Added Zabbix agent 2 pprof profiler Agent
+  + ZBXNEXT-10720 Updated maximum supported TimescaleDB version to 2.29 API Server
+  + ZBXNEXT-10732 Updated help URL from the frontend to documentation Frontend
+  + ZBXNEXT-10669 Updated maximum supported TimescaleDB version to 2.28 API Server
+
+- Bug Fixes
+  + ZBX-27897 Fixed time function triggers not working after disabling and enabling item Server
+  + ZBX-26854 Fixed handling of null as previous value in preprocessing during item test Frontend
+  + ZBX-23109 Fixed automatic setting of SNMP maximum repetition count and community on SNMP version change for host interface Frontend
+  + ZBX-27925 Added AI_NUMERICHOST flag to suppress potentially lengthy network host address lookups Agent
+  + ZBX-24844 Added missing filters in EtherLike-MIB discovery Templates
+  + ZBX-27673 Fixed browser item timeout Server
+  + ZBX-27888 Resumed VMware data collection after pause of more than 1 hour Proxy Server
+  + ZBX-27778 Fixed keyboard navigation to "Edit filter properties" button Frontend
+  + ZBX-27967 Fixed remote script execution for hosts monitored by proxy group when EnabledGlobalScripts is disabled API
+  + ZBX-27803 Implemented collecting history.get results by sub-periods when limit parameter is given to avoid full table scans API
+  + ZBX-27909 Fixed text area maximum length in host inventory Frontend
+  + ZBX-24729 Fixed unreadable long unit names in SVG graph widget Frontend
+  + ZBX-27943 Fixed web.page.* checks failing when server requests TLS renegotiation on Zabbix agent 2 Agent
+  + ZBX-26359 Fixed Smart plugin handling of smartctl exit statuses and fixed discovery not returning data if one drive failed Agent
+  + ZBX-27957 Fixed color selection in Pie chart and SVG graph datasets when aggregation is used Frontend
+  + ZBX-27779 Fixed misplacement of "Update" and "Save" buttons after switching filter tabs in Safari Frontend
+  + ZBX-27492 Fixed unsupported state change error caused by missing host in geomap widget Frontend
+  + ZBX-26836 Fixed crashes in alert, connector, IPMI, LLD and report managers during Zabbix server shutdown Server
+  + ZBX-28110 Fixed simple trigger hintbox closure in SVG graph Frontend
+  + ZBX-27793 Fixed incorrect screen reader announcements for modal dialog windows Frontend
+  + ZBX-27857 Fixed SVG graph widget legend min/max values for "all" approximation Frontend
+  + ZBX-26411 Fixed report manager failing to send scheduled reports when media types had been renamed Server
+  + ZBX-27631 Fixed macro resolution in exported item names and tags Server
+  + ZBX-28002 Fixed nodata() trigger from flapping into unknown state when 1) log history with only metadata is received 2) preprocessing discards history 3) only old entries outside nodata() period are received Server
+  + ZBX-26929 Fixed duplicate item names in GCP template Templates
+  + ZBX-27437 Fixed incorrect housekeeping option validation Proxy Server
+  + ZBX-27513 Fixed runtime errors on PHP 8.5 Frontend
+  + ZBX-28060 Implemented inaccessible value mapping label for value mapping in items and item prototypes depending on user permissions Frontend
+  + ZBX-27976 Fixed db.odbc.get and db.odbc.discovery database monitor items failing when the first statement in SQL query is not a SELECT Proxy Server
+  + ZBX-27860 Fixed agent redirect loop in proxy groups when server goes offline Server
+  + ZBX-25576 Fixed bad URL issue in TOPdesk webhook Templates
+  + ZBX-23983 Fixed typo in the trigger event name for the Generic Java JMX template Templates
+  + ZBX-28087 Fixed README.md files for cloud templates Templates
+  + ZBX-26475 Fixed error handling in configserver items in MongoDB template Templates
+  + ZBX-27924 Fixed trigger recovery expression for Dell PowerEdge by HTTP templates Templates
+  + ZBX-28065 Fixed missing ellipsis for result field in the item testing form Frontend
+  + ZBX-27836 Fixed PHP runtime errors in user role edit form Frontend
+  + ZBX-28045 Fixed active checks in case of failed response on Zabbix agent 2 Agent
+  + ZBX-23057 Fixed memory fragmentation trigger and added RSS overhead triggers in Redis by Zabbix agent 2 template Templates
+  + ZBX-27746 Removed unsupported discovery worker targets and preprocessing worker profiling targets from Zabbix server and proxy help messages and man pages Documentation
+  + ZBX-27791 Added multiplier to percent_used metric in Ceph by Zabbix agent 2 template Templates
+  + ZBX-27646 Removed MS Teams webhook in default data Templates
+  + ZBX-25042 Removed discard option for SNMP status items Templates
+  + ZBX-25663 Added node name macro to RabbitMQ node templates Templates
+  + ZBX-26229 Fixed CPU user and idle time OIDs in Check Point NGFW SNMP template Templates
+  + ZBX-27861 Fixed correct shape form layout corruption in Safari on reopen Frontend
+  + ZBX-25608 Fixed missing precision for temperature sensors for Cisco template Templates
+  + ZBX-22458 Fixed cache hit ratio base typo in MSSQL by ODBC template Templates
+  + ZBX-25484 Fixed incorrect item configuration in default data Templates
+  + ZBX-21236 Improved metrics filtering in API response for the Elasticsearch Cluster by HTTP template Templates
+  + ZBX-24512 Fixed memory items in Cisco Nexus 9000 Series by SNMP template Templates
+  + ZBX-24343 Fixed temperature threshold trigger duplication for Cisco IOS by SNMP Templates
+  + ZBX-27893 Fixed infinite loop for graphs in hosts monitoring when working time period in GUI is 00:00-24:00 Frontend
+  + ZBX-27646 Removed MS Teams webhook based on retired Office 365 Connector Templates
+  + ZBX-27908 Fixed icon mapping order for individual list item Frontend
+  + ZBX-27920 Fixed event menu entry parameters being marked as required when they are disabled Frontend
+  + ZBX-25485 Fixed language change to work for different environments Frontend
+  + ZBX-25815 Removed mention of discovery from SNMP max_repetition help note Frontend
+  + ZBX-27140 Fixed overall hintbox positioning Frontend
+  + ZBX-28197 Improved validation of SNMP trap payload in zabbix_trap_receiver.pl Tools Proxy Server
+  + ZBX-28196 Added heartbeat connection type and frequency validation Proxy Server
+  + ZBX-28195 Implemented validation of parameters for jsrpc.php Frontend
+  + ZBX-28194 Fixed memory allocation size for binary items on MySQL/MariaDB Server
+  + ZBX-28193 Fixed JavaScript preprocessing memory initialization Proxy Server
+  + ZBX-27975 Fixed potential VMware collector crash caused by network connectivity issues to vCenter Proxy Server
+  + ZBX-21745 Fixed duplicate discovery key and JavaScript preprocessing in RabbitMQ templates Templates
+  + ZBX-26953 Fixed redirect functionality for discovery rules, host prototypes, graphs, graph prototypes, web scenarios, and maps Frontend
+  + ZBX-27453 Fixed average trend calculation to avoid producing inf values when dealing with DBL_MAX input; updated timeleft() function to return DBL_MAX when threshold cannot be reached and history approaches DBL_MAX Server
+  + ZBX-27665 Fixed remote command execution failing for trigger action operations when target host is monitored by proxy group Server
+  + ZBX-27689 Fixed permission check for bulk actions in hosts web monitoring list Frontend
+  + ZBX-27922 Added retry to persistent buffer writes Agent
+  + ZBX-26916 Fixed some websites not having their certificates accessed Agent
+  + ZBX-27724 Fixed build script for Zabbix web service Agent
+  + ZBX-18840 Fixed misleading comments in Zabbix agent 2 Agent
+  + ZBX-25578 Fixed GCP get db instances script Templates
+  + ZBX-27024 Resolved system.run failing and race conditions Agent
+  + ZBX-27139 Fixed naming and description of PLE trigger in MSSQL by Zabbix agent 2 template Templates
+  + ZBX-26704 Fixed redundant preprocessing before discarding values Templates
+  + ZBX-26465 Improved aria-label text for all functional buttons and icons and aria-expanding of side menu elements for screen reader users Frontend
+
+-------------------------------------------------------------------
 Thu Jul 16 21:06:46 UTC 2026 - Boris Manojlovic <boris@steki.net>
 
 - Update to version 7.0.28 LTS

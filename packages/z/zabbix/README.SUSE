@@ -1,13 +1,27 @@
-zabbix-phpfrontend:
-	To enable zabbix frontend in apache
-	type in console:
+Zabbix web frontend:
+	To enable the Zabbix frontend in apache2 run:
 		# a2enflag ZABBIX
-	or if you want to remove it from apache configuration
-	type in console:
+		# systemctl restart apache2
+	To remove it from the apache2 configuration again:
 		# a2enflag -d ZABBIX
-		# service apache2 restart
-	or reload if apache restart is too disrupting
+		# systemctl restart apache2
 
-	Please, make sure SSL is enabled and up in Apache2 config.
-	You can get inspired by https://www.zabbix.com/documentation/4.0/manual/installation/requirements/best_practices.
-	If you have Apache 2.4.30 or newer, it is even more simple: https://httpd.apache.org/docs/trunk/mod/mod_md.html.
+	The frontend configuration is written by the setup wizard to
+	/usr/share/zabbix/conf/zabbix.conf.php, or create it from
+	/usr/share/zabbix/conf/zabbix.conf.php.example.
+
+	Please make sure SSL is enabled in the apache2 configuration, see
+	https://www.zabbix.com/documentation/7.0/en/manual/best_practices/security
+
+Zabbix proxy with SQLite (zabbix-proxy-sqlite):
+	DBName in /etc/zabbix/zabbix_proxy.conf is the path of the SQLite
+	database file, the proxy creates it on first start. Use the home
+	directory of the zabbixs user, for example:
+		DBName=/var/lib/zabbixs/zabbix_proxy.db
+
+Database versions:
+	Zabbix server refuses to start on a database version newer than the
+	one the release was tested with (Tumbleweed may ship a newer MariaDB
+	or PostgreSQL). The log names the version; to run anyway set
+		AllowUnsupportedDBVersions=1
+	in /etc/zabbix/zabbix_server.conf (and zabbix_proxy.conf).
