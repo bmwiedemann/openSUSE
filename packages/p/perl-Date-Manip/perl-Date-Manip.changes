@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Tue Dec  8 17:40:44 UTC 2026 - Tina Müller <tina.mueller@suse.com>
+
+- Remove CVE-2026-60075-r1.patch (fixed upstream) [bsc#1273062]
+
+-------------------------------------------------------------------
+Tue Dec  1 23:53:46 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 7.10.0 (7.01)
+   see /usr/share/doc/packages/perl-Date-Manip/Changes
+
+  7.01  2026-12-01
+    -  Time zone fixes
+         Newest zoneinfo data (tzdata 2026f).
+    -  Added Max_Parse_Length config variable.
+         This came from GitHub #55 which is in response to CVE-2026-60075.
+         Parsing long strings can be prohibitively expensive. This limits
+         the length of strings that will be parsed (though the limit can be
+         removed by setting this to 0).
+
+-------------------------------------------------------------------
 Thu Nov  5 15:14:20 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 7.0.0 (7.00)

@@ -18,10 +18,10 @@
 
 %define cpan_name Date-Manip
 Name:           perl-Date-Manip
-Version:        7.0.0
+Version:        7.10.0
 Release:        0
-# 7.00 -> normalize -> 7.0.0
-%define cpan_version 7.00
+# 7.01 -> normalize -> 7.10.0
+%define cpan_version 7.01
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Date manipulation routines
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -30,8 +30,6 @@ Source1:        cpanspec.yml
 Source100:      README.md
 # PATCH-FIX-UPSTREAM https://security.metacpan.org/patches/D/Date-Manip/6.99/CVE-2026-60074-r1.patch
 Patch0:         CVE-2026-60074-r1.patch
-# PATCH-FIX-UPSTREAM https://security.metacpan.org/patches/D/Date-Manip/6.99/CVE-2026-60075-r1.patch
-Patch1:         CVE-2026-60075-r1.patch
 BuildRequires:  perl
 BuildRequires:  perl-macros
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.67
