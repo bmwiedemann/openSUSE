@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Wed Dec  9 12:33:19 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 7.3.0:
+  * Require trusted tenant IDs for Azure email allowlists on
+    multi-tenant authorities, preventing another tenant from
+    asserting an allowed address.
+  * Enforce domain-form Azure `TENANT_ID` restrictions by
+    requiring discovery pinned to the configured tenant with a
+    concrete issuer. GHSA-j6mx-m7x9-vf3r
+  * Validate the tenant provenance of Azure `ALLOW_GROUPS`
+    claims. Require exact entitlement membership, complete group
+    claims, and authenticated GitLab group listings before policy
+    or synchronization decisions.
+  * Require provider-confirmed email where supported for email
+    allowlists and reject ambiguous email syntax. Accept Microsoft
+    Graph contact addresses only within the verified sign-in domain.
+  * Reject user-selected OpenID email claims for allowlist
+    checks.
+  * Honor the configured OIDC `EMAIL_KEY` in allowlist checks and
+    read the selected CAS email and its verification marker from
+    the same UserInfo snapshot.
+  * Validate Shopify authorization hosts, preserve OAuth query
+    parameter boundaries, and sanitize SAML logout redirects.
+  * Validate OpenID redirect and form destinations, rejecting
+    unsafe URLs including browser-normalized backslashes and controls.
+  * Prevent provider details from updating private, special, or
+    local account activation fields; Bitbucket Data Center no
+    longer forwards provider account status as local profile data.
+  * Reject empty Telegram and Discourse signing secrets.
+  * Check each strategy's enabled backend list even when a
+    backend class is cached.
+  * Verify the audience of Google access tokens supplied directly
+    to ``do_auth``; use ``AUDIENCE`` to replace the accepted client IDs
+    (including the backend's own ``KEY`` if it should remain
+    accepted), and reject tokens whose audience does not match;
+  * document Twilio Connect's association-only ownership limit
+    and Google One Tap's uncorrelated signed flow.
+  * Prefer a persistent SAML NameID over a mutable login name,
+    migrating legacy associations only with matching saved
+    identity evidence.
+  * Gitea `get_user_details()` reads `full_name` from
+    `/api/v1/user`, so the
+    account display name is passed to the pipeline.
+
+-------------------------------------------------------------------
 Thu Nov 12 23:25:20 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 7.2.0:
