@@ -3454,4 +3454,12 @@ Think &quot;osc service runall download_files&quot; are buggy!
 And please accept request for python-kovidgoyal-langtool in devel:languages:python also. This new package is need to build calibre in version 9.19.0</comment>
     <requestid>1399657</requestid>
   </revision>
+  <revision rev="363" vrev="1">
+    <srcmd5>cbd7aa8f520da1acb4f396b60b800649</srcmd5>
+    <version>9.20.0</version>
+    <time>1796841304</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1403054</requestid>
+  </revision>
 </revisionlist>

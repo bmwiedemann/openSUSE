@@ -23,7 +23,7 @@
 %{?sle15_python_module_pythons}
 
 Name:           calibre
-Version:        9.19.0
+Version:        9.20.0
 Release:        0
 Summary:        EBook Management Application
 License:        GPL-3.0-only
@@ -128,6 +128,7 @@ BuildRequires:  pkgconfig(libavdevice)
 BuildRequires:  pkgconfig(libavfilter)
 BuildRequires:  pkgconfig(libavformat)
 BuildRequires:  pkgconfig(libavutil)
+BuildRequires:  pkgconfig(libpostproc)
 BuildRequires:  pkgconfig(libswscale)
 #
 BuildRequires:  pkgconfig(libffi) >= 3.5.2
@@ -185,6 +186,7 @@ BuildRequires:  %{python_module ifaddr >= 0.2.0}
 BuildRequires:  %{python_module inflate64 >= 1.0.4}
 BuildRequires:  %{python_module jaconv >= 0.4.1}
 BuildRequires:  %{python_module jeepney >= 0.9.0}
+BuildRequires:  %{python_module kgcss >= 1.4.1}
 BuildRequires:  %{python_module kovidgoyal-langtool >= 1.3.0}
 BuildRequires:  %{python_module kovidgoyal-langtool-devel >= 1.3.0}
 BuildRequires:  %{python_module lxml >= 6.0.2}
@@ -279,6 +281,7 @@ Requires:       %{python_flavor}-ifaddr >= 0.2.0
 Requires:       %{python_flavor}-inflate64 >= 1.0.4
 Requires:       %{python_flavor}-jaconv >= 0.4.1
 Requires:       %{python_flavor}-jeepney >= 0.9.0
+Requires:       %{python_flavor}-kgcss >= 1.4.1
 Requires:       %{python_flavor}-kovidgoyal-langtool >= 1.3.0
 Requires:       %{python_flavor}-lxml >= 6.0.2
 Requires:       %{python_flavor}-lxml_html_clean >= 0.4.4
@@ -335,8 +338,6 @@ sed -i -e '/^#!\//, 1d' src/calibre/*/*/*/*.py
 sed -i -e '/^#!\//, 1d' src/calibre/*/*/*.py
 sed -i -e '/^#![ ]*\//, 1d' src/calibre/*/*.py
 sed -i -e '/^#!\//, 1d' src/calibre/*.py
-sed -i -e '/^#!\//, 1d' src/tinycss/*.py
-sed -i -e '/^#!\//, 1d' src/tinycss/*/*.py
 sed -i -e '/^#!\//, 1d' resources/default_tweaks.py
 
 # remove the executable flag from files
@@ -362,7 +363,7 @@ CALIBRE_PY3_PORT=1 python%my_pyver setup.py build
 #python%%python_bin_suffix setup.py iso639
 #python%%python_bin_suffix setup.py iso3166
 #python%%python_bin_suffix setup.py translations
-python%my_pyver setup.py gui
+CALIBRE_PY3_PORT=1 python%my_pyver setup.py gui
 
 #%%{__python3} setup.py resources \
 #	--path-to-liberation_fonts %%{_datadir}/fonts/truetype \
