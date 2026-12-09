@@ -1121,4 +1121,41 @@ Bug Fixes
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1399993</requestid>
   </revision>
+  <revision rev="103" vrev="1">
+    <srcmd5>a0e72affe35b27b511a0585777a4f34a</srcmd5>
+    <version>3.2.11</version>
+    <time>1796841280</time>
+    <user>anag_factory</user>
+    <comment>- update to 3.2.11 (CVE-2026-127029, CVE-2026-127030, bsc#1290275, bsc#1290274):
+  Configuration Updates
+    * Add notes on the security of CHAP-Password and MS-CHAP-* If you send these attributes over RADIUS/UDP, then any observer can crack those passwords in milliseconds on a laptop.
+    * PEAP / SoH functionality has been removed. It was removed from Windows over 10 years ago, and is no longer relevant.
+    * Removed all code and configuration related to trustrouter (abfab) That project was marked as end of life a few years ago.
+    * Add example of using socat to test radclient + UDP to the server over TLS. See sites-available/tls, and look for &quot;socat&quot;.
+    * Add per-section &quot;do_xlat&quot; and &quot;is_json&quot; config items to rlm_rest. see mods-available/rest for details.
+    * Don't needlessly hex encode Chargeable-User-Identity. This may change the CUI values in existing configurations if the policy is updated.
+    * Default value for EAP TLS buffer_size reduced from 64k to 4k, which should save memory with a large number of EAP conversations.
+  Feature improvements
+    * Many security fixes.
+    *     All previous versions of 3.2 are deprecated, and should not be used.
+    * Implement &quot;track_home_server&quot; in home_server_pool configuration, see proxy.conf. The previous (and not working) &quot;affinity_id&quot; configuration has been removed.
+    * Implement EAP-PSK. See mods-available/eap for configuration. The PSK must be in &quot;PSK-Password&quot;, and must be 16 octets in length.
+    * Add $VALUE{filename} which reads a value from one line of a file.
+    * Add $FILE{filename} which reads a value from the entire contents of a file.
+    * Update DPSK module to read VLANs from the CSV file, and to export &amp;reply:Pairwise-Master-Key
+    * Clean up and normalize log messages and debug output. These changes make the messages easier to read, and easier to understand.
+    * Add significantly more stats for outgoing proxy sockets.
+    * Use wildcard socket for outgoing UDP proxy sockets in more cases. This helps to significantly lower the number of active sockets.
+    * Add TLS-* attributes for use in Autz-Type New-TLS-Connection. Fixes #5979
+    * Performance improvements for &quot;update&quot; sections. The differences are most noticable when there are many attributes (30+).
+    * Docker fixups for 32-bit ARM systems.
+    * rlm_python3 is now marked as thread-safe, which should help to improve performance.
+    * Update dictionary.wifialliance. Patch from Stefan Paetow.
+    * Warn at startup if certificates are not in date. Patch from Terry Burton.
+   Bug fixes
+    * Skip TLS PSK checks when OpenSSL does not support PSK. Fixes #5874.
+    * Updated to help build with OpenSSL 4.0 alpha.
+    * Improve performance of State handling when tracking many EAP packets.</comment>
+    <requestid>1403926</requestid>
+  </revision>
 </revisionlist>
