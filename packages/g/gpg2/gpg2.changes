@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec  3 13:33:08 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
+
+- Fix import of unprotected ECDH keys that affects for example
+  configure scripts like that from notmuch or unattended test runs
+  * add gnupg-2.5.24-fix-import-unprotected-ecdh-keys.patch from
+    upstream git repository
+
+-------------------------------------------------------------------
 Sun Oct 11 15:15:24 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - Update to 2.5.24:

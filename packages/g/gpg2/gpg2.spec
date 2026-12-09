@@ -45,6 +45,8 @@ Patch11:        gnupg-allow-large-rsa.patch
 Patch12:        gnupg-revert-rfc4880bis.patch
 #PATCH-FIX-OPENSUSE Do not pull revision info from GIT when autoconf is run
 Patch13:        gnupg-nobetasuffix.patch
+#PATCH-FIX-UPSTREAM Fix import of unprotected ECDH keys
+Patch14:        gnupg-2.5.24-fix-import-unprotected-ecdh-keys.patch
 BuildRequires:  expect
 BuildRequires:  fdupes
 BuildRequires:  makeinfo
