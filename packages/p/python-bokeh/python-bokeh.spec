@@ -43,6 +43,8 @@ Source0:        https://files.pythonhosted.org/packages/source/b/bokeh/bokeh-%{v
 Source1:        https://github.com/bokeh/bokeh/archive/refs/tags/%{version}.tar.gz#/bokeh-%{version}-gh.tar.gz
 # Only present in the GH tarball, not extracted during non-test builds
 Source2:        https://raw.githubusercontent.com/bokeh/bokeh/%{version}/docs/CHANGELOG
+# PATCH-FIX-UPSTREAM bokeh-tornado-6.5-path.patch dimstar@opensuse.org -- Fix MultiRootStaticHandler for Tornado 6.5+
+Patch0:         bokeh-tornado-6.5-path.patch
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module colorama}
 BuildRequires:  %{python_module pip}
@@ -114,6 +116,7 @@ cp %{SOURCE2} ./
 %else
 %setup -q -n bokeh-%{version} -T -b1
 %endif
+%patch -P 0 -p1
 
 %if !%{with test}
 %build
@@ -179,6 +182,8 @@ rm -fr tests/unit/bokeh/sampledata
 deselectname+=" or test_contour or test_sampledata__util"
 # Broken on Python 3.14
 deselectname+=" or test_without_document_lock_accepts_async_function"
+# CartoDB tiles require API keys now
+deselectname+=" or (test_add_tile and CARTODBPOSITRON)"
 # Needed for writing fontconfig cache dir
 export HOME=$PWD
 export PYTEST_DEBUG_TEMPROOT=$(mktemp -d -p ./)

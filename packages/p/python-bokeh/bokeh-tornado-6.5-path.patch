@@ -1,0 +1,28 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Fix MultiRootStaticHandler for Tornado 6.5+
+References: https://github.com/bokeh/bokeh/issues
+
+Tornado 6.5+ added a realpath check in validate_absolute_path that calls
+_check_in_root(root, absolute_path, self.path). Because MultiRootStaticHandler
+overrode initialize() without setting self.path, this raises AttributeError.
+Set self.path = "" in initialize() and self.path = str(artifacts_dir) in
+validate_absolute_path().
+
+--- a/src/bokeh/server/views/multi_root_static_handler.py
++++ b/src/bokeh/server/views/multi_root_static_handler.py
+@@ -48,6 +48,7 @@ class MultiRootStaticHandler(StaticFileHandler):
+     def initialize(self, root: dict[str, PathLike]) -> None:
+         self.root = root
+         self.default_filename = None
++        self.path = ""
+
+     @classmethod
+     def get_absolute_path(cls, root: dict[str, PathLike], path: str) -> str:
+@@ -64,6 +65,7 @@ class MultiRootStaticHandler(StaticFileHandler):
+     def validate_absolute_path(self, root: dict[str, PathLike], absolute_path: str) -> str | None:
+         for artifacts_dir in root.values():
+             if Path(absolute_path).is_relative_to(artifacts_dir):
++                self.path = str(artifacts_dir)
+                 return super().validate_absolute_path(str(artifacts_dir), absolute_path)
+
+         return None

@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 10:11:15 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add bokeh-tornado-6.5-path.patch: Fix MultiRootStaticHandler with Tornado 6.5+ and deselect CartoDB tile tests.
+
+-------------------------------------------------------------------
 Sat Jun 20 17:44:51 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 3.9.1:
