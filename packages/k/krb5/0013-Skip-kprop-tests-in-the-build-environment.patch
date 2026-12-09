@@ -1,0 +1,20 @@
+From: Zoltan Balogh <zbalogh@suse.com>
+Subject: [PATCH] Skip kprop tests in the build environment
+
+kpropd calls getaddrinfo(NULL, port, AI_PASSIVE | AI_ADDRCONFIG), which
+finds no address in the OBS build VM because it has no network device,
+only loopback.  t_iprop and t_kprop therefore cannot run there.
+
+Not for upstream: this only drops the two tests from check-pytests.
+---
+--- a/src/tests/Makefile.in
++++ b/src/tests/Makefile.in
+@@ -134,8 +134,6 @@
+ 	$(RUNPYTEST) $(srcdir)/t_general.py $(PYTESTFLAGS)
+ 	$(RUNPYTEST) $(srcdir)/t_hooks.py $(PYTESTFLAGS)
+ 	$(RUNPYTEST) $(srcdir)/t_dump.py $(PYTESTFLAGS)
+-	$(RUNPYTEST) $(srcdir)/t_iprop.py $(PYTESTFLAGS)
+-	$(RUNPYTEST) $(srcdir)/t_kprop.py $(PYTESTFLAGS)
+ 	$(RUNPYTEST) $(srcdir)/t_policy.py $(PYTESTFLAGS)
+ 	$(RUNPYTEST) $(srcdir)/t_changepw.py $(PYTESTFLAGS)
+ 	$(RUNPYTEST) $(srcdir)/t_pkinit.py $(PYTESTFLAGS)

@@ -41,6 +41,10 @@ Patch7:         0007-SELinux-integration.patch
 Patch8:         0008-krb5-1.9-debuginfo.patch
 Patch9:         0009-UsrEtc-support.patch
 Patch11:        0011-autoconf-2.73-compatibility.patch
+%if 0%{?suse_version} > 1500
+Patch12:        0012-Add-paChecksum2-to-PKINIT-ASN.1-tests.patch
+Patch13:        0013-Skip-kprop-tests-in-the-build-environment.patch
+%endif
 BuildRequires:  autoconf
 BuildRequires:  bison
 BuildRequires:  cyrus-sasl-devel
@@ -60,6 +64,13 @@ BuildRequires:  pkgconfig(systemd)
 %if 0%{?suse_version} >= 1550 || 0%{?sle_version} >= 150400
 BuildRequires:  crypto-policies
 Requires:       crypto-policies
+%endif
+%if 0%{?suse_version} > 1500
+BuildRequires:  gcc-c++
+BuildRequires:  libverto-libev1
+BuildRequires:  python3
+BuildRequires:  pkgconfig(cmocka)
+BuildRequires:  pkgconfig(resolv_wrapper)
 %endif
 Conflicts:      krb5-mini
 Obsoletes:      krb5-plugin-preauth-pkinit-nss
@@ -199,6 +210,14 @@ DEFCCNAME=DIR:/run/user/%%{uid}/krb5cc; export DEFCCNAME
 
 # Copy kadmin manual page into kadmin.local's due to the split between client and server package
 cp man/kadmin.man man/kadmin.local.8
+
+%if 0%{?suse_version} > 1500
+%check
+cd src
+export PYTHONUNBUFFERED=1
+# Fixed listener ports: run the tests serially.
+%make_build -j1 check
+%endif
 
 %install
 %make_install -C src

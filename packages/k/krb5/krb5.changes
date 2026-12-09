@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Fri Nov 27 13:25:16 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite: add gcc-c++, libverto-libev1, python3,
+  pkgconfig(cmocka) and pkgconfig(resolv_wrapper) BuildRequires and run
+  make check serially. Skip t_iprop and t_kprop, kpropd cannot bind in
+  the build VM without a network device. Add patch
+  0013-Skip-kprop-tests-in-the-build-environment.patch
+- Add the upstream fix for the uninitialized paChecksum2 field in the
+  ASN.1 test harness (upstream commit 34d6616), which otherwise
+  crashes krb5_encode_test. Add patch
+  0012-Add-paChecksum2-to-PKINIT-ASN.1-tests.patch
+
+-------------------------------------------------------------------
 Fri Nov 13 14:30:00 UTC 2026 - Samuel Cabrero <scabrero@suse.de>
 
 - Update to 1.22.3
