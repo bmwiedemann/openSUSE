@@ -1,4 +1,121 @@
 -------------------------------------------------------------------
+Tue Dec  8 02:20:17 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.de>
+
+- Update 0001-Don-t-export-libzstd_static-CMake-target.patch
+  to omit new zstdTargets_static.cmake (boo#1291952)
+
+-------------------------------------------------------------------
+Fri Nov 27 09:45:28 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- Update to 1.6.0:
+  * fix: streaming decompression of malformed data could expose
+    uninitialized memory (CVE-2026-124851, boo#1290804)
+  * fix: multithreaded compression with ZSTD_CCtx_refPrefix()
+    could rarely emit a valid frame encoding wrong data, depending
+    on thread timing 
+  * fix: out-of-bounds read and write in the DDict hash table when
+    using ZSTD_d_refMultipleDDicts
+  * fix: use-after-free of a ZSTD_DCtx_refPrefix() prefix after
+    ZSTD_DCtx_reset() following a malformed frame header
+  * fix: out-of-bounds read with ZSTD_c_stableInBuffer after an
+    abandoned frame or a changed input buffer
+  * fix: multithreaded compression use-after-free when freeing or
+    resetting a context during an abandoned frame
+  * fix: multithreaded streaming compression accepted a wrong
+    pledged source size, producing corrupted frames
+  * fix: prepared dictionary decompression now rejects matches into
+    formatted dictionary headers
+  * fix: on a static DCtx, ZSTD_DCtx_loadDictionary() and
+    ZSTD_DCtx_refPrefix() return ZSTD_error_memory_allocation for
+    nonempty dictionaries
+  * fix: wild reads when compressing with large dictionaries whose
+    repcodes point into discarded content
+  * fix: memory corruption in ZSTD_compressSequences() and
+    ZSTD_compressSequencesAndLiterals() with small dst, overflowing
+    lengths, or some invalid sequences
+  * fix: out-of-bounds write with ZSTD_c_targetCBlockSize and
+    ZSTD_compress2() into a dst smaller than ZSTD_compressBound()
+  * fix: high compression levels read uninitialized statistics with
+    some dictionaries
+  * fix: 32-bit multithreaded compression with large windows
+  * fix: 32-bit builds rejected valid dictionary IDs above
+    4294967176
+  * fix: excessive memory usage with long distance matching and
+    small windows
+  * fix: CDict and DDict creation and size estimation reject
+    dictionary sizes that overflow
+  * fix: crash when a custom allocator fails data race when
+    resizing a thread pool
+  * fix: legacy decoders: out-of-bounds reads, wrong streaming
+    output, and offset validation
+  * api: legacy format support is now disabled by default
+  * api: experimental ZSTD_d_refMultipleDDicts requires an exact
+    dictionary ID match: a missing nonzero ID returns
+    ZSTD_error_dictionary_wrong instead of falling back to the
+    current dictionary
+  * api: disabling experimental ZSTD_d_refMultipleDDicts releases
+    every dictionary reference of its set
+  * api: removed the deprecated experimental functions
+    ZSTD_copyCCtx() and ZSTD_copyDCtx()
+  * api: promoted ZSTD_getFrameHeader() and ZSTD_FrameHeader to the
+    stable API
+  * api: promoted ZSTD_createDDict_byReference(),
+    ZSTD_DCtx_loadDictionary_advanced(), and
+    ZSTD_CCtx_loadDictionary_advanced() to the stable API, along
+    with ZSTD_dictContentType_e and ZSTD_dictLoadMethod_e
+  * api: ZSTD_decompressDCtx(), ZSTD_decompress_usingDict() and
+    ZSTD_decompress_usingDDict() reset an unfinished streaming
+    session, as documented
+  * api: ZSTD_DCtx_loadDictionary() returns
+    ZSTD_error_dictionary_corrupted for a corrupted dictionary,
+    instead of ZSTD_error_memory_allocation
+  * api: ZSTD_compressSequencesAndLiterals() enforces its documented
+    limits on block size and litBufCapacity
+  * api: ZSTD_decompressContinue() returns ZSTD_error_stage_wrong
+    when not preceded by ZSTD_decompressBegin()
+  * api: new experimental ZSTD_isDeterministicBuild()
+  * perf: faster decompression on AArch64
+  * perf: faster compression on AArch64 with SVE2
+  * perf: faster ZSTD_compressSequencesAndLiterals() on AArch64
+    with Neon and SVE2 and on RISC-V with RVV
+    *perf: faster row match finder on RISC-V with RVV
+  * cli: new --patch-apply command, equivalent to -d --patch-from
+  * cli: -B# renamed --jobsize=#, and benchmark --blocksize=#
+    renamed --split=#; old names remain supported
+  * cli: --filelist= supports process substitution
+  * cli: size arguments accept G, GB and GiB suffixes
+  * cli: --memory= also limits .xz and .lzma decompression
+  * cli: benchmark mode uses 1 thread by default
+  * cli: warn when multiple threads are requested for decompression
+  * cli: safer file handling: no output through symbolic links, -r
+    no longer follows links and junctions on Windows, better same-
+    file detection on Windows, robust to concurrent renames
+  * cli: --output-dir-flat fails on output filename collisions
+    before processing
+  * cli: fix zstd -l infinite loop on a large skippable frame
+  * cli: fix --memlimit-decompress= parsing, --adapt bounds,
+    --patch-from with an empty file, --check with --format=lz4
+  * cli: fix ZSTD_NBTHREADS=0
+  * cli: fix decode-only benchmark of multiple files
+  * cli: zstdgrep exits 0 when any of several files matches
+  * zdict: fix out-of-bounds reads with small training sets and
+    COVER results no longer depend on memory addresses
+  * contrib: seekable_format: fix out-of-bounds reads, infinite
+    loops and error recovery on malformed seek tables
+  * contrib: zlibWrapper: no longer writes an empty gzip member
+    after Z_FINISH
+  * build: ZSTD_LEGACY_SUPPORT defaults to 0 in all build systems
+  * build: root CMakeLists.txt wrapper
+  * build: cmake: C++ only required for tests, ASM only enabled
+    when needed, separate export groups, static API visibility
+    applied to the shared library
+  * build: fix cmake with clang-cl
+  * build: meson calls meson.override_dependency()
+  * portability: RISC-V 64-bit detection
+  * doc: clarified Block_Maximum_Size in the format specification
+- drop 0002-fix-1.5.7-documentation.patch
+
+-------------------------------------------------------------------
 Tue Aug 11 09:34:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Move the tests into a multibuild flavor:

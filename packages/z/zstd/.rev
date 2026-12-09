@@ -503,4 +503,17 @@ from mpluskal: NOTE for whoever forwards this to Factory: openSUSE:Factory:Rings
   staging.</comment>
     <requestid>1371841</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>bf8799b50ae5fb7531cad64a4c7943bd</srcmd5>
+    <version>1.6.0</version>
+    <time>1796841299</time>
+    <user>anag_factory</user>
+    <comment>Update 0001-Don-t-export-libzstd_static-CMake-target.patch
+  to omit new zstdTargets_static.cmake (boo#1291952)
+
+- Update to 1.6.0:
+  * fix: streaming decompression of malformed data could expose
+    uninitialized memory (CVE-2026-124851, boo#1290804)</comment>
+    <requestid>1403809</requestid>
+  </revision>
 </revisionlist>

@@ -40,20 +40,17 @@
 %define with_gzip 1
 %endif
 Name:           %{origname}%{psuffix}
-Version:        1.5.7
+Version:        1.6.0
 Release:        0
 Summary:        Zstandard compression tools
 License:        BSD-3-Clause AND GPL-2.0-only
 Group:          Productivity/Archiving/Compression
-URL:            https://github.com/facebook/zstd
-Source0:        https://github.com/facebook/zstd/releases/download/v%{version}/%{origname}-%{version}.tar.gz
-Source1:        https://github.com/facebook/zstd/releases/download/v%{version}/%{origname}-%{version}.tar.gz.sig
+URL:            https://github.com/meta/zstd
+Source0:        https://github.com/meta/zstd/releases/download/v%{version}/%{origname}-%{version}.tar.gz
+Source1:        https://github.com/meta/zstd/releases/download/v%{version}/%{origname}-%{version}.tar.gz.sig
 Source2:        %{origname}.keyring
 Source99:       baselibs.conf
-# PATCH-FIX-OPENSUSE -- 0001-Don-t-export-libzstd_static-CMake-target.patch
 Patch0:         0001-Don-t-export-libzstd_static-CMake-target.patch
-# PATCH-FIX-OPENSUSE -- Backport https://github.com/facebook/zstd/commit/6af3842118ea5325480b403213b2a9fbed3d3d74.patch, relevant only for v1.5.7
-Patch1:         0002-fix-1.5.7-documentation.patch
 %if %{with cmake}
 BuildRequires:  cmake
 %endif
