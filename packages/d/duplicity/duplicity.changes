@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Tue Dec  1 20:56:30 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream pytest suite in %check on all architectures
+  except ppc64le, where the suite is not run (upstream issue #820,
+  observed gpg failures). Skip TestBackendPool::
+  test_exception_handling, which expects the error from
+  results_since_last_call() while command() raises it immediately.
+  Skip test_pylint and test_black, which need pylint and black.
+  Lower the pytest minversion to 8.3 for Leap 16. Add the test
+  dependencies (gnupg, rdiff, boto3, pexpect, fasteners,
+  pycodestyle and pytest plugins).
+
+-------------------------------------------------------------------
 Sat Oct 17 14:43:37 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 3.2.2:
