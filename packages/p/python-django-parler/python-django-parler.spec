@@ -26,6 +26,8 @@ License:        Apache-2.0
 Group:          Development/Languages/Python
 URL:            https://github.com/edoburu/django-parler
 Source:         https://github.com/django-parler/django-parler/archive/v%{version}.tar.gz#/django-parler-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM django-parler-delete_confirmation_max_display.patch gh#django-parler/django-parler#389 -- Support Django 5/6 delete_confirmation_max_display in delete_translation
+Patch0:         django-parler-delete_confirmation_max_display.patch
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
@@ -43,7 +45,7 @@ BuildRequires:  %{python_module django-polymorphic}
 Simple Django model translations without nasty hacks, including admin integration.
 
 %prep
-%setup -q -n django-parler-%{version}
+%autosetup -p1 -n django-parler-%{version}
 
 %build
 %pyproject_wheel

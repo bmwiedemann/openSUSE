@@ -1,0 +1,19 @@
+From: vasilistotskas <vasilistotskas@users.noreply.github.com>
+Subject: Support Django 5/6 delete_confirmation_max_display in delete_translation
+References: https://github.com/django-parler/django-parler/pull/389
+
+Django 5/6 delete_confirmation.html template passes delete_confirmation_max_display
+to truncated_unordered_list. Add it to the context in delete_translation().
+
+--- a/parler/admin.py
++++ b/parler/admin.py
+@@ -505,6 +505,9 @@
+             "protected": protected,
+             "opts": opts,
+             "app_label": opts.app_label,
++            "delete_confirmation_max_display": getattr(
++                self, "delete_confirmation_max_display", None
++            ),
+         }
+
+         # Small hack for django-polymorphic-tree.
