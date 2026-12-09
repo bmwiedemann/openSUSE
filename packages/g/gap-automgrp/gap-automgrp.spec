@@ -17,7 +17,7 @@
 
 
 Name:           gap-automgrp
-Version:        1.3.3
+Version:        1.4.0
 Release:        0
 Summary:        GAP: Automata groups
 License:        MIT
@@ -26,7 +26,7 @@ URL:            https://gap-packages.github.io/automgrp/
 Source:         https://github.com/gap-packages/automgrp/releases/download/v%version/automgrp-%version.tar.gz
 BuildRequires:  gap-rpm-devel
 BuildArch:      noarch
-Requires:       gap-core >= 4.9.1
+Requires:       gap-core >= 4.13
 Requires:       gap-fga >= 1.1.0.1
 Suggests:       gap-fr >= 2.0.0
 
@@ -37,7 +37,7 @@ recursions, as well as with their finitely generated subgroups,
 subsemigroups and elements.
 
 %prep
-%setup -qn automgrp-%version
+%autosetup -n automgrp-%version -p1
 
 %build
 
