@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec  2 14:55:01 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 4.4.6:
+  * Includes changes from 4.4.5, 4.4.4, 4.4.3, 4.4.2.
+  * Fixed a security and data integrity issue where an import row
+    classified as "update" could overwrite a different database
+    row if import changed primary key (GHSA-jxgg-j4fr-4v6r).
+  * Fixed AttributeError on sys.get_int_max_str_digits on Python
+    releases prior to 3.9.14 and 3.10.7.
+  * Fixed IntegerWidget rejecting integer if conversion limit
+    disabled.
+  * Fixed import_id_fields error messages translation.
+  * Fixed CSV omitted from default formats on Python 3.15 with
+    tablib 3.10+.
+  * Fixed admin change form actions being disabled with Django 6.1
+    and a cached_property deprecation warning on Django 6.2.
+  * CVE-2026-111437: denial-of-service issue with crafted
+    large-magnitude integer values in IntegerWidget during import
+    (GHSA-fcgw-hjjv-4rh6).
+  * Fixed security and data integrity issue where row classified
+    as "new" could overwrite database row (GHSA-8xvj-4m4r-g62h).
+
+-------------------------------------------------------------------
 Sat Jun 27 15:46:34 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 4.4.1:

@@ -18,12 +18,12 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-django-import-export
-Version:        4.4.1
+Version:        4.4.6
 Release:        0
 Summary:        Django data importing and exporting
 License:        BSD-2-Clause
 URL:            https://github.com/django-import-export/django-import-export
-Source:         https://files.pythonhosted.org/packages/source/d/django-import-export/django_import_export-%{version}.tar.gz
+Source:         https://files.pythonhosted.org/packages/source/d/django_import_export/django_import_export-%{version}.tar.gz
 # PATCH-FIX-OPENSUSE Override x-comma-seperated-values to csv
 Patch0:         override-x-csv.patch
 BuildRequires:  %{python_module base >= 3.9}
