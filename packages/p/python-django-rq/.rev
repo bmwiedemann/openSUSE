@@ -172,4 +172,26 @@ already being maintained over a long period by https://build.opensuse.org/users/
     <comment></comment>
     <requestid>1365636</requestid>
   </revision>
+  <revision rev="17" vrev="1">
+    <srcmd5>c62f651ea2e3c4d5f21a7a1940d9fe4d</srcmd5>
+    <version>4.2</version>
+    <time>1796841525</time>
+    <user>anag_factory</user>
+    <comment>- update to 4.2:
+  * *Backwards incompatible*: admin permission was renamed from
+    `view` to `admin`, since the permission allows data
+    modification. Run `./manage.py migrate` to update existing
+    permissions. If you reference the codename directly (e.g.
+    `user.has_perm('django_rq.view')`, update it to
+    `django_rq.admin` Thanks @terencehonles!
+  * Added support for RQ v2.11's CronScheduler. Thanks @selwin!
+  * Added a cron job detail page showing the job's configuration
+    and its past runs. Thanks @selwin!
+  * Job detail and cron pages now display webhooks. Thanks
+    @selwin!
+  * Better pagination handling. Thanks @selwin!
+  * Queue detail views now return a 404 for missing queues
+    instead of raising an error. Thanks @bennylope!</comment>
+    <requestid>1404387</requestid>
+  </revision>
 </revisionlist>
