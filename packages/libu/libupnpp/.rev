@@ -106,4 +106,12 @@ Fix compilation with GCC 14
     <comment>1</comment>
     <requestid>1384665</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>07893c592ddfa138673876b4633b9faa</srcmd5>
+    <version>1.0.5</version>
+    <time>1796841490</time>
+    <user>anag_factory</user>
+    <comment>Update to version 1.0.5</comment>
+    <requestid>1404318</requestid>
+  </revision>
 </revisionlist>

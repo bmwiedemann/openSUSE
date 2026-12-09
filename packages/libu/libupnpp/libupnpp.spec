@@ -17,9 +17,10 @@
 #
 
 
+# must be the same value as libupnpp_soversion in meson.build
 %define so_ver  17
 Name:           libupnpp
-Version:        1.0.4
+Version:        1.0.5
 Release:        0
 Summary:        Library providing a higher level API over libnpupnp or libupnp
 License:        LGPL-2.1-or-later
@@ -65,6 +66,11 @@ developing applications that use %{name}.
 
 %prep
 %autosetup -p1
+
+if ! grep "^libupnpp_soversion = '%{so_ver}'" meson.build > /dev/null; then
+    echo "Wrong so_ver value: must be identical to libupnpp_soversion in meson.build"
+    exit 1
+fi
 
 %build
 %meson
