@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec  7 13:38:48 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- CVE-2026-137940: Avoid overflow in ImageMath I mode division
+  and modulo by -1 (bsc#1292173)
+  CVE-2026-137940-avoid-overflow-ImageMath.patch
+
+-------------------------------------------------------------------
 Thu Oct 22 01:37:38 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 13.0.0:

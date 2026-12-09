@@ -1042,4 +1042,15 @@ This should fix the problems reported with the previous openSUSE:Factory submiss
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1399992</requestid>
   </revision>
+  <revision rev="87" vrev="4">
+    <srcmd5>8ac12745a5ab4e0a1062c7a127a60220</srcmd5>
+    <version>13.0.0</version>
+    <time>1796841253</time>
+    <user>anag_factory</user>
+    <comment>- CVE-2026-137940: Avoid overflow in ImageMath I mode division
+  and modulo by -1 (bsc#1292173)
+  CVE-2026-137940-avoid-overflow-ImageMath.patch
+</comment>
+    <requestid>1403663</requestid>
+  </revision>
 </revisionlist>

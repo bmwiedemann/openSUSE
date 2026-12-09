@@ -24,6 +24,9 @@ Summary:        Python Imaging Library (Fork)
 License:        HPND
 URL:            https://python-pillow.github.io
 Source:         https://files.pythonhosted.org/packages/source/p/pillow/pillow-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM CVE-2026-137940-avoid-overflow-ImageMath.patch bsc#1292173 mcepl@suse.com
+# Avoid overflow in ImageMath I mode division and modulo by -1
+Patch0:         CVE-2026-137940-avoid-overflow-ImageMath.patch
 BuildRequires:  %{python_module devel >= 3.11}
 BuildRequires:  %{python_module olefile}
 BuildRequires:  %{python_module pip}
