@@ -1691,4 +1691,41 @@
   * Fixed some bugs and regressions in Django 6.1</comment>
     <requestid>1396338</requestid>
   </revision>
+  <revision rev="156" vrev="1">
+    <srcmd5>10dceb1a88bd9379968a109c487fa43f</srcmd5>
+    <version>6.1.4</version>
+    <time>1796841251</time>
+    <user>anag_factory</user>
+    <comment>- Update to 6.1.4
+  * CVE-2026-124827: Server-side file-write via RasterField assignment
+    (bsc#1292901)
+  * CVE-2026-132092: Potential SQL injection in range and in lookups
+    (bsc#1292899)
+  * CVE-2026-115868: Potential cross-site scripting vulnerability in
+    truncatechars_html (bsc#1292897)
+  * CVE-2026-125673: Potential cache poisoning via dot segments in
+    request paths (bsc#1292898)
+  * CVE-2026-119642: Information leakage in admin changelist via “pk”
+    alias for OneToOneField (bsc#1292896)
+  * CVE-2026-127929: Information leakage in admin changelist via
+    reverse relations (bsc#1292900)
+  * CVE-2026-132809: Heap buffer overflow in OGRGeometry.wkb
+    (bsc#1292895)
+  * Fixed a bug in Django 6.1 where the models.E050 system check did not
+    detect mixed on_delete variants for models with a GenericRelation
+  * Fixed a bug in Django 6.1 where accessing a non-nullable ForeignKey
+    with the FETCH_PEERS fetch mode could return None instead of raising
+    ObjectDoesNotExist when the related object had been deleted
+  * Fixed a regression in Django 6.1.3 where a RecursionError from a
+    GeoJSON value was not reraised as a ValidationError by the
+    GeometryField form field
+  * Fixed a regression in Django 6.1.3 where executemany() on Oracle
+    crashed if some but not all string parameters were over 4,000
+    characters long
+  * Fixed a regression in Django 6.1 where combining querysets with
+    QuerySet.union(), QuerySet.intersection(), or QuerySet.difference()
+    could crash when the model’s Options.ordering referenced related
+    fields</comment>
+    <requestid>1403657</requestid>
+  </revision>
 </revisionlist>
