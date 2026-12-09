@@ -17,7 +17,7 @@
 
 
 Name:           gap-rds
-Version:        1.10
+Version:        1.11
 Release:        0
 Summary:        GAP: A package for searching relative difference sets
 License:        GPL-2.0-or-later
@@ -27,8 +27,9 @@ URL:            https://gap-packages.github.io/rds/
 Source:         https://github.com/gap-packages/rds/releases/download/v%version/rds-%version.tar.gz
 BuildArch:      noarch
 BuildRequires:  gap-rpm-devel
-Requires:       gap-core >= 4.8
+Requires:       gap-core >= 4.12
 Requires:       gap-design >= 1.3
+Requires:       gap-smallgrp >= 1.0
 Suggests:       gap-autpgrp >= 1.0
 
 %description
