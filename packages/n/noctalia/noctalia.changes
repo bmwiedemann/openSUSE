@@ -1,4 +1,164 @@
 -------------------------------------------------------------------
+Wed Dec 09 00:58:28 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 5.7.0:
+  * chore(version): bump version
+  * chore: i18n update
+  * fix(tests): use simpler floats for toml (#5507)
+  * fix(templates): drop invalid Helix ui.background (#5673)
+  * fix(switcher): let Umbriel's follows_focus decide pointer warp (#5672)
+  * fix(ui): round the correct outer corners of segmented buttons in RTL (#5607)
+  * ui: unify focus, selection and hover colors (#5699)
+  * fix(select): grab the dropdown with the press serial of the opening click (#5523)
+  * docs(plugins): use a positional selector in the Umbriel workspace-switch example
+  * fix(umbriel): filter windows by their current output (#5693)
+  * fix(ci): lint PR files through just lint with one clang-tidy process per file
+  * fix(location): keep the transport cache in a per-user cache directory (#5605)
+  * feat(ui): allow opt-in Super shortcut recording (#5670)
+  * perf(theme): skip template hooks when outputs are unchanged (#5669)
+  * fix(lock-keys): retry LED discovery when a scan finds no LEDs (#5586)
+  * fix(panel): honour keyboard_focus on_demand when a focus grab is available (#5638)
+  * fix(scroll): fall back to scrollmsg for logout and keyboard layout under scroll (#5596)
+  * chore(protocol): clarify copyright holder attribution
+  * fix(wallpaper): use the current path on a new output's first configure (#5548)
+  * fix(desktop): recolor the analog clock when the palette changes (#5513)
+  * chore(license): clarify copyright holder attribution
+  * chore(flake): update flake.lock
+  * ci: diff tidy targets against the merge commit's first parent
+  * fix(sysmon): exclude reserved blocks from disk used percent (#5621)
+  * fix(hyprland): resync active workspaces after moving a workspace to another monitor (#5637)
+  * fix: guard Bar::reload() against null ConfigService pointer (#5658)
+  * ci: tidy the sources that include changed headers on PRs
+  * ci: trust the workspace before diffing in the tidy step
+  * ci: check only what a squash merge keeps for tool credits
+  * docs: add missing mango layer options
+  * ci: reject tool credit lines in commit messages
+  * ci: tidy only changed sources on PRs and run Fedora on main only
+  * ci: shrink the ccache and link faster
+  * chore(lint): move the clang-tidy header filter into .clang-tidy (#5490)
+  * feat(wayland): consume umbriel-toplevel-icon-v1 for dock, taskbar, an… (#5651)
+  * feat(ui): add selectableLabel builder (#5652)
+  * feat(ui): add read-only selectable labels (#5647)
+  * fix(dock): limit magnification input padding to hover (#5648)
+  * fix(glyph-picker): scroll to selected glyph on initial layout (#5639)
+  * fix(plugins): prevent local source browsing crashes
+  * docs(installation): update aerynOS moss guidance
+  * ui(settings): simplify widget picker rows
+  * fix(settings): size picker rows to fit their text
+  * fix(i18n): retain catalogs through process teardown
+  * fix(blur): fit blur regions to the drawn shape instead of rounding outward
+  * fix(blur): keep the effect object for empty blur regions and release it only when compositor blur is off
+  * fix(dock): keep an empty blur region while auto-hidden (#5545)
+  * i18n: translate glyph picker categories
+  * i18n: add missing config-get and config-set action strings
+  * chore: i18n update
+  * feat(ui): add body-size text option to ContextMenuControl
+  * feat(text): rasterize color markup in full color
+  * fix(screenshot): make annotation Copy and Save finish the delivery
+  * fix(plugins): match installed plugins by manifest id, not repo subdir
+  * chore: just format
+  * ci(release): enforce approved OpenPGP tag signatures
+  * docs(README): link maintainers
+  * docs(security): add trusted maintainer signing key
+  * perf(theme): apply templates after the wallpaper transition finishes
+  * fix(render): skip buffer-pixel snapping during scale transforms (#5593)
+  * feat(ui): support sections in virtual grids
+  * refactor(control-center): make Wi-Fi rows collapsible like Bluetooth devices
+  * settings: default plugin store sort to most recommended, show spinner while catalog loads
+  * fix(i18n): return empty text for an empty key
+  * feat(network): edit Wi-Fi autoconnect priority from the Network tab
+  * fix(desktop-widgets): route keys to focused editor surface (#5597)
+  * feat(plugins): expose ui.segmented exclusive button group to luau (#5525)
+  * feat(virtual-grid): add a horizontal content inset that counts as background
+  * fix(launcher): close on repeated panel-toggle with context
+  * i18n: add Thai (th) catalog and language option
+  * fix(wayland): match viewport source crop to the swapped EGL buffer
+  * fix(ui): draw button badges opaque
+  * fix(wallpaper): keep KDE transitions above Plasma desktop
+  * chore(flake): update flake.lock
+  * feat(plugins): make `plugins lint` report what the manifest loader tolerates
+  * perf: share wallpaper textures and icon plans, free idle GPU and launcher memory
+  * fix(wayland): set viewport source only with a matching buffer
+  * fix(render): lock logical-to-buffer scale during fractional-scale resizes
+  * feat(theme): support for dark and light theme in a single template
+  * fix(ui): center the caret of an empty centered Input
+  * fix(ui): preserve selection and undo history across Input preedit (#5567)
+  * i18n: update + new swedish translation
+  * fix(theme): support protected outputs while preserving atomic writes
+  * docs(shell): remove "moved to" sections
+  * Revert "fix(theme): write template outputs atomically"
+  * fix(control-center): decode home media art at its drawn size
+  * docs: better splitting in subpages
+  * fix(desktop): align weather forecast min and max temps into columns (#5366)
+  * fix(weather_tab): align control-center forecast temps and shorten weekday labels (#5368)
+  * fix(context-menu): nolint on glyph initialization
+  * fix(vgv): add virtual destroyTIle
+  * fix(ui): default-initialize ContextMenuItem::glyph for designated initializers
+  * feat(wayland): pass parent size to popup positioners
+  * feat(context-menu): add glyphs support and a function to disable them (#5487)
+  * feat(plugins): expose output pixel size and fractional scale
+  * feat(plugins): add actions to nightlight api (#5364)
+  * feat(docs): update guix installation instructions (#5520)
+  * perf(clipboard): decode list thumbnails on a worker (#5471)
+  * perf(dock): cache running app desktop-entry resolution (#5470)
+  * perf(lock-keys): keep LED brightness files open between polls (#5466)
+  * perf(sysmon): keep cpufreq files open between samples (#5468)
+  * fix(privacy): ignore mem2mem codecs in V4L2 camera detection (#5510)
+  * perf(toplevels): coalesce toplevel change notifications (#5469)
+  * refactor(polkit): remove unused internal request marking
+  * refactor: remove unused functions (#5475)
+  * fix(polkit): preserve authentication errors and stop failed helper retries (#5504)
+  * perf(render): skip mipmaps for textures that are never minified (#5472)
+  * perf(launcher): build the calculator on first use (#5474)
+  * fix(ui): skip relayout when flex padding is unchanged (#5473)
+  * fix(capture): report region sizes in device pixels (#5508)
+  * fix(switcher): keep icons stable while previews load
+  * docs: edit Alpine Edge on user install guide (#5514)
+  * fix(lockscreen): restore widgets after output recreation
+  * fix: bound untrusted input in notifications, dmenu, HTTP and PAM
+  * fix(color-pick): respect users keybinds
+  * fix(ipc,hooks): bound IPC reads and blocking session hooks
+  * refactor(capture): minor cleanup of helpers
+  * feat: color pick
+  * test(config): normalize golden TOML before comparing serialization (#5505)
+  * fix(icons): debounce icon theme changes so package installs don't rebuild the bar per file (#5491)
+  * fix(http): open download temp files with O_CLOEXEC (#5488)
+  * fix(log): open the log file with O_CLOEXEC (#5489)
+  * chore(flake): update flake.lock
+  * fix(security): unlock the wallet holding a locked secret, not only the default alias
+  * fix(clipboard): copy button copies without auto-pasting
+  * fix: KcolorScheme and Qt6ct app templates (#3980)
+  * docs: drop a few stock phrasings from user docs
+  * fix(network): document by-value sdbus error in wpa_supplicant BSSs callback
+  * fix(stickers): fit asynchronously loaded images correctly
+  * chore(flake): update flake.lock
+  * fix(wpa): use by-value optional<Error> in BSSs callback (#5455)
+  * feat(plugins): add opt-in key repeat for captured panel keys (#5393)
+  * docs: describe require_paths behavior
+  * fix(theme): honor requires_path in user templates (#5448)
+  * ui(panel): keep attached panels on screen beside other bars (#5237)
+  * feat(bar): add circular_album_art config option for media widget (#5232)
+  * fix(compositors): power outputs off through wlr-output-power-management (#5375)
+  * fix(tray): size tray menus by ui_scale instead of bar scale
+  * ci(workflows): remove Cachix and flake update workflows
+  * fix(build): silence GCC false-positive warnings and speed up slow tests
+  * refactor(compositors): share the request socket poll helper
+  * test(calendar): cover cache serialization round-trip
+  * fix(capture): prune annotation documents of removed outputs
+  * refactor(render): dedupe render math and elapsed-time helpers, drop per-draw tile warning
+  * fix(network): fetch wpa_supplicant BSSs asynchronously
+  * fix(notifications): emit NotificationClosed for unsaved expired notifications and bound suppressed ids
+  * refactor(compositors): share unix socket connect and send helpers
+  * fix(config): fsync atomic writes before rename
+  * fix(config): only skip reloads whose content matches our last overrides write
+  * fix(theme): write template outputs atomically
+  * fix(config): validate replay report before --force wipes directories
+  * fix(config): never overwrite an unparsable state.toml
+  * fix(hooks): pass hook env to the child instead of setenv in the shell
+  * fix(ipc): reject incomplete commands and drop the /tmp socket fallback
+  * fix(launcher): shell-quote dmenu exec tokens
+
+-------------------------------------------------------------------
 Fri Nov 20 15:36:02 UTC 2026 - Khang Lê <neyfua@proton.me>
 
 - Update to version 5.6.0:
