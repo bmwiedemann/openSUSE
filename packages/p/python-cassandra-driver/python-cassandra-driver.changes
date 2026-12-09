@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Tue Dec  8 16:08:01 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Fix URL and Source to point to apache/cassandra-python-driver (resolves 404 on download_files).
+
+-------------------------------------------------------------------
+Thu Oct  1 01:25:11 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 3.30.1:
+  ## Features
+  * Introduce pyproject.toml to explicitly declare build dependencies
+  * Mark eventlet, gevent and Twisted event loops as deprecated
+  * Upgraded cython to 3.0.x
+  * Add execute_concurrent_async and expose execute_concurrent_* in Session
+  ## Bug Fixes
+  * Mark non-security md5 usage to allow for compatibility with fips
+  * Prevent crash at exit
+  * Do not set timeout to None when calling execute_async in
+    execute_concurrent
+  * Connection failure to SNI endpoint when first host is unavailable
+  * Maintain compatibility with CPython 3.13
+  ## Others
+  * Removed obsolete check for python version > 3.7+
+  * Remove obsolete __future__ import absolute_import
+  * Remove ez_setup for compatibility with setuptools v82
+  * Replace usage of with await lock
+  * Update cassandra.util.Version to better support Cassandra version strings
+  * Update DRIVER_NAME after donation to ASF
+  * Remove duplicated condition in primary key check
+  * Remove Python 3.8 which reached EOL on Oct 2024, update cryptography lib
+    to 42
+  * Remove stale dependency on sure
+- Update URL.
+- Remove leftover Python 2 mess.
+
+-------------------------------------------------------------------
 Mon Feb 10 11:31:49 UTC 2025 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
 
 - Update to 3.29.2
@@ -41,7 +76,7 @@ Wed Apr 10 14:32:27 UTC 2024 - Markéta Machová <mmachova@suse.com>
 - Update to 3.29.1
   * Add support for Python 3.9 through 3.12, drop support for 3.7
   * Removal of dependency on six module
-  * Raise explicit exception when deserializing a vector with a 
+  * Raise explicit exception when deserializing a vector with a
     subtype that isn’t a constant size
 - Rebased python-cassandra-driver-no-mock.patch
 
@@ -155,7 +190,7 @@ Tue May 17 10:56:36 UTC 2022 - pgajdos@suse.com
 -------------------------------------------------------------------
 Mon Jan 17 09:58:20 UTC 2022 - Dirk Müller <dmueller@suse.com>
 
-- remove blist dependency 
+- remove blist dependency
 
 -------------------------------------------------------------------
 Fri Mar  5 13:19:07 UTC 2021 - Matej Cepl <mcepl@suse.com>
