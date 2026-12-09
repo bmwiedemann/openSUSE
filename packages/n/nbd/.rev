@@ -528,4 +528,12 @@ Should go into 12.2 as well. (forwarded request 127441 from a_jaeger)</comment>
 Verified in podman: unpatched it dies with SIGSEGV (exit 139), patched it prints usage and exits 1. Details in .changes.</comment>
     <requestid>1381517</requestid>
   </revision>
+  <revision rev="65" vrev="4">
+    <srcmd5>346c5771cbf7b23f514f1ea805e46d18</srcmd5>
+    <version>3.27.1</version>
+    <time>1796841464</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404295</requestid>
+  </revision>
 </revisionlist>

@@ -27,6 +27,7 @@ Source1:        %{name}-server.service
 Source3:        config.example
 Source4:        nbd-server.sysconfig
 Source5:        nbd-client.service
+Source6:        nbd-tests-run.sh
 # PATCH-FIX-UPSTREAM nbd-fix-device-parsing.patch boo#1268185 -- fix nbdtab device parsing in all netlink paths (upstream commit a80304e10e97)
 Patch0:         nbd-fix-device-parsing.patch
 # PATCH-FIX-UPSTREAM nbd-fix-help-parsing.patch boo#1282852 -- nbd-client -h segfaults: usage_error() was called with a NULL format string (upstream commit 89ba7b537954)
@@ -65,6 +66,21 @@ the connection closes.
 The package also contains the nbd-client tools, which you need to
 configure the nbd devices on the client side.
 
+%if ! 0%{?debug_build} && ! 0%{?asan_build}
+%package tests
+Summary:        Upstream testsuite for nbd
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+
+%description tests
+The upstream functional tests for nbd. They exercise the installed
+nbd-server and nbd-client over a loopback socket, including config
+parsing, copy-on-write, tree files, TLS and the negotiation handshake.
+
+Run %{_libexecdir}/nbd-tests/run to execute the tests and print a
+summary line.
+%endif
+
 %prep
 %autosetup -p1 -n %{name}-%{name}-%{version}
 
@@ -74,8 +90,42 @@ configure the nbd devices on the client side.
 %configure
 %make_build
 
+%if ! 0%{?debug_build} && ! 0%{?asan_build}
+# Build the upstream test client and its netlink mock. The client is a
+# check_PROGRAMS target and the mock is a test-only shared object, so the
+# normal build does not produce either and no test runs here.
+%make_build -C tests/run nbd-tester-client
+%make_build -C tests/run libnl_mock.so
+%endif
+
 %install
 %make_install
+
+%if ! 0%{?debug_build} && ! 0%{?asan_build}
+# Upstream functional tests. The test client is built above; the tests
+# and their data come from the same tarball as the tools.
+testdir=%{buildroot}%{_libexecdir}/%{name}-tests
+install -d -m 0755 "$testdir/tests/certs"
+install -m 0755 tests/run/nbd-tester-client "$testdir/tests/"
+install -m 0755 tests/run/libnl_mock.so "$testdir/tests/"
+install -m 0755 tests/run/simple_test "$testdir/tests/simple_test"
+install -m 0644 tests/run/integrity-test.tr tests/run/integrityhuge-test.tr "$testdir/tests/"
+install -m 0644 tests/run/certs/*.pem tests/run/certs/*.info "$testdir/tests/certs/"
+install -m 0755 %{SOURCE6} "$testdir/run"
+
+# Rewrite the build-tree relative tool paths to the installed ones.
+f="$testdir/tests/simple_test"
+grep -q '\.\./\.\./nbd-server' "$f" || { echo "nbd-server path not in $f" >&2; exit 1; }
+grep -q '\.\./\.\./nbd-client' "$f" || { echo "nbd-client path not in $f" >&2; exit 1; }
+sed -i 's|\.\./\.\./nbd-server|%{_bindir}/nbd-server|g' "$f"
+sed -i 's|\.\./\.\./nbd-client|%{_sbindir}/nbd-client|g' "$f"
+sed -i 's#^REALPATH=.*#REALPATH=$(command -v realpath || true)#' "$f"
+
+# The test names come from the upstream build system, not a second list.
+tests_list=$(sed -e ':a' -e '/\\$/N; s/\\\n/ /; ta' tests/run/Makefile.am | sed -n 's/^TESTS = //p')
+test -n "$tests_list" || { echo "empty TESTS list" >&2; exit 1; }
+echo $tests_list > "$testdir/tests.list"
+%endif
 
 # install systemd unit
 install -D -p -m 0644  %{SOURCE5} \
@@ -153,5 +203,21 @@ fi
 %dir %{_prefix}/lib/modules-load.d/
 %{_prefix}/lib/modules-load.d/nbd.conf
 %{_fillupdir}/sysconfig.%{name}-server
+
+%if ! 0%{?debug_build} && ! 0%{?asan_build}
+%files tests
+%dir %{_libexecdir}/%{name}-tests
+%{_libexecdir}/%{name}-tests/run
+%{_libexecdir}/%{name}-tests/tests.list
+%dir %{_libexecdir}/%{name}-tests/tests
+%dir %{_libexecdir}/%{name}-tests/tests/certs
+%{_libexecdir}/%{name}-tests/tests/simple_test
+%{_libexecdir}/%{name}-tests/tests/nbd-tester-client
+%{_libexecdir}/%{name}-tests/tests/libnl_mock.so
+%{_libexecdir}/%{name}-tests/tests/integrity-test.tr
+%{_libexecdir}/%{name}-tests/tests/integrityhuge-test.tr
+%{_libexecdir}/%{name}-tests/tests/certs/*.pem
+%{_libexecdir}/%{name}-tests/tests/certs/*.info
+%endif
 
 %changelog
