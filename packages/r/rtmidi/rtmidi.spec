@@ -1,7 +1,7 @@
 #
 # spec file for package rtmidi
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2015 Packman Team <packman@links2linux.de>
 #
 # All modifications and additions to the file contributed by third parties
@@ -17,21 +17,15 @@
 #
 
 
-%define sover   7
+%define sover   8
 Name:           rtmidi
-Version:        6.0.0
+Version:        6.1.0
 Release:        0
 Summary:        C++ library for realtime MIDI input/ouput
 License:        MIT
 Group:          Productivity/Multimedia/Sound/Utilities
-URL:            https://www.music.mcgill.ca/~gary/rtmidi/index.html
-Source0:        https://www.music.mcgill.ca/~gary/rtmidi/release/%{name}-%{version}.tar.gz
-# PATCH-FIX-OPENSUSE pkgconfig.patch avvissu@yandex.ru
-Patch0:         rtmidi-6.0.0-pkgconfig.patch
-# PATCH-FIX-OPENSUSE set proper .cmake files path, lower cmake version for Leap (3.24 is required for Android)
-Patch1:         rtmidi-cmake.patch
-# PATCH-FIX-UPSTREAM ALSA: Avoid listing ports that are usually from 3rd.party
-Patch2:         ALSA-Avoid-listing-ports-that-are-usually-from-3rd-party.patch
+URL:            https://github.com/thestk/rtmidi
+Source0:        https://github.com/thestk/rtmidi/releases/download/%{version}/%{name}-%{version}.tar.gz
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  cmake
@@ -100,6 +94,7 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %{_includedir}/%{name}
 %{_libdir}/lib%{name}.so
 %{_libdir}/pkgconfig/%{name}.pc
-%{_libdir}/cmake/%{name}
+%dir %{_datadir}/%{name}
+%{_datadir}/%{name}/*.cmake
 
 %changelog
