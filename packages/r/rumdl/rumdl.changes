@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Wed Dec 09 05:59:02 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.4.1:
+  * Added
+    - MD052: name a definition that continues a paragraph (244ae56)
+  * Fixed
+    - MD053: check definitions inside blockquotes and nested list
+      items (7179df9)
+    - MD053: report unused wrapped link reference definitions
+      (#1060) (5311abc)
+
+-------------------------------------------------------------------
 Tue Dec 08 13:10:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.4.0:
