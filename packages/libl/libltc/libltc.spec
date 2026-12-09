@@ -1,7 +1,7 @@
 #
 # spec file for package libltc
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,6 +17,7 @@
 
 
 %define sover 11
+%define _lto_cflags %{nil}
 Name:           libltc
 Version:        1.3.2
 Release:        0
