@@ -54,7 +54,7 @@ stdout and any other file descriptors handed to it.
 %lang_package
 
 %prep
-%autosetup -p1
+%autosetup -p 2 -n selinux-sandbox-%{version}
 
 %build
 export CFLAGS="%{optflags}"

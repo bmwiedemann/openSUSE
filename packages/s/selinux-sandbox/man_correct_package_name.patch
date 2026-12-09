@@ -1,7 +1,7 @@
-Index: selinux-sandbox-3.11/sandbox.8
-===================================================================
---- selinux-sandbox-3.11.orig/sandbox.8
-+++ selinux-sandbox-3.11/sandbox.8
+diff --git a/sandbox/sandbox.8 b/sandbox/sandbox.8
+index 095b9e27..21e386af 100644
+--- a/sandbox/sandbox.8
++++ b/sandbox/sandbox.8
 @@ -16,7 +16,7 @@ Run the
  application within a tightly confined SELinux domain.  The default sandbox domain only allows applications the ability to read and write stdin, stdout and any other file descriptors handed to it. It is not allowed to open any other files.  The \-M option will mount an alternate homedir and tmpdir to be used by the sandbox.
  

@@ -31,4 +31,12 @@
     <comment>3.12 update</comment>
     <requestid>1402971</requestid>
   </revision>
+  <revision rev="5" vrev="2">
+    <srcmd5>693e58dbe924f42205a555029a340e8b</srcmd5>
+    <version>3.12</version>
+    <time>1796841489</time>
+    <user>anag_factory</user>
+    <comment>%autosetup</comment>
+    <requestid>1404317</requestid>
+  </revision>
 </revisionlist>

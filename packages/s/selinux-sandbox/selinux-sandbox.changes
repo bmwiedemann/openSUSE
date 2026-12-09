@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec  8 16:27:49 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Unify toolchain packages to %autosetup
+  so that it is easier to do git format-patch
+- Refresh patches:
+  - sandbox_seunshare_move_usr_bin.patch
+  - man_correct_package_name.patch
+
+-------------------------------------------------------------------
 Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12
