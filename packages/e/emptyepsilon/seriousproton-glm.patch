@@ -1,0 +1,41 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Include <glm/glm.hpp> for GLM 1.0 compatibility
+References: https://bugs.opensuse.org/
+
+GLM 1.0 removed transitive header inclusions from <glm/geometric.hpp> and
+<glm/vec2.hpp>. Explicitly include <glm/glm.hpp> and <glm/gtc/type_precision.hpp>
+in SeriousProton headers to provide glm::vec2, glm::u8vec4, glm::radians,
+glm::degrees, and related vector types.
+
+--- a/src/vectorUtils.h
++++ b/src/vectorUtils.h
+@@ -3,6 +3,7 @@
+
+ #include <math.h>
+
++#include <glm/glm.hpp>
+ #include <glm/geometric.hpp> //for glm::lenght and glm::dot
+ #include <glm/gtx/norm.hpp>  //for glm::lenght2
+
+--- a/src/multiplayer.h
++++ b/src/multiplayer.h
+@@ -2,6 +2,8 @@
+ #define MULTIPLAYER_H
+
+ #include <io/dataBuffer.h>
++#include <glm/glm.hpp>
++#include <glm/gtc/type_precision.hpp>
+ #include <stdint.h>
+ #include "Updatable.h"
+ #include "stringImproved.h"
+--- a/src/logging.h
++++ b/src/logging.h
+@@ -3,7 +3,7 @@
+ #include <sstream>
+ #include <string_view>
+
+-#include <glm/vec2.hpp>
++#include <glm/glm.hpp>
+ #include "nonCopyable.h"
+ #include "stringImproved.h"
+ #if defined(_MSC_VER)

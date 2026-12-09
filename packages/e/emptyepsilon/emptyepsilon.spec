@@ -29,6 +29,7 @@ Source2:        download.sh
 Source3:        basis_universal.zip
 Source5:        meshoptimizer.zip
 Source6:        use_bundled_basis_universal.patch
+Source7:        seriousproton-glm.patch
 Patch1:         use_bundled_meshoptimizer.patch
 Patch2:         lua_add_getCurrentWarpSpeed.patch
 Patch3:         lua_fix_multivar.patch
@@ -62,6 +63,7 @@ Each officer fills a unique role: Captain, Helms, Weapons, Relay, Science, and E
 %autopatch -p1 -m100
 find -name .gitignore -delete
 patch -d SeriousProton-EE-%{version} -p1 < %{S:6}
+patch -d SeriousProton-EE-%{version} -p1 < %{S:7}
 %autopatch -p1 -M99
 
 # extract bundled dependencies

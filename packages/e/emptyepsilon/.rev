@@ -82,4 +82,12 @@
     <comment>- Add force_cxx_17.patch: Add CXX_STANDARD to force C++17</comment>
     <requestid>1369454</requestid>
   </revision>
+  <revision rev="9" vrev="6">
+    <srcmd5>d259510909d1053e1fc7c5cc6702f13b</srcmd5>
+    <version>2024.12.08</version>
+    <time>1796841493</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404319</requestid>
+  </revision>
 </revisionlist>

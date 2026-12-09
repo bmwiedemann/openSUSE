@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 18:38:59 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add seriousproton-glm.patch: Include <glm/glm.hpp> for GLM 1.0 compatibility.
+
+-------------------------------------------------------------------
 Tue Aug  4 09:38:46 UTC 2026 - Dominik Heidler <dheidler@suse.de>
 
 - Add force_cxx_17.patch: Add CXX_STANDARD to force C++17
@@ -11,7 +16,7 @@ Mon Aug 11 11:16:25 UTC 2025 - Dominik Heidler <dheidler@suse.de>
 -------------------------------------------------------------------
 Mon Apr 21 15:40:07 UTC 2025 - Carsten Ziepke <kieltux@gmail.com>
 
-- Use BuildRequires pkgconfig(sdl2) instead sdl2-devel, fixes 
+- Use BuildRequires pkgconfig(sdl2) instead sdl2-devel, fixes
   building for Leap
 
 -------------------------------------------------------------------
