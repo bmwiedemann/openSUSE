@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec 09 05:58:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.5.9:
+  * Rewrite local references for export
+  * Export 4ee48a8302b594256dfb9877a413440c6f30d7f6
+  * Export af1c364d979fd7836df4076fea5af480fcd60909
+  * Export 71efcd7558fc831ec1f5f79a0004f1863ecbc795
+  * Export f2f3675445958ef3285bf9ac41451a1471ebef61
+  * ci(release): build releases from pushed version tags (#2703)
+
+-------------------------------------------------------------------
 Mon Dec 07 05:47:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.5.8:
