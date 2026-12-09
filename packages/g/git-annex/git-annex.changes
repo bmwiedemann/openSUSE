@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Tue Dec  8 20:37:20 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update git-annex to version 10.20261208.
+  git-annex (10.20261208) upstream; urgency=medium
+
+    * p2phttp: Change --jobs to be the total number of concurrent jobs
+      across all repositories being served, rather than the old behavior
+      of being the number of jobs per repository.
+    * p2phttp: When serving multiple repositories with --directory,
+      --proxyconnections is the total number of connections to keep open,
+      across all repositories, rather than the old behavior of keeping
+      up to that many connections open per repository.
+    * p2phttp: New --activerepositories option allows serving a large
+      number of repositories without using too much memory.
+    * p2phttp: New --workerpool option for tuning the size of the
+      worker pools of active repositories.
+    * p2phttp: Added --serverlog option.
+    * p2phttp: Default to --jobs=cpus.
+    * p2phttp: Fix some bugs with flushing of idle proxy connections.
+    * p2phttp: Fix failure to flush a proxy connection after a failed lock.
+    * p2phttp: --debug and --debugfilter work when using --directory.
+    * Fixed memory leaks, which mostly affected git-annex p2phttp,
+      but also potentially other long-running git-annex commands.
+    * Filter out any control characters from debug output.
+    * Renamed Memory build flag to OldCrypton.
+    * The Linux arm64-ancient build has reached end of security support
+      and has been removed.
+
+   -- Joey Hess <id@joeyh.name>  Tue, 08 Dec 2026 15:38:01 -0400
+
+-------------------------------------------------------------------
 Fri Nov 27 14:51:17 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Drop obsolete Cabal build flag.

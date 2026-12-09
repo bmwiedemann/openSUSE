@@ -54,7 +54,7 @@ diff --git a/git-annex.cabal b/git-annex.cabal
 --- a/git-annex.cabal
 +++ b/git-annex.cabal
 @@ -325,7 +325,7 @@ Executable git-annex
-   if flag(Memory)
+   if flag(OldCrypton)
      Build-Depends: memory, crypton (< 1.1.0)
    else
 -    Build-Depends: memory, ram, crypton (>= 1.1.0)

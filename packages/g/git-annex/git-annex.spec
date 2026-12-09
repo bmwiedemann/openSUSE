@@ -18,7 +18,7 @@
 
 %bcond_with ghc_prof
 Name:           git-annex
-Version:        10.20261113
+Version:        10.20261208
 Release:        0
 Summary:        Manage files with git, without checking their contents into git
 License:        AGPL-3.0-or-later AND GPL-3.0-or-later AND BSD-2-Clause AND MIT AND GPL-2.0-only
@@ -76,7 +76,6 @@ BuildRequires:  ghc-http-client-tls-devel
 BuildRequires:  ghc-http-conduit-devel
 BuildRequires:  ghc-http-types-devel
 BuildRequires:  ghc-libmagic-devel
-BuildRequires:  ghc-memory-devel
 BuildRequires:  ghc-microlens-devel
 BuildRequires:  ghc-monad-control-devel
 BuildRequires:  ghc-monad-logger-devel
@@ -200,7 +199,6 @@ BuildRequires:  ghc-http-client-tls-prof
 BuildRequires:  ghc-http-conduit-prof
 BuildRequires:  ghc-http-types-prof
 BuildRequires:  ghc-libmagic-prof
-BuildRequires:  ghc-memory-prof
 BuildRequires:  ghc-microlens-prof
 BuildRequires:  ghc-monad-control-prof
 BuildRequires:  ghc-monad-logger-prof
@@ -291,7 +289,7 @@ Optional dependency offering bash completion for git-annex
 %autosetup -p1
 
 %build
-%define cabal_configure_options -f-benchmark -f-debuglocks -f-memory -f-nollmdependencies -f-ospath -f-tastytap -fassistant -fblake3 -fdbus -fmagicmime -fproduction -ftorrentparser -fxxh3
+%define cabal_configure_options -f-benchmark -f-debuglocks -f-nollmdependencies -f-oldcrypton -f-ospath -f-tastytap -fassistant -fblake3 -fdbus -fmagicmime -fproduction -ftorrentparser -fxxh3
 %ghc_bin_build
 # without the stamp, `make install-bins` reconfigures with the Makefile's own
 # options, discarding the ones above, and rebuilds+relinks the binary
