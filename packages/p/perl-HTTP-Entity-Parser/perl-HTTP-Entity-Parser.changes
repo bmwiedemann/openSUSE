@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec  6 14:26:50 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.260.0 (0.26)
+   see /usr/share/doc/packages/perl-HTTP-Entity-Parser/Changes
+
+  0.26 2026-12-06T12:39:55Z
+
+    - Limit request bodies, multipart parts/files/fields and URL-encoded pairs
+      by default; configurable limits may reject previously accepted requests.
+    - Do not create temporary files for empty multipart filenames.
+
+-------------------------------------------------------------------
 Sat Jun  6 17:52:04 UTC 2026 - Tina Müller <tina.mueller@suse.com>
 
 - Normalize CPAN version

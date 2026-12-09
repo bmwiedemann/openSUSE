@@ -18,10 +18,10 @@
 
 %define cpan_name HTTP-Entity-Parser
 Name:           perl-HTTP-Entity-Parser
-Version:        0.250.0
+Version:        0.260.0
 Release:        0
-# 0.25 -> normalize -> 0.250.0
-%define cpan_version 0.25
+# 0.26 -> normalize -> 0.260.0
+%define cpan_version 0.26
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        PSGI compliant HTTP Entity Parser
 URL:            https://metacpan.org/release/%{cpan_name}

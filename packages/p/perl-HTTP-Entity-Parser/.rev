@@ -40,4 +40,17 @@
   See https://github.com/openSUSE/cpanspec/issues/47 for details</comment>
     <requestid>1357776</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>7d46b2ed8e7e266e2a3868356db4a045</srcmd5>
+    <version>0.260.0</version>
+    <time>1796842438</time>
+    <user>anag_factory</user>
+    <comment>- updated to 0.260.0 (0.26)
+   see /usr/share/doc/packages/perl-HTTP-Entity-Parser/Changes
+  0.26 2026-12-06T12:39:55Z
+    - Limit request bodies, multipart parts/files/fields and URL-encoded pairs
+      by default; configurable limits may reject previously accepted requests.
+    - Do not create temporary files for empty multipart filenames.</comment>
+    <requestid>1404453</requestid>
+  </revision>
 </revisionlist>
