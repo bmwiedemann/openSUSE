@@ -49,14 +49,8 @@ Source10:       gpg-pubkey-29b700a4-6a17fa38.asc
 # build@suse.de for SLE12 / SLE15
 Source2:        gpg-pubkey-39db7c82-66c5d91a.asc
 
-# RISCV
-Source3:        gpg-pubkey-697ba1e5-5c755904.asc
-
 # zSystems
-Source5:        gpg-pubkey-f6ab3975-66f622c2.asc
-
-# PowerPC
-Source6:        gpg-pubkey-8ede3e07-5c755f3a.asc
+Source5:        gpg-pubkey-f6ab3975-6b043635.asc
 
 # Container key openSUSE
 Source7:        opensuse-container-9ab48ce9-5ae3116a.asc
@@ -79,8 +73,8 @@ Source12:       build-container-202304-d684afec-64390cff.pem
 Source13:       build-container-202304-d684afec-64390cff.asc
 
 # 2023 Container key SUSE in PEM and GPG formats
-Source14:       build-container-8fd6c337-63c94b45.pem
-Source15:       build-container-8fd6c337-63c94b45.asc
+Source14:       build-container-8fd6c337-6b00304d.pem
+Source15:       build-container-8fd6c337-6b00304d.asc
 
 # SLM 6.0 key (SLM 6/ SLES 16) RSA 4096 bit key
 Source16:       gpg-pubkey-09d9ea69-68595a8c.asc
@@ -121,14 +115,8 @@ used by anything. rpm/zypper use the keys in the rpm db instead.
 
 %build
 cp %{SOURCE98} .
-%ifarch riscv64
-cp %{SOURCE3} .
-%endif
 %ifarch s390 s390x
 cp %{SOURCE5} .
-%endif
-%ifarch ppc ppc64 ppc64le
-cp %{SOURCE6} .
 %endif
 cp %{SOURCE16} .
 cp %{SOURCE17} .
@@ -139,14 +127,8 @@ for i in %{SOURCE20} %{SOURCE10} %{SOURCE2} \
 %if 0%{?is_opensuse} && (0%{?suse_version} >= 1600 && 0%{?suse_version} < 1699)
 %{SOURCE9} \
 %endif
-%ifarch riscv64
-%{SOURCE3} \
-%endif
 %ifarch s390 s390x
 %{SOURCE5} \
-%endif
-%ifarch ppc ppc64 ppc64le
-%{SOURCE6} \
 %endif
 %{SOURCE16} \
 %{SOURCE17} \

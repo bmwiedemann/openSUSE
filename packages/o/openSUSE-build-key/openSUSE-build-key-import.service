@@ -1,6 +1,5 @@
 [Unit]
 Description=Service to import new GPG Keys into RPM database
-After=local-fs.service
 
 [Service]
 Type=oneshot

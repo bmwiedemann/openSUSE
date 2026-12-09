@@ -538,4 +538,36 @@ the key that expired back in 2024. The key is valid for another 6 months,
 so we will have to replace it soon again. (forwarded request 1364460 from dimstar)</comment>
     <requestid>1364467</requestid>
   </revision>
+  <revision rev="60" vrev="69">
+    <srcmd5>8d266bfecbb9b7892936275c86a3bdd2</srcmd5>
+    <version>1.0</version>
+    <time>1796841296</time>
+    <user>anag_factory</user>
+    <comment>- drop gpg-pubkey-8ede3e07-5c755f3a.asc (powerpc uses the opensuse
+  key)
+- drop gpg-pubkey-697ba1e5-5c755904.asc (riscv uses the opensuse
+  key)
+- drop build-container-8fd6c337-63c94b45.asc,
+  build-container-8fd6c337-63c94b45.pem: refreshed by
+  build-container-8fd6c337-6b00304d.asc
+  build-container-8fd6c337-6b00304d.pem
+- drop gpg-pubkey-f6ab3975-66f622c2.asc, add
+  gpg-pubkey-f6ab3975-6b043635.asc (extended zSystems key)
+- update security_at_suse_de.asc to a non-expired one
+
+- added gpg-pubkey-287a0027-682477e3.asc: New RSA 4k Backports
+- gpg-pubkey-39db7c82-66c5d91a.asc: extended lifetime of SLE12 / 15
+- spec-cleaner run
+- modify dumpsigs to deal with fingerprint lines in gpg output
+  self-signature needs to be the first signature found in a key
+  7E2E3B05: extend expiration by 2 years until 2010-05-24
+- added new official provo autobuild key ID A1912208
+- add dumpsigs script here to have _one_ place for the script
+- use correct provo autobuild key
+- removed jds key
+- added JDS public key (15c17deb)
+  in that directory
+- initial package. Contains (forwarded request 1404074 from dirkmueller)</comment>
+    <requestid>1404222</requestid>
+  </revision>
 </revisionlist>
