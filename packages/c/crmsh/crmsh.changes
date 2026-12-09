@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec 09 09:45:38 UTC 2026 - XLiang@suse.com
+
+- Update to version 5.1.0+20261209.ab06a482:
+  * test(bootstrap): prefer hawk-apiserver.service over hawk.service
+  * fix(test): WARNING: 31: This command 'timeframe' is deprecated, please use 'limit'
+  * feat(bootstrap): start new hawk-apiserver.service first
+
+-------------------------------------------------------------------
 Fri Dec 04 08:00:18 UTC 2026 - XLiang@suse.com
 
 - Update to version 5.1.0+20261204.73b73aa2:

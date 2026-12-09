@@ -9,6 +9,6 @@
 </service>
 <service name="tar_scm">
   <param name="url">https://github.com/ClusterLabs/crmsh.git</param>
-  <param name="changesrevision">73b73aa21783670ed69bc3acffb92334a3da2470</param>
+  <param name="changesrevision">ab06a482fd2a975b523326ea7d42b86bbe146e9d</param>
 </service>
 </servicedata>
