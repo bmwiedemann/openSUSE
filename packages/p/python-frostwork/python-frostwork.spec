@@ -17,8 +17,16 @@
 
 
 %bcond_without libalternatives
+%global flavor @BUILD_FLAVOR@%{nil}
+%if "%{flavor}" == "test"
+%define psuffix -test
+%bcond_without test
+%else
+%define psuffix %{nil}
+%bcond_with test
+%endif
 %{?sle15_python_module_pythons}
-Name:           python-frostwork
+Name:           python-frostwork%{psuffix}
 Version:        0.2.2
 Release:        0
 Summary:        Treeless, one-pass HTML extraction with CSS/XPath selectors
@@ -33,7 +41,6 @@ Source1:        vendor.tar.xz
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module maturin >= 1.9}
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module typing-extensions >= 4.13}
 BuildRequires:  alts
 BuildRequires:  cargo-packaging
 BuildRequires:  fdupes
@@ -41,10 +48,13 @@ BuildRequires:  python-rpm-macros
 Requires:       alts
 Requires:       python-typing-extensions >= 4.13
 # SECTION test
+%if %{with test}
+BuildRequires:  %{python_module frostwork = %{version}}
 BuildRequires:  %{python_module lxml}
 BuildRequires:  %{python_module parsel}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  git-core
+%endif
 # /SECTION
 %python_subpackages
 
@@ -59,17 +69,22 @@ Page/Item layer, a web-poet page-object integration (in the unbuilt
 %autosetup -p1 -a1 -n frostwork-%{version}
 
 %build
+%if !%{with test}
 %pyproject_wheel
+%endif
 
 %install
+%if !%{with test}
 %pyproject_install
 %python_clone -a %{buildroot}%{_bindir}/frostwork-audit
 %python_expand %fdupes %{buildroot}%{$python_sitearch}
+%endif
 
 %check
 # web-poet, andi, zyte-common-items not in Factory; css_escapes, has_*,
 # flag and grammar cases expect errors only cssselect < 1.6 raises;
 # releases_gil times threads, mutation_sweep/version_guard need libxml2 2.15
+%if %{with test}
 donttest="frostpage or webpoet_groups or web_poet or attrs_define"
 donttest+=" or browser_page or re_first or many_yields or many_builds"
 donttest+=" or one_yields or field_missing_from or marker_on_a_non"
@@ -81,8 +96,12 @@ donttest+=" or non_executable_css_escapes or has_widened_inners"
 donttest+=" or has_selector_list_matches"
 donttest+=" or attribute_case_insensitive_flag or selector_grammar_surface"
 donttest+=" or releases_gil or mutation_sweep_enumerates or oracle_version_guard"
-%pytest_arch -m "not webpoet_contract" -k "not ($donttest)"
+# Match upstream's CI
+ignore="--ignore=tests/test_gates.py --ignore=tests/test_make_gates.py"
+%pytest_arch $ignore -m "not webpoet_contract" -k "not ($donttest)"
+%endif
 
+%if !%{with test}
 %pre
 %python_libalternatives_reset_alternative frostwork-audit
 
@@ -92,5 +111,6 @@ donttest+=" or releases_gil or mutation_sweep_enumerates or oracle_version_guard
 %license LICENSE
 %{python_sitearch}/frostwork
 %{python_sitearch}/frostwork-%{version}.dist-info
+%endif
 
 %changelog

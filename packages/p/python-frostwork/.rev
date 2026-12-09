@@ -7,4 +7,12 @@
     <comment>future w3lib dependency</comment>
     <requestid>1397090</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>e5e22417ad64037d667d95158f6f6608</srcmd5>
+    <version>0.2.2</version>
+    <time>1796841310</time>
+    <user>anag_factory</user>
+    <comment>Forward fixed python-frostwork to Factory (multibuild test flavor, ignore test_gates).</comment>
+    <requestid>1404003</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Nov 16 00:46:48 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Sprinkle in multibuild to break a build loop.
+- Loosen srcdir in _service.
+- Ignore two test files, to match upstream's CI.
+
+-------------------------------------------------------------------
 Sat Nov  7 14:59:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package, version 0.2.2
