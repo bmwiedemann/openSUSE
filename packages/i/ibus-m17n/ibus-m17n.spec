@@ -17,7 +17,7 @@
 
 
 Name:           ibus-m17n
-Version:        1.4.37
+Version:        1.4.42
 Release:        0
 Summary:        The M17N engine for IBus platform
 License:        GPL-2.0-or-later
@@ -54,6 +54,9 @@ the input table maps from m17n-db.
 %make_install %{?_smp_mflags}
 
 %find_lang %{name}
+
+%check
+%make_build check
 
 %files
 %license COPYING

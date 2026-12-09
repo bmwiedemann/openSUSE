@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Wed Dec  9 10:19:11 UTC 2026 - Takashi Iwai <tiwai@suse.com>
+
+- Use the 1.4.42 tarball from the upstream github repo
+
+-------------------------------------------------------------------
+Tue Dec  1 22:08:04 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests and run them with make check in
+  %check.
+
+-------------------------------------------------------------------
+Sun Nov 29 02:54:00 UTC 2026 - Marguerite Su <i@marguerite.su>
+
+- Update to 1.4.42
+  * translation updates
+- Changes from 1.4.38 to 1.4.41
+  * Check whether m17n-lib was correctly initialized,
+    if not exit (EXIT_FAILURE)
+  * Convert png icon from 16-bit to 8-bit color
+
+-------------------------------------------------------------------
 Wed Jan 28 03:37:06 UTC 2026 - Cliff Zhao <qzhao@suse.com>
 
 - Update to 1.4.37:
