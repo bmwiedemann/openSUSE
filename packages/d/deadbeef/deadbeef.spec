@@ -21,7 +21,7 @@
 %define _lto_cflags %{nil}
 %bcond_with restricted
 Name:           deadbeef
-Version:        1.10.3
+Version:        1.10.4
 Release:        0
 Summary:        GTK+ audio player
 License:        BSD-3-Clause AND GPL-2.0-or-later AND Zlib AND LGPL-2.1-or-later
@@ -142,6 +142,8 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %license COPYING COPYING.GPLv2 COPYING.LGPLv2.1
 %{_bindir}/%{name}
 %dir %{_libdir}/%{name}/
+%{_libdir}/%{name}/ui_layouts
+%{_libdir}/%{name}/ui_layouts/*
 %{_libdir}/%{name}/aac.so*
 %{_libdir}/%{name}/adplug.so*
 %{_libdir}/%{name}/alsa.so*
