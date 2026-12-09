@@ -1,4 +1,45 @@
 -------------------------------------------------------------------
+Mon Dec 07 06:10:35 UTC 2026 - Nicholas Yang <nicholas.yang@suse.com>
+
+- Update to version 3.2.0:
+  * vqsim: Check partition number is in range
+  * votequorum: Don't segfault when callbacks is NULL
+  * rust: Fix warnings issued by newer rustc
+  * totempg: Replace assert with check in deliver_fn
+  * totemsrp: Fix int overflow in commit_token_sanity
+  * cpg: Fix inconsistent union access warning
+  * quorum: Fix inconsistent union access warning
+  * CPG: Remove zero-copy CPG
+  * crypto: Support for knet_get_crypto_hash_list
+  * crypto: Support for knet_get_crypto_cipher_list
+  * util: Refactor util_is_valid_knet_*_model
+  * Enforce encryption at compile time
+  * sync: Call service abort cb also in barrier phase
+  * totemknet: Warn if ip_dscp option is unsupported
+  * Add qdevice extra info to votequorum
+  * totemknet: Add KNET_IOV_LEN_MAX
+  * totemsrp: Fix integer overflow in memb_join_sanity
+  * totemsrp: Return error if sanity check fails
+  * man: document knet_link_priority behaviour for 0 and 1
+  * init: Add openrc init script
+  * .gitignore: Ignore cscope.out
+  * use #include <poll.h> consistently
+  * totemconfig: Fix knet ping timer calc on reload
+  * cfgtool: Fix typo
+  * rust: Allow trailing nul in CPG names
+  * main: Remove discards const qualifier warnings
+  * coroparse: Do not format too long path
+  * testcfg: Pass pointer to phtread
+  * testsam: Initialize err
+- Remove the patches as they are included in 3.2.0:
+  * 820.patch
+  * 0001-totemsrp-Fix-int-overflow-in-commit_token_sanity.patch
+  * 0002-totempg-Replace-assert-with-check-in-deliver_fn.patch
+- Update a patch:
+  * 0001-harden-services-with-systemd-sandboxing.patch
+- Build with --enable-unencrypted --enable-udpu (jsc#PED-16665)
+
+-------------------------------------------------------------------
 Thu Nov 26 07:49:05 UTC 2026 - Nicholas Yang <nicholas.yang@suse.com>
 
 - Add a patch to fix CVE-2026-133475 (bsc#1291591)

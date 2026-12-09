@@ -26,6 +26,8 @@
 %bcond_with vqsim
 %bcond_without runautogen
 %bcond_with userflags
+%bcond_without unencrypted
+%bcond_without udpu
 
 %global gitver %{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}
 %global gittarver %{?numcomm:.%{numcomm}}%{?alphatag:-%{alphatag}}%{?dirty:-%{dirty}}
@@ -34,16 +36,13 @@ Name:           corosync
 Summary:        The Corosync Cluster Engine and Application Programming Interfaces
 License:        BSD-3-Clause
 Group:          Productivity/Clustering/HA
-Version:        3.1.10
+Version:        3.2.0
 Release:        0
 URL:            http://corosync.github.io/corosync/
 Source0:        %{name}-%{version}.tar.gz
 Source1:        %{name}.tmpfiles.d.conf
 Patch0:         0001-harden-services-with-systemd-sandboxing.patch
-Patch1:         820.patch
-Patch2:         0001-totemsrp-Fix-int-overflow-in-commit_token_sanity.patch
-Patch3:         0002-totempg-Replace-assert-with-check-in-deliver_fn.patch
-Patch4:         0001-totemsrp-Check-upper-bound-length-in-memb_commit_tok.patch
+Patch1:         0001-totemsrp-Check-upper-bound-length-in-memb_commit_tok.patch
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 
@@ -138,6 +137,12 @@ echo %{version} > .version
 %endif
 %if %{with vqsim}
   --enable-vqsim \
+%endif
+%if %{with unencrypted}
+        --enable-unencrypted \
+%endif
+%if %{with udpu}
+        --enable-udpu \
 %endif
 %if %{with userflags}
    --enable-user-flags \
