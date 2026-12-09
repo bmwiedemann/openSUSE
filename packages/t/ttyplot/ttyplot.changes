@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Wed Dec  9 18:55:03 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.9.1
+  * New -g: gradient, the line color at the top fading to the
+    background below.
+  * -C takes 256 colors (0-255).
+  * Braille is the default drawing mode. Braille, block and fill
+    are no longer experimental.
+  * New -a: classic ASCII bars. -c, -e and -E select it.
+  * Fish shell completions.
+
+-------------------------------------------------------------------
 Tue Jul 14 13:23:25 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 1.7.6

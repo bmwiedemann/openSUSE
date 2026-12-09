@@ -18,7 +18,7 @@
 
 
 Name:           ttyplot
-Version:        1.7.6
+Version:        1.9.1
 Release:        0
 Summary:        Realtime plotting utility for terminals
 License:        Apache-2.0
@@ -42,11 +42,15 @@ display using reverse video for the second line.
 
 %install
 %make_install DESTDIR=%{buildroot} PREFIX=%{_prefix} MANPREFIX=%{_mandir}
+install -D -m 0644 ttyplot.fish %{buildroot}/%{_datadir}/fish/vendor_completions.d/ttyplot.fish
 
 %files
 %license LICENSE
 %doc README.md
 %{_bindir}/ttyplot
 %{_mandir}/man1/ttyplot.1%{?ext_man}
+%dir %{_datadir}/fish
+%dir %{_datadir}/fish/vendor_completions.d
+%{_datadir}/fish/vendor_completions.d/ttyplot.fish
 
 %changelog
