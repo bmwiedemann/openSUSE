@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec  8 08:47:24 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update sway.keyring with extended key validity from upstream and fix Source4 URL for sway-contrib.
+
+-------------------------------------------------------------------
+Fri Nov 20 17:09:37 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Fix the build with libinput 1.32 by handling circular scrolling (sway-libinput-scroll-circular.patch).
+
+-------------------------------------------------------------------
 Wed May 27 11:44:51 UTC 2026 - Jakob Lorenz <onlyjak0b@mailbox.org>
 
 - Update to 1.12
@@ -285,7 +295,7 @@ Sun Dec 25 16:38:54 UTC 2022 - llyyr <llyyr.public@gmail.com>
 - Update to 1.8:
   New features:
   * A new bindgesture command can be used to bind actions to touchpad gestures
-  * More robust and secure screen lockers via the new 
+  * More robust and secure screen lockers via the new
     ext-session-lock-v1 protocol (supported by swaylock)
   * A new output unplug command has been added to remove virtual outputs
   * libinput's new "disable while trackpointing" setting and
@@ -379,7 +389,7 @@ Wed Dec  8 14:41:38 UTC 2021 - Marcus Rueckert <mrueckert@suse.de>
 -------------------------------------------------------------------
 Fri Sep 24 04:26:15 UTC 2021 - Steve Kowalik <steven.kowalik@suse.com>
 
-- Change shebang of two Python scripts to /usr/bin/python3 
+- Change shebang of two Python scripts to /usr/bin/python3
 
 -------------------------------------------------------------------
 Thu Jun 24 20:20:07 UTC 2021 - Michael Vetter <mvetter@suse.com>
@@ -586,12 +596,12 @@ Tue Mar 12 08:19:39 UTC 2019 - mvetter@suse.com
   * The Wayland, x11, and headless backends are now supported for end-user
     use, enabling nested and headless sway sessions
   * On-screen keyboards like virtboard[6] are now supported
-  * Moving tiled windows with the mouse now behaves like the proposed i3 
+  * Moving tiled windows with the mouse now behaves like the proposed i3
     feature
   * Pointer constraints allow video games and other applications to grab
     your pointer
   * Xwayland is now started only when the first X11 client is started
-- Add sway-1.0-scdocpath.patch: workaround for bsc#1128844 
+- Add sway-1.0-scdocpath.patch: workaround for bsc#1128844
 - Add sway-1.0-include.patch: fix includes path
 - Add sway-1.0-flow.patch: fix https://github.com/swaywm/sway/issues/3862
 
@@ -942,7 +952,7 @@ Wed Oct  5 08:11:28 UTC 2016 - sleep_walker@opensuse.org
 Tue Sep 27 20:50:05 UTC 2016 - sleep_walker@opensuse.org
 
 - bump to 0.10-rc1
-   check GIT commit messages for complete changelog   
+   check GIT commit messages for complete changelog
 
 -------------------------------------------------------------------
 Sun Jul 31 15:51:31 UTC 2016 - sleep_walker@opensuse.org

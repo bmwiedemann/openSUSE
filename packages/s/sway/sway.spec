@@ -28,8 +28,9 @@ Source0:        https://github.com/swaywm/sway/releases/download/%{version}/%{na
 Source1:        https://github.com/swaywm/sway/releases/download/%{version}/%{name}-%{version}.tar.gz.sig
 Source2:        https://emersion.fr/.well-known/openpgpkey/hu/dj3498u4hyyarh35rkjfnghbjxug6b19#/%{name}.keyring
 Source3:        sway-portals.conf
-Source4:        https://github.com/OctopusET/sway-contrib/archive/refs/tags/%{contribver}-contrib.0.tar.gz#/sway-contrib-%{contribver}.tar.gz
+Source4:        https://github.com/OctopusET/sway-contrib/archive/refs/tags/%{contribver}.tar.gz#/sway-contrib-%{contribver}.tar.gz
 Source5:        sway.rpmlintrc
+Patch0:         sway-libinput-scroll-circular.patch
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 #BuildRequires:  libxslt-tools
