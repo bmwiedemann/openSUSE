@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec  7 16:42:16 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 2.41.5:
+  * Add CPU model name gathering from lscpu
+  * Bounded inline parameter copy by parameter size
+
+-------------------------------------------------------------------
 Tue Nov 17 12:24:47 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 2.41.4:

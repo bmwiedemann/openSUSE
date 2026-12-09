@@ -487,4 +487,14 @@
   * Skip colon when parsing smaps values</comment>
     <requestid>1398481</requestid>
   </revision>
+  <revision rev="69" vrev="1">
+    <srcmd5>7e408f134628c5b5563f1e8c17a5b1a6</srcmd5>
+    <version>2.41.5</version>
+    <time>1796841258</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 2.41.5:
+  * Add CPU model name gathering from lscpu
+  * Bounded inline parameter copy by parameter size</comment>
+    <requestid>1403771</requestid>
+  </revision>
 </revisionlist>

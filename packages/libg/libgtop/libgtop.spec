@@ -18,7 +18,7 @@
 
 %define sover 11
 Name:           libgtop
-Version:        2.41.4
+Version:        2.41.5
 Release:        0
 Summary:        System status information library
 License:        GPL-2.0-or-later
