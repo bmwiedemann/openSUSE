@@ -24,7 +24,7 @@
 %endif
 
 Name:           ruby-build
-Version:        20261204.1
+Version:        20261209
 Release:        0
 BuildArch:      noarch
 License:        MIT
