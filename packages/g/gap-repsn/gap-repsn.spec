@@ -17,7 +17,7 @@
 
 
 Name:           gap-repsn
-Version:        3.1.3
+Version:        3.1.4
 Release:        0
 Summary:        GAP: Finite group representation construction
 License:        GPL-2.0-or-later

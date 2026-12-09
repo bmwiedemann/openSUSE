@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec  9 10:16:09 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 3.1.4
+  * Fix `IsReducibleRepresentation`, which always returned `true`.
+  * Speed up `ExtendedRepresentation`, in particular with GAP 4.17
+    or later.
+
+-------------------------------------------------------------------
 Fri Jul 31 17:48:38 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 3.1.3
