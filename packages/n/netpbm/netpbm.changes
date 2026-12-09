@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  8 11:12:55 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- added patches
+  CVE-2026-120432: Arbitrary code execution via integer overflow in winicontopam [bsc#1289290]
+  * netpbm-CVE-2026-120432.patch
+
+-------------------------------------------------------------------
 Thu Nov 19 07:54:44 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - version update to 11.16.5:

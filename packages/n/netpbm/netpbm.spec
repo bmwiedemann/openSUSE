@@ -41,6 +41,8 @@ Patch3:         %{name}-security-scripts.patch
 Patch8:         netpbm-disable-jasper.patch
 # CVE-2017-5849 [bsc#1022790], CVE-2017-5849 [bsc#1022791]
 Patch9:         netpbm-use-byrow-when-needed.patch
+# CVE-2026-120432: Arbitrary code execution via integer overflow in winicontopam [bsc#1289290]
+Patch10:        netpbm-CVE-2026-120432.patch
 BuildRequires:  flex
 BuildRequires:  libjpeg-devel
 BuildRequires:  libpng-devel
