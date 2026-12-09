@@ -1,7 +1,7 @@
 #
 # spec file for package retry
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           retry
-Version:        1737025645.819c129
+Version:        1796819467.f4e4fdb
 Release:        0
 Summary:        A simple tool for retrying command executions in plain POSIX sh
 License:        MIT
