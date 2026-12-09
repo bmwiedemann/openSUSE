@@ -1,0 +1,171 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright 2026 SUSE LLC
+# SPDX-FileCopyrightText: Copyright 2026 Richard Brown
+
+# General variables
+crypt_mode=3
+
+# Preflight check
+if [ "$EUID" -ne 0 ]; then
+    echo "[ERROR] $0 must be run as root. Please try 'sudo $0'"
+    exit 1
+fi
+
+# Prompt/Display functions
+info() {
+    echo "$*"
+}
+
+warn() {
+    echo "[WARN] $*"
+}
+
+error() {
+    echo "[ERROR] $*"
+    exit 1
+}
+
+prompt() {
+    read -p "[Press ENTER to $*]"
+}
+
+# Cleanup 
+cleanup() {
+    retval=$?
+    if [ "${retval}" != "0" ]; then
+        info "[FAILURE] If this is unexpected please file a bug report at https://aeondesktop.org/reportbug"
+    fi
+}
+trap cleanup EXIT
+
+
+welcome() {
+clear
+info "This tool will detect your current Aeon Encryption Mode and offer to change it to a diffent mode"
+info "Please have your Recovery Key ready. It will be needed to change mode"
+prompt "Continue or press CTRL+C to Cancel"
+}
+
+evaluteCurrentMode() {
+if grep '^aeon_root' /etc/crypttab | grep -qF 'tpm2-device=auto,tpm-measure-pcr=yes'; then
+    old_mode=3
+elif grep '^aeon_root' /etc/crypttab | grep -qF 'fido2-device=auto'; then
+    old_mode=2
+elif grep '^aeon_root' /etc/crypttab | grep -qF 'none'; then
+    old_mode=1
+elif grep '^aeon_root' /etc/crypttab; then
+    old_mode=0
+else
+    error "No Aeon Encryption Mode Detected"
+fi
+if [ ${old_mode} == 3 ]; then
+    old_mode_name="Legacy TPM"
+else
+    old_mode_name=${old_mode}
+fi
+}
+
+offerModes() {
+mode0="[0] Low/None - Insecure - Automatically unlocks using an insecurely stored keyfile"
+mode1="[1] Medium - Secure - Requires a passphrase on boot"
+mode2="[2] High - Secure - Requires a trusted FIDO2 hardware key on boot"
+info ""
+info "Your system can migrate to the following modes"
+for i in {0..2}
+do
+    if [ ${i} == ${old_mode} ]; then
+       continue    
+    fi
+    modename=mode$i
+    info ${!modename}
+done
+while true; do
+    read -rp "[Enter your chosen Encryption Mode]: " new_mode
+    info ""
+    case "${new_mode}" in
+        0|1|2)
+            if [ ${new_mode} == ${old_mode} ]; then
+                info "Invalid input. Please select a valid mode"
+	    else
+                break
+	    fi
+            ;;
+        *)
+            info "Invalid input. Please select a valid mode"
+            ;;
+    esac
+done
+}
+
+decideMig() {
+    crypt_dev=$(cryptsetup status /dev/mapper/aeon_root|grep -oP "device:  \K.*")
+    info "Migrating from Mode ${old_mode_name} to Mode ${new_mode}"
+    info "Significant changes will be made to your system. It is recommended to have a backup of all of your data"
+    info "Be prepared to provide your Recovery Key when prompted"
+    prompt "Continue or press CTRL+C to Cancel"
+    info ""
+    info "Unenrolling Old Mode ${old_mode_name} Key"
+    eval unenrollMode${old_mode}
+    info ""
+    info "Enrolling New Mode ${new_mode} Key"
+    eval enrollMode${new_mode}
+    info ""
+    info "Mode Changed, creating new initrd"
+    sdbootutil mkinitrd
+    info "[Aeon Encryption Mode ${new_mode} Now Active]"
+}
+
+enrollMode0() {
+    mode0_keyfile=$(mktemp -u /boot/efi/tik.XXXXXXXXXX)
+    info "Creating keyfile ${mode0_keyfile}"
+    base64 -w 0 /dev/urandom | head -c 1k | tee ${mode0_keyfile} >/dev/null
+    chmod 400 "${mode0_keyfile}"
+    cryptsetup luksAddKey ${crypt_dev} ${mode0_keyfile}
+    sed -i "/^aeon_root/ s/none/${mode0_keyfile}/" /etc/crypttab
+    echo "install_items+=' ${mode0_keyfile} '" | tee /etc/dracut.conf.d/98-tik-keyfile.conf
+}
+
+enrollMode1() {
+    info "Enrolling passphrase"
+    systemd-cryptenroll ${crypt_dev} --password
+}
+
+enrollMode2() {
+    info "Enrolling FIDO2"
+    systemd-cryptenroll --fido2-with-client-pin=0 --fido2-with-user-verification=1 --fido2-device=auto ${crypt_dev}
+    sed -i '/^aeon_root/ s/$/,fido2-device=auto/' /etc/crypttab
+}
+
+unenrollMode3() {
+    info "Unenrolling TPM2"
+    sdbootutil unenroll --method=tpm2
+}
+
+unenrollMode0() {
+    info "Unenrolling keyfile"
+    keyfile_slot=$(systemd-cryptenroll ${crypt_dev}|grep password|tr -d ' '|cut -c1)
+    mode0_keyfile=$(grep -oh "\w*/boot/efi/tik.\w*" /etc/crypttab)
+    rm ${mode0_keyfile}
+    rm /etc/dracut.conf.d/98-tik-keyfile.conf
+    sed -i "/^aeon_root/ s/${mode0_keyfile}/none/" /etc/crypttab
+    systemd-cryptenroll ${crypt_dev} --wipe-slot=${keyfile_slot}
+}
+
+unenrollMode1() {
+    info "Unenrolling passphrase"
+    password_slot=$(systemd-cryptenroll ${crypt_dev}|grep password|tr -d ' '|cut -c1)
+    systemd-cryptenroll ${crypt_dev} --wipe-slot=${password_slot}
+}
+
+unernollMode2() {
+    info "Unenrolling FIDO2"
+    fido2_slot=$(systemd-cryptenroll ${crypt_dev}|grep fido2|tr -d ' '|cut -c1)
+    systemd-cryptenroll ${crypt_dev} --wipe-slot=${fido2_slot}
+    sed -i '/^aeon_root/ s/,fido2-device=auto//' /etc/crypttab
+}
+
+welcome
+evaluteCurrentMode
+offerModes
+decideMig

@@ -1,6 +1,7 @@
 #
 # spec file for package gnome-branding-Aeon
 #
+# Copyright (c) 2026 SUSE LLC
 # Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2021 SUSE Software Solutions GmbH
 #
@@ -37,6 +38,7 @@ Source11:       49-aeon.rules
 Source12:       aeon-mig-firstboot
 Source13:       vendor.conf
 Source14:       zzz-aeon.conf
+Source15:       aeon-crypt
 BuildArch:      noarch
 BuildRequires:  flatpak
 BuildRequires:  gio-branding-openSUSE
@@ -79,6 +81,7 @@ cp -a %{SOURCE11} 49-aeon.rules
 cp -a %{SOURCE12} aeon-mig-firstboot
 cp -a %{SOURCE13} vendor.conf
 cp -a %{SOURCE14} zzz-aeon.conf
+cp -a %{SOURCE15} aeon-crypt
 
 %build
 
@@ -109,6 +112,8 @@ install -d %{buildroot}%{_datadir}/gnome-initial-setup/
 install -m0644 vendor.conf %{buildroot}%{_datadir}/gnome-initial-setup/vendor.conf
 install -d %{buildroot}%{_prefix}/lib/systemd/logind.conf.d
 install -m0644 zzz-aeon.conf %{buildroot}%{_prefix}/lib/systemd/logind.conf.d/zzz-aeon.conf
+install -d %{buildroot}%{_sbindir}
+install -m0755 aeon-crypt %{buildroot}%{_sbindir}/aeon-crypt
 
 %pre
 %systemd_user_pre distrobox-upgrade-all.service
@@ -146,5 +151,6 @@ install -m0644 zzz-aeon.conf %{buildroot}%{_prefix}/lib/systemd/logind.conf.d/zz
 %{_datadir}/gnome-initial-setup/vendor.conf
 %dir %{_prefix}/lib/systemd/logind.conf.d
 %{_prefix}/lib/systemd/logind.conf.d/zzz-aeon.conf
+%{_sbindir}/aeon-crypt
 
 %changelog

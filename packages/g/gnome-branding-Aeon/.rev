@@ -133,4 +133,12 @@
     <comment>- Demote ptyxis from default installation</comment>
     <requestid>1364015</requestid>
   </revision>
+  <revision rev="15" vrev="15">
+    <srcmd5>29e3e39617c6770e81fb3631337d6220</srcmd5>
+    <version>20231005</version>
+    <time>1796841419</time>
+    <user>anag_factory</user>
+    <comment>- Introduce aeon-crypt for switching Aeon encryption modes</comment>
+    <requestid>1404244</requestid>
+  </revision>
 </revisionlist>
