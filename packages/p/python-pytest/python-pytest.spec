@@ -33,7 +33,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-pytest%{psuffix}
-Version:        9.0.3
+Version:        9.1.1
 Release:        0
 Summary:        Simple powerful testing with Python
 License:        MIT
