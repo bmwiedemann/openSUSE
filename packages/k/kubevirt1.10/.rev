@@ -1,0 +1,29 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>c9e76e4f78abc9f43c88436f0a3bfd4f</srcmd5>
+    <version>1.10.0</version>
+    <time>1796841417</time>
+    <user>anag_factory</user>
+    <comment>New package kubevirt1.10: KubeVirt v1.10.0
+
+Note:
+kubevirt1.9 uses cdi1.66 and virt-template0.2
+kubevirt1.10 uses cdi1.67 and virt-template0.3
+
+Notable changes:
+- The fixes kubevirt1.9 carries as patches are in v1.10.0: VFIO cdev guard, migration target socket dial (CVE-2026-13622, bsc#1272840), slow QEMU startup, notify-server client errors.
+- Carries 0001-manifest-templator-apply-the-custom-image-flags-before-rendering-the-operator-deployment.patch (the --virt-*-image flags are still ignored for the virt-operator deployment in v1.10.0).
+- Carries 0002-virt-template-deploy-release-v0.3.1.patch (virt-operator deploys virt-template 0.3.1 instead of the pinned 0.3.0).
+- virt-launcher-monitor is a static C program since 1.10, built with gcc.
+- Bundled Go dependencies re-vendored (no source changes):
+  * golang.org/x/net 0.62.0, golang.org/x/crypto 0.58.0, golang.org/x/text 0.43.0
+  * google.golang.org/grpc 1.83.2
+  * github.com/google/cel-go 0.30.0
+  * github.com/containernetworking/plugins 1.9.0
+  * github.com/cilium/ebpf 0.22.0, with github.com/opencontainers/cgroups 0.1.2
+  * github.com/klauspost/compress 1.20.2
+
+https://github.com/kubevirt/kubevirt/releases/tag/v1.10.0</comment>
+    <requestid>1404250</requestid>
+  </revision>
+</revisionlist>

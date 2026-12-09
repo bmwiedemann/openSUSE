@@ -1,0 +1,32 @@
+-------------------------------------------------------------------
+Tue Dec  8 11:46:08 UTC 2026 - Victor Carvalho <victor.carvalho@suse.com>
+
+- Initial package kubevirt1.10: KubeVirt v1.10.0, a versioned fork of
+  the kubevirt1.9 packaging with a fresh changelog, so that multiple
+  minor releases are maintained in parallel; the pre-fork history lives
+  in kubevirt1.9.
+  Release notes: https://github.com/kubevirt/kubevirt/releases/tag/v1.10.0
+- The patches carried by kubevirt1.9 for the VFIO cdev guard, the
+  migration target socket dial, the slow QEMU startup
+  domain deletion and the notify-server client errors are contained in
+  v1.10.0 and are not needed here.
+- Add 0001-manifest-templator-apply-the-custom-image-flags-before-rendering-the-operator-deployment.patch:
+  the --virt-*-image flags of the manifest templator are still ignored
+  for the virt-operator deployment in v1.10.0; carried from kubevirt1.9.
+- Add 0002-virt-template-deploy-release-v0.3.1.patch: virt-operator
+  deploys virt-template v0.3.1 (upstream v1.10.0 pins v0.3.0), which is
+  shipped as virt-template0.3. The release manifests point virt-operator
+  at those images.
+- virt-launcher-monitor is a static C program upstream since 1.10; it
+  is built with gcc like container-disk and keeps its name and path.
+- The tarball is v1.10.0 with the bundled Go dependencies re-vendored
+  (go.mod/go.sum/vendor only, no source changes) to the releases fixing
+  the known security issues:
+  * golang.org/x/net 0.62.0, golang.org/x/crypto 0.58.0,
+    golang.org/x/text 0.43.0
+  * google.golang.org/grpc 1.83.2
+  * github.com/google/cel-go 0.30.0
+  * github.com/containernetworking/plugins 1.9.0
+  * github.com/cilium/ebpf 0.22.0, with
+    github.com/opencontainers/cgroups 0.1.2 (built against it)
+  * github.com/klauspost/compress 1.20.2
