@@ -1,4 +1,80 @@
 -------------------------------------------------------------------
+Tue Dec 08 09:35:31 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796722517.b44ac872:
+  * chore(deps): Dependency cron 2026-12-08
+  * fix(AMQP): extend publish retry span to ~1.6h
+  * feat: Fix shellcheck SC2336 and SC2337 warnings
+  * chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#8203)
+  * fix(worker): portable SQLite guard expiration update
+  * test(users): assert create_user refreshes details
+  * refactor(users): keep refreshing the stored account on login
+  * fix(users): make registration insert-only
+  * fix(user): reject repeated deletion of a deleted account
+  * fix(script): validate create_admin passwords
+  * refactor(auth): extract the local password policy
+  * fix(templates): confirm before the self-service account deletion
+  * fix(session): reject a racing duplicate registration
+  * feat(script): create a local admin with create_admin
+  * fix(templates): drop the explicit csrf token field
+  * test: check the return value of the failing hash call
+  * fix(session): keep the post-login redirect on the same origin
+  * fix(auth): require a CSRF token for local login and registration
+  * fix(auth): reject unusable crypt output and over-long passwords
+  * test(ui): Share the password policy cases between both endpoints
+  * refactor(webapi): Align the admin delete route with the user routes
+  * refactor(auth): Guard password checks by truthiness
+  * docs(config): List Local in the container auth example
+  * refactor: Drop dead admin user delete code
+  * fix(auth): Constrain local auth flows
+  * docs(auth): Document local auth provider
+  * feat(admin): Manage local user accounts
+  * feat(auth): Support local account deletion
+  * feat(auth): Allow local users to change password
+  * feat(auth): Add local user registration
+  * feat(auth): Add Local auth provider plugin
+  * feat(auth): Add bcrypt password hashing helpers
+  * feat(users): Add password column to user schema
+  * ci: add openQA-in-openQA test workflow for PRs
+  * fix(backpressure): age chunk samples before folding a new one
+  * fix(cleanup): count screenshots of first-pass jobs in a dry run
+  * fix(backpressure): forget stale samples
+  * fix(webapi): sample only the chunk write
+  * fix(upload): pause after the chunk measurement
+  * feat: wait for the hinted pause between chunk uploads
+  * feat: hint a pause to slow chunk uploads
+  * feat: record artefact chunk write durations
+  * fix(test): Populate personal columns before anonymize
+  * fix(audit-retention): flag important limits of skipped categories
+  * fix(schema): silence the experimental signatures warning of older Perls
+  * fix(audit-retention): derive ineffective settings from the cleanup order
+  * feat: add openqa-audit-retention to report ineffective cleanup settings
+  * docs: restore the validation dump into a fresh database
+  * fix(cleanup): report the same bytes in a dry run as a regular run
+  * ci(mergify): require review when bot updates exceed a dependency bump
+  * feat(auth): Save original URL for signature verification
+  * refactor(test): Remove test data that is not needed
+  * fix: keep chunk upload temp dir names within limit
+  * docs: state what the reduced dump restore does not validate
+  * fix(cleanup): skip upfront archiving during dry runs
+  * docs: describe validating cleanup changes against a dump
+  * feat(cleanup): add dry run for periodic cleanup
+  * perf(cleanup): skip size-0 jobs in df cleanup
+  * perf(cleanup): skip screenshot query without links
+  * fix(cleanup): skip jobs with deleted results
+  * feat(cleanup): Save cleanup state after every job group
+  * chore(deps): Update minimum required perl version to 5.26
+  * fix: Render parallel_failed job status in red
+  * ci(helm): install the chart only on chart changes
+  * ci(compose): build containers only on container changes
+  * fix(webapi): Encode YAML responses as UTF-8
+  * test(users): Assert anonymize clears every personal column
+  * feat(auth): Warn on decommissioned openSUSE OpenID
+  * feat(ui): Show worker in next & previous table
+  * fix(worker): Abort async actions on upload timeout
+  * fix(worker): Prevent regular result handling on upload timeout
+
+-------------------------------------------------------------------
 Fri Nov 27 05:04:43 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1795755868.789af64c:
