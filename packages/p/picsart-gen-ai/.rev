@@ -323,4 +323,12 @@ unchanged; re-vendoring moves ansi-regex 6.3.0 -&gt; 6.4.0.
     <comment>Update picsart-gen-ai to 2.94.0: new --max-cost credit guard; generic video extend from 2.93.1.</comment>
     <requestid>1404117</requestid>
   </revision>
+  <revision rev="20" vrev="1">
+    <srcmd5>55986c834b214a4ce3d26c2c0cffc453</srcmd5>
+    <version>2.95.0</version>
+    <time>1796841422</time>
+    <user>anag_factory</user>
+    <comment>Update to version 2.95.0</comment>
+    <requestid>1404253</requestid>
+  </revision>
 </revisionlist>

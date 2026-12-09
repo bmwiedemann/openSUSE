@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec  9 08:23:59 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.95.0 (published 2026-12-09;
+  no intermediate release):
+  * Published bundle now inlines @picsart/ai-sdk
+    7.57.0 (was 7.49.0); cli.js size unchanged,
+    no CLI, skill, bin or documentation changes
+- Re-vendor: 71 tarballs with one float, minimatch
+  11.0.10 -> 11.0.12 (licence unchanged,
+  BlueOak-1.0.0); licence union unchanged,
+  no copyleft
+- Node.js 22 floor stands
+
+-------------------------------------------------------------------
 Tue Dec  8 20:12:59 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.94.0 (published 2026-12-08;

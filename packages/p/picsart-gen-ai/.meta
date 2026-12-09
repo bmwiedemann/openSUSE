@@ -1,4 +1,5 @@
 <package name="picsart-gen-ai" project="openSUSE:Factory">
   <title>Picsart AI CLI</title>
   <description>Command line client for Picsart's generative AI service.</description>
+  <devel project="devel:tools" package="picsart-gen-ai"/>
 </package>
