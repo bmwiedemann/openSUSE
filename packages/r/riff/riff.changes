@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 15:43:02 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add riff-testdata-path.patch: Locate testdata relative to CARGO_MANIFEST_DIR.
+
+-------------------------------------------------------------------
 Mon Nov  9 09:58:57 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 3.7.0:

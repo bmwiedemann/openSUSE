@@ -1,0 +1,22 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Locate testdata relative to CARGO_MANIFEST_DIR
+References: https://github.com/walles/riff/issues/25
+
+In OBS build environments with custom target directories or target triples,
+navigating up from current_exe() fails to find testdata/. Use the standard
+compile-time CARGO_MANIFEST_DIR environment variable as the primary lookup.
+
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -662,7 +662,10 @@ mod tests {
+             .unwrap();
+
+         // Example value: `/Users/johan/src/riff/testdata`
+-        let mut testdata_path = project_path.join("testdata");
++        let mut testdata_path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("testdata");
++        if !testdata_path.is_dir() {
++            testdata_path = project_path.join("testdata");
++        }
+         if !testdata_path.is_dir() {
+             // Might have been built with a target triple, try one more step up:
+             // https://github.com/walles/riff/issues/25

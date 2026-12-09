@@ -25,6 +25,8 @@ URL:            https://github.com/walles/riff
 Source0:        %{name}-%{version}.tar.zst
 Source1:        vendor.tar.zst
 Source2:        cargo_config
+# PATCH-FIX-UPSTREAM riff-testdata-path.patch dimstar@opensuse.org -- Locate testdata relative to CARGO_MANIFEST_DIR
+Patch0:         riff-testdata-path.patch
 BuildRequires:  cargo-packaging
 Requires:       diff
 ExclusiveArch:  %{rust_tier1_arches}
@@ -34,7 +36,7 @@ Suggests:       moor
 Riff is a wrapper around diff that highlights which parts of lines have changed.
 
 %prep
-%autosetup -a1
+%autosetup -a1 -p1
 install -D -m 644 %{SOURCE2} .cargo/config
 
 %build
