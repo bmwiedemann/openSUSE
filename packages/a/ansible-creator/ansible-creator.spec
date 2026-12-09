@@ -38,7 +38,7 @@
 %endif
 
 Name:           ansible-creator
-Version:        26.11.0
+Version:        26.12.0
 Release:        0
 Summary:        A CLI tool for scaffolding Ansible Content
 License:        Apache-2.0

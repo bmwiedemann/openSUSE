@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Sat Dec  5 13:02:40 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 26.12.0:
+  * [AAP-101578] fix: stop new scaffolds inheriting pytest-ansible
+    in #682
+  * chore(cspell): drop unused dictionary entry to fix tox lint CI
+    in #683
+  * chore(deps): update all dependencies pep621 in #681
+- update to 26.11.1:
+  * chore(deps): bump dnspython from 2.9.0 to 2.9.2 in #678
+  * fix(security): update dependencies [SECURITY] in #677
+  * fix(security): update dependencies [SECURITY] in #679
+
+-------------------------------------------------------------------
 Thu Nov  5 18:53:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 26.11.0:
