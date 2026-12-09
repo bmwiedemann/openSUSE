@@ -17,14 +17,16 @@
 
 
 Name:           wpa_supplicant
-Version:        2.12.1
+Version:        2.12.2
 Release:        0
 Summary:        WPA supplicant implementation
 License:        BSD-3-Clause
 URL:            https://w1.fi/wpa_supplicant
 Source0:        https://w1.fi/releases/%{name}-%{version}.tar.gz
-Source1:        config
-Source2:        %{name}.conf
+Source1:        https://w1.fi/releases/%{name}-%{version}.tar.gz.asc
+Source2:        %{name}.keyring
+Source3:        config
+Source4:        %{name}.conf
 Source5:        fi.w1.wpa_supplicant1.service
 Source6:        wpa_supplicant.service
 Source7:        wpa_supplicant@.service
@@ -37,7 +39,7 @@ Patch2:         wpa_supplicant-sigusr1-changes-debuglevel.patch
 Patch3:         wpa_supplicant-alloc_size.patch
 Patch5:         wpa_supplicant-dump-certificate-as-PEM-in-debug-mode.diff
 Patch6:         Revert-Mark-authorization-completed-on-driver-indica.patch
-# Leftover from upstream df9e2c2a55ee, flagged by rpmlint
+# Upstream patch 559fc8820
 Patch8:         D-Bus-Drop-leftover-allow-send_interface-for-root.patch
 BuildRequires:  pkgconfig
 BuildRequires:  systemd-rpm-macros
@@ -65,7 +67,7 @@ implementation of the WPA Supplicant component.
 
 %prep
 %setup -q -n wpa_supplicant-%{version}
-cp %{SOURCE1} wpa_supplicant/.config
+cp %{SOURCE3} wpa_supplicant/.config
 %autopatch -p1
 
 %build
@@ -85,7 +87,7 @@ install -m 0755 wpa_supplicant/eapol_test %{buildroot}%{_sbindir}
 install -d %{buildroot}%{_datadir}/dbus-1/system.d
 install -m 0644 wpa_supplicant/dbus/dbus-wpa_supplicant.conf %{buildroot}%{_datadir}/dbus-1/system.d/wpa_supplicant.conf
 install -d %{buildroot}/%{_sysconfdir}/%{name}
-install -m 0600 %{SOURCE2} %{buildroot}/%{_sysconfdir}/%{name}
+install -m 0600 %{SOURCE4} %{buildroot}/%{_sysconfdir}/%{name}
 sed 's-@RUNSTATEDIR@-%{_rundir}-g' -i %{buildroot}/%{_sysconfdir}/%{name}/%{name}.conf
 install -d %{buildroot}/%{_datadir}/dbus-1/system-services
 install -m 0644 %{SOURCE5} %{buildroot}/%{_datadir}/dbus-1/system-services

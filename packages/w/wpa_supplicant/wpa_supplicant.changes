@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Mon Dec  7 11:05:32 UTC 2026 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
+
+- Update to v2.12.2:
+  * fix an issue where stapled OCSP validation might use freed memory
+    when using OpenSSL
+  * fix IEEE 802.11s mesh use of SAE to avoid process termination when
+    processing unexpected message sequences
+  * fix bounds checking in wpa_priv
+  * fix bounds checking in PCSC reading of a SIM card
+  * fix bounds checking in MACsec/PAE message debug printing
+  * reduce debug logging of sensitive information without -K on the
+    command line
+  * filter out more potentially sensitive commands from wpa_cli
+    history file
+- Verify upstream tarball signature: add
+  wpa_supplicant-2.12.2.tar.gz.asc and wpa_supplicant.keyring
+
+-------------------------------------------------------------------
 Wed Dec  2 08:15:45 UTC 2026 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
 
 - Update to v2.12.1:

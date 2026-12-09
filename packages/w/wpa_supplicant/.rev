@@ -930,4 +930,15 @@
 </comment>
     <requestid>1402303</requestid>
   </revision>
+  <revision rev="107" vrev="1">
+    <srcmd5>779b16152db99f478d7e731b6ccd9f22</srcmd5>
+    <version>2.12.2</version>
+    <time>1796841246</time>
+    <user>anag_factory</user>
+    <comment>- Update to v2.12.2:
+- Verify upstream tarball signature: add
+  wpa_supplicant-2.12.2.tar.gz.asc and wpa_supplicant.keyring
+</comment>
+    <requestid>1403645</requestid>
+  </revision>
 </revisionlist>
