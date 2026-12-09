@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec  9 02:02:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.129:
+  * Terse commands: importers and outline match file targets by
+    source_file, callers --depth groups descendants with cycle
+    guard, chain finds recursive paths, tests fails closed on
+    ambiguity; --graph=PATH equals form honored in section,
+    diagnose, cluster-only, tree and export
+  * Python: @overload-ed nested functions located at the
+    implementation, Cls().m() method calls resolve, import pkg
+    plus pkg.func() resolves into pkg/__init__.py
+  * Java: method references link to the named method, parameters
+    shadow same-named fields; Kotlin function references link to
+    the named function
+  * TypeScript/JavaScript: Type.method() without type table,
+    static-factory receivers typed, dynamic import() query and
+    fragment suffixes bound, nested functions see enclosing
+    bindings
+  * AST cache schema 65 to 66: Python, Java and Kotlin inputs
+    re-extract on the first build after upgrading
+
+-------------------------------------------------------------------
 Tue Dec  8 03:16:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.128:

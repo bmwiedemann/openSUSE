@@ -216,4 +216,12 @@
     <comment>Update graphifyy to 0.9.128: terse lookup fixes, Python overload, Go vendor, incremental fixes.</comment>
     <requestid>1403829</requestid>
   </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>6f1b40ab0b567a70e14544ab67e07f96</srcmd5>
+    <version>0.9.129</version>
+    <time>1796841367</time>
+    <user>anag_factory</user>
+    <comment>Update to version 0.9.129</comment>
+    <requestid>1404207</requestid>
+  </revision>
 </revisionlist>
