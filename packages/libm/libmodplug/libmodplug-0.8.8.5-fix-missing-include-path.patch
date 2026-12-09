@@ -1,9 +1,10 @@
-diff -urN libmodplug-0.8.8.5.old/libmodplug.pc.in libmodplug-0.8.8.5/libmodplug.pc.in
---- a/libmodplug.pc.in	2014-03-27 13:04:13.803895733 +0100
-+++ b/libmodplug.pc.in	2014-03-27 13:04:26.425896900 +0100
+Index: libmodplug.pc.in
+===================================================================
+--- a/libmodplug.pc.in
++++ b/libmodplug.pc.in
 @@ -9,4 +9,4 @@
  Requires: 
- Libs: -L${libdir} -lmodplug 
- Libs.private: -lstdc++ -lm
+ Libs: -L${libdir} -lmodplug
+ Libs.private: @LIBS_PRIVATE@
 -Cflags: -I${includedir}
 +Cflags: -I${includedir} -I${includedir}/libmodplug

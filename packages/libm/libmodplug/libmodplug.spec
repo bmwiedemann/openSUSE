@@ -18,24 +18,18 @@
 
 %define soname 1
 Name:           libmodplug
-Version:        0.8.9.0+git20170610.f6dd59a
+Version:        0.8.9.2
 Release:        0
 Summary:        A MOD playing library
 License:        LicenseRef-SUSE-Public-Domain
 Group:          System/Libraries
 URL:            https://github.com/Konstanty/libmodplug/
-Source:         %{name}-%{version}.tar.xz
+Source:         https://github.com/Konstanty/%{name}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        baselibs.conf
 # PATCH-FIX-OPENSUSE libmodplug-timidity.patch -- set paths to openSUSE timidity package
 Patch1:         libmodplug-timidity.patch
 # PATCH-FIX-UPSTREAM libmodplug-0.8.8.5-fix-missing-include-path.patch -- set includedir in pc file
 Patch2:         libmodplug-0.8.8.5-fix-missing-include-path.patch
-Patch3:         libmodplug-0.8.9.0-abc-drum-bounds.patch
-Patch4:         libmodplug-0.8.9.0-ams-upstream-bounds-checks.patch
-Patch5:         libmodplug-0.8.9.0-CVE-2026-108577.patch
-Patch6:         libmodplug-0.8.9.0-CVE-2026-111270.patch
-Patch7:         libmodplug-0.8.9.0-CVE-2026-111271.patch
-Patch8:         libmodplug-0.8.9.0-CVE-2026-75904.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -85,8 +79,7 @@ make %{?_smp_mflags}
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
 
-%post -n libmodplug%{soname} -p /sbin/ldconfig
-%postun -n libmodplug%{soname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n libmodplug%{soname}
 
 %files -n libmodplug%{soname}
 %license COPYING

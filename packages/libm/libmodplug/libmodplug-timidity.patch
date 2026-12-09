@@ -1,14 +1,12 @@
 Index: src/load_pat.cpp
 ===================================================================
---- a/src/load_pat.cpp.orig
+--- a/src/load_pat.cpp
 +++ b/src/load_pat.cpp
-@@ -59,8 +59,8 @@ typedef UWORD WORD;
- #define PATHFORPAT	"C:\\TIMIDITY\\INSTRUMENTS"
+@@ -56,7 +56,7 @@
  #else
  #define DIRDELIM		'/'
--#define TIMIDITYCFG	"/usr/local/share/timidity/timidity.cfg"
--#define PATHFORPAT	"/usr/local/share/timidity/instruments"
-+#define TIMIDITYCFG	"/etc/timidity.cfg"
+ #define TIMIDITYCFG	"/etc/timidity.cfg" /*"/usr/share/timidity/timidity.cfg"*/
+-#define PATHFORPAT	"/usr/share/timidity/instruments"
 +#define PATHFORPAT	"/usr/share/timidity/patch"
  #endif
  

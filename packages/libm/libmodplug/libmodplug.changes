@@ -1,4 +1,37 @@
 -------------------------------------------------------------------
+Wed Dec  9 12:26:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- version update to 0.8.9.2:
+  * Security fixes:
+    - Fix out-of-bounds write in DSM loader [CVE-2026-111270].
+    - Fix out-of-bounds read in AMS2 loader [CVE-2026-111271].
+    - Bound memory allocation in ABC guitar chord and drum
+      accompaniment generation [CVE-2026-108577].
+    - Fix stack overflow, channel/sample count overflow in PAT
+      loader [CVE-2026-75904].
+    - Harden MMCMP, PP20, AMS, ABC, and other loaders against
+      out-of-bounds reads, crashes, and leaks on malformed files.
+  * Playback and loading fixes:
+    - IT: support compressed stereo samples and note-fade notes.
+    - 669: correct tempo.
+    - FAR: correct volume event handling.
+    - PSM: avoid writing into caller's file buffer.
+    - STM: case-sensitive signature check to avoid false
+      detections.
+    - Fix broken bit shifts in 32-to-24-bit output conversion.
+    - IT/XM: fix plugin chunk data memory leak.
+- Drop upstreamed patches:
+  * libmodplug-0.8.9.0-abc-drum-bounds.patch
+  * libmodplug-0.8.9.0-ams-upstream-bounds-checks.patch
+  * libmodplug-0.8.9.0-CVE-2026-108577.patch
+  * libmodplug-0.8.9.0-CVE-2026-111270.patch
+  * libmodplug-0.8.9.0-CVE-2026-111271.patch
+  * libmodplug-0.8.9.0-CVE-2026-75904.patch
+- Refresh patches:
+  * libmodplug-0.8.8.5-fix-missing-include-path.patch
+  * libmodplug-timidity.patch
+
+-------------------------------------------------------------------
 Wed Oct 21 17:45:16 UTC 2026 - Dave Plater <davejplater@gmail.com>
 
 - Added patches from Fedora git:
