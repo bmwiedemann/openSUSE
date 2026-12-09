@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec  3 13:55:34 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Remove import-pubring-from-rpmdb.*, got replaced by
+  create-import-pubring.* in aaa_base
+
+-------------------------------------------------------------------
 Thu Jan 15 13:56:53 UTC 2026 - Callum Farmer <gmbr3@opensuse.org>
 
 - Re-number role/sub-distro preset to 87
