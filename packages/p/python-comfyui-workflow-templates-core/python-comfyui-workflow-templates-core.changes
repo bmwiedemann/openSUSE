@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec  8 20:38:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.418 (crosses 0.3.417; manifest grows 753
+  to 761 entries):
+  * 0.3.417 adds 5 entries for the HappyWan API video
+    templates (text-to-video, image-to-video,
+    reference-to-video, video edit, video extend)
+  * 0.3.418 adds 3 entries for the Nano Banana Pro 3 API
+    templates (text-to-image, image edit, layer split)
+  * Raise the json floor to >= 0.1.153: the 8 new template
+    JSONs ship only in json 0.1.152/0.1.153 (hash-verified)
+- No code or dependency change: loader.py is byte-identical
+  and the sdist still declares no runtime requirements
+
+-------------------------------------------------------------------
 Sun Dec  6 00:03:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.3.416 (manifest grows 750 to 753 entries):

@@ -456,4 +456,12 @@ checksums. Data only, no code or dependency change.</comment>
     <comment>Update to 0.3.416: 3 new templates, OmniHuman 2.0 fix, refreshed indexes; json floor &gt;= 0.1.151</comment>
     <requestid>1403347</requestid>
   </revision>
+  <revision rev="39" vrev="1">
+    <srcmd5>d03dc5123663d7da754db482e323c5e3</srcmd5>
+    <version>0.3.418</version>
+    <time>1796841398</time>
+    <user>anag_factory</user>
+    <comment>Update to version 0.3.418</comment>
+    <requestid>1404230</requestid>
+  </revision>
 </revisionlist>
