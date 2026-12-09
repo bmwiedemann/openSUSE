@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Sat Dec  5 19:53:34 UTC 2026 - Christoph G <foss@grueninger.de>
+
+- update to 2.7.16 (2026-12-04)
+  * The yydecl option now works in C++ scanners that also use
+    yyclass; before, the generated scanner didn't compile
+
+- update to 2.7.15 (2026-12-02)
+ *  Scanners built in strict ISO C mode (e.g. -std=c99) compile on
+   DragonFly BSD again, because flex now skips its own fileno
+   declaration when fileno is already a macro
+
+- update to 2.7.14 (2026-12-01)
+  * Scanners built with -CF or %option fast that have a rule starting
+    with ^ compile again, fixing a syntax error that had been there
+    since 2.6.5
+
+- update to 2.7.13 (2026-11-30)
+  * Calls like yyunput() and yyless() in actions are now read up to
+    their real closing parenthesis, so casts and nested calls work
+  * Scanners read at least 8192 bytes at a time again, which fixes
+    "push-back overflow" errors on musl and the BSDs
+  * The -DNAME=VALUE option generates a correct #define again, and
+    -DNAME alone defines NAME as 1
+
+- update to 2.7.12 (2026-11-28)
+  * make pdf builds the PDF manual again
+  * --header-file now works with %option c++ and writes a matching
+    FlexLexer.h next to the scanner (#483)
+
+-------------------------------------------------------------------
 Fri Nov 27 15:27:16 UTC 2026 - Christoph G <foss@grueninger.de>
 
 - Update to flex 2.7.11
