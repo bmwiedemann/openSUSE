@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 18:41:36 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Skip test_decode_large_timestamp in %pytest as year 2107 overflows 32-bit time_t on 32-bit architectures.
+
+-------------------------------------------------------------------
 Mon Sep 28 20:16:39 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - fix typo in description

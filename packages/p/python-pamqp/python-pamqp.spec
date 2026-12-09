@@ -55,7 +55,8 @@ encoding should be run through the pamqp.frame module.
 
 %check
 # DemarshalingTests.test_basic_properties fails in v3.0.1 due to failing datetime value comparison
-%pytest --ignore "tests/test_decoding.py" -k 'not (DemarshalingTests and test_basic_properties and test_basic_recoverasync)' tests/*
+# test_decode_large_timestamp uses year 2107 which overflows 32-bit time_t
+%pytest -k 'not (test_decode_large_timestamp or (DemarshalingTests and (test_basic_properties or test_basic_recoverasync)))'
 
 %files %{python_files}
 %license LICENSE
