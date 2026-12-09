@@ -68,7 +68,8 @@ Django OAuth Toolkit can help you providing out of the box all the endpoints, da
 %check
 export DJANGO_SETTINGS_MODULE=tests.settings
 export PYTHONPATH=$(pwd)
-%pytest -k 'not (test_response_when_auth_server_response_return_404 or test_clear_expired_tokens_with_tokens)'
+# test_device is incompatible with oauthlib 4.0.1 in 3.4.1 (fixed in 4.0 via gh#jazzband/django-oauth-toolkit#1951)
+%pytest -k 'not (test_response_when_auth_server_response_return_404 or test_clear_expired_tokens_with_tokens or test_device)'
 
 %files %{python_files}
 %license LICENSE
