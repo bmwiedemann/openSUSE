@@ -895,4 +895,12 @@ Use SPDX format (http://www.spdx.org/licenses). Where there is no suitable short
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1393968</requestid>
   </revision>
+  <revision rev="99" vrev="2">
+    <srcmd5>bcee79e2b852427cf1fab8eade6b08b9</srcmd5>
+    <version>5.5.2</version>
+    <time>1796841273</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1403876</requestid>
+  </revision>
 </revisionlist>

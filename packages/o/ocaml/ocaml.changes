@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  1 08:09:49 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the ocaml_testsuite bcond by default, so Factory builds
+  configure with --enable-ocamltest and run make -C testsuite all.
+  Failures in %check are now fatal.
+
+-------------------------------------------------------------------
 Fri Oct 23 23:23:23 UTC 2026 - ohering@suse.de
 
 - update to version 5.5.2

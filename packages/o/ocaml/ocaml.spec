@@ -41,7 +41,8 @@
 	-f "%_bindir/env OCAMLLIB=%buildroot%ocaml_standard_library %buildroot%_bindir/ocamlrun %buildroot%_bindir/ocamlobjinfo.byte" \
 	%nil
 
-%bcond_with ocaml_testsuite
+%bcond_without ocaml_testsuite
+%bcond_without ocaml_testsuite_failures_are_fatal
 %bcond_without suse_ocaml_use_rpm_license_macro
 
 Name:           ocaml
@@ -413,7 +414,9 @@ done
 
 %if %{with ocaml_testsuite}
 %check
+%if %{without ocaml_testsuite_failures_are_fatal}
 trap 'exit 0' EXIT
+%endif
 %make_build -C testsuite clean
 %make_build -C testsuite all
 %endif
