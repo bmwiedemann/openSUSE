@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec  8 20:36:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.11 (crosses 0.1.10):
+  * 0.1.10 adds 6 HappyWan API video webp previews
+    (text-to-video, image-to-video, reference-to-video,
+    video edit twice, video extend), for the new workflow
+    template JSONs
+  * 0.1.11 adds 3 Nano Banana Pro 3 API webp previews
+    (text-to-image, image edit, layer split), for the new
+    workflow template JSONs
+- No code or dependency change: the sdist still declares no
+  runtime requirements
+
+-------------------------------------------------------------------
 Sun Dec  6 00:03:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.1.9:
