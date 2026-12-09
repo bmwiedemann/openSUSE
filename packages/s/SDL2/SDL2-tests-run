@@ -1,0 +1,43 @@
+#!/bin/sh
+# Run the installed SDL2 test programs against the installed library.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd) || exit 1
+
+# The library lives in a private directory so SDL2 can coexist with
+# sdl2_compat; point the loader at it. The tests use the dummy drivers,
+# so no display or audio hardware is needed.
+export LD_LIBRARY_PATH="@LIBDIR@/SDL2${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export SDL_VIDEODRIVER=dummy
+export SDL_AUDIODRIVER=dummy
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+
+pass=0 fail=0 skip=0
+
+run_one() {
+	name=$1
+	log="$work/$name.log"
+	if ( cd "$work" && timeout 300 "$here/bin/$name" ) >"$log" 2>&1; then
+		pass=$((pass + 1))
+	else
+		fail=$((fail + 1))
+		echo "FAIL $name"
+		sed 's/^/    /' "$log"
+	fi
+}
+
+for t in testatomic testaudioinfo testautomation testbounds testdisplayinfo \
+	testerror testevdev testfilesystem testkeys testlocale testplatform \
+	testpower testqsort testsurround testthread testtimer testver; do
+	if [ ! -x "$here/bin/$t" ]; then
+		echo "FAIL $t (missing)"
+		fail=$((fail + 1))
+		continue
+	fi
+	run_one "$t"
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

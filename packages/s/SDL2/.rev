@@ -15,4 +15,13 @@
     <comment>- Update to release 2.32.10</comment>
     <requestid>1302574</requestid>
   </revision>
+  <revision rev="3" vrev="2">
+    <srcmd5>2b6ec1df917160fd2899f6915e1291fe</srcmd5>
+    <version>2.32.10</version>
+    <time>1796850392</time>
+    <user>dimstar_suse</user>
+    <comment>- Add the SDL2-tests subpackage with the upstream test suite.
+  Run /usr/libexec/SDL2-tests/run to test the installed library.</comment>
+    <requestid>1404437</requestid>
+  </revision>
 </revisionlist>

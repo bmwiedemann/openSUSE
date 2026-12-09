@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec  8 18:37:40 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the SDL2-tests subpackage with the upstream test suite.
+  Run /usr/libexec/SDL2-tests/run to test the installed library.
+
+-------------------------------------------------------------------
 Mon Sep  1 22:07:50 UTC 2025 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.32.10
