@@ -363,6 +363,7 @@ unsorted:
   - WPEWebDriver 
   - WSL-DistroLauncher 
   - WSL-DistroLauncher-debug 
+  - WinUAE 
   - WindowMaker-devel 
   - WindowMaker-themes 
   - WoeUSB 
@@ -2874,6 +2875,9 @@ unsorted:
   - crash-gcore 
   - crash-kmp-default 
   - crash-trace 
+  - crawl 
+  - crawl-data 
+  - crawl-sdl 
   - crazydiskinfo 
   - crc32csum 
   - cri-o 
@@ -3433,6 +3437,7 @@ unsorted:
   - distcc-server 
   - distribution-gpg-keys 
   - distribution-logos-openSUSE 
+  - distribution-logos-openSUSE-Aeon 
   - distribution-logos-openSUSE-Kubic 
   - distribution-logos-openSUSE-Slowroll 
   - distribution-registry 
@@ -3550,7 +3555,6 @@ unsorted:
   - dotconf-devel 
   - double-conversion-devel 
   - dovecot24-devel 
-  - dovecot24-fts-flatcurve 
   - dovecot24-fts-solr 
   - doxx 
   - doxygen 
@@ -4763,6 +4767,7 @@ unsorted:
   - fzf-zsh-integration 
   - fzy 
   - g3utils 
+  - g4music 
   - g810-led 
   - gajim 
   - gajim-lang 
@@ -6889,10 +6894,12 @@ unsorted:
   - glibc-utils 
   - glibmm2-devel 
   - glibmm2_4-devel 
+  - glitchtip-cli 
   - glm-devel 
   - glm-doc 
   - glmark2 
   - global 
+  - globulation2 
   - glog-devel 
   - gloox-devel 
   - glorytun 
@@ -11070,8 +11077,7 @@ unsorted:
   - libMagickWand-7_Q16HDRI10-32bit 
   - libMpvQt4 
   - libMrm4 
-  - libMyGUICommon3_4_3 
-  - libMyGUIEngine3_4_3 
+  - libMyGUIEngine3_5_3 
   - libOIS-devel 
   - libOIS1_6_0 
   - libOPNMIDI1 
@@ -12351,7 +12357,7 @@ unsorted:
   - libcapi20-3-32bit 
   - libcapi20-devel 
   - libcapi20-devel-32bit 
-  - libcapnp-1_5_0 
+  - libcapnp-1_6_0 
   - libcapnp-devel 
   - libcapstone-devel 
   - libcapstone-devel-static 
@@ -13877,7 +13883,7 @@ unsorted:
   - libhydrogen-core-devel 
   - libhyphen0-32bit 
   - libhyprcursor0 
-  - libhyprgraphics6 
+  - libhyprgraphics7 
   - libhyprlang2 
   - libhyprtoolkit7 
   - libhyprutils13 
@@ -13907,8 +13913,8 @@ unsorted:
   - libicu-devel 
   - libicu-devel-32bit 
   - libicu-doc 
-  - libicu78-32bit 
-  - libicu78-bedata 
+  - libicu79-32bit 
+  - libicu79-bedata 
   - libid3-3_8-3 
   - libid3tag-devel 
   - libidl-devel 
@@ -15356,7 +15362,7 @@ unsorted:
   - libprimecount-devel 
   - libprimecount9 
   - libprimesieve-devel 
-  - libprimesieve12 
+  - libprimesieve13 
   - libprofiler0 
   - libproj25 
   - libprojectM3 
@@ -16559,7 +16565,7 @@ unsorted:
   - libtorrent-rasterbar-devel 
   - libtorrent-rasterbar-doc 
   - libtorrent-rasterbar2_1 
-  - libtorrent55 
+  - libtorrent57 
   - libtoxcore2 
   - libtpl-extensions3 
   - libtpm2-totp0 
@@ -17157,6 +17163,7 @@ unsorted:
   - libxcrypt-devel-static 
   - libxcvt 
   - libxcvt-devel 
+  - libxdelta3-3 
   - libxdg-basedir-devel 
   - libxdg-basedir1 
   - libxdigest0 
@@ -17316,7 +17323,7 @@ unsorted:
   - libz-ng-compat1-32bit 
   - libz-ng2 
   - libz-ng2-32bit 
-  - libz3-5_4 
+  - libz3-5_5 
   - libz_rs1 
   - libzarchive0_1 
   - libzbar-devel 
@@ -18090,6 +18097,7 @@ unsorted:
   - lutris-lang 
   - luvcview 
   - lux 
+  - luxury-yacht 
   - lv2 
   - lv2-airwindows 
   - lv2-devel 
@@ -18661,6 +18669,7 @@ unsorted:
   - mcp-server-systemd 
   - mcp-server-systemd-gatekeeper 
   - mcp-server-systemd-test 
+  - mcpfs 
   - mcphost 
   - mcphost-bash-completion 
   - mcphost-fish-completion 
@@ -20428,6 +20437,7 @@ unsorted:
   - ogre-media 
   - ogre-python 
   - ogre-tools 
+  - oh-my-pi 
   - ohcount 
   - oidentd 
   - oils-for-unix 
@@ -26226,6 +26236,7 @@ unsorted:
   - python313-jsonschema-format 
   - python313-jsonschema-format-nongpl 
   - python313-jsonschema-path 
+  - python313-jsonschema-rs 
   - python313-jsonslicer 
   - python313-jsonxs 
   - python313-junit-xml 
@@ -27146,6 +27157,7 @@ unsorted:
   - python313-pyham_pe 
   - python313-pyhanko-certvalidator 
   - python313-pyhanko-cli 
+  - python313-pyhanko-eoi-plugin 
   - python313-pyhcl 
   - python313-pyhibp 
   - python313-pyicumessageformat 
@@ -27803,6 +27815,7 @@ unsorted:
   - python313-spandrel 
   - python313-spark_parser 
   - python313-sparse 
+  - python313-spdx-tools 
   - python313-speaklater 
   - python313-specfile 
   - python313-sphinx-argparse 
@@ -28334,6 +28347,7 @@ unsorted:
   - python313-zict 
   - python313-zignal 
   - python313-zipp 
+  - python313-zipremove 
   - python313-zipstream 
   - python313-zipstream-ng 
   - python313-zlib-ng 
@@ -28361,6 +28375,7 @@ unsorted:
   - python313-zstd 
   - python313-zxcvbn 
   - python313-zxcvbn-rs-py 
+  - python313-zxing-cpp 
   - python314 
   - python314-32bit 
   - python314-APScheduler 
@@ -30355,6 +30370,7 @@ unsorted:
   - python314-jsonschema-format 
   - python314-jsonschema-format-nongpl 
   - python314-jsonschema-path 
+  - python314-jsonschema-rs 
   - python314-jsonschema-specifications 
   - python314-jsonslicer 
   - python314-jsonxs 
@@ -31299,6 +31315,7 @@ unsorted:
   - python314-pyham_pe 
   - python314-pyhanko-certvalidator 
   - python314-pyhanko-cli 
+  - python314-pyhanko-eoi-plugin 
   - python314-pyhcl 
   - python314-pyhibp 
   - python314-pyicumessageformat 
@@ -31978,6 +31995,7 @@ unsorted:
   - python314-spandrel 
   - python314-spark_parser 
   - python314-sparse 
+  - python314-spdx-tools 
   - python314-speaklater 
   - python314-specfile 
   - python314-sphinx-argparse 
@@ -32509,6 +32527,7 @@ unsorted:
   - python314-zict 
   - python314-zignal 
   - python314-zipp 
+  - python314-zipremove 
   - python314-zipstream 
   - python314-zipstream-ng 
   - python314-zlib-ng 
@@ -32539,6 +32558,7 @@ unsorted:
   - python314-zstd 
   - python314-zxcvbn 
   - python314-zxcvbn-rs-py 
+  - python314-zxing-cpp 
   - python314-zypp-plugin 
   - python315 
   - python315-base 
@@ -47289,7 +47309,9 @@ unsorted:
   - wxEphe 
   - wxGTK3-3_2-devel 
   - wxMaxima 
+  - wxMaxima-fish-completion 
   - wxMaxima-lang 
+  - wxMaxima-zsh-completion 
   - wxWidgets-3_2-devel 
   - wxWidgets-3_2-doc-html 
   - wxWidgets-3_2-doc-xml 
