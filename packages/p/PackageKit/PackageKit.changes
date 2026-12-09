@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec  3 02:35:53 UTC 2026 - Jonathan Kang <songchuan.kang@suse.com>
+
+- Add PackageKit-zypp-set-releasever-before-pool-being-built.patch:
+  zypp: Set releasever before zypp_build_pool (bsc#1290158).
+
+-------------------------------------------------------------------
 Sat Oct 10 07:21:30 UTC 2026 - Jonathan Kang <songchuan.kang@suse.com>
 
 - Add PackageKit-CVE-2026-104619.patch: zypp: Add version checks

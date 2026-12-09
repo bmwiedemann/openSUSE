@@ -2253,4 +2253,13 @@ Pushing GNOME 45.rc packages</comment>
   (bsc#1284954, CVE-2026-104620).</comment>
     <requestid>1396744</requestid>
   </revision>
+  <revision rev="252" vrev="4">
+    <srcmd5>ee3c40706ef7b9f086f762e0e41dbb6f</srcmd5>
+    <version>1.4.0</version>
+    <time>1796841279</time>
+    <user>anag_factory</user>
+    <comment>- Add PackageKit-zypp-set-releasever-before-pool-being-built.patch:
+  zypp: Set releasever before zypp_build_pool (bsc#1290158).</comment>
+    <requestid>1403924</requestid>
+  </revision>
 </revisionlist>

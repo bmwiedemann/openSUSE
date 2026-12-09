@@ -46,6 +46,8 @@ Patch1:         PackageKit-remove-polkit-rules.patch
 Patch2:        PackageKit-CVE-2026-104619.patch
 # PATCH-FIX-UPSTREAM PackageKit-CVE-2026-104620.patch bsc#1284954, CVE-2026-104620 sckang@suse.com -- zypp: sanitize RPM tag name to prevent path traversal in temp files
 Patch3:        PackageKit-CVE-2026-104620.patch
+# PATCH-FIX-UPSTREAM PackageKit-zypp-set-releasever-before-pool-being-built.patch bsc#1290158 sckang@suse.com -- zypp: Set releasever before zypp_build_pool()
+Patch4:        PackageKit-zypp-set-releasever-before-pool-being-built.patch
 
 BuildRequires:  docbook5-xsl-stylesheets
 BuildRequires:  fdupes
