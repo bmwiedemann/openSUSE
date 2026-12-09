@@ -1,7 +1,7 @@
 #
 # spec file for package liblrdf
 #
-# Copyright (c) 2020 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -69,6 +69,7 @@ liblrdf library.
 NOCONFIGURE=1 ./autogen.sh
 %configure --disable-static
 make %{?_smp_mflags}
+cp -a examples examples.tests
 
 %install
 make DESTDIR=%{buildroot} install %{?_smp_mflags}
@@ -76,6 +77,12 @@ make -C examples distclean
 rm -f examples/.gitignore
 rm -rf examples/.deps
 rm -f examples/Makefile.*
+
+%check
+# remove_test needs the unpackaged swh-plugins.rdf and dereferences the NULL
+# match at examples/remove_test.c:31 (issue #9, possible library bug).
+%make_build -C examples.tests check TESTS="showtaxonomy dumpstatements export_test \
+  subclass_test add_test instances_test multi_test setting_test scale_test"
 
 %post -n liblrdf2 -p /sbin/ldconfig
 
