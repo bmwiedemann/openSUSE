@@ -27,6 +27,8 @@ URL:            https://github.com/MAVENSDC/cdflib
 Source:         https://github.com/MAVENSDC/cdflib/archive/refs/tags/%{version}.tar.gz#/cdflib-%{version}-gh.tar.gz
 # Test datafile, Public domain, not packaged
 Source1:        https://helios-data.ssl.berkeley.edu/data/E1_experiment/New_proton_corefit_data_2017/cdf/helios1/1974/h1_1974_346_corefit.cdf
+# PATCH-FIX-UPSTREAM cdflib-nat-overflow.patch gh#MAVENSDC/cdflib#344 -- Clamp year to 0 on nat_positions to avoid datetime64[ns] OverflowError on NumPy 2.x
+Patch0:         cdflib-nat-overflow.patch
 BuildRequires:  %{python_module base >= 3.8}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools >= 45}
@@ -51,7 +53,7 @@ BuildRequires:  %{python_module xarray}
 A python module to read/write CDF (Common Data Format .cdf) files without needing to install the CDF NASA library.
 
 %prep
-%setup -q -n cdflib-%{version}
+%autosetup -p1 -n cdflib-%{version}
 sed -i '/addopts/ d' setup.cfg
 # don't install benchmarks and tests gh#MAVENSDC/cdflib#274
 sed -i 's/packages = find:$/packages = cdflib/' setup.cfg

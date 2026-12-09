@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 16:28:49 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add cdflib-nat-overflow.patch: Clamp year to 0 on nat_positions to avoid datetime64[ns] OverflowError on NumPy 2.x (upstream PR 344).
+
+-------------------------------------------------------------------
 Wed May 27 10:10:01 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
 
 - skip builds for python311, python311-xarray is not available
@@ -140,4 +145,4 @@ Sat Aug 17 14:34:56 UTC 2024 - Ben Greiner <code@bnavigator.de>
 Sun Feb  6 13:30:50 UTC 2022 - Ben Greiner <code@bnavigator.de>
 
 - Initial specfile for version 0.3.20
-- Required for sunpy testing 
+- Required for sunpy testing

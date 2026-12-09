@@ -1,0 +1,22 @@
+From: Leo Werneck <wernecklr@gmail.com>
+Subject: Keep fill and pad dates within datetime64[ns] range during composition
+References: https://github.com/MAVENSDC/cdflib/issues/343
+References: https://github.com/MAVENSDC/cdflib/pull/344
+
+Fill/pad dates such as year 8029 cause an OverflowError under NumPy 2.x
+when converting to datetime64[ns] in _compose_date. Clamp years to 0 at
+nat_positions during composition before they are replaced with NaT.
+
+--- a/cdflib/epochs.py
++++ b/cdflib/epochs.py
+@@ -170,7 +170,9 @@ class CDFepoch:
+         """
+         Take date components and return a numpy datetime array.
+         """
+-        years = np.asarray(years) - 1970
++        # Keep fill and pad dates within the datetime64[ns] range while the
++        # components are composed. These positions are replaced with NaT below.
++        years = np.where(nat_positions, 0, np.asarray(years) - 1970)
+         months = np.asarray(months) - 1
+         days = np.asarray(days) - 1
+         types = ("<M8[Y]", "<m8[M]", "<m8[D]", "<m8[h]", "<m8[m]", "<m8[s]", "<m8[ms]", "<m8[us]", "<m8[ns]")
