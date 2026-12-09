@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 09 07:21:39 UTC 2026 - Felix Niederwanger <felix.niederwanger@suse.de>
+
+- Update to version 1.7.0:
+  * chore: Prepare release
+  * chore: Update dependencies
+  * ci(mergify): require review when bot updates exceed a dependency bump
+  * fix(tui): Paginate after applying --hide-state
+  * fix(tui): Address review feedback on status shortening
+  * fix: Free 2 more chars for the name in narrow status field
+  * fix: Tighten status column spacing in narrow terminals
+  * chore: Update dependencies
+  * Bump actions/setup-go from 7.0.0 to 7.1.0 (#254)
+  * Cap ".." range span before allocation
+  * Cap "+" range step count before allocation
+  * Improve DoS protection for job ranges
+  * ci(mergify): add common pull request auto-merge rules
+  * feat: Show running jobs with a failed module in red
+  * Implemented  --disable-dos-protection flag
+  * Remove OSD job group 701 which is gone
+  * feat(review): Add missing QE-C job groups to review templates
+  * Add release target
+
+-------------------------------------------------------------------
 Tue Aug 25 12:34:55 UTC 2026 - Felix Niederwanger <felix.niederwanger@suse.de>
 
 - Update to version 1.6.0:
