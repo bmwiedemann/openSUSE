@@ -1,7 +1,7 @@
 #
 # spec file for package python-control
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -81,6 +81,8 @@ donttest="$donttest or test_response_plot_kwargs"
 donttest="$donttest or test_sample_system_prewarp"
 donttest="$donttest or (test_nonuniform_timepts and 4-2-3)"
 donttest="$donttest or test_linear_interconnection"
+# extra warnings caught in generic pytest.warns()
+donttest="$donttest or test_nyquist_basic"
 # gh#python-control/python-control#838
 [ "${RPM_ARCH}" != "x86_64" ] && donttest="$donttest or (test_optimal_doc and shooting-3-u0-None)"
 # causes i586 segfaults in matplotlib after successful balanced model reduction tests

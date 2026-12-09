@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 17:03:02 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Deselect test_nyquist_basic in %check due to extra warnings caught.
+
+-------------------------------------------------------------------
 Wed Jul 23 09:41:44 UTC 2025 - Ben Greiner <code@bnavigator.de>
 
 - Update to 0.10.2
