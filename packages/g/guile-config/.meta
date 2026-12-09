@@ -1,0 +1,7 @@
+<package name="guile-config" project="openSUSE:Factory">
+  <title>Declarative command-line and configuration file handling for Guile</title>
+  <description>Guile Config is a library for Guile that provides a declarative way of
+defining application configuration: command-line options, subcommands,
+help and usage messages, and optional configuration files, all from a
+single specification.</description>
+</package>
