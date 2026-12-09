@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-django-mptt
-Version:        0.18
+Version:        0.22
 Release:        0
 Summary:        Modified Preorder Tree Traversal for Django Models
 License:        MIT

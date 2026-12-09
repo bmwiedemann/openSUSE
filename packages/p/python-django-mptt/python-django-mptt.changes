@@ -1,4 +1,120 @@
 -------------------------------------------------------------------
+Wed Dec  9 12:51:37 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 0.22:
+  * Added support for Python 3.15 (with Django 6.1 and newer).
+  * MPTTModelAdmin.get_actions() accepts Django 6.1's
+    action_location argument and keeps the Action object for
+    delete_selected, which silences Django's deprecation warnings
+    for overriding get_actions() and unpacking action tuples.
+  * MPTTModel.delete() no longer shifts the tree when Django
+    refuses the delete because of a PROTECT or RESTRICT foreign
+    key; closing the gap and deleting now happen in one
+    transaction (#855).
+  * MPTTModel.save() now inserts a copy made with pk = None and
+    _state.adding = True as a new node instead of writing it over
+    the original's tree position (#856). Preset tree fields of
+    new nodes are only kept when they were set up by
+    insert_node() or insert_at().
+  * get_cached_trees() no longer scans the whole parent level for
+    every node, which made it quadratic for wide trees (#857).
+  * TreeManager.rebuild() and partial_rebuild() only write nodes
+    whose tree fields actually change (#858).
+  * TreeRelatedFieldListFilter now reuses Django's
+    RelatedFieldListFilter.queryset() instead of an outdated copy
+    of it, which fixes the filter on Django 5 and newer (#854).
+  * Fixed tree methods of proxy models with a filtering custom
+    manager (e.g. get_queryset().filter(level=2)) only seeing the
+    filtered rows: e.g. get_root() raised DoesNotExist, and
+    inserting nodes through such a manager corrupted the tree.
+    Tree operations now use an unfiltered tree manager bound to
+    the proxy model, so they still return proxy instances (fixes
+    #853, regression in 0.19).
+  * TreeManager.db_manager() now passes the database on to the
+    manager that proxy and multi-table inheritance models
+    delegate tree operations to.
+  * Tree writes (inserting, moving and deleting nodes, rebuild(),
+    partial_rebuild(), build_tree_nodes()) now always see every
+    row, even if the model's tree manager is a TreeManager
+    subclass which filters get_queryset(). Previously, hidden
+    nodes could lead to crashes or a corrupted tree, e.g.
+    duplicate tree ids or child nodes left behind in the wrong
+    tree. Positions for order_insertion_by now also take hidden
+    siblings into account. Read methods such as get_children()
+    still apply the filter.
+  * DraggableMPTTAdmin now uses Script(src, **attrs) instead of
+    the deprecated JS(src, {...}) form of django-js-asset, and
+    requires django-js-asset>=4.0.
+  * Fixed move_to() / TreeManager.move_node() corrupting the tree
+    when the node or the target instance was loaded before other
+    nodes were moved; their tree fields (and the node's parent)
+    are now reloaded from the database before the move (#257,
+    #568).
+  * Fixed delay_mptt_updates() leaving a gap in the old tree when
+    a node was moved out of it; the old tree is now rebuilt as
+    well when the block exits (fixes #483).
+  * Documented why transaction.atomic() alone does not prevent
+    concurrent writes from corrupting the tree and how to
+    serialize tree writes.
+  * Added support for Python 3.14, Django 6.0 and Django 6.1.
+  * Fixed is_root_node() incorrectly returning True for unsaved
+    instances that have a parent assigned but not yet saved
+    (fixes #617).
+  * Fixed _is_saved() always returning True for models with a
+    UUID primary key or any other auto-generated non-None PK by
+    using _state.adding instead of checking pk is None (fixes
+    #514).
+  * Removed the unnecessary get_absolute_url() call per row in
+    DraggableMPTTAdmin.tree_actions(); the resulting data-url
+    attribute was not used by the drag-and-drop JavaScript and
+    caused N+1 queries when get_absolute_url() traversed the tree
+    (fixes #782).
+  * Fixed delete_selected_tree admin action crashing with
+    CantDisableUpdates when used with a proxy model; it now
+    correctly calls delay_mptt_updates() on the underlying
+    concrete model (fixes #615).
+  * Fixed save(using=...) and delete(using=...) ignoring the
+    specified database for MPTT tree management queries; they now
+    route raw SQL and queryset operations to the correct database
+    instead of always falling back to default (fixes #685).
+  * Fixed duplicate tree_id values when saving a root node after
+    changing its order_insertion_by field while other root nodes
+    have already been reshuffled since the instance was loaded.
+    The MPTT tree fields are now refreshed from the database
+    before the repositioning move so that
+    _make_sibling_of_root_node operates on the correct rows
+    (fixes #687).
+  * Fixed TreeRelatedFieldListFilter crashing with a KeyError
+    when the foreign key uses to_field pointing to a non-PK
+    field; both field_choices() and queryset() now look up
+    related objects by the referenced field rather than always
+    assuming pk (fixes #693).
+  * Fixed get_queryset_descendants() and get_queryset_ancestors()
+    incorrectly including contiguous input siblings in their
+    results when the bounding-box range spanned intermediate
+    siblings; a level constraint is now added to each range
+    filter (fixes #517).
+  * Fixed get_family() bypassing the _base_manager delegation
+    used by MTI-based models such as django-polymorphic-tree
+    (fixes #709).
+  * Fixed get_ancestors(), get_descendants(), get_children() and
+    related methods returning instances of the concrete model
+    instead of the proxy model when called on a proxy model
+    instance. The tree manager for proxy models no longer
+    delegates queryset operations to the concrete model's
+    manager, since proxy models share the same database table
+    (fixes #802).
+  * Fixed get_children() issuing a slow pk__in query after
+    get_cached_trees(); it now filters by parent and reuses the
+    cached children as the queryset's result cache (fixes #587).
+  * Fixed validation errors from list_editable forms not being
+    shown in the MPTT admin change list; mptt_results() now
+    yields Django's ResultList so the template can access the
+    row's form (fixes #726).
+  * Fixed the model_bakery guard crashing with an IndexError on
+    Windows because it split the caller's path on / (#852).
+
+-------------------------------------------------------------------
 Mon Mar 30 21:50:06 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.18:
