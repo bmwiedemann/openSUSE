@@ -68,4 +68,12 @@
     <comment>Update to version 0.5.3 (includes 0.5.1, 0.5.2): left/right isolated view with hotkeys, new --per-page-pixel-tolerance option; pin obs_scm to the v0.5.3 tag and drop the obsolete Group tag</comment>
     <requestid>1367783</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>a4927516d90f75a0fc45366b1020844d</srcmd5>
+    <version>0.6.0</version>
+    <time>1796841380</time>
+    <user>anag_factory</user>
+    <comment>Update to version 0.6.0</comment>
+    <requestid>1404216</requestid>
+  </revision>
 </revisionlist>

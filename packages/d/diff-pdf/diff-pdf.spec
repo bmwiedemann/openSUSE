@@ -17,7 +17,7 @@
 
 
 Name:           diff-pdf
-Version:        0.5.3
+Version:        0.6.0
 Release:        0
 Summary:        Simple PDF comparison tool
 License:        GPL-2.0-only AND LGPL-2.0-only
@@ -53,8 +53,8 @@ diff-pdf is a simple tool for comparing two PDF files.
 install -D -m 0644 -t %{buildroot}%{_mandir}/man1/ %{SOURCE1}
 
 %files
-%license COPYING COPYING.icons
-%doc AUTHORS README.md
+%license COPYING
+%doc README.md
 %{_bindir}/%{name}
 %{_mandir}/man1/%{name}.1%{?ext_man}
 

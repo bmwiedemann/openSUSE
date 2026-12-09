@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Thu Dec  3 19:43:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.6.0:
+  * New --ignore-area option to exclude areas from comparison,
+    with per-page tolerance honored when marking differences
+  * Reject combined --view and --output-diff options; validate
+    --ignore-area arguments
+- Drop AUTHORS from %doc and COPYING.icons from %license, both
+  removed upstream
+- Pin the obs_scm service to the v0.6.0 tag and fix its
+  exclude (.* -> .git*): with current tar_scm .* matches
+  everything and produces an empty tarball
+
+-------------------------------------------------------------------
 Sat Jul 25 19:31:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.5.3:
@@ -74,4 +88,3 @@ Sun May 29 07:33:13 UTC 2016 - mpluskal@suse.com
 Tue Mar 25 12:39:19 UTC 2014 - wagner-thomas@gmx.at
  + initial compilation
 - 
-
