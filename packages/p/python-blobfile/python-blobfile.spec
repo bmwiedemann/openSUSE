@@ -18,14 +18,14 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-blobfile
-Version:        3.3.0
+Version:        4.0.0
 Release:        0
-Summary:        Read GCS, ABS and local paths with the same interface
+Summary:        Read S3, GCS, ABS and local paths with the same interface
 License:        Unlicense
 URL:            https://github.com/blobfile/blobfile
 Source:         https://files.pythonhosted.org/packages/source/b/blobfile/blobfile-%{version}.tar.gz
 BuildRequires:  %{python_module filelock >= 3.0}
-BuildRequires:  %{python_module lxml >= 4.9}
+BuildRequires:  %{python_module lxml >= 5}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pycryptodomex >= 3.8}
 BuildRequires:  %{python_module pytest}
@@ -36,7 +36,7 @@ BuildRequires:  %{python_module xmltodict}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 Requires:       python-filelock >= 3.0
-Requires:       python-lxml >= 4.9
+Requires:       python-lxml >= 5
 Requires:       python-pycryptodomex >= 3.8
 Requires:       python-urllib3 >= 2
 BuildArch:      noarch
@@ -44,8 +44,10 @@ BuildArch:      noarch
 
 %description
 A Python library that provides an open()-like interface for reading
-local and remote files (Google Cloud Storage and Azure Blob Storage),
-plus os.path- and shutil-like helpers that also accept GCS (gs://)
+local and remote files (Amazon S3, Google Cloud Storage and
+Azure Blob Storage),
+plus os.path- and shutil-like helpers that also accept S3 (s3://),
+GCS (gs://)
 and Azure (az://) paths. Inspired by TensorFlow's gfile, but not an
 exact clone of that API.
 

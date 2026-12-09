@@ -46,4 +46,12 @@ Built for openSUSE_Tumbleweed/aarch64: green, rpmlint 0 errors, 0 warnings,
 python314. No patches carried.</comment>
     <requestid>1373465</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>8e61093594e46973d367f71fdd9d6b4f</srcmd5>
+    <version>4.0.0</version>
+    <time>1796841324</time>
+    <user>anag_factory</user>
+    <comment>Update python-blobfile to 4.0.0: provisional S3 support, stricter version handling, lxml&gt;=5.</comment>
+    <requestid>1404123</requestid>
+  </revision>
 </revisionlist>

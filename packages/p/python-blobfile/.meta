@@ -6,4 +6,5 @@ plus os.path- and shutil-like helpers that also accept GCS (gs://)
 and Azure (az://) paths. Inspired by TensorFlow's gfile, but not an
 exact clone of that API.
 </description>
+  <devel project="science:machinelearning" package="python-blobfile"/>
 </package>

@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Tue Dec  8 12:09:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 4.0.0:
+  * Initial (provisional) support for S3 paths (s3://); the
+    optional boto3 s3 extra is not required by this package
+  * Do not silently discard the version argument for non-streaming
+    reads; mismatches now raise an error instead
+  * Honor partial_writes_on_exc for text-mode writes
+  * Error when versions are mixed in a parallel download of a
+    concurrently written file
+  * Validate Azure URLs more closely and use the version as cache
+    key for non-streaming reads
+  * Avoid attempting to read zero bytes, avoiding an upload timeout
+  * Increase the minimum lxml bound to >= 5
+- Raise the lxml requirement to >= 5 to match upstream
+- Mention S3 support in Summary and description
+
+-------------------------------------------------------------------
 Mon Aug 24 18:03:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.3.0:
@@ -29,4 +47,3 @@ Fri Aug 21 18:32:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package of blobfile 3.0.0: read GCS, Azure Blob Storage
   and local paths with a tensorflow.io.gfile-like interface
-
