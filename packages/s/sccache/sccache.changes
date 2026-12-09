@@ -1,4 +1,277 @@
 -------------------------------------------------------------------
+Wed Dec 09 06:00:39 UTC 2026 - william.brown@suse.com
+
+- Update to version 0.21.0~1:
+  * Add experimental concurrent cache support
+  * prepare 0.21.0
+  * server: derive Default for ServerStats
+  * tests: use Default for EnvConfig and Config in tests
+  * tests: use Default for FileConfig in tests
+  * tests: fix DTLTO tests build after nextest migration (#3097)
+  * rust: with basedirs set, strip the Cargo build dir from env-dep values (#3051)
+  * clang: cache ThinLTO backend compilations (#3045)
+  * Direct mode stats (#2860)
+  * msvc: recognize direct clang-cl instrumentation generation (#3074)
+  * Add a fallback bucket to the GCS cache
+  * Omit default library name for MSVC
+  * logging: send the wrapper client's log records to SCCACHE_ERROR_LOG (#3088)
+  * tests: don't use compiler wrappers as the compiler under test
+  * tests: fix sccache_args build after nextest migration
+  * tests: run with cargo-nextest and in parallel (#3077)
+  * nvcc: treat -G as a flag without an argument
+  * Fix formatting
+  * Add -fno-cxx-modules to clang's known -Xclang flags
+  * fall back locally on server connection/startup failures
+  * Skip hashing extra files when there's no path
+  * clang: hash the contents of sample profiles and profile lists
+  * Add additional cache vars and remove duplicate test
+  * Add `CPATH` to the list of cached env vars
+  * tests: use cargo_bin_cmd! in StopServer too
+  * tests: stop relying on Cargo's target layout to find binaries
+  * sccache-dist: one key in 64, not 32, starts with a hyphen
+  * sccache-dist: accept a --secret-key value that starts with a hyphen
+  * deps: update url to 2.5.9 for RUSTSEC-2026-0592
+  * feat/startup: add domain socket for daemon launch to funnel information  (#3015)
+  * mock_command: add new_command_with_env so compiler children get only the client environment (#3016)
+  * preprocessor cache: take a time-macro header's mtime from the caller
+  * preprocessor cache: compare time-macro headers by content
+  * feat(sccache): Per-compile basedirs (#3065)
+  * deps: bump which from 6 to 8
+  * jobserver: address review feedback on pool replacement
+  * jobserver: replace the pool when a compiler dies holding tokens
+  * randomize_readdir: inherit workspace lints in Cargo.toml
+  * rust: Rename a test case description that is a Rust keyword
+  * docs: list the S3 permissions sccache needs
+  * clang: cache compiles that pass -fopenmp through -Xclang
+  * prepare 0.20.1 for fix the GHA issue
+  * gha: revert the retry layer on cache operations
+  * tests: fix Rust 1.99 lint failures
+  * cache: preserve and count lookup read errors (#2967)
+  * docs: state what the preprocessor cache does not check across basedirs
+  * preprocessor cache: re-root recorded includes at the tree being compiled
+  * preprocessor cache: treat an unreadable entry as a miss
+  * net: disable Nagle's algorithm on client connections
+  * client-side: run each compile on a current-thread runtime
+  * Do not set library kind to dylib if not specified (#3049)
+  * redis: add configurable IO timeouts (#2965)
+  * Split the Storage trait into CacheStorage and PreprocessorCacheStorag… (#3007)
+  * nvcc: handle dry runs without PATH assignments (#3012)
+  * rust: parse the profile-use test's arguments with parses!
+  * rust: treat the -C profile-use file as an input, not an output
+  * prepare release 0.20.0 (#3055)
+  * pgo: write the training profile when clap exits (#3054)
+  * msvc: hash profiles passed directly to clang-cl (#2962)
+  * Make `-ftime-trace` hasheable as in pre 0.18
+  * config: reject an invalid SCCACHE_CACHE_SIZE instead of ignoring it
+  * rust: exclude CARGO_TARGET_DIR and CARGO_BUILD_* from the hash key
+  * rust: cache incremental compiles with SCCACHE_ALLOW_INCREMENTAL=cache
+  * clang: recognize -meabi
+  * rust: merge the unset env-dep test into the basedir one
+  * rust: hash an unset env-dep apart from an empty one
+  * msvc: make the preprocessor cache work on Windows (#2972)
+  * dist: simplify traversed dir packaging and share tar header setup
+  * dist: include directories traversed by '..' in Rust input archives
+  * rust: hash static libraries passed with link modifiers
+  * clippy.toml: taplo fmt
+  * clippy: disallow std::env::set_var and remove_var
+  * server: use socket2 instead of raw libc in stale socket test
+  * server: avoid fd inheritance race in Unix socket test
+  * tests: use temp-env instead of unsafe env::set_var
+  * deps: bump base64 to 0.23
+  * rust: hash listed env-deps verbatim with basedirs
+  * util: share the env var name matching of msvc
+  * msvc: emit current includes even when cached stdout has none
+  * msvc: use current /showIncludes output on cache hits
+  * rust: spawn a long command line through a response file
+  * deps: replace number_prefix with unit-prefix
+  * Eliminate another not-so-useful destructuring
+  * The NLL future is here, use NLL
+  * deps: drop serde_json version cap
+  * Update dependencies
+  * deps: bump object to 0.40
+  * fix: clippy lints 1.99.1 (#3013)
+  * ci: don't hide the codspeed run output
+  * ci: bump codspeed v4 -> v5
+  * deps: refresh Cargo.lock
+  * ci: fail the grcov download on HTTP errors
+  * gcc: Prevent double preprocessing of assembly files in dist mode
+  * Tag the disk cache directory with CACHEDIR.TAG
+  * fixup! Update code per comments
+  * fixup! Only create RemoteStorage when remote cache used
+  * fixup! rustfmt
+  * Move Storage trait and RemoteStorage struct to src/cache/storage.rs
+  * jobserver: remember whether the client is the build's fifo jobserver
+  * commands: give local compiles the build's fifo: jobserver
+  * fix: sort `object` in `[dev-dependencies]` for taplo
+  * fix: address review on proc-macro extern hashing
+  * fix: hash proc-macro externs by their crate metadata
+  * mock_command: address review of the fifo jobserver passthrough
+  * rust: let rustc use the build's fifo: jobserver
+  * Address review: document ANSI code page fallback, add CP932 and Windows-1252 tests
+  * msvc: decode response files without a BOM in the ANSI code page
+  * gcs: exchange a service account key for a token once per lifetime
+  * http: resolve names with the system resolver instead of hickory-dns
+  * ci: build the Windows PGO OpenSSL with Strawberry Perl
+  * rust: fix the env-dep basedir test after dep-info reuse
+  * Revert "rust: give the basedir env-dep test the environment rustc would see"
+  * rust: give the basedir env-dep test the environment rustc would see
+  * fix(clang): recognize `-resource-dir`
+  * fix(gcc): recognize `--sysroot=<dir>` form
+  * test(cc): show how `--sysroot=` / `-resource-dir` parse today
+  * tests/integration: start one-shot setup services synchronously
+  * tests/integration: create bind-mount sources before the build container
+  * tests/integration: keep bind-mount output owned by the invoking user
+  * tests/integration: drop uid/gid from the /build tmpfs mount
+  * tests/integration: drop --quiet-pull from compose invocations
+  * tests: fully qualify Docker Hub image names
+  * Support -Xclang -fobjc-dispatch-method flag for caching (#2696)
+  * server: harden Unix socket startup per review
+  * fix(server): preserve cache mode in Unix socket startup fix
+  * style: format server startup closure
+  * server: serialize Unix socket startup
+  * docs: explain how to build sccache with PGO, and ask packagers to
+  * build-pgo.sh: check that llvm-profdata matches the LLVM of rustc
+  * ci: build the released sccache binaries with PGO
+  * Add a script to build sccache with profile-guided optimization
+  * rust: reuse dep-info and output lists across compiles of a crate
+  * preprocessor cache: decode include paths as byte buffers
+  * preprocessor cache: stat each include once on lookup
+  * preprocessor cache: remember file digests across direct-mode lookups
+  * compiler: test that nvcc device-code steps share cache entries across file names
+  * compiler: keep nvcc device-code steps out of the file name hash
+  * compiler: hash the input file name for C/C++ compilations
+  * feat: add SCCACHE_ALLOW_INCREMENTAL to keep caching non-incremental compiles
+  * Fix the lock
+  * gcs: ignore empty credential environment paths
+  * gcs: normalize credentials selected through the environment
+  * Fix GCS external account credentials without an explicit format
+  * fix(gha): retry temporary cache errors
+  * ci: create the grcov bin directory and add it to PATH
+  * ci: move the macOS arm64 jobs from macos-14 to macos-15
+  * feat: Play nicely with HIP's `--offload-compress`. (#2788)
+  * disk: key preprocessor entries with the platform separator
+  * disk: shorten open_entry's doc to point at get_untouched
+  * disk: share the read-only test setup in one fixture
+  * disk: don't touch entry file times on read-only hits
+  * Cover PTX verification passes and ptxas output flags
+  * Don't cache ptxas PTX-verification passes
+  * deps: update zip to 9
+  * rust: add support for SCCACHE_BASEDIRS when hashing
+  * rust: unescape env-dep names and values
+  * Address sylvestre's comment to avoid to bump cc to 1.9
+  * fix windows test
+  * chore: update to cc 1.9.0
+  * pre-commit: format with rustfmt at the crate edition
+  * deps: bump rustls-webpki, webpki-roots and webpki-root-certs (emSign distrust)
+  * doc: fix the logging variable that disables client-side mode
+  * compiler: make the cache read timeout configurable
+  * util: hash through std::io::copy, without zeroing a buffer
+  * util: hash through stack buffers instead of a per-thread heap buffer
+  * util: reuse the hash read buffer instead of zeroing 128KB per file
+  * bench: cover direct-mode lookups of the preprocessor cache
+  * client: say the server hung up instead of "failed to fill whole buffer"
+  * server: do not print the top-level error twice
+  * rust: accept dep-info without a rule (-Zdep-info-omit-d-target)
+  * rust: show what rustc wrote when its dep-info has no rule
+  * tests: cover a compile that fails on a dist build server
+  * dist: report remote compile exit codes as exit codes, not signals
+  * nvcc: report subcommand exit codes as exit codes, not signals
+  * Release 0.19.0
+  * msvc: do not expect a program database next to a -Fd directory
+  * http: restore TLS trust roots with reqwest 0.13
+  * test(cache): split raw backfill regression
+  * fix(cache): backfill multilevel raw hits
+  * fix: address no-hash dist review
+  * Harden no-hash Rust dist regression coverage
+  * Fix crate_link_paths scan for no-hash dep files
+  * Fix parse_rustc_z_ls for deps without -HASH suffix
+  * cache: test that missing remote entries remain cache misses
+  * cache: report remote read errors instead of treating them as misses
+  * Look up `true` on PATH in the symlinked libdir test
+  * Update typed-path dependency to 0.13
+  * sccache-dist: resolve toolchain and input paths from a chroot in the overlay builder
+  * refactor(stats): inline cache mode stats request
+  * feat(stats): expose effective cache mode
+  * fix(cache): continue raw reads after level errors
+  * fix(cache): record multilevel raw-read stats
+  * tests: only check --debug-preprocessor-cache output when entries exist
+  * tests: fit the expected preprocessor entry line on one line
+  * tests: check for the preprocessor dir instead of listing compilers
+  * commands: read preprocessor entries from the configured disk cache dir
+  * test: show --debug-preprocessor-cache ignores SCCACHE_DIR
+  * dist: validate the toolchain archive id format
+  * msvc: take clang-cl's -x joined as well
+  * compiler: share the -fmodule-file name=path split
+  * msvc: cache C++20 named modules built with clang-cl
+  * Keep the original level name in multilevel cache errors
+  * Remove unused `_pool` parameter
+  * Address review points
+  * Add CacheConfigs.cache_type_by_name to reduce boilerplate
+  * msvc: set the /Tc /Tp language in the second match and rename input_arg
+  * msvc: handle /Tc and /Tp as input file arguments
+  * Use cfg_alias in multilevel.rs
+  * Use cfg_aliases to reduce boilerplate
+  * Update GRCOV_VERSION to 0.10.8
+  * dist: include Rust sysroot in weak toolchain key
+  * config: address dist cache dir review
+  * dist: honor SCCACHE_DIST_CLIENT_CACHE_DIR
+  * stats: share missing crate-type sentinel
+  * stats: keep missing crate type grouped
+  * stats: expose non-cacheable Rust crate types
+  * test: cover scheduler job ID wrapping
+  * dist: namespace job IDs across scheduler restarts
+  * test(dist): group linux-only stale mapping tests
+  * Address review feedback on stale mapping log
+  * dist: address toolchain cache review feedback
+  * dist: recover when cached toolchain file disappears
+  * dist: repackage toolchains after archive eviction
+  * fix(rust): write dep-info locally not restoring from cache
+  * refactor(rust): add dep_info_with_targets
+  * test(rust): show dep-info restored from another checkout
+  * multilevel: clarify degraded cache warning
+  * multilevel: tolerate unavailable optional cache levels
+  * dist: reject reaped assignments before job insertion
+  * dist: tolerate completion after assignment cleanup
+  * util: strip basedirs from glued values starting with a drive letter
+  * dist: retry expired client state in dist-status
+  * msvc: support CL and _CL_ env variables
+  * msvc: not share internal API functions
+  * test: return target-libdir in rustc cache-miss mock
+  * clippy: iterate map values directly in disk_mappings
+  * feat: stream .rmeta artifact notifications in client-side mode
+  * test: show client-side mode compile delivers rmeta notification
+  * feat: stream .rmeta artifact notifications on local cache miss
+  * test: show rustc miss deliver.rmeta notification
+  * feat: forward artifact notification to stderr before compile finish
+  * test: show how client mode deals with artifact notification
+  * feat: add `Response::ArtifactNotification`
+  * test: expose wrapper's stderr
+  * test: give each sccache_rustc test its own daemon port
+  * refactor: new `run_input_output` variant observing streams
+  * refactor: represent compile body as a stream of responses
+  * Only compile toolchain packager helper functions on supported platforms
+  * Package rust toolchain more selectively
+  * Calculate rustc outputs concurrently with other hashing tasks
+  * chore(deps): update rust crate tar to v0.4.45
+  * docs: SCCACHE_CACHE_MULTIARCH enables multi-arch caching
+  * tests: check multi-arch caching against each slice on macOS
+  * preprocessor cache: don't reuse single-pass multi-arch entries
+  * gcc, clang: preprocess multi-arch compilations once per -arch
+  * gcc, clang: don't distribute multi-arch compilations
+  * webdav: add SCCACHE_WEBDAV_DISABLE_CREATE_DIR option
+  * Fix preprocessor cache include validation
+  * Revert "Add cache hit variant for direct mode"
+  * Revert "Wire the variant into actual generate_hash_key"
+  * Revert "Add primitive printing for direct cache hit"
+  * Revert "Rename to DirectCacheType"
+  * Revert "Change match to if"
+  * Change match to if
+  * Rename to DirectCacheType
+  * Add primitive printing for direct cache hit
+  * Wire the variant into actual generate_hash_key
+  * Add cache hit variant for direct mode
+
+-------------------------------------------------------------------
 Sat Nov 14 02:11:04 UTC 2026 - William Brown <william.brown@suse.com>
 
 - Bug 1290218 - CVE-2026-123612 - rustls: writer() before sending the ech_required alert, the authenticated public_name server receives data intended for the inner client
