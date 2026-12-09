@@ -24,7 +24,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-httpx2
-Version:        2.16.2
+Version:        2.18.1
 Release:        0
 Summary:        The next generation HTTP client
 License:        BSD-3-Clause
@@ -33,7 +33,7 @@ Source:         https://github.com/pydantic/httpx2/archive/refs/tags/v%{version}
 BuildRequires:  %{python_module hatch-fancy-pypi-readme}
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module uv-dynamic-versioning >= 0.8.0}
+BuildRequires:  %{python_module uv-dynamic-versioning >= 0.14.1}
 BuildRequires:  python-rpm-macros
 # SECTION test requirements
 BuildRequires:  %{python_module pytest >= 8.3}
@@ -67,7 +67,7 @@ Requires:       python-httpcore2 == %{version}
 Requires:       python-idna >= 3.18
 Requires:       python-truststore >= 0.10
 Suggests:       python-brotli >= 1.2
-Suggests:       python-click >= 8.0.0
+Suggests:       python-click >= 8.4.2
 Suggests:       python-pygments >= 2.0.0
 Suggests:       python-rich >= 10
 Suggests:       python-h2 >= 3
