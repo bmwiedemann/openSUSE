@@ -374,4 +374,12 @@ warnings, 0 badness; %check imports under python3.13 and python3.14.</comment>
     <comment>Update python-comfyui-frontend-package to 1.61.15: agent badge, node placement, download progress fixes.</comment>
     <requestid>1403498</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>8397ca50079e6eff7bc08371175b7de6</srcmd5>
+    <version>1.61.17</version>
+    <time>1796841402</time>
+    <user>anag_factory</user>
+    <comment>Update to version 1.61.17</comment>
+    <requestid>1404232</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec  8 20:46:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.61.17 (crosses 1.61.16; backport fixes on
+  core/1.61, all agent):
+  * Agent: stop reopening the panel by itself once the user
+    closes it or declines; default China users to the Fast
+    model option
+  * Subgraph IO panels re-measured after a renderer switch;
+    Autogrow link simplification round 2
+  * Model downloads keep the size and exact progress
+  * Queue shows a cancelled job as Cancelled, not Failed;
+    each graph serialization mismatch reported once, tagged
+    with its kind
+  * Vendored DOMPurify unchanged at 3.4.17; setup.py
+    byte-identical, so still no RPM Requires
+
+-------------------------------------------------------------------
 Mon Dec  7 03:00:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.61.15 (backport fixes on core/1.61, all agent):
