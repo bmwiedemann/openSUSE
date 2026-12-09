@@ -1,0 +1,20 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Link directly against libgee-0.8
+References: https://bugs.opensuse.org/
+
+libutil uses gee-0.8 symbols (e.g. gee_map_map_iterator). Under GNU ld's
+--no-copy-dt-needed-entries default, linking ibus-engine-skk and
+ibus-setup-skk fails with "error adding symbols: DSO missing from command line".
+Add gee-0.8 to PKG_CHECK_MODULES(LIBSKK) so -lgee-0.8 is included in LIBSKK_LIBS.
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -61,7 +61,7 @@ PKG_CHECK_MODULES(IBUS, [ibus-1.0 >= 1.5.11], ,
+   AC_MSG_ERROR([can't find ibus]))
+
+ # check libskk
+-PKG_CHECK_MODULES(LIBSKK, [libskk >= 1.0.2], ,
++PKG_CHECK_MODULES(LIBSKK, [libskk >= 1.0.2 gee-0.8], ,
+   AC_MSG_ERROR([can't find libskk]))
+
+ # check gtk+

@@ -25,9 +25,12 @@ Group:          System/I18n/Japanese
 URL:            https://github.com/ueno/ibus-skk
 Source0:        https://github.com/ueno/ibus-skk/releases/download/ibus-skk-%{version}/ibus-skk-%{version}.tar.xz
 Patch1:         ibus-skk-gcc14-fix.patch
+# PATCH-FIX-UPSTREAM ibus-skk-link-libgee.patch dimstar@opensuse.org -- Link directly against libgee-0.8
+Patch2:         ibus-skk-link-libgee.patch
 BuildRequires:  gnome-common
 BuildRequires:  intltool
 BuildRequires:  pkg-config
+BuildRequires:  pkgconfig(gee-0.8)
 BuildRequires:  pkgconfig(gtk+-3.0)
 BuildRequires:  pkgconfig(ibus-1.0)
 BuildRequires:  pkgconfig(libskk)
