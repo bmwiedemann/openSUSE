@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Mon Dec 07 18:20:56 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796658337.96101aa:
+  * fix: apply only QEMU hardware profiles the machine can honour
+  * build(deps): Drop the unused libpng build requirement
+  * ci: Upload coverage to Codecov only in the upstream repository
+  * feat: add predefined QEMU hardware profiles support
+  * refactor(consoles): Use hash instead of elsif-chain
+  * feat(consoles): add ustreamer version 11 frame format
+
+-------------------------------------------------------------------
 Thu Nov 26 15:24:00 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1795706630.8b57692:
