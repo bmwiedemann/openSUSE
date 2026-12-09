@@ -218,4 +218,12 @@
     <comment></comment>
     <requestid>1359638</requestid>
   </revision>
+  <revision rev="28" vrev="3">
+    <srcmd5>c839937ad9f2e1c6b89b4d37ed3f7175</srcmd5>
+    <version>2.1.1</version>
+    <time>1796841480</time>
+    <user>anag_factory</user>
+    <comment>Touch Makefile.in in %prep to prevent timestamp skew invoking automake-1.18. (forwarded request 1404010 from dimstar)</comment>
+    <requestid>1404307</requestid>
+  </revision>
 </revisionlist>

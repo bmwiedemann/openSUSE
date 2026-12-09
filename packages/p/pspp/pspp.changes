@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 16:17:12 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Touch Makefile.in in %prep to prevent timestamp skew invoking automake-1.18.
+
+-------------------------------------------------------------------
 Mon Jun 15 17:05:16 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - fix build with gcc15 boo#1268308, add pspp-2.1.1-fix-gcc15.patch
@@ -158,7 +163,7 @@ Sat Jul 22 08:41:49 UTC 2023 - Klaus Kämpf <kkaempf@suse.com>
 -------------------------------------------------------------------
 Thu Apr 28 18:59:04 UTC 2022 - Dirk Müller <dmueller@suse.com>
 
-- use https:// for Source urls 
+- use https:// for Source urls
 
 -------------------------------------------------------------------
 Mon May 17 08:34:09 UTC 2021 - Dominique Leuenberger <dimstar@opensuse.org>
@@ -181,12 +186,12 @@ Sun Sep  6 10:27:00 UTC 2020 - opensuse.lietuviu.kalba@gmail.com
 Thu Aug 20 19:31:33 UTC 2020 - opensuse.lietuviu.kalba@gmail.com
 
 - Update to PSPP 1.4.0:
-  * The file pspp-mode.el (the pspp-mode for Emacs) is no longer 
-    distributed with PSPP.  Instead, it can be installed directly 
-    in emacs and is available from 
+  * The file pspp-mode.el (the pspp-mode for Emacs) is no longer
+    distributed with PSPP.  Instead, it can be installed directly
+    in emacs and is available from
     https://elpa.gnu.org/packages/pspp-mode.html
-  * The Find dialog box, when searching for numeric values, will 
-    match only to the precision of the variable's print format.  
+  * The Find dialog box, when searching for numeric values, will
+    match only to the precision of the variable's print format.
     This avoids behaviour which is suprising to some users.
   * PSPP now supports the SPSS viewer (.spv) format that SPSS 16 and
     later use to save the contents of its output editor:
@@ -197,34 +202,34 @@ Thu Aug 20 19:31:33 UTC 2020 - opensuse.lietuviu.kalba@gmail.com
         The encrypted viewer file format is unacceptably insecure, so
         to discourage its use PSPP and PSPPIRE do not directly read or
         write this format.
-  * A bug where the Data|Select Cases|Random Sample menu would 
+  * A bug where the Data|Select Cases|Random Sample menu would
     generate invalid syntax has been fixed.
   * FREQUENCIES will emit a warning if one or more weight values are missing.
   * Plain text output is no longer divided into pages, since it is
     now rarely printed on paper.
   * pspp-convert improvements:
-      - New "-a", "-l", "--password-list" options to search for an 
+      - New "-a", "-l", "--password-list" options to search for an
         encrypted file's password.
       - New "--keep" and "--drop" options to output only selected
         variables.
-      - New "--recode", "--no-var-name", "--labels", "--print-formats", 
-        "--decimal", "--delimiter", and "--qualifier" options to 
+      - New "--recode", "--no-var-name", "--labels", "--print-formats",
+        "--decimal", "--delimiter", and "--qualifier" options to
         control CSV output.
   * Improvements to SAVE DATA COLLECTION support for MDD files.
   * Bug fix for CVE-2018-20230.
-  * The /RENAME subcommand in SAVE TRANSLATE et al. has been extended 
+  * The /RENAME subcommand in SAVE TRANSLATE et al. has been extended
     to support the syntax also accepted by other software.
-  * The EXAMINE command will now perform the Shapiro-Wilk test when 
+  * The EXAMINE command will now perform the Shapiro-Wilk test when
     one or more plots are requested.
   * The REGRESSION command now supports the /STATISTICS=TOL option which
     outputs tolerance and variance inflation factor metrics for the data.
-  * The QUICK CLUSTER command now supports the /SAVE option which 
-    can be used to save the cases' cluster membership and/or their 
+  * The QUICK CLUSTER command now supports the /SAVE option which
+    can be used to save the cases' cluster membership and/or their
     distance from the cluster centre to the active file.
   * The MEANS command has been re-implemented.
   * The GUI now has a sub-dialog for post-hoc tests of the oneway anova test.
-  * GRAPH: Categorical barcharts displaying percentages now show 
-    the sub-category as a percentage of the primary category 
+  * GRAPH: Categorical barcharts displaying percentages now show
+    the sub-category as a percentage of the primary category
     instead of the total.
   * The Syntax Window now has a Find function to perform simple text searching.
   * AUTORECODE:
@@ -251,7 +256,7 @@ Sat Jul  4 11:30:18 UTC 2020 - opensuse.lietuviu.kalba@gmail.com
 Mon Jun  8 06:44:01 UTC 2020 - opensuse.lietuviu.kalba@gmail.com
 
 - Add option -fcommon as a workaround for compilation with GCC10.
-- Don't try delete /usr/share/info/dir which does not exist before 
+- Don't try delete /usr/share/info/dir which does not exist before
   compilation in openSUSE TW
 
 -------------------------------------------------------------------
@@ -262,7 +267,7 @@ Fri Sep 13 18:46:16 CEST 2019 - Matej Cepl <mcepl@suse.com>
 -------------------------------------------------------------------
 Thu Feb 28 14:35:20 UTC 2019 - opensuse.lietuviu.kalba@gmail.com
 
-- Add upstream patch CVE-2019-9211.patch to fix CVE-2019-9211 
+- Add upstream patch CVE-2019-9211.patch to fix CVE-2019-9211
   (boo#1127343).
 
 -------------------------------------------------------------------
@@ -279,9 +284,9 @@ Fri Jan  4 13:54:30 UTC 2019 - Jan Engelhardt <jengelh@inai.de>
 -------------------------------------------------------------------
 Thu Jan  3 15:07:54 UTC 2019 - opensuse.lietuviu.kalba@gmail.com
 
-- Add upstream patch CVE-2018-20230.patch to fix CVE-2018-20230 
+- Add upstream patch CVE-2018-20230.patch to fix CVE-2018-20230
   (bnc#1120061).
-- Add upstream patch avoid_old_Texinfo_4.13.patch to avoid 
+- Add upstream patch avoid_old_Texinfo_4.13.patch to avoid
   compiling with old Texinfo 4.13.
 
 -------------------------------------------------------------------
@@ -306,14 +311,14 @@ Mon Sep 11 19:39:03 UTC 2017 - jengelh@inai.de
 -------------------------------------------------------------------
 Tue Sep  5 04:57:00 UTC 2017 - opensuse.lietuviu.kalba@gmail.com
 
-- Removing ncurses dependency, because since 0.11.0 version, 
+- Removing ncurses dependency, because since 0.11.0 version,
   the ncurses library is no longer required or used.
 
 -------------------------------------------------------------------
 Tue Aug 29 07:46:42 UTC 2017 - opensuse.lietuviu.kalba@gmail.com
 
 - Update to 1.0.1 version:
-  * Bug fixes, including fixes for CVE-2017-12958 (bnc#1054585), 
+  * Bug fixes, including fixes for CVE-2017-12958 (bnc#1054585),
     CVE-2017-12959 (bnc#1054588), CVE-2017-12960 (bnc#1054587), and
     CVE-2017-12961 (bnc#1054586).
   * Translation updates.
@@ -354,7 +359,7 @@ Sat Jul 29 19:17:10 UTC 2017 - opensuse.lietuviu.kalba@gmail.com
 
 - Add pspp-0001-sys-file-reader-Avoid-null-dereference-skipping-bad-.patch
   to fix NULL Pointer dereference in ll_insert (bnc#1046997, CVE-2017-10792).
-- Add pspp-0002-sys-file-reader-Fix-integer-overflows-in-parse_long_.patch 
+- Add pspp-0002-sys-file-reader-Fix-integer-overflows-in-parse_long_.patch
   to fix  Integer overflow in the hash_int library (bnc#1046998, CVE-2017-10791).
 
 -------------------------------------------------------------------
@@ -443,9 +448,9 @@ Tue Aug 18 17:40:52 UTC 2015 - opensuse.lietuviu.kalba@gmail.com
 
 -------------------------------------------------------------------
 Mon Nov  3 20:26:51 EET 2014 - embar@super.lt
-- Update to 0.8.4:  
+- Update to 0.8.4:
   * Bug fixes.
-  * More detailed changelog can be found here: 
+  * More detailed changelog can be found here:
     http://git.savannah.gnu.org/cgit/pspp.git/tree/NEWS
 
 -------------------------------------------------------------------
@@ -460,20 +465,20 @@ Sat Apr 26 16:42:09 EEST 2014 - embar@super.lt
    by the current FILTER settings.
  * PSPPIRE graphical user interface improvements.
  * System file related improvements.
- 
+
 -------------------------------------------------------------------
 Fri Apr 10 09:07:13 EEST 2014 - embar@super.lt
-- Update to 0.8.2.1. Detailed changelog can be found here: 
+- Update to 0.8.2.1. Detailed changelog can be found here:
   http://git.savannah.gnu.org/cgit/pspp.git/tree/NEWS
 
 -------------------------------------------------------------------
 Sun Jan 26 09:48:38 EET 2014 - embar@super.lt
-- Update to 0.8.2. Detailed changelog can be found here: 
+- Update to 0.8.2. Detailed changelog can be found here:
   http://git.savannah.gnu.org/cgit/pspp.git/tree/NEWS
 
 -------------------------------------------------------------------
 Thu Aug  1 10:17:24 EEST 2013 - embar@super.lt
-- Update to 0.8.0. Detailed changelog can be found here: 
+- Update to 0.8.0. Detailed changelog can be found here:
   http://git.savannah.gnu.org/cgit/pspp.git/tree/NEWS
 
 -------------------------------------------------------------------

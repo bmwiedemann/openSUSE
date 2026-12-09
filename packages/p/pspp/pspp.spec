@@ -101,7 +101,7 @@ Requires:       libxml2-devel
 Requires:       pango-devel
 Requires:       postgresql-devel
 Requires:       zlib-devel
-%if 0%{?suse_version} 
+%if 0%{?suse_version}
 Requires:       xz-devel
 %endif
 Recommends:     %{name}-devel-doc = %{version}
@@ -141,6 +141,8 @@ This subpackage contains development documentation for PSPP.
 
 %prep
 %autosetup -p1
+# Avoid timestamp skew triggering regeneration with missing automake-1.18
+touch Makefile.in
 
 %build
 export SUSE_ASNEEDED=0
@@ -149,7 +151,7 @@ export CFLAGS="%{optflags} -fgnu89-inline -fcommon"
              --disable-relocatable --disable-static --disable-rpath \
              --without-libreadline-prefix
 
-%if 0%{?suse_version} >= 1500 
+%if 0%{?suse_version} >= 1500
 %make_build
 %else
 make
@@ -168,7 +170,7 @@ mv ./doc/pspp.html/ ./doc/pspp-dev.html/ %{buildroot}%{_datadir}/doc/pspp/
 rm -f %{buildroot}/%{_datadir}/doc/pspp/pspp.xml
 # screenshots directory contains *.png, *.eps and *.grab, but only *.png is sufficient
 rm -f %{buildroot}/%{_datadir}/doc/pspp/pspp.html/pspp-figures/*.{eps,grab}
-# don't need pspp-figures directory because 
+# don't need pspp-figures directory because
 # * sps, html tables are already incorporated in html documentation
 # * texi, txt, spv tables are redundant
 # * png has very bad quality
@@ -249,7 +251,7 @@ fi
 %{_datadir}/mime/packages/org.gnu.pspp.xml
 %{_datadir}/applications/org.gnu.pspp.desktop
 %{_datadir}/appdata/org.gnu.pspp.metainfo.xml
-%if 0%{?mandriva_version} 
+%if 0%{?mandriva_version}
 %doc %{_mandir}/man1/pspp.1.xz
 %doc %{_mandir}/man1/psppire.1.xz
 %doc %{_mandir}/man1/pspp-convert.1.xz
