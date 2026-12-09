@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Wed Dec  9 15:15:08 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to version 3.6.1
+  * Updated the host CLI User-Agent to `1.0.0`.
+  * Refreshed the bundled OpenAPI metadata to snapshot `8139b8f`,
+    adding 31 APIs and removing 1 across the bundled products.
+- from version 3.6.0
+  * Added `--action allow` to `aliyun configure safety-policy add`,
+    including in-place updates for an existing pattern; `forbid`
+    remains an alias for `confirm` and the first-match ordering
+    is unchanged.
+  * Fixed safety-policy to match on the user-supplied product name
+    so that, under `--force`, locally unlisted products are no longer
+    blocked incorrectly.
+  * Added `aliyun extension update` and unified update checks with
+    `aliyun upgrade --check`; extensions now update explicitly instead
+    of the previous silent `cliext` upgrade.
+  * Fixed OpenAPI V4 signing: the product code is normalized for case
+    and large camelCase commands are supported; query parameters in ROA
+    routes are only split when V4 signing applies.
+  * Hardened legacy API calls by rejecting lossy detached negative values,
+    and surfaced `AccessDeniedDetail` details for AI-mode v1 errors.
+  * Unified default kebab-case connection (5s) and read (10s) timeouts,
+    while keeping SSE requests exempt from the overall read deadline.
+  * Honored `--version` together with `--force` for RESTful two-argument
+    commands.
+  * Refreshed the bundled OpenAPI metadata to snapshot `fa71c1e4`,
+    adding 474 APIs. IMM commands continue to default to `2020-09-30`
+    in both command styles.
+  * Corrected parameter examples in the bundled metadata so that help
+    renders for six commands across alidns, domain, eflo-controller,
+    and emr-serverless-spark.
+  * CI: each cloud integration job now uses its own private temporary
+    OSS bucket.
+
+-------------------------------------------------------------------
 Thu Nov 26 09:27:03 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
 
 - Update to version 3.5.4
