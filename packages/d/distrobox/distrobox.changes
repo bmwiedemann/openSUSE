@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec  1 10:29:10 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add init-no-force-GNU-man.patch, which makes distribox-init not
+  to force GNU man on zypper images shipping mandoc. If there is
+  mandoc (or any other package providing `man`) in the image,
+  don’t override it with GNU/man. (gh#89luca89/distrobox!2270)
+
+-------------------------------------------------------------------
 Wed Nov 25 13:21:19 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Own %{_datadir}/zsh directory, as glib2 no longer provides it.

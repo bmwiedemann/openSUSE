@@ -27,6 +27,9 @@ Source1:        distrobox.conf
 Patch1:         0001-add-newline-when-appending-tty-group-via-printf-bsc-.patch
 # PATCH-FIX-UPSTREAM 892f93baaa066ea36b31b2f721332ca49c9e5ad7.patch -- fix: flags for read-only and recursive slave mount
 Patch2:         %{url}/commit/892f93baaa066ea36b31b2f721332ca49c9e5ad7.patch
+# PATCH-FIX-UPSTREAM init-no-force-GNU-man.patch gh#89luca89/distrobox!2270 mcepl@suse.com
+# don't force GNU/man on unsuspecting zypper users
+Patch3:         init-no-force-GNU-man.patch
 Requires:       %{_bindir}/basename
 Requires:       %{_bindir}/find
 Requires:       %{_bindir}/grep
@@ -43,6 +46,7 @@ Recommends:     flatpak
 Suggests:       podman
 BuildRequires:  ImageMagick
 BuildRequires:  hicolor-icon-theme
+BuildRequires:  zsh
 BuildArch:      noarch
 
 %description

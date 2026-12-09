@@ -1,0 +1,42 @@
+From ff596a2f5a27994ef55c77bb05bd365eff2ad0a9 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Mat=C4=9Bj=20Cepl?= <mcepl@cepl.eu>
+Date: Sun, 22 Nov 2026 00:06:29 +0100
+Subject: [PATCH] init: do not force GNU man on zypper images shipping mandoc
+
+setup_zypper() always added the "man" package to the dependency
+list and looked it up with "zypper se --match-exact", so zypper
+was asked to install GNU man explicitly. openSUSE's mandoc
+package both provides and conflicts with "man", so on images
+that ship mandoc instead of GNU man the transaction failed with
+a solver conflict (exit 4) and container setup aborted.
+
+Drop "man" from the dependency list when a man command is
+already available or something in the RPM database already
+provides "man". This keeps mandoc (or any other provider) in
+place, while images without a man page viewer still get GNU man
+as before.
+
+Fixes: https://github.com/89luca89/distrobox/issues/2023
+---
+ distrobox-init |    8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+Index: distrobox-1.8.2.5/distrobox-init
+===================================================================
+--- distrobox-1.8.2.5.orig/distrobox-init	2026-11-22 01:04:26.720725534 +0100
++++ distrobox-1.8.2.5/distrobox-init	2026-11-22 01:08:09.679894914 +0100
+@@ -1708,6 +1708,14 @@
+ 		libvulkan_intel
+ 		libvulkan_radeon
+ 	"
++
++	# If the image already ships a man page viewer (e.g. mandoc, which
++	# provides and conflicts with "man"), do not force GNU man on it.
++	if command -v man > /dev/null 2>&1 || rpm -q --whatprovides man > /dev/null 2>&1; then
++		# shellcheck disable=SC2086
++		deps="$(printf '%s\n' ${deps} | grep -v -x -e 'man')"
++	fi
++
+ 	# Mark gpg errors (exit code 106) as non-fatal, but don't pull anything from unverified repos
+ 	# shellcheck disable=SC2086,SC2046
+ 	zypper -n install -y $(zypper -n -q se --match-exact ${deps} | grep -e 'package$' | cut -d'|' -f2) || [ ${?} = 106 ]
