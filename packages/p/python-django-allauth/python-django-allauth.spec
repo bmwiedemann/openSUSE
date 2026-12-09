@@ -19,7 +19,7 @@
 %global asgiref_min_version 3.8.1
 %global django_min_version 4.2.16
 %global fido2_min_version 1.1.2
-%global oauthlib_min_version 3.3.0
+%global oauthlib_min_version 4.0.1
 %global pillow_min_version 9.0
 %global pyjwt_min_version 2.0
 %global python3_openid_min_version 3.0.8
@@ -38,7 +38,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-django-allauth
-Version:        65.19.4
+Version:        65.23.1
 Release:        0
 Summary:        Django authentication, registration, account management
 License:        MIT
@@ -122,7 +122,7 @@ Requires:       python-python3-openid >= %{python3_openid_min_version}
 Python extra dependency `openid` for python-django-allauth.
 
 %package saml
-Summary:        Django allauth - Saml provider
+Summary:        Django allauth - SAML provider
 Requires:       %{name} = %{version}-%{release}
 Requires:       python-python3-saml >= %{python3_saml_min_version}
 

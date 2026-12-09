@@ -1,4 +1,124 @@
 -------------------------------------------------------------------
+Wed Dec  9 12:24:08 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 65.23.1:
+  * socialaccount: An ID token without a kid or alg header
+    resulted in a server error instead of being rejected as
+    invalid.
+  * socialaccount: An interrupted session while saving OAuth
+    state now returns a bad request response.
+  * IdP: HTTP localhost redirect URIs registered without a port,
+    including via CIMD, now accept dynamically assigned ports in
+    authorization code flows using S256 PKCE.  Explicitly
+    registered HTTP loopback post-logout redirect URIs now
+    require a matching port.
+  * IdP: Added missing CSRF protection to the OIDC device
+    confirmation view. Thanks to Dickson Wu for reporting.
+  * IdP: The IdP now rejects newly issued authorization codes,
+    access tokens, and refresh tokens after the user's password
+    is changed or reset. Resource servers that validate JWT
+    access tokens locally can still accept those tokens until
+    they expire. Thanks to Dickson Wu for reporting.
+  * usersessions: Added a management command (clear_usersessions)
+    for removing expired user sessions.
+  * usersessions: Tracking session activity now requires fewer
+    database queries.
+  * socialaccount: The OpenID Connect provider now supports back-
+    channel and RP-initiated logout.
+  * IdP: Server metadata now advertises CIMD support when
+    enabled.
+  * IdP: Supported scopes, authorization defaults, CIMD defaults,
+    and DCR defaults can now be configured using
+    IDP_OIDC_SCOPE_CHOICES, IDP_OIDC_DEFAULT_SCOPES,
+    IDP_OIDC_CIMD_DEFAULT_SCOPES, and
+    IDP_OIDC_DCR_DEFAULT_SCOPES.
+  * IdP: A private key's PEM is now parsed once per process
+    instead of for every token signed and every JWKS request.
+    Parsing validates the RSA key, which is computationally
+    expensive.
+  * Headless: Sending a JSON payload nested more deeply than
+    Python's recursion limit to the headless endpoints resulted
+    in a server error.
+  * Fixed rate limiting for IPv4-mapped IPv6 addresses, which
+    could allow denial of service in affected dual-stack
+    deployments. Thanks to Nathan Cross for reporting.
+  * IdP: To mitigate SSRF risks, CIMD client metadata URLs are
+    now restricted to hostnames listed in
+    IDP_OIDC_CIMD_ALLOWED_HOSTS. The allowlist is empty by
+    default. Thanks to @b23r0 for reporting.
+  * IdP: Previously, omitting the scope parameter during
+    authorization for clients without configured default scopes
+    could result in tokens without any scopes. This non-standard
+    behavior has been fixed: IDP_OIDC_DEFAULT_SCOPES is now used.
+  * IdP: DCR and CIMD now assign all server supported scopes when
+    the scope metadata field is omitted, rather than assigning
+    only openid (see IDP_OIDC_DCR_DEFAULT_SCOPES and
+    IDP_OIDC_CIMD_DEFAULT_SCOPES).
+  * IdP: See the security notice with respect to
+    IDP_OIDC_CIMD_ALLOWED_HOSTS above.
+  * Python 3.15 is officially supported now.
+  * Email verification claims from providers returning non-
+    standard string values are now parsed strictly. Previously,
+    "false" could enable account takeover when the non-default
+    SOCIALACCOUNT_EMAIL_AUTHENTICATION setting was enabled.
+  * Reauthentication is now possible using a login code sent to a
+    verified email address or phone number.
+  * The available reauthentication methods can now be configured
+    using ACCOUNT_REAUTHENTICATION_METHODS.
+  * There is a new setting ACCOUNT_SIGNUP_ENABLED (default: True)
+    to enable or disable signup.
+  * New provider: Recharge.
+  * IdP: Authorization codes are now stored in the database
+    instead of the cache.
+  * Headless: Honor USERSESSIONS_TRACK_ACTIVITY for authenticated
+    app requests, the Django REST framework and Django Ninja
+    integrations, and JWT refreshes. Stateless JWT access token
+    validation continues to skip activity tracking.
+  * Headless: The Django REST framework and Django Ninja
+    authentication classes can now be configured to allow or
+    reject anonymous users and invalid session tokens.
+  * Headless: Custom response metadata can now be added using the
+    new populate_response_meta() adapter method.
+  * Headless: The OpenAPI specification now reflects the
+    authentication schemes of the configured token strategy.
+  * Apple: Identity data from the unsigned callback payload is no
+    longer trusted, preventing forged verified email addresses
+    and account takeover. Thanks to Irregular (@Tomer-PL) for
+    reporting.
+  * MFA: The recovery code view now prevents HTTP caching of
+    recovery codes.
+  * IdP: Authorization codes are now redeemed atomically. As per
+    RFC 6749, Section 10.5, reusing a code also revokes access
+    and refresh tokens issued from the same authorization grant.
+  * IdP: Silent authorization now only considers consent granted
+    to the requesting client.
+  * IdP: Token revocation is now restricted to tokens issued to
+    the authenticated client. Revoking a refresh token also
+    revokes access tokens issued from the same authorization
+    grant.
+  * IdP: PKCE now only accepts the advertised S256 challenge
+    method.
+  * Previously, reauthentication checks were skipped when no
+    reauthentication method was available, for example for
+    social-only accounts without a password. Access is now denied
+    instead.
+  * Setting a password (e.g. using a social-only account that has
+    no usable password) now requires reauthentication when
+    ACCOUNT_REAUTHENTICATION_REQUIRED is enabled.
+  * MFA: Fixed a remaining passwordless WebAuthn login path that
+    did not enforce user verification.
+  * MFA: With a nonzero MFA_TOTP_TOLERANCE, a used TOTP code
+    could briefly be reused within its tolerance window. Thanks
+    to Zachary Satterly for reporting.
+
+-------------------------------------------------------------------
+Mon Nov  9 10:28:28 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Update to version 65.21.1
+  * See packaged ChangeLog.rst or
+    https://codeberg.org/allauth/django-allauth/src/tag/65.21.1/ChangeLog.rst
+
+-------------------------------------------------------------------
 Sat Sep 26 17:42:18 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 65.19.4 (bsc#1282668, CVE-2026-97764):

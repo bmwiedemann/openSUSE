@@ -366,4 +366,41 @@
     demonstrated, the limits could be substantially exceeded</comment>
     <requestid>1380824</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>036627c931dfa1f2a0202258bc262387</srcmd5>
+    <version>65.23.1</version>
+    <time>1796841522</time>
+    <user>anag_factory</user>
+    <comment>- update to 65.23.1:
+  * socialaccount: An ID token without a kid or alg header
+    resulted in a server error instead of being rejected as
+    invalid.
+  * socialaccount: An interrupted session while saving OAuth
+    state now returns a bad request response.
+  * IdP: HTTP localhost redirect URIs registered without a port,
+    including via CIMD, now accept dynamically assigned ports in
+    authorization code flows using S256 PKCE.  Explicitly
+    registered HTTP loopback post-logout redirect URIs now
+    require a matching port.
+  * IdP: Added missing CSRF protection to the OIDC device
+    confirmation view. Thanks to Dickson Wu for reporting.
+  * IdP: The IdP now rejects newly issued authorization codes,
+    access tokens, and refresh tokens after the user's password
+    is changed or reset. Resource servers that validate JWT
+    access tokens locally can still accept those tokens until
+    they expire. Thanks to Dickson Wu for reporting.
+  * usersessions: Added a management command (clear_usersessions)
+    for removing expired user sessions.
+  * usersessions: Tracking session activity now requires fewer
+    database queries.
+  * socialaccount: The OpenID Connect provider now supports back-
+    channel and RP-initiated logout.
+  * IdP: Server metadata now advertises CIMD support when
+    enabled.
+  * IdP: Supported scopes, authorization defaults, CIMD defaults,
+    and DCR defaults can now be configured using
+    IDP_OIDC_SCOPE_CHOICES, IDP_OIDC_DEFAULT_SCOPES,
+    IDP_OIDC_CIMD_DEFAULT_SCOPES, and</comment>
+    <requestid>1404378</requestid>
+  </revision>
 </revisionlist>
