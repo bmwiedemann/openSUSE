@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 09 07:11:22 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 0.27.2:
+  * fix(deps): update serde_json to 1.0.157 (#196).
+
+-------------------------------------------------------------------
 Sun Dec 06 07:17:18 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 0.27.1:
