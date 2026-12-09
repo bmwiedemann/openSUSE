@@ -1494,4 +1494,12 @@ New Features:
     <comment>[bsc#1288783], CVE-2026-116149</comment>
     <requestid>1396319</requestid>
   </revision>
+  <revision rev="115" vrev="1">
+    <srcmd5>ef815b7c6112ae584ff8551b2c8eb7db</srcmd5>
+    <version>1.3.50</version>
+    <time>1796841248</time>
+    <user>anag_factory</user>
+    <comment>[bsc#1268125], [bsc#1288783], CVE-2026-116149, CVE-2026-46523</comment>
+    <requestid>1403648</requestid>
+  </revision>
 </revisionlist>

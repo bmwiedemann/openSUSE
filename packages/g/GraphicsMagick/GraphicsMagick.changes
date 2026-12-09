@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Mon Dec  7 13:30:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to version 1.3.50:
+  * Security and bugfix release.
+  * Bzip blob reader: quit after one error report on the stream
+    [CVE-2026-116149, bsc#1288783].
+  * MSL: remove MSL coder module and MSL: input prefix; MSL
+    scripts are now executed via conjure [CVE-2026-46523,
+    bsc#1268125].
+  * MVG: fixes to DrawDashPolygon() and macro expansion.
+  * SVG: quote attributes to prevent MVG injection.
+  * PCL: guard against arithmetic overflow in line sizing.
+  * PNM: protect against thousands of short comment lines.
+  * SetImage/SetImageEx: do not ignore error status.
+  * Resource limits: add support for profiles limit.
+  * PDF writer: include time zone offset in timestamps.
+  * WMF: fix progress monitor registration and callback.
+- Drop patches fixed upstream:
+  * GraphicsMagick-CVE-2026-46523.patch
+  * GraphicsMagick-CVE-2026-116149.patch
+- Refresh GraphicsMagick-disable-insecure-coders.patch.
+
+-------------------------------------------------------------------
 Mon Nov  9 11:44:14 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - added patches

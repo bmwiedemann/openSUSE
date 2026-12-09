@@ -24,7 +24,7 @@
 %define pp_so_ver       12
 %define wand_so_ver     2
 Name:           GraphicsMagick
-Version:        1.3.49
+Version:        1.3.50
 Release:        0
 Summary:        Viewer and Converter for Images
 License:        MIT
@@ -32,10 +32,6 @@ URL:            http://www.GraphicsMagick.org/
 Source:         https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/%{version}/%{name}-%{version}.tar.xz
 Patch0:         GraphicsMagick-perl-linkage.patch
 Patch1:         GraphicsMagick-disable-insecure-coders.patch
-# CVE-2026-46523: heap-use-after-free via a crafted MSL image [bsc#1268125]
-Patch8:         GraphicsMagick-CVE-2026-46523.patch
-# CVE-2026-116149: Memory corruption via crafted bzip2 compressed images [bsc#1288783]
-Patch9:         GraphicsMagick-CVE-2026-116149.patch
 BuildRequires:  cups-client
 BuildRequires:  dcraw
 BuildRequires:  gcc-c++
@@ -188,8 +184,7 @@ may be used to create animated or transparent .gifs, to composite
 images, and to create thumbnail images.
 
 %prep
-%setup -q
-%autopatch -p1
+%autosetup -p1
 
 %build
 # This shouldn't be there yet.
@@ -277,12 +272,9 @@ rm -r t/ps
 # perl t/write.t
 %make_build test
 
-%post -n libGraphicsMagick-Q%{quant}-%{so_ver} -p /sbin/ldconfig
-%postun -n libGraphicsMagick-Q%{quant}-%{so_ver} -p /sbin/ldconfig
-%post -n libGraphicsMagickWand-Q%{quant}-%{wand_so_ver} -p /sbin/ldconfig
-%postun -n libGraphicsMagickWand-Q%{quant}-%{wand_so_ver} -p /sbin/ldconfig
-%post -n libGraphicsMagick++-Q%{quant}-%{pp_so_ver} -p /sbin/ldconfig
-%postun -n libGraphicsMagick++-Q%{quant}-%{pp_so_ver} -p /sbin/ldconfig
+%ldconfig_scriptlets -n libGraphicsMagick-Q%{quant}-%{so_ver}
+%ldconfig_scriptlets -n libGraphicsMagickWand-Q%{quant}-%{wand_so_ver}
+%ldconfig_scriptlets -n libGraphicsMagick++-Q%{quant}-%{pp_so_ver}
 
 %files
 %docdir %{_defaultdocdir}/%{name}
