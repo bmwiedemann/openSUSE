@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec  9 10:14:54 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 4.34
+  * Fix the "SelectedGroups to GAP" menu entry, which raised an
+    error because `last` is read-only since GAP 4.11.
+  * Fix text containing '@', e.g. entered into a dialog, arriving
+    mangled in GAP.
+  * Avoid a warning about InstallValue when loading in GAP >= 4.15.
+  * Fix XGAP opening its window but not starting GAP with GAP >=
+    4.13, which no longer has `bin/<arch>/gap`.
+- Delete gcc14.patch (obsolete)
+
+-------------------------------------------------------------------
 Sun Sep 14 19:23:28 UTC 2025 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 4.33

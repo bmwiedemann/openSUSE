@@ -1,7 +1,7 @@
 #
 # spec file for package gap-xgap
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           gap-xgap
-Version:        4.33
+Version:        4.34
 Release:        0
 Summary:        GAP: Graphical user interface for GAP
 License:        GPL-2.0-or-later
@@ -25,7 +25,6 @@ Group:          Productivity/Scientific/Math
 URL:            https://gap-packages.github.io/xgap/
 #Git-Clone:     https://github.com/gap-packages/xgap
 Source:         https://github.com/gap-packages/xgap/releases/download/v%version/xgap-%version.tar.gz
-Patch1:         gcc14.patch
 BuildRequires:  c_compiler
 BuildRequires:  fdupes
 BuildRequires:  gap-devel
@@ -33,7 +32,7 @@ BuildRequires:  gap-rpm-devel
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xaw7)
 BuildRequires:  pkgconfig(xt)
-Requires:       gap-core >= 4.7
+Requires:       gap-core >= 4.11
 
 %description
 The XGAP package allows to use graphics in GAP.
