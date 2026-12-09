@@ -1,0 +1,22 @@
+-------------------------------------------------------------------
+Tue Dec  8 11:37:51 UTC 2026 - Victor Carvalho <victor.carvalho@suse.com>
+
+- Initial package, version 0.3.1
+  https://github.com/kubevirt/virt-template/releases/tag/v0.3.1
+  virt-template is the KubeVirt add-on providing VirtualMachineTemplate
+  resources. KubeVirt 1.10 deploys its API server and controller from
+  the 0.3 minor when the Template feature gate is on. Versioned package
+  (virt-template0.3), a fresh changelog next to virt-template0.2, so
+  that each KubeVirt minor's virt-template can be shipped side by side.
+  * apiserver subpackage: /usr/bin/virt-template-apiserver
+  * controller subpackage: /usr/bin/virt-template-controller
+  * tests subpackage: the compiled functional suite,
+    /usr/bin/virt-template-tests
+- Changes in 0.3.1 over 0.3.0, the release KubeVirt 1.10.0 pins:
+  * the controller releases its leader lease on shutdown
+  * the controller waits for each required CRD, not only its API group
+  * VirtualMachineSnapshotContents are never cached
+  * Go dependency updates: google.golang.org/grpc 1.83.2,
+    github.com/google/cel-go 0.30.0, golang.org/x/net 0.62.0,
+    golang.org/x/crypto 0.59.0
+- BuildRequires golang(API) >= 1.26, following upstream go.mod.
