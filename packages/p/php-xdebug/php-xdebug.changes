@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Fri Dec  4 20:22:25 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- Update to Xdebug 3.6.0alpha1
+  * Added support for PHP 8.6
+  * Fixed bug #2398: Add EOF marker/stanza to native path file mapper
+  * Fixed bug #1799: Inconsistent output of branch/path data when
+    running under Opcache
+  * Fixed bug #2267: Application slow when debugger is not listening on
+    Windows
+  * Fixed bug #2403: Reinit debugger for requests in FrankenPHP worker
+    mode
+  * Fixed bug #2435: Xdebug does not handle 'muiltiple_sessions' dbgp
+    feature correctly
+  * Fixed bug #2436: Potential crash when remembering on which lines
+    breakpoints can be set
+  * Fixed bug #2437: systemd private /tmp path reported is incorrect
+  * Drop support for PHP 8.0 and PHP 8.1
+  * Fixed bug #2387: Remove INI entries for changed and removed Xdebug
+    2 settings
+
+-------------------------------------------------------------------
 Mon Jun  8 18:50:27 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
 
 - Update to Xdebug 3.5.3

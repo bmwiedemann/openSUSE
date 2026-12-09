@@ -32,7 +32,7 @@ ExclusiveArch:  do-not-build
 
 Name:           %{php_name}-%{pkg_name}
 %if "%{flavor}" == "php8"
-Version:        3.5.3
+Version:        3.6.0~alpha1
 %else
 Version:        3.1.6
 %endif
@@ -41,7 +41,7 @@ Summary:        Extended PHP debugger
 License:        PHP-3.0
 Group:          Productivity/Networking/Web/Servers
 URL:            https://xdebug.org
-Source0:        https://xdebug.org/files/%{pkg_name}-3.5.3.tgz
+Source0:        https://xdebug.org/files/%{pkg_name}-3.6.0alpha1.tgz
 Source1:        https://xdebug.org/files/%{pkg_name}-3.1.6.tgz
 Source10:       php-%{pkg_name}-rpmlintrc
 BuildRequires:  %{php_name}-devel
@@ -71,7 +71,7 @@ Xdebug also provides:
 
 %prep
 %if "%{flavor}" == "php8"
-%setup -q -n %{pkg_name}-%{version}
+%setup -q -n %{pkg_name}-3.6.0alpha1
 %else
 %setup -q -n %{pkg_name}-%{version} -T -b 1
 %endif
