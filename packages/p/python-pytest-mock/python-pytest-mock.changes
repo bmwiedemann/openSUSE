@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Tue Dec  8 01:35:59 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 3.17.0:
+  * Report mock assertion failures once instead of chaining original mock
+    errors
+  * Stop showing misleading introspection on non-last-call mock assertion
+    failures, positional vs keyword autospec args, and empty sections
+  * Disable pytest introspection for assert_has_calls and assert_has_awaits,
+    keeping mock's own expected-vs-actual call listing
+  * Fix assert_has_calls raising ValueError when expected calls are plain
+    tuples
+  * Fix mocker.stop() stopping the wrong mock (e.g. create_autospec) and
+    undo most recent patch first when reusing the same object
+  * Fix misleading assert_has_awaits introspection and IndexError when
+    passing calls by keyword
+  * Clear spy_return_iter when a spied sync or async function raises
+  * Fix mocker.resetall() skipping mocks patched via mocker.patch.multiple()
+  * Reset spy_return and spy_exception in mocker.resetall() without touching
+    non-spy mocks
+  * Fix spies on classmethod, staticmethod, builtins, and classes after
+    mocker.resetall(side_effect=True)
+  * Fix duplicate_iterators=True for async functions spied with mocker.spy
+  * Use awaited arguments instead of latest call arguments in async mock
+    assertion introspection
+  * Apply mocker.resetall(return_value=True, side_effect=True) to
+    non-callable mocks
+  * Add SpyType for annotating mocker.spy results
+  * Drop support for EOL Python 3.9 and add support for Python 3.15
+  * Remove obsolete RuntimeError handling for stopping unstarted patchers
+
+-------------------------------------------------------------------
 Mon Sep 29 20:31:05 UTC 2025 - Dirk Müller <dmueller@suse.com>
 
 - update to 3.15.1:
