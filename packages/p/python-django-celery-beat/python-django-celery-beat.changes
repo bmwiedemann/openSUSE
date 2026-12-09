@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 12:51:10 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add django-celery-beat-celery-5.7.patch: Fix scheduler test for Celery 5.7+ heap rescheduling (upstream commit 3ea2888f).
+
+-------------------------------------------------------------------
 Wed Apr  1 10:08:42 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 2.9.0:

@@ -30,6 +30,8 @@ BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 # PATCH-FIX-UPSTREAM https://github.com/celery/django-celery-beat/pull/986 Allow pytest 9
 Patch0:         pytest9.patch
+# PATCH-FIX-UPSTREAM django-celery-beat-celery-5.7.patch gh#celery/django-celery-beat#1132 -- Fix scheduler test for Celery 5.7+ heap rescheduling
+Patch1:         django-celery-beat-celery-5.7.patch
 Requires:       python-Django >= 3.2
 Requires:       python-celery >= 5.2.3
 Requires:       python-cron-descriptor >= 1.2.32

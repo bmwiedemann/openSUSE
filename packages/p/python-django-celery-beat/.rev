@@ -101,4 +101,12 @@
   * Add PeriodicTaskInline to the schedule admin to showing tasks</comment>
     <requestid>1344087</requestid>
   </revision>
+  <revision rev="8" vrev="2">
+    <srcmd5>791a5fb4508c3eed3abc788e4415eead</srcmd5>
+    <version>2.9.0</version>
+    <time>1796841516</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404369</requestid>
+  </revision>
 </revisionlist>
