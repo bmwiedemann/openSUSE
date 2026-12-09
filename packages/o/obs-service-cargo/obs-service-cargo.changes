@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Tue Dec 08 11:55:35 UTC 2026 - Soc Virnyl Estela <uncomfyhalomacro@opensuse.org>
+
+- Update to version 7.4.0:
+  * chore: bump to v7.4.0
+  * tests: show errors in res via inspect
+  * Reapply "fix: vendor directory is automatically cleaned up it seems. might be a tempdir"
+  * Revert "fix: vendor directory is automatically cleaned up it seems. might be a tempdir"
+  * Revert "fix: this too is cleaned up after vendoring"
+  * fix: this too is cleaned up after vendoring
+  * chore: add warn. obs cargo cleans up the working directory and deletes it as it is TempDir with no `.keep`
+  * fix: set is_temporary to false. this is cleaned up in obs service cargo and not in libroast
+  * fix: ignore errors of tempdir being removed on drop
+  * cli: inspect the error here
+  * tests: pass --nocapture to show errors
+  * fix: no need to pass close()
+  * fix: vendor directory is automatically cleaned up it seems. might be a tempdir
+  * fix: add match_tag in tests
+  * chore: use description from workspace manifest
+  * disallow / as temp dir
+  * feat: support match-tag field
+  * chore: move dependencies to workspace manifest and update their versions
+
+-------------------------------------------------------------------
 Thu Dec  3 21:23:45 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Add Requires: zstd: cargo_vendor needs the zstd tool to read

@@ -22,7 +22,7 @@ License:        MPL-2.0
 Group:          Development/Tools/Building
 # Repository name subject to change
 URL:            https://github.com/openSUSE-Rust/%{name}
-Version:        7.3.0
+Version:        7.4.0
 Release:        0
 Source0:        %{name}-%{version}.tar.zst
 Source1:        vendor.tar.zst
@@ -32,8 +32,8 @@ BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(openssl)
 # Version with fixed vendor filterer
 Requires:       cargo-vendor-filterer >= 0.5.16
-Requires:       (cargo or rustup)
 Requires:       zstd
+Requires:       (cargo or rustup)
 # At 0.6.0, vendor was introduced so we obsolete versions before that
 Conflicts:      obs-service-cargo_vendor
 Obsoletes:      obs-service-cargo_vendor

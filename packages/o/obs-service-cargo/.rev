@@ -1294,4 +1294,31 @@ packages. This library is fasted, easier to maintain and easier for a user to co
     <comment>1</comment>
     <requestid>1402902</requestid>
   </revision>
+  <revision rev="53" vrev="1">
+    <srcmd5>266fab9664c1f210ad050d9edca03571</srcmd5>
+    <version>7.4.0</version>
+    <time>1796841337</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 7.4.0:
+  * chore: bump to v7.4.0
+  * tests: show errors in res via inspect
+  * Reapply &quot;fix: vendor directory is automatically cleaned up it seems. might be a tempdir&quot;
+  * Revert &quot;fix: vendor directory is automatically cleaned up it seems. might be a tempdir&quot;
+  * Revert &quot;fix: this too is cleaned up after vendoring&quot;
+  * fix: this too is cleaned up after vendoring
+  * chore: add warn. obs cargo cleans up the working directory and deletes it as it is TempDir with no `.keep`
+  * fix: set is_temporary to false. this is cleaned up in obs service cargo and not in libroast
+  * fix: ignore errors of tempdir being removed on drop
+  * cli: inspect the error here
+  * tests: pass --nocapture to show errors
+  * fix: no need to pass close()
+  * fix: vendor directory is automatically cleaned up it seems. might be a tempdir
+  * fix: add match_tag in tests
+  * chore: use description from workspace manifest
+  * disallow / as temp dir
+  * feat: support match-tag field
+  * chore: move dependencies to workspace manifest and update their versions
+</comment>
+    <requestid>1404161</requestid>
+  </revision>
 </revisionlist>
