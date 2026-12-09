@@ -15,10 +15,10 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-%define soname  0_50
+%define soname  %(printf %{version} | awk -F. '{print $1"_"$2}')
 %bcond_without check
 Name:           resvg
-Version:        0.50.0
+Version:        0.51.0
 Release:        0
 Summary:        SVG rendering library
 License:        Apache-2.0 OR MIT
