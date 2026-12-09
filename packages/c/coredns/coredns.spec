@@ -91,6 +91,10 @@ skiplist=(
     "TestRace"
     "TestSecondaryZoneNotify"
     "TestPeriodicWeightUpdate"
+%ifarch %{ix86} %{arm}
+    # dd-trace-go panics with unaligned 64-bit atomic operation on 32-bit
+    "TestStartup_Datadog"
+%endif
 )
 
 # Concatenate the array elements into a single regex string separated by pipes (|)

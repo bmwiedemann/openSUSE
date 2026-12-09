@@ -369,4 +369,12 @@ The regenerated vendor.tar.gz differs from the previous one only in grpc (go.mod
     <comment>1</comment>
     <requestid>1386938</requestid>
   </revision>
+  <revision rev="39" vrev="2">
+    <srcmd5>40a9f3b237690265bf87c302007d2105</srcmd5>
+    <version>1.15.0</version>
+    <time>1796841347</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404166</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 16:58:49 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Skip TestStartup_Datadog on 32-bit architectures (%{ix86}, %{arm}) due to unaligned 64-bit atomic panics in dd-trace-go.
+
+-------------------------------------------------------------------
 Wed Oct 21 13:05:44 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to 1.15.0:
@@ -55,10 +60,10 @@ Sun Jul 12 17:16:41 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
   * plugin/secondary: serve catalog member zones
   * plugin/tsig: don't echo client's TSIG.Error if verification is successful
   * docs(timeouts): document DoQ read timeout
-  * plugin/dnstap: fix self-deadlock in listener broadcast on client flush 
+  * plugin/dnstap: fix self-deadlock in listener broadcast on client flush
     error
   * core/dnsserver: bound DoQ stream read with the server read timeout
-  * plugin/transfer: Fix panic in CoreDNS transfer plugin caused by empty DNS 
+  * plugin/transfer: Fix panic in CoreDNS transfer plugin caused by empty DNS
     record
   * core/dnsserver: add Config.UDPDecorateWriterFunc for external plugins
   * plugin/kubernetes: fix AXFR panic when nsAddrs returns multiple records
@@ -76,7 +81,7 @@ Sun Jul 12 17:16:41 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
   * fix(tls): use Go TLS defaults
   * plugin/secondary: stop update loop on reload shutdown
   * fix(8201): restore old behavior forward plugin continue on empty conf file
-  * fix(forward): make dnstap FORWARDER_* describe the socket from CoreDNS to 
+  * fix(forward): make dnstap FORWARDER_* describe the socket from CoreDNS to
     upstream
   * plugin/cache: add regression test for AD bit not partitioning the cache
   * fix(rewrite): restore the original question on empty replies
@@ -91,10 +96,10 @@ Sun Jul 12 17:16:41 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
   * plugin/hosts: add wildcard support
   * fix(local): handle names under .localhost.
   * plugin/hosts: fall through unsupported query types
-  * plugin/rewrite: Fix nil-pointer panic in EDNS0 response reversion with no 
+  * plugin/rewrite: Fix nil-pointer panic in EDNS0 response reversion with no
     OPT record
   * feat(forward): add doh support
-  * core/dnsserver: propagate HTTPRequestValidateFunc to all configs in a server 
+  * core/dnsserver: propagate HTTPRequestValidateFunc to all configs in a server
     block
 
 -------------------------------------------------------------------
@@ -124,7 +129,7 @@ Sat Jun 13 14:45:01 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
   * plugin/forward: add hostname resolution support for TO endpoints
   * fix(kubernetes): remove debug fmt.Println from multicluster zone validation
   * feat(core): expose TLS ConnectionState (SNI) for DoQ
-  * fix: use descriptive error for unknown block options in health and log 
+  * fix: use descriptive error for unknown block options in health and log
     plugins
   * plugin/forward: Forward NODATA responses to Next handler
   * fix: reject unknown chaos block options
@@ -143,19 +148,19 @@ Sat Jun 13 14:45:01 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 Sun May 03 14:56:51 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 1.14.3:
-  * This release introduces Windows service support, along with full TSIG 
+  * This release introduces Windows service support, along with full TSIG
     verification across DoH, DoH3, QUIC, and gRPC transports, and improved
-    TSIG propagation and DoH request validation. 
-  * It also adds optional TLS for the metrics endpoint. 
-  * Performance and stability are improved through cache prefetching, QUIC 
-    optimizations, and a new max_age option in the forward plugin. 
-  * Additional updates include enhanced SVCB/HTTPS support, improved zone 
+    TSIG propagation and DoH request validation.
+  * It also adds optional TLS for the metrics endpoint.
+  * Performance and stability are improved through cache prefetching, QUIC
+    optimizations, and a new max_age option in the forward plugin.
+  * Additional updates include enhanced SVCB/HTTPS support, improved zone
     transfer behavior, and various DNSSEC, PROXY protocol, and concurrency
-    fixes. 
+    fixes.
   * The release is built with Go 1.26.2, which includes security
-    fixes addressing CVE-2026-32282, CVE-2026-32289, CVE-2026-33810, 
-    CVE-2026-27144, CVE-2026-27143, CVE-2026-32288, CVE-2026-32283, 
-    and CVE-2026-27140, and also includes fixes for CVE-2026-32936, 
+    fixes addressing CVE-2026-32282, CVE-2026-32289, CVE-2026-33810,
+    CVE-2026-27144, CVE-2026-27143, CVE-2026-32288, CVE-2026-32283,
+    and CVE-2026-27140, and also includes fixes for CVE-2026-32936,
     CVE-2026-33190, CVE-2026-33489, CVE-2026-32934, and CVE-2026-35579.
 
 -------------------------------------------------------------------
@@ -188,10 +193,10 @@ Tue Jan 27 11:08:45 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 Tue Jan 27 08:35:27 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 1.14.1:
-  * This release primarily addresses security vulnerabilities affecting Go 
-    versions prior to Go 1.25.6 and Go 1.24.12 
+  * This release primarily addresses security vulnerabilities affecting Go
+    versions prior to Go 1.25.6 and Go 1.24.12
     (CVE-2025-61728, CVE-2025-61726, CVE-2025-68121, CVE-2025-61731,
-     CVE-2025-68119). 
+     CVE-2025-68119).
      It also includes performance improvements to the proxy plugin via
      multiplexed connections, along with various documentation updates.
 
@@ -222,7 +227,7 @@ Thu Jan 08 14:45:03 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
   * plugin/auto: Limit regex length
   * plugin/cache: Remove superfluous allocations in item.toMsg
   * plugin/cache: Isolate metadata in prefetch goroutine
-  * plugin/cache: Correct spelling of MaximumDefaultTTL in cache and dnsutil 
+  * plugin/cache: Correct spelling of MaximumDefaultTTL in cache and dnsutil
     packages
   * plugin/dnstap: Better error handling (redial & logging) when Dnstap is busy
   * plugin/file: Performance finetuning
@@ -236,7 +241,7 @@ Thu Jan 08 14:45:03 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
   * plugin/multisocket: Cap num sockets to prevent OOM
   * plugin/nomad: Support service filtering
   * plugin/rewrite: Pre-compile CNAME rewrite regexp
-  * plugin/secondary: Fix reload causing secondary plugin goroutine to leak 
+  * plugin/secondary: Fix reload causing secondary plugin goroutine to leak
 
 - Update to version 1.13.1:
   * core: Avoid string concatenation in loops
@@ -251,7 +256,7 @@ Thu Jan 08 14:45:03 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
   * core: Rely on dns.Server.ShutdownContext to gracefully stop
   * plugin/dnstap: Add bounds for plugin args
   * plugin/file: Fix data race in tree Elem.Name
-  * plugin/forward: No failover to next upstream when receiving SERVFAIL or 
+  * plugin/forward: No failover to next upstream when receiving SERVFAIL or
     REFUSED response codes
   * plugin/grpc: Enforce DNS message size limits
   * plugin/loop: Prevent panic when ListenHosts is empty
@@ -362,15 +367,15 @@ Sun Aug 31 14:18:42 UTC 2025 - Andrea Manzini <andrea.manzini@suse.com>
 -------------------------------------------------------------------
 Mon May  5 06:21:40 UTC 2025 - Andrea Manzini <andrea.manzini@suse.com>
 
-- Added patch fixquic-go.patch 
+- Added patch fixquic-go.patch
 
 -------------------------------------------------------------------
 Wed Apr 30 20:11:19 UTC 2025 - Daniel Mulzer <daniel.mulzer@gmail.com>
 
--  Backported quic-go PR #5094: Fix parsing of ifindex from packets 
-   to ensure compatibility with big-endian architectures 
+-  Backported quic-go PR #5094: Fix parsing of ifindex from packets
+   to ensure compatibility with big-endian architectures
    (see quic-go/quic-go#4978, coredns/coredns#6682).
--  This patch can be removed with the next quic-go release. 
+-  This patch can be removed with the next quic-go release.
 
 -------------------------------------------------------------------
 Tue Apr 01 10:17:23 UTC 2025 - Andrea Manzini <andrea.manzini@suse.com>
@@ -378,9 +383,9 @@ Tue Apr 01 10:17:23 UTC 2025 - Andrea Manzini <andrea.manzini@suse.com>
 - Update to version 1.12.1:
   * core: Increase CNAME lookup limit from 7 to 10 (#7153)
   * plugin/kubernetes: Fix handling of pods having DeletionTimestamp set
-  * plugin/kubernetes: Revert "only create PTR records for endpoints with 
+  * plugin/kubernetes: Revert "only create PTR records for endpoints with
     hostname defined"
-  * plugin/forward: added option failfast_all_unhealthy_upstreams to return 
+  * plugin/forward: added option failfast_all_unhealthy_upstreams to return
     servfail if all upstreams are down
   * bump dependencies, fixing bsc#1239294 and bsc#1239728
 
@@ -398,7 +403,7 @@ Fri Nov 15 13:50:25 UTC 2024 - andrea.manzini@suse.com
 
 - Update to version 1.11.4:
   * forward plugin: new option next, to try alternate upstreams when receiving
-    specified response codes upstreams on (functions like the external plugin 
+    specified response codes upstreams on (functions like the external plugin
     alternate)
   * dnssec plugin: new option to load keys from AWS Secrets Manager
   * rewrite plugin: new option to revert EDNS0 option rewrites in responses
@@ -504,7 +509,7 @@ Tue Sep 19 08:26:26 UTC 2023 - andrea.manzini@suse.com
   * Plus many bug fixes, and some security improvements.
 
   * This release introduces the following backward incompatible changes:
-   + In the kubernetes plugin, we have dropped support for watching Endpoint and Endpointslice v1beta, 
+   + In the kubernetes plugin, we have dropped support for watching Endpoint and Endpointslice v1beta,
      since all supported K8s versions now use Endpointslice.
    + The bufsize plugin changed its default size limit value to 1232
    + Some changes to forward plugin metrics.
@@ -550,12 +555,12 @@ Tue Nov  1 10:37:02 UTC 2022 - Andrea Manzini <andrea.manzini@suse.com>
 	* plugin/trace : make zipkin HTTP reporter more configurable using Corefile (#5460)
 	* plugin/trace: read trace context info from headers for DOH (#5439)
 	* plugin/tsig: add new plugin TSIG for validating TSIG requests and signing responses (#4957)
-	* core: update gopkg.in/yaml.v3 to fix CVE-2022-28948 
-	* core: update golang.org/x/crypto to fix CVE-2022-27191 
-	* plugin/acl: adding a check to parse out zone info 
-	* plugin/dnstap: support FQDN TCP endpoint 
-	* plugin/errors: add stacktrace option to log a stacktrace during panic recovery 
-	* plugin/template: return SERVFAIL for zone-match regex-no-match case 
+	* core: update gopkg.in/yaml.v3 to fix CVE-2022-28948
+	* core: update golang.org/x/crypto to fix CVE-2022-27191
+	* plugin/acl: adding a check to parse out zone info
+	* plugin/dnstap: support FQDN TCP endpoint
+	* plugin/errors: add stacktrace option to log a stacktrace during panic recovery
+	* plugin/template: return SERVFAIL for zone-match regex-no-match case
 
 -------------------------------------------------------------------
 Fri Jan 08 12:19:37 UTC 2021 - rbrown@suse.com
@@ -963,7 +968,7 @@ Mon Dec 16 10:46:00 UTC 2019 - Richard Brown <rbrown@suse.com>
 
 - Update to version 1.6.5:
   * Required by Kubernetes 1.17
-  * Three new plugins: kubernetes, foreward, file 
+  * Three new plugins: kubernetes, foreward, file
 
 -------------------------------------------------------------------
 Thu Oct 10 09:47:44 UTC 2019 - Richard Brown <rbrown@suse.com>
@@ -1010,12 +1015,12 @@ Mon Sep  2 10:19:48 UTC 2019 - Marco Vedovati <mvedovati@suse.com>
     release.
 
 - Changed included from version 1.5.0:
-  * Two new plugins in this release: grpc, and ready. And some polish and 
+  * Two new plugins in this release: grpc, and ready. And some polish and
     simplifications in the core server code.
-  * The use of TIMEOUT and no_reload in file and auto have been fully deprecated. 
+  * The use of TIMEOUT and no_reload in file and auto have been fully deprecated.
     As is the proxy plugin.
   * And a update on two important and active bugs:
-    - 2593 seems to hone in on Docker and/or the container environment being a 
+    - 2593 seems to hone in on Docker and/or the container environment being a
       contributing factor.
     - 2624 is because of TLS session negotiating in the forward plugin.
 
@@ -1023,12 +1028,12 @@ Mon Sep  2 10:19:48 UTC 2019 - Marco Vedovati <mvedovati@suse.com>
   * Our first release after we became a graduated project in CNCF.
   * Deprecation notice for the next release:
     - auto will deprecate TIMEOUT and recommends the use of RELOAD (2516).
-    - auto and file will deprecate NO_RELOAD and recommends the use of RELOAD 
+    - auto and file will deprecate NO_RELOAD and recommends the use of RELOAD
       set to 0 (2536).
-    - health will revert back to report process level health without plugin status. 
-      A new ready plugin will make sure plugins have at least completed their 
+    - health will revert back to report process level health without plugin status.
+      A new ready plugin will make sure plugins have at least completed their
       startup sequence.
-    - The proxy will be moved to an external repository and as such be 
+    - The proxy will be moved to an external repository and as such be
       deprecated from the default set of plugin; use the forward as a replacement.
     - The previous announced deprecations have been enacted.
     - The (unused) gRPC watch functionally was removed from the server.
@@ -1081,7 +1086,7 @@ Tue Dec 11 14:37:15 UTC 2018 - Jan Engelhardt <jengelh@inai.de>
 -------------------------------------------------------------------
 Tue Dec 11 09:34:54 UTC 2018 - Marco Vedovati <mvedovati@suse.com>
 
-- Include source tarballs for each of the used golang packages created with 
+- Include source tarballs for each of the used golang packages created with
   _service.
   + beorn7-perks.tar.xz
   + golang-protobuf.tar.xz
