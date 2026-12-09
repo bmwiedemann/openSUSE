@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec  9 08:14:46 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 3.8.0:
+  * Test(bundle): Honor disabled GAVL in profile checks
+  * Fix(defish0r,c0rners): avoid out-of-bounds read on frames
+    smaller than the interpolator window
+  * Fix(opencv): Include cascade detector in OpenCV 5
+  * Fix(partik0l): restore bounds checks in blob() to avoid heap
+    overflow
+  * Docs(build): add openSUSE packages for native bundle builds
+  * Feat: release portable Linux static bundles
+
+-------------------------------------------------------------------
 Fri Nov 13 13:31:10 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 3.7.1:
