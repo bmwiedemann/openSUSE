@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Nov 18 15:31:58 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 0.2.9:
+  * Add option to generate custom policy for a confined user
+  * Add support for custom CIL rules
+  * Add LXD support
+  * Add --tcp-connect option
+
+-------------------------------------------------------------------
 Fri Jul  4 02:20:34 UTC 2025 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Use pyproject macros from python-rpm-macros to build and install.

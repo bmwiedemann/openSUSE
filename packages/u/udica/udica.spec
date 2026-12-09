@@ -1,7 +1,7 @@
 #
 # spec file for package udica
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,18 +18,19 @@
 
 %define pythons python3
 Name:           udica
-Version:        0.2.8
+Version:        0.2.9
 Release:        0
 Summary:        A tool for generating SELinux security policies for containers
 License:        GPL-3.0-or-later
 URL:            https://github.com/containers/udica
 Source0:        https://github.com/containers/udica/archive/v%{version}.tar.gz
 BuildRequires:  fdupes
+BuildRequires:  pkgconfig
 BuildRequires:  python-rpm-macros
-BuildRequires:  python3-devel
 BuildRequires:  python3-pip
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-wheel
+BuildRequires:  pkgconfig(python3)
 # container-selinux provides policy templates
 Requires:       container-selinux >= 2.168.0-2
 Requires:       python3
@@ -53,7 +54,7 @@ inspection of container JSON file.
 # pip isn't allowed to write outside of sitelib
 mkdir -p %{buildroot}%{_datadir}/udica
 mv %{buildroot}%{python3_sitelib}%{_datadir}/udica %{buildroot}%{_datadir}
-rm -r %{buildroot}%{python3_sitelib}/usr
+rm -r %{buildroot}%{python3_sitelib}%{_prefix}
 %fdupes %{buildroot}%{python3_sitelib}
 
 install --directory %{buildroot}%{_mandir}/man8
@@ -65,6 +66,8 @@ install -m 0644 udica/man/man8/udica.8 %{buildroot}%{_mandir}/man8/udica.8
 %dir %{_datadir}/udica
 %dir %{_datadir}/udica/ansible
 %{_datadir}/udica/ansible/*
+%dir %{_datadir}/udica/macros
+%{_datadir}/udica/macros/*
 
 %license LICENSE
 %{python3_sitelib}/udica/
