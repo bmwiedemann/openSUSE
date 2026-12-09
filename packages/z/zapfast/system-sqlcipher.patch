@@ -1,0 +1,51 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -91,7 +91,7 @@
+ base64 = "0.23"
+ # SQLCipher encrypts the archive; the device store shares the same library.
+ # Bundle OpenSSL so all release platforms use the same encryption provider.
+-rusqlite = { version = "0.40", features = ["bundled-sqlcipher-vendored-openssl"] }
++rusqlite = { version = "0.40", features = ["sqlcipher", "modern_sqlite"] }
+ keyring-core = "1"
+ getrandom = "0.4"
+ zeroize = "1"
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -3837,8 +3837,6 @@
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f1d20bef17f513b9b3004532233187769cd072d790971f4e4da0e346eb6401e8"
+ dependencies = [
+- "cc",
+- "openssl-sys",
+  "pkg-config",
+  "vcpkg",
+ ]
+@@ -4962,28 +4960,6 @@
+ ]
+ 
+ [[package]]
+-name = "openssl-src"
+-version = "300.6.1+3.6.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "46eb8fb9fb3b61ce1c0f8a026c4c1a0714d3a9e138e7fbde78753ce2babc3846"
+-dependencies = [
+- "cc",
+-]
+-
+-[[package]]
+-name = "openssl-sys"
+-version = "0.9.117"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b47e7e6bb2c38cd930d25a23b40fa52e068c10e85f3e03a7f5ba5aaca5713695"
+-dependencies = [
+- "cc",
+- "libc",
+- "openssl-src",
+- "pkg-config",
+- "vcpkg",
+-]
+-
+-[[package]]
+ name = "option-ext"
+ version = "0.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"

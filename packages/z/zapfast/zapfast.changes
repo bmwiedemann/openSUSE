@@ -1,0 +1,15 @@
+-------------------------------------------------------------------
+Tue Dec  8 14:56:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Add the missing %changelog section to the spec (changelog
+  validation requires it; entries live in this file).
+
+-------------------------------------------------------------------
+Thu Nov  5 18:38:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- New package 0.21.1: native WhatsApp desktop client (Rust+egui).
+- Link the distro SQLCipher via system-sqlcipher.patch instead of
+  the upstream vendored-openssl feature.
+- The patch also drops openssl-src/openssl-sys from Cargo.lock.
+- Require the dlopened X11/Wayland/GL libraries by soname
+  instead of package-name lib dependencies.
