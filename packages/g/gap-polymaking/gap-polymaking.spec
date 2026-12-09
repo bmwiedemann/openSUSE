@@ -17,7 +17,7 @@
 
 
 Name:           gap-polymaking
-Version:        0.8.9
+Version:        0.9.0
 Release:        0
 Summary:        GAP: Interfacing the geometry software polymake
 License:        GPL-2.0-only
