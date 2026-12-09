@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:27:23 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
+
+- Update to version 1.6.1
+  Security fixes:
+  * WebSocket interleaved control-frame uninitialized memory
+    disclosure
+  * zlib uInt count truncation in KJ Gzip and WebSocket
+    compression
+  * Use-after-free in ByteStream PathProber when target is broken
+  * Use-after-free in AsyncPipe blocked operation adapters
+  * Use-after-free in AsyncTee::Branch destruction with
+    in-flight sink
+
+-------------------------------------------------------------------
 Tue Dec  8 16:53:15 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
 
 - Update to version 1.6.0

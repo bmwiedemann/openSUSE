@@ -22,9 +22,9 @@
 %bcond_with clang
 %endif
 
-%define _libver 1_6_0
+%define _libver 1_6_1
 Name:           capnproto
-Version:        1.6.0
+Version:        1.6.1
 Release:        0
 Summary:        A Data Serialization Format
 License:        MIT
