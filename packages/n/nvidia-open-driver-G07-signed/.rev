@@ -285,4 +285,12 @@
   * fix build against upcoming Linux 7.4</comment>
     <requestid>1401789</requestid>
   </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>b9c11f09941f786f2a8d2f0078d4b0a8</srcmd5>
+    <version>620.85.02</version>
+    <time>1796841257</time>
+    <user>anag_factory</user>
+    <comment>- update non-CUDA variant to 620.85.02 (boo#1293411)</comment>
+    <requestid>1403718</requestid>
+  </revision>
 </revisionlist>

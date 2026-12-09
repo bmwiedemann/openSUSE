@@ -16,12 +16,12 @@
 #
 
 
-%define gfx_aarch64_version 620.73.04
+%define gfx_aarch64_version 620.85.02
 
 %ifarch aarch64
 %define gfx_version %gfx_aarch64_version
 %else
-%define gfx_version 620.73.04
+%define gfx_version 620.85.02
 %endif
 %define cuda_version 620.70.10
 
