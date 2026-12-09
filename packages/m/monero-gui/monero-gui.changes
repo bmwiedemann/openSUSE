@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Mon Dec  7 18:00:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.18.5.5:
+  * Fix signed transactions being reported as failed when only the
+    key image import failed
+  * Distinguish spend proofs from payment proofs
+  * Fix potential hangs when scanning QR codes from the screen
+  * Verify the printable seed template before opening it
+  * Reject extra arguments in Monero links on Windows
+
+-------------------------------------------------------------------
 Sat Oct 17 06:05:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.18.5.4:

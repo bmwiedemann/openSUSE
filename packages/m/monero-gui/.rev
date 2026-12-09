@@ -43,4 +43,12 @@
     <comment>Update to version 0.18.5.4: fix reopening testnet and stagenet wallets</comment>
     <requestid>1385371</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>2e1e90d8616f41d4b3950c984506d070</srcmd5>
+    <version>0.18.5.5</version>
+    <time>1796841387</time>
+    <user>anag_factory</user>
+    <comment>Update to version 0.18.5.5</comment>
+    <requestid>1404209</requestid>
+  </revision>
 </revisionlist>

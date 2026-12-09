@@ -1,6 +1,4 @@
 <servicedata>
 <service name="tar_scm">
-                <param name="url">https://github.com/monero-project/monero-gui.git</param>
-              <param name="changesrevision">8444a9563e959fb8cac599b0178faae33eada25d</param></service><service name="tar_scm">
                 <param name="url">https://github.com/monero-project/monero-gui</param>
-              <param name="changesrevision">0e4f5db7595b0701bae5607fe03d3544600e0e55</param></service></servicedata>
+              <param name="changesrevision">0cbf6f97bd93bfaae6a4991739eff4db9791e4c5</param></service></servicedata>
