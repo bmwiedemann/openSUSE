@@ -44,7 +44,7 @@
 %bcond_with opentelemetry
 
 Name:           haproxy
-Version:        3.4.9+git0.ab5581fd1
+Version:        3.5.0+git0.cf7df90c5
 Release:        0
 %if %{with opentelemetry}
 %global otel_revision 2.3.0+git2.b031728

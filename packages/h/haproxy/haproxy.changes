@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec 02 17:40:02 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 3.5.0+git0.cf7df90c5:
+  https://www.haproxy.com/blog/announcing-haproxy-3-5
+- Update patches:
+  - haproxy-1.6.0-makefile_lib.patch
+  - haproxy-1.6.0-sec-options.patch
+
+-------------------------------------------------------------------
 Fri Nov 27 04:29:54 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Run the upstream unit tests in %check: build a test binary with
