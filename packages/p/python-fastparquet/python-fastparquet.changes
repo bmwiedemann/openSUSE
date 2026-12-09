@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 16:19:03 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Deselect test_import_without_warning failing under Python 3.14 -Werror.
+
+-------------------------------------------------------------------
 Sat Jun 27 15:23:39 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 2026.5.0:

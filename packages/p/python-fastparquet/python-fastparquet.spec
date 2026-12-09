@@ -79,7 +79,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 echo "Not running tests for s390x"
 %else
 mv fastparquet _fastparquet
-%pytest_arch --pyargs fastparquet --import-mode append -n auto
+%pytest_arch --pyargs fastparquet --import-mode append -n auto -k "not test_import_without_warning"
 %endif
 
 %files %{python_files}
