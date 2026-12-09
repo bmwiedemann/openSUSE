@@ -18,30 +18,32 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-pip-licenses
-Version:        5.5.5
+Version:        6.0.0
 Release:        0
 Summary:        Python packages license list
 License:        MIT
 URL:            https://github.com/raimon49/pip-licenses
 Source:         https://files.pythonhosted.org/packages/source/p/pip-licenses/pip_licenses-%{version}.tar.gz
-# PATCH-FIX-OPENSUSE Support new importlib.metadata requirements
-Patch0:         support-importlib-metadata-6.patch
+# gh#raimon49/pip-licenses#463
+Patch0:         relax-test-allow-only-assertions.patch
 BuildRequires:  %{python_module base >= 3.9}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       python-prettytable >= 3.12
+Requires:       python-prettytable >= 3.16.0
+Requires:       (python-tomli >= 2 if python-base < 3.11)
 Requires(post): update-alternatives
 Requires(postun): update-alternatives
 BuildArch:      noarch
 # SECTION test requirements
 BuildRequires:  %{python_module build}
-BuildRequires:  %{python_module docutils}
-BuildRequires:  %{python_module prettytable >= 3.12}
+BuildRequires:  %{python_module dependency-groups}
+BuildRequires:  %{python_module docutils >= 0.19}
+BuildRequires:  %{python_module prettytable >= 3.16.0}
+BuildRequires:  %{python_module pytest >= 8.4.2}
 BuildRequires:  %{python_module pytest-cov}
-BuildRequires:  %{python_module pytest-pycodestyle}
-BuildRequires:  %{python_module pytest}
+BuildRequires:  %{python_module tomli >= 2 if %python-base < 3.11}
 BuildRequires:  %{python_module tomli-w}
 BuildRequires:  %{python_module typing_extensions}
 BuildRequires:  %{python_module wheel}
@@ -54,7 +56,7 @@ Dump the software license list of Python packages installed with pip.
 %prep
 %autosetup -p1 -n pip_licenses-%{version}
 
-sed -i '1{/^#!/d}' piplicenses.py
+find piplicenses -name '*.py' -exec sed -i '1{/^#!/d}' {} +
 
 %build
 %pyproject_wheel
@@ -67,9 +69,9 @@ sed -i '1{/^#!/d}' piplicenses.py
 %check
 export LANG=en_US.UTF-8
 # gh#raimon49/pip-licenses#120 for test_from_all
-donttest="test_from_all"
-donttest+=" or test_format_plain_vertical"
-%pytest -k "not ($donttest)"
+# docs/examples is omitted from sdist tarball
+export PYTEST_ADDOPTS="--ignore=tests/test_readme_examples.py"
+%pytest -k "not test_from_all"
 %python_expand PYTHONPATH=%{buildroot}%{$python_sitelib} %{buildroot}%{_bindir}/pip-licenses-%{$python_bin_suffix} -s
 
 %post
@@ -82,8 +84,7 @@ donttest+=" or test_format_plain_vertical"
 %doc CHANGELOG.md README.md
 %license LICENSE
 %python_alternative %{_bindir}/pip-licenses
-%{python_sitelib}/piplicenses.py
+%{python_sitelib}/piplicenses
 %{python_sitelib}/pip_licenses-%{version}.dist-info
-%pycache_only %{python_sitelib}/__pycache__/piplicenses.*pyc
 
 %changelog

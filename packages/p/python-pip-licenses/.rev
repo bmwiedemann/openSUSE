@@ -353,4 +353,12 @@
   * Support changes required by importlib.metadata 6.</comment>
     <requestid>1384702</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>1c8c7b0e7975be8243e72a65a99a660f</srcmd5>
+    <version>6.0.0</version>
+    <time>1796851125</time>
+    <user>dimstar_suse</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1404476</requestid>
+  </revision>
 </revisionlist>
