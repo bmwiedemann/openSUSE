@@ -1,4 +1,307 @@
 -------------------------------------------------------------------
+Wed Dec  9 12:27:21 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 1.8.0:
+  * ## What's New
+  * ### Webhooks
+  * You can now document the webhooks your API sends. Decorate
+    the payload Schema with `@api.webhook` or `@router.webhook`
+    and it appears in the OpenAPI 3.1 `webhooks` section, so
+    Swagger and Redoc show it next to your operations. This is
+    documentation only: Ninja doesn't send anything. The guide
+    shows one way to deliver them with Django tasks.
+  * ```python
+  * from ninja import NinjaAPI, Router, Schema
+  * api = NinjaAPI()
+  * @api.webhook("order.paid")
+  * class OrderPaid(Schema):
+  * id: int
+  * total: Decimal
+  * router = Router(tags=["orders"])
+  * @router.webhook  # name defaults to the class name:
+    "OrderShipped"
+  * class OrderShipped(Schema):
+  * id: int
+  * ```
+  * ### New documentation (and docs for AI assistants)
+  * The docs at django-ninja.dev are reorganized into four
+    sections:
+  * **Quick Start**: build an events API in three pages
+  * **Tutorial**: build TaskFlow, a team task tracker, in eight
+    parts. It covers relations, validation, JWT auth and
+    permissions, filtering, uploads, testing, OpenAPI polish and
+    versioning
+  * **Guide**: one short page per topic, and every example was
+    run against the current code
+  * **About**
+  * The docs now include files for LLMs. Point your coding
+    assistant at `/llms.txt`, which has usage notes and a link to
+    every page, or at `/llms-full.txt`, which is the whole Guide
+    in one file. Every page is also served as raw Markdown, e.g.
+    `/guide/routers.md`.
+  * ### `register_field()` accepts field classes
+  * A custom Django field that subclasses a built-in one inherits
+    its internal type, so registering it by name (`"UUIDField"`)
+    would change every `UUIDField`. You can now register the
+    field class itself:
+  * ```python
+  * from typing import Annotated
+  * from pydantic import BeforeValidator
+  * from ninja.orm import register_field
+  * class PublicIDField(models.UUIDField):
+  * def from_db_value(self, value, expression, connection):
+  * return PublicID(value)
+  * register_field(PublicIDField, Annotated[str,
+    BeforeValidator(str)])
+  * ```
+  * The registration also applies to subclasses, and the most
+    specific class wins. It also covers ForeignKey and OneToOne
+    fields that point at that field. Forward FK and OneToOne
+    fields now take their type from the `to_field` target instead
+    of always using the related model's pk.
+  * ### Optional schema parameters
+  * An `Optional` schema used as a `Query`, `Header` or `Form`
+    param now falls back to its default when none of its fields
+    are sent:
+  * ```python
+  * class Filters(Schema):
+  * city: str
+  * year: int = 2026
+  * @api.get("/events")
+  * def events(request, filters: Filters | None = Query(None)):
+  * ...
+  * # GET /events            -> filters is None   (was 422)
+  * # GET /events?city=Kyiv  -> Filters(city="Kyiv", year=2026)
+  * ```
+  * ### `Body` params next to files
+  * When you mix `Body` params with `File` or `Form`, each
+    multipart part is now read the way Swagger and generated
+    clients send it. Primitive types (`str`, `int`, `date`,
+    `Enum`, `EmailStr`, ...) are read as plain text, and objects
+    and arrays are read as JSON:
+  * ```python
+  * @api.post("/upload")
+  * def upload(
+  * request,
+  * file: File[UploadedFile],
+  * note: str = Body(...),
+  * day: date = Body(...),
+  * meta: dict[str, int] | None = Body(None),
+  * ):
+  * ...
+  * # note='say "hi"'  day=2024-01-02  meta='{"a": 1}'  -> 200
+    (quoted strings and dates used to give 400)
+  * ```
+  * ### ModelSchema improvements
+  * Model fields now always come first, in model order, followed
+    by your custom fields. A field you declare on the schema is
+    used as-is, so a third-party model field that Ninja can't
+    convert no longer breaks `fields = "__all__"`:
+  * ```python
+  * class ProductOut(ModelSchema):
+  * price: str            # MoneyField: no register_field()
+    needed when declared
+  * tags: list[str] = []
+  * class Meta:
+  * model = Product
+  * fields = "__all__"
+  * list(ProductOut.model_fields)  # ['id', 'name', 'price',
+    'tags']
+  * ```
+  * Listing a FK by its attname (`user_id`) in `Meta.fields` now
+    gives an error that suggests the fix: use `user`, or declare
+    `user_id: int`.
+  * ### Python 3.15
+  * Django Ninja is now tested on Python 3.15 with Django 5.2,
+    6.0 and 6.1.
+  * ## ⚠️ Behavior changes
+  * The `NINJA_PAGINATION_MAX_OFFSET` setting is removed, and a
+    value left in settings is ignored
+  * `ForeignKey(..., to_field="slug")` is now typed from the
+    target field (`string`) instead of the related pk
+    (`integer`). If a string `to_field` holds numeric values,
+    responses now return `"123"` instead of `123`
+  * ModelSchema puts model fields (in `Meta.fields` order) before
+    custom fields. This changes the key order in responses and in
+    OpenAPI
+  * Declaring a field on a ModelSchema and also listing it in
+    `Meta.fields` now emits a `DeprecationWarning`. It will
+    become a `ConfigError` in a later release
+  * Nullable FK and OneToOne fields with `depth > 0` are now
+    `Optional` in the schema (`anyOf: [..., null]`)
+  * Paginated responses of `Union`/`Annotated` items get their
+    own schema names (`PagedFooOrBar` instead of a shared
+    `PagedUnion` or `PagedAnnotated`). Models in generated
+    clients may be renamed
+  * In multipart requests, a `str` `Body` part sent with literal
+    surrounding quotes now keeps them
+  * ## Details
+  * ### Features
+  * Webhooks: `@api.webhook` / `@router.webhook` for OpenAPI 3.1
+    webhooks
+  * ModelSchema: `register_field()` accepts field classes; FK/O2O
+    typed from `to_field` target
+  * Add Python 3.15 to CI matrix and classifiers
+  * ### ModelSchema & ORM
+  * ModelSchema: don't convert model fields that are declared on
+    the schema
+  * Fix ModelSchema field order: model fields before custom
+    fields
+  * Warn when a ModelSchema field is declared as a class
+    attribute and also listed in `Meta.fields`
+  * ModelSchema: hint about ForeignKey attnames (`user_id`) in
+    `Meta.fields`
+  * Fix nullable relations not Optional in schemas with `depth >
+    0`
+  * Include `base_class` in the ModelSchema factory cache key
+  * Fix `create_schema` crash on models with a `ForeignObject`
+    reverse relation
+  * ### Request parsing & params
+  * Read multipart `Body` parts by their schema: primitives as
+    plain text, objects and arrays as JSON,
+  * Fix Optional schema params returning 422 when no fields are
+    sent
+  * Fix numeric aliases (e.g. `alias="0"`) nulling out fields on
+    object input
+  * ### Responses & schemas
+  * Filter the response by the declared schema when a subclass
+    instance is returned (also in 1.7.3)
+  * Fix `exclude_unset` for nested Schema instances, while nested
+    instances are still re-validated
+  * ### Pagination
+  * Fix `CursorPagination` returning 500 for malformed cursors
+  * Fix `CursorPagination` 500 on tie runs of 100+ rows
+  * Name paginated union schemas after their members
+  * ### OpenAPI
+  * Fix OpenAPI parameter examples for list and dict forms (fixes
+    the Swagger UI `i.get is not a function` crash)
+  * ### Routers & auth
+  * Fix auth/throttle overrides for nested routers (also in
+    1.7.2)
+  * ### Typing
+  * Parameterize bare `Callable` and `Dict` annotations on
+    operations and the test client
+  * ### Documentation
+  * Restructure into Quick Start / Tutorial / Guide / About
+  * Build single-file Markdown docs for LLMs (`llms.txt`, `llms-
+    full.txt`)
+  * Drop `typing.List`/`Dict`/`Optional` in favor of builtin
+    generics
+  * Drop `Status` from single-response Quick Start examples
+  * Use `constant_time_compare` in auth examples
+  * Using `request.auth` with VIEW-mode decorators
+  * Clarify 404 handling for undefined URLs
+  * Fix typos in docs, a comment and a test docstring
+  * ### Maintenance
+  * Upgrade Ruff to 0.17.3
+  * Fix `test_all_fields` on pydantic 2.14
+  * Fix test model name collision breaking CI on master
+  * Add `SECURITY.md` with private vulnerability reporting
+    instructions
+- update to 1.7.3:
+  * Filter the response by the declared schema when a view
+    returns a subclass instance in
+    https://github.com/vitalik/django-ninja/pull/1823
+  * If a view declared `response=UserOut` and returned an
+    instance of a subclass of `UserOut`, fields defined only on
+    the subclass were included in the response (since 1.6.0). Now
+    only the declared schema's fields are returned, as in 1.5.x.
+  * `Annotated[...]` response types (e.g. with `PlainSerializer`)
+    are now applied when a model instance is returned.
+  * If your views return instances of subclasses of their
+    response schema, we recommend upgrading.
+  * Hotfix release cut from v1.7.2. It contains only the changes
+    above.
+  * **Full Changelog**: https://github.com/vitalik/django-
+    ninja/compare/v1.7.2...v1.7.3
+- update to 1.7.2:
+  * Fix auth/throttle overrides for nested routers in
+    https://github.com/vitalik/django-ninja/pull/1820
+  * `api.add_router(..., auth=..., throttle=...)` now also
+    applies to routers nested inside the mounted router
+  * `Router.add_router(..., auth=..., throttle=...)` keeps the
+    override per mount, so a child router reused under several
+    parents gets the right settings under each one
+  * If you use nested routers with `auth` or `throttle` set on
+    `add_router()`, we recommend upgrading.
+  * Security reviewer reference: ANT-2026-H81LRF3W
+  * Hotfix release cut from v1.7.1. It contains only the changes
+    above (plus a test-only fix for pydantic 2.14, #1797).
+  * **Full Changelog**: https://github.com/vitalik/django-
+    ninja/compare/v1.7.1...v1.7.2
+- update to 1.6.5:
+  * Filter the response by the declared schema when a view
+    returns a subclass instance in
+    https://github.com/vitalik/django-ninja/pull/1822
+  * If a view declared `response=UserOut` and returned an
+    instance of a subclass of `UserOut`, fields defined only on
+    the subclass were included in the response (since 1.6.0). Now
+    only the declared schema's fields are returned, as in 1.5.x.
+  * `Annotated[...]` response types (e.g. with `PlainSerializer`)
+    are now applied when a model instance is returned.
+  * If your views return instances of subclasses of their
+    response schema, we recommend upgrading.
+  * Hotfix release cut from v1.6.4. It contains only the changes
+    above.
+  * **Full Changelog**: https://github.com/vitalik/django-
+    ninja/compare/v1.6.4...v1.6.5
+- update to 1.6.4:
+  * Fix auth/throttle overrides for nested routers in
+    https://github.com/vitalik/django-ninja/pull/1819
+  * `api.add_router(..., auth=..., throttle=...)` now also
+    applies to routers nested inside the mounted router
+  * `Router.add_router(..., auth=..., throttle=...)` keeps the
+    override per mount, so a child router reused under several
+    parents gets the right settings under each one
+  * If you use nested routers with `auth` or `throttle` set on
+    `add_router()`, we recommend upgrading.
+  * Security reviewer reference: ANT-2026-H81LRF3W
+  * Hotfix release cut from v1.6.3. It contains only the changes
+    above (plus a test-only fix for pydantic 2.14, #1797).
+  * **Full Changelog**: https://github.com/vitalik/django-
+    ninja/compare/v1.6.3...v1.6.4
+- update to 1.7.1:
+  * fix(auth): preserve percent sequences in HTTP Basic
+    credentials
+  * fix: avoid duplicate async authentication calls
+  * Migrate from flit to uv for CI/CD, contributing and
+    publishing
+  * docs: add authorization and permissions section
+  * docs: add decorator example to permissions section
+- update to 1.7.0:
+  * LimitOffsetPagination to support max_limit in decorator
+  * annotation fixes - python 3.14 compatibility
+  * TestClient improvements
+  * Fixes uvicorn's site URL
+  * Confirm Django 6.1 support.
+  * fix: make streaming responses generic for type checkers
+  * Drop Django upper version constraint
+  * Migrate pyproject.toml to PEP 621 [project] metadata (Flit 4
+    fix)
+  * Fix empty multipart body form fields
+  * Fix override_settings support for Ninja settings
+  * fix: AI dark mode compatibility
+  * Use real HttpRequest objects in TestClient
+  * Set Retry-After header on throttled (429) responses
+  * Validate TextField max_length on request input only
+- update to 1.7.0b1:
+  * LimitOffsetPagination to support max_limit in decorator
+  * annotation fixes - python 3.14 compatibility
+  * TestClient improvements
+  * Fixes uvicorn's site URL
+  * Confirm Django 6.1 support.
+  * fix: make streaming responses generic for type checkers
+  * Drop Django upper version constraint
+  * Migrate pyproject.toml to PEP 621 [project] metadata (Flit 4
+    fix)
+  * Fix empty multipart body form fields
+  * Fix override_settings support for Ninja settings
+  * fix: AI dark mode compatibility
+  * Use real HttpRequest objects in TestClient
+  * Set Retry-After header on throttled (429) responses
+  * Validate TextField max_length on request input only
+
+-------------------------------------------------------------------
 Fri Aug 28 12:16:41 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - update to 1.6.3

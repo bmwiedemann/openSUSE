@@ -18,14 +18,14 @@
 %define pkgname django-ninja
 
 Name:           python-django-ninja
-Version:        1.6.3
+Version:        1.8.0
 Release:        0
 Summary:        Django Ninja - Fast Django REST framework
 License:        MIT
 URL:            https://django-ninja.dev
 Source:         https://github.com/vitalik/django-ninja/archive/refs/tags/v%{version}.tar.gz#/%{pkgname}-%{version}.tar.gz
 BuildRequires:  python-rpm-macros
-BuildRequires:  %{python_module flit-core >= 2}
+BuildRequires:  %{python_module flit-core >= 3.8}
 BuildRequires:  %{python_module pip}
 # SECTION test requirements
 BuildRequires:  %{python_module Django >= 3.1}
@@ -44,8 +44,6 @@ Requires:       python-Django >= 3.1
 Requires:       python-pydantic >= 2.0
 Suggests:       python-mkdocs
 Suggests:       python-mkdocs-material
-Suggests:       python-markdown-include
-Suggests:       python-mkdocstrings
 Suggests:       python-pre-commit
 BuildArch:      noarch
 %python_subpackages
@@ -80,6 +78,8 @@ Key features:
 %pytest
 
 %files %{python_files}
+%doc README.md
+%license LICENSE
 %{python_sitelib}/ninja
 %{python_sitelib}/django_ninja-%{version}.dist-info
 

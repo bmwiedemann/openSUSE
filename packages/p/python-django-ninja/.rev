@@ -36,4 +36,41 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1375804</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>a3b6b5031fa0b43cac991333fc613812</srcmd5>
+    <version>1.8.0</version>
+    <time>1796841524</time>
+    <user>anag_factory</user>
+    <comment>- update to 1.8.0:
+  * ## What's New
+  * ### Webhooks
+  * You can now document the webhooks your API sends. Decorate
+    the payload Schema with `@api.webhook` or `@router.webhook`
+    and it appears in the OpenAPI 3.1 `webhooks` section, so
+    Swagger and Redoc show it next to your operations. This is
+    documentation only: Ninja doesn't send anything. The guide
+    shows one way to deliver them with Django tasks.
+  * ```python
+  * from ninja import NinjaAPI, Router, Schema
+  * api = NinjaAPI()
+  * @api.webhook(&quot;order.paid&quot;)
+  * class OrderPaid(Schema):
+  * id: int
+  * total: Decimal
+  * router = Router(tags=[&quot;orders&quot;])
+  * @router.webhook  # name defaults to the class name:
+    &quot;OrderShipped&quot;
+  * class OrderShipped(Schema):
+  * id: int
+  * ```
+  * ### New documentation (and docs for AI assistants)
+  * The docs at django-ninja.dev are reorganized into four
+    sections:
+  * **Quick Start**: build an events API in three pages
+  * **Tutorial**: build TaskFlow, a team task tracker, in eight
+    parts. It covers relations, validation, JWT auth and
+    permissions, filtering, uploads, testing, OpenAPI polish and
+    versioning</comment>
+    <requestid>1404384</requestid>
+  </revision>
 </revisionlist>
