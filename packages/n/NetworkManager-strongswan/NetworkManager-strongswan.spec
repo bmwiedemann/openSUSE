@@ -17,7 +17,7 @@
 
 
 Name:           NetworkManager-strongswan
-Version:        1.6.6
+Version:        1.7.0
 Release:        0
 Summary:        NetworkManager VPN support for strongSwan
 License:        GPL-2.0-or-later
@@ -29,10 +29,10 @@ Source2:        %{name}.keyring
 Source99:       README
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(gtk+-3.0) >= 3.0
-BuildRequires:  pkgconfig(gtk4)
-BuildRequires:  pkgconfig(libnm)
+BuildRequires:  pkgconfig(gtk4) >= 4.0
+BuildRequires:  pkgconfig(libnm) >= 1.1.0
 BuildRequires:  pkgconfig(libnma) >= 1.1.0
-BuildRequires:  pkgconfig(libnma-gtk4)
+BuildRequires:  pkgconfig(libnma-gtk4) >= 1.8.33
 BuildRequires:  pkgconfig(libsecret-1)
 
 Requires:       NetworkManager >= 1.1.0

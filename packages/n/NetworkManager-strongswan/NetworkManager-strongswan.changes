@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec  7 16:41:12 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 1.7.0:
+  * Add support for combined certificate/EAP (username/password) authentication
+  * Preserve settings not configurable in the GUI
+  * Use separate fields for the private key password and the PIN
+- Update version dependencies according to meson.build.
+
+-------------------------------------------------------------------
 Fri Sep 11 07:56:15 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 1.6.6:
@@ -51,8 +60,8 @@ Thu Sep  7 11:50:33 UTC 2023 - Jens K. <karatekhd@opensuse.org>
 - Update to version 1.6.0
  + Support for GTK4
  + Removed libnm-glib compatibility
-- Add pkgconfig(gtk4) because the new version requires this 
-- Add pkgconfig(libnma-gtk4) because the new version requires this 
+- Add pkgconfig(gtk4) because the new version requires this
+- Add pkgconfig(libnma-gtk4) because the new version requires this
 
 -------------------------------------------------------------------
 Mon Jun  7 13:35:29 UTC 2021 - Predrag Ivanović <predivan@mts.rs>
@@ -215,7 +224,7 @@ Mon Mar 31 10:20:48 UTC 2014 - dimstar@opensuse.org
 -------------------------------------------------------------------
 Mon Jun 10 08:57:49 UTC 2013 - i@marguerite.su
 
-- fix bnc#824079: "program" in nm-strongswan-service.name points 
+- fix bnc#824079: "program" in nm-strongswan-service.name points
   to a wrong binary
 
 -------------------------------------------------------------------

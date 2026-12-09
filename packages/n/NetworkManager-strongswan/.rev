@@ -268,4 +268,20 @@ Update to 1.3.1 (forwarded request 231381 from Zaitor)</comment>
     no indication by upstream WHAT exactly was reverted).</comment>
     <requestid>1378871</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>087ecad64ff2e9da7bf252ab3fa2b15e</srcmd5>
+    <version>1.7.0</version>
+    <time>1796841260</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.7.0:
+  * Add support for combined certificate/EAP (username/password) authentication
+  * Preserve settings not configurable in the GUI
+  * Use separate fields for the private key password and the PIN
+- Update version dependencies according to meson.build.
+
+- Add pkgconfig(gtk4) because the new version requires this
+- Add pkgconfig(libnma-gtk4) because the new version requires this
+- fix bnc#824079: &quot;program&quot; in nm-strongswan-service.name points</comment>
+    <requestid>1403786</requestid>
+  </revision>
 </revisionlist>
