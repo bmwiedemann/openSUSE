@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec  7 00:36:42 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Add patch cloud-init-strict-markers.patch:
+  * Use --strict-markers for pytest 9.1 compatibility (bsc#1285782)
+
+-------------------------------------------------------------------
 Mon Aug 10 18:24:58 UTC 2026 - Robert Schweikert <rjschwei@suse.com>
 
 - Add cloud-init-tsync.patch (bsc#1274554)

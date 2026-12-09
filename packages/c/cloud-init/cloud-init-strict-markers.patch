@@ -1,0 +1,13 @@
+Index: tox.ini
+===================================================================
+--- tox.ini.orig
++++ tox.ini
+@@ -290,7 +290,7 @@ setenv =
+ [pytest]
+ # TODO: s/--strict/--strict-markers/ once pytest version is high enough
+ testpaths = tools tests/unittests
+-addopts = --strict
++addopts = --strict-markers
+ log_format = %(asctime)s %(levelname)-9s %(name)s:%(filename)s:%(lineno)d %(message)s
+ log_date_format = %Y-%m-%d %H:%M:%S
+ markers =
