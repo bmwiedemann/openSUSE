@@ -1,8 +1,8 @@
-Index: restorecond-3.11/restorecond.service
-===================================================================
---- restorecond-3.11.orig/restorecond.service
-+++ restorecond-3.11/restorecond.service
-@@ -5,6 +5,15 @@ ConditionPathExists=/etc/selinux/restore
+diff --git a/restorecond/restorecond.service b/restorecond/restorecond.service
+index 56f97070..b2a9a1b1 100644
+--- a/restorecond/restorecond.service
++++ b/restorecond/restorecond.service
+@@ -5,6 +5,15 @@ ConditionPathExists=/etc/selinux/restorecond.conf
  ConditionSecurity=selinux
  
  [Service]
@@ -14,7 +14,7 @@ Index: restorecond-3.11/restorecond.service
 +ProtectKernelLogs=true
 +ProtectControlGroups=true
 +RestrictRealtime=true
-+# end of automatic additions 
++# end of automatic additions
  Type=simple
  ExecStart=/usr/sbin/restorecond -F
  

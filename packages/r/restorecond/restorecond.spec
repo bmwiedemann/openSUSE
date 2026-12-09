@@ -37,8 +37,7 @@ Requires:       selinux-tools >= %{libselinux_ver}
 Daemon that watches for file creation and then sets the default SELinux file context
 
 %prep
-%setup -q
-%patch -P0 -p1
+%autosetup -p 2 -n restorecond-%{version}
 
 %build
 export CFLAGS="%optflags"

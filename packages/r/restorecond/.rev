@@ -221,4 +221,16 @@
 -</comment>
     <requestid>1402970</requestid>
   </revision>
+  <revision rev="25" vrev="2">
+    <srcmd5>3372fe72b957255d636148f7c1ea1300</srcmd5>
+    <version>3.12</version>
+    <time>1796841487</time>
+    <user>anag_factory</user>
+    <comment>- Unify toolchain packages to %autosetup
+  so that it is easier to do git format-patch
+- Refresh patches:
+  - harden_restorecond.service.patch
+</comment>
+    <requestid>1404316</requestid>
+  </revision>
 </revisionlist>
