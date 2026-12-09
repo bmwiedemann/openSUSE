@@ -96,4 +96,13 @@
 -</comment>
     <requestid>1402963</requestid>
   </revision>
+  <revision rev="10" vrev="2">
+    <srcmd5>a218be0bdd3925168ee4ef2c51089e8a</srcmd5>
+    <version>3.12</version>
+    <time>1796841484</time>
+    <user>anag_factory</user>
+    <comment>- Unify %autosetup call
+</comment>
+    <requestid>1404312</requestid>
+  </revision>
 </revisionlist>

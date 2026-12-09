@@ -40,7 +40,7 @@ policy languages (such as the current module language) and the low-level kernel 
 This is a compiler for CIL.
 
 %prep
-%autosetup -n secilc-%{version}/
+%autosetup -p 2 -n secilc-%{version}
 
 %build
 make
