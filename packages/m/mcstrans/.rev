@@ -374,4 +374,13 @@
 -</comment>
     <requestid>1402968</requestid>
   </revision>
+  <revision rev="44" vrev="2">
+    <srcmd5>d4977062e3eac2df090c8018ebee0711</srcmd5>
+    <version>3.12</version>
+    <time>1796841486</time>
+    <user>anag_factory</user>
+    <comment>- Unify toolchain packages to %autosetup
+</comment>
+    <requestid>1404315</requestid>
+  </revision>
 </revisionlist>

@@ -51,7 +51,7 @@ mcstrans provides a translation daemon to translate SELinux categories
 from internal representations to user defined representation.
 
 %prep
-%setup -q
+%autosetup -p 2 -n mcstrans-%{version}
 
 %build
 export CFLAGS="%{optflags}"
