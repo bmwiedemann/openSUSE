@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec  8 08:12:17 UTC 2026 - Thomas Blume <thomas.blume@suse.com>
+
+- fix several security bugs
+  * 0001-imjournal-escape-control-characters-in-journal-tags.patch
+    (bsc#1292212)
+  * 0002-imjournal-bound-the-size-of-journal-derived-fields.patch
+    (bsc#1292213)
+  * 0003-imklog-use-only-the-leading-PRI-of-a-kernel-log-line.patch
+    (bsc#1292215)
+  * 0004-imklog-keep-kernel-prefix-scan-inside-the-line.patch
+    (bsc#1292214)
+  * 0005-imklog-escape-control-characters-in-kernel-messages.patch
+    (bsc#1292214)
+  * 0006-gtls-match-x509-name-peers-only-against-the-real-CN-.patch
+    (bsc#1292216)
+  * 0007-imudp-enforce-hostname-based-UDP-sender-ACLs.patch
+    (bsc#1292217)
+  * 0008-imuxsock-close-received-SCM_RIGHTS-descriptors.patch
+    (bsc#1292218)
+
+-------------------------------------------------------------------
 Wed Nov 25 07:22:41 UTC 2026 - Thomas Blume <Thomas.Blume@suse.com>
 
 - VUL-0: CVE-2026-132145: rsyslog: authentication bypass in omdtls 

@@ -1,0 +1,191 @@
+From c9e066522e345beee086f25418fb0b0457a699c4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 25 Nov 2026 09:21:47 +0000
+Subject: [PATCH 3/8] imklog: use only the leading PRI of a kernel log line
+
+Why: the text after the kernel prefix is not fully under kernel
+control; it can contain strings chosen by unprivileged processes,
+such as the task name. A "<NN>" there must not set facility or
+severity, and a continuation fragment must not be parsed as a new
+line.
+
+Impact: kernel lines whose text starts with "<NN>" keep the kernel's
+PRI and are no longer dropped or re-routed; split continuation
+fragments always get kern.info.
+
+Before/After: "<6> <8>x" became user.emerg (or was dropped); now it is
+kern.info with text "<8>x".
+
+Technical: Syslog() no longer looks for a second PRI at offset 3 or 4.
+That code served systemd writing "<NN>" into /dev/kmsg on kernels
+before 3.5; since then the kernel parses that prefix itself and
+delivers the facility in the leading PRI, which imklog still honors
+(subject to permitnonkernelfacility). Removing the branch also removes
+the pMsg[3]/pMsg[4] reads that could pass the end of short lines.
+readklog() now tracks whether the next data continues a line that was
+already submitted, either split at maxMessageSize or flushed when the
+read loop ended. Such a fragment is submitted without PRI and kernel
+timestamp parsing. The state is reset when the log is opened.
+New LogPath-based tests cover both permitnonkernelfacility settings and
+a line split at maxMessageSize with "<0>" at the split offset.
+
+Exploitation requires a local user who can get chosen text into a
+kernel log line on a system that runs imklog.
+Severity: Low.
+
+Security advisory: GHSA-vj8g-x55g-mp3x
+CVE: pending
+
+Found during an internal security audit by Rainer Gerhards of Adiscon
+with Claude Code.
+
+With the help of AI-Agents: Claude Code
+---
+ plugins/imklog/bsd.c    | 28 +++++++++++++++++++++-------
+ plugins/imklog/imklog.c | 28 +++++++++-------------------
+ plugins/imklog/imklog.h |  2 +-
+ 3 files changed, 31 insertions(+), 27 deletions(-)
+
+diff --git a/plugins/imklog/bsd.c b/plugins/imklog/bsd.c
+index de5be2282..96fdf77a8 100644
+--- a/plugins/imklog/bsd.c
++++ b/plugins/imklog/bsd.c
+@@ -45,6 +45,12 @@
+ 
+ /* globals */
+ static int fklog = -1; /* kernel log fd */
++/* nonzero if the next data read continues a line whose first part was
++ * already submitted (split at maxMessageSize or flushed when the read
++ * loop ended). Such a fragment has no kernel prefix: it must not be
++ * parsed for a PRI or a timestamp.
++ */
++static int bNextIsContinuation = 0;
+ 
+ #ifndef _PATH_KLOG
+     #ifdef OS_LINUX
+@@ -69,7 +75,7 @@ static int fklog = -1; /* kernel log fd */
+  * prevents us from doing so). However, the difference is very minor.
+  * rgerhards, 2011-06-24
+  */
+-static void submitSyslog(modConfData_t *pModConf, syslog_pri_t pri, uchar *buf) {
++static void submitSyslog(modConfData_t *pModConf, syslog_pri_t pri, uchar *buf, const int bContinuation) {
+     long secs;
+     long usecs;
+     long secOffs;
+@@ -80,6 +86,8 @@ static void submitSyslog(modConfData_t *pModConf, syslog_pri_t pri, uchar *buf)
+     struct timeval tv;
+     struct timeval *tp = NULL;
+ 
++    if (bContinuation) goto done;
++
+     /* find end of pri */
+     int endpri = 1;
+     while (buf[endpri] != '>' && endpri < 5) ++endpri;
+@@ -145,11 +153,11 @@ static void submitSyslog(modConfData_t *pModConf, syslog_pri_t pri, uchar *buf)
+     tp = &tv;
+ 
+ done:
+-    Syslog(pModConf, pri, buf, tp);
++    Syslog(pModConf, pri, buf, tp, !bContinuation);
+ }
+ #else /* now comes the BSD "code" (just a shim) */
+-static void submitSyslog(modConfData_t *pModConf, syslog_pri_t pri, uchar *buf) {
+-    Syslog(pModConf, pri, buf, NULL);
++static void submitSyslog(modConfData_t *pModConf, syslog_pri_t pri, uchar *buf, const int bContinuation) {
++    Syslog(pModConf, pri, buf, NULL, !bContinuation);
+ }
+ #endif /* #ifdef LINUX */
+ 
+@@ -165,6 +173,7 @@ rsRetVal klogWillRunPrePrivDrop(modConfData_t *pModConf) {
+     char errmsg[2048];
+     DEFiRet;
+ 
++    bNextIsContinuation = 0;
+     fklog = open((char *)GetPath(pModConf), O_RDONLY, 0);
+     if (fklog < 0) {
+         imklogLogIntMsg(LOG_ERR, "imklog: cannot open kernel log (%s): %s.", GetPath(pModConf),
+@@ -255,16 +264,21 @@ static void readklog(modConfData_t *pModConf) {
+ 
+         for (p = (char *)pRcv; (q = strchr(p, '\n')) != NULL; p = q + 1) {
+             *q = '\0';
+-            submitSyslog(pModConf, LOG_INFO, (uchar *)p);
++            submitSyslog(pModConf, LOG_INFO, (uchar *)p, bNextIsContinuation);
++            bNextIsContinuation = 0;
+         }
+         len = strlen(p);
+         if (len >= iMaxLine - 1) {
+-            submitSyslog(pModConf, LOG_INFO, (uchar *)p);
++            submitSyslog(pModConf, LOG_INFO, (uchar *)p, bNextIsContinuation);
++            bNextIsContinuation = 1;
+             len = 0;
+         }
+         if (len > 0) memmove(pRcv, p, len + 1);
+     }
+-    if (len > 0) submitSyslog(pModConf, LOG_INFO, pRcv);
++    if (len > 0) {
++        submitSyslog(pModConf, LOG_INFO, pRcv, bNextIsContinuation);
++        bNextIsContinuation = 1;
++    }
+ 
+     if (pRcv != bufRcv) free(pRcv);
+ }
+diff --git a/plugins/imklog/imklog.c b/plugins/imklog/imklog.c
+index 16b707737..08d122ae4 100644
+--- a/plugins/imklog/imklog.c
++++ b/plugins/imklog/imklog.c
+@@ -239,30 +239,20 @@ rsRetVal imklogLogIntMsg(syslog_pri_t priority, const char *fmt, ...) {
+ 
+ 
+ /* log a kernel message. If tp is non-NULL, it contains the message creation
+- * time to use.
++ * time to use. If bParsePRI is set, a PRI at the start of pMsg is used;
++ * it is not set for the continuation of a split line, which has no prefix.
++ * Only the PRI that starts a kernel log line is honored. The text after
++ * it may contain strings chosen by unprivileged processes (for example
++ * the task name), so a "<NN>" there is message content, not a PRI. Writers
++ * to /dev/kmsg get their facility into that leading PRI from the kernel
++ * itself (Linux 3.5 and later).
+  * rgerhards, 2008-04-14
+  */
+-rsRetVal Syslog(modConfData_t *pModConf, syslog_pri_t priority, uchar *pMsg, struct timeval *tp) {
+-    syslog_pri_t pri;
+-    int bPRISet = 0;
++rsRetVal Syslog(modConfData_t *pModConf, syslog_pri_t priority, uchar *pMsg, struct timeval *tp, const int bParsePRI) {
+     rsRetVal localRet;
+     DEFiRet;
+ 
+-    /* then check if we have two PRIs. This can happen in case of systemd,
+-     * in which case the second PRI is the right one.
+-     */
+-    if (pMsg[3] == '<' || (pMsg[3] == ' ' && pMsg[4] == '<')) { /* could be a pri... */
+-        uchar *pMsgTmp = pMsg + ((pMsg[3] == '<') ? 3 : 4);
+-        localRet = parsePRI(&pMsgTmp, &pri);
+-        if (localRet == RS_RET_OK && pri >= 8 && pri <= LOG_MAXPRI) {
+-            /* *this* is our PRI */
+-            DBGPRINTF("imklog detected secondary PRI(%d) in klog msg\n", pri);
+-            pMsg = pMsgTmp;
+-            priority = pri;
+-            bPRISet = 1;
+-        }
+-    }
+-    if (!bPRISet) {
++    if (bParsePRI) {
+         localRet = parsePRI(&pMsg, &priority);
+         if (localRet != RS_RET_INVALID_PRI && localRet != RS_RET_OK) FINALIZE;
+     }
+diff --git a/plugins/imklog/imklog.h b/plugins/imklog/imklog.h
+index 4652ce2a2..0a8f52b48 100644
+--- a/plugins/imklog/imklog.h
++++ b/plugins/imklog/imklog.h
+@@ -62,7 +62,7 @@ int klogFacilIntMsg(void);
+ 
+ /* the functions below may be called by the drivers */
+ rsRetVal imklogLogIntMsg(syslog_pri_t priority, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
+-rsRetVal Syslog(modConfData_t *pModConf, syslog_pri_t priority, uchar *msg, struct timeval *tp);
++rsRetVal Syslog(modConfData_t *pModConf, syslog_pri_t priority, uchar *msg, struct timeval *tp, const int bParsePRI);
+ 
+ /* prototypes */
+ extern int klog_getMaxLine(void); /* work-around for klog drivers to get configured max line size */
+-- 
+2.56.0
+

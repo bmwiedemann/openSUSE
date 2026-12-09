@@ -1,0 +1,116 @@
+From a4c6ea1dc65a6dfd54b216f2dfd2797a474effe6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 25 Nov 2026 09:21:47 +0000
+Subject: [PATCH 5/8] imklog: escape control characters in kernel messages
+
+Why: kernel log text can contain control characters chosen by
+unprivileged processes, for example in the task name. imklog builds its
+messages without the parser, so the control character escaping that
+applies to other inputs never ran for kernel messages, and terminal
+escape sequences reached log files and terminals unchanged.
+
+Impact: kernel messages now follow the global control character
+settings; with the defaults, control characters appear as #ooo escapes.
+
+Before/After: ESC and CR from kernel text were written raw; now they
+are written as #033 and #015.
+
+Technical: enqMsg() is the only place where imklog creates messages
+from kernel text. It now calls the parser's SanitizeMsg() after setting
+the raw message, as imjournal and imuxsock do for messages they build
+themselves. This applies parser.escapeControlCharactersOnReceive and
+the related escape settings (C-style, tab, 8-bit, NUL, trailing LF/CR).
+Configurations that turned control character escaping off keep the
+raw bytes. The imklog module documentation describes the handling. A
+new LogPath-based test checks ESC, CR and BEL escaping, also after a
+stripped kernel timestamp.
+
+The imklog page now lists every receive-side setting that applies to
+kernel text with its default: parser.escapeControlCharactersOnReceive,
+parser.escapeControlCharacterTab (tabs become #011 by default),
+parser.escape8BitCharactersOnReceive (default off) and
+parser.dropTrailingCROnReception, and notes that on kernels before 3.5
+a writer's "<NN>" stays in the text and the message keeps the kern
+facility.
+
+YAML companions run the GHSA-vj8g-x55g-mp3x permitnonkernelfacility
+on/off regression cases through the YAML frontend
+(imklog_secondary_pri.sh with IMKLOG_KTEXT_YAML=YES).
+
+Severity: Low.
+
+Security advisory: GHSA-pw82-9r22-hjqg
+CVE: pending
+
+Found during an internal security audit by Rainer Gerhards of Adiscon
+with Claude Code.
+
+With the help of AI-Agents: Claude Code
+---
+ plugins/imklog/imklog.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/plugins/imklog/imklog.c b/plugins/imklog/imklog.c
+index 08d122ae4..aad998ab7 100644
+--- a/plugins/imklog/imklog.c
++++ b/plugins/imklog/imklog.c
+@@ -54,6 +54,7 @@
+ #include "parserif.h"
+ #include "obj.h"
+ #include "msg.h"
++#include "parser.h"
+ #include "module-template.h"
+ #include "datetime.h"
+ #include "imklog.h"
+@@ -71,7 +72,8 @@ MODULE_CNFNAME("imklog")
+ 
+ /* Module static data */
+ DEF_IMOD_STATIC_DATA;
+-DEFobjCurrIf(datetime) DEFobjCurrIf(ruleset) DEFobjCurrIf(glbl) DEFobjCurrIf(prop) DEFobjCurrIf(net)
++DEFobjCurrIf(datetime) DEFobjCurrIf(ruleset) DEFobjCurrIf(glbl) DEFobjCurrIf(parser) DEFobjCurrIf(prop)
++    DEFobjCurrIf(net)
+ 
+     /* config settings */
+     typedef struct configSettings_s {
+@@ -158,6 +160,7 @@ static rsRetVal enqMsg(uchar *const __restrict__ msg,
+                        ratelimit_t *ratelimiter) {
+     struct syslogTime st;
+     smsg_t *pMsg;
++    size_t len;
+     DEFiRet;
+ 
+     assert(msg != NULL);
+@@ -171,7 +174,13 @@ static rsRetVal enqMsg(uchar *const __restrict__ msg,
+     }
+     MsgSetFlowControlType(pMsg, eFLOWCTL_LIGHT_DELAY);
+     MsgSetInputName(pMsg, pInputName);
+-    MsgSetRawMsgWOSize(pMsg, (char *)msg);
++    len = ustrlen(msg);
++    MsgSetRawMsg(pMsg, (char *)msg, len);
++    /* kernel text may contain bytes chosen by unprivileged processes (e.g.
++     * the task name). These messages are not run through the parser, so
++     * apply its control character handling here, as other inputs do.
++     */
++    if (len > 0) parser.SanitizeMsg(pMsg);
+     MsgSetRuleset(pMsg, runModConf->pBindRuleset);
+     MsgSetMSGoffs(pMsg, 0); /* we do not have a header... */
+     MsgSetRcvFrom(pMsg, glbl.GetLocalHostNameProp());
+@@ -460,6 +469,7 @@ BEGINmodExit
+     /* release objects we used */
+     objRelease(glbl, CORE_COMPONENT);
+     objRelease(net, CORE_COMPONENT);
++    objRelease(parser, CORE_COMPONENT);
+     objRelease(datetime, CORE_COMPONENT);
+     objRelease(ruleset, CORE_COMPONENT);
+     objRelease(prop, CORE_COMPONENT);
+@@ -491,6 +501,7 @@ BEGINmodInit()
+     *ipIFVersProvided = CURR_MOD_IF_VERSION; /* we only support the current interface specification */
+     CODEmodInit_QueryRegCFSLineHdlr CHKiRet(objUse(datetime, CORE_COMPONENT));
+     CHKiRet(objUse(glbl, CORE_COMPONENT));
++    CHKiRet(objUse(parser, CORE_COMPONENT));
+     CHKiRet(objUse(prop, CORE_COMPONENT));
+     CHKiRet(objUse(ruleset, CORE_COMPONENT));
+     CHKiRet(objUse(net, CORE_COMPONENT));
+-- 
+2.56.0
+

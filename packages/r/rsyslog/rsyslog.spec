@@ -249,6 +249,14 @@ Patch11:        0007-CVE-2026-129838-rsyslog-imuxsock-trusted-property-at.patch
 Patch12:        0008-CVE-2026-129839-rsyslog-template-JSON-escaping-defec.patch
 Patch13:        0009-CVE-2026-129837-rsyslog-weekday-formatting-crash-bsc.patch
 Patch14:        0001-CVE-2026-132145-rsyslog-authentication-bypass-in-omd.patch
+Patch15:        0001-imjournal-escape-control-characters-in-journal-tags.patch
+Patch16:        0002-imjournal-bound-the-size-of-journal-derived-fields.patch
+Patch17:        0003-imklog-use-only-the-leading-PRI-of-a-kernel-log-line.patch
+Patch18:        0004-imklog-keep-kernel-prefix-scan-inside-the-line.patch
+Patch19:        0005-imklog-escape-control-characters-in-kernel-messages.patch
+Patch20:        0006-gtls-match-x509-name-peers-only-against-the-real-CN-.patch
+Patch21:        0007-imudp-enforce-hostname-based-UDP-sender-ACLs.patch
+Patch22:        0008-imuxsock-close-received-SCM_RIGHTS-descriptors.patch
 
 # this is a dirty hack since % dir does only work for the specified directory and nothing above
 # but I want to be able to switch this to /etc/apparmor.d once the profiles received more testing
