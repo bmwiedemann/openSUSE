@@ -84,6 +84,15 @@ data types and operations on these data types, as well as memory
 ordering constraints required for coordinating multiple threads through
 atomic variables.
 
+%package     -n libboost_charconv-devel
+Summary:        Development headers for Boost.Charconv
+Group:          Development/Libraries/C and C++
+Requires:       libboost_charconv%{boost_version}-devel
+
+%description -n libboost_charconv-devel
+Development headers and libraries for Boost.Charconv, a library that
+converts character buffers to numbers, and numbers to character buffers.
+
 %package     -n libboost_container-devel
 Summary:        Development headers for Boost.Container
 Group:          Development/Libraries/C and C++
@@ -468,6 +477,9 @@ cp %{SOURCE1} .
 %doc README
 
 %files -n libboost_atomic-devel
+%doc README
+
+%files -n libboost_charconv-devel
 %doc README
 
 %files -n libboost_container-devel
