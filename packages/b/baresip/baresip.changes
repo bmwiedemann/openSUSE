@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Wed Dec  9 18:44:38 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 4.14.0
+  * ice: keep the selected pair after a re-INVITE.
+  * account: map tel: URIs to SIP URIs with user=phone.
+  * atransferexec is now able to do attendant transfer on
+    consultation call.
+  * menu: attended xfer - use print functions.
+  * sdp: fix off-by-one in fingerprint decoding.
+  * test: increase test_call_mediaenc timeout.
+  * audio: reset receiver buffer when receive is switched off.
+  * audio: restart the transmit thread when the encoder is set.
+  * test/ccheck: list_head is also safe for check_list_unlink.
+  * audio: adapt tx pipeline when audio_set_source() changes
+    parameters.
+  * play: prefer native WAV player.
+  * opus,aureceiver: no PLC before the first decoded packet.
+  * amr: keep bandwidth-efficient decode buffer per call.
+  * modules/aaudio: prevent crash caused by double execution of
+    AAudioStream_close().
+  * sipreg: add Contact rewrite from Via received/rport.
+  * call: start RTCP after the media NAT connects with SDES-SRTP.
+  * call: defer Replaces dialog termination until successful answer.
+  * audio: offer telephone-event per codec clock rate.
+  * aaudio: remove unused aaudio_close_stream().
+  * audiounit: remove unused session helpers.
+  * test: additional testcases for account.
+  * aaudio: fix hang when stream is closed during restart.
+  * test: additional testing of audio_xxx functions in peerconn.
+  * jbuf: update doxygen comment for jbuf_set_id().,
+  * test: change log-level from warning to info.
+  * doxygen: remove deprecated config options (doxygen 1.18.0).
+
+-------------------------------------------------------------------
 Wed Nov  4 20:31:29 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 4.13.0

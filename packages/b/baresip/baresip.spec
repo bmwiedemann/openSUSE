@@ -20,7 +20,7 @@
 %global sover   30
 %global libname lib%{name}%{sover}
 Name:           baresip
-Version:        4.13.0
+Version:        4.14.0
 Release:        0
 Summary:        Modular SIP useragent
 License:        BSD-3-Clause
@@ -52,7 +52,7 @@ BuildRequires:  pkgconfig(libmp3lame)
 BuildRequires:  pkgconfig(libmpg123)
 BuildRequires:  pkgconfig(libpipewire-0.3)
 BuildRequires:  pkgconfig(libpulse)
-BuildRequires:  pkgconfig(libre) >= 4.0.0
+BuildRequires:  pkgconfig(libre) >= 4.14.0
 BuildRequires:  pkgconfig(libswscale)
 BuildRequires:  pkgconfig(libv4l2)
 BuildRequires:  pkgconfig(opencore-amrnb)
