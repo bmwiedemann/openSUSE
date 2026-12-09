@@ -19,7 +19,7 @@
 %if 0%{?suse_version} == 1500
 %global force_gcc_version 14
 %endif
-%if 0%{?suse_version}
+%if 0%{?suse_version} <= 1500
 %bcond_without  apparmor
 %else
 %bcond_with     apparmor
@@ -38,15 +38,21 @@
 %bcond_with     dnsdist_luajit
 %endif
 %endif
+
+%if 0%{?suse_version} >= 1699
+%bcond_without  dnsdist_yaml_config
+%else
+%bcond_with     dnsdist_yaml_config
+%endif
+
 #
 # this should only be needed if we have to patch the ragel files
 # in which case it might be faster to just run it locally and put the regenerated file into the tarball
 %bcond_with     dnsdist_ragel
-%bcond_with     dnsdist_yaml_config
 %bcond_with     dnsdist_quiche
 %bcond_with     dnsdist_xdp
 Name:           dnsdist
-Version:        2.0.7
+Version:        2.0.12
 Release:        0
 Summary:        A highly DNS-, DoS- and abuse-aware loadbalancer
 License:        GPL-2.0-only
@@ -54,7 +60,8 @@ Group:          Productivity/Networking/DNS/Servers
 URL:            https://www.powerdns.com/
 Source0:        https://downloads.powerdns.com/releases/dnsdist-%{version}.tar.xz
 Source1:        https://downloads.powerdns.com/releases/dnsdist-%{version}.tar.xz.sig
-Source2:        https://dnsdist.org/_static/dnsdist-keyblock.asc#/dnsdist.keyring
+# keyring updated manually from https://dnsdist.org/_static/dnsdist-keyblock.asc
+Source2:        dnsdist.keyring
 Source3:        vendor.tar.xz
 Source10:       dnsdist.user
 Source11:       dnsdist.lua
@@ -62,6 +69,7 @@ Source12:       usr.sbin.dnsdist
 Source13:       local.usr.sbin.dnsdist
 Source99:       series
 Source100:      README.md
+Patch1:         rust-build-fix.patch
 BuildRequires:  gcc%{?force_gcc_version}
 BuildRequires:  gcc%{?force_gcc_version}-c++
 BuildRequires:  libboost_headers-devel

@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Wed Dec  9 15:42:39 UTC 2026 - Adam Majer <amajer@suse.com>
+
+- update to 2.0.12
+  https://www.dnsdist.org/changelog.html#change-2.0.12
+  - CVE-2026-85567: failure to disable the internal HTTP API when configured with an empty API key can lead to read-only authentication bypass (bsc#1292087)
+  - CVE-2026-85563: improper processing of HTTP request bodies in DoH `GET` queries can lead to reverse-proxy cache pollution (bsc#1292084)
+  - CVE-2026-85561: improper outgoing TCP connection reuse with trusted `X-Forwarded-For` headers in DoH proxy protocol mode can lead to client IP spoofing (bsc#1292083)
+  - CVE-2026-123755: improper handling of crafted AXFR/IXFR zone transfer queries can stall shared backend TCP connections and cause denial of service (bsc#1292082)
+  - CVE-2026-85566: improper packet parsing when outgoing EDNS Client Subnet is enabled can lead to source IP forgery or DNS record/EDNS option smuggling (bsc#1292081)
+  - CVE-2026-85564: delayed memory release for cancelled QUIC streams in DoQ and DoH3 can lead to denial of service via memory exhaustion (bsc#1292079)
+  - CVE-2026-123756: insufficient input validation on crafted HTTP requests in the internal webserver can lead to denial of service (bsc#1292078)
+  - CVE-2026-85565: improper handling of oversized DoH queries can lead to backend TCP desynchronization and denial of service (bsc#1292077)
+  - CVE-2026-85562: improper precedence handling of multiple `X-Forwarded-For` headers in DoH can lead to client IP spoofing (bsc#1292076)
+  - Enforce EDNS option record has root as its name
+
+For details in other point version fixes see:
+  https://www.dnsdist.org/changelog.html#change-2.0.11
+  https://www.dnsdist.org/changelog.html#change-2.0.10
+  https://www.dnsdist.org/changelog.html#change-2.0.9
+  https://www.dnsdist.org/changelog.html#change-2.0.8
+
+- enable YAML config in TW
+- disable apparmor-profiles on 16.x
+- rust-build-fix.patch: fix build with LTO optimizations
+
+-------------------------------------------------------------------
 Tue Jul 28 16:21:50 UTC 2026 - Adam Majer <adam.majer@suse.de>
 
 - update to 2.0.7

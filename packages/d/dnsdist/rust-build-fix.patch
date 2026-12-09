@@ -1,0 +1,26 @@
+Index: dnsdist-2.0.12/Makefile.am
+===================================================================
+--- dnsdist-2.0.12.orig/Makefile.am
++++ dnsdist-2.0.12/Makefile.am
+@@ -542,7 +542,7 @@ endif
+ 
+ if HAVE_YAML_CONFIGURATION
+ nodist_dnsdist_SOURCES += dnsdist-configuration-yaml-items-generated.cc
+-dnsdist_LDADD += $(DNSDIST_RUST_LIBS)
++dnsdist_LDADD += -Wl,--whole-archive $(DNSDIST_RUST_LIBS) -Wl,--no-whole-archive
+ endif
+ 
+ if !HAVE_LUA_HPP
+Index: dnsdist-2.0.12/dnsdist-rust-lib/rust/meson.build
+===================================================================
+--- dnsdist-2.0.12.orig/dnsdist-rust-lib/rust/meson.build
++++ dnsdist-2.0.12/dnsdist-rust-lib/rust/meson.build
+@@ -27,7 +27,7 @@ lib_dnsdist_rust = custom_target('libdns
+ )
+ 
+ dep_dnsdist_rust_lib = declare_dependency(
+-  link_with: lib_dnsdist_rust[0],
++  link_args: ['-Wl,--whole-archive', meson.current_build_dir() / outfile, '-Wl,--no-whole-archive'],
+   sources: lib_dnsdist_rust[1],
+   include_directories: [include_directories('..')],
+ )
