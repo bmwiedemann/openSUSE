@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec  8 23:02:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.3.0:
+  * Optimize the streaming paths: StreamMessagesHandler output,
+    subgraph and v2 streaming, and scan only new input messages
+    in stream_mode="messages"
+  * Forward the cancel message through the v3 run stream
+  * Stop the sync stream waiter from occupying a max_concurrency
+    worker
+  * Derive ids of id-less input messages from the run id
+  * Drop Python 3.10 support, requiring Python >= 3.11
+  * No dependency changes
+
+-------------------------------------------------------------------
 Thu Dec  3 17:00:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.2.25:
