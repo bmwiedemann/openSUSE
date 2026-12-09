@@ -2620,4 +2620,12 @@ Needs to go together with libsemanage change</comment>
     <comment>needs to go with 3.12 update</comment>
     <requestid>1402974</requestid>
   </revision>
+  <revision rev="187" vrev="1">
+    <srcmd5>a15217fe8cbcaec44b43a85446788ece</srcmd5>
+    <version>20261208</version>
+    <time>1796841302</time>
+    <user>anag_factory</user>
+    <comment>fix 3.12 update</comment>
+    <requestid>1403904</requestid>
+  </revision>
 </revisionlist>
