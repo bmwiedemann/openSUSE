@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Sat Dec  5 23:40:13 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update req to version 4.0.0.
+  ## Req 4.0.0
+
+  * Added the `httpConfigOnResponse` field to `HttpConfig`, which allows
+    performing an action (e.g. logging) on the final response before it is
+    checked. See [PR 184](https://github.com/mrkkrp/req/pull/184).
+
+  * The global manager is now created with `newTlsManager` from
+    `http-client-tls`, so `socks5://` and `socks5h://` URLs in the
+    `HTTP_PROXY` and `HTTPS_PROXY` environment variables are now supported.
+    [Issue 66](https://github.com/mrkkrp/req/issues/66).
+
+  * Req no longer depends on `crypton-connection` and `data-default-class`
+    directly. See [PR 205](https://github.com/mrkkrp/req/pull/205).
+
+  * Added the `(/!)` operator, which appends a path segment to a `Url`
+    without percent-encoding it. This allows us to call e.g. OData services.
+    [Issue 157](https://github.com/mrkkrp/req/issues/157).
+
+  * `renderUrl` now percent-encodes path segments in the same way they are
+    encoded in requests. Previously they were rendered as is, so e.g. a
+    segment containing a slash was rendered as two segments. See [PR
+    208](https://github.com/mrkkrp/req/pull/208).
+
+  * Added the `httpConfigMaxResponseBodySize` field to `HttpConfig` and the
+    `ResponseBodyTooLargeException` constructor to `HttpException`. When the
+    limit is set, reading more bytes from the response body results in the
+    exception. [Issue 174](https://github.com/mrkkrp/req/issues/174).
+
+-------------------------------------------------------------------
 Mon Nov 30 18:15:45 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update list of configured Cabal flags.

@@ -20,14 +20,13 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        3.13.4
+Version:        4.0.0
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        HTTP client library
 License:        BSD-3-Clause
 URL:            https://hackage.haskell.org/package/%pkg_name
 Source0:        https://hackage.haskell.org/package/%pkg_name-%{version}/%pkg_name-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%pkg_name-%{version}/revision/10.cabal#/%{pkg_name}.cabal
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-aeson-devel
 BuildRequires:  ghc-authenticate-oauth-devel
@@ -36,8 +35,6 @@ BuildRequires:  ghc-blaze-builder-devel
 BuildRequires:  ghc-bytestring-devel
 BuildRequires:  ghc-case-insensitive-devel
 BuildRequires:  ghc-containers-devel
-BuildRequires:  ghc-crypton-connection-devel
-BuildRequires:  ghc-data-default-class-devel
 BuildRequires:  ghc-exceptions-devel
 BuildRequires:  ghc-http-api-data-devel
 BuildRequires:  ghc-http-client-devel
@@ -62,8 +59,6 @@ BuildRequires:  ghc-blaze-builder-prof
 BuildRequires:  ghc-bytestring-prof
 BuildRequires:  ghc-case-insensitive-prof
 BuildRequires:  ghc-containers-prof
-BuildRequires:  ghc-crypton-connection-prof
-BuildRequires:  ghc-data-default-class-prof
 BuildRequires:  ghc-exceptions-prof
 BuildRequires:  ghc-http-api-data-prof
 BuildRequires:  ghc-http-client-prof
@@ -126,7 +121,6 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %prep
 %autosetup -p1 -n %pkg_name-%{version}
-cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
 %define cabal_configure_options -f-dev
