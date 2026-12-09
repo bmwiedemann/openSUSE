@@ -1,0 +1,8 @@
+<package name="guile-goblins" project="openSUSE:Factory">
+  <title>Distributed object programming environment for Guile</title>
+  <description>Guile Goblins is the Guile version of Spritely Goblins, a transactional,
+distributed programming environment following object capability
+security designs. Goblins allows cooperation between networked programs
+in a mutually suspicious network through OCapN, the Object Capability
+Network, including programs written in other Goblins implementations.</description>
+</package>
