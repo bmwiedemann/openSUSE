@@ -79,4 +79,12 @@
 - drop py313.patch (upstream)</comment>
     <requestid>1364037</requestid>
   </revision>
+  <revision rev="9" vrev="2">
+    <srcmd5>0a830399196913c6e3fd96ada8090f62</srcmd5>
+    <version>2.10.1</version>
+    <time>1796841517</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404370</requestid>
+  </revision>
 </revisionlist>
