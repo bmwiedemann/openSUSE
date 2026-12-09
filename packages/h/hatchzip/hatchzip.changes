@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Tue Dec  8 21:02:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.14:
+  * Pack a folder into a ZIP (--keep-source, --check plans only);
+    written via temp name and verified before naming
+  * New listing API to check an archive from its index before
+    downloading, for tools like HatchZip Link
+  * Agent skill for Claude Code and agents; hatchzip.dev/space
+    shows the free space an archive needs in the browser
+  * ARM64 Linux .deb and install-tested .debs on Ubuntu 22.04
+    and Debian 12/13
+  * SFV lists cover native split ZIPs and 4-digit parts; missing
+    .z02/.7z.0002 caught, game.zip.sfv found for .z01
+  * Windows: count free space on second disk in a folder and
+    handle subst drives; --nested extracts .7z.001, refuses gaps
+  * Flush folders above each batch; give-back restores on-screen
+    archive; oversized --keep-free refused; 7z gets estimate only
+  * Nix RAR and Intel Mac builds fixed
+  * Vendor the locked tree (new flate2, sha2, pin-project-lite
+    0.2.19)
+  * Rebase hatchzip-no-unrar.patch for zstd types and Keywords
+
+-------------------------------------------------------------------
 Wed Dec  2 09:08:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.13 (includes 0.1.12):

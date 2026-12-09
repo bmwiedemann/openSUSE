@@ -40,4 +40,12 @@
 - 16.1/ppc64le OOMs in %check like pre-existing Factory_PowerPC; unjudged arch.</comment>
     <requestid>1403176</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>9bfcf55400793ee9c380868a18f909a9</srcmd5>
+    <version>0.1.14</version>
+    <time>1796841378</time>
+    <user>anag_factory</user>
+    <comment>Update to version 0.1.14</comment>
+    <requestid>1404219</requestid>
+  </revision>
 </revisionlist>
