@@ -502,4 +502,12 @@ See the COPYING file. There are GPL-2.0+ (with openssl linking exceptions for pg
     <comment>1</comment>
     <requestid>1386236</requestid>
   </revision>
+  <revision rev="53" vrev="2">
+    <srcmd5>928d965d899c108a47f55f69ffc751b8</srcmd5>
+    <version>2.9.13</version>
+    <time>1796841512</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404379</requestid>
+  </revision>
 </revisionlist>

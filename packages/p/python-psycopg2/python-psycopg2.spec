@@ -29,6 +29,8 @@ BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools >= 70.1}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
+BuildRequires:  postgresql-contrib
+BuildRequires:  postgresql-server
 BuildRequires:  python-rpm-macros
 # newer postgresql packages pg_config in -server-devel
 %if 0%{?sle_version} > 150100 || 0%{?suse_version} > 1500
@@ -60,13 +62,22 @@ export CFLAGS="%{optflags} -fno-strict-aliasing"
 
 %install
 %pyproject_install
-%python_expand rm -rf %{buildroot}%{$python_sitearch}/psycopg2/tests # Don't package testsuite
 %fdupes %{buildroot}/%{_mandir}  # Create symlinks for man pages
 %python_expand %fdupes %{buildroot}%{$python_sitearch}
 
 %check
-# tests require running PGSQL
-#%%python_expand PYTHONPATH=%%{buildroot}%%{$python_sitearch} $python -m unittest discover
+# Private test server (UTF8: Leap builds in the C locale); the last two -c
+# settings and the empty REPL_DSN enable the 2PC and replication tests.
+export PGDATA="$PWD/pgdata"
+export PGHOST="$PWD/pgsocket"
+mkdir -p "$PGHOST"
+initdb --encoding=UTF8
+pg_ctl -o "-c listen_addresses='' -k $PGHOST -c max_prepared_transactions=10 -c wal_level=logical" start
+createdb psycopg2_test
+psql -d psycopg2_test -c "CREATE EXTENSION hstore"
+export PSYCOPG2_TEST_REPL_DSN=
+%pyunittest_arch
+pg_ctl stop
 
 %files %{python_files}
 %license LICENSE

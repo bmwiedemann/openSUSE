@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec  7 18:14:00 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream test suite in %check against a temporary
+  PostgreSQL server; add postgresql-server and postgresql-contrib
+  as test-only BuildRequires.
+- Drop the no-op removal of psycopg2/tests: upstream has not
+  installed the tests since 2.8.
+
+-------------------------------------------------------------------
 Sat Oct 17 15:36:50 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.9.13:
