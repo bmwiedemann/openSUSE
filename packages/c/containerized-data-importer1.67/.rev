@@ -1,0 +1,29 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>ffdd780a6dc2cd114f60ff94f422aa85</srcmd5>
+    <version>1.67.0</version>
+    <time>1796841414</time>
+    <user>anag_factory</user>
+    <comment>New package containerized-data-importer1.67: CDI v1.67.0
+
+Note:
+kubevirt1.9 uses cdi1.66 and virt-template0.2
+kubevirt1.10 uses cdi1.67 and virt-template0.3
+
+Notable changes:
+- The importer ships cdi-env-extractor in place of cdi-containerimage-server
+- The tests subpackage ships the fixture and request manifests and upload inputs the e2e suite needs.
+- Carries 0001-tests-lift-client-qps-burst.patch (test suite only).
+- Bundled Go dependencies re-vendored (no source changes):
+  * golang.org/x/net 0.62.0, golang.org/x/crypto 0.58.0, golang.org/x/text 0.43.0
+  * google.golang.org/grpc 1.83.2
+  * github.com/moby/sys/user 0.4.1, github.com/moby/spdystream 0.5.1
+  * github.com/ulikunitz/xz 0.5.15
+  * go.opentelemetry.io/otel 1.47.0
+  * github.com/klauspost/compress 1.20.2
+  * github.com/gorilla/websocket 1.5.1
+
+https://github.com/kubevirt/containerized-data-importer/releases/tag/v1.67.0</comment>
+    <requestid>1404249</requestid>
+  </revision>
+</revisionlist>

@@ -1,0 +1,36 @@
+-------------------------------------------------------------------
+Tue Dec  8 11:42:18 UTC 2026 - Victor Carvalho <victor.carvalho@suse.com>
+
+- Initial package containerized-data-importer1.67: CDI v1.67.0, a
+  versioned fork of the containerized-data-importer1.66 packaging with
+  a fresh changelog, so that multiple minor releases are maintained in
+  parallel; the pre-fork history lives in
+  containerized-data-importer1.66. CDI 1.67 is the release paired with
+  KubeVirt 1.10.
+  Release notes:
+  https://github.com/kubevirt/containerized-data-importer/releases/tag/v1.67.0
+- Same binary set as 1.66; manifests and the compiled e2e suite install
+  under the versioned data directory cdi-1.67.
+- Carry 0001-tests-lift-client-qps-burst.patch (test-only, applies to
+  the -tests subpackage e2e suite; not yet upstream).
+- The importer subpackage ships cdi-env-extractor in place of
+  cdi-containerimage-server: node-pull imports now mount the source
+  image as an image volume, and the importer pod copies
+  /usr/bin/cdi-env-extractor to read the image's environment.
+- Ship in the tests subpackage what the suite needs to run: the
+  fixture manifests rendered against the upstream quay.io/kubevirt
+  fixture images at v1.67.0, the request manifests from tests/manifests
+  (with the generated out/dv1024MiPVC.yaml) and the upload inputs from
+  tests/images, installed next to the binary
+  under /usr/share/cdi-1.67/tests.
+- The tarball is v1.67.0 with the bundled Go dependencies re-vendored
+  (go.mod/go.sum/vendor only, no source changes) to the releases fixing
+  the known security issues:
+  * golang.org/x/net 0.62.0, golang.org/x/crypto 0.58.0,
+    golang.org/x/text 0.43.0
+  * google.golang.org/grpc 1.83.2
+  * github.com/moby/sys/user 0.4.1, github.com/moby/spdystream 0.5.1
+  * github.com/ulikunitz/xz 0.5.15
+  * go.opentelemetry.io/otel 1.47.0
+  * github.com/klauspost/compress 1.20.2
+  * github.com/gorilla/websocket 1.5.1
