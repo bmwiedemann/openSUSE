@@ -100,6 +100,7 @@ BuildRequires:  pkgconfig(zix-0)
 BuildRequires:  pkgconfig(zlib)
 # Nothing provides libavutil without a suffix
 Requires:       ffmpeg
+Requires:       qt6-qt5compat-imports
 Recommends:     %{name}-lang
 # No Provides/Obsoletes audacity-plugins: the 3.x plugin modules it stood
 # for (mod-script-pipe et al. under the audacity libdir) are dropped in 4.0.

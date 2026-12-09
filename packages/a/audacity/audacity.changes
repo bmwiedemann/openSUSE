@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec  7 13:09:59 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Fix stuck splash window [boo#1293716] by adding dep on qt5compat
+
+-------------------------------------------------------------------
 Sun Nov  8 09:18:02 UTC 2026 - Edgar Aichinger <edogawa@aon.at>
 
 - Fix build with Qt 6.12 by disabling QML cache generation
