@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec  8 20:24:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.153 (crosses 0.1.152; templates grow 753
+  to 761):
+  * 0.1.152 adds 5 HappyWan API video template JSONs
+    (text-to-video, image-to-video, reference-to-video, video
+    edit, video extend), plus refreshed search indexes
+  * 0.1.153 adds 3 Nano Banana Pro 3 API template JSONs
+    (text-to-image, image edit, layer split), plus refreshed
+    search indexes
+- No code or dependency change: the sdist still declares no
+  runtime requirements
+
+-------------------------------------------------------------------
 Sun Dec  6 00:03:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.151 (templates grow 750 to 753):

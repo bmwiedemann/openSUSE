@@ -421,4 +421,12 @@ entries are re-sorted. Data only, no code or dependency change.</comment>
     <comment>Update to 0.1.151: 3 new templates, OmniHuman 2.0 fix, refreshed indexes</comment>
     <requestid>1403345</requestid>
   </revision>
+  <revision rev="40" vrev="1">
+    <srcmd5>5f308eb3158c44a90f3ec0c7f2183f08</srcmd5>
+    <version>0.1.153</version>
+    <time>1796841395</time>
+    <user>anag_factory</user>
+    <comment>Update to version 0.1.153</comment>
+    <requestid>1404228</requestid>
+  </revision>
 </revisionlist>
