@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Tue Dec  8 07:20:12 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.1.0
+  Features
+  * parse: accept iterators of XML chunks (#448).
+  * require Python 3.11 or newer (#453).
+  Bug Fixes
+  * unparse: reject control characters in comments (#452).
+
+-------------------------------------------------------------------
+Fri Dec  4 20:01:13 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.0.6
+  Bug Fixes
+  * parse: preserve text across input chunks (#430) (#449).
+  * preserve attribute local name when namespace prefix is empty
+    (#419).
+  * streaming: discard ancestor data while preserving comment
+    postprocessor calls (#426).
+  * unparse: close the start tag before writing a comment with short
+    empty elements (#428).
+  * unparse: check namespace bindings and speed up text validation
+    (#451).
+  * unparse: use a colon for XML namespace prefixes (#450).
+  * unparse: preserve carriage returns (#432).
+  * unparse: reject invalid XML characters in text, attribute
+    values, and namespace declarations (#441).
+
+-------------------------------------------------------------------
 Wed Dec  2 11:48:55 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 1.0.5
