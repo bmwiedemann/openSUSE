@@ -1,0 +1,11 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>a94c1776d2d5a13d050b888a17e55dc2</srcmd5>
+    <version>20260815.gd298366</version>
+    <time>1796841320</time>
+    <user>anag_factory</user>
+    <comment>Ryzen SMU is a kernel driver that exposes access to the System Management Unit (SMU) for certain AMD Ryzen processors.
+Uses for ryzenadj, ZenSMU and potentially every other tools for it...</comment>
+    <requestid>1404106</requestid>
+  </revision>
+</revisionlist>

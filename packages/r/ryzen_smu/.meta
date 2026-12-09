@@ -1,0 +1,5 @@
+<package name="ryzen_smu" project="openSUSE:Factory">
+  <title></title>
+  <description>Ryzen SMU is a kernel driver that exposes access to the System Management Unit (SMU) for certain AMD Ryzen processors.</description>
+  <url>https://github.com/amkillam/ryzen_smu</url>
+</package>

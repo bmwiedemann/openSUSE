@@ -1,0 +1,78 @@
+-------------------------------------------------------------------
+Sun Nov 29 14:17:22 UTC 2026 - R_Nik_C@proton.me
+
+- Some .spec cleanup and improvements
+
+-------------------------------------------------------------------
+Fri Aug 21 08:44:38 UTC 2026 - Michael Gumsley <gumsley_6@hotmail.com>
+
+- Update to version 0+git.gd298366:
+  * Fix cpuid include on 7.2+ kernels (#53)
+  * smu: add Strix Halo PM table version 0x64010C (#50)
+
+-------------------------------------------------------------------
+Sat Jun 27 05:40:38 UTC 2026 - Michael Gumsley <gumsley_6@hotmail.com>
+
+- Update to version git.g1be4fb1:
+  * smu: document verified support for Ryzen AI 9 HX 370 (Strix Point) (#47)
+  * Fixed: test.py script failing preemptively due to formatting (#48)
+  * Add support for Strixpoint Ryzen AI 7 350 (#38)
+  * Note for Proxmox users (#35)
+  * Added Strix Halo support (#31)
+  * added PM table for the PRO variant of HX 370 (#19)
+  * Update Makefile (#10)
+  * README.md: update repository URL (#18)
+  * Add Storm Peak support, more pmtable sizes and various fixes (#7)
+  * Update broken table in rsmu_commands.md (#8)
+- Packaging
+  * Specify version 0 to streamline OBS workflow as upstream has
+    no tagged releases.
+
+-------------------------------------------------------------------
+Sat Jun 27 05:01:21 UTC 2026 - Michael Gumsley <gumsley_6@hotmail.com>
+
+- Update to version git.g1be4fb1:
+  * smu: document verified support for Ryzen AI 9 HX 370 (Strix Point) (#47)
+  * Fixed: test.py script failing preemptively due to formatting (#48)
+
+-------------------------------------------------------------------
+Sun May 24 09:29:30 UTC 2026 - Michael Gumsley <gumsley_6@hotmail.com>
+
+- Update to version git.g0bb95d9:
+  * Add support for Strixpoint Ryzen AI 7 350 (#38)
+  * Note for Proxmox users (#35)
+
+-------------------------------------------------------------------
+Tue Jan 06 04:12:21 UTC 2026 - Michael Gumsley <gumsley_6@hotmail.com>
+
+- Update to version git.g21c1e2c:
+  * Added Strix Halo support (#31)
+  * added PM table for the PRO variant of HX 370 (#19)
+  * Update Makefile (#10)
+  * README.md: update repository URL (#18)
+  * Add Storm Peak support, more pmtable sizes and various fixes (#7)
+  * Update broken table in rsmu_commands.md (#8)
+  * Add support for Ryzen 7840U, bump module version (#6)
+  * Various fixes (#5)
+  * add forgot codename
+  * Initial support for Hawk Point (Zen4)
+  * Fix typos in documentation
+
+-------------------------------------------------------------------
+Sun Apr 07 05:00:04 UTC 2024 - gumsley_6@hotmail.com
+
+- Update to version 1686941344.e61177d:
+  * Added Family Codename message during driver load
+  * Added make targets insmod and checkmod
+  * Fixed version logging
+  * Added version loggin in dmesg
+  * - Added Raphael support
+  * Updated to 0.1.4
+  * Increased SMU base read size per issue #17
+  * Fix HSMP addresses
+  * Added support for HSMP Zen2/3 mailbox Changed version to 0.1.3
+
+-------------------------------------------------------------------
+Wed Feb 16 15:08:57 UTC 2022 - Martin Hauke <mardnh@gmx.de>
+
+- Initial package, version 0.1.2+git20211205
