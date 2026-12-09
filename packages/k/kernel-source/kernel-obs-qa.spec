@@ -17,15 +17,15 @@
 # needsrootforbuild
 
 
-%define patchversion 7.3.7
+%define patchversion 7.3.8
 %define variant %{nil}
 
 %include %_sourcedir/kernel-spec-macros
 
 Name:           kernel-obs-qa
-Version:        7.3.7
+Version:        7.3.8
 %if 0%{?is_kotd}
-Release:        <RELEASE>.g507a45c
+Release:        <RELEASE>.g896cf5f
 %else
 Release:        0
 %endif
@@ -36,7 +36,7 @@ BuildRequires:  kernel-default
 # kernel-obs-build must be also configured as VMinstall, but is required
 # here as well to avoid that qa and build package build parallel
 %if ! 0%{?qemu_user_space_build}
-BuildRequires:  kernel-obs-build-srchash-507a45c477c7e258b5ae1721c64e226040ad6379
+BuildRequires:  kernel-obs-build-srchash-896cf5f0cd44a7e7f78f785bb4ce71018a82044b
 %endif
 BuildRequires:  modutils
 ExclusiveArch:  aarch64 armv6hl armv6l armv7hl armv7l ppc64le riscv64 s390x x86_64

@@ -18,8 +18,8 @@
 
 
 %define srcversion 7.3
-%define patchversion 7.3.7
-%define git_commit 507a45c477c7e258b5ae1721c64e226040ad6379
+%define patchversion 7.3.8
+%define git_commit 896cf5f0cd44a7e7f78f785bb4ce71018a82044b
 %define variant %{nil}
 %define compress_modules zstd
 %define compress_vmlinux xz
@@ -40,9 +40,9 @@
 %(chmod +x %_sourcedir/{guards,apply-patches,check-for-config-changes,group-source-files.pl,split-modules,modversions,kabi.pl,arch-symbols,check-module-license,splitflist,mergedep,moddep,modflist,kernel-subpackage-build})
 
 Name:           kernel-zfcpdump
-Version:        7.3.7
+Version:        7.3.8
 %if 0%{?is_kotd}
-Release:        <RELEASE>.g507a45c
+Release:        <RELEASE>.g896cf5f
 %else
 Release:        0
 %endif
