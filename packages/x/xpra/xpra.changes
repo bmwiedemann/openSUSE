@@ -1,4 +1,113 @@
 -------------------------------------------------------------------
+Tue Dec  1 21:07:52 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
+
+- Update to version 7.0.1:
+  * 🔧 Platforms, build and packaging:
+    - the codec package depended on unavailable OpenJPH library versions on
+      Debian Forky and Sid and Ubuntu Noble
+    - libvpl is only available for x86_64 RPM builds
+  * RPM repository updates:
+    - aioquic 1.9.1
+    - pylsqpack 1.1.2, 1.1.3
+    - NumPy 2.5.5
+    - TorchVision 0.29.2
+    - 2026-11-18 libyuv snapshot
+    - pip 26.3
+    - setuptools 84.2.1
+    - dbus-python 1.5.1
+    - PyYAML 6.0.4
+    - Cython 3.3.2
+  * MS Windows client:
+    - windows appeared in the wrong place on desktops with monitors left of or
+      above the primary display, and application-initiated moves and resizes
+      started from the wrong position
+    - window frames and content areas were the wrong size on monitors with a
+      different DPI from the system DPI
+    - windows could be sized or positioned incorrectly on very large desktops
+    - changing desktop scaling could size windows incorrectly and try to
+      resize minimized windows
+    - maximized windows rendered at the old size and the server could still
+      see them as maximized after restore
+    - windows restored from the taskbar could remain unmapped on the server
+    - the pointer was trapped inside open menus, making submenus unreachable,
+      and open menus could linger after switching applications
+    - clicking a window marked to stay inactive could steal focus
+    - unchanged window stacking following lock + unlock
+    - errors processing logon / logoff events
+    - test path fixup
+  * Client and desktop integration:
+    - clients ignored server changes to bells, cursors, webcam, clipboard and
+      its direction, bandwidth limits and whether they could start commands,
+      and the Monitors menu and session info kept showing the initial
+      display capabilities
+    - the application launch menu could show stale entries on MS Windows
+      and macOS
+    - cursor hotspots outside the image bounds could cause errors
+    - the session start dialog could mishandle unset option values
+    - forwarded tray icons reported stale geometry after display scaling
+      changed, and server resize requests for tray icons caused errors
+    - the X11 desktop work area was offset when a monitor sat left of or
+      above the primary display
+    - application window icons were missing when the desktop entry matched
+      only by StartupWMClass
+    - a failed signal watcher shutdown request could leave an open file and
+      trigger a Python resource warning
+  * Major:
+    - lost server termination signals during a log write
+    - NumLock for unshifted keypad navigation
+    - do clamp OpenGL window size
+  * 🖧 Network:
+    - cap the per-client send backlog to prevent a memory DoS
+    - QUIC connections were incompatible with aioquic 1.9 and could fail to
+      fall back when datagrams were unavailable, with required dependencies
+      missing from some packaged builds
+    - clients could reconnect after an intentional detach or shutdown because
+      the disconnect reason never arrived
+    - malformed packets could consume excessive memory or raise
+      unhandled errors
+    - packets with missing fields could raise unhandled errors
+    - peers could send protocol-internal packet types over the network
+    - clients could send microphone audio using codecs the server had not
+      advertised
+  * Proxy Server:
+    - connections to older clients, including HTML5, could time out despite
+      receiving ping replies + fixup
+    - expose platform info
+    - could stop detecting late or missing ping replies after receiving its
+      first reply
+    - only use the legacy display attribute if it is valid
+    - only select an unambiguous proxy display automatically
+  * 🌈 Encodings:
+    - vp8 and vp9 encoding could read past the end of scaled video buffers
+      with odd dimensions + test fixup
+    - vp8 and vp9 streams kept using the old bandwidth limit until encoding
+      quality changed
+    - vp9 crash with older libvpx versions
+    - accept YUV444P input in the jpeg encoder
+    - fix nvjpeg encoder specs
+    - drop the nvfbc YUV capture modes
+    - build the nvdec decoder again
+    - don't enable pixel compression attributes from network capabilities
+  * Color Range synchronization:
+    - honour full range in libyuv NV12 to RGB, YUYV to BGRX, YUV420P to XBGR,
+      BGRX and RGBX to NV12
+    - honour studio range in jpeg YUV decoding
+    - paint studio range jpeg via a range aware csc
+    - unused libyuv RGB24 mode is actually BGR
+    - tag the colour range of webcam YUV frames
+    - request studio range YUV for the virtual webcam
+    - signal the colour range in vpl encoded streams
+    - always signal the colour range for libva vp8 and vp9
+    - only convert studio range jpeg via csc when a csc module can handle it
+  * Testing:
+    - client display tests could segfault on OpenBSD
+    - modal popup tests failed after the window positioning changes
+    - dump the python stack of tests that crash in native code
+    - find the GdkPixbuf and GLib libraries on OpenBSD
+  * Cosmetic:
+    - outdated comment
+
+-------------------------------------------------------------------
 Tue Nov 17 20:36:31 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
 
 - Update to version 7.0:

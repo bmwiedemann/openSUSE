@@ -5,14 +5,14 @@
   <service name="obs_scm" mode="manual">
     <param name="url">https://github.com/Xpra-org/xpra</param>
     <param name="scm">git</param>
-    <param name="versionformat">v7.0</param>
-    <param name="revision">v7.0</param>
+    <param name="versionformat">v7.0.1</param>
+    <param name="revision">v7.0.1</param>
     <param name="match-tag">*</param>
     <!--
     <param name="versionrewrite-pattern">v(\d+)</param>
-    <param name="versionrewrite-pattern">v(\d+\.\d+\.\d+)</param>
-    -->
     <param name="versionrewrite-pattern">v(\d+\.\d+)</param>
+    -->
+    <param name="versionrewrite-pattern">v(\d+\.\d+\.\d+)</param>
     <param name="versionrewrite-replacement">\1</param>
 
     <!-- 20251021: Swapping to specific tagged release
