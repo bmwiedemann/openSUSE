@@ -64,4 +64,12 @@
     <comment></comment>
     <requestid>1200829</requestid>
   </revision>
+  <revision rev="9" vrev="2">
+    <srcmd5>14c0f898e863c7c274109efeb7eec052</srcmd5>
+    <version>0.2.6</version>
+    <time>1796841356</time>
+    <user>anag_factory</user>
+    <comment>Add django-collectd-rest-scikit-build-core.patch: Use build.verbose instead of cmake.verbose for scikit-build-core &gt;= 0.10 (upstream commit 1ddb9687). (forwarded request 1403945 from dimstar)</comment>
+    <requestid>1404185</requestid>
+  </revision>
 </revisionlist>

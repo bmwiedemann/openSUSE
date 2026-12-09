@@ -1,7 +1,7 @@
 #
 # spec file for package python-django-collectd-rest
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -26,6 +26,8 @@ Summary:        A simple Django application to demonstrate RRD plots
 License:        BSD-2-Clause
 URL:            https://github.com/matwey/django-collectd-rest
 Source:         https://files.pythonhosted.org/packages/source/d/django-collectd-rest/django_collectd_rest-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM django-collectd-rest-scikit-build-core.patch gh#matwey/django-collectd-rest#1ddb9687 -- Use build.verbose instead of cmake.verbose for scikit-build-core 0.10+
+Patch0:         django-collectd-rest-scikit-build-core.patch
 BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module djangorestframework >= 3.7}
 BuildRequires:  %{python_module pip}
@@ -47,7 +49,7 @@ django-collectd-rest is a simple Django application to demonstrate RRD plots gen
 The application is built on top of django-rest-framework and provides REST API to access the plots.
 
 %prep
-%setup -q -n django_collectd_rest-%{version}
+%autosetup -p1 -n django_collectd_rest-%{version}
 
 %build
 %pyproject_wheel

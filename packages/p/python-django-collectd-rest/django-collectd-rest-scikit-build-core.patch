@@ -1,0 +1,17 @@
+From: Matwey V. Kornilov <matwey.kornilov@gmail.com>
+Subject: Use build.verbose instead of cmake.verbose
+References: https://github.com/matwey/django-collectd-rest/commit/1ddb9687498c0b4356e92ee4ee045610ec1161d9
+
+scikit-build-core >= 0.10 rejects cmake.verbose and requires build.verbose instead.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -40,7 +40,7 @@ Repository = "https://github.com/matwey/django-collectd-rest.git"
+ Issues = "https://github.com/matwey/django-collectd-rest/issues"
+
+ [tool.scikit-build]
+-cmake.verbose = true
++build.verbose = true
+ wheel.packages = ["src/collectd_rest"]
+
+ [tool.pytest.ini_options]
