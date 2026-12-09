@@ -37,7 +37,7 @@
 %bcond_without  systemd
 
 Name:           strongswan
-Version:        6.1.0
+Version:        6.2.0
 Release:        0
 Summary:        IPsec-based VPN solution
 License:        GPL-2.0-or-later
@@ -466,6 +466,7 @@ fi
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/tnc.conf
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/swanctl.conf
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon/addrblock.conf
+%config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon/compsigs.conf
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon/counters.conf
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon/drbg.conf
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon/vici.conf
@@ -544,6 +545,7 @@ fi
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon-nm/bypass-lan.conf
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon-nm/ccm.conf
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon-nm/cmac.conf
+%config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon-nm/compsigs.conf
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon-nm/constraints.conf
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon-nm/ctr.conf
 %config(noreplace) %attr(600,root,root) %{strongswan_configs}/charon-nm/curl.conf
@@ -607,6 +609,7 @@ fi
 %{strongswan_plugins}/libstrongswan-certexpire.so
 %{strongswan_plugins}/libstrongswan-cmac.so
 %{strongswan_plugins}/libstrongswan-counters.so
+%{strongswan_plugins}/libstrongswan-compsigs.so
 %{strongswan_plugins}/libstrongswan-constraints.so
 %{strongswan_plugins}/libstrongswan-coupling.so
 %{strongswan_plugins}/libstrongswan-ctr.so
@@ -689,6 +692,7 @@ fi
 %{strongswan_templates}/config/plugins/certexpire.conf
 %{strongswan_templates}/config/plugins/cmac.conf
 %{strongswan_templates}/config/plugins/counters.conf
+%{strongswan_templates}/config/plugins/compsigs.conf
 %{strongswan_templates}/config/plugins/constraints.conf
 %{strongswan_templates}/config/plugins/coupling.conf
 %{strongswan_templates}/config/plugins/ctr.conf

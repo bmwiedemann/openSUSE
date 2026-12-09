@@ -1037,4 +1037,12 @@ echo &quot;WARNING: Dummy prjconf macro. gpg-offline is not available, skipping 
     <comment>- Fix NetworkManager ca-certificates location</comment>
     <requestid>1393572</requestid>
   </revision>
+  <revision rev="110" vrev="1">
+    <srcmd5>6fdd0df33551258df59df4c8a736eccc</srcmd5>
+    <version>6.2.0</version>
+    <time>1796841288</time>
+    <user>anag_factory</user>
+    <comment>- Update to release 6.2.0</comment>
+    <requestid>1403968</requestid>
+  </revision>
 </revisionlist>
