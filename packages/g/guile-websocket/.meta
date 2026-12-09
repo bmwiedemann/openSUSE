@@ -1,0 +1,5 @@
+<package name="guile-websocket" project="openSUSE:Factory">
+  <title>WebSocket server and client for Guile</title>
+  <description>Guile-websocket provides an implementation of the WebSocket protocol
+as defined by RFC 6455.</description>
+</package>
