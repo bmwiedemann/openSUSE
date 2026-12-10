@@ -1,0 +1,237 @@
+From 3a89b114246aeb155717dc92b285321d7d287e2e Mon Sep 17 00:00:00 2001
+From: Shawn W Dunn <sfalken@kalpadesktop.org>
+Date: Wed, 9 Dec 2026 07:55:19 -0800
+Subject: [PATCH] config: Read default UID range from login.defs
+
+Accounts for distributions that use /usr/etc for %{_distconfdir} by
+setting a config precendence, removing the need to declare that at
+buildtime.
+
+CMake values remain as the fallback when login.defs doesn't exist in the
+search path.
+
+Add unit test for the parser and lookup
+---
+ CMakeLists.txt               | 34 +++----------------
+ data/man/mddm.conf.rst.in    |  6 ++--
+ src/common/Configuration.cpp | 21 ++++++++++++
+ src/common/Configuration.h   | 11 ++++--
+ test/CMakeLists.txt          |  6 ++++
+ test/LoginDefsTest.cpp       | 66 ++++++++++++++++++++++++++++++++++++
+ 6 files changed, 110 insertions(+), 34 deletions(-)
+ create mode 100644 test/LoginDefsTest.cpp
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 323eed2..0af6065 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -196,36 +196,10 @@ list(REMOVE_DUPLICATES DEFAULT_THEME_DIRS)
+ string(REPLACE ";" "," DEFAULT_THEME_DIRS "${DEFAULT_THEME_DIRS}")
+ set(THEME_DIRS                  "${DEFAULT_THEME_DIRS}"                             CACHE STRING    "Default theme search directories (comma-separated)")
+ 
+-# Autodetect UID_MIN and UID_MAX from /etc/login.defs
+-if(NOT DEFINED LOGIN_DEFS_PATH)
+-    set(LOGIN_DEFS_PATH "/etc/login.defs" CACHE PATH "Path to login.defs")
+-endif()
+-
+-if(NOT EXISTS "${LOGIN_DEFS_PATH}" AND NOT DEFINED UID_MIN AND NOT DEFINED UID_MAX)
+-    message(FATAL_ERROR "Could not find login.defs at ${LOGIN_DEFS_PATH}. Try -DLOGIN_DEFS_PATH.")
+-endif()
+-
+-if(NOT DEFINED UID_MIN)
+-    file(STRINGS "${LOGIN_DEFS_PATH}" UID_MIN LIMIT_COUNT 1 REGEX "^UID_MIN")
+-    string(REGEX REPLACE "^UID_MIN[\t ]+([0-9]+)" "\\1" UID_MIN "${UID_MIN}")
+-    if(NOT UID_MIN MATCHES "[0-9]+")
+-        message(WARNING "Could not detect a valid UID_MIN (got '${UID_MIN}'). You should review your login.defs file.")
+-        set(UID_MIN 1000)
+-    else()
+-        message(STATUS "Autodetected UID_MIN=${UID_MIN} from ${LOGIN_DEFS_PATH}")
+-    endif()
+-endif()
+-
+-if(NOT DEFINED UID_MAX)
+-    file(STRINGS "${LOGIN_DEFS_PATH}" UID_MAX LIMIT_COUNT 1 REGEX "^UID_MAX")
+-    string(REGEX REPLACE "^UID_MAX[\t ]+([0-9]+)" "\\1" UID_MAX "${UID_MAX}")
+-    if(NOT UID_MAX MATCHES "[0-9]+")
+-        message(WARNING "Could not detect a valid UID_MAX (got '${UID_MAX}'). You should review your login.defs file.")
+-        set(UID_MAX 65000)
+-    else()
+-        message(STATUS "Autodetected UID_MAX=${UID_MAX} from ${LOGIN_DEFS_PATH}")
+-    endif()
+-endif()
++# Fallback UID range, used when login.defs does not provide UID_MIN or UID_MAX.
++# login.defs is read at runtime, see loginDefsValue() in src/common/Configuration.cpp
++set(UID_MIN 1000  CACHE STRING "Fallback for MinimumUid")
++set(UID_MAX 65000 CACHE STRING "Fallback for MaximumUid")
+ 
+ # Add subdirectories
+ add_subdirectory(components)
+diff --git a/data/man/mddm.conf.rst.in b/data/man/mddm.conf.rst.in
+index d130f78..161ebc2 100644
+--- a/data/man/mddm.conf.rst.in
++++ b/data/man/mddm.conf.rst.in
+@@ -198,12 +198,14 @@ Wayland, see the [Wayland] section.
+ `MinimumUid=`
+ 	Minimum user id of the users to be listed in the
+ 	user interface.
+-	Default value is @UID_MIN@.
++	Default value is UID_MIN from /etc/login.defs, or
++	/usr/etc/login.defs if that is missing, or @UID_MIN@.
+ 
+ `MaximumUid=`
+ 	Maximum user id of the users to be listed in the
+ 	user interface.
+-	Default value is @UID_MAX@
++	Default value is UID_MAX from /etc/login.defs, or
++	/usr/etc/login.defs if that is missing, or @UID_MAX@.
+ 
+ `HideUsers=`
+ 	Comma-separated list of Users that shouldn't show up in the user list.
+diff --git a/src/common/Configuration.cpp b/src/common/Configuration.cpp
+index a86a6bf..9ef9f60 100644
+--- a/src/common/Configuration.cpp
++++ b/src/common/Configuration.cpp
+@@ -22,7 +22,28 @@
+ 
+ #include "Constants.h"
+ 
++#include <QtCore/QFile>
++
+ namespace MDDM {
++int loginDefsValue(const QString & key, int fallback, const QStringList & paths) {
++	const QByteArray name = key.toUtf8();
++	int value = fallback;
++	for (const QString & path : paths) {
++		QFile file(path);
++		if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
++			continue;
++		while (!file.atEnd()) {
++			// "simplified" folds tabs and runs of spaces, so fields split on a single space
++			const QList<QByteArray> fields = file.readLine().simplified().split(' ');
++			bool ok = false;
++			const int number = fields.size() > 1 ? fields.at(1).toInt(&ok) : 0;
++			if (ok && fields.at(0) == name)
++				value = number;
++		}
++	}
++	return value;
++}
++
+ MainConfig mainConfig;
+ StateConfig stateConfig;
+ }  // namespace MDDM
+diff --git a/src/common/Configuration.h b/src/common/Configuration.h
+index c83cee1..9c91a63 100644
+--- a/src/common/Configuration.h
++++ b/src/common/Configuration.h
+@@ -32,6 +32,13 @@
+ #include <pwd.h>
+ 
+ namespace MDDM {
++// Integer value of KEY from the given login.defs files. The last file and the
++// last line that set it win. Returns FALLBACK if none provides a valid value.
++int loginDefsValue(
++	const QString & key,
++	int fallback,
++	const QStringList & paths = {QStringLiteral("/usr/etc/login.defs"), QStringLiteral("/etc/login.defs")});
++
+ // clang-format off
+     //     Name        File         Sections and/or Entries (but anything else too, it's a class) - Entries in a Config are assumed to be in the General section
+     Config(MainConfig, QStringLiteral(CONFIG_FILE), QStringLiteral(CONFIG_DIR), QStringLiteral(SYSTEM_CONFIG_DIR),
+@@ -84,8 +91,8 @@ namespace MDDM {
+ 
+         Section(Users,
+             Entry(DefaultPath,         QString,     _S("/usr/local/bin:/usr/bin:/bin"),         _S("Default $PATH for logged in users"));
+-            Entry(MinimumUid,          int,         UID_MIN,                                    _S("Minimum user id for displayed users"));
+-            Entry(MaximumUid,          int,         UID_MAX,                                    _S("Maximum user id for displayed users"));
++            Entry(MinimumUid,          int,         loginDefsValue(_S("UID_MIN"), UID_MIN),     _S("Minimum user id for displayed users"));
++            Entry(MaximumUid,          int,         loginDefsValue(_S("UID_MAX"), UID_MAX),     _S("Maximum user id for displayed users"));
+             Entry(HideUsers,           QStringList, QStringList(),                              _S("Comma-separated list of users that should not be listed"));
+             Entry(HideShells,          QStringList, QStringList(),                              _S("Comma-separated list of shells.\n"
+                                                                                                    "Users with these shells as their default won't be listed"));
+diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
+index c76fefb..2730002 100644
+--- a/test/CMakeLists.txt
++++ b/test/CMakeLists.txt
+@@ -19,3 +19,9 @@ add_executable(SessionTest ${SessionTest_SRCS})
+ target_include_directories(SessionTest PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/../src/common)
+ add_test(NAME Session COMMAND SessionTest)
+ target_link_libraries(SessionTest Qt${QT_MAJOR_VERSION}::Core Qt${QT_MAJOR_VERSION}::Test)
++
++set(LoginDefsTest_SRCS LoginDefsTest.cpp ../src/common/Configuration.cpp ../src/common/ConfigReader.cpp)
++add_executable(LoginDefsTest ${LoginDefsTest_SRCS})
++target_include_directories(LoginDefsTest PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/../src/common)
++add_test(NAME LoginDefs COMMAND LoginDefsTest)
++target_link_libraries(LoginDefsTest Qt${QT_MAJOR_VERSION}::Core Qt${QT_MAJOR_VERSION}::Test)
+diff --git a/test/LoginDefsTest.cpp b/test/LoginDefsTest.cpp
+new file mode 100644
+index 0000000..3c9b6a1
+--- /dev/null
++++ b/test/LoginDefsTest.cpp
+@@ -0,0 +1,66 @@
++/***************************************************************************
++ * This program is free software; you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation; either version 2 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, write to the
++ * Free Software Foundation, Inc.,
++ * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
++ ***************************************************************************/
++
++#include "Configuration.h"
++
++#include <QTemporaryDir>
++#include <QTest>
++
++class LoginDefsTest : public QObject {
++	Q_OBJECT
++private:
++	QTemporaryDir m_dir;
++
++	QString write(const QString & name, const QByteArray & content) {
++		const QString path = m_dir.filePath(name);
++		QFile file(path);
++		if (!file.open(QIODevice::WriteOnly))
++			return QString();
++		file.write(content);
++		return path;
++	}
++
++private slots:
++	void testMissingFiles() {
++		QCOMPARE(MDDM::loginDefsValue(QStringLiteral("UID_MIN"), 1234, {m_dir.filePath(QStringLiteral("none"))}), 1234);
++	}
++	void testParse() {
++		const QString f = write(
++			QStringLiteral("a"), "# UID_MIN 1\nUID_MIN\t\t 1000\nUID_MAX 60000 # comment\nUID_MINX 5\nGID_MIN 7\n");
++		QCOMPARE(MDDM::loginDefsValue(QStringLiteral("UID_MIN"), 1, {f}), 1000);
++		QCOMPARE(MDDM::loginDefsValue(QStringLiteral("UID_MAX"), 1, {f}), 60000);
++		QCOMPARE(MDDM::loginDefsValue(QStringLiteral("SYS_UID_MIN"), 42, {f}), 42);
++	}
++	void testInvalidValue() {
++		const QString f = write(QStringLiteral("b"), "UID_MIN abc\nUID_MAX\n");
++		QCOMPARE(MDDM::loginDefsValue(QStringLiteral("UID_MIN"), 1000, {f}), 1000);
++		QCOMPARE(MDDM::loginDefsValue(QStringLiteral("UID_MAX"), 65000, {f}), 65000);
++	}
++	void testPrecedence() {
++		const QString vendor = write(QStringLiteral("vendor"), "UID_MIN 1000\nUID_MAX 60000\n");
++		const QString admin = write(QStringLiteral("admin"), "UID_MIN 500\n");
++		const QString none = m_dir.filePath(QStringLiteral("none"));
++		// the later file wins, but only for the keys it sets
++		QCOMPARE(MDDM::loginDefsValue(QStringLiteral("UID_MIN"), 1, {vendor, admin}), 500);
++		QCOMPARE(MDDM::loginDefsValue(QStringLiteral("UID_MAX"), 1, {vendor, admin}), 60000);
++		// /etc missing: the vendor file is the fallback
++		QCOMPARE(MDDM::loginDefsValue(QStringLiteral("UID_MIN"), 1, {vendor, none}), 1000);
++	}
++};
++
++QTEST_GUILESS_MAIN(LoginDefsTest)
++#include "LoginDefsTest.moc"

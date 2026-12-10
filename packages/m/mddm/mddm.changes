@@ -1,0 +1,34 @@
+-------------------------------------------------------------------
+Wed Dec  9 16:30:00 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
+
+- Add mddm-login-defs-runtime.patch: read UID_MIN and UID_MAX from
+  /usr/etc/login.defs and /etc/login.defs at runtime instead of at
+  build time
+- Provide qt6qmlimport(MddmComponents.2) the themes require them and
+  they are installed outside the Qt qml dir
+- Drop the dependency on the xdm Xsession script, mddm ships its own
+- Drop 00-general.conf, the X11 and Users settings in it matched the
+  built-in defaults and autologin is left to the administrator
+
+-------------------------------------------------------------------
+Mon Dec  7 20:50:22 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
+
+- Update to 0.50.0 release
+  - Qt5 Support dropped, Qt6 minver 6.5
+  - C++20 and CMake 3.22 now are required
+  - X11 Greeter mode dropped, launching X11 desktop sessions still
+    supported
+  - New MDDM theme API, existing themes can port by changing
+    Sddm/sddm/SDDM to Mddm/mddm/MDDM
+    - Legacy SDDM theme API is retained, but deprecated, to be
+      dropped in 1.0
+  - Translation updates
+  - Adds conflicts to prevent kmscon and mddm from launching on the
+    same tty
+  - Save file modification timestamps in UTC
+  - Many miscellaneous fixes.
+
+-------------------------------------------------------------------
+Thu Nov 26 23:11:11 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
+
+- Initial Packaging
