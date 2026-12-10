@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Thu Dec 10 07:32:29 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Fix previous change: the Requires were wrongly added as python-* instead of
+  python3-*.
+
+-------------------------------------------------------------------
+Wed Dec  9 07:36:18 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Do not use python_modules: this package produces a python application,
+  relying on the system python interpreter. Reference all dependencies by their
+  virtual symbol python3-*, which implies primary python version.
+
+-------------------------------------------------------------------
 Tue Dec  8 17:31:22 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
 
 - Use unversioned/python_module dependencies instead of hardcoded

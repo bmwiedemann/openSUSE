@@ -13,4 +13,13 @@
   with local tarball anchor. </comment>
     <requestid>1404096</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>b7c7d4405a5e7c47b52859ad601562ae</srcmd5>
+    <version>0.8.3</version>
+    <time>1796919228</time>
+    <user>anag_factory</user>
+    <comment>- Fix previous change: the Requires were wrongly added as python-* instead of
+  python3-*.</comment>
+    <requestid>1404614</requestid>
+  </revision>
 </revisionlist>

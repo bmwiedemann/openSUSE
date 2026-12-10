@@ -15,8 +15,6 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-%define         pythons %{primary_python}
-
 Name:           oversteer
 Version:        0.8.3
 Release:        0
@@ -26,27 +24,27 @@ Group:          Hardware/Joystick
 URL:            https://github.com/berarma/oversteer
 Source:         https://github.com/berarma/oversteer/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  desktop-file-utils
+BuildRequires:  fdupes
 BuildRequires:  gettext
-BuildRequires:  %{python_module devel}
-BuildRequires:  %{python_module pyudev}
-BuildRequires:  %{python_module gobject-devel}
-BuildRequires:  %{python_module pyxdg}
-BuildRequires:  %{python_module evdev}
-BuildRequires:  %{python_module matplotlib}
-BuildRequires:  %{python_module scipy}
 BuildRequires:  hicolor-icon-theme
-BuildRequires:  udev
 BuildRequires:  meson
 BuildRequires:  python-rpm-generators
-BuildRequires:  fdupes
-Requires:       %{python_module pycairo}
-Requires:       %{python_module evdev}
-Requires:       %{python_module pyudev}
-Requires:       %{python_module pyxdg}
-Requires:       %{python_module scipy}
-Requires:       %{python_module matplotlib-gtk3}
-%{?python_enable_dependency_generator}
+BuildRequires:  python3-devel
+BuildRequires:  python3-evdev
+BuildRequires:  python3-gobject-devel
+BuildRequires:  python3-matplotlib
+BuildRequires:  python3-pyudev
+BuildRequires:  python3-pyxdg
+BuildRequires:  python3-scipy
+BuildRequires:  udev
+Requires:       python3-evdev
+Requires:       python3-matplotlib-gtk3
+Requires:       python3-pycairo
+Requires:       python3-pyudev
+Requires:       python3-pyxdg
+Requires:       python3-scipy
 BuildArch:      noarch
+%{?python_enable_dependency_generator}
 %lang_package
 
 %description
