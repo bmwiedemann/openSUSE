@@ -22,17 +22,23 @@
 %endif
 
 Name:           DirectX-Headers
-Version:        1.620.2
+Version:        1.621.0
 Release:        0
 Summary:        DirectX Headers for Mesa
 License:        MIT
 URL:            https://github.com/microsoft/DirectX-Headers
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        %{name}-rpmlintrc
+# The test patch is carried on all codestreams for one source package;
+# it is inert on 15.x, where build-test stays false and there is no %%check.
+Patch1:         %{name}-tests.patch
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  meson
 ExclusiveArch:  %{ix86} x86_64
+%if 0%{?suse_version} > 1500
+BuildRequires:  pkgconfig(gtest)
+%endif
 
 %description
 This package contains the official Direct3D 12 headers.
@@ -45,12 +51,21 @@ Make sure that you visit the DirectX Landing Page for more resources for DirectX
 
 %build
 %global _lto_cflags %{?_lto_cflags} -ffat-lto-objects
+%if 0%{?suse_version} > 1500
+%meson -Dbuild-test=true
+%else
 %meson -Dbuild-test=false
+%endif
 %meson_build
 
 %install
 %meson_install
 %fdupes -s %{buildroot}
+
+%check
+%if 0%{?suse_version} > 1500
+%meson_test --verbose
+%endif
 
 %files
 %license LICENSE

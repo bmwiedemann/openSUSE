@@ -1,0 +1,43 @@
+--- a/meson.build
++++ b/meson.build
+@@ -51,7 +51,11 @@
+ 
+ if not meson.is_subproject() and get_option('build-test')
+     subdir('googletest')
+-    subdir('test')
++    # test/ needs the WSL DirectX runtime (libd3d12/libdxcore),
++    # which is not available on a plain Linux build.
++    if d3d12_lib.found()
++        subdir('test')
++    endif
+ endif
+ 
+ pkg = import('pkgconfig')
+--- a/googletest/meson.build
++++ b/googletest/meson.build
+@@ -7,6 +7,7 @@
+ if gtest.found() and gtest_main.found()
+   feature_support_test = executable('Feature-Support-Test', 'feature_support_test.cpp',
+     dependencies : [gtest, gtest_main, dep_dxheaders, d3d12_lib, dxcore_lib],
++    override_options : ['cpp_std=c++17'],
+     cpp_args : test_compile_opts,
+     c_args : test_compile_opts)
+   test('Feature-Support-Test', feature_support_test)
+--- a/googletest/MockDevice.hpp
++++ b/googletest/MockDevice.hpp
+@@ -442,8 +442,13 @@
+         /* [in] */ REFIID riid,
+         /* [iid_is][out] */ _COM_Outptr_ void __RPC_FAR *__RPC_FAR *ppvObject) override
+     {
+-        *ppvObject = this;
+-        return S_OK;
++        if (riid == IID_IUnknown || riid == IID_ID3D12Device)
++        {
++            *ppvObject = this;
++            return S_OK;
++        }
++        *ppvObject = nullptr;
++        return E_NOINTERFACE;
+     }
+ 
+     virtual ULONG STDMETHODCALLTYPE AddRef() override
