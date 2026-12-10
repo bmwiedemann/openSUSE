@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 10:23:03 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add tree-sitter-typescript-javascript-0.25.patch: Fix grammar conflict with tree-sitter-javascript 0.25 (gh#tree-sitter/tree-sitter-typescript#357).
+
+-------------------------------------------------------------------
 Tue Sep 15 06:20:32 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Ship the grammar queries in a new noarch -queries subpackage

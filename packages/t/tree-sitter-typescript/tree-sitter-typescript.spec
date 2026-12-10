@@ -25,6 +25,8 @@ Summary:        Typescript grammar for tree-sitter
 License:        MIT
 URL:            https://github.com/tree-sitter/tree-sitter-typescript
 Source0:        %{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM tree-sitter-typescript-javascript-0.25.patch gh#tree-sitter/tree-sitter-typescript#357 -- Fix grammar conflict with tree-sitter-javascript 0.25
+Patch0:         tree-sitter-typescript-javascript-0.25.patch
 BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module installer}
 BuildRequires:  %{python_module pip}
@@ -52,7 +54,7 @@ The tree_sitter_* Python module for the %{name} grammar, loadable
 with the Language()/Parser() API from python-tree-sitter.
 
 %prep
-%autosetup
+%autosetup -p1
 
 %build
 %treesitter_configure

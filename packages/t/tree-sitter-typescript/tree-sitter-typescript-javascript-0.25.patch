@@ -1,0 +1,31 @@
+From: rbonestell <rbonestell@users.noreply.github.com>
+Subject: Fix grammar conflict with tree-sitter-javascript 0.25
+References: https://github.com/tree-sitter/tree-sitter-typescript/pull/357
+
+tree-sitter-javascript 0.25 moved 'using' declarations to their own rule
+and removed 'using' from assignment_expression. Remove optional('using')
+from assignment_expression and simplify decorator_parenthesized_expression
+to resolve the grammar generation conflict.
+
+--- a/common/define-grammar.js
++++ b/common/define-grammar.js
+@@ -196,7 +196,6 @@ module.exports = function defineGrammar(dialect) {
+       )),
+
+       assignment_expression: $ => prec.right('assign', seq(
+-        optional('using'),
+         field('left', choice($.parenthesized_expression, $._lhs_expression)),
+         '=',
+         field('right', $.expression),
+@@ -412,11 +411,7 @@ module.exports = function defineGrammar(dialect) {
+
+       decorator_parenthesized_expression: $ => seq(
+         '(',
+-        choice(
+-          $.identifier,
+-          alias($.decorator_member_expression, $.member_expression),
+-          alias($.decorator_call_expression, $.call_expression),
+-        ),
++        $.expression,
+         ')',
+       ),

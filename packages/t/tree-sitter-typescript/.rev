@@ -47,4 +47,12 @@ INTERDEPENDENT REQUESTS - please stage together:
 INTERDEPENDENT REQUESTS - please stage together with sr#1378101 (tree-sitter) and the other tree-sitter-&lt;lang&gt; requests.</comment>
     <requestid>1378126</requestid>
   </revision>
+  <revision rev="6" vrev="5">
+    <srcmd5>dbb2e141bea00119a54c082cc0ed1931</srcmd5>
+    <version>0.23.2</version>
+    <time>1796919310</time>
+    <user>anag_factory</user>
+    <comment>Fix grammar conflict with tree-sitter-javascript 0.25</comment>
+    <requestid>1404662</requestid>
+  </revision>
 </revisionlist>
