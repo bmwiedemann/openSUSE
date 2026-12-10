@@ -88,9 +88,12 @@ Group:          Productivity/Multimedia/Other
 URL:            https://gstreamer.freedesktop.org
 Source0:        gstreamer-%{version}.tar.xz
 Source2:        gstreamer-plugins-bad.appdata.xml
+Source3:        gstreamer-plugins-bad-tests-run.sh
 Source99:       baselibs.conf
 # PATCH-FIX-OPENSUSE spandsp3.patch jengelh@inai.de -- Fix build against spandsp 3.x. Patch is not upstreamable in this form
 Patch2:         spandsp3.patch
+# PATCH-FIX-OPENSUSE gstreamer-plugins-bad-tests.patch -- Install the gst-check testsuite and point it at the installed test data
+Patch3:         gstreamer-plugins-bad-tests.patch
 
 BuildRequires:  Mesa-libGLESv3-devel
 BuildRequires:  gcc-c++
@@ -264,6 +267,23 @@ that operate on media data. Applications using this library can do
 anything media-related,from real-time sound processing to playing
 videos. Its plug-in-based architecture means that new data types or
 processing capabilities can be added simply by installing new plug-ins.
+
+%if ! 0%{?BUILD_ORIG}
+%package tests
+Summary:        Upstream tests for GStreamer Plug-Ins Bad
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       dejavu-fonts
+Requires:       grep
+Requires:       gstreamer-plugins-base
+Requires:       gstreamer-plugins-good
+Requires:       sed
+
+%description tests
+Upstream gst-check test suite for GStreamer Plug-Ins Bad. Run
+%{_libexecdir}/gstreamer-plugins-bad-tests/run to test the installed
+plugins and libraries.
+%endif
 
 %package chromaprint
 Summary:        Chromaprint plugin for GStreamer
@@ -908,6 +928,7 @@ export PYTHON=%{_bindir}/python3
 %endif
 	-D hls-crypto=openssl \
 	-D introspection=enabled \
+	-D tests=enabled \
 	-D iqa=disabled \
 	-D magicleap=disabled \
 %if %{without microdns}
@@ -974,6 +995,22 @@ done
 
 %install
 %meson_install
+
+%if ! 0%{?BUILD_ORIG}
+install -m 755 %{SOURCE3} %{buildroot}%{_libexecdir}/gstreamer-plugins-bad-tests/run
+for t in elements_aesenc elements_h264parse libs_insertbin libs_isoff elements_mpegtsmux elements_av1parse; do
+  test -x %{buildroot}%{_libexecdir}/gstreamer-plugins-bad-tests/bin/$t || {
+    echo "gstreamer-plugins-bad-tests: missing bin/$t" >&2; exit 1; }
+done
+test -f %{buildroot}%{_libexecdir}/gstreamer-plugins-bad-tests/data/files/test.ts || {
+  echo "gstreamer-plugins-bad-tests: missing data/files/test.ts" >&2; exit 1; }
+test -d %{buildroot}%{_libexecdir}/gstreamer-plugins-bad-tests/data/dash_mpd_data || {
+  echo "gstreamer-plugins-bad-tests: missing data/dash_mpd_data" >&2; exit 1; }
+test -f %{buildroot}%{_libexecdir}/gstreamer-plugins-bad-tests/lib/libgstmse-private-test.so || {
+  echo "gstreamer-plugins-bad-tests: missing lib/libgstmse-private-test.so" >&2; exit 1; }
+%else
+rm -rf %{buildroot}%{_libexecdir}/gstreamer-plugins-bad-tests
+%endif
 
 # Fail when upstream provides appdata
 if [ -f %{buildroot}%{_datadir}/appdata/gstreamer-plugins-bad.appdata.xml ]; then
@@ -1183,6 +1220,12 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %{_libdir}/gstreamer-%{gst_branch}/libgstteletext.so
 %if %{with zbar}
 %{_libdir}/gstreamer-%{gst_branch}/libgstzbar.so
+%endif
+
+%if ! 0%{?BUILD_ORIG}
+%files tests
+%license COPYING
+%{_libexecdir}/gstreamer-plugins-bad-tests
 %endif
 
 %files extra

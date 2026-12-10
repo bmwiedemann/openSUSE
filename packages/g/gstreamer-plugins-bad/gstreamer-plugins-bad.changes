@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec  8 19:16:51 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the gstreamer-plugins-bad-tests subpackage with the upstream
+  gst-check test suite. The new gstreamer-plugins-bad-tests.patch
+  installs the compiled-in test data paths. QE and openQA run them
+  with /usr/libexec/gstreamer-plugins-bad-tests/run; 104 test
+  programs pass and 25 skip.
+
+-------------------------------------------------------------------
 Wed Nov 11 12:24:39 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Move firewire support (plugin) to extra sub-package, most users

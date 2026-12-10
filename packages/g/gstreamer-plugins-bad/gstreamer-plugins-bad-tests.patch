@@ -1,0 +1,74 @@
+--- a/tests/check/meson.build
++++ b/tests/check/meson.build
+@@ -202,16 +202,25 @@
+ endif
+ 
+ fsmod = import('fs')
++install_tests_libexecdir = get_option('libexecdir')
++if not fsmod.is_absolute(install_tests_libexecdir)
++  install_tests_libexecdir = join_paths(get_option('prefix'), install_tests_libexecdir)
++endif
++install_tests_dir = join_paths(install_tests_libexecdir, 'gstreamer-plugins-bad-tests')
+ test_defines = [
+   '-UG_DISABLE_ASSERT',
+   '-UG_DISABLE_CAST_CHECKS',
+   '-DGST_CHECK_TEST_ENVIRONMENT_BEACON="GST_STATE_IGNORE_ELEMENTS"',
+-  '-DGST_TEST_FILES_PATH="' + fsmod.as_posix(meson.current_source_dir()) + '/../files"',
+-  '-DTEST_PATH="' + fsmod.as_posix(meson.current_build_dir()) + '/media"',
+-  '-DDASH_MPD_DATADIR=' + fsmod.as_posix(meson.current_source_dir()) + '/elements/dash_mpd_data',
++  '-DGST_TEST_FILES_PATH="' + join_paths(install_tests_dir, 'data', 'files') + '"',
++  '-DTEST_PATH="' + join_paths(install_tests_dir, 'data', 'media') + '"',
++  '-DDASH_MPD_DATADIR=' + join_paths(install_tests_dir, 'data', 'dash_mpd_data'),
+   '-DGST_USE_UNSTABLE_API',
+ ]
+ 
++install_subdir('../files', install_dir : join_paths(install_tests_dir, 'data'))
++install_subdir('elements/dash_mpd_data',
++  install_dir : join_paths(install_tests_dir, 'data'))
++
+ test_deps = [gst_dep, gstapp_dep, gstbase_dep, gstbadaudio_dep,
+              gstbasecamerabin_dep, gstphotography_dep, gstwebrtc_dep,
+              gstmpegts_dep, gstplay_dep, gstplayer_dep,
+@@ -271,6 +280,8 @@
+       c_args : gst_plugins_bad_args + test_defines + extra_args,
+       cpp_args : gst_plugins_bad_args + test_defines + extra_args,
+       dependencies : [libm] + test_deps + extra_deps,
++      install : true,
++      install_dir : join_paths(install_tests_dir, 'bin'),
+     )
+ 
+     env = environment()
+@@ -314,7 +325,10 @@
+       output: tcfilename,
+       input: torcfile,
+       command: [orcc, '--include', 'stdint.h', '--test', '-o', '@OUTPUT@', '@INPUT@'])
+-    test_exe = executable(tname, test_c, dependencies: [orc_dep, orc_test_dep])
++    test_exe = executable(tname, test_c, dependencies: [orc_dep, orc_test_dep],
++      install : true,
++      install_dir : join_paths(install_tests_dir, 'bin'),
++    )
+     test(tname, test_exe)
+   endforeach
+ endif
+--- a/gst-libs/gst/mse/meson.build
++++ b/gst-libs/gst/mse/meson.build
+@@ -90,11 +90,19 @@
+   gstmse_enums_private_h,
+ ]
+ 
++mse_tests_libexecdir = get_option('libexecdir')
++if not import('fs').is_absolute(mse_tests_libexecdir)
++  mse_tests_libexecdir = join_paths(get_option('prefix'), mse_tests_libexecdir)
++endif
++mse_tests_dir = join_paths(mse_tests_libexecdir, 'gstreamer-plugins-bad-tests')
++
+ gstmse_private_test = library('gstmse-private-test',
+   gstmse_sources_all,
+   c_args : [gstmse_c_args, '-DBUILDING_GST_MSE_TEST'],
+   include_directories : [configinc, libsinc],
+   dependencies : gstmse_deps,
++  install : true,
++  install_dir : join_paths(mse_tests_dir, 'lib'),
+ )
+ 
+ gstmse_private_test_dep = declare_dependency(
