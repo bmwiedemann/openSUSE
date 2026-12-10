@@ -140,7 +140,7 @@ install -Dpm 0644 %{SOURCE7} %{buildroot}%{_unitdir}/ima-policy.service
 %{_sysusersdir}/keylime-user.conf
 %dir %{_tmpfilesdir}
 %{_tmpfilesdir}/rust-keylime.conf
-%dir %attr(0750,keylime,tss) %{_libexecdir}/keylime
+%dir %attr(0755,root,root) %{_libexecdir}/keylime
 
 %files -n keylime-ima-policy
 %dir %attr(0750,root,root) %{_sysconfdir}/ima

@@ -287,4 +287,12 @@
     <comment>1</comment>
     <requestid>1393019</requestid>
   </revision>
+  <revision rev="37" vrev="2">
+    <srcmd5>baf3c1fbc51d2c0a9f14ab2ed5d1d23b</srcmd5>
+    <version>0.2.10+12</version>
+    <time>1796919177</time>
+    <user>anag_factory</user>
+    <comment>- Change ownership of /usr/libexec/keylime to root:root (bsc#1293969) (forwarded request 1404234 from aplanas)</comment>
+    <requestid>1404235</requestid>
+  </revision>
 </revisionlist>

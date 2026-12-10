@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec  9 08:16:31 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Change ownership of /usr/libexec/keylime to root:root (bsc#1293969)
+
+-------------------------------------------------------------------
 Tue Oct 27 08:38:43 UTC 2026 - aplanas@suse.com
 
 - Add Cargo_toml.patch
