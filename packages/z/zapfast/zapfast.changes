@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec  9 23:59:10 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.22.0 (0.21.2 and 0.21.3 in between):
+  * Status updates and Communities pages, unread chats of every
+    linked number in one list, photos with the computer camera.
+  * Emoji keyword and accent-insensitive search, react from the
+    reaction list, phone numbers in national format.
+  * Fix group sends failing with bad-request, Linux ARM crash on
+    large pictures, muted chats unmuting, profile pictures,
+    full CPU core while offline, and out-of-memory via crafted
+    messages, stickers and audio.
+  * First sync writes far less to disk, faster catch-up after
+    offline, less CPU and memory with pictures and long chats.
+  * 0.21.2: shared groups, Dutch translation; 0.21.3 fixes Waiting
+    for this message, NVIDIA flicker, accent picker, newest emoji,
+    RPM installs on openSUSE.
+  * Update quinn and url to fixed versions.
+  * Rebase system-sqlcipher.patch for rusqlite 0.43
+    (system SQLCipher with modern_sqlite and functions) and add
+    CA certificates for the updater test needing the bundle.
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list.
+
+-------------------------------------------------------------------
 Tue Dec  8 14:56:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Add the missing %changelog section to the spec (changelog

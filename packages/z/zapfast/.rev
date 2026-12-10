@@ -7,4 +7,12 @@
     <comment>New package zapfast 0.21.1: fast native WhatsApp desktop client</comment>
     <requestid>1404089</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>9a77abe734be63fb0cbdf9574f09c203</srcmd5>
+    <version>0.22.0</version>
+    <time>1796919263</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.22.0: status/Communities, unread across numbers, camera, fixes, quinn/url, sqlcipher rebase, CA certificates</comment>
+    <requestid>1404544</requestid>
+  </revision>
 </revisionlist>
