@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 09:00:28 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add flashrom-cmocka-2.0.patch: Fix test build with cmocka 2.0.
+
+-------------------------------------------------------------------
 Wed Dec  2 07:59:34 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Add flashrom-tests-fix-bad-chip-scope.patch so the bad-chip tests
@@ -222,38 +227,38 @@ Tue Jul 26 07:50:06 UTC 2016 - glin@suse.com
 Fri Apr  3 07:22:52 UTC 2015 - mpluskal@suse.com
 
 - Update to 0.9.8
-  * A bunch of newly supported architectures: ARM 64bit, 
+  * A bunch of newly supported architectures: ARM 64bit,
     big-endian ARM, PowerPC 64bit, SPARC.
-  * Better support for AMD chipsets in general (speed selection, 
+  * Better support for AMD chipsets in general (speed selection,
     more conservative defaults etc.).
   * Add new programmer support:
-  * AMD Yangtze's SPI controller (found in Kabini and Tamesh) as 
+  * AMD Yangtze's SPI controller (found in Kabini and Tamesh) as
     well as the one in Bolton FCHs (A78, A88X, A77E).
-  * Intel Silvermont chipsets (Bay Trail, Rangeley and Avoton) and 
+  * Intel Silvermont chipsets (Bay Trail, Rangeley and Avoton) and
     Wildcat Point (for Broadwell).
-  * ITE IT8212F parallel programmer as it8212 (found on PCI SATA 
+  * ITE IT8212F parallel programmer as it8212 (found on PCI SATA
     RAID controllers).
-  * VIA VT6421A LPC programmer as atavia (found on PCI SATA 
+  * VIA VT6421A LPC programmer as atavia (found on PCI SATA
     controllers).
-  * EEPROMs on Intel network cards based on the 82580 NIC 
+  * EEPROMs on Intel network cards based on the 82580 NIC
     (nicintel_eeprom).
   * Intel 82599 10 GbE NICs boot PROMs (part of nicintel_spi).
   * Microchip PICkit 2
-  * MSTAR I²C ISP protocol (not compiled in by default). Rewrites the 
+  * MSTAR I²C ISP protocol (not compiled in by default). Rewrites the
     firmware of your screen over VGA/DVI(!).
-  * Extension of the rayer_spi module to supported various similar 
+  * Extension of the rayer_spi module to supported various similar
     devices (Altera ByteBlasterMV, Atmel STK200/300, Wiggler LPT).
-  * Switching betweens chips on boards with GIGABYTE's DualBIOS 
+  * Switching betweens chips on boards with GIGABYTE's DualBIOS
     (using the dualbiosindex programmer parameter).
   * Enable fwh_idsel parameter for C-ICH and ICH2/3/4/5 chipsets.
-  * Finer-grained display of support status used for flash chip 
-    operations, chipsets, mainboards and programmers (new states: 
+  * Finer-grained display of support status used for flash chip
+    operations, chipsets, mainboards and programmers (new states:
     configuration-dependent, not applicable).
 
 -------------------------------------------------------------------
 Thu Oct 30 17:14:59 UTC 2014 - crrodriguez@opensuse.org
 
-- Build Require libusb-devel, fix build in factory 
+- Build Require libusb-devel, fix build in factory
 
 -------------------------------------------------------------------
 Thu Oct 30 17:11:32 UTC 2014 - stepan@coresystems.de
@@ -380,7 +385,7 @@ Wed Oct 15 20:58:16 CEST 2008 - bwalle@suse.de
 -------------------------------------------------------------------
 Wed Aug 13 18:11:40 CEST 2008 - ro@suse.de
 
-- add ExclusiveArch 
+- add ExclusiveArch
 
 -------------------------------------------------------------------
 Mon Mar 17 17:14:59 CET 2008 - bwalle@suse.de

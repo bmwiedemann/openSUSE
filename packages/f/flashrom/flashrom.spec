@@ -29,6 +29,8 @@ Patch0:         flashrom-tests-disable-lto.patch
 # 0a5d23d4b8c7cd090eefdf39ebfe1d9a7360c386
 # "tests/chip: Move the mock chip for bad status tests to the caller".
 Patch1:         flashrom-tests-fix-bad-chip-scope.patch
+# PATCH-FIX-UPSTREAM Fix test build with cmocka 2.0
+Patch2:         flashrom-cmocka-2.0.patch
 BuildRequires:  git
 BuildRequires:  meson >= 0.56.0
 BuildRequires:  pkgconfig

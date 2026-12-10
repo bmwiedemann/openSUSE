@@ -1,0 +1,36 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Fix test build with cmocka 2.0
+Upstream: https://review.coreboot.org (pending)
+
+In cmocka 2.0, line numbers in _test_calloc, _test_malloc, etc. were changed
+from int to size_t. Declare the prototypes using cmocka_line_t conditionally
+based on CMOCKA_VERSION_MAJOR.
+
+--- a/tests/unittest_env.h
++++ b/tests/unittest_env.h
+@@ -15,11 +15,21 @@
+  * https://api.cmocka.org/group__cmocka__alloc.html
+  */
+
+-extern void* _test_malloc(const size_t size, const char* file, const int line);
+-extern void* _test_realloc(void *ptr, const size_t size, const char* file, const int line);
++#if __has_include(<cmocka_version.h>)
++#include <cmocka_version.h>
++#endif
++
++#if defined(CMOCKA_VERSION_MAJOR) && CMOCKA_VERSION_MAJOR >= 2
++typedef size_t cmocka_line_t;
++#else
++typedef int cmocka_line_t;
++#endif
++
++extern void* _test_malloc(const size_t size, const char* file, const cmocka_line_t line);
++extern void* _test_realloc(void *ptr, const size_t size, const char* file, const cmocka_line_t line);
+ extern void* _test_calloc(const size_t number_of_elements, const size_t size,
+-                        const char* file, const int line);
+-extern void _test_free(void* const ptr, const char* file, const int line);
++                        const char* file, const cmocka_line_t line);
++extern void _test_free(void* const ptr, const char* file, const cmocka_line_t line);
+
+ #ifdef malloc
+ #undef malloc
