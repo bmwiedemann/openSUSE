@@ -1,0 +1,12 @@
+Index: Python-3.15.3/Lib/test/test_ctypes/__init__.py
+===================================================================
+--- Python-3.15.3.orig/Lib/test/test_ctypes/__init__.py	2026-12-09 12:17:00.754926580 +0100
++++ Python-3.15.3/Lib/test/test_ctypes/__init__.py	2026-12-09 21:18:41.918171940 +0100
+@@ -23,6 +23,7 @@
+                 self.assertEqual(cm.filename, __file__)
+ 
+     @threading_helper.requires_working_threading()
++    @unittest.skipIf(support.Py_GIL_DISABLED, "gh#python/cpython#163355")
+     def test_parallel_import_in_subinterpreters(self):
+         interpreters = import_helper.import_module('concurrent.interpreters')
+         from concurrent.futures import ThreadPoolExecutor

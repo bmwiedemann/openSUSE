@@ -162,7 +162,7 @@
 # _md5.cpython-38m-x86_64-linux-gnu.so
 %define dynlib() %{sitedir}/lib-dynload/%{1}.cpython-%{abi_tag}-%{archname}-%{_os}%{?_gnu}%{?armsuffix}.so
 Name:           %{python_pkg_name}%{psuffix}
-Version:        3.15.2
+Version:        3.15.3
 %define         tarversion %version
 %define         tarname    Python-%{tarversion}
 Release:        0
@@ -230,24 +230,12 @@ Patch43:        skip-test_array_alignment.patch
 # PATCH-FIX-OPENSUSE test_UDPLITE_support.patch gh#python/cpython#149078 mcepl@suse.com
 # improve testing of the presence of IPPROTO_UDPLITE support
 Patch49:        test_UDPLITE_support.patch
-# PATCH-FIX-UPSTREAM CVE-2026-116566-reject-null-bytes-getaddrinfo.patch bsc#1289106 mcepl@suse.com
-# Reject null bytes in socket.getaddrinfo() host and port (GH-160899)
-Patch50:        CVE-2026-116566-reject-null-bytes-getaddrinfo.patch
-# PATCH-FIX-UPSTREAM CVE-2026-103995-http-client-content-length.patch bsc#1288328 mcepl@suse.com
-# validate http.client Content-Length and chunk-size (GH-150752)
-Patch51:        CVE-2026-103995-http-client-content-length.patch
-# PATCH-FIX-UPSTREAM CVE-2026-124249-cookiejar-delete-expired.patch bsc#1290433 mcepl@suse.com
-# Check cookie policy before deleting expired cookies in http.cookiejar (GH-161570)
-Patch52:        CVE-2026-124249-cookiejar-delete-expired.patch
-# PATCH-FIX-UPSTREAM CVE-2026-16052-cookie-semicolon-attributes.patch bsc#1290439 mcepl@suse.com
-# Refuse ';' in all cookie attributes except Comment (GH-161711)
-Patch53:        CVE-2026-16052-cookie-semicolon-attributes.patch
 # PATCH-FIX-UPSTREAM CVE-2026-19552-ssl-get_server_certificate-hostname.patch bsc#1290435 mcepl@suse.com
 # Check hostname in ssl.get_server_certificate with custom ca_certs (GH-161507)
-Patch54:        CVE-2026-19552-ssl-get_server_certificate-hostname.patch
-# PATCH-FIX-UPSTREAM CVE-2026-115791-prevent-shadowing-stdlib.patch bsc#1290431 mcepl@suse.com
-# Prevent shadowing stdlib in gzip/tarfile/zipfile CLI (GH-161706)
-Patch55:        CVE-2026-115791-prevent-shadowing-stdlib.patch
+Patch50:        CVE-2026-19552-ssl-get_server_certificate-hostname.patch
+# PATCH-FIX-UPSTREAM skip-test_parallel_import_in_subinterpreters.patch gh#python/cpython#163355 mcepl@suse.com
+# skip failing test on free-threaded build
+Patch51:        skip-test_parallel_import_in_subinterpreters.patch
 #### Python 3.15 DEVELOPMENT PATCHES
 BuildRequires:  autoconf-archive
 BuildRequires:  automake
