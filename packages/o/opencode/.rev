@@ -561,4 +561,13 @@ aarch64, all 5 patches still apply.</comment>
 - Needs sr#1403496 (opentui 0.9.12) first.</comment>
     <requestid>1403587</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>462a14305d40356d1b980c5f38b01fbb</srcmd5>
+    <version>2.5.1</version>
+    <time>1796919299</time>
+    <user>anag_factory</user>
+    <comment>Forward opencode 2.5.1 with bun-pty FFI fix to Factory
+- Stage with opentui 0.9.13 (forward SR 1404643).</comment>
+    <requestid>1404664</requestid>
+  </revision>
 </revisionlist>

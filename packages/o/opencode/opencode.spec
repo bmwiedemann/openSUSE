@@ -25,15 +25,15 @@
 # The TypeScript and libopentui.so talk over a private FFI ABI with no
 # versioning of its own, so the runtime opentui package must be the
 # release this tree pins. %%prep checks that this still matches.
-%global opentui_version 0.9.12
-# The two native libraries loaded through bun:ffi at run time. Both ABIs are
-# private to the TypeScript that ships in the vendor tree, so the packages
-# are required at exactly the version that tree was generated from; %%prep
-# checks the pins.
+%global opentui_version 0.9.13
+# fff's ABI is private to its TS (exact pin, %%prep checks). opencode loads
+# %{_libdir}/bun-pty/librust_pty.so via bun:ffi from its vendored terminal.ts,
+# which declares arg widths itself, so symbol checks miss width drift: floor
+# >= 0.5.0 is the usize-ABI line; compare rust-pty extern "C" sigs on bumps.
 %global fff_version 0.10.5
 %global bun_pty_version 0.4.11
 %global photon_version 0.3.4
-# The tree-sitter grammars @opentui/core 0.9.12 highlights with (its
+# The tree-sitter grammars @opentui/core 0.9.13 highlights with (its
 # parsers-config.ts pins javascript 0.25.0); the modules come from the
 # tree-sitter-<lang>-wasm packages at these versions.
 %global ts_javascript_version 0.25.0
@@ -68,13 +68,13 @@
 %global node_arch arm64
 %endif
 Name:           opencode
-Version:        2.4.4
+Version:        2.5.1
 Release:        0
 Summary:        AI coding agent for the terminal
 # opencode itself is MIT. The npm dependency tree is compiled into the
 # executable, so its licences are part of the binary; see README.SUSE-maint
 # for how the expression below is derived and rechecked on a bump.
-# Legal-Review-Notice: rederived for 2.4.4 from the declared license
+# Legal-Review-Notice: rederived for 2.5.1 from the declared license
 # field of all 308 vendor-tarball packages.
 # - 309 store entries (one is the symlink farm, not a package); several
 #   names resolve at two versions, same as before.
@@ -82,7 +82,7 @@ Summary:        AI coding agent for the terminal
 #   @opencode/pty-linux-* and two @number0/iroh-linux-* (4x MIT).
 # - SPDX set: MIT 171, Apache-2.0 52, ISC 61, BlueOak-1.0.0 8, rest as
 #   before (BSD-2-Clause 8, BSD-3-Clause 2, 0BSD/CC0/CC-BY singles).
-# - The two @opentui/core-linux-* 0.9.12 entries declare MIT AND
+# - The two @opentui/core-linux-* 0.9.13 entries declare MIT AND
 #   LGPL-2.1-or-later (FFmpeg video support, built in its own package).
 # - Their prebuilt .so files are deleted from the tree; the runtime
 #   loads the opentui package's build, so no copyleft ships here.
@@ -277,14 +277,10 @@ BuildRequires:  tree-sitter-yaml-wasm
 BuildRequires:  tree-sitter-zig-wasm = %{ts_zig_version}
 BuildRequires:  zig = %{zig_version}
 BuildRequires:  zstd
-# The two native libraries are loaded from their packages at run time;
-# the floor is the tree's version, but newer binaries stay compatible:
-# the vendored bun-pty 0.4.11 binds exactly the eight cdylib symbols 0.4.9
-# bound (close, get_exit_code, get_pid, kill, read, resize, spawn, write;
-# verified by export comparison against 0.4.11's librust_pty.so), and
-# every fff_* entry point fff-bun 0.10.5 references resolves in fff
-# 0.11.0's libfff_c.so.
-Requires:       bun-pty >= %{bun_pty_version}
+# fff's ABI is private to its TS (exact pin); bun-pty's vendored terminal.ts
+# declares librust_pty.so arg widths itself, so symbol checks miss width
+# drift: floor >= 0.5.0 is the usize-ABI line (see %%prep FFI fix).
+Requires:       bun-pty >= 0.5.0
 Requires:       fff >= %{fff_version}
 # opencode spawns the git binary (packages/core/src/git.ts), so git-core is the
 # dependency, not its perl modules; spec-cleaner --perl wants to expand it into
@@ -468,6 +464,20 @@ open(p, "w").write(s)
 EOF
 sed -i 's|@BUN_PTY_LIB@|%{_libdir}/bun-pty/librust_pty.so|' "$pty"
 grep -q 'return "%{_libdir}/bun-pty/librust_pty.so";' "$pty"
+# librust_pty.so >=0.5.0 widened len to usize (u64 on 64-bit); the vendored
+# 0.4.11 terminal.ts still declares it FFIType.i32, which truncates silently.
+# Callers pass buf.length (fits), so widen both to u64 and fail if i32 remains.
+python3 - "$pty" <<'EOF'
+import sys
+p = sys.argv[1]; s = open(p).read()
+old = "FFIType.i32, FFIType.pointer, FFIType.i32"
+new = "FFIType.i32, FFIType.pointer, FFIType.u64"
+assert s.count(old) == 2, "expected write+read i32 triple"
+s = s.replace(old, new)
+open(p, "w").write(s)
+EOF
+grep -q 'FFIType.i32, FFIType.pointer, FFIType.u64' "$pty"
+! grep -q 'FFIType.i32, FFIType.pointer, FFIType.i32' "$pty"
 rm -rf node_modules/.bun/bun-pty@%{bun_pty_version}/node_modules/bun-pty/rust-pty
 
 # photon: the module and glue come from the photon-node package. Upstream
@@ -639,6 +649,7 @@ export OPENCODE_PTY_BIN="%{_builddir}/%{name}-process-daemon-%{version}/process-
 #   OPENCODE_VERSION     instead of asking the npm registry what is latest
 #   OPENCODE_CHANNEL     instead of `git branch --show-current`
 #   --skip-install       instead of `bun install` for the native packages
+#   --skip-ripgrep       instead of downloading ripgrep (runtime uses system rg)
 export MODELS_DEV_API_JSON="%{SOURCE2}"
 export OPENCODE_VERSION="%{version}"
 export OPENCODE_CHANNEL=latest
@@ -649,7 +660,7 @@ cd packages/cli
 # --single builds only the host platform. --skip-web-ui leaves out the
 # browser interface, which needs another 101 npm packages and embeds two fonts
 # that ship without a licence.
-bun run ./script/build.ts --single --skip-install --skip-web-ui
+bun run ./script/build.ts --single --skip-install --skip-web-ui --skip-ripgrep
 
 %install
 # brp-15-strip-debug runs binutils strip, not %%__strip, on every ELF that

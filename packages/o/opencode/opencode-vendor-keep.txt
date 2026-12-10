@@ -86,13 +86,13 @@
 @opencode+pty-linux-arm64-gnu@0.6.0
 @opencode+pty-linux-x64-gnu@0.6.0
 @opencode+pty@0.6.0
-@opentui+core-linux-arm64@0.9.12
-@opentui+core-linux-x64@0.9.12
-@opentui+core@0.9.12+eff4d38d6a4a2cd9
-@opentui+keymap@0.9.12+d4fca1f84f8e9c2c
-@opentui+solid@0.9.12+955bd0e0a59cdfb4
-@opentunnel+client@0.6.1+324258a92c0c1213
-@opentunnel+protocol@0.6.1+2155bb14b3e64f80
+@opentui+core-linux-arm64@0.9.13
+@opentui+core-linux-x64@0.9.13
+@opentui+core@0.9.13+eff4d38d6a4a2cd9
+@opentui+keymap@0.9.13+3eb37e6ddd950d37
+@opentui+solid@0.9.13+955bd0e0a59cdfb4
+@opentunnel+client@0.6.2+324258a92c0c1213
+@opentunnel+protocol@0.6.2+2155bb14b3e64f80
 @parcel+watcher-linux-arm64-glibc@2.5.1
 @parcel+watcher-linux-x64-glibc@2.5.1
 @parcel+watcher@2.5.1
@@ -144,7 +144,7 @@ ci-info@4.4.0
 cmd-shim@8.0.0
 common-ancestor-path@2.0.0
 convert-source-map@2.0.0
-cross-spawn@7.0.6
+cross-spawn@7.1.2
 cssesc@3.0.0
 debug@4.4.3+759ce506b1ed1a42
 default-browser-id@5.0.1
@@ -174,7 +174,7 @@ gaxios@7.3.1+759ce506b1ed1a42
 gcp-metadata@8.1.2+759ce506b1ed1a42
 gensync@1.0.0-beta.2
 get-east-asian-width@1.6.0
-gitlab-ai-provider@6.24.0+d6bacfe47322fc58
+gitlab-ai-provider@6.25.1+d6bacfe47322fc58
 glob@13.0.5
 google-auth-library@10.9.1+759ce506b1ed1a42
 google-logging-utils@1.1.3
@@ -265,7 +265,7 @@ proggy@4.0.0
 promise-all-reject-late@1.0.1
 promise-call-limit@3.0.2
 proper-lockfile@4.1.2
-psychoscript@0.9.0+2155bb14b3e64f80
+psychoscript@0.16.0+2155bb14b3e64f80
 read-cmd-shim@6.0.0
 remeda@2.26.0
 retry@0.12.0

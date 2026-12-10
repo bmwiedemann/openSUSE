@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec 10 11:53:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.5.1:
+  * One connection per remote MCP server shared across
+    directories (pool: false opts out); Copilot Auto Efficiency,
+    Balance and Intelligence tiers; Home search across the server.
+  * Faster desktop tab strip; model and agent pickers follow
+    other clients; plugin.use policy checks what npm installs.
+  * Core, TUI and desktop fixes; see upstream notes for the rest.
+- Bump the @opentui/core pin to 0.9.13 (exact Requires).
+- Skip the new bundled-ripgrep download at build time
+  (--skip-ripgrep); runtime already uses system rg; drop its
+  leaked build cache from the slim source.
+- Fix the vendored bun-pty terminal.ts FFI widths: bun_pty_write
+  and bun_pty_read len is usize (u64), not i32; floor Requires
+  bun-pty >= 0.5.0. Callers pass buf.length.
+- Refresh the vendor keep list for the moved closure (still 313
+  entries); re-extract source and process-daemon (serde_json
+  1.0.157 in its lock); ghostty-revision unchanged.
+- Licence re-derived for the new tree: same 308 packages, same
+  licence set, SDK still externalized.
+
+-------------------------------------------------------------------
 Fri Dec  4 13:01:47 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.4.4:

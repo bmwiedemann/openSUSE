@@ -28,7 +28,7 @@ retrace=""
 # FFI ABI ties the tree to the opentui RPM 1:1, so on a lockstep bump this
 # leads and the tag's pin is rebased up to it (same %global opentui_version
 # as the spec). Must stay in sync with the opentui package.
-opentui_version="0.9.12"
+opentui_version="0.9.13"
 
 here="$(cd "$(dirname "$0")" && pwd)"
 src="$here/opencode-$version.orig.tar.gz"
@@ -288,6 +288,10 @@ for p in "${workspace_packages[@]}"; do
          \( -name node_modules -o -name dist -o -name ts-dist \) -type d \
          -exec rm -rf {} +
 done
+# A build run in this tree (including --retrace) leaves per-package build
+# caches such as packages/cli/.cache/ripgrep behind; they are not sources
+# and must not ship (the trace step above drops only node_modules/.cache).
+find "$slim/packages" -maxdepth 2 -name .cache -type d -exec rm -rf {} +
 tar --sort=name --mtime="@0" --owner=0 --group=0 --numeric-owner \
     -C "$work/opencode-$version-slim" -cf - "opencode-$version" \
   | zstd -19 -T0 -q -o "$here/opencode-$version.tar.zst" -f
