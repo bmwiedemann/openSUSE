@@ -23,7 +23,7 @@
 %endif
 
 Name:           polkit-default-privs
-Version:        1550+20261119.9bb2921
+Version:        1550+20261208.23a7676
 Release:        0
 Summary:        SUSE PolicyKit default permissions
 License:        GPL-2.0-or-later
@@ -60,10 +60,11 @@ mkdir -p $RPM_BUILD_ROOT/etc/polkit-1/rules.d/
 /usr/sbin/set_polkit_default_privs >/dev/null
 
 %files
+%doc README.md
+%license COPYING
 %define basedir %{_distconfdir}/polkit-default-privs
 %define profiledir %{basedir}/profiles
 %define confdir /etc/polkit-1
-%doc README.md
 %ghost %attr(0644,root,root) %{confdir}/rules.d/90-default-privs.rules
 %dir %{basedir}
 %dir %{profiledir}

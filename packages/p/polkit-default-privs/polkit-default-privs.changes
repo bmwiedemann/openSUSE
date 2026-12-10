@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:30:19 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- include license
+
+-------------------------------------------------------------------
+Tue Dec 08 15:01:44 UTC 2026 - Matthias Gerstner <matthias.gerstner@suse.com>
+
+- Update to version 1550+20261208.23a7676:
+  * profiles: whitelist mddm actions (bsc#1292358)
+
+-------------------------------------------------------------------
 Thu Nov 19 19:17:51 UTC 2026 - Filippo Bonazzi <filippo.bonazzi@suse.com>
 
 - Update to version 1550+20261119.9bb2921:
@@ -858,11 +869,11 @@ Fri Feb 28 10:19:31 UTC 2020 - Johannes Segitz <jsegitz@suse.de>
 -------------------------------------------------------------------
 Wed Feb 19 08:17:27 UTC 2020 - Johannes Segitz <jsegitz@suse.de>
 
-- Change the package version to match %suse_version. The current 
+- Change the package version to match %suse_version. The current
   versioning was obviously based on this at one time. Dropping date
-  and git commit information since it's meaningless. 
+  and git commit information since it's meaningless.
 - Removed author information from the description
-- Removed conditional Requires: for libmozjs185-1_0 for old 
+- Removed conditional Requires: for libmozjs185-1_0 for old
   distributions
 
 -------------------------------------------------------------------
@@ -1301,7 +1312,7 @@ Fri Nov 24 09:35:28 UTC 2017 - matthias.gerstner@suse.com
 -------------------------------------------------------------------
 Thu Nov 23 13:40:08 UTC 2017 - rbrown@suse.com
 
-- Replace references to /var/adm/fillup-templates with new 
+- Replace references to /var/adm/fillup-templates with new
   %_fillupdir macro (boo#1069468)
 
 -------------------------------------------------------------------
@@ -2100,7 +2111,7 @@ Wed Jun 18 12:15:15 CEST 2008 - lnussel@suse.de
 -------------------------------------------------------------------
 Thu Jun 12 16:08:59 CEST 2008 - lnussel@suse.de
 
-- fix SuSEconfig.polkit-permissions 
+- fix SuSEconfig.polkit-permissions
 
 -------------------------------------------------------------------
 Thu Jun 12 15:53:23 CEST 2008 - lnussel@suse.de

@@ -2635,4 +2635,21 @@ for 12.3</comment>
 </comment>
     <requestid>1398815</requestid>
   </revision>
+  <revision rev="282" vrev="1">
+    <srcmd5>f6d416f6534e6810ba70a353bd1b73bd</srcmd5>
+    <version>1550+20261208.23a7676</version>
+    <time>1796923007</time>
+    <user>anag_factory</user>
+    <comment>- include license
+
+- Update to version 1550+20261208.23a7676:
+  * profiles: whitelist mddm actions (bsc#1292358)
+
+- Change the package version to match %suse_version. The current
+  and git commit information since it's meaningless.
+- Removed conditional Requires: for libmozjs185-1_0 for old
+- Replace references to /var/adm/fillup-templates with new
+- fix SuSEconfig.polkit-permissions</comment>
+    <requestid>1404444</requestid>
+  </revision>
 </revisionlist>
