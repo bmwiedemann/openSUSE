@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec 10 02:33:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.4.15:
+  * Require Python 3.11 or newer, dropping Python 3.10 support
+  * Type gap stream events: the gap event in v2 streams is now
+    part of StreamPartV2 with a GapPayload; on a gap, re-read
+    the thread state once and keep reading the stream
+  * Publish integration progress events on a named channel
+  * Clarify what stream_resumable controls
+
+-------------------------------------------------------------------
 Sat Nov  7 12:43:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.4.14:

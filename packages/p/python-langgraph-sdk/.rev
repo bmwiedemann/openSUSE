@@ -123,4 +123,12 @@ Built and checked locally on aarch64: 510 tests pass, rpmlint 0 errors,
     <comment>Update to 0.4.14</comment>
     <requestid>1396037</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>14b9d396a945fce3247178697e29672b</srcmd5>
+    <version>0.4.15</version>
+    <time>1796919258</time>
+    <user>anag_factory</user>
+    <comment>Update python-langgraph-sdk to 0.4.15: require Python 3.11+, typed gap stream events, named-channel progress events.</comment>
+    <requestid>1404542</requestid>
+  </revision>
 </revisionlist>
