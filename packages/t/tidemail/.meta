@@ -1,0 +1,7 @@
+<package name="tidemail" project="openSUSE:Factory">
+  <title>Keyboard-driven terminal email client</title>
+  <description>TideMail is a keyboard-first email client for the terminal. It speaks
+IMAP and SMTP, supports Gmail and Outlook sign-in through OAuth, and has
+a unified inbox, search, threads, contacts and themes.</description>
+  <url>https://github.com/allisonhere/tidemail</url>
+</package>

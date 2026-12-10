@@ -1,0 +1,10 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>57173f738171bca140aa5bfb63a61231</srcmd5>
+    <version>1.12.0</version>
+    <time>1796919262</time>
+    <user>anag_factory</user>
+    <comment>New package: tidemail 1.12.0, terminal mail client written in Go. Go deps are vendored, in-app updater points to zypper. Non-PIE on ppc64le because go1.27 PIE binaries crash there.</comment>
+    <requestid>1404547</requestid>
+  </revision>
+</revisionlist>
