@@ -17,7 +17,7 @@
 
 
 Name:           atuin
-Version:        18.26.0
+Version:        18.27.0
 Release:        0
 Summary:        Magical shell history
 License:        MIT

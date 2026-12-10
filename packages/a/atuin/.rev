@@ -1731,4 +1731,12 @@
     <comment>Update to version 18.26.0 (forwarded request 1402891 from develop7)</comment>
     <requestid>1402892</requestid>
   </revision>
+  <revision rev="51" vrev="1">
+    <srcmd5>8d986973d80c5417624c9826f343132e</srcmd5>
+    <version>18.27.0</version>
+    <time>1796936713</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 18.27.0 (forwarded request 1405018 from develop7)</comment>
+    <requestid>1405019</requestid>
+  </revision>
 </revisionlist>
