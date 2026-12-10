@@ -913,4 +913,19 @@
 - Add AppStream BuildRequires: new depenency for the test suite.</comment>
     <requestid>1401824</requestid>
   </revision>
+  <revision rev="70" vrev="1">
+    <srcmd5>d988620b8122ccb5b0d754f8ba0ef771</srcmd5>
+    <version>51.6.0</version>
+    <time>1796919301</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 51.6.0:
+  * [Servers] JManga (JA): Update
+  * [Servers] Lelscan (FR): Update
+  * [Servers] M440.in (ES): Fixed `Most popular`
+  * [Servers] MangaDex (multi): Improved `Latest Updates`
+  * [Servers] Niadd (DE/ES/FR/IT/pt_BR/RU): Update
+  * [Servers] SushiScan (FR): Disabled
+  * Updated translations.</comment>
+    <requestid>1404644</requestid>
+  </revision>
 </revisionlist>
