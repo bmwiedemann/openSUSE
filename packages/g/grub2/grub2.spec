@@ -220,6 +220,7 @@ Patch:          0004-mfa-require-both-factors-to-provide-non-empty-keys.patch
 Patch:          0001-osdep-unix-platform-Fix-NVMe-boot-device-buffer-boun.patch
 Patch:          0002-osdep-unix-platform-Handle-missing-IEEE1275-NVMe-boo.patch
 Patch:          0003-osdep-unix-platform-Fix-memory-leaks-in-add_multiple.patch
+Patch:          0001-grub-install-Allow-overwriting-non-empty-PReP-partit.patch
 # Downstream patches below
 Patch:          rename-grub-info-file-to-grub2.patch
 Patch:          grub2-linux.patch
@@ -286,7 +287,6 @@ Patch:          grub2-suse-remove-linux-root-param.patch
 Patch:          grub2-ppc64le-disable-video.patch
 Patch:          grub2-ppc64le-memory-map.patch
 Patch:          grub2-ppc64-cas-reboot-support.patch
-Patch:          grub2-install-remove-useless-check-PReP-partition-is-empty.patch
 Patch:          grub2-ppc64-cas-new-scope.patch
 Patch:          grub2-ppc64-cas-fix-double-free.patch
 Patch:          grub2-efi_gop-avoid-low-resolution.patch

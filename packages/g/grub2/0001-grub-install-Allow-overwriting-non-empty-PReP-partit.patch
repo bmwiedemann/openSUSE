@@ -1,24 +1,38 @@
-From b57af595c94db6d7babb7623c1530ee4f5b956f0 Mon Sep 17 00:00:00 2001
+From 07d12c2a9bb49bf9a55882b63921dd866d330ce0 Mon Sep 17 00:00:00 2001
 From: Michal Suchanek <msuchanek@suse.de>
 Date: Tue, 31 Oct 2017 14:28:54 +0100
-Subject: [PATCH] grub-install: remove useless check PReP partition is empty.
+Subject: [PATCH] grub-install: Allow overwriting non-empty PReP partition
 
-References: bsc#1065738
+In commit cd46aa6cefab, is_prep_empty() was added to check that a PReP
+partition is empty before writing GRUB to it. While it permits
+overwriting an existing ELF binary, it requires any other partition to
+be completely zeroed.
 
-The grub-install rewrite in commit cd46aa6cefab checks that the PPeP
-partition does not install an ELF binary before writing grub to it. This
-causes regression in installer scripts that expect to be able to
-reinstall bootloaders without first witping the partition by hand.
+Newly created PReP partitions often contain leftover non-zero data
+because partitioning tools (e.g. parted, fdisk) do not wipe partition
+contents, causing grub-install to fail and demand manual wiping with dd.
 
-Fixes: cd46aa6cefab ("Rewrite grub-install, grub-mkrescue,
-    grub-mkstandalone and grub-mknetdir ")
+Since grub-install already validates the partition type via
+is_prep_partition() (MBR 0x41 or GPT partition GUID), checking for
+emptiness is redundant. Drop is_prep_empty() to allow smooth
+installations on non-zeroed PReP partitions.
+
+Fixes: cd46aa6cefab ("Rewrite grub-install, grub-mkrescue, grub-mkstandalone and grub-mknetdir ")
+
+Signed-off-by: Michal Suchanek <msuchanek@suse.de>
+Signed-off-by: Gary Lin <glin@suse.com>
+Reviewed-by: Reviewed-by: Leo Sandoval <lsandova@redhat.com>
+Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+Part-of: <https://gitlab.freedesktop.org/gnu-grub/grub/-/merge_requests/357>
 ---
- util/grub-install.c | 39 ++-------------------------------------
- 1 file changed, 2 insertions(+), 37 deletions(-)
+ util/grub-install.c | 43 +++----------------------------------------
+ 1 file changed, 3 insertions(+), 40 deletions(-)
 
+diff --git a/util/grub-install.c b/util/grub-install.c
+index abf6f3ffd..118491cc7 100644
 --- a/util/grub-install.c
 +++ b/util/grub-install.c
-@@ -759,34 +759,6 @@
+@@ -758,34 +758,6 @@ is_prep_partition (grub_device_t dev)
    return 0;
  }
  
@@ -53,7 +67,7 @@ Fixes: cd46aa6cefab ("Rewrite grub-install, grub-mkrescue,
  static void
  bless (grub_device_t dev, const char *path, int x86)
  {
-@@ -1980,18 +1952,9 @@
+@@ -1899,18 +1871,9 @@ main (int argc, char *argv[])
  	    {
  	      grub_util_error ("%s", _("the chosen partition is not a PReP partition"));
  	    }
@@ -75,3 +89,6 @@ Fixes: cd46aa6cefab ("Rewrite grub-install, grub-mkrescue,
  	  grub_device_close (ins_dev);
  	  if (update_nvram)
  	    grub_install_register_ieee1275 (1, grub_util_get_os_disk (install_device),
+-- 
+2.51.0
+

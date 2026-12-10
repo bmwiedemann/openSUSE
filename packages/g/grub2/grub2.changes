@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  8 08:23:15 UTC 2026 - Gary Ching-Pang Lin <glin@suse.com>
+
+- Replace the patch with the upstreamed one
+  - Original: grub2-install-remove-useless-check-PReP-partition-is-empty.patch
+  - Upstream: 0001-grub-install-Allow-overwriting-non-empty-PReP-partit.patch
+
+-------------------------------------------------------------------
 Thu Nov 26 07:43:55 UTC 2026 - Michael Chang <mchang@suse.com>
 
 - Fix build error on i586
