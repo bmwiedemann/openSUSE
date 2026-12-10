@@ -350,4 +350,12 @@ Built and checked locally on aarch64: 2076 tests pass under python3.13 and
     <comment>Update python-langchain-core to 1.9.2: cancelled async chat-model runs (ainvoke/abatch/agenerate) now end their tracer runs instead of staying pending.</comment>
     <requestid>1403554</requestid>
   </revision>
+  <revision rev="36" vrev="1">
+    <srcmd5>5e38a6df00d2d2565fae82122b0fbfb9</srcmd5>
+    <version>1.9.3</version>
+    <time>1796919329</time>
+    <user>anag_factory</user>
+    <comment>Update python-langchain-core to 1.9.3</comment>
+    <requestid>1404696</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec  9 23:47:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.9.3:
+  * Chat models and LLMs accept a single BaseMessage as input,
+    so model.invoke(HumanMessage(...)) works without wrapping
+    it in a list (applies to stream, batch and async methods;
+    LanguageModelInput widened, serialized schemas unchanged).
+  * Add opt-in IncompleteStreamError raised when a stream ends
+    with no finish signal: new retryable ModelError carrying
+    the partial message, enabled via require_finish_signal on
+    BaseChatModel (core default off, retried by
+    ModelRetryMiddleware by default).
+  * Fix cancelled agenerate batches losing the cancellation
+    message: unfinished prompts now end with their own task
+    cancellation when gather raises without one, instead of
+    being traced as errored.
+  * Forward image detail in convert_to_openai_image_block.
+
+-------------------------------------------------------------------
 Mon Dec  7 06:45:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.9.2:
