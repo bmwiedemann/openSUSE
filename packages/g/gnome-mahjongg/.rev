@@ -348,4 +348,14 @@
     <comment>Push GNOME 51.1</comment>
     <requestid>1385423</requestid>
   </revision>
+  <revision rev="40" vrev="1">
+    <srcmd5>035e4db3f36b65cff110453b4bc1677e</srcmd5>
+    <version>51.2</version>
+    <time>1796919305</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 51.2:
+  * Update bugtracker URL from /issues to /-/work_items
+  * Updated translations.</comment>
+    <requestid>1404649</requestid>
+  </revision>
 </revisionlist>
