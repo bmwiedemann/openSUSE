@@ -999,4 +999,14 @@
     is not after their start time.</comment>
     <requestid>1398693</requestid>
   </revision>
+  <revision rev="87" vrev="1">
+    <srcmd5>e08674160971dc1e4b04a18260b04111</srcmd5>
+    <version>5.11.0</version>
+    <time>1796919272</time>
+    <user>anag_factory</user>
+    <comment>- update to 5.11.0
+  * sync with the main certbot package
+</comment>
+    <requestid>1404597</requestid>
+  </revision>
 </revisionlist>
