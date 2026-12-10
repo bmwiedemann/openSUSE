@@ -545,4 +545,44 @@
   * Harden GitHub Actions: pin actions to SHAs and set explicit permissions (#4965) (forwarded request 1400493 from ph03nix)</comment>
     <requestid>1400587</requestid>
   </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>42e559737555d501dbe26db0d511490e</srcmd5>
+    <version>2.6.0</version>
+    <time>1796919260</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 2.6.0:
+  * chore(release): v2.6.0
+  * test(cloud): read a workspace row that needs no cloud account. Closes #5270 (#5271)
+  * Merge approved release PRs automatically (#5269)
+  * feat(plugin): install a plugin by OCI digest. Closes #5238 (#5268)
+  * fix(query): a time shows as Postgres writes it. Fixes #5262 (#5267)
+  * fix(service): stop postgres gracefully when a start fails. Fixes #5264 (#5266)
+  * fix(query): an interval shows as Postgres writes it. Fixes #5234 (#5265)
+  * ci: remove the dead Slack notify job from the post-release distro tests (#5261)
+  * feat: STEAMPIPE_DATABASE_SOCKET_DIR moves the database socket out of the data directory (#5255)
+  * fix(service): stop returns when the plugin manager is a zombie. Fixes #5257 (#5259)
+  * fix(service): leave the service running when sessions cannot be counted. Fixes #5254 (#5256)
+- Update to version 2.5.5:
+  * chore(release): v2.5.5
+  * chore(deps): build go-prompt from its v0.2.7 tag, drop unused DiagsToError (#5247)
+  * The repo's own person-only list names the paths a person merges (#5248)
+  * ci: the release record waits 25 minutes for ci, as before the move (#5245)
+  * chore(fleet): the fleet's release prep goes through the router (#5244)
+  * ci: main drops the release files develop no longer has
+  * ci: main holds the release config and the fixed release file
+  * ci: release through the Shipyard router with one config file (#5240)
+  * The fleet's bot is trusted by its id, not its login (#5233)
+  * Update Go dependencies to their latest compatible releases. Closes #5235 (#5236)
+  * Three database reads report a query that fails partway closes #5230 (#5231)
+  * chore(fleet): turn on the security audit and Dependabot can't fix. Closes #5213 (#5229)
+  * ci: run the snapshot acceptance tests again (#5228)
+  * fix: propagate schema row iteration errors (#5223)
+  * Bump Go to 1.26.11, which fixes GO-2026-6859 (#5224)
+  * ci: no Actions cache in a test job that holds a secret (#5226)
+  * Fleet files and settings use their new names (#5227)
+  * ci: add numbered prerelease workflows (#5225)
+  * chore(config): remove unused dashboard start timeout setting (#5222)
+  * service status ignores a zombie or reused database pid closes #5159 (#5160) (forwarded request 1403976 from ph03nix)</comment>
+    <requestid>1404550</requestid>
+  </revision>
 </revisionlist>
