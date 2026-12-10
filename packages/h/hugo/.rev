@@ -2297,4 +2297,12 @@
   * releaser: Prepare repository for 0.172.0-DEV (forwarded request 1403769 from jfkw)</comment>
     <requestid>1403770</requestid>
   </revision>
+  <revision rev="123" vrev="1">
+    <srcmd5>d2759bf871bd2979f96af041e9cd5be5</srcmd5>
+    <version>0.172.0</version>
+    <time>1796919255</time>
+    <user>anag_factory</user>
+    <comment>btw at least the libsass part is not needed anymore. also the webp part might not be needed anymore (forwarded request 1404528 from darix)</comment>
+    <requestid>1404540</requestid>
+  </revision>
 </revisionlist>

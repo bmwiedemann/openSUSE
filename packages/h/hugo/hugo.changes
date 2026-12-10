@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Thu Dec 10 01:35:44 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.172.0:
+  * releaser: Bump versions for release of 0.172.0
+  * tpl/tplimpl: Allow safe non-HTTP URL schemes in embedded render hooks
+  * search: Add built-in client-side search index and JS client
+  * Update AGENTS.md
+  * hugolib: Fix panic on rebuild after failed build of a multilingual section
+  * resources/page: Fix pager URLs when pagination.path is empty
+  * config: Deprecate disableDefaultLanguageRedirect
+  * releaser: Prepare repository for 0.172.0-DEV
+
+-------------------------------------------------------------------
 Mon Dec 07 16:44:55 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
 
 - Update to version 0.171.2:
