@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Mon Dec  7 17:44:00 UTC 2026 - Sean Marlow <sean.marlow@suse.com>
+
+- Update to version 11.0.0 (bsc#1286192)
+  + Remove deprecated ssh and para-virtual options from ec2uploadimg
+  + Remove ignored arguments from EC2ImageUploader
+  + Remove dead code left over from the ssh based upload
+  + Remove unused ssh and kernel entries from the configuration files
+  + Remove deprecation notes for removed options from the documentation
+  + Update the supported Python versions in setup.py
+
+-------------------------------------------------------------------
 Wed Nov 18 15:19:29 UTC 2026 - Sean Marlow <sean.marlow@suse.com>
 
 - Update to version 10.1.0 (bsc#1286192)

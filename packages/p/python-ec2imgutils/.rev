@@ -51,4 +51,12 @@
   + drop the paramiko dependency and require boto3 &gt;= 1.29.84 (forwarded request 1398443 from seanmarlow)</comment>
     <requestid>1398477</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>737bd81355319c0ff50db058de2546a5</srcmd5>
+    <version>11.0.0</version>
+    <time>1796919317</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404677</requestid>
+  </revision>
 </revisionlist>
