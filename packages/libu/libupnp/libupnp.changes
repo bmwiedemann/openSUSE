@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec  9 22:06:04 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 22.4.0
+  * Refuse a ? or # encoded in the request path.
+  * Do not write past the documented UpnpResolveURL() buffer
+  * Make device GENA subscription IDs random
+
+-------------------------------------------------------------------
 Wed Dec  2 10:27:32 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 22.3.0
