@@ -1,0 +1,29 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Fix test suite for graphql-core 3.3.0+
+References: https://github.com/flavors/django-graphql-jwt/issues
+
+graphql-core 3.3.0+ requires the selection_set argument when initializing
+OperationDefinitionNode. Supply a dummy SelectionSetNode to fix TypeError:
+OperationDefinitionNode.__init__() missing 1 required keyword-only argument:
+'selection_set'.
+
+--- a/tests/test_middleware.py
++++ b/tests/test_middleware.py
+@@ -3,7 +3,7 @@ from unittest import mock
+ from django.contrib.auth.models import AnonymousUser
+
+ import graphene
+-from graphql import OperationDefinitionNode, OperationType
++from graphql import OperationDefinitionNode, OperationType, SelectionSetNode
+
+ import graphql_jwt
+ from graphql_jwt.exceptions import JSONWebTokenError
+@@ -191,7 +191,7 @@ class AllowAnyTests(ResolveInfoTestCase)
+             verify = graphql_jwt.Verify.Field()
+
+         schema = graphene.Schema(mutation=Mutation).graphql_schema
+-        operation = OperationDefinitionNode(operation=OperationType("mutation"))
++        operation = OperationDefinitionNode(operation=OperationType("mutation"), selection_set=SelectionSetNode(selections=[]))
+
+         return super().info_mock(
+             user=user,

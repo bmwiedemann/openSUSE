@@ -1,7 +1,7 @@
 #
 # spec file for package python-django-graphql-jwt
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -23,6 +23,8 @@ Summary:        JSON Web Token for Django GraphQL
 License:        MIT
 URL:            https://github.com/flavors/django-graphql-jwt
 Source:         https://github.com/flavors/django-graphql-jwt/archive/refs/tags/%{version}.tar.gz#/django-graphql-jwt-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM django-graphql-jwt-graphql-core-3.3.patch dimstar@opensuse.org -- Fix test suite for graphql-core 3.3.0+
+Patch0:         django-graphql-jwt-graphql-core-3.3.patch
 BuildRequires:  %{python_module Django >= 2.0}
 BuildRequires:  %{python_module PyJWT >= 2}
 BuildRequires:  %{python_module cryptography}
