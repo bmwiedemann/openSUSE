@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec 10 17:29:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.61.18 (backport fixes on core/1.61):
+  * Telemetry: send the frontend version with error reports to
+    Desktop; catalogId and exceptionType on execution_error
+  * Agent: sign-in gate, first send after consent, Stop beside
+    Send, restored feedback id, pending node placement, labeled
+    asset previews
+  * Vendored DOMPurify unchanged at 3.4.17; setup.py
+    byte-identical, so still no RPM Requires
+
+-------------------------------------------------------------------
 Tue Dec  8 20:46:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.61.17 (crosses 1.61.16; backport fixes on

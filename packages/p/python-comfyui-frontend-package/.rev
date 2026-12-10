@@ -382,4 +382,13 @@ warnings, 0 badness; %check imports under python3.13 and python3.14.</comment>
     <comment>Update to version 1.61.17</comment>
     <requestid>1404232</requestid>
   </revision>
+  <revision rev="33" vrev="1">
+    <srcmd5>5287a3bec29038cf011d6d6ad572045c</srcmd5>
+    <version>1.61.18</version>
+    <time>1796936707</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 1.61.18
+- co-staged with train SRs 1404499/1404533/1404535/1404551/1404521/1404954 in adi:12</comment>
+    <requestid>1404998</requestid>
+  </revision>
 </revisionlist>
