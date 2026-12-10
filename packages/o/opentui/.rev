@@ -117,4 +117,13 @@ opentui = 0.5.14 exactly.</comment>
     <comment>Update opentui to 0.9.12: native markdown engine, renderer fixes, zig 0.17.1 floor.</comment>
     <requestid>1403496</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>3cb954a733a7add8584e3f22ab6b6176</srcmd5>
+    <version>0.9.13</version>
+    <time>1796919298</time>
+    <user>anag_factory</user>
+    <comment>Update opentui to 0.9.13: newest-write Wayland clipboard, video seek/image fixes, bundled zlib 1.4.
+- Stage with the opencode 2.5.1 update (pins @opentui/* 0.9.13).</comment>
+    <requestid>1404643</requestid>
+  </revision>
 </revisionlist>

@@ -32,12 +32,12 @@
 %ifarch aarch64
 %global node_arch arm64
 %endif
-# Pinned by packages/native/src/vendor/ffmpeg/README.md; %%build repeats
-# that file's configure set for this host, and bundled() tracks both.
+# Pinned by build-ffmpeg.ts ZLIB_VERSION (the vendor README still names 1.3.2);
+# %%build repeats that file's configure set for this host, bundled() tracks both.
 %global ffmpeg_version 9.0.2
-%global zlib_version 1.3.2
+%global zlib_version 1.4
 Name:           opentui
-Version:        0.9.12
+Version:        0.9.13
 Release:        0
 Summary:        Library for building terminal user interfaces
 # MIT upstream; everything below is compiled into libopentui.so: miniaudio
@@ -59,6 +59,10 @@ Patch1:         opentui-aarch64-skip-crashing-x11-tests.patch
 # The word-metadata arena bound below is page-size sensitive and trips on
 # aarch64 only (see the patch header); skipped there until it passes again.
 Patch2:         opentui-aarch64-skip-flaky-text-work-test.patch
+# PATCH-FIX-OPENSUSE opentui-clipboard-test-aligncast.patch -- zig 0.17.1
+# rejects @ptrCast that increases alignment; the test-only Wayland
+# listener casts need @alignCast on aarch64 (fn alignment 4 there).
+Patch3:         opentui-clipboard-test-aligncast.patch
 BuildRequires:  binutils
 BuildRequires:  gcc
 BuildRequires:  gzip
@@ -203,7 +207,7 @@ ffmpeg_build() {
         done < "$tmp/paths"
         rm -rf "$tmp"
     done
-    printf '%s' "6-zig-%{zig_version}" > "$prefix/opentui-build"
+    printf '%s' "7-zig-%{zig_version}" > "$prefix/opentui-build"
 }
 case "$(uname -m)" in
     x86_64) ffmpeg_build x86_64-linux x86_64-linux-gnu.2.17 x86_64

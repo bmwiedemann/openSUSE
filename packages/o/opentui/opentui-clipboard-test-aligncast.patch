@@ -1,0 +1,62 @@
+Assert listener alignment in the clipboard model test
+
+Zig 0.17.1 rejects a bare @ptrCast that increases pointer alignment.
+The fake Wayland listeners are stored as [*]const *const anyopaque
+(alignment 1) and cast back to C function pointers, which carry
+alignment 4 on aarch64 (alignment 1 on x86_64, so the x86_64 build
+never noticed). Wrap all six casts in the test-only deliver() helper
+with @alignCast, matching the idiom the other test files already use
+(e.g. context_test.zig). Test-only change, no runtime effect.
+
+--- a/packages/native/src/tests/clipboard_model_test.zig
++++ b/packages/native/src/tests/clipboard_model_test.zig
+@@ -279,35 +279,35 @@
+                 const proxy = f.at(id);
+                 const listener = proxy.listener orelse return;
+                 if (!proxy.live) return;
+-                const call: Done = @ptrCast(listener[0]);
++                const call: Done = @ptrCast(@alignCast(listener[0]));
+                 call(proxy.data, ptr(id), 0);
+             },
+             .data_offer => |id| {
+                 f.at(id).announced = true;
+                 const listener = f.at(device).listener orelse return;
+                 if (!f.at(device).live) return;
+-                const call: Object = @ptrCast(listener[0]);
++                const call: Object = @ptrCast(@alignCast(listener[0]));
+                 call(f.at(device).data, ptr(device), ptr(id));
+             },
+             .mime => |mime| {
+                 const proxy = f.at(mime.offer);
+                 const listener = proxy.listener orelse return;
+                 if (!proxy.live) return;
+-                const call: Text = @ptrCast(listener[0]);
++                const call: Text = @ptrCast(@alignCast(listener[0]));
+                 call(proxy.data, ptr(mime.offer), mimeName(mime.mime).ptr);
+             },
+             .selection => |selection| {
+                 const listener = f.at(device).listener orelse return;
+                 if (!f.at(device).live) return;
+                 const offer: ?*WlProxy = if (selection.offer != 0 and f.at(selection.offer).live) ptr(selection.offer) else null;
+-                const call: Object = @ptrCast(listener[if (selection.primary) 3 else 1]);
++                const call: Object = @ptrCast(@alignCast(listener[if (selection.primary) 3 else 1]));
+                 call(f.at(device).data, ptr(device), offer);
+             },
+             .send => |send| {
+                 const proxy = f.at(send.source);
+                 const listener = proxy.listener orelse return posix_io.close(send.fd);
+                 if (!proxy.live) return posix_io.close(send.fd);
+-                const call: Send = @ptrCast(listener[0]);
++                const call: Send = @ptrCast(@alignCast(listener[0]));
+                 call(proxy.data, ptr(send.source), mimeName(send.mime).ptr, send.fd);
+                 // A live provider that closes the pipe at once is at its transfer limit.
+                 const closed = std.posix.errno(std.posix.system.fcntl(send.fd, std.posix.F.GETFD, @as(c_int, 0))) != .SUCCESS;
+@@ -320,7 +320,7 @@
+                 const listener = proxy.listener orelse return;
+                 if (!proxy.live) return;
+                 proxy.cancelled = true;
+-                const call: Plain = @ptrCast(listener[1]);
++                const call: Plain = @ptrCast(@alignCast(listener[1]));
+                 call(proxy.data, ptr(id));
+             },
+         }
