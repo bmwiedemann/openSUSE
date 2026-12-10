@@ -308,6 +308,7 @@ unsorted:
   - Rivet-plugins 
   - SDL 
   - SDL2 
+  - SDL2-tests 
   - SDL2_Pango-devel 
   - SDL2_image-devel 
   - SDL2_mixer-devel 
@@ -2705,6 +2706,15 @@ unsorted:
   - containerized-data-importer1.66-tests 
   - containerized-data-importer1.66-uploadproxy 
   - containerized-data-importer1.66-uploadserver 
+  - containerized-data-importer1.67-api 
+  - containerized-data-importer1.67-cloner 
+  - containerized-data-importer1.67-controller 
+  - containerized-data-importer1.67-importer 
+  - containerized-data-importer1.67-manifests 
+  - containerized-data-importer1.67-operator 
+  - containerized-data-importer1.67-tests 
+  - containerized-data-importer1.67-uploadproxy 
+  - containerized-data-importer1.67-uploadserver 
   - containers-systemd 
   - containment-rpm 
   - containment-tik-img-to-rpm 
@@ -7974,10 +7984,12 @@ unsorted:
   - guice-servlet 
   - guice-throwingproviders 
   - guile-arguments 
+  - guile-bstructs 
   - guile-bytestructures 
   - guile-cairo 
   - guile-cairo-devel 
   - guile-charting 
+  - guile-config 
   - guile-csv 
   - guile-curl 
   - guile-dbi 
@@ -7987,6 +7999,7 @@ unsorted:
   - guile-gcrypt 
   - guile-git 
   - guile-gnutls 
+  - guile-goblins 
   - guile-json 
   - guile-lzlib 
   - guile-newt 
@@ -7994,6 +8007,7 @@ unsorted:
   - guile-redis 
   - guile-sqlite3 
   - guile-ssh-devel 
+  - guile-websocket 
   - guile-zlib 
   - guile1 
   - guilt 
@@ -10477,6 +10491,21 @@ unsorted:
   - kubetrim 
   - kubetui 
   - kubeval 
+  - kubevirt1.10-container-disk 
+  - kubevirt1.10-libguestfs-tools 
+  - kubevirt1.10-manifests 
+  - kubevirt1.10-pr-helper-conf 
+  - kubevirt1.10-sidecar-shim 
+  - kubevirt1.10-tests 
+  - kubevirt1.10-virt-api 
+  - kubevirt1.10-virt-controller 
+  - kubevirt1.10-virt-exportproxy 
+  - kubevirt1.10-virt-exportserver 
+  - kubevirt1.10-virt-handler 
+  - kubevirt1.10-virt-launcher 
+  - kubevirt1.10-virt-operator 
+  - kubevirt1.10-virt-synchronization-controller 
+  - kubevirt1.10-virtctl 
   - kubevirt1.8-container-disk 
   - kubevirt1.8-libguestfs-tools 
   - kubevirt1.8-manifests 
@@ -12101,6 +12130,7 @@ unsorted:
   - libboost_atomic1_92_0-32bit 
   - libboost_atomic1_92_0-devel 
   - libboost_atomic1_92_0-x86-64-v3 
+  - libboost_charconv-devel 
   - libboost_charconv1_92_0 
   - libboost_charconv1_92_0-32bit 
   - libboost_charconv1_92_0-devel 
@@ -12357,7 +12387,7 @@ unsorted:
   - libcapi20-3-32bit 
   - libcapi20-devel 
   - libcapi20-devel-32bit 
-  - libcapnp-1_6_0 
+  - libcapnp-1_6_1 
   - libcapnp-devel 
   - libcapstone-devel 
   - libcapstone-devel-static 
@@ -14376,6 +14406,7 @@ unsorted:
   - liblttoolbox3 
   - liblua5_4-5-32bit 
   - liblua5_5-5 
+  - liblua5_5-5-32bit 
   - libluabind0_9_1 
   - libluajit-5_1-2-32bit 
   - liblucene++0 
@@ -15919,7 +15950,7 @@ unsorted:
   - libressl-devel 
   - libressl-devel-doc 
   - librest-devel 
-  - libresvg0_50 
+  - libresvg0_51 
   - librevenge-devel 
   - librevenge-doc 
   - librevenge-generators-0_0-0 
@@ -15958,7 +15989,7 @@ unsorted:
   - librsync2 
   - librtaudio7 
   - librtlsdr0 
-  - librtmidi7 
+  - librtmidi8 
   - librtprocess-devel 
   - librtprocess0 
   - librtr0 
@@ -16696,6 +16727,7 @@ unsorted:
   - libunicode-devel 
   - libunicode-tools 
   - libunicode0_9 
+  - libunicorn2 
   - libuninameslist-devel 
   - libuninameslist1 
   - libunistring-devel 
@@ -19668,6 +19700,7 @@ unsorted:
   - nautilus-image-converter-lang 
   - nauty 
   - nauty-devel 
+  - nbd-tests 
   - nbdfuse 
   - nbdkit 
   - nbdkit-bash-completion 
@@ -20149,6 +20182,7 @@ unsorted:
   - obs-service-cargo 
   - obs-service-cdi1.65_containers_meta 
   - obs-service-cdi1.66_containers_meta 
+  - obs-service-cdi1.67_containers_meta 
   - obs-service-compose_kiwi_description 
   - obs-service-cpm_cache 
   - obs-service-docker_label_helper 
@@ -20184,6 +20218,7 @@ unsorted:
   - obs-service-verify_file 
   - obs-studio 
   - obs-studio-devel 
+  - obs-vkcapture 
   - oc 
   - oc-bash-completion 
   - oc-fish-completion 
@@ -20958,6 +20993,8 @@ unsorted:
   - otter-browser 
   - otter-browser-lang 
   - ouch 
+  - oversteer 
+  - oversteer-lang 
   - ovmf-KEKUpdate 
   - ovmf-tools 
   - ovn 
@@ -26167,6 +26204,7 @@ unsorted:
   - python313-isbnlib 
   - python313-isc_dhcp_leases 
   - python313-iso3166 
+  - python313-iso4217 
   - python313-iso8601 
   - python313-isodate 
   - python313-isoduration 
@@ -27479,6 +27517,7 @@ unsorted:
   - python313-python-redmine 
   - python313-python-rpm-spec 
   - python313-python-rtmidi 
+  - python313-python-sbom 
   - python313-python-snappy 
   - python313-python-socketio 
   - python313-python-socks 
@@ -27732,6 +27771,7 @@ unsorted:
   - python313-seqdiag 
   - python313-serpent 
   - python313-serverfiles 
+  - python313-servestatic 
   - python313-setuptools-declarative-requirements 
   - python313-setuptools-gettext 
   - python313-setuptools-git 
@@ -28148,6 +28188,7 @@ unsorted:
   - python313-unicode-segmentation-rs 
   - python313-unicodecsv 
   - python313-unicodedata2 
+  - python313-unicorn 
   - python313-unidiff 
   - python313-unify 
   - python313-unipatch 
@@ -30297,6 +30338,7 @@ unsorted:
   - python314-isbnlib 
   - python314-isc_dhcp_leases 
   - python314-iso3166 
+  - python314-iso4217 
   - python314-iso8601 
   - python314-isodate 
   - python314-isoduration 
@@ -30423,6 +30465,7 @@ unsorted:
   - python314-keystoneclient 
   - python314-keystonemiddleware 
   - python314-kgb 
+  - python314-kgcss 
   - python314-khal 
   - python314-khard 
   - python314-kismet-rest 
@@ -31639,6 +31682,7 @@ unsorted:
   - python314-python-redmine 
   - python314-python-rpm-spec 
   - python314-python-rtmidi 
+  - python314-python-sbom 
   - python314-python-slugify 
   - python314-python-snappy 
   - python314-python-socketio 
@@ -31906,6 +31950,7 @@ unsorted:
   - python314-seqdiag 
   - python314-serpent 
   - python314-serverfiles 
+  - python314-servestatic 
   - python314-service_identity 
   - python314-setools 
   - python314-setproctitle 
@@ -32330,6 +32375,7 @@ unsorted:
   - python314-unicode-segmentation-rs 
   - python314-unicodecsv 
   - python314-unicodedata2 
+  - python314-unicorn 
   - python314-unidiff 
   - python314-unify 
   - python314-unipatch 
@@ -46524,6 +46570,7 @@ unsorted:
   - unicode-emoji 
   - unicode-ucd 
   - unicode-ucd-unihan 
+  - unicorn-devel 
   - unifdef 
   - unified-memory-framework-devel 
   - unified-memory-framework-doc 
@@ -46884,6 +46931,9 @@ unsorted:
   - virt-template0.2-apiserver 
   - virt-template0.2-controller 
   - virt-template0.2-tests 
+  - virt-template0.3-apiserver 
+  - virt-template0.3-controller 
+  - virt-template0.3-tests 
   - virt-top 
   - virt-v2v 
   - virt-v2v-bash-completion 
@@ -47953,6 +48003,7 @@ unsorted:
   - zam-plugins-jack 
   - zanshin 
   - zanshin-lang 
+  - zapfast 
   - zapzap 
   - zathura 
   - zathura-bash-completion 
