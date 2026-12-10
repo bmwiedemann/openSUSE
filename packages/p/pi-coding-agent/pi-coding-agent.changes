@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec  9 23:52:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.9.0:
+  * Google AI Ultra sign-in: /login google-ai-ultra gives
+    Gemini 4 Hydrogen, Neon, Carbon and 3.5 Flash-Lite
+  * Codemode api(): scripts look up namespaces and tools by
+    name or search; description shorter, inlineBudget now 0
+  * Ranked models: /model shows preset, hf cache and draft
+    labels and sorts by rank; llama.cpp lists loaded models
+    and presets first
+  * Fixed searchTools ranking, direct-exposure MCP tools,
+    empty llama.cpp list on LLAMA_BASE_URL-only setups and
+    keybinding, extension-update and MCP fixes; see upstream's
+    release notes for the full list
+  * Undici stays at 8.12.4, already carried in the tree
+- Refresh vendored node_modules 1.8.0 -> 1.9.0: seven
+  @earendil-works packages to 1.9.0; dev/optional out, pi-tui
+  1.9.0 repacked without prebuilt .node, payload still built
+  from source throughout
+  * Licence union unchanged; url extension stays out of
+    rebuilt quickjs-wasi (ada C++, non-PIC libc++.a), as before
+
+-------------------------------------------------------------------
 Thu Dec  3 20:54:50 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.8.0:

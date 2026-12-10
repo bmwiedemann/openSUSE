@@ -386,4 +386,13 @@ Built and checked locally on aarch64: rpmlint 0 errors, 0 warnings,
 - Licence union unchanged; Leap 16 unresolvable pre-existing (toolchain)</comment>
     <requestid>1402879</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>b83528dcdcc48b32faa286d8dc651ad2</srcmd5>
+    <version>1.9.0</version>
+    <time>1796919245</time>
+    <user>anag_factory</user>
+    <comment>Update pi-coding-agent to 1.9.0: Ultra sign-in, codemode api(), ranked models and fixes; vendor 1.9.0, licence unchanged (Leap 16 pre-existing unresolvable)
+- No new dependencies; no staging needed.</comment>
+    <requestid>1404520</requestid>
+  </revision>
 </revisionlist>
