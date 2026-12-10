@@ -49,6 +49,22 @@ Mon Nov 30 13:13:57 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 - Drop patches fixed upstream:
   * 89d4afb3.patch
   * e33ecf1c.patch
+  * libmodulemd-CVE-2026-92822.patch
+  * libmodulemd-CVE-2026-92823.patch
+  * libmodulemd-CVE-2026-92824.patch
+
+-------------------------------------------------------------------
+Mon Nov 30 03:03:07 UTC 2026 - Jonathan Kang <songchuan.kang@suse.com>
+
+- CVE-2026-92822: Introduce a recursion limit for YAML documents
+  (bsc#1286558)
+  * libmodulemd-CVE-2026-92822.patch
+- CVE-2026-92823: Reject compressed YAML files which decompress
+  to much (bsc#1286557)
+  * libmodulemd-CVE-2026-92823.patch
+- CVE-2026-92824: Fix iterating over checksums in
+  modulemd_module_stream_v2_emit_rpm_map() (bsc#1286556)
+  * libmodulemd-CVE-2026-92824.patch
 
 -------------------------------------------------------------------
 Fri May 15 15:12:48 UTC 2026 - Pablo Suárez Hernández <pablo.suarezhernandez@suse.com>
