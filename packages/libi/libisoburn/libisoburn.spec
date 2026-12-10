@@ -28,8 +28,11 @@ Source0:        https://files.libburnia-project.org/releases/%{name}-%{version}.
 Source1:        https://files.libburnia-project.org/releases/%{name}-%{version}.tar.gz.sig
 # keyring from https://dev.lovelyhq.com/libburnia/web/wiki/Releases
 Source10:       libisoburn.keyring
+BuildRequires:  acl
+BuildRequires:  attr
 BuildRequires:  doxygen
 BuildRequires:  fdupes
+BuildRequires:  gcc-c++
 BuildRequires:  libacl-devel
 BuildRequires:  libburn-devel >= %{version}
 BuildRequires:  libisofs-devel >= %{version}
@@ -131,6 +134,11 @@ mkdir -p %{buildroot}%{_docdir}/%{name}-devel
 cp -a doc/html/ %{buildroot}%{_docdir}/%{name}-devel/
 
 %fdupes -s %{buildroot}%{_docdir}/%{name}-devel/
+
+%check
+export LD_LIBRARY_PATH="%{buildroot}%{_libdir}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+cd releng
+./run_all_auto -x ../xorriso/xorriso
 
 %post -n libisoburn%{so_ver} -p /sbin/ldconfig
 %postun -n libisoburn%{so_ver} -p /sbin/ldconfig

@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  2 12:50:45 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream releng test suite in %check. It runs the
+  three automated tests shipped by upstream against the built
+  xorriso: C++ API compile, ISO content and hardlink handling,
+  and image size. Add gcc-c++, acl and attr BuildRequires so
+  the C++ compile test runs and the ACL/xattr checks can run
+  where the build filesystem supports them.
+
+-------------------------------------------------------------------
 Fri Apr 10 22:02:54 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.5.8:
