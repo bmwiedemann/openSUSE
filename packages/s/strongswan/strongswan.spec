@@ -108,7 +108,7 @@ StrongSwan is an IPsec-based VPN solution for Linux.
 * Authentication based on X.509 certificates or preshared keys
 * Generation of a default self-signed certificate during first strongSwan startup
 * Retrieval and local caching of Certificate Revocation Lists via HTTP or LDAP
-* Full support of the Online Certificate Status Protocol (OCSP, RCF 2560).
+* Full support of the Online Certificate Status Protocol (OCSP, RFC 2560).
 * CA management (OCSP and CRL URIs, default LDAP server)
 * IPsec policies based on wildcards or intermediate CAs
 * Group policies based on X.509 attribute certificates (RFC 3281)
@@ -117,7 +117,7 @@ StrongSwan is an IPsec-based VPN solution for Linux.
 * Support of elliptic curve DH groups and ECDSA certificates (Suite B, RFC 4869)
 * Linux desktop integration via the strongSwan NetworkManager applet
 
-This package triggers the installation of both, IKEv1 and IKEv2 daemons.
+This package triggers the installation of both the IKEv1 and the IKEv2 daemons.
 
 %package doc
 Summary:        Documentation for strongSwan
@@ -138,7 +138,7 @@ Obsoletes:      strongswan-hmac < %{version}-%{release}
 
 %description fips
 The package provides a config file disabling alternative algorithm
-implementation when FIPS-140-2 compliant operation mode is enabled.
+implementations when FIPS-140-2 compliant operation mode is enabled.
 
 %package ipsec
 Summary:        Old-style "ipsec" interface (stroke/starter) for strongSwan
@@ -422,6 +422,7 @@ fi
 %endif
 
 %files
+%license COPYING
 %dir %{strongswan_docdir}
 %{strongswan_docdir}/README.SUSE
 %config(noreplace) %attr(600,root,root) %{_sysconfdir}/swanctl/swanctl.conf

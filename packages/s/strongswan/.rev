@@ -1045,4 +1045,12 @@ echo &quot;WARNING: Dummy prjconf macro. gpg-offline is not available, skipping 
     <comment>- Update to release 6.2.0</comment>
     <requestid>1403968</requestid>
   </revision>
+  <revision rev="111" vrev="2">
+    <srcmd5>ff8556396f70babcd3f20043311d916c</srcmd5>
+    <version>6.2.0</version>
+    <time>1796921423</time>
+    <user>anag_factory</user>
+    <comment>- include license in the base package</comment>
+    <requestid>1404481</requestid>
+  </revision>
 </revisionlist>
