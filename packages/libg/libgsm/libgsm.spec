@@ -108,6 +108,26 @@ rm -f %{buildroot}%{_libdir}/*.a
 ln -fsv toast %{buildroot}/%{_bindir}/untoast
 ln -fsv toast %{buildroot}/%{_bindir}/tcat
 
+%check
+# Run the harness directly. The make addtst target discards stderr and
+# always exits 0, so it cannot gate on mismatches.
+%make_build -j1 CCFLAGS="-c %{optflags} -D_POSIX_SOURCE -D_BSD_SOURCE -DNeedFunctionPrototypes=1" add-test/add
+if ! ./add-test/add < add-test/add_test.dta > /dev/null 2> add-test.log; then
+    cat add-test.log
+    echo "add-test: arithmetic unit test program failed"
+    exit 1
+fi
+if [ -s add-test.log ]; then
+    cat add-test.log
+    echo "add-test: arithmetic unit tests failed"
+    exit 1
+fi
+# The lin2cod/cod2lin conversion test needs the ETSI reference vectors,
+# which upstream does not ship in the source tarball.
+# All 409 operation lines in add_test.dta carry an expected value.
+cases=$(grep -cE '^[[:space:]]*(M_)?(add|sub|mult|mult_r|abs|div|norm|<<|>>|L_mult|L_add|L_sub|L_<<|L_>>)([[:space:]]|$)' add-test/add_test.dta)
+echo "add-test: ${cases} arithmetic cases passed"
+
 %post -n libgsm1 -p /sbin/ldconfig
 %postun -n libgsm1 -p /sbin/ldconfig
 

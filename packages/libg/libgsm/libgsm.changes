@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 12:43:49 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream arithmetic unit test in %check.
+  The ETSI conversion test is not run because its reference
+  vectors are not shipped in the source tarball.
+
+-------------------------------------------------------------------
 Mon Mar 23 19:41:17 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 1.0.24
