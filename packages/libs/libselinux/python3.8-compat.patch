@@ -1,8 +1,8 @@
-Index: libselinux-3.5/src/Makefile
-===================================================================
---- libselinux-3.5.orig/src/Makefile
-+++ libselinux-3.5/src/Makefile
-@@ -13,7 +13,11 @@ LIBDIR ?= $(PREFIX)/lib
+diff --git a/libselinux/src/Makefile b/libselinux/src/Makefile
+index 4decb198..ceabf4e1 100644
+--- a/libselinux/src/Makefile
++++ b/libselinux/src/Makefile
+@@ -16,7 +16,11 @@ LIBDIR ?= $(PREFIX)/lib
  SHLIBDIR ?= /lib
  INCLUDEDIR ?= $(PREFIX)/include
  PYINC ?= $(shell $(PKG_CONFIG) --cflags $(PYPREFIX))

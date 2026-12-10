@@ -908,4 +908,24 @@
 -</comment>
     <requestid>1402964</requestid>
   </revision>
+  <revision rev="95" vrev="2">
+    <srcmd5>e94bcaae0683c65db484ae49f6680f68</srcmd5>
+    <version>3.12</version>
+    <time>1796919168</time>
+    <user>anag_factory</user>
+    <comment>- Unify toolchain packages to %autosetup
+  so that it is easier to do git format-patch
+- Refresh patches:
+  - swig4_moduleimport.patch
+  - python3.8-compat.patch
+  - readv-proto.patch
+- Unify toolchain packages to %autosetup
+  so that it is easier to do git format-patch
+- Refresh patches:
+  - swig4_moduleimport.patch
+  - python3.8-compat.patch
+  - readv-proto.patch
+</comment>
+    <requestid>1404313</requestid>
+  </revision>
 </revisionlist>

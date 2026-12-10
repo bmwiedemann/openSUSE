@@ -102,7 +102,7 @@ This package contains the static development files, which are
 necessary to develop your own software using libselinux.
 
 %prep
-%autosetup -p1 -n libselinux-%{version}
+%autosetup -p 2 -n libselinux-%{version}
 
 %build
 %make_build LIBDIR="%{_libdir}" CC="gcc" \

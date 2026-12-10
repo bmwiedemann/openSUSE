@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec  8 15:45:02 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Unify toolchain packages to %autosetup
+  so that it is easier to do git format-patch
+- Refresh patches:
+  - swig4_moduleimport.patch
+  - python3.8-compat.patch
+  - readv-proto.patch
+
+-------------------------------------------------------------------
 Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12

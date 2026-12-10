@@ -91,7 +91,7 @@ This subpackage contains Ruby extensions to use SELinux from that
 language.
 
 %prep
-%autosetup -p1 -n %{upname}-%{version}
+%autosetup -p 2 -n libselinux-%{version}
 
 # Workaround for python multi python versions
 # Add --outdir parameter to wheel generation so that dist/$(PYTHON)/ is used instead of dist/ for .whl, otherwise
