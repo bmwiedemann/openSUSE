@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Fri Dec  4 09:48:49 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
+
+- Fix typo in build requirements
+
+-------------------------------------------------------------------
+Mon Nov 30 14:26:09 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
+
+- Update to version 4.0.0
+  * Eliminate use of xapian.ValueRangeProcessor
+    + This class was deprecated in Xapian 1.4 and removed in
+      Xapian 2. Instead use xapian.RangeProcessor or construct
+      Query objects directly.
+    + This makes xapian-haystack compatible with Xapian 2.
+      (gh#notanumber/xapian-haystack#239)
+    + Open-ended ranges now build open-ended Xapian range queries,
+      addressing two TODO comments.
+    + A range query on an unknown field is now handle gracefully.
+      (gh#notanumber/xapian-haystack#236)
+    + A range query of type int or float with an open upper end no
+      longer requires * for the upper end.
+      (gh#notanumber/xapian-haystack#217)
+  * Replaced setup.py by pyproject.toml (PEP 621).
+  * Dropped support for Python 3.7, 3.8, 3.9.
+  * Added support for Python 3.11, 3.12, 3.13.
+  * Dropped support for Django < 4.2.
+  * Added support for Django 5.2, 6.0.
+
+-------------------------------------------------------------------
 Wed Nov 13 05:57:37 UTC 2024 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Add missing BuildRequires on setuptools. 

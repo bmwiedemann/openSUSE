@@ -39,4 +39,12 @@
     <comment>- Add missing BuildRequires on setuptools.</comment>
     <requestid>1223834</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>52e3e3cae946ac812c5b32a5821063f3</srcmd5>
+    <version>4.0.0</version>
+    <time>1796919319</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404672</requestid>
+  </revision>
 </revisionlist>
