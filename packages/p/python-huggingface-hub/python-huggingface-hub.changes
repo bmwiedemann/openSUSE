@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Thu Dec 10 17:28:31 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.7.0:
+  * hf-cli skill rebuilt for agents: short index, use
+    `hf <command> --help` first; same success at lower cost
+  * Buckets: optional description; POSIX modes preserved
+    and exposed as mode; trailing-slash patterns match
+    whole folders
+  * `hf jobs run` parses like `docker run`: options before
+    image go to CLI, rest to container (breaking change)
+  * Dedicated sandboxes run unprivileged, allowlist covers
+    background processes; apt/sudo and root writes fail
+    (breaking in dedicated sandboxes)
+  * CLI help, Jobs, Spaces, OAuth, upload, HfFileSystem,
+    cache and download fixes
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+- No new runtime dependencies or console scripts, so the
+  existing packaging still applies
+
+-------------------------------------------------------------------
 Fri Dec  4 18:13:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.6.0:
