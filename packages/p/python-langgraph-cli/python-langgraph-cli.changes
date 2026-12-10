@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec  7 17:54:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.5.0:
+  * Drop support for Python 3.10; requires-python is now >= 3.11.
+  * Dockerfile generation for local Python packages: emit COPY
+    instead of ADD and use `uv --directory` for editable installs,
+    keeping the generated Dockerfiles Hadolint-clean.
+
+-------------------------------------------------------------------
 Thu Dec  3 17:00:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.4.45:
