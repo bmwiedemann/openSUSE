@@ -1,4 +1,31 @@
 -------------------------------------------------------------------
+Wed Dec  9 10:02:25 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Packaging rework so that upstream patches apply easier in the future:
+  - Use selinux tarball from upstream instead of single tarballs
+    - Add: selinux-3.12.tar.gz
+    - Add: selinux-3.12.tar.gz.asc
+    - Drop: policycoreutils-3.12.tar.gz
+    - Drop: policycoreutils-3.12.tar.gz.asc
+    - Drop: selinux-dbus-3.12.tar.gz
+    - Drop: selinux-dbus-3.12.tar.gz.asc
+    - Drop: selinux-gui-3.12.tar.gz
+    - Drop: selinux-gui-3.12.tar.gz.asc
+    - Drop: selinux-python-3.12.tar.gz
+    - Drop: selinux-python-3.12.tar.gz.asc
+    - Drop: semodule-utils-3.12.tar.gz
+    - Drop: semodule-utils-3.12.tar.gz.asc 
+  - Reformat patches so that they are in git format-patch format
+    - get_os_version.patch
+    - run_init.pamd.patch
+  - Use %autosetup instead of adding patches manually, so that
+    we can move to a git-based patching setup later
+- Other packaging rework: 
+  - Drop patch, fixed in specfile
+    - make_targets.patch 
+  - Cleanup some comments & make commands
+
+-------------------------------------------------------------------
 Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12
@@ -44,6 +71,18 @@ Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 Wed Dec  2 13:07:50 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - keyring: update bachradsusi.gpg for next release 
+
+-------------------------------------------------------------------
+Mon Oct 26 11:43:10 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Drop the obsolete Group tags
+- Drop five dead rpmlintrc filters for python-leftover-require.
+  They name the pre-rename python3-policycoreutils package and can
+  no longer match any built package; the audit, selinux, semanage,
+  setools and setuptools dependencies they guarded are hard
+  Requires in the spec
+- Capitalise the policycoreutils-dbus summary (DBus API) and rewrap
+  the overlong policycoreutils-devel description line
 
 -------------------------------------------------------------------
 Fri Jul 17 11:33:32 UTC 2026 - Cathy Hu <cathy.hu@suse.com>

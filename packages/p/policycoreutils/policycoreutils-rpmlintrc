@@ -1,10 +1,3 @@
-# These are actual dependencies
-addFilter("python3-policycoreutils.noarch: W: python-leftover-require python3-audit")
-addFilter("python3-policycoreutils.noarch: W: python-leftover-require python3-selinux")
-addFilter("python3-policycoreutils.noarch: W: python-leftover-require python3-semanage")
-addFilter("python3-policycoreutils.noarch: W: python-leftover-require python3-setools")
-addFilter("python3-policycoreutils.noarch: W: python-leftover-require python3-setuptools")
-
 # We are not providing this package anymore
 addFilter("policycoreutils-python-utils.noarch: W: obsolete-not-provided policycoreutils-python")
 

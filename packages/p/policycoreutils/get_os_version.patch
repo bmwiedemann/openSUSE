@@ -1,8 +1,8 @@
-Index: policycoreutils-3.10/selinux-python-3.10/sepolicy/sepolicy/__init__.py
-===================================================================
---- policycoreutils-3.10.orig/selinux-python-3.10/sepolicy/sepolicy/__init__.py
-+++ policycoreutils-3.10/selinux-python-3.10/sepolicy/sepolicy/__init__.py
-@@ -1246,7 +1246,8 @@ def get_os_version():
+diff --git a/python/sepolicy/sepolicy/__init__.py b/python/sepolicy/sepolicy/__init__.py
+index bb241121..2b4204e9 100644
+--- a/python/sepolicy/sepolicy/__init__.py
++++ b/python/sepolicy/sepolicy/__init__.py
+@@ -1243,7 +1243,8 @@ def get_os_version():
          import distro
          system_release = distro.name(pretty=True)
      except (ModuleNotFoundError, OSError, IOError, UnicodeError, subprocess.CalledProcessError):

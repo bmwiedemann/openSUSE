@@ -1,7 +1,7 @@
-Index: policycoreutils-3.4-rc3/run_init/run_init.pamd
-===================================================================
---- policycoreutils-3.4-rc3.orig/run_init/run_init.pamd
-+++ policycoreutils-3.4-rc3/run_init/run_init.pamd
+diff --git a/policycoreutils/run_init/run_init.pamd b/policycoreutils/run_init/run_init.pamd
+index ef460134..dcb263de 100644
+--- a/policycoreutils/run_init/run_init.pamd
++++ b/policycoreutils/run_init/run_init.pamd
 @@ -1,8 +1,9 @@
  #%PAM-1.0
  # Uncomment the next line if you do not want to enter your passwd every time

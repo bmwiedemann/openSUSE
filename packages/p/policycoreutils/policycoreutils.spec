@@ -39,26 +39,15 @@ Version:        3.12
 Release:        0
 Summary:        SELinux policy core utilities
 License:        GPL-2.0-or-later
-Group:          Productivity/Security
 URL:            https://github.com/SELinuxProject/selinux
-Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz
-Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz.asc
+Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-%{version}.tar.gz
+Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-%{version}.tar.gz.asc
 Source2:        policycoreutils.keyring
-Source3:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-python-%{version}.tar.gz
-Source4:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-python-%{version}.tar.gz.asc
-Source5:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/semodule-utils-%{version}.tar.gz
-Source6:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/semodule-utils-%{version}.tar.gz.asc
 Source13:       newrole.pam
-Source14:       https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-gui-%{version}.tar.gz
-Source15:       https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-gui-%{version}.tar.gz.asc
-Source16:       https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-dbus-%{version}.tar.gz
-Source17:       https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-dbus-%{version}.tar.gz.asc
 Source20:       policycoreutils-rpmlintrc
 Source21:       sepolgen.conf
-Patch0:         make_targets.patch
 Patch2:         get_os_version.patch
 Patch3:         run_init.pamd.patch
-# PATCH-FIX-UPSTREAM cahu@suse.de bsc#1271645 2026-07-17 upstream patch, can be dropped in next release 
 BuildRequires:  audit-devel >= %{libaudit_ver}
 BuildRequires:  bison
 BuildRequires:  dbus-1-glib-devel
@@ -110,7 +99,6 @@ Security.)
 
 %package -n python-%{name}
 Summary:        SELinux policy core python3 interfaces
-Group:          Productivity/Security
 Requires:       %{name} = %{version}-%{release}
 Requires:       %{python_for_executables}-selinux
 Requires:       %{python_for_executables}-semanage >= %{libsepol_ver}
@@ -137,7 +125,6 @@ by python in an SELinux environment.
 
 %package python-utils
 Summary:        SELinux policy core python utilities
-Group:          Productivity/Security
 Requires:       %{python_for_executables}-%{name} = %{version}-%{release}
 BuildArch:      noarch
 Obsoletes:      policycoreutils-python < %{version}-%{release}
@@ -148,7 +135,6 @@ use to manage an SELinux environment.
 
 %package devel
 Summary:        SELinux policy core policy devel utilities
-Group:          Productivity/Security
 Requires:       %{_bindir}/make
 Requires:       %{python_for_executables}-%{name} = %{version}-%{release}
 Requires:       (selinux-policy-devel if selinux-policy)
@@ -161,11 +147,11 @@ Recommends:     %{_sbindir}/ausearch
 Conflicts:      %{name}-python <= 2.6
 
 %description devel
-The policycoreutils-devel package contains the management tools use to develop policy in an SELinux environment.
+The policycoreutils-devel package contains the management tools
+used to develop policy in an SELinux environment.
 
 %package newrole
 Summary:        The newrole application for RBAC/MLS
-Group:          Productivity/Security
 Requires:       %{name} = %{version}
 # we need both, else permissions could be de-installed
 # and verify failed
@@ -178,7 +164,6 @@ or level of a logged-in user.
 
 %package gui
 Summary:        SELinux configuration GUI
-Group:          Productivity/Security
 Requires:       %{name}-dbus = %{version}
 Requires:       %{python_for_executables}
 Requires:       %{python_for_executables}-%{name} = %{version}
@@ -192,8 +177,7 @@ BuildArch:      noarch
 system-config-selinux is a utility for managing the SELinux environment.
 
 %package dbus
-Summary:        SELinux policy core DBUS api
-Group:          Productivity/Security
+Summary:        SELinux policy core DBus API
 Requires:       %{python_for_executables}-%{name} = %{version}
 Requires:       %{python_for_executables}-gobject
 Requires:       polkit
@@ -204,23 +188,18 @@ The policycoreutils-dbus package contains the management DBUS API use to manage
 an SELinux environment.
 
 %prep
-%setup -q -a3 -a5 -a14 -a16
-setools_python_pwd="$PWD/selinux-python-%{version}"
-semodule_utils_pwd="$PWD/semodule-utils-%{version}"
-%patch -P0 -p1
-%patch -P2 -p2 -d selinux-python-%{version}
-%patch -P3 -p1
-mv ${setools_python_pwd}/audit2allow ${setools_python_pwd}/chcat ${setools_python_pwd}/semanage ${setools_python_pwd}/sepolgen ${setools_python_pwd}/sepolicy .
-mv ${semodule_utils_pwd}/semodule_expand ${semodule_utils_pwd}/semodule_link ${semodule_utils_pwd}/semodule_package .
+%autosetup -p1 -n selinux-%{version}
 
 %build
 export PYTHON="%{python_binary_for_executables}" LIBDIR="%{_libdir}" CFLAGS="%{optflags} -fPIE" LDFLAGS="-pie -Wl,-z,relro"
 %if 0%{?suse_version} > 1500
-make %{?_smp_mflags} LIBEXECDIR="%{_libexecdir}" VENDORDIR=%{_distconfdir}
+%define make_extra_args LIBEXECDIR="%{_libexecdir}" VENDORDIR=%{_distconfdir}
 %else
-make %{?_smp_mflags} LIBEXECDIR="%{_libexecdir}"
+%define make_extra_args LIBEXECDIR="%{_libexecdir}"
 %endif
-(cd selinux-python-%{version}/po && make)
+for d in policycoreutils python semodule-utils; do
+    make -C $d %{?_smp_mflags} %{make_extra_args}
+done
 
 %install
 mkdir -p %{buildroot}%{_localstatedir}/lib/selinux
@@ -240,7 +219,7 @@ mkdir -p %{buildroot}%{_sysconfdir}/pam.d
 %endif
 
 # Set the SBINDIR to the openSUSE one (/usb/sbin)
-%python_expand make PYTHON=$python LSPP_PRIV=y DESTDIR=%{buildroot} SBINDIR=%{_sbindir} install LIBEXECDIR=%{_libexecdir}
+%python_expand for d in policycoreutils python semodule-utils; do make -C $d PYTHON=$python LSPP_PRIV=y DESTDIR=%{buildroot} SBINDIR=%{_sbindir} install LIBEXECDIR=%{_libexecdir}; done
 export PYTHON="%{python_binary_for_executables}"
 %if 0%{?suse_version} > 1500
 cp -f %{SOURCE13} %{buildroot}%{_pam_vendordir}/newrole
@@ -252,13 +231,13 @@ cp -f %{SOURCE13} %{buildroot}%{_sysconfdir}/pam.d/newrole
 %endif
 
 # Dbus
-(cd selinux-dbus-%{version} && make DESTDIR=%{buildroot} install)
+make -C dbus DESTDIR=%{buildroot} install
 # Move dbus configuration file to /usr/share
 mkdir -p %{buildroot}%{_datadir}/dbus-1/system.d
 mv %{buildroot}%{_sysconfdir}/dbus-1/system.d/org.selinux.conf %{buildroot}%{_datadir}/dbus-1/system.d/org.selinux.conf
 
 # GUI apps
-(cd selinux-gui-%{version} && make DESTDIR=%{buildroot} install)
+make -C gui DESTDIR=%{buildroot} install
 %if 0%{?suse_version} > 1500
 install -m 644 %{SOURCE13} %{buildroot}%{_pam_vendordir}/selinux-polgengui
 install -m 644 %{SOURCE13} %{buildroot}%{_pam_vendordir}/system-config-selinux
@@ -279,7 +258,6 @@ mkdir -p %{buildroot}%{_libexecdir}/selinux/hll/
 mkdir -p %{buildroot}%{_localstatedir}/lib/sepolgen
 mkdir -p %{buildroot}%{_tmpfilesdir}
 
-(cd selinux-python-%{version}/po && make DESTDIR=%{buildroot} install)
 cp -a %{buildroot}%{_localstatedir}/lib/sepolgen %{buildroot}%{_datadir}/sepolgen
 install -m 644 %{SOURCE21} %{buildroot}%{_tmpfilesdir}
 %find_lang %{name}
