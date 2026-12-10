@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:50:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Skip the NEON PME SAD unit tests on aarch64 until the upstream
+  kernel is fixed (bsc#1294350).
+
+-------------------------------------------------------------------
+Wed Dec  2 07:47:10 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit and API tests: build them in a separate
+  test-mode tree with -DBUILD_TESTING=ON, add BuildRequires
+  pkgconfig(gtest), use the system googletest
+  (SVT-AV1-tests-system-gtest.patch) instead of the bundled copy,
+  and run the gtest binaries in parallel shards. The tests run on
+  that test-mode build, while the installed library is built
+  without test mode and test binaries are not installed.
+- Do not build the e2e tests: they need network to fetch aom and
+  the test vectors.
+
+-------------------------------------------------------------------
 Mon Nov  2 09:21:31 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 4.3.0

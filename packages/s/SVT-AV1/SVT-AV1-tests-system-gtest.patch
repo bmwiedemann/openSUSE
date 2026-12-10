@@ -1,0 +1,105 @@
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt	2026-11-02 07:20:12.000000000 +0000
++++ b/CMakeLists.txt	2026-12-02 06:35:26.054323496 +0000
+@@ -784,7 +784,6 @@
+     include(CTest)
+     message(STATUS "Building UnitTests")
+     add_subdirectory(test)
+-    add_subdirectory(third_party/googletest)
+ endif()
+ 
+ add_subdirectory(third_party/fastfeat)
+diff -ruN a/test/CMakeLists.txt b/test/CMakeLists.txt
+--- a/test/CMakeLists.txt	2026-11-02 07:20:12.000000000 +0000
++++ b/test/CMakeLists.txt	2026-12-02 08:52:34.869689387 +0000
+@@ -16,8 +16,6 @@
+ include_directories(
+   ${PROJECT_SOURCE_DIR}/test/
+   ${PROJECT_SOURCE_DIR}/test/ref
+-  ${PROJECT_SOURCE_DIR}/third_party/googletest/include
+-  third_party/googletest/src
+   ${PROJECT_SOURCE_DIR}/Source/API
+   ${PROJECT_SOURCE_DIR}/Source/Lib/C_DEFAULT/
+   ${PROJECT_SOURCE_DIR}/Source/Lib/ASM_SSE2/
+@@ -34,9 +32,6 @@
+   ${PROJECT_SOURCE_DIR}/third_party/fastfeat/
+   ${PROJECT_SOURCE_DIR}/third_party/aom_dsp/inc/)
+ 
+-# Define helper functions and macros used by Google Test.
+-include(../third_party/googletest/cmake/internal_utils.cmake)
+-
+ if(MSVC)
+   set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -D_ALLOW_KEYWORD_MACROS")
+   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -D_ALLOW_KEYWORD_MACROS")
+@@ -53,6 +48,10 @@
+ 
+ enable_testing()
+ 
++find_package(GTest REQUIRED)
++set(CMAKE_CXX_STANDARD 17)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++
+ if(UNIX AND HAVE_X86_PLATFORM)
+   set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -mavx2")
+   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -mavx2")
+@@ -161,7 +160,7 @@
+     $<TARGET_OBJECTS:C_DEFAULT>
+     $<TARGET_OBJECTS:GLOBALS>
+     $<TARGET_OBJECTS:CODEC>
+-    gtest_all)
++    GTest::gtest_main)
+ 
+ if(HAVE_X86_PLATFORM)
+   set(x86_arch_lib_list
+@@ -212,9 +211,8 @@
+ 
+ add_dependencies(SvtAv1UnitTests SvtAv1Enc)
+ 
+-install(TARGETS SvtAv1UnitTests RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+-
+ add_test(NAME SvtAv1UnitTests COMMAND SvtAv1UnitTests)
+ 
+ add_subdirectory(api_test)
+-add_subdirectory(e2e_test)
++
++# e2e tests need network for the aom decoder and test vectors; not built
+diff -ruN a/test/api_test/CMakeLists.txt b/test/api_test/CMakeLists.txt
+--- a/test/api_test/CMakeLists.txt	2026-11-02 07:20:12.000000000 +0000
++++ b/test/api_test/CMakeLists.txt	2026-12-02 06:42:47.908795163 +0000
+@@ -15,8 +15,6 @@
+ # Include Subdirectories
+ include_directories(${PROJECT_SOURCE_DIR}/test/
+     ${PROJECT_SOURCE_DIR}/test/e2e_test/
+-    ${PROJECT_SOURCE_DIR}/third_party/googletest/include
+-    ${PROJECT_SOURCE_DIR}/third_party/googletest/src
+     ${PROJECT_SOURCE_DIR}/Source/API)
+ 
+ set(all_files
+@@ -39,7 +37,7 @@
+ 
+ set(lib_list
+     SvtAv1Enc
+-    gtest_all)
++    GTest::gtest_main)
+ 
+ if(UNIX)
+   # App Source Files
+@@ -59,6 +57,4 @@
+         ${all_files})
+ endif()
+ 
+-install(TARGETS SvtAv1ApiTests RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+-
+ add_test(NAME SvtAv1ApiTests COMMAND SvtAv1ApiTests)
+diff -ruN a/test/svt_av1_test.cc b/test/svt_av1_test.cc
+--- a/test/svt_av1_test.cc	2026-11-02 07:20:12.000000000 +0000
++++ b/test/svt_av1_test.cc	2026-12-02 06:35:26.054939842 +0000
+@@ -14,7 +14,7 @@
+ #include <cstdio>
+ #include <cstdlib>
+ 
+-#include "third_party/googletest/include/gtest/gtest.h"
++#include "gtest/gtest.h"
+ 
+ // The test sources themselves must be compiled in test mode. If this fires, the
+ // CMake configure did not set SVT_AV1_UNIT_TEST_BUILD (BUILD_TESTING=ON).

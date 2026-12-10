@@ -245,4 +245,12 @@
     <comment>- Update to release 4.3.0</comment>
     <requestid>1394416</requestid>
   </revision>
+  <revision rev="24" vrev="2">
+    <srcmd5>91bb5205406c6159d9ede73c93f1ed8e</srcmd5>
+    <version>4.3.0</version>
+    <time>1796921423</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream unit and API tests</comment>
+    <requestid>1404486</requestid>
+  </revision>
 </revisionlist>

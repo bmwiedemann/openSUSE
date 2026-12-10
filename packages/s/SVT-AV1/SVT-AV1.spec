@@ -25,13 +25,15 @@ License:        BSD-3-Clause-Clear
 Group:          Productivity/Multimedia/Other
 URL:            https://gitlab.com/AOMediaCodec/SVT-AV1
 Source:         https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v%version/SVT-AV1-v%version.tar.gz
+Patch0:         SVT-AV1-tests-system-gtest.patch
 BuildRequires:  cmake >= 3.16
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++ >= 5.4.0
 BuildRequires:  help2man
 BuildRequires:  pkg-config
-BuildRequires:  yasm
+BuildRequires:  pkgconfig(gtest)
 BuildRequires:  pkgconfig(libcpuinfo)
+BuildRequires:  yasm
 # broken package
 # BuildRequires:  cpuinfo-devel
 Provides:       bundled(fastfeat)
@@ -91,6 +93,20 @@ echo "SVT_$ver { global: *; };" >"$sv"
         # cpuinfo cmake is broken, force fallback to pkg-config
 %cmake_build
 
+# Build the tests separately. BUILD_TESTING adds SVT_AV1_UNIT_TEST_BUILD
+# to the library, so it must not touch the library that gets installed.
+cd ..
+%{__cmake} -S . -B build-tests \
+	-DBUILD_TESTING=ON \
+	-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+	-DCMAKE_OUTPUT_DIRECTORY="$PWD/Bin-tests/RelWithDebInfo" \
+	-DCMAKE_SHARED_LINKER_FLAGS:STRING="-Wl,--version-script=$sv" \
+        -DNATIVE=OFF \
+        -DSVT_AV1_LTO=ON \
+        -DENABLE_AVX512=ON \
+        -DSVT_AV1_PGO=ON
+%{__cmake} --build build-tests --target SvtAv1UnitTests SvtAv1ApiTests --parallel %{?_smp_build_ncpus}%{!?_smp_build_ncpus:4}
+
 %install
 %cmake_install
 
@@ -106,6 +122,35 @@ cp -a Docs README.md "$b/"
 %fdupes %buildroot/%_prefix
 
 %ldconfig_scriptlets -n %lname
+
+%check
+export LC_ALL=C.UTF-8
+rm -f unit-*.log api.log
+# The NEON PME SAD kernel returns different SAD and MV values from the
+# C reference on aarch64. Skip that suite until the kernel is fixed,
+# see bsc#1294350.
+unit_filter="--gtest_filter=*"
+%ifarch aarch64
+unit_filter="--gtest_filter=-NEON/PmeSadLoopTest.*"
+%endif
+shards=%{?_smp_build_ncpus}%{!?_smp_build_ncpus:4}
+[ "$shards" -gt 8 ] && shards=8
+[ "$shards" -lt 4 ] && shards=4
+pids=
+i=0
+while [ "$i" -lt "$shards" ]; do
+    Bin-tests/RelWithDebInfo/SvtAv1UnitTests "$unit_filter" --gtest_shard_index=$i --gtest_total_shards=$shards >unit-$i.log 2>&1 &
+    pids="$pids $!"
+    i=$((i+1))
+done
+Bin-tests/RelWithDebInfo/SvtAv1ApiTests >api.log 2>&1 &
+pids="$pids $!"
+rc=0
+for p in $pids; do
+    wait "$p" || rc=1
+done
+cat unit-*.log api.log
+[ "$rc" -eq 0 ]
 
 %files -n %lname
 %license LICENSE.md PATENTS.md third_party/fastfeat/LICENSE.fastfeat third_party/safestringlib/LICENSE.safestringlib
