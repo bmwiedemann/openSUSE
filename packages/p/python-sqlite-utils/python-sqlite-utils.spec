@@ -72,7 +72,8 @@ sed -i 's:pytest-runner:pytest:' setup.py
 
 %check
 export LANG=en_US.UTF-8
-%pytest
+# test_cli_bulk_batch_size relies on hardcoded 1s sleep in subprocess which is flaky on slow builders
+%pytest -k 'not test_cli_bulk_batch_size'
 
 %files %{python_files}
 %doc README.md docs

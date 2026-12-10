@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec  5 19:35:21 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Skip test_cli_bulk_batch_size in %check as it relies on a hardcoded 1s
+  sleep in a subprocess, causing spurious test failures on loaded/slow
+  builders.
+
+-------------------------------------------------------------------
 Tue Mar 24 07:17:57 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Remove the forgotten tarball.

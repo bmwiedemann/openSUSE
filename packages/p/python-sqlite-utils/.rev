@@ -168,4 +168,15 @@
 - drop support-click-8.3.0.patch (upstream)</comment>
     <requestid>1342171</requestid>
   </revision>
+  <revision rev="10" vrev="2">
+    <srcmd5>cb1b79718e0765c0cda00fae269e1c57</srcmd5>
+    <version>3.39</version>
+    <time>1796919322</time>
+    <user>anag_factory</user>
+    <comment>- Skip test_cli_bulk_batch_size in %check as it relies on a hardcoded 1s
+  sleep in a subprocess, causing spurious test failures on loaded/slow
+  builders.
+</comment>
+    <requestid>1404683</requestid>
+  </revision>
 </revisionlist>
