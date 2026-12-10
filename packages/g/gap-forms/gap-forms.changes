@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec 10 13:39:34 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 1.4.0
+  * Add methods for `ConformalOrthogonalGroup` and
+    `ConformalUnitaryGroup` that take a prescribed form. Exercising
+    them needs GAP 4.17.
+  * Fix `PossibleClassicalForms`, used by the recog package, which
+    never ruled out a form when both traces of a group element were
+    nonzero.
+
+-------------------------------------------------------------------
 Tue May 19 01:32:52 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 1.3.0
