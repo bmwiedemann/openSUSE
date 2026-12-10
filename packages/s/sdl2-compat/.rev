@@ -233,4 +233,13 @@ Binary file sdl2-compat-2.32.54.tar.gz.sig (revision 2) deleted</comment>
     <comment>- Rewrite special SDL3 require to do without an architecture list [boo#1285523]</comment>
     <requestid>1384785</requestid>
   </revision>
+  <revision rev="15" vrev="3">
+    <srcmd5>884e862de163491978f43e9cdabe1101</srcmd5>
+    <version>2.32.74</version>
+    <time>1796919192</time>
+    <user>anag_factory</user>
+    <comment>- Rewrite special SDL3 require to use %__isa_bits for evaluation.
+- Mention key input issue and workarounds in description</comment>
+    <requestid>1404321</requestid>
+  </revision>
 </revisionlist>

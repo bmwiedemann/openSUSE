@@ -43,8 +43,9 @@ against SDL 2.0, but it uses SDL 3.0 behind the scenes.
 %package -n %lname
 Summary:        SDL-2.0 Compatibility Layer for Simple DirectMedia Layer 3.0
 Group:          System/Libraries
-# There is a runtime check for an appropraite SDL3 base
-%if "%_lib" == "lib64"
+# There is a runtime check for an appropriate SDL3 base.
+# Make sure packaging reflects that too.
+%if 0%{?__isa_bits} == 64
 Requires:       libSDL3.so.0()(64bit) >= 3.2.12
 %else
 Requires:       libSDL3.so.0 >= 3.2.12
@@ -54,6 +55,14 @@ Requires:       libSDL3.so.0 >= 3.2.12
 This is the "Simple DirectMedia Layer" library built from sdl2-compat.
 it provides a binary and source compatible API for programs written
 against SDL 2.0, but it uses SDL 3.0 behind the scenes.
+
+sdl2-compat is known to experience key input issues when an IME is
+active <https://github.com/libsdl-org/sdl2-compat/issues/496>.
+Possible workarounds:
+
+* run with `XMODIFIERS=@im=none ...` (or)
+* run with classic SDL, i.e. `LD_LIBRARY_PATH=%_libdir/SDL2 ...`
+  after installing the "SDL2" package
 
 %package devel
 Summary:        Header and build system files for sdl2-compat

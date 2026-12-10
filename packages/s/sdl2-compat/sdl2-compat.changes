@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  9 10:57:07 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Rewrite special SDL3 require to use %__isa_bits for evaluation.
+
+-------------------------------------------------------------------
+Sun Nov 29 12:39:05 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Mention key input issue and workarounds in description
+
+-------------------------------------------------------------------
 Wed Oct 14 12:10:56 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Rewrite special SDL3 require to do without an architecture
