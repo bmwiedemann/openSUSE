@@ -259,4 +259,31 @@
     - Added github actions CI</comment>
     <requestid>1312577</requestid>
   </revision>
+  <revision rev="30" vrev="1">
+    <srcmd5>525acb3f963e62f441988ee12884a0c0</srcmd5>
+    <version>1.300.0</version>
+    <time>1796921419</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.300.0 (1.30)
+   see /usr/share/doc/packages/perl-B-Keywords/Changes
+  1.30 2026-12-07 07:42 rurban
+    - Add barewords equ, neu since 5.45.3
+    - Fix sigils: @LAST_MATCH_END, %LAST_PAREN_MATCH, %EXPORT_TAGS
+      (were $LAST_MATCH_END, %LAST_MATCH_END, @EXPORT_TAGS)
+    - Replace bogus %LAST_MATCH_START with %^CAPTURE_ALL since 5.25.7
+      (English only aliases @LAST_MATCH_START)
+    - Add @^CAPTURE, %^CAPTURE since 5.25.7
+    - Add %+, %LAST_PAREN_MATCH, %- only since 5.10.0
+    - Remove export_fail_in from @ExporterSymbols, never existed in Exporter
+    - Add variables @ISA, $OLD_PERL_VERSION (5.19.9), $^SAFE_LOCALES (5.27.9),
+      $^RE_COMPILE_RECURSION_LIMIT (5.29.9), $^MAX_NESTED_EVAL_BEGIN_BLOCKS
+      (5.37.4), $INC (5.37.7), %^HOOK and $^LAST_SUCCESSFUL_PATTERN (5.37.10),
+      $^RE_SUPERLINEAR_CACHE_DELAY (5.45.3)
+    - Add core-called methods to @TieIOMethods: PROPAGATE (5.005),
+      GETARG and INC (5.8.0), SWASHNEW (5.6.0 - 5.31.5), INCDIR (5.37.7)
+    - Fix version checks: DOES only since 5.9.4, err only 5.9.x
+    - Add cperl barewords macro, quasi since cperl 5.32
+    - isa is no keyword in cperl</comment>
+    <requestid>1404452</requestid>
+  </revision>
 </revisionlist>
