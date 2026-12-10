@@ -7,4 +7,12 @@
     <comment></comment>
     <requestid>1346056</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>8ac80eb690e1c1964d453eb706973d8c</srcmd5>
+    <version>0.4.1</version>
+    <time>1796919318</time>
+    <user>anag_factory</user>
+    <comment>raise timeout limit</comment>
+    <requestid>1404678</requestid>
+  </revision>
 </revisionlist>

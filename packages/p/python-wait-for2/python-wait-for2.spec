@@ -24,6 +24,8 @@ Summary:        Asyncio wait_for that handles simultaneous cancellation and futu
 License:        Apache-2.0
 URL:            https://github.com/Traktormaster/wait-for2
 Source:         https://files.pythonhosted.org/packages/source/w/wait_for2/wait_for2-%{version}.tar.gz
+# PATCH-FIX-OPENSUSE python-wait-for2-raise-cancellation-timeout.patch -- Raise CANCELLATION_TIME_LIMIT for slow architectures
+Patch0:         python-wait-for2-raise-cancellation-timeout.patch
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest-asyncio}
 BuildRequires:  %{python_module pytest}

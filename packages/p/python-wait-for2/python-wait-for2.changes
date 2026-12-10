@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 19:31:43 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add python-wait-for2-raise-cancellation-timeout.patch: Raise CANCELLATION_TIME_LIMIT from 1.0s to 5.0s to avoid test failures on slow/emulated architectures.
+
+-------------------------------------------------------------------
 Fri Mar 27 15:03:20 UTC 2026 - Tim Neujahr <timnjr.opensuse.reference660@passmail.net>
 
 - Enable test suite using pytest-asyncio

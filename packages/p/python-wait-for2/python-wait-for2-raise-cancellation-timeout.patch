@@ -1,0 +1,19 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Raise CANCELLATION_TIME_LIMIT for slow build architectures
+
+As noted in tests/common/resource.py ("If this fails the CPU of the
+current machine is slow. Just raise the time limit."), cancellation
+timing tests can exceed 1.0s on virtualized/emulated or slow build
+workers. Raise the limit to 5.0s to avoid spurious test failures.
+
+--- a/tests/common/resource.py	2025-06-12 00:09:33.000000000 +0200
++++ b/tests/common/resource.py	2026-12-05 20:30:36.874569783 +0100
+@@ -14,7 +14,7 @@
+
+
+ class ResourceWorkerWaitForTester(object):
+-    CANCELLATION_TIME_LIMIT = 1.0
++    CANCELLATION_TIME_LIMIT = 5.0
+
+     def __init__(
+         self,
