@@ -907,4 +907,12 @@ As we probably don't want a prerelease in 13.1, please checkin there also (forwa
     <comment>- add 583.patch to protect against a potential type confusion (forwarded request 1379052 from dirkmueller)</comment>
     <requestid>1379620</requestid>
   </revision>
+  <revision rev="105" vrev="1">
+    <srcmd5>40cc953b6cf59e760e6f1e6a7760a919</srcmd5>
+    <version>2.18.4</version>
+    <time>1796919185</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404285</requestid>
+  </revision>
 </revisionlist>

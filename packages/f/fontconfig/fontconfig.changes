@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Fri Dec  4 16:35:05 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to version 2.18.4:
+  * Fix arbitrary free in cache validation
+  * Add regression tests for cache value type validation
+  * Validate cache value types against their object
+  * Do not dereference a NULL glob string
+  * Do not strip a current directory prefix off an absolute glob
+  * Validate unserializable types and value bounds in FcCacheOffsetsValid
+  * Fix race during FcConfig initialization
+  * Don't use the family table for non-string test values
+- Drop patches fixed upstream:
+  * 583.patch
+
+-------------------------------------------------------------------
 Sat Sep 19 19:52:26 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - add 583.patch to protect against a potential type confusion
