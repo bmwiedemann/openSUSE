@@ -23,12 +23,12 @@
 %define  _smp_build_ncpus %{?jobs:%{jobs}}
 %endif
 Name:           libbluray
-Version:        1.5.0
+Version:        1.5.2
 Release:        0
 Summary:        Library to access Blu-Ray disk
 License:        LGPL-2.1-or-later
 URL:            https://www.videolan.org/developers/libbluray.html
-Source0:        https://download.videolan.org/pub/videolan/%{name}/%{version}/%{name}-%{version}.tar.xz
+Source0:        https://code.videolan.org/videolan/%{name}/-/archive/%{version}/%{name}-%{version}.tar.bz2
 Source99:       baselibs.conf
 BuildRequires:  ant
 BuildRequires:  java-devel >= 1.8

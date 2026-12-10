@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Wed Dec  9 09:42:56 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- version update to 1.5.2
+  * Bugfix and security release.
+  * BD-J: don't let IXC calls block disc shutdown.
+  * BD-J: report the requested stereoscopic mode in the video
+    configuration.
+  * BD-J: cancel leftover Timer threads when stopping an Xlet.
+  * BD-J: start the JVM with -Xrs.
+  * BD-J: do not advance getMediaTime() at rate 0.
+  * BD-J: use JAR as unsigned when its signature can not be
+    verified.
+  * graphics_controller: check the cropping rectangle of
+    composition objects.
+  * hdmv: end button command execution after a link command.
+  * Fix out-of-bounds write in graphics processor on invalid input.
+  * Fix possible buffer overread when parsing PTS/DTS in m2ts
+    demuxer.
+  * Harden clip info (CLPI) parsing against out-of-range indexes
+    and empty tables.
+  * Harden RLE decoding against integer overflow and oversized
+    allocations.
+  * Detect seek/read failures in the bitstream reader.
+  * Fix branch condition (BC) instruction in HDMV VM.
+
+-------------------------------------------------------------------
 Sat Sep 26 15:50:44 UTC 2026 - Andrea Manzini <ilmanzo@gmail.com>
 
 - Update to version 1.5.0:
