@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec  2 15:15:08 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Move the Python helper scripts (add_capsule_header.py,
+  firmware_packager.py, install_dell_bios_exe.py and
+  simple_client.py) to the new fwupd-scripts subpackage. Their
+  shebang made fwupd require /usr/bin/python3, so the daemon pulled
+  the whole Python interpreter into minimal systems (e.g. MicroOS
+  based images) although it never runs the scripts. The
+  subpackage is noarch.
+
+-------------------------------------------------------------------
 Mon Nov 16 10:05:51 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 2.1.10:

@@ -1214,4 +1214,18 @@ Please do not fwd without building it, and checking new rpmlint warnings we may 
     touchpad</comment>
     <requestid>1397872</requestid>
   </revision>
+  <revision rev="126" vrev="2">
+    <srcmd5>ca7a982848f33d356c168c83512a0dc9</srcmd5>
+    <version>2.1.10</version>
+    <time>1796921429</time>
+    <user>anag_factory</user>
+    <comment>- Move the Python helper scripts (add_capsule_header.py,
+  firmware_packager.py, install_dell_bios_exe.py and
+  simple_client.py) to the new fwupd-scripts subpackage. Their
+  shebang made fwupd require /usr/bin/python3, so the daemon pulled
+  the whole Python interpreter into minimal systems (e.g. MicroOS
+  based images) although it never runs the scripts. The
+  subpackage is noarch.</comment>
+    <requestid>1404578</requestid>
+  </revision>
 </revisionlist>

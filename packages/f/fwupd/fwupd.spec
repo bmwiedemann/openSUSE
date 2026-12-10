@@ -138,6 +138,20 @@ the local machine.
 You can either use a GUI software manager like GNOME Software to view and apply
 updates, the command line tool or the system D-Bus interface directly.
 
+%package scripts
+Summary:        Python helper scripts for fwupd
+Group:          System/Management
+Requires:       %{name} = %{version}
+BuildArch:      noarch
+
+%description scripts
+Helper scripts shipped with fwupd: add_capsule_header.py adds a UEFI
+capsule header to a firmware image, firmware_packager.py creates a
+cabinet archive from a firmware binary, install_dell_bios_exe.py
+installs a Dell BIOS update from its Windows executable and
+simple_client.py is an example of using the fwupd D-Bus interface.
+They are kept separate so that the daemon does not pull in Python.
+
 %package -n libfwupd%{shlib_sover}
 Summary:        Allow session software to update device firmware
 Group:          System/Libraries
@@ -308,10 +322,6 @@ rm -fr %{buildroot}%{_datadir}/fish
 %dir %{_datadir}/%{name}/remotes.d
 %dir %{_datadir}/%{name}/remotes.d/vendor
 %dir %{_datadir}/%{name}/remotes.d/vendor/firmware
-%{_datadir}/%{name}/add_capsule_header.py
-%{_datadir}/%{name}/firmware_packager.py
-%{_datadir}/%{name}/install_dell_bios_exe.py
-%{_datadir}/%{name}/simple_client.py
 %if %{with efi_fw_update}
 %{_datadir}/%{name}/uefi-capsule-ux.zip
 %endif
@@ -357,6 +367,12 @@ rm -fr %{buildroot}%{_datadir}/fish
 %{_datadir}/%{name}/quirks.d/builtin.quirk.gz
 %_sysusersdir/fwupd.conf
 %{_datadir}/polkit-1/rules.d/10-org.freedesktop.fwupd.rules
+
+%files scripts
+%{_datadir}/%{name}/add_capsule_header.py
+%{_datadir}/%{name}/firmware_packager.py
+%{_datadir}/%{name}/install_dell_bios_exe.py
+%{_datadir}/%{name}/simple_client.py
 
 %files -n libfwupd%{shlib_sover}
 %{_libdir}/libfwupd.so.*
