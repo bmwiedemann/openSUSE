@@ -17,7 +17,7 @@
 
 
 Name:           geeqie
-Version:        3.5
+Version:        3.6
 Release:        0
 Summary:        Lightweight Gtk+ based image viewer
 License:        GPL-2.0-or-later

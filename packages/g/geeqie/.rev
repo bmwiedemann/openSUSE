@@ -552,4 +552,29 @@
     histogram coordinates and EXIF/MPO signature parsing.</comment>
     <requestid>1403785</requestid>
   </revision>
+  <revision rev="47" vrev="1">
+    <srcmd5>b9dd8b9d969861a027ae0026f5b9b4ad</srcmd5>
+    <version>3.6</version>
+    <time>1796919303</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.6:
+  * Shortcuts pane: added a grid layout, enabled by default with an option to
+    retain the vertical list; selectable icon sizes; sharper HiDPI icons; and
+    optional thumbnails of the last image viewed in each folder.
+  * Shortcut icon drag-and-drop: drop a single image onto a shortcut icon and
+    choose Use as shortcut icon to set or replace its image. The target
+    highlights during dragging, and file-browser drops no longer freeze input.
+  * Video playback: replaced the bundled video-player plugin with System
+    default, an installed application, or Ask each time. Snap and Flatpak use
+    desktop portals, and existing custom plugin selections are preserved.
+  * MacOS fullscreen and window restoration: added an option to show fullscreen
+    images in the current space without switching spaces, and restored pane
+    divider proportions separately for each monitor.
+  * Release and documentation tooling: AppImage preparation accepts different
+    commit IDs when their source trees are identical. PlantUML is optional for
+    documentation builds, with improved dependency detection.
+  * Maintenance: simplified collection list access, fixed a build warning,
+    updated help, and expanded regression tests.</comment>
+    <requestid>1404647</requestid>
+  </revision>
 </revisionlist>
