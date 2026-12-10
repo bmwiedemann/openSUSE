@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Nov 22 13:21:34 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 7.500.0 (7.5)
+   see /usr/share/doc/packages/perl-Bit-Vector/CHANGES.txt
+
+  Version 7.5   21.11.2026
+
+   +  Fixed compilation with C23 compilers:
+       - https://rt.cpan.org/Public/Bug/Display.html?id=165142
+       - Thanks to BIGFOOT for the report and patch.
+
+-------------------------------------------------------------------
 Tue Apr 15 13:31:05 UTC 2025 - pgajdos@suse.com
 
 - added patches [bsc#1241940]:

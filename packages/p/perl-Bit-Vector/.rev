@@ -199,4 +199,17 @@
     <comment></comment>
     <requestid>1280895</requestid>
   </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>e7f140ea8f6749fc827de3fe439d5130</srcmd5>
+    <version>7.500.0</version>
+    <time>1796921426</time>
+    <user>anag_factory</user>
+    <comment>- updated to 7.500.0 (7.5)
+   see /usr/share/doc/packages/perl-Bit-Vector/CHANGES.txt
+  Version 7.5   21.11.2026
+   +  Fixed compilation with C23 compilers:
+       - https://rt.cpan.org/Public/Bug/Display.html?id=165142
+       - Thanks to BIGFOOT for the report and patch.</comment>
+    <requestid>1404512</requestid>
+  </revision>
 </revisionlist>

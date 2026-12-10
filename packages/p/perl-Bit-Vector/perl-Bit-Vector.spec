@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Bit-Vector
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,18 +18,19 @@
 
 %define cpan_name Bit-Vector
 Name:           perl-Bit-Vector
-Version:        7.400.0
+Version:        7.500.0
 Release:        0
-# 7.4 -> normalize -> 7.400.0
-%define cpan_version 7.4
+# 7.5 -> normalize -> 7.500.0
+%define cpan_version 7.5
 #Upstream: CHECK(Artistic-1.0 or GPL-1.0-or-later)
 License:        Artistic-1.0 OR GPL-1.0-or-later
-Summary:        Bit::Vector Perl module
+Summary:        Efficient bit vector, set of integers and "big int" math library
 URL:            https://metacpan.org/release/%{cpan_name}
-Source0:        https://cpan.metacpan.org/authors/id/S/ST/STBEY/%{cpan_name}-%{cpan_version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 Patch0:         Bit-Vector-7.1.diff
-# build with gcc15, sent to STBEY@cpan.org
+# PATCH-FIX-OPENSUSE build with gcc15, sent to STBEY@cpan.org
 Patch1:         perl-Bit-Vector-gcc15.patch
 BuildRequires:  perl
 BuildRequires:  perl-macros
@@ -44,9 +45,13 @@ Provides:       perl(Bit::Vector::String) = %{version}
 %{perl_requires}
 
 %description
+Efficient bit vector, set of integers and "big int" math library
 
 %prep
-%autosetup -p0 -n %{cpan_name}-%{cpan_version}
+%autosetup -n %{cpan_name}-%{cpan_version} -N
+
+%patch -P0
+%patch -P1
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor OPTIMIZE="%{optflags}"
