@@ -1,4 +1,56 @@
 -------------------------------------------------------------------
+Tue Dec  8 09:35:25 UTC 2026 - Reinhard Max <max@suse.com>
+
+- Update to 3.55.0:
+  * New SQLITE_LIMIT_CTES limit for DoS protection against
+    hostile SQL inputs
+  * CLI enhancements: new .if/.elseif/.else/.endif conditional
+    execution, capable() feature detection function, enhanced
+    .check command with --any/--not/--regexp options, .safe
+    command for safe mode
+  * Testing improvements: tryeval() and dualrep() SQL functions,
+    -v flag for verbose testing, --runtests option for running
+    *.sql test files, ~10,000 new test lines
+  * JSON improvements: functions accept integers > 64-bit,
+    JSON5 unquoted labels may be keywords
+  * Data integrity: PRAGMA integrity_check detects surplus
+    partial index entries, PRAGMA quick_check detects
+    out-of-order PRIMARY KEYs in WITHOUT ROWID tables
+  * ALTER TABLE RENAME: now updates USING clause columns in
+    self-joins, raises errors for incorrect renames
+  * Performance: tree-tracker join optimization, partial indexes
+    as covering indexes, faster LIKE/GLOB, faster PRAGMA
+    integrity_check, faster MATERIALIZED CTEs
+  * Potentially impactful fixes:
+    - DDL statements now blocked during concurrent table writes
+    - DDL statements blocked during sqlite3_prepare() calls
+    - Defensive mode blocks CREATE INDEX on shadow tables
+    - printf() with #-flag correctly counts "0"/"0x" prefix
+    - SQLITE_LIMIT_EXPR_DEPTH counts nested subqueries and
+      generated column chains
+    - R-Tree extension more precise constraint evaluation
+  * C API: sqlite3_serialize() returns NULL on I/O errors,
+    SQLITE_MAX_MMAP_SIZE default increased to 64 GiB,
+    sqlite3_rsync() improved shell escaping
+  * Code removal: dbdump.c and vtshim.c extensions removed to
+    prevent AI-scanner targeting
+  * Bug fixes for FTS5 secure-delete, printf formatting, and
+    more
+- Remove patches integrated upstream in 3.55.0:
+  * sqlite-3.54.1-CVE-2026-119586-dump-recover-hardening.patch
+  * sqlite-3.54.1-CVE-2026-119586-recover-safe-mode.patch
+  * sqlite-3.54.1-CVE-2026-119586-recover-strip-trailing-sql.patch
+  * sqlite-3.54.1-CVE-2026-119586-safe-mode-hardening.patch
+  * sqlite-3.54.1-fix-fts3corrupt4-test-big-endian.patch
+  * sqlite-3.54.1-fix-shell-import-line-count.patch
+  * sqlite-3.54.1-fix-waliter-test-64k-pages.patch
+
+-------------------------------------------------------------------
+Tue Nov 17 18:51:58 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- description typo fixes
+
+-------------------------------------------------------------------
 Mon Nov 16 16:44:59 UTC 2026 - Reinhard Max <max@suse.com>
 
 - CVE-2026-119586, bsc#1289174: Arbitrary command execution via
@@ -408,14 +460,14 @@ Thu Feb  6 17:58:46 UTC 2025 - Reinhard Max <max@suse.com>
   * Three new options to sqlite3_db_config(). All default "on".
     SQLITE_DBCONFIG_ENABLE_ATTACH_CREATE
     SQLITE_DBCONFIG_ENABLE_ATTACH_WRITE
-    SQLITE_DBCONFIG_ENABLE_COMMENTS 
+    SQLITE_DBCONFIG_ENABLE_COMMENTS
 
 -------------------------------------------------------------------
 Thu Jan 16 10:39:29 UTC 2025 - Reinhard Max <max@suse.com>
 
 - Re-enable SONAME which got disabled by default in 3.48.0.
   * https://www.sqlite.org/src/forumpost/5a3b44f510df8ded
-  * https://sqlite.org/forum/forumpost/ab8f15697a  
+  * https://sqlite.org/forum/forumpost/ab8f15697a
 
 -------------------------------------------------------------------
 Tue Jan 14 15:44:26 UTC 2025 - Reinhard Max <max@suse.com>
@@ -508,7 +560,7 @@ Tue Oct 22 16:05:19 UTC 2024 - Reinhard Max <max@suse.com>
     tables.
   * Add the "order-by-subquery" optimization, that seeks to
     disable sort operations in outer queries if the desired order
-    is obtained naturally due to ORDER BY clauses in subqueries. 
+    is obtained naturally due to ORDER BY clauses in subqueries.
   * The "indexed-subtype-expr" optimization strives to use
     expressions that are part of an index rather than recomputing
     the expression based on table values, as long as the query
@@ -846,7 +898,7 @@ Wed Dec 28 21:37:44 UTC 2022 - Andreas Stieger <andreas.stieger@gmx.de>
   * Fix a potential infinite loop in the memsys5 alternative memory
     allocator. This bug was introduced by a performance
     optimization in version 3.39.0.
-  * Various other obscure fixes. 
+  * Various other obscure fixes.
 
 -------------------------------------------------------------------
 Tue Dec 13 16:10:49 UTC 2022 - Reinhard Max <max@suse.com>
@@ -920,18 +972,18 @@ Fri Jul 15 17:20:31 UTC 2022 - Andreas Stieger <andreas.stieger@gmx.de>
     that it works correctly even if the prefix contains characters
     that require a 3-byte UTF8 encoding.
   * Enhance the sqlite_stmt virtual table so that it buffers all of
-    its output. 
+    its output.
 
 -------------------------------------------------------------------
 Fri Jul  1 21:10:07 UTC 2022 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - update to 3.39.0:
   * Add (long overdue) support for RIGHT and FULL OUTER JOIN
-  * Add new binary comparison operators IS NOT DISTINCT FROM and 
-    IS DISTINCT FROM that are equivalent to IS and IS NOT, 
+  * Add new binary comparison operators IS NOT DISTINCT FROM and
+    IS DISTINCT FROM that are equivalent to IS and IS NOT,
     respective, for compatibility with PostgreSQL and SQL standards
   * Add a new return code (value "3") from the sqlite3_vtab_distinct()
-    interface that indicates a query that has both DISTINCT and 
+    interface that indicates a query that has both DISTINCT and
     ORDER BY clauses
   * Added the sqlite3_db_name() interface
   * The unix os interface resolves all symbolic links in database
@@ -944,7 +996,7 @@ Fri Jul  1 21:10:07 UTC 2022 - Andreas Stieger <andreas.stieger@gmx.de>
     aggregate query, even queries that do not have a GROUP BY
     clause
   * Many microoptimizations collectively reduce CPU cycles by about
-    2.3%. 
+    2.3%.
 - drop sqlite-src-3380100-atof1.patch, included upstream
 - add sqlite-src-3390000-func7-pg-181.patch to skip float precision
   related test failures on 32 bit
@@ -958,7 +1010,7 @@ Sun May  8 10:00:51 UTC 2022 - Andreas Stieger <andreas.stieger@gmx.de>
   * fix a byte-code problem in the Bloom filter pull-down
     optimization added by release 3.38.0 in which an error in the
     byte code causes the byte code engine to enter an infinite loop
-    when the pull-down optimization encounters a NULL key   
+    when the pull-down optimization encounters a NULL key
 
 -------------------------------------------------------------------
 Thu Apr 28 05:54:02 UTC 2022 - Paolo Stivanin <info@paolostivanin.com>
@@ -969,7 +1021,7 @@ Thu Apr 28 05:54:02 UTC 2022 - Paolo Stivanin <info@paolostivanin.com>
     using inappropriate ON clause terms to restrict the size of the
     automatic-index or Bloom filter, and resulting in missing rows
     in the output.
-  * Other minor patches. See the timeline for details. 
+  * Other minor patches. See the timeline for details.
 
 -------------------------------------------------------------------
 Tue Mar 29 08:21:26 UTC 2022 - Reinhard Max <max@suse.com>
@@ -1018,12 +1070,12 @@ Sat Feb 26 11:20:10 UTC 2022 - Andreas Stieger <andreas.stieger@gmx.de>
   * Rename the printf() SQL function to format() for better
     compatibility, with alias for backwards compatibility.
   * Add the sqlite3_error_offset() interface for helping localize
-    an SQL error to a specific character in the input SQL text 
-  * Enhance the interface to virtual tables 
+    an SQL error to a specific character in the input SQL text
+  * Enhance the interface to virtual tables
   * CLI columnar output modes are enhanced to correctly handle tabs
     and newlines embedded in text, and add options like "--wrap N",
     "--wordwrap on", and "--quote" to the columnar output modes.
-  * Query planner enhancements using a Bloom filter to speed up 
+  * Query planner enhancements using a Bloom filter to speed up
     large analytic queries, and a balanced merge tree to evaluate
     UNION or UNION ALL compound SELECT statements that have an
     ORDER BY clause.
@@ -1039,7 +1091,7 @@ Wed Jan 12 20:25:08 UTC 2022 - Andreas Stieger <andreas.stieger@gmx.de>
     cause database corruption if a SAVEPOINT is rolled back while
     in PRAGMA temp_store=MEMORY mode, and other changes are made,
     and then the outer transaction commits
-  * Fix a long-standing problem with ON DELETE CASCADE and ON 
+  * Fix a long-standing problem with ON DELETE CASCADE and ON
     UPDATE CASCADE in which a cache of the bytecode used to
     implement the cascading change was not being reset following a
     local DDL change
@@ -1055,7 +1107,7 @@ Sun Jan  2 12:12:55 UTC 2022 - Andreas Stieger <andreas.stieger@gmx.de>
   * Fix an OOB read that can occur in FTS5 when reading corrupt
     database files.
   * Improved robustness of the --safe option in the CLI.
-  * Other minor fixes to assert() statements and test cases. 
+  * Other minor fixes to assert() statements and test cases.
 
 -------------------------------------------------------------------
 Tue Nov 30 09:08:31 UTC 2021 - Reinhard Max <max@suse.com>
@@ -1111,7 +1163,7 @@ Tue Jun 22 08:55:36 UTC 2021 - Paolo Stivanin <info@paolostivanin.com>
     for applications that need it.
   * The sqlite3_deserialize() and sqlite3_serialize() interfaces
     are now enabled by default. The -DSQLITE_ENABLE_DESERIALIZE
-    compile-time option is no longer required. Instead, there is 
+    compile-time option is no longer required. Instead, there is
     a new -DSQLITE_OMIT_DESERIALIZE compile-time option to omit
     those interfaces.
   * The "memdb" VFS now allows the same in-memory database
@@ -1122,7 +1174,7 @@ Tue Jun 22 08:55:36 UTC 2021 - Paolo Stivanin <info@paolostivanin.com>
     queries more often than speed them up.
   * Improve the constant-propagation optimization so that it works
     on non-join queries.
-  * The REGEXP extension is now included in CLI builds. 
+  * The REGEXP extension is now included in CLI builds.
 
 -------------------------------------------------------------------
 Tue Apr 20 08:52:23 UTC 2021 - Andreas Stieger <andreas.stieger@gmx.de>
@@ -1164,7 +1216,7 @@ Sat Mar 27 11:52:17 UTC 2021 - Andreas Stieger <andreas.stieger@gmx.de>
     OP_OpenDup
   * When materializing correlated common table expressions, do so
     separately for each use case, as that is required for
-    correctness. This fixes a problem that was introduced by the 
+    correctness. This fixes a problem that was introduced by the
     MATERIALIZED hint enhancement.
   * Fix a problem in the filename normalizer of the unix VFS
   * Fix the "box" output mode in the CLI so that it works with
@@ -1181,7 +1233,7 @@ Sat Mar 27 11:52:17 UTC 2021 - Andreas Stieger <andreas.stieger@gmx.de>
     (unsupported) wholenumber virtual table extension so that it
     does a better job of convincing the query planner to avoid
     trying to materialize a table with an infinite number of rows
- 
+
 -------------------------------------------------------------------
 Fri Mar 19 14:53:04 UTC 2021 - Martin Liška <mliska@suse.cz>
 
@@ -1205,7 +1257,7 @@ Wed Mar 17 21:39:16 UTC 2021 - Andreas Stieger <andreas.stieger@gmx.de>
   * Fix a bug in the new DROP COLUMN feature when used on columns
     that are indexed and that are quoted in the index definition.
   * Improve the built-in documentation for the .dump command in the
-    CLI. 
+    CLI.
 
 -------------------------------------------------------------------
 Mon Mar 15 07:59:12 UTC 2021 - Dirk Müller <dmueller@suse.com>
@@ -1240,7 +1292,7 @@ Mon Mar 15 07:59:12 UTC 2021 - Dirk Müller <dmueller@suse.com>
   * Fix a bug in the IN-operator optimization of version 3.33.0 that can cause
     an incorrect answer.
   * Fix incorrect answers from the LIKE operator if the pattern ends with "%"
-    and there is an "ESCAPE '_'" clause. 
+    and there is an "ESCAPE '_'" clause.
 
 -------------------------------------------------------------------
 Thu Jan 21 20:13:10 UTC 2021 - Andreas Stieger <andreas.stieger@gmx.de>
@@ -1320,7 +1372,7 @@ Sat Aug 15 06:04:07 UTC 2020 - Andreas Stieger <andreas.stieger@gmx.de>
     ".header" on if it has not been previously set
   * cli: The "quote" output mode honors ".separator"
   * cli: The decimal extension and the ieee754 extension are
-    built-in to the CLI 
+    built-in to the CLI
   * multiple query planner improvements
 
 -------------------------------------------------------------------
@@ -1330,7 +1382,7 @@ Sat Jun 20 11:11:01 UTC 2020 - Andreas Stieger <andreas.stieger@gmx.de>
   * Fix Heap Buffer Overflow in multiSelectOrderBy
   * Fix Assertion `flags3==pIn3->flags' failed
   * Fix Assertion `pExpr->pAggInfo==pAggInfo' failed
-  * Fix Segfault in sqlite3Select 
+  * Fix Segfault in sqlite3Select
   * Fix Use after free in resetAccumulator
     CVE-2020-13871 boo#1172646
 
@@ -1375,7 +1427,7 @@ Sun May 24 06:03:29 UTC 2020 - Andreas Stieger <andreas.stieger@gmx.de>
 - drop upstreamed patches:
   * 04885763c4cd00cb-s390-compatibility.patch
   * b20503aaf5b6595a-adapt-FTS-tests-for-big-endian.patch
-  
+
 -------------------------------------------------------------------
 Wed Jan 29 12:59:23 UTC 2020 - Stefan Brüns <stefan.bruens@rwth-aachen.de>
 
@@ -1465,8 +1517,8 @@ Thu Jul 11 08:59:55 UTC 2019 - Ismail Dönmez <idonmez@suse.com>
 - Update to version 3.29.0
   * Added the SQLITE_DBCONFIG_DQS_DML and SQLITE_DBCONFIG_DQS_DDL
     actions to sqlite3_db_config() for activating and deactivating
-    the double-quoted string literal misfeature. Both default to 
-    "on" for legacy compatibility, but developers are encouraged 
+    the double-quoted string literal misfeature. Both default to
+    "on" for legacy compatibility, but developers are encouraged
     to turn them "off", perhaps using the -DSQLITE_DQS=0
     compile-time option.
   * -DSQLITE_DQS=0 is now a recommended compile-time option.
@@ -1498,7 +1550,7 @@ Thu Apr 18 13:52:28 UTC 2019 - Reinhard Max <max@suse.com>
   * Enhanced VACUUM INTO so that it works for read-only databases.
   * New query optimizations.
   * Added the sqlite3_value_frombind() API for determining if the
-    argument to an SQL function is from a bound parameter. 
+    argument to an SQL function is from a bound parameter.
   * Security and compatibilities enhancements to fts3_tokenizer().
   * Improved robustness against corrupt database files.
 
@@ -1519,7 +1571,7 @@ Sun Mar 10 17:37:06 UTC 2019 - Andreas Stieger <andreas.stieger@gmx.de>
   * Increased robustness against malicious SQL that is run against
     a maliciously corrupted database
 - drop sqlite3-btree02-100.patch
-  
+
 -------------------------------------------------------------------
 Thu Jan 17 16:58:54 UTC 2019 - Reinhard Max <max@suse.com>
 
@@ -1601,7 +1653,7 @@ Fri Jun  8 14:01:06 UTC 2018 - guillaume.gardet@opensuse.org
 
 - Use 'src' archive instead of 'amalgamation' to be able to use
   some flags, such as SQLITE_ENABLE_UPDATE_DELETE_LIMIT
-- Remove 'sqlite-fts5-link.patch' since patched file is not 
+- Remove 'sqlite-fts5-link.patch' since patched file is not
   availaible in 'src' archive. Add '-lm' flag to LIBS var instead
 
 -------------------------------------------------------------------
@@ -1639,7 +1691,7 @@ Wed Apr 11 11:40:57 UTC 2018 - astieger@suse.com
 
 - update to 3.23.1:
   * Fix two problems in the new LEFT JOIN strength reduction
-    optimization 
+    optimization
   * Fix misbehavior of the FTS5 xBestIndex method
   * Fix a harmless reference to an uninitialized virtual machine
     register
@@ -1741,7 +1793,7 @@ Wed Oct 25 08:41:37 UTC 2017 - idonmez@suse.com
     access to pages of the database file. The source code is
     built into the amalgamation and is activated using the
     -DSQLITE_ENABLE_DBPAGE_VTAB compile-time option.
-  * Add a new type of fts5vocab virtual table - "instance" 
+  * Add a new type of fts5vocab virtual table - "instance"
     - that provides direct access to an FTS5 full-text
     index at the lowest possible level.
   * Miscellaneous microoptimizations reduce CPU usage by about 2.1%.
@@ -1893,8 +1945,8 @@ Fri Mar 31 12:03:54 UTC 2017 - idonmez@suse.com
   * Added the -DSQLITE_MAX_MEMORY=N compile-time option.
   * Added the .sha3sum dot-command and the .selftest dot-command
     to the command-line shell
-  * Begin enforcing SQLITE_LIMIT_VDBE_OP. This can be used, 
-    for example, to prevent excessively large prepared statements 
+  * Begin enforcing SQLITE_LIMIT_VDBE_OP. This can be used,
+    for example, to prevent excessively large prepared statements
     in systems that accept SQL queries from untrusted users.
   * Various performance improvements.
   * Ensure that indexed expressions with collating sequences are
@@ -1924,8 +1976,8 @@ Tue Feb 14 09:19:28 UTC 2017 - idonmez@suse.com
   * Increase the default lookaside size from 512,125 to 1200,100
     as this provides better performance while only adding 56KB of
     extra memory per connection.
-  * Use compiler built-ins __builtin_sub_overflow(), 
-    __builtin_add_overflow(), and __builtin_mul_overflow() 
+  * Use compiler built-ins __builtin_sub_overflow(),
+    __builtin_add_overflow(), and __builtin_mul_overflow()
    when available.
   * Added the SQLITE_ENABLE_NULL_TRIM compile-time option, which
     can result in significantly smaller database files for some
@@ -1943,7 +1995,7 @@ Tue Feb 14 09:19:28 UTC 2017 - idonmez@suse.com
     thousands of rows.
   * Added the sha1.c extension.
   * In the command-line shell, enhance the ".mode" command so that
-    it restores the default column and row separators for modes 
+    it restores the default column and row separators for modes
     "line", "list", "column", and "tcl".
   * Enhance the SQLITE_DIRECT_OVERFLOW_READ option so that it
     works in WAL mode as long as the pages being read are not
@@ -1959,7 +2011,7 @@ Tue Feb 14 09:19:28 UTC 2017 - idonmez@suse.com
   * Use the correct affinity for columns of automatic indexes.
     Ticket 7ffd1ca1d2ad4ec.
   * Ensure that the sqlite3_blob_reopen() interface can correctly
-    handle short rows. Fix for ticket e6e962d6b0f06f46e. 
+    handle short rows. Fix for ticket e6e962d6b0f06f46e.
 
 -------------------------------------------------------------------
 Sat Jan  7 16:44:32 UTC 2017 - mpluskal@suse.com
@@ -2027,7 +2079,7 @@ Fri Dec 30 13:39:56 UTC 2016 - astieger@suse.com
   * Fix a crash that can occur following an out-of-memory condition
     in the built-in instr() function.
   * In the JSON extension, fix the JSON validator so that it
-    correctly rejects invalid backslash escapes within strings. 
+    correctly rejects invalid backslash escapes within strings.
 
 -------------------------------------------------------------------
 Mon Nov 21 21:50:08 UTC 2016 - astieger@suse.com
@@ -2070,11 +2122,11 @@ Fri Oct 14 18:11:59 UTC 2016 - idonmez@suse.com
   * Skip NULL entries on range queries in indexes on expressions.
     Fix for ticket 4baa46491212947.
   * Ensure that the AUTOINCREMENT counters in the sqlite_sequence
-    table are initialized doing "Xfer Optimization" on 
+    table are initialized doing "Xfer Optimization" on
     "INSERT ... SELECT" statements. Fix for ticket 7b3328086a5c116c.
   * Make sure the ORDER BY LIMIT optimization (from check-in 559733b09e)
-    works with IN operators on INTEGER PRIMARY KEYs. 
-    Fix for ticket 96c1454c 
+    works with IN operators on INTEGER PRIMARY KEYs.
+    Fix for ticket 96c1454c
 
 -------------------------------------------------------------------
 Wed Sep 14 08:49:58 UTC 2016 - idonmez@suse.com
@@ -2100,10 +2152,10 @@ Wed Sep 14 08:49:58 UTC 2016 - idonmez@suse.com
 Sun Aug 14 07:26:23 UTC 2016 - astieger@suse.com
 
 - SQLite 3.14.1:
-  * A performance enhancement to the page-cache "truncate" 
+  * A performance enhancement to the page-cache "truncate"
     operation reduces COMMIT time by dozens of milliseconds on
     systems with a large page cache
-  * Fix to the --rbu option of sqldiff. 
+  * Fix to the --rbu option of sqldiff.
 
 -------------------------------------------------------------------
 Mon Aug  8 18:06:28 UTC 2016 - idonmez@suse.com
@@ -2155,7 +2207,7 @@ Mon Aug  8 18:06:28 UTC 2016 - idonmez@suse.com
     clause that can be partially or fully evaluated using columns in the index
     and without having to do a table lookup. This fixes a performance regression
     that occurred for some obscure queries following the ORDER BY LIMIT optimization
-    introduced in version 3.12.0. 
+    introduced in version 3.12.0.
 
 -------------------------------------------------------------------
 Tue Aug  2 13:41:17 UTC 2016 - astieger@suse.com
@@ -2284,7 +2336,7 @@ Fri Mar  4 18:23:17 UTC 2016 - astieger@suse.com
   * Fix a buffer overread that might occur if FTS5 is used to query
     a corrupt database file.
   * Increase the maximum "scope" value for the spellfix1 extension
-    from 6 to 30. 
+    from 6 to 30.
 
 -------------------------------------------------------------------
 Tue Mar  1 16:18:25 UTC 2016 - lnussel@suse.de
@@ -2296,23 +2348,23 @@ Tue Mar  1 16:18:25 UTC 2016 - lnussel@suse.de
 Thu Feb 18 15:32:46 UTC 2016 - mpluskal@suse.com
 
 - Update to 3.11.0
-  * Enhanced WAL mode so that it works efficiently with 
+  * Enhanced WAL mode so that it works efficiently with
     transactions that are larger than the cache_size.
   * Added the FTS5 detail option.
-  * Added the "EXTRA" option to PRAGMA synchronous that does a sync 
-    of the containing directory when a rollback journal is unlinked 
-    in DELETE mode, for better durability. The SQLITE_EXTRA_DURABLE 
+  * Added the "EXTRA" option to PRAGMA synchronous that does a sync
+    of the containing directory when a rollback journal is unlinked
+    in DELETE mode, for better durability. The SQLITE_EXTRA_DURABLE
     compile-time option enables PRAGMA synchronous=EXTRA by default.
   * Enhanced the query planner so that it is able to use a covering
     index as part of the OR optimization.
-  * Avoid recomputing NOT NULL and CHECK constraints on unchanged 
+  * Avoid recomputing NOT NULL and CHECK constraints on unchanged
     columns in UPDATE statement.
-  * Many micro-optimizations, resulting in a library that is faster 
+  * Many micro-optimizations, resulting in a library that is faster
     than the previous release.
-  * By default, the shell is now in "auto-explain" mode. The output 
+  * By default, the shell is now in "auto-explain" mode. The output
     of EXPLAIN commands is automatically formatted.
   * Added the ".vfslist" dot-command.
-  * The SQLITE_ENABLE_EXPLAIN_COMMENTS compile-time option is now 
+  * The SQLITE_ENABLE_EXPLAIN_COMMENTS compile-time option is now
     turned on by default in the standard builds.
 
 -------------------------------------------------------------------
@@ -2339,23 +2391,23 @@ Thu Jan  7 12:49:58 UTC 2016 - mimi.vx@gmail.com
 - update to 3.10.0
 - spec-cleaned
 * Added support for LIKE, GLOB, and REGEXP operators on virtual tables.
-* Added the colUsed field to sqlite3_index_info for use by the 
+* Added the colUsed field to sqlite3_index_info for use by the
 	sqlite3_module.xBestIndex method.
-* Enhance the PRAGMA cache_spill statement to accept a 32-bit integer parameter 
+* Enhance the PRAGMA cache_spill statement to accept a 32-bit integer parameter
 	which is the threshold below which cache spilling is prohibited.
-* On unix, if a symlink to a database file is opened, then the corresponding 
+* On unix, if a symlink to a database file is opened, then the corresponding
 	journal files are based on the actual filename, not the symlink name.
 * Added the "--transaction" option to sqldiff.
 * Added the sqlite3_db_cacheflush() interface.
 * Added the sqlite3_strlike() interface.
-* When using memory-mapped I/O map the database file read-only so that stray 
+* When using memory-mapped I/O map the database file read-only so that stray
 	pointers and/or array overruns in the application cannot accidently modify
 	the database file.
-* Added the experimental sqlite3_snapshot_get(), sqlite3_snapshot_open(), and 
+* Added the experimental sqlite3_snapshot_get(), sqlite3_snapshot_open(), and
 	sqlite3_snapshot_free() interfaces. These are subject to change or removal in
 	a subsequent release.
-* Enhance the 'utc' modifier in the date and time functions so that it is a no-op 
-	if the date/time is known to already be in UTC. (This is not a compatibility 
+* Enhance the 'utc' modifier in the date and time functions so that it is a no-op
+	if the date/time is known to already be in UTC. (This is not a compatibility
 	break since the behavior has long been documented as "undefined" in that case.)
 * Added the json_group_array() and json_group_object() SQL functions in the json
 	 extension.
@@ -2364,10 +2416,10 @@ Thu Jan  7 12:49:58 UTC 2016 - mimi.vx@gmail.com
 + Enhancements to the command-line shell:
  * Added the ".changes ON|OFF" and ".vfsinfo" dot-commands.
 + Important fixes:
- * Fix inconsistent integer to floating-point comparison operations that could 
-	result in a corrupt index if the index is created on a table column that 
+ * Fix inconsistent integer to floating-point comparison operations that could
+	result in a corrupt index if the index is created on a table column that
 	contains both large integers and floating point values of similar magnitude.
- * Fix an infinite-loop in the query planner that could occur on malformed common 
+ * Fix an infinite-loop in the query planner that could occur on malformed common
 	table expressions.
  * Various bug fixes in the sqldiff tool.
 
@@ -2394,7 +2446,7 @@ Fri Oct 16 19:58:52 UTC 2015 - astieger@suse.com
 Thu Oct 15 14:35:51 UTC 2015 - astieger@suse.com
 
 - SQLite 3.9.0
-  * Add json1 extension module 
+  * Add json1 extension module
   * The CREATE VIEW statement now accepts an optional list of
     column names following the view name.
   * Added support for indexes on expressions.
@@ -2420,11 +2472,11 @@ Thu Oct 15 14:35:51 UTC 2015 - astieger@suse.com
 Fri Jul 31 11:44:40 UTC 2015 - mpluskal@suse.com
 
 - Update to 3.8.11.1
-  * Restore an undocumented side-effect of PRAGMA cache_size: force 
-    the database schema to be parsed if the database has not been 
+  * Restore an undocumented side-effect of PRAGMA cache_size: force
+    the database schema to be parsed if the database has not been
     previously accessed.
-  * Fix a long-standing problem in sqlite3_changes() for WITHOUT 
-    ROWID tables that was reported a few hours after the 3.8.11 
+  * Fix a long-standing problem in sqlite3_changes() for WITHOUT
+    ROWID tables that was reported a few hours after the 3.8.11
     release.
 
 -------------------------------------------------------------------
@@ -2433,11 +2485,11 @@ Mon Jul 27 18:57:42 UTC 2015 - astieger@suse.com
 - SQLite 3.8.11:
   * Significantly improved performance
   * new interfaces and enhancements
-  * Important bug fixes for CREATE TABLE AS 
+  * Important bug fixes for CREATE TABLE AS
   * Fix the skip-scan optimization so that it works correctly when
-    the OR optimization is used on WITHOUT ROWID tables. 
+    the OR optimization is used on WITHOUT ROWID tables.
   * Fix the sqlite3_memory_used() and sqlite3_memory_highwater()
-    interfaces so that they actually do provide a 64-bit answer. 
+    interfaces so that they actually do provide a 64-bit answer.
   * experimental extensions, not enabled:
     + RBU (Resumable Bulk Update) extension
     + FTS5 (Full-text search) extension
@@ -2452,7 +2504,7 @@ Sun May 24 20:45:03 UTC 2015 - astieger@suse.com
 Sun May 10 12:21:00 UTC 2015 - astieger@suse.com
 
 - SQLite 3.8.10.1:
-  * Make sqlite3_compileoption_used() responsive to the 
+  * Make sqlite3_compileoption_used() responsive to the
     SQLITE_ENABLE_DBSTAT_VTAB compile-time option.
   * Fix minor issues with the dbstat virtual table.
 
@@ -2461,11 +2513,11 @@ Thu May  7 19:21:37 UTC 2015 - crrodriguez@opensuse.org
 
 - Update to SQLite 3.8.10
 * Added the y format string to the matchinfo() function of FTS3.
-* Performance improvements for ORDER BY, VACUUM, CREATE INDEX, 
+* Performance improvements for ORDER BY, VACUUM, CREATE INDEX,
   PRAGMA integrity_check, and PRAGMA quick_check
 * Fix many obscure problems discovered while SQL fuzzing.
 * Add the ".binary" and ".limits" commands to the command-line shell
-* Make the "dbstat" virtual table part of standard builds 
+* Make the "dbstat" virtual table part of standard builds
   when compiled with the SQLITE_ENABLE_DBSTAT_VTAB option.
 
 -------------------------------------------------------------------
@@ -2488,16 +2540,16 @@ Wed Apr  8 19:03:41 UTC 2015 - astieger@suse.com
     OR operator and at least one auxiliary fts function.
   * Fix a bug in the fts3 snippet() function causing it to omit
     leading separator characters from snippets that begin with the
-    first token in a column. 
+    first token in a column.
 
 -------------------------------------------------------------------
 Wed Feb 25 16:37:54 UTC 2015 - mpluskal@suse.com
 
 - Update to SQLite 3.8.8.3
-  * Fix a bug (ticket 2326c258d02ead33) that can lead to incorrect 
-    results if the qualifying constraint of a partial index 
+  * Fix a bug (ticket 2326c258d02ead33) that can lead to incorrect
+    results if the qualifying constraint of a partial index
     appears in the ON clause of a LEFT JOIN.
-  * Added the ability to link against the "linenoise" command-line 
+  * Added the ability to link against the "linenoise" command-line
     editing library in unix builds of the command-line shell.
 
 -------------------------------------------------------------------
@@ -2506,7 +2558,7 @@ Thu Feb 12 12:59:28 UTC 2015 - astieger@suse.com
 - SQLite 3.8.8.2:
   * Enhance sqlite3_wal_checkpoint_v2(TRUNCATE) interface so that
     it truncates the WAL file even if there is no checkpoint work
-    to be done. 
+    to be done.
 
 -------------------------------------------------------------------
 Tue Jan 20 20:14:31 UTC 2015 - andreas.stieger@gmx.de
@@ -2525,7 +2577,7 @@ Fri Jan 16 21:01:06 UTC 2015 - andreas.stieger@gmx.de
   * Added the PRAGMA data_version command
   * Added the SQLITE_CHECKPOINT_TRUNCATE option to the
     sqlite3_wal_checkpoint_v2() / PRAGMA wal_checkpoint.
-  * Added the sqlite3_stmt_scanstatus() when compiled with 
+  * Added the sqlite3_stmt_scanstatus() when compiled with
     SQLITE_ENABLE_STMT_SCANSTATUS.
   * The sqlite3_table_column_metadata() is enhanced to work
     correctly on WITHOUT ROWID tables and to check for the
@@ -2535,7 +2587,7 @@ Fri Jan 16 21:01:06 UTC 2015 - andreas.stieger@gmx.de
     time option.
   * Added the SQLITE_ENABLE_API_ARMOR compile-time option.
   * Added the SQLITE_REVERSE_UNORDERED_SELECTS compile-time option.
-  * Added the SQLITE_SORTER_PMASZ compile-time option and 
+  * Added the SQLITE_SORTER_PMASZ compile-time option and
     SQLITE_CONFIG_PMASZ start-time option.
   * Added the SQLITE_CONFIG_PCACHE_HDRSZ option to sqlite3_config()
   * The number of rows in a VALUES clause is no longer limited by
@@ -2629,7 +2681,7 @@ Fri Oct 17 19:45:26 UTC 2014 - andreas.stieger@gmx.de
     number of CPU cycles relative to the previous release.
   * The sorter can use auxiliary helper threads to increase real-
     time response. This feature is off by default and may be
-    enabled using the PRAGMA threads command or the 
+    enabled using the PRAGMA threads command or the
     SQLITE_DEFAULT_WORKER_THREADS compile-time option.
   * Enhance the skip-scan optimization so that it is able to skip
     index terms that occur in the middle of the index, not just as
@@ -2739,7 +2791,7 @@ Wed Jun  4 20:00:01 UTC 2014 - andreas.stieger@gmx.de
     16 indices, each on a separate column, and all used via OR-
     connected constraints.
   * Partial index causes assertion fault on UPDATE OR REPLACE.
-  * Crash when calling undocumented SQL function 
+  * Crash when calling undocumented SQL function
     sqlite_rename_parent() with NULL parameters.
   * ORDER BY ignored if the query has an identical GROUP BY.
   * The group_concat(x,'') SQL function returns NULL instead of an
@@ -2762,7 +2814,7 @@ Wed Jun  4 20:00:01 UTC 2014 - andreas.stieger@gmx.de
 Wed Apr 23 08:12:14 UTC 2014 - tittiatcoke@gmail.com
 
 - Build SQLite with the unlock_notify API, which is now required
-  for the akonadi QSQLITE3 driver. "-DSQLITE_ENABLE_UNLOCK_NOTIFY" 
+  for the akonadi QSQLITE3 driver. "-DSQLITE_ENABLE_UNLOCK_NOTIFY"
 
 -------------------------------------------------------------------
 Thu Apr  3 19:29:14 UTC 2014 - andreas.stieger@gmx.de
@@ -2777,7 +2829,7 @@ Sat Mar 29 14:32:55 UTC 2014 - andreas.stieger@gmx.de
 
 - SQLite 3.8.4.2:
   * Fix a potential buffer overread that could result when trying
-    to search a corrupt database file. 
+    to search a corrupt database file.
 - fix duplicate file warning on current.html on -doc package
 
 -------------------------------------------------------------------
@@ -2785,7 +2837,7 @@ Wed Mar 12 03:59:30 UTC 2014 - andreas.stieger@gmx.de
 
 - SQLite 3.8.4.1:
   * When computing the cost of the skip-scan optimization, take
-    into account the fact that multiple seeks are required. 
+    into account the fact that multiple seeks are required.
 
 -------------------------------------------------------------------
 Mon Mar 10 15:43:55 UTC 2014 - andreas.stieger@gmx.de
@@ -2822,7 +2874,7 @@ Mon Mar 10 15:43:55 UTC 2014 - andreas.stieger@gmx.de
     optimized out.
   * Bug fix: Repair a name-resolution error that can occur in
     sub-select statements contained within a TRIGGER.
-  * Bug fix: Fix column default values expressions of the form 
+  * Bug fix: Fix column default values expressions of the form
     "DEFAULT(-(-9223372036854775808))" so that they work correctly,
     initializing the column to a floating point value approximately
     equal to +9223372036854775808.0.
@@ -2901,9 +2953,9 @@ Fri Oct 18 07:18:45 UTC 2013 - kpetsch@suse.com
   * Enhancements to the query planner
   * Refactor the implementation of PRAGMA statements to improve
   	parsing performance.
-  * Add the "totype.c" extension, implementing the tointeger() and 
-  	toreal() SQL functions. 
-  * Added the SQLITE_MINIMUM_FILE_DESCRIPTOR compile-time option 
+  * Add the "totype.c" extension, implementing the tointeger() and
+  	toreal() SQL functions.
+  * Added the SQLITE_MINIMUM_FILE_DESCRIPTOR compile-time option
 
 -------------------------------------------------------------------
 Mon Sep 23 11:49:21 UTC 2013 - max@suse.com
@@ -3074,23 +3126,23 @@ Fri Oct  5 07:13:36 UTC 2012 - max@suse.com
 Tue Sep  4 14:21:55 UTC 2012 - mmeister@suse.com
 
 - New version 3.7.14:
-  * Ensure that floating point values are preserved exactly when 
-    reconstructing a database from the output of the ".dump" 
+  * Ensure that floating point values are preserved exactly when
+    reconstructing a database from the output of the ".dump"
     command of the command-line shell.
   * Added the sqlite3_close_v2() interface.
-  * Updated the command-line shell so that it can be built using 
+  * Updated the command-line shell so that it can be built using
     SQLITE_OMIT_FLOATING_POINT and SQLITE_OMIT_AUTOINIT.
-  * Enhancements to PRAGMA integrity_check and PRAGMA quick_check 
-    so that they can optionally check just a single attached 
+  * Enhancements to PRAGMA integrity_check and PRAGMA quick_check
+    so that they can optionally check just a single attached
     database install of all attached databases.
-  * Enhancements to WAL mode processing that ensure that at least 
-    one valid read-mark is available at all times, so that 
+  * Enhancements to WAL mode processing that ensure that at least
+    one valid read-mark is available at all times, so that
     read-only processes can always read the database.
   * Performance enhancements in the sorter used by ORDER BY and CREATE INDEX.
   * Added the SQLITE_DISABLE_FTS4_DEFERRED compile-time option.
-  * Better handling of aggregate queries where the aggregate 
+  * Better handling of aggregate queries where the aggregate
     functions are contained within subqueries.
-  * Enhance the query planner so that it will try to use a 
+  * Enhance the query planner so that it will try to use a
     covering index on queries that make use of or optimization.
 
 -------------------------------------------------------------------
@@ -3162,7 +3214,7 @@ Thu May 24 07:39:26 UTC 2012 - max@suse.com
 -------------------------------------------------------------------
 Mon May 14 09:53:58 UTC 2012 - idonmez@suse.com
 
-- Add upstream commit 79a4a3a84f to fix subversion failures 
+- Add upstream commit 79a4a3a84f to fix subversion failures
 
 -------------------------------------------------------------------
 Fri May  4 06:49:49 UTC 2012 - max@suse.com
@@ -3380,7 +3432,7 @@ Wed Apr 13 16:02:10 UTC 2011 - max@novell.com
   * Increase the maximum value of SQLITE_MAX_ATTACHED from 30 to
     62 (though the default value remains at 10).
   * Added the fts4aux table
-  * Added support for compressed FTS4 content 
+  * Added support for compressed FTS4 content
   * Enhance the ANALYZE command to support the name of an index as
     its argument, in order to analyze just that one index.
   * Added the "unix-excl" built-in VFS on unix and unix-like
@@ -3475,7 +3527,7 @@ Wed Nov 17 17:06:54 UTC 2010 - max@novell.com
     such that the VDBE provides hints to the B-Tree layer letting
     the B-Tree layer know when it is safe to use hashing instead
     of B-Trees for transient tables.
-  * Miscellaneous documentation enhancements. 
+  * Miscellaneous documentation enhancements.
 
 -------------------------------------------------------------------
 Fri Aug 27 10:42:55 UTC 2010 - max@novell.com
@@ -3485,7 +3537,7 @@ Fri Aug 27 10:42:55 UTC 2010 - max@novell.com
     SQLITE_DBSTATUS_STMT_USED to the sqlite3_db_status()
     interface, in order to report out the amount of memory used
     to hold the schema and prepared statements of a connection.
- 
+
   * Increase the maximum size of a database pages from 32KiB to
     64KiB.
 
@@ -3518,7 +3570,7 @@ Thu Aug  5 12:20:40 CEST 2010 - max@suse.de
     if the same database file is alternately written by version
     3.7.0 and 3.6.23.1.
   * Fix a possible performance regression caused by the
-    introduction of automatic indexing. 
+    introduction of automatic indexing.
 
 -------------------------------------------------------------------
 Thu Jul 22 19:08:56 CEST 2010 - max@suse.de
@@ -3535,7 +3587,7 @@ Thu Jul 22 19:08:56 CEST 2010 - max@suse.de
   * The logical database size is now stored in the database
     header so that bytes can be appended to the end of the
     database file without corrupting it and so that SQLite will
-    work correctly on systems that lack support for ftruncate(). 
+    work correctly on systems that lack support for ftruncate().
 
 -------------------------------------------------------------------
 Mon Jul  5 09:32:28 CEST 2010 - max@suse.de
@@ -3544,7 +3596,7 @@ Mon Jul  5 09:32:28 CEST 2010 - max@suse.de
   * Fix a bug in the offsets() function of FTS3.
   * Fix a missing "sync" that when omitted could lead to database
     corruption if a power failure or OS crash occurred just as a
-    ROLLBACK operation was finishing. 
+    ROLLBACK operation was finishing.
 
 -------------------------------------------------------------------
 Sat Apr 24 11:38:25 UTC 2010 - coolo@novell.com
@@ -3620,7 +3672,7 @@ Thu Jan 14 17:04:48 UTC 2010 - max@novell.com
     optimization applies.
   * Improvements to "dot-command" handling in the Command Line
     Interface.
-  * Other minor bug fixes and documentation enhancements. 
+  * Other minor bug fixes and documentation enhancements.
 
 -------------------------------------------------------------------
 Mon Dec 14 16:40:50 CET 2009 - jengelh@medozas.de
@@ -3666,8 +3718,8 @@ Wed Aug  5 18:20:21 CEST 2009 - max@suse.de
   * Enhanced robustness against corrupt database files
   * Continuing improvements to the test suite and fixes to
     obscure bugs and inconsistencies that the test suite
-    improvements are uncovering. 
-  * Other minor bug fixes and performance optimizations. 
+    improvements are uncovering.
+  * Other minor bug fixes and performance optimizations.
 
 -------------------------------------------------------------------
 Tue Jun  2 17:45:52 CEST 2009 - max@suse.de
@@ -3680,7 +3732,7 @@ Tue Jun  2 17:45:52 CEST 2009 - max@suse.de
 -------------------------------------------------------------------
 Sun Feb 22 22:02:19 CET 2009 - crrodriguez@suse.de
 
-- remove static libraries and "la" files 
+- remove static libraries and "la" files
 
 -------------------------------------------------------------------
 Tue Jan 13 12:34:56 CET 2009 - olh@suse.de
@@ -3802,7 +3854,7 @@ Thu Apr 10 16:04:31 CEST 2008 - max@suse.de
 - Fix build for Tcl 8.5.
 - Don't --enable-releasemode anymore, because it recently started
   putting the package version into the library name
-  (libsqlite3-3.5.7.so.0.8.6)  
+  (libsqlite3-3.5.7.so.0.8.6)
 
 -------------------------------------------------------------------
 Thu Apr 10 12:54:45 CEST 2008 - ro@suse.de
@@ -3855,18 +3907,18 @@ Fri Nov 30 08:51:31 CET 2007 - adrian@suse.de
   * documentation has been removed from tar ball.
 
   From official changelog:
-  * Fix a long-standing bug in INSERT INTO ... SELECT ... statements 
-    where the SELECT is compound. 
-  * Fix a long-standing bug in RAISE(IGNORE) as used in BEFORE triggers. 
-  * Fixed the operator precedence for the ~ operator. 
-  * Allow collating sequence names to be quoted. 
-  * Modify the TCL interface to use sqlite3_prepare_v2(). 
-  * Fix multiple bugs that can occur following a malloc() failure. 
+  * Fix a long-standing bug in INSERT INTO ... SELECT ... statements
+    where the SELECT is compound.
+  * Fix a long-standing bug in RAISE(IGNORE) as used in BEFORE triggers.
+  * Fixed the operator precedence for the ~ operator.
+  * Allow collating sequence names to be quoted.
+  * Modify the TCL interface to use sqlite3_prepare_v2().
+  * Fix multiple bugs that can occur following a malloc() failure.
   * sqlite3_step() returns SQLITE_MISUSE instead of crashing when
-    called with a NULL parameter. 
+    called with a NULL parameter.
   * FTS3 now uses the SQLite memory allocator exclusively. The FTS3
     amalgamation can now be appended to the SQLite amalgamation to
-    generate a super-amalgamation containing both. 
+    generate a super-amalgamation containing both.
   * The DISTINCT keyword now will sometimes use an INDEX if an
     appropriate index is available and the optimizer thinks its use
      might be advantageous.
@@ -3876,12 +3928,12 @@ Mon Nov  5 09:40:03 CET 2007 - adrian@suse.de
 
 - update to version 3.5.2
   From the official changelog:
-  * The OS interface layer and the memory allocation subsystems in 
-    SQLite have been reimplemented. The published API is largely 
-    unchanged but the (unpublished) OS interface has been modified 
-    extensively. Applications that implement their own OS interface 
+  * The OS interface layer and the memory allocation subsystems in
+    SQLite have been reimplemented. The published API is largely
+    unchanged but the (unpublished) OS interface has been modified
+    extensively. Applications that implement their own OS interface
     will require modification.
-  * This is a large change. Approximately 10% of the source code was 
+  * This is a large change. Approximately 10% of the source code was
     modified.
   * Fix a long-standing bug that might cause database corruption if
     a disk-full error occurs in the middle of a transaction and that
@@ -3957,7 +4009,7 @@ Mon Apr 16 10:45:39 CEST 2007 - adrian@suse.de
   * new exclusive locking mode
 - switch to -O3 now
 - general spec file clean up
-  
+
 -------------------------------------------------------------------
 Mon Feb 19 11:46:31 CET 2007 - adrian@suse.de
 
@@ -3969,7 +4021,7 @@ Mon Feb 19 11:46:31 CET 2007 - adrian@suse.de
     experimental pending additional testing.
   * Allow up to 64 tables in a join - the old limit was 32.
   * Added two new experimental functions: randomBlob() and hex().
-    Their intended use is to facilitate generating UUIDs. 
+    Their intended use is to facilitate generating UUIDs.
   * Fix a problem where PRAGMA count_changes was causing incorrect
     results for updates on tables with triggers
   * Fix a bug in the ORDER BY clause optimizer for joins where
@@ -3985,7 +4037,7 @@ Mon Feb 12 14:24:08 CET 2007 - dmueller@suse.de
 -------------------------------------------------------------------
 Tue Feb  6 17:04:03 CET 2007 - dmacvicar@suse.de
 
-- Enable support for loadable extensions 
+- Enable support for loadable extensions
 
 -------------------------------------------------------------------
 Mon Feb  5 13:16:20 CET 2007 - max@suse.de
@@ -4009,8 +4061,8 @@ Tue Jan  9 13:43:26 CET 2007 - adrian@suse.de
 
 - update to version 3.3.9
   * fixes database corruption "under obscure and difficult to
-    reproduce circumstances". 
-  * new sqlite3_prepare v2() api (new header file) 
+    reproduce circumstances".
+  * new sqlite3_prepare v2() api (new header file)
 
 -------------------------------------------------------------------
 Mon Nov  6 12:09:35 CET 2006 - adrian@suse.de
@@ -4038,12 +4090,12 @@ Wed Aug 23 12:28:42 CEST 2006 - adrian@suse.de
 Thu May 18 12:52:29 CEST 2006 - adrian@suse.de
 
 - update to version 3.3.5
-  Version 3.3 adds support for CHECK constraints, DESC indices, 
-  separate REAL and INTEGER column affinities, a new OS interface 
+  Version 3.3 adds support for CHECK constraints, DESC indices,
+  separate REAL and INTEGER column affinities, a new OS interface
   layer design, and many other changes.
   The file format for version 3.3 has changed slightly. SQLite 3.3
-  will read and write legacy databases created with any prior 
-  version of SQLite 3. But databases created by version 3.3.0 will 
+  will read and write legacy databases created with any prior
+  version of SQLite 3. But databases created by version 3.3.0 will
   not be readable or writable by earlier versions of the SQLite
 
 -------------------------------------------------------------------
@@ -4093,7 +4145,7 @@ Mon Oct 17 09:38:03 CEST 2005 - adrian@suse.de
 -------------------------------------------------------------------
 Tue Aug 30 15:02:55 CEST 2005 - jw@suse.de
 
-- disabled a timing test. This fixes failed builds 
+- disabled a timing test. This fixes failed builds
   on heavy loaded autobuild hosts.
 
 -------------------------------------------------------------------
@@ -4122,7 +4174,7 @@ Thu Apr 21 19:29:21 CEST 2005 - max@suse.de
 -------------------------------------------------------------------
 Wed Apr 20 01:20:42 CEST 2005 - ro@suse.de
 
-- get patch to even apply 
+- get patch to even apply
 
 -------------------------------------------------------------------
 Tue Apr 19 12:05:05 CEST 2005 - max@suse.de
@@ -4237,6 +4289,6 @@ Tue Dec  2 17:08:42 CET 2003 - adrian@suse.de
 
 - initial package of version 2.8.6
 - a number of 64bit fixes
-- some test cases got disabled, because they use an invalid Tcl 
+- some test cases got disabled, because they use an invalid Tcl
   Interface for 64bit
 

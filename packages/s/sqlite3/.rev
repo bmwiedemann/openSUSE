@@ -2171,4 +2171,54 @@ CVE-2020-13871 boo#1172646</comment>
     (check-in 8981033053d69c0a).</comment>
     <requestid>1398213</requestid>
   </revision>
+  <revision rev="181" vrev="1">
+    <srcmd5>a10ed99047a32fae53d321c56e1fc6ec</srcmd5>
+    <version>3.55.0</version>
+    <time>1796919198</time>
+    <user>anag_factory</user>
+    <comment>- Update to 3.55.0:
+  * New SQLITE_LIMIT_CTES limit for DoS protection against
+    hostile SQL inputs
+  * CLI enhancements: new .if/.elseif/.else/.endif conditional
+    execution, capable() feature detection function, enhanced
+    .check command with --any/--not/--regexp options, .safe
+    command for safe mode
+  * Testing improvements: tryeval() and dualrep() SQL functions,
+    -v flag for verbose testing, --runtests option for running
+    *.sql test files, ~10,000 new test lines
+  * JSON improvements: functions accept integers &gt; 64-bit,
+    JSON5 unquoted labels may be keywords
+  * Data integrity: PRAGMA integrity_check detects surplus
+    partial index entries, PRAGMA quick_check detects
+    out-of-order PRIMARY KEYs in WITHOUT ROWID tables
+  * ALTER TABLE RENAME: now updates USING clause columns in
+    self-joins, raises errors for incorrect renames
+  * Performance: tree-tracker join optimization, partial indexes
+    as covering indexes, faster LIKE/GLOB, faster PRAGMA
+    integrity_check, faster MATERIALIZED CTEs
+  * Potentially impactful fixes:
+    - DDL statements now blocked during concurrent table writes
+    - DDL statements blocked during sqlite3_prepare() calls
+    - Defensive mode blocks CREATE INDEX on shadow tables
+    - printf() with #-flag correctly counts &quot;0&quot;/&quot;0x&quot; prefix
+    - SQLITE_LIMIT_EXPR_DEPTH counts nested subqueries and
+      generated column chains
+    - R-Tree extension more precise constraint evaluation
+  * C API: sqlite3_serialize() returns NULL on I/O errors,
+    SQLITE_MAX_MMAP_SIZE default increased to 64 GiB,
+    sqlite3_rsync() improved shell escaping
+  * Code removal: dbdump.c and vtshim.c extensions removed to
+    prevent AI-scanner targeting
+  * Bug fixes for FTS5 secure-delete, printf formatting, and
+    more
+- Remove patches integrated upstream in 3.55.0:
+  * sqlite-3.54.1-CVE-2026-119586-dump-recover-hardening.patch
+  * sqlite-3.54.1-CVE-2026-119586-recover-safe-mode.patch
+  * sqlite-3.54.1-CVE-2026-119586-recover-strip-trailing-sql.patch
+  * sqlite-3.54.1-CVE-2026-119586-safe-mode-hardening.patch
+  * sqlite-3.54.1-fix-fts3corrupt4-test-big-endian.patch
+  * sqlite-3.54.1-fix-shell-import-line-count.patch
+  * sqlite-3.54.1-fix-waliter-test-64k-pages.patch</comment>
+    <requestid>1404355</requestid>
+  </revision>
 </revisionlist>

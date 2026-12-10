@@ -19,12 +19,12 @@
 
 %define _buildshell /bin/bash
 %define oname sqlite
-%define tarversion 3540100
-%define docversion 3540100
+%define tarversion 3550000
+%define docversion 3550000
 %bcond_with icu
 %bcond_without check
 Name:           sqlite3
-Version:        3.54.1
+Version:        3.55.0
 Release:        0
 Summary:        Embeddable SQL Database Engine
 %if 0%{?suse_version} >= 1500
@@ -40,20 +40,6 @@ Source2:        https://www.sqlite.org/2026/sqlite-doc-%{docversion}.zip
 Source99:       %{name}-rpmlintrc
 Patch0:         sqlite-3.6.23-lemon-system-template.patch
 Patch1:         sqlite-3.49.0-fix-lemon-missing-cflags.patch
-# PATCH-FIX-UPSTREAM sqlite-3.54.1-fix-waliter-test-64k-pages.patch -- waliter.test assumes 4KB pages
-Patch2:         sqlite-3.54.1-fix-waliter-test-64k-pages.patch
-# PATCH-FIX-UPSTREAM sqlite-3.54.1-fix-fts3corrupt4-test-big-endian.patch -- obsolete big-endian special case since 1a888ea60be20a80
-Patch3:         sqlite-3.54.1-fix-fts3corrupt4-test-big-endian.patch
-# PATCH-FIX-UPSTREAM sqlite-3.54.1-fix-shell-import-line-count.patch -- 64 bit argument printed with %d, wrong on 32 bit big-endian
-Patch4:         sqlite-3.54.1-fix-shell-import-line-count.patch
-# PATCH-FIX-UPSTREAM sqlite-3.54.1-CVE-2026-119586-recover-strip-trailing-sql.patch CVE-2026-119586 -- .recover must not copy text after the schema SQL statement
-Patch5:         sqlite-3.54.1-CVE-2026-119586-recover-strip-trailing-sql.patch
-# PATCH-FIX-UPSTREAM sqlite-3.54.1-CVE-2026-119586-recover-safe-mode.patch CVE-2026-119586 -- add .safe command and emit it in .recover output
-Patch6:         sqlite-3.54.1-CVE-2026-119586-recover-safe-mode.patch
-# PATCH-FIX-UPSTREAM sqlite-3.54.1-CVE-2026-119586-safe-mode-hardening.patch CVE-2026-119586 -- .safe unregisters file-writing functions on open databases
-Patch7:         sqlite-3.54.1-CVE-2026-119586-safe-mode-hardening.patch
-# PATCH-FIX-UPSTREAM sqlite-3.54.1-CVE-2026-119586-dump-recover-hardening.patch CVE-2026-119586 -- sanitize .dump comments, strip trailing text for all schema types in .recover
-Patch8:         sqlite-3.54.1-CVE-2026-119586-dump-recover-hardening.patch
 BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
@@ -132,7 +118,7 @@ Summary:        Tcl binding for SQLite
 Group:          Development/Libraries/Tcl
 
 %description tcl
-This package contains laguage bindings from the Tcl programming
+This package contains language bindings from the Tcl programming
 language SQLite.
 
 SQLite is a C library that implements an embeddable SQL database
@@ -159,7 +145,7 @@ clone. It uses a different grammar syntax which is designed to reduce
 the number of coding errors. Lemon also uses a more sophisticated
 parsing engine that is faster than yacc and bison and which is both
 reentrant and thread-safe. Furthermore, Lemon implements features
-that can be used to eliminate resource leaks, making is suitable for
+that can be used to eliminate resource leaks, making it suitable for
 use in long-running programs such as graphical user interfaces or
 embedded controllers.
 
