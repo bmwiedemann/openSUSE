@@ -31,7 +31,7 @@
 %define webui_opt OFF
 %endif
 Name:           transmission
-Version:        4.1.4
+Version:        4.1.5
 Release:        0
 Summary:        A BitTorrent client with multiple UIs
 License:        (GPL-2.0-only OR GPL-3.0-only) AND MIT
@@ -43,8 +43,6 @@ Source98:       transmission-user.conf
 Source99:       %{name}.rpmlintrc
 # PATCH-FEATURE-OPENSUSE harden_transmission-daemon.service.patch
 Patch0:         harden_transmission-daemon.service.patch
-# PATCH-FIX-UPSTREAM transmission-qt6.12-QFile.patch -- include QFile in DetailsDialog.cc for Qt 6.12+
-Patch1:         transmission-qt6.12-QFile.patch
 BuildRequires:  alts
 BuildRequires:  cmake
 BuildRequires:  fdupes

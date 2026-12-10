@@ -1,4 +1,52 @@
 -------------------------------------------------------------------
+Tue Dec  8 18:55:20 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 4.1.5:
+  * Security:
+    + Fixed a memory corruption vulnerability in 32-bit builds that a malicious
+      peer could trigger (GHSA-g78f-m68j-jpcj)
+    + Fixed several ways that a malicious peer or crafted network traffic could
+      crash Transmission or make it use excessive memory:
+      - GHSA-qf4r-2hpj-q78p
+      - GHSA-mg49-3ff7-v2jx
+      - GHSA-mqww-q6jr-6r8w
+      - GHSA-64w6-85q6-37g8
+    + Fixed a crash that a malformed RPC request could cause in builds with
+      assertions enabled (GHSA-87jf-vg7p-vwjc)
+    + Updated the bundled miniupnpc from 2.3.3 to 2.3.5 to pick up an upstream
+      security fix
+  * All Platforms:
+    + Fixed a disk write error, such as a full disk or exceeded quota, making
+      other torrents re-download data endlessly until Transmission restarted.
+    + Fixed a possible crash when showing a torrent's peers.
+    + Fixed some torrents, or their saved progress, not carrying over when
+      upgrading from Transmission 3.00
+    + Fixed a rare crash when removing a torrent
+    + Fixed peers that joined from a magnet link being unable to get a
+      torrent's metadata from you after you edited its trackers
+    + Fixed a torrent added from a magnet link taking on a different info hash
+      when its metadata was not in canonical form
+    + Reduced memory use when receiving data from peers
+  * Qt Client:
+    + Fixed a delay of up to 75 seconds before the window appeared when
+      starting the app after a reboot
+    + Fixed the activity filter always resetting to "All" in Qt 5 builds
+  * GTK Client: Fixed a delay of up to 75 seconds before the window appeared
+    when starting the app after a reboot
+  * Web Client:
+    + Fixed a misleading "Connection failed" error when the Add Torrent
+      dialog's destination folder was empty or relative
+    + Error messages for adding and renaming torrents now include the server's
+      reason
+    + Fixed edited labels not showing until the next refresh
+  * transmission-show:
+    + Fixed --scrape reporting every successful scrape as an error
+    + Fixed --scrape sometimes hanging
+    + Fixed a possible crash when listing a torrent's files with --bytes
+  * Everything Else: Fixed building the Qt client with Qt 6.12
+- Drop: transmission-qt6.12-QFile.patch: fixed upstream
+
+-------------------------------------------------------------------
 Tue Dec  1 14:06:11 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Add transmission-qt6.12-QFile.patch: include QFile in DetailsDialog.cc for Qt 6.12+.
