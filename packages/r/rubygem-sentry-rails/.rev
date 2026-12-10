@@ -1,0 +1,17 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>5169967c39b878f29460c24f6e30e207</srcmd5>
+    <version>7.3.0</version>
+    <time>1796919288</time>
+    <user>anag_factory</user>
+    <comment>New package: sentry-rails 7.3.0, the Sentry SDK integration for Rails (MIT).
+
+Requires sentry-ruby ~&gt; 7.3.0, submitted to Factory in request 1404612, and
+railties &gt;= 5.2.0 (Factory has rubygem-railties-8.0).
+
+Made with gem2rpm from the same gem2rpm.yml as rubygem-sentry-ruby: the gem
+ships no tests, hence no %check; development files are removed and duplicate
+lock files hard-linked.</comment>
+    <requestid>1404613</requestid>
+  </revision>
+</revisionlist>
