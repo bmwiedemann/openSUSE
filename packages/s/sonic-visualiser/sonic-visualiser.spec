@@ -1,7 +1,7 @@
 #
 # spec file for package sonic-visualiser
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2016 Tom Mbrt <tom.mbrt@googlemail.com>
 # Copyright (c) 2012 Pascal Bleser <pascal.bleser@opensuse.org>
 # Copyright (c) 2011 Evstifeev Roman <someuniquename@gmail.com>
@@ -22,7 +22,7 @@
 
 #%%define urlcode 2786
 Name:           sonic-visualiser
-Version:        5.2.1
+Version:        5.2.2
 Release:        0
 Summary:        A program for viewing and analysing contents of audio files
 License:        GPL-2.0-or-later
@@ -33,8 +33,6 @@ Source0:        https://github.com/sonic-visualiser/sonic-visualiser/releases/do
 Source1:        %{name}.xml
 # PATCH-FIX-OPENSUSE sonic-visualiser-system-dataquay.patch aloisio@gmx.com -- force use of system libdataquay
 Patch0:         sonic-visualiser-system-dataquay.patch
-Patch1:         sonic-visualiser-fix-atomic-arguments.patch
-Patch2:         sonic-visualiser-svgui-qt6-fix.patch
 BuildRequires:  capnproto
 BuildRequires:  dssi
 BuildRequires:  flac
@@ -131,12 +129,6 @@ With Sonic Visualiser you can:
 %setup -q
 %if 0%{?BUILD_ORIG}
 %patch -P 0 -p1
-%endif
-
-%patch -P 1 -p1
-
-%if 0%{?is_opensuse} && 0%{?suse_version} > 1600
-%patch -P 2 -p1
 %endif
 
 # required with capnproto 0.7.0
