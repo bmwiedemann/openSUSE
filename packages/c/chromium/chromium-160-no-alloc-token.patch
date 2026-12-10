@@ -1,0 +1,10 @@
+--- chromium-160.0.8171.0/build/config/sanitizers/alloc_token.gni	2026/11/29 10:40:25	1.1
++++ chromium-160.0.8171.0/build/config/sanitizers/alloc_token.gni	2026/11/29 10:41:10
+@@ -26,6 +26,7 @@
+       # PartitionAlloc-Everywhere is disabled in these configurations.
+       !is_cronet_build && !is_asan && !is_hwasan && !is_lsan && !is_tsan &&
+       !is_msan && !(is_win && is_debug)
++  use_alloc_token = false
+ }
+ 
+ # PartitionAlloc-Everywhere is disabled in these toolchains, regardless of

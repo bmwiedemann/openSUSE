@@ -1,6 +1,6 @@
---- chromium-148.0.7743.0/v8/src/sandbox/testing.cc	2026/03/25 23:17:45	1.1
-+++ chromium-148.0.7743.0/v8/src/sandbox/testing.cc	2026/03/25 23:19:18
-@@ -1100,9 +1100,9 @@
+--- chromium-159.0.8154.33/v8/src/sandbox/testing.cc	2026/11/27 13:03:13	1.1
++++ chromium-159.0.8154.33/v8/src/sandbox/testing.cc	2026/11/27 13:04:48
+@@ -1125,9 +1125,9 @@
    // We should also uninstall the sanitizer death callback as our crash filter
    // may hand a crash over to sanitizers, which should then not print the
    // sandbox violation message a second time.
@@ -12,17 +12,16 @@
  }
  
  void ForwardToOldHandler(int signal, siginfo_t* info, void* context) {
-@@ -1480,14 +1480,14 @@
+@@ -1490,13 +1490,13 @@
    }
    CHECK(success);
  
 -#ifdef V8_USE_ANY_SANITIZER
 +#ifdef V8_USE_ADDRESS_SANITIZER
-   // We install a sanitizer death callback. For ASan, this will check the flag
-   // set by __asan_on_error to determine if the fault was harmless.
-   //
-   // The crash handler also resets the signal handler as sanitizer may use
-   // `abort()` via `abort_on_error=1` option to signal problems.
+   // We install a sanitizer death callback to report sandbox violations for
+   // sanitizers that don't go through __asan_on_error(), and to reset the signal
+   // handlers as sanitizers may use `abort()` via `abort_on_error=1` option to
+   // signal problems.
    __sanitizer_set_death_callback(&SanitizerFaultHandler);
 -#endif  // V8_USE_ANY_SANITIZER
 +#endif  // V8_USE_ADDRESS_SANITIZER

@@ -71,8 +71,6 @@
 %define llvm_version_long 21.1
 %define llvm_version_long_plus 22.2
 %endif
-# RUST version
-%define rust_version 1.98
 # define rust_target
 %ifarch ppc64le
 %global rust_target powerpc64le-unknown-linux-gnu
@@ -81,11 +79,8 @@
 %endif
 # GCC version
 %define gcc_version 14
-# minimal esbuild version
-%define esbuild_version 0.28.2
 # minimal gn version
 %define gn_version 0.20261113
-%define crubit_version 0.20261030
 # local rollup override to run without binaries
 %define rollup_version 3.29.5
 %if 0%{?suse_version} <= 1699
@@ -141,26 +136,21 @@
 %endif
 # official builds have less debugging and go faster... but we have to shut some things off.
 %global official_build 1
-
+# enable to regenerate libaom config
+%bcond_with regenerate_libaom
+#
 Name:           chromium%{n_suffix}
-Version:        158.0.8127.107
+Version:        159.0.8154.58
 Release:        0
 Summary:        Google's open source browser project
 License:        BSD-3-Clause AND LGPL-2.1-or-later
 URL:            https://www.chromium.org/
 Source0:        https://github.com/chromium-linux-tarballs/chromium-tarballs/releases/download/%{version}/chromium-%{version}-linux.tar.xz
 NoSource:       0
-# https://github.com/evanw/esbuild/archive/refs/tags/v%%{esbuild_version}.tar.gz
-Source1:        esbuild-%{esbuild_version}.tar.gz
-Source2:        esbuild-%{esbuild_version}-vendor.tar.gz
 Source3:        README.openSUSE
 # upstream only contains x86 binary of 4.x, other archs do not work reliably
 # try to use an old version like in debian package
 Source4:        https://registry.npmjs.org/rollup/-/rollup-%{rollup_version}.tgz
-# properly build a typescript-go instead of using an arbitrary intree binary
-Source5:        TypeScript-7.0.2.tar.gz
-Source6:        TypeScript-7.0.2-vendor.tar.gz
-Source8:        crubit.tar.xz
 # Toolchain definitions
 Source30:       master_preferences
 Source104:      chromium-symbolic.svg
@@ -228,6 +218,9 @@ Patch420:       chromium-158-more_rust_libs.patch
 Patch421:       chromium-158-GetNextColor.patch
 Patch422:       chromium-158-rustfmt_path.patch
 Patch423:       chromium-158-value_counter_distinct_count.patch
+Patch424:       chromium-159-no-openh264rs.patch
+Patch425:       chromium-159-no-typefunchashpointersplit.patch
+Patch426:       chromium-160-no_gtk_search_path.patch
 # conditionally applied patches ppc64le only
 # where applicable patch numbers from fedora specfile + 100
 Patch452:       ppc-fedora-memory-allocator-dcheck-assert-fix.patch
@@ -295,7 +288,6 @@ Patch551:       ppc-debian-0003-third_party-ffmpeg-Add-ppc64-generated-config.pa
 Patch552:       ppc-libvpx-add-missing-prototype.patch
 # help for dawn
 Patch553:       ppc-dawn-add-ppc64.patch
-Patch554:       ppc-fedora-0002-Add-pregenerated-config-for-libaom-on-ppc64.patch
 # conditionally applied patches
 # patch where libxml < 2.12
 Patch1010:      chromium-124-system-libxml.patch
@@ -308,8 +300,7 @@ Patch1041:      gtk-414-2.patch
 Patch1050:      chromium-140-old-flac.patch
 # only in ffmpeg avutil >= 60.31
 Patch1051:      chromium-150-ffmpeg_no_agtm.patch
-Patch1052:      chromium-162dc276a85b4f7d353adbe312d05d8e7a4c28e3.patch
-Patch1053:      chromium-e0f704daa316a959feb165460602f4ed982e718f.patch
+Patch1052:      chromium-156-system-ffmpeg-api.patch
 # error:  [44980s] ../components/enterprise/client_certificates/core/private_key_factory.cc:126:14: error: expression is not assignable
 Patch1064:       chromium-146-keyfactory.patch
 # error with llvm < 23
@@ -318,6 +309,8 @@ Patch1066:       chromium-146-ignore-for-ubsan.patch
 Patch1068:       chromium-148-only_address_sanitizer.patch
 Patch1071:       chromium-150-raw-ref-map-find.patch
 Patch1074:       chromium-152-no-lifetime-checks.patch 
+Patch1075:       chromium-159-llvm21-blink_all_of.patch
+Patch1076:       chromium-160-no-alloc-token.patch
 Patch1080:       rollup.patch
 # check how much of this we still need
 Patch1099:       chromium-155-older-clang-bindings.patch
@@ -444,10 +437,13 @@ BuildRequires:  pkgconfig(xshmfence)
 BuildRequires:  pkgconfig(xt)
 BuildRequires:  pkgconfig(xtst)
 # BEG add rust BR
-BuildRequires:  cargo%{rust_version}
-BuildRequires:  rust%{rust_version}
-# using crubit with a bundled rust sysroot
-BuildRequires:  crubit
+BuildRequires:  chromium-builddeps-esbuild0.28.2
+BuildRequires:  chromium-builddeps-typescript7.0.2
+BuildRequires:  chromium-builddeps-crubit-20261030
+BuildRequires:  chromium-builddeps-rust1.100
+%if 0%{?suse_version} < 1600
+BuildRequires:  chromium-builddeps-ninja1.13.2
+%endif
 # END add rust BR
 BuildRequires:  rust-bindgen >= 0.72
 Requires:       xdg-utils
@@ -542,18 +538,23 @@ BuildRequires:  (libc++.so >= %{llvm_version_long} with libc++.so < %{llvm_versi
 BuildRequires:  (libc++1 >= %{llvm_version_long} with libc++1 < %{llvm_version_long_plus})
 BuildRequires:  (libc++abi.so >= %{llvm_version_long} with libc++abi.so < %{llvm_version_long_plus})
 BuildRequires:  (libc++abi1 >= %{llvm_version_long} with libc++abi1 < %{llvm_version_long_plus})
+%if %{with regenerate_libaom}
+BuildRequires:  libstdc++6-devel-gcc%{gcc_version}
+BuildRequires:  libstdc++-devel
+BuildRequires:  gcc
+BuildRequires:  gcc-c++
+%else
 #!BuildIgnore:  libstdc++6-devel-gcc%{gcc_version}
 #!BuildIgnore:  libstdc++-devel
+#!BuildIgnore:  gcc
+#!BuildIgnore:  gcc-c++
+%endif
+
 #!BuildIgnore:  gcc13-c++
 #!BuildIgnore:  gcc%{gcc_version}-c++
-#!BuildIgnore:  gcc-c++
 %endif
 BuildRequires:  lld%{llvm_version}
 BuildRequires:  llvm%{llvm_version}
-#ifnarch ppc64le
-#needed if regenerating libaom config
-#!BuildIgnore:  gcc
-#endif
 %else
 # gcc case
 BuildRequires:  binutils-gold
@@ -610,8 +611,7 @@ WebDriver is an open source tool for automated testing of webapps across many br
 
 # GetAgtmSideData is only in libavutil >= 60.31, ffmpeg > 8.1
 %if %{with system_ffmpeg}
-%patch -p1 -R -P 1053
-%patch -p1 -R -P 1052
+%patch -p1 -P 1052
 %patch -p1 -P 1051
 %endif
 
@@ -623,6 +623,8 @@ if [[ $(echo ${clang_version} | cut -d. -f1) -lt 23 ]]; then
 %patch -p1 -P 1068
 %patch -p1 -P 1071
 %patch -p1 -P 1074
+%patch -p1 -P 1075
+%patch -p1 -P 1076
 fi
 
 ## ROLLUP_HACK
@@ -634,7 +636,7 @@ tar xf %{SOURCE4} && mv package third_party/node/node_modules/rollup
 %patch -p1 -P 1080
 
 # re-enabled if patch is outdated to regenerate in build environment
-%ifarch ppc64le_disabled
+%if %{with regenerate_libaom}
 pushd third_party/libaom
 git init
 git config --global user.email "build@host"
@@ -656,13 +658,12 @@ popd
 %endif
 
 pushd third_party
-tar xf %{SOURCE8}
-#rm -rf crubit
-#mv crubit-%{crubit_version} crubit
+rm -rf crubit
+cp -av /usr/lib64/chromium-build/crubit .
 mkdir crubit/bin
 mkdir crubit/lib
-cp -a /usr/lib64/crubit/bin/cc_bindings_from_rs crubit/bin/cc_bindings_from_rs
-cp -a /usr/lib64/crubit/lib/* crubit/lib/
+cp -a /usr/lib64/chromium-build/bin/cc_bindings_from_rs crubit/bin/cc_bindings_from_rs
+cp -a /usr/lib64/chromium-build/lib/* crubit/lib/
 popd
 
 # Ensure GN does not fail if libprofiler_builtins was not built
@@ -678,7 +679,7 @@ cp -av third_party/llvm-libclang/bindings/python/clang python-clang
 
 
 %build
-%define rust_toolchain_base /usr/lib64/crubit/rust-sysroot
+%define rust_toolchain_base /usr/lib64/chromium-build/rust-sysroot
 
 ccache -o compression=true
 ccache -o compression_level=3
@@ -692,32 +693,12 @@ ccache --zero-stats
 ccache --show-stats
 
 # esbuild
-rm third_party/devtools-frontend/src/third_party/esbuild/esbuild
-tar -xf %{SOURCE1}
-tar -xf %{SOURCE2}
-ln -sf esbuild-%{esbuild_version} esbuild
-pushd esbuild
-gflags="-mod=vendor"
-%if 0%{?suse_version} >= 1600
-gflags+=" -buildvcs=false"
-%endif
-GO_FLAGS="${gflags}" make
-cp -a esbuild ../third_party/devtools-frontend/src/third_party/esbuild/esbuild
-popd
+rm -f third_party/devtools-frontend/src/third_party/esbuild/esbuild
+cp -a /usr/lib64/chromium-build/esbuild/esbuild third_party/devtools-frontend/src/third_party/esbuild/esbuild
 
 # drop in tree binaries
 rm -f third_party/typescript/linux-amd64/src/lib/tsc{,.sig}
-tar -xf %{SOURCE5}
-pushd TypeScript-*/tsc
-tar -xf %{SOURCE6}
-# apply the local patch .. sigh
-pushd internal/bundled/libs
-patch -p2 < ../../../../../third_party/typescript/linux-amd64/3pp/patches/typescript_native_preview.patch
-popd
-%{goprep} github.com/microsoft/typescript-go
-%{gobuild} -mod=vendor ./cmd/tsgo
-popd
-cp -a $RPM_BUILD_DIR/go/bin/tsgo third_party/typescript/linux-amd64/src/lib/tsc
+cp -a /usr/lib64/chromium-build/typescript/tsgo third_party/typescript/linux-amd64/src/lib/tsc
 
 # Fix the path to nodejs binary
 mkdir -p third_party/node/linux/node-linux-x64/bin
@@ -766,7 +747,9 @@ cp %{SOURCE106} chrome/installer/linux/common/wrapper
 
 # from our Fedora friends
 export RUSTC_BOOTSTRAP=1
-rustc_version="$(rustc --version | cut -d' ' -f2)"
+RUST_LIBS=%{rust_toolchain_base}/lib
+RUSTC=%{rust_toolchain_base}/bin/rustc
+rustc_version="$(LD_LIBRARY_PATH=$RUST_LIBS $RUSTC --version | cut -d' ' -f2)"
 clang_version="$(clang-%{llvm_version} --version | sed -n 's/clang version //p')"
 if [[ $(echo ${clang_version} | cut -d. -f1) -ge 16 ]]; then
   clang_version="$(echo ${clang_version} | cut -d. -f1)"
@@ -802,7 +785,7 @@ keeplibs=(
     third_party/angle
     third_party/angle/src/common/third_party/xxhash
     third_party/angle/src/third_party/ceval
-    third_party/angle/src/third_party/libXNVCtrl
+    third_party/angle/src/third_party/libxnvctrl
     third_party/angle/src/third_party/volk
     third_party/anonymous_tokens
     third_party/apple_apsl
@@ -867,7 +850,6 @@ keeplibs=(
     third_party/devtools-frontend/src/front_end/third_party/wasmparser
     third_party/devtools-frontend/src/node_modules/fast-glob
     third_party/devtools-frontend/src/third_party
-    third_party/dom_distiller_js
     third_party/dragonbox
     third_party/eigen3
     third_party/emoji-segmenter
@@ -902,7 +884,6 @@ keeplibs=(
     third_party/libaddressinput
     third_party/libaom
     third_party/libaom/source/libaom/third_party/fastfeat
-    third_party/libaom/source/libaom/third_party/vector
     third_party/libaom/source/libaom/third_party/x86inc
     third_party/libc++
     third_party/libgav1
@@ -970,6 +951,7 @@ keeplibs=(
     third_party/rnnoise
     third_party/rust
     third_party/ruy
+    third_party/safeint
     third_party/s2cellid
     third_party/search_engines_data
     third_party/securemessage
@@ -1363,13 +1345,19 @@ myconf_gn+=" strip_binary_path=\"/usr/bin/llvm-strip-%{llvm_version}\""
 myconf_gn+=" objcopy_binary_path=\"/usr/bin/llvm-objcopy-%{llvm_version}\""
 myconf_gn+=" rust_crubit_root=\"$PWD/third_party/crubit\""
 
+# Fix FTBFS : "ERROR Input to target not generated by a dependency.
+# disable gn strict include checking
+if ! grep -q '^check_includes_strict' build/config/BUILDCONFIG.gn ; then
+  sed -i '1i # Disable gn strict include checking (default since gn 5262954)\ncheck_includes_strict = false\n' build/config/BUILDCONFIG.gn
+fi
+
 # GN does not support passing cflags:
 #  https://bugs.chromium.org/p/chromium/issues/detail?id=642016
 gn gen --args="${myconf_gn}" %{outputdir}
 
 %if 0%{?suse_version} < 1600
 # override with updated ninja from crubit package
-export PATH="/usr/lib64/crubit/ninja:$PATH"
+export PATH="/usr/lib64/chromium-build/ninja:$PATH"
 %endif
 
 ninja -v %{?_smp_mflags} -C %{outputdir} \

@@ -1,20 +1,20 @@
-Index: chromium-147.0.7727.3/media/base/media_switches.h
+Index: chromium-159.0.8154.33/media/base/media_switches.h
 ===================================================================
---- chromium-147.0.7727.3.orig/media/base/media_switches.h
-+++ chromium-147.0.7727.3/media/base/media_switches.h
-@@ -294,6 +294,7 @@
- MEDIA_EXPORT BASE_DECLARE_FEATURE(kUseSharedImageUsageForVideoFrameCopy);
+--- chromium-159.0.8154.33.orig/media/base/media_switches.h
++++ chromium-159.0.8154.33/media/base/media_switches.h
+@@ -293,6 +293,7 @@ MEDIA_EXPORT BASE_DECLARE_FEATURE(kUseFa
+ MEDIA_EXPORT BASE_DECLARE_FEATURE(kUseSequencedTaskRunnerForMediaService);
  MEDIA_EXPORT BASE_DECLARE_FEATURE(kUseTaskRunnerForMojoAudioDecoderService);
  MEDIA_EXPORT BASE_DECLARE_FEATURE(kUseWindowBoundsForPip);
 +MEDIA_EXPORT BASE_DECLARE_FEATURE(kFFmpegAllowLists);
  MEDIA_EXPORT BASE_DECLARE_FEATURE(kVaapiEarlyPPSParsingForCENCv1);
  MEDIA_EXPORT BASE_DECLARE_FEATURE(kVaapiLowPowerEncoderGen9x);
  MEDIA_EXPORT BASE_DECLARE_FEATURE(kVaapiOnNvidiaGPUs);
-Index: chromium-147.0.7727.3/media/base/media_switches.cc
+Index: chromium-159.0.8154.33/media/base/media_switches.cc
 ===================================================================
---- chromium-147.0.7727.3.orig/media/base/media_switches.cc
-+++ chromium-147.0.7727.3/media/base/media_switches.cc
-@@ -1891,6 +1891,11 @@
+--- chromium-159.0.8154.33.orig/media/base/media_switches.cc
++++ chromium-159.0.8154.33/media/base/media_switches.cc
+@@ -1920,6 +1920,11 @@ bool IsRestrictOwnAudioSupported() {
  #endif
  }
  
@@ -26,11 +26,11 @@ Index: chromium-147.0.7727.3/media/base/media_switches.cc
  bool IsSystemEchoCancellationEnforced() {
  #if (BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN))
    return base::FeatureList::IsEnabled(kEnforceSystemEchoCancellation);
-Index: chromium-147.0.7727.3/media/ffmpeg/ffmpeg_common.cc
+Index: chromium-159.0.8154.33/media/ffmpeg/ffmpeg_common.cc
 ===================================================================
---- chromium-147.0.7727.3.orig/media/ffmpeg/ffmpeg_common.cc
-+++ chromium-147.0.7727.3/media/ffmpeg/ffmpeg_common.cc
-@@ -19,6 +19,7 @@
+--- chromium-159.0.8154.33.orig/media/ffmpeg/ffmpeg_common.cc
++++ chromium-159.0.8154.33/media/ffmpeg/ffmpeg_common.cc
+@@ -18,6 +18,7 @@
  #include "media/base/decoder_buffer.h"
  #include "media/base/encryption_scheme.h"
  #include "media/base/limits.h"
@@ -38,7 +38,7 @@ Index: chromium-147.0.7727.3/media/ffmpeg/ffmpeg_common.cc
  #include "media/base/media_util.h"
  #include "media/base/supported_types.h"
  #include "media/base/video_aspect_ratio.h"
-@@ -78,7 +79,8 @@ const char* GetAllowedVideoDecoders() {
+@@ -74,7 +75,8 @@ const char* GetAllowedVideoDecoders() {
  void ApplyCodecContextSecuritySettings(AVCodecContext* codec_context) {
    // Future versions of ffmpeg may copy the allow list from the format
    // context.
@@ -48,11 +48,11 @@ Index: chromium-147.0.7727.3/media/ffmpeg/ffmpeg_common.cc
      // Note: FFmpeg will try to free this string, so we must duplicate it.
      codec_context->codec_whitelist =
          av_strdup(codec_context->codec_type == AVMEDIA_TYPE_AUDIO
-Index: chromium-147.0.7727.3/media/filters/ffmpeg_glue.cc
+Index: chromium-159.0.8154.33/media/filters/ffmpeg_glue.cc
 ===================================================================
---- chromium-147.0.7727.3.orig/media/filters/ffmpeg_glue.cc
-+++ chromium-147.0.7727.3/media/filters/ffmpeg_glue.cc
-@@ -138,8 +138,10 @@
+--- chromium-159.0.8154.33.orig/media/filters/ffmpeg_glue.cc
++++ chromium-159.0.8154.33/media/filters/ffmpeg_glue.cc
+@@ -138,8 +138,10 @@ FFmpegGlue::FFmpegGlue(FFmpegURLProtocol
    // memory usage.
    //
    // Note: FFmpeg will try to free these strings, so we must duplicate them.

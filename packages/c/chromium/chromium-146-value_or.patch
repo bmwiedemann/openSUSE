@@ -1,8 +1,8 @@
-Index: chromium-152.0.7977.8/ui/gfx/paint_vector_icon.cc
+Index: chromium-159.0.8154.33/ui/gfx/paint_vector_icon.cc
 ===================================================================
---- chromium-152.0.7977.8.orig/ui/gfx/paint_vector_icon.cc
-+++ chromium-152.0.7977.8/ui/gfx/paint_vector_icon.cc
-@@ -235,7 +235,7 @@ void PaintPath(Canvas* canvas,
+--- chromium-159.0.8154.33.orig/ui/gfx/paint_vector_icon.cc
++++ chromium-159.0.8154.33/ui/gfx/paint_vector_icon.cc
+@@ -236,7 +236,7 @@ void PaintPath(Canvas* canvas,
          break;
  
        case H_LINE_TO: {
@@ -11,7 +11,7 @@ Index: chromium-152.0.7977.8/ui/gfx/paint_vector_icon.cc
          path.lineTo(arg(0), last_point.fY);
          break;
        }
-@@ -245,7 +245,7 @@ void PaintPath(Canvas* canvas,
+@@ -246,7 +246,7 @@ void PaintPath(Canvas* canvas,
          break;
  
        case V_LINE_TO: {
@@ -20,7 +20,7 @@ Index: chromium-152.0.7977.8/ui/gfx/paint_vector_icon.cc
          path.lineTo(last_point.fX, arg(0));
          break;
        }
-@@ -273,7 +273,7 @@ void PaintPath(Canvas* canvas,
+@@ -274,7 +274,7 @@ void PaintPath(Canvas* canvas,
          // details.
          // Note that |x1| and |y1| will correspond to the sole control point if
          // calculating a quadratic curve.
@@ -29,11 +29,11 @@ Index: chromium-152.0.7977.8/ui/gfx/paint_vector_icon.cc
          SkScalar delta_x = 0;
          SkScalar delta_y = 0;
          if (IsCommandTypeCurve(previous_command_type)) {
-Index: chromium-152.0.7977.8/components/autofill/core/browser/payments/full_card_request.cc
+Index: chromium-159.0.8154.33/components/autofill/core/browser/payments/full_card_request.cc
 ===================================================================
---- chromium-152.0.7977.8.orig/components/autofill/core/browser/payments/full_card_request.cc
-+++ chromium-152.0.7977.8/components/autofill/core/browser/payments/full_card_request.cc
-@@ -132,7 +132,7 @@ void FullCardRequest::GetFullCardImpl(
+--- chromium-159.0.8154.33.orig/components/autofill/core/browser/payments/full_card_request.cc
++++ chromium-159.0.8154.33/components/autofill/core/browser/payments/full_card_request.cc
+@@ -135,7 +135,7 @@ void FullCardRequest::GetFullCardImpl(
    request_->card = std::move(card);
    request_->last_committed_primary_main_frame_origin =
        last_committed_primary_main_frame_origin;
@@ -41,12 +41,12 @@ Index: chromium-152.0.7977.8/components/autofill/core/browser/payments/full_card
 +  request_->context_token = std::move(context_token).value_or(std::string{});
    request_->selected_challenge_option = std::move(selected_challenge_option);
  
-   should_unmask_card_ = request_->card.masked() ||
-Index: chromium-152.0.7977.8/chrome/browser/net/profile_network_context_service.cc
+   GetPaymentsNetworkInterface()->Prepare();
+Index: chromium-159.0.8154.33/chrome/browser/net/profile_network_context_service.cc
 ===================================================================
---- chromium-152.0.7977.8.orig/chrome/browser/net/profile_network_context_service.cc
-+++ chromium-152.0.7977.8/chrome/browser/net/profile_network_context_service.cc
-@@ -1331,7 +1331,7 @@ std::vector<uint8_t>
+--- chromium-159.0.8154.33.orig/chrome/browser/net/profile_network_context_service.cc
++++ chromium-159.0.8154.33/chrome/browser/net/profile_network_context_service.cc
+@@ -1327,7 +1327,7 @@ std::vector<uint8_t>
  ProfileNetworkContextService::GetEncryptedCachePrimaryKey() {
    std::string encoded_encrypted_primary_key = profile_->GetPrefs()->GetString(
        enterprise_connectors::kEncryptedCachePrimaryKey);
@@ -55,11 +55,11 @@ Index: chromium-152.0.7977.8/chrome/browser/net/profile_network_context_service.
  }
  
  #endif  // BUILDFLAG(ENTERPRISE_CACHE_ENCRYPTION)
-Index: chromium-152.0.7977.8/content/browser/service_worker/service_worker_version.cc
+Index: chromium-159.0.8154.33/content/browser/service_worker/service_worker_version.cc
 ===================================================================
---- chromium-152.0.7977.8.orig/content/browser/service_worker/service_worker_version.cc
-+++ chromium-152.0.7977.8/content/browser/service_worker/service_worker_version.cc
-@@ -866,7 +866,7 @@ bool ServiceWorkerVersion::FinishRequest
+--- chromium-159.0.8154.33.orig/content/browser/service_worker/service_worker_version.cc
++++ chromium-159.0.8154.33/content/browser/service_worker/service_worker_version.cc
+@@ -882,7 +882,7 @@ bool ServiceWorkerVersion::FinishRequest
      }
    } else {
      // Equivalent to the previous, non-optional iterator behavior. Maybe unsafe.
@@ -68,11 +68,11 @@ Index: chromium-152.0.7977.8/content/browser/service_worker/service_worker_versi
    }
    inflight_requests_.Remove(request_id);
    // TODO(crbug.com/40864997): remove the following DCHECK when the cause
-Index: chromium-152.0.7977.8/gpu/command_buffer/service/raster_decoder.cc
+Index: chromium-159.0.8154.33/gpu/command_buffer/service/raster_decoder.cc
 ===================================================================
---- chromium-152.0.7977.8.orig/gpu/command_buffer/service/raster_decoder.cc
-+++ chromium-152.0.7977.8/gpu/command_buffer/service/raster_decoder.cc
-@@ -2973,7 +2973,7 @@ void RasterDecoderImpl::DoRasterCHROMIUM
+--- chromium-159.0.8154.33.orig/gpu/command_buffer/service/raster_decoder.cc
++++ chromium-159.0.8154.33/gpu/command_buffer/service/raster_decoder.cc
+@@ -2871,7 +2871,7 @@ void RasterDecoderImpl::DoRasterCHROMIUM
  
    auto paint_buffer_opt = GetSharedMemoryAsSpan<volatile uint8_t>(
        raster_shm_id, raster_shm_offset, raster_shm_size);
@@ -81,7 +81,7 @@ Index: chromium-152.0.7977.8/gpu/command_buffer/service/raster_decoder.cc
      LOCAL_SET_GL_ERROR(GL_INVALID_VALUE, "glRasterCHROMIUM",
                         "Can not read paint buffer.");
      return;
-@@ -3018,7 +3018,7 @@ void RasterDecoderImpl::DoRasterCHROMIUM
+@@ -2908,7 +2908,7 @@ void RasterDecoderImpl::DoRasterCHROMIUM
      // Deserialize fonts before raster.
      auto font_buffer_opt = GetSharedMemoryAsSpan<volatile uint8_t>(
          font_shm_id, font_shm_offset, font_shm_size);
@@ -90,10 +90,10 @@ Index: chromium-152.0.7977.8/gpu/command_buffer/service/raster_decoder.cc
        LOCAL_SET_GL_ERROR(GL_INVALID_VALUE, "glRasterCHROMIUM",
                           "Can not read font buffer.");
        return;
-Index: chromium-152.0.7977.8/components/signin/public/base/hybrid_encryption_key.cc
+Index: chromium-159.0.8154.33/components/signin/public/base/hybrid_encryption_key.cc
 ===================================================================
---- chromium-152.0.7977.8.orig/components/signin/public/base/hybrid_encryption_key.cc
-+++ chromium-152.0.7977.8/components/signin/public/base/hybrid_encryption_key.cc
+--- chromium-159.0.8154.33.orig/components/signin/public/base/hybrid_encryption_key.cc
++++ chromium-159.0.8154.33/components/signin/public/base/hybrid_encryption_key.cc
 @@ -73,7 +73,7 @@ std::vector<uint8_t> HybridEncryptionKey
        crypto::keypair::PublicKey::FromPrivateKey(private_key_);
    auto result =

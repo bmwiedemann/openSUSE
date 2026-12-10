@@ -16,16 +16,18 @@
        "-Adead_code",
 --- chromium-158.0.8127.88/build/rust/rust_bindgen_generator.gni	2026/11/25 16:15:57	1.1
 +++ chromium-158.0.8127.88/build/rust/rust_bindgen_generator.gni	2026/11/25 16:21:52
-@@ -13,24 +13,10 @@
+@@ -12,25 +12,11 @@
+   _bindgen_path = "${_bindgen_path}.exe"
  }
  
- _rustfmt_path = "${rust_bindgen_root}/bin/rustfmt"
+-_rustfmt_path = "${rust_bindgen_root}/bin/rustfmt"
 -if (!use_chromium_rust_toolchain &&
 -    (host_cpu == "ppc64" || host_cpu == "s390x")) {
 -  _rustfmt_path = rust_sysroot_absolute + "/bin/rustfmt"
 -} else if (host_os == "win") {
 -  _rustfmt_path = "${_rustfmt_path}.exe"
 -}
++_rustfmt_path = "${rust_sysroot_absolute}/bin/rustfmt"
  
  # On Windows, the libclang.dll is beside the bindgen.exe, otherwise it is in
  # ../lib.

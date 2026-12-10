@@ -1,15 +1,15 @@
-commit df377ebd3f03a28d30672c7154e5c2f34f30d0f3
+commit 600c5777e17c37883f7a81304ccfeb6f44c93733
 Author: OBS build <build@host>
-Date:   Thu Sep 24 06:46:20 2026 +0000
+Date:   Tue Dec 1 11:22:29 2026 +0000
 
     initial
 
-diff --git a/third_party/libaom/source/config/linux/ppc64/config/aom_config.asm b/third_party/libaom/source/config/linux/ppc64/config/aom_config.asm
+diff --git a/third_party/libaom/source/config/linux/ppc64/config/aom_config.asm b/source/config/linux/ppc64/config/aom_config.asm
 new file mode 100644
-index 0000000..08126c1
+index 0000000..72ac629
 --- /dev/null
 +++ b/third_party/libaom/source/config/linux/ppc64/config/aom_config.asm
-@@ -0,0 +1,100 @@
+@@ -0,0 +1,103 @@
 +;
 +; Copyright (c) 2017, Alliance for Open Media. All rights reserved.
 +;
@@ -24,6 +24,7 @@ index 0000000..08126c1
 +AOM_ARCH_ARM equ 0
 +AOM_ARCH_PPC equ 1
 +AOM_ARCH_RISCV equ 0
++AOM_ARCH_WASM equ 0
 +AOM_ARCH_X86 equ 0
 +AOM_ARCH_X86_64 equ 0
 +CONFIG_ACCOUNTING equ 0
@@ -98,6 +99,7 @@ index 0000000..08126c1
 +HAVE_PTHREAD_H equ 1
 +HAVE_PTHREAD_SETNAME_NP equ 1
 +HAVE_RVV equ 0
++HAVE_SIMD128 equ 0
 +HAVE_SSE equ 0
 +HAVE_SSE2 equ 0
 +HAVE_SSE3 equ 0
@@ -109,8 +111,9 @@ index 0000000..08126c1
 +HAVE_UNISTD_H equ 1
 +HAVE_VSX equ 1
 +HAVE_WXWIDGETS equ 0
++HAVE_X86_ASM equ 0
 +STATIC_LINK_JXL equ 0
-diff --git a/third_party/libaom/source/config/linux/ppc64/config/aom_config.c b/third_party/libaom/source/config/linux/ppc64/config/aom_config.c
+diff --git a/third_party/libaom/source/config/linux/ppc64/config/aom_config.c b/source/config/linux/ppc64/config/aom_config.c
 new file mode 100644
 index 0000000..e53cf65
 --- /dev/null
@@ -127,14 +130,14 @@ index 0000000..e53cf65
 + * PATENTS file, you can obtain it at www.aomedia.org/license/patent.
 + */
 +#include "aom/aom_codec.h"
-+static const char* const cfg = "cmake ../source/libaom -G \"Unix Makefiles\" -DCMAKE_TOOLCHAIN_FILE=\"../source/libaom/cmake/toolchains/ppc-linux-gcc.cmake\" -DCONFIG_AV1_DECODER=0 -DCONFIG_AV1_ENCODER=1 -DCONFIG_AV1_HIGHBITDEPTH=0 -DCONFIG_AV1_TEMPORAL_DENOISING=0 -DCONFIG_QUANT_MATRIX=0 -DCONFIG_REALTIME_ONLY=1 -DCONFIG_DENOISE=0 -DCONFIG_SIZE_LIMIT=1 -DDECODE_HEIGHT_LIMIT=16384 -DDECODE_WIDTH_LIMIT=16384";
++static const char* const cfg = "cmake ../third_party/libaom/source/libaom -G \"Unix Makefiles\" -DCMAKE_TOOLCHAIN_FILE=\"../source/libaom/cmake/toolchains/ppc-linux-gcc.cmake\" -DCONFIG_AV1_DECODER=0 -DCONFIG_AV1_ENCODER=1 -DCONFIG_AV1_HIGHBITDEPTH=0 -DCONFIG_AV1_TEMPORAL_DENOISING=0 -DCONFIG_QUANT_MATRIX=0 -DCONFIG_REALTIME_ONLY=1 -DCONFIG_DENOISE=0 -DCONFIG_SIZE_LIMIT=1 -DDECODE_HEIGHT_LIMIT=16384 -DDECODE_WIDTH_LIMIT=16384";
 +const char *aom_codec_build_config(void) {return cfg;}
-diff --git a/third_party/libaom/source/config/linux/ppc64/config/aom_config.h b/third_party/libaom/source/config/linux/ppc64/config/aom_config.h
+diff --git a/third_party/libaom/source/config/linux/ppc64/config/aom_config.h b/source/config/linux/ppc64/config/aom_config.h
 new file mode 100644
-index 0000000..9a89f28
+index 0000000..7250433
 --- /dev/null
 +++ b/third_party/libaom/source/config/linux/ppc64/config/aom_config.h
-@@ -0,0 +1,103 @@
+@@ -0,0 +1,106 @@
 +/*
 + * Copyright (c) 2017, Alliance for Open Media. All rights reserved.
 + *
@@ -151,6 +154,7 @@ index 0000000..9a89f28
 +#define AOM_ARCH_ARM 0
 +#define AOM_ARCH_PPC 1
 +#define AOM_ARCH_RISCV 0
++#define AOM_ARCH_WASM 0
 +#define AOM_ARCH_X86 0
 +#define AOM_ARCH_X86_64 0
 +#define CONFIG_ACCOUNTING 0
@@ -225,6 +229,7 @@ index 0000000..9a89f28
 +#define HAVE_PTHREAD_H 1
 +#define HAVE_PTHREAD_SETNAME_NP 1
 +#define HAVE_RVV 0
++#define HAVE_SIMD128 0
 +#define HAVE_SSE 0
 +#define HAVE_SSE2 0
 +#define HAVE_SSE3 0
@@ -236,9 +241,10 @@ index 0000000..9a89f28
 +#define HAVE_UNISTD_H 1
 +#define HAVE_VSX 1
 +#define HAVE_WXWIDGETS 0
++#define HAVE_X86_ASM 0
 +#define STATIC_LINK_JXL 0
 +#endif  // AOM_CONFIG_H_
-diff --git a/third_party/libaom/source/config/linux/ppc64/config/aom_dsp_rtcd.h b/third_party/libaom/source/config/linux/ppc64/config/aom_dsp_rtcd.h
+diff --git a/third_party/libaom/source/config/linux/ppc64/config/aom_dsp_rtcd.h b/source/config/linux/ppc64/config/aom_dsp_rtcd.h
 new file mode 100644
 index 0000000..900c534
 --- /dev/null
@@ -1424,7 +1430,7 @@ index 0000000..900c534
 +#endif
 +
 +#endif  // AOM_DSP_RTCD_H_
-diff --git a/third_party/libaom/source/config/linux/ppc64/config/aom_scale_rtcd.h b/third_party/libaom/source/config/linux/ppc64/config/aom_scale_rtcd.h
+diff --git a/third_party/libaom/source/config/linux/ppc64/config/aom_scale_rtcd.h b/source/config/linux/ppc64/config/aom_scale_rtcd.h
 new file mode 100644
 index 0000000..a3dbd73
 --- /dev/null
@@ -1518,12 +1524,12 @@ index 0000000..a3dbd73
 +#endif
 +
 +#endif  // AOM_SCALE_RTCD_H_
-diff --git a/third_party/libaom/source/config/linux/ppc64/config/av1_rtcd.h b/third_party/libaom/source/config/linux/ppc64/config/av1_rtcd.h
+diff --git a/third_party/libaom/source/config/linux/ppc64/config/av1_rtcd.h b/source/config/linux/ppc64/config/av1_rtcd.h
 new file mode 100644
-index 0000000..86b67bd
+index 0000000..e7b64e9
 --- /dev/null
 +++ b/third_party/libaom/source/config/linux/ppc64/config/av1_rtcd.h
-@@ -0,0 +1,405 @@
+@@ -0,0 +1,426 @@
 +/*
 + * Copyright (c) 2017, Alliance for Open Media. All rights reserved.
 + *
@@ -1633,17 +1639,29 @@ index 0000000..86b67bd
 +int64_t av1_block_error_lp_c(const int16_t *coeff, const int16_t *dqcoeff, intptr_t block_size);
 +#define av1_block_error_lp av1_block_error_lp_c
 +
++int64_t av1_block_error_qm_c(const tran_low_t *coeff, const tran_low_t *dqcoeff, intptr_t block_size, const qm_val_t *qmatrix, const int16_t *scan, int64_t *ssz, int bd);
++#define av1_block_error_qm av1_block_error_qm_c
++
 +void av1_build_compound_diffwtd_mask_c(uint8_t *mask, DIFFWTD_MASK_TYPE mask_type, const uint8_t *src0, int src0_stride, const uint8_t *src1, int src1_stride, int h, int w);
 +#define av1_build_compound_diffwtd_mask av1_build_compound_diffwtd_mask_c
 +
 +void av1_build_compound_diffwtd_mask_d16_c(uint8_t *mask, DIFFWTD_MASK_TYPE mask_type, const CONV_BUF_TYPE *src0, int src0_stride, const CONV_BUF_TYPE *src1, int src1_stride, int h, int w, ConvolveParams *conv_params, int bd);
 +#define av1_build_compound_diffwtd_mask_d16 av1_build_compound_diffwtd_mask_d16_c
 +
++void av1_calc_centroids_dim1_c(const int16_t *data, int16_t *centroids, const uint8_t *indices, int n, int k);
++#define av1_calc_centroids_dim1 av1_calc_centroids_dim1_c
++
++void av1_calc_centroids_dim2_c(const int16_t *data, int16_t *centroids, const uint8_t *indices, int n, int k);
++#define av1_calc_centroids_dim2 av1_calc_centroids_dim2_c
++
 +void av1_calc_indices_dim1_c(const int16_t *data, const int16_t *centroids, uint8_t *indices, int64_t *total_dist, int n, int k);
 +#define av1_calc_indices_dim1 av1_calc_indices_dim1_c
 +
 +void av1_calc_indices_dim2_c(const int16_t *data, const int16_t *centroids, uint8_t *indices, int64_t *total_dist, int n, int k);
 +#define av1_calc_indices_dim2 av1_calc_indices_dim2_c
++
++void av1_combine_block_hashes_c(void *crc_calculator, const uint32_t *top, const uint32_t *bottom, uint32_t *dst, int width, int sub_size);
++#define av1_combine_block_hashes av1_combine_block_hashes_c
 +
 +void av1_convolve_2d_scale_c(const uint8_t *src, int src_stride, uint8_t *dst, int dst_stride, int w, int h, const InterpFilterParams *filter_params_x, const InterpFilterParams *filter_params_y, const int subpel_x_qn, const int x_step_qn, const int subpel_y_qn, const int y_step_qn, ConvolveParams *conv_params);
 +#define av1_convolve_2d_scale av1_convolve_2d_scale_c
@@ -1747,6 +1765,9 @@ index 0000000..86b67bd
 +uint32_t av1_get_crc32c_value_c(void *crc_calculator, const uint8_t *p, size_t length);
 +#define av1_get_crc32c_value av1_get_crc32c_value_c
 +
++void av1_get_energy_distribution_finer_c(const int16_t *diff, int stride, int bw, int bh, float *hordist, float *verdist);
++#define av1_get_energy_distribution_finer av1_get_energy_distribution_finer_c
++
 +void av1_get_horver_correlation_full_c(const int16_t *diff, int stride, int w, int h, float *hcorr, float *vcorr);
 +#define av1_get_horver_correlation_full av1_get_horver_correlation_full_c
 +
@@ -1837,6 +1858,9 @@ index 0000000..86b67bd
 +void av1_quantize_b_c(const tran_low_t *coeff_ptr, intptr_t n_coeffs, const int16_t *zbin_ptr, const int16_t *round_ptr, const int16_t *quant_ptr, const int16_t *quant_shift_ptr, tran_low_t *qcoeff_ptr, tran_low_t *dqcoeff_ptr, const int16_t *dequant_ptr, uint16_t *eob_ptr, const int16_t *scan, const int16_t *iscan, const qm_val_t * qm_ptr, const qm_val_t * iqm_ptr, int log_scale);
 +#define av1_quantize_b av1_quantize_b_c
 +
++void av1_quantize_b_qm_c(const tran_low_t *coeff_ptr, intptr_t n_coeffs, const int16_t *zbin_ptr, const int16_t *round_ptr, const int16_t *quant_ptr, const int16_t *quant_shift_ptr, tran_low_t *qcoeff_ptr, tran_low_t *dqcoeff_ptr, const int16_t *dequant_ptr, uint16_t *eob_ptr, const int16_t *scan, const int16_t *iscan, const qm_val_t *qm_ptr, const qm_val_t *iqm_ptr, int log_scale);
++#define av1_quantize_b_qm av1_quantize_b_qm_c
++
 +void av1_quantize_fp_c(const tran_low_t *coeff_ptr, intptr_t n_coeffs, const int16_t *zbin_ptr, const int16_t *round_ptr, const int16_t *quant_ptr, const int16_t *quant_shift_ptr, tran_low_t *qcoeff_ptr, tran_low_t *dqcoeff_ptr, const int16_t *dequant_ptr, uint16_t *eob_ptr, const int16_t *scan, const int16_t *iscan);
 +#define av1_quantize_fp av1_quantize_fp_c
 +
@@ -1845,6 +1869,9 @@ index 0000000..86b67bd
 +
 +void av1_quantize_fp_64x64_c(const tran_low_t *coeff_ptr, intptr_t n_coeffs, const int16_t *zbin_ptr, const int16_t *round_ptr, const int16_t *quant_ptr, const int16_t *quant_shift_ptr, tran_low_t *qcoeff_ptr, tran_low_t *dqcoeff_ptr, const int16_t *dequant_ptr, uint16_t *eob_ptr, const int16_t *scan, const int16_t *iscan);
 +#define av1_quantize_fp_64x64 av1_quantize_fp_64x64_c
++
++void av1_quantize_fp_qm_c(const tran_low_t *coeff_ptr, intptr_t n_coeffs, const int16_t *round_ptr, const int16_t *quant_ptr, tran_low_t *qcoeff_ptr, tran_low_t *dqcoeff_ptr, const int16_t *dequant_ptr, uint16_t *eob_ptr, const int16_t *scan, const int16_t *iscan, const qm_val_t *qm_ptr, const qm_val_t *iqm_ptr, int log_scale);
++#define av1_quantize_fp_qm av1_quantize_fp_qm_c
 +
 +void av1_quantize_lp_c(const int16_t *coeff_ptr, intptr_t n_coeffs, const int16_t *round_ptr, const int16_t *quant_ptr, int16_t *qcoeff_ptr, int16_t *dqcoeff_ptr, const int16_t *dequant_ptr, uint16_t *eob_ptr, const int16_t *scan, const int16_t *iscan);
 +#define av1_quantize_lp av1_quantize_lp_c

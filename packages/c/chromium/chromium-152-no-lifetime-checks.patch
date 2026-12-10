@@ -1,16 +1,24 @@
 --- chromium-152.0.7977.54/third_party/dawn/src/utils/BUILD.gn	2026/08/21 07:40:42	1.1
 +++ chromium-152.0.7977.54/third_party/dawn/src/utils/BUILD.gn	2026/08/21 07:41:10
-@@ -208,13 +208,6 @@
-       "-Wno-float-equal",
-       "-Wno-undefined-func-template",
-       "-Wno-unused-parameter",
--
--      # The lifetime-safety-* warnings are part of an experimental analysis.
--      # Many individual diagnostics (like
--      # -Wlifetime-safety-lifetimebound-violation) are not yet mapped to
--      # toggleable warning flags, so we suppress the entire group and disable
--      # the analysis pass.
--      "-Wno-lifetime-safety-all",
-     ]
+@@ -136,21 +136,6 @@
+           "-Wc++98-compat-extra-semi",
+         ]
  
-     # P3. Checks that could be nice but probably don't help with hardening.
+-        cflags += [
+-          # The lifetime-safety-* warnings are part of an experimental analysis.
+-          # Many individual diagnostics (like
+-          # -Wlifetime-safety-lifetimebound-violation) are not yet mapped to
+-          # toggleable warning flags, so we suppress the entire group and
+-          # disable the analysis pass.
+-          "-Wno-lifetime-safety-all",
+-        ]
+-
+-        # Experimental lifetime-safety diagnostic that is not part of the
+-        # lifetime-safety-all group. Not known by the (older) emsdk clang used
+-        # for WASM builds.
+-        if (!is_wasm) {
+-          cflags += [ "-Wno-experimental-lifetime-safety-field-origin-escape" ]
+-        }
+       } else {
+         cflags = [
+           "-Wall",

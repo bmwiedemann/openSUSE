@@ -1,0 +1,13 @@
+--- chromium-159.0.8154.33/third_party/blink/common/page_state/page_state_serialization.cc	2026/11/30 15:41:20	1.1
++++ chromium-159.0.8154.33/third_party/blink/common/page_state/page_state_serialization.cc	2026/12/01 12:40:43
+@@ -928,8 +928,8 @@
+   // `HistoryItem::GetReferencedFilePathsForSerialization`) only insert non-null
+   // file paths, and this code has historically unwrapped each element with
+   // `.value()`.
+-  CHECK(std::ranges::all_of(state.referenced_files,
+-                            &std::optional<std::u16string>::has_value));
++  CHECK(std::all_of(state.referenced_files.begin(), state.referenced_files.end(),
++			  [](const auto& obj) { return obj.has_value(); }));
+   page->referenced_files = base::ToVector(state.referenced_files);
+   page->top = WriteMojoFrameState(state.top);
+ 
