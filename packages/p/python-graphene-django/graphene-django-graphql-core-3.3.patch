@@ -1,0 +1,35 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Fix test suite for graphql-core 3.3.0+
+References: https://github.com/graphql-python/graphene-django/issues
+
+graphql-core 3.3.0+ requires abort_signal and async_helpers arguments
+when instantiating GraphQLResolveInfo. Instead of calling __new__ manually,
+use a MagicMock to avoid TypeError in tests.
+
+--- a/graphene_django/rest_framework/tests/test_mutation.py
++++ b/graphene_django/rest_framework/tests/test_mutation.py
+@@ -17,20 +17,10 @@ from ..mutation import SerializerMutatio
+
+
+ def mock_info():
+-    return ResolveInfo(
+-        None,
+-        None,
+-        None,
+-        None,
+-        path=None,
+-        schema=None,
+-        fragments=None,
+-        root_value=None,
+-        operation=None,
+-        variable_values=None,
+-        context=None,
+-        is_awaitable=None,
+-    )
++    from unittest.mock import Mock
++    info = Mock(spec=ResolveInfo)
++    info.context = None
++    return info
+
+
+ class MyModelSerializer(serializers.ModelSerializer):

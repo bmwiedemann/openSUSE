@@ -146,4 +146,13 @@
 - Remove upper pin on Django.</comment>
     <requestid>1379333</requestid>
   </revision>
+  <revision rev="14" vrev="4">
+    <srcmd5>badf5fee47721cbee22a9f81a01e9e3d</srcmd5>
+    <version>3.2.3</version>
+    <time>1796919313</time>
+    <user>anag_factory</user>
+    <comment>- Add graphene-django-graphql-core-3.3.patch: Fix test suite for graphql-core 3.3.0+.
+</comment>
+    <requestid>1404681</requestid>
+  </revision>
 </revisionlist>

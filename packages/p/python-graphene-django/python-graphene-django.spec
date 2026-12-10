@@ -25,6 +25,8 @@ URL:            https://github.com/graphql-python/graphene-django
 Source:         https://github.com/graphql-python/graphene-django/archive/v%{version}.tar.gz#/graphene-django-%{version}.tar.gz
 # PATCH-FIX-UPSTREAM Based on gh#graphql-python/graphene-django#1562
 Patch0:         support-django-6.patch
+# PATCH-FIX-OPENSUSE graphene-django-graphql-core-3.3.patch dimstar@opensuse.org -- Fix test suite for graphql-core 3.3.0+
+Patch1:         graphene-django-graphql-core-3.3.patch
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
