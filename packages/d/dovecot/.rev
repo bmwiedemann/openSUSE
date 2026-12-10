@@ -180,4 +180,14 @@
   At least on dovecot 2.4 this is needed</comment>
     <requestid>1402697</requestid>
   </revision>
+  <revision rev="15" vrev="5">
+    <srcmd5>ee2f4f084d454ba56b9697c2fa3cd180</srcmd5>
+    <version>2.4</version>
+    <time>1796936710</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to tmpfiles.d file to 
+  Upstream asked us to remove the handling for /run/dovecot/login/
+  and leave it to dovecot to manage it</comment>
+    <requestid>1404982</requestid>
+  </revision>
 </revisionlist>

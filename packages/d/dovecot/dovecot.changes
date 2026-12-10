@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 17:31:20 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to tmpfiles.d file to 
+  Upstream asked us to remove the handling for /run/dovecot/login/
+  and leave it to dovecot to manage it
+ 
+-------------------------------------------------------------------
 Thu Dec  3 11:45:13 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to tmpfiles.d file to 
