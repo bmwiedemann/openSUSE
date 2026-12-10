@@ -1,4 +1,85 @@
 -------------------------------------------------------------------
+Wed Dec 09 17:04:40 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796835867.1ee6f702:
+  * feat: configure port forwarding for isotovideo container
+  * feat: add job setting for git container setup commands
+
+-------------------------------------------------------------------
+Wed Dec 09 10:54:19 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796809264.964a4c52:
+  * docs(container): Name the provider line for OpenID setup
+  * docs(container): Set the auth method before configuring OpenID
+  * docs(container): Register the administrator before the API key step
+  * docs(installing): Note what blocking registration costs
+  * docs(installing): State the risk of the shared migration password
+  * test(script): Assert the --apply option by name in the help output
+  * fix(script): Detect cross-provider username collisions in auth migration
+  * docs(config): Keep the documented auth method values
+  * test(script): Cover a password rejected by validation
+  * fix(script): Reject the all sentinel as target provider
+  * fix(script): Skip accounts needing no migration
+  * docs(installing): Explain provider selection and OAuth2 migration
+  * feat(script): Select every provider with --from-provider all
+  * docs(installing): Stop claiming OpenID is the default method
+  * fix(script): Set passwords when migrating to Local
+  * test(script): Cover the empty-username skip in auth migration
+  * test(fixtures): Drop unused Local admin fixture
+  * docs(installing): Document open registration and first-admin grant
+  * fix(packaging): Package the auth migration script
+  * fix(script): Detect intra-batch collisions in auth migration
+  * docs(auth): Update documentation for Local auth default
+  * feat(admin): Add script to migrate user auth providers
+  * feat(auth): Default to Local authentication method
+  * feat(investigation): Pair and color diffs in JS
+  * fix(investigation): Handle empty ignore pattern
+  * chore: pull os-autoinst-common to 462cc6a
+  * ci: reject cleanup commits in message check
+  * feat(auto_clone): restart jobs on missing storage
+
+-------------------------------------------------------------------
+Wed Dec 09 07:54:17 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796800830.15036a49:
+  * fix(test): give the script metadata test explicit encoding
+  * fix(python): gate openqa-label-all at its runtime python version
+  * style(python): write ruff selectors as codes, not rule names
+  * fix(make): skip the python unit tests when TESTS is set
+  * fix(python): keep script/openqa-label-all importable on python 3.6
+  * build: make the python tests build in the packaging environment
+  * build: declare python tool version floors
+  * docs: document the python test targets
+  * build: align python checks with the qem-bot setup
+  * build: add python type and code-health checks
+  * build: enforce python coverage in make test
+  * build: require Python 3.12 and fix ty diagnostics
+  * test(python): cover script/openqa-label-all
+  * test(python): cover tools/check-markdown.py
+  * build: add python test targets and dependencies
+
+-------------------------------------------------------------------
+Wed Dec 09 06:05:52 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796796337.c7e86b7c:
+  * chore(deps): Dependency cron 2026-12-09
+
+-------------------------------------------------------------------
+Wed Dec 09 04:33:37 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796754735.c1e7a782:
+  * refactor(openapi): Move generated spec to /openapi-generated.yaml
+  * feat(api_help): Allow to point to custom spec via parameter
+  * ci: run openQA PR check only for master PRs
+  * test(gru): Make cleanup order test order-sensitive and clean up Gru task
+  * docs: generalize custom test examples and document defaults
+  * fix(api): honor *_URL overrides for custom test jobs
+  * docs: document custom tests and reproducers
+  * feat: add "Create … → Custom test" page
+  * feat: add API to create custom test jobs
+  * fix(cleanup): Take the cleanup lock first
+
+-------------------------------------------------------------------
 Tue Dec 08 09:35:31 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1796722517.b44ac872:
