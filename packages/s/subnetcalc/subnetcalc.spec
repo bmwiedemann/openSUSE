@@ -17,15 +17,16 @@
 
 
 Name:           subnetcalc
-Version:        2.6.6
+Version:        2.7.6
 Release:        0
 Summary:        IPv4/IPv6 Subnet Calculator
 License:        GPL-3.0-or-later
-Group:          Productivity/Networking/Routing
 URL:            https://www.nntb.no/~dreibh/subnetcalc/
 Source:         https://github.com/dreibh/%{name}/archive/refs/tags/%{name}-%{version}.tar.gz
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
+BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(libmaxminddb)
 
 %description
 SubNetCalc is an IPv4/IPv6 subnet address calculator. For a given IPv4 or IPv6
@@ -39,7 +40,6 @@ interface ID, etc.).
 
 %package bash-completion
 Summary:        Bash Completion for %{name}
-Group:          System/Shells
 Requires:       bash-completion
 Supplements:    (%{name} and bash)
 BuildArch:      noarch
@@ -49,7 +49,6 @@ The bash completion script for %{name}, generated during the build.
 
 %package doc
 Summary:        Documentation for %{name}
-Group:          Documentation/HTML
 Recommends:     %{name} = %{version}
 BuildArch:      noarch
 

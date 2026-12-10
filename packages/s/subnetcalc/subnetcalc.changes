@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Wed Dec  2 14:49:58 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 2.7.6:
+  * 2.7.0: replaced the discontinued GeoIP library with MaxMindDB;
+    geolocation works again and now needs libmaxminddb0
+    (boo#1156201). IDN lookups on platforms lacking NI_IDN.
+  * 2.7.0: POSIX-compliant option parsing; improved manual page
+    and shell completion, ShellCheck clean-ups.
+  * 2.7.1: build script and README clean-ups; FreeBSD port update.
+  * 2.7.2: OpenBSD support and further CMake clean-ups.
+  * 2.7.3: only require libidn2 where the C library lacks NI_IDN.
+  * 2.7.4: re-release, version and packaging updates only.
+  * 2.7.5: locale directory set in bindtextdomain(); added Solaris
+    support and an APKBUILD file.
+  * 2.7.6: added GNU Hurd support; build and CI script updates.
+
+-------------------------------------------------------------------
 Mon May  4 14:26:29 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 2.6.6:
