@@ -1,0 +1,11 @@
+-------------------------------------------------------------------
+Mon Dec  7 20:17:58 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
+
+- Update to 0.2.2:
+  - Move to using polkit for mddm-config, rather than calling
+    pkexec or run0
+
+-------------------------------------------------------------------
+Fri Nov 27 02:19:13 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
+
+- Initial Packaging
