@@ -178,4 +178,12 @@ dependency change, no CVE.</comment>
     <comment>Update python-comfy-kitchen to 0.2.42: eager sol_attn Tk, INT8 tiled, W3A8-W5A8</comment>
     <requestid>1400541</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>3e88c297ec297b38b8a1d284f937c89a</srcmd5>
+    <version>0.2.43</version>
+    <time>1796936693</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 0.2.43</comment>
+    <requestid>1404499</requestid>
+  </revision>
 </revisionlist>

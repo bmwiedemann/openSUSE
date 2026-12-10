@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec  9 11:25:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.2.43:
+  * New fused weight-adapter ops (LoRA, LoHa, LoKr, OFT, DoRA,
+    IA3) with eager reference implementations; native CUDA, HIP
+    and TileLang backends not compiled in this CPU-only build
+  * New VSA2 sparse attention op with eager reference; native
+    kernels not compiled here
+  * sol_attn: new key_order_from Spark-Attn grouping (CUDA-only,
+    eager raises NotImplemented) and head_dim-aware
+    is_available; eager validates head_dim 128 only
+  * GatedDelta deferred buffers grow from 8 to 16 token slots
+  * W3-W6A8 linear runs on Turing via INT8 GEMM instead of eager
+    (CUDA-only)
+  * Eager fixes: window_attention axis cache keys on q1 and
+    W4A8 linear falls back to float on bias dtype mismatch
+  * Remainder is CUDA and HIP kernel work (quantization, flash
+    decode, DFlash verification), not compiled in this build
+
+-------------------------------------------------------------------
 Tue Nov 24 06:29:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.2.42:
@@ -203,4 +223,3 @@ Fri Aug 21 08:59:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
   * Add comfy-kitchen-cpu-only-build.patch
   * Require python-torch >= 2.5.0 (eager backend imports torch)
   * Drop CUDA *.h/*.cuh from the installed tree
-
