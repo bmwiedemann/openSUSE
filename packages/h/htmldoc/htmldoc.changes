@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  9 10:28:31 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- version update to 1.9.25:
+  * Updated the maximum length of "data:" URLs to 32k
+    (gh#michaelrsweet/htmldoc#573).
+  * Fixed an issue in the source code that prevented GCC from
+    successfully building with LTO optimization settings
+    (gh#michaelrsweet/htmldoc#576).
+
+-------------------------------------------------------------------
 Sun Sep 13 14:02:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.9.24:

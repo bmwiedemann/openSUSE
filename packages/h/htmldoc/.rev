@@ -326,4 +326,12 @@ autoforward-gate ELIGIBLE, no explicit maintainer on package or project).
 </comment>
     <requestid>1377724</requestid>
   </revision>
+  <revision rev="40" vrev="1">
+    <srcmd5>79f10c655eeebacee6a22caf40dc825b</srcmd5>
+    <version>1.9.25</version>
+    <time>1796919196</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404347</requestid>
+  </revision>
 </revisionlist>

@@ -18,7 +18,7 @@
 
 
 Name:           htmldoc
-Version:        1.9.24
+Version:        1.9.25
 Release:        0
 Summary:        HTML Processor that Generates HTML, PostScript, and PDF Files
 License:        LGPL-2.1-or-later
