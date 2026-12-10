@@ -815,4 +815,16 @@
 - disable tests on 32 bit</comment>
     <requestid>1396638</requestid>
   </revision>
+  <revision rev="59" vrev="1">
+    <srcmd5>c740ef0b908fbc7ea052a3d9de7237ac</srcmd5>
+    <version>4.30.2</version>
+    <time>1796919234</time>
+    <user>anag_factory</user>
+    <comment>- update to 4.30.2
+  * Fixed an assertion check when searching for messages.
+  * Fixed storing of events into message database.
+  * Notifying users with accounts using certificate + password login methods
+    about the planned end of the support for this method in the ISDS.</comment>
+    <requestid>1404507</requestid>
+  </revision>
 </revisionlist>
