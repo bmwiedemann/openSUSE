@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec  7 09:07:02 UTC 2026 - Nikolay Gueorguiev <nikolay.gueorguiev@suse.com>
+
+- Upgrade to release 9.20.31
+  [Release Notes:](https://downloads.isc.org/isc/bind9/9.20.31/doc/arm/html/notes.html)
+- Refresh DLZ modules snapshot
+- Amended the .spec file for gcc13 on SLES 15 SP7
+- Extend Sphinx :option: workaround on SLE 15 to cover notes-9.20.31.rst
+
+-------------------------------------------------------------------
 Thu Nov 12 13:25:59 UTC 2026 - Jorik Cronenberg <jorik.cronenberg@suse.com>
 
 - Stop auto-refreshing named.root via the download_files Source

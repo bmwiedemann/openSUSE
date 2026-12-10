@@ -34,7 +34,7 @@
 %define dlz_modules_hash 5923650
 
 Name:           bind
-Version:        9.20.30
+Version:        9.20.31
 Release:        0
 Summary:        Domain Name System (DNS) Server (named)
 License:        MPL-2.0
@@ -83,6 +83,10 @@ Provides:       dns_daemon
 Obsoletes:      bind8 < %{version}
 Obsoletes:      bind9 < %{version}
 BuildRequires:  sysuser-tools
+%if 0%{?suse_version} == 1500
+BuildRequires:  gcc13
+%endif
+
 %sysusers_requires
 
 %description
@@ -220,7 +224,7 @@ popd
 %if 0%{?suse_version} == 1500
 # Sphinx in SLE15 doesn't allow :option:`+option` or :option:`cmd +option` so we
 # replace it with :code:
-sed -i -E 's#:option:(`[^`]*)\+([[:alnum:]_-]+)#:code:\1\+\2#g' bin/delv/delv.rst bin/dig/dig.rst bin/tools/mdig.rst doc/notes/notes-9.20.0.rst
+sed -i -E 's#:option:(`[^`]*)\+([[:alnum:]_-]+)#:code:\1\+\2#g' bin/delv/delv.rst bin/dig/dig.rst bin/tools/mdig.rst doc/notes/notes*.rst
 # Liberal use of :any: confuses the version of Sphinx in SLES/Leap 15. Converting it to :code:
 # will at least make it readable.
 awk '
@@ -242,6 +246,11 @@ sed -i 's|:gl:||g' doc/notes/notes*.rst
 autoreconf -fvi
 export CFLAGS="%{optflags} -fPIE -DNO_VERSION_DATE"
 export LDFLAGS="-pie"
+
+%if 0%{?suse_version} == 1500
+export CC=gcc-13
+%endif
+
 %configure \
 	--with-python=%{_bindir}/python3 \
 	--includedir=%{_includedir}/bind \
