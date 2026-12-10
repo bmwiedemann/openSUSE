@@ -24,7 +24,7 @@
 %bcond_without  apparmor
 
 Name:           podman
-Version:        6.2.0
+Version:        6.2.1
 Release:        0
 Summary:        Daemon-less container engine for managing containers, pods and images
 License:        Apache-2.0
