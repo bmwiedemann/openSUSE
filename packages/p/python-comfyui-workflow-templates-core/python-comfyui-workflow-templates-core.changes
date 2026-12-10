@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec  9 23:53:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.421 (crosses 0.3.420; manifest
+  grows 761 to 765 entries):
+  * 0.3.420 adds 4 entries: Ideogram 4.6 text-to-image and
+    image edit, BiRefNet v2 remove-background and FastPAN2
+    video, all assets-03-bundled
+  * 0.3.421 refreshes the 15 search indexes, no new entries
+  * Raise the json floor to >= 0.1.155: the 4 new template
+    JSONs ship only in json 0.1.155/0.1.156 (hash-verified)
+- No code or dependency change: loader.py is byte-identical
+  and the sdist still declares no runtime requirements
+
+-------------------------------------------------------------------
 Tue Dec  8 20:38:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.3.418 (crosses 0.3.417; manifest grows 753
