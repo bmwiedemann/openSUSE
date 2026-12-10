@@ -45,6 +45,14 @@ Source4:        %{name}.conf
 Source10:       registrar.conf.diff
 Source11:       verifier.conf.diff
 Source12:       tenant.conf.diff
+# PATCH-FIX-UPSTREAM fix-CVE-2026-137395.patch https://github.com/keylime/keylime/pull/1995 bsc#1292852 aplanas@suse.com -- reject quotes whose verification fails with an empty error
+Patch0:         fix-CVE-2026-137395.patch
+# PATCH-FIX-UPSTREAM fix-CVE-2026-137396.patch https://github.com/keylime/keylime/pull/1996 bsc#1292853 aplanas@suse.com -- reject quotes that omit requested or policy required PCRs
+Patch1:         fix-CVE-2026-137396.patch
+# PATCH-FIX-UPSTREAM fix-CVE-2026-137397.patch https://github.com/keylime/keylime/pull/1997 bsc#1292854 aplanas@suse.com -- use the signed PCR selection when verifying quotes
+Patch2:         fix-CVE-2026-137397.patch
+# PATCH-FIX-UPSTREAM fix-CVE-2026-137398.patch https://github.com/keylime/keylime/pull/1998 bsc#1292855 aplanas@suse.com -- validate the attributes of the attestation key
+Patch3:         fix-CVE-2026-137398.patch
 BuildRequires:  %{python_module Jinja2}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}

@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Wed Dec  9 13:18:33 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Add fix-CVE-2026-137395.patch: reject quotes whose signature
+  verification fails with an empty error (CVE-2026-137395,
+  bsc#1292852)
+- Add fix-CVE-2026-137396.patch: reject quotes that omit requested
+  or policy required PCRs, like PCR 10 for IMA (CVE-2026-137396,
+  bsc#1292853)
+- Add fix-CVE-2026-137397.patch: use the signed PCR selection of the
+  quote instead of the unsigned PCR data (CVE-2026-137397,
+  bsc#1292854)
+- Add fix-CVE-2026-137398.patch: validate in the registrar that the
+  AK is a restricted signing key bound to the TPM (CVE-2026-137398,
+  bsc#1292855)
+
+-------------------------------------------------------------------
 Mon Nov 30 13:54:03 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream unit tests: run test/ with pytest in %check

@@ -467,4 +467,23 @@
     <comment>1</comment>
     <requestid>1401751</requestid>
   </revision>
+  <revision rev="58" vrev="4">
+    <srcmd5>b0fd961e63ab4f3353b05b48dfc6d9b3</srcmd5>
+    <version>7.14.3</version>
+    <time>1796921421</time>
+    <user>anag_factory</user>
+    <comment>- Add fix-CVE-2026-137395.patch: reject quotes whose signature
+  verification fails with an empty error (CVE-2026-137395,
+  bsc#1292852)
+- Add fix-CVE-2026-137396.patch: reject quotes that omit requested
+  or policy required PCRs, like PCR 10 for IMA (CVE-2026-137396,
+  bsc#1292853)
+- Add fix-CVE-2026-137397.patch: use the signed PCR selection of the
+  quote instead of the unsigned PCR data (CVE-2026-137397,
+  bsc#1292854)
+- Add fix-CVE-2026-137398.patch: validate in the registrar that the
+  AK is a restricted signing key bound to the TPM (CVE-2026-137398,
+  bsc#1292855) (forwarded request 1404479 from aplanas)</comment>
+    <requestid>1404480</requestid>
+  </revision>
 </revisionlist>
