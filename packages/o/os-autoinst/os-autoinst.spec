@@ -17,7 +17,7 @@
 
 
 Name:           os-autoinst
-Version:        5.1796658337.96101aa
+Version:        5.1796824315.875d965
 Release:        0
 Summary:        OS-level test automation
 License:        GPL-2.0-or-later

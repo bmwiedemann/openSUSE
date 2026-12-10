@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Wed Dec 09 13:52:05 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796824315.875d965:
+  * ci: reject cleanup commits in message check
+  * git subrepo pull (merge) external/os-autoinst-common
+
+-------------------------------------------------------------------
+Wed Dec 09 04:34:06 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796750219.99c2f63:
+  * ci: fail the YAML check when a workflow has no top-level permissions
+  * ci: deny workflow-level permissions by default
+  * ci(mergify): require review when bot updates exceed a dependency bump
+  * fix: load override test modules from an absolute path
+
+-------------------------------------------------------------------
 Mon Dec 07 18:20:56 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1796658337.96101aa:
