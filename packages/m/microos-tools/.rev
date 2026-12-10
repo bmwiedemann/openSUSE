@@ -542,4 +542,13 @@
   * Remove import-pubring</comment>
     <requestid>1402724</requestid>
   </revision>
+  <revision rev="56" vrev="1">
+    <srcmd5>abb29c38f3724cfa452cd244c7026b86</srcmd5>
+    <version>4.0+git34</version>
+    <time>1796919172</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 4.0+git34:
+  * Prefix zypp configs with &quot;50-&quot; [bsc#1294019]</comment>
+    <requestid>1404086</requestid>
+  </revision>
 </revisionlist>

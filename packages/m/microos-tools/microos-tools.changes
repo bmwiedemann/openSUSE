@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 08 18:51:56 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Update to version 4.0+git34:
+  * Prefix zypp configs with "50-" [bsc#1294019]
+
+-------------------------------------------------------------------
 Thu Dec 03 13:41:22 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
 
 - Update to version 4.0+git33:
