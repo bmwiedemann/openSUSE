@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  9 23:53:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.12:
+  * Adds 6 webp previews for the new workflow template JSONs:
+    3 Ideogram 4.6 (text-to-image, image edit twice), 2
+    BiRefNet v2 remove-background and FastPAN2 video
+- No code or dependency change: the sdist still declares no
+  runtime requirements
+
+-------------------------------------------------------------------
 Tue Dec  8 20:36:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.11 (crosses 0.1.10):

@@ -16,7 +16,7 @@
 #
 
 Name:           python-comfyui-workflow-templates-media-assets-03
-Version:        0.1.11
+Version:        0.1.12
 Release:        0
 Summary:        ComfyUI workflow template media assets bundle 03
 # Legal-Review-Notice: sdist ships no LICENSE file; PKG-INFO declares

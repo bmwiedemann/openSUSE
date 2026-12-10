@@ -47,4 +47,12 @@
     <comment>Update to version 0.1.11</comment>
     <requestid>1404229</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>f121ef0b952865747e80d506235937d6</srcmd5>
+    <version>0.1.12</version>
+    <time>1796936695</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-media-assets-03 to 0.1.12: 6 new previews for template JSONs.</comment>
+    <requestid>1404521</requestid>
+  </revision>
 </revisionlist>
