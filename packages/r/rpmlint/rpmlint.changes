@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 08 15:00:53 UTC 2026 - Matthias Gerstner <matthias.gerstner@suse.com>
+
+- Update to version 2.10.0+git20261208.2934d28c:
+  * dbus-services: whitelist mddm services (bsc#1291951, bsc#1292359)
+
+-------------------------------------------------------------------
 Thu Nov 26 11:43:25 UTC 2026 - Filippo Bonazzi <filippo.bonazzi@suse.com>
 
 - Update to version 2.10.0+git20261126.a3213a18:

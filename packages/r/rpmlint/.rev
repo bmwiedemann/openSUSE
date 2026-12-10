@@ -5968,4 +5968,13 @@ The version curretnly submitted to Factory breaks build of e.g coreutils (forwar
 </comment>
     <requestid>1400820</requestid>
   </revision>
+  <revision rev="560" vrev="1">
+    <srcmd5>bbe0a5ee611cdc412f639777e7f56707</srcmd5>
+    <version>2.10.0+git20261208.2934d28c</version>
+    <time>1796923005</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 2.10.0+git20261208.2934d28c:
+  * dbus-services: whitelist mddm services (bsc#1291951, bsc#1292359)</comment>
+    <requestid>1403997</requestid>
+  </revision>
 </revisionlist>
