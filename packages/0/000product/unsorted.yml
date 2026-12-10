@@ -11278,8 +11278,6 @@ unsorted:
   - libQt5OpenGLExtensions-devel-static-32bit 
   - libQt5Pas-devel 
   - libQt5Pas1 
-  - libQt5Pdf5 
-  - libQt5PdfWidgets5 
   - libQt5PlatformHeaders-devel 
   - libQt5PlatformSupport-devel-static 
   - libQt5PlatformSupport-devel-static-32bit 
@@ -15589,10 +15587,6 @@ unsorted:
   - libqt5-qtnetworkauth-examples 
   - libqt5-qtnetworkauth-private-headers-devel 
   - libqt5-qtpaths 
-  - libqt5-qtpdf-devel 
-  - libqt5-qtpdf-examples 
-  - libqt5-qtpdf-imports 
-  - libqt5-qtpdf-private-headers-devel 
   - libqt5-qtquick3d-devel 
   - libqt5-qtquick3d-examples 
   - libqt5-qtquick3d-imports 
@@ -15659,10 +15653,6 @@ unsorted:
   - libqt5-qtwebchannel-devel-32bit 
   - libqt5-qtwebchannel-examples 
   - libqt5-qtwebchannel-private-headers-devel 
-  - libqt5-qtwebengine 
-  - libqt5-qtwebengine-devel 
-  - libqt5-qtwebengine-examples 
-  - libqt5-qtwebengine-private-headers-devel 
   - libqt5-qtwebsockets-devel 
   - libqt5-qtwebsockets-devel-32bit 
   - libqt5-qtwebsockets-examples 
@@ -34283,6 +34273,10 @@ unsorted:
   - ryokucha-demo 
   - ryokucha-devel 
   - rypper 
+  - ryzen_smu 
+  - ryzen_smu-kmp-default 
+  - ryzen_smu-kmp-longterm 
+  - ryzen_smu-tools 
   - ryzenadj 
   - rz-cutter 
   - rz-cutter-devel 
