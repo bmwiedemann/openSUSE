@@ -1,0 +1,306 @@
+-------------------------------------------------------------------
+Wed Dec  9 11:04:15 UTC 2026 - Dominik Heidler <dheidler@suse.de>
+
+- Pre-ossify sources via prepare.sh
+
+-------------------------------------------------------------------
+Wed Dec  9 10:48:49 UTC 2026 - Dominik Heidler <dheidler@suse.de>
+
+- Use thin LTO instead of fat LTO to prevent undefined symbol
+  errors on pub statics (rust-lang/rust#142752) and speed up linking.
+
+-------------------------------------------------------------------
+Tue Dec  8 13:22:45 UTC 2026 - Dominik Heidler <dheidler@suse.de>
+
+- Build using rust 1.98
+
+-------------------------------------------------------------------
+Mon Dec  7 21:17:48 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.2.4
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Thu Dec  3 22:15:00 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.2.3
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Nov 30 08:16:27 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.2.2
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Thu Nov 26 02:47:55 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.2.1
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Nov 23 21:05:44 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.2.0
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Nov 16 13:35:35 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.1.1
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Nov  9 15:33:37 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.1.0
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Wed Nov  4 15:28:34 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.0.3
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Nov  2 16:05:59 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.0.2
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Wed Oct 28 20:43:43 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.0.1
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Oct 26 20:08:49 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.0.0
+  * See packaged CHANGELOG.md for changes
+
+  https://stalw.art/blog/stalwart-1-0/
+
+-------------------------------------------------------------------
+Sun Oct 18 19:58:20 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.27
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sun Oct 11 17:48:22 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.26
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Oct  5 20:57:44 UTC 2026 - Dominik Heidler <dheidler@suse.de>
+
+- Use STALWART_RECOVERY_ADMIN instead of ADMIN_SECRET
+
+-------------------------------------------------------------------
+Mon Oct  5 09:23:57 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.25
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sun Sep 27 19:42:26 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.24
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Sep 21 10:18:27 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.23
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sun Sep 13 19:05:11 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.22
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sun Sep  6 16:51:32 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.21
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sun Aug 30 15:07:28 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.20
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Aug 24 20:28:41 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.19
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Aug 17 23:35:42 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.18
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Aug 10 20:48:16 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.17
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sun Aug  2 18:53:11 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.16
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Jul 27 09:28:12 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.15
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Jul 20 13:58:19 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.14
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sun Jul 12 20:55:05 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.13
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Jul  6 13:40:00 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.12
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Thu Jun 25 11:00:13 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.11
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sun Jun 21 16:19:27 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.10
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Tue Jun 16 09:37:39 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.9
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sat Jun  6 18:37:37 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.8
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sat May 30 01:33:10 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.16.7
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Thu May 28 23:50:37 UTC 2026 - Georg Pfuetzenreuter <mail+rpm@georg-pfuetzenreuter.net>
+
+- Separate libstdc++ and mold logic, repair build for SLE 15.7/16.0
+- Minor cleanups
+
+-------------------------------------------------------------------
+Thu May 28 22:18:36 UTC 2026 - Georg Pfuetzenreuter <mail+rpm@georg-pfuetzenreuter.net>
+
+- Update to version 0.16.6
+  * See packaged CHANGELOG.md for changes
+- Limit to rust_tier1_arches to reduce failed builds
+
+-------------------------------------------------------------------
+Thu Apr 30 08:08:17 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Update to version 0.16.2
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sat Apr 25 08:03:30 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Update to version 0.16.1
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Fri Apr 24 12:31:01 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Update to version 0.16.0
+  * See packaged CHANGELOG.md for changes
+- Removed stalwart-fix-tls-pem-combinded-files.patch
+- Removed stalwart-cli subpackage (packaged seperately)
+
+-------------------------------------------------------------------
+Thu Apr  2 09:14:58 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Fix building with mold on Leap 16.0
+- Add missing description for stalwart-cli
+
+-------------------------------------------------------------------
+Mon Feb 23 13:22:56 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- only build with mold if leap/packagehub is in the path
+
+-------------------------------------------------------------------
+Mon Feb 23 13:17:29 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Add missing BR for lld in the non mold case
+
+-------------------------------------------------------------------
+Mon Feb 23 13:06:31 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- force rust >= 1.93 as older compilers do not support all the
+  features stalwart wants
+- try mold to speed up builds
+- use 32GB memory as the minimum for all hardware architectures
+- move the dynamic patching into the %build section to not interfer
+  with quilt
+- only build for 64 bit as 32bit runs out of memory while building
+
+-------------------------------------------------------------------
+Mon Feb 23 11:05:39 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Added stalwart-fix-tls-pem-combinded-files.patch
+
+-------------------------------------------------------------------
+Sun Feb 22 13:53:20 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Use /etc/default/stalwart to serve environment variables
+
+-------------------------------------------------------------------
+Sun Feb 22 09:44:51 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Create user/group with systemd-sysusers
+- Make config file only readable by root:stalwart (can contain passwords)
+
+-------------------------------------------------------------------
+Sun Feb 22 09:20:28 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Update to version 0.15.5
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sun Feb 22 09:15:36 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Also build the stalwart client
+
+-------------------------------------------------------------------
+Tue Oct 28 10:03:23 UTC 2025 - Dominik Heidler <dheidler@suse.de>
+
+- Initial checkin

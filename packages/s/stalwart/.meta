@@ -1,0 +1,9 @@
+<package name="stalwart" project="openSUSE:Factory">
+  <title>Secure, scalable mail &amp; collaboration server</title>
+  <description>
+All-in-one Mail &amp; Collaboration server.
+It supports a number of protocols, including
+IMAP, JMAP, SMTP, CalDAV, CardDAV, WebDAV.
+  </description>
+  <url>https://stalw.art/</url>
+</package>

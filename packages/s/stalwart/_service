@@ -1,0 +1,9 @@
+<!-- vim: set syntax=xml: -->
+
+<services>
+  <service name="cargo_vendor" mode="manual">
+     <param name="src">stalwart*.tar.*</param>
+     <param name="update">true</param>
+     <param name="filter">true</param>
+  </service>
+</services>
