@@ -15,4 +15,12 @@
     <comment>Update opendeck to 2.14.3: 1s window-poll, profile-switch race fix, plugin-ID validation, contained plugin extraction, OpenSSL v4.</comment>
     <requestid>1401542</requestid>
   </revision>
+  <revision rev="3" vrev="2">
+    <srcmd5>f33310ece76afcddf2dd87f2d00ed202</srcmd5>
+    <version>2.14.3</version>
+    <time>1796919307</time>
+    <user>anag_factory</user>
+    <comment>Switch opendeck to distro-default Node.js</comment>
+    <requestid>1404661</requestid>
+  </revision>
 </revisionlist>

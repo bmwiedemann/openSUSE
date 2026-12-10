@@ -99,6 +99,7 @@ Patch1:         %{name}-no-deno-build.patch
 # upstream-tested versions (single lightningcss), drop dev-only tools
 # (tauri CLI, prettier, svelte-check), keep build and runtime deps
 Patch2:         %{name}-npm-build-deps.patch
+BuildRequires:  /usr/bin/node
 BuildRequires:  appstream-glib
 BuildRequires:  cargo-packaging
 BuildRequires:  cmake
@@ -108,7 +109,6 @@ BuildRequires:  gcc-c++
 BuildRequires:  go
 BuildRequires:  local-npm-registry
 BuildRequires:  memory-constraints
-BuildRequires:  nodejs24
 BuildRequires:  npm
 BuildRequires:  pkgconfig
 BuildRequires:  rust >= 1.85
@@ -147,14 +147,6 @@ cp %{SOURCE15} ./OFL-1.1.txt
 
 %build
 %limit_build -m 2000
-# local-npm-registry runs under node and execs `npm`: bypass Leap's
-# flapping libalternatives wrapper with a shim to versioned npm22/24.
-# No-op where no versioned npm exists (Tumbleweed uses bare npm).
-mkdir -p .npshim
-for v in %{_bindir}/npm22 %{_bindir}/npm24; do
-  if [ -x "$v" ]; then printf '#!/bin/sh\nexec %s "$@"\n' "$v" > .npshim/npm; chmod +x .npshim/npm; break; fi
-done
-export PATH=$PWD/.npshim:$PATH
 # Native helper names per arch: esbuild's platform dirs use arm64 for
 # aarch64, the napi bindings use the rust triple arch throughout.
 goarch=x64
