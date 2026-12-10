@@ -68,7 +68,8 @@ markers =
 EOF
 export DJANGO_SETTINGS_MODULE=tests.settings
 PYTHONPATH=.
-%pytest
+# test_large_string fails on slow virtualized/emulated builders due to strict 0.5s limit
+%pytest -k 'not test_large_string'
 
 %files %{python_files}
 %license LICENSE

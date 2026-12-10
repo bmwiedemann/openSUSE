@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 19:40:36 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Skip test_large_string in %check as its strict 0.5s execution time limit fails on slow/emulated builders.
+
+-------------------------------------------------------------------
 Mon Mar 30 21:47:35 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 5.0.5:

@@ -77,4 +77,12 @@
 - drop update-tests.patch (merged upstream)</comment>
     <requestid>1343782</requestid>
   </revision>
+  <revision rev="7" vrev="2">
+    <srcmd5>f7ed5cc74ca6ffe99eeb3c9332ceb935</srcmd5>
+    <version>5.0.5</version>
+    <time>1796919314</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404682</requestid>
+  </revision>
 </revisionlist>
