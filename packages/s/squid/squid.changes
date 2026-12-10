@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Wed Dec  2 09:08:35 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 7.8:
+  * Bug 5553: Fix segfault on valueless request_header_add
+  * Bug 5552: Fix buffer overflow on deny_info without URL
+  * HTTP(S): Reject Range and Content-Range with INT64_MAX last-pos
+  * Treat %00 pct-encoding triplets in URLs as invalid
+  * Improve uri_whitespace chop support
+  * Improve cache digest mask sizing
+  * ICP: Tolerate more responses not associated with a cache_peer
+  * FTP: Properly escape unusual directory listing lines
+  * ICAP: Replace Trailer validation Must() with an explicit throw
+  * WCCP: Fix offset calculation when parsing incoming packets
+  * Remove unimplemented sslflags=DELAYED_AUTH squid.conf option
+  * Apply OpenSSL pkg-config settings before checking headers
+
+-------------------------------------------------------------------
 Mon Oct  5 12:17:51 UTC 2026 - Pedro Monreal <pmonreal@suse.com>
 
 - Use the openssl instead of gnutls/nettle

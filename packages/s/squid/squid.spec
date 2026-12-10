@@ -24,13 +24,13 @@
 %define         squidhelperdir %{_sbindir}
 %endif
 Name:           squid
-Version:        7.7
+Version:        7.8
 Release:        0
 Summary:        Caching and forwarding HTTP web proxy
 License:        GPL-2.0-or-later
 URL:            https://www.squid-cache.org
-Source0:        https://github.com/squid-cache/squid/releases/download/SQUID_7_7/squid-7.7.tar.xz
-Source1:        https://github.com/squid-cache/squid/releases/download/SQUID_7_7/squid-7.7.tar.xz.asc
+Source0:        https://github.com/squid-cache/squid/releases/download/SQUID_7_8/squid-7.8.tar.xz
+Source1:        https://github.com/squid-cache/squid/releases/download/SQUID_7_8/squid-7.8.tar.xz.asc
 Source5:        pam.squid
 Source6:        unsquid.pl
 Source7:        %{name}.logrotate
@@ -44,13 +44,14 @@ Source13:       squid.keyring
 Source15:       cache_dir.sed
 Source16:       initialize_cache_if_needed.sh
 Source17:       tmpfilesdir.squid.conf
+# PATCH-FIX-OPENSUSE: missing_installs.patch -- install the man page upstream ships but does not install
 Patch1:         missing_installs.patch
+# PATCH-FIX-OPENSUSE: harden_squid.service.patch -- openSUSE systemd hardening for the service
 Patch3:         harden_squid.service.patch
 BuildRequires:  expat
 BuildRequires:  libtool
 BuildRequires:  openldap2-devel
 BuildRequires:  openssl-devel
-BuildRequires:  pam-devel
 BuildRequires:  pkgconfig
 BuildRequires:  samba-winbind
 BuildRequires:  sharutils
@@ -61,6 +62,7 @@ BuildRequires:  pkgconfig(krb5)
 BuildRequires:  pkgconfig(libcap)
 BuildRequires:  pkgconfig(libsasl2)
 BuildRequires:  pkgconfig(libxml-2.0)
+BuildRequires:  pkgconfig(pam)
 BuildRequires:  pkgconfig(tdb)
 Requires(pre):  permissions
 Recommends:     logrotate
@@ -247,7 +249,6 @@ end
 %if 0%{?suse_version} >= 1500
 %pre -f squid.pre
 %else
-
 %pre
 # we need this group for /usr/sbin/pinger
 getent group %{name} >/dev/null || %{_sbindir}/groupadd -g 31 -r %{name}

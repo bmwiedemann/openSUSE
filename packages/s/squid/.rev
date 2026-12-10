@@ -1405,4 +1405,24 @@ and CVE references,
     <comment>- Use the openssl instead of gnutls/nettle</comment>
     <requestid>1383045</requestid>
   </revision>
+  <revision rev="130" vrev="1">
+    <srcmd5>42cae9bda9b061dae2e6d40f61d39145</srcmd5>
+    <version>7.8</version>
+    <time>1796919194</time>
+    <user>anag_factory</user>
+    <comment>- Update to 7.8:
+  * Bug 5553: Fix segfault on valueless request_header_add
+  * Bug 5552: Fix buffer overflow on deny_info without URL
+  * HTTP(S): Reject Range and Content-Range with INT64_MAX last-pos
+  * Treat %00 pct-encoding triplets in URLs as invalid
+  * Improve uri_whitespace chop support
+  * Improve cache digest mask sizing
+  * ICP: Tolerate more responses not associated with a cache_peer
+  * FTP: Properly escape unusual directory listing lines
+  * ICAP: Replace Trailer validation Must() with an explicit throw
+  * WCCP: Fix offset calculation when parsing incoming packets
+  * Remove unimplemented sslflags=DELAYED_AUTH squid.conf option
+  * Apply OpenSSL pkg-config settings before checking headers</comment>
+    <requestid>1404332</requestid>
+  </revision>
 </revisionlist>
