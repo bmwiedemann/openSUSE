@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 10 02:30:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.3.1:
+  * Performance: avoid copying already-stamped message writes and
+    maintain the message ID index across supersteps
+  * No dependency changes
+
+-------------------------------------------------------------------
 Tue Dec  8 23:02:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.3.0:
