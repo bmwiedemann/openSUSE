@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  9 22:08:07 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2.19
+  * Fix bugs, where wrong results could be returned or errors could
+    be thrown in various functions.
+
+-------------------------------------------------------------------
 Fri Apr 10 08:19:13 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.18

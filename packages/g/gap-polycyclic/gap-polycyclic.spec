@@ -1,7 +1,7 @@
 #
 # spec file for package gap-polycyclic
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           gap-polycyclic
-Version:        2.18
+Version:        2.19
 Release:        0
 Summary:        GAP: Computation with polycyclic groups
 License:        GPL-2.0-or-later
@@ -36,7 +36,7 @@ The Polycyclic package provides a basis for working with polycyclic
 groups defined by polycyclic presentations.
 
 The features of this package include
-        
+
 * creating a polycyclic group from a polycyclic presentation
 * arithmetic in a polycyclic group
 * computation with subgroups and factor groups of a polycyclic group
