@@ -68,7 +68,7 @@ This package contains the Python bindindgs, which are necessary
 to use checkpolicy from Python.
 
 %prep
-%setup -q
+%autosetup -p 2 -n checkpolicy-%{version}
 
 %build
 make clean

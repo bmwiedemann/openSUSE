@@ -404,4 +404,13 @@
 </comment>
     <requestid>1402962</requestid>
   </revision>
+  <revision rev="46" vrev="2">
+    <srcmd5>e56f53252746c6a7246c797608e78add</srcmd5>
+    <version>3.12</version>
+    <time>1796919165</time>
+    <user>anag_factory</user>
+    <comment>- Migrate to %autosetup
+</comment>
+    <requestid>1404311</requestid>
+  </revision>
 </revisionlist>
