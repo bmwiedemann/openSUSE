@@ -18,11 +18,11 @@ in libsolv, since it's not easy to fix there, given upstream constraints.
  3 files changed, 43 insertions(+)
  create mode 100644 cmake/modules/FindLZMA.cmake
 
-Index: libdnf-0.75.0/CMakeLists.txt
-===================================================================
---- libdnf-0.75.0.orig/CMakeLists.txt
-+++ libdnf-0.75.0/CMakeLists.txt
-@@ -76,6 +76,19 @@ endif()
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index aa4b5d1..5d4935a 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -81,6 +81,19 @@ endif()
  pkg_check_modules(SMARTCOLS REQUIRED smartcols)
  pkg_check_modules(SQLite3 REQUIRED sqlite3)
  
@@ -42,10 +42,11 @@ Index: libdnf-0.75.0/CMakeLists.txt
  if (WITH_ZCHUNK)
      pkg_check_modules(ZCHUNKLIB zck>=0.9.11 REQUIRED)
      set (CMAKE_CXX_FLAGS          "${CMAKE_CXX_FLAGS} -DWITH_ZCHUNK")
-Index: libdnf-0.75.0/cmake/modules/FindLZMA.cmake
-===================================================================
+diff --git a/cmake/modules/FindLZMA.cmake b/cmake/modules/FindLZMA.cmake
+new file mode 100644
+index 0000000..eb112df
 --- /dev/null
-+++ libdnf-0.75.0/cmake/modules/FindLZMA.cmake
++++ b/cmake/modules/FindLZMA.cmake
 @@ -0,0 +1,25 @@
 +# - Find lzma
 +# Find the native LZMA headers and library
@@ -72,10 +73,10 @@ Index: libdnf-0.75.0/cmake/modules/FindLZMA.cmake
 +ELSE(LZMA_FOUND)
 +  SET( LZMA_LIBRARIES )
 +ENDIF(LZMA_FOUND)
-Index: libdnf-0.75.0/libdnf/CMakeLists.txt
-===================================================================
---- libdnf-0.75.0.orig/libdnf/CMakeLists.txt
-+++ libdnf-0.75.0/libdnf/CMakeLists.txt
+diff --git a/libdnf/CMakeLists.txt b/libdnf/CMakeLists.txt
+index f37d236..854a50e 100644
+--- a/libdnf/CMakeLists.txt
++++ b/libdnf/CMakeLists.txt
 @@ -81,6 +81,11 @@ target_link_libraries(libdnf
      ${JSONC_LIBRARIES}
      ${LIBMODULEMD_LIBRARIES}
@@ -88,3 +89,4 @@ Index: libdnf-0.75.0/libdnf/CMakeLists.txt
  )
  
  if(ENABLE_RHSM_SUPPORT)
+-- 

@@ -10,10 +10,10 @@ management to work.
  libdnf/dnf-sack.cpp        | 2 +-
  2 files changed, 2 insertions(+), 2 deletions(-)
 
-Index: libdnf-0.75.0/libdnf/conf/ConfigMain.cpp
-===================================================================
---- libdnf-0.75.0.orig/libdnf/conf/ConfigMain.cpp
-+++ libdnf-0.75.0/libdnf/conf/ConfigMain.cpp
+diff --git a/libdnf/conf/ConfigMain.cpp b/libdnf/conf/ConfigMain.cpp
+index 50f9be0..fee3080 100644
+--- a/libdnf/conf/ConfigMain.cpp
++++ b/libdnf/conf/ConfigMain.cpp
 @@ -223,7 +223,7 @@ class ConfigMain::Impl {
      OptionBool obsoletes{true};
      OptionBool showdupesfromrepos{false};
@@ -23,11 +23,11 @@ Index: libdnf-0.75.0/libdnf/conf/ConfigMain.cpp
      OptionSeconds metadata_timer_sync{60 * 60 * 3}; // 3 hours
      OptionStringList disable_excludes{std::vector<std::string>{}};
      OptionEnum<std::string> multilib_policy{"best", {"best", "all"}}; // :api
-Index: libdnf-0.75.0/libdnf/dnf-sack.cpp
-===================================================================
---- libdnf-0.75.0.orig/libdnf/dnf-sack.cpp
-+++ libdnf-0.75.0/libdnf/dnf-sack.cpp
-@@ -190,7 +190,7 @@ dnf_sack_init(DnfSack *sack)
+diff --git a/libdnf/dnf-sack.cpp b/libdnf/dnf-sack.cpp
+index bdae4e1..33451b9 100644
+--- a/libdnf/dnf-sack.cpp
++++ b/libdnf/dnf-sack.cpp
+@@ -199,7 +199,7 @@ dnf_sack_init(DnfSack *sack)
      priv->running_kernel_fn = running_kernel;
      priv->considered_uptodate = TRUE;
      priv->cmdline_repo = NULL;
@@ -36,3 +36,4 @@ Index: libdnf-0.75.0/libdnf/dnf-sack.cpp
      queue_init(&priv->installonly);
  
      /* logging up after this*/
+-- 
