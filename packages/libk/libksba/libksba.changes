@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  8 05:25:10 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- Update to 1.9.2:
+  * Fix possible _ksba_asntime_to_iso out-of-bounds read
+  * Reject CRLs with an empty revokedCertificates sequence
+
+-------------------------------------------------------------------
 Fri Nov 20 16:09:01 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - Update to 1.9.1:
