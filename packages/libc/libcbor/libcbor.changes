@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Wed Dec  9 09:33:38 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- version update to 0.15.1
+  * Fix use-after-free when replacement aliases replaced item in
+    cbor_array_replace, cbor_array_set, and cbor_tag_set_item
+    [GHSA-395p-m7q2-jqh7].
+  * Fix cbor_encode_half rounding of values too small for half
+    precision.
+  * Fix NULL dereference in cbor_copy, cbor_copy_definite, and
+    cbor_describe when a tag has no item set.
+  * Fix cbor_string_codepoint_count returning 0 for valid
+    indefinite strings.
+  * BREAKING: Preallocate definite arrays and maps in cbor_load
+    only as far as input can hold their items.
+  * Make _cbor_builder_append and _cbor_decref_free iterative to
+    run in constant native stack space.
+  * BREAKING: Inlined cbor_incref and cbor_decref fast paths;
+    no longer exported from shared library.
+  * BREAKING: Do not allocate zero-byte buffers for empty items.
+  * BREAKING: Decoders accept all well-formed simple values;
+    add simple_value callback to struct cbor_callbacks.
+  * BREAKING: cbor_encode_single and cbor_encode_double preserve
+    NaN sign and payload bits.
+  * BREAKING: Stop exporting internal _cbor_map_add_key and
+    _cbor_map_add_value.
+  * Add CBOR_TAG_* macro constants in cbor/tags.h.
+  * Stop linking the math library.
+  * Fix two bounds checks in cbor_stream_decode
+    [GHSA-frh9-3gqx-pqg2, GHSA-pj89-8hch-p7vp].
+- Package libcbor.so.0.15 as libcbor0_15 following SOVERSION bump.
+
+-------------------------------------------------------------------
 Tue Dec  1 13:28:02 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Run the upstream unit tests in %check with ctest. They are

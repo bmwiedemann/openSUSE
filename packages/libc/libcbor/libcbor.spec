@@ -17,8 +17,8 @@
 
 
 %define socurrent  0
-%define sorevision 14
-%define soage      0
+%define sorevision 15
+%define soage      1
 %define lname   libcbor%{socurrent}_%{sorevision}
 %global flavor @BUILD_FLAVOR@%{nil}
 
@@ -38,7 +38,7 @@ Name:           libcbor-doc
 %else
 Name:           libcbor
 %endif
-Version:        0.14.0
+Version:        0.15.1
 Release:        0
 Summary:        Library for parsing Concise Binary Object Representation (CBOR)
 License:        MIT
@@ -121,8 +121,7 @@ cp %{SOURCE1} %{buildroot}%{_mandir}/man3
 %ctest
 %endif
 
-%post -n %{lname} -p /sbin/ldconfig
-%postun -n %{lname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{lname}
 
 %if "%{flavor}" == "doc"
 %files
