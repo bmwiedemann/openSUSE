@@ -1546,4 +1546,13 @@
   * pam_timestamp: move the PAM_RUSER check into a helper</comment>
     <requestid>1402098</requestid>
   </revision>
+  <revision rev="160" vrev="1">
+    <srcmd5>099b59443d222d79dc6f50bcabd0754e</srcmd5>
+    <version>1.7.4+git1</version>
+    <time>1796921359</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.7.4+git1:
+  * pam_timestamp: make the path more unambiguous</comment>
+    <requestid>1404241</requestid>
+  </revision>
 </revisionlist>

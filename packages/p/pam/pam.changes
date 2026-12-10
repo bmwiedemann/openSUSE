@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 09 08:41:59 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Update to version 1.7.4+git1:
+  * pam_timestamp: make the path more unambiguous
+
+-------------------------------------------------------------------
 Tue Dec 01 17:08:43 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
 
 - Update to version 1.7.4:
