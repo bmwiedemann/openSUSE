@@ -23,4 +23,14 @@
     <comment>Push GNOME 51.1</comment>
     <requestid>1385398</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>c9b84053c78ff07a53efec1316f2b4de</srcmd5>
+    <version>1.2.0</version>
+    <time>1796936703</time>
+    <user>dimstar_suse</user>
+    <comment>- Exclude test-settings, test-acp-project-client, and
+  test-commit-builder in %check: these tests require an unisolated
+  environment (D-Bus session, PTY, Git committer info).</comment>
+    <requestid>1404958</requestid>
+  </revision>
 </revisionlist>

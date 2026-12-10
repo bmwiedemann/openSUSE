@@ -112,7 +112,11 @@ This package contains the development headers.
 
 %ifnarch %{ix86} %{arm} s390x
 %check
-%meson_test
+# Exclude tests requiring unisolated environment (D-Bus, PTY, Git commit)
+%{__meson} test -C %{_vpath_builddir} %{?_smp_mflags} --print-errorlogs \
+    --exclude test-settings \
+    --exclude test-acp-project-client \
+    --exclude test-commit-builder
 %endif
 
 %files -f %{name}.lang

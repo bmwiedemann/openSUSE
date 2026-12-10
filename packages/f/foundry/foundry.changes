@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 10:54:16 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Exclude test-settings, test-acp-project-client, and
+  test-commit-builder in %check: these tests require an unisolated
+  environment (D-Bus session, PTY, Git committer info).
+
+-------------------------------------------------------------------
 Wed Sep 30 16:49:52 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update version dependencies according to meson.build.
