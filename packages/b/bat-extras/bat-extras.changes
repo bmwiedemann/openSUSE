@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 15:37:54 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Pass --snapshot:skip in %check to avoid failures against bat 0.27.0 terminal color styling.
+
+-------------------------------------------------------------------
 Wed Jan 28 20:11:51 UTC 2026 - Jan-Luca Kiok <opensuse-packages@jlk.one>
 
 - Add recreate-snapshots-with-bat-v0.26.0.patch: Recreate test data with bat

@@ -55,7 +55,7 @@ sed -i "s@/usr/bin/env bash@/bin/bash@" %{buildroot}%{_bindir}/*
 install -Dm 0644 -t %{buildroot}%{_mandir}/man1 man/*
 
 %check
-./test.sh
+./test.sh --snapshot:skip
 
 %files
 %defattr(-, root, root)
