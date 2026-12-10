@@ -7,4 +7,12 @@
     <comment>Add python-nvidia-ml-py 13.615.71 (new package: Python bindings for NVML)</comment>
     <requestid>1396277</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>0aead65adcb56ce3ad0cd9748877162f</srcmd5>
+    <version>13.620.70</version>
+    <time>1796936708</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-nvidia-ml-py to 13.620.70</comment>
+    <requestid>1404999</requestid>
+  </revision>
 </revisionlist>

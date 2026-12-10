@@ -1,5 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 10 17:27:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 13.620.70:
+  * New NVML field IDs for GPU temperature and power
+    smoothing time, new vGPU UVM-stun capability, new
+    confidential-computing CPU caps and TDISP states,
+    NvLink info v3, GPU uptime API and conf-compute
+    settings v2, plus error-string and return-check fixes.
+
+-------------------------------------------------------------------
 Mon Nov  9 09:07:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package 13.615.71
-

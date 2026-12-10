@@ -17,7 +17,7 @@
 
 
 Name:           python-nvidia-ml-py
-Version:        13.615.71
+Version:        13.620.70
 Release:        0
 Summary:        Python bindings for the NVIDIA Management Library
 License:        BSD-3-Clause
