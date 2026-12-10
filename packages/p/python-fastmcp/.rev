@@ -115,4 +115,12 @@ no-dependency-on python-base false positives). source_validator clean.</comment>
     <comment>1</comment>
     <requestid>1402378</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>7e6067474cb916bb7a05f294281e9abd</srcmd5>
+    <version>3.4.13</version>
+    <time>1796919238</time>
+    <user>anag_factory</user>
+    <comment>Update python-fastmcp to 3.4.13: resource reads through mount or proxy resolve respelled URIs before auth.</comment>
+    <requestid>1404510</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec  6 02:55:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 3.4.13 (3.x maintenance release, no API or
+  dependency changes):
+  * Resource reads through a mount or proxy now resolve other
+    spellings of a URI (for example percent-encoded variants) to
+    the URI the template forwards before authorization, so that
+    resource visibility, auth and middleware rules apply.
+  * All 3.x users who mount or proxy servers with gated resources
+    are encouraged to upgrade.
+
+-------------------------------------------------------------------
 Wed Dec  2 09:12:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 3.4.12 (3.x maintenance release with
