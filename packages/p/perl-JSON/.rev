@@ -290,4 +290,27 @@
       - updated backportPP with JSON::PP 4.18</comment>
     <requestid>1353852</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>2c9c4d3766302a458f013f3d3afec867</srcmd5>
+    <version>4.120.0</version>
+    <time>1796921418</time>
+    <user>anag_factory</user>
+    <comment>- updated to 4.120.0 (4.12)
+   see /usr/share/doc/packages/perl-JSON/Changes
+  4.12 2026-12-07
+      With the help of AI tools,
+      - SECURITY: to_json, from_json and property() now accept only
+        known options, and croak on any other options (GH#64, jwrightecs++)
+      - SECURITY: filter_json_object given to from_json or property()
+        now accepts only a code reference, and sort_by given to to_json
+        or property() only a code reference, a number or the name of
+        a sub in the JSON::PP package
+      - SECURITY: PERL_JSON_BACKEND accepts only known values
+      - with -support_by_pp, boolean_values and allow_tags are kept
+        (filters are not)
+      - updated backportPP with JSON::PP 4.19, which also contains security fixes.
+        (Note that you usually need to update JSON::PP as well to override
+        the one bundled in the Perl core)</comment>
+    <requestid>1404451</requestid>
+  </revision>
 </revisionlist>

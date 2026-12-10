@@ -18,10 +18,10 @@
 
 %define cpan_name JSON
 Name:           perl-JSON
-Version:        4.110.0
+Version:        4.120.0
 Release:        0
-# 4.11 -> normalize -> 4.110.0
-%define cpan_version 4.11
+# 4.12 -> normalize -> 4.120.0
+%define cpan_version 4.12
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        JSON (JavaScript Object Notation) encoder/decoder
 URL:            https://metacpan.org/release/%{cpan_name}
