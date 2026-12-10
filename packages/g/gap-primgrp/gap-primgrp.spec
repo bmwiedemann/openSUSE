@@ -17,7 +17,7 @@
 
 
 Name:           gap-primgrp
-Version:        4.0.3
+Version:        5.0.0
 Release:        0
 Summary:        GAP: Primitive Permutation Groups Library
 License:        GPL-2.0-or-later
@@ -26,8 +26,7 @@ URL:            https://gap-packages.github.io/primgrp/
 Source:         https://github.com/gap-packages/primgrp/releases/download/v%{version}/primgrp-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  gap-rpm-devel
-Requires:       gap-core >= 4.10
-Requires:       gap-gapdoc >= 1.5
+Requires:       gap-core >= 4.16.1
 
 %description
 The PrimGrp package provides the library of primitive permutation

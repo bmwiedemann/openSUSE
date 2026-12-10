@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec 10 16:46:27 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 5.0.0
+  * Remove the irreducible solvable matrix groups (and their
+    functions). The gap-irredsol package covers the same groups
+    over a wider range of dimensions and fields. Use that instead.
+  * For 1444 groups of degree below 4096, `PrimitiveGroup(n, nr)`
+    returns other generators than in 4.0.3; the numbering is
+    unchanged.
+  * Ship the primitive groups of degree 4096 to 8191 with the
+    package. `PrimitiveGroupsAvailable` now returns `true` for
+    every degree below 8192.
+  * Speed up `PrimitiveIdentification` for Alt(n) and Sym(n), which
+    it now recognises before testing primitivity, and for solvable
+    groups, whose order it now takes from a pcgs instead of
+    Schreier-Sims.
+  * Speed up `AllPrimitiveGroups` and friends by deriving a degree
+    restriction from every `Size` and `Order` argument.
+  * Add `IsAlmostSimpleGroup` to the properties for which
+    `AllPrimitiveGroups` and `OnePrimitiveGroup` need not compute
+    the values.
+
+-------------------------------------------------------------------
 Tue Jul 28 22:17:19 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 4.0.3
