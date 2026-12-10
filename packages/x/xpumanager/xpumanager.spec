@@ -17,7 +17,7 @@
 
 
 Name:           xpumanager
-Version:        2.3.0
+Version:        2.4.0
 Release:        0
 Summary:        Intel data center GPU monitoring utility
 License:        MIT

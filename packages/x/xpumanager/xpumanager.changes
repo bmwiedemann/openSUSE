@@ -1,4 +1,89 @@
 -------------------------------------------------------------------
+Thu Dec 10 00:00:28 UTC 2026 - Markus Ebner <info@ebner-markus.de>
+
+- Update to version 2.4.0
+  * Add new xpu-smi query command to display a report of GPU identity, PCI link, clock throttle reasons, memory, utilization, temperatures, power, clocks and processes
+  * xpu-smi query supports selecting display sections, devices, JSON output, verbose output, continuous sampling and writing reports to a file
+  * xpu-smi query with --loop on a terminal now redraws only lines whose values have changed
+  * xpu-smi query omits unsupported or unavailable rows by default; --verbose displays them as Not Supported where applicable
+  * xpu-smi query now explains missing values caused by insufficient privileges, naming the required capability or device access
+  * Remove the unimplemented top-level -q / --query stub
+  * Add per-reason clock throttle fields, minimum/requested/efficient/TDP clocks, allowed hardware and software clock ranges, and supported graphics clocks to xpu-smi [ query | --query-gpu | dump ]
+  * Add instantaneous and memory-domain power readings, along with sustained, burst, peak, default and minimum power limits to xpu-smi [ query | --query-gpu | dump ]
+  * Add temperature throttle and shutdown thresholds, and maximum operating temperatures for GPU and memory, to xpu-smi [ query | --query-gpu | dump ]
+  * Split media utilization into video and video enhancement utilization in xpu-smi [ query | --query-gpu | dump ]
+  * Add reserved memory, retired and offline page counts, and memory health to xpu-smi [ query | --query-gpu | dump ]
+  * Add PCIe root-port link maximums, AER error counters, AtomicOp capabilities, memory BAR size, Resizable BAR state, PCI class codes and PCI slot to xpu-smi [ query | --query-gpu | dump ]
+  * Add graphics IP version, enabled SR-IOV VF count, scheduler and standby modes, device health, memory repair status, recovery action, performance factors, fan mode and fan count to xpu-smi [ query | --query-gpu | dump ]
+  * Add COMPUTE, PERFORMANCE and SUPPORTED_CLOCKS groups to xpu-smi dump --metrics
+  * Add --timeout option to abort commands that make no progress within the configured timeout; the default is 60 seconds plus 5 seconds per GPU on Linux, and 0 disables the timeout
+  * --timeout now prints a warning naming the stuck phase after half the timeout and exits with status 124 when the timeout expires
+  * Suspend command timeouts while firmware is being written or a GPU is being reset
+  * Add --all to xpu-smi ps and continuous default views to include idle runtime contexts that are hidden by default
+  * xpu-smi stats now reports per-process utilization for compute, copy, render and media engines, including EU active/stall utilization when available, using DRM fdinfo
+  * xpu-smi stats now derives engine-instance tables and device-level utilization from DRM fdinfo when Level Zero engine groups are unavailable, allowing reporting without root privileges
+  * xpu-smi config --reset and --coldreset can now reset wedged GPUs that are no longer reported by Level Zero, using PCI function reset through sysfs; other configuration changes remain unavailable for such devices
+  * xpu-smi updatefw now locks individual devices instead of the entire machine, allowing simultaneous firmware updates on different GPUs while reporting devices that are already being updated as busy
+  * xpu-smi -v now reports build provenance, including git description and commit, commit date, build time, build type and platform, as well as runtime Level Zero loader version, path and preloaded libraries
+  * xpu-smi -v now prints build information before Level Zero initialization, allowing the binary to be identified even when driver initialization fails
+  * XPU_SMI_LOG_LEVEL=DBG now includes the xpu-smi -v version report at the beginning of every debug log
+  * xpu-smi discovery, --query-gpu and the startup banner now report KMD Version on Windows, read from the GPU PCI device node
+  * xpu-smi health now reads the power TDP threshold from the AMC when available, falling back to device_thresholds.json and then the 300 W default; discovery reports the same value and caches AMC readings for the rest of the boot
+  * Correct per-process GPU memory calculation in xpu-smi ps when the driver reports memory in MiB instead of KiB, and display the memory unit in the output
+  * Clarify in the help text that per-process GPU memory is reported in KiB
+  * xpu-smi ps and the default view no longer attribute multi-GPU processes to GPUs on which they only initialized the runtime; use --all to include these idle runtime contexts
+  * Improve GPU name formatting in continuous default views by avoiding mid-word truncation, shortening names only for this view and wrapping at word boundaries; discovery, query, dump and JSON output retain full names
+  * Remove the unsupported Persistence-M field from continuous default views
+  * Collect device information in parallel during continuous default-view sampling, avoiding performance degradation as the number of GPUs and processes increases
+  * xpu-smi now retries serial number reads when the AMC is busy instead of reporting unknown until exit
+  * xpu-smi --query-gpu --format csv now accepts a space between --format and its value, in addition to the equals syntax
+  * Improve argument parsing errors to identify the argument that failed instead of always naming the first command-line argument
+  * utilization.gpu in xpu-smi [ query | --query-gpu | dump ] now reports the busiest engine as documented, instead of opening an EU metric stream per device; eu.active continues to report EU utilization
+  * Prevent PCIe throughput overflow on large byte counts and implausible rates when counters move backwards; idle PCIe links now report 0 kB/s instead of N/A
+  * Report unknown current GPU clocks as N/A instead of -1 MHz, and memory clocks reported as 0 MHz as N/A
+  * Report memory read/write bandwidth as N/A instead of invalid extremely large values when memory counters reset between samples, and prevent negative bandwidth utilization
+  * xpu-smi stats and dump now report GPU memory bandwidth utilization as 0 instead of N/A when peak memory bandwidth is unavailable; this is a placeholder, not a measured value
+  * xpu-smi stats now reports idle GT GPU and media clocks as 0 MHz instead of N/A, matching --query-gpu
+  * xpu-smi stats now reports idle DRM fdinfo engine utilization as 0 instead of N/A
+  * xpu-smi stats now samples devices in parallel and starts EU collection before interval sleep when -e is specified, avoiding runtime growth with the number of devices and samples
+  * Improve discovery SKU type reporting on systems where firmware replies take longer than 100 ms, and prevent firmware writes from waiting indefinitely
+  * xpu-smi listpciinfo now determines PCIe maximum generation and width from both ends of the slot link instead of the root port alone
+  * xpu-smi listpciinfo now reports unknown PCIe link attributes as N/A instead of invalid zero or maximum values, including string values in JSON output
+  * Prevent random topology export segmentation faults on Ubuntu 26.04 by excluding the hwloc 2.13 Level Zero discovery plugin, which calls zeDeviceGetProperties() with uninitialized structure fields
+  * Improve xpu-smi config -h help output by aligning the --pciedowngrade description, moving --fanid into the Options section and fixing text wrapping for --ignore-gpu-user-processes
+  * xpu-smi config --reset and amc -d now select GPUs using the same Level Zero device order as discovery, regardless of ZE_AFFINITY_MASK, and AMC and reset messages identify GPUs by PCI BDF
+  * Fix xpu-smi vgpu -l failures on kernels whose SR-IOV admin interface exposes only scheduling attributes by reading VF LMEM quotas from debugfs
+  * xpu-smi vgpu no longer provisions PF scheduling priority manually, allowing the xe driver to correctly provision VF preemption timeout and execution quantum
+  * Improve xpu-smi updatefw GFX_DATA image validation by checking image and device versions according to IGSC rules before flashing, and explain why incompatible or already-installed images are refused; --force does not override this check
+  * Improve firmware update error messages when Level Zero Sysman exposes no firmware handle, identifying the firmware type, device and missing shared igsc library when applicable
+  * Update AMC firmware transfers to follow DMTF MCTP/PLDM specifications, including multi-packet message handling, retries, cancellation on Ctrl+C or SIGTERM, and accurate completion reporting
+  * Fix incomplete AMC in-band file transfers by reading files section by section instead of only the first 512-byte section
+  * Lock the AMC bus per operation instead of for the lifetime of the process, wait up to 5 seconds for a busy AMC, and cache the serial number for the rest of the boot
+  * Validate AMC replies against their requests and preserve the serial number when firmware version reads fail
+  * xpu-smi amc --gpureset now masks the AER Surprise Link Down bit, removes the PCIe device, rescans it after reset and unmasks the bit again
+  * Prevent commands from hanging indefinitely when the driver does not answer RAS reads by applying time limits and reporting affected values as N/A
+  * Fix segmentation faults at exit when debug logging is enabled
+  * Report physical GPU memory size as total memory, falling back to the previous value when physical memory size is unavailable, improving iGPU memory telemetry
+  * Cap the default GPU shutdown temperature at the maximum reported by the driver sensors without changing thresholds already configured for a device
+  * Improve command startup time by querying GSC over MEI only when firmware data is needed, enumerating MEI devices once for all GPUs, deferring RAS error set enumeration until first use and reading process utilization with a single /proc walk for all devices
+  * Avoid logging errors when a device does not support RAS or has no temperature sensors
+  * Fix builds against driver zes_intel_gpu_sysman.h headers that do not define ZES_INTEL_MEM_TYPE_LPDDR5X
+  * Fix xpu-smi dump power spikes, 0 W and N/A readings on Intel Arc B-series GPUs when another tool reads the same telemetry, by retrying implausible energy counter readings and handling counter wraparound
+  * xpu-smi discovery now reports the memory vendor instead of always reporting N/A
+  * Remove unsupported Memory Date Code and Memory IC/Die Info fields from discovery text, JSON and --dump output
+  * Renumber discovery dump IDs for KMD Version and Thermal Design Power from 54 and 55 to 52 and 53
+  * Remove unsupported GPU Memory and Reserved components from xpu-smi health; move GPU Frequency from component 6 to component 4 and reject component 6 with a hint to use 4
+  * Validate xpu-smi health component and required device/list arguments before initializing the driver, returning JSON errors for invalid requests with -j
+  * Collect RAS CPER records in xpu-smi raslog through the standard Level Zero info log API instead of experimental Intel functions that return UNSUPPORTED_FEATURE on current drivers
+  * Replace invalid UTF-8 in device and firmware strings in xpu-smi <command> -j instead of aborting the command
+  * Route all AMC operations through the same MCTP request path used for firmware updates, supporting multi-packet replies, verifying packet checksums and retrying damaged or lost replies without resending GPU resets
+  * Reject AMC version strings containing non-printable ASCII characters
+  * Remove ECC and RAS error fields from xpu-smi [ query | --query-gpu | dump ] until driver RAS reads are reliable
+  * Remove the ECC metrics group from xpu-smi dump --metrics and report metrics 12-16, 29 and 30 as Unsupported
+  * Remove ecc.mode.current, ecc.errors.* and ras.* from accepted --query-gpu fields
+  * Require Level Zero 1.33.1 or newer (specification v1.18) for device health configuration and reading; health commands return UNSUPPORTED_FEATURE on older driver stacks while other functionality remains available
+
+-------------------------------------------------------------------
 Mon Oct 19 20:33:09 UTC 2026 - Markus Ebner <info@ebner-markus.de>
 
 - Update to version 2.3.0
