@@ -17,15 +17,15 @@
 
 
 Name:           gn
-Version:        0.20261113
+Version:        0.20261202
 Release:        0
 Summary:        A meta-build system that generates build files for Ninja
 License:        BSD-3-Clause
 URL:            https://gn.googlesource.com/
 Source0:        %{name}-%{version}.tar.xz
-Patch0:         redundant-move.patch
 Patch1:         subprocess-python36.patch
 Patch2:         gn-multiline-comment.patch
+Patch3:         gn-fix-unittest.patch
 BuildRequires:  ninja
 ExcludeArch:    ppc
 %if %{?suse_version} < 1600
@@ -44,13 +44,11 @@ GN is a meta-build system that generates build files for Ninja.
 
 %prep
 %setup -q
-%if 0%{?suse_version} > 1550
-%patch -P 0 -p1
-%endif
 if test $(readlink /usr/bin/python3) = "python3.6" ; then
 %patch -P 1 -p1
 fi
 %patch -P 2 -p1
+%patch -P 3 -p1
 
 %build
 ARCH_FLAGS="`echo %{optflags} | sed -e 's/-O2//g'`"

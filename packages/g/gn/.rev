@@ -319,4 +319,13 @@
     <comment>gn 0.20261113</comment>
     <requestid>1400886</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>ce794548c1b0c9330ea19d7629358e50</srcmd5>
+    <version>0.20261202</version>
+    <time>1796919218</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.20261202:
+needed for newer chromium builds</comment>
+    <requestid>1404330</requestid>
+  </revision>
 </revisionlist>

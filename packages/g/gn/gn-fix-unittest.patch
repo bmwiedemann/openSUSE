@@ -1,0 +1,11 @@
+--- gn-0.20261202/src/gn/target_unittest.cc	2026/12/03 15:15:04	1.1
++++ gn-0.20261202/src/gn/target_unittest.cc	2026/12/03 15:15:16
+@@ -1662,7 +1662,7 @@
+     // Marking the generated_file() as testonly makes the testonly one pass.
+     gen.set_testonly(true);
+     err = Err();
+-    EXPECT_EQ(walk_dep == &testonly, gen.RunChecksAfterResolution(&err));
++    EXPECT_EQ((walk_dep == &testonly), gen.RunChecksAfterResolution(&err));
+   }
+ }
+ 

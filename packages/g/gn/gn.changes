@@ -1,4 +1,50 @@
 -------------------------------------------------------------------
+Thu Dec 03 15:01:10 UTC 2026 - Ruediger Oertel <ro@suse.com>
+
+- Update to version 0.20261202:
+  * Add CompatibilityLevel type for backwards-incompatible GN changes
+  * Remove unused src/base/strings/string_tokenizer.h
+  * Replace Semaphore with std::counting_semaphore
+  * Remove ContainsKey and dead code from stl_util.h
+  * Fix sorting imports with comments
+  * Remove unused locals, fields, params in src/gn
+  * Remove base::Erase{,If} and use std::erase_if
+  * Remove redundant base::ElapsedTimer
+  * Remove unused methods in commands, tools, writers
+  * Replace base::span with C++20 std::span
+  * Delete incomplete BuildSettings/Args copy ctors
+  * Enable unused/unneeded member function warnings
+  * Remove src/base/numerics/
+  * Remove legacy OutputType setter from Target.
+  * Migrate tests to use new Target constructor
+  * Migrate target generators to use the new target overload
+  * Remove -Wno-deprecated-copy from build/gen.py
+  * Remove -Wno-redundant-move and fix warnings
+  * Initialize output type in Target constructor.
+  * Make item non-copyable and non-movable.
+  * Remove -Wno-unused-variable and fix warnings
+  * rust: Omit non-Rust link deps from rlib order-only deps
+  * Allow usage of swift tool outputs in other targets' inputs
+  * Allow expansion of {{framework_dirs}} in swift tool
+  * Make "/C:/<source root>" source-relative on Windows
+  * Don't pass an empty refspec to git fetch in gn trybuilds
+  * Fix Python path handling across Windows drives
+  * Add myself to GN owners
+  * Remove undefined declarations in src/gn headers
+  * Move inactive owners to last resort
+  * Fix release stripping and test_with_scope target
+  * Add dep_keys to generated_file()
+  * Avoid temporary allocations in Scope and Template
+  * Remove 15 unreferenced files in base and build
+  * Allow script_executable in .gn to be a list of strings
+  * Add walk_deps to generated_file()
+  * Don't pass diagnostic switches to the regeneration command
+  * Check headers as well as sources for generated files.
+- drop redundant-move.patch (upstream)
+- add patch: gn-fix-unittest.patch
+  fix a compiler warning (using Werror)
+
+-------------------------------------------------------------------
 Sat Nov 21 11:38:22 UTC 2026 - Ruediger Oertel <ro@suse.com>
 
 - ignore check results on 15.7

@@ -2,7 +2,7 @@
   <service name="obs_scm" mode="manual">
     <param name="scm">git</param>
     <param name="url">https://gn.googlesource.com/gn.git</param>
-    <param name="revision">ddc6c4ae595393d43b38e62f2e2baa7661af716f</param>
+    <param name="revision">8ef21ed093fb0e0d589233e887dc6e14f28a8d36</param>
     <param name="versionformat">0.%cd</param>
     <param name="changesgenerate">enable</param>
   </service>
