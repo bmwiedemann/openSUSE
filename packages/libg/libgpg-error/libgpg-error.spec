@@ -18,7 +18,7 @@
 
 
 Name:           libgpg-error
-Version:        1.61
+Version:        1.62
 Release:        0
 Summary:        Library That Defines Common Error Values for All GnuPG Components
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -29,12 +29,7 @@ Source1:        https://gnupg.org/ftp/gcrypt/libgpg-error/%{name}-%{version}.tar
 # http://www.gnupg.org/signature_key.en.html
 Source2:        %{name}.keyring
 Source3:        baselibs.conf
-#PATCH-FIX-OPENSUSE Do not pull revision info from GIT when autoconf is run
-Patch0:         libgpg-error-nobetasuffix.patch
-# PATCH-FIX-UPSTREAM - https://github.com/gpg/libgpg-error/commit/bfdf7b0b7b62f4463451a7d5f8408cec75520dca
-Patch1:         libgpg-error-fix-armv7.patch
 BuildRequires:  fdupes
-BuildRequires:  libtool
 BuildRequires:  pkgconfig
 
 %description
@@ -68,7 +63,6 @@ Files needed for software development using libgpg-error.
 %autosetup -p1
 
 %build
-autoreconf -fiv
 %configure \
 	--disable-static \
 	--enable-install-gpg-error-config \

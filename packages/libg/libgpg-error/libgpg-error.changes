@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec  8 07:24:49 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- Update to 1.62:
+  * New keywords "upcase" and "nolf" for gpgrt_log_printhex
+  * estream: Skip the read-only stream when IN_ATEXIT is true
+  * Fix gpgrt_ftrylockfile
+- drop libgpg-error-fix-armv7.patch, no longer needed
+- drop libgpg-error-nobetasuffix.patch, same
+
+-------------------------------------------------------------------
 Mon Nov 23 16:27:07 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Synchronize openSUSE:Factory with SLFO:Main. This makes
