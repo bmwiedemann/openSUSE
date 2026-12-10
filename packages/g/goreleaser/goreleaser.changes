@@ -1,4 +1,48 @@
 -------------------------------------------------------------------
+Mon Dec 07 12:41:30 UTC 2026 - Felix Niederwanger <felix.niederwanger@suse.de>
+
+- Update to version 2.20.5:
+  * Merge commit from fork
+  * fix(aur): avoid double template rendering of description (#7390)
+  * fix(mcp): guard missing official metadata on publish (#7389)
+  * fix: redact secrets from command logs and errors (#7388)
+  * ci(deps): bump the actions group with 3 updates (#7386)
+  * chore(deps): bump the gomod group with 5 updates (#7387)
+  * chore: enforce builder/docs rules in tests and add minimal AGENTS.md (#7384)
+  * chore: auto-update generated files (#7383)
+  * ci: update sponsors
+  * docs: update
+  * chore: auto-update generated files (#7367)
+  * chore(deps): bump the gomod group across 1 directory with several updates
+  * docs: run custom publisher example from the working directory (#7364)
+  * fix(git): don't fail when the repository has no remotes (#7344)
+  * fix(snapcraft): do not skip arm64, 386 and ppc64le with multiple variants (#7356)
+  * fix(node): expose the Go os and arch in the .Os and .Arch template fields (#7355)
+  * fix(winget): use the first character of non-ASCII package identifiers in the default path (#7360)
+  * fix(docs): replace removed cascade._target with cascade.target (#7365)
+  * fix(sign): allow .Env in the env templates (#7357)
+  * fix(archive): keep the first listed file when destinations collide (#7362)
+  * fix(bun): expose the Go arch in the .Arch template field (#7347)
+  * fix(docs): fix social cards and meta tags across goreleaser.com (#7363)
+  * chore(deps): bump the docker group across 1 directory with 2 updates (#7352)
+  * chore(deps): bump the gomod group with 7 updates (#7353)
+  * ci(deps): bump the actions group with 10 updates (#7354)
+  * chore: auto-update generated files (#7358)
+  * Merge commit from fork
+  * fix(makeself): let the project env override the inherited environment (#7339)
+  * chore(deps): bump the gomod group with 8 updates (#7337)
+  * fix(archive): reject archive entries escaping the archive root (#7333)
+  * docs: explain how to add a builder (#7299)
+  * fix(scoop): error on multiple archives for the same windows architecture (#7340)
+  * fix: duplicate warning for binary archives (#7349)
+  * fix(docker): retry pushes that fail with unknown blob (#7343)
+  * chore: auto-update generated files (#7350)
+  * chore(deps): bump the docker group across 1 directory with 2 updates (#7336)
+  * ci(deps): bump the actions group with 5 updates (#7338)
+  * chore: auto-update generated files (#7341)
+  * chore: auto-update generated files (#7335)
+
+-------------------------------------------------------------------
 Tue Nov 24 10:53:21 UTC 2026 - Felix Niederwanger <felix.niederwanger@suse.de>
 
 - Update to version 2.20.3:
