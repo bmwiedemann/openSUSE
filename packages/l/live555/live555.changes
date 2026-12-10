@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec  9 08:18:32 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 2026.12.08:
+  * Fixed bugs in "H264VideoRTPSource", "H265VideoRTPSource", and
+    "AMRAudioRTPSource" that could potentially cause malicious RTSP servers to
+    crash RTSP clients.
+- Changes from version 2026.12.04:
+  * Fixed a bug that could cause a RTSP server crash when a client tried to
+    request a RTSP 'seek' or 'scale' operation on a MP3 stream from a Matroska
+    file.
+- Bump sover to 123 following upstream changes.
+
+-------------------------------------------------------------------
 Wed Dec  2 07:29:09 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 2026.12.01:
