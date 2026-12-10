@@ -15,11 +15,12 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
+
 %bcond_with doc
 
-%define lname   libabigail9
+%define lname   libabigail11
 Name:           libabigail
-Version:        2.10
+Version:        3.1
 Release:        0
 Summary:        Application Binary Interface Generic Analysis and Instrumentation Library
 License:        Apache-2.0 WITH LLVM-exception
@@ -83,8 +84,9 @@ ABIGAIL constructs, manipulates, (de-)serializes ABI-relevant
 artifacts, such as types, variable, fonctions and declarations
 (collectively, the ABI corpus) of a given library or program.
 
-This subpackage contains the ABIGAIL utilities allowing to infer
-interesting conclusions about these differences.
+This subpackage contains the ABIGAIL utilities for e.g. comparing the
+interfaces of ELF binaries resulting from the compilation of C or C++
+programs.
 
 %prep
 %autosetup -p1

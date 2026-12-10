@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec  9 13:16:44 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 3.1
+  * dwarf-reader: Handle virtual method added to a decl-only class
+  * ir: Avoid crashing when function type is nullptr
+
+-------------------------------------------------------------------
+Fri Oct  9 11:27:25 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 3.0
+  * Performance improvements when analyzing ELF binaries
+    accompanied with a high volume of DWARF debug information.
+    (Not enabled currently in openSUSE due to elfutils
+    not having threading enabled.)
+  * The ABIXML format is updated to make it more robust in a
+    parallel processing context. The ABIXML format version is now
+    3.0. libabigail tools can consume ABIXML files in the pre-3.0
+    format, but will only emit ABIXML output in the 3.0 format.
+
+-------------------------------------------------------------------
 Mon Jun 15 17:13:47 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.10
