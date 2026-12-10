@@ -950,4 +950,14 @@
   * Updated translations.</comment>
     <requestid>1401573</requestid>
   </revision>
+  <revision rev="114" vrev="1">
+    <srcmd5>543a5ad28fa08f195222b7decb07c101</srcmd5>
+    <version>50.2</version>
+    <time>1796919304</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 50.2:
+  * Stage downloads in a private temporary directory
+  * Updated translations.</comment>
+    <requestid>1404648</requestid>
+  </revision>
 </revisionlist>
