@@ -749,4 +749,12 @@ Needs to go together with selinux-policy change</comment>
 -</comment>
     <requestid>1402965</requestid>
   </revision>
+  <revision rev="75" vrev="2">
+    <srcmd5>b7c61afbe58e36c891283a4a0a469199</srcmd5>
+    <version>3.12</version>
+    <time>1796919170</time>
+    <user>anag_factory</user>
+    <comment>see old SR</comment>
+    <requestid>1404354</requestid>
+  </revision>
 </revisionlist>

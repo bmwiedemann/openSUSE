@@ -111,7 +111,7 @@ stores must be migrated before any commands that modify or use the store
 (e.g. semodule, semanage) can be executed.
 
 %prep
-%setup -q
+%autosetup -p 2 -n libsemanage-%{version}
 # Replace /usr/libexec with whatever the distro defines as libexecdir - across all files
 grep /usr/libexec . -rl | xargs sed -i "s|/usr/libexec|%{_libexecdir}|g"
 
@@ -142,6 +142,7 @@ done
 
 %files -n %{libname}
 %{_libdir}/libsemanage.so.*
+%license LICENSE
 
 %files conf
 %dir %{_sysconfdir}/selinux

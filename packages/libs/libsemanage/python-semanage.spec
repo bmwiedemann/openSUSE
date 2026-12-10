@@ -55,7 +55,7 @@ This package contains the Python bindings for developing
 SELinux policy management applications.
 
 %prep
-%autosetup -p1 -n libsemanage-%{version}
+%autosetup -p 2 -n libsemanage-%{version}
 # Replace /usr/libexec with whatever the distro defines as libexecdir - across all files
 grep /usr/libexec . -rl | xargs sed -i "s|/usr/libexec|%{_libexecdir}|g"
 

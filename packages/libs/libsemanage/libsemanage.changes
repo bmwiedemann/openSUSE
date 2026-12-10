@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 15:48:05 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Unify toolchain packages to %autosetup
+
+-------------------------------------------------------------------
 Thu Dec  3 09:00:36 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12
@@ -55,6 +60,11 @@ Mon Jul  6 15:16:46 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
     - libsemanage: use 'bool' for boolean options
     - libsemanage: Do not use vfork()
     - libsemanage: Do not discard ‘const’ qualifier
+
+-------------------------------------------------------------------
+Thu Nov  5 16:22:38 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Install the LICENSE file in the library subpackage
 
 -------------------------------------------------------------------
 Fri Mar  16 12:51:28 UTC 2026 - Zdenek Kubala <zkubala@suse.com>
