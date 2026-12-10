@@ -84,4 +84,28 @@
     <comment></comment>
     <requestid>1352011</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>9ed97feae090dee4d672a871dc1ce392</srcmd5>
+    <version>3.0.5</version>
+    <time>1796919314</time>
+    <user>anag_factory</user>
+    <comment>
+- Update to version 3.0.5:
+  * log: Add function to display corosync errors
+  * qnetd: Support multiple server certificates
+  * qnetd-certutil: Support adding multiple CAs
+  * qnetd-certutil: Allow custom cert nicknames
+  * qdevice-net: Log debug SSL connection info
+  * nss-sock: Use SSL_ConfigServerCert
+  * qdevice-net: Add key type and paramset options
+  * qnetd-certutil: Add key type and paramset options
+  * certutil: Add errx helper
+  * certutil: Use strict mode
+  * qdevice-net-certutil: Refactor a bit
+  * qdevice-net-certutil: Add option for key size
+  * qnetd-certutil: Add option for key size
+  * configure: add --with-bash option
+  * log: Fix build on musl libc</comment>
+    <requestid>1404669</requestid>
+  </revision>
 </revisionlist>

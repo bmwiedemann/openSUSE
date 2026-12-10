@@ -25,11 +25,11 @@
 
 Name:           corosync-qdevice
 Summary:        The Corosync Cluster Engine Qdevice
-Version:        3.0.4
+Version:        3.0.5
 Release:        0%{?gitver}%{?dist}
 License:        BSD-3-Clause
 URL:            https://github.com/corosync/corosync-qdevice
-Source0:        https://github.com/corosync/corosync-qdevice/releases/download/v%{version}%{?gittarver}/%{name}-%{version}%{?gittarver}.tar.gz
+Source0:        %{name}-%{version}%{?gittarver}.tar.zst
 Patch0:         0001-harden-services-with-systemd-sandboxing.patch
 
 # Runtime bits
