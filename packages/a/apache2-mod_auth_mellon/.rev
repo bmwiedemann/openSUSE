@@ -58,4 +58,12 @@
     <comment>CVE-2026-133166</comment>
     <requestid>1403156</requestid>
   </revision>
+  <revision rev="8" vrev="2">
+    <srcmd5>1a747b2f67aaa1a06523820b27694800</srcmd5>
+    <version>0.19.2</version>
+    <time>1796919334</time>
+    <user>anag_factory</user>
+    <comment>[bsc#1294047], CVE-2026-133166</comment>
+    <requestid>1404951</requestid>
+  </revision>
 </revisionlist>
