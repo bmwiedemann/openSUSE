@@ -1,0 +1,6 @@
+addFilter("chromium-builddeps-crubit-.*: E: backup-file-in-package.*")
+addFilter("chromium-builddeps-crubit-.*: E: devel-file-in-non-devel-package.*")
+addFilter("chromium-builddeps-crubit-.*: E: filelist-forbidden.*")
+addFilter("chromium-builddeps-crubit-.*: E: suse-filelist-forbidden.*")
+addFilter("chromium-builddeps-crubit-.*: E: env-script-interpreter.*")
+
