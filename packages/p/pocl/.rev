@@ -341,4 +341,12 @@
 - Enable building with LLVM 21. (forwarded request 1369931 from jsulig)</comment>
     <requestid>1371947</requestid>
   </revision>
+  <revision rev="39" vrev="1">
+    <srcmd5>4743525079b271b7f85e3e1599d02970</srcmd5>
+    <version>7.2</version>
+    <time>1796919328</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404694</requestid>
+  </revision>
 </revisionlist>

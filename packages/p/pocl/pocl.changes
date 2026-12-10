@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Nov 24 21:30:00 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Select clang21-devel on Leap 15.7 to resolve an ambiguous build
+  dependency.
+
+-------------------------------------------------------------------
+Thu Sep 24 08:25:18 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 7.2:
+  * OpenCL 3.0 conformance results submitted for x86-64 and RISC-V
+    CPU devices using OpenCL C and SPIR-V inputs.
+  * Add support for LLVM 22 with CPU and Level Zero devices, and
+    LLVM 23 with CPU devices.
+  * Add CPU support for cl_khr_extended_bit_ops, cl_khr_device_uuid,
+    cl_khr_suggested_local_work_size and cl_khr_integer_dot_product.
+  * Fix an out-of-bounds read in clSetKernelExecInfo when registering
+    indirect USM pointers.
+  * Drop support for LLVM 17.
+- Remove 0000-handle-required-flags-with-CMake-4.4.patch, now upstream.
+
+-------------------------------------------------------------------
 Wed Aug  5 13:08:38 UTC 2026 - JS <obs.coke518@passinbox.com>
 
 - Fix build

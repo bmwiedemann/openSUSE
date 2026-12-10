@@ -45,7 +45,7 @@
 %endif
 
 Name:           pocl
-Version:        7.1
+Version:        7.2
 Release:        0
 Summary:        Portable Computing Language - an OpenCL implementation
 # The whole code is under MIT
@@ -56,9 +56,12 @@ URL:            https://portablecl.org/
 Source0:        https://github.com/pocl/pocl/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source98:       maint.README
 Source99:       pocl-rpmlintrc
-Patch0:         0000-handle-required-flags-with-CMake-4.4.patch
-# Version 7.1: Supports LLVM versions 19, 20 and 21
-BuildRequires:  (clang19-devel or clang20-devel or clang21-devel)
+# Version 7.2 supports LLVM 18 through 23.
+%if 0%{?sle_version} == 150700
+BuildRequires:  clang21-devel
+%else
+BuildRequires:  (clang19-devel or clang20-devel or clang21-devel or clang22-devel or clang23-devel)
+%endif
 BuildRequires:  cmake >= 3.15
 BuildRequires:  gcc%{?force_gcc_version}-c++ >= 9.3
 BuildRequires:  ninja
