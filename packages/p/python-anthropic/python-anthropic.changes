@@ -1,4 +1,51 @@
 -------------------------------------------------------------------
+Thu Dec 10 01:50:50 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.19.0:
+  * API: async tools and Managed Agents custom tool policies;
+    status on tool results, wait_20261101 tool and
+    capabilities.async_tools; Tag Bundle repositories and
+    plugins; Connectors, requests and blocks in Admin API
+  * API: read and replace the IP allowlist; new error codes
+    (compliance_api_in_use, inference_geo_required,
+    linked_billing_required, baa_confirmation_required,
+    media and JSON/text limit failures); cryptanalysis
+    refusal category
+  * Fix AWS clients mixing credentials across renewals, which
+    AWS rejects with 403; send compliance routes to the
+    organization endpoint on Google Cloud
+  * Parsing keeps falsy answers ([], 0, False) in parsed_output
+    instead of None; keep threading past thread_not_found
+  * Streaming: a stream silent for 5 minutes raises
+    APITimeoutError (was 10 minutes); opening still allows
+    10 minutes
+  * Remove retired Claude Mythos Preview model; docs and
+    internal cleanups; fix lint with anyio 4.14
+
+-------------------------------------------------------------------
+Mon Dec  7 21:04:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.18.0:
+  * API: plugin_id in organization skills analytics; policy
+    attestations and eligibility lists in beta user profiles;
+    storage_capacity_reached workspace error code; user_profile_ids
+    filter when listing workspaces; middleware APIRequest.path
+  * Client: re-derive bedrock/vertex base_url on region change;
+    renamed properties no longer duplicated in repr() and
+    to_json();
+    stream and parse crashes on pydantic v1 fixed; auth headers
+    hidden in debug logs, sensitive values print REDACTED in
+    repr();
+    union responses pick the variant by its discriminator; raw
+    responses with middleware now raise API errors; dropped
+    connections and failed token requests raise APIConnectionError
+  * Environments: memory folders and read-only directories are
+    protected against paths with another spelling; unsaved memory
+    files are reported after bash
+  * Pagination continues past an empty page while last_id is set;
+    agent toolset read detects image and PDF files by content
+
+-------------------------------------------------------------------
 Thu Dec  3 20:43:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.17.0:

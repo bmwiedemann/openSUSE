@@ -444,4 +444,12 @@ claude-sonnet-4-5 is deprecated. No new dependencies.
     <comment>Update python-anthropic to 2.17.0: beta analytics projects, x-should-retry and middleware fixes, picklable ParsedMessage, exact loopback check</comment>
     <requestid>1402910</requestid>
   </revision>
+  <revision rev="43" vrev="1">
+    <srcmd5>442402e9a6f8e6edd008ce6ce5ebf72f</srcmd5>
+    <version>2.19.0</version>
+    <time>1796936716</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 2.19.0</comment>
+    <requestid>1405031</requestid>
+  </revision>
 </revisionlist>
