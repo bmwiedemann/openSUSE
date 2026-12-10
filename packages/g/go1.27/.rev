@@ -158,4 +158,41 @@
   * go#82657 runtime: nil-pointer panic in a promoted-method wrapper becomes &quot;traceback did not unwind completely&quot; under -race</comment>
     <requestid>1396635</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>d562c4c5b7642c0a4fed0759a076bb60</srcmd5>
+    <version>1.27.5</version>
+    <time>1796919172</time>
+    <user>anag_factory</user>
+    <comment>- go1.27.5 (released 2026-12-08) includes security fixes to the
+  encoding/json, encoding/json/v2, mime, mime/multipart, and
+  net/http packages, as well as bug fixes to cgo, the go command,
+  the compiler, the runtime, and the crypto/fips140, crypto/tls,
+  encoding/json, net, net/http, and time packages.
+  Refs boo#1272545 go1.27 release tracking
+  CVE-2026-97044 CVE-2026-97047 CVE-2026-97048 CVE-2026-97049 CVE-2026-97050 CVE-2026-97053
+  * go#82107 encoding/json: appendIndent makes no progress with empty indent
+  * go#82108 go#83251 boo#1294027 security: fix CVE-2026-97050 encoding/json: excessive memory consumption from unused JSON errors in decoding
+  * go#82246 cmd/compile: linker panic &quot;R_USEIFACE ... references type:.eqfunc... which is not a type or itab&quot; with reflect.TypeFor[T]().Comparable()
+  * go#82338 net: UDPConn.WriteMsgUDP reports zero bytes after a successful synchronous send on Windows
+  * go#82363 testing: Fuzz testing with fuzztime flag sometimes fails incorrectly with &quot;context deadline exceeded&quot;
+  * go#82552 net: Resolver.LookupNetIP strips IPv6 zone from resolved addresses
+  * go#82703 internal/fuzz,cmd/go: fuzz coordinator quickly runs out of address space on linux/386
+  * go#82784 runtime/race: race detected inside a channel timer's sendTime crashes the process with SIGSEGV instead of reporting
+  * go#82809 encoding/json: does not document support for embed
+  * go#82838 cmd/compile: amd64/386 miscompile (comparison sharing flags with an SBB carry mask reads them clobbered)
+  * go#82886 html/template: document safe JavaScript template interpolation
+  * go#83034 go#82374 boo#1294023 security: fix CVE-2026-97044 net/http: excessive CPU consumption in IDNA processing
+  * go#83118 time: ZoneBounds returns an end before the instant in leap years served by the TZ footer rule
+  * go#83136 cmd/go: go1.27.4 rejects Rust static libraries in #cgo LDFLAGS
+  * go#83183 lib/fips140: fix ML-KEM CAST and re-seal v1.26.0
+  * go#83346 go#82948 boo#1294024 security: fix CVE-2026-97047 net/http/httputil: excessive CPU usage in ReverseProxy when forwarding many trailers
+  * go#83384 go#83349 boo#1294028 security: fix CVE-2026-97053 net/http: HTTPS proxy HTTP/2 connection pooled under target authority
+  * go#83421 cmd/compile: loop invariant pass hoists unsafe.Pointer arithmetic out of its guard, leaving a bad pointer live across calls
+  * go#83423 cmd/compile: phiopt special case rewrites a loop-carried bool Phi into the entry branch condition (wrong code)
+  * go#83643 cmd/go: support ML-DSA signatures for SumDB notes
+  * go#83645 crypto/tls: add GODEBUGs for configuring KEX and Auth
+  * go#83647 crypto/tls: harden key shares and ordering
+  * go#83814 go#83243 boo#1294025 security: fix CVE-2026-97048 net/http, net/http/httputil, mime/multipart: excessive allocations in media type parsing</comment>
+    <requestid>1404083</requestid>
+  </revision>
 </revisionlist>
