@@ -467,4 +467,12 @@ its own request first.</comment>
     <comment>Update to version 0.11.128</comment>
     <requestid>1404231</requestid>
   </revision>
+  <revision rev="39" vrev="1">
+    <srcmd5>7eed1e0fac9221c11897e0d4a7c4673d</srcmd5>
+    <version>0.11.131</version>
+    <time>1796936697</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates to 0.11.131: metadata-only shim, bundle pins move</comment>
+    <requestid>1404551</requestid>
+  </revision>
 </revisionlist>
