@@ -1,0 +1,31 @@
+From 8284553167b54f07539a0a78b9b7c7f91415b2f0 Mon Sep 17 00:00:00 2001
+From: Olga Kornievskaia <okorniev@redhat.com>
+Date: Fri, 27 Nov 2026 13:34:47 -0500
+Subject: [PATCH] libtirpc: add missing boundary restriction to
+ xdr_rpc_gss_unwrap_data
+
+Add a boundary restriction to the xdr_rpc_gss_buf() call for the RPCSEC_GSS_SVC_PRIVACY case.
+
+Fixes: 65d27459fe56 ("libtirpc: Bound maxsize in xdr_rpc_gss_unwrap_data() decode calls"
+Signed-off-by: Olga Kornievskaia <okorniev@redhat.com>
+Signed-off-by: Steve Dickson <steved@redhat.com>
+---
+ src/authgss_prot.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/authgss_prot.c b/src/authgss_prot.c
+index d80ba17..e452d6a 100644
+--- a/src/authgss_prot.c
++++ b/src/authgss_prot.c
+@@ -251,7 +251,7 @@ xdr_rpc_gss_unwrap_data(XDR *xdrs, xdrproc_t xdr_func, caddr_t xdr_ptr,
+ 	}
+ 	else if (svc == RPCSEC_GSS_SVC_PRIVACY) {
+ 		/* Decode databody_priv. */
+-		if (!xdr_rpc_gss_buf(xdrs, &wrapbuf, (u_int)-1)) {
++		if (!xdr_rpc_gss_buf(xdrs, &wrapbuf, RPCSEC_GSS_MAX_UNWRAP)) {
+ 			LIBTIRPC_DEBUG(1, ("xdr_rpc_gss_unwrap_data: decode databody_priv failed"));
+ 			return (FALSE);
+ 		}
+-- 
+2.56.0
+

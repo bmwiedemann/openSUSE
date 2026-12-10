@@ -25,6 +25,7 @@ License:        BSD-3-Clause
 URL:            https://sourceforge.net/projects/libtirpc/
 Source:         https://download.sourceforge.net/libtirpc/%{name}-%{version}.tar.bz2
 Source1:        baselibs.conf
+Patch0:         0001-libtirpc-add-missing-boundary-restriction-to-xdr_rpc.patch
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(krb5)
 

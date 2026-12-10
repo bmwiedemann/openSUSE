@@ -584,4 +584,12 @@ Added: libtirpc-getbroadifs-crash.patch (forwarded request 220501 from okir)</co
 - Spec cleanup: drop obsolete Group tags.</comment>
     <requestid>1386751</requestid>
   </revision>
+  <revision rev="66" vrev="2">
+    <srcmd5>03a4716c1137690a138af8d2a3527cc5</srcmd5>
+    <version>1.3.8</version>
+    <time>1796919202</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404372</requestid>
+  </revision>
 </revisionlist>
