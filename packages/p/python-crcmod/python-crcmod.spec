@@ -1,7 +1,7 @@
 #
 # spec file for package python-crcmod
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -58,12 +58,14 @@ C/C++ source code that can be used in another application.
 %python_expand %fdupes %{buildroot}%{$python_sitearch}/crcmod
 
 %check
-%python_expand PYTHONPATH=%{buildroot}%{$python_sitearch} $python -c 'import crcmod'
+%python_expand PYTHONPATH=%{buildroot}%{$python_sitearch} $python test/test_crcmod.py
 
 %files %{python_files}
 %license LICENSE
 %doc README changelog
 %{python_sitearch}/crcmod
+%exclude %{python_sitearch}/crcmod/test.py
+%exclude %{python_sitearch}/crcmod/__pycache__/test.*
 %{python_sitearch}/crcmod-%{version}.dist-info
 
 %changelog

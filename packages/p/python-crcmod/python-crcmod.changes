@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  9 18:30:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream unit tests in %check.
+- Do not ship the crcmod test module in the runtime package.
+
+-------------------------------------------------------------------
 Tue Apr 16 09:35:29 UTC 2024 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
 
 - Switch package to modern Python Stack on SLE-15
