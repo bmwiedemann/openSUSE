@@ -661,4 +661,12 @@ Please consider for 13.2, which already has 4.2.0-RC1 and the only change is the
     <comment>1</comment>
     <requestid>1395899</requestid>
   </revision>
+  <revision rev="63" vrev="2">
+    <srcmd5>6d6e1e2a1eb1b50d431e562c78ae9c5d</srcmd5>
+    <version>6.2.0</version>
+    <time>1796936703</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1404692</requestid>
+  </revision>
 </revisionlist>

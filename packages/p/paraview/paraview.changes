@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Thu Dec 10 10:36:13 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add cmake(Qt6Tools) BuildRequires for Qt6 builds (required by ParaViewClient.cmake).
+
+-------------------------------------------------------------------
 Fri Nov  6 01:03:13 UTC 2026 - Vicente Adolfo Bolea Sanchez <vicente.bolea@gmail.com>
 
 - Update to version 6.2.0:

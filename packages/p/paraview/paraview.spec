@@ -85,6 +85,7 @@ BuildRequires:  pkgconfig(Qt%{qt_ver}Widgets)
 %if %{qt_ver} == 5
 BuildRequires:  pkgconfig(Qt5X11Extras)
 %else
+BuildRequires:  cmake(Qt6Tools)
 BuildRequires:  pkgconfig(Qt6Core5Compat)
 BuildRequires:  pkgconfig(Qt6OpenGLWidgets)
 %endif
