@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 10 08:20:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.6.3:
+  * Add donation support through Open Collective: a Support
+    section in the README, a Sponsor button and an npm fund
+    field
+  * No code changes: same Rust sources and vendored crates,
+    same eight dlsym entry points; no consumer rebuild needed
+
+-------------------------------------------------------------------
 Tue Nov 24 13:16:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.6.2:

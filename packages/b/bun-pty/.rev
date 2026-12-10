@@ -66,4 +66,12 @@ Maintainer: pluskalm (package-level role set in devel:tools _meta).</comment>
     <comment>Update bun-pty to 0.6.2: FreeBSD x64 support, no Rust changes.</comment>
     <requestid>1400297</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>2614f478054c0ef4e0cacf95076b3e4b</srcmd5>
+    <version>0.6.3</version>
+    <time>1796919269</time>
+    <user>anag_factory</user>
+    <comment>Update bun-pty to 0.6.3: donation support, no code changes.</comment>
+    <requestid>1404584</requestid>
+  </revision>
 </revisionlist>
