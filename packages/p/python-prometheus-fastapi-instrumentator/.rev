@@ -15,4 +15,12 @@
     <comment>Update to version 8.1.0: new optional should_include_root_path Instrumentator parameter (defaults to False, metrics unchanged), fix route-name resolution when the app sets a root_path, fix nested app/route handling regression from 8.0.1</comment>
     <requestid>1367845</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>40a93d42453c87f6a63de04264aff1d5</srcmd5>
+    <version>8.1.1</version>
+    <time>1796919249</time>
+    <user>anag_factory</user>
+    <comment>Update python-prometheus-fastapi-instrumentator to 8.1.1: handler-label leak, inprogress namespace, background-task duration and Content-Length fixes.</comment>
+    <requestid>1404530</requestid>
+  </revision>
 </revisionlist>

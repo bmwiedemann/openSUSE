@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-prometheus-fastapi-instrumentator
-Version:        8.1.0
+Version:        8.1.1
 Release:        0
 Summary:        Instrument a FastAPI app with Prometheus metrics
 License:        ISC

@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Thu Dec 10 01:49:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 8.1.1:
+  * Fix trailing-slash redirects (redirect_slashes) leaking raw
+    path parameter values into the handler label and ignoring
+    should_include_root_path handling
+  * Fix inprogress gauge ignoring metric_namespace and
+    metric_subsystem passed to instrument()
+  * Fix request duration metrics and the inprogress gauge
+    including time spent in FastAPI/Starlette background tasks
+  * Fix uncaught ValueError in the size metrics on invalid or
+    negative Content-Length header; such values are now observed
+    as 0
+
+-------------------------------------------------------------------
 Sun Jul 26 18:13:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 8.1.0:
