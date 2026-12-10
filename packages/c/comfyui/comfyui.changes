@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec 10 00:01:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.48.0:
+  * New model support: Ideogram 4.6, Direct3D-V3, BiRefNet-v2,
+    Fast PAN2 video and YuE2 38-layer finetune
+  * Spark attention for Model Sparse Attention on Nvidia and
+    AMD, vsa2 and Minimax-H3 sparse-reference controls
+  * Lower memory for cond weights, MiniMax-H3 chunking and
+    KV-cache handling, SAM 3.1 prefetch reuse
+  * Fixes for masked blur/sharpen, EXR previews, SeedVR2 on
+    CPU/MPS, lazy-node state and the agent-panel frontend
+    warning
+  * Track upstream floors: frontend-package 1.61.13, aimdo
+    0.6.2, kitchen 0.2.43 and templates 0.11.130;
+    embedded-docs stays 0.5.18 (Factory ships 0.5.18, below
+    the new 0.5.19 pin)
+  * Updates in 0.47.1, 0.47.2, 0.47.3, 0.47.4 and 0.47.5
+    (partner nodes and template updates, no release notes)
+  * Many more fixes; see upstream release notes for the full
+    list
+- Both patches still apply against the new sources
+
+-------------------------------------------------------------------
 Wed Dec  2 09:11:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.47.0:

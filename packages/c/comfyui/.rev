@@ -367,4 +367,14 @@ one warning is a pre-existing hidden-file entry present in 0.36.0 too.</comment>
 - Stage with sr#1402625 (frontend-package).</comment>
     <requestid>1402626</requestid>
   </revision>
+  <revision rev="20" vrev="1">
+    <srcmd5>4d8f301b37a6e5bb9eafef01dbe7bf14</srcmd5>
+    <version>0.48.0</version>
+    <time>1796936698</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 0.48.0
+- kitchen 0.2.43 + templates 0.11.130 resolve with SRs 1404499/1404551 in adi:12
+- embedded-docs held at 0.5.18 (0.5.19 PyPI-only)</comment>
+    <requestid>1404954</requestid>
+  </revision>
 </revisionlist>
