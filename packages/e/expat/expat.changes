@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec 03 22:17:29 UTC 2026 - David Anes <david.anes@suse.com>
+
+- security patches for CVE-2026-137951, CVE-2026-137992, CVE-2026-139881
+    (bsc#1292273, bsc#1292274, bsc#1292386):
+  * CVE-2026-137951, bsc#1292273: storeSelfEntityValue() passed narrow string
+    literals to a function that takes XML_Char, so a wide build read past the
+    literal. Upstream pull request 1534.
+    - Added patches:
+      - expat-CVE-2026-137951.patch
+  * CVE-2026-137992, bsc#1292274: defineAttribute() checked duplicate
+    attribute declarations only when the declaration had a default value or an
+    ID type, so duplicate #IMPLIED or #REQUIRED declarations grew the element
+    default attribute array without a limit. Upstream pull request 1537.
+    - Added patches:
+      - expat-CVE-2026-137992.patch
+  * CVE-2026-139881, bsc#1292386: writeRandomBytes_dev_urandom() stopped after
+    a short read, so the hash salt fell back to a predictable value. Upstream
+    pull request 1542, commits 307189a1 and 37ab297f.
+    - Added patches:
+      - expat-CVE-2026-139881-01.patch
+      - expat-CVE-2026-139881-02.patch
+
+-------------------------------------------------------------------
 Tue Nov 24 08:14:16 UTC 2026 - David Anes <david.anes@suse.com>
 
 - update to 2.11.0:

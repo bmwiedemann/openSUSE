@@ -33,6 +33,13 @@ Source3:        %{name}faq.html
 # https://www.gentoo.org/inside-gentoo/developers/index.html#sping
 # https://github.com/libexpat/libexpat/issues/537#issuecomment-1003796884
 Source4:        https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x3176ef7db2367f1fca4f306b1f9b0e909af37285#/expat.keyring
+# CVE-2026-137951 [bsc#1292273], narrow string literals in storeSelfEntityValue read past the literal in a wide build
+Patch0:         expat-CVE-2026-137951.patch
+# CVE-2026-137992 [bsc#1292274], duplicate #IMPLIED and #REQUIRED attribute declarations are not detected, so the default attribute array grows
+Patch1:         expat-CVE-2026-137992.patch
+# CVE-2026-139881 [bsc#1292386], a short read in writeRandomBytes_dev_urandom leaves a predictable hash salt
+Patch2:         expat-CVE-2026-139881-01.patch
+Patch3:         expat-CVE-2026-139881-02.patch
 BuildRequires:  c++_compiler
 BuildRequires:  pkgconfig
 
