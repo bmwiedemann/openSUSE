@@ -24,6 +24,8 @@ License:        GPL-3.0-or-later
 Group:          Productivity/Networking/Web/Browsers
 URL:            https://fanglingsu.github.io/vimb/
 Source:         https://github.com/fanglingsu/vimb/archive/%{version}.tar.gz
+# PATCH-FIX-UPSTREAM vimb-fix-gdk-includes.patch gh#fanglingsu/vimb#840
+Patch0:         vimb-fix-gdk-includes.patch
 BuildRequires:  appstream-glib
 BuildRequires:  desktop-file-utils
 BuildRequires:  pkgconfig

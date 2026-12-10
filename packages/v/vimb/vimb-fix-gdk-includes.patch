@@ -1,0 +1,58 @@
+From f1109030c69884745df7fa920cc016dec1681414 Mon Sep 17 00:00:00 2001
+From: username-generic <username-generic@tuta.io>
+Date: Sat, 7 Nov 2026 10:10:18 +0000
+Subject: [PATCH] fix gdk-related build errors
+
+In GTK4, <gdk/gdkkeysyms.h> cannot be included directly without
+triggering:
+  error: "Only <gdk/gdk.h> can be included directly."
+Include <gdk/gdk.h> instead.
+
+Upstream PR: https://github.com/fanglingsu/vimb/pull/840
+References: PATCH-FIX-UPSTREAM
+---
+ src/hints.c  | 2 +-
+ src/map.c    | 2 +-
+ src/normal.c | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/hints.c b/src/hints.c
+index 282c0fa..f8125da 100644
+--- a/src/hints.c
++++ b/src/hints.c
+@@ -21,7 +21,7 @@
+ #include <string.h>
+ #include <webkit/webkit.h>
+ #include <jsc/jsc.h>
+-#include <gdk/gdkkeysyms.h>
++#include <gdk/gdk.h>
+ #include "hints.h"
+ #include "main.h"
+ #include "ascii.h"
+diff --git a/src/map.c b/src/map.c
+index f469fa0..62de81d 100644
+--- a/src/map.c
++++ b/src/map.c
+@@ -18,7 +18,7 @@
+  */
+
+ /* GTK4: gdkkeysyms-compat.h removed - all keys use GDK_KEY_ prefix now */
+-#include <gdk/gdkkeysyms.h>
++#include <gdk/gdk.h>
+ #include <string.h>
+
+ #include "ascii.h"
+diff --git a/src/normal.c b/src/normal.c
+index 8e45447..7e9fc00 100644
+--- a/src/normal.c
++++ b/src/normal.c
+@@ -18,7 +18,7 @@
+  */
+
+ #include <ctype.h>
+-#include <gdk/gdkkeysyms.h>
++#include <gdk/gdk.h>
+ #include <string.h>
+
+ #include "ascii.h"
+--

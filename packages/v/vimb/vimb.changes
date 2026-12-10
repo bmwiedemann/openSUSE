@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Thu Dec 10 10:32:33 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add vimb-fix-gdk-includes.patch: Fix GDK header includes for GTK4 (gh#fanglingsu/vimb#840).
+
+-------------------------------------------------------------------
 Tue Aug 11 04:25:50 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 4.0.0:
