@@ -429,4 +429,12 @@ entries are re-sorted. Data only, no code or dependency change.</comment>
     <comment>Update to version 0.1.153</comment>
     <requestid>1404228</requestid>
   </revision>
+  <revision rev="41" vrev="1">
+    <srcmd5>f873f68bf63db7e7153944d0a8073b8b</srcmd5>
+    <version>0.1.156</version>
+    <time>1796936696</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-json to 0.1.156: 4 new template JSONs, index refresh</comment>
+    <requestid>1404533</requestid>
+  </revision>
 </revisionlist>

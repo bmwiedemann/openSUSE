@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Wed Dec  9 23:54:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.156 (crosses 0.1.155; templates
+  grow 761 to 765):
+  * 0.1.155 adds 4 template JSONs: Ideogram 4.6 text-to-image
+    and image edit, BiRefNet v2 remove-background and
+    FastPAN2 video, plus refreshed search indexes
+  * 0.1.156 refreshes the search indexes, no new templates
+- No code or dependency change: the sdist still declares no
+  runtime requirements
+
+-------------------------------------------------------------------
 Tue Dec  8 20:24:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.153 (crosses 0.1.152; templates grow 753
