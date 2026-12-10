@@ -24,6 +24,8 @@ Summary:        Terminal client for Redis with auto-completion and syntax highli
 License:        BSD-3-Clause
 URL:            https://iredis.xbin.io/
 Source:         https://github.com/laixintao/iredis/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+# PATCH-FIX-OPENSUSE iredis-force-resp2.patch -- iredis only parses RESP2 replies, redis-py 8 defaults to RESP3
+Patch0:         iredis-force-resp2.patch
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 BuildRequires:  python3-pip
@@ -66,7 +68,7 @@ exactly the same as redis-cli. IRedis will prevent accidentally
 running dangerous commands.
 
 %prep
-%setup -q -n iredis-%{version}
+%autosetup -p1 -n iredis-%{version}
 
 %build
 %pyproject_wheel

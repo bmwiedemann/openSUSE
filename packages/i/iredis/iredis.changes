@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec  3 09:23:43 UTC 2026 - Sebastian Wagner <sebix@sebix.at>
+
+- Add iredis-force-resp2.patch: force RESP2 protocol, iredis cannot
+  parse RESP3 replies which redis-py 8 uses by default; fixes
+  test_peek_zset_fetch_all and test_peek_hash_fetch_all
+
+-------------------------------------------------------------------
 Fri Oct  2 13:31:38 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to 1.16.1:

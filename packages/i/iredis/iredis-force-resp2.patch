@@ -1,0 +1,13 @@
+--- a/iredis/client.py	2026-12-03 10:23:38.227549619 +0100
++++ b/iredis/client.py	2026-12-03 10:23:38.254550515 +0100
+@@ -182,6 +182,10 @@
+             connection_kwargs["decode_responses"] = True
+             connection_kwargs["encoding_errors"] = "replace"
+ 
++        # iredis parses raw replies itself and only understands RESP2 types.
++        # redis-py >= 8 defaults to RESP3 (maps, doubles, ...), so pin RESP2.
++        connection_kwargs["protocol"] = 2
++
+         logger.debug(
+             f"connection_class={connection_class},"
+             f" connection_kwargs={connection_kwargs}"
