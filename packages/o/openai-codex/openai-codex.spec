@@ -17,7 +17,7 @@
 
 
 Name:           openai-codex
-Version:        0.174.0
+Version:        0.175.0
 Release:        0
 Summary:        OpenAI Codex coding agent for the terminal
 # Legal-Review-Notice: upstream codex is Apache-2.0. Everything after that
@@ -148,6 +148,11 @@ Summary:        OpenAI Codex coding agent for the terminal
 #   BSD-3-Clause 9, Zlib 5, 0BSD 2, rest as before: tag unchanged.
 # - v8/bindgen/protoc/diplomat strays stay out via Patch0; gix 0.90.0
 #   carry-forward keeps commitgraph 0.42.0 (boo#1290404 fixed).
+# - 0.175.0: 813 third-party crates in the codex-cli closure (812
+#   tallied, aws-lc-sys itemised separately as before).
+# - Tally Apache-2.0 570, MIT 183, Unicode-3.0 20, MPL-2.0 12, ISC 9,
+#   BSD-3-Clause 12, Zlib 5, 0BSD 2, rest as before: tag unchanged.
+# - gix 0.90.0 carry-forward keeps commitgraph 0.42.0 (boo#1290404).
 License:        Apache-2.0 AND MIT AND Unicode-3.0 AND MPL-2.0 AND ISC AND BSD-3-Clause AND Zlib AND BSD-2-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND bzip2-1.0.6 AND 0BSD
 URL:            https://github.com/openai/codex
 Source0:        https://github.com/openai/codex/archive/refs/tags/rust-v%{version}.tar.gz#/codex-rust-v%{version}.tar.gz

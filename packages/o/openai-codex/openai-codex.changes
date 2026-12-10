@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec  9 05:12:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.175.0:
+  * Run Cloud tasks from scripts with `codex exec --cloud`,
+    resume existing threads and stream results as JSON
+  * /diff shows staged, unstaged and untracked changes across
+    the whole worktree, even from a subdirectory
+  * Limit conversation width with tui.max_conversation_width,
+    Unicode shortcuts, plugin hooks in plugin.json, custom
+    provider rate limits in /status
+  * Keep the TUI responsive during image previews and WSL
+    paste; fix Ctrl+C/Ctrl+D on non-ASCII layouts
+  * Preserve --add-dir, scope --approve-for-me, interruptible
+    exec runs
+  * Deprecate -c/--config to legacy keys; remove the legacy
+    `codex cloud` and `codex apply` commands
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+- Carry codex-bump-gix-0.90.patch (upstream still at gix 0.89.0):
+  re-vendor keeps gix-commitgraph 0.42.0 (boo#1290404); licence
+  set re-derived from the new vendor tree and unchanged; rebase
+  codex-drop-v8-code-mode.patch for upstream manifest reshuffle
+
+-------------------------------------------------------------------
 Fri Dec  4 12:58:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.174.0:

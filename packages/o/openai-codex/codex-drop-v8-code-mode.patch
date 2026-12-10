@@ -50,8 +50,8 @@ Downstream-only distribution policy, not suitable for upstream submission.
      "websocket-auth",
      "websocket-client",
      "windows-sandbox-rs/tests/support",
-@@ -222,7 +219,6 @@
- codex-cloud-tasks-mock-client = { path = "cloud-tasks-mock-client" }
+@@ -218,7 +218,6 @@
+ codex-cloud-config = { path = "cloud-config" }
  codex-code-mode = { path = "code-mode" }
  codex-code-mode-protocol = { path = "code-mode-protocol" }
 -codex-code-mode-runtime = { path = "code-mode-runtime" }

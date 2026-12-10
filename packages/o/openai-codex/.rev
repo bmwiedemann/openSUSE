@@ -613,4 +613,12 @@ Fixes the OOM that declined 0.157.0: the 16 GB x86_64 workers are too small for 
     <comment>Update openai-codex to 0.174.0: Cloud chat, Command Center dock, /diff sidebar, reasoning summaries, Vertex/gateway setup.</comment>
     <requestid>1403482</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>5dd654d06d93a5510940b8ecfa65a9d6</srcmd5>
+    <version>0.175.0</version>
+    <time>1796919225</time>
+    <user>anag_factory</user>
+    <comment>Update to version 0.175.0</comment>
+    <requestid>1404473</requestid>
+  </revision>
 </revisionlist>
