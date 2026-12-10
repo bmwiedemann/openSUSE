@@ -233,4 +233,12 @@
   * config.h.in: Fix wrong return type</comment>
     <requestid>1345943</requestid>
   </revision>
+  <revision rev="30" vrev="1">
+    <srcmd5>ed40e2a956497e24f4ee90a70e548722</srcmd5>
+    <version>1.18.3</version>
+    <time>1796919200</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1404359</requestid>
+  </revision>
 </revisionlist>

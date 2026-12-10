@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  9 09:26:11 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- version update to 1.18.3
+  * intf: copy ifr_addr to tmpifr before SIOCGIFNETMASK ioctl.
+  * Fix Solaris support in autotools and CMake builds.
+  * eth-dlpi: fix dev_find_ppa signature and return type.
+  * intf-win32: simplify interface index mapping on Windows.
+
+-------------------------------------------------------------------
 Fri Apr 10 18:41:58 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to libdnet-1.18.2:
