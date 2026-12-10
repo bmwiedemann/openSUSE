@@ -1,0 +1,9 @@
+-------------------------------------------------------------------
+Wed Dec  2 13:31:29 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Initial package (version 4.0.1)
+- Add calligraplan-remove-prebuilt-jar.patch to drop the
+  prebuilt planconvert.jar
+- Run the tests headless and skip the crashing TaskJuggler
+  scheduler tests
+

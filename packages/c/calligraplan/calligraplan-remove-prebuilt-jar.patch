@@ -1,0 +1,17 @@
+--- a/src/convert/CMakeLists.txt
++++ b/src/convert/CMakeLists.txt
+@@ -1,2 +1,2 @@
+-
+-install(FILES jar/planconvert.jar  DESTINATION ${KDE_INSTALL_DATADIR}/calligraplan/java)
++# The Java-based MPXJ import filter is not packaged: the planconvert.jar
++# shipped upstream is a prebuilt binary, so it is not installed.
+--- a/src/plugins/filters/CMakeLists.txt
++++ b/src/plugins/filters/CMakeLists.txt
+@@ -4,7 +4,6 @@
+ endif()
+ 
+ add_subdirectory( planner )
+-add_subdirectory(mpxj)
+ 
+ if(WIN32)
+     #disable for now
