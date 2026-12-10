@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec 10 05:49:34 UTC 2026 - maurizio.galli@suse.com
+
+- Update to version 0.0.4+git8.d17383a:
+  * Added new appearance settings icon
+  * Added missing icons for volume control and network configuration
+  * Ignore build directory
+  * Add menu-editor icon for Whisker Menu. Fixes #2
+  * Add application-add-symbolic icon for Thunar
+  * Add image-red-eye-symbolic icon for Thunar
+  * Add gammastep status symbolic icons
+
+-------------------------------------------------------------------
 Mon Apr  8 06:41:24 UTC 2024 - jun wang <jgwang@suse.com>
 
 - Update to version 0.0.4+git0.b33d65a

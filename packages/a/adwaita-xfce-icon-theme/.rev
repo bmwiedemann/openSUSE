@@ -41,4 +41,20 @@
     <comment>Update to version 0.0.4+git0.b33d65a (forwarded request 1166088 from jgwang)</comment>
     <requestid>1166100</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>5d69d3df939c7d75be6e069be7198b00</srcmd5>
+    <version>0.0.4+git8.d17383a</version>
+    <time>1796919267</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.0.4+git8.d17383a:
+  * Added new appearance settings icon
+  * Added missing icons for volume control and network configuration
+  * Ignore build directory
+  * Add menu-editor icon for Whisker Menu. Fixes #2
+  * Add application-add-symbolic icon for Thunar
+  * Add image-red-eye-symbolic icon for Thunar
+  * Add gammastep status symbolic icons
+</comment>
+    <requestid>1404586</requestid>
+  </revision>
 </revisionlist>

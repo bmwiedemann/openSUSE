@@ -1,7 +1,7 @@
 #
 # spec file for package adwaita-xfce-icon-theme
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           adwaita-xfce-icon-theme
-Version:        0.0.4+git0.b33d65a
+Version:        0.0.4+git8.d17383a
 Release:        0
 Summary:        Icon theme for Xfce complementing Adwaita
 License:        GPL-2.0-only
