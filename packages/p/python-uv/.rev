@@ -3451,4 +3451,12 @@ licence set is unchanged. Both flavors build green on aarch64.</comment>
     <comment>Update python-uv to 0.13.13: trusted-publishing fixes, proxy-index previews, re-vendored, licences unchanged.</comment>
     <requestid>1403460</requestid>
   </revision>
+  <revision rev="145" vrev="1">
+    <srcmd5>b15c258e79207e2d641513c8ded34fe9</srcmd5>
+    <version>0.13.14</version>
+    <time>1796936712</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-uv to 0.13.14: upstream release 2026-12-10, re-vendored, licences unchanged.</comment>
+    <requestid>1405021</requestid>
+  </revision>
 </revisionlist>

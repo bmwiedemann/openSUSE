@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Thu Dec 10 17:35:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.13.14 (upstream release 2026-12-10):
+  * Enhancements: suggest `uv init` when pyproject.toml is missing;
+    suggest the right `uv tool install` when an upgrade cannot
+    repair a tool.
+  * Preview: trusted-publishing attestations (pypi-attestations,
+    per-publish config); stable machine-readable output; direct
+    upstream checks and current proxy settings for proxy indexes
+    and tool upgrades; clearer `uv sync` reports.
+  * Config: warn about and skip unknown keys while applying rest.
+  * Fixes: `uv add` constraints, Git cache refs, markers, index
+    pins, source markers and lockfile validation; `uv sync --check`
+    environment reports; local-source errors; server messages;
+    consistent exit codes and failure classification.
+  * Hardening: reject bad hard-link entries when extracting tar
+    archives.
+  * No new runtime dependencies; re-vendored via cargo_vendor
+    (archive-trait/tar-codec/tar-framing 0.0.18->0.0.21,
+    serde_ignored 0.1.14 new; graph 507->511, same copyleft).
+
+-------------------------------------------------------------------
 Sat Dec  5 21:34:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.13.13 (upstream release 2026-12-04):
