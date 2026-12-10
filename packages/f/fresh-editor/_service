@@ -3,10 +3,11 @@
         <param name="url">https://github.com/sinelaw/fresh</param>
         <param name="scm">git</param>
         <param name="exclude">.git</param>
-        <param name="revision">v0.5.10</param>
+        <param name="revision">v0.5.11</param>
         <param name="versionformat">v@PARENT_TAG@</param>
         <param name="versionrewrite-pattern">v(\d+\.\d+\.\d+)</param>
         <param name="changesgenerate">enable</param>
+        <param name="changesauthor">Andrea Manzini &lt;andrea.manzini@suse.com&gt;</param>
     </service>
     <service name="set_version" mode="manual">
         <param name="basename">fresh-v</param>

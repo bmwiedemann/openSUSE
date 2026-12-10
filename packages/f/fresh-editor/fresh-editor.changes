@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Thu Dec 10 09:45:56 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 0.5.11:
+  * Alt+Click adds or removes a cursor.
+  * Workboard: named, Trello-style boards with drag-and-drop cards
+    between columns.
+  * Git conflict markers are highlighted with individual background
+    colors.
+  * Support folding blocks larger than 800 KB up to 2 MB.
+  * Plugins can show confirmation dialogs; mouse_click hook reports
+    modifiers and right/middle clicks.
+  * Fix mouse clicks freezing while a plugin is busy.
+  * Ensure --config saves to the specified file.
+  * Keymap, cursor-style, and locale pickers save only their own
+    setting.
+  * Recover session on restart after daemon killed.
+  * Git commands work with a terminal tab focused.
+  * Quick Open lists project files before gitignored ones.
+  * File browser clears filter when entering a folder.
+  * Fix syntax highlighting for Nix indented strings and Racket
+    keywords.
+  * Support F1/F2/F4 under kitty keyboard protocol.
+  * Markdown buffer bindings are no longer overridden by global
+    menu shortcuts.
+  * Fix cursor positioning and caret containment in collapsed
+    folds.
+  * Preserve terminal image colors in 256-color mode.
+  * Update vendored serde_json to 1.0.157 (RUSTSEC-2026-0649).
+
+-------------------------------------------------------------------
 Wed Dec  2 09:44:11 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 0.5.10:

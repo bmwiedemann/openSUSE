@@ -183,4 +183,12 @@
     <comment>Update fresh-editor to 0.5.10: terminal and Markdown images, Program Resume, Orchestrator dock, CVE-2026-115905 fix</comment>
     <requestid>1402362</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>c480debe65f2c862b46f8faf214ddf52</srcmd5>
+    <version>0.5.11</version>
+    <time>1796919289</time>
+    <user>anag_factory</user>
+    <comment>Update fresh-editor to 0.5.11: Alt+Click multi-cursor, Workboard, conflict highlighting, vendored serde_json bump.</comment>
+    <requestid>1404623</requestid>
+  </revision>
 </revisionlist>

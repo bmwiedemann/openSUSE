@@ -18,7 +18,7 @@
 
 %define shortname fresh
 Name:           fresh-editor
-Version:        0.5.10
+Version:        0.5.11
 Release:        0
 Summary:        A terminal text editor you can just use
 # Legal-Review-Notice: MPL-2.0 comes from vendored option-ext 0.2.0, which is
@@ -28,6 +28,7 @@ License:        GPL-3.0-or-later AND MPL-2.0
 URL:            https://getfresh.dev/
 Source0:        %{shortname}-v%{version}.tar.zst
 Source1:        vendor.tar.zst
+# Source-Binary-Exception: vendor.tar.zst:vendor/aws-lc-sys-*/builder/prebuilt-nasm/* -- other-platform: Windows objects for builds without nasm
 # Source-Binary-Exception: vendor.tar.zst:vendor/psm-*/src/arch/wasm32.o -- other-platform: wasm relocatable object for wasm32 target
 # Source-Binary-Exception: vendor.tar.zst:vendor/ring-*/pregenerated/* -- other-platform: Windows objects for builds without nasm
 # Source-Binary-Exception: *libloading*/tests/*.dll -- test-data: windows test dlls in test directory
@@ -46,6 +47,7 @@ The goal for Fresh is to be an intuitive and accessible, high-performance termin
 
 %prep
 %autosetup -p1 -a1 -n %{shortname}-v%{version}
+rm -f rust-toolchain.toml
 
 %build
 # rustc peaks near 10 GB RSS; cap parallel jobs by RAM, not cores
