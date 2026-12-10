@@ -21,7 +21,7 @@
 %global _lto_cflags %nil
 
 Name:           glow
-Version:        3.0.0
+Version:        3.1.0
 Release:        0
 Summary:        Render markdown on the CLI
 License:        MIT
@@ -32,7 +32,7 @@ Source1:        vendor.tar.zst
 Source2:        README.suse-maint.md
 BuildRequires:  golang-packaging
 BuildRequires:  zstd
-BuildRequires:  golang(API) >= 1.26
+BuildRequires:  golang(API) >= 1.27
 
 %description
 Glow is a terminal based markdown reader designed from the ground up to bring
@@ -110,7 +110,7 @@ install -D -m 0644 %{name}.zsh  %{buildroot}%{_datadir}/zsh/site-functions/_%{na
 %check
 ./build/%{name} --version
 # Skip TestURLParser as it can fail without internet.
-go test -v ./... -skip 'TestURLParser'
+go test -v -skip TestURLParser ./...
 
 %files
 %doc README.md
