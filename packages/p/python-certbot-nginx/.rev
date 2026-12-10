@@ -529,4 +529,12 @@
     <comment>certbot version bump</comment>
     <requestid>1398707</requestid>
   </revision>
+  <revision rev="60" vrev="1">
+    <srcmd5>a2f760797564d811ecc038dc81ac5f04</srcmd5>
+    <version>5.11.0</version>
+    <time>1796919286</time>
+    <user>anag_factory</user>
+    <comment>certbot version bump</comment>
+    <requestid>1404611</requestid>
+  </revision>
 </revisionlist>
