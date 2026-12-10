@@ -258,4 +258,13 @@
     <comment>Update to 1.10.0</comment>
     <requestid>1393026</requestid>
   </revision>
+  <revision rev="29" vrev="1">
+    <srcmd5>4aa6855148db42cbe9bef9ca5118131e</srcmd5>
+    <version>1.10.2</version>
+    <time>1796919271</time>
+    <user>anag_factory</user>
+    <comment>- Update to 1.10.2
+- Update upmpdcli-config to build with Qt 6</comment>
+    <requestid>1404591</requestid>
+  </revision>
 </revisionlist>

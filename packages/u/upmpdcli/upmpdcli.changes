@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Wed Dec  9 10:14:36 UTC 2026 - Michael Pujos <pujos.michael@gmail.com>
+
+- update upmpdcli-config to build with Qt 6
+- Update to 1.10.2
+  * Media Server: subsonic: release 0.10.0, fix possible security issue,
+    other misc updates
+  * Media Server: Uprcl: set genre on albums where possible
+  * Media Server: implement SystemUpdateID eventing, let plugins set a
+    ContainerUpdateId
+  * Media Server: fix off-by-one error on TotalMatches
+- Update to 1.10.1
+  * Media Server: Fix error in cmdtalkplugin: calls to log would make
+    the process exit
+  * Media Server: Subsonic plugin update
+
+-------------------------------------------------------------------
 Tue Oct 27 09:05:22 UTC 2026 - Michael Pujos <pujos.michael@gmail.com>
 
 - Update to 1.10.0
@@ -14,7 +30,7 @@ Mon Oct 19 09:22:16 UTC 2026 - Michael Pujos <pujos.michael@gmail.com>
 - removed upmpdcli-mother-earth-radio package plugin as that web service
   ceased to exist
 - Update to 1.9.18
-  *  Renderer: openhome: fix crash switching from songcast-radio to radio
+  * Renderer: openhome: fix crash switching from songcast-radio to radio
   * Media server: fix caching bugs in the C++ side.
   * Media server: if a single plugin is enabled, automatically create a
     root alias.

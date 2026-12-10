@@ -19,7 +19,7 @@
 
 %bcond_without confgui
 Name:           upmpdcli
-Version:        1.10.0
+Version:        1.10.2
 Release:        0
 Summary:        UPnP AV and OpenHome Media Renderer front-end to MPD, the Music Player Daemon
 License:        GPL-2.0-or-later
@@ -64,18 +64,18 @@ It can also operate as an UPnP/DLNA Media Server to give access to various onlin
 
 %build
 %sysusers_generate_pre %{SOURCE3} %{name} %{name}-user.conf
-export QMAKE=qmake-qt5
+sed -i 's/qt5/qt6/g' meson.build
+export QMAKE=qmake-qt6
 %meson \
 %if %{with confgui}
            -Dconfgui=true \
 %endif
-		   -Dscctl=true
+	   -Dscctl=true
 
 %meson_build
 
 %install
 %meson_install
-rm %{buildroot}%{_sysconfdir}/upmpdcli.conf-dist
 
 install -D -m 644 systemd/upmpdcli.service %{buildroot}%{_unitdir}/upmpdcli.service
 mkdir -p %{buildroot}/%{_sbindir}
@@ -148,7 +148,7 @@ fi
 %package config
 Summary:        GUI configuration editor for upmpdcli
 BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(Qt5Widgets)
+BuildRequires:  pkgconfig(Qt6Widgets)
 
 %description config
 QT-based GUI for editing upmpdcli configuration files.
