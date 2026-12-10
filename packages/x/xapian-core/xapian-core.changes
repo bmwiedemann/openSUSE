@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec  7 06:45:32 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
+
+- update to version 2.2.0
+  * for a full list of chages see either /usr/share/doc/packages/xapian-core/NEWS
+    or https://xapian.org/docs/xapian-core-2.2.0/NEWS
+
+-------------------------------------------------------------------
 Thu Nov 19 12:36:56 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
 
 - add pkgconfig(icu-uc) >= 54.1 to the requirements of libxapian-devel

@@ -17,7 +17,7 @@
 
 
 Name:           xapian-core
-Version:        2.1.0
+Version:        2.2.0
 Release:        0
 Summary:        The Xapian Probabilistic Information Retrieval Library
 License:        GPL-2.0-only
@@ -33,8 +33,8 @@ BuildRequires:  gcc-c++ >= 4.6
 BuildRequires:  libuuid-devel
 BuildRequires:  pkg-config
 BuildRequires:  xz
-BuildRequires:  zlib-devel
 BuildRequires:  pkgconfig(icu-uc) >= 54.1
+BuildRequires:  pkgconfig(zlib)
 Requires:       libxapian45 = %{version}
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 
@@ -58,8 +58,8 @@ Group:          Development/Libraries/C and C++
 Requires:       gcc-c++
 Requires:       libuuid-devel
 Requires:       libxapian45 = %{version}
-Requires:       zlib-devel
 Requires:       pkgconfig(icu-uc) >= 54.1
+Requires:       pkgconfig(zlib)
 
 %description -n libxapian-devel
 Xapian is a Probabilistic Information Retrieval library. It offers an
