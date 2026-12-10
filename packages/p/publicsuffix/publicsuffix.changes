@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec  8 20:22:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 20261208:
+  * Add lancert.dev to the PRIVATE section (#3740)
+  * Framer: add frmr.run, frmr.link and frmr.build (#3765)
+  * Add ctfd.io (#3766)
+  * Add codigate.app (Codicon) (#3761)
+  * Add getadri.app (Adri AI) (#3762)
+  * Add onamp.dev (Amp Frontier Corporation) (#3753)
+  * Add wwxx.uk to the PRIVATE section (#3757)
+  * Add int.yt to Public Suffix List (PSL) (#3355)
+  * Add agent37.app (#3754)
+  * Add zz.ac (ZZ.NIC) (#2418)
+  * Add shipo.dev (#3760)
+  * Add can.re and var.re (#3714)
+  * Add the domains l.cd, bot.cd, and bbroot.com to the Public
+    Suffix List. (#3677)
+  * check_pr_template: treat a missing checklist affirmation as
+    unchecked (#3759)
+
+-------------------------------------------------------------------
 Sun Dec  6 02:55:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 20261205:
