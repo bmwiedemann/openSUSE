@@ -1,0 +1,19 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>96a7049a9877f1b8d2781f71153af8d0</srcmd5>
+    <version>7.3.0</version>
+    <time>1796919287</time>
+    <user>anag_factory</user>
+    <comment>New package: sentry-ruby 7.3.0, the official Sentry SDK for Ruby (MIT).
+
+It lets Ruby applications report errors to Sentry or to compatible servers
+such as GlitchTip. Its dependencies are in Factory (concurrent-ruby) or
+provided by ruby4.0 (bigdecimal, logger).
+
+Made with gem2rpm from gem2rpm.yml. The gem ships no tests, hence no %check.
+Development files shipped in the gem (.gitignore, .rspec, .yardopts,
+bin/setup, bin/test) are removed, and duplicate lock files are hard-linked
+with fdupes.</comment>
+    <requestid>1404612</requestid>
+  </revision>
+</revisionlist>
