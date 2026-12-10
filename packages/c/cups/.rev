@@ -1457,4 +1457,12 @@ Apple grant an openssl linking exception (and an exception for linking on Apple 
     <comment>CUPS fix for CVE-2026-107885 bsc#1284797</comment>
     <requestid>1401901</requestid>
   </revision>
+  <revision rev="191" vrev="1">
+    <srcmd5>99e60fcb33afcba0af39f731d4ea28fd</srcmd5>
+    <version>2.4.21</version>
+    <time>1796919209</time>
+    <user>anag_factory</user>
+    <comment>CUPS version upgrade to 2.4.21</comment>
+    <requestid>1404428</requestid>
+  </revision>
 </revisionlist>

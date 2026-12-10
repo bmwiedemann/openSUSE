@@ -1,4 +1,91 @@
 -------------------------------------------------------------------
+Wed Dec  9 13:25:24 UTC 2026 - Johannes Meixner <jsmeix@suse.com>
+
+- Version upgrade to 2.4.21:
+  See https://github.com/openprinting/cups/releases
+  CUPS 2.4.21 provides amount of bug fixes and security fixes:
+  Assigned CVE ids:
+  CVE-2026-118978 / GHSA-2m9q-gg3x-c4xv)
+  CVE-2026-107885 (bsc#1284797)
+  CVE-2026-107655 (bsc#1284911)
+  Several fixes use GHSA id of security advisory
+  due long waiting time for CVE ids from CNA.
+  Due our changed policy the fixes referencing GHSA id are for:
+  * vulnerabilities with CVSS < 7.0, which we take
+    as lower priority vulnerabilities,
+  * issues which require print admin rights for triggering them,
+  * issues where its fix is security hardening patch/feature.
+  Per our security policy, issues which require print admin rights,
+  or are security hardening patches, are not taken as vulnerability
+  and they reference a security advisory due convenience, see
+  https://github.com/OpenPrinting/cups?tab=security-ov-file
+  More details in CHANGES.md - excerpts:
+  * SECURITY-5.5: Mitigated DoS via deffered chunks
+    on IPP connections (CVE-2026-118978)
+  * SECURITY-5.5: The scheduler could hang saving
+    authentication information (GHSA-8g82-45xh-j7qh)
+  * SECURITY-4.3: The IPP parser workaround for broken
+    out-of-band values could yield NULL string pointers
+    that later caused a crash (GHSA-x75c-fjjg-wmmp)
+  * SECURITY-3.3: The scheduler did not protect against
+    malicious clients that held multiple open print jobs
+    (CVE-2026-107885 / GHSA-hhw5-qqmc-p6rg)
+  * SECURITY-3.3: Job ticket comments could cause the scheduler
+    to crash (CVE-2026-107655)
+  * SECURITY-3.3: The scheduler did not prevent malicious
+    clients from changing read-only print job attributes
+    (GHSA-3mc2-9qgx-j5rx)
+  * SECURITY-3.3: The scheduler did not prevent print jobs
+    that directly used a printer-specific MIME media type
+    (GHSA-fw5x-gqfr-7jh7)
+  * SECURITY-3.3: The scheduler did not reserve enough space
+    for certain resolution option values (GHSA-56v5-mj3w-4f59)
+  * SECURITY-3.3: Local certificates used a weak random number
+    generator on some platforms (GHSA-f33q-qc2j-585m)
+  * SECURITY-3.3: The scheduler did not fully validate
+    job subscription attributes (GHSA-p6cf-j6h3-rcf7)
+  * SECURITY-3.3: The scheduler did not always encode
+    octetString options as hex or protect against Foomatic driver
+    vulnerabilities (GHSA-w5p3-jrq8-wx4v)
+  * SECURITY-3.3: The URI parser allowed the host field
+    to contain a domain socket path (GHSA-5v9q-84cf-2ww4)
+  * SECURITY-3.3: The scheduler did not wait for pending jobs
+    to complete before deleting a temporary printer
+    (GHSA-hqv8-7q2h-gr4q)
+  * SECURITY-3.3: The scheduler could crash when purging jobs
+    (GHSA-7p2g-2mq7-49vp)
+  * SECURITY-3.3: The scheduler did not validate the
+    job-sheets attribute group (GHSA-xffw-v7h2-9vcf)
+  * SECURITY-3.3: The scheduler did not protect against extra group
+    separators in job creation requests (GHSA-xvwj-4wgx-qjpc)
+  * SECURITY-3.3: The scheduler did not protect job-priority
+    from invalid values (GHSA-572w-qjg6-xvmj)
+  * SECURITY-2.5: Local authentication tokens could be disclosed
+    and used in a replay attack (GHSA-8q78-mrwh-rm85)
+  * SECURITY-2.3: `cupsGetDests` did not validate printer/server
+    responses (GHSA-hp44-ph36-rc52)
+  * SECURITY-2.3: CUPS-Get-Document did not use the destination
+    printer's policy settings (GHSA-prqr-xrqh-456q)
+  * SECURITY-2.0: Network backends could crash with malicious
+    SNMP supply level reporting from a printer, stopping the queue
+    (GHSA-g863-fq3c-86jm, GHSA-5cpc-rwrw-jp83)
+  * Added new `JobTicketComments` directive to "cups-files.conf"
+    to enable job ticket comment support.
+  * Fixed unintended usage of C99 language feature (Issue #1742)
+  * Fixed regression in mailto notifier address validation
+    (Issue #1744)
+  Issues are those at https://github.com/OpenPrinting/cups/issues
+- Adapted downgrade-autoconf-requirement.patch for CUPS 2.4.21
+- cups-2.4.20-CVE-2026-107885.patch
+  is no longer needed because the issue is fixed upstream.
+- cups-2.4.20-CVE-2026-107655.patch
+  is no longer needed because the issue is fixed upstream.
+- fix_mailto_validation.patch
+  is no longer needed because the issue is fixed upstream.
+- avoid_C99_loop_initial_declarations.patch
+  is no longer needed because the issue is fixed upstream.
+
+-------------------------------------------------------------------
 Tue Dec  1 11:55:13 UTC 2026 - Johannes Meixner <jsmeix@suse.com>
 
 - cups-2.4.20-CVE-2026-107885.patch is based on
