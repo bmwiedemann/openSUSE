@@ -3,7 +3,7 @@
         <param name="url">https://github.com/geckonia/geectl</param>
         <param name="scm">git</param>
         <param name="exclude">.git</param>
-        <param name="revision">v0.3.2</param>
+        <param name="revision">v0.3.6</param>
         <param name="versionformat">@PARENT_TAG@</param>
         <param name="versionrewrite-pattern">v(.*)</param>
     </service>
@@ -15,13 +15,13 @@
         <param name="compression">zst</param>
     </service>
     <service name="cargo_vendor" mode="manual">
-        <param name="srcdir">geectl-0.3.2.tar.zst</param>
+        <param name="srcdir">geectl-0.3.6.tar.zst</param>
         <param name="compression">zst</param>
         <param name="update">false</param>
         <param name="filter">true</param>
         <param name="versioned-dirs">false</param>
     </service>
     <service name="cargo_audit" mode="manual">
-        <param name="srcdir">geectl-0.3.2.tar.zst</param>
+        <param name="srcdir">geectl-0.3.6.tar.zst</param>
     </service>
 </services>

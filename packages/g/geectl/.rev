@@ -39,4 +39,13 @@ Geectl is a machine-first CLI for openSUSE packaging workflows: one uniform comm
     <comment>update</comment>
     <requestid>1402933</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>863fb4bc183d72017665776197709692</srcmd5>
+    <version>0.3.6</version>
+    <time>1796936702</time>
+    <user>dimstar_suse</user>
+    <comment>Update geectl to 0.3.6
+- BREAKING: ObsClient::package_git_backed is removed; use package_git_backed_or_unknown</comment>
+    <requestid>1404656</requestid>
+  </revision>
 </revisionlist>
