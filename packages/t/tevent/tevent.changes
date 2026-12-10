@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec  9 11:44:55 UTC 2026 - Noel Power <nopower@suse.com>
+
+- Update to 0.17.4
+  * threaded wakeup can be written to a closed and reused fd;
+   (bso#16480).
+- Update to 0.17.3
+  * freeing a running immediate event after its tevent_context
+    uses the freed tevent_context (crashes ctdbd child
+    processes); (bso#16326).
+
+-------------------------------------------------------------------
 Tue Oct 27 19:07:30 UTC 2026 - Samuel Cabrero <scabrero@suse.de>
 
 - Convert the package to _multibuild flavors: the man pages are

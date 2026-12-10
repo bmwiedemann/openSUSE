@@ -33,7 +33,7 @@
 %endif
 
 Name:           tevent%{?psuffix}
-Version:        0.17.2
+Version:        0.17.4
 Release:        0
 %if %{with man}
 Summary:        Man pages for the tevent library
