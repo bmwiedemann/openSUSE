@@ -31,7 +31,10 @@ Source:         https://github.com/pyqtgraph/pyqtgraph/archive/refs/tags/pyqtgra
 Patch1:         drop-unpackaged-sphinx-extensions.patch
 # PATCH-FIX-OPENSUSE - Skip single values when exporting to SVG
 Patch2:         skip-single-values-svgexport.patch
+# PATCH-FIX-UPSTREAM - Fix test_arrayToQPath expected elements when connect has leading zeros
+Patch3:         fix-test-arrayToQPath.patch
 BuildRequires:  %{python_module base >= 3.10}
+BuildRequires:  %{python_module colorama}
 BuildRequires:  %{python_module numpy >= 1.25}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pydata-sphinx-theme}

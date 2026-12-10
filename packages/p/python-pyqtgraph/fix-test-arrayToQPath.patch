@@ -1,0 +1,19 @@
+From: KIU Shueng Chuan <nixchuan@gmail.com>
+Subject: Fix test_arrayToQPath expected elements when connect has leading zeros
+Git-commit: 36b2206ff426e4dbd915a8e8247c483165f2a253
+References: https://github.com/pyqtgraph/pyqtgraph/commit/36b2206ff426e4dbd915a8e8247c483165f2a253
+
+When connect is [0, 1, 0, 1, 0], index 0 is not connected and no MoveTo
+element is generated for it. Remove the erroneous (MoveToElement, 0.0, 0.0)
+from the expected list.
+
+--- a/tests/test_functions.py
++++ b/tests/test_functions.py
+@@ -389,7 +389,6 @@
+             (
+                 np.arange(5, dtype=dtype), np.arange(0, -5, step=-1).astype(dtype), np.array([0, 1, 0, 1, 0]),
+                 _handle_underflow(dtype,
+-                                  (MoveToElement, 0.0, 0.0),
+                                   (MoveToElement, 1.0, -1.0),
+                                   (LineToElement, 2.0, -2.0),
+                                   (MoveToElement, 3.0, -3.0),

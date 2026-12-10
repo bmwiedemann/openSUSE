@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 10 13:23:08 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add python-colorama BuildRequires: required by pyqtgraph.util.cprint
+  when building Sphinx documentation in %install.
+- Add fix-test-arrayToQPath.patch: Fix test_arrayToQPath expected
+  elements when connect has leading zeros (upstream commit 36b2206f).
+
+-------------------------------------------------------------------
 Wed Jun 10 06:49:20 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Add patch skip-single-values-svgexport.patch:
