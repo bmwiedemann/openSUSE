@@ -32,6 +32,17 @@ BuildRequires:  autoconf-archive
 BuildRequires:  libgcrypt-devel
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
+%if 0%{?suse_version} > 1500
+BuildRequires:  curl
+BuildRequires:  dbus-1-daemon
+BuildRequires:  libtss2-tcti-swtpm0
+BuildRequires:  libtss2-tcti-tabrmd0
+BuildRequires:  openssl
+BuildRequires:  procps
+BuildRequires:  swtpm
+BuildRequires:  tpm2.0-abrmd
+BuildRequires:  tpm2.0-tools
+%endif
 BuildRequires:  pkgconfig(libcrypto) >= 3
 BuildRequires:  pkgconfig(tss2-esys) >= 3.2.0
 BuildRequires:  pkgconfig(tss2-rc) >= 3.2.0
@@ -49,11 +60,22 @@ one can add TPM support to (almost) any OpenSSL 3.x based application.
 autoreconf -fvi
 %configure
 %make_build
+%if 0%{?suse_version} > 1500
+%make_build check TESTS=
+%endif
 
 %install
 %make_install
 # Remove libtool archives
 find %{buildroot} -type f -name "*.la" -delete -print
+
+%if 0%{?suse_version} > 1500
+%check
+# The tests need a TPM. Use the upstream harness, which starts swtpm with
+# tpm2-abrmd as the resource manager and runs make check.
+export PATH="%{_sbindir}:$PATH"
+./test/run-with-simulator swtpm skip-build
+%endif
 
 %files
 %doc README.md
