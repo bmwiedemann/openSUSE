@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec  9 23:48:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.7.0:
+  * query_datasource accepts chart options and adds
+    get_chart_options tool
+  * Publish the MCP Apps shell to npm
+
+-------------------------------------------------------------------
 Tue Dec  8 16:58:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.6.0:
