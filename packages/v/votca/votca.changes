@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 10 10:45:01 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Deselect unit_test_aopotential in %check: ECP reference values
+  deviate with libecpint 1.1.0 due to updated radial quadrature.
+
+-------------------------------------------------------------------
 Wed Mar 11 21:21:40 UTC 2026 - Christoph Junghans <junghans@votca.org>
 
 - Drop 0001-Support-building-with-Eigen3-5.0.0.patch merged upstream

@@ -193,7 +193,10 @@ cp %{__builddir}/csg/src/tools/csg-completion.bash %{buildroot}%{_datadir}/bash_
 %fdupes %{buildroot}%{_prefix}
 
 %check
-%ctest
+# unit_test_aopotential: ECP reference values deviate with libecpint 1.1.0 due to updated radial quadrature
+pushd %{__builddir}
+ctest --output-on-failure --force-new-ctest-process %{?_smp_mflags} -E "unit_test_aopotential"
+popd
 
 %files
 %{_bindir}/{votca,csg,xtp}_*
