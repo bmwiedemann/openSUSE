@@ -1,0 +1,26 @@
+From: Zoltan Balogh <zbalogh@suse.com>
+Subject: test server: use const char * for serf_bucket_read buffers
+
+GCC 14 and newer reject passing char ** where serf_bucket_read expects
+const char **. Change the two proxy buffers in the test server.
+
+--- a/test/server/test_server.c
++++ b/test/server/test_server.c
+@@ -318,7 +318,7 @@
+         }
+         else if (action->kind == PROXY_FORWARD) {
+             apr_size_t len;
+-            char *buf;
++            const char *buf;
+ 
+             if (!servctx->proxy_client_sock) {
+                 serf__log(TEST_VERBOSE, __FILE__, "Proxy: setting up connection "
+@@ -405,7 +405,7 @@
+ 
+     if (rtnevents & APR_POLLOUT) {
+         apr_size_t len;
+-        char *buf;
++        const char *buf;
+ 
+         serf__log(TEST_VERBOSE, __FILE__, "proxy_replay: POLLOUT\n");
+         /* Send all data received from the client to the server. */

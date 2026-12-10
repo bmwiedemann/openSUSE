@@ -1,7 +1,7 @@
 #
 # spec file for package libserf
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -32,6 +32,7 @@ URL:            https://serf.apache.org/
 Source:         https://www.apache.org/dist/serf/serf-%{version}.tar.bz2
 Source2:        https://www.apache.org/dist/serf/serf-%{version}.tar.bz2.asc
 Source3:        https://www.apache.org/dist/serf/KEYS#/%{name}.keyring
+Patch1:         libserf-tests-const-buffer.patch
 BuildRequires:  pkgconfig
 BuildRequires:  scons >= 2.3
 BuildRequires:  pkgconfig(apr-1) >= %{minimum_apr_version}
@@ -91,6 +92,13 @@ scons \
 %install
 scons install --install-sandbox=%{buildroot}
 rm -f "%{buildroot}%{_libdir}"/lib*.a
+
+%check
+# scons reuses the options saved by the build phase in .saved_config.
+scons \
+	CFLAGS="%{optflags}" \
+	check \
+	%{?_smp_mflags}
 
 %post   -n libserf-%{major}-%{major} -p /sbin/ldconfig
 %postun -n libserf-%{major}-%{major} -p /sbin/ldconfig

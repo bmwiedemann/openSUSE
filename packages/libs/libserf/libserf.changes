@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec  8 13:39:15 UTC 2026 - Antonio Teixeira <antonio.teixeira@suse.com>
+
+- Update upstream keyring file
+
+-------------------------------------------------------------------
+Wed Nov 25 05:33:26 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Re-enable the upstream unit tests in %check with scons check. They
+  were removed in 2017 because the test certificates had expired
+  (bsc#1035395, bsc#1031549); 1.3.10 ships new certificates.
+- Fix the test server for GCC 14 and newer, which rejects char **
+  for serf_bucket_read's const char ** argument.
+  * libserf-tests-const-buffer.patch
+
+-------------------------------------------------------------------
 Wed Jun 12 09:07:53 UTC 2024 - Danilo Spinella <danilo.spinella@suse.com>
 
 - The following bugs were affecting SLE but not Tumbleweed:
