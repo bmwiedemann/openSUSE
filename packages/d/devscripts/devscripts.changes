@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec  8 12:49:57 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Version update to 2.26.18:
+  * Build and install Python package via PEP 517.
+  * debsign: sign unsigned .dsc even if .buildinfo is already
+    signed.
+  * dcmd: reject shell metacharacters in filenames.
+  * debsnap: skip invalid versions when matching a requested
+    version.
+  * grep-excuses: handle UTF-8 with --wipnity.
+  * uscan: add --download-compat-version option.
+  * debchange: add support for Debian fasttrack; bump LTS to 12.
+  * getbuildlog: URL-encode package name, support curl as wget
+    alternative.
+  * rmadison: use Launchpad API for Ubuntu.
+  * debootsnap: download packages in batches of 100.
+  * bts: fix handling of multiple done commands, fall back to
+    STDIN when /dev/tty fails to open.
+- Drop patches fixed upstream:
+  * devscripts-fix-python-install-layout.patch
+- Add BuildRequires python3-build, python3-installer, and
+  python3-wheel for PEP 517 build and install.
+
+-------------------------------------------------------------------
 Wed Jun  3 05:49:57 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - version update to 2.26.9:

@@ -23,19 +23,17 @@
 
 %define _xsl_stylesheet %{_datadir}/xml/docbook/stylesheet/nwalsh/current/manpages/docbook.xsl
 Name:           devscripts%{?name_suffix}
-Version:        2.26.9
+Version:        2.26.18
 Release:        0
 Summary:        Scripts to make the life of a Debian Package maintainer easier
-License:        (Artistic-1.0 OR GPL-1.0-or-later) AND Artistic-2.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND GPL-3.0-only AND SUSE-Public-Domain AND ISC
+License:        (Artistic-1.0 OR GPL-1.0-or-later) AND Artistic-2.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND GPL-3.0-only AND LicenseRef-SUSE-Public-Domain AND ISC
 Group:          Development/Tools/Building
 URL:            https://salsa.debian.org/debian/devscripts
 Source:         https://salsa.debian.org/debian/devscripts/-/archive/v%{version}/devscripts-v%{version}.tar.bz2
 # PATCH-FIX-OPENSUSE devscripts-fix-build.patch -- Fix docbook template directories path.
 Patch0:         devscripts-fix-build.patch
-# PATCH-FIX-OPENSUSE devscripts-fix-python-install-layout.patch -- Remove Debian's --install-layout=deb from setup.py.
-Patch1:         devscripts-fix-python-install-layout.patch
 # PATCH-FEATURE-OPENSUSE devscripts-debcommit-hg16.patch -- Mercurial cannot commit empty, fix it.
-Patch2:         devscripts-debcommit-hg16.patch
+Patch1:         devscripts-debcommit-hg16.patch
 BuildRequires:  bash-completion-devel
 %if "%{flavor}" == ""
 BuildRequires:  docbook-xsl-stylesheets
@@ -47,8 +45,11 @@ BuildRequires:  perl
 BuildRequires:  perl-macros
 %if "%{flavor}" == ""
 BuildRequires:  po4a
+BuildRequires:  python3-build
 BuildRequires:  python3-devel
+BuildRequires:  python3-installer
 BuildRequires:  python3-setuptools
+BuildRequires:  python3-wheel
 BuildRequires:  sgmltool
 BuildRequires:  texlive-latex
 BuildRequires:  zlib-devel
@@ -59,7 +60,7 @@ Requires:       html2text
 Requires:       perl-File-HomeDir
 Requires:       perl-IPC-Run
 Requires:       perl-Moo
-# provides same %_bindir/hardening-check binary
+# provides same %%_bindir/hardening-check binary
 Conflicts:      hardening-check
 Provides:       deb:%{_bindir}/debchange
 %{?perl_requires}
