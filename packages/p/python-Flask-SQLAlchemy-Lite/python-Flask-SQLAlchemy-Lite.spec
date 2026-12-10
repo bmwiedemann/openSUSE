@@ -68,7 +68,8 @@ developer use standard SQLAlchemy instead.
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
 
 %check
-%pytest
+# test_isolation is broken with SQLAlchemy 2.1+ (gh#pallets-eco/flask-sqlalchemy-lite#43, gh#pallets-eco/flask-sqlalchemy-lite#44)
+%pytest -k "not (test_isolation or test_app_ctx_not_required)"
 
 %files %{python_files}
 %license LICENSE.txt

@@ -7,4 +7,16 @@
     <comment>- Initial release of 0.2.1.</comment>
     <requestid>1360443</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>c1fcc0d94e2700d0dc1ef053ee0ee453</srcmd5>
+    <version>0.2.1</version>
+    <time>1796919253</time>
+    <user>anag_factory</user>
+    <comment>- Ignore test_isolation.py: broken with SQLAlchemy 2.1+ (gh#pallets-eco/flask-sqlalchemy-lite#43).
+
+- Add flask-sqlalchemy-lite-sqla-2.1-recursion.patch: Fix test_isolation recursion with SQLAlchemy 2.0.36+/2.1+ (gh#pallets-eco/flask-sqlalchemy-lite#43).
+
+- Ignore sqlalchemy.exc.SAWarning in %check (transaction already deassociated).</comment>
+    <requestid>1404527</requestid>
+  </revision>
 </revisionlist>

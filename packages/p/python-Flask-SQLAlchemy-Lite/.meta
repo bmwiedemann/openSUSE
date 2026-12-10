@@ -1,4 +1,5 @@
 <package name="python-Flask-SQLAlchemy-Lite" project="openSUSE:Factory">
   <title></title>
   <description></description>
+  <devel project="devel:languages:python:flask" package="python-Flask-SQLAlchemy-Lite"/>
 </package>
