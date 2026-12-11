@@ -1772,7 +1772,7 @@ packagesets:
    - libcapstone5 # reason: dvd:patterns-media-rest_dvd
    - libcares2 # reason: dvd:patterns-base-console
    - libcblas3 # reason: dvd:salt-master
-   - libcbor0_14 # reason: dvd:grub2
+   - libcbor0_15 # reason: dvd:grub2
    - libccolamd3 # reason: dvd:patterns-gnome-gnome
    - libcdda_interface0 # reason: dvd:patterns-kde-kde
    - libcdda_paranoia0 # reason: dvd:patterns-kde-kde
@@ -2290,7 +2290,7 @@ packagesets:
    - liblightdm-gobject-1-0 # reason: dvd:patterns-media-rest_cd_core
    - liblilv-0-0 # reason: dvd:openSUSE-release
    - liblirc_client0 # reason: dvd:patterns-kde-kde
-   - libliveMedia122 # reason: dvd:patterns-kde-kde
+   - libliveMedia123 # reason: dvd:patterns-kde-kde
    - liblmdb-0_9_35 # reason: dvd:patterns-gnome-gnome
    - liblogging0 # reason: dvd:rsyslog
    - liblognorm5 # reason: dvd:rsyslog
@@ -4019,7 +4019,6 @@ packagesets:
    - typelib-1_0-Clutter-1_0 # reason: dvd:patterns-xfce-xfce
    - typelib-1_0-Cogl-1_0 # reason: dvd:patterns-xfce-xfce
    - typelib-1_0-CoglPango-1_0 # reason: dvd:patterns-xfce-xfce
-   - typelib-1_0-Fwupd-2_0 # reason: dvd:patterns-kde-kde
    - typelib-1_0-GExiv2-0_10 # reason: dvd:patterns-gnome-gnome
    - typelib-1_0-GIRepository-3_0 # reason: dvd:patterns-gnome-gnome
    - typelib-1_0-GLib-2_0 # reason: dvd:openSUSE-release
@@ -5331,7 +5330,7 @@ packagesets:
    - libcap-ng0 # reason: opensuse_microos:patterns-base-hardware
    - libcap2 # reason: opensuse_microos:MicroOS-release
    - libcares2 # reason: opensuse_microos:patterns-microos-alt_onlyDVD
-   - libcbor0_14 # reason: opensuse_microos:patterns-containers-runtime_podman
+   - libcbor0_15 # reason: opensuse_microos:patterns-containers-runtime_podman
    - libcddb2 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libchromaprint1 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libcjson1 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
@@ -5530,7 +5529,7 @@ packagesets:
    - libleptonica6 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - liblilv-0-0 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - liblirc_client0 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
-   - libliveMedia122 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
+   - libliveMedia123 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - liblldp_clif1 # reason: opensuse_microos:patterns-base-hardware
    - liblmdb-0_9_35 # reason: opensuse_microos:patterns-microos-alt_onlyDVD
    - libltdl7 # reason: opensuse_microos:patterns-microos-alt_onlyDVD
@@ -6178,7 +6177,6 @@ packagesets:
    - tukitd # reason: opensuse_microos_desktop:expansion
    - typelib-1_0-Atk-1_0 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - typelib-1_0-Atspi-2_0 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
-   - typelib-1_0-Fwupd-2_0 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - typelib-1_0-GLib-2_0 # reason: opensuse_microos:patterns-microos-onlyDVD
    - typelib-1_0-GLibUnix-2_0 # reason: opensuse_microos:patterns-microos-onlyDVD
    - typelib-1_0-GModule-2_0 # reason: opensuse_microos:patterns-microos-onlyDVD
@@ -7086,7 +7084,7 @@ packagesets:
    - libcap-ng0 # reason: opensuse_kalpa:patterns-kalpa-base
    - libcap2 # reason: opensuse_kalpa:Kalpa-release
    - libcares2 # reason: opensuse_kalpa:patterns-kalpa-base
-   - libcbor0_14 # reason: opensuse_kalpa:patterns-kalpa-base
+   - libcbor0_15 # reason: opensuse_kalpa:patterns-kalpa-base
    - libcddb2 # reason: opensuse_kalpa:patterns-kalpa-base
    - libchromaprint1 # reason: opensuse_kalpa:patterns-kalpa-base
    - libcjson1 # reason: opensuse_kalpa:patterns-kalpa-base
@@ -7278,7 +7276,7 @@ packagesets:
    - libleptonica6 # reason: opensuse_kalpa:patterns-kalpa-base
    - liblilv-0-0 # reason: opensuse_kalpa:patterns-kalpa-base
    - liblirc_client0 # reason: opensuse_kalpa:patterns-kalpa-base
-   - libliveMedia122 # reason: opensuse_kalpa:patterns-kalpa-base
+   - libliveMedia123 # reason: opensuse_kalpa:patterns-kalpa-base
    - liblldp_clif1 # reason: opensuse_kalpa:patterns-kalpa-base
    - liblmdb-0_9_35 # reason: opensuse_kalpa:patterns-kalpa-base
    - libltdl7 # reason: opensuse_kalpa:patterns-kalpa-base
@@ -7820,7 +7818,6 @@ packagesets:
    - tukit-snapper-plugin # reason: opensuse_kalpa:patterns-kalpa-base
    - typelib-1_0-Atk-1_0 # reason: opensuse_kalpa:patterns-kalpa-base
    - typelib-1_0-Atspi-2_0 # reason: opensuse_kalpa:patterns-kalpa-base
-   - typelib-1_0-Fwupd-2_0 # reason: opensuse_kalpa:patterns-kalpa-base
    - typelib-1_0-GLib-2_0 # reason: opensuse_kalpa:patterns-kalpa-base
    - typelib-1_0-GLibUnix-2_0 # reason: opensuse_kalpa:patterns-kalpa-base
    - typelib-1_0-GModule-2_0 # reason: opensuse_kalpa:patterns-kalpa-base

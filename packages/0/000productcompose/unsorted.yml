@@ -2026,6 +2026,8 @@ unsorted:
   - callaudiod 
   - callaudiod-devel 
   - callaudiod-doc 
+  - calligraplan 
+  - calligraplan-lang 
   - calls 
   - calls-lang 
   - calls-ofono 
@@ -2261,6 +2263,10 @@ unsorted:
   - chromedriver 
   - chromium 
   - chromium-bsu 
+  - chromium-builddeps-crubit-20261030 
+  - chromium-builddeps-esbuild0.28.2 
+  - chromium-builddeps-rust1.100 
+  - chromium-builddeps-typescript7.0.2 
   - chronic 
   - chrono-devel 
   - chronos 
@@ -4764,6 +4770,7 @@ unsorted:
   - fwupd-devel 
   - fwupd-doc 
   - fwupd-fish-completion 
+  - fwupd-scripts 
   - fwupd-tests 
   - fx 
   - fxload 
@@ -7764,6 +7771,7 @@ unsorted:
   - gstreamer-plugins-bad-extra 
   - gstreamer-plugins-bad-fluidsynth 
   - gstreamer-plugins-bad-fluidsynth-32bit 
+  - gstreamer-plugins-bad-tests 
   - gstreamer-plugins-base-32bit 
   - gstreamer-plugins-base-devel 
   - gstreamer-plugins-base-devel-32bit 
@@ -9692,6 +9700,7 @@ unsorted:
   - kccmp 
   - kclock 
   - kclock-lang 
+  - kcm-mddm 
   - kcmutils-devel 
   - kcmutils-imports 
   - kcodecs-devel 
@@ -11278,8 +11287,6 @@ unsorted:
   - libQt5OpenGLExtensions-devel-static-32bit 
   - libQt5Pas-devel 
   - libQt5Pas1 
-  - libQt5Pdf5 
-  - libQt5PdfWidgets5 
   - libQt5PlatformHeaders-devel 
   - libQt5PlatformSupport-devel-static 
   - libQt5PlatformSupport-devel-static-32bit 
@@ -11588,7 +11595,7 @@ unsorted:
   - liba52-devel 
   - libabigail-devel 
   - libabigail-tools 
-  - libabigail9 
+  - libabigail11 
   - libabiword-3_0 
   - libabiword-3_0-devel 
   - libabsl_base2608_0_0-32bit 
@@ -15589,10 +15596,6 @@ unsorted:
   - libqt5-qtnetworkauth-examples 
   - libqt5-qtnetworkauth-private-headers-devel 
   - libqt5-qtpaths 
-  - libqt5-qtpdf-devel 
-  - libqt5-qtpdf-examples 
-  - libqt5-qtpdf-imports 
-  - libqt5-qtpdf-private-headers-devel 
   - libqt5-qtquick3d-devel 
   - libqt5-qtquick3d-examples 
   - libqt5-qtquick3d-imports 
@@ -15659,10 +15662,6 @@ unsorted:
   - libqt5-qtwebchannel-devel-32bit 
   - libqt5-qtwebchannel-examples 
   - libqt5-qtwebchannel-private-headers-devel 
-  - libqt5-qtwebengine 
-  - libqt5-qtwebengine-devel 
-  - libqt5-qtwebengine-examples 
-  - libqt5-qtwebengine-private-headers-devel 
   - libqt5-qtwebsockets-devel 
   - libqt5-qtwebsockets-devel-32bit 
   - libqt5-qtwebsockets-examples 
@@ -18719,6 +18718,8 @@ unsorted:
   - mdbook-linkcheck 
   - mdbtools 
   - mdbtools-devel 
+  - mddm 
+  - mddm-config-bin 
   - mdds-devel 
   - meabo 
   - meanwhile-devel 
@@ -20990,8 +20991,6 @@ unsorted:
   - otpclient-gnome-search-provider 
   - otpclient-krunner 
   - otpclient-zsh-completion 
-  - otter-browser 
-  - otter-browser-lang 
   - ouch 
   - oversteer 
   - oversteer-lang 
@@ -25749,6 +25748,7 @@ unsorted:
   - python313-elastic-transport 
   - python313-elasticsearch 
   - python313-elementpath 
+  - python313-elevate 
   - python313-email-reply-parser 
   - python313-email-validator 
   - python313-emcee 
@@ -29872,6 +29872,7 @@ unsorted:
   - python314-elastic-transport 
   - python314-elasticsearch 
   - python314-elementpath 
+  - python314-elevate 
   - python314-email-reply-parser 
   - python314-email-validator 
   - python314-emcee 
@@ -32771,7 +32772,6 @@ unsorted:
   - qodem 
   - qoi-devel 
   - qoi-tools 
-  - qolibri 
   - qore 
   - qore-devel 
   - qore-devel-doc 
@@ -34149,6 +34149,8 @@ unsorted:
   - ruby4.0-rubygem-sassc-rails 
   - ruby4.0-rubygem-securerandom 
   - ruby4.0-rubygem-semantic_range 
+  - ruby4.0-rubygem-sentry-rails 
+  - ruby4.0-rubygem-sentry-ruby 
   - ruby4.0-rubygem-serverengine 
   - ruby4.0-rubygem-sigdump 
   - ruby4.0-rubygem-simplecov 
@@ -34283,6 +34285,10 @@ unsorted:
   - ryokucha-demo 
   - ryokucha-devel 
   - rypper 
+  - ryzen_smu 
+  - ryzen_smu-kmp-default 
+  - ryzen_smu-kmp-longterm 
+  - ryzen_smu-tools 
   - ryzenadj 
   - rz-cutter 
   - rz-cutter-devel 
@@ -35069,6 +35075,7 @@ unsorted:
   - staging-build-key 
   - stalld 
   - stalonetray 
+  - stalwart 
   - stan 
   - starboard 
   - stardict 
@@ -35449,6 +35456,7 @@ unsorted:
   - system-user-prometheus 
   - system-user-qgsd 
   - system-user-rustdesk 
+  - system-user-stalwart 
   - system-user-transmission 
   - system-user-uucp 
   - system-user-uuidd 
@@ -45542,6 +45550,7 @@ unsorted:
   - thunderbolt-user-space 
   - thunderbolt-utils 
   - tibetan-machine-uni-fonts 
+  - tidemail 
   - tidy 
   - tidy-doc 
   - tidyp 
@@ -46270,6 +46279,7 @@ unsorted:
   - typelib-1_0-FolksTelepathy-0_7 
   - typelib-1_0-Foundry-1 
   - typelib-1_0-FoundryGtk-1 
+  - typelib-1_0-Fwupd-2_0 
   - typelib-1_0-GCab-1_0 
   - typelib-1_0-GES-1_0 
   - typelib-1_0-GExiv2-0_16 
