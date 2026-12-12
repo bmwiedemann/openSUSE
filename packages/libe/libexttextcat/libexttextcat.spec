@@ -1,7 +1,7 @@
 #
 # spec file for package libexttextcat
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2024 Andreas Stieger <Andreas.Stieger@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
@@ -17,10 +17,9 @@
 #
 
 
-%{!?make_build:%global make_build make %{?_smp_mflags}}
-%define libname libexttextcat-2_0-0
+%define libname libexttextcat-2_0-1
 Name:           libexttextcat
-Version:        3.4.7
+Version:        3.4.9
 Release:        0
 Summary:        Text categorization library datafiles and documents
 License:        BSD-4-Clause
@@ -84,8 +83,7 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %check
 %make_build check
 
-%post -n %{libname} -p /sbin/ldconfig
-%postun -n %{libname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{libname}
 
 %files
 %license LICENSE
@@ -94,7 +92,7 @@ find %{buildroot} -type f -name "*.la" -delete -print
 
 %files -n %{libname}
 %license LICENSE
-%{_libdir}/*.so.0*
+%{_libdir}/*.so.1*
 
 %files devel
 %license LICENSE
@@ -107,6 +105,6 @@ find %{buildroot} -type f -name "*.la" -delete -print
 
 %files tools
 %license LICENSE
-%{_bindir}/*
+%{_bindir}/createfp
 
 %changelog
