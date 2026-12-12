@@ -7,7 +7,7 @@
     <param name="versionformat">@PARENT_TAG@+@TAG_OFFSET@</param>
     <param name="versionrewrite-pattern">gstreamer-?(.*)\+0</param>
     <param name="versionrewrite-replacement">\1</param>
-    <param name="revision">5d373ca6853603b5ca7a3167098c75847683d0b9</param>
+    <param name="revision">gstreamer-1.28.10</param>
     <param name="scm">git</param>
 <!--    <param name="changesgenerate">enable</param> -->
   </service>

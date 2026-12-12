@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Fri Dec 11 08:04:42 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.28.10:
+  * awstranscriber2: break out of loop when pausing source pad task
+  * cdgdec: fix pool negotiation
+  * claxondec: fix channel position mapping
+  * closedcaption: line_reader: Various cleanups / fixes
+  * fallbacksrc: Reset should_post_collection when the custom source stops
+  * fmp4mux: Fix splitting fragments at EOS and empty chunk drains
+  * fmp4mux: Keep chunked fragment starts on keyframes
+  * gtk4: Pass the stride of tiled dmabufs in bytes
+  * hlsmultivariantsink: Push more video buffers in tests
+  * rtp: Add H.263+ RTP payloader/depayer
+  * rtp: basepay: Renegotiate on the next opportunity after SSRC collision
+  * rtpbin2: Send SSRC collision events in the correct direction
+  * rtp: minor rtpmpadepay clean-up, and move move chrono to dev-dependencies
+    in Cargo.toml
+  * rtpbin2: Couple of minor fixes
+  * rtpsmpte291depay: Preserve PTS on all ANC packets from the same RTP packet
+  * speechmatics: expose replacements property
+  * speechmaticstranscriber: fix disconnection issues
+  * webrtc: aws: Update BehaviorVersion
+  * webrtcsink: fix race when a new session is created while shutting down
+  * webrtcsink: give each codec discovery its own ID
+  * webrtcsink: handle the bitrate of x265enc
+  * webrtcsink: treat an offer's H.265 level and tier as an upper bound
+  * Miscellaneous fixes for fallbacksrc/switch tests
+  * meson: docs: add missing requirement for gstcheck when docs=enabled
+  * meson: fix the doc option name
+  * rtp-types: bump to 0.2
+  * raptorq: Update to 2.0.2
+  * Fix a couple of new clippy 1.100 warnings
+  * Update Cargo.lock
+  * Update dependencies
+
+-------------------------------------------------------------------
 Fri Nov  6 22:22:31 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 1.28.9:
