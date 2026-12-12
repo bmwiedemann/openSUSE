@@ -395,4 +395,13 @@ Built and checked locally on aarch64: rpmlint 0 errors, 0 warnings,
 - No new dependencies; no staging needed.</comment>
     <requestid>1404520</requestid>
   </revision>
+  <revision rev="27" vrev="1">
+    <srcmd5>b44cdc910c839d332c54f8312c9b96af</srcmd5>
+    <version>1.10.0</version>
+    <time>1797094681</time>
+    <user>dimstar_suse</user>
+    <comment>Update pi-coding-agent to 1.10.0: GPT-6.3 Astra, llama.cpp thinking levels, faster transcripts, codemode pending namespaces
+- Vendored @earendil-works 1.9.1-&gt;1.10.0 only; licence union unchanged</comment>
+    <requestid>1405306</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Fri Dec 11 23:22:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.10.0:
+  * GPT-6.3 Astra on the openai and openai-codex providers;
+    llama.cpp thinking levels from the chat template (Qwen3.8
+    low/medium/xhigh), a level turns thinking on even where
+    the server has reasoning off
+  * Faster long transcripts: unchanged rows above the screen
+    are reused (50k-line frame ~8 ms); non-ASCII wrap about
+    8 times faster
+  * BREAKING for extension authors: codemode reachesTools
+    returns no tools; declare late namespaces with
+    pi.registerPendingNamespace()
+  * Fixed system prompt model section, cache-miss notice,
+    duplicate AGENTS.md, Qwen thinking toggles; see upstream's
+    release notes for the full list
+  * Undici stays at 8.12.4, already carried in the tree
+- Refresh the vendored node_modules 1.9.1 -> 1.10.0: the seven
+  @earendil-works packages move to 1.10.0 with nothing else
+  moving; dev/optional addons stay out, pi-tui 1.10.0 is
+  repacked without its prebuilt .node files
+  * The licence union is unchanged
+
+-------------------------------------------------------------------
+Thu Dec 10 23:32:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.9.1:
+  * Shipped Radius memberships; Radius now starts from Inference
+  * System prompt names the model it is sent to and follows model
+    switches; Radius defaults to deepseek-v4.1-flash and the
+    balanced virtual model is retired
+  * Fixed the exported session header counting only assistant
+    replies, slow resizes of long transcripts, pi update resetting
+    a Bun launcher shebang, hangs on stdio MCP shutdown and
+    leftover wrapper-spawned processes on Windows; see upstream's
+    release notes for the full list
+  * Undici stays at 8.12.4, already carried in the tree
+- Refresh the vendored node_modules 1.9.0 -> 1.9.1: the seven
+  @earendil-works packages move to 1.9.1 with nothing else moving.
+  The dev and optional platform addons stay out, and the pi-tui
+  1.9.1 tarball is repacked without its prebuilt .node files, so
+  the payload is still built from source throughout
+  * The licence union is unchanged
+
+-------------------------------------------------------------------
 Wed Dec  9 23:52:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.9.0:
