@@ -17,7 +17,7 @@
 
 
 Name:           gstreamer-rtsp-server
-Version:        1.28.9
+Version:        1.28.10
 Release:        0
 Summary:        GStreamer-based RTSP server library
 License:        LGPL-2.0-or-later
