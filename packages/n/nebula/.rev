@@ -203,4 +203,41 @@
     transient interrupted netlink dump no longer aborts startup (forwarded request 1374602 from rrahl0)</comment>
     <requestid>1374603</requestid>
   </revision>
+  <revision rev="17" vrev="1">
+    <srcmd5>3b7ecd7340e4605e0936d70e236b39b4</srcmd5>
+    <version>1.12.0</version>
+    <time>1797094840</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.12.0
+  + Building Nebula now requires go v1.27.3
+  + Nebula refuses a tun.dev that already exists, including a persistent device
+    created ahead of time with ip tuntap add or systemd-networkd. Remove it and
+    let Nebula create the device
+  + tun.mtu, and any route mtu, above 8937 is capped to 8937 with a warning so
+    relayed packets always fit
+  + SSH debug server commands now exit with status 1 when they refuse
+  + Linux tun offloads (TSO/USO) and UDP GSO/GRO, off by default
+  + Batch outbound UDP sends, up to 128 packets per sendmmsg
+  + Native go FIPS 140-3 mode, no CGO required
+  + Local APIs under local_api. A control socket, on by default and only
+    reachable by the user nebula runs as and root
+  + Inbound packets that arrive through a peer's unsafe network with a source
+    inside this node's vpn networks are dropped
+  + A packet for an unsafe_routes entry with several gateways now waits for the
+    handshake with the gateway its flow hashes to instead of going to another
+    gateway that had a tunnel
+  + A node whose UDP socket is IPv4, as with the default listen.host of 0.0.0.0
+  + remote_allow_list is applied before capping a host's addresses at the max
+    remotes limit, so denied addresses no longer crowd out allowed ones
+  + A firewall rule with group: [], groups: with no value, or a groups entry
+    that isn't a string, such as groups: [1, 2], no longer crashes Nebula on
+    startup or reload
+  + A firewall.conntrack timeout of zero or less is now a config error, zero
+    and small negative values crashed
+  + create-tunnel -address &lt;ip:port&gt; no longer crashes Nebula
+  + Signing a v2 certificate with an empty name, a name longer than 253 bytes,
+    or an empty group now fails
+  + A firewall reload after a failed one is retried instead of being seen as (forwarded request 1405234 from rrahl0)</comment>
+    <requestid>1405235</requestid>
+  </revision>
 </revisionlist>

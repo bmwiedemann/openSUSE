@@ -17,7 +17,7 @@
 
 
 Name:           nebula
-Version:        1.11.1
+Version:        1.12.0
 Release:        0
 Summary:        A scalable overlay networking tool
 License:        MIT
@@ -25,10 +25,10 @@ URL:            https://github.com/slackhq/nebula
 Source0:        %{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
 Source2:        %{name}.service
-BuildRequires:  git-core
+Source3:        %{name}@.service
+BuildRequires:  go1.27 >= 1.27.3
 BuildRequires:  golang-packaging
 BuildRequires:  zstd
-BuildRequires:  golang(API) >= 1.26
 
 %description
 Nebula is a scalable overlay networking tool with a focus on performance,
@@ -46,28 +46,28 @@ This package only includes the %{name}-cert binary.
 %autosetup -a1 -p1
 
 %build
-for i in %{name} %{name}-cert %{name}-service ; do
-go build -buildmode=pie -mod=vendor -ldflags "-X main.Build=%{version}-dirty" -o $i ./cmd/$i
+for i in %{name} %{name}-cert; do
+go build -buildmode=pie -mod=vendor -ldflags "-X main.Build=%{version}-openSUSE" -o $i ./cmd/$i
 done
 
 %install
 install -Dm0755 -t %{buildroot}%{_sbindir} %{name}
 install -Dm0755 -t %{buildroot}%{_bindir} %{name}-cert
-install -Dm0755 -t %{buildroot}%{_sbindir} %{name}-service
 install -Dm0644 -t %{buildroot}%{_unitdir} %{SOURCE2}
+install -Dm0644 -t %{buildroot}%{_unitdir} %{SOURCE3}
 install -d %{buildroot}%{_sysconfdir}/%{name}
 
 %pre
-%service_add_pre %{name}.service
+%service_add_pre %{name}.service %{name}@.service
 
 %post
-%service_add_post %{name}.service
+%service_add_post %{name}.service %{name}@.service
 
 %preun
-%service_del_preun %{name}.service
+%service_del_preun %{name}.service %{name}@.service
 
 %postun
-%service_del_postun %{name}.service
+%service_del_postun %{name}.service %{name}@.service
 
 %check
 %make_build test
@@ -75,10 +75,10 @@ install -d %{buildroot}%{_sysconfdir}/%{name}
 %files
 %license LICENSE
 %doc AUTHORS CHANGELOG.md LOGGING.md README.md SECURITY.md examples/config.yml
+%dir %{_sysconfdir}/%{name}
 %{_sbindir}/%{name}
-%{_sbindir}/%{name}-service
 %{_unitdir}/%{name}.service
-%{_sysconfdir}/%{name}
+%{_unitdir}/%{name}@.service
 
 %files cert
 %license LICENSE

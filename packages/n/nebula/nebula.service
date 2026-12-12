@@ -13,7 +13,9 @@ ExecReload=/bin/kill -HUP $MAINPID
 ExecStart=/usr/sbin/nebula -config /etc/nebula/config.yml
 Restart=always
 # https://en.opensuse.org/openSUSE:Security_Features#Systemd_hardening_effort
+NoNewPrivileges=yes
 PrivateDevices=true
+PrivateTmp=true
 ProtectClock=true
 ProtectControlGroups=true
 ProtectHome=true
@@ -21,7 +23,14 @@ ProtectHostname=true
 ProtectKernelLogs=true
 ProtectKernelModules=true
 ProtectKernelTunables=true
+ProtectSystem=strict
+RestrictAddressFamilies=AF_NETLINK AF_INET AF_INET6
+RestrictNamespaces=true
 RestrictRealtime=true
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@system-service
+UMask=0077
+
 # give permission to TUN
 BindPaths=/dev/net/tun
 DeviceAllow=/dev/net/tun rw

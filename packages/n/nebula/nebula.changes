@@ -1,4 +1,58 @@
 -------------------------------------------------------------------
+Fri Nov 13 10:14:09 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
+
+- Update to version 1.12.0
+  + Building Nebula now requires go v1.27.3
+  + Nebula refuses a tun.dev that already exists, including a persistent device
+    created ahead of time with ip tuntap add or systemd-networkd. Remove it and
+    let Nebula create the device
+  + tun.mtu, and any route mtu, above 8937 is capped to 8937 with a warning so
+    relayed packets always fit
+  + SSH debug server commands now exit with status 1 when they refuse
+  + Linux tun offloads (TSO/USO) and UDP GSO/GRO, off by default
+  + Batch outbound UDP sends, up to 128 packets per sendmmsg
+  + Native go FIPS 140-3 mode, no CGO required
+  + Local APIs under local_api. A control socket, on by default and only
+    reachable by the user nebula runs as and root
+  + Inbound packets that arrive through a peer's unsafe network with a source
+    inside this node's vpn networks are dropped
+  + A packet for an unsafe_routes entry with several gateways now waits for the
+    handshake with the gateway its flow hashes to instead of going to another
+    gateway that had a tunnel
+  + A node whose UDP socket is IPv4, as with the default listen.host of 0.0.0.0
+  + remote_allow_list is applied before capping a host's addresses at the max
+    remotes limit, so denied addresses no longer crowd out allowed ones
+  + A firewall rule with group: [], groups: with no value, or a groups entry
+    that isn't a string, such as groups: [1, 2], no longer crashes Nebula on
+    startup or reload
+  + A firewall.conntrack timeout of zero or less is now a config error, zero
+    and small negative values crashed
+  + create-tunnel -address <ip:port> no longer crashes Nebula
+  + Signing a v2 certificate with an empty name, a name longer than 253 bytes,
+    or an empty group now fails
+  + A firewall reload after a failed one is retried instead of being seen as
+    unchanged
+  + a reload that only changes tun.mtu no longer removes every route
+  + The firewall, handshake, udp and certificate gauges follow stats.interval on reload
+  + Relays we advertise are recomputed when relay.am_relay changes
+  + sshd is only restarted on reload when its config or host key changed
+  + shutdown waits for the udp and tun readers to exit
+  + without CAP_NET_ADMIN, listen.read_buffer and listen.write_buffer fall back
+    to the system limited size instead of staying at the system default
+  + A tunnel now requests a fresh hole punch after every UDP rebind, it could
+    miss one after an exact multiple of 256 rebinds
+
+-------------------------------------------------------------------
+Mon Oct 12 20:23:27 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
+
+- Update to version 1.11.2:
+  + no relevant changes
+- Harden the service file even more
+- Make it possible to run the service file multipe times
+- Remove nebula-service, as we don't need that binary file
+- Tag the version with "-openSUSE" rather than "-dirty"
+
+-------------------------------------------------------------------
 Sat Aug 29 13:08:07 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
 
 - Update to version 1.11.1:
