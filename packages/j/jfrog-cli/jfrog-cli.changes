@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Fri Dec 11 05:58:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.137.0:
+  No changes in: archiver, build-info-go, gofrog,
+  jfrog-cli-application, jfrog-cli-platform-services,
+  jfrog-cli-security, jfrog-client-go
+  * New Features
+    - [jfrog-cli] RTECO-2745 - Add e2e test for build-info of a
+      pushed manifest list #3788
+  * Bug Fixes
+    - [jfrog-cli-artifactory] RTECO-2745 - Collect build-info for
+      pushed manifest lists in jf docker push #617
+    - [jfrog-cli-core] JFMIG-158 - Fix Phase 1 folder walk deadlock
+      when the builder queue is full #1642
+  * Internal Changes
+    - [jfrog-cli-evidence] Bump the go group across 1 directory
+      with 4 updates #116
+    - [jfrog-cli-evidence] RTDEV-00000 - Bump pkcs7, go-tuf and
+      compress to fix reported CVEs #118
+
+-------------------------------------------------------------------
 Fri Dec 04 17:13:05 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.136.0:
