@@ -41,16 +41,9 @@
 %global pkg_library_name %{upstreamname}
 %global pkg_library_version 1
 
-%bcond_with preview
-%if %{with preview}
 %global rocm_release 7.14
-%global rocm_patch 0
-%global pkg_src therock-%{rocm_release}
-%else
-%global rocm_release 7.2
-%global rocm_patch 0
-%global pkg_src rocm-%{rocm_release}.%{rocm_patch}
-%endif
+%global rocm_patch 1
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -116,11 +109,7 @@
 
 Name:           hiprand%{pkg_suffix}
 Version:        %{rocm_version}
-%if %{with preview}
-Release:        0%{?dist}
-%else
-Release:        5%{?dist}
-%endif
+Release:        1%{?dist}
 
 Summary:        HIP random number generator
 License:        MIT
