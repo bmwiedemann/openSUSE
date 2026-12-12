@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Sat Dec 12 08:53:54 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.5.15:
+  * Rewrite local references for export
+  * Export f02108f5381a982cc20b5aae72770240572a7827
+  * Export 5cc4c575f4d7bd585533e9451c8af46a311c33cf
+  * Export 201f4f9ef0bcf529818f32333938880d8d1f078c
+  * Export 7e62650242de8109aac1d36ab01427f9312a5eea
+
+-------------------------------------------------------------------
+Fri Dec 11 05:51:19 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.5.14:
+  * Rewrite local references for export
+  * Export 8655b75dddf0d510f66c5f87d4ef9707c90460d8
+  * Export 7c1ce6bcd0cb90f07676834a31a0baec0130243e
+- Update to version 1.5.13:
+  * Rewrite local references for export
+  * Export 95059211113d790d321d414cd522883cd46fe842
+- Update to version 1.5.12:
+  * Rewrite local references for export
+  * Export ac8cb1672cf3cb205384d05ad8c5eef507f12648
+- Update to version 1.5.11:
+  * Rewrite local references for export
+  * Export e2c2d58feb880115dd170b279758cfcc362f36af
+- Update to version 1.5.10:
+  * Rewrite local references for export
+  * Export 0a9980df2e351f9bcd32184a5158f0cd0955c421
+  * Export e19fc9397ee45ac90507ce90536c3a42d11eea57
+
+-------------------------------------------------------------------
 Wed Dec 09 05:58:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.5.9:
