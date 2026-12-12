@@ -505,4 +505,41 @@
     Recommends: or Suggests: instead may also make sense here. (forwarded request 1385047 from jfkw)</comment>
     <requestid>1385048</requestid>
   </revision>
+  <revision rev="29" vrev="1">
+    <srcmd5>ad9ea1242e6d895ed265c5eab3ac8003</srcmd5>
+    <version>0.25.0</version>
+    <time>1797094859</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.25.0:
+  * gopls: update go.mod for v0.25.0-pre.2
+  * gopls/doc/release: update 0.25 to detail cli changes
+  * gopls: update go.mod for v0.25.0-pre.1
+  * all: update codereview.cfg for gopls-release-branch.0.25
+  * gopls/internal/golang: add more resolve target visibility tests
+  * gopls/internal/server: don't duplicate views on a configuration change
+  * gopls/doc: update release notes and comments for move decl
+  * gopls/internal/cache/metadata: add narrowest and widest lookup by path
+  * gopls/internal/govet: report error for non-importable packages
+  * gopls/internal/govet: report error for inaccessible internal packages
+  * gopls/internal/cmd: allow multiple targets in move_decl command
+  * gopls/internal/govet: report error for global scope outside GOROOT/src
+  * gopls/internal/golang: MoveDeclaration - allow moving a selection of target decls
+  * gopls/internal/golang/completion: suppress unexpected surrounding bug on fixed ASTs
+  * gopls/internal/golang: handle concrete methods in resolve target
+  * gopls/internal/cmd: add telemetry counters for CLI subcommands
+  * gopls: clarify semantic token setting for templates
+  * gopls/internal/cmd: support symbol targets and -json output in rename
+  * gopls/internal/server: cap diagnosticsDelay on didOpen
+  * gopls/internal/cache: offer go mod tidy quick fix for go.mod updates
+  * gopls: enable semantic tokens by default
+  * gopls/internal/golang: MoveDeclaration - fix moves involving test files
+  * gopls/internal/govet: report go.vet parse errors as diagnostics
+  * gopls/internal/cache: exclude non-existent files from fileMap.dirs
+  * gopls/internal/file: add vet as file kind
+  * gopls/internal/util/vetfile: copy cmd/go/internal/vetfile
+  * gopls/internal/cache: rename from handles to promises
+  * gopls/internal/cache: split work.go and mod_why.go out of mod.go
+  * gopls/doc: add release notes for move decl (forwarded request 1405271 from jfkw)</comment>
+    <requestid>1405272</requestid>
+  </revision>
 </revisionlist>

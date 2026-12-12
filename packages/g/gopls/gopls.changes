@@ -1,4 +1,120 @@
 -------------------------------------------------------------------
+Fri Dec  4 19:54:01 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 0.25.0:
+  * gopls: update go.mod for v0.25.0-pre.2
+  * gopls/doc/release: update 0.25 to detail cli changes
+  * gopls: update go.mod for v0.25.0-pre.1
+  * all: update codereview.cfg for gopls-release-branch.0.25
+  * gopls/internal/golang: add more resolve target visibility tests
+  * gopls/internal/server: don't duplicate views on a configuration change
+  * gopls/doc: update release notes and comments for move decl
+  * gopls/internal/cache/metadata: add narrowest and widest lookup by path
+  * gopls/internal/govet: report error for non-importable packages
+  * gopls/internal/govet: report error for inaccessible internal packages
+  * gopls/internal/cmd: allow multiple targets in move_decl command
+  * gopls/internal/govet: report error for global scope outside GOROOT/src
+  * gopls/internal/golang: MoveDeclaration - allow moving a selection of target decls
+  * gopls/internal/golang/completion: suppress unexpected surrounding bug on fixed ASTs
+  * gopls/internal/golang: handle concrete methods in resolve target
+  * gopls/internal/cmd: add telemetry counters for CLI subcommands
+  * gopls: clarify semantic token setting for templates
+  * gopls/internal/cmd: support symbol targets and -json output in rename
+  * gopls/internal/server: cap diagnosticsDelay on didOpen
+  * gopls/internal/cache: offer go mod tidy quick fix for go.mod updates
+  * gopls: enable semantic tokens by default
+  * gopls/internal/golang: MoveDeclaration - fix moves involving test files
+  * gopls/internal/govet: report go.vet parse errors as diagnostics
+  * gopls/internal/cache: exclude non-existent files from fileMap.dirs
+  * gopls/internal/file: add vet as file kind
+  * gopls/internal/util/vetfile: copy cmd/go/internal/vetfile
+  * gopls/internal/cache: rename from handles to promises
+  * gopls/internal/cache: split work.go and mod_why.go out of mod.go
+  * gopls/doc: add release notes for move decl
+  * gopls/internal/cache: use the configured GO111MODULE in FetchGoEnv
+  * gopls/internal/cmd: add MoveDecl command to gopls CLI
+  * gopls/internal/golang: reject name collisions in MoveDeclaration
+  * gopls/internal/test/marker: ignore extra diagnostics in issue59096.txt
+  * gopls/internal/golang: fix hover result count for grouped named results
+  * gopls/internal/golang: fix hover on string literals with byte escapes >= 0x80
+  * gopls/internal/cache: set max goroutine in test
+  * gopls/internal/cmd: fix test on Plan9
+  * gopls/internal/server, gopls/internal/progress: fix data races
+  * gopls/internal/cache/metadata: take care in IsCommandLineArguments
+  * gopls/internal/golang: relative packages at root for resolvetarget
+  * gopls/internal/cmd: add `gopls help location`
+  * gopls/internal/cmd: reference cmd uses target query
+  * gopls/internal/golang: MoveDeclaration - reject moves to same file
+  * gopls: use set.Set
+  * gopls/internal/cmd: add spanFlag flag.Value type
+  * gopls/internal/golang: fix crash in "Create variable" in a func literal
+  * gopls: remove requests to upvote microsoft/vscode#208093
+  * gopls/internal/settings: reenable bloop, fmtappendf as "hints"
+  * gopls/internal/golang/splitpkg: fix nil deref on bad FuncDecl
+  * gopls/internal/settings: set nonDefault for bloop and fmtappendf
+  * gopls/internal/server: don't forget views whose snapshot was cloned
+  * gopls/internal/test/marker: test resolve_target with external test packages
+  * gopls/internal/protocol/command: add Inspect execute command
+  * gopls/internal/test/marker: remove unnecessary "fmt" imports
+  * gopls/internal/golang/completion: fix make(map) inference in composite literals
+  * gopls/internal/test: document target/resolvetarget markers
+  * gopls/internal/golang: MoveDeclaration - block moving single name in multi-spec
+  * gopls/internal/golang: MoveDeclaration - fix crash when moving to new file in a test-only dir
+  * gopls/internal: pass "--" before positional arguments to go commands
+  * gopls/internal/golang: MoveDeclaration - reject if staying symbol references unexported field/method in moving symbol
+  * gopls/internal/golang: MoveDeclaration - create package if it doesn't exist
+  * gopls/internal/cmd: Add "gopls inspect" test using relative target
+  * gopls/internal/golang: add relative packages for resolve_target
+  * gopls/internal/test: allow marker tests at CWD directory
+  * gopls/internal/debug: reject implicit INADDR_ANY in debug address
+  * gopls/internal/cache: serialize package reloading
+  * gopls/internal/test/integration: benchmark and test import changes
+  * gopls/internal/analysis/fillswitch: avoid panic
+  * gopls/internal/server: debounce didChangeWatchedFiles
+  * gopls/internal/golang: fall back to method sets for non-dynamic calls
+  * gopls/internal/mcp: annotate all MCP tools as read-only
+  * gopls/internal/cmd: skip -remote=auto tests on plan9
+  * gopls/internal/util/typesutil: return any for void calls in FromContext
+  * gopls/internal/filecache: reduce I/O parallelism
+  * gopls/internal: turn on MoveDeclaration codeaction by default
+  * gopls/internal/analysis/unusedfunc: report unused struct fields
+  * gopls/internal/test/marker: simplify undeclared test function names
+  * gopls/internal/golang: derive valid param names from argument types
+  * gopls/internal/golang: fix hover on null character literals and escapes
+  * gopls/internal/cache/parsego: pin Go version used by resolver_gen
+  * gopls/internal/golang: MoveDeclaration - fix spacing and add tests for iota, generics
+  * gopls/internal/lsprpc: fix failing tests
+  * gopls/internal/server: add counter for Rune client
+  * gopls/go.mod: update dependencies following the v0.24.0 release
+  * gopls/internal/golang: fix hover on rune literals with byte escapes >= 0x80
+  * gopls/internal/lsprpc: disable TestAddGoEnv_GOWORK when go command is unavailable
+  * gopls: fix v0.24 expected release date
+  * gopls/internal/golang: CodeAction(source.doc): show [deprecated]
+  * gopls/internal/test/marker: fix dialog_move_decl_refs.txt
+  * gopls/doc/design: sync the integration doc with the latest code
+  * gopls/internal/golang: MoveDeclaration - move doc comments and trailing comments
+  * gopls/internal/cmd: propagate client options to server via configuration
+  * gopls/internal/analysis/ptrtoerror: handle pointer-typed composite literals
+  * gopls/internal/cmd: send Go environment in remote mode initialize
+  * gopls/internal/golang: undeclared: reject invalid type arguments
+  * gopls/internal/analysis/unusedvariable: remove assignments to unused variables
+  * gopls/internal/golang: MoveDeclaration - drop destPkg qualifier
+  * gopls/internal/golang: handle Typ[Invalid]
+  * gopls/internal/golang: delete MoveType
+  * gopls/internal/cache: fix shadowing bug
+  * gopls/internal/test/marker: reorganize undeclared test files
+  * gopls/internal/cache: pass overlays to go mod commands
+  * gopls/internal/golang: MoveDeclaration - fix imports for decls in multiple files
+  * gopls/internal/lsprpc: adjust dial retry logic
+  * gopls/internal/filewatcher: disable TestStress/fsnotify on 386
+  * gopls/internal/cmd: separate out client and server
+  * gopls/internal/test/integration: faster execution time
+  * gopls/internal/cmd: identify gopls cli in LSP initialize
+  * gopls/internal/cmd: Add inspect subcommand
+  * gopls/internal/golang: apply doc link boundary rule in comments
+  * gopls/internal/cmd: start a daemon with -remote=auto
+
+-------------------------------------------------------------------
 Wed Oct 14 17:42:10 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
 
 - Update to version 0.24.0:
