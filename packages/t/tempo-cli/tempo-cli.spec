@@ -17,14 +17,21 @@
 
 
 Name:           tempo-cli
-Version:        3.1.1
+Version:        3.1.2
 Release:        0
 Summary:        CLI for the Grafana Tempo tracing backend
 License:        Apache-2.0
 URL:            https://github.com/grafana/tempo
 Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
-BuildRequires:  go1.27 >= 1.27.3
+BuildRequires:  go1.27 >= 1.27.4
+
+# armv7l and i586
+# vendor/github.com/bytedance/sonic/internal/utils/skip.go:84:22:
+# _Sonic_Not_Support_32Bit_Arch__Checking_32Bit_Arch_Here (untyped int constant
+# 4294977024) overflows int
+#
+ExcludeArch:    %{ix86} armv7hl armv7l armv7l:armv6l:armv5tel armv6hl
 
 %description
 Tempo CLI is a separate executable that contains utility functions related to
