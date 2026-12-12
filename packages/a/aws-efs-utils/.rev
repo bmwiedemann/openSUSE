@@ -416,4 +416,25 @@
   * RUSTSEC-2026-0258 (forwarded request 1397277 from glaubitz)</comment>
     <requestid>1397327</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>251bc2ec4aeb06a8c837b0e38484f593</srcmd5>
+    <version>4.0.1</version>
+    <time>1797094796</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 4.0.1
+  * Add Debian 12 and 13 to supported distributions
+  * Keep a TLS mount's port reserved while efs-proxy restarts
+  * Remove stale TLS certificate files on renewal
+- from version 4.0.0
+  * Add endpoint mounts: mount EFS and S3 Files without a mount target,
+    with the tls and iam mount options
+  * Add connection_mode to pick mount targets, endpoints, or auto (mount
+    target first, then endpoint), and endpoint_ip_address_family to pick
+    IPv4 or IPv6 for endpoint mounts
+  * Make efs-proxy reconnects more resilient, with backoff, jitter and
+    dead-peer detection
+  * Fix web identity credential expiry parsing and the macOS FIPS library
+    lookup (forwarded request 1405114 from glaubitz)</comment>
+    <requestid>1405159</requestid>
+  </revision>
 </revisionlist>
