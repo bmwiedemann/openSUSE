@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Tue Dec  8 12:00:42 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Version update to 0.6.3:
+  * More robust handling of server responses: added bounds and
+    missing-value checks across XML, SOAP, JSON, multipart and
+    base64 parsing paths.
+  * Reject stray control characters in URLs, headers,
+    credentials, and proxy settings.
+  * Bound the size and duration of HTTP responses.
+  * Run curl_global_init once via std::call_once.
+  * Build fixes for Boost 1.86, libxml2 2.12, and Clang.
+  * Switched continuous integration to GitHub Actions.
+- Add 76.patch: avoid ending up with -isystem /usr/include which
+  breaks stdlib.h inclusion on Linux (gh#tdf/libcmis#76).
+- Drop patches fixed upstream:
+  * 68.patch
+  * 69.patch
+  * 70.patch
+  * 71.patch
+- Replace BuildRequires docbook2X with xmlto as upstream switched
+  the man page generator.
+
+-------------------------------------------------------------------
 Mon Sep 16 09:21:11 UTC 2024 - Fridrich Strba <fstrba@suse.com>
 
 - Add 71.patch: fix comment and harmonise the version branches

@@ -1,7 +1,7 @@
 #
 # spec file for package cmis-client
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -21,25 +21,22 @@
 %define incname 0.6
 %define _name  libcmis
 Name:           cmis-client
-Version:        0.6.2
+Version:        0.6.3
 Release:        0
 Summary:        Sample CMIS client
 License:        GPL-2.0-or-later OR MPL-1.1 OR LGPL-2.1-or-later
 Group:          Development/Libraries/C and C++
 URL:            https://github.com/tdf/libcmis
 Source0:        https://github.com/tdf/%{_name}/releases/download/v%{version}/%{_name}-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM -- Fux build against boost 1.86
-Patch0:         https://patch-diff.githubusercontent.com/raw/tdf/libcmis/pull/68.patch
-Patch1:         https://patch-diff.githubusercontent.com/raw/tdf/libcmis/pull/69.patch
-Patch2:         https://patch-diff.githubusercontent.com/raw/tdf/libcmis/pull/70.patch
-Patch3:         https://patch-diff.githubusercontent.com/raw/tdf/libcmis/pull/71.patch
-BuildRequires:  docbook2X
+# PATCH-FIX-UPSTREAM 76.patch gh#tdf/libcmis#76 -- avoid ending up with -isystem /usr/include
+Patch0:         76.patch
 BuildRequires:  gcc-c++
 BuildRequires:  intltool
 BuildRequires:  libcppunit-devel
 BuildRequires:  libtool
 BuildRequires:  libxslt
 BuildRequires:  pkgconfig
+BuildRequires:  xmlto
 BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  pkgconfig(libxml-2.0)
 Requires:       %{_name}-%{sover} = %{version}
@@ -115,10 +112,8 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %make_build check
 %endif
 
-%post -n %{_name}-%{sover} -p /sbin/ldconfig
-%post -n %{_name}-c-%{sover} -p /sbin/ldconfig
-%postun -n %{_name}-%{sover} -p /sbin/ldconfig
-%postun -n %{_name}-c-%{sover} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{_name}-%{sover}
+%ldconfig_scriptlets -n %{_name}-c-%{sover}
 
 %files
 %{_bindir}/cmis-client

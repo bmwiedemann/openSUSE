@@ -227,4 +227,12 @@ which all stuff is needed to be reverted for 4.1 to still build.
     <comment></comment>
     <requestid>1201384</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>3ef3ad7f20864897a74b02b1ee4329f2</srcmd5>
+    <version>0.6.3</version>
+    <time>1797094521</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1405252</requestid>
+  </revision>
 </revisionlist>
