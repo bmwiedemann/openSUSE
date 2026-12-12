@@ -1,4 +1,52 @@
 -------------------------------------------------------------------
+Sat Dec 12 09:00:58 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 26.12.3:
+  * proxy: v2.378.0 (#15859)
+- Update to version 26.12.2:
+  * proxy: v2.377.0 (#15858)
+  * chore(deps): bump kubert, proxy-init, validator, cni-plugin and
+    extension-init (#15855)
+  * build(deps): bump Swatinem/rust-cache from 2.9.2 to 2.9.3
+    (#15760)
+  * build(deps): bump github.com/go-openapi/spec from 1.0.1 to
+    1.0.2 (#15850)
+  * build(deps): bump serde*, pin-project-lite add openssl ignore
+  * build(deps): bump github.com/spf13/pflag from 1.0.10 to 1.1.0
+    (#15852)
+  * build(deps): bump source-map-js from 1.2.1 to 1.2.2 in /web/app
+    (#15705)
+  * build(deps): bump proxy-addr from 2.0.7 to 2.0.8 in /web/app
+    (#15707)
+  * build(deps): bump follow-redirects from 1.16.0 to 1.16.2 in
+    /web/app (#15771)
+  * build(deps): bump terser from 5.14.2 to 5.51.4 in /web/app
+    (#15839)
+  * build(deps): bump github.com/prometheus/common from 0.73.0 to
+    0.74.0 (#15843)
+  * build(deps): bump github.com/mattn/go-runewidth from 0.0.30 to
+    0.0.31 (#15712)
+  * build(deps): bump node-forge from 1.4.3 to 1.4.4 in /web/app
+    (#15838)
+  * build(deps): bump github.com/sergi/go-diff from 1.4.0 to 1.4.5
+    (#15844)
+  * build(deps): bump clap_lex (#15827)
+  * build(deps): bump js-yaml from 3.14.1 to 3.15.3 in /web/app
+    (#15818)
+  * build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /web/app
+    (#15840)
+  * build(deps): bump http-proxy-middleware in /web/app (#15831)
+  * build(deps): bump path-to-regexp from 0.1.12 to 0.1.13 in
+    /web/app (#15819)
+  * build(deps): bump brace-expansion from 1.1.11 to 1.1.22 in
+    /web/app (#15816)
+  * build(deps): bump google.golang.org/grpc from 1.84.0 to 1.85.0
+    (#15810)
+  * build(deps): bump the kube group across 1 directory with 7
+    updates (#15758)
+  * chore: bump gateway api to 1.6.3 (#15772)
+
+-------------------------------------------------------------------
 Fri Dec 04 17:13:12 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 26.12.1:
