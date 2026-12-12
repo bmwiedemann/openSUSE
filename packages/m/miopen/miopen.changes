@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Sun Nov 15 03:04:43 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- make a subpackage for the lib, so Name matches filename and devel package
+  isn't named oddly.
+- fix shbang in bash script
+
+-------------------------------------------------------------------
+Sat Nov 14 16:14:57 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Update to 7.14.1
+- Drop preview conditionals
+- Drop miopen-fix-with-boost-1.90+.patch, fixed upstream
+
+-------------------------------------------------------------------
 Thu Jul 16 00:00:00 UTC 2026 - Fedora Release Engineering <releng@fedoraproject.org>
 
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

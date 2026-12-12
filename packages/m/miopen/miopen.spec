@@ -38,16 +38,9 @@
 
 %global upstreamname miopen
 
-%bcond_with preview
-%if %{with preview}
 %global rocm_release 7.14
-%global rocm_patch 0
-%global pkg_src therock-%{rocm_release}
-%else
-%global rocm_release 7.2
 %global rocm_patch 1
-%global pkg_src rocm-%{rocm_release}.%{rocm_patch}
-%endif
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -136,13 +129,9 @@
 %global cmake_generator %{nil}
 %endif
 
-Name:           %{miopen_name}
+Name:           miopen%{pkg_suffix}
 Version:        %{rocm_version}
-%if %{with preview}
-Release:        0%{?dist}
-%else
-Release:        3%{?dist}
-%endif
+Release:        1%{?dist}
 Summary:        AMD's Machine Intelligence Library
 License:        MIT AND BSD-2-Clause AND Apache-2.0 AND %{?fedora:LicenseRef-Fedora-Public-Domain}%{?suse_version:SUSE-Public-Domain}
 # The base license is MIT with a couple of exceptions
@@ -156,17 +145,13 @@ License:        MIT AND BSD-2-Clause AND Apache-2.0 AND %{?fedora:LicenseRef-Fed
 #   src/md5.cpp
 URL:            https://github.com/ROCm/rocm-libraries
 Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{upstreamname}-%{version}.tar.gz
-%if %{with preview}
 # New source needed for testing
 # Request a real ctest project here
 # https://github.com/ROCm/rocm-libraries/issues/6500
-#Source1:        %{url}/releases/download/%{pkg_src}/ctest.tar.gz#/ctest-%{version}.tar.gz
-%endif
+Source1:        %{url}/releases/download/%{pkg_src}/ctest.tar.gz#/ctest-%{version}.tar.gz
 
 # So we do not thrash memory
 Patch1:         0001-miopen-add-link-and-compile-pools.patch
-# See https://github.com/ROCm/rocm-libraries/pull/9586
-Patch2:         miopen-fix-with-boost-1.90+.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -206,14 +191,12 @@ BuildRequires:  boost-devel
 BuildRequires:  pkgconfig(bzip2)
 %endif
 
-%if %{with test}
 %if 0%{?suse_version}
 BuildRequires:  gmock
 BuildRequires:  gtest
 %else
 BuildRequires:  gmock-devel
 BuildRequires:  gtest-devel
-%endif
 %endif
 
 %if %{with ninja}
@@ -226,13 +209,16 @@ BuildRequires:  ninja
 %endif
 %endif
 
-%if %{with preview}
-BuildRequires:  gmock-devel
-BuildRequires:  gtest-devel
-%endif
+# Only x86_64 works right now:
+ExclusiveArch:  x86_64
 
-Provides:       miopen%{pkg_suffix} = %{version}-%{release}
+%description
+AMD's library for high performance machine learning primitives.
 
+%if 0%{?suse_version}
+%package -n %{miopen_name}
+Summary:        Runtime for %{name}
+Provides:       %{name} = %{version}-%{release}
 # MIOpen compiles on the fly, so it needs ROCm devel at runtime
 # This rpmlint
 #   miopen.x86_64: E: devel-dependency rocm-hip-devel
@@ -250,16 +236,15 @@ Requires:       rocrand%{pkg_suffix}-devel
 #      |          ^~~~~~~~~
 Requires:       gcc-c++
 
-# Only x86_64 works right now:
-ExclusiveArch:  x86_64
+%description -n %{miopen_name}
+%summary
 
-%description
-AMD's library for high performance machine learning primitives.
+%ldconfig_scriptlets -n %{miopen_name}
+%endif
 
 %package devel
 Summary:        Libraries and headers for %{name}
-Requires:       %{name}%{?_isa} = %{version}-%{release}
-Provides:       miopen%{pkg_suffix}-devel = %{version}-%{release}
+Requires:       %{miopen_name}%{?_isa} = %{version}-%{release}
 
 %description devel
 %{summary}
@@ -267,7 +252,7 @@ Provides:       miopen%{pkg_suffix}-devel = %{version}-%{release}
 %if %{with test}
 %package test
 Summary:        Tests for %{name}
-Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       %{miopen_name}%{?_isa} = %{version}-%{release}
 
 %description test
 %{summary}
@@ -275,9 +260,11 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %prep
 %autosetup -p1 -n %{upstreamname}
-%if %{with preview}
 tar xf %{SOURCE1}
 sed -i -e 's@include(${ROCM_LIBRARIES_ROOT}/shared/ctest/TestCategories.cmake)@include(${CMAKE_CURRENT_SOURCE_DIR}/../../ctest/TestCategories.cmake)@' test/gtest/CMakeLists.txt
+
+# Fix shbang
+sed -i '1s/env //' utils/install_precompiled_kernels.sh
 
 # problem with trying to use ck for tests even when disabled
 # https://github.com/ROCm/rocm-libraries/issues/6518
@@ -285,7 +272,6 @@ sed -i -e '/implicitgemm_ck_util/d' src/include/miopen/conv/heuristics/ai_conv_n
 
 # No Werror, that is too strict
 sed -i '/Werror/d' cmake/EnableCompilerWarnings.cmake
-%endif
 
 # Readme has executable bit
 chmod 644 README.md
@@ -338,7 +324,7 @@ COMPILE_JOBS=`cat /proc/cpuinfo | grep -m 1 'cpu cores' | awk '{ print $4 }'`
 if [ ${COMPILE_JOBS}x = x ]; then
     COMPILE_JOBS=1
 fi
-# Take into account memmory usage per core, do not thrash real memory
+# Take into account memory usage per core, do not thrash real memory
 BUILD_MEM=4
 MEM_KB=0
 MEM_KB=`cat /proc/meminfo | grep MemTotal | awk '{ print $2 }'`
@@ -415,7 +401,7 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/miopen-hip/LICENSE.md
 %postun -p /sbin/ldconfig
 %endif
 
-%files
+%files -n %{miopen_name}
 %doc README.md
 %license LICENSE.md
 %{pkg_prefix}/%{pkg_libdir}/libMIOpen.so.1{,.*}
@@ -429,10 +415,7 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/miopen-hip/LICENSE.md
 
 %if %{with test}
 %files test
-%if %{without preview}
 # TODO: Something wrong here
-%{pkg_prefix}/bin/test*
-%endif
 %endif
 
 %changelog

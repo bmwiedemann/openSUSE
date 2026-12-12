@@ -7,4 +7,18 @@
     <comment></comment>
     <requestid>1382162</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>ede8d46367653d74b427dc356a758659</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094630</time>
+    <user>dimstar_suse</user>
+    <comment>- make a subpackage for the lib, so Name matches filename and devel package
+  isn't named oddly.
+- fix shbang in bash script
+
+- Update to 7.14.1
+- Drop preview conditionals
+- Drop miopen-fix-with-boost-1.90+.patch, fixed upstream</comment>
+    <requestid>1402829</requestid>
+  </revision>
 </revisionlist>
