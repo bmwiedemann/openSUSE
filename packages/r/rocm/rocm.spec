@@ -36,13 +36,13 @@
 #
 
 
-%global rocm_release 7.2
+%global rocm_release 7.14
 %global rocm_patch 0
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
 Name:           rocm
 Version:        %{rocm_version}
-Release:        7%{?dist}
+Release:        1%{?dist}
 Summary:        ROCm tools for computing on AMD GPU
 License:        MIT
 
@@ -74,15 +74,15 @@ Requires:       rocm-core >= %{rocm_release}
 Requires:       rocm-opencl >= %{rocm_release}
 Requires:       rocm-origami
 Requires:       rocm-runtime >= %{rocm_release}
-Requires:       rocm-smi >= %{rocm_release}
 Requires:       rocminfo >= %{rocm_release}
 Requires:       rocrand >= %{rocm_release}
+Requires:       rocshmem >= %{rocm_release}
 Requires:       rocsolver >= %{rocm_release}
 Requires:       rocsparse >= %{rocm_release}
 Requires:       roctracer-libs >= %{rocm_release}
 Requires:       hipblaslt >= %{rocm_release}
 Requires:       miopen >= %{rocm_release}
-#Requires:       rccl >= %{rocm_release}
+Requires:       rccl >= %{rocm_release}
 
 %description
 This is a collection of ROCm tools and libraries for programming
@@ -103,7 +103,7 @@ Requires:       hipsolver-devel >= %{rocm_release}
 Requires:       hipsparse-devel >= %{rocm_release}
 Requires:       hipsparselt-devel
 Requires:       miopen-devel >= %{rocm_release}
-#Requires:       rccl-devel >= %{rocm_release}
+Requires:       rccl-devel >= %{rocm_release}
 Requires:       rocalution-devel >= %{rocm_release}
 Requires:       rocblas-devel >= %{rocm_release}
 Requires:       rocdecode-devel >= %{rocm_release}
@@ -120,9 +120,9 @@ Requires:       rocm-origami-devel
 Requires:       rocm-rpm-macros >= %{rocm_release}
 Requires:       rocm-rpm-macros-modules >= %{rocm_release}
 Requires:       rocm-runtime-devel >= %{rocm_release}
-Requires:       rocm-smi-devel >= %{rocm_release}
 Requires:       rocprim-devel >= %{rocm_release}
 Requires:       rocrand-devel >= %{rocm_release}
+Requires:       rocshmem-devel >= %{rocm_release}
 Requires:       rocsolver-devel >= %{rocm_release}
 Requires:       rocsparse-devel >= %{rocm_release}
 Requires:       rocthrust-devel >= %{rocm_release}
@@ -135,7 +135,7 @@ This is a meta package for all of the ROCm devel packages.
 %package test
 Summary:        Tests for ROCm
 Requires:       kfdtest             >= %{rocm_release}
-Requires:       rocm-validation-suite >= %{rocm_release}
+Requires:       rocm-validation-suite
 
 %description test
 This is a meta package for all of the ROCm test packages.
