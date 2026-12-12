@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 10 04:58:23 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the opus-tests subpackage with the upstream functional tests.
+  Run /usr/libexec/opus-tests/run to test the installed library.
+
+-------------------------------------------------------------------
 Sun Jan 18 14:17:41 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 1.6.1

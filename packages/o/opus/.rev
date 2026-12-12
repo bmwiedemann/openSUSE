@@ -245,4 +245,12 @@ the incoming packet is out-of-range.
     <comment></comment>
     <requestid>1328043</requestid>
   </revision>
+  <revision rev="28" vrev="2">
+    <srcmd5>506f45130c1252decafe91e91abdc87d</srcmd5>
+    <version>1.6.1</version>
+    <time>1797094448</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1404972</requestid>
+  </revision>
 </revisionlist>

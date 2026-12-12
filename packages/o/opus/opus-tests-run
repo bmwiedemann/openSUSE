@@ -1,0 +1,44 @@
+#!/bin/sh
+# Run the installed Opus tests against the installed libopus.
+set -u
+export LC_ALL=C
+here=$(cd "$(dirname "$0")" && pwd)
+bindir="$here/bin"
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+pass=0
+fail=0
+skip=0
+
+run_test() {
+    name=$1
+    d="$work/$name"
+    mkdir -p "$d" || { fail=$((fail + 1)); printf 'FAIL %s (cannot create work dir)\n' "$name"; return; }
+    if [ ! -x "$bindir/$name" ]; then
+        fail=$((fail + 1))
+        printf 'FAIL %s (test binary not installed)\n' "$name"
+        return
+    fi
+    if ( cd "$d" && "$bindir/$name" ) >"$d/log" 2>&1; then
+        pass=$((pass + 1))
+        printf 'PASS %s\n' "$name"
+    else
+        fail=$((fail + 1))
+        printf 'FAIL %s\n' "$name"
+        while IFS= read -r line; do
+            printf '    %s\n' "$line"
+        done <"$d/log"
+    fi
+}
+
+# Tests that link the installed libopus and drive its public API. The
+# extensions and projection tests link the library sources directly and
+# are not shipped.
+run_test test_opus_api
+run_test test_opus_decode
+run_test test_opus_encode
+run_test test_opus_padding
+run_test test_opus_custom
+
+printf 'SUMMARY: pass=%d fail=%d skip=%d\n' "$pass" "$fail" "$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
