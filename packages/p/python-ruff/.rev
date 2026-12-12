@@ -3802,4 +3802,12 @@ autoforward-gate ELIGIBLE, no competing Factory SR).</comment>
     <comment>Update python-ruff to 0.17.6: TC010 fix, bug fixes, rule updates, re-vendored (zip 9.8.0), rust &gt;= 1.98.</comment>
     <requestid>1398898</requestid>
   </revision>
+  <revision rev="138" vrev="1">
+    <srcmd5>cf2507711339d55399d95d2e003301c9</srcmd5>
+    <version>0.17.7</version>
+    <time>1797094347</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 0.17.7</comment>
+    <requestid>1404997</requestid>
+  </revision>
 </revisionlist>

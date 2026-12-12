@@ -28,13 +28,13 @@
 %define origname python-ruff
 %bcond_without libalternatives
 Name:           %{origname}%{psuffix}
-Version:        0.17.6
+Version:        0.17.7
 Release:        0
 Summary:        An extremely fast Python linter, written in Rust
 # Legal-Review-Notice: ruff itself is MIT, but the binary statically links
 # the vendored Rust dependencies:
 # - re-derived on this re-vendor with "cargo tree --offline -p ruff
-#   -e normal" over the vendored tree (298 unique crates)
+#   -e normal" over the vendored tree (290 unique crates)
 # - MPL-2.0: colored, a direct dependency of ruff and ruff_linter
 # - MPL-2.0: option-ext, via shellexpand -> dirs -> dirs-sys
 # - MPL-2.0: version-ranges, via pyproject-toml -> pep508_rs ->

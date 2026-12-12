@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec 10 17:33:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.17.7:
+  * 196 lint rules renamed to clearer names (e.g. ANN001
+    missing-type-function-argument is now unannotated-parameter)
+  * Preview: PEP 723 inline script configuration support
+  * Bug fixes: unpacking in Python 3.15 dict comprehensions;
+    RUF100 skips files that fail to parse; FAST002 no longer
+    depends on other fixes; B008/B039/RUF009 recognize
+    frozendict.fromkeys as immutable
+
+-------------------------------------------------------------------
 Fri Nov 20 06:26:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.17.6:
