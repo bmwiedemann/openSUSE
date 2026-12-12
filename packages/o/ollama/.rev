@@ -1134,4 +1134,16 @@ because we don't need git-web and the other stuff here (forwarded request 125417
 - Update generated using pbuild-ai</comment>
     <requestid>1402950</requestid>
   </revision>
+  <revision rev="76" vrev="1">
+    <srcmd5>5010641ad602250fcce7ae5b10a751e6</srcmd5>
+    <version>0.40.22</version>
+    <time>1797094772</time>
+    <user>dimstar_suse</user>
+    <comment>- Updated to version 0.40.22
+  * renderers advertise only Qwen4 effort levels
+  * llm: give EmbeddingGemma 2 images 280-token budget
+  * Release notes: https://github.com/ollama/ollama/releases/tag/v0.40.22
+- Update generated using pbuild-ai</comment>
+    <requestid>1405108</requestid>
+  </revision>
 </revisionlist>

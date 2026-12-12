@@ -23,9 +23,9 @@
 %global jobs 4
 %endif
 
-%global llama_cpp_version b12973
-%global mlx_version 6a4891e5bc7e26dbe992a552eeffc9f0e397e5e3
-%global mlx_c_version a26f2d584a14ec619ae8db9a09be03becd47598a
+%global llama_cpp_version b13085
+%global mlx_version 14e9a565077f0bcff9537c942ad8e83914a33eb4
+%global mlx_c_version 3a6834635226a4c3d72135ade8a5cbc8fd2cfd76
 
 %{bcond_with cuda}
 %if 0%{?suse_version} >= 1610
@@ -78,11 +78,12 @@ ExclusiveArch:  SKIP_IT
 %endif
 
 %define cuda_version_major 13
-%define cuda_version_minor 4
+%define cuda_version_minor 5
 %define cuda_version %{cuda_version_major}-%{cuda_version_minor}
+%define cuda_version_dot %{cuda_version_major}.%{cuda_version_minor}
 
 Name:           ollama
-Version:        0.40.21
+Version:        0.40.22
 Release:        0
 Summary:        Tool for running AI models on-premise
 License:        MIT
@@ -153,6 +154,7 @@ BuildRequires:  cuda-cudart-devel-%{cuda_version}
 BuildRequires:  cuda-driver-devel-%{cuda_version}
 # requires cuda-crt, cuda-nvvm
 BuildRequires:  cuda-nvcc-%{cuda_version}
+BuildRequires:  cuda-nvml-devel-%{cuda_version}
 # requires libcublas
 BuildRequires:  libcublas-devel-%{cuda_version}
 Requires:       cuda-cudart-%{cuda_version}
@@ -160,7 +162,10 @@ Requires:       cuda-cudart-%{cuda_version}
 
 %if "%{flavor}" == "test"
 %if %{with cuda}
+BuildRequires:  cuda-compat-%{cuda_version}
 BuildRequires:  cuda-cudart-%{cuda_version}
+BuildRequires:  libcublas-%{cuda_version}
+BuildRequires:  ollama-cuda
 %endif
 %endif
 
@@ -262,7 +267,7 @@ export CXX="g++%{?force_gcc_version:-%force_gcc_version}"
 export CC="gcc%{?force_gcc_version:-%force_gcc_version}"
 
 %if "%{flavor}" == "cuda"
-export PATH=/usr/local/cuda-%{cuda_version_major}.%{cuda_version_minor}/bin:$PATH
+export PATH=/usr/local/cuda-%{cuda_version_dot}/bin:$PATH
 export LIBRARY_PATH=/usr/local/cuda/lib64/stubs
 export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/usr/local/cuda/lib64
 export LDFLAGS=-s
@@ -296,7 +301,7 @@ export OLLAMA_MLX_C_SOURCE=$PWD/git-modules/mlx-c
     -DOLLAMA_MLX_BACKENDS="" \
     -DGGML_INTERNAL_SME=OFF \
 %if "%{?flavor}" == "cuda"
-    -DCMAKE_CUDA_COMPILER=/usr/local/cuda-%{cuda_version_major}.%{cuda_version_minor}/bin/nvcc \
+    -DCMAKE_CUDA_COMPILER=/usr/local/cuda-%{cuda_version_dot}/bin/nvcc \
     -DOLLAMA_MLX_BACKENDS=cuda_v13 \
 %endif
 %if "%{?flavor}" == "rocm"
@@ -402,7 +407,11 @@ patchelf --set-rpath '%{_libdir}/ollama' "%{buildroot}%{_bindir}/%{name}" || tru
 
 %check
 %if "%{?flavor}" == "test"
-  export LD_LIBRARY_PATH=%_libdir/ollama
+export LD_LIBRARY_PATH=%{_libdir}/%{name}
+%if %{with cuda}
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/usr/local/cuda-%{cuda_version_dot}/%{_lib}:/usr/local/cuda-%{cuda_version_dot}/compat"
+%endif
+
   for f in \
 %ifarch aarch64
      cpu-armv8.0_1 \

@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 11 07:01:44 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- Updated to version 0.40.22
+  * renderers advertise only Qwen4 effort levels
+  * llm: give EmbeddingGemma 2 images 280-token budget
+  * Release notes: https://github.com/ollama/ollama/releases/tag/v0.40.22
+- Update generated using pbuild-ai
+
+-------------------------------------------------------------------
 Fri Dec  4 05:42:36 UTC 2026 - Adrian Schröter <adrian@suse.de>
 
 - Updated to version 0.40.21
