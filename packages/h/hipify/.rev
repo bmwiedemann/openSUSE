@@ -7,4 +7,13 @@
     <comment></comment>
     <requestid>1378488</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>c9696fef5313d8b38e53c5abe9e169de</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094559</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14.1
+- Drop preview conditionals</comment>
+    <requestid>1402798</requestid>
+  </revision>
 </revisionlist>
