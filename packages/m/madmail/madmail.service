@@ -1,0 +1,42 @@
+[Unit]
+Description=Madmail mail server
+Documentation=https://github.com/themadorg/madmail
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/madmail/madmail.conf
+
+[Service]
+Type=notify
+NotifyAccess=main
+TimeoutStartSec=120
+
+User=madmail
+Group=madmail
+WorkingDirectory=/var/lib/madmail
+RuntimeDirectory=madmail
+StateDirectory=madmail
+StateDirectoryMode=0750
+ConfigurationDirectory=madmail
+LogsDirectory=madmail
+ReadWritePaths=/var/lib/madmail /etc/madmail
+
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+NoNewPrivileges=true
+
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+UMask=0007
+LimitNOFILE=131072
+LimitNPROC=512
+
+ExecStart=/usr/bin/madmail --config /etc/madmail/madmail.conf run --libexec /var/lib/madmail
+Restart=on-failure
+TimeoutStopSec=7s
+KillMode=mixed
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

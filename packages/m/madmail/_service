@@ -1,0 +1,8 @@
+<services>
+  <service mode="manual" name="download_files" />
+  <service name="cargo_vendor" mode="manual">
+     <param name="src">madmail-*</param>
+     <param name="compression">zst</param>
+     <param name="update">false</param>
+  </service>
+</services>

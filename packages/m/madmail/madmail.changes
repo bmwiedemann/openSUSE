@@ -1,0 +1,6 @@
+-------------------------------------------------------------------
+Tue Dec  1 13:50:00 UTC 2026 - Dominik Heidler <dheidler@suse.de>
+
+- Initial Checkin of madmail 2.42.0
+- Add systemd service and sysusers config for madmail user
+- Create /var/lib/madmail via tmpfiles.d instead of packaging it
