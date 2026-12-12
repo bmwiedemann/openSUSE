@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec 10 09:14:47 UTC 2026 - Johannes Meixner <jsmeix@suse.com>
+
+- Version upgrade to 10.08.1
+  See 'Recent Changes in Ghostscript' at Ghostscript upstream
+  https://ghostscript.readthedocs.io/en/gs10.08.1/News.html
+  * The 10.08.1 release is a security maintenance release:
+    This release addresses a number of potential security issues
+    in the 10.08.0 release.
+  * The usual round of bug fixes, compatibility changes,
+    and incremental improvements.
+
+-------------------------------------------------------------------
 Tue Nov 10 11:51:40 UTC 2026 - Johannes Meixner <jsmeix@suse.com>
 
 - Ghostscript version 10.08.0 also fixes the following

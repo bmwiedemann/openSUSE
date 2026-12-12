@@ -29,26 +29,26 @@
 %bcond_with libalternatives
 %endif
 Name:           ghostscript%{psuffix}
-Version:        10.08.0
+Version:        10.08.1
 Release:        0
 Summary:        The Ghostscript interpreter for PostScript and PDF
 License:        AGPL-3.0-only
 Group:          Productivity/Office/Other
 URL:            https://www.ghostscript.com/
 # Use "osc service manualrun" to fetch Source0:
-Source0:        https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-%{version}.tar.gz
+Source0:        https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostscript-%{version}.tar.gz
 # How to manually (i.e. without "osc service") find the Source0 URL at Ghostscript upstream
-# (example for the Ghostscript 10.08.0 release):
+# (example for the Ghostscript 10.08.1 release):
 # Go to https://www.ghostscript.com
 # -> [Download] or "Releases" https://ghostscript.com/releases/index.html
 # -> "Ghostscript" https://ghostscript.com/releases/gsdnld.htm
-# -> "Ghostscript 10.08.0 Source for all platforms / Ghostscript AGPL Release"
-# https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.gz
+# -> "Ghostscript 10.08.1 Source for all platforms / Ghostscript AGPL Release"
+# https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostscript-10.08.1.tar.gz
 # and "MD5 Checksums"
-# https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/MD5SUMS
+# https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/MD5SUMS
 # and on https://ghostscript.com/releases/index.html
 # -> "release notes"
-# https://ghostscript.readthedocs.io/en/gs10.08.0/News.html
+# https://ghostscript.readthedocs.io/en/gs10.08.1/News.html
 Source10:       apparmor_ghostscript
 # Patch0...Patch9 is for patches from upstream:
 # Source10...Source99 is for sources from SUSE which are intended for upstream:
@@ -56,7 +56,7 @@ Source10:       apparmor_ghostscript
 # Source100...Source999 is for sources from SUSE which are not intended for upstream:
 # Patch100...Patch999 is for patches from SUSE which are not intended for upstream:
 # Patch101 ijs_exec_server_dont_use_sh.patch fixes IJS printing problem
-# additionally allow exec'ing hpijs in apparmor profile was needed (bsc#1128467):
+# additionally allow exec'ing hpijs in apparmor profile was needed (bsc#1128467 bsc#1127934):
 Patch101:       ijs_exec_server_dont_use_sh.patch
 Patch102:       reproducible.patch
 Patch103:       2010_add_build_timestamp_setting.patch
@@ -178,7 +178,7 @@ This package contains the development files for Ghostscript.
 %prep
 %setup -q -n ghostscript-%{version}
 # Patch101 ijs_exec_server_dont_use_sh.patch fixes IJS printing problem
-# additionally allow exec'ing hpijs in apparmor profile was needed (bsc#1128467):
+# additionally allow exec'ing hpijs in apparmor profile was needed (bsc#1128467 bsc#1127934):
 %patch -P 101 -p1
 # Remove patch backup files to avoid packaging
 # cf. https://build.opensuse.org/request/show/581052
@@ -229,7 +229,6 @@ export SUSE_ASNEEDED=0
 %configure \
     --with-fontpath=%{gs_font_path} \
     --with-libiconv=maybe \
-    --enable-freetype \
     --with-jbig2dec \
     --enable-openjpeg \
     --disable-hidden-visibility \
