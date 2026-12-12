@@ -1,0 +1,24 @@
+Downstream-only workaround for TUI hang under tmux/screen: auto image
+protocol detection stalls (no reply to graphics queries, TUI never
+renders the reply; backend stays idle). Forcing blocks skips the probe
+and starts immediately, matching what auto should choose under a
+multiplexer. Respects a user override. Upstream tracks the hang as
+theme/graphics probing under multiplexers.
+
+--- a/packages/tui/src/app.tsx
++++ b/packages/tui/src/app.tsx
+@@ -254,5 +254,14 @@
+   const result = yield* Effect.scoped(
+     Effect.gen(function* () {
++      // Downstream tmux/screen workaround: auto image detection hangs
++      // (graphics/pixel probes get no reply, prompt never sent). Force
++      // blocks under a multiplexer unless the user overrode the protocol.
++      if (
++        (process.env.TMUX || process.env.STY || process.env.TERM?.startsWith("screen") || process.env.TERM?.startsWith("tmux")) &&
++        !process.env.OPENTUI_IMAGE_PROTOCOL
++      ) {
++        process.env.OPENTUI_IMAGE_PROTOCOL = "blocks";
++      }
+       const options = {
+         externalOutputMode: "passthrough",
+         targetFps: 60,

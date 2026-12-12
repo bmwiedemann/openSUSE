@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec 10 17:16:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Fix TUI hang under tmux/screen where the prompted reply never
+  renders and the session later dies with EIO on read (new
+  opencode-tmux-image-blocks.patch): force blocks image protocol
+  under a multiplexer, as auto detection stalls on unanswered
+  graphics queries unless overridden.
+- Move off pinned nodejs26-devel to the distro default Node.js
+  (BuildRequires nodejs-default, npm-default and
+  nodejs-devel-default, no version pinned).
+
+-------------------------------------------------------------------
 Thu Dec 10 11:53:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.5.1:

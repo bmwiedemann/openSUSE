@@ -186,6 +186,9 @@ Patch4:         %{name}-externalize-claude-agent-sdk.patch
 # No prebuilt Iroh QUIC module ships: force the no-build branch, machines fall back to WebSockets. See README.SUSE-maint.
 # PATCH-FIX-OPENSUSE %{name}-no-iroh-prebuilt.patch mpluskal@suse.com -- prebuilt QUIC module must not be compiled in, upstream embeds it knowingly
 Patch5:         %{name}-no-iroh-prebuilt.patch
+# Force blocks image under tmux/screen: auto detection stalls (no reply, TUI never renders).
+# PATCH-FIX-OPENSUSE %{name}-tmux-image-blocks.patch -- TUI hangs under tmux, upstream auto detection stalls
+Patch6:         %{name}-tmux-image-blocks.patch
 # No floor. Which bun upstream wants changes with every release and Patch0
 # turns a mismatch into a warning; a floor here would be a guess at which
 # older bun still works, and the package is a git snapshot anyway, so
@@ -202,7 +205,10 @@ BuildRequires:  cargo-packaging
 BuildRequires:  emscripten >= 6.0.3
 BuildRequires:  gcc-c++
 BuildRequires:  git-core
-BuildRequires:  nodejs26-devel
+# Default Node.js, no pinned version (upstream declares no engines floor).
+BuildRequires:  nodejs-default
+BuildRequires:  nodejs-devel-default
+BuildRequires:  npm-default
 BuildRequires:  photon-node = %{photon_version}
 BuildRequires:  pkgconfig
 # %%prep reads the @opentui/core pin out of package.json.
@@ -561,12 +567,16 @@ tar --use-compress-program=unzstd -xf %{SOURCE22} -C %{_builddir}
 %build
 # @parcel/watcher's addon, compiled from the source in its own npm package:
 # the sources and defines are binding.gyp's Linux branch, the headers are
-# Node's and node-addon-api's (Source11 unpacks as package/).
+# Node's (default version, no pin) and node-addon-api's (Source11 unpacks as package/).
 w="node_modules/.bun/@parcel+watcher@%{parcel_watcher_version}/node_modules/@parcel/watcher"
 plat="node_modules/.bun/@parcel+watcher-linux-%{node_arch}-glibc@%{parcel_watcher_version}/node_modules/@parcel/watcher-linux-%{node_arch}-glibc"
 test -d "$plat"
+# Headers for the distro default Node.js: no versioned include dir in the
+# spec, resolves to the default's directory at build time.
+NODE_INCDIR="$(ls -d %{_includedir}/node* | head -n 1)"
+test -d "$NODE_INCDIR"
 g++ %{optflags} -shared -fPIC -std=c++17 -DNAPI_DISABLE_CPP_EXCEPTIONS -DWATCHMAN -DINOTIFY -DBRUTE_FORCE \
-    -I%{_includedir}/node26 -Ipackage -I"$w/src" \
+    -I"$NODE_INCDIR" -Ipackage -I"$w/src" \
     "$w"/src/binding.cc "$w"/src/Watcher.cc "$w"/src/Backend.cc "$w"/src/DirTree.cc \
     "$w"/src/Glob.cc "$w"/src/Debounce.cc "$w"/src/watchman/BSER.cc \
     "$w"/src/watchman/WatchmanBackend.cc "$w"/src/shared/BruteForceBackend.cc \
@@ -756,6 +766,7 @@ bun check-grammars.ts
 # What stays blocked (hcl, kotlin, vue, and anything upstream adds).
 echo "descriptors still pointing at the web:"
 grep -B1 -E 'wasm: "https://' packages/tui/src/parsers-config.ts | grep -oE 'filetype: "[a-z_]+"' || :
+
 
 %files
 %license LICENSE licenses/LICENSE.caniuse-lite

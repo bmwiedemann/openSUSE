@@ -570,4 +570,17 @@ aarch64, all 5 patches still apply.</comment>
 - Stage with opentui 0.9.13 (forward SR 1404643).</comment>
     <requestid>1404664</requestid>
   </revision>
+  <revision rev="38" vrev="2">
+    <srcmd5>744600415aa250c0a3ff172d4f3a6c3d</srcmd5>
+    <version>2.5.1</version>
+    <time>1797094671</time>
+    <user>dimstar_suse</user>
+    <comment>Fix TUI hang under tmux/screen (force blocks image) + default Node.js
+- TUI reply never renders under tmux/screen, later EIO; force blocks image.
+- openQA fail: https://openqa.opensuse.org/tests/6398020#step/opencode/44
+- last good: https://openqa.opensuse.org/tests/6396260
+- Upstream anomalyco/opencode#24475, #16566, #32361.
+- Move to default Node.js, keep bun-pty FFI u64 fix.</comment>
+    <requestid>1405042</requestid>
+  </revision>
 </revisionlist>
