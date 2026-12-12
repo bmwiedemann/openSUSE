@@ -1,8 +1,8 @@
 #
 # spec file for package mcjoin
 #
-# Copyright (c) 2022 SUSE LLC
-# Copyright (c) 2018-2022, Martin Hauke <mardnh@gmx.de>
+# Copyright (c) 2026 SUSE LLC and contributors
+# Copyright (c) 2018-2026, Martin Hauke <mardnh@gmx.de>
 # Copyright (c) 2025 Andreas Stieger <Andreas.Stieger@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
@@ -19,7 +19,7 @@
 
 
 Name:           mcjoin
-Version:        2.12
+Version:        2.13
 Release:        0
 Summary:        IPv4 tool for verifying multicast connectivity
 License:        ISC
