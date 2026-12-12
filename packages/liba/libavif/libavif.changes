@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 21:56:26 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add libavif-tests with the upstream command line tests, the
+  libavif-tests-run runner and libavif-tests-icc-profile.patch
+  (ArcTriomphe guard). Run /usr/libexec/libavif-tests/run.
+
+-------------------------------------------------------------------
 Wed Jun  3 09:48:16 UTC 2026 - munix9@googlemail.com
 
 - update to 1.4.2:

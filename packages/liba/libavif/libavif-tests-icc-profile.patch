@@ -1,0 +1,47 @@
+--- a/tests/test_cmd_icc_profile.sh
++++ b/tests/test_cmd_icc_profile.sh
+@@ -41,11 +41,15 @@
+ trap cleanup EXIT
+ 
+ pushd ${TMP_DIR}
+-  # Check --cicp flag works
+-  "${AVIFENC}" --cicp 9/12/8 -s 8 "${INPUT_COLOR_PNG}" -o "${ENCODED_FILE}"
+-  "${AVIFDEC}" "${ENCODED_FILE}" "${DECODED_FILE}" | grep "Color Primaries.* 9$"
+-  "${AVIFDEC}" "${ENCODED_FILE}" "${DECODED_FILE}" | grep "Transfer Char.* 12$"
+-  "${AVIFDEC}" "${ENCODED_FILE}" "${DECODED_FILE}" | grep "Matrix Coeffs.* 8$"
++  # The ArcTriomphe inputs are CC-BY-NC-2.5 and are not shipped. Run the
++  # color parts only when those files are available.
++  if [ -f "${INPUT_COLOR_PNG}" ]; then
++    # Check --cicp flag works
++    "${AVIFENC}" --cicp 9/12/8 -s 8 "${INPUT_COLOR_PNG}" -o "${ENCODED_FILE}"
++    "${AVIFDEC}" "${ENCODED_FILE}" "${DECODED_FILE}" | grep "Color Primaries.* 9$"
++    "${AVIFDEC}" "${ENCODED_FILE}" "${DECODED_FILE}" | grep "Transfer Char.* 12$"
++    "${AVIFDEC}" "${ENCODED_FILE}" "${DECODED_FILE}" | grep "Matrix Coeffs.* 8$"
++  fi
+ 
+   # Check the cICP chunk gets read
+   "${AVIFENC}" -s 8 "${INPUT_CICP_PNG}" -o "${ENCODED_FILE}"
+@@ -77,14 +81,16 @@
+   fi
+   "${IMAGEMAGICK}" --version
+ 
+-  "${AVIFENC}" -s 8 -l "${INPUT_COLOR_PNG}" -o "${ENCODED_FILE}"
+-  # Old version of ImageMagick may not support reading ICC from AVIF.
+-  # Decode to PNG using avifdec first.
+-  "${AVIFDEC}" "${ENCODED_FILE}" "${DECODED_FILE}"
+-  "${IMAGEMAGICK}" "${DECODED_FILE}" -profile "${SRGB_ICC}" "${CORRECTED_FILE}"
++  if [ -f "${INPUT_COLOR_PNG}" ] && [ -f "${REFERENCE_COLOR_PNG}" ]; then
++    "${AVIFENC}" -s 8 -l "${INPUT_COLOR_PNG}" -o "${ENCODED_FILE}"
++    # Old version of ImageMagick may not support reading ICC from AVIF.
++    # Decode to PNG using avifdec first.
++    "${AVIFDEC}" "${ENCODED_FILE}" "${DECODED_FILE}"
++    "${IMAGEMAGICK}" "${DECODED_FILE}" -profile "${SRGB_ICC}" "${CORRECTED_FILE}"
+ 
+-  # PSNR test. Different Color Management Modules (CMMs) resulted in slightly different outputs.
+-  "${ARE_IMAGES_EQUAL}" "${REFERENCE_COLOR_PNG}" "${CORRECTED_FILE}" 0 50
++    # PSNR test. Different Color Management Modules (CMMs) resulted in slightly different outputs.
++    "${ARE_IMAGES_EQUAL}" "${REFERENCE_COLOR_PNG}" "${CORRECTED_FILE}" 0 50
++  fi
+ 
+   "${AVIFENC}" -s 8 -l "${INPUT_GRAY_PNG}" -o "${ENCODED_FILE}"
+   "${AVIFDEC}" "${ENCODED_FILE}" "${DECODED_FILE}"

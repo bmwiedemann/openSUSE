@@ -1,0 +1,126 @@
+#!/bin/sh
+# Run the upstream libavif command line tests against the installed tools.
+# The scripts and data come from the libavif-tests subpackage. No build
+# tree and no source tree is used.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir="@BINDIR@"
+libdir="@LIBDIR@"
+datadir="$here/data"
+scripts="$here/scripts"
+tools="$here/tools"
+
+export LC_ALL=C.UTF-8
+if [ -n "$libdir" ] && [ -d "$libdir" ]; then
+    LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    export LD_LIBRARY_PATH
+fi
+
+timeout_bin=""
+if command -v timeout >/dev/null 2>&1; then
+    timeout_bin="timeout"
+fi
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/libavif-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT INT TERM
+
+# The upstream scripts expect avifenc, avifdec and avifgainmaputil next to a
+# tests/ directory that holds are_images_equal. Mirror that layout in a
+# writable temporary directory.
+mirror="$work/mirror"
+mkdir -p "$mirror/tests" "$work/tmp" "$work/logs"
+for tool in avifenc avifdec avifgainmaputil; do
+    if [ -x "$bindir/$tool" ]; then
+        ln -s "$bindir/$tool" "$mirror/$tool"
+    fi
+done
+ln -s "$tools/are_images_equal" "$mirror/tests/are_images_equal"
+
+pass=0
+fail=0
+skip=0
+
+report_pass() {
+    pass=$((pass + 1))
+    echo "PASS $1"
+}
+
+report_fail() {
+    fail=$((fail + 1))
+    echo "FAIL $1 (exit $2)"
+    sed 's/^/    /' "$work/logs/$1.log"
+}
+
+report_skip() {
+    skip=$((skip + 1))
+    echo "skip $1 ($2)"
+}
+
+run_one() {
+    name=$1
+    shift
+    log="$work/logs/$name.log"
+    if [ -n "$timeout_bin" ]; then
+        "$timeout_bin" 300 "$@" >"$log" 2>&1
+    else
+        "$@" >"$log" 2>&1
+    fi
+    rc=$?
+    if [ "$rc" -eq 0 ]; then
+        report_pass "$name"
+    else
+        report_fail "$name" "$rc"
+    fi
+}
+
+# Tests linked against the installed shared library. aviftest scans
+# data/io; fail instead of passing when that directory has no fixture.
+set -- "$datadir"/io/*.avif
+if [ -e "$1" ]; then
+    run_one aviftest "$here/bin/aviftest" "$datadir"
+else
+    echo "FAIL aviftest (no data/io/*.avif fixtures)"
+    fail=$((fail + 1))
+fi
+run_one avifyuv_limited "$here/bin/avifyuv" -m limited
+run_one avifyuv_rgb "$here/bin/avifyuv" -m rgb
+
+# Upstream command line test scripts.
+for s in \
+    test_cmd \
+    test_cmd_animation \
+    test_cmd_depth_extension \
+    test_cmd_grid \
+    test_cmd_lossless \
+    test_cmd_metadata \
+    test_cmd_progressive \
+    test_cmd_stdin \
+    test_cmd_targetsize \
+    test_cmd_transform \
+    test_cmd_icc_profile \
+    test_cmd_avifgainmaputil
+do
+    tdir="$work/tmp/$s"
+    mkdir -p "$tdir"
+    log="$work/logs/$s.log"
+    if [ -n "$timeout_bin" ]; then
+        "$timeout_bin" 300 bash "$scripts/$s.sh" "" "$mirror" "$datadir" "$tdir" >"$log" 2>&1
+    else
+        bash "$scripts/$s.sh" "" "$mirror" "$datadir" "$tdir" >"$log" 2>&1
+    fi
+    rc=$?
+    if [ "$rc" -eq 0 ]; then
+        report_pass "$s"
+    else
+        report_fail "$s" "$rc"
+    fi
+done
+
+# test_cmd_icc_profile runs its cICP, ICC and gray subtests. Its color
+# subtests read ArcTriomphe images that are CC-BY-NC-2.5 and cannot be
+# shipped; the shipped script guards those parts on the missing files.
+report_skip test_cmd_icc_profile_arc_triomphe "not shipped: ArcTriomphe inputs are CC-BY-NC-2.5"
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

@@ -331,4 +331,12 @@ This lib uses rav1e and dav1d for encoding and decoding.</comment>
     <comment></comment>
     <requestid>1356940</requestid>
   </revision>
+  <revision rev="35" vrev="2">
+    <srcmd5>d4fc34e3c1e6ebf258cc0c6a5f5cdee1</srcmd5>
+    <version>1.4.2</version>
+    <time>1797094380</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1405136</requestid>
+  </revision>
 </revisionlist>
