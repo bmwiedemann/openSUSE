@@ -20,14 +20,13 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        2.2.7
+Version:        2.3.3
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Cryptography Primitives
 License:        BSD-3-Clause AND MIT AND ISC
 URL:            https://hackage.haskell.org/package/%pkg_name
 Source0:        https://hackage.haskell.org/package/%pkg_name-%{version}/%pkg_name-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%pkg_name-%{version}/revision/1.cabal#/%{pkg_name}.cabal
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-base-devel
 BuildRequires:  ghc-base16-devel
@@ -94,7 +93,6 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %prep
 %autosetup -p1 -n %pkg_name-%{version}
-cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
 %define cabal_configure_options -f-check_alignment -f-old_toolchain_inliner -f-support_sse -finteger-gmp -fsupport_aesni -fsupport_deepseq -fsupport_pclmuldq -fsupport_s2n_bignum -fuse_target_attributes
