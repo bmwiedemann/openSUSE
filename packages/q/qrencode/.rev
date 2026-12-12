@@ -222,4 +222,12 @@
     <comment></comment>
     <requestid>1128264</requestid>
   </revision>
+  <revision rev="26" vrev="3">
+    <srcmd5>43596c305de53cce026344ec9c805a77</srcmd5>
+    <version>4.1.1</version>
+    <time>1797094345</time>
+    <user>dimstar_suse</user>
+    <comment>Replace tarball source URL</comment>
+    <requestid>1404995</requestid>
+  </revision>
 </revisionlist>

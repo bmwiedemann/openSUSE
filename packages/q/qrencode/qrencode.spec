@@ -24,7 +24,7 @@ Summary:        C library for encoding data in a QR Code symbol
 License:        LGPL-2.1-or-later
 Group:          Productivity/Graphics/Other
 URL:            https://github.com/fukuchi/libqrencode
-Source0:        https://fukuchi.org/works/qrencode/%{name}-%{version}.tar.bz2
+Source0:        https://github.com/fukuchi/libqrencode/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        baselibs.conf
 BuildRequires:  cmake >= 3.1.0
 BuildRequires:  pkgconfig
@@ -60,14 +60,27 @@ highly robust.
 This package contains the development files for libqrencode.
 
 %prep
-%setup -q
+%autosetup -n lib%{name}-%{version}
 
 %build
 %cmake -DBUILD_SHARED_LIBS=TRUE
 %make_jobs
+cd ..
+
+# WITH_TESTS also makes the internal symbols non-static, so the test
+# tree is kept out of the installed library.
+cmake -S . -B build-tests -DBUILD_SHARED_LIBS=TRUE \
+ -DWITH_TESTS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+%make_build -C build-tests
 
 %install
 %cmake_install
+./makeREADME.sh
+
+%check
+cd build-tests
+ctest --output-on-failure --force-new-ctest-process %{?_smp_mflags}
+cd ..
 
 %post -n libqrencode%{so_ver} -p /sbin/ldconfig
 %postun -n libqrencode%{so_ver} -p /sbin/ldconfig
