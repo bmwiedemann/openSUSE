@@ -20,5 +20,5 @@ prepare_webassets:
 		--rm \
 		--pull=always \
 		-v .:/data/:Z \
-		registry.opensuse.org/opensuse/tumbleweed:20261206 \
-		bash /data/prepare_webassets.sh $(NAME) nodejs24
+		registry.opensuse.org/opensuse/tumbleweed:20261209 \
+		bash /data/prepare_webassets.sh $(NAME) nodejs26
