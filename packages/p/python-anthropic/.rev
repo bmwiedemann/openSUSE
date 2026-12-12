@@ -452,4 +452,12 @@ claude-sonnet-4-5 is deprecated. No new dependencies.
     <comment>Update to version 2.19.0</comment>
     <requestid>1405031</requestid>
   </revision>
+  <revision rev="44" vrev="1">
+    <srcmd5>fafebf0d955dc9717cd03d938efd8a99</srcmd5>
+    <version>2.20.0</version>
+    <time>1797094908</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 2.20.0</comment>
+    <requestid>1405346</requestid>
+  </revision>
 </revisionlist>

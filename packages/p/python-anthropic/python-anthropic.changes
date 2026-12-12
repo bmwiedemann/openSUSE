@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Fri Dec 11 02:27:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.20.0:
+  * API: claude.ai Project filtering and grouping in usage
+    and cost reports; Project tags in the Admin API
+  * API: delivery_health.traces in beta telemetry
+    destinations
+  * Fix client recording the created resource's ID on spans
+    for union responses
+  * Docs and internal cleanups
+
+-------------------------------------------------------------------
 Thu Dec 10 01:50:50 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.19.0:
