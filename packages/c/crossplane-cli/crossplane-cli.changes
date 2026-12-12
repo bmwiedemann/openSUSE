@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Fri Dec 11 05:55:40 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.5.1:
+  * chore(deps): lock file maintenance
+  * chore(deps): lock file maintenance
+  * chore(deps): lock file maintenance
+  * chore(deps): lock file maintenance
+  * chore(deps): lock file maintenance
+  * chore(deps): lock file maintenance
+  * chore(deps): lock file maintenance
+  * chore(deps): update vulnerable dependencies [security]
+  * chore(deps): lock file maintenance
+  * chore(deps): lock file maintenance
+  * chore(deps): update module github.com/klauspost/compress to
+    v1.20.2 [security]
+  * chore(deps): lock file maintenance
+  * chore(deps): lock file maintenance
+  * chore(deps): update vulnerable dependencies [security]
+  * fix(deps): update vulnerable dependencies [security]
+  * chore(deps): update module github.com/containerd/containerd to
+    v1.7.36 [security]
+  * chore(deps): update vulnerable dependencies to v1.45.0
+    [security]
+  * fix: pass through crd.ToOpenAPI and embed references as $def
+  * fix: do not set additionalProperties: false in empty objects
+  * fix(deps): update vulnerable dependencies [security]
+  * chore(deps): update module golang.org/x/crypto to v0.56.0
+    [security]
+  * render: Ignore the observed copy of the XR in
+    --observed-resources
+  * fix(deps): update module google.golang.org/grpc to v1.83.1
+    [security]
+
+-------------------------------------------------------------------
 Fri Aug 28 06:32:22 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.5.0:
