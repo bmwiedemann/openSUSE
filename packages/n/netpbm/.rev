@@ -1114,4 +1114,12 @@ trigered by: https://build.opensuse.org/request/show/312207 (forwarded request 3
     <comment>[bsc#1289290], CVE-2026-120432</comment>
     <requestid>1403920</requestid>
   </revision>
+  <revision rev="93" vrev="3">
+    <srcmd5>5e6c8300437891f39aa832ef620b694e</srcmd5>
+    <version>11.16.5</version>
+    <time>1797094482</time>
+    <user>dimstar_suse</user>
+    <comment>[bsc#1294094]</comment>
+    <requestid>1405193</requestid>
+  </revision>
 </revisionlist>

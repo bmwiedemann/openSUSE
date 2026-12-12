@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 11 12:43:52 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- added patches
+  fix SIGFPE [bsc#1294094]
+  * netpbm-rasttopnm-SIGFPE.patch
+
+-------------------------------------------------------------------
 Tue Dec  8 11:12:55 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - added patches

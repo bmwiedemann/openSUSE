@@ -43,6 +43,8 @@ Patch8:         netpbm-disable-jasper.patch
 Patch9:         netpbm-use-byrow-when-needed.patch
 # CVE-2026-120432: Arbitrary code execution via integer overflow in winicontopam [bsc#1289290]
 Patch10:        netpbm-CVE-2026-120432.patch
+# fix SIGFPE [bsc#1294094]
+Patch11:        netpbm-rasttopnm-SIGFPE.patch
 BuildRequires:  flex
 BuildRequires:  libjpeg-devel
 BuildRequires:  libpng-devel
