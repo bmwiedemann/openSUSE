@@ -1,7 +1,7 @@
 #
 # spec file for package perl-YAML-Tiny
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,15 +18,16 @@
 
 %define cpan_name YAML-Tiny
 Name:           perl-YAML-Tiny
-Version:        1.760.0
+Version:        1.770.0
 Release:        0
-# 1.76 -> normalize -> 1.760.0
-%define cpan_version 1.76
+# 1.77 -> normalize -> 1.770.0
+%define cpan_version 1.77
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Read/Write YAML files with as little code as possible
 URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/E/ET/ETHER/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
@@ -75,7 +76,7 @@ the order of your YAML data. But it should round-trip from Perl structure
 to file and back again just fine.
 
 %prep
-%autosetup  -n %{cpan_name}-%{cpan_version}
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
 
 find . -type f ! -path "*/t/*" ! -name "*.pl" ! -path "*/bin/*" ! -path "*/script/*" ! -path "*/scripts/*" ! -name "configure" -print0 | xargs -0 chmod 644
 
