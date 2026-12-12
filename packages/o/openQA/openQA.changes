@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec 10 17:24:17 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796923440.c51cf5a6:
+  * fix(ui): support Minion 13 admin UI
+
+-------------------------------------------------------------------
+Thu Dec 10 06:54:18 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796882965.34873518:
+  * docs(checklist): point documentation reviewers at the rendered artifact
+  * ci: publish rendered documentation as build-docs artifact
+  * feat(ci): check rendered documentation links and inclusion
+  * docs: fix internal links and a duplicate pitfalls anchor
+  * fix(assets): stop ace from loading YAML workers
+  * docs: Avoid plpgsql errors during auto-updates
+
+-------------------------------------------------------------------
+Thu Dec 10 05:08:35 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796879301.c9596498:
+  * chore(deps): Dependency cron 2026-12-10
+
+-------------------------------------------------------------------
 Wed Dec 09 17:04:40 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1796835867.1ee6f702:
