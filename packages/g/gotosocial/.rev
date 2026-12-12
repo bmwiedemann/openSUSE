@@ -183,4 +183,12 @@
     masquerade as other remote accounts with sneaky URL shenanigans. (forwarded request 1386963 from fl4nn)</comment>
     <requestid>1386984</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>3873822e06fb2bcbb423e81ae74b00a2</srcmd5>
+    <version>0.22.6</version>
+    <time>1797094875</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.22.6 (forwarded request 1405286 from fl4nn)</comment>
+    <requestid>1405287</requestid>
+  </revision>
 </revisionlist>
