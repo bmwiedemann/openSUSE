@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Fri Dec 11 05:42:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.9.0:
+  * Sandbox.create() gains cpu_count, memory_mb and
+    rootfs_size for on-demand scale-up at creation
+  * New Sandbox.attach_volume() hot-attaches volumes
+    to running sandboxes; volume files read directly
+    from object storage; new NFS volume plugin
+  * Snapshots gain ttl_seconds expiration; new
+    get_snapshot(), wait_snapshot_remote_ready() and
+    wait_pause_remote_ready(); backend and remote
+    status on SnapshotInfo/SandboxInfo
+  * Template.build() gains max_cpu_count/max_memory_mb
+    ceilings and jfs backend (s3 deprecated); egress
+    allow_out entries take port-scoped targets;
+    E2B-compatible volume types and errors exported
+  * Clearer diagnostics when a data-plane request
+    reaches a web page instead of CubeProxy
+- No new runtime dependencies; requires-python stays >= 3.9
+
+-------------------------------------------------------------------
 Thu Nov 12 19:37:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.8.0:

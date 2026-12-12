@@ -51,4 +51,12 @@ read-only attachments, Template.set_alias(). Drops a now-obsolete
     <comment>Update python-cubesandbox to 0.8.0: server-side fork(), is_running(), binary-safe files.read, snapshot and volume additions.</comment>
     <requestid>1397189</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>f9bb4a0605eca32154ab11fb2dc16626</srcmd5>
+    <version>0.9.0</version>
+    <time>1797094697</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 0.9.0</comment>
+    <requestid>1405077</requestid>
+  </revision>
 </revisionlist>
