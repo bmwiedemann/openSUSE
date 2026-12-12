@@ -1361,4 +1361,16 @@ Mon Nov  14 08:20:28 UTC 2023 - Fredrik Lönnegren &lt;fredrik.lonnegren@suse.co
     <comment>1</comment>
     <requestid>1392010</requestid>
   </revision>
+  <revision rev="37" vrev="3">
+    <srcmd5>336f432e739207d5db3d99b5568d23ef</srcmd5>
+    <version>27.1</version>
+    <time>1797094850</time>
+    <user>dimstar_suse</user>
+    <comment>- Add fall-back-when-nsresourced-has-no-UID-ranges-to-delegate.patch:
+  * Backport upstream patch to fix run of systemd integration tests in parallel.
+- Add check-if-hwdb-needs-to-be-regenerated.patch:
+  * Backport upstream patch to fix hwdb regeneration after the image is cached,
+    e.g., when udev is added as a volatile package in the systemd testsuite.</comment>
+    <requestid>1405258</requestid>
+  </revision>
 </revisionlist>

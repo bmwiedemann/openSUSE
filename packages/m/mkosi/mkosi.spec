@@ -36,8 +36,12 @@ Group:          System/Management
 URL:            https://github.com/systemd/mkosi
 Source0:        https://github.com/systemd/mkosi/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        mkosi-initrd.conf
-# PATCH-FIX-UPSTREAM -- based on PR#4489
-Patch:          ignore-stat-failure.patch
+# PATCH-FIX-UPSTREAM -- https://github.com/systemd/mkosi/pull/4489
+Patch0:         ignore-stat-failure.patch
+# PATCH-FIX-UPSTREAM -- https://github.com/systemd/mkosi/pull/4545
+Patch1:         check-if-hwdb-needs-to-be-regenerated.patch
+# PATCH-FIX-UPSTREAM -- https://github.com/systemd/mkosi/pull/4548
+Patch2:         fall-back-when-nsresourced-has-no-UID-ranges-to-delegate.patch
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module wheel}

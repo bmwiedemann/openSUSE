@@ -1,0 +1,67 @@
+From f5cb45b43c150bde8a903f8d113b601c8fdde4c8 Mon Sep 17 00:00:00 2001
+From: Antonio Alvarez Feijoo <antonio.feijoo@suse.com>
+Date: Fri, 11 Dec 2026 11:20:26 +0100
+Subject: [PATCH 1/2] Fall back when nsresourced has no UID ranges to delegate
+
+This issue was hit when running the systemd integration tests in parallel, where
+each test invokes mkosi.
+
+```
+  File "/mkosi/mkosi/mkosi/sandbox.py", line 739, in varlink
+    raise VarlinkError(reply["error"], reply.get("parameters", {}))
+mkosi.sandbox.VarlinkError: io.systemd.NamespaceResource.NoDynamicRange: {}
+```
+
+The journal shows that two inner mkosi instances start at the same moment
+(09:59:56) inside the host user namespace, and only one wins and takes all
+requested UID ranges:
+
+```
+Dec 11 09:59:53 localhost systemd-nsresourcework[11059]: Parent user namespace exposes 1 UID range(s) inside:
+Dec 11 09:59:53 localhost systemd-nsresourcework[11059]: Partitioned UID range into 28663 entries of size 65536
+Dec 11 09:59:53 localhost systemd-nsresourcework[11059]: Partitioned UID range into 28662 entries of size 65536
+Dec 11 09:59:53 localhost systemd-nsresourcework[11059]: Partitioned UID range into 28661 entries of size 65536
+Dec 11 09:59:56 localhost systemd-nsresourcework[11061]: Parent user namespace exposes 5 UID range(s) inside:
+Dec 11 09:59:56 localhost systemd-nsresourcework[11061]: Partitioned UID range into 3 entries of size 65536
+Dec 11 09:59:56 localhost systemd-nsresourcework[11061]: Partitioned UID range into 2 entries of size 65536
+Dec 11 09:59:56 localhost systemd-nsresourcework[11061]: Partitioned UID range into 1 entries of size 65536
+Dec 11 09:59:56 localhost systemd-nsresourcework[11058]: Parent user namespace exposes 5 UID range(s) inside:
+Dec 11 09:59:56 localhost systemd-nsresourcework[11058]: Partitioned UID range into 3 entries of size 65536
+Dec 11 09:59:56 localhost systemd-nsresourcework[11058]: UID range 1706819584 already taken.
+Dec 11 09:59:56 localhost systemd-nsresourcework[11058]: UID range 974061568 already taken.
+Dec 11 09:59:56 localhost systemd-nsresourcework[11058]: UID range 585760768 already taken.
+Dec 11 09:59:56 localhost systemd-nsresourcework[11058]: All candidate UIDs already taken.
+```
+
+So, also fall back to regular unprivileged user namespace in this case.
+---
+ mkosi/__init__.py | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/mkosi/__init__.py b/mkosi/__init__.py
+index b2084bda..ec117b8d 100644
+--- a/mkosi/__init__.py
++++ b/mkosi/__init__.py
+@@ -5224,14 +5224,16 @@ def run_verb(args: Args, tools: Optional[Config], images: Sequence[Config], *, r
+             foreign=last.foreign_uid_range if (os.getuid() == 0 and os.getgid() == 0) else True,
+             delegate_ranges=last.delegate_ranges,
+         )
+-    # Don't fail if systemd-nsresourced is too old, not installed or refuses to provision a user namespace
+-    # for us unless the foreign UID range was explicitly requested, use a regular unpriv user namespace
+-    # instead.
++    # Don't fail if systemd-nsresourced is too old, not installed, refuses to provision a user namespace for
++    # us or it can't find free UID ranges to delegate to us unless the foreign UID range was explicitly
++    # requested, use a regular unpriv user namespace instead.
+     except (FileNotFoundError, VarlinkError, ConnectionRefusedError) as e:
+         if isinstance(e, VarlinkError) and e.error not in (
+             "org.varlink.service.InvalidParameter",
+             "org.varlink.service.PermissionDenied",
+             "io.systemd.NamespaceResource.UserNamespaceInterfaceNotSupported",
++            "io.systemd.NamespaceResource.DynamicRangeUnavailable",
++            "io.systemd.NamespaceResource.NoDynamicRange",
+         ):
+             raise
+ 
+-- 
+2.51.0
+

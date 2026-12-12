@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 11 14:33:43 UTC 2026 - Antonio Feijoo <antonio.feijoo@suse.com>
+
+- Add fall-back-when-nsresourced-has-no-UID-ranges-to-delegate.patch:
+  * Backport upstream patch to fix run of systemd integration tests in parallel.
+
+- Add check-if-hwdb-needs-to-be-regenerated.patch:
+  * Backport upstream patch to fix hwdb regeneration after the image is cached,
+    e.g., when udev is added as a volatile package in the systemd testsuite.
+
+-------------------------------------------------------------------
 Fri Oct 23 10:15:18 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
 
 - Add ignore-stat-failure.patch to be able to rename images in
