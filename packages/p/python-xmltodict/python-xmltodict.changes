@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  9 18:35:04 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.1.1
+  * unparse: preserve force_list text (#456).
+
+-------------------------------------------------------------------
 Tue Dec  8 07:20:12 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 1.1.0
