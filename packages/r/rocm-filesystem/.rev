@@ -17,4 +17,12 @@
 - merge compat changes</comment>
     <requestid>1378375</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>35d1e28d3d404d4d892e13baf3832455</srcmd5>
+    <version>7.14.0</version>
+    <time>1797094540</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14</comment>
+    <requestid>1402791</requestid>
+  </revision>
 </revisionlist>

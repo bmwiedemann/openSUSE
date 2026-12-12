@@ -36,7 +36,7 @@
 #
 
 
-%global rocm_release 7.2
+%global rocm_release 7.14
 %global rocm_patch 0
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -57,7 +57,7 @@
 
 Name:           rocm-filesystem%{pkg_suffix}
 Version:        %{rocm_version}
-Release:        8%{?dist}
+Release:        1%{?dist}
 
 Summary:        ROCm directories
 
