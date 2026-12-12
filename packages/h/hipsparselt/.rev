@@ -19,4 +19,23 @@
 - Fix requires</comment>
     <requestid>1386957</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>411d6363106114bab24099253aa3fa17</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094648</time>
+    <user>dimstar_suse</user>
+    <comment>- Add _constraints from rocblas to improve buildtime
+
+- Update to 7.14.1
+- Drop preview conditionals
+- Drop old patches:
+  0001-hipblaslt-find-origami-package.patch
+  0001-hipblaslt-preview-tensilelit-remove-yappi-dependency.patch
+  0001-hipblaslt-preview-tensilelit-use-nanobind-tarball.patch
+  0001-hipblaslt-tensilelite-use-fedora-paths.patch
+- Rebase still applicable patches:
+  0001-hipblaslt-tensilelite-remove-yappi-dependency.patch
+  0001-hipblaslt-tensilelite-use-nanobind-tarball.patch</comment>
+    <requestid>1404474</requestid>
+  </revision>
 </revisionlist>

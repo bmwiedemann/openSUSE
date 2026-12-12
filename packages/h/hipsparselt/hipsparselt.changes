@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec  9 18:57:44 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Add _constraints from rocblas to improve buildtime
+
+-------------------------------------------------------------------
+Sat Nov 14 00:46:02 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Update to 7.14.1
+- Drop preview conditionals
+- Drop old patches:
+  0001-hipblaslt-find-origami-package.patch
+  0001-hipblaslt-preview-tensilelit-remove-yappi-dependency.patch
+  0001-hipblaslt-preview-tensilelit-use-nanobind-tarball.patch
+  0001-hipblaslt-tensilelite-use-fedora-paths.patch
+- Rebase still applicable patches:
+  0001-hipblaslt-tensilelite-remove-yappi-dependency.patch
+  0001-hipblaslt-tensilelite-use-nanobind-tarball.patch
+
+-------------------------------------------------------------------
 Wed Oct 21 15:10:03 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
 
 - Drop explicit requires on hisparselt
