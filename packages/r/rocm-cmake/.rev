@@ -37,4 +37,15 @@
   Add: 0001-rocm-cmake-follow-cmake-install-rules.patch</comment>
     <requestid>1378378</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>f860a743ffcbf1842f2a389729531e38</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094550</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14.1
+
+- Update to 7.14
+- Clean up preview conditional</comment>
+    <requestid>1402795</requestid>
+  </revision>
 </revisionlist>
