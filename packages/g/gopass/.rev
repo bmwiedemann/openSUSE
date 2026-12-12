@@ -266,4 +266,22 @@
     (#3770)</comment>
     <requestid>1403795</requestid>
   </revision>
+  <revision rev="20" vrev="1">
+    <srcmd5>e9ca3bfb9ae55e322677a991b9bcfddb</srcmd5>
+    <version>1.17.8</version>
+    <time>1797094674</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 1.17.8:
+  - age: ask again for a wrong keyring passphrase (#3781)
+  - age: send plugin messages to stderr and ask plugin PINs through
+    pinentry (#3777)
+  - notify: harden notifications (#3784)
+  - otp: do not keep generating HOTP codes in an interactive
+    terminal (#3771)
+  - passkey: harden key validation, terminal prompts, and global
+    flags (#3775)
+  - show: properly render newlines with show.safecontent=true
+    (#3782)</comment>
+    <requestid>1405046</requestid>
+  </revision>
 </revisionlist>
