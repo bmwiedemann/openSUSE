@@ -437,4 +437,12 @@ entries are re-sorted. Data only, no code or dependency change.</comment>
     <comment>Update python-comfyui-workflow-templates-json to 0.1.156: 4 new template JSONs, index refresh</comment>
     <requestid>1404533</requestid>
   </revision>
+  <revision rev="42" vrev="1">
+    <srcmd5>1a19ce92bc09eaaf5fb08215d7203b27</srcmd5>
+    <version>0.1.159</version>
+    <time>1797094912</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-json to 0.1.159 (templates grow 765 to 770; stage with core 0.3.424 / meta 0.11.134 / assets-03 0.1.15)</comment>
+    <requestid>1405351</requestid>
+  </revision>
 </revisionlist>
