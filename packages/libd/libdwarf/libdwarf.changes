@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Dec  6 07:49:18 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.3.4
+  * Fixes about 50 cases where corrupt object files could cause a
+    crash/segfault in libdwarf (or dwarfdump).
+    Now we generate an error and return DW_DLV_ERROR.
+
+-------------------------------------------------------------------
 Thu Sep 24 18:00:41 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2.3.3
