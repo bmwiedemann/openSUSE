@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Sat Dec 12 12:05:08 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.80.0:
+  * fix(vpn): adjustments for VPN GA (#1785)
+- Update to version 0.79.0:
+  * chore(deps): bump github.com/jedib0t/go-pretty/v6 from 6.9.3 to
+    6.9.4 (#1784)
+  * chore(deps): bump k8s.io/client-go from 0.37.2 to 0.37.3
+    (#1773)
+  * chore(deps): bump the stackit group across 1 directory with 38
+    updates (#1775)
+  * chore(deps): bump k8s.io/apimachinery from 0.37.2 to 0.37.3
+    (#1772)
+  * chore(deps): bump github.com/jedib0t/go-pretty/v6 from 6.9.2 to
+    6.9.3 (#1768)
+  * chore(deps): bump zizmorcore/zizmor-action from 0.8.1 to 0.9.2
+    (#1766)
+  * feat(registry): onboard container registry service (#1693)
+  * feat(cdn): onboard missing functionality (#1774)
+  * feat(telemetryrouter): Add labels (#1769)
+  * fix(cdn): add command validation for mutually exculsive flags
+    (#1771)
+  * feat(telemetryrouter): onboard TelemetryRouter service (#1601)
+
+-------------------------------------------------------------------
 Sat Nov 28 11:17:25 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.78.1:
