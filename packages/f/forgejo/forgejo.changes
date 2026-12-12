@@ -1,4 +1,165 @@
 -------------------------------------------------------------------
+Thu Dec 10 15:43:39 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- update to 17.0.3:
+  - Security bug fixes
+    - PR: feat: implement REVERSE_PROXY_TRUSTED_PROXIES for
+      reverse-proxy authentication.
+      - Forgejo's reverse-proxy documentation indicates that the
+        [security].REVERSE_PROXY_TRUSTED_PROXIES setting would
+        limit the valid source IP addresses for reverse proxies
+        which are used for reverse-proxy authentication (when
+        [security].ENABLE_REVERSE_PROXY_AUTHENTICATION is set to
+        true, and an external system authenticates Forgejo
+        requests).
+      - However, this documentation was written in error, and the
+        REVERSE_PROXY_TRUSTED_PROXIES setting never applied to
+        reverse-proxy authentication; it only applied to
+        calculating a user's true IP address by removing reverse
+        proxy addresses and trusting X-Forwarded-For.
+      - System administrators may have been misled by this
+        documentation, and their Forgejo systems may be exposed to
+        authentication spoofing without the expected protection
+        from this setting.
+      - Due to the security risk this could cause, this feature has
+        now been implemented, and only connections directly
+        received from IPs in the REVERSE_PROXY_TRUSTED_PROXIES
+        setting will now be permitted to perform reverse-proxy
+        authentication of incoming requests.
+      - Breaking changes. Reverse proxy authentication is a rare
+        configuration with serious authentication spoofing risks if
+        not implemented correctly; if you are using this
+        configuration, please review:
+        - [security].REVERSE_PROXY_TRUSTED_PROXIES will now be
+          enforced on reverse proxy authentication. This can cause
+          a working Forgejo deployment to fail to authenticate
+          requests if the setting is not populated. The deployment
+          may have been insecure, or it may have secure if the
+          remote connections to Forgejo were carefully controlled.
+          The recommended fix is to populate
+          REVERSE_PROXY_TRUSTED_PROXIES with the IP or CIDR of the
+          reverse proxy that can authenticate requests. The value *
+          would allow all proxies and be compatible with previous
+          deployments, but it lacks defence-in-depth if any network
+          configuration error occurs to allow access to Forgejo
+          bypassing the reverse proxy.
+        - If one of the values in REVERSE_PROXY_TRUSTED_PROXIES
+          cannot be parsed, a fatal server shutdown will occur
+          immediately with the error: An error occurred while
+          processing REVERSE_PROXY_TRUSTED_PROXIES: ...
+    - PR: fix: issue search from anonymous users leaks issues in
+      public repos with private owners. In some cases, Forgejo's
+      issue search would only take into account the visibility of a
+      repository, and not the visibility of the repository's owner.
+      These cases were available to anonymous users, allowing the
+      disclosure of issues in a public repository owned by a
+      private user, which should have been considered private. The
+      filtering on repository privacy has been fixed to take into
+      account the visibility of the repository owner.
+    - PR: fix: prevent a pull request's head from being pushed to
+      base if PR owner doesn't have visibility into head repo. When
+      a pull request is open between two repositories, updates to
+      the head branch will be pushed into the base repository
+      automatically at the refs/pull/<n>/head reference. If the
+      owner of the PR no longer has visibility into the head
+      repository, the contents of the branch would continue to be
+      pushed into the base repository, which would cause a
+      perpetual leak of private repository contents. It is now
+      required that the PR author continue to have read visibility
+      into the head repository to continue this synchronization
+      process.
+    - PR: fix: don't allow deletion of release artifacts outside
+      release. When deleting release artifacts, Forgejo verifies
+      that the release artifacts being deleted are related to the
+      repository that the user has been authorized for. A legacy
+      code path to delete artifacts from the storage system was not
+      protected by the same authorization check, and allowed
+      unauthorized items to slip through to the storage delete
+      commands. The legacy code path has been eliminated.
+    - PR: fix: use positional parsing for tag objects. Forgejo
+      reads git annotated tags and parses them in order to
+      understand the structure of the tag, and its relation to
+      other objects in the repository. While git requires that the
+      object, type, tag, and tagger of the annotated tag object are
+      headers in a specific positional order, Forgejo allowed these
+      headers to parsed in any arbitrary header. A crafted tag
+      could cause Forgejo to present the tag incorrectly to users.
+      The issue has been fixed by parsing git annotated tags with
+      positional awareness for these headers.
+    - PR: fix: prevent forgejo dump-repo from writing outside its
+      data directory while processing repo releases. The CLI
+      operation forgejo dump-repo on a Forgejo server would write
+      the release artifacts from the repository into the local
+      dump. A path traversal attack was possible which could
+      overwrite files on the local system with untrusted data from
+      the repository's releases. The risk has been mitigated by
+      preventing path traversal operations from the release
+      artifacts' file names; operations that might write outside of
+      the dump-repo paths would now result in errors.
+    - PR (backported): fix: prevent non-admins from renaming (to) a
+      protected branch
+    - PR (backported): fix: prevent repo-specific access tokens
+      from reading repo metadata on other (user permitted) private
+      repos
+    - PR (backported): fix: prevent nil pointer dereference in
+      LFSPointerFiles when backend repository is unavailable
+  - Breaking changes without a feature or bug label
+    - PR: Update module golang.org/x/crypto to v0.59.0 [SECURITY]
+      (v17.0/forgejo) -- upstream library drops support for ssh-dss
+      SSH keys
+  - User Interface bug fixes
+    - PR (backported): fix: shorten team list on org home page for
+      non-admins
+    - PR (backported): fix(ui): be able to reply to pull request
+      review comments when attachment is disabled
+    - PR (backported): fix(wiki-search): use escaped subpaths for
+      links instead of directly using the filename
+    - PR (backported): fix(markup): fix markdown image preview in
+      subfolders
+  - Localization
+    - PR: i18n: translations update from Codeberg Translate
+  - Bug fixes
+    - PR (backported): fix(cli): make --secret-stdin a boolean flag
+    - PR (backported): fix: provide capability to rebuild the
+      'access' table online
+    - PR (backported): fix: prevent commits into a fork from
+      closing or reopening issues in their upstream repo
+    - Other changes without a feature or bug label
+    - PR (backported): perf: don't compute commit status twice on
+      notifications subscription page
+  - Included for completeness but not user-facing (chores, etc.)
+    - PR (backported): revert: Use notify in systemd
+      forgejo.service example
+    - PR: Update go toolchain directive to v1.26.12 (v17.0/forgejo)
+    - PR: feat: support ssh-mldsa44-ed25519 keys
+    - PR (backported): Polish signing key configuration templates
+      in app.example.ini
+    - PR: Update dependency minimatch to v11.0.10 [SECURITY]
+      (v17.0/forgejo)
+    - PR: chore: remove remaining unsafe-goroutine semgrep errors
+    - PR (backported): fix: resolve more unsafe-goroutine semgrep
+      errors
+    - PR (backported): fix: resolve more unsafe-goroutine semgrep
+      errors
+    - PR (backported): fix: scan for goroutine execution which has
+      no panic protection, fix first set of issues
+    - PR: Update dependency minimatch to v11.0.8 [SECURITY]
+      (v17.0/forgejo)
+    - PR: Update module code.forgejo.org/forgejo/runner/v13 to
+      v13.3.0 (v17.0/forgejo)
+    - PR (backported): fix: panic in generateContributorStats can
+      cause process shutdown
+    - PR (backported): fix(setting): fix reference error in
+      getIssueIndexerPath
+    - PR: Update https://data.forgejo.org/actions/cascading-pr
+      action to v2.5.0 (v17.0/forgejo)
+    - PR: Update https://data.forgejo.org/actions/setup-forgejo
+      action to v3.2.9 (v17.0/forgejo)
+    - PR: Update module gopkg.in/ini.v1 to v1.68.0 (v17.0/forgejo)
+    - PR (backported): fix: update to latest specification for
+      container registry image names
+
+-------------------------------------------------------------------
 Wed Nov 18 21:26:00 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - update to 17.0.2:

@@ -1076,4 +1076,12 @@ Supersedes sr#1379248 (16.0.4), which is obsoleted by this release.</comment>
     <comment>- update to 17.0.2: (forwarded request 1398520 from darix)</comment>
     <requestid>1400285</requestid>
   </revision>
+  <revision rev="54" vrev="1">
+    <srcmd5>efe5c0af1ea57f832924dd59c5cfe628</srcmd5>
+    <version>17.0.3</version>
+    <time>1797094799</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 17.0.3: (forwarded request 1404966 from darix)</comment>
+    <requestid>1405163</requestid>
+  </revision>
 </revisionlist>
