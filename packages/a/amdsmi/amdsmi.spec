@@ -41,14 +41,15 @@
 %global pkg_library_name amd_smi
 %global pkg_library_version 26
 
-%global rocm_release 7.2
+%global rocm_release 7.14
 %global rocm_patch 1
-%global pkg_src rocm-%{rocm_release}.%{rocm_patch}
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
 %if 0%{?suse_version}
 %global library_package_name lib%{pkg_library_name}%{pkg_library_version}
+%global niclib_package_name libamdsminic%{pkg_library_version}
 %global shimlib_package_name libgoamdsmi_shim64-1
 %endif
 
@@ -84,9 +85,11 @@
 %global build_static ON
 %else
 %global build_static OFF
+# Test does not link without static libs, disable tests
+%global build_test OFF
 %endif
 
-%global esmi_ver 4.2
+%global esmi_ver 5.2.1
 
 Name:           amdsmi%{pkg_suffix}
 Version:        %{rocm_version}
@@ -112,9 +115,10 @@ Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{up
 # esmi_ib_library is not suitable for packaging
 # https://github.com/amd/esmi_ib_library/issues/13
 Source1:        https://github.com/amd/esmi_ib_library/archive/refs/tags/esmi_pkg_ver-%{esmi_ver}.tar.gz
-# https://github.com/ROCm/amdsmi/pull/165
-Patch1:         0001-Fix-compilation-with-libdrm-2.4.130.patch
-Patch2:         0001-amdsmi-silence-pack-warnings.patch
+# https://github.com/ROCm/rocm-systems/issues/4535
+Patch1:         0001-amdsmi-so-libamdsminic.patch
+# https://github.com/ROCm/rocm-systems/issues/8761
+Patch2:         0001-amdsmi-remove-esmi-version-check.patch
 
 ExclusiveArch:  x86_64
 
@@ -123,6 +127,8 @@ BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  kernel-devel
 BuildRequires:  libdrm-devel
+BuildRequires:  libmnl-devel
+BuildRequires:  libnl3-devel
 # No python install in compat mode.
 %if %{without compat}
 %if 0%{?suse_version}
@@ -176,6 +182,14 @@ Summary:     Shared libraries for %{name}
 
 %{ldconfig_scriptlets -n %library_package_name}
 
+%package -n %niclib_package_name
+Summary:     Shared libraries for %{name}
+
+%description -n %niclib_package_name
+%{summary}
+
+%{ldconfig_scriptlets -n %niclib_package_name}
+
 %package -n %shimlib_package_name
 Summary:     Shared libraries for %{name}
 
@@ -216,8 +230,18 @@ Requires:       libdrm-devel
 %{summary}
 %endif
 
+%if %{with static}
+%package static
+Summary:        Static libraries for %{name}
+Requires:       amdsmi%{pkg_suffix}-devel = %{version}-%{release}
+Provides:       amdsmi%{pkg_suffix}-static = %{version}-%{release}
+
+%description static
+%{summary}
+%endif
+
 %prep
-%autosetup -p1 -n %{upstreamname}
+%autosetup -p3 -n %{upstreamname}
 
 tar xf %{SOURCE1}
 mv esmi_ib_library-* esmi_ib_library
@@ -235,7 +259,7 @@ chmod a-x README.md
 sed -i -e 's@bdf_regex = "@bdf_regex = r"@' amdsmi_cli/BDF.py
 
 # Fix script shebang
-sed -i -e 's@env python3@python3@' amdsmi_cli/*.py
+sed -i -e 's@env python3@python3@' amdsmi_cli/*.py amdsmi_cli/subcommands/*.py
 
 # Install local gtests in same dir as tests
 sed -i -e 's@${CPACK_PACKAGING_INSTALL_PREFIX}/lib@${SHARE_INSTALL_PREFIX}/tests@' tests/amd_smi_test/CMakeLists.txt
@@ -299,7 +323,8 @@ fi
 # let's just strip it
 strip %{buildroot}/%{pkg_prefix}/lib/python%{python3_version}/site-packages/amdsmi/*.so
 # E: non-executable-script .../amdsmi_cli/amdsmi_cli_exceptions.py 644 /usr/bin/env python3
-chmod a+x %{buildroot}/%{pkg_prefix}/libexec/amdsmi_cli/amdsmi_*.py
+chmod a+x %{buildroot}/%{pkg_prefix}/libexec/amdsmi_cli/amdsmi_*.py \
+    %{buildroot}/%{pkg_prefix}/libexec/amdsmi_cli/subcommands/*.py
 
 %else
 rm -f %{buildroot}/%{pkg_prefix}/bin/amd-smi
@@ -329,6 +354,9 @@ if [ -e %{buildroot}%{pkg_prefix}/share/tests ]; then
   mv %{buildroot}%{pkg_prefix}/share/tests %{buildroot}%{pkg_prefix}/share/amdsmi/
 fi
 
+#ERROR   0002: file '/usr/lib/python3.14/site-packages/amdsmi/libamd_smi.so' contains an invalid runpath '/builddir/build/BUILD/amdsmi-7.12.0-build/amdsmi/redhat-linux-build/src/nic/ai-nic/amdsmi_unified/build' in [/builddir/build/BUILD/amdsmi-7.12.0-build/amdsmi/redhat-linux-build/src/nic/ai-nic/amdsmi_unified/build:]
+chrpath -d %{buildroot}%{pkg_prefix}/lib/*/site-packages/amdsmi/lib%{pkg_library_name}.so
+
 %if 0%{?suse_version}
 %files
 %{pkg_prefix}/bin/amd-smi
@@ -343,6 +371,11 @@ fi
 %license esmi_ib_library_License.txt
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
 %if %{without compat}
+
+%files -n %niclib_package_name
+%doc README.md
+%license esmi_ib_library_License.txt
+%{pkg_prefix}/%{pkg_libdir}/libamdsminic.so.%{pkg_library_version}{,.*}
 
 %files -n %shimlib_package_name
 %doc README.md
@@ -363,6 +396,7 @@ fi
 %{pkg_prefix}/libexec/amdsmi_cli
 %{pkg_prefix}/lib/python%{python3_version}/site-packages/amdsmi
 %endif
+%{pkg_prefix}/%{pkg_libdir}/libamdsminic.so.%{pkg_library_version}{,.*}
 %endif
 
 %files devel
@@ -373,10 +407,13 @@ fi
 %if %{without compat}
 %{pkg_prefix}/%{pkg_libdir}/libgoamdsmi_shim64.so
 %endif
+%{pkg_prefix}/include/e_smi/
+%{pkg_prefix}/include/rocm_smi/
+%{pkg_prefix}/%{pkg_libdir}/libamdsminic.so
 
-%if %{with test}
-%files test
-%{pkg_prefix}/share/amdsmi/
+%if %{with static}
+%files static
+%{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}_static.a
 %endif
 
 %changelog

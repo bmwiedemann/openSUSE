@@ -7,4 +7,18 @@
     <comment></comment>
     <requestid>1379137</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>6a24382f9f56aaa4cf57244ef321f3c1</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094547</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14
+- Onsolete and removed patches:
+    0001-Fix-compilation-with-libdrm-2.4.130.patch
+    0001-amdsmi-silence-pack-warnings.patch
+- New added patches to fix 7.14 issues:
+    0001-amdsmi-so-libamdsminic.patch
+    0001-amdsmi-remove-esmi-version-check.patch</comment>
+    <requestid>1402794</requestid>
+  </revision>
 </revisionlist>
