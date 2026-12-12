@@ -88,6 +88,8 @@
       <repopackage name="akonadi-search-lang"/>
       <repopackage name="akregator"/>
       <repopackage name="akregator-lang"/>
+      <repopackage name="alacritty"/>
+      <repopackage name="alacritty-bash-completion"/>
       <repopackage name="alsa"/>
       <repopackage name="alsa-firmware"/>
       <repopackage name="alsa-oss"/>
@@ -185,6 +187,7 @@
       <repopackage name="breeze6-style"/>
       <repopackage name="breeze6-style-lang"/>
       <repopackage name="breeze6-style-qt5"/>
+      <repopackage name="brightnessctl"/>
       <repopackage name="brltty"/>
       <repopackage name="brltty-driver-at-spi2"/>
       <repopackage name="brltty-driver-brlapi"/>
@@ -215,6 +218,7 @@
       <repopackage name="ca-certificates"/>
       <repopackage name="ca-certificates-mozilla"/>
       <repopackage name="cabextract"/>
+      <repopackage name="cage"/>
       <repopackage name="calendarsupport"/>
       <repopackage name="canberra-gtk-play"/>
       <repopackage name="canokey-qemu"/>
@@ -284,6 +288,7 @@
       <repopackage name="db48-utils"/>
       <repopackage name="dbus-1"/>
       <repopackage name="dbus-1-common"/>
+      <repopackage name="dbus-1-daemon"/>
       <repopackage name="dbus-1-tools"/>
       <repopackage name="dbus-broker"/>
       <repopackage name="dbus-broker-block-restart"/>
@@ -595,6 +600,9 @@
       <repopackage name="gptfdisk"/>
       <repopackage name="grantleetheme"/>
       <repopackage name="grantleetheme-lang"/>
+      <repopackage name="greetd"/>
+      <repopackage name="greetd-branding-openSUSE"/>
+      <repopackage name="greetd-gtkgreet-xfce-wayland"/>
       <repopackage name="grep"/>
       <repopackage name="grep-lang"/>
       <repopackage name="grilo-lang"/>
@@ -665,6 +673,8 @@
       <repopackage name="gtk4-metatheme-greybird-geeko"/>
       <repopackage name="gtk4-schema"/>
       <repopackage name="gtk4-tools"/>
+      <repopackage name="gtkgreet"/>
+      <repopackage name="gtkgreet-lang"/>
       <repopackage name="gtksourceview4-lang"/>
       <repopackage name="gtksourceview5-lang"/>
       <repopackage name="gucharmap"/>
@@ -1100,6 +1110,8 @@
       <repopackage name="kwin6-lang"/>
       <repopackage name="kwordquiz"/>
       <repopackage name="kwordquiz-lang"/>
+      <repopackage name="labwc"/>
+      <repopackage name="labwc-lang"/>
       <repopackage name="lastlog2"/>
       <repopackage name="layer-shell-qt6"/>
       <repopackage name="ldns"/>
@@ -2082,6 +2094,7 @@
       <repopackage name="libleptonica6"/>
       <repopackage name="libLerc4"/>
       <repopackage name="liblhasa0"/>
+      <repopackage name="libliftoff0"/>
       <repopackage name="liblightdm-gobject-1-0"/>
       <repopackage name="liblilv-0-0"/>
       <repopackage name="liblirc_client0"/>
@@ -2546,6 +2559,7 @@
       <repopackage name="libSDL2-2_0-0"/>
       <repopackage name="libSDL3-0"/>
       <repopackage name="libSDL_gfx16"/>
+      <repopackage name="libseat1"/>
       <repopackage name="libseccomp2"/>
       <repopackage name="libsecret-1-0"/>
       <repopackage name="libsecret-lang"/>
@@ -2790,6 +2804,7 @@
       <repopackage name="libwireplumber-0_5-0"/>
       <repopackage name="libwlembed-0-0"/>
       <repopackage name="libwlembed-gtk3-0-0"/>
+      <repopackage name="libwlroots-0_20"/>
       <repopackage name="libwmf-0_2-7"/>
       <repopackage name="libwnck-3-0"/>
       <repopackage name="libwnck-lang"/>
@@ -2810,6 +2825,8 @@
       <repopackage name="libxcb-damage0"/>
       <repopackage name="libxcb-dri2-0"/>
       <repopackage name="libxcb-dri3-0"/>
+      <repopackage name="libxcb-errors0"/>
+      <repopackage name="libxcb-ewmh2"/>
       <repopackage name="libxcb-glx0"/>
       <repopackage name="libxcb-icccm4"/>
       <repopackage name="libxcb-image0"/>
@@ -3256,8 +3273,12 @@
       <repopackage name="patterns-server-printing"/>
       <repopackage name="patterns-xfce-xfce"/>
       <repopackage name="patterns-xfce-xfce_basis"/>
+      <repopackage name="patterns-xfce-xfce_basis_wayland"/>
       <repopackage name="patterns-xfce-xfce_extra"/>
+      <repopackage name="patterns-xfce-xfce_extra_wayland"/>
       <repopackage name="patterns-xfce-xfce_laptop"/>
+      <repopackage name="patterns-xfce-xfce_laptop_wayland"/>
+      <repopackage name="patterns-xfce-xfce_wayland"/>
       <repopackage name="patterns-yast-x11_yast"/>
       <repopackage name="patterns-yast-yast2_basis"/>
       <repopackage name="patterns-yast-yast2_desktop"/>
@@ -3901,6 +3922,7 @@
       <repopackage name="system-user-daemon"/>
       <repopackage name="system-user-flatpak"/>
       <repopackage name="system-user-ftp"/>
+      <repopackage name="system-user-greeter"/>
       <repopackage name="system-user-lp"/>
       <repopackage name="system-user-mail"/>
       <repopackage name="system-user-man"/>
@@ -4292,6 +4314,7 @@
       <repopackage name="xfce4-session"/>
       <repopackage name="xfce4-session-branding-openSUSE"/>
       <repopackage name="xfce4-session-lang"/>
+      <repopackage name="xfce4-session-wayland-experimental"/>
       <repopackage name="xfce4-settings"/>
       <repopackage name="xfce4-settings-branding-openSUSE"/>
       <repopackage name="xfce4-settings-color"/>

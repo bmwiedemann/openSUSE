@@ -538,8 +538,6 @@ unsorted:
   - alac-devel 
   - alacarte 
   - alacarte-lang 
-  - alacritty 
-  - alacritty-bash-completion 
   - alacritty-fish-completion 
   - alacritty-zsh-completion 
   - aldo 
@@ -1703,7 +1701,6 @@ unsorted:
   - bridge-utils 
   - bridge-utils-devel 
   - bridge-utils-dummy 
-  - brightnessctl 
   - brisk-menu 
   - brisk-menu-lang 
   - brlapi-devel 
@@ -1956,7 +1953,6 @@ unsorted:
   - caffeine-guava 
   - caffeine-javadoc 
   - caffeine-jcache 
-  - cage 
   - cagebreak 
   - cairo-devel 
   - cairo-devel-32bit 
@@ -3278,7 +3274,6 @@ unsorted:
   - dblatex 
   - dblatex-doc 
   - dbsplit-tools 
-  - dbus-1-daemon 
   - dbus-1-devel 
   - dbus-1-devel-32bit 
   - dbus-1-devel-doc 
@@ -7652,13 +7647,10 @@ unsorted:
   - grass-doc 
   - grc 
   - greenlit 
-  - greetd 
   - greetd-agreety 
-  - greetd-branding-openSUSE 
   - greetd-branding-upstream 
   - greetd-fakegreet 
   - greetd-gtkgreet-hyprland 
-  - greetd-gtkgreet-xfce-wayland 
   - grepcidr 
   - grepmail 
   - gretl 
@@ -7928,8 +7920,6 @@ unsorted:
   - gtkdatabox-gtk-doc 
   - gtkglext-devel 
   - gtkglext-doc 
-  - gtkgreet 
-  - gtkgreet-lang 
   - gtkimageview-devel 
   - gtklock 
   - gtklock-lang 
@@ -10610,8 +10600,6 @@ unsorted:
   - kyverno-zsh-completion 
   - labplot 
   - labplot-lang 
-  - labwc 
-  - labwc-lang 
   - labwc-menu-generator 
   - labwc-themes 
   - labwc-tweaks 
@@ -14326,7 +14314,6 @@ unsorted:
   - liblfortran0 
   - liblibresidfp0 
   - libliftoff-devel 
-  - libliftoff0 
   - liblightdm-qt5-3-0 
   - liblightdm-qt6-3-0 
   - liblightgrep-devel 
@@ -16061,7 +16048,6 @@ unsorted:
   - libseagull0 
   - libsearpc-devel 
   - libsearpc1 
-  - libseat1 
   - libseccomp-devel 
   - libseccomp-tools 
   - libseccomp2-32bit 
@@ -17030,7 +17016,6 @@ unsorted:
   - libwlembed-devel 
   - libwlroots-0_18 
   - libwlroots-0_19 
-  - libwlroots-0_20 
   - libwlroots12 
   - libwmf-0_2-7-32bit 
   - libwmf-devel 
@@ -17155,8 +17140,6 @@ unsorted:
   - libxcb-dpms0-32bit 
   - libxcb-dri2-0-32bit 
   - libxcb-dri3-0-32bit 
-  - libxcb-errors0 
-  - libxcb-ewmh2 
   - libxcb-ewmh2-32bit 
   - libxcb-glx0-32bit 
   - libxcb-icccm4-32bit 
@@ -21343,10 +21326,6 @@ unsorted:
   - patterns-wsl-gui 
   - patterns-wsl-systemd 
   - patterns-wsl-tmpfiles 
-  - patterns-xfce-xfce_basis_wayland 
-  - patterns-xfce-xfce_extra_wayland 
-  - patterns-xfce-xfce_laptop_wayland 
-  - patterns-xfce-xfce_wayland 
   - patterns-yast-devel_yast 
   - pavucontrol-qt 
   - pavucontrol-qt-lang 
@@ -35435,7 +35414,6 @@ unsorted:
   - system-user-cscreen 
   - system-user-games 
   - system-user-grafana 
-  - system-user-greeter 
   - system-user-grommunio 
   - system-user-gromox 
   - system-user-hyperkitty 
@@ -47541,7 +47519,6 @@ unsorted:
   - xfce4-panel-plugin-indicator-lang 
   - xfce4-power-manager-branding-upstream 
   - xfce4-session-branding-upstream 
-  - xfce4-session-wayland-experimental 
   - xfce4-settings-branding-upstream 
   - xfce4-time-out-plugin 
   - xfce4-time-out-plugin-lang 

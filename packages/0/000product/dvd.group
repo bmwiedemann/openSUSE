@@ -16,7 +16,7 @@
     <package name="Mesa-libva" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="Mesa-vulkan-device-select" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="ModemManager" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
-    <package name="ModemManager-bash-completion" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_dvd -->
+    <package name="ModemManager-bash-completion" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="ModemManager-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="MozillaFirefox" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="MozillaFirefox-branding-openSUSE" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
@@ -89,6 +89,8 @@
     <package name="akonadi-search-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="akregator" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="akregator-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
+    <package name="alacritty" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
+    <package name="alacritty-bash-completion" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="alsa" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
     <package name="alsa-firmware" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
     <package name="alsa-oss" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
@@ -184,6 +186,7 @@
     <package name="breeze6-style" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="breeze6-style-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="breeze6-style-qt5" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
+    <package name="brightnessctl" supportstatus="unsupported"/> <!-- reason: common_locks:expansion -->
     <package name="brltty" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="brltty-driver-at-spi2" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="brltty-driver-brlapi" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
@@ -214,6 +217,7 @@
     <package name="ca-certificates" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="ca-certificates-mozilla" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="cabextract" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
+    <package name="cage" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="calendarsupport" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="canberra-gtk-play" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="canokey-qemu" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_dvd -->
@@ -285,6 +289,7 @@
     <package name="db48-utils" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
     <package name="dbus-1" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="dbus-1-common" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
+    <package name="dbus-1-daemon" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="dbus-1-tools" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="dbus-broker" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="dbus-broker-block-restart" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
@@ -595,6 +600,9 @@
     <package name="gptfdisk" supportstatus="unsupported"/> <!-- reason: dvd:grub2 -->
     <package name="grantleetheme" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="grantleetheme-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
+    <package name="greetd" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
+    <package name="greetd-branding-openSUSE" supportstatus="unsupported"/> <!-- reason: common_locks:expansion -->
+    <package name="greetd-gtkgreet-xfce-wayland" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="grep" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome_yast -->
     <package name="grep-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome_yast -->
     <package name="grilo-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
@@ -665,6 +673,8 @@
     <package name="gtk4-metatheme-greybird-geeko" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
     <package name="gtk4-schema" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="gtk4-tools" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
+    <package name="gtkgreet" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
+    <package name="gtkgreet-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="gtksourceview4-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
     <package name="gtksourceview5-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="gucharmap" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
@@ -1098,6 +1108,8 @@
     <package name="kwin6-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="kwordquiz" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde_edutainment -->
     <package name="kwordquiz-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde_edutainment -->
+    <package name="labwc" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
+    <package name="labwc-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="lastlog2" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="layer-shell-qt6" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="ldns" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_dvd -->
@@ -2239,6 +2251,7 @@
     <package name="liblensfun1" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="libleptonica6" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="liblhasa0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
+    <package name="libliftoff0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="liblightdm-gobject-1-0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
     <package name="liblilv-0-0" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="liblirc_client0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
@@ -2580,6 +2593,7 @@
     <package name="libscg1_0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="libscgcmd1_0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="libschily2_0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
+    <package name="libseat1" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="libseccomp2" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="libsecret-1-0" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="libsecret-lang" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
@@ -2819,6 +2833,7 @@
     <package name="libwireplumber-0_5-0" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="libwlembed-0-0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
     <package name="libwlembed-gtk3-0-0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
+    <package name="libwlroots-0_20" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="libwmf-0_2-7" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="libwnck-3-0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="libwnck-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
@@ -2834,6 +2849,8 @@
     <package name="libxcb-damage0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="libxcb-dri2-0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
     <package name="libxcb-dri3-0" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
+    <package name="libxcb-errors0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
+    <package name="libxcb-ewmh2" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="libxcb-glx0" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="libxcb-icccm4" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="libxcb-image0" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
@@ -2976,7 +2993,7 @@
     <package name="mariadb-errormessages" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-lamp_server -->
     <package name="markdownpart" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="markdownpart-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
-    <package name="mbimcli-bash-completion" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_dvd -->
+    <package name="mbimcli-bash-completion" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="mbox-importer" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="mbox-importer-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="mc" supportstatus="unsupported"/> <!-- reason: dvd:patterns-base-console -->
@@ -3207,9 +3224,13 @@
     <package name="patterns-server-printing" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-printing -->
     <package name="patterns-xfce-xfce" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
     <package name="patterns-xfce-xfce_basis" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
+    <package name="patterns-xfce-xfce_basis_wayland" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="patterns-xfce-xfce_extra" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
+    <package name="patterns-xfce-xfce_extra_wayland" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="patterns-xfce-xfce_laptop" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_laptop -->
+    <package name="patterns-xfce-xfce_laptop_wayland" supportstatus="unsupported"/> <!-- reason: common_locks:expansion -->
     <!-- patterns-xfce-xfce_office not found on x86_64-->
+    <package name="patterns-xfce-xfce_wayland" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="patterns-yast-x11_yast" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome_yast -->
     <package name="patterns-yast-yast2_basis" supportstatus="unsupported"/> <!-- reason: dvd:patterns-yast-yast2_basis -->
     <package name="patterns-yast-yast2_desktop" supportstatus="unsupported"/> <!-- reason: dvd:patterns-yast-yast2_desktop -->
@@ -3854,6 +3875,7 @@
     <package name="system-user-daemon" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="system-user-flatpak" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="system-user-ftp" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-file_server -->
+    <package name="system-user-greeter" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="system-user-lp" supportstatus="unsupported"/> <!-- reason: dvd:openSUSE-release -->
     <package name="system-user-mail" supportstatus="unsupported"/> <!-- reason: dvd:patterns-base-console -->
     <package name="system-user-man" supportstatus="unsupported"/> <!-- reason: dvd:patterns-base-console -->
@@ -4242,6 +4264,7 @@
     <package name="xfce4-session" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
     <package name="xfce4-session-branding-openSUSE" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
     <package name="xfce4-session-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
+    <package name="xfce4-session-wayland-experimental" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce_wayland -->
     <package name="xfce4-settings" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
     <package name="xfce4-settings-branding-openSUSE" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
     <package name="xfce4-settings-color" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_dvd -->
