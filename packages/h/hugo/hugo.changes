@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Fri Dec 11 16:59:16 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 0.172.1:
+  * releaser: Bump versions for release of 0.172.1
+  * search: Move search integration tests to search package
+  * search: Prefer description for page snippet in fragment mode
+  * search: Make headings an explicit default field
+  * search: Add partial-stem fallback for type-ahead queries
+  * search: Paginate and count by page when groupByPage is enabled
+  * search: Fix field weight scaling and missing title handling
+  * minifiers: Omit internal and deprecated keys from config JSON
+  * tpl/tplimpl: Treat protocol-relative URLs as remote
+  * hugolib: Fix segments with excludes only or excluded output formats
+  * hugolib: Adjust tests for v0.158.0 language deprecations now erroring
+  * Update Go to 1.27.5
+  * releaser: Prepare repository for 0.173.0-DEV
+
+-------------------------------------------------------------------
 Thu Dec 10 01:35:44 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 0.172.0:

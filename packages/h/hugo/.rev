@@ -2305,4 +2305,25 @@
     <comment>btw at least the libsass part is not needed anymore. also the webp part might not be needed anymore (forwarded request 1404528 from darix)</comment>
     <requestid>1404540</requestid>
   </revision>
+  <revision rev="124" vrev="1">
+    <srcmd5>db712c7c9f58f1239724b7a13f4849bb</srcmd5>
+    <version>0.172.1</version>
+    <time>1797094861</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.172.1:
+  * releaser: Bump versions for release of 0.172.1
+  * search: Move search integration tests to search package
+  * search: Prefer description for page snippet in fragment mode
+  * search: Make headings an explicit default field
+  * search: Add partial-stem fallback for type-ahead queries
+  * search: Paginate and count by page when groupByPage is enabled
+  * search: Fix field weight scaling and missing title handling
+  * minifiers: Omit internal and deprecated keys from config JSON
+  * tpl/tplimpl: Treat protocol-relative URLs as remote
+  * hugolib: Fix segments with excludes only or excluded output formats
+  * hugolib: Adjust tests for v0.158.0 language deprecations now erroring
+  * Update Go to 1.27.5
+  * releaser: Prepare repository for 0.173.0-DEV (forwarded request 1405275 from jfkw)</comment>
+    <requestid>1405276</requestid>
+  </revision>
 </revisionlist>
