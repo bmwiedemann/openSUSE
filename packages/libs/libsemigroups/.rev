@@ -387,4 +387,12 @@
     <comment>- Update to release 3.6.3</comment>
     <requestid>1400406</requestid>
   </revision>
+  <revision rev="49" vrev="1">
+    <srcmd5>81001172e69c3e0377c45f1f8106964a</srcmd5>
+    <version>3.6.4</version>
+    <time>1797094854</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 3.6.4</comment>
+    <requestid>1405259</requestid>
+  </revision>
 </revisionlist>
