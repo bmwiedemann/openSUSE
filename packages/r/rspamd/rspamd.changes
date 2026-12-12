@@ -1,4 +1,65 @@
 -------------------------------------------------------------------
+Fri Dec 11 19:17:39 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 4.3.3
+  - Incompatible changes
+    - Hang blacklist: a message that hangs workers twice within
+      hang_blacklist_window (1h) is now soft rejected for
+      hang_blacklist_ttl (1d). It is keyed by a fingerprint of its
+      Message-ID, Date, From and body. No strike is recorded when
+      other workers stall at the same time. Set
+      hang_blacklist_strikes = 0 to turn it off.
+  - Features
+    - Hung worker diagnostics: logs now name the phase, symbol,
+      task, MIME step, part number and Lua stack of a worker that
+      lost heartbeats. SIGABRT is sent one check before SIGKILL so
+      a stuck worker logs a backtrace.
+    - Hang blacklist recovery: one scan of a blacklisted message is
+      let through every hang_blacklist_probe_interval (10 min,
+      doubled on each new hang), so a fixed message can get out.
+      The entry is dropped after a full scan. New
+      ignore_hang_blacklist flag (rspamc --ignore-hang-blacklist).
+    - Hang blacklist visibility: new HANG_BLACKLISTED symbol and
+      hang_blocked symbol flag (used by clickhouse, elastic and
+      history_redis). Also adds task:get_hang_fingerprint() and the
+      /hangblacklist and /hangblacklistdelete controller endpoints.
+  - Bug fixes
+    - MIME addresses: nested comments are now closed and quotes
+      inside them are ignored. Before, ((a)) "<x@evil.example>"
+      <alice@example.com> gave x@evil.example, so DMARC checked
+      another domain. An angle address no longer ends at > inside a
+      quoted local part, and CFWS is allowed around @. A quoted
+      local part followed by spaces before @ is now read correctly,
+      and an unclosed one is read in linear time. The raw address
+      is reported as written.
+    - MIME headers: Content-Type parameters next to spaces and
+      comments are kept (x=a ; boundary=real had no boundary).
+      Comments are allowed around the type, /, subtype and = in
+      Content-Type, and around the type and = in
+      Content-Disposition, where the file name was lost. Comments
+      in Content-Transfer-Encoding are skipped (base64 (comment)
+      was not decoded, and leading comments could hide the
+      mechanism).
+    - False positives: HTML content shown by a width media query is
+      no longer counted as hidden (HIDDEN_TEXT and
+      MANY_INVISIBLE_PARTS fired on responsive messages).
+      Percent-encoded zero width spaces in a URL path, query or
+      fragment no longer trigger ZERO_WIDTH_SPACE_URL (it fired on
+      Gmail links to Google Maps).
+    - Ratelimit: a bucket's leak clock is no longer rewound on
+      update. Busy buckets leaked many times faster than
+      configured.
+    - Proxy: milter connections are closed on termination. A busy
+      proxy waited for the shutdown timeout while new MTA
+      connections were not accepted, and their mail was delivered
+      unscanned.
+    - Worker lifecycle: a worker that recovers and exits after a
+      heartbeat kill is now reforked (the worker count went down by
+      one with each stall). A worker that hangs before its first
+      heartbeat is detected by counting from fork time, and a
+      worker that is still starting is only logged.
+
+-------------------------------------------------------------------
 Sat Dec  5 14:27:32 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 4.3.2
