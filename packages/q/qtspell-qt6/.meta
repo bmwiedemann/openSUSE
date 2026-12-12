@@ -1,0 +1,6 @@
+<package name="qtspell-qt6" project="openSUSE:Factory">
+  <title>Spell checking for Qt6 text widgets</title>
+  <description>QtSpell adds spell-checking functionality to Qt's text widgets, using the
+enchant spell-checking library.</description>
+  <url>https://github.com/manisandro/qtspell</url>
+</package>
