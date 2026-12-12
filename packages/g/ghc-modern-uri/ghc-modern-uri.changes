@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec 10 15:01:33 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update modern-uri to version 1.0.0.0.
+  Upstream has edited the change log file since the last release in
+  a non-trivial way, i.e. they did more than just add a new entry
+  at the top. You can review the file at:
+  http://hackage.haskell.org/package/modern-uri-1.0.0.0/src/CHANGELOG.md
+
+-------------------------------------------------------------------
 Mon Nov 30 18:15:30 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update list of configured Cabal flags.

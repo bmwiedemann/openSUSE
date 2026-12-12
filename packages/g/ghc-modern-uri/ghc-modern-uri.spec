@@ -20,14 +20,13 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.3.6.1
+Version:        1.0.0.0
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Modern library for working with URIs
 License:        BSD-3-Clause
 URL:            https://hackage.haskell.org/package/%pkg_name
 Source0:        https://hackage.haskell.org/package/%pkg_name-%{version}/%pkg_name-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%pkg_name-%{version}/revision/6.cabal#/%{pkg_name}.cabal
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-QuickCheck-devel
 BuildRequires:  ghc-base-devel
@@ -37,11 +36,8 @@ BuildRequires:  ghc-deepseq-devel
 BuildRequires:  ghc-exceptions-devel
 BuildRequires:  ghc-hashable-devel
 BuildRequires:  ghc-megaparsec-devel
-BuildRequires:  ghc-mtl-devel
 BuildRequires:  ghc-profunctors-devel
-BuildRequires:  ghc-reflection-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
-BuildRequires:  ghc-tagged-devel
 BuildRequires:  ghc-template-haskell-devel
 BuildRequires:  ghc-text-devel
 ExcludeArch:    %{ix86}
@@ -54,19 +50,18 @@ BuildRequires:  ghc-deepseq-prof
 BuildRequires:  ghc-exceptions-prof
 BuildRequires:  ghc-hashable-prof
 BuildRequires:  ghc-megaparsec-prof
-BuildRequires:  ghc-mtl-prof
 BuildRequires:  ghc-profunctors-prof
-BuildRequires:  ghc-reflection-prof
-BuildRequires:  ghc-tagged-prof
 BuildRequires:  ghc-template-haskell-prof
 BuildRequires:  ghc-text-prof
 %endif
 %if %{with tests}
 BuildRequires:  ghc-hspec-devel
 BuildRequires:  ghc-hspec-megaparsec-devel
+BuildRequires:  ghc-tagged-devel
 %if %{with ghc_prof}
 BuildRequires:  ghc-hspec-megaparsec-prof
 BuildRequires:  ghc-hspec-prof
+BuildRequires:  ghc-tagged-prof
 %endif
 %endif
 
@@ -104,7 +99,6 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %prep
 %autosetup -p1 -n %pkg_name-%{version}
-cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
 %define cabal_configure_options -f-dev
