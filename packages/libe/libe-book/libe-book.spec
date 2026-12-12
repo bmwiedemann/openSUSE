@@ -1,7 +1,7 @@
 #
 # spec file for package libe-book
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,14 +17,13 @@
 
 
 Name:           libe-book
-Version:        0.1.3
+Version:        0.1.5
 Release:        0
 Summary:        A library to import non-HTML reflowable e-book formats
 License:        MPL-2.0
 Group:          Productivity/Publishing/Word
 URL:            https://sourceforge.net/projects/libebook/
-Source:         http://downloads.sourceforge.net/libebook/%{name}-%{version}.tar.xz
-Patch0:         icu-68.patch
+Source:         https://downloads.sourceforge.net/libebook/%{name}-%{version}.tar.xz
 BuildRequires:  doxygen
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
@@ -92,17 +91,17 @@ Currently supported: XHTML, raw, text.
 %autosetup -p1
 
 %build
-export CXXFLAGS="%{optflags} -fvisibility-inlines-hidden"
+export CXXFLAGS="%{optflags} -fvisibility-inlines-hidden -std=gnu++17"
 %configure \
 	--disable-werror \
 	--enable-tests \
 	--disable-static \
 	--docdir=%{_docdir}/%{name} \
 	--disable-silent-rules
-make %{?_smp_mflags}
+%make_build
 
 %check
-make %{?_smp_mflags} check
+%make_build check
 
 %install
 %make_install
@@ -110,14 +109,14 @@ find %{buildroot} -type f -name "*.la" -delete -print
 rm -f %{buildroot}%{_datadir}/%{name}/html*.css
 %fdupes -s %{buildroot}%{_docdir}/%{name}/html
 
-%post -n %{libname} -p /sbin/ldconfig
-%postun -n %{libname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{libname}
 
 %files -n %{libname}
+%license COPYING
 %{_libdir}/*.so.*
 
 %files devel
-%doc COPYING NEWS TODO ChangeLog
+%doc NEWS TODO ChangeLog
 %{_libdir}/*.so
 %{_libdir}/pkgconfig/libe*.pc
 %{_includedir}/libe*
@@ -127,6 +126,6 @@ rm -f %{buildroot}%{_datadir}/%{name}/html*.css
 %doc %{_docdir}/%{name}
 
 %files tools
-%{_bindir}/*
+%{_bindir}/ebook2*
 
 %changelog

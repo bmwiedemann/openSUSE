@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Tue Dec  8 19:49:33 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Version update to 0.1.5:
+  * Fix various problems when reading broken files, found with
+    the help of oss-fuzz and Coverity.
+  * Limit the memory and time used when reading some very large
+    files.
+  * Fix build with ICU 76.1.
+  * Do not access the network when parsing XML.
+  * Add a fuzzer for FictionBook v.2.
+  * Fix build with ICU 68.
+- Drop patches fixed upstream:
+  * icu-68.patch
+- Build with -std=gnu++17 to support modern ICU headers (>= 75).
+
+-------------------------------------------------------------------
 Thu Feb 29 16:09:00 UTC 2024 - pgajdos@suse.com
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated
