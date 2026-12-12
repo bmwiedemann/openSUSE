@@ -1,4 +1,63 @@
 -------------------------------------------------------------------
+Fri Dec 11 07:42:46 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.10.2:
+  Flux v2.10.2 is a patch release that hardens artifact fetching
+  and fixes several controller regressions. source-controller now
+  verifies the digest of every layer of an OCI artifact after
+  extracting it, so a truncated or corrupted layer fails the fetch
+  instead of publishing an artifact whose contents do not match its
+  digest, and it reads every certificate in a notation PEM bundle
+  stored in a Secret. Helm index and chart downloads now enforce
+  the configured size limits while reading, including repackaged
+  charts and HTTP chart dependencies. helm-controller fixes the
+  Ready condition after uninstall remediation so it follows the
+  newest release, and no longer panics when status.helmChart is not
+  a valid object reference. kustomize-controller applies
+  storage.k8s.io/CSIDriver objects in the first apply stage,
+  letting a Kustomization install a CSI driver and the workloads
+  that mount its volumes in the same revision.
+  notification-controller fixes commit status deduplication for
+  GitHub, Gitea and Azure DevOps, and source-watcher fixes garbage
+  collection and pruning deleting artifacts and namespaces that are
+  still in use. Helm is updated to v4.3.3, which fixes
+  GHSA-57p9-mwjh-ccg7, GHSA-h9jf-x595-f46h and GHSA-93vf-7wpc-3qjq.
+  * Components changelog
+    - helm-controller v1.7.3
+    - kustomize-controller v1.10.3
+    - notification-controller v1.10.2
+    - source-controller v1.10.3
+    - source-watcher v2.3.2
+  * CLI changelog
+    - Update toolkit components in #6259
+    - [release/v2.10.x] Prevent cyclic Kustomization tree traversal
+      in #6257
+    - [release/v2.10.x] Contain nested Kustomization path in build
+      and diff in #6256
+    - [release/v2.10.x] Fix panic when diffing a SOPS Secret
+      against a live Secret without data in #6255
+    - [release/v2.10.x] Fix flaky receiver log check in SPIFFE e2e
+      test in #6251
+    - [release/v2.10.x] Reject bootstrap CA files without
+      certificates in #6249
+    - [release/v2.10.x] Install plugin binaries atomically without
+      following symlinks in #6248
+    - [release/v2.10.x] Fix clean-directory warning format in
+      bootstrap in #6247
+    - [release/v2.10.x] Validate tenant namespace and account names
+      in #6241
+    - [release/v2.10.x] Allow '=' in push artifact annotation
+      values in #6238
+    - [release/v2.10.x] Fix flux logs dropping long log lines in
+      #6237
+    - [release/v2.10.x] Allow dots in --health-check object names
+      in #6236
+    - [release/v2.10.x] Fix version parsing for digest-only images
+      in #6235
+    - [release/v2.10.x] Check status when fetching latest version
+      in #6234
+
+-------------------------------------------------------------------
 Mon Nov 23 06:14:53 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.10.1:

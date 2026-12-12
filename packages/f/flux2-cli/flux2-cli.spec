@@ -20,16 +20,16 @@
 
 # check these versions on updates
 # see flux2/manifests/bases/*/kustomization.yaml
-%define helm_controller_version             v1.7.2
+%define helm_controller_version             v1.7.3
 %define image_automation_controller_version v1.3.1
 %define image_reflector_controller_version  v1.3.1
-%define kustomize_controller_version        v1.10.2
-%define notification_controller_version     v1.10.1
-%define source_controller_version           v1.10.2
-%define source_watcher_version              v2.3.1
+%define kustomize_controller_version        v1.10.3
+%define notification_controller_version     v1.10.2
+%define source_controller_version           v1.10.3
+%define source_watcher_version              v2.3.2
 
 Name:           flux2-cli
-Version:        2.10.1
+Version:        2.10.2
 Release:        0
 Summary:        CLI for Flux2CD
 License:        Apache-2.0
