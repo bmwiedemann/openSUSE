@@ -1870,4 +1870,41 @@ dropped patch file
   * fix(deps): bump alpine to 3.24.3 in container images [backport: release/v0.76] (#11551)</comment>
     <requestid>1396503</requestid>
   </revision>
+  <revision rev="108" vrev="1">
+    <srcmd5>01b1c8f1a6c4383dd1190e2a9b4d90d7</srcmd5>
+    <version>0.77.0</version>
+    <time>1797094931</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.77.0 (bsc#1294023, CVE-2026-97044):
+  * release: v0.77.0 [main] (#11421)
+  * chore(deps): bump trivy-checks (#11792)
+  * fix(java): resolve repositories from pom.xml, parent POMs and imported BOMs as Maven does (#11437)
+  * docs: describe package digests and their sources (#11674)
+  * fix(terraform): parse TF_VAR_ values for variables of complex types as HCL (#11701)
+  * fix(image): use ACR audience for Azure registry tokens (#11598)
+  * fix(go): parse `-X` ldflags values without CSV splitting (#11727)
+  * fix(cloudformation): read SqsManagedSseEnabled for SQS queues (#11722)
+  * fix(arm): give missing resource fields the resource location (#11698)
+  * fix(alpine): preserve dependencies with fuzzy version requirements (#11384)
+  * chore(deps): bump the common group across 1 directory with 18 updates (#11726)
+  * chore(deps): bump github.com/spf13/pflag from 1.0.10 to 1.1.0 (#11653)
+  * fix(java): warn on invalid remote POM/metadata (#11609)
+  * feat(java): warn once per repository on rejected maven credentials (#11530)
+  * chore(deps): bump the github-actions group across 1 directory with 11 updates (#11725)
+  * feat(java): include all 429 rate-limited URLs in POM resolution error (#11527)
+  * fix(cloudformation): handle malformed Fn::Select and Fn::FindInMap (#11711)
+  * fix(arm): read NSG rules from the securityRules property and child resources (#11663)
+  * fix(flag): load built-in compliance spec from --cache-dir (#11675)
+  * chore(deps): upgrade apk packages in container images (#11712)
+  * ci: trigger backport workflow via workflow_dispatch (#11695)
+  * fix(java): check repository policy before skipping a shared Maven mirror (#11613)
+  * chore(deps): bump github.com/moby/buildkit from 0.34.2 to 0.35.0 in the docker group across 1 directory (#11685)
+  * chore(deps): bump the testcontainers group with 2 updates (#11686)
+  * chore(deps): bump the aws group across 1 directory with 6 updates (#11561)
+  * feat(server): add Custom field to secret findings (#11672)
+  * fix(nodejs): add dependency edges for Bun workspaces (#11650)
+  * fix(arm): decode base64 VM custom data (#11668)
+  * fix(arm): find blob containers and map their public access values (#11662)</comment>
+    <requestid>1405451</requestid>
+  </revision>
 </revisionlist>
