@@ -1,6 +1,6 @@
 name:                serialise
 version:             0.2.6.1
-x-revision: 5
+x-revision: 6
 synopsis:            A binary serialisation library for Haskell values.
 description:
   This package (formerly @binary-serialise-cbor@) provides pure, efficient
@@ -72,11 +72,11 @@ library
     Codec.Serialise.Internal.GeneralisedUTF8
 
   build-depends:
-    base                    >= 4.11    && < 4.22,
+    base                    >= 4.11    && < 4.23,
     array                   >= 0.4     && < 0.6,
     bytestring              >= 0.10.4  && < 0.13,
     cborg                   == 0.2.*,
-    containers              >= 0.5     && < 0.8,
+    containers              >= 0.5     && < 0.9,
     ghc-prim                >= 0.3.1.0 && < 0.14,
     half                    >= 0.2.2.3 && < 0.4,
     hashable                >= 1.2     && < 2.0,
@@ -89,7 +89,7 @@ library
 
   if flag(newtime15)
     build-depends:
-      time                  >= 1.5     && < 1.15
+      time                  >= 1.5     && < 1.16
   else
     build-depends:
       time                  >= 1.4     && < 1.6,

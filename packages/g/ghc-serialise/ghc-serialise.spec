@@ -27,7 +27,7 @@ Summary:        A binary serialisation library for Haskell values
 License:        BSD-3-Clause
 URL:            https://hackage.haskell.org/package/%pkg_name
 Source0:        https://hackage.haskell.org/package/%pkg_name-%{version}/%pkg_name-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%pkg_name-%{version}/revision/5.cabal#/%{pkg_name}.cabal
+Source1:        https://hackage.haskell.org/package/%pkg_name-%{version}/revision/6.cabal#/%{pkg_name}.cabal
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-array-devel
 BuildRequires:  ghc-base-devel
@@ -128,9 +128,6 @@ This package provides the Haskell %{pkg_name} profiling library.
 %prep
 %autosetup -p1 -n %pkg_name-%{version}
 cp -p %{SOURCE1} %pkg_name.cabal
-cabal-tweak-dep-ver base '< 4.22' '< 4.23'
-cabal-tweak-dep-ver containers '< 0.8' '< 0.9'
-cabal-tweak-dep-ver time '< 1.15' '< 1.16'
 
 %build
 %define cabal_configure_options -fnewtime15
