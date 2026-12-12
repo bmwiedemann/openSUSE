@@ -1,7 +1,7 @@
 #
 # spec file for package libepubgen
 #
-# Copyright (c) 2018 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -12,19 +12,19 @@
 # license that conforms to the Open Source Definition (Version 1.9)
 # published by the Open Source Initiative.
 
-# Please submit bugfixes or comments via http://bugs.opensuse.org/
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
 
 %define libname libepubgen-0_1-1
 Name:           libepubgen
-Version:        0.1.1
+Version:        0.1.2
 Release:        0
 Summary:        An EPUB generator library
 License:        MPL-2.0
 Group:          Productivity/Publishing/Word
-Url:            https://sourceforge.net/projects/libepubgen/
-Source:         http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.xz
+URL:            https://sourceforge.net/projects/libepubgen/
+Source:         https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.xz
 BuildRequires:  doxygen
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
@@ -71,7 +71,7 @@ BuildArch:      noarch
 The %{name}-doc package contains documentation files for %{name}.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 export CXXFLAGS="%{optflags} -fvisibility-inlines-hidden"
@@ -79,7 +79,7 @@ export CXXFLAGS="%{optflags} -fvisibility-inlines-hidden"
     --disable-static \
     --docdir=%{_docdir}/%{name} \
     --disable-silent-rules
-make %{?_smp_mflags}
+%make_build
 
 %install
 %make_install
@@ -92,12 +92,13 @@ cp -p AUTHORS COPYING ChangeLog %{buildroot}%{_docdir}/%{name}
 
 %check
 export LD_LIBRARY_PATH=%{buildroot}%{_libdir}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-make %{?_smp_mflags} check
+%make_build check
 
-%post -n %{libname} -p /sbin/ldconfig
-%postun -n %{libname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{libname}
 
 %files -n %{libname}
+%license COPYING
+%doc AUTHORS ChangeLog NEWS README
 %{_libdir}/%{name}-*.so.*
 
 %files devel

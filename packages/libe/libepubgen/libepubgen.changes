@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Tue Dec  8 19:24:28 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Version update to 0.1.2:
+  * Help some EPUB readers to see the cover page.
+  * EPUB 3: do not write the direction property.
+  * Do not write content type <meta> element into XHTML files.
+  * More robust handling of unexpected or unbalanced calls and of
+    out-of-range values: tables, column widths, headers, footers,
+    and embedded fonts.
+
+-------------------------------------------------------------------
 Wed Jun  6 09:51:00 UTC 2018 - tchvatal@suse.com
 
 - Version update to 0.1.1:
