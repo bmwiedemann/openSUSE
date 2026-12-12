@@ -1,4 +1,47 @@
 -------------------------------------------------------------------
+Sat Dec 12 12:18:23 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.4.2:
+  * Added
+    - lsp: report where a document's configuration comes from
+      (0f0a43d)
+  * Fixed
+    - MD057: recognize backtick-wrapped ExDoc link destinations
+      (5d71454)
+    - lint_context: end a multi-line <pre> or <script> block at its
+      end tag (35ce593)
+    - MD013: indent to the content column a tab after the marker
+      reaches (5df0bd1)
+    - MD013: keep text after a block in a task item a paragraph
+      (5ac7119)
+    - MD013: keep a thematic break out of the reflowed paragraph
+      (4e08c10)
+    - MD004: keep a list marker whose rewrite would make a thematic
+      break (7d6fe86)
+    - MD013: show how to enable wrapping when it clears a warning
+      (e6585eb)
+    - MD060: respect MD013 disable and enable precedence (7261369)
+    - MD013: accept inline reflow-mode aliases (1e3d7eb)
+    - MD035: check dash rules that follow code blocks, headings and
+      lists (#1072) (a41bb55)
+    - anchors: decode character references and escapes in GitHub
+      anchors (#1068) (d6d2bf0)
+    - mkdocs: keep an admonition below an indented comment in its
+      list item (459f63d)
+    - MD074: guard one-character quoted YAML values (#1067)
+      (cc74ac3)
+    - anchors: truncate oversized headings at a UTF-8 char boundary
+      (#1062) (af8f621)
+    - lsp: drop cached per-file configs on every reload, even
+      mid-resolve (e12b0d8)
+    - lsp: reload a config named with --config or configPath when
+      it changes (7a672ad)
+    - lsp: apply edits to every markdownlint config name discovery
+      reads (d563738)
+    - lint_context: read MDX lists and breaks indented under a
+      paragraph (a0d8bb5)
+
+-------------------------------------------------------------------
 Wed Dec 09 05:59:02 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.4.1:
