@@ -1,4 +1,48 @@
 -------------------------------------------------------------------
+Sat Dec 12 09:00:13 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 5.10.2:
+  * fix: skip nil HTTP response (#3491)
+  * tests: new subrouter system (#3489)
+- Update to version 5.10.1:
+  * bunny: fix for scopedApiKey (#3487)
+  * fix(cli): unregister must not create files with non-existing
+    account (#3484)
+  * fix: rewrite retry system (#3483)
+  * fix(cli): update saved type key after a account keyrollover
+    (#3481)
+  * docs: add account unregister flags (#3478)
+- Update to version 5.10.0:
+  * fix: missing RSA3072 inside JSONSchema (#3476)
+  * gandiv5: compatibility layer when missing scope for
+    verification endpoint (#3473)
+  * docs: improve references (#3470)
+  * feat: add command validate (#3469)
+  * docs: improve HTTP01 page  (#3468)
+  * feat(http01): add stateless challenge provider (#3467)
+  * chore: add more options inside the issue templates (#3465)
+  * fix: don't let a failing resolver override a valid answer
+    (#3464)
+  * feat: experimental retry on 404 (#3260)
+  * feat(pdns): allow several main nodes (#3456)
+  * feat(cfg): add privateKey option to certificate configuration
+    (#3463)
+  * fix(cli): clean up new account files when the ACME server is
+    unreachable (#3461)
+  * feat: add a command to unregister an account (#3457)
+  * feat(cli): display certificate key types (#3459)
+  * tests(oraclecloud): fix flaky test (#3454)
+  * refactor(yandexcloud): use a lazy client build (#3453)
+  * tests: create fixture files (#3452)
+  * liara: update URLs (#3451)
+  * tests: add JSON fixture capabilities to query parameter and
+    form (#3450)
+  * tests: homogenization of the servermock usages (#3449)
+  * tests: cleaning (#3446)
+  * fix: restrict record cleaning (#3445)
+  * tests: server mock sub routing (#3444)
+
+-------------------------------------------------------------------
 Fri Dec 04 17:12:04 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 5.9.0:
