@@ -64,7 +64,7 @@ packagesets:
    - Mesa-libva # reason: dvd:openSUSE-release
    - Mesa-vulkan-device-select # reason: dvd:openSUSE-release
    - ModemManager # reason: dvd:patterns-gnome-gnome
-   - ModemManager-bash-completion # reason: dvd:patterns-media-rest_dvd
+   - ModemManager-bash-completion # reason: dvd:patterns-xfce-xfce_wayland
    - ModemManager-lang # reason: dvd:patterns-gnome-gnome
    - MozillaFirefox # reason: dvd:patterns-gnome-gnome
    - MozillaFirefox-branding-openSUSE # reason: dvd:patterns-gnome-gnome
@@ -137,6 +137,8 @@ packagesets:
    - akonadi-search-lang # reason: dvd:patterns-kde-kde
    - akregator # reason: dvd:patterns-kde-kde
    - akregator-lang # reason: dvd:patterns-kde-kde
+   - alacritty # reason: dvd:patterns-xfce-xfce_wayland
+   - alacritty-bash-completion # reason: dvd:patterns-xfce-xfce_wayland
    - alsa # reason: dvd:patterns-media-rest_cd_core
    - alsa-firmware # reason: dvd:patterns-media-rest_cd_core
    - alsa-oss # reason: dvd:patterns-media-rest_cd_core
@@ -232,6 +234,7 @@ packagesets:
    - breeze6-style # reason: dvd:patterns-kde-kde
    - breeze6-style-lang # reason: dvd:patterns-kde-kde
    - breeze6-style-qt5 # reason: dvd:patterns-kde-kde
+   - brightnessctl # reason: common_locks:expansion
    - brltty # reason: dvd:patterns-gnome-gnome
    - brltty-driver-at-spi2 # reason: dvd:patterns-gnome-gnome
    - brltty-driver-brlapi # reason: dvd:patterns-gnome-gnome
@@ -262,6 +265,7 @@ packagesets:
    - ca-certificates # reason: dvd:openSUSE-release
    - ca-certificates-mozilla # reason: dvd:openSUSE-release
    - cabextract # reason: dvd:patterns-server-mail_server
+   - cage # reason: dvd:patterns-xfce-xfce_wayland
    - calendarsupport # reason: dvd:patterns-kde-kde
    - canberra-gtk-play # reason: dvd:patterns-gnome-gnome
    - canokey-qemu # reason: dvd:patterns-media-rest_dvd
@@ -333,6 +337,7 @@ packagesets:
    - db48-utils # reason: dvd:patterns-media-rest_cd_core
    - dbus-1 # reason: dvd:openSUSE-release
    - dbus-1-common # reason: dvd:openSUSE-release
+   - dbus-1-daemon # reason: dvd:patterns-xfce-xfce_wayland
    - dbus-1-tools # reason: dvd:openSUSE-release
    - dbus-broker # reason: dvd:openSUSE-release
    - dbus-broker-block-restart # reason: dvd:openSUSE-release
@@ -643,6 +648,9 @@ packagesets:
    - gptfdisk # reason: dvd:grub2
    - grantleetheme # reason: dvd:patterns-kde-kde
    - grantleetheme-lang # reason: dvd:patterns-kde-kde
+   - greetd # reason: dvd:patterns-xfce-xfce_wayland
+   - greetd-branding-openSUSE # reason: common_locks:expansion
+   - greetd-gtkgreet-xfce-wayland # reason: dvd:patterns-xfce-xfce_wayland
    - grep # reason: dvd:patterns-gnome-gnome_yast
    - grep-lang # reason: dvd:patterns-gnome-gnome_yast
    - grilo-lang # reason: dvd:patterns-gnome-gnome
@@ -713,6 +721,8 @@ packagesets:
    - gtk4-metatheme-greybird-geeko # reason: dvd:patterns-media-rest_cd_core
    - gtk4-schema # reason: dvd:openSUSE-release
    - gtk4-tools # reason: dvd:openSUSE-release
+   - gtkgreet # reason: dvd:patterns-xfce-xfce_wayland
+   - gtkgreet-lang # reason: dvd:patterns-xfce-xfce_wayland
    - gtksourceview4-lang # reason: dvd:patterns-xfce-xfce
    - gtksourceview5-lang # reason: dvd:patterns-gnome-gnome
    - gucharmap # reason: dvd:patterns-xfce-xfce
@@ -1146,6 +1156,8 @@ packagesets:
    - kwin6-lang # reason: dvd:patterns-kde-kde
    - kwordquiz # reason: dvd:patterns-kde-kde_edutainment
    - kwordquiz-lang # reason: dvd:patterns-kde-kde_edutainment
+   - labwc # reason: dvd:patterns-xfce-xfce_wayland
+   - labwc-lang # reason: dvd:patterns-xfce-xfce_wayland
    - lastlog2 # reason: dvd:patterns-gnome-gnome
    - layer-shell-qt6 # reason: dvd:patterns-kde-kde
    - ldns # reason: dvd:patterns-media-rest_dvd
@@ -2287,6 +2299,7 @@ packagesets:
    - liblensfun1 # reason: dvd:patterns-gnome-gnome
    - libleptonica6 # reason: dvd:patterns-kde-kde
    - liblhasa0 # reason: dvd:patterns-server-mail_server
+   - libliftoff0 # reason: dvd:patterns-xfce-xfce_wayland
    - liblightdm-gobject-1-0 # reason: dvd:patterns-media-rest_cd_core
    - liblilv-0-0 # reason: dvd:openSUSE-release
    - liblirc_client0 # reason: dvd:patterns-kde-kde
@@ -2628,6 +2641,7 @@ packagesets:
    - libscg1_0 # reason: dvd:patterns-gnome-gnome
    - libscgcmd1_0 # reason: dvd:patterns-gnome-gnome
    - libschily2_0 # reason: dvd:patterns-gnome-gnome
+   - libseat1 # reason: dvd:patterns-xfce-xfce_wayland
    - libseccomp2 # reason: dvd:openSUSE-release
    - libsecret-1-0 # reason: dvd:openSUSE-release
    - libsecret-lang # reason: dvd:openSUSE-release
@@ -2867,6 +2881,7 @@ packagesets:
    - libwireplumber-0_5-0 # reason: dvd:openSUSE-release
    - libwlembed-0-0 # reason: dvd:patterns-xfce-xfce
    - libwlembed-gtk3-0-0 # reason: dvd:patterns-xfce-xfce
+   - libwlroots-0_20 # reason: dvd:patterns-xfce-xfce_wayland
    - libwmf-0_2-7 # reason: dvd:patterns-gnome-gnome
    - libwnck-3-0 # reason: dvd:patterns-gnome-gnome
    - libwnck-lang # reason: dvd:patterns-gnome-gnome
@@ -2882,6 +2897,8 @@ packagesets:
    - libxcb-damage0 # reason: dvd:patterns-kde-kde
    - libxcb-dri2-0 # reason: dvd:patterns-media-rest_cd_core
    - libxcb-dri3-0 # reason: dvd:openSUSE-release
+   - libxcb-errors0 # reason: dvd:patterns-xfce-xfce_wayland
+   - libxcb-ewmh2 # reason: dvd:patterns-xfce-xfce_wayland
    - libxcb-glx0 # reason: dvd:openSUSE-release
    - libxcb-icccm4 # reason: dvd:openSUSE-release
    - libxcb-image0 # reason: dvd:openSUSE-release
@@ -3024,7 +3041,7 @@ packagesets:
    - mariadb-errormessages # reason: dvd:patterns-server-lamp_server
    - markdownpart # reason: dvd:patterns-kde-kde
    - markdownpart-lang # reason: dvd:patterns-kde-kde
-   - mbimcli-bash-completion # reason: dvd:patterns-media-rest_dvd
+   - mbimcli-bash-completion # reason: dvd:patterns-xfce-xfce_wayland
    - mbox-importer # reason: dvd:patterns-kde-kde
    - mbox-importer-lang # reason: dvd:patterns-kde-kde
    - mc # reason: dvd:patterns-base-console
@@ -3255,9 +3272,13 @@ packagesets:
    - patterns-server-printing # reason: dvd:patterns-server-printing
    - patterns-xfce-xfce # reason: dvd:patterns-xfce-xfce
    - patterns-xfce-xfce_basis # reason: dvd:patterns-xfce-xfce
+   - patterns-xfce-xfce_basis_wayland # reason: dvd:patterns-xfce-xfce_wayland
    - patterns-xfce-xfce_extra # reason: dvd:patterns-xfce-xfce
+   - patterns-xfce-xfce_extra_wayland # reason: dvd:patterns-xfce-xfce_wayland
    - patterns-xfce-xfce_laptop # reason: dvd:patterns-xfce-xfce_laptop
+   - patterns-xfce-xfce_laptop_wayland # reason: common_locks:expansion
    #-  patterns-xfce-xfce_office not found on x86_64
+   - patterns-xfce-xfce_wayland # reason: dvd:patterns-xfce-xfce_wayland
    - patterns-yast-x11_yast # reason: dvd:patterns-gnome-gnome_yast
    - patterns-yast-yast2_basis # reason: dvd:patterns-yast-yast2_basis
    - patterns-yast-yast2_desktop # reason: dvd:patterns-yast-yast2_desktop
@@ -3902,6 +3923,7 @@ packagesets:
    - system-user-daemon # reason: dvd:patterns-gnome-gnome
    - system-user-flatpak # reason: dvd:patterns-kde-kde
    - system-user-ftp # reason: dvd:patterns-server-file_server
+   - system-user-greeter # reason: dvd:patterns-xfce-xfce_wayland
    - system-user-lp # reason: dvd:openSUSE-release
    - system-user-mail # reason: dvd:patterns-base-console
    - system-user-man # reason: dvd:patterns-base-console
@@ -4290,6 +4312,7 @@ packagesets:
    - xfce4-session # reason: dvd:patterns-xfce-xfce
    - xfce4-session-branding-openSUSE # reason: dvd:patterns-xfce-xfce
    - xfce4-session-lang # reason: dvd:patterns-xfce-xfce
+   - xfce4-session-wayland-experimental # reason: dvd:patterns-xfce-xfce_wayland
    - xfce4-settings # reason: dvd:patterns-xfce-xfce
    - xfce4-settings-branding-openSUSE # reason: dvd:patterns-xfce-xfce
    - xfce4-settings-color # reason: dvd:patterns-media-rest_dvd
