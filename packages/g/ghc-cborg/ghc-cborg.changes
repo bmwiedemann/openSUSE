@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 17:15:47 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update cborg to version 0.2.10.0 revision 4.
+  Upstream has revised the Cabal build instructions on Hackage.
+
+-------------------------------------------------------------------
 Mon Nov 30 18:14:56 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update list of configured Cabal flags.
