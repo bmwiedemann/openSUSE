@@ -1,0 +1,15 @@
+--- a/src/config/fields_general.cpp
++++ b/src/config/fields_general.cpp
+@@ -419,7 +419,11 @@
+   } // namespace
+ 
+   std::vector<std::string_view> titleBarButtonNames() {
+-    return kTitleBarButtonNames | std::views::keys | std::ranges::to<std::vector>();
++    std::vector<std::string_view> names;
++    names.reserve(kTitleBarButtonNames.size());
++    for (const auto& [name, _] : kTitleBarButtonNames)
++      names.push_back(name);
++    return names;
+   }
+ 
+   std::optional<std::vector<TitleBarButton>> parseTitleBarButtons(const toml::node& node, const std::string& path) {

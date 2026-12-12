@@ -1,0 +1,1305 @@
+-------------------------------------------------------------------
+Thu Dec 10 09:27:41 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Add umbriel-print-compat.patch and umbriel-ranges-to.patch
+  fixing Leap 16.0 and 16.1 builds
+
+-------------------------------------------------------------------
+Wed Dec 09 03:21:18 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 1.0.0:
+  * chore(version): bump version
+  * fix(overview): preserve keyboard selection in spread (#1041)
+  * feat(input): resize tiled windows by dragging their edges (#1023)
+  * fix(render): stabilize border-shadow edges under fractional scaling (#1036)
+  * feat(input): add configurable hover raise delay (#1033)
+  * fix(workspace): record output focus changes in workspace history
+  * fix(view): defer the drag-release re-home until the deform settles (#570)
+  * feat(ipc): support live screen-effect uniforms (#907)
+  * docs: split overview in separate pages out of workspaces
+  * feat(workspace): add global workspace identity and home outputs (#1026)
+  * fix(just): lint given files with one clang-tidy process each
+  * fix(layout): keep a moving window's size logical during pixel-aligned motion
+  * fix(render): improve quantization (#860)
+  * fix(render): rebind window capture sources after renderer recovery
+  * feat(view): add windowed fullscreen and automatic app rules (#936)
+  * fix(render): draw backdrop shaders on blur nodes with native blur disabled
+  * feat(output): add pointer-following screen zoom actions (#1025)
+  * feat: add window backdrop shaders with titlebar and popup inheritance (#931)
+  * feat(xwayland): export _NET_WM_ICON through umbriel-toplevel-icon-v1 (#1005)
+  * feat(output): add support for LUT based icc profiles (#1021)
+  * feat(animation): animate floating-window minimize and restore (#733)
+  * chore(flake): update flake.lock
+  * feat(shortcuts): support reviewed assignment changes (#1019)
+  * fix(layout): keep row heights when a window leaves a column or a drag is cancelled (#1011)
+  * feat(input): remember X11 desktop input permission across sessions (#750)
+  * fix(scrolling): preserve the opposite edge during resize (#1018)
+  * fix(blur): preserve optimized blur during free drags (#1017)
+  * chore(protocol): clarify copyright holder attribution
+  * fix(session): keep the compositor in the login session on dinit (#999)
+  * chore(flake): update flake.lock
+  * chore(license): clarify copyright holder attribution
+  * chore(flake): update flake.lock
+  * chore(flake): update flake.lock
+  * ci: diff tidy targets against the merge commit's first parent
+  * feat(layout): let each stacking drop zone choose what it does (#995)
+  * fix(input): do not count compositor pointer warps as idle activity (#634)
+  * fix(layout): end a fullscreen tile when focus picks a tile under it in dwindle and master (#1009)
+  * fix(layout): size maximized openers and keep unfloated maximizes in dwindle and master (#1007)
+  * fix(layout): maximize dwindle and master tiles over the layout area (#1006)
+  * feat(rules): allow overriding title bar appearance per window (#926)
+  * feat(animation): make dim_unfocused darken unfocused windows (#947)
+  * ci: tidy the sources that include changed headers on PRs
+  * feat(rules): allow overriding title bar colors per window (#925)
+  * ci: check only what a squash merge keeps for tool credits
+  * feat(input): open the window spread on four-finger swipe down by default
+  * feat(workspaces): add workspace-swap to swap the active workspace with any workspace (#944)
+  * ci: reject tool credit lines in commit messages
+  * feat(rules): hide layer surfaces from screenshots and recordings (#1003)
+  * ci: tidy only changed sources on PRs
+  * feat(output): allow tearing during output capture (#996)
+  * fix(scrolling): restore the strip position after leaving maximize or fullscreen (#1000)
+  * fix(render): confine blur composites to their destination bounds (#1002)
+  * ci: add ccache and lint without building
+  * chore(lint): move the clang-tidy header filter into .clang-tidy
+  * fix(workspace): keep unfocused openers from revealing themselves (#928)
+  * feat(protocol): add xdg-toplevel-icon-v1 and umbriel-toplevel-icon-v1 (#997)
+  * fix(scrolling): keep other column widths steady when one goes full width (#1001)
+  * perf(umbrielfx): store capture visible regions in wl_array instead of per-node calloc
+  * fix(config): bound include recursion depth to 32
+  * fix(config): warn when clamping out-of-range output position
+  * chore(flake): update flake.lock
+  * fix(umbrielfx): check EGL make_current in fx_framebuffer_destroy and drop dead writes
+  * fix(umbrielfx): balance GL debug group in fx_texture_preferred_read_format
+  * fix(view): cap pending popup reposition queue
+  * fix(umbrielfx): skip gradient draw instead of aborting on shader relink failure
+  * fix(lock): deny duplicate session lock before suspending shortcuts and capture
+  * fix(config): cap client string length before rule regex matching
+  * fix(view): break cycles in shellParent and bound transient walks
+  * refactor(umbrielfx): split umbrielfx-only subsystems out of wlr_scene.c
+  * refactor(output): extract commitConfiguredFrame from applyConfiguredState
+  * refactor(overview): move surface mirrors into mirrors.cpp
+  * refactor(workspace): move WorkspaceGroup into workspace_group.cpp
+  * test(harness): ignore configures for the drag client's destroyed carried role
+  * test(harness): freeze the clock while float_from_column_hold samples the held tile
+  * test(harness): wait for X11 geometry before override in xwayland_notification
+  * fix(input): move new-window warp to input.cursor.warp_on_open
+  * chore(flake): update flake.lock
+  * fix(global-shortcuts): activate restored shortcut bindings (#994)
+  * feat(blur): add per-window control of client blur requests
+  * chore(protocols): update copyright for umbriel specific protocols
+  * docs(blur): explain GTK 4 blur overrides and workarounds
+  * fix(workspace): hold the remaining tiles when a window floats out of the layout
+  * docs: let views read workspace state while Workspace owns placement
+  * refactor(workspace): own tile presentation, full-width, and rule extents for views
+  * refactor(server): move virtual pointers into PointerDevices
+  * refactor(server): move xdg-activation and launch placement into an Activation owner
+  * refactor(view): report placement fact changes through a workspace-installed observer
+  * refactor(workspace): release and restore floating tiles in Workspace
+  * refactor(workspace): move the drop target resolver out of layout
+  * refactor(server): move keyboards, layouts, keymaps, and lock LEDs into a Keyboards owner
+  * refactor(server): move pointer devices and their libinput settings into a PointerDevices owner
+  * refactor(server): move tablets and pads into a TabletDevices owner
+  * refactor(server): move touch devices into a TouchDevices owner
+  * refactor(server): move switch devices and lid handling into a Switches owner
+  * test(harness): keep action_dispatch workspaces from pruning mid-check
+  * ci: run the workflow script tests
+  * refactor(server): replace the EisInput friend with an emulated device API
+  * refactor(permissions): decide shortcut approval failure outside the dialog
+  * refactor(server): move config, session lock, and activation out of server_events.cpp
+  * refactor(server): move input device and keyboard handling to server_input.cpp
+  * refactor(server): move output lifecycle and output management to server_outputs.cpp
+  * refactor(output): hand server-wide chrome flush back to Server
+  * docs: keep the architecture note to rules in force
+  * refactor(server): move scene root trees and their ordering into SceneRoots
+  * refactor(server): move permission prompts into a Permissions owner
+  * refactor(server): move overlay panels into an Overlays owner
+  * ci: ratchet source dependencies against a baseline
+  * refactor(server): query overlay visibility through Server
+  * refactor(cursor): split Cursor by concern and stage button dispatch
+  * feat(banner): dismiss config diagnostics banner on click
+  * fix(overview): start the release animation at the gesture release
+  * feat(input): configure touchpad swipe actions per finger count and direction
+  * perf(overview): batch scene updates and stop per-frame label re-uploads
+  * fix(animation): fade closing tiles under floating windows
+  * fix(overview): stack cards mapped during the overview by their layer
+  * docs(input): explain mapping several touchscreens to their own outputs
+  * docs(input): explain mapping several touchscreens to their own outputs
+  * feat(overview): add a alternate window spread mode
+  * fix(layout): share row resizes and heights around each row's minimum (#812)
+  * docs(input): clarify SDL video driver compatibility
+  * docs(input): explain SDL mouse capture workarounds
+  * feat(cli): shell completion for actions and commands (#806)
+  * fix(animation): preserve window opacity during rapid opens
+  * feat(capture): add per-client window capture scaling (#970)
+  * refactor(config)!: move input.mouse.scroll_wheel_step to layout.scrolling.scroll_step
+  * feat(input): add mouse wheel scroll_factor for application scrolling
+  * feat(input): warp to windows that receive initial focus (#851)
+  * chore: name foreign-toplevel clients in comments
+  * docs: name the desktop shell instead of taskbars
+  * fix(dnd): focus accepted data drop target (#884)
+  * fix(output): keep layer commits from landing a focus scroll at once (#973)
+  * fix(render): retain idle blur scratch buffers across intermittent updates (#981)
+  * fix(blur): blur only the physical pixels whose centers a client region covers
+  * fix(blur): stop client blur regions one pixel wider at fractional scales
+  * feat(blur): honor backdrop blur regions requested by clients (#715)
+  * docs: drop the design link from the display features guide
+  * fix(config): lower default window blur_ignore_alpha from 0.5 to 0.4
+  * fix(view): animate both edges when maximizing a tiled window to edges (#974)
+  * perf(animation): cut 8-bit spring tails and seed focus dim from vblank (#971)
+  * fix(focus): skip unmapped windows when cycling focus
+  * feat(focus): refocus_raises config (#951)
+  * perf(umbrielfx): unified transient scratch pool, cache eviction, fused blur, and bounded captures (#965)
+  * docs: improve layouts page intro
+  * chore: just format
+  * chore(flake): update flake.lock
+  * ci(release): require approved OpenPGP tag signatures
+  * [FEAT] action to arrange windows in stacking layout (#938)
+  * fix(input): keep virtual keyboards from inheriting physical modifiers (#954)
+  * feat(rules): match fullscreen windows (#950)
+  * chore(flake): update flake.lock
+  * docs(security): add trusted maintainer signing key
+  * fix(session): skip oversized inherited variables in dinit
+  * fix(scratchpad): start backdrop fades without extra input
+  * fix(floating): keep the title bar on screen when moving a float to the top edge
+  * fix(scrolling): step column width from the width a client size hint holds it at
+  * fix(stacking): make directional focus cycle through windows
+  * fix(focus): include overlapping windows in stacking navigation
+  * fix(focus): navigate from the keyboard-focused output
+  * fix(focus): keep composite navigation on the focused output
+  * fix(drag): keep held windows visible across workspace switches
+  * fix(animation): keep held-key resizes moving instead of re-holding each step
+  * test(animation): make stale survivor timeout deterministic in tiled_close_configure_barrier
+  * fix(view): preserve pending restore size across floating region and maximize drags
+  * fix(animation): scale child subsurfaces and preserve wait presentation during resizes
+  * fix(animation): capture held resize snapshot before resetting presentation for wait
+  * fix(blur): include subsurfaces in blur transparency mask
+  * fix(view): bound fractional floating sizes to frame extents
+  * fix(workspace): preserve fullscreen swap animations
+  * fix(overview): retain floating drops outside workspace previews
+  * feat(animation): crossfade window resizes and snap incremental keybind steps
+  * fix(focus): preserve keyboard focus when background windows close
+  * fix(view): honor client fullscreen output requests
+  * fix(actions): honor output entry edges when moving columns
+  * fix(view): release stale resize anchors when moving floats
+  * fix(input): map virtual pointers to their requested output
+  * fix(scratchpad): keep a modal pad up when a pinned window over it closes (#953)
+  * fix(view): render a startup fullscreen request a rule cancels (#949)
+  * fix(layout): trade a row's resize with its column's free space first (#805)
+  * chore(flake): update flake.lock
+  * test(harness): hold mod near a resize edge in mod_cursor_restore
+  * fix(view): fade the fullscreen backdrop with its window
+  * fix(color): clamp negative channels before gamma encoding
+  * fix(blur): default window alpha threshold to 0.5
+  * fix(output): read the tearing hint from a view's subsurfaces
+  * fix(input): drop the grab cursor on Mod hover before a drag starts
+  * fix(focus): restore keyboard focus across outputs when an exclusive layer closes (#929)
+  * fix(scratchpad): attach restored tiled windows to the workspace layout (#897)
+  * fix(output): re-evaluate VRR when a client commits a fullscreen change (#940)
+  * fix(scratchpad): fade a closing window above the pad backdrop (#742)
+  * test(harness): make dwindle_close clients fill their tiles
+  * fix(view): keep an edge resize step from moving a float size the wrong way
+  * fix(workspace): keep a resize step from moving a size the wrong way (#817)
+  * fix(output): stop retrying a VRR change the backend rejected (#818)
+  * feat(output): implement `highest_refresh` / `highest_resolution` output modes for automatic selection (#896)
+  * docs(rules): note is_maximized matches maximized-to-edges windows
+  * feat(rules): add match.is_maximized window rule matcher (#917)
+  * fix(output): hdr page-flip retry (#854)
+  * fix(output): Match output (#872)
+  * fix(server): wait for implicit dmabuf fences before applying commits (#902)
+  * view: fix xdg_popup placement on fullscreen and moving windows (#932)
+  * fix(view): clip window capture to committed content box (#914)
+  * docs(rules): improve 'umbriel windows' examples
+  * chore(flake): update flake.lock
+  * docs: split window rules, input, and appearance into topic pages
+  * docs: capture screenshots losslessly at native size
+  * docs: dark screenshots, with Ayu palette
+  * docs: split user guide into topic pages with screenshots
+  * feat(session): support dinit-managed sessions
+  * chore(flake): update flake.lock
+  * fix(render): fix SDR blur stalls (#835)
+  * docs(window-rules): explain blur and shadows on transparent windows
+  * fix(input): drop pointer focus while the cursor is hidden (#901)
+  * fix(view): wait for client redraws, accept client-chosen tile sizes, and remove windows_resize.wait_for_redraw
+  * fix(render): derive closing shadows from captured alpha
+  * chore(flake): update flake.lock
+  * fix(nixos-module): set portal configPackages and drop wayland-session import (#855)
+  * fix(view): reassert the layout size when a tiled client resizes itself
+  * fix(server): advertise wl_compositor v6
+  * fix(nix): add `nodejs` to the devshell as `just format` requires it (#875)
+  * feat(scratchpad): show and hide scratchpad windows on one key (#842)
+  * feat(scratchpad): let a scratchpad stay up across workspace switches (#892)
+  * feat(scratchpad): let a scratchpad stay up while the windows behind it are used (#891)
+  * feat(rules): add per-window unfocused border effect control
+  * test(transient): follow pending maximize presentation and tile maximize reset
+  * fix(layout): preserve stacking focus cycle order
+  * chore(flake): update flake.lock
+  * chore(flake): update flake.lock
+  * fix(scratchpad): keep a member where it was left when a pad is shown
+  * fix(scratchpad): show scratchpads above fullscreen windows
+  * chore(flake): update flake.lock
+  * fix(focus): focus a visible scratchpad when an output gets explicit focus
+  * feat(actions): add spawn-floating to open a launched window floating
+  * feat(scratchpad): pin a scratchpad window out of its scratchpad
+  * feat(scratchpad): arrange scratchpad windows with any layout and make it modal
+  * docs(design): cleanup
+  * docs(security): drop intensifier from per-application grants
+  * chore(flake): update flake.lock
+  * chore(install): artix install line wrap
+  * chore(readme): no cookies for you
+  * docs(install): point the Nix binary cache at noctalia.cachix.org (#880)
+  * chore(flake): update flake.lock
+  * ci(workflows): remove flake update & portal input
+  * fix(just): regenerate build files after enabling test targets
+  * test(lock): keep the session locked after the lock client crashes
+  * fix(output): purge layer close snapshots after destroying the output's layers
+  * fix(input): send pad leave when a pad changes tablet
+  * refactor(config): remove the unreachable keybind modifier warning
+  * fix(config): keep the missing-includes state on a failed reload
+  * fix(config): drop rules whose match has unknown keys
+  * fix(log): open the log file close-on-exec
+  * fix(input): cancel only the touch point libinput cancelled
+  * refactor(layout): reuse contentArea in dwindle
+  * fix(layout): shift the remembered focused column when a column closes
+  * perf(output): refresh dim backdrops only from the owning output
+  * fix(output): resize the lock blank on backend mode requests
+  * fix(overview): ignore a pressed workspace removed before release
+  * refactor(ipc): build harness-only commands only in harness builds
+  * perf(ipc): skip event snapshots nobody subscribed to
+  * fix(ipc): keep events queued ahead of a command reply
+  * fix(ipc): close a subscribed connection after an over-long request
+  * fix(spawn): name the launched process in the launch record (#820)
+  * fix(gestures): apply center_focused after 3-finger swipes (#829)
+  * fix(output): retry a failed frame commit after 1 ms, backing off (#819)
+  * fix(layout): show the tab before a tab moved out of its group (#823)
+  * fix(input): add the surface clip to touch and tablet motion coordinates (#827)
+  * fix(layout): size a window moved into a column like a new window (#815)
+  * perf(view): evaluate drag deformation with Horner's method (#824)
+  * Hide the cursor on touchscreen input (#856)
+  * chore(flake): update portal input
+  * chore(flake): update portal input
+  * fix(xwayland): stop focus raises from crossing X11 windows under the pointer
+  * Add Artix Linux installation instructions to installation.md (#861)
+  * fix(render): preserve title bar rounding with transparent borders
+  * fix(layout): restore tiled placement when windows join maximized tiles
+  * chore(flake): update portal input
+  * chore(flake): update portal input
+  * chore(flake): update portal input
+  * fix(view): size maximized floats correctly before mapping
+  * fix(render): update floating size requests when maximizing
+  * chore(flake): update portal input
+  * chore(flake): update portal input
+  * docs(contributing): link global shortcut test instructions
+  * Change star history link to new URL
+  * test(global-shortcuts): cover revocation and stale credentials
+  * test(global-shortcuts): cover concurrent session promotion
+  * test(global-shortcuts): cover frontend ownership and teardown
+  * test(global-shortcuts): cover credential cache write failures
+  * test(global-shortcuts): verify public frontend integration
+  * chore(readme): logo at the top
+  * feat(global-shortcuts): add inspection and revocation IPC
+  * feat(global-shortcuts): add config overrides
+  * feat(global-shortcuts): require physical shortcut approval
+  * feat(global-shortcuts): add paginated approval layout
+  * feat(global-shortcuts): connect keyboard routing and lifecycle
+  * feat(global-shortcuts): track shortcut activations
+  * feat(global-shortcuts): add private Wayland bridge
+  * feat(global-shortcuts): add registry and permission store
+  * refactor(core): extract private state file helpers
+  * feat(global-shortcuts): add portal trigger parsing
+  * fix(config): log every configuration diagnostic (#800)
+  * chore(flake): update portal input
+  * fix(render): fill titlebar gaps beneath rounded borders
+  * fix(focus): reveal tiled windows above floating fullscreen
+  * fix(view): honor client maximize policy in stacking layouts
+  * chore(flake): update flake.lock
+  * fix(input): keep a hidden cursor hidden through compositor warps (#725)
+  * fix(xwayland): release X focus when nothing takes the keyboard (#778)
+  * fix(focus): draw a focused tile above a fullscreen window in its column (#759)
+  * feat(output): add vrr = "fullscreen_any" (#795)
+  * fix(output): apply VRR changes with the next frame commit (#793)
+  * feat(server): advertise wp_alpha_modifier_v1 (#784)
+  * fix(layer): clip layer surfaces to their output (#771)
+  * fix(popup): preserve replies to overlapping reposition requests
+  * fix(input): forward modifiers to native drag destinations
+  * fix(umbrielfx): copy blur padding pixels without filtering (#773)
+  * fix(output): clear stale HDR state when a connector reconnects (#674)
+  * feat(input)!: add sloppy and always follows_mouse modes
+  * feat(ipc): expose previous workspace in snapshots
+  * fix(blur): blur the live scene behind popups instead of the cached wallpaper
+  * feat(config): add runtime config set, get, and unset
+  * feat(color): ICC/EDID output characterization and SDR gamut mapping (#585)
+  * feat(config): add per-output layout mode
+  * feat(scene): add title_align for the title bar (#763)
+  * feat(scene): add button_glyph_size and button_glyph_width for title b… (#762)
+  * fix(overview): make a tab group's card act as the group (#757)
+  * fix(focus): land on a tab group's shown tab when focus moves for you (#755)
+  * fix(layout): give a tab group one row's share of its column (#753)
+  * feat(input): support release binds (#743)
+  * fix(focus): keep keyboard focus when output actions warp the pointer (#732)
+  * fix(view): keep a maximized tile's normal width through the scratchpad and pinning (#730)
+  * feat(scratchpad): add hide_when_empty to hide a pad once its last window exits (#751)
+  * fix(view): show client frames unscaled during pointer resize
+  * fix(view): show client frames unscaled during pointer resize
+  * chore(clang-tidy): drop suppressions for diagnostics the build never enables
+  * fix(input): let Mod+left and Mod+right grabs start on the title bar
+  * perf(input): share one compiled keymap across keyboards with the same names
+  * perf(scene): bound the title label cache to labels in use
+  * perf(core): keep jemalloc heap off transparent huge pages
+  * fix(render): compositor-owned resizing (#708)
+  * fix(layout): split the column evenly after untabbing a lone tab group (#741)
+  * fix(ipc): report a fullscreen tile at the output box it covers (#737)
+  * doc(install): document stonking (Ubuntu 26.10) package (#744)
+  * chore(flake): update flake.lock
+  * docs(contributing): restructure the tests section around reusing existing checks
+  * Update FUNDING.yml with new funding sources
+  * test(harness): stop two checks depending on foot's version and font (#727)
+  * feat(rules): add scroll_factor window rule (#686)
+  * fix(ipc): pace snapshot events to one per 16 ms (#723)
+  * fix(view): keep a window floated from maximize-to-edges on screen (#683)
+  * feat(rules): dim behind selected windows and layers (#679)
+  * feat(rules): match windows by workspace layout
+  * fix(render): round title bars against the complete window frame
+  * fix(animation): hold focus chrome on frozen tiles until a held reflow switches
+  * fix(animation): keep focus chrome frozen with a held reflow (#712)
+  * feat(window-rules): match `is_alone` against the workspace's only tiled column (#691)
+  * fix(xwayland): configure fullscreen X11 windows at their layout target while they move (#701)
+  * feat(titlebar): decouple button geometry from height (#709)
+  * feat(input): project strip swipes with a saturating curve (#689)
+  * test(session): read all scope arguments before closing the pipe
+  * chore(flake): update portal input
+  * test(session): read all scope arguments before closing the pipe
+  * chore(flake): update portal input
+  * chore(flake): update portal input
+  * test(session): read every systemd-run argument before closing the capture pipe
+  * feat(animation): wait for clients to redraw instead of stretching windows (#700)
+  * fix(overview): refresh focus effects after card layout settles (#684)
+  * fix(render): box shadow sigma should be scaled (#678)
+  * docs: note that braces and naming are enforced by the tools
+  * refactor: use PascalCase enumerators and m_ members
+  * style: brace every control statement
+  * docs: list PascalCase enumerators in the naming table
+  * feat(session): add option to enable/disable stopping clients before tearing down Wayland (#697)
+  * fix(overview): keep the focused window active when the overview opens (#669)
+  * docs(installation): fix Void Linux installation section hierarchy
+  * Add Void Linux installation instructions for Umbriel (#680)
+  * docs: show step resize keybinds in example config and keybinds guide
+  * feat(effects): opt-in border effects on unfocused windows (#580)
+  * ci: pin clang-format and clang-tidy to version 23
+  * feat(effects): add screen_cast to swap the screen effect on captured outputs (#565)
+  * test: add CHECK_NEAR and drop hand-rolled tolerance checks
+  * fix(tabs): keep a tab's title bar on screen when it floats or moves to the scratchpad (#654)
+  * test(session): use the running Bash for the systemctl mock (#655)
+  * fix(tests): match libudev unref parameter name (#656)
+  * fix(layout): keep a tab group's width while its maximized tab is hidden (#649)
+  * refactor: annotate only results that callers must not ignore
+  * ci(triage): move waiting issues to Waiting and close unanswered ones
+  * fix(focus): align layer input with fullscreen coverage
+  * chore(flake): update portal input
+  * fix: resolve clang-tidy 23 lint findings and silence invalid-offsetof
+  * feat(tabs): move the whole tab group when dragging its card in the overview (#646)
+  * docs: remove maintainer triage content from CONTRIBUTING
+  * fix(layout): fill a column's free space when a tab steps out into it (#608)
+  * fix(xwayland): keep passive utility windows from taking keyboard focus
+  * fix(lint): resolve cursor and backend test warnings
+  * feat(output): support DRM leasing for non-desktop displays
+  * fix(color): match SDR feedback to the renderer
+  * fix(session): clean up managed sessions when the launcher is terminated
+  * chore(flake): update flake.lock
+  * test(harness): leave capture client teardown in xwayland_initial_position to the harness
+  * test(harness): read render, output, and protocol screenshots with the pixel probe
+  * test(harness): leave Xwayland client teardown to the harness
+  * test(harness): split the lazy Xwayland restart out of xwayland_primary
+  * test(harness): read drag, focus, input, and layout screenshots with the pixel probe
+  * test(harness): hold the middle button in scroll_drag through the pointer helper
+  * test(harness): leave client and workspace teardown in focus and input checks to the harness
+  * test(harness): read effect screenshots with the pixel probe
+  * test(harness): wait for tiled close frame analyses without function pids
+  * test(harness): leave overview and clock teardown in effect/border to the harness
+  * test(harness): read overview and session screenshots with the pixel probe
+  * test(harness): time the touchpad release spring on the animation clock
+  * test(harness): keep the pointer client pid in shortcut_keys, not a function's
+  * test(harness): leave the overview open at the end of stacking_policy_drop
+  * test(harness): read animation and workspace screenshots with the pixel probe
+  * test(harness): leave client teardown in dynamic_named_capacity to the harness
+  * test(harness): wait for animation frame analyses without function pids
+  * test(harness): read rule and scratchpad screenshots with the pixel probe
+  * fix(overview): edge auto-scroll and live finger-scroll pan for held card drags (#584)
+  * feat(tabs): move the whole tab group on Mod+drag (#602)
+  * feat(scratchpad): add opt-in proportional sizing across monitors
+  * fix(cheatsheet): match current action syntax
+  * feat(animation): animate window rule opacity and blur
+  * fix(workspace): hide unclaimed launch destinations
+  * fix(workspace): compact around pending launch reservations
+  * fix(ipc): release launch reservations for spawned commands
+  * test(output): run direct scanout power accounting before the grouped output commit
+  * fix(titlebar): center buttons in the bar and symbols at fractional scales
+  * feat(titlebar)!: replace button icon toggles with tri-state button_glyph defaulting to hover
+  * feat(titlebar): add configurable button glyphs and hover visibility
+  * fix(scene): render compositor text with grayscale antialiasing Fix #611
+  * test(session): isolate activation checks from dynamic workspace cleanup
+  * chore(flake): update portal input
+  * fix(workspace): prune empty workspaces with retained unmapped toplevels
+  * docs(installation): document release test and harness options
+  * build: rename test_ipc option to harness
+  * test(harness): disable the config watcher unless a check opts in
+  * fix(test): use word action syntax in hidden_parent_popup check
+  * fix(overview): honor cursor follows_focus on shortcut selection (#595)
+  * fix(ipc): wake settle when an off-screen window commits
+  * fix(layout): keep a tab group at least as tall as its bar and its tabs' minimum (#609)
+  * fix(view): configure popups whose parent is not shown (#621)
+  * chore: update clang-tidy options and fix warnings
+  * feat(cli): add config validate --json and accept --json on subscribe
+  * test(overview): disable shortcut badges in the hidden_subsurface check
+  * test(input): settle before the resize_center click
+  * test(session): drop the outputs -j comparison
+  * feat(capture): hide protected windows from screenshots and recordings (#616)
+  * fix(workspace): keep pinned windows on their output's active workspace
+  * feat(workspace): transfer whole workspaces between outputs (#617)
+  * Refine introduction in README.md
+  * refactor(ipc)!: replace name:arg actions with word arguments and typed IPC requests
+  * fix(umbrielfx): restore HDR screenshot framebuffer support
+  * refactor(layout): rename floating layout to stacking and replace snap actions
+  * fix(view): apply floating size rules selected before map
+  * fix(input): map touchscreens to their WL_OUTPUT udev output (#603)
+  * fix(input): let hot corners fire while the overview is open (#568)
+  * fix(xwayland): synchronize popup geometry before presentation
+  * fix(xwayland): preserve client placement for notifications
+  * feat(render): add configurable NVIDIA synchronization workaround
+  * feat(xwayland): configure a stable primary output
+  * build(libinput): update version to 1.29 (#599)
+  * Update star history image to animated version
+  * fix(windows): preserve transient focus and manage torn-off menus
+  * fix(xwayland): reclassify mapped popup windows
+  * fix(xwayland): map buffered surfaces after late association
+  * fix(umbrielfx): render internal framebuffers into sampled textures
+  * chore(flake): update portal input
+  * feat(input): remember approved capture sessions
+  * fix(input): publish capture pointer regions
+  * docs(installation): add info about screen sharing
+  * chore(flake): update portal input
+  * feat(input): support InputCapture portal v2
+  * chore(flake): update portal input
+  * fix(input): preserve shared keyboard lock state
+  * fix(ci): align checklist validation with the PR template
+  * fix(output): report committed scanout state and history
+  * fix(blur): match content corners beneath title bars
+  * feat(rules): control client shortcut inhibition per window
+  * fix(xwayland): honor X11 bounding shapes
+  * feat(ipc): answer `msg focused-window` with the focused window's entry (#572)
+  * feat(layout): allow scrolling columns wider than the output (#569)
+  * fix(lock): avoid redundant surface configures (#567)
+  * fix(input): relay surrounding text sent after text-input enable (#561)
+  * fix(overview): carry a workspace switch past the closing zoom (#562)
+  * docs: acknowledgements section
+  * feat(input): opt-in hover raises via [input.focus] hover_raises (#556)
+  * feat(config): enable floating window snapping by default
+  * fix(tests): use auto for casted keycodes in xwayland-input-client
+  * fix(view): settle floating drops into frame at release, never on focus (#548)
+  * fix(overview): hide card mirrors of unmapped subsurfaces (#553)
+  * fix(input): complete toplevel drags released over empty space (#551)
+  * chore(flake): update flake.lock
+  * docs: avoid repetitions in the readme
+  * docs: trim README and move keybinds and Nix module docs into usr docs
+  * fix(fullscreen): resume deferred tiled openings
+  * build: add remark Markdown formatter with format-docs recipes and CI check
+  * fix(hdr): honor SDR content peaks in automatic mode
+  * ci(deps): install libei in build and lint containers
+  * fix(input): support libei 1.3 and honor X11 input hints
+  * fix(scratchpad): center the focused scratchpad window (#546)
+  * feat(animation): windows_drag physics tuning keys (#508)
+  * feat(input): support authorized Xwayland input emulation
+  * fix(input): preserve popup grabs during pointer hover
+  * fix(hdr): expose automatic HDR before client presentation
+  * chore(flake): update portal input
+  * fix(scratchpad): support workspace move bindings for scratchpad windows
+  * fix(input): allow floating border resize without titlebars
+  * perf(umbrielfx): reuse owned framebuffer texture bindings
+  * feat(ipc): expose window minimize eligibility
+  * perf(umbrielfx): skip unused gamma capability queries
+  * feat(config): lower default blur passes from 3 to 2
+  * fix(workspace): restore every minimized window from show desktop
+  * feat(title-bar): add minimize button and configurable buttons
+  * feat(view): minimize floating windows
+  * docs(build): correct configuration and installation instructions
+  * build(meson): treat wayland headers as system includes
+  * fix(input): synchronize keyboard LEDs across input devices
+  * fix(input): suppress hot corners on fullscreen destination outputs
+  * feat(decoration): add negotiated titlebar mode
+  * feat(decoration): keep titlebars visible when maximized to edges
+  * fix(input): make drag-state initialization explicit
+  * feat(window-rules): add is_cast_target to match captured windows
+  * fix(input): restore hover focus after scrolling and consuming windows
+  * fix(animation): synchronize titlebars with window animations
+  * feat(layout): add center_on_overview_select to center the picked column (#494)
+  * fix(layer): keep popups above sibling surfaces
+  * fix(render): preserve titlebar backgrounds with blur
+  * feat(color): support native HDR clients and Gamescope
+  * feat(titlebar): add configurable button corner radius
+  * feat(input): add scroll_method to touchpad  (#531)
+  * fix(titlebar): improve button hover feedback
+  * fix(titlebar): inherit window blur settings
+  * fix(capture): exclude non-rendering nodes from window capture bounds
+  * fix(input): count client drag motion from the original press
+  * feat(ipc): add actions for hiding and showing cursor (#529)
+  * feat(appearance): add tab_bar.window_gap for the space between a bar and its window (#519)
+  * feat(input): support enabled opt on input.touchpad and device overrides (#518)
+  * fix(input): preserve tiled reveal during titlebar presses
+  * refactor(config): rename titlebar modes to on and forced
+  * feat(layout): add floating layout mode
+  * feat(view): add server-side title bar
+  * fix(window): preserve maximization across floating round trips
+  * feat(scratchpad): support empty toggling and direct launches
+  * fix(layout): apply a pending arrange before directional layout actions
+  * fix(session): skip D-Bus autolaunch during the blocking environment sync
+  * feat(input): Mod double-right-click toggles maximize (#504)
+  * feat(input): support xdg toplevel dragging
+  * fix(render): replace stale pixels when clearing transparent backdrops
+  * fix(capture): render window captures at output scale
+  * fix(session): gate graphical startup on compositor readiness
+  * docs: describe xwayland and scanout rationale
+  * feat(input): add `tap_and_drag` and `drag_lock` (#500)
+  * feat(view): attach modal dialogs to their parent
+  * fix(umbrielfx): require highp in every fragment shader
+  * fix(umbrielfx): declare GLSL version for blur noise precision (#506)
+  * fix(scratchpad): refuse to show a scratchpad while the overview is open
+  * refactor(scratchpad)!: replace animation.scratchpad placement keys with window rules
+  * fix(umbrielfx): log effect shader compilation at info level
+  * chore: formatting
+  * refactor(actions): resolve window action targets in one place
+  * refactor(view): read window positions through a layout-origin accessor
+  * feat(output): keep the live mode when it already matches (#485)
+  * feat(output): report direct scanout state in IPC and the log (with a small debounce)
+  * fix(syncobj): latch explicit-sync commits only after the acquire point signals
+  * fix(umbrielfx): require high precision for HDR border light (#497)
+  * build(meson): add a localed feature option for the libsystemd dependency
+  * feat(input): use the systemd-localed keymap when [input.keyboard] sets no XKB names
+  * chore(flake): update portal input
+  * fix(render): inherit compositor opacity from the content tree
+  * fix(blur): show insert hint behind dragged windows with optimized blur
+  * feat(floating): move floating windows to the screen edge with directional move actions
+  * fix(color): preserve SDR blending after white-point updates
+  * fix(overview): preserve panel pointer focus after clicks
+  * fix(docs): broken link in effects.md (#484)
+  * fix(workspaces): preserve names when outputs disappear
+  * fix(color): satisfy lint in scene destruction callback
+  * fix(flake): link shared effcets in environment through the module (#483)
+  * fix(server): release superseded syncobj buffers in cached subsurface … (#482)
+  * fix(focus): reveal focused floating windows above fullscreen
+  * fix(workspaces): preserve workspace groups when outputs disappear
+  * feat(ipc): window-move-to and window-move-by actions are added (#451)
+  * chore(flake): update flake.lock
+  * perf(animation): tick animations from sub-millisecond vblank time
+  * fix(animation): keep a spring's speed when it is retargeted mid-flight
+  * fix(workspace): raise the focused window when a layout change crosses windows
+  * feat(animation): add windows_resize to time size changes apart from windows_move
+  * refactor(view): remove the resize crossfade
+  * docs(config): blur live content behind noctalia overlay surfaces
+  * fix(view): end the resize crossfade with the size animation
+  * perf(config): ship optimized blur in the packaged config
+  * perf(output): tick animations on each output's vblank cadence
+  * perf(umbrielfx): scope the built-in fade's damage and culling to its window
+  * fix(capture): preserve window surface color metadata
+  * fix(output): recover from rejected output swapchains
+  * fix(ipc): publish floating window geometry changes
+  * chore(config): fix typo
+  * feat(output): add SDR transfer selection for HDR
+  * fix(color): honor explicit SDR transfer functions
+  * fix(session): stop clients before tearing down Wayland (#461)
+  * fix(scene): skip restacking unmapped Xwayland surfaces (#470)
+  * chore(default): uncomment the general section
+  * fix(render): avoid redraws for unchanged surface commits
+  * chore(default): rework config indentation so people dont forget to uncomment [general] section
+  * feat(actions): add window-kill for client termination
+  * fix(scene): keep a dying output out of surface enter during its teardown
+  * feat(view): add background_render window rule
+  * fix(view): suspend hidden windows and stop their frame callbacks
+  * fix(input): allow pointer constraints on layer-shell surfaces (#465)
+  * feat(color): add action to adjust sdr-white (#467)
+  * feat(audio)!: accept Noctalia spectrum snapshots in effects (#455)
+  * fix(input): match thumb-button binds on BTN_BACK and BTN_FORWARD
+  * docs(keybinds): add media and brightness binds to the example config (#462)
+  * feat(layout): add "client_maximize" column | edges (#383)
+  * style(tests): fix clang-tidy violations in HDR checks
+  * feat(color): support night light while HDR is active
+  * fix(color): advertise configured HDR reference white to native clients
+  * feat(input): add manual shortcut passthrough for focused surfaces
+  * feat(xwayland): announce scale and cursor theme through XSETTINGS
+  * chore(flake): update portal input
+  * chore(flake): update portal input
+  * chore(flake): update portal input
+  * fix(config): start with defaults when the initial config is invalid or missing
+  * fix(umbrielfx): decode SDR content with gamma 2.2 on HDR outputs (#446)
+  * fix(workspace): animate re-tiling a floating window
+  * feat(layout): add layout-toggle-split action for dwindle (#444)
+  * fix(view): keep border focus transitions running on repeated focus (#448)
+  * chore: formatting
+  * chore(flake): update portal input
+  * ci: authenticate maintainer automation as the Noctalia Automation GitHub App
+  * ci(enforcer): use the built-in token so explanation comments stay visible
+  * docs(contributing): describe maintainer triage intake
+  * feat(ci): automate maintainer triage intake
+  * fix(layout): settle strip swipes on fullscreen columns flush with the output
+  * fix(layout): wrap extent cycling when the next preset is out of reach
+  * fix(config): sort layout.extent_presets so cycling steps by size (#440)
+  * perf(log): log usable area and idle inhibition only when they change
+  * fix(log): record wlroots debug output only with UMBRIEL_WLR_DEBUG=1
+  * chore(flake): update flake.lock
+  * chore: formatting
+  * perf(umbrielfx): draw the final blur upsample straight into the frame
+  * perf(overview): give row wallpaper copies their surface's scaled opaque region
+  * fix(umbrielfx): open the whole-pass gpu zone after the begin zone ends
+  * perf: add tracy zones for scene build, kms commit, and overview setup
+  * fix(umbrielfx): print the blur zone's discard threshold as a float
+  * build: add debug info and frame pointers to the tracy build mode
+  * fix(umbrielfx): end the submit gpu zone before the flush and add a whole-pass gpu zone
+  * perf(output): plot present intervals and vblank steps in tracy
+  * perf(umbrielfx): format tracy zone text only while a profiler is connected
+  * Blur effects without separate pass (#423)
+  * feat(ipc): serve outputs over IPC with compositor state and stream them
+  * feat(ipc): report more window, workspace, and layer state, and stream layers
+  * revert: feat(view): attach modal dialogs to their parent (#215)
+  * fix(effects): reveal complete workspace scenes (#424)
+  * style(umbrielfx): format C sources and shaders with clang-format
+  * feat(animation): add live workspace reveal transitions (#420)
+  * fix(capture): advertise 8-bit SDR readback for 10-bit outputs
+  * fix(layer): give on-demand layers the keyboard for their popup grabs
+  * docs(effects): place audio IPC after event stream and use full preset path
+  * feat(effects): accept external audio levels for shaders (#415)
+  * fix(layout): show the drop hint on empty master and dwindle workspaces
+  * fix(layout): accept master layout drops into an empty stack
+  * feat(ipc): add config-replace to relocate config path (#395)
+  * fix(xwayland): refresh native selections on focus return
+  * style(view): format floating maximization code
+  * feat(input): add XKB keyboard model option (#413)
+  * fix(view): center a size-capped maximized float in its box
+  * chore(docs): reworked README and CONTRIBUTING
+  * fix(workspace): hide late-mapped windows after a slide (#409)
+  * feat(view): attach modal dialogs to their parent (#215)
+  * fix(output): commit HDR transitions with rendered frames
+  * fix(input): arrange scrolling layout after gesture focus
+  * fix(input): reconcile hover after touchpad scrolling
+  * fix(tooling): build required targets before linting
+  * workspace-set-layout: allow toggle to cycle a subset of layouts (#397)
+  * fix(render): refresh optimized blur during layer exit
+  * fix(input): preserve focus during layout scrolling
+  * fix(workspaces): place pointer tear-offs on drop output
+  * feat(input): add a confine_pointer window rule (#399)
+  * feat(window-rules): add is_only_window rule including floating windows (#391)
+  * feat(server): add "focus_at_startup" outputs parameter (#390)
+  * feat(input): add `[input.drag_edge_scroll]` config (#401)
+  * feat(input): scroll layouts during window moves (#386)
+  * feat(server): publish XCURSOR_* environment variables (#384)
+  * fix(output): populate HDR metadata from display EDID
+  * fix(output): preserve gamma control across HDR transitions
+  * feat(scratchpad): add scratchpad-window-show-next/previous to show one window at a time (#376)
+  * feat(layer-rules): add `match.at_startup` and `match.layer` (#400)
+  * fix(xwayland): preserve compositor-owned fullscreen
+  * docs: specify trixie-backports in debian installation (#349)
+  * docs(nixos): document installation and binary cache
+  * ci(nix): add cachix caching workflow and branch push (#347)
+  * feat(layout): pull a neighboring window in with window-consume-from-left/right (#373)
+  * fix(server): signal syncobj release points when a surface unmaps
+  * fix(view): respect "prefer_no_csd" for initially floating windows (#379)
+  * feat(effects): add cursor motion history and trail preset (#369)
+  * feat(window-rules): rules match accept an array of patterns (string_or_string_array) (#353)
+  * fix(server): align software buffers so llvmpipe stops crashing on odd sizes (#339)
+  * fix(view): keep a maximized float's border on screen (#359)
+  * fix(xwayland): promote theme cursors at output scale
+  * fix(xwayland): clear active X window after native focus
+  * ci(flake): refresh nixpkgs on glibc updates
+  * chore(flake): update flake.lock
+  * ci(flake): automate weekly input updates
+  * fix(view): stop advertising unsupported minimization
+  * fix(xwayland): treat managed X11 menus and dropdowns as popups. Fix #374
+  * fix(xwayland): hand the seat to every lazily restarted Xwayland
+  * fix(layout): focus a tab group's shown tab after a strip pan (#364)
+  * fix(overview): draw tab bars on overview cards (#365)
+  * fix(cursor): smooth out recorded cursor with hardware cursor on (#315)
+  * build(just): configure tests as auto and enable them per recipe
+  * fix(xwayland): reassert normal state when restoring focus
+  * feat(layout): add tabbed columns to the scrolling and master layouts (#312)
+  * fix(input): restore the active keyboard after IME teardown
+  * fix(dwindle): swap with the on-screen neighbor, not the remembered tile
+  * feat(dwindle)!: move windows into neighboring tiles, add window-move-left/right and directional swaps
+  * feat(dwindle): open new windows toward the pointer  Fix #135
+  * fix(view): open fixed-size fullscreen windows tiled
+  * fix(scratchpad): keep views in scratchpad scene tree after leaving fullscreen (#344)
+  * fix(layout): re-judge the scroll strip after a focused column leaves its workspace (#345)
+  * docs(issues): simplify bug report metadata
+  *  docs(issues): make issue templates more welcoming
+  * fix(window-rules): apply late initial content type rules
+  * refactor(view): split view.cpp into per-concern files
+  * fix(layout): re-judge on-overflow after fullscreen, maximize to edges and client-requested maximize (#342)
+  * fix(render): order capture reads after the render on NVIDIA (#331)
+  * feat(layout): remember scrolling width when switching layouts and when consuming/expelling (#258)
+  * feat(xwayland): replace xwayland-satellite with native wlroots Xwayland
+  * fix(session): preserve workspace for delayed launches
+  * fix(input): scroll layouts during data-device drags
+  * fix(umbrielfx): preserve workspace damage before syncing border lights (#340)
+  * ci: narrow the documentation change type to documentation-only pull requests
+  * feat(output): accept an optional mode on output-create (#335)
+  * fix(scrolling): `center_focused = "on_overflow"` on moves, closes, resizes, gestures and overview (#320)
+  * fix(overview): scale focus ring shaders with window previews (#337)
+  * feat(effects): add pools, runtime actions, and inspection (#336)
+  * ci: require exactly one change type per pull request
+  * docs: move contributor rules into CONTRIBUTING.md
+  * fix(server): detach input device watchers before seat teardown
+  * test(umbrielfx): gate pixel assertions on their reads
+  * test: guard capture pixel assertions after failed reads (#334)
+  * test: copy the TOML iterator proxy before it expires (#333)
+  * fix(output): reconcile lid state across output lifecycles
+  * ci(test): run validation as an unprivileged user
+  * ci(build): use GCC for libc validation
+  * fix(umbrielfx): compare rendered single-pixel colors
+  * ci(build): add glibc and musl validation workflows
+  * fix(process): support descriptor cleanup on musl
+  * fix(nix): allow debug builds with glibc fortify
+  * chore: trim verbose and historical code comments
+  * feat(input): land touchpad swipes on their projected step (#298)
+  * docs(actions): say window-focus reveals a hidden scratchpad
+  * test(harness): cover pinned fullscreen restore
+  * fix(input): send keyboard modifiers to the pointer-focused client
+  * feat(cli): group umbriel --help by what each command does
+  * feat(output): ship output-create and output-destroy for virtual outputs (#323)
+  * fix(umbrielfx): stabilize effect trigonometry after long uptime (#329)
+  * fix(input): map touchscreens to their output so coordinates follow its transform (#319)
+  * fix(view): summon default_scratchpad for late-matched default_focused rules
+  * feat(window-rules): honor default_focused for default_scratchpad windows by summoning scratchpad (#328)
+  * feat(scratchpad): launch an application when toggling an empty scratchpad (#255)
+  * build(nix): pass git version to build
+  * refactor(config): rename registry.h to config_registry.h
+  * refactor(config): split config.cpp by topic and fold single-use headers
+  * refactor(config): report rule rejection through field results instead of shared state
+  * test(config): cover config schema JSON output
+  * feat(cli): add umbriel config schema and move validate under config
+  * refactor(config): declare rules, outputs, keybinds, and workspaces through the registry
+  * refactor(config): declare animation and effects through the registry
+  * refactor(config): declare colors, layout, general, and other plain tables through the registry
+  * refactor(config): declare appearance and input keys through a registry
+  * fix(render): preserve dragged window borders at output edges (#322)
+  * docs(input): drop tablet mapping fallback sentence
+  * feat(input): add [input.touch] output mapping and enable/disable toggle (#318)
+  * feat(input): add client_window_drag option to ignore client move requests
+  * test(screencast): align confirmation check with harness layout
+  * chore(flake): update portal input
+  * feat(screencast): add confirmed dynamic target controls
+  * refactor(harness): group checks into topic directories and fold animation shaders into effects
+  * feat(effects): GLSL effect engine with presets, border light, and drag physics (#321)
+  * fix(input): restore keyboard state after ime deactivation
+  * feat(render) add 10-bit SDR support (#172)
+  * docs(config): add lid output action example
+  * fix(output): add logical output enablement actions
+  * fix(focus): follow scrolling tiles revealed on close
+  * fix(actions): respect follows_focus during workspace swaps
+  * fix(output): avoid auto-enabling unidentified connectors
+  * feat(input): add left handed support for mouse and touchpad (#282)
+  * feat(outputs): add cyclic workspace switching (#267)
+  * chore(flake): update portal input
+  * fix(layout): keep fullscreen when a tiled window arrives on a scrolling workspace
+  * fix(umbrielfx): resolve unset scene primaries as sRGB
+  * feat(layout): new_exits_fullscreen apply when moving a window to the workspace, and add possibility to apply to floating or pinned windows (#249)
+  * feat(input): add tap_button_map option (#301)
+  * fix: preserve fullscreen focus over top-layer panels (#303)
+  * harness: rename workspace name
+  * fix(session): inherit login profile PATH
+  * fix(renderer): defer recovery until lost signal unwinds
+  * feat(window-rules): add outer_border_width override
+  * feat(window-rules): add per-window decoration overrides (#266)
+  * feat(window-rules): add border color window rules (#268)
+  * build(just): let lint take files and keep clang-tidy off -Werror
+  *  build(just): fail debug builds on compiler warnings instead of a clean rebuild in lint
+  * style: satisfy lint/modernize-use-auto in three units
+  * fix(workspace): keep a centered scroll rest across a float focus episode (#309)
+  * fix(overview): raise a card into the floating layer on a live float toggle (#307)
+  * fix(view): keep a resized float fully on screen (#306)
+  * fix(actions): keep seat focus on the pointer's output across a workspace swap (#295)
+  * fix(view): open default_pinned windows floating instead of in the alone state
+  * fix(session): preserve environment.d path
+  * fix(layout): restore focused row after closing columns
+  * fix(input): restore hover focus after leaving pinned windows
+  * chore(flake): update portal input
+  * feat(actions): add silent window moves to workspaces (#273)
+  * fix(view): ignore restored maximize until the opening configure is acknowledged
+  * fix(keybinds): stop the default close bind from repeating
+  * fix(view): remove fullscreen backdrop when client surface is transparent (#297)
+  * fix(lock): wait for secure frames before confirming session lock
+  * fix(view): place a floated tile from its layout slot instead of its drawn position
+  * test(harness): make 205's stale endpoint and 171's move marker observe what they claim
+  * test(harness): assert 170's windows are drawn at their layout boxes after each animation
+  * test(harness): read screenshot pixels as encoded instead of linearizing them
+  * test(harness): give every instance a keyboard before its check runs
+  * test(harness): hold pointer state through the helper instead of timed pauses and sleeps
+  * docs(contributing): document settle, the animation clock, the pixel probe, and the sleep lint for harness checks
+  * test(harness): wait on configure commits in settle, lint fixed sleeps, and drive remaining samples from the clock
+  * test(harness): drive timing checks from a frozen animation clock
+  * refactor(overview): extract preview geometry and replace the 313 screenshot check with a unit test
+  * test(harness): wait with settle instead of fixed sleeps and add check-stress
+  * feat(ipc): add harness-only settle behind test_ipc and speed up harness checks
+  * chore(flake): update portal input
+  * chore(flake): update portal input
+  * fix(ipc): flush pending arranges before listing windows and save floating targets on output loss
+  * fix(input): resync pointer position when content moves under a stationary cursor
+  * chore: formatting
+  * fix(overview): end zoom spring sooner (at pixel rest) and fade shadows and pinned windows
+  * fix(overview): report overview close as it starts so focus returns before reveal
+  * animation: slightly stiffen up focus ring animation default
+  * fix(overview): commit in-flight workspace swipe when opening overview (#277)
+  * fix(umbrielfx): publish the BGRA readback format capture consumers expect (#247)
+  * docs(fx): describe vendored scene helpers in the abi guard comments
+  * fix(overview): keep dropped floating cards at their release point
+  * refactor(view): give each window a frame that owns its shadow
+  * feat(view): add `opaque_fullscreen` option, false makes fullscreen windows respect window rules opacity (#242)
+  * Fix scratchpad focus restore (#284)
+  * feat(animation): soften default windows_move spring
+  * feat(animation): fade windows as a whole with a built-in lifecycle shader
+  * feat(animation): crossfade tiled windows into their redrawn size
+  * feat(animation): open tiled windows alongside their reflow and shrink windows on close
+  * docs: simplify example configuration toml
+  * docs(user): security
+  * docs(user): simplify configuration guides
+  * fix(animation): centre fullscreen openers and animate maximized admissions
+  * fix(session): isolate launched applications in transient scopes
+  * feat(animation): default window, workspace, scratchpad, and border transitions to springs
+  * fix(animation): solve spring curves as real physics, they own their duration
+  * feat(config): default window animations to 200ms/150ms easeout, simpler
+  * fix(overview): hide a card while its window waits for the reveal
+  * fix(overview): keep windows_in on cards admitted while the overview is open
+  * docs(rules): clarify match.title
+  * feat(animation): reveal tiled openers after reflow and hold close snapshots in place
+  * fix(animation): preserve lifecycle shaders through tiled reflow
+  * fix(animation): coordinate tiled close masks with reflow
+  * Revert "fix(animation): layer tiled close snapshots below reflow"
+  * fix(animation): layer tiled close snapshots below reflow
+  * fix(animation): decouple lifecycle effects from layout motion
+  * fix(animation): coordinate tiled lifecycle geometry
+  * fix(input): keep mirrored ime keymaps stable
+  * fix(animation): preserve tiled close lifetime
+  * feat(output): support protocol-driven output disable
+  * Added Guix installation instructions
+  * fix(animation): distinguish built-in window slide
+  * feat(layout): animate tiled windows and close ghosts from one workspace motion
+  * revert(layout): drop all recent animations work that introduced too many regressions
+  * fix(animation): keep consume and expel transitions direct
+  * fix(animation): preserve tiled gaps across interrupted transitions
+  * Add testing for focus stealing, scratchpad
+  * PR feedback
+  * perf(umbrielfx): disable implicit flush (#228)
+  * fix(overview): prevent accelerated spring tails
+  * fix(focus): add regression tests for scratchpad focus
+  * fix(focus): scope scratchpad retention to workspace transitions
+  * fix(focus): keep visible scratchpad focus on workspace switch (#245)
+  * fix(input): refresh hover after client fullscreen exit
+  * fix(scratchpad): inherit parented portal dialogs
+  * fix(overview): eliminate quantized spring tail stalls
+  * fix(output): cover physical edges at fractional scales
+  * feat(layout)!: adopt extent-based sizing vocabulary
+  * feat(config)!: rename layout.scrolling default width to extent
+  * Default Size Refactor (#229)
+  * feat(input): support keyboard shortcuts inhibition
+  * fix(input): refresh hover focus after layout commands
+  * fix(view): preserve hover focus across consecutive closes
+  * fix(overview): stop subpixel spring tails
+  * fix(input): honor follows-focus for ID window focus
+  * Fix docs errors, use setFloating to avoid changing focus
+  * Update docs for window-toggle-floating
+  * run formatter
+  * Missing ActionArgKind
+  * Add arg to toggle-floating action
+  * feat(build): add tracy profiling mode with render path zones
+  * fix(scene): clear outputs with the configured backdrop color
+  * fix(main):wlr_log_init fix, release builds were discording wlroots records
+  * feat(layout): add `new_exits_fullscreen` config (#240)
+  * fix(view): firefox session maximize overriding is_alone + default_maximize window rule (#224)
+  * feat(overview): add axis-aware wheel navigation (#223)
+  * feat(input): add per-axis touchpad scroll factor overrides (#222)
+  * feat(actions): resize from a named edge (#208)
+  * scene: reject empty clips before transforming (#226)
+  * test(harness): speed up 181 animation shader events check
+  * fix(view): restore pinned after fullscreen (#232)
+  * test(session): isolate the login shell registry (#225)
+  * fix(ipc): emit workspaces event when the cursor crosses outputs
+  * fix(view): present and report tiled windows whose geometry lags their configure
+  * fix(layer): focus on-demand layer surfaces when they map Fix #74
+  * docs(actions): keep action summaries identical in the table and in msg help
+  * feat(actions): cycle outputs with next and previous variants
+  * fix(actions): swap workspace layout state through the layout snapshot
+  * fix(actions): preserve row splits when swapping active workspaces
+  * docs(config): document workspace-swap-active-output keybind recipes in example config
+  * feat(actions): add workspace-swap-active-output actions
+  * fix(overview): hide the drop hint immediately on release
+  * fix(build): scope C99 wlroots static compatibility
+  * refactor(input): share the held-button guard across pointer scroll sources
+  * docs(actions): clarify pinned window restoration
+  * fix(animation): preserve border focus transitions
+  * fix(scratchpad): reveal hidden ID focus targets
+  * feat(layout): add center master position with a stack on each side Fix #140
+  * feat(layout): add layout.master.new_becomes_master Fix #174
+  * feat(layout): return directional focus to the last-focused window of the group entered Fix #112
+  * fix(input): keep modifier-only binds alive while an input method is active (#196)
+  * fix(input): clear resize scaling when grabs end + document vesktop min size
+  * fix(view): center a dialog over the size its parent is resizing to
+  * test(harness): stop pinning a dialog to the output's center
+  * test(harness): round-trip a dialog through xdg-foreign
+  * fix(view): place a dialog over its parent's presented box
+  * docs(security): note the xdg-foreign split for sandboxed clients
+  * fix(server): check xdg-foreign creation
+  * fix(view): center a dialog over what shows of its parent
+  * feat(view): center parented floats over their parent
+  * feat(server): support xdg-foreign-unstable-v2
+  * fix(view): float dialogs whose parents are still opening
+  * fix(input): prevent decoration drags from locking pointer input
+  * feat(ipc): report workspace occupancy in workspace listings and events
+  * docs: add Umbriel installation guide for openSUSE distro (#210)
+  * feat(animation): add shader feedback and random seeds
+  * fix(focus): follow replaced tiles under the pointer
+  * feat(overview): add continuous touchpad navigation on both axes (#163)
+  * fix(input): restore a usable seat keyboard after removal
+  * docs(config): replace theming env examples with Wayland backend hints. Fix #201
+  * docs(installation): fix packaging dependency link
+  * fix: insert hint above window when releasing drag in overview
+  * fix(scratchpad): honor default positions for rule-assigned windows
+  * fix(session): use env var instead of argv for login re-entry marker
+  * fix: apply alone window rule before the window opens, prevent flashing at default width
+  * fix(color): preserve sRGB values on SDR outputs
+  * feat(window-rules): add default scratchpad assignment
+  * fix(session): load login profile for native sessions
+  * fix(input): allow hot corners when fullscreen windows lose focus
+  * feat(workspaces): support named workspaces on dynamic outputs
+  * fix(overview): clamp overshooting progress used as opacity
+  * fix(output): fall back when configured mode is unavailable (#188)
+  * feat: add center focused on overflow, rework center_focused setting (#110)
+  * feat: add `match.is_alone` window rule (#187)
+  *  refactor(view): rename the scratchpad border flag to scratchpad membership
+  * Added new window rule match criteria (#194)
+  * chore(umbrielfx): run the renderer GPU check as a tool via just gpu-test
+  * fix(input): stop bind keys and held buttons from stranding client input state Fix #160 Fix #191
+  * feat(window-rules): support named workspace targets
+  * docs(config): link example configuration to GitHub
+  * docs(config): enable essential example keybinds
+  * fix(overview): keep shortcut badges inside clipped cards. Fix #158
+  * feat(config): merge included arrays (#175)
+  * fix(scratchpad): preserve focus across output changes
+  * fix(nix): read version from VERSION file (#184)
+  * style(lint): clang-tidy
+  * feat(workspaces): add per-output workspace axis
+  * feat(VERSION) init (#181)
+  * feat(scratchpad)!: add global named scratchpads
+  * chore(flake): update portal input
+  * chore(flake): update portal input
+  * ci(flake): automate portal input updates
+  * fix(scratchpad): route window actions from seat focus
+  * fix(view): restore tiled size immediately on fullscreen exit
+  * fix(render): always use highp precision in border shaders (#171)
+  * feat(drm): add GPU exclusion policy (#106)
+  * chore(nix): update flake.lock
+  * fix(input): correct scroll_button click-through in docs and warning
+  * docs(contributing): record the config vocabulary convention
+  * feat(input): name the scroll button instead of taking evdev codes
+  * fix: missing comments in docs
+  * feat(input): mouse button scrolling
+  * feat(input): apply touchpad click_method per device with canonical values
+  * fix(input): add click_method in touchpad
+  * feat(ipc): report PID for wayland windows (#166)
+  * fix(umbrielfx): preserve surface frame pacing across capture scenes (#167)
+  * fix(nix): remove config validation (#157)
+  * feat(config): support optional includes (#147)
+  * fix(animation): synchronize shadows with shader-driven windows
+  * fix(workspace): enforce the runtime workspace limit (#150)
+  * feat: add cooldown_ms to the bind table (#129)
+  * fix: add missing includes for libc++ (#152)
+  * test(harness): use current animation settings in fixtures
+  * feat(animation): support custom GLSL shaders across all animation events
+  * fix(input): unpin a dragged window back into the layout it was pinned from
+  * fix(input): keep the drag retarget animation across the client's size ack
+  * fix(layout): stabilize fractional widths with odd gaps
+  * fix(input): follow focused windows across activation and moves
+  * fix(home-manager module): incorrect label on runCommand
+  * fix(hdr): preserve highp precision gate and verify 10-bit readback
+  * fix for unhandeled release keys
+  * ci: use dedicated token for PR enforcement
+  * fix(hdr): propagate GLES3 capabilities to texture and output shaders
+  * docs: installation page init
+  * docs(hdr): document NVIDIA shader precision and readback constraints
+  * fix(hdr): require high-precision PQ decoding and allow supported 10-bit readback
+  * Revert "ci: use app token for PR enforcement"
+  * ci: use app token for PR enforcement
+  * fix(input): retarget window drags by intent instead of mid-drag state changes
+  * docs: add new config to example config and docs
+  * fix: hide insert hint after None check
+  * fix: pin floating window, unpin to floating window
+  * feat: add option for none, floating and pinned
+  * feat: right click while dragging toggle floating
+  * feat(rules): add at_startup matcher (#111)
+  * fix(cli): validate included config files (#141)
+  * fix: allow binds while the overview is closing and animations (#123)
+  * test(harness): move layout arithmetic coverage into the unit tier
+  * perf(harness): run checks in a bounded worker pool with self-reported process groups
+  * feat(workspaces): add per-output min_workspaces floor for dynamic outputs
+  * build(just): collapse all the harness recipes into just check
+  * test(harness): use the current backdrop key in the offset rounding check
+  * fix: don't change workspace focus on session unlock (#116)
+  * fix(view): uniform rounding rule for main surface and subsurfaces (#109)
+  * fix(cursor): follow moved windows across workspaces
+  * fix: add animations to floating windows resize (#102)
+  * chore(nix): update flake.lock
+  * fix(view): preserve transient dialog stacking
+  * docs(contributing): expand the AddressSanitizer workflow and share asan options across recipes
+  * fix(layout): exit obscuring fullscreen before toggling hidden focus
+  * fix(layout): resize past neighbor minimum (#96)
+  * feat(cli): add JSON "output" listing
+  * fix: struts breaking scrolling gaps of fullscreen and maximize to edges columns (#91)
+  * fix: allow empty regex match in window rules (#65)
+  * feat(overview): navigate cards before workspace rows on arrow keys
+  * ci: shorten umbrielfx test names
+  * fix(umbrielfx): keep temporary blur data local
+  * test: fix lint warnings
+  * fix(ci): require pull request motivation
+  * check for dbus-run-session command
+  * fix(ci): grant draft conversion permissions
+  * fix(ci): report pull request template gaps without closing
+  * fix(scrolling): honor default size width
+  * ci: enforce pull request template compliance
+  * fix(overview): preserve vertical window focus actions
+  * fix(overview): size shortcut badges as square with better corners
+  * docs(startup): add info about log location
+  * docs(config): improve example configuration
+  * fix(overview): mirror the whole desktop stack into workspace previews
+  * start-umbriel: dbus-run-session if needed
+  * refactor(config)!: move every color into [colors] with border and overview sub-tables
+  * feat(overview): mark only the live action target with the focused border
+  * fix(config): adopt newly created user configuration
+  * build(nix): disable building tests in the package
+  * docs(config): mention /usr/local/share when installed manually
+  * docs(keybinds): add default window-focus-xxxx bindings
+  * feat(keybinds): close windows with Mod+Q
+  * fix(input): refresh hover focus after scene changes
+  * fix(input): defer unkeymapped virtual keyboards
+  * fix(clipboard): support legacy data-control clients
+  * perf(umbrielfx): share HDR buffers and cache output LUTs
+  * feat(scene): sexier config diagnostics with severity cues
+  * feat(xwayland): warn when satellite is unavailable
+  * fix(blur): honor blur_optimized rules when global optimized blur is off
+  * perf(umbrielfx): allocate stencil and effect buffers on first use
+  * refactor(core): isolate git revision in build_info to limit rebuild scope
+  * build(meson): gate test targets behind a tests feature option
+  * fix(umbrielfx): remove duplicate ABI probe define
+  * feat(ipc): emit submap subscription events
+  * feat(layout): support per-output scrolling widths
+  * feat(overview): route navigation through shared actions
+  * fix(renderer): require highp for PQ output
+  * chore(docs): scene-helper-ownership
+  * fix(fx): vendor wlroots' scene helpers so umbrielfx allocates every node
+  * test(fx): drop scenefx naming from test env var and include guards
+  * docs(umbriel): adjust wording
+  * fix(fx): keep scene structs a strict prefix extension of wlroots
+  * refactor(fx): namespace umbrielfx headers and hide the internal ones
+  * build(fx): vendor scenefx as umbrielfx and drop the submodule
+  * feat(overview): pan scrolling rows with bare middle drag
+  * feat(navigation): drag navigation for overview
+  * feat(actions)!: summarize and group every action, rename master count actions
+  * fix(view): animate floating maximize transitions
+  * fix(security): reject malformed rules and fix grants per connection
+  * feat(security): add per-app protocol grants via security_context_rule
+  * fix(server): honor client-side decoration preference
+  * test(harness): report completion messages for silent checks
+  * feat(ipc): add a workspaces event family and a subscribe CLI
+  * docs(github): add issue templates and a scope statement
+  * fix(layout): share one preset-cycling rule and give floats an exact fraction basis
+  * fix(scrolling): resize a lone column row from its bottom edge
+  * fix(config): report unknown keys in the include section
+  * fix(overview): hide pinned windows while open
+  * fix(overview): dismiss scratchpads without flicker
+  * fix(overview): hide scratchpads when opening
+  * Add mouse drag navigation for scrolling layouts (#58)
+  * fix(config): reload includes through symlinked directories
+  * feat(input): add disable_on_external_mouse for touchpad (#64)
+  * feat: add switch events for laptop lid close and open (#63)
+  * feat(output): name outputs by make, model and serial (#55)
+  * feat(config): float browser picture in picture windows
+  * feat(layout): add configurable workspace struts
+  * fix(activation): preserve focus policy across remaps
+  * chore(sync-docs): erase all h1
+  * docs: cleanup
+  * doc(rules): some more renaming
+  * docs: improve sync scvripts and fix links
+  * docs(rules): rewriting windows rules and splitting layer rules
+  * feat(rules): add named scrolling columns (#57)
+  * feat(scene): emphasize modal panels with borders
+  * fix(theme): make default background opaque (cheatsheet & exit dialog)
+  * fix(cheatsheet): align actions after Unicode chords
+  * fix(cli): print keyboard layout listing
+  * fix(layout): use visual neighbors for dwindle horizontal swaps
+  * docs(user): restructure user documentation
+  * docs: cleanup
+  * docs: rename
+  * Revise README.md for updated documentation links
+  * fix(blur): clamp multilevel sampling at output edges
+  * Apply natural_scroll setting to other touchpad gestures (#62)
+  * feat: add workspace-focus-last bind (#61)
+  * feat(input): add track_layout for per-surface keyboard layouts (#56)
+  * fix(input): hold every keyboard on one XKB group (#54)
+  * refactor(view): keep the untouched axis via floatingSize on rule settle
+  * refactor(view): share one usable-area resolver for opening windows
+  * fix(view): restore a maximized float to its pre-fullscreen box
+  * fix(actions): maximize floating windows with window-toggle-maximize
+  * feat(actions): keyboard width/height resize and cycle for floating windows (#60)
+  * feat(security): support restricted Wayland contexts
+  * feat(rules): default_width/default_height fractions for floating windows (#59)
+  * fix(activation): preserve launch focus across window remaps
+  * chore(lint): remove redundant content-type conversion
+  * fix(actions): respect master column projection
+  * fix(actions): reject column-center outside scrolling
+  * fix(rules): exclude transient dialogs from default maximize
+  * feat(actions): add directional window consume commands
+  * feat: add center_focused config in layout.scrolling (#49)
+  * feat(layout): configure master stack insertion order
+  * feat(rules): match XDG toplevel tags
+  * test(rules): cover content type matching and updates
+  * feat(rules): match standardized surface content types
+  * feat(actions): add window height, focus-last, and consume-or-expel actions
+  * fix(core): resolve memory safety defects, listener leaks, and render-loop allocations (#52)
+  * fix(window-rules): maximize or fullcreen a window before rendering it (#45)
+  * feat(master): add more "master" layout controls
+  * feat(scrolling): add expand_single_column for lone column viewport fill (#48)
+  * docs(appearance): explain optimized blur x-ray behavior
+  * feat: add empty_above config that adds an empty workspace at the start (#40)
+  * fix(capture): update SceneFX node ABI
+  * fix(server): preserve keybind snapshot without lint warning
+  * feat(input): add scroll_factor for touchpad (#51)
+  * chore(nix): update flake.lock
+  * fix(lint): fix overview and registry lint warns
+  * feat(keybinds): add optional submap transitions
+  * fix(workspace): insert floating window next to last focused tiled window (#42)
+  * fix(lockscreen): suppress input-method key grab while locked
+  * fix(scenefx): quarantine the sample clamp to fractionally cropped draws
+  * fix(scene): clamp texture sampling to the texels a cropped surface owns
+  * chore: gitignore
+  * chore: gitignore
+  * revert scenefx change
+  * revert scenefx change
+  * Revert "fix(scene): clamp texture sampling to the texels a cropped surface owns"
+  * feat(logging): include version and commit in startup log
+  * fix(output): reset scale when configuration is removed
+  * feat(input): make cursor follow focus navigation
+  * feat(input): disable_while_typing (#46)
+  * fix(input): resolve keybinds across keyboard layouts
+  * perf(layout): make scrolling arrange() and view registry rotation linear (#50)
+  * chore(nix): update flake.lock
+  * fix(dpms): ignore triggering input continuations
+  * fix(view): keep fullscreen windows opaque
+  * fix(overview): retain badge and avoid shuffling
+  * feat(overview): add shortcut badges to card, opt-out
+  * feat(nix): initialize formatter (#37)
+  * fix(scene): clamp texture sampling to the texels a cropped surface owns
+  * fix(dwindle): split the focused window and reflow splits like classic dwindle
+  * chore(docs): sync-docs now copies the example toml conf.
+  * fix(session): propagate configured environment
+  * fix(appearance): interpret corner radius at outer edge
+  * fix(render): brings back potential zero radius outer corner
+  * feat(ipc): expose submap state
+  * feat(ipc): expose workspace layout state
+  * feat(actions): add whole-column workspace moves
+  * feat(output): add per-output direct scanout policy
+  * fix(render): draw multiband borders in one pass
+  * Add Star History section to README
+  * fix(output): restore foreign-toplevel membership after loss
+  * chore(lint): resolve clang-tidy warnings
+  * fix(output): preserve workspace state across output loss
+  * fix(scratchpad): backdrop dim/blur stuck after restoring the last window
+  * fix(build): update SceneFX linker fix
+  * fix(build): link bundled SceneFX archive whole
+  * feat(cli): expose build revision in version output
+  * docs: simplify actions table so it's easier to parse
+  * docs(umbriel): clarify animation event settings
+  * feat(animation): add overview controls and tune defaults
+  * refactor(animation): rename generic fade category to layers
+  * feat(layout): add master-stack layout mode
+  * refactor(color): cache OkLab animation endpoints and cleanup dead color helpers
+  * feat: per-event animation system + animated scratchpad (#32)
+  * fix: scrolling gaps around fullscreen and maximized-to-edges columns (#29)
+  * feat: add binds to focus and move to first and last column (#39)
+  * fix(input): warp cursor for switcher focus
+  * docs(user): minor edit to test new deploy script
+  * docs(user): split long reference pages and preserve tearing docs
+  * fix(input): keep window grabs bound to initiating button
+  * feat(output): add tearing support
+  * test(actions): cover output fallback rejection paths
+  * fix(focus): restore previous focus when a floating window closes (#34)
+  * add allow_when_locked option to the bind table (#33)
+  * fix: insert hint above windows when releasing drag (#35)
+  * feat(nix): wire the portal into the NixOS module and some other module improvements (#36)
+  * fix(overview): preserve HDR surface color metadata
+  * fix(workspace): resolve unique numeric names globally
+  * fix: preserve column maximize across fullscreen / maximize-to-edges (#19)
+  * fix(view): preserve pinned geometry across output loss
+  * fix(view): detach pinned views from destroyed outputs
+  * fix(view): preserve pinned scenes across output loss
+  * feat: port the 3-finger view scroll behavior from niri (#24)
+  * fix(output): support Wine HDR metadata in automatic mode
+  * feat(server): support Windows BT.2100 color descriptions
+  * feat(actions): add output-boundary traversal for window focus and move (#18)
+  * feat(actions): center the focused scrolling column (#17)
+  * fix: honor deactivated unfullscreen when activation follows (#16)
+  * feat(actions): add cross-workspace vertical focus and move variants (#11)
+  * fix(build): support wayland-protocols 1.47 without the bt2100 request
+  * fix(scratchpad): initialize displaced output state
+  * Fix window size reset when moving windows between workspaces (#8)
+  * test(harness): cover outputs being destroyed and recreated
+  * feat(output): create and destroy headless outputs over IPC
+  * fix(scratchpad): return windows to the output they were parked on
+  * docs(outputs): note that windows return when an output comes back
+  * fix(output): restore windows when every output goes away at once
+  * fix(overview): rehome cards across outputs
+  * fix(output): stop frame retries from starving shutdown
+  * fix(overview): preserve scrolling drop targets in overview margins
+  * fix(input): defer cursor hiding during button grabs
+  * fix(input): preserve popup grabs on activation clicks
+  * feat: add default_maximize_to_edges window rule (#4)
+  * refactor(layout): share one resize edge picker across all layouts
+  * feat(input): add touchpad acceleration and sensitivity (#20)
+  * feat: add window-toggle-scratchpad action
+  * fix: use same logic as scrolling for floating resize edges (#21)
+  * chore(comments)
+  * Add a bind to switch focus between floating and tiling. (#9)
+  * feat: add drag_opacity config (#30)
+  * feat(media-volume): add media and volume keybinds with configurable volume steps (#23)
+  * feat(overview): blur wallpaper behind workspace filmstrip
+  * fix(input): honor pointer lock cursor hints on teardown
+  * fix(view): suppress chrome for pending fullscreen maps
+  * fix(view): honor initial fullscreen requests
+  * fix(dwindle): move windows by screen direction
+  * fix(view): stabilize opacity and transient focus
+  * fix(layout): use spatial focus navigation in dwindle
+  * fix(config): preserve half-width scrolling default
+  * feat(layout): let clients choose initial scrolling width
+  * chore(scenefx): sync upstream changes after 0.5
+  * test(harness): exercise Dwindle close focus
+  * fix(blur): update SceneFX damage compensation
+  * chore(scenefx): update submodule revision
+  * fix(input): preserve device acceleration defaults
+  * fix(blur): separate window opacity from blur alpha
+  * fix(focus): preserve Dwindle focus order when closing windows
+  * fix: add just uninstall
+  * docs(config): clarify numlock_toggle applies on keyboard connect
+  * fix(input): apply numlock only when a keyboard connects
+  * (docs)update configuration.md and config.toml
+  * fix(input): notify clients of initial numlock state
+  * feat(input): enable numlock on startup
+  * add dwindle test
+  * add default keybind
+  * docs(keybinds): add window-cycle-width-back action
+  * feat(keybinds): add window-cycle-width-back action
+  * fix: always keep an empty workspace at the end in dynamic
+  * fix: add actions to cheatsheet group
+  * feat: allow moving from the trailing workspace but not to it
+  * fix: prevent moving empty trailing workspace with dynamic workspaces
+  * docs: document `workspace-move-down` and `workspace-move-up` binds
+  * feat: add workspace-move-down and up binds
+  * fix: place dragTree below dragIconTree
+  * fix: pinned windows over fullscreen window while dragging
+
+-------------------------------------------------------------------
+Wed Dec  9 03:20:54 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Initial commit 
