@@ -39,6 +39,8 @@ BuildRequires:  doxygen
 BuildRequires:  gcc-c++
 BuildRequires:  glib2-devel >= 2.76
 BuildRequires:  groff-full
+# Break a cycle
+#!BuildIgnore: psutils
 BuildRequires:  hunspell-devel
 BuildRequires:  libvoikko-devel
 BuildRequires:  vala

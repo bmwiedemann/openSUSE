@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 12:29:09 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Explicitly block psutils from the dep tree to break a cycle: groff-full
+  requires it for many operations, but none that matter to enchant.
+
+-------------------------------------------------------------------
 Thu Oct 29 11:51:27 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Move documentation from library package (where it violates SLPP) to the -data
