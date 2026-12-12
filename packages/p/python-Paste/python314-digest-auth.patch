@@ -1,0 +1,20 @@
+--- a/paste/httpheaders.py
++++ b/paste/httpheaders.py
+@@ -137,7 +137,7 @@
+ import mimetypes
+ from time import time as now
+ from email.utils import formatdate, parsedate_tz, mktime_tz
+-from urllib.request import AbstractDigestAuthHandler, parse_keqv_list, parse_http_list
++from urllib.request import HTTPDigestAuthHandler, parse_keqv_list, parse_http_list
+ 
+ from .httpexceptions import HTTPBadRequest
+ 
+@@ -1004,7 +1004,7 @@
+         path = path or "/"
+         (_, realm) = challenge.split('realm="')
+         (realm, _) = realm.split('"', 1)
+-        auth = AbstractDigestAuthHandler()
++        auth = HTTPDigestAuthHandler()
+         auth.add_password(realm, path, username, password)
+         (token, challenge) = challenge.split(' ', 1)
+         chal = parse_keqv_list(parse_http_list(challenge))

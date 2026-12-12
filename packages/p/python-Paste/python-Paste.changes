@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 10:49:28 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Add python314-digest-auth.patch to use HTTPDigestAuthHandler
+  * AbstractDigestAuthHandler lacks auth_header on Python 3.14
+
+-------------------------------------------------------------------
 Fri Oct  2 05:21:19 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Replace paste-pr105-partial-pkg_resources-remove.patch with a more

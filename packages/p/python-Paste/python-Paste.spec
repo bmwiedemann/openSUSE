@@ -27,6 +27,8 @@ Source:         https://files.pythonhosted.org/packages/source/p/paste/paste-%{v
 Patch0:         test_modified-fixup.patch
 # PATCH-FIX-UPSTREAM gh#pasteorg/paste#108
 Patch1:         no-more-pkg-resources.patch
+# PATCH-FIX-OPENSUSE python314-digest-auth.patch -- AbstractDigestAuthHandler lacks auth_header on Python 3.14
+Patch2:         python314-digest-auth.patch
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module setuptools}

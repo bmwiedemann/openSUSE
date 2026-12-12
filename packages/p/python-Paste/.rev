@@ -448,4 +448,12 @@
   complete upstream patch, no-more-pkg-resources.patch</comment>
     <requestid>1382001</requestid>
   </revision>
+  <revision rev="46" vrev="6">
+    <srcmd5>fe0835ebc121172195e2daf5ed413f22</srcmd5>
+    <version>3.10.1</version>
+    <time>1797094328</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1405206</requestid>
+  </revision>
 </revisionlist>
