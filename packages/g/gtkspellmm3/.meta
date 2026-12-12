@@ -1,0 +1,9 @@
+<package name="gtkspellmm3" project="openSUSE:Factory">
+  <title>C++ bindings for GtkSpell</title>
+  <description>GtkSpell provides word-processor-style highlighting and replacement of
+misspelled words in a GtkTextView widget as you type. Right-clicking a
+misspelled word pops up a menu of suggested replacements.
+
+This package contains the C++ bindings for GtkSpell 3.</description>
+  <url>https://github.com/manisandro/gtkspellmm</url>
+</package>
