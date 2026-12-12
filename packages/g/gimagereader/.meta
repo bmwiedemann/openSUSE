@@ -1,0 +1,8 @@
+<package name="gimagereader" project="openSUSE:Factory">
+  <title>A front-end to tesseract-ocr</title>
+  <description>gImageReader is a simple front-end to tesseract, with automatic page layout
+detection, manually adjustable recognition regions, import from images,
+scanning devices, the clipboard and screenshots, support for multipage PDF
+documents, hOCR export, and built-in spellchecking.</description>
+  <url>https://github.com/manisandro/gimagereader</url>
+</package>
