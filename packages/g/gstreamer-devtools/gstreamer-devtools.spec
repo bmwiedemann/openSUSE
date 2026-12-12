@@ -22,7 +22,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           gstreamer-devtools
-Version:        1.28.9
+Version:        1.28.10
 Release:        0
 Summary:        Development and debugging tools for GStreamer
 License:        LGPL-2.1-or-later
@@ -30,6 +30,7 @@ Group:          Productivity/Multimedia/Other
 URL:            https://gstreamer.freedesktop.org
 Source:         %{_name}-%{version}.tar.xz
 Source2:        vendor.tar.xz
+Source3:        gstreamer-devtools-tests-run
 # PATCH-FIX-UPSTREAM gst-devtools-fix-hicolor-dir.patch -- Install icon file in correct folder
 Patch0:         gst-devtools-fix-hicolor-dir.patch
 
@@ -102,6 +103,26 @@ report it to the user so he knows how things are supposed to work
 inside a GstPipeline. In the end, fixing issues found by the tool will
 ensure that all elements behave all together in the expected way.
 
+%package tests
+Summary:        Upstream testsuite for the GStreamer development tools
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       diffutils
+Requires:       grep
+Requires:       gstreamer
+Requires:       gstreamer-plugins-bad
+Requires:       gstreamer-plugins-base
+Requires:       python3-base
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+The GstValidate launcher testsuite shipped with GStreamer. It runs the
+installed gst-validate tool on a set of pipelines and checks the
+reported issues and actions. Run
+%{_libexecdir}/gstreamer-devtools-tests/run to test the installed
+tools.
+
 %prep
 %autosetup -n %{_name}-%{version} -a2 -p1
 # unglock cargo
@@ -120,6 +141,17 @@ sed -i -e '1{s,^#!/usr/bin/env python3,#!%{_bindir}/python3,}' debug-viewer/gst-
 %meson_install
 %python3_fix_shebang
 %fdupes -s %{buildroot}/%{_prefix}
+
+# Install the GstValidate launcher testsuite and its runner.
+tests_src=%{_builddir}/%{_name}-%{version}/validate/tests/launcher_tests
+[ -d "$tests_src" ] || { echo "missing testsuite: $tests_src" >&2; exit 1; }
+install -d %{buildroot}%{_datadir}/gstreamer-devtools-tests
+cp -a "$tests_src" %{buildroot}%{_datadir}/gstreamer-devtools-tests/
+rm -f %{buildroot}%{_datadir}/gstreamer-devtools-tests/launcher_tests/meson.build
+install -D -m 0755 %{SOURCE3} %{buildroot}%{_libexecdir}/gstreamer-devtools-tests/run
+runner=%{buildroot}%{_libexecdir}/gstreamer-devtools-tests/run
+grep -q '@TESTSDIR@' "$runner" || { echo "@TESTSDIR@ not in $runner" >&2; exit 1; }
+sed -i 's|@TESTSDIR@|%{_datadir}/gstreamer-devtools-tests/launcher_tests|' "$runner"
 
 %ldconfig_scriptlets -n libgstvalidate-1_0-0
 
@@ -167,5 +199,9 @@ sed -i -e '1{s,^#!/usr/bin/env python3,#!%{_bindir}/python3,}' debug-viewer/gst-
 %{_libdir}/pkgconfig/gstreamer-validate-1.0.pc
 %{_libdir}/libgstvalidate-1.0.so
 %{_libdir}/libgstvalidate-default-overrides-1.0.so
+
+%files tests
+%{_libexecdir}/gstreamer-devtools-tests
+%{_datadir}/gstreamer-devtools-tests
 
 %changelog

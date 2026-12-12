@@ -1,0 +1,90 @@
+#!/bin/sh
+# Run the GstValidate launcher testsuite against the installed tools.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+testsdir="@TESTSDIR@"
+
+fail_run() {
+    echo "$1" >&2
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+}
+
+[ -d "$testsdir" ] || fail_run "missing tests directory: $testsdir"
+command -v gst-validate-launcher >/dev/null 2>&1 || \
+    fail_run "gst-validate-launcher not found in PATH"
+command -v gst-validate-1.0 >/dev/null 2>&1 || \
+    fail_run "gst-validate-1.0 not found in PATH"
+
+# Fail loudly if an expected test file was dropped from the package.
+expected="appsink_forward check_set_prop_never_called_error \
+check_set_props_and_time_props foreach foreach_array foreach_deep \
+foreach_repeat multipipe not_negotiated.accept_caps_failure overrides \
+run_command_with_envvars simple_interlaced_action simple_repeat"
+missing=0
+for t in $expected; do
+    if [ ! -f "$testsdir/$t.validatetest" ]; then
+        echo "missing expected test: $testsdir/$t.validatetest" >&2
+        missing=$((missing + 1))
+    fi
+done
+[ "$missing" -eq 0 ] || fail_run "expected tests are missing from the package"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT INT TERM
+
+export LC_ALL=C.UTF-8
+export GSETTINGS_BACKEND=memory
+export GST_REGISTRY="$tmp/registry.bin"
+
+log="$tmp/launcher.log"
+xml="$tmp/results.xml"
+gst-validate-launcher -n -j 1 \
+    -M "$tmp/main" -o "$tmp/out" -l "$tmp/logs" \
+    --xunit-file "$xml" \
+    "$testsdir/test_validate.py" >"$log" 2>&1
+rc=$?
+
+pass=$(sed -n 's/^ *Passed: \([0-9][0-9]*\)$/\1/p' "$log" | tail -n 1)
+fail=$(sed -n 's/^ *Failed: \([0-9][0-9]*\)$/\1/p' "$log" | tail -n 1)
+skip=$(sed -n 's/^ *Skipped: \([0-9][0-9]*\)$/\1/p' "$log" | tail -n 1)
+: "${pass:=0}"
+: "${fail:=0}"
+: "${skip:=0}"
+
+# Name every skipped or failed test, as the runner contract requires.
+if [ -f "$xml" ]; then
+    python3 - "$xml" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+
+for case in ET.parse(sys.argv[1]).getroot().iter('testcase'):
+    failure = case.find('failure')
+    if failure is None:
+        continue
+    name = case.get('name', 'unknown')
+    kind = (failure.get('type') or 'failure').lower()
+    reason = (failure.get('message') or '').strip()
+    if kind == 'skipped':
+        print('skip %s (%s)' % (name, reason or 'skipped by the testsuite'))
+    else:
+        print('FAIL %s (%s)' % (name, reason or kind))
+PY
+fi
+
+if [ "$rc" -ne 0 ] || [ "$fail" -ne 0 ] || [ "$pass" -eq 0 ]; then
+    echo "gst-validate-launcher exited $rc" >&2
+    sed 's/^/    /' "$log" >&2
+    find "$tmp/logs" -type f -name '*.md' | sort | while read -r f; do
+        echo "    --- $f ---" >&2
+        sed 's/^/    /' "$f" >&2
+    done
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+if [ "$rc" -ne 0 ] || [ "$fail" -ne 0 ] || [ "$pass" -eq 0 ]; then
+    exit 1
+fi
+exit 0
