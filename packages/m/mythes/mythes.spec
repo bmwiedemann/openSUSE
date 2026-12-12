@@ -70,6 +70,14 @@ make DESTDIR=%{buildroot} install %{?_smp_mflags}
 
 find %{buildroot} -type f -name "*.la" -delete -print
 
+%check
+%if 0%{?suse_version} >= 1600
+%make_build check
+# Fedora runs the example program on both supplied data sets.
+./example th_en_US_new.idx th_en_US_new.dat checkme.lst
+./example morph.idx morph.dat morph.lst morph.aff morph.dic
+%endif
+
 %post -n %{libname} -p /sbin/ldconfig
 
 %postun -n %{libname} -p /sbin/ldconfig
