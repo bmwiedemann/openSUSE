@@ -1,7 +1,7 @@
 #
 # spec file for package libpagemaker
 #
-# Copyright (c) 2018 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -12,19 +12,19 @@
 # license that conforms to the Open Source Definition (Version 1.9)
 # published by the Open Source Initiative.
 
-# Please submit bugfixes or comments via http://bugs.opensuse.org/
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
 
 %define libname libpagemaker-0_0-0
 Name:           libpagemaker
-Version:        0.0.4
+Version:        0.0.5
 Release:        0
 Summary:        A library to import Adobe PageMaker documents
 License:        MPL-2.0
 Group:          Productivity/Publishing/Word
-Url:            http://wiki.documentfoundation.org/DLP/Libraries/libpagemaker
-Source0:        http://dev-www.libreoffice.org/src/%{name}/%{name}-%{version}.tar.xz
+URL:            https://wiki.documentfoundation.org/DLP/Libraries/libpagemaker
+Source0:        https://dev-www.libreoffice.org/src/%{name}/%{name}-%{version}.tar.xz
 BuildRequires:  doxygen
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
@@ -83,7 +83,7 @@ Tools to transform Adobe PageMaker documents into other formats.
 Currently supported: SVG, raw.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 export CXXFLAGS="%{optflags} -fvisibility-inlines-hidden"
@@ -92,7 +92,7 @@ export CXXFLAGS="%{optflags} -fvisibility-inlines-hidden"
     --disable-werror \
     --disable-static \
     --docdir=%{_docdir}/%{name}
-make %{?_smp_mflags}
+%make_build
 
 %install
 %make_install
@@ -103,11 +103,11 @@ cp -p AUTHORS COPYING ChangeLog %{buildroot}%{_docdir}/%{name}
 
 %fdupes -s %{buildroot}
 
-%post -n %{libname} -p /sbin/ldconfig
-%postun -n %{libname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{libname}
 
 %files -n %{libname}
-%doc NEWS COPYING ChangeLog
+%license COPYING
+%doc NEWS ChangeLog
 %{_libdir}/*.so.*
 
 %files devel
@@ -120,7 +120,7 @@ cp -p AUTHORS COPYING ChangeLog %{buildroot}%{_docdir}/%{name}
 %doc %{_docdir}/%{name}/html
 
 %files tools
-%{_bindir}/*
+%{_bindir}/pmd2*
 %doc %dir %{_docdir}/%{name}
 %doc %{_docdir}/%{name}/[A-Z]*
 

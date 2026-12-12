@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec  8 16:43:30 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Version update to 0.0.5:
+  * Fix various problems when reading broken files, found with
+    the help of oss-fuzz and Coverity.
+  * Limit the memory and time used when reading some files.
+  * Fix build with newer compilers.
+
+-------------------------------------------------------------------
 Tue Jan  9 00:09:37 UTC 2018 - jengelh@inai.de
 
 - Cure linguistic problem in descriptions.
