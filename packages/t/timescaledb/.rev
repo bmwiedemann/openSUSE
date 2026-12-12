@@ -1159,4 +1159,12 @@ Binary file timescaledb-2.30.2.tar.gz (revision 58) deleted</comment>
       database owner is not a superuser</comment>
     <requestid>1402128</requestid>
   </revision>
+  <revision rev="62" vrev="1">
+    <srcmd5>e4e82adbc5cd644ca1abaa191bc40eeb</srcmd5>
+    <version>2.32.3</version>
+    <time>1797094677</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 2.32.3</comment>
+    <requestid>1405040</requestid>
+  </revision>
 </revisionlist>

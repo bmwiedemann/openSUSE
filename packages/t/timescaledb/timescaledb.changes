@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Thu Dec 10 21:15:19 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 2.32.3
+  Please note: When updating your database, you should connect
+  using psql with the -X flag to prevent any .psqlrc commands from
+  accidentally triggering the load of a previous TimescaleDB
+  version.
+
+  This release contains bug fixes since the 2.32.2 release. We
+  recommend that you upgrade at the next available opportunity.
+
+  Bugfixes
+  - #10909 Fix the "extParam set of initplan is empty" error for
+    nested uncorrelated subqueries over a hypertable
+  - #10944 Error "failed to evaluate runtime constant in vectorized
+    filter" on some queries using the columnar query execution
+    pipeline
+  - #11222 Check ownership before locking and dropping chunks in
+    DROP TABLE
+  - #11222 Check ownership before locking relations in
+    attach_chunk, detach_chunk and merge_chunks
+  - #11222 Check privileges before locking tables in TRUNCATE
+  - #11222 Check privileges on the source hypertable before locking
+    it in continuous aggregate DDL
+  - #11225 Do not close an unrelated file descriptor when a
+    telemetry connection fails
+  - #11225 Keep the function telemetry table within its reserved
+    shared memory
+  - #11261 Duplicate rows from time_bucket_gapfill with a
+    nondeterministic collation on a GROUP BY column
+  - #11283 Fix wrong table name in the permission error from
+    cagg_validate_query
+  - #11292 Users should be able to query compression settings for
+    columnstore objects from schemas they have USAGE on
+  - #10978 Check for invalid bucket count in histogram()
+
+-------------------------------------------------------------------
 Tue Dec  1 20:17:38 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 2.32.2
