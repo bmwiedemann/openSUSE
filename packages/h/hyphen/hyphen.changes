@@ -1,4 +1,31 @@
 -------------------------------------------------------------------
+Wed Dec  9 11:06:56 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to version 2.8.10:
+  * Provide pkg-config file hyphen.pc (gh#hunspell/hyphen#29).
+  * Build hyph_en_US.dic from Gerard Kuiken's ushyphmax.tex, with
+    local corrections for nihilism and democrat
+    (gh#hunspell/hyphen#25).
+  * substrings.pl keeps the first rule after comments
+    (hunspell #217) and rejects patterns with two hyphenation
+    values in a row.
+  * Correct two replacement starts in tests/conv.pat
+    (gh#hunspell/hyphen#1).
+  * hnj_hyphen_hyphenate2 and hnj_hyphen_hyphenate3 fail for an
+    empty word.
+  * Memory-safety fixes for malformed dictionaries and
+    adversarial word input in replacement and compound paths.
+  * Hyphenation fixes in compound and replacement paths.
+  * A NOHYPHEN entry at line end applies in dictionaries with
+    CRLF line ends.
+  * Internal hyphen.c helpers are no longer exported from the
+    shared library.
+  * Building from tarball uses shipped hyph_en_US.dic and no
+    longer requires perl.
+- Ship %{_libdir}/pkgconfig/hyphen.pc in devel package.
+- Run test suite in %check.
+
+-------------------------------------------------------------------
 Tue Jun  2 10:18:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - Update to version 2.8.9

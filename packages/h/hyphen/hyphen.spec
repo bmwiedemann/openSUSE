@@ -18,7 +18,7 @@
 
 %define libname libhyphen0
 Name:           hyphen
-Version:        2.8.9
+Version:        2.8.10
 Release:        0
 Summary:        A text hyphenation library
 License:        GPL-2.0-or-later OR LGPL-2.0-or-later OR MPL-1.1+
@@ -29,7 +29,6 @@ Source1:        baselibs.conf
 BuildRequires:  gcc-c++
 BuildRequires:  hunspell-devel
 BuildRequires:  pkgconfig
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 
 %description
 Hyphen is a library for high quality hyphenation and justification.
@@ -52,38 +51,38 @@ Hyphen is a library for high quality hyphenation and justification.
 This package contains the %{name} development files.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 %configure \
 	--disable-static
-make %{?_smp_mflags} V=1
+%make_build V=1
+
+%check
+%make_build check
 
 %install
-make DESTDIR=%{buildroot} install %{?_smp_mflags}
+%make_install
 
 find %{buildroot} -type f -name "*.la" -delete -print
 
 # Provided by myspell-dicts package
 rm %{buildroot}%{_datadir}/hyphen/hyph_en_US.dic
 
-%post -n %{libname} -p /sbin/ldconfig
-
-%postun -n %{libname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{libname}
 
 %files
-%defattr(-,root,root,-)
+%license COPYING COPYING.LGPL COPYING.MPL
 %doc AUTHORS ChangeLog README README.hyphen README.nonstandard TODO
 %dir %{_datadir}/hyphen
 
 %files -n %{libname}
-%defattr(-,root,root)
 %{_libdir}/*.so.*
 
 %files devel
-%defattr(-,root,root)
 %{_libdir}/*.so
 %{_includedir}/%{name}*
 %{_bindir}/substrings.pl
+%{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
