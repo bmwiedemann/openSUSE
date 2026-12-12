@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 10 19:24:46 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.12.5
+  * Encode slashes in the provisioning URI label (#215).
+
+-------------------------------------------------------------------
 Thu Dec  3 07:53:51 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2.12.4
