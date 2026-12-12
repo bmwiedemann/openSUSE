@@ -38,16 +38,9 @@
 
 %global upstreamname rocthrust
 
-%bcond_with preview
-%if %{with preview}
 %global rocm_release 7.14
-%global rocm_patch 0
-%global pkg_src therock-%{rocm_release}
-%else
-%global rocm_release 7.2
-%global rocm_patch 0
-%global pkg_src rocm-%{rocm_release}.%{rocm_patch}
-%endif
+%global rocm_patch 1
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -56,12 +49,10 @@
 %global pkg_libdir lib
 %global pkg_prefix %{_prefix}/lib64/rocm/rocm-%{rocm_release}
 %global pkg_suffix %{rocm_release}
-%global pkg_module rocm%{pkg_suffix}
 %else
 %global pkg_libdir %{_lib}
 %global pkg_prefix %{_prefix}
 %global pkg_suffix %{nil}
-%global pkg_module default
 %endif
 
 # Compiler is hipcc, which is clang based:
@@ -87,11 +78,7 @@
 
 Name:           rocthrust%{pkg_suffix}
 Version:        %{rocm_version}
-%if %{with preview}
-Release:        0%{?dist}
-%else
-Release:        6%{?dist}
-%endif
+Release:        1%{?dist}
 Summary:        ROCm Thrust library
 
 %if 0%{?suse_version}
@@ -126,6 +113,7 @@ URL:            https://github.com/ROCm/rocm-libraries
 Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{upstreamname}-%{version}.tar.gz
 
 BuildRequires:  cmake
+BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  rocm-cmake%{pkg_suffix}
 BuildRequires:  rocm-comgr%{pkg_suffix}-devel
@@ -158,6 +146,9 @@ ported to HIP/ROCm platform, which uses the rocPRIM library.
 Summary:        The %{upstreamname} development package
 Provides:       %{name}-static = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
+
+# the devel subpackage is only headers and cmake infra
+BuildArch:      noarch
 
 %description devel
 The %{upstreamname} development package.
@@ -213,6 +204,8 @@ gpu=`rocm_agent_enumerator | head -n 1`
 
 # Extra license
 rm -f %{buildroot}%{pkg_prefix}/share/doc/rocthrust/LICENSE
+
+%fdupes %{buildroot}%{pkg_prefix}/include/thrust
 
 %check
 %if %{with check}
