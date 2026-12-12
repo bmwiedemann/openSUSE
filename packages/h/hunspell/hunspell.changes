@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec  7 11:45:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to version 1.7.6:
+  * Fix personal dictionary exclusion with affixed forms.
+  * Fix text and XML parsers after character entities.
+  * Improve interactive mode and line length handling in -a.
+  * Install Hungarian hunspell.5 in hu/man5.
+  * Search LibreOffice dict-* folders and XDG data directories.
+  * Add --trace option and Hunspell::set_trace_callback.
+  * Add version macros and functions in hunversion.h.
+  * Faster ICONV handling with a trie.
+  * Lower memory use when loading dictionaries.
+  * Update character tables to Unicode 16.0.
+  * Require C++14.
+  * Fix stack-buffer-overflow in Hunzip::getline.
+  * Fix stack overflow in compound_check.
+  * Various affix, compounding, and morphology fixes.
+  * oss-fuzz, Coverity fixes, and translation updates.
+- Package translations via %find_lang.
+
+-------------------------------------------------------------------
 Sun Jan  8 17:48:28 UTC 2023 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.7.2:

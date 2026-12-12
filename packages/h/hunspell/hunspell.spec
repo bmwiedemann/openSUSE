@@ -1,7 +1,7 @@
 #
 # spec file for package hunspell
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -19,13 +19,13 @@
 %define ver     1.7
 %define libname lib%{name}-1_7-0
 Name:           hunspell
-Version:        1.7.2
+Version:        1.7.6
 Release:        0
 Summary:        A spell checker and morphological analyzer library
 License:        (GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1+) AND LGPL-2.1-or-later
 Group:          Productivity/Office/Other
 URL:            https://hunspell.github.io
-Source0:        https://github.com/%{name}/%{name}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source0:        https://github.com/%{name}/%{name}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 Source1:        baselibs.conf
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -81,7 +81,7 @@ Requires:       libstdc++-devel
 Includes and definitions for developing with hunspell.
 
 %prep
-%setup -q
+%autosetup
 
 %build
 # latest released tarball does not contain generated configure
@@ -100,16 +100,16 @@ make %{?_smp_mflags}
 find %{buildroot} -type f -name "*.la" -delete -print
 rm -f %{buildroot}%{_bindir}/example
 install -p -m 644 src/tools/{,un}munch.h %{buildroot}%{_includedir}
-ln -sf %{_libdir}/libhunspell-%{ver}.so.0.0.1 %{buildroot}%{_libdir}/libhunspell.so
+ln -sf libhunspell-%{ver}.so %{buildroot}%{_libdir}/libhunspell.so
+%find_lang %{name}
 
 %check
 make check %{?_smp_mflags}
 
-%post -n %{libname} -p /sbin/ldconfig
-%postun -n %{libname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{libname}
 
-%files
-%license COPYING license.hunspell license.myspell
+%files -f %{name}.lang
+%license COPYING COPYING.LESSER COPYING.MPL license.hunspell license.myspell
 %doc README README.md AUTHORS THANKS
 %attr(755,root,root) %{_bindir}/hunspell
 %dir %{_mandir}/hu
@@ -140,6 +140,7 @@ make check %{?_smp_mflags}
 %{_libdir}/libhunspell.so
 %{_mandir}/man3/hunspell.3%{?ext_man}
 %{_mandir}/man5/hunspell.5%{?ext_man}
+%lang(hu) %{_mandir}/hu/man5/hunspell.5%{?ext_man}
 %{_includedir}/%{name}
 %{_includedir}/munch.h
 %{_includedir}/unmunch.h

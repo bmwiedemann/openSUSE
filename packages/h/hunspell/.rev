@@ -493,4 +493,12 @@ SPDX syntax describing the COPYING file statesments (forwarded request 96657 fro
   * Merge in weblate translations (forwarded request 1056911 from dirkmueller)</comment>
     <requestid>1056989</requestid>
   </revision>
+  <revision rev="58" vrev="1">
+    <srcmd5>1f9c182527c89cc773d45a1999b9b907</srcmd5>
+    <version>1.7.6</version>
+    <time>1797094385</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 1.7.6</comment>
+    <requestid>1403630</requestid>
+  </revision>
 </revisionlist>
