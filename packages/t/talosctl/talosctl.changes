@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Dec 12 12:24:22 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 1.14.8:
+  * Dependency Changes
+    - github.com/containerd/containerd/v2 v2.3.7 -> v2.3.8
+    - github.com/siderolabs/pkgs v1.14.0-66-ga1a4897 ->
+      v1.14.0-70-g192ef25
+    - github.com/siderolabs/talos/pkg/machinery v1.14.6 -> v1.14.8
+    - github.com/siderolabs/tools v1.14.0-12-g5959f76 ->
+      v1.14.0-13-g8e313ce
+    - go.etcd.io/etcd/api/v3 v3.7.3 -> v3.7.4
+    - go.etcd.io/etcd/client/pkg/v3 v3.7.3 -> v3.7.4
+    - go.etcd.io/etcd/client/v3 v3.7.3 -> v3.7.4
+    - go.etcd.io/etcd/etcdutl/v3 v3.7.3 -> v3.7.4
+
+-------------------------------------------------------------------
 Wed Nov 25 06:08:06 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 1.14.7:
