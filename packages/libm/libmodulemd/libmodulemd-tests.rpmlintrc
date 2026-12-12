@@ -1,0 +1,2 @@
+addFilter("libmodulemd-tests.*zero-length /usr/libexec/libmodulemd-tests/data/test_data/compression/empty")
+addFilter("libmodulemd-tests.*files-duplicate /usr/libexec/libmodulemd-tests/data/test_data/")

@@ -37,6 +37,8 @@ License:        MIT
 Group:          System/Packages
 URL:            https://github.com/fedora-modularity/libmodulemd
 Source0:        %{url}/releases/download/%{libmodulemd_version}/modulemd-%{libmodulemd_version}.tar.xz
+Source1:        libmodulemd-tests-run
+Source2:        libmodulemd-tests.rpmlintrc
 
 BuildRequires:  %{python_module gobject}
 BuildRequires:  gcc
@@ -76,6 +78,23 @@ Requires:       python-six
 
 %description -n python-%{name}
 This package provides the Python 3 bindings for %{name}.
+
+%package tests
+Summary:        Upstream testsuite for %{name}
+License:        MIT
+Requires:       %{libname}%{?_isa} = %{libmodulemd_version}-%{release}
+Requires:       coreutils
+Requires:       grep
+Requires:       modulemd-validator = %{libmodulemd_version}-%{release}
+Requires:       python3-%{name} = %{libmodulemd_version}-%{release}
+Requires:       sed
+
+%description tests
+The upstream test suite for %{name}. It runs against the installed
+library, the installed modulemd-validator tool and the installed Python
+bindings.
+
+Run %{_libexecdir}/%{name}-tests/run to run the tests.
 
 %package -n %{libname}
 Summary:        Main library for %{name}
@@ -125,6 +144,25 @@ export LC_CTYPE=C.utf8
 install -Dpm 0644 bindings/python/gi/overrides/Modulemd.py %{buildroot}%{$python_sitearch}/gi/overrides/Modulemd.py
 }
 
+testdir=%{buildroot}%{_libexecdir}/%{name}-tests
+install -d "$testdir/bin" "$testdir/data" "$testdir/python/ModulemdTests"
+for t in buildconfig buildopts common component_module component_rpm \
+	compression context defaults defaultsv1 dependencies limits module \
+	module_index module_index_merger modulestream obsoletes packagerv3 \
+	parse_int64 profile quoting rpm_map service_level translation \
+	translation_entry variant_deep_copy libmodulemd_tests.so \
+	test-modulemd-validator
+do
+	install -m 0755 "%{_vpath_builddir}/modulemd/$t" "$testdir/bin/"
+done
+cp -a modulemd/tests/test_data yaml_specs "$testdir/data/"
+install -m 0644 modulemd/tests/ModulemdTests/*.py "$testdir/python/ModulemdTests/"
+sed -i '1{/^#!/d}' "$testdir"/python/ModulemdTests/*.py
+install -Dpm 0755 %{SOURCE1} "$testdir/run"
+grep -q '@BINDIR@' "$testdir/run" || { echo '@BINDIR@ not in runner' >&2; exit 1; }
+grep -q '@LIBDIR@' "$testdir/run" || { echo '@LIBDIR@ not in runner' >&2; exit 1; }
+sed -i -e 's|@BINDIR@|%{_bindir}|g' -e 's|@LIBDIR@|%{_libdir}|g' "$testdir/run"
+
 %post -n %{libname} -p /sbin/ldconfig
 %postun -n %{libname} -p /sbin/ldconfig
 
@@ -136,6 +174,10 @@ install -Dpm 0644 bindings/python/gi/overrides/Modulemd.py %{buildroot}%{$python
 
 %files %{python_files %{name}}
 %{python_sitearch}/gi/overrides/Modulemd.py
+
+%files tests
+%license COPYING
+%{_libexecdir}/%{name}-tests
 
 %files -n %{libname}
 %license COPYING

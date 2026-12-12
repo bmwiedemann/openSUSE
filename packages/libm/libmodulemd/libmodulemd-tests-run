@@ -1,0 +1,221 @@
+#!/bin/sh
+# Run the installed libmodulemd test suite against the installed library,
+# the installed modulemd-validator tool and the installed Python bindings.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd) || exit 1
+bindir=$here/bin
+datadir=$here/data
+pydir=$here/python/ModulemdTests
+validator=@BINDIR@/modulemd-validator
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+cd "$work" || exit 1
+
+export MESON_SOURCE_ROOT=$datadir
+export TEST_DATA_PATH=$datadir/test_data
+export LC_ALL=C
+export G_DEBUG=fatal-warnings,fatal-criticals
+export LD_LIBRARY_PATH=@LIBDIR@${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+export MMD_TEST_INSTALLED_LIBS=TRUE
+export PYTHONPATH=$pydir${PYTHONPATH:+:$PYTHONPATH}
+
+pass=0 fail=0 skip=0
+
+tap_counts() {
+	ok=$(grep -cE '^ok [0-9]+' "$1" 2>/dev/null)
+	no=$(grep -cE '^not ok [0-9]+' "$1" 2>/dev/null)
+	sk=$(grep -cE '^ok [0-9]+.*# SKIP' "$1" 2>/dev/null)
+	[ -n "$ok" ] || ok=0
+	[ -n "$no" ] || no=0
+	[ -n "$sk" ] || sk=0
+}
+
+run_c_test() {
+	name=$1
+	b=$bindir/$name
+	log=$work/$name.log
+	if [ ! -x "$b" ]; then
+		fail=$((fail + 1))
+		echo "FAIL $name (missing $b)"
+		return
+	fi
+	"$b" --tap >"$log" 2>&1
+	rc=$?
+	tap_counts "$log"
+	pass=$((pass + ok - sk))
+	fail=$((fail + no))
+	skip=$((skip + sk))
+	if [ "$ok" -eq 0 ] && [ "$no" -eq 0 ]; then
+		fail=$((fail + 1))
+		echo "FAIL $name (no TAP output, exit $rc)"
+		sed 's/^/    /' "$log"
+	elif [ "$no" -gt 0 ]; then
+		echo "FAIL $name"
+		sed 's/^/    /' "$log"
+	elif [ "$rc" -ne 0 ]; then
+		fail=$((fail + 1))
+		echo "FAIL $name (exit $rc)"
+		sed 's/^/    /' "$log"
+	fi
+}
+
+run_validator_case() {
+	name=$1
+	shift
+	log=$work/validator-$name.log
+	if [ ! -x "$bindir/test-modulemd-validator" ]; then
+		fail=$((fail + 1))
+		echo "FAIL validator $name (missing test-modulemd-validator)"
+		return
+	fi
+	"$bindir/test-modulemd-validator" "$@" >"$log" 2>&1
+	rc=$?
+	if [ "$rc" -eq 0 ]; then
+		pass=$((pass + 1))
+	else
+		fail=$((fail + 1))
+		echo "FAIL validator $name"
+		sed 's/^/    /' "$log"
+	fi
+}
+
+run_py_test() {
+	name=$1
+	script=$pydir/$name.py
+	log=$work/python-$name.log
+	if [ ! -f "$script" ]; then
+		fail=$((fail + 1))
+		echo "FAIL python $name (missing $script)"
+		return
+	fi
+	(cd "$pydir" && python3 "$script") >"$log" 2>&1
+	rc=$?
+	ran=$(sed -n 's/^Ran \([0-9][0-9]*\) tests\{0,1\} in .*/\1/p' "$log" | tail -n 1)
+	[ -n "$ran" ] || ran=1
+	if [ "$rc" -eq 77 ]; then
+		skip=$((skip + 1))
+		echo "skip python $name (python bindings not available)"
+	elif [ "$rc" -eq 0 ]; then
+		pass=$((pass + ran))
+	else
+		fail=$((fail + ran))
+		echo "FAIL python $name (exit $rc)"
+		sed 's/^/    /' "$log"
+	fi
+}
+
+for t in \
+	buildconfig buildopts common component_module component_rpm compression \
+	context defaults defaultsv1 dependencies limits module module_index \
+	module_index_merger modulestream obsoletes packagerv3 parse_int64 profile \
+	quoting rpm_map service_level translation translation_entry variant_deep_copy
+do
+	run_c_test "$t"
+done
+
+run_validator_case help \
+	--code 0 -- "$validator" --help
+run_validator_case version \
+	--code 0 -- "$validator" --version
+run_validator_case version_with_unknown_option \
+	--code 1 --stderr --does-not-exist -- "$validator" --version --does-not-exist
+run_validator_case valid \
+	--code 0 -- "$validator" "$datadir/test_data/static_context.yaml"
+run_validator_case invalid \
+	--code 1 --stdout "No data section provided" -- \
+	"$validator" "$datadir/test_data/good_and_bad.yaml"
+run_validator_case stream_packagerv3_invalid_mix_as_index \
+	--code 1 -- "$validator" "$datadir/test_data/stream_packager_mix.yaml"
+run_validator_case valid_defaultsv1 \
+	--code 0 -- "$validator" "$datadir/yaml_specs/modulemd_defaults_v1.yaml"
+run_validator_case invalid_defaultsv1 \
+	--code 1 -- "$validator" "$datadir/test_data/invalid_defaults.yaml"
+run_validator_case valid_defaultsv1_as_defaultsv1 \
+	--code 0 -- "$validator" --type modulemd-defaults-v1 \
+	"$datadir/yaml_specs/modulemd_defaults_v1.yaml"
+run_validator_case invalid_defaultsv1_as_defaultsv1 \
+	--code 1 -- "$validator" --type modulemd-defaults-v1 \
+	"$datadir/test_data/invalid_defaults.yaml"
+run_validator_case valid_defaultsv1_with_garbage_as_defaultsv1 \
+	--code 1 -- "$validator" --type modulemd-defaults-v1 \
+	"$datadir/test_data/valid_defaults_with_garbage.yaml"
+run_validator_case valid_defaultsv1_with_unexpected_document_as_defaultsv1 \
+	--code 1 -- "$validator" --type modulemd-defaults-v1 \
+	"$datadir/test_data/valid_defaults_with_unexpected_document.yaml"
+run_validator_case valid_modulemdv1_as_modulemdv1 \
+	--code 0 -- "$validator" --type modulemd-v1 \
+	"$datadir/yaml_specs/modulemd_stream_v1.yaml"
+run_validator_case invalid_modulemdv1_as_modulemdv1 \
+	--code 1 --stderr "not in valid N-E:V-R.A format" -- \
+	"$validator" --type modulemd-v1 "$datadir/test_data/bad_stream_v1.yaml"
+run_validator_case valid_modulemdv2_as_modulemdv1 \
+	--code 1 -- "$validator" --type modulemd-v1 \
+	"$datadir/yaml_specs/modulemd_stream_v2.yaml"
+run_validator_case valid_modulemdv2_as_modulemdv2 \
+	--code 0 -- "$validator" --type modulemd-v2 \
+	"$datadir/yaml_specs/modulemd_stream_v2.yaml"
+run_validator_case invalid_modulemdv2_as_modulemdv2 \
+	--code 1 --stderr "Stream context" -- \
+	"$validator" --type modulemd-v2 "$datadir/test_data/bad_stream_v2.yaml"
+run_validator_case valid_packagerv3_as_modulemdv2 \
+	--code 1 -- "$validator" --type modulemd-v2 \
+	"$datadir/yaml_specs/modulemd_packager_v3.yaml"
+run_validator_case valid_obsoletesv1 \
+	--code 0 -- "$validator" "$datadir/yaml_specs/modulemd_obsoletes_v1.yaml"
+run_validator_case invalid_obsoletesv1 \
+	--code 1 -- "$validator" "$datadir/test_data/invalid_obsoletes_v1.yaml"
+run_validator_case valid_obsoletesv1_as_obsoletesv1 \
+	--code 0 -- "$validator" --type modulemd-obsoletes-v1 \
+	"$datadir/yaml_specs/modulemd_obsoletes_v1.yaml"
+run_validator_case invalid_obsoletesv1_as_obsoletesv1 \
+	--code 1 -- "$validator" --type modulemd-obsoletes-v1 \
+	"$datadir/test_data/invalid_obsoletes_v1.yaml"
+run_validator_case modulemdv2_as_defaultsv1 \
+	--code 1 -- "$validator" --type defaults-v1 \
+	"$datadir/yaml_specs/modulemd_stream_v2.yaml"
+run_validator_case valid_packagerv2_as_packagerv2 \
+	--code 0 -- "$validator" --type modulemd-packager-v2 \
+	"$datadir/yaml_specs/modulemd_packager_v2.yaml"
+run_validator_case invalid_packagerv2_as_packagerv2 \
+	--code 1 --stderr "license is missing" -- \
+	"$validator" --type modulemd-packager-v2 \
+	"$datadir/test_data/bad_packager_v2.yaml"
+run_validator_case valid_modulemdv2_as_packagerv2 \
+	--code 1 -- "$validator" --type modulemd-packager-v2 \
+	"$datadir/yaml_specs/modulemd_stream_v2.yaml"
+run_validator_case valid_packagerv3_as_packagerv3 \
+	--code 0 -- "$validator" --type modulemd-packager-v3 \
+	"$datadir/yaml_specs/modulemd_packager_v3.yaml"
+run_validator_case invalid_packagerv3_as_packagerv3 \
+	--code 1 --stderr "context exceeds" -- \
+	"$validator" --type modulemd-packager-v3 \
+	"$datadir/test_data/bad_packager_v3.yaml"
+run_validator_case valid_modulemdv2_as_packagerv3 \
+	--code 1 -- "$validator" --type modulemd-packager-v3 \
+	"$datadir/yaml_specs/modulemd_stream_v2.yaml"
+run_validator_case valid_translationsv1_as_translationsv1 \
+	--code 0 -- "$validator" --type modulemd-translations-v1 \
+	"$datadir/yaml_specs/modulemd_translations_v1.yaml"
+run_validator_case invalid_translationsv1_as_translationsv1 \
+	--code 1 --stderr "not a valid integer" -- \
+	"$validator" --type modulemd-translations-v1 \
+	"$datadir/test_data/bad_translations_v1.yaml"
+run_validator_case valid_modulemdv2_as_translationsv1 \
+	--code 1 -- "$validator" --type modulemd-translations-v1 \
+	"$datadir/yaml_specs/modulemd_stream_v2.yaml"
+
+for t in \
+	buildopts common componentrpm defaults defaultsv1 dependencies merger \
+	module moduleindex modulepackager modulestream obsoletes profile rpmmap \
+	servicelevel translation translationentry
+do
+	run_py_test "$t"
+done
+
+echo "skip test_import_headers (compile-only header check needs a compiler and devel headers)"
+skip=$((skip + 1))
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
