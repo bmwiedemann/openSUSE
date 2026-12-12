@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Thu Dec 10 10:48:43 UTC 2026 - Markéta Machová <mmachova@suse.com>
+
+- Add upstream py315.patch to fix tests on Python 3.15
+
+-------------------------------------------------------------------
 Wed Sep 23 12:56:30 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - Add upstream pytest91.patch to fix tests with pytest 9.1

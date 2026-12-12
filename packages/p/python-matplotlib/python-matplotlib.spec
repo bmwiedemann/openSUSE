@@ -63,6 +63,8 @@ Patch2:         py314.patch
 Patch3:         np25.patch
 # PATCH-FIX-UPSTREAM https://github.com/matplotlib/matplotlib/pull/31906 TST: unpin pytest
 Patch4:         pytest91.patch
+# PATCH-FIX-UPSTREAM https://github.com/matplotlib/matplotlib/pull/31784 TST: Ignore a new fork deprecation warning in Python 3.15
+Patch5:         py315.patch
 Recommends:     ghostscript
 Recommends:     libxml2-tools
 Recommends:     poppler-tools
