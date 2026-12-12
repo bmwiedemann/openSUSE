@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 11 02:28:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.5.1:
+  * deploy: honor --agent-server-type with --image-uri and
+    --push-to on data planes; the type now applies there instead
+    of being ignored.
+  * inmem extra: require langgraph-api[inmem] >= 0.20.1.
+
+-------------------------------------------------------------------
 Mon Dec  7 17:54:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.5.0:
