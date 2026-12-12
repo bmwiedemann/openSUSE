@@ -1,0 +1,78 @@
+#!/bin/sh
+#
+# Run the installed fontconfig pytest suite against the installed tools.
+#
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/tmp}/fontconfig-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT
+
+# Work on a copy so the read-only install tree is never written to.
+cp -a "$here/test" "$work/test" || exit 1
+cp -a "$here/conf.d" "$work/conf.d" || exit 1
+cp -a "$here/builddir" "$work/builddir" || exit 1
+# The generated language table ships as .txt, the tests read fclang.h.
+cp "$work/builddir/fc-lang/fclang.h.txt" "$work/builddir/fc-lang/fclang.h" || exit 1
+
+# The harness looks up the tools in the layout of the upstream Meson
+# build tree, builddir/<tool>/<tool>.  Point each name at the installed
+# tool.
+for tool in fc-cache fc-cat fc-list fc-match fc-pattern fc-query \
+            fc-scan fc-validate; do
+    toolpath=$(command -v "$tool" 2>/dev/null || true)
+    if [ -z "$toolpath" ]; then
+        echo "missing tool: $tool" >&2
+        exit 1
+    fi
+    mkdir -p "$work/builddir/$tool" || exit 1
+    ln -sf "$toolpath" "$work/builddir/$tool/$tool" || exit 1
+done
+
+# test-conf was built with this directory compiled in.
+export srcdir="$here"
+export builddir="$work/builddir"
+export EXEEXT=""
+export FC_CACHE_VERSION=12
+export FC_CACHE_SNAP_VERSION=0
+export LC_ALL=C.UTF-8
+export PYTHONDONTWRITEBYTECODE=1
+# The sandbox tests need bwrap and test-gen-testcache, an internal helper
+# that upstream only builds in the Meson tree and never installs.
+export FC_DISABLE_BWRAP=1
+
+cd "$work/test" || exit 1
+log="$work/pytest.log"
+
+python3 -m pytest -m "not network" -q -rs -p no:cacheprovider --color=no \
+    >"$log" 2>&1
+rc=$?
+
+if [ "$rc" -ne 0 ]; then
+    echo "pytest failed (exit $rc):"
+    sed 's/^/    /' "$log"
+fi
+
+summary=$(grep -E '^[0-9]+ (passed|failed|skipped|error)' "$log" | tail -n 1)
+pass=$(printf '%s\n' "$summary" | grep -oE '[0-9]+ passed' | grep -oE '[0-9]+' | head -n 1)
+fail=$(printf '%s\n' "$summary" | grep -oE '[0-9]+ (failed|error)' | grep -oE '[0-9]+' | head -n 1)
+skip=$(printf '%s\n' "$summary" | grep -oE '[0-9]+ skipped' | grep -oE '[0-9]+' | head -n 1)
+: "${pass:=0}"
+: "${fail:=0}"
+: "${skip:=0}"
+
+if [ "$skip" -gt 0 ]; then
+    grep '^SKIPPED ' "$log" | sed 's/^SKIPPED /skip /'
+fi
+
+# pytest exit 5 means no tests were collected.
+if [ "$rc" -eq 5 ]; then
+    echo "no tests collected" >&2
+    fail=$((fail + 1))
+elif [ "$rc" -ne 0 ] && [ "$fail" -eq 0 ]; then
+    # A collection error or an interrupted run.
+    fail=$((fail + 1))
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

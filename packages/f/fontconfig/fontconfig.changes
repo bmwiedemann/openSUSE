@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 14:43:20 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the fontconfig-tests subpackage with the upstream pytest
+  testsuite. Run /usr/libexec/fontconfig-tests/run to test the
+  installed fontconfig tools and library.
+
+-------------------------------------------------------------------
 Fri Dec  4 16:35:05 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - Update to version 2.18.4:

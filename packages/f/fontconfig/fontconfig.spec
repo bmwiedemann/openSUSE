@@ -27,6 +27,7 @@ URL:            https://www.freedesktop.org/wiki/Software/fontconfig/
 Source0:        https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/%{version}/fontconfig-%{version}.tar.bz2
 Source4:        baselibs.conf
 Source5:        local.conf
+Source6:        fontconfig-tests-run
 Patch1:         skip-network-test.patch
 Patch2:         fontconfig-autoconf269.patch
 BuildRequires:  automake >= 1.11
@@ -84,6 +85,19 @@ This package countains all include files, libraries, configuration
 files needed for compiling applications which use the fontconfig
 library.
 
+%package tests
+Summary:        Upstream pytest testsuite for fontconfig
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       grep
+Requires:       python3-pytest
+Requires:       sed
+
+%description tests
+The upstream pytest testsuite for fontconfig. Run
+%{_libexecdir}/fontconfig-tests/run to test the installed fontconfig
+tools and library.
+
 %prep
 %autosetup -p1
 # use suse-specific doc path:
@@ -101,6 +115,13 @@ export HASDOCBOOK=no
   	--disable-libxml2 \
   	--with-add-fonts=%{_prefix}/X11R6/lib/X11/fonts,/opt/kde3/share/fonts,%{_prefix}/local/share/fonts
 make %{?_smp_mflags}
+# Build test-conf with the installed test data path compiled in, so the
+# installed pytest suite can find the scenario files.
+%{__cc} %{optflags} -g0 -I. -Isrc \
+        -DSRCDIR="\"%{_libexecdir}/fontconfig-tests/test\"" \
+        test/test-conf.c -o test-conf-install \
+        -Lsrc/.libs -lfontconfig $(pkg-config --cflags --libs json-c) -lm
+%{__strip} --strip-unneeded test-conf-install
 
 %check
 export MALLOC_CHECK_=2
@@ -127,6 +148,31 @@ rm -r %{buildroot}%{_localstatedir}
 mkdir -p %{buildroot}/%{_docdir}/%{name}
 %find_lang %{name}
 %find_lang %{name}-conf
+
+# Install the upstream pytest testsuite
+testsdir=%{buildroot}%{_libexecdir}/fontconfig-tests
+install -d %{buildroot}%{_libexecdir}/fontconfig-tests/test/fctest
+install -d %{buildroot}%{_libexecdir}/fontconfig-tests/conf.d
+install -d %{buildroot}%{_libexecdir}/fontconfig-tests/builddir/fc-lang
+install -d %{buildroot}%{_libexecdir}/fontconfig-tests/builddir/test
+install -m 0755 %{SOURCE6} %{buildroot}%{_libexecdir}/fontconfig-tests/run
+install -m 0644 test/test_*.py test/pytest.ini $testsdir/test/
+install -m 0644 test/fctest/__init__.py $testsdir/test/fctest/
+install -m 0644 test/4x6.pcf test/8x16.pcf \
+        test/broken_cff_major.otf test/no_family_name.ttf \
+        test/no_family_name_serif.ttf \
+        test/test-*.json test/test-*.conf $testsdir/test/
+install -m 0644 conf.d/*.conf $testsdir/conf.d/
+# Shipped as .txt so rpmlint does not treat the generated header as a
+# development file; the runner copies it to fclang.h for the tests.
+install -m 0644 fc-lang/fclang.h $testsdir/builddir/fc-lang/fclang.h.txt
+install -m 0644 test/out.expected $testsdir/builddir/test/
+install -m 0755 test-conf-install $testsdir/builddir/test/test-conf
+for f in test_fontations_ft_query.py test_glob_cwd.py test_glob_home.py \
+         test_issue431.py test_issue547.py; do
+    sed -i '1s|^#!.*|#!/usr/bin/python3|' $testsdir/test/$f
+    chmod 0755 $testsdir/test/$f
+done
 
 %post   -n %{lname} -p /sbin/ldconfig
 %postun -n %{lname} -p /sbin/ldconfig
@@ -164,5 +210,9 @@ mkdir -p %{buildroot}/%{_docdir}/%{name}
 
 %files -n %{lname}
 %{_libdir}/libfontconfig.so.*
+
+%files tests
+%license COPYING
+%{_libexecdir}/fontconfig-tests
 
 %changelog
