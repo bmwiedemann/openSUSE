@@ -18,13 +18,13 @@
 
 %define libname libmspub-0_1-1
 Name:           libmspub
-Version:        0.1.5
+Version:        0.1.6
 Release:        0
 Summary:        Microsoft Publisher file format parser library
 License:        MPL-2.0
 Group:          Productivity/Publishing/Word
 URL:            https://wiki.documentfoundation.org/DLP/Libraries/libmspub
-Source:         http://dev-www.libreoffice.org/src/libmspub/libmspub-%{version}.tar.xz
+Source:         https://dev-www.libreoffice.org/src/%{name}/%{name}-%{version}.tar.xz
 BuildRequires:  doxygen
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
@@ -82,17 +82,12 @@ Command line tools to work with publications in Microsoft Publisher file-format.
 
 %build
 export CXXFLAGS="%{optflags} -fvisibility-inlines-hidden"
-
-%if %{pkg_vcmp gcc >= 16}
-  export CXXFLAGS="$CXXFLAGS -std=gnu++17"
-%endif
-
 %configure \
     --disable-silent-rules \
     --disable-werror \
     --disable-static \
     --docdir=%{_docdir}/%{name}
-make %{?_smp_mflags}
+%make_build
 
 %install
 %make_install
@@ -100,8 +95,7 @@ find %{buildroot} -type f -name "*.la" -delete -print
 # docs have duped pictures
 %fdupes %{buildroot}
 
-%post -n %{libname} -p /sbin/ldconfig
-%postun -n %{libname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{libname}
 
 %files -n %{libname}
 %doc AUTHORS
@@ -118,6 +112,6 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %doc %{_docdir}/%{name}/html
 
 %files tools
-%{_bindir}/*
+%{_bindir}/pub2*
 
 %changelog

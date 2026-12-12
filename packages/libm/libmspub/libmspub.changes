@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec  8 17:19:37 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Version update to 0.1.6:
+  * Fix several problems found by oss-fuzz.
+  * Limit the work done for malformed documents.
+  * Fix build with ICU 75 and 76. C++17 is now required.
+  * Install all documentation files doxygen generates.
+
+-------------------------------------------------------------------
 Mon Jun 15 06:50:46 UTC 2026 - Josef Melcr <josef.melcr@suse.com>
 
 - Force -std=gnu++17 when compiling with GCC >= 16 to fix the
