@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Fri Dec 11 23:19:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 66.3:
+  * New cloudgoogle: backups to Google Drive, like cloudbackup
+    but to a Drive folder: local backup, upload of what is new,
+    every part MD5-checked without downloading anything
+  * New work google to list, check, verify, paranoid-check and
+    download Drive backups, and work sftp with the same for
+    cloudbackup SFTP archives
+  * cloudbackup and cloud with multipart archives no longer
+    report other files beside the parts as an ERROR
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+
+-------------------------------------------------------------------
 Tue Dec  8 16:59:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 66.2:
