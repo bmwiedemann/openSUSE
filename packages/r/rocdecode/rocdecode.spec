@@ -35,22 +35,13 @@
 # THE SOFTWARE.
 #
 
-
-%global pkg_library_name rocdecode
+%global upstreamname rocdecode
+%global pkg_library_name %{upstreamname}
 %global pkg_library_version 1
 
-%bcond_with preview
-%if %{with preview}
-%global upstreamname rocdecode
 %global rocm_release 7.14
-%global rocm_patch 0
-%global pkg_src therock-%{rocm_release}
-%else
-%global upstreamname rocDecode
-%global rocm_release 7.2
-%global rocm_patch 0
-%global pkg_src rocm-%{rocm_release}.%{rocm_patch}
-%endif
+%global rocm_patch 1
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -59,13 +50,11 @@
 %global pkg_libdir lib
 %global pkg_prefix %{_prefix}/lib64/rocm/rocm-%{rocm_release}
 %global pkg_suffix %{rocm_release}
-%global pkg_module rocm%{pkg_suffix}
 %global skip_install_rpath OFF
 %else
 %global pkg_libdir %{_lib}
 %global pkg_prefix %{_prefix}
 %global pkg_suffix %{nil}
-%global pkg_module default
 %global skip_install_rpath ON
 %endif
 
@@ -103,23 +92,14 @@
 
 Name:           rocdecode%{pkg_suffix}
 Version:        %{rocm_version}
-%if %{with preview}
-Release:        0%{?dist}
-%else
-Release:        6%{?dist}
-%endif
+Release:        1%{?dist}
 Summary:        High-performance video decode SDK for AMD GPUs
 
 # Note: MIT with a clause clarifying that AMD will not pay for codec royalties
 # The clause has little weight on the licensing, it is just a clarification
 License:        MIT
-%if %{with preview}
 URL:            https://github.com/ROCm/rocm-systems
 Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{upstreamname}-%{version}.tar.gz
-%else
-URL:            https://github.com/ROCm/rocDecode
-Source0:        %{url}/archive/rocm-%{version}.tar.gz#/%{upstreamname}-%{version}.tar.gz
-%endif
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -192,11 +172,7 @@ Provides:       rocdecode%{pkg_suffix}-devel = %{version}-%{release}
 The rocDecode development package.
 
 %prep
-%if %{with preview}
 %autosetup -n %{upstreamname} -p3
-%else
-%autosetup -p1 -n %{upstreamname}-rocm-%{version}
-%endif
 # Allow overriding CMAKE_CXX_COMPILER:
 # https://github.com/ROCm/rocDecode/pull/436
 sed -i -e 's@set(CMAKE_C_COMPILER ${ROCM_PATH}/lib/llvm/bin/amdclang)@set(CMAKE_C_COMPILER "%rocmllvm_bindir/amdclang")@' {,test/,samples/*/}CMakeLists.txt
@@ -213,6 +189,9 @@ sed -i -e 's@string(REGEX MATCH "22.04" UBUNTU_22_FOUND ${OS_RELEASE})@#string(R
 # Need to add libdrm_amdgpu to link
 # https://github.com/ROCm/rocDecode/issues/571
 sed -i -e 's@${LINK_LIBRARY_LIST} ${LIBVA_DRM_LIBRARY}@${LINK_LIBRARY_LIST} ${LIBVA_DRM_LIBRARY} -ldrm_amdgpu@' CMakeLists.txt
+
+# Fix script shebang
+sed -i -e 's@env python3@python3@' test/*.py
 
 %build
 %cmake \
