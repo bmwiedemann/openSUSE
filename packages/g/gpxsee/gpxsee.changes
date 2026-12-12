@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 10 23:00:14 CET 2026 - tumic@gpxsee.org
+
+- Update to version 16.21
+  * Fixed broken transformation matrix setup on some GeoTIFF images.
+  * Improved rendering performance of Mapsforge and ENC maps.
+  * Improved nautical charts rendering (ENC and IMG maps).
+  * The source of the graph data is now provided when multiple
+    sources are possible.
+
+-------------------------------------------------------------------
 Mon Nov 23 23:15:35 CET 2026 - tumic@gpxsee.org
 
 - Update to version 16.20

@@ -1,3 +1,13 @@
+gpxsee (16.21) stable; urgency=low
+
+  * Fixed broken transformation matrix setup on some GeoTIFF images.
+  * Improved rendering performance of Mapsforge and ENC maps.
+  * Improved nautical charts rendering (ENC and IMG maps).
+  * The source of the graph data is now provided when multiple
+    sources are possible.
+
+ -- Martin Tůma <tumic@gpxsee.org>  Thu, 10 Dec 2026 23:02:30 +0100
+
 gpxsee (16.20) stable; urgency=low
 
   * Improved Mapsforge maps performance and style.
