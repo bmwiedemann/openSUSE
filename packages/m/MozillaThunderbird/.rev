@@ -6710,4 +6710,41 @@ I cannot test locally unfortunately.
   * CVE-2026-135508 (bmo#2073689)</comment>
     <requestid>1400936</requestid>
   </revision>
+  <revision rev="400" vrev="1">
+    <srcmd5>91d10e2e03addaab60cc995796b96d09</srcmd5>
+    <version>153.9.0</version>
+    <time>1797094747</time>
+    <user>dimstar_suse</user>
+    <comment>- Mozilla Thunderbird 153.9.0 ESR
+  * IMAP Trash folder with non-ASCII name caused permanent deletion
+    without warning
+  MFSA 2026-141 (bsc#1293661)
+  * CVE-2026-147702 (bmo#2097670)
+    Crash when classifying a crafted email with the junk mail filter
+  * CVE-2026-147703 (bmo#2097612)
+    Sender spoofing through a bare carriage return in message headers
+  * CVE-2026-147704 (bmo#2090726)
+    S/MIME certificate e-mail addresses not covered by name constraints
+  * CVE-2026-147717 (bmo#2099544)
+    Denial-of-service via malformed S/MIME message
+  * CVE-2026-147705 (bmo#2097699)
+    Incorrect &quot;From &quot; escaping when writing messages to local mbox folders
+  * CVE-2026-147706 (bmo#2097667)
+    Responses to encrypted calendar invitations were sent unencrypted
+  * CVE-2026-147707 (bmo#2094730)
+    Content injection through a quoted VALUE parameter in
+    calendar invitations
+  * CVE-2026-147139 (bmo#1995450)
+    Privilege escalation in the Machine Learning: General component
+  * CVE-2026-135501 (bmo#2054661)
+    Sandbox escape due to use-after-free in the Audio/Video:
+    cubeb component
+  * CVE-2026-135502 (bmo#2054707)
+    Site isolation issue in the Graphics: WebRender component
+  * CVE-2026-147062 (bmo#2073135)
+    Site isolation issue in the Graphics: CanvasWebGL component
+  * CVE-2026-135513 (bmo#2078992)
+    Sandbox escape due to use-after-free in the Networking: HTTP</comment>
+    <requestid>1405106</requestid>
+  </revision>
 </revisionlist>

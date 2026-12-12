@@ -30,8 +30,8 @@
 # major 69
 # mainver %%major.99
 %define major          153
-%define mainver        %major.8.0
-%define orig_version   153.8.0
+%define mainver        %major.9.0
+%define orig_version   153.9.0
 %define orig_suffix    esr
 %define update_channel esr
 %define source_prefix  thunderbird-%{orig_version}
