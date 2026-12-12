@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Thu Nov 26 15:26:05 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Drop rocm-smi depencency, this is not needed anymore
+
+-------------------------------------------------------------------
 Wed Nov  4 16:31:32 UTC 2026 - Jeremy Newton <Jeremy.Newton@amd.com>
 
 - Set rpath to workaround rocm-omp runtime issue

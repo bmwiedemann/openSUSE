@@ -15,4 +15,12 @@
     <comment>- Set rpath to workaround rocm-omp runtime issue</comment>
     <requestid>1395002</requestid>
   </revision>
+  <revision rev="3" vrev="4">
+    <srcmd5>44bfced529a249b6858ec6ae7aa4028c</srcmd5>
+    <version>7.2.1</version>
+    <time>1797094634</time>
+    <user>dimstar_suse</user>
+    <comment>- Drop rocm-smi depencency, this is not needed anymore</comment>
+    <requestid>1403055</requestid>
+  </revision>
 </revisionlist>
