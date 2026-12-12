@@ -38,16 +38,9 @@
 
 %global upstreamname hipblas-common
 
-%bcond_with preview
-%if %{with preview}
-%global rocm_release 7.13
-%global rocm_patch 0
-%global pkg_src therock-%{rocm_release}
-%else
-%global rocm_release 7.2
-%global rocm_patch 0
-%global pkg_src rocm-%{rocm_release}.%{rocm_patch}
-%endif
+%global rocm_release 7.14
+%global rocm_patch 1
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -56,21 +49,15 @@
 %global pkg_libdir lib
 %global pkg_prefix %{_prefix}/lib64/rocm/rocm-%{rocm_release}
 %global pkg_suffix %{rocm_release}
-%global pkg_module rocm%{pkg_suffix}
 %else
 %global pkg_libdir %{_lib}
 %global pkg_prefix %{_prefix}
 %global pkg_suffix %{nil}
-%global pkg_module default
 %endif
 
 Name:           hipblas-common%{pkg_suffix}
 Version:        %{rocm_version}
-%if %{with preview}
 Release:        1%{?dist}
-%else
-Release:        4%{?dist}
-%endif
 Summary:        Common files shared by hipBLAS and hipBLASLt
 License:        MIT
 URL:            https://github.com/ROCm/rocm-libraries
