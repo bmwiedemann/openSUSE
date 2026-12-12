@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Fri Dec 11 20:19:43 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.32.0 (from 1.30.2):
+  * 1.31.0: thread-only agent model/profile/thinking
+    choices; Ultrafast OpenAI speed; global agent skills
+    on remotes; faster diffs, rendering and scanning;
+    rare file-truncation fix
+  * 1.32.0: theme picker live-compare; single-file Git
+    diff staged/unstaged picker; editing, rendering and
+    memory performance in large projects
+  * Linux: correct file drops on X11 with display scaling,
+    matching window resize cursor, color emoji/symbol fonts
+  * Fixed agent permission prompts, Go to Definition,
+    restart after an incompatible database migration, GIF
+    GPU leaks, inlay-hint duplication, dev-container batch
+    and Gemini/OpenRouter failures
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+- Build with cargo >= 1.100.0 (upstream toolchain is 1.100.0)
+
+
+-------------------------------------------------------------------
 Fri Nov 27 11:41:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.30.2 (from 1.29.2):
@@ -4011,4 +4033,3 @@ Fri May 10 15:25:39 UTC 2024 - Marvin Friedrich <contact@marvinf.com>
 Tue Apr 23 21:39:22 UTC 2024 - Marvin Friedrich <contact@marvinf.com>
 
 - Updated to v0.131.7
-

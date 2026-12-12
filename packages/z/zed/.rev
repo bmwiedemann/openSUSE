@@ -48,4 +48,13 @@
 - Covers 1.29.3 (sr#1400218): OpenAI prompt caching, text finder stale-result fix.</comment>
     <requestid>1401099</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>fcadca482e9ffad44ed592e66d38ed28</srcmd5>
+    <version>1.32.0</version>
+    <time>1797094881</time>
+    <user>dimstar_suse</user>
+    <comment>Update zed to 1.32.0: theme live-compare, single-file Git diff picker, perf fixes, X11/emoji fixes.
+- Leap 16.x aarch64 unresolvable livekit-libwebrtc-devel pre-exists on target.</comment>
+    <requestid>1405296</requestid>
+  </revision>
 </revisionlist>
