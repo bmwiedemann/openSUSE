@@ -26,7 +26,6 @@ Version:        4.20.4
 Release:        0
 Summary:        Utilities to Manage User and Group Accounts
 License:        BSD-3-Clause AND GPL-2.0-or-later
-Group:          System/Base
 URL:            https://github.com/shadow-maint/shadow
 Source0:        https://github.com/shadow-maint/shadow/releases/download/%{version}/shadow-%{version}.tar.xz
 Source1:        pamd.tar.bz2
@@ -90,7 +89,6 @@ Summary:        The login.defs configuration file
 # Upgrade them only if shadow-util-linux.patch or
 # encryption_method_nis.patch has to be ported!
 # Call shadow-login_defs-check.sh before!
-Group:          System/Base
 Provides:       login_defs-support-for-pam = 1.5.2
 Provides:       login_defs-support-for-util-linux = 2.42
 BuildArch:      noarch
@@ -101,14 +99,12 @@ as used by util-linux, pam and shadow.
 
 %package -n libsubid6
 Summary:        A library to manage subordinate uid and gid ranges
-Group:          System/Base
 
 %description -n libsubid6
 Utility library that provides a way to manage subid ranges.
 
 %package -n libsubid-devel
 Summary:        Development files for libsubid6
-Group:          System/Base
 Requires:       libsubid6 = %{version}
 
 %description -n libsubid-devel
@@ -116,14 +112,13 @@ Development files for libsubid6.
 
 %package pw-mgmt
 Summary:        Tools to manage user account data
-Group:          System/Base
 Requires:       shadow
 Requires(pre):  permissions
 
 %description pw-mgmt
 This sub-package contains utilities to manage user account
-information like chage, chfn, chsh and passwd. This
-binaries all need setuid rights to work correct.
+information like chage, chfn, chsh and passwd. These
+binaries all need setuid rights to work correctly.
 
 %prep
 %setup -q -a 1
@@ -244,6 +239,7 @@ test -f %{_sysconfdir}/login.defs.rpmsave && mv -v %{_sysconfdir}/login.defs.rpm
 %post
 %set_permissions %{_bindir}/gpasswd
 %set_permissions %{_bindir}/newgrp
+%service_add_post shadow.service shadow.timer
 
 %post pw-mgmt
 %set_permissions %{_bindir}/chage
@@ -253,8 +249,6 @@ test -f %{_sysconfdir}/login.defs.rpmsave && mv -v %{_sysconfdir}/login.defs.rpm
 %set_permissions %{_bindir}/newuidmap
 %set_permissions %{_bindir}/passwd
 
-%service_add_post shadow.service shadow.timer
-
 %verifyscript
 %verify_permissions %{_bindir}/gpasswd
 %verify_permissions %{_bindir}/newgrp
@@ -263,7 +257,6 @@ test -f %{_sysconfdir}/login.defs.rpmsave && mv -v %{_sysconfdir}/login.defs.rpm
 %verify_permissions %{_bindir}/chage
 %verify_permissions %{_bindir}/chfn
 %verify_permissions %{_bindir}/chsh
-%verify_permissions %{_bindir}/newgrp
 %verify_permissions %{_bindir}/newgidmap
 %verify_permissions %{_bindir}/newuidmap
 %verify_permissions %{_bindir}/passwd

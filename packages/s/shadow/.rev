@@ -1498,4 +1498,16 @@
     <comment>  * src/chfn.c: Partially revert &quot;lib/, src/: Use strsep(3) instead of its pattern&quot; (bsc#1290614)</comment>
     <requestid>1403605</requestid>
   </revision>
+  <revision rev="95" vrev="4">
+    <srcmd5>8dea7f3cc28aa53b2ddad8fccf4fb224</srcmd5>
+    <version>4.20.4</version>
+    <time>1797094326</time>
+    <user>dimstar_suse</user>
+    <comment>- Move %service_add_post from %post pw-mgmt to %post of main package
+  so units are enabled even when pw-mgmt is not installed
+- Drop newgrp duplicate from %verifyscript pw-mgmt
+- Drop obsolete Group tags
+- Fix grammar in descriptions</comment>
+    <requestid>1405115</requestid>
+  </revision>
 </revisionlist>

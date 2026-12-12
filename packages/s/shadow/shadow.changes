@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  9 11:11:27 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Move %service_add_post from %post pw-mgmt to %post of main package
+  so units are enabled even when pw-mgmt is not installed
+- Drop newgrp duplicate from %verifyscript pw-mgmt
+- Drop obsolete Group tags
+- Fix grammar in descriptions
+
+-------------------------------------------------------------------
 Mon Nov 23 07:41:19 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 4.20.4:
