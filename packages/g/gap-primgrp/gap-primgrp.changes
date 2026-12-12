@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 12 16:41:13 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 5.0.1
+  * Drop the space after commas in group names, so e.g. `PSL(2,
+    25).2_3` is now `PSL(2,25).2_3`, as `PGL(2,25)` already was;
+    this renames 2149 groups.
+
+-------------------------------------------------------------------
 Thu Dec 10 16:46:27 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 5.0.0
