@@ -1,4 +1,120 @@
 -------------------------------------------------------------------
+Sat Dec 12 16:54:50 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797091156.8669fbd6:
+  * feat: support native scheduled product monitoring
+  * refactor(cli): move scheduled product helpers into monitor
+
+-------------------------------------------------------------------
+Sat Dec 12 15:26:52 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797089198.f2dda029:
+  * docs: correct the archive cache cleanup rules
+  * docs: name the job that rotates the archive cache
+  * refactor(archive): rely on Mojo::File::remove
+  * refactor(archive): use ONE_DAY for the stale age
+  * docs: document the job details archive cache and its cleanup
+  * fix(cleanup): clean the job details archive cache without downloads
+  * fix(archive): clean up stale temporary and lock files in the cache
+  * fix(archive): remove temporary zip files when archive creation fails
+  * docs(agents): scope the plan-commit ban
+  * docs(containerized): drop Fedora instructions
+  * feat(container): Install QEMU USB modules in the worker image
+
+-------------------------------------------------------------------
+Sat Dec 12 11:48:01 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797076069.46d62494:
+  * ci: set default-deny permissions on all GitHub Actions workflows
+
+-------------------------------------------------------------------
+Sat Dec 12 07:36:30 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797060980.0438b6fb:
+  * test: Move t/ui/02-csrf.t under t/api
+
+-------------------------------------------------------------------
+Sat Dec 12 05:11:18 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797052263.65a5f1e9:
+  * chore(deps): Dependency cron 2026-12-12
+
+-------------------------------------------------------------------
+Fri Dec 11 23:01:36 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797030081.2cc25a26:
+  * test: Remove leftover timeout calls
+
+-------------------------------------------------------------------
+Fri Dec 11 14:37:00 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796999805.36488f7d:
+  * docs: require parameter validation for new routes
+  * test(ui): Assert the rescheduled ISO rows in the product log
+  * refactor(webapi): Read the primary sort direction once
+  * test(audit): Cover ID tiebreak of server-side tables
+  * fix(test): Scale Selenium script timeout
+  * refactor(test): Drop global Selenium implicit wait
+  * feat(test): Explicit timeout on Selenium presence helpers
+  * fix: Preserve descending sort on ID tiebreaker in server-side tables
+
+-------------------------------------------------------------------
+Fri Dec 11 11:54:19 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796988168.12849f13:
+  * docs: state that API keys only narrow a user's roles
+  * docs: document the API key role parameters
+  * fix: keep a rejected key out of the admin fallback
+  * refactor: move API key role policy into ScopedUser
+  * docs: document API key role parameters in the OpenAPI spec
+  * fix: reject an incomplete is_operator/is_admin flag pair
+  * fix: name the invalid API key role parameter in the error
+  * refactor: pass the scoped user to worker reservations
+  * refactor: extract key-scoped roles into OpenQA::Shared::ScopedUser
+  * fix: treat account admins as operators for operator-scoped keys
+  * fix: apply API key scope to comment deletion
+  * fix: apply API key scope to worker reservations
+  * fix: check API key scope when granting API key roles
+  * docs: document shared role helpers in POD
+  * fix: scope role helpers strictly by API key
+  * feat: Add permission selector to API key web UI
+  * feat: Add permission scoping to API key REST endpoints
+  * feat: Scope effective permissions by API key
+  * perf(test): Skip implicit wait in wait_until_element_gone
+
+-------------------------------------------------------------------
+Fri Dec 11 10:54:18 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796983371.551c74e0:
+  * fix(ui): improve contrast of cleanup buttons
+
+-------------------------------------------------------------------
+Fri Dec 11 08:37:54 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796978259.94cfe492:
+  * docs: document where job assets live on workers
+  * test(api): assert custom modules need no path
+  * test(worker): pin the asset pool contract
+  * docs: name what the chunk upload pause blocks
+  * feat(mcp): serve .log files via log file tool
+  * feat(webui): show .log files like .txt logs
+  * fix(auth): Bind sessions to the account id
+  * fix(assets): strip source map references
+  * fix(admin): sort product log by displayed column
+  * refactor(needles): simplify empty path check
+  * fix(needles): handle empty needle file path
+  * fix(test): Allow skipping unshare with environment var
+
+-------------------------------------------------------------------
+Thu Dec 10 21:54:17 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1796937601.9719bfe0:
+  * refactor: deduplicate the docs-source marker in process-docs
+  * docs: Explain host name requirement for remote workers
+  * feat(api): Reject remote "localhost" worker registration
+  * refactor(utils): Recognize all loopback hosts in is_host_local
+
+-------------------------------------------------------------------
 Thu Dec 10 17:24:17 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1796923440.c51cf5a6:

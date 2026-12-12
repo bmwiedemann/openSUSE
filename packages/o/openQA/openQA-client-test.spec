@@ -18,7 +18,7 @@
 
 %define         short_name openQA-client
 Name:           %{short_name}-test
-Version:        5.1796923440.c51cf5a6
+Version:        5.1797091156.8669fbd6
 Release:        0
 Summary:        Test package for %{short_name}
 License:        GPL-2.0-or-later
