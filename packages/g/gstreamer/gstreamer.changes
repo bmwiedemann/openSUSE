@@ -1,4 +1,47 @@
 -------------------------------------------------------------------
+Fri Dec 11 07:32:25 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.28.10:
+  * Highlighted bugfixes:
+    + Various security fixes and playback fixes
+    + Fix gapless loop with matroskademux and other QoS enabled demuxers
+    + audioconvert: Fix positioned to unpositioned conversion with matching
+      channel count
+    + glcolorconvert: fix incorrect alpha with 10-bit WebM/VP9 files
+    + matroskademux: Repair empty FLAC metadata blocks at the end of
+      CodecPrivate (fixing regression)
+    + qt6/qml6 crash fix and other stability improvements
+    + videoflip: Fix passthrough not working by default
+    + applemedia fixes for macOS 27.3+
+    + av1enc: respect libaom 64 threads limit
+    + cuda: fix race conditions in cuda memory handling, plus various
+      cudaconvert fixes and improvements
+    + dtlsenc regression fix
+    + faac: support build against faac >= 3.0
+    + spandsp: support build against spandsp 3
+    + Fragmented MP4 muxer fixes
+    + rtp: Add H.263+ RTP payloader/depayloader in Rust
+    + rtpsmpte291depay: Preserve PTS on all ANC packets from the same RTP packet
+    + speechmatics: expose replacements property and fix disconnection issues in
+      transcriber
+    + webrtcsink: fix race when a new session is created while shutting down
+    + webrtcsink: add support for x265enc and improve H.265 level/tier
+      negotiation
+    + Python bindings improvements and a regression fix
+    + Various bug fixes, build fixes, memory leak fixes, and other stability and
+      reliability improvements
+  * gstreamer:
+    + basesink: Fix late buffers being dropped forever with ::prepare()
+    + input-selector: Clear pad tags under the pad's object lock on reset
+    + pad: clean up internal iterator on error
+    + task: lock before checking the shared pool
+    + typefindhelper: fix peeks at the cache end and caps after EOS
+    + netclock: clean up failed thread creation
+    + gst-launch: Fix hang when an error is posted before the main loop runs
+    + cmake: Add Android shared stdlib to the ignored system libraries
+    + Use GLib refcounting instead of manual refcounting logic
+
+-------------------------------------------------------------------
 Fri Nov  6 18:48:43 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 1.28.9:
