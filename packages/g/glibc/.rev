@@ -3344,4 +3344,17 @@ do special case rings. (forwarded request 934053 from matz2)</comment>
   input bounds (CVE-2026-124024, bsc#1290815, BZ #34914) (forwarded request 1400835 from Andreas_Schwab)</comment>
     <requestid>1400836</requestid>
   </revision>
+  <revision rev="312" vrev="6">
+    <srcmd5>fdc803bde3a899d4a44a98d16dc75b7d</srcmd5>
+    <version>2.44</version>
+    <time>1797094330</time>
+    <user>dimstar_suse</user>
+    <comment>- intl-ignore-output-charset-at-secure.patch: intl: Ignore OUTPUT_CHARSET
+  in AT_SECURE programs (CVE-2026-136270, bsc#1291819)
+- glob-double-free-alloc-fail.patch: posix: Fix double free after
+  allocation failure in glob (CVE-2026-126765, bsc#1291849, BZ #34993)
+- cp949-read-input-bounds.patch: Avoid advancing read pointer twice on
+  UHC/CP949 decode error (CVE-2026-121757, bsc#1290812, BZ #35016) (forwarded request 1404587 from Andreas_Schwab)</comment>
+    <requestid>1404588</requestid>
+  </revision>
 </revisionlist>

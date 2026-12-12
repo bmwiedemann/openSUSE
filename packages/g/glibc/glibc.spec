@@ -379,6 +379,12 @@ Patch1024:      wide-scanf-double-null.patch
 Patch1025:      iso-2022-cn-ext-so-handling.patch
 # PATCH-FIX-UPSTREAM IBM1390/IBM1399 encoders read past input bounds (CVE-2026-124024, BZ #34914)
 Patch1026:      ibm139x-read-input-bounds.patch
+# PATCH-FIX-UPSTREAM intl: Ignore OUTPUT_CHARSET in AT_SECURE programs (CVE-2026-136270)
+Patch1040:      intl-ignore-output-charset-at-secure.patch
+# PATCH-FIX-UPSTREAM posix: Fix double free after allocation failure in glob (CVE-2026-126765, BZ #34993)
+Patch1041:      glob-double-free-alloc-fail.patch
+# PATCH-FIX-UPSTREAM Avoid advancing read pointer twice on UHC/CP949 decode error (CVE-2026-121757, BZ #35016)
+Patch1042:      cp949-read-input-bounds.patch
 %endif
 
 ###

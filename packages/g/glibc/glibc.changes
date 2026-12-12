@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Nov 26 14:39:29 UTC 2026 - Andreas Schwab <schwab@suse.de>
+
+- intl-ignore-output-charset-at-secure.patch: intl: Ignore OUTPUT_CHARSET
+  in AT_SECURE programs (CVE-2026-136270, bsc#1291819)
+- glob-double-free-alloc-fail.patch: posix: Fix double free after
+  allocation failure in glob (CVE-2026-126765, bsc#1291849, BZ #34993)
+- cp949-read-input-bounds.patch: Avoid advancing read pointer twice on
+  UHC/CP949 decode error (CVE-2026-121757, bsc#1290812, BZ #35016)
+
+-------------------------------------------------------------------
 Mon Nov 16 13:49:43 UTC 2026 - Andreas Schwab <schwab@suse.de>
 
 - regex-alloc-fail-double-free.patch: posix: Fix double free after
