@@ -214,4 +214,14 @@
     <comment>- Fix the condition with suse_version macro on SLFO (jsc#PED-15842)</comment>
     <requestid>1335117</requestid>
   </revision>
+  <revision rev="26" vrev="3">
+    <srcmd5>4b74084e44eb946ea9e92c89e3b6bc78</srcmd5>
+    <version>3.3.0</version>
+    <time>1797094415</time>
+    <user>dimstar_suse</user>
+    <comment>- added patches
+  https://github.com/pyenchant/pyenchant/issues/331
+  * python-pyenchant-new-hunspell-sme.patch</comment>
+    <requestid>1404654</requestid>
+  </revision>
 </revisionlist>

@@ -1,0 +1,36 @@
+Index: pyenchant-3.3.0/tests/test_checker.py
+===================================================================
+--- pyenchant-3.3.0.orig/tests/test_checker.py
++++ pyenchant-3.3.0/tests/test_checker.py
+@@ -40,14 +40,14 @@ from enchant.utils import get_default_la
+ 
+ def test_basic():
+     """Test a basic run of the SpellChecker class."""
+-    text = """This is sme text with a few speling erors in it. Its gret
++    text = """This is som text with a few speling erors in it. Its gret
+     for checking wheather things are working proprly with the SpellChecker
+     class. Not gret for much elss though."""
+     chkr = SpellChecker("en_US", text=text)
+     for n, err in enumerate(chkr):
+         if n == 0:
+-            # Fix up "sme" -> "some" properly
+-            assert err.word == "sme"
++            # Fix up "som" -> "some" properly
++            assert err.word == "som"
+             assert err.wordpos == 8
+             assert "some" in err.suggest()
+             err.replace("some")
+@@ -207,11 +207,11 @@ def test_pwl():
+     from enchant import DictWithPWL
+ 
+     d = DictWithPWL("en_US", None, None)
+-    txt = "I am sme text to be cheked with personal list of cheked words"
++    txt = "I am som text to be cheked with personal list of cheked words"
+     chkr = SpellChecker(d, txt)
+     for n, err in enumerate(chkr):
+         if n == 0:
+-            assert err.word == "sme"
++            assert err.word == "som"
+         if n == 1:
+             assert err.word == "cheked"
+             chkr.add()

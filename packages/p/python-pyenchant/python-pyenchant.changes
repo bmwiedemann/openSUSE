@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 10:21:30 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- added patches
+  https://github.com/pyenchant/pyenchant/issues/331
+  * python-pyenchant-new-hunspell-sme.patch
+
+-------------------------------------------------------------------
 Wed Feb 25 13:55:01 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - Fix the condition with suse_version macro on SLFO (jsc#PED-15842)

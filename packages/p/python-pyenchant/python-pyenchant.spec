@@ -24,6 +24,8 @@ Summary:        Python bindings for the Enchant spellchecking system
 License:        LGPL-2.1-or-later
 URL:            https://pyenchant.github.io/pyenchant
 Source:         https://github.com/pyenchant/pyenchant/archive/v%{version}.tar.gz#/pyenchant-%{version}.tar.gz
+# https://github.com/pyenchant/pyenchant/issues/331
+Patch0:         python-pyenchant-new-hunspell-sme.patch
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module setuptools}
@@ -51,7 +53,7 @@ BuildArch:      noarch
 PyEnchant is a spellchecking library for Python, based on the excellent Enchant library.
 
 %prep
-%setup -q -n pyenchant-%{version}
+%autosetup -p1 -n pyenchant-%{version}
 chmod a-x *.txt
 # cleanup github tarball
 rm -rf website .github archive tools
