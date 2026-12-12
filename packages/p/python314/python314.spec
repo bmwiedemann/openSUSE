@@ -162,7 +162,7 @@
 # _md5.cpython-38m-x86_64-linux-gnu.so
 %define dynlib() %{sitedir}/lib-dynload/%{1}.cpython-%{abi_tag}-%{archname}-%{_os}%{?_gnu}%{?armsuffix}.so
 Name:           %{python_pkg_name}%{psuffix}
-Version:        3.14.10
+Version:        3.14.11
 %define         tarversion %{version}
 %define         tarname    Python-%{tarversion}
 Release:        0
@@ -237,24 +237,12 @@ Patch51:        CVE-2025-15367-poplib-ctrl-chars.patch
 # PATCH-FIX-OPENSUSE bsc1260884-llvm21-support.patch bsc#1260884 mcepl@suse.com
 # update JIT builds to use LLVM 21
 Patch57:        bsc1260884-llvm21-support.patch
-# PATCH-FIX-UPSTREAM CVE-2026-116566-getaddrinfo-null-bytes.patch bsc#1289106 mcepl@suse.com
-# Reject null bytes in socket.getaddrinfo() host and port
-Patch58:        CVE-2026-116566-getaddrinfo-null-bytes.patch
-# PATCH-FIX-UPSTREAM CVE-2026-103995-http-client-length.patch bsc#1288328 mcepl@suse.com
-# gh-150751: validate http.client Content-Length and chunk-size
-Patch59:        CVE-2026-103995-http-client-length.patch
-# PATCH-FIX-UPSTREAM CVE-2026-124249-cookie-policy.patch bsc#1290433 mcepl@suse.com
-# Check cookie policy before deleting expired cookies
-Patch60:        CVE-2026-124249-cookie-policy.patch
-# PATCH-FIX-UPSTREAM CVE-2026-16052-cookie-attributes.patch bsc#1290439 mcepl@suse.com
-# Refuse semicolons in cookie attributes except Comment
-Patch61:        CVE-2026-16052-cookie-attributes.patch
 # PATCH-FIX-UPSTREAM CVE-2026-19552-ssl-hostname.patch bsc#1290435 mcepl@suse.com
 # Check hostname in ssl.get_server_certificate with custom ca_certs
 Patch62:        CVE-2026-19552-ssl-hostname.patch
-# PATCH-FIX-UPSTREAM CVE-2026-115791-cli-stdlib-shadowing.patch bsc#1290431 mcepl@suse.com
-# Prevent shadowing stdlib in gzip/tarfile/zipfile CLI
-Patch63:        CVE-2026-115791-cli-stdlib-shadowing.patch
+# PATCH-FIX-UPSTREAM skip-test_parallel_import_in_subinterpreters.patch gh#python/cpython#163355 mcepl@suse.com
+# skip test crashing (SIGSEGV in Py_EndInterpreter) on free-threaded build
+Patch63:        skip-test_parallel_import_in_subinterpreters.patch
 #### Python 3.14 END OF PATCHES
 BuildRequires:  autoconf-archive
 BuildRequires:  automake

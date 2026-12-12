@@ -1,0 +1,10 @@
+--- a/Lib/test/test_ctypes/__init__.py
++++ b/Lib/test/test_ctypes/__init__.py
+@@ -10,6 +10,7 @@
+ 
+ class TestModule(unittest.TestCase):
+     @threading_helper.requires_working_threading()
++    @unittest.skipIf(support.Py_GIL_DISABLED, "gh#python/cpython#163355")
+     def test_parallel_import_in_subinterpreters(self):
+         interpreters = import_helper.import_module('concurrent.interpreters')
+         from concurrent.futures import ThreadPoolExecutor

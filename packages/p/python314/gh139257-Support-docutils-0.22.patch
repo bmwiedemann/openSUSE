@@ -9,10 +9,10 @@ Subject: [PATCH 1/2] gh-139257: Support docutils >= 0.22
  Doc/tools/extensions/pyspecific.py |   56 +++++++++++++++++++++++++------------
  3 files changed, 43 insertions(+), 18 deletions(-)
 
-Index: Python-3.14.8/Doc/Makefile
+Index: Python-3.14.11/Doc/Makefile
 ===================================================================
---- Python-3.14.8.orig/Doc/Makefile	2026-09-30 19:55:09.000000000 +0200
-+++ Python-3.14.8/Doc/Makefile	2026-10-02 23:47:15.154269697 +0200
+--- Python-3.14.11.orig/Doc/Makefile	2026-12-08 13:24:15.000000000 +0100
++++ Python-3.14.11/Doc/Makefile	2026-12-09 22:35:49.723158817 +0100
 @@ -14,7 +14,7 @@
  SOURCES      =
  DISTVERSION  = $(shell $(PYTHON) tools/extensions/patchlevel.py)
@@ -22,11 +22,11 @@ Index: Python-3.14.8/Doc/Makefile
  
  # Internal variables.
  PAPEROPT_a4     = --define latex_elements.papersize=a4paper
-Index: Python-3.14.8/Doc/conf.py
+Index: Python-3.14.11/Doc/conf.py
 ===================================================================
---- Python-3.14.8.orig/Doc/conf.py	2026-09-30 19:55:09.000000000 +0200
-+++ Python-3.14.8/Doc/conf.py	2026-10-02 23:47:59.659689388 +0200
-@@ -628,6 +628,9 @@
+--- Python-3.14.11.orig/Doc/conf.py	2026-12-08 13:24:15.000000000 +0100
++++ Python-3.14.11/Doc/conf.py	2026-12-09 22:35:49.723835587 +0100
+@@ -664,6 +664,9 @@
          '<meta property="og:image:height" content="200">',
      )
  
@@ -36,29 +36,14 @@ Index: Python-3.14.8/Doc/conf.py
  # Options for sphinxext-rediraffe
  # -------------------------------
  
-Index: Python-3.14.8/Doc/tools/extensions/pyspecific.py
+Index: Python-3.14.11/Doc/tools/extensions/pyspecific.py
 ===================================================================
---- Python-3.14.8.orig/Doc/tools/extensions/pyspecific.py	2026-09-30 19:55:09.000000000 +0200
-+++ Python-3.14.8/Doc/tools/extensions/pyspecific.py	2026-10-02 23:47:15.154959136 +0200
-@@ -1,20 +1,37 @@
- # -*- coding: utf-8 -*-
- """
--    pyspecific.py
--    ~~~~~~~~~~~~~
-+pyspecific.py
-+~~~~~~~~~~~~~
- 
--    Sphinx extension with Python doc-specific markup.
-+Sphinx extension with Python doc-specific markup.
- 
--    :copyright: 2008-2014 by Georg Brandl.
--    :license: Python license.
-+:copyright: 2008-2014 by Georg Brandl.
-+:license: Python license.
- """
- 
+--- Python-3.14.11.orig/Doc/tools/extensions/pyspecific.py	2026-12-08 13:24:15.000000000 +0100
++++ Python-3.14.11/Doc/tools/extensions/pyspecific.py	2026-12-09 22:36:56.314947892 +0100
+@@ -12,10 +12,27 @@
  import re
  
+ from docutils import nodes
 +from docutils.parsers.rst.states import Body
  from sphinx import addnodes
  from sphinx.domains.python import PyFunction, PyMethod
@@ -83,64 +68,3 @@ Index: Python-3.14.8/Doc/tools/extensions/pyspecific.py
  class PyAwaitableMixin(object):
      def handle_signature(self, sig, signode):
          ret = super(PyAwaitableMixin, self).handle_signature(sig, signode)
-@@ -55,7 +72,7 @@
- 
- # Support for documenting pdb commands
- 
--pdbcmd_sig_re = re.compile(r'([a-z()!]+)\s*(.*)')
-+pdbcmd_sig_re = re.compile(r"([a-z()!]+)\s*(.*)")
- 
- # later...
- # pdbargs_tokens_re = re.compile(r'''[a-zA-Z]+  |  # identifiers
-@@ -71,16 +88,16 @@
-     if m is None:
-         raise ValueError
-     name, args = m.groups()
--    fullname = name.replace('(', '').replace(')', '')
-+    fullname = name.replace("(", "").replace(")", "")
-     signode += addnodes.desc_name(name, name)
-     if args:
--        signode += addnodes.desc_addname(' '+args, ' '+args)
-+        signode += addnodes.desc_addname(" " + args, " " + args)
-     return fullname
- 
- 
- def parse_monitoring_event(env, sig, signode):
-     """Transform a monitoring event signature into RST nodes."""
--    signode += addnodes.desc_addname('sys.monitoring.events.', 'sys.monitoring.events.')
-+    signode += addnodes.desc_addname("sys.monitoring.events.", "sys.monitoring.events.")
-     signode += addnodes.desc_name(sig, sig)
-     return sig
- 
-@@ -93,7 +110,7 @@
-     As such, we link this to ``env-check-consistency``, even though it has
-     nothing to do with the environment consistency check.
-     """
--    if app.builder.name != 'gettext':
-+    if app.builder.name != "gettext":
-         return
- 
-     # allow translating deprecated index entries
-@@ -110,10 +127,15 @@
- 
- 
- def setup(app):
--    app.add_object_type('opcode', 'opcode', '%s (opcode)', parse_opcode_signature)
--    app.add_object_type('pdbcommand', 'pdbcmd', '%s (pdb command)', parse_pdb_command)
--    app.add_object_type('monitoring-event', 'monitoring-event', '%s (monitoring event)', parse_monitoring_event)
--    app.add_directive_to_domain('py', 'awaitablefunction', PyAwaitableFunction)
--    app.add_directive_to_domain('py', 'awaitablemethod', PyAwaitableMethod)
--    app.connect('env-check-consistency', patch_pairindextypes)
--    return {'version': '1.0', 'parallel_read_safe': True}
-+    app.add_object_type("opcode", "opcode", "%s (opcode)", parse_opcode_signature)
-+    app.add_object_type("pdbcommand", "pdbcmd", "%s (pdb command)", parse_pdb_command)
-+    app.add_object_type(
-+        "monitoring-event",
-+        "monitoring-event",
-+        "%s (monitoring event)",
-+        parse_monitoring_event,
-+    )
-+    app.add_directive_to_domain("py", "awaitablefunction", PyAwaitableFunction)
-+    app.add_directive_to_domain("py", "awaitablemethod", PyAwaitableMethod)
-+    app.connect("env-check-consistency", patch_pairindextypes)
-+    return {"version": "1.0", "parallel_read_safe": True}
