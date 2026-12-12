@@ -67,7 +67,7 @@ print(rpm.expand("%{_datadir}/lua/%{lua_version}"))
 }
 
 %lua_version_default %{lua:
-local result = "5.4"
+local result = "5.5"
 local ver = rpm.expand("%{?suse_version}")
 if #ver > 0 then
     ver = tonumber(ver)
@@ -75,6 +75,8 @@ if #ver > 0 then
         result = "5.1"
     elseif ver < 1600 then
         result = "5.3"
+    elseif ver < 1699 then
+        result = "5.4"
     end
 end
 print(result)

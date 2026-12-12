@@ -184,4 +184,12 @@
   printing nil.</comment>
     <requestid>1399818</requestid>
   </revision>
+  <revision rev="19" vrev="13">
+    <srcmd5>1f7932e34b59f7a1225e9530b89aa815</srcmd5>
+    <version>20210827</version>
+    <time>1797094530</time>
+    <user>dimstar_suse</user>
+    <comment>update %%lua_version_default to switching of the default Lua interpreter to 5.5</comment>
+    <requestid>1403669</requestid>
+  </revision>
 </revisionlist>
