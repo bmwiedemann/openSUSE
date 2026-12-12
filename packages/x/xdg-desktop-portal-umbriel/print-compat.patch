@@ -1,0 +1,1886 @@
+diff --git a/print.h b/print.h
+new file mode 100644
+index 0000000..b44930e
+--- /dev/null
++++ b/print.h
+@@ -0,0 +1,22 @@
++#pragma once
++
++// <print> is C++23, but libstdc++ only ships it from GCC 14. openSUSE builds this package with GCC 13, so provide the
++// std::println subset the project uses on top of <format>.
++#include <cstdio>
++#include <format>
++#include <string>
++#include <utility>
++
++namespace xdpu {
++
++  template <typename... Args> void println(std::FILE* out, std::format_string<Args...> fmt, Args&&... args) {
++    const std::string line = std::format(fmt, std::forward<Args>(args)...);
++    std::fwrite(line.data(), 1, line.size(), out);
++    std::fputc('\n', out);
++  }
++
++  template <typename... Args> void println(std::format_string<Args...> fmt, Args&&... args) {
++    println(stdout, fmt, std::forward<Args>(args)...);
++  }
++
++} // namespace xdpu
+diff --git a/src/config/config.cpp b/src/config/config.cpp
+index 393c9b8..58b8676 100644
+--- a/src/config/config.cpp
++++ b/src/config/config.cpp
+@@ -1,6 +1,7 @@
+ #include "config/config.h"
+ 
+ #include "loop/loop.h"
++#include "print.h"
+ 
+ #include <cerrno>
+ #include <cstdio>
+@@ -8,7 +9,6 @@
+ #include <cstring>
+ #include <filesystem>
+ #include <limits>
+-#include <print>
+ #include <string_view>
+ #include <sys/epoll.h>
+ #include <sys/inotify.h>
+@@ -95,7 +95,7 @@ namespace xdpu {
+ 
+     } catch (const toml::parse_error& error) {
+       const std::string description(error.description());
+-      std::println(stderr, "config: unable to parse {}: {}", path.c_str(), description);
++      xdpu::println(stderr, "config: unable to parse {}: {}", path.c_str(), description);
+       return onParseError;
+     }
+ 
+@@ -108,7 +108,7 @@ namespace xdpu {
+           configDirName(configDir.filename().string()), current(loadConfig()) {
+       fd = ::inotify_init1(IN_NONBLOCK | IN_CLOEXEC);
+       if (fd < 0) {
+-        std::println(stderr, "config: inotify unavailable; hot reload disabled: {}", std::strerror(errno));
++        xdpu::println(stderr, "config: inotify unavailable; hot reload disabled: {}", std::strerror(errno));
+         return;
+       }
+ 
+@@ -116,7 +116,7 @@ namespace xdpu {
+ 
+       fdWatchId = loop.addFd(fd, EPOLLIN, [this](uint32_t) { handleInotify(); });
+       if (fdWatchId == 0) {
+-        std::println(stderr, "config: unable to register inotify fd with loop; hot reload disabled");
++        xdpu::println(stderr, "config: unable to register inotify fd with loop; hot reload disabled");
+         closeFd(fd);
+         fd = -1;
+       }
+@@ -177,7 +177,7 @@ namespace xdpu {
+ 
+       dirWatch = ::inotify_add_watch(fd, configDir.c_str(), kDirWatchMask);
+       if (dirWatch < 0 && errno != ENOENT) {
+-        std::println(stderr, "config: unable to watch directory {}: {}", configDir.c_str(), std::strerror(errno));
++        xdpu::println(stderr, "config: unable to watch directory {}: {}", configDir.c_str(), std::strerror(errno));
+       }
+     }
+ 
+@@ -193,7 +193,7 @@ namespace xdpu {
+ 
+       fileWatch = ::inotify_add_watch(fd, path.c_str(), kFileWatchMask);
+       if (fileWatch < 0 && errno != ENOENT) {
+-        std::println(stderr, "config: unable to watch file {}: {}", path.c_str(), std::strerror(errno));
++        xdpu::println(stderr, "config: unable to watch file {}: {}", path.c_str(), std::strerror(errno));
+       }
+     }
+ 
+@@ -217,7 +217,7 @@ namespace xdpu {
+           return;
+         }
+         if (errno != ENOENT) {
+-          std::println(stderr, "config: unable to watch ancestor {}: {}", candidate.c_str(), std::strerror(errno));
++          xdpu::println(stderr, "config: unable to watch ancestor {}: {}", candidate.c_str(), std::strerror(errno));
+           return;
+         }
+       }
+@@ -330,7 +330,7 @@ namespace xdpu {
+             continue;
+           }
+           if (errno != EAGAIN && errno != EWOULDBLOCK) {
+-            std::println(stderr, "config: inotify read failed: {}", std::strerror(errno));
++            xdpu::println(stderr, "config: inotify read failed: {}", std::strerror(errno));
+           }
+           break;
+         }
+diff --git a/src/dbus/dbus.cpp b/src/dbus/dbus.cpp
+index 1ff4438..fb2bead 100644
+--- a/src/dbus/dbus.cpp
++++ b/src/dbus/dbus.cpp
+@@ -7,6 +7,7 @@
+ #include "dbus/screenshot.h"
+ #include "loop/loop.h"
+ #include "pipewire/pipewire.h"
++#include "print.h"
+ #include "umbriel/ipc.h"
+ #include "wayland/wayland.h"
+ 
+@@ -14,7 +15,6 @@
+ #include <cstdio>
+ #include <exception>
+ #include <poll.h>
+-#include <print>
+ #include <sdbus-c++/sdbus-c++.h>
+ #include <sys/epoll.h>
+ #include <utility>
+@@ -123,7 +123,7 @@ namespace xdpu {
+       if (watchId == 0) {
+         watchId = loop.addFd(fd, events, std::move(callback));
+         if (watchId == 0) {
+-          std::println(stderr, "dbus: failed to register bus fd {} with event loop", fd);
++          xdpu::println(stderr, "dbus: failed to register bus fd {} with event loop", fd);
+           return;
+         }
+         currentFd = fd;
+@@ -141,7 +141,7 @@ namespace xdpu {
+       try {
+         pollData = connection->getEventLoopPollData();
+       } catch (const std::exception& error) {
+-        std::println(stderr, "dbus: getEventLoopPollData failed: {}", error.what());
++        xdpu::println(stderr, "dbus: getEventLoopPollData failed: {}", error.what());
+         return;
+       }
+ 
+@@ -166,7 +166,7 @@ namespace xdpu {
+         while (connection->processPendingEvent()) {
+         }
+       } catch (const std::exception& error) {
+-        std::println(stderr, "dbus: processPendingEvent failed: {}", error.what());
++        xdpu::println(stderr, "dbus: processPendingEvent failed: {}", error.what());
+       }
+       refreshPollData();
+     }
+diff --git a/src/dbus/input_capture.cpp b/src/dbus/input_capture.cpp
+index 970a2bb..426fd8e 100644
+--- a/src/dbus/input_capture.cpp
++++ b/src/dbus/input_capture.cpp
+@@ -3,6 +3,7 @@
+ #include "dbus/frontend.h"
+ #include "dbus/request.h"
+ #include "loop/loop.h"
++#include "print.h"
+ #include "wayland/wayland.h"
+ 
+ #include <algorithm>
+@@ -13,7 +14,6 @@
+ #include <map>
+ #include <memory>
+ #include <optional>
+-#include <print>
+ #include <sdbus-c++/sdbus-c++.h>
+ #include <set>
+ #include <string>
+@@ -594,7 +594,7 @@ namespace xdpu {
+       auto& portal = *static_cast<Impl*>(data);
+       if (std::string_view(interface) == umbriel_input_capture_manager_v1_interface.name && portal.manager == nullptr) {
+         if (version < 2) {
+-          std::println(stderr, "input-capture: compositor bridge version 2 is required");
++          xdpu::println(stderr, "input-capture: compositor bridge version 2 is required");
+           return;
+         }
+         portal.manager = static_cast<umbriel_input_capture_manager_v1*>(
+diff --git a/src/dbus/request.cpp b/src/dbus/request.cpp
+index 7006c62..bf4342f 100644
+--- a/src/dbus/request.cpp
++++ b/src/dbus/request.cpp
+@@ -1,13 +1,13 @@
+ #include "dbus/request.h"
+ 
+ #include "loop/loop.h"
++#include "print.h"
+ 
+ #include <cerrno>
+ #include <csignal>
+ #include <cstdio>
+ #include <cstring>
+ #include <fcntl.h>
+-#include <print>
+ #include <sys/epoll.h>
+ #include <sys/syscall.h>
+ #include <sys/wait.h>
+@@ -111,11 +111,11 @@ namespace xdpu {
+       int stdinPipe[2] = {-1, -1};
+       int stdoutPipe[2] = {-1, -1};
+       if (::pipe2(stdinPipe, O_CLOEXEC) < 0) {
+-        std::println(stderr, "dbus: pipe2(stdin) failed: {}", std::strerror(errno));
++        xdpu::println(stderr, "dbus: pipe2(stdin) failed: {}", std::strerror(errno));
+         return false;
+       }
+       if (::pipe2(stdoutPipe, O_CLOEXEC) < 0) {
+-        std::println(stderr, "dbus: pipe2(stdout) failed: {}", std::strerror(errno));
++        xdpu::println(stderr, "dbus: pipe2(stdout) failed: {}", std::strerror(errno));
+         closeFd(stdinPipe[0]);
+         closeFd(stdinPipe[1]);
+         return false;
+@@ -123,7 +123,7 @@ namespace xdpu {
+ 
+       pid = ::fork();
+       if (pid < 0) {
+-        std::println(stderr, "dbus: fork failed for '{}': {}", command, std::strerror(errno));
++        xdpu::println(stderr, "dbus: fork failed for '{}': {}", command, std::strerror(errno));
+         closeFd(stdinPipe[0]);
+         closeFd(stdinPipe[1]);
+         closeFd(stdoutPipe[0]);
+@@ -150,7 +150,7 @@ namespace xdpu {
+       stdinFd = stdinPipe[1];
+       stdoutFd = stdoutPipe[0];
+       if (!setNonBlocking(stdinFd) || !setNonBlocking(stdoutFd)) {
+-        std::println(stderr, "dbus: fcntl(O_NONBLOCK) failed for '{}': {}", command, std::strerror(errno));
++        xdpu::println(stderr, "dbus: fcntl(O_NONBLOCK) failed for '{}': {}", command, std::strerror(errno));
+       }
+       return true;
+     }
+@@ -163,7 +163,7 @@ namespace xdpu {
+         }
+       });
+       if (stdoutWatch == 0) {
+-        std::println(stderr, "dbus: unable to watch child stdout for '{}'", command);
++        xdpu::println(stderr, "dbus: unable to watch child stdout for '{}'", command);
+         if (pid > 0) {
+           ::kill(pid, SIGTERM);
+         }
+@@ -183,7 +183,7 @@ namespace xdpu {
+         }
+       });
+       if (stdinWatch == 0) {
+-        std::println(stderr, "dbus: unable to watch child stdin for '{}'", command);
++        xdpu::println(stderr, "dbus: unable to watch child stdin for '{}'", command);
+         closeFd(stdinFd);
+       }
+     }
+@@ -246,7 +246,7 @@ namespace xdpu {
+         if (size > 0) {
+           output.append(buffer, buffer + size);
+           if (output.size() > kMaxOutput) {
+-            std::println(stderr, "dbus: output of '{}' exceeds {} bytes; killing it", command, kMaxOutput);
++            xdpu::println(stderr, "dbus: output of '{}' exceeds {} bytes; killing it", command, kMaxOutput);
+             overflowed = true;
+             ::kill(pid, SIGKILL);
+             closeStdout();
+diff --git a/src/dbus/screencast.cpp b/src/dbus/screencast.cpp
+index f61577f..388c99c 100644
+--- a/src/dbus/screencast.cpp
++++ b/src/dbus/screencast.cpp
+@@ -5,6 +5,7 @@
+ #include "dbus/session.h"
+ #include "loop/loop.h"
+ #include "pipewire/pipewire.h"
++#include "print.h"
+ #include "umbriel/ipc.h"
+ #include "wayland/wayland.h"
+ 
+@@ -15,7 +16,6 @@
+ #include <iomanip>
+ #include <nlohmann/json.hpp>
+ #include <optional>
+-#include <print>
+ #include <random>
+ #include <sdbus-c++/sdbus-c++.h>
+ #include <set>
+@@ -300,7 +300,7 @@ namespace xdpu {
+         request.dynamic =
+             selections.size() == 1 && dynamic != json.end() && dynamic->is_boolean() && dynamic->get<bool>();
+       } catch (const std::exception& error) {
+-        std::println(stderr, "screencast: chooser returned invalid JSON: {}", error.what());
++        xdpu::println(stderr, "screencast: chooser returned invalid JSON: {}", error.what());
+       }
+ 
+       return request;
+@@ -481,7 +481,7 @@ namespace xdpu {
+       const bool multiple = optionValue<bool>(options, "multiple").value_or(false);
+       const uint32_t cursorMode = optionValue<uint32_t>(options, "cursor_mode").value_or(kCursorHidden);
+       if (cursorMode != kCursorHidden && cursorMode != kCursorEmbedded && cursorMode != kCursorMetadata) {
+-        std::println(stderr, "screencast: unsupported cursor mode {}", cursorMode);
++        xdpu::println(stderr, "screencast: unsupported cursor mode {}", cursorMode);
+         sessionIt->second->closeByBackend();
+         result.returnResults(uint32_t{2}, PortalResults{});
+         loop.addTimer(0, [request = std::move(request)] mutable { request.reset(); });
+@@ -608,7 +608,7 @@ namespace xdpu {
+ 
+       void runChooser() {
+         if (portal.config.screencast.chooserCmd.empty()) {
+-          std::println(stderr, "screencast: no chooser command configured; cancelling");
++          xdpu::println(stderr, "screencast: no chooser command configured; cancelling");
+           finish(1, {});
+           return;
+         }
+@@ -622,7 +622,7 @@ namespace xdpu {
+                 return;
+               }
+               if (child.commandNotFound()) {
+-                std::println(
++                xdpu::println(
+                     stderr, "screencast: chooser command not found ({}); cancelling",
+                     self->portal.config.screencast.chooserCmd
+                 );
+@@ -630,7 +630,7 @@ namespace xdpu {
+                 return;
+               }
+               if (!child.success()) {
+-                std::println(
++                xdpu::println(
+                     stderr, "screencast: chooser exited unsuccessfully (status={}, signal={})", child.exitStatus,
+                     child.termSignal
+                 );
+@@ -640,7 +640,7 @@ namespace xdpu {
+ 
+               auto request = parseChooserSelections(self->portal.wayland, child.output, self->session->multiple());
+               if (request.selections.empty()) {
+-                std::println(stderr, "screencast: chooser returned no valid selections: {}", firstLine(child.output));
++                xdpu::println(stderr, "screencast: chooser returned no valid selections: {}", firstLine(child.output));
+                 self->finish(1, {});
+                 return;
+               }
+@@ -715,7 +715,7 @@ namespace xdpu {
+             // Do not silently burn the cursor into the image when the caller
+             // requested a separate metadata stream.  Hidden is the only
+             // degradation that keeps the captured pixels cursor-free.
+-            std::println(stderr, "screencast: PipeWire 1.4.8 is required for cursor metadata; hiding cursor");
++            xdpu::println(stderr, "screencast: PipeWire 1.4.8 is required for cursor metadata; hiding cursor");
+           }
+         }
+ 
+@@ -739,7 +739,7 @@ namespace xdpu {
+           }
+ 
+           if (!pending[index].capture) {
+-            std::println(
++            xdpu::println(
+                 stderr, "screencast: unable to create capture for {}",
+                 selection.kind == Session::SourceKind::Monitor ? selection.output.c_str() : selection.identifier.c_str()
+             );
+@@ -754,7 +754,7 @@ namespace xdpu {
+             return;
+           }
+           self->timeoutTimer = 0;
+-          std::println(stderr, "screencast: timed out waiting for capture setup");
++          xdpu::println(stderr, "screencast: timed out waiting for capture setup");
+           self->finish(2, {});
+         });
+         if (timeoutTimer == 0) {
+@@ -821,7 +821,7 @@ namespace xdpu {
+           const uint32_t width = item.constraints.bufferWidth;
+           const uint32_t height = item.constraints.bufferHeight;
+           if (width == 0 || height == 0) {
+-            std::println(stderr, "screencast: capture reported empty buffer size");
++            xdpu::println(stderr, "screencast: capture reported empty buffer size");
+             finish(2, {});
+             return;
+           }
+@@ -831,7 +831,7 @@ namespace xdpu {
+               item.capture->hasCursorMetadata()
+           );
+           if (!stream) {
+-            std::println(stderr, "screencast: unable to create PipeWire stream");
++            xdpu::println(stderr, "screencast: unable to create PipeWire stream");
+             finish(2, {});
+             return;
+           }
+diff --git a/src/dbus/screenshot.cpp b/src/dbus/screenshot.cpp
+index 239c492..7453bf7 100644
+--- a/src/dbus/screenshot.cpp
++++ b/src/dbus/screenshot.cpp
+@@ -3,6 +3,7 @@
+ #include "config/config.h"
+ #include "dbus/request.h"
+ #include "loop/loop.h"
++#include "print.h"
+ #include "wayland/wayland.h"
+ 
+ #include <algorithm>
+@@ -16,7 +17,6 @@
+ #include <filesystem>
+ #include <nlohmann/json.hpp>
+ #include <optional>
+-#include <print>
+ #include <sdbus-c++/sdbus-c++.h>
+ #include <set>
+ #include <sstream>
+@@ -85,7 +85,7 @@ namespace xdpu {
+         }
+         return name;
+       } catch (const std::exception& error) {
+-        std::println(stderr, "screenshot: chooser returned invalid JSON: {}", error.what());
++        xdpu::println(stderr, "screenshot: chooser returned invalid JSON: {}", error.what());
+         return std::nullopt;
+       }
+     }
+@@ -93,7 +93,7 @@ namespace xdpu {
+     std::optional<std::filesystem::path> runtimeDir() {
+       const char* runtime = std::getenv("XDG_RUNTIME_DIR");
+       if (runtime == nullptr || *runtime == '\0') {
+-        std::println(stderr, "screenshot: XDG_RUNTIME_DIR is not set; refusing to write to a shared directory");
++        xdpu::println(stderr, "screenshot: XDG_RUNTIME_DIR is not set; refusing to write to a shared directory");
+         return std::nullopt;
+       }
+       return std::filesystem::path{runtime} / "xdg-desktop-portal-umbriel";
+@@ -118,7 +118,7 @@ namespace xdpu {
+         needSwapRB = true;
+         break;
+       default:
+-        std::println(stderr, "screenshot: unsupported screenshot DRM format 0x{:08x}", shot.format);
++        xdpu::println(stderr, "screenshot: unsupported screenshot DRM format 0x{:08x}", shot.format);
+         return std::nullopt;
+       }
+ 
+@@ -163,7 +163,7 @@ namespace xdpu {
+       std::error_code error;
+       std::filesystem::create_directories(*dir, error);
+       if (error) {
+-        std::println(stderr, "screenshot: unable to create {}: {}", dir->c_str(), error.message());
++        xdpu::println(stderr, "screenshot: unable to create {}: {}", dir->c_str(), error.message());
+         return std::nullopt;
+       }
+       (void)::chmod(dir->c_str(), 0700);
+@@ -178,7 +178,7 @@ namespace xdpu {
+           data, cairoFormat, static_cast<int>(shot.width), static_cast<int>(shot.height), static_cast<int>(shot.stride)
+       );
+       if (cairo_surface_status(surface) != CAIRO_STATUS_SUCCESS) {
+-        std::println(
++        xdpu::println(
+             stderr, "screenshot: cairo surface creation failed: {}",
+             cairo_status_to_string(cairo_surface_status(surface))
+         );
+@@ -190,7 +190,7 @@ namespace xdpu {
+       const cairo_status_t status = cairo_surface_write_to_png(surface, path.c_str());
+       cairo_surface_destroy(surface);
+       if (status != CAIRO_STATUS_SUCCESS) {
+-        std::println(
++        xdpu::println(
+             stderr, "screenshot: cairo PNG write failed for {}: {}", path.c_str(), cairo_status_to_string(status)
+         );
+         return std::nullopt;
+@@ -458,7 +458,7 @@ namespace xdpu {
+         );
+ 
+         if (!capture->session) {
+-          std::println(stderr, "screenshot: unable to create capture session for output '{}'", outputName);
++          xdpu::println(stderr, "screenshot: unable to create capture session for output '{}'", outputName);
+           finish(failureResponse, {});
+           return;
+         }
+@@ -471,7 +471,7 @@ namespace xdpu {
+           }
+           self->timeoutId = 0;
+           if (!self->done) {
+-            std::println(stderr, "screenshot: capture timed out");
++            xdpu::println(stderr, "screenshot: capture timed out");
+             self->finish(failureResponse, {});
+           }
+         });
+@@ -480,14 +480,14 @@ namespace xdpu {
+       template <typename Callback>
+       void onCaptureConstraints(CaptureState& cap, uint32_t failureResponse, Callback onComplete) {
+         if (cap.constraints.bufferWidth == 0 || cap.constraints.bufferHeight == 0) {
+-          std::println(stderr, "screenshot: empty buffer constraints");
++          xdpu::println(stderr, "screenshot: empty buffer constraints");
+           finish(failureResponse, {});
+           return;
+         }
+ 
+         const uint32_t format = WaylandContext::preferredShmFormat(cap.constraints.shmFormats);
+         if (format == 0) {
+-          std::println(stderr, "screenshot: no supported SHM format");
++          xdpu::println(stderr, "screenshot: no supported SHM format");
+           finish(failureResponse, {});
+           return;
+         }
+@@ -497,14 +497,14 @@ namespace xdpu {
+ 
+         cap.fd = memfd_create("umbriel-screenshot", MFD_CLOEXEC | MFD_ALLOW_SEALING);
+         if (cap.fd < 0 || ftruncate(cap.fd, static_cast<off_t>(cap.mappingSize)) < 0) {
+-          std::println(stderr, "screenshot: memfd allocation failed: {}", std::strerror(errno));
++          xdpu::println(stderr, "screenshot: memfd allocation failed: {}", std::strerror(errno));
+           finish(failureResponse, {});
+           return;
+         }
+ 
+         cap.mapping = mmap(nullptr, cap.mappingSize, PROT_READ | PROT_WRITE, MAP_SHARED, cap.fd, 0);
+         if (cap.mapping == MAP_FAILED) {
+-          std::println(stderr, "screenshot: mmap failed: {}", std::strerror(errno));
++          xdpu::println(stderr, "screenshot: mmap failed: {}", std::strerror(errno));
+           finish(failureResponse, {});
+           return;
+         }
+@@ -513,7 +513,7 @@ namespace xdpu {
+             cap.constraints.bufferWidth, cap.constraints.bufferHeight, format, stride, cap.fd, cap.mappingSize
+         );
+         if (cap.buffer == nullptr) {
+-          std::println(stderr, "screenshot: wl_buffer creation failed");
++          xdpu::println(stderr, "screenshot: wl_buffer creation failed");
+           finish(failureResponse, {});
+           return;
+         }
+@@ -546,7 +546,7 @@ namespace xdpu {
+               if (!self || self->done) {
+                 return;
+               }
+-              std::println(stderr, "screenshot: capture frame failed");
++              xdpu::println(stderr, "screenshot: capture frame failed");
+               self->finish(failureResponse, {});
+             }
+         );
+@@ -618,7 +618,7 @@ namespace xdpu {
+ 
+       void runChooser() {
+         if (portal.config.screencast.chooserCmd.empty()) {
+-          std::println(stderr, "screenshot: no chooser command configured; cancelling interactive screenshot");
++          xdpu::println(stderr, "screenshot: no chooser command configured; cancelling interactive screenshot");
+           finish(1, {});
+           return;
+         }
+@@ -632,7 +632,7 @@ namespace xdpu {
+                 return;
+               }
+               if (child.commandNotFound()) {
+-                std::println(
++                xdpu::println(
+                     stderr, "screenshot: chooser command not found ({}); cancelling",
+                     self->portal.config.screencast.chooserCmd
+                 );
+@@ -687,7 +687,7 @@ namespace xdpu {
+         // and a later capture would sample that overlay instead of the content.
+         outputs = portal.wayland.outputs();
+         if (outputs.empty()) {
+-          std::println(stderr, "screenshot: no outputs to pick a color from");
++          xdpu::println(stderr, "screenshot: no outputs to pick a color from");
+           finish(1, {});
+           return;
+         }
+@@ -778,13 +778,13 @@ namespace xdpu {
+       void sample(const PickPoint& point) {
+         const Frame* frame = frameAt(point);
+         if (frame == nullptr) {
+-          std::println(stderr, "screenshot: no captured output contains {},{}", point.x, point.y);
++          xdpu::println(stderr, "screenshot: no captured output contains {},{}", point.x, point.y);
+           finish(1, {});
+           return;
+         }
+         const auto color = sampleColor(frame->shot, frame->output, point.x, point.y);
+         if (!color) {
+-          std::println(stderr, "screenshot: unsupported capture format for color picking");
++          xdpu::println(stderr, "screenshot: unsupported capture format for color picking");
+           finish(1, {});
+           return;
+         }
+diff --git a/src/dbus/session.cpp b/src/dbus/session.cpp
+index 4197ffb..aa5a955 100644
+--- a/src/dbus/session.cpp
++++ b/src/dbus/session.cpp
+@@ -2,12 +2,12 @@
+ 
+ #include "loop/loop.h"
+ #include "pipewire/pipewire.h"
++#include "print.h"
+ 
+ #include <algorithm>
+ #include <chrono>
+ #include <cstdio>
+ #include <pipewire/stream.h>
+-#include <print>
+ #include <sdbus-c++/sdbus-c++.h>
+ #include <spa/buffer/buffer.h>
+ #include <spa/buffer/meta.h>
+@@ -189,7 +189,7 @@ namespace xdpu {
+         reconfiguring = true;
+         reconfigureTarget = constraints;
+         if (!stream->reconfigure(reconfigureTarget)) {
+-          std::println(stderr, "session: unable to reconfigure capture stream {}", stream->nodeId());
++          xdpu::println(stderr, "session: unable to reconfigure capture stream {}", stream->nodeId());
+           stop();
+           if (backendClosedHandler) {
+             backendClosedHandler();
+@@ -430,7 +430,7 @@ namespace xdpu {
+         try {
+           object->emitSignal("Closed").onInterface(kSessionInterface).withArguments();
+         } catch (const std::exception& error) {
+-          std::println(stderr, "session: failed to emit Closed for {}: {}", path, error.what());
++          xdpu::println(stderr, "session: failed to emit Closed for {}: {}", path, error.what());
+         }
+       }
+ 
+diff --git a/src/loop/loop.cpp b/src/loop/loop.cpp
+index 6fd1717..362ce6a 100644
+--- a/src/loop/loop.cpp
++++ b/src/loop/loop.cpp
+@@ -1,10 +1,11 @@
+ #include "loop/loop.h"
+ 
++#include "print.h"
++
+ #include <cerrno>
+ #include <cstdio>
+ #include <cstring>
+ #include <map>
+-#include <print>
+ #include <stdexcept>
+ #include <string>
+ #include <sys/epoll.h>
+@@ -76,7 +77,7 @@ namespace xdpu {
+     event.data.u64 = static_cast<uint64_t>(id);
+ 
+     if (::epoll_ctl(m_impl->epollFd, EPOLL_CTL_ADD, fd, &event) < 0) {
+-      std::println(stderr, "loop: epoll_ctl ADD failed for fd {}: {}", fd, std::strerror(errno));
++      xdpu::println(stderr, "loop: epoll_ctl ADD failed for fd {}: {}", fd, std::strerror(errno));
+       return 0;
+     }
+ 
+@@ -95,7 +96,7 @@ namespace xdpu {
+     event.data.u64 = static_cast<uint64_t>(id);
+ 
+     if (::epoll_ctl(m_impl->epollFd, EPOLL_CTL_MOD, it->second.fd, &event) < 0) {
+-      std::println(stderr, "loop: epoll_ctl MOD failed for fd {}: {}", it->second.fd, std::strerror(errno));
++      xdpu::println(stderr, "loop: epoll_ctl MOD failed for fd {}: {}", it->second.fd, std::strerror(errno));
+       return;
+     }
+ 
+@@ -109,7 +110,7 @@ namespace xdpu {
+     }
+ 
+     if (::epoll_ctl(m_impl->epollFd, EPOLL_CTL_DEL, it->second.fd, nullptr) < 0 && errno != EBADF && errno != ENOENT) {
+-      std::println(stderr, "loop: epoll_ctl DEL failed for fd {}: {}", it->second.fd, std::strerror(errno));
++      xdpu::println(stderr, "loop: epoll_ctl DEL failed for fd {}: {}", it->second.fd, std::strerror(errno));
+     }
+ 
+     m_impl->fds.erase(it);
+@@ -122,7 +123,7 @@ namespace xdpu {
+ 
+     const int timerFd = ::timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC);
+     if (timerFd < 0) {
+-      std::println(stderr, "loop: timerfd_create failed: {}", std::strerror(errno));
++      xdpu::println(stderr, "loop: timerfd_create failed: {}", std::strerror(errno));
+       return 0;
+     }
+ 
+@@ -135,7 +136,7 @@ namespace xdpu {
+     }
+ 
+     if (::timerfd_settime(timerFd, 0, &spec, nullptr) < 0) {
+-      std::println(stderr, "loop: timerfd_settime failed: {}", std::strerror(errno));
++      xdpu::println(stderr, "loop: timerfd_settime failed: {}", std::strerror(errno));
+       closeFd(timerFd);
+       return 0;
+     }
+@@ -146,7 +147,7 @@ namespace xdpu {
+     event.data.u64 = static_cast<uint64_t>(id);
+ 
+     if (::epoll_ctl(m_impl->epollFd, EPOLL_CTL_ADD, timerFd, &event) < 0) {
+-      std::println(stderr, "loop: epoll_ctl ADD failed for timerfd {}: {}", timerFd, std::strerror(errno));
++      xdpu::println(stderr, "loop: epoll_ctl ADD failed for timerfd {}: {}", timerFd, std::strerror(errno));
+       closeFd(timerFd);
+       return 0;
+     }
+@@ -160,7 +161,7 @@ namespace xdpu {
+                                 continue;
+                               }
+                               if (errno != EAGAIN && errno != EWOULDBLOCK) {
+-                                std::println(stderr, "loop: timerfd read failed: {}", std::strerror(errno));
++                                xdpu::println(stderr, "loop: timerfd read failed: {}", std::strerror(errno));
+                               }
+                               break;
+                             }
+@@ -203,7 +204,7 @@ namespace xdpu {
+         if (errno == EINTR) {
+           continue;
+         }
+-        std::println(stderr, "loop: epoll_wait failed: {}", std::strerror(errno));
++        xdpu::println(stderr, "loop: epoll_wait failed: {}", std::strerror(errno));
+         break;
+       }
+ 
+diff --git a/src/main.cpp b/src/main.cpp
+index fe3cb9e..aa1db07 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -2,6 +2,7 @@
+ #include "dbus/dbus.h"
+ #include "loop/loop.h"
+ #include "pipewire/pipewire.h"
++#include "print.h"
+ #include "umbriel/ipc.h"
+ #include "wayland/wayland.h"
+ 
+@@ -10,7 +11,6 @@
+ #include <cstdio>
+ #include <cstring>
+ #include <exception>
+-#include <print>
+ #include <sys/epoll.h>
+ #include <sys/signalfd.h>
+ #include <unistd.h>
+@@ -23,7 +23,7 @@ int main() {
+     sigaddset(&mask, SIGINT);
+     sigaddset(&mask, SIGTERM);
+     if (sigprocmask(SIG_BLOCK, &mask, nullptr) < 0) {
+-      std::println(stderr, "main: sigprocmask failed: {}", std::strerror(errno));
++      xdpu::println(stderr, "main: sigprocmask failed: {}", std::strerror(errno));
+       return 1;
+     }
+ 
+@@ -50,7 +50,7 @@ int main() {
+ 
+     const int sigFd = signalfd(-1, &mask, SFD_NONBLOCK | SFD_CLOEXEC);
+     if (sigFd < 0) {
+-      std::println(stderr, "main: signalfd failed: {}", std::strerror(errno));
++      xdpu::println(stderr, "main: signalfd failed: {}", std::strerror(errno));
+       return 1;
+     }
+ 
+@@ -66,7 +66,7 @@ int main() {
+           continue;
+         }
+         if (size < 0 && errno != EAGAIN && errno != EWOULDBLOCK) {
+-          std::println(stderr, "main: signalfd read failed: {}", std::strerror(errno));
++          xdpu::println(stderr, "main: signalfd read failed: {}", std::strerror(errno));
+         }
+         break;
+       }
+@@ -74,7 +74,7 @@ int main() {
+     });
+ 
+     if (sigWatch == 0) {
+-      std::println(stderr, "main: unable to add signalfd to loop");
++      xdpu::println(stderr, "main: unable to add signalfd to loop");
+       close(sigFd);
+       return 1;
+     }
+@@ -84,7 +84,7 @@ int main() {
+     close(sigFd);
+     return wayland.connected() ? 0 : 1;
+   } catch (const std::exception& error) {
+-    std::println(stderr, "main: fatal error: {}", error.what());
++    xdpu::println(stderr, "main: fatal error: {}", error.what());
+     return 1;
+   }
+ }
+diff --git a/src/picker/main.cpp b/src/picker/main.cpp
+index c7f4eef..55d0ed5 100644
+--- a/src/picker/main.cpp
++++ b/src/picker/main.cpp
+@@ -9,6 +9,7 @@
+ #include "picker/picker_window.h"
+ #include "picker/request.h"
+ #include "picker/theme.h"
++#include "print.h"
+ #include "render/animation/animation_manager.h"
+ #include "render/gl_shared_context.h"
+ #include "render/render_context.h"
+@@ -22,7 +23,6 @@
+ #include <exception>
+ #include <filesystem>
+ #include <optional>
+-#include <print>
+ #include <stdexcept>
+ #include <utility>
+ #include <wayland-client.h>
+@@ -131,7 +131,7 @@ int main() {
+   try {
+     run(request);
+   } catch (const std::exception& error) {
+-    std::println(stderr, "umbriel-share-picker: {}", error.what());
++    xdpu::println(stderr, "umbriel-share-picker: {}", error.what());
+     status = EXIT_FAILURE;
+   }
+   std::signal(SIGTERM, previousTerm);
+diff --git a/src/picker/picker_window.cpp b/src/picker/picker_window.cpp
+index c327d3f..cbbed7e 100644
+--- a/src/picker/picker_window.cpp
++++ b/src/picker/picker_window.cpp
+@@ -4,6 +4,7 @@
+ #include "core/input/key_symbols.h"
+ #include "core/ui_phase.h"
+ #include "picker/decoration.h"
++#include "print.h"
+ #include "render/animation/animation_manager.h"
+ #include "render/core/texture_manager.h"
+ #include "render/render_context.h"
+@@ -31,7 +32,6 @@
+ #include <functional>
+ #include <linux/input-event-codes.h>
+ #include <nlohmann/json.hpp>
+-#include <print>
+ #include <ranges>
+ #include <stdexcept>
+ #include <utility>
+@@ -893,7 +893,7 @@ namespace xdpu::picker {
+     if (m_previews) {
+       m_previews->stop();
+     }
+-    std::println("{}", response);
++    xdpu::println("{}", response);
+     std::fflush(stdout);
+   }
+ 
+diff --git a/src/picker/previews.cpp b/src/picker/previews.cpp
+index 9c9c206..70fc4a5 100644
+--- a/src/picker/previews.cpp
++++ b/src/picker/previews.cpp
+@@ -1,6 +1,7 @@
+ #include "picker/previews.h"
+ 
+ #include "loop/loop.h"
++#include "print.h"
+ #include "wayland/wayland.h"
+ 
+ #include <algorithm>
+@@ -9,7 +10,6 @@
+ #include <deque>
+ #include <drm_fourcc.h>
+ #include <mutex>
+-#include <print>
+ #include <sys/mman.h>
+ #include <thread>
+ #include <unistd.h>
+@@ -231,7 +231,7 @@ namespace xdpu {
+             }
+           }
+         } catch (const std::exception& error) {
+-          std::println(stderr, "umbriel-share-picker: preview unavailable: {}", error.what());
++          xdpu::println(stderr, "umbriel-share-picker: preview unavailable: {}", error.what());
+         }
+         {
+           std::scoped_lock lock(mutex);
+diff --git a/src/picker/request.cpp b/src/picker/request.cpp
+index 2a47790..a83ba91 100644
+--- a/src/picker/request.cpp
++++ b/src/picker/request.cpp
+@@ -1,8 +1,9 @@
+ #include "picker/request.h"
+ 
++#include "print.h"
++
+ #include <iostream>
+ #include <nlohmann/json.hpp>
+-#include <print>
+ 
+ using nlohmann::json;
+ 
+@@ -94,7 +95,7 @@ namespace xdpu::picker {
+         }
+       }
+     } catch (const json::exception& error) {
+-      std::println(stderr, "umbriel-share-picker: invalid request JSON: {}", error.what());
++      xdpu::println(stderr, "umbriel-share-picker: invalid request JSON: {}", error.what());
+     }
+ 
+     return request;
+diff --git a/src/pipewire/pipewire.cpp b/src/pipewire/pipewire.cpp
+index 28b9f60..1058aba 100644
+--- a/src/pipewire/pipewire.cpp
++++ b/src/pipewire/pipewire.cpp
+@@ -1,6 +1,7 @@
+ #include "pipewire/pipewire.h"
+ 
+ #include "loop/loop.h"
++#include "print.h"
+ #include "wayland/capture_transform.h"
+ 
+ #include <algorithm>
+@@ -20,7 +21,6 @@
+ #include <pipewire/properties.h>
+ #include <pipewire/stream.h>
+ #include <pipewire/version.h>
+-#include <print>
+ #include <spa/buffer/alloc.h>
+ #include <spa/buffer/meta.h>
+ #include <spa/param/buffers.h>
+@@ -189,7 +189,7 @@ namespace xdpu {
+       }
+       // The core is still emitting this event; reconnect from the next createStream().
+       static_cast<CoreConnection*>(data)->lost = true;
+-      std::println(stderr, "pipewire: connection lost: {}", message == nullptr ? spa_strerror(res) : message);
++      xdpu::println(stderr, "pipewire: connection lost: {}", message == nullptr ? spa_strerror(res) : message);
+     }
+ 
+     constexpr pw_core_events kCoreEvents = {
+@@ -463,13 +463,13 @@ namespace xdpu {
+       const size_t size = static_cast<size_t>(stride) * height;
+       const int fd = createMemfd("umbriel-pw-shm", size);
+       if (fd < 0) {
+-        std::println(stderr, "pipewire: memfd allocation failed: {}", std::strerror(errno));
++        xdpu::println(stderr, "pipewire: memfd allocation failed: {}", std::strerror(errno));
+         return nullptr;
+       }
+ 
+       void* map = mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+       if (map == MAP_FAILED) {
+-        std::println(stderr, "pipewire: mmap failed for SHM buffer: {}", std::strerror(errno));
++        xdpu::println(stderr, "pipewire: mmap failed for SHM buffer: {}", std::strerror(errno));
+         close(fd);
+         return nullptr;
+       }
+@@ -499,7 +499,7 @@ namespace xdpu {
+ 
+       if (allocation.bo != nullptr) {
+         if (buffer->n_datas != allocation.planes.size()) {
+-          std::println(
++          xdpu::println(
+               stderr, "pipewire: expected {} DMA-BUF planes, got {}", allocation.planes.size(), buffer->n_datas
+           );
+           return;
+@@ -560,7 +560,7 @@ namespace xdpu {
+       const int dataTypes = choice.dmabuf ? (1 << SPA_DATA_DmaBuf) : (1 << SPA_DATA_MemFd);
+       const int blocks = choice.dmabuf ? dmabufPlaneCount(choice) : 1;
+       if (blocks <= 0) {
+-        std::println(
++        xdpu::println(
+             stderr, "pipewire: cannot determine plane count for DMA-BUF format 0x{:08x} modifier 0x{:016x}", choice.drm,
+             static_cast<unsigned long long>(choice.modifier)
+         );
+@@ -633,7 +633,7 @@ namespace xdpu {
+       }
+       pw_core* connected = pw_context_connect(context, nullptr, 0);
+       if (connected == nullptr) {
+-        std::println(stderr, "pipewire: unable to connect to core: {}", std::strerror(errno));
++        xdpu::println(stderr, "pipewire: unable to connect to core: {}", std::strerror(errno));
+         return false;
+       }
+       core = std::make_shared<CoreConnection>(connected);
+@@ -694,7 +694,7 @@ namespace xdpu {
+         } else {
+           // Say so: a consumer that cannot import dmabuf sees only "no more
+           // input formats" on its side, with nothing here naming the cause.
+-          std::println(stderr, "pipewire: shm format 0x{:08x} has no SPA mapping; not advertised", shmFormat);
++          xdpu::println(stderr, "pipewire: shm format 0x{:08x} has no SPA mapping; not advertised", shmFormat);
+         }
+       }
+       return list;
+@@ -704,7 +704,7 @@ namespace xdpu {
+       (void)oldState;
+       auto* stream = static_cast<PipeWireStream*>(data);
+       if (state == PW_STREAM_STATE_ERROR) {
+-        std::println(stderr, "pipewire: stream error: {}", error == nullptr ? "unknown" : error);
++        xdpu::println(stderr, "pipewire: stream error: {}", error == nullptr ? "unknown" : error);
+       }
+       const auto stateChanged = stream->onStateChanged;
+       const auto processRequest = stream->onProcessRequest;
+@@ -763,7 +763,7 @@ namespace xdpu {
+ 
+       const FormatChoice choice = impl.currentChoice();
+       if (!choice.valid) {
+-        std::println(stderr, "pipewire: no supported format for new buffer");
++        xdpu::println(stderr, "pipewire: no supported format for new buffer");
+         return;
+       }
+ 
+@@ -828,14 +828,14 @@ namespace xdpu {
+ 
+     m_impl->pwLoop = pw_loop_new(nullptr);
+     if (m_impl->pwLoop == nullptr) {
+-      std::println(stderr, "pipewire: unable to create loop");
++      xdpu::println(stderr, "pipewire: unable to create loop");
+       return;
+     }
+ 
+     pw_loop_enter(m_impl->pwLoop);
+     m_impl->context = pw_context_new(m_impl->pwLoop, nullptr, 0);
+     if (m_impl->context == nullptr) {
+-      std::println(stderr, "pipewire: unable to create context");
++      xdpu::println(stderr, "pipewire: unable to create context");
+       return;
+     }
+ 
+@@ -874,14 +874,14 @@ namespace xdpu {
+     );
+     stream->m_impl->stream = pw_stream_new(m_impl->core->core, "umbriel-screen-capture", props);
+     if (stream->m_impl->stream == nullptr) {
+-      std::println(stderr, "pipewire: unable to create stream");
++      xdpu::println(stderr, "pipewire: unable to create stream");
+       return nullptr;
+     }
+     pw_stream_add_listener(stream->m_impl->stream, &stream->m_impl->streamListener, &kStreamEvents, stream.get());
+ 
+     PodList params = buildFormatParams(*stream->m_impl);
+     if (params.pods.empty()) {
+-      std::println(stderr, "pipewire: capture constraints contain no PipeWire-compatible formats");
++      xdpu::println(stderr, "pipewire: capture constraints contain no PipeWire-compatible formats");
+       return nullptr;
+     }
+ 
+@@ -891,7 +891,7 @@ namespace xdpu {
+         stream->m_impl->stream, PW_DIRECTION_OUTPUT, PW_ID_ANY, flags, params.pods.data(), params.pods.size()
+     );
+     if (rc < 0) {
+-      std::println(stderr, "pipewire: unable to connect stream: {}", spa_strerror(rc));
++      xdpu::println(stderr, "pipewire: unable to connect stream: {}", spa_strerror(rc));
+       return nullptr;
+     }
+ 
+@@ -1075,7 +1075,7 @@ namespace xdpu {
+ 
+     const int rc = pw_stream_update_params(m_impl->stream, params.pods.data(), params.pods.size());
+     if (rc < 0) {
+-      std::println(stderr, "pipewire: unable to reconfigure stream: {}", spa_strerror(rc));
++      xdpu::println(stderr, "pipewire: unable to reconfigure stream: {}", spa_strerror(rc));
+       m_impl->width = previousWidth;
+       m_impl->height = previousHeight;
+       m_impl->constraints = std::move(previousConstraints);
+@@ -1104,7 +1104,7 @@ namespace xdpu {
+     }
+     const int rc = pw_stream_set_active(m_impl->stream, active);
+     if (rc < 0) {
+-      std::println(stderr, "pipewire: unable to change stream activity: {}", spa_strerror(rc));
++      xdpu::println(stderr, "pipewire: unable to change stream activity: {}", spa_strerror(rc));
+       return false;
+     }
+     return true;
+diff --git a/src/shortcuts/main.cpp b/src/shortcuts/main.cpp
+index b86a976..2af373f 100644
+--- a/src/shortcuts/main.cpp
++++ b/src/shortcuts/main.cpp
+@@ -10,6 +10,7 @@
+ #include "picker/decoration.h"
+ #include "picker/main_loop.h"
+ #include "picker/theme.h"
++#include "print.h"
+ #include "render/animation/animation_manager.h"
+ #include "render/gl_shared_context.h"
+ #include "render/render_context.h"
+@@ -36,7 +37,6 @@
+ #include <map>
+ #include <nlohmann/json.hpp>
+ #include <optional>
+-#include <print>
+ #include <set>
+ #include <stdexcept>
+ #include <string>
+@@ -657,7 +657,7 @@ int main(int argc, char** argv) {
+     std::signal(SIGINT, xdpu::shortcuts::stop);
+     xdpu::shortcuts::run(filter);
+   } catch (const std::exception& error) {
+-    std::println(stderr, "umbriel-global-shortcuts-editor: {}", error.what());
++    xdpu::println(stderr, "umbriel-global-shortcuts-editor: {}", error.what());
+     return EXIT_FAILURE;
+   }
+   return EXIT_SUCCESS;
+diff --git a/src/umbriel/ipc.cpp b/src/umbriel/ipc.cpp
+index 476c474..f184d91 100644
+--- a/src/umbriel/ipc.cpp
++++ b/src/umbriel/ipc.cpp
+@@ -1,6 +1,7 @@
+ #include "umbriel/ipc.h"
+ 
+ #include "loop/loop.h"
++#include "print.h"
+ 
+ #include <cerrno>
+ #include <cstdio>
+@@ -8,7 +9,6 @@
+ #include <cstring>
+ #include <fcntl.h>
+ #include <nlohmann/json.hpp>
+-#include <print>
+ #include <string_view>
+ #include <sys/epoll.h>
+ #include <sys/socket.h>
+@@ -60,18 +60,18 @@ namespace xdpu {
+           focusedWindowHandler(std::move(focusedWindowHandler)), focusedOutputHandler(std::move(focusedOutputHandler)) {
+       const std::string path = socketPath();
+       if (path.empty()) {
+-        std::println(stderr, "umbriel-ipc: compositor socket path is unavailable");
++        xdpu::println(stderr, "umbriel-ipc: compositor socket path is unavailable");
+         return;
+       }
+       fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
+       if (fd < 0) {
+-        std::println(stderr, "umbriel-ipc: socket failed: {}", std::strerror(errno));
++        xdpu::println(stderr, "umbriel-ipc: socket failed: {}", std::strerror(errno));
+         return;
+       }
+ 
+       sockaddr_un address{};
+       if (path.size() >= sizeof(address.sun_path)) {
+-        std::println(stderr, "umbriel-ipc: compositor socket path is too long");
++        xdpu::println(stderr, "umbriel-ipc: compositor socket path is too long");
+         closeFd(fd);
+         fd = -1;
+         return;
+@@ -79,7 +79,7 @@ namespace xdpu {
+       address.sun_family = AF_UNIX;
+       path.copy(address.sun_path, path.size());
+       if (connect(fd, reinterpret_cast<sockaddr*>(&address), sizeof(address)) < 0) {
+-        std::println(stderr, "umbriel-ipc: connect failed: {}", std::strerror(errno));
++        xdpu::println(stderr, "umbriel-ipc: connect failed: {}", std::strerror(errno));
+         closeFd(fd);
+         fd = -1;
+         return;
+@@ -97,7 +97,7 @@ namespace xdpu {
+         if (written < 0 && errno == EINTR) {
+           continue;
+         }
+-        std::println(stderr, "umbriel-ipc: subscribe failed: {}", std::strerror(errno));
++        xdpu::println(stderr, "umbriel-ipc: subscribe failed: {}", std::strerror(errno));
+         closeFd(fd);
+         fd = -1;
+         return;
+@@ -105,7 +105,7 @@ namespace xdpu {
+ 
+       const int flags = fcntl(fd, F_GETFL, 0);
+       if (flags < 0 || fcntl(fd, F_SETFL, flags | O_NONBLOCK) < 0) {
+-        std::println(stderr, "umbriel-ipc: failed to make socket nonblocking: {}", std::strerror(errno));
++        xdpu::println(stderr, "umbriel-ipc: failed to make socket nonblocking: {}", std::strerror(errno));
+         closeFd(fd);
+         fd = -1;
+         return;
+@@ -151,7 +151,7 @@ namespace xdpu {
+           loop.updateFd(watch, EPOLLIN | EPOLLOUT | EPOLLERR | EPOLLHUP);
+           return;
+         }
+-        std::println(stderr, "umbriel-ipc: send failed: {}", std::strerror(errno));
++        xdpu::println(stderr, "umbriel-ipc: send failed: {}", std::strerror(errno));
+         disconnect();
+         return;
+       }
+@@ -201,7 +201,7 @@ namespace xdpu {
+           continue;
+         }
+         if (errno != EAGAIN && errno != EWOULDBLOCK) {
+-          std::println(stderr, "umbriel-ipc: receive failed: {}", std::strerror(errno));
++          xdpu::println(stderr, "umbriel-ipc: receive failed: {}", std::strerror(errno));
+           disconnect();
+           return;
+         }
+@@ -218,11 +218,11 @@ namespace xdpu {
+         try {
+           handleLine(line);
+         } catch (const nlohmann::json::exception& error) {
+-          std::println(stderr, "umbriel-ipc: ignoring malformed event: {}", error.what());
++          xdpu::println(stderr, "umbriel-ipc: ignoring malformed event: {}", error.what());
+         }
+       }
+       if (input.size() > 1024 * 1024) {
+-        std::println(stderr, "umbriel-ipc: event exceeds 1 MiB without newline; disconnecting");
++        xdpu::println(stderr, "umbriel-ipc: event exceeds 1 MiB without newline; disconnecting");
+         disconnect();
+       }
+     }
+diff --git a/src/wayland/wayland.cpp b/src/wayland/wayland.cpp
+index 85f5cd7..1a76752 100644
+--- a/src/wayland/wayland.cpp
++++ b/src/wayland/wayland.cpp
+@@ -1,6 +1,7 @@
+ #include "wayland/wayland.h"
+ 
+ #include "loop/loop.h"
++#include "print.h"
+ 
+ #include <algorithm>
+ #include <cerrno>
+@@ -15,7 +16,6 @@
+ #include <linux-dmabuf-v1-client-protocol.h>
+ #include <memory>
+ #include <nlohmann/json.hpp>
+-#include <print>
+ #include <string_view>
+ #include <sys/epoll.h>
+ #include <sys/mman.h>
+@@ -122,7 +122,7 @@ namespace xdpu {
+       }
+       disconnected = true;
+       cancelPreparedRead();
+-      std::println(stderr, "wayland: compositor connection closed");
++      xdpu::println(stderr, "wayland: compositor connection closed");
+       loop.quit();
+     }
+ 
+@@ -720,14 +720,14 @@ namespace xdpu {
+ 
+       const uint32_t format = preferredCursorFormat(constraints.shmFormats);
+       if (format == 0) {
+-        std::println(stderr, "wayland: cursor capture has no supported 32-bit SHM format");
++        xdpu::println(stderr, "wayland: cursor capture has no supported 32-bit SHM format");
+         return false;
+       }
+ 
+       const uint64_t stride = static_cast<uint64_t>(constraints.bufferWidth) * 4U;
+       const uint64_t size = stride * constraints.bufferHeight;
+       if (stride > INT32_MAX || size > INT32_MAX) {
+-        std::println(stderr, "wayland: cursor capture buffer is too large");
++        xdpu::println(stderr, "wayland: cursor capture buffer is too large");
+         return false;
+       }
+ 
+@@ -736,14 +736,14 @@ namespace xdpu {
+         if (fd >= 0) {
+           close(fd);
+         }
+-        std::println(stderr, "wayland: unable to allocate cursor capture buffer: {}", std::strerror(errno));
++        xdpu::println(stderr, "wayland: unable to allocate cursor capture buffer: {}", std::strerror(errno));
+         return false;
+       }
+ 
+       void* mapping = mmap(nullptr, static_cast<size_t>(size), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+       if (mapping == MAP_FAILED) {
+         close(fd);
+-        std::println(stderr, "wayland: unable to map cursor capture buffer: {}", std::strerror(errno));
++        xdpu::println(stderr, "wayland: unable to map cursor capture buffer: {}", std::strerror(errno));
+         return false;
+       }
+ 
+@@ -1144,7 +1144,7 @@ namespace xdpu {
+         // original cursor-free session instead of recreating it with
+         // PAINT_CURSORS.  This degrades to a hidden cursor rather than
+         // irreversibly baking one into every frame.
+-        std::println(stderr, "wayland: cursor metadata capture is unavailable; hiding cursor");
++        xdpu::println(stderr, "wayland: cursor metadata capture is unavailable; hiding cursor");
+       }
+       impl.flushDisplay();
+       return capture;
+@@ -1155,7 +1155,7 @@ namespace xdpu {
+   WaylandContext::WaylandContext(Loop& loop) : m_impl(std::make_unique<Impl>(*this, loop)) {
+     m_impl->display = wl_display_connect(nullptr);
+     if (m_impl->display == nullptr) {
+-      std::println(stderr, "wayland: unable to connect to compositor");
++      xdpu::println(stderr, "wayland: unable to connect to compositor");
+       return;
+     }
+ 
+@@ -1240,12 +1240,12 @@ namespace xdpu {
+       const std::string& outputName, CaptureCursorMode cursorMode, ConstraintsCallback constraintsCb
+   ) {
+     if (m_impl->outputSourceManager == nullptr) {
+-      std::println(stderr, "wayland: output capture source manager is unavailable");
++      xdpu::println(stderr, "wayland: output capture source manager is unavailable");
+       return nullptr;
+     }
+     Impl::OutputState* output = m_impl->findOutput(outputName);
+     if (output == nullptr) {
+-      std::println(stderr, "wayland: output '{}' is unavailable", outputName);
++      xdpu::println(stderr, "wayland: output '{}' is unavailable", outputName);
+       return nullptr;
+     }
+ 
+@@ -1264,12 +1264,12 @@ namespace xdpu {
+       const std::string& identifier, CaptureCursorMode cursorMode, ConstraintsCallback constraintsCb
+   ) {
+     if (m_impl->toplevelSourceManager == nullptr) {
+-      std::println(stderr, "wayland: toplevel capture source manager is unavailable");
++      xdpu::println(stderr, "wayland: toplevel capture source manager is unavailable");
+       return nullptr;
+     }
+     Impl::ToplevelState* toplevel = m_impl->findToplevel(identifier);
+     if (toplevel == nullptr) {
+-      std::println(stderr, "wayland: toplevel '{}' is unavailable", identifier);
++      xdpu::println(stderr, "wayland: toplevel '{}' is unavailable", identifier);
+       return nullptr;
+     }
+ 
+diff --git a/tests/capture_transform.cpp b/tests/capture_transform.cpp
+index f30f328..2101b4a 100644
+--- a/tests/capture_transform.cpp
++++ b/tests/capture_transform.cpp
+@@ -1,15 +1,16 @@
+ #include "wayland/capture_transform.h"
+ 
++#include "print.h"
++
+ #include <array>
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+-#include <print>
+ 
+ namespace {
+   void require(bool condition, const char* message) {
+     if (!condition) {
+-      std::println(stderr, "{}", message);
++      xdpu::println(stderr, "{}", message);
+       std::exit(EXIT_FAILURE);
+     }
+   }
+diff --git a/tests/daemon_shutdown.cpp b/tests/daemon_shutdown.cpp
+index 9cd90aa..734a623 100644
+--- a/tests/daemon_shutdown.cpp
++++ b/tests/daemon_shutdown.cpp
+@@ -1,5 +1,6 @@
+ #include "dbus/global_shortcuts_credentials.h"
+ #include "global_shortcuts_fixture.h"
++#include "print.h"
+ 
+ #include <algorithm>
+ #include <chrono>
+@@ -8,7 +9,6 @@
+ #include <filesystem>
+ #include <functional>
+ #include <map>
+-#include <print>
+ #include <sdbus-c++/sdbus-c++.h>
+ #include <utility>
+ 
+@@ -272,10 +272,10 @@ int main(int argc, char** argv) {
+     const Runtime runtime;
+     checkShutdown(argv[1], SIGTERM);
+     checkShutdown(argv[1], SIGINT);
+-    std::println("daemon shutdown handles SIGTERM and SIGINT with pending requests");
++    xdpu::println("daemon shutdown handles SIGTERM and SIGINT with pending requests");
+     return EXIT_SUCCESS;
+   } catch (const std::exception& error) {
+-    std::println(stderr, "daemon shutdown: {}", error.what());
++    xdpu::println(stderr, "daemon shutdown: {}", error.what());
+     return EXIT_FAILURE;
+   }
+ }
+diff --git a/tests/global_shortcuts_client.cpp b/tests/global_shortcuts_client.cpp
+index 1121a20..8d99ca8 100644
+--- a/tests/global_shortcuts_client.cpp
++++ b/tests/global_shortcuts_client.cpp
+@@ -1,5 +1,6 @@
+ #include "global_shortcuts_fixture.h"
+ #include "loop/loop.h"
++#include "print.h"
+ #include "wayland/global_shortcuts.h"
+ #include "wayland/wayland.h"
+ 
+@@ -14,7 +15,6 @@
+ #include <nlohmann/json.hpp>
+ #include <optional>
+ #include <poll.h>
+-#include <print>
+ #include <stdexcept>
+ #include <string>
+ #include <sys/socket.h>
+@@ -397,10 +397,10 @@ int main() {
+     malformedRepliesAndTimeouts();
+     validationLimitsAndReentrancy();
+   } catch (const std::exception& error) {
+-    std::println(stderr, "global shortcuts client: {}", error.what());
++    xdpu::println(stderr, "global shortcuts client: {}", error.what());
+     return EXIT_FAILURE;
+   }
+-  std::println(
++  xdpu::println(
+       "global shortcut transport, lifecycle, bounds, deadlines, and "
+       "reentrancy passed"
+   );
+diff --git a/tests/global_shortcuts_credentials.cpp b/tests/global_shortcuts_credentials.cpp
+index 137a173..bf99bcb 100644
+--- a/tests/global_shortcuts_credentials.cpp
++++ b/tests/global_shortcuts_credentials.cpp
+@@ -1,5 +1,7 @@
+ #include "dbus/global_shortcuts_credentials.h"
+ 
++#include "print.h"
++
+ #include <array>
+ #include <cerrno>
+ #include <cstdlib>
+@@ -7,7 +9,6 @@
+ #include <fstream>
+ #include <iterator>
+ #include <nlohmann/json.hpp>
+-#include <print>
+ #include <stdexcept>
+ #include <string>
+ #include <sys/stat.h>
+@@ -457,10 +458,10 @@ int main() {
+     invalidState();
+     unsafeFiles();
+     boundsAndAtomicFailure();
+-    std::println("global shortcuts credential cache passed");
++    xdpu::println("global shortcuts credential cache passed");
+     return 0;
+   } catch (const std::exception& error) {
+-    std::println(stderr, "global shortcuts credential cache: {}", error.what());
++    xdpu::println(stderr, "global shortcuts credential cache: {}", error.what());
+     return 1;
+   }
+ }
+diff --git a/tests/global_shortcuts_portal.cpp b/tests/global_shortcuts_portal.cpp
+index 45f38d2..856fc58 100644
+--- a/tests/global_shortcuts_portal.cpp
++++ b/tests/global_shortcuts_portal.cpp
+@@ -3,6 +3,7 @@
+ #include "dbus/request.h"
+ #include "dbus/screenshot.h"
+ #include "global_shortcuts_fixture.h"
++#include "print.h"
+ 
+ #include <chrono>
+ #include <fcntl.h>
+@@ -12,7 +13,6 @@
+ #include <functional>
+ #include <iterator>
+ #include <limits>
+-#include <print>
+ #include <sdbus-c++/sdbus-c++.h>
+ #include <set>
+ #include <source_location>
+@@ -679,10 +679,10 @@ int main() {
+     restoredRebindWaitsForPersistence();
+     validationMissingBridgeAndDeadlines();
+     screenshotRequiresFrontend();
+-    std::println("global shortcuts portal methods, ownership, persistence, cancellation, and deadlines passed");
++    xdpu::println("global shortcuts portal methods, ownership, persistence, cancellation, and deadlines passed");
+     return EXIT_SUCCESS;
+   } catch (const std::exception& error) {
+-    std::println(stderr, "global shortcuts portal: {}", error.what());
++    xdpu::println(stderr, "global shortcuts portal: {}", error.what());
+     return EXIT_FAILURE;
+   }
+ }
+diff --git a/tests/global_shortcuts_portal_client.cpp b/tests/global_shortcuts_portal_client.cpp
+index fcced9a..8ab7f75 100644
+--- a/tests/global_shortcuts_portal_client.cpp
++++ b/tests/global_shortcuts_portal_client.cpp
+@@ -1,5 +1,7 @@
+ // Drives the public GlobalShortcuts frontend. JSON commands on stdin and JSON
+ // events on stdout let an isolated test control approval and input separately.
++#include "print.h"
++
+ #include <algorithm>
+ #include <array>
+ #include <cerrno>
+@@ -10,7 +12,6 @@
+ #include <memory>
+ #include <nlohmann/json.hpp>
+ #include <poll.h>
+-#include <print>
+ #include <sdbus-c++/sdbus-c++.h>
+ #include <stdexcept>
+ #include <string>
+@@ -36,7 +37,7 @@ namespace {
+     }
+   }
+ 
+-  void emit(const Json& event) { std::println("{}", event.dump()); }
++  void emit(const Json& event) { xdpu::println("{}", event.dump()); }
+ 
+   Json shortcutsJson(const Shortcuts& shortcuts) {
+     Json result = Json::array();
+@@ -452,20 +453,20 @@ namespace {
+ int main(int argc, char** argv) {
+   setvbuf(stdout, nullptr, _IOLBF, 0);
+   if (argc == 2 && std::string_view(argv[1]) == "--help") {
+-    std::println("usage: global-shortcuts-test-client [APPLICATION_ID]");
+-    std::println("       global-shortcuts-test-client --probe-session SESSION_HANDLE [REQUEST_HANDLE]");
+-    std::println("       global-shortcuts-test-client --probe-replacement SESSION_HANDLE");
+-    std::println("Use a private portal frontend with a matching desktop entry. One JSON command per line:");
+-    std::println("{}", R"({"op":"create","session":"main","tag":"create"})");
+-    std::println(
++    xdpu::println("usage: global-shortcuts-test-client [APPLICATION_ID]");
++    xdpu::println("       global-shortcuts-test-client --probe-session SESSION_HANDLE [REQUEST_HANDLE]");
++    xdpu::println("       global-shortcuts-test-client --probe-replacement SESSION_HANDLE");
++    xdpu::println("Use a private portal frontend with a matching desktop entry. One JSON command per line:");
++    xdpu::println("{}", R"({"op":"create","session":"main","tag":"create"})");
++    xdpu::println(
+         "{}",
+         R"({"op":"bind","session":"main","tag":"bind","shortcuts":[{"id":"talk","description":"Talk","preferred_trigger":"CTRL+m"}]})"
+     );
+-    std::println("{}", R"({"op":"list","session":"main","tag":"list"})");
+-    std::println("{}", R"({"op":"cancel"})");
+-    std::println("{}", R"({"op":"configure","session":"main"})");
+-    std::println("{}", R"({"op":"close","session":"main"})");
+-    std::println("{}", R"({"op":"quit"})");
++    xdpu::println("{}", R"({"op":"list","session":"main","tag":"list"})");
++    xdpu::println("{}", R"({"op":"cancel"})");
++    xdpu::println("{}", R"({"op":"configure","session":"main"})");
++    xdpu::println("{}", R"({"op":"close","session":"main"})");
++    xdpu::println("{}", R"({"op":"quit"})");
+     return EXIT_SUCCESS;
+   }
+   try {
+@@ -484,10 +485,10 @@ int main(int argc, char** argv) {
+     client.run();
+     return EXIT_SUCCESS;
+   } catch (const Json::exception&) {
+-    std::println(stderr, "global-shortcuts-test-client: invalid JSON command or public result");
++    xdpu::println(stderr, "global-shortcuts-test-client: invalid JSON command or public result");
+     return EXIT_FAILURE;
+   } catch (const std::exception& error) {
+-    std::println(stderr, "global-shortcuts-test-client: {}", error.what());
++    xdpu::println(stderr, "global-shortcuts-test-client: {}", error.what());
+     return EXIT_FAILURE;
+   }
+ }
+diff --git a/tests/input_capture_client.cpp b/tests/input_capture_client.cpp
+index 0680577..c5d16f8 100644
+--- a/tests/input_capture_client.cpp
++++ b/tests/input_capture_client.cpp
+@@ -1,6 +1,8 @@
+ // Drives the real portal frontend and keeps its D-Bus session and EI receiver
+ // alive together. Stdin commands let an isolated compositor supply physical
+ // input.
++#include "print.h"
++
+ #include <algorithm>
+ #include <cerrno>
+ #include <cstdio>
+@@ -12,7 +14,6 @@
+ #include <map>
+ #include <memory>
+ #include <poll.h>
+-#include <print>
+ #include <sdbus-c++/sdbus-c++.h>
+ #include <sstream>
+ #include <stdexcept>
+@@ -42,13 +43,13 @@ namespace {
+             }
+             m_activation = options.at("activation_id").get<uint32_t>();
+             const uint32_t barrier = options.contains("barrier_id") ? options.at("barrier_id").get<uint32_t>() : 0;
+-            std::println("activated id={} barrier={}", m_activation, barrier);
++            xdpu::println("activated id={} barrier={}", m_activation, barrier);
+           });
+       m_portal->uponSignal("Deactivated")
+           .onInterface(kInterface)
+           .call([this](const sdbus::ObjectPath& session, Dict options) {
+             if (session == m_session) {
+-              std::println("deactivated id={}", options.at("activation_id").get<uint32_t>());
++              xdpu::println("deactivated id={}", options.at("activation_id").get<uint32_t>());
+             }
+           });
+       m_portal->uponSignal("Disabled")
+@@ -62,7 +63,7 @@ namespace {
+           .onInterface(kInterface)
+           .call([this](const sdbus::ObjectPath& session, Dict options) {
+             if (session == m_session) {
+-              std::println("zones-changed invalidated={}", options.at("zone_set").get<uint32_t>());
++              xdpu::println("zones-changed invalidated={}", options.at("zone_set").get<uint32_t>());
+             }
+           });
+       sdbus::Variant version;
+@@ -164,7 +165,7 @@ namespace {
+           const uint64_t y = ei_region_get_y(region);
+           const uint64_t width = ei_region_get_width(region);
+           const uint64_t height = ei_region_get_height(region);
+-          std::println(
++          xdpu::println(
+               "ei-region label={} x={} y={} width={} height={} scale={:.3f}", label, x, y, width, height,
+               ei_region_get_physical_scale(region)
+           );
+@@ -175,7 +176,7 @@ namespace {
+           ++count;
+         }
+       }
+-      std::println(
++      xdpu::println(
+           "ei-regions label={} count={} width={} height={}", label, count, count != 0 ? right - minimumX : 0,
+           count != 0 ? bottom - minimumY : 0
+       );
+@@ -196,7 +197,7 @@ namespace {
+       m_sessionOpen = true;
+       m_activation = 0;
+       m_zoneSet = 0;
+-      std::println("ready session={}", m_session.c_str());
++      xdpu::println("ready session={}", m_session.c_str());
+     }
+ 
+     void request(const std::string& method, const std::function<void(const Dict&, sdbus::ObjectPath&)>& invoke) {
+@@ -206,7 +207,7 @@ namespace {
+       proxy->uponSignal("Response")
+           .onInterface("org.freedesktop.portal.Request")
+           .call([this, method](uint32_t status, Dict results) {
+-            std::println("response {} status={}", method, status);
++            xdpu::println("response {} status={}", method, status);
+             if (status != 0) {
+               if (method == "Start") {
+                 m_sessionOpen = false;
+@@ -217,7 +218,7 @@ namespace {
+               const auto capabilities = results.at("capabilities").get<uint32_t>();
+               m_lastRestoreToken =
+                   results.contains("restore_token") ? results.at("restore_token").get<std::string>() : std::string{};
+-              std::println(
++              xdpu::println(
+                   "started capabilities={} restore={} clipboard={}", capabilities,
+                   results.contains("restore_token") ? 1U : 0U,
+                   results.contains("clipboard_enabled") && results.at("clipboard_enabled").get<bool>() ? 1U : 0U
+@@ -225,17 +226,17 @@ namespace {
+             } else if (method == "GetZones") {
+               m_zoneSet = results.at("zone_set").get<uint32_t>();
+               const auto zones = results.at("zones").get<std::vector<Zone>>();
+-              std::println("zones zone_set={} count={}", m_zoneSet, zones.size());
++              xdpu::println("zones zone_set={} count={}", m_zoneSet, zones.size());
+               for (const auto& zone : zones) {
+-                std::println(
++                xdpu::println(
+                     "zone x={} y={} width={} height={}", zone.get<2>(), zone.get<3>(), zone.get<0>(), zone.get<1>()
+                 );
+               }
+             } else if (method == "SetPointerBarriers") {
+               const auto failed = results.at("failed_barriers").get<std::vector<uint32_t>>();
+-              std::println("barriers failed={}", failed.size());
++              xdpu::println("barriers failed={}", failed.size());
+               for (const auto id : failed) {
+-                std::println("failed-barrier id={}", id);
++                xdpu::println("failed-barrier id={}", id);
+               }
+             }
+           });
+@@ -246,7 +247,7 @@ namespace {
+       if (returned != expected) {
+         throw std::runtime_error("frontend ignored request handle token");
+       }
+-      std::println("requested {}", method);
++      xdpu::println("requested {}", method);
+     }
+ 
+     void command(const std::string& line) {
+@@ -344,7 +345,7 @@ namespace {
+         m_portal->callMethod(action == "enable" ? "Enable" : "Disable")
+             .onInterface(kInterface)
+             .withArguments(m_session, Dict{});
+-        std::println("requested {}", action);
++        xdpu::println("requested {}", action);
+       } else if (action == "release") {
+         uint32_t activation = m_activation;
+         double x = 400, y = 300;
+@@ -354,7 +355,7 @@ namespace {
+             {"cursor_position", sdbus::Variant(sdbus::Struct<double, double>{x, y})}
+         };
+         m_portal->callMethod("Release").onInterface(kInterface).withArguments(m_session, options);
+-        std::println("requested release id={}", activation);
++        xdpu::println("requested release id={}", activation);
+       } else if (action == "close") {
+         m_sessionProxy->callMethod("Close").onInterface("org.freedesktop.portal.Session");
+         m_sessionOpen = false;
+@@ -390,7 +391,7 @@ namespace {
+       } else if (action == "mark") {
+         std::string marker;
+         input >> marker;
+-        std::println("mark {}", marker);
++        xdpu::println("mark {}", marker);
+       } else if (action == "regions") {
+         std::string label;
+         if (!(input >> label)) {
+@@ -428,7 +429,7 @@ namespace {
+           ei_device* device = ei_event_get_device(event);
+           if (ei_device_has_capability(device, EI_DEVICE_CAP_POINTER)) {
+             m_pointers.push_back({ei_device_ref(device), ++m_nextPointerId});
+-            std::println("ei-pointer-added id={}", m_nextPointerId);
++            xdpu::println("ei-pointer-added id={}", m_nextPointerId);
+           }
+           break;
+         }
+@@ -438,7 +439,7 @@ namespace {
+             if (pointer.device != device) {
+               return false;
+             }
+-            std::println("ei-pointer-removed id={}", pointer.id);
++            xdpu::println("ei-pointer-removed id={}", pointer.id);
+             ei_device_unref(pointer.device);
+             return true;
+           });
+@@ -448,36 +449,38 @@ namespace {
+           std::puts("ei-device-ready");
+           for (const auto& pointer : m_pointers) {
+             if (pointer.device == ei_event_get_device(event)) {
+-              std::println("ei-pointer-resumed id={}", pointer.id);
++              xdpu::println("ei-pointer-resumed id={}", pointer.id);
+             }
+           }
+           break;
+         case EI_EVENT_DEVICE_START_EMULATING:
+-          std::println("ei-start id={}", ei_event_emulating_get_sequence(event));
++          xdpu::println("ei-start id={}", ei_event_emulating_get_sequence(event));
+           break;
+         case EI_EVENT_DEVICE_STOP_EMULATING:
+           std::puts("ei-stop");
+           break;
+         case EI_EVENT_KEYBOARD_KEY:
+-          std::println(
++          xdpu::println(
+               "ei-key code={} state={}", ei_event_keyboard_get_key(event),
+               ei_event_keyboard_get_key_is_press(event) ? "pressed" : "released"
+           );
+           break;
+         case EI_EVENT_POINTER_MOTION:
+-          std::println("ei-motion dx={:.3f} dy={:.3f}", ei_event_pointer_get_dx(event), ei_event_pointer_get_dy(event));
++          xdpu::println(
++              "ei-motion dx={:.3f} dy={:.3f}", ei_event_pointer_get_dx(event), ei_event_pointer_get_dy(event)
++          );
+           break;
+         case EI_EVENT_BUTTON_BUTTON:
+-          std::println(
++          xdpu::println(
+               "ei-button code={} state={}", ei_event_button_get_button(event),
+               ei_event_button_get_is_press(event) ? "pressed" : "released"
+           );
+           break;
+         case EI_EVENT_SCROLL_DELTA:
+-          std::println("ei-scroll x={:.3f} y={:.3f}", ei_event_scroll_get_dx(event), ei_event_scroll_get_dy(event));
++          xdpu::println("ei-scroll x={:.3f} y={:.3f}", ei_event_scroll_get_dx(event), ei_event_scroll_get_dy(event));
+           break;
+         case EI_EVENT_SCROLL_DISCRETE:
+-          std::println(
++          xdpu::println(
+               "ei-discrete x={} y={}", ei_event_scroll_get_discrete_dx(event), ei_event_scroll_get_discrete_dy(event)
+           );
+           break;
+@@ -519,7 +522,7 @@ int main() {
+     client.run();
+     return 0;
+   } catch (const std::exception& error) {
+-    std::println(stderr, "input-capture-test-client: {}", error.what());
++    xdpu::println(stderr, "input-capture-test-client: {}", error.what());
+     return 1;
+   }
+ }
+diff --git a/tests/picker_theme.cpp b/tests/picker_theme.cpp
+index 63ff585..c385c0d 100644
+--- a/tests/picker_theme.cpp
++++ b/tests/picker_theme.cpp
+@@ -1,16 +1,16 @@
+ #include "picker/theme.h"
++#include "print.h"
+ #include "render/core/color.h"
+ 
+ #include <cstdio>
+ #include <cstdlib>
+-#include <print>
+ #include <string>
+ #include <string_view>
+ 
+ namespace {
+   void require(bool condition, const char* message) {
+     if (!condition) {
+-      std::println(stderr, "{}", message);
++      xdpu::println(stderr, "{}", message);
+       std::exit(EXIT_FAILURE);
+     }
+   }
+diff --git a/tests/pipewire_buffer_params.cpp b/tests/pipewire_buffer_params.cpp
+index e3aa381..fc3d169 100644
+--- a/tests/pipewire_buffer_params.cpp
++++ b/tests/pipewire_buffer_params.cpp
+@@ -1,9 +1,9 @@
+ // Exercise the production parameter builder with controlled GBM responses.
+ // Function sections let this test link without the unused Wayland/DBus paths.
+ #include "pipewire/pipewire.cpp"
++#include "print.h"
+ 
+ #include <cstdlib>
+-#include <print>
+ 
+ namespace {
+   struct Fixture {
+@@ -28,7 +28,7 @@ namespace {
+ 
+   void require(bool condition, const char* message) {
+     if (!condition) {
+-      std::println(stderr, "{}", message);
++      xdpu::println(stderr, "{}", message);
+       std::exit(EXIT_FAILURE);
+     }
+   }
+diff --git a/tests/screencast_test_client.cpp b/tests/screencast_test_client.cpp
+index f5f91dd..c45586f 100644
+--- a/tests/screencast_test_client.cpp
++++ b/tests/screencast_test_client.cpp
+@@ -1,5 +1,7 @@
+ // Receives actual portal PipeWire frames in a private test session. Each armed
+ // expectation requires a later frame with the requested dimensions and pixels.
++#include "print.h"
++
+ #include <array>
+ #include <cerrno>
+ #include <cstdint>
+@@ -10,7 +12,6 @@
+ #include <optional>
+ #include <pipewire/pipewire.h>
+ #include <poll.h>
+-#include <print>
+ #include <sdbus-c++/sdbus-c++.h>
+ #include <spa/buffer/meta.h>
+ #include <spa/param/buffers.h>
+@@ -75,7 +76,7 @@ namespace {
+       m_sourceNode = streams.front().get<0>();
+       require(m_sourceNode != 0 && m_sourceNode != PW_ID_ANY, "Start returned an invalid PipeWire node");
+       if (startOnly) {
+-        std::println("ready node={}", m_sourceNode);
++        xdpu::println("ready node={}", m_sourceNode);
+         return;
+       }
+ 
+@@ -122,7 +123,7 @@ namespace {
+       require(flags >= 0 && fcntl(STDIN_FILENO, F_SETFL, flags | O_NONBLOCK) == 0, "cannot configure stdin");
+       m_inputSource = pw_loop_add_io(pw_main_loop_get_loop(m_loop), STDIN_FILENO, SPA_IO_IN, false, inputReady, this);
+       require(m_inputSource != nullptr, "cannot register stdin");
+-      std::println("ready node={}", m_sourceNode);
++      xdpu::println("ready node={}", m_sourceNode);
+     }
+ 
+     ~Client() {
+@@ -173,7 +174,7 @@ namespace {
+                   },
+                   sdbus::return_slot
+               );
+-      std::println("starting");
++      xdpu::println("starting");
+       int inputFd = STDIN_FILENO;
+       std::string input;
+       while (!replied) {
+@@ -216,7 +217,7 @@ namespace {
+       if (failure) {
+         throw *failure;
+       }
+-      std::println("start response={}", response);
++      xdpu::println("start response={}", response);
+     }
+ 
+     static void require(bool condition, const char* message) {
+@@ -225,13 +226,13 @@ namespace {
+       }
+     }
+     void fail(const std::string& message) {
+-      std::println(stderr, "screencast-test-client: {}", message);
++      xdpu::println(stderr, "screencast-test-client: {}", message);
+       m_failed = true;
+       pw_main_loop_quit(m_loop);
+     }
+     static void stateChanged(void* data, pw_stream_state, pw_stream_state state, const char* error) {
+       auto& self = *static_cast<Client*>(data);
+-      std::println("state {}", pw_stream_state_as_string(state));
++      xdpu::println("state {}", pw_stream_state_as_string(state));
+       if (state == PW_STREAM_STATE_ERROR) {
+         self.fail(error ? error : "PipeWire stream error");
+       }
+@@ -245,7 +246,7 @@ namespace {
+         self.fail("cannot parse negotiated video format");
+         return;
+       }
+-      std::println("format width={} height={}", self.m_info.size.width, self.m_info.size.height);
++      xdpu::println("format width={} height={}", self.m_info.size.width, self.m_info.size.height);
+       std::array<uint8_t, 1024> storage{};
+       spa_pod_builder builder = SPA_POD_BUILDER_INIT(storage.data(), storage.size());
+       const spa_pod* params[]{
+@@ -294,7 +295,7 @@ namespace {
+               actual[i] = (static_cast<uint32_t>(pixel[2]) << 16) | (static_cast<uint32_t>(pixel[1]) << 8) | pixel[0];
+             }
+             ++self.m_frames;
+-            std::println(
++            xdpu::println(
+                 "frame number={} width={} height={} pixels={:06x},{:06x},{:06x},{:06x}", self.m_frames, width, height,
+                 actual[0], actual[1], actual[2], actual[3]
+             );
+@@ -303,7 +304,7 @@ namespace {
+                 && width == self.m_width
+                 && height == self.m_height
+                 && actual == self.m_pixels) {
+-              std::println("matched label={} node={} frame={}", self.m_expectation, self.m_sourceNode, self.m_frames);
++              xdpu::println("matched label={} node={} frame={}", self.m_expectation, self.m_sourceNode, self.m_frames);
+               self.m_expectation.clear();
+             }
+           }
+@@ -345,7 +346,7 @@ namespace {
+             return;
+           }
+           self.m_afterFrame = self.m_frames;
+-          std::println("expecting label={} after={}", self.m_expectation, self.m_afterFrame);
++          xdpu::println("expecting label={} after={}", self.m_expectation, self.m_afterFrame);
+         } else {
+           self.fail("unknown command: " + line);
+           return;
+@@ -379,7 +380,7 @@ int main(int argc, char** argv) {
+     Client client(startOnly);
+     return client.run();
+   } catch (const std::exception& error) {
+-    std::println(stderr, "screencast-test-client: {}", error.what());
++    xdpu::println(stderr, "screencast-test-client: {}", error.what());
+     return 1;
+   }
+ }

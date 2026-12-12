@@ -1,0 +1,35 @@
+-------------------------------------------------------------------
+Thu Dec 10 09:29:45 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Add print-compat.patch fixing Leap 16.0 and 16.1 builds
+
+-------------------------------------------------------------------
+Wed Dec 09 01:12:47 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 1.0.0:
+  * chore: bump version to 1.0.0
+  * build: read project version from VERSION file
+  * feat(shortcuts): add application shortcut editor (#36)
+  * chore(license): clarify copyright holder attribution
+  * chore(flake): update flake.lock
+  * test(global-shortcuts): drain Wayland events before D-Bus barriers
+  * fix(global-shortcuts): forward events for restored sessions (#35)
+  * ci(release): require approved OpenPGP tag signatures
+  * docs(security): add trusted maintainer signing key
+  * chore(flake): update flake.lock
+
+-------------------------------------------------------------------
+Sun Nov 16 00:00:00 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Drop gnome-filechooser.patch, upstream now sets FileChooser=luciole;gtk
+
+-------------------------------------------------------------------
+Thu Oct 29 11:44:32 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Add gnome-filechooser.patch to set GNOME's Nautilus as default
+  file chooser for Umbriel
+
+-------------------------------------------------------------------
+Sat Aug 22 07:13:57 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Initial commit 
