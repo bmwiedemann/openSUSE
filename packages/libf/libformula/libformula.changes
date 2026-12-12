@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec  3 07:43:10 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests for Tumbleweed, Leap 16 and the
+  Factory ports by running the Ant test target in %check. Add junit
+  and ant-junit build requirements.
+
+-------------------------------------------------------------------
 Thu Feb 29 16:29:15 UTC 2024 - pgajdos@suse.com
 
 - Use %patch -P N instead of deprecated %patchN.

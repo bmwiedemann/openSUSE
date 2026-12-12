@@ -1,7 +1,7 @@
 #
 # spec file for package libformula
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -30,9 +30,15 @@ Patch0:         libformula-1.1.6.build.patch
 Patch1:         libformula-1.1.6-sourcetarget.patch
 BuildRequires:  ant
 BuildRequires:  ant-contrib
+%if 0%{?suse_version} > 1500
+BuildRequires:  ant-junit
+%endif
 BuildRequires:  apache-commons-logging
 BuildRequires:  java-devel >= 1.8
 BuildRequires:  jpackage-utils
+%if 0%{?suse_version} > 1500
+BuildRequires:  junit
+%endif
 BuildRequires:  libbase >= 1.1.6
 BuildRequires:  unzip
 Requires:       apache-commons-logging
@@ -61,6 +67,9 @@ Javadoc for %{name}.
 find . -name "*.jar" -exec rm -f {} \;
 mkdir -p lib
 build-jar-repository -s -p lib commons-logging-api libbase
+%if 0%{?suse_version} > 1500
+build-jar-repository -s -p lib junit
+%endif
 cd lib
 ln -s %{_javadir}/ant ant-contrib
 
@@ -73,6 +82,11 @@ cp -p ./dist/%{name}-%{version}.jar %{buildroot}%{_javadir}/%{name}.jar
 
 mkdir -p %{buildroot}%{_javadocdir}/%{name}
 cp -rp bin/javadoc/docs/api %{buildroot}%{_javadocdir}/%{name}
+
+%if 0%{?suse_version} > 1500
+%check
+ant -Dtestsrc.dir=test -Djunit.haltonfailure=yes test
+%endif
 
 %files
 %defattr(-,root,root)
