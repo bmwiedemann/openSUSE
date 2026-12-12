@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 12 00:41:18 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- CVE-2026-115559: Discard cached responses after IMAP
+  STARTTLS (bsc#1294214)
+   CVE-2026-115559-discard-cached-responses-after-imap-starttls.patch
+
+-------------------------------------------------------------------
 Wed Nov 25 20:59:56 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - CVE-2026-115791: Prevent shadowing stdlib in
@@ -105,7 +112,7 @@ Thu Oct  8 06:59:58 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
       link to a symbolic link could change the permissions and
       modification time of a file outside the destination
       directory, and expose its contents inside the extracted
-      tree. This addresses CVE 2026-82049.(bsc#1280459,
+      tree. This addresses CVE-2026-82049.(bsc#1280459,
       CVE-2026-82049)
     - gh-157953: Update bundled libexpat to version 2.8.5.
     - gh-156002: Bound the amount of data zipfile decompresses
@@ -145,7 +152,7 @@ Thu Oct  8 06:59:58 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
       private _get_decompressor() to return an object that only
       implements old BZ2Decompressor API from Python 3.3. Note
       that decompressors without needs_input and two-argument
-      decompress() are vulnerable to CVE 2026-15310.
+      decompress() are vulnerable to CVE-2026-15310.
     - gh-156353: Fix configparser parsing when using whitespace
       in delimiters.
 - Removed upstreamed patches:

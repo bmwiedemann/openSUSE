@@ -1579,4 +1579,17 @@ CVE-2026-3276-On2-unicodedata-normalize.patch
    CVE-2026-124249-cookiejar-expired-cookie-policy.patch</comment>
     <requestid>1401212</requestid>
   </revision>
+  <revision rev="89" vrev="6">
+    <srcmd5>cc3789e2663a4e80089da0aad00f6914</srcmd5>
+    <version>3.10.22</version>
+    <time>1797094904</time>
+    <user>dimstar_suse</user>
+    <comment>- CVE-2026-115559: Discard cached responses after IMAP
+  STARTTLS (bsc#1294214)
+   CVE-2026-115559-discard-cached-responses-after-imap-starttls.patch
+
+      tree. This addresses CVE-2026-82049.(bsc#1280459,
+      decompress() are vulnerable to CVE-2026-15310.</comment>
+    <requestid>1405320</requestid>
+  </revision>
 </revisionlist>

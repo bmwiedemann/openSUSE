@@ -257,6 +257,9 @@ Patch71:        CVE-2026-19552-ssl-get_server_certificate-check-hostname.patch
 # PATCH-FIX-UPSTREAM CVE-2026-115791-prevent-shadowing-stdlib-cli.patch bsc#1290431 mcepl@suse.com
 # Prevent shadowing stdlib in gzip/tarfile/zipfile CLI
 Patch72:        CVE-2026-115791-prevent-shadowing-stdlib-cli.patch
+# PATCH-FIX-UPSTREAM CVE-2026-115559-discard-cached-responses-after-imap-starttls.patch bsc#1294214 mcepl@suse.com
+# Discard cached responses after IMAP STARTTLS
+Patch73:        CVE-2026-115559-discard-cached-responses-after-imap-starttls.patch
 ### END OF PATCHES
 BuildRequires:  autoconf-archive
 BuildRequires:  automake
