@@ -1,0 +1,24 @@
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -172,7 +172,13 @@
+ 
+ INCLUDE_DIRECTORIES(${CPPUNIT_INCLUDE_DIR})
+ 
++# Do not put build tree paths (__FILE__ values) into the installed binaries.
++SET(tests_buildpath_flags
++  "-ffile-prefix-map=${CMAKE_SOURCE_DIR}=."
++  "-ffile-prefix-map=${CMAKE_BINARY_DIR}=.")
++
+ ADD_EXECUTABLE(test_runner ${test_runner_SRCS})
++TARGET_COMPILE_OPTIONS(test_runner PRIVATE ${tests_buildpath_flags})
+ TARGET_LINK_LIBRARIES(test_runner tag ${CPPUNIT_LIBRARIES})
+ IF(BUILD_BINDINGS)
+   TARGET_LINK_LIBRARIES(test_runner tag_c)
+@@ -183,6 +189,7 @@
+ # Thread safety tests cover state which is lazily initialized once per process,
+ # so they have to run before anything else has touched it
+ ADD_EXECUTABLE(test_threadsafety main.cpp test_threadsafety.cpp)
++TARGET_COMPILE_OPTIONS(test_threadsafety PRIVATE ${tests_buildpath_flags})
+ TARGET_LINK_LIBRARIES(test_threadsafety tag ${CPPUNIT_LIBRARIES})
+ FIND_PACKAGE(Threads REQUIRED)
+ TARGET_LINK_LIBRARIES(test_threadsafety Threads::Threads)

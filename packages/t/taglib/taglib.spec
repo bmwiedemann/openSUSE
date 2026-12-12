@@ -33,12 +33,15 @@ Summary:        Audio Meta-Data Library
 License:        LGPL-2.1-or-later AND MPL-1.1
 URL:            https://taglib.github.io/
 Source0:        https://taglib.github.io/releases/taglib-%{version}.tar.gz
+Source1:        taglib-tests.run
 Source100:      baselibs.conf
 Patch1:         taglib-utf8cpp-include.patch
 Patch2:         fix-32bit-overflow.patch
+Patch3:         taglib-tests-nobuildpath.patch
 BuildRequires:  cmake >= 3.5
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
+BuildRequires:  libcppunit-devel
 BuildRequires:  pkgconfig
 BuildRequires:  cmake(utf8cpp)
 BuildRequires:  pkgconfig(zlib)
@@ -46,7 +49,6 @@ BuildRequires:  pkgconfig(zlib)
 BuildRequires:  doxygen
 BuildRequires:  ghostscript-fonts-std
 BuildRequires:  graphviz-gd
-BuildRequires:  libcppunit-devel
 %endif
 
 %description
@@ -103,6 +105,19 @@ BuildArch:      noarch
 %description -n libtag-doc
 This package contains the taglib API Documentation in HTML format.
 
+%if !%{with tests}
+%package tests
+Summary:        Upstream testsuite for taglib
+License:        LGPL-2.1-or-later AND MPL-1.1
+Requires:       coreutils
+Requires:       sed
+
+%description tests
+The upstream CppUnit testsuite for the TagLib library and its C bindings.
+It runs against the installed shared libraries with
+%{_libexecdir}/taglib-tests/run.
+%endif
+
 %prep
 %autosetup -p1 -n %{sname}-%{version}
 
@@ -116,8 +131,9 @@ This package contains the taglib API Documentation in HTML format.
   -DBUILD_STATIC_LIBS:BOOL=ON \
   -DBUILD_SHARED_LIBS:BOOL=OFF
 %else
-  -DBUILD_TESTS:BOOL=OFF \
-  -DBUILD_EXAMPLES:BOOL=ON
+  -DBUILD_TESTS:BOOL=ON \
+  -DBUILD_EXAMPLES:BOOL=ON \
+  -DTESTS_DIR=%{_libexecdir}/taglib-tests/
 %endif
 %cmake_build
 
@@ -136,8 +152,20 @@ cp -a build/doc/html/ %{buildroot}%{_defaultdocdir}/libtag-doc/
 %cmake_install
 # install the examples
 install -m755 build/examples/{framelist,strip-id3v1,tagreader,tagreader_c,tagwriter} %{buildroot}%{_bindir}
+# install the upstream test programs, their data and the runner
+install -d %{buildroot}%{_libexecdir}/taglib-tests/bin
+install -m755 build/tests/test_runner build/tests/test_threadsafety %{buildroot}%{_libexecdir}/taglib-tests/bin/
+cp -a %{_builddir}/%{sname}-%{version}/tests/data %{buildroot}%{_libexecdir}/taglib-tests/data
+install -m755 %{SOURCE1} %{buildroot}%{_libexecdir}/taglib-tests/run
+strip --strip-unneeded %{buildroot}%{_libexecdir}/taglib-tests/bin/*
+# Keep the test data intact: fdupes would hardlink different file names
+# that only happen to share their content.
+mv %{buildroot}%{_libexecdir}/taglib-tests/data %{_builddir}/taglib-tests-data
 %endif
 %fdupes %{buildroot}
+%if !%{with tests}
+mv %{_builddir}/taglib-tests-data %{buildroot}%{_libexecdir}/taglib-tests/data
+%endif
 
 %check
 %if %{with tests}
@@ -174,6 +202,15 @@ install -m755 build/examples/{framelist,strip-id3v1,tagreader,tagreader_c,tagwri
 %{_libdir}/pkgconfig/*.pc
 %dir %{_libdir}/cmake/taglib
 %{_libdir}/cmake/taglib/*.cmake
+
+%files tests
+%license COPYING.LGPL COPYING.MPL
+%dir %{_libexecdir}/taglib-tests
+%dir %{_libexecdir}/taglib-tests/bin
+%{_libexecdir}/taglib-tests/bin/test_runner
+%{_libexecdir}/taglib-tests/bin/test_threadsafety
+%{_libexecdir}/taglib-tests/run
+%{_libexecdir}/taglib-tests/data/
 
 %else
 

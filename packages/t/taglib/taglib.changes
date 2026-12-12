@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  9 19:22:46 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the taglib-tests subpackage with the upstream CppUnit suite,
+  run via /usr/libexec/taglib-tests/run. The test-only
+  taglib-tests-nobuildpath.patch removes build-tree paths.
+
+-------------------------------------------------------------------
 Wed Oct 21 15:21:38 UTC 2026 - Antonio Teixeira <antonio.teixeira@suse.com>
 
 - Add fix-32bit-overflow.patch
