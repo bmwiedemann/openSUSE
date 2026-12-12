@@ -17,7 +17,7 @@
 
 
 Name:           eksctl
-Version:        0.233.0
+Version:        0.234.0
 Release:        0
 Summary:        The official CLI for Amazon EKS
 License:        Apache-2.0

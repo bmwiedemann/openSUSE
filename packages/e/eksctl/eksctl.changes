@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Fri Dec 11 05:56:43 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.234.0:
+  * Improvements
+    - Add ec2:ValidateSecurityGroupQuotasForInterface to the AWS
+      Load Balancer Controller policy (#8929)
+    - Add missing EFS CSI driver permissions (S3 Files,
+      DescribeMountTargets) to efsCSIController well-known policy
+      (#8907)
+  * Bug Fixes
+    - Update Tag/Delete IAM conditions to match upstream (#8949)
+  * Maintenance
+    - Update ec2-info (#8954)
+    - Update nvidia-device-plugin to v0.20.2 (#8951)
+    - Update coredns (#8953)
+    - Update aws-node to v1.23.3 (#8952)
+    - Build(deps): Bump the go-minor-patch group across 1 directory
+      with 4 updates (#8955)
+    - Build(deps): Bump github.com/go-jose/go-jose/v4 from 4.1.4 to
+      4.1.6 (#8939)
+    - Build(deps): Bump go.opentelemetry.io/otel/sdk from 1.45.0 to
+      1.47.0 (#8940)
+
+-------------------------------------------------------------------
 Fri Dec 04 17:11:57 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.233.0:
