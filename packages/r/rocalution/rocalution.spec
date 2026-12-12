@@ -39,18 +39,10 @@
 %global pkg_library_name rocalution
 %global pkg_library_version 1
 
-%bcond_with preview
-%if %{with preview}
 %global upstreamname rocalution
 %global rocm_release 7.14
-%global rocm_patch 0
-%global pkg_src therock-%{rocm_release}
-%else
-%global upstreamname rocALUTION
-%global rocm_release 7.2
-%global rocm_patch 0
-%global pkg_src rocm-%{rocm_version}
-%endif
+%global rocm_patch 1
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -115,22 +107,13 @@
 
 Name:           rocalution%{pkg_suffix}
 Version:        %{rocm_version}
-%if %{with preview}
-Release:        0%{?dist}
-%else
-Release:        6%{?dist}
-%endif
+Release:        1%{?dist}
 
 Summary:        Next generation library for iterative sparse solvers for ROCm platform
 License:        MIT
 
-%if %{with preview}
 URL:            https://github.com/ROCm/rocm-libraries
 Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{upstreamname}-%{version}.tar.gz
-%else
-URL:            https://github.com/ROCm/%{upstreamname}
-Source0:        %{url}/archive/rocm-%{version}.tar.gz#/%{upstreamname}-%{version}.tar.gz
-%endif
 
 BuildRequires:  chrpath
 BuildRequires:  cmake
@@ -220,11 +203,7 @@ Requires:       rocm-filesystem%{pkg_suffix}
 %endif
 
 %prep
-%if %{with preview}
 %autosetup -p3 -n %{upstreamname}
-%else
-%autosetup -p1 -n %{upstreamname}-%{pkg_src}
-%endif
 
 %if 0%{?suse_version}
 # On TW
