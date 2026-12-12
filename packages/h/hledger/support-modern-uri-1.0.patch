@@ -1,0 +1,31 @@
+modern-uri 1.0 made mkQueryKey and mkQueryValue total: they return RText
+directly instead of an RText in a MonadThrow monad.
+
+--- a/Hledger/Cli/Anchor.hs
++++ b/Hledger/Cli/Anchor.hs
+@@ -32,14 +32,12 @@
+ import Data.Text qualified as Text
+ import Data.Text (Text)
+ import Data.Time (Day)
+-import Data.Maybe (fromMaybe)
+ 
+ import Text.URI qualified as Uri
+ import Text.URI.QQ qualified as UriQQ
+ 
+ import Hledger.Write.Spreadsheet qualified as Spr
+ import Hledger.Write.Spreadsheet (headerCell)
+-import Hledger.Utils.IO (error')
+ import Hledger.Utils.Text (quoteForQuery)
+ import Hledger.Data.Dates (showDateSpan, showDateSpanFull, showDateSpanForQuery, showDate, nulldatespan)
+ import Hledger.Data.Types (DateSpan(..))
+@@ -128,8 +126,8 @@
+     }
+   where
+     q = Text.unwords $ map quoteForQuery $ filter (not . Text.null) query
+-    queryKey   = fromMaybe (error' "register URI query construction failed") . Uri.mkQueryKey
+-    queryValue = fromMaybe (error' "register URI query construction failed") . Uri.mkQueryValue
++    queryKey   = Uri.mkQueryKey
++    queryValue = Uri.mkQueryValue
+ 
+ {- |
+ >>> composeAnchor Nothing ["date:2024"]
