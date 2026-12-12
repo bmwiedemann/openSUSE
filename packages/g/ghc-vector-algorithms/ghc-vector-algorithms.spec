@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.9.1.1
+Version:        0.9.1.2
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Efficient algorithms for vector arrays

@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 11 04:06:00 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update vector-algorithms to version 0.9.1.2.
+  ## Version 0.9.1.2 (2026-12-11)
+
+  - Fix a bug in AmericanFlag for 32 bit systems (thanks Scott Talbert)
+
+-------------------------------------------------------------------
 Mon Nov 30 18:16:07 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update list of configured Cabal flags.
