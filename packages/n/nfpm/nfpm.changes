@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Sat Dec 12 10:07:57 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.49.2:
+  * fix(deb): replace github.com/blakesmith/ar with
+    github.com/anchore/ar (#1232)
+
+-------------------------------------------------------------------
+Sat Dec 12 09:00:53 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.49.1:
+  * Bug fixes
+    - b72f295: fix(arch): preserve special mode bits in tar and
+      .MTREE (#1193)
+    - 471623b: fix(arch): reject CR/LF in Arch metadata pairs
+      (#1227)
+    - e251cef: fix(msi): Keep the install location component out of
+      64-bit folders (#1205)
+    - e086a17: fix(rpm): escape lang and Source0 name/version in
+      srpm spec (#1191)
+  * Dependency updates
+    - chore(deps): bump github.com/goreleaser/chglog (#1211)
+    - chore(deps): bump github.com/klauspost/compress (#1196)
+    - chore(deps): bump the go group across 1 directory with 5
+      updates (#1229)
+    - chore(deps): bump the go group with 4 updates (#1186)
+    - chore(deps): update go-msi to v0.6.1 (#1228)
+  * Other work
+    - ff36cd2: docs(ai): agents.md (#1217)
+    - ef51650: docs: document security threat model and trust
+      boundaries in SECURITY.md (#1218)
+    - 5407095: test(apk): update alpine to 3.25.0 and fix s390x
+      overrides test (#1230)
+
+-------------------------------------------------------------------
 Fri Nov 13 06:03:05 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.49.0:
