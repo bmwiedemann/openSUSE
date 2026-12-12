@@ -340,7 +340,7 @@ diff --git a/third_party/libwebrtc/api/rtp_parameters.cc b/third_party/libwebrtc
 diff --git a/third_party/libwebrtc/api/video/video_frame_buffer.cc b/third_party/libwebrtc/api/video/video_frame_buffer.cc
 --- a/third_party/libwebrtc/api/video/video_frame_buffer.cc
 +++ b/third_party/libwebrtc/api/video/video_frame_buffer.cc
-@@ -120,16 +120,18 @@ const char* VideoFrameBufferTypeToString
+@@ -131,16 +131,18 @@ const char* VideoFrameBufferTypeToString
        return "kI210";
      case VideoFrameBuffer::Type::kI410:
        return "kI410";
@@ -383,7 +383,7 @@ diff --git a/third_party/libwebrtc/api/video_codecs/video_codec.cc b/third_party
 diff --git a/third_party/libwebrtc/api/video_codecs/video_encoder_software_fallback_wrapper.cc b/third_party/libwebrtc/api/video_codecs/video_encoder_software_fallback_wrapper.cc
 --- a/third_party/libwebrtc/api/video_codecs/video_encoder_software_fallback_wrapper.cc
 +++ b/third_party/libwebrtc/api/video_codecs/video_encoder_software_fallback_wrapper.cc
-@@ -187,16 +187,17 @@ class VideoEncoderSoftwareFallbackWrappe
+@@ -192,16 +192,17 @@ class VideoEncoderSoftwareFallbackWrappe
          [[fallthrough]];
        case EncoderState::kMainEncoderUsed:
          return encoder_.get();
@@ -401,7 +401,7 @@ diff --git a/third_party/libwebrtc/api/video_codecs/video_encoder_software_fallb
  
    // Settings used in the last InitEncode call and used if a dynamic fallback to
    // software is required.
-@@ -385,16 +386,17 @@ int32_t VideoEncoderSoftwareFallbackWrap
+@@ -397,16 +398,17 @@ int32_t VideoEncoderSoftwareFallbackWrap
      case EncoderState::kMainEncoderUsed: {
        return EncodeWithMainEncoder(frame, frame_types);
      }
@@ -782,7 +782,7 @@ diff --git a/third_party/libwebrtc/modules/rtp_rtcp/source/rtcp_packet/congestio
 diff --git a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_format.cc b/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_format.cc
 --- a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_format.cc
 +++ b/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_format.cc
-@@ -87,16 +87,20 @@ absl_nonnull std::unique_ptr<RtpPacketiz
+@@ -92,16 +92,20 @@ absl_nonnull std::unique_ptr<RtpPacketiz
                                                      rtp_video_header);
  #endif
      }
@@ -827,7 +827,7 @@ diff --git a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender.cc b/third
 diff --git a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender_video.cc b/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender_video.cc
 --- a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender_video.cc
 +++ b/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender_video.cc
-@@ -174,16 +174,17 @@ PacketizationFormat GetPacketizationForm
+@@ -1015,16 +1015,17 @@ PacketizationFormat RTPSenderVideo::GetP
        return PacketizationFormat::kVP9;
      case kVideoCodecAV1:
        return PacketizationFormat::kAV1;
@@ -839,12 +839,12 @@ diff --git a/third_party/libwebrtc/modules/rtp_rtcp/source/rtp_sender_video.cc b
 +  return (PacketizationFormat) 0;
  }
  
- }  // namespace
+ bool RTPSenderVideo::IsSframeModeActive(SframeMode mode) const {
+   return sframe_required_by_negotiation_ &&
+          sframe_encryption_config_.has_value() &&
+          sframe_encryption_config_->mode == mode;
+ }
  
- RTPSenderVideo::RTPSenderVideo(const Config& config)
-     : rtp_sender_(config.rtp_sender),
-       clock_(config.clock),
-       retransmission_settings_(
 diff --git a/third_party/libwebrtc/modules/video_coding/codecs/vp8/default_temporal_layers.cc b/third_party/libwebrtc/modules/video_coding/codecs/vp8/default_temporal_layers.cc
 --- a/third_party/libwebrtc/modules/video_coding/codecs/vp8/default_temporal_layers.cc
 +++ b/third_party/libwebrtc/modules/video_coding/codecs/vp8/default_temporal_layers.cc
@@ -887,6 +887,27 @@ diff --git a/third_party/libwebrtc/modules/video_coding/codecs/vp8/temporal_laye
        last_sync_sequence_number_(0),
        last_tl0_sequence_number_(0) {}
  
+diff --git a/third_party/libwebrtc/modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc b/third_party/libwebrtc/modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc
+--- a/third_party/libwebrtc/modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc
++++ b/third_party/libwebrtc/modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc
+@@ -556,16 +556,17 @@ void LibvpxVp9Encoder::SetComplexity(
+       case VideoCodecComplexity::kComplexityNormal:
+         return 7;
+       case VideoCodecComplexity::kComplexityHigh:
+         return 6;
+       case VideoCodecComplexity::kComplexityHigher:
+       case VideoCodecComplexity::kComplexityMax:
+         return 5;
+     }
++    return 7;
+   };
+ 
+   auto get_layer_complexity = [&](size_t si) {
+     if (complexity_by_spatial_layer.empty()) {
+       return VideoCodecComplexity::kComplexityNormal;
+     }
+     return complexity_by_spatial_layer[std::min(
+         si, complexity_by_spatial_layer.size() - 1)];
 diff --git a/third_party/libwebrtc/modules/video_coding/h26x_packet_buffer.cc b/third_party/libwebrtc/modules/video_coding/h26x_packet_buffer.cc
 --- a/third_party/libwebrtc/modules/video_coding/h26x_packet_buffer.cc
 +++ b/third_party/libwebrtc/modules/video_coding/h26x_packet_buffer.cc
@@ -1010,7 +1031,7 @@ diff --git a/third_party/libwebrtc/net/dcsctp/socket/dcsctp_socket.cc b/third_pa
                           << ToString(state_) << " to " << ToString(state)
                           << " due to " << reason;
      state_ = state;
-@@ -650,16 +652,17 @@ SocketState DcSctpSocket::state() const 
+@@ -654,16 +656,17 @@ SocketState DcSctpSocket::state() const 
      case State::kEstablished:
        return SocketState::kConnected;
      case State::kShutdownPending:
@@ -1165,7 +1186,7 @@ diff --git a/third_party/libwebrtc/video/config/encoder_stream_factory.cc b/thir
 diff --git a/third_party/libwebrtc/video/corruption_detection/video_frame_sampler.cc b/third_party/libwebrtc/video/corruption_detection/video_frame_sampler.cc
 --- a/third_party/libwebrtc/video/corruption_detection/video_frame_sampler.cc
 +++ b/third_party/libwebrtc/video/corruption_detection/video_frame_sampler.cc
-@@ -37,36 +37,39 @@ class I420FrameSampler : public VideoFra
+@@ -38,36 +38,39 @@ class I420FrameSampler : public VideoFra
          RTC_DCHECK_LT(col, width(ChannelType::U));
          RTC_DCHECK_LT(row, height(ChannelType::U));
          return buffer_->DataU()[row * buffer_->StrideU() + col];
@@ -1205,7 +1226,7 @@ diff --git a/third_party/libwebrtc/video/corruption_detection/video_frame_sample
  
  class NV12FrameSampler : public VideoFrameSampler {
   public:
-@@ -85,36 +88,39 @@ class NV12FrameSampler : public VideoFra
+@@ -86,36 +89,39 @@ class NV12FrameSampler : public VideoFra
          RTC_DCHECK_LT(col, width(ChannelType::U));
          RTC_DCHECK_LT(row, height(ChannelType::U));
          return buffer_->DataUV()[row * buffer_->StrideUV() + (col * 2)];

@@ -8687,4 +8687,41 @@
     Sandbox escape in the Networking: HTTP component</comment>
     <requestid>1401335</requestid>
   </revision>
+  <revision rev="509" vrev="1">
+    <srcmd5>3a4d946450f5bb60cd9d3bf1ddcab00c</srcmd5>
+    <version>162.0</version>
+    <time>1797094361</time>
+    <user>dimstar_suse</user>
+    <comment>- Mozilla Firefox 162.0
+  * https://www.firefox.com/en-US/firefox/162.0/releasenotes/
+  MFSA 2026-136 (bsc#1293661)
+  * CVE-2026-147061 (bmo#2057123)
+    Privilege escalation due to use-after-free in the Graphics:
+    CanvasWebGL component
+  * CVE-2026-147062 (bmo#2073135)
+    Site isolation issue in the Graphics: CanvasWebGL component
+  * CVE-2026-147025 (bmo#2079409)
+    Incorrect boundary conditions in the Networking: Cache component
+  * CVE-2026-147063 (bmo#2080493)
+    Same-origin policy bypass in the DOM: Navigation component
+  * CVE-2026-147026 (bmo#2081261)
+    Uninitialized memory in the Graphics: CanvasWebGL component
+  * CVE-2026-147064 (bmo#2081561)
+    Sandbox escape due to incorrect boundary conditions in the
+    XPCOM component
+  * CVE-2026-147065 (bmo#2081952)
+    Sandbox escape due to use-after-free in the Places component
+  * CVE-2026-147027 (bmo#2082015)
+    Use-after-free in the SVG component
+  * CVE-2026-147028 (bmo#2082043)
+    Sandbox escape due to invalid pointer in the Storage:
+    IndexedDB component
+  * CVE-2026-147029 (bmo#2082113)
+    Use-after-free in the Layout component
+  * CVE-2026-147030 (bmo#2084718)
+    Sandbox escape due to use-after-free in the Networking: Cache
+    component
+  * CVE-2026-147066 (bmo#2086297)</comment>
+    <requestid>1405113</requestid>
+  </revision>
 </revisionlist>

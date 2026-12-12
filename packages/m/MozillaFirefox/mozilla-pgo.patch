@@ -5,7 +5,8 @@
 diff --git a/build/moz.configure/lto-pgo.configure b/build/moz.configure/lto-pgo.configure
 --- a/build/moz.configure/lto-pgo.configure
 +++ b/build/moz.configure/lto-pgo.configure
-@@ -96,20 +96,24 @@ def pgo_profile_path(path, pgo_use, prof
+@@ -95,22 +95,26 @@ def pgo_profile_path(path, pgo_use, prof
+         die("Argument to --with-pgo-profile-path must be a file.")
      if not os.path.isabs(path[0]):
          die("Argument to --with-pgo-profile-path must be an absolute path.")
      return path[0]
@@ -31,7 +32,8 @@ diff --git a/build/moz.configure/lto-pgo.configure b/build/moz.configure/lto-pgo
          return None
  
      topobjdir = build_env.topobjdir
-@@ -147,17 +151,17 @@ def pgo_flags(
+ 
+@@ -144,17 +148,17 @@ def pgo_flags(
      target_is_windows,
      pgo_temporal,
      orderfile,
@@ -91,13 +93,13 @@ diff --git a/build/moz.configure/lto-pgo.configure b/build/moz.configure/lto-pgo
 diff --git a/build/pgo/profileserver.py b/build/pgo/profileserver.py
 --- a/build/pgo/profileserver.py
 +++ b/build/pgo/profileserver.py
-@@ -6,17 +6,17 @@
- 
- import glob
- import os
- import re
+@@ -11,17 +11,17 @@ import re
+ import shutil
  import subprocess
  import sys
+ import tempfile
+ import time
+ from urllib.parse import parse_qs
  
  import mozcrash
 -from mozbuild.base import BinaryNotFoundException, MozbuildObject
@@ -107,10 +109,10 @@ diff --git a/build/pgo/profileserver.py b/build/pgo/profileserver.py
  from mozprofile import FirefoxProfile, Preferences
  from mozprofile.permissions import ServerLocations
  from mozrunner import CLI, FirefoxRunner
+ from pgo_metrics import record_marker, report_perfherder, stage, suite
  
  PORT = 8888
- 
-@@ -208,19 +208,32 @@ if __name__ == "__main__":
+@@ -336,19 +336,32 @@ if __name__ == "__main__":
              ],
          )
          js3_httpd.start(block=False)
@@ -146,7 +148,7 @@ diff --git a/build/pgo/profileserver.py b/build/pgo/profileserver.py
              base_profiles = json.load(fh)["profileserver"]
  
          prefpaths = [
-@@ -273,16 +286,20 @@ if __name__ == "__main__":
+@@ -477,16 +490,20 @@ if __name__ == "__main__":
  
          # Try to move the crash reports to the artifacts even if Firefox appears
          # to exit successfully, in case there's a crash that doesn't set the
@@ -197,8 +199,9 @@ diff --git a/build/unix/mozconfig.unix b/build/unix/mozconfig.unix
 diff --git a/extensions/spellcheck/src/moz.build b/extensions/spellcheck/src/moz.build
 --- a/extensions/spellcheck/src/moz.build
 +++ b/extensions/spellcheck/src/moz.build
-@@ -21,12 +21,14 @@ LOCAL_INCLUDES += [
+@@ -21,13 +21,15 @@ LOCAL_INCLUDES += [
      "../ipc",
+     "/editor/libeditor",
  ]
  EXPORTS.mozilla += [
      "mozInlineSpellChecker.h",
@@ -215,7 +218,7 @@ diff --git a/extensions/spellcheck/src/moz.build b/extensions/spellcheck/src/moz
 diff --git a/toolkit/components/terminator/nsTerminator.cpp b/toolkit/components/terminator/nsTerminator.cpp
 --- a/toolkit/components/terminator/nsTerminator.cpp
 +++ b/toolkit/components/terminator/nsTerminator.cpp
-@@ -398,16 +398,21 @@ void nsTerminator::StartWatchdog() {
+@@ -401,16 +401,21 @@ void nsTerminator::StartWatchdog() {
        // Defend against overflow
        crashAfterMS = INT32_MAX;
      } else {
