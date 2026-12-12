@@ -368,7 +368,7 @@ Index: nss/lib/softoken/pkcs11c.c
 ===================================================================
 --- nss.orig/lib/softoken/pkcs11c.c
 +++ nss/lib/softoken/pkcs11c.c
-@@ -5550,7 +5550,7 @@ NSC_GenerateKey(CK_SESSION_HANDLE hSession,
+@@ -5561,7 +5561,7 @@ NSC_GenerateKey(CK_SESSION_HANDLE hSession,
      /* we need to do this check at the end, so we can check the generated key
       * length against fips requirements */
      sftk_setFIPS(key, sftk_operationIsFIPS(slot, pMechanism, CKA_NSS_GENERATE,
@@ -377,7 +377,7 @@ Index: nss/lib/softoken/pkcs11c.c
      session->lastOpWasFIPS = sftk_hasFIPS(key);
      sftk_FreeSession(session);
      if (crv != CKR_OK) {
-@@ -6191,7 +6191,7 @@ NSC_GenerateKeyPair(CK_SESSION_HANDLE hSession,
+@@ -6202,7 +6202,7 @@ NSC_GenerateKeyPair(CK_SESSION_HANDLE hSession,
      CK_OBJECT_CLASS privClass = CKO_PRIVATE_KEY;
      int i;
      SFTKSlot *slot = sftk_SlotFromSessionHandle(hSession);
@@ -386,7 +386,7 @@ Index: nss/lib/softoken/pkcs11c.c
  
      /* RSA */
      int public_modulus_bits = 0;
-@@ -6974,6 +6974,9 @@ NSC_GenerateKeyPair(CK_SESSION_HANDLE hSession,
+@@ -6985,6 +6985,9 @@ NSC_GenerateKeyPair(CK_SESSION_HANDLE hSession,
      sftk_setFIPS(privateKey, sftk_operationIsFIPS(slot, pMechanism,
                                                    CKA_NSS_GENERATE_KEY_PAIR,
                                                    privateKey, 0));
@@ -396,7 +396,7 @@ Index: nss/lib/softoken/pkcs11c.c
      session->lastOpWasFIPS = sftk_hasFIPS(privateKey);
      sftk_setFIPS(publicKey, session->lastOpWasFIPS);
      sftk_FreeSession(session);
-@@ -9107,7 +9110,7 @@ NSC_DeriveKey(CK_SESSION_HANDLE hSession,
+@@ -9118,7 +9121,7 @@ NSC_DeriveKey(CK_SESSION_HANDLE hSession,
              } else {
                  /* now allocate the hash contexts */
                  md5 = MD5_NewContext();
@@ -405,7 +405,7 @@ Index: nss/lib/softoken/pkcs11c.c
                      PORT_Memset(crsrdata, 0, sizeof crsrdata);
                      crv = CKR_HOST_MEMORY;
                      break;
-@@ -9512,6 +9515,7 @@ NSC_DeriveKey(CK_SESSION_HANDLE hSession,
+@@ -9523,6 +9526,7 @@ NSC_DeriveKey(CK_SESSION_HANDLE hSession,
                  PORT_Assert(i <= sizeof key_block);
              }
  
@@ -690,7 +690,7 @@ Index: nss/lib/softoken/pkcs11u.c
 ===================================================================
 --- nss.orig/lib/softoken/pkcs11u.c
 +++ nss/lib/softoken/pkcs11u.c
-@@ -2719,6 +2719,12 @@ sftk_AttributeToFlags(CK_ATTRIBUTE_TYPE op)
+@@ -2720,6 +2720,12 @@ sftk_AttributeToFlags(CK_ATTRIBUTE_TYPE op)
          case CKA_NSS_MESSAGE | CKA_VERIFY:
              flags = CKF_MESSAGE_VERIFY;
              break;
@@ -703,7 +703,7 @@ Index: nss/lib/softoken/pkcs11u.c
          default:
              break;
      }
-@@ -2938,10 +2944,27 @@ sftk_handleSpecial(SFTKSlot *slot, CK_MECHANISM *mech,
+@@ -2939,10 +2945,27 @@ sftk_handleSpecial(SFTKSlot *slot, CK_MECHANISM *mech,
          }
          case SFTKFIPSNone:
              return PR_FALSE;
@@ -732,7 +732,7 @@ Index: nss/lib/softoken/pkcs11u.c
          case SFTKFIPSAEAD: {
              if (mech->ulParameterLen == 0) {
                  /* AEAD ciphers are only in FIPS mode if we are using the
-@@ -3066,9 +3089,6 @@ sftk_operationIsFIPS(SFTKSlot *slot, CK_MECHANISM *mech, CK_ATTRIBUTE_TYPE op,
+@@ -3067,9 +3090,6 @@ sftk_operationIsFIPS(SFTKSlot *slot, CK_MECHANISM *mech, CK_ATTRIBUTE_TYPE op,
      if (!sftk_isFIPS(slot->slotID)) {
          return PR_FALSE;
      }
@@ -742,7 +742,7 @@ Index: nss/lib/softoken/pkcs11u.c
      if (mech == NULL) {
          return PR_FALSE;
      }
-@@ -3078,6 +3098,27 @@ sftk_operationIsFIPS(SFTKSlot *slot, CK_MECHANISM *mech, CK_ATTRIBUTE_TYPE op,
+@@ -3079,6 +3099,27 @@ sftk_operationIsFIPS(SFTKSlot *slot, CK_MECHANISM *mech, CK_ATTRIBUTE_TYPE op,
      if (opFlags == 0) {
          return PR_FALSE;
      }

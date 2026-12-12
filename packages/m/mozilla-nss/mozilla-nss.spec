@@ -18,7 +18,7 @@
 
 
 %global nss_softokn_fips_version 3.124
-%define NSPR_min_version 4.39
+%define NSPR_min_version 4.40
 %define nspr_ver %(rpm -q --queryformat '%%{VERSION}' mozilla-nspr)
 %define nssdbdir %{_sysconfdir}/pki/nssdb
 %global crypto_policies_version 20210218
@@ -40,9 +40,9 @@
 %define origname mozilla-nss
 
 Name:           %{origname}%{psuffix}
-Version:        3.133
+Version:        3.134
 Release:        0
-%define underscore_version 3_133
+%define underscore_version 3_134
 Summary:        Network Security Services
 License:        MPL-2.0
 Group:          System/Libraries
@@ -419,7 +419,6 @@ cp -L  bin/certutil \
        bin/nss-policy-check \
        bin/modutil \
        bin/pk12util \
-       bin/signtool \
        bin/signver \
        bin/ssltap \
        %{buildroot}%{_bindir}

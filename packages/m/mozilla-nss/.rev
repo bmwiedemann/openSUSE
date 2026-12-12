@@ -3861,4 +3861,41 @@
   checks, targetKeyLength parameter of sftk_operationIsFIPS)</comment>
     <requestid>1401184</requestid>
   </revision>
+  <revision rev="251" vrev="1">
+    <srcmd5>4401c6c6640897c9f0d70450a026b4fd</srcmd5>
+    <version>3.134</version>
+    <time>1797094357</time>
+    <user>dimstar_suse</user>
+    <comment>- update to version 3.134
+  * bmo#2094753 - set bundled NSPR version to 4.41.
+  * bmo#2090488 - Bind server session cache cert slots to their session by
+    cert hash.
+  * bmo#2090403 - Select the write cipher spec per record and keep xmitBufLock
+    during the KeyUpdate key change.
+  * bmo#350261 - softoken should set CKF_WRITE_PROTECTED when NSS is
+    initialized in read-only mode.
+  * bmo#2093682 - Don't call rmdir inside assert in ScopedUniqueDirectory.
+  * bmo#2079584 - ML-KEM certificates can only assert keyEncipherment.
+  * bmo#2093802 - set CKF_USER_PIN_INITIALIZED as appropriate from
+    NSC_GetTokenInfo, not NSC_GetSlotInfo.
+  * bmo#2090359 - Reject Edwards and Montgomery keys whose CKA_EC_PARAMS name
+    another curve.
+  * bmo#2090359 - Validate Ed25519 and X25519 private key lengths and defer
+    caching derived public keys.
+  * bmo#2079584 - support ML-KEM end-entity keys in certutil.
+  * bmo#2090489 - release cached cert references in the callers of
+    transfer_x_certs_to_collection.
+  * bmo#2086988 - Free ephemeral key pairs during SSL_ResetHandshake (TLS).
+  * bmo#2084643 - Add review-context.toml and review guidance for LLM-assisted
+    code review.
+  * bmo#1592984 - Don't fail a password change on attributes with unverifiable
+    MACs.
+  * bmo#2087611 - NSS smime: decode the RC2 capability parameter with
+    QuickDER.
+  * bmo#2092801 - expose MLKEM1024 in tstclnt and selfserv.
+  * bmo#2092662 - restore websites trust bit and set distrust-after for
+    DigiCert Trusted Root G4.
+  * bmo#2086204 - Add gtests to exercise OCSP checking in the default</comment>
+    <requestid>1405105</requestid>
+  </revision>
 </revisionlist>

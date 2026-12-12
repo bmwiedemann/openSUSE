@@ -1,4 +1,95 @@
 -------------------------------------------------------------------
+Mon Dec  7 05:46:16 UTC 2026 - Wolfgang Rosenauer <wr@rosenauer.org>
+
+- update to version 3.134
+  * bmo#2094753 - set bundled NSPR version to 4.41.
+  * bmo#2090488 - Bind server session cache cert slots to their session by
+    cert hash.
+  * bmo#2090403 - Select the write cipher spec per record and keep xmitBufLock
+    during the KeyUpdate key change.
+  * bmo#350261 - softoken should set CKF_WRITE_PROTECTED when NSS is
+    initialized in read-only mode.
+  * bmo#2093682 - Don't call rmdir inside assert in ScopedUniqueDirectory.
+  * bmo#2079584 - ML-KEM certificates can only assert keyEncipherment.
+  * bmo#2093802 - set CKF_USER_PIN_INITIALIZED as appropriate from
+    NSC_GetTokenInfo, not NSC_GetSlotInfo.
+  * bmo#2090359 - Reject Edwards and Montgomery keys whose CKA_EC_PARAMS name
+    another curve.
+  * bmo#2090359 - Validate Ed25519 and X25519 private key lengths and defer
+    caching derived public keys.
+  * bmo#2079584 - support ML-KEM end-entity keys in certutil.
+  * bmo#2090489 - release cached cert references in the callers of
+    transfer_x_certs_to_collection.
+  * bmo#2086988 - Free ephemeral key pairs during SSL_ResetHandshake (TLS).
+  * bmo#2084643 - Add review-context.toml and review guidance for LLM-assisted
+    code review.
+  * bmo#1592984 - Don't fail a password change on attributes with unverifiable
+    MACs.
+  * bmo#2087611 - NSS smime: decode the RC2 capability parameter with
+    QuickDER.
+  * bmo#2092801 - expose MLKEM1024 in tstclnt and selfserv.
+  * bmo#2092662 - restore websites trust bit and set distrust-after for
+    DigiCert Trusted Root G4.
+  * bmo#2086204 - Add gtests to exercise OCSP checking in the default
+    SSL_AuthCertificate().
+  * bmo#2086204 - Remove tstclnt's -F/-M side-channel OCSP verification.
+  * bmo#2092346 - Don't define mozpkix_ssl in mozpkix-only builds.
+  * bmo#2068282 - add ML-DSA tests for mozilla::pkix.
+  * bmo#2068282 - split PublicKeyAlgorithm::MLDSA into one algorithm per
+    parameter set.
+  * bmo#2068282 - Enable ML-DSA signature verification for certificate chain
+    validation.
+  * bmo#2068282 - build C++ code as C++17.
+  * bmo#2086776 - fix error code for zero-length and wrong-length signatures.
+  * bmo#2087030 - leave a certificate's ID empty if its SPKI can't be decoded.
+  * bmo#2091600 - Use byte alignment for x86_64 MPI assembly.
+  * bmo#2081582 - clang-format.
+  * bmo#2083958 - add android and iOS builds to CI.
+  * bmo#2083958 - support cross-compiling for android and iOS in build.sh.
+  * bmo#2081582 - Require prefix matching for permitted directoryName name
+    constraints.
+  * bmo#2089492 - Clean-up: Use scoped pointers in gtests.
+  * bmo#2075958 - Fix -Wunused-but-set-global errors with clang 23 in httpserv
+    and selfserv.
+  * bmo#2089019 - release assert sftkqueue pointer invariants.
+  * bmo#2089529 - Destroy the peer certificate and SID in
+    GetResumptionTokenInfoWithFlags when alphSelection fails.
+  * bmo#1562538 - Remove handshake/handshaking members from SSL sockets.
+  * bmo#2088965 - [Coverity 1704719] Reset freed keys in
+    TlsPrfTest::ClearTempVars.
+  * bmo#2089738 - Remove libjar.
+  * bmo#2081503 - add Windows ASAN CI jobs.
+  * bmo#2089822 - mozilla::pkix: give Constructed an underlying type to avoid
+    enum warnings.
+  * bmo#2082077 - test that MAC mechanisms reject use of RSA keys.
+  * bmo#2085902 - Set nssckbi version to 2.94.
+  * bmo#2089115 - remove email trust and set TLS distrustAfter for emSign Root
+    CA - G1.
+  * bmo#2088279 - Remove Email Trust Bit from IdenTrust Commercial Root CA 1.
+  * bmo#2088275 - Remove Email Trust Bit from UCA Global G2 Root.
+  * bmo#2088266 - Change Trust Bits for DigiCert Global Root G2, G3, G4 and
+    QuoVadis Root CA 1 G3, 3 G3.
+  * bmo#2085928 - Remove Websites Trust Bit from Certigna Root CA.
+  * bmo#2085917 - Remove Buypass Class 2 Root CA and Buypass Class 3 Root CA
+    from NSS.
+  * bmo#2085912 - Set CKA_NSS_SERVER_DISTRUST_AFTER for Firmaprofesional root.
+  * bmo#2088883 - Report plaintext resumption in SSLResumptionTokenInfo.
+  * bmo#1892872 - add SSLExp_GetResumptionTokenInfoWithFlags.
+  * bmo#2088397 - Add clang-23 to CI.
+  * bmo#2083934 - Use mozpkix to extract the peer certificate's
+    subjectPublicKeyInfo in libssl.
+  * bmo#2083934 - Add helper to mozpkix to extract subjectPublicKeyInfo.
+  * bmo#1989541 - Don't disable CK_PKCS5_PBKD2_PARAMS support in fuzzing
+    builds.
+- Refresh patches to apply without offset:
+  malloc.patch, bmo1962556.patch, nss-fips-180-3-csp-clearing.patch,
+  nss-fips-approved-crypto-non-ec.patch,
+  nss-fips-combined-hash-sign-dsa-ecdsa.patch,
+  nss-fips-pairwise-consistency-check.patch, nss-fips-pct-pubkeys.patch
+- signtool is no longer built/installed (removed upstream together
+  with libjar, bmo#2089738)
+
+-------------------------------------------------------------------
 Thu Nov 26 21:49:33 UTC 2026 - Wolfgang Rosenauer <wr@rosenauer.org>
 
 - update to version 3.133
