@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 14:31:09 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the libtheora-tests subpackage with the upstream test
+  programs. Run /usr/libexec/libtheora-tests/run to exercise the
+  installed encoder and decoder libraries through the public API.
+
+-------------------------------------------------------------------
 Fri Sep 18 15:21:38 UTC 2026 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
 - Disable asm on 32-bit arm until next release

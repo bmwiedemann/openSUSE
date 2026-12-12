@@ -26,6 +26,7 @@ Group:          Productivity/Multimedia/Other
 URL:            https://www.theora.org/
 Source0:        http://downloads.xiph.org/releases/theora/%{name}-%{version}.tar.gz
 Source1:        baselibs.conf
+Source2:        libtheora-tests.run
 BuildRequires:  c++_compiler
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(ogg)
@@ -35,6 +36,16 @@ BuildRequires:  pkgconfig(vorbis)
 Theora is a free and open video compression format. It is designed to scale
 well from postage stamp to HD resolution, and is considered particularly
 competitive at low bitrates.
+
+%package tests
+Summary:        Upstream testsuite for %{name}
+Requires:       coreutils
+Requires:       sed
+
+%description tests
+The upstream test programs for %{name}. They exercise the installed
+Theora encoder and decoder libraries through the public API.
+Run %{_libexecdir}/libtheora-tests/run to execute them.
 
 %package -n libtheora1
 Summary:        Theora video compression codec
@@ -102,11 +113,29 @@ Theora is also able to playback VP3 streams.
 	%{nil}
 %make_build docdir=%{_docdir}/%{name}
 
+# Build the upstream check programs without running them; the check
+# section still runs them. Build without debug info so no debuginfo
+# subpackage is generated for the test binaries.
+%make_build -C tests check TESTS= CFLAGS="%{optflags} -g0"
+
 %install
 %make_install docdir=%{_docdir}/%{name}
 
 find %{buildroot} -type f -name "*.la" -delete -print
 find %{buildroot} -type f -name "doxygen-build.stamp" -delete -print
+
+mkdir -p %{buildroot}%{_libexecdir}/libtheora-tests/bin
+for t in noop noop_theoraenc noop_theora comment comment_theoradec \
+	comment_theora granulepos granulepos_theoraenc granulepos_theora; do
+	if [ ! -f "tests/.libs/$t" ]; then
+		echo "test binary tests/.libs/$t was not built" >&2
+		exit 1
+	fi
+	install -m 0755 "tests/.libs/$t" \
+		"%{buildroot}%{_libexecdir}/libtheora-tests/bin/$t"
+	strip --strip-unneeded "%{buildroot}%{_libexecdir}/libtheora-tests/bin/$t"
+done
+install -m 0755 %{SOURCE2} %{buildroot}%{_libexecdir}/libtheora-tests/run
 
 %check
 %make_build check
@@ -138,5 +167,9 @@ find %{buildroot} -type f -name "doxygen-build.stamp" -delete -print
 %{_libdir}/pkgconfig/theora.pc
 %{_libdir}/pkgconfig/theoradec.pc
 %{_libdir}/pkgconfig/theoraenc.pc
+
+%files tests
+%license COPYING LICENSE
+%{_libexecdir}/libtheora-tests
 
 %changelog
