@@ -1,4 +1,59 @@
 -------------------------------------------------------------------
+Sat Dec 12 12:08:46 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 3.26.0:
+  * Breaking Change
+    - fix(up)!: require 'image' when 'autocreate' is enabled in
+      #5282
+  * New Feature
+    - Support IPv6 addresses when joining hosts and ports in #5236
+    - DEV-1501: Inject catalog secret variables into remote deploy
+      and destroy commands in #5232
+    - PROD-560: Allow overriding the commands of a test container
+      in okteto test in #5269
+    - PROD-561: Select the test containers to run with profiles in
+      okteto test in #5289
+    - feat: add okteto git-credential and set it up in remote runs
+      (ENG-23) in #5267
+  * Bug Fix
+    - fix(compose): keep numbers and booleans from interpolated
+      variables in #5217
+    - fix(compose): keep service resources when a deploy block is
+      set in #5220
+    - fix(deploy): show dependencies under one stage and only
+      schedule wait: false ones in #5245
+    - fix(compose): rename endpoint rule services along with
+      sanitized service names in #5238
+    - fix(compose): read compose memory units in mem_limit,
+      mem_reservation and deploy resources in #5252
+    - fix(compose): accept restart: on-failure: in #5244
+    - fix: preserve escaped environment variables in compose stacks
+      in #5253
+    - fix(remote): shell-quote --name and --var values in remote
+      deploy, destroy and test in #5265
+    - fix(deps): revert go-git to v5.16.5 in #5270
+    - fix(repository): read the git repository with the git binary
+      when it is installed in #5257
+    - fix(compose): keep https curl healthchecks instead of probing
+      them over plain HTTP in #5262
+  * Dependencies
+    - build(deps): bump rack from 3.2.6 to 3.2.8 in /samples/ruby
+      (#5255)
+    - chore(deps): Update docker (#5254)
+    - chore(deps): Update k8s.io/utils digest to ca04ba5 (#5285)
+    - chore(deps): Update module github.com/go-git/go-git/v6 to
+      v6.0.0-beta.1 (#5250)
+    - chore(deps): Update module github.com/hashicorp/go-getter to
+      v1.8.10 (#5264)
+    - chore(deps): Update module github.com/posthog/posthog-go to
+      v1.27.1 (#5235)
+    - chore(deps): Update module golang.org/x/crypto to v0.58.0
+      (#5256)
+    - chore(deps): Update module golang.org/x/sync to v0.25.0
+      (#5271)
+    - fix(deps): revert go-git to v5.16.5 (#5270)
+
+-------------------------------------------------------------------
 Fri Nov 06 08:05:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 3.25.0:
