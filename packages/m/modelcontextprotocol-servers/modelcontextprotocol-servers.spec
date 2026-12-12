@@ -16,7 +16,7 @@
 %define appdir %{_datadir}/%{name}
 %define fast_uri_version 3.1.9
 Name:           modelcontextprotocol-servers
-Version:        2.7.0
+Version:        2.8.0
 Release:        0
 Summary:        Model Context Protocol reference servers
 # the MCP SDK inlines ajv and friends (MIT) and fast-uri (BSD-3-Clause), its docs are CC-BY-4.0;
@@ -102,8 +102,8 @@ rm .npmrc
 cp %{SOURCE10} package-lock.json
 node %{SOURCE1}
 local-npm-registry %{_sourcedir} install --include=dev --ignore-scripts
-# the SDK was built with fast-uri 3.1.8
-node %{SOURCE3} 3.1.8 %{fast_uri_version} package
+# refresh the fast-uri sources the SDK inlines from the vendored release
+node %{SOURCE3} 3.1.9 %{fast_uri_version} package
 cp package/LICENSE LICENSE.fast-uri
 cp %{SOURCE20} %{SOURCE21} %{SOURCE22} %{SOURCE23} %{SOURCE24} .
 

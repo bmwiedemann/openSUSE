@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Fri Dec 11 08:33:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to release 2.8.0:
+  * mcp-server-filesystem 2.4.3: concurrent edit_file calls on one
+    file run one after another, and a call whose file changed
+    on disk between its read and its write fails instead of
+    overwriting that change; edit_file keeps the line endings
+    of lines no edit touched in a file with mixed endings; every
+    write tool refuses when a --read-only-dir directory was
+    renamed into a validated place between the check and the
+    write, completing GHSA-xchx-7969-4mm4 from 2.4.2;
+    search_files and list_directory_with_sizes validate plain
+    entries from the listing itself and skip a subdirectory
+    swapped for a link outside the allowed directories while
+    running
+  * mcp-server-everything 2.4.1, mcp-server-memory 2.2.3 and
+    mcp-server-sequential-thinking 2.2.1 unchanged
+  * MCP SDK 2.4.0 -> 2.5.0, vendored minimatch 11.0.10 -> 11.0.12
+
+-------------------------------------------------------------------
 Sat Dec  5 15:10:43 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to release 2.7.0:
