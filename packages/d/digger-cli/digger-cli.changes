@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Fri Dec 11 05:57:42 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.6.157:
+  * fix: reject unverified GitHub, GitLab, and Bitbucket webhooks
+    (#2735)
+  * fix: only let a job token update its own job's status (#2737)
+  * fix(backend): compare configured API secrets in constant time
+    (#2738)
+  * fix: require admin authentication for /get-spec (#2736)
+- Update to version 0.6.156:
+  * fix: cache terraform and terragrunt binaries in a tool cache
+    dir and retry downloads (#2772)
+  * ci: replace Depot builders with native GitHub docker buildx
+    (#2776)
+  * fix: index digger_jobs.digger_job_id and other hot lookups
+    (#2771)
+
+-------------------------------------------------------------------
 Sat Oct 31 12:30:26 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.6.155:
