@@ -55,4 +55,12 @@
     <comment>Update python-comfyui-workflow-templates-media-assets-03 to 0.1.12: 6 new previews for template JSONs.</comment>
     <requestid>1404521</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>db4e7fe53a77339376b150855a24450f</srcmd5>
+    <version>0.1.15</version>
+    <time>1797094915</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-media-assets-03 to 0.1.15 (5 new webp previews net; stage with json 0.1.159 / core 0.3.424 / meta 0.11.134)</comment>
+    <requestid>1405353</requestid>
+  </revision>
 </revisionlist>
