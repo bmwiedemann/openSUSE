@@ -65,4 +65,24 @@ fix #bsc1231577</comment>
   * Update translations (forwarded request 1249825 from rrahl0)</comment>
     <requestid>1249826</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>917fc963fcbbc7f7d9bcf020091ff154</srcmd5>
+    <version>0.9.2</version>
+    <time>1797094686</time>
+    <user>dimstar_suse</user>
+    <comment>- Drop manual typelib(Adw), and typelib(XdpGtk4) Requires in favor of
+  pkgconfig(gobject-introspection-1.0) BuildRequires: have gobject's
+  dep scanner auto-detect the typelib() dependencies by inspecting the
+  code.
+
+This results in these added dependencies:
+typelib(Adw) = 1
+typelib(GLib)
+typelib(Gdk)
+typelib(Gio)
+typelib(Gtk) = 4.0
+typelib(Xdp) = 1.0
+typelib(XdpGtk4) = 1.0 (forwarded request 1405107 from dimstar)</comment>
+    <requestid>1405162</requestid>
+  </revision>
 </revisionlist>

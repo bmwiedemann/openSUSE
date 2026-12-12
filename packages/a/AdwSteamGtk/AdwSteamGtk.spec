@@ -1,7 +1,7 @@
 #
 # spec file for package AdwSteamGtk
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,7 +18,7 @@
 
 %define         appname io.github.Foldex.AdwSteamGtk
 Name:           AdwSteamGtk
-Version:        0.8.0
+Version:        0.9.2
 Release:        0
 Summary:        A Gtk wrapper for Adwaita-for-Steam
 License:        GPL-3.0-only
@@ -32,10 +32,10 @@ BuildRequires:  meson
 BuildRequires:  patch
 BuildRequires:  python3-packaging
 BuildRequires:  pkgconfig(blueprint-compiler)
+BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires:  pkgconfig(libportal)
-Requires:       typelib(XdpGtk4)
 
 %description
 A GTK wrapper that installs and updates the Adwaita for Steam skin.
