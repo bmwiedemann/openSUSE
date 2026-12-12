@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Fri Dec 11 11:34:03 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Update to version 0.3.7:
+  * Build verdict: never-built is judged from the origin job
+    history; a failed cell with no recorded job waits when the
+    origin matches; --require-all gates an all-green verdict; reds
+    are compared against the submit target when there is no link
+    origin; an all-pre-existing verdict is GREEN without
+    --require-all.
+  * Changelog: server-side changelog target resolution for the
+    worktree-less daemon; the changelog gate V5 refusal is scoped
+    to added entries.
+  * Request forward-check: --deadline-secs deadline, partial
+    output, and exit codes 48/49.
+
+-------------------------------------------------------------------
 Thu Dec 10 11:41:56 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Update to version 0.3.6 (through 0.3.3, 0.3.4 and 0.3.5):

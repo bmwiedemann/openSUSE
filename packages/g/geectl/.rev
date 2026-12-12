@@ -48,4 +48,15 @@ Geectl is a machine-first CLI for openSUSE packaging workflows: one uniform comm
 - BREAKING: ObsClient::package_git_backed is removed; use package_git_backed_or_unknown</comment>
     <requestid>1404656</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>b8e88ab205c99272aafb629d813933df</srcmd5>
+    <version>0.3.7</version>
+    <time>1797094817</time>
+    <user>dimstar_suse</user>
+    <comment>Update geectl to 0.3.7
+- Build verdict: never-built from origin job history; --require-all for all-green verdicts.
+- Changelog: server-side target resolution for the worktree-less daemon.
+- Request forward-check: --deadline-secs, partial output, exit codes 48/49.</comment>
+    <requestid>1405186</requestid>
+  </revision>
 </revisionlist>
