@@ -51,4 +51,13 @@
     <comment>- Fix provides</comment>
     <requestid>1386317</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>29801d50780a5219598760d34d23ae1a</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094618</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14.1
+- Clean up preview conditionals</comment>
+    <requestid>1402821</requestid>
+  </revision>
 </revisionlist>
