@@ -22,7 +22,7 @@ Name:           python-sentry-sdk
 Version:        2.66.1
 Release:        0
 Summary:        Python SDK for Sentry.io
-License:        BSD-2-Clause
+License:        MIT
 URL:            https://github.com/getsentry/sentry-python
 Source0:        https://github.com/getsentry/sentry-python/archive/%{version}/sentry-python-%{version}.tar.gz
 # PATCH-FIX-UPSTREAM dont-walk-iterate.patch bugno mcepl@suse.com
