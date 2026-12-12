@@ -1,2 +1,7 @@
 addFilter(".*W:.*name-repeated-in-summary.*")
 addFilter(".*:.*shlib-fixed-dependency.*")
+# Script-shebang fixtures are test data, not executable scripts.
+addFilter("file-tests.*: E: non-executable-script /usr/libexec/file-tests/tests/cmd1[.]testfile.*")
+addFilter("file-tests.*: E: non-executable-script /usr/libexec/file-tests/tests/cmd2[.]testfile.*")
+# Intentional identical upstream fixtures/results (json, pgp, zstd).
+addFilter("file-tests.*: W: files-duplicate /usr/libexec/file-tests/tests/.*")

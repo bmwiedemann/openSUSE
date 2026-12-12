@@ -46,6 +46,7 @@ Source0:        https://www.astron.com/pub/file/file-%{version}.tar.gz
 Source3:        file-rpmlintrc
 Source4:        https://www.astron.com/pub/file/file-%{version}.tar.gz.asc
 Source5:        file.keyring
+Source6:        file-tests.run
 Patch0:         file-5.48.dif
 Patch1:         file-5.19-misc.dif
 Patch2:         file-5.47-fdf.dif
@@ -104,6 +105,17 @@ Requires:       glibc-devel
 This package contains all necessary include files and libraries needed
 to develop applications that require the magic "file" interface.
 
+%package tests
+Summary:        Upstream testsuite for file and libmagic
+Requires:       coreutils
+Requires:       file-magic = %{version}-%{release}
+Requires:       sed
+
+%description tests
+This package contains the upstream test suite that checks libmagic and
+the magic database against recorded expected output. Run it with
+%{_libexecdir}/file-tests/run.
+
 %prep
 %setup -q -n file-%{version}
 # f'cking python
@@ -146,6 +158,9 @@ export CFLAGS="%{optflags} -DHOWMANY=69632 -fPIE $(pkg-config libseccomp --cflag
 	--disable-static \
 	--enable-fsect-man5
 make %{?_smp_mflags} pkgdatadir='$(datadir)' LDFLAGS="-pie"
+# Build the upstream test driver without running the suite; the tests
+# run in the build-time check and in the installed file-tests package.
+make -C tests %{?_smp_mflags} test CFLAGS="$CFLAGS -g0"
 
 %install
 export LANG=POSIX
@@ -163,6 +178,25 @@ ln -s %{magicdir}/magic.mgc %{buildroot}%{_miscdir}/magic.mgc
 install -s dcore %{buildroot}%{_bindir}
 %endif
 rm -f %{buildroot}%{_libdir}/*.la
+# Install the upstream test driver, test data and runner.
+install -d %{buildroot}%{_libexecdir}/file-tests/bin
+install -m 0755 tests/.libs/test %{buildroot}%{_libexecdir}/file-tests/bin/test
+strip --strip-unneeded %{buildroot}%{_libexecdir}/file-tests/bin/test
+install -d %{buildroot}%{_libexecdir}/file-tests/tests
+for t in tests/*.testfile; do
+	d=$(dirname "$t")
+	n=$(basename "$t" .testfile)
+	test -f "$d/$n.result" || { echo "missing result for $t" >&2; exit 1; }
+	install -m 0644 "$t" "$d/$n.result" %{buildroot}%{_libexecdir}/file-tests/tests/
+done
+install -m 0644 tests/*.magic tests/*.flags %{buildroot}%{_libexecdir}/file-tests/tests/
+install -d %{buildroot}%{_libexecdir}/file-tests
+install -m 0755 %{SOURCE6} %{buildroot}%{_libexecdir}/file-tests/run
+grep -q '@MAGICDIR@' %{buildroot}%{_libexecdir}/file-tests/run || {
+	echo "missing @MAGICDIR@ placeholder in file-tests/run" >&2; exit 1; }
+sed -i 's|@MAGICDIR@|%{_datadir}/file|' %{buildroot}%{_libexecdir}/file-tests/run
+! grep -q '@MAGICDIR@' %{buildroot}%{_libexecdir}/file-tests/run || {
+	echo "unreplaced @MAGICDIR@ in file-tests/run" >&2; exit 1; }
 
 %check
 # Test if prctl is still allowed by the seccomp filter.
@@ -220,5 +254,13 @@ unset GLIBC_TUNABLES
 %doc %{_mandir}/man3/libmagic.3.gz
 %license COPYING
 %doc README.DEVELOPER AUTHORS NEWS ChangeLog
+
+%files tests
+%defattr (-,root,root)
+%dir %{_libexecdir}/file-tests
+%{_libexecdir}/file-tests/run
+%dir %{_libexecdir}/file-tests/bin
+%{_libexecdir}/file-tests/bin/test
+%{_libexecdir}/file-tests/tests
 
 %changelog

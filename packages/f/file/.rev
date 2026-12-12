@@ -1860,4 +1860,32 @@ SPDX format (forwarded request 126065 from babelworx)</comment>
     <comment></comment>
     <requestid>1366701</requestid>
   </revision>
+  <revision rev="150" vrev="3">
+    <srcmd5>ef407e43795e5bae07040cfee3dbac9a</srcmd5>
+    <version>5.48</version>
+    <time>1797094324</time>
+    <user>dimstar_suse</user>
+    <comment>Add a file-tests subpackage with the upstream testsuite. Run
+/usr/libexec/file-tests/run to check the installed libmagic and magic
+database against the recorded expected output.
+
+The tests are the upstream tests/ suite, built as the check program and
+installed with their data. This is the same suite %check already runs
+at build time; the subpackage reruns it against the installed libmagic
+and /usr/share/file/magic.mgc in a clean root so QE and openQA can
+verify the packaged linkage, claiming only that installed coverage. It
+is opt-in and leaves the main packages unchanged. The package requires
+file-magic of the same version, plus coreutils and sed used by the
+runner.
+
+openSUSE_Tumbleweed (i586, x86_64), openSUSE_Factory (x86_64, aarch64,
+ppc64le, riscv64), SLE 16.0 (x86_64, ppc64le) and SLE 16.1 ppc64le
+build; on openSUSE_Tumbleweed x86_64 the OBS-built binaries pass the
+installed tests: 83 passed, 0 skipped. Out of scope: Tumbleweed
+aarch64 and Factory s390x are blocked, SLE 16.0 s390x builds but the
+devel project disables it, and 16.0/16.1 s390x and aarch64 are blocked.
+16.1 x86_64 is unresolvable from a coreutils/uutils-coreutils choice in
+the repository, not this change. (forwarded request 1405067 from bzoltan1)</comment>
+    <requestid>1405111</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 23:33:17 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the file-tests subpackage with the upstream testsuite and
+  runner. Run /usr/libexec/file-tests/run to check the installed
+  libmagic and magic database against the recorded results.
+
+-------------------------------------------------------------------
 Mon Jun  8 12:25:04 UTC 2026 - Dr. Werner Fink <werner@suse.de>
 
 - Update to 5.48:
