@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 12 12:13:44 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 10.2.8:
+  * Update all non-major dependencies to v0.37.3 (#1289)
+  * Update module github.com/fairwindsops/controller-utils to
+    v0.4.1 (#1288)
+
+-------------------------------------------------------------------
 Thu Nov 26 05:42:43 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 10.2.7:
