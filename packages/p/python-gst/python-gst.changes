@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Dec 11 08:11:01 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.28.10:
+  * gst-python: Stop using deprecated Structure.foreach() and
+    GhostPad.construct()
+  * python: Add ParamArray and ParamFraction aliases
+  * python: Don't pass Caps and Structure arguments to Boxed.init()
+  * python: Fix Gst.Fraction crash on Python < 3.12 and test_plugin override
+    loading
+
+-------------------------------------------------------------------
 Sat Nov  7 07:03:34 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 1.28.9:

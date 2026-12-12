@@ -700,4 +700,19 @@
     <comment>1</comment>
     <requestid>1395971</requestid>
   </revision>
+  <revision rev="82" vrev="1">
+    <srcmd5>78fa5fe4b7f829d72a6c84d28669ba0d</srcmd5>
+    <version>1.28.10</version>
+    <time>1797094837</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.28.10:
+  * gst-python: Stop using deprecated Structure.foreach() and
+    GhostPad.construct()
+  * python: Add ParamArray and ParamFraction aliases
+  * python: Don't pass Caps and Structure arguments to Boxed.init()
+  * python: Fix Gst.Fraction crash on Python &lt; 3.12 and test_plugin override
+    loading
+</comment>
+    <requestid>1405245</requestid>
+  </revision>
 </revisionlist>
