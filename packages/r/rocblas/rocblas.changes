@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Fri Nov 13 02:10:08 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Update to 7.14.1
+- Clean up preview conditionals
+- Drop old patches:
+  0001-fixup-install-of-tensile-output.patch
+  0001-tensile-add-cmake-arches.patch
+  0001-tensile-fedora-gpus.patch
+  0001-tensile-gfx1036.patch
+  0001-tensile-gfx1153.patch
+  0001-tensile-ignore-cache-check.patch
+  0001-tensile-set-default-paths.patch
+- Use fdupes to reduce package size
+
+-------------------------------------------------------------------
 Fri Oct 16 00:00:00 UTC 2026 - Jeremy Newton <alexjnewt@hotmail.com>
 
 - Fix provides

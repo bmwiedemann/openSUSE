@@ -15,4 +15,22 @@
     <comment>- Fix provides</comment>
     <requestid>1386313</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>46d78b9b33c3328d324256aa7a183773</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094632</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14.1
+- Clean up preview conditionals
+- Drop old patches:
+  0001-fixup-install-of-tensile-output.patch
+  0001-tensile-add-cmake-arches.patch
+  0001-tensile-fedora-gpus.patch
+  0001-tensile-gfx1036.patch
+  0001-tensile-gfx1153.patch
+  0001-tensile-ignore-cache-check.patch
+  0001-tensile-set-default-paths.patch
+- Use fdupes to reduce package size</comment>
+    <requestid>1402831</requestid>
+  </revision>
 </revisionlist>
