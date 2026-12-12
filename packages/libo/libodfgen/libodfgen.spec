@@ -1,7 +1,7 @@
 #
 # spec file for package libodfgen
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,17 +16,15 @@
 #
 
 
-%{!?make_build:%global make_build make %{?_smp_mflags}}
 %define libname libodfgen-0_1-1
 Name:           libodfgen
-Version:        0.1.8
+Version:        0.1.9
 Release:        0
 Summary:        Library to generate ODF documents from libwpd's and libwpg's api calls
 License:        LGPL-2.1-or-later AND MPL-2.0
 Group:          Productivity/Publishing/Word
-URL:            http://libwpd.sourceforge.net
+URL:            https://libwpd.sourceforge.net
 Source:         https://downloads.sourceforge.net/project/libwpd/%{name}/%{name}-%{version}/%{name}-%{version}.tar.xz
-Patch1:         libodfgen-0.1.8-gcc15-cstdint.patch
 BuildRequires:  doxygen
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
@@ -67,8 +65,7 @@ BuildArch:      noarch
 This package contains documentation for the libodfgen API.
 
 %prep
-%setup -q
-%autopatch -p1
+%autosetup -p1
 
 %build
 export CXXFLAGS="%{optflags} -fvisibility-inlines-hidden"
@@ -87,8 +84,7 @@ find %{buildroot} -type f -name "*.la" -delete -print
 
 %fdupes -s %{buildroot}
 
-%post -n %{libname} -p /sbin/ldconfig
-%postun -n %{libname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{libname}
 
 %files -n %{libname}
 %{_libdir}/*.so.*

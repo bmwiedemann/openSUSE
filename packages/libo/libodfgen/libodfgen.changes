@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec  8 17:03:38 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Version update to 0.1.9:
+  * More robust handling of unexpected or unbalanced calls and
+    out-of-range values: lists, text boxes, angles, embedded
+    fonts, nested replacement objects, coordinates, repeat counts.
+  * Faster definition of documents with many lists.
+  * Avoid division by zero for empty elliptical arcs in graphics.
+  * Retrieve style:writing-mode in paragraph styles for text.
+  * Fix build with GCC 15.
+- Drop patches fixed upstream:
+  * libodfgen-0.1.8-gcc15-cstdint.patch
+
+-------------------------------------------------------------------
 Sat Apr  5 15:20:21 UTC 2025 - Friedrich Haubensak <hsk17@mail.de>
 
 - Add libodfgen-0.1.8-gcc15-cstdint.patch (from gentoo) to fix
