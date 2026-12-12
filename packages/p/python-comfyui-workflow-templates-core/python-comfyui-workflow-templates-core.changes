@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Dec 12 07:03:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.424 (crosses 0.3.422 and 0.3.423; manifest
+  grows 765 to 770 entries):
+  * 0.3.422 adds 4 entries for the BFL FLUX 3.1 video and
+    ByteDance Seed TTS3 templates, all assets-03-bundled
+  * 0.3.423 adds 3 entries for the Seed3D 3.0 and ACE Music
+    Flash templates, all assets-03-bundled
+  * 0.3.424 drops the 2 Seed3D 3.0 entries again and refreshes
+    the sha256 hashes and the 15 search indexes
+  * Raise the json floor to >= 0.1.159: the surviving new
+    template JSONs ship only there (hash-verified)
+- No code or dependency change: loader.py is byte-identical
+  and the sdist still declares no runtime requirements
+
+-------------------------------------------------------------------
 Wed Dec  9 23:53:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.3.421 (crosses 0.3.420; manifest

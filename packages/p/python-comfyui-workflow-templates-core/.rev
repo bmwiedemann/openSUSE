@@ -472,4 +472,12 @@ checksums. Data only, no code or dependency change.</comment>
     <comment>Update python-comfyui-workflow-templates-core to 0.3.421: 4 new manifest entries, json floor &gt;= 0.1.155</comment>
     <requestid>1404535</requestid>
   </revision>
+  <revision rev="41" vrev="1">
+    <srcmd5>1e3f7fb61ea6e344cb24a8a07de03615</srcmd5>
+    <version>0.3.424</version>
+    <time>1797094918</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-core to 0.3.424 (manifest grows 765 to 770 entries; stage with json 0.1.159 / assets-03 0.1.15 / meta 0.11.134)</comment>
+    <requestid>1405355</requestid>
+  </revision>
 </revisionlist>
