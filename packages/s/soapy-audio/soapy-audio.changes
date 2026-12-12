@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 11 23:21:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.2.1:
+  * Report the real RtAudio device id instead of the enumeration
+    index (upstream #28)
+  * Refresh the bundled RtAudio README and LICENSE (upstream #26)
+
+-------------------------------------------------------------------
 Mon Nov 30 14:10:45 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI.

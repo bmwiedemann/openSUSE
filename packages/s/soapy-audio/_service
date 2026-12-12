@@ -1,11 +1,11 @@
 <services>
-  <!-- Upstream tags releases again; track the tag (0.2.0 carries
-       the RtAudio 6.0.1 upgrade and the #24/#25 compat fixes). -->
+  <!-- Upstream tags releases again; track the tag (0.2.1 fixes the
+       device_id enumeration and refreshes the RtAudio README/LICENSE). -->
   <service name="obs_scm" mode="manual">
     <param name="url">https://github.com/pothosware/SoapyAudio.git</param>
     <param name="scm">git</param>
-    <param name="revision">soapy-audio-0.2.0</param>
-    <param name="versionformat">0.2.0</param>
+    <param name="revision">soapy-audio-0.2.1</param>
+    <param name="versionformat">0.2.1</param>
     <param name="exclude">.git*</param>
     <param name="filename">soapy-audio</param>
   </service>

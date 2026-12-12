@@ -118,4 +118,12 @@ Supersedes SR 1374701.</comment>
     <comment>Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI</comment>
     <requestid>1402297</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>7a837aebc80a5d66343c12bb1c91c9ac</srcmd5>
+    <version>0.2.1</version>
+    <time>1797094892</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 0.2.1</comment>
+    <requestid>1405303</requestid>
+  </revision>
 </revisionlist>

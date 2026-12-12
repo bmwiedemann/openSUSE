@@ -22,7 +22,7 @@
 %define soapy_modname soapysdr%{soapy_modver}-module-audio
 Name:           soapy-audio
 # Upstream tags releases again; track the tag.
-Version:        0.2.0
+Version:        0.2.1
 Release:        0
 Summary:        SoapySDR module for audio devices
 # Legal-Review-Notice: cmake/Modules/FindRtAudio.cmake is BSD-3-Clause (Idiap
