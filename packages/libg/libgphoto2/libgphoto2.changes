@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec  9 18:56:58 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the libgphoto2-tests subpackage with the upstream
+  tests and the libgphoto2-tests-run source. Run
+  %{_libexecdir}/libgphoto2-tests/run to test the installed
+  library and port drivers.
+
+-------------------------------------------------------------------
 Sat May 30 12:01:11 UTC 2026 - Marcus Meissner <meissner@suse.com>
 
 - libgphoto2 2.5.34 release

@@ -1,0 +1,42 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir="$here/bin"
+work=$(mktemp -d "${TMPDIR:-/tmp}/libgphoto2-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+LC_ALL=C.UTF-8
+export LC_ALL
+CAMLIBS="__CAMLIBDIR__"
+IOLIBS="__IOLIBDIR__"
+export CAMLIBS IOLIBS
+
+pass=0
+fail=0
+skip=0
+
+run_test() {
+    name=$1
+    if [ ! -x "$bindir/$name" ]; then
+        echo "FAIL $name (test binary not installed)"
+        fail=$((fail + 1))
+        return
+    fi
+    log="$work/$name.log"
+    if ( cd "$work" && "$bindir/$name" ) >"$log" 2>&1; then
+        pass=$((pass + 1))
+    else
+        rc=$?
+        fail=$((fail + 1))
+        echo "FAIL $name (exit $rc)"
+        sed 's/^/    /' "$log"
+    fi
+}
+
+run_test test-camera-list
+run_test test-port-list
+run_test test-gphoto2
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

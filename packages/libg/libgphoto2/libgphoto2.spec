@@ -35,6 +35,8 @@
 %define major 6
 
 Name:           libgphoto2
+# Safety net for architectures whose test binaries carry a build RPATH.
+BuildRequires:  chrpath
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  gd-devel
@@ -61,6 +63,7 @@ Source0:        https://downloads.sourceforge.net/project/gphoto/libgphoto/%vers
 Source1:        https://downloads.sourceforge.net/project/gphoto/libgphoto/%version/%name-%version.tar.xz.asc
 Source2:        %name.keyring
 Source3:        baselibs.conf
+Source4:        libgphoto2-tests-run
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 
 %package -n libgphoto2-%major
@@ -95,6 +98,13 @@ Summary:        Development documentation for libgphoto2
 Group:          Documentation/HTML
 Recommends:     libgphoto2-devel
 BuildArch:      noarch
+
+%package tests
+Summary:        Upstream testsuite for libgphoto2
+Requires:       coreutils
+Requires:       libgphoto2-%major = %{version}-%{release}
+Requires:       libgphoto2_port12 = %{version}-%{release}
+Requires:       sed
 
 %description
 gPhoto (GNU Photo) is a set of libraries for previewing, retrieving,
@@ -154,6 +164,15 @@ local hard drive.
 
 This is its API documentation in HTML format.
 
+%description tests
+gPhoto (GNU Photo) is a set of libraries for previewing, retrieving,
+and capturing images from a range of supported digital cameras to your
+local hard drive.
+
+This package contains the upstream tests that exercise the installed
+library and port drivers. Run
+%{_libexecdir}/libgphoto2-tests/run to run them.
+
 %lang_package -n libgphoto2-%major
 
 %prep
@@ -168,6 +187,10 @@ PATH="/usr/X11R6/bin:$PATH"			\
   --without-hal \
   --with-drivers=all %configure_vusb
 make %{?_smp_mflags}
+
+# Build the installcheck programs for packaging without running them.
+# The build-time suite below still runs unchanged.
+%make_build check TESTS=
 
 %check
 make check
@@ -216,6 +239,36 @@ grep -v driverdir= $fn > $fn.new
 mv $fn.new $fn
 
 find "%buildroot/%_libdir" -type f -name "*.la" -delete
+
+testsdir="%buildroot/%{_libexecdir}/libgphoto2-tests"
+testbindir="$testsdir/bin"
+install -d "$testbindir"
+for t in test-camera-list test-gphoto2; do
+	if [ ! -x "tests/.libs/$t" ]; then
+		echo "missing test binary tests/.libs/$t" >&2
+		exit 1
+	fi
+	install -m 0755 "tests/.libs/$t" "$testbindir/$t"
+done
+if [ ! -x "libgphoto2_port/tests/.libs/test-port-list" ]; then
+	echo "missing test binary libgphoto2_port/tests/.libs/test-port-list" >&2
+	exit 1
+fi
+install -m 0755 "libgphoto2_port/tests/.libs/test-port-list" "$testbindir/test-port-list"
+install -m 0755 %{SOURCE4} "$testsdir/run"
+sed -i -e 's|__CAMLIBDIR__|%{_libdir}/libgphoto2/%{version}|' \
+	-e 's|__IOLIBDIR__|%{_libdir}/libgphoto2_port/0.12.2|' \
+	"$testsdir/run"
+if grep -q '__CAMLIBDIR__\|__IOLIBDIR__' "$testsdir/run"; then
+	echo "unsubstituted path placeholder in $testsdir/run" >&2
+	exit 1
+fi
+for t in test-camera-list test-gphoto2 test-port-list; do
+	if readelf -d "$testbindir/$t" | grep -q -E 'RPATH|RUNPATH'; then
+		chrpath -d "$testbindir/$t"
+	fi
+	strip --strip-unneeded "$testbindir/$t"
+done
 %fdupes %buildroot/%_prefix
 
 %files -n libgphoto2-%major
@@ -259,6 +312,10 @@ find "%buildroot/%_libdir" -type f -name "*.la" -delete
 %files devel-doc
 %defattr(-,root,root)
 %doc apidocs README.apidocs
+
+%files tests
+%defattr(-,root,root)
+%{_libexecdir}/libgphoto2-tests
 
 %post   -n libgphoto2_port12 -p /sbin/ldconfig
 %postun -n libgphoto2_port12 -p /sbin/ldconfig

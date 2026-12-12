@@ -1770,4 +1770,29 @@ is ready when the default compiler is switched. (forwarded request 1191710 from 
   * leica: detect not yet listed leicas better in generic mode</comment>
     <requestid>1356046</requestid>
   </revision>
+  <revision rev="142" vrev="2">
+    <srcmd5>9be9e721bc02fbf488b1a54b858b17c8</srcmd5>
+    <version>2.5.34</version>
+    <time>1797094394</time>
+    <user>dimstar_suse</user>
+    <comment>Add a libgphoto2-tests subpackage with the upstream test programs.
+
+The package ships the upstream test-camera-list, test-port-list and
+test-gphoto2 programs with a runner. Run
+%{_libexecdir}/libgphoto2-tests/run to test the installed libraries and
+camlibs.
+
+%check already runs test-camera-list and test-port-list against the
+build-tree camlibs and iolibs; this package loads the installed camlibs
+and iolibs and adds test-gphoto2, which %check never runs. test-filesys
+is not shipped: it is a noinst developer program that crashes against
+the installed library. Tumbleweed x86_64/i586, Slowroll x86_64/i586,
+Factory i586, Factory_ARM aarch64 and 16.0/16.1 x86_64 build; the
+installed tests pass on the OBS Tumbleweed x86_64 binaries with 3
+passed, 0 failed, 0 skipped. Factory_PowerPC ppc64le and Factory x86_64
+are blocked, Factory_ARM armv7l is broken and 15.7 x86_64 fails in the
+devel project, so those targets are out of scope. The runner needs only
+coreutils and sed beyond the versioned library dependencies. (forwarded request 1404493 from bzoltan1)</comment>
+    <requestid>1404631</requestid>
+  </revision>
 </revisionlist>
