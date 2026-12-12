@@ -23,14 +23,14 @@
 %endif
 
 # MANUAL: Update the git_version.
-%define git_version b7a25261e029d68978bbf290df0a62fc819b3c51
-%define git_short   b7a25261e
+%define git_version 4c315d1b6e22360ebab31214e9e4302f503988df
+%define git_short   4c315d1b6
 
 %global provider_prefix github.com/containerd/containerd
 %global import_path %{provider_prefix}/v2
 
 Name:           containerd
-Version:        2.4.2
+Version:        2.4.3
 Release:        0
 Summary:        Standalone OCI Container Daemon
 License:        Apache-2.0
