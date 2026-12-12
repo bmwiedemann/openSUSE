@@ -1133,4 +1133,12 @@ No changes entry, as it's just a correction of the last changes entry.</comment>
 - Add BuildRequires pkgconfig(ayatana-appindicator3-0.1)</comment>
     <requestid>1338381</requestid>
   </revision>
+  <revision rev="115" vrev="1">
+    <srcmd5>798417134bc5a151a53b8a7aa4bfbb85</srcmd5>
+    <version>4.4.1</version>
+    <time>1797094872</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1405279</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,225 @@
 -------------------------------------------------------------------
+Fri Dec 11 16:38:28 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Update to 4.4.1:
+  * UI:
+    * It is now possible to open files attached to a message while
+      writing it, via the context menu of the Attachments tab list.
+    * The highlight colouring of Quick Search and Write entries,
+      missing for several releases, has been reinstated. These
+      indicate, respectively, a syntax error, and entries
+      pre-filled via folder Properties, for example.
+    * In the filtering and processing rules windows, and the
+      Actions and Templates preferences, the "(New)" row can no
+      longer be dragged, nor rows dropped on or above it.
+      Additionally, several rules can now be selected at once and
+      acted upon in bulk, including drag'n'drop; and Copy, cut and
+      paste of rules is now possible.
+    * Filtering and processing: A search bar has been added to
+      find rules in the list. The search field is tinted as per
+      the quick search (yellow on matches, red with a warning icon
+      for invalid regular expression). All the colours can be
+      configured via hidden preferences:
+      filtering_search_active_color,
+      filtering_search_active_bgcolor,
+      filtering_search_error_color, and
+      filtering_search_error_bgcolor.
+    * Filtering and processing: "From or Sender" and "Any address"
+      added to match criteria.
+    * Filtering and processing: "exists" and "doesn't exist" added
+      to conditions for headers.
+    * Filtering and processing: "Whole word match" option added to
+      conditions.
+    * The Tags list is now sorted alphabetically.
+    * Navigation via the Numpad keys is now possible.
+    * Message View: 'Copy clean link' has been added to the context
+      menu. It strips everything after the '?' in a URL.
+    * Folder Properties for Default From, etc. are now used when
+      forwarding messages.
+    * _submissions._tcp SRV Records for server auto-configuration
+      are now supported.
+    * With this release, the 'attach' and 'insert' arguments of a
+      mailto: link are disallowed by default, but can be allowed
+      via a hidden preference, 'unsafe_mailto_attach_insert' if
+      needed.
+    * Updated translations: Albanian, Catalan, Czech, Dutch,
+      French, German, Slovak, Swedish, Turkish.
+    * New translation: Georgian.
+  * Plugins:
+    * The plug-ins are now sorted alphabetically in the
+      Preferences page list.
+    * Fancy: Copying selected text from an HTML message with Ctrl+C
+      is now possible.
+    * Fancy: allow remote content only for senders in the address
+      book (AKA whitelisting).
+    * Mail Archiver: ZIP, 7-Zip and XAR archive formats have been
+      added where libarchive version 3 or greater is available.
+    * RSSyl: offline mode is respected when subscribing to a feed.
+    * RSSyl: the feed properties are now accessible within the
+      folder's Properties window on a dedicated 'Feed' page.
+  * Build System:
+    * add check for C99 compatible compiler
+  * Other:
+    * Added a --connection-status command-line option.
+    * The English and French manuals have been updated.
+  * Bug fixes:
+    * bug 4509, 'Colour labels keep not being shown'
+    * bug 4518, 'Crash when unloading PGP/Core'
+    * bug 4640, 'Moving (sorting) accounts creates account
+      duplication'
+    * bug 4935, 'Manage Sieve plugin segfault on NULL paste in
+      editor'
+    * bug 4942, 'Build fails with libical 4.x'
+    * bug 4943, 'Crash (SIGSEGV) in notification plugin when
+      clicking Ayatana Indicator preferences page'
+    * bug 4947, 'Textview headers links color don't follow
+      configuration change'
+    * bug 4950, 'GtkNativeFileChooser dialogs fail to set modality
+      properly'
+    * bug 4951, 'URI context menu in About dialog not working'
+    * bug 4957, 'compose runtime errors on write/reply/forward
+      window open'
+    * bug 4959, 'configure --enable-crash-dialog incorrectly
+      detects gdb availability'
+    * bug 4960, 'Alert panels content not fully stretched in notice
+      window'
+    * bug 4967, 'Attaching same file multiple times to edited email
+      is allowed'
+    * bug 4969, 'Message View's width not restored properly on
+      toggle action in three column layout'
+    * bug 4970, 'Changing layout from small to any other leads to
+      partial display of GUI'
+    * bug 4979, 'Paste from LibreOffice Calc does not work'
+    * bug 4982, 'Create Meeting UI inconsistent labeling'
+    * when adding tags via /Configuration/Tags don't add new tag
+      to currently selected msg
+    * stop the log window from growing wider than the screen
+    * Fancy: fix the previous message briefly flashing when
+      switching messages
+    * folder properties: refuse an invalid Simplify Subject RegExp
+      on Apply; on OK (where it was already refused): don't close
+      the dialogue.
+    * fix sensitivity of main window's menu items
+    * fix the crash dialog always reporting an empty backtrace
+      (wrong gdb command)
+    * IMAP: fix a crash when a fetched message carries no flag
+      information
+    * PGP: fix a crash in key selection when a key has no user ID
+    * vCalendar: fix a crash when the temporary reply file cannot
+      be written
+    * fix exporting the wrong folder to mbox when several
+      mailboxes share a folder path
+    * fix the crash dialog opening wider than the screen and
+      refusing to be resized
+    * fix duplicate mnemonic when gpg plugin is loaded
+    * keep 'Edit accounts' window above main window
+    * remote commands (--status, --statistics, --search): no more
+      endless loop when the other side closes the connection
+    * filtering: a negated Header condition is true only when no
+      header of that name matches (it was true when any one did
+      not)
+    * make copy, cut and paste keyboard shortcuts work in the
+      address book's edit fields
+    * IMAP: fix folders not listing on outlook.com and office365
+      accounts (send ID command if supported)
+  * Security fixes:
+    * stricter cert checking
+    * main: let --subscribe take its URI argument
+    * main: don't read past a remote command line that has no
+      argument
+    * msgcache: assemble cache integers from unsigned bytes
+    * unmime: don't truncate encoded words whose charset
+      conversion fails
+    * procheader: don't put a header-sized buffer on the stack
+      when parsing dates
+    * utils: make remove_return(), remove_space() and
+      unfold_line() linear
+    * procmime: limit the number of MIME parts parsed per message
+    * procmime: keep the per-scan counters per thread
+    * procheader: collect repeated To/Cc/Newsgroups headers in
+      linear time
+    * procheader: unfold header lines in linear time
+    * TLS: don't use an uninitialised verification status or read
+      past an empty chain
+    * Strip bidi override/isolate controls from decoded headers
+      and file names
+    * procmime: don't read past the end of an RFC 2231 value
+      ending in '%'
+    * procmime: fix out-of-bounds access trimming empty MIME
+      parameter names/values
+    * procmime: fix stack out-of-bounds access on empty lines in
+      format=flowed text
+    * Escape sender-controlled text shown with Pango markup
+    * Mailing-List menu: don't read past an unterminated comment
+      in List-* headers
+    * Save all attachments: don't create hidden files from the
+      sender's names
+    * codeconv: don't return uninitialised memory when ISO-2022-JP
+      input is large
+    * open_uri: don't let a URI add arguments to the browser
+      command
+    * Make attachment temp file names safe for the shell: drop
+      $ ` ? ^
+    * compose: ignore attach= and insert= in mailto: links from
+      messages
+    * password: really check for a NUL byte in a decrypted password
+    * POP3: don't abort on an out-of-range message count in the
+      STAT answer
+    * IMAP: don't fail a header batch because of unrelated untagged
+      FETCH responses
+    * IMAP: an empty UID FETCH answer is not a "FETCH error"
+    * IMAP: find the fetched message among unsolicited FETCH
+      responses
+    * IMAP: truncate the cache file before writing a fetched
+      message
+    * IMAP: don't list UID 0 for unsolicited FETCH responses
+    * IMAP: bound the expansion of the server's COPYUID sets
+    * IMAP: keep the folder scan recursion counter balanced at the
+      depth limit
+    * IMAP: ignore server folder names that would escape the local
+      cache directory
+    * address harvesting: don't read past the buffer when removing
+      a long address
+    * mailcap: substitute %s in test= commands without printf,
+      check empty fields
+    * matcher: don't read past a filtering command that ends with
+      '%'
+    * unmime: count the quotes before an encoded word in linear
+      time
+    * procheader: fix NULL dereference on a From header longer
+      than 100 KB
+    * html: fix heap over-read when looking for <meta> or <base>
+    * SMTP: dot-stuff header lines too, so a "." line can't end
+      DATA early
+    * bogofilter, bsfilter: pass the message file as one argument
+    * NNTP: purge expired articles from the group's cache directory
+    * NNTP: ignore group names that would escape the news cache
+      directory
+    * templates: keep symbol values literal inside program and
+      file constructs
+    * TNEF parser: keep the per-scan counters per thread
+    * TNEF parser: check compressed RTF before handing it to
+      libytnef
+    * TNEF parser: don't crash on attachments without (enough) data
+    * TNEF parser: don't read past the MAPI property values
+    * TNEF parser: bound the nesting of TNEF parts
+    * LiteHTML viewer: keep CSS lengths within a browser-like range
+    * LiteHTML viewer: convert CSS lengths to int without overflow
+    * LiteHTML viewer: keep table cell spans within their limits
+    * LiteHTML viewer: don't give ::before/::after elements
+      pseudo-elements
+    * LiteHTML viewer: load remote images over http(s) only
+    * ManageSieve: don't read past a quoted string ending with a
+      backslash
+    * Libravatar: don't download an avatar of more than 2 MB
+    * RSSyl: keep a renamed feed folder inside the RSSyl directory
+    * S/MIME: don't compute a header length from a missing header
+      end
+    * vCalendar: keep a new subscription's folder inside the
+      vcalendar directory
+    * vCalendar: do not free the cached event directory path
+
+-------------------------------------------------------------------
 Tue Mar 10 16:29:25 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to 4.4.0:
