@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Fri Dec 11 00:21:12 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
+
+- Update to version 0.13.0:
+  + :connect makes it super easy to connect to any Nvim
+  + vim.async provides coroutine-based, Lua-idiomatic structured concurrency
+  + All user actions emit CmdAtom events
+  + Multicursors
+  + Revamping of cmdwin
+  + All builtin “picker” menus (:browse, :recover, :tselect, z=) delegate to
+    vim.ui.select()
+  + netrw was replaced by a very small 🤏 script
+  + vim.o accepts table-style values for assignment
+  + 'autoread' uses file-watchers to detect external changes immediately,
+    instead of only on FocusGained and :checktime
+  + CTRL-C handling is faster and more reliable
+  + vim.ui.img displays images using the kitty graphics protocol
+  + vim.pack supports packspec
+
+-------------------------------------------------------------------
 Thu Dec  3 20:42:50 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
 
 - Update to version 0.12.7:

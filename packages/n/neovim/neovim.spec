@@ -22,8 +22,9 @@
 %bcond_without luajit
 %endif
 %define         _name nvim
+%define         appid org.neovim.nvim
 Name:           neovim
-Version:        0.12.7
+Version:        0.13.0
 Release:        0
 Summary:        Vim-fork focused on extensibility and agility
 License:        Apache-2.0 AND Vim AND GPL-3.0-or-later AND CC-BY-3.0
@@ -153,8 +154,9 @@ install -p -m 644 %{SOURCE3} %{buildroot}%{_datadir}/%{_name}/template.spec
 install -p -m 644 %{SOURCE4} %{buildroot}%{_datadir}/%{_name}/runtime/plugin/spec.vim
 
 desktop-file-install --dir=%{buildroot}%{_datadir}/applications \
-    runtime/%{_name}.desktop
+    runtime/%{appid}.desktop
 install -Dm0644 runtime/%{_name}.png %{buildroot}%{_datadir}/pixmaps/%{_name}.png
+install -Dm0644 runtime/%{appid}.appdata.xml %{buildroot}%{_datadir}/metainfo/%{appid}.appdata.xml
 
 # vim/site directories for plugins shared with vim
 mkdir -p %{buildroot}%{_datadir}/vim/site/{after,after/syntax,autoload,colors,doc,ftdetect,plugin,syntax}
@@ -199,9 +201,10 @@ ln -sf %{_libdir}/tree-sitter/libtree-sitter-vimdoc.so runtime/parser/vimdoc.so
 %dir %{_datadir}/vim/site/syntax
 %dir %{_sysconfdir}/%{_name}
 %{_bindir}/%{_name}
-%{_datadir}/applications/%{_name}.desktop
-%{_datadir}/icons/hicolor/128x128/apps/%{_name}.png
 %{_datadir}/%{_name}
+%{_datadir}/applications/%{appid}.desktop
+%{_datadir}/icons/hicolor/128x128/apps/%{_name}.png
+%{_datadir}/metainfo/%{appid}.appdata.xml
 %{_datadir}/pixmaps/%{_name}.png
 %{_mandir}/man?/%{_name}.?%{?ext_man}
 

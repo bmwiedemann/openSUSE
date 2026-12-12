@@ -1,19 +1,11 @@
-Index: neovim-0.12.4/runtime/lua/vim/health/health.lua
-===================================================================
---- neovim-0.12.4.orig/runtime/lua/vim/health/health.lua
-+++ neovim-0.12.4/runtime/lua/vim/health/health.lua
-@@ -622,14 +622,6 @@ local function check_sysinfo()
-   local nvim_version = version_out:match('NVIM (v[^\n]+)') or 'unknown'
-   local commit --[[@type string]] = (version_out:match('%+g(%x+)') or ''):sub(1, 12)
+diff -rubN neovim-0.13.0/runtime/lua/vim/health/health.lua neovim-0.13.0-patched/runtime/lua/vim/health/health.lua
+--- neovim-0.13.0/runtime/lua/vim/health/health.lua	2026-12-09 17:41:03.000000000 +0100
++++ neovim-0.13.0-patched/runtime/lua/vim/health/health.lua	2026-12-09 22:51:25.265034257 +0100
+@@ -2,7 +2,7 @@
  
--  if vim.fn.executable('git') ~= 1 then
--    vim.health.warn('Cannot check for updates: git not found')
--  elseif vim.trim(commit) ~= '' then
--    check_head_hash(commit)
--  else
--    check_stable_version(nvim_version)
--  end
--
-   local os_info = vim.uv.os_uname()
-   local os_string = os_info.sysname .. ' ' .. os_info.release
-   local terminal = detect_terminal()
+ local M = {}
+ --- For tests: skip the update check, which queries the network (SLOW).
+-M._skip_update_check = false
++M._skip_update_check = true
+ local async = require('vim.async') --- @type vim.async._core
+ local health = require('vim.health')

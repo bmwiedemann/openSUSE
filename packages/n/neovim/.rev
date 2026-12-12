@@ -1889,4 +1889,26 @@ FIXES (LSP):
   + [security]: code injection via rmd syntax pattern (forwarded request 1402873 from rrahl0)</comment>
     <requestid>1402874</requestid>
   </revision>
+  <revision rev="94" vrev="1">
+    <srcmd5>82ac8bc384438c0d67500b8a25d65c1f</srcmd5>
+    <version>0.13.0</version>
+    <time>1797094683</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.13.0:
+  + :connect makes it super easy to connect to any Nvim
+  + vim.async provides coroutine-based, Lua-idiomatic structured concurrency
+  + All user actions emit CmdAtom events
+  + Multicursors
+  + Revamping of cmdwin
+  + All builtin “picker” menus (:browse, :recover, :tselect, z=) delegate to
+    vim.ui.select()
+  + netrw was replaced by a very small 🤏 script
+  + vim.o accepts table-style values for assignment
+  + 'autoread' uses file-watchers to detect external changes immediately,
+    instead of only on FocusGained and :checktime
+  + CTRL-C handling is faster and more reliable
+  + vim.ui.img displays images using the kitty graphics protocol
+  + vim.pack supports packspec (forwarded request 1405057 from rrahl0)</comment>
+    <requestid>1405058</requestid>
+  </revision>
 </revisionlist>
