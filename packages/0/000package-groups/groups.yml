@@ -127,6 +127,7 @@ dvd:
   - patterns-xfce-xfce_basis
   - patterns-xfce-xfce_laptop
   - patterns-xfce-xfce_office
+  - patterns-xfce-xfce_wayland
   - patterns-yast-yast2_basis: [required]
   - patterns-yast-yast2_install_wf: [required]
   - patterns-yast-yast2_server: [required]
