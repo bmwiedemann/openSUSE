@@ -15,11 +15,11 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-%define realversion 1.0.0b2
+%define realversion 1.0.0b4
 
 %{?sle15_python_module_pythons}
 Name:           python-azure-mgmt-horizondb
-Version:        1.0.0~b2
+Version:        1.0.0~b4
 Release:        0
 Summary:        Microsoft Azure Horizondb Management Client Library for Python
 License:        MIT

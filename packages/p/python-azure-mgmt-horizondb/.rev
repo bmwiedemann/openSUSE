@@ -15,4 +15,20 @@
     <comment>yet anothre Azure SDK package</comment>
     <requestid>1374072</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>6875f56ec73ea4b8a42786349c7b83e5</srcmd5>
+    <version>1.0.0~b4</version>
+    <time>1797108229</time>
+    <user>dimstar_suse</user>
+    <comment>- New upstream release
+  + Version 1.0.0b4
+  + For detailed information about changes see the
+    CHANGELOG.md file provided with this package
+
+- New upstream release
+  + Version 1.0.0b3
+  + For detailed information about changes see the
+    CHANGELOG.md file provided with this package</comment>
+    <requestid>1405547</requestid>
+  </revision>
 </revisionlist>
