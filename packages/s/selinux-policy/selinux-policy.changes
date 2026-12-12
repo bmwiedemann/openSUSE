@@ -1,4 +1,45 @@
 -------------------------------------------------------------------
+Fri Dec 11 13:26:51 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 20261211:
+  * Introduce httpd_can_connect_rmt boolean (bsc#1289444)
+
+-------------------------------------------------------------------
+Wed Dec 09 16:12:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 20261209:
+  * Fix labels for bind/named via equivalency
+  * Revert "Fix labels for bind/named"
+  * Fix MLS boot hang: allow udev_t netns/rlimit/cgroup/uevent-socket access
+  * Label /etc/krb5.conf.d with krb5_conf_t
+  * Label /var/lib/noctalia-greeter with xdm_var_lib_t
+  * Allow udev_t to start and status systemd transient units
+  * Label /var/log/MegaSAS.log with lsmd_log_t
+  * Allow login_pgm get attributes of the pidfs filesystem
+  * Allow sshd-session list home directories
+  * Allow rabbitmq read network state
+  * Allow init_t nnp domain transition to iptables_t
+  * Allow chronyd_restricted_t read the realtime clock devices
+  * Allow sa-update read network sysctls
+  * gitweb has different paths on (open)SUSE (bsc#1290485)
+  * Assign /var/named/chroot/var/named=/var/named equivalency
+  * Label /var/named/chroot/run/named like /run/named
+  * Label /etc/pki/dnssec-keys with named_dnssec_keys_t
+  * Allow ddclient read network sysctls
+  * Do not label /dev/accel directory with accelerator_device_t
+  * Allow xdm status systemd services
+  * Allow virt_driver_domain to read userdbd runtime socket (bsc#1291014)
+  * Allow qemu-ga the setgid and setuid capabilities
+  * Allow auditctl list audit log dirs
+  * Add new domain for systemd-keyring-setup
+  * Allow systemd-hostnamed to list /var
+  * Allow systemd-logind to map the login-counters file
+  * Label dnssec keys with named_dnssec_keys_t
+  * Allow systemd-hostnamed map hwdb database
+  * Allow auditctl read audit logs
+  * Allow sysadm use vsock sockets and device files
+
+-------------------------------------------------------------------
 Tue Dec 08 09:24:01 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 20261208:

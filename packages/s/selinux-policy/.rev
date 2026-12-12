@@ -2628,4 +2628,12 @@ Needs to go together with libsemanage change</comment>
     <comment>fix 3.12 update</comment>
     <requestid>1403904</requestid>
   </revision>
+  <revision rev="188" vrev="1">
+    <srcmd5>004aa69cc15e0100c8ce6a727e0bc3dd</srcmd5>
+    <version>20261211</version>
+    <time>1797094454</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1405226</requestid>
+  </revision>
 </revisionlist>
