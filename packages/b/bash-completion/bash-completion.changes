@@ -1,7 +1,25 @@
 -------------------------------------------------------------------
+Thu Dec 10 09:48:20 UTC 2026 - Dr. Werner Fink <werner@suse.de>
+
+- Split patch bash-completion-test.patch into
+  bash-completion-test.patch and new bash-completion-dollar.patch
+
+- Fix patch bash-completion-test.patch
+  to allow double tabs on expansion of a variable: first variable
+  name and its value
+
+- Fix bash-completion-dollar.patch
+  Avoid eval on variables and use mapfile builtin
+
+-------------------------------------------------------------------
+Wed Dec  9 17:20:37 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- fix descriptions
+
+-------------------------------------------------------------------
 Mon Dec  7 14:31:19 UTC 2026 - Dr. Werner Fink <werner@suse.de>
 
-- Update to 2.19.0: 
+- Update to 2.19.0:
   NOTE: Upstream is not willingly or able to fix long standing bugs
   Features
     *sum: treat uppercase variant of *sums as checksum file (941f472)
@@ -239,14 +257,14 @@ Tue Sep 29 08:53:56 UTC 2026 - Dr. Werner Fink <werner@suse.de>
 
 - Extend test case in FOO-dir-completion-boo905348.patch
   for the patches backtick-completion-boo940835.patch,
-  backticks-bsc963140.patch, and respect-variables-boo940837.patch 
+  backticks-bsc963140.patch, and respect-variables-boo940837.patch
   Sidemark, before submitting this to upstream, merge the
   patches to get one commit
 
 -------------------------------------------------------------------
 Tue Sep 29 06:54:06 UTC 2026 - Dr. Werner Fink <werner@suse.de>
 
-- Add test case for patch FOO-dir-completion-boo905348.patch 
+- Add test case for patch FOO-dir-completion-boo905348.patch
 
 -------------------------------------------------------------------
 Mon Sep 28 14:00:53 UTC 2026 - Dr. Werner Fink <werner@suse.de>
@@ -259,7 +277,7 @@ Mon Sep 28 08:29:23 UTC 2026 - Dr. Werner Fink <werner@suse.de>
 - First steps to add test cases for our patches to be able
   to submit them upstream ... first patch is ls-completion-boo889319.patch
 - Enable Tests in %check section but disable tests which always
-  fails duwe e.g. missing network 
+  fails duwe e.g. missing network
 
 -------------------------------------------------------------------
 Sun Sep  6 13:56:03 UTC 2026 - Dirk Müller <dmueller@suse.com>

@@ -1,0 +1,184 @@
+Still missing upstream:
+
+* Not only complete a variable but also expand it (boo#940837)
+
+* Allow ls command as well as it aliases together with similar
+  commands to show possible completions on double tabs (boo#889319)
+
+
+---
+ bash_completion          |  103 +++++++++++++++++++++++++++++++++++++++++++++--
+ completions-core/cd.bash |   11 ++++-
+ 2 files changed, 110 insertions(+), 4 deletions(-)
+
+diff --git a/bash_completion b/bash_completion
+--- a/bash_completion
++++ b/bash_completion
+@@ -1327,6 +1327,7 @@ _comp_quote_compgen()
+ _comp_compgen_filedir()
+ {
+     _comp_compgen_tilde && return
++    _comp_compgen_dollar "$cur" || return
+ 
+     local -a toks
+     local _dir="" _filenames="" _xspec=""
+@@ -1460,13 +1461,27 @@ _comp_compgen_variables()
+                 _comp_compgen -U vars -U arrs -R -- -W '"${arrs[@]}"'
+             else
+                 # Complete ${var with ${variable}
++                ((${#vars[@]} == 1)) && compopt -o nospace
+                 _comp_compgen -U vars -U arrs -R -- -W '"${vars[@]}"'
+             fi
+         else
+             # Complete $var with $variable
+             _comp_compgen -ac "${BASH_REMATCH[3]}" -- -A variable -P '$'
++            if ((${#COMPREPLY[@]} == 1)); then
++                if [[ ${COMPREPLY[0]} == "$cur" ]]; then
++                    # Second tab: variable name already complete therefore set value
++                    _comp_compgen_dollar "$cur"
++                else
++                    # First tab: complete variable name without space
++                    compopt -o nospace
++                fi
++            fi
+         fi
+         return 0
++    elif [[ $cur =~ ^\$\{([A-Za-z_][A-Za-z0-9_]*)\}$ ]]; then
++        # Second tab for ${VAR}: name is complete therefore use _comp_compgen_dollar
++        _comp_compgen_dollar "$cur"
++        return 0
+     elif [[ $cur =~ ^(\$\{[#!]?)([A-Za-z0-9_]*)\[([^]]*)$ ]]; then
+         # Complete ${array[i with ${array[idx]}
+         local vars
+@@ -2039,6 +2054,78 @@ _comp_compgen_tilde()
+     return 1
+ }
+ 
++# Perform dollar ($ or backtick) completion
++# @return  True (0) if completion needs further processing,
++#          False (> 0) if dollar or backtick is for commands, also if dollar
++#          is used for variables, completions are put in COMPREPLY and no
++#          further processing is necessary.
++_comp_compgen_dollar()
++{
++    local s=""
++    local -i glob=0 cmd=0
++    local -a vars
++    shopt -q extglob && let glob++
++    ((glob == 0)) && shopt -s extglob
++
++    [[ "$COMP_LINE" == cd* ]] && s="/"
++
++    case "$1" in
++    \$\(*\))
++        ((glob == 0)) && shopt -u extglob
++        return 0
++        ;;
++    \$\(*)
++        mapfile -t COMPREPLY < <(compgen -c -P '$(' -S ")$s" -- "${1:2}")
++        ((${#COMPREPLY[@]} <= 0)) && let cmd++
++        ;;
++    \`*\`)
++        ((glob == 0)) && shopt -u extglob
++        return 0
++        ;;
++    \`*)
++        mapfile -t COMPREPLY < <(compgen -c -P '\`' -S "\`$s" -- "${1:1}")
++        ((${#COMPREPLY[@]} <= 0)) && let cmd++
++        ;;
++    \$\{*)
++        local _name=${1#\$\{}
++        _name=${_name%\}}
++        mapfile -t vars < <(compgen -v -- "$_name")
++        if ((${#vars[@]} == 1)); then
++            COMPREPLY=("${!vars[0]}$s")}
++            [[ -d ${!vars[0]} ]] && compopt -o filenames
++        elif ((${#vars[@]} > 1)); then
++            COMPREPLY=("${vars[@]/#/\$\{}")
++            COMPREPLY=("${COMPREPLY[@]/%/\}$s}")
++        fi
++        ;;
++    \$*/*)
++        ((glob == 0)) && shopt -u extglob
++        return 0
++        ;;
++    \$*)
++        local _name=${1#?}
++        mapfile -t vars < <(compgen -v -- "$_name")
++        if ((${#vars[@]} == 1)); then
++            COMPREPLY=("${!vars[0]%/}$s")
++            [[ -d ${!vars[0]} ]] && compopt -o filenames
++        elif ((${#vars[@]} > 1)); then
++            COMPREPLY=("${vars[@]/#/\$}")
++            [[ $s ]] && COMPREPLY=("${COMPREPLY[@]/%/$s}")
++        fi
++        ;;
++    *)
++        ((glob == 0)) && shopt -u extglob
++        return 0
++    esac
++
++    if ((${#COMPREPLY[@]} == 0 && cmd > 0)); then
++        compopt -o default -o bashdefault -o nospace
++    fi
++
++    ((glob == 0)) && shopt -u extglob
++    return ${#COMPREPLY[@]}
++}
++
+ # Expand string starting with tilde (~)
+ # We want to expand ~foo/... to /home/foo/... to avoid problems when
+ # word-to-complete starting with a tilde is fed to commands and ending up
+@@ -3235,7 +3322,15 @@ _comp_compgen_commands()
+ # @since 2.12
+ _comp_complete_longopt()
+ {
+-    local cur prev words cword was_split comp_args
++    local cur=${COMP_WORDS[COMP_CWORD]}
++    local prev words cword was_split comp_args
++
++    if [[ "${cur:0:1}" == '$' ]] ; then
++        compopt -o dirnames +o filenames
++    else
++        compopt +o dirnames -o filenames
++    fi
++
+     _comp_initialize -s -- "$@" || return
+ 
+     case "${prev,,}" in
+@@ -3286,10 +3381,12 @@ _comp_complete_longopt()
+ complete -F _comp_complete_longopt \
+     a2ps awk base{32,64,nc} bash bc bison cat chroot colordiff comm cp csplit \
+     cut date df diff dir du enscript expand fmt fold gperf grep grub head irb \
+-    ld ldd less ln ls m4 mkdir mkfifo mknod mv netstat nl nm numfmt objcopy \
+-    objdump od paste pr ptx readelf readlink realpath rm rmdir sed seq shar \
++    ld ldd less ln m4 mkfifo mknod mv netstat nl nm numfmt objcopy \
++    objdump od paste pr ptx readelf readlink realpath sed seq shar \
+     shred shuf sort split stat strip sum sync tac tail tee texindex touch tr \
+     uname unexpand uniq units vdir wc who
++complete -F _comp_complete_longopt -o bashdefault -o default -o filenames ls ll la l ls-l lf
++complete -F _comp_complete_longopt -o bashdefault -o default -o filenames mkdir rm rmdir
+ 
+ # @since 2.12
+ declare -Ag _comp_xspecs
+diff --git a/completions-core/cd.bash b/completions-core/cd.bash
+--- a/completions-core/cd.bash
++++ b/completions-core/cd.bash
+@@ -64,7 +64,16 @@ _comp_cmd_cd__compgen_cdpath()
+ _comp_cmd_cd()
+ {
+     local cur prev words cword comp_args
+-    _comp_initialize -- "$@" || return
++    _comp_initialize -- "$@" || {
++        if [[ ${#COMPREPLY[@]} -eq 1 ]]; then
++            local i=${COMPREPLY[0]}
++            if [[ "$i" == "$cur" && $i != */ ]]; then
++                _comp_compgen_dollar "$i" || return
++                COMPREPLY[0]="${i%%/}/"
++            fi
++        fi
++        return
++    }
+ 
+     if [[ $cur == -* ]]; then
+         _comp_compgen_help -c help "$1"

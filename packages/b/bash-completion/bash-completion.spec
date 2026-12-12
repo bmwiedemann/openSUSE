@@ -17,8 +17,6 @@
 
 
 %global flavor @BUILD_FLAVOR@%{nil}
-%bcond_with     debug
-%bcond_without  testsonly
 
 %if "%{flavor}" == "doc"
 %define build_core 0
@@ -45,8 +43,10 @@ Provides:       bash-completion:%{_defaultdocdir}/%{_name}/AUTHORS
 URL:            https://github.com/scop/bash-completion/
 Source0:        https://github.com/scop/bash-completion/releases/download/%{version}/%{_name}-%{version}.tar.xz
 Source1:        bash-completion-rpmlintrc
-# PATCH-CHECK-SUSE check for older bugs now fixed upstream
-Patch0:         bash-completion-test.patch
+# PATCH-FIX-SUSE Fix two remaining bugs: boo#889319 and boo#940837
+Patch0:         bash-completion-dollar.patch
+# PATCH-TEST-SUSE Check for older bugs now fixed upstream as well as the two above
+Patch1:         bash-completion-test.patch
 # PATCH-FIX-SUSE
 Patch4:         qdbus-qt5.patch
 # PATCH-FIX-SUSE bsc#946875
@@ -80,44 +80,23 @@ Requires:       bash
 
 %description
 %if %{build_doc}
-This package contains the package documentation file of the
-package bash-completion.
+This package contains the package documentation files for
+bash-completion.
 %else
 bash-completion is a collection of shell functions that take advantage
 of the programmable completion feature of Bash 2.04 and later.
 
 %package devel
-Summary:        The Configuration of Programmable Completion for Bash
+Summary:        Development files for Programmable Completion for Bash
 Provides:       bash-completion:%{_datadir}/pkgconfig/bash-completion.pc
 
 %description devel
-This package contains the package configuration file of the
-package bash-completion.
+This package contains CMake and pkg-config development definitions
+for bash-completion.
 %endif
 
 %prep
-%if %{without debug}
 %autosetup -p1 -n %{_name}-%{version}
-%else
-%setup -q -n %{_name}-%{version}
-typeset -i i=0
-set +x
-for p_file in %{patches}; do
-    : $((i++))
-    echo "Apply patch $p_file with suffix .p$i ..."
-%if %{without testsonly}
-    %{__patch} -p1 -b -z .p${i} --fuzz=%{_default_patch_fuzz} %{_default_patch_flags} < "$p_file"
-%else
-    if grep -q /test/t/ "$p_file"; then
-	echo "... but only test part of $p_file ..."
-	sed -nr '\@^--- .*/test/t/@,$p' "$p_file" | \
-	    %{__patch} -p1 -b -z .p${i} --fuzz=%{_default_patch_fuzz} %{_default_patch_flags}
-    else
-	%{__patch} -p1 -b -z .p${i} --fuzz=%{_default_patch_fuzz} %{_default_patch_flags} < "$p_file" || :
-    fi
-%endif
-done
-%endif
 
 %build
 autoreconf -fiv

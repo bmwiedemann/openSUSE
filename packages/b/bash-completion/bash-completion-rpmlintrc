@@ -1,1 +1,1 @@
-addFilter("E:.*filelist-forbidden-bashcomp-userdirs.*/etc/bash_completion.d/000_bash_completion_compat.bash")
+addFilter("W:.*files-duplicate.*/usr/share/bash-completion/completions-fallback/.*")

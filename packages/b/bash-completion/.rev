@@ -745,4 +745,25 @@
     _modules: exclude source trees from kernel module lookup (#1736) (43d0dc5)</comment>
     <requestid>1403957</requestid>
   </revision>
+  <revision rev="68" vrev="2">
+    <srcmd5>3fc8ed5510383d8c40bc0e2a6df1f10d</srcmd5>
+    <version>2.19.0</version>
+    <time>1797094391</time>
+    <user>dimstar_suse</user>
+    <comment>- Split patch bash-completion-test.patch into
+  bash-completion-test.patch and new bash-completion-dollar.patch
+- Fix patch bash-completion-test.patch
+  to allow double tabs on expansion of a variable: first variable
+  name and its value
+- Fix bash-completion-dollar.patch
+  Avoid eval on variables and use mapfile builtin
+
+- fix descriptions
+
+- Update to 2.19.0:
+  backticks-bsc963140.patch, and respect-variables-boo940837.patch
+- Add test case for patch FOO-dir-completion-boo905348.patch
+  fails duwe e.g. missing network</comment>
+    <requestid>1404620</requestid>
+  </revision>
 </revisionlist>
