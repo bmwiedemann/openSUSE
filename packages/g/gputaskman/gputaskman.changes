@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Fri Dec 11 05:42:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.6.0:
+  * Keep per-layer token embeddings out of GPU weight estimates;
+    compare weights with a process VRAM on every GPU it uses and
+    show each GPU estimated share of a split model
+  * Count a split GGUF model once across its parts; fix false VRAM
+    overflow notes for split GGUF on multi-GPU llama.cpp
+  * Flag shared GPU memory as spill only when VRAM is nearly full;
+    count a peer GPU with unmeasured VRAM as unknown
+  * NVML: only NOT_FOUND means no engine activity
+  * Keep the buffer-log regex linear on long space-free lines
+  * Name an MLX model from a mapped weights file or the command
+    line
+  * macOS: show an Intel Mac AMD GPU listed twice only once
+
+-------------------------------------------------------------------
 Mon Dec  7 21:05:19 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.5.2 (includes 0.5.1):
