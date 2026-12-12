@@ -52,4 +52,17 @@
     <comment>- Add 0001-rocm-llvm-workaround-__noinline__.patch workaround for newer GCC</comment>
     <requestid>1393642</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>74ba857eca2db3d62ad528383de40c59</srcmd5>
+    <version>23</version>
+    <time>1797094602</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14.1
+- Drop obsolete patches:
+  0001-SemaConcept.cpp-fix-MSVC-not-all-control-paths-retur.patch
+  0001-preview-comgr-link-with-static-llvm.patch
+- Rebase 0001-comgr-link-with-static-llvm.patch
+- General spec cleanup</comment>
+    <requestid>1402813</requestid>
+  </revision>
 </revisionlist>

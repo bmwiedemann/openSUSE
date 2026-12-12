@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Oct 30 23:53:37 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Update to 7.14.1
+- Drop obsolete patches:
+  0001-SemaConcept.cpp-fix-MSVC-not-all-control-paths-retur.patch
+  0001-preview-comgr-link-with-static-llvm.patch
+- Rebase 0001-comgr-link-with-static-llvm.patch
+- General spec cleanup
+
+-------------------------------------------------------------------
 Wed Oct 28 15:42:33 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
 
 - Add 0001-rocm-llvm-workaround-__noinline__.patch workaround for newer GCC
