@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Fri Dec 11 05:56:32 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.35.0:
+  * fix: serialize log hook writes across host goroutines (#1316)
+  * fix: don't clear the k0s service environment in a dry run
+    (#1310)
+  * docs: remove public mailing list from vulnerability reporting
+    (#1313)
+  * feat: hint at --no-wait when the network provider is custom
+    (#1304)
+  * fix: don't reset a ready leader when a later phase fails
+    (#1305)
+  * feat: set the worker profile from the host config (#1302)
+  * fix: store the installed version of a custom k0s binary (#1309)
+  * fix: don't restore a backup in dry-run mode (#1306)
+  * build(deps): bump k8s.io/client-go from 0.37.2 to 0.37.3
+    (#1300)
+
+-------------------------------------------------------------------
 Sat Nov 28 11:18:41 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.34.0:
