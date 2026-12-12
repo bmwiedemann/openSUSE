@@ -23,7 +23,10 @@ Release:        0
 Summary:        Python API / wrapper for tmux
 License:        MIT
 URL:            https://github.com/tmux-python/libtmux/
-Source:         https://github.com/tmux-python/libtmux/archive/v%{version}.tar.gz#/libtmux-%{version}.tar.gz
+Source0:        https://github.com/tmux-python/libtmux/archive/v%{version}.tar.gz#/libtmux-%{version}.tar.gz
+# PATCH-FIX-OPENSUSE use-system-python.patch mcepl@suse.com
+# tests use sys.executable instead of hard-wired python3
+Patch0:         use-system-python.patch
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
 BuildRequires:  fdupes

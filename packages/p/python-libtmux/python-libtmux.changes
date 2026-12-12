@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 20:45:50 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add use-system-python.patch so that tests use the system Python
+  interpreter not hard-wired `python3`.
+
+-------------------------------------------------------------------
 Sun Nov 29 21:54:31 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.70.0:

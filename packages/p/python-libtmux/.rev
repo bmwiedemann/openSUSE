@@ -303,4 +303,14 @@ update to 0.47.0</comment>
     - Empty tmux format fields hydrate as &quot;&quot; instead of</comment>
     <requestid>1401504</requestid>
   </revision>
+  <revision rev="35" vrev="2">
+    <srcmd5>de27e0f60b45b0847065ff2e6be9564a</srcmd5>
+    <version>0.70.0</version>
+    <time>1797094884</time>
+    <user>dimstar_suse</user>
+    <comment>- Add use-system-python.patch so that tests use the system Python
+  interpreter not hard-wired `python3`.
+</comment>
+    <requestid>1405298</requestid>
+  </revision>
 </revisionlist>

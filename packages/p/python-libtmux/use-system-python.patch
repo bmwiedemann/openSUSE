@@ -1,0 +1,42 @@
+---
+ tests/test_pane_capture_pane.py |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+Index: libtmux-0.70.0/tests/test_pane_capture_pane.py
+===================================================================
+--- libtmux-0.70.0.orig/tests/test_pane_capture_pane.py	2026-11-29 00:15:14.000000000 +0100
++++ libtmux-0.70.0/tests/test_pane_capture_pane.py	2026-12-11 23:09:07.228582799 +0100
+@@ -8,6 +8,7 @@
+ 
+ import re
+ import shutil
++import sys
+ import typing as t
+ 
+ import pytest
+@@ -19,6 +20,7 @@
+     from libtmux.common import CmdArg, tmux_cmd
+     from libtmux.session import Session
+ 
++PYTHON_EXEC = sys.executable
+ 
+ # =============================================================================
+ # Test Case Definition
+@@ -175,7 +177,7 @@
+     # --- join_wrapped (-J) Tests ---
+     CapturePaneCase(
+         test_id="join_wrapped_long_line",
+-        command='printf "%s" "$(python3 -c \'print("x" * 200)\')"',
++        command=f'printf "%s" "$({PYTHON_EXEC} -c \'print("x" * 200)\')"',
+         escape_sequences=False,
+         escape_non_printable=False,
+         join_wrapped=True,
+@@ -250,7 +252,7 @@
+     ),
+     CapturePaneCase(
+         test_id="join_with_preserve_trailing",
+-        command='printf "%s   " "$(python3 -c \'print("z" * 100)\')"',
++        command=f'printf "%s   " "$({PYTHON_EXEC} -c \'print("z" * 100)\')"',
+         escape_sequences=False,
+         escape_non_printable=False,
+         join_wrapped=True,
