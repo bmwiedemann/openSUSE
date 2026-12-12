@@ -18,10 +18,10 @@
 
 %define cpan_name Minion
 Name:           perl-Minion
-Version:        13.0.0
+Version:        13.20.0
 Release:        0
-# 13.0 -> normalize -> 13.0.0
-%define cpan_version 13.0
+# 13.02 -> normalize -> 13.20.0
+%define cpan_version 13.02
 License:        Artistic-2.0
 Summary:        Job queue
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -87,7 +87,7 @@ make test
 %perl_gen_filelist
 
 %files -f %{name}.files
-%doc Changes examples package.json package-lock.json README.md SECURITY.md
+%doc Changes examples README.md SECURITY.md
 %license LICENSE
 
 %changelog
