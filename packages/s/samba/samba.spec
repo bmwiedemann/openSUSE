@@ -39,7 +39,7 @@
 %endif
 
 %define talloc_version 2.5.0
-%define tevent_version 0.17.2
+%define tevent_version 0.17.4
 %define tdb_version    1.4.15
 
 # This table represents the possible combinations of build macros.
@@ -170,7 +170,7 @@ BuildRequires:  liburing-devel
 %endif
 BuildRequires:  sysuser-tools
 
-Version:        4.25.1+git.476.bfc358351cb
+Version:        4.25.3+git.483.3d40ae95f1
 Release:        0
 URL:            https://www.samba.org/
 Obsoletes:      samba-32bit < %{version}

@@ -1,4 +1,163 @@
 -------------------------------------------------------------------
+Thu Dec 10 14:52:54 UTC 2026 - Noel Power <nopower@suse.com>
+
+- Update to 4.24.3
+  * CVE-2026-120378: samba: winbindd SID Domain Index UINT32_MAX
+    Out-of-Bounds Read; (bnc#1293999); (bso#16173).
+  * CVE-2026-126983 SMB3_11 AES-128-GMAC signing reuses nonces on
+    session binds (multichannel), revealing the GHASH key and
+    allowing forged signatures on all channels of the session;
+    (bnc#1293997); (bso#16314); (bnc#1293998); (bso#16344).
+  * CVE-2026-120972: samba: smbd: Valid-session reauthentication
+    installs a new principal under the old session key;
+    (bnc#1293996); (bso#16295).
+  * CVE-2026-110538: samba: LDB @MODULES manipulation via WKGUID
+    resolution allows domain takeover; (bnc#1293995); (bso#16245).
+  * CVE-2026-125628: Pre-auth SIGSEGV in ldapsrv_do_call() via
+    ExtendedResponse type confusion (bso#16214).
+  * CVE-2026-125627: by-value VLV search with a missing sort
+    attribute crashes the LDAP worker (NULL dereference in
+    vlv_value_compare); (bso#16296).
+  * CVE-2026-125635: LDAP bitwise matching rules disclose protected
+    attribute values; (bso#16306).
+
+-------------------------------------------------------------------
+Wed Dec  2 11:57:26 UTC 2026 - Noel Power <nopower@suse.com>
+
+- Update to 4.25.2
+  * Possible SIGFPE in vfs_streams_xattr, after 5fa43440ebd3;
+    (bso#16278).
+  * NTVFS still looks like production software, attracting
+    spurious bug reports; (bso#16128).
+  * ntvfs_simple maps SMB names to Unix paths without rejecting
+    dot- dot traversal before filesystem sinks; (bso#16129).
+  * delay_for_handle_lease_break converts lease-break-ACK timeout
+    into STATUS_ACCESS_DENIED on CLOSE; (bso#16232).
+  * replay-cache record leak in smbXsrv_open_close();
+    (bso#16264).
+  * shadow_copy2: previous versions of nested directories fail
+    with catia and disables the RESOLVE_NO_SYMLINKS fast path;
+    (bso#16291).
+  * smbd: a deferred SMB2 create uses freed memory to remove its
+    create_guid from the replay cache; (bso#16337).
+  * open record stays claimed when a durable reconnect fails;
+    (bso#16390).
+  * smbd panics ("Bad talloc magic value") on a directory delete
+    during concurrent opens: parse_share_mode_data() frees an
+    uninitialized pointer; (bso#16463).
+  * durable reconnect refusal double-frees br_lck; (bso#16464).
+  * Samba reconnects a durable (not persistent) handle only when
+    every byte-range lock on the file belongs to that handle;
+    (bso#16467).
+  * CVE-2026-135111: With "max smbd processes" set to a non-zero
+    value, each failed fork() in the smbd listener permanently
+    consumed one process slot. After enough failures, which
+    resource pressure such as RLIMIT_NPROC or a pids cgroup limit
+    can cause, smbd refused all new connections 
+    with no worker processes running, and only a restart
+    recovered; (bso#16328); (bsc#1292891).
+  * Clustered keytab generation needs improvement; (bso#16267).
+  * smbtorture smb2.bench tests panic "assert failed: latency >=
+    0.000001" when the wall clock steps backwards; (bso#16302).
+  * smbd keeps the old name of an open after a rename that
+    changes only the case; (bso#16316).
+  * smbd disconnects an SMB over QUIC client instead of sending
+    it a lease or oplock break (getsockopt TCP_INFO fails);
+    (bso#16319).
+  * Suppress spurious "mutexes requested but not available"
+    DBG_ERR messages on stderr when running CLI utilities (such
+    as smbstatus) on      platforms built without robust mutex
+    support (e.g., OpenBSD); (bso#16236).
+  * Handling of trailing period and trailing space in vfs_fruit
+    or smbd; (bso#11255).
+  * 2-3min delays at reconnect with
+    smb2_validate_sequence_number: bad message_id 2; (bso#15346).
+  * leases torture test flappy (marked flappy); (bso#15978).
+  * pdb_smbpasswd strlen Underflow Causes Out-of-Bounds Array
+    Access; (bso#16167).
+  * fruit_renameat does not deal well with ENAMETOOLONG for the
+    sidecar file; (bso#16238).
+  * smbd panic on locking calls for fd's without data access;
+    (bso#16271).
+  * pthreadpool_tevent: race allocating glue objects crashes
+    test_pthreadpool_tevent_job_send_multiple_3; (bso#16374).
+  * tevent: threaded wakeup can be written to a closed and reused
+    fd; (bso#16480).
+  * ctdb: vacuum child turns into a fork bomb if it can't connect
+    to ctdbd; (bso#16489).
+  * python: dcerpc: passing object=None to
+    ClientConnection.request() segfaults the Python interpreter;
+    (bso#16475).
+  * SAMR SetSecurity: NULL pointer dereference via empty security
+    descriptor; (bso#16088).
+  * SPOOLSS SetPrinter Level 3: NULL pointer dereference via
+    empty security descriptor; (bso#16089).
+  * DNS SOA Serial uint32-to-uint16 Truncation Bypasses Update
+    Ordering; (bso#16174).
+  * smbd: hosts allow/deny changes not enforced on existing
+    sessions after reload-config; (bso#16243).
+  * smbpasswd fails in AIX; (bso#15793).
+  * Machine account based kinit does not fallback to old, older
+    and next passwords; (bso#16228).
+  * samba3.rpc.wkssvc(ad_member) intermittently fails with
+    WERR_ACCESS_DENIED; (bso#16275).
+  * smbXsrv_session_update stores sessions with num_channels = 0,
+    which smbstatus fails to parse; (bso#16284).
+  * pidl: data following an inline [relative] pointer referent is
+    pulled from the referent (e.g. security_token with claims);
+    (bso#16307).
+  * ctdb: CTDB_CONTROL_GET_DB_STATISTICS sends heap pointers of
+    ctdbd to the client; (bso#16308).
+  * ctdb: ctdb_sock_addr_push() puts uninitialized memory on the
+    wire; (bso#16309).
+  * notifyd: fcn_wait_filter() corrupts the received events (only
+    used by tests); (bso#16310).
+  * registry: a subkey name with more than 255 bytes makes the
+    parent key unusable, longer value names are silently
+    truncated; (bso#16311).
+  * groupdb: a group mapping with a name or comment longer than
+    255 bytes can't be found after adding it; (bso#16312).
+  * Protect the wire formats shared between cluster nodes against
+    incompatible changes and allow rolling upgrades from 4.25;
+    (bso#16313).
+  * smbd: the number of entries of a version 1 user.SAMBA_PAI
+    xattr is read with the wrong size since 4.24; (bso#16320).
+  * secrets_fetch_afs_key() reads before the buffer for an AFS
+    keyfile without keys; (bso#16321).
+  * ctdb: the client library uses a different size of struct
+    ctdb_ltdb_header than ctdbd on some 32-bit platforms;
+    (bso#16322).
+  * authsam_logon_success_accounting() uses freed memory if
+    committing the transaction fails; (bso#16323).
+  * cli_chmod_recv() returns the status from freed memory;
+    (bso#16324).
+  * smbclient can crash in cli_shutdown() after following a DFS
+    referral; (bso#16325).
+  * tevent: freeing a running immediate event after its
+    tevent_context uses the freed tevent_context (crashes ctdbd
+    child processes); (bso#16326).
+  * prefork: stale irpc registrations of killed workers let
+    samba.tests.prefork_restart fail; (bso#16370).
+  * samba-tool ntacl sysvolreset/sysvolcheck fail with an
+    uncaught exception without [sysvol] or [netlogon] share;
+    (bso#16383).
+  * samba4.drs.samba_tool_drs.python(schema_pair_dc) fails from
+    time to time with "Password has expired"; (bso#16387).
+  * selftest:
+    samba3.blackbox.aio_ratelimit.test_aio_ratelimit_basic flaps
+    with "no rate-limiting delay observed"; (bso#16389).
+  * Missing talloc stackframe in db_ctdb_marshall_add() on CTDB
+    registry write; (bso#16484).
+  * ctdbd crashes during recovery when PID is 1; (bso#16292).
+  * DC FAILOVER message is logging in every 15 mins; (bso#16269).
+  * vfs_fruit: failed base rename leaves the AppleDouble sidecar
+    under the destination name; (bso#16251).
+  * Fix Windows password changes for expired accounts when using
+    the MIT KDC backend; (bso#14630).
+  * [SECURITY] pdb_ldap User Deletion LDAP Filter Injection via
+    Unescaped Username; (bso#16169).
+
+-------------------------------------------------------------------
 Mon Oct 26 06:40:00 UTC 2026 - Samuel Cabrero <scabrero@suse.com>
 
 - Update to 4.25.1
