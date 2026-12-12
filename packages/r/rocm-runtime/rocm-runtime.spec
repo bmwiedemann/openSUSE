@@ -38,16 +38,9 @@
 
 %global upstreamname rocr-runtime
 
-%bcond_with preview
-%if %{with preview}
 %global rocm_release 7.14
-%global rocm_patch 0
-%global pkg_src therock-%{rocm_release}
-%else
-%global rocm_release 7.2
 %global rocm_patch 1
-%global pkg_src rocm-%{rocm_release}.%{rocm_patch}
-%endif
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -82,11 +75,7 @@
 
 Name:           rocm-runtime%{pkg_suffix}
 Version:        %{rocm_version}
-%if %{with preview}
-Release:        0%{?dist}
-%else
-Release:        4%{?dist}
-%endif
+Release:        1%{?dist}
 Summary:        ROCm Runtime Library
 
 License:        BSD-2-Clause AND MIT AND BSD-3-Clause AND NCSA AND GPL-2.0-only WITH Linux-syscall-note
@@ -173,7 +162,6 @@ Provides:       %{name}%{pkg_suffix}-static = %{version}-%{release}
 Summary:        Test suite for ROCm's KFD kernel module
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
-Requires:       rocm-smi%{pkg_suffix}
 
 %description -n kfdtest
 This package includes ROCm's KFD kernel module test suite (kfdtest), the list of
