@@ -304,4 +304,26 @@
     * docs: fix ISO-8601 example date in Date::Parse POD (issue #6)</comment>
     <requestid>1345209</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>fb524f827b32482722c297e2410d9613</srcmd5>
+    <version>2.360.0</version>
+    <time>1797094459</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 2.360.0 (2.36)
+   see /usr/share/doc/packages/perl-TimeDate/Changes
+  2.36      2026-12-08 16:37:38-07:00 America/Denver
+    * security: GHSA-978p-9q5g-2633 / CVE-2026-123098 - tz_offset(), tz2zone() and
+      str2time() no longer pass a zone to tzset() when it is an absolute path
+      (&quot;/x&quot; or &quot;:/x&quot;), holds a &quot;..&quot; component or a control character; they return
+      undef for it, so a path such as a FIFO no longer blocks the process. IANA
+      names and POSIX TZ strings still work, and tz2zone() still trusts $ENV{TZ}
+      [bsc#1294774]
+    * security: Date::Language-&gt;new() and time2str() load a language only from
+      Date::Language::; any other class must already be a loaded subclass
+      (a subclass outside Date::Language:: that is not yet loaded now croaks
+      &quot;Bad language&quot;: load it first)
+    * security: time2str() and strftime() label an unknown zone as UTC in %Z
+      instead of echoing the caller's string (CR/LF included)</comment>
+    <requestid>1405254</requestid>
+  </revision>
 </revisionlist>

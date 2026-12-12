@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Wed Dec  9 19:06:30 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.360.0 (2.36)
+   see /usr/share/doc/packages/perl-TimeDate/Changes
+
+  2.36      2026-12-08 16:37:38-07:00 America/Denver
+
+    * security: GHSA-978p-9q5g-2633 / CVE-2026-123098 - tz_offset(), tz2zone() and
+      str2time() no longer pass a zone to tzset() when it is an absolute path
+      ("/x" or ":/x"), holds a ".." component or a control character; they return
+      undef for it, so a path such as a FIFO no longer blocks the process. IANA
+      names and POSIX TZ strings still work, and tz2zone() still trusts $ENV{TZ}
+      [bsc#1294774]
+    * security: Date::Language->new() and time2str() load a language only from
+      Date::Language::; any other class must already be a loaded subclass
+      (a subclass outside Date::Language:: that is not yet loaded now croaks
+      "Bad language": load it first)
+    * security: time2str() and strftime() label an unknown zone as UTC in %Z
+      instead of echoing the caller's string (CR/LF included)
+
+-------------------------------------------------------------------
 Mon Mar 23 06:25:07 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 2.350.0 (2.35)

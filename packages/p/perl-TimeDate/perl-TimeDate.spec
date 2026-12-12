@@ -18,10 +18,10 @@
 
 %define cpan_name TimeDate
 Name:           perl-TimeDate
-Version:        2.350.0
+Version:        2.360.0
 Release:        0
-# 2.35 -> normalize -> 2.350.0
-%define cpan_version 2.35
+# 2.36 -> normalize -> 2.360.0
+%define cpan_version 2.36
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Date and time formatting subroutines
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -110,7 +110,7 @@ make test
 %perl_gen_filelist
 
 %files -f %{name}.files
-%doc Changes README SECURITY.md
+%doc AI_POLICY.md Changes README SECURITY.md
 %license LICENSE
 
 %changelog
