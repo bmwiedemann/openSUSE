@@ -2657,4 +2657,41 @@
   * GO-2026-6223 CVE-2026-54526 GHSA-48p8-g2fx-3wwm (forwarded request 1403190 from jfkw)</comment>
     <requestid>1403193</requestid>
   </revision>
+  <revision rev="116" vrev="1">
+    <srcmd5>2d70c155db2593f92895c13f3176a101</srcmd5>
+    <version>0.0.20261210T214602</version>
+    <time>1797094848</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.0.20261210T214602 2026-12-10T21:46:02Z.
+  Refs jsc#PED-11136
+  Go CVE Numbering Authority IDs added or updated with aliases:
+  * GO-2021-0064 CVE-2020-8565 GHSA-8cfg-vx93-jvxw
+  * GO-2022-0346 CVE-2021-3762 GHSA-mq47-6wwv-v79w
+  * GO-2022-0978 CVE-2022-36085 GHSA-f524-rf33-2jjr
+  * GO-2023-1611 CVE-2023-27475 GHSA-fx2v-qfhr-4chv
+  * GO-2024-3136 CVE-2023-27584 GHSA-hpc8-7wpm-889w
+  * GO-2025-3448 GHSA-23qp-3c2m-xx6w
+  * GO-2025-3678 CVE-2025-4432
+  * GO-2026-4761 CVE-2026-33211 GHSA-j5q5-j9gm-2w5c
+  * GO-2026-5377 CVE-2026-42876 GHSA-fq7h-9x26-6j22
+  * GO-2026-5529 CVE-2026-34976 GHSA-p5rh-vmhp-gvcw
+  * GO-2026-6278 GHSA-w67g-5rqw-f597
+  * GO-2026-6769 CVE-2026-100351 GHSA-23vg-4cjm-66q5
+  * GO-2026-6783 CVE-2026-100347 GHSA-fh4f-47mf-f2gj
+  * GO-2026-6785 CVE-2026-100354 GHSA-g8cf-rcjf-c8cf
+  * GO-2026-6787 CVE-2026-100350 GHSA-h4r5-mxv5-8mjc
+  * GO-2026-6789 CVE-2026-100348 GHSA-mh7x-f8wq-4jhx
+  * GO-2026-6790 CVE-2026-97394 GHSA-p6wj-qrr4-pgh5
+  * GO-2026-6793 CVE-2026-102748 GHSA-qj98-gp63-54xj
+  * GO-2026-6795 CVE-2026-100352 GHSA-rj39-cv6w-8wv7
+  * GO-2026-6798 CVE-2026-104252 GHSA-v75v-6fpf-gvw8
+  * GO-2026-6800 CVE-2026-100353 GHSA-vrcc-3ch7-hppw
+  * GO-2026-6803 CVE-2026-102941 GHSA-cv23-7vc5-jfh7
+  * GO-2026-6804 CVE-2026-100349 GHSA-74vm-87hj-r66f
+  * GO-2026-6808 GHSA-953h-535j-jg2v
+  * GO-2026-6810 GHSA-mgcc-cww5-fp2q
+  * GO-2026-6811 GHSA-4w3g-jfj2-cw2q
+  * GO-2026-6812 GHSA-vvm8-gf78-28g4 (forwarded request 1405237 from jfkw)</comment>
+    <requestid>1405247</requestid>
+  </revision>
 </revisionlist>
