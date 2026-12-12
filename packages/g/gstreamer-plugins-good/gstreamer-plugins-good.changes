@@ -1,4 +1,45 @@
 -------------------------------------------------------------------
+Fri Dec 11 07:44:23 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.28.10:
+  * adaptivedemux2: Fix leak of the origin URI for http-headers events
+  * adaptivedemux2: fix use-after-free in transfer error handling
+  * imagefreeze: race condition when FLUSH_START or FLUSH_STOP is received
+  * imagesequencesrc: fix resource leak on type detection failure
+  * isomp4, rtpjitterbuffer: fix potential integer overflow
+  * isomp4: fix resource leak for qtmux and qtdemux
+  * matroska: fix resource leak in parse_header on error paths
+  * matroskademux: Repair empty FLAC metadata blocks at the end of CodecPrivate
+    (fixing regression)
+  * mpdparser: states: test: Fix mpdparser null string strdup crash, and repair
+    macOS-specific -good test failures
+  * mpg123audiodec: Fix initialization race condition resulting in a crash on
+    ARM
+  * pngdec: Fix out-of-bounds write when decoding 16-bit colour images
+  * pngenc: fix resource leak on memory allocation failure
+  * qml6: fix crash on the GL thread when a monitor is removed
+  * qt6glrenderer: iterate the thread local event loop just before stop
+  * rtp: depayloaders: Put limits to frame reconstruction
+  * rtp: Unbounded memory growth (DoS) in vp8, vp9, mp4g, jpeg, h263p, j2k,
+    theora, vorbis depayloaders
+  * rtpceltpay: error out if anyone tries to use this element
+  * rtph265pay: fix uninitialized variable and incorrect bit operation in AP
+    header
+  * rtpjitterbuffer: Wake both timer waiters on flush
+  * rtpjitterbuffer: fix uninitialized ssrc and double unmap in RTCP handling
+  * rtpvorbisdepay, rtptheoradepay: drop fragments too short for the length
+    field
+  * rtspsrc, hls: fix memory leaks
+  * rtspsrc, rtphdrext-colorspace: fix uninitialized variables
+  * splitmuxsink: Drain all pending GOPs at EOS, fix wrong state after reuse
+  * splitmuxsink: Provide a reference duration
+  * v4l2videoenc: make output state caps writable before modification
+  * videoflip: Fix passthrough not working by default
+  * wavparse: apply null-buffer guards to
+  * xingmux: Fix seek truncation because of integer overflow with > 8MiB files
+  * Use GLib refcounting instead of manual refcounting logic
+
+-------------------------------------------------------------------
 Fri Nov  6 20:44:21 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 1.28.9:
