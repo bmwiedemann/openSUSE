@@ -199,4 +199,13 @@
   * Automated updates to the HSTS preload list on 2026-11-1</comment>
     <requestid>1399748</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>a4a1e1339c56acb16fc4935f6fc228c0</srcmd5>
+    <version>2026.12.1</version>
+    <time>1797111368</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 2026.12.1:
+  * Automated updates to the HSTS preload list on 2026-12-1</comment>
+    <requestid>1405557</requestid>
+  </revision>
 </revisionlist>
