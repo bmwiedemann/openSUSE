@@ -40,4 +40,15 @@
 - Update to 7.0.0</comment>
     <requestid>1378380</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>dfee430769d4d2c83808fb110613e025</srcmd5>
+    <version>7.14.0</version>
+    <time>1797094544</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14
+- Clean up preview conditonal
+- Fix typo in modules subpackage summary
+- Add empty %build (rpmlint complains)</comment>
+    <requestid>1402793</requestid>
+  </revision>
 </revisionlist>

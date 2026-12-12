@@ -36,14 +36,8 @@
 #
 
 
-%bcond_with preview
-%if %{with preview}
 %global rocm_release 7.14
 %global rocm_patch 0
-%else
-%global rocm_release 7.2
-%global rocm_patch 0
-%endif
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -57,20 +51,12 @@
 
 Name:           %{pkg_name}
 Version:        %{rocm_version}
-%if %{with preview}
-Release:        0%{?dist}
-%else
-Release:        3%{?dist}
-%endif
+Release:        1%{?dist}
 Summary:        ROCm RPM macros
 License:        GPL-2.0-or-later
 
 URL:            https://github.com/trixirt/rocm-rpm-macros
-%if %{with preview}
-Source0:        macros.rocm.preview
-%else
 Source0:        macros.rocm
-%endif
 Source1:        GPL
 # Modules
 Source2:        default
@@ -115,7 +101,7 @@ This package contains ROCm RPM macros for building ROCm packages.
 # $> source /etc/profile.d/modules.sh
 
 %package modules
-Summary:        ROCm enviroment modules
+Summary:        ROCm environment modules
 %if 0%{?suse_version}
 Requires:       Modules
 %else
@@ -157,6 +143,8 @@ install -pm 644 %{SOURCE19} modules
 # compat modules
 install -pm 644 %{SOURCE30} modules
 install -pm 644 %{SOURCE31} modules
+
+%build
 
 %install
 mkdir -p %{buildroot}%{_rpmmacrodir}/
