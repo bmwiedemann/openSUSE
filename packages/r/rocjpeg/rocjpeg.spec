@@ -35,11 +35,13 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
+%global upstreamname rocjpeg
+%global pkg_library_name %{upstreamname}
+%global pkg_library_version 1
 
-%global upstreamname rocJPEG
-
-%global rocm_release 7.2
-%global rocm_patch 0
+%global rocm_release 7.14
+%global rocm_patch 1
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
 %bcond_with compat
@@ -47,17 +49,18 @@
 %global pkg_libdir lib
 %global pkg_prefix %{_prefix}/lib64/rocm/rocm-%{rocm_release}
 %global pkg_suffix %{rocm_release}
-%global pkg_module rocm%{pkg_suffix}
+%global skip_install_rpath OFF
 %else
 %global pkg_libdir %{_lib}
 %global pkg_prefix %{_prefix}
 %global pkg_suffix %{nil}
-%global pkg_module default
+%global skip_install_rpath ON
 %endif
+
 %if 0%{?suse_version}
-%global rocjpeg_name librocjpeg1%{pkg_suffix}
+%global pkg_name lib%{pkg_library_name}%{pkg_library_version}%{pkg_suffix}
 %else
-%global rocjpeg_name rocjpeg%{pkg_suffix}
+%global pkg_name %{NAME}
 %endif
 
 %global toolchain rocm
@@ -96,12 +99,12 @@
 
 Name:           rocjpeg%{pkg_suffix}
 Version:        %{rocm_version}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        A high-performance jpeg decode library for AMD’s GPUs
 
-URL:            https://github.com/ROCm/rocJPEG
 License:        MIT
-Source0:        %{url}/archive/rocm-%{version}.tar.gz#/%{upstreamname}-%{version}.tar.gz
+URL:            https://github.com/ROCm/rocm-systems
+Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{upstreamname}-%{version}.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -110,16 +113,17 @@ BuildRequires:  libva-devel
 BuildRequires:  rocm-cmake%{pkg_suffix}
 BuildRequires:  rocm-comgr%{pkg_suffix}-devel
 BuildRequires:  rocm-compilersupport%{pkg_suffix}-macros
+BuildRequires:  rocm-filesystem%{pkg_suffix}
 BuildRequires:  rocm-hip%{pkg_suffix}-devel
-BuildRequires:  rocm-rpm-macros%{pkg_suffix}
 BuildRequires:  rocm-runtime%{pkg_suffix}-devel
+BuildRequires:  rocm-rpm-macros%{pkg_suffix}
 
 %if %{with check}
 %if 0%{?suse_version}
-BuildRequires:  Mesa-libva
 BuildRequires:  ffmpeg
 BuildRequires:  libavcodec-devel
 BuildRequires:  libavformat-devel
+BuildRequires:  Mesa-libva
 %else
 BuildRequires:  ffmpeg-free
 BuildRequires:  libavcodec-free-devel
@@ -141,10 +145,12 @@ BuildRequires:  ninja
 
 # Rocjpeg isn't useful without AMD's mesa va drivers:
 %if 0%{?suse_version}
-Requires:       Mesa-libva
+Requires:     Mesa-libva
 %else
-Requires:       mesa-va-drivers
+Requires:     mesa-va-drivers
 %endif
+Requires:     rocm-filesystem%{pkg_suffix}
+Requires:     rocm-hip%{pkg_suffix}
 
 # Only x86_64 works right now:
 ExclusiveArch:  x86_64
@@ -155,25 +161,27 @@ the rocJPEG API, you can access the JPEG decoding features available
 on your GPU.
 
 %if 0%{?suse_version}
-%package -n %{rocjpeg_name}
+%package -n %{pkg_name}
 Summary:        Shared libraries for %{name}
+Requires:       rocm-filesystem%{pkg_suffix}
 Provides:       %{name} = %{version}-%{release}
 
-%description -n %{rocjpeg_name}
+%description -n %{pkg_name}
 %{summary}
 
-%ldconfig_scriptlets -n %{rocjpeg_name}
+%ldconfig_scriptlets -n %{pkg_name}
 %endif
 
 %package devel
-Summary:        The development package for %{name}
-Requires:       %{rocjpeg_name}%{?_isa} = %{version}-%{release}
+Summary: The development package for %{name}
+Requires:     %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:     rocm-filesystem%{pkg_suffix}
 
 %description devel
-The rocJPEG development package.
+%{summary}.
 
 %prep
-%autosetup -p1 -n %{upstreamname}-rocm-%{version}
+%autosetup -n %{upstreamname} -p3
 
 # Fix this error:
 # gmake[2]: /opt/rocm/lib/llvm/bin/clang++: No such file or directory
@@ -201,6 +209,9 @@ sed -i -e 's@string(REGEX MATCH "Mariner" MARINER_FOUND ${OS_RELEASE})@#string(R
 # https://github.com/ROCm/rocJPEG/issues/146
 sed -i -e 's@${LINK_LIBRARY_LIST} ${LIBVA_DRM_LIBRARY}@${LINK_LIBRARY_LIST} ${LIBVA_DRM_LIBRARY} -ldrm_amdgpu@' CMakeLists.txt
 
+# Fix script shebang
+sed -i -e 's@env python3@python3@' test/*.py
+
 %build
 
 %cmake \
@@ -208,7 +219,10 @@ sed -i -e 's@${LINK_LIBRARY_LIST} ${LIBVA_DRM_LIBRARY}@${LINK_LIBRARY_LIST} ${LI
     -DCMAKE_C_COMPILER=%rocmllvm_bindir/amdclang \
     -DCMAKE_CXX_COMPILER=%rocmllvm_bindir/amdclang++ \
     -DCMAKE_INSTALL_LIBDIR=%{pkg_libdir} \
-    -DCMAKE_INSTALL_PREFIX=%{pkg_prefix}
+    -DCMAKE_INSTALL_PREFIX=%{pkg_prefix} \
+    -DCMAKE_INSTALL_RPATH=%{pkg_prefix}/%{pkg_libdir} \
+    -DCMAKE_SKIP_RPATH=%{skip_install_rpath} \
+    -DCMAKE_SKIP_INSTALL_RPATH=%{skip_install_rpath}
 
 %cmake_build
 
@@ -233,12 +247,12 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/packages/librocjpeg1-asan/LICENSE
 %ctest
 %endif
 
-%files -n %{rocjpeg_name}
+%files -n %{pkg_name}
 %license LICENSE
-%{pkg_prefix}/%{pkg_libdir}/librocjpeg.so.1{,.*}
+%{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
 
 %files devel
-%{pkg_prefix}/%{pkg_libdir}/librocjpeg.so
+%{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so
 %{pkg_prefix}/%{pkg_libdir}/cmake/rocjpeg/
 %{pkg_prefix}/include/rocjpeg/
 %{pkg_prefix}/share/rocjpeg/

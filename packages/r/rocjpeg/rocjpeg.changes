@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Tue Dec  8 15:07:17 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Fix provides/requires, error when copying from Fedora spec file
+
+-------------------------------------------------------------------
+Thu Nov 12 16:21:31 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Update to 7.14.1
+- Reallign spec file with Fedora
+
+-------------------------------------------------------------------
 Fri Oct 16 00:00:00 UTC 2026 - Jeremy Newton <alexjnewt@hotmail.com>
 
 - Fix provides
