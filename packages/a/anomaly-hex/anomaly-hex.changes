@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Thu Dec 10 23:35:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.8.0:
+  * Speaker diarization lab: cross-platform, pure-Rust CAM++
+    audio-only diarization (Speaker 1, Speaker 2, ...) on
+    Linux with RAM-only zeroized embeddings.
+  * Paste Last graduates from Labs: split inspector,
+    type-to-filter search, scopes, Cleaned/Raw switching.
+  * Meetings labs: meeting tags, Markdown frontmatter,
+    hex meetings CLI, re-transcribe saved audio in another
+    language.
+  * Dictation and History labs: keep-cancelled-words, Backup
+    microphone, per-shortcut modes, history compare,
+    hex dictation --mic.
+  * Control with an agent: one-click prompts, hex skill for
+    Claude Code/Codex/OpenCode/Pi, hex mcp in Agent setup.
+  * Fixes: cleanup accuracy, meeting hardening (mic echo,
+    blank speakers), 21 s capture-word and 2 s quit-hang
+    fixes, Rune/WSL detection, GNOME shortcuts,
+    latency_ms reporting; rest macOS/Windows-only.
+- Re-vendor for 3.8.0 (transcribe.cpp rev 5c01a04->48a1006);
+  re-applied wasm strip, rebased rune-kit-syntax patch.
+
+-------------------------------------------------------------------
 Tue Dec  8 00:11:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.7.0:

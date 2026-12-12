@@ -31,4 +31,12 @@
     <comment>Update anomaly-hex to 3.7.0: Cohere Transcribe 2/2 Nano via transcribe.cpp 0.6.0, Annotate WebP overhaul, desktop refresh.</comment>
     <requestid>1403812</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>6b9a485a24d8773b84e2558a937475fb</srcmd5>
+    <version>3.8.0</version>
+    <time>1797094692</time>
+    <user>dimstar_suse</user>
+    <comment>Update anomaly-hex to 3.8.0: CAM++ speaker diarization lab, Paste Last graduation, meetings/dictation labs</comment>
+    <requestid>1405065</requestid>
+  </revision>
 </revisionlist>
