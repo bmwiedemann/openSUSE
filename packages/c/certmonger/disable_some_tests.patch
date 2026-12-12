@@ -1,10 +1,17 @@
-Disable failing tests with NSS 3.115.1: 007-certsave-dbm
-and 007-certsave-sql 025-casave-dbm
-  
-diff -Nrua certmonger-0.79.20.orig/tests/Makefile.am certmonger-0.79.20/tests/Makefile.am
---- certmonger-0.79.20.orig/tests/Makefile.am	2025-09-03 12:20:43.586608570 +0200
-+++ certmonger-0.79.20/tests/Makefile.am	2025-09-03 12:28:33.021626210 +0200
-@@ -36,10 +36,6 @@
+From b05f30cd01c4dd5a500c627e5406613ea3226cf9 Mon Sep 17 00:00:00 2001
+From: Samuel Cabrero <scabrero@suse.com>
+Date: Wed, 25 Nov 2026 11:24:14 +0100
+Subject: [PATCH] Import disable_some_tests.patch
+
+---
+ tests/Makefile.am | 17 -----------------
+ 1 file changed, 17 deletions(-)
+
+diff --git a/tests/Makefile.am b/tests/Makefile.am
+index 79cf75f9..91c8fb37 100644
+--- a/tests/Makefile.am
++++ b/tests/Makefile.am
+@@ -44,10 +44,6 @@ CLEANFILES = \
  	006-serial/actual.err \
  	007-certsave/actual.out \
  	007-certsave/actual.err \
@@ -15,7 +22,7 @@ diff -Nrua certmonger-0.79.20.orig/tests/Makefile.am certmonger-0.79.20/tests/Ma
  	008-certread/actual.out \
  	008-certread/actual.err \
  	009-oiddict/actual.out \
-@@ -96,8 +92,6 @@
+@@ -104,8 +100,6 @@ CLEANFILES = \
  	024-citerate/actual.err \
  	025-casave/actual.out \
  	025-casave/actual.err \
@@ -24,7 +31,7 @@ diff -Nrua certmonger-0.79.20.orig/tests/Makefile.am certmonger-0.79.20/tests/Ma
  	025-casave-sql/actual.out \
  	025-casave-sql/actual.err \
  	026-local/actual.out \
-@@ -183,12 +177,6 @@
+@@ -209,12 +203,6 @@ EXTRA_DIST = \
  	007-certsave/prequal.sh \
  	007-certsave/run.sh \
  	007-certsave/expected.out \
@@ -37,7 +44,7 @@ diff -Nrua certmonger-0.79.20.orig/tests/Makefile.am certmonger-0.79.20/tests/Ma
  	008-certread/run.sh \
  	008-certread/expected.out \
  	009-oiddict/run.sh \
-@@ -275,8 +263,6 @@
+@@ -310,8 +298,6 @@ EXTRA_DIST = \
  	024-citerate/run.sh \
  	025-casave/expected.out \
  	025-casave/run.sh \
@@ -45,8 +52,8 @@ diff -Nrua certmonger-0.79.20.orig/tests/Makefile.am certmonger-0.79.20/tests/Ma
 -	025-casave-dbm/run.sh \
  	025-casave-sql/expected.out \
  	025-casave-sql/run.sh \
- 	026-local/expected.openssl1 \
-@@ -405,20 +391,17 @@
+ 	026-local/expected.out \
+@@ -453,20 +439,17 @@ subdirs = \
  if HAVE_DBM_NSSDB
  subdirs += \
  	002-keygen-dbm \
@@ -67,3 +74,6 @@ diff -Nrua certmonger-0.79.20.orig/tests/Makefile.am certmonger-0.79.20/tests/Ma
  	011-dbinit-sql \
  	012-dbadd-sql \
  	013-enckey-sql \
+-- 
+2.56.1
+

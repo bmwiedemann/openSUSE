@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Nov 30 07:09:44 UTC 2026 - Samuel Cabrero <scabrero@suse.de>
+
+- Update to version 0.80.1
+- Drop patches now in upstream:
+  * add_some_missing_tests.patch
+- Skip the 042-timestamp test on i586, it requires a 64-bit time_t
+  * add disable_timestamp_test_i586.patch
+
+-------------------------------------------------------------------
+Tue Jul  7 20:09:41 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add missing python3-base BR
+
+-------------------------------------------------------------------
 Wed Mar  4 16:31:55 UTC 2026 - David Mulder <david.mulder@suse.com>
 
 - Fix immutable mode support issues; (jsc#PED-14766).

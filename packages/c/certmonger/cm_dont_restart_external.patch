@@ -1,6 +1,17 @@
---- certmonger-0.79.13-150400.3.3.1.x86_64/src/iterate.c	2020-10-20 21:39:55.000000000 +0200
-+++ certmonger-0.79.13-150400.3.3.1.x86_64/src/iterate.c	2024-05-08 10:48:22.851568239 +0200
-@@ -2389,15 +2389,19 @@ 
+From a5f19cefbf18edccccd681bd8ae6d37cecf48735 Mon Sep 17 00:00:00 2001
+From: Samuel Cabrero <scabrero@suse.com>
+Date: Wed, 25 Nov 2026 11:08:58 +0100
+Subject: [PATCH] Import cm_dont_restart_external.patch
+
+---
+ src/iterate.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/src/iterate.c b/src/iterate.c
+index 3f6e2cba..2ffe3778 100644
+--- a/src/iterate.c
++++ b/src/iterate.c
+@@ -2401,15 +2401,19 @@ cm_iterate_ca(struct cm_store_ca *ca,
  				case cm_ca_phase_renew_reqs:
  				case cm_ca_phase_capabilities:
  					if (emit_ca_changes != NULL) {
@@ -8,7 +19,7 @@
 -									 ca->cm_nickname);
 +						if(ca->cm_ca_type != cm_ca_external) {
 +							cm_restart_entries_by_ca(context,
-+									 	ca->cm_nickname);
++										ca->cm_nickname);
 +						}
  					}
  					ca->cm_ca_state[state->cm_phase] = CM_CA_NEED_TO_ANALYZE;
@@ -24,3 +35,6 @@
  					}
  					ca->cm_ca_state[state->cm_phase] = CM_CA_NEED_TO_ANALYZE;
  					break;
+-- 
+2.56.1
+

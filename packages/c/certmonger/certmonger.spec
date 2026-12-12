@@ -18,17 +18,19 @@
 
 
 Name:           certmonger
-Version:        0.79.20
+Version:        0.80.1
 Release:        0
 Summary:        Certificate status monitor and PKI enrollment client
 License:        GPL-3.0-or-later
 
-URL:            https://pagure.io/certmonger/
-Source0:        https://pagure.io/certmonger/archive/%{version}/certmonger-%{version}.tar.gz
+URL:            https://codeberg.org/freeipa/certmonger
+Source0:        https://codeberg.org/freeipa/certmonger/archive/%{version}.tar.gz#/certmonger-%{version}.tar.gz
 Patch01:        cm_dont_restart_external.patch
-Patch02:        add_some_missing_tests.patch
 Patch03:        disable_some_tests.patch
 Patch04:        tmpfiles_var_lib_certmonger.patch
+%ifarch %{ix86}
+Patch05:        disable_timestamp_test_i586.patch
+%endif
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -58,6 +60,7 @@ BuildRequires:  openldap2-devel
 BuildRequires:  openssl
 BuildRequires:  openssl-devel
 BuildRequires:  popt-devel
+BuildRequires:  python3-base
 BuildRequires:  python3-dbus-python
 # Note - this is required for /usr/share/pkgconfig/systemd.pc, which is used by
 # --enable-systemd to discover the unitfile location. There is no way to inject
@@ -79,7 +82,7 @@ Certmonger is a service which is primarily concerned with getting your
 system enrolled with a certificate authority (CA) and keeping it enrolled.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n certmonger
 
 %build
 autoreconf -i -f

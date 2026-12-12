@@ -1,0 +1,22 @@
+From: Samuel Cabrero <scabrero@suse.com>
+Subject: Skip 042-timestamp on 32-bit time_t architectures
+
+The test round-trips the year 9999, which does not fit in a 32-bit
+time_t. timegm() fails with EOVERFLOW and the round-trip mismatches.
+
+---
+ tests/Makefile.am | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+--- a/tests/Makefile.am
++++ b/tests/Makefile.am
+@@ -447,8 +447,7 @@
+ 	038-ms-v2-template \
+ 	039-fromfile \
+ 	040-pem \
+-	041-submit-from-file \
+-	042-timestamp
++	041-submit-from-file
+ 
+ if HAVE_DBM_NSSDB
+ subdirs += \

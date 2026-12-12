@@ -1,10 +1,26 @@
+From 5ad33467ba3a13add40861252e1635d55b1d1935 Mon Sep 17 00:00:00 2001
+From: Samuel Cabrero <scabrero@suse.com>
+Date: Wed, 25 Nov 2026 11:12:33 +0100
+Subject: [PATCH] Import tmpfiles_var_lib_certmonger.patch
+
+---
+ systemd/certmonger.conf.in | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/systemd/certmonger.conf.in b/systemd/certmonger.conf.in
+index 5fbdc579..0c89931a 100644
 --- a/systemd/certmonger.conf.in
 +++ b/systemd/certmonger.conf.in
-@@ -1,3 +1,7 @@
+@@ -1,4 +1,7 @@
  # certmonger uses libraries which may want to put temporary files in $TMPDIR,
  # but SELinux policy won't let anything running as certmonger_t do that
  d @CM_TMPDIR@ 0755 root root
-+d /var/lib/certmonger 0755 root root
-+d /var/lib/certmonger/cas 0755 root root
-+d /var/lib/certmonger/local 0755 root root
-+d /var/lib/certmonger/requests 0755 root root
+-d @CM_STORE_LOCAL_STATE_DIR@ 0755 root root
+\ No newline at end of file
++d @CM_STORE_LOCAL_STATE_DIR@ 0755 root root
++d @CM_STORE_LOCAL_STATE_DIR@/cas 0755 root root
++d @CM_STORE_LOCAL_STATE_DIR@/local 0755 root root
++d @CM_STORE_LOCAL_STATE_DIR@/requests 0755 root root
+-- 
+2.56.1
+
