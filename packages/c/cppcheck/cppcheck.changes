@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sat Dec 12 05:55:46 UTC 2026 - Christoph G <foss@grueninger.de>
+
+- update to version 2.23.0
+  * Rules: The PCRE library that we used is end-of-life. We have
+    switched to PCRE2 instead.
+  * The --clang option has been deprecated
+  * Fixed a number of crashes, undefined behavior and internal
+    errors, e.g. in the clang import, CheckBufferOverrun and
+    ValueFlow, and for valid code.
+  * Fixed several problems with --cppcheck-build-dir
+  * operatorEqToSelf: Added support for move-assignment operators.
+  * New preprocessor portability warnings:
+    simplecppPortabilityBackslash, simplecppPortabilityLineDirective,
+    simplecppPortabilityNoEofNewline and simplecppPortabilityStringify
+  * Type aliases are simplified in templates.
+  * Fixed the type of hex literals that do not fit in 32-bit long.
+  * Fixed internal error for long double literals such as 1.0e4931L.
+  * Fixed incorrect simplification of unary plus.
+  * Fixed syntax errors for valid code, e.g. bit field with
+    initializer, ternary with two inequalities and new[] with a
+    braced initializer.
+
+-------------------------------------------------------------------
 Sun Sep 20 21:59:49 UTC 2026 - Christoph G <foss@grueninger.de>
 
 - update to version 2.22.0

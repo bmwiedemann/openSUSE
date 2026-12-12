@@ -31,7 +31,7 @@
 %define pyexecutable python3
 %endif
 Name:           cppcheck
-Version:        2.22.0
+Version:        2.23.0
 Release:        0
 Summary:        A tool for static C/C++ code analysis
 License:        GPL-3.0-or-later
@@ -114,7 +114,7 @@ sed -i 's#/usr/share/sgml/docbook/stylesheet/xsl/nwalsh/manpages/docbook.xsl#%{_
 cmake --build %{__qt6_builddir} -t man
 
 # use python3 as interpreter
-sed -i "s|env python3|%{pyexecutable}|g" htmlreport/cppcheck-htmlreport
+sed -i "s|env python3|%{pyexecutable}|g" reports/htmlreport/cppcheck-htmlreport
 
 %check
 export CXXFLAGS="%{optflags}"
@@ -124,7 +124,7 @@ export CXXFLAGS="%{optflags}"
 %install
 install -Dpm 0755 build/bin/cppcheck \
   %{buildroot}%{_bindir}/cppcheck
-install -Dpm 0755 htmlreport/cppcheck-htmlreport \
+install -Dpm 0755 reports/htmlreport/cppcheck-htmlreport \
   %{buildroot}%{_bindir}/cppcheck-htmlreport
 install -Dpm 0755 build/bin/cppcheck-gui \
   %{buildroot}%{_bindir}/cppcheck-gui
