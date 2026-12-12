@@ -17,7 +17,7 @@
 
 
 Name:           pt2-clone
-Version:        1.94
+Version:        1.95
 Release:        0
 Summary:        ProTracker 2 clone
 License:        BSD-3-Clause AND CC-BY-NC-SA-4.0
@@ -47,7 +47,7 @@ sed 's|Icon=ProTracker 2 clone|Icon=pt2-clone|g' \
 %install
 %cmake_install
 install -Dpm 0644 "release/other/Freedesktop.org Resources/ProTracker 2 clone.desktop" %{buildroot}%{_datadir}/applications/%{name}.desktop
-install -Dpm 0644 "release/other/Freedesktop.org Resources/ProTracker 2 clone.png" %{buildroot}%{_datadir}/pixmaps/%{name}.png
+install -Dpm 0644 "release/other/Freedesktop.org Resources/pt2-clone.png" %{buildroot}%{_datadir}/pixmaps/%{name}.png
 
 %files
 %license LICENSE LICENSES.txt

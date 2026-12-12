@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sat Dec 12 18:33:02 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.95
+  * Improved the BLEP synthesis precision (OS 16->64, beta=12,
+    cutoff=0.45) and increased the 2x FIR downsampler ("Remez") taps
+    from 59 to 71. This should in theory give very slightly higher
+    audio quality at a low performance penalty (minBLEP table is now
+    4kB instead of 1kB and the 2x downsampler has a few more
+    operations per output sample).
+  * Fixed a small rounding bug in the audio output TPDF dither
+    algorithm. Noise floor should now be optimal for 16-bit output.
+
+-------------------------------------------------------------------
 Sat Nov 14 07:37:32 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 1.94
