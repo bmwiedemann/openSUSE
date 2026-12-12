@@ -99,7 +99,6 @@ Patch1:         %{name}-no-deno-build.patch
 # upstream-tested versions (single lightningcss), drop dev-only tools
 # (tauri CLI, prettier, svelte-check), keep build and runtime deps
 Patch2:         %{name}-npm-build-deps.patch
-BuildRequires:  /usr/bin/node
 BuildRequires:  appstream-glib
 BuildRequires:  cargo-packaging
 BuildRequires:  cmake
@@ -109,7 +108,9 @@ BuildRequires:  gcc-c++
 BuildRequires:  go
 BuildRequires:  local-npm-registry
 BuildRequires:  memory-constraints
-BuildRequires:  npm
+BuildRequires:  nodejs-default
+BuildRequires:  nodejs-devel-default
+BuildRequires:  npm-default
 BuildRequires:  pkgconfig
 BuildRequires:  rust >= 1.85
 BuildRequires:  pkgconfig(dbus-1)
@@ -121,7 +122,7 @@ BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(webkit2gtk-4.1)
 BuildRequires:  pkgconfig(xkbcommon)
 # Windows plugins run through Wine; Node.js plugins need Node.
-Recommends:     nodejs
+Recommends:     nodejs-default
 Recommends:     wine
 ExclusiveArch:  %{rust_tier1_arches}
 %include %{_sourcedir}/node_modules.spec.inc

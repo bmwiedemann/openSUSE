@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 11 11:07:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Build with distro-default Node.js: use nodejs-default,
+  npm-default and nodejs-devel-default package names instead of
+  /usr/bin/node and bare npm (no nodejs2x pins). Upstream declares
+  no engines field, so no version floor.
+- Runtime needs Node for plugins: Recommends nodejs-default.
+
+-------------------------------------------------------------------
 Thu Dec 10 11:27:10 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Switch to distro-default Node.js: versioned nodejs24

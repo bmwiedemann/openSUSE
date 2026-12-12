@@ -23,4 +23,12 @@
     <comment>Switch opendeck to distro-default Node.js</comment>
     <requestid>1404661</requestid>
   </revision>
+  <revision rev="4" vrev="3">
+    <srcmd5>3e6582e6bf53cf3affbcc83b2e4d5ff6</srcmd5>
+    <version>2.14.3</version>
+    <time>1797094826</time>
+    <user>dimstar_suse</user>
+    <comment>Switch opendeck to distro-default Node.js: nodejs-default/npm-default/nodejs-devel-default, no pins.</comment>
+    <requestid>1405189</requestid>
+  </revision>
 </revisionlist>
