@@ -41,16 +41,9 @@
 %global pkg_library_name %{upstreamname}
 %global pkg_library_version 4
 
-%bcond_with preview
-%if %{with preview}
 %global rocm_release 7.14
-%global rocm_patch 0
-%global pkg_src therock-%{rocm_release}
-%else
-%global rocm_release 7.2
-%global rocm_patch 0
-%global pkg_src rocm-%{rocm_release}.%{rocm_patch}
-%endif
+%global rocm_patch 1
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -114,22 +107,12 @@
 
 Name:           hipsparse%{pkg_suffix}
 Version:        %{rocm_version}
-%if %{with preview}
-Release:        0%{?dist}
-%else
-Release:        8%{?dist}
-%endif
+Release:        1%{?dist}
 Summary:        ROCm SPARSE marshaling library
 License:        MIT
 URL:            https://github.com/ROCm/rocm-libraries
 
 Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{upstreamname}-%{version}.tar.gz
-
-%if %{without preview}
-# Too much changed between 7.2 and 7.12+, this will need to be refactored.
-# Removes the automatic downloading and conditional copying of test matrices
-Patch1:         0001-hipsparse-change-test-download-dir.patch
-%endif
 
 BuildRequires:  chrpath
 BuildRequires:  cmake

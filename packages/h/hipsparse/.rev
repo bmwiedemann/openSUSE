@@ -15,4 +15,14 @@
     <comment>- Fix provides</comment>
     <requestid>1386323</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>a88708dca73f75aad7fe053f52e43567</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094623</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14.1
+- Drop preview conditionals
+- Drop old patch: 0001-hipsparse-change-test-download-dir.patch</comment>
+    <requestid>1402824</requestid>
+  </revision>
 </revisionlist>
