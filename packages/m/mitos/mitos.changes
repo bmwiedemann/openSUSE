@@ -1,0 +1,89 @@
+-------------------------------------------------------------------
+Sat Dec 12 01:28:08 UTC 2026 - Gerald Chen <gerald_chen@foxmail.com>
+
+- Use --offline directly for grammar-build, as older cargo-packaging
+  in Leap 16.x does not define __cargo_build_opts
+
+-------------------------------------------------------------------
+Sat Dec 12 01:13:09 UTC 2026 - Gerald Chen <gerald_chen@foxmail.com>
+
+- Install the executable as mitos to avoid the /usr/bin/ms conflict
+  with python*-modelscope-hub
+
+-------------------------------------------------------------------
+Thu Dec 10 07:42:20 UTC 2026 - Gerald Chen <gerald_chen@foxmail.com>
+
+- Update to version 0.3.0
+  * Highlights
+    * Jujutsu support: review changes against the working-copy parent, resolve multi-sided snapshot conflicts, and inspect Jujutsu diffs.
+    * Search matches in the current buffer, including unsaved edits and scratch buffers. Pickers can open all matching files or buffers.
+    * Language servers can refine syntax colors, provide folding ranges and collapsed labels, update linked names, and report workspace diagnostics.
+    * Open files with a line range (`ms src/main.rs:20-35`), reorder buffers, navigate the sidebar from the keyboard, and select picker results with a click.
+    * Directional splits: open files or scratch buffers left, right, above, or below.
+    * Smooth scrolling, balanced split sizing, configurable breadcrumb separators, and a delay for keybinding help.
+    * Nightly builds are available through the hosted installers.
+  * Breaking changes
+    * Rename `split_horizontal` to `split_down` and `split_vertical` to `split_right` in custom keybindings. Command-line aliases still work.
+    * Folding shortcuts now use `zc`, `zo`, `za`, and `zf`, with uppercase variants for all folds.
+    * The backtick key opens the case menu; use backtick then `l` for lowercase.
+    * Debugging moves from `Space G` to `Space x` and `Space X`. Breakpoint conditions and log messages use `B c` and `B l`.
+    * Remove the `Space i` and `Space B` Git aliases. Use `Space g i` and `Space g t`.
+    * Remove `[editor.diff]` from `config.toml` and `diff-engine` from `languages.toml`.
+  * Fixes and language updates
+    * Buffer and jump history stay local to each split. Scratch buffers survive switching, and each quicklist selection is a separate entry.
+    * Prompts use native editing shortcuts, keep completions visible, and large pickers load results incrementally.
+    * Saving on Windows preserves inherited file permissions.
+    * Added D2, Goose, and Structurizr DSL support, hard-contrast Gruvbox themes, and Taplo for TOML.
+    * `ms --health` shows language-server and debugger capabilities; use `--summary` for a shorter report.
+
+-------------------------------------------------------------------
+Mon Nov 16 03:34:49 UTC 2026 - Gerald Chen <gerald_chen@foxmail.com>
+
+- Update to version 0.2.1
+  * 0.2.1 fixes Windows release packaging and keeps releases in draft until artifacts are uploaded. Git pulls fast-forward with gix where supported.
+  * 0.2.0 highlights
+    * File explorer sidebar, Git branches and worktrees, commit previews, and hunk restore.
+    * Selection history with `Alt-u` and `Alt-Shift-u`; text undo and redo remain on `u` and `U`.
+    * Language-server code actions across selections and improved diagnostics.
+    * Folding queries for more languages, configurable popup borders, and clickable web links.
+    * Linux AppImages for x86_64 and ARM64.
+  * Breaking changes
+    * Command names changed; update custom keybindings, commands, and scripts.
+    * `Alt-u` and `Alt-Shift-u` now navigate selection history; use `g-` and `g+` for edit history.
+    * File browsing bindings changed (`Space f`/`Space F`, `Space e`/`Space E`).
+    * Source builds require explicit grammar preparation; release packages already include grammars.
+    * Reload commands protect unsaved edits; use `:reload!` or `:reload-all!` to discard them.
+  * Fixes and performance
+    * Fixed Unicode selection searches, bracket insertion, end-of-file selections, snippet ranges, and punctuation completion.
+    * More reliable language-server synchronization, debug adapters, picker previews, and rendering.
+  * Libraries and packaging
+    * Updated gix to 0.90, replaced vendored LSP types with lsp-types 0.97, and updated grammar sources.
+    * Release archives include shell completions, desktop metadata, SHA256SUMS, and provenance attestations.
+
+-------------------------------------------------------------------
+Mon Oct 19 08:45:00 UTC 2026 - Gerald Chen <gerald_chen@foxmail.com>
+
+- Initial packaging of v0.1.0
+  * Mitos's first release builds on Helix's selection-first editing, multiple selections, syntax highlighting, language servers, and debugging. These are the main additions and changes since the fork, including work adapted from the upstream Helix PRs linked below.
+  * Added
+    * Built-in spell checking for prose and comments, with correction suggestions, personal dictionaries, and temporary or permanent word ignores (Helix #15910).
+    * Image previews in editor panes and file pickers for PNG, JPEG, GIF, and WebP (#9). Previews automatically use Kitty graphics, Sixel, or iTerm2 inline images, depending on terminal support, with a half-block character fallback. GIF and WebP previews show a still image.
+    * A quicklist to collect search results, diagnostics, or symbol locations and move through them after closing the picker.
+    * A picker for changed Git files in the current workspace.
+    * Breadcrumb navigation showing the file path and enclosing symbols (Helix #15573).
+    * Custom : commands with aliases, command sequences, macros, and arguments.
+    * Automatic reloads when files change outside the editor (Helix #14544).
+    * Alt-r to replace selections with entered text and repeat the edit with ..
+    * Select all matching text objects within a selection (Helix #16088) and select the matched text when opening global search results (Helix #16061).
+    * Toggle breakpoints across multiple selections (Helix #16164).
+  * Changed
+    * Rebuilt the terminal interface with Ratatui, with a welcome screen, optional file icons, clearer panels, updated pickers, and a simpler status line.
+    * Command help supports Markdown, and symbol lists use syntax-aware colors.
+    * Modus Operandi and Modus Vivendi are the default light and dark themes. The bundled theme collection is smaller.
+    * The executable is ms. User configuration lives in ~/.config/mitos (%AppData%\mitos on Windows), and project configuration uses .mitos/.
+    * Custom keymaps that used replace for character replacement must use replace_char. The default r binding still replaces characters.
+    * Reorganized the codebase, updated dependencies, and refreshed the documentation (#75).
+  * Fixed
+    * Reduced blocking work during startup (#17), redraws, and code actions (#84).
+    * Improved terminal cursor handling (#101), file explorer navigation, and Windows file watching (#103), state paths, and line endings.
+    * Made comment joining syntax-aware (Helix #15992) and corrected formatting defaults on save.
