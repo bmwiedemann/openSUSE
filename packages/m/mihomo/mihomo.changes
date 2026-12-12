@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sat Dec 12 14:39:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.19.35:
+  * Snell v6 outbound gains an optional userkey (#3460), GOST
+    relay gains WebSocket support (#3507), XHTTP allows
+    configuring the HTTP/2 stream receive window (#3331), and
+    fake-ip mode can disable redir-host mapping (#3496)
+  * Fix ShadowTLS v2 with X25519MLKEM768, Hysteria2 URI userinfo
+    decoding and defragger resets, snell inbound record sync,
+    smux invalid-options handling and tuic ech-opts
+  * Fix PROCESS-NAME/PROCESS-PATH misses, the msftncsi
+    fake-ip-filter typo (#3481), subscription-userinfo parse
+    errors (#3455) and domain lowercasing for rule matching
+  * Fix an xhttp init panic on a wrong system clock (#3521),
+    expired reusable-connection reuse (#3479), in-flight DNS
+    resets, and DIRECT UDP self-loop on source port collision
+  * Maintenance: mieru to v3.40.0 (#3514), plus vendored
+    sing-shadowsocks 0.2.14, sing-tun 0.4.30 and wazero updates
+
+-------------------------------------------------------------------
 Wed Nov 11 12:58:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.19.34:

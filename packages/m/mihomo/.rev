@@ -102,4 +102,12 @@ Built and tested locally against openSUSE_Factory/aarch64.</comment>
     <comment>Update to 1.19.34</comment>
     <requestid>1396986</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>c8cdf08409cb8a2c99dc20b282d73fa1</srcmd5>
+    <version>1.19.35</version>
+    <time>1797099984</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 1.19.35</comment>
+    <requestid>1405523</requestid>
+  </revision>
 </revisionlist>
