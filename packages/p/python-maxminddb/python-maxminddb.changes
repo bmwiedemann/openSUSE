@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Thu Dec  3 19:43:33 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 3.3.0:
+  * Fixed iteration over an IPv6 database with a network shorter than
+    /96 whose first bits are zero, such as ::/1
+  * Iterating over a database with a corrupt search tree (e.g. a cycle)
+    now raises InvalidDatabaseError; previously the C extension could
+    corrupt memory
+  * Pure Python reader raises InvalidDatabaseError for records, pointers
+    or values that point outside the data section, non-string map keys,
+    extended type byte 0 and search trees overlapping the metadata
+  * An empty database file now raises InvalidDatabaseError in MODE_FILE
+  * C extension: fixed segmentation faults from invalid use of Metadata,
+    Reader and the iterator, and on map keys that are not strings
+  * C extension: fixed memory leaks, a use-after-free, and large uint32
+    values coming back negative on platforms with a 32-bit C long
+  * C extension: fixed a deadlock and a crash on free-threaded Python
+  * C extension: added node_byte_size and search_tree_size to Metadata
+  * Metadata: unknown keys are now ignored if their values decode;
+    malformed metadata raises InvalidDatabaseError
+  * Added maxminddb.Mode
+  * MODE_AUTO now accepts a binary file object
+  * MODE_FD accepts any object whose read() returns bytes
+  * Type hint improvements, new StrOrBytesPath, DatabaseSource and
+    SupportsRead aliases in maxminddb.types
+  * Vendored libmaxminddb updated to 1.14.1 (not used, the extension
+    is built against the system libmaxminddb)
+
+-------------------------------------------------------------------
 Sat Sep 12 11:30:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.2.0:

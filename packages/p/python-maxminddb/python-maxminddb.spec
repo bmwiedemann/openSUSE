@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-maxminddb
-Version:        3.2.0
+Version:        3.3.0
 Release:        0
 Summary:        Reader for the MaxMind DB format
 License:        Apache-2.0
