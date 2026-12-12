@@ -18,8 +18,9 @@
 
 %define         sover 1
 %define         __builder ninja
+%global         _lto_cflags %{nil}
 Name:           aws-lc
-Version:        5.5.0
+Version:        5.16.0
 Release:        0
 Summary:        Checksums package for AWS SDK for C
 License:        Apache-2.0
@@ -30,6 +31,8 @@ Source1:        vendor.tar.gz
 Patch0:         disable-integrationtest.patch
 # I need to look further into this, as the test fails pretty hard
 Patch2:         skip-test.patch
+# skip bad cflags
+Patch3:         cleanup-cflags.patch
 BuildRequires:  clang
 BuildRequires:  cmake >= 3.5
 BuildRequires:  fdupes
@@ -73,6 +76,7 @@ Summary:        Crypto library for %{name}
 
 %package benchmark
 Summary:        Benchmarktool for %{name}
+Conflicts:      boringssl
 
 %description benchmark
 %{summary}.
@@ -81,7 +85,7 @@ Summary:        Benchmarktool for %{name}
 %autosetup -a1 -p1
 
 %build
-%cmake -DCMAKE_C_FLAGS="-Wno-error=unused-variable -Wno-error=stringop-overflow=" \
+%cmake -DCMAKE_C_FLAGS="%{optflags} -Wno-error=unused-variable" \
   -DENABLE_PRE_SONAME_BUILD=0 \
   -DGENERATE_RUST_BINDINGS=0 \
   %{nil}
@@ -121,6 +125,8 @@ export OPENSSL_TOOL_PATH=%{_builddir}/%{name}-%{version}/build/tool-openssl/open
 %{_libdir}/pkgconfig/libcrypto-awslc.pc
 %{_libdir}/pkgconfig/libssl-awslc.pc
 %{_libdir}/pkgconfig/openssl.pc
+%{_libdir}/pkgconfig/libcrypto.pc
+%{_libdir}/pkgconfig/libssl.pc
 %{_libdir}/ssl/cmake/
 
 %files -n libssl-awslc%{sover}

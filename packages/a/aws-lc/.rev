@@ -469,4 +469,12 @@
   + Enable linker garbage collection for non-FIPS static builds (forwarded request 1370267 from rrahl0)</comment>
     <requestid>1370268</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>c1c825376a93bb3df1d1161ecde0c696</srcmd5>
+    <version>5.16.0</version>
+    <time>1797094843</time>
+    <user>dimstar_suse</user>
+    <comment>- aws-lc-benchmark conflicts boringssl (forwarded request 1405230 from rrahl0)</comment>
+    <requestid>1405231</requestid>
+  </revision>
 </revisionlist>

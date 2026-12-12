@@ -1,4 +1,558 @@
 -------------------------------------------------------------------
+Fri Dec 11 13:57:11 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
+
+- aws-lc-benchmark conflicts boringssl
+
+-------------------------------------------------------------------
+Wed Dec  9 02:02:01 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 5.16.0:
+  - ci: refresh the SSLproxy integration patch by @justsmth in
+    #3809
+  - Suppress SHAKE128_Init_x4 removal in the ABI freeze job by
+    @justsmth in #3806
+  - Add speculation barriers when enabling DIT on Apple ARM64 by
+    @nebeid in #3751
+  - Fix python 3.14 integration patch by @geedo0 in #3811
+  - Reduce openssl rand chunk buffer to 8 KiB by @geedo0 in #3807
+  - ci: pin librdkafka and skip racy upstream tests by @justsmth in
+    #3810
+  - fix: change pipeline assets to run on large instance by
+    @prasden in #3821
+  - Reject PSS salt lengths that do not fit in an int by
+    @MattJackson in #3801
+  - Cleanse the SHA-512 context in ed25519_sha512 by
+    @WillChilds-Klein in #3817
+  - Add opt-in OpenSSL-compatible TLS 1.3 ticket flushing by
+    @justsmth in #3646
+  - ci: expect socat test 410 VSOCK_ECHO to fail on GHA by
+    @justsmth in #3823
+  - Install NetBSD CI dependencies with pkgin instead of pkg_add by
+    @justsmth in #3820
+  - ci: refresh Device Farm credentials during long Android runs by
+    @justsmth in #3808
+  - ci: refresh the MariaDB ssl_crl integration patch by @justsmth
+    in #3824
+  - ci: ignore lcov 'inconsistent' errors in the coverage job by
+    @justsmth in #3825
+  - ci: install mingw32-make explicitly for the MinGW Makefiles
+    jobs by @justsmth in #3822
+  - Ignore unparsable CPU capability overrides by @MattJackson in
+    #3792
+  - Handle BN_new failure in EC_KEY_check_fips by @MattJackson in
+    #3804
+  - fix: git auth for staging repo sync by @prasden in #3827
+  - Reject zero-length digests in PKCS1_MGF1 by @MattJackson in
+    #3797
+  - OBJ_obj2nid check built-in first by @skmcgrail in #3791
+  - autofix: refactor with Strands and open PRs for failures by
+    @prasden in #3713
+  - fix: OIDC trust without event_name by @prasden in #3837
+  - provider: set ENABLE_SYMBOL_VERSIONING explicitly in provider
+    builds by @geedo0 in #3819
+  - Pin third-party GitHub Actions to commit SHAs by
+    @WillChilds-Klein in #3833
+  - Make X509_VERIFY_PARAM poison fail closed by @WillChilds-Klein
+    in #3831
+  - Honor the trusted stack in lookup_cert_match by
+    @WillChilds-Klein in #3832
+  - chore: Update FreeBSD jobs to 15.1 by @skmcgrail in #3845
+  - fix: Parse the ACL CI app secret as JSON by @prasden in #3849
+  - autofix: add alarm on failure and change run settings by
+    @prasden in #3850
+  - [autofix] Fix the grpc-master integration patch by @acl-ci[bot]
+    in #3853
+  - [autofix] Fix the postgres integration patch by @acl-ci[bot] in
+    #3852
+  - [autofix] Fix the librelp-main integration patch by
+    @acl-ci[bot] in #3854
+  - [autofix] Fix the mariadb integration patch by @acl-ci[bot] in
+    #3851
+  - Keep cold functions inside the Apple shared FIPS module by
+    @samuel40791765 in #3839
+  - fix(autofix): address papercuts by @prasden in #3860
+  - Clear the sorted flag in OPENSSL_sk_set by @MattJackson in
+    #3794
+  - Document that a BN_CTX error state is permanent by @lopopolo in
+    #3744
+  - Require BIO-reported EOF before failing TLS reads by @justsmth
+    in #3781
+  - ML-KEM: ASN.1 Module - add BOTH private key format and validate
+    expanded keys by @jakemas in #3452
+  - [autofix] Fix the grpc-master integration patch by @acl-ci[bot]
+    in #3872
+  - [autofix] Fix the python-3.14 integration patch by @acl-ci[bot]
+    in #3873
+  - Fix aws-lc-rs-windows-cross CI: symlink unversioned llvm-ar by
+    @justsmth in #3870
+  - Digest non-data signedData content in PKCS7_dataInit by
+    @lopopolo in #3740
+  - Fix delocate's -s2n-bignum-include argument and the
+    EXCLUDE_PREFIX_HEADERS check by @samuel40791765 in #3838
+  - Reject PBKDF2 iteration counts above INT_MAX by @torben-hansen
+    in #3869
+  - Document which BN functions accept a NULL BN_CTX by @lopopolo
+    in #3743
+  - Honor len in EVP_PKEY_asn1_find_str by @torben-hansen in #3868
+  - Deprecate dispatch tests by @torben-hansen in #3883
+  - Update FIPS documentation for AWS-LC 4 validation by @justsmth
+    in #3826
+  - Document how to reseed after an application-driven restore by
+    @prasden in #3884
+  - Prepare v5.16.0 by @prasden in #3882
+
+-------------------------------------------------------------------
+Tue Dec  8 08:55:02 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Disable LTO (%global _lto_cflags %{nil}) to fix linker errors with Clang and ld.bfd.
+
+-------------------------------------------------------------------
+Thu Dec  3 15:44:49 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Add cleanup-cflags.patch to purge some cflags that clang does not
+  like
+- Refreshed skip-test.patch
+
+-------------------------------------------------------------------
+Thu Dec  3 15:37:06 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 5.15.0:
+  - Exclude generated obj_dat.h from clang-tidy review by @geedo0
+    in #3757
+  - Add overflow checks to a2i/PEM/name/TXT_DB parsers by @sgmenda
+    in #3673
+  - CI: move image promotion to a dedicated role and remove image
+    writes from the shared runner role by @jakemas in #3573
+  - Reject a zero modulus in RSA_verify_PKCS1_PSS_mgf1 by @justsmth
+    in #3706
+  - Isolate fork-PR fuzz storage from trusted builds by @spwalgren
+    in #3580
+  - Gate Neoverse x4 Keccak dispatch on runtime SHA3 support by
+    @manastasova in #3720
+  - fix(tool-openssl): Accept trusted CA certificates by @spwalgren
+    in #3760
+  - Reject ChaCha20-Poly1305 counter wrap in EVP_CIPHER by
+    @manastasova in #3722
+  - Use macos-latest for aws-lc-rs iOS CI by @justsmth in #3774
+  - Mark FIPS 1.x branches as no longer actively maintained by
+    @PlasmaIntec in #3776
+  - Enforce CN name constraints for boundary hyphens and trailing
+    dots by @justsmth in #3708
+  - Rename SHAKE128_Init_x4, expose batched SHAKE256 and add into
+    MLDSA by @manastasova in #2917
+  - test(tool-openssl): Verify x509 serial persistence by
+    @spwalgren in #3745
+  - Bump AWSLC_API_VERSION to 38 by @justsmth in #3786
+  - fix(evp): Preserve zero-length update behavior by @spwalgren in
+    #3771
+  - Test that RSA_X931_PADDING is rejected by @justsmth in #3778
+  - delocate: handle .set aliases inside relro sections by
+    @justsmth in #3681
+  - Add OPENSSL_cpuid_setup for aarch64 QNX by @Mattbusel in #3780
+  - ci: bump xwin to 0.10.0 to fix cross-clang-cl-ninja toolchain
+    setup by @justsmth in #3789
+- Changes from 5.14.0
+  - fix(console): pass correct buffer size to WideCharToMultiByte
+    by @dougch in #3641
+  - Cleanse ML-DSA SHAKE contexts on release by @nebeid in #3737
+  - Fix Ubuntu 26.04 integration test failures by @justsmth in
+    #3747
+  - cmake: set Win7 target for old mingw-w64 gcc only by @vszakats
+    in #3660
+  - Restrict permissions on secret files written by the CLI tools
+    by @WillChilds-Klein in #3577
+  - Freeze mainline ABI against AWS-LC-FIPS 5 until 6.0.0 by
+    @WillChilds-Klein in #3667
+  - Fix flaky pkeyutl decryption failure test by @justsmth in #3748
+  - Make SSL_set_SSL_CTX apply the new context's cipher suites and
+    verify sigalgs by @justsmth in #3633
+  - Fix libwebsockets v5.1.0 integration tests by @justsmth in
+    #3750
+  - ci: drop SM4 hunk from tpm2-tss integration patch by @justsmth
+    in #3755
+  - Match OpenSSL s_client cipher parsing by @justsmth in #3756
+  - Separate VM setup from the tests in BSD CI so infra flakes do
+    not alarm by @justsmth in #3752
+  - Prepare v5.14.0 by @justsmth in #3758
+- Changes from 5.13.0
+  - Make NEON SHA3 assembler probe robust to -march overrides in
+    CFLAGS by @justsmth in #3655
+  - [ci] fix: Make s_client TLS 1.1 integration tests
+    self-contained by @justsmth in #3687
+  - fix(ssl): check handshake state in ClientHello getters by
+    @prasden in #3602
+  - Check for int overflow in ASN1_STRING_print_ex and
+    X509_NAME_print_ex output lengths by @justsmth in #3629
+  - Pin MySQL CI to 26.10.0 and sort release tags by version by
+    @samuel40791765 in #3714
+  - Harden ChaCha20-Poly1305 EVP_CIPHER state handling by @justsmth
+    in #3644
+  - Apply the name-constraints CN fallback to the end-entity
+    certificate only by @abelianbee in #3603
+  - Fix wrapper escape in tool-openssl rand by @PlasmaIntec in
+    #3690
+  - feat(tool-openssl): Add dgst -r coreutils output flag by
+    @spwalgren in #3703
+  - Publish a failure metric from the nightly BSD CI run by
+    @justsmth in #3692
+  - CI: stop giving containers the Docker socket and PR-run
+    credentials by @jakemas in #3572
+  - Validate SHAKE MCT length inputs by @manastasova in #3719
+  - Normalize trailing dot in email name constraints by @nhatnghiho
+    in #3650
+  - test(tool-openssl): Cover dgst -r -binary precedence and clean
+    up temp dir by @spwalgren in #3729
+  - Don't crash on deep copy error in EC_GROUP_new and fix wrong
+    time zone offset calculation by @torben-hansen in #3731
+  - For distrusted SPKIs, change error code to rejected by
+    @torben-hansen in #3733
+  - Update security.md by @torben-hansen in #3734
+  - Return the default section from NCONF_get_section(conf, NULL)
+    by @lopopolo in #3732
+  - feat(tool-openssl): Accept x509 -CAcreateserial for OpenSSL
+    compatiility by @spwalgren in #3709
+  - Fix use-after-free in copied AES key-wrap contexts by @justsmth
+    in #3711
+  - Preserve the TLS 1.3 cipher policy when a cipher setter fails
+    by @justsmth in #3638
+  - Reject critical CRL distribution points when CRL checking is
+    disabled by @nhatnghiho in #3652
+  - aws-lc-provider Refactors by @geedo0 in #3694
+  - Zeroise on Windows for all build mode types by @torben-hansen
+    in #3684
+  - Clear unreported bytes written on early data reject by
+    @stanleys12 in #3581
+  - Validate SHAKE output lengths in ACVP tooling by @manastasova
+    in #3718
+  - feat(tool-openssl): Add digest selection to x509 signing by
+    @spwalgren in #3710
+  - Retry BSD CI package installs to tolerate transient mirror
+    errors by @justsmth in #3736
+  - Reject repeated AES-CCM encryption updates by @manastasova in
+    #3721
+  - Add raw ChaCha20 EVP_CIPHER (EVP_chacha20) by @spwalgren in
+    #3704
+  - Validate Ed25519 inputs in ACVP modulewrapper by @nebeid in
+    #3626
+  - Harden ACVP large-data hash handling by @nebeid in #3628
+  - Pin RFC 6125 CN-fallback behavior for duplicate SANs by
+    @sgmenda in #3668
+  - Prepare v5.13.0 by @justsmth in #3749
+- Changes from 5.12.0
+  - Clear buffered cipher state per record in aead_tls_open by
+    @WillChilds-Klein in #3587
+  - Deduplicate digest algorithms in PKCS7_dataInit by @spwalgren
+    in #3579
+  - Reset cached extension state when reusing an X509 or X509_CRL
+    by @WillChilds-Klein in #3584
+  - Honor restricted PSS min saltlen for AUTO verify by @justsmth
+    in #3470
+  - Check EVP_PKEY_assign_EC_KEY return by @prasden in #3620
+  - Add SHA2-224 and establish the SHA-2 variant pattern by @geedo0
+    in #3449
+  - Grow BIO_read_asn1's buffer incrementally, not from the claimed
+    length by @WillChilds-Klein in #3583
+  - Adding RC2 EVP key length signed truncation guard by @spwalgren
+    in #3589
+  - Implement remaining SHA2 digests by @geedo0 in #3485
+  - Salt len truncation fix by @spwalgren in #3570
+  - Reject repeated AES-XTS data unit operations by @nebeid in
+    #3621
+  - Verify provider-wide algorithm reachability by @geedo0 in #3486
+  - Fix -Wunused-but-set-global in fork_ube_detect.c by
+    @samuel40791765 in #3645
+  - Reject failed signature controls (CWE-393) by @justsmth in
+    #3643
+  - Reserve alignment slack in SSLBuffer max capacity by
+    @samuel40791765 in #3642
+  - fix(ci): scope id-token permission to report-failures job in
+    integration omnibus by @dougch in #3640
+  - Fix -Wunused-but-set-global in rand_isolated_test.cc by
+    @justsmth in #3648
+  - Validate OCSP HTTP request inputs by @prasden in #3639
+  - Ensure UBE is caught between thread-local state init and
+    uniqueness test by @torben-hansen in #3654
+  - Bump the github-actions group across 1 directory with 3 updates
+    by @dependabot[bot] in #3627
+  - Bump urllib3 from 2.7.0 to 2.8.0 in /tests/ci by
+    @dependabot[bot] in #3606
+  - Bump rustls from 0.23.40 to 0.23.45 in /tests/ci/lambda by
+    @dependabot[bot] in #3649
+  - Add FIPS support to the aws-lc-provider by @geedo0 in #3487
+  - Bump the cargo-ci-lambda group across 1 directory with 3
+    updates by @dependabot[bot] in #3658
+  - Bump the pip-ci group across 1 directory with 3 updates by
+    @dependabot[bot] in #3657
+  - Scope OCSP noCheck exemption to the responder certificate by
+    @WillChilds-Klein in #3576
+  - fix(ci): running ci in dedicated msys shell by @spwalgren in
+    #3669
+  - Reject ECH configuration on DTLS connections by
+    @WillChilds-Klein in #3578
+  - Import s2n-bignum 2026-09-29 by @justsmth in #3661
+  - fix(ssl): Reject non-ECDHE cipher in handback by @spwalgren in
+    #3653
+  - Implement aws-lc-provider error queue handling by @geedo0 in
+    #3488
+  - Use CMake find_package for OpenSSL by @geedo0 in #3662
+  - Move AArch64 Keccak round constants out of .text by @justsmth
+    in #3674
+  - tool-openssl: support cipher name as command (e.g. openssl
+    aes-256-cbc) by @PlasmaIntec in #3666
+  - Make the SSL_SHA256 constant non-overlapping with the rest by
+    @aydinmercan in #3659
+  - Fix PKCS12 password prompt test isolation on OpenBSD by
+    @justsmth in #3680
+  - tool-openssl: add openssl rand subcommand by @PlasmaIntec in
+    #3664
+  - tool-openssl: add password-based key derivation to openssl enc
+    by @PlasmaIntec in #3665
+  - feat(tool-openssl): add x509 -serial/-addtrust/-trustout by
+    @spwalgren in #3636
+  - Hold HPKE key and context buffers out of line by
+    @WillChilds-Klein in #3637
+  - Explicitly block a small set of intermediates by @torben-hansen
+    in #3688
+  - feat(tool-openssl): support CA signing, revocation, and CRLs in
+    ca by @spwalgren in #3634
+  - feat(tool-openssl): add ocsp command by @spwalgren in #3635
+  - Prepare v5.12.0 by @justsmth in #3689
+- Changes from 5.11.0
+  - ci: fix openssh-master integration by @prasden in #3561
+  - Skip AEAD ConcurrentStability under Intel SDE; add
+    deterministic context-immutability test by @justsmth in #3562
+  - Zeroize ChaCha20-Poly1305 key material by @nhatnghiho in #3552
+  - Record job settings for failed integrations by @prasden in
+    #3569
+  - Restricting CI permissions so fork-PR code doesn't run CI with
+    ECR push and shared S3 write permissions by @spwalgren in #3546
+  - Fix BIO socket error handling by @justsmth in #3459
+  - Reject [UNIVERSAL 0] elements with content as end-of-contents
+    by @spwalgren in #3560
+  - Add OpenSSL-compatible rehash -compat support by @justsmth in
+    #3563
+  - Harden a number of code-paths to avoid e.g. hangs and invalid
+    input by @torben-hansen in #3543
+  - Guard against NULL attribute type names in X509_NAME_print_ex
+    by @WillChilds-Klein in #3574
+  - Fail openssl ca when the issued certificate cannot be written
+    by @WillChilds-Klein in #3568
+  - Gating PR auth checks on actor pushing the code instead of
+    author by @spwalgren in #3567
+  - Seed groups and signature algorithms from the system crypto
+    policy by @WillChilds-Klein in #3504
+  - Extend FIPS 3.x EOS to February 2030 by @samuel40791765 in
+    #3539
+  - fix: Update Ruby (master) integration patch by @skmcgrail in
+    #3590
+  - fix(acvp): place the IUT public key correctly in KAS-ECC
+    fixedInfo by @prasden in #3597
+  - Support pkcs12 -export and req -batch in the OpenSSL CLI by
+    @justsmth in #3575
+  - feat(duvet): RFC 8032 (EdDSA) requirement coverage +
+    annotation-regression CI by @dougch in #3477
+  - fix: Add patch for failing gRPC master branch by @skmcgrail in
+    #3591
+  - Reject unoffered cipher suite in TLS 1.3 client by @spwalgren
+    in #3537
+  - fix(ssl): Check buffer-view bounds before pointer arithmetic by
+    @spwalgren in #3566
+  - fix(x509): Verify CSR proof-of-possession on -req by @spwalgren
+    in #3592
+  - Remove nameRelativeToCRLIssuer CRL distribution point support
+    by @justsmth in #3598
+  - Use the dummy key when a PKCS#7 content encryption key is the
+    wrong length by @WillChilds-Klein in #3585
+  - Resize md_data when an HMAC EVP_MD_CTX changes digest by
+    @WillChilds-Klein in #3586
+  - Support RSA encryption/decryption and additional ciphers in the
+    OpenSSL CLI by @justsmth in #3605
+  - fix(ml_kem): Gate ML-KEM x86-64 on BMI2 in addition to AVX2 by
+    @spwalgren in #3596
+  - fix(ci): restrict calls for autofix by @prasden in #3599
+  - Recognise known safe DH groups/primes and short-circuit
+    Diffie-Hellman test by @torben-hansen in #3337
+  - Harden previous-finished* length in v1/v2 transfer by
+    @spwalgren in #3595
+  - Prepare v5.11.0 by @skmcgrail in #3610
+- Changes from 5.10.0
+  - Shard WASM gtests across runner CPUs by @justsmth in #3524
+  - Retry failed rndr register read a bounded number of times by
+    @torben-hansen in #3475
+  - Add a reader for the system crypto-policies OpenSSL back-end by
+    @WillChilds-Klein in #3502
+  - Export the crypto-policies reader and add its CI job by
+    @WillChilds-Klein in #3527
+  - fix: restore alloc-size >= ivlen invariant in legacy AES-GCM
+    SET_IVLEN by @dougch in #3466
+  - fix: declare FIPS service-indicator funcs in curve25519.c by
+    @dougch in #3514
+  - Add context length guard in ML-DSA ACVP siggen by @spwalgren in
+    #3538
+  - Add EVP_PKEY_check and EVP_PKEY_public_check for KEMs by
+    @jakemas in #2709
+  - Return process exit codes from openssl CLI tool entry points by
+    @justsmth in #3536
+  - Prevent tests from creating temporary files in the source tree
+    by @justsmth in #3498
+  - Seed cipher lists and version bounds from the system crypto
+    policy by @WillChilds-Klein in #3503
+  - Improve verify and x509 CLI compatibility by @justsmth in #3548
+  - Add pkcs12 import subcommand to the CLI by @justsmth in #3532
+  - Reject non-canonical Ed25519 public keys in the nohw decoder by
+    @justsmth in #3457
+  - Bump the github-actions group with 8 updates by
+    @dependabot[bot] in #3550
+  - Quote shell arguments in tool tests by @justsmth in #3499
+  - Fix SIGPIPE race in linkage checks by @justsmth in #3551
+  - Add EVP_add_cipher as a compatibility no-op by @justsmth in
+    #3554
+- Changes from 5.9.0
+  - Limit push-triggered CI to main and fips-* branches by @geedo0
+    in #3478
+  - Add ML-KEM support to HPKE (draft-ietf-hpke-pq-05) by @jakemas
+    in #3277
+  - ci: fix failing librelp integration by @prasden in #3480
+  - ci: record integration failure metadata by @prasden in #3482
+  - Implement SHA-256 through the AWS-LC provider by @geedo0 in
+    #3433
+  - Document the AWS-LC provider by @geedo0 in #3434
+  - Use OpenSSL-compatible long names for ML-DSA OIDs by @justsmth
+    in #3481
+  - Gate ruby master rubygems ML-DSA tests on key loading, not
+    generation by @justsmth in #3479
+  - Register -tls1_2 and -tls1_3 flags in bssl client by
+    @WillChilds-Klein in #3492
+  - Add legacy SSL function codes for OpenSSL compatibility by
+    @justsmth in #3491
+  - Fix tpm2-tss integration build without SM4 by @justsmth in
+    #3507
+  - Export OpenSSL-compatible ECPKParameters buffer APIs by
+    @justsmth in #3493
+  - ci: handle expired Bullseye repository in legacy GCC jobs by
+    @justsmth in #3508
+  - Fix BN_CTX leak on allocation failure in EC_GROUP_new_curve_GFp
+    by @justsmth in #3506
+  - Fix EVP signing-context control collision by @justsmth in #3458
+  - Add OpenSSL-compatible EVP_CTRL_CCM_* aliases by @justsmth in
+    #3490
+  - Cache the CMake-from-source image layers in CMake compatibility
+    CI by @justsmth in #3510
+  - Add ERR_num_errors and ERR_pop_to_count by @WillChilds-Klein in
+    #3501
+  - ci: fix mariadb integration by @prasden in #3518
+  - ci: fix librelp integration test by @prasden in #3517
+  - ci: fix OpenSSH integration by @prasden in #3519
+  - ci: enable shared libraries for clang-tidy provider build by
+    @prasden in #3520
+  - Remove duplicate Python CRT integration work by @justsmth in
+    #3525
+  - Thin the compiler-tests config axis by @justsmth in #3515
+  - Stop building the test suite in the ABI diff image by @justsmth
+    in #3512
+  - Run the macOS jobs on a single OS version by @justsmth in #3513
+  - Replace the error-queue trim helpers with a suppression scope
+    by @WillChilds-Klein in #3529
+  - Bump the pip-ci group across 1 directory with 3 updates by
+    @dependabot[bot] in #3399
+  - Fail the ABI check when abidiff cannot run by @justsmth in
+    #3511
+  - Avoid duplicate formal-verification runs on PR branches by
+    @justsmth in #3526
+  - Parallelise the serial Windows builds in Windows Alternative
+    Compilers by @justsmth in #3516
+  - Report unexpected EOF as SSL_ERROR_SSL for OpenSSL 3.x parity
+    by @prasden in #3484
+  - Prepare v5.9.0 by @justsmth in #3523
+- Changes from 5.8.0
+  - Print FIPS module name in cli tooling by @samuel40791765 in
+    #3471
+  - Add FIPS_module_name to report the cryptographic module name by
+    @samuel40791765 in #3473
+  - Route req -extensions to the certificate and add -reqexts for
+    the CSR by @justsmth in #3469
+  - Implement the AWS-LC provider interface by @geedo0 in #3432
+  - Prepare 5.8.0 by @justsmth in #3476
+- Changes from 5.7.0
+  - Add SECURITY.md with AWS-LC threat model by @WesleyRosenblum in
+    #3421
+  - Define AT_HWCAP* when <sys/auxv.h> hides them by @Xeonacid in
+    #3429
+  - Fix EVP_DecryptUpdate output handling by @justsmth in #3460
+  - Prepare 5.7.0 by @justsmth in #3465
+- Changes from 5.6.0
+  - Fix thread-local destructors with MSYS2 clang64 by @justsmth in
+    #3405
+  - Share Bedrock model settings between autofix and util/backport
+    by @tianyiy-tim in #3395
+  - ci: remove Graviton5 c9g fleet and job by @nebeid in #3400
+  - Fix grpc-master-x86_64 integration test by @nhatnghiho in #3346
+  - Update MySQL CI integration to mysql-cluster-9.7.2 by
+    @WillChilds-Klein in #3409
+  - BoringSSL: Fix beeu_mod_inverse_vartime on aarch64 by @geedo0
+    in #3381
+  - Avoid /usr/bin/env dependency in FIPS compiler wrapper by
+    @justsmth in #3411
+  - Add brainpoolP224r1, brainpoolP256r1, brainpoolP320r1,
+    brainpoolP384r1, brainpoolP512r1 EC group support by
+    @sfarestam-iproov in #3286
+  - Document how to build applications against AWS-LC by
+    @WillChilds-Klein in #3386
+  - Harden CLI input validation and file output by @nhatnghiho in
+    #3347
+  - Add brainpool EC_group symbols; make public API symbol
+    registration self-service by @justsmth in #3423
+  - Add CPython 3.15 integration test by @WillChilds-Klein in #3422
+  - Add memcached integration test by @WillChilds-Klein in #3410
+  - Add Keccak-256 (Ethereum-style, original 0x01 padding) by
+    @fabrice102 in #3245
+  - ci: pin security review to the PR head commit by @jakemas in
+    #3425
+  - Reject GCM IV lengths below 8 in EVP_CTRL_GCM_IV_GEN by @dougch
+    in #3424
+  - Add Backport Tool Analysis by @tianyiy-tim in #3389
+  - Enable mtr retries in MariaDB CI integration by @justsmth in
+    #3427
+  - ci: install Rust in the Linux docker images by @justsmth in
+    #3393
+  - Fix Windows OPENSSL_SMALL Debug builds with NASM 2.16.01 by
+    @justsmth in #3420
+  - ci: use preinstalled Rust in pyopenssl integration by @geedo0
+    in #3430
+  - ci: re-enable gcc-14 + FIPS build in gcc-14-hardened job by
+    @dougch in #3428
+  - Add backport apply command by @tianyiy-tim in #3414
+  - Add AWS-LC provider build and CI infrastructure by @geedo0 in
+    #3419
+  - Update pull request template by @justsmth in #3436
+  - Move network-dependent s_client tests into integration_test by
+    @justsmth in #3407
+  - Add latest compiler coverage to CI by @justsmth in #3406
+  - Bump the cargo-ci-lambda group in /tests/ci/lambda with 4
+    updates by @dependabot[bot] in #3390
+  - Decouple symbol versioning from distribution packaging mode by
+    @justsmth in #3426
+  - Upgrade JDK to JDK21 for ACCP tests by @geedo0 in #3440
+  - Fix ML-DSA externalMu JSON tags by @JunMin765677 in #3439
+  - Pin librelp to a release, wrap SSL_get_shutdown for failing
+    integration test by @prasden in #3431
+  - Install OpenSSL-compat libcrypto.pc and libssl.pc with the shim
+    by @justsmth in #3370
+  - ci: stop deployment noise for maintainers by @prasden in #3445
+  - ci: consolidate android-omnibus deployments on external PRs by
+    @prasden in #3447
+  - Define BN_FLG_CONSTTIME as zero for source compatibility by
+    @WillChilds-Klein in #3446
+  - Re-import mlkem-native and mldsa-native; drop custom meta
+    headers by @hanno-becker in #3367
+  - Prepare 5.6.0 by @justsmth in #3448
+-------------------------------------------------------------------
+Mon Sep 28 12:41:21 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Include %{optflags} in CMAKE_C_FLAGS so the distribution hardening
+  flags are actually applied instead of being silently dropped.
+
+-------------------------------------------------------------------
 Fri Aug  7 18:39:00 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
 
 - Update to version 5.5.0:
@@ -120,7 +674,7 @@ Tue Apr 14 09:18:01 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
   + Zeroize sensitive stack buffers in DRBG, X25519, Ed25519, ECDSA, ECDH…
   + Fix entropy source selection for Apple cross-compilation targets
   + openssl-tool CLI: CA cleanup
-  + 
+  +
   + Remove redundant definitions
   + fipsmodule/ml-kem: Import mlkem-native v1.1.0
   + Zeroize sensitive stack buffers in DRBG, X25519, Ed25519, ECDSA, ECDH…

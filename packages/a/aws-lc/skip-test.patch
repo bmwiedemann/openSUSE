@@ -1,17 +1,18 @@
-diff --git a/util/all_tests.json b/util/all_tests.json
-index bbe879c0..86b1faca 100644
---- a/util/all_tests.json
-+++ b/util/all_tests.json
-@@ -146,12 +146,5 @@
-     "cmd": [
-       "crypto/rwlock_static_init"
+Index: aws-lc/util/all_tests.json
+===================================================================
+--- aws-lc.orig/util/all_tests.json
++++ aws-lc/util/all_tests.json
+@@ -172,13 +172,6 @@
      ]
--  },
--  {
+   },
+   {
 -    "comment": "tool_openssl_test generates 100+ RSA keys across its test suite (ca_test, req_test, genrsa_test, etc.). Sharding is required to keep Valgrind runtime manageable.",
 -    "cmd": [
 -      "tool-openssl/tool_openssl_test"
 -    ],
 -    "shard": true
-   }
- ]
+-  },
+-  {
+     "cmd": [
+       "tool/bssl_tool_test"
+     ]
