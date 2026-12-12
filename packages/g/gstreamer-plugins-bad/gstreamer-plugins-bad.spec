@@ -80,7 +80,7 @@
 %endif
 
 Name:           gstreamer-plugins-bad
-Version:        1.28.9
+Version:        1.28.10
 Release:        0
 Summary:        GStreamer Streaming-Media Framework Plug-Ins
 License:        LGPL-2.1-or-later
@@ -90,8 +90,6 @@ Source0:        gstreamer-%{version}.tar.xz
 Source2:        gstreamer-plugins-bad.appdata.xml
 Source3:        gstreamer-plugins-bad-tests-run.sh
 Source99:       baselibs.conf
-# PATCH-FIX-OPENSUSE spandsp3.patch jengelh@inai.de -- Fix build against spandsp 3.x. Patch is not upstreamable in this form
-Patch2:         spandsp3.patch
 # PATCH-FIX-OPENSUSE gstreamer-plugins-bad-tests.patch -- Install the gst-check testsuite and point it at the installed test data
 Patch3:         gstreamer-plugins-bad-tests.patch
 

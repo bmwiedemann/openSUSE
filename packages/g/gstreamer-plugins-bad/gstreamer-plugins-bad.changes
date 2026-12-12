@@ -1,4 +1,62 @@
 -------------------------------------------------------------------
+Fri Dec 11 07:50:38 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.28.10:
+  * applemedia: Fix error -6661 when creating a CVPixelBuffer on macOS 27.3+
+  * av1enc: respect libaom 64 threads limit
+  * av1enc: fails when there's more than 64 cores
+  * codecparsers: h26x: Cap the number of parsed SEI messages
+  * codecparsers: nalutils: Bound SEI payload size without rescanning the RBSP
+  * codecs: h264decoder: Bump without reordering even if the DPB is full
+  * cuda: Fix some races when copying/uploading memories
+  * cudaconverter: Pop CUDA context in dispose
+  * cudaconverter: Release g_kernel_table_lock before CuModuleLoadData
+  * cudaconvertscale: Lazily create converter on passthrough
+  * cudaconverter: Various small fixes
+  * d3d12h264dec: "Couldn't allocate output buffer" after a seek, when
+    downstream wants system-memory NV12
+  * dtlsconnection: clear BIO retry flags before writing
+  * dtlsenc: endless "Wrote 0 B" loop and unbounded memory growth when a
+    webrtcbin is shut down while SCTP sends (regression from the BIO read retry
+    change)
+  * faac: support faac >= 3.0
+  * GstPlay: solve crash during dispose
+  * h264decoder: Handle incomplete field picture and gap field support
+  * h264parser: bound PPS pic_size_in_map_units_minus1
+  * h264parse: Derive the end position of a pic_timing SEI ending an AU
+  * libde265dec: Various minor fixes
+  * mpdparser: Fix null string strdup crash
+  * mxfdemux: Fix seeking near or past the end of a file
+  * mxfmpeg: Detect H.264 keyframes
+  * mxfmux: Minor index related bugfixes
+  * nvcodec: Fix SEGV
+  * nvcodecs: fix build on devices without nvenc e.g. tegra
+  * nvcodec: fails to build with CUDA platform having no dGPU
+  * nvh264enc: Enable VUI bitstream_restriction_flag
+  * onnx: disable onnxruntime telemetry again
+  * onnx: fix api calls to disable Telemetry
+  * opencv: motioncells: let each element own its MotionCells object
+  * play: Correct callback behavior to prevent duplicates
+  * qroverlay: fix leaks of the QR code and the overlay pixels buffer
+  * spandsp: Build with spandsp 3
+  * unixfdsrc: Drop buffers with PTS/DTS before pipeline start time
+  * uvcsink: Honour the filter of CAPS queries
+  * v4l2codecs: propagate flushing when acquiring the output buffer
+  * v4l2codecs: vp9: Keep the pool on downstream renegotiation
+  * vc1parser: use checked bit reads in get_unary()
+  * vkqueue: unlock the device on command pool creation failure
+  * vksink: fix queue leak after gst_vulkan_queue_run_context_query
+  * vulkan: encoder: fail picture init when the input has no encode view
+  * vulkan: encoder: use 30/1 for rate control when the frame rate is unknown
+  * vulkan: fix encode feedback query handling
+  * vulkan: h264encoder: describe the colour in the VUI
+  * vulkan: h264encoder: don't truncate the VUI timing and sample aspect ratio
+  * webrtcbin: take ref on webrtcbin while task are queued
+  * webrtcdsp: add c++17, c++20 support with meson
+  * Use GLib refcounting instead of manual refcounting logic
+- Drop spandsp3.patch: Fixed upstream.
+
+-------------------------------------------------------------------
 Tue Dec  8 19:16:51 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Add the gstreamer-plugins-bad-tests subpackage with the upstream
