@@ -1,4 +1,44 @@
 -------------------------------------------------------------------
+Fri Dec 11 05:56:17 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.138.0:
+  * Features
+    - feat(note): open the editor with the existing body on update
+      (389f1586)
+    - feat(update): report stale installed skills to coding agents
+      daily (a7d2a504)
+  * Bug Fixes
+    - fix(dependency-firewall): keep the Docker daemon out of the
+      job proxy (5f49b393)
+  * Dependencies
+    - chore(deps): update module
+      gitlab.com/gitlab-org/api/client-go/v3 to v3.63.0 (c211f004)
+  * Others
+    - test(issue): expect lock_version in issue list JSON output
+      (0c733fce)
+- Update to version 1.137.0:
+  * Features
+    - feat(minder): add a Claude Code PreToolUse policy hook
+      (13abb213)
+    - feat(minder): fetch the policy snapshot when a Claude Code
+      session starts (3bc3e7a9)
+    - feat(minder): send tool output and model responses in audit
+      events (947134d9)
+  * Bug Fixes
+    - fix(auth): treat login as non-interactive when stdin is not a
+      terminal (db765f01)
+    - fix(dependency-firewall): use managers' own proxies in the
+      job proxy (377a2478)
+  * Maintenance
+    - ci: replace commitlint with a dependency-free commit lint
+      script (421ed41b)
+    - refactor(api): inject the HTTP debug writer (413f74bd)
+    - refactor(config): fold RunsProgram into GlobalOnly (1768c777)
+  * Dependencies
+    - chore(deps): update module charm.land/glamour/v2 to v2.1.0
+      (68838ba8)
+
+-------------------------------------------------------------------
 Tue Dec 08 17:03:15 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.136.0:
