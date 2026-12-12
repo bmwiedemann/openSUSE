@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Thu Dec 10 20:28:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.1.17:
+  * Supervisor fail-closed behaviour: a new supervisord event
+    listener shuts supervisord down when any supervised program
+    reaches FATAL, and standard-supervisor exits with code 1 so
+    container orchestrators replace the host instead of leaving
+    a dead container undetected
+  * Quote and percent-escape launch commands and the listener
+    interpreter path for supervisord command= parsing
+  * Use configparser with interpolation=None when generating
+    supervisord configs so literal % values no longer fail
+    config generation
+- Switch from update-alternatives to libalternatives (dual-path:
+  alts on Factory/Leap 16+, update-alternatives fallback on SLE-15)
+
+-------------------------------------------------------------------
 Sun Jul 12 13:55:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package python-model-hosting-container-standards 0.1.16

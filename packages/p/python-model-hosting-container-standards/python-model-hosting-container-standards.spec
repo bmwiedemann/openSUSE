@@ -16,9 +16,14 @@
 #
 
 
+%if 0%{?suse_version} > 1500
+%bcond_without libalternatives
+%else
+%bcond_with libalternatives
+%endif
 %{?sle15_python_module_pythons}
 Name:           python-model-hosting-container-standards
-Version:        0.1.16
+Version:        0.1.17
 Release:        0
 Summary:        Python toolkit for standardized model hosting container implementations
 License:        Apache-2.0
@@ -43,9 +48,14 @@ Requires:       python-starlette >= 0.49.1
 # supervisor is packaged in openSUSE as "supervisor" (legacy python3-only
 # package); it does not provide a python-supervisor alias.
 Requires:       supervisor >= 4.2.0
+BuildArch:      noarch
+%if %{with libalternatives}
+BuildRequires:  alts
+Requires:       alts
+%else
 Requires(post): update-alternatives
 Requires(postun): update-alternatives
-BuildArch:      noarch
+%endif
 %python_subpackages
 
 %description
@@ -65,6 +75,7 @@ supervisor process management for model hosting containers.
 %pyproject_install
 %python_clone -a %{buildroot}%{_bindir}/generate-supervisor-config
 %python_clone -a %{buildroot}%{_bindir}/standard-supervisor
+%python_group_libalternatives generate-supervisor-config standard-supervisor
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
 
 # The published sdist ships no test suite, so %%check is an import smoke-test
@@ -77,11 +88,15 @@ export PYTHONDONTWRITEBYTECODE=1
 %python_exec -c "import model_hosting_container_standards.common.fastapi"
 %python_exec -c "import model_hosting_container_standards.supervisor"
 
+%pre
+%python_libalternatives_reset_alternative generate-supervisor-config
+%python_libalternatives_reset_alternative standard-supervisor
+
 %post
 %python_install_alternative generate-supervisor-config standard-supervisor
 
 %postun
-%python_uninstall_alternative generate-supervisor-config
+%python_uninstall_alternative generate-supervisor-config standard-supervisor
 
 %files %{python_files}
 %doc README.md
