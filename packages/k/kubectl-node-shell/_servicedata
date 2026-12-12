@@ -1,4 +1,6 @@
 <servicedata>
 <service name="tar_scm">
                 <param name="url">https://github.com/kvaps/kubectl-node-shell</param>
-              <param name="changesrevision">c8868960a3ad151a7e2de9c81ff137690138092d</param></service></servicedata>
+              <param name="changesrevision">c8868960a3ad151a7e2de9c81ff137690138092d</param></service><service name="tar_scm">
+                <param name="url">https://github.com/kvaps/kubectl-node-shell.git</param>
+              <param name="changesrevision">659bda302d07bcb9ba9c688fbae9dc23944a15e4</param></service></servicedata>

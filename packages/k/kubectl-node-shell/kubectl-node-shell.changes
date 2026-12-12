@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sat Dec 12 08:55:20 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.12.0:
+  * docs: describe --force-resources and --priority-class in README
+  * Add --priority-class flag (#74)
+  * add --force-resources option (#73)
+  * Modify the image pull method (#71)
+  * Create k9s-plugin.yaml (#70)
+
+-------------------------------------------------------------------
 Tue Nov 26 14:13:01 UTC 2024 - opensuse_buildservice@ojkastl.de
 
 - Update to version 1.11.0:
