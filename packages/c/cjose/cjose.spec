@@ -17,13 +17,13 @@
 
 
 Name:           cjose
-Version:        0.6.2.8
+Version:        0.8.1
 Release:        0
 Summary:        C library implementing the Javascript Object Signing and Encryption (JOSE)
 License:        MIT
 Group:          Development/Libraries/C and C++
 URL:            https://github.com/OpenIDC/cjose
-Source:         https://github.com/OpenIDC/cjose/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source:         https://github.com/OpenIDC/cjose/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(check) >= 0.9.4
@@ -50,8 +50,7 @@ Requires:       libcjose0 = %{version}
 C library implementing the Javascript Object Signing and Encryption (JOSE)
 
 %prep
-%setup -q
-%autopatch -p1
+%autosetup -p1
 
 %build
 CFLAGS="%optflags -Wno-deprecated-declarations"
@@ -69,6 +68,7 @@ make %{?_smp_mflags} check
 %postun -n libcjose0 -p /sbin/ldconfig
 
 %files -n libcjose0
+%license LICENSE
 %{_libdir}/libcjose.so.*
 
 %files -n libcjose-devel

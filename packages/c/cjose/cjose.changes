@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Fri Dec  4 10:15:00 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to 0.8.1:
+  * Maintenance release for the 0.8 line keeping the OpenSSL 1.0.1
+    floor, the autotools build, and the libcjose.so.0 ABI.
+  * cjose_jwe_decrypt and cjose_jwe_decrypt_multi no longer
+    dereference a NULL cjose_err on ECDH-ES+A128KW,
+    ECDH-ES+A192KW, or ECDH-ES+A256KW.
+  * Refuse RSA JWKs with unusable d, p, q, dp, dq, or qi values,
+    and refuse multi-prime RSA keys ("oth").
+  * Refuse private parameters in the "epk" header of an ECDH-ES
+    JWE, and refuse caller-supplied "epk".
+  * Refuse EC JWKs with unusable "d" values.
+  * Enforce disjoint member names across JWE protected, shared
+    unprotected, and per-recipient unprotected headers.
+  * Fix test binary compilation in out-of-tree autotools builds.
+- Changes from 0.8.0:
+  * Add RSA-OAEP-256 key encryption algorithm (RFC 7518 §4.3).
+  * Add Octet Key Pair (OKP) JWK type (RFC 8037) for Ed25519,
+    Ed448, X25519, and X448 keys.
+  * Add Ed25519 and Ed448 EdDSA JWS signing algorithms (RFC 9864).
+  * Add ES256K JWS signing and verification with secp256k1 EC keys.
+  * Check key type before HMAC digest step to prevent out-of-bounds
+    reads when signing with invalid key types.
+- Changes from 0.7.0:
+  * Add cjose_jwe_encrypt_iv and cjose_jwe_encrypt_multi_iv for
+    caller-supplied IVs.
+  * Add A128GCM and A192GCM content encryption.
+  * Make RSA1_5 key encryption opt-in (disabled by default).
+- Changes from 0.6.3:
+  * Add optional salt parameter to
+    cjose_jwk_derive_ecdh_ephemeral_key.
+  * Add CMake build support alongside autotools.
+  * Security and bug fixes for memory leaks, EC input validation,
+    and buffer length calculations.
+
+-------------------------------------------------------------------
 Fri Aug 28 07:17:12 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - Update to 0.6.2.8:
