@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sat Dec 12 08:55:05 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.59.1:
+  * Breaking Changes
+    - [BACKPORT] Various hardenings #6047
+  * Bugfixes
+    - [BACKPORT v0.59] Fix Go WASM GC starvation and optimize
+      trace_dns/trace_exec #6053
+
+-------------------------------------------------------------------
 Tue Dec 08 05:45:09 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.59.0:
