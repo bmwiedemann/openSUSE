@@ -17,7 +17,7 @@
 
 
 Name:           ser2net
-Version:        4.6.10
+Version:        4.6.11
 Release:        0
 Summary:        Serial port to network proxy
 License:        GPL-2.0-or-later
@@ -38,7 +38,7 @@ configure the ports, a control login for modifying port parameters,
 monitoring ports, and controlling ports.
 
 %prep
-%setup -q
+%autosetup
 
 %build
 %configure --disable-static

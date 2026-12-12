@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 19:07:28 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 4.6.11
+  * Fix one security defect and update the meson build version
+    properly.
+
+-------------------------------------------------------------------
 Mon Dec  7 17:13:34 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 4.6.10
