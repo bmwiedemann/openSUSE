@@ -17,7 +17,7 @@
 
 
 Name:           python-Kajiki
-Version:        1.0.2
+Version:        1.0.3
 Release:        0
 Summary:        Compiler for Genshi syntax outputting Python bytecode
 License:        MIT
