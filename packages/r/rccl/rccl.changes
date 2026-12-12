@@ -1,0 +1,166 @@
+-------------------------------------------------------------------
+Fri Nov 27 18:15:24 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Update to 7.14.1
+- Fix devel and data package names (i.e. use "Name: rccl")
+- Add new patch for 7.14 specific issue with nccl:
+  0001-rccl-multiple-nccl_domain.patch
+
+-------------------------------------------------------------------
+Thu Jul 16 00:00:00 UTC 2026 - Fedora Release Engineering <releng@fedoraproject.org>
+
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
+
+-------------------------------------------------------------------
+Thu Jun 25 00:00:00 UTC 2026 - František Zatloukal <fzatlouk@redhat.com>
+
+- Rebuilt for fmt/spdlog
+
+-------------------------------------------------------------------
+Wed Apr 15 00:00:00 UTC 2026 - Tom Rix <Tom.Rix@amd.com>
+
+- Add --with preview
+
+-------------------------------------------------------------------
+Thu Mar 12 00:00:00 UTC 2026 - Tom Rix <Tom.Rix@amd.com>
+
+- Use bfd/ld from linking
+
+-------------------------------------------------------------------
+Fri Feb 20 00:00:00 UTC 2026 - Tom Rix <Tom.Rix@amd.com>
+
+- Cleanup specfile
+
+-------------------------------------------------------------------
+Sun Feb  8 00:00:00 UTC 2026 - Tom Rix <Tom.Rix@amd.com>
+
+- Update to 7.2.0
+
+-------------------------------------------------------------------
+Thu Jan 29 00:00:00 UTC 2026 - Tom Rix <Tom.Rix@amd.com>
+
+- Reduce gpu set
+
+-------------------------------------------------------------------
+Sat Jan 17 00:00:00 UTC 2026 - Fedora Release Engineering <releng@fedoraproject.org>
+
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
+
+-------------------------------------------------------------------
+Mon Dec 22 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Add --with compat
+
+-------------------------------------------------------------------
+Wed Nov 26 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Update to 7.1.1
+
+-------------------------------------------------------------------
+Fri Oct 31 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Update to 7.1.0
+
+-------------------------------------------------------------------
+Sat Oct 11 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Update to 7.0.2
+
+-------------------------------------------------------------------
+Sat Sep 20 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Update to 7.0.1
+
+-------------------------------------------------------------------
+Wed Aug 27 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Add Fedora copyright
+
+-------------------------------------------------------------------
+Mon Aug 25 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Simplify file removal
+
+-------------------------------------------------------------------
+Mon Aug 18 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Fine tune parallel jobs
+
+-------------------------------------------------------------------
+Thu Aug 14 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- build --with test on SUSE
+- Remove multibuild file generation
+
+-------------------------------------------------------------------
+Tue Jul 29 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Remove -mtls-dialect cflag
+
+-------------------------------------------------------------------
+Fri Jul 25 00:00:00 UTC 2025 - Fedora Release Engineering <releng@fedoraproject.org>
+
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
+
+-------------------------------------------------------------------
+Tue Jul 22 00:00:00 UTC 2025 - Jeremy Newton <alexjnewt at hotmail dot com>
+
+- Update to 6.4.2
+
+-------------------------------------------------------------------
+Tue Jun 17 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Fix builds test subpackage
+
+-------------------------------------------------------------------
+Sun Jun 15 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Remove suse check on ldconfig
+
+-------------------------------------------------------------------
+Thu May 22 00:00:00 UTC 2025 - Jeremy Newton <alexjnewt at hotmail dot com>
+
+- Update to 6.4.1
+
+-------------------------------------------------------------------
+Wed Apr 23 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Fix suse
+
+-------------------------------------------------------------------
+Fri Apr 18 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Update to 6.4.0
+
+-------------------------------------------------------------------
+Thu Feb 13 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Use rpm macros gpu list
+- Fix SLE 15.6
+
+-------------------------------------------------------------------
+Wed Feb  5 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Fix TW build
+
+-------------------------------------------------------------------
+Wed Jan 29 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Update to 6.3.2
+
+-------------------------------------------------------------------
+Sat Jan 18 00:00:00 UTC 2025 - Tom Rix <Tom.Rix@amd.com>
+
+- Add gfx1200,gfx1201
+
+-------------------------------------------------------------------
+Fri Dec 27 00:00:00 UTC 2024 - Tom Rix <Tom.Rix@amd.com>
+
+- Add --with export
+- Remove unneeded requires rocm-rpm-macros-modules
+
+-------------------------------------------------------------------
+Tue Dec 10 00:00:00 UTC 2024 - Tom Rix <Tom.Rix@amd.com>
+
+- Update to 6.3
+

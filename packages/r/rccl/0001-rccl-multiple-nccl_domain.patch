@@ -1,0 +1,41 @@
+From cb2ffd7081ce6befc5d012c6007ac6e2d93be102 Mon Sep 17 00:00:00 2001
+From: Tom Rix <Tom.Rix@amd.com>
+Date: Tue, 28 Jul 2026 07:59:43 -0700
+Subject: [PATCH] rccl multiple nccl_domain
+
+---
+ projects/rccl/src/include/nvtx.h      | 2 ++
+ projects/rccl/src/include/nvtx_stub.h | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/projects/rccl/src/include/nvtx.h b/projects/rccl/src/include/nvtx.h
+index 354174d5ef7c..fb9b1eb6eea8 100644
+--- a/projects/rccl/src/include/nvtx.h
++++ b/projects/rccl/src/include/nvtx.h
+@@ -53,7 +53,9 @@
+ 
+ extern const nvtxDomainHandle_t ncclNvtxDomainHandle;
+ 
++#ifndef NCCL_NVTX_STUB_H_
+ struct nccl_domain{static constexpr char const* name{"NCCL"};};
++#endif
+ 
+ extern int64_t ncclParamNvtxDisable();
+ 
+diff --git a/projects/rccl/src/include/nvtx_stub.h b/projects/rccl/src/include/nvtx_stub.h
+index 442d1cdd72d0..c86ddbd2cffe 100755
+--- a/projects/rccl/src/include/nvtx_stub.h
++++ b/projects/rccl/src/include/nvtx_stub.h
+@@ -9,7 +9,9 @@
+ 
+ #include <nvtx3/nvToolsExtPayload.h>
+ 
++#ifndef NCCL_NVTX_H_
+ struct nccl_domain{static constexpr char const* name{"NCCL"};};
++#endif
+ 
+ #define NVTX3_FUNC_RANGE_IN(domain)
+ #define nvtxNameOsThreadA(syscall, thread)
+-- 
+2.54.0
+
