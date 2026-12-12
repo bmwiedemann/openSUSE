@@ -1,4 +1,92 @@
 -------------------------------------------------------------------
+Thu Dec 10 18:40:28 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 7.12.0 (7.012)
+   see /usr/share/doc/packages/perl-Sereal-Decoder/Changes
+
+  7.012
+      * Build fixes for NetBSD, Windows and distributions using an installed csnappy
+      * Build with the bundled csnappy when the installed one accepts a Snappy
+        copy with a truncated offset, as csnappy releases up to at least 2021
+        do. Thanks to Paul Howarth for the report (GH #364).
+      * Build without compiler warnings under -Wall, as distribution builds
+        such as Fedora's use.
+      * Tests report a missing or older Sereal::Encoder with note instead of
+        diag, so a Decoder test run without one stays quiet.
+      * Build again with BSD make, such as NetBSD's: the bundled zstd Makefile
+        no longer uses GNU make conditionals.
+      * Fix t/108_declarations.t and t/938_regr_huge_decompressed_size.t on
+        32-bit Windows perls before 5.22.
+
+  7.011
+      * Replace the chained pointer table with a bundled open-addressed
+        table (srl_inthash.h). Decoding takes 14-29% fewer cycles, and a
+        reused decoder frees the memory a large document needed after a
+        few smaller ones, instead of keeping it for good.
+      * Find a class's stash and its pending objects with a single lookup,
+        so decoding blessed objects costs slightly less than before.
+      * Mask the tracking flag on the class name of an OBJECT. A class name
+        written as BINARY, STR_UTF8 or COPY with the flag set now decodes instead
+        of failing; a tracked short class name already did. Thanks to Steffen
+        Mueller.
+      * Skip t/800_threads.t on Debian and Ubuntu builds of perl that
+        carry the unbreak-locale-initialization patch. Those perls crash
+        at exit once Test::More, threads and Thread::Semaphore are loaded
+        and a thread has run, with or without Sereal.
+      * Give the functional decode interfaces (sereal_decode_with_object and
+        friends) a scope of their own, as the OO methods have. A header-only
+        call no longer leaves the decoder marked in use until the end of the
+        enclosing block, where the next decode in that block ran on a copy.
+        Thanks to James Rouzier.
+      * On Windows, MSVC Release builds merged the get_sereal_checksum and
+        validate_sereal_checksum ops into one function, so B::Concise and
+        other op introspection showed both under the second name. Their code
+        now differs.
+      * On Windows, lower the default and paranoid recursion limits to
+        what the stack left at each call can hold, so deeply nested input
+        reports the depth error instead of crashing a stock perl.exe with
+        a 1 MB stack. An explicit max_recursion_depth is used as given.
+      * Copyright notices name Yves Orton alongside Steffen Mueller, with the
+        years each has worked on Sereal.
+      * Reject a Snappy body that ends inside the offset of a copy. Bundled
+        csnappy read the missing offset bytes from a scratch buffer, so a
+        truncated body could decode to bytes it does not hold instead of
+        failing.
+      * Reject a COPY whose target is not a string. Encoders only ever COPY
+        repeated strings; a COPY of a container let a small document build
+        an enormous structure.
+      * Share one string buffer between repeated COPYs of the same string,
+        through copy-on-write on perls that support it, instead of rebuilding
+        the string for every COPY.
+      * Accept hyphens and underscores interchangeably in checksum policy
+        names.
+      * Allocate the reference table on demand and speed up decoding scalar
+        hash values (PR #357).
+      * Compare bundled Snappy literal lengths as unsigned values so large
+        lengths are checked against the available input correctly (PR #100).
+      * Use the configured archiver for bundled Zstd, including configure-time
+        AR settings and recursive make command-line overrides (PR #288).
+      * Finalize object blessings and weak references in the internal
+        single-value decoding helper used by Sereal::Path::Iterator.
+      * Preserve shared build overrides during nested MakeMaker
+        configuration, fixing ancillary parallel bundled builds.
+      * Use Test2 for warning checks and remove unused external test
+        helper prerequisites.
+      * Build and test inside a Perl core tree. Under PERL_CORE, skip the
+        library probes that miniperl cannot run and always use the bundled
+        compression libraries. Child perls in the tests load the modules
+        from core's library path.
+      * Build the bundled Zstd with nmake and Microsoft's C compiler.
+      * Fix a false binary128 underflow test failure with MSVC, whose
+        maths library rounds 2**-1075 away from zero.
+      * Skip the build tools test when no C compiler is on PATH.
+
+  7.010
+      * Not released. The version was skipped because the trailing zero
+        is dropped wherever it is used as a number, so 7.010 would show as
+        7.01.
+
+-------------------------------------------------------------------
 Sun Nov 29 14:18:05 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 7.9.0 (7.009)

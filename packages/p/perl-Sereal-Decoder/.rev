@@ -285,4 +285,41 @@
   7.006</comment>
     <requestid>1401787</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>5ea7f43bad40b819f6bd32de05e635a3</srcmd5>
+    <version>7.12.0</version>
+    <time>1797094821</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 7.12.0 (7.012)
+   see /usr/share/doc/packages/perl-Sereal-Decoder/Changes
+  7.012
+      * Build fixes for NetBSD, Windows and distributions using an installed csnappy
+      * Build with the bundled csnappy when the installed one accepts a Snappy
+        copy with a truncated offset, as csnappy releases up to at least 2021
+        do. Thanks to Paul Howarth for the report (GH #364).
+      * Build without compiler warnings under -Wall, as distribution builds
+        such as Fedora's use.
+      * Tests report a missing or older Sereal::Encoder with note instead of
+        diag, so a Decoder test run without one stays quiet.
+      * Build again with BSD make, such as NetBSD's: the bundled zstd Makefile
+        no longer uses GNU make conditionals.
+      * Fix t/108_declarations.t and t/938_regr_huge_decompressed_size.t on
+        32-bit Windows perls before 5.22.
+  7.011
+      * Replace the chained pointer table with a bundled open-addressed
+        table (srl_inthash.h). Decoding takes 14-29% fewer cycles, and a
+        reused decoder frees the memory a large document needed after a
+        few smaller ones, instead of keeping it for good.
+      * Find a class's stash and its pending objects with a single lookup,
+        so decoding blessed objects costs slightly less than before.
+      * Mask the tracking flag on the class name of an OBJECT. A class name
+        written as BINARY, STR_UTF8 or COPY with the flag set now decodes instead
+        of failing; a tracked short class name already did. Thanks to Steffen
+        Mueller.
+      * Skip t/800_threads.t on Debian and Ubuntu builds of perl that
+        carry the unbreak-locale-initialization patch. Those perls crash
+        at exit once Test::More, threads and Thread::Semaphore are loaded
+        and a thread has run, with or without Sereal.</comment>
+    <requestid>1405181</requestid>
+  </revision>
 </revisionlist>

@@ -18,10 +18,10 @@
 
 %define cpan_name Sereal-Decoder
 Name:           perl-Sereal-Decoder
-Version:        7.9.0
+Version:        7.12.0
 Release:        0
-# 7.009 -> normalize -> 7.9.0
-%define cpan_version 7.009
+# 7.012 -> normalize -> 7.12.0
+%define cpan_version 7.012
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Binary serialization module for Perl (decoder part)
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -33,11 +33,8 @@ BuildRequires:  perl-macros
 BuildRequires:  perl(Devel::CheckLib) >= 1.160
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 7.0
 BuildRequires:  perl(ExtUtils::ParseXS) >= 2.21
-BuildRequires:  perl(Test::Deep)
-BuildRequires:  perl(Test::Differences)
-BuildRequires:  perl(Test::LongString)
+BuildRequires:  perl(Test2::Tools::Warnings)
 BuildRequires:  perl(Test::More) >= 0.88
-BuildRequires:  perl(Test::Warn)
 Provides:       perl(Sereal::Decoder) = %{version}
 Provides:       perl(Sereal::Decoder::Constants) = %{version}
 Provides:       perl(Sereal::Performance)
