@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 15:02:05 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797001126.1af204f:
+  * fix: skip tests that depend on git if not in a repo
+
+-------------------------------------------------------------------
 Wed Dec 09 13:52:05 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1796824315.875d965:
