@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Fri Dec 04 08:53:40 UTC 2026 - Ricardo Branco <rbranco@suse.com>
+
+- Update to version 3.4.0:
+  * v3.4.0+dev
+  * v3.4.0
+  * CI: update golangci-lint (v2.13.2 -> v2.15.0)
+  * Update Docker (29.8.0 -> 29.10.1)
+  * Dockerfile: update passt (2026_07_28.f8df3f1 -> 2026_10_02.cba3570)
+  * Dockerfile: update slirp4netns (v1.3.5 -> v1.3.7)
+  * Dockerfile: update shadow (4.20.2 -> 4.20.4)
+  * port/builtin: fix source IP transparent mode with src_valid_mark=1
+  * port/gvisortapvsock: propagate TCP source IP
+  * gvisor-tap-vsock: adapt to v0.9.0
+  * chore(deps): github.com/containers/gvisor-tap-vsock v0.9.1
+  * Add integration test for no_new_privs
+  * Support running with no_new_privs
+  * Build(deps): Bump github.com/containernetworking/plugins
+  * Build(deps): Bump github.com/gofrs/flock from 0.13.1 to 0.13.2
+  * Build(deps): Bump golang.org/x/sys from 0.49.0 to 0.50.0
+  * Build(deps): Bump github.com/moby/sys/mountinfo from 0.7.2 to 0.7.3
+  * child: fix capget writing past its buffer in hasCaps
+  * v3.3.0+dev
+
+-------------------------------------------------------------------
 Mon Oct 19 04:41:59 UTC 2026 - Yash Maurya <yash.maurya@suse.com>
 
 - Update to version 3.3.0:
