@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Fri Dec 11 07:37:42 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.28.10:
+  * audioconvert: Fix crash when setting mix-matrix property
+  * audioconvert: Fix positioned->unpositioned conversion with matching channel
+    count
+  * decodebin3, streamsynchronizer: Fix gapless loop with matroskademux and
+    other QoS enabled demuxers
+  * glcolorconvert: multiply alpha by in_bitdepth_factor for planar YUVA to
+    planar YUVA
+  * gldownload: Allow modifiers for direct RGBA import
+  * gldownload: Fix regression causing modifier mismatch
+  * riff: prevent chunk-size overflow when skipping junk
+  * rtsp: bound default Content-Length allocation
+  * subparse: Avoid quadratic rescans when stripping escaped tags
+  * urisourcebin: Hold parsebin's state lock while unlocking and syncing it
+  * urisourcebin: state change deadlock between parsebin and typefind
+  * uvcsink: Honour the filter of CAPS queries
+  * video-converter: Fix high bitdepth YUV format border color
+  * video-convert: videoconvertscale produces magenta borders with I422_10LE
+  * video: convert: Check cropped size to enable resampling
+  * Use GLib refcounting instead of manual refcounting logic
+
+-------------------------------------------------------------------
+Wed Dec  9 12:15:06 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add gstreamer-plugins-base-tests with upstream gst-check suite.
+  gstreamer-plugins-base-tests.patch installs programs/data; run
+  /usr/libexec/gstreamer-plugins-base-tests/run (96 pass, 13 skip).
+
+-------------------------------------------------------------------
 Fri Nov  6 20:04:14 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 1.28.9:

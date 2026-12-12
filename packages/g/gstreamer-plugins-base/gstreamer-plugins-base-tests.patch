@@ -1,0 +1,62 @@
+--- a/tests/check/meson.build
++++ b/tests/check/meson.build
+@@ -121,15 +121,24 @@
+ endif
+ 
+ fsmod = import('fs')
++install_tests_libexecdir = get_option('libexecdir')
++if not fsmod.is_absolute(install_tests_libexecdir)
++  install_tests_libexecdir = join_paths(get_option('prefix'), install_tests_libexecdir)
++endif
++install_tests_dir = join_paths(install_tests_libexecdir, 'gstreamer-plugins-base-tests')
+ test_defines = [
+   '-UG_DISABLE_ASSERT',
+   '-UG_DISABLE_CAST_CHECKS',
+   '-DGST_CHECK_TEST_ENVIRONMENT_BEACON="GST_PLUGIN_LOADING_WHITELIST"',
+-  '-DGST_TEST_FILES_PATH="' + fsmod.as_posix(meson.current_source_dir()) + '/../files"',
+-  '-DGST_TEST_FILE="' + fsmod.as_posix(meson.current_source_dir()) + '/../files/partialframe.mjpeg"', # for libs/discoverer
++  '-DGST_TEST_FILES_PATH="' + join_paths(install_tests_dir, 'data', 'files') + '"',
++  '-DGST_TEST_FILE="' + join_paths(install_tests_dir, 'data', 'files', 'partialframe.mjpeg') + '"', # for libs/discoverer
+   '-DGST_USE_UNSTABLE_API',
+ ]
+ 
++install_subdir('../files', install_dir : join_paths(install_tests_dir, 'data'))
++install_data('../../gst-libs/gst/tag/license-translations.dict',
++  install_dir : join_paths(install_tests_dir, 'data'))
++
+ if build_gstgl
+   test_defines += ['-DTEST_GST_GL_ABI_CHECK']
+ endif
+@@ -158,6 +167,8 @@
+       c_args : ['-DHAVE_CONFIG_H=1' ] + test_defines,
+       cpp_args : gst_plugins_base_args,
+       dependencies : [libm] + test_deps + extra_deps,
++      install : true,
++      install_dir : join_paths(install_tests_dir, 'bin'),
+     )
+ 
+     env = environment()
+@@ -180,7 +191,10 @@
+   exe = executable(vscale_test_name, join_paths('elements', 'videoscale.c'),
+       include_directories : [configinc],
+       c_args : ['-DHAVE_CONFIG_H=1', '-DVSCALE_TEST_GROUP=@0@'.format(group) ] + test_defines,
+-      dependencies : [libm] + test_deps + extra_deps)
++      dependencies : [libm] + test_deps + extra_deps,
++      install : true,
++      install_dir : join_paths(install_tests_dir, 'bin'),
++    )
+ 
+   # TODO Use env.copy when it is in meson
+   env = environment()
+@@ -228,7 +242,10 @@
+       output: tcfilename,
+       input: torcfile,
+       command: [orcc, '--include', 'stdint.h', '--test', '-o', '@OUTPUT@', '@INPUT@'])
+-    test_exe = executable(tname, test_c, dependencies: [orc_dep, orc_test_dep])
++    test_exe = executable(tname, test_c, dependencies: [orc_dep, orc_test_dep],
++      install : true,
++      install_dir : join_paths(install_tests_dir, 'bin'),
++    )
+     test(tname, test_exe)
+   endforeach
+ endif

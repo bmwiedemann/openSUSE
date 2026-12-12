@@ -20,7 +20,7 @@
 %define gst_branch 1.0
 
 Name:           gstreamer-plugins-base
-Version:        1.28.9
+Version:        1.28.10
 Release:        0
 Summary:        GStreamer Streaming-Media Framework Plug-Ins
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -29,8 +29,11 @@ URL:            https://gstreamer.freedesktop.org
 Source0:        gstreamer-%{version}.tar.xz
 Source1:        gstreamer-plugins-base.appdata.xml
 Source2:        baselibs.conf
+Source3:        gstreamer-plugins-base-tests-run.sh
 Patch1:         add_wayland_dep_to_tests.patch
 Patch2:         MR-221-video-anc-add-two-new-CEA-608-caption-formats.patch
+# PATCH-FIX-OPENSUSE gstreamer-plugins-base-tests.patch -- Install the gst-check testsuite and point it at the installed test data
+Patch3:         gstreamer-plugins-base-tests.patch
 
 BuildRequires:  Mesa-libGLESv3-devel
 BuildRequires:  cdparanoia-devel
@@ -102,6 +105,17 @@ that operate on media data. Applications using this library can do
 anything media-related, from real-time sound processing to playing
 videos. Its plug-in-based architecture means that new data types or
 processing capabilities can be added simply by installing new plug-ins.
+
+%package tests
+Summary:        Upstream tests for GStreamer Plug-Ins Base
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       sed
+
+%description tests
+Upstream gst-check test suite for GStreamer Plug-Ins Base. Run
+%{_libexecdir}/gstreamer-plugins-base-tests/run to test the installed
+plugins and libraries.
 
 %package        extra
 Summary:        GStreamer-plugins-base extra plugins
@@ -506,6 +520,7 @@ export PYTHON=%{_bindir}/python3
 	-Ddoc=disabled \
 	-Dintrospection=enabled \
 	-Dorc=enabled \
+	-Dtests=enabled \
 	-Dexamples=disabled \
 	-Dtremor=disabled \
 	%{nil}
@@ -522,6 +537,24 @@ done
 
 %install
 %meson_install
+
+install -m 755 %{SOURCE3} %{buildroot}%{_libexecdir}/gstreamer-plugins-base-tests/run
+for t in libs_audio libs_video libs_rtp libs_discoverer elements_adder elements_appsrc pipelines_simple_launch_lines generic_states; do
+  test -x %{buildroot}%{_libexecdir}/gstreamer-plugins-base-tests/bin/$t || {
+    echo "gstreamer-plugins-base-tests: missing bin/$t" >&2; exit 1; }
+done
+# Fail loudly if upstream drops or renames test programs: the suite is
+# guarded by a minimum count derived from the meson tests=auto build.
+set -- %{buildroot}%{_libexecdir}/gstreamer-plugins-base-tests/bin/*
+[ "$#" -ge 109 ] || {
+  echo "gstreamer-plugins-base-tests: expected at least 109 test programs, found $#" >&2; exit 1; }
+test -f %{buildroot}%{_libexecdir}/gstreamer-plugins-base-tests/data/files/test.mp3 || {
+  echo "gstreamer-plugins-base-tests: missing data/files/test.mp3" >&2; exit 1; }
+test -f %{buildroot}%{_libexecdir}/gstreamer-plugins-base-tests/data/files/partialframe.mjpeg || {
+  echo "gstreamer-plugins-base-tests: missing data/files/partialframe.mjpeg" >&2; exit 1; }
+test -f %{buildroot}%{_libexecdir}/gstreamer-plugins-base-tests/data/license-translations.dict || {
+  echo "gstreamer-plugins-base-tests: missing data/license-translations.dict" >&2; exit 1; }
+
 if [ -f %{buildroot}%{_datadir}/appdata/gstreamer-plugins-base.appdata.xml ]; then
   echo "Please remove the added gstreamer-plugins-base.appdata.xml file from the sources - the tarball installs it"
   false
@@ -587,6 +620,10 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %{_libdir}/gstreamer-%{gst_branch}/libgstvorbis.so
 %{_libdir}/gstreamer-%{gst_branch}/libgstximagesink.so
 %{_libdir}/gstreamer-%{gst_branch}/libgstxvimagesink.so
+
+%files tests
+%license COPYING
+%{_libexecdir}/gstreamer-plugins-base-tests
 
 %files extra
 %{_libdir}/gstreamer-%{gst_branch}/libgstcdparanoia.so
