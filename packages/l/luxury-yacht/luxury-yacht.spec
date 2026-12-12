@@ -20,7 +20,7 @@
 # LTO objects do not carry.
 %define _lto_cflags %{nil}
 Name:           luxury-yacht
-Version:        2.12.1
+Version:        2.14.0
 Release:        0
 Summary:        Desktop application for managing Kubernetes clusters
 # Upstream ships the GPLv3 text in LICENSE without SPDX headers or an
@@ -38,7 +38,10 @@ Source10:       package-lock.json
 # OBS unpacks node_modules.obscpio into the Source10000+ tarballs listed here.
 Source11:       node_modules.spec.inc
 Source12:       package.json
+# AppStream metadata for software centers; upstream does not ship one yet
+Source13:       %{name}.metainfo.xml
 Source98:       prune-node-deps.sh
+BuildRequires:  AppStream
 BuildRequires:  ImageMagick
 BuildRequires:  desktop-file-utils
 BuildRequires:  golang(API) >= 1.27
@@ -121,9 +124,11 @@ done
 install -d %{buildroot}%{_datadir}/%{name}
 sed -e 's|__APP_IDENTIFIER__|app.luxury-yacht.desktop|' \
     build/linux/nfpm/install-rpm.json > %{buildroot}%{_datadir}/%{name}/install.json
+install -Dm0644 %{SOURCE13} %{buildroot}%{_datadir}/metainfo/%{name}.metainfo.xml
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
+appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/%{name}.metainfo.xml
 # Run the tests the way upstream CI does: without -trimpath, because several
 # tests locate source files through runtime.Caller, and without the
 # production tag. Upstream never has buildinfo/generated.json in its test runs
@@ -165,5 +170,6 @@ popd
 %{_datadir}/%{name}/
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
+%{_datadir}/metainfo/%{name}.metainfo.xml
 
 %changelog

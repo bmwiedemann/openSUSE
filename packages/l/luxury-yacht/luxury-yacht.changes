@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Fri Dec 11 15:25:42 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 2.14.0:
+  * Cost data for AWS, Azure and GCP clusters (configured in Settings ->
+    Cost Data; AWS and GCP keys are kept in the system credential store)
+  * New sidebar layout split into INSIGHTS, CLUSTER and NAMESPACES;
+    the whole sidebar scrolls now
+  * Cluster Overview: full-width utilization, events and pod status
+    cards, separate CPU, memory and workload graphs
+  * Scrollbars work at any zoom level
+- Update to version 2.13.0:
+  * Many new Attention findings (pod IP/volume setup failures, PVC lost,
+    certificate expiry, node pressure, unschedulable pods, and more)
+  * Restyled embedded pods table, no blur on modal dialogs
+- Add AppStream metainfo so software centers show the icon and
+  screenshots
+
+-------------------------------------------------------------------
 Sun Dec  6 10:07:06 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Update to version 2.12.1:
