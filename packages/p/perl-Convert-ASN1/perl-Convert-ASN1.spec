@@ -36,6 +36,8 @@ BuildRequires:  perl(Math::BigInt) >= 1.997
 BuildRequires:  perl(Test::More) >= 0.90
 BuildRequires:  perl(Time::Local) >= 1.27
 Requires:       perl(Time::Local) >= 1.27
+Provides:       perl(Convert::ASN1) = %{version}
+%undefine       __perllib_provides
 %{perl_requires}
 
 %description

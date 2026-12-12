@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 15:50:18 UTC 2026 - Tina Müller <tina.mueller@suse.com>
+
+- Fix Provides by overriding __perllib_provides. It needs to report the
+  normalized version 0.370.0 instead of 0.37
+
+-------------------------------------------------------------------
 Fri Nov 20 14:01:18 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.370.0 (0.37)

@@ -298,4 +298,13 @@
       configure(encode =&gt; { max_oid_arc_len =&gt; N }); 0 means no limit.</comment>
     <requestid>1400978</requestid>
   </revision>
+  <revision rev="36" vrev="2">
+    <srcmd5>e73cb86b1d524103a79211ed552f1b31</srcmd5>
+    <version>0.370.0</version>
+    <time>1797094524</time>
+    <user>dimstar_suse</user>
+    <comment>- Fix Provides by overriding __perllib_provides. It needs to report the
+  normalized version 0.370.0 instead of 0.37</comment>
+    <requestid>1405253</requestid>
+  </revision>
 </revisionlist>
