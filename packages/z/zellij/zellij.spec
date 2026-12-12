@@ -22,7 +22,7 @@
 
 %bcond_with     test
 Name:           zellij
-Version:        0.45.1
+Version:        0.46.1
 Release:        0
 Summary:        Terminal workspace with batteries included
 License:        MIT
@@ -109,7 +109,11 @@ install -Dm644 -T ./target/zellij.bash %{buildroot}%{_datadir}/bash-completion/c
 install -Dm644 -T ./target/zellij.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/zellij.fish
 install -Dm644 -T ./target/zellij.zsh %{buildroot}%{_datadir}/zsh/site-functions/_zellij
 install -Dm644 -T %{_builddir}/%{name}-%{version}/assets/logo.png %{buildroot}%{_datadir}/pixmaps/%{name}.png
-install -Dm644 -T %{_builddir}/%{name}-%{version}/assets/%{name}.desktop %{buildroot}%{_datadir}/applications/%{name}.desktop
+install -Dm644 -T %{_builddir}/%{name}-%{version}/assets/dev.zellij.Zellij.desktop %{buildroot}%{_datadir}/applications/dev.zellij.Zellij.desktop
+install -Dm644 -T %{_builddir}/%{name}-%{version}/assets/dev.zellij.Zellij.metainfo.xml %{buildroot}%{_datadir}/metainfo/dev.zellij.Zellij.metainfo.xml
+install -Dm644 -T %{_builddir}/%{name}-%{version}/zellij-utils/assets/icons/logo128.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/dev.zellij.Zellij.png
+install -Dm644 -T %{_builddir}/%{name}-%{version}/zellij-utils/assets/icons/logo256.png %{buildroot}%{_datadir}/icons/hicolor/256x256/apps/dev.zellij.Zellij.png
+install -Dm644 -T %{_builddir}/%{name}-%{version}/zellij-utils/assets/icons/logo512.png %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/dev.zellij.Zellij.png
 
 %{cargo_install} --features unstable
 
@@ -123,10 +127,13 @@ cp -av example/themes %{buildroot}%{_datadir}/%{name}
 
 %files
 %{_bindir}/zellij
+%{_bindir}/zellij-terminal
 %dir %{_datadir}/%{name}
 %{_datadir}/%{name}/themes
 %{_datadir}/pixmaps/*
 %{_datadir}/applications/*
+%{_datadir}/icons/*
+%{_datadir}/metainfo/*
 
 %license LICENSE.md
 %doc README.md docs/ARCHITECTURE.md docs/TERMINOLOGY.md docs/THIRD_PARTY_INSTALL.md
