@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Thu Dec 10 21:04:24 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update half to version 0.3.4.
+  0.3.4 [2026.12.10]
+  ------------------
+  * Fix a bug in the implementation of `decodeFloat` that would cause it to return
+    incorrect values on subnormal inputs.
+  * Fix a bug that would cause `s << 31` to trigger undefined behavior if `s` is
+    negative.
+  * Make `fromRational` round towards nearest even for `Half` values, mirroring
+    the behavior of `fromRational` for `Float` and `Double`.
+
+-------------------------------------------------------------------
 Thu Nov 19 20:53:25 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update build for ghc-rpm-macros >= 2.9.2.
