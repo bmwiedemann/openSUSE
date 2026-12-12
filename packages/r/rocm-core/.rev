@@ -41,4 +41,13 @@
 - Update to 7.0.1</comment>
     <requestid>1378483</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>981d61c763ea8632f57daa87fe86ba38</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094556</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14.1
+- Clean up preview conditionals</comment>
+    <requestid>1402797</requestid>
+  </revision>
 </revisionlist>
