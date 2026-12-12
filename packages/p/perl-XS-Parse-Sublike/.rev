@@ -72,4 +72,21 @@
              class_method_parse_post_blockstart() during parse time</comment>
     <requestid>1379460</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>5cdf960a2a09ce46fc3cbd650ea02369</srcmd5>
+    <version>0.430.0</version>
+    <time>1797094822</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 0.430.0 (0.43)
+   see /usr/share/doc/packages/perl-XS-Parse-Sublike/Changes
+  0.43    2026-12-09
+          [BUGFIXES]
+           * Permit variable attributes on declarations immediately following
+             signatured functions (RT183902)
+           * Don't attempt to `return EXPR` from a void function in shared .h
+             file as some C compilers don't like it (RT170768)
+           * Cast U32 variables to `(int)` when calling `croak()` with a `%u`
+             format, in case some C compilers get upset about sizes (RT150266)</comment>
+    <requestid>1405182</requestid>
+  </revision>
 </revisionlist>
