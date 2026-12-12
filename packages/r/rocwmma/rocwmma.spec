@@ -36,18 +36,10 @@
 #
 
 
-%bcond_with preview
-%if %{with preview}
 %global upstreamname rocwmma
 %global rocm_release 7.14
-%global rocm_patch 0
-%global pkg_src therock-%{rocm_release}
-%else
-# ROCm 7.2 is still in the old URL
-%global upstreamname rocWMMA
-%global rocm_release 7.2
-%global rocm_patch 0
-%endif
+%global rocm_patch 1
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -79,7 +71,7 @@
 %else
 %global build_test OFF
 # This is a header only
-%global debug_package %{nil}
+%{!?suse_version:%global debug_package %{nil}}
 %endif
 
 %bcond_with debug
@@ -103,27 +95,13 @@
 
 Name:           rocwmma%{pkg_suffix}
 Version:        %{rocm_version}
-%if %{with preview}
-Release:        0%{?dist}
-%else
-Release:        5%{?dist}
-%endif
+Release:        1%{?dist}
 
 Summary:        ROCm Matrix Multiple and Accumulate library
-%if %{with preview}
 URL:            https://github.com/ROCm/rocm-libraries
-%else
-URL:            https://github.com/ROCm/%{upstreamname}
-%endif
 License:        MIT
 
-%if %{with preview}
 Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{upstreamname}-%{version}.tar.gz
-%else
-Source0:        %{url}/archive/rocm-%{rocm_version}.tar.gz#/%{upstreamname}-%{rocm_version}.tar.gz
-# TBD: Needs to be rebased to rocm-libraries and upstreamed.
-Patch0:         0001-rocwmma-ninja-job-pools.patch
-%endif
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -144,8 +122,8 @@ BuildRequires:  rocm-runtime%{pkg_suffix}-devel
 
 %if %{with test}
 
+BuildRequires:  amdsmi%{pkg_suffix}-devel
 BuildRequires:  rocblas%{pkg_suffix}-devel
-BuildRequires:  rocm-smi%{pkg_suffix}-devel
 BuildRequires:  rocminfo%{pkg_suffix}
 
 %endif
@@ -169,6 +147,9 @@ to launch separate kernels.
 Summary:        Headers for %{name}
 Provides:       %{name}-static = %{version}-%{release}
 
+# the devel subpackage is only headers and cmake infra
+BuildArch:      noarch
+
 %description devel
 %{summary}
 
@@ -181,11 +162,7 @@ Summary:        Tests for %{name}
 %endif
 
 %prep
-%if %{with preview}
 %autosetup -p1 -n %{upstreamname}
-%else
-%autosetup -p1 -n %{upstreamname}-rocm-%{version}
-%endif
 
 # Remove parallel-jobs, it interfers with ninja jobs and attempts to reduce memory usage
 # https://github.com/ROCm/rocm-libraries/issues/4949
@@ -273,9 +250,7 @@ rm -f %{buildroot}%{pkg_prefix}/bin/rocwmma/*.cmake
 %{pkg_prefix}/bin/*_test
 %{pkg_prefix}/bin/*-validate
 %{pkg_prefix}/bin/rocwmma/
-%if %{with preview}
 %{pkg_prefix}/bin/*_tests
-%endif
 %endif
 
 %changelog
