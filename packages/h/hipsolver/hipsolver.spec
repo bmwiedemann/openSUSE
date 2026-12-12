@@ -41,17 +41,9 @@
 %global pkg_library_name %{upstreamname}
 %global pkg_library_version 1
 
-%bcond_with preview
-%if %{with preview}
 %global rocm_release 7.14
-%global rocm_patch 0
-%global pkg_src therock-%{rocm_release}
-%else
-%global upstreamname hipsolver
-%global rocm_release 7.2
-%global rocm_patch 0
-%global pkg_src rocm-%{rocm_release}.%{rocm_patch}
-%endif
+%global rocm_patch 1
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -106,11 +98,7 @@
 
 Name:           hipsolver%{pkg_suffix}
 Version:        %{rocm_version}
-%if %{with preview}
-Release:        0%{?dist}
-%else
-Release:        6%{?dist}
-%endif
+Release:        1%{?dist}
 Summary:        ROCm SOLVER marshaling library
 License:        MIT
 URL:            https://github.com/ROCm/rocm-libraries
@@ -153,7 +141,6 @@ BuildRequires:  lapack-static
 %endif
 %endif
 
-%if %{with preview}
 # needed for geev
 # https://www.netlib.org/lapack/explore-html/d4/d68/group__geev.html
 #
@@ -161,6 +148,10 @@ BuildRequires:  lapack-static
 # CMake Error at /usr/lib64/cmake/lapack-3.12.0/lapack-targets.cmake:102 (message):
 #  The imported target "blas" references the file
 #     "/usr/lib64/libblas.a"
+%if 0%{?suse_version}
+BuildRequires:  blas-devel-static
+BuildRequires:  lapack-devel-static
+%else
 BuildRequires:  blas-static
 BuildRequires:  lapack-static
 %endif
