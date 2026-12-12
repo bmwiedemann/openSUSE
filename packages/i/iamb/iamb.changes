@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 09:16:36 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add iamb-wl-clipboard-rs-type-inference.patch: Fix wl-clipboard-rs compilation with Rust 1.83+ never-type fallback.
+
+-------------------------------------------------------------------
 Thu Aug 22 19:39:31 UTC 2024 - Joshua Smith <smolsheep@opensuse.org>
 
 - Enable desktop feature to fix tests
@@ -183,7 +188,7 @@ Sat Jul 08 17:13:27 UTC 2023 - Joshua Smith <jsmithfpv@gmail.com>
   * Add manual pages
   Changes:
   * Show Git SHA information when printing version information
-   
+
   Fixes:
   * Tab completion panics for unrecognized commands
   * Fix error message for undefined download directory
