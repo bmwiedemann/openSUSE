@@ -114,7 +114,7 @@
 # via jaeger-client
 %global thrift_version                0.10
 # via jaeger-client
-%global tornado_version               6.6
+%global tornado_version               6.6.1
 %else
 # some version locks based on pyproject.toml
 %global automat_version               22.10.0
@@ -240,7 +240,7 @@
 %define         pkgname matrix-synapse
 %define         eggname matrix_synapse
 Name:           %{pkgname}
-Version:        1.166.0
+Version:        1.167.0
 Release:        0
 Summary:        Matrix protocol reference homeserver
 License:        AGPL-3.0-or-later
@@ -260,6 +260,7 @@ Source99:       series
 Patch0:         matrix-synapse-1.4.1-paths.patch
 Patch1:         0001-pyo3-Disable-abi3-feature.patch
 Patch2:         0002-Build-RustExtension-with-debug-symbols.patch
+Patch3:         bump-reqwest.patch
 # https://github.com/matrix-org/synapse/pull/10719
 # disable by marking as source until we get a decision upstream
 Source100:      10719-Fix-instert-of-duplicate-key-into-event_json.patch

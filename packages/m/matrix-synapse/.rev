@@ -2010,4 +2010,19 @@ Switch [Service] Type=notify</comment>
 - Update to 1.166.0</comment>
     <requestid>1400363</requestid>
   </revision>
+  <revision rev="180" vrev="1">
+    <srcmd5>81510f5fd05e34c2478cf6111af1c1be</srcmd5>
+    <version>1.167.0</version>
+    <time>1797094864</time>
+    <user>dimstar_suse</user>
+    <comment>Forwarded request #1405273 from darix
+
+- Bump reqwest to 0.13.5 to get support for SHA512 in certificate
+  signatures. Adds bump-reqwest.patch and regenerates the vendor
+  tarball with that bumped crate and its dependencies.
+  https://github.com/element-hq/synapse/issues/20622
+
+- Update to 1.167.0</comment>
+    <requestid>1405274</requestid>
+  </revision>
 </revisionlist>
