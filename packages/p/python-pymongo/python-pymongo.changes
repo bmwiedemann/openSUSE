@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Fri Dec 11 05:34:50 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 4.20.3:
+  * Raise TypeError for non-string filenames in GridFSBucket.delete_by_name
+    and GridFSBucket.rename_by_name (CVE-2026-149921, bsc#1294634)
+  * Raise TypeError for non-string filenames in GridFS.get_version and
+    GridFS.get_last_version
+  * Fix ignored MONGODB_LOG_MAX_DOCUMENT_LENGTH env var due to typo,
+    falling back to misspelled MONGOB_LOG_MAX_DOCUMENT_LENGTH if unset
+  * Fix out-of-bounds read in C BSON decoder when decoding truncated
+    array elements (CVE-2026-135898, bsc#1294635)
+  * Verify stapled OCSP response CertID matches peer certificate
+    (CVE-2026-135146, bsc#1292062)
+
+-------------------------------------------------------------------
 Tue Nov 24 00:25:37 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 4.20.1:
@@ -7,7 +22,7 @@ Tue Nov 24 00:25:37 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
   * Fix cancelled async commands missing a correlating CommandFailedEvent
     before CancelledError propagates
   * Sanitize parsing error messages (CVE-2026-129927, bsc#1291084)
-  * Improve credential validation
+  * Improve credential validation (CVE-2026-129926, bsc#1294637)
   * Report detected coding agents in client.env.agent handshake metadata
   * Remove beta PREFIXPREVIEW, SUFFIXPREVIEW, and SUBSTRINGPREVIEW query
     types in favor of PREFIX, SUFFIX, and SUBSTRING
@@ -49,6 +64,8 @@ Tue Nov 24 00:25:37 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
     overlaps the document terminator
   * Fix pure-Python decode_all() accepting trailing partial documents
     instead of raising InvalidBSON
+  * Bound BSON regex element scans in C decoder to remaining document
+    bytes (CVE-2026-106435, bsc#1294636)
 - Use -m build to build the module so we can clean up between builds.
 
 -------------------------------------------------------------------

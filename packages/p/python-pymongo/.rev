@@ -720,4 +720,23 @@
     subinterpreters (Python 3.14+)</comment>
     <requestid>1400073</requestid>
   </revision>
+  <revision rev="55" vrev="1">
+    <srcmd5>9dc92d3a105769ae140166bfc54ee1c6</srcmd5>
+    <version>4.20.3</version>
+    <time>1797094699</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 4.20.3:
+  * Raise TypeError for non-string filenames in GridFSBucket.delete_by_name
+    and GridFSBucket.rename_by_name (CVE-2026-149921, bsc#1294634)
+  * Raise TypeError for non-string filenames in GridFS.get_version and
+    GridFS.get_last_version
+  * Fix ignored MONGODB_LOG_MAX_DOCUMENT_LENGTH env var due to typo,
+    falling back to misspelled MONGOB_LOG_MAX_DOCUMENT_LENGTH if unset
+  * Fix out-of-bounds read in C BSON decoder when decoding truncated
+    array elements (CVE-2026-135898, bsc#1294635)
+  * Verify stapled OCSP response CertID matches peer certificate
+    (CVE-2026-135146, bsc#1292062)
+- Add other missing CVE and bug references.</comment>
+    <requestid>1405078</requestid>
+  </revision>
 </revisionlist>
