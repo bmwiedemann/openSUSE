@@ -16,19 +16,18 @@
 #
 
 
-%{!?make_build:%global make_build make %{?_smp_mflags}}
 %define libname libvisio-0_1-1
 %if 0%{?suse_version} < 1500 || 0%{?gcc_version} < 13
 %define with_gcc 13
 %endif
 Name:           libvisio
-Version:        0.1.11
+Version:        0.1.12
 Release:        0
 Summary:        Library for parsing the MS Visio file format structure
 License:        MPL-2.0
 Group:          Productivity/Publishing/Word
 URL:            https://www.freedesktop.org/wiki/Software/libvisio
-Source0:        http://dev-www.libreoffice.org/src/%{name}/%{name}-%{version}.tar.xz
+Source0:        https://dev-www.libreoffice.org/src/%{name}/%{name}-%{version}.tar.xz
 BuildRequires:  doxygen
 BuildRequires:  fdupes
 BuildRequires:  gcc%{?with_gcc}
@@ -74,9 +73,7 @@ This package contains the libvisio development files.
 %package devel-doc
 Summary:        Documentation for the libvisio API
 Group:          Documentation/HTML
-%if 0%{?suse_version} > 1200
 BuildArch:      noarch
-%endif
 
 %description devel-doc
 This package contains documentation for the libvisio API.
@@ -123,8 +120,7 @@ cp -p AUTHORS COPYING.* ChangeLog %{buildroot}%{_docdir}/%{name}-devel/
 export LANG=C.UTF-8
 %make_build check
 
-%post -n %{libname} -p /sbin/ldconfig
-%postun -n %{libname} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{libname}
 
 %files -n %{libname}
 %{_libdir}/*.so.*
@@ -142,7 +138,8 @@ export LANG=C.UTF-8
 %files tools
 %license COPYING.*
 %doc AUTHORS ChangeLog
-%{_bindir}/*
+%{_bindir}/vsd2*
+%{_bindir}/vss2*
 %{_mandir}/man1/*.1%{?ext_man}
 
 %changelog
