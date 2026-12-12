@@ -38,20 +38,11 @@
 
 %global upstreamname clr
 
-%bcond_with preview
-%if %{with preview}
 %global rocm_major 7
 %global rocm_minor 14
-%global rocm_patch 0
+%global rocm_patch 1
 %global rocm_release %{rocm_major}.%{rocm_minor}
-%global pkg_src therock-%{rocm_release}
-%else
-%global rocm_major 7
-%global rocm_minor 2
-%global rocm_patch 2
-%global rocm_release %{rocm_major}.%{rocm_minor}
-%global pkg_src rocm-%{rocm_release}.%{rocm_patch}
-%endif
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -129,11 +120,7 @@
 
 Name:           %{pkg_name}
 Version:        %{rocm_version}
-%if %{with preview}
 Release:        1%{?dist}
-%else
-Release:        3%{?dist}
-%endif
 Summary:        ROCm Compute Language Runtime
 License:        Apache-2.0 AND MIT AND MIT-Khronos-old
 # The main license is MIT
@@ -143,24 +130,14 @@ Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{up
 # TODO: it would be nice to separate this into its own package:
 Source1:        %{url}/releases/download/%{pkg_src}/hip.tar.gz#/hip-%{version}.tar.gz
 
-# a fix for building blender
+# Add long variants for __ffsll
 Patch1:         0001-rocclr-long-variants-for-__ffsll.patch
 
 #https://github.com/ROCm/clr/pull/97
 Patch2:         909fa3dcb644f7ca422ed1a980a54ac426d831b1.patch
 
-%if %{without preview}
-# std::filesystem is c++17 and that is too new for suse 15
-# https://github.com/ROCm/rocm-systems/issues/1947
-Patch3:         0001-rocclr-replace-std-filesystem-exists-with-access.patch
-%endif
-
 # Fix for reproducible builds
 Patch4:         reproducible.patch
-
-# Backport: https://github.com/ROCm/rocm-systems/pull/2451
-Patch5:         0001-SWDEV-568260-Make-PAL-SetMemAccess-identical-in-beha.patch
-Patch6:         0002-SWDEV-568260-Validate-sub-buffer-coverage-in-hipMemS.patch
 
 # Fix for newer GC:C
 Patch7:         0001-clr-remove-__noinline__-keyword.patch
@@ -180,6 +157,7 @@ BuildRequires:  hipcc%{pkg_suffix}
 BuildRequires:  libffi-devel
 BuildRequires:  libzstd-devel
 BuildRequires:  perl
+BuildRequires:  rocminfo%{pkg_suffix}
 
 %if 0%{?rhel}
 %if %{rhel} < 10
@@ -218,9 +196,7 @@ BuildRequires:  python3-cppheaderparser
 BuildRequires:  rocm-comgr%{pkg_suffix}-devel
 BuildRequires:  rocm-compilersupport%{pkg_suffix}-macros
 BuildRequires:  rocm-runtime%{pkg_suffix}-devel >= %{rocm_release}
-%if %{with preview}
 BuildRequires:  simde-devel
-%endif
 BuildRequires:  zlib-devel
 
 # ROCclr relies on some x86 intrinsics
@@ -333,6 +309,11 @@ This package contains documentation for the hip package
 sed -i '/INSTALL_RPATH/d' \
     opencl/tools/clinfo/CMakeLists.txt hipamd/CMakeLists.txt
 
+# Fix OpenCL install path.
+# Upstream installs it to %{_libdir}/opencl, but that's not in ldpath without
+# configuration. Just drop this subdir instead of adding an ldconfig file
+sed -i 's/\(AMDOCL_INSTALL_LIBDIR\) ${PROJECT_NAME}/\1 ""/' opencl/CMakeLists.txt
+
 # Upstream doesn't want OpenCL sonames because they don't guarantee API/ABI.
 # For Fedora, SOVERSION can be major.minor (i.e. rocm_release) as rocm patch
 # releases are very unlikely to break anything:
@@ -409,7 +390,7 @@ export PATH=%{rocmllvm_bindir}:$PATH
 %if %{with ocl}
 %if %{without compat}
 # Install OpenCL ICD configuration:
-install -D -m 644 opencl/config/amdocl64.icd \
+install -p -D -m 644 opencl/config/amdocl64.icd \
   %{buildroot}%{_sysconfdir}/OpenCL/vendors/amdocl64.icd
 %endif
 
@@ -432,17 +413,10 @@ chmod 755 %{buildroot}%{pkg_prefix}/%{pkg_libdir}/lib*.so*
 # Unnecessary file and is not FHS compliant:
 rm %{buildroot}%{pkg_prefix}/%{pkg_libdir}/.hipInfo
 
-%if %{without preview}
-# Windows files:
-rm %{buildroot}%{pkg_prefix}/bin/*.bat
-%endif
-
-%if %{with preview}
 # 7.13+ needs some help installing scripts
 mkdir -p %{buildroot}%{pkg_prefix}/bin
-install -m 755 hip/bin/hipcc_cmake_linker_helper %{buildroot}%{pkg_prefix}/bin/
-install -m 755 hip/bin/hipdemangleatp            %{buildroot}%{pkg_prefix}/bin/
-%endif
+install -p -m 755 hip/bin/hipcc_cmake_linker_helper %{buildroot}%{pkg_prefix}/bin/
+install -p -m 755 hip/bin/hipdemangleatp            %{buildroot}%{pkg_prefix}/bin/
 
 rm -f %{buildroot}%{pkg_prefix}/share/doc/packages/rocclr*/LICENSE.md
 rm -f %{buildroot}%{pkg_prefix}/share/doc/opencl*/LICENSE.md
@@ -459,19 +433,11 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/hip/LICENSE.md
 %license opencl/LICENSE.md
 %config(noreplace) %{_sysconfdir}/OpenCL/vendors/amdocl64.icd
 %endif
-%if %{with preview}
-%{pkg_prefix}/%{pkg_libdir}/opencl/libamdocl64.so.%{rocm_major}{,.*}
-%else
 %{pkg_prefix}/%{pkg_libdir}/libamdocl64.so.%{rocm_major}{,.*}
-%endif
 %{pkg_prefix}/%{pkg_libdir}/libcltrace.so.%{rocm_major}{,.*}
 
 %files -n rocm-opencl%{pkg_suffix}-devel
-%if %{with preview}
-%{pkg_prefix}/%{pkg_libdir}/opencl/libamdocl64.so
-%else
 %{pkg_prefix}/%{pkg_libdir}/libamdocl64.so
-%endif
 %{pkg_prefix}/%{pkg_libdir}/libcltrace.so
 %{pkg_prefix}/include/%{name}
 
@@ -486,9 +452,7 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/hip/LICENSE.md
 %{pkg_prefix}/%{pkg_libdir}/libhiprtc.so.%{rocm_major}{,.*}
 %{pkg_prefix}/%{pkg_libdir}/libhiprtc-builtins.so.%{rocm_major}{,.*}
 %{pkg_prefix}/share/hip
-%if %{with preview}
 %{pkg_prefix}/bin/hrr-playback
-%endif
 
 %files -n rocm-hip%{pkg_suffix}-devel
 %{pkg_prefix}/%{pkg_libdir}/libamdhip64.so
@@ -498,9 +462,6 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/hip/LICENSE.md
 %{pkg_prefix}/include/hip
 %if %{with cppheaderparser}
 %{pkg_prefix}/include/hip_prof_str.h
-%endif
-%if %{without preview}
-%{pkg_prefix}/bin/roc-*
 %endif
 %{pkg_prefix}/bin/hipcc_cmake_linker_helper
 %{pkg_prefix}/bin/hipdemangleatp

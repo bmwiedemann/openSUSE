@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Nov 12 02:22:11 UTC 2026 - Newton <alexjnewt@gmail.com>
+
+- Drop 7.14.1
+- Drop 7.2 specific patches:
+  0001-rocclr-replace-std-filesystem-exists-with-access.patch
+  0001-SWDEV-568260-Make-PAL-SetMemAccess-identical-in-beha.patch
+  0002-SWDEV-568260-Validate-sub-buffer-coverage-in-hipMemS.patch
+- Drop preview conditionals
+- Preserve timestamps in a few places
+- Small spec fixes
+
+-------------------------------------------------------------------
 Tue Oct 27 20:54:47 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
 
 - Cherrypick fix from newer release to fix reported bug

@@ -56,4 +56,19 @@
 - Add 0001-clr-remove-__noinline__-keyword.patch to fix on newer GCC</comment>
     <requestid>1393644</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>e81eeff5fa1ebc4c69b9f4c947b73a66</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094566</time>
+    <user>dimstar_suse</user>
+    <comment>- Drop 7.14.1
+- Drop 7.2 specific patches:
+  0001-rocclr-replace-std-filesystem-exists-with-access.patch
+  0001-SWDEV-568260-Make-PAL-SetMemAccess-identical-in-beha.patch
+  0002-SWDEV-568260-Validate-sub-buffer-coverage-in-hipMemS.patch
+- Drop preview conditionals
+- Preserve timestamps in a few places
+- Small spec fixes</comment>
+    <requestid>1402800</requestid>
+  </revision>
 </revisionlist>
