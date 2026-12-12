@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Thu Dec 10 17:51:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.63.0:
+  * Anthropic provider: default to Claude Sonnet 5.5 and omit
+    the description field for MCP tools that have none
+  * Preserve the reasoning item id in OpenAI Responses replays
+  * Hints: deliver subdirectory hints in tool results to
+    preserve the prompt cache; no ancestor hint reloads
+  * Prefer post-quantum key exchange with the rustls update;
+    smaller lean ACP binaries
+- Refresh the vendored dependencies (1106 crates vendored, 486
+  in the linked set; serde_json 1.0.154 -> 1.0.157,
+  rmcp 3.12.1 -> 3.13.0; ring left the linked graph);
+  re-derive the License tag from the new graph, unchanged
+- Re-strip the Windows-only prebuilt objects from the new
+  vendoring (aws-lc-sys prebuilt-nasm and ring pregenerated
+  objects, 43 files with their .cargo-checksum.json entries);
+  only test fixtures remain, still covered by the
+  Source-Binary-Exception lines
+
+-------------------------------------------------------------------
 Fri Dec  4 21:20:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.62.0:

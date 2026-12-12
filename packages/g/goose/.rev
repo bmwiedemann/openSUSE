@@ -309,4 +309,12 @@ all changelog gates clean.
     <comment>Update goose to 1.62.0: CLI/session/provider fixes, vendored refresh + Windows prebuilt re-strip.</comment>
     <requestid>1403185</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>99928496c4ef7eb334f1d2ab178180b4</srcmd5>
+    <version>1.63.0</version>
+    <time>1797094659</time>
+    <user>dimstar_suse</user>
+    <comment>Update goose to 1.63.0: provider and hints fixes, serde_json 1.0.157, ring dropped from linked graph.</comment>
+    <requestid>1405029</requestid>
+  </revision>
 </revisionlist>

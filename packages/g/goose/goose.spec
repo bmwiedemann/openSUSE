@@ -18,22 +18,22 @@
 
 %global goose_features aws-providers,otel,rustls-tls,system-keyring,disable-update
 Name:           goose
-Version:        1.62.0
+Version:        1.63.0
 Release:        0
 Summary:        Extensible open source AI agent that automates engineering tasks
 # Legal-Review-Notice: the tag below covers the whole linked set (the shipped
 # binary statically links its vendored Rust dependencies), derived as:
 # - "cargo tree --offline -p goose-cli -e normal --no-default-features
 #   --features %%{goose_features}" over the vendored tree (1106 crates vendored).
-# - Linked: 491 third-party crates plus the nine goose workspace crates (the
+# - Linked: 486 third-party crates plus the nine goose workspace crates (the
 #   code-mode, local-inference and cuda branches are not built).
 # - The cudaforge git dependency is unused (only the cuda branch needs it).
 # - Elections: Apache-2.0 where offered else MIT; no other "OR" adds an id:
 #   Unlicense/MIT x9 to MIT, adler2/ryu to Apache-2.0, LLVM-exception untaken.
 # - LGPL-3.0-or-later from ansi_colours (via bat); MPL-2.0 from option-ext;
 #   Unicode-3.0 from the ICU crates, unicode-ident and friends.
-# - CDLA-Permissive-2.0 from webpki-roots; ISC from rustls-webpki, untrusted,
-#   the aws-lc pair and ring ("Apache-2.0 AND ISC").
+# - CDLA-Permissive-2.0 from webpki-roots; ISC from rustls-webpki, untrusted
+#   and the aws-lc pair (ring is no longer linked at 1.63.0).
 # - BSD-3-Clause from ten: subtle, brotli, encoding_rs, matchit, the alloc pair,
 #   the zstd trio and aws-lc-sys (brotli-decompressor elects MIT instead).
 # - Zlib from foldhash and zlib-rs; MIT-0 from borrow-or-share; bzip2-1.0.6
