@@ -1,4 +1,37 @@
 -------------------------------------------------------------------
+Sat Dec 12 10:11:45 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.53.0:
+  This release introduces built-in image previews and inline
+  rendering capabilities, along with broader terminal protocol
+  support for pull and merge request avatar badges.
+  * Features
+    - In-App Image Previews: Added image preview support for .png,
+      .jpg, .jpeg, and .gif files from the Git Status and Commit
+      Files screens, including side-by-side before/after views for
+      modified images.
+    - Inline Image Rendering in Notes: Standalone local Markdown
+      image links now render inline within the Worktree Notes
+      viewer on supported terminals.
+    - Broader Avatar Badge Compatibility: Expanded PR and MR author
+      and reviewer avatar badges to work across terminals
+      supporting native graphics protocols (including Ghostty,
+      iTerm2, WezTerm, and Sixel-compatible terminals) in addition
+      to Kitty.
+  * Maintenance
+    - Refactored Zellij script execution and session attachment
+      into mockable functions to streamline testing.
+    - Resolved temporary directory symlinks during tests to prevent
+      path mismatch errors on macOS.
+    - Updated packaging and Homebrew cask definitions.
+  * Dependencies
+    - Updated charm.land/bubbletea/v2 to v2.3.0.
+    - Performed routine maintenance updates across terminal and
+      system libraries, including charm.land/bubbles,
+      charm.land/lipgloss, golang.org/x/sys, golang.org/x/term, and
+      golang.org/x/sync.
+
+-------------------------------------------------------------------
 Thu Oct 29 05:57:53 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.52.0:
