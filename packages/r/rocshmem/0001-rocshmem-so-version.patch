@@ -1,0 +1,25 @@
+From 4faf51f45e7b6f2f30dbafb5fd78110595880fda Mon Sep 17 00:00:00 2001
+From: Tom Rix <Tom.Rix@amd.com>
+Date: Mon, 30 Mar 2026 06:54:17 -0700
+Subject: [PATCH] rocshmem so version
+
+---
+ projects/rocshmem/CMakeLists.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/projects/rocshmem/CMakeLists.txt b/projects/rocshmem/CMakeLists.txt
+index 9dfa360a7fdc..05892625e28b 100644
+--- a/projects/rocshmem/CMakeLists.txt
++++ b/projects/rocshmem/CMakeLists.txt
+@@ -202,6 +202,8 @@ if (NOT BUILD_TESTS_ONLY)
+       $<INSTALL_INTERFACE:include>
+   )
+ 
++  set_target_properties(${PROJECT_NAME} PROPERTIES VERSION 1.0.0 SOVERSION 1)
++
+   target_link_libraries(
+     ${PROJECT_NAME}
+     PUBLIC
+-- 
+2.53.0
+

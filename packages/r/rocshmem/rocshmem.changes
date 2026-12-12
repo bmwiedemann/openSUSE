@@ -1,0 +1,16 @@
+-------------------------------------------------------------------
+Sat Dec  5 16:46:45 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Move rocshmem_info to the main package
+- Drop fedora-ism, like macros and changelogs
+
+-------------------------------------------------------------------
+Wed Jul 29 00:00:00 UTC 2026 - Tom Rix <Tom.Rix@amd.com>
+
+- Update to 7.14
+
+-------------------------------------------------------------------
+Mon Mar 30 00:00:00 UTC 2026 - Tom Rix <Tom.Rix@amd.com>
+
+- Initial package
+- Includes 0001-rocshmem-so-version.patch
