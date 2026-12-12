@@ -1,4 +1,37 @@
 -------------------------------------------------------------------
+Sat Dec 12 20:18:25 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 5.0.27:
+  * Sync cookie token with localStorage
+  * Refresh the auth cookie when a tab or window regains focus
+- update to 5.0.26:
+  * Add a new icon
+- update to 5.0.25:
+  * Make temporary volume cleanup reliable
+  * Update packages in package-locks.
+- update to 5.0.24:
+  * Allow deleting an empty assetstore whose backend is
+    unreachable
+  * Make the mount and client disk cache directories private
+  * Report of storage usage by assetstore
+  * Encode the query when navigating to the search results page
+  * In tests, only keep one model singleton
+  * Remove the CHANGELOG
+  * Set SameSite=Lax on the girderToken cookie
+  * Port "Search here" from 3.x to master
+  * Add edit metadata permission flag
+- update to 5.0.23:
+  * Publish fontello properly
+  * Add the local_checkout plugin
+- update to 5.0.22:
+  * Serialize chunk writes to a filesystem assetstore temp file
+- update to 5.0.21:
+  * Fix circle-ci npm publish step
+  * Use per-type access levels when deleting via /resource
+  * Honor the HTTP Range header on item download
+  * Update packages
+
+-------------------------------------------------------------------
 Sun Oct 25 15:31:28 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 5.0.20:

@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-girder-client
-Version:        5.0.20
+Version:        5.0.27
 Release:        0
 Summary:        Python Girder client
 License:        Apache-2.0
