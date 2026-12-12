@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 10 07:26:53 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update pandoc-lua-engine to version 0.5.4.3 revision 1.
+  Upstream has revised the Cabal build instructions on Hackage.
+
+-------------------------------------------------------------------
 Mon Nov 30 18:15:36 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update list of configured Cabal flags.
