@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Fri Dec 11 11:18:40 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2.7.1
+  * Fix syntax warnings when loading with primgrp 5.0.0, which
+    removed functions that unreachable code in grpconst still
+    referred to.
+  * Print the progress of the fallback for irreducible subgroups of
+    `GL(n,p)` not covered by irredsol only at `InfoGrpCon` level 4,
+    instead of always.
+  * Fix the factor that `UpwardsExtensionsNoCentre` reports at
+    `InfoGrpCon` level 3.
+  * Test `ConstructAllGroups` against the SmallGroups library for
+    orders up to 511.
+
+-------------------------------------------------------------------
 Sat Aug 15 01:40:41 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.7.0

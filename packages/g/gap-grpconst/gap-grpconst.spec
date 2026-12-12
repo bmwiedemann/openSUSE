@@ -17,7 +17,7 @@
 
 
 Name:           gap-grpconst
-Version:        2.7.0
+Version:        2.7.1
 Release:        0
 Summary:        GAP: Group construction of a given order
 License:        GPL-2.0-only
