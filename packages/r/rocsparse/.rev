@@ -17,4 +17,13 @@
 - Fix provides</comment>
     <requestid>1386956</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>3f60a5f829cbf95ffbad49a8fcfbce3c</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094615</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14.1
+- Drop preview conditionals, minor cleanup/style</comment>
+    <requestid>1402820</requestid>
+  </revision>
 </revisionlist>

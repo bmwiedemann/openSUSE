@@ -41,16 +41,9 @@
 %global pkg_library_name %{upstreamname}
 %global pkg_library_version 1
 
-%bcond_with preview
-%if %{with preview}
 %global rocm_release 7.14
-%global rocm_patch 0
-%global pkg_src therock-%{rocm_release}
-%else
-%global rocm_release 7.2
-%global rocm_patch 0
-%global pkg_src rocm-%{rocm_release}.%{rocm_patch}
-%endif
+%global rocm_patch 1
+%global pkg_src therock-%{rocm_release}.%{rocm_patch}
 
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -59,13 +52,11 @@
 %global pkg_libdir lib
 %global pkg_prefix %{_prefix}/lib64/rocm/rocm-%{rocm_release}
 %global pkg_suffix %{rocm_release}
-%global pkg_module rocm%{pkg_suffix}
 %global skip_install_rpath OFF
 %else
 %global pkg_libdir %{_lib}
 %global pkg_prefix %{_prefix}
 %global pkg_suffix %{nil}
-%global pkg_module default
 %global skip_install_rpath ON
 %endif
 
@@ -155,15 +146,10 @@
   -DBUILD_FORTRAN_CLIENTS=OFF
 
 %global gpu_list %{rocm_gpu_list_default}
-%global _gpu_list gfx1100
 
 Name:           rocsparse%{pkg_suffix}
 Version:        %{rocm_version}
-%if %{with preview}
-Release:        0%{?dist}
-%else
-Release:        6%{?dist}
-%endif
+Release:        1%{?dist}
 Summary:        SPARSE implementation for ROCm
 License:        MIT
 URL:            https://github.com/ROCm/rocm-libraries
@@ -283,7 +269,7 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/rocsparse/LICENSE.md
 
 %if %{with test}
 mkdir -p %{buildroot}/%{pkg_prefix}/share/rocsparse/matrices
-install -pm 644 %{_builddir}/rocsparse-test-matrices/* %{buildroot}/%{pkg_prefix}/share/rocsparse/matrices
+install -p -m 644 %{_builddir}/rocsparse-test-matrices/* %{buildroot}/%{pkg_prefix}/share/rocsparse/matrices
 %endif
 
 %if %{with compat}
