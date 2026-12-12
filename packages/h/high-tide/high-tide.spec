@@ -18,7 +18,7 @@
 
 %define appid io.github.nokse22.high-tide
 Name:           high-tide
-Version:        1.15.0
+Version:        1.16.0
 Release:        0
 Summary:        Libadwaita client for the TIDAL music streaming service
 License:        GPL-3.0-or-later
@@ -34,10 +34,17 @@ BuildRequires:  meson >= 0.62.0
 BuildRequires:  pkgconfig
 BuildRequires:  python3-gobject
 BuildRequires:  python3-pypresence
-BuildRequires:  python3-tidalapi
+BuildRequires:  python3-requests
+BuildRequires:  python3-tidalapi >= 0.9.0
 # blueprint-compiler checks the UI files against these typelibs
 BuildRequires:  typelib(Adw) = 1
 BuildRequires:  typelib(Gtk) = 4.0
+# for the test suite, which imports the app modules
+BuildRequires:  typelib(Gst) = 1.0
+BuildRequires:  typelib(GstController) = 1.0
+BuildRequires:  typelib(GstPbutils) = 1.0
+BuildRequires:  typelib(Secret) = 1
+BuildRequires:  typelib(Xdp) = 1.0
 BuildRequires:  pkgconfig(gio-2.0)
 Requires:       gstreamer-plugins-base
 Requires:       gstreamer-plugins-good
@@ -45,10 +52,11 @@ Requires:       python3-gobject
 Requires:       python3-pypresence
 Requires:       python3-requests
 Requires:       python3-segno
-Requires:       python3-tidalapi
+Requires:       python3-tidalapi >= 0.9.0
 Requires:       typelib(Adw) = 1
 Requires:       typelib(Graphene) = 1.0
 Requires:       typelib(Gst) = 1.0
+Requires:       typelib(GstController) = 1.0
 Requires:       typelib(GstPbutils) = 1.0
 Requires:       typelib(Gtk) = 4.0
 Requires:       typelib(Secret) = 1
@@ -88,6 +96,15 @@ rm %{buildroot}%{_datadir}/%{name}/high_tide/meson.build \
 
 %check
 %meson_test
+# Upstream tests load the app from its install location; no window,
+# network or real keyring is used (see tests/support.py).
+# test_keyring is skipped: outside Flatpak the app always unlocks the
+# keyring through a running Secret Service (org.freedesktop.secrets),
+# which the build root does not have
+export HIGH_TIDE_PACKAGE=%{buildroot}%{_datadir}/%{name}
+pushd tests
+python3 -m unittest -v $(ls test_*.py | grep -v '^test_keyring.py$' | sed 's/\.py$//')
+popd
 appstreamcli validate --no-net %{buildroot}%{_datadir}/appdata/%{appid}.appdata.xml
 
 %files
