@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec  8 13:26:59 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to version 1.3.6:
+  * Implement #pragma once.
+  * Concatenate adjacent string literals in lexer mode.
+  * Emit cpp directives as DIRECTIVE tokens in lexer mode.
+  * Define __STDC_HOSTED__.
+  * Generate man page from asciidoc source.
+  * Add test suite.
+- Add BuildRequires asciidoc for man page generation.
+- Run test suite in %check.
+- Correct Summary of libucpp13 subpackage.
+
+-------------------------------------------------------------------
 Sun Jul 29 11:59:44 UTC 2018 - jengelh@inai.de
 
 - Compact description and ensure neutrality.

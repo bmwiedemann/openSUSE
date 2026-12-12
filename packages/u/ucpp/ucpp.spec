@@ -1,7 +1,7 @@
 #
 # spec file for package ucpp
 #
-# Copyright (c) 2018 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -12,19 +12,20 @@
 # license that conforms to the Open Source Definition (Version 1.9)
 # published by the Open Source Initiative.
 
-# Please submit bugfixes or comments via http://bugs.opensuse.org/
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
 
 %define libname libucpp13
 Name:           ucpp
-Version:        1.3.5
+Version:        1.3.6
 Release:        0
 Summary:        A preprocessor compliant to C99
 License:        BSD-3-Clause
 Group:          Development/Tools/Building
 URL:            https://gitlab.com/scarabeusiv/ucpp/
 Source:         https://gitlab.com/scarabeusiv/%{name}/-/archive/%{version}/%{name}-%{version}.tar.bz2
+BuildRequires:  asciidoc
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
@@ -43,7 +44,7 @@ to a file descriptor; if linked to some other code, the cpp() function
 must be called repeatedly, otherwise ucpp is a stand-alone binary.
 
 %package -n %{libname}
-Summary:        A Mixed Integer Linear Programming (MILP) Solver Library
+Summary:        Library for ucpp, a C99 preprocessor
 Group:          Development/Libraries/Other
 
 %description -n %{libname}
@@ -63,7 +64,7 @@ Requires:       %{libname} = %{version}
 Includes and definitions for developing with the ucpp library.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 autoreconf -fvi
@@ -71,17 +72,19 @@ autoreconf -fvi
     --disable-silent-rules \
     --disable-werror \
     --disable-static
-make %{?_smp_mflags} V=1
+%make_build
 
 %install
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
 
-%post -n %{libname} -p /sbin/ldconfig
-%postun -n %{libname} -p /sbin/ldconfig
+%check
+%make_build check
+
+%ldconfig_scriptlets -n %{libname}
 
 %files
-%{_bindir}/*
+%{_bindir}/%{name}
 %{_mandir}/man1/ucpp.1%{?ext_man}
 
 %files -n %{libname}
