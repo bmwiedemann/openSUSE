@@ -15,4 +15,13 @@
     <comment>- Fix provides</comment>
     <requestid>1386315</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>bbac314c2b46e2352f6ec22435165c48</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094605</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14.1
+- Drop preview conditionals</comment>
+    <requestid>1402816</requestid>
+  </revision>
 </revisionlist>
