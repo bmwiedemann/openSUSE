@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Thu Dec 10 15:25:05 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Add _constraints from rocblas to improve buildtime
+
+-------------------------------------------------------------------
+Sat Nov 14 15:53:06 UTC 2026 - Jeremy Newton <alexjnewt@gmail.com>
+
+- Update to 7.14.1
+- Drop preview conditionals
+- Replace preview still applicable patches:
+  0001-hipblaslt-preview-tensilelit-remove-yappi-dependency.patch
+  0001-hipblaslt-preview-tensilelit-use-nanobind-tarball.patch
+  to
+  0001-hipblaslt-tensilelite-remove-yappi-dependency.patch
+  0001-hipblaslt-tensilelite-use-nanobind-tarball.patch
+- Drop old preview patches, not needed:
+  0001-hipblaslt-preview-cmake-jobpools.patch
+  0001-hipblaslt-preview-find-origami-package.patch
+  0001-hipblaslt-preview-stinktofu.patch
+- Drop unneeded old patches:
+  0001-hipblaslt-find-origami-package.patch
+  0001-hipblaslt-cmake-compile-and-link-pools.patch
+
+
+-------------------------------------------------------------------
 Fri Oct 16 00:00:00 UTC 2026 - Jeremy Newton <alexjnewt@hotmail.com>
 
 - Fix provides

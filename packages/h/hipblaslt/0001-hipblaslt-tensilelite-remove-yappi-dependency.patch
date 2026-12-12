@@ -1,7 +1,7 @@
-From ecc1faa0def8d8a6a4b69ae9856e50b82ab03661 Mon Sep 17 00:00:00 2001
+From ef7578dda6f24b0c9ad2d7e4e5941358d0d248d8 Mon Sep 17 00:00:00 2001
 From: Tom Rix <Tom.Rix@amd.com>
-Date: Tue, 27 Jan 2026 10:50:13 -0800
-Subject: [PATCH] hipblaslt tensilelite remove yappi dependency
+Date: Mon, 27 Jul 2026 08:23:22 -0700
+Subject: [PATCH] hipblaslt preview tensilelit remove yappi dependency
 
 ---
  .../Tensile/TensileCreateLibrary/Run.py           | 15 ---------------
@@ -9,12 +9,12 @@ Subject: [PATCH] hipblaslt tensilelite remove yappi dependency
  2 files changed, 1 insertion(+), 16 deletions(-)
 
 diff --git a/projects/hipblaslt/tensilelite/Tensile/TensileCreateLibrary/Run.py b/projects/hipblaslt/tensilelite/Tensile/TensileCreateLibrary/Run.py
-index 22d19851a3fb..46da951d0fbc 100644
+index d6c844eaf030..17a0b603f2be 100644
 --- a/projects/hipblaslt/tensilelite/Tensile/TensileCreateLibrary/Run.py
 +++ b/projects/hipblaslt/tensilelite/Tensile/TensileCreateLibrary/Run.py
-@@ -232,12 +232,6 @@ def writeSolutionsAndKernels(
-     generateSourcesAndExit: bool=False,
+@@ -431,12 +431,6 @@ def writeSolutionsAndKernels(
      compress: bool=True,
+     removeTemporaries: bool=True,
  ):
 -    if globalParameters["PythonProfile"]:
 -        globalParameters["CpuThreads"] = 0
@@ -24,9 +24,9 @@ index 22d19851a3fb..46da951d0fbc 100644
 -
      codeObjectFiles = []
  
-     outputPath = Path(outputPath)
-@@ -304,15 +298,6 @@ def writeSolutionsAndKernels(
-     writeHelpers(outputPath, kernelHelperObjs, KERNEL_HELPER_FILENAME_CPP, KERNEL_HELPER_FILENAME_H)
+     with timing_context("python_kernel_setup"):
+@@ -516,15 +510,6 @@ def writeSolutionsAndKernels(
+         writeHelpers(outputPath, kernelHelperObjs, KERNEL_HELPER_FILENAME_CPP, KERNEL_HELPER_FILENAME_H)
      srcKernelFile = Path(outputPath) / "Kernels.cpp"
  
 -    if globalParameters["PythonProfile"]:
@@ -39,18 +39,21 @@ index 22d19851a3fb..46da951d0fbc 100644
 -                yappi.get_thread_stats().print_all(out=f)
 -
      if not generateSourcesAndExit:
-         codeObjectFiles += buildAssemblyCodeObjectFiles(
-             asmToolchain.linker,
+         with timing_context("python_kernel_build_co"):
+             codeObjectFiles += buildAssemblyCodeObjectFiles(
 diff --git a/projects/hipblaslt/tensilelite/requirements.txt b/projects/hipblaslt/tensilelite/requirements.txt
-index 60c4c1144537..e87db8445411 100644
+index 667e5e406578..98e53b545181 100644
 --- a/projects/hipblaslt/tensilelite/requirements.txt
 +++ b/projects/hipblaslt/tensilelite/requirements.txt
-@@ -7,4 +7,4 @@ joblib>=1.1.1; python_version < '3.8'
+@@ -5,7 +5,7 @@ joblib>=1.4.0
  simplejson
  ujson
  orjson
 -yappi
 +
+ tox
+ invoke
+ numpy
 -- 
-2.52.0
+2.54.0
 

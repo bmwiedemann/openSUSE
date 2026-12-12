@@ -15,4 +15,28 @@
     <comment>- Fix provides</comment>
     <requestid>1386316</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>292e5c47889b0b07f31d2c73b442e210</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094650</time>
+    <user>dimstar_suse</user>
+    <comment>- Add _constraints from rocblas to improve buildtime
+
+- Update to 7.14.1
+- Drop preview conditionals
+- Replace preview still applicable patches:
+  0001-hipblaslt-preview-tensilelit-remove-yappi-dependency.patch
+  0001-hipblaslt-preview-tensilelit-use-nanobind-tarball.patch
+  to
+  0001-hipblaslt-tensilelite-remove-yappi-dependency.patch
+  0001-hipblaslt-tensilelite-use-nanobind-tarball.patch
+- Drop old preview patches, not needed:
+  0001-hipblaslt-preview-cmake-jobpools.patch
+  0001-hipblaslt-preview-find-origami-package.patch
+  0001-hipblaslt-preview-stinktofu.patch
+- Drop unneeded old patches:
+  0001-hipblaslt-find-origami-package.patch
+  0001-hipblaslt-cmake-compile-and-link-pools.patch</comment>
+    <requestid>1404979</requestid>
+  </revision>
 </revisionlist>
