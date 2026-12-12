@@ -686,4 +686,12 @@ Thu May 29 20:49:46 UTC 2014 - hrvoje.senjan@gmail.com
     <comment>lowercase distinfo</comment>
     <requestid>1284342</requestid>
   </revision>
+  <revision rev="69" vrev="1">
+    <srcmd5>3bb4de190e02d6c46e84ec010a0c5164</srcmd5>
+    <version>5.15.11</version>
+    <time>1797094466</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1404199</requestid>
+  </revision>
 </revisionlist>

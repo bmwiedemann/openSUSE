@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Fri Dec  4 10:57:05 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Update to 5.15.11
+  * SIP v6.8.6 and PyQt5-sip v12.15 are now required for Python
+    3.13 support and for Linux on ARM.
+  * Removed the support for building using SIP v4.
+  * Bug fixes.
+- Rebase the dbus mainloop noarch wrapper patch, as upstream moved
+  configure.py into project.py.
+- Adjust the %doc file list for the upstream README.md rename.
+- Add python-qt5-python315.patch to build with Python 3.15.
+  PyWeakref_GetObject() was removed from the Python 3.15 headers
+  but is still part of the stable ABI.
+
+-------------------------------------------------------------------
 Mon Jun  9 19:13:51 UTC 2025 - Ben Greiner <code@bnavigator.de>
 
 - Allow lowercase distinfo due to new pyqt-builder following PEP 639

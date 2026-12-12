@@ -1,0 +1,29 @@
+From: Fedora Project
+Subject: [PATCH] Fix build with Python 3.15
+
+PyWeakref_GetObject() was removed from the Python 3.15 headers but is
+still exported by libpython for stable ABI compatibility. It is part of
+the Py_LIMITED_API 3.8 stable ABI that PyQt5 builds against, so declare
+it locally when building with Python 3.15.
+
+Backported from Fedora's python-qt5-python315.patch.
+---
+ qpy/QtCore/qpycore_pyqtslot.cpp | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+--- a/qpy/QtCore/qpycore_pyqtslot.cpp
++++ b/qpy/QtCore/qpycore_pyqtslot.cpp
+@@ -20,6 +20,13 @@
+ 
+ #include <Python.h>
+ 
++// PyWeakref_GetObject was removed from headers in Python 3.15 but remains in ABI
++#if PY_VERSION_HEX >= 0x030F0000
++extern "C" {
++PyAPI_FUNC(PyObject*) PyWeakref_GetObject(PyObject *ref);
++}
++#endif
++
+ #include "qpycore_chimera.h"
+ #include "qpycore_pyqtslot.h"
+ 

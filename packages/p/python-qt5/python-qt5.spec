@@ -30,7 +30,7 @@ ExclusiveArch:  do_not_build
 %define mname qt5
 %{?sle15_python_module_pythons}
 Name:           python-%{mname}
-Version:        5.15.10
+Version:        5.15.11
 Release:        0
 Summary:        Python bindings for Qt 5
 License:        SUSE-GPL-2.0-with-FLOSS-exception OR GPL-3.0-only OR NonFree
@@ -42,6 +42,8 @@ Source99:       python-qt5-rpmlintrc
 Patch0:         disable-rpaths.diff
 # PATCH-FIX-OPENSUSE - install binary dbus mainloop integration in arch dependent directory
 Patch1:         0001-Use-a-noarch-wrapper-for-dbus-mainloop-integration.patch
+# PATCH-FIX-OPENSUSE - PyWeakref_GetObject was removed from the Python 3.15 headers but is kept in the stable ABI
+Patch2:         python-qt5-python315.patch
 BuildRequires:  %{python_module dbus-python-devel}
 BuildRequires:  %{python_module devel}
 BuildRequires:  dbus-1-devel
@@ -76,9 +78,9 @@ BuildRequires:  pkgconfig(Qt5Quick3D)
 BuildRequires:  pkgconfig(Qt5RemoteObjects)
 %endif
 BuildRequires:  %{python_module pyqt-builder >= 1.14.1}
-BuildRequires:  %{python_module qt5-sip >= 12.13}
-BuildRequires:  %{python_module sip-devel >= 6.7.12}
-Requires:       python-qt5-sip >= 12.13
+BuildRequires:  %{python_module qt5-sip >= 12.15}
+BuildRequires:  %{python_module sip-devel >= 6.8.6}
+Requires:       python-qt5-sip >= 12.15
 Requires:       python-dbus-python >= %(rpm -q --whatprovides python-dbus-python --qf "%%{version}")
 Provides:       python-PyQt5 = %{version}-%{release}
 Suggests:       python-%{mname}-quick3d
@@ -293,7 +295,7 @@ fi
 
 %files %{python_files}
 %license LICENSE
-%doc README NEWS ChangeLog
+%doc README.md NEWS ChangeLog
 %{python_sitearch}/PyQt5/
 %{python_sitearch}/[Pp]y[Qq]t5-%{version}.dist-info/
 %exclude %pyqt5_sipdir
@@ -323,7 +325,7 @@ fi
 %files %{python_files doc}
 %license LICENSE
 %{_docdir}/%{python_prefix}-%{mname}
-%exclude %{_docdir}/%{python_prefix}-%{mname}/README
+%exclude %{_docdir}/%{python_prefix}-%{mname}/README.md
 %exclude %{_docdir}/%{python_prefix}-%{mname}/NEWS
 %exclude %{_docdir}/%{python_prefix}-%{mname}/ChangeLog
 
@@ -331,7 +333,7 @@ fi
 
 %files %{python_files quick3d}
 %license LICENSE
-%doc README
+%doc README.md
 %dir %{python_sitearch}/PyQt5
 %{python_sitearch}/PyQt5/QtQuick3D*
 %sip5_only %exclude %{python_sitearch}/PyQt5/QtCore*
@@ -345,7 +347,7 @@ fi
 
 %files %{python_files remoteobjects}
 %license LICENSE
-%doc README
+%doc README.md
 %dir %{python_sitearch}/PyQt5
 %{python_sitearch}/PyQt5/QtRemoteObjects*
 %exclude %{python_sitearch}/PyQt5/QtCore*
