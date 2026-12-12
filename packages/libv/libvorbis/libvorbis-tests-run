@@ -1,0 +1,43 @@
+#!/bin/sh
+# Run the installed libvorbis functional test against the installed library.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd) || exit 1
+libdir="@LIBDIR@"
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+cd "$work" || exit 1
+
+LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
+
+log="$work/test.log"
+"$here/bin/test" >"$log" 2>&1
+rc=$?
+
+pass=0
+fail=0
+while IFS= read -r line; do
+	case "$line" in
+		*": ok") pass=$((pass + 1)) ;;
+		*Error*) fail=$((fail + 1)) ;;
+	esac
+done <"$log"
+
+if [ "$rc" -ne 0 ]; then
+	if [ "$fail" -eq 0 ]; then
+		fail=1
+	fi
+	echo "test binary exited with status $rc"
+fi
+
+if [ "$fail" -gt 0 ]; then
+	echo "FAIL test"
+	while IFS= read -r line; do
+		printf '    %s\n' "$line"
+	done <"$log"
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=0"
+[ "$pass" -gt 0 ] && [ "$fail" -eq 0 ]

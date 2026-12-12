@@ -25,6 +25,7 @@ Group:          System/Libraries
 URL:            http://www.vorbis.com/
 Source:         https://downloads.xiph.org/releases/vorbis/%{name}-%{version}.tar.xz
 Source1:        https://downloads.xiph.org/releases/vorbis/libvorbis-%{version}.tar.xz.asc
+Source3:        libvorbis-tests-run
 Source10:       baselibs.conf
 Source99:       libvorbis.keyring
 Patch1:         libvorbis-lib64.dif
@@ -93,6 +94,15 @@ Requires:       libvorbisfile3 = %{version}
 This package contains all necessary include files and libraries needed
 to compile and develop applications that use libvorbis.
 
+%package tests
+Summary:        Upstream testsuite for libvorbis
+Requires:       coreutils
+
+%description tests
+Upstream functional test for libvorbis. It encodes and decodes test
+tones through the installed library. Run
+%{_libexecdir}/libvorbis-tests/run to validate the installed package.
+
 %prep
 %setup -q
 %patch -P 2
@@ -111,6 +121,9 @@ autoreconf -fiv
 	--disable-examples \
 	--disable-static
 %make_build
+# Build the upstream functional test (a check_PROGRAMS target) without
+# running it; %%check below still runs the whole suite unchanged.
+%make_build -C test test CFLAGS="%{optflags} -g0"
 
 %install
 %make_install
@@ -118,6 +131,14 @@ autoreconf -fiv
 rm -rf %{buildroot}%{_datadir}/doc/*
 # remove unneeded files
 find %{buildroot} -type f -name "*.la" -delete -print
+# Install the upstream functional test and the runner for libvorbis-tests.
+test -x test/.libs/test || { echo "test/.libs/test not built" >&2; exit 1; }
+install -d %{buildroot}%{_libexecdir}/libvorbis-tests/bin
+install -m 0755 test/.libs/test %{buildroot}%{_libexecdir}/libvorbis-tests/bin/test
+install -m 0755 %{SOURCE3} %{buildroot}%{_libexecdir}/libvorbis-tests/run
+grep -q '@LIBDIR@' %{buildroot}%{_libexecdir}/libvorbis-tests/run || { echo "@LIBDIR@ not in runner" >&2; exit 1; }
+sed -i 's|@LIBDIR@|%{_libdir}|g' %{buildroot}%{_libexecdir}/libvorbis-tests/run
+strip --strip-unneeded %{buildroot}%{_libexecdir}/libvorbis-tests/bin/test
 
 %check
 %make_build check
@@ -145,5 +166,8 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %{_includedir}/vorbis
 %{_libdir}/lib*.so
 %{_libdir}/pkgconfig/*.pc
+
+%files tests
+%{_libexecdir}/libvorbis-tests
 
 %changelog

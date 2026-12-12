@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 18:16:01 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the libvorbis-tests subpackage with the upstream functional
+  test. Run /usr/libexec/libvorbis-tests/run to encode and decode
+  test tones with the installed library.
+
+-------------------------------------------------------------------
 Fri Mar  1 10:25:24 UTC 2024 - pgajdos@suse.com
 
 - Use %patch -P N instead of deprecated %patchN.
