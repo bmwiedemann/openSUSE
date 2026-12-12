@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Fri Dec 11 05:52:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 3.6.6:
+  No CLI-related changes
+  * chore(deps): repin golang:1.27.5 to a digest that includes
+    linux/ppc64le (release-3.6) (#31638)
+  * chore(deps): update group golang to v1.27.5 (release-3.6)
+    (#31584)
+  * chore(deps): update dependency helm/helm to v4.3.3
+    (release-3.6) (#31526)
+
+-------------------------------------------------------------------
 Wed Dec 02 05:46:29 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 3.6.4:
