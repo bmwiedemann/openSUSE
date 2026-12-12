@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Thu Dec 10 20:29:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 5.7.4 (PyPI release 2026-12-10):
+  * TypeVar-annotated parameters (including in containers)
+    convert by their bound or constraints instead of raising
+  * *flags: bool reads each token as one value instead of
+    raising ZeroDivisionError
+  * Field-level Parameter metadata on NamedTuple fields is
+    honored; env vars for Path-subclass collections split
+    on os.pathsep like list[Path]
+  * Argument files with a UTF-8 BOM parse; non-UTF-8 files
+    report "Cannot read argument file"
+  * StdioPath("-").write_text() returns the character count;
+    a command colliding with a meta-app command raises
+    CommandCollisionError
+  * Shell completion: hidden positionals keep their slot;
+    fixed multi-token positionals take one slot per value;
+    special characters in choices complete verbatim
+  * Generated markdown docs escape choices, env vars and
+    defaults so they render literally
+
+-------------------------------------------------------------------
 Sun Dec  6 00:01:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 5.7.3 (PyPI release 2026-12-05):

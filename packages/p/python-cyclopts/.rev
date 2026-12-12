@@ -347,4 +347,12 @@ Single upstream bug fix; no dependency or packaging changes.
     <comment>Update python-cyclopts to 5.7.3: five bug fixes for int precision, Final, object params, config errors, alias handling.</comment>
     <requestid>1403458</requestid>
   </revision>
+  <revision rev="35" vrev="1">
+    <srcmd5>a429a612baf3ab4595990010c8fa508e</srcmd5>
+    <version>5.7.4</version>
+    <time>1797094663</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-cyclopts to 5.7.4: TypeVar bounds, NamedTuple metadata, completion fixes.</comment>
+    <requestid>1405035</requestid>
+  </revision>
 </revisionlist>
