@@ -23,14 +23,14 @@
 %endif
 
 Name:           python-kafka-python
-Version:        3.0.11
+Version:        3.0.13
 Release:        0
 Summary:        Pure Python client for Apache Kafka
 License:        Apache-2.0
 URL:            https://github.com/dpkp/kafka-python
 Source:         https://github.com/dpkp/kafka-python/archive/%version.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module setuptools}
+BuildRequires:  %{python_module setuptools >= 77.0}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros

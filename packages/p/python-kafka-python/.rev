@@ -217,4 +217,22 @@
     listener</comment>
     <requestid>1373030</requestid>
   </revision>
+  <revision rev="18" vrev="1">
+    <srcmd5>0c109c74fe9b2d21c446388f5b039195</srcmd5>
+    <version>3.0.13</version>
+    <time>1797111366</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 3.0.13:
+  * fix consumer stall after rebalance with paused partitions
+  * fix: transition idempotent producer to UNINITIALIZED in
+    `reset_producer_id`
+  * Fix StickyPartitionAssignor infinite loop with mixed
+    subscriptions
+  * ListOffsetsRequest default `replica_id=-1`
+  * Fix pending producer future get timeout fallthrough
+  * Fix producer flush hangs when undrained batches expire
+  * Import botocore and gssapi lazily in SASL mechanisms
+  * Replace deprecated datetime.utcnow() in AWS MSK IAM client</comment>
+    <requestid>1405556</requestid>
+  </revision>
 </revisionlist>

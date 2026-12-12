@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sat Dec 12 20:31:44 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 3.0.13:
+  * fix consumer stall after rebalance with paused partitions
+  * fix: transition idempotent producer to UNINITIALIZED in
+    `reset_producer_id`
+  * Fix StickyPartitionAssignor infinite loop with mixed
+    subscriptions
+  * ListOffsetsRequest default `replica_id=-1`
+  * Fix pending producer future get timeout fallthrough
+  * Fix producer flush hangs when undrained batches expire
+  * Import botocore and gssapi lazily in SASL mechanisms
+  * Replace deprecated datetime.utcnow() in AWS MSK IAM client
+
+-------------------------------------------------------------------
 Sat Aug 22 09:19:56 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 3.0.11:
