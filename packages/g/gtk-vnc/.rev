@@ -548,4 +548,17 @@ Consolidate licenses (forwarded request 160578 from babelworx)</comment>
   * Require the clientcert.pem and clientkey.pem to be loaded from the same</comment>
     <requestid>1396747</requestid>
   </revision>
+  <revision rev="64" vrev="1">
+    <srcmd5>f0cbb8a5818e4c3c8cb7a93a2a7af0fd</srcmd5>
+    <version>1.6.1</version>
+    <time>1797094411</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.6.1:
+  * Add bounds checking for xcursor, rich cursor and alpha cursor pixel
+    payloads. (boo#CVE-2026-142107, CVE-2026-142107)
+  * Limit accepted data size for extended clipboard to 256 KB, both compressed
+    &amp; uncompressed.
+  * Sanity check pixel format data</comment>
+    <requestid>1404652</requestid>
+  </revision>
 </revisionlist>

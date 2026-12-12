@@ -21,7 +21,7 @@
 %define _sonamepkg 2_0
 
 Name:           gtk-vnc
-Version:        1.6.0
+Version:        1.6.1
 Release:        0
 Summary:        A GTK widget for VNC clients
 License:        LGPL-2.1-only AND LGPL-2.1-or-later
