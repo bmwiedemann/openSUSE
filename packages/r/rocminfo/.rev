@@ -36,4 +36,13 @@
   Add: 0001-adjust-CMAKE_CXX_FLAGS.patch</comment>
     <requestid>1378491</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>b4df212941a18a2ccc648885bad88942</srcmd5>
+    <version>7.14.1</version>
+    <time>1797094562</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 7.14.1
+- Drop preview conditionals</comment>
+    <requestid>1402799</requestid>
+  </revision>
 </revisionlist>
