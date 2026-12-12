@@ -391,4 +391,12 @@ warnings, 0 badness; %check imports under python3.13 and python3.14.</comment>
 - co-staged with train SRs 1404499/1404533/1404535/1404551/1404521/1404954 in adi:12</comment>
     <requestid>1404998</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>be6490efa50ed469c05cf32623f458b8</srcmd5>
+    <version>1.61.19</version>
+    <time>1797094922</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-frontend-package to 1.61.19 (backport fixes on core/1.61)</comment>
+    <requestid>1405357</requestid>
+  </revision>
 </revisionlist>

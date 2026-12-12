@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Dec 12 07:03:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.61.19 (backport fixes on core/1.61):
+  * Litegraph: skip bypassed nodes with no inputs instead of
+    throwing at queue time
+  * Catalog ids for local ComfyUI run errors; frontend build
+    stamped on Desktop host events
+  * Agent: attach the workflow error report; record the status
+    and route of a rejected send; report root graph ids on an
+    unresolved widget owner
+  * Workflow: open the Bounding Boxes editor when the saved
+    value is not a list; clear unread V1 draft keys off cloud
+- Vendored DOMPurify unchanged at 3.4.17; setup.py
+  byte-identical, so still no RPM Requires
+
+-------------------------------------------------------------------
 Thu Dec 10 17:29:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.61.18 (backport fixes on core/1.61):
