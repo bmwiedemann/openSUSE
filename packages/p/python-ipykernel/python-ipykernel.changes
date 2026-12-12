@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 10 05:06:54 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Add patch support-python-315.patch:
+  * Allow the testsuite to pass on Python 3.15.
+
+-------------------------------------------------------------------
 Thu Nov 26 20:21:11 UTC 2026 - Ben Greiner <code@bnavigator.de>
 
 - Update to 7.4.0

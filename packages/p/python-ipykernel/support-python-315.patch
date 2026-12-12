@@ -1,0 +1,13 @@
+Index: ipykernel-7.4.0/pyproject.toml
+===================================================================
+--- ipykernel-7.4.0.orig/pyproject.toml
++++ ipykernel-7.4.0/pyproject.toml
+@@ -181,6 +181,8 @@ filterwarnings= [
+   # ignore deprecated non async during tests:
+   "always:For consistency across implementations, it is recommended that:PendingDeprecationWarning",
+ 
++  # Python 3.15 warns on pty.fork()/os.forkpty() when threads are active
++  "ignore:This process .* is multi-threaded, use of forkpty.*:DeprecationWarning:pty",
+ ]
+ 
+ [tool.coverage.report]

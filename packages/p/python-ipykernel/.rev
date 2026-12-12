@@ -681,4 +681,13 @@
   ## New features added</comment>
     <requestid>1400974</requestid>
   </revision>
+  <revision rev="58" vrev="2">
+    <srcmd5>60e345be9046c32b5b575f4824a6dc7f</srcmd5>
+    <version>7.4.0</version>
+    <time>1797094471</time>
+    <user>dimstar_suse</user>
+    <comment>- Add patch support-python-315.patch:
+  * Allow the testsuite to pass on Python 3.15.</comment>
+    <requestid>1404555</requestid>
+  </revision>
 </revisionlist>
