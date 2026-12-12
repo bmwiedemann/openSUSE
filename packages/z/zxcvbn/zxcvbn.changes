@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Fri Nov 27 13:07:38 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 2.7:
+  * ReduceTrie: sort nodes at one height by checksum to speed up
+    compile time.
+  * Fix static library retaining stale object code by using 'r'
+    instead of 'q' flag in ar.
+  * Refine function prototypes to ensure builds with strict
+    warning checks.
+  * Avoid shadowing local variables in dict-generate and zxcvbn.
+- Changes from version 2.6:
+  * Add install rules to makefile.
+  * Use const for WordEndBits and Formats arrays.
+  * Fix build with GCC 15 / C++23.
+  * Fix flaky parallel build in makefile.
+  * Replace std::basic_string<int> with std::vector<int>.
+  * Add CMake build support.
+- Drop zxcvbn-gcc15.patch: merged upstream.
+- Drop unused BuildRequires: cmake.
+- Do not strip library during install so debuginfo is retained.
+
+-------------------------------------------------------------------
 Wed Feb 12 09:09:35 UTC 2025 - pgajdos@suse.com
 
 - fix build with gcc15
