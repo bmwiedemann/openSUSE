@@ -62,4 +62,18 @@
             format.</comment>
     <requestid>1398402</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>83880cc84cec1e6a4f06019e654eed42</srcmd5>
+    <version>1.42.0</version>
+    <time>1797094823</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 1.42.0 (1.042)
+   see /usr/share/doc/packages/perl-Test-JSON-Schema-Acceptance/Changes
+  1.042     2026-12-08 22:01:51Z
+          - updated test suite:
+            https://github.com/json-schema-org/JSON-Schema-Test-Suite/compare/245a45abc90190c0bff04d97e6d2b541b4bb9f12...e2a68a15cd490750fd6b95e604e4054d7d978d1f
+          - test harness has been updated to support the new &quot;unify&quot; data format
+            in JSON-Schema-Test-Suite</comment>
+    <requestid>1405183</requestid>
+  </revision>
 </revisionlist>

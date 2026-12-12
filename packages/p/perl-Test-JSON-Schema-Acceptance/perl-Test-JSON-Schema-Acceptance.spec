@@ -18,10 +18,10 @@
 
 %define cpan_name Test-JSON-Schema-Acceptance
 Name:           perl-Test-JSON-Schema-Acceptance
-Version:        1.41.0
+Version:        1.42.0
 Release:        0
-# 1.041 -> normalize -> 1.41.0
-%define cpan_version 1.041
+# 1.042 -> normalize -> 1.42.0
+%define cpan_version 1.042
 License:        MIT
 Summary:        Acceptance testing for JSON-Schema based validators
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -44,7 +44,7 @@ BuildRequires:  perl(Test2::Suite) >= 0.000131
 BuildRequires:  perl(Test2::Todo)
 BuildRequires:  perl(Test2::Tools::Exception)
 BuildRequires:  perl(Test2::V0)
-BuildRequires:  perl(Test2::Warnings)
+BuildRequires:  perl(Test2::Warnings) >= 0.38
 BuildRequires:  perl(Test::Deep)
 BuildRequires:  perl(Test::File::ShareDir)
 BuildRequires:  perl(Test::Simple) >= 1.302176

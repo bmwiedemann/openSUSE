@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Wed Dec  9 19:05:40 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.42.0 (1.042)
+   see /usr/share/doc/packages/perl-Test-JSON-Schema-Acceptance/Changes
+
+  1.042     2026-12-08 22:01:51Z
+          - updated test suite:
+            https://github.com/json-schema-org/JSON-Schema-Test-Suite/compare/245a45abc90190c0bff04d97e6d2b541b4bb9f12...e2a68a15cd490750fd6b95e604e4054d7d978d1f
+          - test harness has been updated to support the new "unify" data format
+            in JSON-Schema-Test-Suite
+
+-------------------------------------------------------------------
 Tue Nov 10 13:33:56 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.41.0 (1.041)
