@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 12 11:41:41 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.31
+  * Fixed a rounding bug in the audio output TPDF dither algorithm
+    used when 16-bit audio output is selected (as per default).
+    Noise floor should now be optimal.
+
+-------------------------------------------------------------------
 Mon Nov 30 12:46:47 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2.30
