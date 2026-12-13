@@ -11109,7 +11109,6 @@ unsorted:
   - libLibreGraphAPI1 
   - libLimeSuite23_11-1 
   - libMIOpen1 
-  - libMIOpen1-devel 
   - libMagick++-7_Q16HDRI5 
   - libMagick++-7_Q16HDRI5-32bit 
   - libMagick++-devel 
@@ -19002,6 +19001,7 @@ unsorted:
   - minuet 
   - minuet-devel 
   - minuet-lang 
+  - miopen-devel 
   - mipv6d 
   - mir-demos 
   - mir-devel 
