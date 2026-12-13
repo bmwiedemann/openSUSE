@@ -3565,7 +3565,14 @@ unsorted:
   - dosemu 
   - dotconf-devel 
   - double-conversion-devel 
+  - dovecot 
+  - dovecot24 
+  - dovecot24-backend-mysql 
+  - dovecot24-backend-pgsql 
+  - dovecot24-backend-sqlite 
   - dovecot24-devel 
+  - dovecot24-fts 
+  - dovecot24-fts-flatcurve 
   - dovecot24-fts-solr 
   - doxx 
   - doxygen 
@@ -4353,6 +4360,7 @@ unsorted:
   - fifth-leg-font 
   - figlet 
   - file-devel 
+  - file-tests 
   - file-unpack 
   - fileb0x 
   - filelight 
@@ -4533,6 +4541,7 @@ unsorted:
   - fontconfig-devel 
   - fontconfig-devel-32bit 
   - fontconfig-doc 
+  - fontconfig-tests 
   - fontforge 
   - fontforge-devel 
   - fontforge-doc 
@@ -6676,6 +6685,9 @@ unsorted:
   - giflib-devel-32bit 
   - giflib-progs 
   - gifsicle 
+  - gimagereader-common 
+  - gimagereader-gtk 
+  - gimagereader-qt6 
   - gimp-devel 
   - gimp-extension-goat-excercises 
   - gimp-lang 
@@ -7749,6 +7761,7 @@ unsorted:
   - gstreamer-devel-32bit 
   - gstreamer-devtools 
   - gstreamer-devtools-devel 
+  - gstreamer-devtools-tests 
   - gstreamer-docs 
   - gstreamer-editing-services 
   - gstreamer-editing-services-devel 
@@ -7768,6 +7781,7 @@ unsorted:
   - gstreamer-plugins-base-devel 
   - gstreamer-plugins-base-devel-32bit 
   - gstreamer-plugins-base-extra 
+  - gstreamer-plugins-base-tests 
   - gstreamer-plugins-farstream 
   - gstreamer-plugins-good-32bit 
   - gstreamer-plugins-good-extra 
@@ -7944,6 +7958,7 @@ unsorted:
   - gtkspell-lang 
   - gtkspell3-devel 
   - gtkspell3-lang 
+  - gtkspellmm3-devel 
   - gtkwave 
   - gtkwave-doc 
   - gtkwave-examples 
@@ -11094,7 +11109,6 @@ unsorted:
   - libLibreGraphAPI1 
   - libLimeSuite23_11-1 
   - libMIOpen1 
-  - libMIOpen1-devel 
   - libMagick++-7_Q16HDRI5 
   - libMagick++-7_Q16HDRI5-32bit 
   - libMagick++-devel 
@@ -11839,6 +11853,7 @@ unsorted:
   - libamd_comgr3 
   - libamd_comgr3-devel 
   - libamd_smi26 
+  - libamdsminic26 
   - libaml1 
   - libancient2 
   - libangelscript2_38_0 
@@ -11988,6 +12003,7 @@ unsorted:
   - libavformat63 
   - libavfs1 
   - libavif-devel 
+  - libavif-tests 
   - libavif16-32bit 
   - libavrdude2 
   - libavresample4_0 
@@ -13623,6 +13639,7 @@ unsorted:
   - libgphoto2-devel-32bit 
   - libgphoto2-devel-doc 
   - libgphoto2-doc 
+  - libgphoto2-tests 
   - libgphoto2_port12-32bit 
   - libgpiod 
   - libgpiod-devel 
@@ -13728,6 +13745,7 @@ unsorted:
   - libgtksourceviewmm-4_0-0 
   - libgtkspell0 
   - libgtkspell3-3-0 
+  - libgtkspellmm-3_0-0 
   - libgtop 
   - libgtop-devel 
   - libgtop-doc 
@@ -14398,8 +14416,8 @@ unsorted:
   - liblttng-ust-python-agent1-32bit 
   - liblttng-ust1-32bit 
   - liblttoolbox3 
+  - liblua5_4-5 
   - liblua5_4-5-32bit 
-  - liblua5_5-5 
   - liblua5_5-5-32bit 
   - libluabind0_9_1 
   - libluajit-5_1-2-32bit 
@@ -14660,6 +14678,7 @@ unsorted:
   - libmodplug1 
   - libmodsecurity3 
   - libmodulemd-devel 
+  - libmodulemd-tests 
   - libmongoc2 
   - libmono-2_0-1 
   - libmono-2_0-devel 
@@ -15667,6 +15686,7 @@ unsorted:
   - libqtermwidget5-1 
   - libqtermwidget6-2 
   - libqtolm-devel 
+  - libqtspell-qt6-1 
   - libquadmath-devel 
   - libquadmath0-32bit 
   - libquadmath0-devel-gcc14 
@@ -15739,6 +15759,7 @@ unsorted:
   - librbl1 
   - librcc-devel 
   - librcc0 
+  - librccl1 
   - librcd-devel 
   - librcd0 
   - librdkafka-devel 
@@ -15960,6 +15981,7 @@ unsorted:
   - librocm-core1 
   - librocrand1 
   - librocsgraphtheory0 
+  - librocshmem1 
   - librocsolver0 
   - librocsparse1 
   - librrd8 
@@ -16519,6 +16541,7 @@ unsorted:
   - libthai-devel 
   - libthai0-32bit 
   - libtheora-devel 
+  - libtheora-tests 
   - libtheora1-32bit 
   - libtheoradec2-32bit 
   - libtheoraenc2-32bit 
@@ -16905,6 +16928,7 @@ unsorted:
   - libvorbis-devel 
   - libvorbis-devel-32bit 
   - libvorbis-doc 
+  - libvorbis-tests 
   - libvorbis0-32bit 
   - libvorbisenc2-32bit 
   - libvorbisfile3-32bit 
@@ -18235,6 +18259,7 @@ unsorted:
   - mac-robber 
   - macchanger 
   - macrofusion 
+  - madmail 
   - madplay 
   - madplay-lang 
   - maeparser-devel 
@@ -18976,6 +19001,7 @@ unsorted:
   - minuet 
   - minuet-devel 
   - minuet-lang 
+  - miopen-devel 
   - mipv6d 
   - mir-demos 
   - mir-devel 
@@ -18994,6 +19020,8 @@ unsorted:
   - mirrormagic 
   - mirrorsorcerer 
   - mistral-vibe 
+  - mitos 
+  - mitos-runtime 
   - mixxx 
   - mjpg-streamer 
   - mk-configure 
@@ -20871,6 +20899,7 @@ unsorted:
   - optiimage-lang 
   - optional-lite-devel 
   - optipng 
+  - opus-tests 
   - opus-tools 
   - opusfile-devel 
   - oqs-provider 
@@ -26127,6 +26156,7 @@ unsorted:
   - python313-imageio 
   - python313-imageio-ffmpeg 
   - python313-imagesize 
+  - python313-imap_tools 
   - python313-imbox 
   - python313-img2pdf 
   - python313-iminuit 
@@ -30263,6 +30293,7 @@ unsorted:
   - python314-imageio 
   - python314-imageio-ffmpeg 
   - python314-imagesize 
+  - python314-imap_tools 
   - python314-imbox 
   - python314-img2pdf 
   - python314-iminuit 
@@ -33267,6 +33298,7 @@ unsorted:
   - qtodotxt 
   - qtractor 
   - qtractor-doc-pdf 
+  - qtspell-qt6-devel 
   - qtxdg-tools 
   - quakespasm 
   - quazip-doc 
@@ -33379,6 +33411,8 @@ unsorted:
   - rbenv-zsh-completion 
   - rbutil 
   - rcc-runtime 
+  - rccl-data 
+  - rccl-devel 
   - rclone 
   - rclone-bash-completion 
   - rclone-zsh-completion 
@@ -33718,6 +33752,8 @@ unsorted:
   - rocs 
   - rocs-devel 
   - rocs-lang 
+  - rocshmem 
+  - rocshmem-devel 
   - rocsolver-devel 
   - rocsparse-devel 
   - rocthrust-devel 
@@ -35484,6 +35520,7 @@ unsorted:
   - tack 
   - tagbanwa-fonts 
   - taglib 
+  - taglib-tests 
   - tags 
   - tagsoup 
   - tagsoup-javadoc 
@@ -46542,6 +46579,7 @@ unsorted:
   - ulp-macros 
   - ultimatestunts 
   - ultimatestunts-data 
+  - umbriel 
   - umoci 
   - umockdev 
   - umockdev-devel 
@@ -47451,6 +47489,7 @@ unsorted:
   - xdg-desktop-portal-lxqt 
   - xdg-desktop-portal-pantheon 
   - xdg-desktop-portal-pantheon-lang 
+  - xdg-desktop-portal-umbriel 
   - xdg-desktop-portal-wlr 
   - xdg-terminal-exec 
   - xdg-utils-cxx-devel 
