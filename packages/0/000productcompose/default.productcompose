@@ -376,13 +376,6 @@ packagesets:
    - dolphin-part-lang # reason: dvd:patterns-kde-kde
    - dos2unix # reason: dvd:patterns-base-console
    - dosfstools # reason: dvd:grub2
-   - dovecot # reason: dvd:patterns-server-mail_server
-   - dovecot24 # reason: dvd:patterns-server-mail_server
-   - dovecot24-backend-mysql # reason: dvd:patterns-server-mail_server
-   - dovecot24-backend-pgsql # reason: dvd:patterns-server-mail_server
-   - dovecot24-backend-sqlite # reason: dvd:patterns-server-mail_server
-   - dovecot24-fts # reason: dvd:patterns-server-mail_server
-   - dovecot24-fts-flatcurve # reason: dvd:patterns-server-mail_server
    - dracut # reason: dvd:patterns-kde-kde
    - dracut-pcr-signature # reason: dvd:patterns-media-rest_cd_core
    - drkonqi6 # reason: dvd:patterns-kde-kde
@@ -1936,7 +1929,7 @@ packagesets:
    - libexslt0 # reason: dvd:openSUSE-release
    - libext2fs2 # reason: dvd:grub2
    - libexttextcat # reason: dvd:openSUSE-release
-   - libexttextcat-2_0-0 # reason: dvd:openSUSE-release
+   - libexttextcat-2_0-1 # reason: dvd:openSUSE-release
    - libf2fs11 # reason: dvd:patterns-media-rest_dvd
    - libfa1 # reason: dvd:patterns-gnome-gnome
    - libfaad2 # reason: dvd:patterns-gnome-gnome
@@ -2315,7 +2308,7 @@ packagesets:
    - libltdl7 # reason: dvd:openSUSE-release
    - liblttng-ust1 # reason: dvd:patterns-media-rest_dvd
    - liblua5_3-5 # reason: dvd:patterns-kde-kde
-   - liblua5_4-5 # reason: dvd:openSUSE-release
+   - liblua5_5-5 # reason: dvd:openSUSE-release
    - libluajit-5_1-2 # reason: dvd:patterns-gnome-gnome
    - liblunar-calendar-3_0-1 # reason: dvd:patterns-gnome-gnome
    - liblunar-date-3_0-1 # reason: dvd:patterns-gnome-gnome
@@ -2540,7 +2533,7 @@ packagesets:
    - libppd2 # reason: dvd:patterns-gnome-gnome
    - libppsdocument4_0-6 # reason: dvd:patterns-gnome-gnome
    - libppsview4_0-5 # reason: dvd:patterns-gnome-gnome
-   - libpq5 # reason: dvd:patterns-server-mail_server
+   - libpq5 # reason: dvd:postgresql
    - libproc2-1 # reason: dvd:patterns-gnome-gnome
    - libprotobuf-c1 # reason: dvd:patterns-gnome-gnome
    - libprotobuf-lite36_2_0 # reason: dvd:patterns-kde-kde
@@ -5557,7 +5550,7 @@ packagesets:
    - liblmdb-0_9_35 # reason: opensuse_microos:patterns-microos-alt_onlyDVD
    - libltdl7 # reason: opensuse_microos:patterns-microos-alt_onlyDVD
    - liblua5_3-5 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
-   - liblua5_4-5 # reason: opensuse_microos:patterns-base-hardware
+   - liblua5_5-5 # reason: opensuse_microos:patterns-base-hardware
    - liblvm2cmd2_03 # reason: opensuse_microos:patterns-microos-onlyDVD
    - liblz1 # reason: opensuse_microos:patterns-base-hardware
    - liblz4-1 # reason: opensuse_microos:patterns-containers-runtime_podman
@@ -6336,7 +6329,7 @@ packagesets:
    - libgmp10 # reason: opensuse_aeon:Aeon-release
    - libgpg-error0 # reason: opensuse_aeon:suse-module-tools-scriptlets
    - libjitterentropy3 # reason: opensuse_aeon:suse-module-tools-scriptlets
-   - liblua5_4-5 # reason: opensuse_aeon:suse-module-tools-scriptlets
+   - liblua5_5-5 # reason: opensuse_aeon:suse-module-tools-scriptlets
    - liblzma5 # reason: opensuse_aeon:suse-module-tools-scriptlets
    - libmount1 # reason: opensuse_aeon:suse-module-tools-scriptlets
    - libmpfr6 # reason: common_locks:kernel-default
@@ -7304,7 +7297,7 @@ packagesets:
    - liblmdb-0_9_35 # reason: opensuse_kalpa:patterns-kalpa-base
    - libltdl7 # reason: opensuse_kalpa:patterns-kalpa-base
    - liblua5_3-5 # reason: opensuse_kalpa:patterns-kalpa-base
-   - liblua5_4-5 # reason: opensuse_kalpa:patterns-kalpa-base
+   - liblua5_5-5 # reason: opensuse_kalpa:patterns-kalpa-base
    - liblvm2cmd2_03 # reason: opensuse_kalpa:patterns-kalpa-base
    - liblz1 # reason: opensuse_kalpa:patterns-kalpa-base
    - liblz4-1 # reason: opensuse_kalpa:patterns-kalpa-base
