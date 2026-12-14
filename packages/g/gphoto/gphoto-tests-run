@@ -1,0 +1,37 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/tmp}/gphoto-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+# The upstream harness keeps gphoto2 state in $HOME and writes next to its
+# data, so use a fresh home and a writable copy of data/ and staging/.  The
+# config directory must exist: libgphoto2 mishandles a missing one, the same
+# bug the spec works around with mkdir -p ~/.config in %prep.
+cp -a "$here/data" "$here/staging" "$work/"
+mkdir -p "$work/home/.config" "$work/home/.cache"
+
+log="$work/testsuite.log"
+( cd "$work" && HOME="$work/home" XDG_CONFIG_HOME="$work/home/.config" \
+  XDG_CACHE_HOME="$work/home/.cache" LANG=C LANGUAGE=C \
+  PROGRAM="__BINDIR__/gphoto2" srcdir="$work" \
+  timeout 300 bash "$here/testsuite" ) >"$log" 2>&1
+rc=$?
+
+total=$(grep -c '^\*\*\* Running ' "$log" 2>/dev/null || :)
+pass=$(grep -c '^Test .* PASSED$' "$log" 2>/dev/null || :)
+: "${total:=0}"
+: "${pass:=0}"
+fail=$((total - pass))
+if [ "$rc" -ne 0 ] && [ "$fail" -eq 0 ]; then
+    fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+    echo "FAIL gphoto2 testsuite (exit $rc)"
+    sed 's/^/    /' "$log"
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=0"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

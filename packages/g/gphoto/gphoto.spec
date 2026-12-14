@@ -32,6 +32,7 @@ Release:        0
 Source0:        https://downloads.sourceforge.net/project/gphoto/gphoto/%{version}/%{name}2-%{version}.tar.xz
 Source1:        https://downloads.sourceforge.net/project/gphoto/gphoto/%{version}/%{name}2-%{version}.tar.xz.asc
 Source2:        %name.keyring
+Source3:        gphoto-tests-run
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 
 %description
@@ -46,6 +47,24 @@ https://gphoto.sourceforge.io/proj/libgphoto2/support.php
 or by running
 
 gphoto2 --list-cameras
+
+%package tests
+Summary:        Upstream testsuite for gphoto
+Requires:       bash
+Requires:       coreutils
+Requires:       diffutils
+Requires:       gphoto = %{version}-%{release}
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+gPhoto (GNU Photo) is a command line tool for previewing, retrieving,
+and capturing images from a range of supported digital cameras to your
+local hard drive.
+
+This package contains the upstream command line testsuite, which drives
+the installed gphoto2 tool through the Directory Browse camera. Run
+%{_libexecdir}/gphoto-tests/run to test the installed package.
 
 %prep
 mkdir -p ~/.config
@@ -69,10 +88,31 @@ mkdir -p $RPM_BUILD_ROOT/%{_defaultdocdir}/%{name}
 mv $RPM_BUILD_ROOT/usr/share/doc/gphoto2/* $RPM_BUILD_ROOT/%{_defaultdocdir}/%{name}
 %find_lang %{name}2
 
+testsdir=%{buildroot}%{_libexecdir}/gphoto-tests
+install -d "$testsdir/data"
+install -d "$testsdir/staging/subdir1" "$testsdir/staging/subdir2"
+install -m 0755 tests/testsuite "$testsdir/testsuite"
+sed -i '1s|^#!/usr/bin/env bash$|#!/bin/bash|' "$testsdir/testsuite"
+grep -q '^#!/bin/bash$' "$testsdir/testsuite" || {
+	echo "unexpected testsuite interpreter in $testsdir/testsuite" >&2; exit 1; }
+install -m 0755 %{SOURCE3} "$testsdir/run"
+sed -i 's|__BINDIR__|%{_bindir}|' "$testsdir/run"
+if grep -q '__BINDIR__' "$testsdir/run"; then
+	echo "unsubstituted path placeholder in $testsdir/run" >&2
+	exit 1
+fi
+install -m 0644 tests/data/*.param tests/data/*.result "$testsdir/data/"
+install -m 0644 tests/staging/gphotobutton.jpg tests/staging/pop.wav \
+	tests/staging/smalllogo.png tests/staging/xexif.jpg "$testsdir/staging/"
+install -m 0644 tests/staging/subdir1/architecture.png "$testsdir/staging/subdir1/"
+
 %files -f %{name}2.lang
 %defattr(-,root,root)
 %{_defaultdocdir}/%{name}
 %{_prefix}/bin/gphoto2
 %{_mandir}/man1/gphoto2.1*
+
+%files tests
+%{_libexecdir}/gphoto-tests
 
 %changelog

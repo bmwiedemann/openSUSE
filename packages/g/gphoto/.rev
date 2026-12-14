@@ -491,4 +491,32 @@
 That allows gphoto to at least build for now (forwarded request 1366223 from dimstar)</comment>
     <requestid>1366233</requestid>
   </revision>
+  <revision rev="56" vrev="3">
+    <srcmd5>cb3a230a6b194a8814d48109b8332941</srcmd5>
+    <version>2.5.32</version>
+    <time>1797283229</time>
+    <user>anag_factory</user>
+    <comment>Add the gphoto-tests subpackage with the upstream gphoto2 command
+line testsuite. It runs the installed gphoto2 against the Directory
+Browse camera and covers file listing, download, upload, delete, EXIF,
+thumbnails, storage info and hook scripts. Run
+/usr/libexec/gphoto-tests/run to run it.
+
+The package depends on the matching gphoto release plus coreutils,
+diffutils, sed and bash, is noarch and opt-in, and leaves the main
+package unchanged. The same suite also runs in %check, but there it
+drives the build-tree binary; the subpackage lets QE and openQA run it
+against the installed binary and installed libgphoto2 in a clean root.
+
+gphoto-tests builds on every repository the devel project builds. The
+installed tests pass against the OBS-built binaries: 40 passed,
+0 failed, 0 skipped on Tumbleweed x86_64, 16.0 x86_64 and 16.1 x86_64.
+The other targets build only and were not run.
+
+Out of scope, the devel project does not build these:
+openSUSE_Slowroll/i586 (unresolvable), openSUSE_Factory/i586
+(unresolvable), 15.7/x86_64 (unresolvable) and
+openSUSE_Factory_ARM/armv7l (broken). (forwarded request 1405826 from bzoltan1)</comment>
+    <requestid>1405895</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 02:40:29 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the gphoto-tests subpackage with the upstream gphoto2
+  command line testsuite, run against the installed gphoto2.
+  Run /usr/libexec/gphoto-tests/run to test the installed tool.
+
+-------------------------------------------------------------------
 Thu Jul 16 16:11:26 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Workaround upstream libgphoto2 XDG settings directory creation
