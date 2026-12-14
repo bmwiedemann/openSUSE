@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sun Dec 13 03:29:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.0+git.20261207:
+  * Add missing TCP/IP socket API symbols as of Linux v7.4-rc5
+    (socket options, ancillary data, extended socket errors,
+    timestamping, message flags and ioctls)
+  * Add SIOCOUTQ and SIOCOUTQNSD symbols for send queue size checks
+  * Print mismatching cmsg data as numbers instead of strings
+  * Fix build with kernel headers older than Linux 5.1 via
+    SO_RCVTIMEO_NEW and SO_SNDTIMEO_NEW fallbacks; de-duplicate
+    the SIOCOUTQ entries and guard SIOCATMARK
+
+-------------------------------------------------------------------
 Sun Nov 29 12:09:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.0+git.20261118:

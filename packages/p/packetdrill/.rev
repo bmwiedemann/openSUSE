@@ -23,4 +23,12 @@
     <comment>Update packetdrill to 2.0+git.20261118: PSP key rotation, TSecr fix, ECN guards, new symbols.</comment>
     <requestid>1401459</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>ea0c3d934d191fd1cb2f0ff500d209c5</srcmd5>
+    <version>2.0+git.20261207</version>
+    <time>1797282858</time>
+    <user>anag_factory</user>
+    <comment>Snapshot refresh to upstream HEAD 953fe85.</comment>
+    <requestid>1405606</requestid>
+  </revision>
 </revisionlist>
