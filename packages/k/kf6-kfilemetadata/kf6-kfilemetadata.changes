@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:43 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * ecm_add_installed_library_check: test headers with Qt strict mode 6.12
+  * xml: rewrite extractSvgText not to be recursive
+  * Add explicit includes to public headers for compat. with QT_LEAN_HEADERS=2
+  * Clean forward and includes
+  * Remove unimplemented methods
+  * ossfuzz: Use our own ebook-tools
+  * ossfuzz: Use github mirror for ffmpeg
+  * [CsvExtractor] Support tabulator as field separator
+  * [CSV] Extend test coverage for semicolon field separator
+  * [CsvExtractor] Add extractor plugin for handling CSV data
+  * [CSV] Add helper functions for CSV data and corresponding tests
+  * [PlaintextExtractor] Get rid of temporary open result variable
+  * [PlaintextExtractor] Allow to reuse codec detection in other extractors
+  * Update version to 6.33.0
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:14 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
