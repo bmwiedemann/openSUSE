@@ -55,6 +55,6 @@ Manage lightweight VMs created from OCI images
 
 # We need to deal with the manpages manually
 install -d -m 0755 %{buildroot}%{_mandir}/man1
-find target/release/build/krunvm-*/out -name "*.1" -exec install -m 0644 {} %{buildroot}%{_mandir}/man1/ \;
+find target -name "krunvm*.1" -exec install -m 0644 {} %{buildroot}%{_mandir}/man1/ \;
 
 %changelog

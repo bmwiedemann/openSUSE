@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 10 13:20:48 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Use find to locate generated man pages in target directory to
+  adapt to Cargo build artifact directory layout changes.
+
+-------------------------------------------------------------------
 Sun Oct 25 16:23:50 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 0.2.7:
