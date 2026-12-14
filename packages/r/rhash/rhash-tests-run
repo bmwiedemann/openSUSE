@@ -1,0 +1,42 @@
+#!/bin/sh
+# Run the installed RHash functional test suite against the installed tools.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd) || exit 1
+rhash="@BINDIR@/rhash"
+work=$(mktemp -d "${TMPDIR:-/tmp}/rhash-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT
+trap 'exit 130' HUP INT TERM
+
+log="$work/test_rhash.log"
+( cd "$work" && LC_ALL=C sh "$here/test_rhash.sh" --full "$rhash" ) >"$log" 2>&1
+rc=$?
+
+# The upstream script prints one numbered line per test and appends "Ok" or
+# "Failed" to it. Count the top-level tests, not the sub-checks.
+tests=$(grep -cE '^ *[0-9]+[.] ' "$log" 2>/dev/null || true)
+failed=$(grep -E '^ *[0-9]+[.] ' "$log" 2>/dev/null | grep -c 'Failed' || true)
+pass=$((tests - failed))
+fail=$failed
+skip=0
+
+if [ "$fail" -gt 0 ]; then
+	grep -E '^ *[0-9]+[.] ' "$log" | grep 'Failed' | while IFS= read -r line; do
+		echo "FAIL ${line#*. }"
+	done
+fi
+# A crash or a fatal error before the tests reach the numbered output.
+if [ "$rc" -ne 0 ] && [ "$fail" -eq 0 ]; then
+	fail=1
+	echo "FAIL test_rhash.sh exited with status $rc"
+fi
+if [ "$pass" -eq 0 ] && [ "$fail" -eq 0 ]; then
+	fail=1
+	echo "FAIL no tests ran"
+fi
+if [ "$fail" -gt 0 ]; then
+	sed 's/^/    /' "$log"
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

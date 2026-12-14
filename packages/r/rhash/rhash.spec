@@ -26,6 +26,7 @@ Summary:        Recursive Hasher
 License:        0BSD
 URL:            https://github.com/rhash/RHash
 Source0:        https://github.com/rhash/RHash/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source1:        rhash-tests-run
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(openssl)
 
@@ -72,6 +73,20 @@ data for a long-term storing or transferring.
 
 This package includes LibRHash development files.
 
+%package tests
+Summary:        Upstream testsuite for RHash
+Requires:       %{name} = %{version}-%{release}
+Requires:       bash
+Requires:       coreutils
+Requires:       grep
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+Upstream functional tests for RHash. Install the rhash and rhash-tests
+packages and run %{_libexecdir}/rhash-tests/run to validate the installed
+tools.
+
 %lang_package
 
 %prep
@@ -100,6 +115,14 @@ sed -i "s|-fomit-frame-pointer|%{optflags}|g" configure
 %install
 %make_install install-lib-so-link install-lib-headers install-gmo
 %find_lang %{name} %{?no_lang_C}
+# Install the upstream functional testsuite for rhash-tests.
+t=%{buildroot}%{_libexecdir}/rhash-tests
+install -d "$t"
+install -m 0755 tests/test_rhash.sh "$t/"
+install -m 0644 tests/test1K.data "$t/"
+install -m 0755 %{SOURCE1} "$t/run"
+grep -q '^rhash="@BINDIR@/rhash"$' "$t/run" || { echo "@BINDIR@ not in run" >&2; exit 1; }
+sed -i 's|^rhash="@BINDIR@/rhash"$|rhash="%{_bindir}/rhash"|' "$t/run"
 
 %check
 %make_build test
@@ -147,5 +170,9 @@ sed -i "s|-fomit-frame-pointer|%{optflags}|g" configure
 %{_libdir}/librhash.so
 
 %files lang -f %{name}.lang
+
+%files tests
+%license COPYING
+%{_libexecdir}/rhash-tests
 
 %changelog
