@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 12 23:24:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 5.7.5 (PyPI release 2026-12-11):
+  * Name the file found in a parent directory in config sources
+    and error messages
+
+-------------------------------------------------------------------
 Thu Dec 10 20:29:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 5.7.4 (PyPI release 2026-12-10):

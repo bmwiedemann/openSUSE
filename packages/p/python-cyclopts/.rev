@@ -355,4 +355,12 @@ Single upstream bug fix; no dependency or packaging changes.
     <comment>Update python-cyclopts to 5.7.4: TypeVar bounds, NamedTuple metadata, completion fixes.</comment>
     <requestid>1405035</requestid>
   </revision>
+  <revision rev="36" vrev="1">
+    <srcmd5>64599e633929260fa55c0cb385d3991f</srcmd5>
+    <version>5.7.5</version>
+    <time>1797282812</time>
+    <user>anag_factory</user>
+    <comment>Update python-cyclopts to 5.7.5: name the file found in a parent directory in config sources and error messages.</comment>
+    <requestid>1405583</requestid>
+  </revision>
 </revisionlist>
