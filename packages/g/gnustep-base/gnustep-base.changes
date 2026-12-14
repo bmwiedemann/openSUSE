@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sun Dec 13 07:10:09 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Use a copy of gnustep for tests to not modify build results (boo#1227364)
+
+-------------------------------------------------------------------
 Wed Dec  2 19:59:31 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream unit tests with make check on Tumbleweed

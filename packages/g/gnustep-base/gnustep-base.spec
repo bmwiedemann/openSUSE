@@ -184,7 +184,9 @@ chmod 755 %{buildroot}%{profile_dir}/%{gs_userstart}
 # Tests read the built-in timezone data from the install tree.
 %if 0%{?suse_version} >= 1600
 %check
-export GNUSTEP_UNINSTALLED_LIBRARY_DIRECTORY="%{buildroot}%{_libdir}/GNUstep"
+rm -rf gslibrary
+cp -a %{buildroot}%{_libdir}/GNUstep gslibrary # use a copy to not modify the build result (boo#1227364)
+export GNUSTEP_UNINSTALLED_LIBRARY_DIRECTORY="$PWD/gslibrary"
 %make_build check
 %endif
 
