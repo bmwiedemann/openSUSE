@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 11 23:37:35 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.106.5
+  - tailscale status --json reports "LastProtocol":
+    "wg-v1-ts-pqh-v1" if the most recent connection to a peer used
+    ML-KEM-768 (Noise IKhfs), including after a session ends.
+  - An issue where a node could route traffic as a connector
+    without enforcing Tailnet Lock signing checks is resolved.
+
+-------------------------------------------------------------------
 Fri Dec  4 10:10:32 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 1.106.4

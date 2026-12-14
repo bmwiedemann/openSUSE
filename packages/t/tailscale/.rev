@@ -770,4 +770,17 @@
     Tailscale version was available is resolved. (forwarded request 1402990 from darix)</comment>
     <requestid>1403136</requestid>
   </revision>
+  <revision rev="65" vrev="1">
+    <srcmd5>a17e3296f2086a01cfdf8a7e064401ec</srcmd5>
+    <version>1.106.5</version>
+    <time>1797283025</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.106.5
+  - tailscale status --json reports &quot;LastProtocol&quot;:
+    &quot;wg-v1-ts-pqh-v1&quot; if the most recent connection to a peer used
+    ML-KEM-768 (Noise IKhfs), including after a session ends.
+  - An issue where a node could route traffic as a connector
+    without enforcing Tailnet Lock signing checks is resolved. (forwarded request 1405304 from darix)</comment>
+    <requestid>1405789</requestid>
+  </revision>
 </revisionlist>
