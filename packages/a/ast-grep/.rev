@@ -1556,4 +1556,41 @@
   * chore(deps): update rust crate napi-derive to v3.7.1 (#3088)</comment>
     <requestid>1398386</requestid>
   </revision>
+  <revision rev="84" vrev="1">
+    <srcmd5>dd295dafe90bc990cc229775b6be415b</srcmd5>
+    <version>0.51.4</version>
+    <time>1797283035</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.51.4:
+  * 0.51.4
+  * fix: fix unused deps linting
+  * 0.51.4 bump version
+  * fix(outline): list every name of a Go multi-name const, var and field (#3169)
+  * fix(config): export forwarded param captures to the declaring call (#3152)
+  * chore(deps): update rust crate tokio to v1.54.2 (#3166)
+  * fix(outline): keep Rust const and static visibility and mut (#3134)
+  * fix(cli): create nested snapshot directories on update (#3162)
+  * fix(config): lift node and event limits for rule files (#3165)
+  * chore(deps): update dependency dprint to v0.66.3 (#3154)
+  * chore(deps): update dependency @types/node to v26.6.12 (#3160)
+  * fix(config): check every child of a repeated field in has and inside (#3157)
+  * fix(outline): list every module of a Python plain import (#3159)
+  * chore(deps): update rust crate serde to v1.0.230 (#3155)
+  * chore(deps): update astral-sh/setup-uv action to v10.4.2 (#3139)
+  * chore(deps): update rust crate napi-derive to v3.8.0 (#3153)
+  * chore(deps): update rust crate napi to v3.17.0 (#3151)
+  * chore(deps): update dependency @napi-rs/cli to v3.12.0 (#3150)
+  * chore(deps): update dependency oxlint to v1.97.0 (#3133)
+  * chore(deps): update dependency dprint to v0.66.2 (#3145)
+  * fix(deps): update rust crate serde-saphyr to v3 (#3146)
+  * chore(deps): update rust crate serde_json to v1.0.157 (#3147)
+  * refactor(outline): simplify Rust type alias rules (#3144)
+  * fix(outline): list Rust type aliases (#3141)
+  * fix(config): keep trailing parens in the last argument of string transforms (#3142)
+  * chore(deps): update rust crate serde_json to v1.0.156 (#3143)
+  * chore(deps): update dependency dprint to v0.66.1 (#3140)
+  * chore(deps): update dependency @ast-grep/napi to v0.51.3 (#3098)
+  * fix(cli): reject snapshot paths outside the test directory (#3120)</comment>
+    <requestid>1405795</requestid>
+  </revision>
 </revisionlist>
