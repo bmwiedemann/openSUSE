@@ -24,6 +24,8 @@ Summary:        A BitTorrent file system based on FUSE
 License:        GPL-3.0-or-later
 URL:            https://github.com/johang/%{name}
 Source:         https://github.com/johang/%{name}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM btfs-largefile.patch -- Enable large file support for 32-bit architectures
+Patch0:         btfs-largefile.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  c++_compiler

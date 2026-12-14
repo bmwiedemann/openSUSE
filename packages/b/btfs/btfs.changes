@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec  5 15:38:49 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add btfs-largefile.patch: Enable large file support so that 64-bit off_t required by FUSE3 is enabled on 32-bit architectures.
+
+-------------------------------------------------------------------
 Sun Sep 13 23:18:21 UTC 2026 - Mia Herkt <mia@0x0.st>
 
 - Update to version 3.3:
@@ -123,7 +128,7 @@ Thu Jul 27 00:02:32 UTC 2017 - 9@cirno.systems
 
 - 2.14
   * Adjust to libtorrent API changes (add_dht_router deprecated)
-  * Make it build with libtorrent 1.2 (drops support for 0.16) 
+  * Make it build with libtorrent 1.2 (drops support for 0.16)
 
 -------------------------------------------------------------------
 Sun Jun 18 07:25:09 UTC 2017 - 9@cirno.systems

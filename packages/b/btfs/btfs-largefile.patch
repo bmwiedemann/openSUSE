@@ -1,0 +1,21 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Enable large file support for 32-bit architectures
+
+FUSE3 requires 64-bit off_t (sizeof(off_t) == 8). On 32-bit architectures,
+this requires compiling with -D_FILE_OFFSET_BITS=64.
+Add AC_SYS_LARGEFILE to configure.ac so that autoconf automatically
+enables 64-bit file offset bits when necessary.
+---
+ configure.ac | 1 +
+ 1 file changed, 1 insertion(+)
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -13,6 +13,7 @@ PKG_CHECK_MODULES(LIBTORRENT, libtorrent-rasterbar >= 1.0.0)
+ PKG_CHECK_MODULES(LIBCURL, libcurl >= 7.22.0)
+
+ # Checks for typedefs, structures, and compiler characteristics.
++AC_SYS_LARGEFILE
+ AC_TYPE_OFF_T
+ AC_TYPE_SIZE_T
+
