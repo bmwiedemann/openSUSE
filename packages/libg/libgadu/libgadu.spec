@@ -1,7 +1,7 @@
 #
 # spec file for package libgadu
 #
-# Copyright (c) 2019 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -23,7 +23,7 @@ Release:        0
 Summary:        Library for Handling of Gadu-Gadu Instant Messaging
 License:        LGPL-2.1-or-later
 Group:          System/Libraries
-Url:            http://toxygen.net/libgadu/
+URL:            http://toxygen.net/libgadu/
 Source:         http://github.com/wojtekka/%{name}/releases/download/%{version}/%{name}-%{version}.tar.gz
 BuildRequires:  ca-certificates
 BuildRequires:  doxygen
@@ -31,8 +31,11 @@ BuildRequires:  pkg-config
 BuildRequires:  pkgconfig(gnutls)
 BuildRequires:  pkgconfig(libprotobuf-c)
 BuildRequires:  pkgconfig(zlib)
-# these packages are necessary for tests, but not necessary for a library:
-# libexpat-devel, pkgconfig(libcurl), pkgconfig(libxml-2.0)
+# test dependencies: libxml2 for message2, perl for the protocol script
+%if 0%{?suse_version} > 1500
+BuildRequires:  perl(Test::Harness)
+BuildRequires:  pkgconfig(libxml-2.0)
+%endif
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 
 %description
@@ -73,6 +76,12 @@ make %{?_smp_mflags}
 rm -f docs/html/installdox
 #
 find %{buildroot} -type f -name "*.la" -delete -print
+
+%check
+%if 0%{?suse_version} > 1500
+# test/manual holds interactive clients, test/automatic holds the unit tests
+%make_build -C test/automatic check
+%endif
 
 %post -n %{name}%{soname} -p /sbin/ldconfig
 
