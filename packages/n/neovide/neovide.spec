@@ -16,11 +16,11 @@
 #
 
 
-%define skia_version m156.5
+%define skia_version m158.4
 %define wuffs_commit e3f919ccfe3ef542cfc983a82146070258fb57f8
 
 Name:           neovide
-Version:        0.17.2
+Version:        0.17.7
 Release:        0
 Summary:        Simple Neovim GUI
 License:        MIT

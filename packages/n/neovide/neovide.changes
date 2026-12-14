@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sat Dec 12 15:09:37 UTC 2026 - Jianhua Lu <lujianhua000@gmail.com>
+
+- Update to version 0.17.7:
+  * bump neovide 0.17.7 (#3668)
+  * fix: avoid stdin hanging on linux desktop launchers (#3666)
+  * bump neovide 0.17.6 (#3661)
+  * fix: make startup message capture opt-in (#3660)
+  * bump skia-safe 0.158.0 (#3659)
+  * bump neovide 0.17.5 (#3658)
+  * fix: match macOS system tab to neovim background (#3656)
+  * fix: make macOS switcher glass opt-in (#3655)
+  * feat: add liquid glass to the macOS 26+ switcher (#3653)
+  * ci: installing LLVM 22 as a temporary workaround (#3654)
+  * bump neovide 0.17.4 (#3652)
+  * fix: let macOS scrollbars follow the rendered background alpha (#3650)
+  * fix: soften system tab glass in macOS (#3649)
+  * bump neovide 0.17.3 (#3646)
+  * fix: finish detached UI sessions without waiting for EOF (#3643)
+  * system-tabs: make it eligible for transparent/full frames only (#3642)
+  * feat: update support for macOS inline system tabs (#3639)
+  * bump nvim-rs 0.10 (#3637)
+  * chore: raise minimum supported macOS version to 12 (#3633)
+
+-------------------------------------------------------------------
 Wed Nov 18 12:25:49 UTC 2026 - Jianhua Lu <lujianhua000@gmail.com>
 
 - Add disable-embed-freetype.patch to fix build
