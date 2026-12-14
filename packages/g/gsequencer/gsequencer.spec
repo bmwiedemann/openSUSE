@@ -16,21 +16,19 @@
 #
 
 
-%define libagssonumber 8
+%define libagssonumber 9
 %define libgsequencersonumber 0
 # The condition is run functional tests; defaulted off and needs to be
 # activated with --with run_functional_tests command line switch.
 %bcond_with run_functional_tests
 Name:           gsequencer
-Version:        8.4.2
+Version:        9.6.1
 Release:        0
 Summary:        Audio processing engine
 License:        AGPL-3.0-or-later AND GPL-3.0-or-later AND GFDL-1.3-only
 Group:          Productivity/Multimedia/Sound/Midi
 URL:            https://nongnu.org/gsequencer
-Source0:        https://download.savannah.gnu.org/releases/gsequencer/8.4.x/%{name}-%{version}.tar.gz
-# improve glib-2.0 compatibility to version 2.54
-Patch1:         gsequencer.1-improved-glib-compatibility.patch
+Source0:        https://download-mirror.savannah.gnu.org/releases/gsequencer/9.6.x/%{name}-%{version}.tar.gz
 BuildRequires:  gcc-c++
 BuildRequires:  cunit-devel
 BuildRequires:  fop
@@ -105,7 +103,7 @@ export LIBGSEQUENCER_CPPFLAGS='-DAGS_CSS_FILENAME=\"'%{_datadir}'/gsequencer/sty
 %if %{with run_functional_tests}
     --enable-run-functional-tests \
 %endif
-    FO_XSL=/usr/share/xml/docbook/stylesheet/nwalsh/current/fo/docbook.xsl HTMLHELP_XSL="/usr/share/xml/docbook/stylesheet/nwalsh/current/htmlhelp/htmlhelp.xsl" --disable-upstream-gtk-doc --enable-introspection --disable-oss --with-poppler --with-gtk-unix-print --enable-gtk-doc --enable-gtk-doc-html
+    FO_XSL=/usr/share/xml/docbook/stylesheet/nwalsh/current/fo/docbook.xsl HTMLHELP_XSL="/usr/share/xml/docbook/stylesheet/nwalsh/current/htmlhelp/htmlhelp.xsl" LIBAGS_API_DIR="%{_data_dir}/gtk-doc/html/libags" LIBAGS_AUDIO_API_DIR="%{_data_dir}/gtk-doc/html/libags-audio" LIBAGS_GUI_API_DIR="%{_data_dir}/gtk-doc/html/libags-gui" LIBGSEQUENCER_API_DIR="%{_data_dir}/gtk-doc/html/libgsequencer" GOBJECT_API_DOC="../gobject" GTK_API_DOC="../gtk4" LIBAGS_API_DOC="../libags" LIBAGS_AUDIO_API_DOC="../libags-audio" LIBAGS_GUI_API_DOC="../libags-gui" --disable-upstream-gtk-doc --enable-introspection --disable-oss --with-poppler --with-gtk-unix-print --enable-gtk-doc --enable-gtk-doc-html
 
 %make_build all
 %make_build html
@@ -155,11 +153,11 @@ Group:          System/Libraries
 Advanced Gtk+ Sequencer is an audio sequencer application.
 This subpackage contains part of its library set.
 
-%package -n typelib-1_0-Libags-8_0
+%package -n typelib-1_0-Libags-9_0
 Summary:        Introspection bindings for GSequencer's core libraries
 Group:          System/Libraries
 
-%description -n typelib-1_0-Libags-8_0
+%description -n typelib-1_0-Libags-9_0
 Advanced Gtk+ Sequencer is an audio sequencer application.
 This package provides the GObject Introspection bindings for Libags.
 
@@ -216,10 +214,10 @@ Advanced Gtk+ Sequencer library development documentation.
 #%{_libdir}/libags_vst.so.%{libagssonumber}*
 %{_libdir}/libags_audio.so.%{libagssonumber}*
 
-%files -n typelib-1_0-Libags-8_0
-%{_libdir}/girepository-1.0/Ags-8.0.typelib
-%{_libdir}/girepository-1.0/AgsGui-8.0.typelib
-%{_libdir}/girepository-1.0/AgsAudio-8.0.typelib
+%files -n typelib-1_0-Libags-9_0
+%{_libdir}/girepository-1.0/Ags-9.0.typelib
+%{_libdir}/girepository-1.0/AgsGui-9.0.typelib
+%{_libdir}/girepository-1.0/AgsAudio-9.0.typelib
 
 %files -n libgsequencer%{libgsequencersonumber}
 %{_libdir}/libgsequencer.so.%{libgsequencersonumber}*

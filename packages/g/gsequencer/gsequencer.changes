@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sun Dec 13 14:16:51 UTC 2026 - Joël Krähemann <jkraehemann@gmail.com>
+
+- new upstream v9.6.1 implemented AgsFrameClock replacing some
+  deprecated AgsSoundcard interface functions
+- implemented Abyss Synth
+- implemented AgsIPCServer
+- many bug-fixes
+- removed patch gsequencer.1-improved-glib-compatibility.patch
+
+-------------------------------------------------------------------
 Tue May 12 05:46:44 UTC 2026 - Joël Krähemann <jkraehemann@gmail.com>
 
 - new upstream v8.2.4 added language support Georgian.
