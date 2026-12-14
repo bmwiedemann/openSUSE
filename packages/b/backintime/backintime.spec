@@ -128,10 +128,6 @@ pushd qt
 %make_install
 popd
 
-# Keep the dbus service byte-identical to the reviewed one
-# (boo#1288838): unversioned python3 keeps the whitelist digest.
-sed -i 's|^Exec=%{_bindir}/python3[.0-9]* |Exec=%{_bindir}/python3 |' %{buildroot}%{_datadir}/dbus-1/system-services/net.launchpad.backintime.serviceHelper.service
-
 %find_lang %{name} --without-kde --without-gnome
 
 #%#check  # Only works on real hardware

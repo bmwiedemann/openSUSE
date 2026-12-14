@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 14 13:55:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Drop the serviceHelper Exec-line workaround: the adjusted
+  dbus whitelist digest (boo#1288838) has landed in Factory
+
+-------------------------------------------------------------------
 Sat Oct 17 14:42:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.6.2
@@ -1188,4 +1194,3 @@ Sat Dec  6 00:00:00 UTC 2008 - detlef@links2linux.de
 Sat Nov 22 00:00:00 UTC 2008 - detlef@links2linux.de
 
 - Initial build.
-
