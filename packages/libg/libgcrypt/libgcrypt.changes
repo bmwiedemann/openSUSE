@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Thu Dec 10 18:45:45 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- Update to 1.23.5:
+  * Fix poly1305-p10 wrong tag calculation for some inputs
+  * Make sure GCRYCTL_CLOSE_RANDOM_DEVICE also finishs the nonce
+    buffer
+  * Fix implicit rejection key in decapsulation of sntrup761
+  * Fix keygrip computation for SAFECURVE when using compressed
+    point format
+  * Use GCRYECC_FLAG_LEAST_LEAK for KEM ECDH
+  * Fix key generation without a seed for ML-DSA
+  * Fix NULL pointer dereference in mpi_invm for a 0
+  * Validate input public key in elg_verify
+  * Avoid calling BUG for a corrupted s-expression list
+  * Fix DHKEM constant for the one with X448
+  * Validate public key when encrypting with Classic curves
+  * Various performance improvements for multiple platforms
+  * dilithium: Allow for an empty label parameter
+  * dilithium: Allow signing from unexpanded private key
+  * salsa20: Allow setting block counter with 16-byte IV
+  * Allow zero size allocation for malloc and malloc_secure
+  * Add input validations of FIPS-203 to ML-KEM
+  * Add some more tests to the testdrv tool
+  * Add OIDs for AESWRAP and GCRY_PK_MLKEM
+- remove specification of enabled ciphers/digest/pubkey/pkdfs to
+  avoid missing enabling new ones, as happened with Kyber PQC.
+  Instead rely on upstream default which is to enable all.
+
+-------------------------------------------------------------------
 Fri Sep 11 14:47:11 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - Update to 1.23.4:

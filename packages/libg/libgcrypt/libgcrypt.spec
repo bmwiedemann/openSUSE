@@ -21,7 +21,7 @@
 %define libsoname %{name}%{libsover}
 %define hmac_key orboDeJITITejsirpADONivirpUkvarP
 Name:           libgcrypt
-Version:        1.12.4
+Version:        1.12.5
 Release:        0
 Summary:        The GNU Crypto Library
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-3.0-or-later
@@ -111,11 +111,6 @@ sed -i "s/libgcrypt\.so\.hmac/\.libgcrypt\.so\.%{libsover}\.hmac/g" src/Makefile
 find . -type f -name "jitterentropy*" -print -delete
 
 %build
-export PUBKEYS="dsa elgamal rsa ecc kyber dilithium"
-export CIPHERS="arcfour blowfish cast5 des aes twofish serpent rfc2268 seed camellia idea salsa20 gost28147 chacha20 sm4 aria"
-export DIGESTS="crc gostr3411-94 md4 md5 rmd160 sha1 sha256 sha512 sha3 tiger whirlpool stribog blake2 sm3"
-export KDFS="s2k pkdf2 scrypt"
-
 autoreconf -fi
 date=$(date -u '+%%Y-%%m-%%dT%%H:%%M+0000' -r %{SOURCE99})
 sed -e "s,BUILD_TIMESTAMP=.*,BUILD_TIMESTAMP=$date," -i configure
@@ -123,10 +118,6 @@ export CFLAGS="%{optflags} $(getconf LFS_CFLAGS)"
 %configure \
            --with-fips-module-version="Libgcrypt version %{version}-%{release}" \
            --enable-hmac-binary-check="%{hmac_key}" \
-           --enable-ciphers="$CIPHERS" \
-           --enable-pubkey-ciphers="$PUBKEYS" \
-           --enable-digests="$DIGESTS" \
-           --enable-kdfs="$KDFS" \
            --enable-noexecstack \
            --enable-marvin-workaround \
            --disable-static \
