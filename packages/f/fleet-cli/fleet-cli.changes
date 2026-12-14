@@ -1,4 +1,60 @@
 -------------------------------------------------------------------
+Sat Dec 12 10:44:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.17.1:
+  * Update dependency go to v1.27.5 (#6220)
+  * Update Kubernetes dependencies to v0.37.3 (#6191)
+  * Backports: https://github.com/rancher/fleet/pull/5963 (#6064)
+
+-------------------------------------------------------------------
+Sat Dec 12 10:09:41 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.17.0:
+  Large update, including breaking changes (in Fleet, not the CLI).
+  Please check the release notes:
+  https://github.com/rancher/fleet/releases/tag/v0.17.0
+  * Observability
+    - Surface the Helm values hash in CLI monitor snapshots #4511
+      #5467
+  * Bug fixes
+    - Status and CLI
+      - Report the WaitingForDependency state for bundles blocked
+        in #5549
+      - Fix GitRepo and HelmOp status races that drop concurrent
+        conditions in #5717
+      - Clear Stalled when GitRepo polling recovers #5907 in #5909
+      - Allow fleet apply --output without a kubeconfig #5426 in
+        #5621
+  * Notable Dependency Updates
+    - Update Go to v1.27.4 (CVE-2026-111943, CVE-2026-97054) in
+      #6112
+    - Update golang.org/x/crypto to v0.59.0 (GO-2026-5932) in #6132
+    - Update go.opentelemetry.io/otel/sdk and
+      go.opentelemetry.io/otel/trace to v1.47.0
+      (GHSA-q7gw-24fr-5p69) in #6141
+    - Update oras.land/oras-go/v2 to v2.6.4 (CVE-2026-50163) in
+      #6010
+    - Update github.com/go-git/go-git/v5 to v5.19.3 in #5925
+    - Update golang.org/x/net to v0.62.0 (GHSA-75pg-wvh3-34jr,
+      GHSA-vwcj-r8v9-p53f) in #6025
+    - Update helm.sh/helm/v4 to v4.3.1 in #5998
+    - Update github.com/rancher/wrangler/v3 to v3.8.0 in #6137
+    - Update Kubernetes dependencies to v1.37.2 in #6075
+
+-------------------------------------------------------------------
+Sat Dec 12 08:54:24 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.16.5:
+  * Update dependency go to v1.26.12 (#6221)
+  * [v0.16] - Keep GitRepo bundle paths inside the git checkout
+    (#6216)
+  * Compute the cluster namespace instead of reading the Cluster
+    status (#6201)
+  * Reject unneeded kubeconfig fields for imported clusters (#6207)
+  * Update Kubernetes dependencies to v0.36.7 (#6192)
+  * Backports: https://github.com/rancher/fleet/pull/5963 (#6063)
+
+-------------------------------------------------------------------
 Mon Nov 23 06:12:02 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.16.4:

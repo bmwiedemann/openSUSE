@@ -19,14 +19,14 @@
 %define executable_name fleet
 
 Name:           fleet-cli
-Version:        0.16.4
+Version:        0.17.1
 Release:        0
 Summary:        CLI for the Rancher Fleet GitOps tooling
 License:        Apache-2.0
 URL:            https://github.com/rancher/fleet
 Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
-BuildRequires:  go1.26 >= 1.26.11
+BuildRequires:  go1.27 >= 1.27.5
 # for the shell completions
 BuildRequires:  bash-completion
 BuildRequires:  fish
