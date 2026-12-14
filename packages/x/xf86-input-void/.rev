@@ -87,4 +87,24 @@
   * autogen.sh: use exec instead of waiting for configure to finish</comment>
     <requestid>1033830</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>799bb9add6601ca3974fc988eabefc02</srcmd5>
+    <version>1.4.3</version>
+    <time>1797282970</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.4.3
+  * Remove &quot;All rights reserved&quot; from Oracle copyright notices
+  * gitlab CI: ensure libtool is installed in build container
+  * Add X.Org's standard C warning flags to AM_CFLAGS
+  * configure.ac: updates to quiet obsolete macro warnings
+  * Improve man page formatting
+  * Strip trailing whitespace from source files
+  * README: Add text from man page explaining what this driver does
+  * gitlab CI: drop the ci-fairy check-mr job
+  * configure: move include of xorg-server.h outside of config.h
+  * meson: Add option to build with meson
+  * Add _X_UNUSED attributes to silence -Wunused-parameter warnings
+- switched to meson</comment>
+    <requestid>1405739</requestid>
+  </revision>
 </revisionlist>

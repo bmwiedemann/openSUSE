@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sun Dec 13 14:29:30 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- Update to version 1.4.3
+  * Remove "All rights reserved" from Oracle copyright notices
+  * gitlab CI: ensure libtool is installed in build container
+  * Add X.Org's standard C warning flags to AM_CFLAGS
+  * configure.ac: updates to quiet obsolete macro warnings
+  * Improve man page formatting
+  * Strip trailing whitespace from source files
+  * README: Add text from man page explaining what this driver does
+  * gitlab CI: drop the ci-fairy check-mr job
+  * configure: move include of xorg-server.h outside of config.h
+  * meson: Add option to build with meson
+  * Add _X_UNUSED attributes to silence -Wunused-parameter warnings
+- switched to meson
+
+-------------------------------------------------------------------
 Sun Nov  6 09:31:50 UTC 2022 - Stefan Dirsch <sndirsch@suse.com>
 
 - Update to version 1.4.2

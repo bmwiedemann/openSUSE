@@ -1,7 +1,7 @@
 #
 # spec file for package xf86-input-void
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,13 +17,14 @@
 
 
 Name:           xf86-input-void
-Version:        1.4.2
+Version:        1.4.3
 Release:        0
 Summary:        Null input driver for the Xorg X server
 License:        MIT
 Group:          System/X11/Servers/XF86_4
 URL:            http://xorg.freedesktop.org/
 Source0:        http://xorg.freedesktop.org/releases/individual/driver/%{name}-%{version}.tar.xz
+BuildRequires:  meson
 BuildRequires:  pkg-config
 BuildRequires:  pkgconfig(xorg-macros) >= 1.8
 BuildRequires:  pkgconfig(xorg-server) >= 1.9.99.1
@@ -46,12 +47,11 @@ version 1.4 to operate without a core pointer and/or core keyboard.
 %setup -q
 
 %build
-%configure
-make %{?_smp_mflags}
+%meson
+%meson_build
 
 %install
-%make_install
-find %{buildroot}%{_libdir} -name '*.la' -type f -delete -print
+%meson_install
 
 %post
 # re-plug the input devices
