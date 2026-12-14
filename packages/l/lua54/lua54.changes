@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Dec 13 08:55:23 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update main_test.patch: preserve LD_LIBRARY_PATH when running
+  tests with 'env -i' so the interpreter can find liblua5.4.so.5
+  in the build root when lua54 is not pre-installed in the build
+  environment (e.g. after switching default Lua to 5.5).
+
+-------------------------------------------------------------------
 Sat Nov 14 18:43:51 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Add libdir-luaconf.patch (backported from lua55, bsc#1290489).

@@ -15,6 +15,15 @@ Index: lua-5.4.8/testes/main.lua
    end
  end
  
+@@ -179,7 +179,7 @@
+   defaultCpath = string.match(output, "\t(.-)$")
+
+   -- running with an empty environment
+-  RUN('env -i lua %s > %s', prog, out)
++  RUN('env -i LD_LIBRARY_PATH="$LD_LIBRARY_PATH" lua %s > %s', prog, out)
+   local out = getoutput()
+   assert(defaultpath == string.match(output, "^(.-)\t"))
+   assert(defaultCpath == string.match(output, "\t(.-)$"))
 @@ -382,11 +382,11 @@
  ]]
  RUN([[lua -e "%s" -i < %s > %s]], prompt, prog, out)
