@@ -17,7 +17,7 @@
 
 
 Name:           git-town
-Version:        24.2.0
+Version:        24.3.0
 Release:        0
 Summary:        Git branches made easy
 License:        MIT
@@ -25,7 +25,7 @@ URL:            https://github.com/git-town/git-town
 Source0:        %{name}-%{version}.tar.gz
 BuildRequires:  bash-completion
 BuildRequires:  fish
-BuildRequires:  go1.27 >= 1.27.0
+BuildRequires:  go1.27 >= 1.27.5
 BuildRequires:  zsh
 Requires:       git-core
 
@@ -37,7 +37,6 @@ development. Supports mono-repos and stacked changes.
 
 %package -n %{name}-bash-completion
 Summary:        Bash Completion for %{name}
-Group:          System/Shells
 Requires:       %{name} = %{version}
 Requires:       bash-completion
 Supplements:    (%{name} and bash-completion)
@@ -48,7 +47,6 @@ Bash command line completion support for %{name}.
 
 %package -n %{name}-fish-completion
 Summary:        Fish Completion for %{name}
-Group:          System/Shells
 Requires:       %{name} = %{version}
 Requires:       fish
 Supplements:    (%{name} and fish)
@@ -57,9 +55,18 @@ BuildArch:      noarch
 %description -n %{name}-fish-completion
 Fish command line completion support for %{name}.
 
+%package -n %{name}-nushell-completion
+Summary:        Nushell completion for %{name}
+Requires:       %{name} = %{version}
+Requires:       nushell
+Supplements:    (%{name} and nushell)
+BuildArch:      noarch
+
+%description -n %{name}-nushell-completion
+nushell command line completion for %{name}
+
 %package -n %{name}-zsh-completion
 Summary:        Zsh Completion for %{name}
-Group:          System/Shells
 Requires:       %{name} = %{version}
 Requires:       zsh
 Supplements:    (%{name} and zsh)
@@ -89,6 +96,10 @@ mkdir -p %{buildroot}%{_datarootdir}/bash-completion/completions/
 mkdir -p %{buildroot}%{_datarootdir}/fish/vendor_completions.d/
 %{buildroot}%{_bindir}/%{name} completions fish > %{buildroot}%{_datarootdir}/fish/vendor_completions.d/%{name}.fish
 
+# create nushell completions
+mkdir -p %{buildroot}%{_datarootdir}/nushell/vendor/autoload
+%{buildroot}/%{_bindir}/%{name} completions nushell > %{buildroot}%{_datarootdir}/nushell/vendor/autoload/%{name}.nu
+
 # create the zsh completion file
 mkdir -p %{buildroot}%{_datarootdir}/zsh/site-functions/
 %{buildroot}%{_bindir}/%{name} completions zsh > %{buildroot}%{_datarootdir}/zsh/site-functions/_%{name}
@@ -106,6 +117,12 @@ mkdir -p %{buildroot}%{_datarootdir}/zsh/site-functions/
 
 %files -n %{name}-fish-completion
 %{_datarootdir}/fish/vendor_completions.d/%{name}.fish
+
+%files -n %{name}-nushell-completion
+%dir %{_datarootdir}/nushell
+%dir %{_datarootdir}/nushell/vendor
+%dir %{_datarootdir}/nushell/vendor/autoload
+%{_datarootdir}/nushell/vendor/autoload/%{name}.nu
 
 %files -n %{name}-zsh-completion
 %{_datarootdir}/zsh/site-functions/_%{name}

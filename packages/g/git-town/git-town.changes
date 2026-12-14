@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Mon Dec 14 06:01:03 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 24.3.0:
+  * New Features
+    - Add shell completion for Nushell (#6293).
+    - Expand shell completion coverage (#6356).
+    - git town commit --all commits all pending changes to the
+      specified branch without requiring you to stage them first
+      (#6177).
+    - Add support for Bitbucket's new SSH host, ssh.bitbucket.org
+      (#6320).
+  * Bug Fixes
+    - git town undo no longer deletes branches created by Git Town
+      if commits have been added to them (#6332).
+    - git town propose now lets you edit the PR body when using the
+      gh connector and breadcrumbs (#6067).
+    - Improve detection of phantom conflicts (#6296).
+    - Fix duplicate _git/ segments in browser URLs for Azure DevOps
+      repos with HTTPS remotes (#6247).
+    - git town sync --all --no-push no longer pushes tags (#6333).
+
+-------------------------------------------------------------------
 Wed Nov 18 05:46:43 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 24.2.0:
