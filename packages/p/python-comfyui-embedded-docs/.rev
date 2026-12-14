@@ -116,4 +116,12 @@ counts exactly 1018 node directories, and no file ships executable.</comment>
     <comment>Update python-comfyui-embedded-docs to 0.5.18: new node docs, frontend-aligned Inputs names, deprecations</comment>
     <requestid>1401872</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>b81e3813f9605ff4af98ec0a514f70ae</srcmd5>
+    <version>0.5.19</version>
+    <time>1797282835</time>
+    <user>anag_factory</user>
+    <comment>Update python-comfyui-embedded-docs to 0.5.19: new Seed Audio 1.5, Hy3D, VEED and MiniMax H3 docs, ru/de locales.</comment>
+    <requestid>1405591</requestid>
+  </revision>
 </revisionlist>

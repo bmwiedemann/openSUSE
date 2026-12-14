@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Wed Dec  9 11:27:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.5.19:
+  * New node docs: Seed Audio 1.5, Hy3D 3.6, VEED Fabric H3,
+    Bria Upscale Exact, FLUX 3.1 Image, LTX Video Compositing
+    and Shot Edit, Gemini 3.8 audio and Nano Banana 3,
+    HappyWan video family, ByteDance Talking Avatar, Meshy 7.5
+    and MiniMax H3 pages, plus FishAudio, Sharpen and Blur
+    Image/Mask updates
+  * Refresh OpenAI GPT Image, Seedream, Tripo and partner pages
+    (model retirements, Auto sizes, H3.5 options) across all
+    locales
+  * Publish the Russian (ru) and German (de) locales to the
+    docs site, with nested-page tab matching
+  * Many more fixes and improvements; see upstream release notes
+    for the full list
+
+-------------------------------------------------------------------
 Tue Dec  1 10:56:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.5.18:
@@ -137,4 +155,3 @@ Fri Aug 21 08:51:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package (version 0.5.10): embedded Markdown documentation
   for ComfyUI built-in nodes.
-
