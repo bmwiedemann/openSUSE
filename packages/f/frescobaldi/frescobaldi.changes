@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Sun Dec 13 15:46:27 UTC 2026 - Cor Blom <cornelis@solcon.nl>
+
+- Update to 4.0.8:
+  * Fix error on template and snippet import by @oleastre
+  * Apply spaces with in-line comments consistently by @ksnortum
+  * Icon theme dark/light for MacOS and Windows by @inkandpaper-app
+  * Removed the color from a couple of icons to improve their
+    readability. by @inkandpaper-app
+  * Catch AttributeError in BookmarkManager.updateMarkStatus() by
+    @bmjcode
+  * Catch RuntimeError in ActionCollection.reloadOthers() by
+    @bmjcode
+  * Document Score Wizard features: structure parts, transposition,
+    MIDI by @bmjcode
+  * Update predefined banjo tunings by @bmjcode
+  * Update and complete the Swedish application translation by
+    @NickWick13
+  * Catch RuntimeError in session.saveSession() by @bmjcode
+  * Check the Qt version when importing QPdfLinkModel fails by
+    @bmjcode
+  * Remove "New From Current Document" by @bmjcode
+  * User guide: update the General Preferences page by @fedelibre
+  * Catch ValueError in HistoryManager.removeDocument() by @bmjcode
+
+-------------------------------------------------------------------
 Thu Dec  3 13:50:45 UTC 2026 - Cor Blom <cornelis@solcon.nl>
 
 - Update Requires because of changes in PyQt6 packaging
