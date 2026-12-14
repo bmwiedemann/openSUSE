@@ -19,7 +19,7 @@
 %define         system_dir %{_prefix}/lib/%{name}/
 %define         profile_dir %{system_dir}profiles/
 Name:           tuned
-Version:        2.28.0
+Version:        2.29.0
 Release:        0
 Summary:        A dynamic adaptive system tuning daemon
 License:        GPL-2.0-or-later
@@ -189,6 +189,28 @@ Provides:       ppd-service
 An API translation daemon that allows applications to easily transition
 to TuneD from power-profiles-daemon (PPD).
 
+%package bash-completion
+Summary:        tuned bash completion
+Group:          System/Shells
+Requires:       %{name} = %{version}
+Requires:       bash-completion
+Supplements:    (tuned and bash-completion)
+BuildArch:      noarch
+
+%description bash-completion
+Optional dependency offering bash completion for tuned
+
+%package zsh-completion
+Summary:        tuned zsh completion
+Group:          System/Shells
+Requires:       %{name} = %{version}
+Requires:       zsh
+Supplements:    (tuned and zsh)
+BuildArch:      noarch
+
+%description zsh-completion
+Optional dependency offering zsh completion for tuned
+
 %prep
 %autosetup -p1
 
@@ -201,6 +223,8 @@ sed -i 's|$(SYSCONFDIR)/dbus-1/system.d|%{_datadir}/dbus-1/system.d|' Makefile
 %install
 %make_install LIBEXECDIR=%{_prefix}/lib TUNED_PROFILES_DIR=%{profile_dir}
 make install-ppd DESTDIR=%{buildroot} TUNED_PROFILES_DIR=%{profile_dir}
+# /var/log/tuned is %%ghost; create it via tmpfiles so it gets tuned_log_t (bsc#1293386)
+echo 'd %{_localstatedir}/log/tuned 0750 root root -' >> %{buildroot}%{_tmpfilesdir}/%{name}.conf
 # we do not have the python perf module (see bsc #1217758)
 rm %{buildroot}/%{python3_sitelib}/tuned/plugins/plugin_{scheduler,irqbalance}.py
 %py3_compile %{buildroot}/%{python3_sitelib}
@@ -270,7 +294,6 @@ done
 %files
 %license COPYING
 %doc AUTHORS README.md
-%{_datadir}/bash-completion/completions/tuned-adm
 %{_datadir}/polkit-1/actions/com.redhat.tuned.policy
 %{python3_sitelib}/tuned
 %{_sbindir}/tuned
@@ -431,5 +454,13 @@ done
 %{_datadir}/dbus-1/system.d/org.freedesktop.UPower.PowerProfiles.conf
 %{_datadir}/polkit-1/actions/org.freedesktop.UPower.PowerProfiles.policy
 %config(noreplace) %{_sysconfdir}/tuned/ppd.conf
+
+%files bash-completion
+%{_datadir}/bash-completion/completions/
+
+%files zsh-completion
+%dir %{_datadir}/zsh
+%dir %{_datadir}/zsh/site-functions
+%{_datadir}/zsh/site-functions/
 
 %changelog
