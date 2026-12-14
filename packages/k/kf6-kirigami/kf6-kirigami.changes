@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:47 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Too many changes since 6.32.0, only listing bugfixes:
+  * InlineMessage: Do not animate with animations disabled (kde#529179)
+  * Use actual background color values for some background colors in Theme.qml (kde#528923)
+  * ImageColors: Support monochrome images (kde#468299)
+  * OverlaySheet: Prevent unhandled mouse clicks from leaking to background (kde#513452)
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:18 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
