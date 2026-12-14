@@ -263,6 +263,9 @@ Patch60:        CVE-2026-19552-ssl-get_server_certificate-hostname.patch
 # PATCH-FIX-UPSTREAM CVE-2026-115791-archive-cli-prevent-shadowing.patch bsc#1290431 mcepl@suse.com
 # gh-161705: Prevent shadowing stdlib in gzip/tarfile/zipfile CLI
 Patch61:        CVE-2026-115791-archive-cli-prevent-shadowing.patch
+# PATCH-FIX-UPSTREAM CVE-2026-115559-imap-reject-buffered-plaintext.patch bsc#1294214 mcepl@suse.com
+# gh-160369: Reject buffered plaintext after IMAP STARTTLS
+Patch62:        CVE-2026-115559-imap-reject-buffered-plaintext.patch
 #### END OF PATCHES
 BuildRequires:  autoconf-archive
 BuildRequires:  automake

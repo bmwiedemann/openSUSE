@@ -1535,4 +1535,26 @@ CVE-2026-17084: Don't consider Unicode codepoint attributes
     <comment>add reference for bsc#1266669 (CVE-2026-8643) to the list of changes for update to 3.13.14.</comment>
     <requestid>1402097</requestid>
   </revision>
+  <revision rev="53" vrev="5">
+    <srcmd5>0f983cd715bef3009008c475f368a288</srcmd5>
+    <version>3.13.18</version>
+    <time>1797282762</time>
+    <user>anag_factory</user>
+    <comment>CVE-2026-115559: gh-160369: Reject buffered plaintext after IMAP STARTTLS (bsc#1294214)
+
+    - CVE-2026-114583, gh-160097: tarfile.tar_filter() now
+    - CVE-2026-115557, gh-160040: ssl now rejects TLS certificate
+      tree. This addresses CVE-2026-82049. (bsc#1280459,
+      tree. This addresses CVE-2026-82049. (bsc#1280459,
+      addresses CVE-2026-19445. (bsc#1283969, CVE-2026-19445)
+    - gh-155694: Fix CVE-2026-15806 by scoping HTTPPasswordMgr
+      decompress() are vulnerable to CVE-2026-15310.
+      was a bypass of CVE-2025-4330 (bsc#1268977,
+      fix for CVE-2026-45186.
+      version fixes the CVE-2026-3219 vulnerability. Patch by
+      CVE-2026-4224 (bsc#1259735, CVE-2026-4224).
+      update() and js_output(). This addresses CVE-2026-3644
+    - gh-145506: Fixes CVE-2026-2297 by ensuring that</comment>
+    <requestid>1405315</requestid>
+  </revision>
 </revisionlist>

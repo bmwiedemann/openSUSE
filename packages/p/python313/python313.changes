@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 12 00:41:20 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- CVE-2026-115559: gh-160369: Reject buffered plaintext after
+  IMAP STARTTLS (bsc#1294214)
+  CVE-2026-115559-imap-reject-buffered-plaintext.patch
+
+-------------------------------------------------------------------
 Mon Nov 30 18:08:03 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Add reference for bsc#1266669 (CVE-2026-8643) to the list of
@@ -61,11 +68,11 @@ Wed Oct 28 13:28:28 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
       and returning cookies with a negative Version attribute
       without checking their domain against the request host.
       Such cookies are now ignored.
-    - CVE 2026-114583, gh-160097: tarfile.tar_filter() now
+    - CVE-2026-114583, gh-160097: tarfile.tar_filter() now
       rejects link members whose path resolves to the destination
       directory itself, as tarfile.data_filter() already did.
       (bsc#1288258)
-    - CVE 2026-115557, gh-160040: ssl now rejects TLS certificate
+    - CVE-2026-115557, gh-160040: ssl now rejects TLS certificate
       chains that contain any of a set of compromised eMudhra
       intermediate CA keys. This is an extraordinary measure and
       a last line of defense: removing trust is primarily the job
@@ -132,7 +139,7 @@ Tue Oct  6 20:47:01 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
       link to a symbolic link could change the permissions and
       modification time of a file outside the destination
       directory, and expose its contents inside the extracted
-      tree. This addresses CVE 2026-82049. (bsc#1280459,
+      tree. This addresses CVE-2026-82049. (bsc#1280459,
       CVE-2026-82049)
     - gh-156793: asyncio: loop.start_tls() and
       loop.create_connection() now validate the server_hostname
@@ -155,7 +162,7 @@ Tue Oct  6 20:47:01 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
       link to a symbolic link could change the permissions and
       modification time of a file outside the destination
       directory, and expose its contents inside the extracted
-      tree. This addresses CVE 2026-82049. (bsc#1280459,
+      tree. This addresses CVE-2026-82049. (bsc#1280459,
       CVE-2026-82049)
     - gh-157953: Update bundled libexpat to version 2.8.5.
     - gh-156002: Bound the amount of data zipfile decompresses
@@ -176,11 +183,11 @@ Tue Oct  6 20:47:01 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
       application. Servers that keep their sni_callback context
       alive (the usual case when it wraps the listening socket or
       is stored on the server object) were not affected. This
-      addresses CVE 2026-19445. (bsc#1283969, CVE-2026-19445)
+      addresses CVE-2026-19445. (bsc#1283969, CVE-2026-19445)
     - gh-155292: Change the stringprep module and encodings.idna
       codec to not consider Unicode codepoint attributes beyond
       those defined in RFC 3454. (bsc#1276226, CVE-2026-17084)
-    - gh-155694: Fix CVE 2026-15806 by scoping HTTPPasswordMgr
+    - gh-155694: Fix CVE-2026-15806 by scoping HTTPPasswordMgr
       credentials to the URL scheme, preventing credentials
       stored for an HTTPS URL from being used for a matching HTTP
       URL, while URIs without a scheme continue to match any
@@ -289,7 +296,7 @@ Tue Oct  6 20:47:01 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
       private _get_decompressor() to return an object that only
       implements old BZ2Decompressor API from Python 3.3. Note
       that decompressors without needs_input and two-argument
-      decompress() are vulnerable to CVE 2026-15310.
+      decompress() are vulnerable to CVE-2026-15310.
     - gh-157159: The usage message printed by python -m tabnanny
       when no arguments are given now suggests python -m instead
       of the source file.
@@ -785,7 +792,7 @@ Thu Sep  3 21:52:20 UTC 2026 - Matej Cepl <mcepl@suse.com>
     - gh-151558: Fixed an vulnerability in the tarfile data and
       tar extraction filters where crafted archives could create
       a symlink pointing outside the destination directory. This
-      was a bypass of CVE 2025-4330 (bsc#1268977,
+      was a bypass of CVE-2025-4330 (bsc#1268977,
       CVE-2026-11940).
     - gh-150743: http.client now limits the number of
       chunked-response trailer lines it will read to 100, and the
@@ -1398,7 +1405,7 @@ Wed Jun 17 13:00:34 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
       inside the source directory, preventing a symlink-based
       bypass of that guard.
     - gh-149698: Update bundled libexpat to version 2.8.1 for the
-      fix for CVE 2026-45186.
+      fix for CVE-2026-45186.
     - gh-87451: The ftplib module’s undocumented ftpcp function
       no longer trusts the IPv4 address value returned from the
       source server in response to the PASV command by default,
@@ -1597,7 +1604,7 @@ Wed Jun 17 13:00:34 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
     - gh-149117: Fix runpy.run_module() and runpy.run_path() to
       set the name attribute on the ImportError they raise.
     - gh-149148: ensurepip: Upgrade bundled pip to 26.1. This
-      version fixes the CVE 2026-3219 vulnerability. Patch by
+      version fixes the CVE-2026-3219 vulnerability. Patch by
       Victor Stinner.
     - gh-148093: Fix an out-of-bounds read of one byte in
       binascii.a2b_uu(). Raise binascii.Error, instead of reading
@@ -1783,11 +1790,11 @@ Wed Apr  8 11:02:00 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
     - gh-145986: xml.parsers.expat: Fixed a crash caused by
       unbounded C recursion when converting deeply nested XML
       content models with ElementDeclHandler(). This addresses
-      CVE 2026-4224 (bsc#1259735, CVE-2026-4224).
+      CVE-2026-4224 (bsc#1259735, CVE-2026-4224).
     - gh-145599: Reject control characters in http.cookies.Morsel
-      update() and js_output(). This addresses CVE 2026-3644
+      update() and js_output(). This addresses CVE-2026-3644
       (bsc#1259734, CVE-2026-3644).
-    - gh-145506: Fixes CVE 2026-2297 by ensuring that
+    - gh-145506: Fixes CVE-2026-2297 by ensuring that
       SourcelessFileLoader uses io.open_code() when opening .pyc
       files (bsc#1259240, CVE-2026-2297).
     - gh-144370: Disallow usage of control characters in status
