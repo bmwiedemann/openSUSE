@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:47 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Too many changes since 6.32.0, only listing bugfixes:
+  * CopyJob: update the clipboard once at the end of a move (kde#411615, kde#469753)
+  * ftp: take MLSD access rights from perm when UNIX.mode is missing (kde#527976)
+  * KUrlNavigator: Teat URI filter error as unfiltered (kde#470849)
+  * trash: Allow moving write-protected files to trash (kde#529144)
+  * CopyJob: copy runs of local files via the file worker batch command (kde#342056)
+  * trash: Create trash folders with 700 permissions (kde#528894)
+  * widgets/renamedialog: Don't leak QMenu (kde#528944)
+  * paste: Read the chosen data format before closing the dialog (kde#506621)
+  * KUrlNavigator: Sync current directory with KUrlCompletion (kde#501203, kde#470869)
+  * KFileWidget: Remove duplicate separators (kde#527447)
+  * trash: Avoid watching trash directories on slow mounts (kde#528116)
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:18 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
