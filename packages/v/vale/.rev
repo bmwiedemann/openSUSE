@@ -1101,4 +1101,40 @@
   * fix: bound and validate rule-embedded scripts (forwarded request 1369929 from jfkw)</comment>
     <requestid>1369930</requestid>
   </revision>
+  <revision rev="63" vrev="1">
+    <srcmd5>d4f186dbf53ab1fde2573bdd07134dcc</srcmd5>
+    <version>3.31.0</version>
+    <time>1797283188</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.31.0:
+  * feat: Give script rules a setup and a pattern finder
+  * fix: Time rules with the performance counter on Windows
+  * feat: Add an MCP server, as vale mcp
+  * ci: Time builds over real documentation, when asked
+  * fix: Count a component as what holds a block in MDX
+  * fix: Leave a list marker out of a table row's cells
+  * fix: Compare a heading's title, not what is written around it
+  * fix: Place a block by its own words, not its images' alt text
+  * ci: Unpack DITA-OT with 7z on Windows
+  * test: Keep the reStructuredText target test out of the wasm build
+  * fix: Read an indented reStructuredText target
+  * fix: Read a layout count a block lacks as 0
+  * fix: Place a block on the line its reader gives
+  * fix: Refuse a drive-letter path as a script import
+  * fix: Count repetition's max over one run
+  * feat: Give a script the lines a definition is written on
+  * feat: Test a style's module with vale test
+  * feat: Give a script the page's links, anchors and definitions
+  * feat: Give a script functions, imports and message args
+  * fix: Place a match after a line that ends in a space (#1249)
+  * feat: Read QDoc's \value entries as a table (#1248)
+  * fix: Let a file-sized scope leave a format out
+  * chore: Bump prose to v3.3.8
+  * test: Build the QDoc block test in the slim build
+  * fix: Count a table's words in a page's metrics
+- Packaging improvements:
+  * Update to BuildRequires: golang(API) &gt;= 1.27 matching go.mod
+  * Add BuildRequires: tree-sitter-devel (forwarded request 1405837 from jfkw)</comment>
+    <requestid>1405852</requestid>
+  </revision>
 </revisionlist>

@@ -17,7 +17,7 @@
 
 
 Name:           vale
-Version:        3.17.1
+Version:        3.31.0
 Release:        0
 Summary:        CLI tool to lint text with extensible markup format support
 License:        MIT
@@ -26,7 +26,8 @@ URL:            https://github.com/errata-ai/vale
 Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  gcc-c++
-BuildRequires:  golang(API) >= 1.25
+BuildRequires:  tree-sitter-devel
+BuildRequires:  golang(API) >= 1.27
 
 %description
 Vale is a command-line tool that brings code-like linting to prose. It's fast,
@@ -47,7 +48,7 @@ https://vale.sh/
 
 %build
 # Build the binary.
-%ifnarch ppc64
+%ifnarch ppc64le
 export GOFLAGS="-buildmode=pie"
 %endif
 go build \

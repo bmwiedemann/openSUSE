@@ -1,4 +1,494 @@
 -------------------------------------------------------------------
+Fri Dec 11 14:48:31 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.31.0:
+  * feat: Give script rules a setup and a pattern finder
+  * fix: Time rules with the performance counter on Windows
+  * feat: Add an MCP server, as vale mcp
+  * ci: Time builds over real documentation, when asked
+  * fix: Count a component as what holds a block in MDX
+  * fix: Leave a list marker out of a table row's cells
+  * fix: Compare a heading's title, not what is written around it
+  * fix: Place a block by its own words, not its images' alt text
+  * ci: Unpack DITA-OT with 7z on Windows
+  * test: Keep the reStructuredText target test out of the wasm build
+  * fix: Read an indented reStructuredText target
+  * fix: Read a layout count a block lacks as 0
+  * fix: Place a block on the line its reader gives
+  * fix: Refuse a drive-letter path as a script import
+  * fix: Count repetition's max over one run
+  * feat: Give a script the lines a definition is written on
+  * feat: Test a style's module with vale test
+  * feat: Give a script the page's links, anchors and definitions
+  * feat: Give a script functions, imports and message args
+  * fix: Place a match after a line that ends in a space (#1249)
+  * feat: Read QDoc's \value entries as a table (#1248)
+  * fix: Let a file-sized scope leave a format out
+  * chore: Bump prose to v3.3.8
+  * test: Build the QDoc block test in the slim build
+  * fix: Count a table's words in a page's metrics
+  * feat: Give every format the same meta classes, counts and prose
+  * feat: Read QDoc blocks and spans as written
+  * fix: Read an inline HTML block element in MDX as a block of its own
+  * fix: Quote the tagged nouns a non-English heading keeps capitalized
+  * feat: Read what a block holds as each format writes it
+- Packaging improvements:
+  * Update to BuildRequires: golang(API) >= 1.27 matching go.mod
+  * Add BuildRequires: tree-sitter-devel
+
+-------------------------------------------------------------------
+Sat Dec  5 14:50:43 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.30.0:
+  * ci: Write the release notes from the site's script
+  * fix: Match a :has() whose selector runs past one step
+  * fix: Read a LaTeX image, a reStructuredText target, and a QDoc link's address as meta
+  * fix: Leave a code block the line that opens it under a paragraph
+  * feat: Skip a script that runs out of time on a file, and let a rule set its limit
+  * fix: Run a doc(...) rule beside rules on the page as written
+  * fix: List VALE_CACHE_DIR in ls-vars
+  * fix: Read a reStructuredText :name: option as an id
+  * fix: Give an AsciiDoc block the line it is read from
+  * perf: A warm --cache run builds no file, and output is drawn directly
+  * perf: Pack the results --cache keeps
+  * feat: Add front matter and footnotes as raw scopes
+  * feat: Give every rule params
+  * feat: Add :first-block to doc()
+  * feat: Let a scope be the whole of an existence rule, and a script's parameter a list
+  * perf: Hold a block's layout counts in an array
+  * feat: Give a script on a table its rows
+  * feat: Add the delimiter scope
+  * feat: Add :heading to doc()
+  * perf: Ask a token where a lookahead says its match starts
+  * fix: Look for an Org block from the line it is written on
+  * chore: Keep go-org in the repository
+  * fix: Look for a Typst block from where it is written
+  * chore: Keep typst2vast in the Typst module
+  * fix: Look for a QDoc block from the line it is written on
+  * fix: Look for a LaTeX block from where it is written
+  * fix: Look for an HTML block from where it is written
+  * fix: Read pandoc's Highlighting as code in LaTeX
+  * fix: Place an inline element where it was read
+  * fix: Don't mask a made-up id's words out of the prose
+  * fix: Look for a block from the line its converter read it on
+  * perf: Mask a check's matches in the walker's bytes
+  * perf: Place an alert from its block, not from the top of the page
+  * chore: Keep the AsciiDoc and reStructuredText converters in the repository
+  * perf: Stop looking for a link target the page doesn't hold
+  * perf: Write each file's alerts as JSON on its own
+  * perf: Don't read a page as prose when no rule reads prose
+  * perf: Pass over a line whose matches would all be thrown away
+  * perf: Ask a token only where its match can start
+  * perf: Compile and scan faster in regexp2
+  * perf: Ask only the inline elements around a match
+  * chore: Keep regexp2 in the regex package
+  * perf: Find a block's addresses without a pattern
+  * perf: Answer a metric's sum without a script, and time it only when one runs
+  * feat: Tell a block under front matter from the page's first
+  * feat: Add the label scope, and end an address where its link's text does
+  * fix: Narrow raw by a scope it only leaves out
+  * fix: Place blocks under a heading that follows front matter
+  * fix: Read nothing inside inline math
+  * fix: End a table at an indented row, and place an item written after a marker
+  * Fix fragments and table columns, and hold rumdl's list rules to rumdl
+  * fix: Retry downloads that get a nonstandard status
+  * fix: Keep Org's ---, --, and ... as typed
+  * feat: Give scripts the page's blocks, and scopes addresses and info strings
+  * feat: Add emphasis, math, and link states to what a scope beside raw reads
+  * chore: Bump prose to v3.3.7
+  * feat: Fix markup rules in place, and give scripts and scopes more to read
+  * feat: Count headings and fences on blocks as written
+  * feat: Add `first` to consistency, and judge late blocks by comment regions
+  * feat: Let a metric's formula be the whole test
+  * feat: Report each line a metric bounds, and what a list opens with
+  * perf: Ask a DFA first whether a block can match
+  * fix: Run TestRawParity only in a full build, and on any line ending
+  * fix: Leave a pattern's spaces alone in rules on blocks as written
+  * feat: Read blocks as written in AsciiDoc, reST, Org, HTML and Typst
+  * feat: Read a page's links, images and anchors as meta scopes
+  * feat: Measure a block's layout with metric, and select its first line
+  * feat: Narrow raw by doc() to a page's blocks as written
+  * fix: Compile a metric's condition once, not once per block
+  * chore: Bump prose to v3.3.6
+  * feat: Add --cache to lint only the files that changed
+  * perf: Read a doc() page from its parsed tree
+  * perf: Work out per-run values once
+  * perf: Ask Go's regexp first whether a block can match
+  * fix: Place Markdown alerts after fences, in footnotes, and in inline code
+  * Check that the prose models release exists
+  * Add the npm packages
+  * fix: Read a wrapped QDoc signature as markup
+  * fix: Reject rules missing required fields and report every YAML error
+  * fix: Reject mistyped paths and unknown flag values
+  * fix: Order package configs from files, clean up temp dirs, stop package loops
+  * fix: Time out stalled downloads and order package configs numerically
+  * fix: Keep the sync record in .vale-config, ignored
+  * feat: Skip broken package rules and add sync --if-needed
+  * chore: Bump prose to v3.3.5
+
+-------------------------------------------------------------------
+Thu Nov 26 14:04:03 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.29.0:
+  * feat: Add IgnoredPaths
+  * ci: Link a release's blog post
+  * fix: Read math shorthands and place rewritten words in LaTeX
+  * chore: Accept 'Kato' in the vocabulary
+  * chore: Embed typst2vast v0.2.0
+  * docs: Credit the author in the README
+  * chore: Drop typst2vast from the image
+  * feat: Read Typst with an embedded typst2vast
+  * feat: Lint LaTeX
+  * feat: Pin a package to its archive's digest
+  * fix: Load a grammar once when files of its language are linted at once
+  * fix: Compare a wrapped phrase as one line against its swap
+  * chore: Bump prose to v3.3.3
+  * fix: Anchor the list-number pattern so a version isn't one
+  * fix: Skip character classes when finding a substitution key's lookarounds
+  * fix: Fill in a substitution's capture groups when its key has a lookbehind
+  * fix: Anchor a doc() selection without claiming its text is contiguous
+  * fix: Place a doc() match in its element, not at an earlier copy
+  * fix: Read Rust block comments, and a Python module docstring after comments
+  * fix: Match a large vocabulary, and load it and dictionaries faster
+  * fix: Match a large vocabulary instead of failing on it
+  * chore: Name both rule paths when a parent is missing
+  * test: Skip the View order test without views
+  * feat: load rules from `.yaml` files as well as `.yml` (#1232)
+  * fix: Pick a file's View by section order, the later one winning
+  * chore: Update prose to v3.3.2 (#1234)
+  * chore: Update regexp2 to v2.5.7
+  * perf: Derive a pattern's prefilter on first use
+  * perf: Split a rule's tokens when one is anchored
+  * fix: A raw-text tag in prose no longer swallows the rest of the document
+  * perf: Anchor sequences on their rarest token, and filter on lookarounds
+  * perf: One memo lookup per block, and remember sequence rules
+  * build: Add vale_nodict to leave out the default dictionary
+  * ci: Leave e2e out of the minimal-tags test run
+  * fix: Stop IgnoredClasses growing with every HTML file
+  * fix: sync a package whose archive root differs from its name
+  * chore: buld wasm
+  * perf: Find a rule's literals in one pass
+  * test: Expect write-good 0.5.0 messages
+  * perf: Smaller wasm build and faster rule matching
+  * build: Strip and pack the grammar modules
+
+-------------------------------------------------------------------
+Thu Nov 19 14:53:37 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.28.1:
+  * fix: A raw-scoped rule keeps its spaces literal
+  * fix: Only a space between words matches a line wrap
+
+-------------------------------------------------------------------
+Thu Nov 19 13:55:50 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.28.0:
+  * chore: Slim the Docker image and publish it on release
+  * chore: Slim the Docker image
+  * feat: Read Markdoc
+  * fix: Read every apostrophe entity as an apostrophe
+  * fix: A run that wraps in a list item is placed where it is
+  * chore: Bump gobwas/glob to v1.1.0
+  * chore: Pin rstgo and adocgo
+  * feat: Read reStructuredText and AsciiDoc in process
+
+-------------------------------------------------------------------
+Thu Nov 12 19:18:19 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.27.0:
+  * fix: Ignore the zig cache"
+  * fix: Name the dictionary directory the same way everywhere
+  * fix: let a hard line break keep a nested list separate (#1226)
+  * fix: Run sentence-scoped rules on code comments
+  * feat: The English-built checks follow Lang
+  * fix: Lang in [*], and a grammar the cache can't take
+  * feat: Sync the grammars the sections imply
+  * chore: Bump prose to v3.3.0
+  * feat: A vale_nocode build without the grammar runtime
+  * ci: Put DITA-OT on the Windows PATH
+  * chore: Pin prose to the branch head
+  * chore: Bump prose for the new English tagger
+  * fix: Download the grammar sources before building
+  * feat: Run tree-sitter grammars as WebAssembly
+  * feat: Run tree-sitter grammars as WebAssembly
+  * chore: Build with Go 1.27.3
+  * feat: Let ls-metrics take several paths
+  * fix: Give Asciidoctor.js a JavaScript converter
+  * feat: Download language models on sync
+  * feat: Lint a file in the language its configuration names
+  * chore: Bump prose
+  * test: Correct three expected alert positions
+  * fix: A match in text the converter rewrote is placed where it is
+  * fix: An undefined Sphinx substitution is skipped, not read as prose
+  * fix: A sentence-case rule accepts an acronym
+
+-------------------------------------------------------------------
+Sat Oct 31 14:56:51 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.26.0:
+  * fix: Create bin/ before copying the wasm loader into it
+  * fix: A sentence or title capitalization rule no longer slows with each exception
+  * feat: Resolve a configuration in the browser build
+  * fix: An ignored class covers an image's alt text
+  * feat: string-config and in-memory entry points
+  * feat: A Config reads its assets through a filesystem of its own
+  * fix: Run a `Transform` stylesheet with no network, writes, or directories
+  * feat: Lint a converted format in the browser from the host's HTML
+  * feat: Build Vale for the browser
+
+-------------------------------------------------------------------
+Thu Oct 22 18:35:09 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.25.0:
+  * fix: A percent-encoded link target no longer drops a later alert
+  * fix: A `.tsx` file is parsed with the TSX grammar
+  * fix: A phrase in a rule matches across a line wrap
+  * fix: Compile the spelling exception pattern once per vocabulary
+  * feat: Find `vale.ini` in a project's `.config` directory
+  * docs: Add FLOSS
+  * fix: A tag inside a link's text no longer crashes `scope: link`
+  * test: Guard the casing-and-code scenario on rst2html
+  * fix: A wrapped list item or blockquote is placed by runs, not by searching for its text
+  * fix: A doc-comment mask drops only an alert whose match lies inside it
+  * fix: An alert in a comment is placed by what extraction took off its line
+  * fix: A `sequence` match holding inline markup is placed through the block's runs
+  * fix: An `occurrence` message's count fills `%s` as well as `%d`
+  * fix: `.mjs`, `.cjs`, `.mts`, and `.cts` are JavaScript and TypeScript, and a mapped file's grammar comes from the format it is read as
+  * fix(lint): take the tree-sitter grammar from a [formats] mapping when the extension has none (#1204)
+  * fix: AsciiDoc cross-references without text render as empty links
+  * fix: MDX elements that span lines no longer lose later alerts, and a list that takes a non-item no longer panics
+  * fix: MDX reads JSX inside expressions, escapes in attributes, and multiline template literals
+  * fix: An unreadable document no longer stops the run, and a package's dropped styles are named
+  * fix: `Vocab` works in `[*]`, and `Vocab = NONE` clears inherited vocabularies
+  * feat: Spelling alerts say when a word is a casing mistake or looks like code
+  * fix: Vale.Terms finds terms that start or end with punctuation, like `C++` and `.NET`
+  * feat: YAML vocabularies, and affix flags in vocabularies and rules
+  * feat: The default dictionary knows common technical vocabulary
+  * docs: remove studio
+  * docs: Remove DO
+
+-------------------------------------------------------------------
+Thu Oct  1 17:52:13 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.24.0:
+  * fix: A rule whose `tests` don't parse fails `vale test` instead of vanishing
+  * refactor: Typed errors, pattern errors at the token, and readable contexts
+  * fix: Errors show the real exit code, honor --no-color, and point at the config
+  * feat: `BasedOnStyles = NONE`, the spelled-out empty value
+  * perf: Don't parse a file no rule can run on
+  * feat: Conditional sections, `[glob if expr]`
+  * feat: `vale test`, and install a package's own dependencies for it
+  * fix: Keep a fenced block skipped when both `pre` and `code` are in SkippedScopes
+  * fix: Keep non-breaking and narrow spaces beside inline markup
+  * feat(code): parse C# comments with the C# grammar (#1196)
+  * test: add `vale test` cases
+
+-------------------------------------------------------------------
+Fri Sep 25 02:04:04 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.23.0:
+  * spelling: Read faster on large files, and read figures and inline QDoc omissions
+  * feat: Read a data file's comments beside its View, and a page's description
+  * fix: Honor a code View's scope type, mask doc-comment conventions, drop directives, and read Org keywords and footnotes in place
+  * fix: scalar settings reach the built-in rules, and YES and NO read as bools
+  * fix(rst): run the spawned rst2html in Python's UTF-8 mode
+  * docs: add discord
+  * fix(rst): read and write UTF-8 whatever the console's code page
+  * feat: sync installs the release this Vale supports
+  * fix: give a plain-text file a summary, so metric rules and ls-metrics see it
+  * fix: pool Docutils on Windows, where rst2html is a launcher with no shebang
+  * fix(mdx): keep a code fence after a one-line element out of an HTML block (#1194)
+  * feat: one [sphinx] section for reStructuredText and MyST
+  * fix: place a script rule's matches by the block they index, not the file
+  * feat: read a plain-text manuscript's chapters, and measure speech and pace
+  * feat: read the body of a directive Docutils does not know as prose
+  * feat: Selectors Level 4 in doc(...)
+  * feat: named scopes, readability variables, and test coverage
+  * fix: read a YAML file's comments through a tree-sitter View (#1188)
+  * feat(code): add Kotlin comment extraction (#1183)
+  * fix: place a paragraph that opens with inline content at its own text (#1186)
+  * fix: place a match that wraps into an indented or quoted line (#1185)
+  * fix: locate a match past a multi-byte mask (#1184) (#1193)
+  * chore(deps): bump github.com/tomwright/dasel/v3 from 3.10.1 to 3.11.2 (#1190)
+  * ci: allow benchstat to select its required Go toolchain
+  * fix: place a summary-scoped alert on the prose it counted
+  * fix: metric positions in sentence scope
+  * feat: allow metrics to report scoped locations
+  * fix: put a fragment file back before the raw scope runs (#1182)
+  * feat: add a quote scope for the text between quotation marks
+  * fix: gather a leaf element's own text for a doc(...) selection on it
+  * feat: accept a selector group at the top level of doc(...)
+  * fix: find a package directory whose case differs from the URL basename
+
+-------------------------------------------------------------------
+Thu Sep 17 15:05:04 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.22.0:
+  * fix: keep a URL out of prose in code comments and RST
+  * feat: let a scope negate an inline element
+  * perf: convert a run's DITA files in one toolkit run
+  * feat: apply ignore patterns to DITA
+  * fix: cover a promoted RST title with the comment region written above it
+  * fix: apply a vale-off region to a footnote written inside it
+  * test: pin a vale-off region after front matter and import lines (#1073)
+  * fix: locate a block's later matches in that block, not in a later copy of its text
+  * feat: match a vocabulary phrase across a line wrap, read a period as text, and offer the term as a fix
+  * feat: suggest from the project's own words
+  * fix(mdx): lint a one-line element's text as prose, and keep alerts out of JSX tags
+  * fix: place front-matter alerts by the field's position, not by searching the file
+  * fix(mdx): end an expression at its brace, keep prose after it, and parse indented blocks
+  * fix: keep the whitespace before an inline comment, so the words around it stay apart
+  * perf: bound the inline-markup lookahead by byte length, not a rune count of the whole context
+  * fix: read a notebook cell's source with a tagless switch,
+  * feat: let a section name its own vocabularies
+  * perf: share a loaded dictionary across spelling rules, and take the regexp2 fold fix
+  * feat: lint a Vale rule by its message and description, not its patterns
+  * feat: let a spelling rule split identifiers and check their parts
+  * feat: suggest in Hunspell's order, and score suggestions against its fixtures
+  * fix: read affix headers with trailing fields, escaped slashes, any-script digits, and Turkic casing
+  * feat: honor `IGNORE`, convert input by the longest `ICONV` rule inside spell, and read ß as SS in all-caps under `CHECKSHARPS`
+  * fix: read a `COMPOUNDRULE` as flags and operators, quote its words, and match a capitalized word lower-cased
+  * perf: resolve affixed words lazily from roots, and read dictionaries as Hunspell does: per SET, byte flags without FLAG, literal hyphens in classes
+  * feat: adopt Hunspell's case model, and keep ignore-list words case-lenient
+  * feat: pass Hunspell's German compounding fixtures: `CHECKCOMPOUNDREP`, `COMPOUNDWORDMAX`, prefix strips, and circumfix pairing across levels
+  * feat: apply `CHECKCOMPOUNDPATTERN`, with replacements, and keep an `ONLYINCOMPOUND` suffix off a compound's end
+  * feat: check compound position flags, permit and forbid flags, `ONLYINCOMPOUND`, `FORCEUCASE`, and word pairs
+  * feat: check compound boundaries, apply Hunspell's default BREAK rules, and forbid words per homonym
+  * test: run Hunspell's own fixtures as a conformance suite
+  * feat: let an empty `BasedOnStyles` reset a file's inherited rule settings, and add `UNSET`
+  * feat: let a formats key name a file or a glob, not only an extension
+  * fix: accept the upper-cased form of a capitalized entry, and suggest in the word's case
+  * feat: let a caller observe each block and time each rule
+  * perf: segment a file only when a sentence-scoped rule runs on it
+  * chore: add commit msg hook
+  * fix: `hasCaptureGroup` logic
+
+-------------------------------------------------------------------
+Wed Sep  9 21:58:41 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.21.0:
+  * perf: index the walker's context instead of scanning it
+  * perf: index rune positions and resume column counts per block
+  * chore: accept configs and docstring in vocab
+  * docs: add GitBook badge
+  * docs: README
+  * docs: update README
+  * feat: apply BlockIgnores and TokenIgnores to HTML
+  * fix: keep the source's space between a dash and inline markup (#1177)
+  * fix: a sequence rule with a negated scope double-reports every match (#1169)
+  * fix: make the CLA bot signable
+  * feat: lint Jupyter notebooks as a format of their own
+  * feat: join a selected list into one value, so a notebook cell is one block
+  * feat: let a conditional look for its consequent in another View scope
+  * fix: apply a dasel View to any file its section matches
+  * feat: give an unfilled textfsm value an empty scope, so min can report it
+  * test: read past Git's comment lines in the commit View
+  * fix: name the file and both dasel causes when a View selector fails
+  * fix: let a raw pattern contain a percent sign
+  * fix: place a zero-width match, and report a rule error under a View
+  * fix: keep a package's StylesPath out of the path list, and let the project's rule settings win
+  * ci: tell the docs about a release
+  * feat: validate actions at load, carry their suggestions, and let edit run a pipeline
+  * feat: read plain text through TextFSM templates as a view engine
+  * feat: select document elements with doc(...) and measure any block
+  * fix: keep a line break after inline markup (#1174)
+
+-------------------------------------------------------------------
+Wed Sep  2 22:45:46 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.20.0:
+  * fix: report an occurrence shortfall at the scope that fell short
+  * feat: add an apply mode to vale fix
+  * fix: honor comment directives at any indent
+  * feat: report per-check alert counts under `--counts`
+  * docs: add contributor license agreement and PR comments
+  * docs: add AI-Assisted Contributions
+  * ix: mask an inline element in SkippedScopes instead of dropping it
+  * feat(spell): honor Hunspell BREAK rules
+  * fix(config): keep escaped commas in TokenIgnores and BlockIgnores
+  * fix(spell): narrow COMPOUNDMIN inside its range check
+  * chore: bump golang.org/x/crypto to v0.55.0
+  * feat: tune a rule's scalars from configuration
+  * feat: a rule can extend another rule
+  * feat: nested rule directories, and test cases in-source
+  * feat: satisfy negated sequence tokens at boundaries; add region exceptions
+  * Satisfy negated sequence tokens at sentence boundaries
+  * fix: parse a compound stanza at a fixed width, not the target's (#1159)
+  * refactor: other org refs
+  * refactor: migrate org
+  * fix: read a self-closing tag as the boundary it is (#1157)
+
+-------------------------------------------------------------------
+Wed Aug 26 20:43:38 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.19.0:
+  * fix: strip a comment's delimiters, not its prose's (#1151)
+  * feat(code): add Elixir comment and doc-attribute extraction (#1151)
+  * feat: let a sequence token ask for repeated occurrences (#899)
+  * feat: lint a JSX element's children as the Markdown they are (#1155)
+  * fix: lint a block title as written, without its generated label (#1152)
+  * docs: update contributing for native MDX and Typst
+
+-------------------------------------------------------------------
+Wed Aug 19 23:39:20 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.18.0:
+  * fix: stop element-scoped rules from matching sentence fragments (#1150)
+  * fix: don't treat a word before a code span as inline markup (#1147)
+  * fix: stop corrupting suggestions containing 'PIPE'
+  * fix: compile glob patterns once at construction (#1145)
+  * fix(ls-metrics): prevent panic on empty directory (#1144)
+  * fix(core): resolve Lang and Transform in section order, not map order (#1143)
+  * fix(dita): report dita's own error output instead of just the exit status (#1141)
+  * refactor: satisfy revive's empty-block
+  * fix: close display math on any line ending with `$$` (#1148)
+  * fix(lint): treat an HTML comment as a text boundary outside inline elements (#1140)
+  * docs: add new spotlight
+  * feat: add `--plain-progress`
+  * feat: log each package when sync isn't writing to a terminal
+  * fix: mark a QDoc image that has no alt text, and publish inline ones
+  * Keep the extracted text one line per source line (#1135)
+  * refactor: CLI clean up and subcommand help
+  * feat: add `vale test`
+  * fix: read a shebang as a POSIX path
+  * fix: read a .qdocinc as the include it is, and keep meta out of prose
+  * fix: only hand the Docutils source to a Python interpreter
+  * fix: stop a string run's helper processes the way a file run does
+  * fix: keep \`vale off\` working when QDoc prose is escaped
+  * fix: escape QDoc markup
+  * fix: treat a snippet marker inside a QDoc comment as markup
+  * feat: add a meta scope for a document's machine-readable content
+  * fix: close QDoc's code blocks on the right command, and scope its divs
+  * fix: read only \`/*!\` as QDoc, and cover commands
+  * fix: keep a rule's level in the section that set it
+  * fix: honor IgnoredScopes when a markup format is mapped onto source
+  * fix: place a match inside a block that inline markup rewrote
+  * fix: don't mask an autolink's URL twice
+  * fix: skip `$…$` inline math
+  * fix: lint a tight list item's own text as its own block
+  * Don't lint a shebang as a comment (#1134)
+  * fix: report spans against the file's actual bytes
+  * test: pin issue 1007's frontmatter and blockquote scenarios
+  * feat: support the .scss extension
+  * test: add QML case
+  * feat: extract Lua, PHP, Haskell, R, and Perl comments with tree-sitter
+  * eat: support QML sources via qml = qdoc
+  * fix: treat only block comments as QDoc documentation
+  * ci: install typst2vast, drop mdx2vast
+  * feat: support Typst
+  * fix: place a rewritten block by its longest word, not its last
+  * fix: skip a repeated match's prior occurrences by count, not by masking
+  * feat: support QDoc
+  * feat: support Quarto
+  * feat: parse MDX natively, dropping mdx2vast
+  * feat: support MyST
+  * fix: read the character actually beside a match for inline code
+  * feat: lint R Markdown out of the box
+  * fix: strip tab indentation from block comments (#1131)
+  * fix: switch on what every term of a chained scope needs
+  * fix: keep 'scope: paragraph' out of headings, tables, lists, and blockquotes
+
+-------------------------------------------------------------------
 Wed Aug 05 20:17:58 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
 
 - Update to version 3.17.1:
