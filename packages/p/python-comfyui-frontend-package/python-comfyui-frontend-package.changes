@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Dec 14 01:22:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.61.20 (backport fixes on core/1.61):
+  * Agent: hold a new-chat send while the local agent restarts;
+    send the Desktop partner-node token to the local agent
+  * Workflow: clean workflow save names
+  * Vendored DOMPurify unchanged at 3.4.17; setup.py
+    byte-identical, so still no RPM Requires
+
+-------------------------------------------------------------------
 Sat Dec 12 07:03:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.61.19 (backport fixes on core/1.61):

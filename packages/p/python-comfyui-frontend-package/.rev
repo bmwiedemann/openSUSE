@@ -399,4 +399,12 @@ warnings, 0 badness; %check imports under python3.13 and python3.14.</comment>
     <comment>Update python-comfyui-frontend-package to 1.61.19 (backport fixes on core/1.61)</comment>
     <requestid>1405357</requestid>
   </revision>
+  <revision rev="35" vrev="1">
+    <srcmd5>b69a6bb31766c9bf7ce31e2e2350e40d</srcmd5>
+    <version>1.61.20</version>
+    <time>1797282837</time>
+    <user>anag_factory</user>
+    <comment>Update to 1.61.20: agent hold-send and partner-node token, clean workflow save names</comment>
+    <requestid>1405818</requestid>
+  </revision>
 </revisionlist>
