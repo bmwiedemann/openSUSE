@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:51 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * ecm_add_installed_library_check: test headers with Qt strict mode 6.12
+  * PackageJob: Don't delete the target of a symlinked package on uninstall (kde#508717)
+  * Fix and simplifiy packagestructuretest
+  * Simplify PackageJob update regression test
+  * Address reviewer feedback on PackageJob update async fix
+  * Fix synchronous package update execution
+  * Clean forward and includes
+  * CMake config: deprecate Package_{INSTALL_PREFIX/INCLUDE_DIR/LIBRARIES) vars
+  * Update version to 6.33.0
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:21 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
