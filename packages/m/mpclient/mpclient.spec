@@ -17,7 +17,7 @@
 
 
 Name:           mpclient
-Version:        0.35
+Version:        0.36
 Release:        0
 Summary:        A minimalist command line interface to MPD
 License:        GPL-2.0-or-later
@@ -30,7 +30,7 @@ BuildRequires:  ninja
 BuildRequires:  pkgconfig
 BuildRequires:  python3-Sphinx
 BuildRequires:  rsync
-BuildRequires:  pkgconfig(libmpdclient)
+BuildRequires:  pkgconfig(libmpdclient) >= 2.20
 
 %description
 A client for MPD, the Music Player Daemon. mpc connects to a MPD

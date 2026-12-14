@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 12 14:09:27 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 0.36:
+  * Add the "tags", "addid" and "addtagid" commands
+  * "status": add the "%lastloadedplaylist%" format
+  * Fix "delplaylist" with multiple positions, reading arguments
+    from stdin, search commands with an odd number of arguments,
+    and waiting after an update id wraparound
+  * Require libmpdclient 2.20 or newer and a C11 compiler
+
+-------------------------------------------------------------------
 Sun Jun 21 10:50:08 UTC 2026 - Илья Индиго <ilya@ilya.top>
 
 - Added mpc-0.35.tar.xz.sig and mpclient.keyring for source validation.
