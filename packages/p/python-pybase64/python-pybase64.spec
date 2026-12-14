@@ -23,23 +23,26 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-pybase64
-Version:        1.5.2
+Version:        1.5.3
 Release:        0
 Summary:        Fast Base64 encoding/decoding
 License:        BSD-2-Clause
 URL:            https://github.com/mayeut/pybase64
 Source:         https://files.pythonhosted.org/packages/source/p/pybase64/pybase64-%{version}.tar.gz
+# PATCH-FIX-OPENSUSE pybase64-no-cmake-fallback.patch: drop the
+# cmake-fallback override stanza using "if.not.env" (needs
+# scikit-build-core >= 1.1.2; Factory ships 1.0.3).
+Patch0:         pybase64-no-cmake-fallback.patch
 BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest}
-# Upstream pyproject.toml: requires = ["setuptools>=77"]. The floor matters:
-# PEP 639 License-Expression metadata, which the test suite asserts on, is
-# only emitted from setuptools 77 onwards.
-BuildRequires:  %{python_module setuptools >= 77}
-BuildRequires:  %{python_module wheel}
+# Upstream pyproject.toml build-system requires scikit-build-core>=1
+# (setuptools backend dropped at 1.5.3); ninja is its default generator.
+BuildRequires:  %{python_module scikit-build-core >= 1}
 BuildRequires:  cmake
 BuildRequires:  fdupes
 BuildRequires:  gcc
+BuildRequires:  ninja
 BuildRequires:  python-rpm-macros
 %if %{with libalternatives}
 BuildRequires:  alts
@@ -68,14 +71,11 @@ decode functions and ships a command line tool.
 %python_expand %fdupes %{buildroot}%{$python_sitearch}
 
 %check
-# The PyPI sdist ships tests/ but omits the tests/utils.py helper, which lives
-# only in the git tree, so tests/test_pybase64.py and tests/test_benchmark.py
-# cannot even be imported - both start with "from . import utils".
-# test_main.py and test_packaging.py are self-contained and do run;
-# tests/test_packaging.py::test_sbom is deselected because it asserts a
-# CycloneDX SBOM that only the official PyPI wheels carry.
+# Only the self-contained test_main.py and test_packaging.py run
+# (test_sbom deselected: it asserts a CycloneDX SBOM only the official
+# PyPI wheels carry); the round trip below covers the C extension.
 %pytest_arch tests/test_main.py tests/test_packaging.py -m "not pypi_distribution"
-# The functional test module is the one that cannot run, so also exercise the
+# Also exercise the
 # built C extension with a round trip.
 %python_expand PYTHONPATH=%{buildroot}%{$python_sitearch} $python -c "import pybase64; assert pybase64.b64decode(pybase64.b64encode(b'hello world')) == b'hello world'"
 
@@ -88,7 +88,7 @@ decode functions and ships a command line tool.
 %pre
 %python_libalternatives_reset_alternative pybase64
 
-%files %python_files
+%files %{python_files}
 %license LICENSE
 %doc README.rst
 %python_alternative %{_bindir}/pybase64

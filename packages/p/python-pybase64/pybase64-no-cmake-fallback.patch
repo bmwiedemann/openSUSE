@@ -1,0 +1,27 @@
+openSUSE Factory ships python-scikit-build-core 1.0.3, which does not
+understand the "if.not.env" override matcher (TypeError: Unknown
+overrides: not) and therefore fails the build already at settings-read
+time. Upstream CI pins scikit-build-core 1.1.2, which does.
+
+The dropped stanza only retries a failed cmake configure as a pure-python
+wheel outside cibuildwheel. In this package the C extension is the point,
+so a failed native configure must fail the build loudly rather than
+silently shipping the fallback wheel. Keep the stanza dropped even after
+the distro backend catches up.
+
+Index: pybase64-1.5.3/pyproject.toml
+===================================================================
+--- pybase64-1.5.3.orig/pyproject.toml
++++ pybase64-1.5.3/pyproject.toml
+@@ -56,11 +56,6 @@
+ if.env.READTHEDOCS = true
+ wheel.cmake = false
+
+-[[tool.scikit-build.overrides]]
+-if.failed = true
+-if.not.env.CIBUILDWHEEL = true
+-wheel.cmake = false
+-
+ [[tool.dynamic-metadata]]
+ provider = "scikit_build_core.metadata.regex"
+ field = "version"

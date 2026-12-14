@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sun Dec 13 12:51:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.5.3:
+  * Move to the scikit-build-core build backend (setup.py and
+    MANIFEST.in removed, CMakeLists.txt added)
+  * Release the GIL conditionally (speed-up for small inputs)
+  * Move encode/decode helpers to the native extension and use
+    fastcall (speed-ups)
+  * Do not use PyBytesWriter on Python 3.15+ (speed-up)
+  * Bump bundled libbase64 to 4de10e0
+  * Move PyPy 3.12 wheels to pp312-pypy312_pp81
+  * Switch build requirements from setuptools to scikit-build-core
+    plus ninja (upstream dropped the setuptools backend)
+  * Add pybase64-no-cmake-fallback.patch: drop the cmake-fallback
+    override stanza using "if.not.env", which Factory's
+    scikit-build-core 1.0.3 cannot parse (upstream CI pins 1.1.2)
+
+-------------------------------------------------------------------
 Wed Nov 11 12:57:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.5.2:

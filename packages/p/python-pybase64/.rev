@@ -52,4 +52,12 @@ Built and verified on x86_64: rpmlint 0 errors / 0 warnings / 0 badness, %check 
     <comment>Update to 1.5.2</comment>
     <requestid>1396898</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>9a8a0a06dd699667621a9b49df612b9e</srcmd5>
+    <version>1.5.3</version>
+    <time>1797283217</time>
+    <user>anag_factory</user>
+    <comment>Update python-pybase64 to 1.5.3; Leap 16.1/15.7 builds disabled in the branch (scikit-build-core&gt;=1 missing on Leap)</comment>
+    <requestid>1405879</requestid>
+  </revision>
 </revisionlist>
