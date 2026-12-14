@@ -16,25 +16,28 @@
 #
 
 
+%bcond_without libalternatives
 %{?sle15_python_module_pythons}
 Name:           python-show-in-file-manager
-Version:        1.1.6
+Version:        1.1.8
 Release:        0
 Summary:        Open the system file manager and select files in it
 License:        MIT
 URL:            https://github.com/damonlynch/showinfilemanager
-Source:         https://files.pythonhosted.org/packages/source/s/show-in-file-manager/show_in_file_manager-%{version}.tar.gz
+Source:         https://files.pythonhosted.org/packages/source/s/show_in_file_manager/show_in_file_manager-%{version}.tar.gz
 BuildRequires:  %{python_module hatch-argparse-manpage}
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module packaging}
 BuildRequires:  %{python_module pip}
+BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module pyxdg >= 0.25}
+BuildRequires:  alts
 BuildRequires:  fdupes
+BuildRequires:  procps
 BuildRequires:  python-rpm-macros
+Requires:       alts
 Requires:       python-packaging
 Requires:       python-pyxdg >= 0.25
-Requires(post): update-alternatives
-Requires(postun): update-alternatives
 BuildArch:      noarch
 %python_subpackages
 
@@ -53,17 +56,15 @@ the user to quickly do something with them.
 %install
 %pyproject_install
 %python_clone -a %{buildroot}%{_bindir}/showinfilemanager
+%python_group_libalternatives showinfilemanager
 %python_expand rm %{buildroot}%{$python_sitelib}/man/showinfilemanager.1
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
 
-#%%check
-# There are not python tests
+%check
+%pytest tests
 
-%post
-%python_install_alternative showinfilemanager
-
-%postun
-%python_uninstall_alternative showinfilemanager
+%pre
+%python_libalternatives_reset_alternative showinfilemanager
 
 %files %{python_files}
 %doc CHANGELOG.md README.md RELEASE_NOTES.md

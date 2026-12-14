@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sat Dec 12 14:09:30 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 1.1.8:
+  * 1.1.8 ships the test suite in the source archive
+  * 1.1.7 requires Python 3.11 or newer
+  * 1.1.7 fixes file: and smb: URI handling, UNC and quoted paths
+    on Windows and WSL, globbing of existing filenames with
+    brackets, and file manager detection and error reporting
+- Convert to libalternatives.
+- Enable %check with the tests now shipped in the source archive
+  (BuildRequires: procps for the process-cleanup test).
+
+-------------------------------------------------------------------
 Sat Apr 25 21:13:49 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.1.6:
