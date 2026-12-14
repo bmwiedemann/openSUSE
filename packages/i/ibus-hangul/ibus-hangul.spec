@@ -24,6 +24,7 @@ License:        GPL-2.0-or-later
 Group:          System/I18n/Korean
 URL:            https://github.com/libhangul/ibus-hangul
 Source:         https://github.com/libhangul/ibus-hangul/archive/%{version}/%{name}-%{version}.tar.gz
+Source1:        ibus-hangul-gui-test.sh
 BuildRequires:  fdupes
 BuildRequires:  gettext
 BuildRequires:  hicolor-icon-theme
@@ -47,18 +48,50 @@ Provides:       locale(ibus:ko)
 The Hangul engine for IBus platform. It provides Korean input method from
 libhangul.
 
+# gnome-desktop-testing is only available in Tumbleweed/Factory. Leap
+# 16.0/16.1 build the main package without the tests subpackage.
+%if 0%{?suse_version} >= 1699
+%define with_installed_tests 1
+
+%package tests
+Summary:        Upstream testsuite for %{name}
+Group:          System/I18n/Korean
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       dbus-1-daemon
+Requires:       gnome-desktop-testing
+Requires:       ibus
+Requires:       ibus-gtk3
+
+%description tests
+The upstream GUI test for the IBus Hangul engine, installed so it can be
+run against the installed package. Run it with
+gnome-desktop-testing-runner ibus-hangul.
+%endif
+
 %prep
 %setup -q
 
 %build
 autoreconf -fi
 %configure --disable-static \
+%if 0%{?with_installed_tests}
+           --enable-installed-tests \
+%endif
            --libexecdir=%{_ibus_libexecdir}
 %make_build
 
 %install
 %make_install
 ln -sf %{_ibus_libexecdir}/ibus-setup-hangul %{buildroot}%{_bindir}/ibus-setup-hangul
+%if 0%{?with_installed_tests}
+test_bin=%{buildroot}%{_ibus_libexecdir}/installed-tests/%{name}/%{name}
+test_meta=%{buildroot}%{_datadir}/installed-tests/%{name}/%{name}.test
+test -x "$test_bin" || { echo "installed test program $test_bin is missing" >&2; exit 1; }
+grep -q '^Exec=' "$test_meta" || { echo "Exec= not found in $test_meta" >&2; exit 1; }
+install -Dpm 0755 %{SOURCE1} %{buildroot}%{_ibus_libexecdir}/installed-tests/%{name}/run-test
+sed -i 's|^Exec=.*|Exec=%{_ibus_libexecdir}/installed-tests/%{name}/run-test --tap|' "$test_meta"
+%endif
 
 %find_lang %{name}
 %fdupes %{buildroot}
@@ -82,5 +115,16 @@ ln -sf %{_ibus_libexecdir}/ibus-setup-hangul %{buildroot}%{_bindir}/ibus-setup-h
 %{_datadir}/%{name}
 %{_datadir}/glib-2.0/schemas/org.freedesktop.ibus.engine.hangul.gschema.xml
 %{_datadir}/metainfo/org.freedesktop.ibus.engine.hangul.metainfo.xml
+
+%if 0%{?with_installed_tests}
+%files tests
+%dir %{_ibus_libexecdir}/installed-tests
+%dir %{_ibus_libexecdir}/installed-tests/%{name}
+%{_ibus_libexecdir}/installed-tests/%{name}/%{name}
+%{_ibus_libexecdir}/installed-tests/%{name}/run-test
+%dir %{_datadir}/installed-tests
+%dir %{_datadir}/installed-tests/%{name}
+%{_datadir}/installed-tests/%{name}/%{name}.test
+%endif
 
 %changelog

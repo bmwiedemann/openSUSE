@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 03:50:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the ibus-hangul-tests subpackage for Tumbleweed/Factory with
+  the upstream GUI test and its run-test wrapper (Source1). Run
+  gnome-desktop-testing-runner ibus-hangul.
+
+-------------------------------------------------------------------
 Tue Dec  1 21:57:03 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream unit tests in %check. The GUI test in tests/
