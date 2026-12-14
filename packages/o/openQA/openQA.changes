@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 15:35:48 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797176137.871eda46:
+  * refactor(auth): Remove parameter from _key_auth
+  * refactor(auth): Remove parameter from _token_auth
+
+-------------------------------------------------------------------
 Sat Dec 12 16:54:50 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1797091156.8669fbd6:
