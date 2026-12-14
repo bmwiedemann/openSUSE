@@ -17,7 +17,7 @@
 
 
 Name:           vpcs
-Version:        0.8.5
+Version:        0.8.6
 Release:        0
 Summary:        Virtual PC Simulator
 License:        BSD-2-Clause

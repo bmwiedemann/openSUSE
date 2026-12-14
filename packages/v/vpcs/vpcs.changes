@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Mon Dec 14 10:12:28 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 0.8.6
+  * fix(dns): update dnsparse and dmp_dns_rname functions to
+    include size parameter for safer string handling.
+  * fix(dhcp): prevent buffer overflow in DHCP domain handling.
+
+-------------------------------------------------------------------
 Mon Oct 12 14:43:39 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 0.8.5
