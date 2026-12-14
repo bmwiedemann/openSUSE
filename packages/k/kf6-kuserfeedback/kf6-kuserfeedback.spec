@@ -20,11 +20,11 @@
 
 %define rname kuserfeedback
 
-# Full KF6 version (e.g. 6.32.0)
+# Full KF6 version (e.g. 6.33.0)
 %{!?_kf6_version: %global _kf6_version %{version}}
 %bcond_without released
 Name:           kf6-kuserfeedback
-Version:        6.32.0
+Version:        6.33.0
 Release:        0
 Summary:        Framework for collecting feedback from application users
 License:        MIT
