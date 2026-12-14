@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Mon Dec 14 09:36:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.12.0:
+  * Definition-only grep search with compiled language rules;
+    definitions grouped and prioritized within each page
+  * Literal path scopes and file suggestions; ignore rules
+    configurable during indexing
+  * Share file history across Git worktrees; layer filename
+    indexes across worktrees and memory-map saved indices
+  * Index followed symlinks in the walker; zlob honors git
+    exclude files; match git status paths literally
+  * Search every file when a multi-grep pattern has no
+    bigrams; deterministic tiebreak for ranked results;
+    slash-less globs match by basename
+  * Stop declaring the deprecated by-value constructor
+    fff_create_instance_with_value in the C header (now a
+    static inline adapter; the .so keeps the symbol)
+- Refresh the vendored dependencies, pinned to upstream's
+  lockfile (the vendor service must not update it: a newer
+  notify breaks the build); arrayref adds BSD-2-Clause
+
+-------------------------------------------------------------------
 Wed Sep 23 19:06:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.11.0 (includes 0.10.0):

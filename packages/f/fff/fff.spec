@@ -17,21 +17,25 @@
 
 
 Name:           fff
-Version:        0.11.0
+Version:        0.12.0
 Release:        0
 Summary:        Fuzzy file finder library with a C ABI
-License:        MIT AND Apache-2.0 AND BSL-1.0 AND CC0-1.0 AND ISC AND MPL-2.0 AND OLDAP-2.8 AND Unicode-3.0
-# Legal-Review-Notice: 155 crates are statically linked into libfff_c (cargo
-# tree -e normal -p fff-c). Beyond MIT and the dual
-# MIT/Apache-2.0 majority: Apache-2.0 only from lmdb-master-sys, BSL-1.0 from
-# xxhash-rust, CC0-1.0 from notify, ISC from inotify and inotify-sys, MPL-2.0
-# from option-ext (vendor.tar.zst in the src.rpm carries its source), and
-# Unicode-3.0 from the icu_* family. lmdb-master-sys compiles LMDB itself,
-# hence OLDAP-2.8 and the bundled() provide below; libgit2 is the system one.
+# Legal-Review-Notice: 111 crates linked into libfff_c (cargo tree -e normal
+# -p fff-c, vendored lockfile); beyond the dual MIT/Apache-2.0 majority:
+# - Apache-2.0: lmdb-master-sys; it compiles LMDB 0.9.70 itself, hence
+#   OLDAP-2.8 and the bundled() provide below (libgit2 is the system one)
+# - BSD-2-Clause: arrayref (via blake3)
+# - BSL-1.0: xxhash-rust
+# - CC0-1.0: notify
+# - ISC: inotify, inotify-sys
+# - MPL-2.0: option-ext (its source ships in vendor.tar.zst)
+# - Unicode-3.0: unicode-ident
+License:        MIT AND Apache-2.0 AND BSD-2-Clause AND BSL-1.0 AND CC0-1.0 AND ISC AND MPL-2.0 AND OLDAP-2.8 AND Unicode-3.0
 URL:            https://github.com/dmtrKovalenko/fff
 Source0:        https://github.com/dmtrKovalenko/fff/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
 BuildRequires:  cargo-packaging
+BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(libgit2) >= 1.9
 Provides:       bundled(lmdb) = 0.9.70
 ExclusiveArch:  %{rust_tier1_arches}

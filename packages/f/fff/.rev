@@ -17,4 +17,14 @@ Maintainer: pluskalm (package-level role set in devel:tools _meta).</comment>
     <comment>Update to 0.11.0 (includes 0.10.0): MCP idle-timeout, faster file walking, grep/query fixes. Supersedes declined 1380028 with a substantive changelog.</comment>
     <requestid>1380131</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>c0156495e97c74268ebc0e370194269e</srcmd5>
+    <version>0.12.0</version>
+    <time>1797283233</time>
+    <user>anag_factory</user>
+    <comment>Update fff to 0.12.0
+- Forward of the devel:tools update (request 1405901, accepted)
+- Vendored dependencies pinned to upstream's lockfile (update=false in _service)</comment>
+    <requestid>1405902</requestid>
+  </revision>
 </revisionlist>
