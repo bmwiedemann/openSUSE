@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 12 14:09:27 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 1.16:
+  * Require Python 3.8 or newer and drop the remaining Python 2
+    compatibility code
+  * Define the version once in pyproject.toml
+- Link the extension against the system liblzo2 instead of the
+  bundled LZO copy (PYTHON_LZO_SYSTEM_LZO=1).
+- Drop support-python-312.patch, merged upstream.
+
+-------------------------------------------------------------------
 Thu Oct  1 01:50:15 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Add patch support-python-312.patch:

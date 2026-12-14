@@ -18,14 +18,12 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-python-lzo
-Version:        1.15
+Version:        1.16
 Release:        0
 Summary:        Python bindings for the LZO data compression library
 License:        GPL-2.0-only
 URL:            https://github.com/jd-boyd/python-lzo
-Source:         https://files.pythonhosted.org/packages/source/p/python-lzo/python-lzo-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM Based on gh#jd-boyd/python-lzo#78
-Patch0:         support-python-312.patch
+Source:         https://files.pythonhosted.org/packages/source/p/python_lzo/python_lzo-%{version}.tar.gz
 BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest}
@@ -33,8 +31,9 @@ BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  dos2unix
 BuildRequires:  fdupes
-BuildRequires:  lzo-devel
+BuildRequires:  pkgconfig
 BuildRequires:  python-rpm-macros
+BuildRequires:  pkgconfig(lzo2)
 %python_subpackages
 
 %description
@@ -44,11 +43,19 @@ LZO is a lossless data compression library. Decompression requires no
 memory. Different compression levels can be used to achieve better
 ratios at the expense of time.
 
+# i386 assembler objects in the sdist, never built; the extension uses lzo-2.10/src/*.c
+# Source-Binary-Exception: python_lzo-1.16/lzo-2.10/asm/i386/obj/elf32/lzo1c_s1.o
+# Source-Binary-Exception: python_lzo-1.16/lzo-2.10/asm/i386/obj/elf32/lzo1f_f1.o
+# Source-Binary-Exception: python_lzo-1.16/lzo-2.10/asm/i386/obj/elf32/lzo1x_f1.o
+# Source-Binary-Exception: python_lzo-1.16/lzo-2.10/asm/i386/obj/elf32/lzo1x_s1.o
+# Source-Binary-Exception: python_lzo-1.16/lzo-2.10/asm/i386/obj/elf32/lzo1y_f1.o
+# Source-Binary-Exception: python_lzo-1.16/lzo-2.10/asm/i386/obj/elf32/lzo1y_s1.o
 %prep
-%autosetup -p1 -n python-lzo-%{version}
+%autosetup -n python_lzo-%{version}
 dos2unix NEWS
 
 %build
+export PYTHON_LZO_SYSTEM_LZO=1
 export CFLAGS="%{optflags}"
 %pyproject_wheel
 
