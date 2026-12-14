@@ -86,4 +86,14 @@
   * Added Shift+Insert for primary paste</comment>
     <requestid>1393591</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>c3a7695409b0e5ac3682249a5aa09d96</srcmd5>
+    <version>0.21.1</version>
+    <time>1797283017</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.21.1:
+  * Unlatch pressed key when locking the screen
+  * Link to contributor guidelines and remove clang-f</comment>
+    <requestid>1405793</requestid>
+  </revision>
 </revisionlist>
