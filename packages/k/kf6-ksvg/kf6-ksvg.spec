@@ -19,11 +19,11 @@
 %define qt6_version 6.10.0
 
 %define rname ksvg
-# Full KF6 version (e.g. 6.32.0)
+# Full KF6 version (e.g. 6.33.0)
 %{!?_kf6_version: %global _kf6_version %{version}}
 %bcond_without released
 Name:           kf6-ksvg
-Version:        6.32.0
+Version:        6.33.0
 Release:        0
 Summary:        Components for handling SVGs
 License:        GPL-2.0-or-later
@@ -33,8 +33,6 @@ Source:         %{rname}-%{version}.tar.xz
 Source1:        %{rname}-%{version}.tar.xz.sig
 Source2:        frameworks.keyring
 %endif
-# PATCH-FIX-OPENSUSE
-Patch0:         0001-Revert-Support-for-fractional-scaling.patch
 BuildRequires:  kf6-extra-cmake-modules >= %{_kf6_version}
 BuildRequires:  cmake(KF6Archive) >= %{_kf6_version}
 BuildRequires:  cmake(KF6ColorScheme) >= %{_kf6_version}
