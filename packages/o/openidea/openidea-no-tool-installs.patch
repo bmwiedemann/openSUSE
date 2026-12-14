@@ -13,10 +13,10 @@ and used; the detection test now checks the message as well.
 
 --- a/crates/ide-tools/src/lib.rs
 +++ b/crates/ide-tools/src/lib.rs
-@@ -622,8 +622,32 @@
- 
-     /// Requirement check for installing `spec` right now.
-     fn unavailable_reason(&self, spec: &ToolSpec) -> Option<String> {
+@@ -764,8 +764,32 @@ impl Tools {
+         {
+             return Some(why);
+         }
 -        self.method_missing(self.install_method(spec))
 -            .or_else(|| spec.needs.iter().find(|(cmd, _)| self.which(cmd).is_none()).map(|(_, why)| why.to_string()))
 +        // Distribution build: tools are never downloaded or installed here; they come
@@ -50,7 +50,7 @@ and used; the detection test now checks the message as well.
      /// What the install method itself lacks (npm, a build for this platform, …).
 --- a/crates/ide-tools/src/tests.rs
 +++ b/crates/ide-tools/src/tests.rs
-@@ -146,9 +146,11 @@
+@@ -247,9 +188,11 @@ fn detects_tools_on_path_with_versions() {
      assert_eq!(gopls.path.as_deref(), Some(env.sys.join("gopls").as_path()));
      assert!(!gopls.can_uninstall);
      assert_eq!(find(&list, "solargraph").status, ToolStatus::OnPath);
@@ -66,28 +66,32 @@ and used; the detection test now checks the message as well.
  #[cfg(unix)]
 --- a/src/features/tools/missing.ts
 +++ b/src/features/tools/missing.ts
-@@ -25,7 +25,8 @@
- ): Promise<boolean> {
+@@ -32,7 +32,8 @@ export async function promptInstall(
    if (!useTools.getState().loaded) await refreshTools();
    const tool = toolByName(name);
--  if (!tool || !tool.canInstall || tool.status !== "missing") return false;
+   const refactoring = typeof purpose === "object" ? purpose.refactoring : null;
+-  if (!tool || !tool.canInstall || tool.status !== "missing" || (tool.companion && !refactoring)) return false;
 +  // Distribution build: say where to get a tool that cannot be installed here.
-+  if (!tool || tool.status !== "missing" || (!tool.canInstall && !tool.unavailableReason)) return false;
++  if (!tool || tool.status !== "missing" || (!tool.canInstall && !tool.unavailableReason) || (tool.companion && !refactoring)) return false;
    const position = tool.alternatives.indexOf(name);
    if (position > 0 && tool.alternatives.slice(0, position).some((n) => offered.has(n))) return false;
-   formatter ||= tool.kind === "formatter";
-@@ -46,13 +47,15 @@
+   const formatter = purpose === "formatter" || tool.kind === "formatter";
+@@ -54,15 +55,17 @@ export async function promptInstall(
      group: "tools",
      level: "warning",
      title: tx`${tool.displayName} is not installed`,
--    body: formatter
--      ? tx`Reformat Code needs ${tool.displayName}. Install it via ${tool.installMethod}?`
--      : tx`Code insight for ${langs} needs ${tool.command}. Install it via ${tool.installMethod}?`,
+-    body: refactoring
+-      ? tx`${refactoring} needs ${tool.displayName}. Install it via ${tool.installMethod}?`
+-      : formatter
+-        ? tx`Reformat Code needs ${tool.displayName}. Install it via ${tool.installMethod}?`
+-        : tx`Code insight for ${langs} needs ${tool.command}. Install it via ${tool.installMethod}?`,
 +    body: !tool.canInstall
 +      ? tool.unavailableReason
-+      : formatter
-+        ? tx`Reformat Code needs ${tool.displayName}. Install it via ${tool.installMethod}?`
-+        : tx`Code insight for ${langs} needs ${tool.command}. Install it via ${tool.installMethod}?`,
++      : refactoring
++        ? tx`${refactoring} needs ${tool.displayName}. Install it via ${tool.installMethod}?`
++        : formatter
++          ? tx`Reformat Code needs ${tool.displayName}. Install it via ${tool.installMethod}?`
++          : tx`Code insight for ${langs} needs ${tool.command}. Install it via ${tool.installMethod}?`,
      key,
      sticky,
      actions: [

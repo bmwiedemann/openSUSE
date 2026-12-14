@@ -19,10 +19,10 @@ checked the install commands now check that none is offered.
  use ide_run::RunConfig;
  use ide_run::wrap::{self, program_name};
  use std::path::Path;
-@@ -28,14 +28,9 @@
- }
- 
- fn missing(tool: &str, message: impl Into<String>, install: Option<(Vec<String>, &Path)>) -> CoveragePrepared {
+@@ -53,14 +53,9 @@ pub(crate) fn missing(
+     message: impl Into<String>,
+     install: Option<(Vec<String>, &Path)>,
+ ) -> CoveragePrepared {
 -    CoveragePrepared::MissingTool {
 -        tool: tool.to_owned(),
 -        message: message.into(),
@@ -36,8 +36,8 @@ checked the install commands now check that none is offered.
 +    CoveragePrepared::MissingTool { tool: tool.to_owned(), message: message.into(), install: None }
  }
  
- fn ready(
-@@ -312,7 +307,8 @@
+ pub(crate) fn ready(
+@@ -341,7 +336,8 @@ fn python(config: &RunConfig, dir: &Path, out: &Path, py: wrap::PythonCommand) -
          };
          return missing(
              "coverage",
@@ -47,7 +47,7 @@ checked the install commands now check that none is offered.
              Some((install, dir)),
          );
      }
-@@ -401,11 +397,9 @@
+@@ -448,11 +444,9 @@ mod tests {
          let root = dir.path();
          std::fs::write(root.join("package.json"), r#"{"scripts":{"test":"vitest run","t2":"tsc && jest"}}"#).unwrap();
          let config = cfg("npm", "pnpm", &["run", "test", "--", "a.test.ts"]);
@@ -61,7 +61,7 @@ checked the install commands now check that none is offered.
              other => panic!("{other:?}"),
          }
          // ... pinned to the installed vitest.
-@@ -413,9 +407,7 @@
+@@ -460,9 +454,7 @@ mod tests {
          std::fs::create_dir_all(&vitest).unwrap();
          std::fs::write(vitest.join("package.json"), r#"{"version":"2.1.9"}"#).unwrap();
          match prepare(root, &config, root) {
@@ -72,7 +72,7 @@ checked the install commands now check that none is offered.
              other => panic!("{other:?}"),
          }
          let pkg = root.join("node_modules/@vitest/coverage-v8");
-@@ -446,10 +438,7 @@
+@@ -493,10 +485,7 @@ mod tests {
          config.env.insert("PATH".into(), dir.path().to_string_lossy().into_owned());
          config.command = dir.path().join("cargo").to_string_lossy().into_owned();
          match prepare(dir.path(), &config, dir.path()) {
@@ -84,7 +84,7 @@ checked the install commands now check that none is offered.
              other => panic!("{other:?}"),
          }
          assert!(matches!(
-@@ -488,11 +477,11 @@
+@@ -535,11 +524,11 @@ mod tests {
          std::fs::create_dir_all(&out).unwrap();
          std::fs::write(root.join("Gemfile"), "source 'https://rubygems.org'\n").unwrap();
          let config = cfg("rspec", "bundle", &["exec", "rspec"]);
@@ -104,30 +104,51 @@ checked the install commands now check that none is offered.
 @@ -1,6 +1,6 @@
  //! Which profiler samples a configuration, and how its command line changes.
  
--use crate::{ProfilePrepared, ProfileSpec, ProfilerInstall};
-+use crate::{ProfilePrepared, ProfileSpec};
+-use crate::{ProfileMode, ProfilePrepared, ProfileSpec, ProfilerInstall};
++use crate::{ProfileMode, ProfilePrepared, ProfileSpec};
  use ide_run::RunConfig;
  use ide_run::wrap::{self, program_name};
  use std::path::{Path, PathBuf};
-@@ -73,12 +73,8 @@
-     let beside =
-         Path::new(&py.interpreter[0]).parent().map(|d| d.join(if cfg!(windows) { "py-spy.exe" } else { "py-spy" }));
-     let Some(py_spy) = beside.filter(|p| p.is_file()).or_else(|| wrap::find_tool("py-spy", config, dir, root)) else {
--        let install = (py.manager.is_none()).then(|| {
--            let mut argv = py.interpreter.clone();
--            argv.extend([s("-m"), s("pip"), s("install"), s("py-spy")]);
--            let (command, args) = argv.split_first().map(|(c, a)| (c.clone(), a.to_vec())).unwrap_or_default();
--            ProfilerInstall { command, args, cwd: Some(dir.to_path_buf().into()) }
--        });
-+        // Distribution build: never offer to pip install py-spy.
-+        let install = None;
+@@ -186,12 +186,9 @@ fn has_yappi(config: &RunConfig, dir: &Path, py: &wrap::PythonCommand) -> bool {
+ /// Profiling needs `tool`, which `pip install` puts into the interpreter's environment;
+ /// where a project manager (uv, poetry) owns the environment the user adds it there.
+ fn missing_python_tool(tool: &str, homepage: &str, dir: &Path, py: &wrap::PythonCommand) -> ProfilePrepared {
+-    let install = py.manager.is_none().then(|| {
+-        let mut argv = py.interpreter.clone();
+-        argv.extend([s("-m"), s("pip"), s("install"), s(tool)]);
+-        let (command, args) = argv.split_first().map(|(c, a)| (c.clone(), a.to_vec())).unwrap_or_default();
+-        ProfilerInstall { command, args, cwd: Some(dir.to_path_buf().into()) }
+-    });
++    // Distribution build: never offer to pip install the tool.
++    let _ = (dir, py);
++    let install = None;
+     ProfilePrepared::MissingTool {
+         tool: s(tool),
+         message: format!("Profiling Python with {tool} needs {tool}."),
+@@ -218,17 +215,11 @@ fn memray(config: &RunConfig, dir: &Path, out: &Path, py: wrap::PythonCommand) -
+     let with =
+         |extra: &[&str]| -> Vec<String> { py.interpreter.iter().cloned().chain(extra.iter().map(|e| s(e))).collect() };
+     if !wrap::probe(&with(&["-E", "-c", &format!("{WITHOUT_CWD}import memray")]), dir, config) {
+-        let mut argv = match py.manager.as_deref() {
+-            Some("uv") => vec![s("uv"), s("add"), s("--dev"), s("memray")],
+-            Some("poetry") => vec![s("poetry"), s("add"), s("--group"), s("dev"), s("memray")],
+-            Some("pdm") => vec![s("pdm"), s("add"), s("-d"), s("memray")],
+-            _ => with(&["-m", "pip", "install", "memray"]),
+-        };
+-        let command = argv.remove(0);
++        // Distribution build: never offer to install memray through a package manager.
          return ProfilePrepared::MissingTool {
-             tool: s("py-spy"),
-             message: s("Profiling Python needs py-spy."),
-@@ -263,10 +259,7 @@
+             tool: s("memray"),
+             message: s("Profiling Python allocations needs memray in the project's interpreter."),
+-            install: Some(ProfilerInstall { command, args: argv, cwd: Some(dir.to_path_buf().into()) }),
++            install: None,
+             homepage: Some(MEMRAY_HOME.into()),
+         };
+     }
+@@ -488,10 +479,7 @@ mod tests {
          let mut c = cfg("python", &python.to_string_lossy(), &["main.py"]);
          c.env.insert("PATH".into(), dir.path().join("nothing").to_string_lossy().into_owned());
-         match prepare(dir.path(), &c, dir.path()) {
+         match prepare(dir.path(), &c, dir.path(), ProfileMode::Cpu, "py-spy") {
 -            ProfilePrepared::MissingTool { tool, install: Some(i), .. } => {
 -                assert_eq!(tool, "py-spy");
 -                assert_eq!(i.args, ["-m", "pip", "install", "py-spy"]);
@@ -136,3 +157,36 @@ checked the install commands now check that none is offered.
              other => panic!("{other:?}"),
          }
          let spy = bin.join(if cfg!(windows) { "py-spy.exe" } else { "py-spy" });
+@@ -546,16 +534,13 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn choosing_yappi_without_it_offers_to_install_it() {
++    fn distribution_build_offers_no_yappi_install() {
+         let dir = tempfile::tempdir().unwrap();
+         let python = dir.path().join("python").to_string_lossy().into_owned();
+         std::fs::write(&python, "").unwrap();
+         let c = cfg("python", &python, &["main.py"]);
+         match prepare(dir.path(), &c, dir.path(), ProfileMode::Cpu, "yappi") {
+-            ProfilePrepared::MissingTool { tool, install: Some(i), .. } => {
+-                assert_eq!(tool, "yappi");
+-                assert_eq!((i.command, i.args), (python, v(&["-m", "pip", "install", "yappi"])));
+-            }
++            ProfilePrepared::MissingTool { tool, install: None, .. } => assert_eq!(tool, "yappi"),
+             other => panic!("{other:?}"),
+         }
+         // Under uv the project's manager owns the environment: no pip command.
+@@ -603,10 +588,9 @@ mod tests {
+         ));
+         match plan(&c, ProfileMode::Allocations) {
+             ProfilePrepared::Unsupported { reason } if cfg!(windows) => assert!(reason.contains("Windows"), "{reason}"),
+-            // No such interpreter: it cannot import memray, so the notice offers pip.
+-            ProfilePrepared::MissingTool { tool, install: Some(i), .. } => {
+-                assert_eq!((tool.as_str(), i.command.as_str()), ("memray", missing.as_str()));
+-                assert_eq!(i.args, ["-m", "pip", "install", "memray"]);
++            // No such interpreter: it cannot import memray, and the notice offers no install.
++            ProfilePrepared::MissingTool { tool, install: None, .. } => {
++                assert_eq!(tool.as_str(), "memray");
+             }
+             other => panic!("{other:?}"),
+         }

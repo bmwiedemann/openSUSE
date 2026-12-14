@@ -13,7 +13,7 @@ jars go with them.
 
 --- a/crates/ide-sdk/src/java.rs
 +++ b/crates/ide-sdk/src/java.rs
-@@ -1153,137 +1155,16 @@
+@@ -1636,84 +1638,52 @@ echo 'openjdk version 1.8'
  
  /// The same jar supplies the JDT command and the private Maven output redirector.
  pub fn kotlin_bridge_bundle(data_dir: &Path) -> Option<PathBuf> {
@@ -36,13 +36,18 @@ jars go with them.
 -        return std::fs::read(&extension).is_ok_and(|old| old == bytes).then_some(extension);
 -    }
 -    Some(extension)
--}
--
--#[cfg(test)]
--mod kotlin_bridge_bundle_tests {
--    #[test]
++    // Distribution build: the prebuilt bridge jar is not shipped (it needs the
++    // JDT LS jars to build); Kotlin libraries then stay out of the Java model.
++    let _ = data_dir;
++    None
+ }
+ 
+ #[cfg(test)]
+ mod kotlin_bridge_bundle_tests {
+     #[test]
 -    fn embeds_both_runtime_targets_and_repairs_a_damaged_installation() {
--        let directory = tempfile::tempdir().unwrap();
++    fn distribution_build_ships_no_bridge() {
+         let directory = tempfile::tempdir().unwrap();
 -        let path = super::kotlin_bridge_bundle(directory.path()).unwrap();
 -        let expected = std::fs::read(&path).unwrap();
 -        let mut archive = zip::ZipArchive::new(std::io::Cursor::new(&expected)).unwrap();
@@ -55,76 +60,84 @@ jars go with them.
 -        std::fs::write(&path, "incomplete").unwrap();
 -        assert_eq!(super::kotlin_bridge_bundle(directory.path()), Some(path.clone()));
 -        assert_eq!(std::fs::read(path).unwrap(), expected);
--    }
-+    // Distribution build: the prebuilt bridge jar is not shipped (it needs the
-+    // JDT LS jars to build); Kotlin libraries then stay out of the Java model.
-+    let _ = data_dir;
-+    None
++        assert_eq!(super::kotlin_bridge_bundle(directory.path()), None);
+     }
  }
  
  /// Installs the app-owned JDT LS command bundle, falling back to ordinary LSP on IO failure.
  pub fn usages_bundle(data_dir: &Path) -> Option<PathBuf> {
--    let extension = data_dir.join("java-usages-1.7.0.jar");
--    let bytes = include_bytes!("../../../java/java-usages/openidea-java-usages.jar");
--    if std::fs::read(&extension).is_ok_and(|old| old == bytes) {
--        clean_usages_bundles(data_dir, &extension);
--        return Some(extension);
--    }
--    // Write then rename: another window must never read a partially written jar.
--    let nonce = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).ok()?.as_nanos();
--    let temporary = data_dir.join(format!("java-usages-{}-{nonce}.tmp", std::process::id()));
--    let result = std::fs::create_dir_all(data_dir)
--        .and_then(|_| std::fs::write(&temporary, bytes))
--        .and_then(|_| std::fs::rename(&temporary, &extension));
--    match result {
--        Ok(()) => {
--            clean_usages_bundles(data_dir, &extension);
--            Some(extension)
--        }
--        Err(e) => {
--            let _ = std::fs::remove_file(&temporary);
--            if std::fs::read(&extension).is_ok_and(|old| old == bytes) {
--                clean_usages_bundles(data_dir, &extension);
--                return Some(extension);
--            }
--            tracing::warn!("Java usages extension unavailable; using standard references: {e}");
--            None
--        }
--    }
--}
--
--fn clean_usages_bundles(data_dir: &Path, current: &Path) {
--    let Ok(entries) = std::fs::read_dir(data_dir) else { return };
--    for entry in entries.flatten() {
--        let path = entry.path();
--        let Some(name) = path.file_name().and_then(|n| n.to_str()) else { continue };
--        let Some(suffix) = name.strip_prefix("java-usages-") else { continue };
--        let numeric = |s: &str| !s.is_empty() && s.bytes().all(|c| c.is_ascii_digit());
--        let old_jar = suffix.strip_suffix(".jar").is_some_and(|v| {
--            let parts: Vec<_> = v.split('.').collect();
--            parts.len() == 3 && parts.into_iter().all(numeric)
--        }) && path != current;
--        // Preserve recent temporary files: another window may still be installing.
--        let stale_temp = suffix
--            .strip_suffix(".tmp")
--            .and_then(|v| v.split_once('-'))
--            .is_some_and(|(pid, nonce)| numeric(pid) && numeric(nonce))
--            && entry
--                .metadata()
--                .ok()
--                .and_then(|m| m.modified().ok())
--                .and_then(|t| t.elapsed().ok())
--                .is_some_and(|age| age.as_secs() > 24 * 60 * 60);
--        if old_jar || stale_temp {
--            // A running server can hold an old bundle open on Windows.
--            let _ = std::fs::remove_file(path);
--        }
--    }
--}
--
--#[cfg(test)]
--mod usages_bundle_tests {
--    #[test]
+-    install_bundle(
+-        data_dir,
+-        "java-usages",
+-        "1.20.1",
+-        include_bytes!("../../../java/java-usages/openidea-java-usages.jar"),
+-    )
++    // Distribution build: the prebuilt usages jar is not shipped (it needs the
++    // JDT LS jars to build); Find Usages uses standard LSP references.
++    let _ = data_dir;
++    None
+ }
+ 
+ /// Extracts the JDBC bridge into the application's data directory.
+ pub fn jdbc_bridge_jar(data_dir: &Path) -> Option<PathBuf> {
+-    install_bundle(
+-        data_dir,
+-        "jdbc-bridge",
+-        "2.0.0",
+-        include_bytes!("../../../java/jdbc-bridge/openidea-jdbc-bridge.jar"),
+-    )
++    // Distribution build: the prebuilt jar is not shipped.
++    let _ = data_dir;
++    None
+ }
+ 
+ /// Extracts the JUnit test runner (`java/junit-runner`; JUnit Platform and JUnit 4) into the application's data directory.
+ pub fn junit_runner_jar(data_dir: &Path) -> Option<PathBuf> {
+-    install_bundle(
+-        data_dir,
+-        "junit-runner",
+-        "1.0.0",
+-        include_bytes!("../../../java/junit-runner/openidea-junit-runner.jar"),
+-    )
++    // Distribution build: the prebuilt jar is not shipped.
++    let _ = data_dir;
++    None
+ }
+ 
+ /// The IDE's Java build (`java/java-build`): the resident javac server and the Maven
+ /// extension that records the build model.
+-const JAVA_BUILD: &[u8] = include_bytes!("../../../java/java-build/openidea-java-build.jar");
++const JAVA_BUILD: &[u8] = b""; // Distribution build: prebuilt jar not shipped.
+ 
+ /// Extracts the Java build jar into the application's data directory.
+ pub fn java_build_jar(data_dir: &Path) -> Option<PathBuf> {
+-    install_bundle(data_dir, "java-build", "1.0.0", JAVA_BUILD)
++    // Distribution build: the prebuilt jar is not shipped.
++    let _ = data_dir;
++    None
+ }
+ 
+ /// Changes whenever the embedded Java build jar does (FNV-1a of its bytes), so build models
+@@ -1807,12 +1777,9 @@ mod junit_launcher_tests {
+ 
+ /// Installs the app-owned JDT LS bundle that inspects java-debug's JVMs.
+ pub fn jvm_inspect_bundle(data_dir: &Path) -> Option<PathBuf> {
+-    install_bundle(
+-        data_dir,
+-        "jvm-inspect",
+-        "1.2.0",
+-        include_bytes!("../../../java/jvm-inspect/openidea-jvm-inspect.jar"),
+-    )
++    // Distribution build: the prebuilt jar is not shipped.
++    let _ = data_dir;
++    None
+ }
+ 
+ /// `version` must match the jar's `Bundle-Version`: jdtls (OSGi) caches bundles by it.
+@@ -1878,46 +1845,12 @@ fn clean_bundles(data_dir: &Path, stem: &str, current: &Path) {
+ #[cfg(test)]
+ mod usages_bundle_tests {
+     #[test]
 -    fn cleans_old_bundles_and_abandoned_temporary_files_on_install_and_reuse() {
 -        let dir = tempfile::tempdir().unwrap();
 -        for reuse in [false, true] {
@@ -147,21 +160,36 @@ jars go with them.
 -    }
 -
 -    #[test]
--    fn installs_the_exact_bundle_and_reuses_it() {
+-    fn jvm_inspect_bundle_installs_and_cleans_old_versions() {
 -        let dir = tempfile::tempdir().unwrap();
+-        for name in ["jvm-inspect-0.9.0.jar", "java-usages-1.7.0.jar"] {
+-            std::fs::write(dir.path().join(name), b"old").unwrap();
+-        }
+-        let jar = super::jvm_inspect_bundle(dir.path()).unwrap();
+-        assert_eq!(jar, dir.path().join("jvm-inspect-1.2.0.jar"));
+-        assert_eq!(std::fs::read(&jar).unwrap(), include_bytes!("../../../java/jvm-inspect/openidea-jvm-inspect.jar"));
+-        assert!(!dir.path().join("jvm-inspect-0.9.0.jar").exists());
+-        assert_eq!(std::fs::read(dir.path().join("java-usages-1.7.0.jar")).unwrap(), b"old");
+-    }
+-
+-    #[test]
+-    fn installs_the_exact_bundle_and_reuses_it() {
++    fn distribution_build_ships_no_bundles() {
+         let dir = tempfile::tempdir().unwrap();
 -        let jar = super::usages_bundle(dir.path()).unwrap();
 -        assert_eq!(std::fs::read(&jar).unwrap(), include_bytes!("../../../java/java-usages/openidea-java-usages.jar"));
 -        assert_eq!(super::usages_bundle(dir.path()), Some(jar));
 -        assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1);
--    }
-+    // Distribution build: the prebuilt usages jar is not shipped (it needs the
-+    // JDT LS jars to build); Find Usages uses standard LSP references.
-+    let _ = data_dir;
-+    None
++        assert_eq!(super::usages_bundle(dir.path()), None);
++        assert_eq!(super::jvm_inspect_bundle(dir.path()), None);
++        assert_eq!(super::jdbc_bridge_jar(dir.path()), None);
++        assert_eq!(super::junit_runner_jar(dir.path()), None);
++        assert_eq!(super::java_build_jar(dir.path()), None);
+     }
  }
 --- a/crates/ide-tools/src/registry.rs
 +++ b/crates/ide-tools/src/registry.rs
-@@ -643,16 +643,16 @@
+@@ -1107,16 +1107,16 @@ pub static TOOLS: &[ToolSpec] = &[
          display: "Lombok (jdtls agent)",
          kind: Plugin,
          commands: &["lombok.jar"],
@@ -190,10 +218,11 @@ jars go with them.
          version: V,
 --- a/crates/ide-tools/src/tests.rs
 +++ b/crates/ide-tools/src/tests.rs
-@@ -50,65 +50,6 @@
+@@ -67,65 +67,6 @@ fn unity_adapter_download_is_pinned_and_checksum_verified() {
+     assert_eq!(locate, &["UnityDebug.exe"]);
  }
  
- #[test]
+-#[test]
 -fn bundled_lombok_replaces_legacy_installs_on_every_platform_without_downloads() {
 -    for os in [Os::Mac, Os::Linux, Os::Windows] {
 -        for arch in [platform::Arch::Arm64, platform::Arch::X64] {
@@ -252,7 +281,6 @@ jars go with them.
 -    });
 -}
 -
--#[test]
+ #[test]
  fn version_parsing() {
      assert_eq!(parse_version("rust-analyzer 1.85.0 (4d91de4e 2025-02-17)").as_deref(), Some("1.85.0"));
-     assert_eq!(

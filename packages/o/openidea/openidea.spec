@@ -20,17 +20,17 @@
 # Full DWARF pushed upstream's fat-LTO link past 37 GB: line tables only, as zed
 %global build_rustflags -Clink-arg=-Wl,-z,relro,-z,now -C debuginfo=1 -C strip=none
 Name:           openidea
-Version:        0.1.38
+Version:        0.1.59
 Release:        0
 Summary:        IntelliJ IDEA-style IDE with a Rust core
 # Legal-Review-Notice: upstream is Apache-2.0; the rest is derived from what the
 # binary carries, not from upstream's THIRD_PARTY_LICENSES.md.
-#  * Rust: 697 crates linked on Linux (no proc-macros), MIT or Apache-2.0 arm taken
+#  * Rust: 726 crates linked on Linux (no proc-macros), MIT or Apache-2.0 arm taken
 #  * Wasmtime, Cranelift: Apache-2.0 WITH LLVM-exception
-#  * odpic-sys, oracle (Oracle data sources): UPL-1.0 OR Apache-2.0,
+#  * oracledb (Oracle data sources): UPL-1.0 OR Apache-2.0,
 #    distributed under the Apache-2.0 arm
-#  * spellbook, nucleo-matcher, option-ext, cssparser 0.37.0 and
-#    macros, dtoa-short, selectors 0.38.0: MPL-2.0
+#  * spellbook, nucleo-matcher, option-ext, cssparser 0.38.0 and
+#    macros, dtoa-short, selectors 0.41.0: MPL-2.0
 #  * webpki-roots: CDLA-Permissive-2.0; notify: CC0-1.0; ICU crates: Unicode-3.0
 #  * foldhash, zlib-rs: Zlib
 #  * ring, aws-lc, rustls-webpki, dalek and others: ISC, BSD-3-Clause
@@ -39,7 +39,8 @@ Summary:        IntelliJ IDEA-style IDE with a Rust core
 #  * Inter and JetBrains Mono fonts in the bundle: OFL-1.1
 #  * IntelliJ icons and diff code: Apache-2.0, some MIT; cspell-dicts, themes: MIT
 #  * en_US Hunspell dictionary (SCOWL, Ispell): BSD-3-Clause AND MIT, as aspell-en
-#  * Not shipped, removed from sources: prebuilt Lombok, JDT LS extensions, sample plugins
+#  * Not shipped, removed from sources: prebuilt Lombok, JDT LS extensions,
+#    java-build, jdbc-bridge, junit-runner, jvm-inspect, sample plugins
 #  * Not shipped: dev-only npm tools; rolldown (MIT), lightningcss (MPL-2.0): build only
 #  * MPL-2.0 and EPL-2.0 sources ship in the source package
 License:        Apache-2.0 AND MIT AND Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND EPL-2.0 AND ISC AND MPL-2.0 AND OFL-1.1 AND Unicode-3.0 AND Zlib
@@ -50,7 +51,9 @@ Source0:        %{name}-%{version}.tar.zst
 # All vendor trees: cargo_vendor update=false filter=true, minus prebuilt files and
 # their .cargo-checksum.json entries. Here: aws-lc-sys, ring Windows nasm objects, binary
 # fixtures of libloading, wit-parser, wry, async-compression; wit-component's libdl.so
-# emptied: only its dylib Linker reads it, which wasmtime bindgen never calls
+# emptied: only its dylib Linker reads it, which wasmtime bindgen never calls.
+# The registry tree ships as vendor.d/: upstream's [patch.crates-io] path dependency lives
+# in the source tree's own vendor/ dir, which a directory source would otherwise scan.
 Source1:        vendor.tar.zst
 # rolldown NAPI binding, built from source; its vendor tree lacks mimalloc's Windows bin/
 # and libloading's, pnp's binary test fixtures; napi-build's wasi_heap_sync_exports.o emptied
@@ -60,9 +63,9 @@ Source3:        rolldown-vendor.tar.zst
 Source4:        https://github.com/parcel-bundler/lightningcss/archive/refs/tags/v%{lightningcss_version}.tar.gz#/lightningcss-%{lightningcss_version}.tar.gz
 Source5:        lightningcss-vendor.tar.zst
 Source6:        %{name}.desktop
-# Generated: npm install --package-lock-only --ignore-scripts on Patch3's package.json,
-# against a registry serving only pnpm-lock.yaml's tarballs (no platform binaries);
-# its 8 optional peers added as peer entries so the build's registry serves them
+# Generated: npm install --package-lock-only --ignore-scripts
+# on Patch3's package.json, with all transitive specs pinned to
+# pnpm-lock.yaml's versions (katex ^0.19.1, undici 8.12.4 kept)
 Source10:       package-lock.json
 Source11:       node_modules.spec.inc
 Source12:       node_modules.sums
@@ -88,6 +91,8 @@ BuildRequires:  cargo-packaging
 BuildRequires:  cmake
 # The ide-agent and ide-tools tests run git and curl.
 BuildRequires:  curl
+# The ide-core session test shells out to ps.
+BuildRequires:  /usr/bin/ps
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  git-core
@@ -149,7 +154,7 @@ and for a missing one the IDE names the openSUSE package to install.
 
 %package server
 Summary:        Remote development server for OpenIDEA
-# Legal-Review-Notice: derived as above, over the 548 crates linked into openidea-server.
+# Legal-Review-Notice: derived as above, over the 590 crates linked into openidea-server.
 #  * No GUI, Wasmtime or frontend: no Apache-2.0 WITH LLVM-exception, EPL-2.0, OFL-1.1
 #  * MPL-2.0, CDLA-Permissive-2.0, CC0-1.0, Unicode-3.0, Zlib, ISC, BSD-3-Clause:
 #    from the same crates as above
@@ -177,6 +182,12 @@ napi_arch=arm64
 rolldown_dir=dist/shared
 %endif
 local-npm-registry %{_sourcedir} install --include=dev --ignore-scripts --no-audit --no-fund
+# npm ignores upstream's pnpm patchedDependencies; apply them so the bundle
+# and the editor tests see the same patched code upstream tests.
+patch -s -p1 -d node_modules/@codemirror/view < patches/@codemirror__view.patch
+patch -s -p1 -d node_modules/@codemirror/language < patches/@codemirror__language@6.13.1.patch
+patch -s -p1 -d node_modules/@lezer/lr < patches/@lezer__lr.patch
+patch -s -p1 -d node_modules/@replit/codemirror-vim-core < patches/@replit__codemirror-vim-core@0.1.0.patch
 # Build-time helpers only: no LTO, so they build quickly.
 export CARGO_HOME=$PWD/.cargo-home CARGO_NET_OFFLINE=true
 export CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
@@ -217,9 +228,25 @@ install -D -m0644 src-tauri/icons/source/openidea.svg %{buildroot}%{_datadir}/ic
 
 %check
 # Workbench-importing tests outrun vitest's 5 s default on a loaded worker.
-node node_modules/vitest/vitest.mjs run --testTimeout=60000
+# Stripped dev-deps: the eval/perf harnesses need playwright's downloaded
+# Chromium, the dogfood/smoke scripts need noble-hashes and yaml; none ships.
+# The gitignore test needs a git checkout; OBS builds from a tarball.
+node node_modules/vitest/vitest.mjs run --testTimeout=60000 \
+  --exclude '**/perf/lib/lifecycle.test.ts' \
+  --exclude '**/perf/lib/causality.test.ts' \
+  --exclude '**/perf/lib/options.test.ts' \
+  --exclude '**/perf/lib/runnerFailure.test.ts' \
+  --exclude '**/evals/lib/measure.test.ts' \
+  --exclude '**/evals/lib/measureDeadline.test.ts' \
+  --exclude '**/evals/lib/cli.test.ts' \
+  --exclude '**/scripts/dogfood.test.ts' \
+  --exclude '**/scripts/dogfood-remote.test.ts' \
+  --exclude '**/scripts/gitignore.test.ts' \
+  --exclude '**/scripts/smoke-paths.test.ts'
 export LIBSQLITE3_SYS_USE_PKG_CONFIG=1 CFLAGS=-fno-strict-aliasing
 # These exercise the installers openidea-no-tool-installs.patch disables.
+# 0.1.39-0.1.59 added install tests needing Tools::install() the same way,
+# plus 2 host-sensitive tests (no pip / allocator-bound peak); see .changes.
 skip=
 for t in dotnet_tool_install_into_tool_path elixir_ls_needs_elixir_and_lists_its_debugger \
          everything_missing_on_an_empty_system gem_install_wraps_stubs_with_gem_home \
@@ -227,9 +254,35 @@ for t in dotnet_tool_install_into_tool_path elixir_ls_needs_elixir_and_lists_its
          python_servers_name_uv_when_it_makes_the_virtualenv \
          release_install_end_to_end_without_network ruby_lsp_installs_into_the_project_ruby_not_a_private_gem_home \
          rust_analyzer_prefers_rustup_and_installs_component \
-         rust_analyzer_selects_openvsx_without_rustup rustup_proxy_without_component_is_missing; do
+         rust_analyzer_selects_openvsx_without_rustup rustup_proxy_without_component_is_missing \
+         a_mirror_serves_what_the_official_host_cannot \
+         configured_registries_only_never_reach_public_registries \
+         debugpy_installs_through_uv_when_the_selected_python_has_no_pip \
+         dotnet_tool_failure_quotes_the_nuget_error_not_the_generic_hint \
+         dotnet_tool_falls_back_to_the_newest_version_the_sdk_runs \
+         dotnet_tool_installs_the_latest_on_a_new_enough_sdk \
+         dotnet_tool_on_an_older_sdk_names_the_sdk_and_an_alternative_that_runs_on_it \
+         dotnet_tool_too_new_for_every_sdk_names_the_sdk_it_needs \
+         dotnet_without_an_sdk_is_reported_before_installing \
+         go_installers_use_selected_sdk_instead_of_broken_mise_shim \
+         interchangeable_servers_list_their_alternatives \
+         managed_gh_is_detected_on_tools_bin_dirs_and_available_to_http \
+         netcoredbg_is_installable_only_where_samsung_publishes_a_build \
+         npm_install_retries_against_public_registry_on_mirror_miss_and_preserves_primary_error_when_unreachable \
+         phar_release_installs_with_a_php_launcher \
+         prerelease_dotnet_tool_installs_with_prerelease_on_a_new_enough_sdk \
+         rust_server_fallbacks_are_listed_with_their_language_and_installable \
+         rustup_checks_and_installs_the_component_for_the_projects_toolchain \
+         selected_python_is_used_for_pip_and_uv_even_with_a_versioned_filename \
+         swiftlint_is_an_installable_tool_of_swift \
+         vue_installs_the_selected_release_without_replacing_other_projects \
+         additional_args_cannot_modify_managed_or_non_acp_launches \
+         unsatisfied_requirements_are_judged_by_the_interpreter process_tree_lists_the_child_of_a_shell; do
   skip="$skip --skip tests::$t"
 done
+# process_tree_lists_the_child_of_a_shell polls ps with a 2 s deadline; loaded builders miss it.
+# The allocator-bound peak test lives in an integration binary (no tests:: prefix).
+skip="$skip --skip searching_a_big_file_holds_a_bounded_part_of_it"
 # Patched crates and editor core only: src-tauri's and ide-host's tests would rebuild the
 # GUI stack and backend, and src-tauri's export_bindings rewrites src/bindings.ts.
 # One thread: tests exec a script they just wrote, racing forks (ETXTBSY).

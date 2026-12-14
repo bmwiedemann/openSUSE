@@ -10,7 +10,7 @@ Check for Updates actions are hidden.
 
 --- a/src-tauri/src/commands/window.rs
 +++ b/src-tauri/src/commands/window.rs
-@@ -332,8 +332,10 @@
+@@ -619,8 +619,10 @@
  /// Whether an update endpoint is configured: `plugins.updater.endpoints` in
  /// tauri.conf.json, or the `OPENIDEA_UPDATE_ENDPOINT` environment variable. Empty by
  /// default, and "Check for Updates…" is hidden then.
@@ -22,4 +22,4 @@ Check for Updates actions are hidden.
 +    false
  }
  
- /// Where updates are downloaded from (System Settings › Updates).
+ const CNB_ENDPOINT: &str = "https://cnb.cool/l0ng-ai/openidea/-/releases/latest/download/latest.json";

@@ -11,16 +11,25 @@ used, and the error says how to provide one.
 
 --- a/src-tauri/src/remote_dev.rs
 +++ b/src-tauri/src/remote_dev.rs
-@@ -254,15 +254,14 @@
+@@ -506,24 +506,14 @@
      arch: &str,
      progress: Arc<Progress>,
  ) -> IdeResult<std::path::PathBuf> {
 -    let (data, version, os, arch) = (state.local_data_dir.clone(), version.to_owned(), os.to_owned(), arch.to_owned());
+-    let source = server_release_source(state);
 -    tokio::task::spawn_blocking(move || {
--        ide_tools::server::fetch(&data, &version, &os, &arch, &ide_core::CancellationToken::new(), &|e| match e {
--            ide_tools::InstallEvent::Line { text } => tracing::info!("openidea-server download: {text}"),
--            ide_tools::InstallEvent::Progress { fraction, .. } => progress(RemoteStage::Downloading, fraction),
--        })
+-        ide_tools::server::fetch(
+-            &data,
+-            &version,
+-            &os,
+-            &arch,
+-            &source,
+-            &ide_core::CancellationToken::new(),
+-            &|e| match e {
+-                ide_tools::InstallEvent::Line { text } => tracing::info!("openidea-server download: {text}"),
+-                ide_tools::InstallEvent::Progress { fraction, .. } => progress(RemoteStage::Downloading, fraction),
+-            },
+-        )
 -    })
 -    .await
 -    .map_err(|e| IdeError::internal(e.to_string()))?

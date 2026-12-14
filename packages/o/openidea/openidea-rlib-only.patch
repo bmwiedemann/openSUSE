@@ -8,7 +8,7 @@ desktop binary only links the rlib.
 
 --- a/src-tauri/Cargo.toml
 +++ b/src-tauri/Cargo.toml
-@@ -7,7 +7,7 @@
+@@ -7,7 +7,7 @@ license.workspace = true
  
  [lib]
  name = "openidea_lib"
@@ -16,4 +16,4 @@ desktop binary only links the rlib.
 +crate-type = ["rlib"]
  
  [build-dependencies]
- tauri-build = { version = "2", features = [] }
+ tauri-build = { version = "2.8", features = [] }

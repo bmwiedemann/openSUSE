@@ -39,4 +39,12 @@
     <comment>Vendored undici 8.12.4 security refresh, no version change: fixes six CVEs (boo#1290302, boo#1290309, boo#1290336, boo#1290341, boo#1290360, boo#1290378).</comment>
     <requestid>1399509</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>778f46fa532b5dd6dbb5c69b4f7ed818</srcmd5>
+    <version>0.1.59</version>
+    <time>1797282831</time>
+    <user>anag_factory</user>
+    <comment>Update openidea to 0.1.59: wasmtime 51.0.1 security refresh, gix/KaTeX CVE fixes, 9 patches rebased.</comment>
+    <requestid>1405592</requestid>
+  </revision>
 </revisionlist>

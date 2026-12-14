@@ -9,7 +9,7 @@ one installed is found as well as the default java on PATH.
 
 --- a/crates/ide-tools/src/jdk.rs
 +++ b/crates/ide-tools/src/jdk.rs
-@@ -64,6 +64,24 @@
+@@ -64,6 +64,24 @@ fn vendor_or_err(vendor: &str) -> IdeResult<()> {
      if vendor == TEMURIN { Ok(()) } else { Err(IdeError::invalid(format!("unknown JDK vendor `{vendor}`"))) }
  }
  
@@ -34,7 +34,7 @@ one installed is found as well as the default java on PATH.
  pub fn adoptium_releases_url() -> String {
      format!("{ADOPTIUM_API}/info/available_releases")
  }
-@@ -247,7 +265,12 @@
+@@ -243,7 +261,12 @@ impl Tools {
      /// Java versions `vendor` publishes.
      pub fn jdk_releases(&self, vendor: &str, cancel: &CancellationToken) -> IdeResult<JdkReleases> {
          vendor_or_err(vendor)?;
@@ -48,7 +48,7 @@ one installed is found as well as the default java on PATH.
      }
  
      /// Downloads the latest `vendor` JDK of Java `feature` into
-@@ -287,6 +310,7 @@
+@@ -283,6 +306,7 @@ impl Tools {
          emit: Emit,
      ) -> IdeResult<DownloadedJdk> {
          vendor_or_err(vendor)?;
@@ -58,7 +58,7 @@ one installed is found as well as the default java on PATH.
          let location = location.map(Path::to_path_buf).unwrap_or_else(|| self.root.join("jdks"));
 --- a/crates/ide-sdk/src/java.rs
 +++ b/crates/ide-sdk/src/java.rs
-@@ -95,6 +95,8 @@
+@@ -213,6 +213,8 @@ fn scan() -> Vec<Jdk> {
      let mut roots: Vec<PathBuf> = vec![
          PathBuf::from("/Library/Java/JavaVirtualMachines"),
          PathBuf::from("/usr/lib/jvm"),
