@@ -1,4 +1,175 @@
 -------------------------------------------------------------------
+Sat Dec 12 14:37:45 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 1.0.87:
+  * General
+    - [Docs] Update component icon output path and v1beta1 fields
+      in components guide (#25422)
+    - [Docs] Point model quick start guide to meshery/meshery
+      models directory (#25419)
+    - [CI] Validate discussions JSON feeds before overwriting docs
+      data (#25248)
+    - [CI] Remove dead SkipIfNeeded step and pull before docs
+      generation in mesheryctl-ci (#25276)
+    - [CI] Harden release notes email workflow fetch, frontmatter
+      stripping, and attachments (#25277)
+    - fix(server): refuse to start when PROVIDER names more than
+      one remote (#25392)
+    - ci: add govulncheck workflow (#25328)
+    - [CI] Add least-privilege permissions to read-only workflows
+      (#25358)
+    - fix(provider): synchronize provider properties and
+      preferences (#25027)
+    - [Docs] Explain how to check Playground design access (#25396)
+    - chore(server): add schemasurvey and schemaparity schema
+      validator tools (#24688)
+    - fix(server): name PROVIDER_BASE_URLS in unregistered-provider
+      errors (#25368)
+    - test(mesheryctl): drain captured output concurrently (#25311)
+    - [Docs] Fix error code section headings, anchors, and
+      deep-link IDs (#25236)
+    - fix(server): validate local provider shipping URLs (#25157)
+    - [CI] Add github-actions ecosystem to Dependabot config
+      (#25329)
+    - [CI] Fix stale labeler globs for ExtensionSandbox and Rego
+      policies (#25325)
+    - [mesheryctl] Add model list e2e tests for defaults and
+      invalid input (#25323)
+    - docs: redirect /tasks/performance-management to the
+      performance management guide (#25294)
+    - docs: fix security self-assessment links (#25300)
+    - fix(docker-extension): repair README assets and markup
+      (#24914)
+    - fix(server): avoid double-unescaping file query parameter in
+      file handlers (#25284)
+    - [Docs] Fix grammar and typos in Network Service Mesh adapter
+      guide (#25288)
+    - [Docs] Add alt text to Artifact Hub tutorial screenshots
+      (#25281)
+    - fix(mesheryctl): fail perf apply on SSE error or missing
+      completion (#25275)
+    - fix(server): guard nil logger, eventBuilder, and provider in
+      pattern error helpers (#25242)
+    - fix(server): guard nil user, provider, SystemID, and logger
+      in DesignFileImportHandler (#24634)
+    - fix(mesheryctl): accept unprefixed versions in model exports
+      (#25254)
+    - fix(server): preserve surrounding text when resolving pattern
+      filler references (#25246)
+    - fix(mesheryctl): validate and trim system provider arguments
+      (#25032)
+    - feat(server): add mark-all-read events endpoint (#25233)
+    - [Docs] Include all pages with absolute URLs in sitemap and
+      advertise in robots.txt (#25228)
+    - perf(server): cache MeshSync component metadata lookups by
+      apiVersion and kind (#25106)
+    - fix(mesheryctl): correct no-profile-found docs link (#25206)
+    - fix(mesheryctl): keep component metadata and styles keys in
+      design evaluate YAML output (#25133)
+    - fix(server): forward the extension proxy path and query as
+      the client encoded them (#25223)
+    - [Playground] Stop the nightly cleanup from deleting Pending
+      pods in protected namespaces (#25224)
+    - [mesheryctl] Add structured connection list output (#25218)
+    - fix(server): deduplicate data-plane entries in
+      GetDataPlaneState (#24826)
+    - fix(server): discover native Linkerd sidecars in data plane
+      queries (#25216)
+    - fix(server): reference make policy-engine instead of stale
+      wasm-engine target (#25207)
+    - fix(mesheryctl): correct reset description typo (#25190)
+    - fix(server): truncate model import event descriptions by
+      character and keep them valid UTF-8 (#24456)
+    - feat(mesheryctl): export Kubernetes connection diagnostics
+      (#25095)
+    - fix(server): reject IPv6 transition ranges in SSRF guard
+      (#25186)
+    - [Docs] Fix spelling and grammar typos in Windows dev setup
+      guide (#25205)
+    - [Docs] Fix comma spacing and punctuation in Kanvas extension
+      page (#25203)
+    - [Docs] Fix punctuation and grammar typos in Adapters overview
+      (#25201)
+    - [Docs] Fix typos in logical concepts overview (#25195)
+    - fix(jsonschema): reject invalid IPv4 and URI formats (#25189)
+    - chore(server): remove deprecated application handler
+      declarations (#25144)
+    - fix(handlers): guard nil handler, config, provider, and
+      logger in K8s healthz (#25111)
+    - [Docs] Clarify snippet shortcodes and add creation example
+      (#25159)
+    - fix(mesheryctl): validate required registry spreadsheet tabs
+      (#24928)
+    - fix(server): synchronize registry error log map access
+      (#24728)
+    - [Docs] Use make generate-ts in the schema contributor flows
+      (#25153)
+    - fix(mesheryctl): preserve additional properties in YAML
+      output (#25142)
+    - fix(server): include Cilium in ALL_MESH control-plane results
+      (#25136)
+    - fix(server): batch control plane and addons GraphQL queries
+      and coalesce dataloaders (#25064)
+    - [mesheryctl] Reject blank connection IDs in connection delete
+      (#24988)
+    - [Docs] Fix duplicated /gRPC suffix in Architecture network
+      ports table (#24953)
+    - [Server] Validate profile UUID, return 404 for missing
+      profile, and guard nil provider/logger in load test handlers
+      (#24377)
+    - fix(models): correct relationship selector kinds and API
+      Gateway inventory direction (#23577)
+    - fix(server): reject invalid boolean query parameters (#25081)
+    - [Server] Guard nil handler config, request, user, provider,
+      and logger in provider handlers (#25057)
+    - fix(server): prevent panic during Kanvas dry run (#24863)
+    - [Server] Guard nil pointer dereferences in WorkspacePersister
+      and EnvironmentPersister (#25079)
+    - [Server] Clear stale ConfigMap contents on MeshSync updates
+      (#25076)
+    - fix(mesheryctl): reject extra args to completion command
+      (#25073)
+    - [Docs] update docs with new policy about number of CI run
+      (#25037)
+    - [mesheryctl] Propagate command context when streaming system
+      logs (#25065)
+    - fix(mesheryctl): preserve fractional QPS in perf result
+      output (#25061)
+    - fix(server): eliminate GraphQL data-plane N+1 queries with
+      request-scoped dataloader (#25039)
+    - fix(server): keep partial Kubernetes model registration
+      results when some API groups fail (#25002)
+    - [Server] Resolve canonical and nested credential shapes in
+      Grafana and Prometheus register actions (#24563)
+    - fix(mesheryctl): preserve full filter ID in verbose remote
+      list (#25049)
+    - fix(mesheryctl): clarify system logs help and usage (#24952)
+    - fix(cli): trim whitespace from orgId in environment list
+      (#25047)
+    - [Server] Bound telemetry request bodies and guard nil
+      logger/SystemID (#25045)
+    - fix(server): scope MeshSync resources summary namespaces
+      (#24998)
+    - fix(server): bound auto-registration worker pool and K8s FSM
+      lifecycle (#24955)
+  * Meshery CLI
+    - [mesheryctl] Add prerequisite check for registry generate
+      (#23921)
+    - fix(mesheryctl): show MeshKit error code once on command
+      failure (#24766)
+    - fix(mesheryctl): correct registry update summary counts
+      (#24415)
+  * Documentation
+    - docs: condense AGENTS.md and relocate detail to documentation
+      (#23923)
+    - fix(server): guard MeshSync reconciliation and config apply
+      across disconnects (#24719)
+    - [mesheryctl] Add prerequisite check for registry generate
+      (#23921)
+    - fix(mesheryctl): show MeshKit error code once on command
+      failure (#24766)
+
+-------------------------------------------------------------------
 Sat Dec  5 14:29:23 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 1.0.86:
