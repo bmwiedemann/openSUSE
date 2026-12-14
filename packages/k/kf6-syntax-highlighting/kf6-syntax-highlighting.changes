@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:43:02 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * Add Qt Style Sheets syntax highlighting
+  * Support C#, F#, and VB.NET project files
+  * Typst: Restore Unicode whitespace regression tests
+  * Typst: Fix inline if/else highlighting
+  * ecm_add_installed_library_check: test headers with Qt strict mode 6.12
+  * SyntaxHighlighter: don't queue a QTextBlock for re-highlighting (kde#528753)
+  * Update test description
+  * Add tests
+  * Increase version
+  * Add tag support
+  * cmake.xml: update syntax for CMake 4.5
+  * remove .conf from TOML, as too generic (kde#495082)
+  * ignore .kateproject.build
+  * Add WGSL (WebGPU Shading Language) syntax highlighting
+  * Port away from deprecated QPair
+  * Include the shared Alerts rules in comments per review
+  * Fix author name in janet.xml
+  * Rename Janet.xml to janet.xml per data/syntax naming convention
+  * Fix Janet.xml validation issues; add generated test data
+  * Add Janet syntax highlighting
+  * Add MyST syntax highlighting definition (kde#526121)
+  * Clean forward and includes
+  * Verilog, SystemVerilog: improved default style
+  * Update version to 6.33.0
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:33 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
