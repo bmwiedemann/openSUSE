@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-asyncssh
-Version:        2.24.1
+Version:        2.24.2
 Release:        0
 Summary:        Asynchronous SSHv2 client and server library
 License:        EPL-2.0 OR GPL-2.0-or-later
@@ -26,14 +26,20 @@ Group:          Development/Languages/Python
 URL:            https://github.com/ronf/asyncssh
 Source:         https://files.pythonhosted.org/packages/source/a/asyncssh/asyncssh-%{version}.tar.gz
 Patch0:         gss_test.patch
+# PATCH-FIX-UPSTREAM CVE-2026-138375-repeated-config-expansion.patch bsc#1292278 mcepl@suse.com
+# Fix repeated expansion of config values across multiple files
+Patch1:         CVE-2026-138375-repeated-config-expansion.patch
+# PATCH-FIX-UPSTREAM fix-win32-copydatastruct-32bit.patch mcepl@suse.com
+# Use unsigned WPARAM (ULONG_PTR) for COPYDATASTRUCT.dwData to avoid 32-bit sign overflow
+Patch2:         fix-win32-copydatastruct-32bit.patch
 # SECTION test requirements
 BuildRequires:  %{python_module bcrypt >= 3.1.3}
-BuildRequires:  %{python_module cryptography >= 39.0}
+BuildRequires:  %{python_module cryptography >= 48.0.1}
 BuildRequires:  %{python_module fido2 >= 2}
 BuildRequires:  %{python_module gssapi >= 1.2.0}
 BuildRequires:  %{python_module ifaddr >= 0.2.0}
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module pyOpenSSL >= 17.0.0}
+BuildRequires:  %{python_module pyOpenSSL >= 23.0.0}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module typing_extensions >= 4.0.0}
@@ -43,7 +49,7 @@ BuildRequires:  openssl
 # /SECTION
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       python-cryptography >= 39.0
+Requires:       python-cryptography >= 48.0.1
 Requires:       python-typing_extensions >= 4.0.0
 Recommends:     python-bcrypt >= 3.1.3
 Recommends:     python-fido2 >= 2

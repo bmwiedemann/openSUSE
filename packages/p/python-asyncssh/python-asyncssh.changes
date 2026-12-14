@@ -1,4 +1,52 @@
 -------------------------------------------------------------------
+Mon Dec 14 11:24:12 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add fix-win32-copydatastruct-32bit.patch: Use unsigned WPARAM
+  (ULONG_PTR) for COPYDATASTRUCT.dwData to fix 32-bit Pageant
+  stub test failures on i586 and armv7l.
+
+-------------------------------------------------------------------
+Mon Dec 14 10:23:56 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Update to 2.24.2 (CVE-2026-138374, bsc#1292277, CVE-2026-138375,
+  bsc#1292278, CVE-2026-138376, bsc#1292279, CVE-2026-138377,
+  bsc#1292280, CVE-2026-144666, bsc#1293218):
+  * Added support for Python 3.15.
+  * Added support for AcceptEnv and SetEnv server config options,
+    '-' prefixed patterns in SendEnv/AcceptEnv, and gave
+    authorized_keys environment options precedence over client
+    environment variables.
+  * Matched OpenSSH config file tokenising and Include glob
+    behaviour.
+  * Added support for the nettle 4 UMAC API and improved
+    ChaCha20-Poly1305, SFTP record, and logging performance.
+  * Disabled rsa2048-sha256 key exchange by default, enforced a
+    minimum 1024-byte channel max packet size, limited
+    decompressed packet size, and hardened non-ETM CBC packet
+    error handling.
+  * Fixed additional SFTP chroot escapes and SFTP download path
+    traversal issues.
+  * Added top-level filename validation in SCP downloads
+    (CVE-2026-144666, bsc#1293218).
+  * Fixed X.509 certificate chain validation and isolated
+    known_client_hosts host keys and X.509 certificates per
+    host-based authentication attempt (CVE-2026-138376,
+    bsc#1292279, CVE-2026-138377, bsc#1292280).
+  * Fixed ProxyCommand argument injection and single-pass
+    token/environment expansion in config files, and rejected
+    unsafe host/user substitutions in RemoteCommand
+    (CVE-2026-138374, bsc#1292277, CVE-2026-138375, bsc#1292278).
+  * Fixed port-specific host key revocations, unknown OpenSSH
+    certificate extensions, SSHSIG principal/SHA-2 checks, X11
+    cookie failure teardown, malformed key/cert imports, and
+    liboqs error handling.
+- Add CVE-2026-138375-repeated-config-expansion.patch
+  (bsc#1292278): Fix repeated expansion of config values across
+  multiple files (upstream commit 3c4cb94182ce).
+- Refresh gss_test.patch and align cryptography and pyOpenSSL
+  version bounds with pyproject.toml.
+
+-------------------------------------------------------------------
 Tue Nov 10 15:24:08 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - Update to 2.24.1 (CVE-2026-77473, bsc#1289849, CVE-2026-102643, bsc#1289842)

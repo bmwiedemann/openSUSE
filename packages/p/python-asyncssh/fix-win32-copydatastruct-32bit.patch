@@ -1,0 +1,19 @@
+Subject: [PATCH] Use unsigned WPARAM (ULONG_PTR) for COPYDATASTRUCT.dwData
+
+In Win32 COPYDATASTRUCT, dwData is ULONG_PTR (unsigned pointer-sized
+integer), not LPARAM (signed). On 32-bit platforms, _AGENT_COPYDATA_ID
+(0x804e50ba) overflows signed 32-bit LPARAM to -2142351174, causing
+_TestAgentWin32Stub Pageant tests to fail on i586 and armv7l.
+Index: asyncssh-2.24.2/asyncssh/agent_win32.py
+===================================================================
+--- asyncssh-2.24.2.orig/asyncssh/agent_win32.py	2026-11-27 23:19:30.468180000 +0100
++++ asyncssh-2.24.2/asyncssh/agent_win32.py	2026-12-14 12:23:46.062639757 +0100
+@@ -76,7 +76,7 @@
+ class _CopyDataStruct(ctypes.Structure):
+     """Windows COPYDATASTRUCT argument for WM_COPYDATA message"""
+ 
+-    _fields_ = (('dwData', ctypes.wintypes.LPARAM),
++    _fields_ = (('dwData', ctypes.wintypes.WPARAM),
+                 ('cbData', ctypes.wintypes.DWORD),
+                 ('lpData', ctypes.c_char_p))
+ 

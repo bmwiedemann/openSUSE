@@ -2,11 +2,11 @@
  tests/test_connection.py |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Index: asyncssh-2.13.0/tests/test_connection.py
+Index: asyncssh-2.24.2/tests/test_connection.py
 ===================================================================
---- asyncssh-2.13.0.orig/tests/test_connection.py
-+++ asyncssh-2.13.0/tests/test_connection.py
-@@ -1546,7 +1546,7 @@ class _TestConnectionAsyncAcceptor(Serve
+--- asyncssh-2.24.2.orig/tests/test_connection.py	2026-11-27 23:19:30.483288800 +0100
++++ asyncssh-2.24.2/tests/test_connection.py	2026-12-14 11:23:08.552806846 +0100
+@@ -2241,7 +2241,7 @@
  
              conn.logger.info('Acceptor called')
  
