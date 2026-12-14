@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:45 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * ecm_add_installed_library_check: test headers with Qt strict mode 6.12
+  * Only use icon-theme.cache for .png, .svg and .xpm icons
+  * Reuse the last icon-theme.cache lookup for the same name
+  * Reload icon-theme.cache when it changes on disk
+  * Make gtk-update-icon-cache a recommended dependency
+  * Remove obsolete FOUND_VAR from FindGtkUpdateIconCache
+  * Make gtk-update-icon-cache an optional dependency
+  * Add gtk-update-icon-cache as runtime dependency and document KIconCache
+  * Use icon-theme.cache to avoid excessive stat calls
+  * Disentangle queryIcons*
+  * Only look for the advertised extensions
+  * Update version to 6.33.0
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:17 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
