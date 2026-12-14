@@ -1504,4 +1504,16 @@ changes the CVE reference from the (what was previously the helm bug and is now 
     provenance 06c5608</comment>
     <requestid>1403620</requestid>
   </revision>
+  <revision rev="126" vrev="2">
+    <srcmd5>6c2311e8207b8fb068eca4a7ba872c60</srcmd5>
+    <version>4.3.3</version>
+    <time>1797283044</time>
+    <user>anag_factory</user>
+    <comment>- update vendor.tar to address:
+  * bsc#1290718, CVE-2026-128085: Denial of Service via attribute
+    truncation bypass using Unicode replacement characters
+  * bsc#1294023, CVE-2026-97044: excessive CPU consumption in IDNA
+    processing</comment>
+    <requestid>1405804</requestid>
+  </revision>
 </revisionlist>
