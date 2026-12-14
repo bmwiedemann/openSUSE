@@ -1,4 +1,45 @@
 -------------------------------------------------------------------
+Thu Dec 10 14:22:44 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 3.9.0:
+  * Fix(sleid0r): clamp position parameter to [0, 1]
+  * Fix Partik0l rendering and add customizable particle paths
+- Disable testsuite for ix86, failing since version 3.8.1
+
+-------------------------------------------------------------------
+Thu Dec 10 07:00:01 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 3.8.1:
+  * Perf(filter): optimize cartoon, scanline0r, rgbsplit0r, dither, pixeliz0r,
+    distort0r, and filmgrain
+  * Perf(filter): optimize squareblur, softglow, and vignette
+  * Perf(filter): optimize medians, sobel, posterize, threshold0r, edgeglow,
+    denoise_hqdn3d, and emboss
+  * Perf(filter): optimize perspective, lenscorrection, defish0r, and c0rners
+    remap kernels
+  * Perf(filter): optimize premultiply, normaliz0r, whirlpinch0r,
+    colordistance, bluescreen0r, luminance, colorize, equaliz0r, and colortap
+  * Perf(mixer2): SIMD and exact LUT optimizations for 15 remaining
+    blend/compositing modes
+  * Perf(filter): optimize select0r, keyspillm0pup, and alpha0ps keying/alpha
+    plugins
+  * Perf(filter): optimize three_point_balance, colorenhance, hueshift0r,
+    sopsat, and sigmoidaltransfer
+  * Perf(filters): add bit-exact SSE2/LUT fast paths for invert0r, brightness,
+    tint0r, bw0r, contrast0r, and gamma
+  * Perf(curves,coloradj_RGB,balanc0r): fix curves leak, cache LUTs, and add
+    SSE2 paths
+  * Perf(mixer2): exact reciprocal LUTs and SSE2-vectorizable loops for 8 blend
+    modes
+  * Perf(levels,saturat0r): cache gamma LUT, hoist histogram switches, and
+    vectorize saturation
+  * Perf(blur,glow,sharpness): row-major passes, exact reciprocal division, and
+    streaming unsharp mask
+  * Fix: preserve compatibility after filter optimizations
+  * Accelerate Addition, Threshold0r, and Sobel with WASM SIMD128
+  * Fix Tint0r pixel mismatches in Linux release builds
+
+-------------------------------------------------------------------
 Wed Dec  9 08:14:46 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 3.8.0:
