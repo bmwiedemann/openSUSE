@@ -1,4 +1,42 @@
 -------------------------------------------------------------------
+Sat Dec 12 12:32:09 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.26.0:
+  * chore: update changelog for 2.26.0 release (#10243)
+  * chore: update dependencies (#10239)
+  * chore: upgrade Go version to 1.27.5 (#10237)
+  * fix: build release binaries with -trimpath and strip macOS
+    binaries (#10238)
+  * fix: bump google.golang.org/api from 0.286.0 to 0.317.0 to fix
+    Cloud Run sandboxes deserialization (#10234)
+  * chore: bump puma from 5.6.9 to 7.2.1 in /examples/ruby/backend
+    (#10231)
+  * chore: bump rack from 2.2.23 to 2.2.26 in
+    /integration/examples/ruby/backend (#10229)
+  * chore: update buildpacks Dockerfile base image and remove
+    unused cross Dockerfile (#10222)
+  * chore: bump go.opentelemetry.io/otel/sdk from 1.45.0 to 1.47.0
+    (#10218)
+  * chore: upgrade Go version to 1.27.4 (#10217)
+  * chore: bump github.com/chainguard-dev/kaniko from 1.25.15 to
+    1.25.20 (#10215)
+  * chore: bump github.com/go-jose/go-jose/v4 from 4.1.4 to 4.1.6
+    (#10206)
+  * fix(cloudrun): retry transient Cloud Run Admin API errors with
+    backoff. (#10209)
+  * fix(helm): strip user --post-renderer flag before invoking helm
+    (#10210)
+  * chore: upgrade Go version to 1.27.3 (#10204)
+  * chore: bump google.golang.org/grpc from 1.83.1 to 1.83.2
+    (#10182)
+  * chore: bump github.com/containerd/containerd from 1.7.35 to
+    1.7.36 (#10192)
+  * chore: bump go.opentelemetry.io/otel/sdk from 1.44.0 to 1.45.0
+    (#10189)
+  * Fix cloud build configs for docs. Manually pushed the doc
+    updates sin… (#10188)
+
+-------------------------------------------------------------------
 Fri Sep 18 05:17:29 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.25.0:
