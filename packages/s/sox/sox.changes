@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 03:30:43 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the sox-tests subpackage with the upstream regression tests.
+  Run /usr/libexec/sox-tests/run to test the installed tools.
+
+-------------------------------------------------------------------
 Tue Sep 29 09:54:51 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Disable upstream stack protector via --disable-stack-protector (would append -fstack-protector basic, downgrading -fstack-protector-strong from distro optflags)

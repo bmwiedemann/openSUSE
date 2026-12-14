@@ -24,6 +24,7 @@ Summary:        Sound Conversion Tools
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            https://sox.sourceforge.net
 Source0:        http://downloads.sourceforge.net/project/sox/sox/%{version}/%{name}-%{version}.tar.bz2
+Source1:        sox-tests.run
 Patch0:         CVE-2017-11332.patch
 Patch1:         CVE-2017-11359.patch
 Patch2:         CVE-2017-15371.patch
@@ -90,6 +91,22 @@ It does many things, it just does not do them all well. Sooner or later
 it will come in very handy. SOX is really only usable day-to-day if you
 hide the wacky options with one-line shell scripts.
 
+%package tests
+Summary:        Upstream testsuite for SoX
+Requires:       coreutils
+Requires:       diffutils
+Requires:       findutils
+Requires:       grep
+Requires:       sed
+Requires:       sox = %{version}-%{release}
+Requires:       time
+
+%description tests
+The upstream regression testsuite for SoX. It converts generated signals
+between the supported audio formats, checks that lossless conversions
+round-trip and runs the upstream sample-conversion test program. Run
+%{_libexecdir}/sox-tests/run to test the installed tools.
+
 %prep
 %autosetup -p1
 
@@ -106,6 +123,17 @@ hide the wacky options with one-line shell scripts.
 %install
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
+
+install -d %{buildroot}%{_libexecdir}/sox-tests/bin
+install -m 0755 src/sox_sample_test %{buildroot}%{_libexecdir}/sox-tests/bin/
+strip --strip-unneeded %{buildroot}%{_libexecdir}/sox-tests/bin/sox_sample_test
+install -m 0755 src/tests.sh %{buildroot}%{_libexecdir}/sox-tests/
+install -m 0644 src/testall.sh src/monkey.wav %{buildroot}%{_libexecdir}/sox-tests/
+install -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/sox-tests/run
+run=%{buildroot}%{_libexecdir}/sox-tests/run
+grep -q '@BINDIR@' "$run" || { echo "@BINDIR@ not in $run" >&2; exit 1; }
+grep -q '@LIBDIR@' "$run" || { echo "@LIBDIR@ not in $run" >&2; exit 1; }
+sed -i 's|@BINDIR@|%{_bindir}|; s|@LIBDIR@|%{_libdir}|' "$run"
 
 %ldconfig_scriptlets -n libsox%{soname}
 
@@ -131,5 +159,15 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %{_libdir}/libsox.so
 %{_libdir}/pkgconfig/sox.pc
 %{_mandir}/man3/libsox.3%{?ext_man}
+
+%files tests
+%license COPYING
+%dir %{_libexecdir}/sox-tests
+%dir %{_libexecdir}/sox-tests/bin
+%{_libexecdir}/sox-tests/run
+%{_libexecdir}/sox-tests/tests.sh
+%{_libexecdir}/sox-tests/testall.sh
+%{_libexecdir}/sox-tests/monkey.wav
+%{_libexecdir}/sox-tests/bin/sox_sample_test
 
 %changelog
