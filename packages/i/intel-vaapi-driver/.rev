@@ -194,4 +194,12 @@ vaapi-intel-driver needs to be dropped then.</comment>
     <comment></comment>
     <requestid>1317459</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>1cb77fa1980cd5501cc19d161cb70fb7</srcmd5>
+    <version>2.4.6</version>
+    <time>1797282906</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1405690</requestid>
+  </revision>
 </revisionlist>

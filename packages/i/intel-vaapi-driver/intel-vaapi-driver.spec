@@ -19,15 +19,14 @@
 
 %bcond_with wl_drm
 Name:           intel-vaapi-driver
-Version:        2.4.5
+Version:        2.4.6
 Release:        0
 Summary:        Intel Driver for Video Acceleration (VA) API for Linux
 License:        EPL-1.0 AND MIT
-Group:          System/Libraries
 URL:            https://github.com/irql-notlessorequal/intel-vaapi-driver
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 Source2:        baselibs.conf
-BuildRequires:  meson
+BuildRequires:  meson >= 0.60.0
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(libdrm) >= 2.4.45
@@ -40,12 +39,11 @@ BuildRequires:  pkgconfig(wayland-client) >= 1.11.0
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xext)
 BuildRequires:  pkgconfig(xfixes)
-
-# Intel graphics hardware only available on these platforms
-ExclusiveArch:  %ix86 x86_64
 # due to pkg rename vaapi-intel-driver > intel-vaapi-driver
 Provides:       vaapi-intel-driver = %{version}
 Obsoletes:      vaapi-intel-driver < %{version}
+# Intel graphics hardware only available on these platforms
+ExclusiveArch:  %{ix86} x86_64
 
 %description
 Intel Driver for Libva is a library providing the VA API video acceleration API.

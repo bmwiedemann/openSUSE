@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sat Dec 12 13:54:22 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 2.4.6:
+  * Fix remaining video decoding issues on Ironlake and Sandy
+    Bridge in Chromium
+  * Add VA_SURFACE_ATTRIB_MEM_TYPE_DRM_PRIME_2 support to
+    vaCreateSurfaces
+  * Add a meson "generations" option to choose which hardware
+    generations are built in
+  * Disable Cannon Lake support by default
+  * Fix decoding of interlaced content on Sandy Bridge
+  * Fix several compile-time warnings and memory leaks
+- Require meson 0.60.0 or newer
+
+-------------------------------------------------------------------
 Tue Nov 11 12:23:34 UTC 2025 - Muhammad Akbar Yanuar Mantari <mantarimay@pm.me>
 
 - Update to version 2.4.5
@@ -644,4 +659,3 @@ Tue May 22 22:25:34 UTC 2012 - crrodriguez@opensuse.org
 Tue May 22 22:11:49 UTC 2012 - crrodriguez@opensuse.org
 
 - Initial package for factory, version 1.0.17_git201205040307. 
-
