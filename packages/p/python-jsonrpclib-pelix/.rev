@@ -112,4 +112,34 @@
     unregistered classes are refused with a `TranslationError`.</comment>
     <requestid>1373031</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>3547125bfbc489574079bff219d98ac4</srcmd5>
+    <version>1.2.1</version>
+    <time>1797283226</time>
+    <user>anag_factory</user>
+    <comment>- update to 1.2.1:
+  * Server: refuse web page requests (HTTP 403 on Origin,
+    HTTP 415 on unsupported Content-Type) and add
+    `allowed_hosts` check.
+  * Server: add default 30s socket and request timeouts
+    (`timeout` and `request_timeout`).
+  * Server: enforce 10 MiB request size limit and 1000 calls
+    batch limit; refuse compressed (`gzip`) requests by
+    default.
+  * Reject `NaN`, `Infinity`, and numbers exceeding digit or
+    exponent limits.
+  * Client: enforce response size limits (64 MiB, 10 MiB for
+    `gzip`) and add `timeout` argument to `ServerProxy`.
+  * Client: validate response IDs against request IDs and
+    match `MultiCall` responses by ID.
+  * Security: do not serialize/set private attributes, mask
+    passwords in URLs/errors, and stop leaking exception
+    details or syntax errors to peers.
+  * Fix `AttributeError` in `_dispatch` bypassing method allow
+    list.
+  * Fix `MultiCall` raising `TypeError` instead of
+    `ProtocolError` on single error responses.
+  * Include test suite helpers in the source distribution.</comment>
+    <requestid>1405688</requestid>
+  </revision>
 </revisionlist>
