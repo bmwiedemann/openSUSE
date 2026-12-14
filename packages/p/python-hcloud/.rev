@@ -283,4 +283,16 @@
   * add deprecation info to image</comment>
     <requestid>1384836</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>ddeca4f36008d037b529548054e59bb2</srcmd5>
+    <version>2.28.0</version>
+    <time>1797282795</time>
+    <user>anag_factory</user>
+    <comment>- update to 2.28.0:
+  * ### New Inference API
+  * drop support for python 3.10
+  * support python 3.15
+  * add experimental support for the Inference API</comment>
+    <requestid>1405569</requestid>
+  </revision>
 </revisionlist>
