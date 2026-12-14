@@ -145,4 +145,12 @@ package, so there is no boo# to reference.
     <comment>Update to 0.12.10</comment>
     <requestid>1392018</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>5db19734f824ba0bb9bd7a63c6881ed8</srcmd5>
+    <version>0.13.0</version>
+    <time>1797283056</time>
+    <user>anag_factory</user>
+    <comment>Update python-caio to 0.13.0: asyncio file ops on all four backends, native linux_uring ops, musllinux fix.</comment>
+    <requestid>1405813</requestid>
+  </revision>
 </revisionlist>

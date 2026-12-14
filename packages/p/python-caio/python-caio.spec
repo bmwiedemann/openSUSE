@@ -17,7 +17,7 @@
 
 
 Name:           python-caio
-Version:        0.12.10
+Version:        0.13.0
 Release:        0
 Summary:        Asynchronous file IO for Linux MacOS or Windows
 License:        Apache-2.0
@@ -59,7 +59,9 @@ find %{buildroot} -name '*.h' -delete
 %python_expand %fdupes %{buildroot}%{$python_sitearch}
 
 %check
-# test_asyncio_adapter.py needs aiomisc (unpackaged); test_file_selector needs a
+# test_asyncio_adapter.py, test_asyncio_files.py and
+# test_linux_uring_filesystem.py need aiomisc (unpackaged);
+# test_file_selector needs a
 # writable path the build chroot lacks; test_env_selector asserts the native
 # io_uring/linux-aio/thread backends are selectable, but the build chroot only
 # offers the pure-Python fallback -- skip those, run the rest of the suite.
@@ -75,7 +77,7 @@ find %{buildroot} -name '*.h' -delete
 #    process_events_negative_timeout assert real timing and blocking behaviour
 #    of linux-aio and io_uring completions, which a parallel OBS build chroot
 #    does not reproduce reliably.
-%pytest_arch --asyncio-mode=auto --ignore tests/test_asyncio_adapter.py -k "not test_file_selector and not test_env_selector and not test_read_with_absurd_nbytes_raises_cleanly and not test_linux_aio_process_events_max_requests_is_bounded and not test_process_events_respects_timeout_and_releases_gil and not test_poll_does_not_block_when_nothing_pending and not test_process_events_negative_timeout_waits_indefinitely"
+%pytest_arch --asyncio-mode=auto --ignore tests/test_asyncio_adapter.py --ignore tests/test_asyncio_files.py --ignore tests/test_linux_uring_filesystem.py -k "not test_file_selector and not test_env_selector and not test_read_with_absurd_nbytes_raises_cleanly and not test_linux_aio_process_events_max_requests_is_bounded and not test_process_events_respects_timeout_and_releases_gil and not test_poll_does_not_block_when_nothing_pending and not test_process_events_negative_timeout_waits_indefinitely"
 
 %files %{python_files}
 %doc README.md

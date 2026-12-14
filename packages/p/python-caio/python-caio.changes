@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Mon Dec 14 00:35:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.13.0:
+  * asyncio file operations (open, stat, truncate, close_file) now
+    work the same on all four backends: the thread backends use
+    their pools, linux_aio the event loop executor, linux_uring
+    native operations with executor fallback for truncate.
+    Custom contexts must implement all four methods.
+  * Changes from 0.12.11: linux_uring gained native file lifecycle
+    and metadata operations (openat, close, statx, ftruncate,
+    mkdirat, unlinkat, renameat, linkat, symlinkat) with matching
+    AsyncioContext coroutines (Linux 5.6 baseline, up to 6.9+
+    for ftruncate).
+  * Changes from 0.12.12: fix the musllinux wheel build for
+    linux_uring.
+- Skip the two new test files needing the unpackaged aiomisc
+  module in %check (test_asyncio_files.py,
+  test_linux_uring_filesystem.py).
+- Replace the tracked source tarball caio-0.12.10.tar.gz with
+  caio-0.13.0.tar.gz to match the new Source0
+
+-------------------------------------------------------------------
 Fri Oct 23 08:25:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.12.10:
