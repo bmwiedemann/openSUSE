@@ -5977,4 +5977,13 @@ The version curretnly submitted to Factory breaks build of e.g coreutils (forwar
   * dbus-services: whitelist mddm services (bsc#1291951, bsc#1292359)</comment>
     <requestid>1403997</requestid>
   </revision>
+  <revision rev="561" vrev="1">
+    <srcmd5>6615cb405bca922f169d3ab5e28fbd16</srcmd5>
+    <version>2.10.0+git20261209.2fe070c1</version>
+    <time>1797282753</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 2.10.0+git20261209.2fe070c1:
+  * dbus-services: add dnf5-plugin-automatic (bsc#1293409)</comment>
+    <requestid>1405144</requestid>
+  </revision>
 </revisionlist>

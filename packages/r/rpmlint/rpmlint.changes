@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 09:54:32 UTC 2026 - Matthias Gerstner <matthias.gerstner@suse.com>
+
+- Update to version 2.10.0+git20261209.2fe070c1:
+  * dbus-services: add dnf5-plugin-automatic (bsc#1293409)
+
+-------------------------------------------------------------------
 Tue Dec 08 15:00:53 UTC 2026 - Matthias Gerstner <matthias.gerstner@suse.com>
 
 - Update to version 2.10.0+git20261208.2934d28c:
