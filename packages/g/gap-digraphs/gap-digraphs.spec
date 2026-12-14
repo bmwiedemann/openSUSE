@@ -17,7 +17,7 @@
 
 
 Name:           gap-digraphs
-Version:        1.15.0
+Version:        1.16.0
 Release:        0
 Summary:        GAP: Digraphs and multigraphs
 License:        GPL-3.0-or-later
@@ -34,7 +34,7 @@ BuildRequires:  gap-rpm-devel
 BuildRequires:  gcc-c++
 BuildRequires:  gmp-devel
 BuildRequires:  libtool
-Requires:       gap-core >= 4.11
+Requires:       gap-core >= 4.13
 Requires:       gap-datastructures >= 0.2.5
 Requires:       gap-io >= 4.5.1
 Requires:       gap-orb >= 4.8.2

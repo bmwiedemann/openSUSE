@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec 14 14:16:36 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 1.16.0
+  * Implemented `DigraphEdgeConnectivity`.
+  * Added `IsParadoxicalTournament`, `IsKParadoxicalTournament`,
+    `DIGRAPHS_DeclareObsoleteSynonym`, `IsDigraphRotationSystem`,
+    `DigraphHalfSquare[s]`, `DigraphMaximalQuotients`,
+    `DigraphByEdges`.
+  * Add distance metrics `DigraphRadius`, `DigraphCentre`, and
+    `DigraphPeriphery`.
+
+-------------------------------------------------------------------
 Mon Jul  6 19:44:11 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 1.15.0
