@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:38 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * Don't build kconf_update on Android and iOS
+  * KDesktopFile: Test that we do not read arbitrary keys localized
+  * KDesktopFile: Disable parsing expansions everywhere
+  * Add more overloads for reading from unlocalized keys
+  * KF6ConfigConfig.cmake.in: Fix missing Qt6Concurrent dependency in static builds
+  * KConfigPropertyMap: Expose choices as "Enum" map
+  * Add KConfig::syncNonBlocking for async config writes
+  * ecm_add_installed_library_check: test headers with Qt strict mode 6.12
+  * Add unittest for KConfigPropertyMap
+  * ksharedconfig: remove a config from its own thread's list
+  * Clean forward and includes
+  * Ensure "About KDE" stays with "About Application" on MacOS
+  * Update version to 6.33.0
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:10 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
