@@ -1,4 +1,47 @@
 -------------------------------------------------------------------
+Mon Dec 07 00:33:22 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
+
+- Update to version 6.24.0+git20261206.80793cdbe:
+  * docs: correct CSV output line terminator default (#1722) (#2377)
+  * Post-6.24.0 release: back to 6.24.0-dev
+  * Prepare 6.24.0 release
+  * Merge commit from fork
+  * Run `make dev` after recent PRs (#2375)
+  * completion: add fixed verb enum values (#2097) (#2273)
+  * sec2gmt verb: keep integer --millis/--micros/--nanos inputs exact (#2373)
+  * Parse the full month or weekday name in strptime (#2372)
+  * sort-within-records: don't take then as the -r regex (#2339) (#2340)
+  * histogram: skip empty values (#2369) (#2370)
+  * Infer too-large decimal integers from data as float (#2366)
+  * Add `llms.txt` for the docs site (#2368)
+  * Lead with copy-pasteable one-liners in `README.md` (#2367)
+  * Plan for Answer Engine Optimization (#2365)
+  * plans/aeo.md
+  * fraction: skip empty values (#2361) (#2362)
+  * Skip empty-string-argument cat test on Windows (#2363)
+  * fix(output): keep non-UTF-8 bytes unchanged in TSV output (#2360)
+  * fix(lint): apply De Morgan's law in sanitizePayloadForOutput (QF1001) (#2364)
+  * fix(output): caret-escape terminal-active bytes in TTY field values (#2268)
+  * fix(input): preserve deduped headers on ragged CSV rows (#1997) (#2277)
+  * Bound CSV and TSV scanner read-ahead to one batch (#1509) (#2345)
+  * fix(arithmetic): overflow to float for MinInt64 divided by -1 in / and // (#2343)
+  * Skip empty-string-argument cat test on Windows (#2359)
+  * Read repeated recutils fields as arrays on request (#2350)
+  * Allow join prefixes per right input file (#1275) (#2352)
+  * Implode regex-matched fields into a single value (#2355)
+  * Let cat number records at a chosen interval (#342) (#2351)
+  * Unescape `\|` and `\│` in Markdown and box input (#2357)
+  * Unescape `\|` and `\│` on Markdown and box input (#2358)
+  * docs: add openSUSE/SUSE install instructions (#2353)
+  * Let `mlr unsparsify` trim and fill rows to match the input header (#2354)
+  * top: skip empty values (#2347)
+  * Bump github.com/modelcontextprotocol/go-sdk from 1.8.0 to 1.9.0 (#2348)
+  * Support space-padded hours in strptime (#1518) (#2344)
+  * fix(strptime): reject dangling percent directives (#2338)
+  * Bump the codeql-action group with 3 updates (#2341)
+  * Post-6.23.1 release: back to 6.23.1-dev
+
+-------------------------------------------------------------------
 Sun Nov 29 23:20:56 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
 
 - Update to version 6.23.1+git20261128.4d17679b3:
