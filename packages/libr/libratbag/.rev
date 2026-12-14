@@ -290,4 +290,12 @@ Matthias</comment>
     <comment>1</comment>
     <requestid>1393967</requestid>
   </revision>
+  <revision rev="20" vrev="1">
+    <srcmd5>92befe9b369d16f869c31572cb05ea5d</srcmd5>
+    <version>0.18+git20261207.f77322f</version>
+    <time>1797282865</time>
+    <user>anag_factory</user>
+    <comment>Update libratbag to 0.18+git20261207.f77322f: G733 LED quirk, PAW3325 sensor, new device data, sinowealth button-count fix.</comment>
+    <requestid>1405608</requestid>
+  </revision>
 </revisionlist>

@@ -18,7 +18,7 @@
 
 
 Name:           libratbag
-Version:        0.18+git20260917.8235b5b
+Version:        0.18+git20261207.f77322f
 Release:        0
 Summary:        Configuration library for gaming mice
 License:        MIT
