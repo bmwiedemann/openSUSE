@@ -1,4 +1,102 @@
 -------------------------------------------------------------------
+Sat Dec 12 11:46:42 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 2.9.0:
+  * Fix security issues in directory consensus handling and
+    cryptographic and process hardening dependencies.
+  * Update directory authorities and fallback directories.
+  * Continue relay and directory authority development, including
+    exit traffic and bandwidth management.
+  * For a full changelog see
+    /usr/share/doc/packages/arti/CHANGELOG.md
+- Add arti-cargo-auditable-feature.patch to fix cargo-auditable
+  metadata collection for the tokio and visibility features.
+- Run tests without cargo-auditable to avoid workspace feature
+  collisions in test executables and examples.
+
+-------------------------------------------------------------------
+Tue Nov 24 00:00:00 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 2.8.0:
+  * Continue relay and directory authority development, including
+    consensus computation, descriptor bootstrapping, bandwidth
+    rate limiting, and relay DNS caching.
+  * Fix a low-severity panic caused by conflicting bridge
+    identities (TROVE-2026-070).
+  * Fix excessive descriptor uploads or panics for onion services
+    with proof-of-work enabled (TROVE-2026-069).
+  * Update webpki dependencies and other dependencies to address
+    RustSec advisories concerning non-constant-time operations.
+  * For a full changelog see
+    /usr/share/doc/packages/arti/CHANGELOG.md
+
+-------------------------------------------------------------------
+Tue Oct 13 20:17:10 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 2.7.0:
+  * Arti now requires Rust 1.92 or later.
+  * Fix cargo-auditable metadata generation with the tokio feature.
+  * Continued development towards running Arti as a relay and
+    directory authority, including document parsing and directory
+    mirror support.
+  * Improved DNS stream handling.
+  * Added optional RPC support for modifying and inspecting
+    Arti's configuration; it is not enabled in this package build.
+  * Fixed security issues ranging from low to high severity;
+    users of arti, arti-client, and arti-ureq, especially onion
+    service operators, are encouraged to upgrade.
+  * For a full changelog see
+    /usr/share/doc/packages/arti/CHANGELOG.md
+- Update to version 2.6.0:
+  * Congestion control and Counter Galois Onion cryptography are
+    now always enabled in arti; their Cargo feature flags have
+    been removed.
+  * Continued relay development, including ntor-v3 CREATE2
+    handshakes and an initial DNS resolver design.
+  * Continued directory authority development, including
+    microdescriptor computation, initial Extra Info document
+    support, and a temporary DirMgr-based directory server backend.
+  * Continued work on RPC configuration management.
+  * For a full changelog see
+    /usr/share/doc/packages/arti/CHANGELOG.md
+
+-------------------------------------------------------------------
+Tue Jul  7 21:57:54 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 2.5.0:
+  * Arti 2.5.0 comes with lots of progress in the relay and
+    directory authority space, including ntor handshake handling,
+    as well as encoding/decoding support for router- and micro
+    descriptors.
+  * This release also includes a number of important bug fixes, as
+    well as two security fixes for medium-severity security issues,
+    TROVE-2026-24 and TROVE-2026-27.
+  * Arti now requires Rust 1.91 or later.
+  * For a full changelog see
+    /usr/share/doc/packages/arti/CHANGELOG.md
+- Update to version 2.4.0:
+  * Arti 2.4.0 continues work on relay and directory authority
+    development, and brings us even closer to a working middle
+    relay.
+  * Numerous fixes to the onion service client timeout
+    calculations.
+  * Fixed a bug where window-based flow control was wrongly being
+    applied to XON/XOFF flow control half-streams.
+  * Fixed a bug causing onion service clients to fail to refetch
+    the service descriptor after introduction failure.
+  * For a full changelog see
+    /usr/share/doc/packages/arti/CHANGELOG.md
+- Update to version 2.3.0:
+  * Arti 2.3.0 continues development on relay, directory authority,
+    and RPC functionality. It also adds a couple new
+    logging-related features, including the ability to log to
+    syslog.
+  * Improvements in memory usage, by moving the GeoIP database out
+    of the heap and optimizing the format it's stored in.
+  * For a full changelog see
+    /usr/share/doc/packages/arti/CHANGELOG.md
+
+-------------------------------------------------------------------
 Mon May 11 12:17:25 UTC 2026 - Andreas Schwab <schwab@suse.de>
 
 - Enable build on riscv64

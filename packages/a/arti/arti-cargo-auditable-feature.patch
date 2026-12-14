@@ -1,0 +1,25 @@
+From: Eyad Issa <eyadlorenzo@gmail.com>
+Subject: Use explicit dependency syntax for optional dependencies
+
+Avoid exposing implicit tokio-util and visibility features that cargo-auditable
+can misapply to workspace members during metadata collection.
+
+--- a/crates/arti/Cargo.toml
++++ b/crates/arti/Cargo.toml
+@@ -97,6 +97,6 @@
+ derive-deftly = []
+ dns-proxy = ["hickory-proto"]
+-experimental-api = ["arti-client/experimental-api", "visibility", "__is_experimental"]
++experimental-api = ["arti-client/experimental-api", "dep:visibility", "__is_experimental"]
+ harden = ["tor-bin-common/harden-process"]
+ tokio = [
+     "tokio-crate",
+@@ -104,7 +104,7 @@ tokio = [
+     "arti-client/tokio",
+     "tor-async-utils/tokio",
+     "tor-rtcompat/tokio",
+-    "tokio-util",
++    "dep:tokio-util",
+     # (this comment is here to prevent reformatting)
+ ]
+ native-tls = ["arti-client/native-tls", "tor-rtcompat/native-tls"]

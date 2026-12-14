@@ -237,4 +237,12 @@ It doesn't build on 15.5 because of rust being too old
     <comment></comment>
     <requestid>1360289</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>7fbdbb4504e26bf169ff578624a05ddd</srcmd5>
+    <version>2.9.0</version>
+    <time>1797282955</time>
+    <user>anag_factory</user>
+    <comment>Update to version 2.9.0</comment>
+    <requestid>1405724</requestid>
+  </revision>
 </revisionlist>

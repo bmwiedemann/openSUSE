@@ -4,7 +4,7 @@
     <service name="cargo_vendor" mode="manual">
         <param name="srcdir">arti-*.tar.gz</param>
         <param name="compression">zst</param>
-        <param name="update">true</param>
+        <param name="update">false</param>
 
         <!--
         From https://gitlab.torproject.org/tpo/core/arti/-/blob/arti-v1.4.2/maint/cargo_audit

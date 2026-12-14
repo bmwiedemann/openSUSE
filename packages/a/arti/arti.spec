@@ -17,20 +17,21 @@
 #
 
 
-%global git_hash ddc895b4091be1aea659c5d726961f7c980b51fb
+%global git_hash 1feb307b60d84e6e87d5477728d2465b785e2f42
 
 Name:           arti
-Version:        2.2.0
+Version:        2.9.0
 Release:        0
 Summary:        A WIP implementation of Tor, in Rust
 License:        (Apache-2.0 OR MIT) AND LGPL-3.0-only
 URL:            https://gitlab.torproject.org/tpo/core/arti
 Source0:        https://gitlab.torproject.org/tpo/core/arti/-/archive/arti-v%{version}/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
+Patch0:         arti-cargo-auditable-feature.patch
 BuildRequires:  cargo-packaging
 BuildRequires:  memory-constraints
 BuildRequires:  pkgconfig
-BuildRequires:  rust >= 1.85.1
+BuildRequires:  rust >= 1.92
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(sqlite3)
 ExclusiveArch:  %{rust_tier1_arches} riscv64
@@ -55,7 +56,10 @@ This package provides the `arti` binary.
 %{cargo_install -p crates/arti}
 
 %check
-%{cargo_test}
+# Test executables do not need audit metadata; cargo-auditable can
+# misapply workspace feature names while compiling examples.
+unset LIBSSH2_SYS_USE_PKG_CONFIG
+%{__cargo} test %{__cargo_common_opts} %{__cargo_build_opts} --no-fail-fast
 
 %files
 %doc CHANGELOG.md README.md
