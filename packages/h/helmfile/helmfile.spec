@@ -17,21 +17,20 @@
 #
 
 
-%define git_commit d710e04569cab9c776636941c61d2d2dd4c4297c
+%define git_commit 5e73b9c886cac5edcf134cedae113b2d0f48689c
 Name:           helmfile
-Version:        1.8.7
+Version:        1.9.0
 Release:        0
 Summary:        Deploy Kubernetes Helm Charts
 License:        MIT
-Group:          Development/Languages/Other
 URL:            https://github.com/helmfile/helmfile
 Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
-Requires:       helm >= 3.18.6
-Recommends:     helm >= 3.21.3
 BuildRequires:  golang-packaging
 BuildRequires:  xz
 BuildRequires:  golang(API) >= 1.27
+Requires:       helm >= 3.18.6
+Recommends:     helm >= 3.21.3
 
 %description
 Helmfile is a declarative spec for deploying helm charts. It lets you...
@@ -45,7 +44,6 @@ delegates to helm - as a result, helm must be installed.
 
 %package bash-completion
 Summary:        Bash Completion for %{name}
-Group:          System/Shells
 Requires:       %{name} = %{version}
 Supplements:    (%{name} and bash-completion)
 BuildArch:      noarch
@@ -55,7 +53,6 @@ Bash command line completion support for %{name}.
 
 %package zsh-completion
 Summary:        Zsh Completion for %{name}
-Group:          System/Shells
 Requires:       %{name} = %{version}
 Supplements:    (%{name} and zsh)
 BuildArch:      noarch
@@ -65,7 +62,6 @@ Zsh command line completion support for %{name}.
 
 %package fish-completion
 Summary:        Fish Completion for %{name}
-Group:          System/Shells
 Requires:       %{name} = %{version}
 Supplements:    (%{name} and fish)
 BuildArch:      noarch
@@ -74,7 +70,7 @@ BuildArch:      noarch
 Fish command line completion support for %{name}.
 
 %prep
-%setup -qa1
+%setup -q -a1
 
 %build
 modified="$(sed -n '/^----/n;s/ - .*$//;p;q' "%{_sourcedir}/%{name}.changes")"

@@ -1,4 +1,54 @@
 -------------------------------------------------------------------
+Mon Dec 14 11:39:06 UTC 2026 - Jan Baier <jbaier@suse.com>
+
+- Update to version 1.9.0:
+  * docs: update CLI reference to match current commands and
+    flags by @nbifrye in #2939
+  * fix: detect the kube version from the state's kubeContext,
+    not the current context by @cansentay in #2937
+  * fix(app): return false on io.EOF in AskForConfirmation
+    instead of calling log.Fatal by @jeranaias in #2936
+  * fix: use the highest locked chart version that satisfies a
+    release's version constraint by @iDhruv03 in #2935
+  * build(deps): bump go.opentelemetry.io/otel/metric from
+    1.47.0 to 1.48.0 by @dependabot[bot] in #2945
+  * build(deps): bump github.com/helmfile/chartify from 0.30.0
+    to 0.31.0 by @dependabot[bot] in #2941
+  * fix: honor missingFileHandlerConfig for environment values
+    by @iDhruv03 in #2940
+  * build(deps): bump go.opentelemetry.io/otel/sdk/metric from
+    1.47.0 to 1.48.0 by @dependabot[bot] in #2944
+  * build(deps): bump go.opentelemetry.io/otel/sdk from 1.47.0
+    to 1.48.0 by @dependabot[bot] in #2943
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/config from
+    1.33.24 to 1.33.26 by @dependabot[bot] in #2942
+  * test: use Istio's new chart repository in the issue_498
+    snapshot by @cansentay in #2948
+  * fix(kubedog): bump werf/kubedog to 4d0349f to fix a tracker
+    deadlock and early Deployment readiness by @geezyx in #2949
+  * build(deps): bump go.opentelemetry.io/contrib/exporters/
+    autoexport from 0.72.0 to 0.73.0 by @dependabot[bot] in
+    #2950
+  * fix: honor a release's missingFileHandlerConfig for its
+    secrets and embedded values by @cansentay in #2947
+  * fix: propagate --set and --values to chartify for all
+    chart-preparing commands by @cansentay in #2953
+  * fix: honor setString on releases rendered by chartify by
+    @cansentay in #2952
+  * fix: pass skipSchemaValidation to helm lint by @cansentay
+    in #2954
+  * fix: return chart preparation errors from show-dag by
+    @cansentay in #2946
+  * fix: pass --template-args to chartify in diff by @cansentay
+    in #2955
+  * fix: avoid caching incomplete HTTP downloads by @waterdoog
+    in #2958
+  * chore: bump Helm to v3.22.2 and v4.3.3 by @yxxhero in #2959
+  * feat(diff): add --summary to show what apply would do per
+    release by @rasta-rocket in #2951
+- Drop obsolete Group tags and sort BuildRequires.
+
+-------------------------------------------------------------------
 Tue Dec  8 07:28:33 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
 
 - Update to version 1.8.7:
