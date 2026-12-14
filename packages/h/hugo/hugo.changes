@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Mon Dec 14 14:56:09 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 0.172.3:
+  * releaser: Bump versions for release of 0.172.3
+  * hugolib: Fix contentNodeSeq panic on rebuild with cascade change and partial term pages
+  * config: Fix cache buster target with multiple capture groups
+  * hugolib: Strip control characters before dangerous URL check in shortcode output
+  * hugolib: Fix "nil walk context" panic on partial re-render before first build
+  * Update AGENTS.md (again)
+  * Update AGENTS.md
+  * Update AGENTS.md
+  * releaser: Prepare repository for 0.173.0-DEV
+
+-------------------------------------------------------------------
+Sat Dec 12 18:01:18 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.172.2:
+  * releaser: Bump versions for release of 0.172.2
+  * hugolib: Make deprecation tests independent of the current Hugo version
+  * search: Stop duplicating ancestors at index time, inherit at query time
+  * releaser: Prepare repository for 0.173.0-DEV
+
+-------------------------------------------------------------------
 Fri Dec 11 16:59:16 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
 
 - Update to version 0.172.1:

@@ -2326,4 +2326,21 @@
   * releaser: Prepare repository for 0.173.0-DEV (forwarded request 1405275 from jfkw)</comment>
     <requestid>1405276</requestid>
   </revision>
+  <revision rev="125" vrev="1">
+    <srcmd5>42a0fb8c1f33b5db46a928765e80cce9</srcmd5>
+    <version>0.172.3</version>
+    <time>1797282847</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.172.3:
+  * releaser: Bump versions for release of 0.172.3
+  * hugolib: Fix contentNodeSeq panic on rebuild with cascade change and partial term pages
+  * config: Fix cache buster target with multiple capture groups
+  * hugolib: Strip control characters before dangerous URL check in shortcode output
+  * hugolib: Fix &quot;nil walk context&quot; panic on partial re-render before first build
+  * Update AGENTS.md (again)
+  * Update AGENTS.md
+  * Update AGENTS.md
+  * releaser: Prepare repository for 0.173.0-DEV (forwarded request 1405971 from jfkw)</comment>
+    <requestid>1405973</requestid>
+  </revision>
 </revisionlist>
