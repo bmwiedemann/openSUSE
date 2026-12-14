@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 08:46:45 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add dovecot-2.4.5-lua-5.5.patch: backport upstream commit
+  e74cf9d7092e5a8fdbacfdedcf5298e0a81e54a8 to support Lua 5.5
+  state creation with hash_iv seed (boo#1295548).
+
+-------------------------------------------------------------------
 Sun Dec  6 12:34:58 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Build C++ code with -std=gnu++17: required by Xapian 2.0+ headers

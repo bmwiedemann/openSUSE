@@ -70,6 +70,7 @@ Patch4:         dovecot-2.4.5-test-ostream-multiplex-pipe.patch
 Patch5:         dovecot-2.4.5-test-array-32bit.patch
 Patch6:         dovecot-2.4.5-test-master-service-settings-be.patch
 Patch7:         dovecot-2.4.5-time-t-max-bits.patch
+Patch8:         dovecot-2.4.5-lua-5.5.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  bison

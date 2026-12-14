@@ -286,4 +286,16 @@ bugowner: varkoly</comment>
   argon password scheme. This is now no longer supported on sle12</comment>
     <requestid>1403899</requestid>
   </revision>
+  <revision rev="22" vrev="4">
+    <srcmd5>279fb23cb01b6a813d3714352417839c</srcmd5>
+    <version>2.4.5</version>
+    <time>1797283271</time>
+    <user>anag_factory</user>
+    <comment>Forwarded request #1405898 from dimstar
+
+- Add dovecot-2.4.5-lua-5.5.patch: backport upstream commit
+  e74cf9d7092e5a8fdbacfdedcf5298e0a81e54a8 to support Lua 5.5
+  state creation with hash_iv seed (boo#1295548).</comment>
+    <requestid>1405976</requestid>
+  </revision>
 </revisionlist>
