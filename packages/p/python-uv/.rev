@@ -3459,4 +3459,12 @@ licence set is unchanged. Both flavors build green on aarch64.</comment>
     <comment>Update python-uv to 0.13.14: upstream release 2026-12-10, re-vendored, licences unchanged.</comment>
     <requestid>1405021</requestid>
   </revision>
+  <revision rev="146" vrev="1">
+    <srcmd5>24b765e0c42d95f8caf2337dc272c222</srcmd5>
+    <version>0.13.15</version>
+    <time>1797282824</time>
+    <user>anag_factory</user>
+    <comment>Update python-uv to 0.13.15: managed CPython 3.14.11/3.15.3, pip 26.3.1, re-vendored, no copyleft change.</comment>
+    <requestid>1405588</requestid>
+  </revision>
 </revisionlist>
