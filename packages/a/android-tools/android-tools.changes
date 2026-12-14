@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Dec  7 06:08:28 UTC 2026 - munix9@googlemail.com
+
+- Update to version 37.0.1
+  * Update macOS build matrix
+  * Update to 37.0.1 (android-17.0.0_r2)
+  * Document where to get ANDROID_VERSION from
+
+- Remove support for Leap < 16 (EOL)
+
+-------------------------------------------------------------------
 Thu Oct  8 07:26:46 UTC 2026 - munix9@googlemail.com
 
 - Update to version 37.0.0p1

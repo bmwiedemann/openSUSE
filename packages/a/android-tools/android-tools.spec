@@ -16,13 +16,6 @@
 #
 
 
-%if 0%{?suse_version} < 1600
-%bcond_without  bundled_libfmt
-%bcond_without  bundled_libusb
-%else
-%bcond_with     bundled_libfmt
-%bcond_with     bundled_libusb
-%endif
 %if 0%{?suse_version} < 1699
 %bcond_without  bundled_corrosion
 %else
@@ -30,7 +23,7 @@
 %endif
 
 Name:           android-tools
-Version:        37.0.0p1
+Version:        37.0.1
 Release:        0
 Summary:        Android platform tools
 License:        Apache-2.0 AND MIT
@@ -39,20 +32,28 @@ URL:            https://github.com/nmeum/android-tools
 Source0:        %{url}/releases/download/%{version}/%{name}-%{version}.tar.xz
 Source1:        vendor.tar.zst
 BuildRequires:  cargo
+BuildRequires:  clang
 BuildRequires:  cmake >= 3.12
 BuildRequires:  llvm-gold
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
 BuildRequires:  python-rpm-macros
+BuildRequires:  python3-base
 BuildRequires:  zstd
+BuildRequires:  pkgconfig(fmt) >= 11.0.2
 BuildRequires:  pkgconfig(gtest)
 BuildRequires:  pkgconfig(libbrotlicommon)
 BuildRequires:  pkgconfig(liblz4)
 BuildRequires:  pkgconfig(libpcre2-8)
 BuildRequires:  pkgconfig(libunwind-generic)
+BuildRequires:  pkgconfig(libusb-1.0) >= 1.0.28
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(protobuf) >= 21
 BuildRequires:  pkgconfig(zlib)
+%if %{without bundled_corrosion}
+BuildRequires:  cmake(Corrosion) >= 0.6.1
+%endif
+Requires:       python3-base
 Suggests:       %{name}-mkbootimg
 Suggests:       %{name}-partition
 Suggests:       android-udev-rules
@@ -63,33 +64,8 @@ Obsoletes:      %{name}-python3 < %{version}
 Provides:       adb = 1.0.41
 Provides:       avbtool = 1.4.0
 Provides:       sload_f2fs = 1.16.0
-Provides:       bundled(boringssl) = 0.20260113.d32c35e
+Provides:       bundled(boringssl) = 0.20260614.825a42a
 ExcludeArch:    ppc ppc64 s390x
-%if 0%{?suse_version} < 1600
-BuildRequires:  gcc11
-BuildRequires:  gcc11-PIE
-BuildRequires:  gcc11-c++
-BuildRequires:  python311-base
-Requires:       python311-base
-%else
-BuildRequires:  clang
-BuildRequires:  python3-base
-Requires:       python3-base
-%endif
-%if %{without bundled_corrosion}
-BuildRequires:  cmake(Corrosion) >= 0.6.1
-%endif
-%if %{with bundled_libfmt}
-Provides:       bundled(fmt) = 12.0.0
-%else
-BuildRequires:  pkgconfig(fmt) >= 11.0.2
-%endif
-%if %{with bundled_libusb}
-BuildRequires:  pkgconfig(libudev)
-Provides:       bundled(libusb-1_0) = 1.0.29
-%else
-BuildRequires:  pkgconfig(libusb-1.0) >= 1.0.28
-%endif
 
 %description
 Android SDK Platform-Tools is a component for the Android SDK.
@@ -121,28 +97,17 @@ sed -e 's/^\.TH .*/.TH ADB "1" "%{man_date}" "%{name} %{version}" "User Commands
 %build
 %define __builder ninja
 %cmake \
-%if 0%{?suse_version} < 1600
-	-DCMAKE_C_COMPILER=gcc-11 \
-	-DCMAKE_CXX_COMPILER=g++-11 \
-%else
-	-DCMAKE_C_COMPILER=clang \
-	-DCMAKE_CXX_COMPILER=clang++ \
-%endif
-%ifarch %{ix86}
-	-DOPENSSL_NO_ASM=ON \
-%endif
 	-DANDROID_TOOLS_ADB_ENABLE_MDNS=ON \
 %if %{with bundled_corrosion}
 	-DANDROID_TOOLS_USE_BUNDLED_CORROSION=ON \
 %endif
-%if %{with bundled_libfmt}
-	-DANDROID_TOOLS_USE_BUNDLED_FMT=ON \
+	-DBUILD_SHARED_LIBS=OFF \
+	-DCMAKE_C_COMPILER=clang \
+	-DCMAKE_CXX_COMPILER=clang++ \
+%ifarch %{ix86}
+	-DOPENSSL_NO_ASM=ON \
 %endif
-%if %{with bundled_libusb}
-	-DANDROID_TOOLS_USE_BUNDLED_LIBUSB=ON \
-	-DANDROID_TOOLS_LIBUSB_ENABLE_UDEV=ON \
-%endif
-	-DBUILD_SHARED_LIBS=OFF
+	%{nil}
 %cmake_build
 
 # create specpart with "Provides: bundled(rust-crate:_name_) = x.y.z"
@@ -162,16 +127,7 @@ popd
 # fix link
 ln -sf %{_datadir}/%{name}/mkbootimg/mkbootimg.py %{buildroot}%{_bindir}/mkbootimg
 
-# note: check when support for Leap < 16.0 (sle?) can be removed (eol)
-# fix env-script-interpreter (Leap < 16.0 requires special handling)
-%if 0%{?suse_version} < 1600
-%define python3_fix_shebang_path(+abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-=) \
-myargs="%{**}" \
-for f in ${myargs}; do \
-  [ -f $f ] && sed -i "1s@#\\!.*python.*@#\\!$(realpath %{__python311})@" $f \
-done
-%endif
-%python3_fix_shebang_path %{buildroot}%{_bindir}/*
+%python3_fix_shebang
 %python3_fix_shebang_path %{buildroot}%{_datadir}/%{name}/mkbootimg/*
 %python3_fix_shebang_path %{buildroot}%{_datadir}/%{name}/mkbootimg/gki/*
 
@@ -202,11 +158,7 @@ mkbootimg --help
 %{_datadir}/%{name}/completions
 %dir %{_datadir}/bash-completion
 %dir %{_datadir}/bash-completion/completions
-%if 0%{?suse_version} < 1600
-%exclude %{_datadir}/bash-completion/completions/adb
-%else
 %{_datadir}/bash-completion/completions/adb
-%endif
 %{_datadir}/bash-completion/completions/fastboot
 %dir %{_datadir}/zsh
 %dir %{_datadir}/zsh/site-functions
