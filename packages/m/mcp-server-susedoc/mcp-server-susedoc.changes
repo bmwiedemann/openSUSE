@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Dec 11 16:46:26 UTC 2026 - Christian Goll <cgoll@suse.com>
+
+- updated to v0.1.7 which includes integrated tests
+
+-------------------------------------------------------------------
+Wed Dec  9 16:02:53 UTC 2026 - Christian Goll <cgoll@suse.com>
+
+- Updated to v0.1.6 which includes the testdoc subpackage which 
+  includes bats integration tests
+
+-------------------------------------------------------------------
 Thu Nov 26 16:10:57 UTC 2026 - Christian Goll <cgoll@suse.com>
 
 -  Updated to v0.1.5 which does asynchronous load of the 

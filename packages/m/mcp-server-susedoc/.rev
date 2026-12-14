@@ -16,4 +16,15 @@
    database</comment>
     <requestid>1401074</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>41f7614f83a5b9f9ceb17e34a56f7ca4</srcmd5>
+    <version>0.1.7</version>
+    <time>1797283237</time>
+    <user>anag_factory</user>
+    <comment>- updated to v0.1.7 which includes integrated tests
+
+- Updated to v0.1.6 which includes the testdoc subpackage which 
+  includes bats integration tests</comment>
+    <requestid>1405911</requestid>
+  </revision>
 </revisionlist>
