@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Mon Dec 14 00:39:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.13.0:
+  * Use the caio 0.13 file API on all backends; raise the
+    python-caio floor to >= 0.13.
+  * Use caio's native io_uring file lifecycle when available:
+    open, stat, truncate and close go through the ring instead
+    of executor threads on supporting contexts.
+  * New AIOFile.stat(); opening in append mode finds the end of
+    file asynchronously; close waits for the native close to
+    settle and never re-closes a released descriptor.
+
+-------------------------------------------------------------------
 Wed Aug  5 05:37:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.12.3:

@@ -35,4 +35,12 @@ devel:languages:python: build green, rpmlint 0 errors 0 warnings, spec-cleaner
 diff empty, source_validator clean.</comment>
     <requestid>1369634</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>969bf07e4626eeaab93885999e04bfd8</srcmd5>
+    <version>3.13.0</version>
+    <time>1797283058</time>
+    <user>anag_factory</user>
+    <comment>Update python-aiofile to 3.13.0: caio 0.13 file API, native io_uring lifecycle, new AIOFile.stat().</comment>
+    <requestid>1405815</requestid>
+  </revision>
 </revisionlist>
