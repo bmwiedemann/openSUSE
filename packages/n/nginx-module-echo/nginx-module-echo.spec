@@ -19,13 +19,13 @@
 %define project_name echo-nginx-module
 %define so_name ngx_http_echo_module.so
 Name:           nginx-module-echo
-Version:        0.64
+Version:        0.66
 Release:        0
 Summary:        NGINX echo module
 License:        BSD-2-Clause
 Group:          Productivity/Networking/Web/Proxy
-URL:            https://github.com/openresty/%{project_name}
-Source0:        https://github.com/openresty/%{project_name}/archive/refs/tags/v%{version}.tar.gz#/%{project_name}-%{version}.tar.gz
+URL:            https://github.com/openresty/echo-nginx-module
+Source0:        %{URL}/archive/refs/tags/v%{version}.tar.gz#/%{project_name}-%{version}.tar.gz
 BuildRequires:  nginx-source
 %{ngx_conditionals}
 %{ngx_requires}

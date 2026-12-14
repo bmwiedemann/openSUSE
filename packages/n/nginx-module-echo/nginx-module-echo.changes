@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 23:41:32 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 0.66:
+  * bugfix: guard duplicate sizes, split delimiters, and sleep timers.
+
+-------------------------------------------------------------------
 Thu Apr  9 08:48:16 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.64:
