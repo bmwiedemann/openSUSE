@@ -123,4 +123,12 @@ no-dependency-on python-base false positives). source_validator clean.</comment>
     <comment>Update python-fastmcp to 3.4.13: resource reads through mount or proxy resolve respelled URIs before auth.</comment>
     <requestid>1404510</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>26db034b2c74d6d3898d502565da3659</srcmd5>
+    <version>3.4.15</version>
+    <time>1797283212</time>
+    <user>anag_factory</user>
+    <comment>Update python-fastmcp to 3.4.15: loopback Host/Origin guard, bounded template matching, proxy Authorization not forwarded.</comment>
+    <requestid>1405870</requestid>
+  </revision>
 </revisionlist>

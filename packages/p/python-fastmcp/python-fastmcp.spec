@@ -22,7 +22,7 @@
 %bcond_with libalternatives
 %endif
 Name:           python-fastmcp
-Version:        3.4.13
+Version:        3.4.15
 Release:        0
 Summary:        The fast, Pythonic way to build MCP servers and clients
 License:        Apache-2.0

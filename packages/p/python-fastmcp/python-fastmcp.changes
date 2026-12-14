@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Sun Dec 13 07:25:23 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 3.4.15 (3.x maintenance release, no API or
+  dependency changes):
+  * A proxy that authenticates its callers no longer forwards the
+    client's Authorization header to the backend server; give a
+    backend that needs its own credentials via auth or headers on
+    the backend transport. Proxies without authentication still
+    forward the header.
+
+-------------------------------------------------------------------
+Sat Dec 12 02:32:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 3.4.14 (3.x maintenance release, no API or
+  dependency changes):
+  * Servers started with run() on a loopback address now reject
+    requests whose Host or Origin names another host; allow public
+    hostnames via FASTMCP_HTTP_ALLOWED_HOSTS or disable the check
+    with host_origin_protection=False.
+  * Bounded matching of resource template segments split among
+    several variables; long non-matching URIs are rejected quickly.
+  * OpenAPI tools reject object arguments for parameters whose
+    schema excludes objects.
+
+-------------------------------------------------------------------
 Sun Dec  6 02:55:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 3.4.13 (3.x maintenance release, no API or
