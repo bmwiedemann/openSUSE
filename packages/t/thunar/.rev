@@ -1918,4 +1918,19 @@
     <comment>1</comment>
     <requestid>1377864</requestid>
   </revision>
+  <revision rev="118" vrev="1">
+    <srcmd5>79f979a3443b80f974cd05b4eae20883</srcmd5>
+    <version>4.20.11</version>
+    <time>1797282886</time>
+    <user>anag_factory</user>
+    <comment>- Update to 4.20.11
+  - Add missing NULL check (#1926)
+  - Properties-dialog: Add missing NULL check
+  - Use &quot;redo&quot; notify for redo, not undo (#1921)
+  - Relax tree-view sanity check (#1884)
+  - Translation Updates
+- Add _service (download_files) to fetch the release tarball from
+  archive.xfce.org based on the spec Source URL (forwarded request 1405614 from mauriziogalli)</comment>
+    <requestid>1405640</requestid>
+  </revision>
 </revisionlist>

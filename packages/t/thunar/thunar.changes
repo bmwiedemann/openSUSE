@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec 13 04:29:01 UTC 2026 - Maurizio Galli <maurizio.galli@suse.com>
+
+- Update to 4.20.11
+  - Add missing NULL check (#1926)
+  - Properties-dialog: Add missing NULL check
+  - Use "redo" notify for redo, not undo (#1921)
+  - Relax tree-view sanity check (#1884)
+  - Translation Updates
+- Add _service (download_files) to fetch the release tarball from
+  archive.xfce.org based on the spec Source URL
+
+-------------------------------------------------------------------
 Sat Sep 12 06:48:44 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
 
 - Update to 4.20.10
