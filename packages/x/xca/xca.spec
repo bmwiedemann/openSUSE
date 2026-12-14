@@ -30,6 +30,9 @@ BuildRequires:  fdupes
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
+%if 0%{?suse_version} > 1500
+BuildRequires:  qt6-sql-sqlite
+%endif
 BuildRequires:  cmake(Qt6Concurrent)
 BuildRequires:  cmake(Qt6Gui)
 BuildRequires:  cmake(Qt6Help)
@@ -82,6 +85,17 @@ Bash completion script for %{name}.
 %qt6_install
 
 %fdupes %{buildroot}
+
+%if 0%{?suse_version} > 1500
+%check
+# testxca is a Qt GUI test; the offscreen platform provides the display.
+# test_asn1time expects the time zone abbreviation GMT (its Qt >= 6.7
+# branch hardcodes it), but Qt 6.12 toPretty() formats the UTC zone as
+# UTC, so skip it until upstream or Qt is fixed.
+export QT_QPA_PLATFORM=offscreen
+cd build
+ctest --output-on-failure -E '^test_asn1time$'
+%endif
 
 %files
 %license COPYRIGHT

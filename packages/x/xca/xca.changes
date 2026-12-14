@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:20:00 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream test suite in %check on Tumbleweed and the 16.x
+  targets, using the offscreen platform for the Qt GUI test and
+  build-requiring qt6-sql-sqlite for it.
+- Skip test_asn1time: its Qt >= 6.7 branch expects the zone
+  abbreviation GMT, but Qt 6.12 formats UTC as UTC.
+
+-------------------------------------------------------------------
 Mon Jul  6 16:58:20 UTC 2026 - ecsos <ecsos@opensuse.org>
 
 - Fix build error for Tumbleweed.
