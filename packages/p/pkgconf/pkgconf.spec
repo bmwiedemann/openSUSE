@@ -55,6 +55,10 @@ URL:            https://pkgconf.org/
 Source0:        https://distfiles.dereferenced.org/%{name}/%{name}-%{version}.tar.xz
 # Simple wrapper script to offer platform versions of pkgconfig from Fedora
 Source1:        platform-pkg-config.in
+# Runner and minimal ATF shell API for the upstream testsuite
+Source2:        pkgconf-tests-run
+Source3:        pkgconf-tests-atfshim
+Source4:        pkgconf-rpmlintrc
 BuildRequires:  gcc
 BuildRequires:  make
 # pkgconf uses libpkgconf internally
@@ -126,6 +130,26 @@ the system provider of pkg-config.
 
 %endif
 
+%package tests
+Summary:        Upstream testsuite for %{name}
+License:        ISC
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       diffutils
+Requires:       grep
+Requires:       sed
+
+%description tests
+This package ships the upstream functional testsuite for %{name}.  The
+test scripts and their assertions come from the source tarball and run
+against the installed pkgconf binary.  The ATF/kyua framework is not
+packaged in openSUSE, so a small shim provides the ATF shell API the
+scripts use; an unsupported ATF feature fails the test loudly.  The
+installed copy only adjusts the test self directory and the default
+pkgconfig path for the running architecture.  Run
+%{_libexecdir}/pkgconf-tests/run to execute the tests.
+
 %prep
 %autosetup -p1
 
@@ -183,6 +207,36 @@ rm -rf %{buildroot}%{_datadir}/aclocal
 rm -rf %{buildroot}%{_mandir}/man7
 %endif
 
+# Upstream testsuite.  The program list comes from the upstream Kyuafile,
+# so a renamed or added atf_test_program fails here instead of silently
+# dropping coverage.
+testsdir=%{buildroot}%{_libexecdir}/pkgconf-tests
+install -d "$testsdir"
+programs=$(sed -n "s/^atf_test_program{name='\([^']*\)'}.*/\1/p" tests/Kyuafile.in)
+[ -n "$programs" ] || { echo 'no atf_test_program in tests/Kyuafile.in' >&2; exit 1; }
+for t in $programs; do
+    if [ ! -f "tests/$t.sh" ]; then
+        echo "missing upstream test program tests/$t.sh" >&2
+        exit 1
+    fi
+    sed '1{/^#!/d}' "tests/$t.sh" > "$testsdir/$t"
+    chmod 0644 "$testsdir/$t"
+done
+for t in $programs; do
+    echo "$t"
+done > "$testsdir/programs"
+install -m 0644 tests/test_env.sh "$testsdir/test_env.sh"
+grep -q '^selfdir=' "$testsdir/test_env.sh" || { echo 'selfdir= not in test_env.sh' >&2; exit 1; }
+sed -i 's|^selfdir=.*|selfdir="$srcdir"|' "$testsdir/test_env.sh"
+# Keep the noarch payload identical on every arch: choose the default
+# pkgconfig directory for the running architecture instead of embedding
+# the build-time library directory.
+grep -q '^pcpath=' "$testsdir/test_env.sh" || { echo 'pcpath= not in test_env.sh' >&2; exit 1; }
+sed -i 's|^pcpath=.*|pcpath="%{_prefix}/lib/pkgconfig:%{_datadir}/pkgconfig"\ncase "$(getconf LONG_BIT 2>/dev/null)" in\n64) pcpath="%{_prefix}/lib64/pkgconfig:%{_datadir}/pkgconfig" ;;\nesac|' "$testsdir/test_env.sh"
+cp -a tests/lib1 tests/lib2 tests/lib3 tests/lib-relocatable "$testsdir/"
+install -m 0755 %{SOURCE2} "$testsdir/run"
+install -m 0644 %{SOURCE3} "$testsdir/atfshim"
+
 %ldconfig_scriptlets -n %{libname}
 
 %files
@@ -223,5 +277,27 @@ rm -rf %{buildroot}%{_mandir}/man7
 %{_bindir}/%{pkgconf_target_platform}-pkg-config
 %{_mandir}/man1/pkg-config.1%{?ext_man}
 %endif
+
+%files tests
+%license COPYING
+%dir %{_libexecdir}/pkgconf-tests
+%{_libexecdir}/pkgconf-tests/run
+%{_libexecdir}/pkgconf-tests/atfshim
+%{_libexecdir}/pkgconf-tests/programs
+%{_libexecdir}/pkgconf-tests/test_env.sh
+%{_libexecdir}/pkgconf-tests/basic
+%{_libexecdir}/pkgconf-tests/requires
+%{_libexecdir}/pkgconf-tests/regress
+%{_libexecdir}/pkgconf-tests/parser
+%{_libexecdir}/pkgconf-tests/sysroot
+%{_libexecdir}/pkgconf-tests/conflicts
+%{_libexecdir}/pkgconf-tests/version
+%{_libexecdir}/pkgconf-tests/framework
+%{_libexecdir}/pkgconf-tests/provides
+%{_libexecdir}/pkgconf-tests/symlink
+%{_libexecdir}/pkgconf-tests/lib1
+%{_libexecdir}/pkgconf-tests/lib2
+%{_libexecdir}/pkgconf-tests/lib3
+%{_libexecdir}/pkgconf-tests/lib-relocatable
 
 %changelog

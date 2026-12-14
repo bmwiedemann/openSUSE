@@ -1,0 +1,102 @@
+#!/bin/sh
+#
+# Run the upstream pkgconf testsuite against the installed pkgconf binary.
+# The test scripts are ATF shell scripts from the source tarball; atfshim
+# provides the small subset of the ATF API they use, because the ATF/kyua
+# framework is not packaged in openSUSE.
+#
+set -u
+
+export LC_ALL=C.UTF-8
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(cd "$(mktemp -d "${TMPDIR:-/tmp}/pkgconf-tests.XXXXXX")" && pwd -P) || {
+	echo "cannot create a temporary directory" >&2
+	exit 1
+}
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+# Run against a private copy so nothing writes into the installed tree.
+mkdir -p "$work/tests"
+cp -a "$here"/. "$work/tests"/
+TESTSDIR="$work/tests"
+
+# The programs are the atf_test_program entries of the upstream Kyuafile,
+# written by %install.
+if [ ! -s "$TESTSDIR/programs" ]; then
+	echo "FAIL (missing test program list)" >&2
+	exit 1
+fi
+PROGRAMS=$(cat "$TESTSDIR/programs")
+
+ATF_SRCDIR="$TESTSDIR"
+export ATF_SRCDIR
+
+logdir="$work/logs"
+mkdir -p "$logdir"
+: >"$work/results"
+
+test_timeout=120
+
+for p in $PROGRAMS; do
+	prog="$TESTSDIR/$p"
+	if [ ! -f "$prog" ]; then
+		echo "FAIL $p (missing test program)" >&2
+		echo "$p 0 1 0" >>"$work/results"
+		continue
+	fi
+	(
+		# shellcheck source=atfshim
+		. "$TESTSDIR/atfshim"
+		# shellcheck disable=SC1090
+		. "$prog"
+		ppass=0
+		pfail=0
+		pskip=0
+		if [ -z "${TESTS:-}" ]; then
+			echo "FAIL $p (no test cases declared)" >&2
+			echo "$p 0 1 0" >>"$work/results"
+			exit 0
+		fi
+		for t in $TESTS; do
+			wd="$work/case-$p-$t"
+			mkdir -p "$wd"
+			(
+				cd "$wd" || exit 1
+				timeout -k 10 "$test_timeout" sh -c \
+					'. "$1"; . "$2"; "${3}_body"' \
+					sh "$TESTSDIR/atfshim" "$prog" "$t"
+			) >"$logdir/$p.$t.log" 2>&1
+			rc=$?
+			if [ "$rc" -eq 0 ]; then
+				ppass=$((ppass + 1))
+			elif [ "$rc" -eq 124 ]; then
+				pfail=$((pfail + 1))
+				echo "FAIL $p/$t (timeout after ${test_timeout}s)"
+				sed 's/^/    /' "$logdir/$p.$t.log"
+			elif [ "$rc" -eq 77 ]; then
+				pskip=$((pskip + 1))
+				reason=$(sed -n 's/^atf_skip: //p' "$logdir/$p.$t.log" | tail -n 1)
+				[ -n "$reason" ] || reason="skipped"
+				echo "skip $p/$t ($reason)"
+			else
+				pfail=$((pfail + 1))
+				echo "FAIL $p/$t (exit $rc)"
+				sed 's/^/    /' "$logdir/$p.$t.log"
+			fi
+		done
+		echo "$p $ppass $pfail $pskip" >>"$work/results"
+	)
+done
+
+pass=0
+fail=0
+skip=0
+while read -r _p _a _b _c; do
+	pass=$((pass + _a))
+	fail=$((fail + _b))
+	skip=$((skip + _c))
+done <"$work/results"
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

@@ -1,0 +1,184 @@
+# Minimal implementation of the ATF shell API used by the pkgconf
+# testsuite, so the upstream test scripts can run without the ATF/kyua
+# framework (which is not packaged in openSUSE).  Only what the
+# suite uses is provided: atf_get_srcdir, atf_test_case, atf_check,
+# atf_fail and atf_skip.
+
+atf_get_srcdir()
+{
+	echo "${ATF_SRCDIR}"
+}
+
+atf_test_case()
+{
+	eval "${1}_head() { :; }"
+	eval "${1}_body() { atf_fail 'Test case not implemented'; }"
+}
+
+atf_fail()
+{
+	echo "atf_fail: $*" >&2
+	exit 1
+}
+
+atf_skip()
+{
+	echo "atf_skip: $*" >&2
+	exit 77
+}
+
+# Decode an inline: value exactly as atf-check does and write the bytes
+# to file $2.  Note that only a leading \0 introduces an octal escape;
+# \1 .. \9 are unknown escapes and keep their backslash.
+atf_decode_to_file()
+{
+	_s=$1
+	: >"$2"
+	while [ -n "${_s}" ]; do
+		_rest=${_s#?}
+		_c=${_s%"${_rest}"}
+		_s=${_rest}
+		if [ "${_c}" = '\' ]; then
+			if [ -z "${_s}" ]; then
+				printf '%s' '\' >>"$2"
+				break
+			fi
+			_rest=${_s#?}
+			_e=${_s%"${_rest}"}
+			_s=${_rest}
+			case "${_e}" in
+			a) printf '\a' >>"$2" ;;
+			b) printf '\b' >>"$2" ;;
+			c) : ;;
+			e) printf '\033' >>"$2" ;;
+			f) printf '\f' >>"$2" ;;
+			n) printf '\n' >>"$2" ;;
+			r) printf '\r' >>"$2" ;;
+			t) printf '\t' >>"$2" ;;
+			v) printf '\v' >>"$2" ;;
+			'\') printf '\\' >>"$2" ;;
+			0)
+				_oct=
+				_n=0
+				while [ "${_n}" -lt 3 ] && [ -n "${_s}" ]; do
+					_rest=${_s#?}
+					_d=${_s%"${_rest}"}
+					case "${_d}" in
+					[0-7]) _oct=${_oct}${_d}; _s=${_rest}; _n=$((_n + 1)) ;;
+					*) break ;;
+					esac
+				done
+				printf "\\0${_oct}" >>"$2"
+				;;
+			*)
+				printf '%s' '\' >>"$2"
+				printf '%s' "${_e}" >>"$2"
+				;;
+			esac
+		else
+			printf '%s' "${_c}" >>"$2"
+		fi
+	done
+}
+
+atf_check_status()
+{
+	# $1 = qualifier, $2 = actual exit status
+	case "$1" in
+	ignore) return 0 ;;
+	exit:*)
+		_want=${1#exit:}
+		[ -z "${_want}" ] && return 0
+		[ "$2" -eq "${_want}" ]
+		return $?
+		;;
+	eq:*)
+		_want=${1#eq:}
+		[ "$2" -eq "${_want}" ]
+		return $?
+		;;
+	not-exit:*)
+		_want=${1#not-exit:}
+		[ "$2" -ne "${_want}" ]
+		return $?
+		;;
+	*)
+		[ "$2" -eq "$1" ]
+		return $?
+		;;
+	esac
+}
+
+# Compare the actual output file $1 against every qualifier file in
+# directory $2.  All qualifiers must hold.
+atf_check_channel()
+{
+	_actual=$1
+	_qdir=$2
+	for _qf in "${_qdir}"/*; do
+		[ -e "${_qf}" ] || continue
+		# Preserve trailing newlines: read with a sentinel byte.
+		_q=$(cat "${_qf}"; printf 'X')
+		_q=${_q%X}
+		case "${_q}" in
+		ignore) : ;;
+		empty) [ -s "${_actual}" ] && return 1 ;;
+		inline:*)
+			atf_decode_to_file "${_q#inline:}" "${_actual}.exp"
+			cmp -s "${_actual}" "${_actual}.exp" || return 1
+			;;
+		match:*) grep -E -q -e "${_q#match:}" "${_actual}" || return 1 ;;
+		*) grep -E -q -e "${_q}" "${_actual}" || return 1 ;;
+		esac
+	done
+	return 0
+}
+
+atf_check()
+{
+	_sp=
+	_sd=$(mktemp -d "${TMPDIR:-/tmp}/atfq.XXXXXX") || atf_fail 'atf_check: mktemp failed'
+	mkdir -p "${_sd}/o" "${_sd}/e"
+	_on=0
+	_en=0
+	while [ $# -gt 0 ]; do
+		case "$1" in
+		-s) _sp=$2; shift 2 ;;
+		-o) _on=$((_on + 1)); printf '%s' "$2" >"${_sd}/o/${_on}"; shift 2 ;;
+		-e) _en=$((_en + 1)); printf '%s' "$2" >"${_sd}/e/${_en}"; shift 2 ;;
+		--) shift; break ;;
+		-*) atf_fail "atf_check: unsupported option $1" ;;
+		*) break ;;
+		esac
+	done
+	[ -n "${_sp}" ] || _sp='exit:0'
+	[ "${_on}" -gt 0 ] || printf 'empty' >"${_sd}/o/0"
+	[ "${_en}" -gt 0 ] || printf 'empty' >"${_sd}/e/0"
+
+	_out=$(mktemp "${TMPDIR:-/tmp}/atfout.XXXXXX") || atf_fail 'atf_check: mktemp failed'
+	_err=$(mktemp "${TMPDIR:-/tmp}/atferr.XXXXXX") || atf_fail 'atf_check: mktemp failed'
+	"$@" >"${_out}" 2>"${_err}"
+	_rc=$?
+
+	_ok=1
+	atf_check_status "${_sp}" "${_rc}" || _ok=0
+	atf_check_channel "${_out}" "${_sd}/o" || _ok=0
+	atf_check_channel "${_err}" "${_sd}/e" || _ok=0
+
+	if [ "${_ok}" -ne 1 ]; then
+		{
+			printf 'atf_check: command failed:'
+			printf ' %s' "$@"
+			printf '\n'
+			printf '  exit status %s, expected %s\n' "${_rc}" "${_sp}"
+		} >&2
+		echo '  --- stdout ---' >&2
+		sed 's/^/  /' "${_out}" >&2
+		echo '  --- stderr ---' >&2
+		sed 's/^/  /' "${_err}" >&2
+		rm -rf "${_sd}" "${_out}" "${_err}"
+		exit 1
+	fi
+	rm -rf "${_sd}" "${_out}" "${_err}"
+	return 0
+}

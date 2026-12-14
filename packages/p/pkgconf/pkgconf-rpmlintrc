@@ -1,0 +1,5 @@
+# The pkgconf-tests subpackage ships .pc files that are test fixtures for
+# the testsuite, not development files for this package.  A few fixtures
+# are intentional duplicate copies that the tests expect to stay separate.
+addFilter("devel-file-in-non-devel-package.*pkgconf-tests")
+addFilter("files-duplicate .*/pkgconf-tests/")

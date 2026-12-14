@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 11 22:34:20 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the pkgconf-tests subpackage with the upstream testsuite.
+  Run %{_libexecdir}/pkgconf-tests/run to test the installed
+  pkgconf.
+
+-------------------------------------------------------------------
 Fri Oct  3 14:16:40 UTC 2025 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 2.5.1:
