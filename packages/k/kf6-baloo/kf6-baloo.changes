@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:33 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * Enable the kinotify test if Inotify was found, not based on the OS
+  * ecm_add_installed_library_check: test headers with Qt strict mode 6.12
+  * baloo: Add tests for moves to unknown parent
+  * metadatamover: fix stale entry when move target parent is unknown
+  * Port away from deprecated QPair
+  * [IdleMonitor] Refactor, only start idle monitor on demand
+  * [ModifiedFileIndexer] Fix missed update when file is created and modified
+  * Make method formatting consistent
+  * Make property getters const
+  * [PendingFileQueue] Fix quadratic complexity when adding/updating items
+  * [PendingFileQueueTest] Verify deletion of directory and children
+  * [PendingFileQueueTest] Verify mixture of adding/removing events
+  * [PendingFileQueueTest] Add benchmark for cache enqueue
+  * [PendingFileQueue] Fix QTime wraparound handling on midnight
+  * [PendingFileQueueTest] Verify QTime wraparound handling on midnight
+  * [KInotify] Avoid repeated lookup in m_pendingFiles QHash
+  * [KInotify] Keep event read buffer for object lifetime
+  * [KInotify] Replace pointer to QSocketNotifier with value
+  * [KInotify] Use in-class member initialization
+  * [Codecs] Log the PostingCodec::decode warning under kf.baloo.engine
+  * [docs] Separate types, properties and boolean operation documentation
+  * Update version to 6.33.0
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:04 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
