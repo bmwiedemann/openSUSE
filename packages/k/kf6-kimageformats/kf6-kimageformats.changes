@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:46 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * JXR: plugin enabled by default
+  * heif: refactor heif_init/heif_deinit usage
+  * autotests: add test files from JXL Art gallery
+  * tests: add colorspacetest
+  * tests: load the plugins from the build directory
+  * JP2: workaround for memory leaks when reading multiple images with the same JP2 decoder
+  * PSD: fix missing setColorCount() when no palette is present
+  * IFF, PSD, TGA, TIM: ensure indexed color tables cover all representable pixel indices
+  * PCX: fix writing of indexed images with few colors
+  * avif: fix memory corruption when saving Grayscale images
+  * Make deviceRead function inline
+  * ossfuzz: update dependencies
+  * PSD: refuse one-channel grayscale images that announce an alpha channel
+  * autotests: add 12-bit depth HEIC testfiles
+  * Update version to 6.33.0
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:17 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
