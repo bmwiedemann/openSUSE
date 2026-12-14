@@ -24,7 +24,7 @@
 
 %define libsoname %{name}4
 Name:           libcotp
-Version:        4.2.2
+Version:        4.3.0
 Release:        0
 Summary:        C library for generating TOTP and HOTP
 License:        Apache-2.0
@@ -100,6 +100,8 @@ cd build
 %dir %{_libdir}/cmake/COTP
 %{_libdir}/cmake/COTP/COTPConfig.cmake
 %{_libdir}/cmake/COTP/COTPConfigVersion.cmake
+%{_libdir}/cmake/COTP/FindGcrypt.cmake
+%{_libdir}/cmake/COTP/FindMbedTLS.cmake
 %{_libdir}/cmake/COTP/cotpTargets-relwithdebinfo.cmake
 %{_libdir}/cmake/COTP/cotpTargets.cmake
 

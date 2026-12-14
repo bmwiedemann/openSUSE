@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Mon Dec 14 15:13:49 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 4.3.0:
+  * Feature and hardening release with new APIs only, the ABI stays
+    backward compatible and the SONAME stays 4
+  * New byte-exact Base32 helpers, fixed-width 64-bit OTP generators,
+    get_yaotp_raw_at, and strict otpauth/yaotp URI parsing, building
+    and import
+  * YAOTP reimplemented from the checksum polynomial, secrets of 26
+    bytes or more are accepted
+  * OTP secrets that decode to zero bytes are now rejected
+  * base32_decode reads at most data_len characters
+  * Serialized libgcrypt initialization, URI secret temporaries are
+    wiped
+  * validate_totp_in_window: negative windows use their magnitude
+  * Vendored builds and relocatable CMake packages fixed
+- Package the newly installed FindGcrypt.cmake and FindMbedTLS.cmake.
+
+-------------------------------------------------------------------
 Thu Sep 24 08:16:45 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to 4.2.2:
