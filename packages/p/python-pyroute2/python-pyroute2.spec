@@ -1,7 +1,7 @@
 #
 # spec file for package python-pyroute2
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,14 +18,18 @@
 
 %{?!python_module:%define python_module() python-%{**} python3-%{**}}
 Name:           python-pyroute2
-Version:        0.7.12
+Version:        0.9.8
 Release:        0
 Summary:        Python Netlink library
 License:        Apache-2.0 OR GPL-2.0-or-later
-URL:            https://github.com/svinota/pyroute2
-Source:         https://files.pythonhosted.org/packages/source/p/pyroute2/pyroute2-%{version}.tar.gz
+URL:            https://pyroute2.org/
+Source:         https://github.com/svinota/pyroute2/archive/refs/tags/%{version}.tar.gz#/pyroute2-%{version}.tar.gz
+BuildRequires:  %{python_module eventlet}
+BuildRequires:  %{python_module nox}
 BuildRequires:  %{python_module pip}
+BuildRequires:  %{python_module pytest-asyncio}
 BuildRequires:  %{python_module pytest}
+BuildRequires:  %{python_module sqlite3}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
@@ -66,7 +70,7 @@ protocols. Some supported netlink families and protocols:
   * VFS_DQUOT --- disk quota events monitoring
 
 %prep
-%setup -q -n pyroute2-%{version}
+%autosetup -n pyroute2-%{version}
 
 %build
 %pyproject_wheel
@@ -75,18 +79,29 @@ protocols. Some supported netlink families and protocols:
 %pyproject_install
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
 
-%python_clone -a %{buildroot}%{_bindir}/pyroute2-cli
+%python_clone -a %{buildroot}%{_bindir}/dhcp-server-detector
+%python_clone -a %{buildroot}%{_bindir}/pyroute2-decoder
 %python_clone -a %{buildroot}%{_bindir}/pyroute2-dhcp-client
 %python_clone -a %{buildroot}%{_bindir}/pyroute2-test-platform
 %python_clone -a %{buildroot}%{_bindir}/ss2
 
+%check
+## Restrict pytest to test_unit and ignore files requiring non-standard test runners or missing assets
+#%%{python_expand pytest-%{$python_bin_suffix} tests/test_unit \
+#    --ignore=tests/test_unit/test_frozen.py \
+#    --ignore=tests/test_unit/test_iproute_match/test_match.py \
+#    -o "pythonpath=."
+#}
+#
+
 %files %{python_files}
-%doc README.rst CHANGELOG.rst
 %license LICENSE LICENSE.Apache-2.0 LICENSE.GPL-2.0-or-later
-%python_alternative %{_bindir}/pyroute2-cli
+%doc README.rst CHANGELOG.rst
+%python_alternative %{_bindir}/dhcp-server-detector
+%python_alternative %{_bindir}/pyroute2-decoder
 %python_alternative %{_bindir}/pyroute2-dhcp-client
 %python_alternative %{_bindir}/pyroute2-test-platform
 %python_alternative %{_bindir}/ss2
-%{python_sitelib}/*
+%{python_sitelib}/pyroute2*
 
 %changelog

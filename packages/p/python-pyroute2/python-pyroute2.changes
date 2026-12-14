@@ -1,4 +1,52 @@
 -------------------------------------------------------------------
+Sun Dec 13 12:25:27 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- update to version 0.9.8
+  * netlink: NLM_F_DUMP_INTR not raising exception #1503
+  * netlink: drop late ACKs #1508
+  * tcmsg: decode basic ipset ematch #1505
+  * plan9 [sec]: fix RCE #1512
+
+-------------------------------------------------------------------
+Sun Oct 25 10:43:02 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to 0.9.7
+  * ndb: basic support for XFRM interfaces #1498
+  * ndb: basic support for object preload hooks #1496
+  * ndb: basic support for prometheus metrics
+  * taskstats: fix name unregister_mask() -> deregister_mask()
+  * plan9: fids per session & inodes per FS #1492
+  * ethtool: fix the off flags #1483
+  * dhcp: support option 41 NIS servers #1488
+  * wirouting: link features #1476
+  * rtnl: support RTAX_CC_ALGO on route metrics #1474
+  * rtnl: add missing NFT flags #1475
+- Update to 0.9.6
+  * dhcp: call UNBOUND hook upon NAK #1436
+  * ndb: support replacement policies for routes #1441
+  * ndb: support localns setup and fix object cache #1442
+  * iproute: fix set_netnsid() to be a coroutine #1454
+- Update to 0.9.5
+  * async: AsyncIPSet, AsyncIPVS, AsyncWiSet
+  * ndb: fix snapshot cleanup #1364
+  * wirouting: initial version #1411
+  * process: use poll instead of select #1431
+- Update to 0.9.4
+  * Regression fixed: #1380
+- Update to 0.9.3
+  * Async generic netlink sockets
+  * Use pyproject files only
+- Update to 0.9.2
+  * nftables both sync and async APIs
+- Update to 0.9.1
+  * pyroute2, but it's asynchronous.
+  * Now the library core is built on asyncio. The synchronous
+    version is implemented as a wrapper around the asynchronous
+    core, and should be compatible with the old code.
+- Update URL
+- Use tarball from github instead of pypi
+
+-------------------------------------------------------------------
 Fri Mar  1 09:54:09 UTC 2024 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.7.12:
