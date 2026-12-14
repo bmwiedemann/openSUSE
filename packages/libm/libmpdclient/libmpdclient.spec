@@ -18,7 +18,7 @@
 
 %define sover 2
 Name:           libmpdclient
-Version:        2.27
+Version:        2.28
 Release:        0
 Summary:        Library for interfacing the Music Player Daemon
 License:        BSD-2-Clause AND BSD-3-Clause
@@ -29,9 +29,11 @@ Source1:        https://musicpd.org/download/%{name}/%{sover}/%{name}-%{version}
 Source2:        %{name}.keyring
 Source3:        doxygen-nodatetime-footer.html
 Patch0:         %{name}-doxygen_nodatetime.patch
-Patch1:         %{name}-test-song-parser-for-i586.patch
 BuildRequires:  check-devel
 BuildRequires:  doxygen
+BuildRequires:  gcc-c++
+BuildRequires:  graphviz
+BuildRequires:  gtest
 BuildRequires:  meson
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
