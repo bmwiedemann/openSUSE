@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Mon Dec 14 10:09:05 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 7.1.0
+  * Allow more Reed-Solomon <-> Viterbi re-decodes. #144
+  * New audio effects, inspired by the "night mode" of older
+    surround amplifiers: dynamics (compression or expansion with
+    threshold, attack and release), bass, treble, stereo width
+    (up to 200 %) and reverb. Switch them on with the E button in
+    the main window or in the configuration window.
+  * Presets for the audio effects (Reset, Night, Mono, Speech,
+    Distant, Punch) and six user presets for your own settings.
+  * The EPG window also shows the cached EPG of the other
+    ensembles of the service list and of other played files, with
+    an EPG only filter chip and a target chip for the played
+    service.
+  * Ensembles without EPG service are marked, the ensemble blocks
+    keep their order, and the window is frozen while the ensemble
+    changes.
+  * Compressed SPI (EPG) objects are supported. EPG dates are
+    shown in ISO format.
+  * Coherent demodulation can be switched with the C/D button in
+    the main window or in the configuration window.  It was
+    improved considerably (its channel estimation adapts better to
+    channel drift and long pre-echoes) and was better than the
+    differential demodulation in almost all test cases. Therefore,
+    coherent demodulation is now the default.
+  * The documentation was reorganized: new guides for audio
+    processing and coherent demodulation, German translations, and
+    the related ETSI standards. The changes of each version are
+    now listed in the release notes.
+
+-------------------------------------------------------------------
 Sun Dec  6 07:27:09 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 7.0.0
