@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec 12 23:27:47 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.6.1:
+  * Add --sensors diagnostic printing, as JSON, what each
+    temperature source returned for the selected GPU, for bug
+    reports (sysfs hwmon and CPU sensors, raw AMD SMI and ADL
+    readings; read-only, no process names or serials)
+
+-------------------------------------------------------------------
 Fri Dec 11 05:42:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.6.0:

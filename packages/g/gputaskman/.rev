@@ -72,4 +72,12 @@
     <comment>Update gputaskman to 0.6.0</comment>
     <requestid>1405075</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>ec82eb5108bdcd2758182a86c8b4c4a4</srcmd5>
+    <version>0.6.1</version>
+    <time>1797282973</time>
+    <user>anag_factory</user>
+    <comment>Update gputaskman to 0.6.1: add --sensors temperature-source diagnostic for bug reports.</comment>
+    <requestid>1405745</requestid>
+  </revision>
 </revisionlist>
