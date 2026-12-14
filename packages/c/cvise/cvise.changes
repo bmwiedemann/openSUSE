@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Sun Dec 13 03:32:43 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.12.0+git.20261209.7f7d6e9:
+  * clang_delta: adapt to the LLVM 23 template parameter list
+    accessors
+  * tree-sitter-cpp: fix -Wsign-compare build error on aarch64
+  * topformflat: use the full table instead of the fast full table
+  * typing: use Generator for contextlib context managers
+- Drop cvise-llvm23-template-parameter-lists.patch: merged
+  upstream as #515
+- Drop cvise-tree-sitter-cpp-aarch64-sign-compare.patch: merged
+  upstream as #517
+
+-------------------------------------------------------------------
 Sat Sep  5 08:46:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.12.0+git.20260806.e477494:

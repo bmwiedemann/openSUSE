@@ -1308,4 +1308,12 @@ one that was failing before (Tumbleweed x86_64 and i586, Factory_PowerPC ppc64le
 Factory_ARM armv7l), each with 582 tests passing.</comment>
     <requestid>1375936</requestid>
   </revision>
+  <revision rev="89" vrev="1">
+    <srcmd5>2c3d54852ef8b9a30b8ef688a559ad7f</srcmd5>
+    <version>2.12.0+git.20261209.7f7d6e9</version>
+    <time>1797282861</time>
+    <user>anag_factory</user>
+    <comment>Update to version 2.12.0+git.20261209.7f7d6e9</comment>
+    <requestid>1405612</requestid>
+  </revision>
 </revisionlist>

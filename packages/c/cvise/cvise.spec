@@ -17,16 +17,12 @@
 
 
 Name:           cvise
-Version:        2.12.0+git.20260806.e477494
+Version:        2.12.0+git.20261209.7f7d6e9
 Release:        0
 Summary:        Super-parallel Python port of the C-Reduce
 License:        BSD-3-Clause
 URL:            https://github.com/marxin/cvise
 Source:         %{name}-%{version}.tar.xz
-# PATCH-FIX-UPSTREAM cvise-tree-sitter-cpp-aarch64-sign-compare.patch mpluskal@suse.com -- fix -Werror=sign-compare in the bundled tree-sitter-cpp scanner on aarch64 (wchar_t is unsigned there), https://github.com/tree-sitter/tree-sitter-cpp/issues/338
-Patch1:         cvise-tree-sitter-cpp-aarch64-sign-compare.patch
-# PATCH-FIX-UPSTREAM cvise-llvm23-template-parameter-lists.patch mpluskal@suse.com -- LLVM 23 replaced getNumTemplateParameterLists()/getTemplateParameterList() with a single ArrayRef getTemplateParameterLists(), https://github.com/marxin/cvise/pull/515
-Patch2:         cvise-llvm23-template-parameter-lists.patch
 BuildRequires:  astyle
 BuildRequires:  clang-devel
 BuildRequires:  cmake
