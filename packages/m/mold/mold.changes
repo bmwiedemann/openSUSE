@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 04:34:30 UTC 2026 - Mia Herkt <mia@0x0.st>
+
+- Require llvm-gold if clang is also installed
+  Clang needs this for LTO/ThinLTO to work with mold.
+
+-------------------------------------------------------------------
 Wed Oct  7 14:59:41 UTC 2026 - Andreas Schwab <schwab@suse.de>
 
 - timeout.patch: increase integration tests timeout
