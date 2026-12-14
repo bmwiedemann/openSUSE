@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:50 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * notifybyportal: Prepend application instance ID
+  * Handle the notification being deleted in the action handler (kde#526797)
+  * ecm_add_installed_library_check: test headers with Qt strict mode 6.12
+  * Readd KNotificationPlugin forward
+  * Build with QT_ENABLE_STRICT_MODE_UP_TO=6.10
+  * Use contexts in every connect
+  * Port away from discouraged java style iterators
+  * Clean forward and includes
+  * Drop KNotificationManager::Private
+  * Drop outdated and pointless comments
+  * Drop KNotificationManager::reemit
+  * Implement notification actions on macOS
+  * Port away from deprecated QPair
+  * portal: Support updating notifications
+  * Update version to 6.33.0
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:21 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
