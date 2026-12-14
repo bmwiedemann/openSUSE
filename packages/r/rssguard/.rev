@@ -804,4 +804,12 @@ Verification
     <comment>Update rssguard to 5.3.0: filter overwrite, auto DB cleanup, OR/AND filters, WordPress/MediaWiki feeds, font fixes.</comment>
     <requestid>1397198</requestid>
   </revision>
+  <revision rev="61" vrev="1">
+    <srcmd5>18a26910d06e5e0ad78939d685078f97</srcmd5>
+    <version>5.3.1</version>
+    <time>1797283254</time>
+    <user>anag_factory</user>
+    <comment>Update rssguard to 5.3.1: Calendar, Command Palette, full-article fetch, updated Go modules.</comment>
+    <requestid>1405949</requestid>
+  </revision>
 </revisionlist>

@@ -1,0 +1,22 @@
+--- a/src/librssguard-gcalendar/tests/CMakeLists.txt
++++ b/src/librssguard-gcalendar/tests/CMakeLists.txt
+@@ -1,8 +1,8 @@
+ function(add_calendar_test target)
+   add_executable(${target} ${target}.cpp ${ARGN})
+-  target_include_directories(${target} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../src ${CMAKE_SOURCE_DIR}/src)
++  target_include_directories(${target} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../src ${CMAKE_SOURCE_DIR}/src ${CMAKE_SOURCE_DIR}/src/librssguard)
+   target_compile_definitions(${target} PRIVATE RSSGUARD_DLLSPEC=Q_DECL_IMPORT)
+-  target_link_libraries(${target} PRIVATE rssguard Qt${QT_VERSION_MAJOR}::Test)
++  target_link_libraries(${target} PRIVATE rssguard-${APP_VERSION} Qt${QT_VERSION_MAJOR}::Test Qt${QT_VERSION_MAJOR}::Gui Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::Network Qt${QT_VERSION_MAJOR}::Concurrent)
+ 
+   set(platform offscreen)
+   if(WIN32 AND QT_VERSION_MAJOR EQUAL 5 AND NOT TARGET Qt5::QOffscreenIntegrationPlugin
+@@ -11,7 +11,7 @@
+   if(WIN32)
+     add_test(NAME ${target} COMMAND ${CMAKE_COMMAND} -E env "QT_QPA_PLATFORM=${platform}"
+-      "PATH=$<TARGET_FILE_DIR:rssguard>$<SEMICOLON>$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>$<SEMICOLON>$ENV{PATH}"
++      "PATH=$<TARGET_FILE_DIR:rssguard-${APP_VERSION}>$<SEMICOLON>$<TARGET_FILE_DIR:Qt${QT_VERSION_MAJOR}::Core>$<SEMICOLON>$ENV{PATH}"
+       $<TARGET_FILE:${target}>)
+   else()
+     add_test(NAME ${target} COMMAND ${CMAKE_COMMAND} -E env "QT_QPA_PLATFORM=${platform}" $<TARGET_FILE:${target}>)
+   endif()

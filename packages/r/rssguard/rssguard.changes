@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Mon Dec 14 12:32:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 5.3.1:
+  * Google Calendar can be connected to view, create and edit
+    events alongside feeds, with offline cache and local reminders
+  * Command Palette (Tools menu or Ctrl+Shift+P) searches and runs
+    app and account commands; favorites can be pinned
+  * Standard feeds can fetch full articles as readable HTML, full
+    page HTML or plain text, during refresh or on open; the
+    article extractor CLI now takes --format=text in place of -t
+  * Text viewer can download attachments; both viewers offer
+    "Download as..." and "Copy file URL" for file links
+  * OPML imports restore folder paths and reuse existing folders;
+    unread-article navigation and feed/article search fixes
+  * Article extractor Go modules updated (x/net 0.64.0,
+    x/text 0.44.0); third-party service plugins need a rebuild
+    compatible with 5.3.1
+  * rssguard-gcalendar-tests-include.patch: link the calendar tests
+    against rssguard-${APP_VERSION} (include path, Qt modules)
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list
+
+-------------------------------------------------------------------
 Thu Nov 12 19:36:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 5.3.0:

@@ -16,9 +16,9 @@
 #
 
 
-%define libver  5_3_0
+%define libver  5_3_1
 Name:           rssguard
-Version:        5.3.0
+Version:        5.3.1
 Release:        0
 Summary:        RSS/ATOM/RDF feed reader
 # Legal-Review-Notice: the shipped binaries bundle third-party code; every
@@ -56,6 +56,10 @@ Patch0:         rssguard-add_library_version.patch
 # this CMake aborts on a non-existent target. Downstream-only follow-up to that
 # patch, so likewise not upstreamable.
 Patch1:         rssguard-go.patch
+# PATCH-FIX-OPENSUSE rssguard-gcalendar-tests-include.patch -- Add src/librssguard
+# to the gcalendar tests' include path (sqlquery.h via core/message.h), link the
+# Qt modules their headers include and the rssguard-${APP_VERSION} target (Patch0).
+Patch2:         rssguard-gcalendar-tests-include.patch
 BuildRequires:  fdupes
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
