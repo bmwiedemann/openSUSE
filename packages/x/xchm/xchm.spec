@@ -17,7 +17,7 @@
 
 
 Name:           xchm
-Version:        1.40
+Version:        1.50
 Release:        0
 Summary:        A wxWidgets CHM document viewer
 License:        GPL-2.0-or-later
@@ -25,7 +25,7 @@ Group:          Productivity/Graphics/Viewers
 URL:            https://github.com/rzvncj/xCHM/
 Source:         https://github.com/rzvncj/xCHM/releases/download/%version/%name-%version.tar.gz
 BuildRequires:  automake
-BuildRequires:  chmlib-devel
+BuildRequires:  pkgconfig(libmspack)
 BuildRequires:  gcc-c++
 BuildRequires:  wxWidgets-devel >= 3.0
 

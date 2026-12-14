@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 14:10:45 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 1.50
+  * Changed underlying CHM reader from chmlib to libmspack
+
+-------------------------------------------------------------------
 Wed Sep 16 12:41:14 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 1.40
