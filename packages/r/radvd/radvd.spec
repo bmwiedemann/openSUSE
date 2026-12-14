@@ -25,6 +25,15 @@
 %define _rundir %{_localstatedir}/run
 %endif
 
+# Upstream tests are enabled by default on Tumbleweed and newer; the
+# older SLE/Leap 15 branches keep them off and can opt in with
+# --with tests.
+%if 0%{?suse_version} > 1500
+%bcond_without tests
+%else
+%bcond_with tests
+%endif
+
 Name:           radvd
 Version:        2.21
 Release:        0
@@ -64,6 +73,7 @@ configuration of IPv6 clients.
 %build
 autoreconf -fiv
 %configure \
+	%{?with_tests:--with-check} \
 	--disable-silent-rules \
 	--with-configfile=%{_sysconfdir}/radvd.conf \
 	--with-pidfile=%{_rundir}/radvd/radvd.pid
@@ -84,6 +94,11 @@ install -D -m 644 %{SOURCE3} %{buildroot}%{_sysusersdir}/system-user-radvd.conf
 install -D -m 0644 redhat/systemd/radvd.service %{buildroot}%{_unitdir}/%{name}.service
 install -D -m 0644 redhat/systemd/radvd-tmpfs.conf %{buildroot}%{_tmpfilesdir}/%{name}.conf
 ln -s %{_sbindir}/service %{buildroot}%{_sbindir}/rcradvd
+
+%if %{with tests}
+%check
+%make_build check
+%endif
 
 %pre -f radvd.pre
 %service_add_pre %{name}.service

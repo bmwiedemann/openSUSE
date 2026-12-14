@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  1 00:16:15 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream unit tests: add a "tests" build conditional
+  (enabled by default on Tumbleweed and newer, off on SLE/Leap 15),
+  configure with --with-check and run make check.
+
+-------------------------------------------------------------------
 Fri Jul 17 14:57:10 UTC 2026 - Jiri Bohac <jbohac@suse.com>
 
 - update license to radvd
