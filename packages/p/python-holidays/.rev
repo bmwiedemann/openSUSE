@@ -699,4 +699,41 @@
     <comment>1</comment>
     <requestid>1398961</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>c625dff06b485100d99940e0aacb4ea3</srcmd5>
+    <version>0.110</version>
+    <time>1797282791</time>
+    <user>anag_factory</user>
+    <comment>- update to 0.110:
+  * Add Budapest Stock Exchange (BÉT) holidays
+  * Add Dubai Financial Market (DFM) holidays
+  * Add Indonesia Stock Exchange (IDX) holidays
+  * Add Nasdaq Stockholm (XSTO) holidays
+  * Add Prague Stock Exchange (BCPP) holidays
+  * Add Qatar Stock Exchange (QSE) holidays
+  * Add Vienna Stock Exchange (WBAG) holidays
+  * Add Zagreb Stock Exchange (ZSE) holidays
+  * Fix `istartswith` matching when lowercasing expands a prefix
+  * Fix fullwidth parentheses in observed estimated labels
+  * Update Australia holidays: limit The Royal Queensland Show to
+    Brisbane
+  * Update Australian Securities Exchange holidays: add Ukrainian
+    language support
+  * Update Bahamas holidays: add l10n support
+  * Update Bangladesh holidays: add National Revolution and
+    Solidarity Day, confirm 2027 dates
+  * Update Barbados holidays: add l10n support
+  * Update Belize holidays: add l10n support
+  * Update Bolsa Mexicana de Valores holidays: fix observed New
+    Year's Day holiday
+  * Update Bolsa de Valores de Colombia holidays: add Ukrainian
+    language support
+  * Update Bolsas y Mercados Argentinos holidays: add Ukrainian
+    language support
+  * Update Bolsas y Mercados Españoles holidays: add Catalan,
+    Thai and Ukrainian language support
+  * Update Borsa Istanbul holidays: add Ukrainian and Urdu
+    language support</comment>
+    <requestid>1405567</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,164 @@
 -------------------------------------------------------------------
+Sat Dec 12 21:18:00 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 0.110:
+  * Add Budapest Stock Exchange (BÉT) holidays
+  * Add Dubai Financial Market (DFM) holidays
+  * Add Indonesia Stock Exchange (IDX) holidays
+  * Add Nasdaq Stockholm (XSTO) holidays
+  * Add Prague Stock Exchange (BCPP) holidays
+  * Add Qatar Stock Exchange (QSE) holidays
+  * Add Vienna Stock Exchange (WBAG) holidays
+  * Add Zagreb Stock Exchange (ZSE) holidays
+  * Fix `istartswith` matching when lowercasing expands a prefix
+  * Fix fullwidth parentheses in observed estimated labels
+  * Update Australia holidays: limit The Royal Queensland Show to
+    Brisbane
+  * Update Australian Securities Exchange holidays: add Ukrainian
+    language support
+  * Update Bahamas holidays: add l10n support
+  * Update Bangladesh holidays: add National Revolution and
+    Solidarity Day, confirm 2027 dates
+  * Update Barbados holidays: add l10n support
+  * Update Belize holidays: add l10n support
+  * Update Bolsa Mexicana de Valores holidays: fix observed New
+    Year's Day holiday
+  * Update Bolsa de Valores de Colombia holidays: add Ukrainian
+    language support
+  * Update Bolsas y Mercados Argentinos holidays: add Ukrainian
+    language support
+  * Update Bolsas y Mercados Españoles holidays: add Catalan,
+    Thai and Ukrainian language support
+  * Update Borsa Istanbul holidays: add Ukrainian and Urdu
+    language support
+  * Update Botswana holidays: add 2025 special holiday
+  * Update Botswana holidays: add l10n support
+  * Update Brunei holidays: fix Malay observed label translation
+  * Update CI/CD workflow: pin build-test images OS version
+  * Update CI/CD workflow: rightsize Blacksmith runners
+  * Update Cameroon holidays: add 2024-2026 exact dates
+  * Update Cameroon holidays: add l10n support
+  * Update Comoros holidays: add l10n support
+  * Update Cyprus holidays: add Turkish language support
+  * Update Dominica holidays: add l10n support
+  * Update Dubai Financial Market holidays: add Hindi language
+    support
+  * Update Dubai Financial Market holidays: add Thai language
+    support
+  * Update Ecuador holidays: fix November 2 and 3 observed rules
+  * Update Egypt holidays: add Hindi language support
+  * Update Equatorial Guinea holidays: add French and Portuguese
+    language support
+  * Update Eswatini holidays: add l10n support
+  * Update Euronext holidays: add Greek and Ukrainian language
+    support
+  * Update European Central Bank holidays: add l10n support
+  * Update Federal Reserve holidays: add Thai language support
+  * Update Ghana holidays: add l10n support
+  * Update Guatemala holidays: add Ukrainian language support
+  * Update ICE Futures Europe holidays: add 2026 trading schedule
+    reference
+  * Update ICE Futures Europe holidays: add l10n support
+  * Update India holidays: add 2027 confirmed Islamic holidays
+    dates
+  * Update India holidays: add Hul Diwas holiday (JH)
+  * Update India holidays: add January 22, 2024 holiday (MH)
+  * Update India holidays: add New Year's Day and Gaan-Ngai (MN)
+  * Update India holidays: add New Year's Day, Statehood Day, and
+    Chapchar Kut (MZ)
+  * Update India holidays: add Nupi-Lal holiday (MN)
+  * Update India holidays: add Odia language support
+  * Update India holidays: add missing Assam (AS) holidays
+  * Update India holidays: fix Bohag Bihu spelling and
+    translations
+  * Update India holidays: fix Tamil Nadu 2026 holidays (TN) and
+    Tamil translations
+  * Update India holidays: improve Marathi translations
+  * Update Indonesia holidays: confirm 2027 exact dates
+  * Update Ireland holidays: add Ukrainian language support
+  * Update Jamaica holidays: add l10n support
+  * Update Japan Exchange Group holidays: add HALF_DAY holidays
+  * Update Jordan holidays: add Hindi language support
+  * Update Kazakhstan holidays: add Russian language support
+  * Update Kosovo holidays: add Ukrainian language support
+  * Update Kuwait holidays: add 2020-2025 special holidays
+  * Update Kuwait holidays: add 2020-2026 exact dates
+  * Update Kuwait holidays: add Hindi language support
+  * Update Lesotho holidays: add l10n support
+  * Update Liberia holidays: add l10n support
+  * Update Madagascar holidays: add French language support
+  * Update Malawi holidays: add 2025 General Election Day
+  * Update Malawi holidays: add l10n support
+  * Update Mauritania holidays: add French language support
+  * Update Mauritius holidays: add Hindi language support
+  * Update NSE and BSE holidays: add Bengali and Punjabi language
+    support
+  * Update NSE and BSE holidays: add Tamil language support
+  * Update NSE and BSE holidays: fix Islamic holidays dates
+  * Update Nepal holidays: add Marathi language support
+  * Update Nepal holidays: confirm 2026 exact dates
+  * Update New Zealand and New Zealand Exchange holidays: add
+    l10n support
+  * Update North Macedonia holidays: add Albanian language
+    support
+  * Update Northern Mariana Islands holidays: add 2022 Runoff
+    Election Day
+  * Update Palau holidays: add National Day of Democracy from
+    2012
+  * Update Palau holidays: add l10n support
+  * Update Papua New Guinea holidays: add l10n support
+  * Update Papua New Guinea holidays: restore Easter Saturday,
+    add 2025 special holidays
+  * Update Qatar and Qatar Stock Exchange holidays: add Hindi
+    language support
+  * Update Qatar and Qatar Stock Exchange holidays: unify Eid al-
+    Adha Hindi translation
+  * Update SIFMA holidays: add Thai language support
+  * Update Samoa holidays: add observed holidays, 2025 special
+    holidays
+  * Update Saudi Arabia holidays: add Hindi language support
+  * Update Saudi Arabia holidays: confirm 2026 exact dates
+  * Update Saudi Exchange holidays: add Hindi language support
+  * Update Saudi Exchange holidays: add Marathi language support
+  * Update Serbia holidays: add Ukrainian language support
+  * Update Seychelles holidays: add French language support
+  * Update Singapore holidays: add Malay language support
+  * Update Singapore holidays: fix Diwali 2003 date
+  * Update Slovakia holidays: add school holidays
+  * Update Slovenia holidays
+  * Update South Africa and Johannesburg Stock Exchange holidays:
+    add l10n support
+  * Update South Sudan holidays: add l10n support
+  * Update South Sudan holidays: add third Eid day, confirm exact
+    dates
+  * Update Sri Lanka holidays: add 2027 holidays
+  * Update Toronto Stock Exchange holidays: add Ukrainian
+    language support
+  * Update Tunisia holidays: add French language support
+  * Update Turkey holidays: update half-day holidays before 1981
+  * Update Uganda holidays: add l10n support
+  * Update United Arab Emirates holidays: add Hindi language
+    support
+  * Update Vanuatu holidays: add 2012, 2024 and 2025 special
+    holidays
+  * Update Vanuatu holidays: add l10n support
+  * Update Warsaw Stock Exchange holidays: add German language
+    support
+  * Update XCME, XNAS, XNYS holidays: add Kannada language
+    support
+  * Update Yemen holidays: add Hindi language support
+  * Update Zambia holidays: add l10n support
+  * Update Zimbabwe holidays: add l10n support
+  * Update `HolidayBase::get_closest_holiday` method: fix Unix
+    timestamp zero handling
+  * Update site assets generator: add static index page
+  * Clean up .md files
+  * Import calendars, groups and version modules lazily
+  * Import country and financial modules lazily
+  * Migrate Greenland tests to new test case standards
+  * Switch to Python 3.15
+
+-------------------------------------------------------------------
 Fri Nov 20 09:22:33 UTC 2026 - Adrian Schröter <adrian@suse.de>
 
 - Updated to version 0.109
