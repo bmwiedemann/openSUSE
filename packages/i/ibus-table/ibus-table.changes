@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 12:16:19 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add an ibus-table-tests subpackage with the upstream installed
+  tests. Run gnome-desktop-testing-runner ibus-table to test the
+  installed engine against the installed table data.
+
+-------------------------------------------------------------------
 Sat Oct 17 16:24:59 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to 1.18.0:

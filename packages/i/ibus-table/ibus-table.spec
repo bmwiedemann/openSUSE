@@ -46,6 +46,29 @@ Requires:       %{name} = %{version}
 %description devel
 This package contains the files required for the development of ibus-table.
 
+%package tests
+Summary:        Installed tests for %{name}
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       gnome-desktop-testing
+Requires:       ibus-table-chinese-cangjie
+Requires:       ibus-table-chinese-erbi
+Requires:       ibus-table-chinese-quick
+Requires:       ibus-table-chinese-stroke5
+Requires:       ibus-table-chinese-wubi-jidian
+Requires:       ibus-table-ipa-x-sampa
+Requires:       ibus-table-latex
+Requires:       ibus-table-telex
+Requires:       ibus-table-translit
+Requires:       python3-gobject
+Requires:       python3-gobject-Gdk
+Requires:       typelib-1_0-IBus-1_0
+
+%description tests
+Installed tests for ibus-table, compatible with gnome-desktop-testing.
+The tests exercise the table engine against the installed table data.
+Run with: gnome-desktop-testing-runner ibus-table
+
 %prep
 %autosetup
 chmod -x AUTHORS COPYING README
@@ -55,11 +78,17 @@ export PYTHON=python3
 NOCONFIGURE=1 ./autogen.sh
 %configure \
     --disable-static \
+    --enable-installed-tests \
     --libexecdir=%{_ibus_libexecdir}
-%make_build
+%make_build test_execdir=%{_libexecdir}/installed-tests/%{name}
 
 %install
-%make_install NO_INDEX=true
+%make_install NO_INDEX=true test_execdir=%{_libexecdir}/installed-tests/%{name}
+testsdir=%{buildroot}%{_libexecdir}/installed-tests/%{name}
+grep -q '^#!python3$' "$testsdir/run_tests" || \
+    { echo "unexpected run_tests shebang in $testsdir/run_tests" >&2; exit 1; }
+sed -i '1s|^#!python3$|#!%{_bindir}/python3|' "$testsdir/run_tests"
+chmod 0644 "$testsdir/mock_engine.py"
 
 %find_lang %{name}
 %fdupes %{buildroot}
@@ -96,5 +125,13 @@ popd
 
 %files devel
 %{_libdir}/pkgconfig/%{name}.pc
+
+%files tests
+%dir %{_libexecdir}/installed-tests
+%dir %{_libexecdir}/installed-tests/%{name}
+%{_libexecdir}/installed-tests/%{name}/*
+%dir %{_datadir}/installed-tests
+%dir %{_datadir}/installed-tests/%{name}
+%{_datadir}/installed-tests/%{name}/*
 
 %changelog
