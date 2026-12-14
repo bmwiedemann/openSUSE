@@ -1,0 +1,47 @@
+--- a/test/golden/golden_convert_test.py
++++ b/test/golden/golden_convert_test.py
+@@ -27,7 +27,7 @@
+ from unittest import mock
+ 
+ 
+-CONFIGS = [
++DEFAULT_CONFIGS = [
+     "s2hk",
+     "s2hk_jieba",
+     "s2hkp",
+@@ -40,6 +40,16 @@
+     "s2twp_jieba",
+ ]
+ 
++
++def _selected_configs() -> list[str]:
++    value = os.environ.get("OPENCC_GOLDEN_CONFIGS")
++    if value:
++        return [item.strip() for item in value.split(",") if item.strip()]
++    return list(DEFAULT_CONFIGS)
++
++
++CONFIGS = _selected_configs()
++
+ INPUTS = [
+     "us_constitution_zhs.txt",
+ ]
+@@ -297,9 +307,15 @@
+         cls.command = _default_opencc_command(cls.runfiles)
+         cls.config_dir = _default_config_dir(cls.runfiles)
+         cls.dict_dir = _default_dict_dir(cls.runfiles)
+-        cls.jieba_config_dir = _default_jieba_config_dir(cls.runfiles)
+-        cls.jieba_plugin_dir = _default_jieba_plugin_dir(cls.runfiles)
+-        cls.jieba_resource_dir = _default_jieba_resource_dir(cls.runfiles)
++        cls.jieba_config_dir = None
++        cls.jieba_plugin_dir = None
++        cls.jieba_resource_dir = None
++        try:
++            cls.jieba_config_dir = _default_jieba_config_dir(cls.runfiles)
++            cls.jieba_plugin_dir = _default_jieba_plugin_dir(cls.runfiles)
++            cls.jieba_resource_dir = _default_jieba_resource_dir(cls.runfiles)
++        except FileNotFoundError:
++            pass
+ 
+     @classmethod
+     def config_path(cls, config: str) -> Path:

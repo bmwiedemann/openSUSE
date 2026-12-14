@@ -1,0 +1,81 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+test_script="$here/test/golden/golden_convert_test.py"
+
+config_dir="@DATADIR@/opencc"
+dict_dir="@DATADIR@/opencc"
+resource_dir="@DATADIR@/opencc"
+
+export OPENCC_COMMAND="@BINDIR@/opencc"
+export OPENCC_DICT_DIR="$dict_dir"
+export OPENCC_CONFIG_DIR="$config_dir"
+export LC_ALL=C.UTF-8
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+pass=0
+fail=0
+skip=0
+
+run_config() {
+    config=$1
+    log="$work/$config.log"
+    if OPENCC_GOLDEN_CONFIGS="$config" python3 "$test_script" \
+            GoldenConvertTest.test_golden_outputs >"$log" 2>&1; then
+        pass=$((pass + 1))
+    else
+        fail=$((fail + 1))
+        printf 'FAIL %s\n' "$config"
+        while IFS= read -r line; do
+            printf '    %s\n' "$line"
+        done < "$log"
+    fi
+}
+
+skip_config() {
+    config=$1
+    reason=$2
+    skip=$((skip + 1))
+    printf 'skip %s (%s)\n' "$config" "$reason"
+}
+
+# The package is noarch, so probe both possible plugin locations instead of
+# baking an architecture-specific %{_libdir} into the payload.
+find_plugin() {
+    for dir in "@PREFIX@/lib/opencc/plugins" "@PREFIX@/lib64/opencc/plugins"; do
+        if [ -f "$dir/libopencc-jieba.so" ]; then
+            printf '%s\n' "$dir"
+            return 0
+        fi
+    done
+    return 1
+}
+
+for config in s2hk s2hkp s2t s2tw s2twp; do
+    run_config "$config"
+done
+
+for config in s2hk_jieba s2hkp_jieba s2t_jieba s2tw_jieba s2twp_jieba; do
+    config_file="$config_dir/$config.json"
+    resource_file="$resource_dir/jieba_dict/jieba_merged.ocd2"
+    plugin_file=$(find_plugin) || plugin_file=
+    if [ ! -f "$config_file" ]; then
+        skip_config "$config" "missing $config_file"
+    elif [ -z "$plugin_file" ]; then
+        skip_config "$config" "missing libopencc-jieba.so in @PREFIX@/lib{64,}/opencc/plugins"
+    elif [ ! -f "$resource_file" ]; then
+        skip_config "$config" "missing $resource_file"
+    else
+        export OPENCC_JIEBA_CONFIG_DIR="$config_dir"
+        export OPENCC_JIEBA_PLUGIN_DIR="$plugin_file"
+        export OPENCC_JIEBA_RESOURCE_DIR="$resource_dir"
+        run_config "$config"
+    fi
+done
+
+printf 'SUMMARY: pass=%d fail=%d skip=%d\n' "$pass" "$fail" "$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

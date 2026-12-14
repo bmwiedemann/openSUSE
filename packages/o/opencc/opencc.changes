@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 11 12:05:00 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add opencc-tests with the upstream golden tests. The test-only
+  opencc-golden-optional-jieba.patch makes Jieba optional, adds a
+  selector; ten outputs ship. Run %{_libexecdir}/opencc-tests/run.
+
+-------------------------------------------------------------------
 Tue Dec  1 01:01:42 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream unit tests: build with -DENABLE_GTEST=ON and
