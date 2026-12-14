@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 05:58:34 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.66.3:
+  * ci(checks): skip the docker test of bubblewrap in
+    wolfi-packages (#2779)
+
+-------------------------------------------------------------------
 Mon Dec 07 05:48:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.66.2:
