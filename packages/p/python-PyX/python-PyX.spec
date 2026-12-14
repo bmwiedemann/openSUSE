@@ -21,11 +21,10 @@
 %bcond_without  test
 %{?sle15_python_module_pythons}
 Name:           python-PyX
-Version:        0.17
+Version:        0.18
 Release:        0
 Summary:        Python package for the generation of PostScript, PDF, and SVG files
 License:        GPL-2.0-or-later
-Group:          Development/Languages/Python
 URL:            https://pyx-project.org/
 Source:         https://github.com/pyx-project/pyx/archive/%{version}.tar.gz#/PyX-%{version}.tar.gz
 BuildRequires:  %{python_module pip}
@@ -54,8 +53,6 @@ built out of these primitives.
 
 %prep
 %setup -q -n pyx-%{version}
-# ignore unrelated warning "ignoring special 'header=l3backend-dvips.pro'"
-sed -i 's/l.check/l.check_present/' test/unit/test_texmessageparser.py
 
 %build
 %pyproject_wheel

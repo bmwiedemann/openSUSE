@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sat Dec 12 14:09:27 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 0.18:
+  * Add the pdffile module to embed PDF pages in PDF output
+  * Add OpenType and TrueType font support, including UnicodeEngine
+    integration
+  * Fix the parallel deformer at normsubpath endpoints
+  * Rework the manual
+  * Drop the %prep sed relaxing the texmessageparser test
+    assertions: upstream ignores the l3backend dvips header special
+    since 0.16
+
+-------------------------------------------------------------------
 Wed Mar 18 21:52:53 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.17:
@@ -187,4 +200,3 @@ Mon May 12 12:39:05 CEST 2003 - mcihar@suse.cz
 Tue May 06 13:17:57 CEST 2003 - mcihar@suse.cz
 
 - initial version
-
