@@ -335,4 +335,12 @@ expertise with the git command line.</comment>
     <comment>Update to 0.67.0 (forwarded request 1402700 from ecsos)</comment>
     <requestid>1402735</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>fd6ac9246baf1828d66c78f1089361ea</srcmd5>
+    <version>0.68.0</version>
+    <time>1797282845</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.68.0 (forwarded request 1405541 from ecsos)</comment>
+    <requestid>1405601</requestid>
+  </revision>
 </revisionlist>

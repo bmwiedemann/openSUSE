@@ -1,4 +1,240 @@
 -------------------------------------------------------------------
+Sat Dec 12 17:45:04 UTC 2026 - ecsos@opensuse.org
+
+- Update to version 0.68.0:
+  * Update docs and schema for release
+  * README.md: Update Sponsors
+  * Bump github.com/spf13/afero from 1.15.0 to 1.16.1
+  * Bump github.com/cli/go-gh/v2 from 2.17.0 to 2.17.1
+  * Run the race detector job with GO_VERSION again
+  * Update go to 1.27
+  * Bump golang.org/x/mod from 0.41.0 to 0.43.0
+  * Say that commits are still loading if a search has no matches yet
+  * Go to the first match of a search that arrives while commits are loading
+  * Extract the check whether a list of commits has more to load
+  * Let a view go to the first match after the cursor of a search going on
+  * Update comments that still refer to a limit of 300 commits
+  * Explain why the first batch of commits has 300 of them
+  * Don't rebase the whole history from the last commit loaded so far
+  * Add a test for the base of a rebase that starts at the last loaded commit
+  * Copy all selected items to the clipboard with ctrl+o
+  * Copy the name of the selected worktree with ctrl+o
+  * Extract the copying and the toast from the copy-to-clipboard handler
+  * Copy the ref of the selected stash entry with ctrl+o
+  * Copy the name of the selected remote with ctrl+o
+  * Truncate commit hashes copied from the reflog panel
+  * Add a test for copying a reflog commit hash to the clipboard
+  * Let users turn off update checks by setting update.days to 0
+  * Check ChecksEnabled in VersionToInstallInBackground
+  * Don't check ChecksEnabled in UpdateHelper.Note
+  * Show the message of the commit under the mouse in the message popup
+  * Add a popup that shows the message of a commit over its diff
+  * Use double quotes for english.go strings that don't need backticks
+  * Document LAZYGIT_FOCUS_STATE_FILE for editor integrations
+  * Write the focus state of lazygit's terminal to a file for editor integrations
+  * Let integration tests take the focus away from lazygit's terminal
+  * Document --line-range for editor integrations
+  * Let --server ask a running lazygit to filter the commits by a range of lines
+  * Extract sending a request to filter the commits in integration tests
+  * Disable showing the whole git graph while filtering by a range of lines
+  * Show only the changes of the filtered lines in the diff of a commit
+  * Add a --line-range option for filtering the commits by a range of lines
+  * Use commitMarker in all logs that start their commit lines with '+'
+  * Let the commit loader log the changes of a range of lines
+  * Map a range of lines of a diff's new side to its old side
+  * Let a hunk say whether it changes a line of the new file
+  * Extract the diff that OldLineOfLine maps a line through
+  * Move decoding the paths of a diff header into the patch package
+  * Document --listen and --server for editor integrations
+  * Let --server ask a running lazygit to filter the commits by a path
+  * Let the caller of a change of the path filter act once it is shown
+  * Open the repo that the path of --filter is in
+  * Reject a request while an operation blocks input
+  * Let integration tests hold the git commands that make commits
+  * Let gocui's users ask whether it withholds input
+  * Turn off diffing and filtering before showing the origin of a line on request
+  * Move parsing the screen mode into the types package
+  * Let a request about a file in another repo switch to that repo
+  * Add --listen and --server for blaming a line in a running lazygit
+  * Add a helper for checking whether a path is inside a directory
+  * Let the commit selection after a change of the filter return an error
+  * Move setting the screen mode into the window helper
+  * Extract entering a submodule and switching to another repo by path
+  * Add a package for sending requests from one lazygit to another
+  * Stop the task in TestNewCmdTask once it has read its input
+  * Stop the task in TestNewCmdTaskRefresh once it has served its request
+  * Document LAZYGIT_PAUSE_ON_ERROR for editor integrations
+  * Also wait for a key after a panic of the main goroutine
+  * Wait for a key before quitting with an error if LAZYGIT_PAUSE_ON_ERROR is set
+  * Document --blame for editor integrations
+  * Don't fetch at startup when --blame is given
+  * Wait in the diff pane from the start when --blame is given
+  * Show what a jump to the origin of a line waits for in the diff pane
+  * Tell a commit jump when the selection that waits for its commit is dropped
+  * Read the subject of the commit that last changed a line
+  * Extract showing a waiting status from WithWaitingStatus
+  * Quit if the file of --blame isn't in a repo
+  * Add a --blame option that shows where a line of a file came from
+  * Extract the place that a jump to the origin of a line goes to
+  * Let the callers of finding the origin of a line report its errors
+  * Map a line that a diff changes to a line that it replaces
+  * Render the diff of a list behind a popup when a refresh changes the list
+  * Add a test for a refresh while a popup is open over the diff of a file
+  * Also go back and forward through the jumps with alt+b and alt+f
+  * Go back and forward through the jumps to the origins of lines
+  * Let a jump to commits go to a place of a jump history
+  * Add a history of the jumps that a list of commits makes
+  * Let a jump to a commit select a range of commits
+  * Show where a line of the working tree's diff came from
+  * Show where a line of the diff of a commit's file came from
+  * Let a jump to the origin of a line wait for its commit to arrive
+  * Show where a line of a commit's diff came from
+  * Let the diff line helper show a given line of a diff that is about to render
+  * Add git commands for finding a line of a diff on the old side of the diff
+  * Add a git command for finding the commit that last changed a line
+  * Let a patch map a line of the new file to the line of the old file
+  * Move decoding a path that git quotes into utils
+  * Rename GetCommitsOptions to CommitLogOptions
+  * Remove GetCommits
+  * Load divergence logs in the background too
+  * Share commits between the commits panel and the sub-commits panel
+  * Load the commits of the sub-commits panel in the background
+  * Reuse the commits of logs of refs other than HEAD
+  * Keep what loading the commits of the commits panel needs in a commitList
+  * Load all commits of the divergence view at once
+  * Load the commits of the sub-commits panel in one place
+  * Rename refreshCommitsWithLimit to refreshCommits
+  * Remove a wrong comment on refreshStatus
+  * Add a test for the divergence view of a branch with many local commits
+  * Fix the nvim-remote editor preset on Windows
+  * Pick the nvim-remote template only by the shell that runs the command
+  * Test which shell syntax the nvim-remote preset picks
+  * Keep the fields that most commits don't have out of Commit
+  * Access the fields of Commit that most commits don't have through methods
+  * Use a map with a mutex for the string pool
+  * Don't keep the lines of git log output in memory
+  * Search only the commits that were added when more commits arrive
+  * Let a view add search results for content that was appended to its model
+  * Extract normalizing the search string for a search of a model
+  * Continue a log that a refresh reuses while it is still loading
+  * Load the commits of the commits panel in the background
+  * Add a stream of the commits that a git log outputs
+  * Add a way for integration tests to create many commits quickly
+  * Let a caller of loadCommits get each commit as git outputs it
+  * Let a command that RunAndProcessLines runs be terminated from outside
+  * Reuse the commits below a cut point if HEAD moved
+  * Reuse the commits of the commits panel if HEAD didn't move
+  * Extract the status of a single commit from setCommitStatuses
+  * Remove the 'default' option of git.log.order
+  * Tell agents to use go-deadlock's mutexes
+  * Use go-deadlock's mutexes instead of those from sync
+  * Hold only one view's write lock at a time in CopyContent
+  * Turn off go-deadlock's checks when benchmarks run
+  * Configure go-deadlock before lazygit starts any goroutine
+  * Render a list at most once per frame when scrolling it with the wheel
+  * Don't search the model of a view after a refresh unless a search is going on
+  * Search the commits without allocating for each of them
+  * Find the commits merged into a local main branch once, not for every render
+  * Measure the column widths of a commit list once, not for every render
+  * Extract the loop that measures the reserved column widths
+  * Cut lines of the commit graph that lead to commits far below into arrows
+  * Don't return the cell from setType
+  * Compute the commit graph only as far as it is shown, and keep less of it
+  * Add a Layout that computes the rows of a commit graph when they are needed
+  * Find free columns of the commit graph without starting over each time
+  * Use bit sets for the columns of the commit graph
+  * Add a benchmark for a commit graph with hundreds of lines
+  * Use the detailed commit graph automatically in Rex
+  * Add --base-config-file and --override-config-file for editor integrations
+  * Construct the AppConfig before loading the user config
+  * Extract the parsing of LG_CONFIG_FILE into a function
+  * Resolve a relative config dir against the directory lazygit started in
+  * Resolve relative config file paths against the directory lazygit started in
+  * Add a test for switching worktrees with a relative path to the config dir
+  * Add a test for switching worktrees with a relative path to the config file
+  * Copy the deleted lines of a renamed file too
+  * Add a test for copying diff lines of a renamed file
+  * Close the keybindings menu with the key that opens it
+  * Add an option for keys that close a menu
+  * Note that only git before 2.98 fails to commit a pick for a locked index
+  * Run the lock error test for skipping in a rebase only with git before 2.98
+  * Keep only the lines on screen in the view of a long list
+  * Read the lines of a view through helper methods
+  * Test views of lists that render only the items on screen
+  * Drop the status and pull requests of a refresh if a later one has shown its own
+  * Drop the other lists of a refresh if a later refresh has shown its own
+  * Drop the sub-commits and stash of a refresh if a later one has shown its own
+  * Drop the files of a refresh if a later refresh has shown its own
+  * Drop the reflog of a refresh if a later refresh has shown its own
+  * Drop the commits of a refresh if a later refresh has shown its own
+  * Extract the sequence guard of the branch loads into a type of its own
+  * Add a test for a refresh whose git status ends after a later refresh
+  * Add a test for clearing the filter while a refresh is still running
+  * Offer to write a commit-graph when loading the commits is slow
+  * Add commands to check for a commit-graph and to write one
+  * Show the status of an automatic fetch only while there is no other status
+  * Remove the temp dir also when lazygit quits with os.Exit
+  * Let pkg/app quit through one function instead of log.Fatal and os.Exit
+  * Remove the temp dir when a signal terminates lazygit
+  * Show the age of a timestamp in the future as 0s
+  * Add a test for formatting the age of a timestamp in the future
+  * Define the methods of ErrKeybindingNotHandled and ErrQuitWithMessage on the pointer
+  * Create and check ErrQuitWithMessage as a pointer
+  * Avoid string concatenation in calls to WriteString
+  * Reject empty entries in git.skipHookPrefixes
+  * Turn git.skipHookPrefix into a list of prefixes
+  * Show "(hooks disabled)" when moving a patch into a new WIP commit
+  * Skip the hooks for fixup! and amend! commits with the skip-hook prefix
+  * Skip the hooks when switching to the editor with a WIP message
+  * Skip the hooks when rewording a commit to a WIP subject
+  * Skip the hooks when changing a WIP commit with a custom patch
+  * Skip the hooks when changing the author of a WIP commit
+  * Skip the hooks when amending a WIP commit with the staged changes
+  * Skip the hooks for fixup!, squash! and amend! commits of WIP commits
+  * Move IsFixupCommit to git_commands
+  * Let the callers of the commit message panel decide about the subtitle
+  * Add a test for moving a patch into a new WIP commit
+  * Add tests for creating fixup! and amend! commits with the prefix
+  * Add tests for switching to the editor with a WIP message
+  * Add a test for rewording a WIP commit
+  * Add tests for changing a WIP commit with a custom patch
+  * Add tests for changing the author of a WIP commit
+  * Add tests for amending a WIP commit with the staged changes
+  * Only treat WIP and DROPME as markers at the start of a commit subject
+  * Check out the PR's head commit in the check-for-fixups job
+  * Show the hashes of the commits that check_for_fixups.sh finds
+  * Use grep -E instead of egrep in check_for_fixups.sh
+  * Don't pass the base branch to check_for_fixups.sh
+  * Write the link that a test opens into the test's own repo
+  * Build the integration test binary in a directory of each run's own
+  * Refuse pulling or pushing while a branch is being checked out
+  * Refuse fast-forwarding a branch whose checkout changed during the fetch
+  * Refuse fast-forwarding a branch while it is being checked out
+  * Refuse checking out a branch while it is being fast-forwarded
+  * Refuse all ways of checking out another branch while pulling
+  * Move the check that refuses checking out while pulling to RefsHelper
+  * Set item operations before starting the worker
+  * Add tests for checkouts outside of lazygit while fast-forwarding
+  * Add a test for fast-forwarding a branch while it is being checked out
+  * Add tests for checking out a branch while it is being fast-forwarded
+  * Add a test for checking out the previous branch while pulling
+  * Add a way for integration tests to press a key while lazygit is busy
+  * Extract returnsWithin in the task manager tests
+  * Extract replaying a key in GuiDriver
+  * Point Windows users of install.sh to install.ps1
+  * Offer the Windows install script in the README
+  * Add a script that installs the latest release on Windows
+  * Recommend binary releases to all Debian and Ubuntu users
+  * Offer the install script in the README
+  * Add a script that installs the latest release
+  * Correct the minimum macOS version in the README
+  * Fix the paths in the diff of an untracked file with diff.mnemonicPrefix
+  * Add test for the diff of an untracked file with diff.mnemonicPrefix
+  * Tell agents to unset GIT_DIR in unit tests that run git
+  * Keep TestIsTrackedByEnclosingRepo out of the repo that GIT_DIR points to
+  * README.md: Update Sponsors
+
+-------------------------------------------------------------------
 Thu Dec 03 11:49:26 UTC 2026 - ecsos@opensuse.org
 
 - Update to version 0.67.0:
