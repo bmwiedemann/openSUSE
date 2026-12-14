@@ -11,18 +11,13 @@ StartupWMClass is aligned with it for correct Wayland grouping.
 
 --- a/packages/tauri-app/src-tauri/src/main.rs	2026-10-31 00:00:00.000000000 +0100
 +++ b/packages/tauri-app/src-tauri/src/main.rs	2026-10-31 00:00:00.000000000 +0100
-@@ -1753,8 +1753,9 @@
-         std::env::remove_var("CLI_CONFIG");
-     }
-     configure_developer_environment();
+@@ -1994,3 +1994,4 @@
 -    #[cfg(target_os = "linux")]
 -    appimage_environment::prefer_x11_display();
 +    // Distro build: default to native Wayland. Upstream pins X11-first
 +    // for its F11 key grab, but that grab backend is X11-only and stays
 +    // inert without an X connection, so the pin buys nothing on Wayland.
-     let identity::LaunchProfile {
-         key: profile,
-         pinned: profile_pinned,
+     let launch_profile = handoff.as_ref().map_or_else(
 --- a/packages/tauri-app/src-tauri/src/appimage_environment.rs	2026-10-31 00:00:00.000000000 +0100
 +++ b/packages/tauri-app/src-tauri/src/appimage_environment.rs	2026-10-31 00:00:00.000000000 +0100
 @@ -12,14 +12,13 @@

@@ -3,8 +3,10 @@ Use the system Node.js instead of the pinned download.
 Upstream's prebuild downloads the exact Node release from nodejs.org
 at build time and the Rust backend resolves that bundled copy at
 runtime. OBS builds have no network, so skip the download and fall
-back to /usr/bin/node (or $NODE_BINARY). The system nodejs24
-satisfies the 24.x pin.
+back to the system Node.js (26 on Tumbleweed, 24 on Leap, or
+$NODE_BINARY). A versioned /usr/bin/node26 or /usr/bin/node24 is
+preferred because /usr/bin/node may point at a different major
+when several nodejs flavors are installed.
 
 --- a/packages/tauri-app/scripts/prebuild.js	2026-10-30 16:29:51.169671468 +0100
 +++ b/packages/tauri-app/scripts/prebuild.js	2026-10-30 16:29:51.173671917 +0100
@@ -22,7 +24,7 @@ satisfies the 24.x pin.
      {
 --- a/packages/tauri-app/src-tauri/src/managed_node.rs	2026-10-30 16:29:51.177672365 +0100
 +++ b/packages/tauri-app/src-tauri/src/managed_node.rs	2026-10-30 16:29:51.181672814 +0100
-@@ -2,6 +2,17 @@
+@@ -2,6 +2,19 @@
  use std::path::{Path, PathBuf};
 
  pub fn resolve_bundled_node_binary() -> anyhow::Result<String> {
@@ -32,7 +34,9 @@ satisfies the 24.x pin.
 +            return Ok(env_binary);
 +        }
 +    }
-+    for system in ["/usr/bin/node", "/usr/local/bin/node"] {
++    // Prefer a versioned binary: /usr/bin/node may point at a
++    // different major when several nodejs flavors are installed.
++    for system in ["/usr/bin/node26", "/usr/bin/node24", "/usr/bin/node", "/usr/local/bin/node"] {
 +        if std::path::Path::new(system).is_file() {
 +            return Ok(system.to_string());
 +        }
@@ -42,18 +46,21 @@ satisfies the 24.x pin.
 
 --- a/scripts/smoke-packaged-resources.cjs
 +++ b/scripts/smoke-packaged-resources.cjs
-@@ -72,11 +72,15 @@
+@@ -72,11 +72,18 @@
    const remoteTunnel = path.join(serverRoot, "dist", "remote-control", "tunnel-runtime.js")
    // The web app's icon, which also names Tauri's notifications on Windows.
    const appIcon = path.join(serverRoot, "public", "pwa-192x192.png")
 -  const node = electron ? path.resolve(electron) : nodeBinary(resourcesRoot, target)
 +  // Distro build: no downloaded bundle on OBS; smoke the system Node.js
 +  // that the Rust backend resolves at runtime (see managed_node.rs).
++  // Prefer a versioned binary: /usr/bin/node may point at a
++  // different major when several nodejs flavors are installed.
 +  const bundledNode = electron ? path.resolve(electron) : nodeBinary(resourcesRoot, target)
-+  const node = electron ? bundledNode : (fs.existsSync(bundledNode) ? bundledNode : "/usr/bin/node")
++  const systemNode = fs.existsSync("/usr/bin/node26") ? "/usr/bin/node26" : (fs.existsSync("/usr/bin/node24") ? "/usr/bin/node24" : "/usr/bin/node")
++  const node = electron ? bundledNode : (fs.existsSync(bundledNode) ? bundledNode : systemNode)
    const npm = electron ? path.join(resourcesRoot, "node", target, "npm", "bin", "npm-cli.js")
      : path.join(resourcesRoot, "node", target, target.startsWith("win32-") ? "node_modules" : "lib/node_modules", "npm", "bin", "npm-cli.js")
-+  const usingSystemNode = !electron && node === "/usr/bin/node"
++  const usingSystemNode = !electron && node === systemNode
 
 -  for (const requiredPath of [npm, node, entrypoint, remoteTunnel, appIcon, path.join(serverRoot, "node_modules")]) {
 +  for (const requiredPath of (usingSystemNode ? [node, entrypoint, remoteTunnel, appIcon, path.join(serverRoot, "node_modules")] : [npm, node, entrypoint, remoteTunnel, appIcon, path.join(serverRoot, "node_modules")])) {
@@ -78,9 +85,9 @@ satisfies the 24.x pin.
    const env = electron ? { ...process.env, ELECTRON_RUN_AS_NODE: "1", ELECTRON_NO_ASAR: "1" } : process.env
    const version = run(node, ["--version"], { stdio: "pipe", encoding: "utf8", env }).stdout.trim()
 -  if (!electron && version !== MANAGED_NODE_VERSION) {
-+  // Distro build: the system Node floats ahead of the pinned LTS (Factory
-+  // has a newer 24.x); require the same major instead of the exact pin.
-+  if (!electron && (usingSystemNode ? version.split(".")[0] !== MANAGED_NODE_VERSION.split(".")[0] : version !== MANAGED_NODE_VERSION)) {
++  // Distro build: the system Node floats ahead of the pinned LTS;
++  // require major 24 or 26 instead of the exact pin.
++  if (!electron && (usingSystemNode ? !["v24", "v26"].includes(version.split(".")[0]) : version !== MANAGED_NODE_VERSION)) {
      throw new Error(`Packaged Node version ${version} does not match ${MANAGED_NODE_VERSION}`)
    }
    console.log(`${electron ? "Electron's integrated" : "packaged"} Node version ok: ${version}`)

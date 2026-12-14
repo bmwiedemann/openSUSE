@@ -21,19 +21,19 @@
 %global __nodejs_provides %{nil}
 %global __nodejs_requires %{nil}
 Name:           codenomad
-Version:        1.1.0
+Version:        1.3.0
 Release:        0
 Summary:        AI coding command center (Tauri desktop)
 # Upstream is MIT. Derived over the shipped trees, not the build roots.
 # Rust side: normal deps of -p codenomad-tauri for the Linux targets
-# (offline cargo tree over the locked vendor closure, 366 crates):
-# MPL-2.0 links at runtime via tauri -- tauri-utils -- kuchikiki --
+# (offline cargo tree over the locked vendor closure, 352 crates):
+# MPL-2.0 links at runtime via tauri -- tauri-utils -- dom_query --
 # cssparser/selectors; CDLA-Permissive-2.0 links via reqwest --
 # hyper-rustls -- webpki-roots; Unicode-3.0 via the ICU crates.
 # Zlib, Unlicense and CC0-1.0 survive as offered
 # alternatives of linked crates (miniz_oxide, memchr et al, dunce).
 # npm side: the staged server is a production
-# (omit-dev) install of the server workspace, 296 packages: MIT,
+# (omit-dev) install of the server workspace, 288 packages: MIT,
 # ISC, Apache-2.0, BSD-3-Clause (node-forge takes the BSD choice),
 # BlueOak-1.0.0, the tauri dual MIT/Apache pair, 0BSD. The sharp
 # libvips shims (LGPL-3.0-or-later) and the caniuse/spdx/argparse/
@@ -48,7 +48,7 @@ Source0:        %{name}-%{version}.tar.gz
 # tauri-plugin-updater 2.14.1, tauri-runtime-wry 2.12.3, wry 0.57.1 and
 # glib 0.18.5 forks selected via [patch.crates-io]) and
 # filter=true (drop crates only needed on non-Linux targets):
-# /usr/lib/obs/service/cargo_vendor --src CodeNomad-1.1.0/packages/tauri-app --outdir vendor-out --compression zst --tag crates --update false --filter true
+# /usr/lib/obs/service/cargo_vendor --src CodeNomad-1.3.0/packages/tauri-app --outdir vendor-out --compression zst --tag crates --update false --filter true
 # The filter leaves two Windows-only prebuilt sets inside Linux crates:
 # aws-lc-sys builder/prebuilt-nasm/*.obj (copied only for windows-x86_64,
 # see use_prebuilt_nasm in builder/main.rs) and ring
@@ -56,8 +56,10 @@ Source0:        %{name}-%{version}.tar.gz
 # ASM_TARGETS in build.rs). Both deleted here with .cargo-checksum.json
 # repair; Linux builds aws-lc-sys and ring from C and .S sources
 # (verified by compiling both crates offline). Cargo.lock is untouched.
+# Newer vendor backend also emits an empty 0-byte test placeholder
+# (system-deps*/src/tests/lib/libteststatic.a); deleted with repair.
 # Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/libloading-0.7.4/tests/*.dll -- test-data: Windows-only dlopen fixtures for the cfg(windows) test, never touched on Linux
-# Source-Binary-Exception: codenomad-1.1.0.tar.gz:CodeNomad-1.1.0/packages/tauri-app/vendor/wry-0.57.1/examples/custom_protocol/wasm.wasm -- test-data: demo asset fetched only by the custom-protocol example page, never built or shipped
+# Source-Binary-Exception: codenomad-1.3.0.tar.gz:CodeNomad-1.3.0/packages/tauri-app/vendor/wry-0.57.1/examples/custom_protocol/wasm.wasm -- test-data: demo asset fetched only by the custom-protocol example page, never built or shipped
 # Source-Binary-Exception: rollup-vendor.tar.zst:vendor-crates/libloading-0.9.0/tests/*.dll -- test-data: Windows-only dlopen fixtures for the cfg(windows) functions test, never touched on Linux
 # Source-Binary-Exception: rollup-vendor.tar.zst:vendor-crates/libmimalloc-sys2-0.1.65/c_src/mimalloc3/bin/* -- other-platform: Windows x64 and arm64 binaries, never used on Linux
 # Source-Binary-Exception: rollup-vendor.tar.zst:vendor-crates/napi-build-2.6.0/src/wasi_heap_sync_exports.o -- other-platform: wasm32 WASI object, never used on Linux
@@ -66,8 +68,8 @@ Source0:        %{name}-%{version}.tar.gz
 Source1:        vendor-crates.tar.zst
 # npm lockfile for the node_modules service (Source10). Upstream's
 # lockfileVersion-3 file cannot be fed verbatim: the service aborts on
-# the 5 workspace "link" entries and the 15 "packages/*" workspace keys.
-# This file drops the links and workspace definitions but re-keys the 10
+# the 5 workspace "link" entries and the 13 "packages/*" workspace keys.
+# This file drops the links and workspace definitions but re-keys the 8
 # nested workspace deps (packages/<ws>/node_modules/...) as
 # node_modules/__ws-<ws>__/... so their tarballs still land in the
 # obscpio (e.g. electron-app's app-builder-bin 4.2.0 beside the top
@@ -87,7 +89,7 @@ Source1:        vendor-crates.tar.zst
 # consumer, so sharp never loads at build or runtime.
 # package-lock.json integrity values and node_modules.sums were
 # regenerated for those 110 stripped tarballs (162 binaries);
-# the entry set is unchanged, so offline resolution is unaffected.
+# the entry set changed: 7 fresh tarballs, 29 dropped dupes (1140).
 Source10:       package-lock.json
 Source11:       node_modules.spec.inc
 # Checksums for the registry tarballs in node_modules.obscpio (service output).
@@ -120,19 +122,28 @@ BuildRequires:  go
 BuildRequires:  local-npm-registry
 BuildRequires:  make
 BuildRequires:  memory-constraints
-BuildRequires:  nodejs24
+# Distro default Node.js via nodejs-common file deps (boo#1289933):
+# literal paths — the scheduler does not expand the bindir macro
+# here (opendeck rev2 macro form went unresolvable); 24.x hint OK.
+BuildRequires:  /usr/bin/node
 BuildRequires:  npm
 BuildRequires:  pkgconfig
 BuildRequires:  python3-base
 BuildRequires:  rust >= 1.85
 BuildRequires:  zsh
 BuildRequires:  pkgconfig(ayatana-appindicator3-0.1)
+# Voice input drives GStreamer pipelines (floors from the -sys crates).
+BuildRequires:  pkgconfig(gstreamer-1.0) >= 1.14
+BuildRequires:  pkgconfig(gstreamer-app-1.0) >= 1.14
+BuildRequires:  pkgconfig(gstreamer-base-1.0) >= 1.14
 BuildRequires:  pkgconfig(gtk+-3.0)
 BuildRequires:  pkgconfig(librsvg-2.0)
 BuildRequires:  pkgconfig(libsoup-3.0)
 BuildRequires:  pkgconfig(webkit2gtk-4.1)
-Requires:       nodejs24 >= 24.22
-Requires:       opencode >= 2.3.0
+# Runtime follows the same default codestream nodejs-common points
+# /usr/bin/node at (literal path, unexpanded-macro rule as above).
+Requires:       /usr/bin/node
+Requires:       opencode >= 2.4.2
 # The server shells out to git for repo features (clone, worktrees,
 # rev-parse) and runs directory-only without it.
 Recommends:     git-core

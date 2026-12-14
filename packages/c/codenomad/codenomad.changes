@@ -1,4 +1,61 @@
 -------------------------------------------------------------------
+Thu Dec 10 11:48:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.3.0:
+  * Offline workspace HTML preview in the central reader; QUEUED
+    badge only for genuinely queued prompts; held composer
+    messages can be copied, queued or removed; disabled
+    integrations stay on one row.
+  * Server startup falls back cleanly or fails loudly on stalls
+    (notably Node 26.1+); storage bindings reused with a busy
+    timeout; missions start reliably with several backends.
+  * December dependency advisories resolved (glob, minimatch, ws,
+    node-forge, cross-spawn, terser) plus Tauri cookie 0.18.3.
+    OpenCode 2.4.3 recommended, 2.4.2 still the minimum.
+  * Many more fixes; see upstream's notes for the full list.
+- Default Node.js via nodejs-common file deps (boo#1289933):
+  /usr/bin/node + /usr/bin/npm build time, /usr/bin/node runtime
+  (TW 26, Leap 16.1 24), replacing versioned nodejs/npm pins.
+- Re-vendor both trees (cargo filter=true; npm 1140 tarballs, 7
+  fresh, 29 dropped); esbuild/rollup from source as before.
+  License re-derived over the shipped trees, unchanged.
+
+-------------------------------------------------------------------
+Wed Dec  9 15:10:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Use the distro default Node.js (BuildRequires nodejs >= 24.22
+  and npm >= 24.22, Requires nodejs >= 24.22) at upstream's 24.22
+  minimum (boo#1289933; per Factory review): Tumbleweed resolves
+  to nodejs26/npm26, Leap 16 to nodejs24/npm24, replacing the
+  nodejs26/npm26 vs nodejs24/npm24 conditional below.
+
+-------------------------------------------------------------------
+Wed Dec  9 11:27:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Switch the Node.js runtime to nodejs26/npm26 on Tumbleweed:
+  nodejs24 fails to build against ICU 79.1 (boo#1289933), per
+  the Factory staging review of the 1.2.1 forward. Leap keeps
+  nodejs24, as nodejs26 is not available there.
+
+-------------------------------------------------------------------
+Fri Dec  4 13:40:32 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.2.1, covering 1.2.0:
+  * 1.2.0: open projects from several CodeNomad servers in one
+    window; per-conversation permissions replace Yolo; programmed
+    Missions move to native OpenCode Automations; voice input and
+    live conversation; OpenCode 2.4.2 browser tools in desktop
+    previews. Needs OpenCode >= 2.4.2 and a 1.2.0+ server.
+  * 1.2.1: restores nested conversations after session-list
+    refresh errors; shell-mode commands show in the transcript;
+    smaller desktop installers; manage the remote OpenCode
+    runtime from Settings. OpenCode 2.4.3 recommended.
+  * Many more fixes; see upstream's notes for the full list.
+- Raise the OpenCode floor to >= 2.4.2, the upstream minimum.
+- Rebase the Wayland and PWA patches onto the new sources; other
+  patches apply as-is.
+
+-------------------------------------------------------------------
 Sun Nov 22 09:40:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.1.0:
