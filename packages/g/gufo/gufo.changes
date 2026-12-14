@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Sun Dec 13 11:44:05 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- Updated to version 0.42.0
+  * Speeds up concurrent Qwen3-TTS and Qwen3-ASR speech workloads.
+  * Raises Qwen4 35B-A3B Q8KXL decode throughput by about 18%.
+  * Adds Strix Point (gfx1150) GPU support on AMD ROCm.
+  * Adds per-request LoRA adapters for several Qwen models.
+  * Adds read-only prefix cache reuse via cache_capture.
+  * Adds experimental audio, frame and 3D media capabilities.
+  * Reports hipBLASLt plan cache state at start-up.
+  * Fixes concurrent hipBLASLt matmul enqueue aborts.
+  * Keeps Qwen4 prefill results consistent with cache state.
+  * Adds serve image --steps-default and image serving options.
+  * Exposes Flash-Next traits and Qwen attention ops headers.
+  * Improves HIP error typing and NPU BfpGemm weight memory.
+  * Release notes: https://github.com/gufo-org/gufo/releases/tag/v0.42.0
+- Update generated using pbuild-ai
+
+-------------------------------------------------------------------
 Tue Dec  8 19:10:09 UTC 2026 - Adrian Schröter <adrian@suse.de>
 
 - Updated and added configs for qwen4 27b q4 & q8, qwen4-35b-a3b-q8,
