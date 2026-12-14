@@ -29,11 +29,7 @@ BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(libpulse) >= 0.9.16
-%if 0%{?leap_version} == 420300
-BuildRequires:  ncurses-devel
-%else
 BuildRequires:  pkgconfig(ncursesw)
-%endif
 # PATCH-FIX-OPENSUSE pamix-install-man-to-man1.patch -- install man page
 # into man1 subdir (upstream TYPE MAN lands in share/man with the
 # compat-capped cmake_minimum, invisible to man and failing %files)
