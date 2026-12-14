@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 02:49:58 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the scrub-tests subpackage with the upstream test suite.
+  Run /usr/libexec/scrub-tests/run to test the installed scrub
+  tool.
+
+-------------------------------------------------------------------
 Fri Nov 15 08:48:57 UTC 2024 - Marcus Meissner <meissner@suse.com>
 
 - scrub-fix-build.patch: fix build with gcc14.

@@ -37,4 +37,34 @@
     <comment></comment>
     <requestid>1225468</requestid>
   </revision>
+  <revision rev="6" vrev="3">
+    <srcmd5>5f7dbdc167017f961f3f318ff9499718</srcmd5>
+    <version>2.6.1</version>
+    <time>1797282938</time>
+    <user>anag_factory</user>
+    <comment>Add the scrub-tests subpackage with the upstream testsuite. It ships
+the test scripts t00 to t22 and their helper programs, plus the runner
+/usr/libexec/scrub-tests/run. Most scripts (t01-t06, t09, t11-t22)
+drive the installed scrub binary; t14 also uses the pat/cmp helpers to
+generate its data. t00 (aestest), t07 (tsig), t08 (tgetsize) and t10
+(tgetsize) exercise the internal helpers directly; t09 and t10 are
+host-specific and skip off the author's systems.
+
+The package requires scrub, coreutils, diffutils and sed. It is opt-in
+and the main package payload is unchanged. These are the same tests
+%check already runs, here run against the installed binary in a clean,
+unprivileged, no-network root.
+
+On the OBS-built Tumbleweed x86_64 binaries the installed run passes:
+17 passed, 0 failed, 6 skipped (tests that need root or a dedicated
+block device). The branch builds scrub-tests on Tumbleweed x86_64/i586,
+Factory x86_64, ARM aarch64, PowerPC ppc64le and zSystems s390x,
+SLE_12_SP5 and SLE_12_SP5_Update x86_64/ppc64le, 15.7 x86_64, and 16.0
+x86_64/aarch64/ppc64le/s390x. Out of scope: Factory_ARM armv7l is
+broken in the devel project; SLE_15_SP5_Update, SLE_15_SP6_Update and
+all 16.1 repositories are disabled there. security/scrub is a branch
+link of openSUSE:Factory, so the change reaches Factory once forwarded
+there. (forwarded request 1405604 from bzoltan1)</comment>
+    <requestid>1405671</requestid>
+  </revision>
 </revisionlist>
