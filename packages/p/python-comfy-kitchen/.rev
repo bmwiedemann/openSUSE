@@ -186,4 +186,12 @@ dependency change, no CVE.</comment>
     <comment>Update to version 0.2.43</comment>
     <requestid>1404499</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>e0729fffbb9cebf31e4742c546d13ade</srcmd5>
+    <version>0.2.44</version>
+    <time>1797282841</time>
+    <user>anag_factory</user>
+    <comment>Update python-comfy-kitchen to 0.2.44</comment>
+    <requestid>1405873</requestid>
+  </revision>
 </revisionlist>

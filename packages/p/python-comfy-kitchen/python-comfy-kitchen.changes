@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Mon Dec 14 06:52:47 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.2.44:
+  * Fix int8 attention on 20-series GPUs using too much
+    shared memory (CUDA-only, not compiled in this build)
+  * Add HIP dequantize_mxfp8 and fix HIP int8/fp8 failures;
+    HIP NVFP4/MXFP8 layouts now dequantize in HIP kernels
+    (not compiled here)
+  * Implement ops and optimizations for Turing GPUs,
+    including faster large INT8 GEMM with fused output
+    dequantization (CUDA-only)
+  * sol_attn: CUDA SM75 and SM80 also accept float32 inputs; eager
+    behaviour unchanged
+  * Remainder is CUDA/HIP kernel work, not compiled in this build
+
+-------------------------------------------------------------------
 Wed Dec  9 11:25:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.2.43:
