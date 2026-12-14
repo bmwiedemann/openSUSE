@@ -26,10 +26,10 @@
 
 %define title_version 0.5.6
 %define title_version_url %{title_version}
-%define objects_version 1.8.0
+%define objects_version 1.8.1
 %define openmusic_version 1.6.1
 %define opensound_version 1.0.6
-%define openrct2_version 0.5.7
+%define openrct2_version 0.5.8
 
 Name:           openrct2
 Version:        %{openrct2_version}
