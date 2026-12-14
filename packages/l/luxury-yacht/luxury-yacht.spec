@@ -19,6 +19,10 @@
 # cgo reads type information from the DWARF of compiled C objects, which
 # LTO objects do not carry.
 %define _lto_cflags %{nil}
+# Error reporting DSNs of the official release builds; check them again on
+# every version update (strings luxury-yacht | grep ingest.*sentry.io).
+%define sentry_backend_dsn https://3755f60e29d6fa32fbf1884060d25d23@o4511785629253632.ingest.us.sentry.io/4511785635676160
+%define sentry_frontend_dsn https://4436a2759404485dca444a5e67df9d2f@o4511785629253632.ingest.us.sentry.io/4511833828098048
 Name:           luxury-yacht
 Version:        2.14.0
 Release:        0
@@ -68,7 +72,10 @@ object relationship maps, a view of resources that need attention, and
 supports workspaces, multiple windows and per-cluster color themes.
 
 This build disables the built-in self-updater (updates come through the
-package manager) and does not send error reports.
+package manager). Error reporting to the upstream Sentry project is on by
+default, as in the official builds; it can be turned off in Settings,
+Data Management, Telemetry, Error Reporting. See PRIVACY.md for what is
+sent.
 
 %prep
 %autosetup -a1 -n app-%{version}
@@ -82,19 +89,22 @@ popd
 %build
 # Build metadata normally comes from `go run ./cmd/project build-metadata`,
 # which stamps the current time. Use SOURCE_DATE_EPOCH instead and leave out
-# the Sentry DSN and updater targets so telemetry and self-update stay off.
+# the updater targets so self-update stays off. The Sentry DSNs are the ones
+# upstream builds into its release binaries (kept on at upstream's request).
+# SENTRY_AUTH_TOKEN is not set, so no source maps are uploaded.
 cat > backend/buildinfo/generated.json <<EOF
 {
   "version": "v%{version}",
   "buildTime": "$(date -u -d "@${SOURCE_DATE_EPOCH}" +%%Y-%%m-%%dT%%H:%%M:%%SZ)",
   "gitCommit": "v%{version}",
   "isBeta": false,
-  "betaExpiry": ""
+  "betaExpiry": "",
+  "sentryDsn": "%{sentry_backend_dsn}"
 }
 EOF
 
 pushd frontend
-npm run build
+SENTRY_FRONTEND_DSN="%{sentry_frontend_dsn}" npm run build
 popd
 
 export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off CGO_ENABLED=1

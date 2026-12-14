@@ -15,4 +15,12 @@
     <comment>Update to 2.14.0, add AppStream metainfo so software centers show the icon and screenshots</comment>
     <requestid>1405261</requestid>
   </revision>
+  <revision rev="3" vrev="2">
+    <srcmd5>bc11b4bf81854422b6952a3a8fd12a82</srcmd5>
+    <version>2.14.0</version>
+    <time>1797283187</time>
+    <user>anag_factory</user>
+    <comment>Turn Sentry error reporting back on. Upstream asked for it (https://github.com/luxury-yacht/app/pull/441). It uses the same DSNs as the official release builds, the data is pseudonymized (see PRIVACY.md) and users can turn it off in Settings. The self-updater stays disabled.</comment>
+    <requestid>1405864</requestid>
+  </revision>
 </revisionlist>
