@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sun Dec 13 13:14:16 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update vendor.tar to address:
+  * bsc#1294023, CVE-2026-97044: excessive CPU consumption in IDNA
+    processing
+  * bsc#1290728, CVE-2026-128085: Denial of Service via attribute
+    truncation bypass
+
+-------------------------------------------------------------------
 Mon Nov 23 20:39:07 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Run the upstream unit tests in %check with go test -test.short.

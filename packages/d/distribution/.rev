@@ -415,4 +415,16 @@
     <comment>1</comment>
     <requestid>1400635</requestid>
   </revision>
+  <revision rev="30" vrev="10">
+    <srcmd5>998015c80814e4d07be096f945a5e092</srcmd5>
+    <version>3.1.2</version>
+    <time>1797282943</time>
+    <user>anag_factory</user>
+    <comment>- update vendor.tar to address:
+  * bsc#1294023, CVE-2026-97044: excessive CPU consumption in IDNA
+    processing
+  * bsc#1290728, CVE-2026-128085: Denial of Service via attribute
+    truncation bypass</comment>
+    <requestid>1405719</requestid>
+  </revision>
 </revisionlist>
