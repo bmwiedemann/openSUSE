@@ -1,7 +1,7 @@
 #
 # spec file for package kf6-kholidays
 #
-# Copyright (c) 2026 SUSE LLC and contributors
+# Copyright (c) 2025 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -19,11 +19,11 @@
 %define qt6_version 6.10.0
 
 %define rname kholidays
-# Full KF6 version (e.g. 6.32.0)
+# Full KF6 version (e.g. 6.33.0)
 %{!?_kf6_version: %global _kf6_version %{version}}
 %bcond_without released
 Name:           kf6-kholidays
-Version:        6.32.0
+Version:        6.33.0
 Release:        0
 Summary:        Holiday calculation library
 License:        LGPL-2.1-or-later
@@ -33,8 +33,6 @@ Source:         %{rname}-%{version}.tar.xz
 Source1:        %{rname}-%{version}.tar.xz.sig
 Source2:        frameworks.keyring
 %endif
-# PATCH Upstream from https://invent.kde.org/frameworks/kholidays/-/merge_requests/197
-Patch1:         kholidays-drop-flex-header.patch
 BuildRequires:  bison >= 3.3.2
 BuildRequires:  flex
 BuildRequires:  kf6-extra-cmake-modules >= %{_kf6_version}

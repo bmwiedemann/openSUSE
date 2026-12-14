@@ -1,7 +1,29 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:45 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * Initialize HolidayPrivate members for default-constructed Holiday
+  * plan2 parser: keep every category of a multi-category event
+  * Use vendored FlexLexer.h on Android
+  * Use FlexLexer.h of the installed flex instead of a bundled copy
+  * ecm_add_installed_library_check: test headers with Qt strict mode 6.12
+  * Update and modernize Egyptian holidays file
+  * Add missing Canadian holidays for both Canada/English and Quebec/French (kde#527765)
+  * Update holiday_cn_zh-cn for 2027 CN holidays
+  * Show locations of parser errors
+  * Hungary: update public, religious and cultural holidays
+  * Update version to 6.33.0
+- Drop kholidays-drop-flex-header.patch
+
+-------------------------------------------------------------------
 Sun Nov 15 17:01:57 UTC 2026 - Christoph G <foss@grueninger.de>
 
-- Add kholidays-drop-flex-header.patch to stay compatible
+- Add  to stay compatible
   with flex 2.6.5 and newer from
   https://invent.kde.org/frameworks/kholidays/-/merge_requests/197
 
