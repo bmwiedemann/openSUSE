@@ -782,4 +782,12 @@
     <comment>- Update to version 2026.12.06</comment>
     <requestid>1403409</requestid>
   </revision>
+  <revision rev="98" vrev="2">
+    <srcmd5>28016162bdfd06e8fe2b59af756ef202</srcmd5>
+    <version>2026.12.06</version>
+    <time>1797282803</time>
+    <user>anag_factory</user>
+    <comment>- Add MIT and ISC to the License</comment>
+    <requestid>1405577</requestid>
+  </revision>
 </revisionlist>

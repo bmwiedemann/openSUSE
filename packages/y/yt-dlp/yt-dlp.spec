@@ -32,7 +32,7 @@ Version:        2026.12.06
 %define ejsver  0.9.0
 Release:        0
 Summary:        Enhanced fork of youtube-dl, a video site downloader for offline watching
-License:        CC-BY-SA-3.0 AND LicenseRef-SUSE-Public-Domain
+License:        CC-BY-SA-3.0 AND LicenseRef-SUSE-Public-Domain AND MIT AND ISC
 Group:          Productivity/Networking/Web/Utilities
 URL:            https://github.com/yt-dlp/yt-dlp
 Source:         https://github.com/yt-dlp/yt-dlp/releases/download/%version/yt-dlp.tar.gz
