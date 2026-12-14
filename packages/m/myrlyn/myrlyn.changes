@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Mon Dec 14 16:52:09 UTC 2026 - Stefan Hundhammer <Stefan.Hundhammer@gmx.de>
+
+- Update to version 1.1.3:
+  * Updated screenshots
+  * Version bump to 1.1.3
+  * Make pkg categories configurable
+  * Refined app category regexps
+  * Detect SDL, openGL, perl/python Qt/Gtk GUI apps
+  * Detect wxWidgets apps
+  * Code readability
+  * Avoid false negatives in app category
+  * Avoid false negatives in app category
+  * Avoid false negatives in app category
+  * Don't show [Lib] category
+  * Added missing member init
+  * More precise check what a GUI app is or is not
+  * Reset resolver just before pkg commit to avoid 10 sec delay (Closes #175)
+  * Show GUI app + used toolkit in details views
+  * Added pkg categories for apps
+  * Added missing whitespace in pkg description HTML
+  * Work around libzypp locks bug (Closes #174)
+  * Make 'Open with QDirStat' configurable
+  * Added 'Open with QDirStat' in file list view
+  * Generalized runUnprivileged concept + support running QDirStat
+  * Factored desktop file parser out to separate class
+  * Clearer control flow
+  * Make voodoo code clearer
+  * Avoid nameless app icons in description view
+  * (Very) simple auto-formatting of pkg descriptions
+  * Don't translate desktop app names into gibberish
+  * Moved style sheet for details views out to separate (compiled-in) file
+  * More visual consistency between details views
+  * Much better change log formatting
+  * Human-readable date in change log
+  * Coding style
+  * Beat Qt RichText CSS into submission
+  * Consistency with related classes
+  * Removed cruft
+  * Fixed sloppy indentation
+  * Refactored switching to and from repo
+  * Help example consistency
+  * Help text wording
+  * Removed unused XFCE_THEME block from myrlyn-sudo (closes #172)
+
+-------------------------------------------------------------------
 Sun Nov 22 19:42:51 UTC 2026 - Stefan Hundhammer <Stefan.Hundhammer@gmx.de>
 
 - Update to version 1.1.2:
