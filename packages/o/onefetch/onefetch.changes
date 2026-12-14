@@ -1,4 +1,31 @@
 -------------------------------------------------------------------
+Sun Dec 13 21:29:55 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 3.4.0:
+  Breaking Changes:
+  * --no-color-palette is renamed to --no-color-blocks #1946
+  * The License field is now Licenses: use licenses instead of license in
+    --disabled-fields and the config file, and JSON/YAML output has a licenses
+    array instead of a license string #1945
+  * Churn is now computed from a fixed number of recent commits, so it gives
+    the same result on every run.  --churn-pool-size is renamed to
+    --churn-window (100 commits by default), --number-of-file-churns to
+    --churn-files, and the JSON key churn_pool_size to number_of_commits_diffed #1950
+  New Features:
+  * Support repositories that use SHA-256 object hashes #1949
+  * C++ header and module files now count as C++ #1938
+  Bug Fixes:
+  * Show every license that shares the same text, e.g. GPL-3.0-only OR
+    GPL-3.0-or-later instead of only GPL-3.0-only #1943 and #1945
+  * --http-url now converts ssh:// remote URLs #1956
+  * Repository names containing a dot (e.g. foo.bar) are no longer cut short #1957
+  * The branch count no longer miscounts when origin/HEAD is missing or several remotes are set #1958
+  * ASCII art: leading blank rows are trimmed like trailing ones #1959
+  * ASCII art: handle multi-digit color indicators #1961
+  Chores:
+  * MSRV is now Rust 1.95.0, required by gix #1936
+
+-------------------------------------------------------------------
 Mon Nov 23 07:25:59 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 3.3.0:
