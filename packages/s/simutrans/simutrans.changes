@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 13:31:58 UTC 2026 - Guo Yunhe <i@guoyunhe.me>
+
+- Install AppStream metainfo file, which is missing from the
+  upstream release zip
+
+-------------------------------------------------------------------
 Sun Oct 18 09:21:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 125.0.1 (svn r12334):

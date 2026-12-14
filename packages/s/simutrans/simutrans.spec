@@ -26,6 +26,8 @@ URL:            http://sourceforge.net/projects/simutrans/
 Source0:        simutrans-src-125-0-1.zip
 Source1:        config.default
 Source2:        https://www.simutrans.com/images/resources/simutrans-square.svg
+# Missing from the release zip, taken from upstream git tag 125.0.1
+Source3:        com.simutrans.Simutrans.metainfo.xml.in
 # PATCH-FIX-UPSTREAM https://forum.simutrans.com/index.php/topic,11173.0.html
 Patch0:         simutrans-fhs-home-directory.patch
 BuildRequires:  dos2unix
@@ -73,6 +75,11 @@ to simutrans .pak files.
 %autosetup -v -p1 -c -n simutrans
 
 cp %{SOURCE1} .
+# Substitute upstream's build-time placeholders so metadata stays reproducible
+sed -e 's|@ver_major@\.@ver_minor@\.@ver_patch@@nightly_suffix@|%{version}|' \
+    -e 's|@TODAY@|2026-10-05|' \
+    -e 's|@SIMUTRANS_WC_REVISION@|12334|' \
+    %{SOURCE3} > com.simutrans.Simutrans.metainfo.xml
 # files with the wrong line-endings, which give a rpmlint warning:
 #dos2unix simutrans/*.txt
 
@@ -108,8 +115,9 @@ mkdir -vp %{buildroot}%{_datadir}/%{name}/addons
 # Move docs to the correct place
 mkdir -vp %{buildroot}%{_docdir}/%{name}
 mv -v %{buildroot}%{_datadir}/%{name}/*.txt %{buildroot}%{_docdir}/%{name}
-# Install icon and .desktop file
+# Install icon, .desktop file and AppStream metainfo
 install -vDm644 %{SOURCE2} %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/%{name}.svg
+install -vDm644 com.simutrans.Simutrans.metainfo.xml %{buildroot}%{_datadir}/metainfo/com.simutrans.Simutrans.metainfo.xml
 %if 0%{?suse_version}
 install -D -m 0644 src/linux/simutrans.desktop %{buildroot}%{_datadir}/applications/%{name}.desktop
 %fdupes %{buildroot}%{_datadir}/%{name}
@@ -123,6 +131,7 @@ install -D -m 0644 src/linux/simutrans.desktop %{buildroot}%{_datadir}/applicati
 %{_libexecdir}/%{name}/sim
 %{_datadir}/icons/hicolor/scalable/apps/%{name}.svg
 %{_datadir}/applications/%{name}.desktop
+%{_datadir}/metainfo/com.simutrans.Simutrans.metainfo.xml
 
 %files makeobj
 %{_bindir}/makeobj-simutrans
