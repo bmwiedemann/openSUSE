@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 14:34:27 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update vendor.tar to address:
+  * bsc#1294023, CVE-2026-97044: excessive CPU consumption in IDNA
+    processing
+
+-------------------------------------------------------------------
 Mon Dec 07 10:21:28 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - Update to version 3.22.2 (bsc#1293662, GHSA-qjw6-785x-f32h,

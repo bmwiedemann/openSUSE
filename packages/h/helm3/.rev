@@ -368,4 +368,14 @@
   * Merge commit from fork</comment>
     <requestid>1403619</requestid>
   </revision>
+  <revision rev="32" vrev="2">
+    <srcmd5>446900726af56b7d93ce18da4734cada</srcmd5>
+    <version>3.22.2</version>
+    <time>1797282962</time>
+    <user>anag_factory</user>
+    <comment>- update vendor.tar to address:
+  * bsc#1294023, CVE-2026-97044: excessive CPU consumption in IDNA
+    processing</comment>
+    <requestid>1405740</requestid>
+  </revision>
 </revisionlist>
