@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 12 02:37:42 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the exif-tests subpackage with the upstream test scripts and
+  run wrapper. Run %{_libexecdir}/exif-tests/run to test the
+  installed exif tool.
+
+-------------------------------------------------------------------
 Thu Feb 22 07:49:37 UTC 2024 - Michael Vetter <mvetter@suse.com>
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated

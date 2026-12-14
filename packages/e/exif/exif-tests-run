@@ -1,0 +1,72 @@
+#!/bin/sh
+# Run the upstream exif test scripts against the installed exif binary.
+set -u
+
+bindir=@BINDIR@
+testsdir=@TESTSDIR@
+exif="$bindir/exif"
+diffcmd="$bindir/diff"
+
+if [ ! -x "$exif" ]; then
+    echo "exif binary not found: $exif" >&2
+    exit 1
+fi
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cat > "$work/check-vars.sh" <<EOF
+prefix=/usr
+exec_prefix=/usr
+BINDIR=$bindir
+SRCDIR=$testsdir
+TOPSRCDIR=$testsdir
+TOPBLDDIR=$testsdir
+EXIFEXE=$exif
+DIFFEXE=$diffcmd
+EOF
+
+tests="check-add-tags.sh check-create-tags.sh check-help.sh
+check-init-mandatory-tags.sh check-no-seek.sh check-param-validity.sh
+check-required-file.sh check-show-description.sh check-show-tag.sh
+check-tag-description.sh check-thumbnail.sh check-version.sh"
+
+pass=0
+fail=0
+skip=0
+
+for t in $tests; do
+    if [ ! -f "$testsdir/$t" ]; then
+        echo "FAIL $t (missing installed test)"
+        fail=$((fail + 1))
+        continue
+    fi
+    d="$work/${t%.sh}"
+    mkdir "$d" || {
+        echo "FAIL $t (cannot create work directory)"
+        fail=$((fail + 1))
+        continue
+    }
+    cp "$work/check-vars.sh" "$testsdir/$t" "$d/"
+    ( cd "$d" && timeout 120 sh "./$t" ) >"$work/$t.log" 2>&1
+    rc=$?
+    if [ "$rc" -eq 124 ]; then
+        echo "FAIL $t (timed out after 120s)"
+        sed 's/^/  /' "$work/$t.log"
+        fail=$((fail + 1))
+    elif [ "$rc" -ne 0 ]; then
+        echo "FAIL $t (exit code $rc)"
+        sed 's/^/  /' "$work/$t.log"
+        fail=$((fail + 1))
+    elif grep -q 'skipping test' "$work/$t.log"; then
+        reason=$(grep 'skipping test' "$work/$t.log" | head -n 1)
+        echo "skip $t ($reason)"
+        skip=$((skip + 1))
+    else
+        echo "PASS $t"
+        pass=$((pass + 1))
+    fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
