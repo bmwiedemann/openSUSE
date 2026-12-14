@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Sun Dec 13 00:18:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.177.4:
+  * Stop inheriting the source turn's access program for
+    composer predictions: fixes predictions failing after a
+    completed turn when model discovery changed or a different
+    model is used; regression tests for both cases
+- Carry codex-bump-gix-0.90.patch (upstream still at gix 0.89.0):
+  Cargo.lock identical to 0.177.3's, vendor.tar.zst reused
+  unchanged; gix-commitgraph stays 0.42.0 (boo#1290404);
+  licence set unchanged
+
+-------------------------------------------------------------------
+Sat Dec 12 07:19:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.177.3:
+  * GPT-6.3 Astra is the default model, also on Bedrock and
+    Vertex AI, with unsupported options hidden there
+  * Search installed ChatGPT plugins with /plugins; switch
+    conversations, side chats and tasks preserving live state
+  * Vim mode counts and new bindings; OTel export through
+    the managed gateway; review cards in Dot conversations
+  * Approval requests go to you by default; archived-chat
+    search and restore; multi-image paste and transcript pager
+  * Tune reasoning effort and subagent limits; exec --json
+    reports message phases and subagent events
+  * Compaction, hook-argument and sandbox fixes; threads keep
+    streaming replies; Cloud sessions recover after reconnect
+  * Legacy MCP servers connect again; musl baseline kept; many
+    more fixes and improvements
+- Carry codex-bump-gix-0.90.patch (upstream still at gix 0.89.0):
+  re-vendor keeps gix-commitgraph 0.42.0 (boo#1290404); licence
+  set re-derived from the new vendor tree and unchanged
+
+-------------------------------------------------------------------
 Wed Dec  9 05:12:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.175.0:

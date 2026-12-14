@@ -17,7 +17,7 @@
 
 
 Name:           openai-codex
-Version:        0.175.0
+Version:        0.177.4
 Release:        0
 Summary:        OpenAI Codex coding agent for the terminal
 # Legal-Review-Notice: upstream codex is Apache-2.0. Everything after that
@@ -152,6 +152,29 @@ Summary:        OpenAI Codex coding agent for the terminal
 #   tallied, aws-lc-sys itemised separately as before).
 # - Tally Apache-2.0 570, MIT 183, Unicode-3.0 20, MPL-2.0 12, ISC 9,
 #   BSD-3-Clause 12, Zlib 5, 0BSD 2, rest as before: tag unchanged.
+# - gix 0.90.0 carry-forward keeps commitgraph 0.42.0 (boo#1290404).
+# - 0.176.0: 805 third-party crates in the codex-cli closure (804
+#   tallied, aws-lc-sys itemised separately as before).
+# - Upstream moves zip 9.0.5 -> 9.9.0, zstd-sys 2.1.2 -> 2.2.0 and
+#   webrtc 0.20.3 -> 0.21.2; new are emojis 0.9.1 and phf 0.13.1.
+# - Tally (Apache-2.0, else MIT): Apache-2.0 565, MIT 180, Unicode-3.0 21,
+#   MPL-2.0 10, ISC 9, BSD-3-Clause 12, Zlib 5, BSD-2-Clause 2.
+# - Tally continued: 0BSD 2, CC0-1.0 1, CDLA-Permissive-2.0 2,
+#   bzip2-1.0.6 1.
+# - No new obligations: BSD-2-Clause (zstd-sys 2.2.0) and Unicode-3.0
+#   (emojis 0.9.1) are both already carried; tag unchanged.
+# - gix 0.90.0 carry-forward keeps commitgraph 0.42.0 (boo#1290404).
+# - 0.177.4: Cargo.lock byte-identical to 0.177.3's, vendor.tar.zst
+#   reused unchanged; tally and obligations unchanged, tag unchanged.
+# - gix 0.90.0 carry-forward keeps commitgraph 0.42.0 (boo#1290404).
+# - 0.177.3: 817 third-party crates in the closure (816 tallied,
+#   aws-lc-sys itemised as before); set identical to 0.176.0's.
+# - The higher headline corrects the 0.176.0 count, whose tree
+#   parse dropped the 12 git-source lines (now parsed).
+# - Tally (Apache-2.0, else MIT): Apache 572, MIT 185, Unicode 21,
+#   MPL 12, ISC 9, BSD-3 12, Zlib 5, BSD-2 2, 0BSD 2, CC0 1.
+# - Tally continued: CDLA-Permissive-2.0 2, bzip2-1.0.6 1; no new
+#   obligations, tag unchanged.
 # - gix 0.90.0 carry-forward keeps commitgraph 0.42.0 (boo#1290404).
 License:        Apache-2.0 AND MIT AND Unicode-3.0 AND MPL-2.0 AND ISC AND BSD-3-Clause AND Zlib AND BSD-2-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND bzip2-1.0.6 AND 0BSD
 URL:            https://github.com/openai/codex

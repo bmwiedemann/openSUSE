@@ -621,4 +621,12 @@ Fixes the OOM that declined 0.157.0: the 16 GB x86_64 workers are too small for 
     <comment>Update to version 0.175.0</comment>
     <requestid>1404473</requestid>
   </revision>
+  <revision rev="33" vrev="1">
+    <srcmd5>65583a26bec8204e73b9bd7e267ce3a4</srcmd5>
+    <version>0.177.4</version>
+    <time>1797283002</time>
+    <user>anag_factory</user>
+    <comment>Update openai-codex to 0.177.4: composer prediction fix, gix 0.90 carry.</comment>
+    <requestid>1405775</requestid>
+  </revision>
 </revisionlist>
