@@ -27,18 +27,16 @@
 %bcond_without libalternatives
 %{?sle15_python_module_pythons}
 Name:           python-humanfriendly%{psuffix}
-Version:        10.0
+Version:        10.1
 Release:        0
 Summary:        Human friendly input/output for text interfaces using Python
 License:        MIT
 URL:            https://github.com/xolox/python-humanfriendly
 Source:         https://files.pythonhosted.org/packages/source/h/humanfriendly/humanfriendly-%{version}.tar.gz
-# https://github.com/xolox/python-humanfriendly/issues/62
+# PATCH-FIX-UPSTREAM python-humanfriendly-no-mock.patch gh#xolox/python-humanfriendly#62
 Patch0:         python-humanfriendly-no-mock.patch
-# PATCH-FIX-UPSTREAM gh#xolox/python-humanfriendly#65
+# PATCH-FIX-UPSTREAM pytest-7-support.patch gh#xolox/python-humanfriendly#65
 Patch1:         pytest-7-support.patch
-# PATCH-FIX-UPSTREAM gh#xolox/python-humanfriendly#75
-Patch2:         support-python-313.patch
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}

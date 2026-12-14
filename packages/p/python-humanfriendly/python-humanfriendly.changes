@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sat Dec 12 13:53:54 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 10.1:
+  * Use shlex.quote() instead of the deprecated pipes.quote(), for
+    Python 3.13 compatibility
+  * Make AutomaticSpinner.__enter__() return self, so it can be
+    used as a context manager
+  * Drop support-python-313.patch, merged upstream
+
+-------------------------------------------------------------------
 Mon Aug 24 21:14:29 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Use %python_fix_shebang_path instead of fiddling with sed.
@@ -155,7 +165,7 @@ Mon Mar 30 09:38:31 UTC 2020 - Marketa Calabkova <mcalabkova@suse.com>
   * Define ``humanfriendly.text.__all__``.
 
 -------------------------------------------------------------------
-Sat Feb 15 08:48:24 CET 2020 - Matej Cepl <mcepl@suse.com>
+Sat Feb 15 08:48:24 UTC 2020 - Matej Cepl <mcepl@suse.com>
 
 - Update to 6.1:
   - Added a :pypy:`...` role for easy linking to packages on the
@@ -457,4 +467,3 @@ Add humanfriendly.sphinx module
 Mon Jan 25 09:08:00 UTC 2016 - okurz@suse.de
 
 - initial package
-
