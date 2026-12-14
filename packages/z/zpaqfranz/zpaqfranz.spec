@@ -17,7 +17,7 @@
 
 
 Name:           zpaqfranz
-Version:        66.3
+Version:        66.4
 Release:        0
 Summary:        A journaling, incremental, deduplicating archiver
 # Legal-Review-Notice: zpaqfranz is a single-translation-unit program that
@@ -129,7 +129,7 @@ install -Dpm 0644 man/%{name}.1 %{buildroot}%{_mandir}/man1/%{name}.1
 ./zpaqfranz v test.zpaq
 
 %files
-%doc CHANGELOG.md README.md
+%doc CHANGELOG.md README.md PRIVACY.md
 %license LICENSE COPYING
 %{_bindir}/%{name}
 %{_mandir}/man1/%{name}.1%{?ext_man}

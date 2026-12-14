@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sat Dec 12 23:27:09 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 66.4:
+  * cloudgoogle can now use your own Google Cloud project for Drive
+    backups: pass its OAuth client JSON (a Desktop-app client) with
+    the new -googleclient switch; such backups live in a separate
+    My Drive/myzpaqfranz folder
+  * The Google token file is now written to a new file beside the
+    old one and renamed over it, so a failed write leaves the old
+    token as it was instead of destroying it
+  * A token authorized by work google but with no cloudgoogle run
+    after it is now treated as freshly authorized, so the next
+    cloudgoogle asks before uploading everything to the wrong Drive
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list
+- Ship the new upstream PRIVACY.md doc.
+
+-------------------------------------------------------------------
 Fri Dec 11 23:19:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 66.3:

@@ -322,4 +322,12 @@ Built and checked locally on aarch64: autotest OK 16, ERROR 0; rpmlint
     <comment>Update zpaqfranz to 66.3: cloudgoogle Drive backups, work google/sftp, cloudbackup multipart fix.</comment>
     <requestid>1405302</requestid>
   </revision>
+  <revision rev="33" vrev="1">
+    <srcmd5>d5134699f7e5eab80526746692afea60</srcmd5>
+    <version>66.4</version>
+    <time>1797282807</time>
+    <user>anag_factory</user>
+    <comment>Update zpaqfranz to 66.4: own Google Cloud project for Drive backups via -googleclient, atomic token write.</comment>
+    <requestid>1405585</requestid>
+  </revision>
 </revisionlist>
