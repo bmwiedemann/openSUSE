@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 11 10:39:04 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- update to 2.7.2.3:
+  * Fix free() of an input file name that was not allocated: the
+    static "<stdin>" name and the command-line argument are now
+    duplicated before being stored
+- Spec cleanup: drop deprecated Group tags
+
+-------------------------------------------------------------------
 Mon Nov 17 16:53:49 UTC 2025 - Dirk Müller <dmueller@suse.com>
 
 - update to 2.7.2.2:
@@ -35,7 +44,7 @@ Thu Oct 18 16:49:49 UTC 2012 - mrueckert@suse.de
 -  enable building of the shared library
 
 -------------------------------------------------------------------
-Thu Mar 12 14:33:23 CET 2009 - dmueller@suse.de
+Thu Mar 12 13:33:23 UTC 2009 - dmueller@suse.de
 
 - update to 2.7.2:
      * Enabled some CPU-specific predefined macros in compiler-
@@ -72,7 +81,6 @@ Thu Mar 12 14:33:23 CET 2009 - dmueller@suse.de
       struct LINE_COL, MACRO_INF.  Revised many functions.
 
 -------------------------------------------------------------------
-Mon Jun 18 15:32:56 CEST 2007 - dmueller@suse.de
+Mon Jun 18 13:32:56 UTC 2007 - dmueller@suse.de
 
 - Initial package (2.6.4)
-

@@ -17,11 +17,10 @@
 
 
 Name:           mcpp
-Version:        2.7.2.2
+Version:        2.7.2.3
 Release:        0
 Summary:        Matsui's C Preprocessor
 License:        BSD-3-Clause
-Group:          Development/Languages/C and C++
 URL:            https://mcpp.sourceforge.net/
 Source0:        https://github.com/museoa/mcpp/archive/refs/tags/%{version}.tar.gz
 
@@ -33,7 +32,6 @@ C90, C99 and C++98.
 
 %package -n %{_libname}
 Summary:        The shared library of Matsui's C Preprocessor
-Group:          Development/Libraries/C and C++
 
 %description -n %{_libname}
 mcpp is a small and portable C/C++ preprocessor implementing all of
@@ -43,7 +41,6 @@ This package holds the shared libraries of libev.
 
 %package devel
 Summary:        Development files for mcpp
-Group:          Development/Libraries/C and C++
 Requires:       %{_libname} = %{version}
 Requires:       %{name} = %{version}
 

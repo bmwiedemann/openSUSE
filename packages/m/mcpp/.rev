@@ -144,4 +144,12 @@
   * includes mcpp-2.7.2.1.diff mcpp-c99.patch (merged upstream)</comment>
     <requestid>1318288</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>987c581530c768cb497826725d6a5705</srcmd5>
+    <version>2.7.2.3</version>
+    <time>1797282917</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1405670</requestid>
+  </revision>
 </revisionlist>
