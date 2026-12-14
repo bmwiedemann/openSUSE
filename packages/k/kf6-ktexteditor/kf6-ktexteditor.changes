@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:55 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * just do not highlight pure spaces, follow other editors like Codium (kde#529019)
+  * ecm_add_installed_library_check: test headers with Qt strict mode 6.12
+  * Fix qdoc dependencies
+  * ensure we highlight the selected word in all cases (kde#529222)
+  * Add explicit include to public header for compat. with QT_LEAN_HEADERS=2
+  * viewbar: handle Escape ShortcutOverride to close active bar and clear search highlights
+  * Respect user indentation mode when changing highlighting
+  * Port away from deprecated QPair
+  * autotests: add regression test for adjacent template placeholders (kde#430513)
+  * Don't re-add an existing bar widget when showing it (kde#528326)
+  * allow HTML output in doc completion tooltip
+  * Update version to 6.33.0
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:25 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
