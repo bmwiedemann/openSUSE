@@ -283,4 +283,14 @@
   * Support Slowroll</comment>
     <requestid>1332637</requestid>
   </revision>
+  <revision rev="30" vrev="1">
+    <srcmd5>ab5029b763f0f1c2f560122c538af217</srcmd5>
+    <version>1.22</version>
+    <time>1797283021</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.22:
+  * Release version 1.22
+  * os-update.service: fix dep on online network</comment>
+    <requestid>1405790</requestid>
+  </revision>
 </revisionlist>

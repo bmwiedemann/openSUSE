@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 20:00:08 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Update to version 1.22:
+  * Release version 1.22
+  * os-update.service: fix dep on online network
+
+-------------------------------------------------------------------
 Thu Feb 12 08:29:34 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
 
 - Update to version 1.21+git.20260212:
