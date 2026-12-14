@@ -1,4 +1,86 @@
 -------------------------------------------------------------------
+Mon Dec 14 15:29:47 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
+
+- Update to 2.32.0
+  * ABI Changes:
+    - mirplatform ABI bumped to 37
+    - mirserver ABI bumped to 71
+    - miroil ABI bumped to 11
+    - mirplatformgraphics ABI bumped to 26
+  * Enhancements:
+    - [miroil] Support keyboard events via dispatch_input_event()
+      (gh#canonical/mir#5327)
+    - [miroil] Add BasicTextInputHub for compositors that use Input Method
+      Editors themselves (gh#canonical/mir#5437)
+    - Support customizing the appearance of server-side decorations,
+      including colors and metrics (gh#canonical/mir#5377)
+    - SSD: Ellipsize long window titles in the middle
+      (gh#canonical/mir#5394)
+    - Rounded corners are only for restored windows (gh#canonical/mir#5442)
+    - Constrain popup positioners to the application zone
+      (gh#canonical/mir#5385)
+    - [wayland platform] Retry event poll()ing on interrupted syscall
+      (gh#canonical/mir#5375)
+    - Add a software blitter rendering provider and a full implementation of
+      the blitter::Renderer (gh#canonical/mir#5270), (gh#canonical/mir#5339)
+    - [atomic-kms] Implement plan_presentation and build and validate one
+      mixed proposal (gh#canonical/mir#5380), (gh#canonical/mir#5419)
+    - Prefer ptyxis in miral-terminal (gh#canonical/mir#5383)
+    - Add a std::formatter for std::exception (gh#canonical/mir#5346)
+    - Use Rectangle::centre() for rectangle midpoints
+      (gh#canonical/mir#5345)
+  * Bugs fixed:
+    - Fix keyboard LEDs not working once a device's keymap is replaced
+      (gh#canonical/mir#5371)
+    - XdgPositionerStable::ensure_complete(): report error on the right
+      object (gh#canonical/mir#5362)
+    - Revert OutputConfigurationOptions changes to mir_demo_server
+      (gh#canonical/mir#5494)
+  * Documentation:
+    - Update documentation on use of privileged Wayland extensions
+      (gh#canonical/mir#5289)
+    - Update README to highlight Office Hours and provide examples of
+      downstream projects (gh#canonical/mir#5381)
+- Updates from 2.30.0 -> 2.31.0
+  * ABI Changes:
+    - mircommon ABI bumped to 14
+    - mirplatform ABI bumped to 36
+    - mirserver ABI bumped to 70
+    - mirplatformgraphics ABI bumped to 25
+  * Enhancements:
+    - Freely positioned magnifier support: the magnifier can be positioned
+      independently of the pointer, with on-screen controls to move, resize
+      and zoom it with a pointer or one touch contact. Select the behavior
+      with miral::Magnifier::set_behavior() or the {magnifier, behavior}
+      live configuration option (gh#canonical/mir#5135),
+      (gh#canonical/mir#5207)
+    - [miral] Add OutputConfiguration strategies for customizing output
+      settings before they are applied and observing the configuration
+      afterward (gh#canonical/mir#5224)
+    - [Wayland] Add experimental support for ext_foreign_buffer_v1
+      (gh#canonical/mir#5203), (gh#canonical/mir#5274)
+    - [Wayland] The unstable xdg-decoration protocol is now version 2
+      (gh#canonical/mir#5239)
+    - [Wayland] The experimental mir_shell_v1 protocol is now version 2,
+      allowing clients to transition a managed surface between archetypes
+      when the compositor permits it (gh#canonical/mir#5343)
+    - The output configuration API now confirms when a changed
+      configuration has been applied (gh#canonical/mir#5259),
+      (gh#canonical/mir#5321)
+    - DisplayInfo exposes the physical address read from an output's EDID
+      (gh#canonical/mir#5291)
+    - Touch input accounts for output transformations and scaling
+      (gh#canonical/mir#5292)
+    - Support libinput's circular scrolling mode for touchpads
+      (gh#canonical/mir#5246)
+    - [miral] Application authorization policies can inspect client
+      AppArmor, Snap and Flatpak metadata to restrict access to Wayland
+      extensions (gh#canonical/mir#5209)
+  * Bugs fixed:
+    - Input triggers no longer aggressively filter key bindings
+      (gh#canonical/mir#5249)
+
+-------------------------------------------------------------------
 Wed Oct  7 14:50:00 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
 
 - Update to 2.30.0

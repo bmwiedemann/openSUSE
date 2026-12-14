@@ -25,18 +25,18 @@
 %bcond_with run_tests
 
 # Set globals for easier future maintenance
-%global commonlibsover 13
+%global commonlibsover 14
 %global mircoresover 3
-%global mirplatformsover 35
-%global lomirisover 10
+%global mirplatformsover 37
+%global lomirisover 11
 %global miralsover 8
-%global mirserversover 69
+%global mirserversover 71
 %global mirwaylandsover 7
-%global mirserverplatformsover 24
+%global mirserverplatformsover 26
 %global mirevdevsover 11
 
 Name:           mir
-Version:        2.30.0
+Version:        2.32.0
 Release:        0
 Summary:        Libraries for building Wayland shells
 License:        (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)
@@ -311,6 +311,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/miral-shell.desktop
 %{_libdir}/mir/server-platform/renderer-egl-generic.so.%{mirserverplatformsover}
 %{_libdir}/mir/server-platform/server-virtual.so.%{mirserverplatformsover}
 %{_libdir}/mir/server-platform/server-x11.so.%{mirserverplatformsover}
+%{_libdir}/mir/server-platform/renderer-software-blitter.so.%{mirserverplatformsover}
 
 %files -n libmirevdev%{mirevdevsover}
 %license COPYING.GPL*
