@@ -1,4 +1,60 @@
 -------------------------------------------------------------------
+Sat Dec 12 09:01:19 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.41.0:
+  * Upgrade notes
+    - Trusting a mirror now requires its full name
+      pack compares a builder against the trusted list including
+      its registry. Previously the comparison dropped the registry,
+      so any registry serving a matching repository path was
+      treated as trusted. If you build from a mirror of a known
+      builder, name it in full:
+
+        pack config trusted-builders add mirror.corp.io/paketobuildpacks/builder-jammy-base
+
+      Trusting a builder places registry credentials on its build
+      image, which is why the match is now scoped to the registry
+      you named.
+    - Default lifecycle version is now 0.21.31
+      Builders created without an explicit lifecycle version get
+      0.21.31 (previously 0.21.0).
+    - docker/docker is gone
+      pack no longer depends on github.com/docker/docker. Consumers
+      importing pack as a library no longer pull the Docker daemon
+      package transitively.
+    - Go 1.27.5 required to build
+      The module's go directive is now 1.27.5. This does not affect
+      the released binaries, but any module importing pack must
+      build with Go 1.27.5 or newer.
+  * Features
+    - deps: bump the lifecycle library to v0.21.29 and drop
+      docker/docker (#2745)
+    - Write warnings to stderr in quiet mode (#2734)
+    - Complete the docker/docker removal: correct provenance, drift
+      detection and tests for the vendored volume parser (#2667)
+    - Consolidate trust logic into IsTrustedBuilder (#2573)
+    - Separate TrustedBuilders from SuggestedBuilders (#2575)
+  * Bugs
+    - fix: compare repository names when checking the default
+      builder in pack build (#2736)
+  * Dependencies
+    - build(deps): bump Go to 1.27.5 and golang.org/x security deps
+      (#2784)
+    - build(deps): bump the go-dependencies group with 2 updates
+      (#2781)
+    - deps: bump lifecycle to v0.21.31 (#2780)
+    - build(deps): bump github.com/docker/cli (#2769)
+    - build(deps): bump github.com/hectane/go-acl from
+      0.0.0-20190604041725-da78bae5fc95 to 1.0.0 (#2646)
+    - build(deps): upgrade go-github dependency to v89 (#2661)
+    - build(deps): bump the go-dependencies group with 3 updates
+      (#2750)
+    - build(deps): bump the go-dependencies group across 1
+      directory with 8 updates (#2746)
+    - deps: bump the lifecycle library to v0.21.29 and drop
+      docker/docker (#2745)
+
+-------------------------------------------------------------------
 Sun Nov 15 09:04:31 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.40.11:
