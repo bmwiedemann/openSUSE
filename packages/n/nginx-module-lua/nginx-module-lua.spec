@@ -1,7 +1,7 @@
 #
 # spec file for package nginx-module-lua
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -19,13 +19,13 @@
 %define project_name lua-nginx-module
 %define so_name ngx_http_lua_module.so
 Name:           nginx-module-lua
-Version:        0.10.29
+Version:        0.10.31
 Release:        0
 Summary:        Embed the power of Lua into Nginx HTTP Servers
 License:        BSD-2-Clause
 Group:          Productivity/Networking/Web/Proxy
-URL:            https://github.com/openresty/%{project_name}
-Source0:        https://github.com/openresty/%{project_name}/archive/refs/tags/v%{version}.tar.gz#/%{project_name}-%{version}.tar.gz
+URL:            https://github.com/openresty/lua-nginx-module
+Source0:        %{URL}/archive/refs/tags/v%{version}.tar.gz#/%{project_name}-%{version}.tar.gz
 BuildRequires:  lua-macros
 BuildRequires:  nginx-source
 BuildRequires:  pkgconfig

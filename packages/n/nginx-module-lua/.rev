@@ -36,4 +36,12 @@ https://build.opensuse.org/request/show/1221483</comment>
   * https://github.com/openresty/lua-nginx-module/compare/v0.10.28...v0.10.29</comment>
     <requestid>1315578</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>5c4b25f7fdaed7d262b27a0c8dc9683d</srcmd5>
+    <version>0.10.31</version>
+    <time>1797283051</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1405809</requestid>
+  </revision>
 </revisionlist>
