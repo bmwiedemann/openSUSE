@@ -1,7 +1,7 @@
 #
 # spec file for package libquvi-scripts
 #
-# Copyright (c) 2021 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -28,6 +28,7 @@ Source:         http://downloads.sourceforge.net/project/quvi/0.9/libquvi-script
 BuildRequires:  pkgconfig
 Requires:       (lua53-luasocket if liblua5_3-5)
 Requires:       (lua54-luasocket if liblua5_4-5)
+Requires:       (lua55-luasocket if liblua5_5-5)
 
 %description
 libquvi-scripts contains the embedded lua scripts that libquvi uses for
