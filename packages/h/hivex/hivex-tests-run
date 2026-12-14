@@ -1,0 +1,79 @@
+#!/bin/sh
+# Run the installed hivex upstream tests.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT INT TERM
+
+# The tests write into images/minimal, so work on a private copy of the
+# installed tree.
+root=$tmp/hivex-tests
+cp -a "$here" "$root" || exit 1
+
+export LC_ALL=C.UTF-8
+pass=0
+fail=0
+skip=0
+
+# The C tests open ../images relative to their working directory.
+for t in test-just-header test-visit; do
+	if [ ! -x "$root/bin/$t" ]; then
+		fail=$((fail + 1))
+		echo "FAIL $t (not installed)"
+		continue
+	fi
+	( cd "$root/bin" && ./"$t" ) >"$tmp/$t.log" 2>&1
+	rc=$?
+	if [ "$rc" -eq 0 ]; then
+		pass=$((pass + 1))
+	else
+		fail=$((fail + 1))
+		echo "FAIL $t"
+		sed 's/^/    /' "$tmp/$t.log" >&2
+	fi
+done
+
+# The Perl tests read srcdir and open ../images from there. Give the pod
+# tests a lib/ tree so they inspect the installed modules.
+export srcdir=$root/perl
+perlmod=$(perl -MWin::Hivex -e 'print $INC{"Win/Hivex.pm"}' 2>/dev/null || true)
+if [ -n "$perlmod" ]; then
+	mkdir -p "$root/perl/lib"
+	cp -a "$(dirname "$perlmod")" "$root/perl/lib/" 2>/dev/null || true
+fi
+for t in "$root"/perl/t/*.t; do
+	[ -e "$t" ] || continue
+	b=$(basename "$t")
+	( cd "$root/perl" && perl "t/$b" ) >"$tmp/perl-$b.log" 2>&1
+	rc=$?
+	if [ "$rc" -ne 0 ]; then
+		fail=$((fail + 1))
+		echo "FAIL perl/$b"
+		sed 's/^/    /' "$tmp/perl-$b.log" >&2
+	elif grep -qE '^(1\.\.0.*SKIP|.*# SKIP)' "$tmp/perl-$b.log"; then
+		skip=$((skip + 1))
+		echo "skip perl/$b (skipped by the test)"
+	else
+		pass=$((pass + 1))
+	fi
+done
+
+# The Python tests read srcdir the same way.
+export srcdir=$root/python
+for t in "$root"/python/t/*.py; do
+	[ -e "$t" ] || continue
+	b=$(basename "$t")
+	( cd "$root/python" && python3 "t/$b" ) >"$tmp/py-$b.log" 2>&1
+	rc=$?
+	if [ "$rc" -ne 0 ]; then
+		fail=$((fail + 1))
+		echo "FAIL python/$b"
+		sed 's/^/    /' "$tmp/py-$b.log" >&2
+	else
+		pass=$((pass + 1))
+	fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Mon Dec 14 08:43:23 MST 2026 - carnold@suse.com
+
+- Update hivex to version 1.3.26
+  * generator: Fix OCaml, Python, Ruby bindings for hivex_open_memory
+  * fuzzing: Check the callbacks made by hivex_visit
+  * fuzzing: When visiting tree, skip bad nodes
+  * lib/visit.c: Check return from hivex_value_value
+  * generator: ruby: Use TypedData API
+  * generator: Fix OCaml, Python, Ruby bindings for hivex_open_memory
+
+-------------------------------------------------------------------
+Thu Dec 10 17:15:52 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the hivex-tests subpackage with the upstream test suite.
+  Run /usr/libexec/hivex-tests/run to test the installed library
+  and the Perl and Python bindings.
+
+-------------------------------------------------------------------
 Mon Nov 30 13:11:43 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Run the upstream test suite in %check (make check): the C tests,

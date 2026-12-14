@@ -21,7 +21,7 @@
 %bcond_without python_bindings
 %bcond_without ocaml_bindings
 Name:           hivex
-Version:        1.3.25
+Version:        1.3.26
 Release:        0
 Summary:        Windows "Registry Hive" extraction library
 License:        GPL-2.0-only AND LGPL-2.1-only
@@ -31,6 +31,7 @@ Source:         http://libguestfs.org/download/hivex/%{name}-%{version}.tar.gz
 Source2:        http://libguestfs.org/download/hivex/%{name}-%{version}.tar.gz.sig
 Source3:        %{name}.keyring
 Source4:        %{name}.rpmlintrc
+Source5:        hivex-tests-run
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  gcc
@@ -47,6 +48,23 @@ Requires:       perl(Win::Hivex::Regedit)
 Hivex is a library for extracting the contents of Windows "Registry
 Hive" files. It is designed to be secure against buggy or malicious
 registry files.
+
+%package tests
+Summary:        Upstream testsuite for hivex
+Requires:       coreutils
+Requires:       grep
+Requires:       perl-Win-Hivex = %{version}-%{release}
+Requires:       python3-hivex = %{version}-%{release}
+Requires:       sed
+Requires:       perl(IO::Stringy)
+Requires:       perl(Test::More)
+Requires:       perl(Test::Pod) >= 1.00
+Requires:       perl(Test::Pod::Coverage) >= 1.00
+
+%description tests
+The upstream testsuite for hivex, covering the C library and the Perl
+and Python bindings. Run %{_libexecdir}/hivex-tests/run to execute the
+installed tests.
 
 %package devel
 Summary:        Development files for hivex
@@ -134,6 +152,9 @@ fi
 %make_build \
 	LD_RUN_PATH= \
 	INSTALLDIRS=vendor
+# Build the test programs the tests subpackage ships, without running
+# the suite here. The check section still runs it.
+%make_build -C tests CFLAGS="%{optflags} -g -g0" test-just-header test-visit
 
 %install
 %make_install INSTALLDIRS=vendor
@@ -149,6 +170,23 @@ mv t %{name}.files
 rm -f %{buildroot}/%{_libdir}/*.{l,}a
 touch %{name}.lang
 %find_lang %{name}
+
+testsdir=%{buildroot}%{_libexecdir}/hivex-tests
+# Fail loudly if upstream drops or renames a test instead of shipping
+# a smaller suite.
+perl_tests=$(ls perl/t/*.t | wc -l)
+[ "$perl_tests" -eq 13 ] || { echo "expected 13 Perl tests, found $perl_tests" >&2; exit 1; }
+python_tests=$(ls python/t/*.py | wc -l)
+[ "$python_tests" -eq 8 ] || { echo "expected 8 Python tests, found $python_tests" >&2; exit 1; }
+install -d $testsdir/bin $testsdir/images $testsdir/perl/t $testsdir/python/t
+for p in test-just-header test-visit; do
+	install -m 0755 tests/.libs/$p $testsdir/bin/$p
+	strip --strip-unneeded $testsdir/bin/$p
+done
+install -m 0644 images/minimal images/large images/rlenvalue_test_hive images/special $testsdir/images/
+install -m 0644 perl/t/*.t $testsdir/perl/t/
+install -m 0644 python/t/*.py $testsdir/python/t/
+install -m 0755 %{SOURCE5} $testsdir/run
 
 %check
 # The perl and python test scripts each run as a single automake test.
@@ -170,6 +208,10 @@ cat perl/run-perl-tests.log python/run-python-tests.log
 %{_libdir}/pkgconfig/*
 %{_includedir}/*
 %{_libdir}/*.so
+
+%files tests
+%license LICENSE
+%{_libexecdir}/hivex-tests
 
 %files -n libhivex0
 %license LICENSE
