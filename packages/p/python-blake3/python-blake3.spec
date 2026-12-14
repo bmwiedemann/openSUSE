@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-blake3
-Version:        1.0.11
+Version:        1.0.12
 Release:        0
 Summary:        Python bindings for the BLAKE3 cryptographic hash function
 License:        Apache-2.0 OR CC0-1.0
