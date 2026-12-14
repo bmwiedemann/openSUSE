@@ -1,7 +1,7 @@
 #
 # spec file for package xf86-input-synaptics
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           xf86-input-synaptics
-Version:        1.10.0
+Version:        1.10.1
 Release:        0
 Summary:        Synaptics touchpad input driver for the Xorg X server
 License:        MIT
@@ -32,6 +32,7 @@ Patch5:         n_xf86-input-synaptics-default-tap.diff
 BuildRequires:  autoconf >= 2.60
 BuildRequires:  automake
 BuildRequires:  libtool
+BuildRequires:  meson
 BuildRequires:  pkg-config
 BuildRequires:  pkgconfig(inputproto)
 BuildRequires:  pkgconfig(libevdev) >= 1.0.99.1
@@ -74,14 +75,11 @@ become available.
 %autosetup -p1
 
 %build
-autoreconf -fiv
-%configure \
-  --with-xorg-conf-dir=%{_datadir}/X11/xorg.conf.d/
-make %{?_smp_mflags} V=1
+%meson -Dxorg-conf-dir=%{_datadir}/X11/xorg.conf.d/
+%meson_build
 
 %install
-%make_install
-find %{buildroot}%{_libdir} -name '*.la' -type f -delete -print
+%meson_install
 
 %post
 # re-plug the input devices

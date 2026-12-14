@@ -407,4 +407,13 @@
     versions earlier than 2.6.31 (Sept. 2009).</comment>
     <requestid>1235080</requestid>
   </revision>
+  <revision rev="36" vrev="1">
+    <srcmd5>51efd7c351af621e5f83644d10cab4b8</srcmd5>
+    <version>1.10.1</version>
+    <time>1797282967</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.10.1
+- switched to meson</comment>
+    <requestid>1405730</requestid>
+  </revision>
 </revisionlist>
