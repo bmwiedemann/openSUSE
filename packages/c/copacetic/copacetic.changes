@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Mon Dec 14 05:45:05 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.15.1:
+  * Security
+    - Built with Go 1.26.12 (previously 1.25.13), fixing standard
+      library vulnerabilities including GO-2026-6809 (crypto/x509)
+      and GO-2026-7037, GO-2026-7039, GO-2026-7049, GO-2026-7051,
+      GO-2026-7052 (net/http, mime/multipart).
+    - Updated dependencies with known vulnerabilities, including
+      golang.org/x/net v0.64.0, golang.org/x/crypto v0.60.0, gRPC
+      v1.83.2, containerd v2.3.7, Trivy v0.72.0, and OpenTelemetry
+      v1.47.0.
+  * Fixes
+    - Patching Debian-based Distroless images now succeeds when an
+      update runs Debconf (for example, tzdata). Copa supplies
+      temporary Debconf state and removes it before export (#1716).
+  * Behavior changes
+    - For Distroless images that ship their own Debconf
+      configuration, Copa now validates it before patching and
+      rejects Root: overrides, ${...} substitutions, and paths
+      outside the image or under /var/lib/dpkg.
+    - Go 1.26 rejects unbracketed IPv6 hosts in URLs. Use --addr
+      tcp://[::1]:1234 instead of tcp://::1:1234.
+  * Changelog
+    - 8853d84 fix: [release-0.15] update Go to 1.26.12 and bump
+      vulnerable dependencies (#1868)
+
+-------------------------------------------------------------------
 Sun Sep 20 05:59:59 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.15.0:
