@@ -39,4 +39,12 @@
     <comment>Update anomaly-hex to 3.8.0: CAM++ speaker diarization lab, Paste Last graduation, meetings/dictation labs</comment>
     <requestid>1405065</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>6a452191aae759724611bcd07bbcc096</srcmd5>
+    <version>3.8.1</version>
+    <time>1797282883</time>
+    <user>anag_factory</user>
+    <comment>Update anomaly-hex to 3.8.1: Agent setup sheet refresh, Windows updater relaunch fix</comment>
+    <requestid>1405634</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 12 23:32:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.8.1:
+  * Agent setup sheet refresh: OpenCode first, logo tiles,
+    one-click Install all / Update all, modal height fix.
+  * Windows updater relaunch fix; Linux carries same Labs/API
+    with no packaging change.
+- Re-vendor for 3.8.1 (dependency set unchanged);
+  re-applied wasm strip, patch applies with offset.
+
+-------------------------------------------------------------------
 Thu Dec 10 23:35:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.8.0:
