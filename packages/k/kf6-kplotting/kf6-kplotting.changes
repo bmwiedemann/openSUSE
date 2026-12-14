@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:52 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * ecm_add_installed_library_check: test headers with Qt strict mode 6.12
+  * Update version to 6.33.0
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:23 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
