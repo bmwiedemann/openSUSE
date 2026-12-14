@@ -1,7 +1,7 @@
 #
 # spec file for package aranym
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,27 +17,24 @@
 
 
 Name:           aranym
-Version:        1.1.0
+Version:        2.1.0
 Release:        0
 Summary:        Atari Running on Any Machine
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 Group:          System/Emulators/Other
 URL:            http://aranym.github.io/
-Source:         https://downloads.sourceforge.net/aranym/%{name}_%{version}.orig.tar.gz#/%{name}-%{version}.tar.gz
+Source:         https://github.com/aranym/aranym/releases/download/ARANYM_2_1_0/aranym-%{version}.tar.gz
 Source1:        https://downloads.sourceforge.net/aranym/afros812.zip
-Patch0:         pow10.patch
-Patch1:         lto.patch
-Patch2:         includes.patch
-Patch3:         configure.patch
+Patch1:         aratapif.patch
 BuildRequires:  automake
 BuildRequires:  gcc-c++
 BuildRequires:  mpfr-devel
 BuildRequires:  unzip
 BuildRequires:  update-desktop-files
-BuildRequires:  pkgconfig(SDL_image)
+BuildRequires:  pkgconfig(SDL2_image)
 BuildRequires:  pkgconfig(glu)
 BuildRequires:  pkgconfig(libusb-1.0)
-BuildRequires:  pkgconfig(sdl)
+BuildRequires:  pkgconfig(sdl2)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(zlib)
 Requires(post): permissions
@@ -72,8 +69,6 @@ Features:
 
 %prep
 %autosetup -p1 -a1
-# Don't remove -g from CFLAGS
-sed -i -e 's,/-g,/-:,' configure.ac configure
 
 %build
 %define common_opts --docdir=%{_docdir}/%{name} --enable-addressing=direct --enable-usbhost

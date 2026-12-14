@@ -388,4 +388,41 @@
     <comment>- Drop OSMesa support (forwarded request 1279929 from AndreasSchwab)</comment>
     <requestid>1279930</requestid>
   </revision>
+  <revision rev="49" vrev="1">
+    <srcmd5>ac57432373564cdf479726d817516a27</srcmd5>
+    <version>2.1.0</version>
+    <time>1797283039</time>
+    <user>anag_factory</user>
+    <comment>- aratapif.patch: fix build for x86-32
+
+- Update to 2.1.0
+  Notable changes:
+  ----------------
+  * new experimental JIT compiler for 64-bit ARM (AArch64) hosts, based on
+    Amiberry's, with FPU support: aranym-jit on Linux aarch64 (Raspberry Pi
+    and others) and ARAnyM-JIT.app on macOS for Apple Silicon. On AArch64,
+    configure --enable-jit-compiler builds it by default
+    (--disable-arm64-jit leaves it out)
+  * macOS: the config, NVRAM and keymap files are named config, nvram and
+    keymap again, as up to 1.1.0. ARAnyM 2.0.0 for macOS used
+    org.aranym.amcfg, org.aranym.nvram and org.aranym.keymap instead, so it
+    ignored existing settings; rename those files back if you changed the
+    settings with 2.0.0. Also only Ctrl acts as the Atari Control key
+    again, not Cmd as well
+  * the source tarball builds again: src/bootos_elf.h was missing from
+    2.0.0 (#127)
+  CPU and FPU:
+  ------------
+  * the M bit in SR is kept on exceptions other than interrupts, and
+    vectored (MFP, SCC) interrupts build the throwaway frame when M is set,
+    as on the 68020 and later
+  * FCMP of two equal infinities compares equal (JIT and interpreter)
+  * FCMP no longer sets the infinity bit in the FPSR when an operand is
+    infinite or the comparison overflows
+  * FINT, FINTRZ and FMOVE to an integer set the inexact flags (INEX2 and
+    the accrued INEX) when rounding changes the value
+  * the FPSR exception status byte is cleared at the start of every FPU
+    instruction, and FCMP and FTST keep the accrued exception byte and the (forwarded request 1405796 from AndreasSchwab)</comment>
+    <requestid>1405797</requestid>
+  </revision>
 </revisionlist>

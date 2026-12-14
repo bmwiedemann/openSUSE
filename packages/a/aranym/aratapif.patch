@@ -1,0 +1,46 @@
+From 657080fe5c983e6e5e7d5054f08350bdd76a8da7 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Petr=20Stehl=C3=ADk?= <petr@pstehlik.cz>
+Date: Sun, 13 Dec 2026 15:55:29 +0100
+Subject: [PATCH] aratapif: use the glibc wrapper only with --enable-old-glibc
+
+It was included unconditionally. Also don't bind dn_expand to two
+different versions on i386, which broke the assembly there.
+
+Fixes #130
+---
+ src/Unix/aratapif.c          | 4 +++-
+ src/include/linux/libcwrap.h | 2 ++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/src/Unix/aratapif.c b/src/Unix/aratapif.c
+index cb0be79d..8eac4230 100644
+--- a/src/Unix/aratapif.c
++++ b/src/Unix/aratapif.c
+@@ -32,7 +32,9 @@
+  *          20010404 - Arnaldo Carvalho de Melo, use setlocale
+  */
+ 
+-#include "linux/libcwrap.h"
++#ifdef HAVE_CONFIG_H
++#include "config.h" /* includes linux/libcwrap.h if configured with --enable-old-glibc */
++#endif
+ #include <sys/types.h>
+ #include <sys/socket.h>
+ #include <sys/ioctl.h>
+diff --git a/src/include/linux/libcwrap.h b/src/include/linux/libcwrap.h
+index 7d2999a1..4b174533 100644
+--- a/src/include/linux/libcwrap.h
++++ b/src/include/linux/libcwrap.h
+@@ -1156,7 +1156,9 @@ SYMVER(ddivl, GLIBC_DONT_USE_THIS_VERSION_2.28)
+ SYMVER(dfmal, GLIBC_DONT_USE_THIS_VERSION_2.35)
+ SYMVER(dmull, GLIBC_DONT_USE_THIS_VERSION_2.28)
+ SYMVER(dn_comp, GLIBC_DONT_USE_THIS_VERSION_2.34)
++#if !defined(__i386__) /* already bound to GLIBC_2.0 above */
+ SYMVER(dn_expand, GLIBC_DONT_USE_THIS_VERSION_2.34)
++#endif
+ SYMVER(dn_skipname, GLIBC_DONT_USE_THIS_VERSION_2.34)
+ SYMVER(dsqrtl, GLIBC_DONT_USE_THIS_VERSION_2.35)
+ SYMVER(dsubl, GLIBC_DONT_USE_THIS_VERSION_2.28)
+-- 
+2.56.1
+
