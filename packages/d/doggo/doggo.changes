@@ -1,4 +1,42 @@
 -------------------------------------------------------------------
+Mon Dec 14 05:44:54 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.5.0:
+  * New Features
+    - 61e7ffc: feat(globalping): show failure source for failed and
+      offline probes (#273)
+    - 1349496: feat(release): build Windows ARM64 binaries
+  * Bug fixes
+    - cecf703: fix(cli): reject invalid --ecs values instead of
+      ignoring them (#274)
+    - aad2424: fix(deps): update Go and libraries for security
+      fixes
+    - 2f52ce3: fix(doq): wait for the response when no timeout is
+      set (#276)
+    - 2e7975a: fix(globalping): preserve selected resolvers and
+      reject unsupported transports (#270)
+    - 33bffac: fix(resolvers): bound and cancel DNSCrypt exchanges
+    - b33bb8f: fix(resolvers): handle invalid socket write counts
+    - 39a42c9: fix(resolvers): retry truncated DNSCrypt responses
+      over TCP
+    - 021b334: fix(resolvers): set the response status on answers
+    - 6a14132: fix(resolvers): show the EDNS cookie as hex once,
+      not hex of hex (#275)
+    - e98316b: fix(web): preserve explicit rd:false in lookup
+      requests (#272)
+  * Others
+    - 5924254: Fix JSON documentation: "queries" should be
+      "questions"
+    - 115bc00: Merge pull request #263 from
+      mr-karan/fix/dnscrypt-tcp-fallback
+    - 4a00a19: Merge pull request #264 from
+      dekkers/fix-json-documentation
+    - 7f31814: Merge pull request #265 from
+      spicysharkco/fix/answer-status
+    - 3ca45fa: chore(release): prepare v1.5.0
+    - c44c953: style(resolvers): gofmt common_test.go
+
+-------------------------------------------------------------------
 Fri Oct 23 10:58:42 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.4.2:

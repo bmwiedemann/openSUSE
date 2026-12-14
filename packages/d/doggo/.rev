@@ -123,4 +123,12 @@
     <comment>Update to 1.4.2 (forwarded request 1392877 from ojkastl_buildservice)</comment>
     <requestid>1393046</requestid>
   </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>d5f3625114dbea9b92850896eab8ca4d</srcmd5>
+    <version>1.5.0</version>
+    <time>1797283192</time>
+    <user>anag_factory</user>
+    <comment>update to 1.5.0 (forwarded request 1405839 from ojkastl_buildservice)</comment>
+    <requestid>1405853</requestid>
+  </revision>
 </revisionlist>
