@@ -1,4 +1,69 @@
 -------------------------------------------------------------------
+Sun Dec 13 14:55:29 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 1.4.0 (bsc#1287918,
+  CVE-2026-115905,CVE-2026-115906,CVE-2026-115907,CVE-2026-115908,
+  CVE-2026-115909):
+  * Require uv >= 0.13.2 for uv/PEP 723 script integrations.
+  * Rename unused-awaitable to unused-coroutine.
+  * Revert Typeshed stubs to unified datetime type.
+  * Infer await return types for unannotated async def.
+  * Infer pytest.importorskip() return modules.
+  * Check Django ForeignKey/OneToOneField assignments against
+    field types.
+  * Restore public APIs in ty_python_semantic Rust crate.
+  * Add pydantic-discarded-extra-argument diagnostic.
+  * Improve LSP auto-import and symbol search performance.
+- update to 1.3.0:
+  * Migrate Django model inference to django-stubs >= 6.1.3
+    (replaces django-types).
+  * Add @pytest_asyncio.fixture navigation support.
+  * Update Typeshed stubs.
+  * Faster enum comparisons and large union narrowing.
+- update to 1.2.0:
+  * Support parallel type inference across independent scopes
+    within large files.
+  * Resolve auto() in tuple-valued enums (Python 3.11+).
+  * Tagged union narrowing through nested type aliases.
+  * Reduce memory and stack footprint on deeply nested
+    expressions.
+- update to 1.1.0:
+  * Check model instance pk write-types.
+  * Add Django autocompletions for generated and inherited
+    attributes.
+  * Provide safe autofixes for mismatched-*-name diagnostics.
+  * Improve notebook-cell-scoped references and outlines.
+- update to 1.0.0:
+  * First stable release recommended for production.
+  * Passes 95% of Python typing conformance suite.
+  * Adopt semantic versioning policy.
+  * Introduce new generics solver and unannotated return-type
+    inference.
+  * Built-in support for Pydantic, Django, attrs, and pytest.
+  * Support PEP 723 scripts via uv.
+  * Introduce --fix and --add-ignore workflows.
+- update to 0.0.115:
+  * Support attrs converter input types in generated
+    constructors.
+  * Preserve Never fields in dataclass __init__ and
+    __replace__.
+- update to 0.0.112:
+  * Add attrs @field_name.converter support and recognize
+    __attrs_attrs__.
+- update to 0.0.110:
+  * Add project-manager.project = "uv" preview setting.
+  * Support attrs __attrs_init__ and list equality narrowing.
+- update to 0.0.109:
+  * attrs field alias handling (_id -> id).
+  * Improve enum auto() inference.
+- update to 0.0.108:
+  * Split mismatched-type-name into 8 separate rules.
+  * Rename uv-metadata diagnostic to project-manager.
+  * Engine optimizations across beta releases for union
+    simplification, generic constraint solving, overload
+    resolution, memory usage, and LSP responsiveness.
+
+-------------------------------------------------------------------
 Tue Oct 27 11:47:38 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.0.92:

@@ -150,4 +150,41 @@
     types</comment>
     <requestid>1393068</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>43d555dbb46db6d5ba432ce7321bfb2a</srcmd5>
+    <version>1.4.0</version>
+    <time>1797282981</time>
+    <user>anag_factory</user>
+    <comment>- update to 1.4.0 (bsc#1287918,
+  CVE-2026-115905,CVE-2026-115906,CVE-2026-115907,CVE-2026-115908,
+  CVE-2026-115909):
+  * Require uv &gt;= 0.13.2 for uv/PEP 723 script integrations.
+  * Rename unused-awaitable to unused-coroutine.
+  * Revert Typeshed stubs to unified datetime type.
+  * Infer await return types for unannotated async def.
+  * Infer pytest.importorskip() return modules.
+  * Check Django ForeignKey/OneToOneField assignments against
+    field types.
+  * Restore public APIs in ty_python_semantic Rust crate.
+  * Add pydantic-discarded-extra-argument diagnostic.
+  * Improve LSP auto-import and symbol search performance.
+- update to 1.3.0:
+  * Migrate Django model inference to django-stubs &gt;= 6.1.3
+    (replaces django-types).
+  * Add @pytest_asyncio.fixture navigation support.
+  * Update Typeshed stubs.
+  * Faster enum comparisons and large union narrowing.
+- update to 1.2.0:
+  * Support parallel type inference across independent scopes
+    within large files.
+  * Resolve auto() in tuple-valued enums (Python 3.11+).
+  * Tagged union narrowing through nested type aliases.
+  * Reduce memory and stack footprint on deeply nested
+    expressions.
+- update to 1.1.0:
+  * Check model instance pk write-types.
+  * Add Django autocompletions for generated and inherited
+    attributes.</comment>
+    <requestid>1405746</requestid>
+  </revision>
 </revisionlist>

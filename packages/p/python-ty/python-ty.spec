@@ -19,7 +19,7 @@
 %bcond_without libalternatives
 %{?sle15_python_module_pythons}
 Name:           python-ty
-Version:        0.0.92
+Version:        1.4.0
 Release:        0
 Summary:        An extremely fast Python type checker and language server, written in Rust
 License:        MIT
@@ -28,16 +28,16 @@ Source:         https://files.pythonhosted.org/packages/source/t/ty/ty-%{version
 Source1:        vendor.tar.zst
 BuildRequires:  %{python_module maturin}
 BuildRequires:  %{python_module pip}
+BuildRequires:  alts
 BuildRequires:  cargo-packaging
+BuildRequires:  fdupes
+BuildRequires:  python-rpm-macros
+Requires:       alts
+Provides:       ty = %{version}-%{release}
 %if 0%{?suse_version} < 1699
 BuildRequires:  cargo >= 1.90
 BuildRequires:  rust >= 1.90
 %endif
-BuildRequires:  fdupes
-BuildRequires:  python-rpm-macros
-Provides:       ty = %{version}-%{release}
-Requires:       alts
-BuildRequires:  alts
 %python_subpackages
 
 %description
@@ -45,10 +45,6 @@ An extremely fast Python type checker and language server, written in Rust.
 
 %prep
 %autosetup -a1 -p1 -n ty-%{version}
-# Set consistent mtime for all files to fix python-bytecode-inconsistent-mtime
-find . -type f -exec touch -h -r %{SOURCE0} {} +
-# Remove dots from summaries to satisfy rpmlint
-sed -i 's/description = ".*."/description = "An extremely fast Python type checker, written in Rust"/' pyproject.toml ruff/crates/ty/Cargo.toml
 mv ruff/.cargo .
 mv ruff/vendor .
 
