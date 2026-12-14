@@ -1,4 +1,78 @@
 -------------------------------------------------------------------
+Mon Dec 14 05:47:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.139.0:
+  * Features
+    - feat(api): add --jq to filter JSON responses (a0a62216)
+    - feat(artifact-central): add publish --go for Go modules
+      (bb638d89)
+    - feat(artifact-central): rename glab artifact-registry command
+      (bc0649d5)
+    - feat(artifact-registry): cache the token minted by login
+      --docker in a job (part 7/8) (cf153ee7)
+    - feat(df): route Maven through its own proxy in the job proxy
+      (0f86e896)
+    - feat(iostreams): respect COLUMNS environment variable for
+      terminal width (b38dfdb0)
+    - feat(minder): send the approval source of Claude Code tool
+      calls (8650da3f)
+    - feat(minder): spool policy decisions for upload (377d2415)
+    - feat(runner): add runner create command (5a271581)
+  * Bug Fixes
+    - fix(artifact-central): clean up rename leftovers (da100939)
+    - fix(config): read host and per-host keys only from the global
+      config (ca0e0510)
+    - fix(dependency-firewall): limit the job proxy's effect on
+      non-package traffic (d96b820d)
+    - fix(dependency-firewall): match "downloads" only at the root
+      (bf6ed1be)
+    - fix(dependency-firewall): pause policy checks while GitLab
+      rate limits them (3d280873)
+    - fix(dependency-firewall): recognize downloads/ as a gem
+      download directory (3069f609)
+    - fix(dependency-firewall): retry a policy check whose
+      connection drops (6f70f839)
+    - fix(deps): bump Go to 1.27.5 and x/net to v0.64.0 for
+      govulncheck (14457eaa)
+    - fix(minder): sanitize policy messages before the agent reads
+      them (bc687f1a)
+    - fix(minder): show only visible characters in policy names and
+      messages (14e519c9)
+    - fix(mr): handle quick-action-only notes in mr note create
+      (4c9142aa)
+    - fix: exit 1 when glab cannot read its configuration
+      (cc3dd3c6)
+  * Documentation
+    - docs(artifact-central): apply the publish --go help-text
+      wording (a48016d6)
+    - docs(dependency-firewall): describe both gem download
+      directories (65ce3894)
+    - docs(mr): explain related issue source branches (78fc6857)
+    - docs(skills): advise --repo when working across projects
+      (7aae7b3b)
+  * Maintenance
+    - chore(localization): add lint and CI checks for docs-locale
+      (796e0ae9)
+    - chore: remove unused nolint:unparam directives (bb4edb2f)
+    - ci: sign GoReleaser builds with the code-signer component
+      (beaca990)
+    - ci: sign Windows binaries with the common-ci-tasks
+      code-signer component (9403469d)
+  * Dependencies
+    - chore(deps): bump golangci-lint to v2.16.0 (ba250f9a)
+    - chore(deps): sync golangci-lint in .tool-versions to v2.16.0
+      (7103f144)
+    - chore(deps): update module charm.land/bubbletea/v2 to v2.2.0
+      (4760bfc6)
+    - chore(deps): update module github.com/docker/cli to
+      v29.10.1+incompatible (391f0a86)
+    - chore(deps): update module mvdan.cc/xurls/v2 to v2.7.0
+      (8f88905d)
+  * Others
+    - test: cover every gem download directory with the same four
+      cases (d95f1825)
+
+-------------------------------------------------------------------
 Fri Dec 11 05:56:17 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.138.0:
