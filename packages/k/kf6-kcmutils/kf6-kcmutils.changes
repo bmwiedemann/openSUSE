@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:42:37 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 6.33.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/frameworks/6/6.33.0
+- Changes since 6.32.0:
+  * Update dependency version to 6.33.0
+  * ecm_add_installed_library_check: test headers with Qt strict mode 6.12
+  * Add description in KCMLauncher documentation
+  * Fix documentation comment syntax
+  * Add explicit include to public header for compat. with QT_LEAN_HEADERS=2
+  * Revert "Comment out linux-qt6-next"
+  * kcmshell: Fix leaks in --smoke-test path
+  * PluginDelegate: port to IconTitleSubtitleWithActions
+  * Update version to 6.33.0
+
+-------------------------------------------------------------------
 Sun Nov  8 10:36:08 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 6.32.0
