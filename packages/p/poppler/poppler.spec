@@ -24,7 +24,7 @@
 %endif
 # Actual version of poppler-data:
 %define poppler_data_version 0.4.11
-%define poppler_sover 166
+%define poppler_sover 167
 %define poppler_cpp_sover 3
 %define poppler_glib_sover 8
 %define poppler_qt5_sover 1
@@ -32,7 +32,7 @@
 %define poppler_api 0.18
 %define poppler_apipkg 0_18
 Name:           poppler%{?psuffix}
-Version:        26.11.0
+Version:        26.12.0
 Release:        0
 Summary:        PDF Rendering Library
 License:        GPL-2.0-only OR GPL-3.0-only
@@ -46,7 +46,6 @@ Source2:        poppler-test-2026-10-27-0ef006dca68d2206387eca1d36ae06733812e387
 Source90:       poppler.keyring
 Source99:       baselibs.conf
 # CVE-2026-85458: Denial of Service via zero-height Type 3 glyph [bsc#1278735]
-Patch0:         poppler-CVE-2026-85458.patch
 
 BuildRequires:  cmake >= 3.22
 BuildRequires:  google-droid-fonts

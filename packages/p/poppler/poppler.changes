@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Fri Dec  4 07:25:13 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 26.12.0:
+  * Core:
+    + Speed up gouraudTriangleShadedFill when filling outside the clip
+    + Speed up FlateStream in some scenarios
+    + Work around syntactially invalid font names
+    + Internal code improvements
+    + Fix crashes in malformed documents
+  * Qt:
+    + QPainterOutputDev: Fix crashes on malformed documents
+    + Expose text rotation in TextBox
+  * Utils:
+    + Pdftoppm: Add a PNG compression option
+    + Man page improvements
+- Drop poppler-CVE-2026-85458.patch: fixed upstream.
+- Bump soname following upstream changes.
+
+-------------------------------------------------------------------
 Mon Nov 30 13:09:17 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - added patches
@@ -42,6 +61,7 @@ Sat Nov  7 06:42:50 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 - Update version dependencies according to meson.build.
 - Bump soname following upstream changes.
 - Fixes CVE-2026-131842 [bsc#1290932]
+- fixes [bsc#1295562]
 
 -------------------------------------------------------------------
 Wed Oct 14 06:31:32 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
