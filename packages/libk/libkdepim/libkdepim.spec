@@ -18,10 +18,12 @@
 
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
-
+#
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           libkdepim
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Base package of kdepim
 License:        GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -43,16 +45,16 @@ BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
 %description
 This package contains the libkdepim library.
 
-%package -n libKPim6Libkdepim6
+%package -n libKPim6Libkdepim%{kpim6_soversion}
 Summary:        libkdepim library
 Requires:       libkdepim >= %{version}
 
-%description -n libKPim6Libkdepim6
+%description -n libKPim6Libkdepim%{kpim6_soversion}
 The libkdepim library
 
 %package devel
 Summary:        Development package for libkdepim
-Requires:       libKPim6Libkdepim6 = %{version}
+Requires:       libKPim6Libkdepim%{kpim6_soversion} = %{version}
 
 %description devel
 The development package for the libkdepim libraries
@@ -72,13 +74,13 @@ The development package for the libkdepim libraries
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6Libkdepim6
+%ldconfig_scriptlets -n libKPim6Libkdepim%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/libkdepim.categories
 %{_kf6_debugdir}/libkdepim.renamecategories
 
-%files -n libKPim6Libkdepim6
+%files -n libKPim6Libkdepim%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6Libkdepim.so.*
 
