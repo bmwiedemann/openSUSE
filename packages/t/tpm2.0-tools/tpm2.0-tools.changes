@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 11 15:19:00 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add tpm2.0-tools-tests with the upstream functional test suite.
+  Run /usr/libexec/tpm2-tools-tests/run to test the installed tools
+  against a software TPM.
+
+-------------------------------------------------------------------
 Tue Nov  3 21:02:21 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
 
 - Spec cleanup:

@@ -36,6 +36,8 @@ Source1:        https://github.com/tpm2-software/tpm2-tools/releases/download/%{
 # Release signing key of Andreas Fuchs (D533275B0123D0A679F51FF48F4F9A45D7FFEE74)
 # The key can be accessed by "curl https://github.com/UNAME.gpg"
 Source2:        tpm2-tools.keyring
+Source3:        tpm2-tools-tests.run
+Source4:        tpm2.0-tools-rpmlintrc
 BuildRequires:  libcurl-devel
 BuildRequires:  libopenssl-devel
 BuildRequires:  pkgconfig
@@ -62,6 +64,35 @@ hardware component for Trusted Computing. The tpm2.0-tools package
 provides tools for enablement and configuration of the TPM 2.0 and
 associated interfaces.
 
+%package tests
+Summary:        Upstream functional testsuite for tpm2.0-tools
+Requires:       bash
+Requires:       coreutils
+Requires:       curl
+Requires:       dbus-1-daemon
+Requires:       diffutils
+Requires:       expect
+Requires:       gawk
+Requires:       grep
+Requires:       iproute2
+Requires:       libtss2-tcti-swtpm0
+Requires:       openssl
+Requires:       perl
+Requires:       python3-PyYAML
+Requires:       sed
+Requires:       swtpm
+Requires:       tpm2.0-abrmd
+Requires:       tpm2.0-tools = %{version}-%{release}
+Requires:       vim
+BuildArch:      noarch
+
+%description tests
+Upstream functional tests for the tpm2.0-tools command line tools.
+The tests run against the installed tools and start a software TPM
+(swtpm) and tpm2-abrmd, so no real TPM hardware is needed.
+Run them with
+%{_libexecdir}/tpm2-tools-tests/run
+
 %prep
 %autosetup -p1 -n tpm2-tools-%{version}
 
@@ -75,6 +106,31 @@ export PATH=$PATH:/usr/sbin:/usr/libexec/ibmtss
 %install
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
+
+testsdir=%{buildroot}%{_libexecdir}/tpm2-tools-tests
+install -d "$testsdir/tests" "$testsdir/fapi" "$testsdir/test/integration/fixtures"
+cp -a test/integration/tests/. "$testsdir/tests/"
+cp -a test/integration/fapi/. "$testsdir/fapi/"
+cp -a test/integration/fixtures/. "$testsdir/test/integration/fixtures/"
+for variant in event-pretty-39 event-pretty event-raw; do
+    [ -d "$testsdir/test/integration/fixtures/$variant" ] || \
+        { echo "missing eventlog fixture variant $variant" >&2; exit 1; }
+done
+find "$testsdir" -type f -name "*.sh" -exec chmod 0644 {} +
+systests=$(grep -oE 'test/integration/tests/[A-Za-z0-9_.-]+\.sh' src_vars.mk | sort -u | wc -l)
+fapitests=$(grep -oE 'test/integration/fapi/[A-Za-z0-9_.-]+\.sh' src_vars.mk | sort -u | wc -l)
+[ "$systests" -eq "$(find "$testsdir/tests" -maxdepth 1 -name '*.sh' | wc -l)" ] || \
+    { echo "system test list mismatch" >&2; exit 1; }
+[ "$fapitests" -eq "$(find "$testsdir/fapi" -maxdepth 1 -name '*.sh' | wc -l)" ] || \
+    { echo "fapi test list mismatch" >&2; exit 1; }
+install -m 0644 test/integration/helpers.sh "$testsdir/helpers.sh"
+find "$testsdir" -name .gitignore -delete
+install -m 0755 %{SOURCE3} "$testsdir/run"
+grep -q '@BINDIR@' "$testsdir/run" || \
+    { echo '@BINDIR@ not in tests runner' >&2; exit 1; }
+sed -i 's|@BINDIR@|%{_bindir}|g' "$testsdir/run"
+! grep -q '@BINDIR@' "$testsdir/run" || \
+    { echo '@BINDIR@ left in tests runner' >&2; exit 1; }
 
 %if %{with test}
 %check
@@ -93,5 +149,13 @@ make check
 %dir %{_datadir}/bash-completion
 %dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/*
+
+%files tests
+%dir %{_libexecdir}/tpm2-tools-tests
+%{_libexecdir}/tpm2-tools-tests/run
+%{_libexecdir}/tpm2-tools-tests/helpers.sh
+%{_libexecdir}/tpm2-tools-tests/tests
+%{_libexecdir}/tpm2-tools-tests/fapi
+%{_libexecdir}/tpm2-tools-tests/test
 
 %changelog
