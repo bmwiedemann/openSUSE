@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kollision
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Kollision game
 License:        GPL-2.0-or-later
