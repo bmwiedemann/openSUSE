@@ -3,27 +3,30 @@ Subject: permission: every Bash command asks outside yolo mode
 
 Build, accept-edits and plan mode (which the model enters unasked) ran Bash
 without a prompt whenever upstream's read-only classifier agreed, and it
-agreed to sed scripts that run programs or write files, to uniq writing its
-output operand and to bfs -rm. Saved allow rules still apply in build and
-accept-edits mode.
+agreed to sed scripts that run programs or write files, to uniq writing
+its output operand and to bfs -rm. Saved allow rules still apply in build
+and accept-edits mode.
+
+4.0.0 rebase: checkPlanMode and checkBuildMode replace the old mode
+methods (accept-edits delegates to build); the Bash gates are re-applied
+to both.
 
 Patch-mainline: No
 
---- a/apps/zcode-cli/packages/core/src/permission/service.ts	2026-09-30 15:54:57.799847934 +0200
-+++ b/apps/zcode-cli/packages/core/src/permission/service.ts	2026-09-30 15:54:57.847853321 +0200
-@@ -466,6 +466,11 @@
-     capability: ResolvedPermissionCapability,
-   ): PermissionDecisionResult {
-     if (capability.readOnly && !capability.destructive) {
-+      // Read-only Bash asks too (see checkBuildMode): the model enters plan
-+      // mode without asking.
+--- a/apps/zcode-cli/packages/core/src/permission/service.ts
++++ b/apps/zcode-cli/packages/core/src/permission/service.ts
+@@ -578,6 +578,10 @@ export class PermissionService {
+   ): PermissionDecisionResult | undefined {
+     // 原模式对只读免审批工具同样放行，这里直接放行只为保留 ruleId。
+     if (capability.readOnly && !capability.destructive && !capability.needsApproval) {
++      // Read-only Bash asks too: the model enters plan mode without asking.
 +      if (capability.permissionName === "bash") {
 +        return this.ask(context, capability, "mode.plan.bash", "Bash commands require approval");
 +      }
        return this.allow(
          context,
          capability,
-@@ -513,6 +518,13 @@
+@@ -635,6 +639,13 @@ export class PermissionService {
      context: PermissionContext,
      capability: ResolvedPermissionCapability,
    ): PermissionDecisionResult {

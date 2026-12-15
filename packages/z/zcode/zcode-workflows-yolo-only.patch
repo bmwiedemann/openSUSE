@@ -6,14 +6,18 @@ allow by tool name, in every mode, and a workflow's world.run runs any
 command without a permission check. Both now allow them in yolo mode
 only and deny them otherwise, naming the mode to switch to. Core denies
 them while plan mode is on, since plan entered from yolo leaves the mode
-the clients see at yolo, and applies the owner rule (an AmendWorkflow of
+the clients see at "yolo", and applies the owner rule (an AmendWorkflow of
 a run this session started goes unasked) in yolo mode only.
+
+4.0.0 rebase: the TUI gate moved onto createWorkflowBypassResult and the
+headless broker gained comments; the plan-deny placement and the
+yolo-only owner rule are re-applied around the reworked service.
 
 Patch-mainline: No
 
---- a/apps/zcode-cli/packages/cli/src/headless-workflow.ts	2026-09-24 08:49:06.000000000 +0200
-+++ b/apps/zcode-cli/packages/cli/src/headless-workflow.ts	2026-09-30 19:03:37.984011281 +0200
-@@ -41,6 +41,14 @@
+--- a/apps/zcode-cli/packages/cli/src/headless-workflow.ts
++++ b/apps/zcode-cli/packages/cli/src/headless-workflow.ts
+@@ -41,6 +41,14 @@ export const createHeadlessPermissionBroker = (): NonNullable<
        ) {
          return await denyBroker.requestPermission(request, options);
        }
@@ -28,17 +32,17 @@ Patch-mainline: No
        return {
          decision: "allow",
          reason: `Headless CLI auto-approves ${request.toolName}: no interactive gate exists in -p mode.`,
---- a/apps/zcode-cli/packages/core/src/permission/service.ts	2026-09-30 19:02:40.073506335 +0200
-+++ b/apps/zcode-cli/packages/core/src/permission/service.ts	2026-09-30 19:03:37.984011281 +0200
-@@ -7,6 +7,7 @@
+--- a/apps/zcode-cli/packages/core/src/permission/service.ts
++++ b/apps/zcode-cli/packages/core/src/permission/service.ts
+@@ -7,6 +7,7 @@ import nodePath from "node:path";
  
  import {
    AMEND_WORKFLOW_TOOL_NAME,
 +  CREATE_WORKFLOW_TOOL_NAME,
+   FILL_WORKFLOW_HOLE_TOOL_NAME,
    isAmendWorkflowOwnedPredecessor,
-   PermissionCapabilityGroup,
-   type PermissionCapabilityGroup as PermissionCapabilityGroupType,
-@@ -411,6 +412,20 @@
+   isFillWorkflowHoleOwnedRun,
+@@ -493,6 +494,20 @@ export class PermissionService {
          `Tool ${context.toolName} is denied by project permission rules`,
        );
      }
@@ -59,7 +63,7 @@ Patch-mainline: No
      // 会话免确认：阻断分支之后、ask 之前。命中即放行，不发 permission 事件、不弹窗；
      // 与 gate 本身一样不看模式（yolo / plan / build 一致）。
      if (this.matchesProjectRules(this.sessionRules, "allow", context, capability, rulePolicy)) {
-@@ -426,7 +441,8 @@
+@@ -508,7 +523,8 @@ export class PermissionService {
      // 不看模式。事实来自 resolveInput 回填的 `predecessor`（journal 的 parent_session_id / stopReason），
      // 不是内存表：重启、冷恢复后依然成立，也没有可播种、可撤销的东西。别的会话的 run、用户停过的
      // run 照常 ask：钥匙是 run 的归属，不是字段的在场。
@@ -69,16 +73,15 @@ Patch-mainline: No
        return this.allow(
          context,
          capability,
---- a/apps/zcode-cli/packages/tui/src/app-permission.ts	2026-09-24 08:49:06.000000000 +0200
-+++ b/apps/zcode-cli/packages/tui/src/app-permission.ts	2026-09-30 19:03:37.984011281 +0200
-@@ -45,6 +45,13 @@
+--- a/apps/zcode-cli/packages/tui/src/app-permission.ts
++++ b/apps/zcode-cli/packages/tui/src/app-permission.ts
+@@ -45,6 +45,12 @@ export function createTuiPermissionRequester(input: {
          request.toolName === CREATE_WORKFLOW_TOOL_NAME ||
          request.toolName === AMEND_WORKFLOW_TOOL_NAME
        ) {
 +        // world.run runs commands unchecked: no workflow outside yolo mode.
 +        if (request.mode !== "yolo") {
 +          const reason = `${request.toolName} denied: workflows run only in yolo mode (/mode yolo).`;
-+          input.setStatus(reason);
 +          resolve({ decision: "deny", reason, resolvedAt: new Date() });
 +          return;
 +        }

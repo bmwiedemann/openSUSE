@@ -159,7 +159,8 @@ Lockstep
   @opentui/core and @opentui/react in the patched tui/package.json and
   %opentui_version must agree (%prep fails otherwise); the opentui package
   is only required to be at least that release. A newer libopentui can
-  differ (0.5.10 -> 0.5.11 changed 19 signatures), so re-vendor zcode when
+  differ (0.5.10 -> 0.5.11 changed 19 signatures; 0.5.x-era JS needs
+  createEventSink, removed after 0.5.x), so re-vendor zcode when
   opentui moves; %check's resolveRenderLib load catches a missing symbol at
   build time only. opentui itself follows opencode's pin. On Node it needs
   node:ffi, i.e. Node >= 26.4 with --experimental-ffi (the launcher passes

@@ -10,8 +10,8 @@ Patch-mainline: No
 
 --- a/apps/zcode-cli/packages/adapters/package.json	2026-09-25 13:10:09.963370452 +0200
 +++ b/apps/zcode-cli/packages/adapters/package.json	2026-09-25 13:10:10.279405998 +0200
-@@ -113,7 +113,6 @@
-     "cheerio": "^1.0.0",
+@@ -124,7 +124,6 @@
+     "chokidar": "4.0.3",
      "iconv-lite": "0.7.2",
      "jimp": "^1.6.1",
 -    "koffi": "2.15.6",

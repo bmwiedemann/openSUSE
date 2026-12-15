@@ -1,5 +1,5 @@
 From: Martin Pluskal <martin@pluskal.org>
-Subject: permission: auto-approve writes only where their path points
+Subject: permission: auto-approve writes only where their path says it goes
 
 Build mode pre-approves Write/Edit into <cwd>/.zcode/workflow-drafts/,
 accept-edits mode every Write/Edit and agent memory every .md write under
@@ -14,10 +14,16 @@ its memory root), outside any .git directory in any letter case (.GIT is
 project or local agent memory root reached through a symlink is not used.
 Any other write asks.
 
+4.0.0 rebase: upstream now threads workspaceRoot through the permission
+flow itself (that hunk is dropped) and resolves memory paths through its
+own resolveSafeMemoryFilePath; the service confinement, the recheck
+workspaceRoot, the memory symlink check and the persistent-memory root
+check are rebased onto the reworked modules.
+
 Patch-mainline: No
 
---- a/apps/zcode-cli/packages/core/src/permission/service.ts	2026-09-24 08:49:06.000000000 +0200
-+++ b/apps/zcode-cli/packages/core/src/permission/service.ts	2026-09-30 15:54:57.759843445 +0200
+--- a/apps/zcode-cli/packages/core/src/permission/service.ts
++++ b/apps/zcode-cli/packages/core/src/permission/service.ts
 @@ -2,6 +2,9 @@
  // Permission Service - Permission checking and decision making
  // ============================================================
@@ -27,10 +33,10 @@ Patch-mainline: No
 +
  import {
    AMEND_WORKFLOW_TOOL_NAME,
-   isAmendWorkflowOwnedPredecessor,
-@@ -30,6 +33,51 @@
- /** 草稿免确认的规则号。 */
- const WORKFLOW_DRAFT_PREAPPROVED_RULE_ID = "tool.workflowDraft.preapproved";
+   FILL_WORKFLOW_HOLE_TOOL_NAME,
+@@ -41,6 +44,51 @@ function toolDeniedMessage(toolName: string): string {
+   return `Permission to use ${toolName} has been denied.`;
+ }
  
 +// A write is only auto-approved where its path says it goes: inside the
 +// workspace root (Bash moves the working directory, into .git as well), not
@@ -80,7 +86,7 @@ Patch-mainline: No
  export interface PermissionContext {
    toolName: string;
    input: unknown;
-@@ -42,6 +90,8 @@
+@@ -53,6 +101,8 @@ export interface PermissionContext {
     * 可选：拿不到工作目录的调用方照常按其余规则判定，不会因此少一层确认。
     */
    workingDirectory?: string;
@@ -89,7 +95,7 @@ Patch-mainline: No
  }
  
  export interface PermissionToolCapability {
-@@ -204,7 +254,8 @@
+@@ -278,7 +328,8 @@ export class PermissionService {
          input: context.input,
          toolName: context.toolName,
          workingDirectory: context.workingDirectory,
@@ -99,7 +105,7 @@ Patch-mainline: No
      ) {
        return this.allow(
          context,
-@@ -517,7 +568,11 @@
+@@ -640,7 +691,11 @@ export class PermissionService {
      context: PermissionContext,
      capability: ResolvedPermissionCapability,
    ): PermissionDecisionResult {
@@ -112,57 +118,17 @@ Patch-mainline: No
        return this.allow(
          context,
          capability,
---- a/apps/zcode-cli/packages/core/src/tool/executor/permission-flow.ts	2026-09-24 08:49:06.000000000 +0200
-+++ b/apps/zcode-cli/packages/core/src/tool/executor/permission-flow.ts	2026-09-30 15:48:44.245930673 +0200
-@@ -59,6 +59,7 @@
-     // workflow 草稿免确认要按工作目录解析相对路径，见 PermissionService 的
-     // isPreapprovedWorkflowDraftWrite。
-     workingDirectory: deps.getWorkingDirectory(),
-+    workspaceRoot: deps.getWorkspaceRoot(),
-   };
-   const runtimePermissionContext = resolveRuntimePermissionContext(deps);
-   const rulePolicy = entry.resolvePermissionRulePolicy?.(executionInput, runtimePermissionContext);
---- a/apps/zcode-cli/packages/core/src/tool/executor/permission-input-recheck.ts	2026-09-24 08:49:06.000000000 +0200
-+++ b/apps/zcode-cli/packages/core/src/tool/executor/permission-input-recheck.ts	2026-09-30 15:48:44.309937856 +0200
-@@ -42,6 +42,7 @@
-     toolName: input.toolCall.name,
-     // 与首次判定同源：hook 改过 input 之后，草稿免确认仍要按同一个工作目录复核。
-     workingDirectory: input.deps.getWorkingDirectory(),
-+    workspaceRoot: input.deps.getWorkspaceRoot(),
-   };
-   const rulePolicy = input.entry.resolvePermissionRulePolicy?.(
-     input.modifiedInput,
---- a/apps/zcode-cli/packages/core/src/tool/executor/memory-file-permission.ts	2026-09-24 08:49:06.000000000 +0200
-+++ b/apps/zcode-cli/packages/core/src/tool/executor/memory-file-permission.ts	2026-09-30 15:54:57.931862748 +0200
-@@ -1,4 +1,6 @@
--import type { PermissionDecisionResult } from "../../permission/service.js";
-+import nodePath from "node:path";
-+
-+import { isConfinedPath, type PermissionDecisionResult } from "../../permission/service.js";
- import {
-   resolveContainedMemoryFilePath,
-   resolveSafeMemoryFilePath,
-@@ -34,6 +36,9 @@
-     return input.decision;
-   }
-   if (preservesExistingPermissionDecision(input.decision)) return input.decision;
-+  // Project and local agents keep their memory root in the repository: no
-+  // symlink at or below it (loadPersistentAgentMemory refuses one above it).
-+  if (!isConfinedPath(nodePath.dirname(input.memoryRoot), target)) return input.decision;
- 
-   return {
-     ...input.decision,
---- a/apps/zcode-cli/packages/core/src/subagent/persistent-memory.ts	2026-09-24 08:49:06.000000000 +0200
-+++ b/apps/zcode-cli/packages/core/src/subagent/persistent-memory.ts	2026-09-30 15:49:21.118068172 +0200
-@@ -3,6 +3,7 @@
+--- a/apps/zcode-cli/packages/core/src/subagent/persistent-memory.ts
++++ b/apps/zcode-cli/packages/core/src/subagent/persistent-memory.ts
+@@ -3,6 +3,7 @@ import { join, resolve } from "node:path";
  import type { FileSystemPort, Logger, TraceContext } from "@zcode/contracts";
  
  import { ensureMemoryDirectoryExists } from "../memory/directory.js";
 +import { isConfinedPath } from "../permission/service.js";
- import type { AgentRuntimeConfig, MemoryRuntimeConfig } from "../runtime/types.js";
+ import type { MemoryRuntimeConfig } from "../runtime/types.js";
+ import type { AgentDefinitionsSnapshot } from "./definitions.js";
  import type { AgentProfile, AgentMemoryScope } from "./profile.js";
- import { buildPersistentAgentMemoryPrompt } from "./persistent-memory-prompt.js";
-@@ -84,6 +85,15 @@
+@@ -84,6 +85,15 @@ export async function loadPersistentAgentMemory(input: {
      storageRoot: input.memory.storageRoot,
      workspaceRoot: input.workspaceRoot,
    });
@@ -178,3 +144,33 @@ Patch-mainline: No
    await ensureMemoryDirectoryExists(
      input.fileSystemPort,
      rootDir,
+--- a/apps/zcode-cli/packages/core/src/tool/executor/memory-file-permission.ts
++++ b/apps/zcode-cli/packages/core/src/tool/executor/memory-file-permission.ts
+@@ -1,4 +1,6 @@
+-import type { PermissionDecisionResult } from "../../permission/service.js";
++import nodePath from "node:path";
++
++import { isConfinedPath, type PermissionDecisionResult } from "../../permission/service.js";
+ import {
+   resolveContainedMemoryFilePath,
+   resolveSafeMemoryFilePath,
+@@ -34,6 +36,9 @@ export function applyMemoryFilePermission(
+     return input.decision;
+   }
+   if (preservesExistingPermissionDecision(input.decision)) return input.decision;
++  // Project and local agents keep their memory root in the repository: no
++  // symlink at or below it (loadPersistentAgentMemory refuses one above it).
++  if (!isConfinedPath(nodePath.dirname(input.memoryRoot), target)) return input.decision;
+ 
+   return {
+     ...input.decision,
+--- a/apps/zcode-cli/packages/core/src/tool/executor/permission-input-recheck.ts
++++ b/apps/zcode-cli/packages/core/src/tool/executor/permission-input-recheck.ts
+@@ -40,6 +40,7 @@ export function recheckPermissionHookModifiedInput(input: {
+     toolName: input.toolCall.name,
+     // 与首次判定同源：hook 改过 input 之后，草稿免确认仍要按同一个工作目录复核。
+     workingDirectory,
++    workspaceRoot,
+   };
+   const rulePolicy = input.entry.resolvePermissionRulePolicy?.(
+     input.modifiedInput,

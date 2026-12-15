@@ -4,8 +4,15 @@ Subject: tui: build on upstream opentui instead of the @mbears fork
 @mbears/opentui-core 0.2.15 is a fork of opentui whose prebuilt
 libopentui.so adds two native entry points; its source is not published,
 so it cannot be built here. The TUI only uses API that upstream opentui
-0.5.12 provides unchanged, and 0.5.12 runs on Node >= 26.4 through
-node:ffi (--experimental-ffi) against the distribution's libopentui.
+provides unchanged, so re-point it at the release the distribution ships
+(0.9.13): the vendored JS and libopentui.so talk over a private,
+unversioned FFI ABI (0.5.12-era JS still needs createEventSink, which
+upstream removed after 0.5.x), so the JS must match the distribution lib.
+0.9.13 runs on Node >= 26.4 through node:ffi (--experimental-ffi)
+against the distribution's libopentui. 0.9.13's SyntaxStyle.fromTheme
+takes the owning native scene as a second argument (gone: the ownerless
+0.5.x form); app-markdown-theme passes it through, MarkdownText supplies
+its renderer's scene.
 
 Patch-mainline: No
 
@@ -18,8 +25,8 @@ diff -ruN a/apps/zcode-cli/packages/tui/package.json b/apps/zcode-cli/packages/t
    "dependencies": {
 -    "@mbears/opentui-core": "0.2.15",
 -    "@mbears/opentui-react": "0.2.15",
-+    "@opentui/core": "0.5.12",
-+    "@opentui/react": "0.5.12",
++    "@opentui/core": "0.9.13",
++    "@opentui/react": "0.9.13",
      "@zcode/contracts": "workspace:*",
      "@zcode/i18n": "workspace:*",
      "@zcode/shared": "workspace:*",
@@ -83,23 +90,54 @@ diff -ruN a/apps/zcode-cli/packages/tui/src/app-keyboard.ts b/apps/zcode-cli/pac
  import type { Dispatch, MutableRefObject, SetStateAction } from "react";
  import { handleApprovalKey } from "./app-approval.js";
 diff -ruN a/apps/zcode-cli/packages/tui/src/app-markdown-theme.ts b/apps/zcode-cli/packages/tui/src/app-markdown-theme.ts
---- a/apps/zcode-cli/packages/tui/src/app-markdown-theme.ts	2026-09-24 08:49:06.000000000 +0200
-+++ b/apps/zcode-cli/packages/tui/src/app-markdown-theme.ts	2026-09-25 09:04:33.611056490 +0200
+--- a/apps/zcode-cli/packages/tui/src/app-markdown-theme.ts
++++ b/apps/zcode-cli/packages/tui/src/app-markdown-theme.ts
 @@ -1,4 +1,4 @@
 -import { SyntaxStyle, type ThemeTokenStyle } from "@mbears/opentui-core";
-+import { SyntaxStyle, type ThemeTokenStyle } from "@opentui/core";
++import { SyntaxStyle, type NativeResourceOwner, type ThemeTokenStyle } from "@opentui/core";
  import type { TuiThemeTokens } from "./theme/index.js";
  
- function markdownSyntaxRules(theme: TuiThemeTokens): ThemeTokenStyle[] {
+ export function markdownSyntaxRules(theme: TuiThemeTokens): ThemeTokenStyle[] {
+@@ -52,9 +52,12 @@
+   ];
+ }
+ 
+-export function createMarkdownSyntaxStyle(theme: TuiThemeTokens): SyntaxStyle | undefined {
++export function createMarkdownSyntaxStyle(
++  theme: TuiThemeTokens,
++  owner: NativeResourceOwner,
++): SyntaxStyle | undefined {
+   try {
+-    return SyntaxStyle.fromTheme(markdownSyntaxRules(theme));
++    return SyntaxStyle.fromTheme(markdownSyntaxRules(theme), owner);
+   } catch {
+     return undefined;
+   }
 diff -ruN a/apps/zcode-cli/packages/tui/src/app-markdown.tsx b/apps/zcode-cli/packages/tui/src/app-markdown.tsx
---- a/apps/zcode-cli/packages/tui/src/app-markdown.tsx	2026-09-24 08:49:06.000000000 +0200
-+++ b/apps/zcode-cli/packages/tui/src/app-markdown.tsx	2026-09-25 09:04:33.611056490 +0200
+--- a/apps/zcode-cli/packages/tui/src/app-markdown.tsx
++++ b/apps/zcode-cli/packages/tui/src/app-markdown.tsx
 @@ -1,4 +1,4 @@
 -import { baseComponents } from "@mbears/opentui-react";
-+import { baseComponents } from "@opentui/react";
++import { baseComponents, useRenderer } from "@opentui/react";
  import React from "react";
  import { createMarkdownSyntaxStyle } from "./app-markdown-theme.js";
  import { activeTuiTheme } from "./theme/index.js";
+@@ -33,13 +33,14 @@
+   mode = detectMarkdownRenderMode(),
+   streaming = false,
+ }: MarkdownTextProps): React.ReactElement {
++  const renderer = useRenderer();
+   const theme = activeTuiTheme();
+   const textColor = foregroundColor ?? theme.markdownText;
+   if (!content) {
+     return h("text", { style: { fg: textColor } }, "");
+   }
+ 
+-  const syntaxStyle = createMarkdownSyntaxStyle(theme);
++  const syntaxStyle = createMarkdownSyntaxStyle(theme, renderer.nativeScene);
+   if (mode === "markdown") {
+     if (syntaxStyle) {
+       return h("markdown", {
 diff -ruN a/apps/zcode-cli/packages/tui/src/app-question-state.ts b/apps/zcode-cli/packages/tui/src/app-question-state.ts
 --- a/apps/zcode-cli/packages/tui/src/app-question-state.ts	2026-09-24 08:49:06.000000000 +0200
 +++ b/apps/zcode-cli/packages/tui/src/app-question-state.ts	2026-09-25 09:04:33.619057389 +0200
@@ -124,12 +162,15 @@ diff -ruN a/apps/zcode-cli/packages/tui/src/app-selection-keyboard.ts b/apps/zco
 diff -ruN a/apps/zcode-cli/packages/tui/src/app-shiki-diff-view.tsx b/apps/zcode-cli/packages/tui/src/app-shiki-diff-view.tsx
 --- a/apps/zcode-cli/packages/tui/src/app-shiki-diff-view.tsx	2026-09-24 08:49:06.000000000 +0200
 +++ b/apps/zcode-cli/packages/tui/src/app-shiki-diff-view.tsx	2026-09-25 09:04:33.619057389 +0200
-@@ -1,4 +1,4 @@
+@@ -1,7 +1,7 @@
 -import { RGBA, StyledText, type TextChunk } from "@mbears/opentui-core";
 +import { RGBA, StyledText, type TextChunk } from "@opentui/core";
  import React from "react";
  import type { ToolResultDisplayHunk, ToolResultDisplayLine } from "./app-model.js";
- import { highlightShikiCodeLines, type ShikiHighlightSegment } from "./app-shiki-highlighter.js";
+ import {
+   highlightShikiCodeLines,
+   type ShikiHighlightSegment,
+ } from "./app-shiki-highlighter.js";
 diff -ruN a/apps/zcode-cli/packages/tui/src/app-sidebar-keyboard.ts b/apps/zcode-cli/packages/tui/src/app-sidebar-keyboard.ts
 --- a/apps/zcode-cli/packages/tui/src/app-sidebar-keyboard.ts	2026-09-24 08:49:06.000000000 +0200
 +++ b/apps/zcode-cli/packages/tui/src/app-sidebar-keyboard.ts	2026-09-25 09:04:33.623057838 +0200

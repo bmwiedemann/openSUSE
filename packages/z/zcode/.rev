@@ -7,4 +7,12 @@
     <comment>New package: zcode 3.14.3, the ZCode terminal AI coding agent (CLI 0.16.9 and TUI), built from source on the distribution opentui 0.5.12. Downstream patches keep Bash and workflows behind approval; see README.SUSE-maint. devel:tools resolves it once Tumbleweed publishes opentui 0.5.12.</comment>
     <requestid>1381735</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>a4f60ae18067be020cabb525de66fa46</srcmd5>
+    <version>4.0.0</version>
+    <time>1797346549</time>
+    <user>anag_factory</user>
+    <comment>Update zcode to 4.0.0: CLI 0.18.0, undici 7.30.3 security fixes, @opentui JS 0.9.13.</comment>
+    <requestid>1405985</requestid>
+  </revision>
 </revisionlist>

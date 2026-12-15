@@ -5,11 +5,14 @@ The built-in Explore agent ran in yolo mode whatever the session's mode,
 so its Bash never asked. resolveSubagentPermissionMode is exported for
 %check.
 
+4.0.0 rebase: upstream now inherits the parent mode for Explore itself,
+so only the export is kept.
+
 Patch-mainline: No
 
---- a/apps/zcode-cli/packages/core/src/runtime/methods/subagent.ts	2026-09-24 08:49:06.000000000 +0200
-+++ b/apps/zcode-cli/packages/core/src/runtime/methods/subagent.ts	2026-09-30 15:51:29.548479616 +0200
-@@ -470,7 +470,7 @@
+--- a/apps/zcode-cli/packages/core/src/runtime/methods/subagent.ts
++++ b/apps/zcode-cli/packages/core/src/runtime/methods/subagent.ts
+@@ -636,7 +636,7 @@ function createSubagentOverrideModelFactory(
    };
  }
  
@@ -17,15 +20,4 @@ Patch-mainline: No
 +export function resolveSubagentPermissionMode(
    parentMode: AgentRuntimeInternal["config"]["mode"],
    permissionMode: ExploreSubagentRuntimeRequest["permissionMode"],
-   builtInExplore: boolean,
-@@ -481,7 +481,9 @@
-     case "plan":
-       return "plan";
-     case undefined:
--      return builtInExplore ? "yolo" : parentMode;
-+      // The built-in Explore agent too (builtInExplore): in yolo its Bash
-+      // would run unasked.
-+      return parentMode;
-     default:
-       return parentMode;
-   }
+   restrictOnly: boolean,

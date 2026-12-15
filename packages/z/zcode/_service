@@ -2,7 +2,7 @@
   <service name="obs_scm" mode="manual">
     <param name="url">https://github.com/zai-org/ZCode.git</param>
     <param name="scm">git</param>
-    <param name="revision">v3.14.3</param>
+    <param name="revision">v4.0.0</param>
     <param name="versionformat">@PARENT_TAG@</param>
     <param name="versionrewrite-pattern">v(.*)</param>
     <param name="filename">zcode</param>
@@ -24,6 +24,30 @@
     <param name="exclude">packages/ui*</param>
     <param name="exclude">packages/web*</param>
     <param name="exclude">packages/zcode-server-cli*</param>
+    <param name="exclude">apps/dev-docs*</param>
+    <param name="exclude">docs*</param>
+    <param name="exclude">apps/zcode-cli/packages/android-emulator-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/design-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/documents-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/image-search-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/ios-simulator-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/office-runtime*</param>
+    <param name="exclude">apps/zcode-cli/packages/pdf-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/plugin-creator-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/presentations-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/restore-legacy-sessions-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/skill-creator-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/spreadsheets-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/visualize-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/zcode-cua-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/zcode-guide-plugin*</param>
+    <param name="exclude">apps/zcode-cli/packages/zcode-site-plugin*</param>
+    <param name="exclude">packages/android*</param>
+    <param name="exclude">packages/design-runtime*</param>
+    <param name="exclude">packages/e2e-report*</param>
+    <param name="exclude">packages/plugin-api*</param>
+    <param name="exclude">packages/share-ui*</param>
+    <param name="exclude">packages/stream-animate*</param>
   </service>
   <service name="tar" mode="manual"/>
   <service name="recompress" mode="manual">
