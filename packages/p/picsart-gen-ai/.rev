@@ -331,4 +331,12 @@ unchanged; re-vendoring moves ansi-regex 6.3.0 -&gt; 6.4.0.
     <comment>Update to version 2.95.0</comment>
     <requestid>1404253</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>86d52f7655df8e0448b3c3b84aca3a3d</srcmd5>
+    <version>2.97.0</version>
+    <time>1797346541</time>
+    <user>anag_factory</user>
+    <comment>Update picsart-gen-ai to 2.97.0: async gen-ai update with timeout, ai-sdk 7.61.0, minimatch re-vendor float.</comment>
+    <requestid>1405979</requestid>
+  </revision>
 </revisionlist>

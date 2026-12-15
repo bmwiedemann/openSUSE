@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec 14 15:39:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.97.0 (published 2026-12-14;
+  crosses 2.96.0, published the same day):
+  * 2.96.0: bundle inlines @picsart/ai-sdk
+    7.61.0 (was 7.57.0); cli.js size unchanged
+  * 2.97.0: `gen-ai update` now runs npm
+    install asynchronously with a 120s timeout,
+    kills the process tree on timeout, and
+    names registry auth failures (E401/E403)
+    with a hint to renew the .npmrc token or
+    use public npm; CLI version now comes
+    from the nearest package.json, not a
+    0.0.0-dev default; cli.js 1178397 ->
+    1179947 bytes
+- Re-vendor: 71 tarballs, one float:
+  minimatch 11.0.12 -> 11.0.13 (BlueOak-1.0.0
+  as before); no copyleft
+- Node.js 22 floor stands
+
+-------------------------------------------------------------------
 Wed Dec  9 08:23:59 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.95.0 (published 2026-12-09;
