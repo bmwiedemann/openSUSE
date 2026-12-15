@@ -95,7 +95,7 @@
 %endif
 
 Name:           libzypp
-Version:        17.38.17
+Version:        17.38.19
 Release:        0
 License:        GPL-2.0-or-later
 URL:            https://github.com/openSUSE/libzypp
@@ -189,6 +189,11 @@ BuildRequires:  readline-devel >= 5.1
 BuildRequires:  nginx
 BuildRequires:	vsftpd
 BuildRequires:	squid
+%endif
+
+# testsuite: run memory error sensitive tests under valgrind (bsc#1290573)
+%ifarch x86_64 aarch64 ppc64le s390x
+BuildRequires:  valgrind
 %endif
 
 Requires:       rpm
