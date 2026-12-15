@@ -1,7 +1,7 @@
 #
 # spec file for package kio-fuse
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -29,6 +29,8 @@ Source0:        https://download.kde.org/stable/%{name}/%{name}-%{version}.tar.x
 Source1:        https://download.kde.org/stable/%{name}/%{name}-%{version}.tar.xz.sig
 Source2:        kio-fuse.keyring
 %endif
+Patch0:         0001-Do-not-use-a-folder-from-another-protocol-as-mount-origin.patch
+Patch1:         0002-tests-Skip-the-obsolete-man-hybrid-directory-workaround.patch
 BuildRequires:  kf6-extra-cmake-modules
 BuildRequires:  pkgconfig
 # Older versions have a bug in chown error reporting

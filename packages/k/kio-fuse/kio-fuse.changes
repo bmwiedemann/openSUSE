@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 11 14:32:12 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Fix the test suite against kio-extras 26.12:
+  * Add 0001-Do-not-use-a-folder-from-another-protocol-as-mount-origin.patch
+    to not turn an archive parent folder into the mount origin
+    (kde#527506, backport of upstream commit b3017c7)
+  * Add 0002-tests-Skip-the-obsolete-man-hybrid-directory-workaround.patch
+    since the man worker now reports its root as a directory
+
+-------------------------------------------------------------------
 Mon Oct 13 18:34:33 UTC 2025 - Fabian Vogt <fabian@ritter-vogt.de>
 
 - Update to version 5.1.1:

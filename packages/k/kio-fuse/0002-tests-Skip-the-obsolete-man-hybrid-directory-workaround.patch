@@ -1,0 +1,41 @@
+Subject: [PATCH 2/2] tests: skip the obsolete man hybrid-directory workaround
+
+kio-extras 26.12 reports the root and the sections of man: as the
+directories they are (kio-extras commits 6d9a9275 and e284601d). The
+man:/ root is no longer a "hybrid" entry that stats as a regular file,
+so mounting it works and the expectations of testManWorkaround no longer
+hold. Skip the test when stat("man:/") reports a directory, keeping the
+original checks for older kio-extras.
+---
+ tests/fileopstest.cpp | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/tests/fileopstest.cpp b/tests/fileopstest.cpp
+index b41713d..abf31a2 100644
+--- a/tests/fileopstest.cpp
++++ b/tests/fileopstest.cpp
+@@ -19,6 +19,7 @@
+ #include <QtDBus/QDBusReply>
+ #include <QDebug>
+ 
++#include <KIO/StatJob>
+ #include <KProtocolInfo>
+ 
+ #include "kiofuse_interface.h"
+@@ -691,6 +692,13 @@ void FileOpsTest::testManWorkaround()
+ 	if (!KProtocolInfo::isKnownProtocol(QStringLiteral("man")))
+ 		QSKIP("Test requires man protocol to be supported. See README for packages required.");
+ 
++	// kio-extras 26.12 reports the root and the sections of man: as the directories they
++	// are (kio-extras commits 6d9a9275 and e284601d), so there is no hybrid directory left
++	// to work around and the protocol can be mounted like any other.
++	KIO::StatJob *manRootStat = KIO::stat(QUrl(QStringLiteral("man:/")), KIO::StatJob::SourceSide);
++	if (manRootStat->exec() && manRootStat->statResult().isDir())
++		QSKIP("The man worker no longer has hybrid directories");
++
+ 	QDBusPendingReply<QString> reply = m_kiofuse_iface.mountUrl(QStringLiteral("man:foo"));
+ 	reply.waitForFinished();
+ 	QVERIFY(reply.isError());
+-- 
+2.43.0
+

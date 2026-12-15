@@ -1,0 +1,44 @@
+Subject: [PATCH 1/2] Do not use a folder from another protocol as the mount
+ origin
+
+Since kio-extras commit 852c4ef8e, the archive workers set UDS_TARGET_URL
+when they stat a real folder on the way to an archive. kio-fuse 5.1.1
+turned such a folder into a symlink to the local file system, so the
+origin of a tar: mount ended up as a symlink to e.g. / and files inside
+the archive could not be opened.
+
+Backport of the findAndCreateOrigin() change from upstream commit
+b3017c72ede9 ("Keep an archive mounted as a folder when its parent is
+listed") by Meven Car.
+
+CCBUG: 527506
+---
+ src/kiofusevfs.cpp | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/src/kiofusevfs.cpp b/src/kiofusevfs.cpp
+index dd33fa0..3bb843b 100644
+--- a/src/kiofusevfs.cpp
++++ b/src/kiofusevfs.cpp
+@@ -396,6 +396,18 @@ void KIOFuseVFS::findAndCreateOrigin(const QUrl &url, const QStringList &pathEle
+ 			return;
+ 		}
+ 
++		// A worker can answer for a folder that belongs to another protocol, such as an
++		// archive worker for the real folders on the way to the archive. Such a folder is
++		// listed by the other protocol, which shows the archive as a file, so the origin
++		// is further down.
++		const QUrl targetUrl(statJob->statResult().stringValue(KIO::UDSEntry::UDS_TARGET_URL));
++		if(!pathElements.isEmpty() && !targetUrl.isEmpty() && targetUrl.scheme() != url.scheme())
++		{
++			qDebug(KIOFUSE_LOG) << url.toDisplayString() << "belongs to" << targetUrl.toDisplayString() << ", not an origin";
++			findAndCreateOrigin(addPathElements(url, pathElements.mid(0, 1)), pathElements.mid(1), callback);
++			return;
++		}
++
+ 		qDebug(KIOFUSE_LOG) << "Origin found at" << url.toDisplayString();
+ 
+ 		auto targetPathComponents = mapUrlToVfs(url);
+-- 
+2.43.0
+

@@ -91,4 +91,12 @@ Maybe we should ignore the chown issue with KIO &lt; 6.19 and skip the %check se
 The benefit of having the newer version might outweigh that bug... (forwarded request 1311215 from Vogtinator)</comment>
     <requestid>1311228</requestid>
   </revision>
+  <revision rev="11" vrev="2">
+    <srcmd5>769daa3aaa22448bf42da00ae3970d2b</srcmd5>
+    <version>5.1.1</version>
+    <time>1797346034</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1405267</requestid>
+  </revision>
 </revisionlist>
