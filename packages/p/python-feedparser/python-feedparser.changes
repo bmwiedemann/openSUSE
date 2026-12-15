@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec 15 04:31:42 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- CVE-2026-142694: Fix XSS via unsanitized URI schemes in form action, SVG
+  xlink:href, and SVG animation attributes, including entity and whitespace
+  bypasses. (bsc#1292955)
+  * Add patch CVE-2026-142694.patch.
+- Actually number chardet6.patch.
+
+-------------------------------------------------------------------
 Tue Jul 28 18:07:23 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
 
 - update to version 6.0.14:

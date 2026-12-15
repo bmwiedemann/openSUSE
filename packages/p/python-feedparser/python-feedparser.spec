@@ -22,11 +22,12 @@ Version:        6.0.14
 Release:        0
 Summary:        Universal Feed Parser Module for Python
 License:        BSD-2-Clause
-Group:          Development/Libraries/Python
 URL:            https://github.com/kurtmckee/feedparser
 Source:         https://files.pythonhosted.org/packages/source/f/feedparser/feedparser-%{version}.tar.gz
 # PATCH-FIX-UPSTREAM inspired by https://github.com/kurtmckee/feedparser/issues/318 and the linked patches
-Patch:          chardet6.patch
+Patch0:         chardet6.patch
+# PATCH-FIX-OPENSUSE bsc#1292955 Fix XSS in HTML/SVG URI sanitization
+Patch1:         CVE-2026-142694.patch
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module chardet}
 BuildRequires:  %{python_module feedparser-sgmllib >= 2}

@@ -391,4 +391,16 @@
     <comment></comment>
     <requestid>1371578</requestid>
   </revision>
+  <revision rev="43" vrev="2">
+    <srcmd5>157e17a8eff77ec165f20d38878d938f</srcmd5>
+    <version>6.0.14</version>
+    <time>1797346639</time>
+    <user>anag_factory</user>
+    <comment>- CVE-2026-142694: Fix XSS via unsanitized URI schemes in form action, SVG
+  xlink:href, and SVG animation attributes, including entity and whitespace
+  bypasses. (bsc#1292955)
+  * Add patch CVE-2026-142694.patch.
+- Actually number chardet6.patch.</comment>
+    <requestid>1406091</requestid>
+  </revision>
 </revisionlist>
