@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 14 07:36:04 UTC 2026 - Jiri Slaby <jslaby@suse.cz>
+
+- z3-sparse-table-big-endian.patch: fix tests on s390x (or any big
+  endian).
+
+-------------------------------------------------------------------
 Tue Dec  8 07:11:50 UTC 2026 - Jiri Slaby <jslaby@suse.cz>
 
 - Update to 5.5.0

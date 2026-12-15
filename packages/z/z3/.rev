@@ -666,4 +666,13 @@ test-z3 link against a 6 GB disk constraint.
     arithmetic/regex overflow edge cases.</comment>
     <requestid>1403858</requestid>
   </revision>
+  <revision rev="53" vrev="2">
+    <srcmd5>51c0793771402e404dca741877a35a01</srcmd5>
+    <version>5.5.0</version>
+    <time>1797346652</time>
+    <user>anag_factory</user>
+    <comment>- z3-sparse-table-big-endian.patch: fix tests on s390x (or any big
+  endian).</comment>
+    <requestid>1406117</requestid>
+  </revision>
 </revisionlist>

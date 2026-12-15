@@ -27,6 +27,7 @@ URL:            https://github.com/Z3Prover/z3/wiki
 Source0:        https://github.com/Z3Prover/z3/archive/refs/tags/%{name}-%{version}.tar.gz
 Source1:        python-z3-pyproject.toml
 Source2:        python-z3-setup.py
+Patch0:         z3-sparse-table-big-endian.patch
 BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools >= 44}
