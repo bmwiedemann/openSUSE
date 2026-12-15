@@ -16,13 +16,15 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           mailimporter
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Mail import functionality for KDE PIM applications
 License:        GPL-2.0-or-later
@@ -54,32 +56,32 @@ KMail or Kontact.
 %package devel
 Summary:        Development package for mailimporter
 License:        LGPL-2.1-or-later
-Requires:       libKPim6MailImporter6 = %{version}
-Requires:       libKPim6MailImporterAkonadi6 = %{version}
+Requires:       libKPim6MailImporter%{kpim6_soversion} = %{version}
+Requires:       libKPim6MailImporterAkonadi%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6Archive) >= %{kf6_version}
 
 %description devel
 This package provides the development headers of the mailimporter library.
 
-%package -n libKPim6MailImporter6
+%package -n libKPim6MailImporter%{kpim6_soversion}
 Summary:        MailImporter library for kdepim
 License:        LGPL-2.1-or-later
 Requires:       mailimporter >= %{version}
 Obsoletes:      libKF5MailImporter5 < %{version}
 Obsoletes:      libKPim5MailImporter5 < %{version}
 
-%description -n libKPim6MailImporter6
+%description -n libKPim6MailImporter%{kpim6_soversion}
 This package provides the mailimporter library, used by KDE PIM applications
 to import data from other mail formats (such as mbox, Maildir...).
 
-%package -n libKPim6MailImporterAkonadi6
+%package -n libKPim6MailImporterAkonadi%{kpim6_soversion}
 Summary:        MailImporter Akonadi based library for kdepim
 License:        LGPL-2.1-or-later
 Requires:       mailimporter >= %{version}
 Obsoletes:      libKF5MailImporterAkonadi5 < %{version}
 Obsoletes:      libKPim5MailImporterAkonadi5 < %{version}
 
-%description -n libKPim6MailImporterAkonadi6
+%description -n libKPim6MailImporterAkonadi%{kpim6_soversion}
 This package provides the mailimporter library for Akonadi based functions,
 used by KDE PIM applications to import data from other mail formats
 (such as mbox, Maildir...).
@@ -99,18 +101,18 @@ used by KDE PIM applications to import data from other mail formats
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6MailImporter6
-%ldconfig_scriptlets -n libKPim6MailImporterAkonadi6
+%ldconfig_scriptlets -n libKPim6MailImporter%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6MailImporterAkonadi%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/mailimporter.categories
 %{_kf6_debugdir}/mailimporter.renamecategories
 
-%files -n libKPim6MailImporter6
+%files -n libKPim6MailImporter%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6MailImporter.so.*
 
-%files -n libKPim6MailImporterAkonadi6
+%files -n libKPim6MailImporterAkonadi%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6MailImporterAkonadi.so.*
 
 %files devel
