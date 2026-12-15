@@ -16,13 +16,15 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           akonadi-mime
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        MIME email parser for KDE PIM
 License:        LGPL-2.1-or-later
@@ -42,27 +44,27 @@ BuildRequires:  cmake(KF6Mime) >= %{kf6_version}
 BuildRequires:  cmake(KF6XmlGui) >= %{kf6_version}
 BuildRequires:  cmake(KPim6Akonadi) >= %{kpim6_version}
 BuildRequires:  pkgconfig(libxslt)
+Obsoletes:      libKPim6AkonadiMime6-lang <= %{version}
 Conflicts:      libKF6AkonadiMime5 < %{version}
 
 %description
 This package provides libraries needed for the correct parsing of email
 messages.
 
-%package -n libKPim6AkonadiMime6
+%package -n libKPim6AkonadiMime%{kpim6_soversion}
 Summary:        MIME email parser for KDE PIM - core library
 Requires:       akonadi-mime >= %{version}
-Obsoletes:      akonadi-mime-lang <= 23.04.0
 Obsoletes:      libKF5AkonadiMime5 < %{version}
 Obsoletes:      libKPim5AkonadiMime5 < %{version}
 Obsoletes:      libKPim5AkonadiMime5-lang < %{version}
 
-%description  -n libKPim6AkonadiMime6
+%description  -n libKPim6AkonadiMime%{kpim6_soversion}
 This package contains the core libraries needed for the correct parsing of email
 messages.
 
 %package -n akonadi-plugin-mime
 Summary:        MIME email parser for KDE PIM - runtime plugins
-Requires:       libKPim6AkonadiMime6 >= %{version}
+Requires:       libKPim6AkonadiMime%{kpim6_soversion} >= %{version}
 
 %description -n akonadi-plugin-mime
 This package provides plugins required by PIM applications read and write parsed
@@ -70,14 +72,14 @@ email data.
 
 %package devel
 Summary:        MIME email parser for KDE PIM - development files
-Requires:       libKPim6AkonadiMime6 = %{version}
+Requires:       libKPim6AkonadiMime%{kpim6_soversion} = %{version}
 Requires:       cmake(KPim6Akonadi) >= %{kpim6_version}
 
 %description devel
 This package contains development headers needed to use MIME message parsing
 in KDE PIM applications.
 
-%lang_package -n libKPim6AkonadiMime6
+%lang_package
 
 %prep
 %autosetup -p1 -n %{name}-%{version}
@@ -90,14 +92,14 @@ in KDE PIM applications.
 %install
 %kf6_install
 
-%find_lang libKPim6AkonadiMime6 --all-name
+%find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6AkonadiMime6
+%ldconfig_scriptlets -n libKPim6AkonadiMime%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/akonadi-mime.categories
 
-%files -n libKPim6AkonadiMime6
+%files -n libKPim6AkonadiMime%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6AkonadiMime.so.*
 
@@ -117,6 +119,6 @@ in KDE PIM applications.
 %{_kf6_cmakedir}/KPim6AkonadiMime/
 %{_kf6_libdir}/libKPim6AkonadiMime.so
 
-%files -n libKPim6AkonadiMime6-lang -f libKPim6AkonadiMime6.lang
+%files lang -f %{name}.lang
 
 %changelog
