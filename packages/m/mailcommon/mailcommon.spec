@@ -16,14 +16,16 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-%define ktextaddons_version 2.0.2
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           mailcommon
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Base KDE PIM library for mail-handling applications
 License:        GPL-2.0-only AND LGPL-2.1-or-later
@@ -75,19 +77,27 @@ ExclusiveArch:  x86_64 %{x86_64} aarch64 riscv64
 The mailcommon library is a KDE PIM project to provide a
 framework to build applications which handle e-mail.
 
-%package -n libKPim6MailCommon6
+%package -n libKPim6MailCommon%{kpim6_soversion}
 Summary:        Common Mail library for KDE PIM applications
 Requires:       mailcommon >= %{version}
 Obsoletes:      libKF5MailCommon5 < %{version}
 Obsoletes:      libKPim5MailCommon5 < %{version}
 
-%description -n libKPim6MailCommon6
+%description -n libKPim6MailCommon%{kpim6_soversion}
 This package provides the mailcommon library, a base KDE PIM library
 to build email-handling applications.
 
+%package imports
+Summary:        QML bindings for mailcommon
+Requires:       libKPim6MailCommon%{kpim6_soversion} >= %{version}
+
+%description imports
+This package provides QML bindings for the mailcommon library, a KDE PIM
+library to build email-handling applications.
+
 %package devel
 Summary:        Development package for mailcommon
-Requires:       libKPim6MailCommon6 = %{version}
+Requires:       libKPim6MailCommon%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6Completion) >= %{kf6_version}
 Requires:       cmake(KPim6Akonadi) >= %{kpim6_version}
 Requires:       cmake(KPim6AkonadiMime) >= %{kpim6_version}
@@ -116,15 +126,20 @@ This package contains the development headers for the mailcommon library.
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6MailCommon6
+%ldconfig_scriptlets -n libKPim6MailCommon%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/mailcommon.categories
 %{_kf6_debugdir}/mailcommon.renamecategories
 
-%files -n libKPim6MailCommon6
+%files -n libKPim6MailCommon%{kpim6_soversion}
 %license LICENSES/*
 %{_libdir}/libKPim6MailCommon.so.*
+
+%files imports
+%dir %{_kf6_qmldir}/org
+%dir %{_kf6_qmldir}/org/kde
+%{_kf6_qmldir}/org/kde/mailcommon/
 
 %files devel
 %{_includedir}/KPim6/MailCommon/
