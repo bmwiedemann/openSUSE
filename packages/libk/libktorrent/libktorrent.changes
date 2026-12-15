@@ -1,4 +1,37 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:43 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * PacketSocket: always lock mutex when updating upload speed
+  * Prevent stack overflow in bdecoder
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:45 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- No code change since 26.11.80
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:25 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:27 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Update mount points after changing output dir (kde#503608)
+  * DataCheckerJob: clear previous info message when checker thread starts (kde#502916)
+  * Fix num peers calculation for UDP Tracker (kde#523426)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:37 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
