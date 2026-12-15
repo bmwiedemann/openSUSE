@@ -144,4 +144,32 @@
     <comment></comment>
     <requestid>1358241</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>aa4f3ea419b58d0a40b64a92dbeb24a1</srcmd5>
+    <version>0.17.1</version>
+    <time>1797346630</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.17.1:
+  * Refuse to decode Pickle data by default, raising UnsafeDecodeError
+    unless opted in (CVE-2026-149205, bsc#1295138, GHSA-jqc8-qjfv-5m6r)
+  * Bump minimum supported versions to Python 3.12 and NumPy 2.0
+  * Migrate build system from setuptools to meson-python and move
+    sources to src/numcodecs/, dropping DISABLE_NUMCODECS_CEXT
+  * Add Meson options to build against system Blosc, Zstd, LZ4, and Zlib
+  * Add free-threaded CPython (3.14t) support; require Cython &gt;= 3.1
+  * Remove numcodecs.blosc.get_mutex in favor of a private threading.Lock
+    and allow Blosc internal threads when multiprocessing.Lock is absent
+  * Move tests from numcodecs/tests/ to top-level tests/ so they are no
+    longer installed with the package
+  * Require pcodec&gt;=1,&lt;2 and deprecate PCodec(delta_spec=&quot;none&quot;) in favor
+    of &quot;no_op&quot;
+  * Suppress NumPy 2.4 VisibleDeprecationWarning for align=0 in tests
+  * Skip test_pyzstd when pyzstd cannot be imported and drop crc32c from
+    test extras
+- Replace numcodecs-pr569-systemlibs.patch with
+  numcodecs-use-systemlibs.patch, to support the move to meson.
+- Drop patch support-numpy-2.4.patch, merged upstream.
+- Rebase numcodecs-blosc-snappy-test.patch.</comment>
+    <requestid>1406088</requestid>
+  </revision>
 </revisionlist>

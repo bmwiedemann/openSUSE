@@ -26,31 +26,31 @@
 %bcond_with test
 %endif
 Name:           python-numcodecs%{psuffix}
-Version:        0.16.5
+Version:        0.17.1
 Release:        0
 Summary:        Buffer compression and transformation codecs
 License:        MIT
 URL:            https://github.com/zarr-developers/numcodecs
 Source:         https://files.pythonhosted.org/packages/source/n/numcodecs/numcodecs-%{version}.tar.gz
-# PATCH-FEATURE-UPSTREAM numcodecs-pr569-systemlibs.patch gh#zarr-developers/numcodecs#569
-Patch0:         numcodecs-pr569-systemlibs.patch
+# PATCH-FIX-OPENSUSE Do not attempt to ship 3rd party licenses
+Patch0:         numcodecs-use-systemlibs.patch
 # PATCH-FIX-OPENSUSE numcodecs-blosc-snappy-test.patch code@bnavigator.de -- allow testing snappy from the systemlib c-blosc compressors
 Patch1:         numcodecs-blosc-snappy-test.patch
-# PATCH-FIX-OPENSUSE Ignore VisibleDeprecationWarning gh#zarr-developers/numcodecs#820
-Patch2:         support-numpy-2.4.patch
-BuildRequires:  %{python_module Cython}
-BuildRequires:  %{python_module base >= 3.11}
-BuildRequires:  %{python_module numpy-devel >= 1.24}
+BuildRequires:  %{python_module Cython >= 3.1}
+BuildRequires:  %{python_module base >= 3.12}
+BuildRequires:  %{python_module build}
+BuildRequires:  %{python_module meson-python >= 0.17}
+BuildRequires:  %{python_module numpy-devel >= 2}
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module pkgconfig}
-BuildRequires:  %{python_module py-cpuinfo}
-BuildRequires:  %{python_module setuptools > 64}
 BuildRequires:  %{python_module setuptools_scm > 6.2}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  blosc-devel >= 1.21.5
 BuildRequires:  cmake
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
+BuildRequires:  meson >= 1.6.0
+BuildRequires:  ninja
+BuildRequires:  patchelf >= 0.11.0
 BuildRequires:  pkgconfig
 BuildRequires:  python-rpm-macros
 BuildRequires:  pkgconfig(liblz4) >= 1.9.3
@@ -85,9 +85,8 @@ sed -i 's/--cov=numcodecs --cov-report xml//' pyproject.toml
 %build
 %if !%{with test}
 export CFLAGS="%{optflags}"
-export NUMCODECS_USE_SYSTEM_LIBS=1
-export DISABLE_NUMCODECS_AVX2=1
-%pyproject_wheel
+# Single line + '.' required: %%pyproject_wheel breaks on '\' continuations
+%pyproject_wheel -Csetup-args=-Dsystem_blosc=enabled -Csetup-args=-Dsystem_zstd=enabled -Csetup-args=-Dsystem_lz4=enabled .
 %endif
 
 %install
@@ -99,9 +98,7 @@ export DISABLE_NUMCODECS_AVX2=1
 %if %{with test}
 %check
 # pcodec not in the distribution
-# zarr3 not for python311
-python311_ignore="--ignore %{python311_sitearch}/numcodecs/zarr3.py"
-%pytest_arch --pyargs numcodecs -rsfE --ignore=%{$python_sitearch}/numcodecs/pcodec.py ${$python_ignore}
+%pytest_arch --pyargs numcodecs -rsfE --ignore=%{$python_sitearch}/numcodecs/pcodec.py
 %endif
 
 %if !%{with test}

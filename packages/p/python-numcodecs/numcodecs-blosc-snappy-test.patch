@@ -1,8 +1,8 @@
-Index: numcodecs-0.16.5/numcodecs/tests/test_blosc.py
+Index: numcodecs-0.17.1/tests/test_blosc.py
 ===================================================================
---- numcodecs-0.16.5.orig/numcodecs/tests/test_blosc.py
-+++ numcodecs-0.16.5/numcodecs/tests/test_blosc.py
-@@ -138,6 +138,7 @@ def test_compress_complib(use_threads):
+--- numcodecs-0.17.1.orig/tests/test_blosc.py
++++ numcodecs-0.17.1/tests/test_blosc.py
+@@ -141,6 +141,7 @@ def test_compress_complib(use_threads):
          'blosclz': 'BloscLZ',
          'zlib': 'Zlib',
          'zstd': 'Zstd',
