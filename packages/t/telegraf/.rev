@@ -768,4 +768,12 @@ devel:languages:go/telegraf r7 (forwarded request 758639 from jfkw)</comment>
     <comment>- Update to version 1.40.4: (forwarded request 1400069 from darix)</comment>
     <requestid>1400083</requestid>
   </revision>
+  <revision rev="73" vrev="1">
+    <srcmd5>3912d099736de04f222cfd9e791f1000</srcmd5>
+    <version>1.41.0</version>
+    <time>1797346589</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.41.0: (forwarded request 1406045 from darix)</comment>
+    <requestid>1406050</requestid>
+  </revision>
 </revisionlist>

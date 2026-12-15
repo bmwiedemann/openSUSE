@@ -1,6 +1,6 @@
 <servicedata>
   <service name="tar_scm">
     <param name="url">https://github.com/influxdata/telegraf</param>
-    <param name="changesrevision">c1b3d7f70745dd8a054256b05b421606d0077995</param>
+    <param name="changesrevision">15a441866befdc909843cd310cc8612504daf3c2</param>
   </service>
 </servicedata>
