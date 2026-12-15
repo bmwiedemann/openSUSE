@@ -1,0 +1,4 @@
+<package name="postgres-19-image" project="openSUSE:Factory">
+  <title>openSUSE Tumbleweed PostgreSQL 19</title>
+  <description>PostgreSQL 19 container based on the openSUSE Tumbleweed Base Container Image.</description>
+</package>
