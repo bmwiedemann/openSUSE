@@ -19,12 +19,12 @@
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
 
-%define name   akonadi
+%define kpim6_soversion 6_9
 
 %bcond_without kde_python_bindings
 %bcond_without released
 Name:           akonadi
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        PIM Storage Service
 License:        LGPL-2.1-or-later
@@ -92,51 +92,51 @@ Obsoletes:      akonadi-server-sqlite < %{version}
 This package contains the data files of Akonadi, the KDE PIM storage
 service.
 
-%package -n libKPim6AkonadiCore6
+%package -n libKPim6AkonadiCore%{kpim6_soversion}
 Summary:        Core Akonadi Server library
 Recommends:     akonadi
 
-%description -n libKPim6AkonadiCore6
+%description -n libKPim6AkonadiCore%{kpim6_soversion}
 This package includes the core Akonadi library, the KDE PIM storage service.
 
-%package -n libKPim6AkonadiAgentWidgetBase6
+%package -n libKPim6AkonadiAgentWidgetBase%{kpim6_soversion}
 Summary:        Akonadi Agent widget library
 Recommends:     akonadi
 
-%description -n libKPim6AkonadiAgentWidgetBase6
+%description -n libKPim6AkonadiAgentWidgetBase%{kpim6_soversion}
 This package include base widgets for Akonadi agents, part of the KDE PIM storage service.
 
-%package -n libKPim6AkonadiAgentBase6
+%package -n libKPim6AkonadiAgentBase%{kpim6_soversion}
 Summary:        Akonadi Agent base library
 Recommends:     akonadi
 
-%description -n libKPim6AkonadiAgentBase6
+%description -n libKPim6AkonadiAgentBase%{kpim6_soversion}
 This package includes the agent library for Akonadi, the KDE PIM storage service.
 
-%package -n libKPim6AkonadiWidgets6
+%package -n libKPim6AkonadiWidgets%{kpim6_soversion}
 Summary:        Akonadi Agent base library
 Recommends:     akonadi
 
-%description -n libKPim6AkonadiWidgets6
+%description -n libKPim6AkonadiWidgets%{kpim6_soversion}
 This package provides the basic GUI widgets for Akonadi, the KDE PIM storage service.
 
-%package -n libKPim6AkonadiPrivate6
+%package -n libKPim6AkonadiPrivate%{kpim6_soversion}
 Summary:        Akonadi Private Server library
 Recommends:     akonadi
 
-%description -n libKPim6AkonadiPrivate6
+%description -n libKPim6AkonadiPrivate%{kpim6_soversion}
 This package includes the Private Akonadi library for Akonadi, the KDE PIM storage service.
 
-%package -n libKPim6AkonadiXml6
+%package -n libKPim6AkonadiXml%{kpim6_soversion}
 Summary:        Akonadi Xml library
 Recommends:     akonadi
 
-%description -n libKPim6AkonadiXml6
+%description -n libKPim6AkonadiXml%{kpim6_soversion}
 This package includes the Akonadi Xml library for Akonadi, the KDE PIM storage service.
 
 %package imports
 Summary:        QtQuick components for Akonadi
-Requires:       libKPim6AkonadiCore6 = %{version}
+Requires:       libKPim6AkonadiCore%{kpim6_soversion} = %{version}
 Recommends:     akonadi
 
 %description imports
@@ -147,11 +147,11 @@ Summary:        Akonadi Framework: Build Environment
 Requires:       akonadi = %{version}
 # For the kcfg_generate_dbus_interface CMake macro
 Requires:       xsltproc
-Requires:       libKPim6AkonadiAgentBase6 = %{version}
-Requires:       libKPim6AkonadiAgentWidgetBase6 = %{version}
-Requires:       libKPim6AkonadiCore6 = %{version}
-Requires:       libKPim6AkonadiWidgets6 = %{version}
-Requires:       libKPim6AkonadiXml6 = %{version}
+Requires:       libKPim6AkonadiAgentBase%{kpim6_soversion} = %{version}
+Requires:       libKPim6AkonadiAgentWidgetBase%{kpim6_soversion} = %{version}
+Requires:       libKPim6AkonadiCore%{kpim6_soversion} = %{version}
+Requires:       libKPim6AkonadiWidgets%{kpim6_soversion} = %{version}
+Requires:       libKPim6AkonadiXml%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6Config) >= %{kf6_version}
 Requires:       cmake(KF6ConfigWidgets) >= %{kf6_version}
 Requires:       cmake(KF6CoreAddons) >= %{kf6_version}
@@ -204,12 +204,12 @@ This package provides a python interface for Akonadi.
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6AkonadiWidgets6
-%ldconfig_scriptlets -n libKPim6AkonadiCore6
-%ldconfig_scriptlets -n libKPim6AkonadiAgentBase6
-%ldconfig_scriptlets -n libKPim6AkonadiPrivate6
-%ldconfig_scriptlets -n libKPim6AkonadiXml6
-%ldconfig_scriptlets -n libKPim6AkonadiAgentWidgetBase6
+%ldconfig_scriptlets -n libKPim6AkonadiWidgets%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6AkonadiCore%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6AkonadiAgentBase%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6AkonadiPrivate%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6AkonadiXml%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6AkonadiAgentWidgetBase%{kpim6_soversion}
 
 %post
 %ldconfig
@@ -255,7 +255,7 @@ This package provides a python interface for Akonadi.
 %{_kf6_debugdir}/akonadi.categories
 %{_kf6_debugdir}/akonadi.renamecategories
 %{_kf6_iconsdir}/hicolor/*/apps/akonadi.png
-%{_kf6_iconsdir}/hicolor/scalable/apps/akonadi.svgz
+%{_kf6_iconsdir}/hicolor/scalable/apps/akonadi.svg
 %{_kf6_plugindir}/pim6/akonadi/akonadi_test_searchplugin.so
 %dir %{_kf6_plugindir}/pim6/akonadi/config/
 %{_kf6_plugindir}/pim6/akonadi/config/knutconfig.so
@@ -266,23 +266,23 @@ This package provides a python interface for Akonadi.
 %{_kf6_sharedir}/mime/packages/akonadi-mime.xml
 %{_userunitdir}/akonadi_control.service
 
-%files -n libKPim6AkonadiAgentBase6
+%files -n libKPim6AkonadiAgentBase%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6AkonadiAgentBase.so.*
 
-%files -n libKPim6AkonadiCore6
+%files -n libKPim6AkonadiCore%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6AkonadiCore.so.*
 
-%files -n libKPim6AkonadiWidgets6
+%files -n libKPim6AkonadiWidgets%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6AkonadiWidgets.so.*
 
-%files -n libKPim6AkonadiPrivate6
+%files -n libKPim6AkonadiPrivate%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6AkonadiPrivate.so.*
 
-%files -n libKPim6AkonadiXml6
+%files -n libKPim6AkonadiXml%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6AkonadiXml.so.*
 
-%files -n libKPim6AkonadiAgentWidgetBase6
+%files -n libKPim6AkonadiAgentWidgetBase%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6AkonadiAgentWidgetBase.so.*
 
 %files imports
