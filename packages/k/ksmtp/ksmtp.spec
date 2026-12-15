@@ -16,13 +16,16 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           ksmtp
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Job-based library to send email through an SMTP server
 License:        LGPL-2.1-or-later
@@ -38,32 +41,32 @@ BuildRequires:  cmake(KF6CoreAddons) >= %{kf6_version}
 BuildRequires:  cmake(KF6I18n) >= %{kf6_version}
 BuildRequires:  cmake(KF6KIO) >= %{kf6_version}
 BuildRequires:  cmake(Qt6Network) >= %{qt6_version}
+Obsoletes:      libKPim6SMTP6-lang <= %{version}
 
 %description
 KSMTP is a job based library to send email through an SMTP server.
 
-%package -n libKPim6SMTP6
+%package -n libKPim6SMTP%{kpim6_soversion}
 Summary:        Job-based library to send email through an SMTP server
 Requires:       ksmtp >= %{version}
-Obsoletes:      ksmtp-lang <= 23.04.0
 Obsoletes:      libKF5SMTP5 < %{version}
 Obsoletes:      libKPim5SMTP5 < %{version}
 Obsoletes:      libKPim5SMTP5-lang < %{version}
 
-%description -n libKPim6SMTP6
+%description -n libKPim6SMTP%{kpim6_soversion}
 KSMTP is a job based library to send email through an SMTP server. This
 package contains the KSMTP library itself.
 
 %package devel
 Summary:        Development files for KSMTP
-Requires:       libKPim6SMTP6 = %{version}
+Requires:       libKPim6SMTP%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6CoreAddons) >= %{kf6_version}
 
 %description devel
 This package contains all necessary include files and libraries needed
 to build programs that use the KSMTP library.
 
-%lang_package -n libKPim6SMTP6
+%lang_package
 
 %prep
 %autosetup -p1
@@ -76,14 +79,14 @@ to build programs that use the KSMTP library.
 %install
 %kf6_install
 
-%find_lang libKPim6SMTP6 --all-name
+%find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6SMTP6
+%ldconfig_scriptlets -n libKPim6SMTP%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/ksmtp.categories
 
-%files -n libKPim6SMTP6
+%files -n libKPim6SMTP%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6SMTP.so.*
 
@@ -92,6 +95,6 @@ to build programs that use the KSMTP library.
 %{_kf6_cmakedir}/KPim6SMTP/
 %{_kf6_libdir}/libKPim6SMTP.so
 
-%files -n libKPim6SMTP6-lang -f libKPim6SMTP6.lang
+%files lang -f %{name}.lang
 
 %changelog
