@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec 14 22:11:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.60:
+  * Mobile app for iOS/Android paired over n0 relays; Swarm mode
+    and parallel multi-agent attempts; floating tool windows;
+    one shared project per folder; Android Gradle modules;
+    WebDAV Settings Sync; plugin API 1.23, Maven build model
+  * Languages: ArkTS, WGSL, Assembly, Proto text format, Unity
+    ShaderLab and HLSL; markdown-oxide fallback; optional JSP
+    language server
+  * ecdsa 0.17.1 and p521 0.14.1 fix P-521 prehash signing
+    reusing the nonce and disclosing the key
+    (RUSTSEC-2026-0675, RUSTSEC-2026-0662)
+  * undici 8.12.4 keeps the six cache fixes; rebase the nine
+    distribution patches (Lombok agent openidea.4) and refresh
+    the cargo (732 crates) and npm (496 packages) vendors; the
+    HTTP client runs response-handler scripts on QuickJS; License
+    tags gain BSD-2-Clause (Inflector, spez), -server gains
+    Apache-2.0 WITH LLVM-exception (wasmtime plugin runtime)
+
+-------------------------------------------------------------------
 Sat Dec 12 12:42:32 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.59 (through 0.1.39):

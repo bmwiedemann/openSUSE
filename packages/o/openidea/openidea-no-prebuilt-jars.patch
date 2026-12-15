@@ -13,7 +13,7 @@ jars go with them.
 
 --- a/crates/ide-sdk/src/java.rs
 +++ b/crates/ide-sdk/src/java.rs
-@@ -1636,84 +1638,52 @@ echo 'openjdk version 1.8'
+@@ -1704,84 +1704,52 @@ echo 'openjdk version 1.8'
  
  /// The same jar supplies the JDT command and the private Maven output redirector.
  pub fn kotlin_bridge_bundle(data_dir: &Path) -> Option<PathBuf> {
@@ -118,7 +118,7 @@ jars go with them.
  }
  
  /// Changes whenever the embedded Java build jar does (FNV-1a of its bytes), so build models
-@@ -1807,12 +1777,9 @@ mod junit_launcher_tests {
+@@ -1875,12 +1843,9 @@ mod junit_launcher_tests {
  
  /// Installs the app-owned JDT LS bundle that inspects java-debug's JVMs.
  pub fn jvm_inspect_bundle(data_dir: &Path) -> Option<PathBuf> {
@@ -134,7 +134,7 @@ jars go with them.
  }
  
  /// `version` must match the jar's `Bundle-Version`: jdtls (OSGi) caches bundles by it.
-@@ -1878,46 +1845,12 @@ fn clean_bundles(data_dir: &Path, stem: &str, current: &Path) {
+@@ -1946,46 +1911,12 @@ fn clean_bundles(data_dir: &Path, stem: &str, current: &Path) {
  #[cfg(test)]
  mod usages_bundle_tests {
      #[test]
@@ -189,20 +189,21 @@ jars go with them.
  }
 --- a/crates/ide-tools/src/registry.rs
 +++ b/crates/ide-tools/src/registry.rs
-@@ -1107,16 +1107,16 @@ pub static TOOLS: &[ToolSpec] = &[
+@@ -1107,17 +1107,16 @@ pub static TOOLS: &[ToolSpec] = &[
          display: "Lombok (jdtls agent)",
          kind: Plugin,
          commands: &["lombok.jar"],
 -        // Equinox removed getModuleClassLoader(boolean), breaking lombok.config lookup (lombok#4059);
 -        // ECJ 3.46.200 keeps the constructor call in a constructor's statements, which
 -        // @SneakyThrows / @NonNull must not wrap or precede (lombok#4089).
--        // Builders on compact record constructors need the patch in java/lombok/patches.
+-        // Builders on compact record constructors and @SneakyThrows on interface methods need the
+-        // patches in java/lombok/patches.
 -        // Return to Maven Central once an official release includes all of these fixes.
 -        // Source commit, build instructions and checksum: java/lombok/README.md.
 -        method: Method::Bundled {
--            filename: "lombok-1.18.48-openidea.3.jar",
--            version: "1.18.48-openidea.3",
--            bytes: include_bytes!("../../../java/lombok/lombok-1.18.48-openidea.3.jar"),
+-            filename: "lombok-1.18.48-openidea.4.jar",
+-            version: "1.18.48-openidea.4",
+-            bytes: include_bytes!("../../../java/lombok/lombok-1.18.48-openidea.4.jar"),
 +        // Distribution build: the prebuilt patched agent is not shipped; jdtls
 +        // takes Lombok from the Maven or Gradle cache or a -javaagent option.
 +        method: Method::Release {
@@ -231,15 +232,15 @@ jars go with them.
 -            fs::create_dir_all(legacy.parent().unwrap()).unwrap();
 -            fs::write(&legacy, b"old official agent").unwrap();
 -            fs::write(env.root.join("lombok").join(MANIFEST), r#"{"version":"1.18.48"}"#).unwrap();
--            let previous = env.root.join("lombok/bin/lombok-1.18.48-openidea.2.jar");
+-            let previous = env.root.join("lombok/bin/lombok-1.18.48-openidea.3.jar");
 -            fs::write(&previous, b"previous bundled agent").unwrap();
 -            let tools = Tools::with_paths(env.root.clone(), OsString::new(), Platform { os, arch });
 -            let info = tools.info("lombok", &[]).unwrap();
 -            let path = managed_bundle(env.root.parent().unwrap(), "lombok").unwrap();
 -            assert_eq!(info.status, ToolStatus::Installed);
--            assert_eq!(info.version.as_deref(), Some("1.18.48-openidea.3"));
+-            assert_eq!(info.version.as_deref(), Some("1.18.48-openidea.4"));
 -            assert_eq!(info.path, Some(path.clone().into()));
--            assert_eq!(path.file_name().unwrap(), "lombok-1.18.48-openidea.3.jar");
+-            assert_eq!(path.file_name().unwrap(), "lombok-1.18.48-openidea.4.jar");
 -            assert!(!info.can_install && !info.can_uninstall);
 -            assert_eq!(tools.unavailable_reason(registry::find("lombok").unwrap()), None);
 -            assert_eq!(fs::read(&legacy).unwrap(), b"old official agent", "other windows may still use it");

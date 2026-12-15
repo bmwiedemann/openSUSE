@@ -20,20 +20,21 @@
 # Full DWARF pushed upstream's fat-LTO link past 37 GB: line tables only, as zed
 %global build_rustflags -Clink-arg=-Wl,-z,relro,-z,now -C debuginfo=1 -C strip=none
 Name:           openidea
-Version:        0.1.59
+Version:        0.1.60
 Release:        0
 Summary:        IntelliJ IDEA-style IDE with a Rust core
 # Legal-Review-Notice: upstream is Apache-2.0; the rest is derived from what the
 # binary carries, not from upstream's THIRD_PARTY_LICENSES.md.
-#  * Rust: 726 crates linked on Linux (no proc-macros), MIT or Apache-2.0 arm taken
+#  * Rust: 732 crates linked on Linux (no proc-macros), MIT or Apache-2.0 arm taken
 #  * Wasmtime, Cranelift: Apache-2.0 WITH LLVM-exception
 #  * oracledb (Oracle data sources): UPL-1.0 OR Apache-2.0,
 #    distributed under the Apache-2.0 arm
 #  * spellbook, nucleo-matcher, option-ext, cssparser 0.38.0 and
-#    macros, dtoa-short, selectors 0.41.0: MPL-2.0
+#    macros, dtoa-short, selectors 0.41.0, version-ranges: MPL-2.0
 #  * webpki-roots: CDLA-Permissive-2.0; notify: CC0-1.0; ICU crates: Unicode-3.0
-#  * foldhash, zlib-rs: Zlib
-#  * ring, aws-lc, rustls-webpki, dalek and others: ISC, BSD-3-Clause
+#  * foldhash, slotmap, zlib-rs: Zlib
+#  * ring, aws-lc, rustls-webpki, dalek and others: ISC, BSD-3-Clause;
+#    Inflector, spez: BSD-2-Clause
 #  * Vite bundle (npm packages, per its source maps): MIT, ISC; d3: BSD-3-Clause
 #  * chevrotain, dompurify (Apache-2.0 arm): Apache-2.0; elkjs (mermaid ELK): EPL-2.0
 #  * Inter and JetBrains Mono fonts in the bundle: OFL-1.1
@@ -43,14 +44,15 @@ Summary:        IntelliJ IDEA-style IDE with a Rust core
 #    java-build, jdbc-bridge, junit-runner, jvm-inspect, sample plugins
 #  * Not shipped: dev-only npm tools; rolldown (MIT), lightningcss (MPL-2.0): build only
 #  * MPL-2.0 and EPL-2.0 sources ship in the source package
-License:        Apache-2.0 AND MIT AND Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND EPL-2.0 AND ISC AND MPL-2.0 AND OFL-1.1 AND Unicode-3.0 AND Zlib
+License:        Apache-2.0 AND MIT AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND EPL-2.0 AND ISC AND MPL-2.0 AND OFL-1.1 AND Unicode-3.0 AND Zlib
 URL:            https://github.com/l0ng-ai/openidea
 # Tag repacked without prebuilt jars, fixture/official plugin.wasm and
 # p0-probe full/min.wasm (their .wasm.sources provenance files stay)
 Source0:        %{name}-%{version}.tar.zst
 # All vendor trees: cargo_vendor update=false filter=true, minus prebuilt files and
 # their .cargo-checksum.json entries. Here: aws-lc-sys, ring Windows nasm objects, binary
-# fixtures of libloading, wit-parser, wry, async-compression; wit-component's libdl.so
+# fixtures of libloading (0.7.4 and 0.8.9 test DLLs), wit-parser, wry, async-compression,
+# rquickjs-sys's WASI libc.a (wasm-only); wit-component's libdl.so
 # emptied: only its dylib Linker reads it, which wasmtime bindgen never calls.
 # The registry tree ships as vendor.d/: upstream's [patch.crates-io] path dependency lives
 # in the source tree's own vendor/ dir, which a directory source would otherwise scan.
@@ -154,11 +156,12 @@ and for a missing one the IDE names the openSUSE package to install.
 
 %package server
 Summary:        Remote development server for OpenIDEA
-# Legal-Review-Notice: derived as above, over the 590 crates linked into openidea-server.
-#  * No GUI, Wasmtime or frontend: no Apache-2.0 WITH LLVM-exception, EPL-2.0, OFL-1.1
-#  * MPL-2.0, CDLA-Permissive-2.0, CC0-1.0, Unicode-3.0, Zlib, ISC, BSD-3-Clause:
-#    from the same crates as above
-License:        Apache-2.0 AND MIT AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND ISC AND MPL-2.0 AND Unicode-3.0 AND Zlib
+# Legal-Review-Notice: derived as above, over the 613 crates linked into openidea-server.
+#  * No GUI or frontend: no EPL-2.0, OFL-1.1
+#  * Wasmtime, Cranelift (plugin runtime): Apache-2.0 WITH LLVM-exception
+#  * MPL-2.0, CDLA-Permissive-2.0, CC0-1.0, Unicode-3.0, Zlib, ISC, BSD-3-Clause,
+#    BSD-2-Clause: from the same crates as above
+License:        Apache-2.0 AND MIT AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND ISC AND MPL-2.0 AND Unicode-3.0 AND Zlib
 
 %description server
 openidea-server is the OpenIDEA backend for remote development. When
@@ -188,6 +191,7 @@ patch -s -p1 -d node_modules/@codemirror/view < patches/@codemirror__view.patch
 patch -s -p1 -d node_modules/@codemirror/language < patches/@codemirror__language@6.13.1.patch
 patch -s -p1 -d node_modules/@lezer/lr < patches/@lezer__lr.patch
 patch -s -p1 -d node_modules/@replit/codemirror-vim-core < patches/@replit__codemirror-vim-core@0.1.0.patch
+patch -s -p1 -d node_modules/@replit/codemirror-vim < patches/@replit__codemirror-vim@6.4.0.patch
 # Build-time helpers only: no LTO, so they build quickly.
 export CARGO_HOME=$PWD/.cargo-home CARGO_NET_OFFLINE=true
 export CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16

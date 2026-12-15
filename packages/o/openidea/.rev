@@ -47,4 +47,15 @@
     <comment>Update openidea to 0.1.59: wasmtime 51.0.1 security refresh, gix/KaTeX CVE fixes, 9 patches rebased.</comment>
     <requestid>1405592</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>fd544b9ba10a9b1d51d34a6869b60c67</srcmd5>
+    <version>0.1.60</version>
+    <time>1797346625</time>
+    <user>anag_factory</user>
+    <comment>Update openidea to v0.1.60 (upstream stable 2026-12-13)
+- Mobile app, Swarm mode, plugin API 1.23, new language servers
+- ecdsa/p521 P-521 prehash fix (RUSTSEC-2026-0675, RUSTSEC-2026-0662)
+- Rebased patches, refreshed cargo/npm vendors, BSD-2-Clause tags</comment>
+    <requestid>1406076</requestid>
+  </revision>
 </revisionlist>

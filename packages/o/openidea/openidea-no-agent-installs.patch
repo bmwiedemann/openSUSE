@@ -36,16 +36,16 @@ the other built-in agents (Gemini CLI, OpenCode, Goose, ...).
      (
 --- a/crates/ide-agent/src/registry.rs
 +++ b/crates/ide-agent/src/registry.rs
-@@ -27,6 +27,8 @@ pub const REGISTRY_URL: &str = "https://cdn.agentclientprotocol.com/registry/v1/
+@@ -26,6 +26,8 @@ use std::time::Duration;
+ pub const REGISTRY_URL: &str = "https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json";
  const COPILOT_RELEASE_BASE: &str = "https://github.com/github/copilot-cli/releases/download";
  const MAX_REGISTRY_BYTES: u64 = 1024 * 1024;
- const MAX_CHECKSUM_BYTES: u64 = 64 * 1024;
 +/// Distribution build: agents are never downloaded from the registry, nor its index.
 +const DISTRIBUTION_BUILD: bool = true;
  /// [`maintain`] refreshes a saved index older than this, so updates show without opening
  /// the registry.
  const REFRESH_AFTER: Duration = Duration::from_secs(24 * 60 * 60);
-@@ -320,7 +322,10 @@ fn canonical_id(id: &str) -> &str {
+@@ -319,7 +321,10 @@ fn canonical_id(id: &str) -> &str {
  }
  
  fn is_builtin(id: &str) -> bool {
@@ -57,7 +57,7 @@ the other built-in agents (Gemini CLI, OpenCode, Goose, ...).
  }
  
  fn on_path(command: &str) -> bool {
-@@ -449,6 +454,11 @@ fn check_spec(spec: &str) -> IdeResult<()> {
+@@ -427,6 +432,11 @@ fn check_spec(spec: &str) -> IdeResult<()> {
  }
  
  fn fetch(paths: &RegistryPaths, cancel: &CancellationToken) -> IdeResult<String> {
@@ -69,7 +69,7 @@ the other built-in agents (Gemini CLI, OpenCode, Goose, ...).
      let http = http()?;
      let text = http.get_text_limited(REGISTRY_URL, Some(MAX_REGISTRY_BYTES), cancel)?;
      parse(&text)?;
-@@ -491,6 +501,13 @@ pub fn install(
+@@ -470,6 +480,13 @@ pub fn install(
          .iter()
          .find(|e| e.id == id)
          .ok_or_else(|| IdeError::not_found(format!("{id} is not in the ACP Registry")))?;
