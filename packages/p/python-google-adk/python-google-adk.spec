@@ -16,27 +16,29 @@
 #
 
 
+%if 0%{?suse_version} > 1500
+%bcond_without libalternatives
+%else
+%bcond_with libalternatives
+%endif
 %{?sle15_python_module_pythons}
 Name:           python-google-adk
-Version:        2.2.0
+Version:        2.16.1
 Release:        0
 Summary:        An open-source, code-first Python toolkit for building AI agents
 License:        Apache-2.0
 URL:            https://github.com/google/adk-python
 Source:         https://github.com/google/adk-python/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-BuildRequires:  %{python_module flit-core}
-BuildRequires:  %{python_module flit}
-BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module setuptools}
-BuildRequires:  %{python_module wheel}
-BuildRequires:  python-rpm-macros
 # Core dependencies
+BuildRequires:  %{python_module Authlib >= 1.9.1}
 BuildRequires:  %{python_module PyYAML}
-BuildRequires:  %{python_module Authlib}
 BuildRequires:  %{python_module aiosqlite}
 BuildRequires:  %{python_module anyio}
 BuildRequires:  %{python_module click}
+BuildRequires:  %{python_module cryptography >= 42}
 BuildRequires:  %{python_module fastapi}
+BuildRequires:  %{python_module flit-core}
+BuildRequires:  %{python_module flit}
 BuildRequires:  %{python_module google-api-python-client}
 BuildRequires:  %{python_module google-auth}
 BuildRequires:  %{python_module google-cloud-aiplatform}
@@ -63,31 +65,31 @@ BuildRequires:  %{python_module opentelemetry-exporter-otlp-proto-http}
 BuildRequires:  %{python_module opentelemetry-resourcedetector-gcp}
 BuildRequires:  %{python_module opentelemetry-sdk}
 BuildRequires:  %{python_module packaging}
+BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pydantic}
 BuildRequires:  %{python_module python-dateutil}
 BuildRequires:  %{python_module python-dotenv}
 BuildRequires:  %{python_module python-multipart}
 BuildRequires:  %{python_module requests}
+BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module sqlalchemy-spanner}
 BuildRequires:  %{python_module sqlalchemy}
 BuildRequires:  %{python_module starlette}
 BuildRequires:  %{python_module tenacity}
 BuildRequires:  %{python_module typing-extensions}
-BuildRequires:  %{python_module tzlocal}
 BuildRequires:  %{python_module uvicorn}
 BuildRequires:  %{python_module watchdog}
 BuildRequires:  %{python_module websockets}
+BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires(post): update-alternatives
-Requires(postun): update-alternatives
-BuildArch:      noarch
 # Runtime dependencies
+Requires:       python-Authlib >= 1.9.1
 Requires:       python-PyYAML
-Requires:       python-Authlib
 Requires:       python-aiosqlite
 Requires:       python-anyio
 Requires:       python-click
+Requires:       python-cryptography >= 42
 Requires:       python-fastapi
 Requires:       python-google-api-python-client
 Requires:       python-google-auth
@@ -124,11 +126,19 @@ Requires:       python-sqlalchemy-spanner
 Requires:       python-starlette
 Requires:       python-tenacity
 Requires:       python-typing-extensions
-Requires:       python-tzlocal
 Requires:       python-uvicorn
 Requires:       python-watchdog
 Requires:       python-websockets
-
+BuildArch:      noarch
+%if %{with libalternatives}
+BuildRequires:  alts
+%endif
+%if %{with libalternatives}
+Requires:       alts
+%else
+Requires(post): update-alternatives
+Requires(postun): update-alternatives
+%endif
 %python_subpackages
 
 %description
@@ -153,6 +163,9 @@ An open-source, code-first Python toolkit for building, evaluating, and deployin
 
 %postun
 %python_uninstall_alternative adk
+
+%pre
+%python_libalternatives_reset_alternative adk
 
 %files %{python_files}
 %doc README.md

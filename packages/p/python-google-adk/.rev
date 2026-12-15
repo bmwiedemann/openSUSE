@@ -44,4 +44,12 @@
   * Computer Use View for screenshots and logs</comment>
     <requestid>1359730</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>e1d30397c85e40adacc9600f73e79dce</srcmd5>
+    <version>2.16.1</version>
+    <time>1797346551</time>
+    <user>anag_factory</user>
+    <comment>Update python-google-adk to 2.16.1 (CVE-2026-115522 fix).</comment>
+    <requestid>1405991</requestid>
+  </revision>
 </revisionlist>

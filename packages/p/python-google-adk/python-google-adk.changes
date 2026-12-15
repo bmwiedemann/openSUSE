@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sun Dec 13 10:09:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update from 2.2.0 to 2.16.1 (crosses 2.3.0, 2.4.0, 2.5.0,
+  2.6.0, 2.6.1, 2.6.2, 2.6.3, 2.7.0, 2.7.1, 2.8.0, 2.9.0,
+  2.9.1, 2.9.2, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0,
+  2.14.1, 2.15.0, 2.15.1, 2.16.0)
+  * CVE-2026-115522: improper storage path scoping allows
+    cross-application artifact data access (boo#1288906)
+  * A2A integration stable with CLI agent-card generation; serve
+    agents over MCP; MCP SDK 2.x support keeping 1.x compat
+  * Sandboxes isolated per user or session; declarative YAML graph
+    workflows with retries and confirmation gates
+  * Gemini 4 Live, Anthropic thinking, OpenAI reasoning models;
+    failover, Jinja2 templates, LiveKit voice agents
+  * MongoDB sessions and memory, SQLite memory, BigQuery writes,
+    Model Armor guardrails, evaluation cost metrics
+  * Requires mcp < 3 (allows devel mcp 2.3.0); add new
+    cryptography dependency, drop tzlocal, require Authlib
+    >= 1.9.1; switch from update-alternatives to libalternatives
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list
+
+-------------------------------------------------------------------
 Tue Jun 16 08:28:37 UTC 2026 - Christian Goll <cgoll@suse.com>
 
 - Update from 1.29.0 to 2.2.0
