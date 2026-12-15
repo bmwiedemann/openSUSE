@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kdeconnect-kde
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Integration of Android with Linux desktops
 License:        GPL-2.0-or-later
@@ -66,7 +66,7 @@ BuildRequires:  cmake(Qt6QuickControls2) >= %{qt6_version}
 BuildRequires:  cmake(Qt6QuickWidgets) >= %{qt6_version}
 BuildRequires:  cmake(Qt6WaylandClient) >= %{qt6_version}
 BuildRequires:  pkgconfig(dbus-1)
-BuildRequires:  pkgconfig(libei-1.0)
+BuildRequires:  pkgconfig(libei-1.0) >= 1.6
 BuildRequires:  pkgconfig(libevdev)
 BuildRequires:  pkgconfig(libfakekey)
 BuildRequires:  pkgconfig(openssl)
@@ -194,7 +194,6 @@ true
 %{_kf6_configdir}/autostart/org.kde.kdeconnect.daemon.desktop
 %{_kf6_debugdir}/kdeconnect-kde.categories
 %{_kf6_iconsdir}/hicolor/*/apps/kdeconnect*.svg
-%{_kf6_iconsdir}/hicolor/*/status/*.svg
 %{_kf6_libdir}/libkdeconnectcore.so.*
 %{_kf6_notificationsdir}/kdeconnect.notifyrc
 %{_kf6_plasmadir}/plasmoids/org.kde.kdeconnect/

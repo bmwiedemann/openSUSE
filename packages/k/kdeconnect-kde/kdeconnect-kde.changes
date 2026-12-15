@@ -1,4 +1,59 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:57 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * share: Fix default download path shown in settings (kde#529761)
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:00 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * MprisControl: Disable stop button on macOS default player
+  * Fix crash when a Bluetooth channel closes during a read
+  * Fail incoming file transfer when the payload connection fails (kde#528939)
+  * Re-add builds for intel macs on stable branches
+  * Ignore goodbye records
+  * Only append .local if not already there
+  * SMS: Use a pair of timestamp & id as the key (kde#528719)
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:31 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:33 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Fix kdeconnectd deadlock by not holding the lock during the loopback requestConversation D-Bus call (kde#525025)
+  * sendnotifications: Fix crash when the D-Bus listener thread stops (kde#527975)
+  * share: Use KIO::OpenUrlJob to open received URLs on Linux (kde#527115)
+  * mprisremote: Use player's own position instead of current plugin player (kde#523057)
+  * Cache isAnyDismissable to avoid N*N dbus calls (kde#527656)
+  * app: Add accessible name and tooltip to navigation drawer handle (kde#526978)
+  * mpriscontrol: Send playback rate in network packet (kde#469617)
+  * smsapp: Fix multiple OK buttons accumulating in attachment error dialog (kde#526292)
+  * Do not re-open plugin settings if already open (kde#526133)
+  * Implement reconnection if Android disconnects (kde#507578)
+  * Add missing NoProxy (kde#524483)
+  * Do not inherit parent file descriptors when forking (kde#525624)
+  * plasmoid: Fix orientation of arrow to expand/collapse notifications (kde#524889)
+  * Fix crash if icon downloads after the notification is closed (kde#524908)
+  * Fix TCP keepalive tuning being compiled out on macOS (kde#524523)
+  * Fix kdeconnect-cli --list-notifications Returning Nothing (kde#440602)
+  * mousepad: Use ei_device_text_utf8_with_length for text (kde#395854)
+  * Keep files that arrive whole but not in the announced size (kde#523547)
+  * Protect from creation/modification timestamps being 0 (kde#523078)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:34 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
