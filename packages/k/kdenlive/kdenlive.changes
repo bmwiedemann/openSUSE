@@ -1,4 +1,80 @@
 -------------------------------------------------------------------
+Sat Dec 12 09:31:46 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Add upstream fix:
+  * 0001-Fix-startup-crash-with-global-menu-enabled.patch
+
+-------------------------------------------------------------------
+Wed Dec  9 17:12:59 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Fix trying to paint hundreds of useless ruler ticks slowing down switching between bin clips
+  * Fix audio levels only displayed the first 2 channels in 5.1 projects, and timeline incorrectly downmixed to stereo
+  * Fix timeline ruler not using fill timeline length on opening
+  * Drop Screen Grab
+  * Properly resize sequence clip on duration mismatch
+  * Fix windows test failure
+  * Fix autoduck - transition must be set on the track that needs its volume adjusted
+  * Fix crashes when saving custom keybindings (kde#529452)
+  * Don't unnecessarily read disk to check if a profy profile is valid, highlight problematic params on validation failure
+  * Use a mixer glyph for the Audio Mixer toolbar button
+  * Don't unnecessarily warn on unknown document proxy profile if profile only contains safe parameters
+  * Fix sharing render through kdeconnect
+  * Fix moving zone from timeline ruler breaks setting in/out
+  * Fix pasting text in titler created invalid format and wrong font color on rendering
+  * Fix possible crash in titler on keypress and selection issue
+  * Fix default strength of the frei0r HQ 3D denoiser
+  * Fix the x264-vaapi-scale proxy profile
+  * Stop hiding the avfilter HQ 3D denoiser
+  * Fix right click in title widget leaves item stuck
+  * Fix crash when collapsing all effects
+  * IMPROV: [Bin] Improve column resizing behavior
+  * Fix qml error
+  * Fix typo
+  * Fix qml warnings
+  * Fix object mask crash on frames with a box but no points (kde#529442)
+  * Fix Effect Stack stuck on clip on preview mask. Replaces !1151
+  * fix bin icon view inconsistency (kde#493080)
+  * Fix Add Clip dialog defaulting to empty User Files filter
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:02 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Too many changes since 26.11.80, only listing bugfixes:
+  * Support uppercase image extensions in Title Editor image dialog (kde#463341)
+  * Fix cursor position for Change Speed PrecisionSpinBox editing (kde#525463)
+  * Fix subtitle sytle font selection on MacOS (kde#529299)
+  * Project: prevent duplicate profile switch prompts on multiple clip import Check if the incoming profile already matches the active project profile before showing any dialog. Track declined profiles to avoid repeated prompts in the same batch. (kde#492562)
+  * Allow importing clips by double clicking empty space on folder row (kde#502215)
+  * FIX: [Project Monitor] Frame presentation issues (kde#498978)
+  * Library: prevent long filenames from overflowing out of bounds (kde#528958)
+  * StatusBar: prevent selection label from being vertically clipped (kde#501571)
+  * fix(crash): Use after free bug on Whisper model download when dialog box closed before... (kde#528090)
+  * Add help button to Stabilize Clip dialog (kde#498466)
+  * Fix expanding a library clip with several audio streams (kde#526206)
+  * Fix inserting Unicode characters above U+FFFF in the titler (kde#526407)
+  * Fix clip properties frame rate losing focus after every keystroke (kde#528720)
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:34 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 23:46:55 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes to list here.
+- Drop 0001-Remove-unused-qml-imports.patch
+
+-------------------------------------------------------------------
 Sat Nov 14 23:10:59 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Make sure kdenlive is rebuilt if opentimelineio is updated (boo#1290457)

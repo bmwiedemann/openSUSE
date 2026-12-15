@@ -22,7 +22,7 @@
 
 %bcond_without released
 Name:           kdenlive
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Non-linear video editor
 License:        GPL-3.0-or-later
@@ -33,7 +33,7 @@ Source1:        https://download.kde.org/stable/release-service/%{version}/src/%
 Source2:        applications.keyring
 %endif
 # PATCH-FIX-UPSTREAM
-Patch0:         0001-Remove-unused-qml-imports.patch
+Patch0:         0001-Fix-startup-crash-with-global-menu-enabled.patch
 BuildRequires:  fdupes
 BuildRequires:  kf6-extra-cmake-modules >= %{kf6_version}
 BuildRequires:  pkgconfig
@@ -121,9 +121,7 @@ work.
 %autosetup -p1
 
 %build
-%cmake_kf6 \
-  -DFETCH_OTIO:BOOL=FALSE \
-  -DBUILD_RUN_QMLLINT:BOOL=FALSE
+%cmake_kf6 -DFETCH_OTIO:BOOL=FALSE
 
 %kf6_build
 
@@ -142,7 +140,6 @@ rm -r %{buildroot}%{_datadir}/doc/Kdenlive
 %files
 %license LICENSES/*
 %doc AUTHORS README.md
-%doc %lang(en) %{_kf6_htmldir}/en/kdenlive/
 %dir %{_kf6_plugindir}/kf6/thumbcreator
 %{_kf6_applicationsdir}/org.kde.kdenlive.desktop
 %{_kf6_appstreamdir}/org.kde.kdenlive.appdata.xml
