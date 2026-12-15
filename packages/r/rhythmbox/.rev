@@ -866,4 +866,12 @@
   + Updated translations.</comment>
     <requestid>1373533</requestid>
   </revision>
+  <revision rev="110" vrev="2">
+    <srcmd5>a94588e789d7b77541363a038f3c0392</srcmd5>
+    <version>3.5.1</version>
+    <time>1797346664</time>
+    <user>anag_factory</user>
+    <comment>- Add typelib(Peas) dependency. (bsc#1294323)</comment>
+    <requestid>1406139</requestid>
+  </revision>
 </revisionlist>

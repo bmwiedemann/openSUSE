@@ -67,6 +67,7 @@ BuildRequires:  pkgconfig(pango)
 BuildRequires:  pkgconfig(pygobject-3.0) >= 3.53.0
 BuildRequires:  pkgconfig(tdb) >= 1.2.6
 BuildRequires:  pkgconfig(totem-plparser) >= 3.2.0
+Requires:       typelib(Peas) = 1.0
 Requires:       gstreamer-plugins-base
 Requires:       gstreamer-plugins-good
 # For python plugins
