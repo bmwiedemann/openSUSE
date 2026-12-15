@@ -339,4 +339,23 @@ update to version v2.5
   * Add support for Python 3.15.</comment>
     <requestid>1382337</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>65029b3b24eed746e14003b07c708e88</srcmd5>
+    <version>3.22</version>
+    <time>1797345884</time>
+    <user>anag_factory</user>
+    <comment>- update to 3.22:
+  * Apply the Bidi Rule to every label of a domain name with a
+  * right-to-left label.
+  * Classify A-labels with a leading Punycode delimiter
+    consistently on Python 3.16.
+  * Improved error handling for certain malformed inputs.
+  * Raise the minimum supported Python version to 3.10
+  * Improve codec handling of overlong input
+  * Faster validation of plain ASCII letter-digit-hyphen labels.
+  * Clearer error messages when encode() or decode() is given an
+  * input that is not a string or bytes.
+  * Various documentation and tooling fixes.</comment>
+    <requestid>1405568</requestid>
+  </revision>
 </revisionlist>

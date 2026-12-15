@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Dec 12 21:18:40 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 3.22:
+  * Apply the Bidi Rule to every label of a domain name with a
+  * right-to-left label.
+  * Classify A-labels with a leading Punycode delimiter
+    consistently on Python 3.16.
+  * Improved error handling for certain malformed inputs.
+  * Raise the minimum supported Python version to 3.10
+  * Improve codec handling of overlong input
+  * Faster validation of plain ASCII letter-digit-hyphen labels.
+  * Clearer error messages when encode() or decode() is given an
+  * input that is not a string or bytes.
+  * Various documentation and tooling fixes.
+
+-------------------------------------------------------------------
 Sun Oct  4 15:00:45 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 3.20:
