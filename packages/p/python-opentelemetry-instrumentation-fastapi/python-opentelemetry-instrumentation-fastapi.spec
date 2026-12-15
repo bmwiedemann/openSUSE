@@ -25,9 +25,10 @@
 %bcond_with test
 %endif
 
+%define main_version 1.46.1
 %{?sle15_python_module_pythons}
 Name:           python-opentelemetry-instrumentation-fastapi%{?psuffix}
-Version:        0.66b1
+Version:        0.67b1
 Release:        0
 Summary:        OpenTelemetry FastAPI Instrumentation
 License:        Apache-2.0
