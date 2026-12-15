@@ -17,14 +17,15 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-%define ktextaddons_version 2.0.2
-
+#
+%define kpim6_version 6.9.0
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           kdepim-addons
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Addons for KDE PIM applications
 License:        GPL-2.0-only
@@ -46,6 +47,7 @@ BuildRequires:  cmake(Gpgmepp)
 BuildRequires:  cmake(KF6CalendarCore) >= %{kf6_version}
 BuildRequires:  cmake(KF6Config) >= %{kf6_version}
 BuildRequires:  cmake(KF6Contacts) >= %{kf6_version}
+BuildRequires:  cmake(KF6Crash) >= %{kf6_version}
 BuildRequires:  cmake(KF6DBusAddons) >= %{kf6_version}
 BuildRequires:  cmake(KF6Declarative) >= %{kf6_version}
 BuildRequires:  cmake(KF6GuiAddons) >= %{kf6_version}
@@ -55,6 +57,7 @@ BuildRequires:  cmake(KF6IconThemes) >= %{kf6_version}
 BuildRequires:  cmake(KF6KCMUtils) >= %{kf6_version}
 BuildRequires:  cmake(KF6KIO) >= %{kf6_version}
 BuildRequires:  cmake(KF6Mime) >= %{kf6_version}
+BuildRequires:  cmake(KF6Notifications) >= %{kf6_version}
 BuildRequires:  cmake(KF6Parts) >= %{kf6_version}
 BuildRequires:  cmake(KF6Prison) >= %{kf6_version}
 BuildRequires:  cmake(KF6SyntaxHighlighting) >= %{kf6_version}
@@ -70,7 +73,6 @@ BuildRequires:  cmake(KPim6Akonadi) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiCalendar) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiContactWidgets) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6CalendarSupport) >= %{kpim6_version}
-BuildRequires:  cmake(KPim6CalendarUtils) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6EventViews) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6GrantleeTheme) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6Gravatar) >= %{kpim6_version}
@@ -106,14 +108,21 @@ ExclusiveArch:  x86_64 %{x86_64} aarch64 riscv64
 Addons for KDE PIM applications, such as extensions for KMail, additional
 themes, and plugins providing extra or advanced functionality.
 
+%package imports
+Summary:        QtQuick plugins for KDE PIM addons
+
+%description imports
+Addons for KDE PIM applications, such as extensions for KMail, additional
+themes, and plugins providing extra or advanced functionality. This package
+provides QtQuick plugins to use these addons in applications written in QML.
+
 %lang_package
 
 %prep
 %autosetup -p1 -a3
 
 %build
-%cmake_kf6 \
-  -DKDEPIM_RUN_AKONADI_TEST:BOOL=FALSE
+%cmake_kf6
 
 %kf6_build
 
@@ -132,11 +141,11 @@ themes, and plugins providing extra or advanced functionality.
 %{_kf6_bindir}/kmail_sav.sh
 %{_kf6_configdir}/kmail.antispamrc
 %{_kf6_configdir}/kmail.antivirusrc
+%{_kf6_configkcfgdir}/webengineurlinterceptoradblock.kcfg
 %{_kf6_debugdir}/kdepim-addons.categories
 %{_kf6_debugdir}/kdepim-addons.renamecategories
 %{_kf6_libdir}/libadblockplugin.so.*
 %{_kf6_libdir}/libakonadidatasetools.so.*
-%{_kf6_libdir}/libKPim6AutoGenerateText.so.*
 %{_kf6_libdir}/libdkimverifyconfigure.so.*
 %{_kf6_libdir}/libexpireaccounttrashfolderconfig.so.*
 %{_kf6_libdir}/libfolderconfiguresettings.so.*
@@ -144,18 +153,19 @@ themes, and plugins providing extra or advanced functionality.
 %{_kf6_libdir}/libkmailconfirmbeforedeleting.so.*
 %{_kf6_libdir}/libkmailmarkdown.so.*
 %{_kf6_libdir}/libkmailquicktextpluginprivate.so.*
+%{_kf6_libdir}/libKPim6AutoGenerateText.so.*
 %{_kf6_libdir}/libopenurlwithconfigure.so.*
 %{_kf6_libdir}/libshorturlpluginprivate.so.*
-%dir %{_kf6_plugindir}/pim6
-%{_kf6_plugindir}/pim6/akonadi/
-%{_kf6_plugindir}/pim6/contacteditor/
-%{_kf6_plugindir}/pim6/importwizard/
-%{_kf6_plugindir}/pim6/kaddressbook/
-%dir %{_kf6_plugindir}/pim6/kcms
 %dir %{_kf6_plugindir}/autogeneratetext
 %dir %{_kf6_plugindir}/autogeneratetext/toolplugins
 %{_kf6_plugindir}/autogeneratetext/toolplugins/kaichat_addressbookplugin.so
 %{_kf6_plugindir}/autogeneratetext/toolplugins/kaichat_calendarplugin.so
+%{_kf6_plugindir}/pim6/akonadi/
+%{_kf6_plugindir}/pim6/contacteditor/
+%{_kf6_plugindir}/pim6/importwizard/
+%{_kf6_plugindir}/pim6/kaddressbook/
+%dir %{_kf6_plugindir}/pim6
+%dir %{_kf6_plugindir}/pim6/kcms
 %{_kf6_plugindir}/pim6/kcms/kleopatra/
 %{_kf6_plugindir}/pim6/kmail/
 %{_kf6_plugindir}/pim6/ldapactivities/
@@ -167,8 +177,15 @@ themes, and plugins providing extra or advanced functionality.
 %{_kf6_plugindir}/pim6/templateparser/
 %{_kf6_plugindir}/pim6/webengineviewer/
 %{_kf6_plugindir}/plasmacalendarplugins/
-%dir %{_kf6_qmldir}/org/kde/plasma
-%{_kf6_qmldir}/org/kde/plasma/PimCalendars/
+%if %{pkg_vcmp cmake(KF6TextUtils) >= 2.2.81}
+%{_kf6_bindir}/akonadimcpprotocol
+%{_kf6_configdir}/autostart/org.kde.akonadimcpprotocol.desktop
+%{_kf6_notificationsdir}/akonadimcpprotocol.notifyrc
+%{_kf6_plugindir}/pim6/kcms/akonadimcpserver/
+%endif
+
+%files imports
+%{_kf6_qmldir}/org/kde/CalendarEventsPlugin
 
 %files lang -f %{name}.lang
 
