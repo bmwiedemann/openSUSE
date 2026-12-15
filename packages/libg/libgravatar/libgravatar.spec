@@ -16,13 +16,16 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           libgravatar
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Library to download and display gravatars
 License:        LGPL-2.1-or-later
@@ -41,30 +44,29 @@ BuildRequires:  cmake(KF6WidgetsAddons) >= %{kf6_version}
 BuildRequires:  cmake(KPim6PimCommon) >= %{kpim6_version}
 BuildRequires:  cmake(Qt6Network) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
+Obsoletes:      libKPim6Gravatar6-lang <= %{version}
 
 %description
 This package contains the debug categories for the libgravatar library.
 
-%package -n libKPim6Gravatar6
+%package -n libKPim6Gravatar%{kpim6_soversion}
 Summary:        Libgravatar library for KDE PIM applications
 Requires:       libgravatar
 Obsoletes:      libKF5Gravatar5 < %{version}
 Obsoletes:      libKPim5Gravatar5 < %{version}
-# Renamed
-Obsoletes:      libgravatar-lang <= 23.04.0
 
-%description -n libKPim6Gravatar6
+%description -n libKPim6Gravatar%{kpim6_soversion}
 libgravatar adds support for downloading and displaying gravatars in
 applications.
 
 %package devel
 Summary:        Development package for libgravatar
-Requires:       libKPim6Gravatar6 = %{version}
+Requires:       libKPim6Gravatar%{kpim6_soversion} = %{version}
 
 %description devel
 The development package for the libgravatar library.
 
-%lang_package -n libKPim6Gravatar6
+%lang_package
 
 %prep
 %autosetup -p1
@@ -77,15 +79,15 @@ The development package for the libgravatar library.
 %install
 %kf6_install
 
-%find_lang libKPim6Gravatar6 --all-name
+%find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6Gravatar6
+%ldconfig_scriptlets -n libKPim6Gravatar%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/libgravatar.categories
 %{_kf6_debugdir}/libgravatar.renamecategories
 
-%files -n libKPim6Gravatar6
+%files -n libKPim6Gravatar%{kpim6_soversion}
 %license LICENSES/*
 %{_libdir}/libKPim6Gravatar.so.*
 
@@ -94,6 +96,6 @@ The development package for the libgravatar library.
 %{_kf6_cmakedir}/KPim6Gravatar/
 %{_kf6_libdir}/libKPim6Gravatar.so
 
-%files -n libKPim6Gravatar6-lang -f libKPim6Gravatar6.lang
+%files lang -f %{name}.lang
 
 %changelog
