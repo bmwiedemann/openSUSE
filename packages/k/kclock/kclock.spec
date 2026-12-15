@@ -22,7 +22,7 @@
 
 %bcond_without  released
 Name:           kclock
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Clock application for Plasma
 License:        GPL-2.0-or-later
@@ -91,6 +91,7 @@ A clock application for Plasma.
 %{_kf6_appstreamdir}/org.kde.kclock.appdata.xml
 %{_kf6_bindir}/kclock
 %{_kf6_bindir}/kclockd
+%{_kf6_configkcfgdir}/kclockdsettings.kcfg
 %{_kf6_configdir}/autostart/org.kde.kclockd-autostart.desktop
 %{_kf6_dbusinterfacesdir}/org.kde.kclockd.Alarm.xml
 %{_kf6_dbusinterfacesdir}/org.kde.kclockd.AlarmModel.xml

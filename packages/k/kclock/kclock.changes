@@ -1,4 +1,61 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:55 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * kclockd: Fix stale alarm snooze state
+  * kclockd: Harden alarm ring time calculation
+  * kclockd: fix snoozing a repeating alarm past midnight (kde#529361)
+
+-------------------------------------------------------------------
+Thu Dec  3 10:43:58 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * kclockd: initialize m_justSnoozed
+  * Use org.kde.plasma.clock, make sure the time is always correct.
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:30 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:32 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * Don't requestActivate after show
+  * PipShellSurface: Set application ID
+  * PipHandler: Flash controls when PIP window appears
+  * Split PIP components into their own QML files and move them to PipHandler
+  * TimerComponent: Optionally allow to get actions back inside the circle
+  * Hide sidebar header when using Material style
+  * Handle Enter key as well
+  * Add mnemonic for Add Alarm and Add Timer
+  * Optimize org.kde.kclock SVG
+  * stopwatch: Persist state
+  * Remove duplicate desktop-id launchable in appstream metainfo
+  * alarms: Introduce context menu for alarm delegates (kde#526181)
+  * Fix build with KCLOCK_BUILD_SHELL_OVERLAY=no (kde#518903)
+  * Don't resize the timer circle as digits change
+  * timers: Fix audio path constantly adding file: prefix on each load (kde#520614)
+  * alarms: Use QMediaPlayer::setLoops(infinite) instead of manual loop (kde#516272)
+  * Make user-facing text HIG-compliant
+  * Fix time zone formatting for some locales
+  * Use KirigamiAppDefaults for setting up defaults
+  * Install kcfg file
+  * kclockd: Only request xdg background when alarms or timers are active (kde#522967)
+  * kclockd: Add methods to check if there are active alarms and timers
+  * Update README, URLs and "e.g."
+  * Improve error message when no location is found
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:31 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
