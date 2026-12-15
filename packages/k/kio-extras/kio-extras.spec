@@ -22,7 +22,7 @@
 
 %bcond_without released
 Name:           kio-extras
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Additional KIO slaves for KDE applications
 License:        GPL-2.0-or-later
@@ -134,6 +134,7 @@ This is the development package for libkioarchive6
 %{_datadir}/mime/packages/org.kde.kio.smb.xml
 %{_kf6_applicationsdir}/*.desktop
 %{_kf6_configkcfgdir}/jpegcreatorsettings5.kcfg
+%{_kf6_configkcfgdir}/kioslave.kcfg
 %{_kf6_debugdir}/kio-extras.categories
 %{_kf6_debugdir}/kio-extras.renamecategories
 %{_kf6_libexecdir}/smbnotifier
@@ -176,9 +177,8 @@ This is the development package for libkioarchive6
 %{_kf6_plugindir}/kf6/thumbcreator/textthumbnail.so
 %{_kf6_plugindir}/kf6/thumbcreator/windowsexethumbnail.so
 %{_kf6_plugindir}/kf6/thumbcreator/windowsimagethumbnail.so
-%{_kf6_plugindir}/plasma/kcms/systemsettings_qwidgets/kcm_netpref.so
-%{_kf6_plugindir}/plasma/kcms/systemsettings_qwidgets/kcm_proxy.so
 %{_kf6_plugindir}/plasma/kcms/systemsettings_qwidgets/kcm_webshortcuts.so
+%{_kf6_plugindir}/plasma/kcms/systemsettings/kcm_proxy.so
 %{_kf6_sharedir}/dbus-1/services/org.kde.kmtpd5.service
 %dir %{_kf6_sharedir}/kio_filenamesearch
 %{_kf6_sharedir}/kio_filenamesearch/kio-filenamesearch-grep
