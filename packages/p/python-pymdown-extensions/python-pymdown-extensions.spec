@@ -20,26 +20,26 @@
 %define skip_python36 1
 %{?sle15_python_module_pythons}
 Name:           python-pymdown-extensions
-Version:        13.1.2
+Version:        14.0
 Release:        0
 Summary:        Extension pack for Python Markdown
 License:        MIT
 URL:            https://github.com/facelessuser/pymdown-extensions
 Source:         https://github.com/facelessuser/pymdown-extensions/archive/refs/tags/%{version}.tar.gz#/pymdown-extensions-%{version}.tar.gz
-BuildRequires:  %{python_module Markdown >= 3.10.3}
+BuildRequires:  %{python_module Markdown >= 3.11.0}
 BuildRequires:  %{python_module base >= 3.11.5}
-BuildRequires:  %{python_module hatchling}
+BuildRequires:  %{python_module hatchling >= 1.26}
 BuildRequires:  %{python_module pip}
 # test requirements
 BuildRequires:  %{python_module PyYAML >= 3.10}
-BuildRequires:  %{python_module Pygments >= 2.19.1}
+BuildRequires:  %{python_module Pygments >= 2.20.0}
 BuildRequires:  %{python_module pytest}
 #
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       python-Markdown >= 3.10.3
+Requires:       python-Markdown >= 3.11.0
 Requires:       python-PyYAML >= 3.10
-Recommends:     python-Pygments >= 2.19.1
+Recommends:     python-Pygments >= 2.20.0
 BuildArch:      noarch
 %python_subpackages
 

@@ -1,4 +1,137 @@
 -------------------------------------------------------------------
+Mon Dec 14 20:44:52 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
+
+- update to version 14.0:
+  * BREAK: BetterEm, Caret, Tilde, Mark: When CommonMark punctuation
+    rules are enabled, escaped punctuation is now treated as
+    punctuation, as it is in CommonMark (e.g. **a\-**b is no longer
+    bold). Escaping punctuation is no longer a way around the rules;
+    disable punctuation instead.
+  * NEW: Caret, Tilde: punctuation now defaults to None, which
+    enables CommonMark punctuation rules only when superscript
+    or subscript is disabled, just as before. An explicit True or
+    False is now always respected. Previously, False was ignored
+    when superscript or subscript was disabled.
+  * NEW: Mark: Add a punctuation option to allow disabling CommonMark
+    punctuation rules.
+  * NEW: Snippets: Add the url_max_time option to limit the total
+    time spent on a single URL, including retries. The default is
+    60 seconds.
+  * NEW: Require at least Python Markdown 3.11.0 for performance
+    improvements.
+  * NEW: The extra install option now requires at least Pygments 2.20.
+  * NEW: Highlight: Require at least Pygments 2.20 when Pygments
+    is enabled. If using an older version, an error will be raised.
+  * FIX: Critic: Reject an invalid mode instead of silently treating
+    it as reject.
+  * FIX: ProgressBar: Reject non-positive progress_increment values
+    when level_class is enabled.
+  * FIX: SuperFences, Highlight, Arithmatex: Preserve double
+    quotes in HTML attribute values, including custom fences,
+    without double-encoding existing character references.
+  * FIX: Highlight: Fix character references (e.g. &quot;) in
+    css_class and in the IDs of line spans and line anchors being
+    escaped twice with Pygments 2.20+.
+  * FIX: Blocks: Fix a block that follows another block with no
+    blank line between them, in a list nested in a block, being
+    moved out of the list.
+  * FIX: FancyLists: Numbered lists should only accept ASCII digits.
+  * FIX: PathConverter, B64: Fix Windows file:// URLs that use
+    backslashes raising a ValueError on Python 3.16.
+  * FIX: PathConverter: Escape converted URLs so that quotes in a
+    query or fragment cannot break out of the attribute and literal
+    character references (e.g. &amp;copy;) are preserved.
+  * FIX: PathConverter: Keep an empty query or fragment
+    (e.g. page.html#) when converting URLs.
+  * FIX: PathConverter: Do not convert links that start with //
+    when a slash is written as a character reference.
+  * FIX: PathConverter, B64: Fix an unescaped & in a raw HTML URL
+    being read as a character reference when it is followed by
+    a name that only starts like one (e.g. ?a=1&region=us became
+    ?a=1®ion=us).
+  * FIX: MagicLink: The mention label is now used in the title of
+    shortened user links.
+  * FIX: StripHTML: Read attributes the way browsers do, so
+    attributes are no longer missed when they are separated by /
+    (<img/onerror=...>) or by nothing after a quoted value, or when
+    the tag contains a name or unquoted value with characters such
+    as @, ., or ". Text inside the value of another attribute is
+    no longer stripped, and on* attributes and attributes listed in
+    strip_attributes are now also stripped when they have no value
+    (<details open>).
+  * FIX: StripHTML: End tags are read with their attributes, as
+    browsers do, so a quoted value in an end tag no longer hides the
+    tags that follow it, and an end tag with attributes or a slash
+    (</script x>) now ends the content of script and style.
+  * FIX: StripHTML: Improve scanning time caused by long runs of
+    white space in a tag.
+  * FIX: StripHTML: Fix a KeyError when a tag name only matches
+    script or style through Unicode case folding (e.g. <ſcript>).
+  * FIX: BetterEm, Caret, Tilde, Mark: Pair delimiters in the same
+    order as the CommonMark reference implementation. This fixes a
+    number of cases that did not follow CommonMark, including the
+    "rule of 3" when the closer can also open, text after several
+    spans that close at once ending up in the wrong span, and pairing
+    resuming in the middle of a delimiter run that could not be used.
+  * FIX: BetterEm, Caret, Tilde, Mark: Inline elements (code,
+    HTML, links, etc.) next to a delimiter count as punctuation,
+    as their source would in CommonMark, and hard line breaks count
+    as white space.
+  * FIX: Caret, Tilde: The "no space" rule for superscript and
+    subscript is now applied while pairing in CommonMark order:
+    only the superscript/subscript part of a pair is dropped when
+    its content would contain white space (e.g. ^^^a b^^^ is now
+    ^<ins>a b</ins>^). This also fixes cases where superscript and
+    subscript could contain unescaped white space.
+  * FIX: BetterEm, Caret, Tilde, Mark: The rest of a closing delimiter
+    run that directly follows an escaped space is classified like
+    the whole run.
+  * FIX: Caret, Tilde: Fix input that took quadratic time with the
+    "no space" rule (e.g. x^2 x^2 ...) (#3097).
+  * FIX: ProgressBar: Fix quadratic processing time with many
+    unclosed titles or attribute lists. Titles and attribute lists
+    can no longer contain the start of another progress bar ([=). In
+    titles, it can be escaped (\[=).
+  * FIX: Blocks.Caption: Fix nested figure numbering inflating depth
+    (and skipping auto_level prematurely) under relative depths or
+    manual numbers, and clean up internal __figure_num attributes
+    on skipped or unprefixed figures.
+  * FIX: Blocks.Tab: Fix consecutive tabs not being grouped when
+    the tab group has additional classes.
+  * FIX: Blocks: Do not add duplicate classes when applying attrs.
+  * FIX: Tabbed (legacy): Fix an exception when a tab follows an
+    HTML element that uses the same classes as a tab group.
+  * FIX: SuperFences: Fix exponential processing time in fence
+    headers with many quoted options followed by invalid content.
+  * FIX: SuperFences: Fix excessive time and memory use with many
+    overlapping hl_lines ranges.
+  * FIX: SuperFences: Fix quadratic processing time with many
+    fences in one document and with long fences followed by an
+    invalid header.
+  * FIX: SuperFences: A quoted option now ends at its closing
+    quote. Headers with invalid content between options
+    (e.g. title="a", linenums="1") were sometimes accepted and are
+    now always treated as invalid.
+  * FIX: SuperFences: Limit the starting line number in linenums
+    to 999999999 as very large numbers, which are repeated on every
+    line, could greatly inflate the output.
+  * FIX: Highlight: When using line_spans or line_anchors, code
+    blocks with an ID longer than 256 characters now use the code
+    block number in the IDs of lines instead of repeating the long
+    ID on every line.
+  * FIX: Snippets: Always enforce url_max_size on the content that
+    is actually downloaded, even if the server reports a wrong
+    Content-Length.
+  * FIX: Arithmatex: Fix quadratic (or worse) processing time for
+    a large number of unclosed inline math openers by finding
+    the closer with a linear time scan instead of the regular
+    expression. Output is unchanged
+- increase minimum version of dependencies to match upstream:
+  * hatchling to 1.26
+  * Markdown to 3.11.0
+  * Pygments to 2.20.0
+
+-------------------------------------------------------------------
 Sat Nov 21 16:43:11 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
 
 - update to version 13.1.2:
@@ -41,6 +174,7 @@ Sat Nov 21 16:43:11 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
   * FIX: BetterEm: Fix quadratic processing time in emphasis
     handling for many unclosed openers which the rule of 3 keeps
     an ambiguous closer from pairing with, such as *a **b repeated.
+- 
 
 -------------------------------------------------------------------
 Thu Nov 12 21:09:38 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
