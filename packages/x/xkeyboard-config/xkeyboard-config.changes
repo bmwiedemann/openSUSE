@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sat Dec  5 22:47:54 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- disable again upstream meson test suite since it needs
+  libxkbcommon0, xkbcomp (see right below)
+
+-------------------------------------------------------------------
+Sat Dec  5 22:39:44 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- remove BuildRequires to libxkbcommon0, xkbcomp to avoid build
+  cycles
+
+-------------------------------------------------------------------
+Tue Dec  1 09:58:22 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream meson test suite in %check and add the test
+  BuildRequires libxkbcommon0, python3-pytest and xkbcomp. 5516
+  tests pass on Tumbleweed x86_64 and i586. All targets skip the
+  3168 ISO 3166/639 checks because pycountry is left out of the
+  noarch spec (no i586 build). Slow builds get a five times test
+  timeout. The group name check is excluded because
+  n_fi-kotoistus-metainfo.patch registers fi(kotoistus) as the
+  default variant.
+
+-------------------------------------------------------------------
 Fri Oct 30 02:03:29 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
 
 - added xkeyboard-config-rpmlintrc as Source to Specfile

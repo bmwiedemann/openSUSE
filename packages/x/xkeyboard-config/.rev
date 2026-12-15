@@ -1279,4 +1279,12 @@ Everything below symbols/sun_vndr/ is CDDL-1.0 licensed (forwarded request 13624
   and add the missing patch tags.</comment>
     <requestid>1393775</requestid>
   </revision>
+  <revision rev="119" vrev="3">
+    <srcmd5>a78eb074b6f3bbd6ed56356e687cbe66</srcmd5>
+    <version>2.48</version>
+    <time>1797345828</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1405579</requestid>
+  </revision>
 </revisionlist>
