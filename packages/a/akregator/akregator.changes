@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:33 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Update activities support
+  * don't store activities if not necessary
+  * Clean up
+
+-------------------------------------------------------------------
+Thu Dec  3 10:43:37 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Mark as true
+  * Fix release version date
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:05 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:10:49 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Fix 432681:  Akregator produces wrong Titles, Dates for different feeds (kde#432681)
+  * Fix crash when url is changed (kde#399570)
+  * Fix scroll to top when click on a linking (kde#424633)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:03 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

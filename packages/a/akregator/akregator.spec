@@ -16,14 +16,14 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-%define ktextaddons_version 2.0.2
+%define kpim6_version 6.9.0
+%define ktextaddons_version 2.2.0
 
 %bcond_without released
 Name:           akregator
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        RSS Feed Reader
 License:        GPL-2.0-or-later
@@ -57,6 +57,7 @@ BuildRequires:  cmake(KPim6Libkdepim) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6MessageViewer) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6PimCommon) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6WebEngineViewer) >= %{kpim6_version}
+BuildRequires:  cmake(Qt6Keychain)
 BuildRequires:  cmake(Qt6PrintSupport) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Test) >= %{qt6_version}
 BuildRequires:  cmake(Qt6WebEngineWidgets) >= %{qt6_version}
@@ -111,6 +112,8 @@ browser for news reading.
 %{_kf6_plugindir}/akregatorpart.so
 %dir %{_kf6_plugindir}/pim6
 %{_kf6_plugindir}/pim6/kontact/
+%dir %{_kf6_plugindir}/pim6/akregator/
+%{_kf6_plugindir}/pim6/akregator/accountplugins
 %dir %{_kf6_plugindir}/pim6/kcms
 %{_kf6_plugindir}/pim6/kcms/akregator/
 
