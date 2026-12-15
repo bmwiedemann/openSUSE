@@ -1,4 +1,57 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:34 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * webapp: Fix loading after ErrorHandler API change
+
+-------------------------------------------------------------------
+Thu Dec  3 10:43:38 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- No code change since 26.11.80
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:07 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:10:50 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * Overhaul certificate errors prompt
+  * Accept more URL types, like localhost
+  * ShareSheet: Fix dialog and AlternativesView sizing to display share alternatives (kde#496791)
+  * Update Rust crate adblock to v0.13.5
+  * Minor cleanups
+  * Adapt adblock cpp binding to new version of adblock
+  * Update Rust crate adblock to 0.13
+  * Update cxx bridge to v1.0.205
+  * Add renovate script to update cargo dependencies
+  * mobile: Fix "download filters" prompt showing even after dismissal
+  * desktop: Focus address bar when opening a new tab (kde#469381)
+  * mobile: Fix navigation bar color
+  * mobile: Switch sidebars with context menu
+  * tabs: Persist tab titles
+  * Complet about dialog
+  * mobile: Add outline to nav field
+  * mobile/tabs: Fix tab preview getting downscaled
+  * mobile: Improve navbar to be a bit more modern looking
+  * mobile: Enforce constant webview size for performance
+  * Tabs Sheet: Redesign page
+  * Honor hide tab bar setting
+  * Use KirigamiAppDefaults for setting up style and other defaults in main()
+  * put Navigation element into the root page's footer
+  * Fix tab context menu not affecting selected tab
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:04 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
