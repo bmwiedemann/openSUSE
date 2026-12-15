@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec 15 00:36:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.61.21 (backport fix on core/1.61):
+  * Workflow: skip cross-origin images in workflow image export
+    instead of failing with SecurityError; the export still
+    downloads, with a warning toast listing what was left out
+  * Vendored DOMPurify unchanged at 3.4.17; setup.py
+    byte-identical, so still no RPM Requires
+
+-------------------------------------------------------------------
 Mon Dec 14 01:22:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.61.20 (backport fixes on core/1.61):

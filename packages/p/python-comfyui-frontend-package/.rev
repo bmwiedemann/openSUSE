@@ -407,4 +407,12 @@ warnings, 0 badness; %check imports under python3.13 and python3.14.</comment>
     <comment>Update to 1.61.20: agent hold-send and partner-node token, clean workflow save names</comment>
     <requestid>1405818</requestid>
   </revision>
+  <revision rev="36" vrev="1">
+    <srcmd5>daede92a2dd3caae8ad57968326f28df</srcmd5>
+    <version>1.61.21</version>
+    <time>1797346570</time>
+    <user>anag_factory</user>
+    <comment>Update to 1.61.21: workflow image export skips cross-origin images instead of failing with SecurityError</comment>
+    <requestid>1406071</requestid>
+  </revision>
 </revisionlist>
