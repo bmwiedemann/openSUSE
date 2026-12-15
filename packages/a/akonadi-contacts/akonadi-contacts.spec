@@ -16,14 +16,16 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-%define ktextaddons_version 2.0.2
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           akonadi-contacts
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE PIM Libraries for Akonadi Contacts
 License:        LGPL-2.1-or-later
@@ -61,7 +63,7 @@ Obsoletes:      akonadi-contact < %{version}
 This package provides a library used for handling personal contacts,
 as part of the KDE Personal Information Management (PIM) software.
 
-%package -n libKPim6AkonadiContactCore6
+%package -n libKPim6AkonadiContactCore%{kpim6_soversion}
 Summary:        Library for personal contact handling
 Requires:       akonadi-contacts >= %{version}
 Obsoletes:      akonadi-contact-lang < %{version}
@@ -72,17 +74,17 @@ Obsoletes:      kdepim-apps-libs-lang <= 20.08.3
 Obsoletes:      libKF5AkonadiContact5 < %{version}
 Obsoletes:      libKPim5AkonadiContact5 < %{version}
 
-%description -n libKPim6AkonadiContactCore6
+%description -n libKPim6AkonadiContactCore%{kpim6_soversion}
 This package provides a library used for handling personal contacts,
 as part of the KDE Personal Information Management (PIM) software.
 
-%package -n libKPim6AkonadiContactWidgets6
+%package -n libKPim6AkonadiContactWidgets%{kpim6_soversion}
 Summary:        Library for personal contact handling
 Requires:       akonadi-contacts >= %{version}
 Obsoletes:      libKF5ContactEditor5 < %{version}
 Obsoletes:      libKPim5ContactEditor5 < %{version}
 
-%description -n libKPim6AkonadiContactWidgets6
+%description -n libKPim6AkonadiContactWidgets%{kpim6_soversion}
 This package provides a library used for handling personal contacts,
 as part of the KDE Personal Information Management (PIM) software.
 
@@ -95,8 +97,8 @@ This package provides plugins required by PIM applications to read and write con
 
 %package devel
 Summary:        KDE PIM Libraries: Build Environment
-Requires:       libKPim6AkonadiContactCore6 = %{version}
-Requires:       libKPim6AkonadiContactWidgets6 = %{version}
+Requires:       libKPim6AkonadiContactCore%{kpim6_soversion} = %{version}
+Requires:       libKPim6AkonadiContactWidgets%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6Contacts) >= %{kf6_version}
 Requires:       cmake(KPim6Akonadi) >= %{kpim6_version}
 Requires:       cmake(KPim6AkonadiContactCore) >= %{kpim6_version}
@@ -124,19 +126,19 @@ to develop KDE PIM applications.
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6AkonadiContactCore6
-%ldconfig_scriptlets -n libKPim6AkonadiContactWidgets6
+%ldconfig_scriptlets -n libKPim6AkonadiContactCore%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6AkonadiContactWidgets%{kpim6_soversion}
 
 %files
 %{_kf6_datadir}/akonadi/contact/
 %{_kf6_debugdir}/akonadi-contacts.categories
 %{_kf6_debugdir}/akonadi-contacts.renamecategories
 
-%files -n libKPim6AkonadiContactCore6
+%files -n libKPim6AkonadiContactCore%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6AkonadiContactCore.so.*
 
-%files -n libKPim6AkonadiContactWidgets6
+%files -n libKPim6AkonadiContactWidgets%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6AkonadiContactWidgets.so.*
 
 %files -n akonadi-plugin-contacts
