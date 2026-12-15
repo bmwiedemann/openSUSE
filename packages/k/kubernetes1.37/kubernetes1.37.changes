@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Tue Dec 15 09:40:00 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
+
+- Update to version 1.37.4:
+  * Validate namespace and name in metadata client requests
+  * client-go/util/jsonpath: make FindResults safe for concurrent use
+  * DRA allocators: admin access no longer marks devices as in use
+  * bump golang.org/x/net to v0.62.0 and golang.org/x/text to v0.43.0 for CVE-2026-78661, CVE-2026-97045 and related
+  * e2e framework: grab metrics from the leader pod of each component
+  * kubelet: reconcile node status on allocatable uninitialized nodes
+
+- Build without `-buildmode=pie` on ppc64le:
+  * because binaries built with PIE breaks due to "golang.org/x/sys v0.49.0"
+  * known regression: https://github.com/golang/go/issues/82324
+  * upstream fix: https://github.com/kubernetes/kubernetes/pull/144757
+  * release-1.37 cherry-pick: https://github.com/kubernetes/kubernetes/pull/144880
+  * To be reverted once the fix is released in the next 1.37 patch release
+
+-------------------------------------------------------------------
 Thu Nov 26 08:06:30 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
 
 - Update to version 1.37.3:
