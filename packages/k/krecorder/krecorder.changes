@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:29 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:31 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Fix choosing and remembering audio input (kde#515760)
+  * Don't start playback when resizing (kde#513644)
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:06 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:10 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * fix: don't fail when the storage folder doesn't exist
+  * Make the Android APK actually start
+  * ListDelegate: Fix right click by removing unused TapHandler
+  * Port to QML module
+  * Update bugtracker in appdata
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:17 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
