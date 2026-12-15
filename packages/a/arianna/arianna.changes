@@ -1,4 +1,43 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:35 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Add some release note for 26.12.0
+  * Discover supported books other than PDFs
+  * Reuse the existing search translation in the library
+  * Use Qt Quick SearchField completion for library search
+  * Generate and backfill EPUB 3 cover thumbnails
+  * Fix extraction of metadata for PDF files
+  * Fix opening PDFs from the command line
+  * Update vendored Foliate.js for Qt 6.11
+
+-------------------------------------------------------------------
+Thu Dec  3 10:43:38 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- No code change since 26.11.80
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:07 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:10:51 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * Port to KI18n.i18n
+  * Update initialization code
+  * Use KirigamiAppDefaults for style and other initialization in main()
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:05 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
