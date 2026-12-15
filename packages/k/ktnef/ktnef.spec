@@ -16,13 +16,16 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           ktnef
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        TNEF support
 License:        LGPL-2.1-or-later
@@ -37,7 +40,6 @@ BuildRequires:  cmake(KF6CalendarCore) >= %{kf6_version}
 BuildRequires:  cmake(KF6Config) >= %{kf6_version}
 BuildRequires:  cmake(KF6Contacts) >= %{kf6_version}
 BuildRequires:  cmake(KF6I18n) >= %{kf6_version}
-BuildRequires:  cmake(KPim6CalendarUtils) >= %{kpim6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
 
 %description
@@ -45,32 +47,32 @@ Library to work with TNEF Email Attachments.
 
 # A ktnef subpackage is already created by kmail.spec, we need a different name
 # for debug categories
-
 %package debug-categories
 Summary:        Debug categories files needed by libKPim6Tnef6
+Obsoletes:      libKPim6Tnef6-lang <= %{version}
 
 %description debug-categories
 Debug categories files needed by libKPim6Tnef6.
 
-%package -n libKPim6Tnef6
+%package -n libKPim6Tnef%{kpim6_soversion}
 Summary:        TNEF Support
 Requires:       ktnef-debug-categories >= %{version}
 Obsoletes:      libKF5Tnef5 < %{version}
 Obsoletes:      libKPim5Tnef5 < %{version}
 Obsoletes:      libKPim5Tnef5-lang < %{version}
 
-%description  -n libKPim6Tnef6
+%description  -n libKPim6Tnef%{kpim6_soversion}
 Library to work with TNEF Email Attachments.
 
 %package devel
 Summary:        Development files for ktnef
-Requires:       libKPim6Tnef6 = %{version}
+Requires:       libKPim6Tnef%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6CalendarCore) >= %{kf6_version}
 
 %description devel
 Development files for ktnef.
 
-%lang_package -n libKPim6Tnef6
+%lang_package -n ktnef-debug-categories
 
 %prep
 %autosetup -p1 -n ktnef-%{version}
@@ -85,13 +87,13 @@ Development files for ktnef.
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6Tnef6
+%ldconfig_scriptlets -n libKPim6Tnef%{kpim6_soversion}
 
 %files debug-categories
 %{_kf6_debugdir}/ktnef.categories
 %{_kf6_debugdir}/ktnef.renamecategories
 
-%files -n libKPim6Tnef6
+%files -n libKPim6Tnef%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6Tnef.so.*
 
@@ -100,6 +102,6 @@ Development files for ktnef.
 %{_kf6_cmakedir}/KPim6Tnef/
 %{_kf6_libdir}/libKPim6Tnef.so
 
-%files -n libKPim6Tnef6-lang -f %{name}.lang
+%files -n ktnef-debug-categories-lang -f %{name}.lang
 
 %changelog
