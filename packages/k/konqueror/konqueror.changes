@@ -1,4 +1,53 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:23 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:25 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- No code change since 26.11.80
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:00 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:03 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * Use customized file associations KCM
+  * Show error page when entering invalid local file in location bar
+  * Fix minor typos
+  * Use URL if location bar URL is empty
+  * Add a configuration page to manage web permissions
+  * Add interface to add extra KCMs to the configuration dialog
+  * Allow to add modules determined at runtime to the configuration dialog
+  * Update the maintainer email address in copyright comments
+  * Drop obsolete FOUND_VAR args to find_package_handle_standard_args
+  * Add virtual desktop number to session info
+  * Use the new QWebEnginePermission API
+  * Update mantainer mail address
+  * Simplify UrlLoader job usage
+  * Add code documentation for all source files in src
+  * Fix crash when clicking on Configure Policy button in Cookie Management KCM
+  * Remove left-over KF version includes
+  * Fix minor typo (repeated word)
+  * Improve text of the "Protect window" action
+  * Add actions to quit Konqueror and action to close all other windows
+  * Don't fill the location bar when showing a preloaded window
+  * Make detecting a preloaded window more robust
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:10 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
