@@ -17,7 +17,7 @@
 
 
 Name:           gap-cryst
-Version:        4.1.32
+Version:        4.1.33
 Release:        0
 Summary:        GAP: Computing with crystallographic groups
 License:        GPL-2.0-or-later
