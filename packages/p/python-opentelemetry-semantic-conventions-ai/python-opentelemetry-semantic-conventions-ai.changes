@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Sun Dec 13 06:37:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Bump monorepo_ver to 0.64.0; this package's own version stays
+  0.5.2, because the in-tree pyproject.toml declares 0.5.2 at
+  both monorepo tags
+  * Restore cache token compatibility aliases on SpanAttributes
+    (GEN_AI_USAGE_CACHE_READ/CREATION_INPUT_TOKENS), matching
+    upstream GenAI semconv
+  * Minimum supported Python is now 3.11, following the
+    monorepo-wide drop of Python 3.10
+  * Of the 27 commits, the rest fix other instrumentors (openai,
+    traceloop-sdk, mcp, anthropic, together, google-generativeai)
+    and the sdk, none of which this package builds or ships
+  * No security fix in this range
+  * Requires are unchanged at opentelemetry-sdk >= 1.42.0 and
+    opentelemetry-semantic-conventions >= 0.63b1, re-verified
+    against the 0.64.0 tarball
+
+-------------------------------------------------------------------
 Sat Nov 21 07:06:50 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Bump monorepo_ver to 0.63.1; this package's own version stays

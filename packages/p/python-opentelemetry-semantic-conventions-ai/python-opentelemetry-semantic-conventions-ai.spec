@@ -25,7 +25,7 @@
 # monorepo tag v%%{monorepo_ver} and this package lives in %%{pkgsubdir}
 # inside it, so %%{monorepo_ver} - not %%{version} - is what moves on the
 # next update.
-%define monorepo_ver 0.63.1
+%define monorepo_ver 0.64.0
 %define pkgsubdir packages/opentelemetry-semantic-conventions-ai
 %{?sle15_python_module_pythons}
 Name:           python-opentelemetry-semantic-conventions-ai
@@ -70,7 +70,7 @@ cd %{pkgsubdir}
 cd %{pkgsubdir}
 %pytest tests
 
-%files %python_files
+%files %{python_files}
 %doc %{pkgsubdir}/README.md
 %{python_sitelib}/opentelemetry/semconv_ai
 %{python_sitelib}/opentelemetry_semantic_conventions_ai-%{version}.dist-info
