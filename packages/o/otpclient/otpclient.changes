@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Mon Dec 14 15:12:05 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to version 5.5.0:
+  * New: QR codes are read with ZXing-C++, which handles codes held at
+    an angle to the webcam and images with transparent backgrounds from
+    files and the clipboard. The webcam scanner captures through
+    GStreamer and shows the camera image while it scans.
+  * Change: OTPClient generates the QR codes it displays itself and no
+    longer uses ZBar or libqrencode.
+  * Flatpak: the Camera, Secret and Inhibit portals replace direct
+    webcam, keyring and screensaver access.
+- Update to version 5.4.0:
+  * New: password strength feedback and a password generator in the
+    new database, change password and export dialogs.
+  * New: the CLI filters codes by group and shows assigned groups.
+  * Change: backups and exports replace their destination only after
+    a successful write, and a failed open or create keeps the current
+    database available.
+  * Change: conflicting CLI options now fail instead of being ignored,
+    and a missing export directory is an error.
+  * Fix: several import and export issues, including encrypted Aegis
+    exports, Google migration QR codes from other apps and OTP URIs.
+- Require GTK 4.12, GStreamer, ZXing-C++ 2.2.1 and zxcvbn-c at build
+  time, drop qrencode and zbar, which are no longer used.
+- Recommend the GStreamer base and good plugins, which webcam scanning
+  needs at runtime.
+
+-------------------------------------------------------------------
 Fri Nov 20 07:53:51 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 5.3.3:

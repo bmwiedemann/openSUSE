@@ -18,7 +18,7 @@
 
 %define uclname OTPClient
 Name:           otpclient
-Version:        5.3.3
+Version:        5.5.0
 Release:        0
 Summary:        Simple GTK+ client for managing TOTP and HOTP
 License:        GPL-3.0-or-later
@@ -30,18 +30,24 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(glib-2.0) >= 2.74.0
-BuildRequires:  pkgconfig(gtk4) >= 4.10.0
+BuildRequires:  pkgconfig(gstreamer-app-1.0) >= 1.10
+BuildRequires:  pkgconfig(gstreamer-video-1.0) >= 1.10
+BuildRequires:  pkgconfig(gtk4) >= 4.12.0
+BuildRequires:  pkgconfig(zxing) >= 2.2.1
 BuildRequires:  libgcrypt-devel >= 1.10.1
 BuildRequires:  libcotp-devel >= 4.0.0
 BuildRequires:  libuuid-devel >= 2.34.0
 BuildRequires:  libsecret-devel >= 0.20
 BuildRequires:  protobuf-devel >= 3.6.0
-BuildRequires:  qrencode-devel >= 4.0.2
 BuildRequires:  libadwaita-devel >= 1.5.0
 BuildRequires:  libprotobuf-c-devel >= 1.3.0
 BuildRequires:  libpng16-devel >= 1.6.30
-BuildRequires:  libzbar-devel >= 0.20.0
-BuildRequires:  libjansson-devel >= 2.12.0
+BuildRequires:  libjansson-devel >= 2.13
+BuildRequires:  zxcvbn-devel >= 2.5
+# Webcam scanning loads decodebin, videoconvert, videoscale and appsink (base)
+# and v4l2src, jpegdec and videoflip (good) at runtime.
+Recommends:     gstreamer-plugins-base
+Recommends:     gstreamer-plugins-good
 
 %description
 Highly secure and easy to use GTK+ software for two-factor authentication
