@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           skanlite
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Image Scanner Application
 License:        LGPL-2.1-or-later
@@ -38,7 +38,7 @@ BuildRequires:  cmake(KF6DocTools) >= %{kf6_version}
 BuildRequires:  cmake(KF6I18n) >= %{kf6_version}
 BuildRequires:  cmake(KF6KIO) >= %{kf6_version}
 BuildRequires:  cmake(KF6XmlGui) >= %{kf6_version}
-BuildRequires:  cmake(KSaneWidgets6)
+BuildRequires:  cmake(KSaneWidgets6) >= 26.11
 BuildRequires:  cmake(Qt6Core) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
 Obsoletes:      %{name}-doc < %{version}
