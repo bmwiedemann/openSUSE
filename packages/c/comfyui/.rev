@@ -377,4 +377,13 @@ one warning is a pre-existing hidden-file entry present in 0.36.0 too.</comment>
 - embedded-docs held at 0.5.18 (0.5.19 PyPI-only)</comment>
     <requestid>1404954</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>014b5fcd97ebb5259f38872a0f7da82a</srcmd5>
+    <version>0.49.0</version>
+    <time>1797346572</time>
+    <user>anag_factory</user>
+    <comment>Fix comfyui CPU fallback patch on 0.49.0: drop stale directml name, tag upstream PRs.
+- Supersedes sr#1406094 (stale 0.49.0 tree, now in staging adi:26).</comment>
+    <requestid>1406130</requestid>
+  </revision>
 </revisionlist>

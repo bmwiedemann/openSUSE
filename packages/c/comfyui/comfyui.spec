@@ -20,7 +20,7 @@
 # Follow %%{primary_python} so the interpreter tracks the distro primary.
 %define pythons %{primary_python}
 Name:           comfyui
-Version:        0.48.0
+Version:        0.49.0
 Release:        0
 Summary:        Modular node-graph engine for local AI content creation
 License:        GPL-3.0-only
@@ -29,9 +29,9 @@ Source0:        https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v%{versio
 Source1:        comfyui.sh
 Source2:        comfyui-packaged-paths.yaml
 Source3:        README.SUSE
-# PATCH-FIX-UPSTREAM comfyui-create-custom-nodes-directory.patch gh#Comfy-Org/ComfyUI#8110 gh#Comfy-Org/ComfyUI#8434 mpluskal@suse.com -- create custom_nodes under --base-directory, main.py lists it before the server starts
+# PATCH-FIX-UPSTREAM comfyui-create-custom-nodes-directory.patch gh#Comfy-Org/ComfyUI#8110 gh#Comfy-Org/ComfyUI#8434 gh#Comfy-Org/ComfyUI#18473 mpluskal@suse.com -- create custom_nodes under --base-directory, main.py lists it before the server starts
 Patch0:         comfyui-create-custom-nodes-directory.patch
-# PATCH-FIX-UPSTREAM comfyui-fall-back-to-cpu-without-accelerator.patch mpluskal@suse.com -- start on the CPU when no accelerator is present, instead of raising AssertionError while importing
+# PATCH-FIX-UPSTREAM comfyui-fall-back-to-cpu-without-accelerator.patch gh#Comfy-Org/ComfyUI#18472 mpluskal@suse.com -- start on the CPU when no accelerator is present, instead of raising AssertionError while importing
 Patch1:         comfyui-fall-back-to-cpu-without-accelerator.patch
 BuildRequires:  %{python_module base}
 BuildRequires:  fdupes
@@ -68,14 +68,16 @@ Requires:       %{primary_python}-comfy-aimdo >= 0.6.2
 # at module scope and comfy/utils.py imports it, while 0.5.3 ships no such
 # submodule. comfy/ldm/modules/attention.py calls
 # comfy_kitchen.int8_attention_is_available() at module import, so the
-# kitchen floor must provide it; track upstream's pin (0.2.43).
-Requires:       %{primary_python}-comfy-kitchen >= 0.2.43
+# kitchen floor must provide it; track upstream's pin (0.2.44).
+Requires:       %{primary_python}-comfy-kitchen >= 0.2.44
 Requires:       %{primary_python}-comfyui-embedded-docs >= 0.5.18
 # Security floor: 1.50.6 carries the XSS fixes GHSA-2gr5-vw2p-2hcf,
-# GHSA-j6xv-rx8r-mh6j and GHSA-8xxc-66vh-2pf3. Upstream requires
-# 1.61.13, which is above it, so the floor tracks upstream now; do not
-# lower it below either.
+# GHSA-j6xv-rx8r-mh6j and GHSA-8xxc-66vh-2pf3. Upstream pins 1.61.21
+# but Factory ships 1.61.20, so the floor is held at 1.61.13
+# (0.47.0 precedent); do not lower it below either.
 Requires:       %{primary_python}-comfyui-frontend-package >= 1.61.13
+# Templates floor held at 0.11.130: upstream pins 0.11.135
+# but Factory ships 0.11.134 (0.47.0 precedent).
 Requires:       %{primary_python}-comfyui-workflow-templates >= 0.11.130
 Requires:       %{primary_python}-einops
 Requires:       %{primary_python}-filelock
