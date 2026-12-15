@@ -16,13 +16,15 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           incidenceeditor
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Incidenceeditor library
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -47,46 +49,44 @@ BuildRequires:  cmake(KPim6Akonadi) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiCalendar) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiMime) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6CalendarSupport) >= %{kpim6_version}
-BuildRequires:  cmake(KPim6CalendarUtils) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6EventViews) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6IdentityManagementCore) >= %{kpim6_version}
-BuildRequires:  cmake(KPim6LdapWidgets) >= %{kpim6_version}
+BuildRequires:  cmake(KPim6LdapCore) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6Libkdepim) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6PimCommonAkonadi) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6TextEdit) >= %{kpim6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
+Obsoletes:      libKPim6IncidenceEditor6-lang <= %{version}
 # It can only build on the same platforms as Qt Webengine
 ExclusiveArch:  x86_64 %{x86_64} aarch64 riscv64
 
 %description
 This package contains the incidenceeditor library.
 
-%package -n libKPim6IncidenceEditor6
+%package -n libKPim6IncidenceEditor%{kpim6_soversion}
 Summary:        Incidenceeditor Library
 License:        LGPL-2.1-or-later
 Requires:       incidenceeditor >= %{version}
-Obsoletes:      incidenceeditor-lang <= 23.04.0
 Obsoletes:      libKPim5IncidenceEditor5 < %{version}
 Obsoletes:      libKPim5IncidenceEditor5-lang < %{version}
 
-%description -n libKPim6IncidenceEditor6
+%description -n libKPim6IncidenceEditor%{kpim6_soversion}
 The IncidenceEditor library for KDE PIM applications.
 
 %package devel
 Summary:        Development package for incidenceeditor
 License:        LGPL-2.1-or-later
-Requires:       libKPim6IncidenceEditor6 = %{version}
+Requires:       libKPim6IncidenceEditor%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6CalendarCore) >= %{kf6_version}
 Requires:       cmake(KF6Mime) >= %{kf6_version}
 Requires:       cmake(KPim6AkonadiMime) >= %{kpim6_version}
 Requires:       cmake(KPim6CalendarSupport) >= %{kpim6_version}
-Requires:       cmake(KPim6CalendarUtils) >= %{kpim6_version}
 Requires:       cmake(KPim6EventViews) >= %{kpim6_version}
 
 %description devel
 The development package for the incidenceeditor libraries.
 
-%lang_package -n libKPim6IncidenceEditor6
+%lang_package
 
 %prep
 %autosetup -p1
@@ -99,15 +99,15 @@ The development package for the incidenceeditor libraries.
 %install
 %kf6_install
 
-%find_lang libKPim6IncidenceEditor6 --all-name
+%find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6IncidenceEditor6
+%ldconfig_scriptlets -n libKPim6IncidenceEditor%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/incidenceeditor.categories
 %{_kf6_debugdir}/incidenceeditor.renamecategories
 
-%files -n libKPim6IncidenceEditor6
+%files -n libKPim6IncidenceEditor%{kpim6_soversion}
 %license LICENSES/*
 %{_libdir}/libKPim6IncidenceEditor.so.*
 
@@ -116,6 +116,6 @@ The development package for the incidenceeditor libraries.
 %{_kf6_cmakedir}/KPim6IncidenceEditor/
 %{_kf6_libdir}/libKPim6IncidenceEditor.so
 
-%files -n libKPim6IncidenceEditor6-lang -f libKPim6IncidenceEditor6.lang
+%files lang -f %{name}.lang
 
 %changelog
