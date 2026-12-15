@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:14 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:16 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Disconnect pointer
+  * Fix generate soversion
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:50 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:54 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * Buildsystem - give the installed libraries an X.Y SOVERSION
+  * Use QStringView and avoid creating temporary QString
+  * Fix includes and forward declarations
+  * Fix qdoc conf files
+  * Drop obsolete FOUND_VAR arg to find_package_handle_standard_args
+  * Add ECMInstalledLibraryCheck support
+  * ldapconnection.cpp - fix unused-const-variable
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:56 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

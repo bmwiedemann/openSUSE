@@ -18,10 +18,11 @@
 
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
+%define kpim6_soversion 6_9
 
 %bcond_without released
 Name:           kldap
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Library to assist working with LDAP directories
 License:        LGPL-2.1-or-later
@@ -44,24 +45,24 @@ BuildRequires:  cmake(Qt6Keychain)
 %description
 This package contains additional libraries for KDE PIM applications.
 
-%package -n libKPim6LdapCore6
+%package -n libKPim6LdapCore%{kpim6_soversion}
 Summary:        KDE PIM Libraries: LDAP support
 Requires:       kldap >= %{version}
 
-%description  -n libKPim6LdapCore6
+%description  -n libKPim6LdapCore%{kpim6_soversion}
 This package provides LDAP support for KDE PIM applications
 
-%package -n libKPim6LdapWidgets6
+%package -n libKPim6LdapWidgets%{kpim6_soversion}
 Summary:        KDE PIM Libraries: LDAP support
 Requires:       kldap >= %{version}
 
-%description  -n libKPim6LdapWidgets6
+%description  -n libKPim6LdapWidgets%{kpim6_soversion}
 This package provides LDAP support for KDE PIM applications
 
 %package devel
 Summary:        Development files for kldap
-Requires:       libKPim6LdapCore6 = %{version}
-Requires:       libKPim6LdapWidgets6 = %{version}
+Requires:       libKPim6LdapCore%{kpim6_soversion} = %{version}
+Requires:       libKPim6LdapWidgets%{kpim6_soversion} = %{version}
 
 %description devel
 This package contains necessary include files and libraries needed
@@ -82,19 +83,19 @@ to add LDAP support to applications.
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6LdapCore6
-%ldconfig_scriptlets -n libKPim6LdapWidgets6
+%ldconfig_scriptlets -n libKPim6LdapCore%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6LdapWidgets%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/kldap.categories
 %{_kf6_debugdir}/kldap.renamecategories
 %{_kf6_plugindir}/kf6/kio/ldap.so
 
-%files -n libKPim6LdapCore6
+%files -n libKPim6LdapCore%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6LdapCore.so.*
 
-%files -n libKPim6LdapWidgets6
+%files -n libKPim6LdapWidgets%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6LdapWidgets.so.*
 
