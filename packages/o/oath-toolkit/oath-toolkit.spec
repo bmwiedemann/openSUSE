@@ -28,6 +28,7 @@ URL:            https://www.nongnu.org/oath-toolkit/
 Source:         https://download-mirror.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.gz
 Source1:        https://download-mirror.savannah.gnu.org/releases/%{name}/%{name}-%{version}.tar.gz.sig
 Source99:       %{name}.keyring
+Source100:      %{name}-tests-run
 BuildRequires:  bison
 BuildRequires:  gengetopt
 BuildRequires:  libgcrypt-devel
@@ -47,6 +48,33 @@ event-based HOTP algorithm (RFC4226) and the time-based TOTP algorithm
 organization that specify the algorithms. For managing secret key
 files, the Portable Symmetric Key Container (PSKC) format described in
 RFC6030 is supported.
+
+%package tests
+Summary:        Upstream testsuite for oath-toolkit
+License:        GPL-3.0-or-later AND LGPL-2.1-or-later
+Requires:       %{name} = %{version}-%{release}
+Requires:       %{name}-xml = %{version}-%{release}
+Requires:       coreutils
+Requires:       datefudge
+Requires:       diffutils
+Requires:       grep
+Requires:       openssl
+Requires:       sed
+Requires:       xmlsec1
+# libpskc dlopens the xmlsec crypto backend, so the soname is not in
+# DT_NEEDED and needs an explicit requirement.
+%if 0%{?__isa_bits} == 32
+Requires:       libxmlsec1-openssl.so.1
+%else
+Requires:       libxmlsec1-openssl.so.1()(64bit)
+%endif
+
+%description tests
+The upstream testsuite for oath-toolkit, built from the same sources as
+the package. It exercises the installed oathtool and pskctool commands
+and the public liboath and libpskc APIs.
+
+Run %{_libexecdir}/oath-toolkit-tests/run to run the suite.
 
 %package -n pam_oath
 Summary:        PAM module for pluggable login authentication for OATH
@@ -145,11 +173,62 @@ autoreconf -fiv
 %else
 make %{?_smp_mflags}
 %endif
+# Build the test programs without running the suite; the installed
+# tests run them later.  The empty TESTS keeps the build from testing.
+make -C liboath/tests check TESTS= AM_LDFLAGS=
+make -C libpskc/tests check TESTS= AM_LDFLAGS=
 
 %install
 %make_install
 mv COPYING COPYING.summary
 find %{buildroot} -type f -name "*.la" -delete -print
+
+testsdir=%{buildroot}%{_libexecdir}/oath-toolkit-tests
+install -d "$testsdir/liboath/tests" "$testsdir/libpskc/tests" \
+    "$testsdir/libpskc/examples" "$testsdir/oathtool/tests" \
+    "$testsdir/pskctool/tests"
+
+for t in tst_basic tst_coding tst_errors tst_hotp_algo tst_hotp_validate \
+         tst_totp_algo tst_totp_validate tst_usersfile tst_fopen-wx; do
+    test -f "liboath/tests/.libs/$t" || { echo "missing liboath test $t" >&2; exit 1; }
+    install -m 0755 "liboath/tests/.libs/$t" "$testsdir/liboath/tests/$t"
+done
+for t in tst_basic tst_errors tst_accessors tst_setters tst_validate \
+         tst_invalidread; do
+    test -f "libpskc/tests/.libs/$t" || { echo "missing libpskc test $t" >&2; exit 1; }
+    install -m 0755 "libpskc/tests/.libs/$t" "$testsdir/libpskc/tests/$t"
+done
+
+install -m 0644 liboath/tests/users.oath liboath/tests/expect.oath \
+    "$testsdir/liboath/tests/"
+install -m 0755 liboath/tests/tst_usersfile.sh liboath/tests/tst_fopen-wx.sh \
+    "$testsdir/liboath/tests/"
+
+install -m 0644 oathtool/oathtool.h2m "$testsdir/oathtool/"
+install -m 0755 oathtool/tests/tst_oathtool.sh oathtool/tests/tst_hyphen.sh \
+    "$testsdir/oathtool/tests/"
+
+install -m 0644 pskctool/pskctool.h2m "$testsdir/pskctool/"
+install -m 0755 pskctool/tests/tst_*.sh "$testsdir/pskctool/tests/"
+install -m 0644 pskctool/tests/*.xml pskctool/tests/*.pem \
+    pskctool/tests/*.txt "$testsdir/pskctool/tests/"
+
+install -m 0644 libpskc/examples/pskctool-h.txt libpskc/examples/pskc-hotp.xml \
+    libpskc/examples/pskc-hotp-human.txt libpskc/examples/pskc-figure6-debug.txt \
+    libpskc/examples/pskc-hotp-signed.xml "$testsdir/libpskc/examples/"
+if grep -q '^#define USE_XMLSEC 1' libpskc/config.h; then
+    echo '#define USE_XMLSEC 1' > "$testsdir/libpskc/config-h.txt"
+else
+    echo '#define USE_XMLSEC 0' > "$testsdir/libpskc/config-h.txt"
+fi
+
+install -m 0755 %{SOURCE100} "$testsdir/run"
+grep -q '@BINDIR@' "$testsdir/run" || { echo "@BINDIR@ missing in runner" >&2; exit 1; }
+grep -q '@LIBDIR@' "$testsdir/run" || { echo "@LIBDIR@ missing in runner" >&2; exit 1; }
+grep -q '@DATADIR@' "$testsdir/run" || { echo "@DATADIR@ missing in runner" >&2; exit 1; }
+sed -i -e 's|@BINDIR@|%{_bindir}|g' \
+       -e 's|@LIBDIR@|%{_libdir}|g' \
+       -e 's|@DATADIR@|%{_datadir}|g' "$testsdir/run"
 
 %ldconfig_scriptlets -n liboath0
 %ldconfig_scriptlets -n libpskc0
@@ -190,5 +269,8 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %{_libdir}/pkgconfig/libpskc.pc
 %doc %{_datadir}/gtk-doc/html/libpskc
 %{_mandir}/man3/pskc_*
+
+%files tests
+%{_libexecdir}/oath-toolkit-tests/
 
 %changelog

@@ -1,0 +1,97 @@
+#!/bin/sh
+#
+# Run the upstream oath-toolkit testsuite against the installed package.
+#
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir="@BINDIR@"
+libdir="@LIBDIR@"
+datadir="@DATADIR@"
+
+pass=0
+fail=0
+skip=0
+
+work=$(mktemp -d) || { echo "cannot create a temporary directory" >&2; exit 1; }
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+# The tests write next to their data, so run on a private copy of the tree.
+mkdir "$work/suite" || exit 1
+cp -a "$here/." "$work/suite/" || exit 1
+# The pskctool tests probe libpskc for xmlsec support; provide it here.
+cp "$work/suite/libpskc/config-h.txt" "$work/suite/libpskc/config.h" || exit 1
+
+export LC_ALL=C.UTF-8
+export TZ=UTC
+export EXEEXT=
+export srcdir=.
+export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export XML_CATALOG_FILES="$datadir/xml/pskc/catalog-pskc.xml"
+export OATHTOOL="$bindir/oathtool"
+export PSKCTOOL="$bindir/pskctool"
+
+skip_test()
+{
+    skip=$((skip + 1))
+    echo "skip $1 ($2)"
+}
+
+run_test()
+{
+    name=$1
+    dir=$2
+    shift 2
+    log="$work/$(printf '%s' "$name" | tr '/' '_').log"
+    ( cd "$work/suite/$dir" && timeout 300 "$@" ) >"$log" 2>&1
+    rc=$?
+    if [ "$rc" -eq 0 ]; then
+        pass=$((pass + 1))
+        echo "pass $name"
+    elif [ "$rc" -eq 77 ]; then
+        reason=$(sed -n '1p' "$log" | tr -d '\r')
+        [ -n "$reason" ] || reason="exit 77"
+        skip=$((skip + 1))
+        echo "skip $name ($reason)"
+    else
+        fail=$((fail + 1))
+        echo "FAIL $name"
+        sed 's/^/    /' "$log"
+    fi
+}
+
+# liboath: public library API and the usersfile helpers
+for t in tst_basic tst_coding tst_errors tst_hotp_algo tst_hotp_validate \
+         tst_totp_algo tst_totp_validate; do
+    run_test "liboath/$t" liboath/tests timeout 300 "./$t"
+done
+run_test liboath/tst_usersfile.sh liboath/tests timeout 300 ./tst_usersfile.sh
+run_test liboath/tst_fopen-wx.sh liboath/tests timeout 300 ./tst_fopen-wx.sh
+
+# libpskc: public library API
+for t in tst_basic tst_errors tst_accessors tst_setters tst_validate \
+         tst_invalidread; do
+    run_test "libpskc/$t" libpskc/tests timeout 300 "./$t"
+done
+
+# oathtool command line tests
+run_test oathtool/tst_oathtool.sh oathtool/tests timeout 300 ./tst_oathtool.sh
+run_test oathtool/tst_hyphen.sh oathtool/tests timeout 300 ./tst_hyphen.sh
+
+# pskctool command line tests
+for t in tst_pskctool.sh tst_hyphen.sh tst_roundtrip.sh tst_libexamples.sh \
+         tst_libexamples2.sh tst_sign.sh tst_bypass_sign.sh; do
+    run_test "pskctool/$t" pskctool/tests timeout 300 "./$t"
+done
+
+# The pam_oath tests are not run: one needs a root PAM login session and
+# the other has no assertions. They are reported so the count is complete.
+skip_test pam_oath/test-pam_oath "needs a PAM login session; upstream test has no assertions"
+skip_test pam_oath/run-root-tests.sh "requires root; writes /etc/pam.d"
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+if [ "$fail" -gt 0 ] || [ "$pass" -eq 0 ]; then
+    exit 1
+fi
+exit 0

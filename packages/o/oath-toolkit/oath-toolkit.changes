@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 17:28:37 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the oath-toolkit-tests subpackage with the upstream tests.
+  Run /usr/libexec/oath-toolkit-tests/run to test the installed
+  tools and libraries.
+
+-------------------------------------------------------------------
 Wed Oct 14 18:51:31 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2.6.15
