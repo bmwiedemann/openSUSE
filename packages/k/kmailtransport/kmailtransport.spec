@@ -16,13 +16,15 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           kmailtransport
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE PIM Libraries: Mailtransport layer
 License:        LGPL-2.1-or-later
@@ -44,19 +46,19 @@ BuildRequires:  cmake(Qt6Keychain)
 This package contains library to provide mailtransport functionality for
 KDE PIM applications.
 
-%package -n libKPim6MailTransport6
+%package -n libKPim6MailTransport%{kpim6_soversion}
 Summary:        Mail Transport library for KDE PIM applications
 Requires:       kmailtransport >= %{version}
 Obsoletes:      libKF5MailTransport5 < %{version}
 Obsoletes:      libKPim5MailTransport5 < %{version}
 
-%description -n libKPim6MailTransport6
+%description -n libKPim6MailTransport%{kpim6_soversion}
 The Mail Transport library for KDE PIM functionality
 
 %package devel
 Summary:        KDE PIM Libraries: Build Environment
 Requires:       cyrus-sasl-devel
-Requires:       libKPim6MailTransport6 = %{version}
+Requires:       libKPim6MailTransport%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6Config) >= %{kf6_version}
 
 %description devel
@@ -76,9 +78,9 @@ to develop KDE PIM applications.
 %install
 %kf6_install
 
-%find_lang kmailtransport --with-man --all-name
+%find_lang %{name} --with-man --all-name
 
-%ldconfig_scriptlets -n libKPim6MailTransport6
+%ldconfig_scriptlets -n libKPim6MailTransport%{kpim6_soversion}
 
 %files
 %{_kf6_configkcfgdir}/mailtransport.kcfg
@@ -88,7 +90,7 @@ to develop KDE PIM applications.
 %dir %{_kf6_plugindir}/pim6/mailtransport/
 %{_kf6_plugindir}/pim6/mailtransport/mailtransport_smtpplugin.so
 
-%files -n libKPim6MailTransport6
+%files -n libKPim6MailTransport%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6MailTransport.so.*
 
@@ -97,6 +99,6 @@ to develop KDE PIM applications.
 %{_kf6_cmakedir}/KPim6MailTransport/
 %{_kf6_libdir}/libKPim6MailTransport.so
 
-%files lang -f kmailtransport.lang
+%files lang -f %{name}.lang
 
 %changelog
