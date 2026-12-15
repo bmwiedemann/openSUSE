@@ -28,7 +28,7 @@
 
 %bcond_without released
 Name:           kaccounts-providers
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE Accounts Providers
 License:        GPL-2.0-or-later
