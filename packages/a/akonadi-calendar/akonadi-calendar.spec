@@ -16,14 +16,16 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+#
 %bcond_without kde_python_bindings
 %bcond_without released
 Name:           akonadi-calendar
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Akonadi calendar integration
 License:        LGPL-2.1-or-later
@@ -47,20 +49,20 @@ BuildRequires:  cmake(KF6XmlGui) >= %{kf6_version}
 BuildRequires:  cmake(KPim6Akonadi) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiContactCore) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiMime) >= %{kpim6_version}
-BuildRequires:  cmake(KPim6CalendarUtils) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6IdentityManagementCore) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6Libkleo) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6MailTransport) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6MessageComposer) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6MessageCore) >= %{kpim6_version}
+Obsoletes:      libKPim6AkonadiCalendar6-lang <= %{version}
 # SECTION bindings
 %if %{with kde_python_bindings}
+BuildRequires:  python3-akonadi >= %{kpim6_version}
 BuildRequires:  python3-build
 BuildRequires:  python3-devel >= 3.9
+BuildRequires:  python3-kf6-kcalendarcore >= %{kf6_version}
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-wheel
-BuildRequires:  python3-akonadi >= %{kpim6_version}
-BuildRequires:  python3-kf6-kcalendarcore >= %{kf6_version}
 BuildRequires:  cmake(PySide6)
 BuildRequires:  cmake(Shiboken6)
 %endif
@@ -71,31 +73,31 @@ ExclusiveArch:  x86_64 %{x86_64} aarch64 riscv64
 %description
 This library provides calendar integration for Akonadi based Applications.
 
-%package -n libKPim6AkonadiCalendarCore6
+%package -n libKPim6AkonadiCalendarCore%{kpim6_soversion}
 Summary:        KDE PIM Libraries: AkonadiCalendar
+Obsoletes:      libKPim6AkonadiCalendarCore6 < %{version}
 Requires:       akonadi-calendar >= %{version}
 
-%description -n libKPim6AkonadiCalendarCore6
+%description -n libKPim6AkonadiCalendarCore%{kpim6_soversion}
 This library provides calendar integration for Akonadi based applications.
 This library is provides the core integration.
 
-%package -n libKPim6AkonadiCalendar6
+%package -n libKPim6AkonadiCalendar%{kpim6_soversion}
 Summary:        KDE PIM Libraries: AkonadiCalendar
 Requires:       akonadi-calendar >= %{version}
-Requires:       libKPim6AkonadiCalendarCore6 = %{version}
+Requires:       libKPim6AkonadiCalendarCore%{kpim6_soversion} = %{version}
 Obsoletes:      libKF5AkonadiCalendar5 < %{version}
 Obsoletes:      libKPim5AkonadiCalendar5 < %{version}
 Obsoletes:      libKPim5AkonadiCalendar5-lang < %{version}
-# Renamed
-Obsoletes:      akonadi-calendar-lang <= 23.04.0
+Obsoletes:      libKPim6AkonadiCalendar6 < %{version}
 
-%description -n libKPim6AkonadiCalendar6
+%description -n libKPim6AkonadiCalendar%{kpim6_soversion}
 This library provides calendar integration for Akonadi based Applications.
 
 %package -n akonadi-plugin-calendar
 Summary:        Akonadi calendar integration - serializer plugin
-Requires:       libKPim6AkonadiCalendar6 = %{version}
-Requires:       libKPim6AkonadiCalendarCore6 = %{version}
+Requires:       libKPim6AkonadiCalendar%{kpim6_soversion} = %{version}
+Requires:       libKPim6AkonadiCalendarCore%{kpim6_soversion} = %{version}
 
 %description -n akonadi-plugin-calendar
 This package provides plugins required by PIM applications to read and write calendar data.
@@ -110,8 +112,8 @@ Kalendarac is a reminder daemon client for calendar events.
 
 %package devel
 Summary:        KDE PIM Libraries: Build Environment
-Requires:       libKPim6AkonadiCalendar6 = %{version}
-Requires:       libKPim6AkonadiCalendarCore6 = %{version}
+Requires:       libKPim6AkonadiCalendar%{kpim6_soversion} = %{version}
+Requires:       libKPim6AkonadiCalendarCore%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6CalendarCore) >= %{kf6_version}
 Requires:       cmake(KF6I18n) >= %{kf6_version}
 Requires:       cmake(KF6WidgetsAddons) >= %{kf6_version}
@@ -133,7 +135,7 @@ Requires:       python3-kf6-kcalendarcore >= %{kf6_version}
 This package provides Python bindings for akonadi-calendar.
 %endif
 
-%lang_package -n libKPim6AkonadiCalendar6
+%lang_package
 
 %prep
 %autosetup -p1 -n akonadi-calendar-%{version}
@@ -146,20 +148,20 @@ This package provides Python bindings for akonadi-calendar.
 %install
 %kf6_install
 
-%find_lang libKPim6AkonadiCalendar6 --all-name
+%find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6AkonadiCalendar6
-%ldconfig_scriptlets -n libKPim6AkonadiCalendarCore6
+%ldconfig_scriptlets -n libKPim6AkonadiCalendar%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6AkonadiCalendarCore%{kpim6_soversion}
 
 %files
 %license LICENSES/*
 %{_kf6_debugdir}/akonadi-calendar.categories
 %{_kf6_debugdir}/akonadi-calendar.renamecategories
 
-%files -n libKPim6AkonadiCalendarCore6
+%files -n libKPim6AkonadiCalendarCore%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6AkonadiCalendarCore.so.*
 
-%files -n libKPim6AkonadiCalendar6
+%files -n libKPim6AkonadiCalendar%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6AkonadiCalendar.so.*
 
 %files -n akonadi-plugin-calendar
@@ -196,6 +198,6 @@ This package provides Python bindings for akonadi-calendar.
 %{_kf6_sharedir}/PySide6/typesystems/typesystem_akonadi_calendar.xml
 %endif
 
-%files -n libKPim6AkonadiCalendar6-lang -f libKPim6AkonadiCalendar6.lang
+%files lang -f %{name}.lang
 
 %changelog
