@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 11 21:24:24 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the libsamplerate-tests subpackage with the upstream
+  library API tests. Run %{_libexecdir}/libsamplerate-tests/run
+  against the installed library.
+
+-------------------------------------------------------------------
 Fri Sep 20 11:28:33 UTC 2024 - Bernhard Wiedemann <bwiedemann@suse.com>
 
 - Use a constant profile dir for reproducible builds (boo#1062303)

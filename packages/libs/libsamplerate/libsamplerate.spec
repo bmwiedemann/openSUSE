@@ -25,6 +25,7 @@ Group:          Development/Libraries/C and C++
 URL:            https://libsndfile.github.io/libsamplerate/
 Source0:        https://github.com/libsndfile/libsamplerate/releases/download/%{version}/libsamplerate-%{version}.tar.xz
 Source1:        baselibs.conf
+Source2:        libsamplerate-tests-run
 # PATCH-FEATURE-OPENSUSE -- Make build reproducible
 Patch0:         libsamplerate-0.2.1-reproducible.patch
 BuildRequires:  automake
@@ -72,6 +73,15 @@ Requires:       libsamplerate0 = %{version}
 This package contains all necessary include files and libraries needed
 to develop applications that require these.
 
+%package tests
+Summary:        Upstream testsuite for %{name}
+Requires:       coreutils
+
+%description tests
+This package contains the upstream functional tests for the installed
+libsamplerate library. Run %{_libexecdir}/libsamplerate-tests/run to
+execute them.
+
 %prep
 %autosetup -p1
 
@@ -84,6 +94,9 @@ profiledir=.tmp.libsamplerateprofile
 %make_build check
 %make_build clean
 %make_build CFLAGS="%{optflags} %{cflags_profile_feedback}=$profiledir"
+# Build the check_PROGRAMS for the -tests subpackage without running them.
+# -g0 keeps test sources out of -debugsource and avoids a -tests-debuginfo.
+%make_build check TESTS= CFLAGS="%{optflags} -g0"
 
 %check
 %make_build check
@@ -94,6 +107,27 @@ install -d %{buildroot}%{_defaultdocdir}/
 mv %{buildroot}/usr/share/doc/libsamplerate %{buildroot}%{_defaultdocdir}/libsamplerate
 # remove unneeded files
 find %{buildroot} -type f -name "*.la" -delete -print
+# install the check_PROGRAMS built after the main build
+install -d %{buildroot}%{_libexecdir}/libsamplerate-tests/bin
+# Derive the expected tests from the patched automake TESTS variable.
+tests=$(make -s --no-print-directory -f Makefile \
+	--eval='print-tests: ; @echo $(TESTS)' print-tests)
+[ -n "$tests" ] || { echo "empty TESTS list" >&2; exit 1; }
+for t in $tests ; do
+	name=${t##*/}
+	if [ ! -x "tests/.libs/$name" ]; then
+		echo "missing test binary tests/.libs/$name" >&2
+		exit 1
+	fi
+	install -m 0755 "tests/.libs/$name" \
+		%{buildroot}%{_libexecdir}/libsamplerate-tests/bin/$name
+	strip --strip-unneeded %{buildroot}%{_libexecdir}/libsamplerate-tests/bin/$name
+done
+install -m 0755 %{SOURCE2} %{buildroot}%{_libexecdir}/libsamplerate-tests/run
+runner=%{buildroot}%{_libexecdir}/libsamplerate-tests/run
+grep -q '@LIBDIR@' "$runner" || { echo '@LIBDIR@ missing in runner' >&2; exit 1; }
+sed -i 's|@LIBDIR@|%{_libdir}|g' "$runner"
+! grep -q '@LIBDIR@' "$runner" || { echo '@LIBDIR@ not replaced' >&2; exit 1; }
 
 %post -n libsamplerate0 -p /sbin/ldconfig
 %postun -n libsamplerate0 -p /sbin/ldconfig
@@ -109,5 +143,11 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %{_libdir}/libsamplerate.so
 %{_includedir}/samplerate.h
 %{_libdir}/pkgconfig/samplerate.pc
+
+%files tests
+%dir %{_libexecdir}/libsamplerate-tests
+%dir %{_libexecdir}/libsamplerate-tests/bin
+%{_libexecdir}/libsamplerate-tests/run
+%{_libexecdir}/libsamplerate-tests/bin/*
 
 %changelog

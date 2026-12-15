@@ -1,0 +1,56 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bin="$here/bin"
+
+tmp=$(mktemp -d) || { echo "cannot create temporary directory" >&2; exit 1; }
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+
+export LC_ALL=C
+export LD_LIBRARY_PATH="@LIBDIR@${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+pass=0
+fail=0
+skip=0
+
+indent()
+{
+	while IFS= read -r line; do
+		printf '    %s\n' "$line"
+	done < "$1"
+}
+
+run_test()
+{
+	name=$1
+	if [ ! -x "$bin/$name" ]; then
+		printf 'FAIL %s (missing binary)\n' "$name"
+		fail=$((fail + 1))
+		return
+	fi
+	log="$tmp/$name.log"
+	( cd "$tmp" && timeout 300 "$bin/$name" ) >"$log" 2>&1
+	rc=$?
+	if [ "$rc" -eq 0 ]; then
+		pass=$((pass + 1))
+		printf 'pass %s\n' "$name"
+	else
+		fail=$((fail + 1))
+		printf 'FAIL %s (exit %d)\n' "$name" "$rc"
+		if [ -s "$log" ]; then
+			indent "$log"
+		fi
+	fi
+}
+
+for path in "$bin"/* ; do
+	[ -e "$path" ] || continue
+	run_test "${path##*/}"
+done
+
+printf 'SUMMARY: pass=%d fail=%d skip=%d\n' "$pass" "$fail" "$skip"
+
+[ "$fail" -eq 0 ] || exit 1
+[ "$pass" -gt 0 ] || exit 1
+exit 0
