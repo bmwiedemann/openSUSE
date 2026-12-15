@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 03:01:10 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add swtpm-tests subpackage shipping the upstream testsuite.
+  Run %{_libexecdir}/installed-tests/swtpm/run to test the
+  installed tools.
+
+-------------------------------------------------------------------
 Sun Aug 23 18:26:09 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - update to 0.10.2:

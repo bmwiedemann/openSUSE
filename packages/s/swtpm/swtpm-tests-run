@@ -1,0 +1,45 @@
+#!/bin/sh
+# Run the upstream swtpm installed test suite and print the summary line
+# that the test runners (openQA, QE) read.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd) || exit 1
+tests=$here/tests
+if [ ! -s "$tests" ]; then
+    echo "swtpm-tests: missing test list $tests" >&2
+    exit 1
+fi
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+cd "$work" || exit 1
+
+pass=0
+fail=0
+skip=0
+for t in $(cat "$tests"); do
+    log=$work/$t.log
+    "$here/$t" >"$log" 2>&1
+    rc=$?
+    case $rc in
+        0)
+            echo "PASS: $t"
+            pass=$((pass + 1))
+            ;;
+        77)
+            reason=$(grep -v '^[[:space:]]*$' "$log" | tail -n 1)
+            [ -n "$reason" ] || reason="exit 77"
+            echo "SKIP: $t ($reason)"
+            skip=$((skip + 1))
+            ;;
+        *)
+            echo "FAIL: $t (exit $rc)"
+            sed 's/^/    /' "$log"
+            fail=$((fail + 1))
+            ;;
+    esac
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

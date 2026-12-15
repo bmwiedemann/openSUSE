@@ -40,6 +40,7 @@ URL:            https://github.com/stefanberger/swtpm
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/v%{version}.tar.gz.asc#/%{name}-%{version}.tar.gz.asc
 Source2:        %{name}.keyring
+Source3:        swtpm-tests-run
 Source100:      swtpm-rpmlintrc
 Patch0:         swtpm-fix-build.patch
 BuildRequires:  autoconf
@@ -90,6 +91,24 @@ Requires:       libtpms-devel
 %description    devel
 The development files for SWTPM
 
+%package        tests
+Summary:        Upstream testsuite for swtpm
+Requires:       %{name} = %{version}-%{release}
+Requires:       diffutils
+Requires:       gawk
+Requires:       gnutls
+Requires:       iproute2
+Requires:       openssl
+Requires:       python3
+Requires:       socat
+BuildArch:      noarch
+
+%description    tests
+Upstream tests for the software TPM emulator. They drive the installed
+swtpm programs. Run the test suite with:
+  %{_libexecdir}/installed-tests/%{name}/run
+Tests that need root (CUSE, vTPM proxy) or network (IBM TSS2) skip.
+
 %if %{with use_selinux}
 %package        selinux
 Summary:        SELinux module for the Software TPM emulator
@@ -129,7 +148,22 @@ mv %{buildroot}%{_datadir}/selinux/packages/*.pp %{buildroot}%{_datadir}/selinux
 mkdir -p %{buildroot}%{_localstatedir}/lib/swtpm-localca
 sed -e 's|#!/usr/bin/env |#!/usr/bin/|g' -i %{buildroot}%{_datadir}/swtpm/swtpm-create-tpmca
 sed -e 's|#!/usr/bin/env |#!/usr/bin/|g' -i %{buildroot}%{_datadir}/swtpm/swtpm-create-user-config-files
-rm -fr %{buildroot}%{_libexecdir}/installed-tests
+install -D -m 0755 %{SOURCE3} %{buildroot}%{_libexecdir}/installed-tests/%{name}/run
+test -s %{buildroot}%{_libexecdir}/installed-tests/%{name}/tests || {
+    echo "installed test list is missing" >&2
+    exit 1
+}
+testdir=%{buildroot}%{_libexecdir}/installed-tests/%{name}
+find "$testdir" -type f -exec chmod 0644 {} +
+grep -rl '^#!' "$testdir" | xargs -r chmod 0755
+envscripts=$(grep -rl '^#!%{_bindir}/env ' "$testdir") || {
+    echo "no %{_bindir}/env shebang under $testdir" >&2
+    exit 1
+}
+for f in $envscripts; do
+    sed -i 's|^#!%{_bindir}/env |#!%{_bindir}/|' "$f"
+done
+chmod 0755 "$testdir/run"
 
 %check
 # fix check-local
@@ -179,6 +213,11 @@ fi
 %{_libdir}/swtpm/*.so
 %{_includedir}/swtpm
 %{_mandir}/man3/swtpm*%{?ext_man}
+
+%files tests
+%license LICENSE
+%dir %{_libexecdir}/installed-tests
+%{_libexecdir}/installed-tests/%{name}
 
 %if %{with use_selinux}
 %files selinux

@@ -410,4 +410,36 @@ You can proceed with the version bump for Leap 16.0 described in https://bugzill
     <comment>swtpm 0.10.2:   CVE-2026-75900 boo#1275653 (forwarded request 1373277 from AndreasStieger)</comment>
     <requestid>1373339</requestid>
   </revision>
+  <revision rev="29" vrev="2">
+    <srcmd5>e730b0599c062af6df5f1eabc7bf75c2</srcmd5>
+    <version>0.10.2</version>
+    <time>1797345849</time>
+    <user>anag_factory</user>
+    <comment>Add a swtpm-tests subpackage with the upstream testsuite. It ships
+the tests and installed-runner.sh that upstream installs under
+/usr/libexec/installed-tests/swtpm and adds run, which reports
+SUMMARY: pass=N fail=N skip=N with each skip's reason. Run it with
+/usr/libexec/installed-tests/swtpm/run. The tests drive the installed
+swtpm, swtpm_setup, swtpm_cert and swtpm_localca tools; runtime
+Requires are diffutils, gawk, gnutls, iproute2, openssl, python3 and
+socat.
+
+openSUSE Tumbleweed i586/x86_64, openSUSE_Factory x86_64,
+openSUSE_Factory_PowerPC ppc64le, openSUSE_Factory_ARM aarch64 and
+16.0 x86_64/aarch64/ppc64le build. On the OBS-built Tumbleweed x86_64
+binaries the installed suite reports 61 passed, 0 failed and 16
+skipped; a run takes about 2.5 minutes. The skips are named: 9 need
+root (CUSE, chroot, vTPM proxy), 3 need SWTPM_TEST_IBMTSS2, 3 need
+SWTPM_TEST_EXPENSIVE, and the PKCS#11 test needs softhsm.
+
+The suite is the same one %check runs, but here it runs against the
+installed binaries in a clean system, which is what QE and openQA
+need. security is the devel project; Factory gets the change through
+the usual separate security -&gt; Factory request. Out of scope: armv7l
+is broken in security and the SLE_12_SP5, SLE_15_SP5_Update,
+SLE_15_SP6_Update, 15.7 and 16.1 repositories are unresolvable or
+disabled there; 16.0 s390x is blocked and openSUSE_Factory_zSystems
+s390x was still blocked when this request was created. (forwarded request 1405648 from bzoltan1)</comment>
+    <requestid>1405691</requestid>
+  </revision>
 </revisionlist>
