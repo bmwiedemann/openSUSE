@@ -1,3 +1,26 @@
+-------------------------------------------------------------------
+Mon Dec 14 09:33:41 UTC 2026 - Manfred Schwarb <manfred99@gmx.ch>
+
+- Update to version 1.100:
+  * Fix security bugs: a crafted GIF could cause out-of-bounds heap writes
+  * --max-screen also limits frame sizes
+  * --explode-by-name ignores frame names containing /, \, or :
+  * --info escapes control characters in frame names
+  * Resizing uses less memory
+  * Report an error when an image is too large to compress
+  * Frame changes work on an input inserted into another GIF
+  * Decode images with LZW minimum code size 0 or 1 as browsers do
+  * Fix --colors and gifdiff on GIFs with very many pixels or colors
+
+-------------------------------------------------------------------
+Thu Nov 26 14:50:29 UTC 2026 - Manfred Schwarb <manfred99@gmx.ch>
+
+- Cleanup:
+  * Remove definition of ext_man and ext_info which caused spec-cleaner
+      confusion and resort to use asterixes
+  * Move conditional BuildRequires to where it belongs
+
+-------------------------------------------------------------------
 Tue Nov 24 16:18:54 UTC 2026 - Manfred Schwarb <manfred99@gmx.ch>
 
 - Update to version 1.99:

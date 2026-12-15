@@ -16,12 +16,8 @@
 #
 
 
-%if 0%{?fedora_version} || 0%{?rhel_version} || 0%{?centos_version}
-%define ext_man .gz
-BuildRequires:  perl-Time-HiRes
-%endif
 Name:           gifsicle
-Version:        1.99
+Version:        1.100
 Release:        0
 Summary:        Creating and editing GIF images and animations
 License:        GPL-2.0-only
@@ -31,6 +27,9 @@ BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(x11)
+%if 0%{?fedora_version} || 0%{?rhel_version} || 0%{?centos_version}
+BuildRequires:  perl-Time-HiRes
+%endif
 Obsoletes:      ungifsicle < %{version}-%{release}
 Provides:       ungifsicle = %{version}-%{release}
 
@@ -70,8 +69,8 @@ appearance.
 %{_bindir}/gifdiff
 %{_bindir}/gifsicle
 %{_bindir}/gifview
-%{_mandir}/man1/gifdiff.1%{?ext_man}
-%{_mandir}/man1/gifsicle.1%{?ext_man}
-%{_mandir}/man1/gifview.1%{?ext_man}
+%{_mandir}/man1/gifdiff.1%{?ext_man}*
+%{_mandir}/man1/gifsicle.1%{?ext_man}*
+%{_mandir}/man1/gifview.1%{?ext_man}*
 
 %changelog
