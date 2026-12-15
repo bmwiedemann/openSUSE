@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Mon Dec 14 21:34:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.160 (templates grow 770 to 772):
+  * Adds 2 template JSONs: Kling 4.5 preview image-to-video
+    and text-to-video, plus refreshed search indexes
+  * Corrects the ACE Music Flash bypass note (disconnect the
+    wires instead of Ctrl+B) and adds ModelScope alternative
+    repos to the ACE Music Flash, FastPAN2 video and Ideogram
+    4.6 image edit templates
+- No code or dependency change: the sdist still declares no
+  runtime requirements
+
+-------------------------------------------------------------------
 Sat Dec 12 07:03:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.159 (crosses 0.1.157 and 0.1.158; templates

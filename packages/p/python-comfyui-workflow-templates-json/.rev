@@ -445,4 +445,12 @@ entries are re-sorted. Data only, no code or dependency change.</comment>
     <comment>Update python-comfyui-workflow-templates-json to 0.1.159 (templates grow 765 to 770; stage with core 0.3.424 / meta 0.11.134 / assets-03 0.1.15)</comment>
     <requestid>1405351</requestid>
   </revision>
+  <revision rev="43" vrev="1">
+    <srcmd5>eb90ed0b86d2bbb4bdd43ea378b1ef78</srcmd5>
+    <version>0.1.160</version>
+    <time>1797346564</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.1.160 (train: stage with core 0.3.425, assets-03 0.1.16, meta 0.11.135)</comment>
+    <requestid>1406022</requestid>
+  </revision>
 </revisionlist>
