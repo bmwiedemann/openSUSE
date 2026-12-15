@@ -18,7 +18,7 @@
 
 
 Name:           gpg2
-Version:        2.5.24
+Version:        2.5.25
 Release:        0
 Summary:        File encryption, decryption, signature creation and verification utility
 License:        GPL-3.0-or-later
@@ -41,12 +41,8 @@ Patch7:         gnupg-2.2.16-secmem.patch
 Patch8:         gnupg-accept_subkeys_with_a_good_revocation_but_no_self-sig_during_import.patch
 #PATCH-FIX-SUSE Allow 8192 bit RSA keys in keygen UI when large_rsa is set
 Patch11:        gnupg-allow-large-rsa.patch
-#PATCH-FIX-SUSE Revert the rfc4880bis features default of key generation
-Patch12:        gnupg-revert-rfc4880bis.patch
 #PATCH-FIX-OPENSUSE Do not pull revision info from GIT when autoconf is run
 Patch13:        gnupg-nobetasuffix.patch
-#PATCH-FIX-UPSTREAM Fix import of unprotected ECDH keys
-Patch14:        gnupg-2.5.24-fix-import-unprotected-ecdh-keys.patch
 BuildRequires:  expect
 BuildRequires:  fdupes
 BuildRequires:  makeinfo
@@ -54,7 +50,7 @@ BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(bzip2)
 BuildRequires:  pkgconfig(gnutls) >= 3.2
 BuildRequires:  pkgconfig(gpg-error) >= 1.56
-BuildRequires:  pkgconfig(ksba) >= 1.6.3
+BuildRequires:  pkgconfig(ksba) >= 1.8.0
 BuildRequires:  pkgconfig(ldap)
 BuildRequires:  pkgconfig(libassuan) >= 3.0.0
 BuildRequires:  pkgconfig(libgcrypt) >= 1.12.0

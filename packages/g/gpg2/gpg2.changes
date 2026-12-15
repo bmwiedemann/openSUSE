@@ -1,4 +1,70 @@
 -------------------------------------------------------------------
+Fri Dec 11 19:37:05 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- GnuPG 2.5.25
+  * gpgsm: The default cipher algorithm is now AES256-GCM.  Support
+    for GCM is meanwhile widely enough deployed.  We have support
+    for GCM decryption since version 2.3.2 (2021-08-24)
+  * gpgsm: Support for importing ML-DSA signed certificates
+  * gpgsm: Support for ML-DSA signing and verification
+  * gpgsm: Support for ML-KEM+ECC en- and decryption.  Obviously
+    this is not well tested and should not yet be used for
+    production
+  * gpgsm: Support import and export of ML-KEM composite keys.
+  * gpgsm: Use AES256 and hmacWithSHA256 for pkcs#12 private key
+    encryption.  The compatibility option "legacy-p12-algos" can
+    be used to revert to the classic algos
+  * gpgsm: New option --passphrase
+  * gpg: Allow Kyber key generation with the transient-key flag
+  * gpg: Enable protection for the Kyber part of a composite key
+  * agent: New option --ignore-passphrase-constraints
+  * agent: Use CONFIRM --focus=ok command for SSH, card, and other
+    confirmations if supported by the pinentry
+  * scd: Support AES administration keys for PIV cards
+  * scd: Support 4096 bit RSA keys for PIV cards
+  * scd: Support Ed25519 and X25519 keys for PIV cards
+  * scd: Show the holder and the key of a PIV card in the PIN
+    prompt
+  * tpm2d: Add GETINFO command to support concurrent requests
+  * gpg,gpgsm: Do not use the partial fileguard for /dev/null
+  * gpg: Fix import of unprotected ECDH keys
+  * gpg: Fill the curve field of a --with-colons key listing also
+    for the RFC-9980 algos
+  * gpg: Fix colon listing for ietf25 and ietf27 curves
+  * gpg: Fix a memory leak in the error path of the reading code
+  * gpgv: Fix partial file handling
+  * gpgsm: Do not use CTS padding in GCM mode
+  * gpgsm: Allow a certificate using ECDSA P-521 with SHA-384.
+  * agent: Make protection of the Kyber part work again after the
+    introduction of the seed parameter
+  * scd: Check the PIV PIN Policy to decide about the verification
+  * tpm2d: Fix use of Esys_TRSess_SetAttributes for Intel
+  * dirmngr: Fix a possible hang on parsing a malicious DNS name
+  * gpg-auth: Use the SSH names of NIST curves in SSH key blobs
+  * gpg: Change the default 'pqc' algo from kyber768_bp256 to
+    kyber768_bp384
+  * gpg,gpgsm: Enable --pinentry-mode=loopback if --passphrase is
+    used
+  * gpgsm: Change signing fallback hash algo from SHA1 to SHA256
+  * gpgsm: Add SKI search mode and allow for composite keygrips
+  * gpgsm: Allow weaker hash for ECC if not in a compliance mode
+    This is required for certain official PDF signatures
+  * scd,agent: Revamp the callbacks for getting the PIN
+  * scd: Allow the key import for all PIV cards not just for
+    Yubikeys
+  * scd: Support the PIV administration key of the Nitrokey 3
+  * dirmngr: Use internal validate_chain for OCSP
+  * gpgconf: Make gpg option --throw-keyids available
+- drop patch gnupg-revert-rfc4880bis.patch that reverted default
+  behavior. Options are:
+  --gnupg (default): Standard GnuPG
+  --openpgp: strict OpenPGP behavior
+  --rfc4880: strict RFC-4880 behavior (currenlty same as --openpgp)
+  --rfc4880bis: strict RFC-4880 behavior including proposed updates
+  See section "Compliance options" in man 1 gpg
+- drop include dgnupg-2.5.24-fix-import-unprotected-ecdh-keys.patch
+
+-------------------------------------------------------------------
 Thu Dec  3 13:33:08 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
 
 - Fix import of unprotected ECDH keys that affects for example
