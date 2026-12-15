@@ -141,4 +141,13 @@
     (for example, call credentials plugins). (#43961)</comment>
     <requestid>1401454</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>7906f17751c4f083531672c6814a7ca2</srcmd5>
+    <version>1.86.0</version>
+    <time>1797346471</time>
+    <user>anag_factory</user>
+    <comment>- update to 1.86.0:
+  * align with grpcio 1.86.0 update</comment>
+    <requestid>1405563</requestid>
+  </revision>
 </revisionlist>
