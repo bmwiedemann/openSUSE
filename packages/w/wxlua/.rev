@@ -84,4 +84,41 @@
   not permitted.</comment>
     <requestid>1312549</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>9ae7a72665b447a6a4e2c3098b239b58</srcmd5>
+    <version>3.2.0.2+29</version>
+    <time>1797346547</time>
+    <user>anag_factory</user>
+    <comment>- Install wxlua.desktop with mode 0644 and make
+  wxluafreeze.lua (which has a shebang) executable to silence
+  rpmlint errors.
+- Remove wxlua-rpmlintrc: its only filter (for Leap 15.4) is no
+  longer used.
+- Add wxluacan-binding-version.patch: upstream bumped
+  WXLUA_BINDING_VERSION to 45 but forgot to update the wxluacan
+  app bindings, which then fail to compile.
+
+- Update to version 3.2.0.2+29:
+  * Updated binding version.
+  * Fixed the memory leak caused by wxlua_error skipping stack unwinding (fixes #145).
+  * Added missing %ungc_this attribute to Destroy to avoid double free (fixes #131).
+  * Install missing css-file with HTML-docs
+  * Added wxEVT_THREAD event in wxLua (closes #156).
+  * Don't rely on implicit wxString -&gt; wxChar* conversion for string constants (closes #151).
+  * Updated datatype with wxWebRequest changes (#149).
+  * Fixed the host process not exiting correctly on Windows in some cases (fixes #143, closes #152); thanks to @DBM89.
+  * wxLua Compatibility with Lua 5.5 (closes #157).
+  * Add support for wxWebRequest API (closes #149).
+  * Fix compilation errors with wxWidgets 3.3.x (closes #147).
+  * Fix &quot;misleading indentation&quot; warning from GCC (closes #146).
+  * Revert &quot;solve compile failed in larger 3.0.0, lua-5.1&quot; (closes #127, closes #140).
+  * Fix build against wxWidgets 3.2 under FreeBSD (closes #141).
+  * Updated bindings to improve compatibility with wxwidgets v3.1.4.
+  * Add metatable entries for classes with operator overload methods (closes #135).
+  * Add dataviewlist function to lua (closes #123).
+  * solve compile failed in larger 3.0.0, lua-5.1 (closes #122).
+  * Updated earlier fixes to change their version to 3.1.6 from 3.2.0.
+  * Fixed type definitions; thanks to @Zekkers (closes #120).</comment>
+    <requestid>1405983</requestid>
+  </revision>
 </revisionlist>

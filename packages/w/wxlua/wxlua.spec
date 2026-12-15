@@ -18,16 +18,21 @@
 
 %global wx_version %(wx-config --release | sed 's/\\.//')
 %define binds webview;gl;xrc;xml;net;media;propgrid;richtext;aui;stc;html;adv;core;base
-%define sover 3_1_0_0
+%define sover 3_2_0_2
 Name:           wxlua
-Version:        3.1.0.0+42
+Version:        3.2.0.2+29
 Release:        0
 Summary:        Lua bindings for wxWidgets
 License:        GPL-2.0-or-later WITH WxWindows-exception-3.1
 Group:          Development/Languages/Other
 URL:            https://github.com/pkulchenko/wxlua
 Source:         %{name}-%{version}.tar.xz
-Source99:       wxlua-rpmlintrc
+# PATCH-FIX-UPSTREAM lua55-cmake.patch mcepl@cepl.eu
+# Allow building against Lua 5.5
+Patch0:         lua55-cmake.patch
+# PATCH-FIX-UPSTREAM wxluacan-binding-version.patch mcepl@cepl.eu
+# wxluacan bindings were missed in the WXLUA_BINDING_VERSION 45 bump
+Patch1:         wxluacan-binding-version.patch
 BuildRequires:  ccache
 BuildRequires:  cmake >= 2.8
 BuildRequires:  desktop-file-utils
@@ -114,7 +119,7 @@ This package contains files to be used in your C++ programs to embed a Lua
 interpreter with the wxWidgets API.
 
 %prep
-%setup -q
+%autosetup -p1
 
 cd wxLua
 sed -r -i 's|LIBRARY DESTINATION .*$|LIBRARY DESTINATION %{_lib}|' CMakeLists.txt
@@ -157,7 +162,7 @@ mkdir -p %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/
 install -p art/wxlualogo.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/
 
 mkdir -p %{buildroot}%{_datadir}/applications/
-install -p distrib/autopackage/wxlua.desktop %{buildroot}%{_datadir}/applications/%{name}.desktop
+install -p -m 0644 distrib/autopackage/wxlua.desktop %{buildroot}%{_datadir}/applications/%{name}.desktop
 
 install -Dm644 distrib/autopackage/wxlua.xml %{buildroot}%{_datadir}/mime/packages/%{name}.xml
 
@@ -165,6 +170,7 @@ mkdir -p %{buildroot}%{_libdir}/lua/%{lua_version}/
 mv %{buildroot}%{_libdir}/libwx.so %{buildroot}%{_libdir}/lua/%{lua_version}/wx.so
 
 sed 's-#!/usr/bin/env lua-#!/usr/bin/lua%{lua_version}-g' -i %{buildroot}%{_datadir}/wxlua/apps/wxluafreeze/*
+chmod +x %{buildroot}%{_datadir}/wxlua/apps/wxluafreeze/wxluafreeze.lua
 
 %post -n libwxlua-wx%{wx_version}-%{sover} -p /sbin/ldconfig
 %postun -n libwxlua-wx%{wx_version}-%{sover} -p /sbin/ldconfig

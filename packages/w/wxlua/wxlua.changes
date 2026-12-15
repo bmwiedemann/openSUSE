@@ -1,4 +1,73 @@
 -------------------------------------------------------------------
+Mon Dec 14 15:51:53 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Install wxlua.desktop with mode 0644 and make
+  wxluafreeze.lua (which has a shebang) executable to silence
+  rpmlint errors.
+- Remove wxlua-rpmlintrc: its only filter (for Leap 15.4) is no
+  longer used.
+- Add wxluacan-binding-version.patch: upstream bumped
+  WXLUA_BINDING_VERSION to 45 but forgot to update the wxluacan
+  app bindings, which then fail to compile.
+
+-------------------------------------------------------------------
+Sun Dec 13 23:38:00 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Update to version 3.2.0.2+29:
+  * Updated binding version.
+  * Fixed the memory leak caused by wxlua_error skipping stack unwinding (fixes #145).
+  * Added missing %ungc_this attribute to Destroy to avoid double free (fixes #131).
+  * Install missing css-file with HTML-docs
+  * Added wxEVT_THREAD event in wxLua (closes #156).
+  * Don't rely on implicit wxString -> wxChar* conversion for string constants (closes #151).
+  * Updated datatype with wxWebRequest changes (#149).
+  * Fixed the host process not exiting correctly on Windows in some cases (fixes #143, closes #152); thanks to @DBM89.
+  * wxLua Compatibility with Lua 5.5 (closes #157).
+  * Add support for wxWebRequest API (closes #149).
+  * Fix compilation errors with wxWidgets 3.3.x (closes #147).
+  * Fix "misleading indentation" warning from GCC (closes #146).
+  * Revert "solve compile failed in larger 3.0.0, lua-5.1" (closes #127, closes #140).
+  * Fix build against wxWidgets 3.2 under FreeBSD (closes #141).
+  * Updated bindings to improve compatibility with wxwidgets v3.1.4.
+  * Add metatable entries for classes with operator overload methods (closes #135).
+  * Add dataviewlist function to lua (closes #123).
+  * solve compile failed in larger 3.0.0, lua-5.1 (closes #122).
+  * Updated earlier fixes to change their version to 3.1.6 from 3.2.0.
+  * Fixed type definitions; thanks to @Zekkers (closes #120).
+  * Updated ArrayStringToString in wxArrayStringProperty for wxwidgets v3.2.0+ (closes #118).
+  * Fixed propgrid build errors with wxWidgets 3.3+ (#119).
+  * Fixed propgrid build errors with wxWidgets <3.1.1 (#119).
+  * Fix some build errors with wxWidgets <3.1.1
+  * Fixed double freeing of wxMenu items added as a sub-menu (closes #115).
+  * Fixed 'taking address of rvalue' error.
+  * Fixed propgrid examples
+  * Updated wxpropgrid addition to remove FromVariant conversions that don't compile.
+  * Add propgrid classes and examples (closes #100).
+  * Updated wxlua version to 3.2.0.2.
+  * Fixed wxRichTextLineList build issue (#80).
+  * Updated wxlua version to 3.2.0.1.
+  * Removed wxRichTextFloatCollector, as it's an internal class (#80).
+  * Removed wxRichTextStyleComboPopup to avoid build errors (fixes #80).
+  * Updated wxlua version to 3.2.0.0.
+  * Updated bindings for wxwidgets 3.3.0.
+  * Disabled wxLUA_USE_wxTranslations by default to fix build issues (#78, #80, #110).
+  * Updated macOS build configuration to make it work with LuaJIT interpreter.
+  * Updated richtext example to start the main loop (#111).
+  * wxRichTextXMLHelper::OutputString and OutputStringEnt static methods are implemented
+  * List and HashMap related methods are implemented in wxRichText classes.
+  * wxVariant-related methods are implemented in wxRichText classes
+  * wxRichTextXXXArray classes are implemented
+  * wxVariant is implemented
+  * wxRichTextCtrl::GetStyle() and similar methods are overridden so that they return boolean and wxRichTextAttr values
+  * wxMemoryOutputStream, wxString{Input,Output}Stream are implemented
+  * Remove %delete flag from wxRichTextCtrl
+  * wxTextAreaBase and wxScrollHelper methods are implemented in wxRichTextCtrl
+  * wxRichTextCtrl and related classes are implemented
+- Add lua55-cmake.patch allowing wxLua_LUA_LIBRARY_VERSION=5.5
+  in the CMake configuration (the C++ code already supports it).
+- Bump sover to 3_2_0_2 following the upstream version change.
+
+-------------------------------------------------------------------
 Tue Oct 14 16:07:48 UTC 2025 - Matej Cepl <mcepl@cepl.eu>
 
 - Use lua-devel instead of the specific one.
