@@ -1671,4 +1671,12 @@ touch version is still build but no desktop file installed. (forwarded request 2
     <comment>KDE release gear 26.08.3 (forwarded request 1394965 from krop)</comment>
     <requestid>1395377</requestid>
   </revision>
+  <revision rev="209" vrev="1">
+    <srcmd5>9efedee9fa8ac99cf51b527a7c5e4c06</srcmd5>
+    <version>26.12.0</version>
+    <time>1797346382</time>
+    <user>anag_factory</user>
+    <comment>KDE Release Gear 26.12.0 (forwarded request 1404501 from krop)</comment>
+    <requestid>1404907</requestid>
+  </revision>
 </revisionlist>
