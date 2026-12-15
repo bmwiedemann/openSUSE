@@ -1,4 +1,54 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:45 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Fix crash on LONG/ULONG_IMG
+
+-------------------------------------------------------------------
+Thu Dec  3 10:43:48 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * flatpak: Update lmdb to 1.0.3 and use a static archive
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:17 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:07 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * FITSData::debayer: Check ds1394_height is valid
+  * FITSData::loadFITS: Fix crash due to overflow in calculations
+  * timeutils: read the offset from UTC of the exif date
+  * historymodel: check the recent folders for existence in a thread (kde#526858)
+  * urlutils: look up the mount of a file with currentMountPointForPath()
+  * Fix instructions in GitLab template
+  * Part: Remember and offer previous saved directory and source file name
+  * Remove some unneeded includes
+  * About info: make copyright years span extendable, update to 2026
+  * Reset folder thumbnails on app color palette changes (kde#454404)
+  * Add gridlines in crop tool
+  * Preview item: show tooltip of the context bar tool buttons
+  * Updated build instructions to point directly to kde-builder
+  * On switch to browser mode: keep scheme for non-local URLs in window title
+  * Install kcfg file for importer
+  * Fix type name in kcfg file
+  * Install kcfg file
+  * Include only needed headers instead of QtConcurrent module header
+  * chore: add default merge request template
+  * Remove left-over KF version includes
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:16 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

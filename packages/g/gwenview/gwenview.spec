@@ -22,7 +22,7 @@
 
 %bcond_without released
 Name:           gwenview
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Image Viewer by KDE
 License:        GPL-2.0-or-later
@@ -105,6 +105,8 @@ list window, providing navigation of file hierarchies.
 %{_kf6_appstreamdir}/org.kde.gwenview.appdata.xml
 %{_kf6_bindir}/gwenview
 %{_kf6_bindir}/gwenview_importer
+%{_kf6_configkcfgdir}/gwenview-importer.kcfg
+%{_kf6_configkcfgdir}/gwenviewconfig.kcfg
 %{_kf6_debugdir}/gwenview.categories
 %{_kf6_iconsdir}/hicolor/*/*/*
 %{_kf6_libdir}/libgwenviewlib.so.*
