@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sat Dec 12 16:54:05 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2.8.148
+  * Update memory block collection and save operations. This update
+    updates the saved coallesced destination memory after copying
+    the source blocks into, instead of updating the source memory
+    blocks before copying, such that source blocks may be released
+    early. This fixes a latent logical bug with `std::vector<T>`
+    deserialization for objects `T` (important note: this latent
+    bug never happens as wsdl2h is used to generate source code
+    that never includes `std::vector<T>` for objects of type `T`,
+    but rather for `T*`, i.e. (smart) pointers to objects of type
+    `T` to support inheritance (XML extensibility) and avoid
+    copying).
+  * Update `soap_new()` when used in C++ source code to initialize
+    a new context just once through the `soap` constructor.
+
+-------------------------------------------------------------------
 Fri Nov 13 11:37:53 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.8.147
