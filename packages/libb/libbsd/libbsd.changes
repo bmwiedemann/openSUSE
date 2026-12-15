@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 22:52:10 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the libbsd-tests subpackage with the upstream test programs.
+  Run /usr/libexec/libbsd-tests/run to test the installed
+  library.
+
+-------------------------------------------------------------------
 Wed Mar 15 20:08:08 UTC 2023 - Callum Farmer <gmbr3@opensuse.org>
 
 - Add libbsd-glibc-2.34-closefrom.patch to avoid conflicting

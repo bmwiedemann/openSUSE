@@ -1,7 +1,7 @@
 #
 # spec file for package libbsd
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -27,6 +27,7 @@ URL:            https://libbsd.freedesktop.org/
 Source0:        https://libbsd.freedesktop.org/releases/libbsd-%{version}.tar.xz
 Source1:        https://libbsd.freedesktop.org/releases/libbsd-%{version}.tar.xz.asc
 Source2:        %{name}.keyring
+Source3:        libbsd-tests-run.sh
 Patch0:         libbsd-glibc-2.34-closefrom.patch
 BuildRequires:  fdupes
 BuildRequires:  libmd-devel
@@ -73,18 +74,42 @@ The libbsd-ctor static library is required if setproctitle() is to be used
 when libbsd is loaded via dlopen() from a threaded program.  This can be
 configured using "pkg-config --libs libbsd-ctor".
 
+%package tests
+Summary:        Upstream testsuite for libbsd
+Requires:       coreutils
+
+%description tests
+The upstream test programs that exercise the public libbsd API against
+the installed shared library.  Run %{_libexecdir}/libbsd-tests/run to run
+the testsuite.
+
 %prep
 %autosetup -p1
 
 %build
 export CFLAGS="%{optflags} -ffat-lto-objects"
-%configure --disable-static
+%configure --disable-static --disable-rpath
 %make_build
+%make_build check TESTS=
 
 %install
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
 %fdupes -s  %{buildroot}
+install -d %{buildroot}%{_libexecdir}/libbsd-tests/bin
+# nlist is not shipped: nlist(3) reads the .symtab of its own executable,
+# which the RPM build moves to the -debuginfo package.
+for t in overlay bzero closefrom endian explicit_bzero humanize fgetln \
+	funopen fparseln fpurge md5 proctitle-init progname pwcache \
+	setmode strl strmode strnstr strtonum vis vis-openbsd; do
+	test -x test/.libs/$t || { echo "missing test program: $t" >&2; exit 1; }
+	install -m 755 test/.libs/$t %{buildroot}%{_libexecdir}/libbsd-tests/bin/$t
+done
+if [ -x test/.libs/proctitle ]; then
+	install -m 755 test/.libs/proctitle %{buildroot}%{_libexecdir}/libbsd-tests/bin/proctitle
+fi
+install -m 755 %{SOURCE3} %{buildroot}%{_libexecdir}/libbsd-tests/run
+sed -i 's|@LIBDIR@|%{_libdir}|' %{buildroot}%{_libexecdir}/libbsd-tests/run
 
 %check
 %make_build check
@@ -108,5 +133,11 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %files ctor-static
 %{_libdir}/libbsd-ctor.a
 %{_libdir}/pkgconfig/libbsd-ctor.pc
+
+%files tests
+%dir %{_libexecdir}/libbsd-tests
+%dir %{_libexecdir}/libbsd-tests/bin
+%{_libexecdir}/libbsd-tests/run
+%{_libexecdir}/libbsd-tests/bin/*
 
 %changelog
