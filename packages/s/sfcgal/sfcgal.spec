@@ -21,15 +21,10 @@
 %define _libname    libSFCGAL2
 %define _soversion  2
 %define withexamples 0
-%ifarch %{ix86} x86_64
-%define withosgd 1
-%define withtest 1
-BuildRequires:  pkgconfig(openscenegraph)
-%else
-# openscenegraph not available for
-# s390x ppc64le ppc64 aarch64 armv7l
-# dummy
 %define withosgd 0
+%ifarch %{ix86} x86_64
+%define withtest 1
+%else
 %define withtest 0
 %endif
 Name:           sfcgal
@@ -39,10 +34,6 @@ Summary:        C++ wrapper library around CGAL
 License:        LGPL-2.0-or-later
 URL:            https://sfcgal.gitlab.io/SFCGAL/
 Source0:        https://gitlab.com/sfcgal/SFCGAL/-/archive/v%{version}/SFCGAL-v%{version}.tar.bz2
-# PATCH-FIX-OPENSUSE sfcgal-fix-osg-namespace.patch - 2.3.0 opens 2 namespaces in OsgFactory
-# but closes 3, so every -DSFCGAL_WITH_OSG=ON build fails. No upstream ref on purpose: the
-# OSG backend was deleted upstream after 2.3.0, so there is no branch left to send it to.
-Patch0:         sfcgal-fix-osg-namespace.patch
 BuildRequires:  cmake
 BuildRequires:  gmp-devel
 BuildRequires:  lapack-devel

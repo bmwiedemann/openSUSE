@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec 14 13:42:26 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Disable deprecated OpenSceneGraph backend across all architectures to break build cycle with OpenSceneGraph and gdal; drop sfcgal-fix-osg-namespace.patch
+
+-------------------------------------------------------------------
 Thu Sep  3 19:29:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.3.0 (2026-06-12):
