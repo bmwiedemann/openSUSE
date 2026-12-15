@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           markdownpart
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KPart for rendering Markdown content
 License:        LGPL-2.1-or-later
