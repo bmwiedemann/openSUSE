@@ -1,4 +1,83 @@
 -------------------------------------------------------------------
+Tue Dec 15 01:08:32 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Add `-Dinit=systemd` for %meson macro in spec file
+- Update to version 1.1.0:
+  * chore(version): bump version
+  * fix(syncobj): drop sync points from commits without a buffer (#1171)
+  * feat(overview): add optional right-button drag navigation (#920)
+  * chore(flake): update flake.lock
+  * feat(capture): add output region capture sources (#1169)
+  * fix(umbrielfx): keep the last scratch working set across effect pauses (#1105)
+  * fix(workspace): avoid null group dereferences on unattached workspaces (#1147)
+  * fix(xwayland): keep fixed-size tools with their parent window (#1131)
+  * fix(overview): fade scratchpad when overview active (#898)
+  * fix(animation): preserve floating minimize fade during focus handoff (#1130)
+  * fix(overview): preserve window proportions when client geometry lags (#1166)
+  * fix(render): avoid lag on window close (#1134)
+  * feat(overview): dim unselected window cards (#1138)
+  * fix(input): prevent layout tracking from crashing on surface destruction
+  * fix(ipc): report when directional focus has no target (#1153)
+  * test(harness): allocate client dmabufs that NVIDIA's GBM accepts (#1124)
+  * perf(cursor): share one scene hit test per pointer motion (#1106)
+  * fix(view): keep inset surfaces inside the window frame (#1162)
+  * fix(input): build the EIS socket relay with Clang on musl (#1161)
+  * fix(scratchpad): honor opening rules for scrolling column widths (#1160)
+  * chore(flake): update flake.lock
+  * chore(flake): update flake.lock
+  * fix(overview): keep the spread's workspace strip below the wallpaper
+  * fix(render): give source_lut its own texture unit on every texture draw (#1114)
+  * fix(umbrielfx): read GL timer queries through entry points NVIDIA provides (#1122)
+  * test(umbrielfx): skip HDR capture formats the allocator cannot create (#1103)
+  * fix(nix): add the tools the test suite needs to the devshell (#1125)
+  * docs: rename first page from Umbriel to Overview
+  * docs: fix dead Terra link
+  * fix(view): keep fullscreen content in place when focus moves to another output (#1128)
+  * feat(overview): apply consistent shadows to workspace previews and thumbnails
+  * fix(umbrielfx): preserve live blur samples behind opaque edges
+  * fix(umbrielfx): render LINEAR cursor buffers through readback (#1040)
+  * fix(render): align client blur regions under fractional scaling (#1087)
+  * fix(output): use configured geometry when enabling a never-lit output (#1084)
+  * feat(scratchpad): keep an empty capture_launches = false pad closed (#1038)
+  * fix(build): verify dinit selection and rename init mode to all (#1111)
+  * feat(overview): fade card title-bar buttons and lift the badge and close button onto the title bar
+  * feat(overview): live workspace strip in the spread overview (#1099)
+  * refactor(overview): share surface mirroring between cards and wallpaper copies (#1097)
+  * fix(render): align rounded corner antialiasing with borders and hide opaque seam (#1094)
+  * fix(overview): keep card corner radius when border widths are zero
+  * docs(install): document 'umbriel' from terra repo for fedora install
+  * fix(workspace): only insert ordered names after a named predecessor on dynamic outputs
+  * feat(build): support direct-only session packages (#1085)
+  * fix(build): make session init services selectable (#1082)
+  * fix(layout): drop the border gap beside a borderless filling column (#1078)
+  * fix(layout): reserve panel insets around fullscreen columns (#1077)
+  * revert(workspace): hold pointer resize steps until tiled clients redraw
+  * feat(overview): activate the highlighted spread window when the spread closes (#1070)
+  * fix(overview): stack cards in the order the scene draws their windows (#1068)
+  * fix(input): support edge resizing in tiled scratchpads (#1075)
+  * fix(workspace): preserve named order in dynamic inventories (#1074)
+  * fix(layout): rebalance center master stacks after window removal (#1073)
+  * fix(workspace): preserve named workspaces during output removal (#1072)
+  * fix(overview): raise the selected card before the closing zoom (#1061)
+  * test(harness): use workspace indices and output field after #1026 (#1060)
+  * feat(scratchpad): add capture_launches to keep launches out of a pad (#1067)
+  * fix(scratchpad): show a window launched into a one-window scratchpad (#1039)
+  * fix(workspace): hold pointer resize steps until tiled clients redraw (#1066)
+  * docs(config): clarify window activation focus
+  * perf(render): build client opaque and blur regions in one pass
+  * fix(xwayland): let plain NoInput top-levels take focus
+  * fix(xwayland): build shaped-window clip regions in one pass
+  * fix(input): finish tablet interactions before device removal (#1052)
+  * fix(workspace): fixed multi-monitor workspace switching bug (#1047)
+  * build: load libsystemd at runtime for the localed keymap
+  * style(docs): format installation guide
+  * docs(xwayland): add X11 applications page
+  * fix(input): preserve shortcut approval during cosmetic reloads (#1043)
+  * docs(installation): update arch installation guide
+  * docs(README): remove early dev notice
+  * chore(flake): update flake.lock
+
+-------------------------------------------------------------------
 Thu Dec 10 09:27:41 UTC 2026 - Khang Lê <neyfua@proton.me>
 
 - Add umbriel-print-compat.patch and umbriel-ranges-to.patch

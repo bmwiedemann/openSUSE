@@ -17,9 +17,9 @@
 
 
 Name:           umbriel
-Version:        1.0.0
+Version:        1.1.0
 Release:        0
-Summary:        Wayland compositor with scrolling and dwindle layout
+Summary:        A Wayland compositor designed for daily use, with scrolling, dwindle, master, and stacking layouts, per-output workspaces, window rules, blur, shadows, and fluid animations.
 License:        MIT
 URL:            https://github.com/noctalia-dev/umbriel
 Source0:        %{name}-%{version}.tar.gz
@@ -61,15 +61,18 @@ Recommends:     xdg-desktop-portal-gnome
 Conflicts:      umbriel-git
 
 %description
-Umbriel is a Wayland compositor designed for daily use, with scrolling and dwindle layouts, per-output workspaces, window rules, blur, shadows, and fluid animations
+A Wayland compositor designed for daily use, with scrolling, dwindle, master, and stacking layouts, per-output workspaces, window rules, blur, shadows, and fluid animations.
 
-It runs independently and can be paired with Noctalia, which provides a first-class desktop shell experience for Umbriel. Umbriel is built in C++23 on wlroots and SceneFX, with Xwayland support provided by xwayland-satellite and portal screen capture and sharing by xdg-desktop-portal-umbriel, an xdg-desktop-portal backend for Umbriel
+It runs independently and pairs with Noctalia, which provides a first-class desktop shell on top. Under the hood: C++23, wlroots, and umbrielfx, an in-tree hard fork of SceneFX.
 
 %prep
 %autosetup -p1
 
 %build
-%meson -Db_lto=true -Dtests=disabled
+%meson \
+  -Db_lto=true \
+  -Dtests=disabled \
+  -Dinit=systemd
 %meson_build
 
 %check
@@ -77,9 +80,6 @@ It runs independently and can be paired with Noctalia, which provides a first-cl
 
 %install
 %meson_install
-# dinit is unneeded on a systemd system
-rm -f %{buildroot}%{_prefix}/lib/dinit.d/user/%{name} \
-      %{buildroot}%{_prefix}/lib/dinit.d/user/%{name}-session
 
 %files
 %license LICENSE
