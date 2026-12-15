@@ -18,7 +18,7 @@
 
 %global optflags %{optflags} -Wno-unused-variable
 Name:           zeal
-Version:        0.9.1
+Version:        0.9.2
 Release:        0
 Summary:        Offline API documentation browser
 License:        GPL-3.0-or-later
@@ -32,7 +32,6 @@ BuildRequires:  fdupes
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
-BuildRequires:  tomlplusplus-devel
 BuildRequires:  update-desktop-files
 BuildRequires:  pkgconfig(Qt6Concurrent) >= 6.4.2
 BuildRequires:  pkgconfig(Qt6Core) >= 6.4.2
@@ -42,8 +41,10 @@ BuildRequires:  pkgconfig(Qt6Test) >= 6.4.2
 BuildRequires:  pkgconfig(Qt6WebChannel) >= 6.4.2
 BuildRequires:  pkgconfig(Qt6WebEngineWidgets) >= 6.4.2
 BuildRequires:  pkgconfig(libarchive)
-BuildRequires:  pkgconfig(sqlite3)
+BuildRequires:  pkgconfig(sqlite3) >= 3.31.0
+BuildRequires:  pkgconfig(tomlplusplus)
 BuildRequires:  pkgconfig(xcb-keysyms)
+BuildRequires:  pkgconfig(zlib)
 Requires:       libQt6Sql6 >= 6.4.2
 Requires(post): hicolor-icon-theme
 Requires(post): update-desktop-files

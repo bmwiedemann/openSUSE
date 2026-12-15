@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Fri Dec 11 08:37:35 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 0.9.2:
+  * Add --rendering-backend option and settings UI for selecting
+    rendering backend
+  * Harden SQLite against hostile docsets by enabling defensive
+    mode and disabling trusted schema (requires SQLite >= 3.31.0)
+  * Reject foreign Host headers on the local HTTP server to prevent
+    DNS rebinding
+  * Restrict external URL schemes to web schemes (http, https,
+    mailto) to prevent arbitrary protocol handling
+  * Read docset downloads in chunks, limit parallel downloads,
+    discard partial archives on failed download and show tarix
+    docset install progress
+  * Search improvements: case-fold non-fuzzy and fuzzy search,
+    restore wildcards, fix searching symbols containing colons
+  * Fix preserving enum settings across application restarts
+  * Fix dialog issues when closing on read-only storage or during
+    extraction
+  * Add light, dark, and symbolic scalable tray icon assets
+  * Quote the protocol handler command, show docset titles as
+    plain text and tolerate a broken Info.plist
+- Add BuildRequires for the compression library (tarixarchive.cpp
+  includes zlib.h) and raise the sqlite3 floor to >= 3.31.0
+  (upstream requirement)
+- Spec cleanup: use pkgconfig(tomlplusplus)
+
+-------------------------------------------------------------------
 Sun Aug 30 15:02:58 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 0.9.1 (includes 0.9.0, skipped in packaging):
@@ -751,4 +779,3 @@ Sun Oct  5 13:49:10 UTC 2014 - dap.darkness@gmail.com
 Thu Sep 25 15:49:33 UTC 2014 - dap.darkness@gmail.com
 
 - Initial build.
-
