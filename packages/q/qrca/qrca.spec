@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           qrca
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        QR code scanner for Plasma
 License:        GPL-3.0-or-later
@@ -44,6 +44,7 @@ BuildRequires:  cmake(KF6KirigamiAddons)
 BuildRequires:  cmake(KF6NetworkManagerQt) >= %{kf6_version}
 BuildRequires:  cmake(KF6Notifications) >= %{kf6_version}
 BuildRequires:  cmake(KF6Prison) >= %{kf6_version}
+BuildRequires:  cmake(KF6Purpose) >= %{kf6_version}
 BuildRequires:  cmake(KF6Service) >= %{kf6_version}
 BuildRequires:  cmake(Qt6Core) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Gui) >= %{qt6_version}
