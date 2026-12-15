@@ -24,9 +24,11 @@
 %define psuffix %{nil}
 %bcond_with test
 %endif
+
+%define subpackage_version 0.67b1
 %{?sle15_python_module_pythons}
 Name:           python-opentelemetry-api%{?psuffix}
-Version:        1.45.1
+Version:        1.46.1
 Release:        0
 Summary:        OpenTelemetry Python API
 License:        Apache-2.0
@@ -44,7 +46,7 @@ BuildRequires:  %{python_module typing-extensions >= 4.5.0}
 # /SECTION
 %if %{with test}
 BuildRequires:  %{python_module opentelemetry-api = %{version}}
-BuildRequires:  %{python_module opentelemetry-test-utils = 0.66b1}
+BuildRequires:  %{python_module opentelemetry-test-utils = %{subpackage_version}}
 BuildRequires:  %{python_module pytest}
 %endif
 %python_subpackages
@@ -53,7 +55,7 @@ BuildRequires:  %{python_module pytest}
 OpenTelemetry Python API
 
 %prep
-%setup -q -n opentelemetry_api-%{version}
+%autosetup -p1 -n opentelemetry_api-%{version}
 
 %if !%{with test}
 %build

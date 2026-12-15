@@ -1,7 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec 11 10:18:31 UTC 2026 - Nico Krapp <nico.krapp@suse.com>
+
+- Update to 1.46.1
+  * opentelemetry-api, opentelemetry-sdk: allow the optional
+    arguments of get_loggerto be passed positionally again
+- Update to 1.46.0
+  * see full upstream changelog:
+    https://github.com/open-telemetry/opentelemetry-python/blob/main/CHANGELOG.md#version-1460067b0-2026-12-04
+- Update to 1.45.3
+  * no upstream changes
+- Update to 1.45.2 (fixes CVE-2026-126360, bsc#1290277)
+  * opentelemetry-sdk, opentelemetry-configuration,
+    opentelemetry-exporter-prometheus: enforce metric cardinality
+    limits (default 2000) with the otel.metric.overflow attribute,
+    configurable through View(aggregation_cardinality_limit=...),
+    reader cardinality_limits and declarative configuration
+  * opentelemetry-api: limit traceparent header length to 512
+    characters in TraceContextTextMapPropagator during extraction
+
+-------------------------------------------------------------------
 Sun Nov  1 15:11:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
-- Update to 1.45.1:
+- Update to 1.45.1 (fixes CVE-2026-114603, bsc#1287483):
   * Make AnyValue and AttributeValue explicit type aliases.
   * Fix quadratic-time parsing of the tracestate header and
     discard headers longer than 8192 characters.
