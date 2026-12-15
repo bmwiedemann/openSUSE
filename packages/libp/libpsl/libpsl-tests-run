@@ -1,0 +1,62 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+libdir='@LIBDIR@'
+pslfile='@PSLFILE@'
+pslsha='@PSL_SHA256@'
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+mkdir -p "$work/bin" "$work/tests" "$work/list/tests" || exit 1
+cp -a "$here/bin/." "$work/bin/" || exit 1
+cp -a "$here/data/tests/." "$work/tests/" || exit 1
+cp -a "$here/data/list/tests/tests.txt" "$work/list/tests/" || exit 1
+
+# test-is-public-all compares the library's built-in PSL data with the
+# installed publicsuffix list. Skip it, by name, when the installed list is
+# not the one libpsl was built from: that is data version drift, not a
+# library failure.
+psl_drift=0
+if [ -r "$pslfile" ]; then
+	cur=$(sha256sum "$pslfile" | cut -d ' ' -f1) || cur=
+	[ "$cur" = "$pslsha" ] || psl_drift=1
+else
+	psl_drift=1
+fi
+
+tests="test-is-public test-is-public-all test-is-cookie-domain-acceptable test-is-public-builtin test-registrable-domain"
+
+pass=0
+fail=0
+skip=0
+
+cd "$work/bin" || exit 1
+
+for t in $tests; do
+	if [ "$t" = test-is-public-all ] && [ "$psl_drift" -eq 1 ]; then
+		echo "skip $t (installed publicsuffix differs from the build-time list)"
+		skip=$((skip + 1))
+		continue
+	fi
+	if [ ! -x "$work/bin/$t" ]; then
+		echo "FAIL $t (test program missing)"
+		fail=$((fail + 1))
+		continue
+	fi
+	if LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+		timeout 300 "./$t" >"$work/$t.log" 2>&1; then
+		pass=$((pass + 1))
+	else
+		fail=$((fail + 1))
+		echo "FAIL $t"
+		while IFS= read -r line; do
+			printf '    %s\n' "$line"
+		done <"$work/$t.log"
+	fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

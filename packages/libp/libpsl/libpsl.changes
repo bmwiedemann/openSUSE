@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 17:16:20 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the libpsl-tests subpackage with the upstream test suite.
+  Run %{_libexecdir}/libpsl-tests/run to test the installed
+  library and the Public Suffix List data.
+
+-------------------------------------------------------------------
 Sat Aug 15 05:40:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.23.3:

@@ -1,0 +1,11 @@
+Licensing of the files shipped in libpsl-tests
+
+  bin/* and run
+      MIT, see COPYING
+
+  data/list/tests/tests.txt
+      CC0-1.0 (public domain dedication), see CC0-1.0.txt
+
+  data/tests/psl.dafsa
+  data/tests/psl_ascii.dafsa
+      MPL-2.0, generated from the Public Suffix List, see MPL-2.0.txt

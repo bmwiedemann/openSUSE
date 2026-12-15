@@ -30,6 +30,10 @@ Source2:        https://github.com/rockdaboot/libpsl/releases/download/%{version
 # https://savannah.nongnu.org/users/rockdaboot
 # https://savannah.nongnu.org/people/viewgpg.php?user_id=87218
 Source3:        %{name}.keyring
+Source4:        libpsl-tests-run
+Source5:        libpsl-tests-NOTICE
+Source6:        MPL-2.0.txt
+Source7:        CC0-1.0.txt
 Source1000:     baselibs.conf
 BuildRequires:  libunistring-devel
 BuildRequires:  pkgconfig >= 0.9.0
@@ -88,6 +92,18 @@ HTTP user agents can use it to avoid privacy-leaking "supercookies" and "super
 domain" certificates. It is also use do highlight domain parts in a user interface
 and sorting domain lists by site.
 
+%package tests
+Summary:        Upstream testsuite for %{name}
+License:        CC0-1.0 AND MIT AND MPL-2.0
+Requires:       %{name}%{somajor} = %{version}-%{release}
+Requires:       coreutils
+Requires:       publicsuffix
+
+%description tests
+Upstream functional tests for libpsl. They check the installed library and
+the Public Suffix List data it loads. Run %{_libexecdir}/libpsl-tests/run to
+execute the tests and print a pass/fail/skip summary.
+
 %prep
 %autosetup -p1
 # fix env shebang to call py3 directly
@@ -99,6 +115,8 @@ sed -i -e "1s|#!.*|#!%{_bindir}/python3|" src/psl-make-dafsa
 # test-is-public-all loads and the test fails. Drop them so all are
 # regenerated from the system publicsuffix at build time.
 rm -f src/suffixes_dafsa.h tests/psl.dafsa tests/psl_ascii.dafsa
+# License and notice texts for the files shipped in the tests subpackage.
+cp %{SOURCE5} %{SOURCE6} %{SOURCE7} .
 
 %build
 # default is libicu, but this just too heavy dependency. This library is part of the
@@ -110,6 +128,10 @@ rm -f src/suffixes_dafsa.h tests/psl.dafsa tests/psl_ascii.dafsa
 	--with-psl-file=%{_datadir}/publicsuffix/public_suffix_list.dat \
 	--with-psl-distfile=%{_datadir}/publicsuffix/public_suffix_list.dafsa
 %make_build
+# Build the check_PROGRAMS for packaging without running them (TESTS=). The
+# real ELF is installed from .libs; readelf on the shipped binaries shows no
+# build-tree RPATH or RUNPATH.
+%make_build -C tests check TESTS= AM_LDFLAGS=
 
 %install
 %make_install
@@ -117,6 +139,27 @@ find %{buildroot} -type f -name "*.la" -delete -print
 # in psl-make-dafsa package to break build cycle
 rm %{buildroot}%{_mandir}/man1/psl-make-dafsa.1
 rm %{buildroot}%{_bindir}/psl-make-dafsa
+# Install the prebuilt upstream test programs, their PSL test data and the
+# runner. The real ELF is taken from .libs, not the libtool wrapper.
+install -d %{buildroot}%{_libexecdir}/libpsl-tests/bin
+install -d %{buildroot}%{_libexecdir}/libpsl-tests/data/tests
+install -d %{buildroot}%{_libexecdir}/libpsl-tests/data/list/tests
+for t in test-is-public test-is-public-all test-is-cookie-domain-acceptable test-is-public-builtin test-registrable-domain; do
+	[ -x tests/.libs/$t ] || { echo "missing test program tests/.libs/$t" >&2; exit 1; }
+	install -m 0755 tests/.libs/$t %{buildroot}%{_libexecdir}/libpsl-tests/bin/$t
+done
+install -m 0644 tests/psl.dafsa tests/psl_ascii.dafsa %{buildroot}%{_libexecdir}/libpsl-tests/data/tests
+install -m 0644 list/tests/tests.txt %{buildroot}%{_libexecdir}/libpsl-tests/data/list/tests
+install -m 0755 %{SOURCE4} %{buildroot}%{_libexecdir}/libpsl-tests/run
+pslfile=%{_datadir}/publicsuffix/public_suffix_list.dat
+pslsha=$(sha256sum "$pslfile" | cut -d ' ' -f1)
+[ -n "$pslsha" ] || { echo "cannot hash $pslfile" >&2; exit 1; }
+run=%{buildroot}%{_libexecdir}/libpsl-tests/run
+sed -i -e "s|@LIBDIR@|%{_libdir}|" -e "s|@PSLFILE@|$pslfile|" -e "s|@PSL_SHA256@|$pslsha|" "$run"
+if grep -Eq '@LIBDIR@|@PSLFILE@|@PSL_SHA256@' "$run"; then
+	echo "unsubstituted placeholder in libpsl-tests/run" >&2
+	exit 1
+fi
 
 %check
 %make_build check
@@ -140,5 +183,21 @@ rm %{buildroot}%{_bindir}/psl-make-dafsa
 %doc AUTHORS NEWS
 %{_bindir}/psl
 %{_mandir}/man1/psl.1%{?ext_man}
+
+%files tests
+%license COPYING
+%license MPL-2.0.txt
+%license CC0-1.0.txt
+%doc libpsl-tests-NOTICE
+%dir %{_libexecdir}/libpsl-tests
+%dir %{_libexecdir}/libpsl-tests/bin
+%dir %{_libexecdir}/libpsl-tests/data
+%dir %{_libexecdir}/libpsl-tests/data/tests
+%dir %{_libexecdir}/libpsl-tests/data/list
+%dir %{_libexecdir}/libpsl-tests/data/list/tests
+%{_libexecdir}/libpsl-tests/run
+%{_libexecdir}/libpsl-tests/bin/*
+%{_libexecdir}/libpsl-tests/data/tests/*
+%{_libexecdir}/libpsl-tests/data/list/tests/tests.txt
 
 %changelog

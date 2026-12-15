@@ -238,4 +238,12 @@ update descriptions and categories</comment>
     <comment>Update to 0.23.3. Upstream change is a meson cross-build fix only; this package builds with autotools, so the library code and soname (major 5) are unchanged. 8/8 tests pass, rpmlint 0 badness.</comment>
     <requestid>1371291</requestid>
   </revision>
+  <revision rev="30" vrev="2">
+    <srcmd5>e132ae325ba44344a4b0db44fd59ded4</srcmd5>
+    <version>0.23.3</version>
+    <time>1797345860</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1405769</requestid>
+  </revision>
 </revisionlist>
