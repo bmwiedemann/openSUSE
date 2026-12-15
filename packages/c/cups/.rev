@@ -1465,4 +1465,12 @@ Apple grant an openssl linking exception (and an exception for linking on Apple 
     <comment>CUPS version upgrade to 2.4.21</comment>
     <requestid>1404428</requestid>
   </revision>
+  <revision rev="192" vrev="2">
+    <srcmd5>7327bcffd6824ee4f8e212686502c08e</srcmd5>
+    <version>2.4.21</version>
+    <time>1797345888</time>
+    <user>anag_factory</user>
+    <comment>Avoid CUPS 2.4.21 upstream regression 'completely black printed pages' https://github.com/OpenPrinting/cups/issues/1857 (forwarded request 1405916 from jsmeix)</comment>
+    <requestid>1405917</requestid>
+  </revision>
 </revisionlist>

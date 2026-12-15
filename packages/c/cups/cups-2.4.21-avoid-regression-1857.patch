@@ -1,0 +1,20 @@
+--- cups/raster-stream.c.orig	2026-12-08 15:15:30.000000000 +0100
++++ cups/raster-stream.c	2026-12-14 11:34:14.871064913 +0100
+@@ -774,7 +774,7 @@ _cupsRasterReadPixels(
+   DEBUG_printf(("_cupsRasterReadPixels(r=%p, p=%p, len=%u)", (void *)r, (void *)p, len));
+ 
+   if (r == NULL || r->mode != CUPS_RASTER_READ || r->remaining == 0 ||
+-      r->header.cupsBytesPerLine == 0 || len != r->header.cupsBytesPerLine)
++      r->header.cupsBytesPerLine == 0)
+   {
+     DEBUG_puts("1_cupsRasterReadPixels: Returning 0.");
+     return (0);
+@@ -1205,7 +1205,7 @@ _cupsRasterWritePixels(
+ 
+   DEBUG_printf(("_cupsRasterWritePixels(r=%p, p=%p, len=%u), remaining=%u", (void *)r, (void *)p, len, r->remaining));
+ 
+-  if (r == NULL || r->mode == CUPS_RASTER_READ || r->remaining == 0 || r->header.cupsBytesPerLine == 0 || len != r->header.cupsBytesPerLine)
++  if (r == NULL || r->mode == CUPS_RASTER_READ || r->remaining == 0)
+     return (0);
+ 
+   if (!r->compressed)

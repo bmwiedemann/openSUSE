@@ -107,6 +107,16 @@ Patch108:       downgrade-autoconf-requirement.patch
 # Patch112 cups-2.4.2-additional_policies.patch adds the 'allowallforanybody' policy to cupsd.conf
 # see SUSE FATE 303515 and https://bugzilla.suse.com/show_bug.cgi?id=936309
 Patch112:       cups-2.4.2-additional_policies.patch
+# Patch113 cups-2.4.21-avoid-regression-1857.patch
+# is a band-aid patch for now to avoid the CUPS upstream regression
+# "Regression in CUPS 2.4.21: completely black printed pages ..."
+# https://github.com/OpenPrinting/cups/issues/1857
+# by reverting only the actual code changes in CUPS 2.4.21 in cups/raster-stream.c via
+# https://github.com/OpenPrinting/cups/commit/4607efbf7e438aeddfad9aa415b30b2f415da01a
+# that were made because of
+# "cups/raster-stream.c: Fix short-read return in _cupsRasterReadPixels"
+# https://github.com/OpenPrinting/cups/pull/1838
+Patch113:       cups-2.4.21-avoid-regression-1857.patch
 # Build Requirements:
 BuildRequires:  dbus-1-devel
 BuildRequires:  fdupes
@@ -334,6 +344,16 @@ printer drivers for CUPS.
 # Patch112 cups-2.4.2-additional_policies.patch adds the 'allowallforanybody' policy to cupsd.conf
 # see SUSE FATE 303515 and https://bugzilla.suse.com/show_bug.cgi?id=936309
 %patch -P 112 -b additional_policies.orig
+# Patch113 cups-2.4.21-avoid-regression-1857.patch
+# is a band-aid patch for now to avoid the CUPS upstream regression
+# "Regression in CUPS 2.4.21: completely black printed pages ..."
+# https://github.com/OpenPrinting/cups/issues/1857
+# by reverting only the actual code changes in CUPS 2.4.21 in cups/raster-stream.c via
+# https://github.com/OpenPrinting/cups/commit/4607efbf7e438aeddfad9aa415b30b2f415da01a
+# that were made because of
+# "cups/raster-stream.c: Fix short-read return in _cupsRasterReadPixels"
+# https://github.com/OpenPrinting/cups/pull/1838
+%patch -P 113 -b avoid-regression-1857.orig
 
 %build
 # Remove ".SILENT" rule for verbose build output

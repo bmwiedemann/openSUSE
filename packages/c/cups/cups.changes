@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Mon Dec 14 10:44:43 UTC 2026 - Johannes Meixner <jsmeix@suse.com>
+
+- cups-2.4.21-avoid-regression-1857.patch
+  is a band-aid patch for now to avoid the CUPS upstream regression
+  "Regression in CUPS 2.4.21: completely black printed pages ..."
+  https://github.com/OpenPrinting/cups/issues/1857
+  by reverting only the actual code changes in CUPS 2.4.21
+  in cups/raster-stream.c via
+  https://github.com/OpenPrinting/cups/commit/4607efbf7e438aeddfad9aa415b30b2f415da01a
+  that were made because of
+  "cups/raster-stream.c: Fix short-read return
+   in _cupsRasterReadPixels"
+  https://github.com/OpenPrinting/cups/pull/1838
+
+-------------------------------------------------------------------
 Wed Dec  9 13:25:24 UTC 2026 - Johannes Meixner <jsmeix@suse.com>
 
 - Version upgrade to 2.4.21:
