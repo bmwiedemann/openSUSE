@@ -1,0 +1,89 @@
+#!/bin/sh
+#
+# Run the upstream jsoncpp test suite against the installed library.
+# Prints one summary line: SUMMARY: pass=N fail=N skip=N
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+libdir='@LIBDIR@'
+bin="$here/bin"
+harness="$here/runjsontests.py"
+
+export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LC_ALL=C.UTF-8
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+# runjsontests.py writes .actual files next to the input data, so work on
+# a writable copy. jsonchecker must stay a sibling of data.
+cp -a "$here/data" "$work/data"
+cp -a "$here/jsonchecker" "$work/jsonchecker"
+
+pass=0
+fail=0
+skip=0
+
+report_fail() {
+    echo "FAIL $1"
+    for f in "$2" "$3"; do
+        [ -f "$f" ] && sed 's/^/    /' "$f"
+    done
+}
+
+# 1. C++ unit tests.
+ulog="$work/jsoncpp_test.log"
+uelog="$work/jsoncpp_test.err"
+timeout 300 "$bin/jsoncpp_test" >"$ulog" 2>"$uelog"
+urc=$?
+uok=$(grep -c ': OK$' "$ulog" || true)
+ufail=$(grep -c ': FAILED$' "$ulog" || true)
+if [ "$urc" -eq 124 ]; then
+    ufail=$((ufail + 1))
+elif [ "$urc" -ne 0 ] && [ "$ufail" -eq 0 ]; then
+    ufail=$((ufail + 1))
+fi
+if [ "$uok" -eq 0 ] && [ "$ufail" -eq 0 ]; then
+    ufail=1
+fi
+pass=$((pass + uok))
+fail=$((fail + ufail))
+if [ "$urc" -ne 0 ] || [ "$ufail" -ne 0 ]; then
+    report_fail jsoncpp_test "$ulog" "$uelog"
+fi
+
+# 2. Data driven parser/writer tests, plain and with the json.org checker.
+run_json_suite() {
+    variant=$1
+    shift
+    log="$work/json-$variant.log"
+    elog="$work/json-$variant.err"
+    timeout 300 python3 "$harness" "$@" "$bin/jsontestrunner" "$work/data" \
+        >"$log" 2>"$elog"
+    rc=$?
+    total=$(grep -c '^TESTING: ' "$log" || true)
+    ok=$(grep -c ' OK$' "$log" || true)
+    suitefail=$((total - ok))
+    if [ "$rc" -eq 124 ]; then
+        suitefail=$((suitefail + 1))
+    elif [ "$rc" -ne 0 ] && [ "$suitefail" -eq 0 ]; then
+        suitefail=1
+    fi
+    if [ "$total" -eq 0 ]; then
+        suitefail=1
+    fi
+    pass=$((pass + ok))
+    fail=$((fail + suitefail))
+    if [ "$rc" -ne 0 ] || [ "$suitefail" -ne 0 ]; then
+        report_fail "jsontestrunner-$variant" "$log" "$elog"
+    fi
+}
+
+run_json_suite plain
+run_json_suite jsonchecker --with-json-checker
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+if [ "$fail" -gt 0 ] || [ "$pass" -eq 0 ]; then
+    exit 1
+fi
+exit 0

@@ -306,4 +306,12 @@
     <comment>jsoncpp 1.9.8: fix the i586 FTBFS (declined sr#1361562). ValueTest/objects did an exact float-vs-double compare that x87 80-bit excess precision broke on i586 (no SSE2 in the baseline, so -mfpmath=sse is unsafe). jsoncpp-i586-float-precision.patch compares the value narrowed back to float, robust on all arches; verified i586 build now succeeds (unittest OK, Fail: 0). Submitted upstream as gh#open-source-parsers/jsoncpp#1700.</comment>
     <requestid>1361767</requestid>
   </revision>
+  <revision rev="34" vrev="3">
+    <srcmd5>858103b88c593fe14414120d4d6b6f5f</srcmd5>
+    <version>1.9.8</version>
+    <time>1797346052</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1405762</requestid>
+  </revision>
 </revisionlist>

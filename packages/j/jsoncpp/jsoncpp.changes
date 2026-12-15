@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 13:14:27 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the jsoncpp-tests subpackage with the upstream unit and JSON
+  data tests, plus jsoncpp-tests-relpath.patch, which keeps build
+  paths out of the binaries; run /usr/libexec/jsoncpp-tests/run.
+
+-------------------------------------------------------------------
 Thu Jun 25 12:30:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Add jsoncpp-i586-float-precision.patch to fix the

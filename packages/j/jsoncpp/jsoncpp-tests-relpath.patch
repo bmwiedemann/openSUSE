@@ -1,0 +1,23 @@
+From: Zoltan Balogh <zbalogh@suse.com>
+Subject: Use relative source names in test failure messages
+
+The installed -tests binaries are built from an absolute build tree, so
+the __FILE__ used by the assertion macros bakes /home/abuild/... into
+the binary. GCC 7 (SLE 15) has no -ffile-prefix-map to rewrite it. Set a
+relative name with #line so the installed test binaries carry no build
+path on any compiler. The logical line numbers are kept.
+
+--- a/src/test_lib_json/main.cpp
++++ b/src/test_lib_json/main.cpp
+@@ -1,3 +1,4 @@
++#line 1 "src/test_lib_json/main.cpp"
+ // Copyright 2007-2010 Baptiste Lepilleur and The JsonCpp Authors
+ // Distributed under MIT license, or public domain if desired and
+ // recognized in your jurisdiction.
+--- a/src/test_lib_json/jsontest.cpp
++++ b/src/test_lib_json/jsontest.cpp
+@@ -1,3 +1,4 @@
++#line 1 "src/test_lib_json/jsontest.cpp"
+ // Copyright 2007-2010 Baptiste Lepilleur and The JsonCpp Authors
+ // Distributed under MIT license, or public domain if desired and
+ // recognized in your jurisdiction.
