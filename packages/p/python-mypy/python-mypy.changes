@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec 14 12:02:40 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Split documentation build into a multibuild flavor 'doc' to break build cycle with Sphinx/furo stack and drop %bcond_with ringdisabled hack
+
+-------------------------------------------------------------------
 Sun Oct  4 14:37:25 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 2.4.0:

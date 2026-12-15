@@ -16,27 +16,34 @@
 #
 
 
+%global flavor @BUILD_FLAVOR@%{nil}
+%if "%{flavor}" == "doc"
+%define psuffix -doc
+%bcond_without docs
+%bcond_with test
+%else
+%define psuffix %{nil}
+%bcond_with docs
+%bcond_without test
+%endif
+
 %define types_psutil_version 7.2.2.20260508
 %define types_setuptools_version 82.0.0.20260508
 %define hatchling_version 1.18.0
-%bcond_without test
-# turn off docs build on Ring 1
-%bcond_with ringdisabled
-%if %{with ringdisabled}
-%bcond_with docs
-%else
-%bcond_without docs
-%endif
 %if 0%{?suse_version} > 1500
 %bcond_without libalternatives
 %else
 %bcond_with libalternatives
 %endif
 %{?sle15_python_module_pythons}
-Name:           python-mypy
+Name:           python-mypy%{psuffix}
 Version:        2.4.0
 Release:        0
+%if %{with docs}
+Summary:        Documentation for mypy
+%else
 Summary:        Optional static typing for Python
+%endif
 License:        MIT
 URL:            https://www.mypy-lang.org/
 Source0:        https://files.pythonhosted.org/packages/source/m/mypy/mypy-%{version}.tar.gz
@@ -45,6 +52,10 @@ Source1:        https://files.pythonhosted.org/packages/source/t/types_psutil/ty
 # License Source2: Apache-2.0. Only for the test suite, not packaged here.
 Source2:        https://files.pythonhosted.org/packages/source/t/types_setuptools/types_setuptools-%{types_setuptools_version}.tar.gz
 Source99:       python-mypy-rpmlintrc
+BuildRequires:  fdupes
+BuildRequires:  python-rpm-macros
+BuildArch:      noarch
+%if !%{with docs}
 BuildRequires:  %{python_module ast-serialize >= 0.11.2}
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module exceptiongroup}
@@ -56,8 +67,6 @@ BuildRequires:  %{python_module setuptools >= 77.0.3}
 BuildRequires:  %{python_module tomli >= 1.1.0}
 BuildRequires:  %{python_module typing_extensions >= 4.16.0}
 BuildRequires:  %{python_module wheel}
-BuildRequires:  fdupes
-BuildRequires:  python-rpm-macros
 # Now requires sqlite3, so full-fat python
 Requires:       python
 Requires:       python-ast-serialize >= 0.11.2
@@ -67,7 +76,6 @@ Requires:       python-pathspec >= 1.0.0
 Requires:       python-typing_extensions >= 4.16.0
 Requires:       (python-tomli >= 1.1.0 if python-base < 3.11)
 Suggests:       python-psutil >= 4.0
-BuildArch:      noarch
 %if "%{python_flavor}" == "python3" || "%{?python_provides}" == "python3"
 Provides:       mypy = %{version}
 Obsoletes:      mypy < %{version}
@@ -78,6 +86,7 @@ Requires:       alts
 %else
 Requires(post): update-alternatives
 Requires(postun): update-alternatives
+%endif
 %endif
 %if %{with test}
 BuildRequires:  %{python_module attrs >= 18}
@@ -94,6 +103,7 @@ BuildRequires:  gcc-c++
 %endif
 %if %{with docs}
 # SECTION docs
+BuildRequires:  python3-mypy = %{version}
 BuildRequires:  python3-Sphinx
 BuildRequires:  python3-furo
 BuildRequires:  python3-myst-parser
@@ -101,9 +111,14 @@ BuildRequires:  python3-sphinx-inline-tabs
 BuildRequires:  python3-sphinx_rtd_theme
 # /SECTION
 %endif
+%if !%{with docs}
 %python_subpackages
+%endif
 
 %description
+%if %{with docs}
+HTML documentation for mypy, an optional static type checker for Python.
+%else
 Mypy is an optional static type checker for Python that aims to
 combine the benefits of both dynamic (or "duck") typing as well as
 static typing.
@@ -113,6 +128,7 @@ programming errors by analyzing programs without having to run them.
 There is basically no runtime overhead when run using any Python VM.
 Mypy's type system features type inference, gradual typing, generics
 and union types.
+%endif
 
 %prep
 %setup -q -a1 -n mypy-%{version}
@@ -129,7 +145,6 @@ mv types_psutil-%{types_psutil_version}/psutil-stubs* mystubs/
 rm docs/make.bat
 
 %build
-%pyproject_wheel
 %if %{with docs}
 pushd docs
 %make_build html
@@ -137,9 +152,17 @@ rm build/html/.buildinfo
 # sphinx doctree cache: not documentation, and environment.pickle is not reproducible
 rm -r build/doctrees
 popd
+%else
+%pyproject_wheel
 %endif
 
 %install
+%if %{with docs}
+mkdir -p %{buildroot}%{_docdir}/python-mypy-doc
+cp -r docs/build/html %{buildroot}%{_docdir}/python-mypy-doc/
+find %{buildroot}%{_docdir}/python-mypy-doc -size 0 -delete
+%fdupes %{buildroot}%{_docdir}/python-mypy-doc
+%else
 %pyproject_install
 %python_clone -a  %{buildroot}%{_bindir}/dmypy
 %python_clone -a  %{buildroot}%{_bindir}/mypy
@@ -150,6 +173,7 @@ popd
 # solve "W: python-doc-in-package" in 3.9, 3.10 and 3.11, but not in 3.8 (thus -f to ignore the error)
 %python_expand rm -rf %{buildroot}%{$python_sitelib}/mypyc/doc
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
+%endif
 
 %if %{with test}
 %check
@@ -179,6 +203,7 @@ donttest+=" or (TestExternal and test_c_unit_test)"
 %pytest -n auto $ignore -k "not (testallexcept ${donttest})"
 %endif
 
+%if !%{with docs}
 %pre
 %python_libalternatives_reset_alternative mypy
 
@@ -189,7 +214,7 @@ donttest+=" or (TestExternal and test_c_unit_test)"
 %python_uninstall_alternative mypy
 
 %files %{python_files}
-%doc docs/
+%doc README.md
 %license LICENSE
 %{python_sitelib}/mypy
 %{python_sitelib}/mypyc
@@ -199,5 +224,11 @@ donttest+=" or (TestExternal and test_c_unit_test)"
 %python_alternative %{_bindir}/mypyc
 %python_alternative %{_bindir}/stubgen
 %python_alternative %{_bindir}/stubtest
+%else
+
+%files -n python-mypy-doc
+%license LICENSE
+%{_docdir}/python-mypy-doc
+%endif
 
 %changelog

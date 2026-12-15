@@ -780,4 +780,12 @@ reveal_type(Context[MyBot]().bot)
   * Various improvements to `ast-serialize` (Ivan Levkivskyi)</comment>
     <requestid>1393060</requestid>
   </revision>
+  <revision rev="30" vrev="2">
+    <srcmd5>d3f2a1b1f2597a2d8de839ea23d72aa4</srcmd5>
+    <version>2.4.0</version>
+    <time>1797345892</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1405999</requestid>
+  </revision>
 </revisionlist>
