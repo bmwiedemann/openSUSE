@@ -1,0 +1,11 @@
+<package name="sonora" project="openSUSE:Factory">
+  <title>Native music streaming client</title>
+  <description>Sonora is a native music streaming client built with Rust and GPUI.
+It supports Apple Music, Spotify, YouTube Music, Deezer,
+Subsonic/Navidrome, and local music playback.
+
+It provides gapless playback, audio normalization, shuffle,
+synced lyrics, scrobbling, Discord Rich Presence, local music management,
+system media controls, and native Linux/Wayland integration.</description>
+  <url>https://github.com/sonorahq/sonora</url>
+</package>

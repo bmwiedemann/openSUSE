@@ -1,0 +1,22 @@
+-------------------------------------------------------------------
+Sun Dec 13 15:28:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Split the build-time generated shell completions out of the
+  main package into noarch sonora-bash-completion,
+  sonora-zsh-completion and sonora-fish-completion (each with
+  Requires: sonora = 0.53.0 and a Supplements tag so it installs
+  alongside the matching shell). Upstream generates all three
+  via `sonora completions <shell>` (clap_complete); no static
+  completions directory is shipped.
+
+-------------------------------------------------------------------
+Sun Dec 13 09:11:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- New package: Sonora 0.53.0, a native music streaming client
+  built with Rust and GPUI (Apple Music, Spotify, YouTube Music,
+  Deezer, Subsonic/Navidrome and local playback). Packaged from
+  source with a cargo-vendored dependency tree; the binary repacks
+  found in home projects are not used.
+- License: GPL-3.0-or-later for the workspace plus GPL-3.0-only
+  (kakasi), MPL-2.0 (Symphonia fork), OFL-1.1 fonts and
+  CC-BY-4.0/CC-BY-SA-4.0 icons embedded in the binary.

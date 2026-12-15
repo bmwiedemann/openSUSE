@@ -1,0 +1,35 @@
+<services>
+  <!--
+    Manual-mode services: run them to regenerate the committed artifacts,
+    then commit the outputs (the .tar.zst and vendor.tar.zst, never the
+    .obscpio intermediate). Nothing runs at build time.
+  -->
+  <service name="obs_scm" mode="manual">
+    <param name="scm">git</param>
+    <param name="url">https://github.com/sonorahq/sonora.git</param>
+    <param name="revision">v0.53.0</param>
+    <param name="versionformat">@PARENT_TAG@</param>
+    <param name="versionrewrite-pattern">v(.*)</param>
+    <param name="versionrewrite-replacement">\1</param>
+    <param name="changesgenerate">disable</param>
+  </service>
+  <service name="tar" mode="manual"/>
+  <service name="recompress" mode="manual">
+    <param name="compression">zst</param>
+    <param name="file">*.tar</param>
+  </service>
+  <service name="set_version" mode="manual"/>
+  <!--
+    update=false ships upstream's own tested crate set. update=true re-resolves
+    every registry dependency to the newest semver-compatible release, which is
+    a combination nobody has tested.
+  -->
+  <service name="cargo_vendor" mode="manual">
+    <param name="srcdir">sonora</param>
+    <param name="update">false</param>
+    <param name="compression">zst</param>
+    <!-- filter=true drops the crates no Linux target uses (Windows import
+         libs, wasm-only helpers) so they never enter vendor.tar.zst. -->
+    <param name="filter">true</param>
+  </service>
+</services>
