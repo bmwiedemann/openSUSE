@@ -20,7 +20,7 @@
 %define qt6_version 6.9.0
 %bcond_without released
 Name:           kget
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Download Manager
 License:        GPL-2.0-or-later
