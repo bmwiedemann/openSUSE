@@ -18,32 +18,41 @@
 
 %define __builder ninja
 Name:           dolphin-emu
-Version:        2609a
+Version:        2609b
 Release:        0
 Summary:        Dolphin, a GameCube and Wii Emulator
 License:        (Apache-2.0 OR MIT) AND BSD-2-Clause AND libpng-2.0 AND GPL-2.0-or-later
 URL:            https://dolphin-emu.org
-# n=dolphin-emu && v=2609a && d=$n-$v && f=$d.tar.xz && cd /tmp && git clone -b$v https://github.com/$n/dolphin.git $n && pushd $n && git submodule && git submodule update --init --recursive Externals/VulkanMemoryAllocator Externals/cpp-ipc/cpp-ipc Externals/cpp-optparse/cpp-optparse Externals/cubeb/cubeb Externals/gtest Externals/imgui/imgui Externals/implot/implot Externals/rcheevos/rcheevos Externals/tinygltf/tinygltf Externals/watcher/watcher && git submodule status && rm -rf .??* && popd && mv $n $d && tar c --remove-files "$d" | xz -9e > "$f"
+# n=dolphin-emu && v=2609b && d=$n-$v && f=$d.tar.xz && cd /tmp && git clone -b$v https://github.com/$n/dolphin.git $n && pushd $n && git submodule && git -c gc.autoDetach=false -c maintenance.autoDetach=false submodule update --init --recursive Externals/VulkanMemoryAllocator Externals/cpp-ipc/cpp-ipc Externals/cpp-optparse/cpp-optparse Externals/cubeb/cubeb Externals/gtest Externals/imgui/imgui Externals/implot/implot Externals/rcheevos/rcheevos Externals/tinygltf/tinygltf Externals/watcher/watcher && git submodule status && rm -rf .??* && popd && mv $n $d && tar c --remove-files "$d" | xz -9e > "$f"
 Source0:        %{name}-%{version}.tar.xz
 BuildRequires:  cmake
 BuildRequires:  fdupes
-BuildRequires:  glslang-devel
+BuildRequires:  gcc-c++
 BuildRequires:  hicolor-icon-theme
-BuildRequires:  mbedtls-devel < 3
 BuildRequires:  ninja
 BuildRequires:  picojson-devel
 BuildRequires:  pkgconfig
-BuildRequires:  qt6-gui-private-devel
-BuildRequires:  spirv-headers
 BuildRequires:  spirv-tools
-BuildRequires:  spirv-tools-devel
-BuildRequires:  pkgconfig(Qt6Svg)
-BuildRequires:  pkgconfig(Qt6Widgets)
+BuildRequires:  cmake(Qt6GuiPrivate)
+BuildRequires:  cmake(Qt6Svg)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  cmake(SDL3)
+BuildRequires:  cmake(SFML) >= 3
+BuildRequires:  cmake(SPIRV-Headers)
+BuildRequires:  cmake(SPIRV-Tools)
+BuildRequires:  cmake(VulkanLoader)
+BuildRequires:  cmake(fmt)
+BuildRequires:  cmake(glslang)
+BuildRequires:  cmake(lz4)
+BuildRequires:  cmake(miniupnpc)
+BuildRequires:  cmake(minizip-ng)
+BuildRequires:  cmake(pugixml)
+BuildRequires:  cmake(zlib-ng)
+BuildRequires:  cmake(zstd)
 BuildRequires:  pkgconfig(alsa)
 BuildRequires:  pkgconfig(ao)
 BuildRequires:  pkgconfig(bluez)
 BuildRequires:  pkgconfig(bzip2)
-BuildRequires:  pkgconfig(fmt)
 BuildRequires:  pkgconfig(gl)
 BuildRequires:  pkgconfig(hidapi-hidraw)
 BuildRequires:  pkgconfig(jack)
@@ -53,7 +62,6 @@ BuildRequires:  pkgconfig(libavutil)
 BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  pkgconfig(libenet)
 BuildRequires:  pkgconfig(libevdev)
-BuildRequires:  pkgconfig(liblz4)
 BuildRequires:  pkgconfig(liblzma)
 BuildRequires:  pkgconfig(libpng)
 BuildRequires:  pkgconfig(libpulse)
@@ -62,23 +70,16 @@ BuildRequires:  pkgconfig(libsystemd)
 BuildRequires:  pkgconfig(libudev)
 BuildRequires:  pkgconfig(libusb-1.0)
 BuildRequires:  pkgconfig(libxxhash)
-BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(lzo2)
-BuildRequires:  pkgconfig(miniupnpc)
-BuildRequires:  pkgconfig(minizip-ng)
+BuildRequires:  pkgconfig(mbedtls) < 3
 BuildRequires:  pkgconfig(portaudio-2.0)
-BuildRequires:  pkgconfig(pugixml)
-BuildRequires:  pkgconfig(sdl3)
-BuildRequires:  pkgconfig(sfml-all) >= 3
 BuildRequires:  pkgconfig(sm)
 BuildRequires:  pkgconfig(soundtouch)
 BuildRequires:  pkgconfig(speexdsp)
 BuildRequires:  pkgconfig(spng)
-BuildRequires:  pkgconfig(vulkan)
 BuildRequires:  pkgconfig(xi)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(xrandr)
-BuildRequires:  pkgconfig(zlib-ng)
 Requires:       nintendo-gamecube-wiimote-udev-rules
 ExclusiveArch:  x86_64 aarch64
 
@@ -102,25 +103,13 @@ This package contains udev rules for Nintendo GameCube and Wiimote game controll
 %prep
 %autosetup -p1
 
-#Allow building with cmake macro
-sed -i '/CMAKE_C.*_FLAGS/d' CMakeLists.txt
-
-#Font license, drop the install directory into thie file
-echo "%{_datadir}/%{name}/Sys/GC:" > font-licenses.txt
-cat Data/Sys/GC/font-licenses.txt >> font-licenses.txt
-
 %build
-export CMAKE_GENERATOR=Ninja
-export CMAKE_POLICY_VERSION_MINIMUM=3.5
-cmake . -LA \
-    -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-    -DCMAKE_C_FLAGS="%{optflags}" \
-    -DCMAKE_CXX_FLAGS="%{optflags}" \
-    -DCMAKE_INSTALL_PREFIX=%{_prefix} \
-    -DDISTRIBUTOR=openSUSE \
-    -DDOLPHIN_WC_BRANCH=master \
-    -DDOLPHIN_WC_DESCRIBE=%{version} \
-    -DDOLPHIN_WC_REVISION=%{version} \
+%cmake -LA \
+    -DBUILD_SHARED_LIBS=OFF \
+    -DDISTRIBUTOR="openSUSE" \
+    -DDOLPHIN_WC_BRANCH="master" \
+    -DDOLPHIN_WC_DESCRIBE="%{version}" \
+    -DDOLPHIN_WC_REVISION="%{version}" \
     -DENABLE_ANALYTICS=OFF \
     -DENABLE_LTO=ON \
     -DENCODE_FRAMEDUMPS=OFF \
@@ -131,20 +120,18 @@ cmake . -LA \
 %cmake_build
 
 %install
-DESTDIR=%{buildroot} cmake --install . --verbose
-sed -i 's/^Exec=.*/Exec=%{name}/' %{buildroot}%{_datadir}/applications/%{name}.desktop
+%cmake_install
+rm %{buildroot}%{_datadir}/%{name}/Sys/GC/font-licenses.txt
 install -Dpm0644 Data/51-usb-device.rules %{buildroot}%{_udevrulesdir}/51-nintendo-gamecube-wiimote.rules
-%fdupes -s %{buildroot}
 %find_lang %{name}
+%fdupes -s %{buildroot}
 
 %files lang -f %{name}.lang
 
 %files
-%defattr(0644,root,root,-)
 %license COPYING
 %doc Readme.md
-%attr(0755,root,root) %{_bindir}/%{name}*
-%attr(0755,root,root) %{_bindir}/dolphin-tool
+%{_bindir}/dolphin-{emu,tool}
 %{_datadir}/%{name}
 %{_datadir}/icons/hicolor/*/apps/%{name}.{png,svg}
 %{_datadir}/applications/%{name}.desktop
