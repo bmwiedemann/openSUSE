@@ -1,0 +1,53 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+libdir="@LIBDIR@"
+
+PATH="/usr/bin:/bin:$PATH"
+export PATH
+LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
+LC_ALL=C.UTF-8
+export LC_ALL
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/highway-tests.XXXXXX")
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+pass=0
+fail=0
+skip=0
+
+for exe in "$here"/bin/*; do
+    [ -f "$exe" ] && [ -x "$exe" ] || continue
+    name=${exe##*/}
+    log="$work/$name.log"
+    timeout 900 "$exe" >"$log" 2>&1
+    rc=$?
+    p=$(sed -n 's/^\[  PASSED  \] \([0-9][0-9]*\) test.*/\1/p' "$log" | tail -n 1)
+    f=$(sed -n 's/^\[  FAILED  \] \([0-9][0-9]*\) test.*/\1/p' "$log" | tail -n 1)
+    s=$(sed -n 's/^\[  SKIPPED \] \([0-9][0-9]*\) test.*/\1/p' "$log" | tail -n 1)
+    [ -n "$p" ] || p=0
+    [ -n "$f" ] || f=0
+    [ -n "$s" ] || s=0
+    pass=$((pass + p))
+    skip=$((skip + s))
+    if [ "$rc" -ne 0 ]; then
+        if [ "$f" -eq 0 ]; then
+            f=1
+        fi
+        fail=$((fail + f))
+        echo "FAIL $name (rc=$rc)"
+        sed 's/^/    /' "$log"
+    else
+        fail=$((fail + f))
+        echo "ok $name (pass=$p skip=$s)"
+    fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+if [ "$fail" -ne 0 ] || [ "$pass" -eq 0 ]; then
+    exit 1
+fi
+exit 0

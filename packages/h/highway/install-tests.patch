@@ -1,0 +1,47 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -86,6 +86,7 @@
+ set(HWY_ENABLE_EXAMPLES ON CACHE BOOL "Build examples")
+ set(HWY_ENABLE_INSTALL ON CACHE BOOL "Install library")
+ set(HWY_ENABLE_TESTS ON CACHE BOOL "Enable HWY tests")
++option(HWY_INSTALL_TESTS "Install test executables" OFF)
+ 
+ if (MSVC)
+ set(HWY_TEST_STANDALONE ON CACHE BOOL "Disable use of googletest")
+@@ -938,11 +939,13 @@
+ endif()  # HWY_TEST_STANDALONE
+ 
+ file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/tests)
++set(HWY_TEST_TARGETS "")
+ foreach (TESTFILE IN LISTS HWY_TEST_FILES)
+   # The TESTNAME is the name without the extension or directory.
+   get_filename_component(TESTNAME ${TESTFILE} NAME_WE)
+   add_executable(${TESTNAME} ${TESTFILE})
+-  target_compile_options(${TESTNAME} PRIVATE ${HWY_FLAGS} ${HWY_THREAD_FLAGS})
++  list(APPEND HWY_TEST_TARGETS ${TESTNAME})
++  target_compile_options(${TESTNAME} PRIVATE ${HWY_FLAGS} ${HWY_THREAD_FLAGS} -g0)
+   # Test all targets, not just the best/baseline. This changes the default
+   # policy to all-attainable; note that setting -DHWY_COMPILE_* directly can
+   # cause compile errors because only one may be set, and other CMakeLists.txt
+@@ -961,7 +964,8 @@
+   target_link_libraries(${TESTNAME} PRIVATE ${HWY_THREAD_LIBS})
+ 
+   # Output test targets in the test directory.
+-  set_target_properties(${TESTNAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "tests")
++  set_target_properties(${TESTNAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "tests"
++    LINK_FLAGS "-g0")
+ 
+   if (HWY_EMSCRIPTEN)
+     set_target_properties(${TESTNAME} PROPERTIES LINK_FLAGS "-s SINGLE_FILE=1")
+@@ -978,6 +982,11 @@
+ target_sources(skeleton_test PRIVATE hwy/examples/skeleton.cc)
+ target_compile_definitions(skeleton_test PRIVATE hwy_EXPORTS)
+ 
++if(HWY_INSTALL_TESTS)
++  install(TARGETS ${HWY_TEST_TARGETS}
++    RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}/highway-tests/bin")
++endif()
++
+ endif()  # BUILD_TESTING
+ endif()  # HWY_ENABLE_TESTS
+ 

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 11:42:06 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the highway-tests subpackage with the upstream test suite;
+  install-tests.patch adds the install rule for its test binaries.
+  Run /usr/libexec/highway-tests/run to test the installed library.
+
+-------------------------------------------------------------------
 Wed Oct  7 09:39:57 UTC 2026 - Guillaume GARDET <guillaume.gardet@opensuse.org>
 
 - Disable LTO for aarch64 as a Workaround for

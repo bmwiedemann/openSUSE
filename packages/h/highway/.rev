@@ -185,4 +185,14 @@
   &quot;error: this operation requires the SVE ISA extension&quot;</comment>
     <requestid>1383035</requestid>
   </revision>
+  <revision rev="24" vrev="4">
+    <srcmd5>dfe588051d85afff52767d760430d05e</srcmd5>
+    <version>1.4.0</version>
+    <time>1797346050</time>
+    <user>anag_factory</user>
+    <comment>- Add the highway-tests subpackage with the upstream test suite;
+  install-tests.patch adds the install rule for its test binaries.
+  Run /usr/libexec/highway-tests/run to test the installed library.</comment>
+    <requestid>1405722</requestid>
+  </revision>
 </revisionlist>

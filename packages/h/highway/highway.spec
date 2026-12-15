@@ -17,7 +17,7 @@
 
 %ifarch aarch64
 # Workaround for 'error: this operation requires the SVE ISA extension'
-%define _lto_cflags %{nil}
+%define _lto_cflags %nil
 %endif
 
 %define lname libhwy1
@@ -31,9 +31,11 @@ Group:          Development/Libraries/C and C++
 URL:            https://github.com/google/highway
 Source:         https://github.com/google/highway/archive/refs/tags/%version.tar.gz
 Source1:        baselibs.conf
+Source2:        highway-tests-run
 Patch1:         no-forced-inline.diff
 Patch2:         avx10_2.patch
 Patch3:         gcc16-aarch64.patch
+Patch4:         install-tests.patch
 BuildRequires:  c++_compiler
 BuildRequires:  cmake
 BuildRequires:  memory-constraints
@@ -70,6 +72,19 @@ Highway is a C++ library that provides portable SIMD/vector intrinsics.
 
 Documentation for Highway development.
 
+%package tests
+Summary:        Upstream testsuite for Highway
+Requires:       %lname = %version
+Requires:       coreutils
+Requires:       sed
+
+%description tests
+Highway is a C++ library that provides portable SIMD/vector intrinsics.
+
+This package contains the upstream test suite, built against the shared
+library. Run %_libexecdir/highway-tests/run to test the installed
+library.
+
 %prep
 %autosetup -p1
 
@@ -87,11 +102,14 @@ export CXXFLAGS="$CFLAGS"
 %endif
 	-DCMAKE_SKIP_RPATH:BOOL=OFF \
 	-DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON \
+	-DHWY_INSTALL_TESTS:BOOL=ON \
 	-DHWY_SYSTEM_GTEST:BOOL=ON
 %cmake_build
 
 %install
 %cmake_install
+install -Dm0755 %SOURCE2 "%buildroot/%_libexecdir/highway-tests/run"
+sed -i 's|@LIBDIR@|%_libdir|' "%buildroot/%_libexecdir/highway-tests/run"
 
 %check
 export CTEST_PARALLEL_LEVEL=2
@@ -111,5 +129,11 @@ export CTEST_PARALLEL_LEVEL=2
 
 %files devel-doc
 %doc README.md g3doc/* hwy/examples/
+
+%files tests
+%dir %_libexecdir/highway-tests
+%dir %_libexecdir/highway-tests/bin
+%_libexecdir/highway-tests/run
+%_libexecdir/highway-tests/bin/*
 
 %changelog
