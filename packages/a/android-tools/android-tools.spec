@@ -26,7 +26,7 @@ Name:           android-tools
 Version:        37.0.1
 Release:        0
 Summary:        Android platform tools
-License:        Apache-2.0 AND MIT
+License:        Apache-2.0 AND MIT AND GPL-2.0-only
 # https://developer.android.com/tools/releases/platform-tools
 URL:            https://github.com/nmeum/android-tools
 Source0:        %{url}/releases/download/%{version}/%{name}-%{version}.tar.xz
@@ -141,7 +141,7 @@ avbtool version
 mkbootimg --help
 
 %files
-%license LICENSE
+%license LICENSE vendor/e2fsprogs/NOTICE
 %doc README.md
 %{_bindir}/adb
 %{_bindir}/append2simg
