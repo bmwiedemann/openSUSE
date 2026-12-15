@@ -2003,4 +2003,12 @@ list.</comment>
     <comment>Update publicsuffix to 20261208: 14 upstream PSL additions and PR-template check fix</comment>
     <requestid>1404122</requestid>
   </revision>
+  <revision rev="135" vrev="1">
+    <srcmd5>ac09036c97db61c330f427b82edd2f66</srcmd5>
+    <version>20261213</version>
+    <time>1797346066</time>
+    <user>anag_factory</user>
+    <comment>Update to version 20261213</comment>
+    <requestid>1406010</requestid>
+  </revision>
 </revisionlist>

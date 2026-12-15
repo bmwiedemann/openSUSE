@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Mon Dec 14 18:24:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 20261213:
+  * Remove `ntdll.top` (#3800)
+  * Add ee.cd private domain (#3672)
+  * Add *.sbox.sh (Sandbox.sh / Easypanel) (#3792)
+  * Add on.spaceapp.dev (SpaceApp) (#3790)
+  * Add Here Enterprise (is.here.io, here-apps.io) (#3788)
+  * Add vesence.app, eu./us.vesence.app (Vesence AB) (#3786)
+  * Add wolkie.dev (#3782)
+  * Add lumi.ing to PRIVATE domains (#3776)
+  * Add neolo.app (#3775)
+  * Add hosting.agentlab.run (Crescendo Lab) (#3780)
+  * Add usercontent.me (Yumankind OU) (#3781)
+  * Add frame.awenusercontent.com (Awen) (#3777)
+  * Add unrent.page (#3773)
+  * Add smithbox.dev (LangChain, Inc.) (#3771)
+  * Add mydoo.page (Mydoo) to PRIVATE section (#3756)
+  * Add thefusebase.app to the PRIVATE section (#3687)
+  * Add Convex domains for ap-southeast-2, ca-central-1 (#3565)
+  * Add apps.mistral.run, cloud.mistral.run (Mistral AI) (#3726)
+
+-------------------------------------------------------------------
 Tue Dec  8 20:22:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 20261208:
