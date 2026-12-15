@@ -1,4 +1,53 @@
 -------------------------------------------------------------------
+Mon Dec 14 14:13:18 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Delete 0001-vcc.y-factor-out-hexdigit-conversion.patch,
+  0002-vcc.y-fix-infinite-loop-with-lower-case-hex-digits.patch,
+  0004-vobject.c-vCard-Unicode-reading-support.patch,
+  0005-vcc.y-do-not-ignore-field-separator-in-QUOTED-PRINTA.patch,
+  (none were applied)
+
+-------------------------------------------------------------------
+Wed Dec  9 14:26:45 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add libical-tests subpackage with the upstream CTest testsuite
+  and its data; run with /usr/libexec/libical-tests/run.  Test-only
+  patch 0006-libical-tests-installed-paths.patch; libical-tests.run
+
+-------------------------------------------------------------------
+Wed Dec  9 08:16:36 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
+
+- Update to version 4.0.9:
+  + See CHANGELOG.md for changes.
+- Require at least cmake version 3.20 for building.
+- Fix ldconfig call for glib flavor.
+- Add license files.
+- Add CHANGELOG.md and CONTRIBUTORS.md to the package docs.
+- Build vzic tool required by e.g. Cyrus IMAPD for building and
+  create new sub package vzic.
+- Remove libical-rpmlintrc file that only contained one unused
+  filter rule.
+
+-------------------------------------------------------------------
+Thu Dec  3 19:17:34 UTC 2026 - Michael Gorse <mgorse@suse.com>
+
+- Update to version 4.0.8 (bsc#1285854 bsc#1291590 bsc#1291670):
+  + See CHANGELOG.md for changes.
+  + Fixes CVE-2026-111269,  CVE-2026-134761, and CVE-2026-136199.
+- Drop 0003-vcc.y-fix-infinite-loop-with-non-hex-digits.patch:
+  fixed upstream.
+- Comment out 0001-vcc.y-factor-out-hexdigit-conversion.patch,
+  0002-vcc.y-fix-infinite-loop-with-lower-case-hex-digits.patch,
+  0004-vobject.c-vCard-Unicode-reading-support.patch, and
+  0005-vcc.y-do-not-ignore-field-separator-in-QUOTED-PRINTA.patch.
+  Rebased the last two, but the first patch causes a test to fail.
+  This would need some investigation, and these patches should
+  ideally be upstreamed.
+- Modify cmake invocation for libical 4.
+- Glib documentation is now generated with gi-docgen.
+- Migrate to pull source from git.
+
+-------------------------------------------------------------------
 Tue Dec  1 00:38:31 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream unit tests and run them with ctest (51

@@ -509,4 +509,13 @@
     <comment>1</comment>
     <requestid>1401823</requestid>
   </revision>
+  <revision rev="63" vrev="1">
+    <srcmd5>e47863ae0055d447ba7eca5faa1e91bc</srcmd5>
+    <version>4.0.9</version>
+    <time>1797346064</time>
+    <user>anag_factory</user>
+    <comment>- Add libical-tests subpackage
+- Update to version 4.0.9</comment>
+    <requestid>1405961</requestid>
+  </revision>
 </revisionlist>

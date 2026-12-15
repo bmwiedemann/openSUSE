@@ -1,0 +1,144 @@
+diff -urN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt	2026-12-07 11:22:10.000000000 +0000
++++ b/CMakeLists.txt	2026-12-09 14:11:45.327049123 +0000
+@@ -163,9 +163,17 @@
+ # Enable the test harness
+ enable_testing()
+ set(
++  LIBICAL_TEST_DATA_DIR "${PROJECT_SOURCE_DIR}/test-data"
++  CACHE STRING "Directory containing the libical test data"
++)
++set(
++  LIBICAL_TEST_ZONEINFO_DIR "${PROJECT_SOURCE_DIR}/zoneinfo"
++  CACHE STRING "Directory containing the libical test zoneinfo"
++)
++set(
+   LIBICAL_TESTING_C_DEFINITIONS
+-  -DTEST_DATADIR="${PROJECT_SOURCE_DIR}/test-data"
+-  -DTEST_ZONEDIR="${PROJECT_SOURCE_DIR}/zoneinfo"
++  -DTEST_DATADIR="${LIBICAL_TEST_DATA_DIR}"
++  -DTEST_ZONEDIR="${LIBICAL_TEST_ZONEINFO_DIR}"
+   -DTEST_MAX_MEMORY=1073741824 # max memory to allow when building with MEMORY_CONSISTENCY
+ )
+ 
+diff -urN a/src/test/CMakeLists.txt b/src/test/CMakeLists.txt
+--- a/src/test/CMakeLists.txt	2026-12-07 11:22:10.000000000 +0000
++++ b/src/test/CMakeLists.txt	2026-12-09 14:13:10.191441360 +0000
+@@ -3,6 +3,19 @@
+ 
+ set(EXECUTABLE_OUTPUT_PATH ${CMAKE_CURRENT_BINARY_DIR})
+ 
++set(
++  LIBICAL_TEST_REFDIR "${CMAKE_CURRENT_BINARY_DIR}"
++  CACHE STRING "Directory containing the icalrecur reference files"
++)
++set(
++  LIBICAL_TEST_BINDIR "${CMAKE_CURRENT_BINARY_DIR}"
++  CACHE PATH "Directory where the test executables are installed"
++)
++set(
++  LIBICAL_TEST_CMAKE_DIR "${PROJECT_SOURCE_DIR}/cmake"
++  CACHE PATH "Directory containing run_test.cmake"
++)
++
+ # Set properties for the test
+ macro(setprops _name)
+   if(UNIX)
+@@ -164,10 +177,11 @@
+ file(GLOB TEST_FILES ${PROJECT_SOURCE_DIR}/test-data/*.ics)
+ foreach(test_file ${TEST_FILES})
+   get_filename_component(test_name ${test_file} NAME_WE)
++  get_filename_component(test_filename ${test_file} NAME)
+   add_test(
+     NAME parser-${test_name}
+     COMMAND
+-      parser ${test_file}
++      parser ${LIBICAL_TEST_DATA_DIR}/${test_filename}
+   )
+   setprops(parser-${test_name})
+ endforeach()
+@@ -221,51 +235,51 @@
+   set(icalrecurtest_SRCS icalrecur_test.c)
+   buildme(icalrecurtest "${icalrecurtest_SRCS}")
+ 
+-  set(test_cmd "${PROJECT_BINARY_DIR}/src/test/icalrecurtest${CMAKE_EXECUTABLE_SUFFIX}")
++  set(test_cmd "${LIBICAL_TEST_BINDIR}/icalrecurtest${CMAKE_EXECUTABLE_SUFFIX}")
+ 
+   #test non-rscale rrules
+   set(reference_data "icalrecur_test.txt")
+-  set(test_args "-f \"${PROJECT_BINARY_DIR}/src/test/${reference_data}\"")
++  set(test_args "-f \"${LIBICAL_TEST_REFDIR}/${reference_data}\"")
+   add_test(
+     NAME icalrecurtest
+     COMMAND
+       ${CMAKE_COMMAND} -D test_cmd=${test_cmd} -D test_args:string=${test_args} -P
+-      ${PROJECT_SOURCE_DIR}/cmake/run_test.cmake
++      ${LIBICAL_TEST_CMAKE_DIR}/run_test.cmake
+   )
+   setprops(icalrecurtest)
+ 
+   #test rscale rrules without ICU
+   set(reference_data "icalrecur_test_rscale.txt")
+-  set(test_args "-f \"${PROJECT_BINARY_DIR}/src/test/${reference_data}\"")
++  set(test_args "-f \"${LIBICAL_TEST_REFDIR}/${reference_data}\"")
+   add_test(
+     NAME icalrecurtest-rscale
+     COMMAND
+       ${CMAKE_COMMAND} -D test_cmd=${test_cmd} -D test_args:string=${test_args} -P
+-      ${PROJECT_SOURCE_DIR}/cmake/run_test.cmake
++      ${LIBICAL_TEST_CMAKE_DIR}/run_test.cmake
+   )
+   setprops(icalrecurtest-rscale)
+ 
+   if(ICU_FOUND)
+     #test rscale rrules with ICU
+     set(reference_data "icalrecur_test_rscale_withicu.txt")
+-    set(test_args "-f \"${PROJECT_BINARY_DIR}/src/test/${reference_data}\"")
++    set(test_args "-f \"${LIBICAL_TEST_REFDIR}/${reference_data}\"")
+     add_test(
+       NAME icalrecurtest-rscale-withicu
+       COMMAND
+         ${CMAKE_COMMAND} -D test_cmd=${test_cmd} -D test_args:string=${test_args} -P
+-        ${PROJECT_SOURCE_DIR}/cmake/run_test.cmake
++        ${LIBICAL_TEST_CMAKE_DIR}/run_test.cmake
+     )
+     setprops(icalrecurtest-rscale-withicu)
+ 
+     if(HAVE_ICU_DANGI)
+       #test rscale rrules with ICU and DANGI
+       set(reference_data "icalrecur_test_rscale_withicu_dangi.txt")
+-      set(test_args "-f \"${PROJECT_BINARY_DIR}/src/test/${reference_data}\"")
++      set(test_args "-f \"${LIBICAL_TEST_REFDIR}/${reference_data}\"")
+       add_test(
+         NAME icalrecurtest-rscale-withicu-dangi
+         COMMAND
+           ${CMAKE_COMMAND} -D test_cmd=${test_cmd} -D test_args:string=${test_args} -P
+-          ${PROJECT_SOURCE_DIR}/cmake/run_test.cmake
++          ${LIBICAL_TEST_CMAKE_DIR}/run_test.cmake
+       )
+       setprops(icalrecurtest-rscale-withicu-dangi)
+     endif()
+diff -urN a/src/test/builtin_timezones.c b/src/test/builtin_timezones.c
+--- a/src/test/builtin_timezones.c	2026-12-07 11:22:10.000000000 +0000
++++ b/src/test/builtin_timezones.c	2026-12-09 14:11:08.316158798 +0000
+@@ -85,7 +85,7 @@
+     int dd, hh, zz, tried = 0;
+     long zz2 = -1;
+ 
+-    icaltimezone_set_zone_directory("../../zoneinfo");
++    icaltimezone_set_zone_directory(TEST_ZONEDIR);
+     icaltimezone_set_tzid_prefix("/softwarestudio.org/");
+ 
+ #if ICAL_SYNC_MODE == ICAL_SYNC_MODE_PTHREAD
+diff -urN a/src/test/timezones.c b/src/test/timezones.c
+--- a/src/test/timezones.c	2026-12-07 11:22:10.000000000 +0000
++++ b/src/test/timezones.c	2026-12-09 14:11:08.316038990 +0000
+@@ -39,7 +39,7 @@
+     static char new_tz[256];
+ #endif
+ 
+-    icaltimezone_set_zone_directory("../../zoneinfo");
++    icaltimezone_set_zone_directory(TEST_ZONEDIR);
+     icaltimezone_set_tzid_prefix("/softwarestudio.org/");
+ 
+     timezones = icaltimezone_get_builtin_timezones();
