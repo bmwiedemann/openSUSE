@@ -290,4 +290,16 @@ and python-pydantic-settings</comment>
     snapshot objects</comment>
     <requestid>1400469</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>9eee5a1ca331d9eb1bd0a1814e4eea14</srcmd5>
+    <version>0.37.1</version>
+    <time>1797345886</time>
+    <user>anag_factory</user>
+    <comment>- update to 0.37.1
+  * Handle non-finite float and complex snapshots with executable
+    representations. Use dirty-equals matchers for non-finite
+    floats when installed, and `HasRepr` for complex values and
+    as a fallback without dirty-equals.</comment>
+    <requestid>1405570</requestid>
+  </revision>
 </revisionlist>
