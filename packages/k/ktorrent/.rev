@@ -1440,4 +1440,12 @@ This should fix the failures seen in Staging:E</comment>
     <comment>KDE release gear 26.08.3 (forwarded request 1394965 from krop)</comment>
     <requestid>1395347</requestid>
   </revision>
+  <revision rev="187" vrev="1">
+    <srcmd5>fa8b4851858fd78b48702e1bad1e7620</srcmd5>
+    <version>26.12.0</version>
+    <time>1797346351</time>
+    <user>anag_factory</user>
+    <comment>KDE Release Gear 26.12.0 (forwarded request 1404501 from krop)</comment>
+    <requestid>1404877</requestid>
+  </revision>
 </revisionlist>

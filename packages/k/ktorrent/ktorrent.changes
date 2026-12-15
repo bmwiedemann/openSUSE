@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:35 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Revert using checkIndex for DownloadOrderModel::flags
+  * PlayList: fix incorrect reset when appending from file
+  * PlayList: fix memory leak
+  * PlayList: fix insertRows signal
+  * ShutdownTorrentModel: fix addRows signal
+  * ShutdownTorrentModel: make rowCount more accurate
+  * Fix SpeedLimitsModel assured speed when a new torrent is added
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:37 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Drop ktextwigets dependency
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:16 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:17 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Remove URL from main view tooltip (kde#432992)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:26 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

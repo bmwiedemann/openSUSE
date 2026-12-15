@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           ktorrent
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE BitTorrent Client
 License:        GPL-2.0-or-later
@@ -124,6 +124,7 @@ find %{buildroot} -name "*.py" -perm 0644 -exec grep -l '#!' {} + | \
 %{_kf6_bindir}/ktmagnetdownloader
 %{_kf6_bindir}/ktorrent
 %{_kf6_bindir}/ktupnptest
+%{_kf6_configkcfgdir}/ktorrent.kcfg
 %{_kf6_iconsdir}/hicolor/*/*/*
 %{_kf6_kxmlguidir}/ktorrent/
 %{_kf6_libdir}/libktcore.so.*
