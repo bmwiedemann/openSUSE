@@ -32,7 +32,7 @@
 %bcond_without analitza
 %bcond_without released
 Name:           cantor
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Worksheet GUI for mathematical software
 License:        GPL-2.0-or-later
@@ -210,6 +210,7 @@ popd
 %if 0%{?with_qtwebengine}
 %{_kf6_plugindir}/cantor_plugins/panels/cantor_documentationpanelplugin.so
 %endif
+%{_kf6_plugindir}/cantor_plugins/panels/cantor_plotpanelplugin.so
 %{_kf6_plugindir}/cantor_plugins/panels/cantor_filebrowserpanelplugin.so
 %{_kf6_plugindir}/cantor_plugins/panels/cantor_helppanelplugin.so
 %{_kf6_plugindir}/cantor_plugins/panels/cantor_tocpanelplugin.so

@@ -1,4 +1,44 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:39 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * [maxima] replace backslashes with forward slashes in the temp paths for plots on windows since gnuplot interprets them as escape characters. This fixes the problem with not plot results shown on windows.
+  * [R] use _exit() instead of QCoreApplication::quit() in requestInput() to avoid R's callback loop continuing after client disconnect.
+  * Added safety guard to runFirstExpression() for all backends in case the process was not started (or fail to start) for some reasons.
+  * Don't hide the selection frame with the resize handles during the resize and upon release and more reliable logic for this workflow.
+  * [octave] remove the check for writable directory in OctaveSession's login - it's not reliable and produces a confusing error message on startup. we don't have this check and message box in none of other backends, neither - we show the error message in the cell result.
+
+-------------------------------------------------------------------
+Thu Dec  3 10:43:43 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * [R] extended the logic to auto-detect the installation of R on windows.
+  * [R] Ensure rbackend waits for rserver's settings.h to be generated  - race condition fix, should stabilize CI builds.
+  * minor typo fix in Changelog.
+  * Updated Changelog.
+  * [R] added more diagnostics and better error handling for R initialization failures.
+  * [R] in rserver, check if the env variables are truly set.
+  * [R] only set env variables for rserver if not already defined by user (allows user's R_HOME etc. to take precedence).
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:11 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:10:56 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes to list here.
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:10 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
