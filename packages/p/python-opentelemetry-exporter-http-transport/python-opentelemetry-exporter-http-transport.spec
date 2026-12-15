@@ -1,7 +1,7 @@
 #
 # spec file for package python-opentelemetry-exporter-http-transport
 #
-# Copyright (c) 2026 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,24 +16,27 @@
 #
 
 
+%define main_version 1.46.1
+%{?sle15_python_module_pythons}
 Name:           python-opentelemetry-exporter-http-transport
-Version:        0.66b1
+Version:        0.67b1
 Release:        0
 Summary:        OpenTelemetry Exporters HTTP transport
 License:        Apache-2.0
 URL:            https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-http-transport
 Source:         https://files.pythonhosted.org/packages/source/o/opentelemetry-exporter-http-transport/opentelemetry_exporter_http_transport-%{version}.tar.gz
-BuildRequires:  python-rpm-macros
 BuildRequires:  %{python_module base}
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
+BuildRequires:  python-rpm-macros
 # SECTION test requirements
 BuildRequires:  %{python_module opentelemetry-api >= 1.15}
-BuildRequires:  %{python_module pytest}
-BuildRequires:  %{python_module mocket}
+BuildRequires:  %{python_module PySocks}
 BuildRequires:  %{python_module iniconfig}
+BuildRequires:  %{python_module mocket}
 BuildRequires:  %{python_module packaging}
 BuildRequires:  %{python_module pluggy}
+BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module requests}
 BuildRequires:  %{python_module urllib3}
 # /SECTION

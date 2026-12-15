@@ -15,4 +15,16 @@
     <comment>Needed by python-opentelemetry-exporter-otlp-proto-http</comment>
     <requestid>1394633</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>c3563ac8b962a08b70f9d6d286c54fe4</srcmd5>
+    <version>0.67b1</version>
+    <time>1797346500</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.67b1
+  * match opentelemetry 1.46.1 release
+- Update to 0.67b0
+  * see upstream changelog:
+    https://github.com/open-telemetry/opentelemetry-python/blob/main/CHANGELOG.md#version-1460067b0-2026-12-04</comment>
+    <requestid>1406189</requestid>
+  </revision>
 </revisionlist>
