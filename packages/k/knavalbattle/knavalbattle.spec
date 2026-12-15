@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           knavalbattle
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Battleship game
 License:        GPL-2.0-or-later
@@ -72,6 +72,7 @@ played with friends online via the internet.
 %{_kf6_applicationsdir}/org.kde.knavalbattle.desktop
 %{_kf6_appstreamdir}/org.kde.knavalbattle.appdata.xml
 %{_kf6_bindir}/knavalbattle
+%{_kf6_configkcfgdir}/knavalbattle.kcfg
 %{_kf6_debugdir}/knavalbattle.categories
 %{_kf6_debugdir}/knavalbattle.renamecategories
 %{_kf6_iconsdir}/hicolor/*/apps/knavalbattle.*
