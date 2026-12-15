@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           ksudoku
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Program to generate and solve Sudoku puzzles in 2D or 3D
 License:        GPL-2.0-or-later
@@ -80,7 +80,6 @@ number twice on each column, row, or subsquare.
 
 %files
 %license COPYING*
-%config %{_kf6_configdir}/ksudokurc
 %doc %lang(en) %{_kf6_htmldir}/en/ksudoku/
 %{_kf6_applicationsdir}/org.kde.ksudoku.desktop
 %{_kf6_appstreamdir}/org.kde.ksudoku.appdata.xml
