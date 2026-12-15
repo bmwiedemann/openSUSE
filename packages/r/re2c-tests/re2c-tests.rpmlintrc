@@ -1,0 +1,5 @@
+# The .c and .h files under re2c-tests/data are upstream test inputs and
+# expected outputs, not development files.
+addFilter("devel-file-in-non-devel-package .*re2c-tests/data/")
+# include006.re.inc is intentionally empty: it tests an empty include.
+addFilter("zero-length .*re2c-tests/data/")
