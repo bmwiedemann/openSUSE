@@ -19,11 +19,11 @@
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
 
-%define libkdev_major 66
+%define libkdev_major 67
 
 %bcond_without released
 Name:           kdevelop
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Plugin-extensible IDE for C/C++ and other programming languages
 License:        GPL-2.0-or-later
