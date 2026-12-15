@@ -16,14 +16,16 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-%define ktextaddons_version 2.0.2
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           pimcommon
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Base package of KDE PIM PimCommon library
 License:        GPL-2.0-only AND LGPL-2.1-or-later
@@ -76,8 +78,8 @@ applications.
 %package devel
 Summary:        Development package for pimcommon
 License:        LGPL-2.1-or-later
-Requires:       libKPim6PimCommon6 = %{version}
-Requires:       libKPim6PimCommonAkonadi6 = %{version}
+Requires:       libKPim6PimCommon%{kpim6_soversion} = %{version}
+Requires:       libKPim6PimCommonAkonadi%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6Config) >= %{kf6_version}
 Requires:       cmake(KF6Contacts) >= %{kf6_version}
 Requires:       cmake(KF6KIO) >= %{kf6_version}
@@ -95,24 +97,24 @@ Requires:       cmake(Qt6Widgets) >= %{qt6_version}
 %description devel
 The development package for the pimcommon libraries
 
-%package -n libKPim6PimCommon6
+%package -n libKPim6PimCommon%{kpim6_soversion}
 Summary:        The PimCommon Library
 License:        LGPL-2.1-or-later
 Requires:       pimcommon >= %{version}
 Obsoletes:      libKF5PimCommon5 < %{version}
 Obsoletes:      libKPim5PimCommon5 < %{version}
 
-%description -n libKPim6PimCommon6
+%description -n libKPim6PimCommon%{kpim6_soversion}
 The PimCommon library
 
-%package -n libKPim6PimCommonAkonadi6
+%package -n libKPim6PimCommonAkonadi%{kpim6_soversion}
 Summary:        The PimCommon Akonadi Library
 License:        LGPL-2.1-or-later
 Requires:       pimcommon >= %{version}
 Obsoletes:      libKF5PimCommonAkonadi5 < %{version}
 Obsoletes:      libKPim5PimCommonAkonadi5 < %{version}
 
-%description -n libKPim6PimCommonAkonadi6
+%description -n libKPim6PimCommonAkonadi%{kpim6_soversion}
 The PimCommon Akonadi library
 
 %lang_package
@@ -132,19 +134,19 @@ The PimCommon Akonadi library
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6PimCommon6
-%ldconfig_scriptlets -n libKPim6PimCommonAkonadi6
+%ldconfig_scriptlets -n libKPim6PimCommon%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6PimCommonAkonadi%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/pimcommon.categories
 %{_kf6_debugdir}/pimcommon.renamecategories
 
-%files -n libKPim6PimCommon6
+%files -n libKPim6PimCommon%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6PimCommon.so.*
 %{_kf6_libdir}/libKPim6PimCommonActivities.so.*
 
-%files -n libKPim6PimCommonAkonadi6
+%files -n libKPim6PimCommonAkonadi%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6PimCommonAkonadi.so.*
 
 %files devel
