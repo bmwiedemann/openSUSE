@@ -22,7 +22,7 @@
 %define rname dragon
 %bcond_without released
 Name:           dragonplayer
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Multimedia Player
 License:        GPL-2.0-or-later
@@ -37,6 +37,7 @@ BuildRequires:  pkgconfig
 BuildRequires:  cmake(KF6Config) >= %{kf6_version}
 BuildRequires:  cmake(KF6CoreAddons) >= %{kf6_version}
 BuildRequires:  cmake(KF6Crash) >= %{kf6_version}
+BuildRequires:  cmake(KF6Declarative) >= %{kf6_version}
 BuildRequires:  cmake(KF6I18n) >= %{kf6_version}
 BuildRequires:  cmake(KF6KIO) >= %{kf6_version}
 BuildRequires:  cmake(KF6Kirigami) >= %{kf6_version}
