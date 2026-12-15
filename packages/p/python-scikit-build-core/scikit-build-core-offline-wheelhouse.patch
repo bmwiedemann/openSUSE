@@ -1,8 +1,8 @@
-Index: scikit_build_core-1.0.3/tests/conftest.py
+Index: scikit_build_core-1.2.0/tests/conftest.py
 ===================================================================
---- scikit_build_core-1.0.3/tests/conftest.py
-+++ scikit_build_core-1.0.3/tests/conftest.py
-@@ -64,64 +64,7 @@
+--- scikit_build_core-1.2.0/tests/conftest.py
++++ scikit_build_core-1.2.0/tests/conftest.py
+@@ -82,66 +82,7 @@
  def pep518_wheelhouse(
      pytestconfig: pytest.Config, tmp_path_factory: pytest.TempPathFactory
  ) -> Path:
@@ -14,14 +14,12 @@ Index: scikit_build_core-1.0.3/tests/conftest.py
 -    # (unlink/replace) on different locks would cause PermissionError (WinError 5).
 -    wheelhouse_lock = FileLock(wheelhouse / "wheels.lock")
 -    with wheelhouse_lock:
--        # Only build the scikit-build-core wheel when the current version is not
--        # already present; this avoids a redundant pip-wheel invocation on every
--        # worker while still catching version changes between runs.
--        skbuild_version = metadata.version("scikit-build-core")
--        if not any(
--            whl.name.startswith(f"scikit_build_core-{skbuild_version}-")
--            for whl in wheelhouse.glob("scikit_build_core-*.whl")
--        ):
+-        # Only rebuild the scikit-build-core wheel when the source is newer
+-        # than the cached one; this avoids a redundant pip-wheel invocation
+-        # on every worker while still catching source changes between runs.
+-        cached = list(wheelhouse.glob("scikit_build_core-*.whl"))
+-        source_mtime = _newest_source_mtime()
+-        if not cached or min(whl.stat().st_mtime for whl in cached) < source_mtime:
 -            subprocess.run(
 -                [
 -                    sys.executable,
@@ -38,10 +36,14 @@ Index: scikit_build_core-1.0.3/tests/conftest.py
 -                text=True,
 -            )
 -            for wheel in tmp_path.glob("*.whl"):
+-                # Always replace: an uncommitted source edit keeps the same
+-                # (dirty) version, so a same-named cached wheel can be stale.
+-                # Copy to a sibling tmp and swap atomically; the lock keeps
+-                # readers out, so the swap is safe on Windows too.
 -                target = wheelhouse / wheel.name
--                if _is_valid_wheel(target):
--                    continue  # already present and valid; skip to avoid PermissionError on Windows
--                shutil.copy(wheel, target)
+-                tmp_target = wheelhouse / f"{wheel.name}.tmp"
+-                shutil.copy(wheel, tmp_target)
+-                tmp_target.replace(target)
 -
 -            # Remove stale scikit-build-core wheels that weren't just copied
 -            copied = {f.name for f in tmp_path.glob("scikit_build_core-*.whl")}

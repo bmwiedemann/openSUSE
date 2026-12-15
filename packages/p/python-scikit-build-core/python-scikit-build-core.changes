@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Mon Dec 14 09:01:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.2.0:
+  * 1.1.0: package-declared config-settings via
+    tool.scikit-build.config-setting, settings list command,
+    cmake.fresh, if.not overrides, sdist.resolve-symlinks =
+    "error", verbatim project.version, PEP 794 import-names.
+  * 1.1.1: free-threaded fallback fixed for CMake 4.1.2+, faster
+    wheel builds without staging copies.
+  * 1.1.2: scikit-build init --backend ctypes, editable
+    {build_dir} templates for editable.rebuild-dir.
+  * 1.2.0: dynamic-metadata config-settings, format-keys,
+    PEP 817 variants via variantlib 0.2.3, clearer errors.
+  * Drop Python 3.8 and 3.9; minimum Python is now 3.10.
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list.
+- Raise the Python floor to >= 3.10; rebase the offline-
+  wheelhouse patch for the reworked wheelhouse fixture.
+
+-------------------------------------------------------------------
 Thu Sep 10 14:53:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.0.3:
