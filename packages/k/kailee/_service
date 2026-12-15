@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<services>
+  <service name="tar_scm" mode="manual">
+    <param name="scm">git</param>
+    <param name="url">https://gitlab.com/mcnelson/kailee.git</param>
+    <param name="revision">0.9.2</param>
+    <param name="version">0.9.2</param>
+    <param name="filename">kailee</param>
+    <param name="changesgenerate">disable</param>
+    <param name="exclude">.gitignore</param>
+    <param name="exclude">AGENTS.md</param>
+    <param name="exclude">commit-msg</param>
+    <param name="exclude">packaging/install.sh</param>
+    <param name="exclude">packaging/obs</param>
+    <param name="exclude">packaging/obs-stage.sh</param>
+    <param name="exclude">packaging/stage-release.sh</param>
+    <param name="exclude">tests/e2e</param>
+    <param name="exclude">tests/support</param>
+  </service>
+  <service name="recompress" mode="manual">
+    <param name="file">kailee-0.9.2.tar</param>
+    <param name="compression">xz</param>
+  </service>
+  <service name="cargo_vendor" mode="manual">
+    <param name="src">kailee-0.9.2.tar.xz</param>
+    <param name="update">false</param>
+    <param name="respect-lockfile">true</param>
+    <param name="filter">true</param>
+    <param name="compression">zst</param>
+  </service>
+</services>

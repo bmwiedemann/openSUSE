@@ -1,0 +1,4 @@
+<package name="kailee" project="openSUSE:Factory">
+  <title>Kailee</title>
+  <description>Minimal digital audio workstation built with GTK4 and written in Rust. Record, edit and mix audio and MIDI with free and open source effect and instrument plugins.</description>
+</package>
