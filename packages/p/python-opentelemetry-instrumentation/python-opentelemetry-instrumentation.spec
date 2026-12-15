@@ -16,9 +16,10 @@
 #
 
 
+%define main_version 1.46.1
 %{?sle15_python_module_pythons}
 Name:           python-opentelemetry-instrumentation
-Version:        0.66b1
+Version:        0.67b1
 Release:        0
 Summary:        Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python
 License:        Apache-2.0
@@ -28,7 +29,7 @@ BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
 BuildRequires:  python-rpm-macros
 # SECTION test requirements
-BuildRequires:  %{python_module opentelemetry-api >= 1.4}
+BuildRequires:  %{python_module opentelemetry-api >= 1.12}
 BuildRequires:  %{python_module opentelemetry-semantic-conventions = %{version}}
 BuildRequires:  %{python_module opentelemetry-test-utils = %{version}}
 BuildRequires:  %{python_module packaging >= 18.0}
@@ -38,7 +39,7 @@ BuildRequires:  %{python_module wrapt >= 1.0.0}
 BuildRequires:  fdupes
 Requires(post): update-alternatives
 Requires(postun): update-alternatives
-Requires:       python-opentelemetry-api >= 1.4
+Requires:       python-opentelemetry-api >= 1.12
 Requires:       python-opentelemetry-semantic-conventions = %{version}
 Requires:       python-packaging >= 18.0
 Requires:       python-wrapt >= 1.0.0
