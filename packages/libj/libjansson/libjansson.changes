@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 19:18:08 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the libjansson-tests subpackage with the upstream API and
+  JSON parsing test suite. Run /usr/libexec/libjansson-tests/run to
+  test the installed library; it prints a summary line.
+
+-------------------------------------------------------------------
 Thu Jul  2 06:43:20 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to 2.15.1:

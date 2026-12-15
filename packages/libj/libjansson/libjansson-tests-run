@@ -1,0 +1,56 @@
+#!/bin/sh
+# Run the upstream jansson test suite against the installed library.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d) || { echo "cannot create temporary directory" >&2; exit 1; }
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cp -a "$here" "$work/tests" || { echo "cannot copy test tree" >&2; exit 1; }
+cd "$work/tests/test" || exit 1
+
+top_srcdir=$work/tests
+top_builddir=$work/tests
+LD_LIBRARY_PATH="@LIBDIR@"
+VERBOSE=1
+export top_srcdir top_builddir LD_LIBRARY_PATH VERBOSE
+
+out=$work/output.log
+./run-suites >"$out" 2>&1
+rc=$?
+
+pass=$(grep -c '\.\.\. ok$' "$out")
+skip=$(grep -c '\.\.\. skipped$' "$out")
+fail=$(grep -c '\.\.\. FAILED$' "$out")
+
+if [ "$skip" -gt 0 ]; then
+    grep '\.\.\. skipped$' "$out" | sed 's/\.\.\. skipped$//' | while IFS= read -r name; do
+        reason="skipped by suite"
+        for dir in "$here"/test/suites/*/"$name"; do
+            [ -d "$dir" ] || continue
+            if [ -e "$dir/skip_if_dtoa" ]; then
+                reason="only runs when dtoa is disabled"
+            elif [ -e "$dir/skip_unless_dtoa" ]; then
+                reason="requires dtoa support"
+            fi
+        done
+        echo "skip $name ($reason)"
+    done
+fi
+
+if [ "$rc" -ne 0 ] && [ "$fail" -eq 0 ]; then
+    echo "FAIL run-suites (harness exited $rc)"
+    sed 's/^/    /' "$out"
+    fail=1
+fi
+
+if [ "$fail" -gt 0 ]; then
+    grep '\.\.\. FAILED$' "$out" | sed 's/\.\.\. FAILED$//' | while IFS= read -r name; do
+        echo "FAIL $name"
+    done
+    sed -n '/^================/,$p' "$out" | sed 's/^/    /'
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ] || exit 1
+exit 0

@@ -1,0 +1,4 @@
+addFilter("devel-file-in-non-devel-package .*libjansson-tests/test/suites/api/.*[.]c$")
+addFilter("devel-file-in-non-devel-package .*libjansson-tests/jansson_private_config[.]h$")
+addFilter("zero-length .*libjansson-tests/test/suites/")
+addFilter("files-duplicate .*libjansson-tests/test/suites/")
