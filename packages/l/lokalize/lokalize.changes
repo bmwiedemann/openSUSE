@@ -1,4 +1,50 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:49 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:45 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- No code change since 26.11.80
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:26 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:27 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * Delete m_transUnitsView before m_catalog (kde#527607)
+  * fix: show / hide tabbar more reliably
+  * feat: hide tabbar when the is only one tab open (kde#524895)
+  * feat: toggle menubar visibility with Ctrl + M (kde#524895)
+  * shortcuts: switch "insert next tag" keyboard shortcut to Ctrl + Alt + M
+  * Fix menu bar getting messed up after configuring toolbars (kde#518842)
+  * Remove indentation from tooltips
+  * Correct translator comment from action:inmenu to info:tooltip
+  * fix: user-visible string formatting
+  * Append italics tag without magic num arithmetic
+  * fix: make "Expand Untranslated Folders" toggle work with search filter (kde#524023)
+  * Fix for Invalid URL inside of Lokalize (kde#522814)
+  * Add plural rule for Min Nan Chinese (Taiwan)
+  * Revert "Add KDDockWidgets as new dependency"
+  * Fix keyboard navigation for mass replace dock widget (kde#517345)
+  * Fix glossary editor using the system language as the target language
+  * Drop no longer needed KConfigWidgets version check
+  * Avoid unneeded KF version includes
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:38 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
