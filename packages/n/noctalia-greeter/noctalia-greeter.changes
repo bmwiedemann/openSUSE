@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec 15 02:12:41 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 1.7.3:
+  * chore(version): bump version
+  * fix(compositor): respect WLR_DRM_DEVICES when waiting for display GPUs (#219)
+  * chore(flake): update flake.lock
+  * feat(docs): update guix installation instructions. (#215)
+  * fix(tests): handle missing Wayland EGL support (#211)
+  * fix(build): resolve Clang and GCC compiler warnings (#208)
+  * chore(license): clarify copyright holder attribution
+  * chore(flake): update flake.lock
+  * ci(release): remove obsolete AUR publishing workflow
+
+-------------------------------------------------------------------
 Wed Dec 02 13:33:10 UTC 2026 - Khang Lê <neyfua@proton.me>
 
 - Update to version 1.7.2:
