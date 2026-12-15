@@ -1,4 +1,52 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:14:03 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * CI: Remove distro_kf5_leap
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:59 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- No code change since 26.11.80
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:40 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:43 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * Fix shape of class widgets with templates not matching the actual geometry (kde#527922)
+  * Fix bug not been able to bring synchronous self message to front (kde#527712)
+  * Fix incorrect display of the arrow head for synchronous self messages
+  * Add missing attributes to umbrello dtd
+  * Use UML-standard-compliant XMI identifiers in test files
+  * For synchronous self messages, the call arrow should remain at the top (kde#525933)
+  * Add unit test for MessageWidget::inResizeArea() and async messages to self
+  * Fix 'Cannot resize nested method call in sequence diagrams' (kde#525933)
+  * The properties dialog for a note no longer closes when you click 'Apply' (kde#526973)
+  * Fix an issue where the notes widget rejected changes to the content (kde#526671)
+  * Add the missing icon for the “Code Viewer” tab in the “Settings” dialog (kde#525932)
+  * Fix bug not been able to resize a selected message widget (kde#502790)
+  * Add debug info for dialog parenting
+  * Fix parenting of modal dialogs
+  * Fix 'the activity button icon in the activity diagram is corrupted' (kde#525552)
+  * Coverity check CID 268365: unsafe_xml_parse_config (UNSAFE_XML_PARSE_CONFIG)
+  * Fix bug that newly created fork and joins widgets are not rectangles
+  * Coverity check CID 268381: Use after free (USE_AFTER_FREE)
+  * Fix bug that activies does not have rounded corners (kde#525283)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:56 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
