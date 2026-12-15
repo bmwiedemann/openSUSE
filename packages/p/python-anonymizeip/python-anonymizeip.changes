@@ -1,0 +1,17 @@
+-------------------------------------------------------------------
+Tue Dec  1 12:19:23 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Remove the _service: the tarball is fetched from the Source URL with
+  'osc service run download_files
+
+-------------------------------------------------------------------
+Tue Dec  1 10:28:49 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Add a _service that fetches the source tarball (download_files, manual mode)
+- Remove the executable bit from LICENSE
+
+-------------------------------------------------------------------
+Mon Nov 30 17:36:36 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Initial package of anonymizeip 1.0.0, a dependency of GlitchTip
+- Use the upstream tag tarball, which ships the tests, and run them in %check

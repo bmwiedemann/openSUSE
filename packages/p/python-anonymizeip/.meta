@@ -1,0 +1,5 @@
+<package name="python-anonymizeip" project="openSUSE:Factory">
+  <title>Python library for anonymizing IP addresses</title>
+  <description>This is a simple Python library for anonymizing IP addresses. Both IPv4 and IPv6 addresses are supported.</description>
+  <url>https://github.com/samuelmeuli/anonymize-ip</url>
+</package>
