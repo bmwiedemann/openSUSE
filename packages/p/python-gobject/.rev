@@ -938,4 +938,13 @@ not get invalid dependencies (forwarded request 390575 from dimstar)</comment>
     <comment>Push GNOME 51.1</comment>
     <requestid>1385459</requestid>
   </revision>
+  <revision rev="113" vrev="1">
+    <srcmd5>987f02526dd99a9e089e22bdc6193ab6</srcmd5>
+    <version>3.58.2</version>
+    <time>1797345858</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.58.2:
+  * (backport) Release the GIL while setting GObject properties</comment>
+    <requestid>1405763</requestid>
+  </revision>
 </revisionlist>

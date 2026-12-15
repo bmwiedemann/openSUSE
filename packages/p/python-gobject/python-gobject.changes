@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:34:33 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 3.58.2:
+  * (backport) Release the GIL while setting GObject properties
+
+-------------------------------------------------------------------
 Fri Oct  9 18:36:11 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Drop glib_version, gi_version, pycairo_version and libffi_version defines:

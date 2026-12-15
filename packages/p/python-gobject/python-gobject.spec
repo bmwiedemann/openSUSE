@@ -31,7 +31,7 @@
 %{?sle15_python_module_pythons}
 
 Name:           python-gobject
-Version:        3.58.1
+Version:        3.58.2
 Release:        0
 Summary:        Python bindings for GObject
 License:        LGPL-2.1-or-later
