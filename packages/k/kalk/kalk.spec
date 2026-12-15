@@ -21,7 +21,7 @@
 
 %bcond_without  released
 Name:           kalk
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Convergent calculator
 License:        GPL-3.0-or-later
@@ -37,6 +37,7 @@ BuildRequires:  cmake(KF6Config) >= %{kf6_version}
 BuildRequires:  cmake(KF6CoreAddons) >= %{kf6_version}
 BuildRequires:  cmake(KF6I18n) >= %{kf6_version}
 BuildRequires:  cmake(KF6Kirigami) >= %{kf6_version}
+BuildRequires:  cmake(KF6KirigamiAddons)
 BuildRequires:  cmake(KF6UnitConversion) >= %{kf6_version}
 BuildRequires:  cmake(Qt6Core) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Gui) >= %{qt6_version}
