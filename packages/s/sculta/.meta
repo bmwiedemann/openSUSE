@@ -1,0 +1,10 @@
+<package name="sculta" project="openSUSE:Factory">
+  <title>Headless pure-Rust 3D modeling engine for AI agents</title>
+  <description>Sculta is a headless pure-Rust 3D modeling engine for AI agents, an
+independent alternative to headless Blender: B-rep modeling with a
+command line interface and an MCP server. This package ships the forma
+command line tool, the forma-mcp MCP server and the forma-server HTTP
+microservice (the binaries still carry the pre-rename forma names at
+this version).</description>
+  <url>https://github.com/wrong-nebula/sculta</url>
+</package>

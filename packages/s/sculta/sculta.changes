@@ -1,0 +1,8 @@
+-------------------------------------------------------------------
+Sun Dec 13 13:30:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Initial package of Sculta 0.4.6, a headless pure-Rust 3D modeling
+  engine for AI agents (B-rep modeling CLI, MCP server and HTTP
+  microservice).
+  Upstream tag v0.4.6 published 2026-12-07; no openSUSE bug reports
+  against it, no distro packages it yet.
