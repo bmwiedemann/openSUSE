@@ -2728,4 +2728,12 @@ On SLE15* it should probably go to the same module as zypper itself.
     <comment>Softwarestack update</comment>
     <requestid>1393058</requestid>
   </revision>
+  <revision rev="362" vrev="1">
+    <srcmd5>163546b13c73bb11b7e59812ccb258fb</srcmd5>
+    <version>1.14.103</version>
+    <time>1797345868</time>
+    <user>anag_factory</user>
+    <comment>Softwarestack update</comment>
+    <requestid>1404981</requestid>
+  </revision>
 </revisionlist>

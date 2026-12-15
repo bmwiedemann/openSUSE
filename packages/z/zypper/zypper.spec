@@ -17,7 +17,7 @@
 
 
 Name:           zypper
-Version:        1.14.102
+Version:        1.14.103
 Release:        0
 Source:         %{name}-%{version}.tar.bz2
 Source1:        %{name}-rpmlintrc
