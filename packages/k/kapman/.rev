@@ -1388,4 +1388,12 @@
     <comment>KDE release gear 26.08.3 (forwarded request 1394965 from krop)</comment>
     <requestid>1395222</requestid>
   </revision>
+  <revision rev="175" vrev="1">
+    <srcmd5>629bdf3ad93ec280d198d7d5b1106e66</srcmd5>
+    <version>26.12.0</version>
+    <time>1797346140</time>
+    <user>anag_factory</user>
+    <comment>KDE Release Gear 26.12.0 (forwarded request 1404501 from krop)</comment>
+    <requestid>1404752</requestid>
+  </revision>
 </revisionlist>
