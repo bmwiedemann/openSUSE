@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:52 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * messagemodel: Use correct overload of MessageList::StorageModel constructor
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:49 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Fix 529286: Tapping on a link via touch in mail view does not activate it (kde#529286)
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:29 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:31 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Bug 505101: Saving an partial message of an multipart message results in zero size file (kde#505101)
+  * Bug 495639: Subject headers in message list vertically misaligned when containing emoji (kde#495639)
+  * Fix 525873: Scam links with spaces or invisible characters are not recognized (kde#525873)
+  * Fix bug 525868: Kmail crashes when sending signed email (kde#525868)
+  * Fix the "Open Attachment" dialogue appearing after an attachment drag (kde#506314)
+  * contactdisplaymessagememento.cpp - Fix crash in slotSearchJobFinished() (kde#521291)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:41 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

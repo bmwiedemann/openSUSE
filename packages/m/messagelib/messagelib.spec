@@ -17,14 +17,14 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-%define ktextaddons_version 2.0.2
+%define kpim6_version 6.9.0
+%define ktextaddons_version 2.2.0
 
 %bcond_without released
 Name:           messagelib
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE PIM library for e-mail message parsing and display
 License:        GPL-2.0-only AND GPL-3.0-only AND LGPL-2.1-or-later
