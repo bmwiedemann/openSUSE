@@ -135,4 +135,12 @@
     <comment></comment>
     <requestid>1274067</requestid>
   </revision>
+  <revision rev="18" vrev="3">
+    <srcmd5>34723628d402720abbaa2392aaa31f83</srcmd5>
+    <version>1.12.0</version>
+    <time>1797345891</time>
+    <user>anag_factory</user>
+    <comment>Fix Url and Source locations. Add upstream test suite</comment>
+    <requestid>1405998</requestid>
+  </revision>
 </revisionlist>

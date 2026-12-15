@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Mon Dec 14 09:23:05 MST 2026 - carnold@suse.com
+
+- Update Url and Source locations to the new gitlab location.
+
+-------------------------------------------------------------------
+Tue Dec  1 15:02:13 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite with %meson_test in %check and add
+  python3-pytest and python3-requests as test-only BuildRequires.
+  The three network tests stay disabled through the upstream
+  OSINFO_DB_TOOLS_NETWORK_TESTS gate. The change is limited to
+  suse_version > 1500, so the SLE 15 builds of this shared spec
+  stay unchanged.
+
+-------------------------------------------------------------------
 Fri May  2 18:17:24 UTC 2025 - Michael Gorse <mgorse@suse.com>
 
 - Switch to libsoup 3.
