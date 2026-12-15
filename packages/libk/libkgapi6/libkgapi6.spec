@@ -18,11 +18,13 @@
 
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
-
+#
+%define kpim6_soversion 6_9
+#
 %define rname libkgapi
 %bcond_without released
 Name:           libkgapi6
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Extension for accessing Google data
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -49,69 +51,69 @@ BuildRequires:  cmake(Qt6Xml) >= %{qt6_version}
 An extension for accessing some Google services, such as Google Calendar,
 Google Contacts and Google tasks.
 
-%package -n libKPim6GAPIBlogger6
+%package -n libKPim6GAPIBlogger%{kpim6_soversion}
 Summary:        Extension for accessing Google data
 Recommends:     libkgapi6-lang = %{version}
 
-%description -n libKPim6GAPIBlogger6
+%description -n libKPim6GAPIBlogger%{kpim6_soversion}
 An extension for accessing some Google services, such as Google Calendar,
 Google Contacts and Google tasks.
 
-%package -n libKPim6GAPICalendar6
+%package -n libKPim6GAPICalendar%{kpim6_soversion}
 Summary:        Extension for accessing Google data
 Recommends:     libkgapi6-lang = %{version}
 
-%description -n libKPim6GAPICalendar6
+%description -n libKPim6GAPICalendar%{kpim6_soversion}
 An extension for accessing some Google services, such as Google Calendar,
 Google Contacts and Google tasks.
 
-%package -n libKPim6GAPICore6
+%package -n libKPim6GAPICore%{kpim6_soversion}
 Summary:        Extension for accessing Google data
 Recommends:     libkgapi6-lang = %{version}
 Requires:       libkgapi6 >= %{version}
 Requires:       sasl2-kdexoauth2 >= %{version}
 
-%description -n libKPim6GAPICore6
+%description -n libKPim6GAPICore%{kpim6_soversion}
 An extension for accessing some Google services, such as Google Calendar,
 Google Contacts and Google tasks.
 
-%package -n libKPim6GAPIDrive6
+%package -n libKPim6GAPIDrive%{kpim6_soversion}
 Summary:        Extension for accessing Google data
 Recommends:     libkgapi6-lang = %{version}
 
-%description -n libKPim6GAPIDrive6
+%description -n libKPim6GAPIDrive%{kpim6_soversion}
 An extension for accessing some Google services, such as Google Calendar,
 Google Contacts and Google tasks.
 
-%package -n libKPim6GAPILatitude6
+%package -n libKPim6GAPILatitude%{kpim6_soversion}
 Summary:        Extension for accessing Google data
 Recommends:     libkgapi6-lang = %{version}
 
-%description -n libKPim6GAPILatitude6
+%description -n libKPim6GAPILatitude%{kpim6_soversion}
 An extension for accessing some Google services, such as Google Calendar,
 Google Contacts and Google tasks.
 
-%package -n libKPim6GAPIMaps6
+%package -n libKPim6GAPIMaps%{kpim6_soversion}
 Summary:        Extension for accessing Google data
 Recommends:     libkgapi6-lang = %{version}
 
-%description -n libKPim6GAPIMaps6
+%description -n libKPim6GAPIMaps%{kpim6_soversion}
 An extension for accessing some Google services, such as Google Calendar,
 Google Contacts and Google tasks.
 
-%package -n libKPim6GAPIPeople6
+%package -n libKPim6GAPIPeople%{kpim6_soversion}
 Summary:        Extension for accessing Google data
 Recommends:     libkgapi6-lang = %{version}
 
-%description -n libKPim6GAPIPeople6
+%description -n libKPim6GAPIPeople%{kpim6_soversion}
 An extension for accessing some Google services, such as Google Calendar,
 Google Contacts and Google tasks.
 
-%package -n libKPim6GAPITasks6
+%package -n libKPim6GAPITasks%{kpim6_soversion}
 Summary:        Extension for accessing Google data
 Recommends:     libkgapi6-lang = %{version}
 
-%description -n libKPim6GAPITasks6
+%description -n libKPim6GAPITasks%{kpim6_soversion}
 An extension for accessing some Google services, such as Google Calendar,
 Google Contacts and Google tasks.
 
@@ -130,14 +132,14 @@ for receiving and sending mail through Google servers.
 
 %package devel
 Summary:        Build environment for libkgapi6
-Requires:       libKPim6GAPIBlogger6 = %{version}
-Requires:       libKPim6GAPICalendar6 = %{version}
-Requires:       libKPim6GAPICore6 = %{version}
-Requires:       libKPim6GAPIDrive6 = %{version}
-Requires:       libKPim6GAPILatitude6 = %{version}
-Requires:       libKPim6GAPIMaps6 = %{version}
-Requires:       libKPim6GAPIPeople6 = %{version}
-Requires:       libKPim6GAPITasks6 = %{version}
+Requires:       libKPim6GAPIBlogger%{kpim6_soversion} = %{version}
+Requires:       libKPim6GAPICalendar%{kpim6_soversion} = %{version}
+Requires:       libKPim6GAPICore%{kpim6_soversion} = %{version}
+Requires:       libKPim6GAPIDrive%{kpim6_soversion} = %{version}
+Requires:       libKPim6GAPILatitude%{kpim6_soversion} = %{version}
+Requires:       libKPim6GAPIMaps%{kpim6_soversion} = %{version}
+Requires:       libKPim6GAPIPeople%{kpim6_soversion} = %{version}
+Requires:       libKPim6GAPITasks%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6CalendarCore) >= %{kf6_version}
 Requires:       cmake(KF6Contacts) >= %{kf6_version}
 
@@ -151,7 +153,7 @@ to develop KDE PIM applications.
 %autosetup -p1 -n %{rname}-%{version}
 
 %build
-# workaround, kio-gdrive crashes when loading libKPim6GAPIDrive6 if built with LTO (boo#1148217)
+# workaround, kio-gdrive crashes when loading libKPim6GAPIDrive if built with LTO (boo#1148217)
 %define _lto_cflags %{nil}
 %cmake_kf6 -DBUILD_QCH:BOOL=TRUE
 
@@ -162,41 +164,41 @@ to develop KDE PIM applications.
 
 %find_lang %{name} --with-qt --all-name
 
-%ldconfig_scriptlets -n libKPim6GAPIBlogger6
-%ldconfig_scriptlets -n libKPim6GAPICalendar6
-%ldconfig_scriptlets -n libKPim6GAPICore6
-%ldconfig_scriptlets -n libKPim6GAPIDrive6
-%ldconfig_scriptlets -n libKPim6GAPILatitude6
-%ldconfig_scriptlets -n libKPim6GAPIMaps6
-%ldconfig_scriptlets -n libKPim6GAPIPeople6
-%ldconfig_scriptlets -n libKPim6GAPITasks6
+%ldconfig_scriptlets -n libKPim6GAPIBlogger%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6GAPICalendar%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6GAPICore%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6GAPIDrive%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6GAPILatitude%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6GAPIMaps%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6GAPIPeople%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6GAPITasks%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/libkgapi.categories
 
-%files -n libKPim6GAPIBlogger6
+%files -n libKPim6GAPIBlogger%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6GAPIBlogger.so.*
 
-%files -n libKPim6GAPICalendar6
+%files -n libKPim6GAPICalendar%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6GAPICalendar.so.*
 
-%files -n libKPim6GAPICore6
+%files -n libKPim6GAPICore%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6GAPICore.so.*
 
-%files -n libKPim6GAPIDrive6
+%files -n libKPim6GAPIDrive%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6GAPIDrive.so.*
 
-%files -n libKPim6GAPILatitude6
+%files -n libKPim6GAPILatitude%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6GAPILatitude.so.*
 
-%files -n libKPim6GAPIMaps6
+%files -n libKPim6GAPIMaps%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6GAPIMaps.so.*
 
-%files -n libKPim6GAPIPeople6
+%files -n libKPim6GAPIPeople%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6GAPIPeople.so.*
 
-%files -n libKPim6GAPITasks6
+%files -n libKPim6GAPITasks%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6GAPITasks.so.*
 
 %files sasl2-kdexoauth2
