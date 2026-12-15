@@ -16,9 +16,10 @@
 #
 
 
+%define main_version 1.46.1
 %{?sle15_python_module_pythons}
 Name:           python-opentelemetry-util-http
-Version:        0.66b1
+Version:        0.67b1
 Release:        0
 Summary:        Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python
 License:        Apache-2.0
@@ -42,7 +43,7 @@ BuildRequires:  %{python_module pytest}
 Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python
 
 %prep
-%setup -q -n opentelemetry_util_http-%{version}
+%autosetup -p1 -n opentelemetry_util_http-%{version}
 
 %build
 %pyproject_wheel
