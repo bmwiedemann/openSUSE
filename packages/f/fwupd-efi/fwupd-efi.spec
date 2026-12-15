@@ -68,6 +68,9 @@ executable releases to follow a different cadence.
   %{nil}
 %meson_build
 
+%check
+%meson_test
+
 %install
 export BRP_PESIGN_FILES='%{_libexecdir}/fwupd/efi/fwupd*.efi'
 %meson_install

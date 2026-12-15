@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 08:37:47 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream self-test suite and run it with %meson_test.
+  The 1.9 self-test harness covers capsule validation, device
+  path sizing and variable handling with mock EFI headers.
+
+-------------------------------------------------------------------
 Mon Nov  2 17:35:15 UTC 2026 - Danilo Spinella <danilo.spinella@suse.com>
 
 - Update to 1.9
