@@ -16,13 +16,15 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           kidentitymanagement
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE PIM Libraries: Identity Management
 License:        LGPL-2.1-or-later
@@ -48,48 +50,48 @@ BuildRequires:  cmake(Qt6Quick) >= %{qt6_version}
 This package provides a library to handle multiple email identities and
 associated settings.
 
-%package -n libKPim6IdentityManagementCore6
+%package -n libKPim6IdentityManagementCore%{kpim6_soversion}
 Summary:        KDE PIM Libraries: Identity Management - core library
 Recommends:     kidentitymanagement-lang
 Requires:       kidentitymanagement >= %{version}
 Obsoletes:      libKF5IdentityManagement5 < %{version}
 Obsoletes:      libKPim5IdentityManagement5 < %{version}
 
-%description  -n libKPim6IdentityManagementCore6
+%description  -n libKPim6IdentityManagementCore%{kpim6_soversion}
 This package provides the core library to handle multiple email identities and
 associated settings.
 
-%package -n libKPim6IdentityManagementWidgets6
+%package -n libKPim6IdentityManagementWidgets%{kpim6_soversion}
 Summary:        KDE PIM Libraries: Identity Management - widgets library
 Recommends:     kidentitymanagement-lang
-Requires:       libKPim6IdentityManagementCore6 = %{version}
+Requires:       libKPim6IdentityManagementCore%{kpim6_soversion} = %{version}
 Obsoletes:      libKPim5IdentityManagementWidgets5 < %{version}
 
-%description  -n libKPim6IdentityManagementWidgets6
+%description  -n libKPim6IdentityManagementWidgets%{kpim6_soversion}
 This package provides graphical widgets to handle multiple email identities
 and associated settings.
 
-%package -n libKPim6IdentityManagementQuick6
+%package -n libKPim6IdentityManagementQuick%{kpim6_soversion}
 Summary:        KDE PIM Libraries: Identity Management - QtQuick library
-Requires:       libKPim6IdentityManagementCore6 = %{version}
+Requires:       libKPim6IdentityManagementCore%{kpim6_soversion} = %{version}
 
-%description -n libKPim6IdentityManagementQuick6
+%description -n libKPim6IdentityManagementQuick%{kpim6_soversion}
 This package provides a shared library to build QtQuick interfaces for
 PIM identity management.
 
 %package imports
 Summary:        QML imports for using kidentitymanagement
-Requires:       libKPim6IdentityManagementCore6 = %{version}
-Requires:       libKPim6IdentityManagementQuick6 = %{version}
+Requires:       libKPim6IdentityManagementCore%{kpim6_soversion} = %{version}
+Requires:       libKPim6IdentityManagementQuick%{kpim6_soversion} = %{version}
 
 %description imports
 QML imports for using kidentitymanagement.
 
 %package devel
 Summary:        KDE PIM Libraries: Identity Management - development files
-Requires:       libKPim6IdentityManagementCore6 = %{version}
-Requires:       libKPim6IdentityManagementQuick6 = %{version}
-Requires:       libKPim6IdentityManagementWidgets6 = %{version}
+Requires:       libKPim6IdentityManagementCore%{kpim6_soversion} = %{version}
+Requires:       libKPim6IdentityManagementQuick%{kpim6_soversion} = %{version}
+Requires:       libKPim6IdentityManagementWidgets%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6CoreAddons) >= %{kf6_version}
 Requires:       cmake(KPim6TextEdit) >= %{kpim6_version}
 
@@ -112,22 +114,22 @@ to develop applications that make use of multiple email identities.
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6IdentityManagementCore6
-%ldconfig_scriptlets -n libKPim6IdentityManagementWidgets6
-%ldconfig_scriptlets -n libKPim6IdentityManagementQuick6
+%ldconfig_scriptlets -n libKPim6IdentityManagementCore%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6IdentityManagementWidgets%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6IdentityManagementQuick%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/kidentitymanagement.categories
 %{_kf6_debugdir}/kidentitymanagement.renamecategories
 
-%files -n libKPim6IdentityManagementCore6
+%files -n libKPim6IdentityManagementCore%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6IdentityManagementCore.so.*
 
-%files -n libKPim6IdentityManagementWidgets6
+%files -n libKPim6IdentityManagementWidgets%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6IdentityManagementWidgets.so.*
 
-%files -n libKPim6IdentityManagementQuick6
+%files -n libKPim6IdentityManagementQuick%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6IdentityManagementQuick.so.*
 
 %files imports
