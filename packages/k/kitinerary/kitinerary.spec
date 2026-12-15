@@ -16,13 +16,15 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           kitinerary
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Data model and extraction system for travel reservations
 License:        LGPL-2.1-or-later
@@ -51,19 +53,20 @@ BuildRequires:  pkgconfig(libcrypto)
 BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  pkgconfig(poppler-qt6)
 BuildRequires:  pkgconfig(zlib)
-Requires:       libKPim6Itinerary6 = %{version}
+Requires:       libKPim6Itinerary%{kpim6_soversion} = %{version}
+Obsoletes:      libKPim6Itinerary6-lang <= %{version}
 
 %description
 Kitinerary is a library which provides a data model and a system to extract
 information from travel reservations. The model can then be reused in other
 applications.
 
-%package -n libKPim6Itinerary6
+%package -n libKPim6Itinerary%{kpim6_soversion}
 Summary:        Data model and extraction system for travel reservations
 Requires:       kitinerary >= %{version}
 Obsoletes:      libKPim5Itinerary5-lang < %{version}
 
-%description -n libKPim6Itinerary6
+%description -n libKPim6Itinerary%{kpim6_soversion}
 Kitinerary is a library which provides a data model and a system to extract
 information from travel reservations. The model can then be reused in other
 applications.
@@ -71,7 +74,7 @@ This package contains the kitinerary library.
 
 %package devel
 Summary:        Development files for kitinerary
-Requires:       libKPim6Itinerary6 = %{version}
+Requires:       libKPim6Itinerary%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6CalendarCore) >= %{kf6_version}
 Requires:       cmake(KF6Contacts) >= %{kf6_version}
 Requires:       cmake(KF6Mime) >= %{kf6_version}
@@ -82,7 +85,7 @@ Requires:       cmake(Qt6Gui) >= %{qt6_version}
 This package contains all necessary include files and libraries needed
 to build programs that use the kitinerary library.
 
-%lang_package -n libKPim6Itinerary6
+%lang_package
 
 %prep
 %autosetup -p1
@@ -98,14 +101,14 @@ to build programs that use the kitinerary library.
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6Itinerary6
+%ldconfig_scriptlets -n libKPim6Itinerary%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/org_kde_kitinerary.categories
 %{_kf6_libexecdir}/kitinerary-extractor
 %{_kf6_sharedir}/mime/packages/application-vnd-kde-itinerary.xml
 
-%files -n libKPim6Itinerary6
+%files -n libKPim6Itinerary%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6Itinerary.so.*
 
@@ -117,6 +120,6 @@ to build programs that use the kitinerary library.
 %{_kf6_cmakedir}/KPim6Itinerary/
 %{_kf6_libdir}/libKPim6Itinerary.so
 
-%files -n libKPim6Itinerary6-lang -f %{name}.lang
+%files lang -f %{name}.lang
 
 %changelog

@@ -1,4 +1,60 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:13 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * plist: Detect cyclic references in keyed archives
+  * plist: Modernize code, fix formatting
+  * Add extractor script for Shinkansen
+  * Extract additional Airbnb details from the HTML node
+  * Add Airbnb "enchancer" from email
+  * Add Ryanair BCBP enchancer and PkPass Parser
+  * Parse addresses from Eventbrite PkPasses
+  * Handle more Clorian pkpass variants
+  * add Clorian Tickets Exctractor
+  * Add Vueling BCBP enchancer and PkPass extractor
+  * Allow for intermodal Bus Reservations "Tren AVZA.PORT" on Renfe PkPasses
+  * Support a few new fields from Renfe PkPass, allow for new PkPass Bundle Id formatting
+  * Add ticket exctractor for Alhambra
+  * Add Slovak versions of reservation confirmations for Booking
+  * Add PkPass parser for Booking.com
+  * add Vivaticket exctractor
+  * add Uber reservation Extractor
+  * add TicketsGranadaCristiana Extractor
+  * Add Balearia ferry boarding pass extractor
+  * Add ArtiTicketing Exctractor
+  * Add Fandango pkpass extractor
+  * Add transportation adjesoned tickets from Ventrata
+  * Add a basic parser for SFO Gate Explorer Programme
+  * Add Movelia.es extractor
+  * add KLM PkPass Extractor
+  * Add easyjet PkPass Extractor
+  * Add email extractor for Wizz Air reservated flights
+  * Add a enchancing extractor for Wizz Air
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:15 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- No code change since 26.11.80
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:49 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:53 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes to list here.
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:54 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
