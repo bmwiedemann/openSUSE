@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  2 14:54:49 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream test suite from %check, using the libev module
+  that is built for the tests only. Add pkgconfig(libev) as a
+  BuildRequires. Tests are enabled on Tumbleweed and Leap 16.
+
+-------------------------------------------------------------------
 Mon Apr 24 10:09:44 UTC 2023 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Add _multibuild to define 2nd spec file as additional flavor.

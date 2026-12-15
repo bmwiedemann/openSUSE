@@ -1,7 +1,7 @@
 #
 # spec file for package libverto
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -27,6 +27,9 @@ URL:            https://github.com/latchset/libverto
 Source:         https://github.com/latchset/libverto/releases/download/%{version}/libverto-%{version}.tar.gz
 Source1:        baselibs.conf
 BuildRequires:  pkgconfig
+%if 0%{?suse_version} > 1500
+BuildRequires:  pkgconfig(libev)
+%endif
 
 %description
 libverto provides a way for libraries to expose asynchronous
@@ -73,13 +76,29 @@ for developing applications that use libverto.
 %setup -q
 
 %build
+%if 0%{?suse_version} > 1500
+%configure --disable-static --with-libev --with-glib=no --with-libevent=no
+%else
 %configure --disable-static
+%endif
 %make_build
 
 %install
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
+%if 0%{?suse_version} > 1500
+# libverto-libev ships the module, this copy only serves %check
+rm -f %{buildroot}%{_includedir}/verto-libev.h
+rm -f %{buildroot}%{_libdir}/libverto-libev.so*
+rm -f %{buildroot}%{_libdir}/pkgconfig/libverto-libev.pc
+%endif
 find %{buildroot} -name '*.so.*T' -delete
+
+%if 0%{?suse_version} > 1500
+%check
+# the timeout test has tight bounds, keep the suite serial
+%make_build -j1 check
+%endif
 
 %post -n libverto%{sover} -p /sbin/ldconfig
 %postun -n libverto%{sover} -p /sbin/ldconfig

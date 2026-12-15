@@ -1,7 +1,7 @@
 #
 # spec file for package libverto-libev
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -83,6 +83,12 @@ find %{buildroot} -name '*.so.*T' -delete
 rm -rf %{buildroot}/%{_includedir}/verto-module.h %{buildroot}/%{_includedir}/verto.h
 rm -rf %{buildroot}/%{_libdir}/%{src_name}.so*
 rm -rf %{buildroot}/%{_libdir}/pkgconfig/%{src_name}.pc
+
+%if 0%{?suse_version} > 1500
+%check
+# the timeout test has tight bounds, keep the suite serial
+%make_build -j1 check
+%endif
 
 %post -n %{src_name}-libev%{sover} -p /sbin/ldconfig
 %postun -n %{src_name}-libev%{sover} -p /sbin/ldconfig

@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  2 14:54:50 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream test suite from %check against the glib module.
+  Tests are enabled on Tumbleweed and Leap 16.
+
+-------------------------------------------------------------------
 Thu Aug 27 10:00:33 UTC 2020 - Dirk Mueller <dmueller@suse.com>
 
 - update to 0.3.1:
