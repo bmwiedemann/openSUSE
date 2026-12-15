@@ -22,7 +22,7 @@
 
 %bcond_without released
 Name:           dolphin
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE File Manager
 License:        GPL-2.0-or-later
@@ -188,7 +188,6 @@ rm %{buildroot}%{_datadir}/zsh/site-functions/_dolphin
 
 %files devel
 %{_includedir}/Dolphin/
-%{_includedir}/dolphin_export.h
 %{_includedir}/dolphinvcs_export.h
 %{_kf6_cmakedir}/DolphinVcs/
 %{_kf6_libdir}/libdolphinvcs.so
