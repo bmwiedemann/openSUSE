@@ -71,4 +71,12 @@
     <comment>Submit beta package to fix the factory build</comment>
     <requestid>1398105</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>05abeb97c40773f45f905dd6d7101cf2</srcmd5>
+    <version>26.12.0</version>
+    <time>1797346409</time>
+    <user>anag_factory</user>
+    <comment>KDE Release Gear 26.12.0 (forwarded request 1404501 from krop)</comment>
+    <requestid>1404924</requestid>
+  </revision>
 </revisionlist>

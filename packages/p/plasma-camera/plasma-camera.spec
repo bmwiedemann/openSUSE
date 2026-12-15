@@ -21,14 +21,14 @@
 
 %bcond_without released
 Name:           plasma-camera
-Version:        26.11.80
+Version:        26.12.0
 Release:        0
 Summary:        Camera application for Plasma Mobile
 License:        GPL-2.0-or-later
 URL:            https://www.kde.org
-Source0:        https://download.kde.org/unstable/release-service/%{version}/src/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/release-service/%{version}/src/%{name}-%{version}.tar.xz
 %if %{with released}
-Source1:        https://download.kde.org/unstable/release-service/%{version}/src/%{name}-%{version}.tar.xz.sig
+Source1:        https://download.kde.org/stable/release-service/%{version}/src/%{name}-%{version}.tar.xz.sig
 Source2:        applications.keyring
 %endif
 BuildRequires:  kf6-extra-cmake-modules >= %{kf6_version}
