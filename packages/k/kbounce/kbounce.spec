@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kbounce
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Bounce ball game
 License:        LGPL-2.0-or-later
@@ -76,6 +76,7 @@ finding new and advanced strategies to catch as many balls as possible.
 %{_kf6_applicationsdir}/org.kde.kbounce.desktop
 %{_kf6_appstreamdir}/org.kde.kbounce.appdata.xml
 %{_kf6_bindir}/kbounce
+%{_kf6_configkcfgdir}/kbounce.kcfg
 %{_kf6_debugdir}/kbounce.categories
 %{_kf6_debugdir}/kbounce.renamecategories
 %{_kf6_iconsdir}/hicolor/*/apps/kbounce.*
