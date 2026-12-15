@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:17 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * appstream: Remove double version
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:19 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Don't squeeze the message preview when it is shown next to the list
+  * Fix release version date
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:53 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:56 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Fix bug 527531: Don't crash when a standard shortcut is empty (kde#527531)
+  * Fix bug 505950: Set Window Window Tags (main, composer, todo-edit) and Roles (kde#505950)
+  * Fix 489533:  'Defaults' button doesn't restore 'Subject' expression (kde#489533)
+  * Fix bug 523845: KMail Segmentation fault (kde#523845)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:01 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

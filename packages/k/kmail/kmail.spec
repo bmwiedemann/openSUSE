@@ -17,14 +17,14 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-%define ktextaddons_version 2.0.2
+%define kpim6_version 6.7.0
+%define ktextaddons_version 2.2.0
 
 %bcond_without released
 Name:           kmail
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Mail Client
 License:        GPL-2.0-only
@@ -35,7 +35,7 @@ Source1:        https://download.kde.org/stable/release-service/%{version}/src/%
 Source2:        applications.keyring
 %endif
 BuildRequires:  kf6-extra-cmake-modules >= %{kf6_version}
-BuildRequires:  cmake(Gpgmepp)
+BuildRequires:  cmake(Gpgmepp) >= 2.0.0
 BuildRequires:  cmake(KF6Bookmarks) >= %{kf6_version}
 BuildRequires:  cmake(KF6CalendarCore) >= %{kf6_version}
 BuildRequires:  cmake(KF6Config) >= %{kf6_version}
@@ -71,11 +71,10 @@ BuildRequires:  cmake(KPim6Akonadi) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiContactWidgets) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiMime) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiSearch) >= %{kpim6_version}
-BuildRequires:  cmake(KPim6CalendarUtils) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6Gravatar) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6IdentityManagementCore) >= %{kpim6_version}
-BuildRequires:  cmake(KPim6KSieveUi) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6KontactInterface) >= %{kpim6_version}
+BuildRequires:  cmake(KPim6KSieveUi) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6LdapWidgets) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6Libkdepim) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6Libkleo) >= %{kpim6_version}
@@ -92,7 +91,7 @@ BuildRequires:  cmake(KPim6TextEdit) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6Tnef) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6WebEngineViewer) >= %{kpim6_version}
 BuildRequires:  cmake(Qt6DBus) >= %{qt6_version}
-BuildRequires:  cmake(Qt6Keychain) >= 0.14.2
+BuildRequires:  cmake(Qt6Keychain) >= 0.15.0
 BuildRequires:  cmake(Qt6Network) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Test) >= %{qt6_version}
 BuildRequires:  cmake(Qt6WebEngineWidgets) >= %{qt6_version}
@@ -173,10 +172,16 @@ KTNEF is a viewer for email attachments in the TNEF format.
 %{_kf6_bindir}/akonadi_mailmerge_agent
 %{_kf6_bindir}/akonadi_sendlater_agent
 %{_kf6_bindir}/akonadi_unifiedmailbox_agent
+%{_kf6_bindir}/akonadi_snooze_agent
 %{_kf6_bindir}/kmail
 %{_kf6_bindir}/kmail-refresh-settings
+%{_kf6_configkcfgdir}/akonadi_unifiedmailbox.kcfg
 %{_kf6_configkcfgdir}/archivemailagentsettings.kcfg
+%{_kf6_configkcfgdir}/followupreminderagentsettings.kcfg
 %{_kf6_configkcfgdir}/kmail.kcfg
+%{_kf6_configkcfgdir}/mailmergeagentsettings.kcfg
+%{_kf6_configkcfgdir}/sendlateragentsettings.kcfg
+%{_kf6_configkcfgdir}/snoozeagentsettings.kcfg
 %{_kf6_dbusinterfacesdir}/org.kde.kmail.kmail.xml
 %{_kf6_dbusinterfacesdir}/org.kde.kmail.kmailpart.xml
 %{_kf6_libdir}/libkmailprivate.so.*
@@ -189,6 +194,7 @@ KTNEF is a viewer for email attachments in the TNEF format.
 %{_kf6_plugindir}/pim6/akonadi/config/
 %dir %{_kf6_plugindir}/pim6/kcms/
 %dir %{_kf6_plugindir}/pim6/kcms/kmail
+%{_kf6_plugindir}/pim6/kcms/kmail/kcm_kmail_accessibility.so
 %{_kf6_plugindir}/pim6/kcms/kmail/kcm_kmail_accounts.so
 %{_kf6_plugindir}/pim6/kcms/kmail/kcm_kmail_appearance.so
 %{_kf6_plugindir}/pim6/kcms/kmail/kcm_kmail_composer.so
