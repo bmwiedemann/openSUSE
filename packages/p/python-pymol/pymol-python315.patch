@@ -1,0 +1,272 @@
+
+see github.com/schrodinger/pymol-open-source/pull/526
+
+
+From be3fbeb7b9a93c5b16060f2cf1da0db727ba65e3 Mon Sep 17 00:00:00 2001
+From: Jarrett Johnson <jarrett.johnson@schrodinger.com>
+Date: Wed, 4 Nov 2026 14:51:48 -0500
+Subject: [PATCH] fix: replace load_module() calls removed in Python 3.15
+
+Python 3.15 removed load_module() from importlib loaders, and the import
+system no longer falls back to a custom load_module().
+
+- testing.py: import_from_file() now uses spec_from_file_location() +
+  exec_module(). The test driver calls it at startup to load
+  pymol.testing, so every 3.15 test run crashed immediately. The module
+  is registered in sys.modules before executing (as load_module() did)
+  and removed again if executing fails.
+- pmg_qt/mimic_tk.py: MimicTkImporter implements create_module() and
+  exec_module() instead of load_module(), so legacy Tk plugins can still
+  import tkinter.messagebox and tkinter.filedialog in the Qt GUI.
+
+Tests turn the DeprecationWarning/ImportWarning of the legacy paths into
+errors, so they reproduce the problem on 3.11-3.14 as well.
+---
+ modules/pmg_qt/mimic_tk.py                    | 23 +++---
+ testing/testing.py                            | 19 ++++-
+ testing/tests/api/test_mimic_tk.py            | 79 +++++++++++++++++++
+ testing/tests/system/test_import_from_file.py | 74 +++++++++++++++++
+ 4 files changed, 183 insertions(+), 12 deletions(-)
+ create mode 100644 testing/tests/api/test_mimic_tk.py
+ create mode 100644 testing/tests/system/test_import_from_file.py
+
+diff --git a/modules/pmg_qt/mimic_tk.py b/modules/pmg_qt/mimic_tk.py
+index 6a0067e6bf..08b5d748b2 100644
+--- a/modules/pmg_qt/mimic_tk.py
++++ b/modules/pmg_qt/mimic_tk.py
+@@ -109,20 +109,23 @@ def askdirectory(self, **options):
+     }
+ 
+     class MimicTkImporter:
+-        def load_module(self, fullname):
+-            # Loader method (deprecated but simple)
+-            m = mapping[fullname]
+-            if isinstance(m, str):
+-                import importlib
+-                m = importlib.import_module(m)
+-            sys.modules[fullname] = m
+-            return m
+-
+         def find_spec(self, fullname, path, target=None):
+-            # Python 3 Finder method (MetaPathFinder)
++            # MetaPathFinder method
+             if fullname in mapping:
+                 from importlib.machinery import ModuleSpec
+                 return ModuleSpec(fullname, self)
+             return None
+ 
++        def create_module(self, spec):
++            # Loader method: the mapped object becomes the module
++            m = mapping[spec.name]
++            if isinstance(m, str):
++                import importlib
++                m = importlib.import_module(m)
++            return m
++
++        def exec_module(self, module):
++            # Loader method: nothing to execute
++            pass
++
+     sys.meta_path.insert(0, MimicTkImporter())
+diff --git a/testing/testing.py b/testing/testing.py
+index eea78ba5cf..c1cb9c661a 100644
+--- a/testing/testing.py
++++ b/testing/testing.py
+@@ -34,7 +34,12 @@ def compareListFunction(x, y):
+ 
+ 
+ def import_from_file(filename: str, name: str = None):
+-    import importlib
++    '''
++    Import a Python source file as module `name` and register it in
++    sys.modules. The default name is derived from the file path.
++    '''
++    import importlib.machinery
++    import importlib.util
+     if name is None:
+         try:
+             name = os.path.relpath(filename).replace('.', '_')
+@@ -46,7 +51,17 @@ def import_from_file(filename: str, name: str = None):
+     else:
+         raise ValueError(f"invalid extension: {filename}")
+     loader = importlib.machinery.SourceFileLoader(name, filename)
+-    return loader.load_module()
++    spec = importlib.util.spec_from_file_location(name, filename, loader=loader)
++    module = importlib.util.module_from_spec(spec)
++    # Register before executing (like the import system and the former
++    # load_module(), removed in Python 3.15) so the module can find itself
++    sys.modules[name] = module
++    try:
++        loader.exec_module(module)
++    except BaseException:
++        sys.modules.pop(name, None)
++        raise
++    return module
+ 
+ 
+ if __name__ != 'pymol.testing':
+diff --git a/testing/tests/api/test_mimic_tk.py b/testing/tests/api/test_mimic_tk.py
+new file mode 100644
+index 0000000000..b4bcd2ab0f
+--- /dev/null
++++ b/testing/tests/api/test_mimic_tk.py
+@@ -0,0 +1,79 @@
++"""
++Tests for the Tk -> Qt module shims (modules/pmg_qt/mimic_tk.py), which let
++legacy Tk plugins import tkinter.messagebox and tkinter.filedialog in the
++Qt GUI.
++"""
++import importlib.util
++import sys
++import warnings
++
++import pytest
++
++pytest.importorskip('pymol.Qt')
++
++from pmg_qt import mimic_tk
++
++_MISSING = object()
++
++
++def _restore(namespace, key, value):
++    if value is _MISSING:
++        namespace.pop(key, None)
++    else:
++        namespace[key] = value
++
++
++@pytest.fixture
++def uncached_tk_submodules():
++    """
++    Drop cached tkinter submodules so the next import goes through
++    sys.meta_path, and restore the previous state afterwards.
++    """
++    tkinter = pytest.importorskip('tkinter')
++    saved = {}
++    for fullname in mimic_tk.mapping:
++        attr = fullname.rpartition('.')[2]
++        saved[fullname] = (sys.modules.pop(fullname, _MISSING),
++                           vars(tkinter).pop(attr, _MISSING))
++    yield
++    for fullname, (module, value) in saved.items():
++        _restore(sys.modules, fullname, module)
++        _restore(vars(tkinter), fullname.rpartition('.')[2], value)
++
++
++@pytest.mark.parametrize('fullname', sorted(mimic_tk.mapping))
++def test_loader_creates_mapped_module(fullname):
++    importer = mimic_tk.MimicTkImporter()
++    spec = importer.find_spec(fullname, None)
++
++    module = importlib.util.module_from_spec(spec)
++    assert module is mimic_tk.mapping[fullname]
++    spec.loader.exec_module(module)
++
++
++def test_loader_resolves_module_names(monkeypatch):
++    monkeypatch.setitem(mimic_tk.mapping, 'tkinter.mimic_tk_test', 'colorsys')
++    importer = mimic_tk.MimicTkImporter()
++    spec = importer.find_spec('tkinter.mimic_tk_test', None)
++
++    import colorsys
++    assert importlib.util.module_from_spec(spec) is colorsys
++
++
++def test_find_spec_ignores_other_modules():
++    importer = mimic_tk.MimicTkImporter()
++    assert importer.find_spec('tkinter.simpledialog', None) is None
++
++
++def test_import_tkinter_submodules(uncached_tk_submodules):
++    # Python 3.15 no longer falls back to load_module(); older versions
++    # emit an ImportWarning before doing so.
++    with warnings.catch_warnings():
++        warnings.simplefilter('error', ImportWarning)
++        import tkinter.messagebox
++        from tkinter import filedialog
++
++    assert tkinter.messagebox is mimic_tk.qtMessageBox
++    assert filedialog is mimic_tk.qtFileDialog
++    assert sys.modules['tkinter.messagebox'] is mimic_tk.qtMessageBox
++    assert sys.modules['tkinter.filedialog'] is mimic_tk.qtFileDialog
+diff --git a/testing/tests/system/test_import_from_file.py b/testing/tests/system/test_import_from_file.py
+new file mode 100644
+index 0000000000..54814f00dc
+--- /dev/null
++++ b/testing/tests/system/test_import_from_file.py
+@@ -0,0 +1,74 @@
++"""
++Tests for pymol.testing.import_from_file (testing/testing.py), which the
++test driver uses to load itself as "pymol.testing" and every unittest file.
++"""
++import sys
++import warnings
++
++import pytest
++
++from pymol import testing
++
++MODULE_NAME = 'pymol_test_import_from_file_dummy'
++
++
++@pytest.fixture
++def module_name():
++    sys.modules.pop(MODULE_NAME, None)
++    yield MODULE_NAME
++    sys.modules.pop(MODULE_NAME, None)
++
++
++def _import(filename, name=None):
++    # Python 3.15 removed SourceFileLoader.load_module(); older versions
++    # emit a DeprecationWarning when it is called.
++    with warnings.catch_warnings():
++        warnings.simplefilter('error', DeprecationWarning)
++        return testing.import_from_file(str(filename), name)
++
++
++def test_returns_registered_module(tmp_path, module_name):
++    path = tmp_path / 'dummy.py'
++    path.write_text('import sys\n'
++                    'VALUE = 42\n'
++                    'SELF = sys.modules[__name__]\n')
++
++    module = _import(path, module_name)
++
++    assert module.VALUE == 42
++    assert module.__name__ == module_name
++    assert module.__file__ == str(path)
++    assert sys.modules[module_name] is module
++    # registered in sys.modules before the body runs, like load_module()
++    assert module.SELF is module
++
++
++def test_default_name(tmp_path):
++    path = tmp_path / 'dummy.py'
++    path.write_text('VALUE = 7\n')
++
++    module = _import(path)
++    try:
++        assert module.VALUE == 7
++        assert not module.__name__.endswith('.py')
++        assert sys.modules[module.__name__] is module
++    finally:
++        sys.modules.pop(module.__name__, None)
++
++
++def test_failed_import_is_not_registered(tmp_path, module_name):
++    path = tmp_path / 'broken.py'
++    path.write_text('raise RuntimeError("boom")\n')
++
++    with pytest.raises(RuntimeError, match='boom'):
++        _import(path, module_name)
++
++    assert module_name not in sys.modules
++
++
++def test_invalid_extension(tmp_path):
++    path = tmp_path / 'dummy.txt'
++    path.write_text('')
++
++    with pytest.raises(ValueError, match='invalid extension'):
++        _import(path)

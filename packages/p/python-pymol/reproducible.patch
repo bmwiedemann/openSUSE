@@ -13,7 +13,7 @@ for the definition of this variable.
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/create_shadertext.py b/create_shadertext.py
-index f6857087e..ea68dc22e 100644
+index f6857087ee..ea68dc22ed 100644
 --- a/create_shadertext.py
 +++ b/create_shadertext.py
 @@ -127,7 +127,7 @@ def create_buildinfo(outputdir, pymoldir='.'):
@@ -26,7 +26,7 @@ index f6857087e..ea68dc22e 100644
  if __name__ == "__main__":
      create_shadertext(*sys.argv[1:6])
 diff --git a/setup.py b/setup.py
-index 507dd32d0..4cec85057 100644
+index 507dd32d08..4cec850579 100644
 --- a/setup.py
 +++ b/setup.py
 @@ -168,7 +168,7 @@ def create_buildinfo(outputdir, pymoldir="."):

@@ -33,6 +33,8 @@ Source0:        https://github.com/schrodinger/pymol-open-source/archive/v%{vers
 Patch0:         https://github.com/schrodinger/pymol-open-source/pull/404.patch#/reproducible.patch
 # PATCH-FIX-UPSTREAM gh#schrodinger/pymol-open-source#458
 Patch1:         support-new-biopython.patch
+# PATCH-FIX-UPSTREAM gh#schrodinger/pymol-open-source#526
+Patch2:         pymol-python315.patch
 BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module numpy-devel}
 BuildRequires:  %{python_module pip}
@@ -65,6 +67,7 @@ Provides:       pymol = %{version}
 BuildRequires:  %{python_module Pillow}
 BuildRequires:  %{python_module PyQt6}
 BuildRequires:  %{python_module pytest}
+BuildRequires:  %{python_module tk}
 BuildRequires:  Catch2-2-devel
 ## tests need recent biopython not available in Leap
 %if 0%{?sle_version} >= 150500 && 0%{?is_opensuse}
