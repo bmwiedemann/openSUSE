@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kde-dev-utils
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE SDK Package
 License:        GFDL-1.2-only AND GPL-2.0-only AND LGPL-2.0-only
