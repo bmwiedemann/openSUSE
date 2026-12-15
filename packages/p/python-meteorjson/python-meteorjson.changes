@@ -1,0 +1,20 @@
+-------------------------------------------------------------------
+Mon Dec 14 18:13:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Fix test_deep_loads_with_small_stack on Python 3.14.11+
+  (boo#1295761): run the deep loads() in a 64 KiB worker thread
+  after import, as upstream issue #19 intended, instead of capping
+  the whole interpreter with ulimit -s 96 (gh-159652).
+  Where threading refuses a 64 KiB stack (ppc64le/aarch64 glibc),
+  use the smallest size it accepts.
+  Add test-issue19-small-stack-thread.patch from upstream PR
+  https://github.com/trailofbits/meteorjson/pull/116.
+
+-------------------------------------------------------------------
+Thu Dec 10 20:41:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Initial packaging of version 3.13.0:
+  * Trail of Bits' temporary fork of orjson, keeping an orjson
+    3.13.0 API stability guarantee.
+  * New mandatory dependency of python-langgraph-sdk 0.4.16, which
+    replaces orjson with meteorjson upstream.

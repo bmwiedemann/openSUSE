@@ -1,0 +1,10 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>bb63c0bacc5c3dc9fea1822005bc5466</srcmd5>
+    <version>3.13.0</version>
+    <time>1797346507</time>
+    <user>anag_factory</user>
+    <comment>New package python-meteorjson 3.13.0: orjson fork, test fix for Python 3.14.11+ (boo#1295761)</comment>
+    <requestid>1406087</requestid>
+  </revision>
+</revisionlist>

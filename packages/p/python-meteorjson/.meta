@@ -1,0 +1,7 @@
+<package name="python-meteorjson" project="openSUSE:Factory">
+  <title>Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy</title>
+  <description>meteorjson is a fast and correct JSON library for Python.
+It is a drop-in fork of orjson, keeping an orjson 3.13.0 API
+stability guarantee.</description>
+  <url>https://github.com/trailofbits/meteorjson</url>
+</package>

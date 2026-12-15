@@ -1,0 +1,83 @@
+From: Martin Pluskal <mpluskal@suse.com>
+Subject: test: run deep loads() in a 64 KiB worker thread after import
+
+The ulimit -s 96 subprocess no longer fits a whole CPython 3.14.11+
+interpreter (gh-159652 reserves a 64 KiB margin for the import lock),
+so the test segfaults before reaching loads(). Import up front on the
+main thread and exercise only the parser recursion in the worker,
+which is what issue #19 was about. Where threading refuses a 64 KiB
+stack outright (ppc64le/aarch64 glibc need at least 128 KiB), use
+the smallest size threading accepts.
+
+--- a/test/test_issue19.py
++++ b/test/test_issue19.py
+@@ -1,28 +1,53 @@
+ # SPDX-License-Identifier: MPL-2.0
+ 
+-import subprocess
+ import sys
++import threading
++
++import meteorjson
+ 
+ 
+ def test_deep_loads_with_small_stack():
+     if sys.platform != "linux":
+         return
+ 
+-    for opening, closing in ((b"[", b"]"), (b'{"a":', b"}")):
+-        payload = opening * 1024 + b"0" + closing * 1024
+-        code = (
+-            "import meteorjson\n"
+-            f"value = meteorjson.loads({payload!r})\n"
+-            "for _ in range(1024):\n"
+-            "    value = value[0] if isinstance(value, list) else value['a']\n"
+-            "assert value == 0\n"
+-        )
+-        result = subprocess.run(
+-            ["sh", "-c", 'ulimit -s 96; exec "$1" -c "$2"', "sh", sys.executable, code],
+-            check=False,
+-            capture_output=True,
+-        )
+-        assert result.returncode == 0, (result.returncode, result.stderr)
++    # meteorjson is imported up front on the main thread with the full
++    # stack; each worker thread below exercises only the parser recursion
++    # from trailofbits/meteorjson#19. Capping the whole interpreter with
++    # `ulimit -s 96` is no longer viable: CPython 3.14.11/3.15.3 reserve a
++    # 64 KiB margin below the stack pointer for the import lock
++    # (gh-159652), so the interpreter itself no longer fits (boo#1295761).
++    # Some platforms refuse a 64 KiB thread stack outright (ppc64le and
++    # aarch64 glibc need at least 128 KiB): use the smallest size
++    # threading accepts.
++    for candidate in (64 * 1024, 128 * 1024, 256 * 1024):
++        try:
++            threading.stack_size(candidate)
++        except (ValueError, RuntimeError):
++            continue
++        break
++    else:
++        raise AssertionError("threading accepts no stack size >= 52 KiB")
++    try:
++        for opening, closing in ((b"[", b"]"), (b'{"a":', b"}")):
++            payload = opening * 1024 + b"0" + closing * 1024
++            outcome = {}
++
++            def target():
++                try:
++                    value = meteorjson.loads(payload)
++                    for _ in range(1024):
++                        value = value[0] if isinstance(value, list) else value["a"]
++                    outcome["value"] = value
++                except BaseException as exc:  # noqa: BLE001 - reported back to the main thread
++                    outcome["error"] = exc
++
++            thread = threading.Thread(target=target)
++            thread.start()
++            thread.join()
++            assert "error" not in outcome, outcome.get("error")
++            assert outcome.get("value") == 0
++    finally:
++        threading.stack_size(0)
+ 
+ 
+ if __name__ == "__main__":
