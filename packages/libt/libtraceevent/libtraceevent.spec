@@ -36,6 +36,9 @@ BuildRequires:  glibc-devel
 BuildRequires:  meson
 BuildRequires:  source-highlight
 BuildRequires:  xmlto
+%if 0%{?suse_version} > 1500
+BuildRequires:  pkgconfig(cunit)
+%endif
 
 %description
 Linux kernel trace event library. This was once embedded in trace-cmd, but now it is its own standalone library.
@@ -85,6 +88,11 @@ export LDFLAGS="-ldl"
 %fdupes %buildroot/%_prefix
 
 ls -lR %{buildroot}/%{_libdir}
+
+%check
+%if 0%{?suse_version} > 1500
+%meson_test --verbose
+%endif
 
 %post -n %{soname} -p /sbin/ldconfig
 %postun -n %{soname} -p /sbin/ldconfig

@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  2 14:46:48 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream CUnit tests: add cunit-devel and run them
+  with %meson_test. 18 tests pass on x86_64 and i586.
+
+-------------------------------------------------------------------
 Sun Nov  1 21:35:03 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.9.1:

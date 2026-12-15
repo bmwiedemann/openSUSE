@@ -162,4 +162,12 @@
   * utest: Read btf file in utest if mmap fails</comment>
     <requestid>1394334</requestid>
   </revision>
+  <revision rev="19" vrev="2">
+    <srcmd5>7de532ebd181564014cb6d58a1bd9c6a</srcmd5>
+    <version>1.9.1</version>
+    <time>1797346045</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1405682</requestid>
+  </revision>
 </revisionlist>
