@@ -980,4 +980,19 @@
   * https://raw.githubusercontent.com/MusicPlayerDaemon/MPD/v0.24.19/NEWS</comment>
     <requestid>1397475</requestid>
   </revision>
+  <revision rev="67" vrev="1">
+    <srcmd5>17c0ee12c9a7c90bd2e3ba511279eb93</srcmd5>
+    <version>0.25.2</version>
+    <time>1797346517</time>
+    <user>anag_factory</user>
+    <comment>- Moved /etc/mpd.conf to /usr/etc/mpd.conf (copy to ~/.config/mpd/mpd.conf).
+- Deleted systemd system (alsa) and user mpd, only systemd user (pipewire) now.
+- It works with systemd user via Pulse output without any configuration.
+- Updated to 0.25.2
+  * Changed mpd-conf.patch and mpd-sndfile.patch.
+  * Deleted mpd-user.conf and mpd.tmpfiles.d.
+  * Used libupnp instead of libnpupnp.
+  * https://raw.githubusercontent.com/MusicPlayerDaemon/MPD/v0.25.2/NEWS</comment>
+    <requestid>1405885</requestid>
+  </revision>
 </revisionlist>

@@ -1,17 +1,9 @@
-From: Luigi Baldoni <aloisio@gmx.com>
-Date: 2018-11-09 21:10:34 +0100
-Subject: avoid clash wrt sndfile.h
-
-sndfile.h is present both in /usr/include and /usr/include/libmodplug
-This hack hardcodes the path of the first one.
-
-Index: mpd-0.21.1/src/decoder/plugins/SndfileDecoderPlugin.cxx
-===================================================================
---- mpd-0.21.1.orig/src/decoder/plugins/SndfileDecoderPlugin.cxx
-+++ mpd-0.21.1/src/decoder/plugins/SndfileDecoderPlugin.cxx
-@@ -29,7 +29,7 @@
- 
+diff -Pdpru mpd-0.25.2.orig/src/decoder/plugins/SndfileDecoderPlugin.cxx mpd-0.25.2/src/decoder/plugins/SndfileDecoderPlugin.cxx
+--- mpd-0.25.2.orig/src/decoder/plugins/SndfileDecoderPlugin.cxx	2026-12-10 18:52:13.000000000 +0300
++++ mpd-0.25.2/src/decoder/plugins/SndfileDecoderPlugin.cxx	2026-12-13 11:22:31.946179931 +0300
+@@ -14,7 +14,7 @@
  #include <exception>
+ #include <utility> // for std::unreachable()
  
 -#include <sndfile.h>
 +#include "/usr/include/sndfile.h"
