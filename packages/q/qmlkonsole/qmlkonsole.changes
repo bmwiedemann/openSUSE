@@ -1,4 +1,43 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:58 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:54 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- No code change since 26.11.80
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:36 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:38 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * Change default scrollback to 10000 lines
+  * Add scrollback option to specify # of lines to hold in history (kde#502888)
+  * Add support for CLI args with -e flag (kde#500356)
+  * Simplify tabs view by switching away from SwipeView
+  * Properly implement setting background opacity
+  * Adapt screen reflow logic from Konsole during resize
+  * Implement inertial scrolling for touch in terminal view
+  * Fix tabs strip design
+  * Turn off popHiddenPages
+  * Set default color scheme to Breeze
+  * Search external directories for custom color schemes (kde#517478)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:49 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
