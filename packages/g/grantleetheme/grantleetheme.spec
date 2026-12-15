@@ -18,11 +18,13 @@
 
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
-%define ktextaddons_version 2.0.2
-
+#
+%define kpim6_soversion 6_9
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           grantleetheme
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Grantlee theme support
 License:        GPL-2.0-only
@@ -46,18 +48,18 @@ BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
 %description
 the grantleetheme library adds Grantlee theme support for PIM applications.
 
-%package -n libKPim6GrantleeTheme6
+%package -n libKPim6GrantleeTheme%{kpim6_soversion}
 Summary:        GrantleeTheme library for KDE PIM applications
 License:        LGPL-2.1-or-later
 Requires:       grantleetheme >= %{version}
 
-%description -n libKPim6GrantleeTheme6
+%description -n libKPim6GrantleeTheme%{kpim6_soversion}
 The GrantleeTheme library
 
 %package devel
 Summary:        Development package for grantleetheme
 License:        LGPL-2.1-or-later
-Requires:       libKPim6GrantleeTheme6 = %{version}
+Requires:       libKPim6GrantleeTheme%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6TextTemplate) >= %{ktextaddons_version}
 
 %description devel
@@ -78,14 +80,14 @@ The development package for the grantleetheme library
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6GrantleeTheme6
+%ldconfig_scriptlets -n libKPim6GrantleeTheme%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/grantleetheme.categories
 %{_kf6_debugdir}/grantleetheme.renamecategories
 %{_kf6_plugindir}/kf6/ktexttemplate/kde_grantlee_plugin.so
 
-%files -n libKPim6GrantleeTheme6
+%files -n libKPim6GrantleeTheme%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6GrantleeTheme.so.*
 
