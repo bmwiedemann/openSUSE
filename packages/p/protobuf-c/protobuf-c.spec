@@ -27,6 +27,7 @@ License:        BSD-3-Clause
 Group:          Development/Tools/Other
 URL:            https://github.com/protobuf-c/protobuf-c
 Source:         https://github.com/protobuf-c/protobuf-c/releases/download/v%version/%name-%version.tar.gz
+Source1:        protobuf-c-tests.run
 Patch1:         0001-Fix-compilation-against-protobuf-v34.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -65,20 +66,64 @@ Obsoletes:      libprotobuf-c-devel <= %version-%release
 This package provides a code generator and runtime libraries to use Protocol
 Buffers from pure C (not C++).
 
+%package tests
+Summary:        Upstream testsuite for protobuf-c
+Requires:       libprotobuf-c%sover = %version-%release
+Requires:       coreutils
+Requires:       sed
+
+%description tests
+The upstream functional test programs for protobuf-c, built from the
+same sources. Run them against the installed library with
+%_libexecdir/protobuf-c-tests/run.
+
 %prep
 %autosetup -p1
 
 %build
 %{!?make_build:%define make_build make -O %{?_smp_mflags} V=1 VERBOSE=1}
 autoreconf -fvi
-%configure \
-    --enable-static=no
+%configure --disable-rpath --enable-static=no
 
 %make_build
+
+# Build the check_PROGRAMS without running the test suite. The tests
+# subpackage runs them against the installed library.
+%make_build check TESTS=
 
 %install
 %make_install
 rm %buildroot/%_libdir/*.la
+
+install -d "%buildroot/%_libexecdir/protobuf-c-tests/bin"
+for p in \
+	t/generated-code/test-generated-code \
+	t/generated-code2/test-generated-code2 \
+	t/generated-code3/test-generated-code3 \
+	t/version/version \
+	t/issue204/issue204 \
+	t/issue220/issue220 \
+	t/issue251/issue251 \
+	t/issue330/issue330 \
+	t/issue375/issue375 \
+	t/issue440/issue440 \
+	t/issue745/issue745 ; do
+	name=${p##*/}
+	src=
+	for cand in "$(dirname "$p")/.libs/$name" "$p" ; do
+		if [ -f "$cand" ] && head -c4 "$cand" | grep -q 'ELF' ; then
+			src=$cand
+			break
+		fi
+	done
+	[ -n "$src" ] || { echo "no ELF test binary for $p" >&2; exit 1; }
+	install -m755 "$src" "%buildroot/%_libexecdir/protobuf-c-tests/bin/$name"
+	strip --strip-unneeded "%buildroot/%_libexecdir/protobuf-c-tests/bin/$name"
+done
+install -D -m755 %SOURCE1 "%buildroot/%_libexecdir/protobuf-c-tests/run"
+sed -i 's|@LIBDIR@|%_libdir|g' "%buildroot/%_libexecdir/protobuf-c-tests/run"
+grep -q '@LIBDIR@' "%buildroot/%_libexecdir/protobuf-c-tests/run" && \
+	{ echo "@LIBDIR@ placeholder left in runner" >&2; exit 1; } || :
 
 %check
 make check
@@ -101,5 +146,12 @@ make check
 %_bindir/protoc-gen-c
 %_libdir/libprotobuf-c.so
 %_libdir/pkgconfig/libprotobuf-c.pc
+
+%files tests
+%license LICENSE
+%dir %_libexecdir/protobuf-c-tests
+%dir %_libexecdir/protobuf-c-tests/bin
+%_libexecdir/protobuf-c-tests/run
+%_libexecdir/protobuf-c-tests/bin/*
 
 %changelog

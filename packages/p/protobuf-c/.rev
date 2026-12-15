@@ -263,4 +263,14 @@
     <comment>- Add 0001-Fix-compilation-against-protobuf-v34.patch</comment>
     <requestid>1345051</requestid>
   </revision>
+  <revision rev="34" vrev="3">
+    <srcmd5>7109e4a563da23b5fbf31c1725d7aa64</srcmd5>
+    <version>1.5.2</version>
+    <time>1797345857</time>
+    <user>anag_factory</user>
+    <comment>- Add the protobuf-c-tests subpackage with the upstream test
+  programs. Run /usr/libexec/protobuf-c-tests/run to test the
+  installed library.</comment>
+    <requestid>1405727</requestid>
+  </revision>
 </revisionlist>

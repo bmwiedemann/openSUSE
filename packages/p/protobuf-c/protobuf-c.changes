@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 22:57:58 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the protobuf-c-tests subpackage with the upstream test
+  programs. Run /usr/libexec/protobuf-c-tests/run to test the
+  installed library.
+
+-------------------------------------------------------------------
 Tue Apr  7 17:29:06 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Add 0001-Fix-compilation-against-protobuf-v34.patch
