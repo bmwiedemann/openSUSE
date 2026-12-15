@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kgoldrunner
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Action & Puzzle Solving Game
 License:        GPL-2.0-or-later
