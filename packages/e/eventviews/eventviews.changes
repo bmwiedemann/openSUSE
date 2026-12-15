@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:41 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:43:45 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Fix build - KFormat::formatDateTime wasn't introduced until KF6 6.32
+- Drop 0001-Fix-build-KFormat-formatDateTime-wasn-t-introduced-u.patch
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:14 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:10:59 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Skip occurrences that ended before the visible dates (kde#528231)
+- Add 0001-Fix-build-KFormat-formatDateTime-wasn-t-introduced-u.patch
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:12 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

@@ -16,13 +16,15 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           eventviews
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Eventviews Library
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -48,9 +50,9 @@ BuildRequires:  cmake(KGantt6) >= 3.0.0
 BuildRequires:  cmake(KPim6Akonadi) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiCalendar) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6CalendarSupport) >= %{kpim6_version}
-BuildRequires:  cmake(KPim6CalendarUtils) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6Libkdepim) >= %{kpim6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
+Obsoletes:      libKPim6EventViews6-lang <= %{version}
 # It can only build on the same platforms as Qt Webengine
 ExclusiveArch:  x86_64 %{x86_64} aarch64 riscv64
 
@@ -58,33 +60,31 @@ ExclusiveArch:  x86_64 %{x86_64} aarch64 riscv64
 This internal library implements a GUI framework for viewing various
 calendar events in agenda, list, month view or timeline fashion.
 
-%package -n libKPim6EventViews6
+%package -n libKPim6EventViews%{kpim6_soversion}
 Summary:        Eventviews Library
 License:        LGPL-2.1-or-later
 Requires:       eventviews >= %{version}
-Obsoletes:      eventviews-lang <= 23.04.0
 Obsoletes:      libKF5EventViews5 < %{version}
 Obsoletes:      libKPim5EventViews5 < %{version}
 Obsoletes:      libKPim5EventViews5-lang < %{version}
 
-%description -n libKPim6EventViews6
+%description -n libKPim6EventViews%{kpim6_soversion}
 This internal library implements a GUI framework for viewing various
 calendar events in agenda, list, month view or timeline fashion.
 
 %package devel
 Summary:        Library for messages
 License:        LGPL-2.1-or-later
-Requires:       libKPim6EventViews6 = %{version}
+Requires:       libKPim6EventViews%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6CalendarCore) >= %{kf6_version}
 Requires:       cmake(KPim6Akonadi) >= %{kpim6_version}
 Requires:       cmake(KPim6AkonadiCalendar) >= %{kpim6_version}
 Requires:       cmake(KPim6CalendarSupport) >= %{kpim6_version}
-Requires:       cmake(KPim6CalendarUtils) >= %{kpim6_version}
 
 %description devel
 The development package for the eventviews libraries
 
-%lang_package -n libKPim6EventViews6
+%lang_package
 
 %prep
 %autosetup -p1
@@ -97,15 +97,15 @@ The development package for the eventviews libraries
 %install
 %kf6_install
 
-%find_lang libKPim6EventViews6 --all-name
+%find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6EventViews6
+%ldconfig_scriptlets -n libKPim6EventViews%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/eventviews.categories
 %{_kf6_debugdir}/eventviews.renamecategories
 
-%files -n libKPim6EventViews6
+%files -n libKPim6EventViews%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6EventViews.so.*
 
@@ -114,6 +114,6 @@ The development package for the eventviews libraries
 %{_kf6_cmakedir}/KPim6EventViews/
 %{_kf6_libdir}/libKPim6EventViews.so
 
-%files -n libKPim6EventViews6-lang -f libKPim6EventViews6.lang
+%files lang -f %{name}.lang
 
 %changelog
