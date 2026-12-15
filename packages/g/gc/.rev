@@ -318,4 +318,12 @@ libatomic-ops-devel package should be removed after this SR is accepted</comment
     <comment>- Update to release 8.2.12</comment>
     <requestid>1341131</requestid>
   </revision>
+  <revision rev="43" vrev="2">
+    <srcmd5>f1d4fb2fe7bfe8365017df4131beb4c8</srcmd5>
+    <version>8.2.12</version>
+    <time>1797346048</time>
+    <user>anag_factory</user>
+    <comment>- Add the gc-tests subpackage with the upstream test programs.</comment>
+    <requestid>1405717</requestid>
+  </revision>
 </revisionlist>

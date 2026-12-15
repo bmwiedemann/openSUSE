@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 11 02:09:10 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the gc-tests subpackage with the upstream test programs.
+  Run /usr/libexec/gc-tests/run to test the installed libraries.
+
+-------------------------------------------------------------------
 Thu Feb  5 23:16:20 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 8.2.12

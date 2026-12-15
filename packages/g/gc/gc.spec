@@ -26,6 +26,7 @@ URL:            http://www.hboehm.info/gc/
 
 #Git-Clone:	https://github.com/bdwgc/bdwgc
 Source:         https://github.com/bdwgc/bdwgc/releases/download/v%version/%name-%version.tar.gz
+Source1:        gc-tests-run.sh
 BuildRequires:  autoconf >= 2.64
 BuildRequires:  c++_compiler
 BuildRequires:  libtool
@@ -59,7 +60,7 @@ be otherwise accessed.
 %package devel
 Summary:        A garbage collector for C and C++
 Group:          Development/Libraries/C and C++
-Provides:       gc:/usr/include/gc/gc.h
+Provides:       gc:%_includedir/gc/gc.h
 Requires:       glibc-devel
 Requires:       libatomic_ops-devel
 Requires:       libgc1 = %version
@@ -72,13 +73,23 @@ deallocating memory that is no longer useful. The collector
 automatically recycles memory when it determines that it can no longer
 be otherwise accessed.
 
+%package tests
+Summary:        Upstream testsuite for gc
+Requires:       libgc1 = %version-%release
+Requires:       coreutils
+
+%description tests
+The upstream test programs for the Boehm-Demers-Weiser conservative
+garbage collector. Run %_libexecdir/gc-tests/run to test the installed
+libraries.
+
 %prep
 %autosetup -p0
 
 %build
 autoreconf -fi
 
-# see bugzilla.redhat.com/689877
+# see https://bugzilla.redhat.com/689877
 export CPPFLAGS="-DUSE_GET_STACKBASE_FOR_MAIN"
 %configure --disable-static --docdir="%_docdir/%name" --with-gnu-ld \
 	--enable-cplusplus --enable-large-config --enable-threads=posix \
@@ -87,12 +98,55 @@ export CPPFLAGS="-DUSE_GET_STACKBASE_FOR_MAIN"
 
 %make_build
 
+# Build the upstream check programs for the -tests subpackage. No test
+# runs here; the full upstream suite still runs below.
+#
+%make_build check TESTS= CFLAGS="%optflags -g0" CXXFLAGS="%optflags -g0"
+
 %install
 %make_install
 rm -Rf "%buildroot/%_datadir/gc" "%buildroot/%_libdir"/*.la
 for i in README.Mac README.OS2 README.win32; do
 	rm -f "%buildroot/%_docdir/%name/$i"
 done
+
+# The upstream TESTS variable is the authoritative list: a new upstream
+# test is shipped automatically, and a registered test that was not
+# built fails the build instead of silently dropping out.
+#
+tests=$(make -s --no-print-directory \
+	--eval='print-gc-tests: ; @echo $(TESTS)' print-gc-tests) || exit 1
+[ -n "$tests" ] || { echo "gc: upstream TESTS is empty" >&2; exit 1; }
+#
+# staticrootstest is registered but not shipped: upstream builds its two
+# helper libraries as check_LTLIBRARIES with -rpath /nowhere, so they
+# carry a build-tree RUNPATH and no install rule. Shipping them would
+# change the helper linkage; the test still runs in %%check.
+#
+skip_tests="staticrootstest"
+ship_tests=""
+for i in $tests; do
+	case " $skip_tests " in *" $i "*) continue ;; esac
+	ship_tests="$ship_tests $i"
+done
+[ -n "$ship_tests" ] || { echo "gc: no tests left to ship" >&2; exit 1; }
+
+install -d "%buildroot/%_libexecdir/gc-tests/bin"
+for i in $ship_tests; do
+	if [ ! -x ".libs/$i" ]; then
+		echo "gc: .libs/$i was not built" >&2
+		exit 1
+	fi
+	install -m 0755 ".libs/$i" "%buildroot/%_libexecdir/gc-tests/bin/$i"
+	strip --strip-unneeded "%buildroot/%_libexecdir/gc-tests/bin/$i"
+done
+for i in $ship_tests; do
+	echo "$i"
+done > "%buildroot/%_libexecdir/gc-tests/tests.list"
+install -D -m 0755 "%SOURCE1" "%buildroot/%_libexecdir/gc-tests/run"
+runfile="%buildroot/%_libexecdir/gc-tests/run"
+grep -q '@LIBDIR@' "$runfile" || { echo "gc: @LIBDIR@ not in $runfile" >&2; exit 1; }
+sed -i 's|@LIBDIR@|%_libdir|g' "$runfile"
 
 %check
 %if !0%{?qemu_user_space_build}
@@ -112,5 +166,12 @@ done
 %_libdir/pkgconfig/*.pc
 %_mandir/man3/gc.3*
 %_includedir/gc*
+
+%files tests
+%dir %_libexecdir/gc-tests
+%dir %_libexecdir/gc-tests/bin
+%_libexecdir/gc-tests/run
+%_libexecdir/gc-tests/tests.list
+%_libexecdir/gc-tests/bin/*
 
 %changelog
