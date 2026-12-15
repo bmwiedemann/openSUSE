@@ -1389,4 +1389,15 @@ fix source validator errors (date: invalid date ‘ Tue Nov 26 11:10:35 UTC 2019
 * kubernetes (versionminus2) - 1.35.11</comment>
     <requestid>1400808</requestid>
   </revision>
+  <revision rev="136" vrev="76">
+    <srcmd5>6b39cfd4e4c454b6787e2650e6f6a055</srcmd5>
+    <version>unknown</version>
+    <time>1797346683</time>
+    <user>anag_factory</user>
+    <comment>Bump meta package versions:
+* kubernetes (version) - 1.37.4
+* kubernetes (versionminus1) - 1.36.8
+* kubernetes (versionminus2) - 1.35.12</comment>
+    <requestid>1406167</requestid>
+  </revision>
 </revisionlist>
