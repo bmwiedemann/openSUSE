@@ -1,0 +1,215 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir='@BINDIR@'
+data="$here/data"
+hb="$here/bin"
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+cd "$work" || exit 1
+mkdir -p logs
+
+pass=0
+fail=0
+skip=0
+
+# Native byte order, probed without arch tables: od -tu2 interprets the
+# two bytes 01 00 in the host's order, so it reads 1 on little-endian and
+# 256 on big-endian.
+endian_probe=$(printf '\001\000' | od -An -tu2 | tr -d ' ')
+big_endian=no
+[ "$endian_probe" = 1 ] || big_endian=yes
+
+show_log() {
+    while IFS= read -r line; do
+        printf '    %s\n' "$line"
+    done <"$1"
+}
+
+record() {
+    name=$1
+    shift
+    lf="logs/p${pass}-f${fail}-s${skip}.log"
+    if timeout 120 "$@" >"$lf" 2>&1; then
+        pass=$((pass + 1))
+        printf 'ok   %s\n' "$name"
+    else
+        rc=$?
+        fail=$((fail + 1))
+        printf 'FAIL %s (exit status %d)\n' "$name" "$rc"
+        show_log "$lf"
+    fi
+}
+
+# Only read_header_bounds reports an over-read check by exiting 77 when it
+# is not built with AddressSanitizer or run under valgrind. Turn 77 into a
+# skip for that test alone; a 77 from any other test is a failure.
+record_asan_required() {
+    name=$1
+    shift
+    lf="logs/p${pass}-f${fail}-s${skip}.log"
+    if timeout 120 "$@" >"$lf" 2>&1; then
+        pass=$((pass + 1))
+        printf 'ok   %s\n' "$name"
+    else
+        rc=$?
+        if [ "$rc" -eq 77 ]; then
+            skip=$((skip + 1))
+            printf 'skip %s (exit status 77: requires AddressSanitizer or valgrind)\n' "$name"
+        else
+            fail=$((fail + 1))
+            printf 'FAIL %s (exit status %d)\n' "$name" "$rc"
+            show_log "$lf"
+        fi
+    fi
+}
+
+# Upstream registers the compress/decompress and exit-code tests only when
+# the build machine is not big-endian (test/meson.build:289-545), because
+# zstd output is not byte-identical on big-endian hosts. Mirror that guard:
+# on a big-endian host, skip those tests by name instead of running them
+# with little-endian expectations.
+record_or_skip_be() {
+    name=$1
+    if [ "$big_endian" = yes ]; then
+        skip=$((skip + 1))
+        printf 'skip %s (upstream runs this test only on non-big-endian hosts)\n' "$name"
+        return 0
+    fi
+    record "$@"
+}
+
+record_expected_fail() {
+    name=$1
+    shift
+    lf="logs/p${pass}-f${fail}-s${skip}.log"
+    if timeout 120 "$@" >"$lf" 2>&1; then
+        fail=$((fail + 1))
+        printf 'FAIL %s (expected a non-zero exit)\n' "$name"
+        show_log "$lf"
+    else
+        pass=$((pass + 1))
+        printf 'ok   %s (failed as expected)\n' "$name"
+    fi
+}
+
+ver_le() {
+    printf '%s\n%s\n' "$1" "$2" | sort -V -C
+}
+
+zstd_version=$(rpm -q --qf '%{VERSION}\n' --whatprovides 'libzstd.so.1()(64bit)' 2>/dev/null | head -n 1)
+if [ -z "$zstd_version" ]; then
+    zstd_version=$(rpm -q --qf '%{VERSION}\n' libzstd1 2>/dev/null | head -n 1)
+fi
+if [ -z "$zstd_version" ]; then
+    printf 'unable to determine the installed libzstd version\n' >&2
+    exit 1
+fi
+
+sha_auto_nodict=7412757c744bcb17a112fedcbec6914d307bc4d2ab5936a2b6908a64a5c8c0ec
+sha_auto_dict=25669f40abd98cc6a010173ad9891960ef56f12fad2ba95acb642ca11a98e96f
+sha_manual_nodict=f9057c70daf878ec93b86156ccabb4ce4549d409fe0446b4f88a0f88f916956b
+sha_manual_dict=ec068277d5277b2c7c3c45e25f5b23a0e7ef56fd4c0463db28255642850379ab
+
+if ver_le "$zstd_version" 1.5.3; then
+    sha_auto_nodict=ac9d431f1f568d8921257fa17929c320f0cdcbff450d9f3c38c78c4f410ee788
+    sha_auto_dict=35549b28b01c0a43d7389d4c40d5b750c73fb6c0c6701355ef709ef4a37df389
+    sha_manual_nodict=2580f66412adce1ed8d92abc09b0f64eb155155f61e21a8269a2c4a338857e51
+    sha_manual_dict=863dc2bda721a32c26485eeb2223d5dabcf9ac517ecba8c7991fa0120d04c937
+fi
+if ver_le "$zstd_version" 1.5.0; then
+    sha_auto_nodict=4f07f865bb15624cf854aa369e14a3538ad9e9bf98e233036d37d2568e60b7cc
+    sha_auto_dict=11d08d01c7877d51b84a0f97ebf651ca3304de10cdf207223df2dbc3295fa532
+    sha_manual_nodict=db42e903a2cf3b859835298272ff45bff6d2435d32fe7fda2bfe2815ab161994
+    sha_manual_dict=ee8df850bc4797e6696b966a74a459129b0f6d23dfb720d1cc8cba6f2b209dd2
+fi
+if ver_le "$zstd_version" 1.4.10; then
+    sha_auto_nodict=c8c14ae369c341753e634b94fe1d071d3551f2b69469c2196e6dc657d613b975
+fi
+if ver_le "$zstd_version" 1.4.9; then
+    sha_auto_nodict=eff3098803ba80f0c446d49f48188f89167d7f29cdc8a98c19f0ecfb4e2ee3c9
+    sha_auto_dict=b86795ca14eb04b382d1c7f94501aa5d1a2ddb05a5351c0235d00edb954e9b66
+    sha_manual_nodict=c46929367cd3d05daaca3b44657726791b428fb2198f5e7e5367b5cc781307aa
+    sha_manual_dict=5fc2449aeb51f6a898529fa4d53b04de6df6a352826f819dc2b39b153ddaa788
+fi
+if ver_le "$zstd_version" 1.4.6; then
+    sha_auto_nodict=45e48c11fea129d2c434ffcec7d8fbc1720f30f33d438654cd117616121c218e
+    sha_auto_dict=b4805798547be62421944a87db3a90de455b4772c6013e685720b49336b8b17e
+    sha_manual_nodict=9472ddc74dbd96291077bbb8d793e605824be8dba45e3e94bbc54b7de21a37a1
+    sha_manual_dict=4e86b47410a3a5090c7d60040d24d8d390c31f16f96ea112c8f153888eaf8c6e
+fi
+if ver_le "$zstd_version" 1.3.5; then
+    sha_manual_nodict=6911b50cad5b6ed3ee89322338c559afdd0e72f614d3817b47ce370df52fd6b4
+    sha_manual_dict=62ee66fbf41a1f18617f400383eb38905050050f0f435a6e56df4a30d1bb694d
+fi
+if ver_le "$zstd_version" 1.3.4; then
+    sha_auto_nodict=1749c2551ef26f26a2c61919dac7a4c8801154cdfc0524ef21187cf0c263f8fe
+    sha_auto_dict=0fb0f2262c62714063e409117fcbd4c114b35e3abbfc90b042a41246b62ff789
+    sha_manual_nodict=ded0d04884b13ba23d00f9b11b2b5950f8b9670d742f67d4195707ed85e73048
+    sha_manual_dict=d5670c6ab81bdfa9b21eb21486a1cfa691a211fd83018914ea99ed9bdf509266
+fi
+if ver_le "$zstd_version" 1.3.3; then
+    sha_manual_nodict=437a0ec28def0c7f361402f6bb337cb963e6a3682bc742dd9e56171f6ece9881
+    sha_manual_dict=71e6e770545df9bae2560d683d876d25df5e7f697ad20f9535b907d76db09876
+fi
+
+printf 'Using installed libzstd %s\n' "$zstd_version"
+
+record 'create and validate empty zchunk file' "$hb/empty"
+cp "$hb/empty" "$work/empty"
+
+record 'rejects malicious multipart responses' "$hb/multipart"
+record 'rejects out-of-range values when reading' "$hb/read_limits" "$data/LICENSE.nodict.fodt.zck"
+record_asan_required 'rejects truncated preface without over-reading' "$hb/read_header_bounds"
+
+record 'check version info in zck' "$bindir/zck" -V
+record 'check version info in unzck' "$bindir/unzck" -V
+record 'check version info in zckdl' "$bindir/zckdl" -V
+record 'check version info in zck_read_header' "$bindir/zck_read_header" -V
+record 'check version info in zck_delta_size' "$bindir/zck_delta_size" -V
+
+record 'check opening file with optional flags' "$hb/optelems" "$data/empty.optelems.zck"
+record 'checksum with non-hex character' "$hb/invalid_input_checksum" "$data/empty.optelems.zck"
+record 'read single chunk' "$hb/read_single_chunk" "$data/LICENSE.dict.fodt.zck"
+record 'read single compressed chunk' "$hb/read_single_comp_chunk" "$data/LICENSE.dict.fodt.zck"
+
+record 'check verbosity in unzck' "$bindir/unzck" -vvvvv empty.zck
+record 'check verbosity in zck' "$bindir/zck" -vvvvv empty
+record_expected_fail 'check verbosity in zckdl' "$bindir/zckdl" -vvvvv file:///empty
+record 'check verbosity in zck_read_header' "$bindir/zck_read_header" -vvvvvfc empty.zck
+record 'check verbosity in zck_delta_size' "$bindir/zck_delta_size" -vvvvv empty.zck empty.zck
+
+record 'copy chunks from source' "$hb/copy_chunks" "$data/LICENSE.header.new.nodict.fodt.zck" "$data/LICENSE.nodict.fodt.zck"
+
+record 'decompress previously generated auto-chunked file - nocomp' "$hb/shacheck" "$bindir/unzck" LICENSE.nocomp.fodt 394ed6c2fc4ac47e5ee111a46f2a35b8010a56c7747748216f52105e868d5a3e "$data/LICENSE.nocomp.fodt.zck"
+record 'decompress previously generated auto-chunked file - no dict' "$hb/shacheck" "$bindir/unzck" LICENSE.nodict.fodt 394ed6c2fc4ac47e5ee111a46f2a35b8010a56c7747748216f52105e868d5a3e "$data/LICENSE.nodict.fodt.zck"
+record 'decompress previously generated auto-chunked file - dict' "$hb/shacheck" "$bindir/unzck" LICENSE.dict.fodt 394ed6c2fc4ac47e5ee111a46f2a35b8010a56c7747748216f52105e868d5a3e "$data/LICENSE.dict.fodt.zck"
+record 'decompress previously generated manual file - no dict' "$hb/shacheck" "$bindir/unzck" LICENSE.manual.nodict.fodt 394ed6c2fc4ac47e5ee111a46f2a35b8010a56c7747748216f52105e868d5a3e "$data/LICENSE.manual.nodict.fodt.zck"
+record 'decompress previously generated manual file - dict' "$hb/shacheck" "$bindir/unzck" LICENSE.manual.dict.fodt 394ed6c2fc4ac47e5ee111a46f2a35b8010a56c7747748216f52105e868d5a3e "$data/LICENSE.manual.dict.fodt.zck"
+record 'decompress dict from previously generated auto-chunked file' "$hb/shacheck" "$bindir/unzck" LICENSE.dict.fodt.zdict b20064d89c3beb8605d99c994ff45304f308abd840c0981475dd2faca6ec854b --dict "$data/LICENSE.dict.fodt.zck"
+
+record_or_skip_be 'compress auto-chunked file - no dict' "$hb/shacheck" "$bindir/zck" LICENSE.nodict.fodt.zck "$sha_auto_nodict" -o LICENSE.nodict.fodt.zck "$data/LICENSE.fodt"
+record_or_skip_be 'decompress auto-chunked file - no dict' "$hb/shacheck" "$bindir/unzck" LICENSE.nodict.fodt 394ed6c2fc4ac47e5ee111a46f2a35b8010a56c7747748216f52105e868d5a3e LICENSE.nodict.fodt.zck
+
+record_or_skip_be 'compress auto-chunked file - dict' "$hb/shacheck" "$bindir/zck" LICENSE.dict.fodt.zck "$sha_auto_dict" -D "$data/LICENSE.dict" -o LICENSE.dict.fodt.zck "$data/LICENSE.fodt"
+record_or_skip_be 'decompress auto-chunked file - dict' "$hb/shacheck" "$bindir/unzck" LICENSE.dict.fodt 394ed6c2fc4ac47e5ee111a46f2a35b8010a56c7747748216f52105e868d5a3e LICENSE.dict.fodt.zck
+
+record_or_skip_be 'compress manual file - no dict' "$hb/shacheck" "$bindir/zck" LICENSE.manual.nodict.fodt.zck "$sha_manual_nodict" -m -s '<text:' -o LICENSE.manual.nodict.fodt.zck "$data/LICENSE.fodt"
+record_or_skip_be 'decompress manual file - no dict' "$hb/shacheck" "$bindir/unzck" LICENSE.manual.nodict.fodt 394ed6c2fc4ac47e5ee111a46f2a35b8010a56c7747748216f52105e868d5a3e LICENSE.manual.nodict.fodt.zck
+
+record_or_skip_be 'compress manual file - dict' "$hb/shacheck" "$bindir/zck" LICENSE.manual.dict.fodt.zck "$sha_manual_dict" -D "$data/LICENSE.dict" -m -s '<text:' -o LICENSE.manual.dict.fodt.zck "$data/LICENSE.fodt"
+record_or_skip_be 'decompress manual file - dict' "$hb/shacheck" "$bindir/unzck" LICENSE.manual.dict.fodt 394ed6c2fc4ac47e5ee111a46f2a35b8010a56c7747748216f52105e868d5a3e LICENSE.manual.dict.fodt.zck
+
+record_or_skip_be 'handles integer overflow in header' "$hb/exitcodecheck" "$bindir/zck_read_header" 1 -v "$data/integer_overflow_header.zck"
+: > "$work/zerolen.zck"
+record_or_skip_be 'handles empty file' "$hb/exitcodecheck" "$bindir/unzck" 1 -v "$work/zerolen.zck"
+record_or_skip_be "handles compressed int that's too large - variant 1" "$hb/exitcodecheck" "$bindir/unzck" 1 -v "$data/compressed_int_too_large1.zck"
+record_or_skip_be "handles compressed int that's too large - variant 2" "$hb/exitcodecheck" "$bindir/unzck" 1 -v "$data/compressed_int_too_large2.zck"
+record_or_skip_be "handles compressed int that's too large - variant 3" "$hb/exitcodecheck" "$bindir/unzck" 1 -v "$data/compressed_int_too_large3.zck"
+record_or_skip_be "handles compressed int that's too large - variant 4" "$hb/exitcodecheck" "$bindir/unzck" 1 -v "$data/compressed_int_too_large4.zck"
+record_or_skip_be "handles compressed int that's too large - variant 5" "$hb/exitcodecheck" "$bindir/unzck" 1 -v "$data/compressed_int_too_large5.zck"
+
+printf 'SUMMARY: pass=%d fail=%d skip=%d\n' "$pass" "$fail" "$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

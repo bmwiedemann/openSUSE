@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 10 19:36:03 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the zchunk-tests subpackage with the upstream test suite.
+  Run /usr/libexec/zchunk-tests/run to test the installed tools.
+
+-------------------------------------------------------------------
 Mon Nov 16 08:10:56 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.5.5:
