@@ -1,7 +1,12 @@
 -------------------------------------------------------------------
+Mon Dec 14 09:55:11 UTC 2026 - Noel Power <noel.power@suse.com>
+
+- Fix samba version in changes log.
+
+-------------------------------------------------------------------
 Thu Dec 10 14:52:54 UTC 2026 - Noel Power <nopower@suse.com>
 
-- Update to 4.24.3
+- Update to 4.25.3
   * CVE-2026-120378: samba: winbindd SID Domain Index UINT32_MAX
     Out-of-Bounds Read; (bnc#1293999); (bso#16173).
   * CVE-2026-126983 SMB3_11 AES-128-GMAC signing reuses nonces on

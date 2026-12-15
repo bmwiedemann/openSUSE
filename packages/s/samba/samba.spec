@@ -170,7 +170,7 @@ BuildRequires:  liburing-devel
 %endif
 BuildRequires:  sysuser-tools
 
-Version:        4.25.3+git.483.3d40ae95f1
+Version:        4.25.3+git.485.7d3cffe8e1
 Release:        0
 URL:            https://www.samba.org/
 Obsoletes:      samba-32bit < %{version}
