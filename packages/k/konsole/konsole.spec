@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           konsole
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE Terminal
 License:        GPL-2.0-or-later
@@ -142,6 +142,7 @@ install -D -m 0644 %{SOURCE26} %{buildroot}%{_kf6_iconsdir}/hicolor/128x128/apps
 %{_kf6_appstreamdir}/org.kde.konsole.appdata.xml
 %{_kf6_bindir}/konsole
 %{_kf6_bindir}/konsoleprofile
+%{_kf6_configkcfgdir}/konsole.kcfg
 %{_kf6_iconsdir}/hicolor/*/apps/utilities-terminal_su.png
 %dir %{_kf6_plugindir}/konsoleplugins
 %{_kf6_plugindir}/konsoleplugins/konsole_quickcommandsplugin.so
