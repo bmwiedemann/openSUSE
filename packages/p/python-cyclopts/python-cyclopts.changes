@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Tue Dec 15 00:27:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 5.7.6 (PyPI release 2026-12-13):
+  * Running a script via "cyclopts run" (also tree,
+    generate-docs and dynamic completion) can import a module
+    sitting next to the script, like "python script.py" can,
+    so lazy commands like app.command("helper:cmd") no longer
+    raise ModuleNotFoundError
+  * An int parameter accepts scientific notation without
+    a decimal point (e.g. --steps 1e6), as 1.0e6 already was
+  * A bool inside a fixed-length tuple (e.g. tuple[bool, int]),
+    or a required bool field of a dataclass/NamedTuple used
+    positionally or in a list, is read as one value instead
+    of failing to parse
+  * A fixed-length tuple (e.g. tuple[int, int]) no longer
+    offers an --empty-* flag, a value that type can never
+    hold; variable-length tuples keep it and an explicit
+    negative=/negative_alias= is still honored
+  * StdioPath.read_text(newline=...) honors newline for regular
+    files on Python < 3.13 instead of silently ignoring it
+
+-------------------------------------------------------------------
 Sat Dec 12 23:24:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 5.7.5 (PyPI release 2026-12-11):
