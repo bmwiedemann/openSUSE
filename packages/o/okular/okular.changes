@@ -1,4 +1,51 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:54 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:50 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- No code change since 26.11.80
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:31 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:32 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * use the current url for open containing folder (kde#510562)
+  * Fix stale export menu items on file reload (kde#526370)
+  * Show previews for internal page links (kde#128434)
+  * markdown: Skip leading UTF-8 BOM before parsing (kde#504083)
+  * Dont count readonly text fields towards 'forms' (kde#484701)
+  * Fix cursor behavior in PageView's Browse mode (kde#517754)
+  * Play plain video RichMedia annotations (kde#436710)
+  * Wrap some qcombobox text in settings (kde#528256)
+  * When using "Export As", Okular was not providing a default proposed file name. (kde#511263)
+  * Javascript popup menu: ignore unnamed entries (kde#519016)
+  * Provide a default file name for "Export As" menu action (kde#511263)
+  * Fix signature panel crash on document refresh (kde#525809)
+  * Fix crash on broken dvi files (kde#524551)
+  * Fix dangling form field page pointers after saving (kde#477153)
+  * Markdown: uncapitalize document anchors to match internal links (kde#524442)
+  * Initialize m_pasteAnnotation (kde#524527)
+  * Backport a synctex security fix (kde#524168)
+  * Add F11 as an alternative fullscreen shortcut (kde#475640)
+  * Revert "Improve annotation window sizing and positioning" (kde#518663)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:43 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
