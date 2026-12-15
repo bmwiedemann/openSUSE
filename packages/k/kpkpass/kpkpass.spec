@@ -18,10 +18,12 @@
 
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
-
+#
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           kpkpass
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Library to parse Passbook files
 License:        LGPL-2.1-or-later
@@ -31,7 +33,7 @@ Source0:        https://download.kde.org/stable/release-service/%{version}/src/%
 Source1:        https://download.kde.org/stable/release-service/%{version}/src/%{name}-%{version}.tar.xz.sig
 Source2:        applications.keyring
 %endif
-BuildRequires:  kf6-extra-cmake-modules
+BuildRequires:  kf6-extra-cmake-modules >= %{kf6_version}
 BuildRequires:  shared-mime-info
 BuildRequires:  cmake(KF6Archive) >= %{kf6_version}
 BuildRequires:  cmake(Qt6Gui) >= %{qt6_version}
@@ -45,25 +47,25 @@ commonly used for hotel and flight reservations.
 %package imports
 Summary:        QtQuick support for kpkpass
 Requires:       kpkpass >= %{version}
-Requires:       libKPim6PkPass6 = %{version}
+Requires:       libKPim6PkPass%{kpim6_soversion} = %{version}
 
 %description imports
 kpkpass is a library to read and parse Apple Passbook files, such as the ones
 commonly used for hotel and flight reservations. This package provides QtQuick
 bindings for kpkpass, to use kpkpass in other QtQuick based applications.
 
-%package -n libKPim6PkPass6
+%package -n libKPim6PkPass%{kpim6_soversion}
 Summary:        Library to parse Passbook files
 Requires:       kpkpass >= %{version}
 
-%description -n libKPim6PkPass6
+%description -n libKPim6PkPass%{kpim6_soversion}
 kpkpass is a library to read and parse Apple Passbook files, such as the ones
 commonly used for hotel and flight reservations. This package contains the
 library itself.
 
 %package devel
 Summary:        Development files for kpkpass
-Requires:       libKPim6PkPass6 = %{version}
+Requires:       libKPim6PkPass%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6Archive) >= %{kf6_version}
 
 %description devel
@@ -81,12 +83,9 @@ to build programs that use the kpkpass library.
 %install
 %kf6_install
 
-%ldconfig_scriptlets -n libKPim6PkPass6
+%ldconfig_scriptlets -n libKPim6PkPass%{kpim6_soversion}
 
 %files
-%if %{pkg_vcmp shared-mime-info < 2.2}
-%{_datadir}/mime/packages/application-vnd-apple-pkpass.xml
-%endif
 %if %{pkg_vcmp shared-mime-info < 2.5}
 %{_datadir}/mime/packages/application-vnd-apple-pkpasses.xml
 %endif
@@ -97,7 +96,7 @@ to build programs that use the kpkpass library.
 %dir %{_kf6_qmldir}/org/kde
 %{_kf6_qmldir}/org/kde/pkpass/
 
-%files -n libKPim6PkPass6
+%files -n libKPim6PkPass%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6PkPass.so.*
 
