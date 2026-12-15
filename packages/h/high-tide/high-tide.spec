@@ -18,7 +18,7 @@
 
 %define appid io.github.nokse22.high-tide
 Name:           high-tide
-Version:        1.16.0
+Version:        1.17.0
 Release:        0
 Summary:        Libadwaita client for the TIDAL music streaming service
 License:        GPL-3.0-or-later
@@ -39,6 +39,9 @@ BuildRequires:  python3-tidalapi >= 0.9.0
 # blueprint-compiler checks the UI files against these typelibs
 BuildRequires:  typelib(Adw) = 1
 BuildRequires:  typelib(Gtk) = 4.0
+# the test suite encodes and converts FLAC files
+BuildRequires:  gstreamer-plugins-base
+BuildRequires:  gstreamer-plugins-good
 # for the test suite, which imports the app modules
 BuildRequires:  typelib(Gst) = 1.0
 BuildRequires:  typelib(GstController) = 1.0

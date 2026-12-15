@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Tue Dec 15 07:49:39 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.17.0:
+  * Look up lyrics on LRCLIB when TIDAL has none (new setting,
+    off by default)
+  * Cast: fix playback starting when seeking while paused, send
+    songs above 96 kHz at 96 kHz, fix a closed player showing as
+    another app playing
+  * Cast/DLNA: fix staying on a device that stopped answering,
+    a device playing on after quitting, a song shown as playing
+    when the device couldn't play it, and leftover song files
+  * DLNA: fix volume for devices whose maximum is below 100
+  * Fix device search only going out on one network
+  * Fix the next song playing when resuming, and cached songs
+    sometimes skipping after a jump
+- Add BuildRequires on gstreamer-plugins-base and
+  gstreamer-plugins-good, needed by the new upstream tests
+
+-------------------------------------------------------------------
 Wed Dec  9 06:41:13 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Update to version 1.16.0:
