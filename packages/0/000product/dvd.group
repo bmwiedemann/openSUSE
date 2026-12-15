@@ -328,6 +328,13 @@
     <package name="dolphin-part-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="dos2unix" supportstatus="unsupported"/> <!-- reason: dvd:patterns-base-console -->
     <package name="dosfstools" supportstatus="unsupported"/> <!-- reason: dvd:grub2 -->
+    <package name="dovecot" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
+    <package name="dovecot24" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
+    <package name="dovecot24-backend-mysql" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
+    <package name="dovecot24-backend-pgsql" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
+    <package name="dovecot24-backend-sqlite" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
+    <package name="dovecot24-fts" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
+    <package name="dovecot24-fts-flatcurve" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
     <package name="dracut" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="dracut-pcr-signature" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
     <package name="drkonqi6" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
@@ -2485,7 +2492,7 @@
     <package name="libppd2" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="libppsdocument4_0-6" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="libppsview4_0-5" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
-    <package name="libpq5" supportstatus="unsupported"/> <!-- reason: dvd:postgresql -->
+    <package name="libpq5" supportstatus="unsupported"/> <!-- reason: dvd:patterns-server-mail_server -->
     <package name="libproc2-1" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="libprotobuf-c1" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="libprotobuf-lite36_2_0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
@@ -3975,6 +3982,7 @@
     <package name="tumbler-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
     <package name="tumbler-webp-thumbnailer" supportstatus="unsupported"/> <!-- reason: dvd:patterns-xfce-xfce -->
     <package name="tuned" supportstatus="unsupported"/> <!-- reason: dvd:patterns-base-console -->
+    <package name="tuned-bash-completion" supportstatus="unsupported"/> <!-- reason: dvd:patterns-base-console -->
     <package name="typelib-1_0-AccountsService-1_0" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="typelib-1_0-Adw-1" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
     <package name="typelib-1_0-Amtk-5" supportstatus="unsupported"/> <!-- reason: dvd:gedit -->

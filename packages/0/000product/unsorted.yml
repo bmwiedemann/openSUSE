@@ -3565,14 +3565,7 @@ unsorted:
   - dosemu 
   - dotconf-devel 
   - double-conversion-devel 
-  - dovecot 
-  - dovecot24 
-  - dovecot24-backend-mysql 
-  - dovecot24-backend-pgsql 
-  - dovecot24-backend-sqlite 
   - dovecot24-devel 
-  - dovecot24-fts 
-  - dovecot24-fts-flatcurve 
   - dovecot24-fts-solr 
   - doxx 
   - doxygen 
@@ -3799,6 +3792,7 @@ unsorted:
   - eksctl-bash-completion 
   - eksctl-fish-completion 
   - eksctl-zsh-completion 
+  - elektroid 
   - elemental-lifecycle-manager 
   - elemental3 
   - elemental3ctl 
@@ -4055,6 +4049,7 @@ unsorted:
   - execstack 
   - exempi-tools 
   - exif 
+  - exif-tests 
   - exiftool 
   - exim 
   - eximon 
@@ -6755,6 +6750,7 @@ unsorted:
   - git-town 
   - git-town-bash-completion 
   - git-town-fish-completion 
+  - git-town-nushell-completion 
   - git-town-zsh-completion 
   - git-weave 
   - git-who 
@@ -7550,6 +7546,7 @@ unsorted:
   - gpgme-devel 
   - gpgmepp-devel 
   - gphoto 
+  - gphoto-tests 
   - gphoto2-webcam 
   - gphotofs 
   - gpick 
@@ -8309,6 +8306,7 @@ unsorted:
   - hivex 
   - hivex-devel 
   - hivex-lang 
+  - hivex-tests 
   - hledger 
   - hledger-interest 
   - hledger-ui 
@@ -8519,6 +8517,7 @@ unsorted:
   - ibus-gtk-32bit 
   - ibus-gtk3-32bit 
   - ibus-hangul 
+  - ibus-hangul-tests 
   - ibus-input-pad 
   - ibus-kkc 
   - ibus-rime 
@@ -8539,6 +8538,7 @@ unsorted:
   - ibus-table-others 
   - ibus-table-rusle 
   - ibus-table-telex 
+  - ibus-table-tests 
   - ibus-table-thai 
   - ibus-table-translit-ua 
   - ibus-table-viqr 
@@ -11802,7 +11802,7 @@ unsorted:
   - libagdb-devel 
   - libagdb-tools 
   - libagdb1 
-  - libags8 
+  - libags9 
   - libaiff-devel 
   - libaiff2 
   - libaio-devel 
@@ -14417,6 +14417,7 @@ unsorted:
   - liblttng-ust1-32bit 
   - liblttoolbox3 
   - liblua5_4-5 
+  - liblua5_4-5-32bit 
   - liblua5_5-5-32bit 
   - libluabind0_9_1 
   - libluajit-5_1-2-32bit 
@@ -14637,15 +14638,15 @@ unsorted:
   - libmirage-vala 
   - libmirage12 
   - libmiral8 
-  - libmircommon13 
+  - libmircommon14 
   - libmircore3 
   - libmirevdev11 
   - libmirisdr-devel 
   - libmirisdr4 
-  - libmiroil10 
-  - libmirplatform35 
-  - libmirserver69 
-  - libmirserverplatform24 
+  - libmiroil11 
+  - libmirplatform37 
+  - libmirserver71 
+  - libmirserverplatform26 
   - libmirwayland7 
   - libmission-control-plugins0 
   - libmjpegutils-2_2-0-32bit 
@@ -15988,7 +15989,7 @@ unsorted:
   - librsb0 
   - librseq-devel 
   - librseq0 
-  - librssguard-5_3_0 
+  - librssguard-5_3_1 
   - librssguard-devel 
   - librsvg-2-2-32bit 
   - librsvg-devel 
@@ -18704,6 +18705,7 @@ unsorted:
   - mcp-server-snapper-testsuite 
   - mcp-server-suseconnect 
   - mcp-server-susedoc 
+  - mcp-server-susedoc-testdoc 
   - mcp-server-systemd 
   - mcp-server-systemd-gatekeeper 
   - mcp-server-systemd-test 
@@ -20690,6 +20692,7 @@ unsorted:
   - openbox-theme-matcha 
   - opencc 
   - opencc-devel 
+  - opencc-tests 
   - opencensus-cpp-source 
   - opencensus-proto-source 
   - opencl-cpp-headers 
@@ -23169,6 +23172,7 @@ unsorted:
   - pkTriggerCord 
   - pkcs11-helper-devel 
   - pkcs11-provider 
+  - pkgconf-tests 
   - pkgdiff 
   - planify 
   - planify-devel 
@@ -33604,6 +33608,7 @@ unsorted:
   - rhash 
   - rhash-devel 
   - rhash-lang 
+  - rhash-tests 
   - rhino 
   - rhino-demo 
   - rhino-engine 
@@ -34487,6 +34492,7 @@ unsorted:
   - scrot-bash-completion 
   - scrot-zsh-completion 
   - scrub 
+  - scrub-tests 
   - scrypt 
   - scs-devel 
   - scsh 
@@ -34941,6 +34947,7 @@ unsorted:
   - source-highlight-cgi 
   - sox 
   - sox-devel 
+  - sox-tests 
   - soxr-devel 
   - spack 
   - spack-build-dependencies 
@@ -46176,6 +46183,7 @@ unsorted:
   - tuned-profiles-spectrumscale 
   - tuned-utils 
   - tuned-utils-systemtap 
+  - tuned-zsh-completion 
   - tuner 
   - tuner-lang 
   - tup 
@@ -46398,7 +46406,7 @@ unsorted:
   - typelib-1_0-Jsonrpc-1_0 
   - typelib-1_0-Keybinder-3_0 
   - typelib-1_0-Lfb-0_0 
-  - typelib-1_0-Libags-8_0 
+  - typelib-1_0-Libags-9_0 
   - typelib-1_0-Libinsane-1_0 
   - typelib-1_0-Libmsi-1_0 
   - typelib-1_0-Libosinfo-1_0 
