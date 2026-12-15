@@ -63,4 +63,12 @@
     <comment>Update python-comfyui-workflow-templates-media-assets-03 to 0.1.15 (5 new webp previews net; stage with json 0.1.159 / core 0.3.424 / meta 0.11.134)</comment>
     <requestid>1405353</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>c407a9b93972726d89b78a6fbec64908</srcmd5>
+    <version>0.1.16</version>
+    <time>1797346566</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.1.16 (train: stage with core 0.3.425, json 0.1.160, meta 0.11.135)</comment>
+    <requestid>1406023</requestid>
+  </revision>
 </revisionlist>
