@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kweathercore
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Library to facilitate retrieval of weather information
 License:        LGPL-2.0-or-later
