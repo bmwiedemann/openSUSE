@@ -1,4 +1,42 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:14:02 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Add release notes for 26.12
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:58 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Fix filled bookmark icon not being included on Android
+  * Don't add unnecessary side padding for safe areas in the sidebar
+  * Take into account left safe area for the cute elephant
+  * Take into account safe area with timeline floating buttons
+  * Don't show window titlebar separator on mobile
+  * Fix new link TapHandler not actually working on mobile
+  * Allow clicking links on mobile again
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:40 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:42 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Show notification text as plain text instead of raw post HTML (kde#523316)
+  * Clamp oversized instance character limits instead of treating them as zero (kde#505543)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:55 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
