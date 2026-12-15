@@ -1,7 +1,7 @@
 #
 # spec file for package psmisc
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -40,6 +40,7 @@ Summary:        Utilities for managing processes on your system
 License:        GPL-2.0-or-later
 Group:          System/Monitoring
 Source:         https://gitlab.com/%{name}/%{name}/-/archive/v%{version}/%{name}-v%{version}.tar.bz2
+Source1:        %{name}-tests-run
 Patch0:         %{name}-v%{version}.dif
 Patch1:         0001-killall,pstree-use-clock_gettime-not-uptime.patch
 Patch2:         %{name}-22.21-pstree.patch
@@ -60,6 +61,18 @@ structure of all of the running processes on your system.  The killall
 command sends a specified signal (SIGTERM if nothing is specified) to
 processes identified by name.  The fuser command identifies the PIDs of
 processes that are using specified files or filesystems.
+
+%package tests
+Summary:        Upstream testsuite for psmisc
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       dejagnu
+Requires:       grep
+Requires:       sed
+
+%description tests
+The upstream psmisc dejagnu testsuite for the installed killall, pslog
+and fuser commands.  Run %{_libexecdir}/psmisc-tests/run to execute it.
 
 %lang_package
 
@@ -90,6 +103,7 @@ export CFLAGS CXXFLAGS LDFLAGS CC
 	%{?with_apparmor:--enable-apparmor} \
 	--enable-selinux
 make %{?_smp_mflags} CFLAGS="$CFLAGS" "CC=$CC"
+make %{?_smp_mflags} CFLAGS="$CFLAGS" "CC=$CC" src/socket_test
 
 %check
 make check
@@ -103,6 +117,27 @@ ln -sf %{_bindir}/fuser %{buildroot}/bin/
 %ifnarch %have_peekfd
 rm -f %{buildroot}%{_mandir}/man1/peekfd.1*
 %endif
+
+# Upstream dejagnu testsuite, pointed at the installed commands
+testsdir=%{buildroot}%{_libexecdir}/%{name}-tests
+install -d "$testsdir/bin" "$testsdir/testsuite"
+cp -a testsuite/config testsuite/fuser.test testsuite/killall.test \
+      testsuite/pslog.test "$testsdir/testsuite/"
+install -m0755 src/socket_test "$testsdir/bin/socket_test"
+install -m0755 %{SOURCE1} "$testsdir/run"
+for f in "$testsdir/testsuite/config/unix.exp" \
+         "$testsdir/testsuite/fuser.test/fuser.exp" \
+         "$testsdir/testsuite/killall.test/killall.exp" \
+         "$testsdir/testsuite/pslog.test/pslog.exp" ; do
+  grep -q '${topdir}src/' "$f" || { echo "topdir src path not found in $f" >&2; exit 1; }
+  sed -i 's|${topdir}src/|%{_bindir}/|g' "$f"
+done
+f="$testsdir/testsuite/config/unix.exp"
+grep -q '${topdir}/src/socket_test' "$f" || { echo "socket_test path not found in $f" >&2; exit 1; }
+sed -i 's|${topdir}/src/socket_test|%{_libexecdir}/%{name}-tests/bin/socket_test|g' "$f"
+grep -q '@BINDIR@' "$testsdir/run" || { echo "BINDIR placeholder not found in run" >&2; exit 1; }
+sed -i 's|@BINDIR@|%{_bindir}|' "$testsdir/run"
+
 %find_lang psmisc
 
 %files
@@ -128,6 +163,22 @@ rm -f %{buildroot}%{_mandir}/man1/peekfd.1*
 %{_mandir}/man1/prtstat.1*
 %{_mandir}/man1/pslog.1*
 %{_mandir}/man1/pstree.1*
+
+%files tests
+%defattr(-,root,root,0755)
+%dir %{_libexecdir}/%{name}-tests
+%dir %{_libexecdir}/%{name}-tests/bin
+%dir %{_libexecdir}/%{name}-tests/testsuite
+%{_libexecdir}/%{name}-tests/run
+%{_libexecdir}/%{name}-tests/bin/socket_test
+%dir %{_libexecdir}/%{name}-tests/testsuite/config
+%{_libexecdir}/%{name}-tests/testsuite/config/unix.exp
+%dir %{_libexecdir}/%{name}-tests/testsuite/fuser.test
+%{_libexecdir}/%{name}-tests/testsuite/fuser.test/fuser.exp
+%dir %{_libexecdir}/%{name}-tests/testsuite/killall.test
+%{_libexecdir}/%{name}-tests/testsuite/killall.test/killall.exp
+%dir %{_libexecdir}/%{name}-tests/testsuite/pslog.test
+%{_libexecdir}/%{name}-tests/testsuite/pslog.test/pslog.exp
 
 %files lang -f %{name}.lang
 

@@ -926,4 +926,28 @@
     as well as bug boo#1242093</comment>
     <requestid>1293419</requestid>
   </revision>
+  <revision rev="94" vrev="6">
+    <srcmd5>37471a693d7967e76d143c4a0d078f3b</srcmd5>
+    <version>23.7</version>
+    <time>1797346061</time>
+    <user>anag_factory</user>
+    <comment>Add the psmisc-tests subpackage with the upstream dejagnu testsuite
+for the installed killall, pslog and fuser commands. It installs the
+test scripts, the socket_test helper and a runner, and is run with
+/usr/libexec/psmisc-tests/run. It requires psmisc, dejagnu, coreutils,
+grep and sed.
+
+The same suite already runs in %check, which is unchanged. The
+subpackage is an opt-in way for QE and openQA to run it against the
+installed package without a build tree. The main package payload is
+unchanged.
+
+openSUSE_Tumbleweed x86_64/i586/aarch64, Factory
+x86_64/aarch64/ppc64le/s390x/riscv64, Factory_reproduciblecheck
+x86_64/aarch64/ppc64le and 16.0/16.1 x86_64/aarch64/ppc64le build, and
+the installed tests pass on the OBS-built Tumbleweed x86_64 binaries:
+77 passed, 0 skipped. Out of scope: SLE_16.0 s390x is disabled in the
+devel project, and 16.0 s390x and 16.1 s390x are blocked there. (forwarded request 1405886 from bzoltan1)</comment>
+    <requestid>1405952</requestid>
+  </revision>
 </revisionlist>

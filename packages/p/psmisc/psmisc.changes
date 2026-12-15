@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 05:39:31 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the psmisc-tests subpackage with the upstream dejagnu
+  testsuite. Run /usr/libexec/psmisc-tests/run to test the
+  installed killall, pslog and fuser commands.
+
+-------------------------------------------------------------------
 Tue Jul 15 11:31:55 UTC 2025 - Dr. Werner Fink <werner@suse.de>
 
 - Add patch 0001-fuser-Fix-expandpath.patch

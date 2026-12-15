@@ -1,0 +1,51 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/tmp}/psmisc-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cp -a "$here/testsuite" "$work/testsuite" || exit 1
+export LC_ALL=C
+export PATH="@BINDIR@:$here/bin:$PATH"
+
+tools="killall pslog fuser"
+pass=0
+fail=0
+skip=0
+
+for tool in $tools; do
+    log="$work/testsuite/$tool.sum"
+    rm -f "$log" "$work/testsuite/$tool.log"
+    ( cd "$work/testsuite" &&
+      timeout 300 runtest --tool "$tool" \
+          --srcdir "$work/testsuite" --objdir "$work/testsuite" ) \
+        >"$work/$tool.out" 2>&1
+    rc=$?
+    p=0
+    f=0
+    s=0
+    if [ -f "$log" ]; then
+        p=$(grep -c '^PASS:' "$log")
+        f=$(grep -cE '^(FAIL|UNRESOLVED|XPASS):' "$log")
+        s=$(grep -cE '^(UNSUPPORTED|UNTESTED|XFAIL):' "$log")
+    else
+        f=1
+    fi
+    if [ "$rc" -ne 0 ] && [ "$f" -eq 0 ]; then
+        f=1
+    fi
+    pass=$((pass + p))
+    fail=$((fail + f))
+    skip=$((skip + s))
+    if [ "$f" -ne 0 ]; then
+        echo "FAIL $tool (rc=$rc pass=$p fail=$f)"
+        sed 's/^/  /' "$work/$tool.out"
+    fi
+    if [ "$s" -ne 0 ] && [ -f "$log" ]; then
+        grep -E '^(UNSUPPORTED|UNTESTED|XFAIL):' "$log" | sed 's/^[A-Z]*: /skip /'
+    fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$pass" -gt 0 ] && [ "$fail" -eq 0 ]
