@@ -1,7 +1,7 @@
 #
 # spec file for package oniguruma
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -26,6 +26,7 @@ License:        BSD-2-Clause
 Group:          Development/Languages/C and C++
 URL:            https://github.com/kkos/oniguruma
 Source:         https://github.com/kkos/oniguruma/releases/download/v%{version}/onig-%{version}.tar.gz
+Source1:        oniguruma-tests-run.sh
 BuildRequires:  cmake
 BuildRequires:  pkgconfig
 
@@ -78,6 +79,16 @@ ISO-8859-16.
 This package contains all necessary include files and libraries needed to
 develop applications that require it.
 
+%package tests
+Summary:        Upstream testsuite for oniguruma
+Requires:       coreutils
+Requires:       sed
+
+%description tests
+The upstream test programs for the Oniguruma regular expression library.
+They exercise the installed libonig through its public API. Run
+%{_libexecdir}/%{name}-tests/run to execute them.
+
 %prep
 %setup -q -n onig-%{short_version}
 cp -rp sample/ examples
@@ -87,12 +98,22 @@ export CFLAGS="%{optflags} -g"
 %cmake \
   -DENABLE_POSIX_API:BOOL=ON \
 	-DBUILD_TESTS:BOOL=ON \
+	-DCMAKE_SKIP_BUILD_RPATH:BOOL=ON \
 	%{nil}
 %cmake_build
 
 %install
 %cmake_install
 rm -fr %{buildroot}%{_datadir}/doc/onig
+
+# The test programs are built but not installed upstream.
+tests="test_utf8 test_syntax test_options testc testp testcu test_regset test_back"
+install -d %{buildroot}%{_libexecdir}/%{name}-tests/bin
+for t in $tests; do
+  test -x build/test/$t || { echo "missing test binary $t" >&2; exit 1; }
+  install -m 0755 build/test/$t %{buildroot}%{_libexecdir}/%{name}-tests/bin/$t
+done
+install -D -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/%{name}-tests/run
 
 %check
 %ctest
@@ -113,5 +134,8 @@ rm -fr %{buildroot}%{_datadir}/doc/onig
 %{_libdir}/cmake/%{name}/
 %{_libdir}/libonig.so
 %{_libdir}/pkgconfig/oniguruma.pc
+
+%files tests
+%{_libexecdir}/%{name}-tests
 
 %changelog

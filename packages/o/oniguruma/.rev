@@ -256,4 +256,30 @@
 * Use %license to package COPYING file.</comment>
     <requestid>1276270</requestid>
   </revision>
+  <revision rev="30" vrev="3">
+    <srcmd5>e00daff6447aef0d3178539cf89261f7</srcmd5>
+    <version>6.9.10</version>
+    <time>1797345878</time>
+    <user>anag_factory</user>
+    <comment>Forwarded request #1404377 from bzoltan1
+
+Add an oniguruma-tests subpackage with the upstream test programs.
+
+The cmake build compiles eight test programs that exercise the public
+libonig API but does not install them, and %check runs ctest with no
+registered cases (the log says &quot;No tests were found&quot;). The subpackage
+ships the programs from the same tarball plus a run script. Run it with
+%{_libexecdir}/oniguruma-tests/run. It needs the installed libonig
+(automatic soname dependency), coreutils and sed. This lets QE and
+openQA run the upstream suite against the installed package instead of
+maintaining our own tests.
+
+Tumbleweed builds for x86_64, i586 and aarch64; 15.6, 16.0 and 16.1
+for x86_64 and aarch64. The containers repository is not built because
+the devel project excludes it. The installed tests pass on the OBS-built
+Tumbleweed x86_64 binaries: 8 programs, 5046 cases, 0 failed, 1 skip
+(test_regset's kofu-utf8.txt data file is not in the tarball; upstream
+downloads it separately).</comment>
+    <requestid>1405544</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec  9 11:41:22 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the oniguruma-tests subpackage with the upstream tests,
+  installed by the new oniguruma-tests-run.sh script. Run
+  %{_libexecdir}/oniguruma-tests/run to test the installed
+  libonig.
+
+-------------------------------------------------------------------
 Thu May  8 13:10:31 UTC 2025 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Build using cmake (needed to support apps which depend on this
