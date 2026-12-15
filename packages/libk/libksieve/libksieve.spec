@@ -16,14 +16,16 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-%define ktextaddons_version 2.0.2
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           libksieve
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Sieve and Managesieve support library for KDE PIM applications
 License:        GPL-2.0-only AND LGPL-2.1-or-later
@@ -66,20 +68,20 @@ ExclusiveArch:  x86_64 %{x86_64} aarch64 riscv64
 This package contains the libksieve library, which is used to support
 the Sieve server-side mail filtering protocol in KDE PIM applications.
 
-%package -n libksieve6
+%package -n libksieve%{kpim6_soversion}
 Summary:        Sieve and Managesieve support library for KDE PIM applications
 Requires:       libksieve = %{version}
 Obsoletes:      libksieve5 < %{version}
 # Before 21.08.3, the libraries were in libksieve
 Conflicts:      libksieve < 21.08.3
 
-%description -n libksieve6
+%description -n libksieve%{kpim6_soversion}
 This package contains the libksieve library, which is used to support
 the Sieve server-side mail filtering protocol in KDE PIM applications.
 
 %package devel
 Summary:        Development package for libksieve
-Requires:       libksieve6 = %{version}
+Requires:       libksieve%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6SyntaxHighlighting) >= %{kf6_version}
 
 %description devel
@@ -100,7 +102,7 @@ This package contains development headers of libksieve.
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libksieve6
+%ldconfig_scriptlets -n libksieve%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/libksieve.categories
@@ -108,7 +110,7 @@ This package contains development headers of libksieve.
 %{_kf6_knsrcfilesdir}/ksieve_script.knsrc
 %{_kf6_sharedir}/sieve/
 
-%files -n libksieve6
+%files -n libksieve%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6KManageSieve.so.*
 %{_kf6_libdir}/libKPim6KSieve.so.*
