@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sat Dec 12 16:38:22 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 22.4.1
+  * Better resilience against syscalls giving EAGAIN/EINTR
+
+-------------------------------------------------------------------
 Wed Dec  9 22:06:04 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 22.4.0
