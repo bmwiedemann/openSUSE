@@ -1790,4 +1790,12 @@ Last accepted SR#253447 from opensuse132-syncer to rsyslog 8.4.1 contained an in
     <comment>1</comment>
     <requestid>1403965</requestid>
   </revision>
+  <revision rev="200" vrev="9">
+    <srcmd5>f98f8433e14f2d4103c20aa9f8c18283</srcmd5>
+    <version>8.2608.0</version>
+    <time>1797346056</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1406174</requestid>
+  </revision>
 </revisionlist>
