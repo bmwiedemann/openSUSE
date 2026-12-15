@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kasts
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Kirigami-based podcast player
 License:        GPL-2.0-or-later
@@ -99,6 +99,7 @@ Its main features are:
 %{_kf6_applicationsdir}/org.kde.kasts.desktop
 %{_kf6_appstreamdir}/org.kde.kasts.appdata.xml
 %{_kf6_bindir}/kasts
+%{_kf6_configkcfgdir}/kasts.kcfg
 %{_kf6_iconsdir}/hicolor/scalable/actions/media-playback-cloud.svg
 %{_kf6_iconsdir}/hicolor/scalable/apps/kasts-tray-*.svg
 %{_kf6_iconsdir}/hicolor/scalable/apps/kasts.svg

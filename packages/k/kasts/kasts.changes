@@ -1,4 +1,43 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:51 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Remove streaming button on delegate when queued for download
+  * Fix entry details updates on track switching
+
+-------------------------------------------------------------------
+Thu Dec  3 10:43:54 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Fix android SafeArea margins (kde#528985)
+  * Allow local CA certificates on android
+  * Show unplayed count also when FeedList is sorted alphabetically.
+  * Small fixes
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:25 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:16 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Rework triggers to toggle between the different navigation UI options (kde#526105)
+  * Make the search dialog open immediately when pressing ctrl+f (kde#493858)
+  * Refactor sort/filter menus and entry actions to use ConvergentContextMenu (kde#525156)
+  * Refactor error logging implementation (kde#467929)
+  * Fix new chapter titles not getting stored in database. (kde#523619)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:25 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
