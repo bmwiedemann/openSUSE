@@ -20,7 +20,7 @@
 %define sover 13
 
 Name:           hyprutils
-Version:        0.14.4
+Version:        0.14.5
 Release:        0
 Summary:        Utilities used across the Hypr* ecosystem
 License:        BSD-3-Clause
