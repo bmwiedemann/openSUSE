@@ -317,6 +317,7 @@ unsorted:
   - SDL2_ttf-devel 
   - SDL3-devel 
   - SDL3-devel-doc 
+  - SDL3-tests 
   - SDL3_image-devel 
   - SDL3_mixer-devel 
   - SDL3_net-devel 
@@ -1640,9 +1641,9 @@ unsorted:
   - boomaga-lang 
   - boost-devel 
   - boost-jam 
-  - boost1_92_0-doc-html 
-  - boost1_92_0-jam 
-  - boost1_92_0-quickbook 
+  - boost1_93_0-doc-html 
+  - boost1_93_0-jam 
+  - boost1_93_0-quickbook 
   - booth 
   - booth-test 
   - bootiso 
@@ -2750,7 +2751,6 @@ unsorted:
   - coredns-for-k8s1.37 
   - coredns-for-k8s1.37-extras 
   - coreos-installer 
-  - corepack24 
   - coreutils-doc 
   - coreutils-single 
   - coreutils-systemd-doc 
@@ -4622,6 +4622,7 @@ unsorted:
   - freeciv-lang 
   - freeciv-qt 
   - freeciv-sdl3 
+  - freecol 
   - freedoom 
   - freedoom-freedm 
   - freedup 
@@ -4982,6 +4983,7 @@ unsorted:
   - gavl 
   - gbdfed 
   - gc-devel 
+  - gc-tests 
   - gcab-devel 
   - gcal 
   - gcal-lang 
@@ -8276,6 +8278,7 @@ unsorted:
   - highs 
   - highway-devel 
   - highway-devel-doc 
+  - highway-tests 
   - himalaya 
   - himeno 
   - himmelblau 
@@ -8710,6 +8713,7 @@ unsorted:
   - ingress2gateway-zsh-completion 
   - ini4j 
   - ini4j-javadoc 
+  - inih-tests 
   - inkscape-extensions-fig 
   - inkscape-extensions-scribus 
   - inkscape-lang 
@@ -9090,8 +9094,10 @@ unsorted:
   - java-25-openj9-javadoc 
   - java-25-openj9-jmods 
   - java-25-openj9-src 
+  - java-25-openjdk 
   - java-25-openjdk-demo 
   - java-25-openjdk-devel 
+  - java-25-openjdk-headless 
   - java-25-openjdk-javadoc 
   - java-25-openjdk-jmods 
   - java-25-openjdk-src 
@@ -9103,6 +9109,7 @@ unsorted:
   - java-27-openjdk-jmods 
   - java-27-openjdk-src 
   - java-atk-wrapper 
+  - java-binfmt-misc 
   - java-cup 
   - java-cup-bootstrap 
   - java-cup-manual 
@@ -9126,8 +9133,10 @@ unsorted:
   - javahelp2-manual 
   - javamail 
   - javamail-javadoc 
+  - javapackages-filesystem 
   - javapackages-ivy 
   - javapackages-local 
+  - javapackages-tools 
   - javaparser 
   - javaparser-javadoc 
   - javapoet 
@@ -9457,6 +9466,7 @@ unsorted:
   - json-simple-javadoc 
   - json-table 
   - jsoncpp-devel 
+  - jsoncpp-tests 
   - jsongrep 
   - jsongrep-bash-completion 
   - jsongrep-fish-completion 
@@ -9619,6 +9629,7 @@ unsorted:
   - kaidan 
   - kaidan-lang 
   - kail 
+  - kailee 
   - kajaani-kombat 
   - kajaani-kombat-server 
   - kajongg 
@@ -9701,7 +9712,9 @@ unsorted:
   - kbreakout 
   - kbreakout-lang 
   - kbuild 
+  - kcalutils 
   - kcalutils-devel 
+  - kcalutils-lang 
   - kccmp 
   - kclock 
   - kclock-lang 
@@ -9741,6 +9754,7 @@ unsorted:
   - kdegraphics-mobipocket-devel 
   - kdenlive 
   - kdenlive-lang 
+  - kdepim-addons-imports 
   - kdeplasma6-addons-devel 
   - kdesdk-scripts 
   - kdesdk-scripts-kf6-porting 
@@ -11071,10 +11085,11 @@ unsorted:
   - libKOSMIndoorRouting1 
   - libKOpeningHours1 
   - libKPim6AddressbookImportExport6-devel 
-  - libKPim6GAPIBlogger6 
-  - libKPim6GAPILatitude6 
-  - libKPim6GAPIMaps6 
-  - libKPim6IdentityManagementQuick6 
+  - libKPim6CalendarUtils6 
+  - libKPim6GAPIBlogger6_9 
+  - libKPim6GAPILatitude6_9 
+  - libKPim6GAPIMaps6_9 
+  - libKPim6IdentityManagementQuick6_9 
   - libKPublicTransport1 
   - libKPublicTransportOnboard1 
   - libKSeExpr4 
@@ -11737,6 +11752,7 @@ unsorted:
   - libabsl_utf8_for_code_point2608_0_0-32bit 
   - libabsl_vlog_config_internal2608_0_0 
   - libabsl_vlog_config_internal2608_0_0-32bit 
+  - libabw-0_1-1 
   - libabw-devel 
   - libabw-devel-doc 
   - libabw-tools 
@@ -12137,165 +12153,167 @@ unsorted:
   - libbobcat6 
   - libboinc8 
   - libboost_atomic-devel 
-  - libboost_atomic1_92_0 
-  - libboost_atomic1_92_0-32bit 
-  - libboost_atomic1_92_0-devel 
-  - libboost_atomic1_92_0-x86-64-v3 
+  - libboost_atomic1_93_0 
+  - libboost_atomic1_93_0-32bit 
+  - libboost_atomic1_93_0-devel 
+  - libboost_atomic1_93_0-x86-64-v3 
   - libboost_charconv-devel 
-  - libboost_charconv1_92_0 
-  - libboost_charconv1_92_0-32bit 
-  - libboost_charconv1_92_0-devel 
-  - libboost_charconv1_92_0-x86-64-v3 
+  - libboost_charconv1_93_0 
+  - libboost_charconv1_93_0-32bit 
+  - libboost_charconv1_93_0-devel 
+  - libboost_charconv1_93_0-x86-64-v3 
   - libboost_chrono-devel 
-  - libboost_chrono1_92_0 
-  - libboost_chrono1_92_0-32bit 
-  - libboost_chrono1_92_0-devel 
-  - libboost_chrono1_92_0-x86-64-v3 
+  - libboost_chrono1_93_0 
+  - libboost_chrono1_93_0-32bit 
+  - libboost_chrono1_93_0-devel 
+  - libboost_chrono1_93_0-x86-64-v3 
   - libboost_container-devel 
-  - libboost_container1_92_0 
-  - libboost_container1_92_0-32bit 
-  - libboost_container1_92_0-devel 
-  - libboost_container1_92_0-x86-64-v3 
+  - libboost_container1_93_0-devel 
   - libboost_context-devel 
-  - libboost_context1_92_0 
-  - libboost_context1_92_0-32bit 
-  - libboost_context1_92_0-devel 
-  - libboost_context1_92_0-x86-64-v3 
+  - libboost_context1_93_0 
+  - libboost_context1_93_0-32bit 
+  - libboost_context1_93_0-devel 
+  - libboost_context1_93_0-x86-64-v3 
   - libboost_contract-devel 
-  - libboost_contract1_92_0 
-  - libboost_contract1_92_0-32bit 
-  - libboost_contract1_92_0-devel 
-  - libboost_contract1_92_0-x86-64-v3 
+  - libboost_contract1_93_0 
+  - libboost_contract1_93_0-32bit 
+  - libboost_contract1_93_0-devel 
+  - libboost_contract1_93_0-x86-64-v3 
   - libboost_coroutine-devel 
-  - libboost_coroutine1_92_0 
-  - libboost_coroutine1_92_0-32bit 
-  - libboost_coroutine1_92_0-devel 
-  - libboost_coroutine1_92_0-x86-64-v3 
+  - libboost_coroutine1_93_0 
+  - libboost_coroutine1_93_0-32bit 
+  - libboost_coroutine1_93_0-devel 
+  - libboost_coroutine1_93_0-x86-64-v3 
   - libboost_date_time-devel 
-  - libboost_date_time1_92_0 
-  - libboost_date_time1_92_0-32bit 
-  - libboost_date_time1_92_0-devel 
-  - libboost_date_time1_92_0-x86-64-v3 
+  - libboost_date_time1_93_0 
+  - libboost_date_time1_93_0-32bit 
+  - libboost_date_time1_93_0-devel 
+  - libboost_date_time1_93_0-x86-64-v3 
   - libboost_fiber-devel 
-  - libboost_fiber1_92_0 
-  - libboost_fiber1_92_0-32bit 
-  - libboost_fiber1_92_0-devel 
-  - libboost_fiber1_92_0-x86-64-v3 
+  - libboost_fiber1_93_0 
+  - libboost_fiber1_93_0-32bit 
+  - libboost_fiber1_93_0-devel 
+  - libboost_fiber1_93_0-x86-64-v3 
   - libboost_filesystem-devel 
-  - libboost_filesystem1_92_0-32bit 
-  - libboost_filesystem1_92_0-devel 
+  - libboost_filesystem1_93_0-32bit 
+  - libboost_filesystem1_93_0-devel 
   - libboost_graph-devel 
-  - libboost_graph1_92_0 
-  - libboost_graph1_92_0-32bit 
-  - libboost_graph1_92_0-devel 
-  - libboost_graph1_92_0-x86-64-v3 
+  - libboost_graph1_93_0 
+  - libboost_graph1_93_0-32bit 
+  - libboost_graph1_93_0-devel 
+  - libboost_graph1_93_0-x86-64-v3 
   - libboost_graph_parallel-devel 
-  - libboost_graph_parallel1_92_0 
-  - libboost_graph_parallel1_92_0-devel 
-  - libboost_graph_parallel1_92_0-x86-64-v3 
+  - libboost_graph_parallel1_93_0 
+  - libboost_graph_parallel1_93_0-devel 
+  - libboost_graph_parallel1_93_0-x86-64-v3 
   - libboost_headers-devel 
-  - libboost_headers1_92_0-devel 
+  - libboost_headers1_93_0-devel 
   - libboost_iostreams-devel 
-  - libboost_iostreams1_92_0-32bit 
-  - libboost_iostreams1_92_0-devel 
+  - libboost_iostreams1_93_0 
+  - libboost_iostreams1_93_0-32bit 
+  - libboost_iostreams1_93_0-devel 
+  - libboost_iostreams1_93_0-x86-64-v3 
   - libboost_json-devel 
-  - libboost_json1_92_0 
-  - libboost_json1_92_0-32bit 
-  - libboost_json1_92_0-devel 
-  - libboost_json1_92_0-x86-64-v3 
+  - libboost_json1_93_0 
+  - libboost_json1_93_0-32bit 
+  - libboost_json1_93_0-devel 
+  - libboost_json1_93_0-x86-64-v3 
   - libboost_locale-devel 
-  - libboost_locale1_92_0-32bit 
-  - libboost_locale1_92_0-devel 
+  - libboost_locale1_93_0 
+  - libboost_locale1_93_0-32bit 
+  - libboost_locale1_93_0-devel 
+  - libboost_locale1_93_0-x86-64-v3 
   - libboost_log-devel 
-  - libboost_log1_92_0 
-  - libboost_log1_92_0-32bit 
-  - libboost_log1_92_0-devel 
-  - libboost_log1_92_0-x86-64-v3 
+  - libboost_log1_93_0 
+  - libboost_log1_93_0-32bit 
+  - libboost_log1_93_0-devel 
+  - libboost_log1_93_0-x86-64-v3 
   - libboost_math-devel 
-  - libboost_math1_92_0 
-  - libboost_math1_92_0-32bit 
-  - libboost_math1_92_0-devel 
-  - libboost_math1_92_0-x86-64-v3 
+  - libboost_math1_93_0 
+  - libboost_math1_93_0-32bit 
+  - libboost_math1_93_0-devel 
+  - libboost_math1_93_0-x86-64-v3 
   - libboost_mpi-devel 
-  - libboost_mpi1_92_0 
-  - libboost_mpi1_92_0-devel 
-  - libboost_mpi1_92_0-x86-64-v3 
-  - libboost_mpi_python-py3-1_92_0 
-  - libboost_mpi_python-py3-1_92_0-devel 
+  - libboost_mpi1_93_0 
+  - libboost_mpi1_93_0-devel 
+  - libboost_mpi1_93_0-x86-64-v3 
+  - libboost_mpi_python-py3-1_93_0 
+  - libboost_mpi_python-py3-1_93_0-devel 
   - libboost_mpi_python3-devel 
   - libboost_nowide-devel 
-  - libboost_nowide1_92_0 
-  - libboost_nowide1_92_0-32bit 
-  - libboost_nowide1_92_0-devel 
-  - libboost_nowide1_92_0-x86-64-v3 
-  - libboost_numpy-py3-1_92_0 
-  - libboost_numpy-py3-1_92_0-devel 
+  - libboost_nowide1_93_0 
+  - libboost_nowide1_93_0-32bit 
+  - libboost_nowide1_93_0-devel 
+  - libboost_nowide1_93_0-x86-64-v3 
+  - libboost_numpy-py3-1_93_0 
+  - libboost_numpy-py3-1_93_0-devel 
   - libboost_numpy3-devel 
   - libboost_process-devel 
-  - libboost_process1_92_0 
-  - libboost_process1_92_0-32bit 
-  - libboost_process1_92_0-devel 
-  - libboost_process1_92_0-x86-64-v3 
+  - libboost_process1_93_0 
+  - libboost_process1_93_0-32bit 
+  - libboost_process1_93_0-devel 
+  - libboost_process1_93_0-x86-64-v3 
   - libboost_program_options-devel 
-  - libboost_program_options1_92_0 
-  - libboost_program_options1_92_0-32bit 
-  - libboost_program_options1_92_0-devel 
-  - libboost_program_options1_92_0-x86-64-v3 
-  - libboost_python-py3-1_92_0-32bit 
-  - libboost_python-py3-1_92_0-devel 
+  - libboost_program_options1_93_0 
+  - libboost_program_options1_93_0-32bit 
+  - libboost_program_options1_93_0-devel 
+  - libboost_program_options1_93_0-x86-64-v3 
+  - libboost_python-py3-1_93_0-32bit 
+  - libboost_python-py3-1_93_0-devel 
   - libboost_python3-devel 
   - libboost_random-devel 
-  - libboost_random1_92_0 
-  - libboost_random1_92_0-32bit 
-  - libboost_random1_92_0-devel 
-  - libboost_random1_92_0-x86-64-v3 
+  - libboost_random1_93_0 
+  - libboost_random1_93_0-32bit 
+  - libboost_random1_93_0-devel 
+  - libboost_random1_93_0-x86-64-v3 
   - libboost_regex-devel 
-  - libboost_regex1_92_0 
-  - libboost_regex1_92_0-32bit 
-  - libboost_regex1_92_0-devel 
-  - libboost_regex1_92_0-x86-64-v3 
+  - libboost_regex1_93_0 
+  - libboost_regex1_93_0-32bit 
+  - libboost_regex1_93_0-devel 
+  - libboost_regex1_93_0-x86-64-v3 
   - libboost_serialization-devel 
-  - libboost_serialization1_92_0 
-  - libboost_serialization1_92_0-32bit 
-  - libboost_serialization1_92_0-devel 
-  - libboost_serialization1_92_0-x86-64-v3 
+  - libboost_serialization1_93_0 
+  - libboost_serialization1_93_0-32bit 
+  - libboost_serialization1_93_0-devel 
+  - libboost_serialization1_93_0-x86-64-v3 
   - libboost_stacktrace-devel 
-  - libboost_stacktrace1_92_0 
-  - libboost_stacktrace1_92_0-32bit 
-  - libboost_stacktrace1_92_0-devel 
-  - libboost_stacktrace1_92_0-x86-64-v3 
+  - libboost_stacktrace1_93_0 
+  - libboost_stacktrace1_93_0-32bit 
+  - libboost_stacktrace1_93_0-devel 
+  - libboost_stacktrace1_93_0-x86-64-v3 
   - libboost_test-devel 
-  - libboost_test1_92_0 
-  - libboost_test1_92_0-32bit 
-  - libboost_test1_92_0-devel 
-  - libboost_test1_92_0-x86-64-v3 
+  - libboost_test1_93_0 
+  - libboost_test1_93_0-32bit 
+  - libboost_test1_93_0-devel 
+  - libboost_test1_93_0-x86-64-v3 
   - libboost_thread-devel 
-  - libboost_thread1_92_0-32bit 
-  - libboost_thread1_92_0-devel 
+  - libboost_thread1_93_0-32bit 
+  - libboost_thread1_93_0-devel 
   - libboost_timer-devel 
-  - libboost_timer1_92_0 
-  - libboost_timer1_92_0-32bit 
-  - libboost_timer1_92_0-devel 
-  - libboost_timer1_92_0-x86-64-v3 
+  - libboost_timer1_93_0 
+  - libboost_timer1_93_0-32bit 
+  - libboost_timer1_93_0-devel 
+  - libboost_timer1_93_0-x86-64-v3 
   - libboost_type_erasure-devel 
-  - libboost_type_erasure1_92_0 
-  - libboost_type_erasure1_92_0-32bit 
-  - libboost_type_erasure1_92_0-devel 
-  - libboost_type_erasure1_92_0-x86-64-v3 
+  - libboost_type_erasure1_93_0 
+  - libboost_type_erasure1_93_0-32bit 
+  - libboost_type_erasure1_93_0-devel 
+  - libboost_type_erasure1_93_0-x86-64-v3 
   - libboost_url-devel 
-  - libboost_url1_92_0 
-  - libboost_url1_92_0-32bit 
-  - libboost_url1_92_0-devel 
-  - libboost_url1_92_0-x86-64-v3 
+  - libboost_url1_93_0 
+  - libboost_url1_93_0-32bit 
+  - libboost_url1_93_0-devel 
+  - libboost_url1_93_0-x86-64-v3 
   - libboost_wave-devel 
-  - libboost_wave1_92_0 
-  - libboost_wave1_92_0-32bit 
-  - libboost_wave1_92_0-devel 
-  - libboost_wave1_92_0-x86-64-v3 
+  - libboost_wave1_93_0 
+  - libboost_wave1_93_0-32bit 
+  - libboost_wave1_93_0-devel 
+  - libboost_wave1_93_0-x86-64-v3 
   - libboringssl1 
   - libbotan-3-13 
   - libbotan-devel 
   - libbox2d-devel 
+  - libbox2d3 
   - libbpf-devel 
   - libbpf-devel-static 
   - libbpf-tools 
@@ -12321,6 +12339,7 @@ unsorted:
   - libbs2b0-32bit 
   - libbsd-ctor-static 
   - libbsd-devel 
+  - libbsd-tests 
   - libbson2 
   - libbstring1 
   - libbtf2 
@@ -12545,12 +12564,16 @@ unsorted:
   - libclocale1 
   - libcloudproviders-devel 
   - libclthreads2 
+  - libclucene-contribs-lib1 
+  - libclucene-core1 
+  - libclucene-shared1 
   - libclxclient3 
   - libcm1 
   - libcm256cc1 
   - libcmark-gfm-extensions0_29_0_gfm_14 
   - libcmark-gfm0_29_0_gfm_14 
   - libcmh0 
+  - libcmis-0_6-6 
   - libcmis-c-0_6-6 
   - libcmis-c-devel 
   - libcmis-devel 
@@ -12884,6 +12907,7 @@ unsorted:
   - libdwarfs0_15_10 
   - libdwarves1 
   - libdxflib-3_26_4-1 
+  - libe-book-0_1-1 
   - libe-book-devel 
   - libe-book-devel-doc 
   - libe-book-tools 
@@ -12938,10 +12962,12 @@ unsorted:
   - libenet7 
   - libeot-devel 
   - libeot-tools 
+  - libeot0 
   - libepoxy-devel 
   - libepoxy0-32bit 
   - libeppic-devel 
   - libepub-devel 
+  - libepubgen-0_1-1 
   - libepubgen-devel 
   - libepubgen-devel-doc 
   - liberasurecode-devel 
@@ -12955,6 +12981,7 @@ unsorted:
   - libesmtp6_2_0 
   - libestr-devel 
   - libetebase-devel 
+  - libetonyek-0_1-1 
   - libetonyek-devel 
   - libetonyek-devel-doc 
   - libetonyek-tools 
@@ -13221,6 +13248,7 @@ unsorted:
   - libfreefare-devel 
   - libfreefare-tools 
   - libfreefare0 
+  - libfreehand-0_1-1 
   - libfreehand-devel 
   - libfreehand-devel-doc 
   - libfreehand-tools 
@@ -13678,7 +13706,7 @@ unsorted:
   - libgsm-devel-32bit 
   - libgsm-utils 
   - libgsm1-32bit 
-  - libgsoap-2_8_147 
+  - libgsoap-2_8_148 
   - libgssdp-1_6-0-32bit 
   - libgssdp-devel 
   - libgstadaptivedemux-1_0-0-32bit 
@@ -13949,7 +13977,8 @@ unsorted:
   - libical-doc 
   - libical-glib-devel 
   - libical-glib-doc 
-  - libical3-32bit 
+  - libical-tests 
+  - libical4_0-32bit 
   - libicecream-devel 
   - libicns-devel 
   - libicns1 
@@ -14088,6 +14117,7 @@ unsorted:
   - libivykis0 
   - libiw-devel 
   - libiw30 
+  - libixion-0_20-0 
   - libixion-devel 
   - libixion-tools 
   - libjack-devel 
@@ -14099,6 +14129,7 @@ unsorted:
   - libjackserver0-32bit 
   - libjanet1_39 
   - libjansson-devel 
+  - libjansson-tests 
   - libjasper-devel 
   - libjasper7 
   - libjasper7-32bit 
@@ -14157,7 +14188,7 @@ unsorted:
   - libkddockwidgets-qt6-4 
   - libkdegames-devel 
   - libkdepim-devel 
-  - libkdevplatform66 
+  - libkdevplatform67 
   - libkdsoap-server-qt6-2 
   - libkdsoap-server2 
   - libkdsoap2 
@@ -14270,6 +14301,7 @@ unsorted:
   - liblammps0 
   - liblangtag-devel 
   - liblangtag-doc 
+  - liblangtag1 
   - liblapack3-32bit 
   - liblapacke3 
   - liblapacke3-32bit 
@@ -14392,6 +14424,7 @@ unsorted:
   - liblouis-tools 
   - liblowdown5 
   - liblpcnetfreedv0_5 
+  - liblpsolve55-0 
   - liblqr-1-0-32bit 
   - liblqr-devel 
   - liblrcalc-devel 
@@ -14736,6 +14769,7 @@ unsorted:
   - libmsiecf1 
   - libmspack-devel 
   - libmspack0-32bit 
+  - libmspub-0_1-1 
   - libmspub-devel 
   - libmspub-devel-doc 
   - libmspub-tools 
@@ -14767,6 +14801,7 @@ unsorted:
   - libmupen64plus-devel 
   - libmupen64plus2 
   - libmusicbrainz-devel 
+  - libmwaw-0_3-3 
   - libmwaw-devel 
   - libmwaw-devel-doc 
   - libmwaw-tools 
@@ -14779,6 +14814,7 @@ unsorted:
   - libmypaint-gegl0 
   - libmysofa-devel 
   - libmysofa1-32bit 
+  - libmythes-1_2-0 
   - libnanomsg7 
   - libnanosvg0 
   - libnanosvgrast0 
@@ -14932,6 +14968,8 @@ unsorted:
   - libntpc1 
   - libnuma-devel 
   - libnuma1-32bit 
+  - libnumbertext-1_0-0 
+  - libnumbertext-data 
   - libnumbertext-devel 
   - libnumbertext-tools 
   - libnuspell5 
@@ -14974,6 +15012,7 @@ unsorted:
   - libobt2 
   - libodbc2-32bit 
   - libode8 
+  - libodfgen-0_1-1 
   - libodfgen-devel 
   - libodfgen-devel-doc 
   - libodraw-devel 
@@ -15123,6 +15162,7 @@ unsorted:
   - liboqs9 
   - liborc-0_4-0-32bit 
   - liborcania2_3 
+  - liborcus-0_21-0 
   - liborcus-devel 
   - liborcus-tools 
   - liborigami1 
@@ -15215,6 +15255,7 @@ unsorted:
   - libp256m-x86-64-v3 
   - libp8-platform2 
   - libpackagekit-glib2-devel 
+  - libpagemaker-0_0-0 
   - libpagemaker-devel 
   - libpagemaker-devel-doc 
   - libpagemaker-tools 
@@ -15377,7 +15418,7 @@ unsorted:
   - libpoppler-qt5-1 
   - libpoppler-qt5-devel 
   - libpoppler-qt6-devel 
-  - libpoppler166-32bit 
+  - libpoppler167-32bit 
   - libportal-devel 
   - libportal-gtk3-devel 
   - libportal-gtk4-devel 
@@ -15425,6 +15466,7 @@ unsorted:
   - libproxy1-32bit 
   - libpskc-devel 
   - libpsl-devel 
+  - libpsl-tests 
   - libpsl5-32bit 
   - libpsm2-2 
   - libpsm2-compat 
@@ -15724,6 +15766,7 @@ unsorted:
   - libqwt6-qt6-6_3 
   - libqwtplot3d-qt5-0 
   - libqxmledit0 
+  - libqxp-0_0-0 
   - libqxp-devel 
   - libqxp-doc 
   - libqxp-tools 
@@ -15736,11 +15779,13 @@ unsorted:
   - libradospp-devel 
   - libraft0 
   - libraptor-devel 
+  - libraptor2-0 
   - libraqm-devel 
   - libraqm-doc 
   - libraqm0 
   - librasqal-devel 
   - librasqal-devel-doc 
+  - librasqal3 
   - libratbag-devel 
   - libratbag-tools 
   - librav1e0_8-32bit 
@@ -15762,6 +15807,7 @@ unsorted:
   - librccl1 
   - librcd-devel 
   - librcd0 
+  - librdf0 
   - librdkafka-devel 
   - librdkafka1 
   - librdmacm-utils 
@@ -15800,11 +15846,20 @@ unsorted:
   - librelp-devel 
   - librelp0 
   - librem6 
+  - libreoffice 
+  - libreoffice-base 
   - libreoffice-base-drivers-postgresql 
+  - libreoffice-branding-openSUSE 
   - libreoffice-branding-upstream 
+  - libreoffice-calc 
   - libreoffice-calc-extensions 
+  - libreoffice-draw 
+  - libreoffice-filters-optional 
   - libreoffice-gdb-pretty-printers 
   - libreoffice-glade 
+  - libreoffice-gnome 
+  - libreoffice-gtk3 
+  - libreoffice-impress 
   - libreoffice-kdeintegration 
   - libreoffice-l10n-ab 
   - libreoffice-l10n-af 
@@ -15823,16 +15878,24 @@ unsorted:
   - libreoffice-l10n-ca 
   - libreoffice-l10n-ca_valencia 
   - libreoffice-l10n-ckb 
+  - libreoffice-l10n-cs 
   - libreoffice-l10n-cy 
+  - libreoffice-l10n-da 
+  - libreoffice-l10n-de 
   - libreoffice-l10n-dgo 
   - libreoffice-l10n-dsb 
   - libreoffice-l10n-dz 
+  - libreoffice-l10n-el 
+  - libreoffice-l10n-en 
+  - libreoffice-l10n-en_GB 
   - libreoffice-l10n-en_ZA 
   - libreoffice-l10n-eo 
+  - libreoffice-l10n-es 
   - libreoffice-l10n-et 
   - libreoffice-l10n-eu 
   - libreoffice-l10n-fa 
   - libreoffice-l10n-fi 
+  - libreoffice-l10n-fr 
   - libreoffice-l10n-fur 
   - libreoffice-l10n-fy 
   - libreoffice-l10n-ga 
@@ -15844,9 +15907,12 @@ unsorted:
   - libreoffice-l10n-hi 
   - libreoffice-l10n-hr 
   - libreoffice-l10n-hsb 
+  - libreoffice-l10n-hu 
   - libreoffice-l10n-hy 
   - libreoffice-l10n-id 
   - libreoffice-l10n-is 
+  - libreoffice-l10n-it 
+  - libreoffice-l10n-ja 
   - libreoffice-l10n-ka 
   - libreoffice-l10n-kab 
   - libreoffice-l10n-kk 
@@ -15877,8 +15943,11 @@ unsorted:
   - libreoffice-l10n-om 
   - libreoffice-l10n-or 
   - libreoffice-l10n-pa 
+  - libreoffice-l10n-pl 
+  - libreoffice-l10n-pt_BR 
   - libreoffice-l10n-pt_PT 
   - libreoffice-l10n-ro 
+  - libreoffice-l10n-ru 
   - libreoffice-l10n-rw 
   - libreoffice-l10n-sa_IN 
   - libreoffice-l10n-sat 
@@ -15911,12 +15980,19 @@ unsorted:
   - libreoffice-l10n-vec 
   - libreoffice-l10n-vi 
   - libreoffice-l10n-xh 
+  - libreoffice-l10n-zh_CN 
+  - libreoffice-l10n-zh_TW 
   - libreoffice-l10n-zu 
   - libreoffice-librelogo 
+  - libreoffice-mailmerge 
+  - libreoffice-math 
   - libreoffice-officebean 
+  - libreoffice-pyuno 
+  - libreoffice-qt6 
   - libreoffice-sdk 
   - libreoffice-sdk-doc 
   - libreoffice-voikko 
+  - libreoffice-writer 
   - libreoffice-writer-extensions 
   - libreofficekit 
   - libreofficekit-devel 
@@ -16027,6 +16103,7 @@ unsorted:
   - libsaml-devel 
   - libsaml13 
   - libsamplerate-devel 
+  - libsamplerate-tests 
   - libsamplerate0-32bit 
   - libsane1-32bit 
   - libsanlock1 
@@ -16308,6 +16385,7 @@ unsorted:
   - libsss_idmap-devel 
   - libsss_nss_idmap-devel 
   - libsss_nss_idmap0 
+  - libstaroffice-0_0-0 
   - libstaroffice-devel 
   - libstaroffice-devel-doc 
   - libstaroffice-tools 
@@ -17064,6 +17142,7 @@ unsorted:
   - libwpg-devel 
   - libwpg-devel-doc 
   - libwpg-tools 
+  - libwps-0_4-4 
   - libwps-devel 
   - libwps-tools 
   - libwrap0-32bit 
@@ -17131,10 +17210,10 @@ unsorted:
   - libwx_gtk3u_xrc-suse16_0_0 
   - libwxcode_gtk2u_wxsqlite3-3_2-0 
   - libwxlua 
-  - libwxlua-wx32-3_1_0_0 
-  - libwxlua_bind-wx32-3_1_0_0 
-  - libwxlua_debug-wx32-3_1_0_0 
-  - libwxlua_debugger-wx32-3_1_0_0 
+  - libwxlua-wx32-3_2_0_2 
+  - libwxlua_bind-wx32-3_2_0_2 
+  - libwxlua_debug-wx32-3_2_0_2 
+  - libwxlua_debugger-wx32-3_2_0_2 
   - libwxsvg-devel 
   - libwxsvg3 
   - libx86emu-devel 
@@ -17282,6 +17361,7 @@ unsorted:
   - libxmlrpc_util4 
   - libxmlsec1-gcrypt1 
   - libxmlsec1-gnutls1 
+  - libxmlsec1-nss1 
   - libxmltooling-devel 
   - libxmltooling-lite11 
   - libxmltooling11 
@@ -17398,6 +17478,7 @@ unsorted:
   - libzita-resampler1 
   - libzix-0-0-32bit 
   - libzlui0_99 
+  - libzmf-0_0-0 
   - libzmf-devel 
   - libzmf-devel-doc 
   - libzmf-tools 
@@ -17420,6 +17501,7 @@ unsorted:
   - libzvbi-chains0 
   - libzvbi-chains0-32bit 
   - libzvbi0-32bit 
+  - libzxcvbn0 
   - libzypp-devel 
   - libzypp-devel-doc 
   - libzypp-testsuite-tools 
@@ -18272,6 +18354,7 @@ unsorted:
   - magpie-devel 
   - magpie-lang 
   - mailcommon-devel 
+  - mailcommon-imports 
   - maildir-utils 
   - mailgraph 
   - mailgraph-apache 
@@ -19554,12 +19637,20 @@ unsorted:
   - myspell-ckb 
   - myspell-ckb_IQ 
   - myspell-ckb_IR 
+  - myspell-cs_CZ 
+  - myspell-da_DK 
+  - myspell-de 
   - myspell-de_AT 
   - myspell-de_CH 
+  - myspell-de_DE 
+  - myspell-dictionaries 
+  - myspell-el_GR 
+  - myspell-en 
   - myspell-en_AU 
   - myspell-en_BS 
   - myspell-en_BZ 
   - myspell-en_CA 
+  - myspell-en_GB 
   - myspell-en_GH 
   - myspell-en_IE 
   - myspell-en_IL 
@@ -19570,9 +19661,11 @@ unsorted:
   - myspell-en_NZ 
   - myspell-en_PH 
   - myspell-en_TT 
+  - myspell-en_US 
   - myspell-en_ZA 
   - myspell-en_ZW 
   - myspell-eo 
+  - myspell-es 
   - myspell-es_AR 
   - myspell-es_BO 
   - myspell-es_CL 
@@ -19581,6 +19674,7 @@ unsorted:
   - myspell-es_CU 
   - myspell-es_DO 
   - myspell-es_EC 
+  - myspell-es_ES 
   - myspell-es_GQ 
   - myspell-es_GT 
   - myspell-es_HN 
@@ -19600,6 +19694,7 @@ unsorted:
   - myspell-fr_BE 
   - myspell-fr_CA 
   - myspell-fr_CH 
+  - myspell-fr_FR 
   - myspell-fr_LU 
   - myspell-fr_MC 
   - myspell-gd_GB 
@@ -19612,14 +19707,20 @@ unsorted:
   - myspell-he_IL 
   - myspell-hi_IN 
   - myspell-hr_HR 
+  - myspell-hu_HU 
   - myspell-id 
   - myspell-id_ID 
   - myspell-is 
   - myspell-is_IS 
+  - myspell-it_IT 
   - myspell-kmr_Latn 
   - myspell-kmr_Latn_SY 
   - myspell-kmr_Latn_TR 
   - myspell-ko_KR 
+  - myspell-lightproof-en 
+  - myspell-lightproof-hu_HU 
+  - myspell-lightproof-pt_BR 
+  - myspell-lightproof-ru_RU 
   - myspell-lo_LA 
   - myspell-lt_LT 
   - myspell-lv_LV 
@@ -19633,9 +19734,12 @@ unsorted:
   - myspell-no 
   - myspell-oc_FR 
   - myspell-oc_FR_lengadoc 
+  - myspell-pl_PL 
+  - myspell-pt_BR 
   - myspell-pt_PT 
   - myspell-ro 
   - myspell-ro_RO 
+  - myspell-ru_RU 
   - myspell-si_LK 
   - myspell-sk_SK 
   - myspell-sl_SI 
@@ -20010,9 +20114,6 @@ unsorted:
   - nodejs-electron-doc 
   - nodejs-packaging 
   - nodejs-underscore 
-  - nodejs24 
-  - nodejs24-devel 
-  - nodejs24-docs 
   - nodejs26 
   - nodejs26-devel 
   - nodejs26-docs 
@@ -20058,7 +20159,6 @@ unsorted:
   - novprog-lang 
   - npkg 
   - npm-default 
-  - npm24 
   - npm26 
   - npth-devel 
   - nqp 
@@ -20170,6 +20270,7 @@ unsorted:
   - o2scl-devel 
   - o2scl-doc 
   - oaml-devel 
+  - oath-toolkit-tests 
   - oauth-signpost 
   - obantoo 
   - obby 
@@ -20533,6 +20634,7 @@ unsorted:
   - ongres-stringprep 
   - ongres-stringprep-javadoc 
   - oniguruma-devel 
+  - oniguruma-tests 
   - onioncat 
   - oniux 
   - onnxruntime-devel 
@@ -23576,6 +23678,7 @@ unsorted:
   - postsrsd 
   - potrace 
   - potrace-devel 
+  - potrace-tests 
   - povray 
   - povray-doc 
   - power-profiles-daemon-doc 
@@ -23740,6 +23843,7 @@ unsorted:
   - prosody-community-modules 
   - proteus 
   - protobuf-c-devel 
+  - protobuf-c-tests 
   - protobuf-devel 
   - protobuf-java 
   - protobuf-java-bom 
@@ -23793,6 +23897,7 @@ unsorted:
   - psi+-plugins-watcherplugin 
   - psl 
   - psl-make-dafsa 
+  - psmisc-tests 
   - pspg 
   - pspp 
   - pspp-devel 
@@ -23949,6 +24054,7 @@ unsorted:
   - python-mpi4py-doc 
   - python-mpld3-doc 
   - python-murmurhash-devel 
+  - python-mypy-doc 
   - python-mysqlclient-doc 
   - python-nautilus-common-devel 
   - python-nautilus-common-files 
@@ -24052,7 +24158,7 @@ unsorted:
   - python3-babeltrace2 
   - python3-bandit 
   - python3-boost_parallel_mpi 
-  - python3-boost_parallel_mpi1_92_0 
+  - python3-boost_parallel_mpi1_93_0 
   - python3-botan 
   - python3-bump2version 
   - python3-bytesize 
@@ -24661,6 +24767,7 @@ unsorted:
   - python313-annotated-doc 
   - python313-annotated-types 
   - python313-annoy 
+  - python313-anonymizeip 
   - python313-ansel 
   - python313-ansi2html 
   - python313-ansicolor 
@@ -25587,9 +25694,12 @@ unsorted:
   - python313-django-allauth-saml 
   - python313-django-allauth-socialaccount 
   - python313-django-allauth-steam 
+  - python313-django-anymail 
   - python313-django-appconf 
+  - python313-django-async-backend 
   - python313-django-attachments 
   - python313-django-auth-ldap 
+  - python313-django-autoslug 
   - python313-django-avatar 
   - python313-django-axes 
   - python313-django-bootstrap3 
@@ -25639,6 +25749,7 @@ unsorted:
   - python313-django-mptt 
   - python313-django-nine 
   - python313-django-ninja 
+  - python313-django-ninja-cursor-pagination 
   - python313-django-oauth-toolkit 
   - python313-django-oidc-provider 
   - python313-django-otp 
@@ -26580,11 +26691,13 @@ unsorted:
   - python313-meson-python 
   - python313-metaextract 
   - python313-metakernel 
+  - python313-meteorjson 
   - python313-methodtools 
   - python313-micropipenv 
   - python313-microsoft-security-utilities-secret-masker 
   - python313-mimesis 
   - python313-minidb 
+  - python313-minidump 
   - python313-minio 
   - python313-miniupnpc 
   - python313-misaka 
@@ -26613,6 +26726,7 @@ unsorted:
   - python313-mocket 
   - python313-mockito 
   - python313-model-bakery 
+  - python313-model-bakery-async 
   - python313-model-hosting-container-standards 
   - python313-modelscope 
   - python313-modelscope-hub 
@@ -28763,6 +28877,7 @@ unsorted:
   - python314-annotated-doc 
   - python314-annotated-types 
   - python314-annoy 
+  - python314-anonymizeip 
   - python314-ansel 
   - python314-ansi2html 
   - python314-ansicolor 
@@ -29712,9 +29827,12 @@ unsorted:
   - python314-django-allauth-saml 
   - python314-django-allauth-socialaccount 
   - python314-django-allauth-steam 
+  - python314-django-anymail 
   - python314-django-appconf 
+  - python314-django-async-backend 
   - python314-django-attachments 
   - python314-django-auth-ldap 
+  - python314-django-autoslug 
   - python314-django-avatar 
   - python314-django-axes 
   - python314-django-bootstrap3 
@@ -29763,6 +29881,7 @@ unsorted:
   - python314-django-mptt 
   - python314-django-nine 
   - python314-django-ninja 
+  - python314-django-ninja-cursor-pagination 
   - python314-django-oauth-toolkit 
   - python314-django-oidc-provider 
   - python314-django-otp 
@@ -30725,11 +30844,13 @@ unsorted:
   - python314-meson-python 
   - python314-metaextract 
   - python314-metakernel 
+  - python314-meteorjson 
   - python314-methodtools 
   - python314-micropipenv 
   - python314-microsoft-security-utilities-secret-masker 
   - python314-mimesis 
   - python314-minidb 
+  - python314-minidump 
   - python314-minio 
   - python314-miniupnpc 
   - python314-misaka 
@@ -30757,6 +30878,7 @@ unsorted:
   - python314-mocket 
   - python314-mockito 
   - python314-model-bakery 
+  - python314-model-bakery-async 
   - python314-model-hosting-container-standards 
   - python314-modelscope 
   - python314-modelscope-hub 
@@ -33441,6 +33563,7 @@ unsorted:
   - re-flex 
   - re-flex-devel 
   - re2-devel 
+  - re2c-tests 
   - re2j 
   - re2j-javadoc 
   - reactive-streams-jvm 
@@ -34364,6 +34487,7 @@ unsorted:
   - samba-test 
   - samba-tool 
   - sambacc 
+  - sameboy 
   - samplicator 
   - samply 
   - samtools 
@@ -34499,6 +34623,7 @@ unsorted:
   - scsh-base 
   - scsirastools 
   - scsires 
+  - sculta 
   - scummvm 
   - scummvm-extra 
   - scummvm-tools 
@@ -34931,6 +35056,10 @@ unsorted:
   - sonobuoy-bash-completion 
   - sonobuoy-fish-completion 
   - sonobuoy-zsh-completion 
+  - sonora 
+  - sonora-bash-completion 
+  - sonora-fish-completion 
+  - sonora-zsh-completion 
   - sops 
   - sopwith 
   - sord 
@@ -35382,6 +35511,7 @@ unsorted:
   - sword-devel 
   - swtcalendar 
   - swtpm-devel 
+  - swtpm-tests 
   - sxhkd 
   - sxiv 
   - syft 
@@ -45778,6 +45908,7 @@ unsorted:
   - tpm2-tss-engine-bash-completion 
   - tpm2-tss-engine-devel 
   - tpm2.0-abrmd-devel 
+  - tpm2.0-tools-tests 
   - tqsl 
   - tqsl-devel 
   - trace-cmd 
@@ -46397,8 +46528,8 @@ unsorted:
   - typelib-1_0-Hasl-1_0 
   - typelib-1_0-Hex-4 
   - typelib-1_0-Hinawa-2_0 
-  - typelib-1_0-ICal-3_0 
-  - typelib-1_0-ICalGLib-3_0 
+  - typelib-1_0-ICal-4_0 
+  - typelib-1_0-ICalGLib-4_0 
   - typelib-1_0-Ibis-1_0 
   - typelib-1_0-Ido3-0_1 
   - typelib-1_0-JavaScriptCore-4_1 
@@ -47084,6 +47215,7 @@ unsorted:
   - vulkan-utility-libraries-devel 
   - vulkan-validationlayers 
   - vym 
+  - vzic 
   - w3c-markup-validator 
   - w3c-markup-validator-libs 
   - w3m-inline-image 
@@ -48054,6 +48186,7 @@ unsorted:
   - zbar-lang 
   - zcfan 
   - zchunk 
+  - zchunk-tests 
   - zcode 
   - zdbsp 
   - zeal 
