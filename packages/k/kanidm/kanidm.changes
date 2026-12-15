@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec 15 06:30:05 UTC 2026 - william.brown@suse.com
+
+- Update to version 1.12.4~git0.791b39d5b:
+  * Release 1.12.4
+  * Allow rustls warning
+  * Fix ssh key attest issue
+  * 20261215 incorrect credupdate session ssh key permission check (#4786)
+  * Make the commit-bar sticky if the form is dirty, and make it clearer (#4773)
+  * Fix DbPasswordV1 CRYPT_SHA512 interpreted as CRYPT_SHA256 (#4778)
+  * Force reload on bring up (#4742)
+
+-------------------------------------------------------------------
 Tue Dec 08 06:08:05 UTC 2026 - william.brown@suse.com
 
 - Update to version 1.12.3~git0.164fe1731:
