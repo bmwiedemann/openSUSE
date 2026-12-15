@@ -1,6 +1,6 @@
 <services>
   <service name="cargo_vendor" mode="manual">
-    <param name="srctar">fff-0.12.0.tar.gz</param>
+    <param name="srctar">fff-0.12.1.tar.gz</param>
     <param name="compression">zst</param>
     <param name="update">false</param>
   </service>

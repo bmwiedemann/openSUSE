@@ -17,7 +17,7 @@
 
 
 Name:           fff
-Version:        0.12.0
+Version:        0.12.1
 Release:        0
 Summary:        Fuzzy file finder library with a C ABI
 # Legal-Review-Notice: 111 crates linked into libfff_c (cargo tree -e normal

@@ -27,4 +27,14 @@ Maintainer: pluskalm (package-level role set in devel:tools _meta).</comment>
 - Vendored dependencies pinned to upstream's lockfile (update=false in _service)</comment>
     <requestid>1405902</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>ddcdc9951b4df70e8be21e5d7f4da0cf</srcmd5>
+    <version>0.12.1</version>
+    <time>1797346642</time>
+    <user>anag_factory</user>
+    <comment>Update fff to 0.12.1
+- Forward of the devel:tools update (request 1406098, accepted)
+- Vendored dependencies pinned to upstream's lockfile (update=false in _service)</comment>
+    <requestid>1406099</requestid>
+  </revision>
 </revisionlist>

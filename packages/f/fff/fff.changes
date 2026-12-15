@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Tue Dec 15 03:44:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.12.1:
+  * File watcher no longer polls when idle (notify 9.0.0 final
+    with the upstream notify-debouncer-full 0.8.0)
+- Refresh the vendored dependencies, pinned to upstream's
+  lockfile (the forked fff-notify-debouncer-full is replaced
+  by upstream notify-debouncer-full 0.8.0); notify-types
+  2.3.0 -> 2.3.1
+
+-------------------------------------------------------------------
 Mon Dec 14 09:36:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.12.0:
