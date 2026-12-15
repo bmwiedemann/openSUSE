@@ -480,4 +480,12 @@ checksums. Data only, no code or dependency change.</comment>
     <comment>Update python-comfyui-workflow-templates-core to 0.3.424 (manifest grows 765 to 770 entries; stage with json 0.1.159 / assets-03 0.1.15 / meta 0.11.134)</comment>
     <requestid>1405355</requestid>
   </revision>
+  <revision rev="42" vrev="1">
+    <srcmd5>b8c3e1bc4875f7c72efbf46b845b36f0</srcmd5>
+    <version>0.3.425</version>
+    <time>1797346562</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.3.425 (train: stage with json 0.1.160, assets-03 0.1.16, meta 0.11.135)</comment>
+    <requestid>1406021</requestid>
+  </revision>
 </revisionlist>
