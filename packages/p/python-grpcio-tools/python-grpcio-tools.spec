@@ -20,7 +20,7 @@
 %define         modname grpcio_tools
 %{?sle15_python_module_pythons}
 Name:           python-grpcio-tools
-Version:        1.84.0
+Version:        1.86.0
 Release:        0
 Summary:        Protobuf code generator for gRPC
 License:        Apache-2.0

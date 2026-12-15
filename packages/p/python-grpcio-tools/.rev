@@ -388,4 +388,13 @@
   * align with grpc 1.84.0</comment>
     <requestid>1381002</requestid>
   </revision>
+  <revision rev="47" vrev="1">
+    <srcmd5>f5c3a0befb6aed86de48e8c27ed13a80</srcmd5>
+    <version>1.86.0</version>
+    <time>1797346473</time>
+    <user>anag_factory</user>
+    <comment>- update to 1.86.0:
+  * align with grpc 1.86.0</comment>
+    <requestid>1405573</requestid>
+  </revision>
 </revisionlist>
