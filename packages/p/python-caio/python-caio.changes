@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Tue Dec 15 00:29:56 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.0.0:
+  * Move the native file-I/O backends from C extensions to a
+    single Rust extension (maturin build; only source builds
+    need Rust >= 1.85 and Cargo).
+  * Add a Windows IOCP backend, used by default on Windows;
+    existing asyncio imports keep working.
+- Switch the Python build backend from setuptools to maturin
+  and vendor the Rust crates (new Source1 vendor.tar.xz via
+  the cargo_vendor service).
+- Record the source tarball in the download_files service
+  (the tarball stays tracked, as source_validator requires).
+- Deselect test_worker_exit_with_idle_context in %check (new in
+  1.0.0; it re-execs "python -c" importing caio.thread_aio,
+  hitting the same missing-caio._native trap as the five
+  older -k names).
+
+-------------------------------------------------------------------
 Mon Dec 14 00:35:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.13.0:

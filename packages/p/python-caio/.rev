@@ -153,4 +153,14 @@ package, so there is no boo# to reference.
     <comment>Update python-caio to 0.13.0: asyncio file ops on all four backends, native linux_uring ops, musllinux fix.</comment>
     <requestid>1405813</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>1e60f7a8910a8af210e4490b6a3e8c31</srcmd5>
+    <version>1.0.0</version>
+    <time>1797346596</time>
+    <user>anag_factory</user>
+    <comment>Update python-caio to 1.0.0: native backends move to one Rust extension, add Windows IOCP
+- Maturin build with vendored crates; rust/cargo &gt;= 1.85
+- %check: deselect new re-exec test (same trap as older names)</comment>
+    <requestid>1406055</requestid>
+  </revision>
 </revisionlist>

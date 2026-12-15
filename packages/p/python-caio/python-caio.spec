@@ -17,26 +17,30 @@
 
 
 Name:           python-caio
-Version:        0.13.0
+Version:        1.0.0
 Release:        0
 Summary:        Asynchronous file IO for Linux MacOS or Windows
 License:        Apache-2.0
 URL:            https://github.com/mosquito/caio
-# PyPI sdist (graft tests in MANIFEST.in). 0.12.3 had none and used the
-# GitHub tag archive; 0.12.4 publishes a real sdist with the correct
-# [project] version, so no %%prep rewrite is needed.
-# The tarball is also committed to the package: source_validator aborts the
-# build on a Source0 whose file is not tracked.
+# PyPI sdist with the correct [project] version, so no %%prep rewrite is
+# needed. The tarball is fetched by the download_files service:
+# source_validator aborts the build on a Source0 whose file is not tracked.
 Source:         https://files.pythonhosted.org/packages/source/c/caio/caio-%{version}.tar.gz
+# Vendored Rust crates for the offline maturin build (cargo_vendor service).
+Source1:        vendor.tar.xz
 BuildRequires:  %{python_module devel}
+BuildRequires:  %{python_module maturin >= 1.12}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest-asyncio}
 BuildRequires:  %{python_module pytest}
-BuildRequires:  %{python_module setuptools >= 77}
 BuildRequires:  %{python_module wheel}
+# Upstream's Cargo.toml states rust-version 1.85; maturin needs Cargo.
+BuildRequires:  cargo >= 1.85
+BuildRequires:  cargo-packaging
 BuildRequires:  fdupes
 BuildRequires:  gcc
 BuildRequires:  python-rpm-macros
+BuildRequires:  rust >= 1.85
 %python_subpackages
 
 %description
@@ -44,16 +48,13 @@ Asynchronous file IO for Linux (libaio and POSIX AIO), with a thread-pool
 based fallback. Provides a small, fast async file-IO layer.
 
 %prep
-%autosetup -p1 -n caio-%{version}
+%autosetup -p1 -n caio-%{version} -a1
 
 %build
 %pyproject_wheel
 
 %install
 %pyproject_install
-# drop the bundled C sources/headers that the wheel ships alongside the .so
-find %{buildroot} -name '*.c' -delete
-find %{buildroot} -name '*.h' -delete
 # force hash-based .pyc (avoid python-bytecode-inconsistent-mtime)
 %python_expand $python -m compileall -q -f -o 0 -o 1 --invalidation-mode unchecked-hash %{buildroot}%{$python_sitearch}/caio
 %python_expand %fdupes %{buildroot}%{$python_sitearch}
@@ -66,18 +67,21 @@ find %{buildroot} -name '*.h' -delete
 # io_uring/linux-aio/thread backends are selectable, but the build chroot only
 # offers the pure-Python fallback -- skip those, run the rest of the suite.
 #
-# The five names below are tests added in 0.11.0 that cannot pass here:
+# The six names below are tests that cannot pass here:
 #  * read_with_absurd_nbytes / linux_aio_process_events_max_requests re-exec
 #    "python -c" to survive a possible abort. For "-c" the interpreter puts the
 #    current directory first on sys.path, so the child imports the source tree's
 #    caio/ -- which has the .py files but none of the compiled extensions -- and
 #    fails with "No module named caio.thread_aio" before reaching the assertion.
 #    The test harness assumes an in-place build; we install into the buildroot.
+#  * test_worker_exit_with_idle_context (new in 1.0.0) re-execs "python -c"
+#    the same way importing caio.thread_aio, and the child dies with
+#    "No module named 'caio._native'" for the same reason.
 #  * process_events_respects_timeout_and_releases_gil, poll_does_not_block and
 #    process_events_negative_timeout assert real timing and blocking behaviour
 #    of linux-aio and io_uring completions, which a parallel OBS build chroot
 #    does not reproduce reliably.
-%pytest_arch --asyncio-mode=auto --ignore tests/test_asyncio_adapter.py --ignore tests/test_asyncio_files.py --ignore tests/test_linux_uring_filesystem.py -k "not test_file_selector and not test_env_selector and not test_read_with_absurd_nbytes_raises_cleanly and not test_linux_aio_process_events_max_requests_is_bounded and not test_process_events_respects_timeout_and_releases_gil and not test_poll_does_not_block_when_nothing_pending and not test_process_events_negative_timeout_waits_indefinitely"
+%pytest_arch --asyncio-mode=auto --ignore tests/test_asyncio_adapter.py --ignore tests/test_asyncio_files.py --ignore tests/test_linux_uring_filesystem.py -k "not test_file_selector and not test_env_selector and not test_read_with_absurd_nbytes_raises_cleanly and not test_linux_aio_process_events_max_requests_is_bounded and not test_process_events_respects_timeout_and_releases_gil and not test_poll_does_not_block_when_nothing_pending and not test_process_events_negative_timeout_waits_indefinitely and not test_worker_exit_with_idle_context"
 
 %files %{python_files}
 %doc README.md
