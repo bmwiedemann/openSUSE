@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:14 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Remove Qt next build
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:17 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Merge KF6Mime into main find_package(KF6) block
+  * Lower minimum PIM dependencies to 6.7.0 (26.04.0) where possible
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:51 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:54 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Remove large minimum width of text field in Notepad (kde#517536)
+  * Don't call KWaylandExtras::exportToplevel with nullptr (kde#523917)
+  * Fix use-after-free on repeated decryption in the notepad (kde#523471)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:56 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
