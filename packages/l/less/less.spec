@@ -73,6 +73,9 @@ perl mkhelp.pl < less.hlp > help.c
 install -m 755 lessopen.sh lessclose.sh %{buildroot}/%{_bindir}
 chmod -x LICENSE COPYING NEWS README.SUSE
 
+%check
+%make_build check
+
 %files
 %license LICENSE COPYING
 %doc NEWS README.SUSE

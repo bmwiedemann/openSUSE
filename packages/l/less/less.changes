@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec  9 15:32:04 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream lesstest suite and run it in %check.
+
+-------------------------------------------------------------------
 Sun Oct 25 11:09:01 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 710:
