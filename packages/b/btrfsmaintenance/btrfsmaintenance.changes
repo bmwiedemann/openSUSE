@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec  7 15:23:40 UTC 2026 - Goldwyn Rodrigues <rgoldwyn@suse.com>
+
+- spec: run btrfsmaintenance-refresh-cron.sh with timer arg (bsc#1293402)
+
+-------------------------------------------------------------------
 Mon Nov 16 15:12:16 UTC 2026 - Goldwyn Rodrigues <rgoldwyn@suse.com>
 
 - spec: run btrfsmaintenance-refresh-cron.sh post install (bsc#1282636)
