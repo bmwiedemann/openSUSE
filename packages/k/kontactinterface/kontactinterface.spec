@@ -18,10 +18,13 @@
 
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
+#
+%define kpim6_soversion 6_9
+#
 
 %bcond_without released
 Name:           kontactinterface
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE PIM Libraries: Interface to Contacts
 License:        LGPL-2.1-or-later
@@ -39,29 +42,28 @@ BuildRequires:  cmake(KF6Parts) >= %{kf6_version}
 BuildRequires:  cmake(KF6WindowSystem) >= %{kf6_version}
 BuildRequires:  cmake(KF6XmlGui) >= %{kf6_version}
 BuildRequires:  pkgconfig(x11)
+Obsoletes:      libKPim6KontactInterface6-lang <= %{version}
 
 %description
 This package contains additional libraries for KDE PIM applications.
 
-%package -n libKPim6KontactInterface6
+%package -n libKPim6KontactInterface%{kpim6_soversion}
 Summary:        KDE PIM Libraries: Interface to Contacts
 Requires:       kontactinterface >= %{version}
-# Renamed
-Obsoletes:      kontactinterface-lang <= 23.04.0
 
-%description  -n libKPim6KontactInterface6
+%description  -n libKPim6KontactInterface%{kpim6_soversion}
 This package provides the interface to contacts for KDE PIM applications
 
 %package devel
 Summary:        KDE PIM Libraries: Build Environment
-Requires:       libKPim6KontactInterface6 = %{version}
+Requires:       libKPim6KontactInterface%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6Parts) >= %{kf6_version}
 
 %description devel
 This package contains necessary include files and libraries needed
 to develop KDE PIM applications.
 
-%lang_package -n libKPim6KontactInterface6
+%lang_package
 
 %prep
 %autosetup -p1
@@ -76,13 +78,13 @@ to develop KDE PIM applications.
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6KontactInterface6
+%ldconfig_scriptlets -n libKPim6KontactInterface%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/kontactinterface.categories
 %{_kf6_debugdir}/kontactinterface.renamecategories
 
-%files -n libKPim6KontactInterface6
+%files -n libKPim6KontactInterface%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6KontactInterface.so.*
 
@@ -91,6 +93,6 @@ to develop KDE PIM applications.
 %{_kf6_cmakedir}/KPim6KontactInterface/
 %{_kf6_libdir}/libKPim6KontactInterface.so
 
-%files -n libKPim6KontactInterface6-lang -f %{name}.lang
+%files lang -f %{name}.lang
 
 %changelog
