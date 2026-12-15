@@ -3,4 +3,5 @@
   <description># xdg-desktop-portal-umbriel
 
 An [xdg-desktop-portal](https://github.com/flatpak/xdg-desktop-portal) backend for the [Umbriel](https://github.com/noctalia-dev/umbriel) compositor.</description>
+  <devel project="X11:Wayland" package="xdg-desktop-portal-umbriel"/>
 </package>

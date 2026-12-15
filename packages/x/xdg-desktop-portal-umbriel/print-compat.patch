@@ -1,8 +1,5 @@
-diff --git a/print.h b/print.h
-new file mode 100644
-index 0000000..b44930e
---- /dev/null
-+++ b/print.h
+--- a/print.h	1970-01-01 08:00:00.000000000 +0800
++++ b/print.h	2026-12-15 09:12:18.992522317 +0700
 @@ -0,0 +1,22 @@
 +#pragma once
 +
@@ -26,10 +23,8 @@ index 0000000..b44930e
 +  }
 +
 +} // namespace xdpu
-diff --git a/src/config/config.cpp b/src/config/config.cpp
-index 393c9b8..58b8676 100644
---- a/src/config/config.cpp
-+++ b/src/config/config.cpp
+--- a/src/config/config.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/config/config.cpp	2026-12-15 09:12:18.992682198 +0700
 @@ -1,6 +1,7 @@
  #include "config/config.h"
  
@@ -46,7 +41,7 @@ index 393c9b8..58b8676 100644
  #include <string_view>
  #include <sys/epoll.h>
  #include <sys/inotify.h>
-@@ -95,7 +95,7 @@ namespace xdpu {
+@@ -95,7 +95,7 @@
  
      } catch (const toml::parse_error& error) {
        const std::string description(error.description());
@@ -55,7 +50,7 @@ index 393c9b8..58b8676 100644
        return onParseError;
      }
  
-@@ -108,7 +108,7 @@ namespace xdpu {
+@@ -108,7 +108,7 @@
            configDirName(configDir.filename().string()), current(loadConfig()) {
        fd = ::inotify_init1(IN_NONBLOCK | IN_CLOEXEC);
        if (fd < 0) {
@@ -64,7 +59,7 @@ index 393c9b8..58b8676 100644
          return;
        }
  
-@@ -116,7 +116,7 @@ namespace xdpu {
+@@ -116,7 +116,7 @@
  
        fdWatchId = loop.addFd(fd, EPOLLIN, [this](uint32_t) { handleInotify(); });
        if (fdWatchId == 0) {
@@ -73,7 +68,7 @@ index 393c9b8..58b8676 100644
          closeFd(fd);
          fd = -1;
        }
-@@ -177,7 +177,7 @@ namespace xdpu {
+@@ -177,7 +177,7 @@
  
        dirWatch = ::inotify_add_watch(fd, configDir.c_str(), kDirWatchMask);
        if (dirWatch < 0 && errno != ENOENT) {
@@ -82,7 +77,7 @@ index 393c9b8..58b8676 100644
        }
      }
  
-@@ -193,7 +193,7 @@ namespace xdpu {
+@@ -193,7 +193,7 @@
  
        fileWatch = ::inotify_add_watch(fd, path.c_str(), kFileWatchMask);
        if (fileWatch < 0 && errno != ENOENT) {
@@ -91,7 +86,7 @@ index 393c9b8..58b8676 100644
        }
      }
  
-@@ -217,7 +217,7 @@ namespace xdpu {
+@@ -217,7 +217,7 @@
            return;
          }
          if (errno != ENOENT) {
@@ -100,7 +95,7 @@ index 393c9b8..58b8676 100644
            return;
          }
        }
-@@ -330,7 +330,7 @@ namespace xdpu {
+@@ -330,7 +330,7 @@
              continue;
            }
            if (errno != EAGAIN && errno != EWOULDBLOCK) {
@@ -109,10 +104,8 @@ index 393c9b8..58b8676 100644
            }
            break;
          }
-diff --git a/src/dbus/dbus.cpp b/src/dbus/dbus.cpp
-index 1ff4438..fb2bead 100644
---- a/src/dbus/dbus.cpp
-+++ b/src/dbus/dbus.cpp
+--- a/src/dbus/dbus.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/dbus/dbus.cpp	2026-12-15 09:12:18.992767879 +0700
 @@ -7,6 +7,7 @@
  #include "dbus/screenshot.h"
  #include "loop/loop.h"
@@ -129,7 +122,7 @@ index 1ff4438..fb2bead 100644
  #include <sdbus-c++/sdbus-c++.h>
  #include <sys/epoll.h>
  #include <utility>
-@@ -123,7 +123,7 @@ namespace xdpu {
+@@ -123,7 +123,7 @@
        if (watchId == 0) {
          watchId = loop.addFd(fd, events, std::move(callback));
          if (watchId == 0) {
@@ -138,7 +131,7 @@ index 1ff4438..fb2bead 100644
            return;
          }
          currentFd = fd;
-@@ -141,7 +141,7 @@ namespace xdpu {
+@@ -141,7 +141,7 @@
        try {
          pollData = connection->getEventLoopPollData();
        } catch (const std::exception& error) {
@@ -147,7 +140,7 @@ index 1ff4438..fb2bead 100644
          return;
        }
  
-@@ -166,7 +166,7 @@ namespace xdpu {
+@@ -166,7 +166,7 @@
          while (connection->processPendingEvent()) {
          }
        } catch (const std::exception& error) {
@@ -156,10 +149,8 @@ index 1ff4438..fb2bead 100644
        }
        refreshPollData();
      }
-diff --git a/src/dbus/input_capture.cpp b/src/dbus/input_capture.cpp
-index 970a2bb..426fd8e 100644
---- a/src/dbus/input_capture.cpp
-+++ b/src/dbus/input_capture.cpp
+--- a/src/dbus/input_capture.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/dbus/input_capture.cpp	2026-12-15 09:12:18.992860403 +0700
 @@ -3,6 +3,7 @@
  #include "dbus/frontend.h"
  #include "dbus/request.h"
@@ -176,7 +167,7 @@ index 970a2bb..426fd8e 100644
  #include <sdbus-c++/sdbus-c++.h>
  #include <set>
  #include <string>
-@@ -594,7 +594,7 @@ namespace xdpu {
+@@ -594,7 +594,7 @@
        auto& portal = *static_cast<Impl*>(data);
        if (std::string_view(interface) == umbriel_input_capture_manager_v1_interface.name && portal.manager == nullptr) {
          if (version < 2) {
@@ -185,10 +176,8 @@ index 970a2bb..426fd8e 100644
            return;
          }
          portal.manager = static_cast<umbriel_input_capture_manager_v1*>(
-diff --git a/src/dbus/request.cpp b/src/dbus/request.cpp
-index 7006c62..bf4342f 100644
---- a/src/dbus/request.cpp
-+++ b/src/dbus/request.cpp
+--- a/src/dbus/request.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/dbus/request.cpp	2026-12-15 09:12:18.992955061 +0700
 @@ -1,13 +1,13 @@
  #include "dbus/request.h"
  
@@ -204,7 +193,7 @@ index 7006c62..bf4342f 100644
  #include <sys/epoll.h>
  #include <sys/syscall.h>
  #include <sys/wait.h>
-@@ -111,11 +111,11 @@ namespace xdpu {
+@@ -111,11 +111,11 @@
        int stdinPipe[2] = {-1, -1};
        int stdoutPipe[2] = {-1, -1};
        if (::pipe2(stdinPipe, O_CLOEXEC) < 0) {
@@ -218,7 +207,7 @@ index 7006c62..bf4342f 100644
          closeFd(stdinPipe[0]);
          closeFd(stdinPipe[1]);
          return false;
-@@ -123,7 +123,7 @@ namespace xdpu {
+@@ -123,7 +123,7 @@
  
        pid = ::fork();
        if (pid < 0) {
@@ -227,7 +216,7 @@ index 7006c62..bf4342f 100644
          closeFd(stdinPipe[0]);
          closeFd(stdinPipe[1]);
          closeFd(stdoutPipe[0]);
-@@ -150,7 +150,7 @@ namespace xdpu {
+@@ -150,7 +150,7 @@
        stdinFd = stdinPipe[1];
        stdoutFd = stdoutPipe[0];
        if (!setNonBlocking(stdinFd) || !setNonBlocking(stdoutFd)) {
@@ -236,7 +225,7 @@ index 7006c62..bf4342f 100644
        }
        return true;
      }
-@@ -163,7 +163,7 @@ namespace xdpu {
+@@ -163,7 +163,7 @@
          }
        });
        if (stdoutWatch == 0) {
@@ -245,7 +234,7 @@ index 7006c62..bf4342f 100644
          if (pid > 0) {
            ::kill(pid, SIGTERM);
          }
-@@ -183,7 +183,7 @@ namespace xdpu {
+@@ -183,7 +183,7 @@
          }
        });
        if (stdinWatch == 0) {
@@ -254,7 +243,7 @@ index 7006c62..bf4342f 100644
          closeFd(stdinFd);
        }
      }
-@@ -246,7 +246,7 @@ namespace xdpu {
+@@ -246,7 +246,7 @@
          if (size > 0) {
            output.append(buffer, buffer + size);
            if (output.size() > kMaxOutput) {
@@ -263,10 +252,8 @@ index 7006c62..bf4342f 100644
              overflowed = true;
              ::kill(pid, SIGKILL);
              closeStdout();
-diff --git a/src/dbus/screencast.cpp b/src/dbus/screencast.cpp
-index f61577f..388c99c 100644
---- a/src/dbus/screencast.cpp
-+++ b/src/dbus/screencast.cpp
+--- a/src/dbus/screencast.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/dbus/screencast.cpp	2026-12-15 09:12:45.296299748 +0700
 @@ -5,6 +5,7 @@
  #include "dbus/session.h"
  #include "loop/loop.h"
@@ -275,7 +262,7 @@ index f61577f..388c99c 100644
  #include "umbriel/ipc.h"
  #include "wayland/wayland.h"
  
-@@ -15,7 +16,6 @@
+@@ -16,7 +17,6 @@
  #include <iomanip>
  #include <nlohmann/json.hpp>
  #include <optional>
@@ -283,16 +270,16 @@ index f61577f..388c99c 100644
  #include <random>
  #include <sdbus-c++/sdbus-c++.h>
  #include <set>
-@@ -300,7 +300,7 @@ namespace xdpu {
-         request.dynamic =
-             selections.size() == 1 && dynamic != json.end() && dynamic->is_boolean() && dynamic->get<bool>();
+@@ -347,7 +347,7 @@
+             && dynamic->is_boolean()
+             && dynamic->get<bool>();
        } catch (const std::exception& error) {
 -        std::println(stderr, "screencast: chooser returned invalid JSON: {}", error.what());
 +        xdpu::println(stderr, "screencast: chooser returned invalid JSON: {}", error.what());
        }
  
        return request;
-@@ -481,7 +481,7 @@ namespace xdpu {
+@@ -528,7 +528,7 @@
        const bool multiple = optionValue<bool>(options, "multiple").value_or(false);
        const uint32_t cursorMode = optionValue<uint32_t>(options, "cursor_mode").value_or(kCursorHidden);
        if (cursorMode != kCursorHidden && cursorMode != kCursorEmbedded && cursorMode != kCursorMetadata) {
@@ -301,7 +288,7 @@ index f61577f..388c99c 100644
          sessionIt->second->closeByBackend();
          result.returnResults(uint32_t{2}, PortalResults{});
          loop.addTimer(0, [request = std::move(request)] mutable { request.reset(); });
-@@ -608,7 +608,7 @@ namespace xdpu {
+@@ -655,7 +655,7 @@
  
        void runChooser() {
          if (portal.config.screencast.chooserCmd.empty()) {
@@ -310,7 +297,7 @@ index f61577f..388c99c 100644
            finish(1, {});
            return;
          }
-@@ -622,7 +622,7 @@ namespace xdpu {
+@@ -669,7 +669,7 @@
                  return;
                }
                if (child.commandNotFound()) {
@@ -319,7 +306,7 @@ index f61577f..388c99c 100644
                      stderr, "screencast: chooser command not found ({}); cancelling",
                      self->portal.config.screencast.chooserCmd
                  );
-@@ -630,7 +630,7 @@ namespace xdpu {
+@@ -677,7 +677,7 @@
                  return;
                }
                if (!child.success()) {
@@ -328,7 +315,7 @@ index f61577f..388c99c 100644
                      stderr, "screencast: chooser exited unsuccessfully (status={}, signal={})", child.exitStatus,
                      child.termSignal
                  );
-@@ -640,7 +640,7 @@ namespace xdpu {
+@@ -687,7 +687,7 @@
  
                auto request = parseChooserSelections(self->portal.wayland, child.output, self->session->multiple());
                if (request.selections.empty()) {
@@ -337,7 +324,7 @@ index f61577f..388c99c 100644
                  self->finish(1, {});
                  return;
                }
-@@ -715,7 +715,7 @@ namespace xdpu {
+@@ -762,7 +762,7 @@
              // Do not silently burn the cursor into the image when the caller
              // requested a separate metadata stream.  Hidden is the only
              // degradation that keeps the captured pixels cursor-free.
@@ -346,7 +333,7 @@ index f61577f..388c99c 100644
            }
          }
  
-@@ -739,7 +739,7 @@ namespace xdpu {
+@@ -790,7 +790,7 @@
            }
  
            if (!pending[index].capture) {
@@ -355,7 +342,7 @@ index f61577f..388c99c 100644
                  stderr, "screencast: unable to create capture for {}",
                  selection.kind == Session::SourceKind::Monitor ? selection.output.c_str() : selection.identifier.c_str()
              );
-@@ -754,7 +754,7 @@ namespace xdpu {
+@@ -805,7 +805,7 @@
              return;
            }
            self->timeoutTimer = 0;
@@ -364,7 +351,7 @@ index f61577f..388c99c 100644
            self->finish(2, {});
          });
          if (timeoutTimer == 0) {
-@@ -821,7 +821,7 @@ namespace xdpu {
+@@ -872,7 +872,7 @@
            const uint32_t width = item.constraints.bufferWidth;
            const uint32_t height = item.constraints.bufferHeight;
            if (width == 0 || height == 0) {
@@ -373,7 +360,7 @@ index f61577f..388c99c 100644
              finish(2, {});
              return;
            }
-@@ -831,7 +831,7 @@ namespace xdpu {
+@@ -882,7 +882,7 @@
                item.capture->hasCursorMetadata()
            );
            if (!stream) {
@@ -382,10 +369,8 @@ index f61577f..388c99c 100644
              finish(2, {});
              return;
            }
-diff --git a/src/dbus/screenshot.cpp b/src/dbus/screenshot.cpp
-index 239c492..7453bf7 100644
---- a/src/dbus/screenshot.cpp
-+++ b/src/dbus/screenshot.cpp
+--- a/src/dbus/screenshot.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/dbus/screenshot.cpp	2026-12-15 09:12:18.993277989 +0700
 @@ -3,6 +3,7 @@
  #include "config/config.h"
  #include "dbus/request.h"
@@ -402,7 +387,7 @@ index 239c492..7453bf7 100644
  #include <sdbus-c++/sdbus-c++.h>
  #include <set>
  #include <sstream>
-@@ -85,7 +85,7 @@ namespace xdpu {
+@@ -85,7 +85,7 @@
          }
          return name;
        } catch (const std::exception& error) {
@@ -411,7 +396,7 @@ index 239c492..7453bf7 100644
          return std::nullopt;
        }
      }
-@@ -93,7 +93,7 @@ namespace xdpu {
+@@ -93,7 +93,7 @@
      std::optional<std::filesystem::path> runtimeDir() {
        const char* runtime = std::getenv("XDG_RUNTIME_DIR");
        if (runtime == nullptr || *runtime == '\0') {
@@ -420,7 +405,7 @@ index 239c492..7453bf7 100644
          return std::nullopt;
        }
        return std::filesystem::path{runtime} / "xdg-desktop-portal-umbriel";
-@@ -118,7 +118,7 @@ namespace xdpu {
+@@ -118,7 +118,7 @@
          needSwapRB = true;
          break;
        default:
@@ -429,7 +414,7 @@ index 239c492..7453bf7 100644
          return std::nullopt;
        }
  
-@@ -163,7 +163,7 @@ namespace xdpu {
+@@ -163,7 +163,7 @@
        std::error_code error;
        std::filesystem::create_directories(*dir, error);
        if (error) {
@@ -438,7 +423,7 @@ index 239c492..7453bf7 100644
          return std::nullopt;
        }
        (void)::chmod(dir->c_str(), 0700);
-@@ -178,7 +178,7 @@ namespace xdpu {
+@@ -178,7 +178,7 @@
            data, cairoFormat, static_cast<int>(shot.width), static_cast<int>(shot.height), static_cast<int>(shot.stride)
        );
        if (cairo_surface_status(surface) != CAIRO_STATUS_SUCCESS) {
@@ -447,7 +432,7 @@ index 239c492..7453bf7 100644
              stderr, "screenshot: cairo surface creation failed: {}",
              cairo_status_to_string(cairo_surface_status(surface))
          );
-@@ -190,7 +190,7 @@ namespace xdpu {
+@@ -190,7 +190,7 @@
        const cairo_status_t status = cairo_surface_write_to_png(surface, path.c_str());
        cairo_surface_destroy(surface);
        if (status != CAIRO_STATUS_SUCCESS) {
@@ -456,7 +441,7 @@ index 239c492..7453bf7 100644
              stderr, "screenshot: cairo PNG write failed for {}: {}", path.c_str(), cairo_status_to_string(status)
          );
          return std::nullopt;
-@@ -458,7 +458,7 @@ namespace xdpu {
+@@ -458,7 +458,7 @@
          );
  
          if (!capture->session) {
@@ -465,7 +450,7 @@ index 239c492..7453bf7 100644
            finish(failureResponse, {});
            return;
          }
-@@ -471,7 +471,7 @@ namespace xdpu {
+@@ -471,7 +471,7 @@
            }
            self->timeoutId = 0;
            if (!self->done) {
@@ -474,7 +459,7 @@ index 239c492..7453bf7 100644
              self->finish(failureResponse, {});
            }
          });
-@@ -480,14 +480,14 @@ namespace xdpu {
+@@ -480,14 +480,14 @@
        template <typename Callback>
        void onCaptureConstraints(CaptureState& cap, uint32_t failureResponse, Callback onComplete) {
          if (cap.constraints.bufferWidth == 0 || cap.constraints.bufferHeight == 0) {
@@ -491,7 +476,7 @@ index 239c492..7453bf7 100644
            finish(failureResponse, {});
            return;
          }
-@@ -497,14 +497,14 @@ namespace xdpu {
+@@ -497,14 +497,14 @@
  
          cap.fd = memfd_create("umbriel-screenshot", MFD_CLOEXEC | MFD_ALLOW_SEALING);
          if (cap.fd < 0 || ftruncate(cap.fd, static_cast<off_t>(cap.mappingSize)) < 0) {
@@ -508,7 +493,7 @@ index 239c492..7453bf7 100644
            finish(failureResponse, {});
            return;
          }
-@@ -513,7 +513,7 @@ namespace xdpu {
+@@ -513,7 +513,7 @@
              cap.constraints.bufferWidth, cap.constraints.bufferHeight, format, stride, cap.fd, cap.mappingSize
          );
          if (cap.buffer == nullptr) {
@@ -517,7 +502,7 @@ index 239c492..7453bf7 100644
            finish(failureResponse, {});
            return;
          }
-@@ -546,7 +546,7 @@ namespace xdpu {
+@@ -546,7 +546,7 @@
                if (!self || self->done) {
                  return;
                }
@@ -526,7 +511,7 @@ index 239c492..7453bf7 100644
                self->finish(failureResponse, {});
              }
          );
-@@ -618,7 +618,7 @@ namespace xdpu {
+@@ -618,7 +618,7 @@
  
        void runChooser() {
          if (portal.config.screencast.chooserCmd.empty()) {
@@ -535,7 +520,7 @@ index 239c492..7453bf7 100644
            finish(1, {});
            return;
          }
-@@ -632,7 +632,7 @@ namespace xdpu {
+@@ -632,7 +632,7 @@
                  return;
                }
                if (child.commandNotFound()) {
@@ -544,7 +529,7 @@ index 239c492..7453bf7 100644
                      stderr, "screenshot: chooser command not found ({}); cancelling",
                      self->portal.config.screencast.chooserCmd
                  );
-@@ -687,7 +687,7 @@ namespace xdpu {
+@@ -687,7 +687,7 @@
          // and a later capture would sample that overlay instead of the content.
          outputs = portal.wayland.outputs();
          if (outputs.empty()) {
@@ -553,7 +538,7 @@ index 239c492..7453bf7 100644
            finish(1, {});
            return;
          }
-@@ -778,13 +778,13 @@ namespace xdpu {
+@@ -778,13 +778,13 @@
        void sample(const PickPoint& point) {
          const Frame* frame = frameAt(point);
          if (frame == nullptr) {
@@ -569,10 +554,8 @@ index 239c492..7453bf7 100644
            finish(1, {});
            return;
          }
-diff --git a/src/dbus/session.cpp b/src/dbus/session.cpp
-index 4197ffb..aa5a955 100644
---- a/src/dbus/session.cpp
-+++ b/src/dbus/session.cpp
+--- a/src/dbus/session.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/dbus/session.cpp	2026-12-15 09:12:18.993380852 +0700
 @@ -2,12 +2,12 @@
  
  #include "loop/loop.h"
@@ -587,7 +570,7 @@ index 4197ffb..aa5a955 100644
  #include <sdbus-c++/sdbus-c++.h>
  #include <spa/buffer/buffer.h>
  #include <spa/buffer/meta.h>
-@@ -189,7 +189,7 @@ namespace xdpu {
+@@ -189,7 +189,7 @@
          reconfiguring = true;
          reconfigureTarget = constraints;
          if (!stream->reconfigure(reconfigureTarget)) {
@@ -596,7 +579,7 @@ index 4197ffb..aa5a955 100644
            stop();
            if (backendClosedHandler) {
              backendClosedHandler();
-@@ -430,7 +430,7 @@ namespace xdpu {
+@@ -430,7 +430,7 @@
          try {
            object->emitSignal("Closed").onInterface(kSessionInterface).withArguments();
          } catch (const std::exception& error) {
@@ -605,10 +588,8 @@ index 4197ffb..aa5a955 100644
          }
        }
  
-diff --git a/src/loop/loop.cpp b/src/loop/loop.cpp
-index 6fd1717..362ce6a 100644
---- a/src/loop/loop.cpp
-+++ b/src/loop/loop.cpp
+--- a/src/loop/loop.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/loop/loop.cpp	2026-12-15 09:12:18.993457537 +0700
 @@ -1,10 +1,11 @@
  #include "loop/loop.h"
  
@@ -622,7 +603,7 @@ index 6fd1717..362ce6a 100644
  #include <stdexcept>
  #include <string>
  #include <sys/epoll.h>
-@@ -76,7 +77,7 @@ namespace xdpu {
+@@ -76,7 +77,7 @@
      event.data.u64 = static_cast<uint64_t>(id);
  
      if (::epoll_ctl(m_impl->epollFd, EPOLL_CTL_ADD, fd, &event) < 0) {
@@ -631,7 +612,7 @@ index 6fd1717..362ce6a 100644
        return 0;
      }
  
-@@ -95,7 +96,7 @@ namespace xdpu {
+@@ -95,7 +96,7 @@
      event.data.u64 = static_cast<uint64_t>(id);
  
      if (::epoll_ctl(m_impl->epollFd, EPOLL_CTL_MOD, it->second.fd, &event) < 0) {
@@ -640,7 +621,7 @@ index 6fd1717..362ce6a 100644
        return;
      }
  
-@@ -109,7 +110,7 @@ namespace xdpu {
+@@ -109,7 +110,7 @@
      }
  
      if (::epoll_ctl(m_impl->epollFd, EPOLL_CTL_DEL, it->second.fd, nullptr) < 0 && errno != EBADF && errno != ENOENT) {
@@ -649,7 +630,7 @@ index 6fd1717..362ce6a 100644
      }
  
      m_impl->fds.erase(it);
-@@ -122,7 +123,7 @@ namespace xdpu {
+@@ -122,7 +123,7 @@
  
      const int timerFd = ::timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC);
      if (timerFd < 0) {
@@ -658,7 +639,7 @@ index 6fd1717..362ce6a 100644
        return 0;
      }
  
-@@ -135,7 +136,7 @@ namespace xdpu {
+@@ -135,7 +136,7 @@
      }
  
      if (::timerfd_settime(timerFd, 0, &spec, nullptr) < 0) {
@@ -667,7 +648,7 @@ index 6fd1717..362ce6a 100644
        closeFd(timerFd);
        return 0;
      }
-@@ -146,7 +147,7 @@ namespace xdpu {
+@@ -146,7 +147,7 @@
      event.data.u64 = static_cast<uint64_t>(id);
  
      if (::epoll_ctl(m_impl->epollFd, EPOLL_CTL_ADD, timerFd, &event) < 0) {
@@ -676,7 +657,7 @@ index 6fd1717..362ce6a 100644
        closeFd(timerFd);
        return 0;
      }
-@@ -160,7 +161,7 @@ namespace xdpu {
+@@ -160,7 +161,7 @@
                                  continue;
                                }
                                if (errno != EAGAIN && errno != EWOULDBLOCK) {
@@ -685,7 +666,7 @@ index 6fd1717..362ce6a 100644
                                }
                                break;
                              }
-@@ -203,7 +204,7 @@ namespace xdpu {
+@@ -203,7 +204,7 @@
          if (errno == EINTR) {
            continue;
          }
@@ -694,10 +675,8 @@ index 6fd1717..362ce6a 100644
          break;
        }
  
-diff --git a/src/main.cpp b/src/main.cpp
-index fe3cb9e..aa1db07 100644
---- a/src/main.cpp
-+++ b/src/main.cpp
+--- a/src/main.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/main.cpp	2026-12-15 09:12:18.993514424 +0700
 @@ -2,6 +2,7 @@
  #include "dbus/dbus.h"
  #include "loop/loop.h"
@@ -714,7 +693,7 @@ index fe3cb9e..aa1db07 100644
  #include <sys/epoll.h>
  #include <sys/signalfd.h>
  #include <unistd.h>
-@@ -23,7 +23,7 @@ int main() {
+@@ -23,7 +23,7 @@
      sigaddset(&mask, SIGINT);
      sigaddset(&mask, SIGTERM);
      if (sigprocmask(SIG_BLOCK, &mask, nullptr) < 0) {
@@ -723,7 +702,7 @@ index fe3cb9e..aa1db07 100644
        return 1;
      }
  
-@@ -50,7 +50,7 @@ int main() {
+@@ -50,7 +50,7 @@
  
      const int sigFd = signalfd(-1, &mask, SFD_NONBLOCK | SFD_CLOEXEC);
      if (sigFd < 0) {
@@ -732,7 +711,7 @@ index fe3cb9e..aa1db07 100644
        return 1;
      }
  
-@@ -66,7 +66,7 @@ int main() {
+@@ -66,7 +66,7 @@
            continue;
          }
          if (size < 0 && errno != EAGAIN && errno != EWOULDBLOCK) {
@@ -741,7 +720,7 @@ index fe3cb9e..aa1db07 100644
          }
          break;
        }
-@@ -74,7 +74,7 @@ int main() {
+@@ -74,7 +74,7 @@
      });
  
      if (sigWatch == 0) {
@@ -750,7 +729,7 @@ index fe3cb9e..aa1db07 100644
        close(sigFd);
        return 1;
      }
-@@ -84,7 +84,7 @@ int main() {
+@@ -84,7 +84,7 @@
      close(sigFd);
      return wayland.connected() ? 0 : 1;
    } catch (const std::exception& error) {
@@ -759,10 +738,8 @@ index fe3cb9e..aa1db07 100644
      return 1;
    }
  }
-diff --git a/src/picker/main.cpp b/src/picker/main.cpp
-index c7f4eef..55d0ed5 100644
---- a/src/picker/main.cpp
-+++ b/src/picker/main.cpp
+--- a/src/picker/main.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/picker/main.cpp	2026-12-15 09:12:18.993557094 +0700
 @@ -9,6 +9,7 @@
  #include "picker/picker_window.h"
  #include "picker/request.h"
@@ -779,7 +756,7 @@ index c7f4eef..55d0ed5 100644
  #include <stdexcept>
  #include <utility>
  #include <wayland-client.h>
-@@ -131,7 +131,7 @@ int main() {
+@@ -131,7 +131,7 @@
    try {
      run(request);
    } catch (const std::exception& error) {
@@ -788,10 +765,8 @@ index c7f4eef..55d0ed5 100644
      status = EXIT_FAILURE;
    }
    std::signal(SIGTERM, previousTerm);
-diff --git a/src/picker/picker_window.cpp b/src/picker/picker_window.cpp
-index c327d3f..cbbed7e 100644
---- a/src/picker/picker_window.cpp
-+++ b/src/picker/picker_window.cpp
+--- a/src/picker/picker_window.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/picker/picker_window.cpp	2026-12-15 09:12:45.296432678 +0700
 @@ -4,6 +4,7 @@
  #include "core/input/key_symbols.h"
  #include "core/ui_phase.h"
@@ -800,7 +775,7 @@ index c327d3f..cbbed7e 100644
  #include "render/animation/animation_manager.h"
  #include "render/core/texture_manager.h"
  #include "render/render_context.h"
-@@ -31,7 +32,6 @@
+@@ -32,7 +33,6 @@
  #include <functional>
  #include <linux/input-event-codes.h>
  #include <nlohmann/json.hpp>
@@ -808,7 +783,16 @@ index c327d3f..cbbed7e 100644
  #include <ranges>
  #include <stdexcept>
  #include <utility>
-@@ -893,7 +893,7 @@ namespace xdpu::picker {
+@@ -1066,7 +1066,7 @@
+       }
+       m_selector = std::make_unique<RegionSelector>(m_connection, outputs, m_region);
+     } catch (const std::exception& error) {
+-      std::println(stderr, "umbriel-share-picker: cannot select a region: {}", error.what());
++      xdpu::println(stderr, "umbriel-share-picker: cannot select a region: {}", error.what());
+       createSurface();
+     }
+   }
+@@ -1160,7 +1160,7 @@
      if (m_previews) {
        m_previews->stop();
      }
@@ -817,10 +801,8 @@ index c327d3f..cbbed7e 100644
      std::fflush(stdout);
    }
  
-diff --git a/src/picker/previews.cpp b/src/picker/previews.cpp
-index 9c9c206..70fc4a5 100644
---- a/src/picker/previews.cpp
-+++ b/src/picker/previews.cpp
+--- a/src/picker/previews.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/picker/previews.cpp	2026-12-15 09:12:18.993698690 +0700
 @@ -1,6 +1,7 @@
  #include "picker/previews.h"
  
@@ -837,7 +819,7 @@ index 9c9c206..70fc4a5 100644
  #include <sys/mman.h>
  #include <thread>
  #include <unistd.h>
-@@ -231,7 +231,7 @@ namespace xdpu {
+@@ -304,7 +304,7 @@
              }
            }
          } catch (const std::exception& error) {
@@ -846,10 +828,8 @@ index 9c9c206..70fc4a5 100644
          }
          {
            std::scoped_lock lock(mutex);
-diff --git a/src/picker/request.cpp b/src/picker/request.cpp
-index 2a47790..a83ba91 100644
---- a/src/picker/request.cpp
-+++ b/src/picker/request.cpp
+--- a/src/picker/request.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/picker/request.cpp	2026-12-15 09:12:18.993748434 +0700
 @@ -1,8 +1,9 @@
  #include "picker/request.h"
  
@@ -861,7 +841,7 @@ index 2a47790..a83ba91 100644
  
  using nlohmann::json;
  
-@@ -94,7 +95,7 @@ namespace xdpu::picker {
+@@ -96,7 +97,7 @@
          }
        }
      } catch (const json::exception& error) {
@@ -870,10 +850,8 @@ index 2a47790..a83ba91 100644
      }
  
      return request;
-diff --git a/src/pipewire/pipewire.cpp b/src/pipewire/pipewire.cpp
-index 28b9f60..1058aba 100644
---- a/src/pipewire/pipewire.cpp
-+++ b/src/pipewire/pipewire.cpp
+--- a/src/pipewire/pipewire.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/pipewire/pipewire.cpp	2026-12-15 09:12:18.993756733 +0700
 @@ -1,6 +1,7 @@
  #include "pipewire/pipewire.h"
  
@@ -890,7 +868,7 @@ index 28b9f60..1058aba 100644
  #include <spa/buffer/alloc.h>
  #include <spa/buffer/meta.h>
  #include <spa/param/buffers.h>
-@@ -189,7 +189,7 @@ namespace xdpu {
+@@ -189,7 +189,7 @@
        }
        // The core is still emitting this event; reconnect from the next createStream().
        static_cast<CoreConnection*>(data)->lost = true;
@@ -899,7 +877,7 @@ index 28b9f60..1058aba 100644
      }
  
      constexpr pw_core_events kCoreEvents = {
-@@ -463,13 +463,13 @@ namespace xdpu {
+@@ -463,13 +463,13 @@
        const size_t size = static_cast<size_t>(stride) * height;
        const int fd = createMemfd("umbriel-pw-shm", size);
        if (fd < 0) {
@@ -915,7 +893,7 @@ index 28b9f60..1058aba 100644
          close(fd);
          return nullptr;
        }
-@@ -499,7 +499,7 @@ namespace xdpu {
+@@ -499,7 +499,7 @@
  
        if (allocation.bo != nullptr) {
          if (buffer->n_datas != allocation.planes.size()) {
@@ -924,7 +902,7 @@ index 28b9f60..1058aba 100644
                stderr, "pipewire: expected {} DMA-BUF planes, got {}", allocation.planes.size(), buffer->n_datas
            );
            return;
-@@ -560,7 +560,7 @@ namespace xdpu {
+@@ -560,7 +560,7 @@
        const int dataTypes = choice.dmabuf ? (1 << SPA_DATA_DmaBuf) : (1 << SPA_DATA_MemFd);
        const int blocks = choice.dmabuf ? dmabufPlaneCount(choice) : 1;
        if (blocks <= 0) {
@@ -933,7 +911,7 @@ index 28b9f60..1058aba 100644
              stderr, "pipewire: cannot determine plane count for DMA-BUF format 0x{:08x} modifier 0x{:016x}", choice.drm,
              static_cast<unsigned long long>(choice.modifier)
          );
-@@ -633,7 +633,7 @@ namespace xdpu {
+@@ -633,7 +633,7 @@
        }
        pw_core* connected = pw_context_connect(context, nullptr, 0);
        if (connected == nullptr) {
@@ -942,7 +920,7 @@ index 28b9f60..1058aba 100644
          return false;
        }
        core = std::make_shared<CoreConnection>(connected);
-@@ -694,7 +694,7 @@ namespace xdpu {
+@@ -694,7 +694,7 @@
          } else {
            // Say so: a consumer that cannot import dmabuf sees only "no more
            // input formats" on its side, with nothing here naming the cause.
@@ -951,7 +929,7 @@ index 28b9f60..1058aba 100644
          }
        }
        return list;
-@@ -704,7 +704,7 @@ namespace xdpu {
+@@ -704,7 +704,7 @@
        (void)oldState;
        auto* stream = static_cast<PipeWireStream*>(data);
        if (state == PW_STREAM_STATE_ERROR) {
@@ -960,7 +938,7 @@ index 28b9f60..1058aba 100644
        }
        const auto stateChanged = stream->onStateChanged;
        const auto processRequest = stream->onProcessRequest;
-@@ -763,7 +763,7 @@ namespace xdpu {
+@@ -763,7 +763,7 @@
  
        const FormatChoice choice = impl.currentChoice();
        if (!choice.valid) {
@@ -969,7 +947,7 @@ index 28b9f60..1058aba 100644
          return;
        }
  
-@@ -828,14 +828,14 @@ namespace xdpu {
+@@ -828,14 +828,14 @@
  
      m_impl->pwLoop = pw_loop_new(nullptr);
      if (m_impl->pwLoop == nullptr) {
@@ -986,7 +964,7 @@ index 28b9f60..1058aba 100644
        return;
      }
  
-@@ -874,14 +874,14 @@ namespace xdpu {
+@@ -874,14 +874,14 @@
      );
      stream->m_impl->stream = pw_stream_new(m_impl->core->core, "umbriel-screen-capture", props);
      if (stream->m_impl->stream == nullptr) {
@@ -1003,7 +981,7 @@ index 28b9f60..1058aba 100644
        return nullptr;
      }
  
-@@ -891,7 +891,7 @@ namespace xdpu {
+@@ -891,7 +891,7 @@
          stream->m_impl->stream, PW_DIRECTION_OUTPUT, PW_ID_ANY, flags, params.pods.data(), params.pods.size()
      );
      if (rc < 0) {
@@ -1012,7 +990,7 @@ index 28b9f60..1058aba 100644
        return nullptr;
      }
  
-@@ -1075,7 +1075,7 @@ namespace xdpu {
+@@ -1075,7 +1075,7 @@
  
      const int rc = pw_stream_update_params(m_impl->stream, params.pods.data(), params.pods.size());
      if (rc < 0) {
@@ -1021,7 +999,7 @@ index 28b9f60..1058aba 100644
        m_impl->width = previousWidth;
        m_impl->height = previousHeight;
        m_impl->constraints = std::move(previousConstraints);
-@@ -1104,7 +1104,7 @@ namespace xdpu {
+@@ -1104,7 +1104,7 @@
      }
      const int rc = pw_stream_set_active(m_impl->stream, active);
      if (rc < 0) {
@@ -1030,10 +1008,8 @@ index 28b9f60..1058aba 100644
        return false;
      }
      return true;
-diff --git a/src/shortcuts/main.cpp b/src/shortcuts/main.cpp
-index b86a976..2af373f 100644
---- a/src/shortcuts/main.cpp
-+++ b/src/shortcuts/main.cpp
+--- a/src/shortcuts/main.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/shortcuts/main.cpp	2026-12-15 09:12:18.993919987 +0700
 @@ -10,6 +10,7 @@
  #include "picker/decoration.h"
  #include "picker/main_loop.h"
@@ -1050,7 +1026,7 @@ index b86a976..2af373f 100644
  #include <set>
  #include <stdexcept>
  #include <string>
-@@ -657,7 +657,7 @@ int main(int argc, char** argv) {
+@@ -657,7 +657,7 @@
      std::signal(SIGINT, xdpu::shortcuts::stop);
      xdpu::shortcuts::run(filter);
    } catch (const std::exception& error) {
@@ -1059,10 +1035,8 @@ index b86a976..2af373f 100644
      return EXIT_FAILURE;
    }
    return EXIT_SUCCESS;
-diff --git a/src/umbriel/ipc.cpp b/src/umbriel/ipc.cpp
-index 476c474..f184d91 100644
---- a/src/umbriel/ipc.cpp
-+++ b/src/umbriel/ipc.cpp
+--- a/src/umbriel/ipc.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/umbriel/ipc.cpp	2026-12-15 09:12:18.993996200 +0700
 @@ -1,6 +1,7 @@
  #include "umbriel/ipc.h"
  
@@ -1079,7 +1053,7 @@ index 476c474..f184d91 100644
  #include <string_view>
  #include <sys/epoll.h>
  #include <sys/socket.h>
-@@ -60,18 +60,18 @@ namespace xdpu {
+@@ -60,18 +60,18 @@
            focusedWindowHandler(std::move(focusedWindowHandler)), focusedOutputHandler(std::move(focusedOutputHandler)) {
        const std::string path = socketPath();
        if (path.empty()) {
@@ -1101,7 +1075,7 @@ index 476c474..f184d91 100644
          closeFd(fd);
          fd = -1;
          return;
-@@ -79,7 +79,7 @@ namespace xdpu {
+@@ -79,7 +79,7 @@
        address.sun_family = AF_UNIX;
        path.copy(address.sun_path, path.size());
        if (connect(fd, reinterpret_cast<sockaddr*>(&address), sizeof(address)) < 0) {
@@ -1110,7 +1084,7 @@ index 476c474..f184d91 100644
          closeFd(fd);
          fd = -1;
          return;
-@@ -97,7 +97,7 @@ namespace xdpu {
+@@ -97,7 +97,7 @@
          if (written < 0 && errno == EINTR) {
            continue;
          }
@@ -1119,7 +1093,7 @@ index 476c474..f184d91 100644
          closeFd(fd);
          fd = -1;
          return;
-@@ -105,7 +105,7 @@ namespace xdpu {
+@@ -105,7 +105,7 @@
  
        const int flags = fcntl(fd, F_GETFL, 0);
        if (flags < 0 || fcntl(fd, F_SETFL, flags | O_NONBLOCK) < 0) {
@@ -1128,7 +1102,7 @@ index 476c474..f184d91 100644
          closeFd(fd);
          fd = -1;
          return;
-@@ -151,7 +151,7 @@ namespace xdpu {
+@@ -151,7 +151,7 @@
            loop.updateFd(watch, EPOLLIN | EPOLLOUT | EPOLLERR | EPOLLHUP);
            return;
          }
@@ -1137,7 +1111,7 @@ index 476c474..f184d91 100644
          disconnect();
          return;
        }
-@@ -201,7 +201,7 @@ namespace xdpu {
+@@ -201,7 +201,7 @@
            continue;
          }
          if (errno != EAGAIN && errno != EWOULDBLOCK) {
@@ -1146,7 +1120,7 @@ index 476c474..f184d91 100644
            disconnect();
            return;
          }
-@@ -218,11 +218,11 @@ namespace xdpu {
+@@ -218,11 +218,11 @@
          try {
            handleLine(line);
          } catch (const nlohmann::json::exception& error) {
@@ -1160,10 +1134,8 @@ index 476c474..f184d91 100644
          disconnect();
        }
      }
-diff --git a/src/wayland/wayland.cpp b/src/wayland/wayland.cpp
-index 85f5cd7..1a76752 100644
---- a/src/wayland/wayland.cpp
-+++ b/src/wayland/wayland.cpp
+--- a/src/wayland/wayland.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/src/wayland/wayland.cpp	2026-12-15 09:12:45.296537485 +0700
 @@ -1,6 +1,7 @@
  #include "wayland/wayland.h"
  
@@ -1180,7 +1152,7 @@ index 85f5cd7..1a76752 100644
  #include <string_view>
  #include <sys/epoll.h>
  #include <sys/mman.h>
-@@ -122,7 +122,7 @@ namespace xdpu {
+@@ -124,7 +124,7 @@
        }
        disconnected = true;
        cancelPreparedRead();
@@ -1189,7 +1161,7 @@ index 85f5cd7..1a76752 100644
        loop.quit();
      }
  
-@@ -720,14 +720,14 @@ namespace xdpu {
+@@ -726,14 +726,14 @@
  
        const uint32_t format = preferredCursorFormat(constraints.shmFormats);
        if (format == 0) {
@@ -1206,7 +1178,7 @@ index 85f5cd7..1a76752 100644
          return false;
        }
  
-@@ -736,14 +736,14 @@ namespace xdpu {
+@@ -742,14 +742,14 @@
          if (fd >= 0) {
            close(fd);
          }
@@ -1223,7 +1195,7 @@ index 85f5cd7..1a76752 100644
          return false;
        }
  
-@@ -1144,7 +1144,7 @@ namespace xdpu {
+@@ -1156,7 +1156,7 @@
          // original cursor-free session instead of recreating it with
          // PAINT_CURSORS.  This degrades to a hidden cursor rather than
          // irreversibly baking one into every frame.
@@ -1232,7 +1204,7 @@ index 85f5cd7..1a76752 100644
        }
        impl.flushDisplay();
        return capture;
-@@ -1155,7 +1155,7 @@ namespace xdpu {
+@@ -1167,7 +1167,7 @@
    WaylandContext::WaylandContext(Loop& loop) : m_impl(std::make_unique<Impl>(*this, loop)) {
      m_impl->display = wl_display_connect(nullptr);
      if (m_impl->display == nullptr) {
@@ -1241,7 +1213,7 @@ index 85f5cd7..1a76752 100644
        return;
      }
  
-@@ -1240,12 +1240,12 @@ namespace xdpu {
+@@ -1254,12 +1254,12 @@
        const std::string& outputName, CaptureCursorMode cursorMode, ConstraintsCallback constraintsCb
    ) {
      if (m_impl->outputSourceManager == nullptr) {
@@ -1256,7 +1228,22 @@ index 85f5cd7..1a76752 100644
        return nullptr;
      }
  
-@@ -1264,12 +1264,12 @@ namespace xdpu {
+@@ -1279,12 +1279,12 @@
+       ConstraintsCallback constraintsCb
+   ) {
+     if (m_impl->regionSourceManager == nullptr) {
+-      std::println(stderr, "wayland: output region capture is unavailable");
++      xdpu::println(stderr, "wayland: output region capture is unavailable");
+       return nullptr;
+     }
+     Impl::OutputState* output = m_impl->findOutput(outputName);
+     if (output == nullptr) {
+-      std::println(stderr, "wayland: output '{}' is unavailable", outputName);
++      xdpu::println(stderr, "wayland: output '{}' is unavailable", outputName);
+       return nullptr;
+     }
+ 
+@@ -1308,12 +1308,12 @@
        const std::string& identifier, CaptureCursorMode cursorMode, ConstraintsCallback constraintsCb
    ) {
      if (m_impl->toplevelSourceManager == nullptr) {
@@ -1271,10 +1258,8 @@ index 85f5cd7..1a76752 100644
        return nullptr;
      }
  
-diff --git a/tests/capture_transform.cpp b/tests/capture_transform.cpp
-index f30f328..2101b4a 100644
---- a/tests/capture_transform.cpp
-+++ b/tests/capture_transform.cpp
+--- a/tests/capture_transform.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/tests/capture_transform.cpp	2026-12-15 09:12:18.994183172 +0700
 @@ -1,15 +1,16 @@
  #include "wayland/capture_transform.h"
  
@@ -1294,10 +1279,8 @@ index f30f328..2101b4a 100644
        std::exit(EXIT_FAILURE);
      }
    }
-diff --git a/tests/daemon_shutdown.cpp b/tests/daemon_shutdown.cpp
-index 9cd90aa..734a623 100644
---- a/tests/daemon_shutdown.cpp
-+++ b/tests/daemon_shutdown.cpp
+--- a/tests/daemon_shutdown.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/tests/daemon_shutdown.cpp	2026-12-15 09:12:18.994228277 +0700
 @@ -1,5 +1,6 @@
  #include "dbus/global_shortcuts_credentials.h"
  #include "global_shortcuts_fixture.h"
@@ -1313,7 +1296,7 @@ index 9cd90aa..734a623 100644
  #include <sdbus-c++/sdbus-c++.h>
  #include <utility>
  
-@@ -272,10 +272,10 @@ int main(int argc, char** argv) {
+@@ -272,10 +272,10 @@
      const Runtime runtime;
      checkShutdown(argv[1], SIGTERM);
      checkShutdown(argv[1], SIGINT);
@@ -1326,10 +1309,8 @@ index 9cd90aa..734a623 100644
      return EXIT_FAILURE;
    }
  }
-diff --git a/tests/global_shortcuts_client.cpp b/tests/global_shortcuts_client.cpp
-index 1121a20..8d99ca8 100644
---- a/tests/global_shortcuts_client.cpp
-+++ b/tests/global_shortcuts_client.cpp
+--- a/tests/global_shortcuts_client.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/tests/global_shortcuts_client.cpp	2026-12-15 09:12:18.994278171 +0700
 @@ -1,5 +1,6 @@
  #include "global_shortcuts_fixture.h"
  #include "loop/loop.h"
@@ -1345,7 +1326,7 @@ index 1121a20..8d99ca8 100644
  #include <stdexcept>
  #include <string>
  #include <sys/socket.h>
-@@ -397,10 +397,10 @@ int main() {
+@@ -397,10 +397,10 @@
      malformedRepliesAndTimeouts();
      validationLimitsAndReentrancy();
    } catch (const std::exception& error) {
@@ -1358,10 +1339,8 @@ index 1121a20..8d99ca8 100644
        "global shortcut transport, lifecycle, bounds, deadlines, and "
        "reentrancy passed"
    );
-diff --git a/tests/global_shortcuts_credentials.cpp b/tests/global_shortcuts_credentials.cpp
-index 137a173..bf99bcb 100644
---- a/tests/global_shortcuts_credentials.cpp
-+++ b/tests/global_shortcuts_credentials.cpp
+--- a/tests/global_shortcuts_credentials.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/tests/global_shortcuts_credentials.cpp	2026-12-15 09:12:18.994336861 +0700
 @@ -1,5 +1,7 @@
  #include "dbus/global_shortcuts_credentials.h"
  
@@ -1378,7 +1357,7 @@ index 137a173..bf99bcb 100644
  #include <stdexcept>
  #include <string>
  #include <sys/stat.h>
-@@ -457,10 +458,10 @@ int main() {
+@@ -457,10 +458,10 @@
      invalidState();
      unsafeFiles();
      boundsAndAtomicFailure();
@@ -1391,10 +1370,8 @@ index 137a173..bf99bcb 100644
      return 1;
    }
  }
-diff --git a/tests/global_shortcuts_portal.cpp b/tests/global_shortcuts_portal.cpp
-index 45f38d2..856fc58 100644
---- a/tests/global_shortcuts_portal.cpp
-+++ b/tests/global_shortcuts_portal.cpp
+--- a/tests/global_shortcuts_portal.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/tests/global_shortcuts_portal.cpp	2026-12-15 09:12:18.994402064 +0700
 @@ -3,6 +3,7 @@
  #include "dbus/request.h"
  #include "dbus/screenshot.h"
@@ -1411,7 +1388,7 @@ index 45f38d2..856fc58 100644
  #include <sdbus-c++/sdbus-c++.h>
  #include <set>
  #include <source_location>
-@@ -679,10 +679,10 @@ int main() {
+@@ -679,10 +679,10 @@
      restoredRebindWaitsForPersistence();
      validationMissingBridgeAndDeadlines();
      screenshotRequiresFrontend();
@@ -1424,10 +1401,8 @@ index 45f38d2..856fc58 100644
      return EXIT_FAILURE;
    }
  }
-diff --git a/tests/global_shortcuts_portal_client.cpp b/tests/global_shortcuts_portal_client.cpp
-index fcced9a..8ab7f75 100644
---- a/tests/global_shortcuts_portal_client.cpp
-+++ b/tests/global_shortcuts_portal_client.cpp
+--- a/tests/global_shortcuts_portal_client.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/tests/global_shortcuts_portal_client.cpp	2026-12-15 09:12:18.994476193 +0700
 @@ -1,5 +1,7 @@
  // Drives the public GlobalShortcuts frontend. JSON commands on stdin and JSON
  // events on stdout let an isolated test control approval and input separately.
@@ -1444,7 +1419,7 @@ index fcced9a..8ab7f75 100644
  #include <sdbus-c++/sdbus-c++.h>
  #include <stdexcept>
  #include <string>
-@@ -36,7 +37,7 @@ namespace {
+@@ -36,7 +37,7 @@
      }
    }
  
@@ -1453,7 +1428,7 @@ index fcced9a..8ab7f75 100644
  
    Json shortcutsJson(const Shortcuts& shortcuts) {
      Json result = Json::array();
-@@ -452,20 +453,20 @@ namespace {
+@@ -452,20 +453,20 @@
  int main(int argc, char** argv) {
    setvbuf(stdout, nullptr, _IOLBF, 0);
    if (argc == 2 && std::string_view(argv[1]) == "--help") {
@@ -1485,7 +1460,7 @@ index fcced9a..8ab7f75 100644
      return EXIT_SUCCESS;
    }
    try {
-@@ -484,10 +485,10 @@ int main(int argc, char** argv) {
+@@ -484,10 +485,10 @@
      client.run();
      return EXIT_SUCCESS;
    } catch (const Json::exception&) {
@@ -1498,10 +1473,8 @@ index fcced9a..8ab7f75 100644
      return EXIT_FAILURE;
    }
  }
-diff --git a/tests/input_capture_client.cpp b/tests/input_capture_client.cpp
-index 0680577..c5d16f8 100644
---- a/tests/input_capture_client.cpp
-+++ b/tests/input_capture_client.cpp
+--- a/tests/input_capture_client.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/tests/input_capture_client.cpp	2026-12-15 09:12:18.994544312 +0700
 @@ -1,6 +1,8 @@
  // Drives the real portal frontend and keeps its D-Bus session and EI receiver
  // alive together. Stdin commands let an isolated compositor supply physical
@@ -1519,7 +1492,7 @@ index 0680577..c5d16f8 100644
  #include <sdbus-c++/sdbus-c++.h>
  #include <sstream>
  #include <stdexcept>
-@@ -42,13 +43,13 @@ namespace {
+@@ -42,13 +43,13 @@
              }
              m_activation = options.at("activation_id").get<uint32_t>();
              const uint32_t barrier = options.contains("barrier_id") ? options.at("barrier_id").get<uint32_t>() : 0;
@@ -1535,7 +1508,7 @@ index 0680577..c5d16f8 100644
              }
            });
        m_portal->uponSignal("Disabled")
-@@ -62,7 +63,7 @@ namespace {
+@@ -62,7 +63,7 @@
            .onInterface(kInterface)
            .call([this](const sdbus::ObjectPath& session, Dict options) {
              if (session == m_session) {
@@ -1544,7 +1517,7 @@ index 0680577..c5d16f8 100644
              }
            });
        sdbus::Variant version;
-@@ -164,7 +165,7 @@ namespace {
+@@ -164,7 +165,7 @@
            const uint64_t y = ei_region_get_y(region);
            const uint64_t width = ei_region_get_width(region);
            const uint64_t height = ei_region_get_height(region);
@@ -1553,7 +1526,7 @@ index 0680577..c5d16f8 100644
                "ei-region label={} x={} y={} width={} height={} scale={:.3f}", label, x, y, width, height,
                ei_region_get_physical_scale(region)
            );
-@@ -175,7 +176,7 @@ namespace {
+@@ -175,7 +176,7 @@
            ++count;
          }
        }
@@ -1562,7 +1535,7 @@ index 0680577..c5d16f8 100644
            "ei-regions label={} count={} width={} height={}", label, count, count != 0 ? right - minimumX : 0,
            count != 0 ? bottom - minimumY : 0
        );
-@@ -196,7 +197,7 @@ namespace {
+@@ -196,7 +197,7 @@
        m_sessionOpen = true;
        m_activation = 0;
        m_zoneSet = 0;
@@ -1571,7 +1544,7 @@ index 0680577..c5d16f8 100644
      }
  
      void request(const std::string& method, const std::function<void(const Dict&, sdbus::ObjectPath&)>& invoke) {
-@@ -206,7 +207,7 @@ namespace {
+@@ -206,7 +207,7 @@
        proxy->uponSignal("Response")
            .onInterface("org.freedesktop.portal.Request")
            .call([this, method](uint32_t status, Dict results) {
@@ -1580,7 +1553,7 @@ index 0680577..c5d16f8 100644
              if (status != 0) {
                if (method == "Start") {
                  m_sessionOpen = false;
-@@ -217,7 +218,7 @@ namespace {
+@@ -217,7 +218,7 @@
                const auto capabilities = results.at("capabilities").get<uint32_t>();
                m_lastRestoreToken =
                    results.contains("restore_token") ? results.at("restore_token").get<std::string>() : std::string{};
@@ -1589,7 +1562,7 @@ index 0680577..c5d16f8 100644
                    "started capabilities={} restore={} clipboard={}", capabilities,
                    results.contains("restore_token") ? 1U : 0U,
                    results.contains("clipboard_enabled") && results.at("clipboard_enabled").get<bool>() ? 1U : 0U
-@@ -225,17 +226,17 @@ namespace {
+@@ -225,17 +226,17 @@
              } else if (method == "GetZones") {
                m_zoneSet = results.at("zone_set").get<uint32_t>();
                const auto zones = results.at("zones").get<std::vector<Zone>>();
@@ -1611,7 +1584,7 @@ index 0680577..c5d16f8 100644
                }
              }
            });
-@@ -246,7 +247,7 @@ namespace {
+@@ -246,7 +247,7 @@
        if (returned != expected) {
          throw std::runtime_error("frontend ignored request handle token");
        }
@@ -1620,7 +1593,7 @@ index 0680577..c5d16f8 100644
      }
  
      void command(const std::string& line) {
-@@ -344,7 +345,7 @@ namespace {
+@@ -344,7 +345,7 @@
          m_portal->callMethod(action == "enable" ? "Enable" : "Disable")
              .onInterface(kInterface)
              .withArguments(m_session, Dict{});
@@ -1629,7 +1602,7 @@ index 0680577..c5d16f8 100644
        } else if (action == "release") {
          uint32_t activation = m_activation;
          double x = 400, y = 300;
-@@ -354,7 +355,7 @@ namespace {
+@@ -354,7 +355,7 @@
              {"cursor_position", sdbus::Variant(sdbus::Struct<double, double>{x, y})}
          };
          m_portal->callMethod("Release").onInterface(kInterface).withArguments(m_session, options);
@@ -1638,7 +1611,7 @@ index 0680577..c5d16f8 100644
        } else if (action == "close") {
          m_sessionProxy->callMethod("Close").onInterface("org.freedesktop.portal.Session");
          m_sessionOpen = false;
-@@ -390,7 +391,7 @@ namespace {
+@@ -390,7 +391,7 @@
        } else if (action == "mark") {
          std::string marker;
          input >> marker;
@@ -1647,7 +1620,7 @@ index 0680577..c5d16f8 100644
        } else if (action == "regions") {
          std::string label;
          if (!(input >> label)) {
-@@ -428,7 +429,7 @@ namespace {
+@@ -428,7 +429,7 @@
            ei_device* device = ei_event_get_device(event);
            if (ei_device_has_capability(device, EI_DEVICE_CAP_POINTER)) {
              m_pointers.push_back({ei_device_ref(device), ++m_nextPointerId});
@@ -1656,7 +1629,7 @@ index 0680577..c5d16f8 100644
            }
            break;
          }
-@@ -438,7 +439,7 @@ namespace {
+@@ -438,7 +439,7 @@
              if (pointer.device != device) {
                return false;
              }
@@ -1665,7 +1638,7 @@ index 0680577..c5d16f8 100644
              ei_device_unref(pointer.device);
              return true;
            });
-@@ -448,36 +449,38 @@ namespace {
+@@ -448,36 +449,38 @@
            std::puts("ei-device-ready");
            for (const auto& pointer : m_pointers) {
              if (pointer.device == ei_event_get_device(event)) {
@@ -1711,7 +1684,7 @@ index 0680577..c5d16f8 100644
                "ei-discrete x={} y={}", ei_event_scroll_get_discrete_dx(event), ei_event_scroll_get_discrete_dy(event)
            );
            break;
-@@ -519,7 +522,7 @@ int main() {
+@@ -519,7 +522,7 @@
      client.run();
      return 0;
    } catch (const std::exception& error) {
@@ -1720,10 +1693,8 @@ index 0680577..c5d16f8 100644
      return 1;
    }
  }
-diff --git a/tests/picker_theme.cpp b/tests/picker_theme.cpp
-index 63ff585..c385c0d 100644
---- a/tests/picker_theme.cpp
-+++ b/tests/picker_theme.cpp
+--- a/tests/picker_theme.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/tests/picker_theme.cpp	2026-12-15 09:12:18.994629682 +0700
 @@ -1,16 +1,16 @@
  #include "picker/theme.h"
 +#include "print.h"
@@ -1743,10 +1714,8 @@ index 63ff585..c385c0d 100644
        std::exit(EXIT_FAILURE);
      }
    }
-diff --git a/tests/pipewire_buffer_params.cpp b/tests/pipewire_buffer_params.cpp
-index e3aa381..fc3d169 100644
---- a/tests/pipewire_buffer_params.cpp
-+++ b/tests/pipewire_buffer_params.cpp
+--- a/tests/pipewire_buffer_params.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/tests/pipewire_buffer_params.cpp	2026-12-15 09:12:18.994673415 +0700
 @@ -1,9 +1,9 @@
  // Exercise the production parameter builder with controlled GBM responses.
  // Function sections let this test link without the unused Wayland/DBus paths.
@@ -1758,7 +1727,7 @@ index e3aa381..fc3d169 100644
  
  namespace {
    struct Fixture {
-@@ -28,7 +28,7 @@ namespace {
+@@ -28,7 +28,7 @@
  
    void require(bool condition, const char* message) {
      if (!condition) {
@@ -1767,10 +1736,8 @@ index e3aa381..fc3d169 100644
        std::exit(EXIT_FAILURE);
      }
    }
-diff --git a/tests/screencast_test_client.cpp b/tests/screencast_test_client.cpp
-index f5f91dd..c45586f 100644
---- a/tests/screencast_test_client.cpp
-+++ b/tests/screencast_test_client.cpp
+--- a/tests/screencast_test_client.cpp	2026-12-14 21:06:59.000000000 +0700
++++ b/tests/screencast_test_client.cpp	2026-12-15 09:12:18.994722357 +0700
 @@ -1,5 +1,7 @@
  // Receives actual portal PipeWire frames in a private test session. Each armed
  // expectation requires a later frame with the requested dimensions and pixels.
@@ -1787,7 +1754,7 @@ index f5f91dd..c45586f 100644
  #include <sdbus-c++/sdbus-c++.h>
  #include <spa/buffer/meta.h>
  #include <spa/param/buffers.h>
-@@ -75,7 +76,7 @@ namespace {
+@@ -75,7 +76,7 @@
        m_sourceNode = streams.front().get<0>();
        require(m_sourceNode != 0 && m_sourceNode != PW_ID_ANY, "Start returned an invalid PipeWire node");
        if (startOnly) {
@@ -1796,7 +1763,7 @@ index f5f91dd..c45586f 100644
          return;
        }
  
-@@ -122,7 +123,7 @@ namespace {
+@@ -122,7 +123,7 @@
        require(flags >= 0 && fcntl(STDIN_FILENO, F_SETFL, flags | O_NONBLOCK) == 0, "cannot configure stdin");
        m_inputSource = pw_loop_add_io(pw_main_loop_get_loop(m_loop), STDIN_FILENO, SPA_IO_IN, false, inputReady, this);
        require(m_inputSource != nullptr, "cannot register stdin");
@@ -1805,7 +1772,7 @@ index f5f91dd..c45586f 100644
      }
  
      ~Client() {
-@@ -173,7 +174,7 @@ namespace {
+@@ -173,7 +174,7 @@
                    },
                    sdbus::return_slot
                );
@@ -1814,7 +1781,7 @@ index f5f91dd..c45586f 100644
        int inputFd = STDIN_FILENO;
        std::string input;
        while (!replied) {
-@@ -216,7 +217,7 @@ namespace {
+@@ -216,7 +217,7 @@
        if (failure) {
          throw *failure;
        }
@@ -1823,7 +1790,7 @@ index f5f91dd..c45586f 100644
      }
  
      static void require(bool condition, const char* message) {
-@@ -225,13 +226,13 @@ namespace {
+@@ -225,13 +226,13 @@
        }
      }
      void fail(const std::string& message) {
@@ -1839,7 +1806,7 @@ index f5f91dd..c45586f 100644
        if (state == PW_STREAM_STATE_ERROR) {
          self.fail(error ? error : "PipeWire stream error");
        }
-@@ -245,7 +246,7 @@ namespace {
+@@ -245,7 +246,7 @@
          self.fail("cannot parse negotiated video format");
          return;
        }
@@ -1848,7 +1815,7 @@ index f5f91dd..c45586f 100644
        std::array<uint8_t, 1024> storage{};
        spa_pod_builder builder = SPA_POD_BUILDER_INIT(storage.data(), storage.size());
        const spa_pod* params[]{
-@@ -294,7 +295,7 @@ namespace {
+@@ -294,7 +295,7 @@
                actual[i] = (static_cast<uint32_t>(pixel[2]) << 16) | (static_cast<uint32_t>(pixel[1]) << 8) | pixel[0];
              }
              ++self.m_frames;
@@ -1857,7 +1824,7 @@ index f5f91dd..c45586f 100644
                  "frame number={} width={} height={} pixels={:06x},{:06x},{:06x},{:06x}", self.m_frames, width, height,
                  actual[0], actual[1], actual[2], actual[3]
              );
-@@ -303,7 +304,7 @@ namespace {
+@@ -303,7 +304,7 @@
                  && width == self.m_width
                  && height == self.m_height
                  && actual == self.m_pixels) {
@@ -1866,7 +1833,7 @@ index f5f91dd..c45586f 100644
                self.m_expectation.clear();
              }
            }
-@@ -345,7 +346,7 @@ namespace {
+@@ -345,7 +346,7 @@
              return;
            }
            self.m_afterFrame = self.m_frames;
@@ -1875,7 +1842,7 @@ index f5f91dd..c45586f 100644
          } else {
            self.fail("unknown command: " + line);
            return;
-@@ -379,7 +380,7 @@ int main(int argc, char** argv) {
+@@ -379,7 +380,7 @@
      Client client(startOnly);
      return client.run();
    } catch (const std::exception& error) {

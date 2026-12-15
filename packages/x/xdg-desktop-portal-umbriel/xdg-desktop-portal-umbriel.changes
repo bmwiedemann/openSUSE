@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 15 01:58:23 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 1.1.0:
+  * chore(version): bump version
+  * feat(screencast): share a region of an output (#40)
+  * chore(flake): update flake.lock
+
+-------------------------------------------------------------------
 Thu Dec 10 09:29:45 UTC 2026 - Khang Lê <neyfua@proton.me>
 
 - Add print-compat.patch fixing Leap 16.0 and 16.1 builds

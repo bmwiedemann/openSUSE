@@ -17,47 +17,46 @@
 
 
 Name:           xdg-desktop-portal-umbriel
-Version:        1.0.0
+Version:        1.1.0
 Release:        0
 Summary:        XDG Desktop Portal for Umbriel
 License:        MIT
 URL:            https://github.com/noctalia-dev/xdg-desktop-portal-umbriel
 Source0:        %{name}-%{version}.tar.gz
 Patch0:         print-compat.patch
-
 BuildRequires:  cmake
-BuildRequires:  meson >= 1.3
 BuildRequires:  gcc-c++
+BuildRequires:  meson >= 1.3
+BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(cairo)
+BuildRequires:  pkgconfig(cairo-ft)
+BuildRequires:  pkgconfig(epoxy)
+BuildRequires:  pkgconfig(fontconfig)
+BuildRequires:  pkgconfig(freetype2)
+BuildRequires:  pkgconfig(gbm)
+BuildRequires:  pkgconfig(glesv2)
+BuildRequires:  pkgconfig(glib-2.0)
+BuildRequires:  pkgconfig(gtk4)
+BuildRequires:  pkgconfig(harfbuzz)
+BuildRequires:  pkgconfig(libdrm)
+BuildRequires:  pkgconfig(libei-1.0) >= 1.3
+BuildRequires:  pkgconfig(libpipewire-0.3)
+BuildRequires:  pkgconfig(nlohmann_json)
+BuildRequires:  pkgconfig(pango) >= 1.50
+BuildRequires:  pkgconfig(pangocairo)
+BuildRequires:  pkgconfig(pangoft2)
+BuildRequires:  pkgconfig(sdbus-c++) >= 2.0.0
+BuildRequires:  pkgconfig(stb)
+BuildRequires:  pkgconfig(tomlplusplus)
+BuildRequires:  pkgconfig(wayland-client)
+BuildRequires:  pkgconfig(wayland-egl)
+BuildRequires:  pkgconfig(wayland-protocols) >= 1.39
+BuildRequires:  pkgconfig(wayland-server)
+BuildRequires:  pkgconfig(xkbcommon)
 # SUSE 16.1 and newer ship a GCC that can build the project as-is; older releases need GCC 14 (or newer).
 %if 0%{?sle_version} && 0%{?sle_version} < 160100
 BuildRequires:  gcc14-c++
 %endif
-BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(sdbus-c++) >= 2.0.0
-BuildRequires:  pkgconfig(libpipewire-0.3)
-BuildRequires:  pkgconfig(wayland-client)
-BuildRequires:  pkgconfig(wayland-server)
-BuildRequires:  pkgconfig(wayland-egl)
-BuildRequires:  pkgconfig(wayland-protocols) >= 1.39
-BuildRequires:  pkgconfig(libdrm)
-BuildRequires:  pkgconfig(gbm)
-BuildRequires:  pkgconfig(cairo)
-BuildRequires:  pkgconfig(cairo-ft)
-BuildRequires:  pkgconfig(freetype2)
-BuildRequires:  pkgconfig(fontconfig)
-BuildRequires:  pkgconfig(harfbuzz)
-BuildRequires:  pkgconfig(pango) >= 1.50
-BuildRequires:  pkgconfig(pangocairo)
-BuildRequires:  pkgconfig(pangoft2)
-BuildRequires:  pkgconfig(xkbcommon)
-BuildRequires:  pkgconfig(glib-2.0)
-BuildRequires:  pkgconfig(tomlplusplus)
-BuildRequires:  pkgconfig(nlohmann_json)
-BuildRequires:  pkgconfig(gtk4)
-BuildRequires:  pkgconfig(libei-1.0) >= 1.3
-BuildRequires:  pkgconfig(epoxy)
-BuildRequires:  pkgconfig(glesv2)
-BuildRequires:  pkgconfig(stb)
 
 %description
 An xdg-desktop-portal backend for the Umbriel compositor.
