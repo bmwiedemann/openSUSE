@@ -18,10 +18,12 @@
 
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
-
+#
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           kmbox
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE PIM Libraries: Mailbox functionality
 License:        LGPL-2.1-or-later
@@ -39,18 +41,18 @@ Conflicts:      libKF6MBox5 < %{version}
 %description
 This package contains the basic packages for KDE PIM applications.
 
-%package -n libKPim6Mbox6
+%package -n libKPim6Mbox%{kpim6_soversion}
 Summary:        KDE PIM Libraries: Mailbox functionality
 Requires:       kmbox >= %{version}
 Obsoletes:      libKF5Mbox5 < %{version}
 Obsoletes:      libKPim5Mbox5 < %{version}
 
-%description  -n libKPim6Mbox6
+%description  -n libKPim6Mbox%{kpim6_soversion}
 This package provides the mailbox functionality for KDE PIM applications
 
 %package devel
 Summary:        KDE PIM Libraries: Build Environment
-Requires:       libKPim6Mbox6 = %{version}
+Requires:       libKPim6Mbox%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6Mime) >= %{kf6_version}
 
 %description devel
@@ -68,14 +70,14 @@ to develop KDE PIM applications.
 %install
 %kf6_install
 
-%ldconfig_scriptlets -n libKPim6Mbox6
+%ldconfig_scriptlets -n libKPim6Mbox%{kpim6_soversion}
 
 %files
 %license LICENSES/*
 %{_kf6_debugdir}/kmbox.categories
 %{_kf6_debugdir}/kmbox.renamecategories
 
-%files -n libKPim6Mbox6
+%files -n libKPim6Mbox%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6Mbox.so.*
 
 %files devel
