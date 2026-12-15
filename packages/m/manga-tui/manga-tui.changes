@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sat Dec 12 14:00:18 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 0.10.1:
+  * Fix MangaDex requests by using the correct API URL
+  * Add mouse support
+  * Fix the chapter cache for chapters in different languages
+- CVE-2025-3416: rust-openssl use-after-free in Md::fetch and
+  Cipher::fetch; the update drops openssl and uses rustls for TLS
+  (boo#1242636)
+- Refresh vendor.tar.zst
+- Vendor against upstream's Cargo.lock instead of updating the
+  dependencies, so the vendored crates match the release
+- Drop the openssl-devel BuildRequires, add pkgconfig explicitly
+  and use pkgconfig(dbus-1)
+- Declare the linked MPL-2.0 crates in License: (MIT AND MPL-2.0)
+
+-------------------------------------------------------------------
 Thu Nov 13 21:48:49 UTC 2025 - Muhammad Akbar Yanuar Mantari <mantarimay@pm.me>
 
 - Update to version 0.10.0:
@@ -22,4 +39,3 @@ Wed May 28 11:09:58 UTC 2025 - Muhammad Akbar Yanuar Mantari <mantarimay@pm.me>
 Fri Aug  9 08:31:28 UTC 2024 - Muhammad Akbar Yanuar Mantari <mantarimay@pm.me>
 
 - Initial package
-

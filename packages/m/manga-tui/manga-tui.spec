@@ -18,17 +18,20 @@
 
 %bcond_without test
 Name:           manga-tui
-Version:        0.10.0
+Version:        0.10.1
 Release:        0
 Summary:        Terminal manga reader and downloader
-License:        MIT
+# Legal-Review-Notice: MPL-2.0 crates linked in
+#   - cssparser, selectors (via scraper)
+#   - dtoa-short, option-ext, epub-builder
+License:        MIT AND MPL-2.0
 URL:            https://github.com/josueBarretogit/manga-tui
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
 BuildRequires:  cargo-packaging
-BuildRequires:  dbus-1-devel
-BuildRequires:  openssl-devel
+BuildRequires:  pkgconfig
 BuildRequires:  rust >= 1.85
+BuildRequires:  pkgconfig(dbus-1)
 ExclusiveArch:  x86_64 aarch64
 
 %description
