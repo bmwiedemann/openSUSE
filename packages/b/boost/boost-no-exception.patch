@@ -242,14 +242,14 @@ generated for it. See comments in spec file.
      /boost/variant//boost_variant
 --- libs/graph/build.jam
 +++ libs/graph/build.jam
-@@ -38,7 +38,6 @@
-     /boost/serialization//boost_serialization
-     /boost/smart_ptr//boost_smart_ptr
-     /boost/spirit//boost_spirit
+@@ -28,7 +28,6 @@
+     /boost/property_map//boost_property_map
+     /boost/random//boost_random
+     /boost/range//boost_range
 -    /boost/throw_exception//boost_throw_exception
-     /boost/tti//boost_tti
      /boost/tuple//boost_tuple
      /boost/type_traits//boost_type_traits
+     /boost/unordered//boost_unordered
 --- libs/histogram/build.jam
 +++ libs/histogram/build.jam
 @@ -16,7 +16,6 @@
@@ -259,7 +259,7 @@ generated for it. See comments in spec file.
 -    /boost/throw_exception//boost_throw_exception
      /boost/variant2//boost_variant2 ;
  
- project /boost/histogram
+ project /boost/histogram ;
 --- libs/integer/build.jam
 +++ libs/integer/build.jam
 @@ -9,7 +9,6 @@
@@ -621,9 +621,9 @@ generated for it. See comments in spec file.
      /boost/smart_ptr//boost_smart_ptr
      /boost/spirit//boost_spirit
 -    /boost/throw_exception//boost_throw_exception
-     /boost/type_traits//boost_type_traits ;
+     /boost/type_traits//boost_type_traits
+     ;
  
- project /boost/wave
 --- libs/xpressive/build.jam
 +++ libs/xpressive/build.jam
 @@ -10,7 +10,6 @@

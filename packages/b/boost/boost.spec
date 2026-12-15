@@ -19,8 +19,8 @@
 #
 %global flavor @BUILD_FLAVOR@%{nil}
 
-%define ver 1.92.0
-%define _ver 1_92_0
+%define ver 1.93.0
+%define _ver 1_93_0
 
 %bcond_with    build_docs
 %bcond_without build_quickbook
@@ -58,9 +58,9 @@ ExclusiveArch:  do_not_build
 %define base_name boost%{?name_suffix}
 
 Name:           %{base_name}
-Version:        1.92.0
+Version:        1.93.0
 Release:        0
-%define library_version 1_92_0
+%define library_version 1_93_0
 Summary:        Boost C++ Libraries
 License:        BSL-1.0
 Group:          Development/Libraries/C and C++
@@ -87,7 +87,6 @@ Patch18:        dynamic_linking.patch
 Patch20:        python_library_name.patch
 Patch21:        boost-remove-cmakedir.patch
 Patch25:        boost-no-exception.patch
-Patch29:        boost-mpi-pr180.patch
 %{?suse_build_hwcaps_libs}
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
@@ -265,18 +264,9 @@ data types and operations on these data types, as well as memory
 ordering constraints required for coordinating multiple threads through
 atomic variables.
 
-%package     -n libboost_container%{library_version}
-Summary:        Boost.Container runtime library
-Group:          System/Libraries
-Requires:       boost-license%{library_version}
-
-%description -n libboost_container%{library_version}
-This package contains the Boost.Container runtime library.
-
 %package     -n libboost_container%{library_version}-devel
 Summary:        Development headers for Boost.Container
 Group:          Development/Libraries/C and C++
-Requires:       libboost_container%{library_version} = %{version}
 Requires:       libboost_headers%{library_version}-devel = %{version}
 Requires:       libstdc++-devel
 Conflicts:      boost-devel < 1.63
@@ -1039,6 +1029,7 @@ This package contains Boost::JSON runtime library.
 %package     -n libboost_json%{library_version}-devel
 Summary:        Development headers for Boost.JSON library
 Group:          Development/Libraries/C and C++
+Requires:       libboost_charconv%{library_version}-devel = %{version}
 Requires:       libboost_container%{library_version}-devel = %{version}
 Requires:       libboost_json%{library_version} = %{version}
 Conflicts:      libboost_json-devel-impl
@@ -1096,7 +1087,6 @@ find -type f ! \( -name \*.sh -o -name \*.py -o -name \*.pl \) -exec chmod -x {}
 %patch -P 20 -p1
 %patch -P 21 -p1
 %patch -P 25
-%patch -P 29
 
 %build
 find . -type f -exec chmod u+w {} +
@@ -1380,8 +1370,6 @@ rm %{buildroot}%{_libdir}/cmake/BoostDetectToolset-%{version}.cmake
 rm -r %{buildroot}%{_libdir}/cmake/Boost-%{version}
 rm -r %{buildroot}%{_libdir}/cmake/boost_headers-%{version}
 rm -rf %{buildroot}%{_libdir}/cmake/boost_{w,}serialization-%{version}
-rm -r %{buildroot}%{_libdir}/cmake/boost_container-%{version}
-rm -f %{buildroot}%{_libdir}/libboost_container.so*
 # atomic is a header-only library with GCC 16, force remove it
 # so the build doesn't fail when the directory is missing
 rm -rf %{buildroot}%{_libdir}/cmake/boost_atomic-%{version}
@@ -1394,17 +1382,11 @@ rm -r %{buildroot}%{_libdir}/cmake/boost_graph-%{version}
 rm -f %{buildroot}%{_libdir}/libboost_graph.so*
 rm -r %{buildroot}%{_libdir}/cmake/boost_random-%{version}
 rm -f %{buildroot}%{_libdir}/libboost_random.so*
-rm -r %{buildroot}%{_libdir}/cmake/boost_chrono-%{version}
+rm -rf %{buildroot}%{_libdir}/cmake/boost_chrono-%{version}
 rm -f %{buildroot}%{_libdir}/libboost_chrono.so*
-rm -r %{buildroot}%{_libdir}/cmake/boost_date_time-%{version}
+rm -rf %{buildroot}%{_libdir}/cmake/boost_date_time-%{version}
 rm -f %{buildroot}%{_libdir}/libboost_date_time.so*
-rm -r %{buildroot}%{_libdir}/cmake/boost_math-%{version}
-rm -f %{buildroot}%{_libdir}/libboost_math.so*
-rm -r %{buildroot}%{_libdir}/cmake/boost_math_c99*-%{version}
-rm -f %{buildroot}%{_libdir}/libboost_math_c99*.so*
-rm -r %{buildroot}%{_libdir}/cmake/boost_math_tr1*-%{version}
-rm -f %{buildroot}%{_libdir}/libboost_math_tr1*.so*
-rm -r %{buildroot}%{_libdir}/cmake/boost_thread-%{version}
+rm -rf %{buildroot}%{_libdir}/cmake/boost_thread-%{version}
 rm -f %{buildroot}%{_libdir}/libboost_thread.so*
 
 # strip RPATH
@@ -1422,7 +1404,6 @@ rm -r %{buildroot}%{_datadir}/boost_predef
 %ldconfig_scriptlets -n libboost_atomic%{library_version}
 %ldconfig_scriptlets -n libboost_charconv%{library_version}
 %ldconfig_scriptlets -n libboost_chrono%{library_version}
-%ldconfig_scriptlets -n libboost_container%{library_version}
 %ldconfig_scriptlets -n libboost_context%{library_version}
 %ldconfig_scriptlets -n libboost_contract%{library_version}
 %ldconfig_scriptlets -n libboost_coroutine%{library_version}
@@ -1480,13 +1461,9 @@ rm -r %{buildroot}%{_datadir}/boost_predef
 %{_libdir}/cmake/boost_atomic-%{version}/*
 %{_libdir}/libboost_atomic.so
 
-%files -n libboost_container%{library_version}
-%{_libdir}/libboost_container.so.%{version}
-
 %files -n libboost_container%{library_version}-devel
 %dir %{_libdir}/cmake/boost_container-%{version}
 %{_libdir}/cmake/boost_container-%{version}/*
-%{_libdir}/libboost_container.so
 
 %files -n libboost_context%{library_version}
 %{_libdir}/libboost_context.so.%{version}
