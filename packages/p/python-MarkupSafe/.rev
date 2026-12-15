@@ -340,4 +340,13 @@ minor spec improvement (forwarded request 121844 from HighwayStar)</comment>
     <comment></comment>
     <requestid>1317571</requestid>
   </revision>
+  <revision rev="36" vrev="1">
+    <srcmd5>63efcff95e0c7d0771b0461f563d0c03</srcmd5>
+    <version>3.0.4</version>
+    <time>1797345882</time>
+    <user>anag_factory</user>
+    <comment>- update to 3.0.4:
+  * Improve performance of striptags. :issue:`521`</comment>
+    <requestid>1405558</requestid>
+  </revision>
 </revisionlist>
