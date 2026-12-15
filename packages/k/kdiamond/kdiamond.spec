@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kdiamond
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Single player puzzle game
 License:        GPL-2.0-or-later
@@ -73,6 +73,7 @@ The objective of the game is to build lines of three similar diamonds.
 %{_kf6_applicationsdir}/org.kde.kdiamond.desktop
 %{_kf6_appstreamdir}/org.kde.kdiamond.appdata.xml
 %{_kf6_bindir}/kdiamond
+%{_kf6_configkcfgdir}/kdiamond.kcfg
 %{_kf6_iconsdir}/hicolor/*/apps/kdiamond.*
 %{_kf6_knsrcfilesdir}/kdiamond.knsrc
 %{_kf6_notificationsdir}/kdiamond.notifyrc
