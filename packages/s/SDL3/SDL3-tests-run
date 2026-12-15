@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run the upstream SDL3 installed-tests against the installed library.
+# The registered tests are noninteractive; upstream ctest also uses the
+# dummy drivers, so default to them unless the caller overrides.
+# Upstream gives each test a bounded ctest TIMEOUT (at most 120s for
+# testautomation, less for the others); apply that as the per-test limit
+# so a hung test is reported as a named FAIL instead of stalling.
+set -u
+: "${SDL_VIDEODRIVER:=dummy}"
+: "${SDL_AUDIODRIVER:=dummy}"
+: "${SDL_ASSERT:=abort}"
+export SDL_VIDEODRIVER SDL_AUDIODRIVER SDL_ASSERT
+exec gnome-desktop-testing-runner --timeout=120 SDL3

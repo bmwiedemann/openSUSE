@@ -17,6 +17,14 @@
 
 
 %define sle_version 0
+# The installed tests need gnome-desktop-testing, which is shipped in
+# Tumbleweed and Slowroll (suse_version 1699) but not in Leap 16.x.
+%if 0%{?suse_version} >= 1699 && 0%{?debug_build} == 0 && 0%{?asan_build} == 0
+%define with_tests 1
+%else
+%define with_tests 0
+%endif
+
 Name:           SDL3
 %define lname   libSDL3-0
 Version:        3.4.22
@@ -30,6 +38,7 @@ Source:         https://github.com/libsdl-org/SDL/releases/download/release-%ver
 Source2:        https://github.com/libsdl-org/SDL/releases/download/release-%version/SDL3-%version.tar.gz.sig
 Source3:        %name.keyring
 Source4:        baselibs.conf
+Source5:        SDL3-tests-run
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  libdecor-devel
@@ -111,6 +120,18 @@ BuildArch:      noarch
 This package contains manual pages (in troff format) for the
 SDL3 C API.
 
+%package tests
+Summary:        Upstream testsuite for SDL3
+License:        CC-BY-4.0 AND Zlib AND OFL-1.1 AND LicenseRef-SUSE-Public-Domain
+Requires:       %lname = %version-%release
+Requires:       gnome-desktop-testing
+
+%description tests
+This package contains the upstream SDL3 test programs and the
+installed-tests metadata. Run them against the installed library with:
+
+	%_libexecdir/SDL3-tests/run
+
 %prep
 %autosetup -p1
 
@@ -127,13 +148,37 @@ SDL3 C API.
 	-DSDL_X11_SHARED:BOOL=OFF -DSDL_WAYLAND_SHARED:BOOL=OFF \
 	-DSDL_KMSDRM_SHARED:BOOL=OFF \
 	-DSDL_STATIC:BOOL=OFF -DSDL_STATIC_PIC:BOOL=ON -DSDL_RPATH:BOOL=OFF \
-	-DSDL_TEST_LIBRARY:BOOL=OFF -DSDL_INSTALL_DOCS:BOOL=ON
+%if %with_tests
+	-DSDL_TEST_LIBRARY:BOOL=ON -DSDL_TESTS:BOOL=ON \
+	-DSDL_INSTALL_TESTS:BOOL=ON -DCMAKE_SKIP_BUILD_RPATH:BOOL=ON \
+%else
+	-DSDL_TEST_LIBRARY:BOOL=OFF \
+%endif
+	-DSDL_INSTALL_DOCS:BOOL=ON
 
 %cmake_build
 
 %install
 %cmake_install
 rm -Rf "%buildroot/%_datadir/licenses" # we use %%license
+
+%if %with_tests
+# The test helper library, headers and CMake target are build time only.
+rm -f "%buildroot/%_libdir/libSDL3_test.a"
+rm -f "%buildroot/%_libdir/cmake/SDL3/"SDL3test*.cmake
+rm -f "%buildroot/%_includedir/SDL3/"SDL_test*.h
+install -Dpm0755 "%SOURCE5" "%buildroot/%_libexecdir/SDL3-tests/run"
+# Ship the attribution texts of the test code and data. test/LICENSE.txt
+# would collide with the top-level LICENSE.txt in the license directory,
+# so give it a distinct name.
+install -Dpm0644 test/COPYING "%buildroot/%_licensedir/SDL3-tests/COPYING"
+install -Dpm0644 test/LICENSE.txt "%buildroot/%_licensedir/SDL3-tests/LICENSE-test.txt"
+install -Dpm0644 test/unifont-15.1.05-license.txt \
+	"%buildroot/%_licensedir/SDL3-tests/unifont-15.1.05-license.txt"
+# Ship the test binaries stripped, as build time debug data is not used.
+find "%buildroot/%_libexecdir/installed-tests/SDL3" -type f -perm -u+x \
+	-exec strip --strip-unneeded {} +
+%endif
 
 %ldconfig_scriptlets -n %lname
 
@@ -149,5 +194,21 @@ rm -Rf "%buildroot/%_datadir/licenses" # we use %%license
 
 %files devel-doc
 %_mandir/man3/*.3*
+
+%if %with_tests
+%files tests
+%license LICENSE.txt
+%license %_licensedir/SDL3-tests/COPYING
+%license %_licensedir/SDL3-tests/LICENSE-test.txt
+%license %_licensedir/SDL3-tests/unifont-15.1.05-license.txt
+%dir %_libexecdir/SDL3-tests
+%_libexecdir/SDL3-tests/run
+%dir %_libexecdir/installed-tests
+%dir %_libexecdir/installed-tests/SDL3
+%_libexecdir/installed-tests/SDL3/*
+%dir %_datadir/installed-tests
+%dir %_datadir/installed-tests/SDL3
+%_datadir/installed-tests/SDL3/*.test
+%endif
 
 %changelog

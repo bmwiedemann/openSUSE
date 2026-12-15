@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 04:03:32 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the SDL3-tests subpackage with the upstream installed tests.
+  Run /usr/libexec/SDL3-tests/run to test the installed library.
+
+-------------------------------------------------------------------
 Wed Dec  2 09:53:46 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 3.4.22
