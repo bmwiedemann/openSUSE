@@ -42,6 +42,7 @@ Wed Nov 25 09:36:22 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
   * libraw-CVE-2026-135167.patch
   CVE-2026-135177: an out-of-bounds read vulnerability in LibRaw:pentax_4shot_load_raw() [bsc#1291641]
   * libraw-CVE-2026-135177.patch
+- fixes [bsc#1294858]
 
 -------------------------------------------------------------------
 Tue Sep 29 07:46:51 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
