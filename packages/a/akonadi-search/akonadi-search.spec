@@ -16,14 +16,16 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-%define ktextaddons_version 2.0.2
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           akonadi-search
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Framework for searching and managing PIM metadata
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-only
@@ -58,18 +60,18 @@ Obsoletes:      baloo-pim < %{version}
 %description
 AkonadiSearch is a framework for searching and managing PIM metadata
 
-%package -n libKPim6AkonadiSearch6
+%package -n libKPim6AkonadiSearch%{kpim6_soversion}
 Summary:        Core libraries for AkonadiSearch
 Obsoletes:      libKF5AkonadiSearch5 < %{version}
 Obsoletes:      libKPim5AkonadiSearch5 < %{version}
 
-%description -n libKPim6AkonadiSearch6
+%description -n libKPim6AkonadiSearch%{kpim6_soversion}
 AkonadiSearch is a framework for searching and managing PIM metadata.
 This package contains the core libraries
 
 %package devel
-Summary:        Development package for baloo5
-Requires:       libKPim6AkonadiSearch6 = %{version}
+Summary:        Development package for akonadi-search
+Requires:       libKPim6AkonadiSearch%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6CalendarCore) >= %{kf6_version}
 Requires:       cmake(KF6Contacts) >= %{kf6_version}
 Requires:       cmake(KF6CoreAddons) >= %{kf6_version}
@@ -96,7 +98,7 @@ Development files for the AkonadiSearch library.
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6AkonadiSearch6
+%ldconfig_scriptlets -n libKPim6AkonadiSearch%{kpim6_soversion}
 
 %files
 %{_kf6_bindir}/akonadi_html_to_text
@@ -112,7 +114,7 @@ Development files for the AkonadiSearch library.
 %dir %{_kf6_sharedir}/akonadi/agents
 %{_kf6_sharedir}/akonadi/agents/akonadiindexingagent.desktop
 
-%files -n libKPim6AkonadiSearch6
+%files -n libKPim6AkonadiSearch%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6AkonadiSearchCore.so.*
 %{_kf6_libdir}/libKPim6AkonadiSearchDebug.so.*
