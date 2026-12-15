@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           skanpage
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Multi-Page Scanning Application
 License:        GPL-2.0-or-later
@@ -97,6 +97,7 @@ mkdir -p %{buildroot}%{_datadir}/tessdata
 %{_kf6_applicationsdir}/org.kde.skanpage.desktop
 %{_kf6_appstreamdir}/org.kde.skanpage.appdata.xml
 %{_kf6_bindir}/skanpage
+%{_kf6_configkcfgdir}/skanpage_config.kcfg
 %{_kf6_debugdir}/skanpage.categories
 %{_kf6_iconsdir}/hicolor/*/apps/skanpage.*
 
