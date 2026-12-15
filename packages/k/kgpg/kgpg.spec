@@ -16,13 +16,13 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
+%define kpim6_version 6.9.0
 
 %bcond_without released
 Name:           kgpg
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Encryption Tool
 License:        GPL-2.0-or-later
@@ -82,7 +82,7 @@ Kgpg is a simple GUI for GPG.
 %files
 %license LICENSES/*
 %doc AUTHORS
-%config %{_kf6_configdir}/autostart/org.kde.kgpg.desktop
+%config %{_kf6_configdir}/autostart/kgpg.autostart.desktop
 %doc %lang(en) %{_kf6_htmldir}/en/kgpg/
 %dir %{_kf6_sharedir}/kio
 %dir %{_kf6_sharedir}/kio/servicemenus

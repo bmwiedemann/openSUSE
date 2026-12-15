@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:07 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Revert "Disable require-passing-tests-on Linux"
+  * KGpgVerify::nextLine: Do not reset back to success after BADSIG
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:09 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Disable require-passing-tests-on Linux
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:42 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:44 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * CMake: Add ENABLE_AKONADICONTACTSUPPORT option (kde#448046)
+  * CMake: Drop obsolete KDEPIMLIBS_INCLUDE_DIR variable
+  * add OnlyShowIn=KDE; to autostart
+  * Show window when starting app
+  * Remove left-over KF version includes
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:46 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

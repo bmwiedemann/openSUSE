@@ -1,9 +1,9 @@
 diff --git a/org.kde.kgpg.desktop b/org.kde.kgpg.desktop
-index d7499133..bf60420e 100755
+index 99a8ed12..513ca3cb 100755
 --- a/org.kde.kgpg.desktop
 +++ b/org.kde.kgpg.desktop
-@@ -223,3 +223,4 @@ Name[zh_TW]=KGpg
- X-KDE-autostart-condition=kgpgrc:User Interface:AutoStart:false
- 
+@@ -219,3 +219,4 @@ Name[wa]=KGpg
+ Name[zh_CN]=KGpg
+ Name[zh_TW]=KGpg
  Categories=Qt;KDE;Utility;X-KDE-Utilities-PIM;
 +OnlyShowIn=KDE;
