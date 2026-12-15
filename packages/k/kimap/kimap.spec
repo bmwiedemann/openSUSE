@@ -18,11 +18,12 @@
 
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           kimap
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Library to assist working with IMAP servers
 License:        LGPL-2.1-or-later
@@ -33,18 +34,20 @@ Source1:        https://download.kde.org/stable/release-service/%{version}/src/%
 Source2:        applications.keyring
 %endif
 BuildRequires:  cyrus-sasl-devel
+BuildRequires:  fdupes
 BuildRequires:  kf6-extra-cmake-modules >= %{kf6_version}
 BuildRequires:  cmake(KF6CoreAddons) >= %{kf6_version}
 BuildRequires:  cmake(KF6I18n) >= %{kf6_version}
 BuildRequires:  cmake(KF6KIO) >= %{kf6_version}
 BuildRequires:  cmake(KF6Mime) >= %{kf6_version}
 BuildRequires:  cmake(Qt6Test) >= %{qt6_version}
+Obsoletes:      libKPim6IMAP6-lang <= %{version}
 
 %description
 KIMAP provides libraries to interface and communicate with
 IMAP mail servers.
 
-%package -n libKPim6IMAP6
+%package -n libKPim6IMAP%{kpim6_soversion}
 Summary:        Library to assist working with IMAP servers
 # Modules used for authentication
 Requires:       cyrus-sasl-crammd5
@@ -53,19 +56,18 @@ Requires:       cyrus-sasl-gssapi
 Requires:       cyrus-sasl-plain
 Requires:       kimap >= %{version}
 Requires:       sasl2-kdexoauth2
-Obsoletes:      kimap-lang <= 23.04.0
 Obsoletes:      libKF5IMAP5 < %{version}
 Obsoletes:      libKPim5IMAP5 < %{version}
 Obsoletes:      libKPim5IMAP5-lang < %{version}
 
-%description  -n libKPim6IMAP6
+%description  -n libKPim6IMAP%{kpim6_soversion}
 This package provides the core library to interface and communicate with
 IMAP mail servers.
 
 %package devel
 Summary:        Development files for kimap
 Requires:       cyrus-sasl-devel
-Requires:       libKPim6IMAP6 = %{version}
+Requires:       libKPim6IMAP%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6CoreAddons) >= %{kf6_version}
 Requires:       cmake(KF6Mime) >= %{kf6_version}
 
@@ -73,7 +75,7 @@ Requires:       cmake(KF6Mime) >= %{kf6_version}
 This package contains development headers to add IMAP support to PIM
 applications.
 
-%lang_package -n libKPim6IMAP6
+%lang_package
 
 %prep
 %autosetup -p1 -n kimap-%{version}
@@ -89,15 +91,17 @@ applications.
 %install
 %kf6_install
 
-%find_lang libKPim6IMAP6 --all-name
+%fdupes %{buildroot}%{_includedir}
 
-%ldconfig_scriptlets -n libKPim6IMAP6
+%find_lang %{name} --all-name
+
+%ldconfig_scriptlets -n libKPim6IMAP%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/*.categories
 %{_kf6_debugdir}/*.renamecategories
 
-%files -n libKPim6IMAP6
+%files -n libKPim6IMAP%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6IMAP.so.*
 
@@ -108,6 +112,6 @@ applications.
 %{_kf6_libdir}/libKPim6IMAP.so
 %{_kf6_libdir}/libkimaptest6.a
 
-%files -n libKPim6IMAP6-lang -f libKPim6IMAP6.lang
+%files lang -f %{name}.lang
 
 %changelog
