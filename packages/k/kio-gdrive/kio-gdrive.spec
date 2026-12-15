@@ -16,13 +16,15 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           kio-gdrive
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Google Drive KIO slave for KDE applications
 License:        GPL-2.0-or-later
@@ -48,7 +50,7 @@ BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
 # Used by the .desktop file
 Recommends:     dolphin
 # libkgapi has no ABI stability
-%requires_eq    libKPim6GAPICore6
+%requires_eq    libKPim6GAPICore%{kpim6_soversion}
 
 %description
 Google Drive KIO slave for KDE applications.
