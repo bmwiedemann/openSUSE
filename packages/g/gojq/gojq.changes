@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Tue Dec 15 00:57:51 UTC 2026 - Arnav Singh <opensuse@arnavion.dev>
+
+- Update to v0.12.21
+  * Fix `import` and `include` directives to accept an array of search paths,
+    and not to fall back to the library paths when search paths are specified.
+  * Fix circular module imports to report an error instead of stack overflow.
+  * Fix comparison of large integers and floats to compare exactly,
+    including in `contains` and `inside` functions.
+  * Fix update-assignment operator on slice paths to avoid cyclic values.
+  * Fix assignment operators extending a slice not to overwrite following elements.
+  * Fix assignment operators, `del`, `delpaths`, and `map_values` functions
+    not to modify unrelated values on address reuse.
+  * Fix data race in `delpaths` function when running queries concurrently on the same value.
+  * Fix value arguments of function declarations not to be referable as filters.
+  * Fix format strings to be allowed in object keys and indexing.
+  * Fix `transpose` function to treat null elements as empty arrays.
+  * Fix `isfinite` function to return false for NaN.
+  * Fix `fdim` function to return zero for equal infinities.
+  * Fix `implode` function to emit an error on NaN codepoints.
+  * Fix `@base64d` format to reject characters after padding.
+  * Fix `capture`, `sub`, and `gsub` functions with duplicate group names.
+  * Fix date and time functions to round fractional seconds to the nearest nanosecond.
+  * Fix `halt_error` function not to exit successfully with codes like 256 and NaN.
+  * Fix error excerpt to keep a valid U+FFFD at the end of the line.
+  * Fix write errors of output separators to be reported.
+  * Support `--indent -1` option to use tabs for indentation.
+  * Improve performance of `match`, `splits`, `sub`, `gsub`, `index`, `rindex`,
+    `indices`, and `tostring` functions.
+
+-------------------------------------------------------------------
 Sun Nov  1 16:04:46 UTC 2026 - Arnav Singh <opensuse@arnavion.dev>
 
 - Update to v0.12.20

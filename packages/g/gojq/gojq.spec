@@ -17,7 +17,7 @@
 
 
 Name:           gojq
-Version:        0.12.20
+Version:        0.12.21
 Release:        0
 Summary:        Pure Go implementation of jq
 License:        Apache-2.0 AND MIT AND BSD-3-Clause
