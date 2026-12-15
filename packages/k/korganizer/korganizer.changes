@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:26 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Fix activities support
+  * Fix typo
+  * Activate activities support
+  * Update filter when we change instance activities support
+  * Use HAVE_ACTIVITY_SUPPORT for linking to KPim6::PimCommonActivities
+  * Rename variable => != option
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:28 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Fix release version date
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:03 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:07 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * src/dialog/searchdialog.cpp - fix searching after a result is edited (kde#510112)
+  * apptsummarywidget.cpp, summaryeventinfo.cpp - event in-progress or ended (kde#125162)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:13 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

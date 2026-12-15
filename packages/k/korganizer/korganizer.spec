@@ -16,13 +16,13 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
+%define kpim6_version 6.9.0
 
 %bcond_without released
 Name:           korganizer
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Personal Organizer
 License:        GPL-2.0-only
@@ -58,7 +58,6 @@ BuildRequires:  cmake(KPim6Akonadi) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiCalendar) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiContactWidgets) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6CalendarSupport) >= %{kpim6_version}
-BuildRequires:  cmake(KPim6CalendarUtils) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6EventViews) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6IdentityManagementCore) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6IncidenceEditor) >= %{kpim6_version}
@@ -114,7 +113,7 @@ KOrganizer is a calendar application by KDE.
 %{_kf6_dbusinterfacesdir}/org.kde.korganizer.Korganizer.xml
 %{_kf6_debugdir}/korganizer.categories
 %{_kf6_debugdir}/korganizer.renamecategories
-%{_kf6_iconsdir}/hicolor/*/apps/*.png
+%{_kf6_iconsdir}/hicolor/*/apps/*.{png,svg}
 %{_kf6_iconsdir}/hicolor/scalable/apps/korg-journal.svgz
 %{_kf6_iconsdir}/hicolor/scalable/apps/korg-todo.svg
 %{_kf6_iconsdir}/hicolor/scalable/apps/korganizer.svg
@@ -145,6 +144,7 @@ KOrganizer is a calendar application by KDE.
 %{_kf6_plugindir}/pim6/korganizer/lunarphases.so
 %{_kf6_plugindir}/pim6/korganizer/picoftheday.so
 %{_kf6_plugindir}/pim6/korganizer/thisdayinhistory.so
+%{_kf6_plugindir}/pim6/korganizer/hebrew.so
 %dir %{_kf6_sharedir}/dbus-1/services/
 %{_kf6_sharedir}/dbus-1/services/org.kde.korganizer.service
 %{_kf6_sharedir}/korganizer/
