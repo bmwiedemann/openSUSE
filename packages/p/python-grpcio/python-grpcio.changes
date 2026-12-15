@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Dec 12 20:39:32 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 1.86.0:
+  * Fix GIL deadlocks: Release GIL during grpc_channel_destroy/grpc_shutdown
+    in Channel close. (#43962)
+  * Fix ARM64 Windows compiler patching with setuptools 84.
+  * Fix the ordering of status and details in
+    _NON_OK_CALL_REPRESENTATION. (#43869)
+  * Raise ValueError instead of crashing when credential
+    factories receive None. (#43592; credits: @tanveer-arch)
+  * Added Python API to retrieve library version of grpcio-status.
+  * AIO Part 6 - Type Hints fixes and add Pyright for all aio files.
+  * AIO Part 5 - Type Hints fixes and add Pyright for all aio files.
+- drop noweakca.patch: fixed upstream
+
+-------------------------------------------------------------------
 Sun Nov 29 13:41:39 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.85.4:

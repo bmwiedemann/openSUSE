@@ -738,4 +738,23 @@
   * This release contains refinements, improvements, and bug fixes</comment>
     <requestid>1401493</requestid>
   </revision>
+  <revision rev="61" vrev="1">
+    <srcmd5>89bbe13baf95ca4ea92d36b861f32462</srcmd5>
+    <version>1.86.0</version>
+    <time>1797345826</time>
+    <user>anag_factory</user>
+    <comment>- update to 1.86.0:
+  * Fix GIL deadlocks: Release GIL during grpc_channel_destroy/grpc_shutdown
+    in Channel close. (#43962)
+  * Fix ARM64 Windows compiler patching with setuptools 84.
+  * Fix the ordering of status and details in
+    _NON_OK_CALL_REPRESENTATION. (#43869)
+  * Raise ValueError instead of crashing when credential
+    factories receive None. (#43592; credits: @tanveer-arch)
+  * Added Python API to retrieve library version of grpcio-status.
+  * AIO Part 6 - Type Hints fixes and add Pyright for all aio files.
+  * AIO Part 5 - Type Hints fixes and add Pyright for all aio files.
+- drop noweakca.patch: fixed upstream</comment>
+    <requestid>1405565</requestid>
+  </revision>
 </revisionlist>
