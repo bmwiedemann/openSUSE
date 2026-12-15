@@ -17,13 +17,16 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
-
+#
+%define kpim6_version 6.9.0
+%define kpim6_soversion 6_9
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           mimetreeparser
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Library to parse MIME trees
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
@@ -49,33 +52,34 @@ BuildRequires:  cmake(Qt6Gui) >= %{qt6_version}
 BuildRequires:  cmake(Qt6PrintSupport) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Quick) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
+Obsoletes:      libKPim6MimeTreeParserCore6-lang <= %{version}
 
 %description
 mimetreeparser is a parser for MIME trees. Given a MIME tree, it extracts
 the parts (text, html...) and attachments.
 
-%package -n libKPim6MimeTreeParserCore6
+%package -n libKPim6MimeTreeParserCore%{kpim6_soversion}
 Summary:        Core library to parse MIME trees
 Requires:       mimetreeparser >= %{version}
 
-%description -n libKPim6MimeTreeParserCore6
+%description -n libKPim6MimeTreeParserCore%{kpim6_soversion}
 mimetreeparser is a parser for MIME trees. Given a MIME tree, it extracts
 the parts (text, html...) and attachments. This package provides
 the core library needed for parsing.
 
-%package -n libKPim6MimeTreeParserWidgets6
+%package -n libKPim6MimeTreeParserWidgets%{kpim6_soversion}
 Summary:        Widgets for library to parse MIME trees
-Requires:       libKPim6MimeTreeParserCore6 = %{version}
+Requires:       libKPim6MimeTreeParserCore%{kpim6_soversion} = %{version}
 
-%description -n libKPim6MimeTreeParserWidgets6
+%description -n libKPim6MimeTreeParserWidgets%{kpim6_soversion}
 mimetreeparser is a parser for MIME trees. Given a MIME tree, it extracts
 the parts (text, html...) and attachments. This package provides graphical
 widgets for the parser.
 
 %package imports
 Summary:        QML support for MIME tree parser
-Requires:       libKPim6MimeTreeParserCore6 = %{version}
-Requires:       libKPim6MimeTreeParserWidgets6 = %{version}
+Requires:       libKPim6MimeTreeParserCore%{kpim6_soversion} = %{version}
+Requires:       libKPim6MimeTreeParserWidgets%{kpim6_soversion} = %{version}
 
 %description imports
 
@@ -85,8 +89,8 @@ support, allowing to use the library with QtQuick applications.
 
 %package devel
 Summary:        Development files for for MIME tree parser
-Requires:       libKPim6MimeTreeParserCore6 = %{version}
-Requires:       libKPim6MimeTreeParserWidgets6 = %{version}
+Requires:       libKPim6MimeTreeParserCore%{kpim6_soversion} = %{version}
+Requires:       libKPim6MimeTreeParserWidgets%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6I18n) >= %{kf6_version}
 Requires:       cmake(KF6Mime) >= %{kf6_version}
 Requires:       cmake(KPim6Mbox) >= %{kpim6_version}
@@ -96,7 +100,7 @@ mimetreeparser is a parser for MIME trees. Given a MIME tree, it extracts
 the parts (text, html...) and attachments. This package provides
 files to develop applications using this library.
 
-%lang_package -n libKPim6MimeTreeParserCore6
+%lang_package
 
 %prep
 %autosetup -p1
@@ -115,17 +119,17 @@ rm %{buildroot}%{_kf6_qmldir}/org/kde/pim/mimetreeparser/private/HtmlPart.qml
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6MimeTreeParserCore6
-%ldconfig_scriptlets -n libKPim6MimeTreeParserWidgets6
+%ldconfig_scriptlets -n libKPim6MimeTreeParserCore%{kpim6_soversion}
+%ldconfig_scriptlets -n libKPim6MimeTreeParserWidgets%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/mimetreeparser.categories
 
-%files -n libKPim6MimeTreeParserCore6
+%files -n libKPim6MimeTreeParserCore%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6MimeTreeParserCore.so.*
 
-%files -n libKPim6MimeTreeParserWidgets6
+%files -n libKPim6MimeTreeParserWidgets%{kpim6_soversion}
 %{_kf6_libdir}/libKPim6MimeTreeParserWidgets.so.*
 
 %files imports
@@ -142,6 +146,6 @@ rm %{buildroot}%{_kf6_qmldir}/org/kde/pim/mimetreeparser/private/HtmlPart.qml
 %{_kf6_mkspecsdir}/qt_MimeTreeParserCore.pri
 %{_kf6_mkspecsdir}/qt_MimeTreeParserWidgets.pri
 
-%files -n libKPim6MimeTreeParserCore6-lang -f %{name}.lang
+%files lang -f %{name}.lang
 
 %changelog
