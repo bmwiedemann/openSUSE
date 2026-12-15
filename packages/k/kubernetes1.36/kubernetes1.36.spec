@@ -22,7 +22,7 @@
 %define baseversionminus1 1.35
 
 Name:           kubernetes%{baseversion}
-Version:        1.36.7
+Version:        1.36.8
 Release:        0
 Summary:        Container Scheduling and Management
 License:        Apache-2.0
@@ -237,22 +237,23 @@ export KUBE_GIT_VERSION=v%{version}
 export FORCE_HOST_GO=y
 
 %if (0%{?sle_version} == 0 || 0%{?is_opensuse})
-  %ifarch s390x
-    # On openSUSE s390x, build all, but without PIE
+  %ifarch s390x ppc64le
+    # On openSUSE s390x/ppc64le, build all, but without PIE
+    # ppc64le: see changelog (x/sys v0.49.0 PIE crash); re-enable PIE once fixed upstream
     # `-buildmode=pie` with "internal linking" is not yet supported on linux/s390x platform
     # https://github.com/golang/go/blob/a63907808d14679c723e566cb83acc76fc8cafc2/src/internal/platform/supported.go#L223-L232
     # https://github.com/golang/go/issues/64875#issuecomment-1870734528
     make WHAT="cmd/kube-apiserver cmd/kube-controller-manager cmd/kube-scheduler cmd/kube-proxy cmd/kubelet cmd/kubectl cmd/kubeadm"
   %else
-    # On openSUSE (non-s390x), build all with PIE
+    # On openSUSE (non-s390x/ppc64le), build all with PIE
     make WHAT="cmd/kube-apiserver cmd/kube-controller-manager cmd/kube-scheduler cmd/kube-proxy cmd/kubelet cmd/kubectl cmd/kubeadm" GOFLAGS="-buildmode=pie"
   %endif
 %else
-  %ifarch s390x
-    # On non-openSUSE s390x, only build kubectl but without PIE
+  %ifarch s390x ppc64le
+    # On non-openSUSE s390x/ppc64le, only build kubectl but without PIE
     make WHAT="cmd/kubectl"
   %else
-    # On non-openSUSE (non-s390x), only build kubectl with PIE
+    # On non-openSUSE (non-s390x/ppc64le), only build kubectl with PIE
     make WHAT="cmd/kubectl" GOFLAGS="-buildmode=pie"
   %endif
 %endif

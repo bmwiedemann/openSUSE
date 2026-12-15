@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec 15 09:40:00 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
+
+- Update to version 1.36.8:
+  * Validate namespace and name in metadata client requests
+  * client-go/util/jsonpath: make FindResults safe for concurrent use
+  * Automated cherry pick of #143642: Bump golang.org/x/net to 0.62.0 for cve-2026-78661 and cve-2026-97045
+  * DRA allocators: admin access no longer marks devices as in use
+  * kubelet: reconcile node status on allocatable uninitialized nodes
+
+- Build without `-buildmode=pie` on ppc64le:
+  * because binaries built with PIE breaks due to "golang.org/x/sys v0.49.0"
+  * known regression: https://github.com/golang/go/issues/82324
+  * upstream fix: https://github.com/kubernetes/kubernetes/pull/144757
+  * release-1.36 cherry-pick: https://github.com/kubernetes/kubernetes/pull/144883
+  * To be reverted once the fix is released in the next 1.36 patch release
+
+-------------------------------------------------------------------
 Thu Nov 26 08:15:15 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
 
 - Update to version 1.36.7:
