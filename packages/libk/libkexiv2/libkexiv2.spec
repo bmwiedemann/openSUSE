@@ -30,7 +30,7 @@ ExclusiveArch:  do_not_build
 %endif
 %bcond_without released
 Name:           libkexiv2%{?pkg_suffix}
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Library to manipulate picture meta data
 License:        GPL-2.0-or-later
