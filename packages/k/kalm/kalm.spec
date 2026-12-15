@@ -21,7 +21,7 @@
 
 %bcond_without  released
 Name:           kalm
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Breathing techniques helper
 License:        LGPL-2.1-or-later
