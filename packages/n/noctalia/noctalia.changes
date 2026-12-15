@@ -1,4 +1,46 @@
 -------------------------------------------------------------------
+Tue Dec 15 01:31:53 UTC 2026 - Khang Lê <neyfua@proton.me>
+
+- Update to version 5.8.0:
+  * chore(version): bump version
+  * chore(i18n): update
+  * fix(lockscreen): retry fingerprint verification after a thermal cutoff (#5421)
+  * feat(audio): group playback streams on dedicated virtual sinks (#5794)
+  * Move some files in /tmp to $XDG_CACHE_HOME (#5746)
+  * docs(plugins): document the runAsync timeout argument (#5771)
+  * feat(screenshot): preview and actions in the saved notification (#5735)
+  * feat(plugins): allow `ui.button`, `ui.segmented` to accept `ui.glyph`/`ui.image` nodes in their `glyph` option (#5601)
+  * fix(launch): apply launch_apps_custom_command around the terminal command (#5793)
+  * fix(plugins): keep context in notification actions and publish the focused output to scripts
+  * fix(plugins): keep the entry snapshot in watch and async callbacks
+  * fix(launcher): prevent calculator crashes on libqalculate 5.10.0 (#5788)
+  * fix(wallpaper): scope favorite theme overrides to the active wallpaper (#5785)
+  * chore(flake): update flake.lock
+  * fix(http): prevent empty POST requests from freezing the shell (#5783)
+  * chore: i18n update
+  * feat(media): add "while playing" title scroll mode (#5550)
+  * feat(plugins): add colorize prop to ui.image (#5546)
+  * feat(notification): default toast layer to overlay (#5718)
+  * fix(kde): filter the taskbar by monitor (#5283)
+  * feat(ui): selectAll prop on ui.input (#5555)
+  * fix(taskbar): order Umbriel tabs by their place in the group (#5636)
+  * refactor(capture): remove unused region overlay key handler (#5453)
+  * fix(control-center): report the correct scale for rotated outputs (#5578)
+  * fix(bluetooth-ui) Center loading icon connections (#5703)
+  * fix(calendar): show reminder lead times in hours and days (#5723)
+  * fix(panel): skip close reveal animation when shell animations are disabled (#5722)
+  * fix(control-center): remove blurry text shadow and improve home card scrim contrast (#5460)
+  * fix(theme): make the shadow role black in all modes (#5757)
+  * docs(hyprland): fix workspace rules link (#5707)
+  * refactor(settings): share one template tile between built-in and community templates (#5749)
+  * docs: add Leap 16.1 installation (#5736)
+  * fix(bar): clip battery fill to the body shape and refine the nub (#5731)
+  * feat(wayland): expose xdg_toplevel suspended state (#5677)
+  * feat(shell): add app icon source preference (#5719)
+  * fix(theme): use tertiary container for wallpaper generated hover color
+  * fix(tests): isolate plugin file cache test from host HOME (#5709)
+
+-------------------------------------------------------------------
 Wed Dec 09 00:58:28 UTC 2026 - Khang Lê <neyfua@proton.me>
 
 - Update to version 5.7.0:
