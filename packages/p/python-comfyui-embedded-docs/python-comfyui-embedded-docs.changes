@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Tue Dec 15 00:29:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.5.20:
+  * New node docs: Ideogram 4.6 Magic Prompt and Snapback,
+    FLUX 3.1 video, ByteDance Seed TTS 3.0 and ACE Music
+    Flash (Generate ABC, Generate Music, Empty Latent Audio)
+    nodes
+  * Align Meshy Animate/Texture/Rig, Image/Text to Model and
+    Refine nodes with the Meshy API v2 migration
+  * Sync four node schemas; correct the ResizeImageMask max
+    resolution and the Italian Inputs heading; state the
+    FLUX video continuation 5 to 15 second duration range
+  * Many more fixes and improvements; see upstream release notes
+    for the full list
+
+-------------------------------------------------------------------
 Wed Dec  9 11:27:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.5.19:

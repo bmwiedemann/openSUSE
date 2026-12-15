@@ -124,4 +124,12 @@ counts exactly 1018 node directories, and no file ships executable.</comment>
     <comment>Update python-comfyui-embedded-docs to 0.5.19: new Seed Audio 1.5, Hy3D, VEED and MiniMax H3 docs, ru/de locales.</comment>
     <requestid>1405591</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>bbe0c15830ecd3690f84a26f7876b282</srcmd5>
+    <version>0.5.20</version>
+    <time>1797346569</time>
+    <user>anag_factory</user>
+    <comment>Update python-comfyui-embedded-docs to 0.5.20: new Ideogram 4.6, FLUX 3.1 video, Seed TTS 3.0 docs; Meshy API v2 alignment.</comment>
+    <requestid>1406068</requestid>
+  </revision>
 </revisionlist>
