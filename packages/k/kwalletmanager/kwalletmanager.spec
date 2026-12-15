@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kwalletmanager
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Wallet Management Tool
 License:        GPL-2.0-or-later
@@ -56,6 +56,8 @@ BuildRequires:  cmake(Qt6Core) >= %{qt6_version}
 BuildRequires:  cmake(Qt6DBus) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Gui) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
+# Requires the kcfg file
+BuildRequires:  kwalletd6 >= %{kf6_version}
 Provides:       kwalletmanager5 = %{version}
 Obsoletes:      kwalletmanager5 < %{version}
 Obsoletes:      kwalletmanager5-lang < %{version}
@@ -85,11 +87,12 @@ This application allows you to manage your KDE password wallet.
 %doc %lang(en) %{_kf6_htmldir}/en/*/
 %{_kf6_applicationsdir}/kwalletmanager5-kwalletd.desktop
 %{_kf6_applicationsdir}/org.kde.kwalletmanager.desktop
+%{_kf6_applicationsdir}/kcm_kwallet.desktop
 %{_kf6_appstreamdir}/org.kde.kwalletmanager5.appdata.xml
 %{_kf6_bindir}/kwalletmanager5
 %{_kf6_debugdir}/kwalletmanager.categories
 %{_kf6_iconsdir}/hicolor/*/*/*.*
-%{_kf6_plugindir}/plasma/kcms/systemsettings_qwidgets/kcm_kwallet5.so
+%{_kf6_plugindir}/plasma/kcms/systemsettings/kcm_kwallet.so
 %{_kf6_sharedir}/dbus-1/services/org.kde.kwalletmanager.service
 
 %files lang -f %{name}.lang
