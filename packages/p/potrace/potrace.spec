@@ -24,6 +24,7 @@ License:        GPL-2.0-or-later
 Group:          Productivity/Graphics/Convertors
 URL:            http://potrace.sourceforge.net/
 Source:         http://potrace.sourceforge.net/download/%{version}/%{name}-%{version}.tar.gz
+Source1:        potrace-tests-run
 Patch1:         potrace_configure_chg_for_lto.patch
 BuildRequires:  libtool
 BuildRequires:  zlib-devel
@@ -65,6 +66,22 @@ as company or university logos, handwritten notes, etc. The resulting
 image is not "jaggy" like a bitmap, but smooth. It can then be rendered
 at any resolution.
 
+%package tests
+Summary:        Upstream testsuite for potrace
+Group:          Productivity/Graphics/Convertors
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       diffutils
+Requires:       ghostscript
+Requires:       grep
+Requires:       sed
+
+%description tests
+The upstream potrace testsuite. It runs the potrace and mkbitmap test
+scripts against the installed programs and compares their output with
+the reference data shipped by the project. Run it with:
+%{_libexecdir}/potrace-tests/run
+
 %prep
 %autosetup -p1
 
@@ -85,6 +102,9 @@ autoreconf -fvi
 	--with-libpotrace\
 	--disable-static
 %make_build
+# Build the upstream check programs for the -tests package without
+# running the testsuite; the build-time check still runs it unchanged.
+%make_build -C check pgmdiff checkbin CFLAGS="%{optflags} -g0"
 
 %install
 %if 0%{?suse_version} > 1110
@@ -94,6 +114,25 @@ autoreconf -fvi
 %endif
 cp -a AUTHORS ChangeLog COPYING NEWS README %{buildroot}%{_docdir}/%{name}/
 rm %{buildroot}%{_libdir}/*.*a
+
+testdir=%{buildroot}%{_libexecdir}/potrace-tests
+mkdir -p "$testdir/data"
+for f in input-check.sh backend-check.sh potrace-check.sh postscript-check.sh pdf-check.sh mkbitmap-check.sh mkbitmap-input-check.sh binary-check.sh missing.sh; do
+    test -f "check/$f" || { echo "check/$f missing" >&2; exit 1; }
+    install -m 0755 "check/$f" "$testdir/$f"
+done
+for f in pgmdiff checkbin; do
+    test -x "check/$f" || { echo "check/$f missing" >&2; exit 1; }
+    install -m 0755 "check/$f" "$testdir/$f"
+    strip --strip-unneeded "$testdir/$f"
+done
+install -m 0644 check/data/* "$testdir/data/"
+install -m 0755 %{SOURCE1} "$testdir/run"
+sed -i 's|@BINDIR@|%{_bindir}|g' "$testdir/run"
+if grep -q '@BINDIR@' "$testdir/run"; then
+    echo "@BINDIR@ not substituted in the runner" >&2
+    exit 1
+fi
 
 %check
 %make_build check
@@ -112,5 +151,15 @@ rm %{buildroot}%{_libdir}/*.*a
 %files devel
 %{_includedir}/*.h
 %{_libdir}/*.so
+
+%files tests
+%dir %{_libexecdir}/potrace-tests
+%dir %{_libexecdir}/potrace-tests/data
+%{_libexecdir}/potrace-tests/run
+%{_libexecdir}/potrace-tests/*-check.sh
+%{_libexecdir}/potrace-tests/missing.sh
+%{_libexecdir}/potrace-tests/pgmdiff
+%{_libexecdir}/potrace-tests/checkbin
+%{_libexecdir}/potrace-tests/data/*
 
 %changelog

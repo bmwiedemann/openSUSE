@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 01:15:34 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the potrace-tests subpackage with the upstream testsuite.
+  Run /usr/libexec/potrace-tests/run to test the installed potrace
+  and mkbitmap programs.
+
+-------------------------------------------------------------------
 Thu Feb 22 07:20:21 UTC 2024 - Michael Vetter <mvetter@suse.com>
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated

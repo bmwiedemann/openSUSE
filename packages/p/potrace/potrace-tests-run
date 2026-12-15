@@ -1,0 +1,54 @@
+#!/bin/sh
+# Runner for the upstream potrace testsuite, installed by potrace-tests.
+# Runs the upstream check scripts against the installed potrace and
+# mkbitmap programs and prints one SUMMARY line.
+
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+
+export srcdir="$here"
+export TEMPDIR="$tmp"
+export TMPDIR="$tmp"
+export EXEEXT=
+export LC_ALL=C.UTF-8
+export CHECK_POTRACE="@BINDIR@/potrace --progress"
+export CHECK_MKBITMAP="@BINDIR@/mkbitmap"
+
+pass=0
+fail=0
+skip=0
+
+cd "$here" || exit 1
+
+set -- "$here"/*-check.sh
+if [ ! -e "$1" ]; then
+    echo "no *-check.sh tests installed" >&2
+    echo "SUMMARY: pass=0 fail=0 skip=0"
+    exit 1
+fi
+
+for t in "$@"; do
+    name=${t##*/}
+    log="$tmp/$name.log"
+    if "$t" >"$log" 2>&1; then
+        pass=$((pass + 1))
+        echo "PASS $name"
+    else
+        rc=$?
+        if [ "$rc" -eq 77 ]; then
+            skip=$((skip + 1))
+            reason=$(tail -n 1 "$log")
+            echo "skip $name ($reason)"
+        else
+            fail=$((fail + 1))
+            echo "FAIL $name (rc=$rc)"
+            sed 's/^/    /' "$log"
+        fi
+    fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
