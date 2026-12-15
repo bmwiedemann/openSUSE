@@ -16,13 +16,13 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
+%define kpim6_version 6.9.0
 
 %bcond_without released
 Name:           kdepim-runtime
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Akonadi resources for PIM applications
 License:        GPL-2.0-or-later AND GPL-3.0-or-later
@@ -55,7 +55,6 @@ BuildRequires:  cmake(KPim6Akonadi) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiCalendar) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiContactWidgets) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiMime) >= %{kpim6_version}
-BuildRequires:  cmake(KPim6CalendarUtils) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6GAPI) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6IMAP) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6IdentityManagementWidgets) >= %{kpim6_version}

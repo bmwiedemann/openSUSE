@@ -1,4 +1,60 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:00 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * IMAP: list flags on Exchange with a single UID FETCH
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:03 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * graph: fetch the envelope of mail delta entries that come without it
+  * Reenable the isolated EWS tests under Qt6
+  * State the length of the fake server's 401 body
+  * Port the fake EWS server off QXmlPatterns and build it again
+  * Build the EWS OAuth unit test under Qt6
+  * Port the EWS OAuth unit test mock to Qt6
+  * EWS: Do not drop changes that fail while authenticating
+  * EWS: Keep and restore modified occurrences on a full sync
+  * EWS: Honor the retrieval method and the poll interval settings
+  * EWS: Parse all streaming notifications that arrive together
+  * EWS: Fix compiler warnings
+  * EWS: Synchronize the subscribed folders after subscribing anew
+  * EWS: Stop the change notifications when quitting (kde#409519)
+  * EWS: Fix crash when clearing the sync state of a collection
+  * EWS: Do not hang on connections that died while offline
+  * EWS: Return the payload of calendar items retrieved on demand
+  * EWS: Fetch calendar items again whose payload is missing
+  * EWS: Process change notifications through the regular folder sync
+  * EWS: Send the streaming connection timeout in minutes
+  * EWS: Process streaming notifications while the connection is open (kde#492489)
+  * Use saveActivitiesSettings/restoreActivitiesSettings now all is store in an unique settings
+  * Save/load activities support
+  * Activities page already define in class base
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:35 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:37 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Destroy the EWS subscription manager before the other resource members (kde#528748)
+  * EWS: Back off on errors of the event subscription requests (kde#422410)
+  * Exclude cancelled occurrences from an EWS calendar series (kde#528230)
+  * etesync: fix account not being saved properly after setup (kde#513775)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:37 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
