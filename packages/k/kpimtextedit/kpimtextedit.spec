@@ -18,11 +18,13 @@
 
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
-%define ktextaddons_version 2.0.2
-
+#
+%define kpim6_soversion 6_9
+%define ktextaddons_version 2.2.0
+#
 %bcond_without released
 Name:           kpimtextedit
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE PIM Libraries: Text edit functionality
 License:        LGPL-2.1-or-later
@@ -48,21 +50,22 @@ BuildRequires:  cmake(KF6TextEmoticonsWidgets) >= %{ktextaddons_version}
 BuildRequires:  cmake(KF6WidgetsAddons) >= %{kf6_version}
 BuildRequires:  cmake(KF6XmlGui) >= %{kf6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
+Obsoletes:      libKPim6TextEdit6-lang <= %{version}
 
 %description
 This package contains the basic packages for KDE PIM applications, in
 particular those related to editing text, like email messages.
 
-%package -n libKPim6TextEdit6
+%package -n libKPim6TextEdit%{kpim6_soversion}
 Summary:        KDE PIM Libraries: Text editing functionality
 Requires:       kpimtextedit >= %{version}
 
-%description  -n libKPim6TextEdit6
+%description  -n libKPim6TextEdit%{kpim6_soversion}
 This package provides text editing functionality for KDE PIM applications
 
 %package devel
 Summary:        KDE PIM Libraries: Build Environment
-Requires:       libKPim6TextEdit6 = %{version}
+Requires:       libKPim6TextEdit%{kpim6_soversion} = %{version}
 Requires:       cmake(KF6Sonnet) >= %{kf6_version}
 Requires:       cmake(KF6TextCustomEditor) >= %{ktextaddons_version}
 Requires:       cmake(KF6TextEditTextToSpeech) >= %{ktextaddons_version}
@@ -74,7 +77,7 @@ Requires:       cmake(Qt6Widgets) >= %{qt6_version}
 This package contains necessary include files and libraries needed
 to develop KDE PIM applications.
 
-%lang_package -n libKPim6TextEdit6
+%lang_package
 
 %prep
 %autosetup -p1
@@ -87,14 +90,14 @@ to develop KDE PIM applications.
 %install
 %kf6_install
 
-%find_lang libKPim6TextEdit6 --all-name
+%find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6TextEdit6
+%ldconfig_scriptlets -n libKPim6TextEdit%{kpim6_soversion}
 
 %files
 %{_kf6_debugdir}/kpimtextedit.categories
 
-%files -n libKPim6TextEdit6
+%files -n libKPim6TextEdit%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6TextEdit.so.*
 
@@ -103,6 +106,6 @@ to develop KDE PIM applications.
 %{_kf6_cmakedir}/KPim6TextEdit/
 %{_kf6_libdir}/libKPim6TextEdit.so
 
-%files -n libKPim6TextEdit6-lang -f libKPim6TextEdit6.lang
+%files lang -f %{name}.lang
 
 %changelog
