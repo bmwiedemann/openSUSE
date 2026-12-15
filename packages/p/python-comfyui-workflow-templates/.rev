@@ -483,4 +483,12 @@ its own request first.</comment>
     <comment>Update python-comfyui-workflow-templates to 0.11.134 (bundle pins to core 0.3.424 / json 0.1.159 / assets-03 0.1.15)</comment>
     <requestid>1405359</requestid>
   </revision>
+  <revision rev="41" vrev="1">
+    <srcmd5>5169bafcb628900fc67421430f22b7a4</srcmd5>
+    <version>0.11.135</version>
+    <time>1797346567</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.11.135 (train: stage with core 0.3.425, json 0.1.160, assets-03 0.1.16)</comment>
+    <requestid>1406024</requestid>
+  </revision>
 </revisionlist>
