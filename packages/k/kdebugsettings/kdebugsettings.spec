@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kdebugsettings
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Program to set debug verbosity for KDE applications
 License:        LGPL-2.0-or-later
@@ -32,6 +32,7 @@ Source1:        https://download.kde.org/stable/release-service/%{version}/src/%
 Source2:        applications.keyring
 %endif
 BuildRequires:  kf6-extra-cmake-modules >= %{kf6_version}
+BuildRequires:  hicolor-icon-theme
 BuildRequires:  cmake(KF6Completion) >= %{kf6_version}
 BuildRequires:  cmake(KF6Config) >= %{kf6_version}
 BuildRequires:  cmake(KF6CoreAddons) >= %{kf6_version}
@@ -40,9 +41,12 @@ BuildRequires:  cmake(KF6DBusAddons) >= %{kf6_version}
 BuildRequires:  cmake(KF6I18n) >= %{kf6_version}
 BuildRequires:  cmake(KF6IconThemes) >= %{kf6_version}
 BuildRequires:  cmake(KF6ItemViews) >= %{kf6_version}
+BuildRequires:  cmake(KF6KCMUtils) >= %{kf6_version}
 BuildRequires:  cmake(KF6WidgetsAddons) >= %{kf6_version}
 BuildRequires:  cmake(KF6WindowSystem) >= %{kf6_version}
 BuildRequires:  cmake(KF6XmlGui) >= %{kf6_version}
+BuildRequires:  cmake(Qt6Quick) >= %{qt6_version}
+BuildRequires:  cmake(Qt6QuickControls2) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
 Obsoletes:      kdebugsettings5 < %{version}
 Provides:       kdebugsettings5 = %{version}
@@ -70,13 +74,16 @@ from verbose to completely silent.
 
 %files
 %license LICENSES/*
+%{_kf6_applicationsdir}/kcm_debugsettings.desktop
 %{_kf6_applicationsdir}/org.kde.kdebugsettings.desktop
 %{_kf6_appstreamdir}/org.kde.kdebugsettings.appdata.xml
 %{_kf6_bindir}/kdebugsettings
 %{_kf6_debugdir}/kde.renamecategories
 %{_kf6_debugdir}/kdebugsettings.categories
+%{_kf6_iconsdir}/hicolor/*/apps/kdebugsettings.png
 %{_kf6_libdir}/libkdebugsettings.so.*
 %{_kf6_libdir}/libkdebugsettingscore.so.*
+%{_kf6_pluginsdir}/plasma/kcms/systemsettings/kcm_debugsettings.so
 %{_kf6_sharedir}/kdebugsettings/
 
 %files lang -f %{name}.lang
