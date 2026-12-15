@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           alligator
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        RSS/Atom feed reader
 License:        GPL-2.0-or-later
@@ -72,11 +72,12 @@ Alligator is a RSS/Atom feed reader.
 %files
 %doc README.md
 %license LICENSES/*
-%{_kf6_bindir}/alligator
-%{_kf6_debugdir}/alligator.categories
-%{_kf6_iconsdir}/hicolor/scalable/apps/alligator.svg
 %{_kf6_applicationsdir}/org.kde.alligator.desktop
 %{_kf6_appstreamdir}/org.kde.alligator.appdata.xml
+%{_kf6_bindir}/alligator
+%{_kf6_configkcfgdir}/alligatorsettings.kcfg
+%{_kf6_debugdir}/alligator.categories
+%{_kf6_iconsdir}/hicolor/scalable/apps/alligator.svg
 
 %files lang -f %{name}.lang
 
