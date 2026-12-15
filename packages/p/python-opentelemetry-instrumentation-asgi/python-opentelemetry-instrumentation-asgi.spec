@@ -16,9 +16,10 @@
 #
 
 
+%define main_version 1.46.1
 %{?sle15_python_module_pythons}
 Name:           python-opentelemetry-instrumentation-asgi%{?psuffix}
-Version:        0.66b1
+Version:        0.67b1
 Release:        0
 Summary:        ASGI instrumentation for OpenTelemetry
 License:        Apache-2.0
@@ -48,7 +49,7 @@ This library provides a ASGI middleware that can be used on any ASGI framework
 OpenTelemetry.
 
 %prep
-%setup -q -n opentelemetry_instrumentation_asgi-%{version}
+%autosetup -p1 -n opentelemetry_instrumentation_asgi-%{version}
 
 %build
 %pyproject_wheel
