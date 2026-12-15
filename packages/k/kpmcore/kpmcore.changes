@@ -1,4 +1,50 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:27 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:30 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Bump soversion to 14.
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:05 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:09 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * trim: use fstrim instead of a custom helper method
+  * trim: add an operation to discard unused filesystem blocks
+  * Add SPDX license files for SMART test fixtures
+  * Fix NVMe SMART data parsing
+  * Fix BackupFileSystemJob to cache partition() properties that might change.
+  * Fix ResizeFileSystemJob to cache partition() properties that might change.
+  * Modern mkfs.xfs refuses to create partitions smaller than 300 MiB.
+  * Make sure queued move is using partition boundaries at creation time, not runtime. (kde#527047)
+  * benchmark: validate page size before calculating buffer alignment
+  * benchmark: log and propagate disk benchmark errors
+  * benchmark: add read-only device benchmark to the helper
+  * Expose additional file system properties
+  * fs: move cluster size scanning to the filesystem layer
+  * Add cluster size selection for exFAT, FAT16, FAT32 and NTFS
+  * Fix reading used space of unmounted partitions listed in fstab
+  * Split type names into translatable and untranlatable names. (kde#524092)
+  * Rewrite NTFS updateBootSector code. (kde#523706)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:15 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

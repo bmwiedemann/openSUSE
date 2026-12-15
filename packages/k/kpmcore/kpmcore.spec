@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kpmcore
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE Partition Manager core library
 License:        GPL-3.0-or-later
@@ -50,7 +50,7 @@ other projects.
 
 %package devel
 Summary:        Development package for KDE Partition Manager core library
-Requires:       libkpmcore13 = %{version}
+Requires:       libkpmcore14 = %{version}
 
 %description devel
 Library for managing partitions. Common code for KDE Partition Manager and
@@ -58,12 +58,12 @@ other projects.
 
 Development package for kpmcore.
 
-%package -n libkpmcore13
+%package -n libkpmcore14
 Summary:        KDE Partition Manager core library
 Requires:       kpmcore >= %{version}
 Obsoletes:      libkpmcore12
 
-%description -n libkpmcore13
+%description -n libkpmcore14
 Library for managing partitions. Common code for KDE Partition Manager and
 other projects.
 
@@ -85,7 +85,7 @@ Main kpmcore library.
 
 %find_lang kpmcore --all-name
 
-%ldconfig_scriptlets -n libkpmcore13
+%ldconfig_scriptlets -n libkpmcore14
 
 %files
 %{_kf6_dbuspolicydir}/org.kde.kpmcore.*.conf
@@ -94,7 +94,7 @@ Main kpmcore library.
 %{_kf6_sharedir}/polkit-1/actions/org.kde.kpmcore.externalcommand.policy
 %{_libexecdir}/kpmcore_externalcommand
 
-%files -n libkpmcore13
+%files -n libkpmcore14
 %license LICENSES/*
 %{_kf6_libdir}/libkpmcore.so.*
 
