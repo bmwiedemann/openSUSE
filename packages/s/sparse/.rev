@@ -528,4 +528,33 @@ Spec file licenses are written in SPDX compatible format. Where there is no shor
   * vadidation: add used-to-be-signed unit tests</comment>
     <requestid>1364432</requestid>
   </revision>
+  <revision rev="50" vrev="1">
+    <srcmd5>a174d2400c58ce2e3bf2912720ca63ce</srcmd5>
+    <version>0.6.5~rc1+20261211</version>
+    <time>1797346688</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.6.5~rc1+20261211:
+  * Add comprehensive C23 language and preprocessor support
+    (-std=c23/c2x/gnu23)
+  * Improve C23 and GNU attribute handling, typeof/typeof_unqual
+    resolution, K&amp;R function compatibility, and multi-translation-unit
+    symbol/inline isolation
+  * Add support for __attribute__((cleanup(...))) in linearization and
+    -Wcontext checks, plus a conditional context increment model and
+    Linux kernel compiler builtins
+  * Harden bitwise/restricted type semantics and diagnostic accuracy
+    across constant folding, initializers, and cast truncation
+    warnings
+  * Expand i386 backend codegen to support 64-bit and 128-bit integer
+    arithmetic/comparisons/switches, _BitInt normalization, SysV
+    aggregate returns, static/local aggregate data, and computed gotos
+  * Enhance LLVM backend (sparse-llvm/sparsec) with explicit
+    LLVMContextRef, LLVM 24 compatibility, &gt;64-bit integers,
+    _Float128/extended long double, struct/bitfield initializers, and
+    direct object file emission
+  * Fix signed overflows, out-of-bounds shifts, cyclic type recursion,
+    memory leaks, and buffer safety across tokenizer, preprocessor,
+    evaluator, simplifier, and auxiliary tools (ctags, dissect, c2xml)</comment>
+    <requestid>1406175</requestid>
+  </revision>
 </revisionlist>
