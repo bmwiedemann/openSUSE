@@ -17,7 +17,7 @@
 
 
 Name:           zapfast
-Version:        0.22.0
+Version:        0.22.1
 Release:        0
 Summary:        Native WhatsApp desktop client
 # Legal-Review-Notice: re-derived over the vendored tree with

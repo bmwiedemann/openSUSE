@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sun Dec 13 22:00:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.22.1:
+  * Group info panel lists members with a searchable Members page.
+  * Video statuses play with sound, seek bar and speed chip;
+    audio stickers play their sound.
+  * Own camera picture is mirrored; dark wallpaper doodles fainter.
+  * Arabic and Hebrew statuses read right to left; Arabic marks
+    stay inside the message and search fields.
+  * Typing state clears when the message arrives; history warning
+    waits until scrolled to top; long document names download.
+  * Fix freeze on very long messages without spaces.
+  * Update the JSON library (serde_json 1.0.154 to 1.0.157).
+  * Carry egui fork to apps-0.38 b6bb69b for the layout fixes.
+
+-------------------------------------------------------------------
 Wed Dec  9 23:59:10 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.22.0 (0.21.2 and 0.21.3 in between):
