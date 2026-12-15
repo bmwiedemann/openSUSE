@@ -1,0 +1,18 @@
+-------------------------------------------------------------------
+Fri Dec  4 15:51:46 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Run test_guesses_content_type_from_filename again: aaa_base no
+  longer maps .csv to text/x-comma-separated-values
+  (gh#openSUSE/aaa_base#220, sr#1403081)
+
+-------------------------------------------------------------------
+Fri Dec  4 13:49:45 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Explain why %check skips test_guesses_content_type_from_filename:
+  a duplicate .csv entry in aaa_base's /etc/mime.types
+  (gh#openSUSE/aaa_base#220)
+
+-------------------------------------------------------------------
+Thu Dec  3 13:02:38 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Initial package of django-anymail 15.3
