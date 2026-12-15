@@ -1,7 +1,7 @@
 #
 # spec file for package xf86-input-vmmouse
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -22,7 +22,7 @@
 %define _udevrulesdir /lib/udev/rules.d
 %endif
 Name:           xf86-input-vmmouse
-Version:        13.2.0
+Version:        13.2.1
 Release:        0
 Summary:        VMware Mouse input driver for the Xorg X server
 License:        MIT

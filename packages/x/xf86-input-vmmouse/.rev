@@ -238,4 +238,19 @@
     <comment></comment>
     <requestid>1151667</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>7812d82f6c409360d14c78831e8a6e68</srcmd5>
+    <version>13.2.1</version>
+    <time>1797345866</time>
+    <user>anag_factory</user>
+    <comment>- xf86-input-vmmouse 13.2.1
+  * Add X.Org's standard C warning flags to AM_CFLAGS
+  * Strip trailing whitespace from source files
+  * gitlab CI: drop the ci-fairy check-mr job
+  * COPYING: regenerate from source files
+  * configure: move include of xorg-server.h outside of config.h
+  * meson: Add option to build with meson
+  * fix FTBS: out-of-tree build</comment>
+    <requestid>1406186</requestid>
+  </revision>
 </revisionlist>

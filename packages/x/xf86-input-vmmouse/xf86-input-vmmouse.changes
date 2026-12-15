@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec 13 14:23:12 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- xf86-input-vmmouse 13.2.1
+  * Add X.Org's standard C warning flags to AM_CFLAGS
+  * Strip trailing whitespace from source files
+  * gitlab CI: drop the ci-fairy check-mr job
+  * COPYING: regenerate from source files
+  * configure: move include of xorg-server.h outside of config.h
+  * meson: Add option to build with meson
+  * fix FTBS: out-of-tree build
+
+-------------------------------------------------------------------
 Mon Feb 26 12:09:51 UTC 2024 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated
