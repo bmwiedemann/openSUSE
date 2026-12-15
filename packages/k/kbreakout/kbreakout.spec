@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kbreakout
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Breakout-like game by KDE
 License:        GPL-2.0-or-later
@@ -74,6 +74,7 @@ KBreakout is the KDE version of a Breakout-like game.
 %{_kf6_applicationsdir}/org.kde.kbreakout.desktop
 %{_kf6_appstreamdir}/org.kde.kbreakout.appdata.xml
 %{_kf6_bindir}/kbreakout
+%{_kf6_configkcfgdir}/kbreakout.kcfg
 %{_kf6_debugdir}/kbreakout.categories
 %{_kf6_iconsdir}/hicolor/*/apps/kbreakout.*
 %{_kf6_sharedir}/kbreakout/
