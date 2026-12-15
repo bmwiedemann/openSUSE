@@ -43,4 +43,14 @@ diff empty, source_validator clean.</comment>
     <comment>Update python-aiofile to 3.13.0: caio 0.13 file API, native io_uring lifecycle, new AIOFile.stat().</comment>
     <requestid>1405815</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>880e8f404cf4fd03dcf925ce2fc7cb45</srcmd5>
+    <version>3.14.0</version>
+    <time>1797346599</time>
+    <user>anag_factory</user>
+    <comment>Update python-aiofile to 3.14.0: use caio 1.0
+- python-caio floor moves to &gt;= 1.0, in review as sr#1406055
+- Upstream PR mosquito/aiofile#119, calls unchanged</comment>
+    <requestid>1406057</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec 15 00:57:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.14.0:
+  * Use caio 1.0 for asynchronous file I/O; raise the
+    python-caio floor to >= 1.0.
+  * Windows now uses IOCP by default; Linux retains io_uring
+    and Linux AIO, and the native thread pool now uses Rust.
+  * Existing aiofile calls stay the same.
+
+-------------------------------------------------------------------
 Mon Dec 14 00:39:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.13.0:
