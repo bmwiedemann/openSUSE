@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           keepsecret
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Password manager GUI
 License:        GPL-2.0-or-later
@@ -40,7 +40,7 @@ BuildRequires:  cmake(KF6DBusAddons) >= %{kf6_version}
 BuildRequires:  cmake(KF6I18n) >= %{kf6_version}
 BuildRequires:  cmake(KF6ItemModels) >= %{kf6_version}
 BuildRequires:  cmake(KF6Kirigami) >= %{kf6_version}
-BuildRequires:  cmake(KF6KirigamiAppComponents) >= 1.0
+BuildRequires:  cmake(KF6KirigamiAppComponents)
 BuildRequires:  cmake(Qt6Core) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Gui) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Qml) >= %{qt6_version}

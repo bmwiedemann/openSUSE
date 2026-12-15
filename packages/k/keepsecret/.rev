@@ -7,4 +7,12 @@
     <comment>KDE release gear 26.08.3</comment>
     <requestid>1395497</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>e27130001cfdee97233bef4fff9bac52</srcmd5>
+    <version>26.12.0</version>
+    <time>1797346207</time>
+    <user>anag_factory</user>
+    <comment>KDE Release Gear 26.12.0 (forwarded request 1404501 from krop)</comment>
+    <requestid>1404791</requestid>
+  </revision>
 </revisionlist>
