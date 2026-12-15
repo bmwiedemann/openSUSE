@@ -23,7 +23,7 @@
 
 %bcond_without released
 Name:           kdesdk-scripts
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Scripts for KDE software development
 License:        GFDL-1.2-only AND GPL-2.0-only
