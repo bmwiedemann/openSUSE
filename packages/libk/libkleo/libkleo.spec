@@ -19,10 +19,12 @@
 
 %define kf6_version 6.27.0
 %define qt6_version 6.9.0
-
+#
+%define kpim6_soversion 6_9
+#
 %bcond_without released
 Name:           libkleo
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Base package of Kleopatra, a key manager by KDE
 License:        GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -52,17 +54,17 @@ BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
 libkleo is a library used by KDE PIM applications to handle cryptographic key
 and certificate management.
 
-%package -n libKPim6libkleo6
+%package -n libKPim6libkleo%{kpim6_soversion}
 Summary:        LibKleo library for kdepim
 Requires:       libkleo = %{version}
 
-%description -n libKPim6libkleo6
+%description -n libKPim6libkleo%{kpim6_soversion}
 This package contains the libkleo library, a library used by KDE PIM
 applications to handle cryptographic key and certificate management.
 
 %package devel
 Summary:        Development package for libkleo
-Requires:       libKPim6libkleo6 = %{version}
+Requires:       libKPim6libkleo%{kpim6_soversion} = %{version}
 Requires:       cmake(Gpgmepp) >= 1.16.0
 Requires:       cmake(QGpgmeQt6) >= 1.16.0
 
@@ -85,7 +87,7 @@ The development package for the libkleo libraries.
 
 %find_lang %{name} --all-name
 
-%ldconfig_scriptlets -n libKPim6libkleo6
+%ldconfig_scriptlets -n libKPim6libkleo%{kpim6_soversion}
 
 %files
 %config %{_kf6_configdir}/libkleopatrarc
@@ -93,7 +95,7 @@ The development package for the libkleo libraries.
 %{_kf6_debugdir}/libkleo.renamecategories
 %{_kf6_sharedir}/libkleopatra/
 
-%files -n libKPim6libkleo6
+%files -n libKPim6libkleo%{kpim6_soversion}
 %license LICENSES/*
 %{_kf6_libdir}/libKPim6Libkleo.so.*
 
