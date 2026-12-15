@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 12 04:53:55 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the inih-tests subpackage with the upstream test suite.
+  Run inih-tests/run from the system libexec directory to compare
+  parser output with the reference files shipped upstream.
+
+-------------------------------------------------------------------
 Tue Nov  3 12:00:47 UTC 2026 - Anthony Iliopoulos <ailiop@suse.com>
 
 - Update to version 63 (CVE-2025-71450 bsc#1289163)
