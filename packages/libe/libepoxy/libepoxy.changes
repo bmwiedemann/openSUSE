@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Dec  5 22:54:48 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- disable upstream test suite again due to build cycle with
+  xorg-x11-server
+
+-------------------------------------------------------------------
+Wed Dec  2 19:54:04 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite: build with -D tests=true and run
+  it under Xvfb. Add xvfb-run, Mesa-dri and the GLES devel packages
+  as BuildRequires. Mesa ships the GLES pkg-config files again, so
+  the 2019 removal no longer applies.
+- The suite was not built since 2018 (-D tests=false) to save build
+  time, not because of a failure.
+
+-------------------------------------------------------------------
 Mon Nov  7 11:58:57 UTC 2022 - Stefan Dirsch <sndirsch@suse.com>
 
 - needed by jira#PED-1174 (Mesa needs sync with Xserver, which

@@ -170,4 +170,12 @@
   then needs updated libepoxy)</comment>
     <requestid>1034185</requestid>
   </revision>
+  <revision rev="21" vrev="3">
+    <srcmd5>a6a99235785a813310616572f42f988b</srcmd5>
+    <version>1.5.10</version>
+    <time>1797345828</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1405578</requestid>
+  </revision>
 </revisionlist>
