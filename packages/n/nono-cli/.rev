@@ -112,4 +112,41 @@ Local build green on openSUSE_Tumbleweed/aarch64, rpmlint 0 errors / 0 warnings.
   * Fail upstream connections that go silent</comment>
     <requestid>1402314</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>8669abefd97f078b7cee40faf8b8c24e</srcmd5>
+    <version>0.83.0</version>
+    <time>1797346579</time>
+    <user>anag_factory</user>
+    <comment>- update to 0.83.0:
+  * *(cli)* Keep a profile's CLAUDE_CONFIG_DIR for Claude Code
+    profiles (#2393)
+  * *(proxy)* Raise single header line limit to 32 KiB (#2390)
+  * *(proxy)* Allow ambiguous paths for catch-all endpoint rules
+  * *(profile)* Resolve advisory platform inheritance (#2378)
+  * Preserve explicit empty bodies during TLS interception
+  * *(proxy)* Send auth.extra_params on client_credentials token
+    requests (#2362)
+  * *(platform)* Preserve device identity across unenrollment
+  * *(proxy)* Keep command-only route hosts out of the session
+    allowlist (#2363)
+  * *(cli)* Improve platform enrollment and audit delivery
+  * Update url and stabilize proxy keep-alive test (#2355)
+  * *(cli)* Allow mise to read ~/.local/state/mise (#2349)
+  * *(cli)* Preserve agent TUIs during remote approvals (#2344)
+  * Allow reading /etc/debian_version in system_read_linux_core
+  * *(profile)* Resolve .jsonc siblings and paths (#2347)
+  * *(platform)* Retain hooks as inert bundle content (#2337)
+  * *(sandbox)* Support musl ioctl type for ns_get_parent (#2339)
+  * *(proxy)* Forward http streamable mcp (#2129)
+  * *(audit)* Include session profile references in platform
+    uploads (#2332)
+  * *(neps)* Add NEP-0011 for macOS Endpoint Security gate
+  * *(oauth)* Forward listed non-token paths on capture hosts
+  * *(cli)* Make the remote approval view configurable (#2392)
+  * *(cli)* Resolve file-open approvals concurrently on Linux
+  * *(oauth)* Support command-backed token stores (#2372)
+  * *(platform)* Let a local profile extend the assigned profile
+    in advisory mode (#2373)</comment>
+    <requestid>1406034</requestid>
+  </revision>
 </revisionlist>
