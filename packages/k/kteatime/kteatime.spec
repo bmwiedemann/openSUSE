@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kteatime
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Timer for various types of tea
 License:        GPL-2.0-or-later
@@ -74,6 +74,7 @@ and be reminded when the associated hardcoded time is over.
 %{_kf6_applicationsdir}/org.kde.kteatime.desktop
 %{_kf6_appstreamdir}/org.kde.kteatime.appdata.xml
 %{_kf6_bindir}/kteatime
+%{_kf6_configkcfgdir}/kteatimesettings.kcfg
 %{_kf6_iconsdir}/hicolor/*/apps/kteatime.*
 %{_kf6_notificationsdir}/kteatime.notifyrc
 
