@@ -376,6 +376,13 @@ packagesets:
    - dolphin-part-lang # reason: dvd:patterns-kde-kde
    - dos2unix # reason: dvd:patterns-base-console
    - dosfstools # reason: dvd:grub2
+   - dovecot # reason: dvd:patterns-server-mail_server
+   - dovecot24 # reason: dvd:patterns-server-mail_server
+   - dovecot24-backend-mysql # reason: dvd:patterns-server-mail_server
+   - dovecot24-backend-pgsql # reason: dvd:patterns-server-mail_server
+   - dovecot24-backend-sqlite # reason: dvd:patterns-server-mail_server
+   - dovecot24-fts # reason: dvd:patterns-server-mail_server
+   - dovecot24-fts-flatcurve # reason: dvd:patterns-server-mail_server
    - dracut # reason: dvd:patterns-kde-kde
    - dracut-pcr-signature # reason: dvd:patterns-media-rest_cd_core
    - drkonqi6 # reason: dvd:patterns-kde-kde
@@ -2533,7 +2540,7 @@ packagesets:
    - libppd2 # reason: dvd:patterns-gnome-gnome
    - libppsdocument4_0-6 # reason: dvd:patterns-gnome-gnome
    - libppsview4_0-5 # reason: dvd:patterns-gnome-gnome
-   - libpq5 # reason: dvd:postgresql
+   - libpq5 # reason: dvd:patterns-server-mail_server
    - libproc2-1 # reason: dvd:patterns-gnome-gnome
    - libprotobuf-c1 # reason: dvd:patterns-gnome-gnome
    - libprotobuf-lite36_2_0 # reason: dvd:patterns-kde-kde
@@ -4023,6 +4030,7 @@ packagesets:
    - tumbler-lang # reason: dvd:patterns-xfce-xfce
    - tumbler-webp-thumbnailer # reason: dvd:patterns-xfce-xfce
    - tuned # reason: dvd:patterns-base-console
+   - tuned-bash-completion # reason: dvd:patterns-base-console
    - typelib-1_0-AccountsService-1_0 # reason: dvd:patterns-gnome-gnome
    - typelib-1_0-Adw-1 # reason: dvd:patterns-gnome-gnome
    - typelib-1_0-Amtk-5 # reason: dvd:gedit
