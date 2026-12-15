@@ -22,7 +22,7 @@
 %define baseversionminus1 1.34
 
 Name:           kubernetes%{baseversion}
-Version:        1.35.11
+Version:        1.35.12
 Release:        0
 Summary:        Container Scheduling and Management
 License:        Apache-2.0

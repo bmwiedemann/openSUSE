@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Fri Dec 11 09:24:08 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
+
+- Update to version 1.35.12:
+  * client-go/util/jsonpath: make FindResults safe for concurrent use
+  * Validate namespace and name in metadata client requests
+  * kubelet: Handle corrupted subpath mount points during container restart
+  * kubelet: Do not use deprecated function for checking mount point
+  * apiserver: let net/http pool the HTTP/2 test connections
+  * certificates: build the empty DNSName test certificate by hand
+  * DRA allocators: admin access no longer marks devices as in use
+  * kubelet: reconcile node status on allocatable uninitialized nodes
+
+-------------------------------------------------------------------
 Thu Nov 26 08:08:26 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
 
 - Update to version 1.35.11:
