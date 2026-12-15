@@ -1,4 +1,44 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:35 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:43:39 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Improve progress tracking
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:07 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:10:51 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Changes since 26.08.3:
+  * libarchive: do not list the tables of a static library
+  * Drop obsolete FOUND_VAR arg to find_package_handle_standard_args
+  * libzip: move and copy entries with the separator of the archive
+  * libzip: read a windows path separator as a folder separator (kde#524767)
+  * Add -- to separate arguments and file names when dealing with CLI apps
+  * Drop /etc/arkrc dependency and hide menubar by default in code
+  * Avoid content-sniffing on slow filesystems
+  * compressfileitemaction: Survive the file manager dropping the plugin (kde#521633)
+  * Port some metadate from apps.kde.org
+  * Fixed typo in comment
+  * Fix negative compression ratio
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:05 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

@@ -16,12 +16,12 @@
 #
 
 
-%define kf6_version 6.27.0
+%define kf6_version 6.26.0
 %define qt6_version 6.9.0
 
 %bcond_without released
 Name:           ark
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        KDE Archiver Tool
 License:        GPL-2.0-or-later
@@ -97,7 +97,6 @@ This is a KDE application to work with compressed archives.
 %{_kf6_appstreamdir}/org.kde.ark.appdata.xml
 %{_kf6_bindir}/ark
 %{_kf6_configkcfgdir}/ark.kcfg
-%{_kf6_configdir}/arkrc
 %{_kf6_debugdir}/ark.categories
 %{_kf6_iconsdir}/hicolor/*/apps/*
 %{_kf6_plugindir}/kf6/parts/arkpart.so
