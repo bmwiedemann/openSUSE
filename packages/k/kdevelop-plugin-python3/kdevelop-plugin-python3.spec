@@ -23,7 +23,7 @@
 
 %bcond_without released
 Name:           kdevelop-plugin-python3
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Python support for KDevelop
 License:        GPL-2.0-or-later
@@ -33,8 +33,6 @@ Source0:        https://download.kde.org/stable/release-service/%{version}/src/%
 Source1:        https://download.kde.org/stable/release-service/%{version}/src/%{rname}-%{version}.tar.xz.sig
 Source2:        applications.keyring
 %endif
-# PATCH-FIX-OPENSUSE
-Patch0:         fix-for-python3.6.patch
 BuildRequires:  %{mypython} >= 3.4.3
 BuildRequires:  %{mypython}-devel >= 3.4.3
 BuildRequires:  fdupes
