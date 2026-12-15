@@ -224,4 +224,14 @@
     <comment>Update to version 0.9.129</comment>
     <requestid>1404207</requestid>
   </revision>
+  <revision rev="29" vrev="1">
+    <srcmd5>bf28a0fa9d8a1f15ca1bdb52b0869b9f</srcmd5>
+    <version>0.9.130</version>
+    <time>1797346645</time>
+    <user>anag_factory</user>
+    <comment>Update graphifyy to 0.9.130: extractor accuracy and graph integrity fixes (devel-build fix)
+- Replaces declined SR 1405823, which failed to build in the devel project.
+- Green on all arches from current devel sources, incl. i586/s390x deselects.</comment>
+    <requestid>1406132</requestid>
+  </revision>
 </revisionlist>

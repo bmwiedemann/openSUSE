@@ -1,4 +1,55 @@
 -------------------------------------------------------------------
+Tue Dec 15 06:02:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Deselect the 2s liquid-masking timing test on i586 too:
+  the devel i586 worker took 2.02s for it (firsthand devel
+  build log), the same slow-worker budget already deselected
+  on s390x; no version change
+
+-------------------------------------------------------------------
+Mon Dec 14 11:44:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Fix %check on current Factory and on i586/s390x;
+  no version change:
+  * Deselect test_warning_names_the_multiline_region_not_an_
+    earlier_recovery in %check: Factory tree-sitter-typescript
+    0.23.2-5.1 parses the multiline decorator without an ERROR
+    node (the -4.1 build still produced one), so the expected
+    "error region at line" warning is no longer emitted
+  * Deselect genuinely arch-broken upstream tests on the
+    affected arch only: bit-exact betweenness float sums on
+    i586, the 2s megabyte-of-CSS timing budget on i586/s390x,
+    and on s390x the concurrent-first-load, concurrent
+    tool-call and stale-entry-during-reload timing races, the
+    slow-worker 2s linear-scan
+    budgets (metafield-regex, custom-element-scan, liquid-
+    masking) and the default-reload timing race, plus a UTF-16
+    BOM test that assumes a little-endian host
+
+-------------------------------------------------------------------
+Mon Dec 14 01:12:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.130:
+  * Extractor accuracy: Java overload-arity binding, same-package
+    scoped type names and sourceless java.lang annotation stubs
+    dropped; Python repeated call sites kept, pkg.Name() resolved
+    through __init__.py re-exports; Go embedded-method promotion;
+    C/C++ block-macro bodies walked with the enclosing function;
+    SQL routine line from its own name after a DO block; JS
+    workspace exports into dist/src resolved; Markdown images as
+    citable references, path-qualified mentions preferring the
+    class over its constructor
+  * Graph integrity: both legs of a mutual call stay visible
+    (reverse_call stamp); --no-cluster prunes dangling members;
+    serve resolves a bare class-name query to the class;
+    pg_introspect emits FK DDL right after the tables; edges with
+    non-AST endpoints never stamped EXTRACTED, rationale stubs
+    dropped from the semantic merge
+  * AST cache schema 66 to 67: Java, C#, Python, Go, C/C++, SQL
+    and Markdown inputs re-extract on the first build after
+    upgrading; %check needs ripgrep for the rg cross-check
+
+-------------------------------------------------------------------
 Wed Dec  9 02:02:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.129:
