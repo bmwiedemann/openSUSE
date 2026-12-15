@@ -1,0 +1,10 @@
+-------------------------------------------------------------------
+Wed Dec  2 09:26:18 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Exclude the empty autoslug/models.py from the package, which rpmlint
+  reports as a zero-length file and Django no longer needs
+
+-------------------------------------------------------------------
+Wed Dec  2 08:42:12 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Initial package of django-autoslug 1.9.9
