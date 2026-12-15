@@ -1,4 +1,50 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:21 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Advertise JXL support
+  * appstream: Remove double version
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:23 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * RasterImageDelegate: Fix blurriness at 100% zoom w/ fractional scale (kde#525566)
+  * Fix custom color scheme getting reset to default when opening Koko settings
+  * use QImageReader to detect animated images (kde#527027)
+  * Restore DisplayColorSpace conversion on RasterImageDelegate
+  * gallery: Fix reverse name sorting (kde#528448)
+  * Appdata: add info for 26.12 release
+  * Fix bug tracker URL
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:57 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:01 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Fix crop tool not working on small screens / mobile (kde#527993)
+  * mediaview: Allow scrolling the thumbnail strip independently with a mouse wheel (kde#525338)
+  * Fixed issue stacking the editor page multiple times by pressing ctrl+e (kde#525417)
+  * EditorView: set AnnotationDocument base image with url (kde#525591)
+  * Use a more natural string for the sharing notification (kde#525400)
+  * GalleryPage: Fix missing search text when returning to page (kde#524097)
+  * Added shortcuts in editor (kde#464821)
+  * Fix ignoring files with executable flag set (kde#523847)
+  * Added undo when deleting a file (kde#519270)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:07 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

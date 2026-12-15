@@ -1942,8 +1942,6 @@ AZ.09.7669203	Khatai raion	Khatai raion	7669203
 AZ.35.8014931	Kangarli Rayon	Kangarli Rayon	8014931
 AZ.35.8411069	Nakhchivan	Nakhchivan	8411069
 AZ.09.8572651	Nizami Rayonu	Nizami Rayonu	8572651
-BA.02.3294911	Opština Modriča	Opstina Modrica	3294911
-BA.02.3294915	Opština Novi Grad	Opstina Novi Grad	3294915
 BA.01.3343704	Unsko-Sanski Kanton	Unsko-Sanski Kanton	3343704
 BA.01.3343706	Posavski Kanton	Posavski Kanton	3343706
 BA.01.3343716	Tuzlanski Kanton	Tuzlanski Kanton	3343716
@@ -1954,12 +1952,7 @@ BA.01.3343733	Hercegovačko-Neretvanski Kanton	Hercegovacko-Neretvanski Kanton	3
 BA.01.3343736	Zapadnohercegovački Kanton	Zapadnohercegovacki Kanton	3343736
 BA.01.3343737	Canton of Sarajevo	Canton of Sarajevo	3343737
 BA.01.3343740	Kanton 10	Kanton 10	3343740
-BA.02.3344087	Opština Krupa na Uni	Opstina Krupa na Uni	3344087
-BA.02.3344090	Opština Vukosavlje	Opstina Vukosavlje	3344090
-BA.02.3344099	Mrkonjic Grad Jug Opcina	Mrkonjic Grad Jug Opcina	3344099
-BA.02.3344119	Skelani Opština	Skelani Opstina	3344119
 BA.02.11169977	Grad Istočno Sarajevo	Grad Istocno Sarajevo	11169977
-BA.02.11170599	Stanari	Stanari	11170599
 BD.82.4050	Kushtia	Kushtia	1185185
 BD.85.1006	Barisal	Barisal	1185286
 BD.87.5577	Panchagarh	Panchagarh	1337153
@@ -18768,7 +18761,7 @@ IR.32.449473	Nīr	Nir	449473
 IR.28.449474	Ārān va Bīdgol	Aran va Bidgol	449474
 IR.28.449475	Ardestān	Ardestan	449475
 IR.28.449476	Eşfahān	Esfahan	449476
-IR.28.449477	Borkhvār	Borkhvar	449477
+IR.28.449477	Borkhār	Borkhar	449477
 IR.28.449478	Tīrān va Karvan	Tiran va Karvan	449478
 IR.28.449479	Chādegān	Chadegan	449479
 IR.28.449480	Khomeynī Shahr	Khomeyni Shahr	449480
@@ -18986,7 +18979,7 @@ IR.11.449700	Bastak	Bastak	449700
 IR.11.449701	Bandar ‘Abbās	Bandar 'Abbas	449701
 IR.11.449702	Bandar Lengeh	Bandar Lengeh	449702
 IR.11.449703	Jāsk	Jask	449703
-IR.11.449704	Ḩājjīābād	Hajjiabad	449704
+IR.11.449704	Ḥājjīābād	Hajjiabad	449704
 IR.11.449705	Rūdān	Rudan	449705
 IR.11.449706	Qeshm	Qeshm	449706
 IR.11.449707	Mīnāb	Minab	449707
@@ -19130,7 +19123,7 @@ IR.15.11963430	Ḥamīdiyeh	Hamidiyeh	11963430
 IR.15.11963434	Kārūn	Karun	11963434
 IR.36.11963463	Soltaniyeh	Soltaniyeh	11963463
 IR.04.11963510	Qaser-e Qand	Qaser-e Qand	11963510
-IR.04.11963514	Mirjaveh	Mirjaveh	11963514
+IR.04.11963514	Mīrjāveh	Mirjaveh	11963514
 IR.04.11963516	Nīmrūz	Nimruz	11963516
 IR.04.11963518	Hamoon	Hamoon	11963518
 IR.38.11963519	Avaj	Avaj	11963519
@@ -19141,7 +19134,7 @@ IR.35.12543580	Savād Kūh-e Shomālī	Savad Kuh-e Shomali	12543580
 IR.28.12543581	Bū‘īn va Mīāndasht	Bu'in va Miandasht	12543581
 IR.04.12543582	Qaşr-e Qand	Qasr-e Qand	12543582
 IR.04.13452432	Hāmūn	Hamun	13452432
-IR.04.13452433	Shahrestān-e Nīmrūz	Shahrestan-e Nimruz	13452433
+IR.04.13452433	Nīmrūz	Nimruz	13452433
 IS.38.7502	Vopnafjarðarhreppur	Vopnafjardarhreppur	2625192
 IS.40.6611	Tjörneshreppur	Tjoerneshreppur	2625781
 IS.40.6601	Svalbarðsstrandarhreppur	Svalbardsstrandarhreppur	2626312
@@ -40795,7 +40788,7 @@ TM.01.13696858	Büzmeýin District	Buezmeyin District	13696858
 TM.01.13696859	Kopetdag District	Kopetdag District	13696859
 TM.02.13696863	Bereket District	Bereket District	13696863
 TM.02.13696933	Esenguly District	Esenguly District	13696933
-TM.02.13696934	Etrek	Etrek	13696934
+TM.02.13696934	Etrek District	Etrek District	13696934
 TM.02.13696935	Gyzylarbat District	Gyzylarbat District	13696935
 TM.02.13696936	Magtymguly District	Magtymguly District	13696936
 TM.02.13696937	Türkmenbaşy	Tuerkmenbasy	13696937
@@ -42397,7 +42390,7 @@ UA.22.6106	Chortkiv Raion	Chortkiv Raion	710399
 UA.02.7410	Chernihiv Raion	Chernihiv Raion	710736
 UA.01.7108	Cherkasy Raion	Cherkasy Raion	710795
 UA.13.3206	Brovary Raion	Brovary Raion	711392
-UA.13.3204	Borispol’skiy Rayon	Borispol'skiy Rayon	711658
+UA.13.3204	Boryspil Raion	Boryspil Raion	711658
 UA.17.5106	Bolhrad Raion	Bolhrad Raion	711842
 UA.07.6302	Bohodukhivskyi Raion	Bohodukhivskyi Raion	711892
 UA.08.6502	Beryslav Raion	Beryslav Raion	712259
