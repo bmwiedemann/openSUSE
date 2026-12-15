@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kruler
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Screen Ruler
 License:        GPL-2.0-or-later
@@ -70,6 +70,7 @@ A screen ruler for the Plasma desktop environment
 %{_kf6_applicationsdir}/org.kde.kruler.desktop
 %{_kf6_appstreamdir}/org.kde.kruler.appdata.xml
 %{_kf6_bindir}/kruler
+%{_kf6_configkcfgdir}/kruler.kcfg
 %{_kf6_iconsdir}/hicolor/*/*/kruler*
 %{_kf6_notificationsdir}/kruler.notifyrc
 %{_kf6_sharedir}/kruler/
