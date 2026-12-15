@@ -1,4 +1,58 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:52 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:43:54 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * avoid to use C23
+  * avoid unused parameter warning
+  * replace double readtags.* copies with current upstream version
+  * cli: honor --line and --column for already open and session documents (kde#525002)
+  * katesql: Open restored connections lazily (kde#528270)
+  * lspclient/python: add ty
+  * pch: add missing SPDX license and copyright headers
+  * add Pascal LSP support
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:25 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:16 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * normalize all urls (kde#524829)
+  * quickopen: support matching absolute file paths (kde#525397)
+  * texthint: open external links in tooltip (kde#525918)
+  * lspclient: add "Format on save" toggle to More Options menu (kde#510861)
+  * Remove stash files of closed and saved documents (kde#526400)
+  * Fix structs and arrays not expandable in the locals view (kde#526140)
+  * Add css colors to color picker plugin (kde#523349)
+  * Fix clicking in widget views doesn't focus its split view (kde#485209)
+  * Fix crash in project plugin after drag and drop (kde#524435)
+  * Improve validity checks when selecting file (kde#524435)
+  * improve vala LSP config (kde#515874)
+  * fix markdown preview relative path resolution (kde#433619)
+  * Harden code against crashes in tab switcher (kde#526207)
+  * it makes no sense to detach if we are not in a terminal (kde#525600)
+  * better tracking of terminal toolview visibility (kde#524945)
+  * OpenLink: Don't include unbalanced trailing ')' in URLs (kde#524591)
+  * only add processId if we are not sandboxed (kde#522883)
+  * use Utils::absoluteUrl to have same normalization as via the KateDocManager (kde#519737)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:26 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
