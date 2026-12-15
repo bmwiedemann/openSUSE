@@ -22,7 +22,7 @@
 
 %bcond_without released
 Name:           yakuake
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Drop-down terminal emulator based on Konsole technologies
 License:        GPL-2.0-or-later
@@ -89,6 +89,7 @@ Yakuake is a Drop-down terminal emulator based on Konsole technologies.
 %{_kf6_applicationsdir}/org.kde.yakuake.desktop
 %{_kf6_appstreamdir}/org.kde.yakuake.appdata.xml
 %{_kf6_bindir}/yakuake
+%{_kf6_configkcfgdir}/yakuake.kcfg
 %{_kf6_knsrcfilesdir}/yakuake.knsrc
 %{_kf6_iconsdir}/hicolor/*/apps/yakuake.*
 %{_kf6_notificationsdir}/yakuake.notifyrc
