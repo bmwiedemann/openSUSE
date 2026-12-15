@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           palapeli
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Jigsaw puzzle game
 License:        GPL-2.0-or-later
@@ -98,6 +98,7 @@ This package contains the development files for Palapeli.
 %{_kf6_applicationsdir}/org.kde.palapeli.desktop
 %{_kf6_appstreamdir}/org.kde.palapeli.appdata.xml
 %{_kf6_bindir}/palapeli
+%{_kf6_configkcfgdir}/palapeli.kcfg
 %{_kf6_debugdir}/palapeli.categories
 %{_kf6_debugdir}/palapeli.renamecategories
 %{_kf6_iconsdir}/hicolor/*/apps/palapeli.png
