@@ -65,6 +65,7 @@ Patch15:        net-snmp-5.9.4-fixed-python2-bindings.patch
 Patch16:        net-snmp-5.9.5.2-add-netgroups-functionality.patch
 Patch17:        net-snmp-5.9.4-systemd-no-utmp.patch
 Patch18:        net-snmp-5.9.4-setup.py-basedir-environ.patch
+Patch19:        net-snmp-5.9.5.2-smux-nonblocking-accept.patch
 BuildRequires:  %{python_module devel}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
