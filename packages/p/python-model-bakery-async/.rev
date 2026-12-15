@@ -1,0 +1,10 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>73c81d9f04aefd066e35a5264fc726e1</srcmd5>
+    <version>1.25.0.1</version>
+    <time>1797346534</time>
+    <user>anag_factory</user>
+    <comment>New package, a dependency of GlitchTip (server:monitoring:glitchtip), accepted in devel:languages:python:django. It ships the model_bakery module, hence Conflicts: python-model-bakery.</comment>
+    <requestid>1405926</requestid>
+  </revision>
+</revisionlist>
