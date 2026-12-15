@@ -1,4 +1,46 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:28 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:31 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * Stop the connection widget DNS spinner on lookup failure
+  * Fix connection widget wrong theme color
+  * RDP: avoid possible memory leak due to invalid regions not being cleaned BUG: 529132 (kde#529132)
+  * Horizontal tabs on left and right
+  * KF6Screen is not a framework, so don't use ${KF_MIN_VERSION} to determine its min required version
+  * RDP: Prevent resize loops in Current Window Size mode
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:06 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:10 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * When connection from a bookmark, show the bookmark name instead of URL on the view tab / window titlebar (kde#320780)
+  * reduce the floating toolbar horizontal size when moved to the left/right edge (kde#525238)
+  * Fix toolbar visibility after window resize (kde#525237)
+  * Fix toolbar layout on left/right position (kde#525238)
+  * Avoid crash on toolbar repositioning under wayland (kde#525236)
+  * Avoid hiding the toolbar if the dropdown popup menu is open (kde#525245)
+  * Reintroduce the edit capabilities in "BookmarkManager (kde#516650)
+  * RDP: properly enable gateway backend. (kde#524294)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:17 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

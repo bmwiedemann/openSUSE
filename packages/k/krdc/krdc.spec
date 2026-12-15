@@ -22,7 +22,7 @@
 
 %bcond_without released
 Name:           krdc
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Remote Desktop Connection
 License:        GPL-2.0-or-later
@@ -53,6 +53,7 @@ BuildRequires:  cmake(KF6KCMUtils) >= %{kf6_version}
 BuildRequires:  cmake(KF6KIO) >= %{kf6_version}
 BuildRequires:  cmake(KF6Notifications) >= %{kf6_version}
 BuildRequires:  cmake(KF6NotifyConfig) >= %{kf6_version}
+BuildRequires:  cmake(KF6Screen)
 BuildRequires:  cmake(KF6StatusNotifierItem) >= %{kf6_version}
 BuildRequires:  cmake(KF6WidgetsAddons) >= %{kf6_version}
 BuildRequires:  cmake(KF6WindowSystem) >= %{kf6_version}
@@ -64,6 +65,7 @@ BuildRequires:  cmake(Qt6WaylandClient) >= %{qt6_version}
 BuildRequires:  cmake(WinPR)
 # FIXME: temporary, see sr#1245247
 BuildRequires:  pkgconfig(fuse3)
+BuildRequires:  pkgconfig(spice-client-glib-2.0)
 Requires:       freerdp
 Requires:       kf6-breeze-icons
 
@@ -112,6 +114,7 @@ cp %{_kf6_iconsdir}/breeze/apps/48/krdc.svg %{buildroot}%{_kf6_iconsdir}/hicolor
 %{_kf6_libdir}/libkrdccore.so.*
 %{_kf6_plugindir}/krdc/
 %{_kf6_sharedir}/mime/packages/org.kde.krdc-mime.xml
+%{_kf6_sharedir}/mime/packages/org.kde.krdc-spice-mime.xml
 
 %files devel
 %{_includedir}/krdc/
