@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kmines
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Minesweeper-like game
 License:        GPL-2.0-or-later
@@ -73,6 +73,7 @@ by logical deduction.
 %{_kf6_applicationsdir}/org.kde.kmines.desktop
 %{_kf6_appstreamdir}/org.kde.kmines.appdata.xml
 %{_kf6_bindir}/kmines
+%{_kf6_configkcfgdir}/kmines.kcfg
 %{_kf6_debugdir}/kmines.categories
 %{_kf6_debugdir}/kmines.renamecategories
 %{_kf6_iconsdir}/hicolor/*/apps/kmines.*
