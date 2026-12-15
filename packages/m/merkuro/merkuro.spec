@@ -18,14 +18,14 @@
 
 %global __requires_exclude qt6qmlimport\\((org\\.kde\\.merkuro|org\\.kde\\.raven).*
 
-%define kf6_version 6.27.0
+%define kf6_version 6.30.0
 %define qt6_version 6.9.0
-%define kpim6_version 6.8.3
+%define kpim6_version 6.9.0
 %define plasma6_version 6.2.0
 
 %bcond_without released
 Name:           merkuro
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Calendar Application
 License:        GPL-3.0-only
@@ -52,6 +52,7 @@ BuildRequires:  cmake(KF6Kirigami) >= %{kf6_version}
 BuildRequires:  cmake(KF6KirigamiAddons) >= 1.2.1
 BuildRequires:  cmake(KF6Mime) >= %{kf6_version}
 BuildRequires:  cmake(KF6Notifications) >= %{kf6_version}
+BuildRequires:  cmake(KF6Purpose) >= %{kf6_version}
 BuildRequires:  cmake(KF6QQC2DesktopStyle) >= %{kf6_version}
 BuildRequires:  cmake(KF6WindowSystem) >= %{kf6_version}
 BuildRequires:  cmake(KF6XmlGui) >= %{kf6_version}
@@ -60,7 +61,6 @@ BuildRequires:  cmake(KPim6AkonadiCalendar) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiContactCore) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiMime) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6AkonadiSearch) >= %{kpim6_version}
-BuildRequires:  cmake(KPim6CalendarUtils) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6IdentityManagementQuick) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6MailCommon) >= %{kpim6_version}
 BuildRequires:  cmake(KPim6MailTransport) >= %{kpim6_version}
@@ -140,6 +140,9 @@ This package provides a Plasma widget to view address book contacts.
 %{_kf6_bindir}/merkuro-calendar
 %{_kf6_bindir}/merkuro-contact
 %{_kf6_bindir}/merkuro-mail
+%{_kf6_configkcfgdir}/merkuro-calendar.kcfg
+%{_kf6_configkcfgdir}/merkuro-contact.kcfg
+%{_kf6_configkcfgdir}/merkuro-mail.kcfg
 %{_kf6_debugdir}/merkuro.categories
 %{_kf6_debugdir}/merkuro.contact.categories
 %{_kf6_iconsdir}/hicolor/*/apps/org.kde.merkuro.*.png

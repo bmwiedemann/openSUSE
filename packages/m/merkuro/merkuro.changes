@@ -1,4 +1,55 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:52 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * mail: use different delegate between threaded and non threaded view
+  * ContactView: Fix accessibility and keyboard navigation
+  * Port more context menus to ContextMenu.onRequested
+  * contacts: Port to ContextMenu.onRequested
+  * contacts: Add proper role to the sidebar
+  * Hide redundant address book labels from accessibility
+  * Fix double version in metainfo file
+  * mail: Fix adding attachment
+  * calendar: Don't show the previous range's events on reused pages
+  * perf: Avoid creating too many Kirigami.Theme objects
+  * calendar: Make the month view incidence delegate lighter
+  * calendar: Simplify the hour grid of the hourly views
+  * calendar: abstract logic from swipeable views into DatePager
+  * calendar: Fix position of date picker
+  * calendar: Fix drag and drop to the sidebar
+  * calendar: Rewrite the schedule view
+  * calendar: Guard calendar lookup on wrong index (kde#502595)
+  * contact: Fix lifetime issues with avatarimageprovider (kde#522745)
+  * HourlyView: step a full week when navigating the work week view
+  * Fix setting a "until date" recurrence (kde#519615)
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:48 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * contact: Fix nickname saving (kde#526314)
+  * contacts: Fix crash in Plasma in the avatarimageprovider (kde#527869)
+  * Fix release version date
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:29 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:30 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes to list here.
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:41 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
