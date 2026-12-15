@@ -1,4 +1,48 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:13:54 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- Changes since 26.11.90:
+  * Fix CI
+
+-------------------------------------------------------------------
+Thu Dec  3 10:44:50 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- No code change since 26.11.80
+
+-------------------------------------------------------------------
+Sun Nov 15 00:15:30 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:12:32 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes since 26.08.3, only listing bugfixes:
+  * Fix crash in predecessor handling and simplify code (kde#527486)
+  * Fix registration with token (kde#525293)
+  * Don't apply system font to messages when sending (kde#516615)
+  * Add tooltips to the room list when collapsed (kde#524297)
+  * When checking whether to send a notification for the current room, explicitely consider whether we're minimized in the tray (kde#498704)
+  * Fix wrapping of poll answers (kde#520278)
+  * Fix closeToYEnd (kde#524315)
+  * Don't assume msgtype from mime type (kde#523765)
+  * Fix deleting selected text with backspace (kde#519888)
+  * Fix adding an attachment when the chat bar contains rich text (kde#517178)
+  * Fix sending images as replies (kde#523911)
+  * Allow entering custom image attachment text again (kde#523671)
+  * Overhaul notification controls, expose KDE settings where possible (kde#512523)
+  * Don't check m.room.message in an encrypted room (kde#523143)
+  * Fix pinned messages not actually being limited in every scenario (kde#521147)
+
+-------------------------------------------------------------------
 Tue Nov  3 20:40:43 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3

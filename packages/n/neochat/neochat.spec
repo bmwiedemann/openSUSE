@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           neochat
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        A chat client for Matrix, the decentralized communication protocol
 License:        BSD-2-Clause AND GPL-3.0-only AND GPL-3.0-or-later
@@ -52,6 +52,7 @@ BuildRequires:  cmake(KF6ItemModels) >= %{kf6_version}
 BuildRequires:  cmake(KF6KIO) >= %{kf6_version}
 BuildRequires:  cmake(KF6Kirigami) >= %{kf6_version}
 BuildRequires:  cmake(KF6KirigamiAddons) >= 0.7.2
+BuildRequires:  cmake(KF6KirigamiAppComponents)
 BuildRequires:  cmake(KF6Notifications) >= %{kf6_version}
 BuildRequires:  cmake(KF6Purpose) >= %{kf6_version}
 BuildRequires:  cmake(KF6QQC2DesktopStyle) >= %{kf6_version}
@@ -82,6 +83,7 @@ Requires:       kf6-prison-imports >= %{kf6_version}
 Requires:       kf6-qqc2-desktop-style >= %{kf6_version}
 Requires:       kf6-syntax-highlighting-imports >= %{kf6_version}
 Requires:       kirigami-addons6 >= 0.7.2
+Requires:       kirigami-app-components6
 Requires:       qt6-location >= %{qt6_version}
 Requires:       qt6-positioning-imports >= %{qt6_version}
 Requires:       qt6qmlimport(org.kde.kquickimageeditor.1)
