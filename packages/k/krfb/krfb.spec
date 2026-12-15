@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           krfb
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Screen sharing using the VNC/RFB protocol
 License:        GPL-2.0-or-later
@@ -109,6 +109,7 @@ export RPM_OPT_FLAGS="%{optflags} -mminimal-toc"
 %{_kf6_appstreamdir}/org.kde.krfb.appdata.xml
 %{_kf6_bindir}/krfb
 %{_kf6_bindir}/krfb-virtualmonitor
+%{_kf6_configkcfgdir}/krfb.kcfg
 %{_kf6_debugdir}/krfb.categories
 %{_kf6_iconsdir}/hicolor/*/apps/krfb.*
 %{_kf6_libdir}/libkrfbprivate.so.*
