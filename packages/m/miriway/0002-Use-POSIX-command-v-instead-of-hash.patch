@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Shawn W Dunn <sfalken@kalpadesktop.org>
+Date: Mon, 14 Dec 2026 09:20:00 -0800
+Subject: [PATCH] Use POSIX command -v instead of hash
+
+miriway-session-startup runs under /bin/sh; hash is not POSIX and is
+flagged by checkbashisms.
+---
+ systemd/usr/libexec/miriway-session-startup | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/systemd/usr/libexec/miriway-session-startup b/systemd/usr/libexec/miriway-session-startup
+index 96b7819..a403229 100755
+--- a/systemd/usr/libexec/miriway-session-startup
++++ b/systemd/usr/libexec/miriway-session-startup
+@@ -104,7 +104,7 @@ fi
+ # dbus-activated services are already using `SystemdService` directive, some
+ # still don't and thus we should set the dbus environment with a separate
+ # command.
+-if hash dbus-update-activation-environment 2>/dev/null; then
++if command -v dbus-update-activation-environment >/dev/null 2>&1; then
+     # shellcheck disable=SC2086
+     dbus-update-activation-environment --systemd ${VARIABLES:- --all}
+ fi
+-- 
+2.56.1
+

@@ -1,0 +1,47 @@
+From cdb5b2ce33474c5d208d98f8ca6217ebb02ebc61 Mon Sep 17 00:00:00 2001
+From: Shawn W Dunn <sfalken@kalpadesktop.org>
+Date: Mon, 14 Dec 2026 09:04:28 -0800
+Subject: [PATCH] Remove calls to env
+
+---
+ miriway-first-run | 4 ++--
+ miriway-setup     | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/miriway-first-run b/miriway-first-run
+index 2352b6e..35f2db2 100755
+--- a/miriway-first-run
++++ b/miriway-first-run
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env bash
++#!/usr/bin/bash
+ set -euo pipefail
+ 
+ config_dir="${XDG_CONFIG_HOME:-$HOME/.config}"
+@@ -9,4 +9,4 @@ if [ -e "$config_dir/miriway-shell.config" ]; then
+     exit 0
+ fi
+ 
+-exec miriway-unsnap $(which miriway-terminal) -e $(which miriway-setup)
+\ No newline at end of file
++exec miriway-unsnap $(which miriway-terminal) -e $(which miriway-setup)
+diff --git a/miriway-setup b/miriway-setup
+index 535b9ec..c467bb5 100755
+--- a/miriway-setup
++++ b/miriway-setup
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env bash
++#!/usr/bin/bash
+ set -euo pipefail
+ 
+ program="$(basename "$0")"
+@@ -1202,4 +1202,4 @@ main()
+     fi
+ }
+ 
+-main "$@"
+\ No newline at end of file
++main "$@"
+-- 
+2.56.1
+

@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Mon Dec 14 17:18:29 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
+
+- Update to 26.11.1
+  * Add 0001-Remove-calls-to-env.patch to drop env call in scripts
+  * Add 0002-Use-POSIX-command-v-instead-of-hash.patch to fix a
+    bashism in miriway-session-startup
+  * 26.11.1:
+    - Add option to install the Miriway MDDM configuration
+      (gh#Miriway/Miriway#237)
+    - Add a Christmas wallpaper (gh#Miriway/Miriway#238)
+    - Tweak the server-side decoration defaults (gh#Miriway/Miriway#239)
+    - Replace yambar with waybar (gh#Miriway/Miriway#240)
+    - Better scripting of first-run (gh#Miriway/Miriway#241)
+    - Fix installation of xfce4-notifyd (gh#Miriway/Miriway#242)
+  * 26.11:
+    - Refreshed window decorations: updated colours and rounded corners
+      for server-side title bars and borders, when built with MirAL 6.2
+      or newer (gh#Miriway/Miriway#235)
+    - Default shortcuts are now provided through built-in settings presets
+      rather than the bundled miriway-shell.config, and can be customised
+      in miriway-shell.settings (gh#Miriway/Miriway#236)
+  * 26.10:
+    - Add the miriway-setup utility to generate user configuration files
+      interactively or from predefined profiles; it is also invoked on
+      first run
+    - Update the Snap packaging and description, including migration work
+      for core26
+    - Enable support for xdg_wm_dialog_v1
+    - Improve handling of floating regular windows: they are no longer
+      assigned to workspaces and are no longer forced fullscreen when
+      dragged to the top margin
+    - Fix focus handling when switching workspaces: focus is restored
+      after hiding windows
+    - Snap: use the distribution-provided xdg-desktop-portal-wlr and
+      replace swaybg with wbg in relevant configuration paths
+
+-------------------------------------------------------------------
 Fri Oct  9 22:46:18 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
 
 - Update to 26.08

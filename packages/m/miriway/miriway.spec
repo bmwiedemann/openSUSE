@@ -21,12 +21,19 @@
 %define _name Miriway
 
 Name:           miriway
-Version:        26.08
+Version:        26.11.1
 Release:        0
 Summary:        Simple Wayland compositor built on Mir
 License:        GPL-3.0-only
 URL:            https://github.com/Miriway/Miriway
 Source:         https://github.com/%{_name}/%{_name}/archive/v%{version}/%{_name}-%{version}.tar.gz
+
+# PATCH-FIX-OPENSUSE - 0001-Remove-calls-to-env.patch <sfalken@kalpadesktop.org>
+Patch0:         0001-Remove-calls-to-env.patch
+
+# PATCH-FIX-OPENSUSE - 0002-Use-POSIX-command-v-instead-of-hash.patch <sfalken@kalpadesktop.org>
+Patch1:         0002-Use-POSIX-command-v-instead-of-hash.patch
+
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  git-core
