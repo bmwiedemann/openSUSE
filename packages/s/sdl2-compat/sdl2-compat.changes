@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 12 19:30:34 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2.32.76
+  * Disabled pen touch events by default on desktop
+  * Fixed controller hotplug in Final Fantasy VII
+
+-------------------------------------------------------------------
 Wed Dec  9 10:57:07 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Rewrite special SDL3 require to use %__isa_bits for evaluation.

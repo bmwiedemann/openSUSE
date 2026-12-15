@@ -242,4 +242,12 @@ Binary file sdl2-compat-2.32.54.tar.gz.sig (revision 2) deleted</comment>
 - Mention key input issue and workarounds in description</comment>
     <requestid>1404321</requestid>
   </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>1fb60362690fab8bafdfc2e1a8a915da</srcmd5>
+    <version>2.32.76</version>
+    <time>1797345880</time>
+    <user>anag_factory</user>
+    <comment>- Update to release 2.32.76</comment>
+    <requestid>1405553</requestid>
+  </revision>
 </revisionlist>
