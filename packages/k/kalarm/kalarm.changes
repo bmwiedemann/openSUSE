@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Wed Dec  9 17:12:48 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.12.0
+  * New feature release
+  * For more details please see:
+  * https://kde.org/announcements/gear/26.12.0/
+- No code change since 26.11.90
+
+-------------------------------------------------------------------
+Thu Dec  3 10:43:51 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.90
+  * New feature release
+- Changes since 26.11.80:
+  * CMake: Simplify by switching to explicit WITH_X11 from WITHOUT_X11/ENABLE_X11
+  * Avoid MPV client API calls inside the wakeup callback, since they could cause a deadlock. (kde#529081)
+  * Fix calculation of the next date of the alarm when skipping a date-only alarm
+  * In first alarm message window after skipping, show the after-skip time in the heading
+  * Fix handling of daylight savings status for local times
+  * kde#528953: Fix hang due to local time handling during summer/winter time change
+  * Relax KTEXTADDONS_MIN_VERSION to 2.0.0
+  * Lower minimum PIM dependencies to 6.7.0
+
+-------------------------------------------------------------------
+Sun Nov 15 00:14:21 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update applications.keyring
+
+-------------------------------------------------------------------
+Sat Nov 14 11:11:12 UTC 2026 - Christophe Marin <christophe@krop.fr>
+
+- Update to 26.11.80
+  * New feature release
+- Too many changes to list here.
+
+-------------------------------------------------------------------
 Tue Nov  3 20:39:20 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 26.08.3
