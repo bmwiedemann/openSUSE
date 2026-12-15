@@ -16,8 +16,10 @@
 #
 
 
+%define subpackage_version 0.67b1
+%{?sle15_python_module_pythons}
 Name:           python-opentelemetry-exporter-otlp-proto-http
-Version:        1.45.1
+Version:        1.46.1
 Release:        0
 Summary:        OpenTelemetry Collector Protobuf over HTTP Exporter
 License:        Apache-2.0
@@ -30,12 +32,12 @@ BuildRequires:  python-rpm-macros
 BuildRequires:  %{python_module googleapis-common-protos >= 1.52}
 BuildRequires:  %{python_module mocket}
 BuildRequires:  %{python_module opentelemetry-api >= 1.15}
-BuildRequires:  %{python_module opentelemetry-exporter-http-transport = 0.66b1}
-BuildRequires:  %{python_module opentelemetry-exporter-otlp-common = 0.66b1}
+BuildRequires:  %{python_module opentelemetry-exporter-http-transport = %{subpackage_version}}
+BuildRequires:  %{python_module opentelemetry-exporter-otlp-common = %{subpackage_version}}
 BuildRequires:  %{python_module opentelemetry-exporter-otlp-proto-common = %{version}}
 BuildRequires:  %{python_module opentelemetry-proto = %{version}}
 BuildRequires:  %{python_module opentelemetry-sdk >= %{version}}
-BuildRequires:  %{python_module opentelemetry-test-utils = 0.66b1}
+BuildRequires:  %{python_module opentelemetry-test-utils = %{subpackage_version}}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module requests >= 2.7}
 BuildRequires:  %{python_module responses >= 0.22.0}
@@ -44,8 +46,8 @@ BuildRequires:  %{python_module typing-extensions >= 4.5.0}
 BuildRequires:  fdupes
 Requires:       python-googleapis-common-protos >= 1.52
 Requires:       python-opentelemetry-api >= 1.15
-Requires:       python-opentelemetry-exporter-http-transport = 0.66b1
-Requires:       python-opentelemetry-exporter-otlp-common = 0.66b1
+Requires:       python-opentelemetry-exporter-http-transport = %{subpackage_version}
+Requires:       python-opentelemetry-exporter-otlp-common = %{subpackage_version}
 Requires:       python-opentelemetry-exporter-otlp-proto-common = %{version}
 Requires:       python-opentelemetry-proto = %{version}
 Requires:       python-opentelemetry-sdk >= %{version}
