@@ -21,7 +21,7 @@
 
 %bcond_without released
 Name:           kwave
-Version:        26.08.3
+Version:        26.12.0
 Release:        0
 Summary:        Sound editor by KDE
 License:        GPL-2.0-or-later
@@ -31,17 +31,7 @@ Source0:        https://download.kde.org/stable/release-service/%{version}/src/%
 Source1:        https://download.kde.org/stable/release-service/%{version}/src/%{name}-%{version}.tar.xz.sig
 Source2:        applications.keyring
 %endif
-BuildRequires:  alsa-devel
-BuildRequires:  audiofile-devel
-BuildRequires:  fftw3-devel
-BuildRequires:  flac-devel
-BuildRequires:  id3lib-devel
 BuildRequires:  kf6-extra-cmake-modules >= %{kf6_version}
-BuildRequires:  libogg-devel
-BuildRequires:  libopus-devel
-BuildRequires:  libpulse-devel
-BuildRequires:  libsamplerate-devel
-BuildRequires:  libvorbis-devel
 BuildRequires:  pkgconfig
 BuildRequires:  cmake(KF6Archive) >= %{kf6_version}
 BuildRequires:  cmake(KF6Completion) >= %{kf6_version}
@@ -61,7 +51,17 @@ BuildRequires:  cmake(Qt6Concurrent) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Core) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Multimedia) >= %{qt6_version}
 BuildRequires:  cmake(Qt6Widgets) >= %{qt6_version}
+BuildRequires:  pkgconfig(alsa)
+BuildRequires:  pkgconfig(audiofile)
+BuildRequires:  pkgconfig(fftw3)
+BuildRequires:  pkgconfig(flac)
+BuildRequires:  pkgconfig(libpulse)
 BuildRequires:  pkgconfig(mad)
+BuildRequires:  pkgconfig(ogg)
+BuildRequires:  pkgconfig(opus)
+BuildRequires:  pkgconfig(samplerate)
+BuildRequires:  pkgconfig(taglib) >= 2.0
+BuildRequires:  pkgconfig(vorbis)
 Recommends:     lame
 Recommends:     toolame
 Recommends:     twolame
