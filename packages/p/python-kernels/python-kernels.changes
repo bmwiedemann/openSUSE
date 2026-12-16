@@ -1,0 +1,6 @@
+-------------------------------------------------------------------
+Thu Dec  3 17:35:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Initial packaging of Hugging Face kernels 0.19.1, the default
+  compute-kernel backend of transformers 5.25 and later.
+- Rust extension built with maturin, vendored crates.

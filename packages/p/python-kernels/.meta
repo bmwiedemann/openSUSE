@@ -1,0 +1,4 @@
+<package name="python-kernels" project="openSUSE:Factory">
+  <title>Hugging Face compute kernels</title>
+  <description>Downloadable compute kernels for Hugging Face transformers (Rust extension with Python bindings)</description>
+</package>
