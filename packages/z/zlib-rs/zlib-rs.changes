@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Tue Dec 15 21:41:37 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.6.10:
+  * Fix various kinds of undefined behaviour in the C API
+    uncovered by Miri's -Zmiri-recursive-validation flag, mostly
+    around partially-initialized z_stream inputs to deflateInit2_
+    and inflateInit2_; C callers should zero-initialize the
+    z_stream struct before calling the initialization methods
+  * Fix smaller logic errors in edge cases: only set the window
+    size after validating it with wbits=0, enter CopyBlock mode
+    before an early Z_TREES return in stored blocks, publish
+    stream.adler after updating the window checksum, and reset
+    state.back when the fast inflate path ends a block
+    (inflateMark)
+  * Add initial SIMD code for 64-bit Power ISA (POWER9 and later),
+    including a compare256 implementation and wider AltiVec
+    loads/stores; enabled via the altivec feature on nightly Rust
+  * Remove redundant slide hash implementations on aarch64 and
+    loongarch64, whose baseline target features make them no-ops
+  * Following this release, work starts on 0.7 which will raise the
+    MSRV from 1.75 to 1.85; this release still builds with 1.75
+
+-------------------------------------------------------------------
 Wed Nov 25 08:59:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.6.9:
@@ -43,4 +66,3 @@ Mon Aug  3 20:35:47 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 - Exclude the Silesia benchmark corpus and the fuzzing harness from
   the source tarball, neither of which is used to build or test what
   is shipped
-

@@ -33,4 +33,13 @@ with zlib-devel.</comment>
     <comment>Update zlib-rs to 0.6.9: ship C headers in devel under include/z_rs, fix inflate/deflate handling, faster crc32/deflate, no_std and altivec support.</comment>
     <requestid>1400520</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>7b9e301467586f371a81425da5b86070</srcmd5>
+    <version>0.6.10</version>
+    <time>1797435842</time>
+    <user>anag_factory</user>
+    <comment>Forward zlib-rs 0.6.10 to Factory
+- Accepted devel SR 1406362; Miri UB fixes, edge-case fixes, POWER9 SIMD</comment>
+    <requestid>1406363</requestid>
+  </revision>
 </revisionlist>
