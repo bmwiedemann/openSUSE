@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Tue Dec 15 08:45:21 UTC 2026 - Samuel Cabrero <scabrero@suse.de>
+
+- Update to 1.22.4
+  * Fix a loophole allowing a bypass of the account lockout mechanism
+    (bsc#1295930); (CVE-2026-138338).
+  * Fix a KDC bug allowing clients to bypass the TGS checksum
+    (bsc#1295934); (CVE-2026-131918).
+  * Fix a name matching issue in kadmind that could allow unauthorized
+    access to the incremental propagation service; (bsc#1295931);
+    (CVE-2026-144716).
+  * Fix an auth_to_local matching bug that could allow impersonation
+    by a rogue KDC in a connected realm; (bsc#1295935);
+    (CVE-2026-144713).
+  * Prevent a ping-pong denial of service attack against kadmind using
+    the password change service; (bsc#1295936); (CVE-2026-131917).
+  * Prevent a stack exhaustion denial of service attack against the
+    KDC involving a large number of padata requests; (bsc#1295929);
+    (CVE-2026-137717).
+  * Prevent a memory exhaustion denial of service attack against the
+    KDC involving a large number of components in a cross-realm TGS
+    name; (bsc#1295932); (CVE-2026-144714).
+  * Prevent self-service password changes using alias names.
+  * Fix a build failure introduced by the previous patch release on
+    older platforms where libc does not have secure_getenv().
+  * Fix a build failure against OpenSSL 4.
+  * Fix a caching issue for user-to-user tickets.
+  * Fix a bug preventing fallback from a replica KDC to the primary
+    KDC when acquiring an initial credential with a keytab. 
+
+-------------------------------------------------------------------
 Fri Nov 27 13:25:16 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream test suite: add gcc-c++, libverto-libev1, python3,
