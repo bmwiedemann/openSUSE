@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Tue Dec 15 15:06:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.98.0 (published 2026-12-15;
+  no intermediate release):
+  * Published bundle now inlines @picsart/ai-sdk
+    7.64.0 (was 7.61.0); cli.js size unchanged
+    at 1179947 bytes, no CLI, skill, bin or
+    documentation changes
+- Re-vendor: 71 tarballs, no floats; licence union
+  unchanged, no copyleft
+- Node.js 22 floor stands
+
+-------------------------------------------------------------------
 Mon Dec 14 15:39:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.97.0 (published 2026-12-14;
