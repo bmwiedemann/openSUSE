@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 16 06:06:58 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.15.2:
+  * Update vulnerable golang.org/x/net to v0.64.0 (#4362)
+
+-------------------------------------------------------------------
 Sat Nov 28 11:22:48 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.15.1:
