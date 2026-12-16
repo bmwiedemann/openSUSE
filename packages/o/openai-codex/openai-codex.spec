@@ -17,7 +17,7 @@
 
 
 Name:           openai-codex
-Version:        0.177.4
+Version:        0.178.0
 Release:        0
 Summary:        OpenAI Codex coding agent for the terminal
 # Legal-Review-Notice: upstream codex is Apache-2.0. Everything after that
@@ -176,6 +176,23 @@ Summary:        OpenAI Codex coding agent for the terminal
 # - Tally continued: CDLA-Permissive-2.0 2, bzip2-1.0.6 1; no new
 #   obligations, tag unchanged.
 # - gix 0.90.0 carry-forward keeps commitgraph 0.42.0 (boo#1290404).
+# - 0.178.0: 821 third-party crates in the codex-cli closure (820
+#   tallied, aws-lc-sys itemised as before).
+# - Tally (Apache-2.0, else MIT): Apache-2.0 572, MIT 191.
+# - Tally continued: Unicode-3.0 21, MPL-2.0 12, ISC 9.
+# - Tally continued: BSD-3-Clause 12, Zlib 5, BSD-2-Clause 2.
+# - Tally continued: 0BSD 2, CC0-1.0 1, CDLA-Permissive-2.0 2.
+# - Tally continued: bzip2-1.0.6 1; no new obligations, tag unchanged.
+# - Newly linked alongside the older copies: jiff 1.0.3 and
+#   jiff-core 1.0.2 (Unlicense OR MIT, elect MIT), nix 0.32.0 (MIT).
+# - aws-smithy-schema 0.1.0 is Apache-2.0, as is the rest of the
+#   aws-sdk churn (config 1.8.13, runtime 1.6.0, smithy-types 1.9.0).
+# - rmcp 3.6.0 -> 3.12.1 and process-wrap 10.0.0 -> 11.0.0 are
+#   Apache-2.0 either way.
+# - Upstream moves gix 0.89.0 -> 0.90.0 (gix-commitgraph 0.42.0),
+#   retiring codex-bump-gix-0.90.patch (boo#1290404 stays fixed).
+# - gix-pack stays 0.77.0 (boo#1285151 stays fixed) and zip stays
+#   9.9.0 (boo#1287915 stays fixed).
 License:        Apache-2.0 AND MIT AND Unicode-3.0 AND MPL-2.0 AND ISC AND BSD-3-Clause AND Zlib AND BSD-2-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND bzip2-1.0.6 AND 0BSD
 URL:            https://github.com/openai/codex
 Source0:        https://github.com/openai/codex/archive/refs/tags/rust-v%{version}.tar.gz#/codex-rust-v%{version}.tar.gz
@@ -188,8 +205,7 @@ Source1:        vendor.tar.zst
 # Source-Binary-Exception: vendor.tar.zst:vendor/aws-lc-sys-*/builder/prebuilt-nasm/* -- other-platform: Windows objects for builds without nasm
 # Source-Binary-Exception: vendor.tar.zst:vendor/ring-*/pregenerated/* -- other-platform: Windows objects for builds without nasm
 # Source-Binary-Exception: vendor.tar.zst:vendor/windows_*_gnu-*/lib/* -- other-platform: Windows import libraries for GNU targets, unused on Linux
-# Repack strip: the mxc-sdk WSL-only NuGet fallback (build/wslc_common/*.nupkg)
-# is removed with its .cargo-checksum.json key; the Linux build never reads it.
+# Source-Binary-Exception: vendor.tar.zst:vendor/mxc-sdk-*/build/wslc_common/*.nupkg -- other-platform: Windows WSL NuGet fallback, unused on Linux
 # Source-Binary-Exception: vendor.tar.zst:vendor/async-compression-*/tests/artifacts/*.zst -- test-data: dictionary-compressed fixtures read by async-compression decode tests, never executed
 # Source-Binary-Exception: vendor.tar.zst:vendor/mxc-sdk-*/resources/telemetry-component/* -- other-platform: Windows telemetry DLLs for ARM64/x64, unused on Linux
 # PATCH-FIX-OPENSUSE codex-drop-v8-code-mode.patch mpluskal@suse.com -- drop the workspace members whose v8 dependency downloads a prebuilt library at build time
@@ -200,8 +216,6 @@ Patch1:         codex-no-startup-update-check.patch
 Patch2:         codex-system-libzstd.patch
 # PATCH-FIX-OPENSUSE codex-disable-daemon-auto-update.patch mpluskal@suse.com -- distribution policy: the managed daemon must not replace the packaged binary with an upstream download
 Patch3:         codex-disable-daemon-auto-update.patch
-# PATCH-FIX-OPENSUSE codex-bump-gix-0.90.patch mpluskal@suse.com -- bump gix 0.89.0 -> 0.90.0 so the lock reaches the fixed gix-commitgraph 0.42.0 (boo#1290404)
-Patch4:         codex-bump-gix-0.90.patch
 BuildRequires:  cargo
 BuildRequires:  cargo-packaging >= 1.2.0
 BuildRequires:  cmake

@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 16 00:48:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.178.0:
+  * Steer the current turn with /goal, /persistent and Tab, even
+    while it sleeps; Cloud chats from Windows via /agents, with
+    skill picking through $
+  * Custom MCP footer from /statusline with no restart; /status
+    gains monthly spending display with 70% and 85% warnings
+  * exec --json covers missing tool calls, hook prompts and
+    subagent activity; exec waits for a goal's follow-up turns,
+    and resume/fork keep model, provider and effort
+  * Permissions and workspace folders survive chat switching,
+    resuming and forking; Cloud reconnects recover missed
+    replies; Unix stops MCP-server children left on shutdown
+  * Musl builds run on older CPUs without AVX or BMI2; the exec
+    server takes 32 requests per connection; many more fixes,
+    see upstream's release notes
+- Drop codex-bump-gix-0.90.patch: upstream moves gix 0.89.0 ->
+  0.90.0 with gix-commitgraph 0.42.0 (boo#1290404); re-vendor
+  for the new lock, licence set re-derived and unchanged;
+  restore the mxc-sdk WSL NuGet fallback as other-platform
+
+-------------------------------------------------------------------
 Sun Dec 13 00:18:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.177.4:
