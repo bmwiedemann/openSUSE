@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec 15 15:33:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 4.22.0:
+  * Update SQLite baseline to 3.55.0
+  * Fix PRAGMA cipher_migrate following the rebase on SQLite 3.55.0
+  * Register sqlcipher_export() at connection init so it is
+    available on all connections
+  * Improve error handling in rekey operation
+
+-------------------------------------------------------------------
 Fri Dec  4 11:39:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 4.21.0:

@@ -299,4 +299,13 @@
     <comment>Update sqlcipher to 4.21.0</comment>
     <requestid>1403018</requestid>
   </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>0d6507c3f058818d29a1cfe0e69ea416</srcmd5>
+    <version>4.22.0</version>
+    <time>1797435678</time>
+    <user>anag_factory</user>
+    <comment>Update sqlcipher to 4.22.0
+- SQLite 3.55.0 baseline; cipher_migrate fix, sqlcipher_export on all connections</comment>
+    <requestid>1406251</requestid>
+  </revision>
 </revisionlist>
