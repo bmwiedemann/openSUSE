@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sun Dec 13 13:14:05 UTC 2026 - Christoph G <foss@grueninger.de>
+
+- Update to version 2.7.20
+  * Escape file names in #line directives, so names with quotes,
+    backslashes or newlines compile
+- Update to version 2.7.19
+  * Add machine-translated messages for many languages (unreviewed)
+  * Reject prefixes that are not valid C identifiers
+  * Stop m4 from expanding extra-type, yyclass and yyterminate values,
+    which could run commands
+  * Check for integer overflow when sizing the REJECT state buffer
+  * Reject oversized lengths in yy_scan_buffer, yy_scan_bytes and
+    yy_scan_string
+  * Allow YY_BUF_SIZE and YY_READ_BUF_SIZE to size arrays in C99
+    scanners
+- Update to version 2.7.18
+  * Make yyterminate work in C and C++ scanners
+- Update to version 2.7.17
+  * Let C++ scanners with their own YY_INPUT link again
+  * Make noyyread work in C and C++ scanners
+
+-------------------------------------------------------------------
 Sat Dec  5 19:53:34 UTC 2026 - Christoph G <foss@grueninger.de>
 
 - update to 2.7.16 (2026-12-04)
