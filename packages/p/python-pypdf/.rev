@@ -375,4 +375,34 @@
     <comment>1</comment>
     <requestid>1400324</requestid>
   </revision>
+  <revision rev="31" vrev="1">
+    <srcmd5>62551baa10d87c115a957943191c582a</srcmd5>
+    <version>7.4.0</version>
+    <time>1797435559</time>
+    <user>anag_factory</user>
+    <comment>- Update to 7.4.0
+  * SEC: Avoid storing EncodedStreamObject data for text extraction
+  * SEC: Limit amount of allowed articles
+  * Load image content lazily
+  7.3.1
+  * SEC: Limit CMap work for /ToUnicode early
+  * SEC: Add missing named destinations limits
+  * SEC: Limit outline work in writer
+  7.3.0
+  * Deprecate ViewerPreferences.PRINT_SCALING
+  * Un-premultiply soft-mask /Matte colors when extracting images
+  * Mask password field values in generated appearance streams
+  * Various performance improvements
+  7.2.0 (CVE-2026-150311, bsc#1295875, CVE-2026-150310, bsc#1295874,
+         CVE-2026-150312, bsc#1295877)
+  * SEC: Limit memory for embedded files dictionary API
+  * SEC: Limit size of indexed color space lookup tables
+  * SEC: Avoid cmap data splitting before size validation
+  * Deprecate encryption_key of ContentStream.write_to_stream
+  * Deprecate parse_filename_page_ranges
+  * Various performance improvements
+  * Fall back for unsupported RC4 key lengths
+</comment>
+    <requestid>1406191</requestid>
+  </revision>
 </revisionlist>

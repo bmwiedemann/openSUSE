@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-pypdf
-Version:        7.1.1
+Version:        7.4.0
 Release:        0
 Summary:        PDF toolkit
 License:        BSD-3-Clause
@@ -78,6 +78,8 @@ donttest+=" or test_font_old_fonttools_substitution"
 donttest+=" or test_flatedecode__decode_png_prediction__speed"
 donttest+=" or test_decompress__fallback__speed"
 donttest+=" or test_add_tm__matrix_multiplications"
+# test_scale_text fails because it needs arabic-reshaper which is not in Ring 1
+donttest+=" or test_scale_text"
 
 # Skip network tests, or tests that require large sample files
 %pytest -m "not (enable_socket or samples)" -k "not ($donttest)"
