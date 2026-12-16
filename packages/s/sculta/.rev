@@ -7,4 +7,12 @@
     <comment>New package sculta 0.4.6: headless pure-Rust 3D modeling engine for AI agents</comment>
     <requestid>1405765</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>57f073a1d0af90ace165f0e801bb5374</srcmd5>
+    <version>0.4.7</version>
+    <time>1797435674</time>
+    <user>anag_factory</user>
+    <comment>Update sculta to version 0.4.7 (upstream forma to sculta rename).</comment>
+    <requestid>1406255</requestid>
+  </revision>
 </revisionlist>

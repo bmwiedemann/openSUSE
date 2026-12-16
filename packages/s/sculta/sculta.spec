@@ -17,13 +17,13 @@
 
 
 Name:           sculta
-Version:        0.4.6
+Version:        0.4.7
 Release:        0
 Summary:        Headless pure-Rust 3D modeling engine for AI agents
 # Legal-Review-Notice: tag covers the whole linked set (the shipped binaries
 # statically link their vendored Rust dependencies):
-# - Derivation: cargo tree --offline -e normal over -p forma-cli, -p forma-mcp,
-#   -p forma-server (14 third-party crates at Cargo.lock versions).
+# - Derivation: cargo tree --offline -e normal over -p sculta-cli, -p sculta-mcp,
+#   -p sculta-server (14 third-party crates at Cargo.lock versions).
 # - MIT OR Apache-2.0 duals elected as both ids; zmij MIT-only; memchr carries
 #   Unlicense too; Unicode-3.0 comes from unicode-ident.
 # - No copyleft beyond upstream's own GPL-3.0-or-later.
@@ -41,21 +41,20 @@ ExclusiveArch:  %{rust_tier1_arches}
 %description
 Sculta is a headless pure-Rust 3D modeling engine for AI agents, an
 independent alternative to headless Blender: B-rep modeling with a
-command line interface and an MCP server. This package ships the forma
-command line tool, the forma-mcp MCP server and the forma-server HTTP
-microservice (the binaries still carry the pre-rename forma names at
-this version).
+command line interface and an MCP server. This package ships the sculta
+command line tool, the sculta-mcp MCP server and the sculta-server HTTP
+microservice.
 
 %prep
 %autosetup -a1 -p1
 
 %build
-%{cargo_build} -p forma-cli -p forma-mcp -p forma-server
+%{cargo_build} -p sculta-cli -p sculta-mcp -p sculta-server
 
 %install
-install -D -m 0755 target/release/forma %{buildroot}%{_bindir}/forma
-install -D -m 0755 target/release/forma-mcp %{buildroot}%{_bindir}/forma-mcp
-install -D -m 0755 target/release/forma-server %{buildroot}%{_bindir}/forma-server
+install -D -m 0755 target/release/sculta %{buildroot}%{_bindir}/sculta
+install -D -m 0755 target/release/sculta-mcp %{buildroot}%{_bindir}/sculta-mcp
+install -D -m 0755 target/release/sculta-server %{buildroot}%{_bindir}/sculta-server
 
 %check
 %{cargo_test}
@@ -63,8 +62,8 @@ install -D -m 0755 target/release/forma-server %{buildroot}%{_bindir}/forma-serv
 %files
 %license LICENSE
 %doc README.md
-%{_bindir}/forma
-%{_bindir}/forma-mcp
-%{_bindir}/forma-server
+%{_bindir}/sculta
+%{_bindir}/sculta-mcp
+%{_bindir}/sculta-server
 
 %changelog

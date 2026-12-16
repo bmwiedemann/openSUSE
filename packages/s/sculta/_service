@@ -2,12 +2,12 @@
   <service name="tar_scm" mode="manual">
     <param name="url">https://github.com/wrong-nebula/sculta.git</param>
     <param name="scm">git</param>
-    <param name="revision">v0.4.6</param>
+    <param name="revision">v0.4.7</param>
     <param name="versionformat">@PARENT_TAG@</param>
     <param name="versionrewrite-pattern">v(.*)</param>
     <param name="versionrewrite-replacement">\1</param>
     <param name="filename">sculta</param>
-    <param name="exclude">wasm/forma.wasm</param>
+    <param name="exclude">wasm/sculta.wasm</param>
   </service>
   <service name="recompress" mode="manual">
     <param name="file">*.tar</param>

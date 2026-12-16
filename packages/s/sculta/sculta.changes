@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Tue Dec 15 15:33:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.4.7:
+  * Upstream renamed crates and binaries from forma* to
+    sculta*; shipped binaries are now sculta, sculta-mcp
+    and sculta-server.
+  * Sculta-Pipe supports list iteration, tuple unpacking
+    and floor division.
+  * MCP server can restrict file access with --root and
+    rejects unknown, mistyped and conflicting arguments
+    before making edits.
+  * GLB imports keep more scene structure and texture
+    info; the CLI guides better when a file needs
+    conversion.
+  * Publishing tests the packed npm archive against the
+    SKILL.md examples and checks the engine version in
+    GLB exports.
+
+-------------------------------------------------------------------
 Sun Dec 13 13:30:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package of Sculta 0.4.6, a headless pure-Rust 3D modeling
