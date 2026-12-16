@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec 08 16:27:00 UTC 2026 - Peter Poeml <poeml@cmdline.net>
+
+- Update to 0.7 (released tarball from mirrorbrain.org)
+  * New option --persistent-lockfile: do not unlink the lock file on
+    exit. With nothing being unlinked, the path always refers to the
+    same file, so the sub-second window documented in 0.6 cannot occur
+    when jobs are spawned several times per second. The lock then dies
+    with the process, the way flock(1) behaves. Must be used
+    consistently for a given lock file.
+  * README: document --persistent-lockfile and link to the Debian
+    package repository
+  * Man page regenerated with ronn-ng 0.10.1
+- fix-use-python3.patch unchanged: still applies; upstream keeps
+  "#!/usr/bin/env python3" for portability, the package uses the
+  absolute path (rpmlint: env-script-interpreter)
+
+-------------------------------------------------------------------
 Wed Nov 25 23:20:00 UTC 2026 - Peter Poeml <poeml@cmdline.net>
 
 - Update to 0.6 (released tarball from mirrorbrain.org)

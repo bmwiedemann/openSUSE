@@ -17,7 +17,7 @@
 
 
 Name:           withlock
-Version:        0.6
+Version:        0.7
 Release:        0
 Summary:        A locking wrapper script
 License:        Apache-2.0

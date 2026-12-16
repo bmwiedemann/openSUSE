@@ -122,4 +122,12 @@ into the future at validation time. Corrected to the real UTC time.
 (prepared with help of rool.dev)</comment>
     <requestid>1400864</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>5949f01690f4aec35ff66596d2af12e1</srcmd5>
+    <version>0.7</version>
+    <time>1797435723</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1406278</requestid>
+  </revision>
 </revisionlist>
