@@ -425,4 +425,17 @@ For reference the service is being added in https://build.opensuse.org/requests/
 </comment>
     <requestid>1346382</requestid>
   </revision>
+  <revision rev="49" vrev="49">
+    <srcmd5>40c260a292a632e85e3cdb9d5c1d465b</srcmd5>
+    <version>15</version>
+    <time>1797435572</time>
+    <user>anag_factory</user>
+    <comment>- Enable create-import-pubring.path and 
+  create-import-pubring.service. They replace the MicroOS specific
+  import-pubring-from-rpmdb.* services and create the
+  /etc/systemd/import-pubring.pgp file from the rpmdb public keys
+  for systemd and other tools.
+</comment>
+    <requestid>1406220</requestid>
+  </revision>
 </revisionlist>

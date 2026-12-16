@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec  3 14:03:39 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Enable create-import-pubring.path and 
+  create-import-pubring.service. They replace the MicroOS specific
+  import-pubring-from-rpmdb.* services and create the
+  /etc/systemd/import-pubring.pgp file from the rpmdb public keys
+  for systemd and other tools.
+
+-------------------------------------------------------------------
 Wed Apr  8 11:11:58 UTC 2026 - Antonio Larrosa <alarrosa@suse.com>
 
 - Enable the new update-desktop-database service that updates
