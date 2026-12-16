@@ -1,4 +1,1056 @@
 -------------------------------------------------------------------
+Mon Dec 14 22:39:47 CET 2026 - rfrohl@suse.com
+
+- Update config files for 6.18.68.
+- commit cdedf2f
+
+-------------------------------------------------------------------
+Mon Dec 14 17:08:13 CET 2026 - rfrohl@suse.com
+
+- Linux 6.18.68 (bsc#1258210).
+- rose: answer a packet on a logical channel we do not know
+  (bsc#1258210).
+- drm/amdgpu: clear the entire mapping when partially unmapping
+  (bsc#1258210).
+- nvmet-auth: store the DH-CHAP key offset instead of hardcoding
+  it (bsc#1258210).
+- drm/amd/display: Hold the VRR vblank reference only on active
+  CRTCs (bsc#1258210).
+- nvmet: synchronize DH-CHAP secret removal (bsc#1258210).
+- KVM: x86: Grab lapic_timer in a local variable to cleanup
+  periodic code (bsc#1258210).
+- KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting
+  a huge SPTE (bsc#1258210).
+- KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes()
+  out of __rmap_add() (bsc#1258210).
+- KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC
+  deadline wraps (bsc#1258210).
+- KVM: x86: Reset local APIC timer metadata on RESET, INIT,
+  and KVM_SET_LAPIC (bsc#1258210).
+- LoongArch: KVM: Flush TLBs *before* dropping mmu_lock
+  (bsc#1258210).
+- KVM: x86/mmu: Flush all TLB entries, not a precise range,
+  when yielding (bsc#1258210).
+- KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap
+  may block/yield (bsc#1258210).
+- KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting
+  event channel (bsc#1258210).
+- KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
+  (bsc#1258210).
+- KVM: WARN if there are in-flight memslot updates when a VM's
+  process exits (bsc#1258210).
+- KVM: Set mn_active_invalidate_count when the VM's mm is released
+  (bsc#1258210).
+- KVM: Invalidate all GFN=>PFN caches when VM and/or its process
+  is dying (bsc#1258210).
+- x86/fpu: Bail early from guest XFD update if XFD isn't supported
+  (bsc#1258210).
+- x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU
+  isn't in-use (bsc#1258210).
+- x86/fpu: Ensure guest FPU is resident in hardware when updating
+  actual XFD MSR (bsc#1258210).
+- KVM: VMX: Ensure pCPU is valid before sending IPI to deliver
+  posted IRQ (bsc#1258210).
+- mm: fix deferred split queue races during migration
+  (bsc#1258210).
+- mm/page_owner: use memcg_data snapshot to avoid TOCTOU in
+  print_page_owner_memcg() (bsc#1258210).
+- rose: test the length before the next byte in the facility loops
+  (bsc#1258210).
+- rose: count the length byte when checking the facilities length
+  (bsc#1258210).
+- net: rose: fix OOB read in CCITT facility parsing (bsc#1258210).
+- smb: client: reject short or out-of-range FIND response
+  parameters (bsc#1258210).
+- KVM: arm64: vgic-its: Stop the VM when handling MOVALL
+  (bsc#1258210).
+- KVM: arm64: vgic-its: Bound PINTID during ITE table restore
+  (bsc#1258210).
+- irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries
+  (bsc#1258210).
+- KVM: arm64: vgic-its: Add signal checks in scan_its_table()
+  (bsc#1258210).
+- KVM: arm64: vgic: Linearise AP list pruning process
+  (bsc#1258210).
+- serial: core: fix NULL pointer dereference in
+  serial_core_unregister_port() (bsc#1258210).
+- io_uring/net: don't charge the folio offset to truesize for
+  managed frags (bsc#1258210).
+- io_uring/net: don't copy msg_name on a recvmsg retry
+  (bsc#1258210).
+- io_uring/kbuf: clear REQ_F_BL_NO_RECYCLE on buffer put
+  (bsc#1258210).
+- io_uring/tctx: add separate lock for list of tctx's in ctx
+  (bsc#1258210).
+- io_uring: free the task context after a grace period
+  (bsc#1258210).
+- io_uring: free the ring after a grace period (bsc#1258210).
+- io_uring/filetable: don't install O_PATH files (bsc#1258210).
+- io_uring/cancel: always walk links under timeout_lock
+  (bsc#1258210).
+- io_uring/net: don't count the buffers of a send bundle
+  (bsc#1258210).
+- io_uring/net: restore the cmsg buffer on recvmsg retry
+  (bsc#1258210).
+- io_uring: close poll activation race when enabling rings
+  (bsc#1258210).
+- io_uring/cancel: arm local work wakeups only for submitter
+  (bsc#1258210).
+- io_uring/zcrx: cache fallback availability in zcrx ctx
+  (bsc#1258210).
+- io_uring/zcrx: don't sync dma-bufs (bsc#1258210).
+- ntfs3: fix OOB write in attr_wof_frame_info() (bsc#1258210).
+- ipv6: flowlabel: take ip6_fl_lock across mem_check and fl_intern
+  (bsc#1258210).
+- ipv6: flowlabel: enforce per-netns limit for unprivileged
+  callers (bsc#1258210).
+- drm/pagemap: Fix folio allocation fallback and use-after-put
+  (bsc#1258210).
+- btrfs: fix barrier usage in btrfs_record_root_in_trans()
+  (bsc#1258210).
+- wifi: rtw88: Add BUFFALO WI-U3-866DHP to the USB ID list
+  (bsc#1258210).
+- wifi: rtw88: validate RX rate to prevent out-of-bound
+  (bsc#1258210).
+- wifi: rtw88: coex: Ignore BT info byte 5 from RTL8821A
+  (bsc#1258210).
+- wifi: rtw88: Add more validation for the RX descriptor
+  (bsc#1258210).
+- ALSA: pcm: oss: Refine slave hw_params after setting format
+  (bsc#1258210).
+- KEYS: trusted: TEE: Synchronize session lifetime (bsc#1258210).
+- userfaultfd: clear the inherited uffd bit in move_swap_pte()
+  (bsc#1258210).
+- tracing: Validate user addresses in faultable buffer copies
+  (bsc#1258210).
+- HID: logitech-hidpp: Check bounds when deleting force-feedback
+  effects (bsc#1258210).
+- bootconfig: Avoid out-of-bounds pointer arithmetic in
+  xbc_snprint_cmdline_filter() (bsc#1258210).
+- bootconfig: Fix xbc_node_compose_key_after() for value nodes
+  (bsc#1258210).
+- bootconfig: Fix xbc_verify_tree() to check subkeys of valued
+  keys (bsc#1258210).
+- bootconfig: Free the initrd memory used by bootconfig
+  (bsc#1258210).
+- tools/bootconfig: Reject short reads of configuration data
+  (bsc#1258210).
+- tools/bootconfig: Report initrd append failures (bsc#1258210).
+- tls: set the copy cursor before cloning plaintext (bsc#1258210).
+- tipc: restore write readiness when a socket's group goes away
+  (bsc#1258210).
+- tcp: do not pass a BPF reqsk to an MPTCP listener (bsc#1258210).
+- tcp: fix shift-out-of-bounds in inet_csk_rto_backoff()
+  (bsc#1258210).
+- r8169: clear RxOverflow before unmasking interrupts
+  (bsc#1258210).
+- rxrpc: Fix kvec overflow when padding a path-MTU probe ACK
+  (bsc#1258210).
+- phonet: fix use-after-free in can_respond() (bsc#1258210).
+- ocfs2: don't free a NULL chunk in ocfs2_local_quota_add_chunk()
+  (bsc#1258210).
+- nvmet-fc: clear the DMA address of the fod that failed mapping
+  (bsc#1258210).
+- nvmet-fc: skip hostport handling when the LLDD provides no
+  hosthandle (bsc#1258210).
+- nvmet-tcp: reserve connect header digest and align PDUs
+  (bsc#1258210).
+- nvmet: bound zone append to BIO_MAX_VECS segments (bsc#1258210).
+- nvmet: fix the CSTS state iteration in debugfs (bsc#1258210).
+- nvmet: read CRTO from the capability register (bsc#1258210).
+- nvmet: validate the LBA format count of a passthrough namespace
+  (bsc#1258210).
+- nvmet: zero the reservation report tail beyond NUMD
+  (bsc#1258210).
+- net/tcp-ao: fix reset key lookup for IPv4 segments on IPv6
+  listeners (bsc#1258210).
+- net/x25: inherit the listening socket's security label on accept
+  (bsc#1258210).
+- net: add __sk_net_refcnt_upgrade() with a GFP mask (bsc#1258210).
+- net: af_key: fix use-after-free in dump_sp() on policy migrate
+  (bsc#1258210).
+- net: dsa: mv88e6xxx: do not override PHYIDs on external MDIO
+  (bsc#1258210).
+- net: gso: cow head on tcp fraglist fallback to skb_segment
+  (bsc#1258210).
+- net: gso: fall back to skb_segment when fraglist cannot satisfy
+  checksum (bsc#1258210).
+- net: hinic: Don't fail probe when firmware lacks rx-vlan-filter
+  (bsc#1258210).
+- net: openvswitch: make transport checksums writable
+  (bsc#1258210).
+- net: release netpoll dev_lock when NETDEV_PRE_UP vetoes an open
+  (bsc#1258210).
+- net: reuseport: honour SO_LOCK_FILTER in SO_DETACH_REUSEPORT_BPF
+  (bsc#1258210).
+- net: stmmac: dwmac-socfpga: disable split header on Agilex 5
+  (bsc#1258210).
+- net: xfrm: interface: restore dst_orig on every xfrm interface
+  (bsc#1258210).
+- net: zero the tail of ha->addr when allocating address list
+  entries (bsc#1258210).
+- net/sched: sch_teql: unshare the header before writing and
+  fix retry strip (bsc#1258210).
+- net/sched: dualpi2: refresh head timestamps after trimming
+  (bsc#1258210).
+- net/sched: act_csum: reject over-long packets before adding
+  the offset (bsc#1258210).
+- namespace: allow bind mounts of ephemeral procfs files again
+  (bsc#1258210).
+- fork: clear p->mm when copy_process() fails (bsc#1258210).
+- hugetlbfs: fix integer overflow in fallocate() (bsc#1258210).
+- hugetlbfs: fix unmapping folios from private VMAs (bsc#1258210).
+- mm/hugetlb: fix mremap() racing with page migration
+  (bsc#1258210).
+- mm/mmu_gather: delay rmap removal on UP as well (bsc#1258210).
+- mm/swap: skip relocation of tableless clusters (bsc#1258210).
+- mm/vma: drop mm asynchronously in vma_start_read() (bsc#1258210).
+- mm/internal: define mmdrop_async() out of CONFIG_MMU guard
+  (bsc#1258210).
+- mm: flush stale TLB entries before installing a CoW'ed folio
+  (bsc#1258210).
+- net: skbuff: limit folio refcount when splicing from sockets
+  (bsc#1258210).
+- net: skbuff: limit folio refcount when splicing pages into skbs
+  (bsc#1258210).
+- USB: cdc-acm: add control line state quirk for Telit QCX216
+  modems (bsc#1258210).
+- USB: cdc-acm: refuse writes after disconnect (bsc#1258210).
+- usbip: vudc: free the unlink item if the send fails
+  (bsc#1258210).
+- usbip: clear actual_length after a failed receive (bsc#1258210).
+- ACPI: utils: Ignore leading root scope prefix in string _UID
+  match (bsc#1258210).
+- fhandle: only warn about disconnected directories (bsc#1258210).
+- kernfs: recheck of->released after acquiring the active reference
+  (bsc#1258210).
+- user: don't let a chrooted task join a user namespace
+  (bsc#1258210).
+- inet: reject unhashed sockets during timewait purge
+  (bsc#1258210).
+- inet: release newly acquired port on inet_csk_listen_start()
+  hash error (bsc#1258210).
+- kcm: reject TLS on attached TCP sockets (bsc#1258210).
+- l2tp: reject short IPv6 address attributes (bsc#1258210).
+- mptcp: pm: don't let listeners pin their netns (bsc#1258210).
+- selinux: initialize sport/dport in __ad_net_init() (bsc#1258210).
+- Bluetooth: RFCOMM: serialize RFCOMM_CONNINFO dlc->session
+  dereference (bsc#1258210).
+- ata: libata-core: Disable LPM on ADATA SU650 with firmware
+  XD0R3C0F (bsc#1258210).
+- block: bounce user PI when writes may remap reference tags
+  (bsc#1258210).
+- ASoC: amd: yc: Add DMI quirk for MSI Crosshair A16 HX D8WGKG
+  (bsc#1258210).
+- ASoC: nau8822: reprogram PLL after it has been disabled
+  (bsc#1258210).
+- futex: Don't check lock_ptr of an unqueued requeue-PI waiter
+  (bsc#1258210).
+- filemap: prefault writes starting beyond EOF (bsc#1258210).
+- lsm: put the copy up creds when an LSM hook fails (bsc#1258210).
+- xfrm: keep the mode module pinned until destroy_state returns
+  (bsc#1258210).
+- xfrm: serialize SA activation with state deletion (bsc#1258210).
+- clk: qcom: gcc-glymur: use collapse-voting for PCIe GDSCs
+  (bsc#1258210).
+- xfrm: keep old state references until migration deletion
+  completes (bsc#1258210).
+- media: videobuf2: finish prepared buffers in VIDIOC_REMOVE_BUFS
+  (bsc#1258210).
+- xfrm: account XFRMA_MARK in xfrm_sa_len() (bsc#1258210).
+- xfrm: replay: Fix late packet handling with ESN crypto offload
+  (bsc#1258210).
+- virtio-mem: only mark the device ready in kdump mode with
+  vmcore support (bsc#1258210).
+- tools/virtio/virtio-trace: fix swapped read/write label in
+  path error (bsc#1258210).
+- tools/virtio/virtio_test: advance next_reset by reset_n,
+  not completed (bsc#1258210).
+- virtio_console: defer HVC polling out of the virtqueue callback
+  (bsc#1258210).
+- virtio_balloon: drain update works on probe error paths
+  (bsc#1258210).
+- xfrm: espintcp: read the socket error queue for MSG_ERRQUEUE
+  (bsc#1258210).
+- xfrm: iptfs: force a dst reference before queueing an skb
+  (bsc#1258210).
+- mtd: rawnand: samsung: fix pages_per_eraseblock calculation
+  (bsc#1258210).
+- nvme-pci: handle the missed doorbell write due to passthrough
+  req (bsc#1258210).
+- drm/mediatek: mtk_hdmi: Drop redundant clock retrieval in
+  mtk_hdmi_get_cec_dev (bsc#1258210).
+- drm/mediatek: mtk_hdmi: Improve mtk_hdmi_get_all_clk()
+  flexibility (bsc#1258210).
+- drm/mediatek: mtk_hdmi: Add HDMI IP version configuration to
+  pdata (bsc#1258210).
+- drm/mediatek: mtk_hdmi: Set tz_disabled for mt8167 (bsc#1258210).
+- drm/mediatek: mtk_hdmi: Improve the secure output bit toggle
+  (bsc#1258210).
+- drm/mediatek: Simplify mtk_crtc allocation (bsc#1258210).
+- drm/mediatek: mtk_crtc: Look up connector routes in the CRTC's
+  own mmsys (bsc#1258210).
+- drm/mediatek: mtk_crtc: Skip the empty connector route slot
+  in destroy (bsc#1258210).
+- drm/mediatek: mtk_crtc: Pick the connector route on every CRTC
+  enable (bsc#1258210).
+- nvme-multipath: keep a large delayed_removal_secs from wrapping
+  around (bsc#1258210).
+- nvme-multipath: put module reference when delayed removal work
+  is canceled (bsc#1258210).
+- nvme: use assign_bit() where applicable (bsc#1258210).
+- nvme-multipath: apply delayed_removal_secs changes to a pending
+  removal (bsc#1258210).
+- Bluetooth: hci_event: Don't report a cancelled PA sync as failed
+  (bsc#1258210).
+- Bluetooth: hci_event: Terminate PA sync transferred while not
+  pending (bsc#1258210).
+- Bluetooth: hci_uart: Fix NULL deref in recv callbacks when
+  priv is uninitialized (bsc#1258210).
+- Bluetooth: Move H:4 reassembly into the Bluetooth core
+  (bsc#1258210).
+- Bluetooth: hci_h4: Ignore the RFU bits of the ISO data load
+  length (bsc#1258210).
+- Bluetooth: hci_sync: Don't make a periodic advertising set
+  connectable (bsc#1258210).
+- Bluetooth: hci_sync: invoke destroy callbacks outside lock
+  (bsc#1258210).
+- Bluetooth: hci_sync: Sync to an RPA broadcaster without its IRK
+  (bsc#1258210).
+- Bluetooth: hci_sync: Write the default page timeout to the
+  controller (bsc#1258210).
+- Bluetooth: RFCOMM: Fix slab-use-after-free in rfcomm_dev_add()
+  (bsc#1258210).
+- Bluetooth: RFCOMM: hold port reference during TTY registration
+  (bsc#1258210).
+- Bluetooth: RFCOMM: Hold the listener across child unlink
+  (bsc#1258210).
+- Bluetooth: RFCOMM: Close the socket before transferring its DLC
+  (bsc#1258210).
+- Bluetooth: SMP: Check the key size against le_min_key_size
+  (bsc#1258210).
+- xfs: initialize error in xfs_getfsmap_rtdev_rtbitmap()
+  (bsc#1258210).
+- Bluetooth: hci_event: Don't keep the handle of a failed PA sync
+  (bsc#1258210).
+- Bluetooth: hci_event: Terminate a PA sync nobody accepts
+  (bsc#1258210).
+- Bluetooth: hci_conn: Fix BIG cleanup while BISes are still bound
+  (bsc#1258210).
+- Bluetooth: hci_conn: Terminate a BIG before its periodic
+  advertising (bsc#1258210).
+- xfs: pass proper leaf argument from
+  xfs_rtrefcountbt_broot_realloc() (bsc#1258210).
+- pinctrl: scmi: Add SCMI_PIN_INPUT_VALUE (bsc#1258210).
+- pinctrl: scmi: ignore PIN_CONFIG_PERSIST_STATE (bsc#1258210).
+- pinctrl: scmi: send the drive strength in microamperes
+  (bsc#1258210).
+- pinctrl: scmi: report an off setting as not set (bsc#1258210).
+- pinctrl: scmi: send the settings without argument as enabled
+  (bsc#1258210).
+- pinctrl: scmi: refuse an inexact drive strength in milliamperes
+  (bsc#1258210).
+- mac802154: Cancel scan work synchronously during hardware
+  teardown (bsc#1258210).
+- ieee802154: keep the original error after a netns rollback
+  (bsc#1258210).
+- mac802154: free a replaced child (bsc#1258210).
+- mac802154: look up children by extended address (bsc#1258210).
+- pinctrl: meson: meson8: fix I2S pin group names (bsc#1258210).
+- btrfs: fix anon_dev leak when snapshot creation races with a
+  root read (bsc#1258210).
+- btrfs: fix double free of anon_dev in btrfs_get_root_ref()
+  on -EEXIST (bsc#1258210).
+- btrfs: zoned: don't treat a negative zone reservation as free
+  zones (bsc#1258210).
+- btrfs: tracepoints: fix wrong order when printing extent map
+  type (bsc#1258210).
+- btrfs: zoned: don't release active zone reservations for
+  conventional zones (bsc#1258210).
+- btrfs: fix return value to report partial success for direct
+  IO writes (bsc#1258210).
+- signal: fix lockup in complete_signal() racing with mt exec
+  (bsc#1258210).
+- fs/stat: reject invalid flags for empty paths (bsc#1258210).
+- bdev: do not report a statx block size below the block size
+  (bsc#1258210).
+- ext4: don't use the kiocb after a direct read was queued
+  (bsc#1258210).
+- pinctrl: qcom: sm8250: mark egpio as a GPIO pin function
+  (bsc#1258210).
+- pinctrl: qcom: milos: mark egpio as a GPIO pin function
+  (bsc#1258210).
+- net: lan966x: use a dedicated device for DMA operations
+  (bsc#1258210).
+- net: lan966x: return an error for XDP frames that are not queued
+  (bsc#1258210).
+- net: sparx5/lan969x: only check the DSM calendar on sparx5
+  (bsc#1258210).
+- netfilter: synproxy: prevent unbounded recursion in transmit
+  path (bsc#1258210).
+- ipv6: fix ioam6_id_wide sysctl on 32-bit architectures
+  (bsc#1258210).
+- ipvlan: Convert ipvl_port.count to refcount_t (bsc#1258210).
+- ipvlan: Protect ipvl_port.ipvlans with mutex (bsc#1258210).
+- ipvlan: update port flags only after ipvlan_set_port_mode()
+  succeeds (bsc#1258210).
+- net: marvell: prestera: Fix skb leak on error in
+  prestera_rxtx_xmit() (bsc#1258210).
+- sctp: pick the AUTH key by the data chunk type that is sent
+  (bsc#1258210).
+- ipv6: fix MSG_SPLICE_PAGES with a dst trailer in
+  __ip6_append_data() (bsc#1258210).
+- ice: don't unintentionally switch to symmetric RSS hash
+  (bsc#1258210).
+- iavf: don't unintentionally switch to symmetric RSS hash
+  (bsc#1258210).
+- net: pse-pd: tps23881: Fix reported power class (bsc#1258210).
+- net/mlx5: E-Switch, Fix offloaded nf flowtable rules never
+  being hit (bsc#1258210).
+- net: tn40xx: terminate the PHY software node property array
+  (bsc#1258210).
+- ipv6: anycast: delete the anycast route under idev->lock
+  (bsc#1258210).
+- ieee802154: 6lowpan: validate fragment offset against datagram
+  size (bsc#1258210).
+- tipc: compute the rekeying delay without wrapping (bsc#1258210).
+- gpio: mxc: Register syscore callbacks after the platform driver
+  (bsc#1258210).
+- xfrm: Give GC list nodes their own storage (bsc#1258210).
+- xfrm: Serialize device state teardown (bsc#1258210).
+- xfrm: Wait for an RCU grace period before freeing device state
+  (bsc#1258210).
+- ipv6: reject released nexthop object routes in ip6_dst_check()
+  (bsc#1258210).
+- net/mlx5: fix a stack over-read in the QP debugfs (bsc#1258210).
+- tcp: fix CA module refcount underflow in tcp_v4_syn_recv_sock()
+  (bsc#1258210).
+- net/sched: fq_pie: clear memory_usage and flow backlog in
+  fq_pie_reset() (bsc#1258210).
+- gpio: loongson: Fix potential use-after-free on unbind
+  (bsc#1258210).
+- gpio: sifive: Unregister the GPIO chip on unbind (bsc#1258210).
+- gpio: xlp: Unregister the GPIO chip on unbind (bsc#1258210).
+- net/mlx5e: fix NULL pointer dereference in arfs_create_groups()
+  (bsc#1258210).
+- net/ncsi: bound channel walks by a valid Channel Count
+  (bsc#1258210).
+- virtio_ring: reject a split ring size that is not a power of
+  two again (bsc#1258210).
+- nvmet-fc: put queue ref after FCP IOD cleanup (bsc#1258210).
+- nvme-tcp: fix use of a released socket in nvme_tcp_poll()
+  (bsc#1258210).
+- nvme-auth: validate DH value length when reusing a group
+  (bsc#1258210).
+- drm/panthor: Fix NULL pointer dereference in sync signal cleanup
+  (bsc#1258210).
+- nvme-fc: initialize result on transport failure (bsc#1258210).
+- netfilter: nft_synproxy: only handle pure SYN and ACK packets
+  (bsc#1258210).
+- netfilter: synproxy: fix double tsoff application in server
+  ACK TSecr (bsc#1258210).
+- netfilter: nf_tables: only disable tables on a dormant transition
+  (bsc#1258210).
+- watchdog: arm_smc_wdt: Set .owner = THIS_MODULE in watchdog_ops
+  (bsc#1258210).
+- net: mlx4_en: report the actual RX classification rule count
+  (bsc#1258210).
+- bpf: Prevent reopening BPF token inodes (bsc#1258210).
+- bpf: Clear invalid tail bits when populating a cpumask
+  (bsc#1258210).
+- ALSA: FCP: avoid leaking uninitialized heap memory in
+  fcp_ioctl_cmd() (bsc#1258210).
+- ALSA: hda/realtek: Restore headset mic COEF and restart HP JD
+  on init (bsc#1258210).
+- can: j1939: return 0 instead of user value in
+  j1939_sk_setsockopt_flag() (bsc#1258210).
+- net/mlx5: HWS, fix action STE double free on rule update
+  (bsc#1258210).
+- vfs: fix file_getattr hint to request xflags (bsc#1258210).
+- statmount: retry an overflowed seq buffer before any other check
+  (bsc#1258210).
+- iomap: disable I/O polling when direct I/O must wait
+  (bsc#1258210).
+- watchdog: bd96801_wdt: Set .owner = THIS_MODULE in watchdog_ops
+  (bsc#1258210).
+- watchdog: ebc-c384_wdt: Set .owner = THIS_MODULE in watchdog_ops
+  (bsc#1258210).
+- watchdog: max77620: Set .owner = THIS_MODULE in watchdog_ops
+  (bsc#1258210).
+- watchdog: meson_gxbb_wdt: Set .owner = THIS_MODULE in
+  watchdog_ops (bsc#1258210).
+- ice: do not report CHECKSUM_COMPLETE when an XDP program is
+  attached (bsc#1258210).
+- tipc: require a NUL-terminated media name (bsc#1258210).
+- net/mlx5e: TC, Fix parse_attr leak on branch attr alloc failure
+  (bsc#1258210).
+- sctp: keep the port of a bound socket when adding an address
+  fails (bsc#1258210).
+- tipc: initialize the whole connect retry delay (bsc#1258210).
+- xsk: keep the charged page count when pinning a umem fails
+  (bsc#1258210).
+- dpll: send the device delete notification on the last
+  unregistration (bsc#1258210).
+- ipv6: skip walkers of other tables when a route leaves the tree
+  (bsc#1258210).
+- vlan: drop the promisc/allmulti references on the real device
+  on delete (bsc#1258210).
+- tipc: free the tunnel packets when failover tunnelling stops
+  early (bsc#1258210).
+- tap: do not take consumer_lock in tap_sock_destruct()
+  (bsc#1258210).
+- net/mlx5: Fix left shift overflow calculating sf_bar_length
+  (bsc#1258210).
+- genetlink: Reject joining multicast groups no family owns
+  (bsc#1258210).
+- xsk: parse Tx batches in packet units for all shared-UMEM pools
+  (bsc#1258210).
+- net/mlx5e: TC, use the owner eswitch for encap neigh updates
+  (bsc#1258210).
+- net: keep skbs that carry a socket out of gro_cells gro
+  (bsc#1258210).
+- drm/bridge: lt9611uxc: read the flash back in read mode
+  (bsc#1258210).
+- drm/bridge: lt9611uxc: report a failed firmware update as a
+  failure (bsc#1258210).
+- pfcp: drop packets until the device is initialised (bsc#1258210).
+- nvmet: introduce struct nvmet_passthru (bsc#1258210).
+- nvmet: use scnprintf() in the passthru device_path show
+  (bsc#1258210).
+- net: don't leave napi->timer queued when deleting a napi
+  (bsc#1258210).
+- drm/xe: Hold a fence reference while waiting for migration
+  (bsc#1258210).
+- drm/xe/survivability: Fix infinite loop in aux info traversal
+  (bsc#1258210).
+- drm/xe: Unplug the drm device on probe failure (bsc#1258210).
+- drm/xe/configfs: Fix out-of-bounds read in parse_wa_bb_lines()
+  (bsc#1258210).
+- drm/xe/guc: Reject a duplicate deregister-done G2H (bsc#1258210).
+- um: time-travel: don't use uninitialized fds from START ACK
+  (bsc#1258210).
+- drm/mediatek: dsi: Don't let a signal cut the IRQ wait short
+  (bsc#1258210).
+- drm/mediatek: dp: Unregister child devices on probe failure
+  (bsc#1258210).
+- drm/mediatek: mtk_hdmi: Split driver and add common probe
+  function (bsc#1258210).
+- drm/mediatek: mtk_hdmi_common: Fix clock reference leaks
+  (bsc#1258210).
+- drm/mediatek: Initialize ret in mtk_drm_of_ddp_path_build()
+  (bsc#1258210).
+- drm/mediatek: dsi: return tx_len for write transfers in
+  mtk_dsi_host_transfer() (bsc#1258210).
+- tcp: fix spurious RST when SYN_RECV race is lost (bsc#1258210).
+- ipv6: advance the serial after rebalancing in fib6_ifup and
+  fib6_ifdown (bsc#1258210).
+- bpf: Use the checked TCP header length in the syncookie helpers
+  (bsc#1258210).
+- tcp: do not BUG on an unreadable urgent byte (bsc#1258210).
+- gpio: avoid undersized array bitmap in get fastpath
+  (bsc#1258210).
+- gpio: virtuser: refuse the atomic attributes for lines that
+  can sleep (bsc#1258210).
+- gpio: pxa: Publish the legacy IRQ domain after GPIO setup
+  succeeds (bsc#1258210).
+- tcp_metrics: fix zero snd_cwnd_clamp from a half updated entry
+  (bsc#1258210).
+- net: stmmac: Advertise TX checksum offload only when supported
+  (bsc#1258210).
+- nvme-hwmon: clamp threshold input before Kelvin conversion
+  (bsc#1258210).
+- watchdog: rzv2h: Avoid 32-bit overflow in max_hw_heartbeat_ms
+  calculation (bsc#1258210).
+- bpf: Reject raw tracepoint links on coming modules (bsc#1258210).
+- bpf: Reject kprobe_multi links on coming modules (bsc#1258210).
+- bpf: Read the pid ns once in bpf_task_from_vpid() (bsc#1258210).
+- lib/buildid: Check FMODE_READ before __kernel_read()
+  (bsc#1258210).
+- lib/buildid: Check the offset before __kernel_read()
+  (bsc#1258210).
+- lib/buildid: Check the file type before __kernel_read()
+  (bsc#1258210).
+- lib/buildid: Limit the number of ELF notes per parse
+  (bsc#1258210).
+- bpf: Fix stale skb->csum in bpf_redirect_neigh() (bsc#1258210).
+- firewire: core: fix use-after-free in build_tree() error path
+  (bsc#1258210).
+- wifi: ath12k: set MSDU payload correctly (bsc#1258210).
+- bpf: Fix bpf_dynptr_copy() for overlapping ranges in one packet
+  (bsc#1258210).
+- bpf: Don't let bpf_arena_free_pages() see a half-set user range
+  (bsc#1258210).
+- bpf: Set a dst for test runs of lwt_in progs (bsc#1258210).
+- bpf: Don't let lwt_in progs call into IPv6 when it is disabled
+  (bsc#1258210).
+- ASoC: tas2770: Configure transmit clock edge when setting DAI
+  format (bsc#1258210).
+- erofs: apply the stacked fs check to extra file-backed devices
+  (bsc#1258210).
+- net: phy: don't require RTNL to detach a PHY from an unregistered
+  netdev (bsc#1258210).
+- bpf: Don't move a MAP_FIXED address in arena_get_unmapped_area()
+  (bsc#1258210).
+- sched_ext: Reject scx_bpf_destroy_dsq() in tracing programs
+  (bsc#1258210).
+- Bluetooth: hci_sync: Update the CIS host feature when enabling
+  LE (bsc#1258210).
+- Bluetooth: SMP: Protect link keys during LTK derivation
+  (bsc#1258210).
+- Bluetooth: SMP: Protect LTK encryption with RCU (bsc#1258210).
+- bpf: Emit timed may_goto for JITed progs only (bsc#1258210).
+- virtio_blk: freeze the virtqueue layout at probe time
+  (bsc#1258210).
+- can: dev: can_tdc_fill_info(): don't read automatic TDCV if
+  interface is down (bsc#1258210).
+- ipmr, ip6mr: queue netlink route queries out of band
+  (bsc#1258210).
+- net: do not delay zero-copy skbs in skb_attempt_defer_free()
+  (bsc#1258210).
+- net: stop defer_count outliving the deferred-free list
+  (bsc#1258210).
+- ipv6: Flush rt->from in rt6_uncached_list_flush_dev()
+  (bsc#1258210).
+- ALSA: hda/realtek: Fix mute and mic-mute LEDs for HP OmniBook 7
+  (bsc#1258210).
+- libfs: end offset readdir at positions past DIR_OFFSET_EOD
+  (bsc#1258210).
+- sched/deadline: Fix this_bw on class change of a dying task
+  (bsc#1258210).
+- drm/xe/pat: Return error from xe_pat_init_early() on unknown
+  platform (bsc#1258210).
+- drm/xe/guc: Protect timeout handling from device unplug
+  (bsc#1258210).
+- drm/xe/hwmon: Fix pcode power limit handling (bsc#1258210).
+- drm/xe/gt: Use GT ordered workqueue for wedging (bsc#1258210).
+- drm/xe: Access GT MMIO after pcode init (bsc#1258210).
+- drm/xe/guc: Do not attribute a TDR disable to a pending suspend
+  (bsc#1258210).
+- cgroup/cpuset: Reset partition data when an invalid partition
+  stays invalid (bsc#1258210).
+- net: mana: fix XDP_REDIRECT of pre-allocated RX buffers
+  (bsc#1258210).
+- cgroup/cpuset: Protect current->mems_allowed read in
+  cpuset_fork() (bsc#1258210).
+- NFS: don't let delegated c/mtime stamps go backward
+  (bsc#1258210).
+- NFS: stamp after the server's ctime when truncating under
+  delegated times (bsc#1258210).
+- net/mlx5e: Serialize ipsec encap reservations with eswitch
+  operations (bsc#1258210).
+- net/mlx5e: Block E-Switch mode changes during IPsec policy
+  creation (bsc#1258210).
+- net/mlx5e: Block E-Switch mode changes during IPsec state
+  creation (bsc#1258210).
+- erofs: reset buf->off in erofs_init_metabuf() (bsc#1258210).
+- tcp: Clear DEFER_CONNECT before tcp_connect() and in tcp_abort()
+  (bsc#1258210).
+- drm/xe/pm: Apply tile workarounds after PCODE initialization
+  (bsc#1258210).
+- drm/xe/pf: Program LMTT directory pointer from each GT's init
+  path (bsc#1258210).
+- sched_ext: Reject DSQ iterator kfuncs in tracing programs
+  (bsc#1258210).
+- net/mlx5e: Fix false WARN_ON_ONCE in flow steering cleanup on
+  RX init failure (bsc#1258210).
+- tls: Break the connection after a burst of empty data records
+  (bsc#1258210).
+- tls: Consume empty data records in tls_sw_splice_read()
+  (bsc#1258210).
+- cpuset: generalize the validate_partition() interface
+  (bsc#1258210).
+- arm64: errata: Extend the workaround for broken AMEVCNTR01
+  counter (bsc#1258210).
+- LoongArch: BPF: Make use of beqz and bnez for trampoline branches
+  (bsc#1258210).
+- LoongArch: KVM: Clear device pointer in irqchip destroy callbacks
+  (bsc#1258210).
+- gpiolib: synchronize updates of descriptor labels (bsc#1258210).
+- smb: client: retry writeback on interrupts and allocation
+  failures (bsc#1258210).
+- mei: me: add ice lake point LP iTouch DID (bsc#1258210).
+- mm/page_alloc: cleanup flag vars in alloc_pages_bulk_noprof()
+  (bsc#1258210).
+- mm/page_alloc: apply per-task GFP context in bulk allocator
+  (bsc#1258210).
+- sched_ext: make DSQ iterator stay drained after NULL
+  (bsc#1258210).
+- gve: Fix backward stats when interface goes down or configuration
+  is adjusted (bsc#1258210).
+- smb: client: retry writeback after losing the connection,
+  share or handle (bsc#1258210).
+- smb: client: let umount -f stop waiting for reconnects on hard
+  mounts (bsc#1258210).
+- smb: client: don't replay handle reopens inside SMB2_open()
+  (bsc#1258210).
+- btrfs: fix the fsverity callback where unexpected range is
+  verified (bsc#1258210).
+- Bluetooth: L2CAP: Use a reserved ident for L2CAP_LE_CREDITS
+  (bsc#1258210).
+- s390/cert_store: Hold keyring->sem while reading the keyring
+  (bsc#1258210).
+- s390/cert_store: Fix return code handling in
+  invalidate_keyring_keys() (bsc#1258210).
+- s390/cert_store: Fix potential use-after-free in
+  invalidate_keyring_keys() (bsc#1258210).
+- s390/cert_store: Unlink before invalidate in
+  invalidate_keyring_keys() (bsc#1258210).
+- Bluetooth: hci_sync: Fix remaining advertising instance UAFs
+  (bsc#1258210).
+- Bluetooth: hci_sync: Use controller handles for periodic
+  advertising (bsc#1258210).
+- fbnic: Cover all of the HW stats with the stats lock
+  (bsc#1258210).
+- fbnic: Initialize and reset the HW stats before they can be read
+  (bsc#1258210).
+- Bluetooth: btintel_pcie: Fold MAC_INIT into
+  btintel_pcie_get_mac_access() (bsc#1258210).
+- eth: fbnic: wait on the correct queues in fbnic_queue_stop()
+  (bsc#1258210).
+- scsi: ufs: core: Introduce a new ufshcd vops negotiate_pwr_mode()
+  (bsc#1258210).
+- scsi: ufs-mediatek: Use devm_regulator_get() for the va09
+  regulator (bsc#1258210).
+- ASoC: fsl_asrc: Replace dma_request_slave_channel() by
+  dma_request_chan() (bsc#1258210).
+- ASoC: fsl_asrc_dma: release DMA channels on repeated hw_params
+  (bsc#1258210).
+- tick/sched: Make tick_nohz_full_mask and HK_TYPE_KERNEL_NOISE
+  cpumask consistent (bsc#1258210).
+- bpf: Check that an extension fits the hook of its target
+  (bsc#1258210).
+- bpf: save the start of functions in bpf_prog_aux (bsc#1258210).
+- bpf: generalize and export map_get_next_key for arrays
+  (bsc#1258210).
+- bpf: make bpf_insn_successors to return a pointer (bsc#1258210).
+- bpf: Take the attach type of the target for tail calls of an
+  extension (bsc#1258210).
+- bpf: Compare what a hook tells next to its prototype at tail
+  calls (bsc#1258210).
+- bpf: Reserve cookie and ip in the trampoline for tail calls
+  (bsc#1258210).
+- bpf: Leave nothing behind in the frame of bpf_throw()
+  (bsc#1258210).
+- bpf: Require CAP_PERFMON for the dump of all storages of sockets
+  (bsc#1258210).
+- bpf, arm64: Restore the shadow call stack pointer after an
+  exception (bsc#1258210).
+- bpf: Fix slices behind the end of an XDP packet (bsc#1258210).
+- bpf, sockmap: Keep the parser and sk_data_ready in sync
+  (bsc#1258210).
+- libbpf: Fix struct_ops members 59-61 and optional struct_ops
+  maps (bsc#1258210).
+- bpf: Extract program_returns_void() for clarity (bsc#1258210).
+- bpf: Check the type of R0 at the exit of a struct_ops program
+  (bsc#1258210).
+- tls: don't hide a queued KeyUpdate from poll() (bsc#1258210).
+- bpf: Undo insn aux changes of a failed speculative path
+  (bsc#1258210).
+- bpf: Emit nospec after calls and atomics that write to the stack
+  (bsc#1258210).
+- selftests/ublk: use the configured kernel UAPI headers
+  (bsc#1258210).
+- sched/core: Rank DL server picks as deadline in the core-wide
+  pick (bsc#1258210).
+- drm/amdgpu: fix TLB invalidation fence handling v4 (bsc#1258210).
+- drm/amdgpu: release the IMU firmware with the other GFX microcode
+  (bsc#1258210).
+- amdkfd: Only ignore -ENOENT for KFD init failuires (bsc#1258210).
+- drm/amdgpu: nuke amdgpu_userq_fence_slab v2 (bsc#1258210).
+- drm/amdgpu: unwind module init on failure (bsc#1258210).
+- drm/amdgpu: wait for tlb flush before freeing BO (bsc#1258210).
+- drm/amdkfd: Acquire buffers in CRIU queue restore (again)
+  (bsc#1258210).
+- arm64: cpufeature: Remove Cortex-X4 from the BBML3 allow list
+  (bsc#1258210).
+- ipvs: wait grace period before reusing destinations
+  (bsc#1258210).
+- vhost: split out-of-order used ring batches at every wrap
+  (bsc#1258210).
+- x86/resctrl: Add SNC support for Granite Rapids "D" CPU
+  (bsc#1258210).
+- scsi: ufs: hwmon, debugfs: Propagate runtime PM resume errors
+  (bsc#1258210).
+- smb: client: don't use read data that failed signature
+  verification (bsc#1258210).
+- ALSA: usb-audio: fix list_add double-add in
+  push_back_to_ready_list (bsc#1258210).
+- ALSA: usb-audio: Don't queue playback URBs after stop
+  (bsc#1258210).
+- ALSA: timer: Protect the slave instance flags with the timer
+  lock (bsc#1258210).
+- wifi: ath12k: Fix failure to create ath12k_dp_peer on MLO
+  reconnect (bsc#1258210).
+- ipvs: fix problems during connection deletion (bsc#1258210).
+- ipvs: avoid stack overflow from recursive connection expiration
+  (bsc#1258210).
+- Bluetooth: L2CAP: Hold incoming data until encryption key size
+  is known (bsc#1258210).
+- bpf: Check that a program and a struct_ops map are for the
+  same struct (bsc#1258210).
+- ax25: let the application read data that arrived before DISC
+  (bsc#1258210).
+- netrom: let the application read data that arrived before DISC
+  (bsc#1258210).
+- rose: let the application read data that arrived before CLEAR
+  (bsc#1258210).
+- mm/mglru: fix a no-op lru_gen_clear_refs() call in lru_lazyfree()
+  (bsc#1258210).
+- serial: txx9: Drop usage of uart_match_port() (bsc#1258210).
+- serial: 8250: Make uart_match_port() a 8250 specific function
+  (bsc#1258210).
+- sched_ext: Save and restore scx_locked_rq across SCX_CALL_OP
+  (bsc#1258210).
+- sched_ext: Preserve rq tracking across local DSQ dispatch
+  (bsc#1258210).
+- sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+  (bsc#1258210).
+- net/ipv6: Drop HBH for BIG TCP on TX side (bsc#1258210).
+- net/ipv6: Drop HBH for BIG TCP on RX side (bsc#1258210).
+- net/ipv6: Remove jumbo_remove step from TX path (bsc#1258210).
+- net/mlx5e: Remove jumbo_remove step from TX path (bsc#1258210).
+- net/mlx4: Remove jumbo_remove step from TX path (bsc#1258210).
+- ice: Remove jumbo_remove step from TX path (bsc#1258210).
+- bnxt_en: Remove jumbo_remove step from TX path (bsc#1258210).
+- gve: Remove jumbo_remove step from TX path (bsc#1258210).
+- net: mana: Remove jumbo_remove step from TX path (bsc#1258210).
+- net/ipv6: Remove HBH helpers (bsc#1258210).
+- kbuild: AutoFDO: Disable Profi (-fno-sample-profile-use-profi)
+  (bsc#1258210).
+- gve: Fix link flap after ethtool ops (bsc#1258210).
+- net: starfire: fix ioaddr sign-extension causing ioremap()
+  failure (bsc#1258210).
+- xen/events: take xenbus device reference for events
+  (bsc#1258210).
+- xen/blkback: avoid freeing xenbus-device before end of use
+  (bsc#1258210).
+- xen/pciback: fix config space access validation (bsc#1258210).
+- xen-netback: serialise multicast filter list updates across
+  queues (bsc#1258210).
+- xen-netback: reset the hash configuration when the control
+  ring goes away (bsc#1258210).
+- xen-netfront: unregister the XDP rxq before destroying its
+  page_pool (bsc#1258210).
+- tracing/filters: Use atomic bitops and READ_ONCE() for
+  trace_event_file::flags (bsc#1258210).
+- tracing/user_events: Fail fork when event state duplication
+  fails (bsc#1258210).
+- tracing: Hold file reference in splice buffer_ref (bsc#1258210).
+- tracing: Fix crash on lseek of recursed_functions file in
+  WRONLY mode (bsc#1258210).
+- tracing/histograms: Reject non-string fields for synthetic
+  string fields (bsc#1258210).
+- tracing/filters: Fix glob matching on zero size string fields
+  (bsc#1258210).
+- bpf: Use array_map_meta_equal for percpu array inner map
+  replacement (bsc#1258210).
+- bonding: fix the program leak when XDP is replaced (bsc#1258210).
+- mmc: sdhci-esdhc-imx: wait for data transfer completion before
+  reset (bsc#1258210).
+- mm: report all-zero cachestat for DAX mappings (bsc#1258210).
+- scsi: target: core: Disable protection processing for zero-block
+  transfers (bsc#1258210).
+- scsi: mpt3sas: Fix off-by-one in NVMe PRP list transfer size
+  limit (bsc#1258210).
+- usb: storage: shuttle_usbat: set the ATA sector size at device
+  init (bsc#1258210).
+- cgroup: Fix divide error on long fractions in
+  cgroup_parse_float() (bsc#1258210).
+- xfrm: esp: reset outer TCP GSO metadata on espintcp input
+  (bsc#1258210).
+- nvme: reject a controller type change on reinitialization
+  (bsc#1258210).
+- xfs: force all shared extent swap to use rmap shared path
+  (bsc#1258210).
+- tcp: Apply max RTO to non-TFO SYN+ACK (bsc#1258210).
+- tcp: fix shift-out-of-bounds in SYN-ACK retransmit timers
+  (bsc#1258210).
+- tools/bootconfig: Consolidate xbc_init() to error message
+  wrapper (bsc#1258210).
+- bootconfig: Exclude alignment padding from bootconfig max size
+  (bsc#1258210).
+- inet: move reqsk_queue_alloc() to net/ipv4/inet_connection_sock.c
+  (bsc#1258210).
+- tcp: purge Fast Open RST queue when listen() fails (bsc#1258210).
+- tcp: drain the queues of a listen() that fails (bsc#1258210).
+- nvmet: fix one-byte overflow in configfs string show callbacks
+  (bsc#1258210).
+- net: Add sk_clone() (bsc#1258210).
+- net: initialize sk_peer_lock in cloned sockets (bsc#1258210).
+- memcg: flush nr_charged_bytes when the obj stock trylock fails
+  (bsc#1258210).
+- mm/memory: mark unshare copies dirty to fix MADV_FREE data loss
+  (bsc#1258210).
+- mm/madvise: fix MADV_FREE handling for PMD-mapped THPs
+  (bsc#1258210).
+- mm/vmscan: flush deferred writable TLB entries before unlocking
+  the folio (bsc#1258210).
+- mm/migrate: rename PAGE_ migration flags to FOLIO_ (bsc#1258210).
+- mm/migrate: use migrate_info field instead of private
+  (bsc#1258210).
+- mm/migrate: allocate destination folios before locking a batch
+  (bsc#1258210).
+- mm: vmscan: remove folio_test_private() check in pageout()
+  (bsc#1258210).
+- mm: vmscan: simplify the folio refcount check in pageout()
+  (bsc#1258210).
+- mm: vmscan: allow writeout of swapcache folios without anon
+  mappings (bsc#1258210).
+- mm/huge_memory: flush dirty file PMDs before removing rmap
+  (bsc#1258210).
+- mm/migrate_device: fix ksmd oops on a migrated KSM page
+  (bsc#1258210).
+- mm/migrate_device: fix use-after-free of the anon rmap
+  (bsc#1258210).
+- mm: use PFN_PHYS() in phys_mem_access_prot() (bsc#1258210).
+- mm/huge_memory: use NOFS when allocating while splitting folios
+  (bsc#1258210).
+- net: skbuff: limit folio refcount when copying skb frag
+  references (bsc#1258210).
+- mptcp: fix use-after-free of the subflow context on the
+  delegated list (bsc#1258210).
+- fs: reintroduce SB_I_MULTIROOT (bsc#1258210).
+- net: don't leak pidfds through a short SO_PEERPIDFD optlen
+  (bsc#1258210).
+- block: add a BIO_MAX_SIZE constant and use it (bsc#1258210).
+- block: fix discard alignment for non-power-of-two granularities
+  (bsc#1258210).
+- kbuild: move gcc's -Wconstant-logical-operand to W=2
+  (bsc#1258210).
+- kho: don't release incoming bootmem areas when kho_init()
+  fails (bsc#1258210).
+- netfilter: xt_IDLETIMER: restrict to init_net (bsc#1258210).
+- netfilter: conntrack: wait for RCU readers before freeing the
+  hash (bsc#1258210).
+- netfilter: conntrack: skip unconfirmed entries in
+  /proc/net/nf_conntrack (bsc#1258210).
+- netfilter: conntrack: prevent helper extension relocation
+  (bsc#1258210).
+- netfilter: bridge: detach conntrack template on invalid IP
+  frames (bsc#1258210).
+- xfrm: iptfs: make room before copying a continuation in
+  reassembly (bsc#1258210).
+- xfrm: ipcomp: account full fragment pages in truesize
+  (bsc#1258210).
+- xfrm: fix selector matching for IPv6 atomic fragments
+  (bsc#1258210).
+- xfrm: fix IPv6 first-fragment protocol decode (bsc#1258210).
+- xfrm: check inner family via skb_dst for small_ipv6 DF clearing
+  (bsc#1258210).
+- xfrm/compat: pass on the translated length of a socket policy
+  (bsc#1258210).
+- selinux: reject a 65535-byte xfrm context that ctx_len cannot
+  hold (bsc#1258210).
+- scsi: target: iscsi: Run the Time2Retain handler in process
+  context (bsc#1258210).
+- usb: gadget: composite: pass the validated interface index
+  (bsc#1258210).
+- x86/sev: Handle DR7 accesses in the #VC handler after GHCB
+  teardown (bsc#1258210).
+- efistub/x86: Fix the size type of the Apple properties protocol
+  (bsc#1258210).
+- x86/CPU: Fix FPDSS on Hygon (bsc#1258210).
+- x86/entry: Make SafeRET robust also against NMIs (bsc#1258210).
+- workqueue: fix cancel_work_sync() on ordered workqueues
+  (bsc#1258210).
+- virtio: Release the OF node when unregistering the device
+  (bsc#1258210).
+- vsock/bpf: fix zero-length, MSG_OOB and MSG_ERRQUEUE reads
+  (bsc#1258210).
+- vsock/bpf: release sock lock while waiting for data in recvmsg
+  (bsc#1258210).
+- mptcp: clear inet_opt in the child of an IPv6 listener
+  (bsc#1258210).
+- mptcp: do not use a raised snd_wnd for the send window
+  (bsc#1258210).
+- mptcp: don't leak an orphan when the PM closes its last subflow
+  (bsc#1258210).
+- mptcp: don't send a FIN before the pending data on fallback
+  (bsc#1258210).
+- mptcp: drain the queues of a listen() that fails (bsc#1258210).
+- mptcp: fix dummy mapping of overlapping segments (bsc#1258210).
+- mptcp: initialize drop_req in subflow_init_req() (bsc#1258210).
+- mptcp: push pending data after a sendmsg copy fault
+  (bsc#1258210).
+- mptcp: push queued data on subflows falling back at the handshake
+  (bsc#1258210).
+- mptcp: use sk instead of casting msk in check_fully_established()
+  (bsc#1258210).
+- mptcp: push queued data on passive TFO subflows becoming
+  established (bsc#1258210).
+- watchdog: npcm: Enable clock before checking running state in
+  probe (bsc#1258210).
+- watchdog: sbsa: Evaluate MediaTek WS0 workaround after IRQ
+  fallback (bsc#1258210).
+- watchdog: sp805: re-enable the clock in the restart handler
+  (bsc#1258210).
+- parisc: Let RCU watch interrupts taken from idle (bsc#1258210).
+- dt-bindings: watchdog: arm,sp805: reference the PrimeCell
+  binding (bsc#1258210).
+- pmdomain: rockchip: Only put clocks that have been successfully
+  obtained (bsc#1258210).
+- usb: gadget: u_ether: Fix NULL pointer deref in debug logging
+  (bsc#1258210).
+- usb: dwc2: gadget: fix off-by-one in ep_from_windex bounds check
+  (bsc#1258210).
+- usb: gadget: u_ether: Protect dev->gadget access with dev->lock
+  (bsc#1258210).
+- usb: gadget: pch_udc: don't call pch_udc_remove() from the
+  probe error path (bsc#1258210).
+- usb: gadget: f_fs: let the request keep its fence (bsc#1258210).
+- usb: gadget: f_tcm: queue the BOT status requests with GFP_ATOMIC
+  (bsc#1258210).
+- USB: gadget: Fix UAF in gadgetfs_fill_super() (bsc#1258210).
+- usb: cdns3: imx: fix kernel panic on remove due to kfree of
+  static platform_data (bsc#1258210).
+- usb-storage: add usb_stor_bulk_transfer_buf_timeout()
+  (bsc#1258210).
+- usb-storage: ene_ub6250: don't let the card-type probe hang
+  forever (bsc#1258210).
+- usb-storage: onetouch: Fix potential use-after-free on input
+  failure (bsc#1258210).
+- usb-storage: reject too small values in max_sectors_store()
+  (bsc#1258210).
+- usb: dwc2: fix fifo reinit in dwc2_hsotg_core_init_disconnected
+  (bsc#1258210).
+- usb: dwc2: wa for isoc packet tx fifo flush at periodic frame
+  boundary (bsc#1258210).
+- usb: dwc2: wait for the TT clear in endpoint_disable
+  (bsc#1258210).
+- usb: dwc3-am62: shut down refclk on remove (bsc#1258210).
+- usb: dwc3: host: fix props[] overflow when all quirks are
+  enabled (bsc#1258210).
+- usb: gadget: bdc: the resume callback is optional (bsc#1258210).
+- usb: gadget: snps_udc_plat: lock out the interrupt (bsc#1258210).
+- usb: host: ehci-orion: fix the probe without DT (bsc#1258210).
+- usb: host: oxu210hp-hcd: fix oxu_qh_alloc() deadlock
+  (bsc#1258210).
+- usb: isp1760: wait for the TT clear in endpoint_disable
+  (bsc#1258210).
+- usb: renesas_usbhs: link URBs with interrupts disabled
+  (bsc#1258210).
+- usb: typec: anx7411: zero on-stack alt mode descriptors
+  (bsc#1258210).
+- usb: typec: mux: tusb1046: fix oops on accessory modes
+  (bsc#1258210).
+- Revert "USB: cdc-acm: refuse writes after disconnect"
+  (bsc#1258210).
+- ipvlan: unregister upper devices outside pnodes_lock
+  (bsc#1258210).
+- Revert "vhost: split out-of-order used ring batches at every
+  wrap" (bsc#1258210).
+- io_uring/memmap: return bool from io_mem_alloc_compound()
+  (bsc#1258210).
+- io_uring/memmap: fix non-compound alloc fallback with memcg
+  accounting (bsc#1258210).
+- bpf: Fix insn_aux_data leak on verifier err_free_env path
+  (bsc#1258210).
+- blacklist.conf: prepare for 6.18.68
+- Rename to
+  patches.kernel.org/6.18.68-077-ocfs2-unregister-the-JBD2-shrinker-before-jou.patch.
+- commit 7e0b509
+
+-------------------------------------------------------------------
 Sun Dec  6 12:44:00 CET 2026 - rfrohl@suse.com
 
 - ocfs2: unregister the JBD2 shrinker before journal shutdown
