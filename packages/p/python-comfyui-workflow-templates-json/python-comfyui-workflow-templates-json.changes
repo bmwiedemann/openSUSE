@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 15 05:11:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.161 (templates grow 772 to 775):
+  * Adds 3 template JSONs: Pixverse v7 image-to-video,
+    reference-to-video and text-to-video, plus refreshed
+    search indexes
+
+-------------------------------------------------------------------
 Mon Dec 14 21:34:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.160 (templates grow 770 to 772):
