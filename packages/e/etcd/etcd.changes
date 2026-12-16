@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Wed Dec 16 09:56:52 UTC 2026 - Elisei Roca <eroca@suse.com>
+
+- Update to version 3.7.5:
+  * server/etcdserver: fastfail during ensureLeadership
+  * server/storage/backend: fsync database directory after defrag rename
+  * client/pkg/transport: apply timeouts through DialContext
+  * pkg/proxy: add PauseClose and UnpauseClose
+  * tools/etcd-dump-logs: fix nil pointer dereference in -raw mode
+  * server/etcdserver/txn: treat a zero-length range_end as a single key
+  * client/pkg/transport: handle hosts without ports or with schemes in SelfCert
+
+-------------------------------------------------------------------
 Thu Nov 19 07:20:43 UTC 2026 - Elisei Roca <eroca@suse.com>
 
 - Update to version 3.7.4:
