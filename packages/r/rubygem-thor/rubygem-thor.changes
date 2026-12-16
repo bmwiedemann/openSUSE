@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sat Dec 12 13:55:23 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 1.5.0:
+  * Add a tree command
+  * Allow insert_into_file to error when the file is not changed
+  * Support THOR_MERGE values with arguments
+  * Do not let hidden commands make an invocation ambiguous
+  * Fix an encoding error when running a merge tool
+- Drop the obsolete BuildRequires: update-alternatives, the gem
+  macros generate libalternatives configuration
+
+-------------------------------------------------------------------
 Wed Jul 23 09:20:48 UTC 2025 - Aleksei Burlakov <aburlakov@suse.com>
 
 - 1.4.0:
@@ -365,4 +377,3 @@ Fri Jun 11 10:00:01 UTC 2010 - mrueckert@suse.de
 Thu Feb 18 22:24:06 UTC 2010 - prusnak@suse.cz
 
 - created package
-

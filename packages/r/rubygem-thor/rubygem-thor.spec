@@ -16,27 +16,25 @@
 #
 
 
+%define mod_name thor
+%define mod_full_name %{mod_name}-%{version}
 #
 # This file was generated with a gem2rpm.yml and not just plain gem2rpm.
 # All sections marked as MANUAL, license headers, summaries and descriptions
 # can be maintained in that file. Please consult this file before editing any
 # of those fields
 #
-
 Name:           rubygem-thor
-Version:        1.4.0
+Version:        1.5.0
 Release:        0
-%define mod_name thor
-%define mod_full_name %{mod_name}-%{version}
-BuildRequires:  %{ruby >= 2.6.0}
-BuildRequires:  %{rubygem gem2rpm}
-BuildRequires:  ruby-macros >= 5
-BuildRequires:  update-alternatives
+Summary:        Thor is a toolkit for building powerful command-line interfaces
+License:        MIT
 URL:            http://whatisthor.com/
 Source:         https://rubygems.org/gems/%{mod_full_name}.gem
 Source1:        gem2rpm.yml
-Summary:        Thor is a toolkit for building powerful command-line interfaces
-License:        MIT
+BuildRequires:  %{ruby >= 2.6.0}
+BuildRequires:  %{rubygem gem2rpm}
+BuildRequires:  ruby-macros >= 5
 
 %description
 Thor is a toolkit for building powerful command-line interfaces.
