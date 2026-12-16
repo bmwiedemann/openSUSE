@@ -1,4 +1,97 @@
 -------------------------------------------------------------------
+Wed Dec 16 02:36:29 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 0.31.1
+  - 5b0c066 Merge pull request #1759 from smallstep/mariano/release
+  - 6148e67 Update certificate, crypto and changelog
+  - bfeb58c Merge pull request #1758 from
+    smallstep/herman/ca-init-key-type
+  - 478682d Add --kty and --crv to step ca init command
+  - b685c86 Merge pull request #1756 from
+    smallstep/dependabot/go_modules/github.com/ccoveille/go-safecast/v2-2.1.2
+  - fdb6b03 Bump github.com/ccoveille/go-safecast/v2 from 2.1.1 to
+    2.1.2
+  - fa2a3b4 Merge pull request #1755 from
+    smallstep/dependabot/go_modules/go.step.sm/crypto-0.94.0
+  - 04c9796 Bump go.step.sm/crypto from 0.92.1 to 0.94.0
+  - 92bc1de Merge pull request #1757 from
+    smallstep/dependabot/go_modules/golang.org/x/crypto-0.61.0
+  - 022af84 Bump golang.org/x/crypto from 0.59.0 to 0.61.0
+  - 8574a8a Merge pull request #1751 from
+    smallstep/dependabot/go_modules/github.com/ccoveille/go-safecast/v2-2.1.1
+  - 120cb02 Bump github.com/ccoveille/go-safecast/v2 from 2.1.0 to
+    2.1.1
+  - 84b4473 Merge pull request #1745 from
+    smallstep/dependabot/go_modules/github.com/ccoveille/go-safecast/v2-2.1.0
+  - cd092ba Bump github.com/ccoveille/go-safecast/v2 from 2.0.1 to
+    2.1.0
+  - 40c1f2b Merge pull request #1742 from smallstep/mariano/jose
+  - ea2c93f Fail on unknown conditions and remove unnecessary code
+  - d293c49 Add missing ML-DSA txtar tests
+  - 54ada87 Apply batched suggestions from code review
+  - 941a292 Merge pull request #1743 from
+    smallstep/dependabot/github_actions/actions/setup-go-7.1.0
+  - 9dd71bc Bump actions/setup-go from 7.0.0 to 7.1.0
+  - 391c500 Fix linter errors
+  - 981dcb2 Merge branch 'master' into mariano/jose
+  - 3a9f975 Add ML-DSA (AKP) support to step crypto jwk, jws, and
+    jwt
+  - 537c15c Merge pull request #1737 from
+    haukened/security/cve-fixes
+  - d54de98 Merge pull request #1740 from
+    smallstep/dependabot/go_modules/golang.org/x/crypto-0.59.0
+  - f9513ba Bump golang.org/x/crypto from 0.58.0 to 0.59.0
+  - d030af8 Bump github.com/jackc/pgx/v5 to v5.12.0
+  - eed88c7 Merge pull request #1732 from smallstep/mariano/jose
+  - 1f970f1 Fix imports
+  - 83831f9 Format imports using the local prefix
+  - 330cdc6 Use go tool for the development tools
+  - 7ddafe6 Fix regressions from the go-jose v4 migration
+  - 4ad9dc5 Enforce oct key sizes required by go-jose v4
+  - f066b14 Merge pull request #1733 from
+    smallstep/mariano/eab-tidy
+  - 60e8658 Fix govulncheck
+  - f9e720e Fix Key ID column width in ACME EAB output
+  - 2ee0e76 Update crypto and go-jose
+  - 72da9dc Merge pull request #1730 from
+    smallstep/dependabot/go_modules/github.com/fxamacker/cbor/v2-2.10.0
+  - 07a2443 Bump github.com/fxamacker/cbor/v2 from 2.9.6 to 2.10.0
+  - ead849f Merge pull request #1729 from
+    smallstep/dependabot/go_modules/go.step.sm/crypto-0.91.1
+  - 0729b8d Upgrade golang.org/x/net to v0.62.0
+  - e3ace04 Bump go.step.sm/crypto from 0.91.0 to 0.91.1
+  - 1f40f8b Merge pull request #1728 from
+    smallstep/dependabot/go_modules/github.com/go-jose/go-jose/v4-4.1.6
+  - 2772abf Bump github.com/go-jose/go-jose/v4 from 4.1.4 to 4.1.6
+  - 9905b7f Merge pull request #1727 from
+    smallstep/carl/eff-1083-device-enrollment-extension
+  - 71f37a7 Bump certinfo to v1.18.0
+  - 824bfd6 Merge pull request #1726 from
+    smallstep/dependabot/go_modules/github.com/go-chi/chi/v5-5.4.0
+  - e468c35 Bump github.com/go-chi/chi/v5 from 5.2.5 to 5.4.0
+  - 0d3678a Merge pull request #1725 from
+    smallstep/dependabot/go_modules/software.sslmate.com/src/go-pkcs12-0.7.4
+  - b77d3fd Bump software.sslmate.com/src/go-pkcs12 from 0.7.3 to
+    0.7.4
+  - 9c05f5c Merge pull request #1722 from
+    smallstep/dependabot/go_modules/github.com/klauspost/compress-1.18.7
+  - 9fe8ef4 Bump github.com/klauspost/compress from 1.18.0 to
+    1.18.7
+  - bbf69d3 Merge pull request #1720 from
+    smallstep/dependabot/go_modules/github.com/Microsoft/go-winio-0.6.3
+  - 93729df Bump github.com/Microsoft/go-winio from 0.6.2 to 0.6.4
+  - 7f0a75d Merge pull request #1719 from
+    smallstep/dependabot/go_modules/github.com/fxamacker/cbor/v2-2.9.6
+  - d953993 Bump github.com/fxamacker/cbor/v2 from 2.9.4 to 2.9.6
+  - fa12def Merge pull request #1717 from
+    smallstep/dependabot/go_modules/golang.org/x/crypto-0.58.0
+  - 1b3f513 Bump golang.org/x/crypto from 0.57.0 to 0.58.0
+  - 4d900dd Merge pull request #1714 from
+    smallstep/dependabot/go_modules/github.com/slackhq/nebula-1.11.2
+  - 762a374 Bump github.com/slackhq/nebula from 1.11.1 to 1.11.2 
+
+
+-------------------------------------------------------------------
 Fri Sep 25 20:17:49 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - update to 0.31.0
@@ -94,6 +187,13 @@ Fri Sep 25 20:17:49 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
   - 06d4a9f Bump go.step.sm/crypto from 0.82.0 to 0.83.0
   - 075e845 Fix release workflow leaving permanent draft releases
     on GitHub (#1652)
+
+-------------------------------------------------------------------
+Wed Jul  1 13:33:22 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Add 1657.diff
+  Backport https://github.com/smallstep/cli/pull/1657 to help with
+  the password migration process
 
 -------------------------------------------------------------------
 Wed Jun 10 20:58:01 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>

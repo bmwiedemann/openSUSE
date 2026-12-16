@@ -23,7 +23,7 @@
 %define pkg_version %{version}
 
 Name:           step-cli
-Version:        0.31.0
+Version:        0.31.1
 Release:        0
 Summary:        Zero trust swiss army knife for working with X509, OAuth, JWT, OATH OTP, etc
 License:        Apache-2.0
@@ -34,6 +34,7 @@ Source1:        vendor.tar.xz
 Source2:        series
 Patch0:         more-units.patch
 Patch1:         add-missing-targets.patch
+Patch2:         1657.diff
 BuildRequires:  fish
 BuildRequires:  golang-packaging
 BuildRequires:  pkgconfig
