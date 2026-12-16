@@ -1,0 +1,39 @@
+-------------------------------------------------------------------
+Tue Dec  8 09:58:44 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Update to 2.8.10:
+  * Fix loading of SSL private keys (regression in 2.8.9)
+  * Adhere more strictly to the Prometheus format in metrics
+  * Close connections on WSGI mid-stream errors
+  * Release the receive branch on ASGI websocket early closure
+  * Add a 500 ms accept delay on EMFILE/ENFILE
+  * Keep newlines in WSGI input readlines
+  * Fix the headers of websocket upgrade data
+  * Avoid panics in the RSGI HTTP protocol iterator
+  * Close the shared socket on shutdown
+  * Always drop the incoming body in the ASGI, RSGI and WSGI
+    protocols
+  * Drop the ASGI response stream on mid-stream errors
+  * Fix the RSGI default status code on websocket close
+  * Close the event loop of threaded workers on shutdown
+  * Keep the worker kill budget from shrinking twice
+  * Fix IPv6 addresses in the server and WSGI access logs
+  * Fix the query string encoding in the ASGI access log
+  * Avoid raising errors in ASGI websocket send
+  * Update PyO3 to 0.30 and other dependencies
+- Run the HTTPS websocket scope tests again: 2.8.10 ships renewed
+  test certificates
+
+-------------------------------------------------------------------
+Thu Dec  3 12:07:37 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Build the extras subpackages as noarch: they carry no files
+  (rpmlint no-binary)
+
+-------------------------------------------------------------------
+Wed Dec  2 17:58:45 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Initial package of granian 2.8.3, a Rust HTTP server for Python
+  applications, built with the jemalloc allocator as upstream's
+  Linux wheels; extras dotenv, pname, reload and uvloop as
+  subpackages
