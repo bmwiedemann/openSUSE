@@ -20,7 +20,7 @@
 %define sover   25
 %define libname lib%{name}%{sover}
 Name:           proj
-Version:        9.9.0
+Version:        9.9.1
 Release:        0
 Summary:        Cartographic projection software
 License:        MIT
@@ -31,13 +31,13 @@ Source1:        https://download.osgeo.org/proj/%{name}-data-%{data_version}.tar
 BuildRequires:  cmake >= 3.22.1
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig >= 0.9.0
+BuildRequires:  python3-PyYAML
 BuildRequires:  sqlite3
 BuildRequires:  pkgconfig(gtest)
 BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  pkgconfig(libtiff-4)
 BuildRequires:  pkgconfig(nlohmann_json)
 BuildRequires:  pkgconfig(sqlite3) >= 3.11
-BuildRequires:  python3-PyYAML
 Provides:       libproj = %{version}
 
 %description

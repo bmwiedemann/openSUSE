@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Tue Dec 15 18:32:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 9.9.1:
+  * Database: update to EPSG v13.108
+  * Harden grid and network handling: reject truncated network
+    range responses, fix integer overflows in NTv1/NTv2 sizing
+    and an off-by-one heap write in GTiffGrid metadata parsing
+  * Fix inverse Helmert TOWGS84 values, krovak inverse with
+    differing false easting/northing, ortho inverse initial
+    guess and tmerc spherical precision near the equator
+  * Fix axis handling: residual axisswap for Geographic3D to
+    VerticalCRS pipelines, polar axis labels, EngineeringCRS
+    order and derived projected CRS
+  * Fix PROJJSON inverse export, WKT1_ESRI spherical Lambert
+    mapping, compound-CRS epoch handling and datum-ensemble
+    preservation
+  * CMake: fix target_compile_features issue
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+- Spec cleanup: reorder BuildRequires per spec-cleaner, no
+  functional change
+
+-------------------------------------------------------------------
 Thu Oct 15 08:08:09 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Run the full upstream test suite in %check:
@@ -1395,4 +1418,3 @@ Thu Nov 17 00:00:00 UTC 2005 - Markus Neteler 4.4.9
 Fri Aug  5 00:00:00 UTC 2005 - Otto Dassau 4.4.9
 
 - Applied for Mandrake 10.1 RPM
-

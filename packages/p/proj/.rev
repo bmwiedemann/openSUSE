@@ -554,4 +554,12 @@ This package is included in Debian.
     <comment>Forward Application:Geo/proj full test suite + man symlinks (SR 1384968); branch green.</comment>
     <requestid>1385007</requestid>
   </revision>
+  <revision rev="59" vrev="1">
+    <srcmd5>b7c0b21cfa02ed01add2c3a651f0d34a</srcmd5>
+    <version>9.9.1</version>
+    <time>1797435741</time>
+    <user>anag_factory</user>
+    <comment>Update proj to 9.9.1: EPSG v13.108 database, grid and network hardening, CRS fixes.</comment>
+    <requestid>1406328</requestid>
+  </revision>
 </revisionlist>
