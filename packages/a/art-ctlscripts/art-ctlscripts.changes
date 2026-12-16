@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:17:55 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to version 1.4:
+  * added OpenDRT display transform, in a simple and a full version
+  * added "The One" tone mapper with contrast slider and individual
+    RGB curves
+  * added saturation/vibrance and log conversion scripts
+  * odt: added Blender-AgX mode, brightness control and black point
+    slider; use OkLab for hue/sat tweaks in neutral mode
+  * ported OkLab-based scripts to JzCzHz
+  * added guides to some of the scripts and pipettes for curves
+  * tone curve: added two presets
+  * softlight: improved implementation and fixed possible NaNs;
+    artlib: explicitly protect against NaN in clamp()
+  * never use a LUT for exposure compensation
+  * updated translations
+
+-------------------------------------------------------------------
 Fri Oct 17 07:43:52 UTC 2025 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to version 1.2:
