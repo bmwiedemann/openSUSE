@@ -1,4 +1,172 @@
 -------------------------------------------------------------------
+Tue Dec 15 13:54:14 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.8.1:
+  ktop v0.8.1 adds hardware accelerator and Kubernetes Dynamic
+  Resource Allocation (resource.k8s.io/v1) observability across
+  both the interactive terminal UI and non-interactive (--noui)
+  JSON/JSONL telemetry. The new [6] Devices tab pairs cluster
+  extended device resources (nvidia.com/gpu, amd.com/gpu,
+  google.com/tpu, habana.ai/gaudi,
+  deviceclass.resource.kubernetes.io/*) with live DRA
+  ResourceSlice, ResourceClaim, and DeviceClass inventory, falling
+  back gracefully on CPU-only clusters or when DRA APIs are
+  restricted via kube-state-metrics kube_pod_resourceclaim_info.
+  * Accelerators & DRA Backend (views/model, k8s)
+    - Normalized Accelerator and DRA Models (views/model/devices_model.go)
+      - Problem / Context: Core NodeModel and PodModel types
+        tracked CPU, memory, network, and disk resources, leaving
+        extended hardware accelerators and DRA resource.k8s.io/v1
+        objects unmodeled.
+      - Implementation Details: Added DevicePoolModel,
+        DeviceConsumerModel, DeviceClassModel, DevicesSummary, and
+        DevicesSnapshot along with IsExtendedDeviceResource(name
+        corev1.ResourceName), ExtractPodExtendedResources(pod
+        *corev1.Pod), NewDeviceClassModel(dc
+        *resourcev1.DeviceClass), ComputeDevicesSummary(...),
+        SortDevicePoolModelsBy(...),
+        SortDeviceConsumerModelsBy(...), and FormatAge(...).
+      - Behavioral Impact: Extended resource accounting handles
+        regular containers, restartable sidecars, standard init
+        container max-over-containers semantics, and pod-level
+        resources (pod.Spec.Resources) while excluding built-in
+        Kubernetes prefixes and hugepages.
+    - Optional DRA v1 Discovery, Informers & Controller
+      (k8s/client.go, k8s/client_controller.go,
+      k8s/devices_controller.go)
+      - Problem / Context: Clusters running older Kubernetes
+        versions or restricted RBAC configurations do not expose
+        resource.k8s.io/v1 (resourceslices, resourceclaims,
+        deviceclasses), so unconditionally starting DRA informers
+        would fail cache synchronization or log continuous watch
+        errors.
+      - Implementation Details:
+        - Added (*Client).HasResourceV1API() in k8s/client.go to
+          check cluster discovery once (treating missing discovery
+          in unit fixtures as fall-through).
+        - Updated (*Controller).initInformers and canListResource
+          in k8s/client_controller.go with meta.IsNoMatchError
+          checks, concurrent gated probes for ResourceSlices,
+          ResourceClaims, and DeviceClasses, atomic draAvailable
+          tracking, and (*Controller).SetDevicesRefreshFunc(fn
+          RefreshDevicesFunc).
+        - Implemented (*Controller).GetDevicesSnapshot(ctx
+          context.Context) (model.DevicesSnapshot, error) in
+          k8s/devices_controller.go, correlating node extended
+          pools, highest-generation DRA ResourceSlice pools per
+          (Driver, Pool.Name), ResourceClaim state and NetworkData
+          endpoints, and namespace-scoped kube-state-metrics
+          kube_pod_resourceclaim_info fallback entries
+          (DeviceSourceKSM).
+        - Behavioral Impact: On clusters without DRA APIs or RBAC
+          access, core startup continues unblocked while extended
+          node accelerators, requesting Pods, and KSM claim
+          telemetry remain visible.
+  * Snapshots & Non-Interactive Telemetry (internal/snapshot,
+    collector)
+    - Snapshot Schema, Builder & Headless Aggregation
+      (internal/snapshot/, collector/)
+      - Problem / Context: Headless automation (--noui) needed
+        structured JSON and streaming JSONL access to accelerator
+        utilization, DRA slice generations, device taints, and
+        claim binding states.
+      - Implementation Details:
+        - Added Snapshot.Devices *DevicesData
+          (json:"devices,omitempty"), pure JSON structs
+          (DevicesData, DevicesSummaryData, DevicePoolData,
+          DeviceConsumerData, DeviceClassData), and deep Clone()
+          slice copying in internal/snapshot/snapshot.go.
+        - Added BuildInput.Devices and devicesDataFromModel(...) in
+          internal/snapshot/builder.go.
+        - Wired ctrl.GetDevicesSnapshot(ctx) in
+          collector/k8s_provider.go and Aggregate.Devices in
+          collector/collector.go.
+      - API / JSON Output:
+
+          "devices": {
+            "summary": {
+              "accelerators_allocated": 2,
+              "accelerators_total": 4,
+              "extended_allocated": 2,
+              "extended_total": 4,
+              "dra_slices": 1,
+              "dra_devices_total": 2,
+              "dra_devices_allocated": 1,
+              "tainted_devices": 0,
+              "claims_bound": 1,
+              "claims_pending": 0,
+              "claims_total": 1,
+              "accelerator_pods": 1,
+              "device_classes": 1,
+              "dra_available": true
+            },
+            "pools": [],
+            "consumers": [],
+            "device_classes": []
+          }
+
+      - Behavioral Impact: --noui single-shot -o json, windowed -d
+        ... -o json (samples), and -o jsonl streams emit the
+        devices section whenever device snapshots are collected.
+  * [6] Devices TUI Tab & CLI Configuration (views/devices, ui,
+    application, config, cmd)
+    - [6] Devices Workspace View (views/devices/summary.go,
+      views/devices/page.go)
+      - Problem / Context: Operators needed an interactive
+        workspace to track GPU/TPU capacity, tainted DRA slices,
+        and claim bindings alongside node and pod drill-downs
+        without visual clutter on CPU-only clusters.
+      - Implementation Details:
+        - Added summaryPanel (views/devices/summary.go) rendering
+          cluster accelerator totals, DRA availability and slice
+          count, claim bound/pending counts, accelerator pods,
+          tainted device warnings, and DeviceClasses.
+        - Added views/devices/page.go with equal 1:1 split tables
+          for Device Pools & Slices (NODE, SOURCE, RESOURCE /
+          DRIVER, POOL, ALLOC/TOTAL, TAINTS, STATUS, AGE) and
+          Claims & Accelerator Pods (NS, TYPE, NAME, CLASS /
+          RESOURCE, POD, NODE, DEVICES, STATUS, AGE).
+        - Implemented header-only empty state panels
+          (table.GetRowCount() == 1) with wrapped status messages
+          when no extended devices, DRA slices, or matching filter
+          rows exist.
+        - Wired key controls: '6' tab switch, Tab section cycling,
+          / row filtering, header / namespace filtering on
+          consumers, [x] full-height table expand, column sort
+          hotkeys, v modal YAML inspection (ui.NewYAMLModal), y
+          YAML/name clipboard copy, and Enter Pod Detail navigation
+          (NavigateToPodDetail) or YAML fallback.
+      - Shared UI, CLI & Config Wiring (ui/, application/,
+        config/config.go, cmd/ktop.go):
+        - Added ui.Icons.Lightning, ui.Icons.Plug,
+          ui.DevicesContext, help-modal table detection for
+          "devices"/"claims", application.PageDevices,
+          ValidPages["devices"], and --page=devices /
+          ui.default_page: devices support.
+  * Documentation, Architecture Diagrams & Visuals (README.md,
+    docs/)
+    - Six-Tab Docs & Visuals: Updated README.md,
+      docs/overrides/home.html, docs/guide.md, docs/cli.md,
+      docs/noui.md, docs/metrics-server.md, and docs/prometheus.md
+      for [6] Devices, --page=devices, optional DRA v1 RBAC rules,
+      and .devices jq queries.
+    - Diagrams & Capture: Updated
+      docs/images/arch-navigation-map.svg,
+      docs/images/arch-metrics-server.svg, and
+      docs/images/arch-prometheus-pipeline.svg, and added
+      docs/images/ktop-devices.png.
+  * Upgrade & Compatibility Notes
+    - Backward Compatibility: Compatible with existing CLI flags,
+      kubectl ktop invocation, ~/.ktop/config.yaml, and --noui
+      JSON/JSONL consumers (devices is additive).
+    - Permissions & Graceful Fallback: Clusters without
+      resource.k8s.io/v1 (or without get/list/watch RBAC on
+      resourceslices, resourceclaims, deviceclasses) require no
+      changes to existing roles; [6] Devices surfaces extended node
+      accelerators, requesting pods, and optional KSM claims
+      automatically.
+
+-------------------------------------------------------------------
 Thu Dec 03 05:45:35 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.8.0:
