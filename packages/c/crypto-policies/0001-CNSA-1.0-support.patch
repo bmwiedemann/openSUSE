@@ -1,14 +1,13 @@
-From 59535076e2db9b105fc9e89f423fec8da20c4f3c Mon Sep 17 00:00:00 2001
-From: Marcus Meissner <marcus@jet.franken.de>
-Date: Thu, 3 Sep 2026 10:45:43 +0200
+From 44fa42098a9cbdc63b2012bb707084dde23642cf Mon Sep 17 00:00:00 2001
+From: Marcus Meissner <meissner@suse.de>
+Date: Fri, 4 Dec 2026 14:49:45 +0000
 Subject: [PATCH] CNSA 1.0 support
 
-Not AI authored.
 ---
- crypto-policies.7.txt                    |  23 +++++
- policies/CNSA-1.0.pol                    | 103 +++++++++++++++++++++++
- tests/outputs/CNSA-1.0-bind.txt          |  17 ++++
- tests/outputs/CNSA-1.0-gnutls.txt        |  44 ++++++++++
+ crypto-policies.7.txt                    |  22 +++++
+ policies/CNSA-1.0.pol                    | 107 +++++++++++++++++++++++
+ tests/outputs/CNSA-1.0-bind.txt          |  12 +++
+ tests/outputs/CNSA-1.0-gnutls.txt        |  40 +++++++++
  tests/outputs/CNSA-1.0-java.txt          |   4 +
  tests/outputs/CNSA-1.0-krb5.txt          |   3 +
  tests/outputs/CNSA-1.0-libreswan.txt     |   4 +
@@ -18,9 +17,9 @@ Not AI authored.
  tests/outputs/CNSA-1.0-opensshserver.txt |   8 ++
  tests/outputs/CNSA-1.0-openssl_fips.txt  |   4 +
  tests/outputs/CNSA-1.0-opensslcnf.txt    |  17 ++++
- tests/outputs/CNSA-1.0-rpm-sequoia.txt   |  76 +++++++++++++++++
- tests/outputs/CNSA-1.0-sequoia.txt       |  76 +++++++++++++++++
- 15 files changed, 398 insertions(+)
+ tests/outputs/CNSA-1.0-rpm-sequoia.txt   |  76 ++++++++++++++++
+ tests/outputs/CNSA-1.0-sequoia.txt       |  76 ++++++++++++++++
+ 15 files changed, 392 insertions(+)
  create mode 100644 policies/CNSA-1.0.pol
  create mode 100644 tests/outputs/CNSA-1.0-bind.txt
  create mode 100644 tests/outputs/CNSA-1.0-gnutls.txt
@@ -37,10 +36,10 @@ Not AI authored.
  create mode 100644 tests/outputs/CNSA-1.0-sequoia.txt
 
 diff --git a/crypto-policies.7.txt b/crypto-policies.7.txt
-index 1022a15..342d15e 100644
+index 1022a15..7204a5b 100644
 --- a/crypto-policies.7.txt
 +++ b/crypto-policies.7.txt
-@@ -211,6 +211,29 @@ PROVIDED POLICIES
+@@ -211,6 +211,28 @@ PROVIDED POLICIES
    * *RSA* params size: >= 2048
    * *TLS* protocols: *TLS* >= 1.2, *DTLS* >= 1.2
  
@@ -49,33 +48,32 @@ index 1022a15..342d15e 100644
 +  This policy is designed for protecting National Security Systems information
 +  up to the TOP SECRET level. It provides a strict, high-security baseline
 +  suitable for government and defense applications.
-+  This policy provides at least 128-bit security and is more restrictive than
-+  *FIPS*.
 +
 +  Note: CNSA 2.0 with post-quantum algorithms is the recommended successor,
 +  but CNSA 1.0 remains valid during the transition period through 2030.
 +
-+  * MACs: *HMAC* with *SHA-384* (prefered) or *SHA-512*, AEAD
-+  * Curves: P-384 and P-521 only (no Bernstein curves, no hybrid PQC)
-+  * Signature algorithms: *ECDSA* with P-384+ and *SHA-384* (prefered) or *SHA-512*,
++  * MACs: *HMAC* with *SHA-384* (preferred) or *SHA-512*, AEAD
++  * Curves: P-384 only (no Bernstein curves, no hybrid PQC)
++  * Signature algorithms: *ECDSA* with P-384+ and *SHA-384* (only)
 +    *RSA* >= 3072-bit with *SHA-384* or better (no *DSA*, no *EdDSA*, no ML-DSA)
 +  * *TLS* Ciphers: *AES-256-GCM* only
-+  * non-TLS Ciphers: *AES-256* (*GCM*, *CTR*, *CCM*)
++  * non-TLS Ciphers: *AES-256-GCM* only
 +  * key exchange: *ECDHE* with P-384+, *DHE* >= 3072-bit, *RSA* 3072-bit or 4096-bit
 +  * *DH* params size: >= 3072-bit
 +  * *RSA* params size: >= 3072-bit
 +  * *TLS* protocols: *TLS* >= 1.2, *DTLS* >= 1.2
 +  * *Kerberos*: allowing legacy ciphers, as otherwise no kerberos cipher would be available
++  * *DNSSEC*: allowing RSA 2048 bit keys, SHA1 and SHA-256, as otherwise DNSSEC will not work.
 +
  *EMPTY*::
    All cryptographic algorithms are disabled (used for debugging only, do not
    use).
 diff --git a/policies/CNSA-1.0.pol b/policies/CNSA-1.0.pol
 new file mode 100644
-index 0000000..f8975c4
+index 0000000..1c21b83
 --- /dev/null
 +++ b/policies/CNSA-1.0.pol
-@@ -0,0 +1,103 @@
+@@ -0,0 +1,107 @@
 +# CNSA 1.0 profile
 +#
 +# Primary Sources:
@@ -137,7 +135,6 @@ index 0000000..f8975c4
 +# TLS protocols: TLS >= 1.2, DTLS >= 1.2
 +
 +mac = AEAD HMAC-SHA2-384 HMAC-SHA2-512
-+mac@Kerberos = HMAC-SHA2-384 AEAD HMAC-SHA2-512
 +mac@SSH = HMAC-SHA2-384
 +
 +group = SECP384R1 FFDHE-3072 FFDHE-4096
@@ -145,13 +142,12 @@ index 0000000..f8975c4
 +hash = SHA2-384 SHA2-512
 +
 +sign = ECDSA-SHA2-384 \
-+       ECDSA-SHA2-512 \
 +       RSA-PSS-SHA2-384 \
 +       RSA-PSS-SHA2-512 \
 +       RSA-PSS-RSAE-SHA2-384 \
 +       RSA-PSS-RSAE-SHA2-512 \
 +       RSA-SHA2-384 \
-+       RSA-SHA2-512 \
++       RSA-SHA2-512
 +
 +cipher = AES-256-GCM
 +
@@ -165,13 +161,19 @@ index 0000000..f8975c4
 +protocol@TLS = TLS1.3 TLS1.2 DTLS1.2
 +protocol@IKE = IKEv2
 +
-+# not really CNSA 1.0 compliant, but otherwis krb5 has no encryption type left
++# not really CNSA 1.0 compliant, but otherwise krb5 has no encryption type left
 +cipher@Kerberos = AES-256-CBC
 +
 +# Parameter sizes
 +min_dh_size = 3072
 +min_dsa_size = 3072
 +min_rsa_size = 3072
++
++# The current DNS root key is 2048bit RSA, SHA256 signature
++# also DNSSec still has SHA1 in its hierarchy.
++min_rsa_size@DNSSec = 2048
++sign@DNSsec = RSA-SHA1+ ECDSA-SHA1+ RSA-SHA2-256+
++hash@DNSSec = SHA2-256+ SHA1+
 +
 +# GnuTLS only for now
 +sha1_in_certs = 0
@@ -181,33 +183,28 @@ index 0000000..f8975c4
 +etm@SSH = DISABLE_ETM
 diff --git a/tests/outputs/CNSA-1.0-bind.txt b/tests/outputs/CNSA-1.0-bind.txt
 new file mode 100644
-index 0000000..b470906
+index 0000000..00f205d
 --- /dev/null
 +++ b/tests/outputs/CNSA-1.0-bind.txt
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,12 @@
 +disable-algorithms "." {
 +RSAMD5;
-+RSASHA1;
-+NSEC3RSASHA1;
 +DSA;
 +NSEC3DSA;
-+RSASHA256;
 +ECDSAP256SHA256;
 +ED25519;
 +ED448;
 +ECCGOST;
 +};
 +disable-ds-digests "." {
-+SHA-256;
-+SHA-1;
 +GOST;
 +};
 diff --git a/tests/outputs/CNSA-1.0-gnutls.txt b/tests/outputs/CNSA-1.0-gnutls.txt
 new file mode 100644
-index 0000000..d159a86
+index 0000000..88c84be
 --- /dev/null
 +++ b/tests/outputs/CNSA-1.0-gnutls.txt
-@@ -0,0 +1,44 @@
+@@ -0,0 +1,40 @@
 +[global]
 +override-mode = allowlist
 +
@@ -221,8 +218,6 @@ index 0000000..d159a86
 +tls-enabled-group = GROUP-FFDHE4096
 +secure-sig = ECDSA-SHA384
 +secure-sig = ECDSA-SECP384R1-SHA384
-+secure-sig = ECDSA-SHA512
-+secure-sig = ECDSA-SECP521R1-SHA512
 +secure-sig = RSA-PSS-SHA384
 +secure-sig = RSA-PSS-SHA512
 +secure-sig = RSA-PSS-RSAE-SHA384
@@ -231,8 +226,6 @@ index 0000000..d159a86
 +secure-sig = RSA-SHA512
 +secure-sig-for-cert = ECDSA-SHA384
 +secure-sig-for-cert = ECDSA-SECP384R1-SHA384
-+secure-sig-for-cert = ECDSA-SHA512
-+secure-sig-for-cert = ECDSA-SECP521R1-SHA512
 +secure-sig-for-cert = RSA-PSS-SHA384
 +secure-sig-for-cert = RSA-PSS-SHA512
 +secure-sig-for-cert = RSA-PSS-RSAE-SHA384
@@ -254,12 +247,12 @@ index 0000000..d159a86
 +SYSTEM=NONE
 diff --git a/tests/outputs/CNSA-1.0-java.txt b/tests/outputs/CNSA-1.0-java.txt
 new file mode 100644
-index 0000000..fe10acf
+index 0000000..987783c
 --- /dev/null
 +++ b/tests/outputs/CNSA-1.0-java.txt
 @@ -0,0 +1,4 @@
-+jdk.certpath.disabledAlgorithms=MD2, MD5withDSA, MD5withECDSA, RIPEMD160withRSA, RIPEMD160withECDSA, RIPEMD160withRSAandMGF1, MD5withRSA, SHA1withRSA, SHA1withDSA, SHA1withECDSA, SHA224withRSA, SHA224withDSA, SHA224withECDSA, SHA256withRSA, SHA256withDSA, SHA256withECDSA, SHA384withDSA, SHA512withDSA, Ed25519, Ed448, SHA1withRSAandMGF1, SHA224withRSAandMGF1, SHA256withRSAandMGF1, RSA keySize < 3072, DSA keySize < 3072, DH keySize < 3072, EC keySize < 256, SHA256, SHA3-256, SHA3-384, SHA3-512, SHA224, SHA1, MD5
-+jdk.tls.disabledAlgorithms=MD2, MD5withDSA, MD5withECDSA, RIPEMD160withRSA, RIPEMD160withECDSA, RIPEMD160withRSAandMGF1, MD5withRSA, SHA1withRSA, SHA1withDSA, SHA1withECDSA, SHA224withRSA, SHA224withDSA, SHA224withECDSA, SHA256withRSA, SHA256withDSA, SHA256withECDSA, SHA384withDSA, SHA512withDSA, Ed25519, Ed448, SHA1withRSAandMGF1, SHA224withRSAandMGF1, SHA256withRSAandMGF1, RSA keySize < 3072, DSA keySize < 3072, DH keySize < 3072, EC keySize < 256, include jdk.disabled.namedCurves, TLSv1.1, TLSv1, SSLv3, SSLv2, DTLSv1.0, DHE_DSS, RSA_EXPORT, DHE_DSS_EXPORT, DHE_RSA_EXPORT, DH_DSS_EXPORT, DH_RSA_EXPORT, DH_anon, ECDH_anon, DH_RSA, DH_DSS, ECDH, AES_256_CCM, AES_128_GCM, AES_128_CCM, CHACHA20_POLY1305, AES_256_CBC, AES_128_CBC, 3DES_EDE_CBC, DES_CBC, RC4_40, RC4_128, DES40_CBC, RC2, anon, NULL, HmacSHA1, HmacSHA256, HmacMD5
++jdk.certpath.disabledAlgorithms=MD2, MD5withDSA, MD5withECDSA, RIPEMD160withRSA, RIPEMD160withECDSA, RIPEMD160withRSAandMGF1, MD5withRSA, SHA1withRSA, SHA1withDSA, SHA1withECDSA, SHA224withRSA, SHA224withDSA, SHA224withECDSA, SHA256withRSA, SHA256withDSA, SHA256withECDSA, SHA384withDSA, SHA512withDSA, SHA512withECDSA, Ed25519, Ed448, SHA1withRSAandMGF1, SHA224withRSAandMGF1, SHA256withRSAandMGF1, RSA keySize < 3072, DSA keySize < 3072, DH keySize < 3072, EC keySize < 256, SHA256, SHA3-256, SHA3-384, SHA3-512, SHA224, SHA1, MD5
++jdk.tls.disabledAlgorithms=MD2, MD5withDSA, MD5withECDSA, RIPEMD160withRSA, RIPEMD160withECDSA, RIPEMD160withRSAandMGF1, MD5withRSA, SHA1withRSA, SHA1withDSA, SHA1withECDSA, SHA224withRSA, SHA224withDSA, SHA224withECDSA, SHA256withRSA, SHA256withDSA, SHA256withECDSA, SHA384withDSA, SHA512withDSA, SHA512withECDSA, Ed25519, Ed448, SHA1withRSAandMGF1, SHA224withRSAandMGF1, SHA256withRSAandMGF1, RSA keySize < 3072, DSA keySize < 3072, DH keySize < 3072, EC keySize < 256, include jdk.disabled.namedCurves, TLSv1.1, TLSv1, SSLv3, SSLv2, DTLSv1.0, DHE_DSS, RSA_EXPORT, DHE_DSS_EXPORT, DHE_RSA_EXPORT, DH_DSS_EXPORT, DH_RSA_EXPORT, DH_anon, ECDH_anon, DH_RSA, DH_DSS, ECDH, AES_256_CCM, AES_128_GCM, AES_128_CCM, CHACHA20_POLY1305, AES_256_CBC, AES_128_CBC, 3DES_EDE_CBC, DES_CBC, RC4_40, RC4_128, DES40_CBC, RC2, anon, NULL, HmacSHA1, HmacSHA256, HmacMD5
 +jdk.disabled.namedCurves=x25519, secp256r1, secp521r1, x448, ffdhe2048, ffdhe6144, ffdhe8192, brainpoolP256r1, brainpoolP384r1, brainpoolP512r1, secp112r1, secp112r2, secp128r1, secp128r2, secp160k1, secp160r1, secp160r2, secp192k1, secp192r1, secp224k1, secp224r1, secp256k1, sect113r1, sect113r2, sect131r1, sect131r2, sect163k1, sect163r1, sect163r2, sect193r1, sect193r2, sect233k1, sect233r1, sect239k1, sect283k1, sect283r1, sect409k1, sect409r1, sect571k1, sect571r1, X9.62 c2tnb191v1, X9.62 c2tnb191v2, X9.62 c2tnb191v3, X9.62 c2tnb239v1, X9.62 c2tnb239v2, X9.62 c2tnb239v3, X9.62 c2tnb359v1, X9.62 c2tnb431r1, X9.62 prime192v2, X9.62 prime192v3, X9.62 prime239v1, X9.62 prime239v2, X9.62 prime239v3, brainpoolP320r1
 +jdk.tls.legacyAlgorithms=
 diff --git a/tests/outputs/CNSA-1.0-krb5.txt b/tests/outputs/CNSA-1.0-krb5.txt
@@ -273,24 +266,24 @@ index 0000000..0e21b29
 +pkinit_dh_min_bits=4096
 diff --git a/tests/outputs/CNSA-1.0-libreswan.txt b/tests/outputs/CNSA-1.0-libreswan.txt
 new file mode 100644
-index 0000000..b3a283f
+index 0000000..c7b2d8c
 --- /dev/null
 +++ b/tests/outputs/CNSA-1.0-libreswan.txt
 @@ -0,0 +1,4 @@
 +conn %default
 +	ike=aes_gcm256-sha2_512-dh20+dh15+dh16
 +	esp=aes_gcm256
-+	authby=ecdsa-sha2_384,ecdsa-sha2_512,rsa-sha2_384,rsa-sha2_512
++	authby=ecdsa-sha2_384,rsa-sha2_384,rsa-sha2_512
 diff --git a/tests/outputs/CNSA-1.0-libssh.txt b/tests/outputs/CNSA-1.0-libssh.txt
 new file mode 100644
-index 0000000..60545a4
+index 0000000..7f69e63
 --- /dev/null
 +++ b/tests/outputs/CNSA-1.0-libssh.txt
 @@ -0,0 +1,4 @@
 +Ciphers aes256-gcm@openssh.com
 +KexAlgorithms ecdh-sha2-nistp384,diffie-hellman-group16-sha512
-+HostKeyAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
-+PubkeyAcceptedKeyTypes ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
++HostKeyAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
++PubkeyAcceptedKeyTypes ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
 diff --git a/tests/outputs/CNSA-1.0-nss.txt b/tests/outputs/CNSA-1.0-nss.txt
 new file mode 100644
 index 0000000..fd4c487
@@ -307,30 +300,30 @@ index 0000000..fd4c487
 +config="disallow=ALL allow=HMAC-SHA384:HMAC-SHA512:SECP384R1:aes256-gcm:SHA384:SHA512:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:ECDSA:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=3072:DSA-MIN=3072:RSA-MIN=3072"
 diff --git a/tests/outputs/CNSA-1.0-openssh.txt b/tests/outputs/CNSA-1.0-openssh.txt
 new file mode 100644
-index 0000000..cca2fe9
+index 0000000..45680aa
 --- /dev/null
 +++ b/tests/outputs/CNSA-1.0-openssh.txt
 @@ -0,0 +1,7 @@
 +Ciphers aes256-gcm@openssh.com
 +GSSAPIKexAlgorithms gss-group16-sha512-
 +KexAlgorithms ecdh-sha2-nistp384,diffie-hellman-group16-sha512
-+PubkeyAcceptedAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
-+HostbasedAcceptedAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
-+CASignatureAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512
++PubkeyAcceptedAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
++HostbasedAcceptedAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
++CASignatureAlgorithms ecdsa-sha2-nistp384,rsa-sha2-512
 +RequiredRSASize 3072
 diff --git a/tests/outputs/CNSA-1.0-opensshserver.txt b/tests/outputs/CNSA-1.0-opensshserver.txt
 new file mode 100644
-index 0000000..6471d3e
+index 0000000..b968fc5
 --- /dev/null
 +++ b/tests/outputs/CNSA-1.0-opensshserver.txt
 @@ -0,0 +1,8 @@
 +Ciphers aes256-gcm@openssh.com
 +GSSAPIKexAlgorithms gss-group16-sha512-
 +KexAlgorithms ecdh-sha2-nistp384,diffie-hellman-group16-sha512
-+HostKeyAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
-+PubkeyAcceptedAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
-+HostbasedAcceptedAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
-+CASignatureAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512
++HostKeyAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
++PubkeyAcceptedAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
++HostbasedAcceptedAlgorithms ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com,rsa-sha2-512,rsa-sha2-512-cert-v01@openssh.com
++CASignatureAlgorithms ecdsa-sha2-nistp384,rsa-sha2-512
 +RequiredRSASize 3072
 diff --git a/tests/outputs/CNSA-1.0-openssl_fips.txt b/tests/outputs/CNSA-1.0-openssl_fips.txt
 new file mode 100644
@@ -344,7 +337,7 @@ index 0000000..c69d6e1
 +activate = 1
 diff --git a/tests/outputs/CNSA-1.0-opensslcnf.txt b/tests/outputs/CNSA-1.0-opensslcnf.txt
 new file mode 100644
-index 0000000..c959573
+index 0000000..9a7e3cf
 --- /dev/null
 +++ b/tests/outputs/CNSA-1.0-opensslcnf.txt
 @@ -0,0 +1,17 @@
@@ -354,7 +347,7 @@ index 0000000..c959573
 +TLS.MaxProtocol = TLSv1.3
 +DTLS.MinProtocol = DTLSv1.2
 +DTLS.MaxProtocol = DTLSv1.2
-+SignatureAlgorithms = ?ECDSA+SHA384:?ECDSA+SHA512:?rsa_pss_pss_sha384:?rsa_pss_pss_sha512:?rsa_pss_rsae_sha384:?rsa_pss_rsae_sha512:?RSA+SHA384:?RSA+SHA512
++SignatureAlgorithms = ?ECDSA+SHA384:?rsa_pss_pss_sha384:?rsa_pss_pss_sha512:?rsa_pss_rsae_sha384:?rsa_pss_rsae_sha512:?RSA+SHA384:?RSA+SHA512
 +Groups = *?secp384r1:?ffdhe3072:?ffdhe4096
 +
 +[req]
@@ -530,5 +523,5 @@ index 0000000..8e7e940
 +ocb = "never"
 +gcm = "always"
 -- 
-2.56.0
+2.51.0
 
