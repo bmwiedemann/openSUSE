@@ -50,6 +50,8 @@ Patch1:         support-click-8.5.0.patch
 Patch2:         support-pytest-9.1.patch
 # PATCH-FIX-UPSTREAM CVE-2026-142228-unbounded-decompression.patch bsc#1293117 gh#encode/httpx#3889
 Patch3:         CVE-2026-142228-unbounded-decompression.patch
+# PATCH-FIX-UPSTREAM CVE-2026-142228-zstd-bounded-decompression.patch bsc#1295061 gh#encode/httpx#3907
+Patch4:         CVE-2026-142228-zstd-bounded-decompression.patch
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module hatch-fancy-pypi-readme}
 BuildRequires:  %{python_module hatchling}
@@ -89,7 +91,7 @@ BuildRequires:  %{python_module trio}
 BuildRequires:  %{python_module trustme}
 # uvicorn 0.18 fixed an issue in the test suite where http-headers wer not all lowercase as expected
 BuildRequires:  %{python_module uvicorn >= 0.18}
-BuildRequires:  %{python_module zstandard}
+BuildRequires:  %{python_module backports.zstd >= 1.0.0 if %python-base < 3.14}
 %endif
 # /SECTION
 %python_subpackages

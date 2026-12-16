@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Mon Dec 14 19:24:45 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- CVE-2026-142228: Bound zstd decompression using
+  compression.zstd (Python 3.14+) or backports.zstd instead of
+  python-zstandard (bsc#1295061, gh#encode/httpx#3907):
+  * Add CVE-2026-142228-zstd-bounded-decompression.patch
+  * Replace test BuildRequires python-zstandard with
+    backports.zstd >= 1.0.0 on Python < 3.14
+- Refresh CVE-2026-142228-unbounded-decompression.patch from
+  gh#encode/httpx#3889 to also close followed redirect and auth
+  responses without decoding them when streaming (bsc#1293117)
+
+-------------------------------------------------------------------
 Mon Dec  7 11:11:01 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Update to 0.29.0:
