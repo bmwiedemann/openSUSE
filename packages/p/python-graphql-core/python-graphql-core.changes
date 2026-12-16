@@ -2,7 +2,7 @@
 Sun Nov 29 21:24:58 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 3.3.2 (bsc#1287830, CVE-2026-75507, bsc#1287829,
-  CVE-2026-75508):
+  CVE-2026-75508, bsc#1292128, CVE-2026-134795):
   * **This release contains security fixes.** It fixes four
     denial-of-service vulnerabilities in the validator and the
     parser, so upgrading is recommended for all users of GraphQL-

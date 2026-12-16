@@ -218,4 +218,12 @@
     the comments are skipped.</comment>
     <requestid>1401494</requestid>
   </revision>
+  <revision rev="14" vrev="2">
+    <srcmd5>3fbae9c3b04d80320adb9c5fcbc268c8</srcmd5>
+    <version>3.3.2</version>
+    <time>1797435876</time>
+    <user>anag_factory</user>
+    <comment>Add missing CVE and bug reference</comment>
+    <requestid>1406388</requestid>
+  </revision>
 </revisionlist>
