@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:21:48 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 3.2.4:
+  * Minor release of the 3.2.x fixes branch with a large number
+    of bug fixes and package updates
+  * Fixes for the year 2038 problem
+  * Fixes for linking with newer glibc (no more references to
+    __libc_csu_init/__libc_csu_fini)
+  * Fixed TOC handling for interface wrappers on ppc64/ppc64le
+  * Updated translations of compiler messages
+  * FreeBSD 12 support and new AVR targets (megaAVR 0, tinyAVR 0/1)
+  * FPDoc: markdown support; fpcres: several improvements
+  * fcl-image: resolution and orientation flag support
+  * fcl-base: thread pool support; fcl-pdf: PDF reader
+  * New fcl-hash package
+  * Generics.Collections/Generics.Defaults: constref parameters
+    changed to const (method pointers and overridden virtual
+    methods may need adjusting)
+  * TMSSQLConnection now uses TDS protocol 7.3 (FreeTDS >= 0.95)
+  * See https://wiki.freepascal.org/User_Changes_3.2.4 for
+    the full changelog
+- Drop patches merged upstream:
+  * fpc-si_c-x86_64-plt.patch
+  * fpc-3.2.0-glibc-2.34.patch
+  * fpc-3.2.2-ppc64le-toc-fixes.patch
+  * hyperref-2022.patch
+- Drop fpc-fix-library-paths-on-ppc64.patch (upstream now adds
+  /lib64 and /usr/lib64 to the search path on ppc64le too)
+- Switch Source URLs to downloads.freepascal.org and use the new
+  upstream tarball name
+- Keep the 3.2.2 binary releases as bootstrap compiler, it is the
+  required starting version for 3.2.4
+- Adapt reproducible date injection to the new docs layout
+
+-------------------------------------------------------------------
 Tue May 21 02:51:46 UTC 2024 - Max Lin <mlin@suse.com>
 
 - Use fpc-3.2.0-glibc-2.34.patch on Leap 15.6 for fix build fail
