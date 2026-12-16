@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 06:34:59 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the dejagnu-tests subpackage with the upstream testsuite.
+  Run /usr/libexec/dejagnu-tests/run to test the installed
+  launcher, report-card and runtest.
+
+-------------------------------------------------------------------
 Wed Feb 21 10:24:49 UTC 2024 - Andreas Schwab <schwab@suse.de>
 
 - Use %autosetup

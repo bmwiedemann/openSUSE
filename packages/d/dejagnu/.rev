@@ -250,4 +250,34 @@
     <comment>- Use %autosetup</comment>
     <requestid>1148705</requestid>
   </revision>
+  <revision rev="31" vrev="3">
+    <srcmd5>252279c3cf521d432b63ac8bdff9e013</srcmd5>
+    <version>1.6.3</version>
+    <time>1797435469</time>
+    <user>anag_factory</user>
+    <comment>Add the dejagnu-tests subpackage with the upstream testsuite. It ships
+the launcher, report-card and runtest tests from the same tarball and
+runs them with /usr/libexec/dejagnu-tests/run against the installed
+package. Requires bash, coreutils, dejagnu, expect, gawk, grep and sed.
+
+These are the same launcher, report-card and runtest cases %check
+already runs, with no new test cases. The added value is running them
+against the installed layout in a clean root: the suite resolves the
+launcher from /usr/bin/dejagnu, the commands and framework .exp files
+from /usr/share/dejagnu, and the man pages from the -tests doc
+directory, so an install that drops or misplaces one of these files
+fails the run. The build tree cannot make that assertion.
+
+All 18 green repositories build dejagnu-tests: Tumbleweed, Slowroll,
+Factory zSystems and Factory PowerPC, plus 15.7, 16.0 and 16.1. The
+OBS-built Tumbleweed x86_64 packages pass the installed tests: 599
+passed, 1 skipped (libdejagnu needs the compiled helper that a noarch
+package cannot ship). This lets QE and openQA run the upstream tests
+against the installed package instead of maintaining their own. %check
+is unchanged and payload.diff shows no main-package file-list
+differences; contents were not compared. openSUSE_Factory_ARM armv7l is
+out of scope because the devel repository is broken, and 16.0/s390x is
+blocked on missing base build dependencies in the devel project. (forwarded request 1405696 from bzoltan1)</comment>
+    <requestid>1405981</requestid>
+  </revision>
 </revisionlist>

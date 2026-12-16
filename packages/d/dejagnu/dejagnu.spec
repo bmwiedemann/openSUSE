@@ -1,7 +1,7 @@
 #
 # spec file for package dejagnu
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -27,6 +27,7 @@ Source0:        https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.gz
 Source1:        https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.gz.sig
 Source2:        https://savannah.gnu.org/project/release-gpgkeys.php?group=dejagnu&download=1#/%{name}.keyring
 Source3:        site.exp
+Source4:        dejagnu-tests-run
 Patch0:         testsuite-legacy.patch
 BuildRequires:  expect
 BuildRequires:  fdupes
@@ -35,7 +36,7 @@ Requires:       expect
 Requires:       info
 Requires:       tcl
 Requires(post): %{install_info_prereq}
-Requires(preun):%{install_info_prereq}
+Requires(preun): %{install_info_prereq}
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildArch:      noarch
 
@@ -64,6 +65,21 @@ language.
 Running tests requires two things: the testing framework and the test
 suites themselves.
 
+%package tests
+Summary:        Upstream testsuite for dejagnu
+Requires:       bash
+Requires:       coreutils
+Requires:       dejagnu = %{version}-%{release}
+Requires:       expect
+Requires:       gawk
+Requires:       grep
+Requires:       sed
+
+%description tests
+Upstream testsuite for DejaGnu. Install the dejagnu and dejagnu-tests
+packages and run %{_libexecdir}/dejagnu-tests/run to check the
+installed launcher, report-card tool and runtest driver.
+
 %prep
 %autosetup -p1
 
@@ -84,6 +100,27 @@ make -C build %{?_smp_mflags} DESTDIR=%{buildroot} install
 install -D -m 0644 %{SOURCE3} %{buildroot}%{_sysconfdir}/dejagnu/site.exp
 ln -s -f %{_sysconfdir}/dejagnu/site.exp %{buildroot}%{_datadir}/dejagnu/site.exp
 %fdupes -s %{buildroot}
+
+# Install the upstream testsuite for dejagnu-tests. The suite locates the
+# framework from its own parent directory, so mirror the installed data
+# directory there and point the launcher and runtest symlinks at the
+# installed scripts.
+t=%{buildroot}%{_libexecdir}/dejagnu-tests
+install -d "$t/doc"
+cp -a testsuite "$t/testsuite"
+# The libdejagnu tests need a compiled helper that a noarch package cannot
+# ship and are skipped by the runner; drop their unused sources.
+rm -rf "$t/testsuite/libdejagnu"
+for f in %{buildroot}%{_datadir}/dejagnu/*; do
+	ln -s %{_datadir}/dejagnu/$(basename "$f") "$t/"
+done
+ln -s %{_datadir}/dejagnu "$t/lib"
+ln -s %{_bindir}/dejagnu "$t/dejagnu"
+ln -s %{_bindir}/runtest "$t/runtest"
+# dejagnu help looks for the man pages in ../doc beside the commands.
+install -m 0644 doc/dejagnu.1 doc/dejagnu-help.1 "$t/doc/"
+install -m 755 %{SOURCE4} "$t/run"
+%fdupes -s "$t"
 
 %post
 %install_info --info-dir=%{_infodir} %{_infodir}/dejagnu.info%{ext_info}
@@ -107,5 +144,8 @@ ln -s -f %{_sysconfdir}/dejagnu/site.exp %{buildroot}%{_datadir}/dejagnu/site.ex
 %{_includedir}/*
 %config(noreplace) %{_sysconfdir}/dejagnu/site.exp
 %{_datadir}/dejagnu/*
+
+%files tests
+%{_libexecdir}/dejagnu-tests/
 
 %changelog

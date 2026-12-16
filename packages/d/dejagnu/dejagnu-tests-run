@@ -1,0 +1,67 @@
+#!/bin/sh
+# Run the installed DejaGnu testsuite against the installed framework.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd) || exit 1
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+trap 'exit 130' HUP INT TERM
+cd "$work" || exit 1
+
+# The library tests use the build tree's config.status as a ready file for
+# the "which" tests; give them one in the writable run directory.
+: > config.status
+chmod 755 config.status
+
+export LC_ALL=C.UTF-8
+unset DEJAGNULIBS
+
+pass=0
+fail=0
+skip=0
+
+# The libdejagnu tool runs a compiled helper built from dejagnu.h. The
+# dejagnu package is noarch, so that helper is not shipped; the same test
+# still runs in the package build's %check.
+skip=$((skip + 1))
+echo "skip libdejagnu (needs the compiled dejagnu.h helper, not shipped)"
+
+count() {
+	# count <sum> <label>
+	sed -n "s/^# of $2[[:space:]]*\([0-9][0-9]*\)[[:space:]]*$/\1/p" "$1" \
+		| awk '{ n += $1 } END { print n + 0 }'
+}
+
+for tool in launcher report-card runtest; do
+	sum="$work/$tool.sum"
+	log="$work/$tool.log"
+	rm -f "$sum"
+	"$here/runtest" --tool "$tool" --srcdir "$here" --objdir "$work" \
+		>"$log" 2>&1
+	rc=$?
+	if [ ! -f "$sum" ]; then
+		fail=$((fail + 1))
+		echo "FAIL $tool (no summary, exit $rc)"
+		sed 's/^/    /' "$log" | tail -n 40
+		continue
+	fi
+	p=$(count "$sum" 'expected passes')
+	f=$(count "$sum" 'unexpected failures')
+	xf=$(count "$sum" 'unresolved testcases')
+	xs=$(count "$sum" 'unexpected successes')
+	s=$(count "$sum" 'unsupported tests')
+	u=$(count "$sum" 'untested testcases')
+	pass=$((pass + p))
+	fail=$((fail + f + xf + xs))
+	skip=$((skip + s + u))
+	if [ $((f + xf + xs)) -gt 0 ]; then
+		echo "FAIL $tool"
+		grep -E '^(FAIL|UNRESOLVED|XPASS):' "$sum" | sed 's/^/    /'
+		sed 's/^/    /' "$log" | tail -n 40
+	else
+		echo "PASS $tool ($p passed, $((s + u)) skipped)"
+	fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
