@@ -430,4 +430,30 @@ Required meson version is now in Factory (forwarded request 976110 from susnux)<
   + Updated translations.</comment>
     <requestid>1381079</requestid>
   </revision>
+  <revision rev="54" vrev="1">
+    <srcmd5>3f5ad236ca50b633048d905374346ef3</srcmd5>
+    <version>1.37.1</version>
+    <time>1797435519</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream unit tests: build with -Dtests=true and run
+  them with %meson_test.
+- Build the test library against glib2-stage1-devel instead of the
+  glib2-devel pkgconfig provides, to avoid the
+  shared-mime-info/glib2/gobject-introspection/gtk-doc build cycle.
+- Add gcc, python3-lxml and python3-parameterized BuildRequires for
+  the test suite.
+
+
+- Update to version 1.37.1:
+  * Mkdb: Escape &lt;&gt; characters in annotations.
+  * Updated translations.
+
+
+- Enable the upstream unit tests: build with -Dtests=true and run
+  them with %meson_test.
+- Add gcc, pkgconfig(glib-2.0), pkgconfig(gobject-2.0),
+  python3-lxml and python3-parameterized BuildRequires for the
+  test suite.</comment>
+    <requestid>1406134</requestid>
+  </revision>
 </revisionlist>

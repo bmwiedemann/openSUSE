@@ -25,7 +25,7 @@
 %endif
 
 Name:           gtk-doc%{?psuffix}
-Version:        1.37.0
+Version:        1.37.1
 Release:        0
 %if "%{flavor}" == ""
 Summary:        GTK+ Documentation Generator
@@ -57,6 +57,13 @@ Provides:       gtk-doc:%{_datadir}/help/C/gtk-doc-manual/index.docbook
 Conflicts:      gtk-doc < %{version}-%{release}
 Conflicts:      gtk-doc-lang < %{version}-%{release}
 %else
+BuildRequires:  gcc
+# glib2-stage1-devel provides glib-2.0/gobject-2.0 without pulling
+# gobject-introspection, which BuildRequires gtk-doc and would form a
+# shared-mime-info/glib2/gobject-introspection/gtk-doc build cycle
+BuildRequires:  glib2-stage1-devel
+BuildRequires:  python3-lxml
+BuildRequires:  python3-parameterized
 BuildRequires:  xsltproc
 Requires:       docbook-xsl-stylesheets
 Requires:       docbook_4
@@ -105,7 +112,7 @@ PDF generator for Gtkdoc.
   -Dcmake_support=false
 %else
   -Dyelp_manual=false \
-  -Dtests=false
+  -Dtests=true
 %endif
 %meson_build
 
@@ -122,6 +129,11 @@ mkdir -p %{buildroot}%{_datadir}/gtk-doc/html
 %python3_fix_shebang
 %if %{suse_version} >= 1600
 %python3_fix_shebang_path %{buildroot}%{_datadir}/gtk-doc/python/gtkdoc/*
+%endif
+
+%if "%{flavor}" == ""
+%check
+%meson_test
 %endif
 
 %if "%{flavor}" == ""
