@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 11 15:00:40 UTC 2026 - Marko Zidaric <darkobas@gmail.com>
+
+- Disable BTI on aarch64 by replacing -mbranch-protection=* with
+  -mbranch-protection=pac-ret in optflags: WebKit JSC LLInt assembly
+  lacks BTI landing pads on Linux aarch64, causing WebKitWebProcess
+  to crash with SIGILL on BTI-enabled kernels/CPUs (webkit#245697).
+
+-------------------------------------------------------------------
 Wed Dec  2 10:25:55 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 2.54.4:

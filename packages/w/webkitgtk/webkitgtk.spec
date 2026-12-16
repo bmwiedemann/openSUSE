@@ -438,6 +438,10 @@ sed -i 's|/gst-plugin-scanner|/gst-plugin-scanner-%{_target_cpu}|' ./Source/WebK
 export PYTHON=%{_bindir}/python3
 # Use linker flags to reduce memory consumption
 %global optflags %(echo %{optflags} -Wl,--no-keep-memory -Wl,--reduce-memory-overheads | sed 's/-g /-g1 /')
+%ifarch aarch64
+# WebKit JSC LLInt assembly lacks BTI landing pads on Linux aarch64 (webkit#245697)
+%global optflags %(echo %{optflags} | sed 's/-mbranch-protection=[^ ]*/-mbranch-protection=pac-ret/g')
+%endif
 
 %cmake \
   -GNinja \

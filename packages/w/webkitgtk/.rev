@@ -306,4 +306,15 @@
 - Drop webkit2gtk3-skia-build-fix.patch: fixed upstream.</comment>
     <requestid>1402417</requestid>
   </revision>
+  <revision rev="16" vrev="2">
+    <srcmd5>b8a76dd89960b3978a9050259409853f</srcmd5>
+    <version>2.54.4</version>
+    <time>1797435532</time>
+    <user>anag_factory</user>
+    <comment>- Disable BTI on aarch64 by replacing -mbranch-protection=* with
+  -mbranch-protection=pac-ret in optflags: WebKit JSC LLInt assembly
+  lacks BTI landing pads on Linux aarch64, causing WebKitWebProcess
+  to crash with SIGILL on BTI-enabled kernels/CPUs (webkit#245697).</comment>
+    <requestid>1406140</requestid>
+  </revision>
 </revisionlist>
