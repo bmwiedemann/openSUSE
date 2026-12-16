@@ -44,6 +44,18 @@
 %endif
 %bcond_without python
 %endif
+# WebGPU execution provider (Dawn, Vulkan backend on Linux): only built into the
+# C++ library flavor, and only where Dawn's Vulkan backend is supported. The python
+# flavors keep the plain CPU build.
+%if %{without python}
+%ifarch x86_64 aarch64
+%bcond_without webgpu
+%else
+%bcond_with webgpu
+%endif
+%else
+%bcond_with webgpu
+%endif
 %global sover   1
 # ---------------------------------------------------------------------------
 # Dependencies
@@ -70,18 +82,25 @@
 # cannot silently enable it.
 # ---------------------------------------------------------------------------
 %define date_ver        3.0.1
-%define onnx_ver        1.22.0
+%define onnx_ver        1.23.2
 %define safeint_ver     3.0.28
-# eigen 3.4-branch snapshot ORT pins in cmake/deps.txt; bundled only on
+# eigen 5.0.1 release ORT pins (by commit) in cmake/deps.txt; bundled only on
 # Leap/SLE (suse_version < 1699), whose system eigen is the older 3.4.0 release.
-# (3.4.90 = the post-3.4.0 development version this snapshot reports.)
-%define eigen_commit    1d8b82b0740839c0de7f1242a3585e3390ff5f33
-%define eigen_ver       3.4.90
+%define eigen_commit    bc3b39870ecb690a623a3f49149a358b95c5781d
+%define eigen_ver       5.0.1
+# WebGPU: Dawn (cmake/deps.txt) and the third-party sources it needs for the
+# Vulkan backend (tools/fetch_dawn_dependencies.py) at the commits pinned in
+# Dawn's own DEPS file for that tag. Re-derive all of these on every Dawn bump.
+%define dawn_ver                20261013.193955
+%define spirv_headers_commit    86f980c731e62ae4eaf383d320449d71687936bf
+%define spirv_tools_commit      911d1eaf87fd7763b2365d7e339816fa31ec3f4b
+%define vulkan_headers_commit   c46850864f4661461b0f6cb9922c058ffea4915e
+%define vulkan_utility_commit   90738f6edfa19561a978fc5f97543ba37075ba9d
 Name:           onnxruntime
-Version:        1.31.0
+Version:        1.32.0
 Release:        0
 Summary:        Cross-platform machine-learning inference and training accelerator
-License:        Apache-2.0 AND MIT AND MPL-2.0 AND BSL-1.0 AND BSD-2-Clause
+License:        Apache-2.0 AND MIT AND MPL-2.0 AND BSL-1.0 AND BSD-2-Clause AND BSD-3-Clause
 URL:            https://github.com/microsoft/onnxruntime
 Source0:        %{name}-%{version}.tar.zst
 # -----------------------------------------------------------------------
@@ -105,6 +124,30 @@ Source21:       https://github.com/dcleblanc/SafeInt/archive/refs/tags/%{safeint
 # element_wise_ops.cc needs (added on eigen's 3.4 branch after the 3.4.0 tag).
 # Factory ships eigen 5.0 and keeps using the system package (see %%prep / %%build).
 Source25:       https://github.com/eigen-mirror/eigen/archive/%{eigen_commit}/eigen-%{eigen_commit}.zip
+# -----------------------------------------------------------------------
+# WebGPU execution provider (only used when built --with webgpu).
+# ORT pins Dawn in cmake/deps.txt and normally lets Dawn fetch its own third-party
+# trees at configure time; neither works offline, so the sources are listed here
+# and wired in via onnxruntime_CUSTOM_DAWN_SRC_PATH (which also makes ORT force
+# DAWN_FETCH_DEPENDENCIES=OFF). Dawn is linked statically into libonnxruntime,
+# as upstream does by default: it has no soname and no stable ABI, and ORT
+# subclasses its C++ platform class and patches it privately, so a shared
+# libwebgpu_dawn could serve no other consumer anyway.
+# abseil-cpp is NOT bundled: Dawn reuses the system absl:: targets ORT already
+# defines. Jinja2/MarkupSafe (code generators) come from the system python.
+# -----------------------------------------------------------------------
+# Dawn (BSD-3-Clause), includes Tint; also compiles in the RenderDoc API header
+# (MIT) from its own third_party/renderdoc for the Vulkan backend
+Source30:       https://github.com/google/dawn/archive/refs/tags/v%{dawn_ver}.zip#/dawn-%{dawn_ver}.zip
+# SPIRV-Headers (MIT), compiled in
+Source31:       https://github.com/KhronosGroup/SPIRV-Headers/archive/%{spirv_headers_commit}.zip#/SPIRV-Headers-%{spirv_headers_commit}.zip
+# SPIRV-Tools (Apache-2.0): Dawn's configure step requires the tree, but nothing
+# from it is compiled (ORT turns SPIR-V validation and the SPIR-V reader off)
+Source32:       https://github.com/KhronosGroup/SPIRV-Tools/archive/%{spirv_tools_commit}.zip#/SPIRV-Tools-%{spirv_tools_commit}.zip
+# Vulkan-Headers (Apache-2.0 OR MIT), compiled in
+Source33:       https://github.com/KhronosGroup/Vulkan-Headers/archive/%{vulkan_headers_commit}.zip#/Vulkan-Headers-%{vulkan_headers_commit}.zip
+# Vulkan-Utility-Libraries (Apache-2.0), compiled in
+Source34:       https://github.com/KhronosGroup/Vulkan-Utility-Libraries/archive/%{vulkan_utility_commit}.zip#/Vulkan-Utility-Libraries-%{vulkan_utility_commit}.zip
 Patch0:         gcc-false-positives.patch
 Patch1:         system-pybind11.patch
 # Drop ORT's exact-version gate on abseil so the system abseil-cpp can be used
@@ -160,11 +203,18 @@ BuildRequires:  re2-devel
 Provides:       bundled(date) = %{date_ver}
 Provides:       bundled(SafeInt) = %{safeint_ver}
 Provides:       bundled(onnx) = %{onnx_ver}
+%if %{with webgpu}
+# Dawn (with Tint) is built from bundled sources into libonnxruntime (see its
+# Provides: bundled(...) below). Its code generators need jinja2 + markupsafe.
+BuildRequires:  patch
+BuildRequires:  python3-Jinja2
+BuildRequires:  python3-MarkupSafe
+%endif
 # MLAS only supports these architectures
 ExclusiveArch:  %{archs}
 # System eigen3: Factory ships 5.0, which has the min/max<NaNPropagation>
 # ArrayBase overloads ORT needs. Leap/SLE 16.x ship only the eigen 3.4.0
-# release, which predates them, so there we bundle ORT's 3.4-branch snapshot
+# release, which predates them, so there we bundle ORT's pinned eigen 5.0.1
 # instead (see Source25, %%prep and %%build) and do not require the system one.
 %if 0%{?suse_version} >= 1699
 # eigen3 kept as plain -devel (not pkgconfig(eigen3)): matches the header
@@ -195,10 +245,26 @@ including PyTorch, TensorFlow/Keras, scikit-learn, and more.
 Summary:        ONNX Runtime shared library
 # date/onnx/SafeInt are statically linked into this library (see deps note above);
 # eigen too on Leap/SLE.
+%if %{with webgpu}
+# WebGPU execution provider: Dawn (with Tint) and the Khronos headers it is
+# compiled against are linked statically into this library.
+Provides:       bundled(dawn) = %{dawn_ver}
+Provides:       bundled(spirv-headers) = %{spirv_headers_commit}
+Provides:       bundled(vulkan-headers) = %{vulkan_headers_commit}
+Provides:       bundled(vulkan-utility-libraries) = %{vulkan_utility_commit}
+# Dawn opens the Vulkan loader with dlopen, so rpm adds no dependency on it.
+Recommends:     libvulkan1
+%endif
 
 %description -n libonnxruntime%{sover}
 This package contains the ONNX Runtime shared library needed at runtime
 by applications and language bindings.
+%if %{with webgpu}
+
+This build includes the WebGPU execution provider (Google's Dawn, Vulkan
+backend). Running it on a GPU needs the Vulkan loader and a Vulkan driver,
+for example libvulkan_intel, libvulkan_radeon or libvulkan_lvp (software).
+%endif
 
 %package devel
 Summary:        Development files for ONNX Runtime
@@ -258,9 +324,9 @@ endforeach()
 EOF
 # (3) Eigen: Leap/SLE ship the eigen 3.4.0 release, which predates the ArrayBase
 # min/max<NaNPropagation> overloads ORT's element_wise_ops.cc uses (added on
-# eigen's 3.4 maintenance branch after the 3.4.0 tag, and present in the post-3.4
-# snapshot ORT pins in cmake/deps.txt). Drop system-eigen3.patch's find so
-# FetchContent builds the bundled 3.4-branch snapshot instead (see %%build).
+# eigen's 3.4 maintenance branch after the 3.4.0 tag, and present in the eigen
+# 5.0.1 release ORT pins in cmake/deps.txt). Drop system-eigen3.patch's find so
+# FetchContent builds the bundled eigen 5.0.1 instead (see %%build).
 sed -i '/FIND_PACKAGE_ARGS NAMES Eigen3/d' cmake/external/eigen.cmake
 %endif
 
@@ -280,6 +346,44 @@ patch --binary --ignore-whitespace -d _deps/onnx-%{onnx_ver} -p1 < cmake/patches
 %if 0%{?suse_version} < 1699
 # eigen, bundled on Leap/SLE only (see the %%prep workaround block above)
 unzip -qo %{SOURCE25} -d _deps
+# As with onnx, FETCHCONTENT_SOURCE_DIR_EIGEN3 skips ORT's eigen patch step, so
+# apply its SSE2 int64 compare fix by hand (its other eigen patch is s390x-only).
+patch --binary --ignore-whitespace -d _deps/eigen-%{eigen_commit} -p1 < cmake/patches/eigen/sse2-pcmp-lt-int64-sign.patch
+%endif
+
+%if %{with webgpu}
+# Dawn. Pointing onnxruntime_CUSTOM_DAWN_SRC_PATH at an unpacked tree (see %%build)
+# makes ORT skip its FetchContent populate step, which is where it would normally
+# apply cmake/patches/dawn/*.patch and where Dawn would fetch its own third-party
+# trees from the network. So do both by hand, in the order ORT applies the patches.
+unzip -qo %{SOURCE30} -d _deps
+for p in dawn_destroy_buffer_on_destructor dawn_binskim safari_polyfill \
+         dawn_device_lost_keepalive dawn_dxc_output_dir dawn_parallel_build_fix; do
+    patch --binary --ignore-whitespace -d _deps/dawn-%{dawn_ver} -p1 < cmake/patches/dawn/${p}.patch
+done
+# ORT also drops Dawn's test tree (70k+ files that only slow down file scans)
+rm -rf _deps/dawn-%{dawn_ver}/test
+# Third-party trees at the commits Dawn's DEPS pins, laid out where
+# tools/fetch_dawn_dependencies.py would put them (Dawn ships empty stubs there).
+place_dawn_dep() {
+    unzip -qo "$1" -d _deps/dawn-3p
+    rm -rf "_deps/dawn-%{dawn_ver}/third_party/$3"
+    mv "_deps/dawn-3p/$2" "_deps/dawn-%{dawn_ver}/third_party/$3"
+}
+place_dawn_dep %{SOURCE31} SPIRV-Headers-%{spirv_headers_commit}              spirv-headers/src
+place_dawn_dep %{SOURCE32} SPIRV-Tools-%{spirv_tools_commit}                  spirv-tools/src
+place_dawn_dep %{SOURCE33} Vulkan-Headers-%{vulkan_headers_commit}            vulkan-headers/src
+place_dawn_dep %{SOURCE34} Vulkan-Utility-Libraries-%{vulkan_utility_commit}  vulkan-utility-libraries/src
+rmdir _deps/dawn-3p
+# License texts of everything Dawn compiles into libonnxruntime, under unique
+# names for %%license.
+mkdir -p _licenses
+dawn_src=_deps/dawn-%{dawn_ver}
+cp -p ${dawn_src}/LICENSE                                         _licenses/LICENSE.dawn
+cp -p ${dawn_src}/third_party/renderdoc/LICENSE.md                _licenses/LICENSE.renderdoc.md
+cp -p ${dawn_src}/third_party/spirv-headers/src/LICENSE           _licenses/LICENSE.spirv-headers
+cp -p ${dawn_src}/third_party/vulkan-headers/src/LICENSE.md       _licenses/LICENSE.vulkan-headers.md
+cp -p ${dawn_src}/third_party/vulkan-utility-libraries/src/LICENSE.md _licenses/LICENSE.vulkan-utility-libraries.md
 %endif
 
 %build
@@ -301,6 +405,14 @@ python3 onnxruntime/lora/adapter_format/compile_schema.py --flatc %{_bindir}/fla
 
 %if %{with python}
 export CXXFLAGS="${CXXFLAGS} -Wno-error=uninitialized"
+%endif
+
+%if %{with webgpu}
+# Dawn's code generators import jinja2/markupsafe from the directory *containing*
+# the paths given below (generator_lib.py appends "<path>/.."), so pointing them at
+# the system site-packages copies is enough; no bundled copies needed.
+dawn_jinja2_dir=$(python3 -c 'import jinja2, os; print(os.path.dirname(jinja2.__file__))')
+dawn_markupsafe_dir=$(python3 -c 'import markupsafe, os; print(os.path.dirname(markupsafe.__file__))')
 %endif
 
 pushd cmake
@@ -328,6 +440,15 @@ pushd cmake
     -DPython_EXECUTABLE=%{_bindir}/python%{pyver} \
 %else
     -Donnxruntime_ENABLE_PYTHON=OFF \
+%endif
+%if %{with webgpu}
+    -Donnxruntime_USE_WEBGPU=ON \
+    -Donnxruntime_BUILD_DAWN_SHARED_LIBRARY=OFF \
+    -Donnxruntime_CUSTOM_DAWN_SRC_PATH=%{_builddir}/%{name}-%{version}/_deps/dawn-%{dawn_ver} \
+    -DDAWN_JINJA2_DIR="${dawn_jinja2_dir}" \
+    -DDAWN_MARKUPSAFE_DIR="${dawn_markupsafe_dir}" \
+    -DDAWN_USE_WAYLAND=OFF \
+    -DDAWN_WERROR=OFF \
 %endif
     -Donnxruntime_BUILD_SHARED_LIB=ON \
     -Donnxruntime_BUILD_UNIT_TESTS=OFF \
@@ -365,6 +486,9 @@ popd
 %if %{without python}
 %files -n libonnxruntime%{sover}
 %license LICENSE
+%if %{with webgpu}
+%license _licenses/*
+%endif
 %doc ThirdPartyNotices.txt
 %{_libdir}/libonnxruntime.so.%{sover}*
 

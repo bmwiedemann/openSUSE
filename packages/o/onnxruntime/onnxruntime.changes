@@ -1,4 +1,76 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:26:34 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 1.32.0:
+  * Integrate ONNX 1.23.2 with opset 28 support (SpaceToDepth, Mod,
+    signed BitShift and BFloat16 extensions on CPU).
+  * Add OrtApi::EpDevice_GetMemoryCapacity and explicit weightless
+    compilation modes (ModelCompilationOptions_SetWeightlessMode);
+    ModelCompilationOptions_SetWeightlessEnabled and the
+    ep.enable_weightless* session options are deprecated.
+  * Add Python bindings for the Model Package APIs and zero-copy CPU
+    buffer borrowing in AddExternalInitializers.
+  * Cut session initialization on large graphs from minutes to
+    seconds (allocation planner, constant sharing, topological sort).
+  * Add shared-layout AVX-512/AVX2 CPU QMoE kernels, CPU MatMulNBits
+    for block sizes above 256 and KleidiAI SME FP16 GEMM with
+    transposed B; enable MLAS AMX QGEMM on Linux x64.
+  * Add the onnxruntime_DISABLE_STREAM CMake option;
+    onnxruntime_DISABLE_EXCEPTIONS no longer needs a minimal build.
+  * Remove the ACL execution provider and the in-tree
+    NvTensorRTRTXExecutionProvider provider bridge.
+  * Harden model loading (ORT-format graph edges, model-local
+    function call depth, sparse payloads) and add bounds checks to
+    Attention, Resize, Concat, Conv, Einsum and other CPU kernels.
+  * Many CPU operator, graph optimizer and QDQ transformation fixes.
+- Update bundled onnx to 1.23.2, which also fixes an integer overflow
+  in shape inference data propagation (GHSA-xrch-8vh7-h656) and is
+  still not affected by CVE-2026-44512.
+- Update bundled Dawn to v20261013.193955, and SPIRV-Headers,
+  SPIRV-Tools, Vulkan-Headers and Vulkan-Utility-Libraries to the
+  commits its DEPS pins.
+- Leap/SLE: update the bundled eigen to the 5.0.1 release ORT now
+  pins and apply ORT's SSE2 int64 compare fix to it.
+- Refresh system-eigen3.patch
+
+-------------------------------------------------------------------
+Thu Dec  3 14:44:18 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Link Dawn statically into libonnxruntime1, as upstream does by
+  default, instead of shipping it as libwebgpu_dawn0: Dawn has no
+  soname and no stable ABI, so the downstream libwebgpu_dawn.so.0
+  could not be kept unambiguous across Dawn updates. This also
+  drops the soname and abseil link changes to Dawn's CMakeLists.
+- libonnxruntime1 now provides bundled(dawn),
+  bundled(spirv-headers), bundled(vulkan-headers) and
+  bundled(vulkan-utility-libraries), ships their license texts
+  (plus RenderDoc's, whose header Dawn compiles in) and recommends
+  libvulkan1, which Dawn opens at run time.
+- Drop the webgpu-headers source: Dawn never uses it. SPIRV-Tools
+  stays, as Dawn's configure step needs it, but nothing from it is
+  compiled, so it is no longer declared as bundled.
+- Drop DAWN_FETCH_DEPENDENCIES/DAWN_USE_X11, which ORT already
+  forces.
+
+-------------------------------------------------------------------
+Thu Dec  3 09:44:29 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Enable the WebGPU execution provider (C++ library flavor, x86_64 and
+  aarch64):
+  * Build Dawn (v20260916.214021, the version ORT 1.31.0 pins) offline as
+    libwebgpu_dawn.so with its Vulkan backend, via
+    onnxruntime_USE_WEBGPU, onnxruntime_BUILD_DAWN_SHARED_LIBRARY and
+    onnxruntime_CUSTOM_DAWN_SRC_PATH.
+  * Add the sources Dawn would otherwise fetch at configure time: SPIRV-Headers,
+    SPIRV-Tools, Vulkan-Headers, Vulkan-Utility-Libraries and webgpu-headers at
+    the commits pinned in Dawn's DEPS. abseil-cpp stays the system one;
+    Jinja2/MarkupSafe for Dawn's code generators come from the system python.
+  * Apply ORT's cmake/patches/dawn/*.patch by hand during the prep stage, since a custom Dawn
+    source path skips ORT's own patch step.
+  * The python flavors are unchanged (CPU only).
+  * Raise _constraints (Dawn/Tint are large to compile and link).
+
+-------------------------------------------------------------------
 Sat Oct 24 04:54:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.31.0:
