@@ -71,4 +71,12 @@
     <comment>Update to 0.1.16 (train: stage with core 0.3.425, json 0.1.160, meta 0.11.135)</comment>
     <requestid>1406023</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>b496c30aadac1562ec70a6e24b105f1b</srcmd5>
+    <version>0.1.17</version>
+    <time>1797435609</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.1.17 (train: stage with core 0.3.426, json 0.1.161, meta 0.11.136)</comment>
+    <requestid>1406224</requestid>
+  </revision>
 </revisionlist>

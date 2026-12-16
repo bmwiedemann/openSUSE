@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec 15 05:11:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.17:
+  * Adds 3 webp previews for the new PixVerse v7 workflow
+    template JSONs (image-to-video, reference-to-video,
+    text-to-video)
+- No code or dependency change: the sdist still declares no
+  runtime requirements
+
+-------------------------------------------------------------------
 Mon Dec 14 21:34:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.16:
