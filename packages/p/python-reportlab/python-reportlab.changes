@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec 16 03:22:55 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 5.1.3:
+  * Prevent excessive memory usage via <<, >>, int(), and multiplication in
+    rl_safe_eval (CVE-2026-149215, bsc#1294408)
+  * Change default encryptionStrength from 40 to 128 bits
+    (CVE-2026-149218, bsc#1294407)
+  * Restrict rl_config globals to safe primitive and container types
+  * Remove unused reportlab/lib/fontfinder.py (pickle deserialisation issue)
+  * Fix hyphenation, long data: URLs in rml, Table splitRows/draw, and
+    PTOContainer ListFlowable handling
+  * Allow bool values in rl_config.py and require Python 3.10+
+  * Start using baseC/GFont instead of Times
+  * Improve DefaultNamespace efficiency in rl_safe_eval.py
+  * Fix rltempfile.py __all__ export and additional security issues
+  * Use latin1 in Canvas.getpdfdata and allow Canvas override in
+    renderPDF.drawToFile
+  * Apply trustedHosts/trustedSchemes checks to redirected hosts and make
+    trustedHosts=None trust no external hosts in open_for_read
+  * Fix indexing and setattr issues
+
+-------------------------------------------------------------------
 Sun Jun 14 18:54:27 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 4.5.1:
