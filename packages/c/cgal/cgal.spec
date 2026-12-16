@@ -32,6 +32,7 @@ URL:            https://www.cgal.org/
 Source0:        https://github.com/CGAL/cgal/releases/download/v%{version}/CGAL-%{version}.tar.xz
 Source1:        https://github.com/CGAL/cgal/releases/download/v%{version}/CGAL-%{version}-doc_html.tar.xz
 Source2:        cgal-rpmlintrc
+Patch0:         cgal-6.2.1-boost-1.93-scoped_ptr.patch
 BuildRequires:  blas-devel
 BuildRequires:  cmake >= 3.14
 BuildRequires:  fdupes
@@ -101,6 +102,7 @@ This package provides the documentation for CGAL algorithms.
 
 %prep
 %setup -q -n CGAL-%{version} -a1
+%patch -P 0 -p1
 
 %build
 %if 0%{?sle_version} >= 150400 && 0%{?sle_version} < 160000 && 0%{?is_opensuse}

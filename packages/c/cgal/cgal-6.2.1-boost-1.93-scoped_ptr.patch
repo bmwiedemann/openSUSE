@@ -1,0 +1,26 @@
+From 70f296ef508d49de62421f165d817f176f9bacfc Mon Sep 17 00:00:00 2001
+From: Andreas Fabri <andreas.fabri@geometryfactory.com>
+Date: Fri, 31 Jul 2026 16:22:45 +0100
+Subject: [PATCH] SMS: Add an include as ArchLinux-clang-CXX20-Release produces
+ an error
+References: https://github.com/CGAL/cgal/commit/70f296ef508d49de62421f165d817f176f9bacfc
+Upstream: committed (70f296ef508d49de62421f165d817f176f9bacfc)
+
+---
+ include/CGAL/Surface_mesh_simplification/internal/Edge_collapse.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/include/CGAL/Surface_mesh_simplification/internal/Edge_collapse.h b/include/CGAL/Surface_mesh_simplification/internal/Edge_collapse.h
+index 271084757937..a2443ccb51ce 100644
+--- a/include/CGAL/Surface_mesh_simplification/internal/Edge_collapse.h
++++ b/include/CGAL/Surface_mesh_simplification/internal/Edge_collapse.h
+@@ -22,6 +22,7 @@
+ #include <CGAL/use.h>
+ 
+ #include <boost/scoped_array.hpp>
++#include <boost/scoped_ptr.hpp>
+ 
+ namespace CGAL {
+ namespace Surface_mesh_simplification {
+-- 
+2.47.1

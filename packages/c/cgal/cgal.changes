@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 15 15:42:56 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add cgal-6.2.1-boost-1.93-scoped_ptr.patch: backport upstream
+  commit 70f296ef508d49de62421f165d817f176f9bacfc to include
+  <boost/scoped_ptr.hpp> in Edge_collapse.h (fixes build with
+  Boost 1.93 for consumers such as sfcgal).
+
+-------------------------------------------------------------------
 Thu Sep 10 07:02:08 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 6.2.1:
