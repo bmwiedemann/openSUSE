@@ -7,4 +7,12 @@
     <comment>🤖: initial submission of postgres-19-image</comment>
     <requestid>1405521</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>7419fbc0d77cc05162b136ecf396bfdd</srcmd5>
+    <version>unknown</version>
+    <time>1797435925</time>
+    <user>anag_factory</user>
+    <comment>🤖: sync package with devel:BCI:Tumbleweed from OBS</comment>
+    <requestid>1406513</requestid>
+  </revision>
 </revisionlist>

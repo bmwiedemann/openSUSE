@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 16 11:51:24 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- Disable WAL archiving when running the temporary server
+
+-------------------------------------------------------------------
 Sat Dec 12 00:32:28 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - First version of the PostgreSQL 19 BCI
