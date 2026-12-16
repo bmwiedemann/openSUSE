@@ -652,4 +652,12 @@ Prompted by an error of 'osc service localrun download_files'.
     <comment></comment>
     <requestid>1365029</requestid>
   </revision>
+  <revision rev="76" vrev="2">
+    <srcmd5>836b796ddd80f1878138dcf3f7c9cdef</srcmd5>
+    <version>4.11.0</version>
+    <time>1797435471</time>
+    <user>anag_factory</user>
+    <comment>Split test suite into 'test' multibuild flavor to eliminate dejagnu, expect, and tcl from the bootstrap cycle (forwarded request 1405967 from dimstar)</comment>
+    <requestid>1405982</requestid>
+  </revision>
 </revisionlist>

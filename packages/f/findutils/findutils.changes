@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec 14 15:13:01 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Split test suite into 'test' multibuild flavor to eliminate dejagnu, expect, and tcl from the bootstrap cycle
+
+-------------------------------------------------------------------
 Sat Jul 11 10:53:03 UTC 2026 - Bernhard Voelker <mail@bernhard-voelker.de>
 
 - Update to 4.11.0.
