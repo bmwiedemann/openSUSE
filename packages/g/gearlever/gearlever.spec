@@ -36,6 +36,7 @@ BuildRequires:  pkgconfig(gio-2.0)
 Requires:       7zip
 Requires:       dwarfs
 Requires:       flatpak-spawn
+Requires:       libnotify-tools
 Requires:       python3-dbus-python >= 1.2.18
 Requires:       python3-desktop-entry-lib >= 5.0
 Requires:       python3-ftputil >= 5.1.0

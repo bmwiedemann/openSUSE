@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 15 12:07:13 UTC 2026 - ecsos <ecsos@opensuse.org>
+
+- Insert missing requires libnotify-tools for
+  command "gearlever --fetch-updates"
+
+-------------------------------------------------------------------
 Wed Jul 29 20:53:28 UTC 2026 - Jaime Marquínez Ferrándiz <jaime.marquinez.ferrandiz@fastmail.net>
 
 - Update to version 4.6.2:
@@ -14,6 +20,40 @@ Wed Jul 29 20:53:28 UTC 2026 - Jaime Marquínez Ferrándiz <jaime.marquinez.ferr
   * Add Slovak language
   * preserve custom exec arguments on update
   * Updated pt-PT translation with new string added
+  * version bump
+  * added prepare update status
+  * fixed missing current download property
+  * Update Project-Id-Version and Content-Type in zh_TW.po
+  * Remove 'General' translation from zh_TW.po
+  * Update LINGUAS
+  * Update LINGUAS to add Hebrew
+  * Add zh_TW translation
+  * Add Hebrew
+
+-------------------------------------------------------------------
+Sat Jul 19 09:21:11 UTC 2026 - ecsos <ecsos@opensuse.org>
+
+- Update to version 4.6.1:
+  * version bump
+  * check before update for custom args, only then apply
+  * preserve custom exec arguments on update
+
+-------------------------------------------------------------------
+Sat Jul 19 09:21:01 UTC 2026 - ecsos <ecsos@opensuse.org>
+
+- Update to version 4.6.0:
+  * Update it.mijorus.gearlever.metainfo.xml.in
+  * Update meson.build
+  * feat: add machine-readable list output
+  * fix: make back button visible again when multi-update finishes
+  * Update LINGUAS
+  * Add Slovak language
+  * Updated pt-PT translation with new string added
+
+-------------------------------------------------------------------
+Sat Jul 19 09:20:39 UTC 2026 - ecsos <ecsos@opensuse.org>
+
+- Update to version 4.5.5:
   * version bump
   * added prepare update status
   * fixed missing current download property

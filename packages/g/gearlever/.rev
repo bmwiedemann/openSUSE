@@ -292,4 +292,15 @@
 </comment>
     <requestid>1368415</requestid>
   </revision>
+  <revision rev="23" vrev="2">
+    <srcmd5>27a12508bdeb72017772a392bad63073</srcmd5>
+    <version>4.6.2</version>
+    <time>1797435804</time>
+    <user>anag_factory</user>
+    <comment>- Insert missing requires libnotify-tools for
+  command &quot;gearlever --fetch-updates&quot;
+- Add missing entries in changelog for previous releases
+</comment>
+    <requestid>1406335</requestid>
+  </revision>
 </revisionlist>
