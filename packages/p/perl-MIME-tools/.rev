@@ -419,4 +419,26 @@
     	  Labs Security.</comment>
     <requestid>1401700</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>b7bfcf318537bb262eca171f1e56b080</srcmd5>
+    <version>5.524.0</version>
+    <time>1797435637</time>
+    <user>anag_factory</user>
+    <comment>- updated to 5.524.0 (5.524)
+   see /usr/share/doc/packages/perl-MIME-tools/ChangeLog
+  5.524	  2026-12-10  Dianne Skoll &lt;dianne@skoll.ca&gt;
+  	* VERSION 5.524 RELEASED
+  	* Many of the improvements in this version were made by
+  	  Christian Herdtweck.  Thank you!
+  	* Add &quot;use strict;&quot; and &quot;use warnings;&quot; to all Perl modules.
+  	* Strip CR as well as LF when unfolding parameter fields.
+  	* Ignore benign duplicate parameter values.  These are values
+  	  that are duplicated, but which each decode to exactly the
+  	  same value.
+  	* Do not use &quot;defined-or&quot; operator // to support older Perl versions
+  	  that lack it.
+  	* Ignore duplicates of headers that should be unique, but that have
+  	  identical values.</comment>
+    <requestid>1406244</requestid>
+  </revision>
 </revisionlist>

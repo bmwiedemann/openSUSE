@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Thu Dec 10 18:37:35 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 5.524.0 (5.524)
+   see /usr/share/doc/packages/perl-MIME-tools/ChangeLog
+
+  5.524	  2026-12-10  Dianne Skoll <dianne@skoll.ca>
+  	* VERSION 5.524 RELEASED
+  	* Many of the improvements in this version were made by
+  	  Christian Herdtweck.  Thank you!
+  	* Add "use strict;" and "use warnings;" to all Perl modules.
+  	* Strip CR as well as LF when unfolding parameter fields.
+  	* Ignore benign duplicate parameter values.  These are values
+  	  that are duplicated, but which each decode to exactly the
+  	  same value.
+  	* Do not use "defined-or" operator // to support older Perl versions
+  	  that lack it.
+  	* Ignore duplicates of headers that should be unique, but that have
+  	  identical values.
+
+-------------------------------------------------------------------
 Mon Nov 23 16:03:46 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 5.523.0 (5.523)
