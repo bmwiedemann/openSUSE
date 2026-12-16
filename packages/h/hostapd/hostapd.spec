@@ -30,6 +30,10 @@ Source2:        %{name}.keyring
 Source3:        config
 Source4:        hostapd.service
 Source5:        apparmor-usr.sbin.hostapd
+# PATCH-FIX-UPSTREAM CVE-2026-151535 bsc#1295995
+Patch0:         0001-RSN-Verify-EAPOL-Key-frame-length-against-the-MIC-le.patch
+# PATCH-FIX-UPSTREAM CVE-2026-151535 bsc#1295995
+Patch1:         0002-RSN-Clear-EAPOL-Key-hash-algorithm-when-removing-the.patch
 BuildRequires:  openssl-devel
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(libnl-3.0) >= 3.0

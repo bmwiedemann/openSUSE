@@ -554,4 +554,17 @@ ChangeLog for hostapd since 2.4:
 </comment>
     <requestid>1403646</requestid>
   </revision>
+  <revision rev="56" vrev="2">
+    <srcmd5>03c34cca4e30cf1b6fa7db9a9dfb54af</srcmd5>
+    <version>2.12.2</version>
+    <time>1797435683</time>
+    <user>anag_factory</user>
+    <comment>- hostapd: a heap out-of-bounds read and write vulnerability in
+  wpa_verify_key_mic() in src/ap/wpa_auth.c
+  (CVE-2026-151535, bsc#1295995)
+  * add 0001-RSN-Verify-EAPOL-Key-frame-length-against-the-MIC-le.patch
+  * add 0002-RSN-Clear-EAPOL-Key-hash-algorithm-when-removing-the.patch
+</comment>
+    <requestid>1406266</requestid>
+  </revision>
 </revisionlist>
