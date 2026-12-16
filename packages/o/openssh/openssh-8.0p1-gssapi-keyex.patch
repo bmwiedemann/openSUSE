@@ -3454,7 +3454,7 @@ Index: openssh-10.3p1/sshconnect2.c
  	free(hkalgs);
  
  	/* start key exchange */
-@@ -272,16 +313,46 @@ ssh_kex2(struct ssh *ssh, char *host, st
+@@ -272,16 +313,39 @@ ssh_kex2(struct ssh *ssh, char *host, st
  	ssh->kex->kex[KEX_DH_GEX_SHA1] = kexgex_client;
  	ssh->kex->kex[KEX_DH_GEX_SHA256] = kexgex_client;
  	ssh->kex->kex[KEX_ECDH_SHA2] = kex_gen_client;
@@ -3490,19 +3490,12 @@ Index: openssh-10.3p1/sshconnect2.c
  	kex_proposal_free_entries(myproposal);
  
 +#if defined(GSSAPI) && defined(WITH_OPENSSL)
-+	/* repair myproposal after it was crumpled by the */
-+	/* ext-info removal above */
-+	if (gss) {
-+		orig = myproposal[PROPOSAL_KEX_ALGS];
-+		xasprintf(&myproposal[PROPOSAL_KEX_ALGS],
-+		    "%s,%s", gss, orig);
-+		free(gss);
-+	}
++	free(gss);
 +#endif
  #ifdef DEBUG_KEXDH
  	/* send 1st encrypted/maced/compressed message */
  	if ((r = sshpkt_start(ssh, SSH2_MSG_IGNORE)) != 0 ||
-@@ -370,6 +441,7 @@ static int input_gssapi_response(int typ
+@@ -370,6 +434,7 @@ static int input_gssapi_response(int typ
  static int input_gssapi_token(int type, uint32_t, struct ssh *);
  static int input_gssapi_error(int, uint32_t, struct ssh *);
  static int input_gssapi_errtok(int, uint32_t, struct ssh *);
@@ -3510,7 +3503,7 @@ Index: openssh-10.3p1/sshconnect2.c
  #endif
  
  void	userauth(struct ssh *, char *);
-@@ -386,6 +458,11 @@ static char *authmethods_get(void);
+@@ -386,6 +451,11 @@ static char *authmethods_get(void);
  
  Authmethod authmethods[] = {
  #ifdef GSSAPI
@@ -3522,7 +3515,7 @@ Index: openssh-10.3p1/sshconnect2.c
  	{"gssapi-with-mic",
  		userauth_gssapi,
  		userauth_gssapi_cleanup,
-@@ -760,12 +837,32 @@ userauth_gssapi(struct ssh *ssh)
+@@ -760,12 +830,32 @@ userauth_gssapi(struct ssh *ssh)
  	OM_uint32 min;
  	int r, ok = 0;
  	gss_OID mech = NULL;
@@ -3556,7 +3549,7 @@ Index: openssh-10.3p1/sshconnect2.c
  
  	/* Check to see whether the mechanism is usable before we offer it */
  	while (authctxt->mech_tried < authctxt->gss_supported_mechs->count &&
-@@ -774,13 +871,15 @@ userauth_gssapi(struct ssh *ssh)
+@@ -774,13 +864,15 @@ userauth_gssapi(struct ssh *ssh)
  		    elements[authctxt->mech_tried];
  		/* My DER encoding requires length<128 */
  		if (mech->length < 128 && ssh_gssapi_check_mechanism(&gssctxt,
@@ -3573,7 +3566,7 @@ Index: openssh-10.3p1/sshconnect2.c
  	if (!ok || mech == NULL)
  		return 0;
  
-@@ -1014,6 +1113,55 @@ input_gssapi_error(int type, uint32_t pl
+@@ -1014,6 +1106,55 @@ input_gssapi_error(int type, uint32_t pl
  	free(lang);
  	return r;
  }

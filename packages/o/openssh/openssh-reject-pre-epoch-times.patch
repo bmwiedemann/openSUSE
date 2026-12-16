@@ -1,0 +1,104 @@
+From 407de08cb84fe354ffc6735f1728c41f205d7987 Mon Sep 17 00:00:00 2001
+From: "djm@openbsd.org" <djm@openbsd.org>
+Date: Thu, 26 Nov 2026 19:25:34 +0000
+Subject: [PATCH] upstream: make parse_absolute_time() reject times before
+ epoch
+
+Anthropic ANT-2026-X3MEZKOG
+
+OpenBSD-Commit-ID: c227fe2e26a82a9ee24f9df07aadfe6c537080c1
+---
+ misc.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/misc.c b/misc.c
+index fb3ec2bee40c..b1761fe97a07 100644
+--- a/misc.c
++++ b/misc.c
+#@@ -1,4 +1,4 @@
+#-/* $OpenBSD: misc.c,v 1.223 2026/10/30 08:07:36 djm Exp $ */
+#+/* $OpenBSD: misc.c,v 1.224 2026/11/26 19:25:34 djm Exp $ */
+# /*
+#  * Copyright (c) 2000 Markus Friedl.  All rights reserved.
+#  * Copyright (c) 2005-2020 Damien Miller.  All rights reserved.
+@@ -2625,6 +2625,9 @@ parse_absolute_time(const char *s, uint64_t *tp)
+ 		if ((tt = mktime(&tm)) == -1 && tm.tm_wday == -1)
+ 			return SSH_ERR_INVALID_FORMAT;
+ 	}
++	/* *tp is unsigned, so times before the epoch can't be represented */
++	if (tt < 0)
++		return SSH_ERR_INVALID_FORMAT;
+ 	/* success */
+ 	*tp = (uint64_t)tt;
+ 	return 0;
+From 069c6b356dc384fd8bcb0aea80473524a6f120cc Mon Sep 17 00:00:00 2001
+From: "djm@openbsd.org" <djm@openbsd.org>
+Date: Thu, 26 Nov 2026 19:27:26 +0000
+Subject: [PATCH] upstream: check parse_absolute_time() with times before epoch
+
+Anthropic ANT-2026-X3MEZKOG
+
+OpenBSD-Regress-ID: e371c45ee2ca51ecda10072c0126d53136615b7e
+---
+ regress/unittests/misc/test_convtime.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/regress/unittests/misc/test_convtime.c b/regress/unittests/misc/test_convtime.c
+index 83af8c8c8118..314179517d70 100644
+--- a/regress/unittests/misc/test_convtime.c
++++ b/regress/unittests/misc/test_convtime.c
+#@@ -1,4 +1,4 @@
+#-/* 	$OpenBSD: test_convtime.c,v 1.4 2025/12/05 07:43:24 djm Exp $ */
+#+/* 	$OpenBSD: test_convtime.c,v 1.5 2026/11/26 19:27:26 djm Exp $ */
+# /*
+#  * Regress test for misc time conversion functions.
+#  *
+@@ -149,6 +149,16 @@ test_convtime(void)
+ 	    SSH_ERR_INVALID_FORMAT);
+ 	ASSERT_INT_EQ(parse_absolute_time("20000101UTCUTC", &t),
+ 	    SSH_ERR_INVALID_FORMAT);
++	/* Before the epoch */
++	ASSERT_INT_EQ(parse_absolute_time("19691231", &t),
++	    SSH_ERR_INVALID_FORMAT);
++	ASSERT_INT_EQ(parse_absolute_time("19691231Z", &t),
++	    SSH_ERR_INVALID_FORMAT);
++	ASSERT_INT_EQ(parse_absolute_time("19691231235959UTC", &t),
++	    SSH_ERR_INVALID_FORMAT);
++	/* Epoch itself */
++	ASSERT_INT_EQ(parse_absolute_time("19700101Z", &t), 0);
++	ASSERT_U64_EQ(t, 0);
+ 
+ 	TEST_DONE();
+ }
+From 21754aaeb18ce6cb632bc58b5d95b56560779d3d Mon Sep 17 00:00:00 2001
+From: "djm@openbsd.org" <djm@openbsd.org>
+Date: Sat, 28 Nov 2026 02:41:23 +0000
+Subject: [PATCH] upstream: in parse_absolute_time() reject any time with a
+ year
+
+before 1970; makes things simpler for portable
+
+OpenBSD-Commit-ID: b6e245b80b9f92cb583586bb0cc9e49ee82d6123
+---
+ misc.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/misc.c b/misc.c
+index 8558246cbada..8da7611309ef 100644
+--- a/misc.c
++++ b/misc.c
+#@@ -1,4 +1,4 @@
+#-/* $OpenBSD: misc.c,v 1.225 2026/11/26 20:05:40 djm Exp $ */
+#+/* $OpenBSD: misc.c,v 1.226 2026/11/28 02:41:23 djm Exp $ */
+# /*
+#  * Copyright (c) 2000 Markus Friedl.  All rights reserved.
+#  * Copyright (c) 2005-2020 Damien Miller.  All rights reserved.
+@@ -2627,6 +2627,8 @@ parse_absolute_time(const char *s, uint64_t *tp)
+ 	memset(&tm, 0, sizeof(tm));
+ 	if ((cp = strptime(buf, fmt, &tm)) == NULL || *cp != '\0')
+ 		return SSH_ERR_INVALID_FORMAT;
++	if (tm.tm_year < 70)
++		return SSH_ERR_INVALID_FORMAT;
+ 	if (is_utc) {
+ 		tm.tm_wday = -1;	/* sentinel for error */
+ 		if ((tt = timegm(&tm)) == -1 && tm.tm_wday == -1)

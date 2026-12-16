@@ -106,7 +106,7 @@ Index: openssh-10.0p1/loginrec.c
  #ifdef CUSTOM_SYS_AUTH_RECORD_LOGIN
  	if (li->type == LTYPE_LOGIN &&
  	    !sys_auth_record_login(li->username,li->hostname,li->line,
-@@ -1459,6 +1469,100 @@ wtmpdb_write_entry(struct logininfo *li)
+@@ -1459,6 +1469,121 @@ wtmpdb_write_entry(struct logininfo *li)
  	default:
  		logit_f("invalid type field");
  		return (0);
@@ -143,19 +143,32 @@ Index: openssh-10.0p1/loginrec.c
 +				 "Id", &error, &session_id) < 0)
 +    {
 +      logit("logind: cannot get session ID");
++      sd_bus_error_free(&error);
 +      sd_bus_unref(bus);
 +      return (0);
 +    }
 +
 +  if (strncmp(li->line, "/dev/", 5) != 0)
-+    snprintf (buf, sizeof(buf), "/dev/%s", li->line);
++    {
++      snprintf (buf, sizeof(buf), "/dev/%s", li->line);
++      tty = buf;
++    }
 +  else
 +    tty = li->line;
 +
 +  fd = open(tty, O_RDWR|O_CLOEXEC|O_NOCTTY);
++  if (fd < 0)
++    {
++      logit("logind: cannot open %s: %s", tty, strerror(errno));
++      free(session_id);
++      sd_bus_unref(bus);
++      return (0);
++    }
 +
 +  if (asprintf (&dbus_path, DBUS_PATH, session_id) < 0)
 +  {
++    close(fd);
++    free(session_id);
 +    sd_bus_unref(bus);
 +    return (0);
 +  }
@@ -165,6 +178,9 @@ Index: openssh-10.0p1/loginrec.c
 +			 "b", 1) < 0) {
 +    logit("logind: cannot take control");
 +    free(dbus_path);
++    close(fd);
++    free(session_id);
++    sd_bus_error_free(&error);
 +    sd_bus_unref(bus);
 +    return (0);
 +  }
@@ -177,13 +193,18 @@ Index: openssh-10.0p1/loginrec.c
 +    else
 +      logit("logind: logind does not support SetTTY (%s, %s): %s", session_id, tty, strerror(-r));
 +    free(dbus_path);
++    close(fd);
++    free(session_id);
++    sd_bus_error_free(&error);
 +    sd_bus_unref(bus);
 +    return (0);
 +  }
 +
++  close(fd);
 +  free(dbus_path);
++  free(session_id);
 +
-+  if (r = sd_bus_flush(bus) < 0) {
++  if ((r = sd_bus_flush(bus)) < 0) {
 +    logit("logind: bus flush failed: %s", strerror(-r));
 +    sd_bus_unref(bus);
 +    return (0);

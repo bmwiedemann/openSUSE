@@ -176,7 +176,17 @@ Patch106:       openssh-7.6p1-cleanup-selinux.patch
 Patch107:       openssh-send-extra-term-env.patch
 # PATCH-FIX-SUSE openssh-7.7p1-gssapi-new-unique.patch bsc#1258166 hpj@suse.com -- SSSD non-file ccache: krb5 new_unique
 Patch108:       openssh-7.7p1-gssapi-new-unique.patch
+# PATCH-FIX-SUSE openssh-scp-umask-preserve-permissions.patch bsc#1241667 cxiong@suse.com -- Preserve directory permissions on recursive scp/sftp download
+Patch110:       openssh-scp-umask-preserve-permissions.patch
+# PATCH-FEATURE-SUSE openssh-fips-allowlist.patch jsc#PED-17037 -- Allow the mlkem768nistp256-sha256 key exchange in FIPS mode
+Patch111:       openssh-fips-allowlist.patch
+# PATCH-FEATURE-SUSE openssh-mlkem768nistp256-default-kex.patch jsc#PED-17037 -- Add mlkem768nistp256-sha256 to the default key exchange proposal
+Patch112:       openssh-mlkem768nistp256-default-kex.patch
+# PATCH-FIX-SUSE openssh-gss-fix-rekey-credentials.patch bsc#1295828 -- Keep the GSSAPI client state at a key re-exchange after authentication
+Patch113:       openssh-gss-fix-rekey-credentials.patch
 # 200..300 -- Patches submitted to upstream
+# PATCH-FIX-UPSTREAM openssh-reject-pre-epoch-times.patch bsc#1295827 -- make parse_absolute_time() reject times before epoch
+Patch200:       openssh-reject-pre-epoch-times.patch
 # 1000..2000 -- Conditional patches
 %if %{with crypto_policies}
 # PATCH-FEATURE-SUSE openssh-9.6p1-crypto-policies.patch bsc#1211301 -- Integrate system-wide crypto-policies(7)
@@ -683,17 +693,17 @@ test -f /etc/ssh/ssh_config.rpmsave && mv -v /etc/ssh/ssh_config.rpmsave /etc/ss
 %if %{with allow_root_password_login_by_default}
 %files server-config-disallow-rootlogin
 %if %{defined _distconfdir}
-%{_distconfdir}/ssh/sshd_config.d/51-permit-root-login.conf
+%attr(0600,root,root) %{_distconfdir}/ssh/sshd_config.d/51-permit-root-login.conf
 %else
-%config(noreplace) %{_sysconfdir}/ssh/sshd_config.d/51-permit-root-login.conf
+%attr(0600,root,root) %config(noreplace) %{_sysconfdir}/ssh/sshd_config.d/51-permit-root-login.conf
 %endif
 %else
 
 %files server-config-rootlogin
 %if %{defined _distconfdir}
-%{_distconfdir}/ssh/sshd_config.d/50-permit-root-login.conf
+%attr(0600,root,root) %{_distconfdir}/ssh/sshd_config.d/50-permit-root-login.conf
 %else
-%config(noreplace) %{_sysconfdir}/ssh/sshd_config.d/50-permit-root-login.conf
+%attr(0600,root,root) %config(noreplace) %{_sysconfdir}/ssh/sshd_config.d/50-permit-root-login.conf
 %endif
 %endif
 

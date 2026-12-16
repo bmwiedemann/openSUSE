@@ -1,0 +1,12 @@
+Index: openssh-10.6p2/myproposal.h
+===================================================================
+--- openssh-10.6p2.orig/myproposal.h
++++ openssh-10.6p2/myproposal.h
+@@ -28,6 +28,7 @@
+ 	"mlkem768x25519-sha256," \
+ 	"sntrup761x25519-sha512," \
+ 	"sntrup761x25519-sha512@openssh.com," \
++	"mlkem768nistp256-sha256," \
+ 	"curve25519-sha256," \
+ 	"curve25519-sha256@libssh.org," \
+ 	"ecdh-sha2-nistp256," \

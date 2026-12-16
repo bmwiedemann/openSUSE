@@ -1,0 +1,13 @@
+Index: openssh-10.6p2/sftp-client.c
+===================================================================
+--- openssh-10.6p2.orig/sftp-client.c
++++ openssh-10.6p2/sftp-client.c
+@@ -2023,7 +2023,7 @@ download_dir_internal(struct sftp_conn *
+ 			    "\"%s\"", dst);
+ 	}
+ 
+-	if (mode != tmpmode && chmod(dst, mode) == -1)
++	if ((preserve_flag || mode != tmpmode) && chmod(dst, mode) == -1)
+ 		error("local chmod directory \"%s\": %s", dst,
+ 		    strerror(errno));
+ 

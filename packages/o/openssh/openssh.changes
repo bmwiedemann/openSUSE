@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Sun Dec 13 18:24:49 UTC 2026 - Hans Petter Jansson <hpj@suse.com>
+
+- Add openssh-gss-fix-rekey-credentials.patch (bsc#1295828). This
+  keeps sshd from resetting GSSAPI state on rekey, which broke
+  GSSAPIStoreCredentialsOnRekey.
+- Add openssh-reject-pre-epoch-times.patch (bsc#1295827) from
+  upstream. This rejects dates before 1970 again. Such a date
+  resulted in a key that never expires.
+- Add openssh-scp-umask-preserve-permissions.patch (bsc#1241667),
+  preserving remote directory permissions on recursive downloads
+  with -p.
+- Add openssh-mlkem768nistp256-default-kex.patch (jsc#PED-17037),
+  adding the algorithm to the default list of proposals.
+- Add openssh-fips-allowlist.patch (jsc#PED-17037), allowing the
+  mlkem768nistp256-sha256 algorithm in FIPS mode.
+- Update openssh-8.0p1-gssapi-keyex.patch (bsc#1295832), fixing a
+  use-after-free in the client when GSSAPIKeyExchange is enabled.
+- Update logind_set_tty.patch (bsc#1289488), fixing a file
+  descriptor leak.
+- Update openssh-7.7p1-fips.patch (bsc#1295833), removing the
+  OPENSSL_HAS_ECC conditionals that upstream dropped in 10.5. These
+  kept sshd from starting in FIPS mode.
+- Install *-permit-root-login.conf with 600 permissions instead of
+  644 (bsc#1285690).
+
+-------------------------------------------------------------------
 Fri Nov  6 00:04:42 UTC 2026 - Antonio Larrosa <alarrosa@suse.com>
 
 - Update to openssh 10.6p2:

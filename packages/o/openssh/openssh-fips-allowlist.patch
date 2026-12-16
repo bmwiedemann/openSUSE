@@ -1,0 +1,13 @@
+Index: openssh-10.6p2/kex-names.c
+===================================================================
+--- openssh-10.6p2.orig/kex-names.c
++++ openssh-10.6p2/kex-names.c
+@@ -110,6 +110,8 @@ static const struct kexalg kexalgs_fips1
+ 	    SSH_DIGEST_SHA384, KEX_NOT_PQ },
+ 	{ KEX_ECDH_SHA2_NISTP521, KEX_ECDH_SHA2, NID_secp521r1,
+ 	    SSH_DIGEST_SHA512, KEX_NOT_PQ },
++	{ KEX_MLKEM768NISTP256_SHA256, KEX_KEM_MLKEM768ECDH_SHA256,
++	    NID_X9_62_prime256v1, SSH_DIGEST_SHA256, KEX_IS_PQ },
+ #endif /* WITH_OPENSSL */
+ 	{ NULL, -1, -1, -1, 0},
+ };
