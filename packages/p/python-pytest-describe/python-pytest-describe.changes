@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec 16 05:10:46 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 3.2.0:
+  * Support passing fixture names as arguments to describe blocks and
+    shared behaviors
+  * Add `describe_docstrings` ini option to use docstrings as block
+    names in test reports
+  * Add `get_describe_functions()` public helper for reporting plugins
+  * Ship complete type hints across the package
+  * Drop support for Python 3.9 and pytest 6
+
+-------------------------------------------------------------------
+Wed Dec 17 04:23:10 UTC 2025 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 3.1.0:
+  * This version supports pytest 6.0 to 9.0 on Python 3.9 to 3.14.
+- Build system switched to uv-build.
+
+-------------------------------------------------------------------
 Tue Jul  1 02:59:27 UTC 2025 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Skip a broken test with Pytest 8.4.
