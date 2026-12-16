@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  8 17:17:47 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add dumbbench-caseresampling-median.patch: Fix expected median of even-length array for Statistics::CaseResampling >= 1.00.
+
+-------------------------------------------------------------------
 Wed Oct 16 05:33:24 UTC 2024 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.505.0 (0.505)

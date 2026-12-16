@@ -39,4 +39,12 @@
     <comment></comment>
     <requestid>1235285</requestid>
   </revision>
+  <revision rev="6" vrev="2">
+    <srcmd5>27b66f54308da542ff25d6ab7537f857</srcmd5>
+    <version>0.505.0</version>
+    <time>1797435630</time>
+    <user>anag_factory</user>
+    <comment>- Add dumbbench-caseresampling-median.patch: Fix expected median of even-length array for Statistics::CaseResampling &gt;= 1.00.</comment>
+    <requestid>1406240</requestid>
+  </revision>
 </revisionlist>

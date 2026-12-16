@@ -1,0 +1,20 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Fix expected median of even-length array for Statistics::CaseResampling >= 1.00
+References: https://github.com/tsee/dumbbench/issues
+
+Statistics::CaseResampling 1.00 fixed the median calculation for even-length
+samples to average the two middle elements (Hyndman-Fan Type 7 interpolation)
+rather than truncating the integer index. For [1, 2, 3, 4, 5, 12], the median
+is 3.5, not 3.
+
+--- a/t/010_stats.t
++++ b/t/010_stats.t
+@@ -15,7 +15,7 @@ is_approx($s->median, 3);
+
+ push @$data, 12;
+ is_approx($s->mean, (1+2+3+4+5+12)/6);
+-is_approx($s->median, 3);
++is_approx($s->median, 3.5);
+
+ push @$data, 13, 14, 15, 16, 17;
+ my @sorted = sort { $a <=> $b } @$data;

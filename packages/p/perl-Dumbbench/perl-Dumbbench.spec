@@ -27,6 +27,9 @@ Summary:        More reliable benchmarking with the least amount of thinking
 URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/B/BD/BDFOY/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
+# PATCH-FIX-UPSTREAM dumbbench-caseresampling-median.patch gh#tsee/dumbbench#0 -- Fix expected median of even-length array for Statistics::CaseResampling >= 1.00
+Patch0:         dumbbench-caseresampling-median.patch
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
@@ -83,7 +86,7 @@ Please note that 'Dumbbench' works entirely with wallclock time as reported
 by 'Time::HiRes'' 'time()' function.
 
 %prep
-%autosetup  -n %{cpan_name}-%{cpan_version}
+%autosetup -p1 -n %{cpan_name}-%{cpan_version}
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor
