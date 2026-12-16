@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec 14 12:02:52 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Split test suite into a multibuild flavor 'test' to avoid pulling heavy test dependencies (GitPython, pytest, etc.) into the main build
+
+-------------------------------------------------------------------
 Fri Sep 18 04:26:40 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 0.21.1:

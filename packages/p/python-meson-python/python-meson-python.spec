@@ -17,8 +17,17 @@
 #
 
 
+%global flavor @BUILD_FLAVOR@%{nil}
+%if "%{flavor}" == "test"
+%define psuffix -test
+%bcond_without test
+%else
+%define psuffix %{nil}
+%bcond_with test
+%endif
+
 %{?sle15_python_module_pythons}
-Name:           python-meson-python
+Name:           python-meson-python%{psuffix}
 Version:        0.21.1
 Release:        0
 Summary:        Meson Python build backend (PEP 517)
@@ -45,7 +54,9 @@ Requires:       meson >= 1.2.3
 %else
 Requires:       meson >= 0.64.0
 %endif
+%if %{with test}
 # SECTION test
+BuildRequires:  %{python_module meson-python = %{version}}
 BuildRequires:  %{python_module Cython}
 BuildRequires:  %{python_module GitPython}
 BuildRequires:  %{python_module build}
@@ -57,6 +68,7 @@ BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  patchelf
 # /SECTION
+%endif
 %python_subpackages
 
 %description
@@ -69,13 +81,20 @@ modules implemented in languages such as C, C++, Cython, Fortran, Pythran, or Ru
 %autosetup -p1 -n meson_python-%{version}
 
 %build
+%if !%{with test}
 %pyproject_wheel
 
+%endif
+
 %install
+%if !%{with test}
 %pyproject_install
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
 
+%endif
+
 %check
+%if %{with test}
 # the test suite fails with SOURCE_DATE_EPOCH set
 unset SOURCE_DATE_EPOCH
 # test suite path issues
@@ -85,10 +104,15 @@ find tests -name build -type d -prune -print -exec rm -r {} +
 $python -m pytest -v -k "not ($donttest)"
 }
 
+%endif
+
+%if !%{with test}
 %files %{python_files}
 %license LICENSE
 %doc README.rst
 %{python_sitelib}/mesonpy
 %{python_sitelib}/meson_python-%{version}.dist-info
+
+%endif
 
 %changelog
