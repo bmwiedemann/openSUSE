@@ -26,6 +26,7 @@ Group:          Productivity/Archiving/Compression
 URL:            https://lz4.github.io/lz4/
 #Git-Clone:	https://github.com/lz4/lz4
 Source:         https://github.com/lz4/lz4/archive/v%version.tar.gz
+Source10:       lz4-tests-run
 Source99:       baselibs.conf
 Patch2:         lz-export.diff
 BuildRequires:  cmake
@@ -41,6 +42,21 @@ LZP2 fork and provides better compression ratio for text files.
 
 This subpackage provides a GPL command-line utility to make use of
 the LZ4 algorithm.
+
+%package tests
+Summary:        Upstream testsuite for lz4
+License:        GPL-2.0-or-later
+Requires:       %name = %version-%release
+Requires:       coreutils
+Requires:       diffutils
+Requires:       gawk
+Requires:       grep
+Requires:       sed
+
+%description tests
+Upstream command line tests for lz4, run against the installed tools.
+Run %_libexecdir/lz4-tests/run to execute them; it prints a
+pass/fail/skip summary.
 
 %package -n %lname
 Summary:        Hash-based predictive Lempel–Ziv compressor
@@ -77,12 +93,45 @@ applications that want to make use of liblz4.
 cd build/cmake/
 %cmake -DBUILD_STATIC_LIBS:BOOL=OFF
 %cmake_build
+# Build the CLI test helpers without running the test suite here.
+cd %_builddir/%name-%version
+%make_build -C tests CFLAGS="-g0" datagen checkFrame
 
 %install
 cd build/cmake/
 %cmake_install
 LD_LIBRARY_PATH="%buildroot/%_libdir" ldd -r "%buildroot/%_bindir/lz4"
 %fdupes %buildroot/%_mandir
+
+cd %_builddir/%name-%version
+testsdir="%buildroot/%_libexecdir/lz4-tests"
+install -d "$testsdir/cli" "$testsdir/data/goldenSamples" "$testsdir/tools"
+# tests/Makefile's test-lz4 target names every CLI script it runs.  Derive
+# that list here so an upstream rename or drop fails this build instead of
+# silently lowering coverage.
+expected=$(sed -n 's|^[[:space:]]*\./cli/\(test-lz4[^[:space:]]*\)\.sh.*|\1|p' tests/Makefile | sort -u)
+[ -n "$expected" ] || { echo "cannot derive the CLI test list from tests/Makefile" >&2; exit 1; }
+for t in $expected; do
+	[ -f "tests/cli/$t.sh" ] || { echo "missing tests/cli/$t.sh" >&2; exit 1; }
+	install -m 0755 "tests/cli/$t.sh" "$testsdir/cli/"
+done
+shipped=$(cd tests/cli && ls test-lz4*.sh | sed 's/\.sh$//' | sort)
+if [ "$expected" != "$shipped" ]; then
+	echo "tests/Makefile and tests/cli disagree on the CLI test set" >&2
+	echo "Makefile: $expected" >&2
+	echo "cli:      $shipped" >&2
+	exit 1
+fi
+printf '%s\n' "$expected" > "$testsdir/expected-tests"
+install -m 0644 tests/data/goldenSamples/*.bin "$testsdir/data/goldenSamples/"
+for tool in datagen checkFrame; do
+	[ -x "tests/$tool" ] || { echo "missing tests/$tool" >&2; exit 1; }
+	install -m 0755 "$(readlink -f "tests/$tool")" "$testsdir/tools/$tool"
+	strip --strip-unneeded "$testsdir/tools/$tool"
+done
+install -d "%buildroot/%_licensedir/lz4-tests"
+install -m 0644 tests/data/COPYING "%buildroot/%_licensedir/lz4-tests/COPYING"
+install -m 0755 %SOURCE10 "$testsdir/run"
 
 %check
 cd build/cmake/
@@ -104,5 +153,20 @@ cd build/cmake/
 %_libdir/liblz4.so
 %_libdir/pkgconfig/*.pc
 %_libdir/cmake/lz4
+
+%files tests
+%license %_licensedir/lz4-tests/COPYING
+%dir %_licensedir/lz4-tests
+%dir %_libexecdir/lz4-tests
+%dir %_libexecdir/lz4-tests/cli
+%dir %_libexecdir/lz4-tests/data
+%dir %_libexecdir/lz4-tests/data/goldenSamples
+%dir %_libexecdir/lz4-tests/tools
+%_libexecdir/lz4-tests/run
+%_libexecdir/lz4-tests/expected-tests
+%_libexecdir/lz4-tests/cli/test-lz4*.sh
+%_libexecdir/lz4-tests/data/goldenSamples/*.bin
+%_libexecdir/lz4-tests/tools/datagen
+%_libexecdir/lz4-tests/tools/checkFrame
 
 %changelog

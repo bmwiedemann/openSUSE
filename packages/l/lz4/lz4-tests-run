@@ -1,0 +1,117 @@
+#!/bin/sh
+#
+# Run the upstream lz4 command line tests against the installed tools.
+#
+# The tests come from the same source tarball as the package.  They
+# normally run from the build tree through "make -C tests test-lz4";
+# here they run in a temporary directory against the installed lz4,
+# unlz4 and lz4cat, which is what QE and openQA exercise.
+
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+PATH="$here/tools:$PATH"
+export PATH
+export LC_ALL=C
+
+work=$(mktemp -d) || { echo "cannot create a temporary directory" >&2; exit 1; }
+trap 'rm -rf "$work"' EXIT INT TERM
+cp -a "$here/data" "$work/data" || { echo "cannot copy test data" >&2; exit 1; }
+cd "$work" || exit 1
+
+# tests/Makefile names the CLI scripts it runs; the build writes that
+# list to expected-tests so a rename or drop cannot silently reduce
+# coverage.
+list="$here/expected-tests"
+if [ ! -f "$list" ]; then
+	echo "missing test list $list" >&2
+	echo "SUMMARY: pass=0 fail=0 skip=0"
+	exit 1
+fi
+
+tests=
+missing=0
+while IFS= read -r name; do
+	[ -n "$name" ] || continue
+	if [ ! -f "$here/cli/$name.sh" ]; then
+		echo "missing expected test $here/cli/$name.sh" >&2
+		missing=$((missing + 1))
+	fi
+	tests="$tests $name"
+done < "$list"
+if [ "$missing" -ne 0 ]; then
+	echo "$missing expected test scripts are missing" >&2
+	echo "SUMMARY: pass=0 fail=0 skip=0"
+	exit 1
+fi
+
+pass=0
+fail=0
+skip=0
+
+free_kb() {
+	df -Pk "$work" | awk 'NR == 2 { print $4 }'
+}
+
+as_number() {
+	case "$1" in
+	''|*[!0-9]*) echo 0 ;;
+	*) echo "$1" ;;
+	esac
+}
+
+# The fast huge-file test streams 6 GB and writes two sparse 3 GB files;
+# on a sparse-capable filesystem its actual allocation is small, so 3 GiB
+# of free space is a safe margin.  The high-compression test only streams
+# data through pipes.  LZ4_TESTS_HUGE=0 skips both, =1 runs both
+# regardless of free space.
+need_kb() {
+	case "$1" in
+	test-lz4-fast-hugefile) echo 3145728 ;;
+	test-lz4hc-hugefile) echo 262144 ;;
+	*) echo 0 ;;
+	esac
+}
+
+for name in $tests; do
+	test_file="$here/cli/$name.sh"
+	timeout_s=360
+	case "$name" in
+	test-lz4-fast-hugefile|test-lz4hc-hugefile)
+		timeout_s=1800
+		case "${LZ4_TESTS_HUGE:-auto}" in
+		0)
+			echo "skip $name (LZ4_TESTS_HUGE=0)"
+			skip=$((skip + 1))
+			continue
+			;;
+		auto)
+			need=$(need_kb "$name")
+			avail=$(as_number "$(free_kb)")
+			if [ "$avail" -lt "$need" ]; then
+				echo "skip $name (needs $need KiB free, $avail KiB available)"
+				skip=$((skip + 1))
+				continue
+			fi
+			;;
+		esac
+		;;
+	esac
+
+	log="$work/$name.log"
+	timeout "$timeout_s" sh "$test_file" >"$log" 2>&1
+	rc=$?
+
+	if [ "$rc" -eq 0 ]; then
+		echo "pass $name"
+		pass=$((pass + 1))
+	else
+		echo "FAIL $name (exit $rc)"
+		sed 's/^/    /' "$log"
+		fail=$((fail + 1))
+	fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

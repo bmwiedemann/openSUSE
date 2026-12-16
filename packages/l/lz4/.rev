@@ -196,4 +196,14 @@
     <comment></comment>
     <requestid>1398182</requestid>
   </revision>
+  <revision rev="25" vrev="3">
+    <srcmd5>683f8621d9b65083cedbb1f66953cb92</srcmd5>
+    <version>1.11.1</version>
+    <time>1797435480</time>
+    <user>anag_factory</user>
+    <comment>- Add the lz4-tests subpackage with the upstream CLI tests and the
+  lz4-tests-run runner source and the datagen/checkFrame helpers.
+  Run /usr/libexec/lz4-tests/run to test the installed tools.</comment>
+    <requestid>1405723</requestid>
+  </revision>
 </revisionlist>

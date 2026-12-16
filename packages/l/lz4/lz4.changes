@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 11 03:49:10 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the lz4-tests subpackage with the upstream CLI tests and the
+  lz4-tests-run runner source and the datagen/checkFrame helpers.
+  Run /usr/libexec/lz4-tests/run to test the installed tools.
+
+-------------------------------------------------------------------
 Tue Nov 17 13:40:42 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - remove -O0 - this disables FORTIFY_SOURCE and must not enter
