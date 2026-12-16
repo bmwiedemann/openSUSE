@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:15:47 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 1.26.12:
+  * Add a remote command mode (ART --cmd) to drive a running ART
+    instance and a server mode for ART-cli, with commands to apply
+    profiles, export, render thumbnails and query metadata, CLUT
+    parameters, configuration and version.
+  * CTL scripts: add hue/saturation parameters and show script
+    metadata (description, author, license) in the GUI.
+  * Port the green interpolation fix for RCD demosaic from darktable.
+  * Redo only what a profile change affects in the preview pipeline.
+  * Fix zoomed-out region previews showing too wide a field of view.
+  * Fix crashes in histogram matching on portrait images and with
+    unusable linked masks; fix a memory leak in preview rendering.
+  * ART-cli: report an input profile that cannot be loaded.
+  * Accept LCP files truncated before the closing root tag.
+  * File browser: grab focus when the mouse enters the window.
+  * Update camera matrices and translations.
+- Build with ART_BUILD_LIBART=OFF: the new libART client library has
+  no versioned soname and is not packaged.
+- Refresh fix-missing-lm.patch.
+
+-------------------------------------------------------------------
 Wed Nov 11 13:45:00 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to 1.26.11:

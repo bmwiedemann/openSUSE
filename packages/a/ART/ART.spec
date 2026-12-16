@@ -25,7 +25,7 @@
 %bcond_with    art_ctl
 %endif
 Name:           ART
-Version:        1.26.11
+Version:        1.26.12
 Release:        0
 Summary:        Rawtherapee fork with masks and simplified UI
 License:        GPL-3.0-or-later
@@ -92,6 +92,7 @@ export CC=gcc
 export CXX=g++
 %endif
 
+# libART (C client library for the server mode) has no versioned soname
 %cmake \
 %if 0%{?force_gcc_version}
     -DCMAKE_CXX_COMPILER=%{_bindir}/g++-%{?force_gcc_version} \
@@ -101,6 +102,7 @@ export CXX=g++
     -DCMAKE_C_FLAGS="$CFLAGS" \
     -DCACHE_NAME_SUFFIX="" \
     -DENABLE_LIBRAW="ON" \
+    -DART_BUILD_LIBART="OFF" \
 %if %{with art_ctl}
     -DENABLE_CTL="ON" \
     -DCTL_INCLUDE_DIR="%{_includedir}/CTL" \
