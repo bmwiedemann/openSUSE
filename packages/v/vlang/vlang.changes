@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Tue Dec  8 00:00:00 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 0.5.3:
+  * V3 is now the default compiler; the V 0.5.2 fallback and the
+    -new-compiler flag have been removed.
+  * net.http supports HTTP/2 for clients and servers, and opt-in
+    HTTP/3 for clients.
+  * VPM supports semantic version ranges and v.mod.lock.
+  * sync.arc provides atomic reference-counted values.
+  * os.execute and os.system are deprecated in favour of os.exec
+    and os.system_args.
+  * The json module is now the pure V json2 module, so cJSON is no
+    longer used.
+  * See /usr/share/doc/packages/vlang/CHANGELOG.md for the full
+    list of changes.
+- Update the bootstrap v.c snapshot and ship it zstd-compressed
+  (v.c.zst) to reduce the source size from 35 MB to 3.5 MB:
+  * fetch it with the download_url service and compress it with
+    the recompress service instead of download_files
+  * decompress it in %prep and add zstd to BuildRequires
+- Drop patches fixed upstream:
+  * 0006-net-urllib-reject-backslashes.patch (CVE-2026-67201)
+  * 0007-verify-https-certificates-by-default.patch (CVE-2026-82509)
+- Drop 0004-Fix-cJSON_GetErrorPos-undefined-reference.patch, as
+  cJSON is no longer used.
+- Drop 0005-Force-system-libgc-on-Linux.patch, as upstream already
+  links the system libgc on Linux.
+- Replace 0003-Unbundle-cJSON-and-zstd.patch with
+  0003-Unbundle-zstd.patch, rebased onto the new zstd module layout.
+- Drop the libcjson build and runtime requirements.
+
+-------------------------------------------------------------------
 Mon Nov 23 10:28:09 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
 
 - Update to use a versioned vendored markdown module instead

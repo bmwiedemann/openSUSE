@@ -16,14 +16,12 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-# git revisions
-%global vc_gitrev   bd654de8a3e275178908fe824d29f58c70baaae5
 # vendored markdown module for vdoc
 %global md_gitrev   55292d1aa5dc2ba79d53e3430306755a56d91b6b
 # custom paths and variables
 %global vflags      -cc gcc -d dynamic_boehm
 Name:           vlang
-Version:        0.5.2
+Version:        0.5.3
 Release:        0
 %global vexe_root   %{_libexecdir}/%{name}
 %global vexe        %{vexe_root}/%{name}
@@ -31,34 +29,32 @@ Summary:        The V Programming Language
 License:        MIT AND BSD-2-Clause
 URL:            https://vlang.io/
 Source0:        https://github.com/%{name}/v/archive/%{version}/%{name}-%{version}.tar.gz
-Source1:        https://github.com/%{name}/vc/raw/%{vc_gitrev}/v.c
+# Bootstrap C snapshot from https://github.com/vlang/vc, fetched and
+# zstd-compressed by the _service file (revision is set there)
+Source1:        v.c.zst
 # Vdoc requires markdown module
 Source2:        https://github.com/vlang/markdown/archive/%{md_gitrev}/markdown-%{md_gitrev}.tar.gz#/markdown.tar.gz
 Source99:       vlang-rpmlintrc
 Patch1:         0001-Link-to-distro-provided-mbedtls.patch
 Patch2:         0002-Disable-vdoc-testing.patch
-Patch3:         0003-Unbundle-cJSON-and-zstd.patch
-Patch4:         0004-Fix-cJSON_GetErrorPos-undefined-reference.patch
-Patch5:         0005-Force-system-libgc-on-Linux.patch
-Patch6:         0006-net-urllib-reject-backslashes.patch
-Patch7:         0007-verify-https-certificates-by-default.patch
+Patch3:         0003-Unbundle-zstd.patch
 
-BuildRequires:  (c_compiler or gcc)
+BuildRequires:  gcc
 BuildRequires:  diffutils
 BuildRequires:  fdupes
 BuildRequires:  findutils
 BuildRequires:  pkgconfig
+BuildRequires:  zstd
 # For VFLAGS="-d dynamic_boehm"
 BuildRequires:  pkgconfig(bdw-gc)
 BuildRequires:  pkgconfig(sqlite3)
-BuildRequires:  pkgconfig(libcjson)
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  (mbedtls-devel >= 3 with mbedtls-devel < 4)
 # For vshare tool
 BuildRequires:  pkgconfig(x11)
+Requires:       gcc
 Requires:       pkgconfig(sqlite3)
 Requires:       pkgconfig(bdw-gc)
-Requires:       pkgconfig(libcjson)
 Requires:       pkgconfig(libzstd)
 Requires:       (mbedtls-devel >= 3 with mbedtls-devel < 4)
 
@@ -84,12 +80,15 @@ This package contains examples for the V Programming Language.
 mkdir -p vlib/markdown
 tar -xf %{SOURCE2} --strip-components=1 -C vlib/markdown
 
+# Unpack the bootstrap C snapshot used for stage 0
+zstd -dc %{SOURCE1} > v.c
+
 %build
 export CC=cc
-export CFLAGS="${CFLAGS} -std=gnu11 -pthread -w"
 
 # Distro specific build flags
 %{set_build_flags}
+export CFLAGS="${CFLAGS} -std=gnu11 -pthread -w"
 
 export VFLAGS="%{vflags}"
 
@@ -107,8 +106,8 @@ export STAGE2_FLAGS='-nocache'
 %endif
 
 # stage 0: build the V compiler from the transpiled C code
-# Build intermediate stages without LTO to speed up bootstrapping
-${CC} ${CFLAGS/-flto=auto/} -o %{name}-stage0 %{SOURCE1} ${LDFLAGS/-flto=auto/} ${STAGE0_FLAGS}
+# Use minimal flags for the temporary bootstrap compiler
+${CC} -O2 -std=gnu11 -pthread -w -o %{name}-stage0 v.c ${STAGE0_FLAGS}
 # stage 1: build without parallelism
 ./%{name}-stage0 ${VFLAGS} ${STAGE1_FLAGS} -o %{name}-stage1 cmd/v
 # stage 2: build with parallelism and -prod
@@ -146,6 +145,7 @@ echo 'disable' > cmd/tools/.disable_autorecompilation
 chmod 0444    cmd/tools/.disable_autorecompilation
 
 %install
+export VFLAGS="%{vflags}"
 
 # Remove development files
 rm -rf \
@@ -193,7 +193,7 @@ cat << 'EOF' > %{buildroot}%{_bindir}/%{name}
 #!/bin/sh
 export VEXE="%{vexe}"
 export VCACHE="${HOME}/.cache/%{name}"
-export VFLAGS="${VFLAGS:-%{vflags}}"
+export VFLAGS="%{vflags} ${VFLAGS:-}"
 
 exec "${VEXE}" "$@"
 EOF

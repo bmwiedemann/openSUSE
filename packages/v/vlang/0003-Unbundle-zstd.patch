@@ -1,0 +1,25 @@
+Index: v-0.5.3/vlib/compress/zstd/zstd.c.v
+===================================================================
+--- v-0.5.3.orig/vlib/compress/zstd/zstd.c.v
++++ v-0.5.3/vlib/compress/zstd/zstd.c.v
+@@ -5,18 +5,8 @@
+ import os
+ import encoding.binary
+ 
+-#flag -I @VMODROOT/thirdparty/zstd
+-#flag linux -D_GNU_SOURCE
+-
+-// tcc advertises `__GNUC__ 4`, but does not provide `__builtin_prefetch`,
+-// so disable the prefetch hints in the bundled zstd/xxHash sources for it.
+-// NO_PREFETCH is defined empty, to match the ARM define in zstd.c.
+-$if tinyc {
+-	#flag -DNO_PREFETCH=
+-	#flag -DXXH_NO_PREFETCH
+-}
+-
+-#flag @VMODROOT/thirdparty/zstd/zstd.o
++#pkgconfig libzstd
++#include <zstd.h>
+ 
+ const frame_header_size_max = 18
+ const content_size_unknown = u64(-1)

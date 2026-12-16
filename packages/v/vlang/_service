@@ -1,3 +1,15 @@
 <services>
 	<service name="download_files" mode="manual" />
+	<!-- Bootstrap snapshot of the V compiler transpiled to C (Source1).
+	     Bump the revision in the path below when updating V. -->
+	<service name="download_url" mode="manual">
+		<param name="protocol">https</param>
+		<param name="host">github.com</param>
+		<param name="path">/vlang/vc/raw/18557c3625aff4d8d11afe56d7a72a275d604ef1/v.c</param>
+		<param name="filename">v.c</param>
+	</service>
+	<service name="recompress" mode="manual">
+		<param name="file">v.c</param>
+		<param name="compression">zstd</param>
+	</service>
 </services>
