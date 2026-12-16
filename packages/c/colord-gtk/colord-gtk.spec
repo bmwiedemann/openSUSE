@@ -27,12 +27,14 @@ Source0:        https://www.freedesktop.org/software/colord/releases/colord-gtk-
 Source1:        https://www.freedesktop.org/software/colord/releases/colord-gtk-%{version}.tar.xz.asc
 Source2:        %{name}.keyring
 Source99:       baselibs.conf
+BuildRequires:  dbus-1-daemon
 BuildRequires:  docbook5-xsl-stylesheets
 BuildRequires:  gtk-doc
 BuildRequires:  meson
 BuildRequires:  pkgconfig
 BuildRequires:  vala
 BuildRequires:  xsltproc
+BuildRequires:  xvfb-run
 BuildRequires:  pkgconfig(colord) >= 0.1.27
 BuildRequires:  pkgconfig(gio-2.0) >= 2.25.9
 BuildRequires:  pkgconfig(gio-unix-2.0)
@@ -121,6 +123,26 @@ This package contains development documentation for the colord-gtk packages.
 %install
 %meson_install
 %find_lang %{name} %{?no_lang_C}
+
+%check
+# Only /colors/sample-window is run: /colord/window needs a live colord
+# daemon and an XRandR color device with a default ICC profile. For GTK4
+# its undrained async callback would also abort the sample-window case.
+# The -p filter makes a g_test binary exit 0 with no tests when the name
+# does not match, so require the expected ok line to reject a silent pass.
+out=$(xvfb-run -a -s "-screen 0 1024x768x24" \
+	%{__meson} test -C %{_vpath_builddir} -v --no-rebuild --print-errorlogs \
+	colord-test-private --test-args="-p /colors/sample-window" 2>&1) || { echo "$out"; exit 1; }
+echo "$out"
+echo "$out" | grep -qE '^ok [0-9]+ /colors/sample-window$' || {
+	echo "ERROR: /colors/sample-window did not run in colord-test-private"; exit 1; }
+out=$(xvfb-run -a -s "-screen 0 1024x768x24" \
+	dbus-run-session -- \
+	%{__meson} test -C %{_vpath_builddir} -v --no-rebuild --print-errorlogs \
+	colord-gtk4-test-private --test-args="-p /colors/sample-window" 2>&1) || { echo "$out"; exit 1; }
+echo "$out"
+echo "$out" | grep -qE '^ok [0-9]+ /colors/sample-window$' || {
+	echo "ERROR: /colors/sample-window did not run in colord-gtk4-test-private"; exit 1; }
 
 %ldconfig_scriptlets -n libcolord-gtk1
 %ldconfig_scriptlets -n libcolord-gtk4-1

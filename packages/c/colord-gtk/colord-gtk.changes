@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  9 18:40:14 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream tests in %check: run the sample-window test
+  of the GTK3 and GTK4 binaries under Xvfb. Skip /colord/window,
+  which needs a live colord daemon and an XRandR color device.
+
+-------------------------------------------------------------------
 Tue Aug 26 06:38:52 UTC 2025 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 0.3.1:

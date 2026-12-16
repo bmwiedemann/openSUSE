@@ -136,4 +136,14 @@
   upstream. (forwarded request 1301374 from dimstar)</comment>
     <requestid>1301467</requestid>
   </revision>
+  <revision rev="16" vrev="2">
+    <srcmd5>414d2928163cbf46703f7908c36bfec8</srcmd5>
+    <version>0.3.1</version>
+    <time>1797435523</time>
+    <user>anag_factory</user>
+    <comment>- Enable the upstream tests in %check: run the sample-window test
+  of the GTK3 and GTK4 binaries under Xvfb. Skip /colord/window,
+  which needs a live colord daemon and an XRandR color device.</comment>
+    <requestid>1406135</requestid>
+  </revision>
 </revisionlist>
