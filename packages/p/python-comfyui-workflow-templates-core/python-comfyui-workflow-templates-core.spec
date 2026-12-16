@@ -17,7 +17,7 @@
 
 
 Name:           python-comfyui-workflow-templates-core
-Version:        0.3.425
+Version:        0.3.426
 Release:        0
 Summary:        Core helpers for ComfyUI workflow templates
 # Legal-Review-Notice: sdist ships no LICENSE file; upstream
@@ -30,10 +30,10 @@ BuildRequires:  %{python_module setuptools >= 61}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-# Floors, not upstream == pins: 0.3.424 keeps 5 new entries from
-# json 0.1.157/0.1.158 (hash-verified); assets-02 floor held at
+# Floors, not upstream == pins: 0.3.426 keeps 3 new entries from
+# json 0.1.161 (hash-verified); assets-02 floor held at
 # 0.1.9 (this batch's new previews are assets-03-bundled).
-Requires:       python-comfyui-workflow-templates-json >= 0.1.160
+Requires:       python-comfyui-workflow-templates-json >= 0.1.161
 Requires:       python-comfyui-workflow-templates-media-assets-02 >= 0.1.9
 BuildArch:      noarch
 %python_subpackages
