@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 07:49:14 UTC 2026 - Guillaume GARDET <guillaume.gardet@opensuse.org>
+
+- Add upstream patch to fix SVE on aarch64:
+  * 976.patch
+- Re-enable %check on aarch64
+
+-------------------------------------------------------------------
 Wed Aug 26 18:32:08 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 2.1:

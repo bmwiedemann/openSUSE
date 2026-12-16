@@ -41,6 +41,8 @@ Source:         %{url}/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.t
 Patch0:         blis-gcc15-disable-slp-tree-vectorization.patch
 # PATCH-FIX-UPSTREAM blis-gcc15-unnecessary-openmp-include.patch gh#flame/blis#875 badshah400@gmail.com -- Remove unnecessary OpenMP include; rebased from upstream commit
 Patch1:         blis-gcc15-unnecessary-openmp-include.patch
+# PATCH-FIX-UPSTREAM https://github.com/flame/blis/pull/976 -- Fix SVE on aarch64
+Patch2:         976.patch
 BuildRequires:  fdupes
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -113,12 +115,9 @@ sed -i "s/\-Wl,\-rpath.* //g" %{buildroot}%{_datadir}/pkgconfig/blis.pc
 
 %fdupes %{buildroot}%{_datadir}/blis/
 
-%ifnarch %{arm64}
-# Tests fail on aarch64
 %check
 pushd testsuite
 ./test_libblis.x
-%endif
 
 %ldconfig_scriptlets -n %{shlib}
 
