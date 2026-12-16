@@ -18,10 +18,10 @@
 
 %define cpan_name Statistics-CaseResampling
 Name:           perl-Statistics-CaseResampling
-Version:        1.10.0
+Version:        1.100.0
 Release:        0
-# 1.01 -> normalize -> 1.10.0
-%define cpan_version 1.01
+# 1.10 -> normalize -> 1.100.0
+%define cpan_version 1.10
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Efficient resampling and calculation of medians with confidence intervals
 URL:            https://metacpan.org/release/%{cpan_name}

@@ -97,4 +97,41 @@
       simple_confidence_limits_from_samples() instead of silently returning 0.</comment>
     <requestid>1401698</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>8efae464032f897641e045a476f2c0bc</srcmd5>
+    <version>1.100.0</version>
+    <time>1797435655</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.100.0 (1.10)
+   see /usr/share/doc/packages/perl-Statistics-CaseResampling/Changes
+  1.10  Mon Dec 14 14:00:00 2026
+    - Add C-accelerated trimmed_mean(), quantiles(),
+      trimmed_mean_percentile_confidence_limits(),
+      trimmed_mean_bca_confidence_limits(), bootstrap_ci(), and
+      compare_samples_bootstrap() (paired and unpaired).
+    - Add cs_bca_confidence_limits_ex() with automatic degeneracy fallback to
+      percentile bounds (method =&gt; 'bca_fallback_percentile') when jackknife
+      variance collapses.
+    - Seed unseeded Monte Carlo invariant assertions in t/04_statistics.t via
+      with_seed(), add t/06_modern_stats.t, and add ALGORITHMS AND REFERENCES POD.
+
+- updated to 1.20.0 (1.02)
+   see /usr/share/doc/packages/perl-Statistics-CaseResampling/Changes
+  1.02  Mon Dec  7 20:44:00 2026
+    - Propagate NaN deterministically in median_simple_confidence_limits(),
+      median_percentile_confidence_limits(), and mean_percentile_confidence_limits()
+      instead of resampling when the sample statistic is NaN.
+    - Eliminate catastrophic cancellation and overflow in mean_bca_confidence_limits()
+      jackknife acceleration on high-offset or extreme-magnitude samples.
+    - Guard av_fetch()/cs_sv_to_double() in the cs_mean_av() overflow fallback,
+      guard av_store() returns in resample_*(), and validate sample lengths fit in I32.
+    - Use O_CLOEXEC when opening /dev/urandom in mt_os_entropy() and prefer
+      &lt;stdint.h&gt; on C99, BSD, Solaris, and MSVC &gt;= 2010 platforms.
+    - Perform median_absolute_deviation() in-place without allocating a second buffer.
+    - Fuse resampling with Neumaier compensated summation in resample_means(),
+      mean_percentile_confidence_limits(), and mean_bca_confidence_limits() to
+      eliminate temporary resample buffer allocations and extra passes.
+    - Add cs_quantile_pair() with shared top-level partitioning to compute lower</comment>
+    <requestid>1406489</requestid>
+  </revision>
 </revisionlist>

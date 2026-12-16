@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Mon Dec 14 22:44:31 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.100.0 (1.10)
+   see /usr/share/doc/packages/perl-Statistics-CaseResampling/Changes
+
+  1.10  Mon Dec 14 14:00:00 2026
+    - Add C-accelerated trimmed_mean(), quantiles(),
+      trimmed_mean_percentile_confidence_limits(),
+      trimmed_mean_bca_confidence_limits(), bootstrap_ci(), and
+      compare_samples_bootstrap() (paired and unpaired).
+    - Add cs_bca_confidence_limits_ex() with automatic degeneracy fallback to
+      percentile bounds (method => 'bca_fallback_percentile') when jackknife
+      variance collapses.
+    - Seed unseeded Monte Carlo invariant assertions in t/04_statistics.t via
+      with_seed(), add t/06_modern_stats.t, and add ALGORITHMS AND REFERENCES POD.
+
+-------------------------------------------------------------------
+Tue Dec  8 17:12:05 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.20.0 (1.02)
+   see /usr/share/doc/packages/perl-Statistics-CaseResampling/Changes
+
+  1.02  Mon Dec  7 20:44:00 2026
+    - Propagate NaN deterministically in median_simple_confidence_limits(),
+      median_percentile_confidence_limits(), and mean_percentile_confidence_limits()
+      instead of resampling when the sample statistic is NaN.
+    - Eliminate catastrophic cancellation and overflow in mean_bca_confidence_limits()
+      jackknife acceleration on high-offset or extreme-magnitude samples.
+    - Guard av_fetch()/cs_sv_to_double() in the cs_mean_av() overflow fallback,
+      guard av_store() returns in resample_*(), and validate sample lengths fit in I32.
+    - Use O_CLOEXEC when opening /dev/urandom in mt_os_entropy() and prefer
+      <stdint.h> on C99, BSD, Solaris, and MSVC >= 2010 platforms.
+    - Perform median_absolute_deviation() in-place without allocating a second buffer.
+    - Fuse resampling with Neumaier compensated summation in resample_means(),
+      mean_percentile_confidence_limits(), and mean_bca_confidence_limits() to
+      eliminate temporary resample buffer allocations and extra passes.
+    - Add cs_quantile_pair() with shared top-level partitioning to compute lower
+      and upper confidence bounds in a single NaN scan without redundant full-array
+      second passes, and split out mt_twist() so do_resample() and cs_resample_mean()
+      inline the MT fast path with hoisted unscaled/scaled loops.
+    - Add set_seed() and with_seed() RNG helpers (exportable and included in :all).
+    - Switch the Wikipedia Introselect URL in POD/README from http:// to https://.
+    - Add a threaded Linux Perl 5.40 CI job (multi-thread: true) to .github/workflows/ci.yml.
+
+-------------------------------------------------------------------
 Sat Nov 28 14:15:48 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.10.0 (1.01)
