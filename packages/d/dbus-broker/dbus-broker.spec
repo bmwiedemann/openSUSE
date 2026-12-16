@@ -1,7 +1,7 @@
 #
 # spec file for package dbus-broker
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -28,6 +28,7 @@ Source:         https://github.com/bus1/dbus-broker/releases/download/v%version/
 Source2:        https://github.com/bus1/dbus-broker/releases/download/v%version/dbus-broker-%version.tar.xz.asc
 Source10:       allow-restart.conf
 Source11:       block-restart.conf
+Source20:       dbus-broker-tests.sh
 BuildRequires:  linux-glibc-devel >= 4.17
 BuildRequires:  meson
 BuildRequires:  pkg-config
@@ -92,16 +93,41 @@ This package configures how the service behave to the systemctl restart command.
 
 By installing this package dbus-broker will be blocked to restart
 
+%package tests
+Summary:        Upstream testsuite for dbus-broker
+Requires:       coreutils
+Requires:       dbus-broker = %version-%release
+Requires:       sed
+
+%description tests
+Functional tests for dbus-broker, taken from the upstream release. They
+start the installed broker and exercise its D-Bus interface. Run
+%_prefix/lib/dbus-broker/tests/run to test the installed package.
+
 %prep
 %autosetup -p1
 
 %build
 ln -s /bin/true rst2man
-%meson -Daudit=true -Dselinux=true
+%meson -Daudit=true -Dselinux=true -Dtests=true
 %meson_build
 
 %install
 %meson_install
+# Keep only the functional tests that drive the installed broker. The unit
+# tests exercise in-tree helpers and the benchmarks are not tests.
+rm -rf "%buildroot/%_prefix/lib/dbus-broker/tests/unit"
+rm -f "%buildroot/%_prefix/lib/dbus-broker/tests/dbus/bench-connect" \
+	"%buildroot/%_prefix/lib/dbus-broker/tests/dbus/bench-message"
+for t in test-broker test-driver test-fdstream test-lifetime test-matches ; do
+	test -x "%buildroot/%_prefix/lib/dbus-broker/tests/dbus/$t" || {
+		echo "missing test executable $t" >&2
+		exit 1
+	}
+done
+install -Dpm0755 "%_sourcedir/dbus-broker-tests.sh" \
+	"%buildroot/%_prefix/lib/dbus-broker/tests/run"
+sed -i 's|@BINDIR@|%_bindir|' "%buildroot/%_prefix/lib/dbus-broker/tests/run"
 for mode in allow block ; do
 	install -Dpm0644 "%_sourcedir/$mode-restart.conf" "%buildroot/%_unitdir/dbus-broker.service.d/$mode-restart.conf"
 	install -Dpm0644 "%_sourcedir/$mode-restart.conf" "%buildroot/%_userunitdir/dbus-broker.service.d/$mode-restart.conf"
@@ -141,5 +167,9 @@ done
 %dir %_userunitdir/dbus-broker.service.d/
 %_unitdir/dbus-broker.service.d/block-restart.conf
 %_userunitdir/dbus-broker.service.d/block-restart.conf
+
+%files tests
+%license LICENSE
+%_prefix/lib/dbus-broker/
 
 %changelog

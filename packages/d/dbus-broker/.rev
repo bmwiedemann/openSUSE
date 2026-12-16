@@ -159,4 +159,12 @@
     <comment>- dbus-broker should require dbus-1-common (bsc#1255655)</comment>
     <requestid>1329585</requestid>
   </revision>
+  <revision rev="21" vrev="3">
+    <srcmd5>88c8deeb814ef30e08cb8e8fa9f8d1bb</srcmd5>
+    <version>37</version>
+    <time>1797435508</time>
+    <user>anag_factory</user>
+    <comment>- Add the dbus-broker-tests subpackage</comment>
+    <requestid>1406049</requestid>
+  </revision>
 </revisionlist>

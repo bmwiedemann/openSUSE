@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 12 23:29:00 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the dbus-broker-tests subpackage with the upstream functional
+  tests. Run /usr/lib/dbus-broker/tests/run to test the installed
+  broker. The unit tests and benchmarks are not shipped, and rpm strips
+  the test binaries.
+
+-------------------------------------------------------------------
 Tue Jan 27 22:45:00 UTC 2026 - Simon Lees <sflees@suse.de>
 
 - dbus-broker should require dbus-1-common (bsc#1255655)
