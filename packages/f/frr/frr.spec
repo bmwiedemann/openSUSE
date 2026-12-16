@@ -51,6 +51,7 @@ Patch1:         0001-disable-zmq-test.patch
 Patch2:         0002-frr-logrotate.patch
 Patch3:         0003-bgpd-deep-copy-inherited-SoO-from-peer-group.patch
 Patch4:         0004-bgpd-recover-from-SendHoldTimer-expiry-instead-of-we.patch
+Patch5:         0005-ospf6d-tighten-packet-address-checks.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  bison >= 2.7

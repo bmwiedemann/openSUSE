@@ -486,4 +486,19 @@
   and many other bug fixes, see https://frrouting.org/release/10.6.2/</comment>
     <requestid>1399447</requestid>
   </revision>
+  <revision rev="48" vrev="2">
+    <srcmd5>66d06eb05c8e21b27d1c8d7fc89cbfbe</srcmd5>
+    <version>10.6.2</version>
+    <time>1797435832</time>
+    <user>anag_factory</user>
+    <comment>- Apply fix for unauthorized routing adjacency establishment
+  via missing OSPFv3 address validation:
+  - ospf6d: handle incoming cmsg data, validate hoplimit
+  - ospf6d: Check return code of setsockopt_ipv6_hoplimit
+  - ospf6d: tighten packet address checks
+    (bsc#1289507,CVE-2026-119776,gh#FRRouting/frr#24183,
+     gh#FRRouting/frr#21783,gh#FRRouting/frr#22655)
+    [+ 0005-ospf6d-tighten-packet-address-checks.patch]</comment>
+    <requestid>1406347</requestid>
+  </revision>
 </revisionlist>

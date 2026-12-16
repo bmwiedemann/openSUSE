@@ -1,0 +1,255 @@
+From 40a2e6a2d2ce30b2ee5b352ed9caa1a30ab78a07 Mon Sep 17 00:00:00 2001
+From: Mark Stapp <mjs@cisco.com>
+Date: Mon, 27 Apr 2026 13:40:00 -0400
+Subject: [PATCH 1/3] ospf6d: handle incoming cmsg data, validate hoplimit
+Upstream: yes
+References: bsc#1289507,CVE-2026-119776,gh#FRRouting/frr#24183,gh#FRRouting/frr#21783,gh#FRRouting/frr#22655,gh#FRRouting/frr#23935
+
+Request hoplimit data when opening new sockets.
+Iterate through cmsg objects; don't assume the type of the first
+object present. Use the IPV6_RECVHOPLIMIT cmsg data for
+incoming packets; ignore multicast packets with invalid
+hoplimit per RFC5340.
+
+Signed-off-by: Mark Stapp <mjs@cisco.com>
+
+diff --git a/ospf6d/ospf6_message.c b/ospf6d/ospf6_message.c
+index 05c82553f6..aa8174b193 100644
+--- a/ospf6d/ospf6_message.c
++++ b/ospf6d/ospf6_message.c
+@@ -1813,6 +1813,7 @@ static int ospf6_read_helper(int sockfd, struct ospf6 *ospf6)
+ 	enum ospf6_auth_err ret = OSPF6_AUTH_PROCESS_NORMAL;
+ 	uint32_t at_len = 0;
+ 	uint32_t lls_len = 0;
++	int hoplim = 0;
+ 
+ 	/* initialize */
+ 	memset(&src, 0, sizeof(src));
+@@ -1824,7 +1825,7 @@ static int ospf6_read_helper(int sockfd, struct ospf6 *ospf6)
+ 	iovector[1].iov_len = 0;
+ 
+ 	/* receive message */
+-	len = ospf6_recvmsg(&src, &dst, &ifindex, iovector, sockfd);
++	len = ospf6_recvmsg(&src, &dst, &ifindex, &hoplim, iovector, sockfd);
+ 	if (len < 0)
+ 		return OSPF6_READ_ERROR;
+ 
+@@ -1833,6 +1834,10 @@ static int ospf6_read_helper(int sockfd, struct ospf6 *ospf6)
+ 		return OSPF6_READ_ERROR;
+ 	}
+ 
++	/* RFC5340:A.1 Ignore multicast with invalid hop limit */
++	if (IN6_IS_ADDR_MULTICAST(&dst) && hoplim != 1)
++		return OSPF6_READ_CONTINUE;
++
+ 	/* ensure some zeroes past the end, just as a security precaution */
+ 	memset(recvbuf + len, 0, MIN(128, iobuflen - len));
+ 
+diff --git a/ospf6d/ospf6_network.c b/ospf6d/ospf6_network.c
+index 4324e0efe0..e86c698dd8 100644
+--- a/ospf6d/ospf6_network.c
++++ b/ospf6d/ospf6_network.c
+@@ -39,6 +39,11 @@ static void ospf6_set_pktinfo(int ospf6_sock)
+ 	setsockopt_ipv6_pktinfo(ospf6_sock, 1);
+ }
+ 
++static void ospf6_set_hoplimit(int ospf6_sock)
++{
++	setsockopt_ipv6_hoplimit(ospf6_sock, 1);
++}
++
+ static void ospf6_set_transport_class(int ospf6_sock)
+ {
+ #ifdef IPTOS_PREC_INTERNETCONTROL
+@@ -90,6 +95,7 @@ int ospf6_serv_sock(struct ospf6 *ospf6)
+ 	ospf6_reset_mcastloop(ospf6_sock);
+ 	ospf6_set_pktinfo(ospf6_sock);
+ 	ospf6_set_transport_class(ospf6_sock);
++	ospf6_set_hoplimit(ospf6_sock);
+ 
+ 	ospf6->fd = ospf6_sock;
+ 	/* setup global in6_addr, allspf6 and alldr6 for later use */
+@@ -204,26 +210,19 @@ int ospf6_sendmsg(struct in6_addr *src, struct in6_addr *dst,
+ 	return retval;
+ }
+ 
+-int ospf6_recvmsg(struct in6_addr *src, struct in6_addr *dst,
+-		  ifindex_t *ifindex, struct iovec *message, int ospf6_sock)
++int ospf6_recvmsg(struct in6_addr *src, struct in6_addr *dst, ifindex_t *ifindex,
++		  int *hoplimp, struct iovec *message, int ospf6_sock)
+ {
+ 	int retval;
+ 	struct msghdr rmsghdr;
+ 	struct cmsghdr *rcmsgp;
+-	uint8_t cmsgbuf[CMSG_SPACE(sizeof(struct in6_pktinfo))];
+-	struct in6_pktinfo *pktinfo;
++	uint8_t cmsgbuf[CMSG_SPACE(sizeof(struct in6_pktinfo) + CMSG_SPACE(sizeof(int)))];
++	const struct in6_pktinfo *pktinfo;
+ 	struct sockaddr_in6 src_sin6;
++	int hoplim = 0;
+ 
+-	rcmsgp = (struct cmsghdr *)cmsgbuf;
+-	pktinfo = (struct in6_pktinfo *)(CMSG_DATA(rcmsgp));
+ 	memset(&src_sin6, 0, sizeof(src_sin6));
+ 
+-	/* receive control msg */
+-	rcmsgp->cmsg_level = IPPROTO_IPV6;
+-	rcmsgp->cmsg_type = IPV6_PKTINFO;
+-	rcmsgp->cmsg_len = CMSG_LEN(sizeof(struct in6_pktinfo));
+-	/* rcmsgp = CMSG_NXTHDR (&rmsghdr, rcmsgp); */
+-
+ 	/* receive msg hdr */
+ 	memset(&rmsghdr, 0, sizeof(rmsghdr));
+ 	rmsghdr.msg_iov = message;
+@@ -246,11 +245,30 @@ int ospf6_recvmsg(struct in6_addr *src, struct in6_addr *dst,
+ 	assert(src);
+ 	memcpy(src, &src_sin6.sin6_addr, sizeof(struct in6_addr));
+ 
+-	/* destination address */
+-	if (ifindex)
+-		*ifindex = pktinfo->ipi6_ifindex;
+-	if (dst)
+-		memcpy(dst, &pktinfo->ipi6_addr, sizeof(struct in6_addr));
++	/* Interface, destination address, hop limit from control data */
++	if (rmsghdr.msg_controllen > 0) {
++		for (rcmsgp = CMSG_FIRSTHDR(&rmsghdr); rcmsgp != NULL;
++		     rcmsgp = CMSG_NXTHDR(&rmsghdr, rcmsgp)) {
++			if (rcmsgp->cmsg_level != IPPROTO_IPV6)
++				continue;
++
++			if (rcmsgp->cmsg_type == IPV6_PKTINFO) {
++				pktinfo = (void *)CMSG_DATA(rcmsgp);
++				if (pktinfo) {
++					if (ifindex)
++						*ifindex = pktinfo->ipi6_ifindex;
++					if (dst)
++						memcpy(dst, &pktinfo->ipi6_addr,
++						       sizeof(struct in6_addr));
++				}
++			} else if (rcmsgp->cmsg_type == IPV6_HOPLIMIT) {
++				hoplim = *(int *)CMSG_DATA(rcmsgp);
++			}
++		}
++	}
++
++	if (hoplimp)
++		*hoplimp = hoplim;
+ 
+ 	return retval;
+ }
+diff --git a/ospf6d/ospf6_network.h b/ospf6d/ospf6_network.h
+index 60b7cc59e9..336b1b3884 100644
+--- a/ospf6d/ospf6_network.h
++++ b/ospf6d/ospf6_network.h
+@@ -17,9 +17,8 @@ extern int ospf6_sso(ifindex_t ifindex, struct in6_addr *group, int option,
+ extern int ospf6_sendmsg(struct in6_addr *src, struct in6_addr *dst,
+ 			 ifindex_t ifindex, struct iovec *message,
+ 			 int ospf6_sock);
+-extern int ospf6_recvmsg(struct in6_addr *src, struct in6_addr *dst,
+-			 ifindex_t *ifindex, struct iovec *message,
+-			 int ospf6_sock);
++extern int ospf6_recvmsg(struct in6_addr *src, struct in6_addr *dst, ifindex_t *ifindex,
++			 int *hoplimp, struct iovec *message, int ospf6_sock);
+ 
+ #define OSPF6_MESSAGE_WRITE_ON(oi)                                             \
+ 	do {                                                                   \
+-- 
+2.53.1
+
+
+From d635a2319e2ef7cd37181a14436746a38c159dc4 Mon Sep 17 00:00:00 2001
+From: Donald Sharp <sharpd@nvidia.com>
+Date: Tue, 14 Jul 2026 08:07:33 -0400
+Subject: [PATCH 2/3] ospf6d: Check return code of setsockopt_ipv6_hoplimit
+Upstream: yes
+References: bsc#1289507,CVE-2026-119776,gh#FRRouting/frr#24183,gh#FRRouting/frr#21783,gh#FRRouting/frr#22655,gh#FRRouting/frr#23935
+
+The calling of setsockopt_ipv6_hoplimit was not being
+checked for failure and reported.  Let's do so.
+
+Signed-off-by: Donald Sharp <sharpd@nvidia.com>
+
+diff --git a/ospf6d/ospf6_network.c b/ospf6d/ospf6_network.c
+index e86c698dd8..e9ab7087de 100644
+--- a/ospf6d/ospf6_network.c
++++ b/ospf6d/ospf6_network.c
+@@ -41,7 +41,9 @@ static void ospf6_set_pktinfo(int ospf6_sock)
+ 
+ static void ospf6_set_hoplimit(int ospf6_sock)
+ {
+-	setsockopt_ipv6_hoplimit(ospf6_sock, 1);
++	if (setsockopt_ipv6_hoplimit(ospf6_sock, 1) == -1)
++		zlog_warn("Network: Setting fd %d hoplimit to 1 failed: %s(%d)", ospf6_sock,
++			  safe_strerror(errno), errno);
+ }
+ 
+ static void ospf6_set_transport_class(int ospf6_sock)
+-- 
+2.53.1
+
+
+From c72e119995323f0e297dd8ba4700c8f3aaad9547 Mon Sep 17 00:00:00 2001
+From: David 'equinox' Lamparter <equinox@opensourcerouting.org>
+Date: Mon, 2 Nov 2026 22:09:56 +0100
+Subject: [PATCH 3/3] ospf6d: tighten packet address checks
+Upstream: yes
+References: bsc#1289507,CVE-2026-119776,gh#FRRouting/frr#24183,gh#FRRouting/frr#21783,gh#FRRouting/frr#22655,gh#FRRouting/frr#23935
+
+The operator should be able to rely on the fact that OSPFv3 (aside from
+virtual links, which we don't support yet) uses link-local addresses,
+and thus does not need firewalling.  Unfortunately, this wasn't being
+enforced, potentially allowing successful adjacencies based on spoofed
+packets from random internet sources.
+
+On setups using OSPFv3 authentication trailers, the authentication
+correctly prevents such adjacencies, but increased CPU usage may result.
+
+This issue was highlighted by the recent FRRouting/frr#23935 PR.
+Unfortunately, this was posted publicly, so it's a bit of a moot point
+to attempt any kind of coordinated disclosure.
+
+Fixes: CVE-2026-119776
+References: https://github.com/FRRouting/frr/pull/23935
+Reported-by: Bing Shui <bingshui@smail.nju.edu.cn>
+Reported-by: Anthropic OSS Scanner (ANT-2026-N0E1INIV)
+Signed-off-by: David 'equinox' Lamparter <equinox@opensourcerouting.org>
+
+diff --git a/ospf6d/ospf6_message.c b/ospf6d/ospf6_message.c
+index aa8174b193..b2cb0817e7 100644
+--- a/ospf6d/ospf6_message.c
++++ b/ospf6d/ospf6_message.c
+@@ -1834,9 +1834,29 @@ static int ospf6_read_helper(int sockfd, struct ospf6 *ospf6)
+ 		return OSPF6_READ_ERROR;
+ 	}
+ 
+-	/* RFC5340:A.1 Ignore multicast with invalid hop limit */
+-	if (IN6_IS_ADDR_MULTICAST(&dst) && hoplim != 1)
++	if (IN6_IS_ADDR_LINKLOCAL(&dst)) {
++		/* no further check - LL destination is acceptable */
++	} else if (IPV6_ADDR_SAME(&dst, &allspfrouters6) || IPV6_ADDR_SAME(&dst, &alldrouters6)) {
++		/* RFC5340:A.1 Ignore multicast with invalid hop limit */
++		if (hoplim != 1)
++			return OSPF6_READ_CONTINUE;
++	} else {
++		/* anything else: only for virtual links, not supported yet */
++
++		if (IS_OSPF6_DEBUG_MESSAGE(OSPF6_MESSAGE_TYPE_UNKNOWN, RECV_HDR))
++			zlog_debug("discarding packet with bogus destination %pI6", &dst);
++		return OSPF6_READ_CONTINUE;
++	}
++
++	if (!IN6_IS_ADDR_LINKLOCAL(&src)) {
++		/* destination already got checked, so somehow this is a packet
++		 * with LL or link-scope-mcast destination.  Most likely,
++		 * someone removed all the link-local addresses on a legitimate
++		 * neighbor's interface.
++		 */
++		zlog_warn("discarding packet from non-LL source %pI6, faulty neighbor?", &src);
+ 		return OSPF6_READ_CONTINUE;
++	}
+ 
+ 	/* ensure some zeroes past the end, just as a security precaution */
+ 	memset(recvbuf + len, 0, MIN(128, iobuflen - len));
+-- 
+2.53.1
+

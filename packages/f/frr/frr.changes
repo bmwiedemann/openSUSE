@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec 15 10:45:39 UTC 2026 - Marius Tomaschewski <mt@suse.com>
+
+- Apply fix for unauthorized routing adjacency establishment
+  via missing OSPFv3 address validation:
+  - ospf6d: handle incoming cmsg data, validate hoplimit
+  - ospf6d: Check return code of setsockopt_ipv6_hoplimit
+  - ospf6d: tighten packet address checks
+    (bsc#1289507,CVE-2026-119776,gh#FRRouting/frr#24183,
+     gh#FRRouting/frr#21783,gh#FRRouting/frr#22655)
+    [+ 0005-ospf6d-tighten-packet-address-checks.patch]
+
+-------------------------------------------------------------------
 Fri Nov 20 14:30:48 UTC 2026 - Marius Tomaschewski <mt@suse.com>
 
 - Apply fix for Send Hold Timer expiry bypassing the FSM:
