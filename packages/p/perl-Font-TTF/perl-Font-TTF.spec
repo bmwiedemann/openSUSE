@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Font-TTF
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,26 +18,34 @@
 
 %define cpan_name Font-TTF
 Name:           perl-Font-TTF
-Version:        1.60.0
+Version:        1.70.0
 Release:        0
-# 1.06 -> normalize -> 1.60.0
-%define cpan_version 1.06
+# 1.07 -> normalize -> 1.70.0
+%define cpan_version 1.07
 #Upstream: Artistic-2.0
 License:        Artistic-2.0 AND OFL-1.1
 Summary:        TTF font support for Perl
 URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/B/BH/BHALLISSY/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
+BuildRequires:  perl(Class::Tiny)
+BuildRequires:  perl(Clone)
 BuildRequires:  perl(IO::String)
+Requires:       perl(Class::Tiny)
+Requires:       perl(Clone)
 Requires:       perl(IO::String)
 Provides:       perl(Font::TTF) = %{version}
 Provides:       perl(Font::TTF::AATKern)
 Provides:       perl(Font::TTF::AATutils)
 Provides:       perl(Font::TTF::Anchor)
 Provides:       perl(Font::TTF::Bsln)
+Provides:       perl(Font::TTF::CFF_)
+Provides:       perl(Font::TTF::CFF_::Dumper)
+Provides:       perl(Font::TTF::CFF_::INDEX)
 Provides:       perl(Font::TTF::Cmap)
 Provides:       perl(Font::TTF::Coverage)
 Provides:       perl(Font::TTF::Cvt_) = 0.0.100
@@ -115,9 +123,7 @@ This module allows you to do almost anything to a TrueType/OpenType Font
 including modify and inspect nearly all tables.
 
 %prep
-%autosetup  -n %{cpan_name}-%{cpan_version} -p1
-
-find . -type f ! -path "*/t/*" ! -name "*.pl" ! -path "*/bin/*" ! -path "*/script/*" ! -path "*/scripts/*" ! -name "configure" -print0 | xargs -0 chmod 644
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor

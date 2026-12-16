@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Fri Dec  4 06:01:12 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.70.0 (1.07)
+   see /usr/share/doc/packages/perl-Font-TTF/Changes
+
+  1.07  2026-12-03
+
+  * Add support for cmap format 14 subtables (Unicode Variation Sequences)
+  * Bux fixes
+  *    Format 3 contextual lookups now correclty parsed
+  *    CV feature params now correclty parsed
+  *    PSNames such as "_four" and "a_zork" were incorrectly identified as Adobe-conformant
+  * Improved:
+  *    Glyphs in glyf table now word-aligned
+  *    Calculation of usLastCharIndex
+  *    Calculation of hhea metrics
+  *    Composite glyph handling
+  *    Glat table support
+  *    Handling of scaled components in update_bbox()
+
+-------------------------------------------------------------------
 Tue May 20 10:35:27 UTC 2025 - Tina Müller <tina.mueller@suse.com>
 
 - Normalize CPAN version

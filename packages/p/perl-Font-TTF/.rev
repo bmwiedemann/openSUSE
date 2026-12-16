@@ -143,4 +143,26 @@
 </comment>
     <requestid>1278636</requestid>
   </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>6bbc4c32120cc24141b5ce1a0d6549e7</srcmd5>
+    <version>1.70.0</version>
+    <time>1797435634</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.70.0 (1.07)
+   see /usr/share/doc/packages/perl-Font-TTF/Changes
+  1.07  2026-12-03
+  * Add support for cmap format 14 subtables (Unicode Variation Sequences)
+  * Bux fixes
+  *    Format 3 contextual lookups now correclty parsed
+  *    CV feature params now correclty parsed
+  *    PSNames such as &quot;_four&quot; and &quot;a_zork&quot; were incorrectly identified as Adobe-conformant
+  * Improved:
+  *    Glyphs in glyf table now word-aligned
+  *    Calculation of usLastCharIndex
+  *    Calculation of hhea metrics
+  *    Composite glyph handling
+  *    Glat table support
+  *    Handling of scaled components in update_bbox()</comment>
+    <requestid>1406241</requestid>
+  </revision>
 </revisionlist>
