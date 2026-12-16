@@ -1,0 +1,4 @@
+# empty expected-output fixtures
+addFilter(r"zero-length .*/zstd-tests/tests/cli-tests/.*\.(exact|ignore)$")
+# compiled at test run time into LD_PRELOAD helpers
+addFilter(r"devel-file-in-non-devel-package .*/zstd-tests/tests/cli-tests/common/(parent-race|source-identity)\.c$")

@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: "Bernhard M. Wiedemann" <bwiedemann@suse.de>
+Date: Mon, 14 Dec 2026 13:15:47 +0100
+Subject: [PATCH] tests: accept a nonzero exit of less in zstdless.sh
+
+Since less 710 (commit 7c85230f "Exit with a failure status in more
+cases"), less exits 1 instead of 0 when it cannot open any input file
+in non-interactive mode, so the test fails:
+
+  FAIL: cltools/zstdless.sh.check_exit
+  Exit code mismatch! Expected 0 but got 1
+
+The error messages are still compared, so do not depend on the exit
+status of less.
+
+Upstream: https://github.com/meta/zstd/pull/5143
+---
+ tests/cli-tests/cltools/zstdless.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tests/cli-tests/cltools/zstdless.sh b/tests/cli-tests/cltools/zstdless.sh
+index a0697bd..a0a4fe3 100755
+--- a/tests/cli-tests/cltools/zstdless.sh
++++ b/tests/cli-tests/cltools/zstdless.sh
+@@ -7,4 +7,4 @@ zstdless file.zst
+ println "+ pass parameters"
+ zstdless -N file.zst # This parameter does not produce line #s when piped, but still serves to test that the flag went to less and not zstd
+ println "+ bad path"
+-zstdless bad.zst >&2
++zstdless bad.zst >&2 || :

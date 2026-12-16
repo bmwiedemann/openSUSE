@@ -49,8 +49,12 @@ URL:            https://github.com/meta/zstd
 Source0:        https://github.com/meta/zstd/releases/download/v%{version}/%{origname}-%{version}.tar.gz
 Source1:        https://github.com/meta/zstd/releases/download/v%{version}/%{origname}-%{version}.tar.gz.sig
 Source2:        %{origname}.keyring
+Source10:       zstd-tests-run
+Source11:       zstd.rpmlintrc
 Source99:       baselibs.conf
 Patch0:         0001-Don-t-export-libzstd_static-CMake-target.patch
+# PATCH-FIX-UPSTREAM https://github.com/meta/zstd/pull/5143
+Patch1:         0002-tests-accept-a-nonzero-exit-of-less-in-zstdless.sh.patch
 %if %{with cmake}
 BuildRequires:  cmake
 %endif
@@ -62,6 +66,9 @@ BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(zlib)
 %if %{without test}
 %{?suse_build_hwcaps_libs}
+%endif
+%if %{with test}
+BuildRequires:  %{origname}-tests = %{version}
 %endif
 # The rings build every flavour unless told otherwise; the test suite has no
 # business in the bootstrap ring.
@@ -134,6 +141,26 @@ targeting faster compression than zlib at comparable ratios.
 This subpackage provides a compatible alternative to gzip(1) using
 an optimized deflate/zlib handling.
 %endif
+
+%package tests
+Summary:        Upstream command line test suite for zstd
+Requires:       %{origname} = %{version}-%{release}
+Requires:       coreutils
+Requires:       diffutils
+Requires:       gcc
+Requires:       grep
+Requires:       less
+Requires:       python3-base
+Requires:       sed
+Requires:       which
+
+%description tests
+Zstd, short for Zstandard, is a lossless compression algorithm,
+targeting faster compression at comparable ratios.
+
+This package contains the upstream command line test suite. Run
+%{_libexecdir}/%{origname}-tests/run to test the installed zstd against
+expected output shipped with the same sources.
 %endif
 
 %prep
@@ -147,6 +174,7 @@ export CXXFLAGS="%{optflags} -std=c++11"
 # Nothing to do: "make -C tests test-zstd" rebuilds the library and the CLI it
 # tests through upstream's plain Makefile, so a cmake build here is wasted work.
 %else
+%make_build -C tests datagen
 %if %{with cmake}
 # %%cmake chdirs into ./build, so ./cmake resolves to the build/cmake sources
 %cmake ./cmake -DZSTD_BUILD_CONTRIB:BOOL=ON -DZSTD_ZLIB_SUPPORT:BOOL=ON
@@ -168,6 +196,7 @@ export CXXFLAGS="%{optflags} -std=c++11"
 # --test-large-data, which is what test-zstd (unlike "check") turns on.
 %make_build -C tests test-zstd
 #make_build -C contrib/pzstd test-pzstd
+%{_libexecdir}/%{origname}-tests/run
 %endif
 
 %install
@@ -185,6 +214,17 @@ ln -s zstd %{buildroot}/%{_bindir}/gzip
 ln -s zstd %{buildroot}/%{_bindir}/gunzip
 ln -s zstdcat %{buildroot}/%{_bindir}/zcat
 %endif
+# run.py finds golden-* and datagen relative to itself in upstream's tests/ layout
+t=%{buildroot}%{_libexecdir}/%{origname}-tests
+install -d "$t/tests"
+cp -a tests/cli-tests "$t/tests/"
+cp -a tests/golden-* "$t/tests/"
+install -m755 tests/datagen "$t/tests/datagen"
+install -m755 %{SOURCE10} "$t/run"
+find "$t" -name .gitignore -delete
+# sourced only, but carry a #! line
+chmod 0755 "$t/tests/cli-tests/common/format.sh" "$t/tests/cli-tests/common/platform.sh"
+sed -i '1s|^#!%{_bindir}/env python3$|#!%{_bindir}/python3|' "$t/tests/cli-tests/run.py"
 %endif
 
 %if %{without test}
@@ -226,6 +266,10 @@ ln -s zstdcat %{buildroot}/%{_bindir}/zcat
 %{_bindir}/gunzip
 %{_bindir}/zcat
 %endif
+
+%files tests
+%license COPYING LICENSE
+%{_libexecdir}/%{origname}-tests
 %endif
 
 %changelog

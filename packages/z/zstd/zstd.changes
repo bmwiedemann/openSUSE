@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Mon Dec 14 11:56:10 UTC 2026 - Bernhard M. Wiedemann <bwiedemann@suse.de>
+
+- zstd-tests: skip the tests that cannot pass as root or on 32-bit,
+  and compression/levels.sh with less than 9 GB of memory, as
+  zstd --max needs about 8.4 GB; work in /var/tmp
+- Add 0002-tests-accept-a-nonzero-exit-of-less-in-zstdless.sh.patch
+  so that the zstdless test passes with less 710
+  (gh#meta/zstd#5143)
+
+-------------------------------------------------------------------
+Fri Dec 11 10:24:25 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the zstd-tests subpackage with the upstream command line
+  testsuite. The tests use the upstream layout and
+  %{_libexecdir}/zstd-tests/run runs them against the installed
+  zstd, zstdgrep and zstdless; the test flavor also runs the
+  packaged harness in %check.
+
+-------------------------------------------------------------------
 Tue Dec  8 02:20:17 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.de>
 
 - Update 0001-Don-t-export-libzstd_static-CMake-target.patch

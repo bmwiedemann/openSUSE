@@ -1,0 +1,60 @@
+#!/bin/sh
+# Run the upstream zstd command line tests against the installed zstd.
+set -eu
+here=$(CDPATH='' cd -- "$(dirname "$0")" && pwd)
+# the tests write a 1 GB file and execute from here; /tmp may be tmpfs or noexec
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/zstd-tests.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+trap 'exit 130' HUP INT TERM
+
+# run.py writes scratch/ and bin/symlinks/ beside itself
+cp -a "$here/tests" "$work/"
+cli="$work/tests/cli-tests"
+
+skip=0; skips=""
+skip_test() {
+    for t in "$@"; do
+        [ -e "$t" ] || continue
+        rm -f "$t"; skip=$((skip + 1)); skips="$skips ${t#"$cli"/}"
+    done
+}
+
+# root ignores the directory permissions one test relies on; the other exits 0 untested
+if [ "$(id -u)" -eq 0 ]; then
+    skip_test "$cli/file-stat/compress-file-to-dir-without-write-perm.sh" \
+        "$cli/file-handling/search-only-parent-race.sh"
+fi
+if [ "$(getconf LONG_BIT 2>/dev/null || echo 64)" = 32 ]; then
+    # these exit 0 untested on 32-bit
+    skip_test "$cli"/file-handling/*-parent-race.sh "$cli/file-handling/source-identity.sh"
+else
+    # zstd --max needs about 8.4 GB
+    mem=$(sed -n 's/^MemAvailable: *\([0-9]*\) kB$/\1/p' /proc/meminfo 2>/dev/null || :)
+    if [ "${mem:-9437184}" -lt 9437184 ]; then
+        skip_test "$cli/compression/levels.sh"
+    fi
+fi
+
+export CC="${CC:-gcc}"
+log="$work/cli-tests.log"
+{
+    python3 -u "$cli/run.py" \
+        --zstd=/usr/bin/zstd --zstdgrep=/usr/bin/zstdgrep --zstdless=/usr/bin/zstdless \
+        "$@" 2>&1 || echo $? >"$work/rc"
+} | tee "$log"
+rc=$(cat "$work/rc" 2>/dev/null || echo 0)
+
+pass=0; fail=0
+p=$(sed -n 's/^PASSED all \([0-9]*\) tests!$/\1/p' "$log")
+f=$(sed -n 's/^FAILED \([0-9]*\) \/ [0-9]* tests!$/\1/p' "$log")
+n=$(sed -n 's/^FAILED [0-9]* \/ \([0-9]*\) tests!$/\1/p' "$log")
+if [ -n "$p" ]; then
+    pass=$p
+elif [ -n "$f" ]; then
+    fail=$f; pass=$((n - f))
+fi
+# a crash before run.py prints its summary still has to fail
+if [ "$rc" -ne 0 ] && [ "$fail" -eq 0 ]; then fail=1; fi
+if [ -n "$skips" ]; then echo "skip:$skips"; fi
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$rc" -eq 0 ] && [ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

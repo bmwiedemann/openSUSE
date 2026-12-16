@@ -516,4 +516,12 @@ from mpluskal: NOTE for whoever forwards this to Factory: openSUSE:Factory:Rings
     uninitialized memory (CVE-2026-124851, boo#1290804)</comment>
     <requestid>1403809</requestid>
   </revision>
+  <revision rev="46" vrev="2">
+    <srcmd5>f926023ec1a65df243e54308d311dab4</srcmd5>
+    <version>1.6.0</version>
+    <time>1797435484</time>
+    <user>anag_factory</user>
+    <comment>Fold in Bernhard Wiedemann's zstd-tests fixes: work in /var/tmp, skip the root and 32-bit tests by name, skip levels.sh only when MemAvailable is under 9 GiB, add the zstdless less-710 patch, and fix the run.py shebang. Supersedes 1405160. (forwarded request 1405945 from bzoltan1)</comment>
+    <requestid>1405947</requestid>
+  </revision>
 </revisionlist>
