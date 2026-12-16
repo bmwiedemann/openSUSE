@@ -98,6 +98,9 @@ Patch14:        dovecot.diff
 # transmission: allow locking lockfile (submitted upstream https://gitlab.com/apparmor/apparmor-profiles/-/merge_requests/80 / https://gitlab.com/apparmor/apparmor/-/merge_requests/2246 for 5.0)
 Patch15:        transmission-2246.patch
 
+# samba: allow additional /proc/$pid/ files (submitted upstream https://gitlab.com/apparmor/apparmor-profiles/-/merge_requests/108)
+Patch16:        smbd-proc.diff
+
 PreReq:         sed
 BuildRequires:  autoconf
 BuildRequires:  autoconf-archive
@@ -371,6 +374,7 @@ mv -v profiles/apparmor.d/usr.lib.apache2.mpm-prefork.apache2 profiles/apparmor/
 %patch -P 13 -p1
 %patch -P 14 -p1
 %patch -P 15 -p1
+%patch -P 16 -p1
 
 %build
 export SUSE_ASNEEDED=0

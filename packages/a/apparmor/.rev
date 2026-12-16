@@ -3260,4 +3260,13 @@ Detailed changelog:
   lockfile (boo#1289007) (forwarded request 1394563 from cboltz)</comment>
     <requestid>1394564</requestid>
   </revision>
+  <revision rev="245" vrev="6">
+    <srcmd5>cfe1f47d9a9fd206e166cf4f43370a73</srcmd5>
+    <version>5.0.2</version>
+    <time>1797435505</time>
+    <user>anag_factory</user>
+    <comment>- add smbd-proc.diff: allow smbd to read /proc/@{pid}/stat and
+  mountinfo (boo#1295649) (forwarded request 1406046 from cboltz)</comment>
+    <requestid>1406047</requestid>
+  </revision>
 </revisionlist>

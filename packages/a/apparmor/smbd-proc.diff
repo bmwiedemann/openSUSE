@@ -1,0 +1,21 @@
+commit d8852a5076953811666253187e52d1a1dc34be8b
+Author: Christian Boltz <apparmor@cboltz.de>
+Date:   Mon Dec 14 22:20:08 2026 +0100
+
+    smbd: allow reading /proc/@{pid}/stat and mountinfo
+    
+    Fixes: https://bugzilla.opensuse.org/show_bug.cgi?id=1295649
+
+diff --git a/apparmor.d/usr.sbin.smbd b/apparmor.d/usr.sbin.smbd
+index b606d45..e273b99 100644
+--- a/profiles/apparmor.d/usr.sbin.smbd
++++ b/profiles/apparmor.d/usr.sbin.smbd
+@@ -32,7 +32,7 @@ profile smbd /usr/{bin,sbin}/smbd flags=(attach_disconnected.path=/att/smbd/) {
+   /etc/netgroup r,
+   /etc/printcap r,
+   /etc/samba/* rwk,
+-  @{PROC}/@{pid}/mounts r,
++  @{PROC}/@{pid}/{mountinfo,mounts,stat} r,
+   @{PROC}/sys/kernel/core_pattern r,
+   /usr/lib*/samba/vfs/*.so mr,
+   /usr/lib*/samba/auth/*.so mr,
