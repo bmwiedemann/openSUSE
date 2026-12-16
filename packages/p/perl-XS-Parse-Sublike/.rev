@@ -89,4 +89,17 @@
              format, in case some C compilers get upset about sizes (RT150266)</comment>
     <requestid>1405182</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>c161ed8c3a31ee0b3020215afcf2e73d</srcmd5>
+    <version>0.440.0</version>
+    <time>1797435660</time>
+    <user>anag_factory</user>
+    <comment>- updated to 0.440.0 (0.44)
+   see /usr/share/doc/packages/perl-XS-Parse-Sublike/Changes
+  0.44    2026-12-13
+          [BUGFIXES]
+           * Simplify parse-time error handling by using the new
+             `must_parse_block()` haxlib function</comment>
+    <requestid>1406490</requestid>
+  </revision>
 </revisionlist>
