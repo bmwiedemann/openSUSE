@@ -1,4 +1,85 @@
 -------------------------------------------------------------------
+Thu Dec 10 05:42:25 UTC 2026 - Jan Zerebecki <jan.suse@zerebecki.de>
+
+- Update to version 5.11.0.git36.900cff9:
+  * build(deps): bump yoke-derive from 0.8.3 to 0.8.4
+  * build(deps): bump pin-project-lite from 0.2.17 to 0.2.19
+  * build(deps): bump async-executor from 1.14.0 to 1.14.1
+  * build(deps): bump tokio from 1.53.1 to 1.54.1
+  * build(deps): bump rustix from 1.1.5 to 1.1.6
+  * build(deps): bump url from 2.5.8 to 2.5.9
+  * build(deps): bump serde_json from 1.0.154 to 1.0.157
+  * cargo: bump MSRV to 1.89.
+
+-------------------------------------------------------------------
+Wed Dec 09 07:26:18 UTC 2026 - Jan Zerebecki <jan.suse@zerebecki.de>
+
+- Update to version 5.11.0.git26.3efd58c:
+  * build(deps): bump the build group with 4 updates
+  * Sync repo templates ⚙
+  * Sync repo templates ⚙
+  * kubevirt: Support `default` route destinations in NoCloud config
+  * providers: remove unused metadata fields
+  * build(deps): bump the build group across 1 directory with 6 updates
+  * render-ignition: support configurable platform-user groups
+  * proxmoxve: treat an empty user-data hostname as missing
+  * proxmoxve: make user-data hostname optional
+  * providers: Add Outscale support
+  * Sync repo templates ⚙
+  * ci/tmt-tests: run build and test in the same fedora:latest container
+  * cargo: update rustls and rustls-webpki
+    fixes CVE-2026-123609 AKA GHSA-c8m5-c952-6cm4 AKA RUSTSEC-2026-0346
+    AKA bsc#1290142
+  * ci: pin tmt tests to ubuntu 24.04
+  * digitalocean: add `INSTANCE_ID` attribute which corresponds to `droplet_id` field in metadata json
+  * azure: read UserPassword from OVF
+  * client: reuse existing client on http calls
+
+-------------------------------------------------------------------
+Wed Dec 09 07:15:20 UTC 2026 - Jan Zerebecki <jan.suse@zerebecki.de>
+
+- Refresh 0003-On-OpenSUSE-do-not-add-to-kernel-command-line.patch
+- Update to version 5.11.0:
+  * cargo: Afterburn release 5.11.0
+  * docs/release-notes: update for release 5.11.0
+  * cargo: update dependencies
+  * workflow: binary size workflow
+  * cargo: add standard size optimization flags
+  * cargo: ensure reqwest uses native tls backend
+  * build(deps): bump the build group across 1 directory with 6 updates
+  * proxmoxve: Fix dual stack network configuration
+  * kubevirt: proxmoxve: Use ip=any rather than ip=dhcp,dhcp6 for dual stack
+  * kubevirt: Use `off` rather than `static` to disable IP autoconfiguration
+  * initrd: Prevent ProxmoxVE from failing without a config drive
+  * initrd: Write an env file for systemd-network-generator to consume
+  * build(deps): bump xml-rs version from 0.8 to 1.4
+  * ci/tmt-tests: fix verbosity flag
+  * proxmoxve: Emit one nameserver= karg per address
+  * providers: Don't panic truncating a multi-byte hostname
+  * fix: cargo audit findings
+  * *: drop maplit dependency
+  * ignition: Restrict password-bearing fragments to mode 0600
+  * *: add coderabbit configuration
+  * azure: Add render-ignition subcommand for Ignition fragments
+  * cargo: bump MSRV to 1.88.0 for libflate 2.3
+  * oraclecloud: Handle nested metadata values
+  * build(deps): bump the build group across 1 directory with 7 updates
+  * release-notes: add entry
+  * proxmoxve: make IPv6 more robust
+  * proxmoxve: explicit static IP configuration
+  * network: add a wrapper newtype to represent NetworkManager autoconnect priorities
+  * networkmanager: support the generation of NetworkManager connection profiles (keyfile format)
+  * build(deps): bump the build group with 12 updates
+  * build(deps): pin libflate and libflate_lz77 to <2.3 to avoid requiring 2024 edition
+  * build(deps): bump slog-scope from 4.4.0 to 4.4.1
+  * Sync repo templates ⚙
+  * build(deps): bump time from 0.3.43 to 0.3.45
+  * cargo: Use resolver="3" for smarter dependency updates
+  * build(deps): bump libflate from 2.1.0 to 2.2.2
+  * build(deps): bump anyhow from 1.0.99 to 1.0.103
+  * build(deps): bump openssl from 0.10.79 to 0.10.80
+
+-------------------------------------------------------------------
 Tue Jul 07 14:51:27 UTC 2026 - Jan Zerebecki <jan.suse@zerebecki.de>
 
 - Update to version 5.10.0.git73.b97f772:

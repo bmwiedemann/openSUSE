@@ -21,7 +21,7 @@
 %global dracutmodulesdir %(pkg-config --variable=dracutmodulesdir dracut || echo '/usr/lib/dracut/modules.d')
 
 Name:           afterburn
-Version:        5.10.0.git73.b97f772
+Version:        5.11.0.git36.900cff9
 Release:        0
 Summary:        A cloud provider agent
 License:        Apache-2.0

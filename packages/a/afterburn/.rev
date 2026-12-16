@@ -197,4 +197,15 @@ Prepare for RPM 4.20</comment>
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1366902</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>f3d0274b6be5bc2a1c7dec333e62d0dd</srcmd5>
+    <version>5.11.0.git36.900cff9</version>
+    <time>1797435899</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 5.11.0.git36.900cff9:
+  * cargo: update rustls and rustls-webpki
+    fixes CVE-2026-123609 AKA GHSA-c8m5-c952-6cm4 AKA RUSTSEC-2026-0346
+    AKA bsc#1290142</comment>
+    <requestid>1406418</requestid>
+  </revision>
 </revisionlist>
