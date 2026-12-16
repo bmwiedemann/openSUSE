@@ -311,6 +311,7 @@ unsorted:
   - SDL2-tests 
   - SDL2_Pango-devel 
   - SDL2_image-devel 
+  - SDL2_image-tests 
   - SDL2_mixer-devel 
   - SDL2_net-devel 
   - SDL2_sound-devel 
@@ -3282,6 +3283,7 @@ unsorted:
   - dbus-1-glib-doc 
   - dbus-1-glib-tool 
   - dbus-broker-allow-restart 
+  - dbus-broker-tests 
   - dbus-sharp 
   - dbus-sharp-devel 
   - dbus-sharp-glib 
@@ -3346,6 +3348,7 @@ unsorted:
   - deja-dup 
   - deja-dup-lang 
   - dejagnu 
+  - dejagnu-tests 
   - delaguardo-inconsolata_lgc-fonts 
   - delayacct-utils 
   - delayacct-utils-rebuild 
@@ -4371,6 +4374,7 @@ unsorted:
   - finalcut-bitmap-fonts 
   - finch 
   - finch-devel 
+  - findutils-test 
   - fio 
   - fiona-fio 
   - fips 
@@ -14178,30 +14182,30 @@ unsorted:
   - libkdumpfile-devel 
   - libkdumpfile12 
   - libkea-asiodns75 
-  - libkea-asiolink105 
+  - libkea-asiolink106 
   - libkea-cc98 
   - libkea-cfgrpt3 
   - libkea-config98 
-  - libkea-cryptolink76 
-  - libkea-d2srv75 
+  - libkea-cryptolink77 
+  - libkea-d2srv76 
   - libkea-database88 
-  - libkea-dhcp129 
-  - libkea-dhcp_ddns82 
-  - libkea-dhcpsrv149 
-  - libkea-dns84 
-  - libkea-eval97 
+  - libkea-dhcp130 
+  - libkea-dhcp_ddns83 
+  - libkea-dhcpsrv150 
+  - libkea-dns85 
+  - libkea-eval98 
   - libkea-exceptions55 
-  - libkea-hooks139 
+  - libkea-hooks140 
   - libkea-http100 
   - libkea-log-interprocess4 
   - libkea-log86 
-  - libkea-mysql106 
+  - libkea-mysql107 
   - libkea-pgsql105 
   - libkea-process105 
   - libkea-stats64 
-  - libkea-tcp45 
+  - libkea-tcp46 
   - libkea-util-io12 
-  - libkea-util118 
+  - libkea-util119 
   - libkea1_6 
   - libkeccak-devel 
   - libkeccak1 
@@ -14399,6 +14403,7 @@ unsorted:
   - libloudmouth-1-0 
   - liblouis-devel 
   - liblouis-doc 
+  - liblouis-tests 
   - liblouis-tools 
   - liblowdown5 
   - liblpcnetfreedv0_5 
@@ -16004,6 +16009,7 @@ unsorted:
   - librssguard-devel 
   - librsvg-2-2-32bit 
   - librsvg-devel 
+  - librsvg-tests 
   - librsync-devel 
   - librsync2 
   - librtaudio7 
@@ -16083,6 +16089,7 @@ unsorted:
   - libsearpc-devel 
   - libsearpc1 
   - libseccomp-devel 
+  - libseccomp-tests 
   - libseccomp-tools 
   - libseccomp2-32bit 
   - libsecp256k1-7 
@@ -16776,6 +16783,7 @@ unsorted:
   - liburfkill-glib0 
   - liburing-devel 
   - liburing-ffi2 
+  - liburing-tests 
   - liburiparser1-32bit 
   - libusb-1_0-0-32bit 
   - libusb-1_0-devel 
@@ -17747,6 +17755,11 @@ unsorted:
   - looking-glass-obs-plugin 
   - looking-glass-windows-host 
   - loook 
+  - lore 
+  - lore-bash-completion 
+  - lore-fish-completion 
+  - lore-server 
+  - lore-zsh-completion 
   - loudmouth-devel 
   - lout 
   - love 
@@ -18253,6 +18266,7 @@ unsorted:
   - lyx 
   - lyx-fonts 
   - lz4 
+  - lz4-tests 
   - lzfse 
   - lzfse-devel 
   - lzham_codec-devel 
@@ -19680,6 +19694,7 @@ unsorted:
   - nagios-contrib 
   - nagios-devel 
   - nagios-rpm-macros 
+  - nagios-tests 
   - nagios-theme-exfoliation 
   - nagios-theme-switcher 
   - nagios-www 
@@ -26047,6 +26062,11 @@ unsorted:
   - python313-gpstime 
   - python313-gpxpy 
   - python313-gql 
+  - python313-granian 
+  - python313-granian-dotenv 
+  - python313-granian-pname 
+  - python313-granian-reload 
+  - python313-granian-uvloop 
   - python313-graphene 
   - python313-graphene-django 
   - python313-graphql-core 
@@ -26349,6 +26369,7 @@ unsorted:
   - python313-kasa 
   - python313-kazoo 
   - python313-kerberos 
+  - python313-kernels 
   - python313-keyring 
   - python313-keyring-keyutils 
   - python313-keyring-pass 
@@ -30183,6 +30204,11 @@ unsorted:
   - python314-gpstime 
   - python314-gpxpy 
   - python314-gql 
+  - python314-granian 
+  - python314-granian-dotenv 
+  - python314-granian-pname 
+  - python314-granian-reload 
+  - python314-granian-uvloop 
   - python314-graphene 
   - python314-graphene-django 
   - python314-graphql-core 
@@ -30498,6 +30524,7 @@ unsorted:
   - python314-kasa 
   - python314-kazoo 
   - python314-kerberos 
+  - python314-kernels 
   - python314-keylime 
   - python314-keyring 
   - python314-keyring-keyutils 
@@ -34829,6 +34856,7 @@ unsorted:
   - slop 
   - slop-devel 
   - slsa-verifier 
+  - slsactl 
   - sluice 
   - sluice-bash-completion 
   - slurm 
@@ -48207,6 +48235,7 @@ unsorted:
   - zstd-gzip 
   - zstd-jni 
   - zstd-jni-javadoc 
+  - zstd-tests 
   - zswap-cli 
   - zsync 
   - zug-devel 
