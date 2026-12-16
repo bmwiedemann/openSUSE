@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sun Dec 13 18:33:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.7.0:
+  * Shared factories now accept keyword bindings, wiring values
+    into the factory without a wrapper function (closes #20)
+  * SharedContext caches per binding set; Shared bindings must be
+    plain hashable values, never other dependencies
+  * Documented how to call a function with its dependencies
+    resolved via without_dependencies
+
+-------------------------------------------------------------------
 Thu Dec  3 10:58:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.6.4:

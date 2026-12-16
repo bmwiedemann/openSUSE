@@ -71,4 +71,12 @@
     <comment>Update python-uncalled-for to 0.6.4: callables without __name__, await-only-when-awaitable.</comment>
     <requestid>1402778</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>eec8a8826cc238caebe7e382b6dcd25e</srcmd5>
+    <version>0.7.0</version>
+    <time>1797435902</time>
+    <user>anag_factory</user>
+    <comment>Update python-uncalled-for to 0.7.0: shared factories take keyword bindings, per-binding cache.</comment>
+    <requestid>1406414</requestid>
+  </revision>
 </revisionlist>
