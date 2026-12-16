@@ -18,18 +18,13 @@
 
 %define library_name librelp0
 Name:           librelp
-Version:        1.13.0
+Version:        1.14.0
 Release:        0
 Summary:        A reliable logging library
-License:        GPL-3.0-or-later
+License:        Apache-2.0 AND GPL-3.0-or-later
 Group:          Development/Libraries/C and C++
-URL:            http://www.librelp.com/
-Source:         http://download.rsyslog.com/librelp/%{name}-%{version}.tar.gz
-Patch0:         0001-Fix-GnuTLS-certvalid-verification.patch
-BuildRequires:  autoconf
-BuildRequires:  autoconf-archive
-BuildRequires:  automake
-BuildRequires:  libtool
+URL:            https://www.librelp.com/
+Source:         https://download.rsyslog.com/librelp/%{name}-%{version}.tar.gz
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(gnutls) >= 2.0.0
 BuildRequires:  pkgconfig(openssl)
@@ -107,7 +102,6 @@ applications.
 
 %prep
 %autosetup -p1
-autoreconf -fiv
 
 %build
 %configure \
@@ -121,15 +115,14 @@ autoreconf -fiv
 %make_install
 rm %{buildroot}%{_libdir}/librelp.la
 
-%post   -n %{library_name} -p /sbin/ldconfig
-%postun -n %{library_name} -p /sbin/ldconfig
+%ldconfig_scriptlets -n %{library_name}
 
 %files -n librelp0
-%license COPYING
+%license COPYING COPYING.ASL20
 %{_libdir}/librelp.so.*
 
 %files devel
-%license COPYING
+%license COPYING COPYING.ASL20
 %doc AUTHORS ChangeLog NEWS README doc/*.html
 %{_includedir}/librelp.h
 %{_libdir}/librelp.so

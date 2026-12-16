@@ -386,4 +386,12 @@ No indication of GPL-3.0 ^only^ files in package. Fedora also using GPL-3.0+ (fo
     <comment>1</comment>
     <requestid>1401606</requestid>
   </revision>
+  <revision rev="47" vrev="1">
+    <srcmd5>7913fb542b0a528fab24300929899ee4</srcmd5>
+    <version>1.14.0</version>
+    <time>1797435500</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1406037</requestid>
+  </revision>
 </revisionlist>

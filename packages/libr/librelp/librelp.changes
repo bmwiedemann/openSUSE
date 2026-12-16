@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Mon Dec 14 17:27:42 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- update to 1.14.0:
+  * TLS client: select credentials according to the configured auth
+    mode, so a client without its own certificate still verifies the
+    server.
+  * OpenSSL: do not trust the local certificate chain as CA
+  * OpenSSL: do not load the system default CA store when no CA file
+    is set
+  * relp: limit the number of values accepted in an "open" offer
+  * bug fixes for correctess
+  * licensing: start moving librelp to the Apache License 2.0:
+    Files without external contributions, plus files whose external
+    changes were replaced, are now under Apache-2.0 and carry SPDX
+    identifiers.
+- drop previously patched CVE-2026-132888 bsc#1292059
+  * add 0001-Fix-GnuTLS-certvalid-verification.patch
+
+-------------------------------------------------------------------
 Fri Nov 27 12:54:30 UTC 2026 - Thomas Blume <Thomas.Blume@suse.com>
 
 - VUL-0: CVE-2026-132888: librelp: certificate validation bypass in 
