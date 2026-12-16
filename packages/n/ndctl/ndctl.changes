@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec 15 10:12:25 UTC 2026 - Michal Suchanek <msuchanek@suse.de>
+
+- Update to version 86
+  * cxl-create-region: parse comma-separated target lists
+  * cxl-create-region: reject duplicate or unknown target memdevs
+  * cxl-create-region: allow region granularity finer than the root
+  * cxl-create-region: round default region size within root decoder extent
+  * cxl-create-region: release reserved DPA when region creation fails
+  * cxl-list: report Back-Invalidate decoder state
+  * cxl-list: emit decoder locked status
+  * cxl-list: list locked zero-sized decoders
+  * cxl-list: handle missing debugfs when reporting protocol injection
+  * cxl-update-firmware: stop waiting on remaining_size with --wait
+  * daxctl: match memory blocks against each dax device mapping
+  * daxctl: skip module probe-insert when driver is builtin or live
+  * cxl/filter: reject trailing characters in identifiers
+  * util/sysfs: do not fail on missing bind attributes
+  * Documentation/ndctl-load-keys: document CXL passphrase key recovery
+  * cxl/region: document --decoder as required
+
+-------------------------------------------------------------------
 Wed Oct 21 15:49:49 UTC 2026 - Michal Suchanek <msuchanek@suse.de>
 
 - Update to version 85
