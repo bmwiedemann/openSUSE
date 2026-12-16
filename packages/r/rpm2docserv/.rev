@@ -346,4 +346,12 @@
   * Update go dependencies</comment>
     <requestid>1403431</requestid>
   </revision>
+  <revision rev="29" vrev="2">
+    <srcmd5>025d23b189780d8915b43138898060ca</srcmd5>
+    <version>20261206.6701262</version>
+    <time>1797435906</time>
+    <user>anag_factory</user>
+    <comment>- Adjust tumbleweed.yml for Leap-16.1</comment>
+    <requestid>1406417</requestid>
+  </revision>
 </revisionlist>

@@ -12,11 +12,11 @@ products:
     cache:
       - /srv/ftp-stage/pub/opensuse/tumbleweed/repo/oss/x86_64
       - /srv/ftp-stage/pub/opensuse/tumbleweed/repo/oss/noarch
-  - name: Leap-16.0
+  - name: Leap-16.1
     norender: true
-  - name: Leap-15.6
+  - name: Leap-16.0
     norender: true
 sortorder:
   - Tumbleweed
+  - Leap-16.1
   - Leap-16.0
-  - Leap-15.6
