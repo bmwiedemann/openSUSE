@@ -18,7 +18,7 @@
 
 %define libname %{name}1
 Name:           libstorage-ng
-Version:        4.5.370
+Version:        4.5.371
 Release:        0
 Summary:        Library for storage management
 License:        GPL-2.0-only
@@ -160,7 +160,7 @@ BuildArch:      noarch
 This package contains integration tests for libstorage-ng.
 
 %prep
-%setup -q
+%autosetup -p 1
 
 %build
 export CFLAGS="%{optflags} -DNDEBUG"
