@@ -68,4 +68,14 @@
 - use %cmake_build</comment>
     <requestid>1270182</requestid>
   </revision>
+  <revision rev="8" vrev="2">
+    <srcmd5>d9c72edce2bb3c102b87a21e90ccd007</srcmd5>
+    <version>2.2.1+20230206</version>
+    <time>1797435918</time>
+    <user>anag_factory</user>
+    <comment>- Switch to tar_scm as we are running git
+- Add:
+  * 0001-core-Dimacs-remove-set-but-not-used-vars.patch (warning fix)</comment>
+    <requestid>1406498</requestid>
+  </revision>
 </revisionlist>

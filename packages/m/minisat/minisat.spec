@@ -26,6 +26,7 @@ Group:          Development/Tools/Other
 Source0:        %{name}-%{version}.tar.xz
 Patch0:         CMakeLists-use-absolute-libdir-in-rpath-handling.patch
 Patch1:         0001-CMakeLists-support-different-lib-dirs.patch
+Patch2:         0001-core-Dimacs-remove-set-but-not-used-vars.patch
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
