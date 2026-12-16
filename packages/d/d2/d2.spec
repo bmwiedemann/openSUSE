@@ -17,7 +17,7 @@
 
 
 Name:           d2
-Version:        0.9.0
+Version:        0.11.0
 Release:        0
 Summary:        CLI tool and modern declarative language that turns text to diagrams
 License:        Apache-2.0 AND MIT AND MPL-2.0 AND EPL-2.0 AND GPL-2.0-or-later AND BSD-3-Clause
@@ -40,7 +40,7 @@ then make edits with your team.
 %ifnarch ppc64
 export GOFLAGS="-buildmode=pie"
 %endif
-go build
+go build -ldflags "-X github.com/d2lang/d2/lib/version.Version=%{version}"
 
 %check
 # execute the binary as a basic check

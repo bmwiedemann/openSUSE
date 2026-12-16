@@ -305,4 +305,134 @@
   * compiler: keep recursive globs out of class and variable (forwarded request 1376258 from jfkw)</comment>
     <requestid>1376259</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>3b6367623655f3e22124a543fdbce4aa</srcmd5>
+    <version>0.11.0</version>
+    <time>1797435846</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.11.0:
+  * Default styling: Refreshed diagram appearance with rounded
+    corners, lighter borders, improved connection labels and
+    per-shape spacing.
+  * Animations: Added traveling endpoint labels that move smoothly
+    along connections and around bends.
+  * Layout: Added non-orthogonal hierarchy routing with straight
+    lines and curved detours around obstacles.
+  * TALA: Significantly improved layout quality, including
+    nested hierarchies, directed graphs, workflow pipelines,
+    branch alignment and connection routing.
+  * Fill patterns: Added customizable colors for dots and lines
+    patterns.
+  * HTTP server: Added the built-in d2 serve command for rendering
+    diagrams over HTTP in SVG, PNG, PDF, GIF, PPTX and text formats.
+  * SVG exports: Added accessible title and description
+    metadata. Connection tooltips are now supported in SVG exports.
+  * Bugfixes: Fixed text measurement, Markdown rendering, font
+    handling, nested layouts, SQL table routing, self-loops,
+    connection labels and animated diagram transitions.
+  * Annotations: Added support for drawing marks and Markdown notes
+    over shapes and connections without affecting diagram layout.
+  * Animations: Added animated scenarios, animated connection
+    icons and linked-layer zoom transitions.
+  * Video export: Added MP4 and WebM video export.
+  * Sequence diagrams: Introduced sequence diagrams v2 with
+    participant groups, message groups, branching frames, activation
+    labels, numbered messages and annotations.
+  * TALA: Improved hierarchical layouts, branch and join spacing,
+    parallel routing and grouped handoffs.
+  * Image shapes: Added image fitting and positioning options,
+    including contain, cover, fill and scale-down.
+  * SQL diagrams: Added support for composite primary keys.
+  * Validation: Added source validation warnings for ignored
+    settings and potentially unintended syntax, with support for
+    CI usage.
+  * Improvements: Reduced SVG export sizes and improved
+    font rendering. Added support for hyphenated shape and SQL
+    constraint names.
+  * Bugfixes: Fixed SVG rendering, sketch mode, annotations,
+    captions, animated exports, URL handling and validation issues.
+  * Performance: across size of build (mainly for client-side/JS
+    use case), size of output, and speed
+  * Animated transitions. Set animate-duration to animate styles,
+    gradients, text decorations, grid edits, and sketch shading
+    in SVG or GIF. It defaults to zero. animate-interval sets the
+    minimum time per board.
+  * TALA step animations. Small edits can preserve node positions
+    and routes across steps and scenarios. Connections draw in,
+    groups move between containers, trailing SQL rows slide in or
+    out, and sequence messages travel to their receivers.
+  * Language server. Run d2 lsp for live diagnostics,
+    completion, and formatting in your editor. Go to definition,
+    find references, and rename shapes across open diagrams and
+    their imports. In VS Code, install the official extension with
+    code --install-extension d2lang.d2lang
+  * MCP server. Run d2 mcp to let an AI client look up D2 syntax,
+    check diagrams, and render PNG, SVG, or text. Starting with
+    v0.10.0, stable releases publish io.github.d2lang/d2 to the
+    official MCP Registry after the PyPI package ships.
+  * ELK. Set elk-algorithm in the diagram. New options control
+    edge routing, layer placement, tree ordering, and spacing.
+  * Configuration. Set scale and force-appendix in vars.d2-config,
+    and dagre-nodesep and dagre-edgesep in vars.d2-config.data.
+  * Connections. Crossing lines now leave a transparent gap in
+    the back line where there’s room. #3011
+  * Themes. Select light and dark themes by name, for example
+    theme-id: Terminal or --dark-theme dark-mauve.
+  * Syntax. Use unquoted labels like cost $5 and #oncall, colors
+    like #abc, and names like R&amp;D. Variables can use keyword names,
+    and nested shapes can be named layers, scenarios, or steps.
+  * Formatter. d2 fmt README.md formats D2 fences in Markdown. Use
+    d2 fmt --check --diff README.md to show a diff in CI.
+  * TALA aligns connections across containers, centers parallel
+    branches, packs hierarchies more tightly, and routes larger
+    diagrams. #3034, #2986, #3025
+  * Grids balance row widths with grid-rows alone and column
+    heights with grid-columns alone.
+  * Exports. Repeated renders reuse bundled font
+    measurements and subsets. Animated SVG connections respect
+    prefers-reduced-motion. Multiboard exports preserve user edits,
+    roll back on failure, and give reserved or nonportable board
+    names hashed filenames. Links between boards follow the new
+    paths. #2976, #2900
+  * File and image access. Exports validate image contents
+    and sizes. Use --allow-private-network for trusted internal
+    images or --allow-local-files=false to disable local reads
+    by diagrams. Go callers must set CompileOptions.FS to enable
+    imports. Image access is configured separately. Go import
+    options · Image options
+  * Watch mode authenticates browser sessions through the URL
+    printed by d2 --watch. #2910
+  * CLI exports: Fixed watch preview exports, Windows import
+    resolution, same-file input/output handling and stdout format
+    selection.
+  * Layout engines: Fixed Dagre, ELK, TALA and radial layout
+    issues, including nested containers, self-loops, edge routing
+    and overlapping nodes.
+  * Grids: Fixed layout of uneven cells, nested content, cell
+    ordering and connection routing.
+  * Sequence diagrams: Fixed rendering of nested groups containing
+    only notes and spacing around notes.
+  * SVG and exports: Fixed gradients, links, tooltips, animated
+    frames, PDF backgrounds and PNG watch previews. Improved
+    SVG validation.
+  * Labels and text: Fixed SQL and UML member types, table
+    clipping, LaTeX formatting and ASCII alignment.
+  * Syntax and formatter: Fixed case-insensitive reserved keys,
+    variable interpolation, edge syntax, formatting and import
+    handling.
+  * Variables and imports: Fixed map spreads, forward references,
+    template scoping, Markdown substitutions and imported variable
+    resolution.
+  * Windows: Fixed nested imports, installer locking and failed
+    upgrades potentially damaging existing installations.
+  * Breaking changes: Shape names matching reserved keywords
+    must now be quoted. Dagre and ELK layout graphs are limited
+    to 1024 objects and 1024 edges. External layout plugins are
+    no longer supported. CSS degree gradient angles have changed
+    orientation. Timed animations now display a playback progress
+    bar by default.
+- Packaging improvements:
+  * Add Version to linker (forwarded request 1406323 from fipoac)</comment>
+    <requestid>1406364</requestid>
+  </revision>
 </revisionlist>
