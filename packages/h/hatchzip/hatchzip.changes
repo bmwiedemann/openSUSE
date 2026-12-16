@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec 15 13:06:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.2.0:
+  * --skip-damaged saves damaged ZIP, 7z and RAR entries as
+    NAME.damaged and ends with exit code 6
+  * Files are read back after the flush before the archive
+    is cut; ZIP names use the code page they were written in
+  * Passwords can be shared or read from stdin or a file
+  * Pack a folder with --remove-sources and --restore, salvage
+    cut ZIPs, --parts for split sets on several drives,
+    --sha256 and checksum files, --only/--exclude, --keep-both
+  * App: Arabic with right-to-left layout, pack screen and
+    content filter; open an entry in its app
+  * Security: serde_json 1.0.157 (RUSTSEC-2026-0649,
+    RUSTSEC-2026-0650, RUSTSEC-2026-0659), rustix 1.1.6
+    (RUSTSEC-2026-0486, GHSA-jh2m-fhpj-3vr7)
+  * Vendor the locked tree (new encoding_rs, sevenz-rust2
+    0.27.0, lzma-rust2 0.26.0, zstd 0.14.5); rebase the
+    no-unrar patch for getrandom and the new desktop types
+  * Skip windows_end_to_end in %check: it asserts the space
+    verdict fits, which holds with Ubuntu's DejaVu but not
+    this root's Noto Sans (xevrion/hatchzip#741)
+
+-------------------------------------------------------------------
 Tue Dec  8 21:02:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.14:

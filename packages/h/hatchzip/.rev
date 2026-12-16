@@ -48,4 +48,14 @@
     <comment>Update to version 0.1.14</comment>
     <requestid>1404219</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>c1c23c78e353aa42b2e6552c6b41d66e</srcmd5>
+    <version>0.2.0</version>
+    <time>1797435594</time>
+    <user>anag_factory</user>
+    <comment>Update hatchzip to 0.2.0: skip-damaged, verify-before-truncate, pack/restore, Arabic GUI.
+- Factory x86_64+aarch64 green from current sources
+- %check skips one font-sensitive GUI test (xevrion/hatchzip#741)</comment>
+    <requestid>1406217</requestid>
+  </revision>
 </revisionlist>

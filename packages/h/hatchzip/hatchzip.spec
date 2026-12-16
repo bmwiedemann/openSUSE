@@ -17,7 +17,7 @@
 
 
 Name:           hatchzip
-Version:        0.1.14
+Version:        0.2.0
 Release:        0
 Summary:        Archive extractor that needs free space for the extracted files only
 # Legal-Review-Notice: UnRAR is not built or shipped: unrar-ng-sys is
@@ -31,9 +31,9 @@ Source0:        %{name}-%{version}.tar.zst
 # Codec and fuzz-corpus test archives embed a Windows game/tool.exe fixture;
 # the libloading crate ships its Windows-only test DLLs. All are read only
 # by tests, never built, loaded or shipped on Linux.
-# Source-Binary-Exception: hatchzip-0.1.14.tar.zst:**/tests/fixtures/** -- test-data: upstream codec and RAR test vectors, read only by the test suite
-# Source-Binary-Exception: hatchzip-0.1.14.tar.zst:**/src/archive/fixtures/** -- test-data: upstream xz decoder test vectors, read only by unit tests
-# Source-Binary-Exception: hatchzip-0.1.14.tar.zst:**/fuzz/corpus/** -- test-data: fuzz corpus archives, read only by fuzz targets and tests
+# Source-Binary-Exception: hatchzip-0.2.0.tar.zst:**/tests/fixtures/** -- test-data: upstream codec and RAR test vectors, read only by the test suite
+# Source-Binary-Exception: hatchzip-0.2.0.tar.zst:**/src/archive/fixtures/** -- test-data: upstream xz decoder test vectors, read only by unit tests
+# Source-Binary-Exception: hatchzip-0.2.0.tar.zst:**/fuzz/corpus/** -- test-data: fuzz corpus archives, read only by fuzz targets and tests
 # Source-Binary-Exception: vendor.tar.zst:vendor/libz-rs-sys-*/src/test-data/* -- test-data: libz-rs-sys gzip decoder test vector, read only by its tests
 # Source-Binary-Exception: vendor.tar.zst:vendor/libloading-*/tests/*.dll -- test-data: fixtures loaded only by libloading's Windows-only tests, never on Linux
 Source1:        vendor.tar.zst
@@ -150,7 +150,9 @@ done
 
 %check
 export ZSTD_SYS_USE_PKG_CONFIG=1
-%cargo_test -- --workspace
+# windows_end_to_end asserts a layout that fits Ubuntu's DejaVu but not this
+# root's Noto Sans (verdict wraps to 3 lines; xevrion/hatchzip#741)
+%cargo_test -- --workspace -- --skip windows_end_to_end
 
 %files
 %license LICENSE-APACHE LICENSE-MIT
