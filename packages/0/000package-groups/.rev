@@ -2506,4 +2506,12 @@ See https://build.opensuse.org/request/show/1286046</comment>
     <user>dimstar_suse</user>
     <comment>Add patterns-xfce-xfce_wayland, matching what Agama is looking for (boo#1293845)</comment>
   </revision>
+  <revision rev="352" vrev="350">
+    <srcmd5>2754f82a610cf8c423dbe0c3c910d489</srcmd5>
+    <version>unknown</version>
+    <time>1797435487</time>
+    <user>anag_factory</user>
+    <comment>Do not require GNOME on s390x - webkit not being available kills it</comment>
+    <requestid>1406214</requestid>
+  </revision>
 </revisionlist>
