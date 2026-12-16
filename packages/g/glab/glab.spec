@@ -18,7 +18,7 @@
 
 
 Name:           glab
-Version:        1.139.0
+Version:        1.140.0
 Release:        0
 Summary:        A GitLab command line tool
 License:        MIT

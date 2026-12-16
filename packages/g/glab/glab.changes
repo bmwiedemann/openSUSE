@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Tue Dec 15 18:57:12 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.140.0:
+  * Features
+    - feat(analytics): add glab analytics query backed by the GLQL
+      API (2e90acde)
+    - feat(artifact-central): reuse the login token in the Docker
+      credential helper in a job (part 8/8) (83acb328)
+    - feat(dependency-firewall): scope the job proxy to package
+      managers (a359fc6c)
+    - feat(token): add --update-variable to token rotate (769be10e)
+    - feat: accept note URLs in issue and mr note update and delete
+      (93383eaa)
+  * Bug Fixes
+    - fix(config): warn when the local config sets host keys
+      (d15a25f5)
+    - fix(dependency-firewall): keep time for the call when a
+      rate-limit pause ends (740f90ed)
+    - fix(df): trust the job's CA bundle variables on registry
+      connections (7f174f94)
+    - fix(stack): keep saved branches and merge request targets
+      aligned (1bb83cac)
+  * Documentation
+    - docs(job): link job artifact 404 errors to troubleshooting
+      (e213dbf5)
+    - docs(stack): fix the spelling of existing in save and amend
+      examples (a28cf78a)
+  * Dependencies
+    - chore(deps): update module github.com/coder/websocket to
+      v1.8.16 (0f9ebd76)
+    - chore(deps): update module github.com/tidwall/pretty to
+      v1.3.1 (6ef197fe)
+
+-------------------------------------------------------------------
 Mon Dec 14 05:47:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.139.0:
