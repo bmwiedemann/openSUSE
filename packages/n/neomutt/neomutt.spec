@@ -29,6 +29,8 @@ Source3:        https://flatcap.org/id/richard.russon.neomutt.asc#/%{name}.keyri
 # NOTE: This archive version needs to be updated manually every time the services
 # are re-run and the upstream version of the neomutt-test-files repo has changed
 Source4:        neomutt-test-files-git20251223.c769cde.tar.gz
+# PATCH-FIX-UPSTREAM gh#neomutt/neomutt#5094 -- install AppStream metadata
+Patch0:         0001-add-appstream-metainfo.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  docbook-xsl-stylesheets
@@ -138,6 +140,7 @@ popd
 %files
 %config(noreplace) %{_sysconfdir}/neomuttrc
 %license %{_docdir}/%{name}/LICENSE.md
+%{_datadir}/metainfo/org.neomutt.neomutt.metainfo.xml
 %{_bindir}/neomutt
 %{_mandir}/man1/neomutt.1%{?ext_man}
 %{_mandir}/man5/neomuttrc.5%{?ext_man}

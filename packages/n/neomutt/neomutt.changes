@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 15 06:02:53 UTC 2026 - Guo Yunhe <i@guoyunhe.me>
+
+- install AppStream metainfo data (gh#neomutt/neomutt#5094)
+  - Add 0001-add-appstream-metainfo.patch
+
+-------------------------------------------------------------------
 Thu Nov 12 09:32:07 UTC 2026 - Alexander Bergmann <abergmann@suse.com>
 
 - update to 20260616:

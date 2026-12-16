@@ -1,0 +1,115 @@
+diff --git a/Makefile.autosetup b/Makefile.autosetup
+index 9f94bb9..8df5c42 100644
+--- a/Makefile.autosetup
++++ b/Makefile.autosetup
+@@ -40,6 +40,7 @@ LIBBINFILES+=	$(PGPEWRAP)
+ # paths
+ bindir=		@BINDIR@
+ datadir=	@PKGDATADIR@
++metainfodir=	@METAINFODIR@
+ docdir=		@PKGDOCDIR@
+ mandir=		@mandir@
+ libexecdir=	@libexecdir@
+diff --git a/auto.def b/auto.def
+index d723eca..f2184aa 100644
+--- a/auto.def
++++ b/auto.def
+@@ -207,6 +207,7 @@ if {1} {
+ ###############################################################################
+ # Paths
+ define BINDIR           [get-define bindir]
++define METAINFODIR      [get-define datadir]/metainfo
+ define MUTTLOCALEDIR    [get-define datadir]/locale
+ define PKGDATADIR       [get-define datadir]/neomutt
+ define PKGDOCDIR        [opt-val docdir [get-define datadir]/doc/neomutt]
+@@ -1194,6 +1195,7 @@ set auto_rep {
+   HOMESPOOL
+   LOCALES_HACK
+   MAILPATH
++  METAINFODIR
+   MAKEDOC_FULL
+   MUTTLOCALEDIR
+   NOTMUCH_API_3
+diff --git a/data/Makefile.autosetup b/data/Makefile.autosetup
+index 0abe0ae..c3f9cc5 100644
+--- a/data/Makefile.autosetup
++++ b/data/Makefile.autosetup
+@@ -7,7 +7,10 @@ clean-data:
+ $(DESTDIR)$(datadir):
+ 	$(INSTALL_DIR) $(DESTDIR)$(datadir)
+ 
+-install-data: $(DESTDIR)$(datadir)
++$(DESTDIR)$(metainfodir):
++	$(INSTALL_DIR) $(DESTDIR)$(metainfodir)
++
++install-data: $(DESTDIR)$(datadir) $(DESTDIR)$(metainfodir)
+ 	for d in $(DATA_DIRS); do \
+ 		echo "Creating directory $(DESTDIR)$(datadir)/$$d"; \
+ 		$(INSTALL_DIR) $(DESTDIR)$(datadir)/$$d || exit 1; \
+@@ -18,9 +21,13 @@ install-data: $(DESTDIR)$(datadir)
+ 	done
+ 	# Install mime.types
+ 	$(INSTALL_DATA) $(SRCDIR)/data/mime.types $(DESTDIR)$(datadir)/mime.types
++	# Install AppStream metadata
++	$(INSTALL_DATA) $(SRCDIR)/data/org.neomutt.neomutt.metainfo.xml \
++		$(DESTDIR)$(metainfodir)/org.neomutt.neomutt.metainfo.xml
+ 	find $(DESTDIR)$(datadir) \( -name "*.sh" -o -name "*.py" \) -exec chmod a+x {} \;
+ 
+ uninstall-data:
+ 	$(RM) $(DESTDIR)$(datadir)
++	$(RM) $(DESTDIR)$(metainfodir)/org.neomutt.neomutt.metainfo.xml
+ 
+ # vim: set ts=8 noexpandtab:
+diff --git a/data/org.neomutt.neomutt.metainfo.xml b/data/org.neomutt.neomutt.metainfo.xml
+new file mode 100644
+index 0000000..873d66c
+--- /dev/null
++++ b/data/org.neomutt.neomutt.metainfo.xml
+@@ -0,0 +1,47 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<component type="console-application">
++  <id>org.neomutt.neomutt</id>
++  <name>NeoMutt</name>
++  <summary>A command-line email client for managing email</summary>
++  <metadata_license>CC0-1.0</metadata_license>
++  <project_license>GPL-2.0-or-later</project_license>
++  <developer id="org.neomutt">
++    <name>The NeoMutt Project</name>
++  </developer>
++  <description>
++    <p>
++      NeoMutt is a text-based email client for reading, composing, and
++      organizing email in a terminal. It builds on Mutt and brings together
++      patches and features developed by the NeoMutt community.
++    </p>
++    <p>Features include:</p>
++    <ul>
++      <li>Local mailbox support for Maildir, mbox, MMDF, and MH</li>
++      <li>Remote mail access using IMAP and POP3, and Usenet access using NNTP</li>
++      <li>Message threading, search, tagging, and customizable mail views</li>
++      <li>MIME message and attachment handling</li>
++      <li>Message sending through SMTP or a sendmail-compatible program</li>
++      <li>Extensive configuration, keyboard shortcuts, hooks, and color themes</li>
++      <li>Optional OpenPGP and S/MIME message security support</li>
++    </ul>
++    <p>
++      Available features depend on the options enabled when NeoMutt is built.
++    </p>
++  </description>
++  <url type="homepage">https://neomutt.org</url>
++  <url type="help">https://neomutt.org/guide/</url>
++  <url type="bugtracker">https://github.com/neomutt/neomutt/issues</url>
++  <url type="vcs-browser">https://github.com/neomutt/neomutt</url>
++  <keywords>
++    <keyword>email</keyword>
++    <keyword>mail</keyword>
++    <keyword>terminal</keyword>
++    <keyword>MUA</keyword>
++    <keyword>IMAP</keyword>
++    <keyword>POP3</keyword>
++    <keyword>NNTP</keyword>
++  </keywords>
++  <provides>
++    <binary>neomutt</binary>
++  </provides>
++</component>

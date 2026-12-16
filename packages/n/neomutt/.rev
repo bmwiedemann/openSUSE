@@ -417,4 +417,12 @@ Full release notes:
 * https://github.com/neomutt/neomutt/releases/tag/20260504</comment>
     <requestid>1398374</requestid>
   </revision>
+  <revision rev="44" vrev="2">
+    <srcmd5>edf673aad493f856be736efb6f75e194</srcmd5>
+    <version>20260616</version>
+    <time>1797435621</time>
+    <user>anag_factory</user>
+    <comment>Forgot to mention the patch in the changelog in the previous SR</comment>
+    <requestid>1406230</requestid>
+  </revision>
 </revisionlist>
