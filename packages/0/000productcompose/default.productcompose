@@ -228,7 +228,7 @@ packagesets:
    - bluez-firmware # reason: dvd:patterns-media-rest_cd_core
    - bluez-obexd # reason: dvd:patterns-gnome-gnome
    - bolt # reason: dvd:patterns-gnome-gnome
-   - boost-license1_93_0 # reason: dvd:patterns-gnome-gnome
+   - boost-license1_93_0 # reason: dvd:openSUSE-release
    - branding-openSUSE # reason: dvd:patterns-gnome-gnome
    - breeze6 # reason: dvd:patterns-kde-kde
    - breeze6-cursors # reason: dvd:patterns-kde-kde
@@ -353,14 +353,14 @@ packagesets:
    - debuginfod-profile # reason: dvd:openSUSE-release
    - dejavu-fonts # reason: dvd:openSUSE-release
    - desktop-data-openSUSE # reason: dvd:patterns-gnome-gnome
-   - desktop-file-utils # reason: dvd:patterns-gnome-gnome
+   - desktop-file-utils # reason: dvd:openSUSE-release
    - desktop-translations # reason: dvd:openSUSE-release
    - device-mapper # reason: dvd:grub2
    - dialog # reason: dvd:patterns-media-rest_cd_core
    - dialog-lang # reason: dvd:patterns-media-rest_cd_core
    - diffutils # reason: dvd:patterns-base-console
    - diffutils-lang # reason: dvd:patterns-base-console
-   - dirmngr # reason: dvd:patterns-gnome-gnome
+   - dirmngr # reason: dvd:openSUSE-release
    - discover6 # reason: dvd:patterns-kde-kde
    - discover6-backend-flatpak # reason: dvd:patterns-kde-kde
    - discover6-backend-fwupd # reason: dvd:patterns-kde-kde
@@ -440,8 +440,8 @@ packagesets:
    - feh # reason: dvd:patterns-kde-kde
    - ffmpegthumbnailer # reason: dvd:patterns-xfce-xfce
    - ffmpegthumbs # reason: dvd:patterns-kde-kde
-   - file # reason: dvd:patterns-kde-kde
-   - file-magic # reason: dvd:patterns-kde-kde
+   - file # reason: dvd:openSUSE-release
+   - file-magic # reason: dvd:openSUSE-release
    - file-roller # reason: dvd:patterns-xfce-xfce
    - file-roller-lang # reason: dvd:patterns-xfce-xfce
    - filesystem # reason: dvd:openSUSE-release
@@ -516,7 +516,7 @@ packagesets:
    - gettext-runtime # reason: dvd:grub2
    - ghostscript # reason: dvd:patterns-gnome-gnome
    - ghostscript-fonts-grops # reason: dvd:patterns-base-console
-   - ghostscript-fonts-std # reason: dvd:patterns-gnome-gnome
+   - ghostscript-fonts-std # reason: dvd:openSUSE-release
    - ghostscript-x11 # reason: dvd:patterns-gnome-gnome
    - gigolo # reason: dvd:patterns-xfce-xfce
    - gigolo-lang # reason: dvd:patterns-xfce-xfce
@@ -636,6 +636,7 @@ packagesets:
    - gnome-weather # reason: dvd:patterns-gnome-gnome
    - gnome-weather-lang # reason: dvd:patterns-gnome-gnome
    - gnutls # reason: dvd:patterns-media-rest_dvd
+   - google-carlito-fonts # reason: dvd:openSUSE-release
    - google-noto-coloremoji-fonts # reason: dvd:patterns-gnome-gnome
    - google-noto-sans-arabic-fonts # reason: dvd:patterns-gnome-gnome
    - google-noto-sans-fonts # reason: dvd:patterns-kde-kde
@@ -644,8 +645,8 @@ packagesets:
    - google-opensans-fonts # reason: dvd:patterns-media-rest_cd_core
    - google-poppins-fonts # reason: dvd:patterns-media-rest_cd_core
    - google-roboto-fonts # reason: dvd:patterns-fonts-fonts
-   - gpg2 # reason: dvd:patterns-gnome-gnome
-   - gpg2-lang # reason: dvd:patterns-gnome-gnome
+   - gpg2 # reason: dvd:openSUSE-release
+   - gpg2-lang # reason: dvd:openSUSE-release
    - gpgme # reason: dvd:patterns-gnome-gnome
    - gpm # reason: dvd:patterns-base-console
    - gptfdisk # reason: dvd:grub2
@@ -831,6 +832,11 @@ packagesets:
    - iso_ent # reason: dvd:patterns-kde-kde
    - iw # reason: dvd:patterns-base-console
    - jack-dbus # reason: dvd:openSUSE-release
+   - java-25-openjdk # reason: dvd:openSUSE-release
+   - java-25-openjdk-headless # reason: dvd:openSUSE-release
+   - java-binfmt-misc # reason: dvd:openSUSE-release
+   - javapackages-filesystem # reason: dvd:openSUSE-release
+   - javapackages-tools # reason: dvd:openSUSE-release
    - jfsutils # reason: dvd:patterns-media-rest_cd_core
    - jq # reason: dvd:patterns-media-rest_cd_core
    - json-glib-lang # reason: dvd:openSUSE-release
@@ -1472,19 +1478,19 @@ packagesets:
    - libQt6Graphs6 # reason: dvd:patterns-kde-kde
    - libQt6Gui6 # reason: dvd:openSUSE-release
    - libQt6HunspellInputMethod6 # reason: dvd:patterns-kde-kde
-   - libQt6LabsAnimation6 # reason: dvd:patterns-kde-kde
-   - libQt6LabsFolderListModel6 # reason: dvd:patterns-kde-kde
-   - libQt6LabsPlatform6 # reason: dvd:patterns-kde-kde
-   - libQt6LabsQmlModels6 # reason: dvd:patterns-kde-kde
-   - libQt6LabsSettings6 # reason: dvd:patterns-kde-kde
-   - libQt6LabsSharedImage6 # reason: dvd:patterns-kde-kde
-   - libQt6LabsStyleKit6 # reason: dvd:patterns-kde-kde
-   - libQt6LabsSynchronizer6 # reason: dvd:patterns-kde-kde
-   - libQt6LabsWavefrontMesh6 # reason: dvd:patterns-kde-kde
+   - libQt6LabsAnimation6 # reason: dvd:openSUSE-release
+   - libQt6LabsFolderListModel6 # reason: dvd:openSUSE-release
+   - libQt6LabsPlatform6 # reason: dvd:openSUSE-release
+   - libQt6LabsQmlModels6 # reason: dvd:openSUSE-release
+   - libQt6LabsSettings6 # reason: dvd:openSUSE-release
+   - libQt6LabsSharedImage6 # reason: dvd:openSUSE-release
+   - libQt6LabsStyleKit6 # reason: dvd:openSUSE-release
+   - libQt6LabsSynchronizer6 # reason: dvd:openSUSE-release
+   - libQt6LabsWavefrontMesh6 # reason: dvd:openSUSE-release
    - libQt6Location6 # reason: dvd:patterns-kde-kde
-   - libQt6Multimedia6 # reason: dvd:patterns-kde-kde
+   - libQt6Multimedia6 # reason: dvd:openSUSE-release
    - libQt6MultimediaQuick6 # reason: dvd:patterns-kde-kde
-   - libQt6MultimediaWidgets6 # reason: dvd:patterns-kde-kde
+   - libQt6MultimediaWidgets6 # reason: dvd:openSUSE-release
    - libQt6Network6 # reason: dvd:openSUSE-release
    - libQt6NetworkAuth6 # reason: dvd:patterns-kde-kde
    - libQt6OpenGL6 # reason: dvd:openSUSE-release
@@ -1492,15 +1498,15 @@ packagesets:
    - libQt6Positioning6 # reason: dvd:patterns-kde-kde
    - libQt6PositioningQuick6 # reason: dvd:patterns-kde-kde
    - libQt6PrintSupport6 # reason: dvd:patterns-kde-kde
-   - libQt6Qml6 # reason: dvd:patterns-kde-kde
-   - libQt6QmlCore6 # reason: dvd:patterns-kde-kde
-   - libQt6QmlDesignSupport6 # reason: dvd:patterns-kde-kde
-   - libQt6QmlLocalStorage6 # reason: dvd:patterns-kde-kde
-   - libQt6QmlMeta6 # reason: dvd:patterns-kde-kde
-   - libQt6QmlModels6 # reason: dvd:patterns-kde-kde
-   - libQt6QmlNetwork6 # reason: dvd:patterns-kde-kde
-   - libQt6QmlWorkerScript6 # reason: dvd:patterns-kde-kde
-   - libQt6QmlXmlListModel6 # reason: dvd:patterns-kde-kde
+   - libQt6Qml6 # reason: dvd:openSUSE-release
+   - libQt6QmlCore6 # reason: dvd:openSUSE-release
+   - libQt6QmlDesignSupport6 # reason: dvd:openSUSE-release
+   - libQt6QmlLocalStorage6 # reason: dvd:openSUSE-release
+   - libQt6QmlMeta6 # reason: dvd:openSUSE-release
+   - libQt6QmlModels6 # reason: dvd:openSUSE-release
+   - libQt6QmlNetwork6 # reason: dvd:openSUSE-release
+   - libQt6QmlWorkerScript6 # reason: dvd:openSUSE-release
+   - libQt6QmlXmlListModel6 # reason: dvd:openSUSE-release
    - libQt6Quick3D6 # reason: dvd:patterns-kde-kde
    - libQt6Quick3DAssetImport6 # reason: dvd:patterns-kde-kde
    - libQt6Quick3DAssetUtils6 # reason: dvd:patterns-kde-kde
@@ -1513,27 +1519,27 @@ packagesets:
    - libQt6Quick3DSpatialAudio6 # reason: dvd:patterns-kde-kde
    - libQt6Quick3DUtils6 # reason: dvd:patterns-kde-kde
    - libQt6Quick3DXr6 # reason: dvd:patterns-kde-kde
-   - libQt6Quick6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickControls2-6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickControls2Impl6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickDialogs2-6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickDialogs2QuickImpl6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickDialogs2Utils6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickEffects6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickLayouts6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickParticles6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickShapes6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickTemplates2-6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickTest6 # reason: dvd:patterns-kde-kde
+   - libQt6Quick6 # reason: dvd:openSUSE-release
+   - libQt6QuickControls2-6 # reason: dvd:openSUSE-release
+   - libQt6QuickControls2Impl6 # reason: dvd:openSUSE-release
+   - libQt6QuickDialogs2-6 # reason: dvd:openSUSE-release
+   - libQt6QuickDialogs2QuickImpl6 # reason: dvd:openSUSE-release
+   - libQt6QuickDialogs2Utils6 # reason: dvd:openSUSE-release
+   - libQt6QuickEffects6 # reason: dvd:openSUSE-release
+   - libQt6QuickLayouts6 # reason: dvd:openSUSE-release
+   - libQt6QuickParticles6 # reason: dvd:openSUSE-release
+   - libQt6QuickShapes6 # reason: dvd:openSUSE-release
+   - libQt6QuickTemplates2-6 # reason: dvd:openSUSE-release
+   - libQt6QuickTest6 # reason: dvd:openSUSE-release
    - libQt6QuickTimeline6 # reason: dvd:patterns-kde-kde
-   - libQt6QuickVectorImage6 # reason: dvd:patterns-kde-kde
+   - libQt6QuickVectorImage6 # reason: dvd:openSUSE-release
    - libQt6QuickWidgets6 # reason: dvd:patterns-kde-kde
    - libQt6ShaderTools6 # reason: dvd:patterns-kde-kde
    - libQt6SpatialAudio6 # reason: dvd:patterns-kde-kde
-   - libQt6Sql6 # reason: dvd:patterns-kde-kde
-   - libQt6Svg6 # reason: dvd:patterns-gnome-gnome
+   - libQt6Sql6 # reason: dvd:openSUSE-release
+   - libQt6Svg6 # reason: dvd:openSUSE-release
    - libQt6SvgWidgets6 # reason: dvd:patterns-kde-kde
-   - libQt6Test6 # reason: dvd:patterns-kde-kde
+   - libQt6Test6 # reason: dvd:openSUSE-release
    - libQt6TextToSpeech6 # reason: dvd:patterns-kde-kde
    - libQt6UiTools6 # reason: dvd:patterns-kde-kde
    - libQt6VirtualKeyboard6 # reason: dvd:patterns-kde-kde
@@ -1588,7 +1594,7 @@ packagesets:
    - libXvnc1 # reason: dvd:patterns-media-rest_cd_core
    - libXxf86dga1 # reason: dvd:patterns-kde-kde
    - libXxf86vm1 # reason: dvd:openSUSE-release
-   - libZXing4 # reason: dvd:patterns-gnome-gnome
+   - libZXing4 # reason: dvd:openSUSE-release
    - liba52-0 # reason: dvd:patterns-gnome-gnome
    - libaa1 # reason: dvd:patterns-kde-kde
    - libabsl_base2608_0_0 # reason: dvd:patterns-gnome-gnome
@@ -1642,6 +1648,7 @@ packagesets:
    - libabsl_time_zone2608_0_0 # reason: dvd:patterns-gnome-gnome
    - libabsl_tracing_internal2608_0_0 # reason: dvd:patterns-gnome-gnome
    - libabsl_utf8_for_code_point2608_0_0 # reason: dvd:patterns-gnome-gnome
+   - libabw-0_1-1 # reason: dvd:openSUSE-release
    - libaccounts-glib0 # reason: dvd:patterns-kde-kde
    - libaccounts-qt6-1 # reason: dvd:patterns-kde-kde
    - libaccountsservice1 # reason: dvd:patterns-gnome-gnome
@@ -1662,12 +1669,12 @@ packagesets:
    - libapr-util1-0 # reason: dvd:patterns-server-lamp_server
    - libapr1-0 # reason: dvd:patterns-server-lamp_server
    - libarchive13 # reason: dvd:grub2
-   - libargon2-1 # reason: dvd:patterns-server-lamp_server
+   - libargon2-1 # reason: dvd:openSUSE-release
    - libasan8 # reason: dvd:patterns-base-console
    - libasm1 # reason: dvd:patterns-gnome-gnome
    - libasound2 # reason: dvd:openSUSE-release
    - libass9 # reason: dvd:openSUSE-release
-   - libassuan9 # reason: dvd:patterns-gnome-gnome
+   - libassuan9 # reason: dvd:openSUSE-release
    - libatasmart-utils # reason: dvd:grub2
    - libatasmart4 # reason: dvd:grub2
    - libatk-1_0-0 # reason: dvd:openSUSE-release
@@ -1722,12 +1729,17 @@ packagesets:
    - libbluetooth3 # reason: dvd:openSUSE-release
    - libbluray4 # reason: dvd:openSUSE-release
    - libbnxt_re1 # reason: dvd:patterns-media-rest_dvd
-   - libboost_filesystem1_93_0 # reason: dvd:inkscape
-   - libboost_filesystem1_93_0-x86-64-v3 # reason: common_locks:expansion
+   - libboost_filesystem1_93_0 # reason: dvd:openSUSE-release
+   - libboost_filesystem1_93_0-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
+   - libboost_iostreams1_93_0 # reason: dvd:openSUSE-release
+   - libboost_iostreams1_93_0-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
+   - libboost_locale1_93_0 # reason: dvd:openSUSE-release
+   - libboost_locale1_93_0-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - libboost_python-py3-1_93_0 # reason: dvd:patterns-kde-kde_edutainment
    - libboost_python-py3-1_93_0-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
-   - libboost_thread1_93_0 # reason: dvd:patterns-gnome-gnome
+   - libboost_thread1_93_0 # reason: dvd:openSUSE-release
    - libboost_thread1_93_0-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
+   - libbox2d3 # reason: dvd:openSUSE-release
    - libbpf1 # reason: dvd:openSUSE-release
    - libbrlapi0_8 # reason: dvd:patterns-gnome-gnome
    - libbrotlicommon1 # reason: dvd:openSUSE-release
@@ -1774,7 +1786,7 @@ packagesets:
    - libcddb2 # reason: dvd:patterns-kde-kde
    - libcdio21 # reason: dvd:patterns-gnome-gnome
    - libcdio_cdda2 # reason: dvd:patterns-media-rest_dvd
-   - libcdr-0_1-1 # reason: dvd:inkscape
+   - libcdr-0_1-1 # reason: dvd:openSUSE-release
    - libcdrdeflt1_0 # reason: dvd:patterns-gnome-gnome
    - libcdt6 # reason: dvd:patterns-gnome-gnome_yast
    - libcfitsio10 # reason: dvd:patterns-gnome-gnome
@@ -1789,10 +1801,14 @@ packagesets:
    - libclamunrar12 # reason: dvd:patterns-server-mail_server
    - libclastfm0 # reason: dvd:patterns-media-rest_dvd
    - libcloudproviders0 # reason: dvd:openSUSE-release
+   - libclucene-contribs-lib1 # reason: dvd:openSUSE-release
+   - libclucene-core1 # reason: dvd:openSUSE-release
+   - libclucene-shared1 # reason: dvd:openSUSE-release
    - libclutter-1_0-0 # reason: dvd:patterns-xfce-xfce
    - libclutter-gst-3_0-0 # reason: dvd:patterns-xfce-xfce
    - libclutter-gtk-1_0-0 # reason: dvd:patterns-xfce-xfce
    - libcmark0_31_1 # reason: dvd:patterns-gnome-gnome
+   - libcmis-0_6-6 # reason: dvd:openSUSE-release
    - libcodec2-1_2 # reason: dvd:openSUSE-release
    - libcodec2-1_2-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - libcogl-pango20 # reason: dvd:patterns-xfce-xfce
@@ -1829,7 +1845,7 @@ packagesets:
    - libdaemon0 # reason: dvd:patterns-kde-kde
    - libdatrie1 # reason: dvd:openSUSE-release
    - libdav1d7 # reason: dvd:openSUSE-release
-   - libdb-4_8 # reason: dvd:patterns-gnome-gnome
+   - libdb-4_8 # reason: dvd:openSUSE-release
    - libdb-4_8-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - libdbus-1-3 # reason: dvd:openSUSE-release
    - libdbus-1-3-32bit # reason: dvd:patterns-media-rest_dvd
@@ -1870,6 +1886,7 @@ packagesets:
    - libdvdnav4 # reason: dvd:patterns-gnome-gnome
    - libdvdread8 # reason: dvd:patterns-gnome-gnome
    - libdw1 # reason: dvd:openSUSE-release
+   - libe-book-0_1-1 # reason: dvd:openSUSE-release
    - libeac3 # reason: dvd:rng-tools
    - libebackend-1_2-11 # reason: dvd:patterns-gnome-gnome
    - libebml5 # reason: dvd:patterns-kde-kde
@@ -1891,12 +1908,15 @@ packagesets:
    - libelf1 # reason: dvd:openSUSE-release
    - libell0 # reason: dvd:patterns-gnome-gnome
    - libenchant-2-2 # reason: dvd:patterns-gnome-gnome
+   - libeot0 # reason: dvd:openSUSE-release
    - libepoxy0 # reason: dvd:openSUSE-release
    - libepub0 # reason: dvd:patterns-kde-kde
+   - libepubgen-0_1-1 # reason: dvd:openSUSE-release
    - liberation-fonts # reason: dvd:openSUSE-release
    - libespeak-ng1 # reason: dvd:patterns-gnome-gnome
    - libestr0 # reason: dvd:rsyslog
    - libetebase0 # reason: dvd:patterns-kde-kde
+   - libetonyek-0_1-1 # reason: dvd:openSUSE-release
    - libev4 # reason: dvd:salt-master
    - libevdev2 # reason: dvd:openSUSE-release
    - libevdocument3-4 # reason: dvd:patterns-xfce-xfce
@@ -1908,10 +1928,10 @@ packagesets:
    - libexiv2-28-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - libexo-2-0 # reason: dvd:patterns-xfce-xfce
    - libexpat1 # reason: dvd:openSUSE-release
-   - libexslt0 # reason: dvd:patterns-gnome-gnome_yast
+   - libexslt0 # reason: dvd:openSUSE-release
    - libext2fs2 # reason: dvd:grub2
-   - libexttextcat # reason: dvd:patterns-server-mail_server
-   - libexttextcat-2_0-1 # reason: dvd:patterns-server-mail_server
+   - libexttextcat # reason: dvd:openSUSE-release
+   - libexttextcat-2_0-1 # reason: dvd:openSUSE-release
    - libf2fs11 # reason: dvd:patterns-media-rest_dvd
    - libfa1 # reason: dvd:patterns-gnome-gnome
    - libfaad2 # reason: dvd:patterns-gnome-gnome
@@ -1937,8 +1957,9 @@ packagesets:
    - libfprint-2-2 # reason: dvd:patterns-media-rest_cd_core
    - libfprint-2-tod1 # reason: dvd:patterns-media-rest_cd_core
    - libfreeaptx0 # reason: dvd:openSUSE-release
-   - libfreebl3 # reason: dvd:patterns-gnome-gnome
+   - libfreebl3 # reason: dvd:openSUSE-release
    - libfreecell-solver0 # reason: dvd:patterns-kde-kde
+   - libfreehand-0_1-1 # reason: dvd:openSUSE-release
    - libfreeipmi17 # reason: dvd:ipmitool
    - libfreerdp3-3 # reason: dvd:patterns-gnome-gnome
    - libfreetype6 # reason: dvd:openSUSE-release
@@ -1989,7 +2010,7 @@ packagesets:
    - libgexiv2-0_16-4 # reason: dvd:patterns-gnome-gnome
    - libgexiv2-2 # reason: dvd:patterns-gnome-gnome
    - libgfortran5 # reason: dvd:patterns-gnome-gnome
-   - libgif7 # reason: dvd:patterns-gnome-gnome
+   - libgif7 # reason: dvd:openSUSE-release
    - libgimp-3_0-0 # reason: dvd:patterns-gnome-gnome
    - libgimpui-3_0-0 # reason: dvd:patterns-gnome-gnome
    - libgio-2_0-0 # reason: dvd:openSUSE-release
@@ -2038,8 +2059,8 @@ packagesets:
    - libgomp1 # reason: dvd:openSUSE-release
    - libgpg-error0 # reason: dvd:openSUSE-release
    - libgpg-error0-32bit # reason: dvd:patterns-media-rest_dvd
-   - libgpgme45 # reason: dvd:patterns-gnome-gnome
-   - libgpgmepp7 # reason: dvd:patterns-gnome-gnome
+   - libgpgme45 # reason: dvd:openSUSE-release
+   - libgpgmepp7 # reason: dvd:openSUSE-release
    - libgphoto2-6 # reason: dvd:patterns-media-rest_dvd
    - libgphoto2-6-lang # reason: dvd:patterns-media-rest_dvd
    - libgphoto2_port12 # reason: dvd:patterns-media-rest_dvd
@@ -2083,7 +2104,7 @@ packagesets:
    - libgstmpegts-1_0-0 # reason: dvd:patterns-gnome-gnome
    - libgstmse-1_0-0 # reason: dvd:patterns-gnome-gnome
    - libgstpbutils-1_0-0 # reason: dvd:openSUSE-release
-   - libgstphotography-1_0-0 # reason: dvd:patterns-gnome-gnome
+   - libgstphotography-1_0-0 # reason: dvd:openSUSE-release
    - libgstplay-1_0-0 # reason: dvd:openSUSE-release
    - libgstreamer-1_0-0 # reason: dvd:openSUSE-release
    - libgstriff-1_0-0 # reason: dvd:openSUSE-release
@@ -2131,7 +2152,7 @@ packagesets:
    - libhandy-1-0 # reason: dvd:patterns-gnome-gnome
    - libhandy-lang # reason: dvd:patterns-gnome-gnome
    - libharfbuzz-gobject0 # reason: dvd:openSUSE-release
-   - libharfbuzz-icu0 # reason: dvd:patterns-gnome-gnome
+   - libharfbuzz-icu0 # reason: dvd:openSUSE-release
    - libharfbuzz-subset0 # reason: dvd:openSUSE-release
    - libharfbuzz0 # reason: dvd:openSUSE-release
    - libhd26 # reason: dvd:patterns-gnome-gnome_yast
@@ -2151,10 +2172,10 @@ packagesets:
    - libhogweed7-32bit # reason: dvd:patterns-media-rest_dvd
    - libhogweed7-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - libhplip0 # reason: dvd:patterns-server-printing
-   - libhunspell-1_7-0 # reason: dvd:patterns-gnome-gnome
+   - libhunspell-1_7-0 # reason: dvd:openSUSE-release
    - libhwasan0 # reason: dvd:patterns-base-console
    - libhwy1 # reason: dvd:openSUSE-release
-   - libhyphen0 # reason: dvd:patterns-gnome-gnome
+   - libhyphen0 # reason: dvd:openSUSE-release
    - libibus-1_0-5 # reason: dvd:openSUSE-release
    - libibverbs # reason: dvd:patterns-media-rest_dvd
    - libibverbs1 # reason: dvd:patterns-media-rest_dvd
@@ -2181,6 +2202,7 @@ packagesets:
    - libisoburn1 # reason: dvd:patterns-gnome-gnome
    - libisofs6 # reason: dvd:patterns-gnome-gnome
    - libitm1 # reason: dvd:patterns-base-console
+   - libixion-0_20-0 # reason: dvd:openSUSE-release
    - libixml22 # reason: dvd:patterns-kde-kde
    - libjack0 # reason: dvd:patterns-gnome-gnome
    - libjansson4 # reason: dvd:patterns-gnome-gnome
@@ -2238,7 +2260,7 @@ packagesets:
    - libkomparediff2-6-lang # reason: dvd:patterns-kde-kde
    - libksane-icons # reason: dvd:patterns-kde-kde
    - libksane-lang # reason: dvd:patterns-kde-kde
-   - libksba8 # reason: dvd:patterns-gnome-gnome
+   - libksba8 # reason: dvd:openSUSE-release
    - libkscreen6-plugin # reason: dvd:patterns-kde-kde
    - libksieve # reason: dvd:patterns-kde-kde
    - libksieve-lang # reason: dvd:patterns-kde-kde
@@ -2250,6 +2272,7 @@ packagesets:
    - libkwalletbackend5-5 # reason: common_locks:expansion
    - libkwin6 # reason: dvd:patterns-kde-kde
    - libkyotocabinet16 # reason: dvd:openSUSE-release
+   - liblangtag1 # reason: dvd:openSUSE-release
    - liblapack3 # reason: dvd:salt-master
    - liblastfm6-1 # reason: dvd:amarok
    - liblastlog2-2 # reason: dvd:openSUSE-release
@@ -2282,9 +2305,10 @@ packagesets:
    - liblognorm5 # reason: dvd:rsyslog
    - liblouis-data # reason: dvd:patterns-gnome-gnome
    - liblouis20 # reason: dvd:patterns-gnome-gnome
+   - liblpsolve55-0 # reason: dvd:openSUSE-release
    - liblqr-1-0 # reason: dvd:patterns-gnome-gnome
    - liblsan0 # reason: dvd:patterns-base-console
-   - libltdl7 # reason: dvd:patterns-gnome-gnome
+   - libltdl7 # reason: dvd:openSUSE-release
    - liblttng-ust1 # reason: dvd:patterns-media-rest_dvd
    - liblua5_3-5 # reason: dvd:patterns-kde-kde
    - liblua5_5-5 # reason: dvd:openSUSE-release
@@ -2292,7 +2316,7 @@ packagesets:
    - liblunar-calendar-3_0-1 # reason: dvd:patterns-gnome-gnome
    - liblunar-date-3_0-1 # reason: dvd:patterns-gnome-gnome
    - liblvm2cmd2_03 # reason: dvd:grub2
-   - liblz1 # reason: dvd:patterns-gnome-gnome
+   - liblz1 # reason: dvd:openSUSE-release
    - liblz4-1 # reason: dvd:grub2
    - liblz4-1-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - liblzma5 # reason: dvd:openSUSE-release
@@ -2301,11 +2325,11 @@ packagesets:
    - liblzo2-2-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - libm17n0 # reason: dvd:openSUSE-release
    - libmad0 # reason: dvd:patterns-kde-kde
-   - libmagic1 # reason: dvd:patterns-kde-kde
+   - libmagic1 # reason: dvd:openSUSE-release
    - libmailutils9 # reason: dvd:patterns-base-console
    - libmana1 # reason: dvd:patterns-media-rest_dvd
    - libmanette-0_2-0 # reason: dvd:patterns-gnome-gnome
-   - libmariadb3 # reason: dvd:patterns-server-lamp_server
+   - libmariadb3 # reason: dvd:openSUSE-release
    - libmariadbd19 # reason: dvd:amarok
    - libmarkdown3 # reason: dvd:patterns-kde-kde
    - libmatroska7 # reason: dvd:patterns-kde-kde
@@ -2349,14 +2373,17 @@ packagesets:
    - libmplex2-2_2-0 # reason: dvd:patterns-gnome-gnome
    - libmsgraph1-1 # reason: dvd:patterns-gnome-gnome
    - libmspack0 # reason: dvd:patterns-gnome-gnome
+   - libmspub-0_1-1 # reason: dvd:openSUSE-release
    - libmtdev1 # reason: dvd:openSUSE-release
    - libmtp-udev # reason: dvd:grub2
    - libmtp9 # reason: dvd:grub2
    - libmusicbrainz5-1 # reason: dvd:patterns-kde-kde
+   - libmwaw-0_3-3 # reason: dvd:openSUSE-release
    - libmygpo-qt6-1 # reason: dvd:amarok
    - libmypaint-lang # reason: dvd:patterns-gnome-gnome
    - libmypaint0 # reason: dvd:patterns-gnome-gnome
    - libmysofa1 # reason: dvd:openSUSE-release
+   - libmythes-1_2-0 # reason: dvd:openSUSE-release
    - libnautilus-extension4 # reason: dvd:patterns-gnome-gnome
    - libncurses6 # reason: dvd:openSUSE-release
    - libndctl6 # reason: dvd:patterns-media-rest_dvd
@@ -2391,17 +2418,20 @@ packagesets:
    - libnma0 # reason: dvd:patterns-gnome-gnome
    - libnotify-tools # reason: dvd:patterns-media-rest_cd_core
    - libnotify4 # reason: dvd:openSUSE-release
-   - libnpth0 # reason: dvd:patterns-gnome-gnome
+   - libnpth0 # reason: dvd:openSUSE-release
    - libnss_usrfiles2 # reason: dvd:openSUSE-release
    - libntfs-3g92 # reason: dvd:patterns-base-console
    - libntlm0 # reason: dvd:patterns-gnome-gnome
    - libnuma1 # reason: dvd:patterns-base-console
+   - libnumbertext-1_0-0 # reason: dvd:openSUSE-release
+   - libnumbertext-data # reason: dvd:openSUSE-release
    - libnvme1 # reason: dvd:grub2
    - libnvme3-1 # reason: dvd:patterns-media-rest_dvd
    - liboapv11 # reason: dvd:openSUSE-release
    - liboauth0 # reason: dvd:patterns-gnome-gnome
    - libobjc4 # reason: dvd:patterns-kde-kde
    - libodbc2 # reason: dvd:patterns-server-lamp_server
+   - libodfgen-0_1-1 # reason: dvd:openSUSE-release
    - libogg0 # reason: dvd:openSUSE-release
    - liboggkate1 # reason: dvd:patterns-gnome-gnome
    - libonig5 # reason: dvd:patterns-media-rest_cd_core
@@ -2425,6 +2455,7 @@ packagesets:
    - libopenssl3-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - libopus0 # reason: dvd:openSUSE-release
    - liborc-0_4-0 # reason: dvd:openSUSE-release
+   - liborcus-0_21-0 # reason: dvd:openSUSE-release
    - libosinfo # reason: dvd:patterns-gnome-gnome
    - libosinfo-1_0-0 # reason: dvd:patterns-gnome-gnome
    - libosinfo-lang # reason: dvd:patterns-gnome-gnome
@@ -2436,6 +2467,7 @@ packagesets:
    - libp11-kit0-32bit # reason: dvd:patterns-media-rest_dvd
    - libpackagekit-glib2-18 # reason: dvd:patterns-gnome-gnome
    - libpackagekitqt6-2 # reason: dvd:patterns-kde-kde
+   - libpagemaker-0_0-0 # reason: dvd:openSUSE-release
    - libpango-1_0-0 # reason: dvd:openSUSE-release
    - libpangomm-1_4-1 # reason: dvd:patterns-media-rest_cd_core
    - libpangomm-2_48-1 # reason: dvd:patterns-gnome-gnome
@@ -2454,7 +2486,7 @@ packagesets:
    - libpcre2-8-0 # reason: dvd:openSUSE-release
    - libpcre2-8-0-32bit # reason: dvd:patterns-media-rest_dvd
    - libpcre2-posix3 # reason: dvd:patterns-server-lamp_server
-   - libpcsclite1 # reason: dvd:patterns-gnome-gnome
+   - libpcsclite1 # reason: dvd:openSUSE-release
    - libpeas-1_0-1 # reason: dvd:patterns-xfce-xfce
    - libpeas-2-0 # reason: dvd:patterns-gnome-gnome
    - libpeas-gtk-1_0-1 # reason: dvd:patterns-xfce-xfce
@@ -2492,7 +2524,7 @@ packagesets:
    - libpoppler-cpp3 # reason: dvd:patterns-gnome-gnome
    - libpoppler-glib8 # reason: dvd:patterns-gnome-gnome
    - libpoppler-qt6-3 # reason: dvd:patterns-kde-kde
-   - libpoppler167 # reason: dvd:patterns-gnome-gnome
+   - libpoppler167 # reason: dvd:openSUSE-release
    - libpopt0 # reason: dvd:openSUSE-release
    - libpopt0-32bit # reason: dvd:patterns-media-rest_dvd
    - libportal-gtk3-1 # reason: dvd:patterns-gnome-gnome
@@ -2542,19 +2574,53 @@ packagesets:
    - libqt5-qtxmlpatterns-imports # reason: dvd:patterns-kde-kde
    - libqt6keychain1 # reason: dvd:patterns-kde-kde
    - libquadmath0 # reason: dvd:patterns-gnome-gnome
+   - libqxp-0_0-0 # reason: dvd:openSUSE-release
    - librados2 # reason: dvd:patterns-media-rest_dvd
+   - libraptor2-0 # reason: dvd:openSUSE-release
+   - librasqal3 # reason: dvd:openSUSE-release
    - librav1e0_8 # reason: dvd:openSUSE-release
    - libraw1394-11 # reason: dvd:patterns-kde-kde
    - libraw25 # reason: dvd:patterns-gnome-gnome
    - librbd1 # reason: dvd:patterns-media-rest_dvd
+   - librdf0 # reason: dvd:openSUSE-release
    - librdmacm1 # reason: dvd:patterns-media-rest_dvd
    - librdtk0-0 # reason: dvd:patterns-gnome-gnome
    - libre2-11 # reason: dvd:patterns-kde-kde
    - libreadline8 # reason: dvd:openSUSE-release
-   - libreoffice-icon-themes # reason: dvd:patterns-gnome-gnome
-   - libreoffice-share-linker # reason: dvd:patterns-gnome-gnome
+   - libreoffice # reason: dvd:openSUSE-release
+   - libreoffice-base # reason: dvd:openSUSE-release
+   - libreoffice-branding-openSUSE # reason: dvd:openSUSE-release
+   - libreoffice-calc # reason: dvd:openSUSE-release
+   - libreoffice-draw # reason: dvd:openSUSE-release
+   - libreoffice-filters-optional # reason: dvd:openSUSE-release
+   - libreoffice-gnome # reason: dvd:openSUSE-release
+   - libreoffice-gtk3 # reason: dvd:patterns-gnome-gnome
+   - libreoffice-icon-themes # reason: dvd:openSUSE-release
+   - libreoffice-impress # reason: dvd:openSUSE-release
+   - libreoffice-l10n-cs # reason: dvd:openSUSE-release
+   - libreoffice-l10n-da # reason: dvd:openSUSE-release
+   - libreoffice-l10n-de # reason: dvd:openSUSE-release
+   - libreoffice-l10n-el # reason: dvd:openSUSE-release
+   - libreoffice-l10n-en # reason: dvd:openSUSE-release
+   - libreoffice-l10n-en_GB # reason: dvd:openSUSE-release
+   - libreoffice-l10n-es # reason: dvd:openSUSE-release
+   - libreoffice-l10n-fr # reason: dvd:openSUSE-release
+   - libreoffice-l10n-hu # reason: dvd:openSUSE-release
+   - libreoffice-l10n-it # reason: dvd:openSUSE-release
+   - libreoffice-l10n-ja # reason: dvd:openSUSE-release
+   - libreoffice-l10n-pl # reason: dvd:openSUSE-release
+   - libreoffice-l10n-pt_BR # reason: dvd:openSUSE-release
+   - libreoffice-l10n-ru # reason: dvd:openSUSE-release
+   - libreoffice-l10n-zh_CN # reason: dvd:openSUSE-release
+   - libreoffice-l10n-zh_TW # reason: dvd:openSUSE-release
+   - libreoffice-mailmerge # reason: dvd:openSUSE-release
+   - libreoffice-math # reason: dvd:openSUSE-release
+   - libreoffice-pyuno # reason: dvd:openSUSE-release
+   - libreoffice-qt6 # reason: dvd:patterns-kde-kde
+   - libreoffice-share-linker # reason: dvd:openSUSE-release
+   - libreoffice-writer # reason: dvd:openSUSE-release
    - librest-1_0-0 # reason: dvd:patterns-gnome-gnome
-   - librevenge-0_0-0 # reason: dvd:inkscape
+   - librevenge-0_0-0 # reason: dvd:openSUSE-release
    - librevenge-stream-0_0-0 # reason: dvd:inkscape
    - librist4 # reason: dvd:openSUSE-release
    - librmt1_0 # reason: dvd:patterns-base-console
@@ -2606,7 +2672,7 @@ packagesets:
    - libsndfile1 # reason: dvd:openSUSE-release
    - libsnmp45 # reason: dvd:patterns-gnome-gnome
    - libsodium26 # reason: dvd:openSUSE-release
-   - libsoftokn3 # reason: dvd:patterns-gnome-gnome
+   - libsoftokn3 # reason: dvd:openSUSE-release
    - libsolv-tools-base # reason: dvd:patterns-gnome-gnome
    - libsolv1 # reason: dvd:patterns-base-console
    - libsord-0-0 # reason: dvd:openSUSE-release
@@ -2641,6 +2707,7 @@ packagesets:
    - libsso-mib0 # reason: dvd:patterns-gnome-gnome
    - libsss_certmap0 # reason: dvd:patterns-media-rest_cd_core
    - libsss_idmap0 # reason: dvd:patterns-media-rest_cd_core
+   - libstaroffice-0_0-0 # reason: dvd:openSUSE-release
    - libstartup-notification-1-0 # reason: dvd:patterns-gnome-gnome
    - libstdc++6 # reason: dvd:openSUSE-release
    - libstdc++6-32bit # reason: dvd:patterns-media-rest_dvd
@@ -2772,7 +2839,7 @@ packagesets:
    - libvirt-daemon-plugin-lockd # reason: dvd:patterns-media-rest_dvd
    - libvirt-daemon-qemu # reason: dvd:patterns-media-rest_dvd
    - libvirt-libs # reason: dvd:patterns-media-rest_dvd
-   - libvisio-0_1-1 # reason: dvd:inkscape
+   - libvisio-0_1-1 # reason: dvd:openSUSE-release
    - libvlc5 # reason: dvd:patterns-kde-kde
    - libvlccore9 # reason: dvd:patterns-kde-kde
    - libvmaf3 # reason: dvd:openSUSE-release
@@ -2814,8 +2881,9 @@ packagesets:
    - libwmf-0_2-7 # reason: dvd:patterns-gnome-gnome
    - libwnck-3-0 # reason: dvd:patterns-gnome-gnome
    - libwnck-lang # reason: dvd:patterns-gnome-gnome
-   - libwpd-0_10-10 # reason: dvd:inkscape
-   - libwpg-0_3-3 # reason: dvd:inkscape
+   - libwpd-0_10-10 # reason: dvd:openSUSE-release
+   - libwpg-0_3-3 # reason: dvd:openSUSE-release
+   - libwps-0_4-4 # reason: dvd:openSUSE-release
    - libwrap0 # reason: dvd:patterns-gnome-gnome
    - libwtmpdb0 # reason: dvd:patterns-gnome-gnome
    - libx86emu3 # reason: dvd:patterns-gnome-gnome_yast
@@ -2872,11 +2940,12 @@ packagesets:
    - libxml2-tools # reason: dvd:grub2-snapper-plugin
    - libxmlb2 # reason: dvd:patterns-gnome-gnome
    - libxmlb2-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
-   - libxmlsec1-1 # reason: dvd:patterns-gnome-gnome
+   - libxmlsec1-1 # reason: dvd:openSUSE-release
+   - libxmlsec1-nss1 # reason: dvd:openSUSE-release
    - libxmlsec1-openssl1 # reason: dvd:patterns-media-rest_cd_core
    - libxshmfence1 # reason: dvd:openSUSE-release
    - libxslt-tools # reason: dvd:patterns-kde-kde
-   - libxslt1 # reason: dvd:patterns-gnome-gnome
+   - libxslt1 # reason: dvd:openSUSE-release
    - libxtables12 # reason: dvd:openSUSE-release
    - libxvidcore4 # reason: dvd:openSUSE-release
    - libxxhash0 # reason: dvd:patterns-kde-kde
@@ -2904,12 +2973,14 @@ packagesets:
    - libzio1 # reason: dvd:patterns-gnome-gnome
    - libzip5 # reason: dvd:patterns-gnome-gnome
    - libzix-0-0 # reason: dvd:openSUSE-release
+   - libzmf-0_0-0 # reason: dvd:openSUSE-release
    - libzmq5 # reason: dvd:openSUSE-release
    - libzopfli1 # reason: dvd:patterns-gnome-gnome
    - libzopfli1-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - libzstd1 # reason: dvd:openSUSE-release
    - libzstd1-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - libzvbi0 # reason: dvd:openSUSE-release
+   - libzxcvbn0 # reason: dvd:openSUSE-release
    - libzypp # reason: dvd:patterns-gnome-gnome
    - libzypp-plugin-appdata # reason: dvd:patterns-kde-kde
    - lifecycle-data-openSUSE # reason: dvd:lifecycle-data-openSUSE
@@ -3005,9 +3076,9 @@ packagesets:
    - mousepad-lang # reason: dvd:patterns-xfce-xfce
    - mozc # reason: dvd:openSUSE-release
    - mozc-gui-tools # reason: dvd:openSUSE-release
-   - mozilla-nspr # reason: dvd:patterns-gnome-gnome
-   - mozilla-nss # reason: dvd:patterns-gnome-gnome
-   - mozilla-nss-certs # reason: dvd:patterns-gnome-gnome
+   - mozilla-nspr # reason: dvd:openSUSE-release
+   - mozilla-nss # reason: dvd:openSUSE-release
+   - mozilla-nss-certs # reason: dvd:openSUSE-release
    - mozilla-nss-tools # reason: dvd:patterns-media-rest_dvd
    - mpg123-openal # reason: dvd:patterns-gnome-gnome
    - mpt-firmware # reason: dvd:patterns-media-rest_cd_core
@@ -3018,6 +3089,27 @@ packagesets:
    - mutter # reason: dvd:patterns-gnome-gnome
    - mutter-lang # reason: dvd:patterns-gnome-gnome
    - myrlyn # reason: dvd:patterns-media-rest_cd_core
+   - myspell-cs_CZ # reason: dvd:openSUSE-release
+   - myspell-da_DK # reason: dvd:openSUSE-release
+   - myspell-de # reason: dvd:openSUSE-release
+   - myspell-de_DE # reason: dvd:openSUSE-release
+   - myspell-dictionaries # reason: dvd:openSUSE-release
+   - myspell-el_GR # reason: dvd:openSUSE-release
+   - myspell-en # reason: dvd:openSUSE-release
+   - myspell-en_GB # reason: dvd:openSUSE-release
+   - myspell-en_US # reason: dvd:openSUSE-release
+   - myspell-es # reason: dvd:openSUSE-release
+   - myspell-es_ES # reason: dvd:openSUSE-release
+   - myspell-fr_FR # reason: dvd:openSUSE-release
+   - myspell-hu_HU # reason: dvd:openSUSE-release
+   - myspell-it_IT # reason: dvd:openSUSE-release
+   - myspell-lightproof-en # reason: dvd:openSUSE-release
+   - myspell-lightproof-hu_HU # reason: dvd:openSUSE-release
+   - myspell-lightproof-pt_BR # reason: dvd:openSUSE-release
+   - myspell-lightproof-ru_RU # reason: dvd:openSUSE-release
+   - myspell-pl_PL # reason: dvd:openSUSE-release
+   - myspell-pt_BR # reason: dvd:openSUSE-release
+   - myspell-ru_RU # reason: dvd:openSUSE-release
    - nano # reason: dvd:patterns-base-console
    - nano-lang # reason: dvd:patterns-base-console
    - nautilus # reason: dvd:patterns-gnome-gnome
@@ -3198,7 +3290,7 @@ packagesets:
    - pcsc-asekey # reason: dvd:pcsc-asekey
    - pcsc-cyberjack # reason: dvd:pcsc-cyberjack
    #-  pcsc-gempc not found on x86_64
-   - pcsc-lite # reason: dvd:patterns-gnome-gnome
+   - pcsc-lite # reason: dvd:openSUSE-release
    - pcsc-towitoko # reason: dvd:pcsc-towitoko
    - perl # reason: dvd:openSUSE-release
    - perl-Archive-Zip # reason: dvd:patterns-server-mail_server
@@ -3319,7 +3411,7 @@ packagesets:
    - pim-sieve-editor-lang # reason: dvd:patterns-kde-kde
    - pimcommon # reason: dvd:patterns-kde-kde
    - pimcommon-lang # reason: dvd:patterns-kde-kde
-   - pinentry # reason: dvd:patterns-gnome-gnome
+   - pinentry # reason: dvd:openSUSE-release
    - pinentry-gnome3 # reason: dvd:patterns-gnome-gnome
    - pinentry-gtk2 # reason: dvd:patterns-xfce-xfce
    - pinentry-qt6 # reason: dvd:patterns-kde-kde
@@ -3614,11 +3706,11 @@ packagesets:
    - qrca # reason: dvd:patterns-kde-kde
    - qrca-lang # reason: dvd:patterns-kde-kde
    - qrencode # reason: dvd:patterns-media-rest_cd_core
-   - qt6-declarative-imports # reason: dvd:patterns-kde-kde
+   - qt6-declarative-imports # reason: dvd:openSUSE-release
    - qt6-graphs-imports # reason: dvd:patterns-kde-kde
    - qt6-imageformats # reason: dvd:openSUSE-release
    - qt6-location # reason: dvd:patterns-kde-kde
-   - qt6-multimedia # reason: dvd:patterns-kde-kde
+   - qt6-multimedia # reason: dvd:openSUSE-release
    - qt6-multimedia-imports # reason: dvd:patterns-kde-kde
    - qt6-network-tls # reason: dvd:openSUSE-release
    - qt6-networkinformation-connman # reason: dvd:openSUSE-release
