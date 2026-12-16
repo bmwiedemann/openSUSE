@@ -1,0 +1,91 @@
+#!/usr/bin/bash
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir="$here/bin"
+. "$here/test-exclude.sh"
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/liburing-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cp -a "$bindir"/. "$work"/ || exit 1
+cd "$work" || exit 1
+
+export LC_ALL=C
+: "${TIMEOUT:=60}"
+
+echo "kernel: $(uname -r)"
+
+pass=0
+fail=0
+skip=0
+seen=0
+
+named_skip() {
+    skip=$((skip + 1))
+    echo "skip $1 ($2)"
+}
+
+last_line() {
+    grep -v -E '^[[:space:]]*$' "$1" 2>/dev/null | tail -n 1
+}
+
+fallback_reason() {
+    case "$1" in
+    cmd-discard.t)          echo "needs a discard-capable block device" ;;
+    fsnotify.t)             echo "fanotify not available or requires root" ;;
+    io_uring_passthrough.t) echo "passthrough ioctl not supported for the test file" ;;
+    read-mshot-stdin.t)     echo "needs the stdin argument, not runnable from the harness" ;;
+    ring-leak.t)            echo "SCM_RIGHTS fd passing not supported" ;;
+    sqe-mixed-uring_cmd.t)  echo "needs an NVMe or character device argument" ;;
+    timens-abs-timer.t)     echo "user and time namespace setup not permitted" ;;
+    uring_cmd_ublk.t)       echo "ublk not supported or the module is not loaded" ;;
+    esac
+}
+
+for t in *.t; do
+    [ -f "$t" ] || continue
+    seen=$((seen + 1))
+
+    # The list is shared with %check through test-exclude.sh, so a test
+    # excluded there is not re-enabled here without evidence. The -tests
+    # subpackage is built on Factory only, so the TW list applies.
+    if [[ -v "TEST_EXCLUDE_TW[$t]" ]]; then
+        named_skip "$t" "${TEST_EXCLUDE_TW[$t]}"
+        continue
+    fi
+
+    if [ "$t" = napi-test.t ]; then
+        if [ "$(id -u)" -ne 0 ] || ! command -v ip >/dev/null 2>&1 \
+                || ! command -v ethtool >/dev/null 2>&1; then
+            named_skip "$t" "needs root, ip and ethtool network namespaces"
+            continue
+        fi
+    fi
+
+    log="$work/$t.log"
+    rc=0
+    timeout -s INT -k "$TIMEOUT" "$TIMEOUT" "./$t" >"$log" 2>&1 || rc=$?
+
+    if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then
+        fail=$((fail + 1))
+        echo "FAIL $t (timed out after ${TIMEOUT}s)"
+        sed 's/^/    /' "$log"
+    elif [ "$rc" -eq 77 ]; then
+        reason=$(last_line "$log")
+        [ -n "$reason" ] || reason=$(fallback_reason "$t")
+        [ -n "$reason" ] || reason="test returned skip (77)"
+        skip=$((skip + 1))
+        echo "skip $t ($reason)"
+    elif [ "$rc" -ne 0 ]; then
+        fail=$((fail + 1))
+        echo "FAIL $t"
+        sed 's/^/    /' "$log"
+    else
+        pass=$((pass + 1))
+    fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ] && [ "$seen" -gt 0 ]

@@ -19,6 +19,18 @@
 
 %global _buildshell /bin/bash
 %define lname   liburing2
+# The installed runner mirrors the Factory check-time TEST_EXCLUDE list, so
+# the -tests subpackage is built only where that list is valid (Factory
+# x86_64). The SLE/16.x phase adapts it to the other codestreams.
+%ifarch x86_64
+%if 0%{?suse_version} >= 1699 && !0%{?debug_build} && !0%{?asan_build}
+%bcond_without tests
+%else
+%bcond_with tests
+%endif
+%else
+%bcond_with tests
+%endif
 Name:           liburing
 Version:        2.15
 Release:        0
@@ -29,6 +41,8 @@ URL:            https://github.com/axboe/liburing
 Source0:        https://brick.kernel.dk/snaps/%{name}-%{version}.tar.gz
 Source1:        https://brick.kernel.dk/snaps/%{name}-%{version}.tar.gz.asc
 Source2:        https://git.kernel.org/pub/scm/docs/kernel/pgpkeys.git/plain/keys/F7D358FB2971E0A6.asc#/%{name}.keyring
+Source3:        run
+Source4:        test-exclude.sh
 Patch0:         0001-test-waitid-accept-ETIME-for-a-fired-linked-timeout.patch
 Patch1:         0001-test-sqpoll-disable-exit-pass-real-output-pointers-t.patch
 BuildRequires:  bash
@@ -71,6 +85,23 @@ Requires:       pkgconfig
 This package provides header files to include and libraries to link with
 for the Linux-native io_uring.
 
+%if %{with tests}
+%package tests
+Summary:        Upstream testsuite for liburing
+Group:          Development/Libraries/C and C++
+# rpm records the interpreter and soname deps, not the commands the shipped
+# scripts call, so list the tools the scripts use.
+Requires:       coreutils
+Requires:       grep
+Requires:       sed
+Requires:       %{lname} = %{version}-%{release}
+
+%description tests
+This package provides the upstream liburing io_uring test programs and the
+runner for them, built from the same sources as liburing2. Run
+/usr/libexec/liburing-tests/run to test io_uring against the running kernel.
+%endif
+
 %prep
 %autosetup -p1
 
@@ -89,6 +120,9 @@ export CPPFLAGS="%{optflags} -fno-stack-protector"
             --mandir=%{_mandir} \
             --datadir=%{_datadir}
 %make_build -C src
+%if %{with tests}
+%make_build -C test
+%endif
 
 %check
 # the tests terribly (and randomly!) fail on non-x86
@@ -96,63 +130,17 @@ export CPPFLAGS="%{optflags} -fno-stack-protector"
 # io_uring syscalls not supported as of qemu 7.0.0 and would test the host
 # kernel anyway not the target kernel..
 %if !0%{?qemu_user_space_build}
-declare -a TEST_EXCLUDE=( conn-unreach.t io-wq-unused-exit.t )
-
+# The exclusion list lives in test-exclude.sh, shared with the installed run.
+. %{SOURCE4}
+# Nested instead of elif, rpm older than 4.15 (SLE 15) does not know elif.
 %if 0%{?suse_version} < 1600
-TEST_EXCLUDE+=( accept-non-empty.t )
-TEST_EXCLUDE+=( accept.t )
-TEST_EXCLUDE+=( bind-listen.t )
-TEST_EXCLUDE+=( cancel-fd-userdata.t )
-TEST_EXCLUDE+=( eploop.t )
-TEST_EXCLUDE+=( eventfd-ring.t )
-TEST_EXCLUDE+=( evloop.t )
-TEST_EXCLUDE+=( fallocate.t )
-TEST_EXCLUDE+=( fd-pass.t )
-TEST_EXCLUDE+=( fifo-futex-poll.t )
-TEST_EXCLUDE+=( file-alloc-range-hint.t )
-TEST_EXCLUDE+=( fixed-buf-merge.t )
-TEST_EXCLUDE+=( fixed-seg.t )
-TEST_EXCLUDE+=( fpos.t )
-TEST_EXCLUDE+=( link-timeout.t )
-TEST_EXCLUDE+=( min-timeout.t )
-TEST_EXCLUDE+=( min-timeout-wait.t )
-TEST_EXCLUDE+=( nop.t )
-TEST_EXCLUDE+=( poll-mshot-wake.t )
-TEST_EXCLUDE+=( read-before-exit.t )
-TEST_EXCLUDE+=( read-inc-buf-more.t )
-TEST_EXCLUDE+=( recv-bundle-buf-len.t )
-TEST_EXCLUDE+=( recv-msgall-stream.t )
-TEST_EXCLUDE+=( recv-mshot-fair.t )
-TEST_EXCLUDE+=( recvsend_bundle.t )
-TEST_EXCLUDE+=( register-restrictions.t )
-TEST_EXCLUDE+=( rsrc_tags.t )
-TEST_EXCLUDE+=( send_recv.t )
-TEST_EXCLUDE+=( sendzc-bug.t )
-TEST_EXCLUDE+=( socket-rw-offset.t )
-TEST_EXCLUDE+=( sqwait.t )
-TEST_EXCLUDE+=( sync-cancel.t )
-TEST_EXCLUDE+=( timeout.t )
-TEST_EXCLUDE+=( wq-aff.t )
+declare -a TEST_EXCLUDE=( "${!TEST_EXCLUDE_15[@]}" )
+%else
+%if 0%{?suse_version} < 1699
+declare -a TEST_EXCLUDE=( "${!TEST_EXCLUDE_16[@]}" )
+%else
+declare -a TEST_EXCLUDE=( "${!TEST_EXCLUDE_TW[@]}" )
 %endif
-%if 0%{?suse_version} >= 1600 && %{suse_version} < 1699
-TEST_EXCLUDE+=( cancel-fd-userdata.t )
-TEST_EXCLUDE+=( file-alloc-range-hint.t )
-TEST_EXCLUDE+=( min-timeout.t )
-TEST_EXCLUDE+=( min-timeout-wait.t )
-TEST_EXCLUDE+=( nop-fixed-file-leak.t )
-TEST_EXCLUDE+=( poll-mshot-wake.t )
-TEST_EXCLUDE+=( read-inc-buf-more.t )
-TEST_EXCLUDE+=( recv-bundle-buf-len.t )
-%endif
-%if 0%{?suse_version} >= 1600
-TEST_EXCLUDE+=( connect.t )
-TEST_EXCLUDE+=( io-wq-exit.t )
-TEST_EXCLUDE+=( iowait.t )
-TEST_EXCLUDE+=( read-before-exit.t )
-TEST_EXCLUDE+=( read-inc-buf-more.t )
-TEST_EXCLUDE+=( read-mshot.t )
-TEST_EXCLUDE+=( sqpoll-exec.t )
-TEST_EXCLUDE+=( thread-exit.t )
 %endif
 
 echo "TEST_EXCLUDE=\"${TEST_EXCLUDE[@]}\"" > test/config.local
@@ -163,6 +151,34 @@ echo "TEST_EXCLUDE=\"${TEST_EXCLUDE[@]}\"" > test/config.local
 %install
 %make_install
 rm -v %{buildroot}%{_libdir}/%{name}*.a
+
+%if %{with tests}
+%make_build -C test install datadir=%{buildroot}%{_datadir}
+install -d -m 0755 %{buildroot}%{_libexecdir}/liburing-tests/bin
+mv %{buildroot}%{_datadir}/liburing-test/*.t %{buildroot}%{_libexecdir}/liburing-tests/bin/
+mv %{buildroot}%{_datadir}/liburing-test/runtests*.sh %{buildroot}%{_libexecdir}/liburing-tests/
+rmdir %{buildroot}%{_datadir}/liburing-test
+# The upstream install rule ships exactly test_targets from test/Makefile.
+# Fail loudly if the installed set differs, so an upstream rename or a lost
+# install rule cannot silently shrink the payload.
+test_targets=$(make -C test -s --no-print-directory \
+    --eval='print-test-targets: ; @echo $(test_targets)' print-test-targets)
+for f in $test_targets; do
+  [ -e "%{buildroot}%{_libexecdir}/liburing-tests/bin/$f" ] || {
+    echo "missing test target $f in the installed set" >&2; exit 1; }
+done
+for f in %{buildroot}%{_libexecdir}/liburing-tests/bin/*.t; do
+  b=${f##*/}
+  printf '%s\n' $test_targets | grep -qx "$b" || {
+    echo "unexpected installed test $b" >&2; exit 1; }
+done
+for f in %{buildroot}%{_libexecdir}/liburing-tests/runtests*.sh; do
+  grep -q '^#!/usr/bin/env bash$' "$f" || { echo "unexpected shebang in $f" >&2; exit 1; }
+  sed -i '1s|^#!/usr/bin/env bash$|#!/usr/bin/bash|' "$f"
+done
+install -m 0755 %{SOURCE3} %{buildroot}%{_libexecdir}/liburing-tests/run
+install -m 0644 %{SOURCE4} %{buildroot}%{_libexecdir}/liburing-tests/test-exclude.sh
+%endif
 
 %fdupes %{buildroot}/%{_mandir}/
 
@@ -176,6 +192,19 @@ rm -v %{buildroot}%{_libdir}/%{name}*.a
 %files -n liburing-ffi2
 %license COPYING COPYING.GPL LICENSE
 %{_libdir}/liburing-ffi.so.2{,.*}
+
+%if %{with tests}
+%files tests
+%license COPYING COPYING.GPL LICENSE
+%doc README
+%dir %{_libexecdir}/liburing-tests
+%dir %{_libexecdir}/liburing-tests/bin
+%{_libexecdir}/liburing-tests/bin/*
+%{_libexecdir}/liburing-tests/runtests.sh
+%{_libexecdir}/liburing-tests/runtests-loop.sh
+%{_libexecdir}/liburing-tests/run
+%{_libexecdir}/liburing-tests/test-exclude.sh
+%endif
 
 %files devel
 %license COPYING COPYING.GPL LICENSE

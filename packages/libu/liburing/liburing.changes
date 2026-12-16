@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec 15 09:04:14 UTC 2026 - Jiri Slaby <jslaby@suse.cz>
+
+- Use a nested %if instead of %elif in %check, rpm older than 4.15
+  (SLE 15) does not support %elif.
+- Write each exclusion reason in test-exclude.sh once and move the
+  exclusions shared by all codestreams, resp. by 16.0 and newer, to
+  common lists.
+
+-------------------------------------------------------------------
+Mon Dec 14 04:20:32 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the liburing-tests subpackage with the upstream io_uring
+  test programs and runner, built from the same sources. Run
+  /usr/libexec/liburing-tests/run to test the running kernel.
+- Gate the tests subpackage with %bcond_with/%bcond_without instead of
+  a manual global, trim the runtime Requires to the tools the scripts
+  call, and use /usr/bin/bash in the runtests scripts.
+- Define the %check test exclusions and their reasons once in
+  test-exclude.sh, sourced by both the spec and the installed runner.
+
+-------------------------------------------------------------------
 Thu Nov 19 20:56:40 UTC 2026 - Gabriel Krisman Bertazi <gabriel.bertazi@suse.com>
 
 - Add 0001-test-sqpoll-disable-exit-pass-real-output-pointers-t.patch

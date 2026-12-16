@@ -347,4 +347,25 @@
   to fix tests for kernel 7.4</comment>
     <requestid>1398841</requestid>
   </revision>
+  <revision rev="40" vrev="4">
+    <srcmd5>b398d6aabd418971fcf99a28210ec003</srcmd5>
+    <version>2.15</version>
+    <time>1797435537</time>
+    <user>anag_factory</user>
+    <comment>- Use a nested %if instead of %elif in %check, rpm older than 4.15
+  (SLE 15) does not support %elif.
+- Write each exclusion reason in test-exclude.sh once and move the
+  exclusions shared by all codestreams, resp. by 16.0 and newer, to
+  common lists.
+
+- Add the liburing-tests subpackage with the upstream io_uring
+  test programs and runner, built from the same sources. Run
+  /usr/libexec/liburing-tests/run to test the running kernel.
+- Gate the tests subpackage with %bcond_with/%bcond_without instead of
+  a manual global, trim the runtime Requires to the tools the scripts
+  call, and use /usr/bin/bash in the runtests scripts.
+- Define the %check test exclusions and their reasons once in
+  test-exclude.sh, sourced by both the spec and the installed runner.</comment>
+    <requestid>1406143</requestid>
+  </revision>
 </revisionlist>
