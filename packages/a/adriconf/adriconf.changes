@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 15 21:41:09 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.7.6 (maintenance release):
+  * Present the main window on activation instead of merely
+    showing it
+  * Flatpak manifest updates (Libsigc++, runtime)
+
+-------------------------------------------------------------------
 Tue Oct 27 06:30:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.7.5:

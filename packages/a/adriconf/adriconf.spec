@@ -17,7 +17,7 @@
 
 
 Name:           adriconf
-Version:        2.7.5
+Version:        2.7.6
 Release:        0
 Summary:        Advanced DRI Configurator
 License:        GPL-3.0-only
