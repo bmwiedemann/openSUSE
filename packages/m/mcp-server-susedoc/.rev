@@ -27,4 +27,12 @@
   includes bats integration tests</comment>
     <requestid>1405911</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>c1733255fd036eb1026bdb158a08d300</srcmd5>
+    <version>0.1.7</version>
+    <time>1797435585</time>
+    <user>anag_factory</user>
+    <comment>- install files for testdoc package directly</comment>
+    <requestid>1406194</requestid>
+  </revision>
 </revisionlist>

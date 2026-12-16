@@ -59,16 +59,14 @@ go build \
    -trimpath \
     -ldflags "-X mcp-server-susedoc/internal/mcpserver.Version=%{version}-patched" \
     -o bin/%{name} ./cmd/%{name}
-# export the markdown reference used by the -testdoc subpackage
-./bin/%{name} -d ./reference/ -export export
+
 
 %install
 install -D -m 0755 bin/%{name} %{buildroot}%{_bindir}/%{name}
 # directory where documentation packages drop their exported documents
 install -d -m 0755 %{buildroot}%{_docdir}/%{name}.d
-# install the exported documents of the -testdoc subpackage
-mkdir -p %{buildroot}%{_docdir}/%{name}.d/testdoc
-cp -a export/* %{buildroot}%{_docdir}/%{name}.d/testdoc
+# export the markdown reference used by the -testdoc subpackage
+./bin/%{name} -d ./reference/ -export %{buildroot}%{_docdir}/%{name}.d/testdoc/
 # also include the bats tests
 install -d -m 0755 %{buildroot}%{_docdir}/%{name}
 cp -r tests %{buildroot}%{_docdir}/%{name}
