@@ -1,0 +1,35 @@
+From 65c9a6484152a17672da9ee0622efbfa5b05f2ff Mon Sep 17 00:00:00 2001
+From: Gerd Hoffmann <kraxel@redhat.com>
+Date: Thu, 29 Oct 2026 16:25:02 +0100
+Subject: [PATCH 5/9] Use sha384 for ml-dsa-65
+
+Following RfC 9882 which suggests to combine
+ml-dsa-65 with sha384 or better.
+
+Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
+---
+ src/cms_common.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/cms_common.c b/src/cms_common.c
+index c40d24d..549f05a 100644
+--- a/src/cms_common.c
++++ b/src/cms_common.c
+@@ -66,11 +66,11 @@ const struct digest_param digest_params[] = {
+ 	},
+ 	[DIGEST_PARAM_ML_DSA_65] = {
+ 		.name = "ml-dsa-65",
+-		.digest_tag = SEC_OID_SHA256,
++		.digest_tag = SEC_OID_SHA384,
+ 		.signature_tag = SEC_OID_ML_DSA_65,
+ 		.digest_encryption_tag = SEC_OID_ML_DSA_65,
+-		.efi_guid = &efi_guid_sha256,
+-		.size = 32
++		.efi_guid = &efi_guid_sha384,
++		.size = 48
+ 	},
+ 	[DIGEST_PARAM_ML_DSA_87] = {
+ 		.name = "ml-dsa-87",
+-- 
+2.51.0
+

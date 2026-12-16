@@ -1,0 +1,41 @@
+From 52f6222a2bb2c8a11ec1ead349314f4a21eb7c86 Mon Sep 17 00:00:00 2001
+From: Gerd Hoffmann <kraxel@redhat.com>
+Date: Fri, 30 Oct 2026 09:17:49 +0100
+Subject: [PATCH 7/9] Disable ML-DSA-{44,65} variants
+
+As of today (edk2-stable202608) edk2 explicitly supports only the
+ML-DSA-87 variant.  It is possible to also enable the other variants,
+but it is unclear at this point whenever that will actually happen in
+upstream tianocore.  Possibly upstream prefers to stick to one variant
+because of code size concerns.
+
+So lets play safe and disable the variants which are not supported.
+
+Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
+---
+ src/cms_common.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/cms_common.c b/src/cms_common.c
+index 91951bb..6e3b2a7 100644
+--- a/src/cms_common.c
++++ b/src/cms_common.c
+@@ -56,6 +56,7 @@ const struct digest_param digest_params[] = {
+ 		.size = 20
+ 	},
+ #endif
++#if 0
+ 	[DIGEST_PARAM_ML_DSA_44] = {
+ 		.name = "ml-dsa-44",
+ 		.digest_tag = SEC_OID_SHA256,
+@@ -72,6 +73,7 @@ const struct digest_param digest_params[] = {
+ 		.efi_guid = &efi_guid_sha384,
+ 		.size = 48
+ 	},
++#endif
+ 	[DIGEST_PARAM_ML_DSA_87] = {
+ 		.name = "ml-dsa-87",
+ 		.digest_tag = SEC_OID_SHA512,
+-- 
+2.51.0
+

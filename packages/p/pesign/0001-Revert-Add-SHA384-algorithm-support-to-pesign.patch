@@ -1,0 +1,51 @@
+From afacd406087f0be89b3dc6c22d293e8a4c69acfd Mon Sep 17 00:00:00 2001
+From: Gerd Hoffmann <kraxel@redhat.com>
+Date: Thu, 29 Oct 2026 16:18:31 +0100
+Subject: [PATCH 1/9] Revert "Add SHA384 algorithm support to pesign"
+
+This reverts commit 0c8679ceb336cea17ea4e5f61ca3d25bc0937dbe.
+
+Temporary to avoid breaking the build, will be restored later.
+
+Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
+---
+ src/cms_common.c | 10 ----------
+ src/cms_common.h |  1 -
+ 2 files changed, 11 deletions(-)
+
+diff --git a/src/cms_common.c b/src/cms_common.c
+index feb877a..c83654c 100644
+--- a/src/cms_common.c
++++ b/src/cms_common.c
+@@ -90,16 +90,6 @@ const struct digest_param digest_params[] = {
+ 		.authenticode_digest_size = 32,
+ 		.cms_digest_size = 64,
+ 	},
+-	[DIGEST_PARAM_SHA384] = {
+-		.name = "sha384",
+-		.authenticode_digest_tag = SEC_OID_SHA384,
+-		.cms_digest_tag = SEC_OID_SHA384,
+-		.signature_tag = SEC_OID_PKCS1_SHA384_WITH_RSA_ENCRYPTION,
+-		.digest_encryption_tag = SEC_OID_PKCS1_RSA_ENCRYPTION,
+-		.efi_guid = &efi_guid_sha384,
+-		.authenticode_digest_size = 48,
+-		.cms_digest_size = 48,
+-	},
+ };
+ const unsigned int n_digest_params = sizeof (digest_params) / sizeof (digest_params[0]);
+ 
+diff --git a/src/cms_common.h b/src/cms_common.h
+index 5768126..5537f65 100644
+--- a/src/cms_common.h
++++ b/src/cms_common.h
+@@ -71,7 +71,6 @@ struct digest {
+ #define DIGEST_PARAM_ML_DSA_44	2
+ #define DIGEST_PARAM_ML_DSA_65	3
+ #define DIGEST_PARAM_ML_DSA_87	4
+-#define DIGEST_PARAM_SHA384	5
+ #define DEFAULT_DIGEST_PARAM	DIGEST_PARAM_SHA256
+ 
+ struct digest_param {
+-- 
+2.51.0
+

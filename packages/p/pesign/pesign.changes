@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Dec 14 10:54:41 UTC 2026 - Marcus Meissner <meissner@suse.com>
+
+- import a temporary pqc patch from a PR, to add SHA512 and PQC stuff.
+  0001-Revert-Add-SHA384-algorithm-support-to-pesign.patch
+  0002-Revert-PQC-MLDSA-Split-Authenticode-and-CMS-digest-a.patch
+  0003-Add-SHA384-algorithm-support-to-pesign.patch
+  0004-Add-SHA512-algorithm-support-to-pesign.patch
+  0005-Use-sha384-for-ml-dsa-65.patch
+  0006-Use-sha512-for-ml-dsa-87.patch
+  0007-Disable-ML-DSA-44-65-variants.patch
+  0008-Fix-set_digest_parameters-function.patch
+  0009-The-generate_digest_-functions-must-skip-empty-entri.patch
+
+-------------------------------------------------------------------
 Sun Oct 18 10:54:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 117:

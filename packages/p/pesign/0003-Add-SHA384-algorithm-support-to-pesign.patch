@@ -1,0 +1,53 @@
+From 49291f33c00362e0323a51d02ea1ed3da6cb88b3 Mon Sep 17 00:00:00 2001
+From: Gustavo dos Santos Cardoso <gustavo_16a@hotmail.com>
+Date: Tue, 8 Sep 2026 18:55:26 +0200
+Subject: [PATCH 3/9] Add SHA384 algorithm support to pesign
+
+"pesign -d sha384" currently returns not found, as the algorithm is not
+implemented in the CMS signature generation and verification process.
+Therefore, this commit adds SHA384 algorithm support.
+
+Signed-off-by: Gustavo dos Santos Cardoso <gustavo_16a@hotmail.com>
+
+[ adapt to a2ca83ce04ecd68586e270155727ba112fd8fee4 revert ]
+
+Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
+---
+ src/cms_common.c | 8 ++++++++
+ src/cms_common.h | 1 +
+ 2 files changed, 9 insertions(+)
+
+diff --git a/src/cms_common.c b/src/cms_common.c
+index 5fbe77b..6adea8c 100644
+--- a/src/cms_common.c
++++ b/src/cms_common.c
+@@ -80,6 +80,14 @@ const struct digest_param digest_params[] = {
+ 		.efi_guid = &efi_guid_sha256,
+ 		.size = 32
+ 	},
++	[DIGEST_PARAM_SHA384] = {
++		.name = "sha384",
++		.digest_tag = SEC_OID_SHA384,
++		.signature_tag = SEC_OID_PKCS1_SHA384_WITH_RSA_ENCRYPTION,
++		.digest_encryption_tag = SEC_OID_PKCS1_RSA_ENCRYPTION,
++		.efi_guid = &efi_guid_sha384,
++		.size = 48,
++	},
+ };
+ const unsigned int n_digest_params = sizeof (digest_params) / sizeof (digest_params[0]);
+ 
+diff --git a/src/cms_common.h b/src/cms_common.h
+index fb958a0..b381135 100644
+--- a/src/cms_common.h
++++ b/src/cms_common.h
+@@ -71,6 +71,7 @@ struct digest {
+ #define DIGEST_PARAM_ML_DSA_44	2
+ #define DIGEST_PARAM_ML_DSA_65	3
+ #define DIGEST_PARAM_ML_DSA_87	4
++#define DIGEST_PARAM_SHA384	5
+ #define DEFAULT_DIGEST_PARAM	DIGEST_PARAM_SHA256
+ 
+ struct digest_param {
+-- 
+2.51.0
+

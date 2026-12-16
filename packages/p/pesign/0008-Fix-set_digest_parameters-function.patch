@@ -1,0 +1,47 @@
+From 5e422c821b8c510f3c9224b9d8ff34d973be851c Mon Sep 17 00:00:00 2001
+From: Gerd Hoffmann <kraxel@redhat.com>
+Date: Fri, 30 Oct 2026 09:36:30 +0100
+Subject: [PATCH 8/9] Fix set_digest_parameters() function
+
+The help output loops over digest_params until it finds a NULL
+terminated name.  Which is not correct, the list has no such
+terminating entry, the loop must use n_digest_params instead.
+
+Also: In case the digest_params array has entries commented
+out there can be empty entries in the middle of the list.
+Add a check for empty entries to both loops and skip empty
+entries.
+
+Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
+---
+ src/cms_common.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/src/cms_common.c b/src/cms_common.c
+index 6e3b2a7..528037c 100644
+--- a/src/cms_common.c
++++ b/src/cms_common.c
+@@ -403,15 +403,17 @@ set_digest_parameters(cms_context *cms, char *name)
+ {
+ 	if (strcmp(name, "help")) {
+ 		for (unsigned int i = 0; i < n_digest_params; i++) {
+-			if (!strcmp(name, digest_params[i].name)) {
++			if (digest_params[i].name && !strcmp(name, digest_params[i].name)) {
+ 				cms->selected_digest = i;
+ 				return 0;
+ 			}
+ 		}
+ 	} else {
+ 		printf("Supported digests: ");
+-		for (unsigned int i = 0; digest_params[i].name != NULL; i++) {
+-			printf("%s ", digest_params[i].name);
++		for (unsigned int i = 0; i < n_digest_params; i++) {
++			if (digest_params[i].name) {
++				printf("%s ", digest_params[i].name);
++                        }
+ 		}
+ 		printf("\n");
+ 	}
+-- 
+2.51.0
+

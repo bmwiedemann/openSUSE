@@ -1,0 +1,47 @@
+From 4ae65ea6e76fc5d7a274ea65b6bb336e4662c8d0 Mon Sep 17 00:00:00 2001
+From: Gerd Hoffmann <kraxel@redhat.com>
+Date: Thu, 29 Oct 2026 16:23:03 +0100
+Subject: [PATCH 4/9] Add SHA512 algorithm support to pesign
+
+While being at it add sha512 too.
+
+Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
+---
+ src/cms_common.c | 8 ++++++++
+ src/cms_common.h | 1 +
+ 2 files changed, 9 insertions(+)
+
+diff --git a/src/cms_common.c b/src/cms_common.c
+index 6adea8c..c40d24d 100644
+--- a/src/cms_common.c
++++ b/src/cms_common.c
+@@ -88,6 +88,14 @@ const struct digest_param digest_params[] = {
+ 		.efi_guid = &efi_guid_sha384,
+ 		.size = 48,
+ 	},
++	[DIGEST_PARAM_SHA512] = {
++		.name = "sha512",
++		.digest_tag = SEC_OID_SHA512,
++		.signature_tag = SEC_OID_PKCS1_SHA512_WITH_RSA_ENCRYPTION,
++		.digest_encryption_tag = SEC_OID_PKCS1_RSA_ENCRYPTION,
++		.efi_guid = &efi_guid_sha512,
++		.size = 64,
++	},
+ };
+ const unsigned int n_digest_params = sizeof (digest_params) / sizeof (digest_params[0]);
+ 
+diff --git a/src/cms_common.h b/src/cms_common.h
+index b381135..93a23ba 100644
+--- a/src/cms_common.h
++++ b/src/cms_common.h
+@@ -72,6 +72,7 @@ struct digest {
+ #define DIGEST_PARAM_ML_DSA_65	3
+ #define DIGEST_PARAM_ML_DSA_87	4
+ #define DIGEST_PARAM_SHA384	5
++#define DIGEST_PARAM_SHA512	6
+ #define DEFAULT_DIGEST_PARAM	DIGEST_PARAM_SHA256
+ 
+ struct digest_param {
+-- 
+2.51.0
+

@@ -36,6 +36,18 @@ Patch5:         harden_pesign.service.patch
 Patch6:         pesign-bsc1202933-Make-etc-pki-pesign-writeable.patch
 # PATCH-FIX-SUSE pesign-fix-wincert-maybe-uninitialized.patch -- initialize dd to silence -Werror=maybe-uninitialized (LTO false positive)
 Patch7:         pesign-fix-wincert-maybe-uninitialized.patch
+
+# PATCH-FIX-UPSTREAM ... whole set is from https://github.com/kraxel/pesign/tree/pqc
+Patch8:         0001-Revert-Add-SHA384-algorithm-support-to-pesign.patch
+Patch9:         0002-Revert-PQC-MLDSA-Split-Authenticode-and-CMS-digest-a.patch
+Patch10:        0003-Add-SHA384-algorithm-support-to-pesign.patch
+Patch11:        0004-Add-SHA512-algorithm-support-to-pesign.patch
+Patch12:        0005-Use-sha384-for-ml-dsa-65.patch
+Patch13:        0006-Use-sha512-for-ml-dsa-87.patch
+Patch14:        0007-Disable-ML-DSA-44-65-variants.patch
+Patch15:        0008-Fix-set_digest_parameters-function.patch
+Patch16:        0009-The-generate_digest_-functions-must-skip-empty-entri.patch
+
 BuildRequires:  mandoc
 BuildRequires:  pkgconfig
 BuildRequires:  sysuser-tools

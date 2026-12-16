@@ -1,0 +1,35 @@
+From e7597e2201b9c6a5022cf22a30d03d4b96d3f891 Mon Sep 17 00:00:00 2001
+From: Gerd Hoffmann <kraxel@redhat.com>
+Date: Thu, 29 Oct 2026 16:26:32 +0100
+Subject: [PATCH 6/9] Use sha512 for ml-dsa-87
+
+Following RfC 9882 which suggests to combine
+ml-dsa-87 with sha512 or better.
+
+Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
+---
+ src/cms_common.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/cms_common.c b/src/cms_common.c
+index 549f05a..91951bb 100644
+--- a/src/cms_common.c
++++ b/src/cms_common.c
+@@ -74,11 +74,11 @@ const struct digest_param digest_params[] = {
+ 	},
+ 	[DIGEST_PARAM_ML_DSA_87] = {
+ 		.name = "ml-dsa-87",
+-		.digest_tag = SEC_OID_SHA256,
++		.digest_tag = SEC_OID_SHA512,
+ 		.signature_tag = SEC_OID_ML_DSA_87,
+ 		.digest_encryption_tag = SEC_OID_ML_DSA_87,
+-		.efi_guid = &efi_guid_sha256,
+-		.size = 32
++		.efi_guid = &efi_guid_sha512,
++		.size = 64
+ 	},
+ 	[DIGEST_PARAM_SHA384] = {
+ 		.name = "sha384",
+-- 
+2.51.0
+
