@@ -1,4 +1,59 @@
 -------------------------------------------------------------------
+Wed Dec 16 01:59:46 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.32.0:
+  * feat: Add the comment.doc scope
+  * fix: Don't spell identifiers in code comments
+  * fix: Infer grammars from the packages a sync installs
+  * fix: Count Vale's own rules as reading prose
+  * feat: Read vocab.yml flags as word/FLAGS and add nosuggest
+  * feat: Pair a swap's flagged forms by affix rule
+  * feat: Let a script read the file's vocabulary
+  * fix: Read a section's vocabulary as the top level's
+  * test: Drop a trailing blank line
+  * fix: Let a section's vocabulary except a conditional rule (#1254)
+  * ci: Let commit subjects open with a capital
+  * fix: Place a notebook's page data in the file
+  * fix: Read mapped comments by their delimiters without a grammar
+  * fix: Start a comment block at a comment after code
+  * fix: Read every documented form of front matter
+  * fix: Keep a rule's blocks to the rules that name them
+  * build: Checksum the grammar archives
+  * fix: Leave the floor alone for a scope an older Vale skips
+  * fix: Audit the blank-line gap in summary only
+  * revert: Lint plain text as one block
+  * perf: Use vale-cli/tengo and let go of a block's kept values
+  * fix: Count the pronoun in "I'm" and "you're"
+  * feat: Count a writer's habits in metric formulas
+  * test: Drop the no-fallback finding from the wasm smoke test
+  * fix: Read a View's values into the file's summary
+  * fix: Audit a package the way Vale loads it
+  * fix: Scope every block of a quotation as blockquote (#1251)
+  * test: Keep the AsciiDoc anchor tests out of the wasm build
+  * fix: Audit the paragraph gap as an upgrade
+  * feat: Lint plain text a paragraph at a time
+  * ci: Download goldmark before copying it for wasm
+  * perf: Keep what scripts keep for the text being linted
+  * perf: Share a block's rules across cores by how much work they are
+  * fix: Place a link whose text is its address
+  * chore: Update prose to v3.4.0
+  * feat: Read the English model from the StylesPath
+  * refactor: Leave terminal styling out of the browser build
+  * fix: Start the browser build on a small stack
+  * fix: Place a repeated anchor where it is written
+  * fix: Place a space beside a link, and text after a link and colon
+  * fix: Keep runs of spaces beside inline markup
+  * fix: Read a parenthesis in a character class as a character
+  * feat: Check rule text for typos in a style audit
+  * feat: Audit a style for what a newer Vale does for it
+  * fix: Skip a script match outside its text
+  * feat: Give scripts sections, directives, and prose helpers
+  * feat: Give scripts Vale's regex and shared modules
+- Packaging improvements:
+  * Conditional BuildRequires: tree-sitter-devel only on tumbleweed
+  * Conditional go build -tags extended only on tumbleweed
+
+-------------------------------------------------------------------
 Fri Dec 11 14:48:31 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
 
 - Update to version 3.31.0:

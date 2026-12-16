@@ -17,7 +17,7 @@
 
 
 Name:           vale
-Version:        3.31.0
+Version:        3.32.0
 Release:        0
 Summary:        CLI tool to lint text with extensible markup format support
 License:        MIT
@@ -26,7 +26,9 @@ URL:            https://github.com/errata-ai/vale
 Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  gcc-c++
+%if 0%{?suse_version} > 1599
 BuildRequires:  tree-sitter-devel
+%endif
 BuildRequires:  golang(API) >= 1.27
 
 %description
@@ -51,9 +53,11 @@ https://vale.sh/
 %ifnarch ppc64le
 export GOFLAGS="-buildmode=pie"
 %endif
-go build \
-   -tags extended \
-   ./cmd/%{name}
+%if 0%{?suse_version} > 1599
+go build -tags extended ./cmd/%{name}
+%else
+go build ./cmd/%{name}
+%endif
 
 %check
 # execute the binary as a basic check

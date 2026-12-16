@@ -1137,4 +1137,40 @@
   * Add BuildRequires: tree-sitter-devel (forwarded request 1405837 from jfkw)</comment>
     <requestid>1405852</requestid>
   </revision>
+  <revision rev="64" vrev="1">
+    <srcmd5>ff50e9a490ec8e74ee2cef732ae1e8ef</srcmd5>
+    <version>3.32.0</version>
+    <time>1797435873</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.32.0:
+  * feat: Add the comment.doc scope
+  * fix: Don't spell identifiers in code comments
+  * fix: Infer grammars from the packages a sync installs
+  * fix: Count Vale's own rules as reading prose
+  * feat: Read vocab.yml flags as word/FLAGS and add nosuggest
+  * feat: Pair a swap's flagged forms by affix rule
+  * feat: Let a script read the file's vocabulary
+  * fix: Read a section's vocabulary as the top level's
+  * test: Drop a trailing blank line
+  * fix: Let a section's vocabulary except a conditional rule (#1254)
+  * ci: Let commit subjects open with a capital
+  * fix: Place a notebook's page data in the file
+  * fix: Read mapped comments by their delimiters without a grammar
+  * fix: Start a comment block at a comment after code
+  * fix: Read every documented form of front matter
+  * fix: Keep a rule's blocks to the rules that name them
+  * build: Checksum the grammar archives
+  * fix: Leave the floor alone for a scope an older Vale skips
+  * fix: Audit the blank-line gap in summary only
+  * revert: Lint plain text as one block
+  * perf: Use vale-cli/tengo and let go of a block's kept values
+  * fix: Count the pronoun in &quot;I'm&quot; and &quot;you're&quot;
+  * feat: Count a writer's habits in metric formulas
+  * test: Drop the no-fallback finding from the wasm smoke test
+  * fix: Read a View's values into the file's summary
+- Packaging improvements:
+  * Conditional BuildRequires: tree-sitter-devel only on tumbleweed
+  * Conditional go build -tags extended only on tumbleweed (forwarded request 1406385 from jfkw)</comment>
+    <requestid>1406386</requestid>
+  </revision>
 </revisionlist>
