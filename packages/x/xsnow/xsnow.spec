@@ -17,7 +17,7 @@
 
 
 Name:           xsnow
-Version:        3.9.10
+Version:        3.9.11
 Release:        0
 Summary:        A Christmas Animation
 License:        GPL-3.0-or-later

@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 11 16:27:34 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Update to version 3.9.11
+  * 01: moon.c (and some others): implement moon phase
+               implement flipping moon to accoumodate Aussies
+        doit.h: change default bird color
+
+-------------------------------------------------------------------
 Fri Oct 30 21:56:32 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to version 3.9.10
