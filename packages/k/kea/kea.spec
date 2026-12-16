@@ -17,32 +17,36 @@
 
 
 %define asiodns_sover 75
-%define asiolink_sover 105
+%define asiolink_sover 106
 %define cc_sover 98
 %define cfgrpt_sover 3
 %define config_sover 98
-%define cryptolink_sover 76
-%define d2srv_sover 75
+%define cryptolink_sover 77
+%define d2srv_sover 76
 %define database_sover 88
-%define dhcp_sover 129
-%define dhcp_ddns_sover 82
-%define dhcpsrv_sover 149
-%define dns_sover 84
-%define eval_sover 97
+%define dhcp_sover 130
+%define dhcp_ddns_sover 83
+%define dhcpsrv_sover 150
+%define dns_sover 85
+%define eval_sover 98
 %define exceptions_sover 55
-%define hooks_sover 139
+%define hooks_sover 140
 %define http_sover 100
 %define log_interprocess_sover 4
 %define log_sover 86
-%define mysql_sover 106
+%define mysql_sover 107
 %define pgsql_sover 105
 %define process_sover 105
 %define stats_sover 64
-%define tcp_sover 45
+%define tcp_sover 46
 %define util_io_sover 12
-%define util_sover 118
+%define util_sover 119
+
+# Maintainers can skip the second (test) build with --without tests.
+%bcond_without tests
+
 Name:           kea
-Version:        3.2.0
+Version:        3.2.1
 Release:        0
 Summary:        Dynamic Host Configuration Protocol daemon
 License:        MPL-2.0
@@ -62,18 +66,22 @@ Patch1:         kea-boost1_89.patch
 BuildRequires:  fdupes
 BuildRequires:  freeradius-server-devel
 BuildRequires:  gcc-c++
+BuildRequires:  iproute2
 BuildRequires:  libmysqlclient-devel
 BuildRequires:  libtool >= 2
 BuildRequires:  log4cplus-devel
 BuildRequires:  meson
 BuildRequires:  pkg-config >= 0.23
 BuildRequires:  postgresql-server-devel
+BuildRequires:  procps
 BuildRequires:  python-rpm-macros
 BuildRequires:  python3
 BuildRequires:  python3-Sphinx
 BuildRequires:  python3-sphinx_rtd_theme
 BuildRequires:  sysuser-tools
+BuildRequires:  util-linux
 BuildRequires:  xz
+BuildRequires:  pkgconfig(gtest)
 BuildRequires:  pkgconfig(libcrypto)
 %sysusers_requires
 Suggests:       %name-hooks = %version
@@ -82,6 +90,9 @@ BuildRequires:  (libboost_system-devel if boost-devel < 1.89)
 %endif
 BuildRequires:  boost-devel
 BuildRequires:  systemd-rpm-macros
+Requires(post): coreutils
+Requires(post): findutils
+Requires(post): grep
 
 %description
 Kea is a new DHCPv4/DHCPv6 server being developed by ISC in C++, a
@@ -375,8 +386,18 @@ export FREERADIUS_INCLUDE="%_includedir/freeradius"
 export FREERADIUS_LIB=""
 export FREERADIUS_DICTIONARY=""
 %meson --install-umask 022 -D netconf=disabled
-%meson_build
-%meson_build doc
+
+# ninja apparently cannot act as a jobserver master, only as a client,
+# which causes the task number to shoot up way past %jobs. Wrap it.
+cat >make.phase2 <<EOF
+	%meson_build -j0
+	%meson_build -j0 doc
+EOF
+cat >make.phase1 <<EOF
+all:
+	+${SHELL} make.phase2
+EOF
+%make_build -f make.phase1
 
 %install
 b=%buildroot
@@ -397,6 +418,70 @@ rm -Rf "%buildroot/%python3_sitelib/kea/__pycache__"
 # Remove meson-info directory as it contains non reproducable files
 rm -Rf "%buildroot/%_datadir/kea/meson-info"
 %fdupes %buildroot/%_datadir/doc/kea
+
+%check
+%if %{with tests}
+# tests=enabled also defines ENABLE_DEBUG, ENABLE_LOGGER_CHECKS and
+# ALLOW_KEATEST, and stores the build directory in kea-admin. Run the
+# tests from a separate build directory so the packaged binaries and
+# scripts stay as they are.
+# MySQL and PostgreSQL are off here: their tests need running servers.
+%define _vpath_builddir %_target_platform-tests
+export FREERADIUS_INCLUDE="%_includedir/freeradius"
+export FREERADIUS_LIB=""
+export FREERADIUS_DICTIONARY=""
+%meson -D netconf=disabled -D tests=enabled -D mysql=disabled -D postgresql=disabled
+
+cat >make.phase2 <<EOF
+	%meson_build -j0
+EOF
+%make_build -f make.phase1
+
+# The build host has no network interface except lo, but the DHCPv6 tests
+# need one with a MAC address (DUID-LLT). Run them in a private network
+# namespace with a bridge interface.
+# The root in that namespace is not the real root, so the tests that
+# only run as root (raw packet sockets, raising RLIMIT_NOFILE) are
+# skipped, as they are for a normal build user.
+# Skipped test cases:
+# - ServerClassTest.getAddress resolves www.isc.org (needs DNS).
+# - RootPktFilterLPFTest.* and PollEventHandlerTest.noLimit (see above).
+# - CmdResponseCreatorTest.* and CmdResponseCreatorFactory.* leave static
+#   flags set that break other tests of the same binary, depending on
+#   the test order, so each of them runs on its own below.
+%ifarch %ix86
+# BigintTest compares exception messages of boost::multiprecision, which
+# differ on 32 bit (no native __int128).
+%define gtest_skip_arch :BigintTest.int128:BigintTest.uint128
+%endif
+# The shell tests share a PID file directory and fail when run in
+# parallel, so run one test at a time. The private network namespace gives
+# the DHCPv6 DUID-LLT tests an interface with a MAC address; where user
+# namespaces are unavailable (nspawn, restricted setups) skip that suite
+# instead of aborting the build.
+if unshare -rn true 2>/dev/null; then
+unshare -rn bash -e <<'EOF'
+ip link set lo up
+ip link add br0 type bridge
+ip link set br0 address 02:00:00:00:00:01
+ip link set br0 up
+ip addr add 192.0.2.1/24 dev br0
+export GTEST_FILTER=-ServerClassTest.getAddress:RootPktFilterLPFTest.*:PollEventHandlerTest.noLimit:CmdResponseCreatorTest.*:CmdResponseCreatorFactory.*%{?gtest_skip_arch}
+%__meson test -C %_vpath_builddir --num-processes 1 --print-errorlogs
+EOF
+else
+	echo "unshare -rn is unavailable here (nspawn or restricted user namespaces); skipping the tests that need a private network namespace"
+fi
+for f in 'CmdResponseCreatorTest.*' 'CmdResponseCreatorFactory.*'; do
+	%_vpath_builddir/src/lib/config/tests/kea-config-tests --gtest_filter="$f"
+done
+# meson prints one line per test binary, so sum up the gtest cases.
+grep -h '^\[  PASSED  \]' %_vpath_builddir/meson-logs/testlog.txt | \
+	awk '{n += $4} END {print "gtest cases passed:", n}'
+# Drop the second build tree before packaging so the i586 worker does not run
+# out of memory while creating the file lists and the cpio archive.
+rm -rf %_vpath_builddir
+%endif
 
 %pre -f random.pre
 %service_add_pre kea-dhcp4.service kea-dhcp6.service kea-dhcp-ddns.service

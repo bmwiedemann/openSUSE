@@ -1,4 +1,44 @@
 -------------------------------------------------------------------
+Mon Dec 14 21:13:40 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream unit tests in %check (94 meson tests, 10621
+  gtest cases on x86_64). They are built in a separate directory
+  with -D tests=enabled, because that option also defines
+  ENABLE_DEBUG, ENABLE_LOGGER_CHECKS and ALLOW_KEATEST. The shipped
+  files are not changed.
+- Not tested: the MySQL and PostgreSQL backends (they need running
+  servers). Skipped: ServerClassTest.getAddress (needs DNS), the
+  root only RootPktFilterLPFTest and PollEventHandlerTest.noLimit,
+  and on i586 BigintTest.int128 and uint128 (other boost messages).
+  The CmdResponseCreator tests leave static flags set and run in
+  their own process. The build host has only lo, so the tests run
+  in a private network namespace with a bridge interface.
+- New BuildRequires: pkgconfig(gtest), iproute2, procps, util-linux
+
+-------------------------------------------------------------------
+Wed Dec  9 07:42:21 UTC 2026 - Nikolay Gueorguiev <nikolay.gueorguiev@suse.com>
+
+- Update kea to release 3.2.1
+  * Related name change requests (NCRs) are now sent by kea-dhcp4/6
+    in a single message to `kea-dhcp-ddns` to ensure ordering.
+  * `kea-dhcp-ddns` was modified to avoid starting a transaction
+    for a request if there is already a transaction for the
+    request's FQDN or IP address.
+  * kea-dhcp4/6 were modified to avoid scheduling unnecessary DDNS
+    entry removals when renewing leases.
+  * Fixed bugs related to out-of-bound container access.
+  * Made parsing of DHCPv6 relayed messages stricter: now,
+    truncated RELAY-FORW and RELAY-REPLY headers cause the whole
+    message to be dropped.
+  * The broadcast flag in DHCPNAK responses is now set to relayed
+    DHCPREQUEST queries as required by RFC 2131.
+
+-------------------------------------------------------------------
+Wed Sep  9 16:01:02 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- add requires for the post install script
+
+-------------------------------------------------------------------
 Tue Jul  7 12:01:08 UTC 2026 - Jorik Cronenberg <jorik.cronenberg@suse.com>
 
 - Update to release 3.2.0
@@ -488,7 +528,7 @@ Sat Sep  5 22:02:39 UTC 2020 - Jan Engelhardt <jengelh@inai.de>
 -------------------------------------------------------------------
 Wed Apr 22 04:03:08 UTC 2020 - Steve Kowalik <steven.kowalik@suse.com>
 
-- Switch to Python 3 Sphinx due to Python 2 removal. 
+- Switch to Python 3 Sphinx due to Python 2 removal.
 
 -------------------------------------------------------------------
 Mon Sep  9 17:18:55 UTC 2019 - Jan Engelhardt <jengelh@inai.de>
@@ -515,17 +555,17 @@ Tue Aug 27 14:36:52 UTC 2019 - Adam Majer <adam.majer@suse.de>
 Wed Aug 21 15:08:38 UTC 2019 - Adam Majer <adam.majer@suse.de>
 
 - Update to version 1.6.0~beta2
-  * Default file locations for lease file, server-duid, log files and lock 
-    files have changed. Files previously stored in `/var/kea` are now stored 
-    in `/var/run/kea`. Server hooks previously installed in `/usr/lib/hooks` 
-    are now installed in `/usr/lib/kea/hooks`. The log files are now stored 
+  * Default file locations for lease file, server-duid, log files and lock
+    files have changed. Files previously stored in `/var/kea` are now stored
+    in `/var/run/kea`. Server hooks previously installed in `/usr/lib/hooks`
+    are now installed in `/usr/lib/kea/hooks`. The log files are now stored
     in `/var/log/kea`.
-  * The kea-admin commands (lease-init, lease-version, lease-upgrade) were 
-    renamed to better reflect the fact that the database can store much more 
+  * The kea-admin commands (lease-init, lease-version, lease-upgrade) were
+    renamed to better reflect the fact that the database can store much more
     than just leases. They're now called db-init, db-version, db-upgrade.
-  * The Logging entry in the configuration file has moved to specific 
-    daemon sections. This require a simple configuration file modification. 
-    You need to move Logging entry from its global scope into the Dhcp4, 
+  * The Logging entry in the configuration file has moved to specific
+    daemon sections. This require a simple configuration file modification.
+    You need to move Logging entry from its global scope into the Dhcp4,
     Dhcp6, DhcpDdns, Control-agent or Netconf scope.
 
 Please see 1.6 migration wiki
@@ -591,7 +631,7 @@ Thu Jun 30 10:02:50 UTC 2017 - obs@botter.cc
 -------------------------------------------------------------------
 Sat May 27 13:06:10 UTC 2017 - obs@botter.cc
 
-- Update to new upstream release 1.2.0 
+- Update to new upstream release 1.2.0
 
 -------------------------------------------------------------------
 Fri Jan 22 11:00:02 UTC 2016 - jengelh@inai.de

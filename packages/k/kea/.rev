@@ -292,4 +292,13 @@ AFAICT these packages aren't needed for generating the docs and the official doc
     <comment>- Update to release 3.2.0</comment>
     <requestid>1364961</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>8b93c5916e4fdeb5698348ac27a3287e</srcmd5>
+    <version>3.2.1</version>
+    <time>1797435491</time>
+    <user>anag_factory</user>
+    <comment>- Run the upstream unit tests
+- Update kea to release 3.2.1</comment>
+    <requestid>1406031</requestid>
+  </revision>
 </revisionlist>
