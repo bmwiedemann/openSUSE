@@ -330,4 +330,12 @@ Built and checked locally on aarch64: autotest OK 16, ERROR 0; rpmlint
     <comment>Update zpaqfranz to 66.4: own Google Cloud project for Drive backups via -googleclient, atomic token write.</comment>
     <requestid>1405585</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>457378bcd850544a4bc266d0fae7a7a0</srcmd5>
+    <version>66.5</version>
+    <time>1797435760</time>
+    <user>anag_factory</user>
+    <comment>Update zpaqfranz to 66.5: passwords on every archive kind, makebackup, backup lookup, mount review.</comment>
+    <requestid>1406320</requestid>
+  </revision>
 </revisionlist>

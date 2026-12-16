@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec 15 18:29:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 66.5:
+  * password now works on every kind of archive: single, multipart
+    and backup; it adds, changes or removes the AES and Franzen
+    passwords, writing the output -to a new name of the same kind
+    while the source is never touched
+  * New makebackup turns any archive into a backup (parts, index
+    and registry), or rebuilds the index and registry of a backup
+    whose parts no longer match them
+  * l, x, t and the other commands now find a backup from more of
+    its names, including Franzen files and index- or registry-only
+    backups
+  * mount review: a multipart with a hole now fails -test, -test
+    checks every version and the SHA-1 of each fragment, and
+    -range ::N is honoured
+  * c -checksum (and r -checksum) now show the time left, with one
+    row per folder under -ssd
+  * The first help screen is reordered with a new Manager category
+    for the work google, work proxmox, work sftp and work vss menus
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list
+
+-------------------------------------------------------------------
 Sat Dec 12 23:27:09 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 66.4:
