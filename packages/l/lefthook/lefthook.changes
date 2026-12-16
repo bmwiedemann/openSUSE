@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Tue Dec 15 18:37:44 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.3.3:
+  * 2.3.3: small fixes and telemetry support
+  * fix: gate telemetry under the build tag (#1716)
+  * feat: opt-in OpenTelemetry metrics export (no SDK) (#1688)
+  * fix: close the file after checking its type for file_types
+    (#1709)
+  * fix: print plain version in lefthook version (#1710)
+  * fix: shell-escape git hook arguments in {0}/{N} templates
+    (#1620)
+  * chore: ignore duplicate constructions in tests
+  * fix: keep quotes in zero-separated file names (#1706)
+  * ai: clarify rules before opening a PR
+  * fix: keep non-UTF-8 names from git status as they are (#1707)
+  * fix: count all jobs recursively in summary (#1705)
+  * fix: don't drop files when splitting a command with several
+    templates (#1704)
+
+-------------------------------------------------------------------
 Tue Dec 08 05:43:52 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.3.2:
