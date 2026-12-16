@@ -26,6 +26,7 @@ Group:          Development/Libraries/X11
 URL:            https://libsdl.org/projects/SDL_image/
 Source:         https://github.com/libsdl-org/SDL_image/releases/download/release-%version/SDL2_image-%version.tar.gz
 Source2:        https://github.com/libsdl-org/SDL_image/releases/download/release-%version/SDL2_image-%version.tar.gz.sig
+Source3:        SDL2_image-tests-run
 Source8:        baselibs.conf
 Source9:        %name.keyring
 BuildRequires:  automake
@@ -68,6 +69,25 @@ This is a library to load images of various formats as SDL
 surfaces. This library supports the BMP, PPM, PCX, GIF, JPEG, PNG,
 TIFF and WEBP formats.
 
+%package tests
+Summary:        Upstream testsuite for SDL2_image
+Group:          Development/Libraries/X11
+Requires:       coreutils
+Requires:       %lname = %version-%release
+# testimage dlopens libavif, so it is not an automatic soname dependency.
+# Update this when the libavif soname changes.
+%if 0%{?__isa_bits} == 32
+Requires:       libavif.so.16
+%else
+Requires:       libavif.so.16()(64bit)
+%endif
+
+%description tests
+Upstream tests for the SDL2 image loading library. The test loads and
+saves images in the formats the upstream suite covers. Install SDL2_image
+and SDL2_image-tests and run %_libexecdir/SDL2_image-tests/run to test
+the installed library.
+
 %prep
 %autosetup -p1
 dos2unix *.txt
@@ -78,12 +98,27 @@ autoreconf -fi
 # --disable-*-shared: Link, rather than dlopen.
 #
 %configure --disable-stb-image --disable-png-shared --disable-jpg-shared \
-	--disable-tif-shared --disable-webp-shared --disable-static
+	--disable-tif-shared --disable-webp-shared --disable-static \
+	--enable-tests --enable-installed-tests
 %make_build
 
 %install
 %make_install
 rm -f "%buildroot/%_libdir"/*.la
+
+# Wrap the installed-tests metadata so the tests use the same dummy video
+# driver as the build-time suite and need no display.
+testmetadir="%buildroot/%_datadir/installed-tests/SDL2_image"
+ls "$testmetadir"/*.test >/dev/null 2>&1 || { echo 'no .test metadata installed' >&2; exit 1; }
+for f in "$testmetadir"/*.test; do
+	grep -q '^Exec=' "$f" || { echo "no Exec= in $f" >&2; exit 1; }
+	sed -i 's|^Exec=|Exec=env SDL_VIDEODRIVER=dummy |' "$f"
+done
+test -x "%buildroot/%_libexecdir/installed-tests/SDL2_image/testimage" || { echo 'testimage not installed' >&2; exit 1; }
+
+# The documented runner for the installed tests.
+install -d "%buildroot/%_libexecdir/SDL2_image-tests"
+install -m 755 %SOURCE3 "%buildroot/%_libexecdir/SDL2_image-tests/run"
 
 %ldconfig_scriptlets -n %lname
 
@@ -97,5 +132,10 @@ rm -f "%buildroot/%_libdir"/*.la
 %_libdir/libSDL2_image.so
 %_libdir/cmake/
 %_libdir/pkgconfig/*.pc
+
+%files tests
+%_libexecdir/SDL2_image-tests/
+%_libexecdir/installed-tests/
+%_datadir/installed-tests/
 
 %changelog

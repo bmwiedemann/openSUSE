@@ -1,0 +1,65 @@
+#!/bin/sh
+# Run the upstream SDL2_image installed tests (test/testimage).
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+testdir="$here/../installed-tests/SDL2_image"
+if [ ! -x "$testdir/testimage" ]; then
+	echo "testimage not found in $testdir" >&2
+	echo "SUMMARY: pass=0 fail=1 skip=0"
+	exit 1
+fi
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+cd "$work" || exit 1
+log="$work/testimage.log"
+
+# The build-time suite uses SDL's dummy video driver; do the same so the
+# tests do not need a display. testimage writes its output files here.
+SDL_VIDEODRIVER=dummy
+export SDL_VIDEODRIVER
+
+timeout 300 "$testdir/testimage" >"$log" 2>&1
+rc=$?
+
+# The harness prints "Run Summary: Total=N Passed=N Failed=N Skipped=N".
+runsum=
+while IFS= read -r line; do
+	case $line in
+	*"Run Summary:"*) runsum=$line ;;
+	esac
+done <"$log"
+
+pass=0
+fail=0
+skip=0
+if [ -n "$runsum" ]; then
+	echo "$runsum"
+	pass=${runsum##*Passed=}
+	pass=${pass%% *}
+	fail=${runsum##*Failed=}
+	fail=${fail%% *}
+	skip=${runsum##*Skipped=}
+	skip=${skip%% *}
+fi
+
+if [ "$rc" -eq 77 ]; then
+	pass=0
+	fail=0
+	skip=1
+	echo "skip testimage (exit 77)"
+elif [ "$rc" -ne 0 ]; then
+	pass=0
+	fail=1
+	echo "FAIL testimage (exit $rc)"
+	while IFS= read -r line; do
+		printf '    %s\n' "$line"
+	done <"$log"
+elif [ "$pass" -eq 0 ]; then
+	fail=1
+	echo "FAIL testimage (no tests reported)"
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && { [ "$pass" -gt 0 ] || [ "$skip" -gt 0 ]; }

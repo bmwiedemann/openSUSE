@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 12 19:10:10 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the SDL2_image-tests subpackage with the upstream
+  installed tests. Run /usr/libexec/SDL2_image-tests/run
+  to test the installed library. The subpackage requires
+  libSDL2_image-2_0-0 of the same release and libavif.
+
+-------------------------------------------------------------------
 Sat May  2 10:02:45 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.8.12
