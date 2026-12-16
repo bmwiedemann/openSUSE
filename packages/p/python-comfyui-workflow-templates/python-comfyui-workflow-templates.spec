@@ -16,18 +16,18 @@
 #
 
 Name:           python-comfyui-workflow-templates
-Version:        0.11.135
+Version:        0.11.136
 Release:        0
 Summary:        ComfyUI workflow templates meta package
 License:        MIT
 URL:            https://github.com/Comfy-Org/workflow_templates
 Source0:        https://files.pythonhosted.org/packages/source/c/comfyui_workflow_templates/comfyui_workflow_templates-%{version}.tar.gz
-BuildRequires:  %{python_module comfyui-workflow-templates-core >= 0.3.425}
-BuildRequires:  %{python_module comfyui-workflow-templates-json >= 0.1.160}
+BuildRequires:  %{python_module comfyui-workflow-templates-core >= 0.3.426}
+BuildRequires:  %{python_module comfyui-workflow-templates-json >= 0.1.161}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-api >= 0.3.84}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-assets-01 >= 0.1.48}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-assets-02 >= 0.1.4}
-BuildRequires:  %{python_module comfyui-workflow-templates-media-assets-03 >= 0.1.16}
+BuildRequires:  %{python_module comfyui-workflow-templates-media-assets-03 >= 0.1.17}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-image >= 0.3.160}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-other >= 0.3.229}
 BuildRequires:  %{python_module comfyui-workflow-templates-media-video >= 0.3.101}
@@ -38,12 +38,12 @@ BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 # Upstream == pins are a release-train lockfile, not an API constraint;
 # floors keep this manifest-less shim installable across bundle releases.
-Requires:       python-comfyui-workflow-templates-core >= 0.3.425
-Requires:       python-comfyui-workflow-templates-json >= 0.1.160
+Requires:       python-comfyui-workflow-templates-core >= 0.3.426
+Requires:       python-comfyui-workflow-templates-json >= 0.1.161
 Requires:       python-comfyui-workflow-templates-media-api >= 0.3.84
 Requires:       python-comfyui-workflow-templates-media-assets-01 >= 0.1.48
 Requires:       python-comfyui-workflow-templates-media-assets-02 >= 0.1.4
-Requires:       python-comfyui-workflow-templates-media-assets-03 >= 0.1.16
+Requires:       python-comfyui-workflow-templates-media-assets-03 >= 0.1.17
 Requires:       python-comfyui-workflow-templates-media-image >= 0.3.160
 Requires:       python-comfyui-workflow-templates-media-other >= 0.3.229
 Requires:       python-comfyui-workflow-templates-media-video >= 0.3.101

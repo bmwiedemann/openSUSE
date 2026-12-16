@@ -491,4 +491,12 @@ its own request first.</comment>
     <comment>Update to 0.11.135 (train: stage with core 0.3.425, json 0.1.160, assets-03 0.1.16)</comment>
     <requestid>1406024</requestid>
   </revision>
+  <revision rev="42" vrev="1">
+    <srcmd5>0da3be4e2761c1e4ee61caad66430179</srcmd5>
+    <version>0.11.136</version>
+    <time>1797435605</time>
+    <user>anag_factory</user>
+    <comment>Update to 0.11.136 (train: stage with core 0.3.426, json 0.1.161, assets-03 0.1.17)</comment>
+    <requestid>1406223</requestid>
+  </revision>
 </revisionlist>
