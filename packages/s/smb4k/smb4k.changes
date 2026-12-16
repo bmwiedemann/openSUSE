@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Sun Dec 13 06:15:46 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Update to 4.0.9
+  * Fixed URL generation for the server that is supposed to be
+    woken up in Smb4KMounter::mountShare().
+  * Fixed propagation of settings from hosts to their shares where
+    accidentally the remount settings were wiped. Also, disallow
+    upward propagation of settings.
+  * The "Wake-On-LAN" tab in the custom settings editor widgets
+    is only enabled with hosts.
+  * Improved check for symlinks in
+     Smb4KMounterHelper::isMountPointAllowed().
+
+-------------------------------------------------------------------
 Sat Nov  7 19:50:28 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 4.0.8

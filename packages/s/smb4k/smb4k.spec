@@ -20,7 +20,7 @@
 %define qt6_version 6.9.0
 
 Name:           smb4k
-Version:        4.0.8
+Version:        4.0.9
 Release:        0
 Summary:        Network Neighborhood Browser and Samba Share Mounting Utility
 License:        GPL-2.0-or-later
