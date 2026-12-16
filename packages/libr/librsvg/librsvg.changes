@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  9 07:50:48 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add librsvg-tests subpackage with the upstream C API tests.
+  Run /usr/libexec/librsvg-tests/run to test the installed library.
+
+-------------------------------------------------------------------
 Sat Oct 24 17:20:23 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 2.63.4:

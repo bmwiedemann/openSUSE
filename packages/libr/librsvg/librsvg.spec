@@ -28,10 +28,12 @@ Group:          Development/Libraries/C and C++
 URL:            https://wiki.gnome.org/Projects/LibRsvg
 Source0:        %{name}-%{version}.tar.xz
 Source1:        vendor.tar.xz
+Source2:        librsvg-tests-run.sh
 Source99:       baselibs.conf
 
 BuildRequires:  cargo-c >= 0.10.12
 BuildRequires:  cargo-packaging >= 1.3.0
+BuildRequires:  chrpath
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  meson
 BuildRequires:  pkgconfig
@@ -111,6 +113,19 @@ This package contains a tool to convert SVG (scalable vector
 graphics) data. This format has been specified by the W3C (see
 http://www.w3c.org).
 
+%package tests
+Summary:        Upstream C API tests for librsvg
+License:        LGPL-2.1-or-later AND MIT AND CC-BY-SA-2.0 AND GPL-3.0-or-later
+Requires:       coreutils
+Requires:       grep
+Requires:       librsvg-2-%{librsvg_sover} = %{version}-%{release}
+Requires:       sed
+
+%description tests
+This package contains the upstream C API test suite for librsvg. It
+checks the installed shared library through its public C API. Run
+%{_libexecdir}/librsvg-tests/run to execute the tests.
+
 %prep
 %autosetup -p1 -a1
 
@@ -122,6 +137,20 @@ http://www.w3c.org).
 
 %install
 %meson_install
+
+# The C API test is built by the meson build step but not installed upstream.
+testbin=%{_vpath_builddir}/librsvg-c/tests-c/api
+test -x "$testbin" || { echo "missing $testbin" >&2; exit 1; }
+install -d %{buildroot}%{_libexecdir}/librsvg-tests/bin
+install -d %{buildroot}%{_libexecdir}/librsvg-tests/data
+install -m 0755 "$testbin" %{buildroot}%{_libexecdir}/librsvg-tests/bin/api
+if chrpath -l %{buildroot}%{_libexecdir}/librsvg-tests/bin/api >/dev/null 2>&1; then
+	chrpath -d %{buildroot}%{_libexecdir}/librsvg-tests/bin/api
+fi
+for d in api dimensions loading; do
+	cp -a rsvg/tests/fixtures/$d %{buildroot}%{_libexecdir}/librsvg-tests/data/
+done
+install -m 0755 %{SOURCE2} %{buildroot}%{_libexecdir}/librsvg-tests/run
 
 %ldconfig_scriptlets -n librsvg-2-%{librsvg_sover}
 
@@ -154,5 +183,11 @@ export LANG=C
 %dir %{_datadir}/vala/vapi
 %{_datadir}/vala/vapi/librsvg-2.0.vapi
 %{_datadir}/vala/vapi/librsvg-2.0.deps
+
+%files tests
+%dir %{_libexecdir}/librsvg-tests
+%{_libexecdir}/librsvg-tests/run
+%{_libexecdir}/librsvg-tests/bin
+%{_libexecdir}/librsvg-tests/data
 
 %changelog

@@ -1466,4 +1466,13 @@
 - Update to version 2.63.0:</comment>
     <requestid>1392418</requestid>
   </revision>
+  <revision rev="161" vrev="2">
+    <srcmd5>9222251e695765729bd61b7a2a9b8352</srcmd5>
+    <version>2.63.4</version>
+    <time>1797435529</time>
+    <user>anag_factory</user>
+    <comment>- Add librsvg-tests subpackage with the upstream C API tests.
+  Run /usr/libexec/librsvg-tests/run to test the installed library.</comment>
+    <requestid>1406138</requestid>
+  </revision>
 </revisionlist>
