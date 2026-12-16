@@ -322,4 +322,17 @@
         and a thread has run, with or without Sereal.</comment>
     <requestid>1405181</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>30f5f28f81ad6c3830682e3c196414e9</srcmd5>
+    <version>7.13.0</version>
+    <time>1797435665</time>
+    <user>anag_factory</user>
+    <comment>- updated to 7.13.0 (7.013)
+   see /usr/share/doc/packages/perl-Sereal-Decoder/Changes
+  7.013
+      * Update bundled csnappy and speed up encoding blessed objects
+      * Update bundled csnappy to 1.1.0. Only its documentation changes.
+      * Point contact details and repository metadata at GitHub.</comment>
+    <requestid>1406492</requestid>
+  </revision>
 </revisionlist>
