@@ -569,4 +569,41 @@
   	  (clang -Wconstant-conversion).</comment>
     <requestid>1400983</requestid>
   </revision>
+  <revision rev="51" vrev="1">
+    <srcmd5>c3453442b1f8f70c316343e0cdfa41d6</srcmd5>
+    <version>4.850.0</version>
+    <time>1797435651</time>
+    <user>anag_factory</user>
+    <comment>- updated to 4.850.0 (4.85)
+   see /usr/share/doc/packages/perl-Cpanel-JSON-XS/Changes
+  4.85 2026-12-13 (rurban)
+  	- Fix t/13_limit.t on 32-bit platforms with 64-bit IV, e.g. i686
+  	  (GH #263). max_size larger than the maximal string size is now
+  	  clamped to it, instead of being truncated (2**32 wrapped to 0,
+  	  disabling the limit).
+  	- Fix a -Wpointer-to-int-cast warning in decode_hv on 32-bit.
+  4.84 2026-12-12 (rurban)
+  	- Security fixes:
+  	  * incr_parse: never write into an incr_text buffer shared
+  	    (copy-on-write) with a copy of it (use-after-free, overwrite of
+  	    the copy), nor read a buffer that the append just reallocated,
+  	    as with incr_parse($json-&gt;incr_text).
+  	  * decode: never write into read-only or static strings, e.g. the
+  	    native booleans true/false (segfault).
+  	  * Only objects created by new are accepted: blessed forgeries and
+  	    Storable/Sereal clones die instead of being used as the C struct;
+  	    DESTROY ignores them and is idempotent.
+  	  * decode: a BOM no longer turns on utf8 on the object (it stayed on
+  	    after a failed decode), no longer sets the UTF-8 flag on the
+  	    caller's string, and a UTF-16/32 BOM no longer unbalances the perl
+  	    stack. decode_prefix offsets count the BOM.
+  	  * Callbacks can no longer free data the parser or encoder still
+  	    uses: the object is kept alive during encode/decode, the input is
+  	    decoded from a private copy when filters, tags, bignum or types are
+  	    active, canonical encoding pins the keys and values it sorted, and
+  	    incremental methods die when called from a callback during
+  	    incr_parse.
+  	  * encode: max_depth also limits chains of TO_JSON and FREEZE results.</comment>
+    <requestid>1406247</requestid>
+  </revision>
 </revisionlist>
