@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:16:27 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 1.0.5:
+  * 1.0.5 is 1.0.4a re-tagged, to avoid a version number that
+    confuses version comparison tools
+  * 1.0.4a: ensure posix_memalign() alignments are at least
+    sizeof(void*) in the table generator and C++ Precomputed class
+  * 1.0.4: X25519 now masks the top bit of the input u-coordinate,
+    as mandated by RFC 7748 section 5 (X448 is unaffected)
+  * 1.0.4: initialize a const variable in spongerng to fix a
+    compiler warning
+  * 1.0.3: fix undefined behaviour: allow a NULL scalar in
+    scalar_decode_long() with zero length, allow a NULL signature
+    context, avoid left shifts of negative values in wNAF recoding
+  * 1.0.3: x86_64 word_is_zero() asm now declares the condition
+    code clobber
+  * 1.0.3: fix the deprecated attribute with gcc and the C++ build
+    with recent compilers
+  * 1.0.3: CMake 3.22 or newer is now required, use FindPython3,
+    prefix internal CMake targets with "decaf-", add an
+    ENABLE_SANITIZER option and build tests by default
+  * 1.0.3: add more RFC test vectors
+- Rebase remove_unsafe_methods.patch
+- Pass -DENABLE_TESTS=OFF to keep the previous build behaviour
+
+-------------------------------------------------------------------
 Thu Nov  9 06:59:27 UTC 2023 - Paolo Stivanin <info@paolostivanin.com>
 
 - Initial OBS release.

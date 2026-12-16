@@ -1,7 +1,7 @@
 #
 # spec file for package decaf
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -15,10 +15,11 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
+
 %define sover 0
 
 Name:           decaf
-Version:        1.0.2
+Version:        1.0.5
 Release:        0
 Summary:        Ed448-Goldilocks-based elliptic curve cryptography library
 License:        MIT
@@ -61,6 +62,7 @@ keysizes.
   -DCMAKE_C_FLAGS="-Wno-sizeof-array-div -Wno-array-parameter" \
   -DENABLE_STATIC=OFF \
   -DENABLE_STRICT=OFF \
+  -DENABLE_TESTS=OFF \
   -Wno-dev
 %cmake_build
 

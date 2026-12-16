@@ -1,5 +1,5 @@
---- decaf-1.0.2/src/per_curve/eddsa.tmpl.h.orig	2022-07-13 14:44:55.000000000 +0200
-+++ decaf-1.0.2/src/per_curve/eddsa.tmpl.h	2023-11-09 08:28:59.348542846 +0100
+--- decaf-1.0.5/src/per_curve/eddsa.tmpl.h.orig
++++ decaf-1.0.5/src/per_curve/eddsa.tmpl.h
 @@ -44,11 +44,6 @@
  /** EdDSA decoding ratio. */
  #define $(C_NS)_EDDSA_DECODE_RATIO ($(cofactor) / $(eddsa_encode_ratio))
@@ -12,7 +12,7 @@
  /** @cond internal */
  /** @brief Scheduled EdDSA keypair */
  typedef struct decaf_eddsa_$(gf_shortname)_keypair_s {
-@@ -112,71 +107,6 @@
+@@ -112,69 +107,6 @@
  ) DECAF_NONNULL DECAF_NOINLINE;
  
  /**
@@ -47,8 +47,7 @@
 -    uint8_t context_len
 -) __attribute__((nonnull(1,2,3))) DECAF_NOINLINE
 -#if DECAF_EDDSA_NON_KEYPAIR_API_IS_DEPRECATED
--  __attribute__((deprecated("Passing the pubkey and privkey separately is unsafe",
--        "decaf_ed$(gf_shortname)_keypair_sign")))
+-  DECAF_DEPRECATED("Passing the pubkey and privkey separately is unsafe, use decaf_ed$(gf_shortname)_keypair_sign")
 -#endif
 -;
 -
@@ -73,10 +72,9 @@
 -    const decaf_ed$(gf_shortname)_prehash_ctx_t hash,
 -    const uint8_t *context,
 -    uint8_t context_len
--) __attribute__((nonnull(1,2,3,4))) DECAF_NOINLINE
+-) __attribute__((nonnull(1,2,3))) DECAF_NOINLINE
 -#if DECAF_EDDSA_NON_KEYPAIR_API_IS_DEPRECATED
--  __attribute__((deprecated("Passing the pubkey and privkey separately is unsafe",
--        "decaf_ed$(gf_shortname)_keypair_sign_prehash")))
+-  DECAF_DEPRECATED("Passing the pubkey and privkey separately is unsafe, use decaf_ed$(gf_shortname)_keypair_sign_prehash")
 -#endif
 -;
 -
