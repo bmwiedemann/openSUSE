@@ -38,6 +38,7 @@ URL:            https://github.com/seccomp/libseccomp
 Source:         https://github.com/seccomp/libseccomp/releases/download/v%version/libseccomp-%version.tar.gz
 Source2:        https://github.com/seccomp/libseccomp/releases/download/v%version/libseccomp-%version.tar.gz.asc
 Source3:        %pname.keyring
+Source4:        libseccomp-tests.run
 Source99:       baselibs.conf
 Patch1:         python-pip-packages.patch
 Patch2:         make-python-build.patch
@@ -98,6 +99,25 @@ syscall filtering mechanism, seccomp.
 
 This subpackage contains debug utilities for the seccomp interface.
 
+%if %{without python}
+%package tests
+Summary:        Upstream testsuite for libseccomp
+Requires:       %{lname} = %{version}-%{release}
+Requires:       bash
+Requires:       coreutils
+Requires:       diffutils
+Requires:       gawk
+Requires:       grep
+Requires:       sed
+
+%description tests
+The libseccomp regression testsuite from the same release. It runs the
+C test programs against the libseccomp API and uses the bundled helper
+tools for the syscall simulations. Run
+%{_libexecdir}/libseccomp-tests/run to execute it against the installed
+library.
+%endif
+
 %if %{with python}
 %package -n python-seccomp
 Summary:        Python bindings for seccomp
@@ -145,7 +165,11 @@ export LD_LIBRARY_PATH="$PWD/src/.libs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
     --disable-static \
     --disable-silent-rules \
     GPERF=/bin/true
+# Keep the build tree out of the RUNPATH of the shipped test binaries.
+sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=|' libtool
 %make_build
+# Build the regression test programs; TESTS= keeps the harness idle.
+%make_build -C tests check TESTS=
 %endif
 
 %install
@@ -160,6 +184,28 @@ cd "$prev"
 %endif
 find "%buildroot/%_libdir" -type f -name "*.la" -delete -print
 %fdupes %buildroot/%_prefix
+
+%if %{without python}
+tdir="%{buildroot}%{_libexecdir}/libseccomp-tests"
+mkdir -p "$tdir/bin" "$tdir/tests" "$tdir/tools"
+for t in $(sed -n '/^check_PROGRAMS = /,/^$/p' tests/Makefile.am | sed -e 's/^check_PROGRAMS = //' -e 's/\\$//'); do
+    test -x "tests/$t" || { echo "missing test binary tests/$t" >&2; exit 1; }
+    install -m 0755 "tests/$t" "$tdir/bin/"
+done
+for t in scmp_arch_detect scmp_api_level scmp_bpf_sim scmp_sys_resolver; do
+    src="tools/$t"
+    if [ -f "tools/.libs/$t" ]; then
+        src="tools/.libs/$t"
+    fi
+    install -m 0755 "$src" "$tdir/tools/"
+done
+install -m 0755 tests/regression "$tdir/tests/"
+install -m 0644 tests/*.tests tests/*.pfc "$tdir/tests/"
+install -m 0755 tests/*.sh "$tdir/tests/"
+install -m 0755 "%{SOURCE4}" "$tdir/run"
+sed -i 's|@LIBDIR@|%{_libdir}|g' "$tdir/run"
+strip --strip-unneeded "$tdir/bin/"* "$tdir/tools/"*
+%endif
 
 %check
 %if %{with python}
@@ -188,6 +234,9 @@ export LD_LIBRARY_PATH="$PWD/src/.libs"
 %files tools
 %_bindir/scmp_sys_resolver
 %_mandir/man1/scmp_sys_resolver.1%{?ext_man}
+
+%files tests
+%{_libexecdir}/libseccomp-tests
 
 %else
 

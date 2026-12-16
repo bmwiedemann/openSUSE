@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 12 15:50:38 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the libseccomp-tests subpackage with the upstream regression
+  suite. Run /usr/libexec/libseccomp-tests/run to test the
+  installed library.
+
+-------------------------------------------------------------------
 Sun Dec  6 10:34:29 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.6.2
