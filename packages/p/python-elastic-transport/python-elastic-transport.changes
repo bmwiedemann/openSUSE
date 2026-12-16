@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec 16 13:04:32 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Add patch fix-tests-with-zstd.patch:
+  * Do not hardcode the httpx Accept-Encoding header in the
+    httpbin tests, which now includes zstd when support is
+    available.
+
+-------------------------------------------------------------------
 Mon Jul 20 04:47:18 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Add patch support-new-httpbin.patch:

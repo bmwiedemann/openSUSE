@@ -26,6 +26,8 @@ URL:            https://github.com/elastic/elastic-transport-python
 Source:         https://github.com/elastic/elastic-transport-python/archive/refs/tags/v%{version}.tar.gz#/elastic-transport-python-%{version}.tar.gz
 # PATCH-FIX-UPSTREAM gh#elastic/elastic-transport-python#290
 Patch0:         support-new-httpbin.patch
+# PATCH-FIX-UPSTREAM gh#elastic/elastic-transport-python#269
+Patch1:         fix-tests-with-zstd.patch
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}

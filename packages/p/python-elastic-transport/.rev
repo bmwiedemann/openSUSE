@@ -211,4 +211,12 @@
   * Support new release of httpbin that injects whitespace into JSON.</comment>
     <requestid>1366632</requestid>
   </revision>
+  <revision rev="23" vrev="3">
+    <srcmd5>492be2cb93914d04a057a7b2b2fbd997</srcmd5>
+    <version>9.4.2</version>
+    <time>1797436780</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1406528</requestid>
+  </revision>
 </revisionlist>

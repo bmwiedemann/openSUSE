@@ -1,0 +1,91 @@
+From: Ana Guerrero <ana.guerrero@suse.com>
+Date: Wed, 16 Dec 2026 13:03:49 +0000
+Subject: [PATCH] tests: stop hardcoding httpx Accept-Encoding
+
+httpx advertises zstd in its default Accept-Encoding header when zstd
+support is available. Use httpx's own default instead of hardcoding the
+"gzip, deflate, br" value, so the tests pass with and without zstd.
+
+---
+ tests/async_/test_async_transport.py | 3 ++-
+ tests/async_/test_httpbin.py         | 4 ++--
+ tests/test_httpbin.py                | 9 ++++++++-
+ 3 files changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/tests/async_/test_async_transport.py b/tests/async_/test_async_transport.py
+index 4413296..dd8de63 100644
+--- a/tests/async_/test_async_transport.py
++++ b/tests/async_/test_async_transport.py
+@@ -45,6 +45,7 @@ from elastic_transport import (
+ from elastic_transport._node._base import DEFAULT_USER_AGENT
+ from elastic_transport.client_utils import DEFAULT
+ from tests.conftest import AsyncDummyNode
++from tests.test_httpbin import httpx_accept_encoding
+ 
+ 
+ @pytest.mark.anyio
+@@ -62,7 +63,7 @@ async def test_async_transport_httpbin(httpbin_node_config, httpbin):
+     data["headers"].pop("X-Amzn-Trace-Id", None)
+     assert data["headers"] == {
+         "Accept": "*/*",
+-        "Accept-Encoding": "gzip, deflate, br",
++        "Accept-Encoding": httpx_accept_encoding(),
+         "User-Agent": DEFAULT_USER_AGENT,
+         "Connection": "keep-alive",
+         "Host": f"{httpbin.host}:{httpbin.port}",
+diff --git a/tests/async_/test_httpbin.py b/tests/async_/test_httpbin.py
+index 9113e80..2515834 100644
+--- a/tests/async_/test_httpbin.py
++++ b/tests/async_/test_httpbin.py
+@@ -23,7 +23,7 @@ import pytest
+ from elastic_transport import AsyncTransport, HttpxAsyncHttpNode
+ from elastic_transport._node._base import DEFAULT_USER_AGENT
+ 
+-from ..test_httpbin import parse_httpbin
++from ..test_httpbin import httpx_accept_encoding, parse_httpbin
+ 
+ 
+ @pytest.mark.anyio
+@@ -71,7 +71,7 @@ async def test_node(httpbin_node_config, httpbin):
+     assert parsed == {
+         "headers": {
+             "Accept": "*/*",
+-            "Accept-Encoding": "gzip, deflate, br",
++            "Accept-Encoding": httpx_accept_encoding(),
+             "Connection": "keep-alive",
+             "Host": f"{httpbin.host}:{httpbin.port}",
+             "User-Agent": DEFAULT_USER_AGENT,
+diff --git a/tests/test_httpbin.py b/tests/test_httpbin.py
+index f01fc7b..21360d2 100644
+--- a/tests/test_httpbin.py
++++ b/tests/test_httpbin.py
+@@ -18,6 +18,7 @@
+ import dataclasses
+ import json
+ 
++import httpx
+ import pytest
+ 
+ from elastic_transport import Transport
+@@ -71,7 +72,7 @@ def test_node(node_class, httpbin_node_config, httpbin):
+     parsed = parse_httpbin(data)
+     assert parsed == {
+         "headers": (
+-            {"Accept": "*/*", "Accept-Encoding": "gzip, deflate, br"}
++            {"Accept": "*/*", "Accept-Encoding": httpx_accept_encoding()}
+             if node_class == "httpx"
+             else {"Accept-Encoding": "identity"}
+         )
+@@ -141,6 +142,12 @@ def test_node(node_class, httpbin_node_config, httpbin):
+     }
+ 
+ 
++def httpx_accept_encoding():
++    """Default Accept-Encoding sent by httpx, including zstd when installed."""
++    with httpx.Client() as client:
++        return client.headers["Accept-Encoding"]
++
++
+ def parse_httpbin(value):
+     """Parses a response from httpbin's /anything by stripping all the variable things"""
+     if isinstance(value, bytes):
