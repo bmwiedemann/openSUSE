@@ -1,4 +1,50 @@
 -------------------------------------------------------------------
+Tue Dec 15 21:33:29 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797370390.50caca94:
+  * chore(deps-dev): bump @stylistic/stylelint-plugin from 5.1.0 to 5.3.1
+
+-------------------------------------------------------------------
+Tue Dec 15 11:54:19 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797332866.317f85b7:
+  * fix(security): Make sure expired API keys are always rejected
+
+-------------------------------------------------------------------
+Tue Dec 15 10:25:46 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797330334.716786a8:
+  * fix(worker): lower default retry timeouts
+  * fix(worker): reset acceptance deadline on first attempt
+  * fix(worker): report progress on asset retries
+  * fix(worker): stop retrying permanent upload errors
+  * fix(worker): derive upload retries from time budget
+  * fix(worker): retry asset uploads for longer
+  * fix(worker): improve artifact upload error handling
+  * fix(worker): retry posting the setup status
+  * fix(worker): give assigned jobs time to be accepted
+  * fix(worker): retry submitting the final job result
+  * fix(worker): keep retrying during web UI outages
+  * fix(worker): avoid misattributing connectivity errors
+
+-------------------------------------------------------------------
+Tue Dec 15 08:13:02 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797322368.030ce7a8:
+  * feat(custom_test): pass upper case config keys as settings
+  * fix(config): read documented custom test section keys
+  * test(ui): check needle candidate navigation via keyboard
+  * test(ui): check that the dependency graph renders
+  * test(ui): check preview container geometry on step previews
+  * fix(api): Point to the system host name for ambiguous registrations
+
+-------------------------------------------------------------------
+Tue Dec 15 06:54:21 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797314692.67dacb9b:
+  * chore(deps): bump actions/setup-node (#8259)
+
+-------------------------------------------------------------------
 Tue Dec 15 05:09:08 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1797311333.348974b4:
