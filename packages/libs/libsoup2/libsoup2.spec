@@ -140,6 +140,14 @@ Patch55:        libsoup2-CVE-2026-66337.patch
 Patch56:        libsoup2-CVE-2026-3099.patch
 # PATCH-FIX-UPSTREAM libsoup2-server-test-timeouts.patch mgorse@suse.com -- fix intermittent server test timeouts.
 Patch57:        libsoup2-server-test-timeouts.patch
+# PATCH-FIX-UPSTREAM libsoup2-CVE-2026-6324.patch bsc#1266867 mgorse@suse.com -- server: improve parsing of chunked request body.
+Patch58:        libsoup2-CVE-2026-6324.patch
+# PATCH-FIX-UPSTREAM libsoup2-CVE-2026-6324-2.patch bsc#1266867 mgorse@suse.com -- soup-body-input-stream: Limit buffer read to the received content.
+Patch59:        libsoup2-CVE-2026-6324-2.patch
+# PATCH-FIX-UPSTREAM libsoup2-CVE-2026-66338.patch bsc#1273157 mgorse@suse.com -- body-input-stream: Require chunk-size to begin with a hex digit.
+Patch60:        libsoup2-CVE-2026-66338.patch
+# PATCH-FIX-UPSTREAM libsoup2-hsts-tests-relax-time-limit.patch mgorse@suse.com -- slightly increase sleep timer when testing max-age.
+Patch61:        libsoup2-hsts-tests-relax-time-limit.patch
 
 BuildRequires:  glib-networking
 BuildRequires:  meson >= 0.50

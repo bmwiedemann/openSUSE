@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Fri Dec 11 21:47:03 UTC 2026 - Michael Gorse <mgorse@suse.com>
+
+- CVE-2026-6324: unsigned to signed conversion error in the
+  `soup_body_input_stream_read_chunked()` function can lead to HTTP
+  request smuggling (bsc#1266867)
+  * libsoup2-CVE-2026-6324.patch
+  * libsoup2-CVE-2026-6324-2.patch
+- CVE-2026-66338: HTTP request smuggling due to permissive
+  chunk-size parsing in `soup_body_input_stream_read_chunked()`
+  (bsc#1273157)
+  * libsoup2-CVE-2026-66338.patch
+- Add libsoup2-hsts-tests-relax-time-limit.patch: slightly increase
+  sleep timer when testing max-age (glgo#GNOME/libsoup!599).
+
+
+-------------------------------------------------------------------
 Wed Nov 25 21:33:20 UTC 2026 - Michael Gorse <mgorse@suse.com>
 
 - Add libsoup2-server-test-timeouts.patch: fix intermittent server

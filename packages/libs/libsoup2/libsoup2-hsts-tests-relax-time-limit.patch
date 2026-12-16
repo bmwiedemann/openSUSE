@@ -1,0 +1,58 @@
+From c3f77ac04a8b4bc117b35a503690376c2c0ac168 Mon Sep 17 00:00:00 2001
+From: Mike Gorse <mgorse@suse.com>
+Date: Sun, 6 Dec 2026 08:45:34 -0600
+Subject: [PATCH] hsts-test: Slightly increase sleep timer for tests involving
+ max-age
+
+Max-age is stored as an integer, and, on rare occasions, for instance,
+attempting to sleep for exactly three seconds doesn't quite cause the
+two-seccond timer to expire, and the replace test can fail like this:
+
+ERROR:../tests/hsts-test.c:134:session_get_uri: Unexpected status 200 OK (expected 301 Moved Permanently)
+---
+ tests/hsts-test.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+Index: libsoup-2.74.3/tests/hsts-test.c
+===================================================================
+--- libsoup-2.74.3.orig/tests/hsts-test.c
++++ libsoup-2.74.3/tests/hsts-test.c
+@@ -194,7 +194,7 @@ do_hsts_expire_test (void)
+ 	session_get_uri (session, "https://localhost/two-seconds", SOUP_STATUS_OK);
+ 	session_get_uri (session, "http://localhost", SOUP_STATUS_OK);
+ 	/* Wait for the policy to expire. */
+-	g_usleep (3 * G_USEC_PER_SEC);
++	g_usleep (3 * G_USEC_PER_SEC + 50000);
+ 	session_get_uri (session, "http://localhost", SOUP_STATUS_MOVED_PERMANENTLY);
+ 
+ 	soup_test_session_abort_unref (session);
+@@ -220,7 +220,7 @@ do_hsts_replace_test (void)
+ 	session_get_uri (session, "http://localhost", SOUP_STATUS_OK);
+ 	session_get_uri (session, "https://localhost/two-seconds", SOUP_STATUS_OK);
+ 	/* Wait for the policy to expire. */
+-	g_usleep (3 * G_USEC_PER_SEC);
++	g_usleep (3 * G_USEC_PER_SEC + 50000);
+ 	session_get_uri (session, "http://localhost", SOUP_STATUS_MOVED_PERMANENTLY);
+ 
+ 	soup_test_session_abort_unref (session);
+@@ -231,9 +231,9 @@ do_hsts_update_test (void)
+ {
+ 	SoupSession *session = hsts_session_new (NULL);
+ 	session_get_uri (session, "https://localhost/three-seconds", SOUP_STATUS_OK);
+-	g_usleep (2 * G_USEC_PER_SEC);
++	g_usleep (2 * G_USEC_PER_SEC + 50000);
+ 	session_get_uri (session, "https://localhost/three-seconds", SOUP_STATUS_OK);
+-	g_usleep (2 * G_USEC_PER_SEC);
++	g_usleep (2 * G_USEC_PER_SEC + 50000);
+ 
+ 	/* At this point, 4 seconds have elapsed since setting the 3 seconds HSTS
+ 	   rule for the first time, and it should have expired by now, but since it
+@@ -319,7 +319,7 @@ do_hsts_multiple_headers_test (void)
+ {
+ 	SoupSession *session = hsts_session_new (NULL);
+ 	session_get_uri (session, "https://localhost/multiple-headers", SOUP_STATUS_OK);
+-	g_usleep(2 * G_USEC_PER_SEC);
++	g_usleep(2 * G_USEC_PER_SEC + 50000);
+ 	session_get_uri (session, "http://localhost", SOUP_STATUS_OK);
+ 	soup_test_session_abort_unref (session);
+ }

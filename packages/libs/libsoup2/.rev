@@ -325,4 +325,22 @@ Forwarded request #1101518 from iznogood
   test timeouts (glgo#GNOME/libsoup#379).</comment>
     <requestid>1401577</requestid>
   </revision>
+  <revision rev="32" vrev="28">
+    <srcmd5>19283c44cb81cd8b59c423cbf8f9c4c0</srcmd5>
+    <version>2.74.3</version>
+    <time>1797435534</time>
+    <user>anag_factory</user>
+    <comment>- CVE-2026-6324: unsigned to signed conversion error in the
+  `soup_body_input_stream_read_chunked()` function can lead to HTTP
+  request smuggling (bsc#1266867)
+  * libsoup2-CVE-2026-6324.patch
+  * libsoup2-CVE-2026-6324-2.patch
+- CVE-2026-66338: HTTP request smuggling due to permissive
+  chunk-size parsing in `soup_body_input_stream_read_chunked()`
+  (bsc#1273157)
+  * libsoup2-CVE-2026-66338.patch
+- Add libsoup2-hsts-tests-relax-time-limit.patch: slightly increase
+  sleep timer when testing max-age (glgo#GNOME/libsoup!599).</comment>
+    <requestid>1406141</requestid>
+  </revision>
 </revisionlist>
