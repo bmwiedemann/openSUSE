@@ -1,4 +1,79 @@
 -------------------------------------------------------------------
+Wed Dec 16 01:45:16 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
+
+- Update to version 2.1:
+  * chore(release): prepare 2.1
+  * fix(bgmod): support DLSS-NR 0.1.1+ NR Control
+  * fix(upscalers,preview): add DLSS-NR updates, gate vkSumi on preview, and update PasCube alert
+  * fix(dlss-nr): harden RDNA3/RDNA4 release parsing and update v0.1.1 fallbacks
+  * ui(performance): rename vkNemu card title to vkNemu (Radeon Chill)
+  * ci(flatpak): use www.kernel.org and cdn mirror for git tarball
+  * chore: fix compiler warnings in Qt6 build
+  * fix: apply review feedback for blacklist, startup order, badges
+  * ci: skip artifact cleanup on fork pull requests
+  * perf: cut startup work and refresh CI actions
+  * feat(ui): add gamepad spatial navigation and right-stick mouse fallback
+  * fix(mako): isolate Vulkan layers on Steam Deck and warn on APU GPU headroom
+  * ci(flatpak): install libarchive-tools for bsdunzip on Ubuntu 26.04
+  * fix(vknemu): isolate from MangoHud presets/toggle and add to Component Setup (Refs #506)
+  * fix(bgmod): preserve global MAKO conf.toml settings on launch (Refs #487)
+  * i18n(ru): translate the new strings and catch up with the Goverlay spelling
+  * Fix the udev rule command in the Flatpak hint
+  * feat(i18n): add Russian to the desktop entry and metainfo
+  * feat(post-processing): clarify ReShade/vkBasalt platform support and fix preview/status bugs
+  * feat(ui): replace game profile banner with segmented emerald pill
+  * fix(bgmod): guard FPC timezone parse before runtime init
+  * fix(bgmod): label splash frame interpolation by selected method
+  * feat(games): dedupe Heroic Steam shortcuts and ignore system paths
+  * fix(clear-config,bgmod): unlink symlinks on clear and add bgmod crash diagnostics (Refs #501)
+  * docs: explain Heroic Flatpak wrapper permissions
+  * feat(bgmod): discover Steam shortcuts.vdf and resolve shortcut AppId (#498)
+  * fix(upscalers): preserve disabled sidebar toggle on tab saves (#500)
+  * fix(mangohud): autosave when the active GPU is changed
+  * feat(lossless): add target icon to manual executable menu item
+  * feat(lossless): add per-game manual target executable override in dock menu
+  * fix(mangohud): select the GPU by PCI address instead of gpu_list index
+  * fix(bgmod): stop use-after-free when logging launch hook output
+  * fix(flatpak): mirror persistent lsfg-vk runtime and align XDG/extension detection
+  * fix(lsfg-vk): mirror user layer libraries, normalize manifest paths, and pass ENABLE_LSFGVK in healthcheck
+  * fix(lossless): auto-detect real game executable for per-game lsfg-vk and MAKO configs
+  * feat(tweaks): add inline copy/edit and Global-to-Local fork for Launch options & Custom Variables
+  * feat(bgmod): add unified single-command launcher with automatic game profile resolution
+  * fix(dlss-enabler): refresh versions.json on update checks and forced installs
+  * feat(dlss-enabler): automate GitHub Releases publishing via update auditor
+  * feat(upscalers): support OptiScaler v0.9.5/v10, HelixSR v3.4.1, and DLSS-NR v0.1.0-hotfix
+  * feat(mako): move spatial upscaling to Options modal
+  * feat(mako): support v5.5.0 and overlay modal
+  * fix(mangohud): auto-save keybinds and standardize Visual tab toggles
+  * fix(splash): propagate launch splash toggle and add global fallback (#443)
+  * fix(games): restore Steam card action button and speed up context menu
+  * perf(startup): create About, Blacklist and Howto on demand
+  * feat(games): open card menu on right-click
+  * fix(bgmod): harden executable detection and add CUSTOM_GAME_DIR override
+  * feat(tweaks): add launch wrappers and pre/post-launch hooks
+  * fix(games): prioritize launcher covers over nonsteam cache
+  * fix(bgmod): calibrate UE and WebView2 executable heuristic
+  * fix(flatpak): align host config and sandbox data paths
+  * fix(changelog): wrap long text and disable header drag
+  * fix(changelog): improve Wayland/Qt6 focus and scrolling
+  * feat(games): improve Faugus cover import, Steam matching, and resampling
+  * fix(games): decode PNG-in-JPG and WebP covers, bump version to 2.1-git
+  * feat(games): auto-discover Heroic/Faugus JSON libraries and improve non-Steam folder detection (Refs #483)
+  * fix(optiscaler): refresh bleeding-edge tags and normalize nightly versions (Refs #477)
+  * fix(ui): dynamically measure label widths in reflow layouts
+  * fix(tests): fall back to /bin/sh in WritePEStub when PATH sh is too long
+  * docs(openspec): record the in-game check of CC_SMALL_FP8_EXPERIMENTAL
+  * fix(upscalers): re-enable the options when DLSS-NR is picked after None
+  * feat(dlss-nr): make the derived networks and install them in both routes
+  * fix(dlss-nr): detect Direct3D loaded at run time by a renderer module
+  * test(dlss-nr): keep the logic suite off the network
+  * feat(dlss-nr): find DXVK's d3d8.dll beyond the launching Proton
+  * feat(dlss-nr): ReShade route for 32-bit DirectX 8/9 games
+  * docs(readme): update screenshots for Goverlay 2.0
+  * docs(readme): update README.md for Goverlay 2.0
+  * docs: fix typos
+
+-------------------------------------------------------------------
 Tue Nov 24 03:38:05 UTC 2026 - Jonatas Gonçalves <jonatas.sgoncalves@gmail.com>
 
 - Update to version 2.0:

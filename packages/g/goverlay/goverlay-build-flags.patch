@@ -1,7 +1,7 @@
 diff '--color=auto' -urN '--exclude=.git' goverlay.orig/bgmod_splash_src/bgmod_splash.lpi goverlay/bgmod_splash_src/bgmod_splash.lpi
---- goverlay.orig/bgmod_splash_src/bgmod_splash.lpi	2026-09-29 21:54:48.422704219 -0300
-+++ goverlay/bgmod_splash_src/bgmod_splash.lpi	2026-09-29 22:26:50.372037572 -0300
-@@ -78,5 +78,8 @@
+--- goverlay.orig/bgmod_splash_src/bgmod_splash.lpi	2026-12-15 22:45:06.732911987 -0300
++++ goverlay/bgmod_splash_src/bgmod_splash.lpi	2026-12-15 23:43:35.201934383 -0300
+@@ -79,5 +79,8 @@
          </Win32>
        </Options>
      </Linking>
@@ -11,9 +11,9 @@ diff '--color=auto' -urN '--exclude=.git' goverlay.orig/bgmod_splash_src/bgmod_s
    </CompilerOptions>
  </CONFIG>
 diff '--color=auto' -urN '--exclude=.git' goverlay.orig/goverlay.lpi goverlay/goverlay.lpi
---- goverlay.orig/goverlay.lpi	2026-09-29 21:54:48.467703363 -0300
-+++ goverlay/goverlay.lpi	2026-09-29 22:01:05.723818736 -0300
-@@ -54,8 +54,8 @@
+--- goverlay.orig/goverlay.lpi	2026-12-15 22:45:06.749911219 -0300
++++ goverlay/goverlay.lpi	2026-12-15 23:44:48.189941742 -0300
+@@ -53,8 +53,8 @@
            </CodeGeneration>
            <Linking>
              <Debugging>
@@ -24,7 +24,7 @@ diff '--color=auto' -urN '--exclude=.git' goverlay.orig/goverlay.lpi goverlay/go
              </Debugging>
              <LinkSmart Value="True"/>
              <Options>
-@@ -67,8 +67,7 @@
+@@ -66,8 +66,7 @@
              </Options>
            </Linking>
            <Other>
@@ -35,27 +35,27 @@ diff '--color=auto' -urN '--exclude=.git' goverlay.orig/goverlay.lpi goverlay/go
          </CompilerOptions>
        </Item2>
 diff '--color=auto' -urN '--exclude=.git' goverlay.orig/Makefile goverlay/Makefile
---- goverlay.orig/Makefile	2026-09-29 21:54:48.395704733 -0300
-+++ goverlay/Makefile	2026-09-29 22:02:25.129755345 -0300
+--- goverlay.orig/Makefile	2026-12-15 22:45:06.679914383 -0300
++++ goverlay/Makefile	2026-12-15 23:45:53.002853125 -0300
 @@ -20,13 +20,13 @@
  	cp bgmod-splash data/bgmod/bgmod-splash
  
- bgmod: bgmod.lpr
--	fpc -O3 bgmod.lpr
+ bgmod: bgmod.lpr tzguard.pas
+-	fpc -O3 -gl bgmod.lpr
 +	fpc -O3 -Cg -k-pie bgmod.lpr
  	mkdir -p data/bgmod
  	cp bgmod data/bgmod/bgmod
  	cp bgmod.conf data/bgmod/bgmod.conf
  
- bgmod-uninstaller: bgmod-uninstaller.lpr
--	fpc -O3 bgmod-uninstaller.lpr
+ bgmod-uninstaller: bgmod-uninstaller.lpr tzguard.pas
+-	fpc -O3 -gl bgmod-uninstaller.lpr
 +	fpc -O3 -Cg -k-pie bgmod-uninstaller.lpr
  	mkdir -p data/bgmod
  	cp bgmod-uninstaller data/bgmod/bgmod-uninstaller
  
 diff '--color=auto' -urN '--exclude=.git' goverlay.orig/pascube_src/pascube.lpi goverlay/pascube_src/pascube.lpi
---- goverlay.orig/pascube_src/pascube.lpi	2026-09-29 21:54:48.489874056 -0300
-+++ goverlay/pascube_src/pascube.lpi	2026-09-29 22:02:43.709448989 -0300
+--- goverlay.orig/pascube_src/pascube.lpi	2026-12-15 22:45:06.855972229 -0300
++++ goverlay/pascube_src/pascube.lpi	2026-12-15 23:46:27.811485466 -0300
 @@ -73,7 +73,7 @@
        </Debugging>
      </Linking>
