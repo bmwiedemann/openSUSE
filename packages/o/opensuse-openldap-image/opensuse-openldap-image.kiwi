@@ -53,6 +53,7 @@
     <package name="openldap2"/>
     <package name="openldap2-client"/>
     <package name="openssl"/>
+    <package name="libgcc_s1"/>
     <package name="timezone"/>
     <package name="mandoc"/>
     <package name="ca-certificates"/>
