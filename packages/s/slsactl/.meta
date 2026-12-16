@@ -1,0 +1,5 @@
+<package name="slsactl" project="openSUSE:Factory">
+  <title>slsactl</title>
+  <description>CLI tool to provide a consolidated experience while handling supply chain aspects of projects across the Rancher ecosystem</description>
+  <url>https://github.com/rancherlabs/slsactl</url>
+</package>
