@@ -5222,4 +5222,13 @@ https://build.opensuse.org/requests/1354518
     https://libvirt.org/news.html#v12-10-0-2026-12-01</comment>
     <requestid>1402438</requestid>
   </revision>
+  <revision rev="454" vrev="2">
+    <srcmd5>ac24db663e56d1b8bd947f419f986816</srcmd5>
+    <version>12.10.0</version>
+    <time>1797435510</time>
+    <user>anag_factory</user>
+    <comment>- Fix permissions on dnsmasq hosts files
+  bsc#1295718</comment>
+    <requestid>1406051</requestid>
+  </revision>
 </revisionlist>

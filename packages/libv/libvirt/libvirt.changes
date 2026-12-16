@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 14 22:27:56 UTC 2026 - James Fehlig <jfehlig@suse.com>
+
+- Fix permissions on dnsmasq hosts files
+  bsc#1295718
+
+-------------------------------------------------------------------
 Tue Dec  1 22:49:13 UTC 2026 - James Fehlig <jfehlig@suse.com>
 
 - Update to libvirt 12.10.0
