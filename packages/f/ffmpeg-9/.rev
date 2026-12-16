@@ -102,4 +102,12 @@
     <comment>- Update to release 9.1</comment>
     <requestid>1399455</requestid>
   </revision>
+  <revision rev="13" vrev="2">
+    <srcmd5>21d1748e39c918f7c8b544960b371b4c</srcmd5>
+    <version>9.1</version>
+    <time>1797435497</time>
+    <user>anag_factory</user>
+    <comment>add bugrefs</comment>
+    <requestid>1406032</requestid>
+  </revision>
 </revisionlist>

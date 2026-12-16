@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Thu Dec 10 02:21:07 UTC 2026 - Cliff Zhao <qzhao@suse.com>
+
+- CVE-2026-135733: avfilter/f_zmq: bind to the loopback interface by
+  default (bsc#1291548)
+  * fix-CVE-2026-135733.patch
+
+-------------------------------------------------------------------
+Thu Dec 10 01:38:07 UTC 2026 - Cliff Zhao <qzhao@suse.com>
+
+- CVE-2026-125270: libavcodec/v4l2_buffers: fixing buffer alignment
+  issue (bsc#1289858)
+  * fix-CVE-2026-125208.patch
+
+-------------------------------------------------------------------
+Thu Dec 10 01:37:07 UTC 2026 - Cliff Zhao <qzhao@suse.com>
+
+- CVE-2026-125208: libavcodec/v4l2_buffers: fixing buffer alignment
+  issue (bsc#1289913)
+  * fix-CVE-2026-125208.patch
+
+-------------------------------------------------------------------
+Thu Dec 10 01:11:07 UTC 2026 - Cliff Zhao <qzhao@suse.com>
+
+- CVE-2026-125243: avcodec/jpeglsdec: decode line interleaved scans with
+  more than 8 bits (bsc#1289951)
+  * fix-CVE-2026-125243.patch
+
+-------------------------------------------------------------------
 Fri Nov 20 13:21:17 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 9.1
@@ -11,6 +39,386 @@ Fri Nov 20 13:21:17 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
     allocation while resolving Perceptual Noise Substitution (PNS)
     stereo-imaging and Temporal Noise Shaping artifacts.
   * xHE-AAC encoding on select build configurations.
+  * CVE-2026-135741: avfilter/vf_lut2: restrict the pixel formats of the
+    second input when an output depth is set (bsc#1291560)
+  * CVE-2026-135735: avfilter/vf_colorchannelmixer: mask planar high bit
+    depth samples to their depth (bsc#1291551)
+  * CVE-2026-135738: avfilter/vf_signalstats: allocate the histograms
+    for all 16 bit sample values (bsc#1291556)
+  * CVE-2026-135737: avfilter/vf_tmidequalizer: clip high bit depth
+    samples to the histogram (bsc#1291554)
+  * CVE-2026-135734: avfilter/vf_deflicker: allocate the histogram for
+    all 16 bit sample values (bsc#1291550)
+  * CVE-2026-135740: avfilter/vf_readeia608: clip high bit depth samples
+    to the histogram (bsc#1291559)
+  * CVE-2026-135744: avfilter/vf_lut3d: clip planar high bit depth
+    samples in lut1d (bsc#1291564)
+  * CVE-2026-135745: avfilter/vf_curves: allocate the lookup tables for
+    all 16 bit sample values (bsc#1291565)
+  * CVE-2026-125173: avcodec/libxevd: do not free an access unit packet
+    a decoded picture references (bsc#1289875)
+  * CVE-2026-135736: avfilter/vf_deband: reject the coupling command for
+    subsampled formats (bsc#1291553)
+  * CVE-2026-135739: avfilter/vf_scale: reject commands using ref
+    variables without a ref input (bsc#1291558)
+  * CVE-2026-135742: avfilter/f_zmq: do not store the message size in an
+    int (bsc#1291561)
+  * CVE-2026-135743: avfilter/af_dynaudnorm: resize the gain histories
+    by the change of the filter size (bsc#1291563)
+  * CVE-2026-125229: avcodec/huffyuvenc: require all luma rows the
+    median predictor reads (bsc#1289937)
+  * CVE-2026-125237: avcodec/dpx: release a hwaccel picture left over by
+    a failed frame (bsc#1289945)
+  * CVE-2026-125248: avcodec/ffv1enc_vulkan: reject frames whose float
+    remap data exceeds 4 GiB (bsc#1289956)
+  * CVE-2026-125249: avcodec/vulkan_decode: limit the slice data of a
+    frame to 2 GiB (bsc#1289957)
+  * CVE-2026-125239: avcodec/dxva2_hevc: reject tile counts the DXVA
+    picture parameters cannot hold (bsc#1289947)
+  * CVE-2026-125202: avcodec/vaapi_hevc: reject tile counts the VAAPI
+    picture parameters cannot hold (bsc#1289906)
+  * CVE-2026-125219: avcodec/vdpau_hevc: reject tile counts the VDPAU
+    picture info cannot hold (bsc#1289925)
+  * CVE-2026-125189: avcodec/bsf/lcevc_metadata: write the VUI into the
+    NAL unit holding the global config (bsc#1289893)
+  * CVE-2026-125180: avcodec/exif: bound the value bytes of an IFD tree
+    by the size of the EXIF buffer (bsc#1289882)
+  * CVE-2026-125258: avcodec/dovi_rpuenc: do not divide by a zero frame
+    rate denominator (bsc#1289961)
+  * CVE-2026-125211: avcodec/libaribcaption: free only the added rects
+    on ass errors (bsc#1289916)
+  * CVE-2026-125210: avcodec/libaribcaption: allocate one rect in text
+    mode (bsc#1289915)
+  * CVE-2026-125199: avcodec/vc1dec: free the slice buffer when
+    init_get_bits8() fails (bsc#1289903)
+  * CVE-2026-125220: avcodec/mimic: set up the bit reader before
+    publishing the frame (bsc#1289926)
+  * CVE-2026-125268: avcodec/cfhd: allocate the inverse transform
+    scratch buffer zeroed (bsc#1289870)
+  * CVE-2026-125266: avcodec/sanm: apply the codec 23 LUT loaded from
+    the frame (bsc#1291569)
+  * CVE-2026-125269: avcodec/cbs_sei: clear the message slot handed out
+    by ff_cbs_sei_list_add() (bsc#1289863)
+  * CVE-2026-125197: avcodec/lcldec: check the packet size before
+    reading the ZLIB multithread header (bsc#1289901)
+  * CVE-2026-125224: avcodec/vorbis_parser: parse the extradata only
+    once (bsc#1289931)
+  * CVE-2026-125234: avcodec/wavpackenc: compute the default block size
+    in 64 bit (bsc#1289942)
+  * CVE-2026-125195: avcodec/adpcmenc: encode all samples of a mono
+    ADPCM_MS block with trellis (bsc#1289899)
+  * CVE-2026-125217: avcodec/roqaudioenc: encode the buffered samples
+    when flushed early (bsc#1289923)
+  * CVE-2026-125187: avcodec/ttaenc: check the packet space for each
+    sample and the CRC (bsc#1289891)
+  * CVE-2026-125194: avcodec/pcm-dvdenc: do not encode a frame with
+    fewer samples than a block (bsc#1289898)
+  * CVE-2026-125193: avcodec/bitpacked: check the packet size before
+    using it as a UYVY422 frame (bsc#1289897)
+  * CVE-2026-125213: avcodec/psd: reject an uncompressed image size
+    above INT_MAX (bsc#1289918)
+  * CVE-2026-125222: avcodec/hap: bound the sum of the uncompressed
+    chunk sizes (bsc#1289928)
+  * CVE-2026-125241: avcodec/flicvideo: bound pixel writes at both ends
+    of the frame storage (bsc#1289949)
+  * CVE-2026-125231: avcodec/adxdec: validate the sample rate before
+    changing the channel layout (bsc#1289939)
+  * CVE-2026-125103: avcodec/mlz: reject string codes beyond the
+    dictionary (bsc#1290063)
+  * CVE-2026-125102: avcodec/takdec: require the multichannel channel
+    list to cover all channels (bsc#1290064)
+  * CVE-2026-125104: avcodec/apedec: reject legacy frames with more than
+    73728 samples (bsc#1290062)
+  * CVE-2026-125226: avformat/sbgdec: bound the default frame size
+    (bsc#1289934)
+  * CVE-2026-125207: avcodec/interplayacm: reject blocks larger than 1M
+    samples (bsc#1289912)
+  * CVE-2026-125096: avcodec/tiertexseqv: reject RLE code tables that do
+    not cover the block (bsc#1290071)
+  * CVE-2026-125096: avcodec/tiertexseqv: check the RLE block unpacking
+    before copying the block (bsc#1290071)
+  * CVE-2026-125100: avcodec/exr: compute the tile count in 64 bits
+    (bsc#1290066)
+  * CVE-2026-125097: avcodec/rawdec: require a full row of input per
+    line for 1 to 8 bits per pixel (bsc#1290070)
+  * CVE-2026-125095: avcodec/c93: fail on truncated color tables
+    (bsc#1290072)
+  * CVE-2026-125098: avcodec/webp: reject uncompressed alpha chunks
+    shorter than the image (bsc#1290069)
+  * CVE-2026-125099: avcodec/gemdec: clear the row buffer before
+    decoding (bsc#1290067)
+  * CVE-2026-125214: avcodec/pcm-bluray: copy only whole samples on
+    big-endian hosts (bsc#1289919)
+  * CVE-2026-125260: avcodec/encode: reject video frames larger than the
+    encoder too (bsc#1289963)
+  * CVE-2026-125235: avcodec/encode: reject video frames larger than the
+    encoder too (bsc#1289943)
+  * CVE-2026-125218: avcodec/encode: reject video frames larger than the
+    encoder too (bsc#1289924)
+  * CVE-2026-125212: avcodec/encode: reject video frames larger than the
+    encoder too (bsc#1289917)
+  * CVE-2026-125204: avcodec/encode: reject video frames larger than the
+    encoder too (bsc#1289909)
+  * CVE-2026-125191: avcodec/v4l2_buffers: count a buffer once in the
+    context reference count (bsc#1289895)
+  * CVE-2026-137911: avcodec/xwdenc: do not read the scanline padding
+    from the frame (bsc#1292168)
+  * CVE-2026-125216: avcodec/dpxenc: reject unsupported depths for RGB48
+    input (bsc#1289921)
+  * CVE-2026-137910: avcodec/pcxenc: do not read the scanline padding
+    from the frame (bsc#1292167)
+  * CVE-2026-125250: avcodec/gif: remap into a buffer with the context
+    width as stride (bsc#1289958)
+  * CVE-2026-125261: avcodec/sgienc: compute the row offset in signed
+    arithmetic (bsc#1289964)
+  * CVE-2026-125101: avcodec/vmnc: restore the screen under the cursor
+    only after it was painted (bsc#1290065)
+  * CVE-2026-125184: avcodec/cscd: allocate the decompression buffer
+    zeroed (bsc#1289887)
+  * CVE-2026-125072: avcodec/mpegaudiodec: fail on packets too large for
+    the bit reader (bsc#1290075)
+  * CVE-2026-125073: avcodec/imc: reject blocks whose bit budget is
+    already exceeded (bsc#1290074)
+  * CVE-2026-125254: avcodec/vvc/refs: reject slices with more active
+    reference indices than list entries (bsc#1289969)
+  * CVE-2026-125251: avcodec/vvc/refs: check the rpl allocation size for
+    overflow (bsc#1289959)
+  * CVE-2026-125185: avcodec/aom_film_grain: reject scaling points with
+    a repeated x value (bsc#1289888)
+  * CVE-2026-125183: avcodec/hevc/ps: skip the depth lookup table bits
+    in one step (bsc#1289885)
+  * CVE-2026-125221: avcodec/flac_parser: score the header chain without
+    recursion (bsc#1289927)
+  * CVE-2026-125205: avcodec/bsf/av1_frame_merge: limit the number of
+    OBUs buffered per temporal unit (bsc#1289910)
+  * CVE-2026-125186: avcodec/bsf/dts2pts: reject packets with more than
+    two H.264 pictures (bsc#1289889)
+  * CVE-2026-125264: avcodec/jpegxl_parser: stop before a TOC that
+    cannot fit in the input (bsc#1290012)
+  * CVE-2026-125225: avcodec/bsf/aac_adtstoasc: check the bit reader
+    initialization before the PCE (bsc#1289932)
+  * CVE-2026-125230: avcodec/bsf/pcm_rechunk: reject channel counts that
+    overflow the sample size (bsc#1289938)
+  * CVE-2026-125064: avcodec/g726: check init_get_bits8() for failure
+    (bsc#1290084)
+  * CVE-2026-125065: avcodec/eatgv: check init_get_bits8() for failure
+    (bsc#1290083)
+  * CVE-2026-125066: avcodec/cljrdec: check init_get_bits8() for failure
+    (bsc#1290082)
+  * CVE-2026-125067: avcodec/vble: check init_get_bits8() for failure
+    (bsc#1290081)
+  * CVE-2026-125068: avcodec/bink: check init_get_bits8() for failure
+    (bsc#1290080)
+  * CVE-2026-125069: avcodec/motionpixels: check init_get_bits8() for
+    failure (bsc#1290078)
+  * CVE-2026-125070: avcodec/eatqi: check init_get_bits8() for failure
+    (bsc#1290077)
+  * CVE-2026-125071: avcodec/jvdec: check init_get_bits8() for failure
+    (bsc#1290076)
+  * CVE-2026-125215: avcodec/dovi_rpuenc: handle compression after
+    omitted display management metadata (bsc#1289920)
+  * CVE-2026-125256: avcodec/riscv/llvidencdsp: return from diff_bytes
+    for lengths of zero or less (bsc#1289967)
+  * CVE-2026-125229: avcodec/huffyuvenc: reject frames too small for the
+    median predictor (bsc#1289937)
+  * CVE-2026-125259: avcodec/proresenc_kostya: compute the frame size
+    upper bound in 64 bits (bsc#1289962)
+  * CVE-2026-125173: avcodec/libxevd: free the access unit packet when
+    no picture keeps it (bsc#1289875)
+  * CVE-2026-125238: avcodec/libxevd: return EAGAIN when an access unit
+    produces no frame (bsc#1289946)
+  * CVE-2026-125172: avcodec/libxevd: check the NAL unit length against
+    the remaining packet data (bsc#1289874)
+  * CVE-2026-125200: avcodec/libx265: free the Dolby Vision RPU after
+    encoding the picture (bsc#1289904)
+  * CVE-2026-125196: avcodec/liboapvenc: copy the input with the
+    dimensions of the codec context (bsc#1289900)
+  * CVE-2026-125240: avcodec/libsvtjpegxsdec: check the dimensions
+    before initializing the decoder (bsc#1289948)
+  * CVE-2026-137908: avcodec/libsvtav1: unreference the input frame when
+    eb_send_frame() fails (bsc#1292160)
+  * CVE-2026-125262: avcodec/lcevcdec: check the picture LCEVCdec will
+    output against the one allocated (bsc#1290015)
+  * CVE-2026-125252: avcodec/vaapi_decode: destroy the buffers of a
+    picture released without being issued (bsc#1289960)
+  * CVE-2026-125252: avcodec: release the hwaccel picture private data
+    before its frame (bsc#1289960)
+  * CVE-2026-125242: avcodec/vdpau: free the bitstream buffer table when
+    the picture is released (bsc#1289950)
+  * CVE-2026-125242: avcodec/decode: allow a hwaccel free_frame_priv
+    callback without a hw_frames_ctx (bsc#1289950)
+  * CVE-2026-125255: avcodec/mjpegdec: reject a SOF without a preceding
+    SOI when a hwaccel is used (bsc#1289968)
+  * CVE-2026-125245: mjpegdec: use refstruct for the
+    hwaccel_picture_private (bsc#1289953)
+  * CVE-2026-125265: avcodec/nvdec: forget the previous picture's
+    bitstream pointer when a picture starts (bsc#1290011)
+  * CVE-2026-125227: avcodec/cbs_jpeg: check the scan data size without
+    overflowing size_t (bsc#1289935)
+  * CVE-2026-125253: avcodec/cbs_vp9: check superframe frame sizes
+    without overflowing size_t (bsc#1289970)
+  * CVE-2026-125223: avcodec/vp9: reset the CBS fragment on every error
+    after reading the packet (bsc#1289930)
+  * CVE-2026-125246: avcodec/cbs_jpeg: count byte stuffing only in the
+    entropy-coded part of a scan (bsc#1289954)
+  * CVE-2026-107695: avformat/hls: accept EXT-X-START in Master
+    Playlists (bsc#1284952)
+  * CVE-2026-125190: avcodec/mvcdec: zero-initialize color array
+    (bsc#1289894)
+  * CVE-2026-125181: avcodec/flicvideo: byte swap FLI_BRUN pixels of
+    15/16 bpp FLX as they are decoded on big endian (bsc#1289883)
+  * CVE-2026-125171: avcodec/mpc7: reject a last frame length larger
+    than a frame (bsc#1289873)
+  * CVE-2026-125236: avcodec/vvc/refs: take the SPS and PPS references
+    only once the frame buffer is allocated (bsc#1289944)
+  * CVE-2026-137909: avcodec/xsubenc: reject subtitles without
+    rectangles (bsc#1292166)
+  * CVE-2026-107678: avformat/mov: append pssh init info in place
+    instead of re-parsing the side data (bsc#1284782)
+  * CVE-2026-107678: avutil/encryption_info: add
+    av_encryption_init_info_append_side_data() (bsc#1284782)
+  * CVE-2026-107678: avutil/encryption_info: avoid stack exhaustion
+    freeing init info list (bsc#1284782)
+  * CVE-2026-135724: avformat/options: Set the stream group type after
+    allocating its parameters (bsc#1291535)
+  * CVE-2026-135709: avformat/oggenc: Propagate page buffering errors
+    (bsc#1291519)
+  * CVE-2026-135709: avformat/oggenc: Reset the current page when it
+    cannot be buffered (bsc#1291519)
+  * CVE-2026-135715: avformat/movenc: Check the pixel format for AVIF
+    output (bsc#1291525)
+  * CVE-2026-135712: avformat/img2enc: Compute the split plane sizes in
+    64 bit (bsc#1291522)
+  * CVE-2026-135722: avformat/wavenc: Reject peak envelope writing
+    without channels (bsc#1291566)
+  * CVE-2026-135732: avformat/mxfenc: Fail on unsupported D-10 audio
+    codecs (bsc#1291547)
+  * CVE-2026-135716: avformat/nut: Fix files with many streams
+    (bsc#1291526)
+  * CVE-2026-125247: avcodec/tiff: compute the DNG tile count without
+    overflowing (bsc#1289955)
+  * CVE-2026-120245: avcodec/sunrast: expand only the bytes of a packed
+    line that were decoded (bsc#1289109)
+  * CVE-2026-135728: avformat/dash: Do not write into zero sized buffers
+    in ff_dash_fill_tmpl_params() (bsc#1291542)
+  * CVE-2026-135728: avformat/dashdec: Check the URL size accumulation
+    for overflow (bsc#1291542)
+  * CVE-2026-135729: avformat/webmdashenc: Escape the language in the
+    lang attribute (bsc#1291544)
+  * CVE-2026-135711: avformat/ttmlenc: Escape the language in the
+    xml:lang attribute (bsc#1291521)
+  * CVE-2026-135723: avformat/imf_cpl: Do not free the marker label on
+    scope allocation failure (bsc#1291534)
+  * CVE-2026-135717: avformat/rtpdec_opus: Reject empty payloads
+    (bsc#1291528)
+  * CVE-2026-135703: avformat/rtpdec_asf: Reject ASF packet lengths
+    beyond the RTP payload (bsc#1291513)
+  * CVE-2026-135713: avformat/mmst: Fail when the ASF header has no
+    packet size or no streams (bsc#1291523)
+  * CVE-2026-135726: avformat/rdt: Check that the stream has an RMStream
+    (bsc#1291539)
+  * CVE-2026-135705: avformat/rtpdec_h264: Ignore framesize attributes
+    without a height (bsc#1291515)
+  * CVE-2026-135727: avformat/rtpdec_rfc4175: Clear the frame buffer
+    (bsc#1291540)
+  * CVE-2026-135731: avformat/rtpenc_vc2hq: Limit the bit reader to the
+    transform parameters (bsc#1291546)
+  * CVE-2026-135721: avformat/rtpenc_vc2hq: Stop on data units shorter
+    than their header (bsc#1291533)
+  * CVE-2026-135708: avformat/whip: Only accept http resource urls from
+    the Location header (bsc#1291518)
+  * CVE-2026-135714: avformat/rtmppkt: Terminate truncated AMF strings
+    at the bytes read (bsc#1291524)
+  * CVE-2026-135725: avformat/rtmppkt: Make the packet header buffer
+    large enough (bsc#1291537)
+  * CVE-2026-120247: avcodec/huffyuvdec: zero the rest of a row the
+    input ends in (bsc#1289113)
+  * CVE-2026-125179: avcodec/vqavideo: allocate the codebook zeroed
+    (bsc#1289881)
+  * CVE-2026-120244: avcodec/pcx: zero the rest of a scanline the input
+    ends in (bsc#1289107)
+  * CVE-2026-120245: avcodec/sunrast: zero the rest of the raster the
+    input ends in (bsc#1289109)
+  * CVE-2026-120243: avcodec/g2meet: check the palette index of Kempf
+    tile pixels (bsc#1289099)
+  * CVE-2026-135719: avformat/dxa: Check the CMAP palette read
+    (bsc#1291531)
+  * CVE-2026-135710: avformat/sierravmd: Do not return the unwritten
+    record space of Indeo3 frames (bsc#1291520)
+  * CVE-2026-135707: avformat/nistspheredec: Fix the check of
+    ff_alloc_extradata() (bsc#1291517)
+  * CVE-2026-135718: avformat/dvdvideodec: Check the menu audio stream
+    count (bsc#1291529)
+  * CVE-2026-135706: avformat/libmodplug: Allocate the buffer for the
+    bytes that are read (bsc#1291516)
+  * CVE-2026-135704: avformat/mxg: Fail on truncated marker segments
+    (bsc#1291514)
+  * CVE-2026-135730: avformat/vpk: Compute the last block size per
+    channel (bsc#1291545)
+  * CVE-2026-125233: avcodec/dvbsubenc: Account for the full CLUT
+    segment header (bsc#1289941)
+  * CVE-2026-125181: avcodec/flicvideo: byte swap the decoded pixels in
+    big endian FLI_BRUN (bsc#1289883)
+  * CVE-2026-125181: avcodec/flicvideo: decrement pixel_countdown in the
+    big endian FLI_BRUN byte swap (bsc#1289883)
+  * CVE-2026-107696: avformat/rtsp: limit the number of redirects
+    (bsc#1284951)
+  * CVE-2026-120246: avcodec/cdxl: check the palette index of HAM pixels
+    (bsc#1289112)
+  * CVE-2026-125176: avcodec/flashsv: require two bytes for a 15-bit
+    pixel in decode_hybrid (bsc#1289878)
+  * CVE-2026-107676: avutil/hdr_dynamic_metadata: fix uninitialized
+    bytes when color saturation is set without tone mapping
+    (bsc#1284761)
+  * CVE-2026-125182: avcodec/cook: reject js_subband_start beyond
+    subbands (bsc#1289884)
+  * CVE-2026-125178: avcodec/tdsc: validate the cursor dimensions before
+    storing them (bsc#1289880)
+  * CVE-2026-107677: avutil/avstring: fix infinite loop in
+    av_strireplace with empty search string (bsc#1284762)
+  * CVE-2026-125175: avcodec/flashsv: reject blocks whose inflate output
+    is shorter than the block (bsc#1289877)
+  * CVE-2026-125175: avcodec/flashsv: keep the bit reader in sync when a
+    block fails to decode (bsc#1289877)
+  * CVE-2026-125170: avcodec/targa: reject truncated RLE packet payloads
+    (bsc#1289872)
+  * CVE-2026-125177: avcodec/mscc: avcodec/mscc: allocate the RLE buffer
+    with av_mallocz to avoid heap disclosure (bsc#1289879)
+  * CVE-2026-125188: avcodec/proresenc_anatoliy: detect a partial bottom
+    macroblock row from the field height (bsc#1289892)
+  * CVE-2026-125188: avcodec/proresenc_anatoliy: fill the slice from the
+    field's own number of lines (bsc#1289892)
+  * CVE-2026-125206: avcodec/proresenc_kostya: fill macroblock rows past
+    the end of the bottom field (bsc#1289911)
+  * CVE-2026-125192: avcodec/dxa: allocate the decompression buffer
+    zeroed (bsc#1289896)
+  * CVE-2026-133519: avformat/dvdvideodec: stop advancing past the last
+    cell of a menu PGC (bsc#1291126)
+  * CVE-2026-125215: avcodec/dovi_rpuenc: compress the DM metadata only
+    against previous DM metadata (bsc#1289920)
+  * CVE-2026-125232: avcodec/motion_est: scale the B frame vector
+    predictors with the exact frame distances (bsc#1289940)
+  * CVE-2026-125232: avcodec/mpegvideo_enc: keep MPEG-4 B frame chains
+    within the 16 bit frame distance (bsc#1289940)
+  * CVE-2026-125232: avcodec/mpegvideo_enc: assert on the frame distance
+    before it is truncated to 16 bits (bsc#1289940)
+  * CVE-2026-125257: avcodec/nellymoserenc: handle trellis
+    implementation failure (bsc#1289966)
+  * CVE-2026-125257: avcodec/nellymoserenc: refuse exponents that
+    overflow the scale factor shift (bsc#1289966)
+  * CVE-2026-125257: avcodec/nellymoserenc: check the band exponents for
+    finiteness (bsc#1289966)
+  * CVE-2026-125257: avcodec/nellymoserenc: widen the trellis search
+    until it covers the table (bsc#1289966)
+  * CVE-2026-125257: avcodec/nellymoserenc: initialize the trellis table
+    row by row (bsc#1289966)
+  * CVE-2026-125257: avcodec/nellymoserenc: keep the trellis index below
+    OPT_SIZE (bsc#1289966)
+  * CVE-2026-107675: avformat/libssh: verify the SSH server host key
+    (bsc#1284760)
+  * CVE-2026-125198: avcodec/mediacodec_wrapper: avoid leaking setBuffer
+    backing storage (bsc#1289902)
+
 - Delete ffmpeg-arm6l.diff (obsolete),
   0001-avcodec-liboapvenc-fix-build-with-openapv-1.1.patch (merged)
 
@@ -55,6 +463,22 @@ Sun Sep 20 00:54:16 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
   * Crash & Leak Fixes
   * Added stricter input constraints to prevent overflows, infinite
     loops, or undefined behavior.
+  * CVE-2026-125244: lavc/vvc: Prevent OOB write in sh_entry_points
+    (bsc#1289952)
+  * CVE-2026-125203: avcodec/cook: require the channel mask to cover
+    every subpacket channel (bsc#1289908)
+  * CVE-2026-125209: avcodec/dvdsubenc: account for the byte alignment
+    of each RLE line (bsc#1289914)
+  * CVE-2026-125174: avcodec/hap: do not hide the failure of the chunk
+    table allocation (bsc#1289876)
+  * CVE-2026-107660: avformat/tls_mbedtls: set the expected hostname for
+    numeric hosts (bsc#1284759)
+  * CVE-2026-125267: avcodec/apac: reset bitstream_index unconditionally
+    to avoid integer overflow (bsc#1290008)
+  * CVE-2026-125228: avcodec/vorbisenc: dont assert on non finite input
+    (bsc#1289936)
+  * CVE-2026-125201: vulkan_av1: fix out-of-bounds write of tile_sizes
+    (bsc#1289905)
 
 -------------------------------------------------------------------
 Sat Sep  5 11:07:34 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
@@ -92,8 +516,6 @@ Wed Aug 12 13:52:05 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
     (CVE-2026-70632, bsc#1274289)
   * avformat/hevc: reject hvcC NAL arrays that overflow the 16-bit count.
     (CVE-2026-75141, bsc#1276407)
-  * avformat/mpegenc: reject stream counts that overflow the system header.
-    (CVE-2026-75142, bsc#1276408)
   * avformat/librist: honor the caller buffer size in librist_read.
     (CVE-2026-75143, bsc#1276409)
   * avformat/rtpenc_vc2hq: reject data units larger than the RTP payload buffer.
@@ -115,6 +537,11 @@ Wed Aug 12 13:52:05 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
   (bsc#1280753)
 - CVE-2026-52296: avcodec/wmaenc: Fix missing padding in extradata
   (bsc#1280752)
+- CVE-2026-75142: reject stream counts that overflow the system header.
+  (bsc#1276408)
+- CVE-2026-75142: avformat/mpegenc: pass buffer size into
+  put_system_header() (bsc#1276408)
+
 
 -------------------------------------------------------------------
 Wed Aug  5 17:37:10 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
@@ -148,6 +575,32 @@ Wed Aug  5 17:37:10 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
     (CVE-2026-66036, bsc#1272763)
   * avformat/iamf_parse: check count_label against the available bytes.
     (CVE-2026-66037, bsc#1272764)
+  * CVE-2026-70632: avcodec/cfhd: reject transform-2 output wider than
+    the plane (bsc#1274289)
+  * CVE-2026-70631: avcodec/tiff: reject inflate output shorter than the
+    strip (bsc#1274287)
+  * CVE-2026-70629: avcodec/rscc: do not leave uninitilized data when
+    the input is too short (bsc#1274270)
+  * CVE-2026-70628: avcodec/dvbsub_parser: avoid signed overflow in the
+    capacity check (bsc#1274268)
+  * CVE-2026-70630: avcodec/screenpresso: reject deflate output shorter
+    than the frame (bsc#1274282)
+  * CVE-2026-107697: avformat/hls: Enforce protocol checks when opening
+    child playlists (bsc#1284950)
+  * CVE-2026-65704: avformat/ty: don't let the Series2 AC3 trim
+    underflow the packet size (bsc#1272760)
+  * CVE-2026-65705: avfilter/vf_floodfill: size the point stack for the
+    current frame (bsc#1272761)
+  * CVE-2026-65703: avcodec/tdsc: unref the reference frame before
+    reallocating on size change (bsc#1272759)
+  * CVE-2026-107695: avformat/hls: reject Master Playlist tags in a
+    Media Playlist (bsc#1284952)
+  * CVE-2026-137906: avformat/imfdec: reject virtual tracks with no
+    resources (bsc#1292162)
+  * CVE-2026-137905: avformat/imfdec: check for a missing or empty Path
+    in the asset map (bsc#1292161)
+  * CVE-2026-137907: avfilter/boxblur: reject pixel formats deeper than
+    16 bits (bsc#1292165)
 
 -------------------------------------------------------------------
 Tue Jul 21 13:58:03 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
@@ -165,6 +618,16 @@ Wed Jun 17 18:20:21 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
     avcodec/magicyuv: Expand the s->interlaced slice-height sanity check
     avcodec/magicyuv: reject slice_height misaligned with chroma vshift
     (CVE-2026-8461, bsc#1269490)
+  * CVE-2026-96611: avformat/mov: reject out of range ispe dimensions,
+    avoid overflow summing HEIF tile dimensions (bsc#1282608)
+  * CVE-2026-38349: swscale/output: avoid signed overflow in
+    yuv2rgba64_1 alpha (bsc#1277369)
+  * CVE-2026-8461: avcodec/magicyuv: Fix 1 line MEDIAN slices
+    (bsc#1269490)
+  * CVE-2026-8461: avcodec/magicyuv: Expand the s->interlaced
+    slice-height sanity check (bsc#1269490)
+  * CVE-2026-8461: avcodec/magicyuv: reject slice_height misaligned with
+    chroma vshift (bsc#1269490)
 
 -------------------------------------------------------------------
 Fri May 15 00:10:11 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
@@ -180,6 +643,16 @@ Sat May  9 09:36:25 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
     (CVE-2026-30997, bsc#1262047)
   * avcodec/rasc: fix heap use-after-free in decode_move().
     (CVE-2026-12706, bsc#1268595)
+  * CVE-2026-52297: avformat: Fix various extradata padding issues
+    (bsc#1280753)
+  * CVE-2026-52295: avformat: Fix various extradata padding issues
+    (bsc#1278274)
+  * CVE-2026-52296: avcodec/wmaenc: Fix missing padding in extradata
+    (bsc#1280752)
+  * CVE-2026-18393: avcodec/tdsc: remove double stride adjustment
+    (bsc#1277377)
+  * CVE-2026-6385: avcodec/dvdsub_parser: Fix buf_size check
+    (bsc#1262239)
 
 -------------------------------------------------------------------
 Thu Apr 30 19:22:32 UTC 2026 - Mia Herkt <mia@0x0.st>
@@ -233,6 +706,13 @@ Mon Mar 16 22:36:37 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
   (bsc#1277376)
 - CVE-2026-90816: avformat: remove HLS protocol.
   (bsc#1280755)
+- CVE-2026-107698: avformat/rtsp: Explicitly check protocol
+  (bsc#1284949)
+- CVE-2026-107698: avformat/rtsp: Pass blacklist (bsc#1284949)
+- CVE-2026-107698: avformat/rtsp: Use ff_format_check_set_url()
+  (bsc#1284949)
+- CVE-2025-71476: lavc/hevc: Fix usage of slice segment in invalid
+  state (bsc#1292268)
 
 -------------------------------------------------------------------
 Tue Jan 27 00:01:04 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
@@ -259,6 +739,8 @@ Sat Jan 10 19:47:20 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
     initializing
   * avformat/dhav: Fix off by length of read element error
   * avcodec/ffv1enc: Consider variation in slice sizes
+  * CVE-2026-38350: swscale/output: Fix unsigned cast position in  yuv2*
+    (bsc#1277370)
 
 -------------------------------------------------------------------
 Sun Aug 24 07:09:43 UTC 2025 - Jan Engelhardt <jengelh@inai.de>
@@ -292,3 +774,13 @@ Sun Aug 24 07:09:43 UTC 2025 - Jan Engelhardt <jengelh@inai.de>
   (bsc#1220546)
 - CVE-2023-6604: avformat/hls: Be more picky on extensions.
   (bsc#1220549)
+- CVE-2026-38350: swscale/output: Fix integer overflow with
+  lum/chr/alpha filter (bsc#1277370)
+- CVE-2024-36615: lavc/vp9: Fix regression introduced in 0ba05857
+  (bsc#1234017)
+- CVE-2024-36615: avcodec/vp9: Fix race when attaching side-data for
+  show-existing frame (bsc#1234017)
+- CVE-2024-35367: avcodec/ppc/vp8dsp_altivec: Fix out-of-bounds access
+  (bsc#1234029)
+- CVE-2023-6603: avformat/hls: check return value of
+  new_init_section() (bsc#1220547)
