@@ -18,10 +18,10 @@
 
 %define cpan_name Crypt-SysRandom
 Name:           perl-Crypt-SysRandom
-Version:        0.8.0
+Version:        0.9.0
 Release:        0
-# 0.008 -> normalize -> 0.8.0
-%define cpan_version 0.008
+# 0.009 -> normalize -> 0.9.0
+%define cpan_version 0.009
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Perl interface to system randomness
 URL:            https://metacpan.org/release/%{cpan_name}

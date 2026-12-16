@@ -19,4 +19,15 @@
             random_uuid functions</comment>
     <requestid>1396141</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>2331968a608122de71bc3eb02b57e868</srcmd5>
+    <version>0.9.0</version>
+    <time>1797435642</time>
+    <user>anag_factory</user>
+    <comment>- updated to 0.9.0 (0.009)
+   see /usr/share/doc/packages/perl-Crypt-SysRandom/Changes
+  0.009     2026-12-11 23:33:06+01:00 Europe/Brussels
+            - Check count more strictly in Windows code</comment>
+    <requestid>1406245</requestid>
+  </revision>
 </revisionlist>

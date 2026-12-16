@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec 12 20:46:14 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.9.0 (0.009)
+   see /usr/share/doc/packages/perl-Crypt-SysRandom/Changes
+
+  0.009     2026-12-11 23:33:06+01:00 Europe/Brussels
+            - Check count more strictly in Windows code
+
+-------------------------------------------------------------------
 Fri Nov  6 22:06:14 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.8.0 (0.008)
