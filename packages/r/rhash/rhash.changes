@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Tue Dec 15 00:27:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.4.7:
+  * Support CRC-64 checksums: ECMA-182, NVME, WE, and XZ
+  * Support wildcards in --accept/--exclude options
+  * Support sw_64, the Sunway 64-bit CPU
+  * Fix command line parsing and handling of printf config
+    parameters, template files and config strings
+  * Accept canonical hash names in printf template and escape Unix
+    filenames in SFV header comments
+  * Don't run SSE4 code before it is detected and improve the
+    SHA-NI runtime check
+  * Fix buffer overflow while verifying a hash file, pointer and
+    buffer underflows and bounded unsigned shifts for hash masks
+  * Compile with distro-specific OPTFLAGS and use -fPIC to avoid
+    link failures
+  * Align install_name on macOS with Linux
+
+-------------------------------------------------------------------
 Sat Dec 12 05:43:39 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Add the rhash-tests subpackage with the upstream test suite. Run
@@ -340,4 +359,3 @@ Sun Jan 23 09:15:29 UTC 2011 - lazy.kent@opensuse.org
 Wed Nov 24 14:03:56 UTC 2010 - lazy.kent.suse@gmail.com
 
 - Initial package created - 1.2.0.
-

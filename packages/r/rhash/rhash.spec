@@ -16,11 +16,10 @@
 #
 
 
-%bcond_with shani_x86
-
 %define major   1
+%bcond_with shani_x86
 Name:           rhash
-Version:        1.4.6
+Version:        1.4.7
 Release:        0
 Summary:        Recursive Hasher
 License:        0BSD
