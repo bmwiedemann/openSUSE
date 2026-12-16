@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 16 04:34:53 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- CVE-2026-145830: prevent arbitrary file read via symbolic link path
+  traversal when embedding images (bsc#1293739)
+  * Add patch CVE-2026-145830.patch
+
+-------------------------------------------------------------------
 Thu Nov 12 00:01:45 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 7.17.2:

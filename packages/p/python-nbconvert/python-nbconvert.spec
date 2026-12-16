@@ -41,6 +41,8 @@ URL:            https://github.com/jupyter/nbconvert
 Source0:        https://files.pythonhosted.org/packages/source/n/nbconvert/nbconvert-%{version}.tar.gz
 # PATCH-FIX-OPENSUSE 0001-fix-XSS-in-text-vnd.mermaid.patch bsc#1269365 gh#jupyter/nbconvert#2294
 Patch1:         0001-fix-XSS-in-text-vnd.mermaid.patch
+# PATCH-FIX-OPENSUSE CVE-2026-145830 bsc#1293739 resolve symlinks in _src_to_base64
+Patch2:         CVE-2026-145830.patch
 BuildRequires:  %{python_module base >= 3.9}
 BuildRequires:  %{python_module hatchling >= 0.25}
 BuildRequires:  %{python_module pip}

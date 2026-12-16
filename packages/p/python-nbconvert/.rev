@@ -555,4 +555,14 @@
   * Use org-level security policy</comment>
     <requestid>1396973</requestid>
   </revision>
+  <revision rev="42" vrev="2">
+    <srcmd5>64bc6e1032b53662b418695e1b6cbd98</srcmd5>
+    <version>7.17.2</version>
+    <time>1797435878</time>
+    <user>anag_factory</user>
+    <comment>- CVE-2026-145830: prevent arbitrary file read via symbolic link path
+  traversal when embedding images (bsc#1293739)
+  * Add patch CVE-2026-145830.patch</comment>
+    <requestid>1406387</requestid>
+  </revision>
 </revisionlist>
