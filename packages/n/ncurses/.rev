@@ -6013,4 +6013,12 @@
   + fix a memory leak when newterm fails (report/patch by David Nichols)</comment>
     <requestid>1403590</requestid>
   </revision>
+  <revision rev="348" vrev="121">
+    <srcmd5>ec99c21571ba404c8fd4cd5459a3f5d7</srcmd5>
+    <version>unknown</version>
+    <time>1797437478</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1406196</requestid>
+  </revision>
 </revisionlist>

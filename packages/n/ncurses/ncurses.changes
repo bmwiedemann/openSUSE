@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Tue Dec 15 11:45:43 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Drop unused BuildRequires: makedepend to eliminate makedepend from the Ring 0 bootstrap cycle
+
+-------------------------------------------------------------------
+Tue Dec 15 10:16:19 UTC 2026 - Dr. Werner Fink <werner@suse.de>
+
+- Add ncurses patch 20261212
+  + revise content/formatting/style of man pages (patches by Branden
+    Robinson)
+  + improve check for failure in check_1_infotocap (report by "vineash").
+  + correct a fix for a cppcheck warning in lib_get_wch.c (report by
+    "pikammmmm", cf: 20160528)
+  + use const for mcprint() parameter.
+  + revise fix for formatting box1 capability by infocmp in AIX subset
+    (cf: 20121229).
+  + improve memory leak for in test/sp_tinfo.c
+  + improve a few rv/xr/u8 strings for tack -TD
+
+-------------------------------------------------------------------
 Mon Dec  7 08:33:37 UTC 2026 - Dr. Werner Fink <werner@suse.de>
 
 - Add ncurses patch 20261205

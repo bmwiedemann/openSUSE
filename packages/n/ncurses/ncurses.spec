@@ -77,7 +77,6 @@ BuildRequires:  sed
 BuildRequires:  pkgconfig(libpcre2-8)
 %endif
 BuildRequires:  gpm-devel
-BuildRequires:  makedepend
 %define terminfo() %{_datadir}/%{0}/%{1}
 %define tabset()   %{_datadir}/%{0}/%{1}
 # bug437293
