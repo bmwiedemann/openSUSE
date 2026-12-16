@@ -1,6 +1,7 @@
-diff -ruN a/FreeFileSync/Source/localization.cpp b/FreeFileSync/Source/localization.cpp
---- a/FreeFileSync/Source/localization.cpp	2026-10-05 11:23:23.983134803 +0200
-+++ b/FreeFileSync/Source/localization.cpp	2026-10-05 11:23:24.003523570 +0200
+Index: FreeFileSync-14.14/FreeFileSync/Source/localization.cpp
+===================================================================
+--- FreeFileSync-14.14.orig/FreeFileSync/Source/localization.cpp
++++ FreeFileSync-14.14/FreeFileSync/Source/localization.cpp
 @@ -8,7 +8,6 @@
  #include <clocale> //setlocale
  #include <zen/file_traverser.h>
@@ -9,7 +10,7 @@ diff -ruN a/FreeFileSync/Source/localization.cpp b/FreeFileSync/Source/localizat
  #include <wx/zipstrm.h>
  #include <wx/mstream.h>
  #include <wx/uilocale.h>
-@@ -129,8 +128,6 @@
+@@ -129,8 +128,6 @@ std::vector<TranslationInfo> loadTransla
          }
          //-------------------------------------------------------------
  
@@ -18,7 +19,7 @@ diff -ruN a/FreeFileSync/Source/localization.cpp b/FreeFileSync/Source/localizat
          wxMemoryInputStream byteStream(rawStream.c_str(), rawStream.size()); //does not take ownership
          wxZipInputStream zipStream(byteStream, wxConvUTF8);
  
-@@ -151,11 +148,8 @@
+@@ -151,11 +148,8 @@ std::vector<TranslationInfo> loadTransla
                  streams.emplace_back(zipPath + Zstr(':') + utfTo<Zstring>(entry->GetName()), std::move(stream));
              }
              else
@@ -31,10 +32,11 @@ diff -ruN a/FreeFileSync/Source/localization.cpp b/FreeFileSync/Source/localizat
      }();
      //--------------------------------------------------------------------
  
-diff -ruN a/FreeFileSync/Source/ui/batch_status_handler.cpp b/FreeFileSync/Source/ui/batch_status_handler.cpp
---- a/FreeFileSync/Source/ui/batch_status_handler.cpp	2026-10-05 11:23:23.980777739 +0200
-+++ b/FreeFileSync/Source/ui/batch_status_handler.cpp	2026-10-05 11:23:24.002664094 +0200
-@@ -190,12 +190,12 @@
+Index: FreeFileSync-14.14/FreeFileSync/Source/ui/batch_status_handler.cpp
+===================================================================
+--- FreeFileSync-14.14.orig/FreeFileSync/Source/ui/batch_status_handler.cpp
++++ FreeFileSync-14.14/FreeFileSync/Source/ui/batch_status_handler.cpp
+@@ -190,12 +190,12 @@ BatchStatusHandler::DlgOptions BatchStat
      else if (!suspend && !autoClose && //only play when actually showing results dialog
               !soundFileSyncComplete_.empty())
      {
@@ -50,10 +52,11 @@ diff -ruN a/FreeFileSync/Source/ui/batch_status_handler.cpp b/FreeFileSync/Sourc
      }
      //if (::GetForegroundWindow() != GetHWND())
      //    RequestUserAttention(); -> probably too much since task bar is already colorized with Taskbar::Status::error or Status::normal
-diff -ruN a/FreeFileSync/Source/ui/gui_status_handler.cpp b/FreeFileSync/Source/ui/gui_status_handler.cpp
---- a/FreeFileSync/Source/ui/gui_status_handler.cpp	2026-10-05 11:23:23.981591100 +0200
-+++ b/FreeFileSync/Source/ui/gui_status_handler.cpp	2026-10-05 11:23:24.001916292 +0200
-@@ -508,12 +508,11 @@
+Index: FreeFileSync-14.14/FreeFileSync/Source/ui/gui_status_handler.cpp
+===================================================================
+--- FreeFileSync-14.14.orig/FreeFileSync/Source/ui/gui_status_handler.cpp
++++ FreeFileSync-14.14/FreeFileSync/Source/ui/gui_status_handler.cpp
+@@ -514,12 +514,11 @@ StatusHandlerFloatingDialog::DlgOptions
      if (!taskCancelled() && !suspend && !autoClose && //only play when actually showing results dialog
          !soundFileSyncComplete_.empty())
      {
@@ -69,10 +72,11 @@ diff -ruN a/FreeFileSync/Source/ui/gui_status_handler.cpp b/FreeFileSync/Source/
      }
      //if (::GetForegroundWindow() != GetHWND())
      //    RequestUserAttention(); -> probably too much since task bar is already colorized with Taskbar::Status::error or Status::normal
-diff -ruN a/FreeFileSync/Source/ui/main_dlg.cpp b/FreeFileSync/Source/ui/main_dlg.cpp
---- a/FreeFileSync/Source/ui/main_dlg.cpp	2026-10-05 11:23:23.981832066 +0200
-+++ b/FreeFileSync/Source/ui/main_dlg.cpp	2026-10-05 11:23:24.002832207 +0200
-@@ -4614,12 +4614,11 @@
+Index: FreeFileSync-14.14/FreeFileSync/Source/ui/main_dlg.cpp
+===================================================================
+--- FreeFileSync-14.14.orig/FreeFileSync/Source/ui/main_dlg.cpp
++++ FreeFileSync-14.14/FreeFileSync/Source/ui/main_dlg.cpp
+@@ -4628,12 +4628,11 @@ void MainDialog::onCompare(wxCommandEven
          //play (optional) sound notification
          if (!globalCfg_.soundFileCompareFinished.empty())
          {
@@ -88,9 +92,10 @@ diff -ruN a/FreeFileSync/Source/ui/main_dlg.cpp b/FreeFileSync/Source/ui/main_dl
          }
      }
      catch (CancelProcess&) {}
-diff -ruN a/wx+/image_resources.cpp b/wx+/image_resources.cpp
---- a/wx+/image_resources.cpp	2026-10-05 11:23:23.987369636 +0200
-+++ b/wx+/image_resources.cpp	2026-10-05 11:23:24.007936155 +0200
+Index: FreeFileSync-14.14/wx+/image_resources.cpp
+===================================================================
+--- FreeFileSync-14.14.orig/wx+/image_resources.cpp
++++ FreeFileSync-14.14/wx+/image_resources.cpp
 @@ -9,7 +9,6 @@
  #include <zen/thread.h>
  #include <zen/file_io.h>
@@ -99,16 +104,16 @@ diff -ruN a/wx+/image_resources.cpp b/wx+/image_resources.cpp
  #include <wx/mstream.h>
  #include <wx/zipstrm.h>
  #include <xBRZ/src/xbrz.h>
-@@ -204,8 +203,6 @@
+@@ -203,8 +202,6 @@ ImageBuffer::ImageBuffer(const Zstring&
          }
-     //--------------------------------------------------------------------
+         //--------------------------------------------------------------------
  
 -        wxLogCollector zipLog; //wxWidgets shows modal error dialog by default => "no, wxWidgets, NO!"
 -
          //wxFFileInputStream/wxZipInputStream loads in junks of 512 bytes => WTF!!! => implement sane file loading:
          wxMemoryInputStream memStream(rawStream.c_str(), rawStream.size()); //does not take ownership
          wxZipInputStream zipStream(memStream, wxConvUTF8);
-@@ -222,10 +219,7 @@
+@@ -221,10 +218,7 @@ ImageBuffer::ImageBuffer(const Zstring&
                  streams.emplace_back(utfTo<Zstring>(entry->GetName()), std::move(stream));
              }
              else

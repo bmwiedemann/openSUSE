@@ -1,6 +1,8 @@
---- a/FreeFileSync/Source/ui/gui_status_handler.cpp	2026-10-16 18:56:58.000000000 +0200
-+++ b/FreeFileSync/Source/ui/gui_status_handler.cpp	2026-10-22 08:52:32.868607883 +0200
-@@ -70,27 +70,33 @@
+Index: FreeFileSync-14.14/FreeFileSync/Source/ui/gui_status_handler.cpp
+===================================================================
+--- FreeFileSync-14.14.orig/FreeFileSync/Source/ui/gui_status_handler.cpp
++++ FreeFileSync-14.14/FreeFileSync/Source/ui/gui_status_handler.cpp
+@@ -70,27 +70,33 @@ void StatusHandlerTemporaryPanel::showSt
                  //case wxAUI_DOCK_CENTRE:
          }
  
@@ -37,9 +39,11 @@
          //------------------------------------------------------------------
  
          statusPanel.Show();
---- a/FreeFileSync/Source/ui/main_dlg.cpp	2026-10-22 08:52:32.778874254 +0200
-+++ b/FreeFileSync/Source/ui/main_dlg.cpp	2026-10-22 08:52:32.870875279 +0200
-@@ -1276,11 +1276,11 @@
+Index: FreeFileSync-14.14/FreeFileSync/Source/ui/main_dlg.cpp
+===================================================================
+--- FreeFileSync-14.14.orig/FreeFileSync/Source/ui/main_dlg.cpp
++++ FreeFileSync-14.14/FreeFileSync/Source/ui/main_dlg.cpp
+@@ -1276,11 +1276,11 @@ void MainDialog::setGlobalCfgOnInit(cons
  
      //--------------------------------------------------------------------------------
      m_checkBoxMatchCase->SetValue(globalCfg_.mainDlg.textSearchRespectCase);
@@ -54,7 +58,7 @@
  
      //compare progress dialog minimum sizes are layout-dependent + can't be changed by user => don't load stale values from config
      std::vector<std::tuple<wxAuiPaneInfo*, wxSize /*min size*/, wxSize /*best size*/>> paneConstraints;
-@@ -3147,8 +3147,8 @@
+@@ -3147,8 +3147,8 @@ void MainDialog::onSetLayoutContext(wxMo
      //----------------------------------------------------------------------------------------
  
      bool addedSeparator = false;
@@ -65,7 +69,7 @@
          if (!paneInfo.IsShown() &&
              paneInfo.window != compareStatus_->getAsWindow() &&
              paneInfo.window != m_panelLog                    &&
-@@ -3166,7 +3166,7 @@
+@@ -3166,7 +3166,7 @@ void MainDialog::onSetLayoutContext(wxMo
                  this->auiMgr_.Update();
              });
          }
@@ -74,9 +78,11 @@
      menu.popup(*this);
  }
  
---- a/wx+/darkmode.cpp	2026-10-16 18:56:58.000000000 +0200
-+++ b/wx+/darkmode.cpp	2026-10-22 08:52:32.887368219 +0200
-@@ -55,7 +55,7 @@
+Index: FreeFileSync-14.14/wx+/darkmode.cpp
+===================================================================
+--- FreeFileSync-14.14.orig/wx+/darkmode.cpp
++++ FreeFileSync-14.14/wx+/darkmode.cpp
+@@ -55,7 +55,7 @@ void zen::colorThemeInit(wxApp& app, Col
      assert(!refGlobalColorHook());
      assert(wxTopLevelWindows.empty());
  
@@ -85,20 +91,22 @@
      ZEN_ON_SCOPE_EXIT(if (!refGlobalColorHook()) refGlobalColorHook() = std::make_unique<SysColorsHook>()); //*after* SetAppearance()
  
      //caveat: on macOS there are more themes than light/dark: https://developer.apple.com/documentation/appkit/nsappearance/name-swift.struct
-@@ -87,11 +87,6 @@
+@@ -87,11 +87,6 @@ void zen::changeColorTheme(ColorTheme co
  
      try
      {
 -        if (const wxApp::AppearanceResult rv = wxTheApp->SetAppearance(colTheme);
 -            rv != wxApp::AppearanceResult::Ok)
 -            assert(rv != wxApp::AppearanceResult::CannotChange), //unused since wx 3.3.4
--                   throw SysError(formatSystemError("wxApp::SetAppearance", L"", L"" /*errorMsg*/));
--                
+-            throw SysError(formatSystemError("wxApp::SetAppearance", L"", L"" /*errorMsg*/));
+-
          refGlobalColorHook() = std::make_unique<SysColorsHook>();
      }
      catch (const SysError& e) { throw FileError(_("Failed to update the color theme."), e.toString()); }
---- a/wx+/darkmode.h	2026-10-16 18:56:57.000000000 +0200
-+++ b/wx+/darkmode.h	2026-10-22 08:52:32.872410686 +0200
+Index: FreeFileSync-14.14/wx+/darkmode.h
+===================================================================
+--- FreeFileSync-14.14.orig/wx+/darkmode.h
++++ FreeFileSync-14.14/wx+/darkmode.h
 @@ -7,13 +7,16 @@
  
  #include <zen/file_error.h>
@@ -117,9 +125,9 @@
  
  void colorThemeInit(wxApp& app, ColorTheme colTheme); //throw FileError
  void colorThemeCleanup();
-@@ -23,3 +26,27 @@
+@@ -23,3 +26,27 @@ bool equalAppearance(ColorTheme colTheme
  DEFINE_NEW_FILE_ERROR(ErrorRestartRequired)
- void changeColorTheme(ColorTheme colTheme); //throw ErrorRestartRequired, FileError
+ void changeColorTheme(ColorTheme colTheme); //throw FileError, ErrorRestartRequired
  }
 +struct wxColorHook
 +{
@@ -145,9 +153,11 @@
 +    }
 +};
 +
---- a/wx+/dc.h	2026-10-16 18:56:57.000000000 +0200
-+++ b/wx+/dc.h	2026-10-22 08:52:32.872609305 +0200
-@@ -341,7 +341,6 @@
+Index: FreeFileSync-14.14/wx+/dc.h
+===================================================================
+--- FreeFileSync-14.14.orig/wx+/dc.h
++++ FreeFileSync-14.14/wx+/dc.h
+@@ -341,7 +341,6 @@ public:
      {
          assert(wnd.IsDoubleBuffered());
          dc_.emplace<wxPaintDC>(&wnd);
@@ -155,9 +165,11 @@
      }
  
      operator wxDC& ()
---- a/wx+/grid.cpp	2026-10-16 18:56:58.000000000 +0200
-+++ b/wx+/grid.cpp	2026-10-22 08:52:32.873173033 +0200
-@@ -172,7 +172,7 @@
+Index: FreeFileSync-14.14/wx+/grid.cpp
+===================================================================
+--- FreeFileSync-14.14.orig/wx+/grid.cpp
++++ FreeFileSync-14.14/wx+/grid.cpp
+@@ -172,7 +172,7 @@ int GridData::getBestSize(const wxReadOn
  
  wxRect GridData::drawCellBorder(wxDC& dc, const wxRect& rect) //returns remaining rectangle
  {

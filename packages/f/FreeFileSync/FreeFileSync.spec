@@ -21,7 +21,7 @@
 %endif
 
 Name:           FreeFileSync
-Version:        14.13
+Version:        14.14
 Release:        0
 Summary:        Backup software to synchronize files and folders
 License:        GPL-3.0-or-later
@@ -82,10 +82,6 @@ This command will usually trigger a FreeFileSync batch job.
 %autosetup -p1 -c %{name}-%{version}
 touch zen/warn_static.h
 sed -i 's|-Wfatal-errors||' FreeFileSync/Source/Makefile FreeFileSync/Source/RealTimeSync/Makefile
-# 14.13 ships Makefiles with a missing line continuation ("missing separator"); no-op once fixed upstream
-sed -i 's|^\( *-Wno-unused-function -Wno-deprecated-enum-enum-conversion\)$|\1 \\|' FreeFileSync/Source/Makefile FreeFileSync/Source/RealTimeSync/Makefile
-# 14.13 ships "#if  def __GNUC__" (invalid, was "#if defined __GNUC__"); no-op once fixed upstream
-sed -i 's|^#if  def __GNUC__|#if defined __GNUC__|' zen/argon2.cpp xBRZ/src/xbrz.cpp
 sed -i 's|const override|const|' FreeFileSync/Source/ui/small_dlgs.cpp
 sed -i 's/\r$//' License.txt
 mkdir FreeFileSync/Build/Bin

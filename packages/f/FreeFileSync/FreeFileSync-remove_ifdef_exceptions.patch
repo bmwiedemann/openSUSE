@@ -1,26 +1,27 @@
-Index: FreeFileSync-14.12/FreeFileSync/Source/application.cpp
+Index: FreeFileSync-14.14/FreeFileSync/Source/application.cpp
 ===================================================================
---- FreeFileSync-14.12.orig/FreeFileSync/Source/application.cpp
-+++ FreeFileSync-14.12/FreeFileSync/Source/application.cpp
-@@ -232,9 +232,6 @@ wxLayoutDirection Application::GetLayout
+--- FreeFileSync-14.14.orig/FreeFileSync/Source/application.cpp
++++ FreeFileSync-14.14/FreeFileSync/Source/application.cpp
+@@ -244,10 +244,6 @@ wxLayoutDirection Application::GetLayout
  
  int Application::OnRun()
  {
--#if wxUSE_EXCEPTIONS
+-#if wxUSE_EXCEPTIONS || wxUSE_ON_FATAL_EXCEPTION
 -#error why is wxWidgets uncaught exception handling enabled!?
 -#endif
+-
      //exception? => Windows: let it crash and create mini dump!!! Linux/macOS: std::exception::what() logged to console
- 
          [[maybe_unused]] const int rc = wxApp::OnRun();
-Index: FreeFileSync-14.12/FreeFileSync/Source/RealTimeSync/application.cpp
+     return static_cast<int>(exitCode_);
+Index: FreeFileSync-14.14/FreeFileSync/Source/RealTimeSync/application.cpp
 ===================================================================
---- FreeFileSync-14.12.orig/FreeFileSync/Source/RealTimeSync/application.cpp
-+++ FreeFileSync-14.12/FreeFileSync/Source/RealTimeSync/application.cpp
-@@ -215,10 +215,6 @@ wxLayoutDirection Application::GetLayout
+--- FreeFileSync-14.14.orig/FreeFileSync/Source/RealTimeSync/application.cpp
++++ FreeFileSync-14.14/FreeFileSync/Source/RealTimeSync/application.cpp
+@@ -225,10 +225,6 @@ wxLayoutDirection Application::GetLayout
  
  int Application::OnRun()
  {
--#if wxUSE_EXCEPTIONS
+-#if wxUSE_EXCEPTIONS || wxUSE_ON_FATAL_EXCEPTION
 -#error why is wxWidgets uncaught exception handling enabled!?
 -#endif
 -
