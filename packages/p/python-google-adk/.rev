@@ -52,4 +52,12 @@
     <comment>Update python-google-adk to 2.16.1 (CVE-2026-115522 fix).</comment>
     <requestid>1405991</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>59fd85e25b6ece1975bbb85853964a8b</srcmd5>
+    <version>2.16.1</version>
+    <time>1797435920</time>
+    <user>anag_factory</user>
+    <comment>suplly also correct bsc number</comment>
+    <requestid>1406500</requestid>
+  </revision>
 </revisionlist>

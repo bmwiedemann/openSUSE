@@ -6,7 +6,7 @@ Sun Dec 13 10:09:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
   2.9.1, 2.9.2, 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.14.0,
   2.14.1, 2.15.0, 2.15.1, 2.16.0)
   * CVE-2026-115522: improper storage path scoping allows
-    cross-application artifact data access (boo#1288906)
+    cross-application artifact data access (bsc#1288906)
   * A2A integration stable with CLI agent-card generation; serve
     agents over MCP; MCP SDK 2.x support keeping 1.x compat
   * Sandboxes isolated per user or session; declarative YAML graph
