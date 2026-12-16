@@ -17,7 +17,7 @@
 
 
 Name:           semaphore
-Version:        2.20.23
+Version:        2.20.25
 Release:        0
 Summary:        Modern UI for Ansible
 License:        MIT
@@ -32,7 +32,7 @@ Source11:       %{name}.service
 Source12:       server-config.json.example
 Source21:       %{name}-runner.service
 Source22:       runner-config.json.example
-BuildRequires:  go >= 1.24
+BuildRequires:  go1.26 >= 1.26.4
 Requires:       ansible-core
 Requires:       git-core
 

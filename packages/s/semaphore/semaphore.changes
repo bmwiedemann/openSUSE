@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Wed Dec 16 06:06:58 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.20.25 (.24 was not released):
+  * Upgrading file inventories
+    File inventory paths must be relative to the selected
+    repository. If you leave the repository field empty, Semaphore
+    uses the task template’s repository. Tasks using a saved
+    absolute path or a path that points outside the repository will
+    fail until you update the inventory.
+    For example, if your inventory points to
+    /srv/inventories/production.yml, create a local repository for
+    /srv/inventories, select it in the inventory form, and enter
+    production.yml as the file path. If you have configured
+    dirs.repos, the local repository must be within that directory.
+    The inventory form now explains how to correct invalid paths
+    before you save. #4470
+ * Other changes
+    - Telegram alerts now link directly from the task ID when
+      web_host provides an absolute HTTP or HTTPS URL. Otherwise,
+      the ID appears as plain text. Empty version and description
+      fields are omitted. #4430
+    - Task alerts for scheduled runs now show the schedule name
+      when available. #4430
+    - The project navigation now marks Host config as beta.
+
+-------------------------------------------------------------------
 Thu Nov 12 05:30:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.20.23:
