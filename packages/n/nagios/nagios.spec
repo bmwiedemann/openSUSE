@@ -16,28 +16,29 @@
 #
 
 %global _lto_cflags %{?_lto_cflags} -ffat-lto-objects
-
 #Compat macro for new _fillupdir macro introduced in Nov 2017
 %if ! %{defined _fillupdir}
-  %define _fillupdir /var/adm/fillup-templates
+  %define _fillupdir %{_localstatedir}/adm/fillup-templates
 %endif
 %if ! %{defined _rundir}
   %define _rundir %{_localstatedir}/run
 %endif
-
+%define         nslockfile_dir /run/%{name}
+%define         nslockfile %{nslockfile_dir}/%{name}.pid
+%define         apache2_sysconfdir %{_sysconfdir}/apache2/conf.d
+# Macro that print mesages to syslog at package (un)install time
+%define         nnmmsg logger -t %{name}/rpm
 %if 0%{?suse_version} >= 1230
 %bcond_without systemd
 %else
 %bcond_with systemd
 %endif
-
 Name:           nagios
-Version:        4.5.14
+Version:        4.5.15
 Release:        0
 Summary:        The Nagios Network Monitor
 License:        GPL-2.0-or-later
-Group:          System/Monitoring
-URL:            http://www.nagios.org/
+URL:            https://www.nagios.org/
 Source0:        %{name}-%{version}.tar.gz
 Source1:        rc%{name}
 Source3:        %{name}.sysconfig
@@ -53,6 +54,7 @@ Source13:       %{name}.tmpfiles
 Source14:       %{name}-archive.timer
 Source15:       %{name}-archive.service
 Source20:       %{name}-rpmlintrc
+Source30:       %{name}-tests.run
 # PATCH-FIX-UPSTREAM return 1 in int main()
 Patch4:         nagios-random_data.patch
 # PATCH-FIX-OPENSUSE disable Nagios online update checks for distributed packages
@@ -63,11 +65,9 @@ Patch14:        nagios-4.0.6-remove-date-time.patch
 Patch16:        nagios-output-length.patch
 # PATCH-FIX-UPSTREAM allow ppc64le builds in contrib Makefile
 Patch18:        nagios-4.4.3-enable-ppc64le.patch
+BuildRequires:  bzip2
 BuildRequires:  doxygen
 BuildRequires:  fdupes
-BuildRequires:  bzip2
-BuildRequires:  freetype2-devel
-BuildRequires:  gd-devel
 BuildRequires:  gperf
 BuildRequires:  iputils
 BuildRequires:  libjpeg-devel
@@ -76,40 +76,37 @@ BuildRequires:  mailx
 BuildRequires:  nagios-rpm-macros
 BuildRequires:  net-tools
 BuildRequires:  openssl-devel
+BuildRequires:  pkgconfig
 BuildRequires:  procps
 BuildRequires:  unzip
-BuildRequires:  zlib-devel
+BuildRequires:  pkgconfig(freetype2)
+BuildRequires:  pkgconfig(gdlib)
+BuildRequires:  pkgconfig(zlib)
+Requires:       mailx
+Requires(pre):  /bin/logger
+Requires(pre):  coreutils
+Requires(pre):  grep
+Requires(pre):  permissions
+Requires(pre):  sed
+Provides:       monitoring_daemon
 %if %{with systemd}
 BuildRequires:  pkgconfig(systemd)
 %{?systemd_ordering}
 %else
 Recommends:     cron
 %endif
-Provides:       monitoring_daemon
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
-Requires(pre):  /bin/logger
-Requires(pre):  coreutils
-Requires(pre):  grep
-%if 0%{?suse_version} 
+%if 0%{?suse_version}
 Requires(pre):  %fillup_prereq
+Requires(pre):  system-user-nagios
+Recommends:     %{name}-plugins
 Recommends:     %{name}-www
+Recommends:     icinga-monitoring-tools
 # this package contains shared tools with icinga
 Recommends:     monitoring-tools
-Recommends:     icinga-monitoring-tools
-Recommends:     %{name}-plugins
 Recommends:     traceroute
-Requires(pre):  system-user-nagios
 %else
 Requires(pre):  shadow-utils
 %endif
-Requires(pre):  permissions
-Requires(pre):  sed
-Requires:       mailx
-%define         nslockfile_dir /run/%{name}
-%define         nslockfile %nslockfile_dir/%{name}.pid
-%define         apache2_sysconfdir %{_sysconfdir}/apache2/conf.d
-# Macro that print mesages to syslog at package (un)install time
-%define         nnmmsg logger -t %{name}/rpm
 
 %description
 Nagios is a program that will monitor hosts and services on your
@@ -126,20 +123,18 @@ available at http://nagios-plugins.org/.
 This package provides core programs for Nagios. The web interface,
 documentation, and development files are built as separate packages.
 
-
 %package www
 Summary:        Provides the HTML and CGI files for the Nagios web interface
-Group:          System/Monitoring
 Requires:       %{name} = %{version}
 Requires:       gd
 Requires:       mod_php_any
 Requires:       php
-Provides:       monitoring_webfrontend
 Requires(pre):  /bin/logger
 Requires(pre):  coreutils
 Requires(pre):  gawk
 Requires(pre):  grep
 Requires(pre):  sed
+Provides:       monitoring_webfrontend
 %if 0%{?suse_version}
 Requires(pre):  apache2
 Requires(pre):  shadow
@@ -161,22 +156,18 @@ view the current service status, problem history, notification history,
 and log file via the web. This package provides the HTML and CGI files
 for the Nagios web interface.
 
-
 %package theme-exfoliation
 Summary:        Nagios Core web interface
-Group:          System/Monitoring
-Requires(pre):  nagios-theme-switcher
 Requires:       nagios-www >= 3.0
+Requires(pre):  nagios-theme-switcher
 BuildArch:      noarch
 
 %description theme-exfoliation
 Exfoliation is a simple makeover for the Nagios Core web interface. It consists
 of two folders that overlay on a stock Nagios installation.
 
-
 %package www-dch
 Summary:        HTML and CGI files that do not call home
-Group:          System/Monitoring
 Requires:       %{name}-www = %{version}
 BuildArch:      noarch
 
@@ -197,20 +188,34 @@ package.
 
 Note: The HTML pages use 'side' and 'main' and frame targets.
 
-
 %package contrib
 Summary:        Files from the contrib directory
-Group:          Development/Tools/Other
 Requires:       %{name} = %{version}
 BuildArch:      noarch
 
 %description contrib
 This package contains all the files from the contrib directory
 
+%package tests
+Summary:        Upstream testsuite for Nagios
+Group:          System/Monitoring
+Requires:       %{name} = %{version}-%{release}
+Requires:       %{name}-www = %{version}-%{release}
+Requires:       coreutils
+Requires:       diffutils
+Requires:       grep
+Requires:       perl(Test::More)
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+This package contains the upstream Perl testsuite for Nagios. The
+tests exercise the installed nagios, nagiostats and CGI programs.
+
+Run %{_libexecdir}/%{name}-tests/run to test the installed package.
 
 %package devel
 Summary:        Development files for Nagios
-Group:          Development/Libraries/C and C++
 Requires:       %{name} = %{version}
 Requires:       gcc
 
@@ -224,7 +229,6 @@ specify.
 
 This package provides include files that Nagios-related applications
 may compile against.
-
 
 %prep
 %setup -q
@@ -246,16 +250,16 @@ sed -e 's@DATADIR@%{_datadir}/%{name}@g' -e 's@SYSCONFDIR@%{nagios_sysconfdir}@g
 pushd contrib/eventhandlers 1>/dev/null
 for f in $(find . -type f) ; do
     F=$(mktemp temp.XXXXXX)
-    sed "s=/usr/local/nagios/var/rw/=%{nagios_spooldir}/=; \
-         s=NscaBin\=\"/usr/local/nagios/libexec/send_nsca\"=NscaBin\=\"%{_bindir}/send_nsca\"=; \
-         s=NscaCfg\=\"/usr/local/nagios/etc/send_nsca.cfg\"=NscaCfg\=\"%{_sysconfdir}/nsca.cfg\"=; \
-         s=/usr/local/nagios/libexec/eventhandlers/=%{nagios_eventhandlerdir}/=; \
-         s=/var/nagios/rw/nagios.qh=%{nagios_localstatedir}/nagios.qh=; \
-         s=/usr/local/nagios/libexec/=%{nagios_plugindir}/=" ${f} > ${F}
+    sed "s=%{_prefix}/local/nagios/var/rw/=%{nagios_spooldir}/=; \
+         s=NscaBin\=\"%{_prefix}/local/nagios/libexec/send_nsca\"=NscaBin\=\"%{_bindir}/send_nsca\"=; \
+         s=NscaCfg\=\"%{_prefix}/local/nagios/etc/send_nsca.cfg\"=NscaCfg\=\"%{_sysconfdir}/nsca.cfg\"=; \
+         s=%{_prefix}/local/nagios/libexec/eventhandlers/=%{nagios_eventhandlerdir}/=; \
+         s=%{_localstatedir}/nagios/rw/nagios.qh=%{nagios_localstatedir}/nagios.qh=; \
+         s=%{_prefix}/local/nagios/libexec/=%{nagios_plugindir}/=" ${f} > ${F}
     mv ${F} ${f}
 done
 popd 1>/dev/null
-sed -i "s|/usr/bin/env ruby|%{_bindir}/ruby|g" contrib/nagios-qh.rb
+sed -i "s|%{_bindir}/env ruby|%{_bindir}/ruby|g" contrib/nagios-qh.rb
 sed -i "s|@localstatedir@/rw/nagios.qh|@localstatedir@/nagios.qh|" include/locations.h.in
 mv contrib/exfoliation/readme.txt README_Theme_Exfoliation.txt
 
@@ -291,21 +295,21 @@ export PATH_TO_TRACEROUTE="%{_sbindir}/traceroute"; \
 #
 # make daemonchk.cgi and event handlers
 #
-make %{?_smp_mflags} all
+%make_build all
 #
 # Build documentation
 #
-make dox
+%make_build dox
 #
 # Build contrib stuff
 #
-make %{?_smp_mflags} -C contrib
+%make_build -C contrib
 
 %install
 mkdir -p %{buildroot}/%{nagios_logdir}/archives
 mkdir -p %{buildroot}%{_sbindir}
-mkdir -p %{buildroot}%apache2_sysconfdir/
-mkdir -p %{buildroot}%nslockfile_dir
+mkdir -p %{buildroot}%{apache2_sysconfdir}/
+mkdir -p %{buildroot}%{nslockfile_dir}
 make install install-commandmode install-config install-webconf install-classicui\
     DESTDIR=%{buildroot} \
     INSTALL_OPTS="" \
@@ -333,7 +337,7 @@ sed -e 's|command_file=.*|command_file=%{nagios_command_file}|g' \
     -e 's|/var/lib/nagios/nagios.log|%{nagios_logdir}/nagios.log|g' \
     -e 's|/var/lib/nagios/archives|%{nagios_logdir}/archives|g' \
     -e 's|/var/lib/nagios/rw/nagios.qh|%{nagios_localstatedir}/nagios.qh|g' \
-    -e 's|^lock_file=.*|lock_file=%nslockfile|g' \
+    -e 's|^lock_file=.*|lock_file=%{nslockfile}|g' \
     %{buildroot}/%{nagios_sysconfdir}/nagios.cfg > %{buildroot}%{_sysconfdir}/%{name}/nagios.cfg.tmp
 mv %{buildroot}/%{nagios_sysconfdir}/nagios.cfg.tmp %{buildroot}%{_sysconfdir}/%{name}/nagios.cfg
 #
@@ -351,7 +355,7 @@ install -Dm644 lib/libnagios.a %{buildroot}%{_libdir}/libnagios.a
 %if %{with systemd}
 ln -s -f %{_sbindir}/service %{buildroot}%{_sbindir}/rc%{name}
 install -D -m0644 %{SOURCE12} %{buildroot}/%{_unitdir}/%{name}.service
-install -D -m0644 %{SOURCE13} %{buildroot}/%{_prefix}/lib/tmpfiles.d/%{name}.conf
+install -D -m0644 %{SOURCE13} %{buildroot}/%{_tmpfilesdir}/%{name}.conf
 %else
 install -D -m 0755 %{SOURCE1} %{buildroot}%{_sysconfdir}/init.d/%{name}
 ln -sf ../../etc/init.d/%{name} %{buildroot}%{_sbindir}/rc%{name}
@@ -406,11 +410,28 @@ rm -rf contrib/exfoliation
 
 %fdupes %{buildroot}%{_datadir}/nagios-themes/exfoliation/
 
+#
+# install the upstream Perl testsuite
+#
+install -d %{buildroot}%{_libexecdir}/%{name}-tests
+cp -a t/etc t/var t/bin %{buildroot}%{_libexecdir}/%{name}-tests/
+install -d %{buildroot}%{_libexecdir}/%{name}-tests/t
+cp t/*.t %{buildroot}%{_libexecdir}/%{name}-tests/t/
+chmod 0755 %{buildroot}%{_libexecdir}/%{name}-tests/t/*.t
+find %{buildroot}%{_libexecdir}/%{name}-tests -name .gitignore -delete
+rm -f %{buildroot}%{_libexecdir}/%{name}-tests/var/nagios.log
+echo '# no resources needed by the tests' > %{buildroot}%{_libexecdir}/%{name}-tests/etc/resource.cfg
+sed -e 's|@SBINDIR@|%{_sbindir}|g' \
+    -e 's|@CGIDIR@|%{nagios_cgidir}|g' \
+    %{SOURCE30} > %{buildroot}%{_libexecdir}/%{name}-tests/run
+chmod 0755 %{buildroot}%{_libexecdir}/%{name}-tests/run
+
+
 
 %check
 NAGIOS_CFGFILE=$(mktemp /tmp/nagios.cfg-XXXXXX)
-sed -e 's|/var/|%{buildroot}/var/|g' \
-	-e 's|/etc/|%{buildroot}/etc/|g' %{buildroot}%{nagios_sysconfdir}/nagios.cfg > "$NAGIOS_CFGFILE"
+sed -e 's|/var/|%{buildroot}%{_localstatedir}/|g' \
+	-e 's|/etc/|%{buildroot}%{_sysconfdir}/|g' %{buildroot}%{nagios_sysconfdir}/nagios.cfg > "$NAGIOS_CFGFILE"
 %{buildroot}%{_sbindir}/nagios -v "$NAGIOS_CFGFILE"
 rm "$NAGIOS_CFGFILE"
 
@@ -431,7 +452,7 @@ else
   if [ -r etc/aliases ]; then
     if ! grep -q "^nagiosadmin:" etc/aliases; then
         echo -e "nagiosadmin:\troot" >> etc/aliases
-	    %{nnmmsg} "Added alias for user nagiosadmin to /etc/aliases"
+	    %{nnmmsg} "Added alias for user nagiosadmin to %{_sysconfdir}/aliases"
         if [ -x usr/bin/newaliases ]; then
             usr/bin/newaliases &>/dev/null || true
         fi
@@ -440,15 +461,15 @@ else
 fi
 %if %{with systemd}
   %service_add_post %{name}.service %{name}-archive.service %{name}-archive.timer
-  systemd-tmpfiles --create %{_prefix}/lib/tmpfiles.d/%{name}.conf
+  systemd-tmpfiles --create %{_tmpfilesdir}/%{name}.conf
 %else
 %{fillup_and_insserv %{name}}
 %if 0%{?sles_version} != 11
-  %set_permissions /etc/cron.weekly/
+  %set_permissions %{_sysconfdir}/cron.weekly/
 %endif
 %endif
 %if 0%{?sles_version} != 11
-  %set_permissions /var/spool/nagios/
+  %set_permissions %{_localstatedir}/spool/nagios/
 %endif
 
 %preun
@@ -463,14 +484,14 @@ fi
   %service_del_postun %{name}.service %{name}-archive.service %{name}-archive.timer
 %else
   %restart_on_update %{name}
-  %{insserv_cleanup}
+  %insserv_cleanup
 %endif
 
 %verifyscript
 %if ! %{with systemd}
-  %verify_permissions -e /etc/cron.weekly/
+  %verify_permissions -e %{_sysconfdir}/cron.weekly/
 %endif
-%verify_permissions -e /var/spool/nagios/
+%verify_permissions -e %{_localstatedir}/spool/nagios/
 
 %post www
 wwwusr=%{nagios_command_user}
@@ -490,10 +511,10 @@ fi
 if [ ${1:-0} -eq 1 ]; then
   if [ -x %{_sbindir}/a2enmod ]; then
     # enable authentification in apache config
-      %{_sbindir}/a2enmod authn_file >/dev/null 
+      %{_sbindir}/a2enmod authn_file >/dev/null
       %{_sbindir}/a2enmod auth_basic >/dev/null
-      %{_sbindir}/a2enmod authz_user >/dev/null 
-      %{_sbindir}/a2enmod version >/dev/null 
+      %{_sbindir}/a2enmod authz_user >/dev/null
+      %{_sbindir}/a2enmod version >/dev/null
       # enable php in apache config
       %{_sbindir}/a2enmod php >/dev/null || :
   fi
@@ -532,17 +553,18 @@ fi
 
 %files
 %defattr(0644,root,root,0755)
-%doc Changelog LEGAL LICENSE README.md README.SUSE UPGRADING THANKS sample-config/
+%license LICENSE
+%doc Changelog LEGAL README.md README.SUSE UPGRADING THANKS sample-config/
 %dir %{nagios_libdir}
 %dir %{nagios_plugindir}
 %exclude %{nagios_cgidir}/*
 %{_mandir}/man8/%{name}*
 %{_sbindir}/rc%{name}
 %attr(0755,root,root) %{_sbindir}/upgrade_nagios
-%{_mandir}/man8/upgrade_nagios.8*
+%{_mandir}/man8/upgrade_nagios.8%{?ext_man}
 %if %{with systemd}
 %{_unitdir}/%{name}.service
-%{_prefix}/lib/tmpfiles.d/%{name}.conf
+%{_tmpfilesdir}/%{name}.conf
 %attr(0755,root,root) %{_sbindir}/nagios-archive
 %{_unitdir}/nagios-archive.timer
 %{_unitdir}/nagios-archive.service
@@ -561,12 +583,12 @@ fi
 %ghost %config(missingok,noreplace) %attr(0644,%{nagios_user},%{nagios_group}) %{nagios_logdir}/config.err
 %ghost %dir %{_rundir}/%{name}
 # directories with special handling:
-%attr(0755,root,%{nagios_command_group})           %dir %{nagios_sysconfdir}
-%attr(0755,root,%{nagios_command_group})           %dir %{nagios_sysconfdir}/objects
+%attr(0755,root,%{nagios_command_group}) %dir %{nagios_sysconfdir}
+%attr(0755,root,%{nagios_command_group}) %dir %{nagios_sysconfdir}/objects
 %attr(2775,%{nagios_user},%{nagios_command_group}) %verify(not mode) %dir %{nagios_spooldir}
 %attr(0775,%{nagios_user},%{nagios_command_group}) %dir %{nagios_localstatedir}
-%attr(0755,%{nagios_user},%{nagios_group})         %dir %{nagios_logdir}
-%attr(0755,%{nagios_user},%{nagios_group})         %dir %{nagios_logdir}/archives
+%attr(0755,%{nagios_user},%{nagios_group}) %dir %{nagios_logdir}
+%attr(0755,%{nagios_user},%{nagios_group}) %dir %{nagios_logdir}/archives
 # files with special handling
 %config(noreplace) %attr(0640,root,%{nagios_group}) %{nagios_sysconfdir}/resource.cfg
 %attr(0600,%{nagios_user},%{nagios_group}) %verify(not md5 size mtime) %ghost %config(missingok,noreplace) %{nagios_state_retention_file}
@@ -581,7 +603,7 @@ fi
 %attr(0755,root,root) %{nagios_cgidir}/*
 %{nagios_datadir}/*
 %config(noreplace) %{apache2_sysconfdir}/%{name}.conf
-%attr(0640,root,%nagios_command_group) %config(missingok,noreplace) %{_sysconfdir}/%{name}/htpasswd.users
+%attr(0640,root,%{nagios_command_group}) %config(missingok,noreplace) %{_sysconfdir}/%{name}/htpasswd.users
 %exclude %{nagios_datadir}/index.html
 %exclude %{nagios_datadir}/main.html
 %exclude %{nagios_datadir}/side.html
@@ -598,11 +620,18 @@ fi
 %{nagios_datadir}/main.html
 %{nagios_datadir}/side.html
 
-%files contrib 
-%defattr(-,root,root)
+%files contrib
 %doc contrib/README contrib/nagios-qh.rb
 %dir %{nagios_eventhandlerdir}
 %attr(0755,root,root) %{nagios_eventhandlerdir}/*
+
+%files tests
+%dir %{_libexecdir}/%{name}-tests
+%{_libexecdir}/%{name}-tests/run
+%{_libexecdir}/%{name}-tests/bin
+%{_libexecdir}/%{name}-tests/etc
+%{_libexecdir}/%{name}-tests/t
+%{_libexecdir}/%{name}-tests/var
 
 %files devel
 %defattr(644,root,root,0755)

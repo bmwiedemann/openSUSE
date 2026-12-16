@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Sat Dec 12 13:57:15 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add nagios-tests with the upstream Perl testsuite.
+  Run /usr/libexec/nagios-tests/run to test the installed nagios,
+  nagiostats and CGI programs.
+
+-------------------------------------------------------------------
+Fri Dec 11 08:47:04 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 4.5.15:
+  * Fix heap-buffer-overflow in json_escape_string() on
+    invalid multibyte input
+  * Fix out-of-bounds read in JSON CGIs
+  * Fix missing authorization checks in the JSON CGIs
+  * Fix weak entropy in the CSRF cookie
+  * Update homepage to remove mention of CSP
+- Spec cleanup using spec-cleaner
+
+-------------------------------------------------------------------
 Wed Sep 30 07:10:30 UTC 2026 - Ansgar Esztermann <aeszter@gwdg.de>
 
 - update to 4.5.14
@@ -310,7 +329,7 @@ Wed Nov 13 08:28:43 UTC 2019 - Ansgar Esztermann <aeszter@gwdg.de>
 - compile with -ffat-lto-objects to prevent build failure 
 
 -------------------------------------------------------------------
-Tue Aug 20 11:54:43 CEST 2019 - kukuk@suse.de
+Tue Aug 20 09:54:43 UTC 2019 - kukuk@suse.de
 
 - Add /etc/cron.weekly to filelist, as this is now part of cron,
   which we don't want to require
@@ -500,7 +519,7 @@ Thu Nov 23 13:50:57 UTC 2017 - rbrown@suse.com
   %_fillupdir macro (boo#1069468)
 
 -------------------------------------------------------------------
-Thu Oct 12 14:45:16 CEST 2017 - sbrabec@suse.com
+Thu Oct 12 12:45:16 UTC 2017 - sbrabec@suse.com
 
 - Do not introduce new RPM group just for nagios-contrib.
   Use established Development/Tools/Other instead.
@@ -1145,7 +1164,7 @@ Wed Sep 11 14:32:17 UTC 2013 - lars@linux-schulserver.de
   icinga)
 
 -------------------------------------------------------------------
-Thu Sep  5 18:03:39 CEST 2013 - mls@suse.de
+Thu Sep  5 16:03:39 UTC 2013 - mls@suse.de
 
 - add libperl_requires, as we link against libperl and thus
   need a specific version of perl
@@ -1228,7 +1247,7 @@ Sat Jan 12 18:25:49 UTC 2013 - lars@linux-schulserver.de
 - refreshed patches
 
 -------------------------------------------------------------------
-Wed Jan  9 11:10:21 CET 2013 - lars@linux-schulserver.de
+Wed Jan  9 10:10:21 UTC 2013 - lars@linux-schulserver.de
 
 - added new subpackage nagios-www-dch (don't call home):
   + add plain html pages to allow users to disable PHP and 
@@ -1299,7 +1318,7 @@ Sun Jun 10 16:09:54 UTC 2012 - lars@linux-schulserver.de
 - added manpages for {new,}mini_epn and convertcfg
 
 -------------------------------------------------------------------
-Mon Jun  4 00:20:17 CEST 2012 - ro@suse.de
+Sun Jun  3 22:20:17 UTC 2012 - ro@suse.de
 
 - update to 3.4.1
   * Double quotes in check_command definition break functionality
@@ -1588,7 +1607,7 @@ Wed Mar 10 11:25:24 UTC 2010 - lars@linux-schulserver.de
     (Tim Wilde) 
 
 -------------------------------------------------------------------
-Mon Nov 23 11:41:07 CET 2009 - cschneemann@suse.de
+Mon Nov 23 10:41:07 UTC 2009 - cschneemann@suse.de
 
 - changed path to send_nsca in the eventhandler script according 
     to the path given in the nagios-nsca package. BNC #486937
@@ -1617,19 +1636,19 @@ Fri Aug 21 12:16:49 UTC 2009 - chris@computersalat.de
   o added missing Req nagios-plugins
 
 -------------------------------------------------------------------
-Fri Aug 14 12:15:31 CEST 2009 - cschneemann@suse.de
+Fri Aug 14 10:15:31 UTC 2009 - cschneemann@suse.de
 
 - added Requires php and mod_php_any 
 
 -------------------------------------------------------------------
-Thu Aug 13 11:15:30 CET 2009 - cschneemann@suse.de
+Thu Aug 13 10:15:30 UTC 2009 - cschneemann@suse.de
 
 - added ndo2db to Should-Start/Should-Stop in rcnagios
   changed permission of resource.cfg (needed by centreon)
     (Changes by chris@computersalat.de)
 
 -------------------------------------------------------------------
-Wed Aug 12 22:02:30 CET 2009 - cschneemann@suse.de
+Wed Aug 12 21:02:30 UTC 2009 - cschneemann@suse.de
 
 - update to 3.2.0:
  * Fix for read-only permissions bug in CGIs that caused problems viewing
@@ -1649,14 +1668,14 @@ Wed Aug 12 22:02:30 CET 2009 - cschneemann@suse.de
  these for now - we'll get this fixed for 3.4
 
 -------------------------------------------------------------------
-Wed Jun 24 11:26:03 CEST 2009 - cschneemann@suse.de
+Wed Jun 24 09:26:03 UTC 2009 - cschneemann@suse.de
 
 - update to 3.1.2
     - fixes bug in host/service schduling logic that caused excessive
       CPU usage introduced with 3.1.0
 
 -------------------------------------------------------------------
-Tue Jun 23 10:48:36 CEST 2009 - cschneemann@suse.de
+Tue Jun 23 08:48:36 UTC 2009 - cschneemann@suse.de
 - update to 3.1.1
     * New "important check command" flag for use in service templates, to
     aid configuration in distributed environments
@@ -1704,19 +1723,19 @@ Tue Jun 23 10:48:36 CEST 2009 - cschneemann@suse.de
         possible
 
 -------------------------------------------------------------------
-Fri Mar 27 11:28:44 CET 2009 - cschneemann@suse.de
+Fri Mar 27 10:28:44 UTC 2009 - cschneemann@suse.de
 
 - added check_verbose to rcnagios to print the error messages 
     directly instead of pointing to the error_log BNC #486912
 
 -------------------------------------------------------------------
-Tue Mar  3 14:05:41 CET 2009 - cschneemann@suse.de
+Tue Mar  3 13:05:41 UTC 2009 - cschneemann@suse.de
 
 - changed rcnagios to delete control characters from values
     BNC #480747
 
 -------------------------------------------------------------------
-Tue Dec  9 12:29:09 CET 2008 - cschneemann@suse.de
+Tue Dec  9 11:29:09 UTC 2008 - cschneemann@suse.de
 
 - update to 3.0.6:
   + Fix for CGI submission of external commands (writing newlines 
@@ -1736,12 +1755,12 @@ Tue Dec  9 12:29:09 CET 2008 - cschneemann@suse.de
   + Added support for x509 cert authentication in the CGIs
 
 -------------------------------------------------------------------
-Mon Dec  1 12:19:51 CET 2008 - lrupp@suse.de
+Mon Dec  1 11:19:51 UTC 2008 - lrupp@suse.de
 
 - don't fail if the host has problems to execute newaliases
 
 -------------------------------------------------------------------
-Mon Nov 10 13:17:25 CET 2008 - lrupp@suse.de
+Mon Nov 10 12:17:25 UTC 2008 - lrupp@suse.de
 
 - update to 3.0.5:
   + Security fix for Cross Site Request Forgery (CSRF) bug reported
@@ -1753,12 +1772,12 @@ Mon Nov 10 13:17:25 CET 2008 - lrupp@suse.de
 - added permissions-directory-setuid-bit for /var/spool/nagios
 
 -------------------------------------------------------------------
-Tue Oct 28 17:54:37 CET 2008 - lrupp@suse.de
+Tue Oct 28 16:54:37 UTC 2008 - lrupp@suse.de
 
 - use relative pathnames in %%post
 
 -------------------------------------------------------------------
-Fri Oct 17 15:40:25 CEST 2008 - lrupp@suse.de
+Fri Oct 17 13:40:25 UTC 2008 - lrupp@suse.de
 
 - update to 3.0.4:
   + Fix for properly terminating plugins when parent processes get 
@@ -1775,7 +1794,7 @@ Fri Oct 17 15:40:25 CEST 2008 - lrupp@suse.de
     availability reports, etc.)
 
 -------------------------------------------------------------------
-Mon Sep 15 18:38:23 CEST 2008 - lrupp@suse.de
+Mon Sep 15 16:38:23 UTC 2008 - lrupp@suse.de
 
 - be a bit more secure in %post scripts
 - fix ownership of resource file in init script
@@ -1783,7 +1802,7 @@ Mon Sep 15 18:38:23 CEST 2008 - lrupp@suse.de
 - Recommend cron
 
 -------------------------------------------------------------------
-Mon Jul 21 15:38:40 CEST 2008 - lrupp@suse.de
+Mon Jul 21 13:38:40 UTC 2008 - lrupp@suse.de
 
 - fix fillup call
 - update to 3.0.3:
@@ -1803,22 +1822,22 @@ Mon Jul 21 15:38:40 CEST 2008 - lrupp@suse.de
   + Typo fix in object config routines
 
 -------------------------------------------------------------------
-Thu May 29 11:15:34 CEST 2008 - olh@suse.de
+Thu May 29 09:15:34 UTC 2008 - olh@suse.de
 
 - fix missing return value in run_async_service_check (bnc#395203)
 
 -------------------------------------------------------------------
-Thu Apr 24 16:16:24 CEST 2008 - olh@suse.de
+Thu Apr 24 14:16:24 UTC 2008 - olh@suse.de
 
 - require mailx (bnc#383209)
 
 -------------------------------------------------------------------
-Tue Apr 22 14:33:59 CEST 2008 - olh@suse.de
+Tue Apr 22 12:33:59 UTC 2008 - olh@suse.de
 
 - fix cron logfile-check in /var/log/nagios/archives/ (bnc#381857)
 
 -------------------------------------------------------------------
-Thu Apr  3 12:42:34 CEST 2008 - lrupp@suse.de
+Thu Apr  3 10:42:34 UTC 2008 - lrupp@suse.de
 
 - update to 3.0.1:
   + Fixed bug in trends CGI with user not being authorized
@@ -1827,7 +1846,7 @@ Thu Apr  3 12:42:34 CEST 2008 - lrupp@suse.de
     sounds enabled
 
 -------------------------------------------------------------------
-Thu Mar 13 21:08:55 CET 2008 - lrupp@suse.de
+Thu Mar 13 20:08:55 UTC 2008 - lrupp@suse.de
 
 - update to 3.0 (final):
   + Faster program startup times (especially in large installs)
@@ -1839,7 +1858,7 @@ Thu Mar 13 21:08:55 CET 2008 - lrupp@suse.de
 - Recommend perl
 
 -------------------------------------------------------------------
-Wed Mar  5 18:38:43 CET 2008 - lrupp@suse.de
+Wed Mar  5 17:38:43 UTC 2008 - lrupp@suse.de
 
 - update to 3.0rc3:
   + New macros have been added
@@ -1907,7 +1926,7 @@ Wed Mar  5 18:38:43 CET 2008 - lrupp@suse.de
 - own some %ghost files with the correct permissions
 
 -------------------------------------------------------------------
-Fri Oct 26 08:56:18 CEST 2007 - tsieden@suse.de
+Fri Oct 26 06:56:18 UTC 2007 - tsieden@suse.de
 
 - update to nagios version 2.10
   * Added 'make install-webconf' command to install Apache web config file
@@ -1926,24 +1945,24 @@ Fri Oct 26 08:56:18 CEST 2007 - tsieden@suse.de
 - removed obsolete FAQ patch in html/docs dir
 
 -------------------------------------------------------------------
-Sun Sep 16 22:28:02 CEST 2007 - cschneemann@suse.de
+Sun Sep 16 20:28:02 UTC 2007 - cschneemann@suse.de
 
 - added openssl-devel to BuildRequires to support SSL in check_http 
 
 -------------------------------------------------------------------
-Sun Aug 12 13:15:56 CEST 2007 - olh@suse.de
+Sun Aug 12 11:15:56 UTC 2007 - olh@suse.de
 
 - move p1.pl to /usr/lib/nagios/p1.pl
   set 0755 permissions for executable files (157814)
 
 -------------------------------------------------------------------
-Wed May 16 23:11:48 CEST 2007 - lrupp@suse.de
+Wed May 16 21:11:48 UTC 2007 - lrupp@suse.de
 
 - build on older distributions:
   BuildRequires: libapr0 XFree86-devel XFree86-libs
 
 -------------------------------------------------------------------
-Fri May  4 16:54:26 CEST 2007 - tsieden@suse.de
+Fri May  4 14:54:26 UTC 2007 - tsieden@suse.de
 
 - update to nagios version 2.9
   * Fix for incorrect performance data file write/append mode options
@@ -1956,7 +1975,7 @@ Fri May  4 16:54:26 CEST 2007 - tsieden@suse.de
   * Updated init script to fix a race condition during restarts  
 
 -------------------------------------------------------------------
-Mon Mar 12 13:27:34 CET 2007 - tsieden@suse.de
+Mon Mar 12 12:27:34 UTC 2007 - tsieden@suse.de
 
 - update to nagios version 2.8
   * Bug fix for calculating notification interval with service escalations
@@ -1968,7 +1987,7 @@ Mon Mar 12 13:27:34 CET 2007 - tsieden@suse.de
   * Added error messages for passive service checks that don't correspond to a defined service
 
 -------------------------------------------------------------------
-Fri Feb  9 11:03:20 CET 2007 - tsieden@suse.de
+Fri Feb  9 10:03:20 UTC 2007 - tsieden@suse.de
 
 - update to nagios version 2.7
   * p1.pl now sets environment var (NAGIOS_PLUGIN) to indicate patch of plugin that is executing
@@ -1981,59 +2000,59 @@ Fri Feb  9 11:03:20 CET 2007 - tsieden@suse.de
   * Fix for leading whitespace before comments in object config files
 
 -------------------------------------------------------------------
-Thu Feb  1 11:57:31 CET 2007 - olh@suse.de
+Thu Feb  1 10:57:31 UTC 2007 - olh@suse.de
 
 - add quick-start.txt (#237372)
 
 -------------------------------------------------------------------
-Thu Feb  1 10:54:08 CET 2007 - olh@suse.de
+Thu Feb  1 09:54:08 UTC 2007 - olh@suse.de
 
 - remove unneeded trailing slashes from Alias and Directory entries
   in nagios-http.conf
 
 -------------------------------------------------------------------
-Wed Jan 17 18:31:49 CET 2007 - olh@suse.de
+Wed Jan 17 17:31:49 UTC 2007 - olh@suse.de
 
 - fix more comparison with string literal in avail.c
 
 -------------------------------------------------------------------
-Thu Jan 11 13:08:56 CET 2007 - olh@suse.de
+Thu Jan 11 12:08:56 UTC 2007 - olh@suse.de
 
 - FATE #301512
 
 -------------------------------------------------------------------
-Thu Jan 11 13:05:31 CET 2007 - olh@suse.de
+Thu Jan 11 12:05:31 UTC 2007 - olh@suse.de
 
 - fix typo in html docu, perdata.html -> perfdata.html
 
 -------------------------------------------------------------------
-Thu Jan 11 11:49:01 CET 2007 - olh@suse.de
+Thu Jan 11 10:49:01 UTC 2007 - olh@suse.de
 
 - correct link to external FAQ website
 
 -------------------------------------------------------------------
-Thu Jan 11 11:34:54 CET 2007 - olh@suse.de
+Thu Jan 11 10:34:54 UTC 2007 - olh@suse.de
 
 - correct Alias in nagios-httpd.conf
 
 -------------------------------------------------------------------
-Wed Jan 10 18:05:04 CET 2007 - olh@suse.de
+Wed Jan 10 17:05:04 UTC 2007 - olh@suse.de
 
 - update the default example config to mail to nagios%localhost
   instead to non-existant nagios-admin%localhost
 
 -------------------------------------------------------------------
-Wed Jan 10 11:58:32 CET 2007 - olh@suse.de
+Wed Jan 10 10:58:32 UTC 2007 - olh@suse.de
 
 - fix comparison with string literal (#232415)
 
 -------------------------------------------------------------------
-Mon Jan  8 22:30:07 CET 2007 - olh@suse.de
+Mon Jan  8 21:30:07 UTC 2007 - olh@suse.de
 
 - move pid file to /var/run/nagios/ (#231169)
 
 -------------------------------------------------------------------
-Fri Dec  1 11:48:59 CET 2006 - tsieden@suse.de
+Fri Dec  1 10:48:59 UTC 2006 - tsieden@suse.de
 
 - update to version 2.6
   * fix for unscheduled triggered downtime entries
@@ -2049,141 +2068,141 @@ Fri Dec  1 11:48:59 CET 2006 - tsieden@suse.de
 - fixed "empty PID file error" in init script
 
 -------------------------------------------------------------------
-Thu Nov 16 18:14:37 CET 2006 - tsieden@suse.de
+Thu Nov 16 17:14:37 UTC 2006 - tsieden@suse.de
 
 - changed home dir to /var/lib/nagios (#221791)
 
 -------------------------------------------------------------------
-Tue Oct 17 16:14:56 CEST 2006 - olh@suse.de
+Tue Oct 17 14:14:56 UTC 2006 - olh@suse.de
 
 - fix uninitialized variable in run_global_service_event_handler (212892)
 
 -------------------------------------------------------------------
-Mon Sep 18 20:36:36 CEST 2006 - olh@suse.de
+Mon Sep 18 18:36:36 UTC 2006 - olh@suse.de
 
 - add a user/group nagios (#61908)
 
 -------------------------------------------------------------------
-Fri Sep  8 11:28:49 CEST 2006 - olh@suse.de
+Fri Sep  8 09:28:49 UTC 2006 - olh@suse.de
 
 - update to version 2.5
   disable sapmon patch for the time being
 
 -------------------------------------------------------------------
-Wed May 24 18:33:07 CEST 2006 - schwab@suse.de
+Wed May 24 16:33:07 UTC 2006 - schwab@suse.de
 
 - Don't build as root.
 - Don't strip binaries.
 - Fix format string bug.
 
 -------------------------------------------------------------------
-Wed May  3 22:51:20 CEST 2006 - stark@suse.de
+Wed May  3 20:51:20 UTC 2006 - stark@suse.de
 
 - fixed possible buffer overflow in CGI scripts (#140494)
   (CVE-2006-2162)
 
 -------------------------------------------------------------------
-Wed Jan 25 21:38:32 CET 2006 - mls@suse.de
+Wed Jan 25 20:38:32 UTC 2006 - mls@suse.de
 
 - converted neededforbuild to BuildRequires
 
 -------------------------------------------------------------------
-Mon Jan  9 12:46:14 CET 2006 - stark@suse.de
+Mon Jan  9 11:46:14 UTC 2006 - stark@suse.de
 
 - fixed off-by-one overflow (#141124)
 
 -------------------------------------------------------------------
-Fri Nov 18 06:41:12 CET 2005 - stark@suse.de
+Fri Nov 18 05:41:12 UTC 2005 - stark@suse.de
 
 - update to stable version 1.3
 
 -------------------------------------------------------------------
-Thu Oct  6 21:23:41 CEST 2005 - stark@suse.de
+Thu Oct  6 19:23:41 UTC 2005 - stark@suse.de
 
 - fixed autobuild warnings about printf format
 
 -------------------------------------------------------------------
-Sat May 14 21:11:21 CEST 2005 - stark@suse.de
+Sat May 14 19:11:21 UTC 2005 - stark@suse.de
 
 - fixed compiler errors about usage of uninitialized vars
 
 -------------------------------------------------------------------
-Sun Apr 24 09:37:02 CEST 2005 - aj@suse.de
+Sun Apr 24 07:37:02 UTC 2005 - aj@suse.de
 
 - Compile with GCC4.
 
 -------------------------------------------------------------------
-Mon Aug 30 15:51:56 CEST 2004 - ro@suse.de
+Mon Aug 30 13:51:56 UTC 2004 - ro@suse.de
 
 - removed apache1 traces
 
 -------------------------------------------------------------------
-Mon May  3 14:21:58 CEST 2004 - stark@suse.de
+Mon May  3 12:21:58 UTC 2004 - stark@suse.de
 
 - fix compiler-warnings
 
 -------------------------------------------------------------------
-Tue Feb  3 07:18:49 CET 2004 - stark@suse.de
+Tue Feb  3 06:18:49 UTC 2004 - stark@suse.de
 
 - update to nagios 1.2 
 
 -------------------------------------------------------------------
-Thu Sep 18 21:26:52 CEST 2003 - stark@suse.de
+Thu Sep 18 19:26:52 UTC 2003 - stark@suse.de
 
 - /usr/lib/nagios and /usr/lib/nagios/plugins are owned 
   by root (#31100)
 
 -------------------------------------------------------------------
-Mon Sep  8 10:22:16 CEST 2003 - stark@suse.de
+Mon Sep  8 08:22:16 UTC 2003 - stark@suse.de
 
 - add apache2 config-files, require http_daemon 
   and need apache2-devel-packages for build (#30157) 
 
 -------------------------------------------------------------------
-Wed Aug 27 12:52:24 CEST 2003 - ro@suse.de
+Wed Aug 27 10:52:24 UTC 2003 - ro@suse.de
 
 - remove traceroute-lbl from neededforbuild
   traceroute from net-tools is used anyway
 
 -------------------------------------------------------------------
-Mon Aug 18 06:29:30 CEST 2003 - stark@suse.de
+Mon Aug 18 04:29:30 UTC 2003 - stark@suse.de
 
 - added activation meta-data to sysconfig (#28830)
 
 -------------------------------------------------------------------
-Fri Aug 15 02:28:47 CEST 2003 - poeml@suse.de
+Fri Aug 15 00:28:47 UTC 2003 - poeml@suse.de
 
 - change cmdgrp from nogroup to www (the group apache now runs
   under) [#21782]
 - implement try-restart correctly
 
 -------------------------------------------------------------------
-Thu Jul 31 06:19:24 CEST 2003 - stark@suse.de
+Thu Jul 31 04:19:24 UTC 2003 - stark@suse.de
 
 - use stop/restart macros 
 
 -------------------------------------------------------------------
-Tue Jul 29 15:19:34 CEST 2003 - aj@suse.de
+Tue Jul 29 13:19:34 UTC 2003 - aj@suse.de
 
 - Fix chown invocation.
 
 -------------------------------------------------------------------
-Fri Jul 25 10:25:50 CEST 2003 - stark@suse.de
+Fri Jul 25 08:25:50 UTC 2003 - stark@suse.de
 
 - added bugfixes 
 
 -------------------------------------------------------------------
-Thu Jun 12 14:58:37 CEST 2003 - kukuk@suse.de
+Thu Jun 12 12:58:37 UTC 2003 - kukuk@suse.de
 
 - Make sure plugin directory exist
 
 -------------------------------------------------------------------
-Thu Jun 12 07:37:12 CEST 2003 - kukuk@suse.de
+Thu Jun 12 05:37:12 UTC 2003 - kukuk@suse.de
 
 - Add nagios libdir to filelist
 
 -------------------------------------------------------------------
-Wed Jun  4 08:53:53 CEST 2003 - stark@suse.de
+Wed Jun  4 06:53:53 UTC 2003 - stark@suse.de
 
 - update to bugfix release 1.1
   * File descriptor leak in file-based performance routines
@@ -2192,17 +2211,17 @@ Wed Jun  4 08:53:53 CEST 2003 - stark@suse.de
   * Minor documentation fixes 
 
 -------------------------------------------------------------------
-Mon Jan 13 08:48:07 CET 2003 - stark@suse.de
+Mon Jan 13 07:48:07 UTC 2003 - stark@suse.de
 
 - added sysconfig-metadata (#22607) 
 
 -------------------------------------------------------------------
-Mon Dec  2 08:57:08 CET 2002 - stark@suse.de
+Mon Dec  2 07:57:08 UTC 2002 - stark@suse.de
 
 - adopted sapmoni.dif for gcc 3.3 
 
 -------------------------------------------------------------------
-Mon Nov 25 07:49:50 CET 2002 - stark@suse.de
+Mon Nov 25 06:49:50 UTC 2002 - stark@suse.de
 
 - update to 1.0 final
   * Minor bug fixes in CGIs
@@ -2212,7 +2231,7 @@ Mon Nov 25 07:49:50 CET 2002 - stark@suse.de
   * Host escalation logic fix
 
 -------------------------------------------------------------------
-Tue Oct 15 13:59:36 CEST 2002 - stark@suse.de
+Tue Oct 15 11:59:36 UTC 2002 - stark@suse.de
 
 - running pre-flight configuration check always when
   starting nagios (#20916)
@@ -2220,7 +2239,7 @@ Tue Oct 15 13:59:36 CEST 2002 - stark@suse.de
 - fixed embedded perl (#20916) (thanks to mls)
 
 -------------------------------------------------------------------
-Mon Sep 23 07:39:24 CEST 2002 - stark@suse.de
+Mon Sep 23 05:39:24 UTC 2002 - stark@suse.de
 
 - update to 1.0b6
   * Added wildcards and multiple hosts/hostgroups to host dependency
@@ -2234,7 +2253,7 @@ Mon Sep 23 07:39:24 CEST 2002 - stark@suse.de
     non-escalated value
 
 -------------------------------------------------------------------
-Fri Aug 23 10:47:43 CEST 2002 - stark@suse.de
+Fri Aug 23 08:47:43 UTC 2002 - stark@suse.de
 
 - update to 1.0b5 
   * Fixed memory leak related to processing of passive checks
@@ -2244,32 +2263,32 @@ Fri Aug 23 10:47:43 CEST 2002 - stark@suse.de
   * Added minimalistic sample object config file (minimal.cfg)
 
 -------------------------------------------------------------------
-Fri Aug 16 09:09:36 CEST 2002 - stark@suse.de
+Fri Aug 16 07:09:36 UTC 2002 - stark@suse.de
 
 - added PreReq (Bug #17938 #17939) 
 
 -------------------------------------------------------------------
-Mon Aug 12 12:51:09 CEST 2002 - stark@suse.de
+Mon Aug 12 10:51:09 UTC 2002 - stark@suse.de
 
 - updated sapmoni patch to provide documentation
 
 -------------------------------------------------------------------
-Mon Aug 12 11:56:48 MEST 2002 - mls@suse.de
+Mon Aug 12 09:56:48 UTC 2002 - mls@suse.de
 
 - made it work with threaded perl-5.8
 
 -------------------------------------------------------------------
-Thu Aug  8 14:02:59 CEST 2002 - stark@suse.de
+Thu Aug  8 12:02:59 UTC 2002 - stark@suse.de
 
 - added patch to be able to use nagios-plugins-sap 
 
 -------------------------------------------------------------------
-Sat Jul 27 10:32:19 CEST 2002 - adrian@suse.de
+Sat Jul 27 08:32:19 UTC 2002 - adrian@suse.de
 
 - fix neededforbuild
 
 -------------------------------------------------------------------
-Fri Jul  5 07:56:23 CEST 2002 - stark@suse.de
+Fri Jul  5 05:56:23 UTC 2002 - stark@suse.de
 
 - update to 1.0b4
   * Address field in host definitions is now optional in 
@@ -2281,12 +2300,12 @@ Fri Jul  5 07:56:23 CEST 2002 - stark@suse.de
     output
 
 -------------------------------------------------------------------
-Wed Jun 12 06:58:26 CEST 2002 - stark@suse.de
+Wed Jun 12 04:58:26 UTC 2002 - stark@suse.de
 
 - removed -devel subpackage and moved the file to main-package 
 
 -------------------------------------------------------------------
-Mon Jun 10 13:29:57 CEST 2002 - stark@suse.de
+Mon Jun 10 11:29:57 UTC 2002 - stark@suse.de
 
 - update to 1.0b3
   * Bug fixes in template-based object code
@@ -2300,7 +2319,7 @@ Mon Jun 10 13:29:57 CEST 2002 - stark@suse.de
   * Sample template-based object config file fixes
 
 -------------------------------------------------------------------
-Tue May 28 07:00:42 CEST 2002 - stark@suse.de
+Tue May 28 05:00:42 UTC 2002 - stark@suse.de
 
 - update to 1.0b2 
   * Fixed bug with escaping strings for DB support 
@@ -2311,12 +2330,11 @@ Tue May 28 07:00:42 CEST 2002 - stark@suse.de
     escalation definitions
 
 -------------------------------------------------------------------
-Thu May 23 10:06:11 CEST 2002 - stark@suse.de
+Thu May 23 08:06:11 UTC 2002 - stark@suse.de
 
 - install config-file templates 
 
 -------------------------------------------------------------------
-Wed May 22 13:11:09 CEST 2002 - stark@suse.de
+Wed May 22 11:11:09 UTC 2002 - stark@suse.de
 
 - initial version of Nagios (the successor of NetSaint) 
-
