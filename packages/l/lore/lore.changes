@@ -1,0 +1,23 @@
+-------------------------------------------------------------------
+Tue Dec 15 12:00:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Initial package lore 0.15.0, Epic's open-source centralized
+  version control system for code and large binary assets:
+  * Ships the `lore` CLI and the `loreserver` revision server
+  * Branch scopes, link-conflict merges, read-only FUSE virtual
+    clones, SWFS instances with links and layers
+  * Faster clones, merges, branch diffs and history walks
+  * Upstream OIDC discovery stack-overflow fix (RUSTSEC-2026-0592);
+    presigned tokens stay out of traces, lookups hide existence
+- Build the lore-client and lore-server members only; lore-capi
+  C library is not shipped
+- Run the offline unit suites (lore, lore-client); the
+  compose.yaml-backed integration and chaos suites need network
+- Vendor crates.io deps with the cargo_vendor "crates" tag
+  (vendor-crates.tar.zst); in-tree vendor/ holds only the
+  quinn-proto and glob-match source patches
+- Schedule 16 GiB workers (_constraints) and cap cargo jobs by
+  memory (%limit_build -m 2000); one lore-revision rustc peaks
+  past 5 GB RSS
+- Own the shell completion dirs at build time (BuildRequires:
+  bash-completion, fish, zsh)

@@ -1,0 +1,14 @@
+<package name="lore" project="openSUSE:Factory">
+  <title>Next-generation version control system for code and large binary assets</title>
+  <description>Lore is an open source version control system designed for unprecedented
+scalability of both data and teams. It is optimized for projects that
+combine code with large binary assets, including games and entertainment,
+and caters for the needs of developers and artists alike.
+
+Lore is pre-1.0 and under active development. Interfaces, on-disk formats,
+and APIs may change between releases.
+
+This package ships the `lore` command-line client. The revision server
+`loreserver` is in the lore-server subpackage.</description>
+  <url>https://github.com/EpicGames/lore</url>
+</package>
