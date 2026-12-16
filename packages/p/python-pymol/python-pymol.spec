@@ -30,7 +30,8 @@ Summary:        A Molecular Viewer
 License:        Python-2.0
 URL:            https://pymol.org/
 Source0:        https://github.com/schrodinger/pymol-open-source/archive/v%{version}/pymol-open-source-%{version}.tar.gz
-Patch0:         https://github.com/schrodinger/pymol-open-source/pull/404.patch#/reproducible.patch
+# From https://github.com/schrodinger/pymol-open-source/pull/404.patch
+Patch0:         reproducible.patch
 # PATCH-FIX-UPSTREAM gh#schrodinger/pymol-open-source#458
 Patch1:         support-new-biopython.patch
 # PATCH-FIX-UPSTREAM gh#schrodinger/pymol-open-source#526

@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:46:26 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Don't use URLs for Source|Patch from GitHub.
+
+-------------------------------------------------------------------
 Mon Dec 14 10:12:34 UTC 2026 - Friedrich Haubensak <hsk17@mail.de>
 
 - Add missing BuildRequires: for running tests
