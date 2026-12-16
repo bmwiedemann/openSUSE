@@ -33,4 +33,14 @@
 </comment>
     <requestid>1382004</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>fe4b823d2c5e4fa0bad029a5db193a56</srcmd5>
+    <version>1.10.0</version>
+    <time>1797435854</time>
+    <user>anag_factory</user>
+    <comment>Update python-llguidance to 1.10.0
+- Lark %int_ranges, %regex number types; GBNF/JSON-Schema fixes; token-mask fix
+- Registry re-vendored; License gains Zlib for newly linked foldhash 0.2.0</comment>
+    <requestid>1406361</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec 15 21:48:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.10.0:
+  * Add ordered, non-overlapping integer range selections to Lark
+    with %int_ranges
+  * Support bounded number/integer types and multipleOf in %regex;
+    parenthesize nested GBNF repetitions; fix GBNF Unicode escapes
+  * Fix JSON Schema number handling: shared-integer-part bounds,
+    short decimals at upper bounds, decimal zero at zero maximum,
+    integer decimals for length/count keywords, -0 in zero ranges
+  * Accept IPv4 tails in IPv6/uri formats; minProperties and
+    maxProperties errors now report the limit values
+  * Invalidate the token mask cache after rollback; fix
+    compute_bitmask at vocabulary boundaries; reduce lexer work
+    for large string enums
+  * Honor HF_HOME and HF_ENDPOINT for tokenizer downloads; drop
+    Python 3.10 (EOL); add free-threaded Python 3.15 wheels
+  * Move the C static/shared libraries to llguidance_c; Python
+    bindings unaffected
+- Re-generate registry.tar.zst via cargo_vendor: tokenizers 0.23.2,
+  referencing 0.65.0, regex 1.13.2 and other permissive bumps (pyo3
+  stays 0.29.3). License gains Zlib for newly linked foldhash 0.2.0
+
+-------------------------------------------------------------------
 Fri Oct  2 05:45:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.9.1:
