@@ -1,4 +1,37 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:50:57 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
+
+- Update to 35.0.6:
+  * Match application icons to the window class on Linux
+    (gh#nextcloud/desktop#11471)
+  * Give TrayAccountMenuQtTest a fixed 1920×1080 screen
+    (gh#nextcloud/desktop#11513)
+  * Interpret DateFieldBackend timestamps as UTC
+    (gh#nextcloud/desktop#11573)
+  * Build OpenVFS in the GCC job so its plugin and tests run
+    (gh#nextcloud/desktop#11575)
+  * Tolerate empty MIME types in file drop entries
+    (gh#nextcloud/desktop#11518)
+  * Remove debug log rules when debug logging is disabled
+    (gh#nextcloud/desktop#11578)
+  * Restore the discovery guard for virtual files
+    (gh#nextcloud/desktop#11581)
+  * Preserve Unicode in forwarded arguments
+    (gh#nextcloud/desktop#11636)
+  * Improve wizard layouts
+    (gh#nextcloud/desktop#11574)
+  * Ensure data migrations run after schema migrations
+    (gh#nextcloud/desktop#11651)
+  * Always install files over a legacy product
+    (gh#nextcloud/desktop#11684)
+  * Replace "blacklist" in user-visible messages
+    (gh#nextcloud/desktop#11688)
+  * Allow 3 seconds for ignored-file benchmarks
+    (gh#nextcloud/desktop#11685)
+  * Update to the latest craft commit
+    (gh#nextcloud/desktop#11698) 
+
+-------------------------------------------------------------------
 Tue Dec  1 13:09:39 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Add nextcloud-desktop-qt6.12-QFileInfo.patch: include QFileInfo in asyncimageresponse.cpp for Qt 6.12+ (gh#nextcloud/desktop#11456).
