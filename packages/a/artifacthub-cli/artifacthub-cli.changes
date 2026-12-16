@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Tue Dec 15 13:59:28 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.26.0:
+  * added: Options to set Helm index, chart archive and Git
+    repository size limits (chart)
+  * added: Option to set scanner max report size (chart)
+  * changed: Harden package views tracking
+  * changed: Limit size of content read from remote sources and
+    user-uploaded images
+  * changed: Limit resources used to process repositories and scan
+    images
+  * fixed: Remove external $refs from values schema to support Helm
+    v3.18.5+ (chart)
+  * fixed: Handle empty and null YAML/JSON inputs in tracker
+  * fixed: Repository modal dropping stored username in some kinds
+  * fixed: Transfer modal sending a deselected organization
+  * security: Require addOrganizationRepository permission when
+    transferring or claiming repositories into an organization
+  * security: Bind private repository credentials to their url and
+    remove them on ownership claims
+  * security: Only send private repository credentials to the
+    repository url origin
+  * security: Do not expose webhook secrets or Referer header on
+    cross-origin redirects
+
+-------------------------------------------------------------------
 Sat Dec 05 18:13:45 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.25.0:
