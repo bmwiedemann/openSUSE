@@ -1,4 +1,46 @@
 -------------------------------------------------------------------
+Tue Dec 15 14:58:40 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.127.0:
+  * Features
+    - feat(autodiscovery): support dependency cooldown for Docker
+      images (#11555)
+    - feat(aws): add aws/eksaddon resource (#11673)
+    - feat(aws): add aws/eksami resource (#11675)
+    - feat(gitea/pullrequest): request branch deletion on automerge
+      (#11676)
+    - fix(aws): default eksversion versionfilter kind to semver and
+      isolate client test (#11680)
+    - feat(aws): add aws/eksversion resource (#11663)
+    - feat(helmchart): support dependency cooldown (#11643)
+    - feat(cargo): support dependency cooldown (#11634)
+  * Bug Fixes
+    - fix(changelog): list every release after the current version
+      in pull request changelogs (#11682)
+    - fix(helm): select OCI chart versions from chart manifests
+      (#11670)
+    - fix(npm): skip source when every matching version is
+      deprecated (#11669)
+    - fix(autodiscovery/precommit): fix stale frozen comments after
+      digest bumps (#11678)
+    - fix(pep440): bound a pre-release in use at itself (#11667)
+    - fix(autodiscovery/npm): keep pnpm version ranges on update
+      (#11665)
+  * Maintenance
+    - deps(go): bump module golang.org/x/net to v0.64.0 (#11672)
+    - deps(golang): update Go to 1.27.5 (#11661)
+    - deps(updatecli/policies): bump all policies (#11658)
+    - deps(go): bump module gitea.dev/sdk to v1.5.2 (#11651)
+    - deps(go): bump module github.com/fluxcd/source-controller/api
+      to v1.10.2 (#11647)
+    - deps(go): bump module github.com/spf13/afero to v1.16.0
+      (#11640)
+    - deps(go): bump module github.com/fluxcd/helm-controller/api
+      to v1.7.2 (#11632)
+    - chore(ci): upgrade uv version (#11619)
+    - deps(go): bump module cuelang.org/go to v0.18.0 (#11607)
+
+-------------------------------------------------------------------
 Fri Dec 04 17:25:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.126.0:
