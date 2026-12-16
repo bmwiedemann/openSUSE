@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:13:39 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 2.2.6.1:
+  * indicom: fix as2rad, rad2as and calc_rel_magnitude (#2567)
+  * INDI Alpaca Server: return an object from
+    management/v1/description (#2568); serve focusers and every
+    supported interface of a device
+  * NexDome Beaver: probe tmc2660 motor power only on the Beaver
+    rotator (#2570)
+  * Avalon UPAS: read GRBL replies to the end, handle feed hold and
+    alarm (#2546)
+  * drivers.xml: sync versions of Avalon UPAS, Pegasus FalconV2 and
+    FocusCube3 with the drivers (#2572)
+  * Re-add option to use the system GoogleTest (#2574)
+  * AstroTrac, PMC8: fix the Release build with gcc 13 (#2571)
+  * Wheelly: rate-limit unsolicited events in the log, report each
+    verdict with its own error (#2569)
+  * Esatto, Esatto Arco: calibrate an LP away from its sensor with
+    "exec" (#2560)
+
+-------------------------------------------------------------------
 Thu Dec  3 19:37:31 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to 2.2.6

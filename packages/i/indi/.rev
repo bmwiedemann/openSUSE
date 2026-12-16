@@ -440,4 +440,12 @@
   * https://github.com/indilib/indi/releases/tag/v2.2.6</comment>
     <requestid>1402855</requestid>
   </revision>
+  <revision rev="29" vrev="1">
+    <srcmd5>63d1d0a51ba1a17e7c0075f89d00abd3</srcmd5>
+    <version>2.2.6.1</version>
+    <time>1797435807</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1406342</requestid>
+  </revision>
 </revisionlist>
