@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-langgraph-sdk
-Version:        0.4.15
+Version:        0.4.16
 Release:        0
 Summary:        SDK for interacting with the LangGraph API
 License:        MIT
@@ -31,14 +31,14 @@ BuildRequires:  python-rpm-macros
 Requires:       python-httpx >= 0.25.2
 Requires:       python-langchain-core >= 1.4.0
 Requires:       python-langchain-protocol >= 0.0.15
-Requires:       python-orjson >= 3.11.5
+Requires:       python-meteorjson >= 3.13.0
 Requires:       python-websockets >= 14
 BuildArch:      noarch
 # SECTION test requirements
 BuildRequires:  %{python_module httpx >= 0.25.2}
 BuildRequires:  %{python_module langchain-core >= 1.4.0}
 BuildRequires:  %{python_module langchain-protocol >= 0.0.15}
-BuildRequires:  %{python_module orjson >= 3.11.5}
+BuildRequires:  %{python_module meteorjson >= 3.13.0}
 BuildRequires:  %{python_module pydantic >= 2}
 BuildRequires:  %{python_module pytest-asyncio}
 BuildRequires:  %{python_module pytest}

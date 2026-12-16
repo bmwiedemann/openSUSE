@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 12 07:00:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.4.16:
+  * Replace orjson with meteorjson >= 3.13.0 for JSON
+    handling (drop-in fork, same orjson-compatible API)
+
+-------------------------------------------------------------------
 Thu Dec 10 02:33:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.4.15:

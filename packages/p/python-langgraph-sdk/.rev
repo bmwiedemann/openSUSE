@@ -131,4 +131,12 @@ Built and checked locally on aarch64: 510 tests pass, rpmlint 0 errors,
     <comment>Update python-langgraph-sdk to 0.4.15: require Python 3.11+, typed gap stream events, named-channel progress events.</comment>
     <requestid>1404542</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>f55ff98f23d6c1a4ce1ab2b2491856cd</srcmd5>
+    <version>0.4.16</version>
+    <time>1797435904</time>
+    <user>anag_factory</user>
+    <comment>Update python-langgraph-sdk to 0.4.16: replace orjson with meteorjson &gt;= 3.13.0.</comment>
+    <requestid>1406416</requestid>
+  </revision>
 </revisionlist>
