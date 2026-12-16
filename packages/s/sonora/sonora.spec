@@ -15,7 +15,7 @@
 
 %global appid io.github.nolight132.sonora
 Name:           sonora
-Version:        0.53.0
+Version:        0.54.0
 Release:        0
 Summary:        Native music streaming client
 # Legal-Review-Notice: the tag covers the linked closure, not just the workspace:
@@ -40,7 +40,6 @@ BuildRequires:  fish
 BuildRequires:  gcc-c++
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  memory-constraints
-BuildRequires:  mold
 BuildRequires:  pkgconfig
 BuildRequires:  zsh
 BuildRequires:  pkgconfig(alsa)

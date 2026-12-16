@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Tue Dec 15 21:46:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.54.0:
+  * New SoundCloud provider (likes, follows, playlists, label
+    playback); YouTube Music channel switching, Deezer stream
+    bitrate reporting.
+  * Word-synced lyrics from Unison; Apple singles and
+    complex-script lyric fixes.
+  * Faster library: read playlists open in under 0.5 s, hover
+    previews, about half the scrolling/lyrics CPU cost.
+  * Settings keep only changed keys in a commented settings.toml
+    (breaking: tables and Nix key names renamed); new keyboard
+    shortcuts and centered title-bar search.
+  * Local files keep mtime on tag edits and sort by full date;
+    queue/Soloist fixes, toast for unstreamable songs.
+  * Translations: Traditional Chinese, Persian, Indonesian at
+    100%, plus Korean, Spanish and Turkish updates.
+  * Build with the toolchain default linker, dropping
+    BuildRequires: mold (vendored tree drops mold rustflags).
+  * Many more UI and playback fixes; see upstream notes.
+
+-------------------------------------------------------------------
 Sun Dec 13 15:28:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Split the build-time generated shell completions out of the
