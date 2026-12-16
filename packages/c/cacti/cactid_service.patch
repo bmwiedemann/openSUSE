@@ -7,7 +7,7 @@
 -User=apache
 -Group=apache
 -EnvironmentFile=/etc/sysconfig/cactid
--ExecStart=/var/www/html/cacti/cactid.php
+-ExecStart=/usr/bin/php /var/www/html/cacti/cactid.php
 +User=__APACHEUSER__
 +Group=__APACHEGROUP__
 +ExecStart=__CACTIDIR__/cactid.php

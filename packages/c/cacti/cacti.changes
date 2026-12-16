@@ -1,4 +1,187 @@
 -------------------------------------------------------------------
+Tue Dec 15 15:09:40 UTC 2026 - Joel Baltazor <obs@mtlfab.com>
+
+- Update path in cactid_service.patch
+- Update to version 1.2.31+git1862.369dd97f:
+  * fix(ui): [1.2.x] keep a collapsed SNMP section fully hidden on the Device form (#9827) (#9832)
+  * Update translation files
+  * fix(data-query): [1.2.x] derive index_order when the XML file is read (#9805)
+  * fix: fix issues found in a fifth 1.2.x sweep (upgrade, remote collectors, plugins, request handling) (#9790)
+  * test: [1.2.x] repair unit tests that no CI job runs (#9801)
+  * fix(aggregate): [1.2.x] load the aggregate library when a member graph is removed (#9799)
+  * fix(ui): [1.2.x] attach jQuery UI tooltips to the body and size them to their text (#9795)
+  * fix(ui): [1.2.x] change items only under the template or object they belong to (#9792)
+  * fix(ui): fix issues found in a fourth 1.2.x sweep (#9773)
+  * fix(spikekill): [1.2.x] purge only the files that Spike Kill made (#9776)
+  * fix(poller): [1.2.x] keep a sync request when the sync of a data collector fails (#9777)
+  * hardening(graphs): [1.2.x] keep the values in graph text as plain text (#9752)
+  * fix(cli): [1.2.x] update data sources without an output type in reorder_data_query.php (#9770)
+  * fix(cli): [1.2.x] keep healthy graphs on their own data source in repair_graphs.php (#9762)
+  * fix(data-query): [1.2.x] keep the index of each data source when values differ only in case (#9766)
+  * fix(cli): [1.2.x] do not remove healthy graphs in remove_broken_graphs.php (#9755)
+  * fix(core): [1.2.x] keep only a view mode in graph view return addresses (#9753)
+  * fix(boost): [1.2.x] use the shared PID guard and repair tests after recent merges (#9749)
+  * fix(graphs): [1.2.x] name trees and sites in the tree view as its navigation lists them (#9746)
+  * fix(dsstats): [1.2.x] end RRDtool itself after a timeout (#9745)
+  * fix(data-query): [1.2.x] keep the sort field of a device without index_order (#9744)
+  * fix(spikekill): [1.2.x] keep the backup that removespikes.php --backup asks for (#9671)
+  * fix(auth): [1.2.x] align sign-in, LDAP group and list permission checks (#9743)
+  * test(import): [1.2.x] load the nested hash check in the selective import test (#9733)
+  * fix(reports): [1.2.x] keep the saved branch of a report item and follow the rules of the tree view (#9711)
+  * hardening: [1.2.x] check Data Input command templates in their final form (#9648)
+  * fix(cli): [1.2.x] find devices without a template when add_device.php checks for existing devices (#9608)
+  * fix(snmp): [1.2.x] report a fixed reason when an SNMPv3 session cannot be configured (#9708)
+  * fix(poller): [1.2.x] correct hourly statistics, on-demand Boost updates and collector recovery (#9697)
+  * fix(devices): [1.2.x] apply the SNMPv3 pass phrase length checks to bulk Change Device Settings (#9691)
+  * fix(snmp): [1.2.x] correct IPv6 and transport targets and data query value rewriting (#9699)
+  * test(security): [1.2.x] follow the shared CSV row writer in the export tests (#9712)
+  * fix(poller): [1.2.x] make replication to data collectors complete and remove stale poller items (#9698)
+  * fix(theme): [1.2.x] correct Midwinter help links and preformatted text, remove an unused mail helper (#9696)
+  * fix(ui): [1.2.x] handle invalid graph filter, graph item and policy page values (#9695)
+  * fix(core): [1.2.x] leave a usable settings cache after a write and correct several helpers (#9694)
+  * fix(graphs): [1.2.x] correct bandwidth totals, percentiles and RRDcheck reads (#9693)
+  * fix(snmp): [1.2.x] keep SNMP credentials out of logged warnings (#9685)
+  * fix(graphs): [1.2.x] parse tree node ids strictly before the permission check (#9681)
+  * hardening(core): [1.2.x] handle user settings, poller interval and stored messages consistently (#9690)
+  * fix(installer): [1.2.x] repair the next step of the confirm page (#9684)
+  * hardening: [1.2.x] check RRD cleaner files when listing and removing them (#9677)
+  * test(layout): [1.2.x] keep the last repeated action when building a POST (#9672)
+  * fix(auth): [1.2.x] exclude the primary admin, guest and template accounts from inactive-account expiry (#9662)
+  * hardening(http): [1.2.x] let cacti_http() refuse private destinations and ignore proxy environment variables (#9659)
+  * hardening(rrd): [1.2.x] harden graph text, RRDfile handling and graph edge cases (#9650)
+  * test(rrd): [1.2.x] sign the display fixture in past the forced password change (#9706)
+  * hardening: [1.2.x] user copy, session, password change and Data Collector password handling (#9643)
+  * fix(import): [1.2.x] read valid templates and refuse damaged ones (#9654)
+  * hardening: [1.2.x] redirect, password rule, aggregate legend and client address checks (#9674)
+  * fix(js): [1.2.x] ship the pinned jQuery and DOMPurify and check bundled files in CI (#9661)
+  * fix(snmp): [1.2.x] return U quietly from cacti_snmp_get() for absent objects, fixing MikroTik template log noise (#9623)
+  * fix(auth): [1.2.x] keep a pending forced password change in effect for restored sessions (#9651)
+  * fix(ui): fix issues found in a third, deeper 1.2.x sweep (#9656)
+  * fix(themes): [1.2.x] sixteen Sunrise series colours and a shared pill mix token (#9645)
+  * fix(cards): [1.2.x] sixteen series colours, one Emerald/Sunrise palette clear of the severity colours (#9632)
+  * fix(themes): [1.2.x] make card dashboards readable on Sunrise (#9635)
+  * fix(ui): fix issues found in a second, deeper 1.2.x UI sweep (#9619)
+  * repackage first part (#9591)
+  * fix(ui): fix issues found in a full 1.2.x UI sweep (#9602)
+  * fix(security): [1.2.x] redirect a refreshed GET of a POST-only action to the bare script instead of a blank error page (#9579)
+  * feat(selinux): add a policy module for RHEL 10 family systems (#9601)
+  * fix(security): [1.2.x] never replay a POST-only action as a GET that ends on a blank page (#9598)
+  * fix(layout): [1.2.x] bind the window resize handler once (#9596)
+  * fix(rrd): [1.2.x] preserve every archive row when adding a data source (#9570)
+  * Feat/linklight theme 1.2.x (#9573)
+  * fix(auth): [1.2.x] return from Change Password to the saved return page (#9547)
+  * hardening(headers): [1.2.x] secure cookies and HSTS behind trusted TLS proxies, keep CSP enforced in report mode (#9394)
+  * fix(themes): [1.2.x] colour Matching Objects and the report preview through the theme (#9597)
+  * fix(data-queries): [1.2.x] remove the suggested values when a data query is deleted (#9595)
+  * harden: [1.2.x] bind the data source reapply filter and escape untrusted output (#9374)
+  * fix(templates): preserve PHP and speed outputs on device imports (#9594)
+  * fix(graphs): [1.2.x] take the graph list date range from the server epoch (#9425)
+  * fix(automation): [1.2.x] do not start a network that has no start time (#9386) (#9529)
+  * deps(deps-dev): bump the npm-e2e-1-2-x group across 1 directory with 2 updates (#9516)
+  * chore(governance): [1.2.x] add CODEOWNERS for review routing (#9543)
+  * deps(deps): bump the docker-1-2-x group across 2 directories with 1 update (#9535)
+  * deps(deps): bump mariadb from 10.11 to 10.11 in /tests/e2e (#9517)
+  * deps(deps): bump mariadb from 10.11 to 10.11 in /tests/e2e/discovery (#9518)
+  * deps(deps): bump mariadb from 10.11 to 10.11 in /tests/e2e/docker (#9519)
+  * fix(rrd): [1.2.x] restore RRDfile ownership without following a symbolic link (#9513)
+  * feature: optionally add Data Sources missing from an RRDfile with rrdtool tune (1.2.x) (#9506)
+  * feature: [1.2.x] add the Emerald theme, styled after www.cacti.net (#9505)
+  * feat(scripts): MikroTik Wireless APs, Storage and Health Sensors data queries; fail the data source test on U from data query scripts (1.2.x) (#9499)
+  * ci: [1.2.x] pin workflow dependencies and drop persisted credentials (#9488)
+  * build: pin the e2e base and service images by digest (#9495)
+  * fix(rrd): indent TICK legends before RRDtool 1.10; add ss_upsd.php functions for new apcupsd graphs (1.2.x) (#9486)
+  * ci(deps): bump shivammathur/setup-php (#9478)
+  * ci(deps): bump shivammathur/setup-php (#9477)
+  * ci(deps): bump actions/setup-node (#9476)
+  * Fixes #9419: count User Group Grant Access view rights at sign-in (#9438)
+  * fix(auth): [1.2.x] take the device shortcut only under Permissive and Device Based graph permissions (#9461)
+  * feature: [1.2.x] list and manage ReportIt reports on the Reports page (#9465)
+  * issue: [1.2.x] align the RRDtool Proxy client with rrdproxy 1.2.32 (#9463)
+  * security: [1.2.x] count Device exceptions in get_simple_device_perms() (#9454) (#9455)
+  * issue: [1.2.x] center the Device Status column in the Automation rule tables (#9451)
+  * issue: [1.2.x] log the combined Stream status for up/down-only Devices (#9449)
+  * issue: [1.2.x] show collector and discovery statuses as theme pills (#9435)
+  * feature: [1.2.x] combine a polled Device's availability with its Stream data (#9433)
+  * Fixes #9380: drop the redundant data_input_field_id index (#9411)
+  * Fixes #9260: keep empty, '0' and '1' column values distinct in the schema audit (#9426)
+  * fix(auth): [1.2.x] apply the next User Group's setting when the first is invalid (#9429)
+  * hardening(pollers): [1.2.x] bind the collector duplicate check and validate IPv6 zone indexes (#9392)
+  * fix(auth): [1.2.x] keep the user's horizontal scroll setting for User Group members (#9424)
+  * feature(auth): [1.2.x] apply User Group User Settings to members who may not keep custom settings (#9416)
+  * fix(auth): [1.2.x] ignore disabled user groups for Login Options and correct the Restrictive help text (#9413)
+  * docs(agents): move agent instructions to AGENTS.md and merge CLAUDE.md (1.2.x) (#9405)
+  * Fixes #9381: exit non-zero when the database is unreachable (#9406)
+  * docs: note that %% in formatted translated strings needs Cacti 1.2.32 or later (#9400)
+  * Fixes #9387: guard parse_ini_file() when no php.ini is loaded (#9402)
+  * deps(deps): Bump dompurify from 3.5.0 to 3.5.1 in the npm-1-2-x group (#9397)
+  * deps(deps-dev): Bump the npm-e2e-1-2-x group (#9398)
+  * fix(poller): [1.2.x] accept realtime RRD updates sent through a write-only pipe (#9365)
+  * feature: [1.2.x] support Stream devices and data sources without poller items (#9351)
+  * fix(i18n): [1.2.x] use %% instead of %%% in the spike-removal Variance text (#9354)
+  * fix(poller): end only the timed-out tasks still running as their registered process (#9315)
+  * fix(core): [1.2.x] network bulk actions, locked sign-in, report redirects, device delete and export output (#9274)
+  * fix(poller): backport resource cache retry to 1.2.x (#9254)
+  * fix(ldap): [1.2.x] pass one URI to ldap_connect() and harden LDAP connection handling (#9289)
+  * fix(security): [1.2.x] harden CSV formula protection, RFC 4180 quoting, and str_getcsv() parsing (#9294)
+  * docs: [1.2.x] record the DOMPurify 3.5.0 and select2 4.2.0 updates from #9068 (#9264)
+  * hardening: [1.2.x] cast request ids printed by page scripts (#9204)
+  * fix(ui): [1.2.x] keep POST action results in the running page and post the Data Template New link (#9202)
+  * hardening: [1.2.x] backport output-encoding fixes from develop (#9194)
+  * fix(poller): [1.2.x] preserve collector permissions when a source read fails (#9189)
+  * Fix scrolling and sizing of long bulk action status messages on 1.2.x (#9177)
+  * refactor: [1.2.x] bind values in non-prepared core queries (#9162)
+  * fix(poller): [1.2.x] keep the collector's table when a replication read fails (#9333)
+  * fix(mail): [1.2.x] attach image data on PHP 8.6 instead of checking it as a path (#9336) (#9338)
+  * fix(auth): [1.2.x] fix the user, group, domain, profile and password-change pages (#9345)
+  * fix(ipv6): [1.2.x] reach IPv6 DNS and RRDtool proxy servers and trim proxy header entries (#9348)
+  * feature: [1.2.x] add ten card widget helpers and make the Card API PHP helpers identical across branches (#9322)
+  * fix: [1.2.x] backport lm-sensors, utf8mb4, CLI flag, control character and push_out_host fixes (#9192)
+  * test(security): [1.2.x] refresh the sink inventory baseline (#9159)
+  * fix(poller): [1.2.x] let only one process register a task (#9156)
+  * feature: [1.2.x] add plugin request, realm and process helpers (#9154)
+  * fix(auth): [1.2.x] process a login that arrives without the session cookie (#9150) (#9152)
+  * feature(auth): [1.2.x] optional Single Logout (SLO) redirect for Web Basic Authentication (#9096)
+  * fix(html_form): [1.2.x] draw a stored zero in text, path and font fields (#8952) (#9147)
+  * CI: Ignore package plugin reserved realm warning in check_all_pages.sh (#9143)
+  * feat(database): [1.2.x] add plugin database and settings helpers (#9110)
+  * feature(ui): [1.2.x] add a Data Type column and filter to Data Sources (#9098)
+  * docs: align 1.2.x prerequisites and manual links with the branch (#9134)
+  * fix: [1.2.x] backport msgcheck changed-entry checks (#9136) and stop sql_save() reading enum columns as numeric (#9137)
+  * fix(security): [1.2.x] print cacti_log output only under the CLI and escape the graph title font size (#9130)
+  * fix(tree): [1.2.x] keep an unpublished tree out of the content pane (#9104)
+  * harden(db): disable stacked SQL statements on the MySQL PDO connection (#9107)
+  * feature: [1.2.x] add card_sparkline() trend widget to the Card API (#9095)
+  * fix(settings): [1.2.x] do not save a file path setting that fails is_valid_pathname() (#9085)
+  * fix(data-query): [1.2.x] acknowledge reindex commands for SNMP queries with empty index tables (#9089)
+  * fix(rrd): [1.2.x] default a blank TICK fraction to 0.1 instead of 0 (#9082)
+  * fix(plugins): [1.2.x] log a plugin realm collision once and clean the stored row (#9091)
+  * fix(tree): [1.2.x] cast tree move leaf ids before the typed renumber helpers (#9077)
+  * fix(plugins): [1.2.x] skip only reserved file names when registering a plugin realm (#9079)
+  * fix(database): [1.2.x] forget a closed connection's details (#9081)
+  * fix(core): [1.2.x] port tree, device, graph, template, and aggregate fixes from #9018 (#9073)
+  * hardening: [1.2.x] port #9017 auth, graph source, realtime, reports, tree and plugin access checks (#9075)
+  * fix(cards): [1.2.x] keep the dragged card in drop row detection (#9072)
+  * fix(sort): [1.2.x] keep the sortable column list independent of the request and fall back to the default sort (#8927)
+  * fix(poller): [1.2.x] stop pushing poller_item to main every cycle and keep remote rrd_next_step on replication (#8965)
+  * fix: [1.2.x] keep the group graph permission query valid and show data source debug results correctly (#8942)
+  * fix: [1.2.x] repair dropped declarations, unreadable colors and stale cache keys in the theme stylesheets (#8938)
+  * fix(cards): [1.2.x] keep card widgets finite, defer refresh during resize, fix drop targeting and add-control binding (#8928)
+  * Fix/remove device exact match 1.2.31 (#9010)
+  * hardening: [1.2.x] tighten access checks, input validation, path containment, and output encoding across core subsystems (#8996)
+  * hardening: [1.2.x] tighten Package import and device export, and repair template import and export defects (#8947)
+  * refactor(settings): [1.2.x] declare explicit value_type schemas on user textbox settings (#9023)
+  * test(auth): verify profile logout across session stores on 1.2.x (#9035)
+  * build(deps): remediate 1.2.x npm advisories (#9068)
+  * hardening: [1.2.x] accept only six-digit color values, escape them on output and enforce read-only and in-use rules (#8946)
+  * fix(automation,reports): [1.2.x] port #9021 hardening and restore automation regex matching (#9062)
+  * fix(tests): [1.2.x] guard PHP 8.5 deprecations in installer test helpers (#9065)
+
+-------------------------------------------------------------------
+Fri Dec  4 17:46:09 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- spec file cleanups
+
+-------------------------------------------------------------------
 Tue Dec  1 14:33:26 UTC 2026 - Joel Baltazor <obs@mtlfab.com>
 
 - Update to version 1.2.31+git971.2ccd07ba:
@@ -751,7 +934,7 @@ Wed Mar 19 18:21:32 UTC 2025 - Joel Baltazor <obs@mtlfab.com>
 
 - to fix openSUSE:Factory/cacti package acceptance
  - Oct 9 2024 Changelog did not describe cactid_service.patch
- - Feb 11 2025 Changelog mispelled cacti-config-dist.patch 
+ - Feb 11 2025 Changelog mispelled cacti-config-dist.patch
  - Removed obsolete cacti-cron.timer cacti-cron.service cacti-config.patch
 
 -------------------------------------------------------------------
@@ -848,7 +1031,7 @@ Wed Oct  9 16:08:11 UTC 2024 - Joel Baltazor <obs@mtlfab.com>
 -------------------------------------------------------------------
 Fri Sep 13 21:10:01 UTC 2024 - Joel Baltazor <obs@mtlfab.com>
 
-- attempt to set permissions on several sub folders 
+- attempt to set permissions on several sub folders
   to fix https://build.opensuse.org/package/show/openSUSE:Factory/cacti#comment-1466121
 
 -------------------------------------------------------------------
@@ -1069,7 +1252,7 @@ Mon Feb 27 22:47:51 UTC 2023 - Andreas Stieger <andreas.stieger@gmx.de>
   * Fix multiple issues editing settings
   * timeout fixes for Basic Auth
   * multiple data poller bug fixes
-  
+
 -------------------------------------------------------------------
 Mon Jan  2 17:48:32 UTC 2023 - Andreas Stieger <andreas.stieger@gmx.de>
 
@@ -1435,8 +1618,8 @@ Mon May 11 12:23:32 UTC 2020 - Lars Vogdt <lars@linux-schulserver.de>
 - avoid potential root escalation on systems with fs.protected_hardlinks=0
   (boo#1154087): handle directory permissions in file section instead
   of using chown during post installation
-- rewrote apache configuration to get rid of .htaccess files and 
-  explicitely disable directory permissions per default 
+- rewrote apache configuration to get rid of .htaccess files and
+  explicitely disable directory permissions per default
   (only allow a limited, well-known set of directories)
 
 -------------------------------------------------------------------
@@ -1705,7 +1888,7 @@ Tue Jul 16 06:39:13 UTC 2019 - David Liedke <liedke@rz.uni-mannheim.de>
  -feature#2754: Allow Devices, Graphs and Data Sources to be searched by ID
  -feature#2765: When editing a tree, allow cascading selection of available graphics
  -feature#2805: Merged plugins are not always upgraded correctly
- -feature#2823: Enhance the splice_rrd.php to be able to merge RRDfiles of differing step 
+ -feature#2823: Enhance the splice_rrd.php to be able to merge RRDfiles of differing step
 
 -------------------------------------------------------------------
 Thu Jun 13 05:55:08 UTC 2019 - David Liedke <liedke@rz.uni-mannheim.de>
@@ -1888,7 +2071,7 @@ Sun Mar 31 10:24:11 UTC 2019 - David Liedke <liedke@rz.uni-mannheim.de>
 -------------------------------------------------------------------
 Thu Feb 28 08:27:39 UTC 2019 - David Liedke <liedke@rz.uni-mannheim.de>
 
--Add cacti-ss_fping.patch 
+-Add cacti-ss_fping.patch
 
 -------------------------------------------------------------------
 Mon Feb 25 07:04:25 UTC 2019 - David Liedke <liedke@rz.uni-mannheim.de>
@@ -1920,11 +2103,11 @@ Mon Feb 25 07:04:25 UTC 2019 - David Liedke <liedke@rz.uni-mannheim.de>
  -issue#2365: When editing Aggregate Graphs, orphaned items were not always removed
  -issue#2372: Data Query reindexing leads gaps in Graphs
  -issue#2376: Manually adding a device discovered by Automation causes errors to be logged
- -issue#2380: Devices may experience constant reindexing 
+ -issue#2380: Devices may experience constant reindexing
  -issue#2384: When authentication method is set to None, change to Builtin as
               None has been removed
  -issue#2393: When reindexing a device, Graph Automation creates duplicate graphs every time
- -issue#2416: SELinux wants APPEND not WRITE permission for Fedora/EPEL (RHEL, Centos) 
+ -issue#2416: SELinux wants APPEND not WRITE permission for Fedora/EPEL (RHEL, Centos)
  -issue#2419: Host state time was not correctly calculated
  -issue#2426: Reinstate missing plugin hooks for 'custom_logout_message' and 'custom_denied'
  -issue#2431: Default value for 'Mail Method' (settings_how) is incorrect resulting in errors
@@ -1944,7 +2127,7 @@ Mon Jan 21 07:02:45 UTC 2019 - liedke@rz.uni-mannheim.de
  -issue#2270: Realtime Graphs consuming too much memory
  -issue#2272: Site Tree Branches not showing Graphs
  -issue#2273: Error when saving changes to Data Collectors
- -issue#2279: SQL Errors in add_graphs.php 
+ -issue#2279: SQL Errors in add_graphs.php
  -issue#2280: SQL Errors in snmpagent cache table inserts
  -issue#2281: Database audit cli giving incorrect results
  -issue#2285: Allow HRULEs for bandwith and ptile
@@ -2178,14 +2361,14 @@ Thu Jan  3 06:57:01 UTC 2019 - liedke@rz.uni-mannheim.de
   CVE-2018-20726 boo#1122242
  -security#2214: Stored XSS in "Vertical Label" field - Graph
   CVE-2018-20725 boo#1122243
- -security#2215: Stored XSS in "Name" field - Color 
+ -security#2215: Stored XSS in "Name" field - Color
   CVE-2018-20723 boo#1122245
 
 -------------------------------------------------------------------
 Fri Jul 13 16:46:15 UTC 2018 - uhaider.msee15seecs@seecs.edu.pk
 
 -Fixed missing packages php-json, php-ctype, and php-gd in cacti.spec. bsc#1101024
--Fixed Apache2.4 and Apache2.2 runtime configuration issue. bsc#1101139 
+-Fixed Apache2.4 and Apache2.2 runtime configuration issue. bsc#1101139
 
 -------------------------------------------------------------------
 Mon Apr 16 05:49:07 UTC 2018 - liedke@rz.uni-mannheim.de
@@ -2235,8 +2418,8 @@ Mon Mar 26 06:05:08 UTC 2018 - liedke@rz.uni-mannheim.de
  -feature#1489: Add ability to use parts of OID as value via regex
  -feature: Updated Chinese Simplified translations
  -feature: Updated Dutch translations
- -feature: JavaScript library Chart.js updated 2.7.2 
- -feature: Allow snmp formatting functions to detect UTF-8 output 
+ -feature: JavaScript library Chart.js updated 2.7.2
+ -feature: Allow snmp formatting functions to detect UTF-8 output
 
 -------------------------------------------------------------------
 Mon Feb 26 08:04:40 UTC 2018 - liedke@rz.uni-mannheim.de
@@ -2411,7 +2594,7 @@ Wed Jan 17 06:41:20 UTC 2018 - liedke@rz.uni-mannheim.de
   -feature: Add a page refresh dropdown to the Automation Networks
   -feature: Enhanced SNMP v3 input forms
   -feature: Allow Trees to be rearranged using Drag and Drop
-  -feature: Trap GUI callback errors and present error message  
+  -feature: Trap GUI callback errors and present error message
 
 -------------------------------------------------------------------
 Thu Jan  4 07:27:14 UTC 2018 - liedke@rz.uni-mannheim.de
@@ -2474,7 +2657,7 @@ Wed Dec 27 11:26:18 UTC 2017 - liedke@rz.uni-mannheim.de
   -issue: Resolve issues with cacti_version_compare() processing
   -issue: Zoom context menu stays open after zoom out actions
   -issue: Paginator object was not always translated
- 
+
 -------------------------------------------------------------------
 Mon Nov 20 07:19:44 UTC 2017 - liedke@rz.uni-mannheim.de
 
@@ -2521,7 +2704,7 @@ Mon Nov 20 07:19:44 UTC 2017 - liedke@rz.uni-mannheim.de
   -feature: Database update adding additional indexes for increased
             performance
   -feature: Updated PHPMailer to version 5.2.26
-  -feature: Updated phpseclib to version 2.0.7 
+  -feature: Updated phpseclib to version 2.0.7
 
 -------------------------------------------------------------------
 Mon Oct 23 05:40:09 UTC 2017 - liedke@rz.uni-mannheim.de
@@ -2557,7 +2740,7 @@ Mon Oct 16 05:48:41 UTC 2017 - liedke@rz.uni-mannheim.de
   -feature: Schema changes; Examined queries without key usage and
             added/changed some keys
   -feature: Some small improvements
- 
+
 - Build version 1.1.25
   -issue#966: Email still using SMTP security even though set to none
   -issue#995: Redirecting exec_background() to dev null breaks some
@@ -2601,7 +2784,7 @@ Tue Sep 12 11:10:17 UTC 2017 - liedke@rz.uni-mannheim.de
   issue: When creating a data source, the data source profile does
          not default to the system default
   feature: Enhance table filters to support new Cycle plugin
-  feature: Updated Dutch Translations 
+  feature: Updated Dutch Translations
 
 -------------------------------------------------------------------
 Tue Sep  5 06:08:22 UTC 2017 - liedke@rz.uni-mannheim.de
@@ -2659,7 +2842,7 @@ Mon Aug 21 17:46:28 UTC 2017 - liedke@rz.uni-mannheim.de
   issue: Resolve JavaScript errors on Permission Denied pages
   issue: Graphs tab would appear in non-classic even if you did not
          have permissions
-  feature: Updated dutch translations 
+  feature: Updated dutch translations
 
 -------------------------------------------------------------------
 Tue Aug 15 06:58:35 UTC 2017 - liedke@rz.uni-mannheim.de
@@ -2687,7 +2870,7 @@ Tue Aug 15 06:58:35 UTC 2017 - liedke@rz.uni-mannheim.de
          Provide more control over log functions
   issue: Purge log file always purged the cacti.log, not the selected
          log
-  issue: Unable to view graphs for errored data sources from Cacti log 
+  issue: Unable to view graphs for errored data sources from Cacti log
 
 -------------------------------------------------------------------
 Tue Aug  1 05:59:49 UTC 2017 - liedke@rz.uni-mannheim.de
@@ -2706,7 +2889,7 @@ Tue Aug  1 05:59:49 UTC 2017 - liedke@rz.uni-mannheim.de
   issue#879: SQL Error when adding a report item to a report
   issue#880: Device drop down is limited to 20 devices and lacks
              a scroll bar
-  issue#885: Graph generated with no device and no graph template 
+  issue#885: Graph generated with no device and no graph template
              forgets device definitions
   issue#886: Unable to export templates other than Device templates
   issue: Address additional corner cases around get_order_string usage
@@ -2715,14 +2898,14 @@ Tue Aug  1 05:59:49 UTC 2017 - liedke@rz.uni-mannheim.de
   issue: Fix Sunrise theme to properly theme multiselect widgets
   issue: Increase height of multiselects so that more options are
          visible
-  issue: When a graph is locked, anchor tags are still functional 
+  issue: When a graph is locked, anchor tags are still functional
 
 -------------------------------------------------------------------
 Mon Jul 24 19:39:30 UTC 2017 - liedke@rz.uni-mannheim.de
 
 - Build version 1.1.15
   -issue: PHP Fatal Exception on upgrade from 1.1.11 or earlier
-  -feature: Added test to detect install upgrade code problems 
+  -feature: Added test to detect install upgrade code problems
 
 -------------------------------------------------------------------
 Mon Jul 24 09:52:54 UTC 2017 - liedke@rz.uni-mannheim.de
@@ -2774,7 +2957,7 @@ Fri Jul 14 06:01:34 UTC 2017 - liedke@rz.uni-mannheim.de
   issue: Realtime cache cleanup now only removes rrd and png
   issue: When redirected from reports, you can receive a
          validation error
-  feature: updated Dutch language 
+  feature: updated Dutch language
 
 -------------------------------------------------------------------
 Wed Jul  5 07:00:40 UTC 2017 - liedke@rz.uni-mannheim.de
@@ -2841,7 +3024,7 @@ Mon Jun 12 05:55:07 UTC 2017 - liedke@rz.uni-mannheim.de
   -issue#803: Issues with utf8mb4 introduced via optimization
   -issue: If the device is down and snmp_sysUpTimeInstance is 0, time
           in state can be wrong
-  -feature: Updated Dutch translations 
+  -feature: Updated Dutch translations
 
 -------------------------------------------------------------------
 Mon Jun  5 07:03:31 UTC 2017 - liedke@rz.uni-mannheim.de
@@ -2885,13 +3068,13 @@ Mon Jun  5 07:03:31 UTC 2017 - liedke@rz.uni-mannheim.de
   * feature: Implement Site timezones as autocomplete for performance
   * feature: For themes other than classic, make color id selection autocomplete
   * feature: CLOG timestamp is now formatted as defined in settings
-  * feature: CLOG can show loginformation from rotated logfiles 
+  * feature: CLOG can show loginformation from rotated logfiles
 
 -------------------------------------------------------------------
 Mon May 22 05:40:40 UTC 2017 - liedke@rz.uni-mannheim.de
 
 - Build version 1.1.7
-  * issue#470: Enhance Cacti's SNMP function and Data Query XML, add 
+  * issue#470: Enhance Cacti's SNMP function and Data Query XML, add
                <output_format>hex|string|guess</output_format>
   * issue#653: Devices with empty sysNames are not added to discovered
                devices
@@ -3019,7 +3202,7 @@ Mon Apr 24 05:39:18 UTC 2017 - liedke@rz.uni-mannheim.de
   * issue: Fix JavaScript errors when managing Aggregate Graphs
   * feature: Reorganize defaults to place more on device defaults page
   * feature: Update jQuery tableDnD to version 0.9
-  * feature: More tolerant of empty PHP_SELF found with some web servers 
+  * feature: More tolerant of empty PHP_SELF found with some web servers
 
 -------------------------------------------------------------------
 Sun Apr 16 07:14:57 UTC 2017 - liedke@rz.uni-mannheim.de
@@ -3211,7 +3394,7 @@ Mon Mar 13 07:21:00 UTC 2017 - liedke@rz.uni-mannheim.de
 -------------------------------------------------------------------
 Tue Feb 28 15:20:18 UTC 2017 - joop.boonen@opensuse.org
 
-- Only allow to use the same spine version as the cacti version 
+- Only allow to use the same spine version as the cacti version
 
 -------------------------------------------------------------------
 Mon Feb 27 10:44:47 UTC 2017 - liedke@rz.uni-mannheim.de
@@ -3250,7 +3433,7 @@ Mon Feb 27 10:44:47 UTC 2017 - liedke@rz.uni-mannheim.de
   * issue: SNMP Availability failed to report down devices - This only was occuring
     for cmd.php collector.
   * issue: i18n remove embedded HTML syntax
-  * issue: Wrap menu items to avoid scrolling 
+  * issue: Wrap menu items to avoid scrolling
 
 -------------------------------------------------------------------
 Sun Feb 19 18:17:36 UTC 2017 - astieger@suse.com
@@ -3402,7 +3585,7 @@ Wed Feb  8 14:15:57 UTC 2017 - joop.boonen@opensuse.org
     - bug#0002698: When the host is down the wrong data type are used for some columns in the host table
     - bug#0002723: Renaming a disabled device still attempts to connect and get SNMP host information
     - bug#0002724: Multipage graphs the menu can disappear
-    - bug#0002725: Changing graph template does not mark correct interfaces disabled on data query generated list  
+    - bug#0002725: Changing graph template does not mark correct interfaces disabled on data query generated list
 
 -------------------------------------------------------------------
 Mon May  9 09:05:19 UTC 2016 - liedke@rz.uni-mannheim.de
@@ -3438,7 +3621,7 @@ Tue Feb  9 19:57:17 UTC 2016 - astieger@suse.com
                    host_new_graphs_save function in graphs_new.php
                    (boo#958977)
   * CVE-2016-2313: Authentication using web authentication as a user
-                   not in the cacti database allows complete access 
+                   not in the cacti database allows complete access
                    (boo#965930)
 - adding CVE-2015-8369.patch, CVE-2015-8604-CVE-2015-8377.patch,
   CVE-2016-2313.patch
@@ -3464,7 +3647,7 @@ Sun Jul 26 19:12:38 UTC 2015 - astieger@suse.com
   * 0.8.8e Poller Script Parser is Broken
   * cli/upgrade_database.php is missing releases
   * Graph managment graphs.php save button does not work
-  * Poller Script Parser is Broken 
+  * Poller Script Parser is Broken
 
 -------------------------------------------------------------------
 Mon Jul 20 10:53:24 UTC 2015 - joop.boonen@opensuse.org
@@ -3491,7 +3674,7 @@ Sat Jul 18 17:37:49 UTC 2015 - astieger@suse.com
 -------------------------------------------------------------------
 Tue Jun 16 13:21:16 UTC 2015 - joop.boonen@opensuse.org
 
-- Update to version 0.8.8d 
+- Update to version 0.8.8d
   - Fixes [bnc#934187]
     - CVE-2015-4342: cacti: Multiple XSS and SQL injection vulnerabilities
   - feature: Remove un-needed fonts and javascript files
@@ -3516,7 +3699,7 @@ Tue Jun 16 13:21:16 UTC 2015 - joop.boonen@opensuse.org
   - bug#0002543: Unable to switch pages within graphs_new.php due to invalid URL generation
   - bug#0002544: Duplicate entry in $nav_url during list view
   - bug#0002571: SQL Injection and Location header injection from cdef id CVE-2015-4342
-  - bug#0002572: SQL injection in graph templates 
+  - bug#0002572: SQL injection in graph templates
 - Renamed two patch files, to a more generic name:
   - cacti-0.8.8c-cacti-log-path.patch to cacti-log-path.patch
   - cacti-0.8.8c-cacti-script.patch to cacti-script.patch
@@ -3530,7 +3713,7 @@ Mon Dec  8 11:25:49 UTC 2014 - aldemir.akpinar@gmail.com
     - Updated graph list and graph preview
     - Refactor graph tree view to remove GPL incompatible code
     - Updated command line database upgrade utility
-    - Graph zooming now from everywhere 
+    - Graph zooming now from everywhere
   - Security fixes
     - CVE-2013-5588 - XSS issue via installer or device editing
     - CVE-2013-5589 - SQL injection vulnerability in device editing
@@ -3579,24 +3762,24 @@ Thu Aug  8 06:57:12 UTC 2013 - joop.boonen@opensuse.org
   - bug: Fix issue with poller not escaping the script query path correctly
   - bug: Allow snmpv3 priv proto none
   - bug: Fix issue where host activate may flush the entire poller item cache
-  - security: SQL injection and shell escaping issues 
+  - security: SQL injection and shell escaping issues
 
 -------------------------------------------------------------------
 Mon Jun  4 08:57:00 UTC 2012 - aldemir.akpinar@airties.com
 
-- Added official cacti 0.8.8a patch 
+- Added official cacti 0.8.8a patch
 
 -------------------------------------------------------------------
 Mon Apr 30 11:09:10 UTC 2012 - aldemir.akpinar@airties.com
 
 - New version 0.8.8a
-- Fixed an rpmlint warning 
+- Fixed an rpmlint warning
 
 -------------------------------------------------------------------
 Mon Apr 16 10:27:23 UTC 2012 - joop.boonen@opensuse.org
 
 - Corrected the crontab file for openSUSE >= 12.2
-- Some cross distro fixes so plugins will also build for other distros 
+- Some cross distro fixes so plugins will also build for other distros
 
 -------------------------------------------------------------------
 Tue Apr 10 17:03:29 UTC 2012 - joop.boonen@opensuse.org
@@ -3608,27 +3791,27 @@ Tue Apr 10 17:03:29 UTC 2012 - joop.boonen@opensuse.org
 -------------------------------------------------------------------
 Tue Apr 10 09:14:52 UTC 2012 - aldemir.akpinar@airties.com
 
-- Minor changes in the spec file, updated version to 0.8.8 
+- Minor changes in the spec file, updated version to 0.8.8
 
 -------------------------------------------------------------------
 Sun Jan  8 12:58:28 UTC 2012 - joop.boonen@boonen.org
 
-- Reformated the spec file to the openSUSE standard 
+- Reformated the spec file to the openSUSE standard
 
 -------------------------------------------------------------------
 Fri Dec 30 14:40:04 UTC 2011 - aldemir.akpinar@airties.com
 
-- Added official settings_checkbox patch 
+- Added official settings_checkbox patch
 
 -------------------------------------------------------------------
 Tue Dec 13 22:15:03 UTC 2011 - joop.boonen@opensuse.org
 
-- Build version 0.8.7i 
+- Build version 0.8.7i
 
 -------------------------------------------------------------------
 Tue Oct  4 13:19:26 UTC 2011 - aldemir.akpinar@airties.com
 
-- Upgrade to version 0.8.7h 
+- Upgrade to version 0.8.7h
 
 -------------------------------------------------------------------
 Fri Jun 10 00:00:00 UTC 2011 aldemir.akpinar@airties.com
@@ -3658,45 +3841,45 @@ Mon Aug 31 00:00:00 UTC 2009 joop.boonen@opensuse.org
 -------------------------------------------------------------------
 Fri Aug 28 00:00:00 UTC 2009 puzel@novell.com
 
-- update to cacti-0.8.7e.tar.bz2 
-  - bug#0001044: Creating a DS, Output field can't be selected for 
+- update to cacti-0.8.7e.tar.bz2
+  - bug#0001044: Creating a DS, Output field can't be selected for
     DT with a DIM when "Use Per-Data Source Value" is on
-  - bug#0001341: SNMP query: add oid_suffix for weird SNMP queries 
-  - bug#0001345: Overwriting $snmp_index in query_snmp_host() breaks 
+  - bug#0001341: SNMP query: add oid_suffix for weird SNMP queries
+  - bug#0001345: Overwriting $snmp_index in query_snmp_host() breaks
     SNMP Data query if using get method
-  - bug#0001346: Strip out noisy 'No Such Instance currently exists 
-    at this OID' 
+  - bug#0001346: Strip out noisy 'No Such Instance currently exists
+    at this OID'
   - bug#0001404: timeout in "function ping_icmp" (lib/ping.php)
   - bug#0001405: Spaces in DS when .rrd file is created, so it fails
-  - bug#0001407: Place graph thumbnail into div to lower page length 
+  - bug#0001407: Place graph thumbnail into div to lower page length
     changes on load graphs
-  - bug#0001410: Thumbnail Columns is not honored for host display 
+  - bug#0001410: Thumbnail Columns is not honored for host display
     with snmp index group style
   - bug#0001411: Graph searching issue
-  - bug#0001413: strip_quotes fails 
-  - bug#0001426: multiple form opening due to bug in draw_edit_form() 
-  - bug#0001436: CSV Export Start Date and End Date are always 
-    1970-01-01 01:00:00 
-  - bug#0001443: format_snmp_string can return a number with a leading space 
-  - bug#0001446: Wrong dates override in CSV export 
-  - bug#0001456: oid_uptime is not parsed correctly 
+  - bug#0001413: strip_quotes fails
+  - bug#0001426: multiple form opening due to bug in draw_edit_form()
+  - bug#0001436: CSV Export Start Date and End Date are always
+    1970-01-01 01:00:00
+  - bug#0001443: format_snmp_string can return a number with a leading space
+  - bug#0001446: Wrong dates override in CSV export
+  - bug#0001456: oid_uptime is not parsed correctly
   - bug#0001460: Skiping input parameters in data_query_field_list()
     may lead to SQL errors
-  - bug#0001464: Typo in install/index.php 
+  - bug#0001464: Typo in install/index.php
   - bug#0001467: Customisable oid index parse regexp for weird MIBs
   - bug#0001468: Tree is not expanded correctly
-  - bug#0001469: Tree is not being expanded if user followed link 
+  - bug#0001469: Tree is not being expanded if user followed link
     outside of cacti
-  - bug#0001476: Mark stacked columns in rrdtool_function_xport() output 
+  - bug#0001476: Mark stacked columns in rrdtool_function_xport() output
   - bug#0001477: Spelling error in a variable in html_tree.php
-  - bug#0001478: Combo boxes on Graph Management page produce URLs 
+  - bug#0001478: Combo boxes on Graph Management page produce URLs
     with leading spaces
   - bug: Top Graph Header Breaks When Plugins Used
   - bug: SNMP v3 Password issue caused by Firefox's Password AutoFill
   - bug: Strip Quotes does not properly handle the value 'U'
-  - bug: Changes to the graph tree would not show up immediately for 
+  - bug: Changes to the graph tree would not show up immediately for
     current user
-- bzip sources  
+- bzip sources
 
 -------------------------------------------------------------------
 Mon Jun 15 00:00:00 UTC 2009 prusnak@suse.cz

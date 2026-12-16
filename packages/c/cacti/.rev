@@ -637,4 +637,12 @@ CVE-2023-51448 boo#1218381
     <comment>1</comment>
     <requestid>1402084</requestid>
   </revision>
+  <revision rev="67" vrev="1">
+    <srcmd5>024a2b5841f2892d982d317c192be96e</srcmd5>
+    <version>1.2.31+git1862.369dd97f</version>
+    <time>1797435714</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1406263</requestid>
+  </revision>
 </revisionlist>

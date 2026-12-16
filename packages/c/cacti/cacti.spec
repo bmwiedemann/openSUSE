@@ -21,7 +21,7 @@
 %define cacti_dir %{datadir}/cacti
 
 Name:           cacti
-Version:        1.2.31+git971.2ccd07ba
+Version:        1.2.31+git1862.369dd97f
 %global base_version %(echo %{version} | sed 's/+[^+]*//')
 %global next_base_version %(echo %{base_version} | awk -F. -v OFS=. '{$NF++; print}')
 Release:        0
@@ -60,9 +60,9 @@ Requires:       php-snmp >= 8.1
 Requires:       php-sockets >= 8.1
 Requires:       php-zlib
 Requires:       rrdtool
+Recommends:     mariadb-tools
 Recommends:     php-gettext
 Recommends:     php-pcntl
-Recommends:     mariadb-tools
 Conflicts:      cacti-spine < %{base_version}
 Conflicts:      cacti-spine >= %{next_base_version}
 Provides:       cacti-system = %{base_version}-%{release}
@@ -72,13 +72,12 @@ BuildArch:      noarch
 %{?systemd_requires}
 
 %description
-Cacti is a complete front-end to RRDtool: it stores all necessary
-information for creating graphs and populates them with data from a
-MySQL database. The front-end is completely PHP driven. Along with
-being able to maintain graphs, data sources, and round robin archives
-in a database, Cacti also handles data gathering. There exists an SNMP
-support for those accustomed to creating traffic graphs with MRTG as
-well.
+Cacti is a complete front-end to RRDtool: it stores all necessary information
+for creating graphs and populates them with data from a MySQL database. The
+front-end is completely PHP driven. Along with being able to maintain graphs,
+data sources, and round robin archives in a database, Cacti also handles data
+gathering. There is SNMP support for those accustomed to creating traffic
+graphs with MRTG as well.
 
 %prep
 %autosetup -p1
@@ -96,11 +95,11 @@ find . -type f -name .htaccess -delete
 find locales -type f -name "*.sh" -delete
 
 # fix env interpreter lines
-sed -i 's|%{_bindir}/env perl|%{_bindir}/perl|g' $(find * -name "*.pl")
+find . -type f -name "*.pl" -exec sed -i 's|%{_bindir}/env perl|%{_bindir}/perl|g' {} +
+find . -type f -name "*.sh" -exec sed -i 's|%{_bindir}/env bash|%{_bindir}/bash|g' {} +
 if [ -f include/vendor/cldr-to-gettext-plural-rules/bin/export-plural-rules ]; then
   sed -i 's|%{_bindir}/env php|%{_bindir}/php|g' include/vendor/cldr-to-gettext-plural-rules/bin/export-plural-rules
 fi
-sed -i 's|%{_bindir}/env bash|%{_bindir}/bash|g' $(find * -name "*.sh")
 sed -i 's|/usr/local/spine/bin/spine|%{_bindir}/spine|' install/functions.php
 
 #nothing to build
@@ -208,7 +207,6 @@ systemctl --quiet disable %{name}-cron.service || :
 %attr(-,%{apache_user},%{apache_group}) %dir %{_localstatedir}/log/%{name}
 #%%attr(-,%{apache_user},%{apache_group}) %{cacti_dir}/include/vendor/csrf/csrf-secret.php
 %attr(-,%{apache_user},%{apache_group}) %{cacti_dir}/log
-%{cacti_dir}/log
 %config(noreplace) %{cacti_dir}/include/config.php
 %{_unitdir}/cactid.service
 %config(noreplace) %{_sysconfdir}/logrotate.d/%{name}
