@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  9 11:45:00 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the liblouis-tests subpackage with the upstream YAML and
+  braille specification tests, the four table checker scripts and
+  the liblouis-tests-run runner. Run
+  /usr/libexec/liblouis-tests/run to test the installed
+  library and tables.
+
+-------------------------------------------------------------------
 Tue Dec  1 13:18:59 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 3.40.0:

@@ -1,0 +1,86 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+datadir="@DATADIR@"
+bindir="@BINDIR@"
+
+export LC_ALL=C.UTF-8
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+mkdir -p "$work/logs"
+
+# The upstream tests run in the source tree and find the shipped tables
+# and tools next to them. Recreate that layout in a writable directory:
+# a "tables" directory next to "tests" and a "tools" directory that the
+# perl helpers reach as ../tools.
+cp -a "$here/tests" "$work/tests" || exit 2
+ln -s "$datadir/liblouis/tables" "$work/tables" || exit 2
+ln -s "$bindir" "$work/tools" || exit 2
+
+pass=0
+fail=0
+skip=0
+
+report_fail() {
+    name=$1
+    log=$2
+    fail=$((fail + 1))
+    echo "FAIL $name"
+    sed 's/^/  /' "$log"
+}
+
+run_script() {
+    name=$1
+    log="$work/logs/script.$(basename "$name")"
+    if ( cd "$work/tests" &&
+         srcdir="$work/tests" LOUIS_TABLEPATH="$work" \
+         PATH="$bindir:$PATH" perl "$name" ) >"$log" 2>&1; then
+        pass=$((pass + 1))
+    else
+        report_fail "$name" "$log"
+    fi
+}
+
+run_yaml() {
+    name=$1
+    case $name in
+        braille-specs/*) tablepath="$work/tables" ;;
+        *)               tablepath="$work" ;;
+    esac
+    log="$work/logs/$(echo "$name" | tr '/' '_')"
+    if LOUIS_TABLEPATH="$tablepath" lou_checkyaml "$work/tests/$name" >"$log" 2>&1; then
+        pass=$((pass + 1))
+    else
+        report_fail "$name" "$log"
+    fi
+}
+
+if [ ! -r "$here/scripts.list" ] || [ ! -r "$here/yaml.list" ]; then
+    echo "missing test lists next to $0" >&2
+    exit 2
+fi
+
+while IFS= read -r test; do
+    [ -n "$test" ] || continue
+    if [ -r "$here/tests/$test" ]; then
+        run_script "$test"
+    else
+        echo "FAIL $test (missing)"
+        fail=$((fail + 1))
+    fi
+done < "$here/scripts.list"
+
+while IFS= read -r test; do
+    [ -n "$test" ] || continue
+    if [ -r "$here/tests/$test" ]; then
+        run_yaml "$test"
+    else
+        echo "FAIL $test (missing)"
+        fail=$((fail + 1))
+    fi
+done < "$here/yaml.list"
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

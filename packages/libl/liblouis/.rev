@@ -715,4 +715,16 @@ not all subpackages need the full blurb. (forwarded request 530874 from jengelh)
     + Update the Spanish grade 2 table to version 3 of the CBE document</comment>
     <requestid>1402412</requestid>
   </revision>
+  <revision rev="69" vrev="2">
+    <srcmd5>43b553a577598bbebfe8c68f1ba9abd7</srcmd5>
+    <version>3.40.0</version>
+    <time>1797435526</time>
+    <user>anag_factory</user>
+    <comment>- Add the liblouis-tests subpackage with the upstream YAML and
+  braille specification tests, the four table checker scripts and
+  the liblouis-tests-run runner. Run
+  /usr/libexec/liblouis-tests/run to test the installed
+  library and tables.</comment>
+    <requestid>1406137</requestid>
+  </revision>
 </revisionlist>

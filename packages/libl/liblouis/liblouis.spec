@@ -26,6 +26,7 @@ License:        GPL-3.0-or-later AND LGPL-2.1-or-later
 Group:          Productivity/Other
 URL:            http://liblouis.io/
 Source0:        %{name}-%{version}.tar.xz
+Source1:        liblouis-tests-run
 BuildRequires:  fdupes
 BuildRequires:  libtool
 BuildRequires:  libyaml-devel
@@ -88,6 +89,26 @@ Group:          Productivity/Other
 liblouis is a translator from and to braille. It features support for
 computer and literary braille, supports contracted and uncontracted
 translation for many languages and has support for hyphenation.
+
+%package tests
+Summary:        Upstream test suite for liblouis
+License:        GPL-3.0-or-later AND LGPL-2.1-or-later AND FSFAP
+Group:          Productivity/Other
+BuildArch:      noarch
+Requires:       liblouis-tools = %{version}-%{release}
+Requires:       liblouis-data = %{version}
+Requires:       bash
+Requires:       coreutils
+Requires:       grep
+Requires:       perl
+Requires:       sed
+
+%description tests
+The upstream test suite for liblouis. It runs the YAML and braille
+specification tests and checks every shipped table against the installed
+library and data files.
+
+Run %{_libexecdir}/liblouis-tests/run to execute the suite.
 
 %package doc
 Summary:        Documentation for the liblouis braille translator
@@ -152,6 +173,39 @@ pushd python
 %pyproject_install
 popd
 
+# install the upstream test suite for the -tests subpackage
+testsdir=%{buildroot}%{_libexecdir}/liblouis-tests
+mkdir -p "$testsdir/tests/yaml"
+# Take the test list from the configured Makefile, so an upstream rename or
+# addition is picked up here and a missing file fails the build.
+make -C tests -s --eval='print-tests: ; @for t in $(dist_check_SCRIPTS); do echo $$t; done' print-tests > "$testsdir/scripts.list"
+make -C tests -s --eval='print-tests: ; @for t in $(dist_yaml_TESTS) $(dist_braille_specs_TESTS); do echo $$t; done' print-tests > "$testsdir/yaml.list"
+while read -r f; do
+    [ -n "$f" ] || continue
+    [ -f "tests/$f" ] || { echo "missing upstream test tests/$f" >&2; exit 1; }
+    install -D -m 0755 "tests/$f" "$testsdir/tests/$f"
+done < "$testsdir/scripts.list"
+while read -r f; do
+    [ -n "$f" ] || continue
+    [ -f "tests/$f" ] || { echo "missing upstream test tests/$f" >&2; exit 1; }
+    install -D -m 0644 "tests/$f" "$testsdir/tests/$f"
+done < "$testsdir/yaml.list"
+find tests/yaml -maxdepth 1 -type f ! -name '*.yaml' ! -name 'Makefile*' \
+    -exec install -D -m 0644 {} "$testsdir/tests/yaml/" \;
+cp -a tests/tables tests/tablesWithMetadata "$testsdir/tests/"
+# never ship generated automake files: they carry build-tree paths
+find "$testsdir/tests" \( -name Makefile -o -name 'Makefile.in' -o -name 'Makefile.am' \) -delete
+# resolve_table fixtures are only used by the C unit tests, which this
+# subpackage does not ship
+rm -rf "$testsdir/tests/tables/resolve_table"
+find "$testsdir/tests" -type f -exec chmod 0644 {} +
+while read -r f; do
+    [ -n "$f" ] || continue
+    chmod 0755 "$testsdir/tests/$f"
+done < "$testsdir/scripts.list"
+install -D -m 0755 %{SOURCE1} "$testsdir/run"
+sed -i "s|@DATADIR@|%{_datadir}|g; s|@BINDIR@|%{_bindir}|g" "$testsdir/run"
+
 %post -n liblouis%{sover} -p /sbin/ldconfig
 %postun -n liblouis%{sover} -p /sbin/ldconfig
 
@@ -177,6 +231,9 @@ popd
 %license COPYING
 
 %{_bindir}/lou_*
+
+%files tests
+%{_libexecdir}/liblouis-tests/
 
 %files doc
 %{_infodir}/%{name}.info%{?ext_info}
