@@ -22,7 +22,7 @@
 %endif
 
 Name:           libica
-Version:        4.4.2
+Version:        4.4.3
 Release:        0
 Summary:        Library interface for the IBM Cryptographic Accelerator device driver
 License:        CPL-1.0
@@ -36,10 +36,7 @@ Source4:        z90crypt.service
 Source5:        %{name}-rpmlintrc
 ###
 Patch01:        libica-FIPS-SUSE-certification.patch
-###
-Patch10:        libica-fips_powerup_tests-extend-RSA-KAT-coverage-to-3072-and-4096.patch
-###
-Patch11:        libica-fips-version-non-fips-mode.patch
+Patch02:        libica-fips-version-non-fips-mode.patch
 ###
 
 BuildRequires:  autoconf

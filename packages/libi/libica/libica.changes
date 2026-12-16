@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:17:51 UTC 2026 - Nikolay Gueorguiev <nikolay.gueorguiev@suse.com>
+
+- Upgrade libica to version 4.4.3
+  * [PATCH] Various bug fixes and security hardening
+- Fixes for the following vulnerabilities (CVE assignment still pending):
+  * GHSA-fw4r-m2gr-2xh8
+  * GHSA-79cx-4q7r-fc86
+  * GHSA-rf76-7rr7-wc9x
+  * GHSA-6g9h-cq42-rhq3
+  * GHSA-cw7w-8v7f-vqh8
+  * GHSA-fj2m-xwvc-6j56 
+- Removed obsolete patch
+  * libica-fips_powerup_tests-extend-RSA-KAT-coverage-to-3072-and-4096.patch
+
+-------------------------------------------------------------------
 Mon Nov 16 07:43:05 UTC 2026 - Nikolay Gueorguiev <nikolay.gueorguiev@suse.com>
 
 - Applied a patch to output different version strings in non-FIPS
