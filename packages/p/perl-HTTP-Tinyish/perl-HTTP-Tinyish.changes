@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Dec 11 22:00:47 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.210.0 (0.21)
+   see /usr/share/doc/packages/perl-HTTP-Tinyish/Changes
+
+  0.21  2026-12-11 13:12:29 PST
+          - Fix Curl backend leaking a file descriptor (and a temp file) per
+            request/mirror call until process exit (mariopaumann) #29
+          - Update live tests for current httpbin responses
+
+-------------------------------------------------------------------
 Tue May  5 07:30:55 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.200.0 (0.20)

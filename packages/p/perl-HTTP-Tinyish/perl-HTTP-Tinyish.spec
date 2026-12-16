@@ -18,10 +18,10 @@
 
 %define cpan_name HTTP-Tinyish
 Name:           perl-HTTP-Tinyish
-Version:        0.200.0
+Version:        0.210.0
 Release:        0
-# 0.20 -> normalize -> 0.200.0
-%define cpan_version 0.20
+# 0.21 -> normalize -> 0.210.0
+%define cpan_version 0.21
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        HTTP::Tiny compatible HTTP client wrappers
 URL:            https://metacpan.org/release/%{cpan_name}

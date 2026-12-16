@@ -37,4 +37,17 @@
             instead of converting them to 599 internal errors</comment>
     <requestid>1353757</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>e714667a0961cbb4d5369147727c80ee</srcmd5>
+    <version>0.210.0</version>
+    <time>1797435646</time>
+    <user>anag_factory</user>
+    <comment>- updated to 0.210.0 (0.21)
+   see /usr/share/doc/packages/perl-HTTP-Tinyish/Changes
+  0.21  2026-12-11 13:12:29 PST
+          - Fix Curl backend leaking a file descriptor (and a temp file) per
+            request/mirror call until process exit (mariopaumann) #29
+          - Update live tests for current httpbin responses</comment>
+    <requestid>1406246</requestid>
+  </revision>
 </revisionlist>
