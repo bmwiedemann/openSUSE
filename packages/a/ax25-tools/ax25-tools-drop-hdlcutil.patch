@@ -1,0 +1,30 @@
+From: Dominique Leuenberger <dimstar@opensuse.org>
+Subject: Drop hdlcutil utilities requiring removed linux/hdlcdrv.h
+
+The Linux kernel (7.1+) removed the in-tree amateur radio subsystem
+including include/uapi/linux/hdlcdrv.h (commit 32bb4a38e352).
+Drop the obsolete hdlcutil utilities (sethdlc, smmixer, smdiag)
+as the underlying kernel driver no longer exists.
+
+--- a/Makefile.am	2019-03-21 02:59:47.000000000 +0100
++++ b/Makefile.am	2026-12-05 13:57:36.979035631 +0100
+@@ -2,7 +2,7 @@
+ installconf:
+ 	@for app in $(SUBDIRS); do $(MAKE) -C $$app installconf; done
+
+-SUBDIRS = ax25 hdlcutil kiss 6pack netrom rose tcpip user_call yamdrv dmascc
++SUBDIRS = ax25 kiss 6pack netrom rose tcpip user_call yamdrv dmascc
+
+ EXTRA_DIST = pathnames.h scm-version.h.in ax25-tools.spec
+
+--- a/Makefile.in	2019-04-02 09:14:38.000000000 +0200
++++ b/Makefile.in	2026-12-05 13:57:36.979126552 +0100
+@@ -305,7 +305,7 @@
+ top_build_prefix = @top_build_prefix@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+-SUBDIRS = ax25 hdlcutil kiss 6pack netrom rose tcpip user_call yamdrv dmascc
++SUBDIRS = ax25 kiss 6pack netrom rose tcpip user_call yamdrv dmascc
+ EXTRA_DIST = pathnames.h scm-version.h.in ax25-tools.spec
+ AM_CPPFLAGS = -D_GNU_SOURCE \
+ 	      -DAX25_SYSCONFDIR=\""$(sysconfdir)/ax25/"\" \

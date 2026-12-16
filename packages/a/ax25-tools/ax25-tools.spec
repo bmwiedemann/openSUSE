@@ -1,7 +1,7 @@
 #
 # spec file for package ax25-tools
 #
-# Copyright (c) 2021 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -24,6 +24,8 @@ Summary:        AX.25 tools
 License:        GPL-2.0-or-later
 URL:            https://linux-ax25.in-berlin.de/
 Source:         https://linux-ax25.in-berlin.de/pub/ax25-tools/%{name}-%{src_ver}.tar.xz
+# PATCH-FIX-UPSTREAM ax25-tools-drop-hdlcutil.patch -- Drop hdlcutil utilities requiring removed linux/hdlcdrv.h
+Patch0:         ax25-tools-drop-hdlcutil.patch
 BuildRequires:  fdupes
 BuildRequires:  libax25-devel
 BuildRequires:  pkgconfig
@@ -73,6 +75,5 @@ rm -rf %{buildroot}%{_localstatedir}/lib/ax25/mheard/mheard.dat
 %{_mandir}/man4/*.4%{?ext_man}
 %{_mandir}/man5/*.5%{?ext_man}
 %{_mandir}/man8/*.8%{?ext_man}
-%{_mandir}/man9/*.9%{?ext_man}
 
 %changelog

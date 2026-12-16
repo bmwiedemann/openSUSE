@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec  5 12:59:27 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add ax25-tools-drop-hdlcutil.patch: Drop obsolete hdlcutil
+  utilities (sethdlc, smmixer, smdiag) requiring linux/hdlcdrv.h,
+  which was removed in Linux 7.1+.
+
+-------------------------------------------------------------------
 Sun Feb 16 16:35:13 UTC 2025 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - refresh upstream, drop autotools, ncurses
@@ -44,7 +51,6 @@ Mon Jul 13 11:26:48 UTC 2015 - dl8fcl@darc.de
   changelog in separated file
 
 -------------------------------------------------------------------
-
 * Thu Jun 07 2012 - dl8fcl@darc.de
 - BuildRequires fixed for 12.2
 * Mon Mar 22 2010 - dg7gt@gmx.de
