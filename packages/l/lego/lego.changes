@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Tue Dec 15 13:55:00 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 5.10.3:
+  * docs: homogenization of the RFC and draft links. (#3503)
+  * chore: update dependencies (#3502)
+  * fix(cli): detect multiple accounts with the same ID when
+    unregister an account. (#3494)
+  * fix(webroot): use os.OpenRoot for file operations (#3501)
+  * chore: update dependencies (#3498)
+  * fix: improve error messages (#3499)
+  * fix(cli): authentication with Access Key via Header for zerossl
+    (#3497)
+  * fix: improve retrievablePost (#3496)
+  * chore: clean workflow files (#3493)
+
+-------------------------------------------------------------------
 Sat Dec 12 09:00:13 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 5.10.2:
