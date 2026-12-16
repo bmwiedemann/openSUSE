@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec 15 22:18:31 UTC 2026 - Konstantin Voinov <kv@kott.no-ip.biz>
+
+- Update to 5.2.3
+  
+  * Fix signal-dependent crash on some platforms when switching to
+    peak-frequency spectrogram
+
+  * Fix Windows packaging issue that prevented plugins from loading!
+
+  * Some minor performance improvements in spectrograms
+
+-------------------------------------------------------------------
 Wed Dec  9 23:01:30 UTC 2026 - Konstantin Voinov <kv@kott.no-ip.biz>
 
 - Remove sonic-visualiser-fix-atomic-arguments.patch and
