@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec  8 09:21:02 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
+
+- Update to version 2.0.5
+  * Added `cmocka_assert.h` to redirect `assert()` to `mock_assert()`, so
+    projects no longer need to copy the `mock_assert()` declaration into
+    their own headers
+  * Fixed build failure with conflicting types for `mock_assert()` in projects
+    that declare it with `const int line`, a regression introduced in 2.0.3.
+    The `line` parameter is an `int` again (#119)
+  * Fixed the documented `assert()` redirect truncating pointers to `int`,
+    which made `assert(ptr)` fail for a valid pointer whose low 32 bits are
+    zero, and broke `assert()` used as an expression
+
+-------------------------------------------------------------------
 Wed Dec  2 12:44:41 UTC 2026 - Andreas Schneider <asn@cryptomilk.org>
 
 - Update to version 2.0.4
