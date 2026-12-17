@@ -114,4 +114,12 @@ range, which fixes 7 issues in other instrumentors. No CVE.</comment>
     <comment>Bump python-opentelemetry-semantic-conventions-ai monorepo_ver 0.63.1 -&gt; 0.64.0: cache token aliases restored, Python &gt;= 3.11.</comment>
     <requestid>1405630</requestid>
   </revision>
+  <revision rev="8" vrev="7">
+    <srcmd5>0efab0a9ac2ab6860dcf8ec1642066c7</srcmd5>
+    <version>0.5.2</version>
+    <time>1797537043</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-opentelemetry-semantic-conventions-ai monorepo to 0.64.1: macro-only bump, shipped subdir byte-identical.</comment>
+    <requestid>1406604</requestid>
+  </revision>
 </revisionlist>
