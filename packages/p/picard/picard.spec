@@ -17,7 +17,7 @@
 
 
 Name:           picard
-Version:        3.0.5
+Version:        3.0.6
 Release:        0
 Summary:        The Next Generation MusicBrainz Tagger
 License:        GPL-2.0-or-later
