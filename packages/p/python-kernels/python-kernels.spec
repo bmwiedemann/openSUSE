@@ -18,7 +18,7 @@
 
 %bcond_without libalternatives
 Name:           python-kernels
-Version:        0.19.1
+Version:        0.19.3
 Release:        0
 Summary:        Downloadable compute kernels for Hugging Face Hub
 # Legal-Review-Notice: upstream is Apache-2.0; the statically linked Rust
@@ -27,7 +27,7 @@ Summary:        Downloadable compute kernels for Hugging Face Hub
 # - option-ext, via xet-runtime -> shellexpand -> dirs -> dirs-sys.
 License:        Apache-2.0 AND MPL-2.0
 URL:            https://github.com/huggingface/kernels
-Source0:        https://files.pythonhosted.org/packages/36/21/c0393537fcc3cb5ebaa95fb4bc2b0a2372d8b28ce0c76ee425eb99f92078/kernels-%{version}.tar.gz
+Source0:        https://files.pythonhosted.org/packages/4c/c4/c9b67aa50f759ff892011f03b5fbf8f277b253fc206b79e212961783a57b/kernels-%{version}.tar.gz
 # The PyPI sdist carries no license text; take it from the tagged upstream repo.
 Source1:        https://raw.githubusercontent.com/huggingface/kernels/v%{version}/LICENSE
 Source2:        registry.tar.zst

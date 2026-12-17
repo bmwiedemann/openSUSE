@@ -7,4 +7,12 @@
     <comment>New package python-kernels 0.19.1: Hugging Face kernels backend for transformers</comment>
     <requestid>1406277</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>ab163affe825901e3e5333795aa3276c</srcmd5>
+    <version>0.19.3</version>
+    <time>1797537045</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-kernels to 0.19.3: re-raise Hub 5xx errors in trust check.</comment>
+    <requestid>1406611</requestid>
+  </revision>
 </revisionlist>
