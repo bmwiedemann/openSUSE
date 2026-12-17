@@ -1,0 +1,11 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>36199c9098d0c2e7cfda44f05f72a7d0</srcmd5>
+    <version>0.1.66</version>
+    <time>1797537032</time>
+    <user>dimstar_suse</user>
+    <comment>New package nimbra 0.1.66: calm, fast native email client in Rust, GPU-drawn.
+- Sources: upstream tag tarball plus cargo vendor covering registry and git deps.</comment>
+    <requestid>1406593</requestid>
+  </revision>
+</revisionlist>

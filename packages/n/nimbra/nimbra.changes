@@ -1,0 +1,34 @@
+-------------------------------------------------------------------
+Wed Dec 16 12:50:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Own the hicolor icon directories the package installs into.
+
+-------------------------------------------------------------------
+Wed Dec 16 12:34:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Build SQLCipher from its bundled amalgam: Factory's sqlcipher is
+  built without FTS5, which the encrypted mail store needs; add
+  BuildRequires: pkgconfig(libssl) for its OpenSSL crypto and drop
+  the unused sqlcipher pkgconfig requirement.
+- Declare bundled SQLCipher 4.20.0 (Provides) and the amalgam's
+  blessing and WTFPL terms in License: (corrects the entry below).
+
+-------------------------------------------------------------------
+Wed Dec 16 09:46:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Initial package of Nimbra 0.1.66 (nimbra-core 0.1.77), a calm,
+  fast native email client written in Rust and drawn on the GPU.
+- Sources: upstream tag tarball plus a cargo vendor tree covering
+  the registry and both git dependencies; the six patched GPUI
+  0.3.0 crates are unpacked from pristine sources and patched in
+  %prep (gpui.patch).
+- Link the system sqlcipher, freetype, fontconfig, glib/gio and
+  WPE WebKit instead of the bundled copies; ring and aws-lc-sys
+  stay bundled and are declared as such.
+- The self-updater is inert: NIMBRA_UPDATE_FEED is never set, and
+  the RPM installs to /usr/bin where updates come from the repo.
+- Ship the nimbra and nimbra-mcp binaries with the desktop file,
+  AppStream metadata, icons and the embedded OFL-1.1 fonts; WebKit
+  sandboxing needs bubblewrap and xdg-dbus-proxy, GPU display the
+  EGL/GLESv2/Vulkan drivers, wayland-client and glib-networking.
+- Run the full offline test suite in %check.

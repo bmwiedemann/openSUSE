@@ -1,0 +1,8 @@
+<package name="nimbra" project="openSUSE:Factory">
+  <title>A calm, fast native email client</title>
+  <description>Nimbra is a native email client written in Rust and drawn on the GPU.
+Gmail, Microsoft and any IMAP account live in one place, mail is kept on
+the computer in an encrypted store readable offline, and every action is
+one key.</description>
+  <url>https://github.com/nimbra-mail/desktop</url>
+</package>
