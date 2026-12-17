@@ -496,4 +496,13 @@ checksums. Data only, no code or dependency change.</comment>
     <comment>Update to 0.3.426 (train: stage with json 0.1.161, assets-03 0.1.17, meta 0.11.136)</comment>
     <requestid>1406228</requestid>
   </revision>
+  <revision rev="44" vrev="1">
+    <srcmd5>af2a2d05e628afa6419c0d1ca8b28fe4</srcmd5>
+    <version>0.3.428</version>
+    <time>1797537091</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-core to 0.3.428: +20 media-assets-03 templates, json floor &gt;= 0.1.163.
+- Needs python-comfyui-workflow-templates-json 0.1.163 in devel first (core floor).</comment>
+    <requestid>1406728</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Thu Dec 17 07:26:50 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.428 (crosses 0.3.427; manifest grows 775 to
+  795 entries):
+  * 0.3.427 adds 9 media-assets-03 entries: Fal Recast Pro,
+    two LTX video, three Meshy 7.5, Nano Banana 3 upscale,
+    Veed Fabric 2.0 and Viggle remake
+  * 0.3.428 adds 11 media-assets-03 entries: two Seed3D 3.0,
+    seven Hi3D models and two Tatami material templates
+  * Refreshes the HeyGen Avatar 6 and two FLUX.3 Klein
+    template JSONs and, in both releases, the 15 search
+    indexes; the 23 new/refreshed JSONs hash-match json
+    0.1.163 only (index hashes are rewritten when the json
+    sdist is built and match no published build)
+  * Raise the json floor to >= 0.1.163: the new and refreshed
+    JSONs ship only there (hash-verified)
+- No code change: loader.py is byte-identical and the sdist
+  still declares no runtime requirements
+- The 20 new previews live in media-assets-03 past the
+  packaged 0.1.17 (in 0.1.18 and 0.1.19), so they stay
+  preview-less until that bundle updates; no new Requires
+  is added rather than made unresolvable
+
+-------------------------------------------------------------------
 Tue Dec 15 05:12:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.3.426 (manifest grows 772 to 775 entries):
