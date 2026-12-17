@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 16 07:50:01 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add missing runtime requirements of bolt-tests: boltctl,
+  python3-gobject, python3-dbus-python, the umockdev typelib and
+  preload library.
+
+-------------------------------------------------------------------
 Mon Aug 17 04:57:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Add bolt-tests subpackage with installed tests for gnome-desktop-testing-runner

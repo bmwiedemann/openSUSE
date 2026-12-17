@@ -111,9 +111,18 @@ done
 
 %package tests
 Summary:        Installed tests for %{name}
-Requires:       %{name} = %{version}
+Requires:       %{name} = %{version}-%{release}
+Requires:       %{name}-tools = %{version}-%{release}
 Requires:       gnome-desktop-testing
+%if 0%{?__isa_bits} == 64
+Requires:       libumockdev-preload.so.0()(64bit)
+%else
+Requires:       libumockdev-preload.so.0
+%endif
+Requires:       python3-dbus-python
 Requires:       python3-dbusmock
+Requires:       python3-gobject
+Requires:       typelib-1_0-UMockdev-1_0
 Requires:       umockdev
 
 %description tests
