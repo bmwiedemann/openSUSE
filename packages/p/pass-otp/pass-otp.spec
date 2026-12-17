@@ -1,7 +1,7 @@
 #
 # spec file for package pass-otp
 #
-# Copyright (c) 2020 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -25,6 +25,9 @@ Group:          Productivity/Other
 URL:            https://github.com/tadfisher/pass-otp
 Source0:        https://github.com/tadfisher/pass-otp/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Patch0:         fix-shebang.patch
+# PATCH-FIX-OPENSUSE no-which.patch mcepl@cepl.eu
+# do not depend on which(1), use the builtin command -v
+Patch1:         no-which.patch
 BuildRequires:  gcc
 BuildRequires:  make
 Requires:       oath-toolkit

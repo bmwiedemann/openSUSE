@@ -1,0 +1,46 @@
+From: Matěj Cepl <mcepl@cepl.eu>
+Subject: Use the shell builtin command -v instead of which(1)
+
+which(1) is not necessarily installed (it is not part of the
+base system), which makes `pass otp` fail with "oathtool is not
+installed" even when it is. Use the POSIX/bash builtin
+`command -v` instead.
+---
+Index: pass-otp-1.2.0/otp.bash
+===================================================================
+--- pass-otp-1.2.0.orig/otp.bash	2026-12-06 18:33:01.707211018 +0100
++++ pass-otp-1.2.0/otp.bash	2026-12-06 18:33:29.350280157 +0100
+@@ -17,7 +17,7 @@
+ # []
+ 
+ VERSION="1.1.1"
+-OATH=$(which oathtool)
++OATH=$(command -v oathtool)
+ 
+ ## source:  https://gist.github.com/cdown/1163649
+ urlencode() {
+Index: pass-otp-1.2.0/test/setup.sh
+===================================================================
+--- pass-otp-1.2.0.orig/test/setup.sh	2018-11-15 21:17:12.000000000 +0100
++++ pass-otp-1.2.0/test/setup.sh	2026-12-06 18:33:29.352306808 +0100
+@@ -42,16 +42,16 @@
+ git config --global user.email "Pass-Automated-Testing-Suite@zx2c4.com"
+ git config --global user.name "Pass Automated Testing Suite"
+ 
+-PASS=$(which pass)
++PASS=$(command -v pass)
+ [[ -e $PASS ]] || error "Could not find pass command"
+ 
+-EXPECT=$(which expect)
++EXPECT=$(command -v expect)
+ [[ -e $EXPECT ]] || error "Could not find expect command"
+ 
+-OAUTHTOOL=$(which oathtool)
++OAUTHTOOL=$(command -v oathtool)
+ [[ -e $OAUTHTOOL ]] || error "Could not find oathtool command"
+ 
+-GPG=$(which gpg2) || GPG=$(which gpg)
++GPG=$(command -v gpg2) || GPG=$(command -v gpg)
+ [[ -e $GPG ]] || error "Could not find gpg command"
+ 
+ # Note: the assumption is the test key is unencrypted.

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec  6 17:33:36 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add no-which.patch: use the shell builtin `command -v` instead
+  of which(1), which is not necessarily installed and its absence
+  made `pass otp` claim that oathtool is missing.
+
+-------------------------------------------------------------------
 Thu Feb 29 14:58:16 UTC 2024 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated
