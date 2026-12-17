@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec 17 14:51:54 UTC 2026 - Neal Gompa <ngompa@opensuse.org>
+
+- Update to 0.4.1
+  + Fix linking with libtukit
+  + apply-live: Sync /etc state before applying snapshot
+  + Report snapshot creation failures, instead of aborting
+  + Log finish() messages in logger for non-interactive use
+  + Finalize the snapshot after libdnf5 closes the rpmdb
+  + Fix compilation issues with updated dnf5
+- Drop patch: 3add4c39b5506f8bfafd1daca3bf6165e55c5e18.patch
+
+-------------------------------------------------------------------
 Fri Nov  6 20:50:24 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
 
 - Update to 0.4.0:

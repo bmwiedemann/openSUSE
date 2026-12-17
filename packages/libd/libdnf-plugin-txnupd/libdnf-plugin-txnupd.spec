@@ -23,7 +23,7 @@
 
 
 Name:           libdnf-plugin-txnupd
-Version:        0.4.0
+Version:        0.4.1
 Release:        0
 Summary:        Plugin for libdnf5 to implement transactional updates
 License:        LGPL-2.1-or-later
@@ -31,6 +31,7 @@ URL:            https://gitlab.com/VelocityLimitless/Projects/libdnf-plugin-txnu
 Source0:        %{url}/-/archive/%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires:  cmake
+BuildRequires:  git-core
 BuildRequires:  make
 BuildRequires:  gcc-c++ >= 13
 BuildRequires:  scdoc
@@ -98,7 +99,7 @@ PackageKit to enable this functionality in normal use.
 
 
 %prep
-%autosetup -p1
+%autosetup -S git_am
 
 
 %conf

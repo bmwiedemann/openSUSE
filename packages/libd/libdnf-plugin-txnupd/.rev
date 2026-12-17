@@ -43,4 +43,19 @@
     <comment>1</comment>
     <requestid>1396201</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>0ba4f1c08489d904b308369c9a491bde</srcmd5>
+    <version>0.4.1</version>
+    <time>1797536941</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 0.4.1
+  + Fix linking with libtukit
+  + apply-live: Sync /etc state before applying snapshot
+  + Report snapshot creation failures, instead of aborting
+  + Log finish() messages in logger for non-interactive use
+  + Finalize the snapshot after libdnf5 closes the rpmdb
+  + Fix compilation issues with updated dnf5
+- Drop patch: 3add4c39b5506f8bfafd1daca3bf6165e55c5e18.patch</comment>
+    <requestid>1406837</requestid>
+  </revision>
 </revisionlist>
