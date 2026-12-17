@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 17 05:59:14 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.66.4:
+  * fix(docker): move the docker runner to the moby client (#2781)
+
+-------------------------------------------------------------------
 Mon Dec 14 05:58:34 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.66.3:
