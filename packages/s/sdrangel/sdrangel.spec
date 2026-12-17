@@ -24,7 +24,6 @@
 %bcond_without fec
 %endif
 %bcond_without freedv
-%bcond_with qt6
 Name:           sdrangel
 Version:        8.2.0
 Release:        0
@@ -64,6 +63,8 @@ Source14:       basis-check-data.tar.xz
 Patch0:         draco-emscripten-python3.patch
 # PATCH-FIX-OPENSUSE: basis-cxx17.patch -- embind needs C++17 (upstream pins C++11)
 Patch1:         basis-cxx17.patch
+# PATCH-FIX-UPSTREAM: qt6-gles-headers.patch -- drop unused desktop-only versioned QOpenGLFunctions includes (break the Qt6 build on GLES Qt platforms like Linux aarch64); https://github.com/f4exb/sdrangel/pull/3359
+Patch2:         qt6-gles-headers.patch
 # Repacked upstream archive minus its dist/ prebuilt blobs (rebuilt below)
 # and the empty src/zlib submodule placeholder filled from Source6
 # Source-Binary-Exception: wasm-splats-vendor.tar.xz:vendor-full/ring-*/pregenerated/* -- other-platform: Windows-only objects; Linux builds ring from its perlasm sources
@@ -84,7 +85,28 @@ BuildRequires:  nodejs
 BuildRequires:  patch
 BuildRequires:  pkgconfig
 BuildRequires:  python3-ply
+BuildRequires:  qt6-core-private-devel
+BuildRequires:  qt6-gui-private-devel
 BuildRequires:  serialdv-devel
+BuildRequires:  pkgconfig(Qt6Charts)
+BuildRequires:  pkgconfig(Qt6Core)
+BuildRequires:  pkgconfig(Qt6Location)
+BuildRequires:  pkgconfig(Qt6Multimedia)
+BuildRequires:  pkgconfig(Qt6MultimediaWidgets)
+BuildRequires:  pkgconfig(Qt6OpenGL)
+BuildRequires:  pkgconfig(Qt6OpenGLWidgets)
+BuildRequires:  pkgconfig(Qt6Positioning)
+BuildRequires:  pkgconfig(Qt6Quick)
+BuildRequires:  pkgconfig(Qt6QuickWidgets)
+BuildRequires:  pkgconfig(Qt6SerialPort)
+BuildRequires:  pkgconfig(Qt6StateMachine)
+BuildRequires:  pkgconfig(Qt6Svg)
+BuildRequires:  pkgconfig(Qt6SvgWidgets)
+BuildRequires:  pkgconfig(Qt6TextToSpeech)
+BuildRequires:  pkgconfig(Qt6WebEngineCore)
+BuildRequires:  pkgconfig(Qt6WebEngineWidgets)
+BuildRequires:  pkgconfig(Qt6WebSockets)
+BuildRequires:  pkgconfig(Qt6Widgets)
 BuildRequires:  pkgconfig(SoapySDR)
 BuildRequires:  pkgconfig(alsa)
 BuildRequires:  pkgconfig(codec2)
@@ -114,41 +136,6 @@ BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(opus)
 BuildRequires:  pkgconfig(uhd)
 Requires:       python3-requests
-%if 0%{with qt6}
-#BuildRequires:  libQt6Gui-private-headers-devel
-#BuildRequires:  qt6-core-private-devel
-%else
-BuildRequires:  libQt5Gui-private-headers-devel
-%endif
-%if 0%{with qt6}
-BuildRequires:  pkgconfig(Qt6Charts)
-BuildRequires:  pkgconfig(Qt6Core)
-BuildRequires:  pkgconfig(Qt6Multimedia)
-BuildRequires:  pkgconfig(Qt6MultimediaWidgets)
-BuildRequires:  pkgconfig(Qt6OpenGL)
-BuildRequires:  pkgconfig(Qt6OpenGLWidgets)
-BuildRequires:  pkgconfig(Qt6Positioning)
-BuildRequires:  pkgconfig(Qt6Quick)
-BuildRequires:  pkgconfig(Qt6QuickWidgets)
-BuildRequires:  pkgconfig(Qt6SerialPort)
-BuildRequires:  pkgconfig(Qt6StateMachine)
-BuildRequires:  pkgconfig(Qt6Svg)
-BuildRequires:  pkgconfig(Qt6WebSockets)
-BuildRequires:  pkgconfig(Qt6Widgets)
-%else
-BuildRequires:  pkgconfig(Qt5Charts)
-BuildRequires:  pkgconfig(Qt5Core)
-BuildRequires:  pkgconfig(Qt5Gamepad)
-BuildRequires:  pkgconfig(Qt5Multimedia)
-BuildRequires:  pkgconfig(Qt5OpenGL)
-BuildRequires:  pkgconfig(Qt5Positioning)
-BuildRequires:  pkgconfig(Qt5SerialPort)
-BuildRequires:  pkgconfig(Qt5Svg)
-BuildRequires:  pkgconfig(Qt5TextToSpeech)
-BuildRequires:  pkgconfig(Qt5WebEngine)
-BuildRequires:  pkgconfig(Qt5WebSockets)
-BuildRequires:  pkgconfig(Qt5Widgets)
-%endif
 %if 0%{?suse_version} >= 1550
 BuildRequires:  pkgconfig(opencv4)
 %else
@@ -163,7 +150,7 @@ BuildRequires:  pkgconfig(codec2)
 %endif
 
 %description
-SDRangel is an Open Source Qt5/OpenGL SDR and signal analyzer frontend
+SDRangel is an Open Source Qt6/OpenGL SDR and signal analyzer frontend
 to various hardware.
 
 %prep
@@ -185,6 +172,9 @@ tar -xzf %{SOURCE9} -C basis-univ --strip-components=1
 patch -p1 -s --no-backup-if-mismatch < %PATCH0
 # System emscripten embind needs C++17 (upstream pins C++11)
 patch -d basis-univ -p1 -s --no-backup-if-mismatch < %PATCH1
+# Qt on GLES platforms (Linux aarch64) ships no desktop-only
+# versioned QOpenGLFunctions headers; the includes are unused
+patch -p1 -s --no-backup-if-mismatch < %PATCH2
 
 %build
 # Rebuild the four dropped ThirdParty wasm blobs from source in place
@@ -292,9 +282,7 @@ cp basis-glue/basis_transcoder.wasm \
   plugins/feature/map/Cesium/ThirdParty/basis_transcoder.wasm
 export CXXFLAGS="%{optflags} -Wno-return-type -fpermissive"
 %cmake \
-%if 0%{with qt6}
   -DENABLE_QT6=ON \
-%endif
   -DCMAKE_SHARED_LINKER_FLAGS="" \
   -DCMAKE_SKIP_RPATH:BOOL=OFF \
   -DCMAKE_BUILD_TYPE=Release \

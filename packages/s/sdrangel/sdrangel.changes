@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec 15 12:38:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Switch to Qt6 (drop the Qt5 build entirely):
+  * Qt5 WebEngine is gone from Factory (boo#1273167), so the
+    Qt5 build is unresolvable on every hardware:sdr repository;
+    the Qt6 build is now the only one.
+  * Drop the Qt5 BuildRequires: libQt5Gui-private-headers-devel,
+    pkgconfig(Qt5Charts), pkgconfig(Qt5Core),
+    pkgconfig(Qt5Gamepad), pkgconfig(Qt5Multimedia),
+    pkgconfig(Qt5OpenGL), pkgconfig(Qt5Positioning),
+    pkgconfig(Qt5SerialPort), pkgconfig(Qt5Svg),
+    pkgconfig(Qt5TextToSpeech), pkgconfig(Qt5WebEngine),
+    pkgconfig(Qt5WebSockets), pkgconfig(Qt5Widgets).
+  * Add the Qt6 modules the 8.2.0 sources need:
+    qt6-core-private-devel, qt6-gui-private-devel,
+    pkgconfig(Qt6Location), pkgconfig(Qt6SvgWidgets),
+    pkgconfig(Qt6TextToSpeech), pkgconfig(Qt6WebEngineCore),
+    pkgconfig(Qt6WebEngineWidgets).
+  * Fix the Qt6 build on GLES Qt platforms (Linux aarch64)
+    with qt6-gles-headers.patch (upstream PR #3359): drop the
+    unused desktop-only QOpenGLFunctions includes.
+- Update the package description to Qt6.
+
+-------------------------------------------------------------------
 Sat Nov 14 07:49:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 8.2.0
@@ -4649,4 +4673,3 @@ Sun Dec 27 17:35:51 UTC 2015 - mardnh@gmx.de
 Fri Dec 25 19:59:39 UTC 2015 - mardnh@gmx.de
 
 - initial package, version 0.0.0.git1451069985.8065c41
-
