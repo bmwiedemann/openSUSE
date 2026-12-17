@@ -17,7 +17,7 @@
 
 
 Name:           nono-cli
-Version:        0.83.0
+Version:        0.84.0
 Release:        0
 Summary:        CLI for nono capability-based sandbox
 # Legal-Review-Notice: licences of the Rust crates statically linked into the
