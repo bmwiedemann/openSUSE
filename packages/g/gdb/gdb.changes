@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Wed Dec 16 10:25:22 UTC 2026 - Tom de Vries <tdevries@suse.com>
+
+- Update gcc-objc dependency workaround to work for SLFO again.
+
+-------------------------------------------------------------------
+Tue Dec 15 16:10:08 UTC 2026 - Tom de Vries <tdevries@suse.com>
+
+- Patches added:
+  * gdb-use-xml_getcurrentlinenumber64-with-expat-2.9.0.patch
+
+-------------------------------------------------------------------
+Tue Dec 15 14:33:31 UTC 2026 - Tom de Vries <tdevries@suse.com>
+
+- Remove obsolete suse_version >= 1320 check.
+
+-------------------------------------------------------------------
+Tue Dec 15 14:16:44 UTC 2026 - Tom de Vries <tdevries@suse.com>
+
+- Add COPYING3.LIB.
+
+-------------------------------------------------------------------
+Tue Dec 15 14:10:11 UTC 2026 - Tom de Vries <tdevries@suse.com>
+
+- Add COPYING2.1.LIB.
+
+-------------------------------------------------------------------
+Tue Dec 15 12:46:52 UTC 2026 - Tom de Vries <tdevries@suse.com>
+
+- Add missing COPYING / COPYING.LIB / COPYING3 files in gdbserver
+  package.
+
+-------------------------------------------------------------------
+Tue Dec 15 12:40:02 UTC 2026 - Tom de Vries <tdevries@suse.com>
+
+- Add missing MIT license in gdbserver package.
+
+-------------------------------------------------------------------
 Mon Nov  2 09:50:11 UTC 2026 - Tom de Vries <tdevries@suse.com>
 
 - Patches added (testsuite):

@@ -298,6 +298,7 @@ Patch2705:      gdb-testsuite-fix-timeout-in-gdb.base-foll-fork-sysc.patch
 Patch2706:      gdb-testsuite-fix-timeout-in-gdb.threads-vfork-multi.patch
 Patch2707:      gdb-testsuite-handle-help-timeout-in-gdb.python-pyth.patch
 Patch2708:      gdb-testsuite-fix-fail-in-gdb.server-multi-ui-errors.patch
+Patch2709:      gdb-use-xml_getcurrentlinenumber64-with-expat-2.9.0.patch
 
 # Backport from gdb-patches
 
@@ -498,7 +499,7 @@ BuildRequires:  sharutils
 BuildRequires:  gcc-fortran
 BuildRequires:  gcc-objc
 
-%if 0%{?suse_version} == 1600 || 0%{?suse_version} == 1610
+%if 0%{?suse_version} >= 1600 && 0%{?suse_version} < 1699
 # Workaround "unresolvable: have choice: libobjc4-gcc13 libobjc4-gcc15" on
 # 16.1 and SLFO.
 BuildRequires: libobjc4-gcc13
@@ -625,7 +626,7 @@ and printing their data.
 
 %package -n gdbserver
 Summary:        A standalone server for GDB (the GNU source-level debugger)
-License:        GPL-3.0-only WITH GCC-exception-3.1 AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
+License:        GPL-3.0-only WITH GCC-exception-3.1 AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later AND MIT
 Group:          Development/Tools/Debuggers
 
 %description -n gdbserver
@@ -758,6 +759,7 @@ find -name "*.info*"|xargs rm -f
 %patch -P 2706 -p1
 %patch -P 2707 -p1
 %patch -P 2708 -p1
+%patch -P 2709 -p1
 
 %patch -P 3000 -p1
 %patch -P 3001 -p1
@@ -808,6 +810,9 @@ rm -f gdb/doc/*.info-*
 # - https://sourceware.org/pipermail/gdb/2021-July/049552.html
 # - https://sourceware.org/bugzilla/show_bug.cgi?id=27808
 rm -f gdb/doc/GDBvn.texi
+
+# COPYING.LIB is v2.0, so rename the v2.1 one using a unique name.
+cp libiberty/COPYING.LIB COPYING2.1.LIB
 
 %build
 
@@ -1291,11 +1296,7 @@ fi
 %files
 %defattr(-,root,root)
 %doc README NEWS
-%if 0%{suse_version} >= 1320
-%license COPYING3 COPYING COPYING.LIB
-%else
-%doc COPYING3 COPYING COPYING.LIB
-%endif
+%license COPYING3 COPYING COPYING.LIB COPYING2.1.LIB COPYING3.LIB
 %{_bindir}/gcore
 %{_mandir}/*/gcore.1*
 %{_bindir}/gdb
@@ -1325,6 +1326,7 @@ fi
 %ifnarch sparcv9 hppa
 %files -n gdbserver
 %defattr(-,root,root)
+%license COPYING3 COPYING COPYING.LIB COPYING2.1.LIB COPYING3.LIB
 %{_bindir}/gdbserver
 %{_mandir}/*/gdbserver.1*
 %if %{have_inproctrace}
