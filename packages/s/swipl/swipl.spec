@@ -17,12 +17,12 @@
 
 
 Name:           swipl
-Version:        11.0.0
+Version:        11.1.1
 Release:        0
 Summary:        Prolog Compiler
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            https://www.swi-prolog.org
-Source0:        https://www.swi-prolog.org/download/stable/src/swipl-%{version}.tar.gz
+Source0:        https://www.swi-prolog.org/download/devel/src/swipl-%{version}.tar.gz
 Source98:       swipl-rpmlintrc
 # For SOURCE_DATE_EPOCH variable- reproducible builds
 Source99:       %{name}.changes
@@ -78,8 +78,20 @@ Emacs interface, a very fast compiler,and an X11 interface using XPCE.
 %prep
 %autosetup -p1
 
-sed -i -e "s|#!%{_bindir}/env swipl|#!%{_bindir}/swipl|" \
+# Fix shebang in protoc-gen-swipl
+sed -i -e "s|^#!%{_bindir}/env\s\+\(-S\s\+\)\?swipl|#!%{_bindir}/swipl|" \
     packages/protobufs/bootstrap/protoc-gen-swipl
+
+# Remove shebang from non-executable example and customisation scripts
+for f in customize/edit \
+         packages/http/examples/linux-init-script \
+         packages/jpl/src/examples/java/zahed/run.sh \
+         packages/pldoc/server/man_server.pl \
+         packages/protobufs/interop/test_read.py \
+         packages/protobufs/interop/test_write.py \
+         packages/stomp/examples/server-loop.sh; do
+    sed -i -e '1{/^#!/d}' "$f"
+done
 
 %build
 export LANG=C.utf8
@@ -93,10 +105,6 @@ export SOURCE_DATE_EPOCH="$(sed -n '/^----/n;s/ - .*$//;p;q' %{SOURCE99} | date 
 %install
 export LANG=C.utf8
 %cmake_install
-
-# # Fix script
-# chmod +x %%{buildroot}%%{_libdir}/swipl-%%{version}/library/dialect/sicstus/swipl-lfr.pl
-# sed -i "s@%%{_bindir}/../swipl.sh@%%{_bindir}/swipl@" %%{buildroot}%%{_docdir}/%%{name}-%%{version}/packages/examples/pldoc/man_server.pl
 
 # Create common symlink for "pl"
 ln -s swipl %{buildroot}%{_bindir}/pl

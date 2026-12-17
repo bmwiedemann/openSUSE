@@ -325,4 +325,41 @@ the list of changes is still too long to enumerate here.
     fixing GCC 16 build failures on ppc64le and s390x.</comment>
     <requestid>1399882</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>24ed07a74baac21b0adf4c1e8fd7308c</srcmd5>
+    <version>11.1.1</version>
+    <time>1797537052</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 11.1.1 (development series):
+  * SECURITY: http_peer/2 only trusts proxy headers
+    (X-Forwarded-For, X-Real-IP, Fastly-Client-IP) from
+    non-global peers or hosts accepted by the new
+    http:trusted_proxy/1 hook.
+  * New setting http:server_error_details to hide internal
+    error details in 500 replies; pengines gain session_limit
+    and peer_limit settings.
+  * tcp_connect/3 and http_open/3 gain address_filter(:Filter);
+    new ip_class/2 and process_command_line/2.
+  * http_open_session/2 renew(keep) and
+    http_set_session_options/1 secure(auto).
+  * MODIFIED: member/2 raises a type error on a non-list (new
+    ill_typed flag restores silent failure); member/2 and
+    memberchk/2 are faster.
+  * MODIFIED: a cut over an incomplete table now raises
+    permission_error(cut, incomplete_table, PI), as in XSB.
+  * New library(prolog_call_cycles) and XSB-compatible
+    library(prolog_auto_table) (auto_table/0,
+    auto_table_learn/2,3).
+  * Many tabling and WFS fixes (#1602, #1603, #1604, #1605,
+    #1606, #1607), subsumptive tabling enhancements (#1609),
+    and table space reclamation fixes.
+  * Fix undo/1 losing scheduled goals after GC (#1596).
+  * Fix atom-GC race with findall/3 on weakly ordered CPUs
+    (ARM, POWER, LoongArch).
+  * sub_atom_icasechk/3 fixed for Unicode case folding.
+  * get_assoc/3 lookup implemented in C.
+  * nlp: fix crash in porter_stem/2 and unaccent/2 on long
+    words on 32-bit systems.</comment>
+    <requestid>1406640</requestid>
+  </revision>
 </revisionlist>
