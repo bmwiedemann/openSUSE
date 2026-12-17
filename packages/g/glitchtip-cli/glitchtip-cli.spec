@@ -16,18 +16,15 @@
 #
 
 
-# Unreleased commit after 1.0.0: it fixes "login --url" not saving the URL,
-# which made later commands send the token to the sentry.io default
-%global commit d3f990db41d8d05c9450855dad2715ec77ecdd97
 Name:           glitchtip-cli
-Version:        1.0.1~git20260604.d3f990d
+Version:        1.1.0
 Release:        0
 Summary:        Command-line client for GlitchTip
 # glitchtip-cli is MIT; the rest comes from the crates of Cargo.lock, taking
 # MIT or Apache-2.0 where a crate offers a choice
-License:        MIT AND Apache-2.0 AND BSD-3-Clause AND CDLA-Permissive-2.0 AND ISC AND MPL-2.0 AND Unicode-3.0 AND Zlib
+License:        MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CDLA-Permissive-2.0 AND ISC AND MPL-2.0 AND Unicode-3.0 AND Zlib
 URL:            https://gitlab.com/glitchtip/glitchtip-cli
-Source0:        https://gitlab.com/glitchtip/glitchtip-cli/-/archive/%{commit}/glitchtip-cli-%{commit}.tar.gz
+Source0:        https://gitlab.com/glitchtip/glitchtip-cli/-/archive/v%{version}/glitchtip-cli-v%{version}.tar.gz
 # Crates of Cargo.lock, made by the cargo_vendor service
 Source1:        vendor.tar.zst
 BuildRequires:  cargo
@@ -42,11 +39,12 @@ BuildRequires:  git-core
 %description
 glitchtip-cli is the command-line client of GlitchTip, an open source
 error tracking platform compatible with the Sentry SDKs. It manages
-releases and deploys, sends test events and envelopes, and lists
-organizations, projects, issues and events of a GlitchTip server.
+releases and deploys, uploads source maps, sends test events and
+envelopes, and lists organizations, projects, issues and events of a
+GlitchTip server.
 
 %prep
-%autosetup -p1 -n glitchtip-cli-%{commit} -a1
+%autosetup -p1 -n glitchtip-cli-v%{version} -a1
 
 %build
 %{cargo_build}

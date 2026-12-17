@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 16 10:08:44 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Update to 1.1.0:
+  * Upload source maps as an artifact bundle, as GlitchTip expects
+    (GitLab glitchtip/glitchtip-cli issue 1), and add "sourcemaps
+    upload --wait", which waits until the server has stored the files
+  * Fix source map handling: follow maps only inside the upload
+    paths, normalize their paths, send the map URL relative to its
+    source, name the organization by slug, accept null headers
+  * Show issue IDs in "issues", add --query, accept short IDs
+  * Split large debug files into several chunks on upload, and
+    report errors when every file of a batch fails
+  * Use the system's CA certificates, and the bundled roots only
+    when the system has none
+  * Require the configured port in chunk-upload URLs
+  * Update reqwest to 0.13, zip to 9 and other crates; build with
+    Rust 1.100
+- Build from the v1.1.0 tag instead of the unreleased commit
+  d3f990d, which the release includes
+- Add BSD-2-Clause to License: zstd's legacy decoders, built in
+  through symbolic-debuginfo
+- Mention source map upload in the description
+
+-------------------------------------------------------------------
 Fri Dec  4 17:15:03 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
 
 - Describe what the package does in the summary and description

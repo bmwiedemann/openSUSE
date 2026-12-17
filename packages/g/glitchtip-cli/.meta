@@ -1,5 +1,6 @@
 <package name="glitchtip-cli" project="openSUSE:Factory">
   <title></title>
   <description></description>
+  <devel project="server:monitoring:glitchtip" package="glitchtip-cli"/>
   <url>https://gitlab.com/glitchtip/glitchtip-cli</url>
 </package>

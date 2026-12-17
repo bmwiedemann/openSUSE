@@ -15,4 +15,31 @@ sorts before the next release.
 Crates vendored with cargo_vendor; %check runs upstream's test suite.</comment>
     <requestid>1403622</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>62d8c91e8dc88f9c1f55e2aded4f7c9e</srcmd5>
+    <version>1.1.0</version>
+    <time>1797537001</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 1.1.0:
+  * Upload source maps as an artifact bundle, as GlitchTip expects
+    (GitLab glitchtip/glitchtip-cli issue 1), and add &quot;sourcemaps
+    upload --wait&quot;, which waits until the server has stored the files
+  * Fix source map handling: follow maps only inside the upload
+    paths, normalize their paths, send the map URL relative to its
+    source, name the organization by slug, accept null headers
+  * Show issue IDs in &quot;issues&quot;, add --query, accept short IDs
+  * Split large debug files into several chunks on upload, and
+    report errors when every file of a batch fails
+  * Use the system's CA certificates, and the bundled roots only
+    when the system has none
+  * Require the configured port in chunk-upload URLs
+  * Update reqwest to 0.13, zip to 9 and other crates; build with
+    Rust 1.100
+- Build from the v1.1.0 tag instead of the unreleased commit
+  d3f990d, which the release includes
+- Add BSD-2-Clause to License: zstd's legacy decoders, built in
+  through symbolic-debuginfo
+- Mention source map upload in the description</comment>
+    <requestid>1406518</requestid>
+  </revision>
 </revisionlist>
