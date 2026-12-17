@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 15 08:18:57 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 2.8.22:
+  + This release fixes some memory leaks.
+
+-------------------------------------------------------------------
 Fri Dec 11 12:29:09 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Explicitly block psutils from the dep tree to break a cycle: groff-full
