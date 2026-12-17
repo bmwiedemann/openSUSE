@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Thu Dec 17 07:29:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.163 (crosses 0.1.162; templates
+  grow 775 to 795):
+  * 0.1.162 adds 9 template JSONs: Fal Recast Pro
+    character replacement, 2 LTX Video (AlphaGen and
+    layout-to-render), 3 Meshy 7.5 (image, multi-image
+    and text to model), Nano Banana 3 upscale, VEED
+    Fabric 2.0 talking photo and Viggle video remake,
+    plus refreshed search indexes
+  * 0.1.163 adds 11 template JSONs: 2 Seed3D 3.0
+    (image-to-mesh and image-to-model), 7 Hi3D 3.0
+    (image-to-model, image-to-relief, multicolor,
+    multi-view-to-model, split, texture and textured
+    multi-view models), Comfy Tatami image-to-material
+    and text-to-material, plus refreshed search indexes
+  * Simplifies the HeyGen Avatar 6 identity-to-video
+    template (drops the parked voice-clone groups)
+    and re-saves the 2 FLUX.3 Klein image-edit
+    templates (MarkdownNote wording fix)
+- No code or dependency change: the sdist still declares no
+  runtime requirements
+
+-------------------------------------------------------------------
 Tue Dec 15 05:11:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.161 (templates grow 772 to 775):

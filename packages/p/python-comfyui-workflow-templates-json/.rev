@@ -461,4 +461,12 @@ entries are re-sorted. Data only, no code or dependency change.</comment>
     <comment>Update python-comfyui-workflow-templates-json to 0.1.161: 3 Pixverse v7 video templates, refreshed indexes.</comment>
     <requestid>1406227</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>d4351006ca18e7e76bd11c7938a048ac</srcmd5>
+    <version>0.1.163</version>
+    <time>1797537092</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-json to 0.1.163: 20 new templates (775 to 795), no dependency change.</comment>
+    <requestid>1406730</requestid>
+  </revision>
 </revisionlist>
