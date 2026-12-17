@@ -90,4 +90,37 @@
     <comment></comment>
     <requestid>846187</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>8e250d5b82274acb8543a08855a87eb6</srcmd5>
+    <version>2.230000</version>
+    <time>1797536972</time>
+    <user>dimstar_suse</user>
+    <comment>- Keep unnormalized version format for now, as the recent releases contain
+  security fixes and some modules still require the long version.
+
+- updated to 2.23
+   see /usr/share/doc/packages/perl-File-Path/Changes
+  2.23 Sat Dec 12 07:37:11 AM EST 2026
+      - Updated metadata per patch by Mohammad S Anwar (FP GH 6)
+      - Updated contributors
+      - No change in functionality from 2.21.
+  2.22 Sat Dec 12 06:31:30 AM EST 2026
+      - Reworks part of t/Path.t to account for CPANtesters failures on Android and
+        Solaris, reported and patched by Chad Granum with LLM assistance.  No
+        changes in functionality from 2.21.
+  2.21 Fri Dec 11 07:05:37 AM EST 2026
+      - Addressed 4 security/platform vulnerabilities reported by CPAN security
+        team.
+        CVE-2026-139841: make_path applies chmod/owner by name after mkdir [bsc#1295840]
+        CVE-2026-139842: make_path recurses once per missing component [bsc#1295841]
+        CVE-2026-139843: remove_tree holds the whole path at every level [bsc#1295842]
+        CVE-2026-139845: remove_tree's fallback open blocks on a FIFO [bsc#1295843]
+        Includes code &quot;Co-Authored-By: Claude Opus 5.5&quot;
+  2.20 Wed Dec  2 07:32:56 AM EST 2026
+      - Update bug tracker info only per communication from Timothy Legge;
+        no change in functionality.
+  2.19 Thu Nov 26 01:38:54 PM EST 2026
+      - Update bug tracker info only; no change in functionality.</comment>
+    <requestid>1406568</requestid>
+  </revision>
 </revisionlist>
