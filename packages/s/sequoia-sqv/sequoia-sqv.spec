@@ -68,15 +68,17 @@ Fish command line completion support for %{name}.
 %autosetup -p1 -a1
 
 %build
+export ASSET_OUT_DIR="$PWD/target/assets"
 %{cargo_build} --no-default-features --features crypto-openssl
 
 %install
+export ASSET_OUT_DIR="$PWD/target/assets"
 %{cargo_install} --no-default-features --features crypto-openssl
 
-install -Dm644 %{_builddir}/%{name}-%{version}/target/release/build/%{name}-*/out/shell-completions/sqv.bash %{buildroot}%{_datadir}/bash-completion/completions/sqv
-install -Dm644 %{_builddir}/%{name}-%{version}/target/release/build/%{name}-*/out/shell-completions/_sqv %{buildroot}%{_datadir}/zsh/site-functions/_sqv
-install -Dm644 %{_builddir}/%{name}-%{version}/target/release/build/%{name}-*/out/shell-completions/sqv.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/sqv.fish
-install -Dm644 %{_builddir}/%{name}-%{version}/target/release/build/%{name}-*/out/man-pages/sqv*.1 -t %{buildroot}%{_mandir}/man1/
+install -Dm644 "$ASSET_OUT_DIR"/shell-completions/sqv.bash %{buildroot}%{_datadir}/bash-completion/completions/sqv
+install -Dm644 "$ASSET_OUT_DIR"/shell-completions/_sqv %{buildroot}%{_datadir}/zsh/site-functions/_sqv
+install -Dm644 "$ASSET_OUT_DIR"/shell-completions/sqv.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/sqv.fish
+install -Dm644 "$ASSET_OUT_DIR"/man-pages/sqv*.1 -t %{buildroot}%{_mandir}/man1/
 
 %check
 %{cargo_test} --no-default-features --features crypto-openssl
