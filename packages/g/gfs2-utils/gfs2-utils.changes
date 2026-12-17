@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Tue Dec 15 11:30:50 UTC 2026 - Heming Zhao <heming.zhao@suse.com>
+
+- Change the gfs2-utils project website
+  * update URL and Source in gfs2-utils.spec to match the new official site 
+  * update gfs2-utils-3.5.1.tar.gz from official site
+
+-------------------------------------------------------------------
+Mon Dec 14 07:16:05 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the gfs2-utils-tests subpackage with the upstream Autotest suite.
+  * Run /usr/libexec/gfs2-utils-tests/run to test the installed gfs2 tools.
+
+-------------------------------------------------------------------
 Tue Mar 11 03:52:00 UTC 2025 - Heming Zhao <heming.zhao@suse.com>
 
 - Add 'Recommends: gfs2-kmp' to the spec file.

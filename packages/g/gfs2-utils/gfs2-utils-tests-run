@@ -1,0 +1,93 @@
+#!/bin/sh
+# Run the upstream gfs2-utils Autotest suite against the installed tools.
+set -u
+here=$(cd "$(dirname "$0")" && pwd)
+
+PATH="@SBINDIR@:$here/bin:$here:$PATH"
+export PATH
+AUTOTEST_PATH="@SBINDIR@:$here/bin:$here"
+export AUTOTEST_PATH
+utf8_locale=$(locale -a 2>/dev/null | grep -Ei '^C\.utf-?8$' | head -n 1)
+if [ -n "$utf8_locale" ]; then
+	LC_ALL=$utf8_locale
+else
+	LC_ALL=C
+fi
+export LC_ALL
+
+for f in testsuite atlocal rgskipcheck.sh rgrifieldscheck.sh bin/gfs2l bin/nukerg; do
+	if [ ! -e "$here/$f" ]; then
+		echo "FAIL setup: missing $here/$f" >&2
+		echo "SUMMARY: pass=0 fail=1 skip=0"
+		exit 1
+	fi
+done
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/gfs2-utils-tests.XXXXXX") || {
+	echo "FAIL setup: mktemp failed" >&2
+	echo "SUMMARY: pass=0 fail=1 skip=0"
+	exit 1
+}
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cp "$here/testsuite" "$work/testsuite" || exit 1
+grep -q '^GFS_TGT=' "$here/atlocal" || {
+	echo "FAIL setup: GFS_TGT not found in atlocal" >&2
+	echo "SUMMARY: pass=0 fail=1 skip=0"
+	exit 1
+}
+sed "s|^GFS_TGT=.*|GFS_TGT=$work/testvol|" "$here/atlocal" > "$work/atlocal" || exit 1
+
+cd "$work" || exit 1
+
+list=$(sh ./testsuite --list 2>&1) || {
+	printf '%s\n' "$list"
+	echo "FAIL setup: cannot list the tests" >&2
+	echo "SUMMARY: pass=0 fail=1 skip=0"
+	exit 1
+}
+ids=$(printf '%s\n' "$list" | sed -n 's/^ *\([0-9][0-9]*\):.*/\1/p')
+if [ -z "$ids" ]; then
+	echo "FAIL setup: no tests found" >&2
+	echo "SUMMARY: pass=0 fail=1 skip=0"
+	exit 1
+fi
+
+pass=0
+fail=0
+skip=0
+timeout_secs=${GFS2_UTILS_TEST_TIMEOUT:-300}
+for id in $ids; do
+	name=$(printf '%s\n' "$list" | sed -n "s/^ *$id: *//p")
+	log="$work/test-$id.log"
+	if command -v timeout >/dev/null 2>&1; then
+		timeout -k 10 "$timeout_secs" sh ./testsuite "$id" >"$log" 2>&1
+		rc=$?
+	else
+		sh ./testsuite "$id" >"$log" 2>&1
+		rc=$?
+	fi
+	case $rc in
+	0)
+		pass=$((pass + 1))
+		echo "ok $id $name"
+		;;
+	77)
+		skip=$((skip + 1))
+		echo "skip $id $name (autotest skip)"
+		;;
+	124|137)
+		fail=$((fail + 1))
+		echo "FAIL $id $name (timeout after ${timeout_secs}s)"
+		sed 's/^/    /' "$log"
+		;;
+	*)
+		fail=$((fail + 1))
+		echo "FAIL $id $name"
+		sed 's/^/    /' "$log"
+		;;
+	esac
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
