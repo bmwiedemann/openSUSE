@@ -541,4 +541,12 @@
   openresty/luajit2/pull/236#issuecomment-4706366520</comment>
     <requestid>1359644</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>682da01667f3237f5f8a179560913f5a</srcmd5>
+    <version>2.1.20261023</version>
+    <time>1797536959</time>
+    <user>dimstar_suse</user>
+    <comment>Don't use URLs for Source|Patch from GitHub.</comment>
+    <requestid>1406271</requestid>
+  </revision>
 </revisionlist>

@@ -1,7 +1,7 @@
 #
-# spec file for package luajit2
+# spec file for package luajit
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -19,8 +19,8 @@
 %define so_ver 2
 %define lib_ver 5_1-%{so_ver}
 %define major 2.1
-%define minor 20250826
-%define upstream 1756211046
+%define minor 20261023
+%define upstream 1792727891
 Name:           luajit
 Version:        %{major}.%{minor}
 %if 0%{?suse_version} > 1500
@@ -31,13 +31,15 @@ Version:        %{major}.%{minor}
 Release:        0
 Summary:        JIT compiler for Lua language
 License:        MIT
-URL:            https://github.com/openresty/%{name}
-
+URL:            https://github.com/openresty/luajit2
 Source0:        https://github.com/openresty/luajit2/archive/refs/tags/v%{major}-%{minor}.tar.gz#/luajit2-%{major}-%{minor}.tar.gz
 Source1:        baselibs.conf
-# https://patch-diff.githubusercontent.com/raw/openresty/luajit2/pull/236.patch#/riscv64-support.patch
+# PATCH-FEATURE-UPSTREAM riscv64-support.patch gh#openresty/luajit2!236 mcepl@suse.com
+# Add support for Riscv64 CPU
 Patch0:         riscv64-support.patch
-# https://github.com/openresty/luajit2/pull/245/commits/8e40aca7b3a919456b15698273e9b00e9250e769.patch#/loong64-support.patch
+# PATCH-FEATURE-UPSTREAM loong64-support.patch mcepl@suse.com
+# From https://salsa.debian.org/lua-team/luajit/-/raw/debian/latest/debian/patches/0004_support_loong64.patch#/loong64-support.patch
+# Add support for loong64 CPU
 Patch1:         loong64-support.patch
 BuildRequires:  pkgconfig
 BuildRequires:  lua-macros
@@ -48,10 +50,7 @@ Provides:       moonjit = %{version}-%{release}
 Obsoletes:      moonjit < %{version}
 Provides:       lua = %{version}-%{release}
 Provides:       Lua(API) = %{major}
-# lj_arch.h:441:2: error: #error "No target architecture defined"
-# ExclusiveArch:  x86_64 %%{ix86} aarch64 %%{arm} ppc mips mips64 mips64el s390x
-# Both lua51 and luajit use %%{_libdir}/lua/%%{abi_ver}
-Provides:      lua51
+Provides:       lua51
 %if %{with libalternatives}
 BuildRequires:  alts
 BuildRequires:  lua-interpreter
@@ -60,6 +59,14 @@ Requires:       lua-interpreter
 %else
 Requires(post): update-alternatives
 Requires(postun): update-alternatives
+%endif
+
+# SLFO 16.x (suse_version 1610-1698) does not package
+# perl(Test::LongString) yet; tests are off there until it is added.
+%if 0%{?suse_version} < 1610 || 0%{?suse_version} >= 1699
+BuildRequires:  perl(IPC::Run3)
+BuildRequires:  perl(Test::Base)
+BuildRequires:  perl(Test::LongString)
 %endif
 
 %description
@@ -158,6 +165,26 @@ ln -s luajit.pc %{buildroot}%{_libdir}/pkgconfig/lua.pc
 if [ "$1" = 0 ] ; then
     %{_sbindir}/update-alternatives --remove lua %{_bindir}/lua%{abi_ver}
 fi
+%endif
+
+%check
+# t/ is a Perl/TAP suite (Test::Base); prove is the runner upstream CI uses.
+export LUA_INIT="package.path='%{_builddir}/luajit2-%{major}-%{minor}/src/?.lua;'..package.path"
+export PATH="%{_builddir}/luajit2-%{major}-%{minor}/src:$PATH"
+%if 0%{?suse_version} >= 1610 && 0%{?suse_version} < 1699
+# SLFO 16.x does not package perl(Test::LongString) yet; tests stay off
+# until it is added.
+%else
+%ifarch s390x
+# s390x has no JIT backend (LJ_ARCH_NOJIT); only the interpreter test can run.
+prove t/isarr-interp.t
+%else
+%if 0%{?__isa_bits} == 32
+# t/exdata*.t hardcode 64-bit pointer values.
+rm -f t/exdata.t t/exdata2.t
+%endif
+prove t/
+%endif
 %endif
 
 %ldconfig_scriptlets -n lib%{name}-%{lib_ver}
