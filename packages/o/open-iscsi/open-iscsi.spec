@@ -47,7 +47,7 @@
 %define iscsi_minor_release 1
 %define iscsi_patch_release 13
 %define iscsi_patch_release_suse %{iscsi_patch_release}.suse
-%define iscsi_service_tag 4.dc2446a1
+%define iscsi_service_tag 8.b374e560
 %define libname libopeniscsiusr0
 %define libversion 0.2.0
 Name:           open-iscsi

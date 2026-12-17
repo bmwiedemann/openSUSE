@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Mon Dec 14 15:41:05 UTC 2026 - Ales Novak <alnovak@suse.com>
+
+- Update to version 2.1.13.suse+8.b374e560:
+  * iscsiuio: fix out-of-bounds read and ARP poisoning in IPv6 ND handlers
+    (bsc#1287367 CVE-2026-115486)
+  * iscsiuio: fix DHCPv6 vendor option out-of-bounds read and write
+    (bsc#1287368 CVE-2026-115485)
+  * iscsiuio: fix heap out-of-bounds read in DHCPv4 option parser
+    (bsc#1287369 CVE-2026-115484)
+
+-------------------------------------------------------------------
 Tue Oct 06 16:14:10 UTC 2026 - Lee Duncan <lduncan@suse.com>
 
 - Update to version 2.1.13.suse+4.dc2446a1:

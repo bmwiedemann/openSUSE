@@ -1192,4 +1192,12 @@
     + bsc#1275262/CVE-2026-18728</comment>
     <requestid>1383357</requestid>
   </revision>
+  <revision rev="143" vrev="115">
+    <srcmd5>0c532a5d4a374bfd38e20b88e4a7791c</srcmd5>
+    <version>unknown</version>
+    <time>1797536968</time>
+    <user>dimstar_suse</user>
+    <comment>CVE fixes from upstream.</comment>
+    <requestid>1406516</requestid>
+  </revision>
 </revisionlist>
