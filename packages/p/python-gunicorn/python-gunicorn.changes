@@ -1,7 +1,8 @@
 -------------------------------------------------------------------
 Tue Nov 24 13:06:02 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
-- Update to 27.0.1 (CVE-2026-134821, bsc#1291340)
+- Update to 27.0.1 (CVE-2026-134821, bsc#1291340, CVE-2026-134820,
+  bsc#1291339)
   * Eventlet worker removed: The eventlet worker class has been dropped. Migrate
     to gevent, gthread, or tornado.
   * New end-to-end compatibility test harness covering Starlette, FastAPI, Litestar,
