@@ -1,0 +1,4 @@
+<package name="openshell-sandbox-image" project="openSUSE:Factory">
+  <title>openSUSE Tumbleweed BCI OpenShell sandbox runtime</title>
+  <description>Static OpenShell sandbox runtime, side-loaded into workload containers by the OpenShell Podman driver.</description>
+</package>
