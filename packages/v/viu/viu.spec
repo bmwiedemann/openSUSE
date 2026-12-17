@@ -17,7 +17,7 @@
 
 
 Name:           viu
-Version:        1.6.1
+Version:        1.7.0
 Release:        0
 Summary:        Terminal image viewer with native support
 # Legal-Review-Notice: viu itself is MIT; the statically linked
@@ -28,13 +28,6 @@ URL:            https://github.com/atanunq/viu
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
 BuildRequires:  cargo-packaging
-# sixel-sys 0.5.0 (via viuer) builds the bundled libsixel with
-# autotools: a C++ compiler for its compiler probing, and the
-# autotools chain for its autoreconf run.
-BuildRequires:  gcc-c++
-BuildRequires:  autoconf
-BuildRequires:  automake
-BuildRequires:  libtool
 
 %description
 A small command-line application to view images from the terminal written
@@ -46,12 +39,13 @@ are displayed instead.
 %autosetup -a1 -p1
 
 %build
-%{cargo_build} --features sixel
+%{cargo_build}
 
 %install
-# Keep the braces: without them rpm parses the trailing cargo flags
-# as macro options and the spec fails to parse (parameterized-macro trap).
-%{cargo_install} --features sixel
+%{cargo_install}
+
+%check
+%{cargo_test}
 
 %files
 %license LICENSE*

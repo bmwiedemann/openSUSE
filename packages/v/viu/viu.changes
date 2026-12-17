@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec 16 12:55:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.7.0:
+  * Enable the icy_sixel SIXEL backend by default
+  * Update viuer to 0.12: the pure-Rust icy_sixel backend replaces
+    the bundled libsixel (sixel-sys is gone)
+- Drop the --features sixel flag: upstream removed the feature now
+  that SIXEL support is built by default
+- Drop autoconf, automake, libtool and gcc-c++ BuildRequires:
+  viuer 0.12 uses the pure-Rust icy_sixel backend and nothing
+  builds bundled C/C++ anymore
+- Run the upstream test suite in %check
+
+-------------------------------------------------------------------
 Sun Oct 18 06:12:22 UTC 2026 - Martin Pluskal <martin@pluskal.org>
 
 - Update to 1.6.1:
@@ -20,4 +34,3 @@ Thu Mar 13 15:20:32 UTC 2025 - Andrea Manzini <andrea.manzini@suse.com>
 Thu Dec 28 23:23:56 UTC 2023 - Muhammad Akbar Yanuar Mantari <mantarimay@pm.me>
 
 - Initial package
-

@@ -23,4 +23,12 @@
     <comment>1</comment>
     <requestid>1386244</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>213dd1a8c1363d47bec7dd6596c7e5f9</srcmd5>
+    <version>1.7.0</version>
+    <time>1797537009</time>
+    <user>dimstar_suse</user>
+    <comment>Update viu to 1.7.0: icy_sixel SIXEL backend by default, pure-Rust replaces bundled libsixel.</comment>
+    <requestid>1406541</requestid>
+  </revision>
 </revisionlist>
