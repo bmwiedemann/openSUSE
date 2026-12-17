@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 16 16:20:26 UTC 2026 - Christoph Junghans <junghans@votca.org>
+
+- Add 0001-xtp-tests-libecpint-1.1-reference-for-large_l_test-b.patch 
+  from upstream to fix build with libecpint-1.1.0, drop in next release
+  ([gh#votca/votca#1284])
+
+-------------------------------------------------------------------
 Thu Dec 10 10:45:01 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Deselect unit_test_aopotential in %check: ECP reference values

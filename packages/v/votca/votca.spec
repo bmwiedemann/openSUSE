@@ -35,6 +35,9 @@ License:        Apache-2.0
 Group:          Productivity/Scientific/Chemistry
 URL:            https://www.votca.org
 Source0:        https://github.com/votca/votca/archive/v%{uversion}.tar.gz#/%{name}-%{uversion}.tar.gz
+# PATCH-FIX-UPSTREAM 0001-xtp-tests-libecpint-1.1-reference-for-large_l_test-b.patch fix build with 
+# libecpint-1.1.0, drop in next release
+Patch0:         0001-xtp-tests-libecpint-1.1-reference-for-large_l_test-b.patch
 BuildRequires:  cmake >= 3.13
 BuildRequires:  eigen3-devel
 BuildRequires:  fdupes
@@ -193,10 +196,7 @@ cp %{__builddir}/csg/src/tools/csg-completion.bash %{buildroot}%{_datadir}/bash_
 %fdupes %{buildroot}%{_prefix}
 
 %check
-# unit_test_aopotential: ECP reference values deviate with libecpint 1.1.0 due to updated radial quadrature
-pushd %{__builddir}
-ctest --output-on-failure --force-new-ctest-process %{?_smp_mflags} -E "unit_test_aopotential"
-popd
+%ctest
 
 %files
 %{_bindir}/{votca,csg,xtp}_*
