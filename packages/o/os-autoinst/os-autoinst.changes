@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec 16 14:05:20 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797429911.e9a5107:
+  * ci: detect git in the style test via rev-parse
+  * test(assets): forbid direct ASSETDIR asset lookups
+  * fix(autotest): load asset modules from pool dir
+  * refactor(assets): centralize job asset lookup
+
+-------------------------------------------------------------------
 Mon Dec 14 16:49:40 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1797266970.5e49541:

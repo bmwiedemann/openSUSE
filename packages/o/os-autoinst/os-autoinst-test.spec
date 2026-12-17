@@ -19,7 +19,7 @@
 %define name_ext -test
 %define         short_name os-autoinst
 Name:           %{short_name}%{?name_ext}
-Version:        5.1797266970.5e49541
+Version:        5.1797429911.e9a5107
 Release:        0
 Summary:        test package for os-autoinst
 License:        GPL-2.0-or-later
