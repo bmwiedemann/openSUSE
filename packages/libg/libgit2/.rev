@@ -734,4 +734,41 @@ CVE-2026-53583 (boo#1271698) (forwarded request 1366583 from AndreasStieger)</co
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1387164</requestid>
   </revision>
+  <revision rev="77" vrev="1">
+    <srcmd5>8b052e1f204ac578b39b13d72c0c9688</srcmd5>
+    <version>1.9.8</version>
+    <time>1797536967</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.9.8:
+  * This is a security release with several changes.:
+    + Fix bug where checkout could write outside the working directory through
+      a tracked symlink A crafted tree with a symlink and a directory of the
+      same name could cause checkout to write or remove files through the
+      symlink. libgit2 now rejects duplicate tree entry names and doesn't
+      follow symlinks in the leading path of files it writes or removes.
+    + GHSA-9346-3g96-rxw8 (reported by @HughLewis20)
+    + GHSA-7jgv-6j49-7xhr (reported by @euriconicacio)
+    + Fix bug where `git_apply` could write through symlinks outside the
+      working directory Applying a crafted patch to the working directory could
+      follow a symlink in the leading path and write outside the working
+      directory. libgit2 now refuses to apply patches through symlinks.
+    + GHSA-mg45-xxh9-48x3 - reported
+    + GHSA-v33w-7x44-624p - reported by Michael Kim
+    + GHSA-9v9r-jc77-4qjm - reported by @Sissy0022 and @jalal-82
+    + Fix bug where conflict labels could escape the working directory During
+      merge operations, if the conflict filename suffix included path
+      separators, files could be written outside the working directory. Labels
+      are now flattened similarly to git.
+    + GHSA-7pgc-27cg-m868 - reported
+    + Fix bug where conflict entry paths were not validating during checkout
+      The paths of conflict entries were written without the usual path checks,
+      so a crafted tree could write into .git or outside the working directory.
+    + GHSA-45q8-xj86-49x5 - reported
+    + GHSA-3cr3-9gx4-948m - reported
+    + Fix for stale directory cache on case-insensitive checkouts On
+      case-insensitive filesystems, checkout's directory cache was not
+      invalidated when a directory was replaced by a symlink. A crafted
+      repository could then write through the symlink, for example over</comment>
+    <requestid>1406501</requestid>
+  </revision>
 </revisionlist>
