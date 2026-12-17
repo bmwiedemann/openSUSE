@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Mon Dec 14 16:27:38 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 2.4.4:
+  * ARC/ORC: destroy a module-level nested-scope variable named
+    by a routine at program end instead of at the end of the
+    scope (read of freed memory)
+  * xmlparser and htmlparser no longer carry the `Exception`
+    effect; they raise XmlError, IOError, OSError and ValueError
+  * pegs: truncated patterns no longer read past the end of the
+    pattern and raise EInvalidPeg instead of IndexDefect
+  * JS backend: json.parseJson raises JsonParsingError on invalid
+    input
+  * new --reportLargeStackObjects:N switch and LargeStackObject
+    warning
+  * new NotCmp parser warning for `not a == b` without parentheses
+  * reject compile, link, passC, passL and localPassC inside a
+    routine
+  * hot code reloading stops when the type of a {.threadvar.}
+    changed
+  * bugfixes in the compiler, the incremental compiler and stdlib
+  * skip the new tests that fail on aarch64 only: the incremental
+    compiler HCR pair, and the GC finalizer test also on ppc64le
+
+-------------------------------------------------------------------
 Sat Nov 14 17:17:05 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 2.4.2:

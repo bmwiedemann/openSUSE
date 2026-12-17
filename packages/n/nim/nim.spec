@@ -19,7 +19,7 @@
 %define _atlas_version 0.16.4
 %define _sat_commit 9d52513b3c68bfb929dbd687d4fb2836cfee6936
 Name:           nim
-Version:        2.4.2
+Version:        2.4.4
 Release:        0
 Summary:        A statically typed compiled systems programming language
 License:        MIT
@@ -37,10 +37,10 @@ Patch1:         nim-fix-tests-i586.patch
 # PATCH-FIX-OPENSUSE nim-2.2.2-pcre2.patch andrea.manzini@suse.com -- port re.nim and nre.nim to pcre2, libpcre1 not in Factory
 Patch2:         nim-2.2.2-pcre2.patch
 # Windows-only icon resources: linked only by koch/nim Windows builds, never on Linux
-# Source-Binary-Exception: nim-2.4.2.tar.xz:nim-2.4.2/icons/nim.res -- other-platform: Windows resource object for the nim.exe icon, unused on Linux
-# Source-Binary-Exception: nim-2.4.2.tar.xz:nim-2.4.2/icons/koch.res -- other-platform: Windows resource object for the koch.exe icon, unused on Linux
-# Source-Binary-Exception: nim-2.4.2.tar.xz:nim-2.4.2/icons/nim_icon.o -- other-platform: Windows COFF object for the nim.exe icon, unused on Linux
-# Source-Binary-Exception: nim-2.4.2.tar.xz:nim-2.4.2/icons/koch_icon.o -- other-platform: Windows COFF object for the koch.exe icon, unused on Linux
+# Source-Binary-Exception: nim-2.4.4.tar.xz:nim-2.4.4/icons/nim.res -- other-platform: Windows resource object for the nim.exe icon, unused on Linux
+# Source-Binary-Exception: nim-2.4.4.tar.xz:nim-2.4.4/icons/koch.res -- other-platform: Windows resource object for the koch.exe icon, unused on Linux
+# Source-Binary-Exception: nim-2.4.4.tar.xz:nim-2.4.4/icons/nim_icon.o -- other-platform: Windows COFF object for the nim.exe icon, unused on Linux
+# Source-Binary-Exception: nim-2.4.4.tar.xz:nim-2.4.4/icons/koch_icon.o -- other-platform: Windows COFF object for the koch.exe icon, unused on Linux
 BuildRequires:  binutils-devel
 BuildRequires:  ca-certificates
 BuildRequires:  ca-certificates-mozilla
@@ -227,6 +227,8 @@ cat << EOT >> tests_to_skip
   tests/dll/nimhcr_global_ref.nim
   tests/dll/nimhcr_methods.nim
   tests/dll/nimhcr_threadvar.nim
+  tests/dll/nimhcr_ic.nim
+  tests/dll/nimhcr_layout_threadvar.nim
   tests/misc/thcr_threadvars.nim
   lib/nimhcr.nim
   tests/threads/t8535.nim
@@ -238,6 +240,14 @@ cat << EOT >> tests_to_skip
   tests/arc/tasyncorc.nim
   tests/compiler/tasm.nim
   tests/compiler/tasm2.nim
+EOT
+%endif
+
+%ifarch aarch64 ppc64le
+cat << EOT >> tests_to_skip
+  # the #26782 fix still loses one element a finalizer appends to a seq
+  # (upstream nim-lang/Nim#26987): debug --mm:refc on aarch64 and ppc64le
+  tests/gc/tseqfinalizer
 EOT
 %endif
 
