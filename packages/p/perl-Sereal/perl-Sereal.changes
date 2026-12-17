@@ -1,4 +1,183 @@
 -------------------------------------------------------------------
+Fri Dec 11 22:02:44 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 7.13.0 (7.013)
+   see /usr/share/doc/packages/perl-Sereal/Changes
+
+  7.013
+      * Update bundled csnappy and speed up encoding blessed objects
+      * Encoder: encode blessed objects faster when track_classes is not in
+        use.
+      * Encoder, Decoder: update bundled csnappy to 1.1.0.
+      * Point contact details and repository metadata at GitHub.
+  7.012
+      * Build fixes for NetBSD, Windows and distributions using an installed csnappy
+      * Encoder, Decoder: build with the bundled csnappy when the installed one
+        mishandles truncated input. Thanks to Paul Howarth (GH #364).
+      * Encoder, Decoder, Path: build without compiler warnings under -Wall.
+      * Encoder, Decoder: build again with BSD make, and pass the tests on
+        32-bit Windows perls before 5.22.
+  7.011
+      * Encoder, Decoder: a bundled open-addressed table replaces the
+        chained pointer table, making encoding and decoding faster, and a
+        reused handle gives back the memory of a large document.
+      * Encoder: encode_sereal no longer leaks the values FREEZE returns.
+      * Decoder: accept class names written as BINARY, STR_UTF8 or COPY with
+        the tracking flag set. Thanks to Steffen Mueller.
+      * Encoder, Decoder: the functional interfaces run in their own scope
+        and no longer leave the handle marked in use. Thanks to James Rouzier.
+      * Decoder: the two checksum ops keep their own names in MSVC Release
+        builds.
+      * On Windows, scale the default recursion limits to the stack left
+        at each call, so deep data no longer crashes a stock perl.exe.
+      * Copyright notices name Yves Orton alongside Steffen Mueller, with the
+        years each has worked on Sereal.
+      * Decoder: reject Snappy bodies that end inside a copy offset.
+      * The Decoder rejects a COPY of anything but a string, closing a way
+        for small documents to decode into enormous structures.
+      * Accept either separator in checksum policy names. Speed up reference-
+        free decoding, decoding hashes, and encoding sorted hashes (PR #357).
+      * Coordinate this Perl release with protocol v7 support in Go and Java.
+        The specification now identifies itself as 7.00 and clarifies the
+        checksum options for each implementation.
+      * Fix bundled Snappy compression in MSVC builds, which corrupted long
+        repeated strings, and a bundled Snappy signed/unsigned length
+        comparison. Fix Zstd archiver selection for cross-compilation.
+      * Fix nested ancillary builds and finalization of partially decoded
+        objects used by Sereal::Path::Iterator.
+      * Add ancillary source, distribution and core-corpus CI checks.
+      * Reuse Test::More and Test2 in the shared test suite instead of
+        requiring additional test-helper distributions.
+      * Build and test inside a Perl core tree, using the bundled compression
+        libraries without probing for system copies.
+      * Build the bundled Zstd with nmake and Microsoft's C compiler.
+      * Fix a false binary128 underflow test failure with MSVC.
+      * Skip the build tools test when no C compiler is on PATH.
+  7.010
+      * Not released. The version was skipped because the trailing zero
+        is dropped wherever it is used as a number, so 7.010 would show as
+        7.01.
+  7.009
+      * Fix Encoder builds on threaded Perl 5.14 and 5.16.
+      * Fix Decoder test portability on older and extended-precision
+        Perls. Fix bundled Zstd builds on Windows without Unix rm.
+      * Broaden portability CI and require regeneration, CPAN Testers
+        review and successful CI for the release commit before publication.
+  7.008
+      * Improve Encoder and Decoder performance with faster scalar and
+        varint handling, more efficient string deduplication, and reuse of
+        Zstd contexts. Reduce Encoder buffer allocation and retention.
+      * Preserve compression, readonly and integer aliasing settings when
+        FREEZE/THAW callbacks reuse their encoder or decoder.
+      * Fix empty UTF-8 validation and builds with assertions enabled.
+        Existing wire formats and protocol compatibility are preserved.
+        Thanks to Steffen Mueller for these improvements and fixes.
+  7.007
+      * Fix bundled Zstd build races in Encoder and Decoder under parallel
+        make, including malformed archives and linker failures. Preserve
+        incremental rebuilds and exclude stale or unrelated archive
+        members.
+  7.006
+      * Fix Encoder and Decoder option lookup in cloned Perl threads,
+        including children that outlive their parent thread. Preserve
+        builds with older Perl XS parsers.
+      * Correct Encoder output buffer capacity reporting for Snappy, Zlib
+        and Zstd compression. Thanks to Steffen Mueller for both fixes.
+  7.005
+      * Fix a false native long-double test failure on Intel macOS with
+        older Perls. Encoding and decoding behavior are unchanged.
+  7.004
+      * Update bundled zstd to 1.6.0, including upstream security fixes.
+      * Update bundled miniz to 3.1.2, including malformed-input fixes.
+      * Clarify checksum defaults and helper functions in all three manuals.
+        Correct the Decoder documentation for default key selection and
+        the interaction between no_bless_objects and no_thaw_objects.
+  7.003
+      * Restore Encoder compilation on Perl builds without a U64 typedef
+        and correct a false native long-double declaration test failure
+        on older x86 macOS Perls.
+  7.002
+      * Add opt-in paranoid presets for Decoder and Encoder with stricter
+        checksum, object and resource defaults; explicit options retain
+        control. Lower the normal recursion limit to 8192, or 4096 on
+        Cygwin, and use 2048 under paranoid mode.
+      * Add allow_classes and track_classes to both modules, plus
+        refuse_objects to Encoder. Clarify security and module policies.
+      * Support refcounted Perl stacks in Decoder and Encoder custom ops,
+        and XPerl hash storage in Encoder.
+      * Fix native floating-point declaration tests on older FreeBSD and
+        macOS Perls, and adapt deep-recursion tests to Cygwin's stack.
+      * Load local builds during release tests and use the canonical
+        maint/vN branches in the Encoder compatibility matrix.
+      * Add Windows and macOS Perl CI and remove hobodecoder's od dependency.
+        Bound the Decoder randomized stress test for limited-memory hosts.
+
+-------------------------------------------------------------------
+Fri Nov  6 11:36:32 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 7.1.0 (7.001)
+   see /usr/share/doc/packages/perl-Sereal/Changes
+
+   7.001
+      * Roll up the v6 features and portability fixes with protocol v7.
+        Upgrade Decoder to version 7 throughout the fleet before emitting
+        v7 packets.
+      * Use portable little-endian IEEE floating-point storage by default,
+        including IEEE binary128 for extended values. Offer explicit
+        native long-double storage with reader compatibility checks and
+        optional same-build trust for unidentified layouts.
+      * Include protocol v6 v-string and negative-integer support, keyed
+        SipHash checksums, checksum keys, modes, policies, defaults and
+        helper functions. Preserve regexp modifiers, including /n and /xx.
+      * Preserve protocol v1-v6 numeric wire behavior and support a known
+        source byte order when decoding legacy floats.
+      * Include callback lifetime, older-Perl, Perl 5.24, 32-bit, Haiku
+        and BusyBox fixes. Extend stored corpus coverage with Fedora s390x
+        producer captures; thanks to pghmcfc for the report and corpus
+        (issue #337).
+      * Ship the shared SECURITY policy and improve the protocol
+        specification and security, checksum and floating-point
+        documentation.
+
+  6.003
+      * Fix Encoder and Decoder builds on Haiku.
+      * Fix hobodecoder compatibility with BusyBox od and checksum test
+        diagnostics for child processes terminated by signals.
+
+  6.002
+      * Prevent Decoder callbacks from freeing an active Decoder handle.
+      * Fix older-Perl build and Decoder compatibility issues and improve
+        test portability and missing-dependency diagnostics.
+      * Preserve unsigned tied integer values when encoding on older Perls.
+
+  6.001
+      * Add protocol v6 VSTRING extension tags, NEG_VARINT, and keyed
+        SipHash checksums. Upgrade Decoder to version 6 everywhere before
+        upgrading Encoder or emitting v6 packets.
+      * Add checksum keys, modes, policies, defaults, and checksum helper
+        functions in Encoder and Decoder.
+      * Preserve regexp modifiers, including /n and /xx. Upgrade Decoder
+        before emitting these modifiers.
+      * Ship a SECURITY policy in release archives and improve the protocol
+        specification, build and compatibility tests, and general robustness.
+      * Reported fixes: regexp modifiers
+        (https://github.com/Sereal/Sereal/issues/180 and
+        https://github.com/Sereal/Sereal/issues/262), and unsupported-type
+        diagnostics (https://github.com/Sereal/Sereal/issues/191).
+        Related work: specification
+        (https://github.com/Sereal/Sereal/issues/218) and packaged security
+        policy (https://github.com/Sereal/Sereal/issues/305).
+      * Thanks to Matt Koscica and Oz Kaiser (@tatikoma), with assistance from
+        Claude Code and Codex.
+
+  5.011
+      * Robustness fixes. Thanks to Steffen Mueller and kumar-Prakash07.
+      * Preserve zstd deprecation warnings when building with IBM XL C on AIX.
+      * Raise the minimum supported Perl version to 5.14.
+      * Fix the Sereal::Decoder prerequisite version in generated Sereal-Encoder
+        package metadata. See https://github.com/Sereal/Sereal/issues/317
+
+-------------------------------------------------------------------
 Thu Aug  6 07:50:37 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 5.10.0 (5.010)

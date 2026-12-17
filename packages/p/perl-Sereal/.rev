@@ -136,4 +136,41 @@
         Thanks to Thomas Seeling for the suggestion.</comment>
     <requestid>1376314</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>b50f888481691738ed727eeda79eb3f4</srcmd5>
+    <version>7.13.0</version>
+    <time>1797537023</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 7.13.0 (7.013)
+   see /usr/share/doc/packages/perl-Sereal/Changes
+  7.013
+      * Update bundled csnappy and speed up encoding blessed objects
+      * Encoder: encode blessed objects faster when track_classes is not in
+        use.
+      * Encoder, Decoder: update bundled csnappy to 1.1.0.
+      * Point contact details and repository metadata at GitHub.
+  7.012
+      * Build fixes for NetBSD, Windows and distributions using an installed csnappy
+      * Encoder, Decoder: build with the bundled csnappy when the installed one
+        mishandles truncated input. Thanks to Paul Howarth (GH #364).
+      * Encoder, Decoder, Path: build without compiler warnings under -Wall.
+      * Encoder, Decoder: build again with BSD make, and pass the tests on
+        32-bit Windows perls before 5.22.
+  7.011
+      * Encoder, Decoder: a bundled open-addressed table replaces the
+        chained pointer table, making encoding and decoding faster, and a
+        reused handle gives back the memory of a large document.
+      * Encoder: encode_sereal no longer leaks the values FREEZE returns.
+      * Decoder: accept class names written as BINARY, STR_UTF8 or COPY with
+        the tracking flag set. Thanks to Steffen Mueller.
+      * Encoder, Decoder: the functional interfaces run in their own scope
+        and no longer leave the handle marked in use. Thanks to James Rouzier.
+      * Decoder: the two checksum ops keep their own names in MSVC Release
+        builds.
+      * On Windows, scale the default recursion limits to the stack left
+        at each call, so deep data no longer crashes a stock perl.exe.
+      * Copyright notices name Yves Orton alongside Steffen Mueller, with the
+        years each has worked on Sereal.</comment>
+    <requestid>1406571</requestid>
+  </revision>
 </revisionlist>

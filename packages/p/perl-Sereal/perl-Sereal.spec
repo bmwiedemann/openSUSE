@@ -18,10 +18,10 @@
 
 %define cpan_name Sereal
 Name:           perl-Sereal
-Version:        5.10.0
+Version:        7.13.0
 Release:        0
-# 5.010 -> normalize -> 5.10.0
-%define cpan_version 5.010
+# 7.013 -> normalize -> 7.13.0
+%define cpan_version 7.013
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Binary serialization module for Perl
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -31,15 +31,11 @@ Source100:      README.md
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
-BuildRequires:  perl(Sereal::Decoder) >= 5.10
-BuildRequires:  perl(Sereal::Encoder) >= 5.10
-BuildRequires:  perl(Test::Deep)
-BuildRequires:  perl(Test::Differences)
-BuildRequires:  perl(Test::LongString)
+BuildRequires:  perl(Sereal::Decoder) >= 7.13
+BuildRequires:  perl(Sereal::Encoder) >= 7.13
 BuildRequires:  perl(Test::More) >= 0.88
-BuildRequires:  perl(Test::Warn)
-Requires:       perl(Sereal::Decoder) >= 5.10
-Requires:       perl(Sereal::Encoder) >= 5.10
+Requires:       perl(Sereal::Decoder) >= 7.13
+Requires:       perl(Sereal::Encoder) >= 7.13
 Provides:       perl(Sereal) = %{version}
 %undefine       __perllib_provides
 %{perl_requires}
@@ -58,6 +54,8 @@ user of both encoder and decoder, it is enough to depend on a particular
 version of 'Sereal' and you'll get the most recent released versions of
 'Sereal::Encoder' and 'Sereal::Decoder' whose version is smaller than or
 equal to the version of 'Sereal' you depend on.
+
+This distribution requires Perl 5.14 or newer.
 
 The protocol specification and many other bits of documentation can be
 found in the github repository. Right now, the specification is at
@@ -83,6 +81,6 @@ make test
 %perl_gen_filelist
 
 %files -f %{name}.files
-%doc Changes README
+%doc Changes README SECURITY
 
 %changelog
