@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 16 12:56:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.4.0:
+  * init: guided setup with agent and pipeline menus
+  * telemetry: send only public names in the opt-in ping, add
+    usage counts
+  * tracking: record project_path on parse failures
+  * proxy: trust the system root store for upstream TLS
+  * init: keep an existing file's mode on rewrite; hook-owned
+    asks get their own reason on Claude Code
+  * vitest: read the JSON report from a file for vitest 5, keep
+    the user report file, coverage table and readable stacks
+  * jest, jj, log, pipeline, search and telemetry fixes; many
+    more, see upstream's release notes for the full list
+- Refresh the vendored dependencies (351 crates; rustls
+  0.23.46 -> 0.23.49, ureq 3.5.2 -> 3.6.0, nix 0.31 -> 0.32,
+  plus aws-lc-rs TLS provider crates); licence tag unchanged
+- Add a Source-Binary-Exception for the aws-lc-sys Windows COFF
+  objects (other-platform, same posture as ring)
+- rtk-unbundle-sqlite.patch and rtk-no-deny-warnings.patch
+  still apply unchanged (upstream still bundles SQLite and
+  denies warnings)
+
+-------------------------------------------------------------------
 Tue Dec  1 11:42:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.3.0:

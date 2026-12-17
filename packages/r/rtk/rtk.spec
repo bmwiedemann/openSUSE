@@ -17,16 +17,17 @@
 
 
 Name:           rtk
-Version:        1.3.0
+Version:        1.4.0
 Release:        0
 Summary:        CLI proxy that reduces LLM token consumption of dev commands
 # Legal-Review-Notice: rtk itself is Apache-2.0, but the binary statically links
 # the vendored Rust dependencies, so the tag below covers the whole linked set.
-# - Re-derived on the 1.3.0 re-vendor with "cargo tree --offline -p rtk
-#   --no-default-features -e normal" (346 vendored, 166 linked).
+# - Re-derived on the 1.4.0 re-vendor with "cargo tree --offline -p rtk
+#   --no-default-features -e normal" (351 vendored, 163 linked).
 # - MPL-2.0: colored, option-ext.
 # - Unicode-3.0: unicode-ident (ICU gone with ureq 3). ISC:
-#   rustls-webpki, untrusted, ring; CDLA-Permissive-2.0: webpki-roots.
+#   rustls-webpki, untrusted, ring, aws-lc-sys.
+# - CDLA-Permissive-2.0: webpki-roots.
 # - BSD-3-Clause: subtle and encoding_rs. Zlib: foldhash 0.2.0
 #   (via rusqlite and ratatui).
 # - MIT: thirty-one MIT-only crates (rusqlite, libsqlite3-sys, ...).
@@ -41,6 +42,7 @@ URL:            https://github.com/rtk-ai/rtk
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
 # Source-Binary-Exception: vendor.tar.zst:vendor/ring-*/pregenerated/*.o -- other-platform: pregenerated Windows COFF objects of the ring crate, never used by the Linux build
+# Source-Binary-Exception: vendor.tar.zst:vendor/aws-lc-sys-*/builder/prebuilt-nasm/*.obj -- other-platform: pregenerated Windows COFF objects of the aws-lc-sys crate, only used by Windows builds without nasm
 # Source-Binary-Exception: vendor.tar.zst:vendor/winapi-*/lib/*.a -- other-platform: Windows import libraries of the winapi crates, only linked by Windows GNU targets
 # Source-Binary-Exception: vendor.tar.zst:vendor/windows_*/lib/* -- other-platform: Windows import libraries of the windows crates, only linked by Windows targets
 # Source-Binary-Exception: vendor.tar.zst:vendor/psm-*/src/arch/wasm32.o -- other-platform: wasm32 object for the wasm target, never used by the Linux build
