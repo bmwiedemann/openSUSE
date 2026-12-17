@@ -1,4 +1,6 @@
 <servicedata>
 <service name="tar_scm">
                 <param name="url">https://github.com/microsoft/retina</param>
-              <param name="changesrevision">95ccc69ebb719be662fd0bfc6d3415325e40fcfe</param></service></servicedata>
+              <param name="changesrevision">95ccc69ebb719be662fd0bfc6d3415325e40fcfe</param></service><service name="tar_scm">
+                <param name="url">https://github.com/microsoft/retina.git</param>
+              <param name="changesrevision">6e26a18730071fd16ec89c71377fc056797c2a08</param></service></servicedata>
