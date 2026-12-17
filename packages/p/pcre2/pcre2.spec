@@ -19,7 +19,7 @@
 
 %global _lto_cflags %{_lto_cflags} -ffat-lto-objects
 Name:           pcre2
-Version:        10.49
+Version:        10.50
 Release:        0
 Summary:        A library for Perl-compatible regular expressions
 # code: BSD-3-Clause WITH PCRE2-exception
@@ -35,7 +35,7 @@ Source3:        %{name}.keyring
 Source4:        baselibs.conf
 # PATCH-FIX-OPENSUSE tchvatal@suse.cz upstream thinks it is good idea to use rpath, taken from RH
 Patch1:         pcre2-10.10-multilib.patch
-BuildRequires:  autoconf
+BuildRequires:  autoconf >= 2.71
 BuildRequires:  automake
 BuildRequires:  c++_compiler
 BuildRequires:  libtool
@@ -214,7 +214,7 @@ export LDFLAGS="-Wl,-z,relro,-z,now"
 mkdir -p %{buildroot}/%{_defaultdocdir}
 mv %{buildroot}%{_datadir}/doc/pcre2 %{buildroot}/%{_defaultdocdir}/pcre2-doc
 rm %{buildroot}/%{_defaultdocdir}/pcre2-doc/LICENCE.md
-rm %{buildroot}/%{_defaultdocdir}/pcre2-doc/README
+rm %{buildroot}/%{_defaultdocdir}/pcre2-doc/README.md
 
 #empty dependecy_libs
 find %{buildroot} -type f -name "*.la" -delete -print

@@ -373,4 +373,27 @@ boo#1277713</comment>
     bsc#1283342, CVE-2026-103111)</comment>
     <requestid>1385166</requestid>
   </revision>
+  <revision rev="41" vrev="1">
+    <srcmd5>719d6695da20f01bb316341d8bf47e94</srcmd5>
+    <version>10.50</version>
+    <time>1797536977</time>
+    <user>dimstar_suse</user>
+    <comment>pcre2 10.50
+
+boo#1296035
+boo#1296036
+boo#1296037
+boo#1296038
+boo#1296039
+boo#1296040
+boo#1296041
+boo#1296042
+boo#1296043
+boo#1296044
+boo#1296045
+boo#1296046
+
+Previous release changelog for boo#1296047 (forwarded request 1406329 from AndreasStieger)</comment>
+    <requestid>1406333</requestid>
+  </revision>
 </revisionlist>

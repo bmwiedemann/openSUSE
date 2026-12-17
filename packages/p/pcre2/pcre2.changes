@@ -1,4 +1,55 @@
 -------------------------------------------------------------------
+Tue Dec 15 19:31:17 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- Update to 10.50:
+  * Use PCRE2_ERROR_CALLOUT_MAX (-1000) or lower for application-
+    defined errors from callouts. The matcher returns these
+    unchanged and maps other negative values to
+    PCRE2_ERROR_CALLOUT, except for PCRE2_ERROR_NOMATCH.
+    With PCRE2_AUTO_CALLOUT, a final explicit callout is no longer
+    followed by an automatic callout.
+  * Shared libraries that link PCRE2 statically no longer re-
+    export PCRE2 symbols. Shared PCRE2 builds are unchanged.
+    The installed CMake package no longer exports pcre2grep and
+    pcre2test targets, but still installs both programs.
+  * GHSA-xp6h-2mfg-88g9: out-of-bounds write in JIT matching with
+    possessive groups and recursion arguments (boo#1296035)
+  * GHSA-vr8p-cpfq-gccg: out-of-bounds read in
+    pcre2_substring_list_get() after pcre2_substitute()
+    (boo#1296036)
+  * GHSA-pf7j-2p4h-chjw: out-of-bounds read before invalid UTF
+    subject in pcre2_dfa_match (\X, and with start_offset > 0)
+    (boo#1296037)
+  * GHSA-9j6p-q2hq-x8g6: out-of-bounds read before invalid UTF
+    subject in pcre2_dfa_match (\b and multiline ^, and with
+    start_offset > 0) (boo#1296038)
+  * GHSA-mpcf-fc95-ww6h: out-of-bounds write in
+    pcre2_substring_list_get() with overlapping captures on 32-bit
+    system (boo#1296039)
+  * GHSA-33wj-pvmj-x8j8: out-of-bounds write in pcre2_compile()
+    with very large patterns on 32-bit systems (boo#1296040)
+  * GHSA-q9x7-hgmq-fm6m: out-of-bounds write in JIT matching with
+    possessive range repeats of back references (boo#1296041)
+  * GHSA-v3wh-xwxv-7vgr: out-of-bounds write in pcre2_compile()
+    with large caseless Unicode character classes on 32-bit
+    systems (boo#1296042)
+  * GHSA-q7wc-m69v-h7mm: out-of-bounds write in pcre2_compile()
+    with capture lists over very many duplicate names on 32-bit
+    systems (boo#1296043)
+  * GHSA-x6g7-56qr-5xwv: out-of-bounds write in pcre2_compile()
+    with huge string callouts or extended classes (boo#1296044)
+  * GHSA-46fg-xrp3-pq67: out-of-bounds stack write in JIT matching
+    after a {0}-quantified group (boo#1296045)
+  * GHSA-x6q9-rrjj-fq64: out-of-bounds write in pcre2_match() with
+    assertions repeated using {65535,} (boo#1296046)
+  * New API functions: Eight new getters read compile and match
+    context settings. pcre2_get_subject() retrieves the subject
+    pointer associated with a match, or the stored copy if
+    PCRE2_COPY_MATCHED_SUBJECT was used.
+  * Fixed several cases where valid patterns produced incorrect
+    results or failed to terminate
+
+-------------------------------------------------------------------
 Mon Sep 28 19:14:50 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - Update to 10.49:
@@ -71,6 +122,8 @@ Tue Oct 21 22:00:57 UTC 2025 - Andreas Stieger <andreas.stieger@gmx.de>
   * Add the PCRE2_CONFIG_EFFECTIVE_LINKSIZE option to
     pcre2_config()
   * Add support for $+ replacement to pcre2_substitute()
+  * Fixed out-of-bounds read in JIT matching of atomic groups with
+    many captures (boo#1296047)
 
 -------------------------------------------------------------------
 Thu Aug 28 10:27:11 UTC 2025 - Andreas Stieger <andreas.stieger@gmx.de>
