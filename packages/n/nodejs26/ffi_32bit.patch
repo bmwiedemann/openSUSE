@@ -1,6 +1,8 @@
---- a/test/ffi/fixture_library/ffi_test_library.c
-+++ b/test/ffi/fixture_library/ffi_test_library.c
-@@ -199,7 +199,7 @@ FFI_EXPORT uint64_t sum_buffer(const uin
+Index: node-v26.15.0/test/ffi/fixture_library/ffi_test_library.c
+===================================================================
+--- node-v26.15.0.orig/test/ffi/fixture_library/ffi_test_library.c
++++ node-v26.15.0/test/ffi/fixture_library/ffi_test_library.c
+@@ -236,7 +236,7 @@ FFI_EXPORT uint64_t sum_buffer(const uin
    }
  
    size_t sum = 0;
@@ -9,7 +11,7 @@
      sum += buffer[i];
    }
    return sum;
-@@ -409,8 +409,8 @@ FFI_EXPORT int32_t divide_i32(int32_t a,
+@@ -446,8 +446,8 @@ FFI_EXPORT int32_t divide_i32(int32_t a,
    return a / b;
  }
  
@@ -20,7 +22,7 @@
  }
  
  FFI_EXPORT void deallocate_memory(void* ptr) {
-@@ -489,7 +489,7 @@ FFI_EXPORT const char* CONSTANT_STRING =
+@@ -526,7 +526,7 @@ FFI_EXPORT const char* CONSTANT_STRING =
  
  // Array/pointer indexing.
  
@@ -29,7 +31,7 @@
    if (!arr) {
      return 0;
    }
-@@ -497,7 +497,7 @@ FFI_EXPORT int32_t array_get_i32(const i
+@@ -534,7 +534,7 @@ FFI_EXPORT int32_t array_get_i32(const i
    return arr[index];
  }
  
@@ -38,7 +40,7 @@
    if (!arr) {
      return;
    }
-@@ -505,7 +505,7 @@ FFI_EXPORT void array_set_i32(int32_t* a
+@@ -542,7 +542,7 @@ FFI_EXPORT void array_set_i32(int32_t* a
    arr[index] = value;
  }
  
@@ -47,7 +49,7 @@
    if (!arr) {
      return 0.0;
    }
-@@ -513,7 +513,7 @@ FFI_EXPORT double array_get_f64(const do
+@@ -550,7 +550,7 @@ FFI_EXPORT double array_get_f64(const do
    return arr[index];
  }
  
@@ -56,8 +58,10 @@
    if (!arr) {
      return;
    }
---- a/test/ffi/test-ffi-shared-buffer.js
-+++ b/test/ffi/test-ffi-shared-buffer.js
+Index: node-v26.15.0/test/ffi/test-ffi-shared-buffer.js
+===================================================================
+--- node-v26.15.0.orig/test/ffi/test-ffi-shared-buffer.js
++++ node-v26.15.0/test/ffi/test-ffi-shared-buffer.js
 @@ -536,12 +536,13 @@ test('pointer fast-path range check: [0,
      identity_pointer: { return: 'pointer', arguments: ['pointer'] },
    });
@@ -74,3 +78,18 @@
    } finally {
      lib.close();
    }
+Index: node-v26.15.0/test/ffi/test-ffi-callbacks.js
+===================================================================
+--- node-v26.15.0.orig/test/ffi/test-ffi-callbacks.js
++++ node-v26.15.0/test/ffi/test-ffi-callbacks.js
+@@ -102,8 +102,9 @@ test('ffi callbacks drain nextTick and m
+ 
+   // The process exports libuv, so a uv timer can invoke the callback from
+   // the event loop with no JS on the stack.
++  const size_t = ['ia32', 'arm'].includes(process.arch) ? 'u32' : 'u64';
+   const { lib: uvLib, functions: uv } = ffi.dlopen(null, {
+-    uv_handle_size: { arguments: ['i32'], return: 'u64' },
++    uv_handle_size: { arguments: ['i32'], return: size_t },
+     uv_timer_init: { arguments: ['pointer', 'pointer'], return: 'i32' },
+     uv_timer_start: { arguments: ['pointer', 'pointer', 'u64', 'u64'], return: 'i32' },
+     uv_close: { arguments: ['pointer', 'pointer'], return: 'void' },

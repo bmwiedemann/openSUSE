@@ -1,8 +1,8 @@
-Index: node-v26.13.1/common.gypi
+Index: node-v26.15.0/common.gypi
 ===================================================================
---- node-v26.13.1.orig/common.gypi
-+++ node-v26.13.1/common.gypi
-@@ -634,8 +634,8 @@
+--- node-v26.15.0.orig/common.gypi
++++ node-v26.15.0/common.gypi
+@@ -640,8 +640,8 @@
                  'ldflags': [ '-m64', '-mcpu=power9' ],
                }],
                [ 'host_arch=="s390x" and OS=="linux"', {
@@ -13,7 +13,7 @@ Index: node-v26.13.1/common.gypi
                }],
                [ 'host_arch=="riscv64" and OS=="linux"', {
                  'cflags': [ '-march=rv64gc' ],
-@@ -663,8 +663,8 @@
+@@ -669,8 +669,8 @@
                  'ldflags': [ '-m64', '-mcpu=power9' ],
                }],
                [ 'target_arch=="s390x" and OS=="linux"', {
@@ -24,7 +24,7 @@ Index: node-v26.13.1/common.gypi
                }],
                [ 'target_arch=="riscv64" and OS=="linux"', {
                  'cflags': [ '-march=rv64gc' ],
-@@ -860,7 +860,7 @@
+@@ -883,7 +883,7 @@
            '-fvisibility=default',
            '-fzos-le-char-mode=ascii',
            '-m64',
@@ -33,10 +33,10 @@ Index: node-v26.13.1/common.gypi
            '-mzos-target=zosv2r5',
          ],
          'ldflags': [
-Index: node-v26.13.1/deps/v8/BUILD.gn
+Index: node-v26.15.0/deps/v8/BUILD.gn
 ===================================================================
---- node-v26.13.1.orig/deps/v8/BUILD.gn
-+++ node-v26.13.1/deps/v8/BUILD.gn
+--- node-v26.15.0.orig/deps/v8/BUILD.gn
++++ node-v26.15.0/deps/v8/BUILD.gn
 @@ -1624,7 +1624,7 @@ config("toolchain") {
      if (host_byteorder == "little") {
        defines += [ "V8_TARGET_ARCH_S390X_LE_SIM" ]
@@ -46,10 +46,10 @@ Index: node-v26.13.1/deps/v8/BUILD.gn
      }
    }
    if (v8_current_cpu == "ppc64") {
-Index: node-v26.13.1/deps/v8/src/codegen/external-reference.cc
+Index: node-v26.15.0/deps/v8/src/codegen/external-reference.cc
 ===================================================================
---- node-v26.13.1.orig/deps/v8/src/codegen/external-reference.cc
-+++ node-v26.13.1/deps/v8/src/codegen/external-reference.cc
+--- node-v26.15.0.orig/deps/v8/src/codegen/external-reference.cc
++++ node-v26.15.0/deps/v8/src/codegen/external-reference.cc
 @@ -4,6 +4,7 @@
  
  #include "src/codegen/external-reference.h"
@@ -102,10 +102,10 @@ Index: node-v26.13.1/deps/v8/src/codegen/external-reference.cc
  #if defined(V8_USE_LIBM_TRIG_FUNCTIONS)
  ExternalReference ExternalReference::ieee754_sin_function() {
    static_assert(
-Index: node-v26.13.1/deps/v8/src/codegen/external-reference.h
+Index: node-v26.15.0/deps/v8/src/codegen/external-reference.h
 ===================================================================
---- node-v26.13.1.orig/deps/v8/src/codegen/external-reference.h
-+++ node-v26.13.1/deps/v8/src/codegen/external-reference.h
+--- node-v26.15.0.orig/deps/v8/src/codegen/external-reference.h
++++ node-v26.15.0/deps/v8/src/codegen/external-reference.h
 @@ -167,6 +167,10 @@ enum class IsolateFieldId : uint8_t;
    V(ieee754_sinh_function, "base::ieee754::sinh")                              \
    V(ieee754_tan_function, "base::ieee754::tan")                                \
@@ -117,10 +117,10 @@ Index: node-v26.13.1/deps/v8/src/codegen/external-reference.h
    V(insert_remembered_set_function, "Heap::InsertIntoRememberedSetFromCode")   \
    V(invalidate_prototype_chains_function,                                      \
      "JSObject::InvalidatePrototypeChains()")                                   \
-Index: node-v26.13.1/deps/v8/src/codegen/s390/macro-assembler-s390.cc
+Index: node-v26.15.0/deps/v8/src/codegen/s390/macro-assembler-s390.cc
 ===================================================================
---- node-v26.13.1.orig/deps/v8/src/codegen/s390/macro-assembler-s390.cc
-+++ node-v26.13.1/deps/v8/src/codegen/s390/macro-assembler-s390.cc
+--- node-v26.15.0.orig/deps/v8/src/codegen/s390/macro-assembler-s390.cc
++++ node-v26.15.0/deps/v8/src/codegen/s390/macro-assembler-s390.cc
 @@ -83,8 +83,9 @@ void MacroAssembler::DoubleMax(DoubleReg
  
    bind(&return_nan);
@@ -189,10 +189,10 @@ Index: node-v26.13.1/deps/v8/src/codegen/s390/macro-assembler-s390.cc
  
    bind(&return_right);
    if (right_reg != result_reg) {
-Index: node-v26.13.1/deps/v8/src/compiler/backend/s390/code-generator-s390.cc
+Index: node-v26.15.0/deps/v8/src/compiler/backend/s390/code-generator-s390.cc
 ===================================================================
---- node-v26.13.1.orig/deps/v8/src/compiler/backend/s390/code-generator-s390.cc
-+++ node-v26.13.1/deps/v8/src/compiler/backend/s390/code-generator-s390.cc
+--- node-v26.15.0.orig/deps/v8/src/compiler/backend/s390/code-generator-s390.cc
++++ node-v26.15.0/deps/v8/src/compiler/backend/s390/code-generator-s390.cc
 @@ -1987,23 +1987,39 @@ CodeGenerator::CodeGenResult CodeGenerat
        __ lcgr(i.OutputRegister(), i.InputRegister(0));
        break;
@@ -241,10 +241,10 @@ Index: node-v26.13.1/deps/v8/src/compiler/backend/s390/code-generator-s390.cc
        break;
      case kS390_AbsDouble:
        __ lpdbr(i.OutputDoubleRegister(), i.InputDoubleRegister(0));
-Index: node-v26.13.1/node.gypi
+Index: node-v26.15.0/node.gypi
 ===================================================================
---- node-v26.13.1.orig/node.gypi
-+++ node-v26.13.1/node.gypi
+--- node-v26.15.0.orig/node.gypi
++++ node-v26.15.0/node.gypi
 @@ -91,7 +91,7 @@
        'cflags': [ '-mcpu=power9' ],
      }],
@@ -252,12 +252,12 @@ Index: node-v26.13.1/node.gypi
 -      'cflags': [ '-march=z14' ],
 +      'cflags': [ '-march=z13' ],
      }],
-     [ 'node_enable_d8=="true"', {
-       'dependencies': [ 'tools/v8_gypfiles/d8.gyp:d8' ],
-Index: node-v26.13.1/test/wpt/test-wasm-jsapi.mjs
+     [ 'v8_use_perfetto==1 and node_shared_perfetto=="false"', {
+       'dependencies': [
+Index: node-v26.15.0/test/wpt/test-wasm-jsapi.mjs
 ===================================================================
---- node-v26.13.1.orig/test/wpt/test-wasm-jsapi.mjs
-+++ node-v26.13.1/test/wpt/test-wasm-jsapi.mjs
+--- node-v26.15.0.orig/test/wpt/test-wasm-jsapi.mjs
++++ node-v26.15.0/test/wpt/test-wasm-jsapi.mjs
 @@ -1,4 +1,5 @@
  // Flags: --experimental-wasm-modules
 +import * as common from '../common/index.mjs';
@@ -271,10 +271,10 @@ Index: node-v26.13.1/test/wpt/test-wasm-jsapi.mjs
 +} else {
 +  common.skip('Wasm SIMD unsupported');
  }
-Index: node-v26.13.1/tools/v8_gypfiles/toolchain.gypi
+Index: node-v26.15.0/tools/v8_gypfiles/toolchain.gypi
 ===================================================================
---- node-v26.13.1.orig/tools/v8_gypfiles/toolchain.gypi
-+++ node-v26.13.1/tools/v8_gypfiles/toolchain.gypi
+--- node-v26.15.0.orig/tools/v8_gypfiles/toolchain.gypi
++++ node-v26.15.0/tools/v8_gypfiles/toolchain.gypi
 @@ -316,7 +316,7 @@
                'V8_TARGET_ARCH_S390_LE_SIM',
              ],

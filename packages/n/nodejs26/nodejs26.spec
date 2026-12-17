@@ -25,7 +25,7 @@
 %endif
 
 Name:           nodejs26
-Version:        26.13.1
+Version:        26.15.0
 Release:        0
 
 # Double DWZ memory limits
@@ -143,7 +143,8 @@ Patch120:       flaky_test_rerun.patch
 
 # Use versioned binaries and paths
 Patch200:       versioned.patch
-
+# drop the mminimal-toc flag used on power
+Patch210:       node-no-minimal-toc.patch
 
 BuildRequires:  pkg-config
 BuildRequires:  fdupes
@@ -215,7 +216,7 @@ BuildRequires:  openssl >= %{openssl_req_ver}
 %else
 # bundled openssl
 %if %node_version_number <= 12 && 0%{?suse_version} == 1315 && 0%{?sle_version} < 120400
-Provides:       bundled(openssl) = 3.5.9
+Provides:       bundled(openssl) = 3.5.10
 %else
 BuildRequires:  bundled_openssl_should_not_be_required
 %endif
@@ -245,7 +246,7 @@ Provides:       bundled(icu) = 78.3
 %if ! 0%{with intree_nghttp2}
 BuildRequires:  libnghttp2-devel >= 1.41.0
 %else
-Provides:       bundled(nghttp2) = 1.70.0
+Provides:       bundled(nghttp2) = 1.71.0
 %endif
 
 %if 0%{with valgrind_tests}
@@ -306,17 +307,17 @@ BuildRequires:  pkgconfig(libbrotlidec)
 Provides:       bundled(LIEF) = 1.0.0
 Provides:       bundled(ada) = 4.0.0
 Provides:       bundled(libuv) = 1.52.1
-Provides:       bundled(llhttp) = 9.4.4
+Provides:       bundled(llhttp) = 9.5.0
 Provides:       bundled(merve) = 1.2.2
-Provides:       bundled(nghttp3) = 1.18.0
-Provides:       bundled(ngtcp2) = 1.25.0
+Provides:       bundled(nghttp3) = 1.19.0
+Provides:       bundled(ngtcp2) = 1.26.0
 Provides:       bundled(node-@perseveranza-pets/milo) = 0.9.0
 Provides:       bundled(node-acorn) = 8.19.0
 Provides:       bundled(node-acorn-walk) = 8.3.5
-Provides:       bundled(node-amaro) = 1.1.11
+Provides:       bundled(node-amaro) = 1.3.0
 Provides:       bundled(node-minimatch) = 10.2.6
-Provides:       bundled(node-undici) = 8.12.4
-Provides:       bundled(simdjson) = 5.0.3
+Provides:       bundled(node-undici) = 8.14.1
+Provides:       bundled(simdjson) = 5.3.0
 Provides:       bundled(uvwasi) = 0.0.23
 Provides:       bundled(v8) = 14.6.202.34
 ## END NON-NPM PROVIDES ##
@@ -363,9 +364,9 @@ Provides:       bundled(node-agent-base) = 7.1.4
 Provides:       bundled(node-aproba) = 2.1.0
 Provides:       bundled(node-archy) = 1.0.0
 Provides:       bundled(node-balanced-match) = 4.0.4
-Provides:       bundled(node-bin-links) = 6.0.2
+Provides:       bundled(node-bin-links) = 6.0.3
 Provides:       bundled(node-binary-extensions) = 3.1.0
-Provides:       bundled(node-brace-expansion) = 5.0.9
+Provides:       bundled(node-brace-expansion) = 5.0.12
 Provides:       bundled(node-cacache) = 20.0.4
 Provides:       bundled(node-chalk) = 5.6.2
 Provides:       bundled(node-chownr) = 3.0.0
@@ -384,14 +385,14 @@ Provides:       bundled(node-fs-minipass) = 3.0.3
 Provides:       bundled(node-glob) = 13.0.6
 Provides:       bundled(node-graceful-fs) = 4.2.11
 Provides:       bundled(node-hosted-git-info) = 9.0.3
-Provides:       bundled(node-http-cache-semantics) = 4.2.0
+Provides:       bundled(node-http-cache-semantics) = 4.3.0
 Provides:       bundled(node-http-proxy-agent) = 7.0.2
 Provides:       bundled(node-https-proxy-agent) = 7.0.6
 Provides:       bundled(node-iconv-lite) = 0.7.2
 Provides:       bundled(node-ignore-walk) = 8.0.0
 Provides:       bundled(node-ini) = 6.0.0
 Provides:       bundled(node-init-package-json) = 8.2.5
-Provides:       bundled(node-ip-address) = 10.5.0
+Provides:       bundled(node-ip-address) = 10.7.5
 Provides:       bundled(node-is-cidr) = 6.0.4
 Provides:       bundled(node-isexe) = 4.0.0
 Provides:       bundled(node-json-parse-even-better-errors) = 5.0.0
@@ -400,11 +401,11 @@ Provides:       bundled(node-jsonparse) = 1.3.1
 Provides:       bundled(node-just-diff) = 6.0.2
 Provides:       bundled(node-just-diff-apply) = 5.5.0
 Provides:       bundled(node-libnpmaccess) = 10.0.3
-Provides:       bundled(node-libnpmdiff) = 8.1.13
-Provides:       bundled(node-libnpmexec) = 10.3.3
-Provides:       bundled(node-libnpmfund) = 7.0.27
+Provides:       bundled(node-libnpmdiff) = 8.1.15
+Provides:       bundled(node-libnpmexec) = 10.3.6
+Provides:       bundled(node-libnpmfund) = 7.0.29
 Provides:       bundled(node-libnpmorg) = 8.0.1
-Provides:       bundled(node-libnpmpack) = 9.1.14
+Provides:       bundled(node-libnpmpack) = 9.1.16
 Provides:       bundled(node-libnpmpublish) = 11.2.1
 Provides:       bundled(node-libnpmsearch) = 9.0.1
 Provides:       bundled(node-libnpmteam) = 8.0.2
@@ -436,11 +437,11 @@ Provides:       bundled(node-npm-profile) = 12.0.2
 Provides:       bundled(node-npm-registry-fetch) = 19.1.1
 Provides:       bundled(node-npm-user-validate) = 4.0.0
 Provides:       bundled(node-p-map) = 7.0.4
-Provides:       bundled(node-pacote) = 21.5.1
+Provides:       bundled(node-pacote) = 21.5.2
 Provides:       bundled(node-parse-conflict-json) = 5.0.1
 Provides:       bundled(node-path-scurry) = 2.0.2
 Provides:       bundled(node-picomatch) = 4.0.4
-Provides:       bundled(node-postcss-selector-parser) = 7.1.4
+Provides:       bundled(node-postcss-selector-parser) = 7.1.6
 Provides:       bundled(node-proc-log) = 6.1.0
 Provides:       bundled(node-proggy) = 4.0.0
 Provides:       bundled(node-promise-all-reject-late) = 1.0.1
@@ -450,7 +451,7 @@ Provides:       bundled(node-qrcode-terminal) = 0.12.0
 Provides:       bundled(node-read) = 5.0.1
 Provides:       bundled(node-read-cmd-shim) = 6.0.0
 Provides:       bundled(node-safer-buffer) = 2.1.2
-Provides:       bundled(node-semver) = 7.8.5
+Provides:       bundled(node-semver) = 7.8.6
 Provides:       bundled(node-signal-exit) = 4.1.0
 Provides:       bundled(node-sigstore) = 4.1.1
 Provides:       bundled(node-smart-buffer) = 4.2.0
@@ -467,7 +468,7 @@ Provides:       bundled(node-tiny-relative-date) = 2.0.2
 Provides:       bundled(node-tinyglobby) = 0.2.17
 Provides:       bundled(node-treeverse) = 3.0.0
 Provides:       bundled(node-tuf-js) = 4.1.0
-Provides:       bundled(node-undici) = 6.28.0
+Provides:       bundled(node-undici) = 6.29.1
 Provides:       bundled(node-util-deprecate) = 1.0.2
 Provides:       bundled(node-validate-npm-package-name) = 7.0.2
 Provides:       bundled(node-walk-up-path) = 4.0.0

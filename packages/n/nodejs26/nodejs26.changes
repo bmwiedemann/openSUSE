@@ -1,4 +1,56 @@
 -------------------------------------------------------------------
+Mon Dec 14 11:52:45 UTC 2026 - Adam Majer <amajer@suse.com>
+
+- Update to 26.15.0:
+  - CVE-2026-144283: Authorization bypass via improper socket handling during TLS connection rejection (bsc#1295640)
+  - CVE-2026-144277: nodejs: Node.js: Information disclosure via TLS session resumption hostname verification bypass (bsc#1295639)
+  - CVE-2026-144276: Information disclosure via TLS certificate validation bypass (bsc#1295638)
+  - CVE-2026-144275: Information disclosure via improper proxy credential sanitization (bsc#1295637)
+  - CVE-2026-143884: Denial of Service via improper HTTP/2 session teardown (bsc#1295635)
+  - CVE-2026-143936: Denial of Service via improper HTTP/2 session memory accounting (bsc#1295634)
+  - CVE-2026-143937: Unauthorized access via improper TLS session resumption (bsc#1295633)
+  - CVE-2026-143938: Mutual TLS authentication bypass via improper SNI trust store handling (bsc#1295632)
+  - CVE-2026-143940: Client certificate revocation bypass via certificate-less SNI context handling (bsc#1295631)
+  - CVE-2026-143941: Denial of Service via use-after-free in HTTP/2 stream resets (bsc#1295630)
+  - CVE-2026-143942: User impersonation via incomplete TLS renegotiation certificate validation (bsc#1295629)
+  - CVE-2026-143943: Server impersonation via improper IPv6 TLS hostname verification (bsc#1295628)
+  - CVE-2026-143946: Unauthorized file access via Permission Model race condition (bsc#1295627)
+  - CVE-2026-143947: Client certificate authorization bypass via TLS session resumption (bsc#1295626)
+  - CVE-2026-143948: Denial of service via unhandled passphrase prompt during PEM public key parsing (bsc#1295624)
+  - CVE-2026-143949: Authorization bypass via omitted network block list during server transfer to worker threads (bsc#1295623)
+  - src: make permissions multi-threaded
+  -  http: re-check pending data before flushing on reused sockets
+  -  http2: send deferred RST_STREAM on stream destroy
+  -  deps:
+    - update undici to 8.14.1
+    - update llhttp to 9.5.0
+    - update libffi to 3.8.2
+    - update simdjson to 5.3.0
+    - update nbytes to 0.1.5
+
+- changes in 26.14.0:
+  - child_process: add subprocess.timedOut
+  - fs: add mkstemp()
+  - http: batch body spans per parser execute
+  - lib: speed up AbortSignal
+  - module: add --experimental-strip-private-modules
+  - process: return unregister fn from finalization
+  - test_runner: use AsyncLocalStorage instead of async_hooks
+  - test_runner: add mockReturnValue and promise helpers
+  - worker: preload streams into startup snapshot
+  - zlib: add crc32c
+
+- icu_791.patch: partially upstreamed, now only affecting unit tests
+- s390x-z13.patch: refreshed
+- ffi_32bit.patch: additional fixes for 32-bit
+
+-------------------------------------------------------------------
+Mon Dec 14 11:15:48 UTC 2026 - Ruediger Oertel <ro@suse.com>
+
+- node-no-minimal-toc.patch: drop mminimal-toc on power
+  (see also https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125938)
+
+-------------------------------------------------------------------
 Fri Dec  4 13:28:41 UTC 2026 - Adam Majer <adam.majer@suse.de>
 
 - icu_791.patch: fix test with icu 79.1 (bsc#1289933)

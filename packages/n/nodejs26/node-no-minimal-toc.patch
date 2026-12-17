@@ -1,0 +1,26 @@
+--- node-v26.13.1/common.gypi	2026/12/14 13:51:48	1.1
++++ node-v26.13.1/common.gypi	2026/12/14 13:55:50
+@@ -625,11 +625,6 @@
+                 'ldflags': [ '-m64' ],
+               }],
+               [ 'host_arch=="ppc64" and OS not in "aix os400"', {
+-                'conditions': [
+-                  [ 'clang==0', {
+-                    'cflags': [ '-mminimal-toc' ],
+-                  }],
+-                ],
+                 'cflags': [ '-m64', '-mcpu=power9' ],
+                 'ldflags': [ '-m64', '-mcpu=power9' ],
+               }],
+@@ -654,11 +649,6 @@
+                 'ldflags': [ '-m64' ],
+               }],
+               [ 'target_arch=="ppc64" and OS not in "aix os400"', {
+-                'conditions': [
+-                  [ 'clang==0', {
+-                    'cflags': [ '-mminimal-toc' ],
+-                  }],
+-                ],
+                 'cflags': [ '-m64', '-mcpu=power9' ],
+                 'ldflags': [ '-m64', '-mcpu=power9' ],
+               }],
