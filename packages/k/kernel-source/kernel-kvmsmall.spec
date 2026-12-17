@@ -18,8 +18,8 @@
 
 
 %define srcversion 7.3
-%define patchversion 7.3.8
-%define git_commit 896cf5f0cd44a7e7f78f785bb4ce71018a82044b
+%define patchversion 7.3.9
+%define git_commit 9b07f76dd4bb099610b1aebd07d326f1a720b74d
 %define variant %{nil}
 %define compress_modules zstd
 %define compress_vmlinux xz
@@ -40,9 +40,9 @@
 %(chmod +x %_sourcedir/{guards,apply-patches,check-for-config-changes,group-source-files.pl,split-modules,modversions,kabi.pl,arch-symbols,check-module-license,splitflist,mergedep,moddep,modflist,kernel-subpackage-build})
 
 Name:           kernel-kvmsmall
-Version:        7.3.8
+Version:        7.3.9
 %if 0%{?is_kotd}
-Release:        <RELEASE>.g896cf5f
+Release:        <RELEASE>.g9b07f76
 %else
 Release:        0
 %endif
