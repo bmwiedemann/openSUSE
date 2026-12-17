@@ -20,7 +20,7 @@
 %global gnome_version %(echo %{version} | sed -E 's/^([0-9]+\.[0-9]+).*/\1/')
 
 Name:           libsoup
-Version:        3.8.1
+Version:        3.8.2
 Release:        0
 Summary:        HTTP client/server library for GNOME
 License:        LGPL-2.1-or-later
@@ -32,10 +32,10 @@ BuildRequires:  glib-networking
 BuildRequires:  meson >= 0.53
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(gi-docgen)
-BuildRequires:  pkgconfig(gio-2.0) >= 2.69.1
-BuildRequires:  pkgconfig(glib-2.0) >= 2.69.1
+BuildRequires:  pkgconfig(gio-2.0) >= 2.70.0
+BuildRequires:  pkgconfig(glib-2.0) >= 2.70.0
 BuildRequires:  pkgconfig(gnutls) >= 3.6.0
-BuildRequires:  pkgconfig(gobject-2.0) >= 2.69.1
+BuildRequires:  pkgconfig(gobject-2.0) >= 2.70.0
 BuildRequires:  pkgconfig(gobject-introspection-1.0) >= 0.9.5
 BuildRequires:  pkgconfig(krb5-gssapi)
 BuildRequires:  pkgconfig(libbrotlidec) >= 1.1.0

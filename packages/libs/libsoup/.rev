@@ -1661,4 +1661,36 @@
   + libsoup-revert-dep-meson-0.62-shim02-6b34bc58.patch</comment>
     <requestid>1393563</requestid>
   </revision>
+  <revision rev="175" vrev="1">
+    <srcmd5>17c8f02248427aa4e517960913005901</srcmd5>
+    <version>3.8.2</version>
+    <time>1797536967</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.8.2:
+  * Auth-digest: Support the SHA-256 and SHA-256-sess algorithms in the client
+  * Auth-digest: Fail authentication instead of crashing when MD5 is
+    unavailable, such as with FIPS
+  * Content-decoder: Decode gzip regardless of the `Content-Type`
+  * Improvements to HSTS handling:
+    + Only process `Strict-Transport-Security` headers according to the URI of
+      the response, so they are ignored after a redirect to http and processed
+      for loads upgraded to https
+    + Ignore `Strict-Transport-Security` headers received with TLS errors
+    + Only accept digits in the `max-age` directive
+    + Don't turn policies with a huge `max-age` into session policies
+    + Return `NULL` from `soup_hsts_policy_new_from_response()` for IP
+      addresses
+    + Don't emit a critical warning for invalid punycode domains
+    + Hsts-enforcer-db: Compare host names case-insensitively
+    + Hsts-enforcer-db: Don't truncate expiry dates on platforms with 32-bit
+      `long`
+    + Hsts-enforcer-db: Don't load policies with a huge expiry as session
+      policies
+  * Headers: Speed up collapsing continuation lines during parsing
+  * Connection-manager: Fix a thread-safety issue by not sharing
+    `GNetworkAddress` across connections
+  * Tests: Fix a race in ssl-test with TLS 1.3
+- Update version dependencies according to meson.build.</comment>
+    <requestid>1406499</requestid>
+  </revision>
 </revisionlist>
