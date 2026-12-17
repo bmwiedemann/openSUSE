@@ -17,7 +17,7 @@
 
 
 Name:           SecLists
-Version:        2026.1
+Version:        2026.2
 Release:        0
 Summary:        SecLists is the security tester's companion
 License:        MIT

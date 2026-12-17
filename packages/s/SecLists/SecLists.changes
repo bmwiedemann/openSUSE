@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Oct 31 08:51:59 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2026.2
+  * feat(wordlist): Added Claude files to quickhits.txt .
+  * feat(wordlist): Added LureScope observed SSH credentials.
+  * feat(wordlist): Added risk-classified list of SQLi payloads.
+  * feat(wordlist): Added template engine fuzzing wordlist.
+  * Various automatic wordlist updates, documentation improvements,
+    and a few new payloads.
+
+-------------------------------------------------------------------
 Sun Mar 29 18:38:25 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2026.1
