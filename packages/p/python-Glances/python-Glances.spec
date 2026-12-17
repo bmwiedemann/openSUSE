@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-Glances
-Version:        4.5.6
+Version:        5.0.0
 Release:        0
 Summary:        A cross-platform curses-based monitoring tool
 License:        LGPL-3.0-only
@@ -26,13 +26,16 @@ URL:            https://github.com/nicolargo/glances
 Source:         https://github.com/nicolargo/glances/archive/v%{version}.tar.gz#/glances-%{version}.tar.gz
 Source2:        glances.service
 Source3:        glances.firewalld
+BuildRequires:  %{python_module PyJWT}
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module curses}
 BuildRequires:  %{python_module defusedxml}
 BuildRequires:  %{python_module fastapi}
+BuildRequires:  %{python_module httpx2}
 BuildRequires:  %{python_module jinja2}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module psutil >= 5.6.7}
+BuildRequires:  %{python_module pytest-asyncio}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module requests}
 BuildRequires:  %{python_module selenium}
@@ -42,12 +45,12 @@ BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 Requires:       python-defusedxml
-Requires:       python-fastapi
+Recommends:     python-fastapi
 Requires:       python-jinja2
 Requires:       python-packaging
 Requires:       python-psutil >= 5.6.7
 Requires:       python-shtab
-Requires:       python-uvicorn
+Recommends:     python-uvicorn
 Requires(post): update-alternatives
 Requires(postun): update-alternatives
 Recommends:     python-curses
@@ -105,6 +108,8 @@ donttest="test_run_sanitizes_pipe_in_mustache or test_pipe"
 donttest+=" or test_run_sanitizes_cmdline_section"
 # Assumes network interfaces exist
 donttest+=" or test_glances_api_plugin_network"
+# pySMART (smart extra) failed to build, so the plugin has no DeviceList to patch
+donttest+=" or test_missing_smartctl_returns_no_device"
 %pytest -k "not ($donttest)"
 
 %post

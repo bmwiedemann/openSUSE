@@ -1,4 +1,115 @@
 -------------------------------------------------------------------
+Wed Dec 16 12:11:49 UTC 2026 - Nico Krapp <nico.krapp@suse.com>
+
+- Update to 5.0.0:
+  * Glances version 5 is a complete refactoring of Glances:
+  * an asyncio collection scheduler: each plugin is collected on
+    its own refresh rate into a shared stats store, read by the TUI,
+    the REST API, the exporters and the MCP server
+  * a REST API served by FastAPI under /api/5, with a new data model
+  * a new curses TUI and a new Vue 3 WebUI
+  * a new exporter base shared by all the export modules
+  * a new alerts engine with an optional health IA report.
+  * Breaking changes:
+  * The XML-RPC server and client are removed (no more port 61209).
+    -s/--server now runs the REST API and WebUI server on port
+    61208 (-w/--webserver is kept as an alias), and -c/--client
+    connects the TUI to a Glances 5 server through the REST API. A
+    Glances 5 client cannot talk to a Glances 4 server, and the
+    reverse -B/--bind defaults to 127.0.0.1 (Glances 4: 0.0.0.0).
+    Set [outputs] bind_address or pass -B 0.0.0.0 to listen on all
+    interfaces. The Docker images listen on 0.0.0.0 through their
+    shipped configuration file
+  * --password only prompts for the server password in client mode.
+    A server is protected by [outputs] password, set to the hash
+    printed by glances --set-password. Glances 4 password hashes
+    are not compatible and must be regenerated
+  * -u/--username takes the user name as a value
+    (Glances 4 --username prompted for it)
+  * --api-doc no longer prints the Python API documentation:
+    --api-doc / --no-api-doc turn the Swagger (/docs) and ReDoc
+    (/redoc) pages on or off
+  * --fetch templates written for Glances 4 break: they are
+    rendered against the Glances 5 Python API and field names
+    changed (for example, no bytes_recv_rate_per_sec /
+    bytes_sent_rate_per_sec in the network plugin, gl.uptime is no
+    longer a string)
+  * Removed options:
+    - --cached-time: a Glances 5 server always collects on its own
+      schedule, use [<plugin>] refresh to tune its CPU usage
+    - --disable-check-update: the PyPI update check is removed
+      (no outbound request at startup)
+    - -P/--plugins and [global] plugin_dir: external plugins are
+      removed, plugins are only loaded from the installed
+      glances.plugins package
+    - --enable-process-extended: select the process and press ENTER
+      instead
+    - --trace-malloc: set PYTHONTRACEMALLOC by hand when needed
+      (--memory-leak is still available)
+    - --snmp-community, --snmp-port, --snmp-version, --snmp-user,
+      --snmp-auth and --snmp-force: the SNMP fallback of the client
+      mode is removed (and the snmp extra with it)
+    - --sparkline (and the sparklines extra)
+  * New options: --set-password, --no-api-doc and --no-tui
+    (alias of -q/--quiet)
+ * full changelog: https://github.com/nicolargo/glances/blob/develop/NEWS.rst#version-500
+
+-------------------------------------------------------------------
+Mon Nov  9 17:53:37 UTC 2026 - Danilo Spinella <danilo.spinella@suse.com>
+
+- Update to 4.5.9:
+  * Security: Replace python-jose (affected by a CVE) with PyJWT
+  * Update all dependencies
+- Update to 4.5.8:
+  * Breaking: Uptime now exports the SNMP uptime instead of the
+    local one
+  * Breaking: IRQ Rate/s is now divided by the refresh time (it was
+    multiplied)
+  * Breaking: Cloud plugin no longer reports a platform whose
+    metadata API returns nothing
+  * Breaking: Elasticsearch export no longer uses a mapping type
+    per plugin (rejected by ES 6/7/8+)
+  * Breaking: Exports no longer overwrite a module default with
+    None when an optional key is missing
+  * JSON export: --stop-after no longer leaves an empty file; last
+    sample is kept on shutdown
+  * Stdout: CSV data blocks use each item's own fields; dotted raw
+    selector keys no longer raise UnboundLocalError
+  * Folders: a second configured FolderList no longer appends
+    entries to the first
+  * DuckDB export no longer turns the string 'False' into TRUE
+  * InfluxDB export no longer truncates dotted list item
+    identifiers (VLAN tags kept)
+  * CSV export: rows no longer shift under another device's column
+    when field order changes
+  * MQTT export no longer crashes at startup when port or
+    callback_api_version is omitted
+- Update to 4.5.7 (fixes CVE-2026-133465, bsc#1291816):
+  * Breaking: Support for MCP Python SDK 2.x added (mcp 2.0.0
+    previously broke --enable-mcp)
+  * Breaking: Remove pyinstrument from runtime dependencies
+  * Breaking: --disable-separator and --disable-bg now override
+    glances.conf
+  * Breaking: web_x_ssl_verify is read as a boolean, not as a CA
+    bundle path
+  * Breaking: hide_threshold_bytes is now read as documented;
+    folder_N_refresh is now honoured
+  * Breaking: Focus filter list is replaced on set instead of
+    extended; filter regexes keep colons
+  * Security: Credentials leaked via published plugin limits (REST,
+    XML-RPC, MCP, exports) - GHSA-TODO
+  * Security: Unauthenticated credential disclosure via the ports
+    plugin - GHSA-2jqf-3j6f-683p
+  * Security: Plugin config secrets disclosed via limits endpoints
+    (incomplete fix) - GHSA-2jqf-3j6f-683p
+  * Security: SQL injection in ClickHouse export module -
+    GHSA-2hvx-g9v6-w29h
+  * Security: Argument injection in on-alert action commands via
+    secure.py tokenizer - GHSA-56xw-p9qm-r437
+  * Fix smart plugin TypeError, InfluxDB3 percpu export,
+    TimescaleDB failed-transaction recovery
+
+-------------------------------------------------------------------
 Fri Aug 21 12:58:10 UTC 2026 - Nico Krapp <nico.krapp@suse.com>
 
 - Update to 4.5.6 (fixes CVE-2026-62982 (bsc#1275465), CVE-2026-68520,
