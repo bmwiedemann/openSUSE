@@ -8654,4 +8654,12 @@ always built-in because vim has direct perl dependencies anyway.
   * Fix use-after-free when garbage collecting with a pending</comment>
     <requestid>1401856</requestid>
   </revision>
+  <revision rev="411" vrev="2">
+    <srcmd5>7c9f89f8fd4f2dc628f1a9b74daafd0d</srcmd5>
+    <version>9.2.1439</version>
+    <time>1797536957</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1406265</requestid>
+  </revision>
 </revisionlist>

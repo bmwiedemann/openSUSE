@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 15 14:19:38 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Build the dynamic Ruby interface with Ruby 4.1
+  * add vim-9.2.1439-ruby-4.1-dlopen-wrappers.patch
+    (dlsym wrappers for rb_unexpected_object_type() and
+    rb_unexpected_typeddata(); upstream PR gh#vim/vim#22094)
+
+-------------------------------------------------------------------
 Tue Dec  1 10:35:35 UTC 2026 - Ondřej Súkup <mimi.vx@gmail.com>
 
 - Update to 9.2.1439:
