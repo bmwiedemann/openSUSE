@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Wed Dec 16 09:30:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 20261216:
+  * Remove SinaAppEngine entries from public suffix list (#3826)
+  * Remove 'nett.to' from public_suffix_list.dat (#3825)
+  * Remove 'mircloud.ru' from public_suffix_list.dat (#3787)
+  * Add tun.unrent.page to the Unrent private suffixes (#3816)
+  * Add kk5.uk (WENTIAN) (#3802)
+  * Add withamp.app to the PRIVATE section for Amp (#3801)
+  * Add statikcms.app (#3798)
+  * Add onakuru.app (Akuru Pty Ltd) (#3797)
+  * Add meetsurge.page (#3796)
+  * Add codara.cloud (Codara Cloud) (#3795)
+  * Add bkk1.xverstorage.com (XVer Cloud) to PRIVATE (#3701)
+  * Add layerbase.tech, app.layerbase.tech (Layerbase) (#3693)
+
+-------------------------------------------------------------------
 Mon Dec 14 18:24:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 20261213:
