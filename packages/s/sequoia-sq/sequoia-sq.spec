@@ -17,7 +17,7 @@
 
 
 Name:           sequoia-sq
-Version:        1.5.0
+Version:        1.5.1
 Release:        0
 Summary:        Command-line frontend for Sequoia
 Group:          Productivity/Security
@@ -27,6 +27,7 @@ URL:            https://sequoia-pgp.org/
 Source0:        sequoia-sq-%{version}.tar.xz
 Source1:        vendor.tar.xz
 Patch1:         0001-Use-openssl.patch
+BuildRequires:  ca-certificates-mozilla
 BuildRequires:  capnproto
 BuildRequires:  cargo-packaging
 BuildRequires:  clang-devel

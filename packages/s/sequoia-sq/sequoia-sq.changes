@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec 07 08:25:19 UTC 2026 - Felix Niederwanger <felix.niederwanger@suse.de>
+
+- Update to version 1.5.1:
+  * tool: Release v1.5.1.
+  * lib: Release v0.2.0.
+  * Upgrade rustls-webpki
+  * Upgrade tokio.
+  * Upgrade url.
+  * Upgrade rustls.
+  * tool: Fix sq verify documentation.
+  * lib: Don't use SKESK::decrypt.
+  * Fix quoting command arguments in hints.
+  * Ensure that control characters are escaped.
+  * lib: Add support for setting the signer's user ID.
+  * Upgrade sequoia-net.
+  * Upgrade sequoia-openpgp and openpgp-cert-d.
+  * tool: forward-port dependency updates from 1.3.x branch
+  * lib: add symlink to license text to include it in published crates
+- Add ca-certificates-mozilla to Build environment as requires by test suite.
+
+-------------------------------------------------------------------
 Thu Nov 26 08:12:09 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Run cargo_test with --lib.
