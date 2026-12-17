@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 17 04:19:53 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 5.0.0:
+  * Fix XML signature wrapping in WS-Security verification by requiring a
+    signed SOAP Body and unique wsu:Id values (CVE-2026-150361, bsc#1294973)
+  * Add required_signed parameter to Signature classes and verify_envelope()
+  * Parse 24:00:00 as midnight in xsd:time values
+  * Add Python 3.15 support and drop Python 3.10
+
+-------------------------------------------------------------------
 Mon Jun 22 11:53:54 UTC 2026 - Nico Krapp <nico.krapp@suse.com>
 
 - Update to 4.3.3 (fixes bsc#1268679)

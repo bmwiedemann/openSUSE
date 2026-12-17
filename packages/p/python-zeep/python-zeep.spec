@@ -17,7 +17,7 @@
 
 
 Name:           python-zeep
-Version:        4.3.3
+Version:        5.0.0
 Release:        0
 Summary:        A Python SOAP client based on lxml/requests
 License:        MIT
@@ -25,7 +25,7 @@ URL:            http://docs.python-zeep.org
 Source:         https://files.pythonhosted.org/packages/source/z/zeep/zeep-%{version}.tar.gz
 # PATCH-FIX-OPENSUSE xfail tests that require network access
 Patch0:         xfail-network-tests.patch
-BuildRequires:  %{python_module packaging}
+BuildRequires:  %{python_module base >= 3.11}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
@@ -35,7 +35,6 @@ Requires:       python-attrs >= 17.2.0
 Requires:       python-isodate >= 0.5.4
 Requires:       python-lxml >= 4.6.0
 Requires:       python-platformdirs >= 1.4.0
-Requires:       python-pytz
 Requires:       python-requests >= 2.7.0
 Requires:       python-requests-file >= 1.5.1
 Requires:       python-requests-toolbelt >= 0.7.1
@@ -56,7 +55,6 @@ BuildRequires:  %{python_module pretend >= 1.0.9}
 BuildRequires:  %{python_module pytest >= 6.0.1}
 BuildRequires:  %{python_module pytest-asyncio}
 BuildRequires:  %{python_module pytest-httpx}
-BuildRequires:  %{python_module pytz}
 BuildRequires:  %{python_module requests >= 2.7.0}
 BuildRequires:  %{python_module requests-file >= 1.5.1}
 BuildRequires:  %{python_module requests-mock >= 0.7.0}

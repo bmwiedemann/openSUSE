@@ -131,4 +131,17 @@
 </comment>
     <requestid>1361285</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>9af7a2702496056c5b2244c4a0d4c836</srcmd5>
+    <version>5.0.0</version>
+    <time>1797537062</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 5.0.0:
+  * Fix XML signature wrapping in WS-Security verification by requiring a
+    signed SOAP Body and unique wsu:Id values (CVE-2026-150361, bsc#1294973)
+  * Add required_signed parameter to Signature classes and verify_envelope()
+  * Parse 24:00:00 as midnight in xsd:time values
+  * Add Python 3.15 support and drop Python 3.10</comment>
+    <requestid>1406666</requestid>
+  </revision>
 </revisionlist>
