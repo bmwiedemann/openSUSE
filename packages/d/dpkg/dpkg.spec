@@ -17,7 +17,7 @@
 
 
 Name:           dpkg
-Version:        1.22.22
+Version:        1.23.12
 Release:        0
 Summary:        Debian package management system
 License:        GPL-2.0-or-later
@@ -39,7 +39,7 @@ BuildRequires:  libselinux-devel
 BuildRequires:  libtool
 BuildRequires:  ncurses-devel
 BuildRequires:  openssl-devel
-BuildRequires:  perl >= 5.28.1
+BuildRequires:  perl >= 5.36.0
 BuildRequires:  po4a >= 0.59
 BuildRequires:  xz-devel
 BuildRequires:  zlib-devel
@@ -138,6 +138,9 @@ rm -rf %{buildroot}%{_sbindir}/update-alternatives
 rm -rf %{buildroot}%{_mandir}/man8/update-alternatives.8
 rm -rf %{buildroot}%{_mandir}/*/man8/update-alternatives.8
 rm -rf %{buildroot}%{_datadir}/polkit-1/actions/org.dpkg.pkexec.update-alternatives.policy
+rm -f %{buildroot}%{_datadir}/bash-completion/completions/update-alternatives
+# bash completion snippets are sourced, not executed
+sed -i '1{/^#!/d}' %{buildroot}%{_datadir}/bash-completion/completions/*
 
 # locales
 %find_lang %{name}
@@ -198,6 +201,11 @@ exit 0
 %{_sbindir}/start-stop-daemon
 %{_libexecdir}/dpkg
 %{_datadir}/dpkg
+%dir %{_datadir}/bash-completion
+%dir %{_datadir}/bash-completion/completions
+%{_datadir}/bash-completion/completions/dpkg*
+%{_datadir}/bash-completion/completions/dselect
+%{_datadir}/bash-completion/completions/start-stop-daemon
 %dir %{_datadir}/zsh
 %dir %{_datadir}/zsh/vendor-completions
 %{_datadir}/zsh/vendor-completions/_dpkg-parsechangelog

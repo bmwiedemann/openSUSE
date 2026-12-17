@@ -17,7 +17,7 @@
 
 
 Name:           update-alternatives
-Version:        1.22.22
+Version:        1.23.12
 Release:        0
 Summary:        Maintain symbolic links determining default commands
 License:        GPL-2.0-or-later
@@ -34,7 +34,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  libtool
 BuildRequires:  ncurses-devel
 BuildRequires:  openssl-devel
-BuildRequires:  perl >= 5.28.1
+BuildRequires:  perl >= 5.36.0
 BuildRequires:  pkgconfig
 Provides:       alternatives = %{version}
 

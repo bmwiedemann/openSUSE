@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sun Nov 29 12:28:34 UTC 2026 - Martin Schreiner <martin.schreiner@suse.com>
+
+- Update to 1.23.12 (bsc#1290523, CVE-2026-91094).
+  The full changelog is very large. Please check it here:
+  https://git.dpkg.org/cgit/dpkg/dpkg.git/tree/debian/changelog?h=1.23.12
+- Security fixes in 1.23.12:
+  * dpkg-source: Fix a directory traversal bug when unpacking 3.0
+    (quilt) source packages, where the debian tarball could contain
+    a hostile quilt database directory (.pc) with symlinks pointing
+    outside the source tree (bsc#1290523, CVE-2026-91094):
+    - Dpkg::Source::Package::V2: Pass the same tar exclusion options
+      for debian.tar.
+    - Dpkg::Source::Package::V3::Quilt: Remove database dir on unpack.
+  * dpkg-deb: Check for directory traversal symlinks in control.tar
+    deb member.
+- Bump the minimum Perl version to 5.36.0, as required upstream.
+- Refresh patches for the new version:
+  * update-alternatives-suse.patch
+  * update-alternatives-slavetomaster.patch
+
+-------------------------------------------------------------------
 Fri May  1 20:02:57 UTC 2026 - Martin Schreiner <martin.schreiner@suse.com>
 
 - Fix 'dpkg' package for immutable mode (jsc#PED-14790).

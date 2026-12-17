@@ -987,4 +987,12 @@ Index: oldperl.patch
 - }</comment>
     <requestid>1350410</requestid>
   </revision>
+  <revision rev="49" vrev="1">
+    <srcmd5>01bda75bf1b5302a87d5cdac5d08c898</srcmd5>
+    <version>1.23.12</version>
+    <time>1797536977</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1406264</requestid>
+  </revision>
 </revisionlist>

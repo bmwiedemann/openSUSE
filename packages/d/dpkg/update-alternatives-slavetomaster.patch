@@ -8,10 +8,10 @@ Subject: [PATCH 4/4] update-alternatives-slavetomaster
  1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/utils/update-alternatives.c b/utils/update-alternatives.c
-index eee59d590..41fdce430 100644
+index cc2f4b0..e598201 100644
 --- a/utils/update-alternatives.c
 +++ b/utils/update-alternatives.c
-@@ -2035,7 +2035,10 @@ alternative_prepare_install(struct alternative *a, const char *choice)
+@@ -2220,7 +2220,10 @@ alternative_prepare_install(struct alternative *a, const char *choice)
  		/* Drop unused slave. */
  		fn = xasprintf("%s/%s", altdir, sl->name);
  		if (alternative_path_can_remove(sl->link))
@@ -21,8 +21,5 @@ index eee59d590..41fdce430 100644
 +			else
 +				warning("not removing %s, now master", a->master_link);
  		else
- 			warning(_("not removing %s since it's not a symlink"),
+ 			warning(_("not removing %s since it is not a symbolic link"),
  			        sl->link);
--- 
-2.33.1
-

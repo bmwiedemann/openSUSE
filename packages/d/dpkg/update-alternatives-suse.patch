@@ -4,17 +4,16 @@ Date: Mon, 3 Jan 2022 13:19:00 +0100
 Subject: [PATCH 3/4] update-alternatives-suse
 
 ---
- man/update-alternatives.pod   |  8 ++++----
+ man/update-alternatives.pod   |  4 ++--
  utils/Makefile.am             | 10 +++++-----
  utils/t/update_alternatives.t |  4 ++--
- utils/update-alternatives.c   |  2 +-
- 4 files changed, 12 insertions(+), 12 deletions(-)
+ 3 files changed, 9 insertions(+), 9 deletions(-)
 
-Index: dpkg-1.22.1/man/update-alternatives.pod
-===================================================================
---- dpkg-1.22.1.orig/man/update-alternatives.pod
-+++ dpkg-1.22.1/man/update-alternatives.pod
-@@ -85,8 +85,8 @@ installed, changed or removed,
+diff --git a/man/update-alternatives.pod b/man/update-alternatives.pod
+index e5d8de3..7d4393c 100644
+--- a/man/update-alternatives.pod
++++ b/man/update-alternatives.pod
+@@ -86,8 +86,8 @@ installed, changed or removed,
  B<update-alternatives>
  is called to update information about that file in the alternatives system.
  B<update-alternatives>
@@ -25,11 +24,11 @@ Index: dpkg-1.22.1/man/update-alternatives.pod
  (configure) to install the alternative and from
  B<prerm> and B<postrm>
  (remove) to remove the alternative.
-Index: dpkg-1.22.1/utils/Makefile.am
-===================================================================
---- dpkg-1.22.1.orig/utils/Makefile.am
-+++ dpkg-1.22.1/utils/Makefile.am
-@@ -47,8 +47,8 @@ update_alternatives_SOURCES = \
+diff --git a/utils/Makefile.am b/utils/Makefile.am
+index db29d51..170c540 100644
+--- a/utils/Makefile.am
++++ b/utils/Makefile.am
+@@ -23,8 +23,8 @@ bin_PROGRAMS += update-alternatives
  
  update_alternatives_CPPFLAGS = \
  	-DALT_TMP_EXT=\".dpkg-tmp\" \
@@ -40,7 +39,7 @@ Index: dpkg-1.22.1/utils/Makefile.am
  	$(AM_CPPFLAGS) \
  	# EOL
  
-@@ -85,9 +85,9 @@ uninstall-local:
+@@ -95,9 +95,9 @@ uninstall-local:
  	rm -f $(DESTDIR)$(sysconfdir)/alternatives/README
  
  TEST_ENV_VARS = \
@@ -53,13 +52,13 @@ Index: dpkg-1.22.1/utils/Makefile.am
  	UA_ADMINDIR_DEFAULT=$(admindir) \
  	# EOL
  
-Index: dpkg-1.22.1/utils/t/update_alternatives.t
-===================================================================
---- dpkg-1.22.1.orig/utils/t/update_alternatives.t
-+++ dpkg-1.22.1/utils/t/update_alternatives.t
-@@ -32,8 +32,8 @@ my $bindir = File::Spec->rel2abs("$tmpdi
- my @ua = ("$ENV{builddir}/update-alternatives", '--log', '/dev/null',
-           '--quiet', '--admindir', "$admindir", '--altdir', "$altdir");
+diff --git a/utils/t/update_alternatives.t b/utils/t/update_alternatives.t
+index e2e3fa6..4dd546c 100644
+--- a/utils/t/update_alternatives.t
++++ b/utils/t/update_alternatives.t
+@@ -41,8 +41,8 @@ my @ua = (
+     '--altdir', "$altdir",
+ );
  
 -my $rootdir_envvar = $ENV{UA_ROOTDIR_ENVVAR} // 'DPKG_ROOT';
 -my $admindir_envvar = $ENV{UA_ADMINDIR_ENVVAR} // 'DPKG_ADMINDIR';
