@@ -1,0 +1,61 @@
+From: Jiri Slaby <jslaby@suse.cz>
+Date: Wed, 16 Dec 2026 12:30:00 +0100
+Subject: [PATCH] DIMACS: reject out-of-range integers and variable indices
+References: bsc#1258391 CVE-2026-2644
+
+parseInt() accumulated digits into an int without any overflow check,
+so e.g. "2147483648" invoked signed overflow (UB) and in practice
+wrapped to INT_MIN. readClause() then computed abs(INT_MIN)-1 (UB
+again) and the resulting garbage var either became negative (heap
+buffer underflow in Solver::value(), as seen with clang) or huge
+(newVar() loop up to INT_MAX vars eating all memory, seen with gcc).
+
+Fix this by:
+* making parseInt() fail with a parse error on overflow, and
+* rejecting variable indices for which mkLit() (2*var+1) would
+  overflow an int.
+---
+ minisat/core/Dimacs.h       | 3 +++
+ minisat/utils/ParseUtils.h  | 9 +++++++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/minisat/core/Dimacs.h b/minisat/core/Dimacs.h
+--- a/minisat/core/Dimacs.h
++++ b/minisat/core/Dimacs.h
+@@ -39,6 +39,9 @@
+         parsed_lit = parseInt(in);
+         if (parsed_lit == 0) break;
+         var = abs(parsed_lit)-1;
++        // mkLit() computes 2*var+1, which must fit into an int
++        if (var > INT_MAX / 2 - 1)
++            fprintf(stderr, "PARSE ERROR! Variable index out of range: %d\n", parsed_lit), exit(3);
+         while (var >= S.nVars()) S.newVar();
+         lits.push( (parsed_lit > 0) ? mkLit(var) : ~mkLit(var) );
+     }
+diff --git a/minisat/utils/ParseUtils.h b/minisat/utils/ParseUtils.h
+--- a/minisat/utils/ParseUtils.h
++++ b/minisat/utils/ParseUtils.h
+@@ -23,6 +23,7 @@
+ 
+ #include <stdlib.h>
+ #include <stdio.h>
++#include <limits.h>
+ 
+ #include <zlib.h>
+ 
+@@ -94,9 +95,13 @@
+     if      (*in == '-') neg = true, ++in;
+     else if (*in == '+') ++in;
+     if (*in < '0' || *in > '9') fprintf(stderr, "PARSE ERROR! Unexpected char: %c\n", *in), exit(3);
+-    while (*in >= '0' && *in <= '9')
+-        val = val*10 + (*in - '0'),
++    while (*in >= '0' && *in <= '9'){
++        int digit = *in - '0';
++        if (val > (INT_MAX - digit) / 10)
++            fprintf(stderr, "PARSE ERROR! Integer out of range\n"), exit(3);
++        val = val*10 + digit;
+         ++in;
++    }
+     return neg ? -val : val; }
+ 
+ 

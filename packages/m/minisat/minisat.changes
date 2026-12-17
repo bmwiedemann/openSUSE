@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec 16 11:41:16 UTC 2026 - Jiri Slaby <jslaby@suse.cz>
+
+- Update to version 2.2.1+20261007:
+  * Fuzz the external propagator against a plain solver
+  * Let an external propagator take part in the search
+  * Let an embedder call time on a search in progress
+
+-------------------------------------------------------------------
+Wed Dec 16 11:30:00 UTC 2026 - Jiri Slaby <jslaby@suse.cz>
+
+- Add:
+  * 0001-DIMACS-reject-out-of-range-integers-and-variable-ind.patch
+    (bsc#1258391 CVE-2026-2644)
+
+-------------------------------------------------------------------
 Mon Feb 23 11:32:51 UTC 2026 - Jiri Slaby <jslaby@suse.cz>
 
 - Switch to tar_scm as we are running git

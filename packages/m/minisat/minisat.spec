@@ -18,7 +18,7 @@
 
 Name:           minisat
 URL:            http://minisat.se/MiniSat.html
-Version:        2.2.1+20230206
+Version:        2.2.1+20261007
 Release:        0
 Summary:        SAT solver
 License:        MIT
@@ -27,6 +27,7 @@ Source0:        %{name}-%{version}.tar.xz
 Patch0:         CMakeLists-use-absolute-libdir-in-rpath-handling.patch
 Patch1:         0001-CMakeLists-support-different-lib-dirs.patch
 Patch2:         0001-core-Dimacs-remove-set-but-not-used-vars.patch
+Patch3:         0001-DIMACS-reject-out-of-range-integers-and-variable-ind.patch
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
