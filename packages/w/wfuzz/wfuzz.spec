@@ -1,7 +1,7 @@
 #
 # spec file for package wfuzz
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,22 +16,22 @@
 #
 
 
+%bcond_without libalternatives
 Name:           wfuzz
-Version:        3.1.0
+Version:        3.1.1
 Release:        0
 Summary:        The web fuzzer
 License:        GPL-2.0-only
 URL:            https://wfuzz.readthedocs.io/en/latest/
-Source:         https://files.pythonhosted.org/packages/source/w/wfuzz/wfuzz-%{version}.tar.gz
+Source:         https://github.com/xmendez/wfuzz/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
+BuildRequires:  alts
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
+Requires:       alts
 BuildArch:      noarch
-Requires(post): update-alternatives
-Requires(postun): update-alternatives
-
 %python_subpackages
 
 %description
@@ -63,14 +63,13 @@ Wfuzz is more than a web content scanner:
   understanding of your actions, without relying on a web application scanner
   underlying implementation.
 
-
 It was created to facilitate the task in web applications assessments, it's a
 tool by pentesters for pentesters ;)
 
 %prep
 %autosetup -p1 -n wfuzz-%{version}
 sed -i '1{/^#!/ d}' src/wfuzz/wfuzz.py
-sed -i 's/pyparsing>=2.4\*/pyparsing>=2.4/g' setup.py
+sed -i 's/__version__ = "3.1.0"/__version__ = "%{version}"/' src/wfuzz/__init__.py
 
 %build
 %pyproject_wheel
@@ -81,14 +80,12 @@ sed -i 's/pyparsing>=2.4\*/pyparsing>=2.4/g' setup.py
 for p in wfencode wfpayload wfuzz wxfuzz ; do
     %python_clone -a %{buildroot}%{_bindir}/$p
 done
+%python_group_libalternatives wfencode wfpayload wfuzz wxfuzz
 
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
 
-%post
-%python_install_alternative wfencode wfpayload wfuzz wxfuzz
-
-%postun
-%python_uninstall_alternative wfencode wfpayload wfuzz wxfuzz
+%pre
+%python_libalternatives_reset_alternative wfencode wfpayload wfuzz wxfuzz
 
 %files %{python_files}
 %doc README.md

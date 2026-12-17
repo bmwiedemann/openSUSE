@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Fri Oct  2 13:30:56 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 3.1.1:
+  * Fix pip 24.1 requirement syntax in setup.py (pyparsing
+    requirement).
+  * Fix warning text when concurrent requests are limited with -s
+    and -t options.
+- Switch from update-alternatives to libalternatives.
+- Update Source URL to GitHub archive release tag.
+- Drop pyparsing substitution in %prep, fixed upstream.
+- Correct __version__ in %prep as upstream missed bumping it.
+
+-------------------------------------------------------------------
 Fri Jun 27 01:14:39 UTC 2025 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Use pyproject macros to build and install.
