@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:00:12 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.12.9:
+  * chore(deps): bump the go-minor group across 1 directory with 9
+    updates (#8375)
+  * chore(deps): bump the go-patch group with 9 updates (#8374)
+  * chore(deps): bump the go-minor group across 1 directory with 3
+    updates (#8302)
+  * chore(deps): bump the go-patch group with 10 updates (#8300)
+
+-------------------------------------------------------------------
 Thu Dec 03 05:58:28 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.12.8:
