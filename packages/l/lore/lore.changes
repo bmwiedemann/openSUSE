@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 16 19:39:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.16.0:
+  * Breaking: lore-server [topology] self_address replaces
+    fixed/Consul settings; refuses to start without it
+  * Breaking: merge follows links replacing folders; SWFS
+    mounts fetch lazily, refuse link/layer edits
+  * Breaking: shared-store clones keep other instances;
+    duplicate metadata keys, oversized revisions refused
+  * C API structs grow again; update clients, linked
+    programs and the service together
+  * New: repository rename, file unmergeable commands,
+    diff --file-diff and revision info --repository-id
+  * New: SWFS prefetch, [service.swfs] options, server
+    command hooks, C API cancel tokens
+  * Fixes: link merge and SWFS/FUSE cases, cherry-pick edits,
+    --dry-run side effects, --json purity, gRPC TLS hangs
+  * Faster view clones and wide-directory lookups/merges
+  * lore-server: bounded content reads, QUIC caps,
+    withdrawn-key tokens refused
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list
+
+-------------------------------------------------------------------
 Tue Dec 15 12:00:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package lore 0.15.0, Epic's open-source centralized

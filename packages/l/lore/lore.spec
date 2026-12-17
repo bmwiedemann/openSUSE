@@ -21,19 +21,19 @@
 # --cfg flags upstream's config sets ride along in __rustflags instead.
 # [patch.crates-io] pins quinn-proto and glob-match to vendor/ in the source tree.
 Name:           lore
-Version:        0.15.0
+Version:        0.16.0
 Release:        0
 Summary:        Next-generation version control system for code and large binary assets
 # Legal-Review-Notice: MIT upstream plus one MPL-2.0 vendored crate
-# - MIT (LICENSE); cargo tree -p lore-client -p lore-server: 330 linked of 470
+# - MIT (LICENSE); cargo tree -p lore-client -p lore-server: 284 linked of 469
 # - MPL-2.0-only option-ext 0.2.0 via directories/dirs-sys through lore-base
 # - MPL-2.0 s3.2 satisfied: complete vendor-crates.tar.zst ships in the src.rpm
 License:        MIT AND MPL-2.0
 URL:            https://github.com/EpicGames/lore
-# Source-Binary-Exception: lore-0.15.0.tar.gz:lore-0.15.0/lore-revision/native/swfs/win64/* -- other-platform: prebuilt SWFS static library, linked only for target_os windows (lore-revision/build.rs); the Linux build links nothing from this directory
+# Source-Binary-Exception: lore-0.16.0.tar.gz:lore-0.16.0/lore-revision/native/swfs/win64/* -- other-platform: prebuilt SWFS static library, linked only for target_os windows (lore-revision/build.rs); the Linux build links nothing from this directory
 Source0:        https://github.com/EpicGames/lore/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/ring-*/pregenerated/* -- other-platform: Windows COFF objects the Linux build does not use; it assembles the .S sources
-# Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/winapi-*-gnu/lib/* -- other-platform: MinGW import libraries for GNU Windows targets
+# Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/winapi-*-gnu-*/lib/* -- other-platform: MinGW import libraries for GNU Windows targets
 # Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/windows_*/lib/* -- other-platform: Windows import libraries for MSVC and gnullvm targets
 # Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/wit-bindgen-*/src/rt/* -- other-platform: wasm relocatable objects, only linked for wasm targets
 Source1:        vendor-crates.tar.zst

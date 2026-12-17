@@ -7,4 +7,12 @@
     <comment>New package lore 0.15.0: Epic's open-source centralized VCS (lore CLI + loreserver; RUSTSEC-2026-0592 fixed in-tree via url 2.5.9)</comment>
     <requestid>1406218</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>f524c93a8162fb92c65303df8ad88f2e</srcmd5>
+    <version>0.16.0</version>
+    <time>1797537045</time>
+    <user>dimstar_suse</user>
+    <comment>Update lore to 0.16.0: link merge and SWFS/FUSE fixes, cherry-pick edits, gRPC TLS hang fixes.</comment>
+    <requestid>1406617</requestid>
+  </revision>
 </revisionlist>
