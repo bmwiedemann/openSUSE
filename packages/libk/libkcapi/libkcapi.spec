@@ -1,7 +1,7 @@
 #
 # spec file for package libkcapi
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2025 Andreas Stieger <Andreas.Stieger@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
@@ -19,7 +19,7 @@
 
 %define sover 1
 Name:           libkcapi
-Version:        1.5.0
+Version:        1.5.1
 Release:        0
 Summary:        Linux Kernel Crypto API User Space Interface Library
 License:        BSD-3-Clause OR GPL-2.0-only

@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Aug 22 16:32:14 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 1.5.1 (
+    bsc#1274049, CVE-2026-71226,
+    bsc#1274046, CVE-2026-71227,
+    bsc#1274050, CVE-2026-71225):
+  * remove tests of ansi_cprng
+  * apply change suggestions derived from Claude code
+  * kcapi-enc: add tag processing in decryption without
+    ciphertext for completeness reason
+  * fix memory corruption (CVE-2026-71226)
+  * fix potential for an infinite loop (CVE-2026-71227)
+  * add safety measure to prevent IV reuse (CVE-2026-71225)
+- update keyring from https://www.chronox.de/about/smuellerDD-2024.asc
+
+-------------------------------------------------------------------
 Fri Apr  4 09:41:07 UTC 2025 - Marcus Meissner <meissner@suse.com>
 
 - fixed sumprefix to be "." as before, also stores sums in the binary
