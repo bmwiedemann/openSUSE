@@ -18,10 +18,10 @@
 
 %define cpan_name YAML-Tiny
 Name:           perl-YAML-Tiny
-Version:        1.770.0
+Version:        1.780.0
 Release:        0
-# 1.77 -> normalize -> 1.770.0
-%define cpan_version 1.77
+# 1.78 -> normalize -> 1.780.0
+%define cpan_version 1.78
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Read/Write YAML files with as little code as possible
 URL:            https://metacpan.org/release/%{cpan_name}

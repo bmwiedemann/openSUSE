@@ -168,4 +168,16 @@
           - fix a problematic regex (CVE-2026-147192)</comment>
     <requestid>1404963</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>1975478c3a3553d59c8fab0934129121</srcmd5>
+    <version>1.780.0</version>
+    <time>1797536956</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 1.780.0 (1.78)
+   see /usr/share/doc/packages/perl-YAML-Tiny/Changes
+  1.78    2026-12-10 21:14:30Z
+          [FIXED]
+          - fix more problematic regexes (CVE-2026-147836, CVE-2026-147837)</comment>
+    <requestid>1406243</requestid>
+  </revision>
 </revisionlist>

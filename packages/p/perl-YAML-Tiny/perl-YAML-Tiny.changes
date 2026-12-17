@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Fri Dec 11 22:04:55 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.780.0 (1.78)
+   see /usr/share/doc/packages/perl-YAML-Tiny/Changes
+
+  1.78    2026-12-10 21:14:30Z
+
+          [FIXED]
+
+          - fix more problematic regexes (CVE-2026-147836, CVE-2026-147837)
+
+-------------------------------------------------------------------
 Wed Dec  9 19:07:58 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.770.0 (1.77)
