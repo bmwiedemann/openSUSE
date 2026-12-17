@@ -17,7 +17,7 @@
 
 
 #
-%define git_ver .0.9011331bb
+%define git_ver .0.6a2a5a59f
 
 %ifarch aarch64 %power64 x86_64 s390x riscv64
   %if 0%{?suse_version} > 1530
@@ -30,7 +30,7 @@
 %endif
 
 Name:           libfabric
-Version:        2.7.0
+Version:        2.8.0
 Release:        0
 Summary:        User-space RDMA Fabric Interfaces
 License:        BSD-2-Clause OR GPL-2.0-only
@@ -152,6 +152,7 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_includedir}/rdma/fi_rma.h
 %{_includedir}/rdma/fi_tagged.h
 %{_includedir}/rdma/fi_trigger.h
+%{_includedir}/rdma/fi_wr.h
 %{_includedir}/rdma/fi_xpu.h
 %{_includedir}/rdma/fi_xpu_device.h
 %dir %{_includedir}/rdma/providers
@@ -164,6 +165,7 @@ rm -f %{buildroot}%{_libdir}/*.la
 %endif
 %if 0%{?with_efa}
 %{_includedir}/rdma/fi_ext_efa.h
+%{_includedir}/rdma/fi_xpu_device_efa.h
 %endif
 %{_mandir}/man3/*
 %{_mandir}/man7/*

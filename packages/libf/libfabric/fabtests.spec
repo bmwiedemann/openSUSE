@@ -16,10 +16,10 @@
 #
 
 
-%define git_ver .0.9011331bb
+%define git_ver .0.6a2a5a59f
 
 Name:           fabtests
-Version:        2.7.0
+Version:        2.8.0
 Release:        0
 Summary:        Test suite for libfabric API
 License:        BSD-2-Clause OR GPL-2.0-only

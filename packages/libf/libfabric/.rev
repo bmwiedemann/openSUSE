@@ -964,4 +964,41 @@ Binary file libfabric-1.6.0.0.0e74cba7ad59.tar.bz2 (revision 11) deleted</commen
     - hmem_cuda: Skip cuMemGetAddressRange in cuda_get_dmabuf_fd</comment>
     <requestid>1379387</requestid>
   </revision>
+  <revision rev="65" vrev="1">
+    <srcmd5>f271acacaa0a3504f3c49d783a3422b2</srcmd5>
+    <version>2.8.0</version>
+    <time>1797536970</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to v2.8.0
+  - Core
+    - Add MVAPICH, PALS, and PMI launchers to ofi_get_local_rank_info()
+    - Validate non-negative integers in ofi_parse_env_int()
+    - man: Close an XPU context after the objects created with it
+    - man: Clarify that EQs report more than control operations
+    - hmem/rocr: Clean up async event on setup failure
+    - man: Add fi_xpu calls to fi_cntr and fi_cq man pages
+    - Return a status from fi_xpu_cntr_wait
+    - Add sharing mode to the XPU device calls
+    - xpmem: Key MR cache by apid and flush on release
+    - xpmem: Fix copy length and multi-IOV handling in ofi_xpmem_copy
+    - Remove the FI_XPU_DEVICE scope
+    - man: Mark FI_XPU as experimental
+    - man: Define FI_XPU device call semantics by scope
+    - include/rdma: Add FI_MR_RELAXED_ORDERING mr flag
+    - Add an fi_no_xpu_ctx stub for domains without FI_XPU
+    - iouring: Return the actual error when io_uring setup fails
+    - iouring: Use IORING_OP_RECVMSG for vectored socket receives
+    - iouring: Use IORING_OP_SENDMSG for vectored socket sends
+    - man/fi_efa: Document protocol selection bounds
+    - configure: Require kdreg2 support for --with-default-monitor=kdreg2
+    - configure: Fix --with-default-monitor case list
+    - hmem/ze: Add the allocation id to the ipc handle
+    - hmem: Add native MUSA HMEM support
+    - man: Clarify which calls are control and data operations
+    - hmem/rocr: Handle host-to-device async copies
+    - hmem/rocr: Don't CPU-memcpy from IPC-imported device memory
+    - include: Keep public errno aliases usable without EREMOTEIO/EKEYREJECTED
+    - man: Remove the deprecation of FI_AV_MAP</comment>
+    <requestid>1406534</requestid>
+  </revision>
 </revisionlist>

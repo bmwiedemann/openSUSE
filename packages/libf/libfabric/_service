@@ -8,7 +8,7 @@
     <param name="versionformat">@PARENT_TAG@.@TAG_OFFSET@.%h</param>
     <param name="versionrewrite-pattern">v(.*)</param>
     <param name="versionrewrite-replacement">\1</param>
-    <param name="revision">v2.7.0</param>
+    <param name="revision">f39ec669a5feb7ce4aeb411df8ace6ca5b8dd424</param>
   </service>
   <service name="recompress" mode="manual">
     <param name="file">libfabric*.tar</param>
