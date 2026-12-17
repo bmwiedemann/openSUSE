@@ -1,0 +1,4 @@
+<package name="openshell-supervisor-image" project="openSUSE:Factory">
+  <title>openSUSE Tumbleweed BCI OpenShell sandbox supervisor</title>
+  <description>OpenShell sandbox supervisor based on the openSUSE Tumbleweed Base Container Image. Used by the OpenShell Podman driver.</description>
+</package>
