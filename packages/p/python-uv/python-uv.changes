@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec 16 06:37:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.13.16 (upstream release 2026-12-16):
+  * Enhancements: write the PEP 838 `python-version` field to
+    pyvenv.cfg; install wheels without a RECORD file by generating
+    one; diagnostic hints nest under their warning chains with
+    `--from` suggestions, pin advice and cleaner bullets.
+  * Python: managed CPython 3.16.0a3. Preview: `--variants-target`
+    for wheel variant properties; universal tool resolution no
+    longer picks build-requirement wheels for another platform
+    with `tool-install-locks`.
+  * Fixes: validate URL hashes of build dependencies selected by
+    markers on pre-release interpreters; reversed
+    compatible-release marker evaluation; `uv run` child handling
+    on Ctrl-C/Ctrl-Break; trailing comma in PEP 440 specifiers.
+  * No new runtime dependencies; re-vendored via cargo_vendor
+    (hyper-rustls, tracing, zlib-rs, pem and others; graph stays
+    at 511 nodes, same copyleft).
+
+-------------------------------------------------------------------
 Sat Dec 12 11:46:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.13.15 (upstream release 2026-12-12):

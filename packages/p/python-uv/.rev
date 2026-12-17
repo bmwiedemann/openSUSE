@@ -3475,4 +3475,12 @@ licence set is unchanged. Both flavors build green on aarch64.</comment>
     <comment>Add missing CVE and bsc references</comment>
     <requestid>1406373</requestid>
   </revision>
+  <revision rev="148" vrev="1">
+    <srcmd5>1cad79df8ad7dee54923b34e1d692686</srcmd5>
+    <version>0.13.16</version>
+    <time>1797537027</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-uv to 0.13.16: PEP 838 python-version, RECORD-less installs, CPython 3.16.0a3, re-vendored.</comment>
+    <requestid>1406574</requestid>
+  </revision>
 </revisionlist>
