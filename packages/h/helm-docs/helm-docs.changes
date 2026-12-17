@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:00:37 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.16.0:
+  * New Features
+    - feat: introduce @extra for extra sections in #299
+  * Other Changes
+    - docs: update CHANGELOG for v1.15.0, v1.15.1, and v1.6.0 in
+      #392
+    - build: upgrade the Go toolchain to 1.27.5 in #404
+    - build(deps): update gomarkdown to address GO-2026-6803 in
+      #405
+    - build(deps): refresh indirect dependencies and tidy Go
+      modules in #406
+    - ci: pin gosec and harden GitHub Actions workflows in #407
+    - chore: streamline dependency updates and repository
+      maintenance in #408
+    - ci: resolve lint findings and enforce Go and workflow checks
+      in #409
+    - chore(deps): migrate to the maintained go-yaml v3 module in
+      #411
+    - chore(deps): migrate Helm ignore package to v4 in #412
+    - chore(deps): upgrade pflag to v1.1.0 in #413
+    - ci(release): attest release files and publish SPDX SBOMs in
+      #414
+    - fix(release): preserve the hand-written changelog in #415
+    - docs(changelog): prepare release notes for v1.16.0 in #416
+  * Dependencies
+    - chore(deps): bump docker/setup-buildx-action from 4.1.0 to
+      4.4.1 in #398
+    - chore(deps): bump alpine from 3.24 to 3.25 in #399
+    - chore(deps): bump github.com/alecthomas/chroma/v3 from 3.1.0
+      to 3.1.1 in #410
+    - chore(deps): bump crazy-max/ghaction-import-gpg from 7.0.0 to
+      7.1.0 in #402
+
+-------------------------------------------------------------------
 Wed Dec 02 05:45:54 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.15.1:

@@ -17,14 +17,14 @@
 
 
 Name:           helm-docs
-Version:        1.15.1
+Version:        1.16.0
 Release:        0
 Summary:        A tool for automatically generating markdown documentation for helm charts
 License:        GPL-3.0-only
 URL:            https://github.com/norwoodj/helm-docs
 Source:         helm-docs-%{version}.tar.gz
 Source1:        vendor.tar.gz
-BuildRequires:  golang(API) >= 1.26
+BuildRequires:  go1.27 >= 1.27.5
 
 %description
 The helm-docs tool auto-generates documentation from helm charts into markdown
