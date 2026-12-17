@@ -83,4 +83,14 @@
   * Don't show one-pixel-border when dropping an icon</comment>
     <requestid>1396745</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>da70c0aa278abd0e7406d34a486c8135</srcmd5>
+    <version>51.5.0</version>
+    <time>1797536983</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 51.5.0:
+  * Keep icon location relative to the main desktop when connecting new
+    monitors</comment>
+    <requestid>1406483</requestid>
+  </revision>
 </revisionlist>
