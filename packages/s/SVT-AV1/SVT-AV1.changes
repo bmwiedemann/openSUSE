@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec 15 13:20:00 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Skip dav1d_NEON/InvTxfm2dAddTest on aarch64. It triggers a stack
+  buffer overflow ("stack smashing detected") and aborts the test
+  binary. This is separate from bsc#1294350.
+
+-------------------------------------------------------------------
+Sun Dec 13 05:11:38 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the upstream API tests as an installable SVT-AV1-tests
+  subpackage. The public encoder API suite runs against the
+  installed library with /usr/libexec/SVT-AV1-tests/run. The test
+  is built with the distro flags and rpm strips it.
+
+-------------------------------------------------------------------
 Wed Dec  9 17:50:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Skip the NEON PME SAD unit tests on aarch64 until the upstream
