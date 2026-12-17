@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec 16 12:27:34 UTC 2026 - ecsos <ecsos@opensuse.org> - 6.0.1
+
+- Update to 6.0.1
+  * Core improvements
+    - #25723 Add OAuth client credentials support for SMTP authentication (backend).
+    - #25724 Add OAuth client credentials settings for SMTP in the user interface.
+    - #25819 Notify superusers that Microsoft 365 is ending password-based SMTP authentication.
+    - #25830 Notifications can now expire automatically.
+    - Various security improvements.
+
+-------------------------------------------------------------------
 Mon Nov 23 10:35:16 UTC 2026 - ecsos <ecsos@opensuse.org> - 6.0.0
 
 - Update to 6.0.0
