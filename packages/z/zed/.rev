@@ -57,4 +57,20 @@
 - Leap 16.x aarch64 unresolvable livekit-libwebrtc-devel pre-exists on target.</comment>
     <requestid>1405296</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>d092a155aeefe7e5f6cea41fb1d15a25</srcmd5>
+    <version>1.33.0</version>
+    <time>1797537088</time>
+    <user>dimstar_suse</user>
+    <comment>Update zed to 1.33.0: npm download controls, terminal-in-editor, Mermaid C4, perf/leak fixes, CVE-2023-49092 (rsa 0.10.0).
+- Security: rsa 0.9.10 -&gt; 0.10.0 fixes CVE-2023-49092 (RUSTSEC-2023-0071).
+- Tracker: boo#1217629. Release highlights: see the .changes entry.
+- Rebase zed-system-node-only.patch for moved NodeBinaryOptions site.
+- Refresh zed-opt-in-binary-downloads.patch fuzz-free.
+- Vendor rebuilt update=false/filter=true; same 6 prebuilts stripped.
+- Licence tag unchanged after re-derivation over the new vendor.
+- Leap 16.x aarch64 livekit-libwebrtc-devel gap pre-exists on target.
+- Forward of editors/zed (see SR 1406722 for the devel submission).</comment>
+    <requestid>1406723</requestid>
+  </revision>
 </revisionlist>

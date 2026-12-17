@@ -11,18 +11,17 @@ runtime behind the user's back, and the distribution already provides one
 Upstream marks this value "TODO: Expose this setting"; when it becomes a
 setting this patch can be replaced by shipping that default instead.
 
---- a/crates/zed/src/main.rs
-+++ b/crates/zed/src/main.rs
-@@ -534,8 +534,10 @@
-             let settings = &ProjectSettings::get_global(cx).node;
-             let options = NodeBinaryOptions {
-                 allow_path_lookup: !settings.ignore_system_version,
--                // TODO: Expose this setting
--                allow_binary_download: true,
-+                // Downstream: the distribution packages Node, so never fetch a
-+                // second copy at run time. Users can still point node.path at
-+                // their own build.
-+                allow_binary_download: false,
-                 use_paths: settings.path.as_ref().map(|node_path| {
-                     let node_path = PathBuf::from(shellexpand::tilde(node_path).as_ref());
-                     let npm_path = settings
+--- a/crates/node_runtime/src/node_runtime.rs
++++ b/crates/node_runtime/src/node_runtime.rs
+@@ -78,7 +78,10 @@
+             .unwrap_or_default();
+         let options = NodeBinaryOptions {
+             allow_path_lookup: !settings.ignore_system_version.unwrap_or(false),
+-            allow_binary_download: true,
++            // Downstream: the distribution packages Node, so never fetch a
++            // second copy at run time. Users can still point node.path at
++            // their own build.
++            allow_binary_download: false,
+             use_paths: settings.path.as_ref().map(|node_path| {
+                 let node_path = PathBuf::from(shellexpand::tilde(node_path).as_ref());
+                 let npm_path = settings

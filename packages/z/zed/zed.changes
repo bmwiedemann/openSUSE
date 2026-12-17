@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:03:19 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.33.0 (from 1.32.0):
+  * Experimental npm-download/command controls; agent
+    terminal-output limit setting and import-threads command
+  * Terminal output/selection in an editor tab; C4 and
+    more Mermaid diagrams in Markdown preview
+  * Performance: multibuffer editing, rendering, Git
+    Panel redraws, Python after Jupyter kernels load
+  * Fixed memory leaks (inline assists, agent images,
+    notifications), project-search memory growth (now
+    capped per file), Wayland IME cursor tracking, and
+    JSON-editing / Tailwind-settings crashes
+  * Notices: image limits (128 MiB local, 32 MiB/60 s
+    remote); retired GPT-4, GPT-5, GPT-5 Mini, GPT-5
+    Nano and o3 removed from the built-in model list
+  * rsa 0.9.10 -> 0.10.0: constant-time RSA private-key
+    operations (CVE-2023-49092, RUSTSEC-2023-0071, boo#1217629)
+  * Many more fixes and improvements; see upstream's release notes
+- Rebase zed-system-node-only.patch for the moved NodeBinaryOptions
+  construction; refresh zed-opt-in-binary-downloads.patch fuzz-free
+
+-------------------------------------------------------------------
 Fri Dec 11 20:19:43 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.32.0 (from 1.30.2):

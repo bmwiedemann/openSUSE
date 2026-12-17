@@ -28,7 +28,7 @@ default and the empty auto_install_extensions.
 
 --- a/assets/settings/default.json
 +++ b/assets/settings/default.json
-@@ -2335,15 +2335,24 @@
+@@ -2412,13 +2412,22 @@
      "path": null,
      "npm_path": null,
    },
@@ -54,11 +54,9 @@ default and the empty auto_install_extensions.
    // Whether to suggest installing extensions based on the files you open.
    "suggest_extensions": true,
    // The capabilities granted to extensions.
-   //
-   // This list can be customized to restrict what extensions are able to do.
 --- a/crates/extension_host/src/extension_host.rs
 +++ b/crates/extension_host/src/extension_host.rs
-@@ -749,6 +749,10 @@
+@@ -775,6 +775,10 @@
      }
  
      pub fn check_for_updates(&mut self, cx: &mut Context<Self>) {
@@ -84,7 +82,7 @@ default and the empty auto_install_extensions.
      pub suggest_extensions: bool,
      pub granted_capabilities: Vec<ExtensionCapability>,
  }
-@@ -41,7 +43,8 @@
+@@ -41,6 +43,7 @@
          Self {
              auto_install_extensions: content.extension.auto_install_extensions.clone(),
              auto_update_extensions: content.extension.auto_update_extensions.clone(),
@@ -92,10 +90,9 @@ default and the empty auto_install_extensions.
              suggest_extensions: content.extension.suggest_extensions,
              granted_capabilities: content
                  .extension
-                 .granted_extension_capabilities
 --- a/crates/language/src/language.rs
 +++ b/crates/language/src/language.rs
-@@ -840,7 +840,9 @@
+@@ -863,7 +863,9 @@
  
              if !binary_options.allow_binary_download {
                  return (
@@ -108,7 +105,7 @@ default and the empty auto_install_extensions.
              }
 --- a/crates/project/src/lsp_store.rs
 +++ b/crates/project/src/lsp_store.rs
-@@ -500,13 +500,14 @@
+@@ -562,13 +562,14 @@
              });
          let update_binary_status = wait_until_worktree_trust.is_none();
  
@@ -126,7 +123,7 @@ default and the empty auto_install_extensions.
          );
 --- a/crates/project/src/prettier_store.rs
 +++ b/crates/project/src/prettier_store.rs
-@@ -615,7 +615,9 @@
+@@ -618,7 +618,9 @@
                          if prettier_path.is_some() {
                              new_plugins.clear();
                          }
@@ -137,7 +134,7 @@ default and the empty auto_install_extensions.
                          if let Some(previous_installation_task) = previous_installation_task
                              && let Err(e) = previous_installation_task.await {
                                  log::error!("Failed to install default prettier: {e:#}");
-@@ -651,6 +653,20 @@
+@@ -656,6 +658,20 @@
                              }
                              needs_install |= !new_plugins.is_empty();
                          })?;
@@ -170,7 +167,7 @@ default and the empty auto_install_extensions.
      /// Configuration for how direnv configuration should be loaded
      pub load_direnv: DirenvSettings,
  
-@@ -795,6 +798,7 @@
+@@ -888,6 +891,7 @@
              },
              git: git_settings,
              node: content.node.clone().unwrap().into(),
@@ -180,7 +177,7 @@ default and the empty auto_install_extensions.
                  restore_unsaved_buffers: content.session.unwrap().restore_unsaved_buffers.unwrap(),
 --- a/crates/settings/src/vscode_import.rs
 +++ b/crates/settings/src/vscode_import.rs
-@@ -242,6 +242,7 @@
+@@ -246,6 +246,7 @@
              workspace: self.workspace_settings_content(),
              which_key: None,
              modeline_lines: None,
@@ -190,7 +187,7 @@ default and the empty auto_install_extensions.
          }
 --- a/crates/settings_content/src/extension.rs
 +++ b/crates/settings_content/src/extension.rs
-@@ -13,7 +13,7 @@
+@@ -14,7 +14,7 @@
      /// This is used to make functionality provided by extensions (e.g., language support)
      /// available out-of-the-box.
      ///
@@ -201,9 +198,9 @@ default and the empty auto_install_extensions.
      #[serde(default)]
 --- a/crates/settings_content/src/settings_content.rs
 +++ b/crates/settings_content/src/settings_content.rs
-@@ -277,6 +277,13 @@
-     /// Configuration for Node-related features
-     pub node: Option<NodeBinarySettings>,
+@@ -449,6 +449,13 @@
+     #[serde(default)]
+     pub experimental: ExperimentalSettingsContent,
  
 +    /// Whether Zed may download built-in language servers, the default
 +    /// Prettier and extension updates on its own. Language servers provided
@@ -215,7 +212,7 @@ default and the empty auto_install_extensions.
      pub proxy: Option<String>,
  
      /// Whether to reduce non-essential motion in the UI, such as loading
-@@ -407,7 +414,7 @@
+@@ -579,7 +586,7 @@
          git,
          global_lsp_settings, image_viewer, markdown_preview, repl, helix_mode, hide_mouse,
          journal, log, line_indicator_format, language_models, copilot, outline_panel, project_panel,
@@ -226,7 +223,7 @@ default and the empty auto_install_extensions.
      },
 --- a/crates/settings_ui/src/page_data.rs
 +++ b/crates/settings_ui/src/page_data.rs
-@@ -9151,7 +9151,7 @@
+@@ -9807,7 +9807,7 @@
  }
  
  fn network_page() -> SettingsPage {
@@ -235,7 +232,7 @@ default and the empty auto_install_extensions.
          [
              SettingsPageItem::SectionHeader("Network"),
              SettingsPageItem::SettingItem(SettingItem {
-@@ -9188,6 +9188,20 @@
+@@ -9844,6 +9844,20 @@
                  })),
                  files: USER,
              }),
