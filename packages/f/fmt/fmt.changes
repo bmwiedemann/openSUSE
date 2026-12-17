@@ -1,4 +1,50 @@
 -------------------------------------------------------------------
+Fri Nov 13 14:57:37 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 12.2.1
+  * Fixed a heap buffer overflow on 32-bit targets when the size of
+    a formatting buffer overflows, e.g. fmt::format(L"{:>{}}", s,
+    1100000000).
+  * Fixed an out-of-bounds read when parsing format specifiers of
+    std::error_code.
+  * Fixed a crash when formatting nullptr with FMT_COMPILE and an
+    exception in fmt::to_string(nullptr). Both now format it as
+    0x0.
+
+-------------------------------------------------------------------
+Wed Oct  7 20:22:15 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 12.2.0
+  * Made the <fmt/core.h> header equivalent to <fmt/base.h> by
+    default. Code that relied on <fmt/core.h> pulling in
+    <fmt/format.h> must now either include <fmt/format.h> directly
+    or define `FMT_DEPRECATED_HEAVY_CORE` to opt back in.
+  * Moved the `std::byte` formatter from <fmt/format.h> to
+    <fmt/std.h>.
+  * Removed the `fmt::say` function.
+  * Deprecated the `std::initializer_list` overload of `fmt::join`
+    and the array overload of `fmt::vformat_to`.
+  * Added a separate `fmt::fmt-module` CMake target for C++20
+    modules.
+  * Enabled the full Dragonbox lookup cache by default for
+    floating-point formatting.
+  * Improved integer formatting performance by ~3%.
+  * Optimized formatting into back-insert iterators by using bulk
+    container append/insert methods (e.g. on `std::vector<char>`
+    and custom string types).
+  * Made path formatting lossless, preserving ill-formed UTF-16
+    sequences when converting `std::filesystem::path` to a narrow
+    string.
+  * Added support for formatting `std::unexpected`.
+  * Added support for positional arguments as width and precision
+    specifiers in `fmt::printf`.
+  * Promoted `fmt::detail::named_arg` to the public API as
+    `fmt::named_arg` and deprecated the detail alias.
+- Add 0001-Fix-fallback-uint128-bitwise-not-4813.patch
+  to fix a i586 build failure
+- Add 0001-Turn-libfmt-c-into-a-shared-library-4812.patch
+
+-------------------------------------------------------------------
 Wed Oct 29 17:22:51 UTC 2025 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 12.1.0

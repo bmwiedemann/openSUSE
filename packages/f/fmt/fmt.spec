@@ -1,7 +1,7 @@
 #
 # spec file for package fmt
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,13 +18,15 @@
 
 %define sover   12
 Name:           fmt
-Version:        12.1.0
+Version:        12.2.1
 Release:        0
 Summary:        A formatting library for C++
 License:        MIT
 URL:            http://fmtlib.net/
 Source:         https://github.com/fmtlib/fmt/archive/%version.tar.gz
 Source1:        baselibs.conf
+Patch1:         0001-Fix-fallback-uint128-bitwise-not-4813.patch
+Patch2:         0001-Turn-libfmt-c-into-a-shared-library-4812.patch
 BuildRequires:  c++_compiler
 BuildRequires:  cmake
 BuildRequires:  pkg-config
@@ -69,12 +71,14 @@ export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:%buildroot/%_libdir"
 %files -n libfmt%sover
 %license LICENSE
 %_libdir/libfmt.so.%{sover}*
+%_libdir/libfmt-c.so.%{sover}*
 
 %files devel
 %doc ChangeLog.md README.md
 %_includedir/%name
 %_libdir/cmake/%name
 %_libdir/libfmt.so
+%_libdir/libfmt-c.so
 %_libdir/pkgconfig/%name.pc
 
 %changelog

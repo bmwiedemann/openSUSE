@@ -584,4 +584,12 @@
     <comment>- Update to release 12.1.0</comment>
     <requestid>1314451</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>5a41e794364818cdcfae2e657cc067ed</srcmd5>
+    <version>12.2.1</version>
+    <time>1797536938</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 12.2.1</comment>
+    <requestid>1397374</requestid>
+  </revision>
 </revisionlist>
