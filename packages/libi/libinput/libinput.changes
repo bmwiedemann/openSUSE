@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Thu Dec 17 01:38:45 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 1.33.1
+  * New "Click Lock" feature which allows a button to be
+    logically held down when the physical button is released. A
+    second physical click then releases that button, allowing for
+    drags without having to hold the button down. This is an
+    accessibilty feature.
+  * Added a configuration option for disabling some multifinger
+    drag. Usually, a two-finger tap followed by a single finger
+    movement is interpreted as right-click drag. With the new
+    option, one can limit which fingers cause this, so one can keep
+    the single-finger tap-and-drag while having two or three finger
+    taps being just clicks and never drags.
+  * libinput now has the LRN (left-right-none) tap button mapping,
+    so a three finger tap does not trigger a button event click.
+
+-------------------------------------------------------------------
 Thu Sep 17 22:00:26 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 1.32

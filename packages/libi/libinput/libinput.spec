@@ -37,7 +37,7 @@
 %define lname	libinput10
 %define pname	libinput
 Name:           libinput%{?xsuffix}
-Version:        1.32
+Version:        1.33.1
 Release:        0
 Summary:        Input device and event processing library
 License:        MIT
@@ -45,7 +45,7 @@ Group:          Development/Libraries/C and C++
 URL:            https://www.freedesktop.org/wiki/Software/libinput/
 #Git-Web:	https://gitlab.freedesktop.org/libinput/libinput/
 #DL-URL:        https://gitlab.freedesktop.org/libinput/libinput/-/releases
-Source:         https://gitlab.freedesktop.org/libinput/libinput/-/archive/%version.0/libinput-%version.0.tar.gz
+Source:         https://gitlab.freedesktop.org/libinput/libinput/-/archive/%version/libinput-%version.tar.gz
 Source3:        baselibs.conf
 Source5:        libinput-rpmlintrc
 BuildRequires:  fdupes
@@ -131,7 +131,7 @@ This package contains all necessary include files and libraries needed
 to develop applications that require libinput.
 
 %prep
-%autosetup -p1 -n %pname-%version.0
+%autosetup -p1 -n %pname-%version
 
 %build
 %meson \

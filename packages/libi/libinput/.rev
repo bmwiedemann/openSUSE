@@ -1151,4 +1151,12 @@ Peter Hutterer (3):
     <comment>- Update to release 1.32</comment>
     <requestid>1379288</requestid>
   </revision>
+  <revision rev="134" vrev="1">
+    <srcmd5>71a0620b22df67f969d185829dd35e03</srcmd5>
+    <version>1.33.1</version>
+    <time>1797536973</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 1.33.1</comment>
+    <requestid>1406651</requestid>
+  </revision>
 </revisionlist>
