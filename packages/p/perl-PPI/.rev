@@ -419,4 +419,27 @@
   	- remove the executable bit on several files (GH#323) (Philippe Bruhat (BooK))</comment>
     <requestid>1352975</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>cc5ab4f58245b44c72590b0d55848fce</srcmd5>
+    <version>1.293.0</version>
+    <time>1797536947</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 1.293.0 (1.293)
+   see /usr/share/doc/packages/perl-PPI/Changes
+  1.293   2026-12-15 17:37:26Z
+  	- fail parse on references to undef or to another reference again,
+  	  as before 1.286 (GH#481)
+  	- load files named 0 again, as before 1.286
+  	- PPI::Normal-&gt;register no longer skips the functions listed after
+  	  one that is already registered (GH#474)
+  	- PPI::Normal-&gt;register now also rejects an invalid layer for a
+  	  function that is already registered
+  	- parse ~.= as ~. and =, as perl has no ~.= operator
+  	- parse caret variables like $^W, @^W and %^W as perl does, ending
+  	  them after one character (GH#478)
+  1.292   2026-12-10 22:19:10Z
+  	- apply feature changes from use and no statements to code later on
+  	  the same line (GH#460)</comment>
+    <requestid>1406493</requestid>
+  </revision>
 </revisionlist>

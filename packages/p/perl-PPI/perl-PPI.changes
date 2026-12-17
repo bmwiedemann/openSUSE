@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec 16 01:15:56 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.293.0 (1.293)
+   see /usr/share/doc/packages/perl-PPI/Changes
+
+  1.293   2026-12-15 17:37:26Z
+  	- fail parse on references to undef or to another reference again,
+  	  as before 1.286 (GH#481)
+  	- load files named 0 again, as before 1.286
+  	- PPI::Normal->register no longer skips the functions listed after
+  	  one that is already registered (GH#474)
+  	- PPI::Normal->register now also rejects an invalid layer for a
+  	  function that is already registered
+  	- parse ~.= as ~. and =, as perl has no ~.= operator
+  	- parse caret variables like $^W, @^W and %^W as perl does, ending
+  	  them after one character (GH#478)
+
+  1.292   2026-12-10 22:19:10Z
+  	- apply feature changes from use and no statements to code later on
+  	  the same line (GH#460)
+
+-------------------------------------------------------------------
 Sun Apr 26 07:07:43 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.291.0 (1.291)

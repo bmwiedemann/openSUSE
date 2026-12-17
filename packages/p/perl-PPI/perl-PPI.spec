@@ -18,10 +18,10 @@
 
 %define cpan_name PPI
 Name:           perl-PPI
-Version:        1.291.0
+Version:        1.293.0
 Release:        0
-# 1.291 -> normalize -> 1.291.0
-%define cpan_version 1.291
+# 1.293 -> normalize -> 1.293.0
+%define cpan_version 1.293
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Parse, Analyze and Manipulate Perl (without perl)
 URL:            https://metacpan.org/release/%{cpan_name}
