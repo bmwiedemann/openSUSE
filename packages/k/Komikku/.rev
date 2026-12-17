@@ -928,4 +928,18 @@
   * Updated translations.</comment>
     <requestid>1404644</requestid>
   </revision>
+  <revision rev="71" vrev="1">
+    <srcmd5>bfd3a31baab9cdd64ebde183f191ae1a</srcmd5>
+    <version>51.7.0</version>
+    <time>1797536982</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 51.7.0:
+  * [Reader] Double page view: Added `Offset Double Pages` setting
+  * [Reader] Double page view: Added keyboard shortcuts
+  * [Servers] Manga-Scantrad (FR): Update
+  * [Servers] Mangalek (AR): Update
+  * [Servers] Rncalation (ES): Update
+  * Updated translations.</comment>
+    <requestid>1406481</requestid>
+  </revision>
 </revisionlist>
