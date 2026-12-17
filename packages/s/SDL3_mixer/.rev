@@ -32,4 +32,12 @@
     <comment>- Update to release 3.2.6</comment>
     <requestid>1402351</requestid>
   </revision>
+  <revision rev="5" vrev="2">
+    <srcmd5>276d44f2d0e398fb09dcfdeed128b641</srcmd5>
+    <version>3.2.6</version>
+    <time>1797537058</time>
+    <user>dimstar_suse</user>
+    <comment>- Add the SDL3_mixer-tests subpackage</comment>
+    <requestid>1406649</requestid>
+  </revision>
 </revisionlist>

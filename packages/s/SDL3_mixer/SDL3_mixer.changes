@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 16 20:34:01 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the SDL3_mixer-tests subpackage with the upstream test
+  programs. Run /usr/libexec/SDL3_mixer-tests/run to test the
+  installed library.
+
+-------------------------------------------------------------------
 Wed Dec  2 10:01:40 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 3.2.6
