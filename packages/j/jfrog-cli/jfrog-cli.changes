@@ -1,4 +1,31 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:00:14 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.138.0:
+  No changes in: archiver, build-info-go, gofrog,
+  jfrog-cli-application, jfrog-cli-evidence,
+  jfrog-cli-platform-services, jfrog-cli-security
+  * New Features
+    - [jfrog-cli] RTECO-1596 - Add e2e tests for download without
+      properties in the main AQL #3769
+  * Bug Fixes
+    - [jfrog-cli-artifactory] RTECO-0000 - Format the log messages
+      that passed %s to log.Debug and log.Warn #621
+  * Other Changes
+    - [jfrog-cli] RTECO-0000 - Unzip with archive/zip in
+      TestArtifactoryUploadAsArchiveWithIncludeDirs #3799
+    - [jfrog-cli] RTECO-2779 - Allow only a reference token in
+      --password; stop on a password in interactive config #3798
+    - [jfrog-cli-core] JFMIG-159 - Cap the Phase 1 upload backlog
+      on the runner host #1643
+    - [jfrog-cli-core] JFMIG-160 - Wait for action goroutine before
+      closing the transfer uploader #1644
+    - [jfrog-cli-core] RTECO-2779 - Allow only a reference token in
+      --password; stop on a password in interactive config #1647
+    - [jfrog-client-go] RTECO-1596 - Fetch download symlink
+      properties in a separate AQL query #1408
+
+-------------------------------------------------------------------
 Fri Dec 11 05:58:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.137.0:
