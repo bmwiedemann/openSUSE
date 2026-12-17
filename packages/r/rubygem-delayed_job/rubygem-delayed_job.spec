@@ -16,26 +16,25 @@
 #
 
 
+%define mod_name delayed_job
+%define mod_full_name %{mod_name}-%{version}
 #
 # This file was generated with a gem2rpm.yml and not just plain gem2rpm.
 # All sections marked as MANUAL, license headers, summaries and descriptions
 # can be maintained in that file. Please consult this file before editing any
 # of those fields
 #
-
 Name:           rubygem-delayed_job
-Version:        4.1.13
+Version:        4.2.0
 Release:        0
-%define mod_name delayed_job
-%define mod_full_name %{mod_name}-%{version}
+Summary:        Database-backed asynchronous priority queue system -- Extracted from
+License:        MIT
+URL:            https://github.com/collectiveidea/delayed_job
+Source:         https://rubygems.org/gems/%{mod_full_name}.gem
+Source1:        gem2rpm.yml
 BuildRequires:  %{rubygem gem2rpm}
 BuildRequires:  %{ruby}
 BuildRequires:  ruby-macros >= 5
-URL:            http://github.com/collectiveidea/delayed_job
-Source:         https://rubygems.org/gems/%{mod_full_name}.gem
-Source1:        gem2rpm.yml
-Summary:        Database-backed asynchronous priority queue system -- Extracted from
-License:        MIT
 
 %description
 Delayed_job (or DJ) encapsulates the common pattern of asynchronously

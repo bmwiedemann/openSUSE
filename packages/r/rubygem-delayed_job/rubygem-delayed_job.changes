@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:33:52 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 4.2.0:
+  * Add benchmark and logger as runtime dependencies, as both are
+    moving out of the Ruby standard library
+  * Ship the ActiveJob queue adapter in the gem; Rails' own bundled
+    adapter still takes precedence when present
+
+-------------------------------------------------------------------
 Mon Feb  3 09:34:04 UTC 2025 - Dan Čermák <dan.cermak@posteo.net>
 
 - 4.1.13 - 2024-11-08
@@ -228,4 +237,3 @@ Fri Jun 11 10:00:01 UTC 2010 - mrueckert@suse.de
 Fri Nov 13 17:57:48 UTC 2009 - mrueckert@suse.de
 
 - initial package
-

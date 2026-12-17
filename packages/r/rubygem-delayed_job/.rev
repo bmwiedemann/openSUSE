@@ -178,4 +178,14 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1243899</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>51ac4e213ff410884eaf2fb3a46b1834</srcmd5>
+    <version>4.2.0</version>
+    <time>1797537019</time>
+    <user>dimstar_suse</user>
+    <comment>Forwarded request #1406439 from amanzini
+
+Update rubygem-delayed_job to 4.2.0: new ActiveJob queue adapter, benchmark/logger runtime deps.</comment>
+    <requestid>1406567</requestid>
+  </revision>
 </revisionlist>
