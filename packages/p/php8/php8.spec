@@ -57,7 +57,7 @@
 %bcond_without	sodium
 
 Name:           %{pprefix}%{php_name}%{psuffix}
-Version:        8.5.13
+Version:        8.5.14
 Release:        0
 Summary:        Interpreter for the PHP scripting language version 8
 License:        MIT AND PHP-3.01
@@ -140,7 +140,7 @@ BuildRequires:  pkgconfig(libffi) >= 3.0.11
 BuildRequires:  pkgconfig(libpcre2-8) >= 10.30
 BuildRequires:  pkgconfig(libsasl2)
 %if 0%{suse_version} >= 1610
-BuildRequires:  pkgconfig(liburiparser)
+BuildRequires:  pkgconfig(liburiparser) >= 1.0.0
 %endif
 BuildRequires:  pkgconfig(libxml-2.0) >= 2.9.0
 BuildRequires:  pkgconfig(libxslt) >= 1.1.0
@@ -221,6 +221,8 @@ Obsoletes:      php7-mcrypt
 Obsoletes:      php7-json
 # xmlrpc moved to PECL
 Obsoletes:      php7-xmlrpc
+# php8-opcache subpackage got removed
+Obsoletes:      php8-opcache
 
 %description
 PHP is a server-side HTML embedded scripting language designed
@@ -263,7 +265,7 @@ Requires:       pkgconfig(libpcre2-8) >= 10.30
 Requires:       pkgconfig(libxml-2.0) >= 2.9.0
 Requires:       pkgconfig(tinfo)
 %if 0%{suse_version} >= 1610
-Requires:       pkgconfig(liburiparser)
+Requires:       pkgconfig(liburiparser) >= 1.0.0
 %endif
 %if %{with argon2}
 Requires:       pkgconfig(libargon2)

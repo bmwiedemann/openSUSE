@@ -2196,4 +2196,41 @@
     abstract on properties. (Jorg Sowa)</comment>
     <requestid>1398735</requestid>
   </revision>
+  <revision rev="118" vrev="1">
+    <srcmd5>bd97eb3d000674d5448d93304ecc3157</srcmd5>
+    <version>8.5.14</version>
+    <time>1797536975</time>
+    <user>dimstar_suse</user>
+    <comment>- version update to 8.5.14
+  - Apache:
+    - Fixed GHSA-6mvj-rw88-vq2q (PHP Apache module use-after-free
+      during internal redirects). (CVE-2026-151113)
+    - Fixed GHSA-q3c8-9r63-7m6r (PHP Apache module memory
+      corruption after an included script is aborted).
+      (CVE-2026-150630)
+  - BZ2:
+    - Fixed a crash when opening a compress.bzip2:// stream for
+      writing fails.
+    - Fixed bug GH-25903 (bzip2.decompress write filter writes past
+      its input buffer after a data error).
+  - CLI:
+    - Fixed built-in server rejecting long request paths, or paths
+      received in several pieces, as malformed.
+  - Core:
+    - Fixed AST printing of interface extends list as implements.
+    - Fixed AST printing dropping fully qualified and
+      namespace-relative prefixes of class names in implements,
+      catch, and trait use lists.
+    - Fixed AST export dropping the braces of dynamic class
+      constant fetches.
+    - Fixed bug GH-25238 (ReflectionProperty::isInitialized() skips
+      lazy init once cached).
+    - Fixed bug GH-25265 (Misaligned read for virtual internal
+      props in hooked subclass).
+    - Fixed bug GH-25302 (Use-after-free in
+      zend_compile_const_decl() with OPcache during concurrent
+      compilation).
+    - Fixed use-after-free when the error handler releases a string</comment>
+    <requestid>1406832</requestid>
+  </revision>
 </revisionlist>
