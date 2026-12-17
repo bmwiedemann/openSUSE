@@ -2175,4 +2175,12 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1404458</requestid>
   </revision>
+  <revision rev="201" vrev="1">
+    <srcmd5>4984dc92506066b08cfc09fafc850d4c</srcmd5>
+    <version>3.5.0+git93.6e0f65b35</version>
+    <time>1797537020</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.5.0+git93.6e0f65b35:</comment>
+    <requestid>1406565</requestid>
+  </revision>
 </revisionlist>

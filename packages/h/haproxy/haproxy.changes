@@ -1,4 +1,112 @@
 -------------------------------------------------------------------
+Wed Dec 16 14:25:48 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 3.5.0+git93.6e0f65b35:
+  * BUG/MAJOR: mux-quic: fix BUG_ON() failure on SS/RS send list ordering
+
+-------------------------------------------------------------------
+Tue Dec 15 16:27:56 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 3.5.0+git92.f67c9f6d6:
+  * BUG/MEDIUM: payload: reject fragmented ClientHello in SNI/ALPN parse
+  * BUG/MINOR: stick-tables: only call pool_gc() once when stopping
+  * BUG/MEDIUM: map: automatically allocate a large trash if needed on map_regm()
+  * BUG/MINOR: http: do not read past end in http_parse_qvalue()
+  * BUG/MAJOR: mux-h2: do not try to append trailers to a stream in error
+  * BUG/MINOR: mux-h2: ignore WINDOW_UPDATE frames on streams in error state
+  * BUG/MINOR: mux-h2: don't allocate an h2s rxbuf on SALLOC for closed/error streams
+  * BUG/MINOR: mux-h2: consider the direction when handling GOAWAY
+  * BUG/MEDIUM: backend: queue the evicted idle conn under the idle lock
+  * BUG/MINOR: server-state: reject HCHK_STATUS_UNKNOWN as check status
+  * DOC: security: strengthen the wording and clarify strict expectations
+  * BUG/MEDIUM: rhttp: enforce the preconnect retry delay
+  * BUG/MINOR: rhttp: prevent extra thread migration
+  * BUG/MEDIUM: rhttp: apply timeout connect when mounting subsequent conns
+  * BUG/MINOR: rhttp: fix risk of colliding with eternity timer
+  * BUG/MEDIUM: connection: don't rebuild a partially sent PROXY line
+  * BUG/MEDIUM: stream: Disable read timeouts when the work buffer allocation fails
+  * BUG/MINOR: tcp_act: clean err message for experimental attach-srv rule
+  * BUG/MINOR: task: keep the wakeup order in tasklet_wakeup_after()
+  * BUG/MINOR: task: don't lose a kill that happens when a task stops running
+  * BUG/MINOR: task: free a shared task that destroys itself
+  * BUG/MINOR: h1: reject a short status code without reason phrase
+  * BUG/MINOR: mux-quic: always notify stream upper layer on reset
+  * BUG/MEDIUM: mux-h1: report an error when the payload is smaller than the C-L
+  * BUG/MEDIUM: mux-h2: always end the stream with the trailers
+  * BUG/MEDIUM: mux-h1: don't swap buffers for a chunk that cannot be framed
+  * REGTESTS: mux-h1: check the H2 preface received in several segments
+  * BUG/MINOR: mux-h1: support the H2 preface received in several segments
+  * BUG/MEDIUM: http-act: reject back-references injected by the replace-* formats
+  * BUG/MAJOR: http-act: reject CR/LF/NUL produced by the replace-* actions
+  * BUG/MINOR: http-act: evaluate the replace-uri format before executing the regex
+  * BUG/MINOR: quic: fix overflows of the pacing interval
+  * BUG/MEDIUM: lb_fwlc: commit the server state before queueing it
+  * BUG/MINOR: lb_fwrr: commit the server state before inserting it
+  * BUG/MEDIUM: lb_fwrr: keep the server counts consistent with the trees
+  * BUG/MEDIUM: lb_fwrr: don't remove a server from the tree during a lookup
+  * REGTESTS: quic: skip tests using QUIC backends with USE_QUIC_OPENSSL_COMPAT
+  * BUG/MEDIUM: server: let backups dequeue when no active server is left
+  * BUG/MEDIUM: queue: keep dequeuing after the batch limit is reached
+  * BUG/MEDIUM: queue: dequeue for servers that have no maxconn
+  * BUG/MEDIUM: hlua_fcn: don't rely on temporary lua object for patref reference
+  * BUG/MEDIUM: hlua_fcn: fix invalid bref usage for patref iterator
+  * BUG/MEDIUM: hlua_fcn: close tiny race when using patref element in _hlua_listable_patref_pairs_iterator()
+  * BUG/MINOR: log: parse RFC 6587 frame lengths as int
+  * BUG/MINOR: log: reject out-of-range syslog priorities
+  * BUG/MINOR: ring: reject non-numeric tune.ring.queues values
+  * BUG/MINOR: sink: omit the trailing NUL from drop reports
+  * BUG/MEDIUM: quic: enforce tune.ssl.lifetime and ticket clamping
+  * BUG/MINOR: haterm: fix the splicing of the responses
+  * BUG/MINOR: haterm: restore the comma before "size=" in X-rsp
+  * BUG/MEDIUM: ssl: guard curve fetches on failed connections too
+  * BUG/MEDIUM: ssl: avoid fetching curves before the transport handshake
+  * BUG/MINOR: ssl: reject truncated RFC2253 distinguished names
+  * BUG/MINOR: ssl: strip trailing attribute NULs from one-line DNs
+  * BUG/MINOR: ssl: fix GeneralizedTime timezone offset calculation
+  * BUG/MINOR: ssl: report certificate DER conversion failures
+  * BUG/MINOR: chunk: stop chunk_str{,case}cmp() at the end of the string
+  * BUG/MINOR: htx: preserve the first block when a message is moved to another buffer
+  * BUG/MINOR: htx: only rollback blocks copied by the current call in htx_xfer()
+  * BUG/MINOR: htx: remove the EOM flag from a DATA block truncated by htx_truncate()
+  * MINOR: htx: don't mark the message unordered when data follow a NOOP block
+  * BUG/MINOR: h1-htx: don't remove data already queued on a chunk parsing error
+  * BUG/MINOR: h1: use the right masks to test the accepted HTTP violations
+  * BUG/MINOR: mux-h2: don't reject an empty DATA frame ending a bodyless response
+  * BUG/MINOR: haterm: parse the arguments from the first '?' of the URI
+  * BUG/MEDIUM: ssl: allow the ML-KEM groups in the FIPS curve check
+  * CI: github: check that AWS-LC FIPS mode is active
+  * SCRIPTS: honor FIPS mode when building AWS-LC
+  * REGTESTS: http-messaging: fix h1_big_chunk_size_line race on the error report
+  * BUG/MINOR: flt-trace: consume the whole block size when dumping HTX data
+  * BUG/MINOR: mux-h2: emit the end of stream in h2_done_ff() on EOI without data
+  * BUG/MINOR: mux-fcgi: don't send anything after the end of the request
+  * REGTESTS: h3: check the options dropping the trailers on the backend side
+  * BUG/MINOR: h3: use the right option to drop the trailers on the backend side
+  * BUG/MINOR: hlua: do nothing in set_eom() if the message is already ended
+  * BUG/MEDIUM: mux-fcgi: accept a request ended by trailers without the EOM
+  * BUG/MINOR: http-ana: don't stop waiting for the body on a NOOP block
+  * BUG/MINOR: mux-h1: skip raw data after a rejected CONNECT again
+  * BUG/MEDIUM: mux-h2: don't lose EOM when the output buffer is full
+  * BUG/MEDIUM: cache: report the end of message via HTX after a zero-copy forwarding
+  * BUG/MEDIUM: cache: don't store a close-delimited response cut by an error
+  * BUG/MEDIUM: bwlim: never stop the forwarding on the trailers
+  * BUG/MINOR: mux-pt: report send errors in termination events from done_ff()
+  * DOC: config: fix the graceful close description of tune.h1.*.glitches-threshold
+  * BUG/MINOR: htx: mark the message unordered when inserting headers or trailers
+  * BUG/MINOR: flt_trace: consider tunneled data (RAW_DATA blocks) as data
+  * BUG/MINOR: mux-fcgi: reject 1xx interim responses from a FCGI server
+  * BUG/MINOR: h3: always initialize <hdng_prf> to remove any ambiguity
+  * BUG/MINOR: h3: remove ambiguity on NULL <prx_counters>
+  * CLEANUP: h3: adjust diverging prototype
+  * BUG/MEDIUM: cache: do not store unused HTX blocks with the headers
+  * BUG/MINOR: quic: do not use the FD of another thread group's listener
+
+-------------------------------------------------------------------
+Wed Dec  2 18:43:47 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Also package the haload binary as haproxy-haload
+
+-------------------------------------------------------------------
 Wed Dec 02 17:40:02 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 3.5.0+git0.cf7df90c5:

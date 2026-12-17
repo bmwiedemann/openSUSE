@@ -17,7 +17,7 @@
 # => notes regarding QUIC in README.SUSE.PACKAGING
 
 %define main_binaries haproxy
-%define extra_binaries haterm admin/halog/halog dev/haring/haring dev/gdb/libs-from-core dev/gdb/pm-from-core
+%define extra_binaries haload haterm admin/halog/halog dev/haring/haring dev/gdb/libs-from-core dev/gdb/pm-from-core
 
 %define pkg_name haproxy
 %define pkg_home %{_localstatedir}/lib/%{pkg_name}
@@ -44,7 +44,7 @@
 %bcond_with opentelemetry
 
 Name:           haproxy
-Version:        3.5.0+git0.cf7df90c5
+Version:        3.5.0+git93.6e0f65b35
 Release:        0
 %if %{with opentelemetry}
 %global otel_revision 2.3.0+git2.b031728
@@ -325,6 +325,7 @@ rm examples/*init*
 %if %{without opentelemetry}
 %{_sbindir}/haproxy
 %endif
+%{_sbindir}/haproxy-haload
 %{_sbindir}/haproxy-halog
 %{_sbindir}/haproxy-haterm
 %{_sbindir}/haproxy-haring
