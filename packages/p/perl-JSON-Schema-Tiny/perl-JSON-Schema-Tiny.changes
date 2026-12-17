@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Wed Dec  9 19:01:21 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.38.0 (0.038)
+   see /usr/share/doc/packages/perl-JSON-Schema-Tiny/Changes
+
+  0.038     2026-12-09 17:20:56Z
+            - bump a prereq to fix cpantesters issues
+  0.037     2026-12-06 20:54:15Z
+            - bump required version of Math::BigInt for bdiv, bmod fixes
+            - POSSIBLY BREAKING CHANGE: fix handling of \d, \D, \s, \S, \w, \W
+              to be more specification-conformant (these do not match all
+              Unicode characters in the respective ranges, despite performing
+              matches using Unicode codepoints)
+            - update test harness to support a data format change in
+              an upcoming Test::JSON::Schema::Acceptance release
+  0.036     2026-11-29 17:34:24Z
+            - fix incorrect uses of "autovivification" throughout
+  0.035     2026-11-27 23:58:56Z
+            - clean up dependency list a bit more
+
+-------------------------------------------------------------------
 Thu Jul  9 08:49:29 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.34.0 (0.034)

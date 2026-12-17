@@ -18,10 +18,10 @@
 
 %define cpan_name JSON-Schema-Tiny
 Name:           perl-JSON-Schema-Tiny
-Version:        0.34.0
+Version:        0.38.0
 Release:        0
-# 0.034 -> normalize -> 0.34.0
-%define cpan_version 0.034
+# 0.038 -> normalize -> 0.38.0
+%define cpan_version 0.038
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Validate data against a schema, minimally
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -33,20 +33,20 @@ BuildRequires:  perl
 BuildRequires:  perl-macros
 BuildRequires:  perl(Feature::Compat::Try)
 BuildRequires:  perl(List::Util) >= 1.50
+BuildRequires:  perl(Math::BigInt) >= 1.999701
 BuildRequires:  perl(Module::Build)
 BuildRequires:  perl(Module::Build::Tiny) >= 0.34
 BuildRequires:  perl(Mojolicious) >= 7.230
 BuildRequires:  perl(Test2::V0)
 BuildRequires:  perl(Test2::Warnings)
 BuildRequires:  perl(Test::Deep)
-BuildRequires:  perl(Test::JSON::Schema::Acceptance) >= 1.26
-BuildRequires:  perl(autovivification)
+BuildRequires:  perl(Test::JSON::Schema::Acceptance) >= 1.39
 BuildRequires:  perl(builtin::compat) >= 0.3.3
 BuildRequires:  perl(experimental) >= 0.026
 BuildRequires:  perl(stable) >= 0.031
 Requires:       perl(Feature::Compat::Try)
+Requires:       perl(Math::BigInt) >= 1.999701
 Requires:       perl(Mojolicious) >= 7.230
-Requires:       perl(autovivification)
 Requires:       perl(builtin::compat) >= 0.3.3
 Requires:       perl(experimental) >= 0.026
 Requires:       perl(stable) >= 0.031
