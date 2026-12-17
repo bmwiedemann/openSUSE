@@ -1,4 +1,43 @@
 -------------------------------------------------------------------
+Tue Dec 15 23:24:57 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 5.18.0:
+  - Reject a zero-length salt and keep p12 unchanged on failure in
+    PKCS12_set_mac by @prasden in #3893
+  - Support -passin in the pkey CLI by @justsmth in #3950
+  - Accept a NULL type in EVP_DigestInit_ex to restart the current
+    digest by @justsmth in #3951
+
+-------------------------------------------------------------------
+Fri Dec 11 22:36:04 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 5.17.0:
+  - Fix PEM password prompt error handling by @justsmth in #3910
+  - chore: Drop AVX warning, align gcmsiv .text layout by
+    @progwriter in #3840
+  - Clarify FIPS_version and validation coverage for FIPS 2.x, 3.x,
+    and 4.x by @samuel40791765 in #3906
+  - Resolve each extension's NID once in x509v3_cache_extensions by
+    @skmcgrail in #3863
+  - Lift symbol definition from x86_64-mont5.pl to C by
+    @torben-hansen in #3915
+  - Remove unused cross-module internal includes by @progwriter in
+    #3919
+  - s2n-bignum AES-GCM import kernels by @manastasova in #3746
+  - Add FIPS shared library support for MinGW by @Will-Low in #3263
+  - Correct X509_PURPOSE and freshest CRL documentation by
+    @MattJackson in #3802
+  - Set Neoverse capability bits from MIDR_EL1 on aarch64 QNX by
+    @Mattbusel in #3816
+  - Zero the HPKE context before early setup failures by
+    @MattJackson in #3795
+  - Match OpenSSL 1.1.1 RSA key and SHA-2 CLI behavior by @justsmth
+    in #3926
+  - Fail closed on excluded dirName subtrees with unfoldable
+    attribute values by @WillChilds-Klein in #3859
+  - Honor -macalg in PKCS#12 exports by @justsmth in #3935
+
+-------------------------------------------------------------------
 Fri Dec 11 13:57:11 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
 
 - aws-lc-benchmark conflicts boringssl

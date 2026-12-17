@@ -477,4 +477,12 @@
     <comment>- aws-lc-benchmark conflicts boringssl (forwarded request 1405230 from rrahl0)</comment>
     <requestid>1405231</requestid>
   </revision>
+  <revision rev="25" vrev="1">
+    <srcmd5>981e55c97151bcf58e7c0b52ac38ebaa</srcmd5>
+    <version>5.18.0</version>
+    <time>1797537051</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 5.18.0: (forwarded request 1406372 from darix)</comment>
+    <requestid>1406632</requestid>
+  </revision>
 </revisionlist>

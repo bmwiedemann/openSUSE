@@ -20,7 +20,7 @@
 %define         __builder ninja
 %global         _lto_cflags %{nil}
 Name:           aws-lc
-Version:        5.16.0
+Version:        5.18.0
 Release:        0
 Summary:        Checksums package for AWS SDK for C
 License:        Apache-2.0
