@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:13:53 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 4.2.0:
+  + Fixes:
+    - Fix a memory leak for SVG images when using imlib2+librsvg.
+    - Stop the idle handler from re-arming the task pane relayout
+      timer.
+    - Don't free the render pictures of destroyed frames when
+      shutting down.
+    - Avoid reporting errors for configuration requests for
+      unmanaged windows.
+    - Fix some spelling errors.
+  + Changes:
+    - Adapt the MailboxStatus window to the mailbox icon size.
+    - Consider WM_WINDOW_ROLE before deciding to manage a
+      toplevel; don't manage if winoption
+      WM_CLASS name.role.doNotManage is true.
+    - Replace the old icewm icons with new icons and add a 48x48
+      resolution; add a 32x32 cancel-logout icon.
+    - Enable drag-and-drop support for the scrollbars in the
+      window list and document all drag-and-drop support in the
+      icewm manpage.
+  + Updated translations.
+
+-------------------------------------------------------------------
 Mon Aug 17 06:19:02 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 4.1.0:
