@@ -18,10 +18,10 @@
 
 %define cpan_name Business-ISBN-Data
 Name:           perl-Business-ISBN-Data
-Version:        20261128.1.0
+Version:        20261211.1.0
 Release:        0
-# 20261128.001 -> normalize -> 20261128.1.0
-%define cpan_version 20261128.001
+# 20261211.001 -> normalize -> 20261211.1.0
+%define cpan_version 20261211.001
 License:        Artistic-2.0
 Summary:        Data pack for Business::ISBN
 URL:            https://metacpan.org/release/%{cpan_name}
