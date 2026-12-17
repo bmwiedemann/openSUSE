@@ -166,4 +166,41 @@
     <comment></comment>
     <requestid>624408</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>86cfc4620ac1b7b81a9b404592148c51</srcmd5>
+    <version>0.1703</version>
+    <time>1797537026</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 0.1703
+   see /usr/share/doc/packages/perl-FileHandle-Unget/Changes
+  0.1703  2026-12-15
+    - Replace the Free Software Foundation's old postal address in LICENSE with
+      its web addresses, as in the FSF's current license text. Thanks to
+      pghmcfc for the report.
+      https://github.com/coppit/filehandle-unget/issues/9
+  0.1702  2026-12-14
+    - Drop Broc Seib from the README copyright line; he wrote CGI::Cache, not
+      this module
+    - Rename the test helper module to t/Test/Utils.pm, as in the other dists
+    - Remove the empty TODO file
+    - Restyle the code: 120-column lines, separator comments, early returns, one
+      place for the untie/retie around each tie method, and every per-handle
+      field initialized in the constructor
+    - Fix class methods inherited from FileHandle, such as new_tmpfile, failing
+      with &quot;Undefined subroutine&quot; on their second call
+    - Return the real result of close(), print(), printf(), syswrite(), open()
+      and binmode() instead of always true, so close() reports a failed pipe
+    - Fix binmode() ignoring its layer argument and warning about it
+    - Fix seek($fh, N, 1) within the unget buffer of an unseekable handle such
+      as a pipe failing with &quot;Seeking forward is not yet implemented&quot;
+    - Make new_tmpfile() return a handle that supports unget
+    - With a decoding layer such as :encoding(UTF-8), return characters from the
+      unget buffer and count it in bytes for tell() and seek(), as FileHandle
+      does, instead of mixing bytes and characters
+    - Fix readline() when $/ is a string with regex characters such as &quot;|&quot; or
+      &quot;.&quot;, &quot;&quot; (paragraph mode, which looped forever) or a reference to a
+      record length
+    - Fix read() with an offset past the end of the scalar dying with &quot;substr</comment>
+    <requestid>1406578</requestid>
+  </revision>
 </revisionlist>

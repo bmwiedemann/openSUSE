@@ -1,4 +1,76 @@
 -------------------------------------------------------------------
+Wed Dec 16 01:13:54 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.1703
+   see /usr/share/doc/packages/perl-FileHandle-Unget/Changes
+
+  0.1703  2026-12-15
+    - Replace the Free Software Foundation's old postal address in LICENSE with
+      its web addresses, as in the FSF's current license text. Thanks to
+      pghmcfc for the report.
+      https://github.com/coppit/filehandle-unget/issues/9
+
+  0.1702  2026-12-14
+    - Drop Broc Seib from the README copyright line; he wrote CGI::Cache, not
+      this module
+    - Rename the test helper module to t/Test/Utils.pm, as in the other dists
+    - Remove the empty TODO file
+    - Restyle the code: 120-column lines, separator comments, early returns, one
+      place for the untie/retie around each tie method, and every per-handle
+      field initialized in the constructor
+    - Fix class methods inherited from FileHandle, such as new_tmpfile, failing
+      with "Undefined subroutine" on their second call
+    - Return the real result of close(), print(), printf(), syswrite(), open()
+      and binmode() instead of always true, so close() reports a failed pipe
+    - Fix binmode() ignoring its layer argument and warning about it
+    - Fix seek($fh, N, 1) within the unget buffer of an unseekable handle such
+      as a pipe failing with "Seeking forward is not yet implemented"
+    - Make new_tmpfile() return a handle that supports unget
+    - With a decoding layer such as :encoding(UTF-8), return characters from the
+      unget buffer and count it in bytes for tell() and seek(), as FileHandle
+      does, instead of mixing bytes and characters
+    - Fix readline() when $/ is a string with regex characters such as "|" or
+      ".", "" (paragraph mode, which looped forever) or a reference to a
+      record length
+    - Fix read() with an offset past the end of the scalar dying with "substr
+      outside of string" instead of padding with nulls, and make an offset
+      before its start die with "Offset outside string", as read() does
+    - Define the tie methods directly instead of through AUTOLOAD, and use
+      lexical filehandles in the documentation and indirect-object-free
+      constructor calls in the tests
+    - Discard ungot data when the filehandle is closed or reopened, as
+      FileHandle does, instead of returning it from the next read
+    - Accept a bareword filehandle glob in new(*FH), which died with "Can't
+      weaken a nonreference"
+    - Note in the documentation that since Perl 5.8, FileHandle's own ungetc()
+      can push back more than one character
+
+  0.1701  2026-12-06
+    - Add a release workflow that uploads to CPAN after the maintainer
+      approves it, then creates a GitHub release
+    - Shorten the README's dependency notes, and keep the copyright year only
+      in the README
+
+  0.1700  2026-12-06
+    - Fix minimum perl version
+    - Switch the build from Module::Install to plain ExtUtils::MakeMaker
+    - Report bugs on GitHub Issues instead of RT
+    - Move the POD and Perl::Critic checks to author tests in xt/author, and drop
+      the compile test, so users no longer need Test::Compile to install
+    - Add GitHub Actions CI for Linux (perl 5.8 to latest), macOS and Windows
+    - Require perl 5.8.1, the oldest version modern CPAN tools support
+    - Use a plain version string, which every toolchain can parse
+    - Enable warnings in the module, and silence only the expected "untie
+      attempted" warning instead of turning off all warnings around untie
+    - Declare package variables with "our" instead of "use vars"
+    - Drop the File::Slurper test dependency; the tests now need only core modules
+    - Rename CHANGES to Changes in the standard format, with an author test to
+      keep it that way
+    - Convert the README to Markdown (README.md) and refresh it: current
+      install instructions, GitHub links, and remove a security note that did
+      not apply to this module
+
+-------------------------------------------------------------------
 Tue Jul 17 05:25:44 UTC 2018 - coolo@suse.com
 
 - updated to 0.1634

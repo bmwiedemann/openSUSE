@@ -1,7 +1,7 @@
 #
 # spec file for package perl-FileHandle-Unget
 #
-# Copyright (c) 2018 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -12,27 +12,24 @@
 # license that conforms to the Open Source Definition (Version 1.9)
 # published by the Open Source Initiative.
 
-# Please submit bugfixes or comments via http://bugs.opensuse.org/
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
 
-Name:           perl-FileHandle-Unget
-Version:        0.1634
-Release:        0
 %define cpan_name FileHandle-Unget
+Name:           perl-FileHandle-Unget
+Version:        0.1703
+Release:        0
+License:        GPL-1.0-or-later
 Summary:        FileHandle which supports multi-byte unget
-License:        GPL-2.0-or-later
-Group:          Development/Libraries/Perl
-Url:            http://search.cpan.org/dist/FileHandle-Unget/
+URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/D/DC/DCOPPIT/%{cpan_name}-%{version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  perl
 BuildRequires:  perl-macros
-BuildRequires:  perl(File::Slurper)
-BuildRequires:  perl(Test::Compile)
-BuildRequires:  perl(UNIVERSAL::require)
+BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.64
 %{perl_requires}
 
 %description
@@ -41,27 +38,32 @@ provides a version of ungetc that allows you to unget more than one
 character. It also provides ungets to unget a string.
 
 This module is useful if the filehandle refers to a stream for which you
-can't just 'seek()' backwards. Some operating systems support multi-byte
-'ungetc()', but this is not guaranteed. Use this module if you want a
-portable solution. In addition, on some operating systems, eof() will not
-be reset if you ungetc after having read to the end of the file.
+can't just 'seek()' backwards.
+
+Since Perl 5.8, the 'ungetc()' method of a plain FileHandle can also push
+back any number of characters, including on pipes and after reaching the
+end of the file, so this module is no longer needed for that alone. It
+still provides 'ungets()' to push back a string in one call, 'buffer()' to
+inspect or replace the pushed-back data, and a per-filehandle input record
+separator.
 
 NOTE: Using 'sysread()' with 'ungetc()' and other buffering functions is
 still a bad idea.
 
 %prep
-%setup -q -n %{cpan_name}-%{version}
-find . -type f ! -name \*.pl -print0 | xargs -0 chmod 644
+%autosetup -n %{cpan_name}-%{version} -p1
+
+find . -type f ! -path "*/t/*" ! -name "*.pl" ! -path "*/bin/*" ! -path "*/script/*" ! -path "*/scripts/*" ! -name "configure" -print0 | xargs -0 chmod 644
 # MANUAL BEGIN
 sed -i -e 's/use inc::Module::Install;/use lib q[.];\nuse inc::Module::Install;/' Makefile.PL
 # MANUAL END
 
 %build
-%{__perl} Makefile.PL INSTALLDIRS=vendor
-%{__make} %{?_smp_mflags}
+perl Makefile.PL INSTALLDIRS=vendor
+%make_build
 
 %check
-%{__make} test
+make test
 
 %install
 %perl_make_install
@@ -69,8 +71,7 @@ sed -i -e 's/use inc::Module::Install;/use lib q[.];\nuse inc::Module::Install;/
 %perl_gen_filelist
 
 %files -f %{name}.files
-%defattr(-,root,root,755)
-%doc CHANGES README TODO
+%doc Changes README.md
 %license LICENSE
 
 %changelog
