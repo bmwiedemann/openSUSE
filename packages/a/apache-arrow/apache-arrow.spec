@@ -451,6 +451,8 @@ export PYTHON=%{_bindir}/python3
 %ifarch %{ix86} %{arm32}
 GTEST_failing="TestDecimalFromReal*"
 GTEST_failing="${GTEST_failing}:*TestDecryptionConfiguration.TestDecryption*"
+# needs a std::vector<bool> of 2^31 elements, above max_size() on 32-bit
+GTEST_failing="${GTEST_failing}:TestArray.BuildLargeInMemoryArray"
 %endif
 %ifnarch x86_64
 GTEST_failing="${GTEST_failing}:Jemalloc.GetAllocationStats"

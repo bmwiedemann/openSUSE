@@ -722,4 +722,15 @@ apache-arrow is being used more and more by python numeric packages like pandas 
     <comment>1</comment>
     <requestid>1386361</requestid>
   </revision>
+  <revision rev="26" vrev="2">
+    <srcmd5>928af5a5092af320668918c60eb5abe7</srcmd5>
+    <version>26.0.0</version>
+    <time>1797537099</time>
+    <user>dimstar_suse</user>
+    <comment>- Skip TestArray.BuildLargeInMemoryArray on 32-bit architectures:
+  the test needs a std::vector&lt;bool&gt; of 2^31 elements, above
+  vector&lt;bool&gt;::max_size() on i586, so arrow-array-test failed in
+  %check (forwarded request 1406744 from anag)</comment>
+    <requestid>1406747</requestid>
+  </revision>
 </revisionlist>

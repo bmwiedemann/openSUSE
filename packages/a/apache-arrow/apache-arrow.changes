@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 17 09:50:23 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Skip TestArray.BuildLargeInMemoryArray on 32-bit architectures:
+  the test needs a std::vector<bool> of 2^31 elements, above
+  vector<bool>::max_size() on i586, so arrow-array-test failed in
+  %check
+
+-------------------------------------------------------------------
 Sun Oct 18 15:05:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Switch to system mimalloc and system simdjson:
