@@ -1,4 +1,93 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:12:11 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.30.3:
+  * Important changes
+    - PostgreSQL 19 is now supported, and 19.0-system-trixie is the
+      new default image: the new default applies only to new
+      clusters that don't set an image. Existing clusters keep
+      their current image. (#11936, #12166)
+  * Enhancements
+    - kubectl cnpg status now shows readable labels for the
+      Instance Sidecar Injection, Instance Job Sidecar Injection
+      and Metrics plugin capabilities, instead of the raw
+      enumeration names. (#12140)
+    - kubectl cnpg promote now handles a switchover in progress: it
+      refuses to promote an instance other than the target, and
+      promoting the current primary requires --force, which cancels
+      the switchover and returns to the current primary. (#11956,
+      #12040, #12067)
+    - kubectl cnpg promote now refuses an instance whose Pod is not
+      ready, with or without --force, when no switchover or
+      failover is in progress. Before, a switchover to such an
+      instance left the cluster without a primary, for example with
+      the previous primary of a switchover that has just completed.
+      (#12066)
+  * Security and Supply Chain
+    - GHSA-725c-v6f3-3fwv: password verifiers kept out of the logs:
+      fixed bootstrap.initdb.import of type monolith with a
+      non-empty roles list, which wrote the PostgreSQL password
+      verifiers (SCRAM-SHA-256 or md5) of all the user-created
+      roles of the source, selected or not, to the logs of the
+      import. The import no longer logs them and runs the
+      statements that carry a password with PostgreSQL logging
+      suppressed. That suppression, also used for managed roles,
+      DatabaseRole resources and the passwords sourced from
+      Secrets, now covers duration, sampled and parse tree logging
+      too. If such an import ran on an affected version and its
+      logs were retained, change the passwords of all the source
+      roles that have one, and of the imported roles on the
+      destination, and purge the logs. (GHSA-725c-v6f3-3fwv)
+    - Hardened the Pooler configuration: newlines and NUL bytes in
+      .spec.pgbouncer.authQuery, in the auth_user name and in the
+      names of .spec.pgbouncer.parameters can no longer inject
+      settings into pgbouncer.ini. A parameter name that cannot be
+      a valid setting now makes the PgBouncer configuration fail to
+      build, instead of being written to the file. The webhook
+      already rejects names that are not allowed. (#12011)
+  * Fixes
+    - Fixed the kubectl cnpg help examples of fio, pgadmin4 and
+      pgbench, which used the binary name kubectl-cnpg and the old
+      pgadmin command name. (#10944)
+  * Dependencies
+    - fix(deps): update all non-major go dependencies
+    - fix(deps): update kubernetes patches
+    - chore(deps): update go toolchain directive to v1.27.5
+    - fix(deps): update k8s.io/utils digest to 229abab
+    - chore(deps): update module github.com/goreleaser/goreleaser
+      to v2.20.5
+    - chore(deps): update module github.com/goreleaser/goreleaser
+      to v2.20.4
+    - chore(deps): update dependency boto3 to v1.44.19
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.43.3
+    - chore(deps): group ginkgo updates in renovate (#12097)
+    - fix(deps): update ginkgo to v2.35.0
+    - fix(deps): update module github.com/cloudnative-pg/machinery
+      to v0.7.1
+    - fix(deps): update machinery to present the rotated OTLP
+      client certificate (#12042)
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.42.7
+    - chore(deps): update dependency boto3 to v1.44.15
+    - fix(deps): update kubernetes patches to v0.37.3
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.42.4
+    - chore(deps): update cuelang/cue docker tag to v0.18.0
+    - chore(deps): update workflow requirements
+    - chore(deps): update workflow requirements
+    - chore(deps): update dependency
+      redhat-openshift-ecosystem/openshift-preflight to v1.23.0
+    - chore(deps): update backup test tools
+    - chore(deps): update kubernetes csi
+    - fix(deps): update all non-major go dependencies
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.42.3
+    - chore(deps): update container distroless digests (#11998)
+    - fix(deps): update module github.com/cloudnative-pg/machinery
+      to v0.7.0
+
+-------------------------------------------------------------------
 Wed Nov 18 05:57:03 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.30.2:
