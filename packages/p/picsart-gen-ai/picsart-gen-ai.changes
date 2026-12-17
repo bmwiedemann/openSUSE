@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Thu Dec 17 05:45:56 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.100.0 (published 2026-12-17;
+  crosses 2.99.0, published 2026-12-16):
+  * 2.99.0: bundle now inlines @picsart/ai-sdk
+    7.66.0 (was 7.64.0); cli.js size unchanged
+    at 1179947 bytes
+  * 2.100.0: bundle now inlines @picsart/ai-sdk
+    7.68.0 (was 7.66.0); cli.js size unchanged,
+    no CLI, skill, bin or documentation changes
+    in either release
+- Re-vendor: 71 tarballs, two floats:
+  @oclif/core 5.1.17 -> 5.1.18 and
+  brace-expansion 5.1.4 -> 5.1.5
+- Node.js 22 floor stands
+
+-------------------------------------------------------------------
 Tue Dec 15 15:06:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.98.0 (published 2026-12-15;
