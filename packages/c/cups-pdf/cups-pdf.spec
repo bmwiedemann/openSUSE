@@ -17,7 +17,7 @@
 
 
 Name:           cups-pdf
-Version:        3.0.3
+Version:        3.1.0
 Release:        0
 Summary:        Virtual PDF printer for CUPS
 License:        GPL-2.0-or-later
