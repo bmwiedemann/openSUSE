@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Dec 12 12:49:00 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 1.22.1:
+  * Bug Fixes
+    - converter: Use Promtail defaults for unset multiline, metrics
+      and pack stage fields [backport] (#7728) (80a9d20)
+    - database_observability.postgres: Do not include the DSN in
+      Postgres DSN parse errors [backport] (#7885) (f2d12a8)
+    - database_observability: Avoid duplicate collection while a
+      new cluster is forming [backport] (#7726) (c08ccad)
+    - loki.source.file: Release pending buffer after long lines
+      [backport] (#7729) (6f80cf1)
+    - security: Update x/crypto to v0.59.0 and otel/sdk/log to
+      v1.47.0 [backport] (#7777) (1e3aaea)
+
+-------------------------------------------------------------------
 Fri Nov 20 12:00:53 UTC 2026 - Witek Bedyk <witold.bedyk@suse.com>
 
 - Trigger creation of /var/lib/alloy directory in %post phase
