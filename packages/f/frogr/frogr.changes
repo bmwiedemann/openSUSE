@@ -1,7 +1,36 @@
 -------------------------------------------------------------------
+Tue Dec 15 08:43:18 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 1.9:
+  * Ported to GTK 4, which is now used by default (GTK 4.18 or newer is
+    required). It's still possible to build with GTK 3.24 or newer instead, by
+    passing -Dgtk=gtk3 to meson.
+  * Use modern widgets and dialogs when building with GTK 4: grid and column
+    views, drop downs, popover menus, file and alert dialogs.
+  * Removed the option to build with libsoup 2: libsoup 3 is required now.
+  * Show the "Friends" check button in the "Edit details" dialog again.
+  * Ask before replacing an existing project when saving one without the
+    '.frogr' extension.
+  * Added headless UI tests, running against a mock Flickr server (see
+    tests/ui/README.md), and the 'enable-test-hooks' build option.
+  * Use the "gtk-interface-color-scheme" setting to select the dark theme when
+    available (GTK 4.20 or newer).
+  * Set 0600 permissions for the XML configuration files.
+  * Set the program name to the application ID, so that Wayland compositors can
+    match frogr's windows with its icon.
+  * Renamed the AppData file to metainfo and updated it following Flathub's
+    guidelines, with screenshots now hosted in the repository.
+  * Stopped extracting the developer name in the metainfo file as a
+    translatable string.
+  * Updated translations.
+- Update version dependencies according to meson.build.
+- Replace pkgconfig(gtk+-3.0) BuildRequires with pkgconfig(gtk4): Follow
+  upstreams port to GTK4.
+
+-------------------------------------------------------------------
 Sun Jun 23 10:03:00 UTC 2024 - jun wang <jgwang@suse.com>
 
-- Update to version 1.8.1 
+- Update to version 1.8.1
   * Fix build with libsoup3 and GLib < 2.76.
   * Updated real requirements for GLib (> 2.56).
   * Updated real requirements for libsoup2 (> 2.42).

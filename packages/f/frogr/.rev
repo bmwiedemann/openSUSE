@@ -244,4 +244,36 @@
 Update build dependence libsoup2.4 to libsoup3 because of the requirement of source code (forwarded request 1183511 from jgwang)</comment>
     <requestid>1184262</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>5659898aedb77419cb5629bd04f9ff54</srcmd5>
+    <version>1.9</version>
+    <time>1797536981</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.9:
+  * Ported to GTK 4, which is now used by default (GTK 4.18 or newer is
+    required). It's still possible to build with GTK 3.24 or newer instead, by
+    passing -Dgtk=gtk3 to meson.
+  * Use modern widgets and dialogs when building with GTK 4: grid and column
+    views, drop downs, popover menus, file and alert dialogs.
+  * Removed the option to build with libsoup 2: libsoup 3 is required now.
+  * Show the &quot;Friends&quot; check button in the &quot;Edit details&quot; dialog again.
+  * Ask before replacing an existing project when saving one without the
+    '.frogr' extension.
+  * Added headless UI tests, running against a mock Flickr server (see
+    tests/ui/README.md), and the 'enable-test-hooks' build option.
+  * Use the &quot;gtk-interface-color-scheme&quot; setting to select the dark theme when
+    available (GTK 4.20 or newer).
+  * Set 0600 permissions for the XML configuration files.
+  * Set the program name to the application ID, so that Wayland compositors can
+    match frogr's windows with its icon.
+  * Renamed the AppData file to metainfo and updated it following Flathub's
+    guidelines, with screenshots now hosted in the repository.
+  * Stopped extracting the developer name in the metainfo file as a
+    translatable string.
+  * Updated translations.
+- Update version dependencies according to meson.build.
+- Replace pkgconfig(gtk+-3.0) BuildRequires with pkgconfig(gtk4): Follow
+  upstreams port to GTK4.</comment>
+    <requestid>1406480</requestid>
+  </revision>
 </revisionlist>

@@ -17,7 +17,7 @@
 
 
 Name:           frogr
-Version:        1.8.1
+Version:        1.9
 Release:        0
 Summary:        Tool to Manage Flickr Accounts
 License:        GPL-3.0-only
@@ -30,11 +30,11 @@ BuildRequires:  meson
 BuildRequires:  update-desktop-files
 BuildRequires:  yelp-tools
 BuildRequires:  pkgconfig(glib-2.0) >= 2.44
-BuildRequires:  pkgconfig(gstreamer-1.0)
-BuildRequires:  pkgconfig(gtk+-3.0) >= 3.16
+BuildRequires:  pkgconfig(gstreamer-1.0) >= 1.0
+BuildRequires:  pkgconfig(gtk4) >= 4.18
 BuildRequires:  pkgconfig(json-glib-1.0) >= 1.2
 BuildRequires:  pkgconfig(libexif) >= 0.6.14
-BuildRequires:  pkgconfig(libsoup-3.0) >= 3.2.2
+BuildRequires:  pkgconfig(libsoup-3.0) >= 3.0
 BuildRequires:  pkgconfig(libxml-2.0) >= 2.6.8
 
 %description
@@ -72,7 +72,7 @@ sed -i 's/warnlevel/warning_level/' meson.build
 %license COPYING
 %doc %{_datadir}/help/C/%{name}/
 %{_bindir}/%{name}
-%{_datadir}/metainfo/org.gnome.frogr.appdata.xml
+%{_datadir}/metainfo/org.gnome.frogr.metainfo.xml
 %{_datadir}/applications/org.gnome.%{name}.desktop
 %{_datadir}/%{name}/
 %{_datadir}/icons/hicolor/*/apps/org.gnome.frogr*.*
