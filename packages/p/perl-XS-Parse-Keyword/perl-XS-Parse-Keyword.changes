@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sun Dec 13 20:03:09 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.520.0 (0.52)
+   see /usr/share/doc/packages/perl-XS-Parse-Keyword/Changes
+
+  0.52    2026-12-13
+          [BUGFIXES]
+           * Make parse-time error reporting much more reliable; don't lose the
+             pending messages from perl's own internal parser state
+
+-------------------------------------------------------------------
 Fri Sep 25 10:14:57 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.510.0 (0.51)

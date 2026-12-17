@@ -235,4 +235,17 @@
              (CVE-2026-85644) bsc#1283247</comment>
     <requestid>1386346</requestid>
   </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>13d353dbed1fe223d6fd760965466e52</srcmd5>
+    <version>0.520.0</version>
+    <time>1797536946</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 0.520.0 (0.52)
+   see /usr/share/doc/packages/perl-XS-Parse-Keyword/Changes
+  0.52    2026-12-13
+          [BUGFIXES]
+           * Make parse-time error reporting much more reliable; don't lose the
+             pending messages from perl's own internal parser state</comment>
+    <requestid>1406491</requestid>
+  </revision>
 </revisionlist>
