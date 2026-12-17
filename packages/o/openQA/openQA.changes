@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec 16 13:13:08 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797426777.79b16426:
+  * fix(webui): return 404 for steps missing results
+
+-------------------------------------------------------------------
+Wed Dec 16 08:24:27 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797409451.86d0f137:
+  * docs(llm-server): state the measured resident memory
+  * docs(llm-server): document the model pre-pull and build floor
+  * feat(container): serve Qwen4-35B-A3B for LLM triage
+
+-------------------------------------------------------------------
 Tue Dec 15 21:33:29 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1797370390.50caca94:

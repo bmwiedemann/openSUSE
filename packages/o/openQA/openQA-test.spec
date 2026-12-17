@@ -18,7 +18,7 @@
 
 %define         short_name openQA
 Name:           %{short_name}-test
-Version:        5.1797370390.50caca94
+Version:        5.1797426777.79b16426
 Release:        0
 Summary:        Test package for openQA
 License:        GPL-2.0-or-later
