@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 16 12:06:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.4.6:
+  * SpecCheck: fix manual-strip detection with nested case
+    state and esac inside command substitution; trailing )
+    patterns no longer pop the case kind; track a second
+    case in one statement
+  * PythonCheck: parse and compare versions with pep440_rs;
+    count extra-gated requirements as declared for
+    python-leftover-require
+  * Core: encode digests with the hex crate instead of a
+    hand-rolled encoder
+  * Performance: batch file probes to amortize libmagic
+    startup; reuse the payload buffer, overlap decoding
+    with cpio writes, share patterns across workers, skip
+    idle sets, defer PIE patterns, skip non-ELF scans
+  * Share one file-kind classifier, script dispatch, devel
+    and lib keywords, run-scope key, SOURCE_DATE_EPOCH policy
+  * Refresh vendored distro configs and upstream whitelist
+    stanzas; bump serde_json, fancy-regex, sequoia-openpgp
+- Regenerate vendor.tar.zst via the cargo_vendor service in
+  _service (filter=true strips the Windows import libraries)
+
+-------------------------------------------------------------------
 Thu Dec  3 20:06:42 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Update to version 0.4.5:

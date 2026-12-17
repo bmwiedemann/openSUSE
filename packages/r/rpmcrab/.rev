@@ -77,4 +77,12 @@
     <comment>1</comment>
     <requestid>1402877</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>e347dbe5d39789c0d711fa31b294cc22</srcmd5>
+    <version>0.4.6</version>
+    <time>1797537004</time>
+    <user>dimstar_suse</user>
+    <comment>Update rpmcrab to 0.4.6: SpecCheck/PythonCheck fixes, hex digests, batched probes, re-vendored.</comment>
+    <requestid>1406521</requestid>
+  </revision>
 </revisionlist>
