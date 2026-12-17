@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:07:07 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.25.0:
+  * Bug Fixes
+    - Various bug fixes
+    - update module github.com/magiconair/properties to v1.18.13
+      (#257) (#257)
+    - update module github.com/norwoodj/helm-docs to v1.15.1 (#260)
+      (#260)
+    - update module github.com/magiconair/properties to v1.19.0
+      (#262) (#262)
+    - Empty maps issue
+  * Chores
+    - Adjust pre-commit-config on just release cmd
+    - version++
+    - update goreleaser/goreleaser-action digest to a4f02ab (#249)
+      (#249)
+    - update alpine:3.24 docker digest to be26560 (#251) (#251)
+    - update docker/login-action digest to 81c6f93 (#252) (#252)
+    - update alpine:3.24 docker digest to f59abe6 (#253) (#253)
+    - update github-actions (#254) (#254)
+    - update github-actions (#256) (#256)
+    - update github-actions (#258) (#258)
+    - update softprops/action-gh-release digest to 76df9a0 (#261)
+      (#261)
+    - Add plans dir
+    - Update deps
+    - Fix version err
+    - release 0.25.0
+  * Features
+    - explicitly target Linux ARM64 images (#250)
+    - add value validation flag and fix some bugs
+
+-------------------------------------------------------------------
 Mon Oct 19 04:58:54 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.24.0:

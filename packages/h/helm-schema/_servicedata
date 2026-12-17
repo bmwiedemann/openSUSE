@@ -1,4 +1,6 @@
 <servicedata>
 <service name="tar_scm">
                 <param name="url">https://github.com/dadav/helm-schema</param>
-              <param name="changesrevision">52bc2fd182c393c0453f5fc08b7cac68c8971a68</param></service></servicedata>
+              <param name="changesrevision">52bc2fd182c393c0453f5fc08b7cac68c8971a68</param></service><service name="tar_scm">
+                <param name="url">https://github.com/dadav/helm-schema.git</param>
+              <param name="changesrevision">51b5195f716f78d989e26440cc6377f9a8c8504f</param></service></servicedata>

@@ -17,7 +17,7 @@
 
 
 Name:           helm-schema
-Version:        0.24.0
+Version:        0.25.0
 Release:        0
 Summary:        Generate jsonschemas from helm charts
 License:        MIT
