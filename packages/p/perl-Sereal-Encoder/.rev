@@ -262,4 +262,41 @@
       * Fix option lookup in cloned Perl threads, including children that</comment>
     <requestid>1402994</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>77c37b96209edd2e9a7a1cdabb7b35fb</srcmd5>
+    <version>7.13.0</version>
+    <time>1797537024</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 7.13.0 (7.013)
+   see /usr/share/doc/packages/perl-Sereal-Encoder/Changes
+  7.013
+      * Update bundled csnappy and speed up encoding blessed objects
+      * Encode blessed objects faster when track_classes is not in use.
+      * Update bundled csnappy to 1.1.0. Only its documentation changes.
+      * Point contact details and repository metadata at GitHub.
+  7.012
+      * Build fixes for NetBSD, Windows and distributions using an installed csnappy
+      * Build with the bundled csnappy when the installed one accepts a Snappy
+        copy with a truncated offset, as csnappy releases up to at least 2021
+        do. Thanks to Paul Howarth for the report (GH #364).
+      * Build without compiler warnings under -Wall, as distribution builds
+        such as Fedora's use.
+      * Build again with BSD make, such as NetBSD's: the bundled zstd Makefile
+        no longer uses GNU make conditionals.
+  7.011
+      * Replace the chained pointer table with a bundled open-addressed
+        table (srl_inthash.h). Encoding takes 22-24% fewer cycles, blessed
+        objects about 3% fewer, and a reused encoder frees the memory a
+        large document needed after a few smaller ones, instead of keeping
+        it for good.
+      * encode_sereal and other one-shot encodes no longer leak the values
+        returned by FREEZE methods.
+      * Skip t/800_threads.t on Debian and Ubuntu builds of perl that
+        carry the unbreak-locale-initialization patch. Those perls crash
+        at exit once Test::More, threads and Thread::Semaphore are loaded
+        and a thread has run, with or without Sereal.
+      * Give sereal_encode_with_object a scope of its own, as the OO encode
+        method has. It no longer leaves the encoder marked in use until the</comment>
+    <requestid>1406572</requestid>
+  </revision>
 </revisionlist>

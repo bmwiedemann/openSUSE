@@ -18,10 +18,10 @@
 
 %define cpan_name Sereal-Encoder
 Name:           perl-Sereal-Encoder
-Version:        7.9.0
+Version:        7.13.0
 Release:        0
-# 7.009 -> normalize -> 7.9.0
-%define cpan_version 7.009
+# 7.013 -> normalize -> 7.13.0
+%define cpan_version 7.013
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Binary serialization module for Perl (encoder part)
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -33,13 +33,11 @@ BuildRequires:  perl-macros
 BuildRequires:  perl(Devel::CheckLib) >= 1.160
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 7.0
 BuildRequires:  perl(ExtUtils::ParseXS) >= 2.21
-BuildRequires:  perl(Sereal::Decoder) >= 7.9
-BuildRequires:  perl(Test::Deep)
-BuildRequires:  perl(Test::Differences)
-BuildRequires:  perl(Test::LongString)
+BuildRequires:  perl(Sereal::Decoder) >= 7.13
+BuildRequires:  perl(Test2::Compare)
+BuildRequires:  perl(Test2::Tools::Warnings)
 BuildRequires:  perl(Test::More) >= 0.88
-BuildRequires:  perl(Test::Warn)
-Requires:       perl(Sereal::Decoder) >= 7.9
+Requires:       perl(Sereal::Decoder) >= 7.13
 Provides:       perl(Sereal::Encoder) = %{version}
 Provides:       perl(Sereal::Encoder::Constants) = %{version}
 %undefine       __perllib_provides
