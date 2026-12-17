@@ -97,4 +97,12 @@ crossed range and no Bugzilla report references this package.
     <comment>Update mcp-bugzilla to 0.22.0: sort-order param in quicksearch, ship syntax reference.</comment>
     <requestid>1395830</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>a91c0d65e667c54f004ea175e452ec82</srcmd5>
+    <version>0.23.0</version>
+    <time>1797537039</time>
+    <user>dimstar_suse</user>
+    <comment>Update mcp-bugzilla to 0.23.0: bugs_search replaces bugs_quicksearch, --exclude filter, logging fixes.</comment>
+    <requestid>1406589</requestid>
+  </revision>
 </revisionlist>

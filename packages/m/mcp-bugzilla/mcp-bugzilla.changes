@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Wed Dec 16 15:38:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.23.0:
+  * Add bugs_search tool: search bugs via Quicksearch (the default)
+    or advanced Bugzilla search parameters, including pasted
+    buglist.cgi URLs
+  * Add search_syntax_resource documenting both bugs_search query
+    syntaxes
+  * Add --exclude/BUGZILLA_EXCLUDE to hide bugs matching
+    FIELD=VALUE rules from all tools
+  * Remove bugs_quicksearch, superseded by bugs_search with the
+    same default syntax
+  * Fix update_bug_flag when updating a flag by name
+  * mcp_server_info_resource now returns only allowlisted fields,
+    so no configuration values like the API key reach clients
+  * Sanitize bugs_search request logging so credentials from
+    pasted URLs never reach the logs
+- Keep fastmcp as a versioned floor instead of upstream's exact
+  pin on 4.2.9; the fastmcp API the server uses is unchanged
+
+-------------------------------------------------------------------
 Fri Nov  6 07:48:31 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.22.0:
