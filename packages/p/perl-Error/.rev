@@ -271,4 +271,18 @@
           - Thanks @richardleach .</comment>
     <requestid>1396146</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>4343341a63dc33eb100d56cd66d9abad</srcmd5>
+    <version>0.170.320</version>
+    <time>1797536949</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 0.170.320 (0.17032)
+   see /usr/share/doc/packages/perl-Error/Changes
+  0.17032         2026-12-15
+       - Error::Simple-&gt;new stripped the trailing &quot;at FILE line N&quot; with a regex that is quadratic in the message, so every try { die &quot;...$input&quot; } costs O(n²) CPU
+           - CVE-2026-119252. [bsc#1296171]
+           - thanks to CPANSec
+           - see scripts/quadratic-regex-match.sh</comment>
+    <requestid>1406503</requestid>
+  </revision>
 </revisionlist>

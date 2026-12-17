@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec 16 01:13:11 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.170.320 (0.17032)
+   see /usr/share/doc/packages/perl-Error/Changes
+
+  0.17032         2026-12-15
+
+       - Error::Simple->new stripped the trailing "at FILE line N" with a regex that is quadratic in the message, so every try { die "...$input" } costs O(n²) CPU
+           - CVE-2026-119252. [bsc#1296171]
+           - thanks to CPANSec
+           - see scripts/quadratic-regex-match.sh
+
+-------------------------------------------------------------------
 Sat Nov  7 22:09:44 UTC 2026 - Tina Müller <tina.mueller@suse.com>
 
 - updated to 0.170.310 (0.17031)

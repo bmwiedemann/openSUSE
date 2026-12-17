@@ -18,10 +18,10 @@
 
 %define cpan_name Error
 Name:           perl-Error
-Version:        0.170.310
+Version:        0.170.320
 Release:        0
-# 0.17031 -> normalize -> 0.170.310
-%define cpan_version 0.17031
+# 0.17032 -> normalize -> 0.170.320
+%define cpan_version 0.17032
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Error/exception handling in an OO-ish way
 URL:            https://metacpan.org/release/%{cpan_name}
