@@ -1,20 +1,13 @@
-From: Boyuan Yang <byang@debian.org>
-Date: Tue, 18 Oct 2022 16:09:09 -0400
-Subject: CMakeLists.txt: Install missing yuvconstants binary
-
----
- CMakeLists.txt | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index f9a7d74..346b729 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -97,6 +97,7 @@ endif()
+--- libyuv-20261012+1e2e3a35/CMakeLists.txt.orig	2026-12-06 07:40:06.190951175 +0100
++++ libyuv-20261012+1e2e3a35/CMakeLists.txt	2026-12-06 07:42:18.615306103 +0100
+@@ -301,8 +301,9 @@
+ endif()
  
- # install the conversion tool, .so, and all the header files
- INSTALL ( PROGRAMS ${CMAKE_BINARY_DIR}/yuvconvert			DESTINATION bin )
-+INSTALL ( PROGRAMS ${CMAKE_BINARY_DIR}/yuvconstants			DESTINATION bin )
- INSTALL ( TARGETS ${ly_lib_shared} LIBRARY				DESTINATION lib RUNTIME DESTINATION bin )
- INSTALL ( DIRECTORY ${PROJECT_SOURCE_DIR}/include/		DESTINATION include )
+ 
+-# install the conversion tool, .so, and all the header files
++# install the tools, .so, and all the header files
+ install ( TARGETS yuvconvert DESTINATION bin )
++install ( TARGETS yuvconstants DESTINATION bin )
+ install ( TARGETS ${ly_lib_shared} LIBRARY DESTINATION lib RUNTIME DESTINATION bin ARCHIVE DESTINATION lib )
+ install ( DIRECTORY ${PROJECT_SOURCE_DIR}/include/		DESTINATION include )
  

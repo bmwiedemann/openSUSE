@@ -1,19 +1,10 @@
-From: Peter Lemenkov <lemenkov@gmail.com>
-Date: Mon, 24 Sep 2018 15:15:09 +0200
-Subject: [PATCH] Use library suffix during installation
-
-Signed-off-by: Peter Lemenkov <lemenkov@gmail.com>
-
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 854aea7f..eb12ab4f 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -73,7 +73,7 @@ endif()
- # install the conversion tool, .so, and all the header files
- INSTALL ( PROGRAMS ${CMAKE_BINARY_DIR}/yuvconvert			DESTINATION bin )
- INSTALL ( PROGRAMS ${CMAKE_BINARY_DIR}/yuvconstants			DESTINATION bin )
--INSTALL ( TARGETS ${ly_lib_shared} LIBRARY				DESTINATION lib RUNTIME DESTINATION bin )
-+INSTALL ( TARGETS ${ly_lib_shared} LIBRARY				DESTINATION lib${LIB_SUFFIX} RUNTIME DESTINATION bin )
- INSTALL ( DIRECTORY ${PROJECT_SOURCE_DIR}/include/		DESTINATION include )
+--- libyuv-20261012+1e2e3a35/CMakeLists.txt.orig	2026-12-06 07:45:02.041832391 +0100
++++ libyuv-20261012+1e2e3a35/CMakeLists.txt	2026-12-06 07:47:02.191249695 +0100
+@@ -304,6 +304,6 @@
+ # install the tools, .so, and all the header files
+ install ( TARGETS yuvconvert DESTINATION bin )
+ install ( TARGETS yuvconstants DESTINATION bin )
+-install ( TARGETS ${ly_lib_shared} LIBRARY DESTINATION lib RUNTIME DESTINATION bin ARCHIVE DESTINATION lib )
++install ( TARGETS ${ly_lib_shared} LIBRARY DESTINATION lib${LIB_SUFFIX} RUNTIME DESTINATION bin ARCHIVE DESTINATION lib${LIB_SUFFIX} )
+ install ( DIRECTORY ${PROJECT_SOURCE_DIR}/include/		DESTINATION include )
  
- # create the .deb and .rpm packages using cpack

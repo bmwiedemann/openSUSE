@@ -1,20 +1,26 @@
-From: Peter Lemenkov <lemenkov@gmail.com>
-Date: Fri, 21 Sep 2018 12:45:55 +0200
-Subject: [PATCH] Use a proper so-version
+--- libyuv-20261012+1e2e3a35/CMakeLists.txt.orig	2026-12-06 07:24:53.598922781 +0100
++++ libyuv-20261012+1e2e3a35/CMakeLists.txt	2026-12-06 07:27:05.398927997 +0100
+@@ -17,6 +17,8 @@
+ set ( ly_lib_static	${ly_lib_name} )
+ set ( ly_lib_shared	${ly_lib_name}_shared )
 
-Signed-off-by: Peter Lemenkov <lemenkov@gmail.com>
-
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index ed4948f0..e1f87062 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -37,6 +37,9 @@
-   SET_TARGET_PROPERTIES	( ${ly_lib_shared} PROPERTIES IMPORT_PREFIX "lib" )
- endif()
-
-+INCLUDE	( CM_linux_packages.cmake )
-+SET_TARGET_PROPERTIES	( ${ly_lib_shared} PROPERTIES VERSION ${YUV_VERSION} SOVERSION ${YUV_VER_MAJOR} )
++include ( CM_linux_packages.cmake )
 +
- # this creates the conversion tool
- ADD_EXECUTABLE			( yuvconvert ${ly_base_dir}/util/yuvconvert.cc )
- TARGET_LINK_LIBRARIES	( yuvconvert ${ly_lib_static} )
+ # We cannot use GLOB here since we want to be able to separate out files that
+ # need particular flags to enable architecture extensions like AArch64's SVE.
+ # TODO: More of these files could be separated out for different architectures.
+@@ -234,6 +234,7 @@
+ if(WIN32)
+   set_target_properties( ${ly_lib_shared} PROPERTIES IMPORT_PREFIX "lib" )
+ endif()
++set_target_properties( ${ly_lib_shared} PROPERTIES VERSION ${YUV_VERSION} SOVERSION ${YUV_VER_MAJOR} )
+ 
+ # this creates the cpuid tool
+ add_executable      ( cpuid ${ly_base_dir}/util/cpuid.c )
+@@ -302,6 +305,3 @@
+ install ( TARGETS ${ly_lib_shared} LIBRARY DESTINATION lib RUNTIME DESTINATION bin ARCHIVE DESTINATION lib )
+ install ( DIRECTORY ${PROJECT_SOURCE_DIR}/include/		DESTINATION include )
+ 
+-# create the .deb and .rpm packages using cpack
+-include ( CM_linux_packages.cmake )
+-

@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec 15 17:46:48 UTC 2026 - Anonymous Checkouts <anoncvs@mailinator.com>
+
+- add cpuid-only-build-VDPPHPS-probe-when-target-has-SSE.patch from Debian
+  fixes build on i586
+
+-------------------------------------------------------------------
+Thu Dec 10 21:34:53 UTC 2026 - Anonymous Checkouts <anoncvs@mailinator.com>
+
+- Update to v1974 as used in current Chromium (v158)
+  No changelog is provided by upstream (Google)
+- drop obsoleted cmake-minimum-required.patch
+- drop fix-narrowing-conversion-initializer-errors-on-LoongArch64.patch
+  apparently fixed upstream
+- reduce convert_test-little-endian.patch, offending tests apparently
+  removed upstream
+
+-------------------------------------------------------------------
 Fri Jul 18 04:43:30 UTC 2025 - Hillwood Yang <hillwood@opensuse.org>
 
 - Add fix-narrowing-conversion-initializer-errors-on-LoongArch64.patch

@@ -1,7 +1,7 @@
 #
 # spec file for package libyuv
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           libyuv
-Version:        20230517+a377993
+Version:        20261012+1e2e3a35
 Release:        0
 Summary:        YUV scaling and conversion library
 License:        BSD-3-Clause
@@ -31,9 +31,8 @@ Patch1:         Link-against-shared-library.patch
 Patch2:         Disable-static-library.patch
 Patch3:         Install-missing-yuvconstants-binary.patch
 Patch4:         Use-library-suffix-during-installation.patch
-Patch5:         cmake-minimum-required.patch
+Patch5:         cpuid-only-build-VDPPHPS-probe-when-target-has-SSE.patch
 Patch6:         convert_test-little-endian.patch
-Patch7:         fix-narrowing-conversion-initializer-errors-on-LoongArch64.patch
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig
@@ -84,7 +83,7 @@ includedir=%{_includedir}
 libdir=%{_libdir}
 
 Name:           %{name}
-Description:  %{summary}
+Description:    %{summary}
 Version:        ${rversion}
 Libs:  -lyuv
 EOF
