@@ -1,14 +1,16 @@
-Index: geoip2-5.3.0/pyproject.toml
+Index: geoip2-5.4.0/pyproject.toml
 ===================================================================
---- geoip2-5.3.0.orig/pyproject.toml
-+++ geoip2-5.3.0/pyproject.toml
-@@ -42,19 +42,11 @@ lint = [
+--- geoip2-5.4.0.orig/pyproject.toml
++++ geoip2-5.4.0/pyproject.toml
+@@ -49,19 +49,11 @@
  ]
  
  [build-system]
--requires = ["uv_build>=0.11.26,<0.12.0"]
+-requires = ["uv_build>=0.11.28,<0.14.0"]
 -build-backend = "uv_build"
--
++requires = ["setuptools"]
++build-backend = "setuptools.build_meta"
+ 
 -[tool.uv.build-backend]
 -source-include = [
 -    "HISTORY.rst",
@@ -17,13 +19,10 @@ Index: geoip2-5.3.0/pyproject.toml
 -    "docs/html",
 -    "examples/*.py",
 -    "tests/*.py",
--    "tests/data/test-data/*.mmdb"
+-    "tests/data/test-data/*.mmdb",
 -]
-+requires = ["setuptools"]
-+build-backend = "setuptools.build_meta"
-+ 
 +[tool.setuptools.package-data]
 +geoip2 = ["py.typed"]
  
- [project.urls]
- Homepage = "https://www.maxmind.com/en/home"
+ [tool.ruff.lint]
+ select = ["ALL"]
