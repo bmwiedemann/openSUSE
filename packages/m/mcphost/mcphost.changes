@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 16 14:53:05 UTC 2026 - Christian Goll <cgoll@suse.com>
+
+- updated google.golang.org/x/net to v0.65.0 to fix 
+  CVE-2026-78660 (bsc#1287046)
+
+-------------------------------------------------------------------
 Fri Sep 18 07:28:10 UTC 2026 - Egbert Eich <eich@suse.com>
 
 - Fix

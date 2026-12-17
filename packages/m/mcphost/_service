@@ -21,5 +21,8 @@
    <param name="replace">
      google.golang.org/grpc=google.golang.org/grpc@v1.83.2
    </param>
+   <param name="replace">
+     google.golang.org/x/net=google.golang.org/x/net@v0.65.0
+   </param>
  </service>
 </services>

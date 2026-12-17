@@ -209,4 +209,13 @@
   of google.golang.org/grpc already requires @v0.58.0</comment>
     <requestid>1379337</requestid>
   </revision>
+  <revision rev="15" vrev="12">
+    <srcmd5>103d5c617601e846bbc66331b4d3089c</srcmd5>
+    <version>0.34.0</version>
+    <time>1797537018</time>
+    <user>dimstar_suse</user>
+    <comment>- updated google.golang.org/x/net to v0.65.0 to fix 
+  CVE-2026-78660 (bsc#1287046)</comment>
+    <requestid>1406562</requestid>
+  </revision>
 </revisionlist>
