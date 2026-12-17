@@ -1,4 +1,499 @@
 -------------------------------------------------------------------
+Wed Dec 16 13:00:17 UTC 2026 - Daniel Garcia <daniel.garcia@suse.com>
+
+- Update to 4.1.5 (CVE-2026-126191, bsc#1295863, CVE-2026-126190, bsc#1295862):
+  - FIX: Quoted values in attribute selectors, :lang(), and
+    :-soup-contains() now accept a hex escape followed by a new line,
+    such as [id="\61\nb"], consuming the single trailing new line as
+    CSS Syntax requires.
+  - FIX: Uppercase hex escapes followed by white space in unquoted
+    :lang() and :-soup-contains() values, such as :lang(\4A a), are no
+    longer split into separate values.
+  - FIX: :lang() now takes the language of a content-language meta as
+    the HTML specification processes the pragma: the white space
+    before the value is skipped and the first token of non-white space
+    is the language, so content=" en-US " sets en-US instead of an
+    ill-formed tag that matched nothing. A value with a comma, or with
+    only white space, sets no language, so the document is untagged
+    and matches :lang('') unless another content-language meta sets
+    one. Browsers do not agree on these values, so the specification
+    is followed.
+  - FIX: :lang() now takes the language from the last content-language
+    meta in the head that sets one, as the HTML specification does,
+    instead of the first.
+  - FIX: :lang() no longer takes the language from a content-language
+    meta that is not an HTML element, such as one in another namespace
+    in an XHTML document. The namespace of the meta's parent was
+    checked instead of its own.
+  - FIX: :lang() now finds a content-language meta in the head of an
+    html element below the top level element of a fragment. The search
+    stopped at the html element and only looked at its own children.
+  - FIX: A quoted value that ends with an escaped new line, such as
+    [attr="value\\\n"], now drops the line continuation, as CSS does.
+    The \ was taken for an escaped EOF and became U+FFFD with the \n
+    left in the value, so the selector matched nothing instead of the
+    value value, and [attr!="value\\\n"] stopped excluding it. :lang()
+    and :-soup-contains() read such a value the same way.
+  - FIX: A \ before the \n that ends the selector, such as .class\\\n,
+    is a syntax error, as a \n can only be escaped in a quoted value.
+    It was taken for an escaped EOF as well.
+  - FIX: A custom selector name that ends with a new line, escaped or
+    not, such as :--name\\\n, is a syntax error. Before, the name was
+    accepted with the new line in it and could never be used.
+  - FIX: In :nth-child(an+b of S) and :nth-last-child(an+b of S), a
+    comment can now separate of from the an+b and from S, as white
+    space can, so :nth-child(odd/**/of p) is accepted. S also no
+    longer needs white space before it when it starts with a symbol,
+    such as ., #, [, :, or *, so :nth-child(odd of.class) is accepted,
+    as in browsers. Both raised a SelectorSyntaxError before.
+  - FIX: :checked and :indeterminate no longer count a button in a
+    radio button group, which HTML only puts input elements in. A
+    button with type="radio", a name, and a checked attribute took the
+    place of the radio button left checked in the group of that name,
+    so the input that is checked stopped matching :checked, and a
+    group with no checked radio button stopped matching
+    :indeterminate.
+
+4.1.4
+  - FIX: Names and values from a document, such as tag names,
+    attribute names, and the values of dir, type, and contenteditable,
+    are no longer held in memory after the document is released. They
+    were lowered for comparison through a cache shared by every call,
+    which limited the number of strings but not their size, so a long
+    running process matching untrusted documents could hold many large
+    strings. Names are now cached only for the life of a single
+    select(), match(), filter(), or closest() call, and values are not
+    cached. A value that is only compared to keywords, such as
+    dir="rtl", is not lowered when it is longer than any keyword, as
+    it can't match one, so a long value adds nothing to the cost of
+    matching.
+  - FIX: :defined now follows the HTML specification's custom element
+    names in HTML documents, as Chrome and Firefox do. Names reserved
+    by HTML, such as font-face, are not custom element names and are
+    matched, while a hyphenated name with a colon, such as
+    prefix:my-element, is one and is no longer matched. When the
+    parser records namespaces, as html5lib does, hyphenated SVG and
+    MathML elements are matched too, as they can't be custom elements
+    (@Muneer320).
+  - FIX: :defined in XHTML documents now follows the element's
+    namespace instead of its prefix, as browsers do. Previously, an
+    element in the default namespace was treated as prefixed, so
+    custom elements such as <x-foo> were matched. Now only elements in
+    the XHTML namespace can be undefined, whatever their prefix. Names
+    with an uppercase ASCII letter, and names reserved by HTML, such
+    as font-face, are not custom element names and are matched.
+  - FIX: :root no longer matches an element that has a top level text
+    sibling made only of non-ASCII white space, such as a non-breaking
+    space, as such text was treated as white space. Only HTML white
+    space is ignored, as with :empty.
+  - FIX: [*|attr] now matches the attribute in any namespace, such as
+    xlink:href for [*|href], and not only the attribute without a
+    namespace. When an element has several, such as href and
+    xlink:href, [*|attr=value] matches if any of them has the value,
+    and [*|attr!=value] only if none of them does.
+  - FIX: Attribute names are only matched without case sensitivity on
+    HTML elements in HTML documents, as the HTML specification says
+    and Firefox and Safari do. On SVG and MathML elements in an HTML
+    document, the name must now match exactly, so [viewbox] no longer
+    matches an SVG element's viewBox. A document parsed without
+    namespaces, such as with html.parser, only has HTML elements, so
+    it is unaffected.
+  - FIX: Element names are only matched without case sensitivity on
+    HTML elements in HTML documents, as the HTML specification says
+    and Firefox and Safari do. On SVG and MathML elements in an HTML
+    document, the name must now match exactly, so lineargradient no
+    longer matches an SVG element's linearGradient. A document parsed
+    without namespaces, such as with html.parser, only has HTML
+    elements, so it is unaffected (@Juanna470).
+
+4.1.3
+  - FIX: Fix filter() given a list of tags taking time and memory
+    quadratic in the number of top level elements of a document, such
+    as a fragment parsed with html.parser, for selectors that count
+    siblings, like :nth-child() or :first-of-type. The tags were
+    grouped by their top level element, so each top level element
+    counted all of its siblings again with caches of its own. The tags
+    of a document now share one group, as with select().
+  - FIX: Fix of-type selectors, such as :first-of-type, :last-of-type,
+    :only-of-type, and :nth-of-type(), taking time quadratic in the
+    number of siblings when many of them have distinct tag names, as
+    the siblings were scanned again for each tag name. Siblings of
+    every type now share one scan.
+  - FIX: :lang() stops checking a language against its list of values
+    at the first value that matches. Along with each distinct language
+    being matched against a list only once per select, a list with
+    many values no longer costs time for every element.
+  - FIX: Document that max_selectors does not limit the length of
+    selector strings, or the number of values in the argument of a
+    pseudo-class, and that limiting the length of selectors, if that
+    is a concern, is the responsibility of the application.
+
+4.1.2
+  - FIX: Fix :lang() taking time quadratic in the number of top level
+    elements of a fragment that have an html or head child, such as
+    many documents concatenated and parsed with html.parser, as the
+    content language found in the header of each one was cached in a
+    list that was searched for every new top level element.
+  - FIX: Fix :lang() taking time quadratic in the size of the document
+    when many elements share a long language tag, such as one
+    inherited from <html lang>, as the tag was checked and matched
+    again for every element.
+  - FIX: Fix :-soup-contains() taking time quadratic in the depth of
+    the document, such as a long list of unclosed <li> parsed with
+    html.parser, as the text of every element, which includes that of
+    all its descendants, was gathered and searched again for every
+    element.
+  - FIX: NOCACHE now turns off the caches of the content language in a
+    document's header, of the forms of a document, and of the selected
+    options of a select, so :lang(), :default, :indeterminate and
+    :checked see changes made to the tree during a lazy iteration such
+    as iselect().
+  - FIX: Slimmed relation caches so they now take roughly half the
+    memory.
+  - FIX: Fix nth selectors with very large An+B values raising an
+    OverflowError when matching, and matching the wrong elements when
+    a value is larger than 2^53, as the position of an element was
+    checked with a float division. A value with more digits than
+    Python will convert to an integer now raises a SelectorSyntaxError
+    instead of a ValueError.
+  - FIX: filter() given a list of tags now matches the tags under the
+    same top level element together, sharing the caches that keep
+    matching linear, instead of matching each tag separately, which
+    took time quadratic in the depth of a nested document for any
+    selector. A selector that uses :scope or & still matches each tag
+    separately, as each tag is its own scope.
+  - FIX: The ignore option now disallows a pseudo-class however its
+    name is written, as names were compared without resolving CSS
+    escapes, so a name written with an escape, such as :h\61 s(), was
+    not disallowed. Document that each alias of a pseudo-class, such
+    as :contains() for :-soup-contains(), must be listed as well.
+
+4.1.1
+  - FIX: Improve performance of tag name matching, which runs for
+    every element and selector.
+  - FIX: Fix nth selectors taking polynomial time when nested inside
+    the of S of other nth selectors, such as :nth-last-child(n of
+    :nth-last-child(n of li)), as each level of nesting multiplied the
+    work by the number of siblings. nth selectors inside :has() with a
+    subsequent-sibling combinator, such as :has(~ :nth-child(n of
+    li)), were also quadratic. Each sibling is now evaluated against
+    an nth selector at most once per parent.
+  - FIX: A range input's value is clamped to its minimum and maximum,
+    0 and 100 by default, so it now matches :out-of-range only when
+    its maximum is less than its minimum, and :in-range otherwise,
+    including without min or max. A range input that is disabled,
+    readonly or in a datalist matches neither.
+  - FIX: :in-range and :out-of-range no longer match an input of any
+    type that is disabled, readonly or in a datalist, as it is barred
+    from constraint validation.
+  - FIX: :in-range and :out-of-range treat a date, month, week or
+    datetime-local value after 275760-09-13T00:00:00Z as invalid, as
+    browsers do.
+  - FIX: :placeholder-shown sanitizes an input's value before checking
+    it, as browsers do, so it matches when the value is only line
+    breaks, only whitespace for url and email, or, for number, not a
+    valid floating-point number or one that overflows a double, such
+    as 1e9999.
+  - FIX: Fix :placeholder-shown taking time quadratic in the depth of
+    the document, as it got the text of every element before checking
+    that it is a textarea.
+
+4.1
+  - NEW: Soup Sieve is now thread safe, and this is now tested,
+    including on free-threaded Python. This is assuming read only
+    operations on a document. Check out our documentation for more
+    details.
+  - FIX: Fix a race where compiling selectors in multiple threads at
+    the same time could fail with a bogus syntax error or silently
+    parse a selector incorrectly.
+  - FIX: Fix issue where trailing whitespace and comments can
+    sometimes fail to be consumed properly.
+  - FIX: Fix a selector that starts with a comment followed by
+    whitespace, such as /* comment */ div, failing with a syntax
+    error.
+  - FIX: Custom selector names should be checked with ASCII only
+    lowercase.
+  - FIX: Fix [attr=value], [attr$=value], [attr|=value], and
+    [attr!=value] ignoring a trailing newline in the attribute value,
+    so [type=hidden] no longer matches type="hidden&#10;".
+  - FIX: Cache the language, the contenteditable state, the select of
+    an option, and the tree that an element is in, as found from its
+    ancestors, when matching :lang(), :read-write, :read-only,
+    :checked, :default, and :indeterminate to avoid quadratic time on
+    deeply nested documents.
+  - FIX: Fix :lang('') not matching every element without any language
+    information, which per the HTML spec has an empty language tag. It
+    missed the first such element checked, or all of them when there
+    was no head.
+  - FIX: :lang() no longer matches an element whose language tag is
+    not well-formed BCP 47 syntax, such as -, en-, en_US, or a subtag
+    longer than 8 characters, and a language range that is not
+    well-formed matches nothing. Previously, lang="-" matched
+    :lang(''), and ill-formed tags matched :lang('*').
+  - FIX: Fix :lang() ranges that end in a wildcard, such as en-* or
+    *-*, never matching. As RFC 4647 extended filtering specifies,
+    wildcards after the first subtag are ignored, so en-* matches the
+    same as en.
+  - FIX: Fix [attr*=value] and [attr$=value] taking time quadratic in
+    the length of the value when it nearly matches a long attribute
+    value, including when matching case insensitive.
+
+4.0.1
+  - FIX: Cache whether an element is or has a matching descendant when
+    matching :has() to avoid quadratic time on deeply nested
+    documents.
+  - FIX: Cache whether the parent matches when matching the child
+    combinator (a > b) so it is matched once for all of its children,
+    avoiding quadratic time when the parent is expensive, such as
+    div:has(> p) > span.
+
+4.0
+  - BREAK: The contents of an HTML template are no longer treated as
+    part of the document. Selectors do not descend into a template,
+    and elements inside one can't see beyond it, which also applies to
+    pseudo-classes such as :lang(), :disabled, and :default. select
+    and filter will still reach the contents of a template when they
+    are called on the template itself, for example
+    soup.template.select('p'). See the FAQ for more information.
+  - BREAK: The contents of an iframe are no longer treated as a
+    separate document, as they are not one in a browser. Elements in
+    an iframe are normal children, so :root does not match them, and
+    :default, :indeterminate, :checked, :dir(), :lang(), and
+    :read-write treat them like any other element. Recent versions of
+    html.parser, lxml, and html5lib all escape the contents of an
+    iframe like a browser does, so this mostly affects XHTML, Python
+    versions that still don't escape such content in their specific
+    html.parser, and elements added to an iframe by hand.
+    :-soup-contains() now also includes the escaped text in an iframe.
+    See the FAQ for more information.
+  - NEW: Update :disabled and :enabled to treat option and optgroup
+    elements inside a disabled select as disabled, following a recent
+    HTML specification update.
+  - FIX: Fix the subsequent-sibling combinator and :has(~ ...) never
+    matching top level elements of a fragment that has no root
+    element, unless caching was disabled.
+  - FIX: :indeterminate now treats a radio button group without a form
+    as extending across the whole document instead of the top level
+    element that contains it, and it no longer ignores radio buttons
+    at the top level.
+  - FIX: Fix :default to treat a button with a missing or invalid
+    type, and an input with type="image", as submit buttons.
+  - FIX: Fix :in-range and :out-of-range raising TypeError when the
+    document contains an input without a type attribute.
+  - FIX: :read-write (and :read-only) now treat
+    contenteditable="plaintext-only" elements as editing hosts and
+    match the editable elements inside an editing host, following the
+    nearest contenteditable state.
+  - FIX: :read-write (and :read-only) now ignore contenteditable on
+    non-HTML elements, such as an SVG foreignObject, as the attribute
+    only applies to HTML elements. Such elements inherit the state of
+    their parent.
+  - FIX: :checked now only matches the last radio button with a
+    checked attribute in a radio button group, as in a browser, where
+    a group is the radio buttons with the same name and form,
+    including the form attribute. :default still matches all of them,
+    and the contents of a template are unaffected as they are not
+    connected.
+  - FIX: :dir() and :defined no longer affect the rest of the selector
+    list they are in. Previously, a selector list that used either of
+    them could not have its combinators cross an iframe, ignored the
+    specified namespaces, and matched nothing in XML, not even the
+    parts that didn't use them. They still do not match in XML, but
+    :not(:dir(ltr)) and :not(:defined) now do.
+  - FIX: :default and :indeterminate now honor the form attribute,
+    which can associate a submit button or radio button with a form it
+    is not in, or leave it without a form. It is ignored in a
+    template, as in the HTML specification. Submit buttons outside of
+    a form can now be its default button.
+  - FIX: :default, :checked, and :indeterminate now handle a form
+    inside a form like a browser. In HTML, a browser ignores the
+    nested form and takes its end tag for that of the parent, which
+    matters for parsers that keep the nested form, such as
+    html.parser. In XHTML and in a template, nested forms are real
+    forms.
+  - FIX: :checked now matches the option that a browser would select.
+    Without multiple, that is only the last option with a selected
+    attribute in a select, and if there are none and the select shows
+    a single option, the first option that is not disabled. :default
+    still only considers the selected attribute.
+  - FIX: Fix [attribute!=value] excluding values that only start with
+    the specified value, and in XML documents, type values that
+    contain a newline.
+  - FIX: Match the values of every attribute that the HTML
+    specification lists as ASCII case insensitive (rel, method, lang,
+    dir, …) without ASCII case sensitivity on HTML elements in HTML
+    documents, not just type. Non-HTML elements are matched case
+    sensitively.
+  - FIX: :dir() now matches non-HTML elements, such as SVG and MathML,
+    by the direction they inherit from their parent (the dir attribute
+    only applies to HTML elements), and HTML elements inside them,
+    such as in an SVG foreignObject, by the direction of their
+    ancestors.
+  - FIX: Fix :dir() ignoring the value of an input with dir="auto" and
+    a missing or empty type.
+  - FIX: :dir() now uses a table generated from Unicode 18 instead of
+    unicodedata, so results no longer depend on the Unicode version of
+    the Python in use, and unassigned code points use their default
+    direction.
+  - FIX: :dir() now uses the value of an input with dir="auto" when
+    type is hidden, password, submit, reset, or button, as the HTML
+    specification does.
+  - FIX: dir="auto" and bdi now analyze the text of non-HTML elements,
+    such as SVG and MathML, and only ignore HTML elements such as
+    script, style, and bdi. The text directly in an iframe is analyzed
+    as well, and the contents of a template, which are not part of the
+    document, are not.
+  - FIX: :dir() no longer lets the contents of a template inherit
+    direction from the template or its ancestors, as they are not part
+    of the document. They are left to right unless they specify
+    otherwise.
+  - FIX: :dir() now matches a bdi element that is the root by its text
+    instead of assuming left to right.
+  - FIX: :dir() now treats any element without a parent element as
+    left to right, not just the root. Before, all but the first top
+    level element of a fragment parsed with html.parser never matched.
+  - FIX: :dir() now accepts any identifier, as CSS requires, including
+    escaped ones. Values other than ltr and rtl do not match anything.
+  - FIX: Respect namespaces provided by the parser when the root is
+    not an HTML element, such as an svg element extracted from an
+    html5lib document. Previously every element in such a tree was
+    treated as an HTML element, which affected namespace selectors,
+    namespaced attributes, and HTML specific pseudo-classes.
+  - FIX: Fix :lang() treating an element with an empty lang or
+    xml:lang attribute as having the language of a tagged ancestor.
+  - FIX: Cache forms without a default button when matching :default
+    to avoid quadratic time on forms with many non-default submit
+    candidates.
+  - FIX: Fix :in-range and :out-of-range matching elements whose
+    value, min, or max has a trailing newline; per HTML, such values
+    are not valid, so they are treated like a missing value and cannot
+    be out of range.
+  - FIX: Fix :in-range and :out-of-range raising ValueError when a
+    date, month, week, or local date and time input has a year with
+    more digits than Python will convert; such a year is now treated
+    as invalid.
+  - FIX: Fix :in-range and :out-of-range not recognizing a
+    datetime-local value, min, or max that uses a single space instead
+    of T to separate the date and time.
+  - FIX: Search a form only once for checked radio buttons when
+    matching :indeterminate to avoid quadratic time on forms with many
+    radio button groups.
+  - FIX: :lang() now uses the lang attribute of SVG elements, as the
+    HTML specification does (with xml:lang taking precedence).
+    Previously only xml:lang was considered for elements outside the
+    HTML namespace.
+  - FIX: :defined no longer matches HTML elements with an is attribute
+    (customized built-in elements), which, like custom elements, are
+    undefined until they are registered.
+  - FIX: Cache the index of each child when matching the general
+    sibling combinator (a ~ b and :has(~ b)) to avoid quadratic time
+    when the first matching sibling is far into a long list of
+    siblings.
+  - FIX: Match attribute values with the i modifier using ASCII case
+    insensitivity.
+  - FIX: Treat an input with an unknown type, such as type="foo", as a
+    text input in :placeholder-shown, :read-write, :read-only and
+    :dir(), as an invalid type is in the Text state in the HTML
+    specification.
+  - FIX: Fix :enabled and :disabled never matching input elements with
+    type="hidden".
+  - FIX: :required no longer matches input elements of types the
+    required attribute does not apply to (hidden, range, color,
+    submit, image, reset and button). Like in browsers, they match
+    :optional.
+  - FIX: Cache whether an element is or has a matching ancestor when
+    matching the descendant combinator (a b) to avoid time that grows
+    with the depth of the document to the power of the number of
+    combinators.
+
+3.0.4
+  - FIX: Keep own and descendant text separate when combining
+    :-soup-contains() and :-soup-contains-own().
+  - FIX: Cache resolved directionality when matching :dir() to avoid
+    quadratic time on deeply nested dir="auto" elements.
+  - FIX: Fix auto handling in regard to :dir() selector. When an
+    element with dir="auto" (or a <bdi>) contains no strong direction
+    characters, it should be assumed as left-to-right and not assume
+    the direction of the parent.
+  - FIX: Match numeric input ranges correctly when values or bounds
+    use scientific notation.
+  - FIX: Fix :in-range and :out-of-range raising ValueError for week
+    inputs whose week-year is 10000 or greater.
+  - FIX: Fix :nth-last-child(an+b of S) matching the wrong elements
+    when the first sibling tested does not match S.
+  - FIX: escape() now only leaves non-ASCII identifier code points
+    unescaped, as defined by the CSS specification. All other
+    non-ASCII characters are escaped.
+  - FIX: Allow unescaped U+0080 - U+009F characters in identifiers to
+    match browser behavior.
+  - FIX: Fix :in-range and :out-of-range treating time and
+    datetime-local values with seconds as invalid.
+
+3.0.3
+  - FIX: When matching with >, the BeautifulSoup object should not
+    count as a parent.
+  - FIX: Fix case where relative sibling matching under :has(~)
+    would incorrectly match a sibling that came before the target
+    element.
+
+3.0.2
+  - FIX: Python versions less than 3.11.5 have broken possessive
+    quantifiers, so require at least 3.11.5 for Soup Sieve 3.0+. 3.0
+    and 3.0.1 will be yanked from PyPI to avoid having the 3.0
+    series installed on Python < 3.11.5 which will cause the library
+    to be broken.
+
+3.0.1
+  - FIX: Fix regression related to [attribute!=value] where
+    previously it would match if the attribute was not present and
+    recent changes broke that. Essentially, [attribute!=value]
+    should be the same as :not([attribute=value]).
+
+3.0
+  - BREAK: :has(), by default, now behaves according to CSS more
+    strictly, disallowing complex selectors that use combinators and
+    prevents nesting :has() within :has(). This gives a safer, more
+    performant default for Soup Sieve. If in a safe environment,
+    these restrictions can be lifted by passing the new NOSTRICT
+    flag restoring behavior to before 3.0.
+  - BREAK: Custom selectors must be provided in order. If one custom
+    selector depends on another custom selector, the custom selector
+    dependency must be defined first in the dictionary. This
+    eliminates recursive processing of custom selectors. Users are
+    encouraged to pre-compile custom selectors via my_selectors =
+    soupsive.CustomSelectors({custm: selector, ...}).
+  - NEW: Drop Python 3.10.
+  - NEW: Aggressively use possessive quantifiers and atomic groups
+    in CSS pattern parsing to reduce backtracking.
+  - NEW: Eliminate recursion within the parser and the matcher.
+  - NEW: Expose new parameter max_selectors that can be used to
+    control the maximum allowed selectors in a given input.
+  - FIX: A CSS escape that is a surrogate, or past the Unicode
+    range, is U+FFFD. (#307)
+
+2.10
+  - NEW: Support Python 3.15.
+  - NEW: Add new ignore option to API methods that allows the
+    specification of specific pseudo-classes to be ignored.
+  - NEW: Tighten restrictions such that namespaces and custom
+    objects must always be a Mapping, previously lists of tuples
+    were also allowed.
+  - NEW: Use a singleton for null selectors internally via called
+    Null of type SelectorNull.
+  - NEW: For performance, Soup Sieve will no longer try and coerce
+    bad attribute values to useable strings.
+  - NEW: Add NOCACHE flag that can be used to disable caching
+    optimizations selectors and possibly other future caching
+    optimizations. Provided for disabling and also disabling if
+    issues are found with the new caching approach.
+  - FIX: Improve performance of ~ for various cases by employing
+    caching.
+  - FIX: Improve performance of nth-* family of selectors in certain
+    scenarios by employing caching.
+  - FIX: Ensure custom is properly passed down from API functions to
+    compilation.
+
+-------------------------------------------------------------------
 Tue Sep 22 09:30:32 UTC 2026 - Nico Krapp <nico.krapp@suse.com>
 
 - Update to 2.9.2
