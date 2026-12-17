@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:51:08 UTC 2026 - Maurizio Galli <maurizio.galli@suse.com>
+
+- Update to version 4.20.9
+  * wayland: windowmenu: Enable workspace related properties in xfwl4
+  * wayland: pager: Show workspace settings in xfwl4
+  * wayland: tasklist: Enable workspace related properties in xfwl4
+  * actions: Check capabilities every time the menu is shown
+  * I18n: Update po/LINGUAS list
+  * libxfce4panel: Position menu on show signal or delayed, not both
+  * Fix clicks being ignored on an auto-hidden panel on Wayland
+  * wayland: libxfce4panel: Popup menu only when autohidden panel is
+    shown
+  * clock: Set a title on the calendar popup window
+  * panel: Fix autohide window positioning
+  * wayland: Defer monitor layout updates received while mapping
+  * remote-event: Fix GVariant memory management
+  * libxfce4panel: Load symbolic icons matching system colors
+  * plugins: Escape markup contents in window titles
+  * systray: Avoid crash when bus_name contains garbage
+  * Translation Updates
+
+-------------------------------------------------------------------
 Wed Jul 29 16:41:15 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
 
 - Update to version 4.20.8

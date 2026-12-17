@@ -19,7 +19,7 @@
 %define libname libxfce4panel-2_0-4
 
 Name:           xfce4-panel
-Version:        4.20.8
+Version:        4.20.9
 Release:        0
 Summary:        Panel for the Xfce Desktop Environment
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -37,7 +37,6 @@ BuildRequires:  gtk-doc >= 1.9
 BuildRequires:  meson >= 0.56.0
 BuildRequires:  perl
 BuildRequires:  update-desktop-files
-
 BuildRequires:  pkgconfig(atk)
 BuildRequires:  pkgconfig(cairo) >= 1.16.0
 BuildRequires:  pkgconfig(dbus-1)
