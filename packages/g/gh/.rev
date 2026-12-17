@@ -998,4 +998,12 @@ Go's unicode.Version.</comment>
     <comment>Update to 2.106.0</comment>
     <requestid>1402487</requestid>
   </revision>
+  <revision rev="109" vrev="1">
+    <srcmd5>ac9c832712cde083e62e7d52af30476f</srcmd5>
+    <version>2.108.0</version>
+    <time>1797537079</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1406710</requestid>
+  </revision>
 </revisionlist>

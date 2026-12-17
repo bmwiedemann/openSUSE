@@ -1,4 +1,109 @@
 -------------------------------------------------------------------
+Wed Dec 16 20:34:57 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 2.108.0:
+  * Merge commit from fork
+  * Merge commit from fork
+  * chore(deps): Bump semver from 7.8.5 to 7.8.6 in /evals
+  * chore(deps): Bump charm.land/bubbletea/v2 from 2.2.0 to 2.3.0 (#15339)
+  * feat(gh auth refresh): suggest switching to an expiring token
+  * feat(auth/shared): suggest SSH in the expiring credential helper warning
+  * feat(auth/shared): point to the opt out in the expiring credential helper warning
+  * fix(gh auth login): keep rejecting explicit expiring requests with a pasted token
+  * feat(event): support pull request comment created events
+  * Default to expiring login tokens
+  * Bump Go to 1.27.5
+  * Budget unknown-size blobs conservatively and match HEAD tree OID
+  * Bound blob buffering, fall back on truncated frontmatter, and add tests
+  * chore(deps): Bump google.golang.org/grpc from 1.85.0 to 1.86.0
+  * chore(deps): Bump github.com/zalando/go-keyring from 0.2.8 to 0.2.9
+  * Parallelize HEAD tree discovery, raw REST blobs, and file writes
+  * Speed up `gh skill install` with GraphQL batching and tree reuse
+  * docs: announce expiring tokens by default
+  * Update sigstore-go to v1.4.2
+  * fix(config): ignore termination signals during a token refresh exchange
+  * fix(config): avoid racing a stuck token refresh exchange
+  * chore(deps): Bump golang.org/x/text from 0.44.0 to 0.45.0
+  * chore(deps): Bump the codeql-actions group with 3 updates
+  * docs(auth): warn against killing commands mid-refresh in help text
+  * docs(skills/gh): warn agents not to kill gh mid-refresh
+  * chore(deps): Bump golang.org/x/net from 0.63.0 to 0.64.0
+
+-------------------------------------------------------------------
+Thu Dec 10 17:45:27 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 2.107.0:
+  * refactor(config): stop looking for interrupted attempts in the refresh log
+  * fix(config): check for an interrupted refresh attempt without the refresh lock
+  * fix(config): log the start of a refresh before reloading the configuration
+  * fix(config): stop capping the refresh log size
+  * fix(config): leave the host out of refresh log entries
+  * feat(config): keep the local refresh log only at a configured path
+  * test(config): check credential storage while the configuration is being written
+  * feat(config): keep a local log of token refreshes
+  * fix(config): check credential storage before refreshing a token
+  * feat(config): improve token refresh telemetry
+  * chore(deps): Bump golang.org/x/sys from 0.50.0 to 0.51.0 (#15302)
+  * Bump Go to 1.27.5
+  * chore(deps): Bump golang.org/x/crypto from 0.59.0 to 0.60.0 (#15294)
+  * Capture committed patch in dry-run preview
+  * Add repo-hillclimb skill for review-driven guidance updates
+  * Restore separators between filtered diff sections
+  * chore(deps): Bump actions/setup-node from 7.1.0 to 7.2.0
+  * Update cross-spawn in cli-exercise runtime
+  * Split `gh` agent skill into on-demand reference files
+  * Update transitive npm dependencies in cli-exercise and evals
+  * fix(gh extension create): accept upper-case --hash-algorithm values
+  * fix(gh extension create): restore the runnable repo create hint
+  * fix(gh repo create): accept upper-case --hash-algorithm values
+  * fix(gh repo create): reject REST creation for another user
+  * Trim redundant attachment tests for `gh pr review`
+  * Add `--attach` flag to `gh pr review`
+  * feat(gh extension create): add --hash-algorithm flag
+  * fix(gh repo create): use the local object format when creating from --source
+  * feat(gh repo create): add --hash-algorithm flag
+  * fix(git): parse SHA-256 object IDs in commit logs
+  * Install lint and cli-exercise prerequisites in Copilot setup steps
+
+-------------------------------------------------------------------
+Thu Dec  3 23:56:25 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 2.106.1:
+  * Bump go-gh to v2.17.1
+  * Restore github.com host restriction for event streaming
+  * Add cleanup TODO above EventsFeatures check in listen hint
+  * Trim wording in event listen preview docs
+  * Trim wording in EventsFeatures header comment
+  * feat(event): mention unsupported hosts in not found errors
+  * feat(event): report hosts that reject the event stream
+  * docs: remove host restriction from event help and docs
+  * feat(event): remove host restriction for event API
+  * feat: remove host restriction for event listen hints
+  * feat: show event listen hints only when event subscriptions are enabled
+  * feat(featuredetection): detect event subscriptions access
+  * refactor(featuredetection): build detection clients from a cache TTL
+  * feat(api): add NewCachedHTTPClientWithStatuses
+  * refactor(featuredetection): add NewCachedDetector constructor
+  * fix(config): warn when a token refresh returns an invalid credential
+  * fix(config): warn when the configuration cannot be reloaded for a refresh
+  * fix(config): warn when a rejected credential is kept without the refresh lock
+  * fix(config): warn when the stored token cannot be read for a refresh
+  * fix(config): warn when a token refresh exchange fails
+  * fix(config): warn when a rejected credential is removed during token refresh
+  * chore(deps): Bump github.com/theupdateframework/go-tuf/v2 from 2.4.2 to 2.6.0 (#15205)
+  * chore(deps): Bump charm.land/bubbletea/v2 from 2.1.2 to 2.2.0 (#15193)
+  * chore(deps): Bump the codeql-actions group across 1 directory with 3 updates (#15194)
+  * chore(deps): Bump cross-spawn from 7.0.6 to 7.1.2 in /evals (#15203)
+  * fix(event): link Event Streams docs when preview access is denied
+  * chore(deps): Bump github.com/charmbracelet/x/ansi from 0.11.10 to 0.12.0
+  * fix(config): treat an unconfirmed keyring removal as a failure
+  * fix(config): report credential storage failures during token refresh
+  * fix(keyring): return ErrNotFound when deleting a missing secret
+  * Add WordPress Studio support to `gh skill` (#15175)
+  * chore(deps): Bump github.com/sigstore/sigstore-go from 1.4.0 to 1.4.1
+  * test(gh skill install): skip control character filename test on Windows
+
+-------------------------------------------------------------------
 Wed Dec  2 15:54:55 UTC 2026 - Pavel Dostál <pdostal@suse.com>
 
 - Update to version 2.106.0:
