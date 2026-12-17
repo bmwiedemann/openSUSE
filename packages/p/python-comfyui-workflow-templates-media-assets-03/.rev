@@ -79,4 +79,12 @@
     <comment>Update to 0.1.17 (train: stage with core 0.3.426, json 0.1.161, meta 0.11.136)</comment>
     <requestid>1406224</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>a53979c53351ec9dac7dab9e52ca3bde</srcmd5>
+    <version>0.1.19</version>
+    <time>1797537094</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-media-assets-03 to 0.1.19: adds webp previews for 20 new workflow templates, no code or dependency change.</comment>
+    <requestid>1406736</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Thu Dec 17 07:54:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.19 (crosses 0.1.18):
+  * 0.1.18 adds 16 webp previews for 9 new workflow template
+    JSONs: fal Recast Pro (2), LTX video alpha gen (2) and
+    layout-to-render, Meshy 7.5 image-to-model, multi-image-
+    to-model and text-to-model (2 each), Nano Banana 3
+    upscale (2), VEED Fabric 2.0, Viggle video remake (2)
+  * 0.1.19 adds 21 webp previews for 11 new workflow template
+    JSONs: Seed3D 3.0 image-to-mesh and image-to-model
+    (2 each), Hi3D image-to-model (2), image-to-relief,
+    multicolor model (2), multiview-to-model (2), split
+    model (2), texture model (2) and texture model
+    multiview (2), Tatami image-to-material and
+    text-to-material (2 each)
+- No code or dependency change: the sdist still declares no
+  runtime requirements
+
+-------------------------------------------------------------------
 Tue Dec 15 05:11:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.17:
