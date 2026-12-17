@@ -1541,4 +1541,117 @@ New stable release</comment>
 - Drop evince-CVE-2026-63729.patch: fixed upstream.</comment>
     <requestid>1398091</requestid>
   </revision>
+  <revision rev="192" vrev="1">
+    <srcmd5>9305b6aa8af7f1418ab0e605d7611761</srcmd5>
+    <version>48.6</version>
+    <time>1797536980</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 48.6:
+  * Backends:
+    + Fix crash on comic books that libarchive cannot open
+    + Do not trust the size of comics archive entries
+    + Reject DVI PK and GF fonts without characters
+    + Leave out DVI glyphs larger than 16383 pixels instead of aborting
+    + Expose the structure of tagged PDF documents
+    + Read the DVI hsb colors and clamp color components
+    + Do not allocate DVI specials and font lengths larger than the file
+    + Release the DjVu page after rendering it
+    + Do not read a freed page when removing a PDF annotation
+    + Strip trailing newlines from PDF outline titles
+    + Report document security for password-protected PDFs
+    + Resolve relative DjVu links on the first page
+    + Do not unref a NULL action for XPS links
+    + Set has_popup on PDF markup annotations without popups
+    + Do not report a PDF font scan progress above 1.0
+    + Fix undefined behaviour reading DVI files, DVI colours and TIFF pixels
+    + Fix memory leaks in the PDF and DjVu backends
+  * Build:
+    + Stop silencing the warnings about deprecated API, and fix or silence them
+    + Load libstdc++ at startup in Clang AddressSanitizer builds
+    + Set HAVE_CAIRO_PDF and HAVE_CAIRO_PS in config
+    + Do not fail on GCC 15 format-overflow in synctex
+  * Cut-n-paste: Free the SyncTeX scanner when there is no .synctex file
+  * Libdocument:
+    + Read keywords from pdf:Keywords in XMP metadata
+    + Check that the file size is known before reading it
+    + Do not print libxml2 errors for malformed XMP metadata
+    + Add EvDocumentStructure, the structure of tagged documents
+    + Return encrypted documents from the fd, gfile and stream factories
+    + Check the range of the page index when getting page labels and sizes
+    + Do not return a dangling pointer for EvAnnotation:color
+    + Remove the temporary directory of opened attachments
+    + Check the exit status of the compression command
+    + Do not ref NULL dates when copying the document information
+    + Fix other small bugs and memory leaks
+  * Libmisc:
+    + Prefer page labels over the outline search in the page entry
+    + Add one completion idle at a time in the page widget
+  * Libview:
+    + Move the caret with Page Up and Page Down
+    + Move the caret to the page we go to
+    + Stop media playback when leaving its page
+    + Report the states of radio buttons to screen readers
+    + Show the caret when a screen reader moves it
+    + Move the caret to a find result and tell screen readers
+    + Notify when adding an annotation is cancelled
+    + Only open the note popups whose icon is visible
+    + Make Home and End scroll within the current page
+    + Forget the focused accessible when the document changes
+    + Fix saving of custom print settings
+    + Release jobs before ev_job_scheduler_wait() returns
+    + Clear the focused element when the document changes
+    + Skip the link preview of links without a valid page
+    + Fix a race between cancelling and destroying thread jobs
+    + Show the video in the page on Wayland
+    + Fix the position of pages and text reported to screen readers
+    + Implement text selection for screen readers
+    + Expose the document structure, annotations and form fields to screen
+      readers, and make links and form fields operable
+    + Let the accessibles outlive the view, and release the links of link
+      accessibles
+    + Free the results of page data jobs, and fetch the data again for a page
+      that changed during its job
+    + Draw the page again when its data is loaded
+    + Remove the draw page idle of a finalized print operation
+    + Close the note windows when the document changes
+    + Do not use a removed empty annotation
+    + Keep the view alive in form field idle callbacks
+    + Save form field edits that only change the case
+    + Clean up the link preview when the view is disposed
+    + Do not show the link preview when its thumbnail fails
+    + Do not allow zooming in at the maximum scale
+    + Fix the fit zoom of the default dual page layout
+    + Reject print ranges outside the document
+    + Check pixbuf cache before clearing selection
+    + Scroll each axis by its own shift while selecting
+    + Do not leave the save job hanging for .xz documents
+    + Fix the progress of the find job
+    + Fix other small bugs and memory leaks
+  * Previewer: Style the view by its CSS name
+  * Properties: Use the first paper size that matches the page
+  * Shell:
+    + Disconnect from the previous document when it changes
+    + Drop the annotations of the sidebar when one is removed
+    + Prefer existing local paths over URI parsing
+    + Show page labels in the annotations sidebar
+    + Cancel the fonts job of the Properties dialog when the document changes
+    + Do not use a closed window in its file callbacks
+    + Keep % in the arguments of evince --preview
+    + Destroy the content of the help overlay
+    + Clear the annotations sidebar when the document changes
+    + Remove the pending idle sources of the thumbnails sidebar
+    + Remove the pending find idle source when disposing the window
+    + Track the attachments job of the attachments sidebar
+    + Compare the zoom levels with the maximum scale at 72 dpi
+    + Fix other small bugs and memory leaks
+  * Tests:
+    + Add a test suite for libdocument, libview, the shell and the backends,
+      and run it in CI
+    + Add an AddressSanitizer test setup with suppressions for leaks in other
+      libraries
+  * Thumbnailer:
+    + Start the time monitor before loading the document
+    + Exit with a failure status when the time limit is reached</comment>
+    <requestid>1406479</requestid>
+  </revision>
 </revisionlist>
