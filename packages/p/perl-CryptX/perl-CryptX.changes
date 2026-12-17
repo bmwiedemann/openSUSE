@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Mon Dec 14 22:40:42 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.92.0 (0.092)
+   see /usr/share/doc/packages/perl-CryptX/Changes
+
+  0.092   2026-12-14
+          - bundled libtomcrypt update branch:develop (commit:ed2117dd 2026-12-12)
+          - bundled libtommath update branch:develop (commit:22583d9 2026-12-11)
+          - new export_key_jwk_thumbprint for Crypt::PK::{Ed25519,Ed448,X25519,X448}
+          - security fix https://github.com/DCIT/perl-CryptX/security/advisories/GHSA-qpmj-77hq-wc76
+          - fix #126 perl-CryptX failes some tests on IBM AIX
+
+-------------------------------------------------------------------
 Tue Aug 11 06:04:44 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.91.0 (0.091)
