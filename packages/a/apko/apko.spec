@@ -17,7 +17,7 @@
 
 
 Name:           apko
-Version:        1.5.17
+Version:        1.5.18
 Release:        0
 Summary:        Build OCI images from APK packages directly without Dockerfile
 License:        Apache-2.0
