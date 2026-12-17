@@ -43,4 +43,12 @@
 - Registry re-vendored; License gains Zlib for newly linked foldhash 0.2.0</comment>
     <requestid>1406361</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>436724b4bd2fd3a069441848f28df3cb</srcmd5>
+    <version>1.10.1</version>
+    <time>1797537080</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-llguidance to 1.10.1: release-wheel fix for free-threaded 3.14t/3.15t, no library changes; registry re-vendored.</comment>
+    <requestid>1406712</requestid>
+  </revision>
 </revisionlist>

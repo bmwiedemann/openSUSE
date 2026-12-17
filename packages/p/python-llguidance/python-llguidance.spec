@@ -18,10 +18,10 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-llguidance
-Version:        1.10.0
+Version:        1.10.1
 Release:        0
 Summary:        Low-level Guidance (llguidance) bindings for constrained decoding
-# Legal-Review-Notice: 1.10.0 licences from the regenerated registry
+# Legal-Review-Notice: 1.10.1 licences from the regenerated registry
 # - maturin builds only python_ext: tag covers the 116 compiled crates
 # - MIT is mandatory for 23: 5 workspace members + 18 incl unicode-ident
 # - Apache-2.0: tokenizers, esaxx-rs, spm_precompiled; MIT-0: borrow-or-share

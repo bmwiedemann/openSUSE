@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:13:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.10.1:
+  * Fix release wheel builds across platforms, keeping
+    free-threaded Python 3.14t/3.15t wheels buildable: the
+    Rust bindings crate 0.29.0 -> 0.29.1 fixes cross-
+    compilation config handling for the version-specific
+    3.14t ABI with abi3t-py315
+  * No library code changes; this is a release-workflow and
+    version-bump release only
+- Re-generate registry.tar.zst via the cargo_vendor service:
+  only toml_edit 0.25.21 -> 0.25.22 moves in the vendored
+  crate set; the bindings crate stays 0.29.3 there. The
+  linked-crate licence audit is unchanged (116 crates), so
+  License: is unchanged
+
+-------------------------------------------------------------------
 Tue Dec 15 21:48:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.10.0:
