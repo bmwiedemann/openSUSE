@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Benchmark-Timer
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,46 +18,47 @@
 
 %define cpan_name Benchmark-Timer
 Name:           perl-Benchmark-Timer
-Version:        0.711.200
+Version:        0.740.100
 Release:        0
-# 0.7112 -> normalize -> 0.711.200
-%define cpan_version 0.7112
-#Upstream: GPL-2.0-or-later
+# 0.7401 -> normalize -> 0.740.100
+%define cpan_version 0.7401
+#Upstream: GPL-1.0-or-later
 License:        GPL-2.0-or-later
 Summary:        Benchmarking with statistical confidence
 URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/D/DC/DCOPPIT/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
-BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.36
-BuildRequires:  perl(Test::Compile)
-BuildRequires:  perl(UNIVERSAL::require)
-BuildRequires:  perl(URI::Escape)
+BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.64
+Provides:       perl(Benchmark::Timer) = %{version}
+Provides:       perl(Benchmark::Timer::Compare) = 0.740.0
+%undefine       __perllib_provides
+Recommends:     perl(Statistics::Distributions) >= 1.20
 %{perl_requires}
 
 %description
-The Benchmark::Timer class allows you to time portions of code
-conveniently, as well as benchmark code by allowing timings of repeated
-trials. It is perfect for when you need more precise information about the
-running time of portions of your code than the Benchmark module will give
-you, but don't want to go all out and profile your code.
+Benchmark::Timer times parts of a program. Wrap the code you want to time
+in 'start()' and 'stop()' calls, with a tag naming it, and ask for a
+report. Each start/stop pair is one trial, and a report gives the number of
+trials, their total and their mean.
 
-The methodology is simple; create a Benchmark::Timer object, and wrap
-portions of code that you want to benchmark with 'start()' and 'stop()'
-method calls. You can supply a tag to those methods if you plan to time
-multiple portions of code. If you provide error and confidence values, you
-can also use 'need_more_samples()' to determine, statistically, whether you
-need to collect more data.
+Because you place the calls yourself, you can time code where it runs, in
+the middle of a real program and with its real data, rather than handing a
+code reference to a benchmarking function. You can time several tags at
+once, nest them, and alternate their trials, so that anything that changes
+during the run, like the machine's load or CPU speed, affects them all
+alike.
 
-After you have run your code, you can obtain information about the running
-time by calling the 'results()' method, or get a descriptive benchmark
-report by calling 'report()'. If you run your code over multiple trials,
-the average time is reported. This is wonderful for benchmarking
-time-critical portions of code in a rigorous way. You can also optionally
-choose to skip any number of initial trials to cut down on initial case
-irregularities.
+Give 'new()' a confidence and an error, and 'need_more_samples()' tells you
+when you have run enough trials for the mean to be that accurate, using a t
+distribution. Other options skip the first trials while caches warm up,
+measure CPU time instead of wall time, drop outliers with a trimmed mean,
+and divide by the number of runs when each trial runs the code several
+times. The module warns if the trials are too short for the clock to time
+well.
 
 %prep
 %autosetup -n %{cpan_name}-%{cpan_version} -p1
@@ -69,7 +70,7 @@ sed -i -e 's,/usr/local/bin/perl,/usr/bin/perl,' delta.pl
 # MANUAL END
 
 %build
-PERL_USE_UNSAFE_INC=1 perl Makefile.PL INSTALLDIRS=vendor
+perl Makefile.PL INSTALLDIRS=vendor
 %make_build
 
 %check
@@ -81,7 +82,7 @@ make test
 %perl_gen_filelist
 
 %files -f %{name}.files
-%doc CHANGES README TODO
+%doc Changes README.md
 %license LICENSE
 
 %changelog

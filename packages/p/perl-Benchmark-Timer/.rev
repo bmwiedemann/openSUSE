@@ -63,4 +63,41 @@
 </comment>
     <requestid>1288070</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>8e03ec4394ebca0916a7b1994d14ad54</srcmd5>
+    <version>0.740.100</version>
+    <time>1797537025</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 0.740.100 (0.7401)
+   see /usr/share/doc/packages/perl-Benchmark-Timer/Changes
+  0.7401 2026-12-15
+    - Replace the Free Software Foundation's old postal address in LICENSE
+      with its web addresses, as in the FSF's current license text. Thanks
+      to pghmcfc for the report.
+      https://github.com/coppit/filehandle-unget/issues/9
+  
+  0.7400 2026-12-14
+    - Add Benchmark::Timer::Compare, which times two or more versions of
+      some code in turn and stops once each one's difference from a baseline
+      is clear: settled when it is known to within 20% of itself, or when
+      the versions are within 1% of each other, or undecided at an optional
+      time or trial limit. It gives a noisy or quick version more trials
+      than a steady or slow one, reports differences that look real early,
+      describes results in plain words (&quot;new seems 6-12% slower than old&quot;,
+      then &quot;new is 9% slower than old (7.6-10%)&quot;) and draws the versions'
+      confidence intervals as text bars. Each version can have its own batch
+      size, and compare() can choose them (batch_size =&gt; 'auto').
+    - A confidence or error of '' or '.' no longer warns &quot;isn't numeric&quot;
+      before being rejected
+  
+  0.7301 2026-12-14
+    - report() no longer shows whole times as &quot;30.000s&quot; on perls built with
+      long doubles (https://github.com/coppit/benchmark-timer/issues/4)
+    - Move the TODO item to a GitHub issue and remove the TODO file
+    - Document that the module never prints, and how to send its reports and
+      warnings to a logger such as mod_perl's
+      (https://github.com/coppit/benchmark-timer/issues/6)
+    - Restyle the code: 120-column lines, two-space indents, separator</comment>
+    <requestid>1406573</requestid>
+  </revision>
 </revisionlist>
