@@ -69,7 +69,7 @@
 %endif
 
 Name:           virtualbox%{?dash}%{?name_suffix}
-Version:        7.2.22
+Version:        7.2.24
 Release:        0
 Summary:        %{package_summary}
 License:        GPL-3.0-only
