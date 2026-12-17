@@ -1,4 +1,4 @@
-From c4eea3eea06e7ff8712c75e71d1ab1bf9b6a6585 Mon Sep 17 00:00:00 2001
+From 7b66458ea4a979ffcc4a098cd1a7b990e8378cd9 Mon Sep 17 00:00:00 2001
 From: Neal Gompa <ngompa@opensuse.org>
 Date: Sat, 6 Jun 2026 19:05:33 -0400
 Subject: [PATCH] Use /usr/lib/sysimage for the persistent state directory
@@ -11,10 +11,10 @@ This aligns us with the location where the RPM database is stored.
  3 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/doc/dnf5.8.rst b/doc/dnf5.8.rst
-index 9c8f2451..4fae3be8 100644
+index 0f619295..baaaf8fd 100644
 --- a/doc/dnf5.8.rst
 +++ b/doc/dnf5.8.rst
-@@ -414,7 +414,7 @@ Files
+@@ -486,7 +486,7 @@ Files
      /etc/yum.repos.d/
  
  ``Repository Persistence``
@@ -24,20 +24,20 @@ index 9c8f2451..4fae3be8 100644
  ``System State``
      /usr/lib/sysimage/libdnf5/
 diff --git a/doc/dnf5.conf.5.rst b/doc/dnf5.conf.5.rst
-index 10aff9b3..aa00df53 100644
+index e7ac080e..cdd6d64c 100644
 --- a/doc/dnf5.conf.5.rst
 +++ b/doc/dnf5.conf.5.rst
-@@ -428,7 +428,7 @@ repository configuration file should aside from repo ID consists of baseurl, met
+@@ -466,7 +466,7 @@ repository configuration file should aside from repo ID consists of baseurl, met
  
      Directory where DNF5 stores its persistent data between runs.
  
 -    Default: ``/var/lib/dnf``.
 +    Default: ``/usr/lib/sysimage/dnf``.
  
- .. _pluginconfpath_options-label:
+ .. _persistence_options-label:
  
 diff --git a/include/libdnf5/conf/const.hpp b/include/libdnf5/conf/const.hpp
-index 2aa933fc..fcfed080 100644
+index 42a7f440..42287e7d 100644
 --- a/include/libdnf5/conf/const.hpp
 +++ b/include/libdnf5/conf/const.hpp
 @@ -27,7 +27,7 @@
@@ -50,5 +50,5 @@ index 2aa933fc..fcfed080 100644
  constexpr const char * SYSTEM_CACHEDIR = "/var/cache/libdnf5";
  
 -- 
-2.54.0
+2.56.0
 

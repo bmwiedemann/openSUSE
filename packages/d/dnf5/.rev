@@ -189,4 +189,25 @@
     <comment>1</comment>
     <requestid>1386061</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>d3e2063a481b495d1411126c15b91fd5</srcmd5>
+    <version>5.4.10.0</version>
+    <time>1797536939</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 5.4.10.0
+  + 5.4.10.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.10.0
+  + 5.4.9.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.9.0
+  + 5.4.8.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.8.0
+  + 5.4.7.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.7.0
+  + 5.4.6.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.6.0
+  + 5.4.5.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.5.0
+  + 5.4.4.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.4.0
+  + 5.4.3.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.3.0
+- Add exception for sticky vendors for packages installed from the filesystem
+- Refresh patches
+  + dnf5-Use-usr-lib-sysimage-for-the-persistent-state-dir.patch
+  + dnf5-Switch-default-reposdir-to-etc-dnf-repos.d.patch
+- Drop dnf5-disable-Werror.patch</comment>
+    <requestid>1406559</requestid>
+  </revision>
 </revisionlist>

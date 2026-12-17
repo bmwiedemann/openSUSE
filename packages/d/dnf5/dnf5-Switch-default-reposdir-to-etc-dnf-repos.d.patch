@@ -1,4 +1,4 @@
-From 732468073b47a92ac22d02bc5e96a508a99e212f Mon Sep 17 00:00:00 2001
+From 25978ffdcb221b8a255ce9b18fa06700221a90bf Mon Sep 17 00:00:00 2001
 From: Neal Gompa <ngompa@opensuse.org>
 Date: Wed, 19 Jul 2023 08:04:17 -0400
 Subject: [PATCH] Switch default reposdir to /etc/dnf/repos.d
@@ -8,7 +8,7 @@ Subject: [PATCH] Switch default reposdir to /etc/dnf/repos.d
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/include/libdnf5/conf/const.hpp b/include/libdnf5/conf/const.hpp
-index fcfed080..4f05560c 100644
+index 42287e7d..33fd9ba4 100644
 --- a/include/libdnf5/conf/const.hpp
 +++ b/include/libdnf5/conf/const.hpp
 @@ -40,7 +40,7 @@ constexpr const char * PLUGINS_CONF_DIR = "/etc/dnf/libdnf5-plugins";
@@ -18,8 +18,8 @@ index fcfed080..4f05560c 100644
 -    "/etc/yum.repos.d", "/etc/distro.repos.d", "/usr/share/dnf5/repos.d"};
 +    "/etc/dnf/repos.d", "/etc/yum.repos.d", "/etc/distro.repos.d", "/usr/share/dnf5/repos.d"};
  constexpr const char * REPOS_OVERRIDE_DIR = "/etc/dnf/repos.override.d";
- 
- constexpr const char * TRANSACTION_LOCK_FILEPATH = "/run/dnf/rpmtransaction.lock";
+ // Filename inherited from config-manager plugin which originally owned this file.
+ constexpr const char * USER_REPOS_OVERRIDE_FILENAME = "99-config_manager.repo";
 -- 
-2.53.0
+2.56.0
 

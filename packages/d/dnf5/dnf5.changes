@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Wed Dec 16 14:17:59 UTC 2026 - Neal Gompa <ngompa@opensuse.org>
+
+- Update to 5.4.10.0
+  + 5.4.10.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.10.0
+  + 5.4.9.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.9.0
+- Drop dnf5-fix-build-with-rpm4.patch
+- Add exception for sticky vendors for packages installed from the filesystem
+
+-------------------------------------------------------------------
+Sun Nov 29 14:44:42 UTC 2026 - Neal Gompa <ngompa@opensuse.org>
+
+- Update to 5.4.8.0
+  + 5.4.8.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.8.0
+  + 5.4.7.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.7.0
+  + 5.4.6.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.6.0
+  + 5.4.5.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.5.0
+  + 5.4.4.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.4.0
+  + 5.4.3.0 changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.4.3.0
+- Refresh patches
+  + dnf5-Use-usr-lib-sysimage-for-the-persistent-state-dir.patch
+  + dnf5-Switch-default-reposdir-to-etc-dnf-repos.d.patch
+- Drop dnf5-disable-Werror.patch
+- Add dnf5-fix-build-with-rpm4.patch to fix build with RPM 4.20
+
+-------------------------------------------------------------------
 Sun Oct 18 08:24:03 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Own zsh-completion dirs.

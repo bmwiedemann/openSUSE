@@ -24,6 +24,13 @@
 %bcond_without as_dnf
 %bcond_without as_yum
 
+# Transitional measure for now
+%if %{with as_dnf}
+%bcond_without dnf5_obsoletes_dnf
+%else
+%bcond_with dnf5_obsoletes_dnf
+%endif
+
 %bcond_without dnf5daemon_client
 %bcond_without dnf5daemon_server
 %bcond_without libdnf_cli
@@ -33,6 +40,7 @@
 %bcond_without plugin_appstream
 %bcond_without plugin_expired_pgp_keys
 %bcond_without plugin_manifest
+%bcond_without plugin_systemd_inhibit
 %bcond_without python_plugins_loader
 %bcond_without plugin_local
 
@@ -53,15 +61,15 @@
 %bcond_without tests
 %bcond_with    sanitizers
 %bcond_with    performance_tests
-%bcond_with    dnf5daemon_tests
 
 # ========== versions of dependencies ==========
 
 %global libmodulemd_version 2.5.0
+%global libpkgmanifest_version 0.6.0
 %global librepo_version 1.20.0
-%global libsolv_version 0.7.35
+%global libsolv_version 0.7.36
 %global sqlite_version 3.35.0
-%global swig_version 4
+%global swig_version 4.3
 %global zchunk_version 0.9.11
 %global libcurl_version 7.62.0
 
@@ -78,15 +86,16 @@
 %global devcliname %{libcliprefix}-devel
 
 Name:           dnf5
-Version:        5.4.2.1
+Version:        5.4.10.0
 Release:        0
 Summary:        Next generation RPM package manager
-License:        GPL-2.0-or-later
+License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later
 URL:            https://github.com/rpm-software-management/dnf5
 Source0:        %{url}/archive/%{version}/dnf5-%{version}.tar.gz
 
 # Distribution family defaults
 Source10:       20-suse-defaults.conf
+Source11:       allow-cmdline.conf
 
 # Backports from upstream
 
@@ -97,12 +106,12 @@ Source10:       20-suse-defaults.conf
 Patch1001:      dnf5-Use-usr-lib-sysimage-for-the-persistent-state-dir.patch
 ## Switch default reposdir to /etc/dnf/repos.d
 Patch1002:      dnf5-Switch-default-reposdir-to-etc-dnf-repos.d.patch
-## Disable Werror to fix bindings builds
-Patch1003:      dnf5-disable-Werror.patch
 
 Requires:       %{libcliname}%{?_isa} = %{version}-%{release}
 Requires:       %{libname}%{?_isa} = %{version}-%{release}
+%if ! %{with dnf5_obsoletes_dnf}
 Requires:       dnf-data
+%endif
 Recommends:     bash-completion
 
 %if %{with plugin_expired_pgp_keys}
@@ -144,7 +153,9 @@ Provides:       dnf5-command(leaves)
 Provides:       dnf5-command(list)
 Provides:       dnf5-command(makecache)
 Provides:       dnf5-command(mark)
+%if %{with modulemd}
 Provides:       dnf5-command(module)
+%endif
 Provides:       dnf5-command(offline)
 Provides:       dnf5-command(provides)
 Provides:       dnf5-command(reinstall)
@@ -160,7 +171,7 @@ Provides:       dnf5-command(versionlock)
 # ========== build requires ==========
 
 BuildRequires:  bash-completion-devel
-BuildRequires:  cmake
+BuildRequires:  cmake >= 3.24
 BuildRequires:  doxygen
 BuildRequires:  gcc-c++
 BuildRequires:  gettext
@@ -168,7 +179,6 @@ BuildRequires:  git-core
 BuildRequires:  toml11-devel
 BuildRequires:  zlib-devel
 BuildRequires:  pkgconfig(libacl)
-BuildRequires:  pkgconfig(check)
 BuildRequires:  pkgconfig(fmt)
 BuildRequires:  pkgconfig(json-c)
 BuildRequires:  pkgconfig(libcrypto)
@@ -209,11 +219,16 @@ BuildRequires:  pkgconfig(zlib)
 BuildRequires:  python3-breathe
 #BuildRequires:  python3dist(sphinx) >= 4.1.2
 BuildRequires:  python3-Sphinx >= 4.1.2
-#BuildRequires:  python3dist(sphinx-rtd-theme)
-BuildRequires:  python3-sphinx_rtd_theme
 # requests requires ca-certs to work properly
 BuildRequires:  ca-certificates
 BuildRequires:  ca-certificates-mozilla
+%endif
+
+%if %{with html}
+#BuildRequires:  python3dist(sphinx-autoapi)
+BuildRequires:  python3-sphinx-autoapi
+#BuildRequires:  python3dist(sphinx-rtd-theme)
+BuildRequires:  python3-sphinx_rtd_theme
 %endif
 
 %if %{with sanitizers}
@@ -231,7 +246,7 @@ BuildRequires:  pkgconfig(smartcols)
 # required for config-manager
 BuildRequires:  libcurl-devel >= %{libcurl_version}
 %if %{with plugin_manifest}
-BuildRequires:  pkgconfig(libpkgmanifest)
+BuildRequires:  pkgconfig(libpkgmanifest) >= %{libpkgmanifest_version}
 %endif
 %endif
 
@@ -239,13 +254,6 @@ BuildRequires:  pkgconfig(libpkgmanifest)
 # required for dnf5daemon-server
 BuildRequires:  pkgconfig(sdbus-c++) >= 0.9.0
 BuildRequires:  systemd-rpm-macros
-%if %{with dnf5daemon_tests}
-BuildRequires:  dbus-1-daemon
-BuildRequires:  polkit
-BuildRequires:  python3-devel
-#BuildRequires:  python3dist(dbus-python)
-BuildRequires:  python3-dbus-python
-%endif
 %endif
 
 # ========== language bindings section ==========
@@ -261,6 +269,7 @@ BuildRequires:  perl
 BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Test::Exception)
 BuildRequires:  perl(Test::More)
+BuildRequires:  perl(lib)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 %endif
@@ -283,7 +292,7 @@ BuildRequires:  python3-devel
 %description
 DNF5 is a command-line package manager that automates the process of installing,
 upgrading, configuring, and removing computer programs in a consistent manner.
-It supports RPM packages, modulemd modules, and comps groups & environments.
+It supports RPM packages%{?with_modulemd:, modulemd modules,} and comps groups & environments.
 
 %post
 %systemd_post dnf5-makecache.timer
@@ -335,6 +344,12 @@ It supports RPM packages, modulemd modules, and comps groups & environments.
 %if %{with as_dnf}
 %{_mandir}/man8/dnf.8.*
 %endif
+%if %{with as_microdnf}
+%{_mandir}/man8/microdnf.8.*
+%endif
+%if %{with as_yum}
+%{_mandir}/man8/yum.8.*
+%endif
 %{_mandir}/man8/dnf5.8.*
 %{_mandir}/man8/dnf*-advisory.8.*
 %{_mandir}/man8/dnf*-autoremove.8.*
@@ -354,7 +369,9 @@ It supports RPM packages, modulemd modules, and comps groups & environments.
 %{_mandir}/man8/dnf*-list.8.*
 %{_mandir}/man8/dnf*-makecache.8.*
 %{_mandir}/man8/dnf*-mark.8.*
+%if %{with modulemd}
 %{_mandir}/man8/dnf*-module.8.*
+%endif
 %{_mandir}/man8/dnf*-offline.8.*
 %{_mandir}/man8/dnf*-provides.8.*
 %{_mandir}/man8/dnf*-reinstall.8.*
@@ -363,6 +380,7 @@ It supports RPM packages, modulemd modules, and comps groups & environments.
 %{_mandir}/man8/dnf*-repo.8.*
 %{_mandir}/man8/dnf*-repoquery.8.*
 %{_mandir}/man8/dnf*-search.8.*
+%{_mandir}/man8/dnf*-status.8.*
 %{_mandir}/man8/dnf*-swap.8.*
 %{_mandir}/man8/dnf*-system-upgrade.8.*
 %{_mandir}/man8/dnf*-upgrade.8.*
@@ -374,7 +392,9 @@ It supports RPM packages, modulemd modules, and comps groups & environments.
 %{_mandir}/man7/dnf*-filtering.7.*
 %{_mandir}/man7/dnf*-forcearch.7.*
 %{_mandir}/man7/dnf*-installroot.7.*
+%if %{with modulemd}
 %{_mandir}/man7/dnf*-modularity.7.*
+%endif
 %{_mandir}/man7/dnf*-specs.7.*
 %{_mandir}/man7/dnf*-system-state.7.*
 %{_mandir}/man5/dnf*.conf.5.*
@@ -390,14 +410,20 @@ It supports RPM packages, modulemd modules, and comps groups & environments.
 # ========== libdnf5 ==========
 %package -n %{libname}
 Summary:        Package management library
-License:        LGPL-2.1-or-later
+License:        LGPL-2.1-or-later AND LGPL-2.0-or-later
+%if %{with modulemd}
 Requires:       libmodulemd2%{?_isa} >= %{libmodulemd_version}
+%endif
 Requires:       librepo0%{?_isa} >= %{librepo_version}
 Requires:       libsolv1%{?_isa} >= %{libsolv_version}
 Requires:       libsqlite3-0%{?_isa} >= %{sqlite_version}
+Recommends:     (libdnf5-plugin-systemd-inhibit if systemd)
 %if %{with as_dnf}
 # So OBS can detect this
 Provides:       %{_sysconfdir}/dnf/dnf.conf
+%endif
+%if %{with dnf5_obsoletes_dnf}
+Conflicts:      dnf-data < 4.23
 %endif
 
 %description -n %{libname}
@@ -407,6 +433,7 @@ Package management library.
 
 %files -n %{libname} -f libdnf5.lang
 %dir %{_libdir}/libdnf5
+%dir %{_libdir}/libdnf5/plugins
 %{_libdir}/libdnf5.so.%{libsoversion}
 %license lgpl-2.1.txt
 %ghost %attr(0755, root, root) %dir %{_var}/cache/libdnf5
@@ -419,7 +446,9 @@ Package management library.
 %attr(0755, root, root) %ghost %dir %{_prefix}/lib/sysimage/libdnf5/comps_groups/groups
 %verify(not md5 size mtime) %attr(0644, root, root) %ghost %{_prefix}/lib/sysimage/libdnf5/environments.toml
 %verify(not md5 size mtime) %attr(0644, root, root) %ghost %{_prefix}/lib/sysimage/libdnf5/groups.toml
+%if %{with modulemd}
 %verify(not md5 size mtime) %attr(0644, root, root) %ghost %{_prefix}/lib/sysimage/libdnf5/modules.toml
+%endif
 %verify(not md5 size mtime) %attr(0644, root, root) %ghost %{_prefix}/lib/sysimage/libdnf5/nevras.toml
 %attr(0755, root, root) %ghost %dir %{_prefix}/lib/sysimage/libdnf5/offline
 %verify(not md5 size mtime) %attr(0644, root, root) %ghost %{_prefix}/lib/sysimage/libdnf5/offline/offline-transaction-state.toml
@@ -436,13 +465,15 @@ Package management library.
 %dir %{_datadir}/dnf5/repos.override.d
 %dir %{_sysconfdir}/dnf/repos.override.d
 %dir %{_sysconfdir}/dnf/libdnf5-plugins
-%dir %{_libdir}/libdnf5/plugins
 %dir %{_datadir}/dnf5/repos.d
 %dir %{_datadir}/dnf5/vars.d
 %dir %{_datadir}/dnf5/vendors.d
+%{_datadir}/dnf5/vendors.d/allow-cmdline.conf
 %dir %{_datadir}/dnf5/libdnf.plugins.conf.d
 %dir %{_sysconfdir}/dnf/vendors.d
-
+%dir %{_sysconfdir}/dnf/suggest-reboot.d
+%dir %{_datadir}/dnf5/suggest-reboot.d
+%dir %{_libdir}/libdnf5
 
 # ========== libdnf5-cli ==========
 
@@ -467,7 +498,7 @@ Library for working with a terminal in a command-line package manager.
 
 %package -n dnf5-devel
 Summary:        Development files for dnf5
-License:        LGPL-2.1-or-later
+License:        LGPL-2.1-or-later AND LGPL-2.0-or-later
 Requires:       %{devcliname}%{?_isa} = %{version}-%{release}
 Requires:       %{devname}%{?_isa} = %{version}-%{release}
 Requires:       dnf5%{?_isa} = %{version}-%{release}
@@ -484,7 +515,7 @@ Develpment files for dnf5.
 
 %package -n %{devname}
 Summary:        Development files for libdnf
-License:        LGPL-2.1-or-later
+License:        LGPL-2.1-or-later AND LGPL-2.0-or-later
 Requires:       %{libname}%{?_isa} = %{version}-%{release}
 Requires:       libsolv-devel%{?_isa} >= %{libsolv_version}
 # Do not conflict with libdnf-devel yet, packagekit needs both devel packages for now.
@@ -695,7 +726,7 @@ Libdnf plugin that allows loading Python plugins.
 
 %files -n python3-libdnf5-python-plugins-loader
 %{_libdir}/libdnf5/plugins/python_plugins_loader.*
-%config %{_sysconfdir}/dnf/libdnf5-plugins/python_plugins_loader.conf
+%config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/python_plugins_loader.conf
 %dir %{_sysconfdir}/dnf/libdnf5-plugins/python_plugins_loader.d
 %dir %{python3_sitelib}/libdnf_plugins/
 %doc %{python3_sitelib}/libdnf_plugins/README
@@ -716,10 +747,29 @@ a repository on the local filesystem and generates repo metadata.
 
 %files -n libdnf5-plugin-local
 %{_libdir}/libdnf5/plugins/local.*
-%config %{_sysconfdir}/dnf/libdnf5-plugins/local.conf
+%config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/local.conf
 %if %{with man}
 %{_mandir}/man8/libdnf5-local.8.*
 %endif
+%endif
+
+# ========== libdnf5-plugin-systemd-inhibit ==========
+
+%if %{with plugin_systemd_inhibit}
+%package -n libdnf5-plugin-systemd-inhibit
+Summary:        Libdnf5 plugin that prevents system shutdown during a package transaction
+License:        LGPL-2.1-or-later
+Requires:       %{libname}%{?_isa} = %{version}-%{release}
+BuildRequires:  pkgconfig(sdbus-c++) >= 0.8.1
+
+%description -n libdnf5-plugin-systemd-inhibit
+Libdnf5 plugin that acquires a systemd inhibitor lock during a package
+transaction to prevent system shutdown or reboot while packages are being
+installed, removed, or updated.
+
+%files -n libdnf5-plugin-systemd-inhibit
+%{_libdir}/libdnf5/plugins/systemd-inhibit.*
+%config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/00-systemd-inhibit.conf
 %endif
 
 # ========== dnf5daemon-client ==========
@@ -751,7 +801,9 @@ License:        GPL-2.0-or-later
 Requires:       %{libcliname}%{?_isa} = %{version}-%{release}
 Requires:       %{libname}%{?_isa} = %{version}-%{release}
 Requires:       dbus-1-common
+%if ! %{with dnf5_obsoletes_dnf}
 Requires:       dnf-data
+%endif
 Requires:       polkit
 
 %description -n dnf5daemon-server
@@ -799,6 +851,7 @@ Provides:       dnf5-command(builddep)
 Provides:       dnf5-command(changelog)
 Provides:       dnf5-command(config-manager)
 Provides:       dnf5-command(copr)
+Provides:       dnf5-command(deptree)
 Provides:       dnf5-command(needs-restarting)
 Provides:       dnf5-command(repoclosure)
 Provides:       dnf5-command(reposync)
@@ -806,14 +859,15 @@ Provides:       dnf5-command(repomanage)
 
 %description -n dnf5-plugins
 Core DNF5 plugins that enhance dnf5 with builddep, changelog, config-manager,
-copr, needs-restarting, repoclosure, repomanage, and reposync commands.
+copr, deptree, needs-restarting, repoclosure, repomanage, and reposync commands.
 
 
-%files -n dnf5-plugins -f dnf5-plugin-builddep.lang -f dnf5-plugin-changelog.lang -f dnf5-plugin-config-manager.lang -f dnf5-plugin-copr.lang -f dnf5-plugin-needs-restarting.lang -f dnf5-plugin-repoclosure.lang -f dnf5-plugin-reposync.lang
+%files -n dnf5-plugins -f dnf5-plugin-builddep.lang -f dnf5-plugin-changelog.lang -f dnf5-plugin-config-manager.lang -f dnf5-plugin-copr.lang -f dnf5-plugin-deptree.lang -f dnf5-plugin-needs-restarting.lang -f dnf5-plugin-repoclosure.lang -f dnf5-plugin-reposync.lang
 %{_libdir}/dnf5/plugins/builddep_cmd_plugin.so
 %{_libdir}/dnf5/plugins/changelog_cmd_plugin.so
 %{_libdir}/dnf5/plugins/config-manager_cmd_plugin.so
 %{_libdir}/dnf5/plugins/copr_cmd_plugin.so
+%{_libdir}/dnf5/plugins/deptree_cmd_plugin.so
 %{_libdir}/dnf5/plugins/needs_restarting_cmd_plugin.so
 %{_libdir}/dnf5/plugins/repoclosure_cmd_plugin.so
 %{_libdir}/dnf5/plugins/reposync_cmd_plugin.so
@@ -822,6 +876,7 @@ copr, needs-restarting, repoclosure, repomanage, and reposync commands.
 %{_mandir}/man8/dnf*-changelog.8.*
 %{_mandir}/man8/dnf*-config-manager.8.*
 %{_mandir}/man8/dnf*-copr.8.*
+%{_mandir}/man8/dnf*-deptree.8.*
 %{_mandir}/man8/dnf*-needs-restarting.8.*
 %{_mandir}/man8/dnf*-repoclosure.8.*
 %{_mandir}/man8/dnf*-reposync.8.*
@@ -833,7 +888,7 @@ copr, needs-restarting, repoclosure, repomanage, and reposync commands.
 
 %package plugin-automatic
 Summary:        Package manager - automated upgrades
-License:        LGPL-2.1-or-later
+License:        LGPL-2.1-or-later AND LGPL-2.0-or-later
 Requires:       dnf5%{?_isa} = %{version}-%{release}
 Requires:       libcurl4%{?_isa} >= %{libcurl_version}
 Provides:       dnf5-command(automatic)
@@ -852,6 +907,9 @@ automatically and regularly from systemd timers, cron jobs or similar.
 %ghost %{_sysconfdir}/motd.d/dnf5-automatic
 %{_libdir}/dnf5/plugins/automatic_cmd_plugin.so
 %{_datadir}/dnf5/dnf5-plugins/automatic.conf
+%dir %{_datadir}/dnf5/dnf5-plugins/automatic.conf.d
+%{_datadir}/dbus-1/system.d/org.rpm.dnf.v0.Automatic.conf
+%dir %{_sysconfdir}/dnf/automatic.conf.d
 %ghost %config(noreplace) %{_sysconfdir}/dnf/automatic.conf
 %ghost %config(noreplace) %{_sysconfdir}/dnf/dnf5-plugins/automatic.conf
 %{_mandir}/man8/dnf*-automatic.8.*
@@ -872,6 +930,7 @@ License:        LGPL-2.1-or-later
 Requires:       dnf5%{?_isa} = %{version}-%{release}
 Requires:       %{libname}%{?_isa} = %{version}-%{release}
 Requires:       %{libcliname}%{?_isa} = %{version}-%{release}
+Requires:       libpkgmanifest0%{?_isa} >= %{libpkgmanifest_version}
 Provides:       dnf5-command(manifest)
 
 %description plugin-manifest
@@ -890,21 +949,24 @@ DNF5 plugin for working with RPM package manifest files.
 %prep
 %autosetup -S git_am -n dnf5-%{version}
 
-%build
-%cmake \
+%conf
+%cmake --compile-no-warning-as-error \
     -DPERL_INSTALLDIRS=vendor \
     \
     -DENABLE_SOLV_FOCUSNEW=ON \
     -DWITH_SYSTEMD=ON \
+    -DSYSTEMD_DIR=%{_unitdir} \
+    -DTMPFILES_DIR=%{_tmpfilesdir} \
     -DWITH_DNF5DAEMON_CLIENT=%{?with_dnf5daemon_client:ON}%{!?with_dnf5daemon_client:OFF} \
     -DWITH_DNF5DAEMON_SERVER=%{?with_dnf5daemon_server:ON}%{!?with_dnf5daemon_server:OFF} \
     -DWITH_LIBDNF5_CLI=%{?with_libdnf_cli:ON}%{!?with_libdnf_cli:OFF} \
     -DWITH_DNF5=%{?with_dnf5:ON}%{!?with_dnf5:OFF} \
-    -DWITH_DNF5_OBSOLETES_DNF=OFF \
+    -DWITH_DNF5_OBSOLETES_DNF=%{?with_dnf5_obsoletes_dnf:ON}%{!?with_dnf5_obsoletes_dnf:OFF} \
     -DWITH_PLUGIN_ACTIONS=%{?with_plugin_actions:ON}%{!?with_plugin_actions:OFF} \
     -DWITH_PLUGIN_APPSTREAM=%{?with_plugin_appstream:ON}%{!?with_plugin_appstream:OFF} \
     -DWITH_PLUGIN_EXPIRED_PGP_KEYS=%{?with_plugin_expired_pgp_keys:ON}%{!?with_plugin_expired_pgp_keys:OFF} \
     -DWITH_PLUGIN_MANIFEST=%{?with_plugin_manifest:ON}%{!?with_plugin_manifest:OFF} \
+    -DWITH_PLUGIN_SYSTEMD_INHIBIT=%{?with_plugin_systemd_inhibit:ON}%{!?with_plugin_systemd_inhibit:OFF} \
     -DWITH_PYTHON_PLUGINS_LOADER=%{?with_python_plugins_loader:ON}%{!?with_python_plugins_loader:OFF} \
     \
     -DWITH_ACL=ON \
@@ -922,11 +984,12 @@ DNF5 plugin for working with RPM package manifest files.
     \
     -DWITH_SANITIZERS=%{?with_sanitizers:ON}%{!?with_sanitizers:OFF} \
     -DWITH_TESTS=%{?with_tests:ON}%{!?with_tests:OFF} \
-    -DWITH_PERFORMANCE_TESTS=%{?with_performance_tests:ON}%{!?with_performance_tests:OFF} \
-    -DWITH_DNF5DAEMON_TESTS=%{?with_dnf5daemon_tests:ON}%{!?with_dnf5daemon_tests:OFF}
-%cmake_build -O
+    -DWITH_PERFORMANCE_TESTS=%{?with_performance_tests:ON}%{!?with_performance_tests:OFF}
+
+%build
+%cmake_build -O -C %{__builddir}
 %if %{with man}
-    %cmake_build doc-man
+    %cmake_build doc-man -C %{__builddir}
 %endif
 
 %check
@@ -940,7 +1003,7 @@ DNF5 plugin for working with RPM package manifest files.
 # own dirs and files that dnf5 creates on runtime
 mkdir -p %{buildroot}%{_prefix}/lib/sysimage/libdnf5
 for file in \
-    environments.toml groups.toml modules.toml nevras.toml packages.toml \
+    environments.toml groups.toml %{?with_modulemd:modules.toml} nevras.toml packages.toml \
     system.toml \
     transaction_history.sqlite transaction_history.sqlite-shm \
     transaction_history.sqlite-wal
@@ -965,6 +1028,7 @@ popd
 %find_lang dnf5-plugin-changelog
 %find_lang dnf5-plugin-config-manager
 %find_lang dnf5-plugin-copr
+%find_lang dnf5-plugin-deptree
 %find_lang dnf5-plugin-needs-restarting
 %find_lang dnf5-plugin-repoclosure
 %find_lang dnf5-plugin-reposync
@@ -977,6 +1041,9 @@ popd
 
 %if %{with as_microdnf}
 ln -sr %{buildroot}%{_bindir}/dnf5 %{buildroot}%{_bindir}/microdnf
+%if %{with man}
+ln -sr %{buildroot}%{_mandir}/man8/dnf5.8 %{buildroot}%{_mandir}/man8/microdnf.8
+%endif
 %endif
 %if %{with as_dnf}
 ln -sr %{buildroot}%{_bindir}/dnf5 %{buildroot}%{_bindir}/dnf
@@ -988,6 +1055,7 @@ for file in %{buildroot}%{_mandir}/man[578]/dnf5[-.]*; do
 done
 ln -sr %{buildroot}%{_unitdir}/dnf5-makecache.service %{buildroot}%{_unitdir}/dnf-makecache.service
 ln -sr %{buildroot}%{_unitdir}/dnf5-makecache.timer %{buildroot}%{_unitdir}/dnf-makecache.timer
+
 %else
 # Let's not replace what dnf-data offers just yet..
 rm %{buildroot}%{_sysconfdir}/dnf/dnf.conf
@@ -996,12 +1064,21 @@ rm %{buildroot}%{_bindir}/dnf-automatic
 
 %if %{with as_yum}
 ln -sr %{buildroot}%{_bindir}/dnf5 %{buildroot}%{_bindir}/yum
+%if %{with man}
+ln -sr %{buildroot}%{_mandir}/man8/dnf5.8 %{buildroot}%{_mandir}/man8/yum.8
+%endif
 %endif
 
 # Install DNF 5 configuration defaults
 install -Dm0644 %{S:10} -t %{buildroot}%{_datadir}/dnf5/libdnf.conf.d/
+install -Dm0644 %{S:11} -t %{buildroot}%{_datadir}/dnf5/vendors.d/
+
 
 # Do not deliver polkit rule allowing privileged actions for wheel (bsc#1245451)
 rm -rf %{buildroot}%{_datadir}/polkit-1/rules.d
+
+# Do not install libdnf5 tmpfiles.d file, since we move the lockfile to /usr
+rm %{buildroot}%{_tmpfilesdir}/libdnf5.conf
+
 
 %changelog
