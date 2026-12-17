@@ -1,0 +1,29 @@
+Description: Use the system {fmt} when BLOCKATTACK_USE_EMBEDDED_FMT=OFF.
+ Upstream only links the bare "fmt" target that the embedded copy creates and
+ never calls find_package(fmt), so turning off the bundled library results in
+ "-lfmt" being passed to the linker with no include directories or target
+ properties. Link fmt::fmt from the system instead.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -93,7 +93,11 @@
+ if (BLOCKATTACK_USE_EMBEDDED_FMT)
+ 	message("Using embedded {fmt}")
+ 	add_subdirectory("source/misc/embedded_libs/fmt-11.0.2" EXCLUDE_FROM_ALL)
++	set(BLOCKATTACK_FMT_TARGET fmt)
+ 	message("Done processing {fmt}")
++else()
++	find_package(fmt REQUIRED)
++	set(BLOCKATTACK_FMT_TARGET fmt::fmt)
+ endif()
+ 
+ if (BLOCKATTACK_USE_EMBEDDED_PLATFORM_FOLDERS)
+@@ -117,7 +121,7 @@
+ target_include_directories(blockattack PRIVATE ${Intl_INCLUDE_DIRS})
+ 
+ target_link_libraries(blockattack PRIVATE ${SDL2_LIBRARIES})
+-target_link_libraries(blockattack PRIVATE fmt)
++target_link_libraries(blockattack PRIVATE ${BLOCKATTACK_FMT_TARGET})
+ target_link_libraries(blockattack PRIVATE platform_folders)
+ target_link_libraries(blockattack PRIVATE physfs)
+ if (MACOSX)

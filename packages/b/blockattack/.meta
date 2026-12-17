@@ -1,0 +1,22 @@
+<package name="blockattack" project="openSUSE:Factory">
+  <title>Puzzle game inspired by Tetris</title>
+  <description>Block Attack is a puzzle/blockfall game inspired by Nintendo's Tetris Attack
+for the Super Nintendo. The game is pretty action packed for a puzzle game :-)
+
+Features:
+ * Based on the classic &quot;Tetris Attack&quot; for the SNES
+ * 5 single player modes: Endless, Time Trial, Puzzle Mode, Stage Clear and
+ Vs. Mode
+ * 2 two player options: Time Trial and Vs. Mode
+ * Puzzle mode has 20+ puzzles
+ * Players can use a custom key setup
+ * Handicap in multiplayer
+ * Highscores are saved
+ * Joypad support
+ * Music and sound effects
+ * Animations
+ * Select puzzle file from a list in the game
+
+</description>
+  <url>https://blockattack.net/</url>
+</package>
