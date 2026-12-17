@@ -450,4 +450,14 @@
 - Initial package of 0.6.2 for openSUSE</comment>
     <requestid>1372150</requestid>
   </revision>
+  <revision rev="57" vrev="3">
+    <srcmd5>f64411196c89abe54e1e6d0c16d87e4b</srcmd5>
+    <version>1.10.8</version>
+    <time>1797536964</time>
+    <user>dimstar_suse</user>
+    <comment>- CVE-2026-120194: Fix JSONPath slice parsing and handling of
+  negative steps (bsc#1289178)
+  * fix-CVE-2026-120194.patch</comment>
+    <requestid>1406450</requestid>
+  </revision>
 </revisionlist>

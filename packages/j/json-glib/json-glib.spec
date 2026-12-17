@@ -28,6 +28,9 @@ URL:            http://live.gnome.org/JsonGlib
 Source0:        https://download.gnome.org/sources/json-glib/1.10/%{name}-%{version}.tar.xz
 Source99:       baselibs.conf
 
+# PATCH-FIX-UPSTREAM fix-CVE-2026-120194.patch bsc#1289178 xwang@suse.com -- Fix JSONPath slice parsing and handling of negative steps
+Patch0:         fix-CVE-2026-120194.patch
+
 BuildRequires:  docbook-xsl-stylesheets
 BuildRequires:  docutils
 BuildRequires:  glib2-devel >= 2.54
@@ -93,7 +96,7 @@ json-glib library.
 %lang_package
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 %meson \
