@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec 16 22:03:42 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.106.7
+  - Log streaming integration with Google SecOps
+    Tailscale network flow logs and configuration audit logs can be
+    streamed to Google Security Operations (SecOps).
+
+-------------------------------------------------------------------
+Tue Dec 15 13:44:32 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.106.6
+  - An issue causing MagicSock to report an error on IPv4-only
+    networks is resolved.
+
+-------------------------------------------------------------------
 Fri Dec 11 23:37:35 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 1.106.5

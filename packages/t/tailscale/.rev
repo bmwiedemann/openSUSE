@@ -783,4 +783,19 @@
     without enforcing Tailnet Lock signing checks is resolved. (forwarded request 1405304 from darix)</comment>
     <requestid>1405789</requestid>
   </revision>
+  <revision rev="66" vrev="1">
+    <srcmd5>991ba56fb9d30d5aaea81b8ac43ef0fa</srcmd5>
+    <version>1.106.7</version>
+    <time>1797537047</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.106.7
+  - Log streaming integration with Google SecOps
+    Tailscale network flow logs and configuration audit logs can be
+    streamed to Google Security Operations (SecOps).
+
+- Update to version 1.106.6
+  - An issue causing MagicSock to report an error on IPv4-only
+    networks is resolved. (forwarded request 1406628 from darix)</comment>
+    <requestid>1406631</requestid>
+  </revision>
 </revisionlist>
