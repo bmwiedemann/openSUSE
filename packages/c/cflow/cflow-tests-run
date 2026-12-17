@@ -1,0 +1,75 @@
+#! /bin/sh
+# Run the upstream GNU cflow autotest suite against the installed cflow.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir=@BINDIR@
+
+LC_ALL=C
+export LC_ALL
+
+workdir=$(mktemp -d "${TMPDIR:-/var/tmp}/cflow-tests.XXXXXX") || {
+    echo "cannot create a temporary directory" >&2
+    exit 1
+}
+trap 'rm -rf "$workdir"' EXIT HUP INT TERM
+
+cp -p "$here/testsuite" "$workdir/testsuite" || exit 1
+chmod 0755 "$workdir/testsuite" || exit 1
+
+cat > "$workdir/atlocal" <<'EOF'
+CFLOW_OPTIONS=-q
+export CFLOW_OPTIONS
+CFLOWRC=
+export CFLOWRC
+EOF
+
+cd "$workdir" || exit 1
+
+expected=46
+listed=$(./testsuite --list 2>/dev/null | grep -cE '^[[:space:]]*[0-9]+: ')
+
+if ./testsuite AUTOTEST_PATH="$bindir" >"$workdir/run.log" 2>&1; then
+    rc=0
+else
+    rc=$?
+fi
+
+log="$workdir/testsuite.log"
+pass=0
+fail=0
+skip=0
+if [ -r "$log" ]; then
+    pass=$(sed -n 's/.*\.at:[0-9][0-9]*): ok.*/x/p' "$log" | wc -l)
+    fail=$(sed -n 's/.*\.at:[0-9][0-9]*): \(FAILED\|UNEXPECTED PASS\)/x/p' "$log" | wc -l)
+    skip=$(sed -n 's/.*\.at:[0-9][0-9]*): skipped.*/x/p' "$log" | wc -l)
+fi
+
+if [ "$listed" -ne "$expected" ]; then
+    echo "testsuite lists $listed groups, expected $expected" >&2
+    fail=$((fail + 1))
+fi
+
+total=$((pass + fail + skip))
+if [ "$total" -ne "$expected" ]; then
+    echo "ran $total tests, expected $expected" >&2
+    fail=$((fail + 1))
+fi
+
+if [ "$rc" -ne 0 ] && [ "$fail" -eq 0 ]; then
+    echo "testsuite exited $rc without a counted failure" >&2
+    fail=1
+fi
+
+if [ "$fail" -gt 0 ]; then
+    sed -n '/\.at:[0-9][0-9]*): \(FAILED\|UNEXPECTED PASS\)/p' "$log" |
+        while IFS= read -r line; do
+            echo "FAIL $line"
+        done
+    echo "---- detailed test log ----"
+    sed -n '/^## Detailed failed tests/,$p' "$log" | sed 's/^/    /'
+fi
+
+printf 'SUMMARY: pass=%d fail=%d skip=%d\n' "$pass" "$fail" "$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
