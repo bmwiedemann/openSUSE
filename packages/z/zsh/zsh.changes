@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 16 11:55:21 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Add zsh-pcre2-10.50-ncurses-newline.patch to build against
+  pcre2 10.50: its named function parameters clash with the
+  "newline" macro from <term.h>
+
+-------------------------------------------------------------------
 Tue Mar 18 21:16:48 UTC 2025 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - build with pcre2 (boo#1201811) - zsh-5.9-pcre2.patch

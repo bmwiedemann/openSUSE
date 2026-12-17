@@ -1,7 +1,7 @@
 #
 # spec file for package zsh
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -47,6 +47,8 @@ Patch5:         zsh-ab4d62eb975a4c4c51dd35822665050e2ddc6918.patch
 Patch6:         zsh-4c89849c98172c951a9def3690e8647dae76308f.patch
 Patch7:         zsh-ac1fd06d7ce073c86f00d50fd74464bcb5194e97.patch
 Patch8:         zsh-5.9-pcre2.patch
+# PATCH-FIX-OPENSUSE zsh-pcre2-10.50-ncurses-newline.patch -- PCRE2 10.50 uses named parameters; "newline" clashes with the <term.h> macro
+Patch9:         zsh-pcre2-10.50-ncurses-newline.patch
 BuildRequires:  autoconf
 BuildRequires:  groff
 BuildRequires:  libcap-devel
@@ -125,6 +127,7 @@ Use zsh as /bin/sh implementation.
 %patch -P 6 -p1
 %patch -P 7 -p1
 %patch -P 8 -p1
+%patch -P 9 -p1
 
 # Remove executable bit
 chmod 0644 Etc/changelog2html.pl
