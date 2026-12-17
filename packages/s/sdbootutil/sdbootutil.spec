@@ -16,8 +16,6 @@
 #
 
 
-%global rustflags '-Clink-arg=-Wl,-z,relro,-z,now'
-
 # Body shared by the file triggers below.  `sdbootutil update` is the
 # one command that reconciles the ESP with the system: the bootloader,
 # the shim and the extra entries that other packages drop in
@@ -55,39 +53,53 @@ fi									\
 %{nil}
 
 Name:           sdbootutil
-Version:        1+git20261111.77a75dc
+Version:        1+git20261217.d56183a
 Release:        0
 Summary:        Bootctl wrapper for BLS boot loaders
 License:        MIT
 URL:            https://github.com/openSUSE/sdbootutil
 Source:         %{name}-%{version}.tar
-Source1:        vendor.tar.zst
-Source2:        config.toml
-BuildRequires:  cargo
-BuildRequires:  cargo-packaging
-BuildRequires:  libopenssl-devel
+BuildRequires:  rubygem(asciidoctor)
 BuildRequires:  systemd-rpm-macros
+# For tests/unit
+BuildRequires:  binutils
+BuildRequires:  cpio
+BuildRequires:  cryptsetup
+BuildRequires:  jq
+BuildRequires:  keyutils
+BuildRequires:  libtss2-tcti-device0
+BuildRequires:  openssl
+BuildRequires:  systemd
+BuildRequires:  systemd-boot
+BuildRequires:  tpm2.0-tools
+BuildRequires:  udev
 Requires:       %{name}-dracut-measure-pcr
+Requires:       (%{name}-snapper if (snapper and btrfsprogs))
+Requires:       (%{name}-tukit if read-only-root-fs)
+# objcopy and objdump, to build, read and sign the UKIs and addons
+Requires:       binutils
+Requires:       cpio
 # 2.4.0 for --disable-external-tokens, used to validate a password
 Requires:       cryptsetup >= 2.4.0
+Requires:       diffutils
+Requires:       dracut
 Requires:       dracut-pcr-signature
 Requires:       e2fsprogs
 Requires:       efibootmgr
 Requires:       jq
 Requires:       keyutils
-Requires:       openssl
+Requires:       libtss2-tcti-device0
 Requires:       qrencode
 Requires:       sed
-Requires:       (%{name}-snapper if (snapper and btrfsprogs))
-Requires:       (%{name}-tukit if read-only-root-fs)
 Requires:       tpm2.0-tools
-Requires:       libtss2-tcti-device0
 # For bootctl and systemd-pcrlock
 Requires:       udev
+Requires:       util-linux-systemd
 Supplements:    ((grub2-x86_64-efi-bls and shim) unless (grub2-x86_64-efi or grub2-arm64-efi or grub2-riscv64-efi))
 Supplements:    ((systemd-boot and shim) unless (grub2-x86_64-efi or grub2-arm64-efi or grub2-riscv64-efi))
-# Because uhmac it is not a noarch package
-# BuildArch:      noarch
+# Removes the dropped kernel-install plugin from installed systems
+Obsoletes:      %{name}-kernel-install < %{version}-%{release}
+BuildArch:      noarch
 ExclusiveArch:  aarch64 %{arm} riscv64 x86_64
 %{?systemd_requires}
 
@@ -115,17 +127,6 @@ BuildArch:      noarch
 %description tukit
 Plugin scripts for tukit to handle BLS config files
 
-%package kernel-install
-Summary:        Hook script for kernel-install
-Requires:       %{name} = %{version}
-# While kernel-install is in udev
-Requires:       udev
-BuildArch:      noarch
-
-%description kernel-install
-Plugin script for kernel-install. Note: installation of this
-package may disable other plugin scripts that are incompatible.
-
 %package enroll
 Summary:        Full disk encryption enrollment
 Requires:       %{name} = %{version}
@@ -146,6 +147,19 @@ JEOS module for full disk encryption enrollment. The module
 present the different options and delegate into sdbootutil-enroll
 service the effective enrollment.
 
+%package jeos-firstboot-uki
+Summary:        JEOS module for the kind of boot entry and the key of the UKIs
+Requires:       %{name} = %{version}
+Requires:       jeos-firstboot
+Requires:       mokutil
+BuildArch:      noarch
+
+%description jeos-firstboot-uki
+JEOS module that chooses between the kernel and the initrd, the UKIs
+of the kernel packages and the UKIs built on the machine.  With Secure
+Boot it enrolls in MOK the key that signs them, explains the reboots,
+and shows what to do in MokManager.
+
 %package bash-completion
 Summary:        Bash completions for sdbootutil
 Requires:       %{name} = %{version}
@@ -164,62 +178,61 @@ Summary:        Dracut module to measure PCR 15
 BuildRequires:  pkgconfig
 BuildRequires:  rpm-config-SUSE
 BuildRequires:  pkgconfig(dracut)
+Requires:       dracut
 BuildArch:      noarch
 
 %description dracut-measure-pcr
 Dracut module from sdbootutil to measure PCR 15 in non-UKIs systems
 
 %prep
-%autosetup -a1 -p1
-mv vendor uhmac
-cd uhmac
-mkdir .cargo
-install -D -m 644 %{SOURCE2} .cargo/config.toml
+%autosetup -p1
 
 %build
-cd uhmac
-%{cargo_build}
+asciidoctor -b manpage -a version=%{version} sdbootutil_man.adoc -o sdbootutil.8
 
 %install
 install -D -m 755 %{name} %{buildroot}%{_bindir}/%{name}
+install -D -m 644 %{name}.8 %{buildroot}%{_mandir}/man8/%{name}.8
 sed -i 's/^version=git$/version="%{version}"/' %{buildroot}%{_bindir}/%{name}
 grep -q '^version="%{version}"$' %{buildroot}%{_bindir}/%{name}
-
-# Install uhmac binary
-pushd uhmac
-%{cargo_install}
-install -D -m 755 %{buildroot}%{_bindir}/uhmac %{buildroot}%{_libexecdir}/%{name}/uhmac
-rm %{buildroot}%{_bindir}/uhmac
-popd
 
 # Update prediction service
 install -D -m 644 %{name}-update-predictions.service \
 	%{buildroot}%{_unitdir}/%{name}-update-predictions.service
+install -D -m 644 %{name}-sync-mok.service \
+	%{buildroot}%{_unitdir}/%{name}-sync-mok.service
+install -D -m 755 sdbootutil-pcrlock-generator.sh %{buildroot}%{_systemdgeneratordir}/sdbootutil-pcrlock-generator
+
+# fwupd unlocks the firmware measurements through systemd-pcrlock
+install -D -m 644 pcrlock-socket-override.conf \
+	%{buildroot}%{_unitdir}/systemd-pcrlock.socket.d/sdbootutil-override.conf
+install -D -m 644 pcrlock-service-override.conf \
+	%{buildroot}%{_unitdir}/systemd-pcrlock@.service.d/sdbootutil-override.conf
 
 # Enrollment service
 install -m 755 %{name}-enroll %{buildroot}%{_bindir}/%{name}-enroll
-install -D -m 644 %{name}-enroll.service %{buildroot}/%{_unitdir}/%{name}-enroll.service
+install -D -m 644 %{name}-enroll.service %{buildroot}%{_unitdir}/%{name}-enroll.service
 
 # Jeos module
 install -D -m 644 jeos-firstboot-enroll-override.conf \
-	%{buildroot}%{_prefix}/lib/systemd/system/jeos-firstboot.service.d/jeos-firstboot-enroll-override.conf
+	%{buildroot}%{_unitdir}/jeos-firstboot.service.d/jeos-firstboot-enroll-override.conf
 install -D -m 644 jeos-firstboot-enroll %{buildroot}%{_datadir}/jeos-firstboot/modules/enroll
+install -D -m 644 jeos-firstboot-uki %{buildroot}%{_datadir}/jeos-firstboot/modules/uki
+install -D -m 644 jeos-firstboot-uki-override.conf \
+	%{buildroot}%{_unitdir}/jeos-firstboot.service.d/jeos-firstboot-uki-override.conf
 
 # Snapper
 install -D -m 755 10-%{name}.snapper %{buildroot}%{_prefix}/lib/snapper/plugins/10-%{name}.snapper
 install -D -m 644 snapper-override.conf \
-	%{buildroot}%{_prefix}/lib/systemd/system/snapperd.service.d/sdbootutil-override.conf
+	%{buildroot}%{_unitdir}/snapperd.service.d/sdbootutil-override.conf
 for service in backup boot cleanup timeline; do
 	install -D -m 644 snapper-override.conf \
-		%{buildroot}%{_prefix}/lib/systemd/system/snapper-"$service".service.d/sdbootutil-override.conf
+		%{buildroot}%{_unitdir}/snapper-"$service".service.d/sdbootutil-override.conf
 done
 
 # Tukit
 install -D -m 755 10-%{name}.tukit %{buildroot}%{_prefix}/lib/tukit/plugins/10-%{name}.tukit
 install -D -m 644 10-%{name}.tukit.conf %{buildroot}%{_prefix}%{_sysconfdir}/tukit.conf.d/10-%{name}.conf
-
-# kernel-install
-install -D -m 755 50-%{name}.install %{buildroot}%{_prefix}/lib/kernel/install.d/50-%{name}.install
 
 # Bash completions
 install -D -m 644 completions/bash_sdbootutil %{buildroot}%{_datadir}/bash-completion/completions/sdbootutil
@@ -227,13 +240,14 @@ install -D -m 644 completions/bash_sdbootutil %{buildroot}%{_datadir}/bash-compl
 # Dracut module
 install -D -m 755 module-setup.sh %{buildroot}%{_prefix}/lib/dracut/modules.d/50measure-pcr/module-setup.sh
 install -D -m 755 measure-pcr-generator.sh %{buildroot}%{_prefix}/lib/dracut/modules.d/50measure-pcr/measure-pcr-generator.sh
-install -D -m 755 measure-pcr-validator.sh %{buildroot}%{_prefix}/lib/dracut/modules.d/50measure-pcr/measure-pcr-validator.sh
-install -D -m 644 measure-pcr-validator.service %{buildroot}/%{_prefix}/lib/dracut/modules.d/50measure-pcr/measure-pcr-validator.service
-install -D -m 644 measure-pcr-pcrextend.conf %{buildroot}/%{_prefix}/lib/dracut/modules.d/50measure-pcr/measure-pcr-pcrextend.conf
+install -D -m 644 measure-pcr-boundary.service %{buildroot}%{_prefix}/lib/dracut/modules.d/50measure-pcr/measure-pcr-boundary.service
+install -D -m 644 measure-pcr-pcrextend.conf %{buildroot}%{_prefix}/lib/dracut/modules.d/50measure-pcr/measure-pcr-pcrextend.conf
+
+# kernel-install must not touch the entries of sdbootutil
+install -D -m 644 kernel-install.conf %{buildroot}%{_prefix}/lib/kernel/install.conf.d/50-%{name}.conf
 
 # tmpfiles
 install -Dpm 0644 %{name}.conf %{buildroot}%{_tmpfilesdir}/%{name}.conf
-install -Dpm 0644 kernel-install-%{name}.conf %{buildroot}%{_tmpfilesdir}/kernel-install-%{name}.conf
 
 # tmpfiles_create macro is a noop, and the directories in /var/lib
 # will be present in the next reboot.  The problem is that when the
@@ -245,6 +259,9 @@ install -d -m 700 %{buildroot}%{_sharedstatedir}/%{name}
 # owned here, and not only by whoever drops a file in it, because it
 # is the interface and because the file trigger below watches it
 install -d -m 755 %{buildroot}%{_prefix}/lib/%{name}/entries.d
+
+%check
+tests/unit || test $? = 77
 
 %transfiletriggerin -- %{_prefix}/lib/systemd/boot/efi %{_datadir}/grub2/%{_build_arch}-efi %{_datadir}/efi/%{_build_arch} %{_prefix}/lib/%{name}/entries.d
 %sdbootutil_update_trigger
@@ -261,16 +278,16 @@ install -d -m 755 %{buildroot}%{_prefix}/lib/%{name}/entries.d
 %sdbootutil_update_trigger
 
 %preun
-%service_del_preun %{name}-update-predictions.service
+%service_del_preun %{name}-update-predictions.service %{name}-sync-mok.service
 
 %postun
-%service_del_postun %{name}-update-predictions.service
+%service_del_postun %{name}-update-predictions.service %{name}-sync-mok.service
 
 %pre
-%service_add_pre %{name}-update-predictions.service
+%service_add_pre %{name}-update-predictions.service %{name}-sync-mok.service
 
 %post
-%service_add_post %{name}-update-predictions.service
+%service_add_post %{name}-update-predictions.service %{name}-sync-mok.service
 %tmpfiles_create %{name}.conf
 
 %preun enroll
@@ -285,9 +302,6 @@ install -d -m 755 %{buildroot}%{_prefix}/lib/%{name}/entries.d
 %post enroll
 %service_add_post %{name}-enroll.service
 
-%post kernel-install
-%tmpfiles_create kernel-install-%{name}.conf
-
 %post dracut-measure-pcr
 %{?regenerate_initrd_post}
 
@@ -299,12 +313,22 @@ install -d -m 755 %{buildroot}%{_prefix}/lib/%{name}/entries.d
 
 %files
 %license LICENSE
+%doc README.md examples
 %{_bindir}/%{name}
+%{_mandir}/man8/%{name}.8%{?ext_man}
 %{_unitdir}/%{name}-update-predictions.service
+%{_unitdir}/%{name}-sync-mok.service
+%{_systemdgeneratordir}/sdbootutil-pcrlock-generator
+%dir %{_unitdir}/systemd-pcrlock.socket.d
+%{_unitdir}/systemd-pcrlock.socket.d/sdbootutil-override.conf
+%dir %{_unitdir}/systemd-pcrlock@.service.d
+%{_unitdir}/systemd-pcrlock@.service.d/sdbootutil-override.conf
 %dir %{_sharedstatedir}/%{name}
+%ghost %attr(0700,root,root) %dir %{_rundir}/%{name}
 %{_tmpfilesdir}/%{name}.conf
-%dir %{_libexecdir}/%{name}
-%{_libexecdir}/%{name}/uhmac
+%dir %{_prefix}/lib/kernel
+%dir %{_prefix}/lib/kernel/install.conf.d
+%{_prefix}/lib/kernel/install.conf.d/50-%{name}.conf
 %dir %{_prefix}/lib/%{name}
 %dir %{_prefix}/lib/%{name}/entries.d
 
@@ -330,12 +354,6 @@ install -d -m 755 %{buildroot}%{_prefix}/lib/%{name}/entries.d
 %dir %{_prefix}%{_sysconfdir}/tukit.conf.d
 %{_prefix}%{_sysconfdir}/tukit.conf.d/*
 
-%files kernel-install
-%dir %{_prefix}/lib/kernel
-%dir %{_prefix}/lib/kernel/install.d
-%{_prefix}/lib/kernel/install.d/*
-%{_tmpfilesdir}/kernel-install-%{name}.conf
-
 %files enroll
 %{_bindir}/%{name}-enroll
 %{_unitdir}/%{name}-enroll.service
@@ -346,6 +364,13 @@ install -d -m 755 %{buildroot}%{_prefix}/lib/%{name}/entries.d
 %{_datadir}/jeos-firstboot/modules/enroll
 %dir %{_unitdir}/jeos-firstboot.service.d
 %{_unitdir}/jeos-firstboot.service.d/jeos-firstboot-enroll-override.conf
+
+%files jeos-firstboot-uki
+%dir %{_datadir}/jeos-firstboot
+%dir %{_datadir}/jeos-firstboot/modules
+%{_datadir}/jeos-firstboot/modules/uki
+%dir %{_unitdir}/jeos-firstboot.service.d
+%{_unitdir}/jeos-firstboot.service.d/jeos-firstboot-uki-override.conf
 
 %files bash-completion
 %dir %{_datadir}/bash-completion

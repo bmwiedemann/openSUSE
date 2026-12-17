@@ -1033,4 +1033,36 @@
   * Track a RAID device once, and warn about TPM2 slots without tpm2-device (forwarded request 1396843 from aplanas)</comment>
     <requestid>1396845</requestid>
   </revision>
+  <revision rev="119" vrev="1">
+    <srcmd5>5e8c01ead6bfe9be8c42c9aad687e896</srcmd5>
+    <version>1+git20261217.d56183a</version>
+    <time>1797536974</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1+git20261217.d56183a:
+  * Document the UKI package and the kept entries
+  * Say where the UKIs are when enroll has no key
+  * Do not ask for the PCR 15 boundary on UKI boots
+  * Show the failures of the snapper plugin
+
+- Update to version 1+git20261216.3d5d4e8:
+  * Keep the last entry that the system can boot
+  * Check the UKI tools only where a UKI is made
+  * Regenerate the flagged initrds before adding all kernels
+
+- Update to version 1+git20261215.11ebd8f:
+  * Copy the initrd flag after tukit call too
+  * Trim the comments of the tests
+  * Trim the comments of sdbootutil, part 7
+  * Trim the comments of sdbootutil, part 6
+  * Trim the comments of sdbootutil, part 5
+  * Trim the comments of sdbootutil, part 4
+  * Trim the comments of sdbootutil, part 3
+  * Trim the comments of sdbootutil, part 2
+  * Trim the comments of sdbootutil, part 1
+  * Trim the comments of the enrollment front-ends
+  * Trim the comments of the snapper plugin
+  * Trim the comments of the small files
+  * Add a rule for fewer comments to CLAUDE.md (forwarded request 1406737 from aplanas)</comment>
+    <requestid>1406738</requestid>
+  </revision>
 </revisionlist>

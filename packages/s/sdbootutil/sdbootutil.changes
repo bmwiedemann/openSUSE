@@ -1,4 +1,284 @@
 -------------------------------------------------------------------
+Thu Dec 17 08:28:40 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261217.d56183a:
+  * Document the UKI package and the kept entries
+  * Say where the UKIs are when enroll has no key
+  * Do not ask for the PCR 15 boundary on UKI boots
+  * Show the failures of the snapper plugin
+
+-------------------------------------------------------------------
+Wed Dec 16 20:12:59 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261216.3d5d4e8:
+  * Keep the last entry that the system can boot
+  * Check the UKI tools only where a UKI is made
+  * Regenerate the flagged initrds before adding all kernels
+
+-------------------------------------------------------------------
+Tue Dec 15 19:44:47 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261215.11ebd8f:
+  * Copy the initrd flag after tukit call too
+  * Trim the comments of the tests
+  * Trim the comments of sdbootutil, part 7
+  * Trim the comments of sdbootutil, part 6
+  * Trim the comments of sdbootutil, part 5
+  * Trim the comments of sdbootutil, part 4
+  * Trim the comments of sdbootutil, part 3
+  * Trim the comments of sdbootutil, part 2
+  * Trim the comments of sdbootutil, part 1
+  * Trim the comments of the enrollment front-ends
+  * Trim the comments of the snapper plugin
+  * Trim the comments of the small files
+  * Add a rule for fewer comments to CLAUDE.md
+
+-------------------------------------------------------------------
+Tue Dec 15 17:05:24 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261215.5be526f:
+  * Make a late TPM2 device wait for /var
+  * Leave PCR 11 and PCR 15 out of the pcrlock policy when they change
+  * Measure the end of the initrd only with an anchor
+  * Test the TPM2+FIDO2 slot with a software TPM
+  * Show the TPM2+FIDO2 credentials in the combustion example
+  * Enroll the TPM2 and a FIDO2 key from the front-ends
+  * Take the PIN of the FIDO2 key as a secret
+  * Enroll the TPM2 and a FIDO2 key together
+  * Record the entry that update-entry writes
+  * Remove the unused kernelhooks.lua
+
+-------------------------------------------------------------------
+Sun Dec 13 09:05:57 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261213.0a473d7:
+  * Skip the unit tests without a kernel keyring
+
+-------------------------------------------------------------------
+Sat Dec 12 21:02:34 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261212.7e4500f:
+  * Run the unit tests in %check
+  * Run the unit tests in an OBS build root
+  * Require the tools that sdbootutil runs
+  * Use %{_unitdir} for every unit drop-in
+  * Do not report a missing file in the grub2-bls lock test
+  * Run the tests of every commit in GitHub
+  * Run the unit tests without root
+  * Keep two unit tests away from the files of the host
+  * Run the unit tests in a container
+  * Pass the checks of ShellCheck 0.12
+  * Test the install and update of grub2-bls
+  * Use the DPS names of the volumes in the unit tests
+  * Read the root devices only once
+  * Do not call an escrowed recovery key the recovery PIN
+  * Document the escrow
+  * Show the escrow in status
+  * Escrow the recovery PIN that systemd-pcrlock makes
+  * Escrow a recovery key per device
+  * Write escrow records and give them to the escrow hook
+  * Find the escrow certificates
+  * Reuse an initrd only when its configuration did not change
+  * Warn when the booted UKI entry did not load its addon
+  * Find the snapshot of a default entry given as a glob or "@saved"
+  * Compare the root devices of the entries as strings
+  * Test the signed PCR 11 policy of the UKIs with a software TPM
+  * Test the PCR 15 binding with a software TPM
+  * Keep the software TPM tests away from the EFI variables, /etc and the keyring
+  * Read PCR 15 and the root of the anchor from where the tests say
+  * Test the enrollment and the predictions with a software TPM
+  * Read the PCRs and the userspace log from where the tests say
+
+-------------------------------------------------------------------
+Sat Dec 12 12:30:49 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261212.849db46:
+  * Keep the errors of the root and of the TPM2 slots
+  * Simplify the signature and configuration checks
+  * Check the line of list-mok that jeos-firstboot reads
+  * Do not run sync-mok at every boot until remove-mok
+  * Refuse remove-mok while an entry needs the certificate
+  * Leave PCR 7 out when a kernel follows a UKI
+  * Stop update-predictions after a failed policy
+  * Report a UKI key that does not open in status
+  * Read the variables of /etc/sysconfig/bootloader only from there
+  * Never write an empty root= in a boot entry
+  * Do not take an empty root device for the discovered root
+  * Add unit tests for grub2-bls and the boot loader settings
+  * Fail to read a grub2-bls version that is not there
+  * Find the grub2-bls binary on 32-bit x86
+  * Give the sort key to bootctl link
+  * Predict one kind of entry, and only the default one at a change of kind
+  * Let the combustion example bring the key of the PCR 11 policy
+  * Enroll the TPM2 again when jeos-config changes the kind of entry
+  * Make the slot for the UKIs before MokManager
+  * Add combustion examples for FDE and the UKIs
+  * Require binutils for the UKIs
+  * Choose the kind of boot entry in jeos-firstboot
+  * Leave PCR 7 out when the UKIs have a new key
+  * Add the writing style to CLAUDE.md
+  * Keep the current key until MokManager enrolls the new one
+  * Document how to give sdbootutil the keys of the UKIs
+  * Never make the UKI key in a chroot, and set up the UKIs at boot
+  * Add MOK_PW, the password to type in MokManager
+  * Keep the addon of the root signed with the old key until MOK has the new one
+  * Add a jeos-firstboot module for the Secure Boot key of the UKIs
+  * Change the key that signs the UKIs with update-mok
+  * Add install-mok and list-mok
+  * Warn when the key that signs the UKIs is not protected
+  * Find the EFI boot entry by its device path
+
+-------------------------------------------------------------------
+Thu Dec 03 14:54:11 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261203.158e810:
+  * Do nothing in a transaction when the ESP is not mounted
+  * Keep kernel-install away from the boot entries
+  * Say when the kernel scriptlets call sdbootutil
+  * Drop the kernel-install plugin
+  * Do not take drop-ins alone as a kernel command line
+
+-------------------------------------------------------------------
+Fri Nov 27 17:12:20 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261127.1ef4f50:
+  * Write the comments of the tests in simple words
+  * Write the comments of sdbootutil in simple words
+  * List the last warnings of status with the others
+  * Show the TPM2 part of status as one section
+  * Show one line per device in status
+  * Shorten the system and boot loader parts of status
+  * Name where a device is opened
+  * Remove every entry of a kernel that was not just written
+  * Read the snapshot of an entry in one place
+  * Open the devices of the initrd also with a DPS root
+  * Rebuild the UKIs when the PCR 11 key is new
+  * Read the UKI mode from the key of the TPM2 slots
+  * Write "N_" in the version of the old entries
+  * Warn in status when the addon of the root has an old crypttab
+  * Document the UKIs
+  * Check the UKI entries and the PCR 15 slots in fde-state
+  * Do not clean up the entries that the boot loader only saw
+  * Rebuild the addons of the UKIs in update-entry
+  * Predict the os-separator of systemd when the kind of boot changes
+  * Warn in status when the addon of the root reaches other systems
+  * Record the UKIs and the addons when the ESP is recorded first
+  * Build the same UKI and addon for the same content
+  * Remove the entries of the old kind when the kind of UKI changes
+  * Predict the addons in the order that systemd-stub loads them
+  * Show how the UKIs find the root and their command line in status
+  * Read the crypttab of the addons for the PCR 15 binding
+  * Predict the initrd of the addons of a UKI entry
+  * Boot the UKIs also when the root is not DPS
+  * Put the command line of the system in the addon of each UKI entry
+  * Find the crypttab devices of the addon also by PARTUUID or LABEL
+  * Build an addon with the crypttab of the initrd
+  * Use the kernel and the initrd with grub2-bls when UKIs are set
+  * Find the entries of a snapshot with the options in any order
+  * Do not ask for space for an initrd that is in the ESP
+  * Fix small defects in the entries and the kernels
+  * Find the anchor also with --devices
+  * Check that only the anchor measures in each initrd
+  * Put the components back when the ESP has foreign files
+  * Show what the installation says when set-default makes the entries
+  * Do not unlock with a TPM2 slot that opens only in the initrd
+  * Test the TPM2 enrollment
+  * Keep the old recovery key until the new one works
+  * Protect the recovery key
+  * Remove the Rust flags left by uhmac
+  * Fix small defects found in review
+  * Fix and simplify the kernel installation
+  * Simplify the enrollment
+  * Ignore the comments of /etc/crypttab when looking for an option
+  * Simplify the predictions
+  * Simplify the entry handling
+  * Bind the TPM2 slots to the signed PCR 11 of the UKIs
+  * Simplify the UKI code
+  * Look for the key of pcr-oracle in /etc only
+  * Install the UKIs of the distribution with UKI=yes
+  * Check if the root follows the Discoverable Partitions Specification
+  * Predict only the UKI entries while the UKIs are selected
+  * Remove the old variations of a component
+  * Predict the boot of the UKI entries
+  * Measure the boot loader command line with lock-kernel-cmdline
+  * Show the entries of UKIs in show-entry
+  * Reuse the UKI of the parent snapshot only with the same kernel
+  * Install the UKIs of UKI=local with bootctl link
+  * Move the initrd staging out of install_kernel
+  * Recognize the boot entries made by bootctl link
+  * Build the signed UKI
+  * Build the signed addon that sets the snapshot of an entry
+  * Check for programs with command -v, and prefer echo over printf
+  * Enroll the certificate of the self-signed UKIs in MOK
+  * Make the keys of UKI=local, stored only encrypted
+  * Warn when PCR 12 is missing for UKIs without Secure Boot
+  * Report the UKI mode in status
+  * Add the UKI option of /etc/sysconfig/bootloader
+  * Read entries.d files safely, and clean up renamed entries
+  * Read the kernel command line from one system, in UAPI order
+  * Read a cmdline.d drop-in of both the snapshot and the system once
+  * Keep the current boot in a full pcrlock component
+  * Document sdbootutil in the README and a manual page
+
+-------------------------------------------------------------------
+Wed Nov 18 11:36:13 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261118.75c8098:
+  * Give /run/sdbootutil the mode of tmpfiles in the file list
+  * Avoid SELinux denials from the run directory, the lock and the crypttab backup
+  * Keep the pcrlock policy when fwupd prepares a firmware update
+  * Clean up idioms left by the PCR 15 changes
+  * Share the jq checks of the TPM2 tokens and the PCR 15 log
+  * Pass the anchor explicitly and read the initrd crypttab once
+  * Recognize the generator by the ordering after the anchor
+  * Keep the unbound TPM2 slots while an initrd unlocks other devices
+  * Keep the variation of the current boot only when it changed
+  * Start fewer processes in the prediction
+  * Resolve crypttab devices without blkid, once per run
+  * Read each kernel and initrd once per prediction
+  * Explain what --no-measure-pcr means for the TPM2 slots
+  * doc: describe the binding of the TPM2 slots to PCR 15
+  * tests: unit cases for the PCR 15 binding of the TPM2 slots
+  * Read the crypttab of the initrd only when a slot needs it
+  * Hash PCR 15 extensions with sha256sum
+  * Remove the unbound TPM2 slots once every initrd binds PCR 15
+  * status: report the binding of the TPM2 slots to PCR 15
+  * Remove uhmac
+  * Take the run lock in /run/sdbootutil again
+  * Remove PCR 15 from the pcrlock policy
+  * Bind the existing TPM2 slots to the initrd after an update
+  * Bind the TPM2 slots of the other devices after the anchor
+  * Bind the TPM2 slot of the root device to the initrd
+  * dracut: unlock the other TPM2 devices after the anchor
+  * Warn about a missing tpm2-device only for pcrlock slots
+
+-------------------------------------------------------------------
+Fri Nov 13 15:37:36 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261113.08db48c:
+  * snapper: clean up the entries after deleting the snapshot
+
+-------------------------------------------------------------------
+Wed Nov 11 15:10:39 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261111.bf29ffd:
+  * Update the boot loader when only the binary changed
+  * tests: keep the unit cases out of the host ESP record
+  * tests: unit cases for PCR 15
+  * status: explain missing and mismatching PCR 15 measurements
+  * Compute the PCR 15 measurements before the policy
+  * Migrate the PCR 15 measurements from the signed prediction
+  * doc: describe PCR 15 in the pcrlock policy
+  * tests: check the PCR 15 measurements
+  * Report PCR 15 from the TPM2 policy in status
+  * Stop signing a PCR 15 prediction
+  * dracut: remove measure-pcr-validator
+  * Seal PCR 15 with pcrlock components
+  * Store the volume key measurements of PCR 15 as pcrlock components
+  * dracut: measure the end of the initrd into PCR 15
+  * Simplify clean_pcrlock_d
+
+-------------------------------------------------------------------
 Wed Nov 11 10:25:03 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
 
 - Update to version 1+git20261111.77a75dc:
