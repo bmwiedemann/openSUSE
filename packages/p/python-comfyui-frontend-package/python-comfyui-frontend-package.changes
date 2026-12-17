@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Thu Dec 17 07:11:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.62.3 (crosses 1.62.0 to 1.62.2, GitHub-only with no
+  PyPI sdist; mainline core/1.62):
+  * Projects/assets: Projects screens and left-nav entry; asset
+    details modal with 3D/HDR previews; thumbnail zoom in the media
+    picker; new-tab agent start screen
+  * Canvas/nodes: connect to named outputs with hidden links; Vue
+    canvas/link menus and node title buttons; widget slots revealed
+    while dragging a link
+  * Workflows: embed Chat in workflows; offer core equivalents for
+    custom nodes; skip a link whose origin is missing instead of
+    failing the run
+  * Agent/media: copy a subgraph when placing one from another
+    workflow; restore a held widget value on ack; cap concurrent
+    asset deletes; hide Image Compare temp copies
+  * Vendored DOMPurify unchanged at 3.4.17; setup.py
+    byte-identical, so still no RPM Requires
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list
+
+-------------------------------------------------------------------
 Tue Dec 15 00:36:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.61.21 (backport fix on core/1.61):

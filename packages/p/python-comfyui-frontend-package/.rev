@@ -415,4 +415,12 @@ warnings, 0 badness; %check imports under python3.13 and python3.14.</comment>
     <comment>Update to 1.61.21: workflow image export skips cross-origin images instead of failing with SecurityError</comment>
     <requestid>1406071</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>5c622e355bf0734b41bc9061298989a3</srcmd5>
+    <version>1.62.3</version>
+    <time>1797537093</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-frontend-package to 1.62.3: Projects/assets screens, canvas named-output links, workflow Chat embed, agent/media fixes.</comment>
+    <requestid>1406734</requestid>
+  </revision>
 </revisionlist>
