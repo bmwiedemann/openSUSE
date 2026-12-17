@@ -120,4 +120,14 @@
     <comment></comment>
     <requestid>568399</requestid>
   </revision>
+  <revision rev="17" vrev="2">
+    <srcmd5>a58d888f47c847c71e648b953111dc85</srcmd5>
+    <version>4.01043</version>
+    <time>1797537022</time>
+    <user>dimstar_suse</user>
+    <comment>- Add net-twitter-net-oauth-0.33.patch: Fix verification in tests
+  for Net-OAuth 0.33+ (CVE-2026-72889 require
+  allowed_signature_methods).</comment>
+    <requestid>1406569</requestid>
+  </revision>
 </revisionlist>

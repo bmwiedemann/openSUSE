@@ -26,6 +26,9 @@ Group:          Development/Libraries/Perl
 Url:            http://search.cpan.org/dist/Net-Twitter/
 Source0:        https://cpan.metacpan.org/authors/id/M/MM/MMIMS/%{cpan_name}-%{version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
+# PATCH-FIX-UPSTREAM net-twitter-net-oauth-0.33.patch dimstar@opensuse.org -- Fix verification in tests for Net-OAuth 0.33+ (CVE-2026-72889)
+Patch0:         net-twitter-net-oauth-0.33.patch
 BuildArch:      noarch
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  perl
@@ -99,7 +102,7 @@ This module provides a perl interface to the Twitter APIs. See
 http://dev.twitter.com/docs for a full description of the Twitter APIs.
 
 %prep
-%setup -q -n %{cpan_name}-%{version}
+%autosetup -p1 -n %{cpan_name}-%{version}
 find . -type f ! -name \*.pl -print0 | xargs -0 chmod 644
 
 %build

@@ -1,0 +1,10 @@
+--- a/t/10_net-twitter-regression.t	2018-01-17 19:35:28.000000000 +0100
++++ b/t/10_net-twitter-regression.t	2026-12-08 16:11:25.813243810 +0100
+@@ -131,6 +131,7 @@
+             version          => '1.0',
+             request_method   => 'GET',
+             signature_method => 'HMAC-SHA1',
++            allowed_signature_methods => ['HMAC-SHA1'],
+             extra_params     => { map Encode::decode_utf8($_), $req->uri->query_form },
+         );
+
