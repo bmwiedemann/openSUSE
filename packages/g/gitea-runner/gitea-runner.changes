@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 16 17:26:43 UTC 2026 - Elisei Roca <eroca@suse.com>
+
+- Update to version 6.2.1:
+  * fix: keep docker connections over ssh alive when host steps end (#1437)
+
+-------------------------------------------------------------------
 Sat Dec 05 20:25:31 UTC 2026 - Elisei Roca <eroca@suse.com>
 
 - Update to version 6.2.0:
