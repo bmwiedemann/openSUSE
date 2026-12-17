@@ -1,0 +1,30 @@
+Subject: Align munit test section entries to 32 bytes on 32-bit
+Upstream: no, openSUSE-only workaround for 32-bit test discovery
+
+Align the test section entries to 32 bytes. The linker places the
+merged .data section at 32-byte alignment; on 32-bit sizeof(struct
+test_function) was 272, so entries were padded to 288 and the
+section-based test discovery found only the first test. With 32-byte
+alignment the struct size is a multiple of the section alignment on
+both 32-bit (288) and 64-bit (544).
+
+--- a/src/util-munit.h
++++ b/src/util-munit.h
+@@ -65,7 +65,7 @@
+ 	const char *file;       /* file name */
+ 	munit_test_func_t func; /* test function */
+ 	const char *params[MUNIT_TEST_MAX_PARAMS];
+-} __attribute__((aligned(16)));
++} __attribute__((aligned(32)));
+ 
+ /**
+  * Put at the top of the file somewhere, declares the start/stop for the setup section we need.
+@@ -92,7 +92,7 @@
+ struct global_setup_function {
+ 	const char *name;        /* function name */
+ 	munit_setup_func_t func; /* setup function */
+-} __attribute__((aligned(16)));
++} __attribute__((aligned(32)));
+ 
+ /**
+  * Defines a struct test_function in a custom ELF section that we can then

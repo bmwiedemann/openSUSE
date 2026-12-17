@@ -170,4 +170,12 @@
     <comment>- Update to release 1.6.0</comment>
     <requestid>1353436</requestid>
   </revision>
+  <revision rev="21" vrev="2">
+    <srcmd5>fef7554a5f436087efc1b793c748e98b</srcmd5>
+    <version>1.6.0</version>
+    <time>1797536951</time>
+    <user>dimstar_suse</user>
+    <comment>- Enable the upstream unit tests</comment>
+    <requestid>1405968</requestid>
+  </revision>
 </revisionlist>

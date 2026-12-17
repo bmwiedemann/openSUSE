@@ -1,0 +1,27 @@
+Subject: Backport the xatou_base negative-number rejection
+Upstream: yes, backport of https://gitlab.freedesktop.org/libinput/libei/-/commit/d2825f101c43ebefed8c2327a30eef99176184ae
+
+Backport the xatou_base negative-number rejection from upstream libei.
+strtoul silently wraps "-1"; on 32-bit unsigned long is 32 bits so the
+v > UINT_MAX check did not catch it and xatou("-1") returned true.
+
+--- a/src/util-strings.h
++++ b/src/util-strings.h
+@@ -171,9 +171,17 @@
+ {
+ 	char *endptr;
+ 	unsigned long v;
++	const char *s = str;
+ 
+ 	assert(base == 10 || base == 16 || base == 8);
+ 
++	/* strtoul silently wraps negative numbers but there's no
++	 * use-case for our helpers where this makes sense */
++	while (isspace((unsigned char)*s))
++		s++;
++	if (*s == '-')
++		return false;
++
+ 	errno = 0;
+ 	v = strtoul(str, &endptr, base);
+ 	if (errno > 0)

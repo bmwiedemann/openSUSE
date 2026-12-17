@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec  1 23:25:38 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests and run them with meson test. The
+  tests never ran in %check; the 0.4.1 update disabled the test
+  build and system-munit.diff was removed in 0.99.1 ("deactivate
+  for now").
+- Build the C tests against the bundled munit 0.2.0 because the
+  munit package is not built here, and add dbus-1-tools. The Python
+  tests additionally need pytest, structlog, python-dbusmock and
+  PyYAML, so they only run where structlog exists (Factory).
+- Add libei-32bit-xatou.patch, a backport of upstream d2825f10 that
+  rejects negative numbers in xatou; on 32-bit -1 was accepted as
+  UINT_MAX.
+- Add libei-munit-align.patch, an openSUSE-only workaround so 32-bit
+  builds discover all tests.
+
+-------------------------------------------------------------------
 Fri May 15 04:43:44 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 1.6.0
