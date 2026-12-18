@@ -23,7 +23,7 @@ Index: chromium-142.0.7444.3/media/gpu/chromeos/video_decoder_pipeline_unittest.
  #include "testing/gmock/include/gmock/gmock.h"
  #include "testing/gtest/include/gtest/gtest.h"
 -#include "third_party/libdrm/src/include/drm/drm_fourcc.h"
-+#include <drm_fourcc.h>
++#include <libdrm/drm_fourcc.h>
  
  #if BUILDFLAG(IS_CHROMEOS)
  // gn check does not account for BUILDFLAG(), so including this header will
@@ -36,7 +36,40 @@ Index: chromium-142.0.7444.3/ui/ozone/platform/drm/gpu/hardware_display_controll
  #include "base/trace_event/typed_macros.h"
  #include "components/viz/common/resources/shared_image_format_utils.h"
 -#include "third_party/libdrm/src/include/drm/drm_fourcc.h"
-+#include <drm_fourcc.h>
++#include <libdrm/drm_fourcc.h>
  #include "third_party/perfetto/include/perfetto/tracing/traced_value.h"
  #include "third_party/skia/include/core/SkCanvas.h"
  #include "third_party/skia/include/core/SkImage.h"
+--- chromium-160.0.8195.7/gpu/command_buffer/service/gl_utils.cc	2026/12/14 20:08:44	1.1
++++ chromium-160.0.8195.7/gpu/command_buffer/service/gl_utils.cc	2026/12/14 20:08:57
+@@ -32,7 +32,7 @@
+ #endif
+ 
+ #if BUILDFLAG(IS_LINUX)
+-#include "third_party/libdrm/src/include/drm/drm_fourcc.h"
++#include "libdrm/drm_fourcc.h"
+ #include "ui/gl/gl_display.h"
+ #include "ui/gl/gl_surface_egl.h"
+ #endif
+--- chromium-160.0.8195.7/./gpu/command_buffer/service/drm_modifiers_filter_dawn.cc	2026/12/14 20:11:40	1.1
++++ chromium-160.0.8195.7/./gpu/command_buffer/service/drm_modifiers_filter_dawn.cc	2026/12/14 20:11:47
+@@ -12,7 +12,7 @@
+ #include "components/viz/common/resources/shared_image_format_utils.h"
+ #include "gpu/command_buffer/service/shared_image/shared_image_format_service_utils.h"
+ #include "third_party/dawn/include/dawn/webgpu_cpp.h"
+-#include "third_party/libdrm/src/include/drm/drm_fourcc.h"
++#include "libdrm/drm_fourcc.h"
+ #include "ui/gfx/linux/drm_util_linux.h"
+ 
+ namespace gpu {
+--- chromium-160.0.8195.7/./gpu/command_buffer/service/raster_decoder.cc	2026/12/14 20:11:59	1.1
++++ chromium-160.0.8195.7/./gpu/command_buffer/service/raster_decoder.cc	2026/12/14 20:12:09
+@@ -123,7 +123,7 @@
+ #endif                                    // BUILDFLAG(IS_CHROMEOS)
+ 
+ #if BUILDFLAG(IS_LINUX)
+-#include "third_party/libdrm/src/include/drm/drm_fourcc.h"
++#include "libdrm/drm_fourcc.h"
+ #endif
+ 
+ // Local versions of the SET_GL_ERROR macros

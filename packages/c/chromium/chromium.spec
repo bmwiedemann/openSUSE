@@ -140,7 +140,7 @@
 %bcond_with regenerate_libaom
 #
 Name:           chromium%{n_suffix}
-Version:        159.0.8154.58
+Version:        159.0.8154.112
 Release:        0
 Summary:        Google's open source browser project
 License:        BSD-3-Clause AND LGPL-2.1-or-later
@@ -340,11 +340,7 @@ BuildRequires:  nasm
 BuildRequires:  ninja >= 1.7.2
 BuildRequires:  pam-devel
 BuildRequires:  pkgconfig
-%ifarch ppc64le
-BuildRequires:  nodejs24
-%else
 BuildRequires:  nodejs-default
-%endif
 %if 0%{?suse_version} >= 1600
 BuildRequires:  python3
 BuildRequires:  python3-setuptools

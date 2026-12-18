@@ -6854,4 +6854,13 @@ v2:
     <comment>new_chromium_milestone_159</comment>
     <requestid>1404349</requestid>
   </revision>
+  <revision rev="565" vrev="1">
+    <srcmd5>8932ff6de2efee4b5cea331b2e9d430f</srcmd5>
+    <version>159.0.8154.112</version>
+    <time>1797626632</time>
+    <user>dimstar_suse</user>
+    <comment>Chromium 159.0.8154.112 (boo#1296728)
+Chromium 159.0.8154.107 (boo#1296060)</comment>
+    <requestid>1406958</requestid>
+  </revision>
 </revisionlist>
