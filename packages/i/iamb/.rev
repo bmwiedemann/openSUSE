@@ -79,4 +79,17 @@
     <comment>Forwarded from 1403900 (accepted): Fix wl-clipboard-rs compilation with Rust 1.83+ never-type fallback.</comment>
     <requestid>1405549</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>b4fab69ab92673956816a3bbdcf671ea</srcmd5>
+    <version>0.0.13</version>
+    <time>1797626709</time>
+    <user>dimstar_suse</user>
+    <comment>CVE-2024-32650 (bsc#1223250): update iamb to 0.0.13
+
+0.0.13 builds against rustls 0.23.46; the current package vendors rustls 0.21.10
+(fixed in 0.21.11). Also drops the wl-clipboard-rs patch, fixed upstream in
+wl-clipboard-rs 0.9.4, and adds a patch so the build no longer needs a git
+checkout for VERGEN_GIT_SHA. Build and 141 tests pass on standard/x86_64.</comment>
+    <requestid>1406893</requestid>
+  </revision>
 </revisionlist>

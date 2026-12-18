@@ -1,0 +1,23 @@
+From: Oliver Kurz <okurz@suse.com>
+Subject: Do not require the git SHA from vergen outside a git checkout
+References: https://github.com/ulyssa/iamb
+
+build.rs embeds the git SHA via vergen-gitcl, which is unavailable when
+building from the release tarball. The concat!/env! pair in the Some arm of
+the VERSION match is expanded unconditionally, so the missing environment
+variable fails the build. Use the package version unconditionally.
+
+--- a/src/config/mod.rs
++++ b/src/config/mod.rs
+@@ -252,10 +252,7 @@
+     Ok(themes)
+ }
+ 
+-const VERSION: &str = match option_env!("VERGEN_GIT_SHA") {
+-    None => env!("CARGO_PKG_VERSION"),
+-    Some(_) => concat!(env!("CARGO_PKG_VERSION"), " (", env!("VERGEN_GIT_SHA"), ")"),
+-};
++const VERSION: &str = env!("CARGO_PKG_VERSION");
+ 
+ #[derive(Parser)]
+ #[clap(version = VERSION, about, long_about = None)]

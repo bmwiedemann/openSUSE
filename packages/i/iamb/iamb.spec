@@ -16,16 +16,10 @@
 #
 
 
-%bcond_without system_openssl
-%if %{with system_openssl}
-%define openssl native-tls
-%else
-%define openssl bundled
-%endif
-%define build_args --no-default-features --features=%{openssl},desktop
+%define build_args --features=bundled,desktop
 
 Name:           iamb
-Version:        0.0.10
+Version:        0.0.13
 Release:        0
 Summary:        A Matrix client for Vim addicts
 License:        Apache-2.0
@@ -33,8 +27,8 @@ URL:            https://github.com/ulyssa/iamb
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
 Source2:        %{name}-rpmlintrc
-# PATCH-FIX-UPSTREAM Fix wl-clipboard-rs compilation with Rust 1.83+ never-type fallback
-Patch0:         iamb-wl-clipboard-rs-type-inference.patch
+# PATCH-FIX-OPENSUSE Avoid build failure when VERGEN_GIT_SHA is unset outside a git checkout
+Patch0:         %{name}-version-without-git-sha.patch
 
 %if "%{_vendor}" == "debbuild"
 # Needed to set Maintainer in output debs
@@ -46,23 +40,14 @@ BuildRequires:  update-desktop-files
 %endif
 %if 0%{?debian} || 0%{?ubuntu}
 BuildRequires:  cargo
-BuildRequires:  rustc >= 1.8.0
+BuildRequires:  rustc >= 1.96
 %else
-BuildRequires:  cargo >= 1.8.0
+BuildRequires:  cargo >= 1.96
 %endif
 BuildRequires:  desktop-file-utils
+BuildRequires:  gcc
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  zstd
-%if %{with system_openssl}
-%if 0%{?debian} || 0%{?ubuntu}
-BuildRequires:  libsqlite3-dev
-BuildRequires:  libssl-dev
-BuildRequires:  pkg-config
-%else
-BuildRequires:  pkgconfig(openssl) > 3.0.0
-BuildRequires:  pkgconfig(sqlite3)
-%endif
-%endif
 
 %description
 iamb is a terminal-based client for Matrix for the Vim addict. You
@@ -71,8 +56,6 @@ ways that your fingers are used to.
 
 %prep
 %autosetup -a1 -p1
-new_hash=$(sha256sum vendor/wl-clipboard-rs/src/copy.rs | cut -d' ' -f1)
-sed -i -e "s/\"0130f6f143480a99db98a74cea7ae08c4bcf7872ff169e0f9aaa0d325c4c6d59\"/\"$new_hash\"/" vendor/wl-clipboard-rs/.cargo-checksum.json
 
 %build
 %if 0%{?suse_version} > 1500

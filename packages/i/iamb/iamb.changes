@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Thu Dec 17 20:32:59 UTC 2026 - Oliver Kurz <okurz@suse.com>
+
+- Update to 0.0.13:
+  * Improve initial load time by using the event cache
+  * Support styling the user interface and theme style modifiers
+  * Show unread count in the room list
+  * Support showing polls and pinned events
+  * Add sync_delay_ms option to prevent back-to-back syncs
+  * Add option to insert a line break on <Enter> instead of sending
+  * Indicate thread messages in notifications
+  0.0.12:
+  * Generate shell completions using clap_complete
+  * Support basic sticker viewing and image reactions
+  * Support SOCKS and HTTPS proxying
+  * Support login via a configured password file
+  * Support upgrading rooms and following tombstone information
+  * Store the event cache in ~/.cache/iamb
+  0.0.11:
+  * Scroll with the mouse when explicitly enabled
+  * Add rooms to spaces and search spaces by name
+  * Implement receipts per thread
+  * Show state events in the timeline
+- Drop iamb-wl-clipboard-rs-type-inference.patch, wl-clipboard-rs 0.9.4
+  no longer needs it
+- Add iamb-version-without-git-sha.patch to build outside a git checkout
+- Require Rust 1.96 for edition 2024
+- Build against rustls 0.23.46, fixing CVE-2024-32650 (bsc#1223250)
+
+-------------------------------------------------------------------
 Tue Dec  8 09:16:36 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Add iamb-wl-clipboard-rs-type-inference.patch: Fix wl-clipboard-rs compilation with Rust 1.83+ never-type fallback.
