@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 14:30:31 UTC 2026 - Antonio Teixeira <antonio.teixeira@suse.com>
+
+- Remove --with-apxs from configure. Lets the build system auto detect apache
+  version and build the apache module (bsc#1292943)
+- Add the apache module to %files explicitly so that builds fail if it's missing
+
+-------------------------------------------------------------------
 Thu Apr 30 11:34:50 UTC 2026 - Marius Grossu <marius.grossu@suse.com>
 
 - Use systemd-tmpfiles to create files under /var [jsc#PED-14784]

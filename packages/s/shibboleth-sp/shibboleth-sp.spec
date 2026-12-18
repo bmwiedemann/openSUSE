@@ -119,7 +119,7 @@ This package includes files needed for development with Shibboleth.
 %build
 export CXXFLAGS="%{optflags} --std=c++11"
 autoreconf -f -i
-%configure --with-gssapi --enable-systemd --with-memcached --with-apxs
+%configure --with-gssapi --enable-systemd --with-memcached
 %make_build pkgdocdir=%{pkgdocdir}
 
 %install
@@ -225,6 +225,7 @@ fi
 %{_bindir}/mdquery
 %{_bindir}/resolvertest
 %dir %{_libdir}/%{realname}
+%{_libdir}/%{realname}/mod_shib_24.so
 %{_libdir}/%{realname}/*
 %{_unitdir}/shibd.service
 %{_sysusersdir}/%{name}.conf
