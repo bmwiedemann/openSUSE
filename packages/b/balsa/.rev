@@ -576,4 +576,31 @@
     <comment></comment>
     <requestid>1270270</requestid>
   </revision>
+  <revision rev="79" vrev="1">
+    <srcmd5>92de5b98d696afbc5fd526e7bcd854d2</srcmd5>
+    <version>2.6.5+93</version>
+    <time>1797626704</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 2.6.5+93:
+  * Switch to libical-4 branch.
+- Update to version 2.6.5+92:
+  * Fix connection issues with broken IMAP servers
+  * Add limited support for CardDAV address books
+  * Always store user credentials in the Secret Service if possible
+  * Improve dealing with user credentials iff the Secret Service is unusable
+  * Improve saving attachments
+  * Improved setup wizard with server probing
+  * Add support for Web Key Directory (WKD) GnuPG keys
+  * Improve crypto user interface
+  * Add optional DKIM and DMARC checks
+  * Prefer TLS connections over STARTTLS
+  * Webkit 4.1 support
+  * Use XDG-compliant user data folder layout
+  * Remove deprecated stuff (SQLite2, Rubrica, ige-mac-integration)
+  * Lots of bug fixes
+  * Documentation updates (yet incomplete)
+- Update version dependencies according to meson.build.
+</comment>
+    <requestid>1406878</requestid>
+  </revision>
 </revisionlist>

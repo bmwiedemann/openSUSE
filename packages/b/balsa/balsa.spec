@@ -1,7 +1,7 @@
 #
 # spec file for package balsa
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           balsa
-Version:        2.6.5
+Version:        2.6.5+93
 Release:        0
 Summary:        The GNOME Mail Program
 License:        GPL-2.0-or-later
@@ -29,13 +29,13 @@ BuildRequires:  meson
 BuildRequires:  pkgconfig(enchant-2)
 BuildRequires:  pkgconfig(fribidi)
 BuildRequires:  pkgconfig(gio-2.0)
-BuildRequires:  pkgconfig(glib-2.0)
-BuildRequires:  pkgconfig(gmime-3.0)
-BuildRequires:  pkgconfig(gnutls)
-BuildRequires:  pkgconfig(gpgme)
+BuildRequires:  pkgconfig(glib-2.0) >= 2.74.0
+BuildRequires:  pkgconfig(gmime-3.0) >= 3.2.13
+BuildRequires:  pkgconfig(gnutls) >= 3.7
+BuildRequires:  pkgconfig(gpgme) >= 1.18.0
 BuildRequires:  pkgconfig(gthread-2.0)
-BuildRequires:  pkgconfig(gtk+-3.0)
-BuildRequires:  pkgconfig(libical)
+BuildRequires:  pkgconfig(gtk+-3.0) >= 3.24.0
+BuildRequires:  pkgconfig(libical) >= 3.0.0
 BuildRequires:  pkgconfig(libsecret-1)
 BuildRequires:  pkgconfig(webkit2gtk-4.1)
 
@@ -71,8 +71,9 @@ An e-mail client for GNOME. It supports
 %{_bindir}/*
 %{_datadir}/applications/*.desktop
 %{_datadir}/balsa/
+%{_datadir}/dbus-1/services/org.desktop.Balsa.service
 %dir %{_datadir}/metainfo
-%{_datadir}/metainfo/balsa.appdata.xml
+%{_datadir}/metainfo/org.desktop.Balsa.metainfo.xml
 %{_datadir}/pixmaps/*.png
 %{_datadir}/sounds/balsa
 %{_mandir}/man1/balsa.1%{?ext_man}

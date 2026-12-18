@@ -1,4 +1,31 @@
 -------------------------------------------------------------------
+Thu Dec 17 19:45:54 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 2.6.5+93:
+  * Switch to libical-4 branch.
+
+-------------------------------------------------------------------
+Thu Dec 17 17:50:08 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 2.6.5+92:
+  * Fix connection issues with broken IMAP servers
+  * Add limited support for CardDAV address books
+  * Always store user credentials in the Secret Service if possible
+  * Improve dealing with user credentials iff the Secret Service is unusable
+  * Improve saving attachments
+  * Improved setup wizard with server probing
+  * Add support for Web Key Directory (WKD) GnuPG keys
+  * Improve crypto user interface
+  * Add optional DKIM and DMARC checks
+  * Prefer TLS connections over STARTTLS
+  * Webkit 4.1 support
+  * Use XDG-compliant user data folder layout
+  * Remove deprecated stuff (SQLite2, Rubrica, ige-mac-integration)
+  * Lots of bug fixes
+  * Documentation updates (yet incomplete)
+- Update version dependencies according to meson.build.
+
+-------------------------------------------------------------------
 Thu Apr 17 06:17:52 UTC 2025 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 2.6.5:
