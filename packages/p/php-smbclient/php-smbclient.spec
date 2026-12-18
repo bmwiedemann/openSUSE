@@ -39,6 +39,8 @@ Group:          Productivity/Networking/Web/Servers
 URL:            https://pecl.php.net/package/smbclient
 Source0:        https://pecl.php.net/get/%{pkg_name}-%{version}.tgz
 Source1:        php-%{pkg_name}-rpmlintrc
+# PATCH-FIX-UPSTREAM - drop php_error_docref1 for PHP 8.6.0
+Patch0:         smbclient-fix-build-PHP-8.6.patch
 BuildRequires:  %{php_name}-devel
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(smbclient)
@@ -52,7 +54,7 @@ smbclient is a PHP extension that uses Samba's libsmbclient library to provide
 Samba related functions and 'smb' streams to PHP programs.
 
 %prep
-%setup -q -n %{pkg_name}-%{version}
+%autosetup -p1 -n %{pkg_name}-%{version}
 
 %build
 export CFLAGS="%{optflags} -fvisibility=hidden"

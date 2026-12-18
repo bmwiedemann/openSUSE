@@ -1,0 +1,28 @@
+From b4d2667d8c8ca01ae280db2806979ee0d2657581 Mon Sep 17 00:00:00 2001
+From: Remi Collet <remi@remirepo.net>
+Date: Thu, 3 Sep 2026 10:35:42 +0200
+Subject: [PATCH] drop php_error_docref1 for PHP 8.6.0beta2
+
+---
+ smb_streams.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/smb_streams.c b/smb_streams.c
+index 51a0a32..ab22168 100644
+--- a/smb_streams.c
++++ b/smb_streams.c
+@@ -752,12 +752,12 @@ php_stream_smb_metadata(
+ 			break;
+ 
+ 		default:
+-			php_error_docref1(NULL TSRMLS_CC, url, E_WARNING, "Unknown option %d for stream_metadata", option);
++			php_error_docref(NULL TSRMLS_CC, E_WARNING, "Unknown option %d for stream_metadata", option);
+ 			return 0;
+ 	}
+ 	php_smb_pool_drop(state TSRMLS_CC);
+ 	if (ret == -1) {
+-		php_error_docref1(NULL TSRMLS_CC, url, E_WARNING, "Operation failed: %s", strerror(errno));
++		php_error_docref(NULL TSRMLS_CC, E_WARNING, "Operation failed: %s", strerror(errno));
+ 		return 0;
+ 	}
+ 	php_clear_stat_cache(0, NULL, 0 TSRMLS_CC);
