@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.1
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.1
+  - Security/hardening changes:
+    - Fixes for mcstrans, sepolgen, sepolicy, setfiles, newrole, seunshare,
+      the dbus org.selinux service, restorecond, libselinux, gui, and chcat
+  - Notable bug fixes:
+    - restorecond: rescan the watch list on IN_Q_OVERFLOW in watch(), and
+      make watch_list_add() watch a directory before scanning it
+    - restorecond: install a libselinux log callback that escapes control
+      characters in messages written to stderr
+    - restorecond: read whole inotify events in the user instance
+
+-------------------------------------------------------------------
 Tue Dec  8 15:59:05 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Unify toolchain packages to %autosetup
