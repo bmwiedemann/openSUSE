@@ -114,4 +114,12 @@
     <comment>Update lout to 3.43.5.</comment>
     <requestid>1394114</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>c70cdbe8d21902c92851ea9fc34561ad</srcmd5>
+    <version>3.43.6</version>
+    <time>1797626729</time>
+    <user>dimstar_suse</user>
+    <comment>Update lout to 3.43.6: CodeQL buffer-overflow fixes, malloc checks.</comment>
+    <requestid>1406983</requestid>
+  </revision>
 </revisionlist>
