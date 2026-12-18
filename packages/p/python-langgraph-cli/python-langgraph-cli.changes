@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:55:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.5.2:
+  * Mark `langgraph up` deprecated: it now prints a
+    deprecation warning pointing to `langgraph dev`
+    (langgraph-api >= 0.19.0) for local development
+    and `langgraph build` plus deploy for production,
+    and notes that from January 4, 2027 `langgraph up`
+    usage is billed as a self-hosted standalone
+    Agent Server.
+
+-------------------------------------------------------------------
 Fri Dec 11 02:28:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.5.1:
