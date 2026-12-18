@@ -17,7 +17,7 @@
 
 
 Name:           cil
-Version:        3.12
+Version:        3.12.1
 Release:        0
 Summary:        SELinux Common Intermediate Language compiler
 License:        BSD-2-Clause
