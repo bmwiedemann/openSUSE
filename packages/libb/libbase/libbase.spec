@@ -39,6 +39,13 @@ Requires:       java
 Requires:       jpackage-utils
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildArch:      noarch
+# Test dependencies only for distributions newer than Leap 15, so
+# the older SLE and Leap 15 builds stay unchanged.
+%if 0%{?suse_version} > 1500
+BuildRequires:  ant-junit
+BuildRequires:  hamcrest
+BuildRequires:  junit
+%endif
 
 %description
 LibBase is a library developed to provide base services like logging,
@@ -59,6 +66,10 @@ Javadoc for %{name}.
 mkdir -p lib
 find . -name "*.jar" -exec rm -f {} \;
 build-jar-repository -s -p lib commons-logging-api
+%if 0%{?suse_version} > 1500
+mkdir -p test-lib
+build-jar-repository -s -p test-lib junit hamcrest
+%endif
 cd lib
 ln -s %{_javadir}/ant ant-contrib
 
@@ -71,6 +82,11 @@ cp -p ./dist/%{name}-%{version}.jar %{buildroot}%{_javadir}/%{name}.jar
 
 mkdir -p %{buildroot}%{_javadocdir}/%{name}
 cp -rp bin/javadoc/docs/api %{buildroot}%{_javadocdir}/%{name}
+
+%if 0%{?suse_version} > 1500
+%check
+ant -Djunit.haltonfailure=yes test
+%endif
 
 %files
 %defattr(-,root,root)

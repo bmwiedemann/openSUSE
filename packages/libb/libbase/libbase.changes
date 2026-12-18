@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec  3 07:42:56 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream JUnit tests for distributions newer than Leap
+  15 and run the Ant test target in %check. Add ant-junit, junit
+  and hamcrest build dependencies.
+
+-------------------------------------------------------------------
 Thu Feb 29 15:32:14 UTC 2024 - pgajdos@suse.com
 
 - Use %patch -P N instead of deprecated %patchN.
