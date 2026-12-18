@@ -4443,4 +4443,13 @@
   * Remove text/x-comma-separated-values from mime.types</comment>
     <requestid>1403081</requestid>
   </revision>
+  <revision rev="525" vrev="1">
+    <srcmd5>e570e0e49a9b7b5a8b1d50dc375dca26</srcmd5>
+    <version>84.87+git20261216.dc344c1</version>
+    <time>1797626604</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 84.87+git20261216.dc344c1:
+  * Remove check for DISPLAY for terminal window title (boo#1295546)</comment>
+    <requestid>1406473</requestid>
+  </revision>
 </revisionlist>
