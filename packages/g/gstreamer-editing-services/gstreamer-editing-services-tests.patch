@@ -1,0 +1,58 @@
+--- a/tests/check/meson.build
++++ b/tests/check/meson.build
+@@ -38,15 +38,21 @@
+ endif
+ 
+ fsmod = import('fs')
++install_tests_libexecdir = get_option('libexecdir')
++if not fsmod.is_absolute(install_tests_libexecdir)
++  install_tests_libexecdir = join_paths(get_option('prefix'), install_tests_libexecdir)
++endif
++install_tests_dir = join_paths(install_tests_libexecdir, 'gstreamer-editing-services-tests')
+ test_defines = [
+   '-UG_DISABLE_ASSERT',
+   '-UG_DISABLE_CAST_CHECKS',
+-  '-DGES_TEST_FILES_PATH="@0@"'.format(fsmod.as_posix(join_paths(meson.current_source_dir(), 'assets'))),
++  '-DGES_TEST_FILES_PATH="' + join_paths(install_tests_dir, 'data', 'assets') + '"',
+   '-DGST_CHECK_TEST_ENVIRONMENT_BEACON="GST_STATE_IGNORE_ELEMENTS"',
+-  '-DTESTFILE="' + fsmod.as_posix(meson.current_source_dir()) + '/meson.build"',
+   '-DGST_USE_UNSTABLE_API',
+ ]
+ 
++install_subdir('assets', install_dir : join_paths(install_tests_dir, 'data'))
++
+ pluginsdirs = []
+ if gst_dep.type_name() == 'pkgconfig'
+   pbase = dependency('gstreamer-plugins-base-' + api_version, required : false)
+@@ -81,12 +87,15 @@
+     env.set('CK_DEFAULT_TIMEOUT', '20')
+     env.set('GST_REGISTRY', '@0@/@1@.registry'.format(meson.current_build_dir(), test_name))
+     env.set('GST_PLUGIN_PATH_1_0', [meson.global_build_root()] + pluginsdirs)
++    env.set('GES_TEST_FILES_PATH', join_paths(meson.current_source_dir(), 'assets'))
+ 
+     exe = executable(test_name, fname,
+         'ges/test-utils.c', 'nle/common.c',
+         c_args : ges_c_args + test_defines,
+         include_directories : [configinc],
+         dependencies : libges_deps + [gstcheck_dep, ges_dep],
++        install : true,
++        install_dir : join_paths(install_tests_dir, 'bin'),
+     )
+     test(test_name, exe, env: env, timeout : 3 * 60)
+   endif
+--- a/tests/check/ges/test-utils.c
++++ b/tests/check/ges/test-utils.c
+@@ -50,8 +50,12 @@
+ ges_test_file_uri (const gchar * filename)
+ {
+   gchar *path, *uri;
++  const gchar *test_files_path = g_getenv ("GES_TEST_FILES_PATH");
+ 
+-  path = g_build_filename (GES_TEST_FILES_PATH, filename, NULL);
++  if (test_files_path == NULL || *test_files_path == '\0')
++    test_files_path = GES_TEST_FILES_PATH;
++
++  path = g_build_filename (test_files_path, filename, NULL);
+   uri = gst_filename_to_uri (path, NULL);
+ 
+   g_free (path);

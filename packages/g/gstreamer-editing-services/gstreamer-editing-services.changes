@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 17 18:06:07 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the gstreamer-editing-services-tests subpackage with the 24
+  compiled gst-check programs and their assets, plus the
+  gstreamer-editing-services-tests.patch install/data patch. Run
+  /usr/libexec/gstreamer-editing-services-tests/run.
+
+-------------------------------------------------------------------
 Fri Dec 11 08:16:02 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 1.28.10:
