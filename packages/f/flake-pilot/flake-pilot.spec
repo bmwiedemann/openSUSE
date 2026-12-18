@@ -19,7 +19,7 @@
 
 
 Name:           flake-pilot
-Version:        3.2.28
+Version:        3.2.30
 Release:        0
 Summary:        Launcher for flake applications
 License:        MIT
@@ -270,6 +270,10 @@ fi
 %dir /usr/libexec/flake-pilot
 %attr(0755,root,root) /usr/libexec/flake-pilot/flake-pilot-helper
 %{_datadir}/bash-completion/completions/flake-ctl
+# Sourced at shell start to complete the @NAME instance selectors
+# of flake applications, whose names are only known at runtime
+%dir %{_sysconfdir}/bash_completion.d
+%config %{_sysconfdir}/bash_completion.d/flake-pilot
 %doc doc/sudoers/flake-pilot.sudoers
 %doc %{_mandir}/man8/flake-pilot-helper.8.gz
 %doc %{_mandir}/man8/flake-pilot.8.gz
@@ -346,6 +350,7 @@ fi
 %doc %{_mandir}/man8/flake-ctl-firecracker-volume-release.8.gz
 %doc %{_mandir}/man8/flake-ctl-firecracker-volume-add.8.gz
 %doc %{_mandir}/man8/flake-ctl-firecracker-volume-remove.8.gz
+%doc %{_mandir}/man8/flake-ctl-firecracker-storage-resize.8.gz
 %{_bindir}/firecracker-pilot
 %doc %{_mandir}/man8/firecracker-pilot.8.gz
 

@@ -1,4 +1,181 @@
 -------------------------------------------------------------------
+Thu Dec 10 12:42:20 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.29 → 3.2.30
+
+-------------------------------------------------------------------
+Thu Dec 10 12:22:16 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Drop the C flag in favor of the N flag
+
+  In the flake-ctl list output the C=config indicator is not
+  very helpful as its clear that a flake registration has a
+  config. However, indicating that a network setup is present
+  is helpful and was missing so far. This commit changes that.
+
+-------------------------------------------------------------------
+Thu Dec 10 12:03:01 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.28 → 3.2.29
+
+-------------------------------------------------------------------
+Thu Dec 10 11:56:41 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Support color mode for flake-ctl
+
+  flake-ctl output is a nicer read with terminal colors.
+  This change does not apply to any of the pilots intentionally
+
+-------------------------------------------------------------------
+Thu Dec 10 11:35:09 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Enhance flake-ctl list output
+
+  Also add the main app into the INSTANCES status flag field
+
+-------------------------------------------------------------------
+Thu Dec 10 11:22:05 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Update flake-ctl list output
+
+  Add a flag (V) to indicate the presence of a volume setup
+  per instance
+
+-------------------------------------------------------------------
+Thu Dec 10 11:19:19 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add sanity check for volume setup
+
+  Do not allow an NFS based volume setup without a network
+  added beforehand
+
+-------------------------------------------------------------------
+Thu Dec 10 11:10:27 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Fix NFS volume setup
+
+  Instances that have their own section in the flake config
+  no longer inherit the primary volume setup, so they no
+  longer try to mount shares that aren't exported to their
+  IP.
+
+-------------------------------------------------------------------
+Wed Dec 09 21:54:41 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Improve flake-ctl list output
+
+  Combine the table columns for storage, volumes and network
+  into one setup column like the tree style already does it.
+  Extend the instances column by an indicator for each selector
+  (R=running, C=config, S=storage)
+
+-------------------------------------------------------------------
+Wed Dec 09 17:31:16 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Update completion
+
+-------------------------------------------------------------------
+Wed Dec 09 17:25:14 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add support for tree output
+
+  Add additional --format tree output style
+
+-------------------------------------------------------------------
+Wed Dec 09 16:59:23 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add furter information to flake-ctl list
+
+  Add true/false information if the flake registration has a
+  setup for volumes, storage and network.
+
+-------------------------------------------------------------------
+Wed Dec 09 16:40:28 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Lookup instance selectors by volumes and storage
+
+  Also show instance selectors if there is a reference
+  on a storage file or in the flake config present
+
+-------------------------------------------------------------------
+Wed Dec 09 16:28:09 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Fixed selector list
+
+  The list was produced from metadata files (even if they are left over)
+  and from eventual storage volumes and per-instance sections in the
+  flake configuration. With this commit selectors now only come from meta
+  data files, and each instance is checked before it's offered
+
+-------------------------------------------------------------------
+Wed Dec 09 16:19:28 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add metadata cleanup for firecracker instances
+
+  On exit of a firecracker VM its metadata gets deleted.
+  User data like the storage file are not affected by this
+  cleanup.
+
+-------------------------------------------------------------------
+Wed Dec 09 15:06:42 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Improve user facing messages
+
+  Several messages did not include the instance name even though
+  the command was called with an @name argument. This can be misleading
+  as the user doesn't know if the action was really performed for
+  the given instance or in general
+
+-------------------------------------------------------------------
+Wed Dec 09 14:44:27 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add instance names to list output
+
+  When calling flake-ctl list the output now also contains
+  information about the available instances for this app
+
+-------------------------------------------------------------------
+Wed Dec 09 14:29:23 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add tab completion for @instances
+
+  When calling a flake with an instance identifier
+  like "app @instance", this commit adds auto completion
+  of the available instance names if any. The tab completion
+  work in a way that it wrap the bash default completion
+  handler which runs for any command that has no completion.
+  If the command is a flake a completion handler for this
+  command is registered. That handler calls a hidden
+  flake-ctl selectors command which lists all instance
+  names available for this command, hence implementing
+  the completion for instances of this command.
+
+-------------------------------------------------------------------
+Wed Dec 09 12:55:57 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add firecracker storage command
+
+  Add a storage command to firecracker to handle the storage
+  files. In this first version only the resize command was
+  added such that the storage file can be increased in an
+  easy way. The command resizes the sparse file, followed by
+  a resize of the filesystem. Shrinking is not supported
+
+-------------------------------------------------------------------
+Tue Dec 01 11:44:09 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add kiwi-boxbuild to claude firecracker image
+
+  Allows to let AI run image descriptions and building workflows
+  in signed and in itself isolated image build runtime (boxbuild).
+  This allows to combine AI on an isolated system (flake) where it
+  can do everything but still target the build process of an
+  image in an environment that cannot be modified by AI without
+  a signature violation. The build process only works with nested
+  virtualization available which the flake automatically sets up
+  and is by default active in firecracker.
+
+-------------------------------------------------------------------
 Mon Nov 30 13:02:57 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
 
 - Bump version: 3.2.27 → 3.2.28
