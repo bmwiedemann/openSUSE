@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:10:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.0.0:
+  * Full rewrite on Rune (Rust): native desktop + standalone
+    server, WASM browser UI; no Node runtime.
+- Drop the bundled Node server, fixing the undici advisories
+  (boo#1290279, boo#1290311, boo#1290322, boo#1290340,
+  boo#1290356, boo#1290376): no undici ships in 2.0.0.
+- Repackage: three cargo vendor trees, highlights/mermaid
+  WASM + plugins from source. License re-derived.
+- Drop obsoleted 1.3.0 patches: codenomad-system-node.patch,
+  codenomad-no-opencode-download.patch,
+  codenomad-offline-server-staging.patch,
+  codenomad-no-ui-update.patch, codenomad-wayland-default.patch,
+  codenomad-no-pwa-assets.patch.
+- Add codenomad-esbuild-plugin-build.patch and
+  codenomad-offline-web-bundle.patch for the offline build, and
+  codenomad-highlights-wat2wasm.patch (system wat2wasm).
+- codenomad-test-fixture-deadlines.patch (gh#2742,
+  PATCH-FIX-UPSTREAM): raise test-fixture hang guards and run
+  %check at --test-threads=2 so loaded builders do not flake
+  the suite wall-clock poll loops.
+
+-------------------------------------------------------------------
 Thu Dec 10 11:48:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.3.0:

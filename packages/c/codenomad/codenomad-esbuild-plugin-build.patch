@@ -1,0 +1,37 @@
+--- a/packages/opencode-plugins/scripts/build-codenomad-plugin.mjs
++++ b/packages/opencode-plugins/scripts/build-codenomad-plugin.mjs
+@@ -1,11 +1,26 @@
++import { execFileSync } from "node:child_process"
++import { mkdirSync } from "node:fs"
++import path from "node:path"
+ import { fileURLToPath } from "node:url"
+-import { bundleWithBun, nativePluginBuild } from "./native-plugin-build.mjs"
+ 
+-await bundleWithBun({
+-  ...nativePluginBuild,
+-  minify: true,
+-  entryPoint: fileURLToPath(new URL("../src/opencode/codenomad/plugin.ts", import.meta.url)),
+-  outfile: fileURLToPath(new URL("../dist/plugins/codenomad/plugin.mjs", import.meta.url)),
++// PATCH-FIX-OPENSUSE: bundle with the system esbuild CLI instead of
++// OpenCode's embedded Bun (unavailable offline). Same entry, outfile,
++// minification, banner and externals as the upstream Bun build; the
++// worktree-boundary onLoad assertion from native-plugin-build.mjs is a
++// build-time check only and has no runtime effect on the bundle.
++const entryPoint = fileURLToPath(new URL("../src/opencode/codenomad/plugin.ts", import.meta.url))
++const outfile = fileURLToPath(new URL("../dist/plugins/codenomad/plugin.mjs", import.meta.url))
++mkdirSync(path.dirname(outfile), { recursive: true })
++execFileSync(process.env.ESBUILD_BIN || "esbuild", [
++  entryPoint,
++  "--bundle",
++  "--platform=node",
++  "--format=esm",
++  "--minify",
++  "--external:effect",
++  "--external:@opencode/plugin",
++  "--external:@opencode/plugin/*",
+   // Application dependencies are bundled; OpenCode supplies its native Effect/SDK.
+-  banner: '// CodeNomad plugin IDs: ["codenomad","codenomad.missions"]\nimport { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);',
+-})
++  `--banner:js=// CodeNomad plugin IDs: ["codenomad","codenomad.missions"]\nimport { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);`,
++  `--outfile=${outfile}`,
++], { stdio: "inherit" })

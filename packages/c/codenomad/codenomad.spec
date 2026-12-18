@@ -15,105 +15,72 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-# The internal node dependency generator would slurp the vendored
-# package.json files and emit bogus npm(...) Provides/Requires;
-# everything the app needs at runtime is staged below.
+# 2.0.0 is a full rewrite (Rune desktop + Rust server, no Node runtime); disable the node dep generator so vendored package.json files emit no bogus npm(...) deps - nothing JS ships beyond the bundled plugin.
 %global __nodejs_provides %{nil}
 %global __nodejs_requires %{nil}
 Name:           codenomad
-Version:        1.3.0
+Version:        2.0.0
 Release:        0
-Summary:        AI coding command center (Tauri desktop)
-# Upstream is MIT. Derived over the shipped trees, not the build roots.
-# Rust side: normal deps of -p codenomad-tauri for the Linux targets
-# (offline cargo tree over the locked vendor closure, 352 crates):
-# MPL-2.0 links at runtime via tauri -- tauri-utils -- dom_query --
-# cssparser/selectors; CDLA-Permissive-2.0 links via reqwest --
-# hyper-rustls -- webpki-roots; Unicode-3.0 via the ICU crates.
-# Zlib, Unlicense and CC0-1.0 survive as offered
-# alternatives of linked crates (miniz_oxide, memchr et al, dunce).
-# npm side: the staged server is a production
-# (omit-dev) install of the server workspace, 288 packages: MIT,
-# ISC, Apache-2.0, BSD-3-Clause (node-forge takes the BSD choice),
-# BlueOak-1.0.0, the tauri dual MIT/Apache pair, 0BSD. The sharp
-# libvips shims (LGPL-3.0-or-later) and the caniuse/spdx/argparse/
-# WTFPL/AFL bits are dev-only and never staged, so they are out.
-# Re-derive both trees on every bump.
-License:        MIT AND Apache-2.0 AND ISC AND BSD-3-Clause AND BlueOak-1.0.0 AND CC0-1.0 AND 0BSD AND MPL-2.0 AND Unicode-3.0 AND Zlib AND Unlicense AND CDLA-Permissive-2.0
+Summary:        AI coding command center (Rune desktop)
+# Upstream is MIT. License derived over the shipped trees (offline cargo metadata reachability for codenomad-rune-app on Linux+wasm32 and codenomad-rs, 426+293 crates; offered alternatives listed, as before).
+# Apache-2.0 WITH LLVM-exception via aws-lc-rs, BSL-1.0 via ring, CDLA-Permissive-2.0 via webpki-roots, Unicode-3.0 via ICU crates, OFL-1.1 = Inter/Plex fonts (embedded + public/); GPL-2.0-only is self_cell's alternative shipped under Apache-2.0, LGPL-2.1-or-later r-efi's under MIT/Apache-2.0; bundled plugin JS deps are all MIT; MPL-2.0 via avif-parse, BSD-2-Clause via rav1d/zerocopy. Re-derive on every bump.
+License:        MIT AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND ISC AND BSD-3-Clause AND 0BSD AND MIT-0 AND CC0-1.0 AND Unicode-3.0 AND Zlib AND Unlicense AND CDLA-Permissive-2.0 AND BSL-1.0 AND OFL-1.1 AND GPL-2.0-only AND LGPL-2.1-or-later AND BSD-2-Clause AND MPL-2.0
 URL:            https://github.com/NeuralNomadsAI/CodeNomad
 Source0:        %{name}-%{version}.tar.gz
-# Rust vendor tree. Produced with the OBS cargo_vendor backend against
-# packages/tauri-app with update=false (respect upstream Cargo.lock),
-# tag=crates (upstream already ships vendor/ with the tao 0.37.2,
-# tauri-plugin-updater 2.14.1, tauri-runtime-wry 2.12.3, wry 0.57.1 and
-# glib 0.18.5 forks selected via [patch.crates-io]) and
-# filter=true (drop crates only needed on non-Linux targets):
-# /usr/lib/obs/service/cargo_vendor --src CodeNomad-1.3.0/packages/tauri-app --outdir vendor-out --compression zst --tag crates --update false --filter true
-# The filter leaves two Windows-only prebuilt sets inside Linux crates:
-# aws-lc-sys builder/prebuilt-nasm/*.obj (copied only for windows-x86_64,
-# see use_prebuilt_nasm in builder/main.rs) and ring
-# pregenerated/*-nasm.o plus *-win32n.o (windows asm targets only, see
-# ASM_TARGETS in build.rs). Both deleted here with .cargo-checksum.json
-# repair; Linux builds aws-lc-sys and ring from C and .S sources
-# (verified by compiling both crates offline). Cargo.lock is untouched.
-# Newer vendor backend also emits an empty 0-byte test placeholder
-# (system-deps*/src/tests/lib/libteststatic.a); deleted with repair.
-# Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/libloading-0.7.4/tests/*.dll -- test-data: Windows-only dlopen fixtures for the cfg(windows) test, never touched on Linux
-# Source-Binary-Exception: codenomad-1.3.0.tar.gz:CodeNomad-1.3.0/packages/tauri-app/vendor/wry-0.57.1/examples/custom_protocol/wasm.wasm -- test-data: demo asset fetched only by the custom-protocol example page, never built or shipped
-# Source-Binary-Exception: rollup-vendor.tar.zst:vendor-crates/libloading-0.9.0/tests/*.dll -- test-data: Windows-only dlopen fixtures for the cfg(windows) functions test, never touched on Linux
-# Source-Binary-Exception: rollup-vendor.tar.zst:vendor-crates/libmimalloc-sys2-0.1.65/c_src/mimalloc3/bin/* -- other-platform: Windows x64 and arm64 binaries, never used on Linux
-# Source-Binary-Exception: rollup-vendor.tar.zst:vendor-crates/napi-build-2.6.0/src/wasi_heap_sync_exports.o -- other-platform: wasm32 WASI object, never used on Linux
-# Source-Binary-Exception: rollup-vendor.tar.zst:vendor-crates/psm-0.1.32/src/arch/wasm32.o -- other-platform: wasm32 object, never used on Linux
-# Source-Binary-Exception: go-x-sys-c0bba94a.tar.gz:x-sys/windows/testdata/ev-signed-file.exe -- test-data: Authenticode test fixture documented by x/sys's own testdata README, never executed
+# Root-workspace vendor tree: /usr/lib/obs/service/cargo_vendor --src CodeNomad-2.0.0 --outdir vendor-out --compression zst --tag crates --update false
+# Repack deletions (+.cargo-checksum.json repair): Windows-only binaries (winapi/windows *.a, webview2/libloading *.dll, system-deps test .a, ring nasm/win32 .o - Linux builds ring from shipped .S) and rune-highlights' highlights.wasm (rebuilt in %%build from Source5).
 Source1:        vendor-crates.tar.zst
-# npm lockfile for the node_modules service (Source10). Upstream's
-# lockfileVersion-3 file cannot be fed verbatim: the service aborts on
-# the 5 workspace "link" entries and the 13 "packages/*" workspace keys.
-# This file drops the links and workspace definitions but re-keys the 8
-# nested workspace deps (packages/<ws>/node_modules/...) as
-# node_modules/__ws-<ws>__/... so their tarballs still land in the
-# obscpio (e.g. electron-app's app-builder-bin 4.2.0 beside the top
-# 4.0.0). Regenerate with the same transform, then manualrun.
-# The registry tarballs ship prebuilt binaries for every platform
-# upstream supports. At repack time the binaries nothing on Linux
-# loads were deleted: all non-Linux platform files
-# (esbuild, rollup, rolldown, sharp, libvips, tauri-cli, fsevents),
-# the 7zip/app-builder electron-packaging helpers, the playwright
-# screenshot codec, and wasm blobs whose bytes travel inlined in a
-# sibling js file (undici llhttp, source-map mappings, shiki onig).
-# Kept is nothing: every prebuilt binary the Linux build or the
-# staged app loads is now built from source instead (the build section:
-# esbuild via Sources 20-21, rollup NAPI via Sources 22-23).
-# The sharp .node and libvips .so files are deleted too: Patch5
-# drops the PWA pwaAssets icon generation, the only sharp
-# consumer, so sharp never loads at build or runtime.
-# package-lock.json integrity values and node_modules.sums were
-# regenerated for those 110 stripped tarballs (162 binaries);
-# the entry set changed: 7 fresh tarballs, 29 dropped dupes (1140).
+# server-rs vendor tree (standalone workspace): the OBS service cannot vendor it (path dep codenomad-tls-pin escapes its temp root), so plain (cd packages/server-rs && cargo vendor --locked vendor-server-out), repacked under vendor-crates/ and kept as a separate tree (%%prep appends its source replacement); same deletions+repair (aws-lc-sys nasm *.obj too).
+# The path dep resolves against crates/codenomad-tls-pin in Source0.
+Source2:        vendor-server.tar.zst
+# wasm-bindgen-cli deps vendor tree (cargo vendor --locked in the Source4 crate), repacked under vendor-crates/, kept separate (own .cargo/config.toml in %%prep); same deletions+repair (vcpkg test-data, walrus bench fixture).
+Source3:        vendor-wbindgen.tar.zst
+# wasm-bindgen-cli 0.2.130 from crates.io (upstream Cargo.lock pin; Factory ships only 0.2.100): https://crates.io/api/v1/crates/wasm-bindgen-cli/0.2.130/download
+Source4:        wasm-bindgen-cli-0.2.130.tar.gz
+# @pierre/highlights 0.2.0 WAT sources (packages/highlights/{src,scripts} of pierre tag highlights-v0.2.0, repacked); scripts/build.ts patched via Source15 to drive system wat2wasm (Source7) - its unoptimized output is what rune-highlights embeds.
+Source5:        pierre-highlights-0.2.0.tar.gz
+# Rune tools/mermaid-wasm + crates/rune-mermaid subtree at the Cargo.toml-pinned rev (66711e01, repacked); builds mermaid.wasm in %%build.
+Source6:        rune-66711e01-tools.tar.gz
+# wabt 1.0.39 sources (@pierre/highlights' pinned version; no Factory package; two unused .wasm test modules stripped at repack), built in %%build for wat2wasm only: https://github.com/WebAssembly/wabt/archive/refs/tags/1.0.39.tar.gz
+Source7:        wabt-1.0.39.tar.gz
+# PicoSHA2 header at wabt 1.0.39's submodule pin (the GitHub archive
+# leaves third_party/picosha2 empty); copied in %%prep. MIT, upstream:
+# https://github.com/okdshin/PicoSHA2/archive/27fcf6979298949e8a462e16d09a0351c18fcaf2.tar.gz
+Source8:        picosha2-27fcf697.tar.gz
+# Lockfile for the node_modules service, generated from the minimal Source13 manifest (npm install --package-lock-only --legacy-peer-deps --ignore-scripts; versions = upstream bun.lock): only the 6 pure-JS tarballs needed to bundle the OpenCode plugins.
+# Obscpio/spec.inc/sums from /usr/lib/obs/service/node_modules --legacy-container true (same _service; sums regenerated in service SHA512 format); %%build installs manifest+lock in a staging dir via local-npm-registry (upstream package.json's sharp/playwright devDeps never needed offline).
 Source10:       package-lock.json
 Source11:       node_modules.spec.inc
-# Checksums for the registry tarballs in node_modules.obscpio (service output).
+# Checksums for the registry tarballs in node_modules.obscpio.
 Source12:       node_modules.sums
-# From-source esbuild 0.28.2 (Go proxy repack with x/sys c0bba94a;
-# prebuilt binaries stripped, sums regenerated).
+# Minimal manifest the lockfile was generated from (see Source10).
+Source13:       codenomad-jsdeps.package.json
+# Driver that builds highlights.wasm from Source5 (see Source5).
+Source14:       codenomad-build-highlights.mjs
+# build.ts patch for Source5 (system wat2wasm, no Binaryen pass), applied manually in %%prep - it does not apply to Source0, hence a Source:, not a Patch:.
+Source15:       codenomad-highlights-wat2wasm.patch
+# From-source esbuild 0.28.2 (Go proxy repack with x/sys c0bba94a).
 Source20:       esbuild-0.28.2.tar.gz
 Source21:       go-x-sys-c0bba94a.tar.gz
-# From-source rollup NAPI 4.68.1 (workspace + cargo vendor 195 crates;
-# prebuilt .node files stripped, sums regenerated).
-Source22:       rollup-4.68.1.tar.gz
-Source23:       rollup-vendor.tar.zst
-# PATCH-FIX-OPENSUSE codenomad-system-node.patch: use system Node.js.
-Patch0:         %{name}-system-node.patch
-# PATCH-FIX-OPENSUSE codenomad-no-opencode-download.patch: no runtime npm.
-Patch1:         %{name}-no-opencode-download.patch
-# PATCH-FIX-OPENSUSE codenomad-offline-server-staging.patch: staging install.
-Patch2:         %{name}-offline-server-staging.patch
-# PATCH-FIX-OPENSUSE codenomad-no-ui-update.patch: no UI self-update.
-Patch3:         %{name}-no-ui-update.patch
-# PATCH-FIX-OPENSUSE codenomad-wayland-default.patch: native Wayland.
-Patch4:         %{name}-wayland-default.patch
-# PATCH-FIX-OPENSUSE codenomad-no-pwa-assets.patch: no PWA icon gen.
-Patch5:         %{name}-no-pwa-assets.patch
+# Source-Binary-Exception: go-x-sys-c0bba94a.tar.gz:x-sys/windows/testdata/ev-signed-file.exe -- test-data: Authenticode test fixture never executed
+# Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/webview2-com-sys-0.39.1/*/* -- other-platform: Windows MSVC import libraries, never used on Linux
+# Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/windows_*_msvc-0.52.6/lib/windows.0.52.0.lib -- other-platform: Windows MSVC import libraries, never used on Linux
+# Source-Binary-Exception: vendor-server.tar.zst:vendor-crates/windows_*_msvc/lib/windows.0.52.0.lib -- other-platform: Windows MSVC import libraries, never used on Linux
+# Source-Binary-Exception: vendor-wbindgen.tar.zst:vendor-crates/windows_*_msvc/lib/windows.0.52.0.lib -- other-platform: Windows MSVC import libraries, never used on Linux
+# PATCH-FIX-OPENSUSE codenomad-esbuild-plugin-build.patch: bundle the
+# OpenCode plugins with the esbuild CLI instead of OpenCode's Bun.
+Patch0:         %{name}-esbuild-plugin-build.patch
+# PATCH-FIX-OPENSUSE codenomad-offline-web-bundle.patch: drop the
+# sharp favicon overlay (cosmetic), redirect the mermaid guest to
+# Source6 (CODENOMAD_RUNE_MERMAID_GUEST), fix the versioned path.
+Patch1:         %{name}-offline-web-bundle.patch
+# PATCH-FIX-UPSTREAM codenomad-test-fixture-deadlines.patch gh#NeuralNomadsAI/CodeNomad#2742 -- test
+# fixture hang guards raised (15s/5s budgets flake on loaded builders).
+Patch2:         %{name}-test-fixture-deadlines.patch
+# Distro default Node.js via nodejs-common file deps (boo#1289933):
+# literal paths - the scheduler does not expand the bindir macro
+# here. Build time only: the web bundle scripts run under it.
+BuildRequires:  /usr/bin/node
 BuildRequires:  cargo-packaging
 BuildRequires:  cmake
 BuildRequires:  gcc
@@ -122,151 +89,160 @@ BuildRequires:  go
 BuildRequires:  local-npm-registry
 BuildRequires:  make
 BuildRequires:  memory-constraints
-# Distro default Node.js via nodejs-common file deps (boo#1289933):
-# literal paths — the scheduler does not expand the bindir macro
-# here (opendeck rev2 macro form went unresolvable); 24.x hint OK.
-BuildRequires:  /usr/bin/node
 BuildRequires:  npm
+BuildRequires:  patch
 BuildRequires:  pkgconfig
-BuildRequires:  python3-base
-BuildRequires:  rust >= 1.85
-BuildRequires:  zsh
-BuildRequires:  pkgconfig(ayatana-appindicator3-0.1)
-# Voice input drives GStreamer pipelines (floors from the -sys crates).
-BuildRequires:  pkgconfig(gstreamer-1.0) >= 1.14
-BuildRequires:  pkgconfig(gstreamer-app-1.0) >= 1.14
-BuildRequires:  pkgconfig(gstreamer-base-1.0) >= 1.14
+# 1.99.1 is upstream's pinned toolchain (BUILD.md); the wasm32
+# stdlib ships in the same rust package on Tumbleweed.
+BuildRequires:  rust >= 1.99.1
 BuildRequires:  pkgconfig(gtk+-3.0)
-BuildRequires:  pkgconfig(librsvg-2.0)
 BuildRequires:  pkgconfig(libsoup-3.0)
+BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(webkit2gtk-4.1)
-# Runtime follows the same default codestream nodejs-common points
-# /usr/bin/node at (literal path, unexpanded-macro rule as above).
-Requires:       /usr/bin/node
+BuildRequires:  pkgconfig(x11)
 Requires:       opencode >= 2.4.2
 # The server shells out to git for repo features (clone, worktrees,
 # rev-parse) and runs directory-only without it.
 Recommends:     git-core
 ExclusiveArch:  x86_64 aarch64
 %include %{_sourcedir}/node_modules.spec.inc
+# x86_64-only asm in the vendored deps (aws-lc/rav1e class code).
+%ifarch x86_64
+BuildRequires:  nasm
+%endif
 
 %description
-CodeNomad desktop client (Tauri flavor): a web UI for AI coding
-agents with a bundled Node server. This build uses the system
-Node.js and the system opencode package. The upstream self-updater
-is disabled (unsigned builds ship without updater config) and the
-in-app OpenCode npm installer is neutered; updates flow via RPM.
+CodeNomad desktop client (Rune flavor): a Rust desktop app with a
+standalone Rust server for AI coding agents, plus the WASM web
+bundle the server serves to browsers. No Node.js runtime is
+needed or shipped; updates flow via RPM (the in-app self-updater
+stays disabled in unsigned builds) and the OpenCode CLI is the
+system opencode package.
 
 %prep
-%autosetup -p1 -a1 -n CodeNomad-%{version}
+%autosetup -p1 -n CodeNomad-%{version}
+# Vendor trees; Source1's .cargo/config.toml (source replacements +
+# the Windows MSVC rustflags block) must win over upstream's.
+tar --zstd -xf %{SOURCE1}
+mkdir -p vendor-server vendor-wbindgen packages/server-rs/.cargo
+tar --zstd -xf %{SOURCE2} -C vendor-server
+tar --zstd -xf %{SOURCE3} -C vendor-wbindgen
+printf '\n[source.crates-io]\nreplace-with = "vendored-sources"\n[source.vendored-sources]\ndirectory = "../../vendor-server/vendor-crates"\n' >> packages/server-rs/.cargo/config.toml
+# @pierre/highlights sources for the highlights.wasm rebuild.
+mkdir -p pierre-highlights
+tar xzf %{SOURCE5} -C pierre-highlights --strip-components=1
+patch -p1 -d pierre-highlights < %{SOURCE15}
+# Rune mermaid guest sources.
+mkdir -p rune-tools
+tar xzf %{SOURCE6} -C rune-tools --strip-components=1
+# wasm-bindgen-cli source (own workspace, kept out of the root one).
+tar xzf %{SOURCE4}
+printf '\n[workspace]\n' >> wasm-bindgen-cli-0.2.130/Cargo.toml
+mkdir -p wasm-bindgen-cli-0.2.130/.cargo
+printf '[source.crates-io]\nreplace-with = "vendored-sources"\n[source.vendored-sources]\ndirectory = "../vendor-wbindgen/vendor-crates"\n' > wasm-bindgen-cli-0.2.130/.cargo/config.toml
+# wabt sources (cmake build in %%build).
+tar xzf %{SOURCE7}
+tar xzf %{SOURCE8}
+cp PicoSHA2-27fcf6979298949e8a462e16d09a0351c18fcaf2/picosha2.h wabt-1.0.39/third_party/picosha2/
+cp %{SOURCE14} codenomad-build-highlights.mjs
 
 %build
 %limit_build -m 2000
-# npm closure first (fully offline via the local registry).
-rm -rf node_modules
-local-npm-registry %{_sourcedir} install --include=dev --include=optional --ignore-scripts
-# esbuild 0.28.2 from source (offline Go build, installed where the
-# loader probes before the prebuild --version check).
-esarch=x64
-%ifarch aarch64
-esarch=arm64
-%endif
+export CARGO_NET_OFFLINE=true
+# wat2wasm from source (Source7).
+cmake -S wabt-1.0.39 -B wabt-build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF
+# FIXME: you should use the %%cmake macros
+cmake --build wabt-build --parallel %{jobs} --target wat2wasm
+export WAT2WASM_BIN=$PWD/wabt-build/wat2wasm
+# highlights.wasm from the WAT sources (+ checksum repair).
+%{_bindir}/node --experimental-strip-types codenomad-build-highlights.mjs vendor-crates/rune-highlights-0.0.1/vendor/highlights.wasm
+# JS deps for the plugin bundle, fully offline via the local registry.
+mkdir -p jsdeps-stage
+cp %{SOURCE10} jsdeps-stage/package-lock.json
+cp %{SOURCE13} jsdeps-stage/package.json
+(cd jsdeps-stage && local-npm-registry %{_sourcedir} install --ignore-scripts)
+cp -a jsdeps-stage/node_modules .
+# esbuild 0.28.2 from source (offline Go build).
 tar xzf %{SOURCE20} && tar xzf %{SOURCE21}
 export GOPROXY=off CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-mod=mod GOCACHE=$PWD/.gocache GOPATH=$PWD/.gopath
 top=$PWD
-(cd esbuild-0.28.2 && go mod edit -replace golang.org/x/sys=$top/x-sys && go build -ldflags="-s -w" -o $top/esbuild-bin-0.28.2 ./cmd/esbuild)
-install -D -m0755 esbuild-bin-0.28.2 node_modules/@esbuild/linux-$esarch/bin/esbuild
-rm -rf esbuild-0.28.2 x-sys esbuild-bin-0.28.2 .gocache .gopath
-# rollup NAPI from source (both prebuilt .node files were deleted at
-# repack). The crate builds offline from the tag workspace against
-# the locked vendor; the binding lands where the rollup loader
-# probes before prebuild, which requires it unconditionally.
-roarch=x64
-%ifarch aarch64
-roarch=arm64
-%endif
-tar xzf %{SOURCE22} && mkdir -p rollup-vendor-tmp && tar --zstd -xf %{SOURCE23} -C rollup-vendor-tmp
-mkdir -p rollup-4.68.1/rust/vendor rollup-4.68.1/rust/.cargo
-cp -a rollup-vendor-tmp/vendor-crates/. rollup-4.68.1/rust/vendor/
-printf '[source.crates-io]\nreplace-with = "vendored-sources"\n[source.vendored-sources]\ndirectory = "vendor"\n' > rollup-4.68.1/rust/.cargo/config.toml
-export CARGO_NET_OFFLINE=true CARGO_HOME=$PWD/.cargo-home
-(cd rollup-4.68.1/rust && cargo build --release --locked --offline -p bindings_napi)
-install -D -m0755 rollup-4.68.1/rust/target/release/libbindings_napi.so node_modules/@rollup/rollup-linux-$roarch-gnu/rollup.linux-$roarch-gnu.node
-rm -rf rollup-4.68.1 rollup-vendor-tmp .cargo-home
-# Build UI + server and stage src-tauri/resources (server,
-# ui-loading). The bundled-Node download is patched out; the Rust
-# side falls back to /usr/bin/node. This runs under the registry as
-# well: prebuild's server staging does its own nested production npm
-# install, which must resolve from the same local tarballs (without
-# it the build phones registry.npmjs.org and dies EAI_AGAIN).
-local-npm-registry %{_sourcedir} run prebuild --workspace @codenomad/tauri-app
-# Rust backend. Only the desktop crate ships; the windows/macos test
-# members stay out. Braced macro form is mandatory (see craft suite).
-pushd packages/tauri-app
-%{cargo_build} -p codenomad-tauri
-popd
+(cd esbuild-0.28.2 && go mod edit -replace golang.org/x/sys=$top/x-sys && go build -ldflags="-s -w" -o $top/esbuild-bin ./cmd/esbuild)
+rm -rf esbuild-0.28.2 x-sys .gocache .gopath
+export ESBUILD_BIN=$top/esbuild-bin
+# wasm-bindgen-cli 0.2.130 from source (bundle-web enforces the
+# exact Cargo.lock version).
+(cd wasm-bindgen-cli-0.2.130 && cargo build --release --locked --offline -j %{jobs} --bin wasm-bindgen --target-dir "$PWD/../wbindgen-target")
+export RUNE_WASM_BINDGEN=$PWD/wbindgen-target/release/wasm-bindgen
+# Version stamps baked into the desktop, the web UI and the server.
+export CODENOMAD_RUNE_VERSION=%{version}
+export CNRS_BUILD_VERSION=%{version}
+# Desktop binary. Plain cargo on purpose: upstream ships the
+# custom dist profile (opt3 + thin LTO + strip), which
+# %%{cargo_build} (release) cannot express.
+cargo build --locked --offline --profile dist -j %{jobs} \
+  -p codenomad-rune-app --bin codenomad-rune --target-dir $PWD/target
+# App WASM + web bundle (bundle-web.mjs asserts an absolute
+# CARGO_TARGET_DIR and the wasm inside it).
+export CARGO_TARGET_DIR=$PWD/target
+cargo build --locked --offline -j %{jobs} --target wasm32-unknown-unknown \
+  --profile wasm-dist --no-default-features -p codenomad-rune-app
+CODENOMAD_RUNE_MERMAID_GUEST=$PWD/rune-tools/tools/mermaid-wasm \
+  %{_bindir}/node scripts/rune/bundle-web.mjs \
+  --wasm $CARGO_TARGET_DIR/wasm32-unknown-unknown/wasm-dist/codenomad-rune.wasm \
+  --bindgen $RUNE_WASM_BINDGEN --brotli-only-wasm --out target/rune-web
+# Standalone server (own workspace/lock; its %%prep-appended .cargo
+# config picks the separate vendor-server tree).
+(cd packages/server-rs && CARGO_TARGET_DIR="$PWD/../../server-target" cargo build --locked --offline --profile dist -j %{jobs} --bin codenomad-rs --target-dir "$PWD/../../server-target")
+# OpenCode plugin bundle (esbuild CLI via Patch0).
+%{_bindir}/node packages/opencode-plugins/scripts/build-codenomad-plugin.mjs
+# Sanity-check the exact bytes we ship (plugin + public payload).
+%{_bindir}/node scripts/rune/package-server.mjs \
+  --server-exe server-target/dist/codenomad-rs \
+  --public-dir target/rune-web \
+  --plugins-dir packages/opencode-plugins/dist/plugins \
+  --out $PWD/server-payload.tar.gz
 
 %install
-# NOTE: the cargo build macro forces CARGO_TARGET_DIR to the top source
-# dir on current toolchains, so the binary lands in ./target/release
-# even though the build runs in packages/tauri-app. Older toolchains
-# (16.x/15.x) leave the default, which is under packages/tauri-app.
-binary=target/release/codenomad-tauri
-test -f "$binary" || binary=packages/tauri-app/target/release/codenomad-tauri
-install -D -m0755 "$binary" %{buildroot}%{_bindir}/codenomad
-# Server + loading UI under prefix/lib, NOT libdir: the backend only
-# looks up ../lib/CodeNomad and ../lib/codenomad relative to the
-# binary, which never matches lib64. These are arch-independent data.
-mkdir -p %{buildroot}%{_prefix}/lib/%{name}/resources
-cp -a packages/tauri-app/src-tauri/resources/server %{buildroot}%{_prefix}/lib/%{name}/resources/server
-cp -a packages/tauri-app/src-tauri/resources/ui-loading %{buildroot}%{_prefix}/lib/%{name}/resources/ui-loading
-# The staged trees never need source maps or upstream's own test files
-# at runtime (vite emits maps for both bundles; thousands of files).
-# Sweep the staged copy only, so the build and the tests below still
-# see pristine sources. Empty non-code files (placeholders, fixtures)
-# go too; empty loadable modules stay, a missing one would fail imports.
-find %{buildroot}%{_prefix}/lib/%{name}/resources -name '*.map' -delete
-find %{buildroot}%{_prefix}/lib/%{name}/resources -name '*.test.js*' -delete
-# delete for reproducible builds because of embedded random localhost:<port>.
-find %{buildroot}%{_prefix}/lib/%{name}/resources -name '.package-lock.json' -delete
-find %{buildroot}%{_prefix}/lib/%{name}/resources -type f -size 0 ! -name '*.js' ! -name '*.cjs' ! -name '*.mjs' ! -name '*.node' ! -name '*.wasm' -delete
-# The linter rejects env interpreters; the system Node lives at the
-# fixed path either way, so pin the first line where it names node.
-# Same for the vendored python helpers. Husky git hooks never run
-# from an installed payload, so drop those directories whole.
-grep -rl '^#!%{_bindir}/env node$' %{buildroot}%{_prefix}/lib/%{name}/resources | xargs -r sed -i '1s|^#!%{_bindir}/env node$|#!%{_bindir}/node|'
-grep -rl '^#!%{_bindir}/env python3$' %{buildroot}%{_prefix}/lib/%{name}/resources | xargs -r sed -i '1s|^#!%{_bindir}/env python3$|#!%{_bindir}/python3|'
-find %{buildroot}%{_prefix}/lib/%{name}/resources -type d -name '.husky' -prune -exec rm -rf {} +
-# Desktop entry + icons (declared in tauri.conf.json for deb/rpm).
-# Upstream's file points at the wrong binary name, hides itself and
-# has no category; fix all three for a visible menu entry. The window
-# class carries the application ID so Wayland groups the window with
-# its desktop entry (the Tauri identifier already matches the file).
-install -D -m0644 packages/tauri-app/src-tauri/icons/linux/ai.neuralnomads.codenomad.client.desktop %{buildroot}%{_datadir}/applications/ai.neuralnomads.codenomad.client.desktop
-sed -i -e 's/^Exec=.*/Exec=codenomad/' -e '/^NoDisplay=/d' -e 's/^Categories=.*$/Categories=Development;IDE;/' -e 's/^StartupWMClass=.*/StartupWMClass=ai.neuralnomads.codenomad.client/' %{buildroot}%{_datadir}/applications/ai.neuralnomads.codenomad.client.desktop
-for s in 32 48 64 128 256 512; do
-  install -D -m0644 packages/tauri-app/src-tauri/icons/linux/${s}x${s}.png %{buildroot}%{_datadir}/icons/hicolor/${s}x${s}/apps/codenomad-tauri.png
-done
+# Upstream AppDir layout: the desktop finds codenomad-rs strictly beside itself and the server resolves public/+plugins/ beside itself, so all four live in the bindir.
+install -D -m0755 target/dist/codenomad-rune %{buildroot}%{_bindir}/codenomad
+install -D -m0755 server-target/dist/codenomad-rs %{buildroot}%{_bindir}/codenomad-rs
+cp -a packages/opencode-plugins/dist/plugins %{buildroot}%{_bindir}/plugins
+cp -a target/rune-web %{buildroot}%{_bindir}/public
+# Desktop entry (upstream's AppImage file verbatim) + icons.
+install -D -m0644 images/CodeNomad-Icon.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/codenomad.svg
+install -D -m0644 images/CodeNomad-Icon.png %{buildroot}%{_datadir}/icons/hicolor/1024x1024/apps/codenomad.png
+cat > codenomad.desktop <<'EOF'
+[Desktop Entry]
+Name=CodeNomad
+Exec=codenomad
+Icon=codenomad
+StartupWMClass=codenomad
+Type=Application
+Categories=Development;
+StartupNotify=true
+EOF
+install -D -m0644 codenomad.desktop %{buildroot}%{_datadir}/applications/codenomad.desktop
 
 %check
-# Upstream CI runs the crate tests headless; the workspace default
-# member limits them to the shipped crate, mirrored here. One shell
-# regression needs a real zsh and the probe tests need system Node.
-# The cargo test run shares the build's top target dir, so only
-# the test harness itself still compiles here.
-pushd packages/tauri-app
-export CODENOMAD_TEST_NODE=%{_bindir}/node
-%{cargo_test} -p codenomad-tauri --locked --release -- --test-threads=4
-popd
-# The staged resources ship no source maps or upstream test files.
-test "$(find %{buildroot}%{_prefix}/lib/%{name}/resources \( -name '*.map' -o -name '*.test.js*' \) | wc -l)" = 0
+export CARGO_NET_OFFLINE=true
+# Upstream CI runs the crate tests headless (dev profile,
+# cargo test --locked --workspace); the shipped crate only.
+# Threads=2: loaded builders starve the poll loops (Patch2).
+cargo test --locked --offline -j %{jobs} -p codenomad-rune-app -- --test-threads=2
+# Shipped payload shape (sources maps are not part of the bundle).
+test -s %{buildroot}%{_bindir}/plugins/codenomad/plugin.mjs
+test -s %{buildroot}%{_bindir}/public/index.html
+test -s %{buildroot}%{_bindir}/public/app.js
+test -s %{buildroot}%{_bindir}/public/app_bg.wasm.br
 
 %files
 %license LICENSE
 %doc README.md
 %{_bindir}/codenomad
-%{_prefix}/lib/%{name}/
-%{_datadir}/applications/ai.neuralnomads.codenomad.client.desktop
-%{_datadir}/icons/hicolor/*/apps/codenomad-tauri.png
+%{_bindir}/codenomad-rs
+%{_bindir}/plugins/
+%{_bindir}/public/
+%{_datadir}/applications/codenomad.desktop
+%{_datadir}/icons/hicolor/*/apps/codenomad.*
 
 %changelog

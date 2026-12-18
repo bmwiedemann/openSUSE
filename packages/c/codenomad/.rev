@@ -48,4 +48,14 @@
 - Leap 16.0 builds disabled in package meta (upstream needs Node 24, 16.0 default is v22).</comment>
     <requestid>1405781</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>fda08c9ff10da375243bdeb7b3d234be</srcmd5>
+    <version>2.0.0</version>
+    <time>1797626712</time>
+    <user>dimstar_suse</user>
+    <comment>Update codenomad to 2.0.0: full rewrite, Rust desktop and server, WASM web bundle.
+- %check flake fix: fixture deadlines up (gh#2742), test-threads=2.
+- Leap 16.1 x86_64 red: Leap rust lacks wasm32 stdlib; TW ships it.</comment>
+    <requestid>1406900</requestid>
+  </revision>
 </revisionlist>

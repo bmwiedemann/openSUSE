@@ -1,0 +1,46 @@
+--- a/scripts/rune/bundle-web.mjs
++++ b/scripts/rune/bundle-web.mjs
+@@ -10,7 +10,6 @@
+ import {parseArgs} from 'node:util'
+ import path from 'node:path'
+ import {constants, createBrotliCompress, createGzip} from 'node:zlib'
+-import sharp from 'sharp'
+ import {pairShell, shell, themeCss} from './web-shell.mjs'
+ import {bundleMermaid, runeSource} from './source.mjs'
+ 
+@@ -68,7 +67,8 @@
+ async function compressBuffer(file, transform) {const chunks = []; await pipeline(createReadStream(file), transform, new Writable({write(chunk, _encoding, done) {chunks.push(chunk); done()}})); return Buffer.concat(chunks)}
+ try {
+   await run(bindgen, ['--target', 'web', '--out-dir', staging, '--out-name', 'app', '--remove-name-section', values.wasm])
+-  await copyFile(path.resolve(rune, '../rune-highlights/vendor/highlights.wasm'), path.join(staging, 'highlights.wasm'))
++  // PATCH-FIX-OPENSUSE: the vendored rune-highlights crate dir is versioned.
++  await copyFile(path.resolve(rune, '../rune-highlights-0.0.1/vendor/highlights.wasm'), path.join(staging, 'highlights.wasm'))
+   // Path dependencies in the guest must not reuse another Rune checkout's intermediates.
+   const checkout = createHash('sha256').update(path.resolve(rune, '../..')).digest('hex').slice(0, 16)
+   await bundleMermaid(run, rune, path.join(target, checkout), staging)
+@@ -102,9 +102,10 @@
+   await writeFile(path.join(staging, 'theme.css'), css)
+   await writeFile(path.join(staging, 'shell.css'), pageStyle)
+   const icon = path.join(root, 'images/CodeNomad-Icon-32.png')
+-  const dot = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="25" cy="7" r="6" fill="#dc2626" stroke="#fff" stroke-width="2"/></svg>')
+   await copyFile(icon, path.join(staging, 'favicon.png'))
+-  await sharp(icon).composite([{input:dot}]).png().toFile(path.join(staging, 'favicon-unread.png'))
++  // PATCH-FIX-OPENSUSE: sharp is unavailable offline; the red-dot overlay
++  // on favicon-unread.png is cosmetic, ship the plain icon twice.
++  await copyFile(icon, path.join(staging, 'favicon-unread.png'))
+   await writeFile(path.join(staging, 'index.html'), shell(messages.fr, index.directions.fr))
+   const uiVersion = process.env.CODENOMAD_RUNE_VERSION?.trim()
+   if (uiVersion) await writeFile(path.join(staging, 'ui-version.json'), JSON.stringify({uiVersion}) + '\n')
+--- a/scripts/rune/source.mjs
++++ b/scripts/rune/source.mjs
+@@ -20,7 +20,9 @@
+ 
+ export async function bundleMermaid(run, rune, target, staging) {
+   const runeRoot = path.resolve(rune, '../..')
+-  const guest = path.join(runeRoot, 'tools/mermaid-wasm')
++  // PATCH-FIX-OPENSUSE: the Rune repo tools/ tree is not in the vendored
++  // crate; point at the unpacked rune-tools source instead.
++  const guest = process.env.CODENOMAD_RUNE_MERMAID_GUEST || path.join(runeRoot, 'tools/mermaid-wasm')
+   // Cargo releases its build lock before we copy the WASM. Share only intermediates.
+   const guestTarget = path.join(staging, 'mermaid-target')
+   const env = {...process.env, CARGO_BUILD_BUILD_DIR: path.join(target, 'mermaid-wasm')}

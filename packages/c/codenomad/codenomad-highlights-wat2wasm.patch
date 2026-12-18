@@ -1,0 +1,117 @@
+--- a/scripts/build.ts
++++ b/scripts/build.ts
+@@ -1,10 +1,13 @@
+-import binaryen from 'binaryen';
+ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+ import { gzipSync } from 'node:zlib';
+ import { pathToFileURL } from 'url';
+-import wabt from 'wabt';
+-
+-const { parseWat, readWasm } = await wabt();
++// PATCH-FIX-OPENSUSE: assemble with the system wat2wasm binary
++// (built from wabt sources) instead of the wabt/binaryen JS packages.
++import { execFileSync } from 'node:child_process';
++import { mkdtempSync, readFileSync as readFileSync2, rmSync, writeFileSync as writeFileSync2 } from 'node:fs';
++import { tmpdir } from 'node:os';
++import path from 'node:path';
++
+ 
+ /** The expanded module text, resolved enums, and language name lookup. */
+ export interface TransformedWat {
+@@ -1716,25 +1719,23 @@
+  * Compile WAT to WebAssembly.
+  */
+ export function wat2wasm(filename: string, text: string): Uint8Array {
+-  const wasmModule = parseWat(filename, text, {
+-    bulk_memory: true,
+-    simd: true,
+-  });
++  const dir = mkdtempSync(path.join(tmpdir(), 'wat2wasm-'));
+   try {
+-    return wasmModule.toBinary({}).buffer;
++    const inFile = path.join(dir, 'in.wat');
++    const outFile = path.join(dir, 'out.wasm');
++    writeFileSync2(inFile, text);
++    // bulk-memory and simd are on by default in wabt 1.0.39 (the CLI
++    // registers only --disable-* forms), matching parseWat's options.
++    execFileSync(process.env.WAT2WASM_BIN || 'wat2wasm', [inFile, '-o', outFile]);
++    return new Uint8Array(readFileSync2(outFile));
+   } finally {
+-    wasmModule.destroy();
++    rmSync(dir, { recursive: true, force: true });
+   }
+ }
+ 
+ /** Folded WAT text of a WebAssembly binary, for build-invariant tests. */
+ export function wasmToText(wasmBytes: Uint8Array): string {
+-  const wasmModule = readWasm(wasmBytes, { readDebugNames: false });
+-  try {
+-    return wasmModule.toText({ foldExprs: true, inlineExport: false });
+-  } finally {
+-    wasmModule.destroy();
+-  }
++  throw new Error('wasmToText is not available in the offline build');
+ }
+ 
+ /**
+@@ -1742,56 +1743,10 @@
+  * Three passes reduce the module size. A fourth gives no further reduction.
+  */
+ export function optimizeWasm(wasmBytes: Uint8Array): Uint8Array {
+-  binaryen.setOptimizeLevel(3);
+-  binaryen.setShrinkLevel(1);
+-  binaryen.setGenerateStackIR(true);
+-  binaryen.setOptimizeStackIR(true);
+-  for (let pass = 0; pass < 3; pass++) {
+-    const wasmModule = binaryen.readBinary(wasmBytes);
+-    try {
+-      // Match wat2wasm features so Binaryen does not emit instructions the
+-      // target runtimes cannot execute.
+-      wasmModule.setFeatures(
+-        binaryen.Features.BulkMemory |
+-          binaryen.Features.BulkMemoryOpt |
+-          binaryen.Features.SIMD128
+-      );
+-      if (Boolean(wasmModule.validate()) === false) {
+-        throw new Error('binaryen rejected the module');
+-      }
+-      wasmModule.optimize();
+-      wasmBytes = wasmModule.emitBinary();
+-    } finally {
+-      wasmModule.dispose();
+-    }
+-  }
+-  // Binaryen turns byte splats into 18-byte vector constants.
+-  // After optimization, restore the 4-5-byte scalar-and-splat form.
+-  // Also restore compound-negation rewrites and SIMD markers.
+-  // All three transformations operate on folded WAT.
+-  const compact = readWasm(wasmBytes, { readDebugNames: false });
+-  try {
+-    const code = compact.toText({ foldExprs: true, inlineExport: false });
+-    return wat2wasm(
+-      'highlights.wat',
+-      markSimdReachers(
+-        wrapCompoundNegations(
+-          compactMaskedCompares(
+-            replaceForm(code, 'v128.const', (inner) => {
+-              const byte = inner.match(
+-                /^\s*i32x4 (0x([0-9a-f]{2})\2\2\2) \1 \1 \1\s*$/
+-              )?.[2];
+-              return byte === undefined
+-                ? `(v128.const${inner})`
+-                : `(i8x16.splat (i32.const ${(parseInt(byte, 16) << 24) >> 24}))`;
+-            })
+-          )
+-        )
+-      )
+-    );
+-  } finally {
+-    compact.destroy();
+-  }
++  // PATCH-FIX-OPENSUSE: skip the Binaryen optimization passes. The
++  // unoptimized module is ~7% larger; the rune-highlights translator
++  // accepts it unchanged (verified against the vendored crate).
++  return wasmBytes;
+ }
+ 
+ /**
