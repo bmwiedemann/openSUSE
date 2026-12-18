@@ -1,4 +1,127 @@
 -------------------------------------------------------------------
+Fri Dec 18 05:36:59 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 8.4.2.1:
+  * Fix Fish shell completion broken by multi-line option help text
+  * Remove stray leading space before (DEPRECATED) with empty help text
+  * Mark Group subcommand as optional ([COMMAND]) if invoke_without_command
+  * Flush after each write in echo_via_pager so generators stream output
+  * Avoid closing borrowed stdout in echo_via_pager and get_pager_file
+  * Fix double square brackets in CLI usage synopsis for optional args
+  * Resolve package_name via packages_distributions in version_option
+  * Make get_parameter_source() available during eager callbacks and type
+    conversion
+  * Fix shell completion of Enum values used as Choice options
+  * Fix empty byte-string handling in echo
+  * Fix closed file error with echo_via_pager
+  * Make ParamType a generic ABC, narrow convert() return types, and type
+    to_info_dict() with TypedDict subclasses
+  * Extract _guess_type in convert_type and add typing.overload signatures
+  * Make Parameter an ABC and type Parameter.name as str ("" if unexposed)
+  * Split string values from default_map for nargs > 1 or Tuple parameters
+  * Auto-detect type=UNPROCESSED for non-basic flag_value types
+  * Pick non-shadowed help option names in error hints via
+    get_help_option_names
+  * Pass prompt text directly to readline on non-Windows platforms
+  * Fix Fish shell completion errors with newlines in option help text
+  * Add NoSuchCommand exception with suggestions for misspelled commands
+  * Use ValueError message when conversion in FuncParamType fails
+  * Add click.get_pager_file for file-like access to an output pager
+  * Measure visible characters in wrap_text, ignoring ANSI escape sequences
+  * Fix HelpFormatter.write_usage emitting a blank line when args is empty
+  * Show custom type error messages on prompt validation failure with
+    hide_input=True
+  * Add capture="sys"|"fd" to CliRunner and revert fileno() exposure in
+    default mode
+  * Mark additional built-in strings with gettext() for translation
+  * Fix feature switch groups dropping explicit default via source-aware
+    arbitration
+  * Fix missing space before (DEPRECATED) on options and localize label
+  * Use shlex.split for pager and editor commands, removing shell=True
+  * Fix TypeError rendering help for defaults lacking str equality
+  * Fix pager test pollution under parallel execution using tmp_path
+  * Treat Sentinel.UNSET values in default_map as absent
+  * Patch pdb.Pdb in CliRunner isolation so debuggers use real terminal
+  * Add optional randomized parallel test execution (pytest-randomly/xdist)
+  * Show custom show_default string in prompts
+  * Only substitute flag_value for default=True on non-boolean flags
+  * Mark make_default_short_help as private API
+  * Expose fileno() on CliRunner redirected streams
+  * Change ParameterSource to IntEnum ordered from most to least explicit
+  * Allow flag_value options with is_flag=False to be used without value
+  * Hide Sentinel.UNSET values as None in lookup_default()
+  * Prevent _NamedTextIOWrapper from closing streams owned by StreamMixer
+  * Add CliRunner stream lifecycle and stress tests
+  * Fix callable flag_value being instantiated when default=True
+  * Preserve pager arguments when calling subprocess.Popen
+  * Replace Sentinel.UNSET defaults with None in Context.invoke()
+  * Defer Sentinel.UNSET conversion for multiple parameters with same name
+  * Hide Sentinel.UNSET as None when looking up parameters in callbacks
+  * Fix rendering when prompt and confirm prompt_suffix is empty
+  * Skip type_cast_value when Sentinel.UNSET is found during parsing
+  * Preserve flag option default values as-is (except default=True)
+  * Allow default on Argument when nargs = -1
+  * Show correct autocomplete value for nargs with flag options
+  * Fix quoted and escaped parameters in Fish autocompletion
+  * Lazily import shutil
+  * Forward exception info to resources in Context.with_resource()
+  * Fix regression in EOF handling in CliRunner
+  * Fix reconciliation of default, flag_value, and type for flag options
+  * Allow Sequence[str] for param_hint in BadParameter and MissingParameter
+  * Use Enum choice values to render default values in help output
+  * Fix Zsh completion for items containing colons
+  * Omit envvar in error hint when not configured
+  * Fix race in StreamMixer finalization under multi-threaded tests
+  * Fix flag value handling for flag options with a provided type
+  * Fix shell completion for nested groups
+  * Flush sys.stderr at the end of CliRunner.invoke
+  * Fix EOF handling for stdin input in CliRunner
+  * Drop support for Python 3.7, 3.8, and 3.9
+  * Switch packaging metadata to pyproject.toml and build with flit_core
+  * Deprecate __version__, BaseCommand, MultiCommand, OptionParser, and
+    parser module; move split_arg_string to shell_completion
+  * Enable deferred evaluation of annotations (from __future__ import
+    annotations)
+  * Strip _command, _cmd, _group, and _grp suffixes from command names
+  * Show types.ParamType.name for Choice options when show_choices=False
+  * Omit default values in prompts when Option.show_default is False
+  * Add Option.get_help_extra method
+  * Keep stdout and stderr independent in CliRunner; remove mix_stderr
+  * Show environment variable in error messages when Option.show_envvar
+  * Call Context.close on exit to close registered callbacks and resources
+  * Add ProgressBar(hidden: bool) parameter
+  * Emit UserWarning when multiple parameters use the same name
+  * Prefer Option.flag_value over Option.envvar when both are set
+  * Add Choice.get_invalid_choice_message method
+  * Exit with code 2 when help is shown via no_args_is_help
+  * Close contexts created during shell completion (fixes ResourceWarning)
+  * Support iterable of filenames in click.edit() and fix its return typing
+  * Specialize typing of progressbar(length=...) as ProgressBar[int]
+  * Terminate pager on generator error, close pipe, and propagate
+    KeyboardInterrupt in echo_via_pager
+  * Support deprecated: bool | str on options and arguments; change
+    deprecated help format to (DEPRECATED)
+  * Add catch_exceptions parameter to CliRunner
+  * Avoid setting Option.flag_value default from Option.default when
+    is_flag=False
+  * Fix click.edit typing
+  * Make Choice generic over any iterable value (supporting Enums)
+  * Fix help option defaults with custom class; remove HelpOption
+  * Fix type hints for click.open_file()
+  * Fix invalid click.Path error message wrapping across multiple lines
+  * Display empty string "" as default value in option help
+  * Show correct flag default value when using default_map
+  * Cache help option generated by help_option_names to keep eagerness
+  * Replace os.system uses with subprocess.Popen
+  * Use context color setting when displaying command exceptions
+  * Improve error message when defining an option with an invalid name
+  * Deduplicate code generating default --help option
+  * Reset patched _compat.should_strip_ansi in CliRunner
+- Drop archiveversion macro.
+- Add patch support-pytest-9.1.patch:
+  * Support changes required by pytest 9.1.
+
+-------------------------------------------------------------------
 Sun Jan 14 15:48:21 UTC 2024 - Ben Greiner <code@bnavigator.de>
 
 - Update to 8.1.7.0+async

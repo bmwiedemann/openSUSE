@@ -32,4 +32,41 @@
     <comment></comment>
     <requestid>1138798</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>09427a6ae4309ab6dac2f2f7da2a45f9</srcmd5>
+    <version>8.4.2.1</version>
+    <time>1797626718</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 8.4.2.1:
+  * Fix Fish shell completion broken by multi-line option help text
+  * Remove stray leading space before (DEPRECATED) with empty help text
+  * Mark Group subcommand as optional ([COMMAND]) if invoke_without_command
+  * Flush after each write in echo_via_pager so generators stream output
+  * Avoid closing borrowed stdout in echo_via_pager and get_pager_file
+  * Fix double square brackets in CLI usage synopsis for optional args
+  * Resolve package_name via packages_distributions in version_option
+  * Make get_parameter_source() available during eager callbacks and type
+    conversion
+  * Fix shell completion of Enum values used as Choice options
+  * Fix empty byte-string handling in echo
+  * Fix closed file error with echo_via_pager
+  * Make ParamType a generic ABC, narrow convert() return types, and type
+    to_info_dict() with TypedDict subclasses
+  * Extract _guess_type in convert_type and add typing.overload signatures
+  * Make Parameter an ABC and type Parameter.name as str (&quot;&quot; if unexposed)
+  * Split string values from default_map for nargs &gt; 1 or Tuple parameters
+  * Auto-detect type=UNPROCESSED for non-basic flag_value types
+  * Pick non-shadowed help option names in error hints via
+    get_help_option_names
+  * Pass prompt text directly to readline on non-Windows platforms
+  * Fix Fish shell completion errors with newlines in option help text
+  * Add NoSuchCommand exception with suggestions for misspelled commands
+  * Use ValueError message when conversion in FuncParamType fails
+  * Add click.get_pager_file for file-like access to an output pager
+  * Measure visible characters in wrap_text, ignoring ANSI escape sequences
+  * Fix HelpFormatter.write_usage emitting a blank line when args is empty
+  * Show custom type error messages on prompt validation failure with
+    hide_input=True</comment>
+    <requestid>1406930</requestid>
+  </revision>
 </revisionlist>
