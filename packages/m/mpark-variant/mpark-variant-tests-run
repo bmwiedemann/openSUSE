@@ -1,0 +1,83 @@
+#!/bin/sh
+#
+# Build and run the upstream MPark.Variant test suite against the installed
+# mpark_variant headers and print one SUMMARY line.
+#
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+
+tmp=$(mktemp -d "${TMPDIR:-/var/tmp}/mpark-variant-tests.XXXXXX") || {
+    echo "FAIL: cannot create a temporary directory"
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+}
+trap 'rm -rf "$tmp"' EXIT
+
+cp -a "$here/test" "$tmp/test" || {
+    echo "FAIL: cannot copy the test sources"
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+}
+cp -a "$here/3rdparty" "$tmp/3rdparty" || {
+    echo "FAIL: cannot copy the bundled googletest sources"
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+}
+cp "$here/CMakeLists.txt" "$tmp/CMakeLists.txt" || {
+    echo "FAIL: cannot copy the test CMakeLists.txt"
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+}
+
+if ! cmake -S "$tmp" -B "$tmp/build" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_CXX_FLAGS=-w \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+        -DBUILD_GMOCK=OFF \
+        -DINSTALL_GTEST=OFF >"$tmp/configure.log" 2>&1; then
+    echo "FAIL configure"
+    sed 's/^/    /' "$tmp/configure.log"
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+fi
+
+if ! cmake --build "$tmp/build" --parallel 2 >"$tmp/build.log" 2>&1; then
+    echo "FAIL build"
+    tail -n 100 "$tmp/build.log" | sed 's/^/    /'
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+fi
+
+(
+    cd "$tmp/build" || exit 1
+    ctest --output-on-failure
+) >"$tmp/ctest.log" 2>&1
+rc=$?
+
+total=$(sed -n 's/.*out of \([0-9][0-9]*\).*/\1/p' "$tmp/ctest.log" | tail -n 1)
+failed=$(sed -n 's/.* \([0-9][0-9]*\) tests failed out of.*/\1/p' "$tmp/ctest.log" | tail -n 1)
+[ -n "${total:-}" ] || total=0
+[ -n "${failed:-}" ] || failed=0
+
+if [ "$rc" -ne 0 ] || [ "$failed" -ne 0 ]; then
+    if [ "$failed" -eq 0 ]; then
+        echo "FAIL: ctest exited $rc"
+        failed=1
+    else
+        echo "FAIL: $failed of $total tests failed"
+    fi
+    sed 's/^/    /' "$tmp/ctest.log"
+    pass=$((total - failed))
+    [ "$pass" -ge 0 ] || pass=0
+    echo "SUMMARY: pass=$pass fail=$failed skip=0"
+    exit 1
+fi
+
+if [ "$total" -le 0 ]; then
+    echo "FAIL: no tests were run"
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+fi
+
+echo "SUMMARY: pass=$total fail=0 skip=0"

@@ -1,0 +1,9 @@
+# The MPark.Variant test suite ships C++ sources on purpose: the runner
+# compiles them against the installed headers at test time. The path is not
+# hardcoded because %{_libexecdir} is /usr/libexec on Tumbleweed and
+# /usr/lib on Leap/SLE 15.
+addFilter("mpark-variant-tests.*devel-file-in-non-devel-package .*/mpark-variant-tests/.*")
+
+# MPark.Variant is header only, so mpark-variant-devel is the package under
+# test here, not a build-time dependency of the tests.
+addFilter("mpark-variant-tests.*devel-dependency mpark-variant-devel")

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 04:31:26 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the mpark-variant-tests subpackage with the upstream test
+  suite. Run /usr/libexec/mpark-variant-tests/run to build and
+  run the tests against the installed headers.
+
+-------------------------------------------------------------------
 Sat Mar 15 19:37:17 UTC 2025 - dheidler@suse.de
 
 - Update to version 1.4.0+20210816.23cb94f:
