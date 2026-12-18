@@ -51,4 +51,12 @@
     <comment>Update python-llguidance to 1.10.1: release-wheel fix for free-threaded 3.14t/3.15t, no library changes; registry re-vendored.</comment>
     <requestid>1406712</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>654e612725cea84f2318cf9c66dfea65</srcmd5>
+    <version>1.11.0</version>
+    <time>1797626747</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-llguidance to 1.11.0: C API split (breaking for C/C++), Python bindings unchanged, registry re-vendored.</comment>
+    <requestid>1407006</requestid>
+  </revision>
 </revisionlist>

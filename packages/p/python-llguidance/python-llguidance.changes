@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:55:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.11.0:
+  * BREAKING (C/C++ FFI): split the C API into llguidance_c_impl
+    and llguidance_c; build libllguidance from the repository
+    root (cargo build --release -p llguidance_c), its crate
+    moved to c/artifact
+  * llguidance.h is no longer copied into target/<profile>/;
+    add c/ to the include path instead
+  * Add llguidance_c_impl for Rust crates that call the C API
+    from C/C++ code or bundle it; it provides the header
+    directory to build scripts as DEP_LLGUIDANCE_INCLUDE
+  * No changes to the Python bindings in this release
+- Re-generate registry.tar.zst via the cargo_vendor service:
+  the only vendored crate that moves is cc 1.14.0 -> 1.15.0
+  (build dependency of the new C consumer tests; not linked
+  into the Python extension). The linked crate set is
+  unchanged (116 crates), so License: is unchanged
+
+-------------------------------------------------------------------
 Thu Dec 17 06:13:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.10.1:
