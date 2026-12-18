@@ -544,4 +544,15 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1400279</requestid>
   </revision>
+  <revision rev="44" vrev="44">
+    <srcmd5>d7c5bf8c78c8ce5ccb2c391068dd2f98</srcmd5>
+    <version>0</version>
+    <time>1797626628</time>
+    <user>dimstar_suse</user>
+    <comment>- Version 26
+
+- Configure Tumbleweed and Slowroll to resize existing partitions
+  by default instead of deleting (gh#agama-project/agama#4361).</comment>
+    <requestid>1406353</requestid>
+  </revision>
 </revisionlist>
