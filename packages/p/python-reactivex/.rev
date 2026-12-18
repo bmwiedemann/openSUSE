@@ -67,4 +67,41 @@
 - Drop patch fix-python314-test.patch, no longer required.</comment>
     <requestid>1368262</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>de04dd6b7a39898f62292d6d15f9ef44</srcmd5>
+    <version>6.1.2</version>
+    <time>1797626715</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 6.1.2:
+  * Make NotSet hashable
+  * Forget one-shot wx timers once they fire
+  * Expose subject_factory and mapper in fluent multicast
+  * Keep a window open when a count-window subscriber raises
+  * Serialize reentrant count-window notifications
+  * Forward iterator read errors to subscriber
+  * Restart dead EventLoopScheduler thread
+  * Do not swallow exceptions thrown by downstream observers in
+    from_iterable
+  * Add zip_latest operator
+  * Use identity for with_latest_from readiness
+  * Drain bounded merge subscriptions without recursion
+  * Release using resources when subscription raises
+  * Isolate and complete callback subscriptions
+  * Isolate recovery source iterators per subscription
+  * Terminate window on closing mapper failure
+  * Snapshot groups during terminal fanout
+  * Keep sequence comparer arguments in source order
+  * Create zip iterable iterator per subscription
+  * Preserve pending debounce values during reentrant delivery
+  * Latch timeout before subscribing to fallback
+  * Snapshot join recipients before callback fanout
+  * Release each mapped delay only once
+  * Preserve source-relative mixed slice bounds
+  * Drop Python 3.10 and support Python 3.15
+  * Add concat_all operator
+  * Compare OnNext payloads by value
+  * Synchronize window_with_time_or_count
+  * Route distinct comparer failures to on_error</comment>
+    <requestid>1406926</requestid>
+  </revision>
 </revisionlist>

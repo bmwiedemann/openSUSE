@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Fri Dec 18 04:32:30 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 6.1.2:
+  * Make NotSet hashable
+  * Forget one-shot wx timers once they fire
+  * Expose subject_factory and mapper in fluent multicast
+  * Keep a window open when a count-window subscriber raises
+  * Serialize reentrant count-window notifications
+  * Forward iterator read errors to subscriber
+  * Restart dead EventLoopScheduler thread
+  * Do not swallow exceptions thrown by downstream observers in
+    from_iterable
+  * Add zip_latest operator
+  * Use identity for with_latest_from readiness
+  * Drain bounded merge subscriptions without recursion
+  * Release using resources when subscription raises
+  * Isolate and complete callback subscriptions
+  * Isolate recovery source iterators per subscription
+  * Terminate window on closing mapper failure
+  * Snapshot groups during terminal fanout
+  * Keep sequence comparer arguments in source order
+  * Create zip iterable iterator per subscription
+  * Preserve pending debounce values during reentrant delivery
+  * Latch timeout before subscribing to fallback
+  * Snapshot join recipients before callback fanout
+  * Release each mapped delay only once
+  * Preserve source-relative mixed slice bounds
+  * Drop Python 3.10 and support Python 3.15
+  * Add concat_all operator
+  * Compare OnNext payloads by value
+  * Synchronize window_with_time_or_count
+  * Route distinct comparer failures to on_error
+  * Preserve None values in skip_last
+  * Preserve fallback scheduler after timeout completion
+
+-------------------------------------------------------------------
 Wed Jul 29 01:28:45 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 5.1.0:

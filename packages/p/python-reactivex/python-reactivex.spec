@@ -18,14 +18,14 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-reactivex
-Version:        5.1.0
+Version:        6.1.2
 Release:        0
 Summary:        ReactiveX (Rx) for Python
 License:        MIT
 URL:            https://reactivex.io
 # SourceRepository: https://github.com/ReactiveX/RxPY
 Source:         https://github.com/ReactiveX/RxPY/archive/refs/tags/v%{version}.tar.gz#/reactivex-%{version}-gh.tar.gz
-BuildRequires:  %{python_module base >= 3.10}
+BuildRequires:  %{python_module base >= 3.11}
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
 BuildRequires:  fdupes
@@ -36,6 +36,7 @@ BuildArch:      noarch
 BuildRequires:  %{python_module pytest-asyncio}
 BuildRequires:  %{python_module pytest-xdist}
 BuildRequires:  %{python_module pytest}
+BuildRequires:  %{python_module tk}
 BuildRequires:  %{python_module typing-extensions >= 4.15.0}
 # /SECTION
 %python_subpackages
