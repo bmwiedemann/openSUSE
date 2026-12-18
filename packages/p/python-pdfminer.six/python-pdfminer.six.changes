@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Fri Dec 18 03:49:28 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Address 3 CVEs:
+  * CVE-2026-148941: ImageWriter._create_unique_image_name() path traversal
+    (bsc#1295926)
+    - Add patch CVE-2026-148941.patch
+  * CVE-2026-148942: infinite loop in resolve1()/resolve_all() on circular
+    indirect references (bsc#1295928)
+    - Add patch CVE-2026-148942.patch
+  * CVE-2026-152863: quadratic backtracking in ascii85decode() delimiter
+    stripping (bsc#1296155)
+    - Add patch CVE-2026-152863.patch
+
+-------------------------------------------------------------------
 Mon Mar 30 20:31:33 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 20260107:

@@ -186,4 +186,21 @@
   * Unused methods close, tell and poll on PSBaseParser</comment>
     <requestid>1343763</requestid>
   </revision>
+  <revision rev="14" vrev="2">
+    <srcmd5>5fcd80895a3a027ae6c1c1af3f55643a</srcmd5>
+    <version>20260107</version>
+    <time>1797626714</time>
+    <user>dimstar_suse</user>
+    <comment>- Address 3 CVEs:
+  * CVE-2026-148941: ImageWriter._create_unique_image_name() path traversal
+    (bsc#1295926)
+    - Add patch CVE-2026-148941.patch
+  * CVE-2026-148942: infinite loop in resolve1()/resolve_all() on circular
+    indirect references (bsc#1295928)
+    - Add patch CVE-2026-148942.patch
+  * CVE-2026-152863: quadratic backtracking in ascii85decode() delimiter
+    stripping (bsc#1296155)
+    - Add patch CVE-2026-152863.patch</comment>
+    <requestid>1406923</requestid>
+  </revision>
 </revisionlist>

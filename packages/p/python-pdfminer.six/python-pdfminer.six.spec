@@ -29,6 +29,12 @@ Summary:        PDF parser and analyzer
 License:        MIT
 URL:            https://github.com/pdfminer/pdfminer.six
 Source:         https://github.com/pdfminer/pdfminer.six/archive/%{version}.tar.gz#/pdfminer.six-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM CVE-2026-148941.patch bsc#1295926 gh#pdfminer/pdfminer.six#1303
+Patch0:         CVE-2026-148941.patch
+# PATCH-FIX-UPSTREAM CVE-2026-148942.patch bsc#1295928 gh#pdfminer/pdfminer.six#1346
+Patch1:         CVE-2026-148942.patch
+# PATCH-FIX-UPSTREAM CVE-2026-152863.patch bsc#1296155 gh#pdfminer/pdfminer.six#1367
+Patch2:         CVE-2026-152863.patch
 BuildRequires:  %{python_module base >= 3.9}
 BuildRequires:  %{python_module charset-normalizer >= 2.0.0}
 BuildRequires:  %{python_module cryptography >= 36.0.0}
