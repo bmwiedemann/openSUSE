@@ -18,8 +18,9 @@
 
 %global pkg_name skylighting-format-blaze-html
 %bcond_with ghc_prof
+%bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.1.2.2
+Version:        0.1.3
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        HTML formatter for skylighting syntax highlighting library
@@ -83,6 +84,9 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %install
 %ghc_lib_install
+
+%check
+%cabal_test
 
 %post devel
 %ghc_pkg_recache
