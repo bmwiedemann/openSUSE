@@ -19,7 +19,7 @@
 
 %define sover 10
 Name:           radcli
-Version:        2.0.2
+Version:        2.0.3
 Release:        0
 Summary:        A RADIUS client library
 License:        BSD-2-Clause AND MIT
