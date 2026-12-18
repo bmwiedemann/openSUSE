@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:26:22 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 1.58.0:
+  * Expose an interface for listing catalogers.
+  * Fix the linux-kernel-cataloger emitting no package for arm64
+    kernel images.
+  * Fix the go-module-file-cataloger dropping required modules when
+    go.mod excludes a different version.
+  * Use the repository name from the Package.resolved source URL as
+    the Swift purl name, keeping its original case.
+  * Drop obsolete Group tags.
+  * Update dependencies, fixing GHSA-8r27-mm5g-38ww (GO-2026-6905)
+    and GO-2026-5932.
+
+-------------------------------------------------------------------
 Tue Nov 17 05:48:56 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.57.2:
