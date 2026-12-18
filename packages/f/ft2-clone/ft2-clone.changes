@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 18 14:11:38 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 2.32
+  * New feature in Smp. Ed.: If holding shift while clicking on
+    the sample data, you can extend the sample data mark.
+  * Sinc interpolation tweak (first kernel Kaiser beta: 10.1326 ->
+    9.6377).
+
+-------------------------------------------------------------------
 Sat Dec 12 11:41:41 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2.31
