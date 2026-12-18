@@ -1,0 +1,139 @@
+From 6f238e2bd99d31a17d8697077f00054460f1ba8d Mon Sep 17 00:00:00 2001
+From: Victor Zhestkov <vzhestkov@suse.com>
+Date: Wed, 16 Dec 2026 17:42:21 +0300
+Subject: [PATCH] Show minion ID in rejected authentication warning
+ (bsc#1293378)
+
+* Include minion ID in rejected authentication warning
+
+When minimum_auth_version rejects a connection attempt, the warning
+message now includes the minion ID (extracted from the payload load).
+This allows administrators to quickly identify which minions are using
+outdated protocol versions and need upgrading.
+
+If the payload load is encrypted (not a dict), the message falls back
+to 'unknown minion' to avoid errors.
+
+Fixes #68671
+
+* Add missing opts in auth_minion_opts
+
+---------
+
+Co-authored-by: Ahmad Yasser <ahmadnis123@gmail.com>
+---
+ changelog/68671.fixed.md                  |  2 +
+ salt/channel/server.py                    | 10 +++-
+ tests/pytests/unit/channel/test_server.py | 58 +++++++++++++++++++++++
+ 3 files changed, 68 insertions(+), 2 deletions(-)
+ create mode 100644 changelog/68671.fixed.md
+
+diff --git a/changelog/68671.fixed.md b/changelog/68671.fixed.md
+new file mode 100644
+index 00000000000..c9a30e70525
+--- /dev/null
++++ b/changelog/68671.fixed.md
+@@ -0,0 +1,2 @@
++Improved the rejected authentication warning message to include the minion ID,
++making it easier for administrators to identify which minions need upgrading.
+diff --git a/salt/channel/server.py b/salt/channel/server.py
+index 7b6796e3b06..856e0b31888 100644
+--- a/salt/channel/server.py
++++ b/salt/channel/server.py
+@@ -146,9 +146,15 @@ class ReqServerChannel:
+         # Enforce minimum authentication protocol version to prevent downgrade attacks
+         minimum_version = self.opts.get("minimum_auth_version", 0)
+         if minimum_version > 0 and version < minimum_version:
++            load = payload.get("load")
++            if isinstance(load, dict):
++                minion_id = load.get("id", "unknown minion")
++            else:
++                minion_id = "unknown minion"
+             log.warning(
+-                "Rejected authentication attempt using protocol version %d "
+-                "(minimum required: %d)",
++                "Rejected authentication attempt from minion '%s' using "
++                "protocol version %d (minimum required: %d)",
++                minion_id,
+                 version,
+                 minimum_version,
+             )
+diff --git a/tests/pytests/unit/channel/test_server.py b/tests/pytests/unit/channel/test_server.py
+index 5ebd5ef83bc..4f070fb1593 100644
+--- a/tests/pytests/unit/channel/test_server.py
++++ b/tests/pytests/unit/channel/test_server.py
+@@ -166,6 +166,8 @@ def auth_minion_opts(pki_dir, auth_master_opts):
+         "id": "test-minion",
+         "__role": "minion",
+         "keysize": 4096,
++        "encryption_algorithm": "OAEP-SHA1",
++        "signing_algorithm": "PKCS1v15-SHA1",
+     }
+ 
+ 
+@@ -327,6 +329,62 @@ def test_handle_message_version_extraction(auth_master_opts):
+     ), "Expected minimum auth version to be at least 3"
+ 
+ 
++async def test_auth_version_downgrade_warning_includes_minion_id(
++    pki_dir, auth_minion_opts, req_server, setup_accepted_minion, caplog
++):
++    """
++    Test that the rejected authentication warning includes the minion ID.
++
++    When minimum_auth_version rejects a connection, the warning message should
++    include the minion's ID so administrators can identify which minion needs
++    to be upgraded.
++    """
++    with salt.utils.files.fopen(str(pki_dir / "minion" / "minion.pub"), "r") as fp:
++        pub_key = fp.read()
++
++    load = {
++        "cmd": "_auth",
++        "id": "my-outdated-minion",
++        "pub": pub_key,
++        "enc_algo": auth_minion_opts["encryption_algorithm"],
++        "sig_algo": auth_minion_opts["signing_algorithm"],
++    }
++
++    payload = {"enc": "clear", "load": load, "version": 0}
++
++    import logging
++
++    with caplog.at_level(logging.WARNING, logger="salt.channel.server"):
++        ret = await req_server.handle_message(payload)
++
++    assert ret == "bad load"
++    assert any(
++        "my-outdated-minion" in record.message
++        for record in caplog.records
++        if record.levelno == logging.WARNING
++    ), "Expected minion ID 'my-outdated-minion' in the rejection warning message"
++
++
++async def test_auth_version_downgrade_warning_encrypted_load(req_server, caplog):
++    """
++    Test that the rejected authentication warning shows 'unknown minion' when
++    the load is not a dict (e.g., encrypted payload).
++    """
++    payload = {"enc": "aes", "load": b"encrypted-blob", "version": 0}
++
++    import logging
++
++    with caplog.at_level(logging.WARNING, logger="salt.channel.server"):
++        ret = await req_server.handle_message(payload)
++
++    assert ret == "bad load"
++    assert any(
++        "unknown minion" in record.message
++        for record in caplog.records
++        if record.levelno == logging.WARNING
++    ), "Expected 'unknown minion' in the rejection warning for encrypted payloads"
++
++
+ # Note: The remaining security bypasses (token, TTL, ID mismatch, session keys)
+ # are already tested via the parametrized downgrade tests above and the
+ # functional tests. The key regression test is ensuring old versions are rejected.
+-- 
+2.56.1
+

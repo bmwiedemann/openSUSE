@@ -1,0 +1,137 @@
+From e3f22774b8fbe640c5636d29d3555d143885db11 Mon Sep 17 00:00:00 2001
+From: Victor Zhestkov <vzhestkov@suse.com>
+Date: Wed, 16 Dec 2026 15:40:44 +0300
+Subject: [PATCH] Access pillar data while rendering (bsc#1293474)
+
+---
+ salt/loader/__init__.py   | 10 +++++++++-
+ salt/pillar/__init__.py   |  6 +++++-
+ tests/unit/test_pillar.py | 29 ++++++++++++++++++++++++++---
+ 3 files changed, 40 insertions(+), 5 deletions(-)
+
+diff --git a/salt/loader/__init__.py b/salt/loader/__init__.py
+index f09c6615909..be626d311ec 100644
+--- a/salt/loader/__init__.py
++++ b/salt/loader/__init__.py
+@@ -925,7 +925,13 @@ def ssh_wrapper(opts, functions=None, context=None, loaded_base_name=None):
+ 
+ 
+ def render(
+-    opts, functions, states=None, proxy=None, context=None, loaded_base_name=None
++    opts,
++    functions,
++    states=None,
++    proxy=None,
++    context=None,
++    pillar=None,
++    loaded_base_name=None,
+ ):
+     """
+     Returns the render modules
+@@ -947,6 +953,8 @@ def render(
+         "__grains__": opts.get("grains", {}),
+         "__context__": context,
+     }
++    if pillar is not None:
++        pack["__pillar__"] = pillar
+ 
+     if states:
+         pack["__states__"] = states
+diff --git a/salt/pillar/__init__.py b/salt/pillar/__init__.py
+index 599a236b17e..0896142f6f8 100644
+--- a/salt/pillar/__init__.py
++++ b/salt/pillar/__init__.py
+@@ -1264,7 +1264,11 @@ class Pillar:
+             if self.opts.get("ext_pillar_first", False):
+                 pillar, errors = self.ext_pillar(self.pillar_override)
+                 self.pillar_data.update(pillar)
+-                self.rend = salt.loader.render(self.opts, self.functions)
++                self.rend = salt.loader.render(
++                    self.opts,
++                    self.functions,
++                    pillar=self.pillar_data,
++                )
+                 matches = self.top_matches(top, reload=True)
+                 pillar, errors = self.render_pillar(matches, errors=errors)
+                 pillar = merge(
+diff --git a/tests/unit/test_pillar.py b/tests/unit/test_pillar.py
+index 67102eb2535..29e9279f67b 100644
+--- a/tests/unit/test_pillar.py
++++ b/tests/unit/test_pillar.py
+@@ -334,7 +334,7 @@ class PillarTestCase(TestCase):
+         """
+         opts = {
+             "optimization_order": [0, 1, 2],
+-            "renderer": "yaml",
++            "renderer": "yaml_jinja",
+             "renderer_blacklist": [],
+             "renderer_whitelist": [],
+             "state_top": "",
+@@ -343,6 +343,7 @@ class PillarTestCase(TestCase):
+             "saltenv": "base",
+             "file_roots": [],
+             "ext_pillar_first": True,
++            "pillar_safe_render_error": False,
+         }
+         grains = {
+             "os": "Ubuntu",
+@@ -360,7 +361,14 @@ class PillarTestCase(TestCase):
+             )
+             fc_mock = MockFileclient(
+                 cache_file=sls_files["top"]["dest"],
+-                list_states=["top", "ssh", "ssh.minion", "generic", "generic.minion"],
++                list_states=[
++                    "top",
++                    "ssh",
++                    "ssh.minion",
++                    "generic",
++                    "generic.minion",
++                    "rendr_condition",
++                ],
+                 get_state=sls_files,
+             )
+             with patch.object(
+@@ -375,7 +383,10 @@ class PillarTestCase(TestCase):
+                 ),
+             ):
+                 pillar = salt.pillar.Pillar(opts, grains, "mocked-minion", "base")
+-                self.assertEqual(pillar.compile_pillar()["generic"]["key1"], "value1")
++                compiled_pillar = pillar.compile_pillar()
++                self.assertNotIn("_errors", compiled_pillar)
++                self.assertEqual(compiled_pillar["generic"]["key1"], "value1")
++                self.assertIs(compiled_pillar["after_ext"], True)
+         finally:
+             shutil.rmtree(tempdir, ignore_errors=True)
+ 
+@@ -618,6 +629,8 @@ base:
+   'phase:alpha':
+     - match: pillar
+     - generic
++  '*':
++    - rendr_condition
+ """
+         top_file.write(salt.utils.stringutils.to_bytes(s))
+         top_file.flush()
+@@ -629,9 +642,19 @@ generic:
+ """
+         )
+         generic_file.flush()
++        rendr_condition_file = tempfile.NamedTemporaryFile(dir=tempdir, delete=False)
++        rendr_condition_file.write(
++            b"""
++{%- if pillar.get("phase") == "alpha" %}
++after_ext: True
++{%- endif %}
++"""
++        )
++        rendr_condition_file.flush()
+         return {
+             "top": {"path": "", "dest": top_file.name},
+             "generic": {"path": "", "dest": generic_file.name},
++            "rendr_condition": {"path": "", "dest": rendr_condition_file.name},
+         }
+ 
+     def _setup_test_topfile_sls(self, tempdir, nodegroup_order, glob_order):
+-- 
+2.56.1
+
