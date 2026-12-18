@@ -5,7 +5,7 @@
     <param name="changesgenerate">enable</param>
     <param name="filename">piglit</param>
     <param name="versionformat">1~%cd</param>
-    <param name="revision">fb2884b0835a25a1bd53f1163858c653d8b1c06d</param>
+    <param name="revision">055be0967342812763dff4e402b7a5c0d7c69b02</param>
   </service>
   <service mode="manual" name="set_version"/>
   <service name="tar" mode="buildtime"/>

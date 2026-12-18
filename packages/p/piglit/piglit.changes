@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:38:35 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1~20261215 (git main @ 055be096):
+  * New glsl-1.50 and arb_shader_storage_buffer_object linker
+    tests for uniform/buffer block name clashes, unnamed block
+    struct members, and block instance/uniform array resizing
+  * New arb_program_interface_query block-active-variables test
+    and glsl-es-3.10 execution tests for UBO offsets loaded in
+    nonuniform control flow and values after divergent exit
+  * rasterpos: test more vertex shaders linked with a fragment
+    shader; egl_ext_device_base: allow initialization errors
+    and merge results across multiple devices
+  * large-tex: fix mismatched texture/shader image formats and
+    incorrect GLSL 4.20 use on older contexts; gl-1.1
+    drawarrays-vertex-count: cull back faces
+  * util: fix fallback htobe32() byte-swap shifts; serializer:
+    pass SOURCE_DATE_EPOCH as an int mtime
+  * Full change set in the upstream git history.
+
+-------------------------------------------------------------------
 Sun Nov 29 14:03:19 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1~20261123 (git main @ fb2884b0):
@@ -3075,4 +3095,3 @@ Thu Jan 19 16:20:57 UTC 2017 - mimi.vx@gmail.com
 Mon Jul 11 10:49:11 UTC 2016 - msrb@suse.com
 
 - Update to latest version.
-
