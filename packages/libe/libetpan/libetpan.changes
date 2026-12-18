@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 17 12:34:56 UTC 2026 - olaf@aepfle.de
+
+- Add libetpan.2fb9cb9e63f0a28a305320e3703e0b19d9b1ec19.patch
+  gnutls: verify the peer certificate and bind it to the server name
+  (bsc#1296122 CVE-2026-152982)
+
+-------------------------------------------------------------------
 Tue Nov 24 12:34:56 UTC 2026 - olaf@aepfle.de
 
 - update to 2.0.1 (f1d6c70) via _service

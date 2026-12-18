@@ -26,6 +26,7 @@ License:        BSD-3-Clause
 URL:            https://www.etpan.org/libetpan.html
 Source0:        %name-%version.tar.xz
 Patch0:         %name.patch
+Patch1:         libetpan.2fb9cb9e63f0a28a305320e3703e0b19d9b1ec19.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
