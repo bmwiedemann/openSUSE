@@ -271,4 +271,12 @@ Vendored Go modules unchanged (go.mod/go.sum identical to 1.12.1).</comment>
     <comment>Update github-mcp-server to 2.3.0: security alert tools, PR artifact tools, Go 1.27.4.</comment>
     <requestid>1400522</requestid>
   </revision>
+  <revision rev="18" vrev="1">
+    <srcmd5>8328da0d1ee1699768d38381741b8b4f</srcmd5>
+    <version>2.4.1</version>
+    <time>1797626728</time>
+    <user>dimstar_suse</user>
+    <comment>Update github-mcp-server to 2.4.1: code_quality and auto-merge tools, issue planning statuses, repository identifier validation.</comment>
+    <requestid>1406976</requestid>
+  </revision>
 </revisionlist>

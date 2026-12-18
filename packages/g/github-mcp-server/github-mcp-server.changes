@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Fri Dec 18 07:04:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.4.1 (and 2.4.0, which it adds repository
+  identifier validation on top of):
+  * New list_code_quality_findings tool in the code_quality
+    toolset
+  * New pull request auto-merge tool
+  * Issue planning statuses, including a Draft status
+  * New automation group and Copilot task status tools
+  * Pull request artifact tools move to the revised
+    number-based artifact API (get/update/delete by
+    artifact number)
+  * Validate owner and repository identifiers as plain
+    names before building REST API paths
+  * Fix pull request triage labeling and skip previously
+    assessed pull requests
+  * Group minor and patch Dependabot updates per ecosystem
+  * Serve icon URLs instead of embedded icons in HTTP mode
+- Vendored modules: modelcontextprotocol go-sdk 1.8.0 ->
+  1.9.1, x/net 0.61.0 -> 0.65.0, jsonschema-go 0.4.3 ->
+  0.4.4, fuzzysearch 1.1.8 -> 1.1.9, plus x/sync, x/sys
+  and x/text
+
+-------------------------------------------------------------------
 Wed Nov 25 08:57:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.3.0:
@@ -363,4 +387,3 @@ Mon Aug  3 13:22:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
   are absent from the source, so the zero-configuration OAuth login is
   unavailable and a personal access token is used instead. Recorded in
   the package description rather than left to surprise users
-
