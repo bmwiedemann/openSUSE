@@ -1361,4 +1361,41 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1400861</requestid>
   </revision>
+  <revision rev="61" vrev="61">
+    <srcmd5>1b49f5dada18d0b9c28db4110566bbd2</srcmd5>
+    <version>0</version>
+    <time>1797626626</time>
+    <user>dimstar_suse</user>
+    <comment>- Version 26
+
+- Fix &quot;agama&quot; spec file to build on 32 bits ARM CPUs without
+  requiring libsuseconnect (bsc#1287606).
+
+- Enable apparmor if the pattern is installed unless the SELinux
+  pattern is installed too (bsc#1293232).
+
+- Fix logging registration code and other sensitive information
+  (bsc#1294215)
+
+- Properly handle malformed authorization token files.
+- Handle write error in agama-transfer.
+  (gh#agama-project/agama#4358)
+
+- Do not set &quot;YAST_SKIP_XML_VALIDATION&quot;, it has been removed
+  (related to gh#agama-project/agama#4266)
+
+- Prevent cross-site WebSocket hijacking of the terminal: reject
+  handshakes coming from a different origin (unless it is the one
+  given to --enable-cors) and set SameSite=Strict on the
+  authentication cookie (bsc#1287606).
+
+- Support setting the bootloader type (grub2, systemd-boot, none)
+  in the JSON configuration schema (bootloader.type).
+- Expose the proposed bootloader type in the proposal endpoint.
+  (gh#agama/agama-project#4277)
+
+- Export deprecated aliases for question answers and IEEE 802.1X
+  in OpenAPI schema (gh#agama-project/agama#4235, bsc#1290384).</comment>
+    <requestid>1406351</requestid>
+  </revision>
 </revisionlist>
