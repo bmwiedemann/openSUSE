@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Fri Dec 18 10:49:47 UTC 2026 - hui hui <sturm-fr@web.de>
+
+- update to 2.5.0
+  * Support the applesmc hwmon interface from Linux 7.3, which 
+    previously caused "could not detect any fan", #277, #278
+  * Restore fan speeds after resume from suspend, #277, #243
+  * Fix build on musl and uClibc-ng, #271
+  * Fix build with clang 16, #261
+  * Move the pid file to /run/mbpfan.pid to match the systemd service, #260
+- Removed 0001-fix-pidfile-path.patch as patch got upstreamed
+
+-------------------------------------------------------------------
 Wed Apr 12 15:42:16 UTC 2023 - Andrea Manzini <andrea.manzini@suse.com>
 
 - update to 2.4.0:

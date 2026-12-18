@@ -1,7 +1,7 @@
 #
 # spec file for package mbpfan
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,15 +17,13 @@
 
 
 Name:           mbpfan
-Version:        2.4.0
+Version:        2.5.0
 Release:        0
 Summary:        A simple daemon to control fan speed on all MacBook/MacBook Pros
 License:        GPL-3.0-only
 URL:            https://github.com/linux-on-mac/mbpfan
 Source0:        https://github.com/linux-on-mac/mbpfan/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0:         harden_mbpfan.service.patch
-# PATCH-FIX-UPSTREAM fix-pidfile-path.patch
-Patch1:         0001-fix-pidfile-path.patch
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  systemd-rpm-macros
