@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Thu Dec 17 22:21:50 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.17.1:
+  * Fix JACK not starting while another program plays at
+    another sample rate
+  * Fix several problems when changing sound settings during
+    playback: stuck play, endless reloading, music stopping when
+    leaving a chosen ALSA device, a short burst of the song start
+    when the output changes, and playback starting on the
+    computer while a device plays
+  * Fix the next song being cached at the wrong quality after a
+    quality change, and songs of unknown loudness using the
+    loudness of the previous song
+  * Fix autoplay, the moving cover setting and Discord status
+    in some cases
+  * Register the MPRIS object before requesting the bus name
+  * Seek once when the progress slider is dragged
+  * Phone layout fixes
+  * Updated translations
+
+-------------------------------------------------------------------
 Tue Dec 15 07:49:39 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Update to version 1.17.0:
