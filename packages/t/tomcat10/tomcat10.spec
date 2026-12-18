@@ -29,7 +29,7 @@
 %define elspec %{elspec_major}.%{elspec_minor}
 %define major_version 10
 %define minor_version 1
-%define micro_version 61
+%define micro_version 63
 %define java_major 1
 %define java_minor 11
 %define java_version %{java_major}.%{java_minor}
@@ -131,10 +131,10 @@ Requires:       apache-commons-logging
 Requires:       apache-commons-pool2
 Requires:       jakarta-servlet
 Requires:       java >= %{java_version}
-Requires:       libtcnative-1-0 >= 1.2.38
 Requires:       logrotate
 Requires(post): %fillup_prereq
 Requires(post): libxslt-tools
+Suggests:       libtcnative-1-0
 # for runuser
 Requires(post): util-linux
 Requires(pre):  shadow
