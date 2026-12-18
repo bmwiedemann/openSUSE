@@ -17,7 +17,7 @@
 
 
 Name:           openai-codex
-Version:        0.178.0
+Version:        0.179.0
 Release:        0
 Summary:        OpenAI Codex coding agent for the terminal
 # Legal-Review-Notice: upstream codex is Apache-2.0. Everything after that
@@ -191,6 +191,14 @@ Summary:        OpenAI Codex coding agent for the terminal
 #   Apache-2.0 either way.
 # - Upstream moves gix 0.89.0 -> 0.90.0 (gix-commitgraph 0.42.0),
 #   retiring codex-bump-gix-0.90.patch (boo#1290404 stays fixed).
+# - gix-pack stays 0.77.0 (boo#1285151 stays fixed) and zip stays
+#   9.9.0 (boo#1287915 stays fixed).
+# - 0.179.0: 820 third-party crates in the codex-cli closure
+#   (819 tallied, aws-lc-sys itemised as before).
+# - Tally: Apache-2.0 571, MIT 191, rest as the 0.178.0 tally.
+# - landlock 0.4.4 (MIT OR Apache-2.0) drops out as upstream
+#   removes unused Landlock enforcement; tag unchanged.
+# - rmcp 3.12.1 -> 3.14.0 (git source) is Apache-2.0 either way.
 # - gix-pack stays 0.77.0 (boo#1285151 stays fixed) and zip stays
 #   9.9.0 (boo#1287915 stays fixed).
 License:        Apache-2.0 AND MIT AND Unicode-3.0 AND MPL-2.0 AND ISC AND BSD-3-Clause AND Zlib AND BSD-2-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND bzip2-1.0.6 AND 0BSD

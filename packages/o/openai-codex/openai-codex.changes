@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec 18 06:22:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.179.0:
+  * Ctrl+X then o hides both sidebars, focusing the
+    conversation without losing the draft; Vim motions
+    copy transcript in select mode, Enter opens links
+  * Pin Cloud tasks in the agents overview, including
+    device-local pins; open and reveal files from the
+    TUI sidebar on macOS and Linux
+  * Expand single commands in grouped transcript entries;
+    autocomplete MCP server names for /mcp login
+  * Separate approval is required to retry a sandboxed
+    command without the sandbox; read-only limits hold
+    across symlink aliases, non-UTF-8 paths preserved
+  * MCP tools return after temporary HTTP startup failures;
+    wheel scrolling works without mouse capture; Cloud
+    reconnects drop duplicate or incomplete replies
+  * Many more fixes; see upstream's release notes
+- Re-vendor: rmcp 3.12.1 -> 3.14.0 (git source);
+  landlock drops out with the unused Landlock removal;
+  all four patches apply unchanged
+
+-------------------------------------------------------------------
 Wed Dec 16 00:48:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.178.0:
