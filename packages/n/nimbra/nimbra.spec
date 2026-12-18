@@ -17,7 +17,7 @@
 
 
 Name:           nimbra
-Version:        0.1.66
+Version:        0.1.72
 Release:        0
 Summary:        A calm, fast native email client
 # Legal-Review-Notice: Nimbra itself is MIT, but the binaries statically
@@ -28,13 +28,13 @@ Summary:        A calm, fast native email client
 # - LGPL-2.1-or-later from wayland-protocols-plasma blur bindings (crate
 #   declared MIT, from KDE's blur.xml); source ships in the src.rpm.
 # - everything else linked is permissive; the freetype2 amalgam is
-#   system-linked while SQLCipher 4.20.0 builds from vendor.tar.zst.
+#   system-linked while SQLCipher 4.21.0 builds from vendor.tar.zst.
 License:        MIT AND OFL-1.1 AND Apache-2.0 AND MPL-2.0 AND LGPL-2.1-or-later AND Unicode-3.0 AND ISC AND BSD-2-Clause AND BSD-3-Clause AND CDLA-Permissive-2.0 AND Zlib AND CC0-1.0 AND blessing AND WTFPL
 URL:            https://github.com/nimbra-mail/desktop
 Source0:        https://github.com/nimbra-mail/desktop/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
-# vendor.tar.zst is cargo_vendor output with the freetype2 tree and two
-# unused .wasm modules stripped (checksum entries updated).
+# vendor.tar.zst is cargo_vendor output with the freetype2 tree
+# stripped (system freetype2 is linked; checksum entries updated).
 # Source-Binary-Exception: vendor.tar.zst:vendor/windows_*/lib/* -- other-platform: Windows import libraries unused on Linux
 # Source-Binary-Exception: vendor.tar.zst:vendor/ring-*/pregenerated/*.o -- other-platform: Windows COFF objects for builds without nasm
 # Source-Binary-Exception: vendor.tar.zst:vendor/aws-lc-sys-*/builder/prebuilt-nasm/* -- other-platform: Windows COFF objects for builds without nasm
@@ -43,6 +43,8 @@ Source1:        vendor.tar.zst
 # Source-Binary-Exception: vendor.tar.zst:vendor/webview2-com-sys-*/*/* -- other-platform: Windows loader binaries unused on Linux
 # Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.a -- other-platform: wasm32 relocatable objects unused on Linux
 # Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.o -- other-platform: wasm32 relocatable objects unused on Linux
+# Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/wasi-cli@0.2.0.wasm -- other-platform: wasm32 doc-example module unused on Linux
+# Source-Binary-Exception: vendor.tar.zst:vendor/wry-*/examples/custom_protocol/wasm.wasm -- other-platform: wasm32 example asset unused on Linux
 # The six GPUI crates Nimbra patches, unpacked to third_party/gpui in %%prep
 # (the offline equivalent of scripts/gpui-patch.sh sync).
 Source2:        https://static.crates.io/crates/gpui/gpui-0.3.0.crate
@@ -87,7 +89,7 @@ Requires:       xdg-dbus-proxy
 # and Factory's sqlcipher lacks the FTS5 the store needs.
 Provides:       bundled(aws-lc-sys) = 0.48.0
 Provides:       bundled(ring) = 0.17.14
-Provides:       bundled(sqlcipher) = 4.20.0
+Provides:       bundled(sqlcipher) = 4.21.0
 ExclusiveArch:  %{rust_tier1_arches}
 
 %description

@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Fri Dec 18 07:33:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.72 (0.1.67, 0.1.68, 0.1.69, 0.1.70, 0.1.71;
+  nimbra-core 0.1.94): writing help gains Gemini and Antigravity
+  providers and an answer-length limit; S/MIME signing/encryption,
+  a separate outgoing-server login, richer composing (paste
+  pictures/files, attachment reminder, Send now) and shared
+  mailboxes (JMAP/IMAP, Microsoft 365).
+- Nothing opens until chosen, so unread mail's images and
+  tracking pixels do not fire; signature pictures, drag-to-nest
+  folders/labels, optional scroll bars and a new app icon.
+- Linux fixes: smooth Wayland scrolling, Snooze calendar stays
+  open, clean quit on Wayland, keyring-start timeout, and
+  minimize/maximize buttons on GNOME.
+- Replace gpui.patch with the patch upstream ships in 0.1.72
+  (CJK text layout, Wayland glide scrolling, ashpd/zbus update).
+- Regenerate vendor.tar.zst for the new dependencies; keep the
+  freetype2 unbundle, and declare the two unused .wasm examples as
+  other-platform instead of stripping them. Bundled SQLCipher is
+  now 4.21.0 (Provides: bundled(sqlcipher) = 4.21.0).
+
+-------------------------------------------------------------------
 Wed Dec 16 12:50:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Own the hicolor icon directories the package installs into.
