@@ -23,7 +23,7 @@
 %{?sle15_python_module_pythons}
 
 Name:           calibre
-Version:        9.20.0
+Version:        9.21.0
 Release:        0
 Summary:        EBook Management Application
 License:        GPL-3.0-only
@@ -162,6 +162,7 @@ BuildRequires:  pkgconfig(lcms2) >= 2.17
 BuildRequires:  pkgconfig(libjxl) >= 0.12.0
 BuildRequires:  pkgconfig(libxml-2.0) >= 2.15.3
 BuildRequires:  pkgconfig(libxslt) >= 1.1.45
+BuildRequires:  pkgconfig(lua)
 # Not in suse BuildRequires:  %%{python_module MacFSEvents >= 0.8.4}
 BuildRequires:  %{python_module Markdown >= 3.10.0}
 BuildRequires:  %{python_module Pillow >= 12.1.1}
