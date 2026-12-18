@@ -1,0 +1,31 @@
+--- a/deltachat-rpc-client/tests/conftest.py
++++ b/deltachat-rpc-client/tests/conftest.py
+@@ -19,6 +19,28 @@
+ ALL = "1:*"
+ 
+ 
++@pytest.fixture(autouse=True)
++def _clone_via_backup_file(monkeypatch, tmp_path_factory):
++    """Clone accounts via a backup file instead of iroh backup transfer.
++
++    iroh discovers network interfaces directly, so it does not work
++    in a sandbox where networking is emulated, e.g. with socket_wrapper.
++    """
++    from deltachat_rpc_client import Account
++
++    def clone(self):
++        backup_dir = tmp_path_factory.mktemp("clone")
++        self.stop_io()
++        self.export_backup(backup_dir)
++        self.start_io()
++        [backup] = backup_dir.glob("*.tar")
++        new_account = self.manager.add_account()
++        new_account.import_backup(backup)
++        return new_account
++
++    monkeypatch.setattr(Account, "clone", clone)
++
++
+ class DirectImap:
+     """Internal Python-level IMAP handling."""
+ 
