@@ -27,7 +27,7 @@ Summary:        Command-line interface for the hledger accounting system
 License:        GPL-3.0-or-later
 URL:            https://hackage.haskell.org/package/%{name}
 Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%{name}-%{version}/revision/1.cabal#/%{name}.cabal
+Source1:        https://hackage.haskell.org/package/%{name}-%{version}/revision/2.cabal#/%{name}.cabal
 Patch01:        support-modern-uri-1.0.patch
 BuildRequires:  chrpath
 BuildRequires:  ghc-Cabal-devel
@@ -171,6 +171,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 %prep
 %autosetup -p1
 cp -p %{SOURCE1} %{name}.cabal
+cabal-tweak-dep-ver modern-uri '< 1' '< 2'
 
 %build
 %define cabal_configure_options -f-debug

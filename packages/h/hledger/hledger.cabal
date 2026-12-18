@@ -6,7 +6,7 @@ cabal-version: 2.2
 
 name:           hledger
 version:        2.0
-x-revision: 1
+x-revision: 2
 synopsis:       Command-line interface for the hledger accounting system
 description:    The command-line interface for the hledger accounting system.
                 Its basic function is to read a plain text file describing
@@ -193,7 +193,7 @@ library
     , math-functions >=0.3.3.0
     , megaparsec >=7.0.0 && <9.8 || >=9.8.1 && <9.9
     , microlens >=0.4
-    , modern-uri >=0.3
+    , modern-uri >=0.3 && <1
     , mtl >=2.2.1
     , open-browser >=0.4
     , pretty
