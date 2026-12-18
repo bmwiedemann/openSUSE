@@ -1,0 +1,50 @@
+#!/bin/sh
+set -u
+
+expected="@EXPECTED@"
+
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/fmtools-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cp "$here/testsuite" "$work/testsuite" || exit 1
+cd "$work" || exit 1
+
+sh ./testsuite AUTOTEST_PATH="@BINDIR@" >"$work/output.log" 2>&1
+rc=$?
+
+log="$work/testsuite.log"
+pass=0
+fail=0
+skip=0
+xpass=0
+if [ -f "$log" ]; then
+    pass=$(grep -cE '^[0-9]+\. .*\): ok' "$log" || true)
+    fail=$(grep -cE '^[0-9]+\. .*\): FAILED' "$log" || true)
+    skip=$(grep -cE '^[0-9]+\. .*\): skipped' "$log" || true)
+    xpass=$(grep -cE '^[0-9]+\. .*\): UNEXPECTED PASS' "$log" || true)
+    fail=$((fail + xpass))
+fi
+
+if [ "$rc" -ne 0 ] || [ "$fail" -gt 0 ] || [ "$pass" -eq 0 ]; then
+    echo "fmtools tests failed (testsuite exit $rc)"
+    cat "$work/output.log"
+    if [ -f "$log" ]; then
+        echo "--- $log ---"
+        cat "$log"
+    fi
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+if [ "$rc" -ne 0 ] || [ "$fail" -gt 0 ] || [ "$pass" -eq 0 ]; then
+    exit 1
+fi
+if [ "$expected" != "@EXPECTED@" ]; then
+    total=$((pass + skip))
+    if [ "$total" -ne "$expected" ]; then
+        echo "fmtools tests: expected $expected cases, harness registered $total"
+        exit 1
+    fi
+fi
+exit 0
