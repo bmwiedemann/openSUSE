@@ -16,4 +16,12 @@
   nor used. (forwarded request 1343166 from iznogood)</comment>
     <requestid>1343170</requestid>
   </revision>
+  <revision rev="3" vrev="3">
+    <srcmd5>44be5eabeba2306e36ba7a2043e4ccc2</srcmd5>
+    <version>6.3.3</version>
+    <time>1797626794</time>
+    <user>dimstar_suse</user>
+    <comment>Fix build with libical 4.x (forwarded request 1407037 from dimstar)</comment>
+    <requestid>1407129</requestid>
+  </revision>
 </revisionlist>

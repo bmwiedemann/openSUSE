@@ -1,7 +1,7 @@
 #
 # spec file for package pantheon-tasks
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -24,6 +24,8 @@ Summary:        Task Manager
 License:        GPL-3.0-or-later
 URL:            https://github.com/elementary/tasks
 Source:         %{url}/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM pantheon-tasks-libical-4.patch -- https://github.com/elementary/tasks/pull/435
+Patch0:         pantheon-tasks-libical-4.patch
 BuildRequires:  cmake
 BuildRequires:  fdupes
 BuildRequires:  hicolor-icon-theme
@@ -53,7 +55,7 @@ Synced tasks and reminders for the Pantheon Desktop.
 %lang_package
 
 %prep
-%autosetup -n tasks-%{version}
+%autosetup -n tasks-%{version} -p1
 
 %build
 %meson

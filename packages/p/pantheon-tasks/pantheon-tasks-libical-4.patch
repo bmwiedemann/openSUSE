@@ -1,0 +1,102 @@
+From 8395baec65f1f7b4df388348a38598ef38d9a1a6 Mon Sep 17 00:00:00 2001
+From: Ryo Nakano <ryonakaknock3@gmail.com>
+Date: Tue, 15 Sep 2026 22:58:34 +0900
+Subject: [PATCH] Add support for ICal >= 4.0.0
+
+---
+ meson.build                   |  8 +++++++-
+ src/TaskModel.vala            |  4 ++++
+ src/Util.vala                 |  4 ++++
+ src/Widgets/TaskListGrid.vala | 12 ++++++++++--
+ 4 files changed, 25 insertions(+), 3 deletions(-)
+
+diff --git a/meson.build b/meson.build
+index f86b72a..cf13a5e 100644
+--- a/meson.build
++++ b/meson.build
+@@ -26,6 +26,7 @@ config_file = configure_file(
+ )
+
+ libecal_dep = dependency('libecal-2.0')
++libical_dep = dependency('libical-glib')
+
+ tasks_deps = [
+     dependency('champlain-0.12'),
+@@ -40,7 +41,7 @@ tasks_deps = [
+     dependency('libedataserver-1.2'),
+     dependency('libgeoclue-2.0'),
+     dependency('libhandy-1', version: '>=0.90.0'),
+-    dependency('libical-glib'),
++    libical_dep,
+     dependency('libportal'),
+     dependency('libportal-gtk3')
+ ]
+@@ -58,6 +59,9 @@ if libecal_dep.version().version_compare('>=3.39.2')
+ else
+     tasks_deps += meson.get_compiler('vala').find_library('libecal-2.0-fixes', dirs: meson.current_source_dir() / 'vapi')
+ endif
++if libical_dep.version().version_compare('>=4.0.0')
++    add_project_arguments('--define=HAS_I_CAL_4_0_0', language: 'vala')
++endif
+
+ executable(
+     meson.project_name(),
+diff --git a/src/TaskModel.vala b/src/TaskModel.vala
+index 58ea341..944f2bc 100644
+--- a/src/TaskModel.vala
++++ b/src/TaskModel.vala
+@@ -796,7 +796,11 @@ public class Tasks.TaskModel : GLib.Object {
+             if (today.compare (start) > 0) {
+                 start = today;
+             }
++#if HAS_I_CAL_4_0_0
++            var end = ICal.Duration.extend (start, duration);
++#else
+             var end = start.add (duration);
++#endif
+
+             ECal.RecurInstanceCb recur_instance_callback = (instance_comp, instance_start_timet, instance_end_timet, cancellable) => {
+
+diff --git a/src/Util.vala b/src/Util.vala
+index d410651..2122606 100644
+--- a/src/Util.vala
++++ b/src/Util.vala
+@@ -317,7 +317,11 @@ public class Tasks.Util : GLib.Object {
+     * order of tasks like we have on iOS devices.
+     */
+     public ICal.Duration get_apple_sortorder_default_value (ECal.Component ecalcomponent) {
++#if HAS_I_CAL_4_0_0
++        return ICal.Duration.from_times (ecalcomponent.get_created (), new ICal.Time.from_string ("20010101T000000Z"));
++#else
+         return ecalcomponent.get_created ().subtract (new ICal.Time.from_string ("20010101T000000Z"));
++#endif
+     }
+
+
+diff --git a/src/Widgets/TaskListGrid.vala b/src/Widgets/TaskListGrid.vala
+index 6114eb1..f03d274 100644
+--- a/src/Widgets/TaskListGrid.vala
++++ b/src/Widgets/TaskListGrid.vala
+@@ -246,12 +246,20 @@ public class Tasks.TaskListGrid : Gtk.ListBoxRow {
+             } else {
+                 var apple_sortorder_a = Util.get_apple_sortorder_property_value (row_a.task);
+                 if (apple_sortorder_a == null) {
++#if HAS_I_CAL_4_0_0
++                    apple_sortorder_a = Util.get_apple_sortorder_default_value (row_a.task).as_seconds ().to_string ();
++#else
+                     apple_sortorder_a = Util.get_apple_sortorder_default_value (row_a.task).as_int ().to_string ();
++#endif
+                 }
+
+                 var apple_sortorder_b = Util.get_apple_sortorder_property_value (row_b.task);
+                 if (apple_sortorder_b == null) {
++#if HAS_I_CAL_4_0_0
++                    apple_sortorder_b = Util.get_apple_sortorder_default_value (row_b.task).as_seconds ().to_string ();
++#else
+                     apple_sortorder_b = Util.get_apple_sortorder_default_value (row_b.task).as_int ().to_string ();
++#endif
+                 }
+
+                 return apple_sortorder_a.collate (apple_sortorder_b);
+--
+2.45.2
