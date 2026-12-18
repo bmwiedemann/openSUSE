@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:56:06 UTC 2026 - Adam Majer <adam.majer@suse.de>
+
+- Update to 26.15.1:
+  - CVE-2026-143945: Memory corruption in JSON.parse() on malformed input (bsc#1296760)
+  - sqlite: Enforce permission model in Database.
+  - fs: Restore error stack traces in fs/promises (stat, readFile, writeFile).
+  - fs: Fix abort on -0 write length; read data when highWaterMark is 0.
+  - http: Prevent reuse of expired free sockets in HTTP client.
+  - http2: Submit RST_STREAM before emitting 'aborted' event.
+  - stream: Significant performance and memory optimizations in stream/iter.
+  - process: Fix process hang when joining worker threads during process.exit().
+  - process: Prevent aborts on filesystem errors when using 'node --run'.
+  - tls/quic: Fix session memory leaks and crash on handshake failure.
+  - buffer: Stop clamping indexOf byteOffset to int32.
+  - test_runner: Fix JUnit reporter schema and cwd entry resolution.
+  - deps:
+    - Ada to 4.1.1
+    - Histogram to 0.12.1
+
+-------------------------------------------------------------------
 Mon Dec 14 11:52:45 UTC 2026 - Adam Majer <amajer@suse.com>
 
 - Update to 26.15.0:
@@ -39,6 +59,7 @@ Mon Dec 14 11:52:45 UTC 2026 - Adam Majer <amajer@suse.com>
   - test_runner: add mockReturnValue and promise helpers
   - worker: preload streams into startup snapshot
   - zlib: add crc32c
+  - deps: npm to 11.21.2 (bsc#1286045, CVE-2026-111997)
 
 - icu_791.patch: partially upstreamed, now only affecting unit tests
 - s390x-z13.patch: refreshed

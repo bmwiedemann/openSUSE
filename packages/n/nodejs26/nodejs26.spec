@@ -25,7 +25,7 @@
 %endif
 
 Name:           nodejs26
-Version:        26.15.0
+Version:        26.15.1
 Release:        0
 
 # Double DWZ memory limits
@@ -305,7 +305,7 @@ BuildRequires:  pkgconfig(libbrotlidec)
 
 # bundled url-ada parser, not ada
 Provides:       bundled(LIEF) = 1.0.0
-Provides:       bundled(ada) = 4.0.0
+Provides:       bundled(ada) = 4.1.1
 Provides:       bundled(libuv) = 1.52.1
 Provides:       bundled(llhttp) = 9.5.0
 Provides:       bundled(merve) = 1.2.2

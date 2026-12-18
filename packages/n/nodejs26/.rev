@@ -234,4 +234,29 @@ https://github.com/nodejs/node/commit/ae1801eb55</comment>
   - http: batch body spans per parser execute</comment>
     <requestid>1406239</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>d1f36e62907790cc5256549ee2ab6826</srcmd5>
+    <version>26.15.1</version>
+    <time>1797626607</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 26.15.1:
+  - CVE-2026-143945: Memory corruption in JSON.parse() on malformed input (bsc#1296760)
+  - sqlite: Enforce permission model in Database.
+  - fs: Restore error stack traces in fs/promises (stat, readFile, writeFile).
+  - fs: Fix abort on -0 write length; read data when highWaterMark is 0.
+  - http: Prevent reuse of expired free sockets in HTTP client.
+  - http2: Submit RST_STREAM before emitting 'aborted' event.
+  - stream: Significant performance and memory optimizations in stream/iter.
+  - process: Fix process hang when joining worker threads during process.exit().
+  - process: Prevent aborts on filesystem errors when using 'node --run'.
+  - tls/quic: Fix session memory leaks and crash on handshake failure.
+  - buffer: Stop clamping indexOf byteOffset to int32.
+  - test_runner: Fix JUnit reporter schema and cwd entry resolution.
+  - deps:
+    - Ada to 4.1.1
+    - Histogram to 0.12.1
+
+  - deps: npm to 11.21.2 (bsc#1286045, CVE-2026-111997)</comment>
+    <requestid>1406996</requestid>
+  </revision>
 </revisionlist>
