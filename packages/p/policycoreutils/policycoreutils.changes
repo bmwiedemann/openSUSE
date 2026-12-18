@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.1
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.1
+  - Fixes security vulnerabilities in sepolicy: GHSA-8hj9-8rxh-47jx,
+    GHSA-jhc3-3926-mg98
+  - Fixes security vulnerabilities in sepolgen: GHSA-xch6-xj2j-j6cg
+  - Security/hardening changes:
+    - Fixes for mcstrans, sepolgen, sepolicy, setfiles, newrole, seunshare,
+      the dbus org.selinux service, restorecond, libselinux, gui, and chcat
+  - Notable bug fixes:
+    - policycoreutils/setfiles: take names read with -0 -f literally
+    - newrole: keep the saved tty contexts raw in relabel_tty() and
+      restore_tty_label() so restoring the label needs no mcstransd
+    - python/chcat: pass "--" to chcon before the file names so a name
+      starting with '-' is labelled as a file, not parsed as a chcon option
+    - dbus: reopen the file contexts for every restorecon request in
+      selinux_server.py so labels follow the installed policy
+    - sepolicy: keep relabel paths literal in generated scripts
+
+-------------------------------------------------------------------
 Wed Dec  9 10:02:25 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Packaging rework so that upstream patches apply easier in the future:
