@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        2.3.3
+Version:        2.3.4
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Cryptography Primitives
