@@ -31,6 +31,7 @@ URL:            https://www.luanti.org/
 Source:         https://github.com/luanti-org/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
 Source1:        luanti-rpmlintrc
 Source2:        luanti@.service
+Source3:        luanti-tests-run.sh
 BuildRequires:  cmake
 BuildRequires:  doxygen
 BuildRequires:  fdupes
@@ -133,6 +134,23 @@ InfiniMiner, Minecraft and the like.
 
 This package contains data for luanti and luantiserver.
 
+%package tests
+Summary:        Upstream testsuite for Luanti
+License:        CC-BY-SA-3.0 AND LGPL-2.1-or-later
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       grep
+Requires:       procps
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+The upstream functional testsuite for Luanti. It runs a headless devtest
+server and client and executes the Lua integration tests against the
+installed engine.
+
+Run %{_libexecdir}/%{name}-tests/run to execute the testsuite.
+
 %prep
 %setup -q
 
@@ -203,6 +221,24 @@ luanti_OPTIONS=""
 
 mkdir -p %{buildroot}%{_localstatedir}/lib/%{name}/
 
+# Install the functional testsuite: the devtest game, the helper mod used
+# by the upstream integration script and the runner.
+testsdir=%{buildroot}%{_libexecdir}/%{name}-tests
+install -d "$testsdir/games"
+cp -a games/devtest "$testsdir/games/"
+cp -a util/helper_mod "$testsdir/"
+rm -f "$testsdir/games/devtest/.luacheckrc"
+find "$testsdir/games" -type f -name '*.x' -exec chmod 0644 {} +
+install -m 0755 util/test_multiplayer.sh "$testsdir/test_multiplayer.sh"
+grep -q -- '--debugger' "$testsdir/test_multiplayer.sh" || \
+  { echo "no --debugger in test_multiplayer.sh" >&2; exit 1; }
+sed -i 's/ --debugger//g' "$testsdir/test_multiplayer.sh"
+install -m 0755 %{SOURCE3} "$testsdir/run"
+grep -q '@BINDIR@' "$testsdir/run" || \
+  { echo "no @BINDIR@ in run" >&2; exit 1; }
+sed -i 's|@BINDIR@|%{_bindir}|' "$testsdir/run"
+%fdupes %{buildroot}%{_libexecdir}/%{name}-tests/
+
 %find_lang luanti
 
 %post
@@ -260,5 +296,9 @@ fi
 %doc .github/CONTRIBUTING.md
 %doc %{_docdir}/%{name}/
 %{_datadir}/%{name}/
+
+%files tests
+%license LICENSE.txt
+%{_libexecdir}/%{name}-tests/
 
 %changelog

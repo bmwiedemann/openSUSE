@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 18 02:11:12 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the luanti-tests subpackage with the upstream devtest
+  integration testsuite. Run /usr/libexec/luanti-tests/run to test
+  the installed client, server and engine. Filter the intentional
+  empty test fixture in luanti-rpmlintrc.
+
+-------------------------------------------------------------------
 Wed Dec  2 16:08:17 UTC 2026 - Bernd Ritter <comrad@holarse.de>
 
 - Update to version 5.18.1:

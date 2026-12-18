@@ -5,3 +5,5 @@ addFilter("E: suse-filelist-forbidden")
 addFilter("W: backup-file-in-package")
 # False positive:
 addFilter("W: explicit-lib-dependency liberation-fonts")
+# Intentionally empty test fixture of the -tests package:
+addFilter("E: zero-length .*/luanti-tests/games/devtest/mods/gltf/invalid/empty.gltf")
