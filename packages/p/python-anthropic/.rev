@@ -460,4 +460,12 @@ claude-sonnet-4-5 is deprecated. No new dependencies.
     <comment>Update to version 2.20.0</comment>
     <requestid>1405346</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>c9d3532dd331ab6c765fe4f8088cf4e9</srcmd5>
+    <version>2.21.0</version>
+    <time>1797626676</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-anthropic to 2.21.0: webhook resource IDs, skill/batch IDs, usage tags, plugins GA, AWS/Bedrock fixes.</comment>
+    <requestid>1406835</requestid>
+  </revision>
 </revisionlist>

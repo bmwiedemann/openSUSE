@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec 14 21:31:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.21.0:
+  * API: named resource IDs in webhook event data, skill and
+  message batch IDs in delete responses, chat and session tags
+  in usage and cost reports, Claude Meetings product filter,
+  read-only Tag Bundle repositories, plugins and marketplaces GA,
+  telemetry destination IDs, MCP server name error code, Admin
+  API key management and key type filtering, spend-limit
+  increase reports, refusal category on OpenTelemetry spans,
+  plain map accepted for custom tool input schema
+  * Fix AWS clients falling back to the AWS profile region, Bedrock
+  SSE conversion with middleware, file-tuple headers no longer
+  modified, messages.parse accepting
+  cache_control/container/inference_geo/workspace fields and
+  list-typed JSON schemas, and detailed invalid-argument errors
+  from function tools
+  * Performance: spend less time checking system and tools on each
+  thread turn
+
+-------------------------------------------------------------------
 Fri Dec 11 02:27:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.20.0:
