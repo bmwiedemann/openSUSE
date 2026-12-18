@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Fri Dec 18 06:03:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 5.8.0 (PyPI release 2026-12-17):
+  * A re.Pattern parameter is compiled with re.compile (an
+    invalid regex is a normal coercion error); re.Pattern[bytes]
+    compiles the UTF-8 encoded value
+  * An os.PathLike (or os.PathLike[str]) parameter converts to
+    pathlib.Path, with file completion and os.pathsep env-var
+    splitting like Path; os.PathLike[str] | str now resolves to
+    Path (put str first to keep the raw string)
+  * Bash completion keeps completing path segments after a
+    directory instead of appending a space after the directory
+  * Bash, fish and zsh completion skip every word of a
+    multi-word option value instead of offering the next
+    positional's choices after the first word
+  * NonEmptySlice rejects slices that can never select
+    anything, such as -1:0 or :-1:-1
+  * StdioPath("-") works when stdin/stdout are redirected to
+    a text-only stream such as StringIO
+
+-------------------------------------------------------------------
 Tue Dec 15 00:27:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 5.7.6 (PyPI release 2026-12-13):

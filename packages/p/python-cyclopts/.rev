@@ -371,4 +371,12 @@ Single upstream bug fix; no dependency or packaging changes.
     <comment>Update python-cyclopts to 5.7.6: sibling script imports, 1e6 ints, bool-in-tuple, empty-flag and StdioPath fixes</comment>
     <requestid>1406123</requestid>
   </revision>
+  <revision rev="38" vrev="1">
+    <srcmd5>05b6cc2a1e7d36594cbb05433dc3651f</srcmd5>
+    <version>5.8.0</version>
+    <time>1797626722</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-cyclopts to 5.8.0: re.Pattern parameters, os.PathLike to Path, completion multi-word value fixes.</comment>
+    <requestid>1406948</requestid>
+  </revision>
 </revisionlist>
