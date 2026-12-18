@@ -80,4 +80,12 @@
     <comment>Update gputaskman to 0.6.1: add --sensors temperature-source diagnostic for bug reports.</comment>
     <requestid>1405745</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>4e5e269d448c07ece97fe9cc795a3061</srcmd5>
+    <version>0.7.0</version>
+    <time>1797626723</time>
+    <user>dimstar_suse</user>
+    <comment>Update gputaskman to 0.7.0: PyTorch model naming from mapped files or the command line, recording-number hardening.</comment>
+    <requestid>1406957</requestid>
+  </revision>
 </revisionlist>

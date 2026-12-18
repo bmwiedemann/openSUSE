@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Fri Dec 18 06:46:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.7.0:
+  * Name a PyTorch model from a mapped weights file
+    (model.safetensors or pytorch_model.bin, including
+    shards and Hugging Face cache blobs) or the command
+    line; an unmatched model flag is a launch argument
+    only (torch_model in JSON)
+  * Treat oversized, non-finite and boolean timestamps
+    and malformed numeric counters in recordings as
+    unknown instead of crashing; a segment kind with an
+    invalid byte count totals as unknown, not a partial
+    sum
+  * Summary: skip integers too large for a float instead
+    of crashing; fall back to the unix timestamp when
+    localtime is out of range
+  * Move sizes and parameter counts up a unit when
+    rounding reaches it (MB to GB, M to B)
+
+-------------------------------------------------------------------
 Sat Dec 12 23:27:47 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.6.1:
