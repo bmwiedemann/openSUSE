@@ -4582,6 +4582,7 @@ packagesets:
    - bash-completion # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - bash-sh # reason: opensuse_microos:MicroOS-release
    - bcache-tools # reason: opensuse_microos:patterns-microos-onlyDVD
+   - binutils # reason: opensuse_microos:patterns-microos-onlyDVD
    - blog # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - bluedevil6 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - bluez # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
@@ -5366,6 +5367,8 @@ packagesets:
    - libcreaterepo_c1 # reason: opensuse_microos_desktop:expansion
    - libcrypt1 # reason: opensuse_microos:patterns-base-hardware
    - libcryptsetup12 # reason: opensuse_microos:patterns-microos-onlyDVD
+   - libctf-nobfd0 # reason: opensuse_microos:patterns-microos-onlyDVD
+   - libctf0 # reason: opensuse_microos:patterns-microos-onlyDVD
    - libcups2 # reason: opensuse_microos:patterns-microos-onlyDVD
    - libcupsfilters # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libcupsfilters2 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
@@ -5702,6 +5705,7 @@ packagesets:
    - libsensors4 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libsepol2 # reason: opensuse_microos:patterns-base-hardware
    - libserd-0-0 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
+   - libsframe3 # reason: opensuse_microos:patterns-microos-onlyDVD
    - libsgutils2-1_48-2 # reason: opensuse_microos:patterns-microos-onlyDVD
    - libshaderc_shared1 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libsharpyuv0 # reason: opensuse_microos:patterns-microos-onlyDVD
