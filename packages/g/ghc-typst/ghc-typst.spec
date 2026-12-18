@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.12.1
+Version:        0.12.3
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Parsing and evaluating typst syntax
@@ -36,6 +36,7 @@ BuildRequires:  ghc-cassava-devel
 BuildRequires:  ghc-containers-devel
 BuildRequires:  ghc-directory-devel
 BuildRequires:  ghc-erf-devel
+BuildRequires:  ghc-fast-xml-devel
 BuildRequires:  ghc-filepath-devel
 BuildRequires:  ghc-mtl-devel
 BuildRequires:  ghc-ordered-containers-devel
@@ -49,7 +50,6 @@ BuildRequires:  ghc-time-devel
 BuildRequires:  ghc-toml-parser-devel
 BuildRequires:  ghc-typst-symbols-devel
 BuildRequires:  ghc-vector-devel
-BuildRequires:  ghc-xml-conduit-devel
 BuildRequires:  ghc-yamlet-devel
 ExcludeArch:    %{ix86}
 %if %{with ghc_prof}
@@ -61,6 +61,7 @@ BuildRequires:  ghc-cassava-prof
 BuildRequires:  ghc-containers-prof
 BuildRequires:  ghc-directory-prof
 BuildRequires:  ghc-erf-prof
+BuildRequires:  ghc-fast-xml-prof
 BuildRequires:  ghc-filepath-prof
 BuildRequires:  ghc-mtl-prof
 BuildRequires:  ghc-ordered-containers-prof
@@ -73,7 +74,6 @@ BuildRequires:  ghc-time-prof
 BuildRequires:  ghc-toml-parser-prof
 BuildRequires:  ghc-typst-symbols-prof
 BuildRequires:  ghc-vector-prof
-BuildRequires:  ghc-xml-conduit-prof
 BuildRequires:  ghc-yamlet-prof
 %endif
 %if %{with tests}
