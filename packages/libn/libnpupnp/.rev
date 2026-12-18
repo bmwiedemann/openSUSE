@@ -99,4 +99,12 @@ Fix compilation with GCC 14
     <comment>Update to version 6.3.1</comment>
     <requestid>1397557</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>9c24f8cdc245f72951ca6ef0529b8a23</srcmd5>
+    <version>6.3.3</version>
+    <time>1797626683</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 6.3.3</comment>
+    <requestid>1406785</requestid>
+  </revision>
 </revisionlist>

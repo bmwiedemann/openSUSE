@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 17 11:08:46 UTC 2026 - Michael Pujos <pujos.michael@gmail.com>
+
+- spec: check that so_ver is identical to the one defined in meson.build
+- Update to version 6.3.3
+  * Fix miscellaneous issues in the Web server code, some fixing probably
+    irrelevant security issues
+- Update to version 6.3.2
+  * Fix misparse of XML attribute value containing a '>'
+
+-------------------------------------------------------------------
 Sat Nov 14 10:03:43 UTC 2026 - Michael Pujos <pujos.michael@gmail.com>
 
 - Update to version 6.3.1

@@ -19,7 +19,7 @@
 
 %define so_ver  13
 Name:           libnpupnp
-Version:        6.3.1
+Version:        6.3.3
 Release:        0
 Summary:        A C++ base UPnP library, derived from Portable UPnP, a.k.a libupnp
 License:        BSD-3-Clause
@@ -56,6 +56,11 @@ developing applications that use %{name}.
 
 %prep
 %autosetup
+
+if ! grep "^npupnp_soversion = '%{so_ver}'" meson.build > /dev/null; then
+    echo "Wrong so_ver value: must be identical to npupnp_soversion in meson.build"
+    exit 1
+fi
 
 %build
 %meson
