@@ -20,21 +20,18 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.2.10.0
+Version:        0.3.0.0
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Concise Binary Object Representation (CBOR)
 License:        BSD-3-Clause
 URL:            https://hackage.haskell.org/package/%pkg_name
 Source0:        https://hackage.haskell.org/package/%pkg_name-%{version}/%pkg_name-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%pkg_name-%{version}/revision/4.cabal#/%{pkg_name}.cabal
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-array-devel
 BuildRequires:  ghc-base-devel
 BuildRequires:  ghc-bytestring-devel
-BuildRequires:  ghc-containers-devel
 BuildRequires:  ghc-deepseq-devel
-BuildRequires:  ghc-ghc-bignum-devel
 BuildRequires:  ghc-half-devel
 BuildRequires:  ghc-primitive-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
@@ -44,9 +41,7 @@ ExcludeArch:    %{ix86}
 BuildRequires:  ghc-array-prof
 BuildRequires:  ghc-base-prof
 BuildRequires:  ghc-bytestring-prof
-BuildRequires:  ghc-containers-prof
 BuildRequires:  ghc-deepseq-prof
-BuildRequires:  ghc-ghc-bignum-prof
 BuildRequires:  ghc-half-prof
 BuildRequires:  ghc-primitive-prof
 BuildRequires:  ghc-text-prof
@@ -54,7 +49,6 @@ BuildRequires:  ghc-text-prof
 %if %{with tests}
 BuildRequires:  ghc-QuickCheck-devel
 BuildRequires:  ghc-aeson-devel
-BuildRequires:  ghc-base-orphans-devel
 BuildRequires:  ghc-base16-bytestring-devel
 BuildRequires:  ghc-base64-bytestring-devel
 BuildRequires:  ghc-random-devel
@@ -66,7 +60,6 @@ BuildRequires:  ghc-vector-devel
 %if %{with ghc_prof}
 BuildRequires:  ghc-QuickCheck-prof
 BuildRequires:  ghc-aeson-prof
-BuildRequires:  ghc-base-orphans-prof
 BuildRequires:  ghc-base16-bytestring-prof
 BuildRequires:  ghc-base64-bytestring-prof
 BuildRequires:  ghc-random-prof
@@ -125,7 +118,6 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %prep
 %autosetup -p1 -n %pkg_name-%{version}
-cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
 %define cabal_configure_options -foptimize-gmp
