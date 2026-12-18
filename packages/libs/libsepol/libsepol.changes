@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.1
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.1
+  - User-visible changes:
+    - Fixes for type aliases, tunables, and abstract blocks in libsepol,
+      checkmodule, and checkpolicy that previously prevented compiling Fedora
+      policy
+  - Notable bug fixes:
+    - libsepol,checkpolicy: do not count a typealias as a declaration of its
+      type
+    - libsepol,checkpolicy: preserve the identity of required type aliases
+    - libsepol/cil: mark sub-blocks below an abstract block as abstract
+    - libsepol: keep tunable rules on their conditional when expanding
+    - libsepol: own extended permissions for expanded neverallow entries
+- Drop 0001-Revert-libsepol-check-all-declaring-blocks-when-enab.patch,
+  fixed upstream by "libsepol,checkpolicy: do not count a typealias as a
+  declaration of its type"
+
+-------------------------------------------------------------------
 Tue Dec  8 09:19:59 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Revert typealias change to allow existing policy to build

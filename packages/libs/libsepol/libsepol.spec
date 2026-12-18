@@ -19,7 +19,7 @@
 %define libname libsepol2
 
 Name:           libsepol
-Version:        3.12
+Version:        3.12.1
 Release:        0
 Summary:        SELinux binary policy manipulation library
 License:        LGPL-2.1-or-later
@@ -29,8 +29,6 @@ Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{v
 Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/%{name}-%{version}.tar.gz.asc
 Source2:        libsepol.keyring
 Source3:        baselibs.conf
-# PATCH-FIX-UPSTREAM can be dropped when this is merged: https://github.com/fedora-selinux/selinux-policy/pull/3545
-Patch0:         0001-Revert-libsepol-check-all-declaring-blocks-when-enab.patch
 BuildRequires:  flex
 BuildRequires:  pkgconfig
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
