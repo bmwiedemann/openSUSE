@@ -27,17 +27,6 @@ index 5e1f89e04d..18f418e19e 100644
  # endif
  #endif
  
-@@ -131,10 +136,6 @@ using namespace SIM::Coin3D::Quarter;
- 
- #define PRIVATE(obj) obj->pimpl
- 
--#ifndef GL_MULTISAMPLE_BIT_EXT
--#define GL_MULTISAMPLE_BIT_EXT 0x20000000
--#endif
--
- //We need to avoid buffer swapping when initializing a QPainter on this widget
- class CustomGLWidget : public QOpenGLWidget {
- public:
 -- 
 2.36.1
 

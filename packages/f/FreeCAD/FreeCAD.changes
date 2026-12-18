@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sun Dec  6 19:46:16 UTC 2026 - Stefan Brüns <stefan.bruens@rwth-aachen.de>
+
+- Update to version 26.3
+  For details, see https://wiki.freecad.org/Release_notes_26.3
+- Rebase 0001-Avoid-catching-SIGSEGV-defer-to-system-services.patch
+- Drop:
+  * 0001-Mod-CAM-Add-missing-OpenGL-includes.patch
+  * freecad-opengl.patch
+  * CAM_PathOpUtil_Fix_linter.patch
+  * Fix_CAM_PathOpUtil_OCCT_7_9.patch
+  * Fix_Lineformat_test.patch
+  * pyside-6.12.patch
+- Add
+  * 0001-Core-Add-missing-tests-initApplication-in-QuantityIn.patch
+- Drop support for Leap 15.x, Qt5
+
+-------------------------------------------------------------------
 Thu Oct 22 17:56:26 UTC 2026 - Dmitry Roshchin <dmitry_r@opensuse.org>
 
 - Fix pySide 6.12 compatibility

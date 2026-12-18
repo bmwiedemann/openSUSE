@@ -8,22 +8,22 @@ to only call signal safe functions, e.g. backtrace_symbols and
 abi::__cxa_demangle. This causes deadlocks when the handler is called
 from malloc/free and similar.
 ---
- src/App/Application.cpp | 2 +-
+ src/Base/SystemHandler.cpp | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/App/Application.cpp b/src/App/Application.cpp
 index 7f93db5775..58e3b1f90f 100644
---- a/src/App/Application.cpp
-+++ b/src/App/Application.cpp
-@@ -1860,7 +1860,7 @@ void Application::init(int argc, char ** argv)
-         std::set_terminate(unhandled_exception_handler);
-            ::set_unexpected(unexpection_error_handler);
+--- a/src/Base/SystemHandler.cpp
++++ b/src/Base/SystemHandler.cpp
+@@ -214,7 +214,7 @@ void SystemHandler::installSegfaultHandler()
+     std::signal(SIGABRT, segmentation_fault_handler);
+     std::set_terminate(unhandled_exception_handler);
  #elif defined(FC_OS_LINUX)
--        std::signal(SIGSEGV,segmentation_fault_handler);
-+        // std::signal(SIGSEGV,segmentation_fault_handler);
+-    std::signal(SIGSEGV, segmentation_fault_handler);
++    // std::signal(SIGSEGV, segmentation_fault_handler);
  #endif
- #if defined(FC_SE_TRANSLATOR)
-         _set_se_translator(my_se_translator_filter);
+     installExceptionTranslator();
+ }
 -- 
 2.35.1
 

@@ -19,30 +19,18 @@
 %define x_prefix %{_libdir}/%{name}
 
 %if 0%{?suse_version} > 1500
-%bcond_without boost_signals2
-# The AddonManager requires Python >= 3.8
-%bcond_without fc_addonmanager
 # zipios not yet in TW
 %bcond_with    zipios
-%bcond_with    ondselsolver
 %else
-%bcond_with    boost_signals2
-%bcond_with    fc_addonmanager
 %bcond_with    zipios
-%bcond_with    ondselsolver
 %endif
+%bcond_with    ondselsolver
 %bcond_with    smesh_external
 %bcond_without smesh
 %bcond_with    cmake_trace
 
-%if 0%{?suse_version} > 1500
-%define qt_version 6
-%else
-%define qt_version 5
-%endif
-
 Name:           FreeCAD
-Version:        1.1.4
+Version:        26.3
 Release:        0
 Summary:        General Purpose 3D CAD Modeler
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
@@ -53,20 +41,10 @@ Source0:        https://github.com/FreeCAD/FreeCAD/releases/download/%{version}/
 Patch0:         0001-Gui-Quarter-Add-missing-OpenGL-includes.patch
 # PATCH-FIX-OPENSUSE
 Patch1:         0001-Avoid-catching-SIGSEGV-defer-to-system-services.patch
-# PATCH-FIX-OPENSUSE
-Patch3:         0001-Mod-CAM-Add-missing-OpenGL-includes.patch
 # PATCH-FIX-UPSTREAM
 Patch9:         0001-Fix-variable-name-for-OpenGL-library.patch
-# PATCH-FIX-OPENSUSE
-Patch14:        freecad-opengl.patch
-# PATCH-FIX-UPSTREAM
-Patch15:        https://github.com/FreeCAD/FreeCAD/commit/06bc4f61e06fb4215ae7e5014c9870262dfe3577.patch#/CAM_PathOpUtil_Fix_linter.patch
-# PATCH-FIX-UPSTREAM -- https://github.com/FreeCAD/FreeCAD/commit/a18f77f3b81c15677973e2ea14274c73200470f1
-Patch16:        Fix_CAM_PathOpUtil_OCCT_7_9.patch
-# PATCH-FIX-UPSTREAM
-Patch17:        https://github.com/FreeCAD/FreeCAD/commit/605af01bfa14.patch#/Fix_Lineformat_test.patch
-# PATCH-FIX-UPSTREAM -- https://github.com/FreeCAD/FreeCAD/commit/01e4eecfc614387a48c50e38392244976618583b
-Patch18:        pyside-6.12.patch
+# PATCH-FIX-OPENSUSE https://github.com/FreeCAD/FreeCAD/issues/34897
+Patch10:        0001-Core-Add-missing-tests-initApplication-in-QuantityIn.patch
 
 # Test suite fails on 32bit and I don't want to debug that anymore
 ExcludeArch:    %ix86 %arm ppc s390 s390x
@@ -75,9 +53,6 @@ BuildRequires:  libboost_filesystem-devel >= 1.65
 BuildRequires:  libboost_graph-devel >= 1.65
 BuildRequires:  libboost_program_options-devel >= 1.65
 BuildRequires:  libboost_regex-devel >= 1.65
-%if %{without boost_signals2}
-BuildRequires:  libboost_signals-devel >= 1.65
-%endif
 BuildRequires:  libboost_serialization-devel >= 1.65
 BuildRequires:  libboost_thread-devel >= 1.65
 
@@ -95,10 +70,8 @@ BuildRequires:  smesh-devel
 BuildRequires:  libXerces-c-devel
 BuildRequires:  libXi-devel
 BuildRequires:  libmed-devel
-%if 0%{?suse_version} > 1550
 %ifarch x86_64 %{x86_64}
 BuildRequires:  libquadmath-devel
-%endif
 %endif
 BuildRequires:  libspnav-devel
 BuildRequires:  make
@@ -108,21 +81,21 @@ BuildRequires:  pkg-config
 BuildRequires:  proj-devel
 BuildRequires:  sqlite3-devel
 BuildRequires:  unzip
+BuildRequires:  vtk-devel
+BuildRequires:  zlib-devel
 
 # Qt & python3
+BuildRequires:  swig
 BuildRequires:  python3-devel >= 3.10.0
+BuildRequires:  python3-lark
 BuildRequires:  python3-matplotlib
 BuildRequires:  python3-pivy >= 0.6.8
 BuildRequires:  python3-ply
 BuildRequires:  python3-pybind11-devel
-BuildRequires:  python3-pycxx-devel
-%if %{qt_version} == 5
-BuildRequires:  python3-pyside2-devel
-%else
 BuildRequires:  python3-pyside6-devel
-%endif
 BuildRequires:  python3-vtk
 BuildRequires:  python3-xml
+BuildRequires:  cmake(Clipper2) >= 2.0
 BuildRequires:  cmake(GTest)
 BuildRequires:  cmake(Microsoft.GSL)
 %if %{with zipios}
@@ -133,22 +106,18 @@ BuildRequires:  cmake(yaml-cpp)
 %if %{with ondselsolver}
 BuildRequires:  pkgconfig(OndselSolver)
 %endif
-BuildRequires:  cmake(Qt%{qt_version}Concurrent)
-BuildRequires:  cmake(Qt%{qt_version}LinguistTools)
-BuildRequires:  cmake(Qt%{qt_version}Network)
-BuildRequires:  cmake(Qt%{qt_version}OpenGL)
-BuildRequires:  cmake(Qt%{qt_version}PrintSupport)
-BuildRequires:  cmake(Qt%{qt_version}Svg)
-BuildRequires:  cmake(Qt%{qt_version}Test)
-BuildRequires:  cmake(Qt%{qt_version}UiTools)
+BuildRequires:  cmake(Qt6Concurrent)
+BuildRequires:  cmake(Qt6LinguistTools)
+BuildRequires:  cmake(Qt6Network)
+BuildRequires:  cmake(Qt6OpenGL)
+BuildRequires:  cmake(Qt6PrintSupport)
+BuildRequires:  cmake(Qt6Svg)
+BuildRequires:  cmake(Qt6Test)
+BuildRequires:  cmake(Qt6UiTools)
 BuildRequires:  pkgconfig(liblzma)
 
 Requires:       python3-numpy
-%if %{qt_version} == 5
-Requires:       python3-pyside2
-%else
 Requires:       python3-pyside6
-%endif
 Requires:       python3-vtk
 
 # For Arch & Draft workbench
@@ -159,12 +128,9 @@ Requires:       python3-typing_extensions
 Requires:       python3-PyYAML
 Requires:       python3-matplotlib
 Recommends:     python3-matplotlib-qt
+Requires:       python3-lark
 Requires:       python3-ply
 Requires:       python3-six
-
-BuildRequires:  swig
-BuildRequires:  vtk-devel
-BuildRequires:  zlib-devel
 
 Recommends:     ccx
 
@@ -235,22 +201,18 @@ rm tests/lib -fr
   -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON \
   -DOCC_INCLUDE_DIR=%{_includedir}/opencascade \
   -DPYTHON_EXECUTABLE=/usr/bin/python3 \
-%if %{qt_version} == 5
-  -DFREECAD_QT_VERSION=5 \
-  -DSHIBOKEN_INCLUDE_DIR=/usr/include/shiboken2/ \
-  -DPYSIDE_INCLUDE_DIR=/usr/include/PySide2/ \
-%else
   -DFREECAD_QT_VERSION=6 \
   -DSHIBOKEN_INCLUDE_DIR=/usr/include/shiboken6/ \
   -DPYSIDE_INCLUDE_DIR=/usr/include/PySide6/ \
-%endif
   -DPYBIND11_FINDPYTHON:BOOL=ON \
   -DFREECAD_USE_PYBIND11:BOOL=ON \
-  -DBUILD_ENABLE_CXX_STD:STRING="C++17" \
+  -DBUILD_DYNAMIC_LINK_PYTHON:BOOL=ON \
   -DFREECAD_USE_QT_DIALOG:BOOL=OFF \
-  -DFREECAD_USE_EXTERNAL_FMT:BOOL=TRUE \
+  -DFREECAD_USE_EXTERNAL_COIN_PIVY:BOOL=TRUE \
+  -DFREECAD_USE_EXTERNAL_CLIPPER2:BOOL=TRUE \
   -DFREECAD_USE_EXTERNAL_GTEST:BOOL=TRUE \
-  -DFREECAD_USE_EXTERNAL_PIVY:BOOL=TRUE \
+  -DFREECAD_USE_EXTERNAL_JSON:BOOL=TRUE \
+  -DFREECAD_USE_EXTERNAL_PYCXX:BOOL=FALSE \
   -DBUILD_OPENSCAD:BOOL=ON \
   -DBUILD_FLAT_MESH:BOOL=ON \
   -DFREECAD_USE_EXTERNAL_SMESH=%{?with_smesh_external:ON}%{!?with_smesh_external:OFF} \
@@ -261,7 +223,8 @@ rm tests/lib -fr
   -DBUILD_FEM:BOOL=%{?with_smesh:ON}%{!?with_smesh:OFF} \
   -DBUILD_FEM_NETGEN:BOOL=ON \
   -DBUILD_FEM_VTK:BOOL=ON \
-  -DBUILD_ADDONMGR:BOOL=%{?with_fc_addonmanager:ON}%{!?with_fc_addonmanager:OFF} \
+  -DBUILD_BIM:BOOL=ON \
+  -DBUILD_ADDONMGR:BOOL=ON \
   -Wno-dev \
   ..
 
@@ -272,10 +235,8 @@ rm tests/lib -fr
 
 # Fix "non-executable-script" rpmlint warning
 # Run after install, as CMake "install(FILES...) sets rw- permissions
-%if %{with fc_addonmanager}
-chmod 755 %{buildroot}%{_libdir}/FreeCAD/Mod/AddonManager/AddonManager.py
-%endif
-chmod 755 %{buildroot}%{_libdir}/FreeCAD/Mod/Robot/KukaExporter.py \
+chmod 755 %{buildroot}%{_libdir}/FreeCAD/Mod/AddonManager/AddonManager.py \
+          %{buildroot}%{_libdir}/FreeCAD/Mod/Robot/KukaExporter.py \
           %{buildroot}%{_libdir}/FreeCAD/Mod/Robot/MovieTool.py \
           %{buildroot}%{_libdir}/FreeCAD/Mod/Spreadsheet/importXLSX.py \
           %{buildroot}%{_libdir}/FreeCAD/Mod/TechDraw/TDTest/D*Test.py \
@@ -307,13 +268,11 @@ ln -s -t %{buildroot}/usr/bin %{x_prefix}/bin/FreeCADCmd
 
 %check
 export QT_QPA_PLATFORM=offscreen
-# FileInfoTests are racy, https://github.com/FreeCAD/FreeCAD/issues/28737
-%ctest --test-dir tests --exclude-regex FileInfoTest
-%ctest --test-dir tests --parallel 1 --tests-regex FileInfoTest
+%ctest --test-dir tests --exclude-regex MeasureElementType
+# ctest runs each google test in a new process, which fails - https://github.com/FreeCAD/FreeCAD/issues/34898
+./build/tests/Measure_tests_run --gtest_filter=MeasureDistance.testCircleCircle:MeasureElementType.*
 
-%post -p /sbin/ldconfig
-
-%postun -p /sbin/ldconfig
+%ldconfig_scriptlets
 
 %files
 %license LICENSE

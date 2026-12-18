@@ -1,0 +1,28 @@
+From 1fb1ac960843c6b5bd1d0a74dedebda818bd2633 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Stefan=20Br=C3=BCns?= <stefan.bruens@rwth-aachen.de>
+Date: Mon, 7 Dec 2026 22:27:53 +0100
+Subject: [PATCH] Core: Add missing tests::initApplication in QuantityInput
+ test
+
+Without it, the ClassIds may be uninitialized/zero-initialized.
+
+Fixes #34897.
+---
+ tests/src/App/QuantityInput.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/tests/src/App/QuantityInput.cpp b/tests/src/App/QuantityInput.cpp
+index 14f8d3e9..ec9a8b38 100644
+--- a/tests/src/App/QuantityInput.cpp
++++ b/tests/src/App/QuantityInput.cpp
+@@ -1058,6 +1058,7 @@ TEST(QuantityInput, QuantityOrExpressionHasValueSemantics)
+ 
+ TEST(QuantityInput, QuantityOrExpressionAcceptsLocalizedUnarySigns)
+ {
++    tests::initApplication();
+     const ObjectIdentifier path;
+     const QuantityConstraints constraints;
+     const Base::NumericLocaleContext custom {"custom", ".", ",", "plus", "minus", 3, 3, "0"};
+-- 
+2.56.1
+
