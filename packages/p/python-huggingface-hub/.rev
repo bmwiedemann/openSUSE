@@ -253,4 +253,12 @@ import smoke py313/py314.</comment>
     <comment>Update python-huggingface-hub to 2.7.0: hf-cli agent skill, bucket description/POSIX modes, docker-like jobs run, unprivileged sandboxes.</comment>
     <requestid>1405001</requestid>
   </revision>
+  <revision rev="25" vrev="1">
+    <srcmd5>92f9f3b702550381b632f757e6ed90ae</srcmd5>
+    <version>2.8.0</version>
+    <time>1797626726</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-huggingface-hub to 2.8.0: resilient downloads, Xet streaming fixes, paginated hf card output, SHA-256 repos.</comment>
+    <requestid>1406961</requestid>
+  </revision>
 </revisionlist>

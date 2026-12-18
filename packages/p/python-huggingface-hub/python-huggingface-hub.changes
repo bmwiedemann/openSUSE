@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Fri Dec 18 07:04:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.8.0:
+  * Downloads resume mid-stream (Range) after non-Xet
+    interruption; hf_hub_download/snapshot_download fall
+    back to cached files when the connection drops
+  * Xet: 10s token-fetch timeout, refresh ahead of expiry;
+    binary file objects to upload_file/create_commit
+    now stream to Xet
+  * hf papers read and hf * card paginate at 20,000 chars
+    by default (--offset/--max-chars 0 = full) (breaking)
+  * Pytest plugin redacts HF tokens from failure reports
+  * SHA-256 repos accepted: 64-hex OIDs, hashAlgorithm/
+    storageVersion expand properties
+  * Buckets keep executable bit, retry HTTP 409 batches;
+    CLI, Inference, Jobs and HfApi fixes
+  * Many more fixes; see upstream's release notes
+- No new runtime dependencies or console scripts, so the
+  existing packaging still applies
+
+-------------------------------------------------------------------
 Thu Dec 10 17:28:31 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.7.0:
