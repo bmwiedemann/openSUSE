@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:42:57 UTC 2026 - Maurizio Galli <maurizio.galli@suse.com>
+
+- Update to version 4.20.5:
+  * Complete check for ICEAuthority file
+  * ice-layer: Escape command before passing it to system()
+  * xinitrc: Add DISPLAY and XAUTHORITY to env update
+  * logout-dialog: Adjust warning level when grab fails
+  * Remove G_GNUC_CONST
+- Rebase 0002-relax-x11-version.patch
+
+-------------------------------------------------------------------
 Tue Mar  3 15:24:30 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
 
 - Update to version 4.20.4:

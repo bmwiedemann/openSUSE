@@ -1,7 +1,6 @@
-diff -rup a/configure.ac b/configure.ac
---- a/configure.ac	2026-03-02 11:13:40.000000000 +0100
-+++ b/configure.ac	2026-03-03 16:29:58.798867163 +0100
-@@ -19,8 +19,8 @@ m4_define([libxfce4windowing_min_version
+--- a/configure.ac	2026-12-17 14:54:49.089445583 +0800
++++ b/configure.ac	2026-12-17 14:54:49.092440176 +0800
+@@ -19,8 +19,8 @@
  
  m4_define([libx11_min_version], [1.6.7])
  m4_define([libwnck_min_version], [3.10.0])
@@ -12,10 +11,9 @@ diff -rup a/configure.ac b/configure.ac
  
  m4_define([gtk_layer_shell_min_version], [0.7.0])
  
-diff -rup a/configure b/configure
---- a/configure	2026-03-02 11:15:38.000000000 +0100
-+++ b/configure	2026-03-03 16:29:58.802360765 +0100
-@@ -20946,11 +20946,11 @@ printf "%s\n" "not found" >&6; }
+--- a/configure	2026-12-17 14:54:49.089050930 +0800
++++ b/configure	2026-12-17 14:54:49.104429016 +0800
+@@ -21202,11 +21202,11 @@
  
  
    if test x"$xdt_feature_deps_check_only" = x"yes"; then
@@ -30,29 +28,29 @@ diff -rup a/configure b/configure
        fi
      fi
    else
-@@ -21109,9 +21109,9 @@ fi
+@@ -21362,9 +21362,9 @@
  
  
  
--  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for ice >= 1.0.10" >&5
+-  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for ice >= 1.0.10" >&5
 -printf %s "checking for ice >= 1.0.10... " >&6; }
 -  if $PKG_CONFIG "--atleast-version=1.0.10" "ice" >/dev/null 2>&1; then
-+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for ice >= 1.0.9" >&5
++  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for ice >= 1.0.9" >&5
 +printf %s "checking for ice >= 1.0.9... " >&6; }
 +  if $PKG_CONFIG "--atleast-version=1.0.9" "ice" >/dev/null 2>&1; then
      LIBICE_VERSION=`$PKG_CONFIG --modversion "ice"`
-     { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $LIBICE_VERSION" >&5
- printf "%s\n" "$LIBICE_VERSION" >&6; }
-@@ -21128,7 +21128,7 @@ printf %s "checking LIBICE_LIBS... " >&6
-     { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $LIBICE_LIBS" >&5
- printf "%s\n" "$LIBICE_LIBS" >&6; }
+     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $LIBICE_VERSION" >&5
+ printf '%s\n' "$LIBICE_VERSION" >&6; }
+@@ -21381,7 +21381,7 @@
+     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $LIBICE_LIBS" >&5
+ printf '%s\n' "$LIBICE_LIBS" >&6; }
  
 -    LIBICE_REQUIRED_VERSION=1.0.10
 +    LIBICE_REQUIRED_VERSION=1.0.9
  
  
  
-@@ -21157,7 +21157,7 @@ printf "%s\n" "found, but $xdt_cv_versio
+@@ -21410,7 +21410,7 @@
  
        echo "*** The required package ice was found on your system,"
        echo "*** but the installed version ($xdt_cv_version) is too old."
@@ -61,7 +59,7 @@ diff -rup a/configure b/configure
        echo "*** the PKG_CONFIG_PATH environment variable if you installed"
        echo "*** the new version of the package in a nonstandard prefix so"
        echo "*** pkg-config is able to find it."
-@@ -21169,7 +21169,7 @@ printf "%s\n" "not found" >&6; }
+@@ -21422,7 +21422,7 @@
  
  
        echo "*** The required package ice was not found on your system."
@@ -70,7 +68,7 @@ diff -rup a/configure b/configure
        echo "*** the PKG_CONFIG_PATH environment variable if you"
        echo "*** installed the package in a nonstandard prefix so that"
        echo "*** pkg-config is able to find it."
-@@ -21183,11 +21183,11 @@ printf "%s\n" "not found" >&6; }
+@@ -21436,11 +21436,11 @@
  
  
    if test x"$xdt_feature_deps_check_only" = x"yes"; then
@@ -85,29 +83,29 @@ diff -rup a/configure b/configure
        fi
      fi
    else
-@@ -21346,9 +21346,9 @@ fi
+@@ -21596,9 +21596,9 @@
  
  
  
--  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for sm >= 1.2.3" >&5
+-  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for sm >= 1.2.3" >&5
 -printf %s "checking for sm >= 1.2.3... " >&6; }
 -  if $PKG_CONFIG "--atleast-version=1.2.3" "sm" >/dev/null 2>&1; then
-+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for sm >= 1.2.2" >&5
++  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for sm >= 1.2.2" >&5
 +printf %s "checking for sm >= 1.2.2... " >&6; }
 +  if $PKG_CONFIG "--atleast-version=1.2.2" "sm" >/dev/null 2>&1; then
      LIBSM_VERSION=`$PKG_CONFIG --modversion "sm"`
-     { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $LIBSM_VERSION" >&5
- printf "%s\n" "$LIBSM_VERSION" >&6; }
-@@ -21365,7 +21365,7 @@ printf %s "checking LIBSM_LIBS... " >&6;
-     { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $LIBSM_LIBS" >&5
- printf "%s\n" "$LIBSM_LIBS" >&6; }
+     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $LIBSM_VERSION" >&5
+ printf '%s\n' "$LIBSM_VERSION" >&6; }
+@@ -21615,7 +21615,7 @@
+     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $LIBSM_LIBS" >&5
+ printf '%s\n' "$LIBSM_LIBS" >&6; }
  
 -    LIBSM_REQUIRED_VERSION=1.2.3
 +    LIBSM_REQUIRED_VERSION=1.2.2
  
  
  
-@@ -21394,7 +21394,7 @@ printf "%s\n" "found, but $xdt_cv_versio
+@@ -21644,7 +21644,7 @@
  
        echo "*** The required package sm was found on your system,"
        echo "*** but the installed version ($xdt_cv_version) is too old."
@@ -116,7 +114,7 @@ diff -rup a/configure b/configure
        echo "*** the PKG_CONFIG_PATH environment variable if you installed"
        echo "*** the new version of the package in a nonstandard prefix so"
        echo "*** pkg-config is able to find it."
-@@ -21406,7 +21406,7 @@ printf "%s\n" "not found" >&6; }
+@@ -21656,7 +21656,7 @@
  
  
        echo "*** The required package sm was not found on your system."
@@ -125,7 +123,7 @@ diff -rup a/configure b/configure
        echo "*** the PKG_CONFIG_PATH environment variable if you"
        echo "*** installed the package in a nonstandard prefix so that"
        echo "*** pkg-config is able to find it."
-@@ -22135,11 +22135,11 @@ printf "%s\n" "not found" >&6; }
+@@ -22376,11 +22376,11 @@
  
  
    if test x"$xdt_feature_deps_check_only" = x"yes"; then
@@ -140,29 +138,29 @@ diff -rup a/configure b/configure
        fi
      fi
    else
-@@ -22298,9 +22298,9 @@ fi
+@@ -22536,9 +22536,9 @@
  
  
  
--  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for ice >= 1.0.10" >&5
+-  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for ice >= 1.0.10" >&5
 -printf %s "checking for ice >= 1.0.10... " >&6; }
 -  if $PKG_CONFIG "--atleast-version=1.0.10" "ice" >/dev/null 2>&1; then
-+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for ice >= 1.0.9" >&5
++  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for ice >= 1.0.9" >&5
 +printf %s "checking for ice >= 1.0.9... " >&6; }
 +  if $PKG_CONFIG "--atleast-version=1.0.9" "ice" >/dev/null 2>&1; then
      LIBICE_VERSION=`$PKG_CONFIG --modversion "ice"`
-     { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $LIBICE_VERSION" >&5
- printf "%s\n" "$LIBICE_VERSION" >&6; }
-@@ -22317,7 +22317,7 @@ printf %s "checking LIBICE_LIBS... " >&6
-     { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $LIBICE_LIBS" >&5
- printf "%s\n" "$LIBICE_LIBS" >&6; }
+     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $LIBICE_VERSION" >&5
+ printf '%s\n' "$LIBICE_VERSION" >&6; }
+@@ -22555,7 +22555,7 @@
+     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $LIBICE_LIBS" >&5
+ printf '%s\n' "$LIBICE_LIBS" >&6; }
  
 -    LIBICE_REQUIRED_VERSION=1.0.10
 +    LIBICE_REQUIRED_VERSION=1.0.9
  
  
  
-@@ -22346,7 +22346,7 @@ printf "%s\n" "found, but $xdt_cv_versio
+@@ -22584,7 +22584,7 @@
  
        echo "*** The required package ice was found on your system,"
        echo "*** but the installed version ($xdt_cv_version) is too old."
@@ -171,7 +169,7 @@ diff -rup a/configure b/configure
        echo "*** the PKG_CONFIG_PATH environment variable if you installed"
        echo "*** the new version of the package in a nonstandard prefix so"
        echo "*** pkg-config is able to find it."
-@@ -22358,7 +22358,7 @@ printf "%s\n" "not found" >&6; }
+@@ -22596,7 +22596,7 @@
  
  
        echo "*** The required package ice was not found on your system."
@@ -180,7 +178,7 @@ diff -rup a/configure b/configure
        echo "*** the PKG_CONFIG_PATH environment variable if you"
        echo "*** installed the package in a nonstandard prefix so that"
        echo "*** pkg-config is able to find it."
-@@ -22372,11 +22372,11 @@ printf "%s\n" "not found" >&6; }
+@@ -22610,11 +22610,11 @@
  
  
    if test x"$xdt_feature_deps_check_only" = x"yes"; then
@@ -195,29 +193,29 @@ diff -rup a/configure b/configure
        fi
      fi
    else
-@@ -22535,9 +22535,9 @@ fi
+@@ -22770,9 +22770,9 @@
  
  
  
--  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for sm >= 1.2.3" >&5
+-  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for sm >= 1.2.3" >&5
 -printf %s "checking for sm >= 1.2.3... " >&6; }
 -  if $PKG_CONFIG "--atleast-version=1.2.3" "sm" >/dev/null 2>&1; then
-+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for sm >= 1.2.2" >&5
++  { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking for sm >= 1.2.2" >&5
 +printf %s "checking for sm >= 1.2.2... " >&6; }
 +  if $PKG_CONFIG "--atleast-version=1.2.2" "sm" >/dev/null 2>&1; then
      LIBSM_VERSION=`$PKG_CONFIG --modversion "sm"`
-     { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $LIBSM_VERSION" >&5
- printf "%s\n" "$LIBSM_VERSION" >&6; }
-@@ -22554,7 +22554,7 @@ printf %s "checking LIBSM_LIBS... " >&6;
-     { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $LIBSM_LIBS" >&5
- printf "%s\n" "$LIBSM_LIBS" >&6; }
+     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $LIBSM_VERSION" >&5
+ printf '%s\n' "$LIBSM_VERSION" >&6; }
+@@ -22789,7 +22789,7 @@
+     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $LIBSM_LIBS" >&5
+ printf '%s\n' "$LIBSM_LIBS" >&6; }
  
 -    LIBSM_REQUIRED_VERSION=1.2.3
 +    LIBSM_REQUIRED_VERSION=1.2.2
  
  
  
-@@ -22583,7 +22583,7 @@ printf "%s\n" "found, but $xdt_cv_versio
+@@ -22818,7 +22818,7 @@
  
        echo "*** The required package sm was found on your system,"
        echo "*** but the installed version ($xdt_cv_version) is too old."
@@ -226,7 +224,7 @@ diff -rup a/configure b/configure
        echo "*** the PKG_CONFIG_PATH environment variable if you installed"
        echo "*** the new version of the package in a nonstandard prefix so"
        echo "*** pkg-config is able to find it."
-@@ -22595,7 +22595,7 @@ printf "%s\n" "not found" >&6; }
+@@ -22830,7 +22830,7 @@
  
  
        echo "*** The required package sm was not found on your system."

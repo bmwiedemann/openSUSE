@@ -18,7 +18,7 @@
 
 %bcond_with git
 Name:           xfce4-session
-Version:        4.20.4
+Version:        4.20.5
 Release:        0
 Summary:        Xfce Session Manager
 License:        GPL-2.0-only
