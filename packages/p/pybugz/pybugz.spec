@@ -18,15 +18,12 @@
 
 %bcond_without libalternatives
 Name:           pybugz
-Version:        0.15
+Version:        0.16
 Release:        0
 Summary:        Python Bugzilla Interface
 License:        GPL-2.0-only
 URL:            http://www.liquidx.net/pybugz
 Source0:        https://github.com/williamh/pybugz/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
-# PATCH-FIX-OPENSUSE pybugz-version.patch martin@pluskal.org -- the 0.15 tag
-# never bumped __version__, which flit takes from as the dynamic version
-Patch0:         pybugz-version.patch
 BuildRequires:  %{python_module flit-core}
 BuildRequires:  %{python_module pip}
 BuildRequires:  alts

@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:33:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.16:
+  * Support $XDG_CONFIG_HOME/bugzrc and ~/.config/bugzrc as
+    the default user config, falling back to ~/.bugzrc
+  * Better detect the mime type of plain-text attachments:
+    unknown types are now inspected (no NUL bytes and valid
+    UTF-8) and reported as text/plain instead of
+    application/octet-stream
+- Drop pybugz-version.patch: upstream 0.16 now sets
+  __version__ correctly, so the workaround for the 0.15 tag
+  is no longer needed.
+
+-------------------------------------------------------------------
 Mon Oct  5 06:44:36 UTC 2026 - Martin Pluskal <martin@pluskal.org>
 
 - Update to 0.15:
@@ -59,4 +73,3 @@ Thu Mar 31 19:32:47 UTC 2016 - mpluskal@suse.com
 Sat Nov  8 14:43:18 UTC 2014 - mpluskal@suse.com
 
 -   Repackage from home:bhwachter:desktop/pybugz
-

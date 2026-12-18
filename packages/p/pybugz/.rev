@@ -68,4 +68,12 @@
 - Drop obsolete Group tags.</comment>
     <requestid>1382535</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>91932697274a01f6ecefa6387d8436e7</srcmd5>
+    <version>0.16</version>
+    <time>1797626736</time>
+    <user>dimstar_suse</user>
+    <comment>Update pybugz to 0.16: XDG config locations, plain-text attachment mime detection, version patch dropped upstream.</comment>
+    <requestid>1406989</requestid>
+  </revision>
 </revisionlist>
