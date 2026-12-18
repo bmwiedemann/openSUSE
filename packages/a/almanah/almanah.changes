@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 11:40:18 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add almanah-libical-4.x.patch: Fix build with libical 4.x
+  (adapt get_prop_func to const ICalProperty* and use
+  i_cal_duration_as_seconds).
+
+-------------------------------------------------------------------
 Fri Jul 25 15:20:19 UTC 2025 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - adjust gpgme build dependency for future-proofing

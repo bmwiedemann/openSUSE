@@ -25,6 +25,8 @@ License:        GPL-3.0-or-later
 Group:          Productivity/Office/Other
 URL:            https://gitlab.gnome.org/GNOME/almanah
 Source:         https://download.gnome.org/sources/almanah/0.12/%{name}-%{version}.tar.xz
+# PATCH-FIX-UPSTREAM almanah-libical-4.x.patch -- https://gitlab.gnome.org/GNOME/almanah/-/merge_requests/73
+Patch0:         almanah-libical-4.x.patch
 BuildRequires:  desktop-file-utils
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  intltool

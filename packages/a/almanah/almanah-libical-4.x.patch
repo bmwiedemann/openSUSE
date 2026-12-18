@@ -1,0 +1,41 @@
+From b5939f05649d1548b9cecef46553465918968b45 Mon Sep 17 00:00:00 2001
+From: Milan Crha <mcrha@redhat.com>
+Date: Tue, 3 Nov 2026 11:39:22 +0100
+Subject: [PATCH] calendar-client: Support build with libical 4.x
+
+The libical 4.x changed some of the API from the 3.x series,
+thus adapt to it.
+---
+ src/event-factories/calendar-client.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/event-factories/calendar-client.c b/src/event-factories/calendar-client.c
+index a1b2c3d..e4f5a6b 100644
+--- a/src/event-factories/calendar-client.c
++++ b/src/event-factories/calendar-client.c
+@@ -477,7 +477,11 @@ make_isodate_for_day_begin (int day,
+ static time_t
+ get_time_from_property (ICalComponent      *ical,
+                         ICalPropertyKind    prop_kind,
++#if ICAL_CHECK_VERSION(4, 0, 0)
++                        ICalTime *       (* get_prop_func) (const ICalProperty *prop),
++#else
+                         ICalTime *       (* get_prop_func) (ICalProperty *prop),
++#endif
+                         ICalTimezone       *default_zone)
+ {
+   ICalProperty  *prop;
+@@ -614,7 +618,11 @@ get_ical_is_all_day (ICalComponent *ical,
+
+   duration = i_cal_property_get_duration (prop);
+
++#if ICAL_CHECK_VERSION(4, 0, 0)
++  retval = i_cal_duration_as_seconds (duration) % 86400 == 0;
++#else
+   retval = i_cal_duration_as_int (duration) % 86400 == 0;
++#endif
+
+   g_object_unref (duration);
+   g_object_unref (prop);
+--
+2.45.2
