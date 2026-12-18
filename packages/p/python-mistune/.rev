@@ -343,4 +343,12 @@
     <comment>Add two more CVE and bug references</comment>
     <requestid>1395069</requestid>
   </revision>
+  <revision rev="33" vrev="4">
+    <srcmd5>19c432086475ee5c6d9c08ca89862212</srcmd5>
+    <version>3.4.0</version>
+    <time>1797626619</time>
+    <user>dimstar_suse</user>
+    <comment>Add missing CVE and bug reference</comment>
+    <requestid>1406644</requestid>
+  </revision>
 </revisionlist>
