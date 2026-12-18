@@ -1,0 +1,53 @@
+From b4b92c4afa8e3fe71fd2812417594b159991da8a Mon Sep 17 00:00:00 2001
+From: Arcady Goldmints-Orlov <arcady@lunarg.com>
+Date: Wed, 16 Dec 2026 17:56:02 -0500
+Subject: [PATCH] Report array indexing by float without undefined behavior
+References: https://github.com/KhronosGroup/glslang/issues/2797
+References: https://github.com/KhronosGroup/glslang/pull/4581
+
+Don't try to extract an integer index value if the type of the array
+index is not an integer. This is an error anyway and is handled
+elsewhere, and the reported array index involved reading the float
+constant's bits as an integer and getting a bogus value.
+---
+ Test/baseResults/array.frag.out            | 3 +--
+ glslang/MachineIndependent/ParseHelper.cpp | 2 +-
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/Test/baseResults/array.frag.out b/Test/baseResults/array.frag.out
+index 2af9f27f..fb68ab6f 100644
+--- a/Test/baseResults/array.frag.out
++++ b/Test/baseResults/array.frag.out
+@@ -11,7 +11,6 @@ ERROR: 0:52: '[' :  array index out of range '2'
+ ERROR: 0:54: 'const' : non-matching or non-convertible constant type for const initializer 
+ ERROR: 0:56: '=' :  cannot convert from ' const 2-element array of int' to ' temp 3-element array of int'
+ ERROR: 0:57: '[]' : scalar integer expression required 
+-ERROR: 0:57: '[' :  index out of range '-858993459'
+ ERROR: 0:58: '[]' : scalar integer expression required 
+ ERROR: 0:61: '' : array size required 
+ ERROR: 0:62: '' : array size required 
+@@ -28,7 +27,7 @@ ERROR: 0:106: 'constructor' : array argument must be sized
+ ERROR: 0:111: 'variable index' : required extension not requested: GL_EXT_nonuniform_qualifier
+ ERROR: 0:111: 'variable indexing sampler array' : not supported with this profile: none
+ ERROR: 0:112: '[]' : array initializer must be sized 
+-ERROR: 29 compilation errors.  No code generated.
++ERROR: 28 compilation errors.  No code generated.
+ 
+ 
+ Shader version: 130
+diff --git a/glslang/MachineIndependent/ParseHelper.cpp b/glslang/MachineIndependent/ParseHelper.cpp
+index 4b5d78e5..5f541f36 100644
+--- a/glslang/MachineIndependent/ParseHelper.cpp
++++ b/glslang/MachineIndependent/ParseHelper.cpp
+@@ -587,7 +587,7 @@ TIntermTyped* TParseContext::handleBracketDereference(const TSourceLoc& loc, TIn
+             indexValue = index->getAsConstantUnion()->getConstArray()[0].getI64Const();
+         } else if (index->getType().getBasicType() == EbtUint) {
+             indexValue = index->getAsConstantUnion()->getConstArray()[0].getUConst();
+-        } else {
++        } else if (index->getType().getBasicType() == EbtInt) {
+             indexValue = index->getAsConstantUnion()->getConstArray()[0].getIConst();
+         }
+     }
+-- 
+2.56.1
+

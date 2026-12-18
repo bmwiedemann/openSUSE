@@ -547,4 +547,12 @@
     <comment>- Disable broken array.frag test</comment>
     <requestid>1404031</requestid>
   </revision>
+  <revision rev="68" vrev="3">
+    <srcmd5>9761402734e6843080bf197b55809872</srcmd5>
+    <version>16.7.0</version>
+    <time>1797626621</time>
+    <user>dimstar_suse</user>
+    <comment>- Add testsuite-ebtint.patch (fixes testsuite run on s390x)</comment>
+    <requestid>1406650</requestid>
+  </revision>
 </revisionlist>
