@@ -1,0 +1,42 @@
+--- a/tests/test_compose_sequences.py
++++ b/tests/test_compose_sequences.py
+@@ -58,7 +58,10 @@
+         cls._tempdir = tempfile.TemporaryDirectory() # pylint: disable=consider-using-with
+         cls._orig_xcomposefile = os.environ.pop('XCOMPOSEFILE', None)
+         os.environ['XCOMPOSEFILE'] = os.path.join(cls._tempdir.name, 'XCompose')
+-        shutil.copy('XCompose', cls._tempdir.name)
++        shutil.copy(
++            os.path.join(os.path.dirname(os.path.abspath(__file__)),
++                         'XCompose'),
++            cls._tempdir.name)
+         tempdir_files = [os.path.join(cls._tempdir.name, basename)
+                          for basename in os.listdir(cls._tempdir.name)]
+         for path in tempdir_files:
+--- a/tests/test_itb.py
++++ b/tests/test_itb.py
+@@ -140,7 +140,10 @@
+         # Avoid failing test cases because of stuff in the users '~/.XCompose' file.
+         cls._orig_xcomposefile = os.environ.pop('XCOMPOSEFILE', None)
+         os.environ['XCOMPOSEFILE'] = os.path.join(cls._tempdir.name, 'XCompose')
+-        shutil.copy('XCompose', cls._tempdir.name)
++        shutil.copy(
++            os.path.join(os.path.dirname(os.path.abspath(__file__)),
++                         'XCompose'),
++            cls._tempdir.name)
+         # List contents of Temporary directory used for m17n files and XCompose:
+         m17n_dir_files = [os.path.join(cls._m17ndir, name)
+                           for name in os.listdir(cls._m17ndir)]
+--- a/tests/test_itb_m17n_emulation.py
++++ b/tests/test_itb_m17n_emulation.py
+@@ -154,7 +154,10 @@
+         # Avoid failing test cases because of stuff in the users '~/.XCompose' file.
+         cls._orig_xcomposefile = os.environ.pop('XCOMPOSEFILE', None)
+         os.environ['XCOMPOSEFILE'] = os.path.join(cls._tempdir.name, 'XCompose')
+-        shutil.copy('XCompose', cls._tempdir.name)
++        shutil.copy(
++            os.path.join(os.path.dirname(os.path.abspath(__file__)),
++                         'XCompose'),
++            cls._tempdir.name)
+         # List contents of Temporary directory used for m17n files and XCompose:
+         m17n_dir_files = [os.path.join(cls._m17ndir, name)
+                           for name in os.listdir(cls._m17ndir)]

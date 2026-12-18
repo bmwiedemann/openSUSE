@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 17 19:58:37 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add ibus-typing-booster-tests subpackage with the upstream tests
+  run by gnome-desktop-testing-runner, plus a XCompose path fix
+  (ibus-typing-booster-tests-xcompose-path.patch).
+
+-------------------------------------------------------------------
 Tue Dec 01 10:27:40 UTC 2026 - Mike FABIAN <maiku.fabian@gmail.com>
 
 - Update to 2.31.6

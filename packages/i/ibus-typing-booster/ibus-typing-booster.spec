@@ -24,6 +24,10 @@ License:        GPL-3.0-or-later
 Group:          System/X11/Utilities
 URL:            https://mike-fabian.github.io/ibus-typing-booster/
 Source0:        https://github.com/mike-fabian/ibus-typing-booster/releases/download/%{version}/%{name}-%{version}.tar.gz#/%{name}_%{version}.orig.tar.gz
+# PATCH-FIX-UPSTREAM: locate the test XCompose file relative to the test file
+# so the installed tests work with gnome-desktop-testing-runner, which runs
+# each test in an empty temporary directory.
+Patch0:         ibus-typing-booster-tests-xcompose-path.patch
 BuildRequires:  AppStream
 BuildRequires:  appstream-glib
 BuildRequires:  desktop-file-utils
@@ -97,17 +101,65 @@ BuildRequires:  python3-pyxdg
 Ibus-typing-booster is a context sensitive completion
 input method to speedup typing.
 
+# gnome-desktop-testing is only available in Tumbleweed/Factory. Leap
+# 16.0/16.1 build the main package without the tests subpackage.
+%if 0%{?suse_version} >= 1699
+%define with_installed_tests 1
+
+%package tests
+Summary:        Upstream testsuite for %{name}
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       dbus-1-daemon
+Requires:       dconf
+Requires:       gnome-desktop-testing
+Requires:       m17n-db
+Requires:       myspell-de
+Requires:       myspell-de_DE
+Requires:       myspell-en
+Requires:       myspell-en_US
+Requires:       myspell-es
+Requires:       myspell-es_ES
+Requires:       myspell-fr_FR
+Requires:       myspell-it_IT
+Requires:       python3-gobject
+Requires:       python3-gobject-Gdk
+Requires:       typelib-1_0-Gtk-3_0
+Requires:       typelib-1_0-IBus-1_0
+Requires:       locale(glibc:en_US.utf8)
+
+%description tests
+The upstream testsuite for ibus-typing-booster, installed from the same
+tarball. Run it against the installed package with
+gnome-desktop-testing-runner ibus-typing-booster. Tests that need a
+display or a live IBus session skip when they cannot run.
+%endif
+
 %prep
 %setup -q
+%patch -P 0 -p1
 
 %build
 export PYTHON=%{_bindir}/python3
-%configure --disable-static --libexecdir=%{_ibus_libexecdir}
+%configure --disable-static \
+%if 0%{?with_installed_tests}
+           --enable-installed-tests \
+%endif
+           --libexecdir=%{_ibus_libexecdir}
 %make_build
 
 %install
 export PYTHON=%{_bindir}/python3
 make install DESTDIR=%{buildroot} NO_INDEX=true
+%if 0%{?with_installed_tests}
+testsdir=%{buildroot}%{_ibus_libexecdir}/installed-tests/%{name}
+test -f "$testsdir/run_tests" || \
+    { echo "run_tests missing in %{_ibus_libexecdir}/installed-tests/%{name}" >&2; exit 1; }
+grep -q '^#!/usr/bin/python3$' "$testsdir/run_tests" || \
+    { echo "unexpected run_tests shebang in $testsdir/run_tests" >&2; exit 1; }
+chmod 0644 "$testsdir/mock_engine.py" "$testsdir/testutils.py" \
+    "$testsdir"/*.txt "$testsdir"/*.mim "$testsdir/XCompose"
+%endif
 gzip -n --force --best %{buildroot}/%{_datadir}/%{name}/data/*.{txt,json} \
     %{buildroot}/%{_datadir}/%{name}/data/annotations/*.xml \
     %{buildroot}/%{_datadir}/%{name}/data/annotationsDerived/*.xml
@@ -207,5 +259,15 @@ fi
 %{_ibus_libexecdir}/ibus-setup-typing-booster
 %{_datadir}/applications/*.desktop
 %{_datadir}/glib-2.0/schemas/org.freedesktop.ibus.engine.typing-booster.gschema.xml
+
+%if 0%{?with_installed_tests}
+%files tests
+%dir %{_ibus_libexecdir}/installed-tests
+%dir %{_ibus_libexecdir}/installed-tests/%{name}
+%{_ibus_libexecdir}/installed-tests/%{name}/*
+%dir %{_datadir}/installed-tests
+%dir %{_datadir}/installed-tests/%{name}
+%{_datadir}/installed-tests/%{name}/*
+%endif
 
 %changelog
