@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 16 19:48:46 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 9.0.1
+  * parse_short_number: do not read bytes of 0x80 and above as
+    digits
+
+-------------------------------------------------------------------
 Wed Dec  2 10:07:37 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 9.0.0

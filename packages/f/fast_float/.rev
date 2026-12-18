@@ -135,4 +135,12 @@
     <comment>- Update to release 9.0.0</comment>
     <requestid>1402352</requestid>
   </revision>
+  <revision rev="18" vrev="1">
+    <srcmd5>3b40a9f27b5091b72ec0e2d46dc1356d</srcmd5>
+    <version>9.0.1</version>
+    <time>1797626614</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 9.0.1</comment>
+    <requestid>1406607</requestid>
+  </revision>
 </revisionlist>
