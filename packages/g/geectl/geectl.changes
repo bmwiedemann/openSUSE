@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:40:59 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Update to version 0.4.1 (through 0.3.8 and 0.4.0):
+  * Changelog: validate that expected security and bug
+    references are mentioned in new entries; reconcile
+    re-headed entries in the near match and release range.
+  * Auth: route credential dispatch through one resolver;
+    credential-less updates refuse instead of fetching
+    anonymously.
+  * URL handling: replace hand-rolled URL parsing with the
+    url and gix-url libraries; sanitize URLs echoed in
+    error paths.
+  * Working copy: include file modes in commit input drift
+    checks; refuse index drift during commit; report
+    unstaged edits and index flags.
+  * Validators: mandatory source-vs-base validator registry
+    on submission.
+  * OBS retries: one shared retry clock with a controllable
+    clock for deadline-bounded retries.
+
+-------------------------------------------------------------------
 Fri Dec 11 11:34:03 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Update to version 0.3.7:
