@@ -139,4 +139,12 @@ Built and checked locally on aarch64: 510 tests pass, rpmlint 0 errors,
     <comment>Update python-langgraph-sdk to 0.4.16: replace orjson with meteorjson &gt;= 3.13.0.</comment>
     <requestid>1406416</requestid>
   </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>18d5819544018bbbc12b19206b67137d</srcmd5>
+    <version>0.4.17</version>
+    <time>1797626676</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langgraph-sdk to 0.4.17: deprecate client.threads.stream() with DeprecationWarning.</comment>
+    <requestid>1406836</requestid>
+  </revision>
 </revisionlist>
