@@ -17,33 +17,32 @@
 
 
 %{?sle15_python_module_pythons}
-
 Name:           python-pynput
-Version:        1.8.1
+Version:        1.8.2
 Release:        0
 Summary:        Monitor and control user input devices
 License:        LGPL-3.0-only
 URL:            https://github.com/moses-palmer/pynput
 Source:         https://files.pythonhosted.org/packages/source/p/pynput/pynput-%{version}.tar.gz
 BuildRequires:  %{python_module Sphinx >= 1.3.1}
+BuildRequires:  %{python_module evdev}
 BuildRequires:  %{python_module pip}
+BuildRequires:  %{python_module python-xlib}
 # this is part of the auto generated spec file, but opensuse
 # BuildRequires:  %%{python_module setuptools-lint >= 0.5}
 BuildRequires:  %{python_module setuptools}
-BuildRequires:  %{python_module evdev}
-BuildRequires:  %{python_module python-xlib}
 BuildRequires:  %{python_module six}
 BuildRequires:  %{python_module wheel}
-BuildRequires:  python-rpm-macros
-# SECTION test requirements
-# /SECTION
 BuildRequires:  fdupes
+BuildRequires:  python-rpm-macros
 Requires:       python-evdev >= 1.3
 Requires:       python-six
 Suggests:       python-enum34
 Suggests:       python-pyobjc-framework-ApplicationServices >= 8.0
 Suggests:       python-pyobjc-framework-Quartz >= 8.0
 BuildArch:      noarch
+# SECTION test requirements
+# /SECTION
 %python_subpackages
 
 %description

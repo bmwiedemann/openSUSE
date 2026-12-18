@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 11 13:03:04 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- update to 1.8.2:
+  * Add the ``injected`` argument where missing on *macOS*.
+  * Do not emit duplicate scroll events on *Windows*.
+- Spec file cleanup
+
+-------------------------------------------------------------------
 Mon Apr 28 14:04:49 UTC 2025 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.8.1:
