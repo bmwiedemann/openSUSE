@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec 14 09:04:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.0.0:
+  * Replace the classic backend with scikit-build-core's
+    setuptools plugin: skbuild.setup() is now a thin wrapper
+    around scikit_build_core.setuptools.wrapper.setup()
+    (1.0.0rc1, 1.0.0).
+  * Keep the documented cmake_* keyword arguments and shipped
+    CMake modules; SKBUILD is now "2" instead of TRUE.
+  * Remove scikit-build command-line options and the
+    setup.py <args> -- <cmake args> syntax, skbuild.command,
+    skbuild.platform_specifics and the _skbuild build tree.
+  * Drop Python 3.8, 3.9 and 3.10; Python 3.11+ is required.
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list.
+- Depend on python-scikit-build-core >= 1.0 and setuptools
+  instead of cmake, distro, packaging, wheel and tomli.
+- Drop cmake4.patch: adopted upstream with PR 1205, and
+  tests/test_cmaker.py no longer exists.
+
+-------------------------------------------------------------------
 Fri Sep 11 14:12:59 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - update to 0.19.1

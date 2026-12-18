@@ -18,39 +18,34 @@
 
 %global flavor @BUILD_FLAVOR@%{nil}
 %if "%{flavor}" == "test"
-%bcond_without test
 %define psuffix -test
+%bcond_without test
 %else
-%bcond_with test
 %define psuffix %{nil}
+%bcond_with test
 %endif
-
 %{?sle15_python_module_pythons}
 Name:           python-scikit-build%{psuffix}
-Version:        0.19.1
+Version:        1.0.0
 Release:        0
 Summary:        Improved build system generator for Python C/C++/Fortran/Cython extensions
 License:        MIT
 URL:            https://github.com/scikit-build/scikit-build
-Source:         https://files.pythonhosted.org/packages/source/s/scikit-build/scikit_build-%{version}.tar.gz
+Source:         https://files.pythonhosted.org/packages/source/s/scikit_build/scikit_build-%{version}.tar.gz
 Source99:       sample-setup.cfg
-# PATCH-FIX-UPSTREAM https://github.com/scikit-build/scikit-build/pull/1205 test: tolerate CMake 4 install path normalization
-Patch0:         cmake4.patch
-BuildRequires:  %{python_module devel >= 3.8}
+BuildRequires:  %{python_module devel >= 3.11}
 BuildRequires:  %{python_module hatch-fancy-pypi-readme}
 BuildRequires:  %{python_module hatch-vcs}
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module setuptools >= 42.0.0}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       cmake >= 3.5
-Requires:       python-distro
-Requires:       python-packaging
-Requires:       python-setuptools >= 42.0.0
-Requires:       python-wheel >= 0.32.0
-%if %{python_version_nodots} < 311
-Requires:       python-tomli
+Requires:       python-scikit-build-core >= 1.0
+BuildArch:      noarch
+%if %{python_version_nodots} < 312
+Requires:       python-setuptools >= 49
+%else
+Requires:       python-setuptools >= 66.1
 %endif
 %if %{with test}
 # Note: When tests fail try `osc build ---clean` in order to get rid of remnant numpy typing stubs in $HOME
@@ -67,7 +62,6 @@ BuildRequires:  gcc-fortran
 BuildRequires:  git-core
 BuildRequires:  ninja
 %endif
-BuildArch:      noarch
 %python_subpackages
 
 %description
@@ -80,11 +74,8 @@ Improved build system generator for Python C/C++/Fortran/Cython extensions
 # This is not allowed in OBS
 # gh#scikit-build/scikit-build#469
 %python_expand mkdir -p /tmp/fakepythonroot%{$python_sitelib}
-cp %{S:99} tests/samples/hello-cpp/setup.cfg
-cp %{S:99} tests/samples/cython-flags/setup.cfg
-cp %{S:99} tests/samples/issue-274-support-default-package-dir/setup.cfg
-cp %{S:99} tests/samples/issue-274-support-one-package-without-package-dir/setup.cfg
-cp %{S:99} tests/samples/issue-334-configure-cmakelist-non-cp1252-encoding/setup.cfg
+cp %{SOURCE99} tests/samples/hello-cpp/setup.cfg
+cp %{SOURCE99} tests/samples/cython-flags/setup.cfg
 %endif
 
 %if !%{with test}
@@ -108,7 +99,7 @@ donttestmarker+=" or nosetuptoolsscm"
 
 %if !%{with test}
 %files %{python_files}
-%doc CHANGES.rst README.rst docs/
+%doc CHANGES.md README.md docs/
 %license LICENSE
 %{python_sitelib}/skbuild
 %{python_sitelib}/scikit_build-%{version}.dist-info
