@@ -34,15 +34,17 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-watchfiles%{psuffix}
-Version:        1.2.0
+Version:        1.3.0
 Release:        0
 Summary:        File watching and code reload in python
 License:        MIT
 URL:            https://github.com/samuelcolvin/watchfiles
 Source0:        https://github.com/samuelcolvin/watchfiles/archive/refs/tags/v%{version}.tar.gz#/watchfiles-%{version}-gh.tar.gz
 Source1:        vendor.tar.xz
+# PATCH-FIX-UPSTREAM gh#samuelcolvin/watchfiles#384
+Patch0:         support-pytest-9.1.patch
 BuildRequires:  %{python_module anyio >= 3.0.0}
-BuildRequires:  %{python_module base >= 3.8}
+BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module maturin >= 0.14.16}
 BuildRequires:  %{python_module pip}
 BuildRequires:  cargo-packaging
@@ -119,7 +121,7 @@ mv watchfiles watchfiles.movedaway
 %doc README.md docs/*
 %python_alternative %{_bindir}/watchfiles
 %{python_sitearch}/watchfiles
-%{python_sitearch}/watchfiles-%{version}*-info
+%{python_sitearch}/watchfiles-%{version}.dist-info
 %endif
 
 %changelog
