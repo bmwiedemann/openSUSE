@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.1
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.1
+  - User-visible changes:
+    - Fixes for libsemanage's layered/ro store support
+  - Notable bug fixes:
+    - libsemanage: read policy records from a read-only store
+    - libsemanage: skip a ro-store-root that is the writable store
+    - libsemanage: tell the CIL cache of a read-only module from a local
+      module
+    - libsemanage: validate writable module metadata before extraction
+    - libsemanage: stop policy record lookup on store open errors
+
+-------------------------------------------------------------------
 Tue Dec  8 15:48:05 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Unify toolchain packages to %autosetup
@@ -40,6 +55,11 @@ Wed Dec  2 13:07:50 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - keyring: update bachradsusi.gpg for next release 
 
+-------------------------------------------------------------------
+Thu Nov  5 16:22:38 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Install the LICENSE file in the library subpackage
+
 --------------------------------------------------------------------
 Mon Jul  6 15:16:46 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
@@ -60,11 +80,6 @@ Mon Jul  6 15:16:46 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
     - libsemanage: use 'bool' for boolean options
     - libsemanage: Do not use vfork()
     - libsemanage: Do not discard ‘const’ qualifier
-
--------------------------------------------------------------------
-Thu Nov  5 16:22:38 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
-
-- Install the LICENSE file in the library subpackage
 
 -------------------------------------------------------------------
 Fri Mar  16 12:51:28 UTC 2026 - Zdenek Kubala <zkubala@suse.com>

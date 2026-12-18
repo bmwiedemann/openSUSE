@@ -757,4 +757,12 @@ Needs to go together with selinux-policy change</comment>
     <comment>see old SR</comment>
     <requestid>1404354</requestid>
   </revision>
+  <revision rev="76" vrev="1">
+    <srcmd5>916a3c22a87b080552bac50fb5c8d0a7</srcmd5>
+    <version>3.12.1</version>
+    <time>1797626602</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1406465</requestid>
+  </revision>
 </revisionlist>
