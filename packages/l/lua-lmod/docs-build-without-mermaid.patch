@@ -1,0 +1,24 @@
+--- a/docs/source/conf.py	2026-11-30 23:33:17.000000000 +0100
++++ b/docs/source/conf.py	2026-12-17 12:02:11.538133948 +0100
+@@ -29,7 +29,7 @@
+ # Add any Sphinx extension module names here, as strings. They can be
+ # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
+ # ones.
+-extensions = ['sphinxcontrib.mermaid']
++extensions = []
+ 
+ # Add any paths that contain templates here, relative to this directory.
+ templates_path = ['_templates']
+--- a/docs/source/443_structure.rst	2026-11-30 23:33:17.000000000 +0100
++++ b/docs/source/443_structure.rst	2026-12-17 12:02:11.538512081 +0100
+@@ -17,9 +17,7 @@
+ evaluating modulefiles in a controlled sandbox, managing environment variables,
+ and finally formatting the output as shell commands.
+ 
+-.. mermaid::
+-   :align: center
+-   :alt: Lmod High-Level Architecture Diagram
++.. code-block:: text
+ 
+    graph TD
+        subgraph "User's Shell"

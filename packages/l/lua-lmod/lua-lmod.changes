@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Thu Dec 17 10:09:54 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Update to 9.5.1
+  * Required because the default Lua in Tumbleweed is now 5.5,
+    which 8.7.55 rejected at configure time
+  * 8.7.56-8.7.67: export_shell_function(), decorate_module and
+    msgHook hooks, irreversible functions and TCL irreversible
+    commands, TCL 9 support, nushell support, pushenv fixes,
+    permission checks for files and directories in MODULEPATH
+  * 9.0: Lua regular expressions in hide/forbid, SitePackage.lua
+    can be placed in /etc/lmod, markdown in whatis and help
+  * 9.1: show the command to load a module when loading fails,
+    markdown documentation
+  * 9.2: Lua 5.5 support (read-only loop variables), "module
+    last-error", module_virtual (also for TCL),
+    LMOD_SITEPACKAGE_PREPEND, protection against LD_PRELOAD and
+    LD_LIBRARY_PATH changes, module names with leading or trailing
+    whitespace, loading hidden modules without the leading dot,
+    capture timeout, posix.unistd required
+  * 9.3: isNum for cosmic objects, LMOD_COLORIZE=no honored for
+    markdown help, more Lua 5.5 fixes
+  * 9.4: CVE-2026-85013 (GHSA-mxmj-gcwj-48x2), command injection in
+    the bash completion script; user command only passed to
+    startup_hook and finalize_hook
+  * 9.5: base64-encoded __LMOD_LAST_ERROR, luaposix 38 support,
+    Var:new() keeps an env value, trailing spaces preserved
+- Add docs-build-without-mermaid.patch: build the documentation
+  without sphinxcontrib.mermaid, which is not packaged in Factory;
+  the single diagram is rendered as a literal block
+- Drop the commented-out Patch1/Patch2 lines: the consulting-ticket
+  patch was replaced by a sed call and the Sphinx workaround only
+  applied to pre-SLE-15 products, both dropped in 2024
+- Drop the now unused %autopatch call and the Group tags
+
+-------------------------------------------------------------------
 Tue Oct  7 07:10:02 UTC 2025 - Christian Goll <cgoll@suse.com>
 
 - Fix build failure by specifying the path to the lua and luac executables.

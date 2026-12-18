@@ -1,7 +1,7 @@
 #
 # spec file for package lua-lmod
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -42,14 +42,12 @@ ExcludeArch:    i586 %arm s390
 Name:           lua-lmod
 Summary:        Lua-based Environment Modules used in HPC
 License:        MIT
-Group:          Development/Libraries/Other
-Version:        8.7.55
+Version:        9.5.1
 Release:        0
 URL:            https://github.com/TACC/Lmod
 Source0:        https://github.com/TACC/Lmod/archive/%{version}.tar.gz#$/%{name}-%{version}.tar.gz
 Source1:        %{name}-rpmlintrc
-#Patch1:         Messages-Remove-message-about-creating-a-consulting-ticket.patch
-#Patch2:         Doc-Ugly-workaround-for-bug-in-Sphinx.patch
+Patch0:         docs-build-without-mermaid.patch
 
 BuildRequires:  %{lua_pref} >= %{lmod_min_lua_version}
 BuildRequires:  %{lua_pref}-devel >= %{lmod_min_lua_version}
@@ -118,7 +116,6 @@ to an HPC deployment which uses the module system.
 
 %package doc
 Summary:        Documentation for Lmod
-Group:          Documentation/Other
 BuildArch:      noarch
 
 %description doc
@@ -136,7 +133,7 @@ Profile for shell source scripts for lua-lmod
 
 %prep
 %setup -q -n Lmod-%{version}
-%autopatch -p1
+%patch -P 0 -p1
 # Remove message about creating a consulting ticket
 sed -i -e '/[T,t]icket/d' messageDir/*.lua
 

@@ -583,4 +583,14 @@
     <comment></comment>
     <requestid>1309469</requestid>
   </revision>
+  <revision rev="47" vrev="1">
+    <srcmd5>aa9d29eeef904f3f46bbd5258995aa31</srcmd5>
+    <version>9.5.1</version>
+    <time>1797626685</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 9.5.1
+  * Required because the default Lua in Tumbleweed is now 5.5,
+    which 8.7.55 rejected at configure time (forwarded request 1406753 from anag)</comment>
+    <requestid>1406754</requestid>
+  </revision>
 </revisionlist>
