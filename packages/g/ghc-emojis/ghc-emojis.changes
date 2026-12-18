@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 12 07:42:29 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update emojis to version 0.1.6.1.
+  # 0.1.6.1
+
+    * Build the trie with a strict left fold.
+
+-------------------------------------------------------------------
 Thu Nov 19 20:53:09 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update build for ghc-rpm-macros >= 2.9.2.

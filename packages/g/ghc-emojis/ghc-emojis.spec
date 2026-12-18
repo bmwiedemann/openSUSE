@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.1.6
+Version:        0.1.6.1
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Conversion between emoji characters and their names
