@@ -1,0 +1,60 @@
+Name:                warp-tls
+Version:             3.4.19
+x-revision: 1
+Synopsis:            HTTP over TLS support for Warp via the TLS package
+License:             MIT
+License-file:        LICENSE
+Author:              Michael Snoyman
+Maintainer:          michael@snoyman.com
+Homepage:            http://github.com/yesodweb/wai
+Category:            Web, Yesod
+Build-Type:          Simple
+Cabal-Version:       >= 1.10
+Stability:           Stable
+description:         SSLv1 and SSLv2 are obsoleted by IETF.
+                     We should use TLS 1.2 (or TLS 1.1 or TLS 1.0 if necessary).
+                     HTTP/2 can be negotiated by ALPN.
+                     API docs and the README are available at
+                     <http://www.stackage.org/package/warp-tls>.
+extra-source-files:  ChangeLog.md README.md certificate.pem key.pem
+
+Library
+  Build-Depends:     base                          >= 4.12     && < 5
+                   , bytestring                    >= 0.9
+                   , wai                           >= 3.2      && < 3.3
+                   , warp                          >= 3.3.29   && < 3.6
+                   , tls                           >= 2.1.3    && < 2.8
+                   , network                       >= 3.2.12
+                   , streaming-commons
+                   , stm                           >= 2.3
+                   , tls-session-manager           >= 0.0.4
+                   , recv                          >= 0.1.0   && < 0.2.0
+  Exposed-modules:   Network.Wai.Handler.WarpTLS
+                     Network.Wai.Handler.WarpTLS.Internal
+  ghc-options:       -Wall
+  if os(windows)
+      Cpp-Options:   -DWINDOWS
+  if impl(ghc >= 8)
+      Default-Extensions:  Strict StrictData
+  Default-Language:     Haskell2010
+
+
+source-repository head
+  type:     git
+  location: https://github.com/yesodweb/wai.git
+  subdir:   warp-tls
+
+Test-Suite spec
+  Type: exitcode-stdio-1.0
+  Main-Is: Spec.hs
+  Hs-Source-Dirs: test
+  Default-Language: Haskell2010
+  Ghc-Options: -Wall -threaded
+  Build-Depends: base >= 4.12 && < 5
+               , async
+               , bytestring
+               , hspec >= 2
+               , network >= 3.2.10
+               , wai
+               , warp >= 3.4.18 && < 3.6
+               , warp-tls
