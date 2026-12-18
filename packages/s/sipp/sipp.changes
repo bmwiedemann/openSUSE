@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 18 15:21:56 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 3.8.1
+  * Speed up -rtp_echo by spreading it across multiple threads.
+  * Rust: add an RTP round-trip probe (apattern/vpattern pattern 7)
+  * sipp-rs: take a time unit on -rp, -d and -recv_timeout.
+
+-------------------------------------------------------------------
 Sat Oct 17 09:10:20 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - fix description
