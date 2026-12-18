@@ -3238,4 +3238,12 @@
     <comment>Update to version 4.22.1 bug fix release. Includes fix for bsc#1292041 CVE-2026-119781,CVE-2026-119782,CVE-2026-119783 (XSA-535)</comment>
     <requestid>1402463</requestid>
   </revision>
+  <revision rev="383" vrev="1">
+    <srcmd5>1c1d0d2fab21d67e6da51a1adced806c</srcmd5>
+    <version>4.22.1_04</version>
+    <time>1797626617</time>
+    <user>dimstar_suse</user>
+    <comment>Maintenance update containing numerous upstream security fixes.</comment>
+    <requestid>1406635</requestid>
+  </revision>
 </revisionlist>

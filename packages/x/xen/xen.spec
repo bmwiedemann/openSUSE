@@ -126,7 +126,7 @@ BuildRequires:  pesign-obs-integration
 BuildRequires:  python-rpm-macros
 Provides:       installhint(reboot-needed)
 
-Version:        4.22.1_02
+Version:        4.22.1_04
 Release:        0
 Summary:        Xen Virtualization: Hypervisor (aka VMM aka Microkernel)
 License:        GPL-2.0-only
@@ -161,6 +161,21 @@ Source10183:    xen_maskcalc.py
 # For xen-libs
 Source99:       baselibs.conf
 # Upstream patches
+Patch1:         xsa542.patch
+Patch2:         xsa543.patch
+Patch3:         xsa548.patch
+Patch4:         xsa549.patch
+Patch5:         xsa550.patch
+Patch6:         xsa551.patch
+Patch7:         xsa533.patch
+Patch8:         xsa534.patch
+Patch9:         xsa536.patch
+Patch10:        xsa537.patch
+Patch11:        xsa538.patch
+Patch12:        xsa539.patch
+Patch13:        xsa540.patch
+Patch14:        xsa552-1.patch
+Patch15:        xsa552-2.patch
 # Our platform specific patches
 Patch400:       xen-destdir.patch
 Patch401:       vif-bridge-no-iptables.patch

@@ -1,4 +1,56 @@
 -------------------------------------------------------------------
+Wed Dec 16 15:59:37 MST 2026 - carnold@suse.com
+
+- bsc#1294865 - VUL-0: CVE-2026-119785: xen: Xenstore-stubdom: UB
+  in xen-9pfsd can break live update (XSA-533)
+  xsa533.patch
+- bsc#1294864 - VUL-0: CVE-2026-142561: xen: x86: XPTI protection
+  incomplete (XSA-534)
+  xsa534.patch
+- bsc#1294863 - VUL-0: CVE-2026-119784: xen: init-dom0less:
+  Xenstore entries written with wrong permissions (XSA-536)
+  xsa536.patch
+- bsc#1294862 - VUL-0: CVE-2026-119786: xen: x86: Incorrect IOMMU
+  flushing in XENMEM_add_to_physmap and XEN_DMOP_relocate_memory
+  (XSA-537)
+  xsa537.patch
+- bsc#1296154 - VUL-0: CVE-2026-119787: xen: x86/NPT:
+  use-after-free due to GFN truncation (XSA-538)
+  xsa538.patch
+- bsc#1294861 - VUL-0: CVE-2026-119788: xen: libxl: OoB write in
+  libxl__ms_vm_genid_set() (XSA-539)
+  xsa539.patch
+- bsc#1294860 - VUL-0: CVE-2026-142560: xen: x86: use-after-free of
+  grant table v2 status frames (XSA-540)
+  xsa540.patch
+- bsc#1295810 - VUL-0: CVE-2026-142566: xen: x86: HVM guest
+  emulated MMIO access may crash Xen (XSA-549)
+  xsa549.patch
+- bsc#1295817 - VUL-0: CVE-2026-142567: xen: x86: Compat
+  XENMEM_increase_reservation can hit BUG() (XSA-550)
+  xsa550.patch
+- bsc#1295818 - VUL-0: CVE-2026-142568: xen: x86/pv: NULL
+  cpu_policy pointer dereference during emulation (XSA-551)
+  xsa551.patch
+- bsc#1296152 - VUL-0: CVE-2026-142569: xen: x86: race between
+  update and replacement of a vCPU's time area (XSA-552)
+  xsa552-1.patch
+  xsa552-2.patch
+
+-------------------------------------------------------------------
+Fri Dec 11 09:31:55 MST 2026 - carnold@suse.com
+
+- bsc#1294518 - VUL-0: CVE-2026-142563: xen: x86: VCVTPS2PH used by
+  a guest to crash Xen (XSA-542)
+  xsa542.patch
+- bsc#1294517 - VUL-0: CVE-2026-142564: xen: x86: insufficient
+  grant unmapping checks for HVM domains (XSA-543)
+  xsa543.patch
+- bsc#1294516 (CVE-2026-142565) - VUL-0: CVE-2026-142565: xen: x86:
+  shared info page reference underflow on soft reset (XSA-548)
+  xsa548.patch
+
+-------------------------------------------------------------------
 Mon Nov 30 11:29:28 MST 2026 - carnold@suse.com
 
 - Update to Xen 4.22.1 bug fix release
