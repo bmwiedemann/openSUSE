@@ -1,4 +1,63 @@
 -------------------------------------------------------------------
+Thu Dec 10 14:50:58 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
+
+- Separating out Qt6 client into xpra-client-qt6 package
+- From users/anoncvs:
+  * Enable additional codecs:
+    - AV1 (encoding via AOM, decoding via dav1d)
+    - h264 via openh264
+    - AVIF
+    - High-throughput JPEG2000 aka JPH (via openjph, only in Leap 16.1 and TW)
+    - faster JPEG via turbojpeg
+  * Enable video codec acceleration via VA-API
+  * Enable additional packet compressor Zstandard
+  * Enable color space conversion acceleration via libyuv
+    (requires update in SR1403803)
+  * Enable use of webcam via pipewire
+  * Enable the (experimental) Qt6 client (start client with --backend=qt to test)
+- Update to version 7.0.2:
+  * 🔧 Platforms, build and packaging:
+    - fix YUYV conversion builds with older libyuv
+    - Ubuntu Jammy build failures due to dangling symlink
+    - RPM python-packaging 26.4
+    - RPM python-aioquic 1.9.2
+  * MS Windows client:
+    - don't map windows while applying the tool-window style
+    - only make owned dialogs tool windows
+    - clear WS_EX_APPWINDOW for tool windows
+    - capture the mouse while a button is held
+    - ensure we initialize the platform code
+    - group the taskbar buttons by application
+    - stuck buttons
+  * xauth:
+    - pass the cookie on stdin
+    - don't log the cookie
+    - always require a cookie
+    - use a cookie with xvfb subcommand
+  * NVENC:
+    - stop init failures from piling up cleanup threads
+    - context cleanup race condition
+    - context leak with client connections
+    - small memory leak
+    - module init leaked a session
+  * Major:
+    - remote start failures when specifying some backends
+    - avoid synthetic drags on stationary clicks
+    - avoid losing packet formatter wakeups
+    - error releasing buttons on client disconnection
+  * Minor:
+    - avoid None values in window properties
+    - allow pointer input on the root window
+    - keep the geometry notifications of each window separate
+    - don't error out on empty bind values
+    - fix xpra info with desktop and monitor servers
+  * Cosmetic:
+    - kill test files that hang, so CI reports them
+    - build the CI tests without pytorch
+    - don't add window grouping refs twice
+    - flaky unit test
+
+-------------------------------------------------------------------
 Tue Dec  1 21:07:52 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
 
 - Update to version 7.0.1:

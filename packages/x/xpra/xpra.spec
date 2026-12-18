@@ -31,7 +31,7 @@
 
 %global __requires_exclude ^typelib\\(GtkosxApplication\\)|typelib\\(GdkGLExt\\)|typelib\\(GtkGLExt\\).*$
 Name:           xpra
-Version:        7.0.1
+Version:        7.0.2
 Release:        0
 Summary:        Remote display server for applications and desktops
 License:        BSD-3-Clause AND GPL-2.0-or-later AND LGPL-3.0-or-later AND MIT
@@ -68,21 +68,33 @@ BuildRequires:  %{python_ver}-pip
 BuildRequires:  %{python_ver}-pyxdg
 BuildRequires:  %{python_ver}-setuptools
 BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(aom)
+BuildRequires:  pkgconfig(dav1d)
 BuildRequires:  pkgconfig(gtk+-3.0)
 BuildRequires:  pkgconfig(libavcodec) >= 58
 BuildRequires:  pkgconfig(libavformat) >= 58
+BuildRequires:  pkgconfig(libavif)
 BuildRequires:  pkgconfig(liblz4)
+BuildRequires:  pkgconfig(libpipewire-0.3)
 BuildRequires:  pkgconfig(libswscale) >= 5
 BuildRequires:  pkgconfig(libsystemd)
+BuildRequires:  pkgconfig(libturbojpeg)
+BuildRequires:  pkgconfig(libva)
 BuildRequires:  pkgconfig(libwebp) >= 0.4
 BuildRequires:  pkgconfig(libxxhash)
+BuildRequires:  pkgconfig(libyuv)
+BuildRequires:  pkgconfig(libzstd)
+BuildRequires:  pkgconfig(openh264)
+%if 0%{?suse_version} > 1600
+BuildRequires:  pkgconfig(openjph)
+%endif
 # TW can do this, 15.4 can't ...
 #BuildRequires:  pkgconfig(pam)
 #BuildRequires:  pkgconfig(pam_misc)
-BuildRequires:  pkgconfig(py3cairo)
 BuildRequires:  procps-devel
 BuildRequires:  python-rpm-macros
 BuildRequires:  qrencode-devel
+BuildRequires:  pkgconfig(py3cairo)
 BuildRequires:  pkgconfig(systemd)
 BuildRequires:  pkgconfig(vpx) >= 1.4.0
 BuildRequires:  pkgconfig(xcomposite)
@@ -130,6 +142,7 @@ Recommends:     lsb-release
 Recommends:     pinentry
 Recommends:     pulseaudio-module-x11
 Recommends:     xdg-menu
+Suggests:       %{name}-client-qt6
 # Updating %%ghost items makes it complain about missing xpra group
 Provides:       group(xpra)
 # Overflow errors on 32-bit
@@ -147,6 +160,15 @@ desktop as regular programs, managed by your regular window manager.
 Sessions can be accessed over SSH, or password protected over plain TCP sockets.
 Xpra is usable over reasonably slow links and does its best to adapt to changing
 network bandwidth constraints.
+
+%package -n %{name}-client-qt6
+Summary:        Experimental xpra Qt6 client
+Provides:       %{name}-client-qt6 = %{version}-%{release}
+Requires:       %{name} = %{version}-%{release}
+Requires:       %{python_ver}-PyQt6
+
+%description -n %{name}-client-qt6
+This package contains an experimental client using the Qt6 toolkit.
 
 %lang_package
 
@@ -184,9 +206,6 @@ export CFLAGS="$CFLAGS -Wno-error=deprecated-declarations"
 #%%endif
 %{python_bin} setup.py clean
 
-### Not sure how to incorporate this from: Open H.264 Codec
-#  --with-openh264 \
-#####
 ###
 # 20241028, something w/ pam-devel >= v1.7.0 causes the need of LIBRARY_PATH
 #   and/or INCLUDE_DIRS to be required
@@ -198,6 +217,8 @@ LIBRARY_PATH=/usr/lib:/usr/lib64 INCLUDE_DIRS=/usr/include:/usr/include/security
   --with-Xdummy \
   --with-Xdummy_wrapper \
   --with-opengl \
+  --with-openh264 \
+  --with-qt6_client \
   --with-service \
   --without-cuda_kernels \
   --without-nvenc \
@@ -212,6 +233,7 @@ LIBRARY_PATH=/usr/lib:/usr/lib64 INCLUDE_DIRS=/usr/include:/usr/include/security
   --skip-build \
   --root %{buildroot} \
   --prefix %{_prefix} \
+  --with-qt6_client \
   --with-service \
   --with-Xdummy \
   --with-Xdummy_wrapper \
@@ -380,6 +402,10 @@ done
 %{_unitdir}/xpra-encoder.socket
 %ghost %dir %attr(1775,-,xpra) %{_rundir}/xpra
 %ghost %dir %attr(1700,-,xpra) %{_rundir}/xpra/proxy
+%exclude %{python3_sitearch}/%{name}/client/qt6/
+
+%files -n %{name}-client-qt6
+%{python3_sitearch}/%{name}/client/qt6/
 
 %files lang
 %dir %{_datadir}/xpra/locales
