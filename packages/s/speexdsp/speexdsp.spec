@@ -1,7 +1,7 @@
 #
 # spec file for package speexdsp
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -28,6 +28,7 @@ URL:            https://www.speex.org/
 #Git-Clone:     https://github.com/xiph/speexdsp
 Source0:        https://github.com/xiph/speexdsp/archive/refs/tags/SpeexDSP-%{version}.tar.gz
 Source2:        baselibs.conf
+Patch0:         speexdsp-CVE-2026-150761.patch
 BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  pkgconfig >= 0.9.0
@@ -62,7 +63,7 @@ This package contains the files needed to compile programs that use the
 SpeeX library.
 
 %prep
-%autosetup -n speexdsp-SpeexDSP-%{version}
+%autosetup -p1 -n speexdsp-SpeexDSP-%{version}
 
 %build
 ./autogen.sh

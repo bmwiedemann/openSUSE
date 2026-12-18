@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:50:59 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- CVE-2026-150761: Fix DOS via integer overflow in audio resampler (bsc#1295246)
+  Add speexdsp-CVE-2026-150761.patch
+
+-------------------------------------------------------------------
 Mon Apr 24 13:46:13 UTC 2023 - Frederic Crozat <fcrozat@suse.com>
 
 - Ensure COPYING is shipped as license file
