@@ -1,0 +1,14 @@
+<services>
+  <!-- Regenerate by applying rusty-teams-0.9.0-calling-excision.patch to
+       the extracted rusty-teams-0.9.0 sources first (see the spec's
+       repack note); the service itself does not apply patches.
+       update=false (respect the pruned chat-closure Cargo.lock): with
+       update=true the service would re-resolve against the unpatched
+       tree and vendor the excised calling stack again. -->
+  <service name="cargo_vendor" mode="manual">
+    <param name="src">rusty-teams-0.9.0</param>
+    <param name="compression">zst</param>
+    <param name="update">false</param>
+    <param name="filter">true</param>
+  </service>
+</services>

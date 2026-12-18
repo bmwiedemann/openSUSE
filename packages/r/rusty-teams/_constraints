@@ -1,0 +1,10 @@
+<constraints>
+  <!-- Large GPUI workspace (~900 crates): single heavy rustc invocations
+       (gpui-pre, the app binary) peak at several GB each; the spec caps
+       jobs at one per 8 GB of memory+swap (%limit_build -m 8000). -->
+  <hardware>
+    <physicalmemory>
+      <size unit="G">32</size>
+    </physicalmemory>
+  </hardware>
+</constraints>

@@ -1,0 +1,15 @@
+<package name="rusty-teams" project="openSUSE:Factory">
+  <title>Native Microsoft Teams chat client (chat-only build)</title>
+  <description>Rusty Teams is a fast, native Microsoft Teams client written in
+Rust on GPUI. It signs in through a Teams web page in the user's
+own installed browser (Chromium over CDP or Firefox over WebDriver
+BiDi; no browser is bundled), caches chats locally and renders
+them natively.
+
+This openSUSE build is chat-only: voice/video calling is excised
+(see Patch0), because the upstream calling stack links a prebuilt
+libwebrtc fetched at build time. Chat, channels, meeting browsing
+and notifications work; starting or joining a call reports that
+calling is not available in this build.</description>
+  <url>https://github.com/danieldaeschle/rusty-teams</url>
+</package>
