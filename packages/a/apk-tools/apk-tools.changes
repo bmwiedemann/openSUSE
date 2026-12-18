@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 17 01:21:12 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the apk-tools-tests subpackage with the upstream solver
+  and user test scripts. Run /usr/libexec/apk-tools-tests/run
+  to test the installed apk.
+
+-------------------------------------------------------------------
 Tue Sep  1 13:04:14 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 3.0.8:

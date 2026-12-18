@@ -28,6 +28,7 @@ License:        GPL-2.0-or-later
 Group:          System/Packages
 URL:            https://git.alpinelinux.org/apk-tools/
 Source:         %{name}-%{version}.tar.xz
+Source1:        apk-tools-tests-run
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  lua53-devel
@@ -76,6 +77,26 @@ Alpine Linux, but now used by several other distributions as well.
 This package contains headers and libraries required to build applications
 that use libapk.
 
+%if 0%{?suse_version} > 1500
+%package tests
+Summary:        Upstream functional tests for apk
+Group:          System/Packages
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       diffutils
+Requires:       fakeroot
+Requires:       gzip
+Requires:       sed
+Requires:       tar
+Requires:       which
+Requires:       xxd
+BuildArch:      noarch
+
+%description tests
+Functional tests from the apk-tools source tree that drive the installed
+apk command. Run %{_libexecdir}/apk-tools-tests/run.
+%endif
+
 %prep
 %autosetup
 
@@ -85,6 +106,14 @@ that use libapk.
 
 %install
 %meson_install
+%if 0%{?suse_version} > 1500
+install -d %{buildroot}%{_libexecdir}/apk-tools-tests/tests
+cp -a test/testlib.sh test/solver.sh test/uvol-test-manager.sh \
+	test/solver test/user %{buildroot}%{_libexecdir}/apk-tools-tests/tests/
+install -Dm0755 %{SOURCE1} %{buildroot}%{_libexecdir}/apk-tools-tests/run
+chmod 0755 %{buildroot}%{_libexecdir}/apk-tools-tests/tests/testlib.sh
+sed -i 's|@APK@|%{_bindir}/apk|' %{buildroot}%{_libexecdir}/apk-tools-tests/run
+%endif
 
 %check
 %meson_test
@@ -113,5 +142,11 @@ that use libapk.
 %{_includedir}/apk/adb.h
 %{_libdir}/libapk.so
 %{_libdir}/pkgconfig/apk.pc
+
+%if 0%{?suse_version} > 1500
+%files tests
+%license LICENSE
+%{_libexecdir}/apk-tools-tests/
+%endif
 
 %changelog

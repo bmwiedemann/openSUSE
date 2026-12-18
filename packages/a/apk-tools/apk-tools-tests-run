@@ -1,0 +1,56 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+apk=@APK@
+tmpbase=${TMPDIR:-/var/tmp}
+work=$(mktemp -d "$tmpbase/apk-tools-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cp -a "$here/tests/." "$work/" || exit 1
+cd "$work" || exit 1
+mkdir -p logs
+
+export APK="$apk"
+export TESTDIR="$work"
+export APK_CONFIG=/dev/null
+export LC_ALL=C
+
+pass=0
+fail=0
+skip=0
+
+run_test() {
+	name=$1
+	shift
+	log="$work/logs/$(printf '%s' "$name" | tr / _).log"
+	(
+		cd "$work" || exit 1
+		APK="$APK" TESTDIR="$TESTDIR" APK_CONFIG=/dev/null sh "$@"
+	) > "$log" 2>&1
+	rc=$?
+	if [ "$rc" -eq 0 ]; then
+		pass=$((pass + 1))
+		printf 'ok %s\n' "$name"
+	elif [ "$rc" -eq 77 ]; then
+		skip=$((skip + 1))
+		printf 'skip %s (exit 77: required tool or capability missing)\n' "$name"
+	else
+		fail=$((fail + 1))
+		printf 'FAIL %s\n' "$name"
+		sed 's/^/    /' "$log"
+	fi
+}
+
+for t in "$work"/user/*.sh; do
+	[ -f "$t" ] || continue
+	run_test "user/$(basename "$t")" "$t"
+done
+
+for t in "$work"/solver/*.test; do
+	[ -f "$t" ] || continue
+	run_test "solver/$(basename "$t")" "$work/solver.sh" "$t"
+done
+
+printf 'SUMMARY: pass=%d fail=%d skip=%d\n' "$pass" "$fail" "$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
