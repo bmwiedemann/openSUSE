@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.1
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.1
+  - Security/hardening changes:
+    - Fixes for mcstrans, sepolgen, sepolicy, setfiles, newrole, seunshare,
+      the dbus org.selinux service, restorecond, libselinux, gui, and chcat
+  - Notable bug fixes:
+    - libselinux: keep later exclusions when one exclude path is missing in
+      selinux_restorecon_set_exclude_list()
+    - libselinux: make selinux_check_access() name lookups atomic
+    - libselinux: accept logins/<user> entries without a range in getseuser()
+      instead of silently falling back to seusers
+    - libselinux: clear the AVC lock pointers when the locks are freed
+    - libselinux: report status events since selinux_status_open()
+
+-------------------------------------------------------------------
 Tue Dec  8 15:45:02 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Unify toolchain packages to %autosetup
