@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.1
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.1
+  - User-visible changes:
+    - Fixes for type aliases, tunables, and abstract blocks in libsepol,
+      checkmodule, and checkpolicy that previously prevented compiling Fedora
+      policy
+  - Notable bug fixes:
+    - libsepol,checkpolicy: do not count a typealias as a declaration of its
+      type
+    - libsepol,checkpolicy: preserve the identity of required type aliases
+    - checkmodule: document rebuilding affected binary alias modules
+
+-------------------------------------------------------------------
 Tue Dec  8 15:29:12 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Migrate to %autosetup

@@ -16,9 +16,9 @@
 #
 
 
-%define libsepol_ver 3.12
+%define libsepol_ver 3.12.1
 Name:           checkpolicy
-Version:        3.12
+Version:        3.12.1
 Release:        0
 Summary:        SELinux policy compiler
 License:        GPL-2.0-or-later
