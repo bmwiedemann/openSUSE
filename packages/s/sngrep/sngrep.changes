@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Fri Dec 18 15:16:48 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.10.1
+  * capture: support gzip pcap files on systems with funopen.
+  * keybinding: fix key counts when unbinding keys.
+  * fix: replace sprintf with snprintf in call flow display
+    buffers.
+  * capture: validate IPv4 header and lengths in IP-in-IP walk
+    (GHSA-gx75-35xm-8gqf).
+  * rtp: avoid RTCP header length truncation in packet loop
+    (GHSA-j7xx-f53m-x34q).
+
+-------------------------------------------------------------------
 Fri Nov 27 09:13:29 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - description fix
