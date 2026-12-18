@@ -17,7 +17,7 @@
 
 
 Name:           grisbi
-Version:        3.92.1
+Version:        3.92.2
 Release:        0
 Summary:        Personal Accounting Application
 License:        GPL-2.0-or-later
@@ -80,7 +80,7 @@ rm %{buildroot}%{_datadir}/mime-info/grisbi.{keys,mime}
 %{_datadir}/icons/*/*/*/*grisbi.*
 %{_datadir}/mime/packages/grisbi.xml
 %{_datadir}/pixmaps/grisbi/
-%{_datadir}/metainfo/%{name}.metainfo.xml
+%{_datadir}/metainfo/org.grisbi.grisbi.metainfo.xml
 
 %files lang -f %{name}.lang
 
