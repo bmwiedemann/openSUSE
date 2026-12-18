@@ -121,10 +121,10 @@ Requires:       apache-commons-dbcp
 Requires:       apache-commons-logging
 Requires:       apache-commons-pool2
 Requires:       java >= %{java_version}
-Requires:       libtcnative-2-0
 Requires:       logrotate
 Requires(post): %fillup_prereq
 Requires(post): libxslt-tools
+Suggests:       libtcnative-2-0
 # for runuser
 Requires(post): util-linux
 Requires(pre):  shadow
