@@ -1,0 +1,230 @@
+From f52efcd203a4d44fb876d7ac1eb5277e9c22dda6 Mon Sep 17 00:00:00 2001
+From: dm <alexis.challande@trailofbits.com>
+Date: Fri, 11 Dec 2026 17:02:52 +0000
+Subject: [PATCH] Merge commit from fork
+
+* Handle timezone callback errors during datetime serialization
+
+* Verify timezone callback dispatch and reference ownership
+
+---------
+
+Co-authored-by: William Tan <1284324+Ninja3047@users.noreply.github.com>
+---
+ src/ffi/pydatetimeref.rs | 50 ++++++++++++-------------
+ src/serialize/error.rs   |  7 ++--
+ test/test_datetime.py    | 79 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 107 insertions(+), 29 deletions(-)
+
+Index: orjson-3.13.0/src/ffi/pydatetimeref.rs
+===================================================================
+--- orjson-3.13.0.orig/src/ffi/pydatetimeref.rs	2026-12-16 18:50:10.207121631 +0100
++++ orjson-3.13.0/src/ffi/pydatetimeref.rs	2026-12-16 18:50:16.721095671 +0100
+@@ -13,6 +13,24 @@
+     pub second: i32,
+ }
+ 
++#[cfg(CPython)]
++#[inline]
++unsafe fn offset_from_pyobject(py_offset: *mut crate::ffi::PyObject) -> Option<Offset> {
++    if py_offset.is_null() {
++        return None;
++    }
++    let offset = if unsafe { pyo3_ffi::PyDelta_Check(py_offset) } != 0 {
++        Some(Offset {
++            second: unsafe { crate::ffi::PyDateTime_DELTA_GET_SECONDS(py_offset) },
++            day: unsafe { crate::ffi::PyDateTime_DELTA_GET_DAYS(py_offset) },
++        })
++    } else {
++        None
++    };
++    unsafe { crate::ffi::Py_DECREF(py_offset) };
++    offset
++}
++
+ #[derive(Clone)]
+ #[repr(transparent)]
+ pub(crate) struct PyDateTimeRef {
+@@ -172,12 +190,7 @@
+                     // zoneinfo
+                     let py_offset =
+                         PyObject_CallMethodOneArg(tzinfo, UTCOFFSET_METHOD_STR, self.ptr.as_ptr());
+-                    let offset = Offset {
+-                        second: crate::ffi::PyDateTime_DELTA_GET_SECONDS(py_offset),
+-                        day: crate::ffi::PyDateTime_DELTA_GET_DAYS(py_offset),
+-                    };
+-                    crate::ffi::Py_DECREF(py_offset);
+-                    Some(offset)
++                    offset_from_pyobject(py_offset)
+                 } else {
+                     self.slow_offset(tzinfo)
+                 }
+@@ -193,35 +206,22 @@
+             if PyObject_HasAttr(tzinfo, CONVERT_METHOD_STR) == 1 {
+                 // pendulum
+                 let py_offset = PyObject_CallMethodNoArgs(self.ptr.as_ptr(), UTCOFFSET_METHOD_STR);
+-                let offset = Offset {
+-                    second: crate::ffi::PyDateTime_DELTA_GET_SECONDS(py_offset),
+-                    day: crate::ffi::PyDateTime_DELTA_GET_DAYS(py_offset),
+-                };
+-                crate::ffi::Py_DECREF(py_offset);
+-                Some(offset)
++                offset_from_pyobject(py_offset)
+             } else if PyObject_HasAttr(tzinfo, NORMALIZE_METHOD_STR) == 1 {
+                 // pytz
+                 let method_ptr =
+                     PyObject_CallMethodOneArg(tzinfo, NORMALIZE_METHOD_STR, self.ptr.as_ptr());
++                if method_ptr.is_null() {
++                    return None;
++                }
+                 let py_offset = PyObject_CallMethodNoArgs(method_ptr, UTCOFFSET_METHOD_STR);
+                 crate::ffi::Py_DECREF(method_ptr);
+-                let offset = Offset {
+-                    second: crate::ffi::PyDateTime_DELTA_GET_SECONDS(py_offset),
+-                    day: crate::ffi::PyDateTime_DELTA_GET_DAYS(py_offset),
+-                };
+-                crate::ffi::Py_DECREF(py_offset);
+-
+-                Some(offset)
++                offset_from_pyobject(py_offset)
+             } else if PyObject_HasAttr(tzinfo, DST_STR) == 1 {
+                 // dateutil/arrow, datetime.timezone.utc
+                 let py_offset =
+                     PyObject_CallMethodOneArg(tzinfo, UTCOFFSET_METHOD_STR, self.ptr.as_ptr());
+-                let offset = Offset {
+-                    second: crate::ffi::PyDateTime_DELTA_GET_SECONDS(py_offset),
+-                    day: crate::ffi::PyDateTime_DELTA_GET_DAYS(py_offset),
+-                };
+-                crate::ffi::Py_DECREF(py_offset);
+-                Some(offset)
++                offset_from_pyobject(py_offset)
+             } else {
+                 None
+             }
+Index: orjson-3.13.0/src/serialize/error.rs
+===================================================================
+--- orjson-3.13.0.orig/src/serialize/error.rs	2026-12-16 18:50:10.207121631 +0100
++++ orjson-3.13.0/src/serialize/error.rs	2026-12-16 18:50:10.258231632 +0100
+@@ -33,17 +33,17 @@
+ impl SerializeError {
+     pub const fn may_have_cause(&self) -> bool {
+         match self {
+-            // CPython raises MemoryError before returning the failure that
+-            // produces AllocationFailed; keep it as the cause rather than
+-            // replacing it, so the reason for the failure survives.
+-            SerializeError::UnsupportedType(_) | SerializeError::AllocationFailed => true,
++            // Keep the Python error from allocation or timezone callbacks as
++            // the cause so the original failure remains available to callers.
++            SerializeError::UnsupportedType(_)
++            | SerializeError::AllocationFailed
++            | SerializeError::DatetimeLibraryUnsupported => true,
+             SerializeError::OutputTooLarge
+             | SerializeError::ArgsMissingPositional
+             | SerializeError::ArgsMultipleDefault
+             | SerializeError::ArgsMultipleOption
+             | SerializeError::ArgsUnexpectedKeyword
+             | SerializeError::ArgsInvalidOpts
+-            | SerializeError::DatetimeLibraryUnsupported
+             | SerializeError::DefaultRecursionLimit
+             | SerializeError::Integer53Bits
+             | SerializeError::Integer64Bits
+Index: orjson-3.13.0/test/test_datetime.py
+===================================================================
+--- orjson-3.13.0.orig/test/test_datetime.py	2026-12-16 18:50:10.207121631 +0100
++++ orjson-3.13.0/test/test_datetime.py	2026-12-16 18:50:10.258530051 +0100
+@@ -2,6 +2,9 @@
+ # Copyright ijl (2019-2026)
+ 
+ import datetime
++import os
++import subprocess
++import sys
+ 
+ import pytest
+ 
+@@ -35,6 +38,85 @@
+     b'["1937-01-01T12:00:27.000087+00:00"]',  # tzinfo>=2022b
+ )
+ 
++@pytest.mark.parametrize(
++    "mode", ["offset_error", "convert_error", "normalize_error", "bad_offset"]
++)
++def test_timezone_callback_failure_is_catchable(mode):
++    script = """\
++from datetime import datetime, timedelta, tzinfo
++import orjson
++
++calls = []
++offset_error = ValueError("timezone callback failed")
++normalize_error = ValueError("normalization failed")
++
++class Zone(tzinfo):
++    def utcoffset(self, value):
++        calls.append("utcoffset")
++        if MODE == "bad_offset":
++            return None
++        raise offset_error
++    def dst(self, value):
++        return timedelta(0)
++
++class ConvertingZone(Zone):
++    def convert(self, value):
++        return value
++    @property
++    def dst(self):
++        # Only the convert dispatch should reach this provider's utcoffset.
++        raise AttributeError("dst")
++
++class NormalizingZone(Zone):
++    def normalize(self, value):
++        calls.append("normalize")
++        raise normalize_error
++    def utcoffset(self, value):
++        calls.append("utcoffset")
++        return timedelta(0)
++
++zone_type, expected_call, expected_cause = {
++    "offset_error": (Zone, "utcoffset", offset_error),
++    "convert_error": (ConvertingZone, "utcoffset", offset_error),
++    "normalize_error": (NormalizingZone, "normalize", normalize_error),
++    "bad_offset": (Zone, "utcoffset", None),
++}[MODE]
++try:
++    orjson.dumps(datetime(2024, 1, 1, tzinfo=zone_type()))
++except orjson.JSONEncodeError as exc:
++    assert exc.__cause__ is expected_cause, exc.__cause__
++else:
++    raise AssertionError("invalid timezone offset was accepted")
++assert calls == [expected_call], calls
++""".replace("MODE", repr(mode))
++    result = subprocess.run(
++        [sys.executable, "-c", script],
++        env={**os.environ, "PYTHONMALLOC": "debug"},
++        capture_output=True,
++        check=False,
++    )
++    assert result.returncode == 0, result.stderr
++
++
++def test_timezone_normalize_releases_callback_results():
++    offset = datetime.timedelta(minutes=45)
++
++    class FixedZone(datetime.tzinfo):
++        def utcoffset(self, value):
++            return offset
++
++    normalized = datetime.datetime(2024, 1, 1, tzinfo=FixedZone())
++
++    class NormalizingZone(datetime.tzinfo):
++        def normalize(self, value):
++            return normalized
++
++    value = datetime.datetime(2024, 1, 1, tzinfo=NormalizingZone())
++    before = (sys.getrefcount(normalized), sys.getrefcount(offset))
++    assert orjson.dumps(value) == b'"2024-01-01T00:00:00+00:45"'
++    assert (sys.getrefcount(normalized), sys.getrefcount(offset)) == before
++
++
+ AMSTERDAM_1937_DATETIMES_WITH_Z = (
+     b'["1937-01-01T12:00:27.000087+00:20"]',
+     b'["1937-01-01T12:00:27.000087Z"]',

@@ -1,0 +1,93 @@
+From a874568856f4460d5c267dd8050eefdc19665035 Mon Sep 17 00:00:00 2001
+From: dm <darkamaul@hotmail.fr>
+Date: Fri, 11 Dec 2026 17:03:45 +0000
+Subject: [PATCH] Merge commit from fork
+
+* Fix dataclass namespace reference leak on Python 3.12+
+
+* CI: test the supported CPython versions
+
+---------
+
+Co-authored-by: William Tan <1284324+Ninja3047@users.noreply.github.com>
+---
+ .github/workflows/ci.yaml | 32 ++++++++++++++++++++++++++------
+ src/util.rs               | 16 ++++++++++++----
+ test/test_dataclass.py    | 20 +++++++++++++++++++-
+ 3 files changed, 57 insertions(+), 11 deletions(-)
+
+Index: orjson-3.13.0/src/util.rs
+===================================================================
+--- orjson-3.13.0.orig/src/util.rs	2026-10-07 15:39:14.000000000 +0200
++++ orjson-3.13.0/src/util.rs	2026-12-16 18:48:50.429135738 +0100
+@@ -40,7 +40,12 @@
+ #[cfg(all(CPython, Py_3_13))]
+ macro_rules! pydict_contains {
+     ($obj1:expr, $obj2:expr) => {
+-        unsafe { crate::ffi::PyDict_Contains(crate::ffi::PyType_GetDict($obj1), $obj2) == 1 }
++        unsafe {
++            let dict = crate::ffi::PyType_GetDict($obj1);
++            let contains = crate::ffi::PyDict_Contains(dict, $obj2) == 1;
++            crate::ffi::Py_DECREF(dict);
++            contains
++        }
+     };
+ }
+ 
+@@ -49,11 +54,14 @@
+     ($obj1:expr, $obj2:expr) => {
+         unsafe {
+             debug_assert!((*$obj2.cast::<crate::ffi::PyASCIIObject>()).hash != -1);
+-            crate::ffi::_PyDict_Contains_KnownHash(
+-                crate::ffi::PyType_GetDict($obj1),
++            let dict = crate::ffi::PyType_GetDict($obj1);
++            let contains = crate::ffi::_PyDict_Contains_KnownHash(
++                dict,
+                 $obj2,
+                 (*$obj2.cast::<crate::ffi::PyASCIIObject>()).hash,
+-            ) == 1
++            ) == 1;
++            crate::ffi::Py_DECREF(dict);
++            contains
+         }
+     };
+ }
+Index: orjson-3.13.0/test/test_dataclass.py
+===================================================================
+--- orjson-3.13.0.orig/test/test_dataclass.py	2026-10-07 15:39:14.000000000 +0200
++++ orjson-3.13.0/test/test_dataclass.py	2026-12-16 18:49:07.461371973 +0100
+@@ -2,8 +2,10 @@
+ # Copyright ijl (2019-2026)
+ 
+ import abc
++import gc
+ import uuid
+-from dataclasses import InitVar, asdict, dataclass, field
++import weakref
++from dataclasses import InitVar, asdict, dataclass, field, make_dataclass
+ from enum import Enum
+ from typing import ClassVar, Optional
+ 
+@@ -115,6 +117,22 @@
+ 
+ 
+ class TestDataclass:
++    def test_transient_dataclass_type_is_collected(self):
++        def serialize_transient():
++            cls = make_dataclass(
++                "RequestRecord",
++                [("n", int)],
++                namespace={"metadata": bytearray(16_384)},
++            )
++            ref = weakref.ref(cls)
++            assert orjson.dumps(cls(7)) == b'{"n":7}'
++            return ref
++
++        refs = [serialize_transient() for _ in range(120)]
++        gc.collect()
++        gc.collect()
++        assert all(ref() is None for ref in refs)
++
+     def test_dataclass(self):
+         """
+         dumps() dataclass

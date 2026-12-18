@@ -268,4 +268,33 @@
   * No longer publish PyPI wheels for ppc64le and s390x.</comment>
     <requestid>1399987</requestid>
   </revision>
+  <revision rev="19" vrev="2">
+    <srcmd5>a3747031c3b5c767de5ea2dd79adcb11</srcmd5>
+    <version>3.13.0</version>
+    <time>1797626615</time>
+    <user>dimstar_suse</user>
+    <comment>backport security fixes from trailofbits/meteorjson
+
+  * CVE-2026-120506, CVE-2026-111186: Guard serializer
+    writer bounds (bsc#1295812, bsc#1295816,
+    gh#trailofbits/meteorjson#2),
+      CVE-2026-120506-serializer-writer-bounds.patch
+  * CVE-2026-111182: Fix deserialization of hash-colliding object
+    keys (bsc#1294855, gh#trailofbits/meteorjson#57),
+      CVE-2026-111182-dict-key-hash-collision.patch
+  * CVE-2026-111189: Reject released memoryviews before parsing
+    (bsc#1295814, gh#trailofbits/meteorjson#67),
+      CVE-2026-111189-reject-released-memoryview.patch
+  * GHSA-qqhf-38q8-r27p: Fix dataclass namespace reference leak
+    on CPython 3.12+ (gh#trailofbits/meteorjson@a874568856),
+      GHSA-qqhf-38q8-r27p-dataclass-namespace-leak.patch
+  * GHSA-qrww-563p-hxwh: Handle timezone callback
+    errors during datetime serialization
+    (gh#trailofbits/meteorjson@f52efcd203),
+      GHSA-qrww-563p-hxwh-tzinfo-utcoffset-segfault.patch
+  * GHSA-42ff-wvjr-wm4m: Guard NULL dtype/descr lookup for NumPy
+    datetime arrays (gh#trailofbits/meteorjson@5ecc78c5bb),
+      GHSA-42ff-wvjr-wm4m-numpy-datetime-segfault.patch</comment>
+    <requestid>1406630</requestid>
+  </revision>
 </revisionlist>

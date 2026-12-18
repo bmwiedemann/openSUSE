@@ -1,0 +1,93 @@
+From 5ecc78c5bb060a4129ba38ac2eca61183cad16b2 Mon Sep 17 00:00:00 2001
+From: dm <alexis.challande@trailofbits.com>
+Date: Wed, 16 Dec 2026 15:38:19 +0100
+Subject: [PATCH] Merge commit from fork
+
+---
+ src/ffi/numpy/datetime.rs | 15 ++++++++++++++-
+ test/test_numpy.py        | 38 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 52 insertions(+), 1 deletion(-)
+
+Index: orjson-3.13.0/src/ffi/numpy/datetime.rs
+===================================================================
+--- orjson-3.13.0.orig/src/ffi/numpy/datetime.rs	2026-10-07 15:39:14.000000000 +0200
++++ orjson-3.13.0/src/ffi/numpy/datetime.rs	2026-12-16 18:50:28.568696760 +0100
+@@ -1,7 +1,9 @@
+ // SPDX-License-Identifier: (Apache-2.0 OR MIT)
+ // Copyright ijl (2022-2026), Ben Sully (2021)
+ 
+-use crate::ffi::{Py_DECREF, PyListRef, PyObject, PyObject_GetAttr, PyStrRef, PyTupleRef};
++use crate::ffi::{
++    Py_DECREF, PyErr_Clear, PyListRef, PyObject, PyObject_GetAttr, PyStrRef, PyTupleRef,
++};
+ use crate::opt::Opt;
+ use crate::typeref::{DESCR_STR, DTYPE_STR};
+ use jiff_core::{
+@@ -88,7 +90,18 @@
+     #[inline(never)]
+     pub fn from_pyobject(ptr: *mut PyObject) -> Self {
+         let dtype = unsafe { PyObject_GetAttr(ptr, DTYPE_STR) };
++        if dtype.is_null() {
++            unsafe { PyErr_Clear() };
++            return Self::Generic;
++        }
+         let descr = unsafe { PyObject_GetAttr(dtype, DESCR_STR) };
++        if descr.is_null() {
++            unsafe {
++                Py_DECREF(dtype);
++                PyErr_Clear();
++            }
++            return Self::Generic;
++        }
+         let el0 = unsafe { PyListRef::from_ptr_unchecked(descr).get(0) };
+         let descr_str = unsafe { PyTupleRef::from_ptr_unchecked(el0).get(1) };
+         match PyStrRef::from_ptr(descr_str) {
+Index: orjson-3.13.0/test/test_numpy.py
+===================================================================
+--- orjson-3.13.0.orig/test/test_numpy.py	2026-12-16 18:47:54.497465449 +0100
++++ orjson-3.13.0/test/test_numpy.py	2026-12-16 18:50:37.935011129 +0100
+@@ -22,6 +22,44 @@
+ 
+ @pytest.mark.skipif(numpy is None, reason="numpy is not installed")
+ class TestNumpy:
++    @pytest.mark.parametrize("field_names", [("x", "y"), ("a", "b")])
++    def test_overlapping_datetime_fields_do_not_crash(self, field_names):
++        code = textwrap.dedent(
++            """
++            import io
++            import sys
++
++            import orjson
++            import numpy
++
++            names = sys.argv[1:]
++            descr = ("M8[D]", {name: ("u8", 0) for name in names})
++            file = io.BytesIO()
++            numpy.lib.format.write_array_header_1_0(
++                file, {"descr": descr, "fortran_order": False, "shape": (1,)}
++            )
++            file.write(bytes(8))
++            assert file.tell() == 136
++            file.seek(0)
++            array = numpy.load(file, allow_pickle=False)
++            try:
++                orjson.dumps(array, option=orjson.OPT_SERIALIZE_NUMPY)
++            except TypeError:
++                pass
++            else:
++                raise AssertionError("expected a TypeError")
++            print("worker survived")
++            """
++        )
++        result = subprocess.run(
++            [sys.executable, "-c", code, *field_names],
++            capture_output=True,
++            text=True,
++            check=False,
++        )
++        assert result.returncode == 0, result.stdout + result.stderr
++        assert result.stdout.strip() == "worker survived"
++
+     @pytest.mark.parametrize("option", [0, orjson.OPT_INDENT_2])
+     @pytest.mark.parametrize("append_newline", [0, orjson.OPT_APPEND_NEWLINE])
+     def test_numpy_array_float64_output_width(self, option, append_newline):

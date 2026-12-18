@@ -25,6 +25,24 @@ License:        (Apache-2.0 OR MIT) AND MPL-2.0
 URL:            https://github.com/ijl/orjson
 Source0:        orjson-%{version}.tar.xz
 Source1:        vendor.tar.xz
+# PATCH-FIX-UPSTREAM CVE-2026-120506-serializer-writer-bounds.patch bsc#1295812 bsc#1295816 mcepl@suse.com
+# Guard serializer writer bounds (meteorjson PR #2; fixes CVE-2026-120506, CVE-2026-111186, CERT VU#691395)
+Patch0:         CVE-2026-120506-serializer-writer-bounds.patch
+# PATCH-FIX-UPSTREAM CVE-2026-111182-dict-key-hash-collision.patch bsc#1294855 mcepl@suse.com
+# Fix deserialization of hash-colliding object keys (meteorjson PR #57)
+Patch1:         CVE-2026-111182-dict-key-hash-collision.patch
+# PATCH-FIX-UPSTREAM CVE-2026-111189-reject-released-memoryview.patch bsc#1295814 mcepl@suse.com
+# Reject released memoryviews before parsing (meteorjson PR #67)
+Patch2:         CVE-2026-111189-reject-released-memoryview.patch
+# PATCH-FIX-UPSTREAM GHSA-qqhf-38q8-r27p-dataclass-namespace-leak.patch mcepl@suse.com
+# Fix dataclass namespace reference leak on CPython 3.12+ (meteorjson GHSA-qqhf-38q8-r27p)
+Patch3:         GHSA-qqhf-38q8-r27p-dataclass-namespace-leak.patch
+# PATCH-FIX-UPSTREAM GHSA-qrww-563p-hxwh-tzinfo-utcoffset-segfault.patch mcepl@suse.com
+# Handle timezone callback errors during datetime serialization (meteorjson GHSA-qrww-563p-hxwh)
+Patch4:         GHSA-qrww-563p-hxwh-tzinfo-utcoffset-segfault.patch
+# PATCH-FIX-UPSTREAM GHSA-42ff-wvjr-wm4m-numpy-datetime-segfault.patch mcepl@suse.com
+# Guard NULL dtype/descr lookup for NumPy datetime arrays (meteorjson GHSA-42ff-wvjr-wm4m)
+Patch5:         GHSA-42ff-wvjr-wm4m-numpy-datetime-segfault.patch
 BuildRequires:  %{python_module base >= 3.9}
 BuildRequires:  %{python_module maturin >= 1.9.2}
 BuildRequires:  %{python_module pip}
