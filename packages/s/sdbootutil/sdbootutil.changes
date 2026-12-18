@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Fri Dec 18 13:55:24 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261218.7e4c718:
+  * Predict the default entry before the running snapshot
+  * Ask MOK once in add-all-kernels
+  * Add the TPM2 modules to the initrd of the local UKIs
+  * Do not import a new UKI key "again"
+  * Explain an empty TPM2 policy
+  * Add the steps to build the UKIs in this system
+  * Check the passwords before the TPM2 policy
+  * Ask the recovery PIN for the recovery key
+  * Do not enroll a snapshot with another crypttab
+
+-------------------------------------------------------------------
+Thu Dec 17 14:24:21 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261217.2b8aec3:
+  * Enroll the UKIs of the next snapshot
+  * Add the steps to move to the UKIs and back
+
+-------------------------------------------------------------------
 Thu Dec 17 08:28:40 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
 
 - Update to version 1+git20261217.d56183a:

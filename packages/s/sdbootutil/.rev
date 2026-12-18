@@ -1065,4 +1065,25 @@
   * Add a rule for fewer comments to CLAUDE.md (forwarded request 1406737 from aplanas)</comment>
     <requestid>1406738</requestid>
   </revision>
+  <revision rev="120" vrev="1">
+    <srcmd5>e96f57995387b93b6c05a39e39988a5c</srcmd5>
+    <version>1+git20261218.7e4c718</version>
+    <time>1797626608</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1+git20261218.7e4c718:
+  * Predict the default entry before the running snapshot
+  * Ask MOK once in add-all-kernels
+  * Add the TPM2 modules to the initrd of the local UKIs
+  * Do not import a new UKI key &quot;again&quot;
+  * Explain an empty TPM2 policy
+  * Add the steps to build the UKIs in this system
+  * Check the passwords before the TPM2 policy
+  * Ask the recovery PIN for the recovery key
+  * Do not enroll a snapshot with another crypttab
+
+- Update to version 1+git20261217.2b8aec3:
+  * Enroll the UKIs of the next snapshot
+  * Add the steps to move to the UKIs and back (forwarded request 1407063 from aplanas)</comment>
+    <requestid>1407064</requestid>
+  </revision>
 </revisionlist>

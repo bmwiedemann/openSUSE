@@ -53,7 +53,7 @@ fi									\
 %{nil}
 
 Name:           sdbootutil
-Version:        1+git20261217.d56183a
+Version:        1+git20261218.7e4c718
 Release:        0
 Summary:        Bootctl wrapper for BLS boot loaders
 License:        MIT
