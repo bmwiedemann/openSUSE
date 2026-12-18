@@ -18,13 +18,13 @@
 
 %global goose_features aws-providers,otel,rustls-tls,system-keyring,disable-update
 Name:           goose
-Version:        1.63.0
+Version:        1.64.0
 Release:        0
 Summary:        Extensible open source AI agent that automates engineering tasks
 # Legal-Review-Notice: the tag below covers the whole linked set (the shipped
 # binary statically links its vendored Rust dependencies), derived as:
 # - "cargo tree --offline -p goose-cli -e normal --no-default-features
-#   --features %%{goose_features}" over the vendored tree (1106 crates vendored).
+#   --features %%{goose_features}" over the vendored tree (1111 crates vendored).
 # - Linked: 486 third-party crates plus the nine goose workspace crates (the
 #   code-mode, local-inference and cuda branches are not built).
 # - The cudaforge git dependency is unused (only the cuda branch needs it).
@@ -33,7 +33,7 @@ Summary:        Extensible open source AI agent that automates engineering tasks
 # - LGPL-3.0-or-later from ansi_colours (via bat); MPL-2.0 from option-ext;
 #   Unicode-3.0 from the ICU crates, unicode-ident and friends.
 # - CDLA-Permissive-2.0 from webpki-roots; ISC from rustls-webpki, untrusted
-#   and the aws-lc pair (ring is no longer linked at 1.63.0).
+#   and the aws-lc pair (ring is not linked).
 # - BSD-3-Clause from ten: subtle, brotli, encoding_rs, matchit, the alloc pair,
 #   the zstd trio and aws-lc-sys (brotli-decompressor elects MIT instead).
 # - Zlib from foldhash and zlib-rs; MIT-0 from borrow-or-share; bzip2-1.0.6
@@ -64,14 +64,15 @@ Source1:        vendor-crates.tar.zst
 # cargo_vendor runs with filter=true, so crates no Linux target uses are
 # emptied at vendor time (the winapi-*/windows_* import libs and wit-bindgen's
 # wasm-only objects are gone from the tarball). Two Windows-only object sets
-# inside Linux-used crates are stripped at repack instead (43 files, with
-# their .cargo-checksum.json entries): aws-lc-sys builder/prebuilt-nasm
+# inside Linux-used crates are kept and declared below instead (43 files):
+# aws-lc-sys builder/prebuilt-nasm
 # (26 MSVC objects, used only by use_prebuilt_nasm(), which is
 # windows-x86_64-only) and ring pregenerated *-nasm.o/*-win32n.o (17, used
 # only when build.rs picks a use_nasm() target, i.e. Windows; Linux builds
-# from the pregenerated C and elf-format sources). What is left is test fixtures
-# under tests/ dirs, named below. Neither crate is in the linked binary's
-# cargo tree except async-compression, and only its test corpus touches it.
+# from the pregenerated C and elf-format sources). The remaining binaries
+# are test fixtures under tests/ dirs, named below.
+# Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/aws-lc-sys-*/builder/prebuilt-nasm/*.obj -- other-platform: Windows MSVC objects used only by use_prebuilt_nasm() on windows-x86_64 builds without nasm; Linux builds compile the C sources
+# Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/ring-*/pregenerated/*.o -- other-platform: Windows COFF objects used only when build.rs picks a use_nasm() Windows target without nasm; Linux builds use the pregenerated C/elf sources
 # Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/libloading-*/tests/*.dll -- test-data: fixtures loaded only by libloading's #![cfg(windows)] tests/windows.rs
 # Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/async-compression-*/tests/artifacts/*.zst -- test-data: zstd decode-test corpus (lib.rs.zst needs its dictionary-rust file, long-window-size-lib.rs.zst needs a 2G window); both decode to the crate's own test lib.rs, never executed
 # PATCH-FIX-OPENSUSE goose-system-libdbus.patch mpluskal@suse.com -- link the system libdbus instead of the copy bundled in libdbus-sys; not sent upstream because upstream needs the vendored build for its portable/musl binaries
@@ -94,7 +95,7 @@ BuildRequires:  pkgconfig(dbus-1) >= 1.6
 # pkg-config behind a feature/env switch neither sqlx nor bat sets; aws-lc-sys
 # (pulled in by rustls) has no system-library mode at all. Declare them so the
 # bundled CVE surface is visible to the distribution.
-Provides:       bundled(aws-lc) = 5.12.0
+Provides:       bundled(aws-lc) = 5.16.0
 Provides:       bundled(libzstd) = 1.6.0
 Provides:       bundled(oniguruma) = 6.9.10
 Provides:       bundled(sqlite3) = 3.54.1

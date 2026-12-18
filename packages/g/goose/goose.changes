@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec 18 06:11:23 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.64.0:
+  * Pass the tool result and error to PostToolUse hooks
+  * Use one provider list backed by the models.dev catalog
+  * Sanitize Unicode tags in MCP tool definitions at
+    discovery; omit tools with tagged names or schemas
+  * Provider fixes: Deepseek thinking-off state, OpenAI
+    encrypted reasoning, Google parallel-call signing and
+    Bedrock document names
+  * Fresh OTel trace per ACP prompt; preserve
+    CallToolResult._meta in ACP results
+  * Compaction: drop all tool responses for odd counts
+  * Skip hidden skill directories; retry legacy MCP
+    stdio handshake after disconnect
+- Refresh vendored dependencies (1111 crates vendored,
+  486 linked; rmcp 3.13.0 -> 3.16.0, zip 9.9.0 -> 9.10.0)
+- Bundled libraries: aws-lc 5.12.0 -> 5.16.0
+- Keep Windows-only prebuilt aws-lc-sys/ring objects
+  in the vendoring, declared other-platform instead
+  of stripping them (43 files)
+
+-------------------------------------------------------------------
 Thu Dec 10 17:51:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.63.0:
