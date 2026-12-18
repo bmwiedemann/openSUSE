@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 18 00:21:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add libmseed-tests (3.6.0) with the upstream test suite. Run
+  /usr/libexec/libmseed-tests/run on Factory, or
+  /usr/lib/libmseed-tests/run on Leap/SLE 15, to test the
+  installed library.
+
+-------------------------------------------------------------------
 Thu Nov 19 19:11:08 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - update to 3.6.0:

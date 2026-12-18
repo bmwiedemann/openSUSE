@@ -24,6 +24,8 @@ Summary:        MiniSEED data format library
 License:        Apache-2.0
 URL:            https://earthscope.github.io/libmseed/
 Source:         https://github.com/EarthScope/libmseed/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source1:        libmseed-tests-run
+Source2:        LICENSE.tau
 
 %description
 The miniSEED library provides a framework for manipulation of miniSEED records,
@@ -54,11 +56,33 @@ to reconstructing time series from multiple records.
 
 This package contains files required for building using %{name}.
 
+# The bundled Tau framework requires 64-bit pointers.
+%ifnarch %{ix86}
+%package tests
+Summary:        Upstream testsuite for %{name}
+License:        Apache-2.0 AND MIT
+Requires:       coreutils
+Requires:       gawk
+Requires:       sed
+
+%description tests
+The upstream test suite for the miniSEED library. The tests exercise the
+installed public library API with the reference data shipped by upstream.
+
+Run the tests with:
+  %{_libexecdir}/libmseed-tests/run
+%endif
+
 %prep
 %autosetup -p1
+cp %{SOURCE2} .
 
 %build
 %make_build
+%ifnarch %{ix86}
+%make_build shared
+%make_build -C test test-runner
+%endif
 
 %install
 %make_install \
@@ -66,6 +90,15 @@ This package contains files required for building using %{name}.
 	LIBDIR=%{_libdir} \
 	DOCDIR=%{_docdir}/%{name} \
 	install
+
+%ifnarch %{ix86}
+install -d %{buildroot}%{_libexecdir}/libmseed-tests/bin
+install -m 0755 test/test-runner %{buildroot}%{_libexecdir}/libmseed-tests/bin/
+cp -r test/data %{buildroot}%{_libexecdir}/libmseed-tests/data
+install -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/libmseed-tests/run
+grep -q '@LIBDIR@' %{buildroot}%{_libexecdir}/libmseed-tests/run || { echo "LIBDIR placeholder missing in runner" >&2; exit 1; }
+sed -i 's|@LIBDIR@|%{_libdir}|g' %{buildroot}%{_libexecdir}/libmseed-tests/run
+%endif
 
 %ldconfig_scriptlets -n %{name}%{sover}
 
@@ -80,5 +113,11 @@ This package contains files required for building using %{name}.
 %{_includedir}/libmseed.h
 %{_libdir}/libmseed.so
 %{_libdir}/pkgconfig/mseed.pc
+
+%ifnarch %{ix86}
+%files tests
+%license LICENSE.tau
+%{_libexecdir}/libmseed-tests/
+%endif
 
 %changelog

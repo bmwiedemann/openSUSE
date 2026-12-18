@@ -1,0 +1,38 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/libmseed-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT INT TERM
+
+cp -r "$here/data" "$work/data" || exit 1
+cd "$work" || exit 1
+
+# test-read.c uses the file "Makefile" as a non-miniSEED input
+printf 'This file is not miniSEED data.\n' > "$work/Makefile"
+
+log="$work/test-runner.log"
+LD_LIBRARY_PATH="@LIBDIR@${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+    "$here/bin/test-runner" --no-color >"$log" 2>&1
+rc=$?
+
+pass=$(awk -F: '/^[[:space:]]*Total suites run:/ {gsub(/[[:space:]]/, "", $2); print $2}' "$log")
+fail=$(awk -F: '/^[[:space:]]*Total suites failed:/ {gsub(/[[:space:]]/, "", $2); print $2}' "$log")
+skip=$(awk -F: '/^[[:space:]]*Total suites skipped:/ {gsub(/[[:space:]]/, "", $2); print $2}' "$log")
+
+[ -n "$pass" ] || pass=0
+[ -n "$fail" ] || fail=0
+[ -n "$skip" ] || skip=0
+
+if [ "$rc" -ne 0 ] && [ "$fail" -eq 0 ]; then
+    fail=1
+fi
+
+if [ "$fail" -ne 0 ] || [ "$rc" -ne 0 ] || [ "$pass" -eq 0 ]; then
+    echo "FAIL libmseed test suite (exit $rc)"
+    sed 's/^/    /' "$log"
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] && [ "$rc" -eq 0 ] && [ "$pass" -gt 0 ]
