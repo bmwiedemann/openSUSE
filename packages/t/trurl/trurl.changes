@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Fri Dec 18 14:46:24 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.16.2
+  * 144 new test cases (before 207, now 351).
+  * allow URLs without hostname.
+  * cmake: add support.
+  * constify strchr()/memchr() results.
+  * do not free the options before verify() when it returns.
+  * fix C compiler warnings.
+  * fix imap protocol detection.
+  * help: show the optional colon for --iterate and --set.
+  * keep --iterate results independent.
+  * lots of smaller mistakes fixed.
+  * tests: ignore hex digit case in percent escapes.
+  * use curl_free() on a pointer coming from curl_maprintf().
+- Drop patches:
+  * trurl-395-exculdes-uppercase.patch
+  * fix-discarded-qualifiers.patch
+- Reenable tests.
+- Use cmake.
+
+-------------------------------------------------------------------
 Fri Jun 19 09:12:09 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Make it build again on TW by temporary disable tests.

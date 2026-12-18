@@ -2,7 +2,7 @@
 # spec file for package trurl
 #
 # Copyright (c) 2026 SUSE LLC and contributors
-# Copyright (c) 2023-2025, Martin Hauke <mardnh@gmx.de>
+# Copyright (c) 2023-2026, Martin Hauke <mardnh@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,7 +18,7 @@
 
 
 Name:           trurl
-Version:        0.16.1
+Version:        0.16.2
 Release:        0
 Summary:        Command line tool for URL parsing and manipulation
 License:        curl
@@ -26,10 +26,7 @@ Group:          Productivity/Networking/Web/Utilities
 #Git-Clone:     https://github.com/curl/trurl.git
 URL:            https://curl.se/trurl
 Source:         https://github.com/curl/trurl/releases/download/%{name}-%{version}/%{name}-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM exclude tests with uppercase
-Patch0:         trurl-395-exculdes-uppercase.patch
-# PATCH-FIX-UPSTREAM fix-discarded-qualifiers.patch
-Patch1:         fix-discarded-qualifiers.patch
+BuildRequires:  cmake
 BuildRequires:  pkgconfig
 BuildRequires:  python3
 BuildRequires:  pkgconfig(libcurl) >= 7.62.0
@@ -41,8 +38,8 @@ shell script authors everywhere.
 %package zsh-completion
 Summary:        Zsh Completion for %{name}
 Group:          System/Shells
-Supplements:    (%{name} and zsh)
 Requires:       zsh
+Supplements:    (%{name} and zsh)
 BuildArch:      noarch
 
 %description zsh-completion
@@ -52,17 +49,17 @@ Zsh command-line completion support for %{name}.
 %autosetup
 
 %build
-%make_build PREFIX=%{_prefix}
-make completions
+%cmake
+%cmake_build
+cd ..
+%make_build completions
 
 %install
-make PREFIX=%{_prefix} DESTDIR=%{buildroot} install
-install -Dm 0644 completions/_trurl.zsh %{buildroot}%{_datadir}/zsh/site-functions/_%{name}
+%cmake_install
+install -Dm 0644 scripts/_trurl.zsh %{buildroot}%{_datadir}/zsh/site-functions/_%{name}
 
 %check
-# temporary disable tests
-# see: https://github.com/curl/trurl/pull/441
-#make test
+%make_build test
 
 %files
 %license COPYING
