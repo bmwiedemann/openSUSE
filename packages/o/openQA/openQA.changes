@@ -1,4 +1,44 @@
 -------------------------------------------------------------------
+Thu Dec 17 18:52:13 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797532130.5e7c4a6c:
+  * fix(cleanup): Wait for archiving jobs with the cleanup lock held
+
+-------------------------------------------------------------------
+Thu Dec 17 09:30:03 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797499787.5fe01be7:
+  * docs(settings): document lifecycle rules
+  * refactor(webapi): drop redundant checks
+  * refactor(settings): share the prio sign helper
+  * fix(webapi): name the rejecting lifecycle rule
+  * docs(settings): correct PRIO_ADJUSTMENT docs
+  * fix(settings): ignore a lifecycle rule key with a '+' prefix
+  * fix(settings): label lifecycle notices without deprecation wording
+  * fix(settings): render info-level lifecycle rules distinctly
+  * fix(settings): declare the app dependency in job templates
+  * fix(settings): honor the + override prefix in lifecycle rules
+  * refactor(settings): use the app singleton in lifecycle checks and tests
+  * fix(settings): validate the settings that are stored
+  * feat(settings): support test settings lifecycle
+  * docs(agents): Ask agents to write human readable text
+
+-------------------------------------------------------------------
+Wed Dec 16 23:46:02 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797443029.91ea2cfd:
+  * fix: match zero-padded result directories in the leftover cleanup
+  * fix: redo archives left without a completion marker
+  * fix: write the run_at of gru tasks with an offset in UTC
+  * fix: count only removed directories in the leftover cleanup
+  * fix: schedule leftover cleanup independently of the skip threshold
+  * docs: describe crash-safe archiving and leftover cleanup
+  * feat: clean up leftover archived results
+  * fix: count only moved results in upfront archiving
+  * fix: only flag jobs as archived once results are gone
+  * fix: publish archived results via atomic rename
+
+-------------------------------------------------------------------
 Wed Dec 16 13:13:08 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1797426777.79b16426:
