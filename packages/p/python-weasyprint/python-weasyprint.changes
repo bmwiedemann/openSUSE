@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 17 12:42:00 UTC 2026 - Nico Krapp <nico.krapp@suse.com>
+
+- Add fix-pango-bindings.patch to fix test failure on s390x
+  (bsc#1296195)
+
+-------------------------------------------------------------------
 Wed Sep 16 12:39:51 UTC 2026 - Nico Krapp <nico.krapp@suse.com>
 
 - Update to 70.0 (fixes CVE-2026-55073 (bsc#1279942)):

@@ -42,6 +42,8 @@ License:        BSD-3-Clause
 URL:            https://github.com/Kozea/WeasyPrint
 Source:         https://files.pythonhosted.org/packages/source/w/weasyprint/weasyprint-%{version}.tar.gz
 Source100:      python-weasyprint-rpmlintrc
+# PATCH-FIX-UPSTREAM fix-pango-bindings.patch gh#Kozea/weasyprint/issues/3080
+Patch0:         fix-pango-bindings.patch
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module flit-core}
 BuildRequires:  %{python_module pip}

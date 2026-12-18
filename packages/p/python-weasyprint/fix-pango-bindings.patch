@@ -1,0 +1,27 @@
+Index: weasyprint-65.1/weasyprint/text/ffi.py
+===================================================================
+--- weasyprint-65.1.orig/weasyprint/text/ffi.py
++++ weasyprint-65.1/weasyprint/text/ffi.py
+@@ -80,6 +80,7 @@ ffi.cdef('''
+     // Pango
+ 
+     typedef unsigned int guint;
++    typedef uint8_t guint8;
+     typedef int gint;
+     typedef char gchar;
+     typedef gint gboolean;
+@@ -185,10 +186,10 @@ ffi.cdef('''
+         void *shape_engine;
+         void *lang_engine;
+         PangoFont *font;
+-        guint level;
+-        guint gravity;
+-        guint flags;
+-        guint script;
++        guint8 level;
++        guint8 gravity;
++        guint8 flags;
++        guint8 script;
+         PangoLanguage *language;
+         GSList *extra_attrs;
+     } PangoAnalysis;
