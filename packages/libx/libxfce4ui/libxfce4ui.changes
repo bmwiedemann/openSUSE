@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Thu Dec 17 05:14:32 UTC 2026 - Maurizio Galli <maurizio.galli@suse.com>
+
+- Updated to version 4.20.3
+  * I18n: Update po/LINGUAS list
+  * Remove G_GNUC_CONST
+  * kbd: work around gdk-wayland bug around super key in shortcut dialog
+  * Add missing chain up to parent class
+  * I18n: Update po/LINGUAS list
+  * clipboard-manager: Exclude krita from gtk-clipboard management
+  * Translation Updates
+- Drop 0001-relax-x11-version.patch, no longer needed
+
+-------------------------------------------------------------------
 Thu Aug 14 07:34:07 UTC 2025 - Manfred Hollstein <manfred.h@gmx.net>
 
 - Update to version 4.20.2
