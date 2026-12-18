@@ -1,4 +1,110 @@
 -------------------------------------------------------------------
+Wed Dec 16 15:59:09 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.530.0 (0.53)
+   see /usr/share/doc/packages/perl-Clone/Changes
+
+  0.53 2026-12-15 atoomic
+    - security: fix CVE-2026-151077 (GHSA-q3r2-g229-9gcc): a hash, array
+      or object held in a threads::shared array, or a shared element
+      passed to clone() directly, is cloned instead of aliased to the
+      shared original; past the recursion limit the clone no longer reads
+      or writes a freed shared array. clone($x, 0) on a threads::shared
+      element now returns a copy of the element's value, not the live
+      proxy. Found by Anthropic's OSS Scanner (ANT-2026-VGORSPPF)
+    - security: fix CVE-2026-151078 (GHSA-38q2-qch7-jfhq): a tied FETCH
+      that freed data already cloned let new data reuse its address and
+      get the wrong clone, or one of another type, or freed a container
+      clone was still walking; clone now keeps each source alive while it
+      needs it. Data freed by perl code during clone() (a tied FETCH) is
+      now held until clone() returns, so its DESTROY runs later. Found by
+      Anthropic's OSS Scanner (ANT-2026-NTEFA5H2)
+    - security: fix CVE-2026-151079 (GHSA-c6cr-cqg4-78qc): use-after-free
+      when a tied FETCH clears, refills or lists the hash being cloned;
+      clone no longer reads a freed key or entry, stores a value under a
+      wrong key, or loops forever past the recursion limit. A tied hash
+      walked directly (past the recursion limit, or threads::shared) now
+      has all its NEXTKEYs run before its FETCHes. An entry a FETCH
+      deletes while its hash is cloned is now kept in the clone. In each
+      hash, values that are references or tied/magical are cloned after
+      the plain ones, so tied FETCHes may run in a different order. Found
+      by Anthropic's OSS Scanner (ANT-2026-PSHJFVG5)
+    - security: fix CVE-2026-151080 (GHSA-rpvp-qxxm-wh63): past the depth
+      limit, a scalar held in several slots is cloned once and shared in
+      the clone, as below the limit; it was copied once per slot,
+      exhausting memory. Found by Anthropic's OSS Scanner
+      (ANT-2026-P2R3NR4S)
+    - security: fix CVE-2026-151081 (GHSA-prqp-85pp-54mh): cloning a
+      threads::shared hash that refers back to itself no longer loops
+      until out of memory, and a shared hash reached by several paths is
+      cloned once. Found by Anthropic's OSS Scanner (ANT-2026-W1GFTX8R)
+    - security: fix CVE-2026-151082 (GHSA-3p4v-3rw7-wxw6): a clone() that
+      croaks part-way now weakens the weak references it already copied,
+      so a partial copy held together by weak back-links is freed instead
+      of leaking. Found by Anthropic's OSS Scanner (ANT-2026-WPQ4Z62F)
+    - security: fix a use-after-free when a tied FETCH, run while the tie
+      of a variable is cloned, unties that variable; clone stops copying
+      the freed tie and returns a plain copy
+
+-------------------------------------------------------------------
+Wed Dec 16 01:12:26 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.520.0 (0.52)
+   see /usr/share/doc/packages/perl-Clone/Changes
+
+  0.52 2026-12-14 atoomic
+    - security: fix CVE-2026-149919 (GHSA-2xg3-wx6v-w2jp): clone copied
+      perl-internal and XS extension magic to the clone, causing memory
+      corruption (use-after-free, double free, out-of-bounds reads and
+      writes) and binding clones of %ENV and %SIG to the process; the
+      magic fixes below are all part of it. Reported by CPANSec (the CPAN
+      Security Group); also found by Anthropic's OSS Scanner
+      (ANT-2026-QPX775Q2, ANT-2026-UVUG31XI) [bsc#1296147]
+    - security: fix CVE-2026-151076 (GHSA-36w8-2fp8-rfpw): heap over-read
+      from hash keys read through a tie; see the encoding entry below.
+      Found by Anthropic's OSS Scanner (ANT-2026-MMR9RRW9) [bsc#1296167]
+    - fix: cloning a UTF-8 string no longer copies perl's internal length
+      cache
+    - fix: a clone of %ENV, %SIG or a special variable such as $0 is
+      plain data and no longer bound to the process
+    - a clone of a scalar special variable such as $1 is now a snapshot
+      of its value; tied special hashes (%+, %-, %!) stay tied
+    - fix: cloning @-, @+ or an overloaded package stash no longer copies
+      perl-internal magic
+    - fix: clone copies only the perl-internal magic it knows to be safe;
+      any other magic is left off the clone
+    - a clone of @ISA is a plain array
+    - fix: pos() of a cloned string now matches the original, also after
+      a zero-length match
+    - fix: clone no longer copies the internal data of XS extension
+      objects; such objects (e.g. Math::BigInt::GMP) are cloned without
+      it, so use the class's copy method or Storable's dclone for them
+      (CVE-2026-149919)
+    - fix: a cloned qr// no longer depends on the original on perl 5.10
+      and older
+    - fix: keys of a cloned threads::shared hash, or of a tied hash
+      cloned past the recursion limit, keep their encoding; they were
+      stored with the wrong encoding (regression in 0.48_07;
+      CVE-2026-151076)
+    - fix: a croak in the middle of a clone (e.g. a tied FETCH that dies)
+      no longer leaks the part of the copy already built (GH #152)
+    - doc: the second argument of clone() limits the copy depth; it does
+      not raise the recursion limit, as the POD used to say (GH #160)
+    - doc: the repository and bug tracker moved to
+      https://github.com/cpan-authors/Clone
+    - fix: stop using the 5.10 defined-or operator (//) in t/16 and t/17,
+      which made both files fail to compile on threaded perl 5.8 (GH #162)
+    - test: add t/33-perl58-syntax.t, a static check guarding shipped
+      .t/.pl/.pm/.PL files against 5.10+ syntax, plus a CI job to run it
+      (the old-perl CI images are unthreaded, so they exit in BEGIN before
+      parsing the thread tests -- which is why GH #162 reached CPAN)
+    - tests: skip t/16-threads-shared.t when threads::shared predates
+      shared_clone() (1.21), fixing a hard failure on perl 5.10.0 (GH #161)
+    - tests: skip t/17-threads-classdbi.t's thread subtests on perl 5.10.0,
+      which SEGV at thread creation; suspected perl 5.10.0 ithreads bug,
+      not yet reproduced, so a Clone bug is not ruled out (GH #161)
+
+-------------------------------------------------------------------
 Fri Oct  2 11:09:22 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.510.0 (0.51)

@@ -330,4 +330,41 @@
     - ci: add macOS, refresh Linux distro matrix, fix Windows build step</comment>
     <requestid>1394683</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>6b2c8d174e1b91c1541071dffededed9</srcmd5>
+    <version>0.530.0</version>
+    <time>1797626606</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 0.530.0 (0.53)
+   see /usr/share/doc/packages/perl-Clone/Changes
+  0.53 2026-12-15 atoomic
+    - security: fix CVE-2026-151077 (GHSA-q3r2-g229-9gcc): a hash, array
+      or object held in a threads::shared array, or a shared element
+      passed to clone() directly, is cloned instead of aliased to the
+      shared original; past the recursion limit the clone no longer reads
+      or writes a freed shared array. clone($x, 0) on a threads::shared
+      element now returns a copy of the element's value, not the live
+      proxy. Found by Anthropic's OSS Scanner (ANT-2026-VGORSPPF)
+    - security: fix CVE-2026-151078 (GHSA-38q2-qch7-jfhq): a tied FETCH
+      that freed data already cloned let new data reuse its address and
+      get the wrong clone, or one of another type, or freed a container
+      clone was still walking; clone now keeps each source alive while it
+      needs it. Data freed by perl code during clone() (a tied FETCH) is
+      now held until clone() returns, so its DESTROY runs later. Found by
+      Anthropic's OSS Scanner (ANT-2026-NTEFA5H2)
+    - security: fix CVE-2026-151079 (GHSA-c6cr-cqg4-78qc): use-after-free
+      when a tied FETCH clears, refills or lists the hash being cloned;
+      clone no longer reads a freed key or entry, stores a value under a
+      wrong key, or loops forever past the recursion limit. A tied hash
+      walked directly (past the recursion limit, or threads::shared) now
+      has all its NEXTKEYs run before its FETCHes. An entry a FETCH
+      deletes while its hash is cloned is now kept in the clone. In each
+      hash, values that are references or tied/magical are cloned after
+      the plain ones, so tied FETCHes may run in a different order. Found
+      by Anthropic's OSS Scanner (ANT-2026-PSHJFVG5)
+    - security: fix CVE-2026-151080 (GHSA-rpvp-qxxm-wh63): past the depth
+      limit, a scalar held in several slots is cloned once and shared in
+      the clone, as below the limit; it was copied once per slot,</comment>
+    <requestid>1406584</requestid>
+  </revision>
 </revisionlist>
