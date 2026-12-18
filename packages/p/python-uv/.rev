@@ -3483,4 +3483,12 @@ licence set is unchanged. Both flavors build green on aarch64.</comment>
     <comment>Update python-uv to 0.13.16: PEP 838 python-version, RECORD-less installs, CPython 3.16.0a3, re-vendored.</comment>
     <requestid>1406574</requestid>
   </revision>
+  <revision rev="149" vrev="1">
+    <srcmd5>796875d4d29fedd26e13bed616926f4d</srcmd5>
+    <version>0.14.0</version>
+    <time>1797626722</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-uv to 0.14.0: content-addressed caching, system certs default on macOS/Windows, enforced index size limits, deprecated flags removed.</comment>
+    <requestid>1406956</requestid>
+  </revision>
 </revisionlist>

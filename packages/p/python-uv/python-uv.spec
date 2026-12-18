@@ -36,23 +36,21 @@
 %global build_rustflags -C linker=clang -C link-arg=-fuse-ld=%{_bindir}/mold -C link-arg=-Wl,-z,relro,-z,now -C debuginfo=1 -C incremental=false -C strip=none
 %endif
 Name:           %{origname}%{psuffix}
-Version:        0.13.16
+Version:        0.14.0
 Release:        0
 Summary:        A Python package installer and resolver, written in Rust
 # Legal-Review-Notice: uv itself is "Apache-2.0 OR MIT", but the binary
-# statically links the vendored Rust dependencies. Re-derived on the 0.13.16
+# statically links the vendored Rust dependencies. Re-derived on the 0.14.0
 # re-vendor with "cargo tree --offline -p uv -e normal" over the vendored
-#  - 511 unique crates; the copyleft licences in the linked graph are:
+#  - 510 unique crates; the copyleft licences in the linked graph are:
 #  - MPL-2.0 from astral-pubgrub, astral-version-ranges and option-ext
 #    (the last via shellexpand -> dirs -> dirs-sys),
 #  - priority-queue, which is "LGPL-3.0-or-later OR MPL-2.0" - we elect
 #    MPL-2.0, so no LGPL obligation is taken on.
-# configparser left the graph in 0.13.1 (INI parsing moved to astral-ini
-# 0.0.1, MIT OR Apache-2.0); r-efi offers an LGPL-2.1-or-later option
-# but is UEFI-target-only and absent from the Linux graph; colored is
-# not in this binary's graph at all. quinn is absent from the linked
-# graph entirely (dropped upstream) and roxmltree enters only through
-# the dev-only uv-dev crate, so neither is linked into uv.
+#  - configparser left in 0.13.1 (INI now astral-ini 0.0.2, MIT OR
+#    Apache-2.0); r-efi is UEFI-only, absent on Linux; no colored.
+#  - quinn is absent from the linked graph (dropped upstream);
+#    roxmltree enters only via dev-only uv-dev, unlinked.
 #  - everything else is permissive, BSD-3-Clause included: subtle,
 #    encoding_rs and aws-lc-sys.
 #  - uv-python's zstd chain is zstd 0.13.6 / zstd-safe 7.4.2 (both
@@ -68,7 +66,6 @@ Source1:        vendor.tar.zst
 # Source-Binary-Exception: vendor.tar.zst:vendor/ring-*/pregenerated/*.o -- other-platform: Windows nasm objects ring links only for Windows x86 and x86_64
 # Source-Binary-Exception: vendor.tar.zst:vendor/aws-lc-sys-*/builder/prebuilt-nasm/*.obj -- other-platform: Windows x86_64 objects for builds without nasm
 # Source-Binary-Exception: vendor.tar.zst:vendor/psm-*/src/arch/wasm32.o -- other-platform: wasm32 relocatable object psm uses only on wasm32 targets
-# Source-Binary-Exception: vendor.tar.zst:vendor/astral-tokio-tar-*/tests/archives/* -- test-data: deliberately truncated tar fixtures the tar reader tests only parse
 # Source-Binary-Exception: vendor.tar.zst:vendor/astral_async_zip-*/src/tests/* -- test-data: deliberately malformed zip vectors the zip reader unit tests only parse
 # Source-Binary-Exception: vendor.tar.zst:vendor/astral_async_zip-*/tests/* -- test-data: sample zip inputs the zip integration tests only read
 # Source-Binary-Exception: vendor.tar.zst:vendor/async-compression-*/tests/* -- test-data: zstd-compressed rust sources the codec tests only decode

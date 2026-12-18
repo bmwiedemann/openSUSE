@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Fri Dec 18 06:07:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.14.0 (upstream release 2026-12-17, crossing
+  0.13.17 of 2026-12-16):
+  * Breaking: content-addressed wheel caching by default
+    (one copy per wheel contents across indexes; duplicate-
+    path wheels rejected); system certs default on
+    macOS/Windows; index download sizes now enforced.
+  * Breaking: `uv pip` honors UV_NO_BUILD/UV_NO_BINARY,
+    restrictions combine across CLI/env/config; `--refresh`
+    required to downgrade lockfiles; invalid `exclude-
+    newer` errors; cache clean/prune need CACHEDIR.TAG.
+  * Removals: global `--isolated`, `native-tls`, `uv init
+    --virtual`, `uv venv --system/--no-system`,
+    `--python-fetch`, legacy tar backend; invalid wheel
+    script names and over-nested markers rejected.
+  * 0.13.17: `--tls-ca-store`; PEP 832 `.venv` redirects;
+    shell-setup hints when PATH misses executables.
+  * Fixes/performance: faster wheel install/extraction,
+    fewer redundant downloads/hardlinks; no new runtime
+    dependencies, re-vendored (astral-ini/toml_edit patch
+    bumps, astral-tokio-tar dropped; 511->510 nodes).
+
+-------------------------------------------------------------------
 Wed Dec 16 06:37:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.13.16 (upstream release 2026-12-16):
