@@ -16,28 +16,29 @@
 #
 
 
+%bcond_without libalternatives
 %{?sle15_python_module_pythons}
 Name:           python-django-upgrade
-Version:        1.30.0
+Version:        1.33.0
 Release:        0
 Summary:        Automatically upgrade your Django projects
 License:        MIT
-Group:          Development/Languages/Python
 URL:            https://github.com/adamchainz/django-upgrade
 Source:         https://github.com/adamchainz/django-upgrade/archive/refs/tags/%{version}.tar.gz#/django-upgrade-%{version}.tar.gz
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module pip}
+# upstream caps uv-build at <0.13; 0.13.x builds the wheel fine
+BuildRequires:  %{python_module uv-build >= 0.12.1}
 BuildRequires:  %{python_module wheel}
+BuildRequires:  alts
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       python-tokenize-rt
-Requires(post): update-alternatives
-Requires(postun): update-alternatives
-Recommends:     python-setuptools
+Requires:       alts
+Requires:       python-tokenize-rt >= 4.1
 BuildArch:      noarch
 # SECTION test requirements
 BuildRequires:  %{python_module pytest}
-BuildRequires:  %{python_module tokenize-rt}
+BuildRequires:  %{python_module tokenize-rt >= 4.1}
 # /SECTION
 %python_subpackages
 
@@ -55,14 +56,11 @@ Automatically upgrade your Django projects.
 %python_clone -a %{buildroot}%{_bindir}/django-upgrade
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
 
-%post
-%python_install_alternative django-upgrade
-
-%postun
-%python_uninstall_alternative django-upgrade
+%pre
+%python_libalternatives_reset_alternative django-upgrade
 
 %check
-%pytest -k 'not test_main_version'
+%pytest
 
 %files %{python_files}
 %doc README.rst

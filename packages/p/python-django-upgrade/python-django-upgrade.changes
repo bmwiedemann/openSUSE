@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:34:57 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 1.33.0:
+  * Rewriting files is 27-38% faster: fewer garbage collections,
+    a faster AST traversal and dispatch to matching fixers only.
+- Update to 1.32.0:
+  * Support Python 3.15, and build with the uv-build backend
+    instead of setuptools.
+  * Fix many fixers that mangled code: utils_text rewrote
+    unescape_entities() to html.escape(), test_http_headers
+    reversed the precedence of headers= entries, and erased
+    statements left stray semicolons or broken syntax.
+- Update to 1.31.1:
+  * Drop the incorrect settings_logging_admin_email_handler
+    fixer.
+- Update to 1.31.0:
+  * Support Django 6.1 as target version and add the
+    mail_get_connection and mail_fail_silently fixers.
+- Switch from update-alternatives to libalternatives.
+- Require tokenize-rt >= 4.1, as upstream declares.
+- Run the full test suite; drop the test_main_version filter.
+- Drop the obsolete Recommends on python-setuptools.
+
+-------------------------------------------------------------------
 Sat Mar 21 14:32:10 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.30.0:

@@ -224,4 +224,12 @@
   * Support Python 3.14.</comment>
     <requestid>1341702</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>7b26709cda65ca044056463a8161098f</srcmd5>
+    <version>1.33.0</version>
+    <time>1797626750</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1407025</requestid>
+  </revision>
 </revisionlist>
