@@ -4603,4 +4603,23 @@ to build this: &quot;Prefer: libatomic1-gcc5&quot;</comment>
     <comment>1</comment>
     <requestid>1397736</requestid>
   </revision>
+  <revision rev="458" vrev="1">
+    <srcmd5>632863766d4135d72e0b589b5998af91</srcmd5>
+    <version>21.1.26</version>
+    <time>1797626622</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 21.1.26
+  * Security Update
+- superseded the following patches
+  * bsc1285086_CVE-2026-109091.patch
+  * bsc1285087_CVE-2026-109092.patch
+  * bsc1285088_CVE-2026-109093.patch
+  * bsc1285089_CVE-2026-109094.patch
+  * bsc1285090_CVE-2026-109095.patch
+  * bsc1285091_CVE-2026-109096.patch
+  * bsc1285093_CVE-2026-109903.patch
+  * bsc1285094_CVE-2026-109904.patch
+  * U_Revert-damage-Unlink-a-damage-from-the-list-it-was-a.patch</comment>
+    <requestid>1406661</requestid>
+  </revision>
 </revisionlist>

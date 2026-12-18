@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Thu Dec 17 02:44:25 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- Update to version 21.1.26
+  * Security Update
+- superseded the following patches
+  * bsc1285086_CVE-2026-109091.patch
+  * bsc1285087_CVE-2026-109092.patch
+  * bsc1285088_CVE-2026-109093.patch
+  * bsc1285089_CVE-2026-109094.patch
+  * bsc1285090_CVE-2026-109095.patch
+  * bsc1285091_CVE-2026-109096.patch
+  * bsc1285093_CVE-2026-109903.patch
+  * bsc1285094_CVE-2026-109904.patch
+  * U_Revert-damage-Unlink-a-damage-from-the-list-it-was-a.patch
+
+-------------------------------------------------------------------
 Tue Nov 10 16:58:56 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - typo fixes in changes and spec file
