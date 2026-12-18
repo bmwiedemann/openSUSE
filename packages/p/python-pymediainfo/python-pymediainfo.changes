@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Fri Dec 18 07:36:07 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
+
+- Update to version 8.0.0
+  * Drop support for Python 3.9
+  * Unsupported filename types passed to MediaInfo.parse now
+    raise TypeError instead of ctypes.ArgumentError
+  New features:
+  * Support non-seekable file-like objects such as pipes in
+    MediaInfo.parse
+  * Add library_file="system" to skip the bundled library and
+    library_file="bundled" to only use it
+  * Add MediaInfo.get_library_version
+  * Bump the bundled MediaInfo library to 26.12
+  * Add support for Python 3.14 and 3.15
+  Bug fixes:
+  * Fix a handle leak when the library version can't be
+    determined
+  * Fix HTTPS URLs with the Linux wheels on some distributions
+  * Fix opening files with non-ASCII names when the locale isn't
+    UTF-8, for instance in PyInstaller apps
+  Miscellaneous:
+  * Annotate MediaInfo.parse's filename argument with the new
+    FileLike type alias, which accepts paths and any object with
+    a read() method, as described by the new SupportsRead
+    protocol
+  * Add an example that parses files over HTTP(S) with requests
+    instead of MediaInfo's libcurl
+  * Add an example that shows a progress bar while parsing, and
+    move the demo script to the new examples directory
+  * Document which Track attributes are converted to int
+  * Switch the documentation theme from alabaster to furo, which
+    has a dark mode
+  * Replace black, isort, flake8 and pylint with ruff, and add
+    pre-commit
+
+-------------------------------------------------------------------
 Tue Dec  8 16:34:58 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Deselect test_parse_cover_data due to MediaInfoLib 26.10 regression.
