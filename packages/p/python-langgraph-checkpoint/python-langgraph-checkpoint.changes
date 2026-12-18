@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:48:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 4.4.1:
+  * 4.4.1 applies allowed_json_modules allowlist to legacy lc=1
+    JSON constructors in JsonPlusSerializer, and stops reviving
+    secrets from the environment there
+  * 4.4.0 adds beta transcript storage to the saver interface
+    (get_transcript/aget_transcript, TranscriptConflictError)
+    with InMemorySaver transcript entries, refs and
+    fork/replay conflict checks
+  * Drop Python 3.10 support (requires-python >= 3.11)
+
+-------------------------------------------------------------------
 Sat Nov 14 07:45:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 4.3.2:

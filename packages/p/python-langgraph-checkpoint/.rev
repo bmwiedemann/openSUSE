@@ -47,4 +47,12 @@
     <comment>Update python-langgraph-checkpoint to 4.3.2: InMemoryStore search paging, batched read dedupe.</comment>
     <requestid>1397535</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>ee80cc01b42301dc3977a69eb41f59c3</srcmd5>
+    <version>4.4.1</version>
+    <time>1797626743</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langgraph-checkpoint to 4.4.1: transcript storage in saver interface, drop Python 3.10.</comment>
+    <requestid>1407007</requestid>
+  </revision>
 </revisionlist>
