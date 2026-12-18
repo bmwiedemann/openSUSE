@@ -1,7 +1,7 @@
 #
 # spec file for package afflib
 #
-# Copyright (c) 2012 SUSE LINUX Products GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2026 Andreas Stieger <Andreas.Stieger@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
@@ -13,7 +13,7 @@
 # license that conforms to the Open Source Definition (Version 1.9)
 # published by the Open Source Initiative.
 
-# Please submit bugfixes or comments via http://bugs.opensuse.org/
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
 
@@ -25,6 +25,7 @@ Summary:        Library and tools for working with the Advanced Forensics Format
 License:        BSD-4-Clause
 URL:            https://github.com/sshock/AFFLIBv3
 Source:         https://github.com/sshock/AFFLIBv3/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source1:        afflib-tests.run
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  c++_compiler
@@ -75,6 +76,20 @@ evidence.
 
 This package contains the command line tools.
 
+%package tests
+Summary:        Upstream testsuite for afflib
+BuildArch:      noarch
+Requires:       afflib-tools = %{version}-%{release}
+Requires:       coreutils
+Requires:       diffutils
+Requires:       grep
+Requires:       openssl
+Requires:       sed
+
+%description tests
+Upstream command line tests for the afflib tools. Run
+/usr/libexec/afflib-tests/run to test the installed tools.
+
 %prep
 %autosetup -p1 -n AFFLIBv3-%{version}
 
@@ -92,6 +107,28 @@ autoreconf -fiv
 %install
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
+
+install -d %{buildroot}%{_libexecdir}/afflib-tests
+install -m 0755 tools/test_afsegment.sh tools/test_crypto.sh \
+	tools/test_passphrase.sh tools/test_recovery.sh tools/test_signing.sh \
+	tools/test_make_random_iso.sh tests/test_decryption.sh \
+	%{buildroot}%{_libexecdir}/afflib-tests/
+install -m 0644 tests/encrypted.aff tests/encrypted.raw \
+	%{buildroot}%{_libexecdir}/afflib-tests/
+install -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/afflib-tests/run
+
+run=%{buildroot}%{_libexecdir}/afflib-tests/run
+grep -q '@BINDIR@' "$run" || { echo "@BINDIR@ not in $run" >&2; exit 1; }
+sed -i 's|@BINDIR@|%{_bindir}|g' "$run"
+grep -q '@BINDIR@' "$run" && { echo "unsubstituted @BINDIR@ in $run" >&2; exit 1; }
+
+helper=%{buildroot}%{_libexecdir}/afflib-tests/test_make_random_iso.sh
+grep -q '^MANPATH=' "$helper" || { echo "MANPATH= not in $helper" >&2; exit 1; }
+sed -i 's|^MANPATH=.*|MANPATH="%{_mandir}/man1"|' "$helper"
+
+decrypt=%{buildroot}%{_libexecdir}/afflib-tests/test_decryption.sh
+grep -q '\.\./tools/affcompare' "$decrypt" || { echo "../tools/affcompare not in $decrypt" >&2; exit 1; }
+sed -i 's|\.\./tools/affcompare|affcompare|g' "$decrypt"
 
 %check
 %make_build check
@@ -127,5 +164,9 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %{_bindir}/affverify
 %{_bindir}/affxml
 %{_mandir}/man1/*.1%{?ext_man}
+
+%files tests
+%license COPYING
+%{_libexecdir}/afflib-tests
 
 %changelog
