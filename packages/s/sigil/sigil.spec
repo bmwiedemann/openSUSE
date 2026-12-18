@@ -20,7 +20,7 @@
 %define pythons python313
 
 Name:           sigil
-Version:        2.8.6
+Version:        2.8.7
 Release:        0
 Summary:        WYSIWYG Ebook Editor
 License:        GPL-3.0-only
