@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Thu Dec 17 13:36:12 UTC 2026 - Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to version 1.2.1
+  * chore: update CODEOWNERS to sync team by @rakshil14-2 in (#326)
+  * fix: Retry credentials requests when the connection fails to
+    open by @sbiscigl in (#327)
+- from version 1.2.0
+  * Pass proxy settings to the profile provider in the default chain
+    by @passaro in (#319)
+  * Accept IMDS tokens longer than 64 bytes by @sbSteveK in (#323)
+  * Add retry strategy option to web identity, STS and profile
+    providers by @sbiscigl in (#324)
+  * Fips sts web identity by @bretambrose in (#318)
+  * chore: adopt pre-merge checks by @azkrishpy in (#325)
+- Bump library_version to 1.2.1
+- Bump library_pkg to 1_2
+- Update Provides and Obsoletes for previous shared library version
+
+-------------------------------------------------------------------
 Tue Nov 24 12:33:08 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
 
 - Update to verson 1.1.0
