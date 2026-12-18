@@ -20,7 +20,7 @@
 %define shortname guest-agent
 
 Name:           google-guest-agent
-Version:        20261105.00
+Version:        20261204.00
 Release:        0
 Summary:        Google Cloud Guest Agent
 License:        Apache-2.0

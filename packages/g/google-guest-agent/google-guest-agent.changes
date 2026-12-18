@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 11 12:27:06 UTC 2026 - Robert Schweikert <rjschwei@suse.com>
+
+- Update to version 20261204.00: (bsc#1294619)
+  * Dependency fixes (CVE-2026-84445, CVE-2026-116585, CVE-2026-116586, CVE-2026-116587)
+  * Harden authorized_keys updates using directory-pinned *at syscalls (#643)
+  * Operate on the open temp file handle in SaferWriteFile (#646)
+  * Add Dependabot configuration (#644)
+
+-------------------------------------------------------------------
 Tue Dec  1 12:27:31 UTC 2026 - Robert Schweikert <rjschwei@suse.com>
 
 - Update requires to include the ssh server (bsc#1290588)
