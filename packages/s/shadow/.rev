@@ -1510,4 +1510,13 @@
 - Fix grammar in descriptions</comment>
     <requestid>1405115</requestid>
   </revision>
+  <revision rev="96" vrev="1">
+    <srcmd5>c7702641d9ebc8c2aebe4730b5661ba3</srcmd5>
+    <version>4.20.5</version>
+    <time>1797626630</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 4.20.5:
+  * Fix parsing of '--prefix', '--root', and '--' options #1828 (bsc#1296011, CVE-2026-150246)</comment>
+    <requestid>1406713</requestid>
+  </revision>
 </revisionlist>

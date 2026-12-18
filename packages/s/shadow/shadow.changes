@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 15 15:34:18 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 4.20.5:
+  * Fix parsing of '--prefix', '--root', and '--' options #1828 (bsc#1296011, CVE-2026-150246)
+
+-------------------------------------------------------------------
 Wed Dec  9 11:11:27 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Move %service_add_post from %post pw-mgmt to %post of main package
