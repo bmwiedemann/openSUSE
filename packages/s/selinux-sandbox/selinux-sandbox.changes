@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.1
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.1
+  - Security/hardening changes:
+    - Fixes for mcstrans, sepolgen, sepolicy, setfiles, newrole, seunshare,
+      the dbus org.selinux service, restorecond, libselinux, gui, and chcat
+  - Notable bug fixes:
+    - seunshare: abort the rsync file list on a directory read error
+    - seunshare: stop forwarding signals before reaping the sandbox
+    - sandbox/seunshare: bind the -h home directory with MS_REC and clear the
+      unbindable mark in the new namespace so no mount below it is left out
+    - sandbox/seunshare: give the caller access to the runtime tmpdir with a
+      POSIX ACL entry for its UID instead of through the caller's group
+
+-------------------------------------------------------------------
 Tue Dec  8 16:27:49 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Unify toolchain packages to %autosetup

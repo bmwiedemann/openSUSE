@@ -17,7 +17,7 @@
 
 
 Name:           selinux-sandbox
-Version:        3.12
+Version:        3.12.1
 Release:        0
 Summary:        SELinux sandbox helper
 License:        GPL-2.0-or-later
