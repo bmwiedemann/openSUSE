@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec 17 13:34:59 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.6.0:
+  * Subagents nest two levels by default; automations gain a
+    workbench, in-place edits and an optional timeout (no 30s
+    cap); shell calls background after 10 minutes.
+  * generate_image: up to 16 reference images, aspect and
+    resolution; MCP server skills and LiteLLM/Kong gateways on
+    by default; Claude/GPT context caps match official providers.
+  * GPT-6.3 Astra system prompt; TUI cache-hit rates. Security:
+    custom headers stripped when credentialed media downloads
+    redirect to another origin.
+  * Many more fixes and improvements; see upstream's notes.
+- Move with @opentui/core 0.9.18 (exact Requires) and @opencode/pty
+  0.6.1; fff, bun-pty, photon, parcel pins and bun 1.4.4 unchanged.
+- Re-trace the vendor keep list (313 -> 312: psychoscript 0.20.0,
+  supports-color 10.2.2, has-flag drops out); re-extract source
+  and process-daemon (lock delta is its version line only, cargo
+  closure unchanged); ghostty-revision unchanged.
+- Licence re-derived: same set over 307 packages, SDK still
+  externalized; all seven patches apply as-is (offsets only).
+
+-------------------------------------------------------------------
 Thu Dec 10 17:16:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Fix TUI hang under tmux/screen where the prompted reply never

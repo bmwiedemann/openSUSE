@@ -267,18 +267,18 @@ Licensing
 
 The dependency tree is compiled into the executable, so its licences are part
 of the binary and the License: tag has to cover all of them.
-As of 2.4.4, across the 308 shipped packages:
+As of 2.6.0, across the 307 shipped packages:
 
-    MIT 171, Apache-2.0 52, ISC 61, BlueOak-1.0.0 8, BSD-2-Clause 8,
+    MIT 170, Apache-2.0 52, ISC 61, BlueOak-1.0.0 8, BSD-2-Clause 8,
     BSD-3-Clause 2, 0BSD 1, CC0-1.0 1, CC-BY-3.0 1, CC-BY-4.0 1,
-    plus the two @opentui/core-linux-* 0.9.12 entries declaring
+    plus the two @opentui/core-linux-* 0.9.18 entries declaring
     MIT AND LGPL-2.1-or-later (was MIT at 0.8.0; opentui 0.8.3
     decodes video in native code via FFmpeg, built from source in
     its own package). Their prebuilt .so files are deleted from
     the tree and the runtime loads the opentui package's build,
     whose own License tag carries the LGPL grant, so no copyleft
     ships here and there are no proprietary packages. The retraced
-    keep list names 313
+    keep list names 312
 entries; the tarball holds four fewer because opencode_vendor strips the
 two @opencode/pty-linux-* and the two @number0/iroh-linux-* entries after
 pruning (all four MIT, superseded by the from-source pty build and the
@@ -332,7 +332,7 @@ one of these ways:
 
   - Embedded, built here from source: the pty helper behind the shell
     tool's persistent terminals. %build compiles packages/process-daemon
-    0.6.0 (Source20, MIT) with `cargo build --release --offline --locked`
+    0.6.1 (Source20, MIT) with `cargo build --release --offline --locked`
     against its locked cargo closure (Source21, from the cargo_vendor
     service in _service) and exports the result as OPENCODE_PTY_BIN, which
     packages/cli/script/build.ts embeds as its bun file-table entry (the

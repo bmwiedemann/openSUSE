@@ -583,4 +583,14 @@ aarch64, all 5 patches still apply.</comment>
 - Move to default Node.js, keep bun-pty FFI u64 fix.</comment>
     <requestid>1405042</requestid>
   </revision>
+  <revision rev="39" vrev="1">
+    <srcmd5>f197a922075046d0f44cc3ef22f8bf95</srcmd5>
+    <version>2.6.0</version>
+    <time>1797626682</time>
+    <user>dimstar_suse</user>
+    <comment>Update opencode to 2.6.0: two-level agent nesting, automation workbench, opentui 0.9.18 and pty 0.6.1 lockstep.
+- Stage with sr#1406814 (opentui 0.9.18).
+</comment>
+    <requestid>1406831</requestid>
+  </revision>
 </revisionlist>

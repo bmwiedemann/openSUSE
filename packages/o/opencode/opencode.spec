@@ -25,7 +25,7 @@
 # The TypeScript and libopentui.so talk over a private FFI ABI with no
 # versioning of its own, so the runtime opentui package must be the
 # release this tree pins. %%prep checks that this still matches.
-%global opentui_version 0.9.13
+%global opentui_version 0.9.18
 # fff's ABI is private to its TS (exact pin, %%prep checks). opencode loads
 # %{_libdir}/bun-pty/librust_pty.so via bun:ffi from its vendored terminal.ts,
 # which declares arg widths itself, so symbol checks miss width drift: floor
@@ -33,7 +33,7 @@
 %global fff_version 0.10.5
 %global bun_pty_version 0.4.11
 %global photon_version 0.3.4
-# The tree-sitter grammars @opentui/core 0.9.13 highlights with (its
+# The tree-sitter grammars @opentui/core 0.9.18 highlights with (its
 # parsers-config.ts pins javascript 0.25.0); the modules come from the
 # tree-sitter-<lang>-wasm packages at these versions.
 %global ts_javascript_version 0.25.0
@@ -46,9 +46,9 @@
 # -queries packages (grammar names as in the upstream descriptor list; the
 # c_sharp module lives in tree-sitter-c-sharp).
 %global opencode_system_grammars python rust go cpp csharp bash c java ruby php scala html json yaml haskell css julia lua ocaml clojure swift toml nix diff elixir fsharp r make vim xml agda
-# The pty helper (@opencode/pty 0.6.0, packages/process-daemon) is built
+# The pty helper (@opencode/pty 0.6.1, packages/process-daemon) is built
 # from source in %%build instead of shipping upstream's prebuilt binaries.
-%global opencode_pty_version 0.6.0
+%global opencode_pty_version 0.6.1
 # The machine link's QUIC transport (@number0/iroh 1.2.0). Its npm packages
 # hold only prebuilt .node modules, so nothing ships: Patch5 forces the
 # no-build branch and the vendor tree's entries are stripped.
@@ -68,26 +68,26 @@
 %global node_arch arm64
 %endif
 Name:           opencode
-Version:        2.5.1
+Version:        2.6.0
 Release:        0
 Summary:        AI coding agent for the terminal
 # opencode itself is MIT. The npm dependency tree is compiled into the
 # executable, so its licences are part of the binary; see README.SUSE-maint
 # for how the expression below is derived and rechecked on a bump.
-# Legal-Review-Notice: rederived for 2.5.1 from the declared license
-# field of all 308 vendor-tarball packages.
-# - 309 store entries (one is the symlink farm, not a package); several
+# Legal-Review-Notice: rederived for 2.6.0 from the declared license
+# field of all 307 vendor-tarball packages.
+# - 308 store entries (one is the symlink farm, not a package); several
 #   names resolve at two versions, same as before.
-# - Keep list names 313 entries; stripped post-prune: the two
+# - Keep list names 312 entries; stripped post-prune: the two
 #   @opencode/pty-linux-* and two @number0/iroh-linux-* (4x MIT).
-# - SPDX set: MIT 171, Apache-2.0 52, ISC 61, BlueOak-1.0.0 8, rest as
+# - SPDX set: MIT 170, Apache-2.0 52, ISC 61, BlueOak-1.0.0 8, rest as
 #   before (BSD-2-Clause 8, BSD-3-Clause 2, 0BSD/CC0/CC-BY singles).
-# - The two @opentui/core-linux-* 0.9.13 entries declare MIT AND
+# - The two @opentui/core-linux-* 0.9.18 entries declare MIT AND
 #   LGPL-2.1-or-later (FFmpeg video support, built in its own package).
 # - Their prebuilt .so files are deleted from the tree; the runtime
 #   loads the opentui package's build, so no copyleft ships here.
 # - The pty helper is built from source in %%build: process-daemon
-#   0.6.0 (MIT) with 42 crates in its linux normal closure.
+#   0.6.1 (MIT) with 42 crates in its linux normal closure.
 # - Everything linked into the helper is MIT, Apache-2.0, ISC or
 #   BSD-2-Clause (memchr under its MIT option).
 # - Ghostty libghostty-vt (MIT) with uucode (MIT) and simdutf/highway
@@ -633,7 +633,7 @@ export HOME="$PWD/.home"
 export BUN_INSTALL_CACHE_DIR="$PWD/.bun-cache"
 mkdir -p "$HOME" "$BUN_INSTALL_CACHE_DIR"
 
-# The pty helper, built from source: process-daemon 0.6.0
+# The pty helper, built from source: process-daemon 0.6.1
 # (MIT) with its locked cargo closure, statically linking Ghostty's
 # libghostty-vt (Ghostty ab0b9da9, MIT; uucode MIT and
 # simdutf/highway Apache-2.0 compiled in). GHOSTTY_SOURCE_DIR satisfies
