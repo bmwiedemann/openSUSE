@@ -390,4 +390,12 @@
     <comment>openbabel 3.2.1 (bug-fix/security release; CVE-2025-10994 boo#1250542, CVE-2025-10996 boo#1250544). Resubmit with corrected changelog.</comment>
     <requestid>1365043</requestid>
   </revision>
+  <revision rev="46" vrev="2">
+    <srcmd5>97effdfd8affa09ce961080601c3ebe6</srcmd5>
+    <version>3.2.1</version>
+    <time>1797626793</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1407124</requestid>
+  </revision>
 </revisionlist>

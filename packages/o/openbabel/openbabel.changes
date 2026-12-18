@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:53:48 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add openbabel-tests: 17 upstream Python test scripts, fixtures;
+  testroundtrip omitted (207 MB). Run
+  /usr/libexec/openbabel-tests/run or /usr/lib/openbabel-tests/run
+
+-------------------------------------------------------------------
 Sun Jul 12 04:47:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 3.2.1:

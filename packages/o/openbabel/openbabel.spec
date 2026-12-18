@@ -35,6 +35,7 @@ Source0:        https://github.com/openbabel/openbabel/archive/%{upstream_versio
 Patch0:         openbabel-3.1.1-wx-stl-compat.patch
 # PATCH-FIX-OPENSUSE openbabel-3.2.0-drop-incompatible-fuzz-harnesses.patch boo#1269820 -- Unwire the fuzz harnesses that include the removed Apache-2.0-WITH-LLVM-exception FuzzedDataProvider.h header so the test suite still builds without it
 Patch1:         openbabel-3.2.0-drop-incompatible-fuzz-harnesses.patch
+Source1:        openbabel-tests-run
 BuildRequires:  cmake >= 3.1
 BuildRequires:  gcc-c++
 BuildRequires:  inchi-devel >= 1.04
@@ -102,6 +103,24 @@ biochemistry, or related areas.
 
 This package contains the Python bindings of Open Babel.
 
+%package tests
+Summary:        Upstream Python test scripts for Open Babel
+Requires:       openbabel = %{version}-%{release}
+Requires:       python3-openbabel = %{version}-%{release}
+Requires:       python3
+Requires:       coreutils
+Requires:       grep
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+This package ships 17 upstream Python test scripts and the fixtures they
+read. testroundtrip is omitted because it needs the 207 MB
+pdb_ligands_sdf fixture. The scripts exercise the installed command line
+tools and the Python bindings.
+
+Run them with %{_libexecdir}/openbabel-tests/run.
+
 %package devel
 Summary:        Development files for Open Babel
 Requires:       libopenbabel%{abiver} = %{version}
@@ -152,6 +171,28 @@ rm -rf test/fuzz/corpus/fuzz_convert test/fuzz/corpus/fuzz_smart \
 
 %install
 %cmake_install
+
+# Ship the relocatable part of the upstream test suite: the Python scripts
+# and the fixtures they read, laid out as the scripts expect.
+tests_dir=%{buildroot}%{_libexecdir}/openbabel-tests
+mkdir -p "$tests_dir/py" "$tests_dir/scripts/python/examples"
+install -m 0644 test/test*.py "$tests_dir/py/"
+rm -f "$tests_dir/py/testroundtrip.py"
+cp -a test/files test/inchi test/rinchi test/cdjson test/pcjson \
+      test/testgauss "$tests_dir/py/"
+rm -rf "$tests_dir/py/files/fuzz_regress" "$tests_dir/py/files/rings" \
+       "$tests_dir/py/files/stereo"
+cp -a scripts/python/examples/testpybel.py scripts/python/examples/head.sdf \
+      scripts/python/examples/hashizume.cif "$tests_dir/scripts/python/examples/"
+install -m 0755 %{SOURCE1} "$tests_dir/run"
+grep -q '@BINDIR@' "$tests_dir/run" || { echo "@BINDIR@ not in $tests_dir/run" >&2; exit 1; }
+sed -i 's|@BINDIR@|%{_bindir}|g' "$tests_dir/run"
+for t in testbabel testgauss testsym testsmartssym testfastsearch \
+         testdistgeom testunique testkekule testpdbformat testRInChI \
+         testbindings test_pybel testexample testobconv_writers \
+         testcdjsonformat testketformat testpcjsonformat; do
+    test -f "$tests_dir/py/$t.py" || { echo "missing test script $t.py" >&2; exit 1; }
+done
 
 %post -n libopenbabel%{abiver} -p /sbin/ldconfig
 %postun -n libopenbabel%{abiver} -p /sbin/ldconfig
@@ -225,5 +266,8 @@ rm -rf test/fuzz/corpus/fuzz_convert test/fuzz/corpus/fuzz_smart \
 
 %files -n python3-openbabel
 %{python3_sitearch}/openbabel
+
+%files tests
+%{_libexecdir}/openbabel-tests
 
 %changelog

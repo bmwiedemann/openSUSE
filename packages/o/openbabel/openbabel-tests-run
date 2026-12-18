@@ -1,0 +1,93 @@
+#!/bin/sh
+# Run the upstream OpenBabel Python test suite against the installed package.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir=@BINDIR@
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/openbabel-tests.XXXXXX") || {
+    echo "FAIL setup: cannot create a work directory" >&2
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+}
+trap 'cd /; rm -rf "$work"' EXIT HUP INT TERM
+
+# Locate the installed data and plugins. The libdir is not hardcoded:
+# the -tests package is noarch and the tools may be 32 or 64 bit.
+if [ -d /usr/share/openbabel ]; then
+    BABEL_DATADIR=/usr/share/openbabel
+    export BABEL_DATADIR
+fi
+for d in /usr/lib64/openbabel/* /usr/lib/openbabel/*; do
+    if [ -d "$d" ]; then
+        BABEL_LIBDIR=$d
+        export BABEL_LIBDIR
+        break
+    fi
+done
+if locale -a 2>/dev/null | grep -qix 'C\.UTF-8\|C\.utf8'; then
+    LC_ALL=C.UTF-8
+else
+    LC_ALL=C
+fi
+export LC_ALL
+
+# The upstream scripts run ../bin/<tool> relative to the working directory.
+mkdir -p "$work/bin" "$work/run" || exit 1
+for tool in obabel obrms obconversion obprop obfit obgrep obenergy \
+            obminimize obrotate obchiral; do
+    if [ -x "$bindir/$tool" ]; then
+        ln -s "$bindir/$tool" "$work/bin/$tool"
+    fi
+done
+if [ ! -x "$work/bin/obabel" ]; then
+    echo "FAIL setup: $bindir/obabel is not installed" >&2
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+fi
+
+t_pass=0
+t_fail=0
+t_skip=0
+
+run_test() {
+    t_name=$1
+    if [ ! -f "$here/py/$t_name.py" ]; then
+        echo "FAIL $t_name (test script is not shipped)"
+        t_fail=$((t_fail + 1))
+        return
+    fi
+    t_log="$work/run/$t_name.log"
+    ( cd "$work/run" && timeout 900 python3 "$here/py/$t_name.py" ) >"$t_log" 2>&1
+    t_rc=$?
+    t_sk=$(sed -n 's/.*skipped=\([0-9][0-9]*\).*/\1/p' "$t_log" | tail -n 1)
+    if [ "$t_rc" -eq 0 ] && grep -qE '^OK( .*)?[[:space:]]*$' "$t_log"; then
+        echo "PASS $t_name"
+        t_pass=$((t_pass + 1))
+        if [ -n "${t_sk:-}" ] && [ "$t_sk" -gt 0 ]; then
+            echo "skip $t_name ($t_sk subtests skipped by unittest)"
+            t_skip=$((t_skip + t_sk))
+        fi
+    else
+        echo "FAIL $t_name (exit $t_rc)"
+        sed 's/^/    /' "$t_log"
+        t_fail=$((t_fail + 1))
+    fi
+}
+
+# pybindtest_roundtrip needs test/pdb_ligands_sdf (207 MB), which this
+# package does not ship.
+echo "skip pybindtest_roundtrip (needs the 207 MB pdb_ligands_sdf fixture, not shipped)"
+t_skip=$((t_skip + 1))
+
+for t_test in \
+    testbabel testgauss testsym testsmartssym testfastsearch testdistgeom \
+    testunique testkekule testpdbformat testRInChI \
+    testbindings test_pybel testexample testobconv_writers \
+    testcdjsonformat testketformat testpcjsonformat
+do
+    run_test "$t_test"
+done
+
+echo "SUMMARY: pass=$t_pass fail=$t_fail skip=$t_skip"
+[ "$t_pass" -gt 0 ] && [ "$t_fail" -eq 0 ]
