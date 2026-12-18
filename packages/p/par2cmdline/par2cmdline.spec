@@ -26,6 +26,7 @@ Summary:        A PAR 2.0 compatible file creation, verification, and repair too
 License:        GPL-2.0-or-later
 URL:            https://github.com/Parchive/par2cmdline
 Source:         https://github.com/Parchive/par2cmdline/releases/download/v%{version}/%{name}-%{version}.tar.gz
+Source1:        par2cmdline-tests.run
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  make
@@ -52,6 +53,26 @@ Requires:       %{name} = %{version}
 Static libraries, public headers and CMake package files for developing
 applications on top of par2cmdline's par2 library.
 
+%package tests
+Summary:        Upstream integration testsuite for par2cmdline
+License:        GPL-2.0-or-later
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       /bin/sh
+Requires:       coreutils
+Requires:       diffutils
+Requires:       gawk
+Requires:       grep
+Requires:       gzip
+Requires:       sed
+Requires:       tar
+Requires:       which
+
+%description tests
+The upstream par2cmdline integration testsuite, run against the installed
+par2 binary. Run /usr/libexec/par2cmdline-tests/run to test the installed
+package. The runner prints a pass/fail/skip summary.
+
 %prep
 %autosetup -p1
 
@@ -60,6 +81,25 @@ applications on top of par2cmdline's par2 library.
 %cmake_build
 
 %install
+install -d %{buildroot}%{_libexecdir}/%{name}-tests
+install -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/%{name}-tests/run
+cp -a tests %{buildroot}%{_libexecdir}/%{name}-tests/
+rm -rf %{buildroot}%{_libexecdir}/%{name}-tests/tests/testcollision \
+    %{buildroot}%{_libexecdir}/%{name}-tests/tests/CMakeLists.txt \
+    %{buildroot}%{_libexecdir}/%{name}-tests/tests/unit_test_runner \
+    %{buildroot}%{_libexecdir}/%{name}-tests/tests/consumer.cpp \
+    %{buildroot}%{_libexecdir}/%{name}-tests/tests/consumer_build \
+    %{buildroot}%{_libexecdir}/%{name}-tests/tests/consumer_build.ps1 \
+    %{buildroot}%{_libexecdir}/%{name}-tests/tests/testfuncs.ps1 \
+    %{buildroot}%{_libexecdir}/%{name}-tests/tests/generate-block-count-wrap-fixture.py \
+    %{buildroot}%{_libexecdir}/%{name}-tests/tests/generate-codepage-name-fixture.py \
+    %{buildroot}%{_libexecdir}/%{name}-tests/tests/generate-hash-mismatch-fixture.py \
+    %{buildroot}%{_libexecdir}/%{name}-tests/tests/generate-unicode-name-fixture.py \
+    %{buildroot}%{_libexecdir}/%{name}-tests/tests/testMem
+rm -f %{buildroot}%{_libexecdir}/%{name}-tests/tests/*.ps1
+runner=%{buildroot}%{_libexecdir}/%{name}-tests/run
+grep -q '^PAR2_BIN="@BINDIR@/par2"$' "$runner" || { echo "PAR2_BIN placeholder not found in $runner" >&2; exit 1; }
+sed -i 's|^PAR2_BIN="@BINDIR@/par2"$|PAR2_BIN="%{_bindir}/par2"|' "$runner"
 %cmake_install
 
 %check
@@ -82,5 +122,9 @@ applications on top of par2cmdline's par2 library.
 %{_libdir}/libpar2.a
 %{_libdir}/libpar2cli.a
 %{_libdir}/cmake/par2/
+
+%files tests
+%license COPYING
+%{_libexecdir}/%{name}-tests/
 
 %changelog

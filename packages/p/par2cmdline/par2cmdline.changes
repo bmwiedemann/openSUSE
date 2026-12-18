@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 18:14:26 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the par2cmdline-tests subpackage with the upstream
+  integration testsuite. Run /usr/libexec/par2cmdline-tests/run
+  to test the installed par2 binary.
+
+-------------------------------------------------------------------
 Wed Nov 25 09:40:09 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.0.0:
