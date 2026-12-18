@@ -26,4 +26,12 @@
   + Updated translations (forwarded request 1370986 from rrahl0)</comment>
     <requestid>1370987</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>1b460bdc2de92bb33df6bdfaf363c3ce</srcmd5>
+    <version>8.0.2</version>
+    <time>1797626795</time>
+    <user>dimstar_suse</user>
+    <comment>Fix build with libical 4.x (forwarded request 1407034 from dimstar)</comment>
+    <requestid>1407130</requestid>
+  </revision>
 </revisionlist>

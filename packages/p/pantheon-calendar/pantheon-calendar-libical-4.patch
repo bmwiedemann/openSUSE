@@ -1,0 +1,127 @@
+From 6a156b7e3277846035841b71a92f26d2f3ef546f Mon Sep 17 00:00:00 2001
+From: Ryo Nakano <ryonakaknock3@gmail.com>
+Date: Tue, 15 Sep 2026 21:50:23 +0900
+Subject: [PATCH] Add support for ICal >= 4.0.0
+
+---
+ .../Services/Calendar/Util/ICalComponent.vala |  4 +++
+ meson.build                                   |  8 +++++
+ src/EventEdition/RepeatPanel.vala             | 29 +++++++++++++++++++
+ 3 files changed, 41 insertions(+)
+
+diff --git a/core/Services/Calendar/Util/ICalComponent.vala b/core/Services/Calendar/Util/ICalComponent.vala
+index 8d10dd085..84767a6a0 100644
+--- a/core/Services/Calendar/Util/ICalComponent.vala
++++ b/core/Services/Calendar/Util/ICalComponent.vala
+@@ -34,7 +34,11 @@ namespace Calendar.Util {
+         if (dt_end.is_null_time ()) {
+             if (!component.get_duration ().is_null_duration ()) {
+                 // Given duration
++#if HAS_I_CAL_4_0_0
++                dt_end = ICal.Duration.extend (dt_start, component.get_duration ());
++#else
+                 dt_end = dt_start.add (component.get_duration ());
++#endif /* HAS_I_CAL_4_0_0 */
+             } else if (dt_start.is_date ()) {
+                 // Implicit duration for DATE-type: 1 day
+                 dt_end = dt_start.clone ();
+diff --git a/meson.build b/meson.build
+index 2c5c0ef5b..57f0b8158 100644
+--- a/meson.build
++++ b/meson.build
+@@ -49,6 +49,14 @@ libportal_dep = [ dependency('libportal'), dependency('libportal-gtk3') ]
+
+ add_project_arguments('-DLIBICAL_GLIB_UNSTABLE_API=1', language: 'c')
+
++vala_flags = []
++
++if libical_dep.version().version_compare('>=4.0.0')
++    vala_flags += ['--define', 'HAS_I_CAL_4_0_0']
++endif
++
++add_project_arguments(vala_flags, language: 'vala')
++
+ m_dep = meson.get_compiler('c').find_library('m', required : false)
+
+ gresource_calendar = gnome.compile_resources(
+diff --git a/src/EventEdition/RepeatPanel.vala b/src/EventEdition/RepeatPanel.vala
+index be88fb06a..873da5401 100644
+--- a/src/EventEdition/RepeatPanel.vala
++++ b/src/EventEdition/RepeatPanel.vala
+@@ -284,12 +284,17 @@ public class Maya.View.EventEdition.RepeatPanel : Gtk.Bin {
+
+     private void load_weekly_recurrence (ICal.Recurrence rrule) {
+         repeat_combobox.active = 1;
++#if HAS_I_CAL_4_0_0
++        var by_day = rrule.get_by_array (ICal.RecurrenceByRule.BY_DAY);
++        for (uint i = 0; i < by_day.length; i++) {
++#else
+         var by_day = rrule.get_by_day_array ();
+         for (
+             uint i = 0;
+             i < by_day.length && (by_day.index (i) != ICal.RecurrenceArrayMaxValues.RECURRENCE_ARRAY_MAX);
+             i++
+         ) {
++#endif /* HAS_I_CAL_4_0_0 */
+             switch (ICal.Recurrence.day_day_of_week (by_day.index (i))) {
+                 case ICal.RecurrenceWeekday.SUNDAY_WEEKDAY:
+                     sun_button.active = true;
+@@ -321,6 +326,17 @@ public class Maya.View.EventEdition.RepeatPanel : Gtk.Bin {
+
+     private void load_monthly_recurrence (ICal.Recurrence rrule) {
+         repeat_combobox.active = 2;
++#if HAS_I_CAL_4_0_0
++        if (rrule.get_by (ICal.RecurrenceByRule.BY_MONTH_DAY, 0) > 0) {
++            same_radiobutton.active = true;
++        } else {
++            var by_day = rrule.get_by (ICal.RecurrenceByRule.BY_DAY, 0);
++            if (by_day > 0) {
++                set_every_day (by_day);
++                every_radiobutton.active = true;
++            }
++        }
++#else
+         if (rrule.get_by_month_day (0) != ICal.RecurrenceArrayMaxValues.RECURRENCE_ARRAY_MAX) {
+             same_radiobutton.active = true;
+         } else {
+@@ -330,6 +346,7 @@ public class Maya.View.EventEdition.RepeatPanel : Gtk.Bin {
+                 every_radiobutton.active = true;
+             }
+         }
++#endif /* HAS_I_CAL_4_0_0 */
+     }
+
+     private void load () {
+@@ -685,7 +702,11 @@ public class Maya.View.EventEdition.RepeatPanel : Gtk.Bin {
+                     array.append_val (day);
+                 }
+
++#if HAS_I_CAL_4_0_0
++                rrule.set_by_array (ICal.RecurrenceByRule.BY_DAY, array);
++#else
+                 rrule.set_by_day_array (array);
++#endif /* HAS_I_CAL_4_0_0 */
+                 break;
+             case 2:
+                 rrule.set_freq (ICal.RecurrenceFrequency.MONTHLY_RECURRENCE);
+@@ -718,12 +739,20 @@ public class Maya.View.EventEdition.RepeatPanel : Gtk.Bin {
+
+                     short day = encode_day (weekday, (int) Math.ceil ((double)parent_dialog.date_time.get_day_of_month () / (double)7));
+                     array.append_val (day);
++#if HAS_I_CAL_4_0_0
++                    rrule.set_by_array (ICal.RecurrenceByRule.BY_DAY, array);
++#else
+                     rrule.set_by_day_array (array);
++#endif /* HAS_I_CAL_4_0_0 */
+                 } else {
+                     var array = new GLib.Array<short>.sized (false, false, sizeof (short), 1);
+                     var day_of_month = (short)parent_dialog.date_time.get_day_of_month ();
+                     array.append_val (day_of_month);
++#if HAS_I_CAL_4_0_0
++                    rrule.set_by_array (ICal.RecurrenceByRule.BY_MONTH_DAY, array);
++#else
+                     rrule.set_by_month_day_array (array);
++#endif /* HAS_I_CAL_4_0_0 */
+                 }
+                 break;
+             case 3:

@@ -25,6 +25,8 @@ Summary:        Maya Calendar for the Pantheon Desktop
 License:        GPL-3.0-or-later
 URL:            https://github.com/elementary/calendar
 Source:         %{url}/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM pantheon-calendar-libical-4.patch -- https://github.com/elementary/calendar/pull/961
+Patch0:         pantheon-calendar-libical-4.patch
 BuildRequires:  cmake
 BuildRequires:  fdupes
 BuildRequires:  hicolor-icon-theme
@@ -84,7 +86,7 @@ applications
 %lang_package
 
 %prep
-%autosetup -n calendar-%{version}
+%autosetup -n calendar-%{version} -p1
 
 %build
 %meson
