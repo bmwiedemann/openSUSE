@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Thu Dec 17 11:49:52 UTC 2026 - Hendrik Vogelsang <hvogel@suse.com>
+
+- Update to version 2.2.26
+  - [GHSA-r243-pfwh-7rpx](https://github.com/advisories/GHSA-r243-pfwh-7rpx)
+    Multipart boundary was extracted by substring match rather than parameter
+    parsing, allowing parser differentials and WAF bypass.
+  - [GHSA-mhj6-xc86-54m8](https://github.com/advisories/GHSA-mhj6-xc86-54m8)
+    `Rack::Directory` listed directories outside the root when `..` followed a
+    symbolic link.
+  - [GHSA-frgv-948x-h96g](https://github.com/advisories/GHSA-frgv-948x-h96g)
+    `Rack::Multipart::Parser` accepted raw CR and LF characters inside quoted
+    multipart header values, preserving them in parsed parameter names.
+  - [GHSA-f7cc-57h7-qrcg](https://github.com/advisories/GHSA-f7cc-57h7-qrcg)
+    `Rack::QueryParser` allowed denial of service via memory amplification.
+
+-------------------------------------------------------------------
 Mon Nov 23 15:28:32 UTC 2026 - Dario Leidi <dleidi@suse.com>
 
 - Update to version 2.2.25
