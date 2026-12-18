@@ -282,4 +282,34 @@
 - Update generated using pbuild-ai</comment>
     <requestid>1405713</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>d83b7e7f659c0adf83aa773f83e06870</srcmd5>
+    <version>0.43.0</version>
+    <time>1797626698</time>
+    <user>dimstar_suse</user>
+    <comment>- Updated to version 0.43.0
+  * Adds YuE2 music generation and gufo serve music.
+  * Runs DeepSeek V4.1 Flash 1214 release with UD-Q2_K_XL quant;
+    streamed experts decode about 20% faster, UD-Q2_K_XL about 4%
+    faster.
+  * Runs Qwen3.8-Flash-Next with TP=2 across two hosts over RDMA,
+    25% to 34% faster decode than a single host.
+  * Adds request-scoped text LoRA adapters, run-time steering
+    vectors for text models and text adapters up to rank 512.
+  * Streams Gemma 4, Inkling 2, Qwen XML and Hermes tool calls via
+    registered dialects.
+  * Adds ASR timed speaker-attributed results and uploads at the
+    provider's input sample rate.
+  * Adds mask-based inpainting to qwen-image edits and img2img.
+  * Limits how long the disk cache keeps a checkpoint.
+  * Exports per-slot throughput counters on /metrics and defaults
+    serve to 128 MiB request bodies.
+  * Fixes Gemma 4 tool-call turns on Loom packages stopping at the
+    call instead of running to the token limit.
+  * Fixes DeepSeek V4.1 rejecting text that spells the image
+    placeholder.
+  * Release notes: https://github.com/gufo-org/gufo/releases/tag/v0.43.0
+- Update generated using pbuild-ai</comment>
+    <requestid>1406847</requestid>
+  </revision>
 </revisionlist>
