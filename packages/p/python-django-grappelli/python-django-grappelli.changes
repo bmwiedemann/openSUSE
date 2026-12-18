@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:33:34 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- update to 5.0.2:
+  * Security: any staff user could read objects of any installed
+    model and extract secret values such as password hashes
+    through the related, m2m and autocomplete lookups; those now
+    require the model to be registered with an admin site and the
+    view permission (GHSA-3647-fpv3-v4gj)
+  * Fixed: the "N total" paginator link on a filtered or searched
+    changelist leads back to the unfiltered list (#1087, #1090)
+  * Fixed: related/m2m lookups showed "?" for limit_choices_to
+    values containing spaces; server error on a malformed
+    query_string and on unknown autocomplete models
+- update to 5.0.1:
+  * Added: dark theme following Django admin's dark-mode toggle
+  * Changed: skin colours are CSS custom properties (--grp-*), so
+    Sass colour functions on $grp-* variables after the import no
+    longer work
+  * Fixed: pagination buttons and current-page highlight (#1080)
+- Require Django 4.2 or newer, the oldest release whose admin
+  templates the shipped skin relies on
+
+-------------------------------------------------------------------
 Sun May  3 18:33:48 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 5.0.0:

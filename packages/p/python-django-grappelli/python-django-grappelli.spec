@@ -18,13 +18,13 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-django-grappelli
-Version:        5.0.0
+Version:        5.0.2
 Release:        0
 Summary:        A skin for the Django Admin-Interface
 License:        BSD-2-Clause AND LGPL-2.1-or-later
 URL:            https://github.com/sehmaschine/django-grappelli
 Source:         https://github.com/sehmaschine/django-grappelli/archive/%{version}.tar.gz#/django-grappelli-%{version}.tar.gz
-BuildRequires:  %{python_module Django >= 2.2}
+BuildRequires:  %{python_module Django >= 4.2}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest >= 5.0}
 BuildRequires:  %{python_module pytest-django >= 3.6}
@@ -32,7 +32,7 @@ BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       python-Django >= 2.2
+Requires:       python-Django >= 4.2
 BuildArch:      noarch
 %python_subpackages
 
