@@ -321,6 +321,7 @@ unsorted:
   - SDL3-tests 
   - SDL3_image-devel 
   - SDL3_mixer-devel 
+  - SDL3_mixer-tests 
   - SDL3_net-devel 
   - SDL3_sound-devel 
   - SDL3_ttf-devel 
@@ -333,6 +334,7 @@ unsorted:
   - SQLiteCpp-devel 
   - SVT-AV1 
   - SVT-AV1-devel 
+  - SVT-AV1-tests 
   - SampleICC 
   - SecLists 
   - ServiceReport 
@@ -2183,6 +2185,7 @@ unsorted:
   - cfitsio-devel-doc 
   - cfityk 
   - cflow 
+  - cflow-tests 
   - cg3 
   - cg3-devel 
   - cgal-demo-examples-devel 
@@ -5292,6 +5295,7 @@ unsorted:
   - gflags-devel 
   - gflags-devel-static 
   - gfs2-utils 
+  - gfs2-utils-tests 
   - gfxboot 
   - gfxboot-branding-KDE 
   - gfxboot-branding-SLED 
@@ -12835,6 +12839,7 @@ unsorted:
   - libdnf5-plugin-actions 
   - libdnf5-plugin-expired-pgp-keys 
   - libdnf5-plugin-local 
+  - libdnf5-plugin-systemd-inhibit 
   - libdnnl3 
   - libdns_sd 
   - libdns_sd-32bit 
@@ -19990,6 +19995,7 @@ unsorted:
   - nilfs-utils 
   - nilfs-utils-devel 
   - nim 
+  - nimbra 
   - nimbus-icon-theme 
   - nini 
   - ninja 
@@ -20803,6 +20809,13 @@ unsorted:
   - openmpi5-libs 
   - openmpi5-macros-devel 
   - openmpi5-testsuite 
+  - openmpi6 
+  - openmpi6-config 
+  - openmpi6-devel 
+  - openmpi6-docs 
+  - openmpi6-libs 
+  - openmpi6-macros-devel 
+  - openmpi6-testsuite 
   - openmpt123 
   - openmw 
   - opennlp 
@@ -34572,7 +34585,7 @@ unsorted:
   - sd-zsh-completion 
   - sdbootutil-enroll 
   - sdbootutil-jeos-firstboot-enroll 
-  - sdbootutil-kernel-install 
+  - sdbootutil-jeos-firstboot-uki 
   - sdbus-cpp-devel 
   - sdbus-cpp-devel-doc 
   - sdbus-cpp-xml2cpp 
