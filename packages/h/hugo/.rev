@@ -2343,4 +2343,22 @@
   * releaser: Prepare repository for 0.173.0-DEV (forwarded request 1405971 from jfkw)</comment>
     <requestid>1405973</requestid>
   </revision>
+  <revision rev="126" vrev="1">
+    <srcmd5>a2db9e71b835cf468c6c9890a4c57ea4</srcmd5>
+    <version>0.172.4</version>
+    <time>1797626779</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.172.4:
+  * releaser: Bump versions for release of 0.172.4
+  * hugolib: Include baseURL path in Page.Aliases
+  * commands: Fix server deadlock on config change during full rebuild
+  * commands: Rebuild on config events with Write|Chmod
+  * all: Update links to documentation
+  * search: Hash each index file once
+  * search: Use full 64-bit xxhash for chunk file names and diffing
+  * config: Fix multihost detection with disabled languages
+  * deps: Upgrade github.com/bep/godartsass/v2 v2.5.0 =&gt; v2.6.0
+  * releaser: Prepare repository for 0.173.0-DEV (forwarded request 1407100 from darix)</comment>
+    <requestid>1407102</requestid>
+  </revision>
 </revisionlist>

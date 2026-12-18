@@ -17,7 +17,7 @@
 
 
 Name:           hugo
-Version:        0.172.3
+Version:        0.172.4
 Release:        0
 Summary:        Static website generator written in Go
 License:        Apache-2.0 AND MPL-2.0
