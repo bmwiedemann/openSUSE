@@ -230,4 +230,15 @@
     before the others were done using pciaccess.</comment>
     <requestid>1338989</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>e9da42d0ea9017518d316f73d70eea39</srcmd5>
+    <version>0.19.1</version>
+    <time>1797626621</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.19.1
+  * Fix compilation for GNU Hurd
+  * common_vgaarb: guard against a NULL pci_sys in VGA arbiter calls
+- refreshed u_libpciaccess-vgaarb-add-function-to-get-default-vga-device-and-it.patch</comment>
+    <requestid>1406656</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 17 02:30:59 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- Update to version 0.19.1
+  * Fix compilation for GNU Hurd
+  * common_vgaarb: guard against a NULL pci_sys in VGA arbiter calls
+- refreshed u_libpciaccess-vgaarb-add-function-to-get-default-vga-device-and-it.patch
+
+-------------------------------------------------------------------
 Sat Mar 14 18:48:04 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
 
 - Update to version 0.19
