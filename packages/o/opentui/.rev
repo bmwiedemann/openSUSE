@@ -126,4 +126,14 @@ opentui = 0.5.14 exactly.</comment>
 - Stage with the opencode 2.5.1 update (pins @opentui/* 0.9.13).</comment>
     <requestid>1404643</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>a212713992ebfb1974f0563436676a90</srcmd5>
+    <version>0.9.18</version>
+    <time>1797626679</time>
+    <user>dimstar_suse</user>
+    <comment>Update opentui to 0.9.18: OSC 7577 resume, ScrollBox natural-height layout, clipboard fixes.
+- Stage with the opencode 2.6.0 update, which pins @opentui/* 0.9.18.
+</comment>
+    <requestid>1406814</requestid>
+  </revision>
 </revisionlist>

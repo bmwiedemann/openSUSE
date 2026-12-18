@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec 17 12:40:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.18, covering 0.9.14, 0.9.15, 0.9.16,
+  0.9.17 and 0.9.18:
+  * Program resume over OSC 7577 (setProgramResume/
+    clearProgramResume, setProgramResumeToken).
+  * ScrollBox measures content at natural height;
+    percent heights resolve against content, not viewport.
+  * Focus reports always on; WSL clipboard writes use
+    OSC 52 not X11; X11 clipboard needs no libxcb.
+  * Renderer sizes from stdin when stdout is piped,
+    split-footer stdout uses the default foreground,
+    word wrap keeps closing punctuation; Input submit
+    bindings and empty Select index fixed.
+  * Video freeze/onEnd/late-close fixes; xterm.js
+    images via protocol "auto".
+  * Solid TextareaProps drops onKeyPress (never fired);
+    use onKeyDown.
+  * Many more fixes; see upstream's release notes.
+- FFmpeg 9.0.2, zlib 1.4, Zig 0.17.1, grammar pins
+  unchanged; all four patches apply as-is.
+
+-------------------------------------------------------------------
 Wed Dec  9 05:12:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.13 (moves in lockstep with opencode 2.5.0,
