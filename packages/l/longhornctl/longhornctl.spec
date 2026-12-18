@@ -17,8 +17,8 @@
 
 
 Name:           longhornctl
-%global commit_hash 93bf24aeb81960d5eebd553a2ef6c990d22e3ddf
-Version:        1.13.0
+%global commit_hash ee2806ee0b2f8be6a4c92fd29c8494a71129ce13
+Version:        1.13.1
 Release:        0
 Summary:        CLI for the Longhorn cloud native distributed block storage
 License:        Apache-2.0

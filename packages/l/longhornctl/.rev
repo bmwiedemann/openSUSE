@@ -113,4 +113,13 @@
   * chore(dockerfile): update BCI base image</comment>
     <requestid>1398677</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>180dbcc936515fbfc27da17b38cb3ac5</srcmd5>
+    <version>1.13.1</version>
+    <time>1797626766</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 1.13.1:
+  * dependency bumps</comment>
+    <requestid>1407072</requestid>
+  </revision>
 </revisionlist>
