@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Tue Dec 15 21:20:47 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update git-annex to version 10.20261215.
+  git-annex (10.20261215) upstream; urgency=medium
+
+    * httpalso: Fix checking if keys are present in remotes that use
+      different hash directory layouts. (Fixes reversion in 10.20260316)
+    * p2phttp: An index can be enabled to improve performance
+      when scaling to serve large numbers of repositories.
+      Added options: --indexlocation, --addindex, --removeindex, and --listindex
+    * p2phttp: Follow symlinks in --directory.
+    * p2phttp: Allow --activerepositories to be set to a smaller value
+      than --jobs.
+    * p2phttp: Improved active repositories management.
+    * Remove stale documentation about annex-content hook, which was removed
+      in version 8.20211011.
+
+   -- Joey Hess <id@joeyh.name>  Mon, 14 Dec 2026 17:26:57 -0400
+
+-------------------------------------------------------------------
 Tue Dec  8 20:37:20 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update git-annex to version 10.20261208.
