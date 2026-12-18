@@ -31,4 +31,12 @@
     <comment>Switch sdrangel to a Qt6-only build (boo#1273167)</comment>
     <requestid>1406547</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>187a2a09cbb9275fc92202d79a0ccfba</srcmd5>
+    <version>8.3.0</version>
+    <time>1797626759</time>
+    <user>dimstar_suse</user>
+    <comment>Update sdrangel to 8.3.0: radio paging demodulator/modulator plus message center, SDRplay and RTL-SDR fixes.</comment>
+    <requestid>1407036</requestid>
+  </revision>
 </revisionlist>

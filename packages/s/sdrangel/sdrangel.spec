@@ -25,13 +25,13 @@
 %endif
 %bcond_without freedv
 Name:           sdrangel
-Version:        8.2.0
+Version:        8.3.0
 Release:        0
 Summary:        SDR/Analyzer frontend for Airspy, BladeRF, HackRF, RTL-SDR and FunCube
 License:        GPL-3.0-or-later
 URL:            https://github.com/f4exb/sdrangel
 # Repacked tarball minus the four rebuilt ThirdParty wasm (all built from
-# source in %%build; pristine at https://github.com/f4exb/sdrangel/archive/v8.2.0.tar.gz)
+# source in %%build; pristine at https://github.com/f4exb/sdrangel/archive/v8.3.0.tar.gz)
 Source:         %{name}-%{version}.tar.gz
 Source1:        https://github.com/CesiumGS/cesium-wasm-utils/archive/96a2fbae7ab1d117dd533fe558f0e061bed6762b.tar.gz#/cesium-wasm-utils-96a2fba.tar.gz
 Source2:        wasm-splats-vendor.tar.xz
@@ -75,7 +75,6 @@ BuildRequires:  binaryen
 BuildRequires:  cargo1.98
 BuildRequires:  cmake
 BuildRequires:  doxygen
-BuildRequires:  dsdcc-devel >= 1.9.3
 BuildRequires:  emscripten
 BuildRequires:  gcc-c++
 BuildRequires:  hicolor-icon-theme

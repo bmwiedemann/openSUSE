@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:54:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 8.3.0
+  New radio paging support with three plugins:
+  * Radio Paging demodulator (POCSAG, FLEX and GSC
+    simultaneously, codepages, UDP/CSV output, WebAPI).
+  * Radio Paging modulator for the same protocols,
+    including FLEX network mode.
+  * Message Center feature: searchable message log
+    with routing rules.
+  Other changes: SDRplayV3 API errors, serial-number
+  device open and RF overload flag; RTL-SDR recover-
+  and-reopen after USB errors; audio FIFO and
+  microphone rates; saturating samples in AM, VOR,
+  ILS and WFM demods; FreeDV/M17 fixes; timer-paced
+  FileOutput/TestSource; new MCP tools and release
+  update checks; FreqScanner, DSD, BFM, ADS-B fixes.
+- Repack the tarball minus the four ThirdParty wasm
+  blobs rebuilt from source in %build (byte-identical
+  to 8.2.0's), and drop the dsdcc-devel BuildRequires:
+  8.3.0 removes DSDcc, so nothing uses libdsdcc.
+
+-------------------------------------------------------------------
 Tue Dec 15 12:38:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Switch to Qt6 (drop the Qt5 build entirely):
