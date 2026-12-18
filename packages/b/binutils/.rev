@@ -2569,4 +2569,13 @@ that users may affect.</comment>
 - Add %license to %files.</comment>
     <requestid>1395481</requestid>
   </revision>
+  <revision rev="189" vrev="4">
+    <srcmd5>7744e30da2325ac39a866eaeb503ce8f</srcmd5>
+    <version>2.47</version>
+    <time>1797626610</time>
+    <user>dimstar_suse</user>
+    <comment>- Add binutils-fix-pr34970-1.diff and binutils-fix-pr34970-2.diff to
+  fix bsc#1294853 aka PR34970.</comment>
+    <requestid>1406488</requestid>
+  </revision>
 </revisionlist>

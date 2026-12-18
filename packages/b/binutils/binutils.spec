@@ -161,6 +161,8 @@ Patch70:        binutils-fix-cve19582.diff
 Patch71:        binutils-fix-cve19548.diff
 Patch72:        binutils-fix-pr34450.diff
 Patch73:        binutils-fix-pr34449.diff
+Patch74:        binutils-fix-pr34970-1.diff
+Patch75:        binutils-fix-pr34970-2.diff
 Patch90:        cross-avr-nesc-as.patch
 Patch92:        cross-avr-omit_section_dynsym.patch
 Patch93:        cross-avr-size.patch
@@ -331,6 +333,8 @@ cp ld/ldgram.y ld/ldgram.y.orig
 %patch -P 71 -p1
 %patch -P 72 -p1
 %patch -P 73 -p1
+%patch -P 74 -p1
+%patch -P 75 -p1
 %if "%{TARGET}" == "avr"
 cp gas/config/tc-avr.h gas/config/tc-avr-nesc.h
 %patch -P 90

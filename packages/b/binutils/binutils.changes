@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 15 18:56:12 UTC 2026 - Martin Jambor <mjambor@suse.com>
+
+- Add binutils-fix-pr34970-1.diff and binutils-fix-pr34970-2.diff to
+  fix bsc#1294853 aka PR34970.
+
+-------------------------------------------------------------------
 Thu Nov  5 15:33:47 UTC 2026 - Michael Matz <matz@suse.com>
 
 - Add %license to %files.
