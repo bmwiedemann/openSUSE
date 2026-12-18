@@ -24,16 +24,15 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-semver
-Version:        3.0.4
+Version:        3.2.1
 Release:        0
 Summary:        Python helper for Semantic Versioning
 License:        BSD-3-Clause
-Group:          Development/Languages/Python
 URL:            https://github.com/python-semver/python-semver
 Source:         https://github.com/python-semver/python-semver/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
-BuildRequires:  %{python_module base >= 3.7}
+BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module setuptools}
+BuildRequires:  %{python_module setuptools >= 77.0.3}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros

@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 16 09:13:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 3.2.1
+  (covering 3.1.0, 3.1.1, 3.1.2, 3.1.3 and 3.2.0):
+  * CVE-2026-140095: super-quadratic ReDoS in _LAST_NUMBER via
+    attacker-controlled version strings (GHSA-3qgw-g8j9-rcg4);
+    fixed in 3.1.3 by linear digit-run matching and a MAX_LENGTH
+    limit, raised to 255 in 3.2.0 (bsc#1292569)
+- Upstream changes:
+  * Raising an existing prerelease always yields a newer version;
+    new bump_when_empty option bumps patch if none is present.
+  * bump_build on digitless build metadata now appends .0
+    (1.2.3+alpha becomes 1.2.3+alpha.0).
+  * next_version fixes for build-only versions and prerelease
+    token changes; prerelease/build token arguments are validated.
+  * Version comparisons no longer raise internal errors on
+    malformed dict/tuple/list operands; hash/equality contract fix.
+    Comparing Version against str/bytes/tuple/list is deprecated
+    (DeprecationWarning, removal planned in semver 4).
+  * Minimum Python version is now 3.10 (EOL 3.7-3.9 dropped).
+  * Reject negative fractional version parts and non-ASCII digits
+    / trailing newlines in version parsing.
+
+-------------------------------------------------------------------
 Tue Jun  2 10:02:52 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - node-semver 0.9.0 doesn’t clobber `semver` namespace any more.
