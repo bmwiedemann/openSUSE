@@ -24,6 +24,8 @@ License:        GPL-3.0-or-later
 Group:          Productivity/Office/Organizers
 URL:            https://wiki.gnome.org/Design/Apps/Calendar
 Source0:        %{name}-%{version}.tar.xz
+# PATCH-FIX-UPSTREAM Support-libical-4.0.0.patch -- https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/763
+Patch0:         Support-libical-4.0.0.patch
 
 BuildRequires:  blueprint-compiler
 BuildRequires:  fdupes

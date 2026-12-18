@@ -513,4 +513,14 @@
     <comment>Push GNOME 51.1</comment>
     <requestid>1385411</requestid>
   </revision>
+  <revision rev="61" vrev="2">
+    <srcmd5>40032f297768fc2d463ebcc5361eb3e4</srcmd5>
+    <version>51.0</version>
+    <time>1797626776</time>
+    <user>dimstar_suse</user>
+    <comment>- Add Support-libical-4.0.0.patch: Fix build with libical 4.0.0
+  (glib_autoptr_clear_ICalTime redefinition, recurrence API
+  changes, and test expectation for unfolded DTEND line).</comment>
+    <requestid>1407092</requestid>
+  </revision>
 </revisionlist>
