@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Fri Dec 18 10:48:34 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797590900.20fbbc9:
+  * docs: share the podman runtime dir with the image store
+  * docs: share podman runroot with the image store
+
+-------------------------------------------------------------------
+Wed Dec 16 23:46:31 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797456507.b6594da:
+  * fix(videoencoder): do not swallow errors from the final frame
+  * feat(videoencoder): support resolutions that are not a multiple of 16
+
+-------------------------------------------------------------------
 Wed Dec 16 14:05:20 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1797429911.e9a5107:
