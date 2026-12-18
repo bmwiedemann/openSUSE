@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Tue Dec 15 15:07:52 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 20261215:
+  * Allow kadmind and krb5kdc read krb5_conf_t symlinks
+  * Map munin path as equivalency (bsc#1282856)
+  * Allow virtqemud read xdm pid socket files
+  * Dontaudit search of /run/samba for power-profiles-daemon (bsc#1293702)
+  * dontaudit access to /etc/passwd for power-profiles-daemon (bsc#1237534)
+  * Allow kl2tpd read cgroup files
+  * Allow sudodomain rw access to kmscon devpts chr files
+  * Allow login programs to use wtmpdbd varlink socket (bsc#1294422)
+  * Allow kadmind and krb5kdc read krb5_conf_t dirs and symlinks
+  * Update kerberos interfaces with readink krb5_conf_t lnk_files
+  * Label /var/lib/tang with tangd_var_lib_t
+  * Update kerberos_read_config to allow read lnk_files
+  * Label /usr/share/caddy with httpd_sys_content_t
+
+-------------------------------------------------------------------
 Fri Dec 11 13:26:51 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 20261211:

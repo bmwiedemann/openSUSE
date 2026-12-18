@@ -2636,4 +2636,12 @@ Needs to go together with libsemanage change</comment>
     <comment>1</comment>
     <requestid>1405226</requestid>
   </revision>
+  <revision rev="189" vrev="1">
+    <srcmd5>2b826f6c03735c6bef8d05875ed4c9c8</srcmd5>
+    <version>20261215</version>
+    <time>1797626595</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1406232</requestid>
+  </revision>
 </revisionlist>
