@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Thu Dec 17 15:04:42 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Add bug references for the following CVE fixes already
+  in 4.3.0:
+  * CVE-2026-116375: TLS 1.3 second ClientHello after HRR
+    could change SNI and bypass client-auth (boo#1293970)
+  * CVE-2026-115488: potential memory disclosure during
+    TLS 1.2 renegotiation on buffer resize (boo#1294010)
+  * CVE-2026-115491: memory leak on TLS 1.3 session ticket
+    without compatible PSK mode (DoS) (boo#1294011)
+  * CVE-2026-116462: CRL name matching did not fully
+    normalize names (boo#1294435)
+
+-------------------------------------------------------------------
 Mon Nov 16 20:34:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 4.3.0:

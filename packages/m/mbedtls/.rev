@@ -634,4 +634,13 @@ and may require coordinated staging.</comment>
 - Rebuilds: ImHex, dolphin-emu, lighttpd, nemo-extensions, sfml3, simple-obfs, slade</comment>
     <requestid>1398008</requestid>
   </revision>
+  <revision rev="55" vrev="2">
+    <srcmd5>0802b47844377b5236e0ee89d34ae975</srcmd5>
+    <version>4.3.0</version>
+    <time>1797626692</time>
+    <user>dimstar_suse</user>
+    <comment>Add boo# references for 4.3.0 CVE fixes (boo#1293970, boo#1294010, boo#1294011, boo#1294435).
+- .changes-only; CVEs already fixed in 4.3.0.</comment>
+    <requestid>1406841</requestid>
+  </revision>
 </revisionlist>
