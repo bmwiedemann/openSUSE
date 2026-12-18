@@ -47,4 +47,14 @@
     <comment>Update anomaly-hex to 3.8.1: Agent setup sheet refresh, Windows updater relaunch fix</comment>
     <requestid>1405634</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>43df72100f64b8f59ee5002e28902048</srcmd5>
+    <version>3.9.0</version>
+    <time>1797626748</time>
+    <user>dimstar_suse</user>
+    <comment>Update anomaly-hex to 3.9.0: settings search, Auto dictation cleanup, local API processing
+- Drops anomaly-hex-disable-rune-kit-syntax.patch (upstream omits the syntax feature itself)
+- Re-vendors (Rune/transcribe.cpp pins bumped); licence set unchanged</comment>
+    <requestid>1407010</requestid>
+  </revision>
 </revisionlist>

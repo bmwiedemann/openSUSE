@@ -17,14 +17,13 @@
 
 
 Name:           anomaly-hex
-Version:        3.8.1
+Version:        3.9.0
 Release:        0
 Summary:        Local voice dictation
 # Legal-Review-Notice: upstream is MIT; the binary statically links the
-# vendored Rust dependencies, re-derived on the 3.8.1 vendor.
+# vendored Rust dependencies, re-derived on the 3.9.0 vendor.
 # - MPL-2.0: symphonia 0.5.5 and its codec/format/metadata siblings
 #   (via rodio), opuscule 0.2.2, option-ext 0.2.0 (via dirs).
-# - MPL-2.0: spellbook 0.4.2, via rune's mandatory rune-spell dep.
 # - CDLA-Permissive-2.0: webpki-root-certs 1.0.10, Mozilla root data
 #   embedded through ureq's TLS stack; no GPL/LGPL/AGPL in the graph.
 # - MPL-2.0 section 3.2 is satisfied: vendor.tar.zst ships in the src.rpm.
@@ -33,15 +32,11 @@ License:        MIT AND MPL-2.0 AND CDLA-Permissive-2.0
 URL:            https://github.com/anomalyco/hex
 Source0:        https://github.com/anomalyco/hex/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
-# wasi-cli@0.2.0.wasm (wit-bindgen), wasi-libc/lib/libc.a (rquickjs-sys)
-# and vendor/highlights.wasm (rune-highlights) are removed from the vendor
-# tree, all unread by the Linux build; re-remove after every re-vendor.
+# wasi-cli@0.2.0.wasm (wit-bindgen) and wasi-libc/lib/libc.a (rquickjs-sys)
+# are removed from the vendor tree, both unread by the Linux build;
+# re-remove after every re-vendor.
 Source2:        %{name}.desktop
 Source3:        %{name}.service
-# PATCH-FIX-OPENSUSE anomaly-hex-disable-rune-kit-syntax.patch -- rune-kit's
-# default syntax feature needs a prebuilt lexer wasm with no published
-# sources; build with plain rendering instead.
-Patch0:         %{name}-disable-rune-kit-syntax.patch
 # Source-Binary-Exception: vendor.tar.zst:vendor/winapi-*/lib/* -- other-platform: Windows import libraries, never linked on a Linux target
 # Source-Binary-Exception: vendor.tar.zst:vendor/windows_*/lib/* -- other-platform: Windows import libraries, never linked on a Linux target
 # Source-Binary-Exception: vendor.tar.zst:vendor/psm-*/src/arch/wasm32.o -- other-platform: wasm32 relocatable object psm uses only on wasm32 targets
@@ -89,8 +84,10 @@ Linux. Speech models download on first run; none ship in this package.
 %prep
 %autosetup -p1 -a1 -n hex-%{version}
 # rune-text includes its default fonts through Rune's workspace root
-# (../../../rune/assets); point it at the vendored rune package instead.
+# (../../../rune/assets), and rune-paint reads ../rune-render shaders;
+# point both at the vendored Rune packages instead.
 ln -s rune-0.0.1 vendor/rune
+ln -s rune-render-0.0.1 vendor/rune-render
 
 %build
 # Big-workspace OOM guard: one rustc can peak several GB while -j follows

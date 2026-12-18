@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec 18 06:32:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.9.0:
+  * Settings: Ctrl+K finds any setting on Linux; window
+    follows system text scaling (GNOME Large Text) without
+    clipping panes or dialogs.
+  * Dictation: Auto-language English cleanup, sooner
+    transcription start, tray model switching on Linux.
+  * Meetings/desktop: clock format and display language
+    follow the system; speaker analysis reused on stop.
+  * Local API: POST /processing?process=global applies
+    Global output processing to existing text.
+  * Labs (off by default): Only my languages limits Auto;
+    new settings window with flat groups.
+  * Fixes: annotate crop/zoom, PNG contact sheets, Linux
+    dictation keeps audio if the mic stops, ALSA notice.
+- Drop anomaly-hex-disable-rune-kit-syntax.patch: upstream
+  now omits rune-kit's syntax feature itself.
+- Re-vendor for 3.9.0 (Rune and transcribe.cpp pins
+  bumped, rune-render symlinked for rune-paint); licence
+  set unchanged.
+
+-------------------------------------------------------------------
 Sat Dec 12 23:32:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.8.1:
