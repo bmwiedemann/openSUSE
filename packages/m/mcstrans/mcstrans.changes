@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.1
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.1
+  - Fixes security vulnerabilities in mcstrans: GHSA-9mcm-74gr-xwhj,
+    GHSA-r6xf-mg9q-wm97
+  - Security/hardening changes:
+    - Fixes for mcstrans, sepolgen, sepolicy, setfiles, newrole, seunshare,
+      the dbus org.selinux service, restorecond, libselinux, gui, and chcat
+  - Notable bug fixes:
+    - mcstrans: cache only canonical raw levels from client requests
+    - mcstrans: cache computed translations only in the requested direction
+    - mcstrans: accept a modifier word in compute_raw_from_trans() only at a
+      word boundary and fail instead of dropping text it cannot split
+    - mcstrans: account only for categories handled by a modifier word
+
+-------------------------------------------------------------------
 Tue Dec  8 15:50:27 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Unify toolchain packages to %autosetup
