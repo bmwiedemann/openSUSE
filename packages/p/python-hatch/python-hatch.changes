@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Fri Dec 18 07:49:54 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 1.18.2:
+  * Support Python 3.15, whose final release replaces the release
+    candidate in the managed CPython distributions.
+  * Fix build hooks with dynamic dependencies failing with
+    ModuleNotFoundError.
+  * Fix the test command raising IndexError or doing nothing when
+    --include/--exclude match no environments.
+  * Fix fmt dropping the default Ruff configuration.
+- Update to 1.18.1:
+  * Apply context formatting to the lock-filename env option.
+  * Fix extras and feature resolution regressions, normalize
+    hyphens in plugin-name environment variables.
+- Skip test_custom_source[3.7] on non-x86_64: upstream ships no
+  CPython 3.7 build for those architectures.
+
+-------------------------------------------------------------------
 Wed Aug 26 09:06:23 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - Update to 0.18.0

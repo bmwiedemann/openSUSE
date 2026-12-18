@@ -31,7 +31,7 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-hatch%{psuffix}
-Version:        1.18.0
+Version:        1.18.2
 Release:        0
 Summary:        Modern, extensible Python project management
 License:        MIT
@@ -61,6 +61,8 @@ BuildRequires:  %{python_module hatchling >= 1.27}
 BuildRequires:  %{python_module pip}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
+Requires:       (python-pexpect >= 4.8 with python-pexpect < 5)
+Requires:       (python-userpath >= 1.7 with python-userpath < 2)
 Requires:       git-core
 Requires:       python-click >= 8.0.6
 Requires:       python-distro >= 1.0
@@ -78,8 +80,7 @@ Requires:       python-tomli-w >= 1.0
 Requires:       python-tomlkit >= 0.11.1
 Requires:       python-uv >= 0.5.23
 Requires:       python-virtualenv >= 21
-Requires:       (python-pexpect >= 4.8 with python-pexpect < 5)
-Requires:       (python-userpath >= 1.7 with python-userpath < 2)
+BuildArch:      noarch
 %if 0%{?python_version_nodots} < 314
 Requires:       python-backports.zstd > 1
 %endif
@@ -102,7 +103,6 @@ BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module trustme}
 BuildRequires:  cargo
 %endif
-BuildArch:      noarch
 %python_subpackages
 
 %description
@@ -153,6 +153,10 @@ donttest="$donttest or (test_install and test_all)"
 # Console width different
 donttest="$donttest or test_context_formatting"
 %endif
+%ifnarch x86_64
+# Upstream ships no CPython 3.7 distribution for this architecture
+pytest_extra="--deselect tests/python/test_core.py::test_custom_source[3.7]"
+%endif
 %if 0%{?suse_version} < 1699
 # Wants to create a Python 3.9 environment and would download the interpreter
 donttest+=" or test_workspace_overrides_matrix_conditional_members"
@@ -167,7 +171,7 @@ donttest+=" or test_workspace_development_workflow"
 donttest+=" or test_workspace_overrides_matrix_conditional_members"
 # flaky test
 donttest+=" or test_workspace_overrides_combined_conditions"
-%pytest -n auto -v -k "not ($donttest)"
+%pytest -n auto -v -k "not ($donttest)" ${pytest_extra:-}
 %endif
 
 %post
