@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           %pkg_name
-Version:        0.13.3.5
+Version:        0.13.5
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Conversion between math formats
@@ -33,6 +33,7 @@ BuildRequires:  ghc-aeson-devel
 BuildRequires:  ghc-base-devel
 BuildRequires:  ghc-bytestring-devel
 BuildRequires:  ghc-containers-devel
+BuildRequires:  ghc-fast-xml-devel
 BuildRequires:  ghc-mtl-devel
 BuildRequires:  ghc-network-uri-devel
 BuildRequires:  ghc-pandoc-types-devel
@@ -50,6 +51,7 @@ BuildRequires:  ghc-aeson-prof
 BuildRequires:  ghc-base-prof
 BuildRequires:  ghc-bytestring-prof
 BuildRequires:  ghc-containers-prof
+BuildRequires:  ghc-fast-xml-prof
 BuildRequires:  ghc-mtl-prof
 BuildRequires:  ghc-network-uri-prof
 BuildRequires:  ghc-pandoc-types-prof

@@ -670,4 +670,12 @@ texmath changes:
     <comment>update for ghc-9.14.1</comment>
     <requestid>1399440</requestid>
   </revision>
+  <revision rev="75" vrev="1">
+    <srcmd5>a9445421e5d3fe58eef4a1cc64283b69</srcmd5>
+    <version>0.13.5</version>
+    <time>1797626673</time>
+    <user>dimstar_suse</user>
+    <comment>version update</comment>
+    <requestid>1406774</requestid>
+  </revision>
 </revisionlist>
