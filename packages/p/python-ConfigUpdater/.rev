@@ -28,4 +28,41 @@
     <comment></comment>
     <requestid>1274643</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>961f2abde0f974988e00ec52cd8c28dd</srcmd5>
+    <version>4.2</version>
+    <time>1797626717</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 4.2:
+  * Keep existing options and sections intact when assigning a replacement
+    that raises AlreadyAttachedError
+  * Detach removed options and sections on del, pop, popitem, remove_option,
+    and remove_section; accessing detached items raises NotAttachedError
+  * Raise ValueError in updater[key] = section when replacing a section if
+    its name does not match key
+  * Encode configuration in update_file() before opening the file so
+    UnicodeEncodeError leaves the file untouched
+  * Raise NoSectionError instead of KeyError in items(section) when missing
+  * Preserve continuation lines and delimiter spacing when renaming an option
+    via Option.key
+  * Leave section unchanged in set() when rejecting a value or iteration
+    raises
+  * Raise AssignMultilineValueError for multi-line strings when creating a
+    new option via section[key] = value or builder option(key, value)
+  * Use configured optionxform in validate_format(), write(), and
+    update_file()
+  * Raise DuplicateOptionError when reading options whose keys collide
+    after optionxform
+  * Insert a newline before blocks added with add_after or insert_at when
+    the file does not end with one
+  * Return an empty list from Option.as_list() instead of [&quot;&quot;] for an
+    empty value
+  * Use current value in Option.as_list() after assignments to or from None
+  * Detach every child block when clearing a document or section
+  * Insert a newline before newly added options when file lacks trailing
+    newline
+  * Drop support for Python &lt; 3.11 and add support for Python 3.15
+  * Simplify type hints using Python 3.11 features and remove older compat</comment>
+    <requestid>1406928</requestid>
+  </revision>
 </revisionlist>

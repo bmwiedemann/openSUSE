@@ -1,7 +1,7 @@
 #
 # spec file for package python-ConfigUpdater
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,25 +17,21 @@
 
 
 Name:           python-ConfigUpdater
-Version:        3.2
+Version:        4.2
 Release:        0
 Summary:        Parser like ConfigParser but for updating configuration files
 License:        MIT
 URL:            https://github.com/pyscaffold/configupdater
-Source:         https://files.pythonhosted.org/packages/source/C/ConfigUpdater/ConfigUpdater-%{version}.tar.gz
+Source:         https://files.pythonhosted.org/packages/source/C/ConfigUpdater/configupdater-%{version}.tar.gz
+BuildRequires:  %{python_module base >= 3.11}
+BuildRequires:  %{python_module hatch-vcs}
+BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module pytest-virtualenv}
 BuildRequires:  %{python_module pytest-xdist}
 BuildRequires:  %{python_module pytest}
-BuildRequires:  %{python_module setuptools_scm}
-BuildRequires:  %{python_module setuptools}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 Provides:       python-configupdater = %{version}-%{release}
-%if %python_version_nodots < 38
-Requires:       python-importlib-metadata
-%endif
-
 BuildArch:      noarch
 %python_subpackages
 
@@ -48,8 +44,7 @@ complementary functionality to Python's ConfigParser which is primarily
 meant for reading config files and writing new ones.
 
 %prep
-%setup -q -n ConfigUpdater-%{version}
-sed -i '/--cov/d' setup.cfg
+%setup -q -n configupdater-%{version}
 
 %build
 %pyproject_wheel
@@ -62,9 +57,9 @@ sed -i '/--cov/d' setup.cfg
 %pytest
 
 %files %{python_files}
-%doc AUTHORS.rst CHANGELOG.rst README.rst
+%doc AUTHORS.rst CHANGELOG.rst README.md
 %license LICENSE.txt
 %{python_sitelib}/configupdater
-%{python_sitelib}/[Cc]onfig[Uu]pdater-%{version}*info
+%{python_sitelib}/[Cc]onfig[Uu]pdater-%{version}.dist-info
 
 %changelog

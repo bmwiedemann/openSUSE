@@ -1,4 +1,64 @@
 -------------------------------------------------------------------
+Fri Dec 18 04:55:35 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 4.2:
+  * Keep existing options and sections intact when assigning a replacement
+    that raises AlreadyAttachedError
+  * Detach removed options and sections on del, pop, popitem, remove_option,
+    and remove_section; accessing detached items raises NotAttachedError
+  * Raise ValueError in updater[key] = section when replacing a section if
+    its name does not match key
+  * Encode configuration in update_file() before opening the file so
+    UnicodeEncodeError leaves the file untouched
+  * Raise NoSectionError instead of KeyError in items(section) when missing
+  * Preserve continuation lines and delimiter spacing when renaming an option
+    via Option.key
+  * Leave section unchanged in set() when rejecting a value or iteration
+    raises
+  * Raise AssignMultilineValueError for multi-line strings when creating a
+    new option via section[key] = value or builder option(key, value)
+  * Use configured optionxform in validate_format(), write(), and
+    update_file()
+  * Raise DuplicateOptionError when reading options whose keys collide
+    after optionxform
+  * Insert a newline before blocks added with add_after or insert_at when
+    the file does not end with one
+  * Return an empty list from Option.as_list() instead of [""] for an
+    empty value
+  * Use current value in Option.as_list() after assignments to or from None
+  * Detach every child block when clearing a document or section
+  * Insert a newline before newly added options when file lacks trailing
+    newline
+  * Drop support for Python < 3.11 and add support for Python 3.15
+  * Simplify type hints using Python 3.11 features and remove older compat
+    code
+  * Add add_before_skip_comments to Section
+  * Fix add_section gluing header to last line when missing trailing
+    newline
+  * Fix None written as delimiter when assigning to allow_no_value option
+  * Port Python 3.15 configparser option regexes to avoid quadratic
+    backtracking
+  * Fix navigating, detaching, or inserting with equal comment/blank blocks
+  * Apply optionxform in del section[key] and section.pop(key)
+  * Build with hatchling and hatch-vcs using pyproject.toml; remove testing
+    extra
+  * Complete public API type annotations (strict mypy) and fix
+    NoneValueDisallowed warning under python -OO
+  * Fix AttributeError in error classes under python -OO and update
+    NoneValueDisallowed message
+  * Forward delimiter and space_around_delimiters in add_before.option and
+    add_after.option; reject unknown kwargs with TypeError
+  * Honor explicit Option.space_around_delimiters over ConfigUpdater
+    settings and default Option to None
+  * Apply optionxform in key in section, section.has_option(), and
+    section.get()
+  * Preserve given key spelling in Section.set() and ConfigUpdater.set()
+  * Apply optionxform only once in ConfigUpdater.set, get, has_option, and
+    remove_option
+  * Remember file encoding in read() and read_file() for update_file()
+  * Call io.text_encoding in ConfigUpdater.read and Parser.read
+
+-------------------------------------------------------------------
 Mon May  5 13:14:21 UTC 2025 - Markéta Machová <mmachova@suse.com>
 
 - Convert to pip-based build
