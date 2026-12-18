@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 14 17:01:13 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update persistent to version 2.18.1.0 revision 2.
+  Upstream has revised the Cabal build instructions on Hackage.
+
+-------------------------------------------------------------------
 Wed Jan 14 23:05:56 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update persistent to version 2.18.1.0.
