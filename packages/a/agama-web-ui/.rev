@@ -1237,4 +1237,41 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1400509</requestid>
   </revision>
+  <revision rev="58" vrev="58">
+    <srcmd5>de219aa66b1097ead140ac171b63f989</srcmd5>
+    <version>0</version>
+    <time>1797626628</time>
+    <user>dimstar_suse</user>
+    <comment>- Version 26
+
+- Go up to the storage or network page after saving one of their
+  forms when there is no earlier page to go back to
+  (gh#agama-project/agama#4376, gh#agama-project/agama#4394).
+
+- Remove unused options from the page container
+  (gh#agama-project/agama#4389).
+
+- Translate the breadcrumb of the language page
+  (gh#agama-project/agama#4388).
+
+- Improve the styling of the product logo, also allowing themes to
+  influence its aspect ratio (gh#agama-project/agama#4387).
+
+- Stop the header blinking on every page change in dark mode for
+  products without a dark logo (gh#agama-project/agama#4385).
+
+- Offer to take over a mount point already assigned to another
+  device in the storage forms (gh#agama-project/agama#4281).
+
+- Close the storage device selector without changing anything when
+  keeping the current device (gh#agama-project/agama#4370).
+
+- Go back to the previous page after saving the localization,
+  system or authentication settings (gh#agama-project/agama#4355,
+  gh#agama-project/agama#4376).
+
+- Mark the selected rows of selection tables with a tint and a bar,
+  and center the radio in network and storage selectors</comment>
+    <requestid>1406354</requestid>
+  </revision>
 </revisionlist>
