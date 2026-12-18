@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:38:23 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- update to 3.30.0:
+  * require Python >= 3.11, numpy >= 1.24, scipy >= 1.10
+    and matplotlib >= 3.7; drop the typing_extensions dep
+  * remove deprecated features: ase.ga, ase.dft.band_structure
+    and the DyNEB features on NEB; VASP read_X -> get_X
+  * MPI: implicit initialisation via mpi4py, GPAW or Asap now
+    warns; ASE_PARALLEL_WORLD_HOOK and `ase parallel` select
+    MPI explicitly, mpi4py being the supported path
+  * GUI: single window by default, movie toolbar, faster
+    rendering, new Apache-2.0 (IBM Carbon) icons
+  * new use_mean_minimum_images option speeds up phonon
+    convergence with supercell size
+  * bugfixes in NoseHooverChain, MTKNPT, Langevin BAOAB and
+    MaskedMTKNPT; formerly silent cases (negative spin,
+    out-of-range index in ase.io.read) now raise errors
+- License adds Apache-2.0 for the new GUI icons
+- Drop numpy25.patch, adopted upstream
+- Drop the obsolete %check test filters
+
+-------------------------------------------------------------------
 Fri Sep 11 12:01:28 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - update to 3.29.0:

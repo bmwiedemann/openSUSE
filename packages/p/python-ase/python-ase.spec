@@ -22,33 +22,29 @@
 %bcond_with libalternatives
 %endif
 Name:           python-ase
-Version:        3.29.0
+Version:        3.30.0
 Release:        0
 Summary:        Atomic Simulation Environment
-License:        LGPL-2.1-or-later
+License:        LGPL-2.1-or-later AND Apache-2.0
 URL:            https://ase-lib.org/
 Source:         https://files.pythonhosted.org/packages/source/a/ase/ase-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM https://gitlab.com/ase/ase/-/merge_requests/4175 Numpy2.5 fixes
-Patch0:         numpy25.patch
-BuildRequires:  %{python_module base >= 3.10}
+BuildRequires:  %{python_module base >= 3.11}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools >= 77.0.3}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       python-matplotlib >= 3.5.2
-Requires:       python-numpy >= 1.21.6
-Requires:       python-scipy >= 1.8.1
-Requires:       python-typing_extensions
+Requires:       python-matplotlib >= 3.7
+Requires:       python-numpy >= 1.24
+Requires:       python-scipy >= 1.10
 BuildArch:      noarch
 # SECTION test requirements
-BuildRequires:  %{python_module matplotlib >= 3.5.2}
-BuildRequires:  %{python_module numpy >= 1.21.6}
+BuildRequires:  %{python_module matplotlib >= 3.7}
+BuildRequires:  %{python_module numpy >= 1.24}
 BuildRequires:  %{python_module pytest >= 7.4.0}
 BuildRequires:  %{python_module pytest-xdist >= 3.2.0}
-BuildRequires:  %{python_module scipy >= 1.8.1}
+BuildRequires:  %{python_module scipy >= 1.10}
 BuildRequires:  %{python_module tk}
-BuildRequires:  %{python_module typing_extensions}
 # /SECTION
 %if %{with libalternatives}
 BuildRequires:  alts
@@ -63,7 +59,7 @@ Requires(postun): update-alternatives
 Atomic Simulation Environment
 
 %prep
-%autosetup -p1 -n ase-%{version}
+%autosetup -n ase-%{version}
 
 %build
 %pyproject_wheel
@@ -74,11 +70,7 @@ Atomic Simulation Environment
 %python_expand %fdupes %{buildroot}%{$python_sitelib}
 
 %check
-# No scipy CODATA
-donttest="test_units"
-# Broken with current release, remove on upgrade
-donttest+=" or test_pw_input_write_nested_flat or test_fix_scaled"
-%pytest -k "not ($donttest)"
+%pytest
 
 %post
 %python_install_alternative ase
