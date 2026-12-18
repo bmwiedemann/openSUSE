@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 16 16:15:34 UTC 2026 - Fabian Vogt <fabian@ritter-vogt.de>
+
+- Add patch to fix laggy screencasts in some circumstances (kde#529231):
+  * 0001-scene-surfaceitem_wayland-ignore-screencast-views-fo.patch
+
+-------------------------------------------------------------------
 Tue Dec  1 09:30:45 UTC 2026 - Fabian Vogt <fabian@ritter-vogt.de>
 
 - Update to 6.8.4:

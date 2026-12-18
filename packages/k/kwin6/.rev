@@ -540,4 +540,13 @@
     <comment>Plasma 6.8.4, untested, now with plasma6-kup link fixed (forwarded request 1403676 from Vogtinator)</comment>
     <requestid>1403715</requestid>
   </revision>
+  <revision rev="67" vrev="2">
+    <srcmd5>9591e5528d8124e4be8e70abeb9099da</srcmd5>
+    <version>6.8.4</version>
+    <time>1797626614</time>
+    <user>dimstar_suse</user>
+    <comment>- Add patch to fix laggy screencasts in some circumstances (kde#529231):
+  * 0001-scene-surfaceitem_wayland-ignore-screencast-views-fo.patch (forwarded request 1406619 from Vogtinator)</comment>
+    <requestid>1406620</requestid>
+  </revision>
 </revisionlist>

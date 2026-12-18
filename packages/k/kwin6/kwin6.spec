@@ -39,8 +39,10 @@ Source:         https://download.kde.org/stable/plasma/%{version}/%{rname}-%{ver
 Source1:        https://download.kde.org/stable/plasma/%{version}/%{rname}-%{version}.tar.xz.sig
 Source2:        plasma.keyring
 %endif
+# PATCH-FIX-UPSTREAM
+Patch1:         0001-scene-surfaceitem_wayland-ignore-screencast-views-fo.patch
 # PATCH-FIX-UPSTREAM https://invent.kde.org/plasma/kwin/-/merge_requests/10367
-Patch0:         0001-drm-open-eacces-retry.patch
+Patch100:       0001-drm-open-eacces-retry.patch
 BuildRequires:  doxygen
 BuildRequires:  fdupes
 BuildRequires:  kf6-extra-cmake-modules >= %{kf6_version}
