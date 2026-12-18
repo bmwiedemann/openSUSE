@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Thu Dec 17 20:31:25 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 3.5.1+git0.22fed85b8:
+  * [RELEASE] Released version 3.5.1
+
+-------------------------------------------------------------------
+Thu Dec 17 15:04:25 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 3.5.0+git107.dafb74138:
+  * BUG/MEDIUM: mux-h2: expire the connection if idle-ping cannot be emitted
+  * DOC: hardening: explicitly list trusted address ranges
+  * BUG/MINOR: hardening: use the session's source address not the connection's
+  * BUG/MINOR: hardening/muxes: only check the conn source for frontends
+  * BUG/MEDIUM: mux-h2: fix timeout task spinning on idle-ping expiration
+  * BUG/MEDIUM: promex: report the errors of the promex applet to the stream
+  * BUG/MEDIUM: hlua: report the errors of Lua services to the stream
+  * BUG/MINOR: stream: test the right stream connectors to infinitely forward the response
+  * BUG/MINOR: http-ana: don't reset the client side abort flags on L7 retries
+  * BUG/MINOR: mux-h1: don't announce more data when the output is blocked
+  * BUG/MEDIUM: mux-h1: block early tunneled data waiting for the server response
+  * BUG/MEDIUM: tcp-rules: do not skip defaults rules after ACL_TEST_MISS
+  * BUG/MEDIUM: vars: check smp_dup() in var_to_smp() and init str size/head
+  * BUG/MINOR: http_ext: fix double "option forwarded" definition causing undefined behavior
+
+-------------------------------------------------------------------
 Wed Dec 16 14:25:48 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 3.5.0+git93.6e0f65b35:
