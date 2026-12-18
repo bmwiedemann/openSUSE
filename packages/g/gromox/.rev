@@ -504,4 +504,12 @@
     <comment>- Update to release 3.12</comment>
     <requestid>1382171</requestid>
   </revision>
+  <revision rev="64" vrev="1">
+    <srcmd5>89f89fdcacfbe3bb3ce78d1101bc3499</srcmd5>
+    <version>3.15</version>
+    <time>1797626790</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 3.15</comment>
+    <requestid>1407116</requestid>
+  </revision>
 </revisionlist>

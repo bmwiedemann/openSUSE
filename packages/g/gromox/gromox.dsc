@@ -1,7 +1,7 @@
 Format: 1.0
 Source: gromox
 Architecture: any
-Version: 3.9
+Version: 3.15
 DEBTRANSFORM-RELEASE: 1
 Maintainer: Gromox <dev@gromox.com>
 Homepage: https://gromox.com
@@ -18,11 +18,12 @@ Build-Depends:
  g++ (>= 12),
  gettext,
  libbfio-dev,
- libcrypt-dev | libc6-dev,
+ libcrypt-dev,
  libcurl4-openssl-dev,
  libesedb-dev,
  libfmt-dev (>= 8),
  libhx-dev (>= 4.28),
+ libicu-dev,
  libjsoncpp-dev (>= 1.4.0),
  libkrb5-dev,
  libldap2-dev,
