@@ -1235,4 +1235,12 @@ can be accepted after ecj-4.2.1 version upgrade
     <comment>9.0.123</comment>
     <requestid>1391992</requestid>
   </revision>
+  <revision rev="135" vrev="1">
+    <srcmd5>caccf62ef6385c92c8055e9964e309f6</srcmd5>
+    <version>9.0.125</version>
+    <time>1797626643</time>
+    <user>dimstar_suse</user>
+    <comment>Update to Tomcat 9.0.125</comment>
+    <requestid>1406788</requestid>
+  </revision>
 </revisionlist>

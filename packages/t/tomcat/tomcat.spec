@@ -22,7 +22,7 @@
 %define elspec 3.0
 %define major_version 9
 %define minor_version 0
-%define micro_version 123
+%define micro_version 125
 %define packdname apache-tomcat-%{version}-src
 # FHS 2.3 compliant tree structure - http://www.pathname.com/fhs/2.3/
 %global basedir /srv/%{name}
@@ -120,8 +120,8 @@ Requires(post): libxslt-tools
 # for runuser
 Requires(post): util-linux
 Requires(pre):  shadow
-Recommends:     libtcnative-1-0 >= 1.1.24
 Recommends:     logrotate
+Suggests:       libtcnative-1-0
 Conflicts:      %{name}-implementation
 Provides:       %{name}-implementation = %{version}
 Provides:       group(tomcat)
