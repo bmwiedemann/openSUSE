@@ -105,4 +105,12 @@ crossed range reaches compressed-tensors' shipped code.
     <comment>Update to 0.20.1.</comment>
     <requestid>1393853</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>f996ca44ce4da149350a5385dfb3dd7f</srcmd5>
+    <version>0.21.0</version>
+    <time>1797626727</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-compressed-tensors to 0.21.0: ModelOpt/FP8 converters, LUT-B quantization, MoE expert repacking, breaking subgraph helper removal.</comment>
+    <requestid>1406977</requestid>
+  </revision>
 </revisionlist>

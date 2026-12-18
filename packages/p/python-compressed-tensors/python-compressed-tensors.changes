@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:11:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.21.0:
+  * Add universal ModelOptConverter (NVFP4, FP8, INT8, MXFP8, mixed
+    precision) and FP8Converter converting FP8 checkpoints without
+    a full decompress/recompress cycle
+  * Add LUT-B quantization with E8M0 tile scales and exact
+    dynamic-programming fitting, and MoEExpertPacker repacking
+    per-expert weights into stacked 3D tensors (optional gate/up
+    fusion)
+  * BREAKING: remove subgraph_*_modules helpers (now in
+    llm-compressor); naive compressors only handle same-type 8-bit
+    weights/activations; saved targets consolidate into anchored
+    regexes
+  * Fix distributed offloading cache-file race and tensor-ID reuse,
+    non-contiguous block-quantized weights, clamp bounds, per-token
+    reduction, KV-cache handling with transformers 5.24, and UTF-8
+    config JSON
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list
+
+-------------------------------------------------------------------
 Fri Oct 30 07:58:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.20.1:
