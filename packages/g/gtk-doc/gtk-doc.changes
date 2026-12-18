@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 17 07:30:32 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Decouple unit tests into a separate "test" multibuild flavor:
+  * Breaks the build cycle formed via python3-parameterized ->
+    python-nose2 -> python314 -> appstream-glib -> gtk-doc.
+  * In the test flavor, BuildRequire regular pkgconfig(glib-2.0)
+    and pkgconfig(gobject-2.0) instead of glib2-stage1-devel.
+  * Drop unused python3-parameterized BuildRequires from doc flavor.
+
+-------------------------------------------------------------------
 Wed Dec  9 14:41:34 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream unit tests: build with -Dtests=true and run
