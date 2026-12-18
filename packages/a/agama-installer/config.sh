@@ -107,8 +107,6 @@ systemctl enable agama-ssh-issue.service
 systemctl enable live-free-space.service
 systemctl enable live-password.service
 systemctl enable live-root-shell.service
-# no graphical console on s390x
-test "$arch" = "s390x" || systemctl enable tty-workaround.service
 
 # the self-update actually runs in the initramfs system, but the exit status
 # is lost if it is not enabled in the root image as well,
@@ -120,6 +118,19 @@ test -f /usr/lib/systemd/system/qemu-guest-agent.service && systemctl enable qem
 systemctl enable setup-systemd-proxy-env.path
 test -f /usr/lib/systemd/system/gdm.service && systemctl enable gdm.service
 systemctl enable zramswap
+
+# braille display support for Orca, triggered on device hotplug via udev
+#
+# /run/brltty is the default writable-directory, but /run is mounted as
+# nodev, so brltty cannot create the device file it needs there. Use
+# /var/lib/brltty instead.
+sed -i -E 's|^#?(writable-directory)[[:space:]]+.*|\1 /var/lib/brltty|' /etc/brltty.conf
+# the SUSE default authenticates BrlAPI clients (e.g. Orca) via polkit, but
+# polkit is not part of this image. The graphical session Orca runs in is
+# always the root account (see /var/lib/AccountsService/users/root), so
+# authenticate by Unix user instead, which needs no extra daemon.
+sed -i -E 's|^#?(api-parameters Auth)=.*|\1=user:root|' /etc/brltty.conf
+systemctl enable brltty.path
 
 # set the default target
 arch=$(uname -m)
@@ -230,7 +241,6 @@ rm -f /etc/nvme/host*
 rm -f /etc/iscsi/initiatorname.iscsi
 
 # replace the @@LIVE_MEDIUM_LABEL@@ with the real Live partition label name from KIWI
-sed -i -e "s/@@LIVE_MEDIUM_LABEL@@/$label/g" /usr/bin/live-password
 sed -i -e "s/@@LIVE_MEDIUM_LABEL@@/$label/g" /usr/bin/checkmedia-service
 
 # Increase the Live ISO image size to have some extra free space for installing
@@ -359,10 +369,13 @@ if rpm -q --whatprovides libyui-qt libyui-qt-pkg > /dev/null; then
 fi
 rpm -qa | grep ^libQt | xargs --no-run-if-empty rpm -e --nodeps
 
+# The live session runs as root, but PipeWire/WirePlumber refuse to run as
+# root (ConditionUser=!root in their systemd user units), so there is no
+# PulseAudio-compatible server available for speech-dispatcher to talk to.
+# Use ALSA directly instead, so Orca's speech output works in the live session.
+test -f /etc/speech-dispatcher/speechd.conf && sed -i 's/^#\? *AudioOutputMethod .*/AudioOutputMethod "alsa"/' /etc/speech-dispatcher/speechd.conf
+
 ## removing drivers and firmware makes the Live ISO about 370MiB smaller
-#
-# Agama does not use sound, added by icewm dependencies
-rpm -e --nodeps alsa alsa-utils alsa-ucm-conf || true
 
 # driver and firmware cleanup
 # Note: openSUSE Tumbleweed Live completely removes firmware for some server
@@ -373,13 +386,14 @@ rpm -e --nodeps alsa alsa-utils alsa-ucm-conf || true
 du -h -s /lib/modules /lib/firmware
 
 # remove the multimedia drivers, use the default configuration files
-image-janitor driver-cleanup --delete --config-files /usr/share/image-janitor/module.list,/usr/share/image-janitor/module.list.extra
+image-janitor driver-cleanup --delete --config-files /usr/share/image-janitor/module.list,/etc/image-janitor/module.list
 
 # remove the unused firmware (not referenced by kernel drivers)
 image-janitor fw-cleanup --delete
 
 # remove the tool, not needed anymore
 rpm -e image-janitor
+rm /etc/image-janitor/module.list
 du -h -s /lib/modules /lib/firmware
 
 ################################################################################
@@ -387,8 +401,8 @@ du -h -s /lib/modules /lib/firmware
 # https://build.opensuse.org/projects/openSUSE:Factory:Live/packages/livecd-tumbleweed-kde/files/config.sh?expand=1
 #
 
-# Stronger compression for the initrd
-echo 'compress="xz -9 --check=crc32 --memlimit-compress=50%"' >> /etc/dracut.conf.d/less-storage.conf
+# Fast decompression for the initrd
+echo 'compress="zstd -19 -T0"' >> /etc/dracut.conf.d/less-storage.conf
 
 # Kernel modules (+ firmware) for X13s
 if [ "$(arch)" == "aarch64" ]; then
