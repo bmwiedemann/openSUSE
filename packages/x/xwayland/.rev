@@ -955,4 +955,24 @@
     (bsc#1285094, CVE-2026-109904)</comment>
     <requestid>1396536</requestid>
   </revision>
+  <revision rev="56" vrev="1">
+    <srcmd5>6f895d969e59111d5993b97890ab4bae</srcmd5>
+    <version>26.1.0</version>
+    <time>1797626612</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 26.1.0
+- supersedes U_xwayland_Dont_run_key_behaviors_and_actions.patch
+- disabled secure-rpc option since it has been removed from source
+
+- Update to version 24.1.14
+- superseded security patches
+  * bsc1285087_CVE-2026-109092.patch
+  * bsc1285088_CVE-2026-109093.patch
+  * bsc1285089_CVE-2026-109094.patch
+  * bsc1285090_CVE-2026-109095.patch
+  * bsc1285091_CVE-2026-109096.patch
+  * bsc1285093_CVE-2026-109903.patch
+  * bsc1285094_CVE-2026-109904.patch</comment>
+    <requestid>1406585</requestid>
+  </revision>
 </revisionlist>

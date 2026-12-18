@@ -27,7 +27,7 @@
 %endif
 
 Name:           xwayland
-Version:        24.1.14
+Version:        26.1.0
 Release:        0
 URL:            http://xorg.freedesktop.org
 Summary:        Xwayland Xserver
@@ -36,14 +36,6 @@ Group:          System/X11/Servers/XF86_4
 Source0:        %{url}/archive/individual/xserver/%{name}-%{version}.tar.xz
 Source1:        %{url}/archive/individual/xserver/%{name}-%{version}.tar.xz.sig
 Source2:        xwayland.keyring
-Patch3:         U_xwayland_Dont_run_key_behaviors_and_actions.patch
-Patch1285087:   bsc1285087_CVE-2026-109092.patch
-Patch1285088:   bsc1285088_CVE-2026-109093.patch
-Patch1285089:   bsc1285089_CVE-2026-109094.patch
-Patch1285090:   bsc1285090_CVE-2026-109095.patch
-Patch1285091:   bsc1285091_CVE-2026-109096.patch
-Patch1285093:   bsc1285093_CVE-2026-109903.patch
-Patch1285094:   bsc1285094_CVE-2026-109904.patch
 BuildRequires:  meson
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
@@ -70,7 +62,6 @@ BuildRequires:  pkgconfig(libdrm) >= 2.4.109
 %if 0%{?suse_version} >= 1550
 BuildRequires:  pkgconfig(libei-1.0)
 %endif
-BuildRequires:  pkgconfig(libtirpc)
 BuildRequires:  pkgconfig(libxcvt)
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(pixman-1)
@@ -144,7 +135,6 @@ This package contains the Xwayland Server development files.
    -Dglx=true \
    -Dxdmcp=true \
    -Dxdm-auth-1=true \
-   -Dsecure-rpc=true \
    -Dipv6=true \
    -Dinput_thread=true \
    -Dvendor_name="SUSE LINUX" \
@@ -195,7 +185,7 @@ rm -f %{buildroot}%{_libdir}/xorg/protocol.txt
 %{_datadir}/applications/org.freedesktop.Xwayland.desktop
 
 %files devel
-%{_libdir}/pkgconfig/*.pc
+%{_datadir}/pkgconfig/*.pc
 %dir %{_libdir}/xorg
 
 %changelog
