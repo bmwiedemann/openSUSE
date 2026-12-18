@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 17 12:12:00 JST 2026 - ribbon <jm@ribbon.or.jp>
+
+- update to version 20261216:
+  * Update LDP man-pages various translation updates.
+  * Various formatting and typo fixes.
+  * Add translations for autoconf,bison,diffutils,grub,gsl,
+    libtool,m4,which,dblatex,ebtables,itstool,kmod,meson,
+    nginx,procmail,qpdf,subversion,upower,xz
+    
+-------------------------------------------------------------------
 Mon Dec  7 11:18:33 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - update to version 20261115:

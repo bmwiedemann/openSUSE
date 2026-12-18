@@ -17,7 +17,7 @@
 
 
 Name:           man-pages-ja
-Version:        20261115
+Version:        20261216
 Release:        0
 Summary:        LDP Manual Pages (Japanese)
 License:        Apache-2.0 AND BSD-3-Clause AND BSD-4-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND GFDL-1.1-only AND GFDL-1.2-only AND GFDL-1.3-only
@@ -73,14 +73,16 @@ mkdir -p %{buildroot}%{_mandir}/ja
 # delete gnumaniak,GNU_fileutils,GNU_sh-utils,GNU_textutils (2026-04-14)
 #
 for dir in \
-    shadow \
+    GNU_autoconf \
     GNU_automake \
-    GNU_coreutils \
     GNU_bash \
     GNU_bc \
     GNU_binutils \
+    GNU_bison \
+    GNU_coreutils \
     GNU_cpio \
     GNU_dejagnu \
+    GNU_diffutils \
     GNU_ed \
     GNU_findutils \
     GNU_gawk \
@@ -89,9 +91,13 @@ for dir in \
     GNU_gdbm \
     GNU_grep \
     GNU_groff \
+    GNU_grub \
+    GNU_gsl \
     GNU_gzip \
     GNU_indent \
     GNU_less \
+    GNU_libtool \
+    GNU_m4 \
     GNU_make \
     GNU_patch \
     GNU_rcs \
@@ -101,6 +107,7 @@ for dir in \
     GNU_tar \
     GNU_texinfo \
     GNU_uucp \
+    GNE_which \
     LDP_man-pages \
     SysVinit \
     acl \
@@ -117,6 +124,7 @@ for dir in \
     cron \
     cups \
     cvsup \
+    dblatex \
     dhcp \
     dhcp2 \
     dhcpcd \
@@ -124,6 +132,7 @@ for dir in \
     ebtables \
     e2compr-ancillary \
     e2fsprogs \
+    ebtables \
     eject \
     expect \
     fetchmail \
@@ -136,14 +145,16 @@ for dir in \
     ipchains-scripts \
     ipfwadm \
     iptables \
+    itstool \
+    kmod \
     ld.so \
-    lilo \
     lids \
-    linux-man9 \
+    lilo \
     lpr-linux \
     majordomo \
     man \
     man-db \
+    meson \
     microcode_ctl \
     mirrordir \
     module-init-tools \
@@ -156,22 +167,26 @@ for dir in \
     netkit \
     nfs-server \
     nfs-utils \
+    nginx \
     pciutils \
     pcmcia-cs \
     ppp \
     procinfo \
+    procmail \
     procps \
     psmisc \
+    qpdf \
     quota \
     rdate \
     reiserfsprogs \
     rp-pppoe \
     rpm \
-    rsync \
     rssh \
+    rsync \
     sendmail \
     setserial \
-    smartmontools \
+    shadow \
+    subversion \
     sudo \
     sysklogd \
     sysstat \
@@ -179,17 +194,18 @@ for dir in \
     tcpdump \
     tcsh \
     ucd-snmp \
+    upower \
     util-linux \
     uudeview \
     vsftpd \
     wsdd \
     wu-ftpd \
     xinetd \
+    xz \
     yp-tools \
-    ypbind-mt \
-    ypserv \
     ypbind \
-    zebedee
+    ypbind-mt \
+    ypserv
 do
 	for i in `find ./manual/$dir/ -regex ".*/man./.+\.."`
 	do
