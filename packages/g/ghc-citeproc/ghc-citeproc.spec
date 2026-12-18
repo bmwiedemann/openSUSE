@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.14.2
+Version:        0.14.3
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Generates citations and bibliography from CSL styles
@@ -36,7 +36,7 @@ BuildRequires:  ghc-base-devel
 BuildRequires:  ghc-bytestring-devel
 BuildRequires:  ghc-case-insensitive-devel
 BuildRequires:  ghc-containers-devel
-BuildRequires:  ghc-data-default-devel
+BuildRequires:  ghc-fast-xml-devel
 BuildRequires:  ghc-file-embed-devel
 BuildRequires:  ghc-filepath-devel
 BuildRequires:  ghc-pandoc-types-devel
@@ -49,7 +49,6 @@ BuildRequires:  ghc-transformers-devel
 BuildRequires:  ghc-unicode-collation-devel
 BuildRequires:  ghc-uniplate-devel
 BuildRequires:  ghc-vector-devel
-BuildRequires:  ghc-xml-conduit-devel
 ExcludeArch:    %{ix86}
 %if %{with ghc_prof}
 BuildRequires:  ghc-aeson-pretty-prof
@@ -59,7 +58,7 @@ BuildRequires:  ghc-base-prof
 BuildRequires:  ghc-bytestring-prof
 BuildRequires:  ghc-case-insensitive-prof
 BuildRequires:  ghc-containers-prof
-BuildRequires:  ghc-data-default-prof
+BuildRequires:  ghc-fast-xml-prof
 BuildRequires:  ghc-file-embed-prof
 BuildRequires:  ghc-filepath-prof
 BuildRequires:  ghc-pandoc-types-prof
@@ -71,7 +70,6 @@ BuildRequires:  ghc-transformers-prof
 BuildRequires:  ghc-unicode-collation-prof
 BuildRequires:  ghc-uniplate-prof
 BuildRequires:  ghc-vector-prof
-BuildRequires:  ghc-xml-conduit-prof
 %endif
 %if %{with tests}
 BuildRequires:  ghc-Diff-devel
