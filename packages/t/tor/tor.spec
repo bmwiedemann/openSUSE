@@ -84,6 +84,9 @@ for high-stakes anonymity.
 %autosetup -p1
 
 %build
+# libseccomp installs seccomp.h in /usr/include/libseccomp; without this, configure
+# does not find it and tor is built without support for "Sandbox 1".
+export CPPFLAGS="$CPPFLAGS $(pkg-config --cflags libseccomp)"
 %configure \
 	--disable-silent-rules \
 	--with-tor-user=%{toruser} \

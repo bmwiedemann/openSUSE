@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 16:27:23 UTC 2026 - Timo Schusser <opensuse@zeta17.eu>
+
+- Pass the libseccomp include path to configure: seccomp.h lives in
+  /usr/include/libseccomp, so configure did not find it and tor was
+  built without support for the "Sandbox 1" option.
+
+-------------------------------------------------------------------
 Fri Dec 04 05:34:52 UTC 2026 - Bernhard M. Wiedemann <bwiedemann@suse.de>
 
 - Update to 0.4.9.18
