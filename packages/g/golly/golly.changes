@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:40:41 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 5.1:
+  * The Linux GUI is now built with GTK3 and follows desktop
+    theme colors, so it is readable in dark mode.
+  * Add a geturl Lua command to download a file from a URL;
+    getfiles returns nil for a missing directory.
+  * Update Lua to 5.5.0.
+  * Accept Hensel format rules without a slash and report errors in
+    the table and tree data of rule files better.
+  * Fix a freeze or crash after modifying an active .rule file and
+    then doing Reset/Undo/Redo.
+  * Add many new patterns, including Fredkin and replicator rules
+    on hexagonal and von Neumann grids.
+- Drop golly-5.0-popcount-ambiguous.patch, fixed upstream.
+
+-------------------------------------------------------------------
 Fri Aug  7 11:03:21 UTC 2026 - Antoine Belvire <antoine.belvire@opensuse.org>
 
 - Add golly-5.0-popcount-ambiguous.patch: Fix build with recent gcc.
@@ -173,4 +190,3 @@ Thu Jun  2 15:55:58 UTC 2011 - prusnak@opensuse.org
 Tue Feb 23 21:43:32 UTC 2010 - prusnak@suse.cz
 
 - created package
-

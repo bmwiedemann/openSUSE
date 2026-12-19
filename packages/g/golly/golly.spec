@@ -17,25 +17,24 @@
 
 
 Name:           golly
-Version:        5.0
+Version:        5.1
 Release:        0
 Summary:        Tool for exploring Game of Life and other automata
 License:        GPL-2.0-or-later
-Group:          Amusements/Toys/Graphics
 URL:            https://golly.sourceforge.io
 Source0:        https://downloads.sourceforge.net/%{name}/%{name}-%{version}-src.tar.gz
 Source1:        %{name}.desktop
-# PATCH-FIX-UPSTREAM golly-5.0-popcount-ambiguous.patch -- fix compilation with recent gcc
-Patch0:         golly-5.0-popcount-ambiguous.patch
-BuildRequires:  SDL2-devel
 BuildRequires:  c++_compiler
 BuildRequires:  chrpath
 BuildRequires:  desktop-file-utils
 BuildRequires:  fdupes
-BuildRequires:  python3-devel
+BuildRequires:  pkgconfig
 BuildRequires:  python3-setuptools
 BuildRequires:  wxGTK3-devel >= 3.1.5
-BuildRequires:  zlib-devel
+BuildRequires:  pkgconfig(python3)
+BuildRequires:  pkgconfig(python3-embed)
+BuildRequires:  pkgconfig(sdl2)
+BuildRequires:  pkgconfig(zlib)
 Requires:       %{name}-assets = %{version}
 Requires:       python3 >= 3.3
 
@@ -65,7 +64,6 @@ Key features:
 
 %package assets
 Summary:        Assets for %{name}
-Group:          Amusements/Toys/Graphics
 BuildArch:      noarch
 
 %description assets
@@ -73,7 +71,6 @@ This package contains assets for %{name}: Help, rules, patterns and scripts.
 
 %package devel
 Summary:        Development files for %{name}
-Group:          Development/Libraries/C and C++
 Requires:       %{name} = %{version}
 
 %description devel
@@ -81,11 +78,11 @@ This package contains header files and libraries needed to develop applications
 that use %{name}.
 
 %prep
-%autosetup -n %{name}-%{version}-src -p1
+%autosetup -n %{name}-%{version}-src
 rm -v {Help/Lexicon/modify.pl,docs/Build.html}
 
 %build
-%set_build_flags
+%{set_build_flags}
 export GOLLYDIR=%{_datadir}/%{name}
 cd gui-wx
 %make_build -f makefile-gtk
