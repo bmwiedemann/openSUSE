@@ -1,4 +1,68 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:10:11 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 4.1.0:
+  * Features
+    - exclude more binary file extensions by default (#665)
+      (d223877)
+    - warn when explicitly passed file is skipped (#639) (d2e1355)
+  * Bug Fixes
+    - accept max_line_length = off and unset, report an invalid
+      value once (#663) (e292405)
+    - accept uppercase values for editorconfig properties (#646)
+      (66b485a)
+    - check each line of a file with end_of_line = cr (#664)
+      (4596ccf)
+    - encoding: allow backspace control character in text files
+      (#634) (a453f70), refs #591
+    - escape file paths and messages in github-actions output
+      (#654) (e1f0a3a)
+    - exclude generated GitHub Actions workflow lockfile (#667)
+      (b2ab6d5)
+    - honor charset when applying --fix (#647) (24aa7d9)
+    - ignore a carriage return inside an LF line (#658) (03fff05)
+    - keep checking a file past a line longer than 64 KiB (#643)
+      (2d5e114)
+    - report a file that cannot be read instead of panicking (#644)
+      (f89bd1e)
+    - report a file that cannot be read when validating it instead
+      of panicking (#672) (c8eb78f)
+    - report an unparsable max_line_length instead of skipping the
+      check (#659) (e2cb1f3)
+    - use git ls-files -z so files with non-ASCII names are checked
+      (#650) (0d3fd11)
+    - use of 'amount of' in user-facing messages (#662) (719b7fa)
+  * Performance Improvements
+    - compile the indent_size pattern once per indent size (#671)
+      (8eeb512)
+  * Dependencies
+    - chore(deps): update Go modules, commitlint and pre-commit
+      hooks (#669)
+    - chore(deps): bump github.com/gkampitakis/go-snaps from 0.5.25
+      to 0.5.26 (#660)
+    - chore(deps): bump anchore/sbom-action from 0.24.3 to 0.24.4
+      (#661)
+    - chore(deps): bump github.com/gkampitakis/ciinfo from 0.3.4 to
+      0.3.5 (#657)
+    - chore(deps): bump golang.org/x/text from 0.43.0 to 0.44.0
+      (#656)
+    - chore(deps): bump docker/login-action from 4.7.0 to 4.8.0
+      (#655)
+    - chore(deps): bump github.com/gkampitakis/go-snaps from 0.5.24
+      to 0.5.25 (#652)
+    - chore(deps): bump github.com/gkampitakis/go-snaps from 0.5.23
+      to 0.5.24 (#649)
+    - chore(deps): bump docker/login-action from 4.6.0 to 4.7.0
+      (#648)
+    - chore(deps): bump github.com/gabriel-vasile/mimetype (#645)
+    - chore(deps): bump golang.org/x/text from 0.42.0 to 0.43.0
+      (#640)
+    - chore(deps): bump anchore/sbom-action from 0.24.2 to 0.24.3
+      (#636)
+    - chore(deps): bump
+      github.com/editorconfig/editorconfig-core-go/v2 (#631)
+
+-------------------------------------------------------------------
 Mon Sep 21 05:29:05 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 4.0.2:

@@ -17,7 +17,7 @@
 
 
 Name:           editorconfig-checker
-Version:        4.0.2
+Version:        4.1.0
 Release:        0
 Summary:        Tool to verify that your files are in harmony with your .editorconfig
 License:        MIT
@@ -26,9 +26,8 @@ Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  bash-completion
 BuildRequires:  fish
+BuildRequires:  go1.27 >= 1.27.5
 BuildRequires:  zsh
-# really require 1.27.0, not rc3 or similar
-BuildRequires:  go1.27 >= 1.27.0
 Provides:       ec = %{version}
 
 %description
