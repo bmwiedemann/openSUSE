@@ -17,7 +17,7 @@
 
 
 Name:           regal
-Version:        0.43.0
+Version:        0.45.0
 Release:        0
 Summary:        Linter and language server for Rego
 License:        Apache-2.0
@@ -27,7 +27,7 @@ Source1:        vendor.tar.gz
 BuildRequires:  bash-completion
 BuildRequires:  fish
 BuildRequires:  zsh
-BuildRequires:  golang(API) >= 1.26
+BuildRequires:  golang(API) >= 1.27
 
 %description
 Regal is a linter and language server for Rego, making your Rego magnificent,

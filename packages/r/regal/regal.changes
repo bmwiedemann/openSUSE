@@ -1,4 +1,205 @@
 -------------------------------------------------------------------
+Sat Dec 19 08:14:17 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.45.0 (0.44.0 was not released):
+  Details on new features and rules see
+  https://github.com/open-policy-agent/regal/releases/tag/v0.45.0
+  * Bug Fixes
+    - Fix directory-package-mismatch reporting on Dockerfile.rego
+      files (#2125)
+    - Fix data races in the language server while it compiled
+      embedded modules (#2124)
+    - Fix a circular-import false positive when several files share
+      a package (#2158)
+    - Fix a false positive in use-some-for-output-vars (#2192) and
+      variables not found in function argument pattern matching
+      (#2194).
+    - Fix regal test --var-values so it shows failure details
+      (#2189)
+    - Fix the version check still running when it was disabled in
+      configuration (#2155).
+    - Fix the debug adapter so it skips irrelevant directories when
+      it loads a workspace (#2169)
+    - Fix the pre-commit hook download script so it pins the Regal
+      version to the hook revision (#2096, #2199)
+    - Fix non-string object keys in value encoding (#2116) and a
+      case-sensitivity issue when reading debug properties (#2121).
+    - Fix an issue found in the missing-metadata rule (#2197).
+    - Fix the language server reporting constant-condition where
+      regal lint did not (#2223).
+    - Fix rename and find references so they only touch local
+      variables in their own scope (#2224).
+    - defer-assignment now also flags destructuring of arrays and
+      objects (#2237).
+    - Fix a false positive in non-loop-expression for walk inside a
+      comprehension (#2231).
+  * Various Improvements
+    - var-shadows-builtin has a new except-names option, for names
+      like http or uri that you want to allow (#2186)
+    - messy-rule has a new allow-separate-defaults option, so
+      default definitions can be grouped apart from the other rule
+      definitions (#2206)
+    - Configuration loading is now shared between lint, fix and the
+      language server (#2141, #2184), and it is validated up front
+      (#2182).
+    - Documentation fixes (#2110, #2112, #2142, #2157).
+  * Changelog
+    - 2610317: build(deps): bump dprint in /build in the
+      dependencies group (#2107)
+    - b763a72: build(deps): bump the dependencies group with 2
+      updates (#2105)
+    - 2508e1a: build(deps): bump the dependencies group with 4
+      updates (#2106)
+    - 8873f8a: build(deps): bump markdown-it from 14.3.0 to 14.3.2
+      in /build (#2108)
+    - d26d4c8: build(deps): bump brace-expansion from 5.0.9 to
+      5.0.12 in /build (#2109)
+    - d50b317: lsp/eval: Implement selection evaluation (#2104)
+    - 1ae8e34: Fix typos in documentation (#2110)
+    - 81fc1ab: docs: Fix dead zed-rego and Slack links (#2112)
+    - f8c50ed: Go 1.27, golangci-lint 2.24 (#2111)
+    - e673bb3: No more jsoniter, no more json/v1, no more tears
+      (#2118)
+    - 50d5031: lsp: Support batching and aggregating of test runs
+      (#2117)
+    - 4813a37: encoding: Fix non-string object keys in value
+      encoding (#2116)
+    - 7f6eb6c: Clean up code for creating LSP eval queries (#2120)
+    - b867f44: Use case insensitive unmarshal for Debug props
+      (#2121)
+    - 743fc1f: Reduce Evaluate command execution time by 75%
+      (#2122)
+    - 5193a10: rules: Ignore Dockerfile.rego in
+      directory-package-mismatch (#2125)
+    - 71fb718: lsp: Handle includeDeclaration param in references
+      (#2127)
+    - 074b4d4: Encoding/decoding code refactor (#2130)
+    - d5daeef: fix(lsp): eliminate data races during concurrent
+      embedded module compilation and connection setup (#2124)
+    - 510f289: Enable decorder linter (#2132)
+    - d2269ce: lsp: Implement find references for imported pkgs
+      (#2128)
+    - f1c6c13: build: Remove MacOS / Intel build (#2133)
+    - 52ff3c5: Enable funcorder linter (#2134)
+    - 37efd2d: lsp: Support finding references from arg use (#2129)
+    - c5f0f84: Enable funlen linter (#2140)
+    - 1fc8d32: docs: Fix wrong 'prefer' snippets in
+      prefer-string-interpolation (#2142)
+    - 18167d8: build(deps): bump markdown-it from 14.3.2 to 14.3.3
+      in /build (#2131)
+    - 6d26537: Improved configuration loading and merging (#2141)
+    - aa66f48: Report redundant future keyword imports (#2144)
+    - 721b07f: feat(rules): add bugs/impossible-default (#2114)
+    - f0aed22: build(deps): bump OPA to v1.22.0 (#2147)
+    - 09dae63: build(deps): bump js-yaml and markdownlint-cli in
+      /build (#2148)
+    - b93c6ed: build(deps): bump the dependencies group with 7
+      updates (#2153)
+    - 755a10a: build(deps): bump dprint in /build in the
+      dependencies group (#2152)
+    - 2563e33: build(deps): bump the dependencies group with 3
+      updates (#2151)
+    - 58fcfaa: Rule: inconsistent-metadata-indentation (#2143)
+    - c09ed09: fix: Disabling the version check now disables the
+      version check (#2155)
+    - d4a005d: docs: Update zed-rego link (#2157)
+    - 4bc485c: build(deps): bump OPA to v1.22.2 (#2160)
+    - 875fdde: lsp: Support find ref for assigned vars (#2159)
+    - e12d52f: bundle/ast: Fix bug in static_prefix (#2164)
+    - 62793b6: lsp: Support finding references for rules and funcs
+      (#2162)
+    - 9b6ac9e: lsp: Support find ref via import aliases (#2163)
+    - 344d4d0: bundle: Various small Rego improvements (#2166)
+    - e46ebea: lsp: Support finding refs for packages (#2167)
+    - 2febd3e: roast: Remove duplicate data from else nodes (#2168)
+    - 6b20a55: fix: circular-import conflict with multiple files in
+      the same package (#2158)
+    - b309534: lsp: fix path handling on Windows (#2150)
+    - effe45e: lsp: Use shared references for highlight, rename and
+      linked editing (#2170)
+    - cbe1209: compile: Skip compiler stages when building only
+      embedded modules (#2178)
+    - c4908c6: rules: flag inconsistent array indentation in
+      metadata (#2156)
+    - b36afd7: roast: Remove more cruft inherited from OPA AST
+      (#2177)
+    - 4e7a354: bundle: escape slashes in rule_tree paths (#2180)
+    - 30e038d: internal: Improve Walker implementation (#2179)
+    - 013f19c: lsp: add textDocument/declaration implementation
+      (#2183)
+    - e9c3d15: config: Share config loading between lint, fix, lsp
+      (#2184)
+    - 0b12e37: Validate configuration in Rego prepare phase (#2182)
+    - 80d264c: refactor: Decouple templating from language server
+      (#2185)
+    - 495c39e: Traverse function args to find vars in pattern
+      matching (#2194)
+    - d7d6448: Fix false positive in use-some-for-output-vars
+      (#2192)
+    - a1980a4: lsp: textDocument/documentSymbol & workspace/symbol
+      handlers in Rego (#2190)
+    - a152c8b: fix: show failure details for regal test
+      --var-values (#2189)
+    - f195b58: bundle: Add except-names option to
+      var-shadows-builtin (#2186)
+    - 84fb6fc: fix: pin regal version to pre-commit hook revision
+      in download script (#2096)
+    - 1130817: build: Address latest re-download bug in precommit
+      (#2199)
+    - b426523: cmd: Share workspace setup for fix and lint (#2200)
+    - 1d05a10: refactor: Avoid splitting raw policy in tests
+      (#2196)
+    - 1ec4062: Fix issue found in missing-metadata rule (#2197)
+    - 3fdc1bc: lsp/testing: Use @ rather than | for cursor tests
+      (#2201)
+    - 0b1ba03: ast: Add declarations_in_scope for local variables
+      (#2202)
+    - e49c5ac: Use label in document symbol server capabilities
+      (#2203)
+    - 7d4848b: dap: Skip irrelevant directories when the debugger
+      loads a workspace (#2169)
+    - 9fa1189: files: Narrow unexpanded load path fallbacks (#2204)
+    - 4e9ff61: build: Release a windows/arm64 binary (#2208)
+    - 4e4db65: build(deps): bump the dependencies group with 7
+      updates (#2211)
+    - 09434f9: OPA v1.23.0 (#2216)
+    - 4b33891: bundle: Add allow-separate-defaults option to
+      messy-rule (#2206)
+    - 37da32c: build(deps): bump minimatch and markdownlint-cli in
+      /build (#2217)
+    - fd3bf89: build(deps): bump dprint (#2218)
+    - b263c7d: docs: fix dead link to OPA capabilities docs (#2220)
+    - 79a7a2c: Fix language server falsely reporting
+      constant-condition (#2223)
+    - ce08280: lsp: Only find local variables in their own scope
+      (#2224)
+    - 4c19120: Fix false positive in non-loop-expression for walk
+      in comprehension (#2231)
+    - 1bb9210: deps: Update OPA to 1.23.2 (#2235)
+    - 31bdb45: lsp: Return an error for an invalid rename name
+      (#2221)
+    - c8d5e9c: Rule: asserting-nothing (#2225)
+    - b68092e: lsp/find: Find the decl for var from where used
+      (#2230)
+    - 3eb65fe: lsp/references: Use the shared scope check for
+      imports (#2232)
+    - 54291be: lsp/references: Find rules by the full head path
+      (#2234)
+    - 4ea374c: OPA v1.23.3 (#2236)
+    - 300aca0: docs/naming: Use Go to Definition everywhere (#2233)
+    - d41c921: Include destructuring of arrays/objects in
+      defer-assignment (#2237)
+    - d5678c2: Various improvements in bundled Rego (#2239)
+    - 5269083: lsp/declaration: Go to the decl for all local vars
+      (#2240)
+    - cc45970: Rule: unused-ignore-directive (#2215)
+    - 45a1317: fix(dap): reject breakpoints on blank or missing
+      lines (#2226)
+    - d7e5505: lsp/definition: GtD in Rego, without Go Oracle
+      (#2241)
+    - f38f715: Remove unused types (#2242)
+
+-------------------------------------------------------------------
 Thu Oct 01 04:59:05 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.43.0:
