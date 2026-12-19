@@ -18,7 +18,7 @@
 
 %define directory_name rke2
 %define binary_name rke2
-%define kubernetes_version v1.35.11
+%define kubernetes_version v1.35.12
 %define kubernetes_version_major_minor 1.35
 %define kubernetes_version_next 1.36
 # check the upstream dependency file and adapt according to the 'golang: upstream version'
@@ -31,7 +31,7 @@
 %define min_required_golang_minor_version 1.26.11
 
 Name:           rke2-1.35
-Version:        1.35.11+rke2r1
+Version:        1.35.12+rke2r1
 Release:        0
 Summary:        Rancher Kubernetes Engine
 License:        Apache-2.0

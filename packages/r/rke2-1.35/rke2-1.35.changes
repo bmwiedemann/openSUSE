@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec 19 18:25:49 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.35.12+rke2r1:
+  * This release updates Kubernetes to v1.35.12, and fixes a number
+    of issues.
+  * Details see
+    https://github.com/rancher/rke2/releases/tag/v1.35.12+rke2r1
+
+-------------------------------------------------------------------
 Sat Dec  5 14:42:20 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.35.11+rke2r1:
