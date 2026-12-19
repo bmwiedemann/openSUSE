@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sat Dec 19 06:47:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.165 (crosses 0.1.164; templates
+  grow 795 to 802):
+  * 0.1.164 adds 7 template JSONs: Seedance 2.6 text-,
+    image- and reference-to-video and video editing,
+    and Quiver Arrow 2.5 image-to-SVG, text-to-SVG and
+    icon set, plus refreshed search indexes
+  * 0.1.164 refreshes 29 existing templates, including
+    reworked Seedance 2.5 video-extend, SenseNova U1.6
+    text-to-image and exploded-view templates
+  * 0.1.165 refreshes the search indexes only; no
+    template JSON changes
+- No code or dependency change: the sdist still declares
+  no runtime requirements
+
+-------------------------------------------------------------------
 Thu Dec 17 07:29:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.163 (crosses 0.1.162; templates
