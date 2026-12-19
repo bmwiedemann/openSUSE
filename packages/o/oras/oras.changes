@@ -1,4 +1,214 @@
 -------------------------------------------------------------------
+Sat Dec 19 08:19:47 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.5.0:
+  * Highlights
+    - Push from stdin. oras push <ref> - streams piped content to
+      the registry or OCI layout without a temporary file, with
+      live progress (#2426). oras blob push <ref> - no longer needs
+      --size and a digest. ORAS works them out while uploading and
+      prints the digest (#2473)
+    - Choose TLS key exchanges, including post-quantum ones.
+      --tls-key-exchange (and --from-/--to- variants for oras copy)
+      sets which key exchanges ORAS offers, by IANA group name, for
+      example --tls-key-exchange mlkem1024,secp384r1mlkem1024 for
+      CNSA 2.0 only (#2532, fixes #2481)
+    - Credentials for a namespace or repository. oras login
+      localhost:5000/team stores a credential for that namespace or
+      repository (#2543, fixes #2541), and oras logout prints the
+      credential key it removed (#2544, fixes #2542)
+    - Default --concurrency is now 8 (was 3), the same as the
+      oras-go v3 default (#2430)
+    - New experimental oras check command to verify that an
+      artifact or a whole OCI image layout is complete and intact.
+      See Experimental
+    - oras backup and oras restore handle several repositories in
+      one backup. See Experimental
+    - Experimental oras push --recursive pushes a directory tree as
+      hierarchical manifests that oras pull restores (#2045)
+  * Breaking changes
+    - oras restore (experimental) treats its argument as
+      <registry>[/<namespace>] and restores each artifact to
+      <target>/<source repository>, so a backup of several
+      repositories can be restored in one command. Backups that
+      hold only tags, made by earlier versions, still restore to
+      the given <registry>/<repository>. Add
+      --preserve-source-registry to keep the source registry in the
+      target path (#2376, fixes #2364)
+  * Experimental
+    - oras check (#2362). Reads the manifest, config and every
+      layer of an artifact, checks each one against its digest and
+      size, reports every problem it finds, and exits non-zero if
+      anything fails
+      - Check a whole OCI layout directory or tar archive with oras
+        check --oci-layout <path> (#2372)
+      - --include-referrers also checks referrers, including
+        referrers of index children and referrers of referrers
+        (#2445)
+      - Check several tags at once: localhost:5000/hello:v1,v2,v3
+        (#2440)
+      - --format json and --format go-template output (#2425)
+      - Byte progress on a terminal (#2442, fixes #2361)
+      - Reworked internals (#2483)
+    - oras backup
+      - Back up several repositories into one OCI layout. Blobs
+        shared between repositories are stored once (#2428)
+      - --include-referrers keeps each repository's referrers
+        separately, using the OCI referrers tag schema (#2505)
+      - --platform backs up only the matching platform (#2375,
+        fixes #1793). It accepts several platforms and stores a
+        filtered index (#2458, fixes #2381). It warns when the
+        referrers of an index are left out (#2424, fixes #2382)
+      - The full reference, such as localhost:5000/repo:v1, is
+        stored in org.opencontainers.image.ref.name (#1904)
+      - A failed backup to a .tar file no longer leaves an empty
+        file behind (#2348)
+    - oras restore
+      - --include [<registry>/]<repository>[:<tag>] selects which
+        artifacts to restore (#2405)
+      - --preserve-source-registry accepts a source registry with a
+        port and encodes it as registry.lan_5000 (#2402)
+      - Warns before replacing a multi-arch tag with a
+        single-platform manifest (#2403)
+    - oras push --recursive (#2045). Extra tags of a recursive push
+      to an --oci-layout-path are stored under the repository
+      (#2419, fixes #2417)
+    - ORAS_EXPERIMENTAL_CLIENT_BUILDER=1 builds the registry client
+      with oras-go's ClientBuilder (#2477 and #2465)
+    - With ORAS_EXPERIMENTAL_CONTAINERS_CONFIG set, the source and
+      destination of oras copy share the authentication cache
+      (#2391)
+  * New features
+    - oras pull --max-unpack-size limits how large each unpacked
+      layer can grow. The default is 0 (no limit) (#2562)
+    - oras push and oras attach print upload progress every 30
+      seconds when no TTY is attached, so slow uploads in CI don't
+      look hung (#2508)
+    - SOURCE_DATE_EPOCH sets the timestamps of oras push and oras
+      attach, for reproducible artifacts (#2039)
+    - oras repo ls --oci-layout-path lists the repositories in an
+      OCI layout, such as one made by oras backup (#2503, fixes
+      #1770)
+    - oras repo tags --concurrency (#2453, fixes #823)
+    - oras copy --platform warns before replacing a multi-arch tag
+      with a single-platform manifest (#2404, fixes #2395)
+    - --resolve accepts an IPv6 address in brackets, as curl does:
+      host:443:[::1] (#2566, fixes #2564)
+  * Behavior changes
+    - oras copy --recursive (-r) is deprecated. Use
+      --include-referrers. The old flag still works but prints a
+      warning (#2410, fixes #2408)
+    - Credentials given on the command line (-u/-p,
+      --password-stdin, --identity-token, --identity-token-stdin)
+      are sent only to the target registry. Other hosts, such as a
+      cross-host upload location or redirect, use the credential
+      store (#2392, fixes #2384; #2396, fixes #2393; #2397, fixes
+      #2394)
+    - oras logout fails when there is no credential to remove,
+      including when the credential is only in a later
+      --registry-config file (#2527, fixes #2526; #2548, fixes
+      #2547; #2553, fixes #2551). It accepts a URL scheme and a
+      trailing slash (#2554)
+    - Commands that need an existing OCI layout (tag, attach,
+      manifest delete, blob delete, manifest index create, manifest
+      index update, restore) no longer create an empty layout when
+      the path is missing (#2378, fixes #2377; #2456, fixes #2455;
+      #2487, fixes #2486)
+    - Invalid OCI layout tags are rejected before anything is
+      written (#2311, fixes #2474; #2492, fixes #2310)
+    - An invalid --template or --format go-template= fails before
+      the command pushes, attaches or pulls anything (#2557, fixes
+      #2555)
+    - --concurrency below 1 is rejected (#2400, fixes #2399)
+    - oras repo tags with a digest that does not exist fails, as it
+      already did for a missing tag (#2357, fixes #2354)
+    - --annotation-file rejects anything after the JSON object
+      (#2576). Its error now shows the expected format instead of a
+      docs link (#2549, fixes #2540)
+    - With ORAS_CACHE set, a tag is resolved with a HEAD request
+      and cached content is served on a hit (#2330)
+  * Bug fixes
+    - oras push and oras attach accept a $config title annotation,
+      as in the manifest config guide (#2494, fixes #2493; #2530)
+    - oras attach accepts --config as the only content (#2583)
+    - oras copy <repo>@<digest> --platform ... works again with
+      oras-go v3.1.0 (#2461, fixes #2460)
+    - oras copy to a destination without a tag applies the extra
+      tags by digest (#2350, fixes #2349)
+    - oras pull
+      - Lists the --config file in --format json and go-template
+        output (#2535, fixes #2534), and lists it once when
+        --config matches its title (#2577, fixes #2575)
+      - Lists a file shared by several manifests once (#2574)
+      - No longer reports an unnamed config as a skipped layer
+        (#2573, fixes #2572)
+      - Reports a directory pushed by ORAS 1.3.x as a directory
+        (#2586)
+    - oras blob fetch --output leaves the file untouched when the
+      fetch fails (#2537, fixes #2536)
+    - oras manifest index update --remove checks every digest
+      before reporting any as removed (#2539, fixes #2538)
+    - --oci-layout-path with a repository-qualified reference
+      - oras tag stores the new tag under the repository (#2374,
+        fixes #2373), as push, cp, manifest push and manifest index
+        create do for extra tags (#2370)
+      - Extra tags are reported by the name they are stored under
+        (#2558, fixes #2559)
+      - oras repo tags filters by repository and finds tags by
+        repository digest (#2353, fixes #2352). --last works in the
+        repository (#2418, fixes #2415)
+    - oras repo ls --last with a namespace accepts a name the
+      command printed (#2581)
+    - --resolve rules match the host regardless of case, and
+      invalid ports are rejected (#2582)
+    - An --oci-layout path can contain @ (#2565, fixes #2563)
+    - oras manifest fetch --format json or go-template warns when
+      the content cannot be parsed, instead of showing null without
+      a message (#2516, fixes #1335)
+    - oras discover --format tree keeps multi-line annotation
+      values inside the tree (#2515) and lists annotations in
+      sorted order (#2346, fixes #2345)
+    - go-template output prints large integers without scientific
+      notation (#2344, fixes #2343)
+    - Sizes just under a unit boundary are shown in the larger
+      unit, such as 1 MB instead of 1024 KB (#2337)
+    - Long progress names are cut on character boundaries (#2507)
+  * Release and packaging
+    - Release binaries are built with Go 1.27 (#2482)
+    - Release keys that had been removed from KEYS are back, so
+      earlier releases verify again, and KEYS is now append-only
+      (#2365)
+    - Releases are tagged and published by workflow after the
+      maintainer vote on the release PR (#2438; #2457, #2454,
+      #2470; #2452; #2471; #2339, fixes #2338)
+  * Dependencies
+    - github.com/oras-project/oras-go/v3 v3.0.0 → v3.1.0 (#2461)
+    - golang.org/x/term v0.48.0 → v0.49.0 (#2569)
+    - Container base images: golang 1.27.5-alpine (#2355, #2579)
+      and alpine 3.25.0 (#2517)
+    - GitHub Actions and e2e test dependency updates (#2356, #2447,
+      #2509, #2570, #2571, #2580, #2593)
+  * Other
+    - Maintainers: welcome @TanvirTian as a maintainer (#2468).
+      Sylvia Lei moves to emeritus maintainer (#2528)
+    - Docs: command examples moved to the cobra Example field and
+      polished (#2498, #2524; #2502). Typo fixes (#2342). How
+      release-ghcr moves rolling image tags (#2368)
+    - Refactoring: HTTP debug logging uses oras-go's
+      LoggingTransport (#2462, #2463). Simpler Target and Remote
+      layering (#2333)
+    - Tests: unit tests pass and run in CI on Windows (#2518,
+      #2591). TLS and mutual TLS e2e tests (#2520). Registry client
+      characterization tests (#2390). e2e fixes (#2472; #2491;
+      #2568, fixes #2567). Coverage from KinD e2e tests (#2340,
+      #2341)
+    - CI: conventional commit PR titles (#2450), tighter workflow
+      permissions (#2416; #2433, #2476), simpler matrices (#2439,
+      #2441, #2435), and CODEOWNERS uses the maintainers team
+      (#2529).
+      Removed deprecated gomodguard configuration (#2444)
+
+-------------------------------------------------------------------
 Wed Nov 18 07:27:34 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.4.0:
