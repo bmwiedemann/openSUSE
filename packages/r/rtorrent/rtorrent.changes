@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 19 00:47:45 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 0.16.30
+  * Refuse session save commands with input_error when the session
+    manager is inactive.
+  * Protect download directories from unsafe paths.
+
+-------------------------------------------------------------------
 Sun Dec  6 23:25:11 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 0.16.29
