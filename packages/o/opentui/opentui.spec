@@ -37,7 +37,7 @@
 %global ffmpeg_version 9.0.2
 %global zlib_version 1.4
 Name:           opentui
-Version:        0.9.18
+Version:        0.9.19
 Release:        0
 Summary:        Library for building terminal user interfaces
 # MIT upstream; everything below is compiled into libopentui.so: miniaudio

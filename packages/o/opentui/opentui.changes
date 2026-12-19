@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sat Dec 19 08:05:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.19:
+  * Box and ScrollBox root take a border style and color
+    per side; EmbeddedTerminal gets host-palette defaults
+    (setDefaultColors) and drag autoscroll.
+  * Security: a bracketed paste keeps only its first
+    4 MiB, so a client without an end marker can no
+    longer grow memory unboundedly.
+  * React key/paste updates commit before the next key;
+    a suspending transition keeps the visible page.
+  * SIGTSTP from outside restores the terminal on stop
+    and resumes on continue; Input maxLength cuts only
+    between grapheme clusters.
+  * Many more fixes; see upstream's release notes.
+- Zig 0.17.1, FFmpeg 9.0.2, zlib 1.4, vendored zig-deps
+  and grammar pins unchanged; all four patches apply
+  as-is (offsets only).
+
+-------------------------------------------------------------------
 Thu Dec 17 12:40:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.18, covering 0.9.14, 0.9.15, 0.9.16,

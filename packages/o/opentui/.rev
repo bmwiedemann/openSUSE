@@ -136,4 +136,14 @@ opentui = 0.5.14 exactly.</comment>
 </comment>
     <requestid>1406814</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>4480602b7e980e153023d7bd2deb8326</srcmd5>
+    <version>0.9.19</version>
+    <time>1797715613</time>
+    <user>dimstar_suse</user>
+    <comment>Update opentui to 0.9.19.
+- Lockstep with opencode 2.6.4, which pins @opentui/* 0.9.19.
+- Bracketed paste capped at 4 MiB (security), per-side borders.</comment>
+    <requestid>1407312</requestid>
+  </revision>
 </revisionlist>
