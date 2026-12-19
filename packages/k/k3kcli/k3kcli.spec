@@ -17,14 +17,14 @@
 
 
 Name:           k3kcli
-Version:        1.2.1
+Version:        1.3.0
 Release:        0
 Summary:        Kubernetes in Kubernetes
 License:        Apache-2.0
 URL:            https://github.com/rancher/k3k
 Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
-BuildRequires:  go1.26 >= 1.26.10
+BuildRequires:  go1.27 >= 1.27.4
 
 %description
 A Kubernetes in Kubernetes tool, k3k provides a way to run multiple embedded
