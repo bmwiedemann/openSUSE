@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:44:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.3.4:
+  * Changes in 1.3.2: add TranscriptChannel, wired into the
+    Pregel runtime; bump its version on unchanged writes;
+    make subgraph drains safe to resume
+  * Changes in 1.3.3: deprecate v3 event streaming
+    (stream_events/astream_events with version="v3" and the
+    langgraph.stream module; removed in 1.4.0); let two runs
+    on one TranscriptChannel thread both finish; stop an
+    async run once one of its saves has failed; only project
+    finalized AIMessages into run.messages
+  * Changes in 1.3.4: deprecate step_timeout on invoke() and
+    stream()
+  * Raise python-langgraph-sdk floor to >= 0.4.16 and
+    python-langgraph-checkpoint floor to >= 4.4.1 per upstream
+
+-------------------------------------------------------------------
 Thu Dec 10 02:30:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.3.1:

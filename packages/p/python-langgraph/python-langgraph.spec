@@ -17,7 +17,7 @@
 
 
 Name:           python-langgraph
-Version:        1.3.1
+Version:        1.3.4
 Release:        0
 Summary:        Library for building stateful, multi-actor applications with LLMs
 License:        MIT
@@ -30,11 +30,11 @@ BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
 Requires:       python-langchain-core >= 1.4.7
 Requires:       python-langgraph-checkpoint < 5
-Requires:       python-langgraph-checkpoint >= 4.3.0
+Requires:       python-langgraph-checkpoint >= 4.4.1
 Requires:       python-langgraph-prebuilt < 1.2
 Requires:       python-langgraph-prebuilt >= 1.1.3
 Requires:       python-langgraph-sdk < 0.5
-Requires:       python-langgraph-sdk >= 0.4.6
+Requires:       python-langgraph-sdk >= 0.4.16
 Requires:       python-pydantic >= 2.7.4
 Requires:       python-xxhash >= 3.5.0
 BuildArch:      noarch
