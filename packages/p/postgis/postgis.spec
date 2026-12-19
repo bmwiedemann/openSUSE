@@ -19,10 +19,10 @@
 %define         pg_name  @BUILD_FLAVOR@%{nil}
 %define         ext_name postgis
 %{pg_version_from_name}
-%define         main_version 3.5
+%define         main_version 3.7
 
 Name:           %{pg_name}-%{ext_name}
-Version:        3.6.4
+Version:        3.7.0
 Release:        0
 Summary:        Geographic Information Systems Extensions to PostgreSQL
 License:        GPL-2.0-or-later
@@ -30,8 +30,8 @@ Group:          Productivity/Databases/Servers
 URL:            https://postgis.net/
 Source0:        https://download.osgeo.org/postgis/source/%{ext_name}-%{version}.tar.gz
 Source1:        https://postgis.net/stuff/%{ext_name}-%{version}.tar.gz.md5
-BuildRequires:  %{pg_name}-llvmjit-devel
-BuildRequires:  %{pg_name}-server-devel
+BuildRequires:  %{pg_name}-llvmjit-devel >= 14
+BuildRequires:  %{pg_name}-server-devel  >= 14
 BuildRequires:  cgal-devel
 BuildRequires:  cunit-devel
 BuildRequires:  fdupes
@@ -39,7 +39,7 @@ BuildRequires:  flex
 BuildRequires:  gcc-c++
 BuildRequires:  gdal-devel >= 3.0
 BuildRequires:  gtk2-devel
-BuildRequires:  libgeos-devel >= 3.8.0
+BuildRequires:  libgeos-devel >= 3.10.0
 BuildRequires:  libjson-c-devel
 BuildRequires:  libprotobuf-c-devel
 BuildRequires:  proj-devel >= 6.1.0
@@ -55,7 +55,7 @@ BuildRequires:  libxml2-tools
 %define with_sfcgal 0
 %else
 %define with_sfcgal 1
-BuildRequires:  sfcgal-devel >= 1.4.1
+BuildRequires:  sfcgal-devel >= 2.3
 %endif
 BuildRequires:  update-alternatives
 %pg_server_requires
@@ -177,7 +177,7 @@ pg_ctl -D "${PGDATA}" --mode="fast" stop
 
 %files
 %license COPYING LICENSE.TXT
-%doc ChangeLog CODE_OF_CONDUCT.md CONTRIBUTING.md NEWS README.postgis SECURITY.md extensions/address_standardizer/README.address_standardizer
+%doc ChangeLog CODE_OF_CONDUCT.md CONTRIBUTING.md NEWS README.postgis SECURITY.md
 %{pg_config_pkglibdir}/*
 %{_mandir}/man1/pgsql2shp.1pg%{pg_version}.gz
 %{_mandir}/man1/pgtopo_export.1pg%{pg_version}.gz
@@ -185,6 +185,7 @@ pg_ctl -D "${PGDATA}" --mode="fast" stop
 %{_mandir}/man1/postgis.1pg%{pg_version}.gz
 %{_mandir}/man1/postgis_restore.1pg%{pg_version}.gz
 %{_mandir}/man1/shp2pgsql.1pg%{pg_version}.gz
+%{_mandir}/man1/raster2pgsql.1pg%{pg_version}.gz
 %{pg_config_bindir}/pgtopo_export
 %{pg_config_bindir}/pgtopo_import
 %{pg_config_bindir}/pgsql2shp
@@ -200,7 +201,6 @@ pg_ctl -D "${PGDATA}" --mode="fast" stop
 %dir %{pg_config_sharedir}/contrib
 %{pg_config_sharedir}/contrib/postgis*
 %{pg_config_sharedir}/extension/postgis*
-%{pg_config_sharedir}/extension/address_standardizer*
 
 %files utils
 %license COPYING LICENSE.TXT

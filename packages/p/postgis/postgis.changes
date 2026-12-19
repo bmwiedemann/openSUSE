@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sun Nov 22 16:56:14 UTC 2026 - Bruno Friedmann <bruno@ioda-net.ch>
+
+- update to 3.7.0
+  see full release note especially breaking changes
+  https://gitea.osgeo.org/postgis/postgis/raw/tag/3.7.0/NEWS
+- spec-cleaner
+- add postgresql19
+
+-------------------------------------------------------------------
 Wed Jun 24 13:24:52 UTC 2026 - Dirk Stoecker <opensuse@dstoecker.de>
 
 - update to 3.6.4
