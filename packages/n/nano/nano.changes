@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:25:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 9.4:
+  * Modern bindings can be activated by putting 'set
+    modernbindings' near the start of your nanorc file
+    (before any 'bind' command).
+  * With 'set arrowcolor' the inverse-video '<' and '>'
+    continuation markers at the terminal's edge can be
+    colored differently; they are now shown in inverse
+    video also when fully colorless.
+  * Expanding a leading tilde no longer crashes when
+    there is no home folder.
+  * The C syntax gained a simple linter command, and
+    linter messages are compared by absolute path.
+  * Replace file-devel with pkgconfig(libmagic).
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list.
+
+-------------------------------------------------------------------
 Thu Oct 22 09:59:29 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 9.3:
@@ -1287,24 +1306,24 @@ Wed Sep 30 14:24:20 UTC 2009 - crrodriguez@opensuse.org
 - correct voidreturn patch 
 
 -------------------------------------------------------------------
-Tue Sep 29 15:07:11 CEST 2009 - crrodriguez@suse.de
+Tue Sep 29 15:07:11 UTC 2009 - crrodriguez@suse.de
 
 - cleanup spec file a bit 
 - fix voidreturn
 
 -------------------------------------------------------------------
-Tue Sep 22 00:28:45 CEST 2009 - crrodriguez@suse.de
+Tue Sep 22 00:28:45 UTC 2009 - crrodriguez@suse.de
 
 - update to version 2.1.11
 - tag localized man pages correctly 
 
 -------------------------------------------------------------------
-Sat Sep  5 20:43:21 CEST 2009 - crrodriguez@suse.de
+Sat Sep  5 20:43:21 UTC 2009 - crrodriguez@suse.de
 
 - update to version 2.1.10 see NEWS for details 
 
 -------------------------------------------------------------------
-Wed Feb 18 16:12:19 CET 2009 - crrodriguez@suse.de
+Wed Feb 18 16:12:19 UTC 2009 - crrodriguez@suse.de
 
 - update to version 2.1.9 see NEWS for details 
  * Issues with the new sped-up syntax highlighting code were
@@ -1315,18 +1334,18 @@ Wed Feb 18 16:12:19 CET 2009 - crrodriguez@suse.de
    files, and a new -q (--quiet) flag will silence these messages altogether.
 
 -------------------------------------------------------------------
-Mon Jan  5 21:45:36 CET 2009 - crrodriguez@suse.de
+Mon Jan  5 21:45:36 UTC 2009 - crrodriguez@suse.de
 
 - update to versison 2.1.7, see NEWS for details 
 
 -------------------------------------------------------------------
-Wed Sep  3 15:45:39 CEST 2008 - crrodriguez@suse.de
+Wed Sep  3 15:45:39 UTC 2008 - crrodriguez@suse.de
 
 - upgrade to nano 2.1.5, change list too long see ChangeLog
   for more details 
 
 -------------------------------------------------------------------
-Tue Aug 26 22:23:00 CEST 2008 - cthiel@suse.de
+Tue Aug 26 22:23:00 UTC 2008 - cthiel@suse.de
 
 - update to version 2.0.8
   * GNU nano 2.0.8 is what she said.  This release contains fixes for
@@ -1337,23 +1356,23 @@ Tue Aug 26 22:23:00 CEST 2008 - cthiel@suse.de
     completely full.  Have at it.
 
 -------------------------------------------------------------------
-Mon May  5 02:01:05 CEST 2008 - crrodriguez@suse.de
+Mon May  5 02:01:05 UTC 2008 - crrodriguez@suse.de
 
 - fix for Feature No 300498 , use RPM_OPT_FLAGS everywhere. 
 
 -------------------------------------------------------------------
-Thu Apr 10 12:48:59 CEST 2008 - cthiel@suse.de
+Thu Apr 10 12:48:59 UTC 2008 - cthiel@suse.de
 
 - adapt package to use latests ncursesw
 
 -------------------------------------------------------------------
-Sun Feb 24 05:57:43 CET 2008 - crrodriguez@suse.de
+Sun Feb 24 05:57:43 UTC 2008 - crrodriguez@suse.de
 
 - use find_lang macro
 - add missing calls to install_info_* macros 
 
 -------------------------------------------------------------------
-Fri Dec 21 12:02:41 CET 2007 - cthiel@suse.de
+Fri Dec 21 12:02:41 UTC 2007 - cthiel@suse.de
 
 * update to version 2.0.7
   * nano 2.0.7 keeps its balance.  This release fixes several bugs, among
@@ -1375,14 +1394,14 @@ Fri Dec 21 12:02:41 CET 2007 - cthiel@suse.de
     later.  Have fun.
 
 -------------------------------------------------------------------
-Thu Dec  6 16:47:35 CET 2007 - cthiel@suse.de
+Thu Dec  6 16:47:35 UTC 2007 - cthiel@suse.de
 
 - added nano-2.0.6.patch to fix error: call to '__open_missing_mode'
   declared with attribute error: open with O_CREAT in second argument needs
   3 arguments
 
 -------------------------------------------------------------------
-Thu May  3 13:30:59 CEST 2007 - cthiel@suse.de
+Thu May  3 13:30:59 UTC 2007 - cthiel@suse.de
 
 - update to version 2.0.6
   * GNU nano 2.0.6 "that was quick" is released.  This release fixes a
@@ -1390,7 +1409,7 @@ Thu May  3 13:30:59 CEST 2007 - cthiel@suse.de
     also adds one more minor documentation update.  Enjoy.
 
 -------------------------------------------------------------------
-Mon Apr 23 00:52:22 CEST 2007 - cthiel@suse.de
+Mon Apr 23 00:52:22 UTC 2007 - cthiel@suse.de
 
 - update to version 2.0.5
   * GNU nano 2.0.5 braces for impact.  Among other things, this release
@@ -1406,7 +1425,7 @@ Mon Apr 23 00:52:22 CEST 2007 - cthiel@suse.de
     yet more minor documentation updates.  Have fun.
 
 -------------------------------------------------------------------
-Sat Apr  7 13:40:56 CEST 2007 - cthiel@suse.de
+Sat Apr  7 13:40:56 UTC 2007 - cthiel@suse.de
 
 - update to version 2.0.4
   * GNU nano 2.0.4 heralds the dawn.  This release contains proper support
@@ -1415,12 +1434,12 @@ Sat Apr  7 13:40:56 CEST 2007 - cthiel@suse.de
     Enjoy.
 
 -------------------------------------------------------------------
-Thu Mar 29 14:22:15 CEST 2007 - cthiel@suse.de
+Thu Mar 29 14:22:15 UTC 2007 - cthiel@suse.de
 
 - fixed build by adding BuildRequires: ncurses-devel
 
 -------------------------------------------------------------------
-Mon Jan 29 15:46:28 CET 2007 - cthiel@suse.de
+Mon Jan 29 15:46:28 UTC 2007 - cthiel@suse.de
 
 - update to version 2.0.3
   * GNU nano 2.0.3 flows toward its ending.  This release contains several
@@ -1429,7 +1448,7 @@ Mon Jan 29 15:46:28 CET 2007 - cthiel@suse.de
     syntax for Python, and still more minor documentation updates.
 
 -------------------------------------------------------------------
-Thu Dec 21 12:27:20 CET 2006 - cthiel@suse.de
+Thu Dec 21 12:27:20 UTC 2006 - cthiel@suse.de
 
 - update to version 2.0.2
   * GNU nano 2.0.2 forges ahead.  This release fixes a segfault when trying
@@ -1440,7 +1459,7 @@ Thu Dec 21 12:27:20 CET 2006 - cthiel@suse.de
     a few more minor documentation updates.  Enjoy.
 
 -------------------------------------------------------------------
-Mon Nov 20 17:06:11 CET 2006 - cthiel@suse.de
+Mon Nov 20 17:06:11 UTC 2006 - cthiel@suse.de
 
 - update to version 2.0.1
   * GNU nano 2.0.1 emerges from its cocoon.  This release contains several
@@ -1452,7 +1471,7 @@ Mon Nov 20 17:06:11 CET 2006 - cthiel@suse.de
     with it.
 
 -------------------------------------------------------------------
-Sun Nov 12 15:30:30 CET 2006 - cthiel@suse.de
+Sun Nov 12 15:30:30 UTC 2006 - cthiel@suse.de
 
 - update to version 2.0.0
   * GNU nano 2.0.0 does its little dance.  This release adds documentation
@@ -1469,7 +1488,7 @@ Sun Nov 12 15:30:30 CET 2006 - cthiel@suse.de
     stable release.
 
 -------------------------------------------------------------------
-Mon Jun 26 07:46:17 CEST 2006 - cthiel@suse.de
+Mon Jun 26 07:46:17 UTC 2006 - cthiel@suse.de
 
 - update to version 1.3.12 
   * This release contains the last new features that nano will have before
@@ -1486,7 +1505,7 @@ Mon Jun 26 07:46:17 CEST 2006 - cthiel@suse.de
     are now ignored; and so on.
 
 -------------------------------------------------------------------
-Thu May 25 14:07:25 CEST 2006 - cthiel@suse.de
+Thu May 25 14:07:25 UTC 2006 - cthiel@suse.de
 
 - update to version 1.3.11
   * This release focuses mostly on bugfixes, which include better handling
@@ -1501,37 +1520,36 @@ Thu May 25 14:07:25 CEST 2006 - cthiel@suse.de
     Directory" prompt.
 
 -------------------------------------------------------------------
-Wed Jan 25 21:38:33 CET 2006 - mls@suse.de
+Wed Jan 25 21:38:33 UTC 2006 - mls@suse.de
 
 - converted neededforbuild to BuildRequires
 
 -------------------------------------------------------------------
-Sat Dec 24 13:49:33 CET 2005 - cthiel@suse.de
+Sat Dec 24 13:49:33 UTC 2005 - cthiel@suse.de
 
 - update to version 1.3.10
 
 -------------------------------------------------------------------
-Tue Oct 25 10:26:53 CEST 2005 - cthiel@suse.de
+Tue Oct 25 10:26:53 UTC 2005 - cthiel@suse.de
 
 - update to version 1.3.9
 
 -------------------------------------------------------------------
-Tue Sep 13 10:11:35 CEST 2005 - cthiel@suse.de
+Tue Sep 13 10:11:35 UTC 2005 - cthiel@suse.de
 
 - specfile cleanup
 
 -------------------------------------------------------------------
-Fri Jul  1 11:21:50 CEST 2005 - cthiel@suse.de
+Fri Jul  1 11:21:50 UTC 2005 - cthiel@suse.de
 
 - update to version 1.3.8
 
 -------------------------------------------------------------------
-Wed Jun 29 13:40:45 CEST 2005 - cthiel@suse.de
+Wed Jun 29 13:40:45 UTC 2005 - cthiel@suse.de
 
 - update to version 1.3.7
 
 -------------------------------------------------------------------
-Mon Jun  6 14:27:15 CEST 2005 - cthiel@suse.de
+Mon Jun  6 14:27:15 UTC 2005 - cthiel@suse.de
 
 - initial package (1.2.5)
-

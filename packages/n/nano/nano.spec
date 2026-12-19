@@ -19,7 +19,7 @@
 
 %define _version 9
 Name:           nano
-Version:        9.3
+Version:        9.4
 Release:        0
 Summary:        Pico editor clone with enhancements
 License:        GPL-3.0-or-later
@@ -30,10 +30,10 @@ Source2:        https://savannah.gnu.org/people/viewgpg.php?user_id=42085#/%{nam
 Source3:        nanorc
 # PATCH-FIX-OPENSUSE obs-channel-and-patchinfo-syntax.patch maurizio.galli@suse.com -- enable syntax for _channel and _patchinfo files used by OBS
 Patch0:         obs-channel-and-patchinfo-syntax.patch
-BuildRequires:  file-devel
 BuildRequires:  groff-full
 BuildRequires:  makeinfo
 BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(libmagic)
 BuildRequires:  pkgconfig(ncurses)
 BuildRequires:  pkgconfig(zlib)
 
