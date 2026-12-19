@@ -270,4 +270,12 @@
     <comment>Update to 15.0.12 (forwarded request 1398523 from computersalat)</comment>
     <requestid>1400284</requestid>
   </revision>
+  <revision rev="18" vrev="1">
+    <srcmd5>689e035917f34fb4030fd414d4d5a63b</srcmd5>
+    <version>15.0.14</version>
+    <time>1797715394</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 15.0.14 (forwarded request 1407043 from computersalat)</comment>
+    <requestid>1407128</requestid>
+  </revision>
 </revisionlist>
