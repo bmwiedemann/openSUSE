@@ -119,6 +119,7 @@ packagesets:
    - adwaita-fonts # reason: dvd:openSUSE-release
    - adwaita-icon-theme # reason: dvd:openSUSE-release
    - adwaita-xfce-icon-theme # reason: dvd:patterns-xfce-xfce
+   - agama-autoyast-schema # reason: dvd:autoyast2
    - aha # reason: dvd:patterns-kde-kde
    - akonadi # reason: dvd:patterns-kde-kde
    - akonadi-calendar # reason: dvd:patterns-kde-kde
@@ -4429,7 +4430,6 @@ packagesets:
    - yast2-samba-client # reason: dvd:patterns-yast-yast2_server
    - yast2-samba-server # reason: dvd:patterns-yast-yast2_server
    - yast2-scanner # reason: dvd:patterns-yast-yast2_desktop
-   - yast2-schema # reason: dvd:autoyast2
    - yast2-security # reason: dvd:patterns-yast-yast2_install_wf
    - yast2-services-manager # reason: dvd:patterns-yast-yast2_install_wf
    - yast2-slp # reason: dvd:patterns-yast-yast2_install_wf
