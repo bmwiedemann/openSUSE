@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 19 20:53:59 UTC 2026 - Adam Mizerski <adam@mizerski.pl>
+
+- update to 2.0.6
+  - Tall images are not downscaled to screen height. Instead, to facilitate
+    vertical scrolling, they are limited by screen width and total pixel area.
+    Paged view still fits the image onto one page.
+  - Auto-reload pauses while input is being entered. (Except with automatically
+    opening prompts where the content is retained on reloads.)
+  - Updated UI translations.
+
+-------------------------------------------------------------------
 Fri Dec  4 22:35:07 UTC 2026 - Adam Mizerski <adam@mizerski.pl>
 
 - update to 2.0.5
