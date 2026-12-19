@@ -17,7 +17,7 @@
 
 
 Name:           semaphore
-Version:        2.20.25
+Version:        2.20.26
 Release:        0
 Summary:        Modern UI for Ansible
 License:        MIT

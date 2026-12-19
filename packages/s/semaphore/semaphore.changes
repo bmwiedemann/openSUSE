@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sat Dec 19 08:07:16 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.20.26:
+  * Bug fixes
+    - Fixed a logic error in user updates where editing an
+      already-Pro user could incorrectly re-trigger the Pro seat
+      check, instead of applying it only when a user is newly
+      promoted to Pro.
+
+-------------------------------------------------------------------
 Wed Dec 16 06:06:58 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.20.25 (.24 was not released):
