@@ -352,4 +352,21 @@ https://www.knot-dns.cz/</comment>
   https://www.knot-dns.cz/2026-10-09-version-361.html</comment>
     <requestid>1392156</requestid>
   </revision>
+  <revision rev="38" vrev="1">
+    <srcmd5>4694a8e5c281fc8e74742ce3d4664269</srcmd5>
+    <version>3.6.3</version>
+    <time>1797715426</time>
+    <user>dimstar_suse</user>
+    <comment>- update to version 3.6.3, see
+  https://www.knot-dns.cz/2026-12-09-version-363.html
+  * fix crash when updating NSEC3 via DDNS
+  * fix possible lock-up when the initial zone load conflicts with
+    a zone database reload
+  * fix pending external validation blocking server shutdown
+  * many QUIC and DoT fixes, embedded libngtcp2 upgraded to 1.26.0
+  * add support for the ML-DSA-44 DNSKEY algorithm
+- refresh knot.keyring: the release signing key expired on
+  2026-11-11 and has been extended to 2030-11-11</comment>
+    <requestid>1407140</requestid>
+  </revision>
 </revisionlist>

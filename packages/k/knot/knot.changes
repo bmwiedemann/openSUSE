@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Fri Dec 18 15:10:37 UTC 2026 - Timo Schusser <opensuse@zeta17.eu>
+
+- update to version 3.6.3, see
+  https://www.knot-dns.cz/2026-12-09-version-363.html
+  * fix crash when updating NSEC3 via DDNS
+  * fix possible lock-up when the initial zone load conflicts with
+    a zone database reload
+  * fix pending external validation blocking server shutdown
+  * many QUIC and DoT fixes, embedded libngtcp2 upgraded to 1.26.0
+  * add support for the ML-DSA-44 DNSKEY algorithm
+- refresh knot.keyring: the release signing key expired on
+  2026-11-11 and has been extended to 2030-11-11
+
+-------------------------------------------------------------------
 Fri Oct 23 19:54:00 UTC 2026 - Michal Hrusecky <michal.hrusecky@opensuse.org>
 
 - update to version 3.6.2, see

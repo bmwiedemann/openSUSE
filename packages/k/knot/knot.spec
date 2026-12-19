@@ -35,7 +35,7 @@ BuildRequires:  pkgconfig(libsystemd)
 %{?systemd_requires}
 %endif
 Name:           knot
-Version:        3.6.2
+Version:        3.6.3
 Release:        0
 Summary:        An authoritative DNS daemon
 License:        GPL-2.0-or-later
