@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:10:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.20:
+  * Adds 9 webp previews for the new workflow template
+    JSONs: Quiver Arrow 2.5 image-to-SVG (2), text-to-SVG
+    (1) and icon set (1), Seedance 2.6 image-to-video,
+    reference-to-video and text-to-video (1 each) and
+    video editing (2)
+- No code or dependency change: the sdist still declares no
+  runtime requirements
+
+-------------------------------------------------------------------
 Thu Dec 17 07:54:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.19 (crosses 0.1.18):

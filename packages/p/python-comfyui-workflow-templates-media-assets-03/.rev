@@ -87,4 +87,12 @@
     <comment>Update python-comfyui-workflow-templates-media-assets-03 to 0.1.19: adds webp previews for 20 new workflow templates, no code or dependency change.</comment>
     <requestid>1406736</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>320f167fa15a9d35fae7e431a705e8eb</srcmd5>
+    <version>0.1.20</version>
+    <time>1797715672</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-media-assets-03 to 0.1.20: adds 9 webp previews (Quiver Arrow 2.5, Seedance 2.6), no code or dependency change.</comment>
+    <requestid>1407340</requestid>
+  </revision>
 </revisionlist>
