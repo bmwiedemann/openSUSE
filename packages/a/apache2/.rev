@@ -2349,4 +2349,12 @@ Fixes build with Perl-IO-socket-SSL 2.073, as currently staged in :E (forwarded 
      New directive MDHttpProxyCACertificateFile sets the CA certificates</comment>
     <requestid>1397333</requestid>
   </revision>
+  <revision rev="227" vrev="1">
+    <srcmd5>73bd4e9711f93e678b0c421708295683</srcmd5>
+    <version>2.4.72</version>
+    <time>1797715364</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1406783</requestid>
+  </revision>
 </revisionlist>

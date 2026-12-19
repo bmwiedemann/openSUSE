@@ -1,8 +1,8 @@
-Index: httpd-2.4.64/server/util_script.c
+Index: httpd-2.4.72/server/util_script.c
 ===================================================================
---- httpd-2.4.64.orig/server/util_script.c
-+++ httpd-2.4.64/server/util_script.c
-@@ -472,11 +472,20 @@ AP_DECLARE(int) ap_scan_script_header_er
+--- httpd-2.4.72.orig/server/util_script.c
++++ httpd-2.4.72/server/util_script.c
+@@ -491,11 +491,20 @@ AP_DECLARE(int) ap_scan_script_header_er
      apr_table_t *cookie_table;
      int trace_log = APLOG_R_MODULE_IS_LEVEL(r, module_index, APLOG_TRACE1);
      int first_header = 1;
@@ -24,7 +24,7 @@ Index: httpd-2.4.64/server/util_script.c
  
      /* temporary place to hold headers to merge in later */
      merge = apr_table_make(r->pool, 10);
-@@ -492,7 +501,7 @@ AP_DECLARE(int) ap_scan_script_header_er
+@@ -511,7 +520,7 @@ AP_DECLARE(int) ap_scan_script_header_er
  
      while (1) {
  
@@ -33,19 +33,17 @@ Index: httpd-2.4.64/server/util_script.c
          if (rv == 0) {
              const char *msg = "Premature end of script headers";
              if (first_header)
-@@ -607,10 +616,13 @@ AP_DECLARE(int) ap_scan_script_header_er
-         if (!(l = strchr(w, ':'))) {
+@@ -632,9 +641,12 @@ AP_DECLARE(int) ap_scan_script_header_er
+ 
              if (!buffer) {
                  /* Soak up all the script output - may save an outright kill */
 -                while ((*getsfunc)(w, MAX_STRING_LEN - 1, getsfunc_data) > 0) {
-+                while ((*getsfunc) (w, wlen - 1, getsfunc_data)) {
++                while ((*getsfunc)(w, wlen - 1, getsfunc_data) > 0) {
                      continue;
                  }
--            }
 +            } else if (w != buffer) {
-+		strncpy(buffer, w, MAX_STRING_LEN - 1);
-+		buffer[MAX_STRING_LEN - 1] = 0;
-+	    }
- 
-             /* Intentional no APLOGNO */
-             ap_log_rerror(SCRIPT_LOG_MARK, APLOG_ERR|APLOG_TOCLIENT, 0, r,
++                strncpy(buffer, w, MAX_STRING_LEN - 1);
++                buffer[MAX_STRING_LEN - 1] = 0;
+             }
+             return HTTP_INTERNAL_SERVER_ERROR;
+         }

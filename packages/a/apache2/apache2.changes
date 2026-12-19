@@ -1,4 +1,116 @@
 -------------------------------------------------------------------
+Tue Dec 15 19:11:49 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- Update httpd-tests to version ed33bc9265f494ae2fd099a7653da5aa6e173b4d
+  - httpd-framework-git4c187f2.tar.bz2
+  + httpd-framework-gited33bc9.tar.bz2
+
+-------------------------------------------------------------------
+Fri Dec 11 01:47:03 UTC 2026 - Martin Schreiner <martin.schreiner@suse.com>
+
+- Update to 2.4.72:
+  * Security fixes, tracked in bsc#1294594:
+    + CVE-2026-137827: mod_http2: fix heap corruption and possible
+      remote code execution via host name lookups.
+    + CVE-2026-121991: mod_ssl: fix a use after free in
+      ssl_callback_SSLVerify with a per-directory SSLVerifyClient,
+      which could also accept an unverified client certificate.
+    + CVE-2026-130807: mod_ssl: fix a use after free in connection
+      shutdown with HTTP/2.
+    + CVE-2026-138782: mod_http2: fix a NULL pointer dereference on
+      an overlong :method pseudo-header.
+    + CVE-2026-141404: mod_http2: fix a reachable assertion in
+      stream setup.
+    + CVE-2026-106165: mod_ssl: fix an HTTP/2 per-location client
+      certificate authentication bypass.
+    + CVE-2026-128881: mod_authn_socache: fix race conditions
+      leading to crashes or authentication bypass.
+    + CVE-2026-136280: event MPM: fix a use after free in
+      defer_linger_chain.
+    + CVE-2026-137884: mod_http2: fix an mmap() use after free.
+    + CVE-2026-58577: mod_http2: fix a use after free in nghttp2
+      user_data.
+    + CVE-2026-130902: htcacheclean: fix a privilege escalation
+      through a link-following race when run as root.
+    + CVE-2026-135118: mod_authnz_ldap: fix incorrect authorization
+      with AuthLDAPCompareDNOnServer and "Require ldap-dn".
+    + CVE-2026-138785: mod_http2: fix a race condition in the
+      allocator.
+    + CVE-2026-140065: mod_ssl: fix a per-directory SSLVerifyDepth
+      bypass.
+  * Behaviour changes:
+    + htcacheclean refuses to run as root unless the new -u option
+      names the user to switch to, which should be the user the
+      server runs as (wwwrun).
+    + mod_ssl: a per-directory SSLVerifyDepth is checked on every
+      request; a longer client certificate chain gets a 403 instead
+      of triggering a renegotiation.
+    + core: LimitRequestBody, LimitXMLRequestBody, CacheMaxFileSize
+      and other size directives accept a "b", "k", "m" or "g"
+      suffix. Any other trailing text, or a malformed value, is now
+      an error at startup.
+    + mod_ssl: SSLProtocol fails if it would disable all protocols.
+    + core: "h2" is no longer offered in the Upgrade header on TLS
+      connections, as RFC 9113 requires ALPN there (PR 59311).
+    + mod_sed: malformed scripts that were accepted before are now
+      rejected.
+    + mod_proxy_html: invalid ProxyHTMLURLMap regexes fail at
+      startup. Inline scripts, stylesheets and comments larger than
+      the new ProxyHTMLMaxBufSize (1M) are passed through without
+      being rewritten.
+    + mod_auth_digest: the default AuthDigestShmemSize is now 8192
+      bytes.
+  * New features:
+    + mod_env: new SetEnvFromFile directive.
+    + mod_systemd: support the systemd watchdog (WatchdogSec=).
+    + mod_dav_fs: new DavLockDBType directive, and a global mutex
+      that fixes locking problems with LMDB (PR 69110, PR 70196).
+    + ap_expr: new SERVER_PROTOCOL_VERSION,
+      SERVER_PROTOCOL_VERSION_MAJOR and SERVER_PROTOCOL_VERSION_MINOR
+      variables.
+    + ErrorLogFormat: "%{b}a" and "%{b}A" write IPv6 addresses in
+      brackets (PR 65696).
+    + mod_md: honour the Retry-After header of ACME responses
+      (PR 70282), and log why an ACME request failed (PR 70300).
+  * Other fixes:
+    + mpm_event, mpm_worker: fix possible hangs and crashes of child
+      processes on shutdown, on an ungraceful stop or restart, and
+      when threads fail to start (PR 70267).
+    + mod_ssl: fix session tickets across restarts with OpenSSL 3,
+      per-directory "SSLVerifyClient require" on TLSv1.3 (PR 63096),
+      "Require ssl-verify-client" on HTTP/2 (PR 70284), and a memory
+      leak in PeerExtList().
+    + mod_ldap: fix intermittent worker crashes under concurrent
+      LDAP authentication, and a cache memory leak (PR 70319).
+    + mod_lua: cap the memory use of request methods such as
+      r:wsread() and r:requestbody(), and fix websocket frames.
+    + core: fix conditional requests (PR 39287, PR 70310),
+      REMOTE_PORT (PR 70295), regex backreferences to groups that
+      did not match, ListenCoresBucketsRatio with IPv6 (PR 69804),
+      and fail startup if a duplicated listener cannot be set up
+      (PR 70106).
+    + mod_dav: escape getcontenttype and getcontentlanguage in
+      PROPFIND responses, and do not accept a lock token given under
+      "Not" in the If header.
+    + mod_autoindex: fix a 1 byte buffer overrun with ScanHTMLTitles.
+    + mod_headers: fix a possible infinite recursion with edit* and
+      empty matches.
+    + mod_session, mod_session_cookie: fix lost mod_auth_form logins
+      (PR 56052, PR 70376).
+    + mod_authn_socache: fix a crash with AuthnCacheProvideFor in an
+      .htaccess file, and keep extra AuthDBDUserPWQuery columns on a
+      cached login (PR 65172).
+    + mod_http2: send only HTTP/2 error codes in GOAWAY frames
+      (PR 70212).
+    + Various fixes in mod_sed, mod_substitute, mod_setenvif,
+      mod_deflate, mod_socache_redis, mod_proxy_balancer,
+      mod_proxy_hcheck, mod_mime_magic, mod_macro, htdbm and
+      apachectl.
+- Refresh apache2-LimitRequestFieldSize-limits-headers.patch for
+  2.4.72. The patch had also dropped the check that stops discarding
+  script output on a read error or timeout (PR 48272); restore it.
+
+-------------------------------------------------------------------
 Thu Nov 12 22:26:47 UTC 2026 - Martin Schreiner <martin.schreiner@suse.com>
 
 - Fix the apache_mmn provides (boo#1289278, bsc#1286911). The macro

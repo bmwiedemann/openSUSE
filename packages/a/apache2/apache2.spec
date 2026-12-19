@@ -20,7 +20,7 @@
 
 %global upstream_name   httpd
 %global testsuite_name  %{upstream_name}-framework
-%global tversion        svn1929573
+%global tversion        ed33bc9265f494ae2fd099a7653da5aa6e173b4d
 %global flavor          @BUILD_FLAVOR@%{nil}
 %define mpm             %{nil}
 %if "%{flavor}" == "prefork" || "%{flavor}" == "test_prefork"
@@ -104,7 +104,7 @@
 %define build_http2 1
 
 Name:           apache2%{psuffix}
-Version:        2.4.71
+Version:        2.4.72
 Release:        0
 Summary:        The Apache HTTPD Server
 License:        Apache-2.0
@@ -122,8 +122,8 @@ Source6:        apache2.changes
 Source7:        apache2.tmpfiles
 Source10:       apache2-ssl-dirs.tar.bz2
 # test
-# git checkout https://github.com/apache/httpd-tests/ commit 4c187f27ecbf498a28c5a1c9b4de5873a8ad1ca4
-Source20:       httpd-framework-git4c187f2.tar.bz2
+# git clone --recurse-submodule https://github.com/apache/httpd-tests httpd-framework
+Source20:       httpd-framework-gited33bc9.tar.bz2
 Source21:       apache2-mod_example.c
 # integration settings
 Source30:       sysconfig.apache2
