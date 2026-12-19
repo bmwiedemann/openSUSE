@@ -18,7 +18,7 @@
 
 %define         short_name openQA-worker
 Name:           %{short_name}-test
-Version:        5.1797532130.5e7c4a6c
+Version:        5.1797657104.a06604bd
 Release:        0
 Summary:        Test package for %{short_name}
 License:        GPL-2.0-or-later

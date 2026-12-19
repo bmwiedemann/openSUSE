@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sat Dec 19 05:11:55 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797657104.a06604bd:
+  * chore(deps): Dependency cron 2026-12-19
+
+-------------------------------------------------------------------
+Fri Dec 18 12:42:22 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797597639.c71ae52d:
+  * chore(deps): bump datatables.net-bs5 from 2.3.7 to 3.1.4 (#8100)
+  * refactor(cleanup): Extract storage threshold helper from _limit
+  * fix(downloader): fail fast when space runs out
+
+-------------------------------------------------------------------
+Fri Dec 18 01:57:39 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797559048.3f64ecbf:
+  * fix(worker): start upload retry budget on failure
+
+-------------------------------------------------------------------
 Thu Dec 17 18:52:13 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1797532130.5e7c4a6c:
