@@ -91,7 +91,7 @@ diff --git a/bash_completion b/bash_completion
 +        _name=${_name%\}}
 +        mapfile -t vars < <(compgen -v -- "$_name")
 +        if ((${#vars[@]} == 1)); then
-+            COMPREPLY=("${!vars[0]}$s")}
++            COMPREPLY=("${!vars[0]}$s")
 +            [[ -d ${!vars[0]} ]] && compopt -o filenames
 +        elif ((${#vars[@]} > 1)); then
 +            COMPREPLY=("${vars[@]/#/\$\{}")
@@ -129,24 +129,7 @@ diff --git a/bash_completion b/bash_completion
  # Expand string starting with tilde (~)
  # We want to expand ~foo/... to /home/foo/... to avoid problems when
  # word-to-complete starting with a tilde is fed to commands and ending up
-@@ -3235,7 +3322,15 @@ _comp_compgen_commands()
- # @since 2.12
- _comp_complete_longopt()
- {
--    local cur prev words cword was_split comp_args
-+    local cur=${COMP_WORDS[COMP_CWORD]}
-+    local prev words cword was_split comp_args
-+
-+    if [[ "${cur:0:1}" == '$' ]] ; then
-+        compopt -o dirnames +o filenames
-+    else
-+        compopt +o dirnames -o filenames
-+    fi
-+
-     _comp_initialize -s -- "$@" || return
- 
-     case "${prev,,}" in
-@@ -3286,10 +3381,12 @@ _comp_complete_longopt()
+@@ -3286,10 +3373,12 @@ _comp_complete_longopt()
  complete -F _comp_complete_longopt \
      a2ps awk base{32,64,nc} bash bc bison cat chroot colordiff comm cp csplit \
      cut date df diff dir du enscript expand fmt fold gperf grep grub head irb \
@@ -156,8 +139,8 @@ diff --git a/bash_completion b/bash_completion
 +    objdump od paste pr ptx readelf readlink realpath sed seq shar \
      shred shuf sort split stat strip sum sync tac tail tee texindex touch tr \
      uname unexpand uniq units vdir wc who
-+complete -F _comp_complete_longopt -o bashdefault -o default -o filenames ls ll la l ls-l lf
-+complete -F _comp_complete_longopt -o bashdefault -o default -o filenames mkdir rm rmdir
++complete -F _comp_complete_longopt -o bashdefault -o default ls ll la l ls-l lf
++complete -F _comp_complete_longopt -o bashdefault -o default mkdir rm rmdir
  
  # @since 2.12
  declare -Ag _comp_xspecs

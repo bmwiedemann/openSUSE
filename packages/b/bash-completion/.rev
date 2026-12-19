@@ -766,4 +766,13 @@
   fails duwe e.g. missing network</comment>
     <requestid>1404620</requestid>
   </revision>
+  <revision rev="69" vrev="3">
+    <srcmd5>94cca24d273a189638a7a35aa17ca259</srcmd5>
+    <version>2.19.0</version>
+    <time>1797715323</time>
+    <user>dimstar_suse</user>
+    <comment>- Modify patch bash-completion-dollar.patch
+  * Fix bug boo#1229795 bash completion adds backslash before equal sign</comment>
+    <requestid>1407021</requestid>
+  </revision>
 </revisionlist>

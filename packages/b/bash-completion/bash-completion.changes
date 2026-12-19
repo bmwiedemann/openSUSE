@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 18 10:37:22 UTC 2026 - Werner Fink <werner@suse.de>
+
+- Modify patch bash-completion-dollar.patch
+  * Fix bug boo#1229795 bash completion adds backslash before equal sign
+
+-------------------------------------------------------------------
 Thu Dec 10 09:48:20 UTC 2026 - Dr. Werner Fink <werner@suse.de>
 
 - Split patch bash-completion-test.patch into
