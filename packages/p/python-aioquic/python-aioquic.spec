@@ -1,7 +1,7 @@
 #
 # spec file for package python-aioquic
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-aioquic
-Version:        1.3.0
+Version:        1.9.3
 Release:        0
 Summary:        Python implementation of QUIC and HTTP/3
 License:        BSD-3-Clause
@@ -26,6 +26,7 @@ URL:            https://github.com/aiortc/aioquic
 Source:         https://files.pythonhosted.org/packages/source/a/aioquic/aioquic-%{version}.tar.gz
 BuildRequires:  %{python_module devel >= 3.10}
 BuildRequires:  %{python_module pip}
+BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
@@ -33,16 +34,16 @@ BuildRequires:  pkgconfig
 BuildRequires:  python-rpm-macros
 BuildRequires:  pkgconfig(openssl)
 Requires:       python-certifi
-Requires:       python-cryptography >= 3.1
-Requires:       python-pyOpenSSL >= 22
-Requires:       python-pylsqpack >= 0.3.3
+Requires:       python-cryptography >= 48.0.0
+Requires:       python-pyOpenSSL >= 24
+Requires:       python-pylsqpack >= 1.1.1
 Requires:       python-service_identity
 # SECTION test requirements
 BuildRequires:  %{python_module service_identity}
 BuildRequires:  %{python_module certifi}
-BuildRequires:  %{python_module cryptography >= 2.5}
-BuildRequires:  %{python_module pyOpenSSL >= 20}
-BuildRequires:  %{python_module pylsqpack >= 0.3.3}
+BuildRequires:  %{python_module cryptography >= 48.0.0}
+BuildRequires:  %{python_module pyOpenSSL >= 24}
+BuildRequires:  %{python_module pylsqpack >= 1.1.1}
 # /SECTION
 %python_subpackages
 
@@ -64,7 +65,7 @@ export CFLAGS="%{optflags}"
 }
 
 %check
-%pyunittest_arch -v
+%pytest_arch -v
 
 %files %{python_files}
 %doc README.rst
