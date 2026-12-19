@@ -1,0 +1,28 @@
+From 74aae53d6a56b2bf082cca11504f737bbc756d0f Mon Sep 17 00:00:00 2001
+From: Jouni Malinen <jouni.malinen@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 23:11:06 +0200
+Subject: [PATCH] EAP-FAST: Fix conf_file_prefix check for PAC file
+Reference: bsc#1293237
+
+Addition of this check had an unfortunate copy-paste issue on the prefix
+check which practically eliminated the check for the PAC file. Fix that
+by using the just constructed path (which was already printed in the
+debug print correctly).
+
+Fixes: 1215530ffc4a ("EAP-FAST: Use conf_file_prefix as a constraint for PAC file")
+Signed-off-by: Jouni Malinen <jouni.malinen@oss.qualcomm.com>
+---
+ wpa_supplicant/wpa_supplicant.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/wpa_supplicant/wpa_supplicant.c
++++ b/wpa_supplicant/wpa_supplicant.c
+@@ -338,7 +338,7 @@ static void check_eap_fast_pac_file(stru
+ 	if (!fname)
+ 		goto remove;
+ 
+-	if (os_strncmp(wpa_s->confname, prefix, os_strlen(prefix)) != 0) {
++	if (os_strncmp(fname, prefix, os_strlen(prefix)) != 0) {
+ 		wpa_printf(MSG_INFO,
+ 			   "EAP-FAST: Specified PAC file (%s) does not start with the required prefix (%s)",
+ 			   fname, prefix);

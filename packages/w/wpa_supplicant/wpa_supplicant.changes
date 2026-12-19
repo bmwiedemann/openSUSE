@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Thu Dec 17 09:15:00 UTC 2026 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
+
+- Fix -x configuration file prefix not being applied to the
+  EAP-FAST PAC file (bsc#1293237):
+  [+ 0001-EAP-FAST-Fix-conf_file_prefix-check-for-PAC-file.patch]
+  [+ 0001-EAP-FAST-Fix-conf_file_prefix-check-build-condition.patch]
+- hostapd: a heap out-of-bounds read and write vulnerability in
+  wpa_verify_key_mic() in src/ap/wpa_auth.c
+  (CVE-2026-151535, bsc#1295995)
+  [+ 0001-RSN-Verify-EAPOL-Key-frame-length-against-the-MIC-le.patch]
+  [+ 0002-RSN-Clear-EAPOL-Key-hash-algorithm-when-removing-the.patch]
+
+-------------------------------------------------------------------
 Mon Dec  7 11:05:32 UTC 2026 - Clemens Famulla-Conrad <cfamullaconrad@suse.com>
 
 - Update to v2.12.2:

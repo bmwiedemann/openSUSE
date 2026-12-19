@@ -1,0 +1,38 @@
+From 03c89528a519982dc44c25395f7658ad3f0b9524 Mon Sep 17 00:00:00 2001
+From: Jouni Malinen <jouni.malinen@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 13:50:41 +0200
+Subject: [PATCH] EAP-FAST: Fix conf_file_prefix check build condition
+Reference: bsc#1293237
+
+This check was supposed to be included whenever EAP-FAST is enabled
+using CONFIG_EAP_FAST in .config. The define in source code is EAP_FAST
+(or EAP_FAST_DYNAMIC), not CONFIG_EAP_FAST. Consequently, the check was
+not really included within an unexpected extra define. Fix this to use
+the standard way of including EAP-FAST in the build.
+
+Fixes: 1215530ffc4a ("EAP-FAST: Use conf_file_prefix as a constraint for PAC file")
+Signed-off-by: Jouni Malinen <jouni.malinen@oss.qualcomm.com>
+---
+ wpa_supplicant/wpa_supplicant.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+--- a/wpa_supplicant/wpa_supplicant.c
++++ b/wpa_supplicant/wpa_supplicant.c
+@@ -325,7 +325,7 @@ void wpa_supplicant_cancel_auth_timeout(
+ static void check_eap_fast_pac_file(struct wpa_supplicant *wpa_s,
+ 				    struct wpa_ssid *ssid)
+ {
+-#ifdef CONFIG_EAP_FAST
++#if defined(EAP_FAST) || defined(EAP_FAST_DYNAMIC)
+ 	const char *prefix;
+ 	char *fname;
+ 
+@@ -364,7 +364,7 @@ remove:
+ 	os_free(ssid->eap.pac_file);
+ 	ssid->eap.pac_file = NULL;
+ 	goto out;
+-#endif /* CONFIG_EAP_FAST */
++#endif /* EAP_FAST || EAP_FAST_DYNAMIC */
+ }
+ #endif /* IEEE8021X_EAPOL */
+ 

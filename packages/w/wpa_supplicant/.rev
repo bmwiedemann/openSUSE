@@ -941,4 +941,21 @@
 </comment>
     <requestid>1403645</requestid>
   </revision>
+  <revision rev="108" vrev="2">
+    <srcmd5>cf63da05df8304a842255cc06fe57748</srcmd5>
+    <version>2.12.2</version>
+    <time>1797715373</time>
+    <user>dimstar_suse</user>
+    <comment>- Fix -x configuration file prefix not being applied to the
+  EAP-FAST PAC file (bsc#1293237):
+  [+ 0001-EAP-FAST-Fix-conf_file_prefix-check-for-PAC-file.patch]
+  [+ 0001-EAP-FAST-Fix-conf_file_prefix-check-build-condition.patch]
+- hostapd: a heap out-of-bounds read and write vulnerability in
+  wpa_verify_key_mic() in src/ap/wpa_auth.c
+  (CVE-2026-151535, bsc#1295995)
+  [+ 0001-RSN-Verify-EAPOL-Key-frame-length-against-the-MIC-le.patch]
+  [+ 0002-RSN-Clear-EAPOL-Key-hash-algorithm-when-removing-the.patch]
+</comment>
+    <requestid>1406818</requestid>
+  </revision>
 </revisionlist>

@@ -39,8 +39,16 @@ Patch2:         wpa_supplicant-sigusr1-changes-debuglevel.patch
 Patch3:         wpa_supplicant-alloc_size.patch
 Patch5:         wpa_supplicant-dump-certificate-as-PEM-in-debug-mode.diff
 Patch6:         Revert-Mark-authorization-completed-on-driver-indica.patch
-# Upstream patch 559fc8820
+# PATCH-FIX-UPSTREAM 559fc8820
 Patch8:         D-Bus-Drop-leftover-allow-send_interface-for-root.patch
+# PATCH-FIX-UPSTREAM CVE-2026-151535 bsc#1295995
+Patch9:         0001-RSN-Verify-EAPOL-Key-frame-length-against-the-MIC-le.patch
+# PATCH-FIX-UPSTREAM CVE-2026-151535 bsc#1295995
+Patch10:        0002-RSN-Clear-EAPOL-Key-hash-algorithm-when-removing-the.patch
+# PATCH-FIX-UPSTREAM bsc#1293237
+Patch11:        0001-EAP-FAST-Fix-conf_file_prefix-check-for-PAC-file.patch
+# PATCH-FIX-UPSTREAM bsc#1293237
+Patch12:        0001-EAP-FAST-Fix-conf_file_prefix-check-build-condition.patch
 BuildRequires:  pkgconfig
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(Qt6Core)
