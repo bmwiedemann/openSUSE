@@ -1,4 +1,52 @@
 -------------------------------------------------------------------
+Wed Dec 16 09:48:34 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 1.22.2:
+  * Bug Fixes:
+    + Fix PID namespace detection always failing for Flatpak applications
+    + Harden the handling of untrusted file descriptor indices and PID lookups
+      by validating file descriptor handle indices in the Document Portal and
+      File Transfer portals and verifying Flatpak callers are still alive when
+      opening their sandbox pidfd
+    + Fix the whole portal aborting when a session is created without a handle
+      token
+    + Fix the whole portal crashing with a use-after-free when a caller
+      disconnects during a method call
+    + Fix long freezes when a D-Bus peer disconnects while a portal handler is
+      running, e.g. when opening a directory D-Bus activates a file manager
+    + Fix a deadlock in the Document Portal when a sandboxed application
+      selects many files at once
+    + Fix a race in the Inhibit portal where closing a request early could keep
+      the inhibition active until the caller disconnects
+    + Fix Dynamic Launcher tokens not being redeemable by a different process
+      than the requesting one, e.g. when GNOME Software passes a token to
+      Epiphany
+    + Fix the File Chooser not opening in the requested current folder for
+      sandboxed applications
+    + Fix opening files via the Document Portal on systems with a non-standard
+      XDG_RUNTIME_DIR
+    + Fix registering file:// URIs for the right application in the OpenURI
+      Portal
+    + Fix trashing files when the trash directory has unexpected permissions
+    + Fix file transfers of files on filesystems using large inode numbers
+    + Fix crashes and leaks when handling session restore tokens
+    + Fix PID mapping failing when duplicate PIDs are passed
+    + Fix a use-after-free in the File Transfer portal
+    + Fix spurious duplicate instances of Flatpak applications being launched
+    + Fix launched applications inheriting the portal's environment overrides,
+      e.g. GIO_USE_VFS, which broke GVfs usage in launched applications
+    + Fix stale directory entries in the Document Portal FUSE filesystem
+    + Fix the Document Portal taking over a FUSE mount that is still in use by
+      another instance
+    + Fix the Location portal failing against some geoclue servers
+    + Fix reference leaks when closing sessions and fix the Location portal
+      handling location updates for closed sessions
+    + Fix sharing memfds that already have the required seals
+    + Fix build failures with newer GLib versions
+    + Fix build failures against libfuse 3.15
+    + Fix several memory leaks
+
+-------------------------------------------------------------------
 Thu Oct  1 19:49:51 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update version dependencies according to meson.build.

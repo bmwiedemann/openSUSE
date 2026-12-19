@@ -28,7 +28,7 @@
 %define oname xdg-desktop-portal
 
 Name:           %{oname}%{?psuffix}
-Version:        1.22.1
+Version:        1.22.2
 Release:        0
 %if "%{flavor}" == ""
 Summary:        A portal frontend service for Flatpak
