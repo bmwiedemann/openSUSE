@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec 15 16:37:20 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream smoke-test programs: build with --enable-test
+  and run the 10 programs in the upstream launch_all target in
+  %check on suse_version > 1500. They fail on an exception but do
+  not verify the generated ODF output. The programs are not
+  installed.
+
+-------------------------------------------------------------------
 Tue Dec  8 17:03:38 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - Version update to 0.1.9:

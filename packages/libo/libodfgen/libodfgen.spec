@@ -69,14 +69,27 @@ This package contains documentation for the libodfgen API.
 
 %build
 export CXXFLAGS="%{optflags} -fvisibility-inlines-hidden"
+testflags=
+%if 0%{?suse_version} > 1500
+testflags=--enable-test
+%endif
 %configure \
 	--disable-silent-rules \
 	--disable-werror \
 	--disable-static \
 	--docdir=%{_docdir}/%{name}-devel/html \
-	--with-sharedptr=c++11
+	--with-sharedptr=c++11 \
+	$testflags
 
 %make_build
+
+%check
+%if 0%{?suse_version} > 1500
+# Upstream smoke-test programs: they exercise the generator API and fail
+# on an exception, but do not compare the generated ODF output. They are
+# built by --enable-test and are not installed.
+%make_build -C test launch_all
+%endif
 
 %install
 %make_install
