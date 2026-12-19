@@ -19,7 +19,7 @@
 %define executable_name jf
 
 Name:           jfrog-cli
-Version:        2.138.0
+Version:        2.138.1
 Release:        0
 Summary:        A client that automates access to JFrog products
 License:        Apache-2.0

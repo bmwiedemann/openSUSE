@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:10:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.138.1:
+  No changes in: archiver, build-info-go, gofrog,
+  jfrog-cli-application, jfrog-cli-artifactory, jfrog-cli-core,
+  jfrog-cli-evidence, jfrog-cli-platform-services,
+  jfrog-cli-security, jfrog-client-go
+  This release ships the JFrog CLI Docker images that were not
+  published with v2.138.0. The CLI code is the same as v2.138.0;
+  only the version changed.
+
+-------------------------------------------------------------------
 Thu Dec 17 06:00:14 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.138.0:
