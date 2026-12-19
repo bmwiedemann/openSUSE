@@ -488,6 +488,7 @@ unsorted:
   - aerc 
   - aespipe 
   - afflib-devel 
+  - afflib-tests 
   - afflib-tools 
   - afl 
   - afl-devel 
@@ -858,6 +859,7 @@ unsorted:
   - apitrace-wrappers 
   - apk-devel 
   - apk-tools 
+  - apk-tools-tests 
   - apko 
   - apko-bash-completion 
   - apko-fish-completion 
@@ -3355,6 +3357,8 @@ unsorted:
   - delaguardo-inconsolata_lgc-fonts 
   - delayacct-utils 
   - delayacct-utils-rebuild 
+  - deltachat-repl 
+  - deltachat-rpc-server 
   - deltarpm 
   - deluge 
   - deluge-lang 
@@ -4504,6 +4508,7 @@ unsorted:
   - fmt-9-devel 
   - fmt-devel 
   - fmtools 
+  - fmtools-tests 
   - fnm 
   - fnm-bash-completion 
   - fnm-fish-completion 
@@ -5754,6 +5759,9 @@ unsorted:
   - ghc-fast-logger 
   - ghc-fast-logger-devel 
   - ghc-fast-logger-doc 
+  - ghc-fast-xml 
+  - ghc-fast-xml-devel 
+  - ghc-fast-xml-doc 
   - ghc-fdo-notify 
   - ghc-fdo-notify-devel 
   - ghc-fdo-notify-doc 
@@ -5776,6 +5784,9 @@ unsorted:
   - ghc-filepath-devel 
   - ghc-filepath-doc 
   - ghc-filesystem 
+  - ghc-flatparse 
+  - ghc-flatparse-devel 
+  - ghc-flatparse-doc 
   - ghc-free 
   - ghc-free-devel 
   - ghc-free-doc 
@@ -7772,6 +7783,7 @@ unsorted:
   - gstreamer-docs 
   - gstreamer-editing-services 
   - gstreamer-editing-services-devel 
+  - gstreamer-editing-services-tests 
   - gstreamer-lsp-plugins 
   - gstreamer-plugin-aravis 
   - gstreamer-plugin-pocketsphinx 
@@ -7818,6 +7830,7 @@ unsorted:
   - gtk-doc-manual 
   - gtk-doc-manual-lang 
   - gtk-doc-mkpdf 
+  - gtk-doc-test 
   - gtk-key-theme-ctrluftw 
   - gtk-layer-shell-devel 
   - gtk-session-lock-devel 
@@ -8556,6 +8569,7 @@ unsorted:
   - ibus-table-vni 
   - ibus-table-yawerty 
   - ibus-typing-booster 
+  - ibus-typing-booster-tests 
   - ibus-unikey 
   - ibutils 
   - ibutils-devel 
@@ -12031,7 +12045,7 @@ unsorted:
   - libavutil59 
   - libavutil60-32bit 
   - libavutil61 
-  - libaws-c-auth1_1 
+  - libaws-c-auth1_2 
   - libaws-c-cal1_0 
   - libaws-c-common1_0 
   - libaws-c-compression1_0_0 
@@ -14748,6 +14762,7 @@ unsorted:
   - libmruby4_0_0 
   - libmruby_core4_0_0 
   - libmseed-devel 
+  - libmseed-tests 
   - libmseed3 
   - libmsgpack-c2 
   - libmsi-1_0-0 
@@ -18123,6 +18138,7 @@ unsorted:
   - luanti 
   - luanti-data 
   - luanti-lang 
+  - luanti-tests 
   - luantiserver 
   - luaposix-doc 
   - lucene++-devel 
@@ -19296,6 +19312,7 @@ unsorted:
   - mpDris2 
   - mpDris2-lang 
   - mpark-variant-devel 
+  - mpark-variant-tests 
   - mpc-devel 
   - mpc-devel-32bit 
   - mpc-qt 
@@ -20700,6 +20717,7 @@ unsorted:
   - openbabel 
   - openbabel-devel 
   - openbabel-gui 
+  - openbabel-tests 
   - openbao 
   - openbao-agent 
   - openbao-cassandra-database-plugin 
@@ -21246,6 +21264,7 @@ unsorted:
   - par 
   - par2cmdline 
   - par2cmdline-devel 
+  - par2cmdline-tests 
   - par_text 
   - paracon 
   - parallel-hashmap-devel 
@@ -25584,6 +25603,7 @@ unsorted:
   - python313-defcon 
   - python313-defusedxml 
   - python313-delegator.py 
+  - python313-deltachat_rpc_client 
   - python313-demosh 
   - python313-dennis 
   - python313-dep-logic 
@@ -29722,6 +29742,7 @@ unsorted:
   - python314-defcon 
   - python314-defusedxml 
   - python314-delegator.py 
+  - python314-deltachat_rpc_client 
   - python314-demosh 
   - python314-dennis 
   - python314-dep-logic 
@@ -34356,6 +34377,7 @@ unsorted:
   - rustdesk-server-utils 
   - rustscan 
   - rustup 
+  - rusty-teams 
   - rusty_v8 
   - rxjava 
   - rxjava-javadoc 
@@ -46899,6 +46921,11 @@ unsorted:
   - vde2 
   - vde2-cryptcab 
   - vde2-slirp 
+  - vdrift 
+  - vdrift-data 
+  - vdrift-data-cars 
+  - vdrift-data-tracks 
+  - vdrift-lang 
   - vdt-devel 
   - vdu_controls 
   - vectorscan-devel 
@@ -47857,6 +47884,7 @@ unsorted:
   - xpp3-minimal 
   - xpr 
   - xpra 
+  - xpra-client-qt6 
   - xpra-html5 
   - xpra-lang 
   - xprintidle 
@@ -48025,6 +48053,7 @@ unsorted:
   - yast2-rear 
   - yast2-registration 
   - yast2-samba-provision 
+  - yast2-schema 
   - yast2-schema-collection 
   - yast2-schema-default 
   - yast2-schema-micro 
