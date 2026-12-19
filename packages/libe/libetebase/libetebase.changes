@@ -1,3 +1,23 @@
+
+-------------------------------------------------------------------
+Mon Dec 14 18:47:02 UTC 2026 - Bob Haley <fawz@use.startmail.com>
+
+- Update to version 0.6.0:
+  * Bump etebase dep to 0.6.5 for better error messages.
+  * Tests: make the failing dependency in test_collection_as_item a real conflict.
+  * CI: add a cargo audit workflow, also running weekly.
+  * List responses: allow passing NULL to get_data when there is no data.
+  * Tests: fix outdated expectation in test_collection_as_item.
+  * Bump cbindgen to 0.29.
+  * Deps: run cargo update.
+  * CI: create the test users before running the C tests.
+  * Bump version and update changelog.
+  * Fix clippy warnings and add clippy and formatting checks to CI.
+  * CI: add a GitHub workflow that runs the C tests against a test server.
+  * build.rs: fix soname detection on Apple platforms and when cross-compiling.
+  * Fix memory safety bugs in the C wrapper and add tests for them.
+  * Bump etebase dep to 0.6.4 and stop using deprecated is_etebase_server.
+
 -------------------------------------------------------------------
 Wed Jun 04 19:53:12 UTC 2025 - Bob Haley <fawz@use.startmail.com>
 
