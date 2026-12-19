@@ -38,7 +38,6 @@ BuildRequires:  autoconf >= 2.12
 BuildRequires:  kernel-headers >= 2.6.30
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
-BuildRequires:  tcpd-devel
 Requires:       gawk
 Requires:       libaudit1 = %{version}
 Requires:       libauparse0 = %{version}

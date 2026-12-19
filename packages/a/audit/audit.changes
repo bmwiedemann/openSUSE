@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec 14 15:34:30 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Drop unused tcpd-devel BuildRequires to eliminate tcpd from the Ring 0 bootstrap cycle
+
+-------------------------------------------------------------------
 Tue Feb  3 14:02:12 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
 
 - Configure runstatedir as "/run" to get rid of systemd deprecation
