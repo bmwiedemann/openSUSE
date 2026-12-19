@@ -937,4 +937,12 @@ minus ffmpeg-4-CVE-2026-75141.patch</comment>
     <comment>fwd https://src.opensuse.org/jengelh/ffmpeg-4/pulls/39 from qzhao</comment>
     <requestid>1400335</requestid>
   </revision>
+  <revision rev="103" vrev="8">
+    <srcmd5>410b1008e8af41c34a9c379d5e8f1c05</srcmd5>
+    <version>4.4.8</version>
+    <time>1797715444</time>
+    <user>dimstar_suse</user>
+    <comment>add cve patches</comment>
+    <requestid>1407156</requestid>
+  </revision>
 </revisionlist>
