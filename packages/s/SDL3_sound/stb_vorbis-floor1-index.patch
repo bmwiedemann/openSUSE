@@ -1,0 +1,31 @@
+From 58be58cfc16d697ae6702c43c87be4cdb3919f65 Mon Sep 17 00:00:00 2001
+From: Ozkan Sezer <sezeroz@gmail.com>
+Date: Mon, 13 Jul 2026 07:11:10 +0300
+Subject: [PATCH] stb_vorbis.c: Fix floor1 inverse_db_table indexing
+
+CVE-2019-13220 fix added y&255 mask in draw_line(). However, do_floor()
+has an inline optimization equivalent to draw_line(target,lx,ly,n,ly,n2)
+without the same mask.
+draw_line() uses inverse_db_table[y&255], but this doesn't. If bad input
+causes ly to exceed 255, this can read past the end of inverse_db_table.
+c.f.: https://github.com/nothings/stb/issues/1934.
+Mainstream P/R https://github.com/nothings/stb/pull/1973
+
+(cherry picked from commit 69cce71fc3d1bb588852e99495e8268b280913e9)
+---
+ src/stb_vorbis.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/stb_vorbis.h b/src/stb_vorbis.h
+index cb3d726b..6a3769b6 100644
+--- a/src/stb_vorbis.h
++++ b/src/stb_vorbis.h
+@@ -3266,7 +3266,7 @@ static int do_floor(vorb *f, Mapping *map, int i, int n, float *target, YTYPE *f
+       if (lx < n2) {
+          // optimization of: draw_line(target, lx,ly, n,ly, n2);
+          for (j=lx; j < n2; ++j)
+-            LINE_OP(target[j], inverse_db_table[ly]);
++            LINE_OP(target[j], inverse_db_table[ly&255]);
+          CHECK(f);
+       }
+    }

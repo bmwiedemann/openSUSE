@@ -1,5 +1,5 @@
 #
-# spec file for package SDL2_sound
+# spec file for package SDL3_sound
 #
 # Copyright (c) 2026 SUSE LLC and contributors
 #
@@ -21,10 +21,13 @@ Name:           SDL3_sound
 Version:        3.2.0
 Release:        0
 Summary:        Sound Sample Library for SDL (Simple DirectMedia Layer)
-License:        LGPL-2.1-or-later
+License:        LicenseRef-SUSE-Public-Domain AND Zlib AND (MIT-0 OR Unlicense) AND (MIT OR Unlicense)
 Group:          Development/Libraries/C and C++
 URL:            http://icculus.org/SDL_sound/
 Source:         https://github.com/icculus/SDL_sound/archive/refs/tags/v%version.tar.gz
+Patch1:         SDL3_sound-CVE-2026-111270.patch
+Patch2:         SDL3_sound-CVE-2026-111271.patch
+Patch3:         stb_vorbis-floor1-index.patch
 BuildRequires:  c_compiler
 BuildRequires:  cmake
 BuildRequires:  pkgconfig(sdl3)
@@ -55,9 +58,9 @@ on-the-fly and behind-the-scenes.
 Summary:        Development files for the SDL sound sample library
 Group:          Development/Libraries/C and C++
 Requires:       %lname = %version
-Requires:       pkgconfig(sdl2)
-Conflicts:      SDL_sound-devel
+Requires:       pkgconfig(sdl3)
 Conflicts:      SDL2_sound-devel
+Conflicts:      SDL_sound-devel
 
 %description devel
 SDL_sound is a library that handles the decoding of several popular

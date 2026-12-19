@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Dec 18 15:15:21 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add SDL3_sound-CVE-2026-111270.patch and
+  SDL3_sound-CVE-2026-111271.patch: fix out-of-bounds access in the
+  bundled libmodplug DSM and AMS loaders.
+- Add stb_vorbis-floor1-index.patch: fix out-of-bounds read in the
+  bundled stb_vorbis.
+- devel subpackage: require sdl3, not sdl2.
+- Correct License: SDL_sound is zlib-licensed since 2.0.
+
+-------------------------------------------------------------------
 Mon Jun  8 02:07:17 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - New package based on SDL2_sound specfile
