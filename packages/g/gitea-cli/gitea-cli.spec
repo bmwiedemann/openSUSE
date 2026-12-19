@@ -16,7 +16,7 @@
 #
 
 Name:           gitea-cli
-Version:        2.1.0
+Version:        2.3.0
 Release:        0
 Summary:        Command-line client for Gitea
 License:        MIT

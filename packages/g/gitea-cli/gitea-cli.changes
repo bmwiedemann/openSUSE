@@ -1,4 +1,80 @@
 -------------------------------------------------------------------
+Sat Dec 19 00:09:54 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- update to 2.3.0:
+  gt 2.3.0 adds commands for the new APIs of Gitea 29, such as
+  merge queues, code search and runner groups, and fixes a long
+  list of bugs in pull request, issue, Actions and release
+  commands.
+  - Features (require Gitea 29)
+    - `gt pr queue add|remove|view|list|clear` manages merge
+      queues; `gt branch protect --require-merge-queue` and the
+      `--merge-queue-*` flags set them up (gitea/cli#148).
+    - `gt search code` searches the code of the instance, or of
+      one repository with `--repo` and `--ref`.
+    - `gt runner group list|view|token` and
+      `gt runner list --group` work with runner groups, and
+      `gt workflow source list|add|remove` with scoped workflow
+      sources.
+    - `gt webhook delivery list|view` shows the delivery history
+      of repository and organization webhooks.
+    - `gt pr review edit` changes the body of a submitted review,
+      and `gt pr view` shows the mergeable state and a scheduled
+      auto-merge.
+    - `gt release create|edit --latest`, `gt variable --global`,
+      `gt org list --all --query`, `gt branch protect
+      --allow-delete`, `gt repo edit` with new flags, `gt repo
+      migrate --service bitbucket`, and extension installs that
+      verify SHA-256 digests.
+    - Many new options: `gt pr checkout --force`, `gt pr diff
+      --patch`, `gt pr create --web`, `gt run view --attempt`,
+      `gt release create --notes-from-tag`, `gt label clone`,
+      `gt issue list --mention`, `gt browse --blame`, and more
+      (gitea/cli#149).
+  - Fixes
+    - gt finds the pull request of a branch through its push
+      destination, so fork clones pick their own pull request and
+      the default branch no longer matches old merged ones.
+    - `gt pr create` checks for an existing pull request before
+      pushing, `gt pr merge -d` and `gt pr close -d` delete only
+      the pull request's own branch, and `gt pr clean` spares the
+      branches of other open pull requests.
+    - Label and assignee edits change only what you name; filtered
+      lists continue past empty server pages; `--follow` picks up
+      jobs created during a run.
+  - Updated vendored dependencies (gitea.dev/sdk 1.6.0 and
+    others).
+
+-------------------------------------------------------------------
+Wed Dec 16 11:32:50 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- update to 2.2.0:
+  gt 2.2.0 sets up git credentials for all instances at once,
+  reads the new commit status states of Gitea 29 correctly, and
+  is built with Go 1.27.5.
+  - Features
+    - `gt auth setup-git --all` configures git for every
+      instance whose active account has a token. Instances
+      without one are skipped with a warning. `--all` cannot be
+      combined with `--host` or `--user` (gitea/cli#144).
+    - `gt auth login --scopes` accepts `read:commitstatus` and
+      `write:commitstatus`, the token scopes added in Gitea 29
+      (gitea/cli#140).
+  - Fixes
+    - `gt pr checks` and `gt commit status` count the `running`
+      state and custom states of Gitea 29 as pending instead of
+      failing. `error`, `failure` and `warning` fail, `success`
+      and `skipped` pass, every other state is pending
+      (gitea/cli#140).
+  - Security
+    - Upstream release binaries are built with Go 1.27.5, which
+      fixes six issues in `net/http`, `encoding/json` and
+      `mime/multipart` (gitea/cli#145).
+  - Updated vendored dependencies (bubbletea 2.3.0, glamour
+    2.1.0, golang.org/x/crypto 0.61.0, golang.org/x/net 0.64.0,
+    and others).
+
+-------------------------------------------------------------------
 Wed Dec  2 11:00:07 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Add fix-release-command-tree-after-run.patch: release the

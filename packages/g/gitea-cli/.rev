@@ -156,4 +156,41 @@ suitable for local development and CI.</comment>
       `--name=` clears it #136.</comment>
     <requestid>1402381</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>959a3599b52d28ef15b7cc9337f4f639</srcmd5>
+    <version>2.3.0</version>
+    <time>1797715448</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 2.3.0:
+  gt 2.3.0 adds commands for the new APIs of Gitea 29, such as
+  merge queues, code search and runner groups, and fixes a long
+  list of bugs in pull request, issue, Actions and release
+  commands.
+  - Features (require Gitea 29)
+    - `gt pr queue add|remove|view|list|clear` manages merge
+      queues; `gt branch protect --require-merge-queue` and the
+      `--merge-queue-*` flags set them up (gitea/cli#148).
+    - `gt search code` searches the code of the instance, or of
+      one repository with `--repo` and `--ref`.
+    - `gt runner group list|view|token` and
+      `gt runner list --group` work with runner groups, and
+      `gt workflow source list|add|remove` with scoped workflow
+      sources.
+    - `gt webhook delivery list|view` shows the delivery history
+      of repository and organization webhooks.
+    - `gt pr review edit` changes the body of a submitted review,
+      and `gt pr view` shows the mergeable state and a scheduled
+      auto-merge.
+    - `gt release create|edit --latest`, `gt variable --global`,
+      `gt org list --all --query`, `gt branch protect
+      --allow-delete`, `gt repo edit` with new flags, `gt repo
+      migrate --service bitbucket`, and extension installs that
+      verify SHA-256 digests.
+    - Many new options: `gt pr checkout --force`, `gt pr diff
+      --patch`, `gt pr create --web`, `gt run view --attempt`,
+      `gt release create --notes-from-tag`, `gt label clone`,
+      `gt issue list --mention`, `gt browse --blame`, and more
+      (gitea/cli#149).</comment>
+    <requestid>1407168</requestid>
+  </revision>
 </revisionlist>
