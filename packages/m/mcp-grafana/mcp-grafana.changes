@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sat Dec 19 06:10:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to versions 2.8.0, 2.9.0 and 2.10.0:
+  * On-call tools for escalation chains, integrations and
+    outgoing webhooks, including legacy grafana-oncall-app
+  * Trino discovery and querying; Zabbix panels in
+    run_panel_query; get_query_schema replaces
+    get_query_examples; notebook edits by patch operations
+  * Charts: debug/PNG download and dataLines, Prometheus
+    heatmaps and histogram heatmap saves
+  * Datasource: values without a chart, per-datasource
+    concurrency limits, Prometheus policy on batches
+  * save_chart/update_dashboard honor draft mode; create
+    v2 dashboards without a uid
+  * Fix Loki byte budget/timestamps, Tempo steps,
+    list_incidents paging, Prometheus panel intervals,
+    dashboard folder on save and multi-value deeplinks
+  * Retire the Metrics App source; restricted charts
+    support built-in, Amazon and Azure Managed Prometheus
+  * Refresh vendored viz-contract/x/crypto/x/net and the
+    embedded MCP App bundles; build with Go 1.27.5
+  * Many more fixes; see upstream release notes
+
+-------------------------------------------------------------------
 Wed Dec  9 23:48:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.7.0:
