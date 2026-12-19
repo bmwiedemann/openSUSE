@@ -1,4 +1,87 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:26:06 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.7.0:
+  This release is built against cert-manager v1.22.0, and it
+  changes some defaults to match:
+  - cmctl convert keeps the API fields that cert-manager v1.22
+    adds: the MLDSA private key algorithm, workspaceID on the
+    Venafi NGTS issuer, renewalInformationSource on the ACME issuer
+    and nameservers on the ACME DNS-01 solver. Earlier versions of
+    cmctl drop the last three without an error.
+  - cmctl create certificaterequest and cmctl x create
+    certificatesigningrequest now generate a P-384 key for an ECDSA
+    Certificate that does not set spec.privateKey.size. Earlier
+    versions generate P-256. Set size: 256 to keep P-256.
+  - cmctl x create certificatesigningrequest now requests only the
+    digital signature usage for ECDSA, Ed25519 and ML-DSA keys when
+    the Certificate does not set spec.usages. Earlier versions also
+    request key encipherment. RSA keys and explicit usages are
+    unchanged.
+  - Both commands can generate ML-DSA keys. This also needs the
+    MLDSAPrivateKeys feature gate in cert-manager and, for
+    CertificateSigningRequests, a kube-apiserver built with Go 1.27
+    or later.
+  cmctl version --client now prints the client version when the
+  kubeconfig file is missing or malformed. Earlier versions fail
+  before printing anything. Thanks to @shubhamcommits (#647).
+  It also includes security updates, so we recommend upgrading:
+  - It is built with Go 1.27.5, which fixes CVE-2026-97054 in
+    net/http.
+  - Helm v4.3.3 fixes two advisories that apply to cmctl x install:
+    GHSA-2hw7-vh8c-mm54 and GHSA-93vf-7wpc-3qjq.
+  - It takes security updates to golang.org/x/net,
+    golang.org/x/crypto and the OpenTelemetry SDK.
+  Projects that import the cmctl Go module now need Go 1.27.4 or
+  later.
+
+  Changelog
+  * Default CSR usages by key algorithm in x create
+    certificatesigningrequest
+  * Bump cert-manager to v1.22.0 and mirror its new API fields
+  * fix(deps): update golang.org/x deps
+  * fix(deps): update module helm.sh/helm/v4 to v4.3.3
+  * fix(deps): update kubernetes go patches to v0.37.4
+  * chore(deps): update makefile modules to 19330d8
+  * chore(deps): update module golang.org/x/net to v0.64.0
+    [security]
+  * chore(deps): update makefile modules to ceac8d5
+  * chore(deps): update makefile modules to 2172f99
+  * fix(deps): update module golang.org/x/crypto to v0.60.0
+  * chore(deps): update makefile modules to 0aa30c7
+  * fix(deps): update kubernetes go patches to v0.37.3
+  * chore(deps): update makefile modules to 23a1a54
+  * fix(deps): update kubernetes go patches to v0.37.3
+  * chore(deps): update makefile modules to 0c305f1
+  * chore(deps): update makefile modules to 37f3841
+  * chore(deps): update makefile modules to 5371cc5
+  * fix(deps): update misc go deps
+  * chore(deps): update actions/setup-go action to v7.1.0
+  * fix(deps): update module sigs.k8s.io/controller-runtime to
+    v0.25.3
+  * fix(version): avoid loading kubeconfig for client-only output
+  * chore(deps): update makefile modules to 5511e8d
+  * chore(deps): update module go.opentelemetry.io/otel/sdk to
+    v1.47.0 [security]
+  * fix(deps): update module golang.org/x/mod to v0.43.0
+  * chore(deps): update makefile modules to 6659cfe
+  * fix(deps): update module golang.org/x/sync to v0.25.0
+  * fix(deps): update module golang.org/x/crypto to v0.59.0
+    [security]
+  * fix(deps): update module github.com/spf13/pflag to v1.1.0
+  * chore(deps): update docker/login-action action to v4.8.0
+  * chore(deps): update makefile modules to 6006d2e
+  * fix(deps): update module sigs.k8s.io/gateway-api to v1.7.0
+  * chore(deps): update makefile modules to f0372c4
+  * fix(deps): update module go.yaml.in/yaml/v3 to v3.0.6
+  * Bump min Go version to 1.27 and fix new embedlit linter errors
+  * chore(deps): update makefile modules to a120e6b
+  * fix(deps): update kubernetes go patches to v0.37.2
+  * fix(deps): update kubernetes go patches to v0.37.2
+  * chore(deps): update module golang.org/x/net to v0.62.0
+    [security]
+
+-------------------------------------------------------------------
 Wed Oct 28 06:27:55 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.6.2:
