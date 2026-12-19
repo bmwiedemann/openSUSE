@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sat Dec 19 10:38:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Fix %check failure with pytest 9.1: convert the map/filter
+  parametrize iterables in the currency, language and script tests
+  to lists (upstream deprecates non-Collection iterables)
+  * pytest9-parametrize-iterables.patch
+- Fix %check failure with semver 3.2: compare model_dump() against
+  a parsed Version instead of a string (semver deprecates the
+  comparison and warnings are errors here); backported from the
+  open upstream PR
+  * fix-semantic-version-test-semver32.patch
+
+-------------------------------------------------------------------
 Wed Aug 26 18:04:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.11.2:

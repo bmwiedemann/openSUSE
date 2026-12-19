@@ -1,0 +1,21 @@
+From: VictorZaca <victorzaca2003@gmail.com>
+Subject: [PATCH] fix(semantic_version): avoid deprecated semver str comparison in tests
+
+Upstream PR: https://github.com/pydantic/pydantic-extra-types/pull/530
+
+semver >= 3.2.0 emits a DeprecationWarning when comparing a Version
+instance to a str, and pyproject.toml treats warnings as errors.
+---
+--- a/tests/test_semantic_version.py
++++ b/tests/test_semantic_version.py
+@@ -55,7 +55,9 @@
+ def test_valid_semantic_version(SemanticVersionObject, constructor, version):
+     application = SemanticVersionObject(version=constructor(version))
+     assert application.version
+-    assert application.model_dump() == {'version': version}
++    expected = SemanticVersion.parse(version) if constructor is str else constructor(version)
++    assert application.model_dump() == {'version': expected}
++    assert application.model_dump(mode='json') == {'version': version}
+ 
+ 
+ @pytest.mark.parametrize(

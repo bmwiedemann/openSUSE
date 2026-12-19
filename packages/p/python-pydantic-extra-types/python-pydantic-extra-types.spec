@@ -25,6 +25,10 @@ URL:            https://github.com/pydantic/pydantic-extra-types
 Source:         https://files.pythonhosted.org/packages/source/p/pydantic_extra_types/pydantic_extra_types-%{version}.tar.gz
 # PATCH-FIX-UPSTREAM fix-tests-for-pydantic-2.13.patch gh#pydantic/pydantic-extra-types#394 -- adjust tests for the description member pydantic 2.13 adds to the Coordinate schema
 Patch0:         fix-tests-for-pydantic-2.13.patch
+# PATCH-FIX-UPSTREAM pytest9-parametrize-iterables.patch gh#pydantic/pydantic-extra-types#397 -- do not parameterize tests using non-Collection iterables (pytest 9.1 deprecation)
+Patch1:         pytest9-parametrize-iterables.patch
+# PATCH-FIX-UPSTREAM fix-semantic-version-test-semver32.patch gh#pydantic/pydantic-extra-types#530 -- avoid deprecated semver Version/str comparison in tests (semver 3.2)
+Patch2:         fix-semantic-version-test-semver32.patch
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pydantic >= 2.5.2}
