@@ -6,5 +6,5 @@
  
 +vmware_user_suid_wrapper_LDFLAGS = -pie
  vmware_user_suid_wrapper_LDADD =
- vmware_user_suid_wrapper_LDADD += ../lib/vmSignal/libVmSignal.la
- 
+ vmware_user_suid_wrapper_LDADD += ../lib/vmCheck/libVmCheck.la
+ vmware_user_suid_wrapper_LDADD += ../lib/backdoor/libBackdoor.la

@@ -24,7 +24,7 @@
 %define with_X 1
 
 Name:           open-vm-tools
-Version:        13.1.0
+Version:        13.1.10
 Release:        0
 Summary:        Open Virtual Machine Tools
 License:        BSD-3-Clause AND GPL-2.0-only AND LGPL-2.1-only
@@ -110,8 +110,6 @@ Patch1:         detect-suse-location.patch
 Patch2:         glibc243.patch
 Patch3:         open-vm-tools-vmware-user-suid-wrapper.patch
 Patch102443:    open-vm-tools-abseil-clang18-102443.patch
-Patch1291191:   CVE-2026-123917-VGAuth-updates.patch
-Patch1291192:   CVE-2026-123918-1130-1310-VGAuth-updates.patch
 
 %if 0%{?suse_version} >= 1500
 %systemd_ordering
@@ -230,8 +228,6 @@ sed -i -e "s/\r//" README
 %patch -P 2 -p2
 %patch -P 3 -p2
 %patch -P 102443 -p2
-%patch -P 1291191 -p2
-%patch -P 1291192 -p2
 
 %build
 autoreconf -fi
@@ -391,12 +387,8 @@ systemctl try-restart vmtoolsd.service || :
 %dir %_modulesloaddir
 %_modulesloaddir/vmw_vsock_vmci_transport.conf
 %endif
-%if 0%{?suse_version} > 1500 || 0%{?sle_version} >= 0120300
 %license COPYING
 %doc AUTHORS ChangeLog NEWS README
-%else
-%doc AUTHORS COPYING ChangeLog NEWS README
-%endif
 
 %{_bindir}/vmtoolsd
 %dir %{_libdir}/%{name}

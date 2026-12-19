@@ -2,7 +2,7 @@
   <service name="obs_scm" mode="manual">
     <param name="url">https://github.com/vmware/open-vm-tools.git</param>
     <param name="scm">git</param>
-    <param name="revision">stable-13.1.0</param>
+    <param name="revision">f2ab6bc022918fd952b5de86c3aa9dfd6c0efa19</param>
     <param name="versionformat">@PARENT_TAG@</param>
     <param name="versionrewrite-pattern">stable-(.*)</param>
   </service>

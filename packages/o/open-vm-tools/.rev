@@ -1169,4 +1169,15 @@ this is ever going to be fixed</comment>
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1402886</requestid>
   </revision>
+  <revision rev="142" vrev="1">
+    <srcmd5>f744b0fbe63dd7e53f4e74f663ccec99</srcmd5>
+    <version>13.1.10</version>
+    <time>1797715320</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 13.1.10 release (f2ab6bc02) (bsc#1292612)
+  See included ChangeLog for details
+  remove CVE-2026-123917-VGAuth-updates.patch
+  remove CVE-2026-123918-1130-1310-VGAuth-updates.patch</comment>
+    <requestid>1407011</requestid>
+  </revision>
 </revisionlist>

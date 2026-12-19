@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 17 12:34:56 UTC 2026 - olaf@aepfle.de
+
+- update to 13.1.10 release (f2ab6bc02) (bsc#1292612)
+  See included ChangeLog for details
+  remove CVE-2026-123917-VGAuth-updates.patch
+  remove CVE-2026-123918-1130-1310-VGAuth-updates.patch
+
+-------------------------------------------------------------------
 Thu Nov 26 12:34:56 UTC 2026 - olaf@aepfle.de
 
 - remove stale configure handling
