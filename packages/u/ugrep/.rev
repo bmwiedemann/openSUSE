@@ -762,4 +762,20 @@
     <comment>ugrep 7.8.5 (forwarded request 1378210 from AndreasStieger)</comment>
     <requestid>1378211</requestid>
   </revision>
+  <revision rev="96" vrev="2">
+    <srcmd5>45159e1d83af245cfae931bf199f8073</srcmd5>
+    <version>7.8.5</version>
+    <time>1797718519</time>
+    <user>dimstar_suse</user>
+    <comment>Add ugrep-tests with the upstream verify.sh suite. Run
+/usr/libexec/ugrep-tests/run to test the installed ugrep binary against
+the reference outputs shipped in the package.
+
+The subpackage is noarch and ships the upstream tests directory plus a
+small runner. It requires ugrep, coreutils, diffutils, grep and sed.
+The build %check already runs verify.sh against the build-tree binary;
+this installed run exercises the packaged binary and its runtime
+dependencies in a clean root.</comment>
+    <requestid>1407395</requestid>
+  </revision>
 </revisionlist>

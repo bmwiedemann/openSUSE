@@ -1,7 +1,7 @@
 #
 # spec file for package ugrep
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2026 Andreas Stieger <Andreas.Stieger@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
@@ -30,6 +30,8 @@ License:        BSD-3-Clause
 Group:          Productivity/File utilities
 URL:            https://github.com/Genivia/ugrep
 Source:         %{name}-%{version}.tar.xz
+Source1:        ugrep-tests.run
+Source2:        ugrep.rpmlintrc
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig
@@ -86,6 +88,21 @@ BuildArch:      noarch
 This package contains the fish completion for ugrep.
 %endif
 
+%package tests
+Summary:        Upstream testsuite for ugrep
+License:        BSD-3-Clause
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       diffutils
+Requires:       grep
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+This package contains the upstream testsuite for ugrep. Run
+%{_libexecdir}/ugrep-tests/run to test the installed ugrep binary
+against the reference outputs shipped with the package.
+
 %prep
 %autosetup -p1
 
@@ -104,6 +121,13 @@ This package contains the fish completion for ugrep.
 %make_install
 %fdupes %{buildroot}%{_datadir}/%{name}
 %fdupes %{buildroot}%{_prefix}
+install -d %{buildroot}%{_libexecdir}/ugrep-tests
+install -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/ugrep-tests/run
+grep -q '@UGREP@' %{buildroot}%{_libexecdir}/ugrep-tests/run || { echo 'UGREP placeholder missing' >&2; exit 1; }
+sed -i 's|@UGREP@|%{_bindir}/ugrep|' %{buildroot}%{_libexecdir}/ugrep-tests/run
+cp -a tests %{buildroot}%{_libexecdir}/ugrep-tests/tests
+grep '^#define HAVE_' config.h > %{buildroot}%{_libexecdir}/ugrep-tests/tests/config.txt
+%fdupes %{buildroot}%{_libexecdir}/ugrep-tests/tests
 
 %check
 %make_build test
@@ -132,5 +156,9 @@ This package contains the fish completion for ugrep.
 %license LICENSE.txt
 %{_datadir}/fish/vendor_completions.d/*.fish
 %endif
+
+%files tests
+%license LICENSE.txt
+%{_libexecdir}/ugrep-tests/
 
 %changelog

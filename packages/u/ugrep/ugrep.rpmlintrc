@@ -1,0 +1,2 @@
+addFilter(r"ugrep-tests.*zero-length .*/ugrep-tests/tests/")
+addFilter(r"ugrep-tests.*non-executable-script .*/ugrep-tests/tests/Hello\.(bat|sh) ")

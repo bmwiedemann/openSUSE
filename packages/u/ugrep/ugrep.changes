@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 12:55:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add ugrep-tests subpackage with the upstream verify.sh suite.
+  Run /usr/libexec/ugrep-tests/run to test the installed ugrep
+  against its reference outputs.
+
+-------------------------------------------------------------------
 Tue Sep 15 18:09:07 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - Update to version 7.8.5:
