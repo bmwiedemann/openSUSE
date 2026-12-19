@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sat Dec 19 12:33:49 UTC 2026 - Arnav Singh <opensuse@arnavion.dev>
+
+- Update to v1.29.0:
+  * foot.ini options:
+    * include directive path can now be prefixed with a "-" character
+      to suppress the error if the path does not exist.
+  * Fixed empty cells with a non-default background color to be preserved
+    (not removed) when resizing a terminal window.
+  * Fixed word-wise selection sometimes not working when selecting backwards.
+  * Fixed applications hanging on OSC-52 query if the clipboard has no data.
+  * Fixed spawn-terminal command to use the command line options of
+    the original instance.
+  * Fixed high CPU usage after an escape sequence forced a refresh of
+    the margins.
+  * Fixed mouse pointer not being updated after clicking.
+  * Fuxed --working-directory launch option not working when the value contains
+    ":" characters.
+  * Fixed various crashes.
+  * See https://codeberg.org/dnkl/foot/releases/tag/1.29.0 for more details.
+
+-------------------------------------------------------------------
 Wed Sep  2 14:24:35 UTC 2026 - Arnav Singh <opensuse@arnavion.dev>
 
 - Update to v1.28.0:
