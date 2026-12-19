@@ -131,4 +131,35 @@
     <comment>1</comment>
     <requestid>1402440</requestid>
   </revision>
+  <revision rev="18" vrev="7">
+    <srcmd5>b07680161d223adf461dca063fdc77a4</srcmd5>
+    <version>1.0.3</version>
+    <time>1797715341</time>
+    <user>dimstar_suse</user>
+    <comment>Add a liboauth-tests subpackage so QE and openQA can run the upstream
+tcwiki, tceran and tcother programs against the installed liboauth.so.0
+in a clean system. The suite checks OAuth 1.0 URL and parameter
+encoding, request normalization and HMAC-SHA1/RSA-SHA1 signing against
+fixed vectors; it needs no source, compiler or network. QE owns fixes,
+named skips and a revert, and is reachable for build-time failures.
+
+The three programs are the same upstream tests that %check runs, so
+this adds no new test code. The difference is the opt-in runtime
+package: it runs against the installed library in a clean environment,
+which the build-time run cannot reach. The runner needs coreutils and
+the library comes from the automatic soname dependency; tcwiki and
+tceran also need en_US.UTF-8, so the package requires
+locale(glibc:en_US.utf8) (glibc-locale-base).
+
+openSUSE_Tumbleweed and 16.0 build and ship liboauth-tests. The OBS
+Tumbleweed x86_64 RPMs pass the installed tests: 3 passed, 0 failed,
+0 skipped (the same binaries also pass locally on x86_64 and i586).
+Leap 15.7, SLE 15 and SLE 12 are guarded out and keep their behavior.
+Out of scope: the devel project does not build SLE_15_SP5/SP6_Update
+or 16.1 (both disabled), and openSUSE_Factory_ARM armv7l is broken
+there; 16.1 s390x was still building in the branch. If the maintainer
+prefers not to carry a duplicate of %check, QE can keep this in a
+separate QE-owned package or defer it. (forwarded request 1405764 from bzoltan1)</comment>
+    <requestid>1407114</requestid>
+  </revision>
 </revisionlist>

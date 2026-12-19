@@ -1,0 +1,50 @@
+#!/bin/sh
+# Run the upstream liboauth test programs against the installed library.
+set -u
+here=$(cd "$(dirname "$0")" && pwd)
+libdir='@LIBDIR@'
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
+LC_ALL=C.UTF-8
+export LC_ALL
+
+pass=0
+fail=0
+skip=0
+
+run_test() {
+    name=$1
+    bin="$here/bin/$name"
+    log="$work/$name.log"
+    if [ ! -x "$bin" ]; then
+        echo "FAIL $name (missing $bin)"
+        fail=$((fail + 1))
+        return
+    fi
+    timeout 120 "$bin" >"$log" 2>&1
+    rc=$?
+    if [ "$rc" -eq 0 ]; then
+        pass=$((pass + 1))
+        echo "PASS $name"
+        return
+    fi
+    fail=$((fail + 1))
+    if [ "$rc" -eq 124 ]; then
+        echo "FAIL $name (timeout after 120s)"
+    else
+        echo "FAIL $name (exit $rc)"
+    fi
+    while IFS= read -r line; do
+        echo "    $line"
+    done <"$log"
+}
+
+for t in tcwiki tceran tcother; do
+    run_test "$t"
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

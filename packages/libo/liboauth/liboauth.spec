@@ -31,6 +31,7 @@ BuildRequires:  libtool
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 Source0:        https://sourceforge.net/projects/liboauth/files/liboauth-%{version}.tar.gz
 Source1:        baselibs.conf
+Source2:        liboauth-tests-run
 Patch0:         liboauth-openssl_1.1_compatibility.patch
 
 %description
@@ -70,6 +71,20 @@ the hash/signatures.
 
 This archive contains the header files for liboauth development.
 
+%if 0%{?suse_version} > 1500
+%package tests
+Summary:        Upstream test suite for liboauth
+Requires:       coreutils
+Requires:       locale(glibc:en_US.utf8)
+
+%description tests
+The upstream liboauth test programs tcwiki, tceran and tcother. They
+check OAuth 1.0 URL and parameter encoding, request normalization and
+HMAC-SHA1/RSA-SHA1 signing against fixed test vectors.
+
+Run %{_libexecdir}/liboauth-tests/run to test the installed library.
+%endif
+
 %prep
 %autosetup -p1
 
@@ -78,11 +93,24 @@ sed -i -e '/^Libs.private/d' -e '/^Requires.private/d' oauth.pc.in
 autoreconf --force --install
 %configure --disable-static --with-pic
 make %{?_smp_flags} all
+%if 0%{?suse_version} > 1500
+# build the test programs without running them
+%make_build -C tests tcwiki tceran tcother
+%endif
 
 %install
 make install DESTDIR=%{buildroot}
 # empty dependency libs
 rm -f %{buildroot}%{_libdir}/liboauth.la
+%if 0%{?suse_version} > 1500
+install -d %{buildroot}%{_libexecdir}/liboauth-tests/bin
+install -m0755 tests/.libs/tcwiki tests/.libs/tceran tests/.libs/tcother \
+    %{buildroot}%{_libexecdir}/liboauth-tests/bin/
+install -m0755 %{SOURCE2} %{buildroot}%{_libexecdir}/liboauth-tests/run
+grep -q '@LIBDIR@' %{buildroot}%{_libexecdir}/liboauth-tests/run || \
+    { echo 'LIBDIR placeholder not found in the tests runner' >&2; exit 1; }
+sed -i 's|@LIBDIR@|%{_libdir}|' %{buildroot}%{_libexecdir}/liboauth-tests/run
+%endif
 
 %if 0%{?suse_version} > 1500
 %check
@@ -104,5 +132,16 @@ rm -f %{buildroot}%{_libdir}/liboauth.la
 %{_libdir}/*.so
 %{_libdir}/pkgconfig/oauth.pc
 %{_mandir}/man*/*
+
+%if 0%{?suse_version} > 1500
+%files tests
+%defattr(-,root,root)
+%dir %{_libexecdir}/liboauth-tests
+%dir %{_libexecdir}/liboauth-tests/bin
+%{_libexecdir}/liboauth-tests/run
+%{_libexecdir}/liboauth-tests/bin/tcwiki
+%{_libexecdir}/liboauth-tests/bin/tceran
+%{_libexecdir}/liboauth-tests/bin/tcother
+%endif
 
 %changelog

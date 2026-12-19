@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:13:32 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the liboauth-tests subpackage with the upstream tcwiki,
+  tceran and tcother tests.
+- Run /usr/libexec/liboauth-tests/run to test the installed
+  library.
+
+-------------------------------------------------------------------
 Wed Dec  2 13:33:28 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream unit tests with make check.
