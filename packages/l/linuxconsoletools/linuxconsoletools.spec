@@ -1,7 +1,7 @@
 #
 # spec file for package linuxconsoletools
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,19 +17,19 @@
 
 
 Name:           linuxconsoletools
-Version:        1.8.1
+Version:        1.9.0
 Release:        0
 Summary:        A set of utilities for joysticks
 License:        GPL-2.0-or-later
 Group:          Hardware/Joystick
-URL:            http://sourceforge.net/projects/linuxconsole/
-Source0:        http://sourceforge.net/projects/linuxconsole/files/%{name}-%{version}.tar.bz2
+URL:            https://sourceforge.net/projects/linuxconsole/
+Source0:        https://sourceforge.net/projects/linuxconsole/files/%{name}-%{version}.tar.bz2
 # PATCH-FIX-OPENSUSE 0001-fix-bashisms.patch
 Patch0:         0001-fix-bashisms.patch
 BuildRequires:  linux-kernel-headers
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(libsystemd)
-BuildRequires:  pkgconfig(sdl2)
+BuildRequires:  pkgconfig(sdl3)
 BuildRequires:  pkgconfig(udev)
 # moved in 13.2
 Provides:       input-utils = 2007.06.22

@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 19 20:57:36 UTC 2026 - Adam Mizerski <adam@mizerski.pl>
+
+- update to 1.9.0
+  * inputattach supports the Extron DA HD 4K Plus HDMI
+    Splitter/Amplifier (thanks to Hans Verkull).
+  * ffmvforce now requires SDL3.
+
+-------------------------------------------------------------------
 Thu Mar 13 18:30:34 UTC 2025 - Jan Engelhardt <jengelh@inai.de>
 
 - Use more pkgconfig()-style BuildRequires to guard against package
