@@ -22,7 +22,7 @@
 %define sover 0
 %define libwireplumber libwireplumber-%{apiver_str}-%{sover}
 Name:           wireplumber
-Version:        0.5.20
+Version:        0.5.21
 Release:        0
 Summary:        Session / policy manager implementation for PipeWire
 License:        MIT
@@ -45,14 +45,14 @@ BuildRequires:  python3-base
 BuildRequires:  python3-lxml
 BuildRequires:  xmltoman
 BuildRequires:  pkgconfig(dbus-1)
-BuildRequires:  pkgconfig(gio-unix-2.0)
-BuildRequires:  pkgconfig(glib-2.0) >= 2.62.0
-BuildRequires:  pkgconfig(gmodule-2.0)
-BuildRequires:  pkgconfig(gobject-2.0) >= 2.62
+BuildRequires:  pkgconfig(gio-unix-2.0) >= 2.68
+BuildRequires:  pkgconfig(glib-2.0) >= 2.68
+BuildRequires:  pkgconfig(gmodule-2.0) >= 2.68
+BuildRequires:  pkgconfig(gobject-2.0) >= 2.68
 BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  pkgconfig(libpipewire-0.3) >= %{pipewire_minimum_version}
 BuildRequires:  pkgconfig(libsystemd)
-BuildRequires:  pkgconfig(lua)
+BuildRequires:  pkgconfig(lua) >= 5.3.0
 BuildRequires:  pkgconfig(systemd)
 BuildRequires:  python3-Sphinx
 BuildRequires:  python3-sphinx_rtd_theme

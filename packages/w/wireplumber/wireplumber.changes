@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec 13 08:41:29 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 0.5.21:
+  * Highlights: This release reverts a change from version 0.5.20 that renamed
+    some sound cards and broke user rules matching on their description. Users
+    are encouraged to upgrade to this release and avoid using 0.5.20.
+  * Fixes: Reverted naming NVIDIA, AMD and Intel sound cards "Graphics Card",
+    as it also matched sound cards that are not graphics cards Past releases
+    WirePlumber 0.5.20
+- Update version dependencies according to meson.build.
+
+-------------------------------------------------------------------
 Wed Dec  9 16:46:10 UTC 2026 - Antonio Larrosa <alarrosa@suse.com>
 
 - Update to version 0.5.20:
