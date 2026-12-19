@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Thu Dec 17 10:59:54 UTC 2026 - Robert Frohl <rfrohl@suse.com>
+
+- Wireshark 4.6.11
+  * CVE-2026-152845: XMPP protocol dissector memory leak.
+  * CVE-2026-152844: TCPCL protocol dissector crash.
+  * CVE-2026-152843: Multiple protocol dissector crashes.
+  * CVE-2026-152842: Multiple protocol dissector hangs and memory leaks.
+  * CVE-2026-152841: TTL file parser memory exhaustion. Merge request 28544 CVE-2026-152841.
+  * CVE-2026-152840: Multiple protocol dissector crashes.
+  * CVE-2026-152839: Multiple protocol dissector crashes.
+  * CVE-2026-152838: Multiple protocol dissector crashes and infinite loops.
+  * CVE-2026-152836: Multiple protocol dissector memory leaks and exhaustion.
+  * CVE-2026-152837: Multiple protocol dissector crashes.
+  * CVE-2026-152830: Multiple protocol dissector crashes.
+  * CVE-2026-152834: ESP protocol dissector crash.
+  * CVE-2026-152835: Multiple protocol dissector infinite loops.
+  * CVE-2026-152833: SPDY and IMF protocol dissector crashes.
+  * CVE-2026-152832: SMPP protocol dissector infinite loop.
+  * CVE-2026-152831: The Export Objects dialog "Preview" feature could execute code.
+  * CVE-2026-153957: The Capture File Properties dialog could leak NTLM credentials on Windows.
+- Many more features, bug fixes and updated protocol support as listed in:
+  https://www.wireshark.org/docs/relnotes/wireshark-4.6.11.html
+
+-------------------------------------------------------------------
 Mon Nov 23 08:07:17 UTC 2026 - Robert Frohl <rfrohl@suse.com>
 
 - Wireshark 4.6.10
@@ -38,9 +62,9 @@ Mon Nov 23 08:07:17 UTC 2026 - Robert Frohl <rfrohl@suse.com>
   * CVE-2026-130436: Multiple protocol dissector memory leaks. (bsc#1291184)
   * CVE-2026-130435: SDP protocol dissector crash. (bsc#1291185)
   * CVE-2026-130434: Protocol dissector crashes. (bsc#1291186)
-  * SCTP protocol dissector heap disclosure.
-  * iLBC audio codec crash.
-  * AMR audio codec crash.
+  * CVE-2026-133624: SCTP protocol dissector heap disclosure. (bsc#1291187)
+  * CVE-2026-133625: iLBC audio codec crash. (bsc#1291188)
+  * CVE-2026-133623: AMR audio codec crash. (bsc#1291189)
 - Many more features, bug fixes and updated protocol support as listed in:
   https://www.wireshark.org/docs/relnotes/wireshark-4.6.10.html
 

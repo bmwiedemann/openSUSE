@@ -1,0 +1,50 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+wireshark-4.6.11.tar.xz: 56672488 bytes
+SHA256(wireshark-4.6.11.tar.xz)=e6a0bc60dea54c49454b2b9eba3098410f5a36885660a93a6eecbc9296223cca
+SHA1(wireshark-4.6.11.tar.xz)=d5f3d1b811b7dacd7b66650a7a32dc21f60fd28b
+
+Wireshark-4.6.11-arm64.exe: 82376624 bytes
+SHA256(Wireshark-4.6.11-arm64.exe)=aca711cb7580ff1d22dd422c990a123313d916eea0f94362cee5dae720df3116
+SHA1(Wireshark-4.6.11-arm64.exe)=125f0fb671452a4026c9b3c2a0ca156c8ced44e6
+
+Wireshark-4.6.11-x64.exe: 97950680 bytes
+SHA256(Wireshark-4.6.11-x64.exe)=d86fc02ed255ef0b6bd337711da04d8c9195cdefa4e288704cc7c8e39b69a6fb
+SHA1(Wireshark-4.6.11-x64.exe)=3ad6e3bb123ba9b0655e4cdfaf8cb9071390fce4
+
+Wireshark-4.6.11-x64.msi: 80449536 bytes
+SHA256(Wireshark-4.6.11-x64.msi)=d9bf8297afc13f3281528bcf2d2c31585b1427decbe2a859bbbe9c8bc69f4aca
+SHA1(Wireshark-4.6.11-x64.msi)=f9561a5fa36121235c0913534a4823e951f574c8
+
+WiresharkPortable64_4.6.11.paf.exe: 99130576 bytes
+SHA256(WiresharkPortable64_4.6.11.paf.exe)=985440791c72a14ebfd29c4dc5268bf7b84d8f05904ba90b69ed9e135a937487
+SHA1(WiresharkPortable64_4.6.11.paf.exe)=eb5676fcba86424f5c484186c02a66a5dbebbeb1
+
+Wireshark 4.6.11.dmg: 143990005 bytes
+SHA256(Wireshark 4.6.11.dmg)=3a6246ec644f3992fd7a1ca4ef100f324514a937f9158ba8233cbf6d73a20a16
+SHA1(Wireshark 4.6.11.dmg)=085a810009ee7df586de3bc273cb7b0b8f8591e1
+
+You can validate these hashes using the following commands (among others):
+
+    Windows: powershell Get-FileHash Wireshark-x.y.z-x64.exe -Algorithm SHA256
+    Linux (GNU Coreutils): sha256sum wireshark-x.y.z.tar.xz
+    macOS: shasum -a 256 "Wireshark x.y.z.dmg"
+    Other: openssl sha256 wireshark-x.y.z.tar.xz
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAEBCgA5FiEEWlrbp9vqbD+HIk8ZgiRKeOb+ruoFAmsjBC8bFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMCwzAAoJEIIkSnjm/q7q84UQAMU0ZAWvIddprV4aOd5T
+zb5aiJa8H4S+YHg/uvhGfCgLAW3Nb4TvIC3dqat1MaPIPmVul26YV5OBVrS6LCoP
+uE2UGSR/XWlbdldzllljca06i7W8BH1zVivP6ECRp9vdBWbVXfRRLli7GuIWHK+E
+u1wZXQUhj6XEoUnTzpI8RBIHJ+ZIay6Ygs5K5mUP2f5qD2b2285whxClUYwoGXRH
+dmva4PtU4mUsvpXCwYGOPk9WKGGtJ3HjgPgwouzQwrdVF3Tj8RdPKFhrbqNWQHSr
+WbVuf2rU0C0niEvlQfyhV/KxJaM4crLXSS+eifobzdFRUh3bL4e7uo3ugZGwtzeF
+e1BHm3MKENJP8/FXs/m53m8ldlyBE9hv9OttNzKx4h51wrT4wOmRScTWrlDHzt8x
+D2Osp/3bccf2cPYZKMWlFaP3vaW0Unu7j5AGCEd3NbVHWRH2awkTPX5v1FxdLYXy
+bco2v06S8aart2aRcWwj6u5Uq06n2yjP4Ja9cJs7km/giZG12yVl072r+HVeVlQn
+SFbRM90Bl7mw/pM6Qv5Ym9/fqJmrwd+Kb8RSML4GM9sbuutIzy44Ze4E9okMdnUv
+sJNiqXbWiktGidh3ibtrhIDmVJ9abYi7WkwaRWghCdjAEWVj2OGOaIuRwRd67IhK
+uI9b4eFyPA7BcMPbu8dY/M8u
+=5Bmf
+-----END PGP SIGNATURE-----
