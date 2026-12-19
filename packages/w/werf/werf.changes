@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:57:10 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.85.2:
+  * fix(deploy): a just-updated Deployment is reported ready before
+    its rollout (#8202)
+  * chore(release): limit v2 release build concurrency (#8189)
+  * chore(release, builder): rebuild v2 builder image and repin
+    trdl.yaml (#8181)
+- Update to version 2.85.1:
+  * fix(host-cleanup): stop skipping all images after the first
+    ones in use (#8174)
+
+-------------------------------------------------------------------
 Wed Dec 02 05:58:32 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.85.0:

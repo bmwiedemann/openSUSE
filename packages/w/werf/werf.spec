@@ -17,7 +17,7 @@
 
 
 Name:           werf
-Version:        2.85.0
+Version:        2.85.2
 Release:        0
 Summary:        CLI for the Werf CI/CD system
 License:        Apache-2.0
