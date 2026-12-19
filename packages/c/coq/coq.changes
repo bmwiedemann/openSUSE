@@ -1,4 +1,70 @@
 -------------------------------------------------------------------
+Sat Dec 19 17:56:40 UTC 2026 - Aaron Puchert <aaronpuchert@alice-dsl.net>
+
+- Update to version 9.3.1.
+  * Compute cofixpoint recursive tree in the right environment.
+  * On mutual cofixpoints nested in another, only the main branch
+    of the mutual may do a recursive call of the outer cofixpoint.
+  * Module subtyping of inductives with letins in constructor types.
+  * Module subtyping of inductive types now requires both
+    inductives to have the same recursivity (inductive, coinductive
+    or non-recursive), subtyping between them could break subject
+    reduction.
+  * Missing substitution of the δ-resolvers of module
+    implementations.
+  * Uniform parameters of a nested fixpoint were computed in the
+    wrong environment during guard checking, which could lead to
+    inconsistencies.
+  * VM conversion compared the wrong component of a mutual fixpoint
+    when eta-expanding it, which could lead to a proof of False.
+  * Variance inference of a constructor applied in the body of a
+    let-in of a constructor type, which could infer a universe
+    irrelevant and give a proof of False. The type of a let-in of a
+    constructor type or of an inductive arity is now inferred as
+    the type of an argument is, so a universe which occurs only
+    there is no longer irrelevant.
+  * Double substitution in case-inversion indices.
+  * Acceptance of array literals larger than the maximum supported
+    length by the kernel and pretyping.
+  * Compute fixpoint recursive argument type in the right
+    environment.
+  * A wrong environment in the commutative cut check of the guard
+    condition, leading to the negation of propext.
+  * Kernel reduction of primitive arrays under binders, which could
+    drop lifts and accept ill-typed terms.
+  * VM allocation of large closures by the GRAB, GRABREC, CLOSURE,
+    CLOSUREREC and CLOSURECOFIX instructions, which could corrupt
+    memory with OCaml 4 and loop forever with OCaml 5.
+  * VM conversion of stuck matches over inductives with extended
+    constructor tags, which could confuse branch arguments with
+    later binders.
+  * Write-barrier handling of cofixpoint code pointers in the VM.
+  * Module substitution inside primitive array literals, which
+    could leave references to a functor parameter unchanged and
+    lead to a proof of False.
+  * Relevance annotations on inductive type binders during
+    constructor type-checking, positivity checking, and guard
+    checking. Incorrect annotations could equate distinct or
+    differently indexed SProp inductives and lead to a proof of
+    False.
+  * Overlapping stack copies in the VM's PUSHACCMANY instruction,
+    which could corrupt evaluation results and lead to a proof of
+    False.
+  * Impredicative Set sort-polymorphic inductives with a large
+    argument were not always squashed, allowing unsound
+    eliminations with -impredicative-set.
+  * Native compilation of primitive array literals, whose shared
+    backing storage could be mutated across evaluations and lead to
+    a proof of False.
+  * Missing accumulator checks on the results of nested primitive
+    array look-ups in native compilation, which could lead to a
+    proof of False. Mixed primitive checks now also use the
+    appropriate check for each type.
+- Move ocamlfind requirement from dummy package to actual main
+  package. We forgot to move it when the package was renamed.
+- We no longer need to rewrite build descriptions.
+
+-------------------------------------------------------------------
 Sat Sep 19 21:08:33 UTC 2026 - Aaron Puchert <aaronpuchert@alice-dsl.net>
 
 - Update to version 9.3.0.

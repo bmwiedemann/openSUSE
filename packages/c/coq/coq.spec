@@ -28,7 +28,7 @@
 %endif
 
 Name:           coq
-Version:        9.3.0
+Version:        9.3.1
 Release:        0
 Summary:        Proof Assistant based on the Calculus of Inductive Constructions
 License:        LGPL-2.1-only
@@ -54,7 +54,6 @@ BuildRequires:  ocamlfind(zarith)
 BuildRequires:  update-desktop-files
 BuildRequires:  ocamlfind(lablgtk3-sourceview3)
 %endif
-Requires:       ocamlfind
 
 %description
 Empty dummy package.
@@ -62,6 +61,7 @@ Empty dummy package.
 %package -n %{_name}
 Summary:        Proof Assistant based on the Calculus of Inductive Constructions
 Group:          Productivity/Scientific/Math
+Requires:       ocamlfind
 Provides:       coq = %{version}-%{release}
 Obsoletes:      coq < 9.0.0
 
@@ -108,18 +108,6 @@ HTML reference manual for Coq.
 
 %prep
 %setup -q -a 50 -a 51 -n %{_name}-%{version}
-
-%if %{pkg_vcmp ocaml-dune >= 3.21}
-sed --regexp-extended --in-place=~ '
-s|lang dune [0-9\.]+|lang dune 3.21|
-s|using coq 0.8|using rocq 0.11|
-' dune-project
-diff -u "$_"~ "$_" || : $?
-sed --regexp-extended --in-place=~ '
-s|coq |rocq |
-' dune
-diff -u "$_"~ "$_" || : $?
-%endif
 
 %build
 %if 0%{?qemu_user_space_build}
