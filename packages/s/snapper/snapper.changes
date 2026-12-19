@@ -1,8 +1,77 @@
 -------------------------------------------------------------------
+Thu Dec 17 07:47:00 UTC 2026 - Rithull Raj Kallat <rithullkallat@opensuse.org>
+
+- report clearer error when preparing quota fails
+  (gh#openSUSE/snapper#564)
+
+-------------------------------------------------------------------
+Sun Dec 06 10:00:00 UTC 2026 - Dhananjay Aggarwal <dhananjayaggarwal6561@gmail.com>
+
+- escape backslashes when writing list values to sysconfig files
+  (gh#openSUSE/snapper#1245)
+
+-------------------------------------------------------------------
+Fri Dec 04 10:00:00 UTC 2026 - Dhananjay Aggarwal <dhananjayaggarwal6561@gmail.com>
+
+- reject limit ranges with min bigger than max in set-config
+  (gh#openSUSE/snapper#1243)
+
+-------------------------------------------------------------------
+Thu Nov 26 08:50:00 UTC 2026 - Rithull Raj Kallat <rithullkallat@opensuse.org>
+
+- install missing systemd timer and service units and helpers in
+  Debian package (gh#openSUSE/snapper#1029)
+
+-------------------------------------------------------------------
+Fri Nov 13 10:30:00 CET 2026 - Asish Kumar <officialasishkumar@gmail.com>
+
+- added option --recursive to undochange command to also undo the
+  changes of all files below the given directories
+  (gh#openSUSE/snapper#575)
+
+-------------------------------------------------------------------
+Wed Nov 11 12:45:00 CET 2026 - Asish Kumar <officialasishkumar@gmail.com>
+
+- reject invalid boolean values in set-config and do not apply
+  any setting if one key or value is invalid
+  (gh#openSUSE/snapper#631)
+  
+-------------------------------------------------------------------
+Wed Nov 11 12:00:00 CET 2026 - Asish Kumar <officialasishkumar@gmail.com>
+
+- disable snapper-timeline.timer when no config has TIMELINE_CREATE
+  enabled anymore after adjusting or deleting a config using snapper
+  (gh#openSUSE/snapper#788)
+
+-------------------------------------------------------------------
+Tue Nov 10 15:30:00 CET 2026 - Asish Kumar <officialasishkumar@gmail.com>
+
+- do not terminate snapperd if a background comparison fails
+  (gh#openSUSE/snapper#1218)
+
+-------------------------------------------------------------------
+Thu Oct 22 04:02:29 UTC 2026 - rlysleepynick <hirohiro239@outlook.jp>
+
+- fix fish subcommands completion after options with arguments (e.g. -c)
+
+-------------------------------------------------------------------
+Wed Oct 21 16:32:25 CEST 2026 - Arvin Schnell <aschnell@suse.com>
+
+- added support for target-mode ssh-pull in snbk
+  (gh#openSUSE/snapper#1185)
+
+-------------------------------------------------------------------
+Mon Oct 12 20:17:00 UTC 2026 - rlysleepynick <hirohiro239@outlook.jp>
+
+- added fish completion (gh#openSUSE/snapper#1195)
+- move completions to sub-packages
+
+-------------------------------------------------------------------
 Tue Jun 16 10:40:03 CEST 2026 - Arvin Schnell <aschnell@suse.com>
 
 - allow to disable all-time unique snapshot numbers (see
   bsc#1268225)
+- version 0.13.2
 
 -------------------------------------------------------------------
 Fri Jun 12 09:47:19 CEST 2026 - Arvin Schnell <aschnell@suse.com>

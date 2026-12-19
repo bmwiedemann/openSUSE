@@ -35,13 +35,13 @@
 %bcond_with coverage
 
 Name:           snapper
-Version:        0.13.1
+Version:        0.13.2
 Release:        0
 Summary:        Tool for filesystem snapshot management
 License:        GPL-2.0-only
 Group:          System/Packages
 URL:            http://snapper.io/
-Source:         snapper-%{version}+git0a4846f.tar.xz
+Source:         snapper-%{version}+gitd73e5ed.tar.xz
 %if 0%{?suse_version}
 BuildRequires:  libboost_thread-devel
 BuildRequires:  libboost_test-devel
@@ -106,6 +106,7 @@ BuildRequires:  zlib-devel
 %if %{with coverage}
 BuildRequires:  lcov
 %endif
+BuildRequires:  pkgconfig(libcrypto)
 Requires:       dbus-service
 Requires:       diffutils
 Requires:       libsnapper8 = %version
@@ -120,7 +121,7 @@ Recommends:     %{name}-lang
 This package contains snapper, a tool for filesystem snapshot management.
 
 %prep
-%setup -q
+%autosetup -p 1
 
 %build
 %if %{with coverage}
@@ -231,12 +232,52 @@ test -f /etc/logrotate.d/snapper.rpmsave && mv -v /etc/logrotate.d/snapper.rpmsa
 %endif
 %{_datadir}/dbus-1/system.d/org.opensuse.Snapper.conf
 %{_datadir}/dbus-1/system-services/org.opensuse.Snapper.service
+
+%package bash-completion
+Summary:        Bash completion for %{name}
+Group:          System/Shells
+Supplements:    (%{name} = %{version} and bash-completion)
+Requires:       %{name} = %version
+Requires:       bash-completion
+BuildArch:      noarch
+
+%description bash-completion
+Bash command line completion for %{name}
+
+%files bash-completion
 %dir %{_datadir}/bash-completion
 %dir %{_datadir}/bash-completion/completions/
 %{_datadir}/bash-completion/completions/snapper
+
+%package zsh-completion
+Summary:        Zsh completion for %{name}
+Group:          System/Shells
+Supplements:    (%{name} = %{version} and zsh)
+Requires:       %{name} = %version
+BuildArch:      noarch
+
+%description zsh-completion
+Zsh command line completion for %{name}
+
+%files zsh-completion
 %dir %{_datadir}/zsh
 %dir %{_datadir}/zsh/site-functions
 %{_datadir}/zsh/site-functions/_snapper
+
+%package fish-completion
+Summary:        Fish completion for %{name}
+Group:          System/Shells
+Supplements:    (%{name} = %{version} and fish)
+Requires:       %{name} = %version
+BuildArch:      noarch
+
+%description fish-completion
+Fish command line completion for %{name}
+
+%files fish-completion
+%dir %{_datadir}/fish
+%dir %{_datadir}/fish/vendor_completions.d
+%{_datadir}/fish/vendor_completions.d/snapper.fish
 
 %package lang
 Summary:        Languages for package %{name}
@@ -380,6 +421,7 @@ A backup program for snapshots created by snapper.
 %{_unitdir}/snapper-timeline.timer.d
 %{_unitdir}/snapper-timeline.timer.d/10-snapper-sync-override.conf
 %{_mandir}/*/snbk.8*
+%{_mandir}/*/snapper-sync.8*
 %{_mandir}/*/snapper-backup-configs.5*
 %dir %{_datadir}/bash-completion
 %dir %{_datadir}/bash-completion/completions
