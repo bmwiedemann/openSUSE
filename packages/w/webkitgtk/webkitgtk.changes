@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Tue Dec 15 08:28:38 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 2.54.5:
+  * Add missing PGO instrumentation for the Skia graphics library.
+  * Fix font optical sizing not being applied.
+  * Fix jitter in WebXR experiences caused by incorrect repeated calls to
+    xrLocateViews().
+  * Fix collapsed table borders not being painted when CSS zoom makes them
+    thinner than half a pixel.
+  * Fix loading of media content over custom URI schemes.
+  * Fix video playback on rts.ch.
+  * Fix emission of the PropertyChanged AT-SPI accessibility signal.
+  * Fix the build on BSD.
+  * Fix several crashes and rendering issues.
+
+-------------------------------------------------------------------
 Fri Dec 11 15:00:40 UTC 2026 - Marko Zidaric <darkobas@gmail.com>
 
 - Disable BTI on aarch64 by replacing -mbranch-protection=* with

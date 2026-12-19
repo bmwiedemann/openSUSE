@@ -317,4 +317,23 @@
   to crash with SIGILL on BTI-enabled kernels/CPUs (webkit#245697).</comment>
     <requestid>1406140</requestid>
   </revision>
+  <revision rev="17" vrev="1">
+    <srcmd5>32d8c1fcc2389d141cc09a3617e5481b</srcmd5>
+    <version>2.54.5</version>
+    <time>1797715334</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 2.54.5:
+  * Add missing PGO instrumentation for the Skia graphics library.
+  * Fix font optical sizing not being applied.
+  * Fix jitter in WebXR experiences caused by incorrect repeated calls to
+    xrLocateViews().
+  * Fix collapsed table borders not being painted when CSS zoom makes them
+    thinner than half a pixel.
+  * Fix loading of media content over custom URI schemes.
+  * Fix video playback on rts.ch.
+  * Fix emission of the PropertyChanged AT-SPI accessibility signal.
+  * Fix the build on BSD.
+  * Fix several crashes and rendering issues.</comment>
+    <requestid>1407094</requestid>
+  </revision>
 </revisionlist>
