@@ -19,13 +19,13 @@
 
 
 # MANUAL: Make sure you update this each time you update runc.
-%define git_version 46365c62967c76a765a5e347f48f0c7b3b571fe9
-%define git_short   46365c62
+%define git_version 37b7bd4ed6b544b5fe01ef2787252aff23531f21
+%define git_short   37b7bd4e
 
 %define project github.com/opencontainers/runc
 
 Name:           runc
-Version:        1.5.3
+Version:        1.6.1
 %define upstream_version %{version}
 Release:        0
 Summary:        Tool for spawning and running OCI containers
