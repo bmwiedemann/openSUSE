@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 18:22:42 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.7.3:
+  * chore(deps): bump k8s.io/apiextensions-apiserver from 0.37.3 to
+    0.37.4 (#669)
+
+-------------------------------------------------------------------
 Fri Dec 11 05:51:06 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.7.2:

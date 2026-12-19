@@ -17,7 +17,7 @@
 
 
 Name:           kor
-Version:        0.7.2
+Version:        0.7.3
 Release:        0
 Summary:        Tool to discover unused Kubernetes Resources
 License:        MIT
