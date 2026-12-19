@@ -1,4 +1,84 @@
 -------------------------------------------------------------------
+Sat Dec 19 13:42:27 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 4.3.4 
+  - Incompatible changes
+    - File and shm inputs: File, Path and Shm arguments are now
+      taken only from request headers. The scanner and the
+      controller answer 400 when they come as query arguments, and
+      the proxy refuses File and Path. With
+      allow_file_and_shm_inputs set, a forged GET to a loopback
+      scanner could read local files.
+    - Client settings and controller: message_rewrite is dropped
+      from client settings with a warning. The controller /lua and
+      /plugins endpoints refuse file and shm input over TCP. Unix
+      sockets still accept it.
+  - Features
+    - Charset-hidden URLs: a text part whose guessed charset is
+      multi-byte or stateful is now read a second time as
+      windows-1252. Links that only this read finds are added with
+      the new charset_hidden URL flag. The new CHARSET_HIDDEN_URL
+      rule marks a part that has such links, which are shown by
+      clients that do not guess the charset.
+    - MULTIPLE_UNIQUE_HEADERS: repeated Content-Type and
+      Content-Transfer-Encoding headers of MIME parts are now
+      counted.
+    - DKIM signing: the new signature_ttl option in dkim_signing
+      sets a signature expiration. The default is 0, which turns it
+      off.
+  - Bug fixes
+    - MIME parsing: a part split by a bare CR or by a boundary in
+      another case is now also parsed whole, as RFC 2046 readers
+      show it. The pieces after --boundaryANYTHING lines, which
+      some readers take as delimiters, are parsed too, with at most
+      16 extra readings per message. Unquoted Content-Disposition
+      values are read up to a space, a semicolon or a comment, so
+      names like invoice[1].exe and 8bit names now have an
+      extension to check. Parsing continues after a parameter that
+      cannot be read.
+    - MIME decoding: Content-Transfer-Encoding is now decoded when
+      parameters follow the mechanism (base64; x=y), for uue, and
+      when it is written as encoded words. Such parts were not
+      decoded before, so the file a user got was not scanned.
+      Base64 with padding inside the data is decoded the way mail
+      clients do it, and concatenated base64 pieces are no longer
+      decoded with a shift. In quoted-printable, padded soft line
+      breaks are removed and a literal = no longer takes the next
+      character (==41).
+    - Worker crashes and stalls: ISO-2022-CN-CNS is no longer
+      converted with ICU versions before 78.1, which crash on
+      crafted input. A text part, encoded word, RFC 2231 parameter
+      or attached message in that charset could crash a worker.
+      Quadratic Lua pattern scans of sender data are removed from
+      rules (Message-ID checks, HAS_X_AS,
+      CTYPE_MISSING_DISPOSITION, PREVIOUSLY_DELIVERED) and from
+      forged_recipients, ooxml, dmarc, the ARF parsers, arc,
+      settings, multimap, url_redirector and other modules. A
+      crafted Received header could hold a worker for seconds.
+    - DNS: short UDP replies without records are no longer dropped.
+      NODATA or NXDOMAIN for a short name timed out, and SPF a/mx
+      mechanisms gave a temporary error.
+    - Modules: milter_headers removes forged X-Spam-Level and
+      X-OS-Fingerprint headers even when it adds no new one. They
+      were kept on clean mail. rbl applies exclude_users and
+      exclude_local to BSNREP, so outgoing mail no longer uses up
+      the zone's query limit or gets BSNREP scores. bayes_expiry
+      treats a token as common only when its two leading classes
+      differ by at most epsilon_common. Since 3.13.0, tokens up to
+      99% one-sided got common_ttl.
+    - Protocol and Lua API: rcpt ESMTP arguments stay aligned with
+      recipients when one recipient does not parse. Before, the
+      recipients after it got the wrong arguments. The special URL
+      flag is now listed in rspamd_url.flags, in url:get_flags()
+      and in the extended URLs of the protocol reply. The expire
+      argument of Lua DKIM signing is passed as the expiration, not
+      as the body length. lua_ffi now declares the exported SPF
+      refcount functions.
+    - zstd: the bundled copy is updated to 1.6.0. It includes
+      upstream fixes for malformed streaming input, dictionaries
+      and small output buffers.
+
+-------------------------------------------------------------------
 Fri Dec 11 19:17:39 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 4.3.3

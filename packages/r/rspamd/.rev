@@ -674,4 +674,12 @@ added https://github.com/rspamd/rspamd/commit/ccb45df90df60fae36b9438cfb2b0088e5
     <comment>- Update to 4.3.3</comment>
     <requestid>1405278</requestid>
   </revision>
+  <revision rev="61" vrev="1">
+    <srcmd5>184a8d1934abef5251d66154cef15708</srcmd5>
+    <version>4.3.4</version>
+    <time>1797715594</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 4.3.4</comment>
+    <requestid>1407288</requestid>
+  </revision>
 </revisionlist>

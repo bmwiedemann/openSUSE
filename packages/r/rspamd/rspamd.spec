@@ -70,7 +70,7 @@
 %define __builder ninja
 
 Name:           rspamd
-Version:        4.3.3
+Version:        4.3.4
 Release:        0
 Summary:        Spam filtering system
 License:        Apache-2.0
