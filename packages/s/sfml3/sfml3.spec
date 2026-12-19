@@ -26,6 +26,11 @@ Source0:        https://github.com/SFML/SFML/archive/refs/tags/3.1.0.tar.gz
 # No system package, vendored like upstream's git FetchContent (offline build):
 # https://github.com/Tehreer/SheenBidi/archive/refs/tags/v3.0.0.tar.gz
 Source1:        SheenBidi-3.0.0.tar.gz
+# Same Catch2 release the upstream test suite fetches with FetchContent,
+# vendored so the test build works offline.
+Source2:        https://github.com/catchorg/Catch2/archive/refs/tags/v3.9.1.tar.gz#/Catch2-3.9.1.tar.gz
+Source3:        sfml3-tests-run
+Source4:        %{name}-rpmlintrc
 BuildRequires:  cmake
 BuildRequires:  doxygen
 BuildRequires:  fdupes
@@ -88,22 +93,83 @@ for building games or interactive programs.
 This subpackage provides the header files needed to build SFML
 programs.
 
+%package tests
+Summary:        Upstream test suite for SFML
+License:        BSL-1.0 AND Zlib
+Requires:       coreutils
+Requires:       grep
+Requires:       lib%{name}%{so_ver} = %{version}-%{release}
+Requires:       sed
+
+%description tests
+The upstream SFML test suite for the installed libraries. Run
+%{_libexecdir}/sfml3-tests/run to execute it and print a summary.
+
 %prep
-%setup -q -n SFML-%{version} -a 1
+%setup -q -n SFML-%{version} -a 1 -a 2
 # Apply upstream tools/sheenbidi/PatchSheenBidi.cmake by hand, its
 # FetchContent PATCH_COMMAND is skipped for a local source dir, and drop
 # its install rules (everything below "Install Configuration") so the
 # vendored copy installs nothing
 sed -i -e 's/^add_library(SheenBidi$/add_library(SheenBidi OBJECT/' -e '/^# Install Configuration/,$d' SheenBidi-3.0.0/CMakeLists.txt
+# Build the vendored Catch2 statically so the -tests subpackage ships no
+# private shared libraries and no generic libCatch2 soname.
+sed -i -e 's/^add_library(Catch2 ${ALL_FILES})/add_library(Catch2 STATIC ${ALL_FILES})/' \
+       -e 's/^add_library(Catch2WithMain$/add_library(Catch2WithMain STATIC/' \
+       Catch2-3.9.1/src/CMakeLists.txt
 
 %build
+# Strip the build source prefix from the test and Catch2 compiles only, so
+# their __FILE__ strings and DWARF records carry no absolute build path while
+# the main library records (and debugsource) stay unchanged.  The build
+# subdirectories are mapped too so their compile directories add no tree
+# directory to sfml3-debugsource.
+export CXXFLAGS="${CXXFLAGS:-%{optflags}} -ffile-prefix-map=%{_builddir}/SFML-%{version}/test/=test/ -ffile-prefix-map=%{_builddir}/SFML-%{version}/Catch2-3.9.1/=Catch2-3.9.1/ -ffile-prefix-map=%{_builddir}/SFML-%{version}/build/test=build/test -ffile-prefix-map=%{_builddir}/SFML-%{version}/build/_deps=build/_deps"
 %cmake -DSFML_INSTALL_PKGCONFIG_FILES=TRUE \
        -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-       -DFETCHCONTENT_SOURCE_DIR_SHEENBIDI:PATH=%{_builddir}/SFML-%{version}/SheenBidi-3.0.0
+       -DSFML_BUILD_TEST_SUITE=ON \
+       -DSFML_RUN_DISPLAY_TESTS=OFF \
+       -DSFML_RUN_AUDIO_DEVICE_TESTS=OFF \
+       -DCMAKE_SKIP_BUILD_RPATH=ON \
+       -DCMAKE_CATCH_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST \
+       -DFETCHCONTENT_SOURCE_DIR_SHEENBIDI:PATH=%{_builddir}/SFML-%{version}/SheenBidi-3.0.0 \
+       -DFETCHCONTENT_SOURCE_DIR_CATCH2:PATH=%{_builddir}/SFML-%{version}/Catch2-3.9.1
 %cmake_build
 
 %install
 %cmake_install
+
+install -d %{buildroot}%{_libexecdir}/sfml3-tests/bin
+for m in system window graphics network audio; do
+  b=%{_builddir}/SFML-%{version}/build/bin/test-sfml-$m
+  [ -x "$b" ] || { echo "missing test binary $b" >&2; exit 1; }
+  install -m 0755 "$b" %{buildroot}%{_libexecdir}/sfml3-tests/bin/
+done
+
+for d in System Graphics Audio; do
+  install -d %{buildroot}%{_libexecdir}/sfml3-tests/data/$d
+  for f in %{_builddir}/SFML-%{version}/test/$d/*; do
+    case "$f" in
+      *.cpp|*CMakeLists.txt) continue ;;
+    esac
+    [ -f "$f" ] || continue
+    install -m 0644 "$f" %{buildroot}%{_libexecdir}/sfml3-tests/data/$d/
+  done
+done
+[ -f %{buildroot}%{_libexecdir}/sfml3-tests/data/Graphics/tuffy.ttf ] || {
+  echo "missing Graphics test data" >&2; exit 1; }
+[ -f %{buildroot}%{_libexecdir}/sfml3-tests/data/System/test.txt ] || {
+  echo "missing System test data" >&2; exit 1; }
+
+install -d %{buildroot}%{_libexecdir}/sfml3-tests
+install -m 0755 %{SOURCE3} %{buildroot}%{_libexecdir}/sfml3-tests/run
+grep -q '@LIBDIR@' %{buildroot}%{_libexecdir}/sfml3-tests/run || {
+  echo "runner placeholder @LIBDIR@ missing" >&2; exit 1; }
+sed -i 's|@LIBDIR@|%{_libdir}|' %{buildroot}%{_libexecdir}/sfml3-tests/run
+install -d %{buildroot}%{_licensedir}/%{name}-tests
+install -m 0644 %{_builddir}/SFML-%{version}/Catch2-3.9.1/LICENSE.txt \
+  %{buildroot}%{_licensedir}/%{name}-tests/Catch2-LICENSE.txt
+%fdupes %{buildroot}%{_libexecdir}/sfml3-tests/data
 
 %ldconfig_scriptlets -n lib%{name}%{so_ver}
 
@@ -117,5 +183,10 @@ sed -i -e 's/^add_library(SheenBidi$/add_library(SheenBidi OBJECT/' -e '/^# Inst
 %{_libdir}/pkgconfig/sfml-*.pc
 %{_libdir}/cmake/SFML
 %{_docdir}/*
+
+%files tests
+%license license.md
+%license %{_licensedir}/%{name}-tests/Catch2-LICENSE.txt
+%{_libexecdir}/sfml3-tests/
 
 %changelog

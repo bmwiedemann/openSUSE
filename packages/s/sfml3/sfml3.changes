@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 02:42:04 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the sfml3-tests subpackage with the upstream Catch2 test
+  suite and a vendored Catch2 3.9.1 source. Run
+  /usr/libexec/sfml3-tests/run to test the installed libraries.
+
+-------------------------------------------------------------------
 Mon Oct 19 08:44:22 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - fix license - this vendors SheenBidi which is Apache-2.0

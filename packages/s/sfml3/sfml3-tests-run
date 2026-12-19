@@ -1,0 +1,174 @@
+#!/bin/sh
+# Run the upstream SFML test suite against the installed SFML libraries.
+# Display and audio device test cases are built as hidden Catch2 tags; they
+# run when a usable display and OpenGL context (or an audio device) are
+# available and are skipped otherwise.
+
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir="$here/bin"
+datadir="$here/data"
+
+: "${TMPDIR:=/var/tmp}"
+work=$(mktemp -d "${TMPDIR}/sfml3-tests.XXXXXX") || {
+	echo "cannot create a work directory under ${TMPDIR}" >&2
+	exit 1
+}
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+LD_LIBRARY_PATH="@LIBDIR@${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
+
+pass=0
+fail=0
+skip=0
+
+plural() {
+	if [ "$1" -eq 1 ]; then
+		echo "test case"
+	else
+		echo "test cases"
+	fi
+}
+
+has_display() {
+	[ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]
+}
+
+has_audio_device() {
+	[ -d /dev/snd ] && [ -n "$(ls -A /dev/snd 2>/dev/null)" ]
+}
+
+count_cases() {
+	# $1 binary, $2 tag; print the number of test cases that carry the tag
+	"$1" "$2" --list-tests 2>/dev/null |
+		sed -n -e 's/^\([0-9][0-9]*\) matching test case[s]*$/\1/p' \
+		       -e 's/^\([0-9][0-9]*\) test case[s]*$/\1/p' | tail -n 1
+}
+
+run_module() {
+	module=$1
+	tag=${2:-}
+	suffix=$(printf '%s' "$module" | tr 'A-Z' 'a-z')
+	binary="$bindir/test-sfml-$suffix"
+	if [ ! -x "$binary" ]; then
+		echo "FAIL $module (missing $binary)"
+		fail=$((fail + 1))
+		return
+	fi
+	log="$work/${module}${tag:+-$(printf '%s' "$tag" | tr -c 'A-Za-z0-9' '_')}.log"
+	rundir="$work/$module.data"
+	mkdir -p "$rundir"
+	if [ -d "$datadir/$module" ]; then
+		cp -a "$datadir/$module/." "$rundir/"
+	fi
+	if [ -n "$tag" ]; then
+		( cd "$rundir" && "$binary" "$tag" ) >"$log" 2>&1
+	else
+		( cd "$rundir" && "$binary" ) >"$log" 2>&1
+	fi
+	rc=$?
+	p=""
+	f=""
+	if grep -q 'All tests passed' "$log"; then
+		p=$(sed -n 's/.*All tests passed (.* in \([0-9][0-9]*\) test case[s]*).*/\1/p' "$log" | tail -n 1)
+		f=0
+	else
+		line=$(grep -m 1 '^test cases:' "$log")
+		if [ -n "$line" ]; then
+			p=$(printf '%s\n' "$line" | sed -n 's/.*| *\([0-9][0-9]*\) passed.*/\1/p')
+			f=$(printf '%s\n' "$line" | sed -n 's/.*| *\([0-9][0-9]*\) failed.*/\1/p')
+		fi
+	fi
+	[ -n "$p" ] || p=0
+	[ -n "$f" ] || f=0
+	if [ "$rc" -eq 0 ] && [ "$f" -eq 0 ] && [ "$p" -gt 0 ]; then
+		echo "PASS $module${tag:+ $tag} ($p $(plural "$p"))"
+		pass=$((pass + p))
+	else
+		if [ "$f" -eq 0 ]; then
+			f=1
+		fi
+		echo "FAIL $module${tag:+ $tag} (rc=$rc pass=$p fail=$f)"
+		sed 's/^/    /' "$log"
+		fail=$((fail + f))
+	fi
+}
+
+for module in System Audio Graphics Window; do
+	run_module "$module"
+done
+
+if command -v getent >/dev/null 2>&1 && timeout 5 getent hosts example.com >/dev/null 2>&1; then
+	run_module Network
+else
+	# Http::setHost resolves the host name with DNS, so this test case needs a
+	# working resolver; it is not tagged as an internet test upstream.
+	run_module Network "~*Http"
+	echo "skip Network sf::Http (1 test case: no DNS resolver available)"
+	skip=$((skip + 1))
+fi
+
+# The display tests need a usable OpenGL context. xvfb-run's default screen is
+# 8 bits deep, where GLX has no usable visual and SFML dies with SIGSEGV, so
+# probe one context test before running the group. A probe that dies by signal,
+# times out or cannot start means the display tests are skipped by name; a
+# probe that runs but fails an assertion is left to the real run to report.
+# SFML3_TESTS_DISPLAY=1 forces the display tests even when the probe fails,
+# =0 turns them off.
+gl_usable=0
+if has_display; then
+	probedir="$work/gl-probe"
+	mkdir -p "$probedir"
+	( cd "$probedir" && sh -c 'timeout 60 "$1" "$2" "$3" >/dev/null 2>&1; exit $?' \
+		sh "$bindir/test-sfml-window" '*Context*' '[.display]' ) 2>/dev/null
+	probe_rc=$?
+	if [ "$probe_rc" -eq 124 ] || [ "$probe_rc" -eq 126 ] || [ "$probe_rc" -eq 127 ] || [ "$probe_rc" -ge 128 ]; then
+		gl_usable=0
+	else
+		gl_usable=1
+	fi
+fi
+
+display_ok=0
+case "${SFML3_TESTS_DISPLAY:-auto}" in
+	0) display_ok=0 ;;
+	1) display_ok=1 ;;
+	*) [ "$gl_usable" = 1 ] && display_ok=1 ;;
+esac
+
+if [ "$display_ok" = 1 ]; then
+	run_module Graphics "[.display]"
+	run_module Window "[.display]"
+	run_module Graphics "[.shaderFull]"
+else
+	reason="no display"
+	if [ "${SFML3_TESTS_DISPLAY:-}" = 0 ]; then
+		reason="SFML3_TESTS_DISPLAY=0"
+	elif has_display; then
+		reason="no usable OpenGL context"
+	fi
+	for entry in "Graphics:[.display]" "Window:[.display]" "Graphics:[.shaderFull]"; do
+		module=${entry%%:*}
+		tag=${entry#*:}
+		suffix=$(printf '%s' "$module" | tr 'A-Z' 'a-z')
+		count=$(count_cases "$bindir/test-sfml-$suffix" "$tag")
+		[ -n "$count" ] || count=0
+		echo "skip $module $tag ($count $(plural "$count"): $reason)"
+		skip=$((skip + count))
+	done
+fi
+
+if has_audio_device; then
+	run_module Audio "[.audio_device]"
+else
+	count=$(count_cases "$bindir/test-sfml-audio" "[.audio_device]")
+	[ -n "$count" ] || count=0
+	echo "skip Audio [.audio_device] ($count $(plural "$count"): no audio device available)"
+	skip=$((skip + count))
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
