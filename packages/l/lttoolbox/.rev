@@ -71,4 +71,12 @@
     <comment>- Update to release 3.8.3</comment>
     <requestid>1353554</requestid>
   </revision>
+  <revision rev="10" vrev="2">
+    <srcmd5>1159d1ad9b753ff3d70b3757209a4d05</srcmd5>
+    <version>3.8.3</version>
+    <time>1797715917</time>
+    <user>dimstar_suse</user>
+    <comment>- Add the lttoolbox-tests subpackage</comment>
+    <requestid>1407158</requestid>
+  </revision>
 </revisionlist>

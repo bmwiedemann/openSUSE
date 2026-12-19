@@ -25,6 +25,7 @@ License:        GPL-2.0-or-later
 Group:          Productivity/Scientific/Other
 URL:            https://apertium.org/
 Source:         https://github.com/apertium/lttoolbox/archive/v%version.tar.gz
+Source1:        lttoolbox-tests-run.sh
 BuildRequires:  cmake-full
 BuildRequires:  boost-devel
 BuildRequires:  gcc-c++
@@ -68,6 +69,20 @@ and generation of words. Analysis is the process of splitting a word
 
 This subpackage contains the development files for lttoolbox.
 
+%package tests
+Summary:        Upstream testsuite for lttoolbox
+Requires:       lttoolbox = %version-%release
+Requires:       python3
+Requires:       coreutils
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+The upstream functional tests for lttoolbox. They run the installed
+lt- programs against the test data from the source tarball.
+
+Run %_libexecdir/lttoolbox-tests/run to execute the testsuite.
+
 %prep
 %autosetup -p1
 
@@ -77,6 +92,18 @@ This subpackage contains the development files for lttoolbox.
 
 %install
 %cmake_install
+
+mkdir -pv "%buildroot/%_libexecdir/%name-tests"
+cp -a tests "%buildroot/%_libexecdir/%name-tests/tests"
+rm -fv "%buildroot/%_libexecdir/%name-tests/tests/README" \
+	"%buildroot/%_libexecdir/%name-tests/tests/lt_proc/null_flush_invalid_stream_format.py"
+testfile="%buildroot/%_libexecdir/%name-tests/tests/run_tests.py"
+grep -q '^#!' "$testfile" || { echo 'run_tests.py has no shebang' >&2; exit 1; }
+sed -i '1s|^#!.*|#!%_bindir/python3|' "$testfile"
+install -Dpm 0755 %SOURCE1 "%buildroot/%_libexecdir/%name-tests/run"
+runfile="%buildroot/%_libexecdir/%name-tests/run"
+grep -q '@BINDIR@' "$runfile" || { echo '@BINDIR@ missing in tests runner' >&2; exit 1; }
+sed -i 's|@BINDIR@|%_bindir|' "$runfile"
 
 %check
 %ctest
@@ -99,5 +126,9 @@ This subpackage contains the development files for lttoolbox.
 %_includedir/%name/
 %_libdir/liblttoolbox.so
 %_libdir/pkgconfig/*.pc
+
+%files tests
+%license COPYING
+%_libexecdir/%name-tests/
 
 %changelog

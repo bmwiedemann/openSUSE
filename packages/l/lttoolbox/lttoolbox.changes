@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 18 01:27:34 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the lttoolbox-tests subpackage with the upstream test
+  suite. Run /usr/libexec/lttoolbox-tests/run to test the tools.
+
+-------------------------------------------------------------------
 Sat May 16 00:14:25 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 3.8.3
