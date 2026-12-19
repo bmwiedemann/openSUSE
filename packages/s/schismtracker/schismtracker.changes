@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Fri Dec 18 23:55:37 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 20261217
+  * Fixed a pointer arithmetic bug when rendering VU meters for
+    muted channels, causing a crash in some substantial
+    circumstances.
+  * The "asio" audio driver has been renamed to "sawa"; old
+    configurations will still work, but will be silently redirected
+    to the new nomenclature.
+  * Wii: Fixed deadlock caused by a change in libogc.
+  * SDL 2: Fixed crash on certain systems where the refresh rate is
+    not accessible.
+  * OpenGL: Only use GL_UNSIGNED_INT_8_8_8_8_REV on systems that
+    support it.
+
+-------------------------------------------------------------------
 Tue Nov  3 12:43:01 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 20261102
