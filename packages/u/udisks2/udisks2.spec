@@ -20,7 +20,7 @@
 %define libblockdev_version 3.4
 
 Name:           udisks2
-Version:        2.12.0
+Version:        2.12.1
 Release:        0
 Summary:        Disk Manager
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
