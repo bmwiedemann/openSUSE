@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 18:22:59 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.12.10:
+  * chore(deps): bump the go-patch group with 10 updates (#8442)
+  * chore(deps): bump library/node from 26.13.1 to 26.15.0 (#8440)
+
+-------------------------------------------------------------------
 Thu Dec 17 06:00:12 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.12.9:
