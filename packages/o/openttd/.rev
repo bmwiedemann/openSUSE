@@ -1360,4 +1360,12 @@ Note: OpenTTD was migrated to GitHub for 1.9, so SVN revision and FlySpray numbe
     <comment>update to 15.3</comment>
     <requestid>1345682</requestid>
   </revision>
+  <revision rev="65" vrev="1">
+    <srcmd5>590b8a04df9f5df4d9cfc5e19d3dd70f</srcmd5>
+    <version>16.0</version>
+    <time>1797715597</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 16.0</comment>
+    <requestid>1407290</requestid>
+  </revision>
 </revisionlist>

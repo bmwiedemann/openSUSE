@@ -22,11 +22,10 @@
 %global force_gcc_version 12
 %endif
 Name:           openttd
-Version:        15.3
+Version:        16.0
 Release:        0
 Summary:        A clone of Chris Sawyer's Transport Tycoon Deluxe
 License:        GPL-2.0-only
-Group:          Amusements/Games/Strategy/Other
 URL:            https://openttd.org/
 Source:         https://cdn.openttd.org/openttd-releases/%{version}/%{name}-%{version}-source.tar.xz
 Source2:        openttd.appdata.xml
@@ -44,6 +43,7 @@ BuildRequires:  pkgconfig(icu-i18n)
 BuildRequires:  pkgconfig(icu-io)
 BuildRequires:  pkgconfig(icu-uc)
 BuildRequires:  pkgconfig(sdl2)
+BuildRequires:  pkgconfig(soxr)
 BuildRequires:  pkgconfig(zlib)
 Requires:       %{name}-data = %{version}-%{release}
 Conflicts:      %{name}-dedicated
@@ -52,8 +52,8 @@ Provides:       %{name}-gui = %{version}
 BuildRequires:  liblzma-devel
 BuildRequires:  liblzo-devel
 %else
-BuildRequires:  lzo-devel
 BuildRequires:  pkgconfig(liblzma)
+BuildRequires:  pkgconfig(lzo2)
 %endif
 %if 0%{?suse_version} || 0%{?mdkversion}
 BuildRequires:  pkgconfig(freetype2)
@@ -80,7 +80,6 @@ Use package %{name}-dedicated for systems without SDL.
 
 %package dedicated
 Summary:        OpenTTD Dedicated Server binary (without SDL)
-Group:          Amusements/Games/Strategy/Other
 Requires:       %{name}-data = %{version}-%{release}
 Conflicts:      %{name}
 
@@ -91,7 +90,6 @@ This package provides the binary %{name}-dedicated without dependency of SDL.
 
 %package data
 Summary:        OpenTTD data
-Group:          Amusements/Games/Strategy/Other
 %if 0%{?suse_version} || 0%{?fedora} || 0%{?mdkversion} || 0%{?rhel_version} >= 600 || 0%{?centos_version} >= 600
 BuildArch:      noarch
 %endif

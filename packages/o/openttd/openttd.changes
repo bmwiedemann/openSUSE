@@ -1,4 +1,359 @@
 -------------------------------------------------------------------
+Sat Dec 19 08:46:00 UTC 2026 - Jan Baier <jbaier@suse.com>
+
+- update to 16.0
+  16.0 (2026-12-19)
+  - Fix potential out-of-bounds access after NewGRFs changed
+    mid-game (#16282, #16283)
+  - Fix: Make "prefer team chat" strings more accurate (#16164)
+
+  16.0-RC3 (2026-12-08)
+  - Update OpenTTD TTF fonts to v0.9.2 (#16257, #16258)
+  - Fix script API handling of spectator company (#16248, #16249)
+  - Fix incorrect tooltip for town cargo scale selection (#16238)
+  - Fix spaces in scheduled script filenames (#16236)
+  - Fix autosave numbering with non-digit characters (#16207)
+
+  16.0-RC2 (2026-11-30)
+  - Fix game crash with invalid NewGRF airport layouts (#16178,
+    #16180)
+  - Fix content download integer overflow (#16166, #16168)
+  - Fix sound being too quiet at maximum zoom out (#16157)
+  - Fix missing click/beep when toggling coverage (#16158)
+  - Fix initial map height limit ignored with heightmaps (#16148,
+    #16150)
+  - Prevent out-of-bounds access to smallmap heightmap colours
+    (#16148, #16149)
+  - Fix file extension checks to be case insensitive (#16198)
+  - Render compressed Markdown files in the text viewer (#16195)
+  - Fix NewGRF vehicle animation running backwards when
+    reversing (#15555)
+  - Fix house accepted cargo type limit in cargo chain window
+    (#16190, #16192)
+  - Many more fixes and improvements; see upstream's release notes
+    for the full list
+
+  16.0-RC1 (2026-10-31)
+  - Change: Update OpenTTD TTF fonts to v0.9 (#16106)
+  - Fix #16114: Inconsistent rail station coverage area hightlight
+    behaviour (#16117)
+  - Fix: Uncommanded movement step after an end of line reverse
+    could lead to path reservation problems or train crashes
+    (#16112)
+  - Fix: Make autoroad hotspot even
+
+  16.0-beta5 (2026-10-24)
+  - Add: [Script] API for managing depots (#16080)
+  - Add: [NewGRF] Variables to access town production and transport
+    by cargo ID (#15195)
+  - Change: Use full language isocode when searching fonts on all
+    platforms (#16079)
+  - Change: Extend Guru X2 helicopter life (#16068)
+  - Change: [NewGRF] Implement airport tile 0xFF clearance check
+    (#16058)
+  - Change: [NewGRF] Improve logging of unhandled variables
+    (#16046)
+  - Change: Add FontCache debug output to help diagnose missing
+    glyphs (#16043)
+  - Change: Redesign industry/cargo chain window, with small-mode
+    and navigation history (#16019, #16044, #16048)
+  - Fix #16097: Station catchment not updated when station sign is
+    moved (#16098)
+  - Fix #16093: Sort comparator in GenerateCompanyColour did not
+    meet invariants (#16100)
+  - Fix: [Script] Use scope notation in API changelogs (#16099)
+  - Fix: Reset town bribe counter when company is removed or
+    changes owner (#16091)
+  - Fix: Fallback font choice should have all glyphs not only
+    missing glyphs (#16065)
+  - Fix: Don't show error when double-clicking depot or waypoint
+    order (#16062)
+  - Fix #16053: Crash due to undefined behaviour when leaving
+    screensaver mode (#16060)
+  - Fix: Widget sizes may be incorrect after font change due to
+    language change (#16040)
+  - Fix: [Script] Grammar errors in the API specification (#16032)
+  - Fix: Terrain average height setting only applies to
+    TerraGenesis (#16026)
+  - Fix #11127: [NewGRF] Use correct value for dual-headed engine
+    purchase capacity (#15906)
+
+  16.0-beta4 (2026-09-20)
+  - Fix #16018: Don't desync when terraforming (#16021)
+
+  16.0-beta3 (2026-09-19)
+  - Feature: Double-ended ships (#16002)
+  - Feature: [Script] AI API to remove rail depot (#15933)
+  - Feature: Create new folders from the save dialog (#15730)
+  - Feature: Screensaver Mode (#15350)
+  - Add: Use LibSoxr for high quality sample-rate conversion
+    (#15924)
+  - Add: Allow placing/erasing rough terrain in scenario editor
+    (#15624)
+  - Add: Show train length in reworked vehicle info panel (#15389)
+  - Add: [NewGRF] Number of nearby stations for towns (#15200)
+  - Add: [NewGRF] Town additional information (#15198)
+  - Add: [NewGRF] Nearby tile info for towns (#15194)
+  - Add: Add water and coastal rock tiles (#15869)
+  - Add: Place rocks randomly around lighthouses (#15869)
+  - Change: Allow orders and timetable windows to be smaller
+    (#16008)
+  - Change: Allow font size to be changed with default truetype
+    font (#16000)
+  - Change: Allow admin to join any company in all interfaces
+    (#15992)
+  - Change: Generate rough tiles as clusters, like rocks (#15963)
+  - Change: [NewGRF] Remove airport tile ID hole at 0xFF (#15956)
+  - Change: [NewGRF] Remove object ID hole at 0xFF (#15956)
+  - Change: [NewGRF] Remove industry tile ID hole at 0xFF (#15956)
+  - Change: Move small map buttons to side of window (#15885)
+  - Change: Update wording of force unload order (#15880)
+  - Change: New coast and toyland rock overlay sprites (#15869)
+  - Change: Lowering tiles when terraforming makes rocky slopes
+    (#15822)
+  - Change: Limit purchase list rows to 1.5x original design height
+    (#15749)
+  - Change: Clip content in purchase list to each row (#15749)
+  - Change: Account for driving cabs in driving backwards
+    conditional order (#15494)
+  - Change: [NewGRF] Ensure modflags bit 8 respects old behavior
+    when train is driving backwards (#15485)
+  - Change: Allow road vehicles to overtake through junctions
+    between one-way roads (#15445)
+  - Change: Use new game setting for disable_elrails when loading
+    very old save (#14481)
+  - Change: [NewGRF] Remove per-grf industry tile limit (#12183)
+  - Fix #15824: Game crash when truncating cargo of crashed vehicle
+    (#16005)
+  - Fix: Reducing a vehicle's cargo capacity incorrectly truncated
+    the cargo. (#16004)
+  - Fix #15506: [Script] Avoid ternary signed/unsigned conversion
+    when returning literal -1 (#16001)
+  - Fix #15759: Inconsistency in disabled electric rails
+    compatibility (#15994)
+  - Fix #15990: Game crash when clearing up crashed train with last
+    wagon in depot (#15991)
+  - Fix #15985: Incorrect train station area after adding to a
+    station (#15986)
+  - Fix: Don't require glyphs for non-breaking space characters
+    (#15982)
+  - Fix #15863: Train should not clear path reservation under the
+    other train that crashed into its front (#15980)
+  - Fix #15636: Allow shift and ctrl modifiers in hotkeys (#15976)
+  - Fix: [NewGRF] Validate airport tile layouts (#15970)
+  - Fix: [NewGRF] Improve industry tile layout validation (#15970)
+  - Fix: Wrong button size in Bootstrap query window if game window
+    resized (#15968)
+  - Fix #15233: Don't require glyphs for various whitespace
+    characters (#15967)
+  - Fix: Wrong category for some base set debug messages (#15965)
+  - Fix #15961: Don't pass a temporary object to
+    BreakIterator::setText (#15962)
+  - Fix: Autoclean empty time only checked for connected clients at
+    month boundary (#15954)
+  - Fix: Invalidate/update vehicle caches when vehicle is marked
+    dirty (#15946)
+  - Fix: Random company colours choice was reversed (#15944)
+  - Fix: Properly disallow duplicate company names (#15911)
+  - Fix #15905: Dual-headed engines showed incorrect capacity when
+    sorting (#15907)
+  - Fix: Potential off-by-one out of bounds read during saving
+    (#15903)
+  - Fix: Coast tiles were shown as water tiles in small map
+    (#15883)
+  - Fix: Limit vehicle reliability to the model's current maximum
+    reliability (#15879)
+  - Fix: Rail depot overbuild did not handle associated reservation
+    (#15860)
+  - Fix #15849: Rivers no longer fill small seas with original land
+    gen (#15852)
+  - Fix: Player-placed house protection for houses should override
+    the callback (#14408)
+
+  16.0-beta2 (2026-07-12)
+  - Feature: Allow bridges over depots (#15836)
+  - Feature: Increase maximum number of vehicles per type to 10,000
+    (#15810)
+  - Feature: Add and remove whole classes to picker collections
+    (#15808)
+  - Feature: Station list can be filtered by name (#15772)
+  - Change: Use "bridge ... too low" message for bridgeable objects
+    (#15838)
+  - Fix: Use meaningful tooltips for graph range toggle buttons
+    (#15842)
+  - Fix #15826: Exclude allow any/all options for AI companies
+    (#15834)
+  - Fix #7992: Fix for catenary road and tram catenary sprites not
+    being drawn on bridges (#15811)
+  - Fix #15784: Crash due to incorrect road build toolbar when
+    switching road tram types (#15789)
+  - Fix: [NewGRF] Make 'signals on traffic side' consistent with
+    explicit settings (#15661)
+
+  16.0-beta1 (2026-06-25)
+  - Feature: Add default road and tram selection (#15585)
+  - Feature: Trains with an engine on the rear can drive backwards
+    when reversing (#15379)
+  - Feature: Add worldgen setting for average height of terrain
+    (#14989)
+  - Feature: Add text filter to dropdown lists (#14842)
+  - Feature: User-defined collections of saved items in the picker
+    window (#14813)
+  - Feature: Configurable sign text colors in scenario editor
+    (#14743)
+  - Feature: Allow placing an area of 1x1 houses in scenario editor
+    (#14708)
+  - Feature: Scale cargo payment aging rate (#14635)
+  - Feature: Support automatic detection of data from Atari's
+    Transport Tycoon Deluxe re-release (#15483)
+  - Add: [NewGRF] Implement custom waypoint layouts by callback 24
+    (#15616)
+  - Add: List 'Place object' in landscaping dropdown (#15609)
+  - Add: Setting to disable aircraft range limit (#15433)
+  - Add: Show maximum reliability in vehicle info (#15401)
+  - Add: Lower the Send To Depot button when a vehicle is on its
+    way to one (#15397)
+  - Add: Setting to disallow train magic flip, and reverse at
+    reduced speed (#15391)
+  - Add: [NewGRF] Variable for when a train is driving backwards
+    (#15379)
+  - Add: [NewGRF] Flag to allow unpowered wagon to lead train when
+    backing up (#15379)
+  - Add: [NewGRF] Station flag to divide cargo by area instead of
+    perimeter (#15253)
+  - Add: Company allow-list can be set to allow anyone (#15204)
+  - Add: Record history of cargo delivered to towns (#15184)
+  - Add: Show additional vehicle details based on sort criteria
+    (#15158)
+  - Add: Setting to control minimum distance between towns (#14893)
+  - Change: Selecting Rail/Roadtype updates build toolbar instead
+    of closing and reopening (#15589)
+  - Change: Default setting to review orders excludes stopped
+    vehicles (#15565)
+  - Change: Most used rail type takes ownership into account
+    (#15489)
+  - Change: Test font for eligibility before adding as fallback
+    (#15412)
+  - Change: Clarify max age shown in vehicle info window (#15403)
+  - Change: Show "Delete All" in order window delete button when
+    applicable (#15370)
+  - Change: Make continuation error messages consistent (#15328)
+  - Change: Distinguish between 'Flat land required' and 'Land
+    sloped in wrong direction' for building depots (#15327)
+  - Change: Allow subsidies with CargoDist (#15189)
+  - Change: Removing river tiles reduces local authority rating
+    (#15180)
+  - Change: Protect rivers from removal when terraforming (#15176)
+  - Change: [Script] Reformat callstack output (#15171)
+  - Change: Apply slightly more padding to image-text buttons
+    (#15077)
+  - Change: [NewGRF] Display rail and road type speed limit text in
+    yellow (#15076)
+  - Change: Make smallmap show infinite water, if enabled (#15041)
+  - Change: Add support for next/previous/first/last rail/road/tram
+    type hotkeys (#15028)
+  - Change: Allow rocks on desert tiles (#14979)
+  - Change: [Script] Include Array/PriorityQueye/ScriptList
+    contents in script memory allocation total (#14954)
+  - Change: [Script] Various ScriptList methods are now suspendable
+    (#14943, #14762)
+  - Change: Improve generation of coasts at map edges (#14868)
+  - Change: Show only selected badge in badge filter dropdown
+    buttons (#14855)
+  - Change: River springs must be surrounded by hills (#14845)
+  - Change: Vehicles loading at stations don't lose reliability
+    (#14841)
+  - Change: Generate lighthouses along coasts and near towns
+    (#14828)
+  - Change: Transmitter object only spawns after original base year
+    (#14786)
+  - Change: Share one window for engine preview pop ups (#14703)
+  - Fix: [NewGRF] Town name language incorrectly decoded (#15691)
+  - Fix #15606: Undefined behaviour may cause buttons to be
+    invisible (#15686)
+  - Fix #14975: Show correct tile for tunnel error message (#15660)
+  - Fix: [NewGRF] Incorrect language IDs passed to
+    TranslateTTDPatchCodes (#15655)
+  - Fix: Scenario editor random industry generation (#15626)
+  - Fix: [NewGRF] Ignore blocked waypoint tiles (#15620)
+  - Fix: [NewGRF] Pylons and no-wires flags were ignored for
+    waypoint tiles (#15619)
+  - Fix: Dedicated server signal handling for
+    SIGTERM/SIGINT/SIGQUIT (#15607)
+  - Fix: [NewGRF] Potential out-of-bounds read when performing GRM
+    (#15600)
+  - Fix: Badge offsets not ignored when determining width (#15588)
+  - Fix: Account for NewGRF's global train width when drawing dual-
+    head engines (#15587)
+  - Fix: Station list facility buttons do not produce click sound
+    (#15569)
+  - Fix #15495: Fix incorrectly built default waypoints (#15562)
+  - Fix #15495: Unable to build bridge over default waypoints
+    (#15562)
+  - Fix #15235: Make GameScripts obey town road construction
+    setting (#15559)
+  - Fix: Crash when loading crash save with no viewport coordinates
+    (#15550)
+  - Fix #15520: Fix viewport snap back on stop following vehicle
+    (#15520) (#15531)
+  - Fix: Buttons for choosing engine in preview window show for
+    single engine (#15514)
+  - Fix #15511: Vehicle passed to commands must be a company
+    buildable type (#15512)
+  - Fix #15497: [Script] ScriptController::Break not pausing in
+    TestMode (#15498)
+  - Fix: Coordinate transformation for JSON town placement when
+    anticlockwise (#15490)
+  - Fix: NewGRF debug handler for towns in wrong place since badges
+    (#15467)
+  - Fix: Object id overrides were not reset between games (#15465)
+  - Fix: Debug saveload errors were clobbered (#15452)
+  - Fix: Refresh client list when client renames (#15439)
+  - Fix #15428: [Fluidsynth] Treat configured synth.gain as maximum
+    instead of hardcoded value (#15429)
+  - Fix: Refresh string width cache for all loaded fonts (#15427)
+  - Fix: Typo in Hungarian town name suffix ("kak" -> "lak")
+    (#15421)
+  - Fix: [NewGRF] Variable 0x69 has not been added for waypoints
+    (#15396)
+  - Fix: Dropdown text filter could interfere with hotkeys after
+    closing (#15395)
+  - Fix: Rejecting or accepting engine preview incorrectly closed
+    preview window (#15378)
+  - Fix #15318: Nonsensical error message when trying to send
+    aircraft to hangar with no usable airports (#15334)
+  - Fix #15234: Null pointer dereference opening sign edit window
+    when sign 0 does not exist (#15236)
+  - Fix: [GS] Docs are missing or do not match the code (#15230)
+  - Fix: Off by one and redundant logic in snowy road checks
+    (#15214)
+  - Fix #15137: Roads built on steep slopes at the minimum snow
+    level height have inconsistent snowiness (#15190)
+  - Fix: Station view window fold/unfold not refreshing scrollbar
+    (#15187)
+  - Fix: Use consistent description for invalid orders (#15177)
+  - Fix: [Script] Give GetPrimary/SecondaryLiveryColour
+    preconditions (#15169)
+  - Fix #13600: Make terraform click+draggable in scenario editor
+    (#15135)
+  - Fix: [Script] Map some error strings to existing errors
+    (#15113)
+  - Fix: Allow to build buoys at (0x0) (#14983)
+  - Fix #14610: Do not treat aircraft with only depot orders as
+    having valid orders (#14961)
+  - Fix #12937: Allow the computer to go to sleep while the game is
+    paused (#14948)
+  - Fix: Company query popups do not update in multiplayer (#14947)
+  - Fix #14892: Potential crash when logging fonts for survey
+    (#14896)
+  - Fix #14827: Store random trigger information per-tile (#14830)
+
+- Packaging changes:
+  - Add BuildRequires: pkgconfig(soxr) for audio resampling.
+  - Convert lzo-devel to pkgconfig(lzo2) BuildRequires.
+  - Drop obsolete Group tags.
+
+-------------------------------------------------------------------
 Thu Apr  9 19:21:31 UTC 2026 - Jan Baier <jbaier@suse.com>
 
 - update to 15.3
