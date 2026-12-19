@@ -1,0 +1,11 @@
+--- a/grammar.js
++++ b/grammar.js
+@@ -28,6 +28,8 @@
+   conflicts: ($, original) => original.concat([
+     [$.ui_property_modifier, $.ui_required],  // required property name vs required property
+     [$.ui_nested_identifier, $.primary_expression],  // Nested.Obj {} vs member.expr
++    [$.variable_declarator, $.primary_expression],
++    [$.assignment_expression, $._initializer],
+   ]),
+ 
+   rules: {

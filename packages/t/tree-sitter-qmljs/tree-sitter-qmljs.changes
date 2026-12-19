@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sun Oct 18 15:22:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.1:
+  - Support virtual/override property modifiers and allow
+    identifier named "final"
+  - Bump reference grammar and regenerate
+  - Fix Python binding packaging (headers, queries, metadata)
+  - Drop downstream binding.gyp copy, upstream ships the
+    fixed file now
+  * generate-against-js-0.25-base.patch: declare two
+    additional grammar conflicts so generation also works
+    against the 0.25.x base grammar (same corpus result as
+    the shipped parser, no behavior change)
+
+-------------------------------------------------------------------
 Thu Apr  9 20:08:16 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Update to 0.3.0:
