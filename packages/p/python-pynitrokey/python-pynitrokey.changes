@@ -1,7 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec 19 08:37:12 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 0.15.1:
+  * Fix PIV app selection and release v0.15.1 in #831
+
+-------------------------------------------------------------------
 Sun Nov 29 06:31:08 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
-- update to 15.0.0:
+- update to 0.15.0:
   This release adds support for NetHSM v5.1 and for the FIDO2
   minPinLength and alwaysUv features that will be available in
   Nitrokey 3 firmware v2.0.0.
@@ -16,7 +22,7 @@ Sun Nov 29 06:31:08 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 -------------------------------------------------------------------
 Thu Oct 29 06:00:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
-- update to 14.0.1:
+- update to 0.14.1:
   * Add test for nethsm commands in #805
   * NetHSM CLI improvements in #809
   * Update OpenPGP key for Markus in #811
@@ -25,7 +31,7 @@ Thu Oct 29 06:00:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 -------------------------------------------------------------------
 Thu Oct 15 05:05:11 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
-- update to 14.0.0:
+- update to 0.14.0:
   * trussed: Add model and revision to status output in #795
   * Allow cryptography <53 in #798
   * Use secrets rather than random to generate secrets in #800
@@ -35,7 +41,7 @@ Thu Oct 15 05:05:11 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 -------------------------------------------------------------------
 Sun Sep 20 11:21:04 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
-- update to 13.0.0:
+- update to 0.13.0:
   This release adds support for NethHSM v5 and the fido2
   provision-credential command, updates the minimum Python version
   to 3.11 and fixes some bugs.
