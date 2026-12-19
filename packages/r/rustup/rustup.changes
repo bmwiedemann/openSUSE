@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Fri Dec 18 14:31:46 UTC 2026 - william.brown@suse.com
+
+- Update to version 1.29.4~0:
+  * docs(CHANGELOG): mentions MSVC ARM64 auto-install backport
+  * feat(self-update): bump Windows SDK to be installed to 28000
+  * docs: prefer versionless Visual Studio Community winget id
+  * docs(user-guide): make MSVC instructions version-independent when possible
+  * fix(self-update): explain VS installer exit code 8001
+  * feat(self-update): auto-install MSVC prerequisites on ARM64 Windows
+  * refactor(self-update): extract `VsIntallPlan::new()`
+  * refactor(self-update): pass optional `component` to `VsIntallPlan`
+  * refactor(self-update): return `bool` from `choose_vs_install()`
+  * refactor(self-update): reduce rightward drift in `maybe_install_msvc()`
+  * refactor(self-update): extract `continue_prompt()`
+  * fix(self-update): download the Visual Studio 2026 installer
+  * chore(deps): bump `socket2` to v0.6.7
+  * ci(macos): bump x64 runner to `macos-26-intel`
+  * ci(macos): stop installing `awscli` with `brew`
+  * chore(deps): bump semver-compatible dependencies
+  * dist(rustup-init.sh): update commit shasum
+  * docs(changelog): update changelog for v1.29.4
+  * chore(deps): unpin `libz-sys`
+  * dist: bump version to `1.29.4`
+  * chore(deps): bump semver-compatible dependencies
+  * chore(deps): bump `windows-*` crates to `0.101`
+  * dist: bump platforms to `4.4.1`
+  * fix(test): fix `rustup-init` binary detection in fixture
+  * test(known-target-tuples): prevent cross-device renames
+  * style: fix clippy lints
+
+-------------------------------------------------------------------
 Thu Nov 26 11:00:55 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream test suite with cargo test.
