@@ -99,6 +99,11 @@ cp -p AUTHORS COPYING.* ChangeLog %{buildroot}%{_docdir}/%{name}
 
 %fdupes -s %{buildroot}
 
+%check
+# SLE_12_SP5 has no %make_build macro, so use the portable form.
+# The tests pass unguarded on Leap 15.6 and the SLE 15 devel targets too.
+make %{?_smp_mflags} check
+
 %post -n %{libname} -p /sbin/ldconfig
 %postun -n %{libname} -p /sbin/ldconfig
 
