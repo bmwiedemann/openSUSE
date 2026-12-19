@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:13:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to release 2.9.0:
+  * mcp-server-filesystem 2.5.0: read_text_file head/tail now
+    linear time, not quadratic (GHSA-rppc-7pwm-qf4p); add
+    delete_file and delete_directory, confirmed by the user;
+    recognize more types in read_media_file; edit_file refuses
+    non-UTF-8 and failed overwrites keep content; search_files
+    leaves out outside links on Linux SMB mounts; diff 9 quotes
+    and escapes paths in edit_file diffs and drops @types/diff
+  * mcp-server-everything 2.5.0: Events webhook delivery to
+    authenticated principals; keep a session while its accepted
+    request runs; resource-prompt invalid values get -32602
+  * mcp-server-memory 2.2.4: no-op deletes do not rewrite the
+    memory file; delete_entities counts distinct names once
+  * mcp-server-sequential-thinking 2.2.2: chalk 6.0.1
+
+-------------------------------------------------------------------
 Fri Dec 11 08:33:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to release 2.8.0:

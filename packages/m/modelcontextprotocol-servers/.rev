@@ -39,4 +39,13 @@
     <comment>Update modelcontextprotocol-servers to 2.8.0: filesystem 2.4.3 validation fixes completing GHSA-xchx-7969-4mm4, MCP SDK 2.5.0.</comment>
     <requestid>1405122</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>f4d8e57c316c9e18169bb0f6f14d189a</srcmd5>
+    <version>2.9.0</version>
+    <time>1797715677</time>
+    <user>dimstar_suse</user>
+    <comment>Update to release 2.9.0
+- filesystem 2.5.0 fixes GHSA-rppc-7pwm-qf4p</comment>
+    <requestid>1407334</requestid>
+  </revision>
 </revisionlist>
