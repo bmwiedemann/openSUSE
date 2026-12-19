@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:06:09 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.16.1:
+  * docs(skills): add helm-docs Agent Skill
+  * fix: handle escaped quotes in legacy keys and strip inline
+    comments on yaml floats
+  * fix(document): simplify embedded template Root selector for
+    staticcheck
+  * docs(readme): document @section tags, sort order scoping, and
+    strict-mode behavior
+  * fix(document): format scalar notationType values and warn on
+    bodyless templates
+  * fix(parser): preserve inline flags and quoted paths, normalize
+    tag whitespace, and warn on malformed comments
+
+-------------------------------------------------------------------
 Thu Dec 17 06:00:37 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.16.0:

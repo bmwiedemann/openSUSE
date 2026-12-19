@@ -17,7 +17,7 @@
 
 
 Name:           helm-docs
-Version:        1.16.0
+Version:        1.16.1
 Release:        0
 Summary:        A tool for automatically generating markdown documentation for helm charts
 License:        GPL-3.0-only
