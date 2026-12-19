@@ -1012,6 +1012,7 @@ Allows SSH into domains via VSOCK without need for network.
            -Drunstatedir=%{_rundir} \
            -Dunitdir=%{_unitdir} \
            -Dsysusersdir=%{_sysusersdir} \
+           -Dtmpfilesdir=%{_tmpfilesdir} \
            %{?arg_qemu} \
            %{?arg_openvz} \
            %{?arg_lxc} \
@@ -1513,6 +1514,7 @@ fi
 %endif
 %{_datadir}/polkit-1/actions/org.libvirt.unix.policy
 %{_datadir}/polkit-1/actions/org.libvirt.api.policy
+%{_tmpfilesdir}/libvirt.conf
 %attr(0755, root, root) %{_libexecdir}/libvirt_iohelper
 %attr(0755, root, root) %{_bindir}/virt-ssh-helper
 %doc %{_mandir}/man1/virt-admin.1*

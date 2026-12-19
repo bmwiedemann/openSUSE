@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 17 22:32:00 UTC 2026 - Jim Fehlig <jfehlig@suse.com>
+
+- Install tmpfiles rule to clean autostart sentinels on boot
+  bsc#1294012
+
+-------------------------------------------------------------------
 Mon Dec 14 22:27:56 UTC 2026 - James Fehlig <jfehlig@suse.com>
 
 - Fix permissions on dnsmasq hosts files
