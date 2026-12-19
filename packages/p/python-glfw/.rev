@@ -184,4 +184,12 @@
   * Build Windows ARM64 wheels using GitHub actions</comment>
     <requestid>1392481</requestid>
   </revision>
+  <revision rev="20" vrev="1">
+    <srcmd5>ae1400d90aa6472300128144deccec30</srcmd5>
+    <version>2.11.1</version>
+    <time>1797715979</time>
+    <user>dimstar_suse</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1407387</requestid>
+  </revision>
 </revisionlist>
