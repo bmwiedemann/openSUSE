@@ -1,0 +1,24 @@
+From dd678bdb1a788f5b958729f01446a7987ca7505f Mon Sep 17 00:00:00 2001
+From: Eddie Kohler <ekohler@gmail.com>
+Date: Mon, 12 Oct 2026 15:07:22 -0400
+Subject: [PATCH 1/5] Correct an issue with Type 2 charstring disassembly
+
+---
+ t1disasm.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/t1disasm.c b/t1disasm.c
+index c012368..8a95f0e 100644
+--- a/t1disasm.c
++++ b/t1disasm.c
+@@ -207,6 +207,7 @@ decrypt_charstring(unsigned char *line, int len)
+           val |= ~0x7FFF;
+         sprintf(buf, "%d", val);
+         output_token(buf);
++        break;
+       }
+       case 29: output_token("callgsubr"); break;        /* Type 2 */
+       case 30: output_token("vhcurveto"); break;
+-- 
+2.51.0
+

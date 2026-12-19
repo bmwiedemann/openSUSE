@@ -1,0 +1,336 @@
+From b9fb66bfadc325b6fa0d1971bda5138801cfa4e9 Mon Sep 17 00:00:00 2001
+From: Eddie Kohler <ekohler@gmail.com>
+Date: Mon, 12 Oct 2026 16:58:05 -0400
+Subject: [PATCH 4/5] Fixes based on fuzz pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+* t1unmac detects end-of-file earlier, quits on premature EOF.
+* t1unmac doesn’t infinite-loop on some invalid inputs.
+* Exit early if /lenIV is insane.
+* t1disasm doesn’t read out of bounds.
+
+With Claude.
+---
+ t1asmhelp.h |  23 ++++++----
+ t1disasm.c  |  30 ++++++++++---
+ t1unmac.c   | 122 +++++++++++++++++++++++++++-------------------------
+ 3 files changed, 104 insertions(+), 71 deletions(-)
+
+diff --git a/t1asmhelp.h b/t1asmhelp.h
+index 48e8e65..5a2bce4 100644
+--- a/t1asmhelp.h
++++ b/t1asmhelp.h
+@@ -11,16 +11,23 @@ static void
+ set_lenIV(const char* line, size_t line_len)
+ {
+   char* p = memmem(line, line_len, "/lenIV ", 7);
++  const char* x;
+ 
+   /* Allow lenIV to be negative. Thanks to Tom Kacvinsky <tjk@ams.org> */
+-  if (p && p + 7 < line + line_len) {
+-    const char* x = p + 7 + (p[7] == '+' || p[7] == '-');
+-    if (x < line + line_len && isdigit((unsigned char) *x)) {
+-      lenIV = (unsigned char) *x - '0';
+-      for (++x; x < line + line_len && isdigit((unsigned char) *x); ++x)
+-        lenIV = 10 * lenIV + (unsigned char) *x - '0';
+-      if (p[7] == '-')
+-        lenIV = -lenIV;
++  if (!p || line + line_len - p <= 7) {
++    return;
++  }
++  x = p + 7 + (p[7] == '+' || p[7] == '-');
++  if (x < line + line_len && isdigit((unsigned char) *x)) {
++    lenIV = (unsigned char) *x - '0';
++    for (++x; x < line + line_len && isdigit((unsigned char) *x); ++x) {
++      lenIV = 10 * lenIV + (unsigned char) *x - '0';
++      if (lenIV >= 1000) {
++        fatal_error("lenIV out of range");
++      }
++    }
++    if (p[7] == '-') {
++      lenIV = -lenIV;
+     }
+   }
+ }
+diff --git a/t1disasm.c b/t1disasm.c
+index c2a46ac..3e12073 100644
+--- a/t1disasm.c
++++ b/t1disasm.c
+@@ -138,8 +138,12 @@ decrypt_charstring(unsigned char *line, int len)
+       cr = (uint16_t)((cipher + cr) * c1 + c2);
+       line[i] = plain;
+     }
+-    line += lenIV;
+-    len -= lenIV;
++    if (lenIV < len) {
++      line += lenIV;
++      len -= lenIV;
++    } else {
++      len = 0;
++    }
+   }
+ 
+   /* handle each charstring command */
+@@ -147,16 +151,25 @@ decrypt_charstring(unsigned char *line, int len)
+     byte b = line[i];
+ 
+     if (b >= 32) {
+-      if (b >= 32 && b <= 246)
++      if (b <= 246) {
+         val = b - 139;
+-      else if (b >= 247 && b <= 250) {
++      } else if (b <= 250) {
++        if (i + 1 >= len) {
++            goto overflow;
++        }
+         i++;
+         val = (b - 247)*256 + 108 + line[i];
+-      } else if (b >= 251 && b <= 254) {
++      } else if (b <= 254) {
++        if (i + 1 >= len) {
++            goto overflow;
++        }
+         i++;
+         val = -(b - 251)*256 - 108 - line[i];
+       } else {
+         uint32_t uval;
++        if (i + 4 >= len) {
++            goto overflow;
++        }
+         uval =  (uint32_t) line[i+1] << 24;
+         uval |= (uint32_t) line[i+2] << 16;
+         uval |= (uint32_t) line[i+3] <<  8;
+@@ -200,6 +213,9 @@ decrypt_charstring(unsigned char *line, int len)
+       case 27: output_token("hhcurveto"); break;        /* Type 2 */
+       case 28: {                /* Type 2 */
+         /* short integer */
++        if (i + 2 >= len) {
++            goto overflow;
++        }
+         val =  (line[i+1] & 0xff) << 8;
+         val |= (line[i+2] & 0xff);
+         i += 2;
+@@ -214,6 +230,9 @@ decrypt_charstring(unsigned char *line, int len)
+       case 31: output_token("hvcurveto"); break;
+       case 12:
+         i++;
++        if (i >= len) {
++            goto overflow;
++        }
+         b = line[i];
+         switch (b) {
+         case 0: output_token("dotsection"); break;      /* Type 1 ONLY */
+@@ -267,6 +286,7 @@ decrypt_charstring(unsigned char *line, int len)
+     }
+   }
+   if (i > len) {
++  overflow:
+     output("\terror\n");
+     error("disassembly error: charstring too short");
+   }
+diff --git a/t1unmac.c b/t1unmac.c
+index 9ca968b..2c78d8e 100644
+--- a/t1unmac.c
++++ b/t1unmac.c
+@@ -70,37 +70,30 @@ read_one(FILE *fi)
+ static int
+ read_two(FILE *fi)
+ {
+-  int val;
+-
+-  val = getc(fi);
+-  val = (val << 8) | getc(fi);
+-
+-  return val;
++  int b1 = getc(fi);
++  int b2 = getc(fi);
++  return b1 < 0 || b2 < 0 ? -1 : (b1 << 8) | b2;
+ }
+ 
+ static int32_t
+ read_three(FILE *fi)
+ {
+-  int32_t val;
+-
+-  val = getc(fi);
+-  val = (val << 8) | getc(fi);
+-  val = (val << 8) | getc(fi);
+-
+-  return val;
++  int b1 = getc(fi);
++  int b2 = getc(fi);
++  int b3 = getc(fi);
++  return b1 < 0 || b2 < 0 || b3 < 0 ? -1 : (b1 << 16) | (b2 << 8) | b3;
+ }
+ 
+ static int32_t
+ read_four(FILE *fi)
+ {
+-  int32_t val;
+-
+-  val = getc(fi);
+-  val = (val << 8) | getc(fi);
+-  val = (val << 8) | getc(fi);
+-  val = (val << 8) | getc(fi);
+-
+-  return val;
++  int b1 = getc(fi);
++  int b2 = getc(fi);
++  int b3 = getc(fi);
++  int b4 = getc(fi);
++  return b1 < 0 || b2 < 0 || b3 < 0 || b4 < 0
++    ? -1
++    : (int32_t) (((uint32_t) b1) << 24 | (b2 << 16) | (b3 << 8) | b4);
+ }
+ 
+ /* reposition a file with error messages */
+@@ -141,29 +134,31 @@ output_hex_byte(FILE *fo, int b)
+ /* Function to write four byte length to PFB file: least significant byte
+    first. */
+ 
++#define PS_TYPE_ASCII 1
++#define PS_TYPE_BINARY 2
++#define PS_TYPE_END 5
++
+ static int
+ extract_data(FILE *fi, FILE *fo, struct pfb_writer *w, int32_t offset, int pfb)
+ {
+-  enum PS_type { PS_ascii = 1, PS_binary = 2, PS_end = 5 };
+   static int last_type = -1;
+   static int skip_newline = 0;
+   int32_t len;
+-  int more = 1;
+-  int i, c;
++  int more, pos, c;
+ 
+   reposition(fi, offset);
+-  len = read_four(fi) - 2;	/* subtract type field */
++  len = read_four(fi);
++  pos = 2;
+ 
+-  switch ((enum PS_type)read_one(fi)) {
++  switch (read_one(fi)) {
+ 
+-   case PS_ascii: {
++   case PS_TYPE_ASCII: {
+      (void) read_one(fi);
+      if (last_type != PFB_ASCII && pfb) {
+        pfb_writer_output_block(w);
+        w->blocktyp = PFB_ASCII;
+      }
+-     for (i = 0; i < len; i++) {
+-       c = read_one(fi);
++     for (; pos < len && (c = read_one(fi)) >= 0; ++pos) {
+        if (c == '\n' && skip_newline) {
+          skip_newline = 0;
+          continue;
+@@ -179,10 +174,11 @@ extract_data(FILE *fi, FILE *fo, struct pfb_writer *w, int32_t offset, int pfb)
+          putc(c, fo);
+      }
+      last_type = PFB_ASCII;
++     more = pos == len ? 1 : -1;
+      break;
+    }
+ 
+-   case PS_binary: {
++   case PS_TYPE_BINARY: {
+      (void) read_one(fi);
+      if (last_type != PFB_BINARY && pfb) {
+        pfb_writer_output_block(w);
+@@ -190,22 +186,29 @@ extract_data(FILE *fi, FILE *fo, struct pfb_writer *w, int32_t offset, int pfb)
+      } else if (last_type != PFB_BINARY)
+        hex_column = 0;
+      if (pfb) {
+-       while (len--)
+-	 PFB_OUTPUT_BYTE(w, read_one(fi));
++       for (; pos < len && (c = read_one(fi)) >= 0; ++pos)
++         PFB_OUTPUT_BYTE(w, c);
+      } else {
+-       while (len--)
+-	 output_hex_byte(fo, read_one(fi));
++       for (; pos < len && (c = read_one(fi)) >= 0; ++pos)
++         output_hex_byte(fo, c);
+      }
+      last_type = PFB_BINARY;
++     more = pos == len ? 1 : -1;
+      break;
+    }
+ 
+-   case PS_end:
++   case PS_TYPE_END:
+     more = 0;
+     break;
+ 
++   default:
++    more = -1;
++    break;
+   }
+ 
++  if (more < 0) {
++    fatal_error("file corrupted");
++  }
+   return more;
+ }
+ 
+@@ -830,30 +833,33 @@ particular purpose.\n");
+     if (read_four(ifp) == post_type) {
+       int nrsrc = 1 + read_two(ifp);
+       int list_offset = type_list_offset + read_two(ifp);
+-      int rsrc_pos = 0;
+       int want_id = 501;
+-      int second_time = 1;
+-      reposition(ifp, list_offset);
+-      /* read resources sequentially, starting with ID 501, until we encounter
+-	 an "end" resource or we can't find the next resource */
+-      while (rsrc_pos < nrsrc) {
+-	int offset = ftell(ifp);
+-	int id = read_two(ifp);
+-	if (id == want_id) {
+-	  (void) read_two(ifp);
+-	  (void) read_one(ifp);
+-	  num_extracted++;
+-	  if (!extract_data(ifp, ofp, &w, res_data_offset + read_three(ifp), pfb))
+-	    break;
+-	  second_time = 0;
+-	  want_id++;
+-	}
+-	reposition(ifp, offset + 12);
+-	rsrc_pos++;
+-	if (rsrc_pos >= nrsrc && !second_time) {
+-	  reposition(ifp, list_offset);
+-	  rsrc_pos = 0;
+-	}
++      int saw_end = 0;
++      int progress = 1;
++      /* Read resources by ascending ID, starting with 501, until an "end"
++         resource appears or a full pass over the list finds no new resource.
++         Resources may be stored out of order, so rescan the list as long as
++         each pass keeps finding the next wanted ID. */
++      while (progress && !saw_end) {
++        int rsrc_pos;
++        progress = 0;
++        reposition(ifp, list_offset);
++        for (rsrc_pos = 0; rsrc_pos < nrsrc; rsrc_pos++) {
++          int offset = ftell(ifp);
++          int id = read_two(ifp);
++          if (id == want_id) {
++            (void) read_two(ifp);
++            (void) read_one(ifp);
++            num_extracted++;
++            if (!extract_data(ifp, ofp, &w, res_data_offset + read_three(ifp), pfb)) {
++              saw_end = 1;
++              break;
++            }
++            want_id++;
++            progress = 1;
++          }
++          reposition(ifp, offset + 12);
++        }
+       }
+       break;
+     } else {
+-- 
+2.51.0
+

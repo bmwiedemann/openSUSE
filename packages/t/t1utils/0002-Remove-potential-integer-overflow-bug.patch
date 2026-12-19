@@ -1,0 +1,32 @@
+From 1f974b6fa7fdef329241a420017fea93690dd64a Mon Sep 17 00:00:00 2001
+From: Eddie Kohler <ekohler@gmail.com>
+Date: Mon, 12 Oct 2026 15:07:46 -0400
+Subject: [PATCH 2/5] Remove potential integer overflow bug
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Reported by Arda Boğa.
+---
+ t1disasm.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/t1disasm.c b/t1disasm.c
+index 8a95f0e..3ea3b80 100644
+--- a/t1disasm.c
++++ b/t1disasm.c
+@@ -392,8 +392,9 @@ eexec_line(unsigned char *line, int line_len)
+         && strncmp((const char *)(line + pos + 1), cs_start, cs_start_len) == 0
+         && line[pos + 1 + cs_start_len] == ' ') {
+         /* check if charstring is long enough */
+-        int cs_len = atoi((const char *)(line + digits));
+-        if (pos + 2 + cs_start_len + cs_len < line_len) {
++        long cs_len = strtol((const char *) (line + digits), (char**) 0, 10);
++        if (cs_len >= 0
++            && cs_len < line_len - pos - 2 - cs_start_len) {
+             /* long enough! */
+             if (line[line_len - 1] == '\r') {
+                 line[line_len - 1] = '\n';
+-- 
+2.51.0
+

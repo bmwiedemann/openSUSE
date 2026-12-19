@@ -1,7 +1,7 @@
 #
 # spec file for package t1utils
 #
-# Copyright (c) 2021 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -24,6 +24,13 @@ License:        ISC
 Group:          Productivity/Publishing/PS
 URL:            https://www.lcdf.org/type/#t1utils
 Source0:        https://www.lcdf.org/type/t1utils-%{version}.tar.gz
+Patch1:         0001-Correct-an-issue-with-Type-2-charstring-disassembly.patch
+Patch2:         0002-Remove-potential-integer-overflow-bug.patch
+Patch3:         0003-Nits.patch
+Patch4:         0004-Fixes-based-on-fuzz-pass.patch
+Patch5:         0005-Update-CLP-for-better-overflow-handling.patch
+BuildRequires:  autoconf
+BuildRequires:  automake
 
 %description
 The t1utils are a collection of simple type-1 font manipulation programs.
@@ -34,9 +41,10 @@ extract font resources from a Macintosh font file (ATM/Laserwriter) or
 create a Macintosh Type 1 font file from a PFA or PFB font.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
+autoreconf -fiv -I $PWD
 rm -f config.cache
 # update config.{guess,sub}
 %configure

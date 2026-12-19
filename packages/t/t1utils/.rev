@@ -144,4 +144,20 @@ Obligations most akin to ISC license (http://www.spdx.org/licenses/ISC) (forward
     <comment></comment>
     <requestid>874582</requestid>
   </revision>
+  <revision rev="21" vrev="2">
+    <srcmd5>c4021fd7a2feb0a19155d7189b627616</srcmd5>
+    <version>1.42</version>
+    <time>1797715349</time>
+    <user>dimstar_suse</user>
+    <comment>- Add upstream commits as patches:
+  * 0001-Correct-an-issue-with-Type-2-charstring-disassembly.patch
+  * 0002-Remove-potential-integer-overflow-bug.patch
+    for boo#1296228 (CVE-2026-154163): a signed integer overflow
+    vulnerability in eexec_line() in t1disasm.c
+  * 0003-Nits.patch
+  * 0004-Fixes-based-on-fuzz-pass.patch
+  * 0005-Update-CLP-for-better-overflow-handling.patch
+- Those patches require autoreconf</comment>
+    <requestid>1406750</requestid>
+  </revision>
 </revisionlist>
