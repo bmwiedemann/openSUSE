@@ -28,6 +28,8 @@ Source1:        %{name}-rpmlintrc
 
 # PATCH-FIX-UPSTREAM geany-appstream.patch gh#geany/geany#1142 badshah400@gmail.com -- Downstream created appstream file, submitted upstream
 Patch1:         geany-appstream.patch
+# PATCH-FIX-UPSTREAM boo#1291028 CVE-2026-132756 -- Escape replacements for build command placeholders
+Patch2:         https://github.com/geany/geany/pull/4695.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake

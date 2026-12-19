@@ -1,0 +1,1366 @@
+From d420cc8eba9d7d4d584af1549bb8d9f3d14757ff Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Sat, 12 Nov 2016 17:48:07 +0100
+Subject: [PATCH 01/14] Escape replacements for build command placeholders
+
+Properly escape replacement for placeholders like %f or %d in the build
+commands, so they can't interfere with the command itself.
+
+To do so while keeping support for quoted placeholders (like
+`command "%f"`), the new code parses the quoting in the input command
+to be able to close them before inserting a quoted replacement.
+The code understands shell-style quoting (both "" and '') as well as
+sub-shell constructs (both $() and ``, up to 16 nesting levels) to get
+sub-shell quoting right (like in `command "$(sub "%f")"`).
+
+Windows support is not implemented by this yet, and is likely affected
+by similar issues.  Windows-specific handling will have to be
+implemented separately.
+
+Fixes #4611.
+Part of #1300.
+---
+ src/build.c | 132 +++++++++++++++++++++++++++++++++++++++++++++++++++-
+ src/utils.c |   4 +-
+ src/utils.h |   3 ++
+ 3 files changed, 135 insertions(+), 4 deletions(-)
+
+diff --git a/src/build.c b/src/build.c
+index 8fb33c0518..58f5c98172 100644
+--- a/src/build.c
++++ b/src/build.c
+@@ -708,6 +708,132 @@ static void clear_all_errors(void)
+ }
+ 
+ 
++#ifdef G_OS_WIN32
++
++static gchar *command_replace_placeholders(const gchar *src,
++		gboolean (insert_replacement)(GString *buffer, gchar placeholder, gpointer data),
++		gpointer data)
++{
++	/* FIXME: check what a Windows implementation needs to do */
++	return utils_replace_placeholders(src, insert_replacement, data);
++}
++
++#else /* ! G_OS_WIN32 */
++
++/* Replaces %s-style placeholders in a shell-style string.
++ *
++ * This is similar to utils_replace_placeholders(), but works on a shell command, handling
++ * proper quoting of the replacements.
++ *
++ * This functions reads @p src as a shell-style input, understanding quoting (with "" and '')
++ * as well as nested sub-commands (with `` and $(), up to 16 levels).  It makes sure the
++ * placeholder replacements are properly quoted.
++ *
++ * Returns: a UTF-8 string with placeholders replaced. */
++static gchar *command_replace_placeholders(const gchar *src,
++		gboolean (insert_replacement)(GString *buffer, gchar placeholder, gpointer data),
++		gpointer data)
++{
++	GString *stack;
++	struct {
++		gchar quote;
++		gchar terminator;
++	} nesting[16] = {{ 0, 0 }};
++	guint level = 0;
++	const gchar *const base = src;
++
++	if (src == NULL)
++		return NULL;
++
++	stack = g_string_new(NULL);
++	for (; *src; src++)
++	{
++		if (*src == nesting[level].terminator &&
++			! nesting[level].quote)
++		{
++			g_string_append_c(stack, *src);
++			level--;
++			continue;
++		}
++
++		switch (*src)
++		{
++			case '`':
++				g_string_append_c(stack, *src);
++				if (nesting[level].quote != '\'' &&
++					level < G_N_ELEMENTS(nesting))
++				{
++					level ++;
++					nesting[level].quote = 0;
++					nesting[level].terminator = *src;
++				}
++				break;
++
++			case '$':
++				g_string_append_c(stack, *src);
++				if (nesting[level].quote != '\'' &&
++					level < G_N_ELEMENTS(nesting) &&
++					src[1] == '(')
++				{
++					src++;
++					g_string_append_c(stack, *src);
++					level ++;
++					nesting[level].quote = 0;
++					nesting[level].terminator = ')';
++				}
++				break;
++
++			case '"':
++			case '\'':
++				if (! nesting[level].quote)
++					nesting[level].quote = *src;
++				else if (nesting[level].quote == *src)
++					nesting[level].quote = 0;
++				g_string_append_c(stack, *src);
++				break;
++
++			case '%':
++				src++;
++				if (nesting[level].quote) /* close the quote */
++					g_string_append_c(stack, nesting[level].quote);
++				GString *replacement = g_string_new(NULL);
++				if (! insert_replacement(replacement, *src, data))
++				{
++					geany_debug(_("Unknown placeholder \"%%%c\" in \"%s\""), *src, base);
++					/* unknown placeholder, leave it literally */
++					g_string_append_c(replacement, '%');
++					g_string_append_c(replacement, *src);
++				}
++				gchar *quoted = g_shell_quote(replacement->str);
++				g_string_append(stack, quoted);
++				g_free(quoted);
++				g_string_free(replacement, TRUE);
++				if (nesting[level].quote) /* re-open quote */
++					g_string_append_c(stack, nesting[level].quote);
++				break;
++
++			case '\\':
++				/* \ escapes the next character, unless in single-quote strings where
++				 * it has no special meaning (it's not possible to escape a single
++				 * quote inside a single quoted string) */
++				if (nesting[level].quote != '\'')
++				{
++					g_string_append_c(stack, *src);
++					src++;
++				}
++			/* fallthrough */
++			default:
++				g_string_append_c(stack, *src);
++				break;
++		}
++	}
++
++	return g_string_free(stack, FALSE);
++}
++
++#endif /* ! G_OS_WIN32 */
++
++
+ /* dir is the UTF-8 working directory to run cmd in. It can be NULL to use the
+  * idx document directory */
+ static void build_spawn_cmd(GeanyDocument *doc, const gchar *cmd, const gchar *dir)
+@@ -785,7 +911,8 @@ static gchar *prepare_run_cmd(GeanyDocument *doc, gchar **working_dir, guint cmd
+ 
+ 	cmd = get_build_cmd(doc, GEANY_GBG_EXEC, cmdindex, NULL);
+ 
+-	cmd_string_utf8 = utils_replace_document_placeholders(doc, cmd->command);
++	cmd_string_utf8 = command_replace_placeholders(cmd->command,
++			utils_generate_document_replacements, doc);
+ 	cmd_working_dir =  cmd->working_dir;
+ 	if (EMPTY(cmd_working_dir))
+ 		cmd_working_dir = "%d";
+@@ -1165,7 +1292,8 @@ static void build_command(GeanyDocument *doc, GeanyBuildGroup grp, guint cmd, gc
+ 		full_command = cmdstr;
+ 
+ 	dir = utils_replace_document_placeholders(doc, buildcmd->working_dir);
+-	subs_command = utils_replace_document_placeholders(doc, full_command);
++	subs_command = command_replace_placeholders(full_command,
++			utils_generate_document_replacements, doc);
+ 	build_info.grp = grp;
+ 	build_info.cmd = cmd;
+ 	build_spawn_cmd(doc, subs_command, dir);
+diff --git a/src/utils.c b/src/utils.c
+index 5b52d1b379..7905d4cd3a 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2559,7 +2559,7 @@ gchar *utils_replace_placeholders(const gchar *str,
+ }
+ 
+ 
+-static gboolean generate_document_replacements(GString *buffer,
++gboolean utils_generate_document_replacements(GString *buffer,
+ 		const gchar placeholder, gpointer data)
+ {
+ 	const GeanyDocument *doc = data;
+@@ -2653,5 +2653,5 @@ gchar *utils_replace_document_placeholders(const GeanyDocument *doc, const gchar
+ {
+ 	g_return_val_if_fail(doc == NULL || doc->is_valid, NULL);
+ 
+-	return utils_replace_placeholders(src, generate_document_replacements, (gpointer) doc);
++	return utils_replace_placeholders(src, utils_generate_document_replacements, (gpointer) doc);
+ }
+diff --git a/src/utils.h b/src/utils.h
+index 3c17dddefa..b3629b3a0a 100644
+--- a/src/utils.h
++++ b/src/utils.h
+@@ -346,6 +346,9 @@ gchar *utils_replace_placeholders(const gchar *str,
+ 		gboolean (insert_replacement)(GString *buffer, gchar placeholder, gpointer data),
+ 		gpointer data);
+ 
++gboolean utils_generate_document_replacements(GString *buffer,
++		const gchar placeholder, gpointer data);
++
+ gchar *utils_replace_document_placeholders(const GeanyDocument *doc, const gchar *src);
+ 
+ #endif /* GEANY_PRIVATE */
+
+From 01d0d80e5d4020f7703bc1784db75e91ee6cb3d9 Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Fri, 20 Nov 2026 22:08:12 +0100
+Subject: [PATCH 02/14] Move command placeholder replacement to utils for reuse
+
+We'll need this in more places (e.g. printing), so move it to the utils
+module.
+---
+ src/build.c | 132 +-------------------------------------------------
+ src/utils.c | 136 +++++++++++++++++++++++++++++++++++++++++++++++++++-
+ src/utils.h |   5 +-
+ 3 files changed, 139 insertions(+), 134 deletions(-)
+
+diff --git a/src/build.c b/src/build.c
+index 58f5c98172..7cb8c56304 100644
+--- a/src/build.c
++++ b/src/build.c
+@@ -708,132 +708,6 @@ static void clear_all_errors(void)
+ }
+ 
+ 
+-#ifdef G_OS_WIN32
+-
+-static gchar *command_replace_placeholders(const gchar *src,
+-		gboolean (insert_replacement)(GString *buffer, gchar placeholder, gpointer data),
+-		gpointer data)
+-{
+-	/* FIXME: check what a Windows implementation needs to do */
+-	return utils_replace_placeholders(src, insert_replacement, data);
+-}
+-
+-#else /* ! G_OS_WIN32 */
+-
+-/* Replaces %s-style placeholders in a shell-style string.
+- *
+- * This is similar to utils_replace_placeholders(), but works on a shell command, handling
+- * proper quoting of the replacements.
+- *
+- * This functions reads @p src as a shell-style input, understanding quoting (with "" and '')
+- * as well as nested sub-commands (with `` and $(), up to 16 levels).  It makes sure the
+- * placeholder replacements are properly quoted.
+- *
+- * Returns: a UTF-8 string with placeholders replaced. */
+-static gchar *command_replace_placeholders(const gchar *src,
+-		gboolean (insert_replacement)(GString *buffer, gchar placeholder, gpointer data),
+-		gpointer data)
+-{
+-	GString *stack;
+-	struct {
+-		gchar quote;
+-		gchar terminator;
+-	} nesting[16] = {{ 0, 0 }};
+-	guint level = 0;
+-	const gchar *const base = src;
+-
+-	if (src == NULL)
+-		return NULL;
+-
+-	stack = g_string_new(NULL);
+-	for (; *src; src++)
+-	{
+-		if (*src == nesting[level].terminator &&
+-			! nesting[level].quote)
+-		{
+-			g_string_append_c(stack, *src);
+-			level--;
+-			continue;
+-		}
+-
+-		switch (*src)
+-		{
+-			case '`':
+-				g_string_append_c(stack, *src);
+-				if (nesting[level].quote != '\'' &&
+-					level < G_N_ELEMENTS(nesting))
+-				{
+-					level ++;
+-					nesting[level].quote = 0;
+-					nesting[level].terminator = *src;
+-				}
+-				break;
+-
+-			case '$':
+-				g_string_append_c(stack, *src);
+-				if (nesting[level].quote != '\'' &&
+-					level < G_N_ELEMENTS(nesting) &&
+-					src[1] == '(')
+-				{
+-					src++;
+-					g_string_append_c(stack, *src);
+-					level ++;
+-					nesting[level].quote = 0;
+-					nesting[level].terminator = ')';
+-				}
+-				break;
+-
+-			case '"':
+-			case '\'':
+-				if (! nesting[level].quote)
+-					nesting[level].quote = *src;
+-				else if (nesting[level].quote == *src)
+-					nesting[level].quote = 0;
+-				g_string_append_c(stack, *src);
+-				break;
+-
+-			case '%':
+-				src++;
+-				if (nesting[level].quote) /* close the quote */
+-					g_string_append_c(stack, nesting[level].quote);
+-				GString *replacement = g_string_new(NULL);
+-				if (! insert_replacement(replacement, *src, data))
+-				{
+-					geany_debug(_("Unknown placeholder \"%%%c\" in \"%s\""), *src, base);
+-					/* unknown placeholder, leave it literally */
+-					g_string_append_c(replacement, '%');
+-					g_string_append_c(replacement, *src);
+-				}
+-				gchar *quoted = g_shell_quote(replacement->str);
+-				g_string_append(stack, quoted);
+-				g_free(quoted);
+-				g_string_free(replacement, TRUE);
+-				if (nesting[level].quote) /* re-open quote */
+-					g_string_append_c(stack, nesting[level].quote);
+-				break;
+-
+-			case '\\':
+-				/* \ escapes the next character, unless in single-quote strings where
+-				 * it has no special meaning (it's not possible to escape a single
+-				 * quote inside a single quoted string) */
+-				if (nesting[level].quote != '\'')
+-				{
+-					g_string_append_c(stack, *src);
+-					src++;
+-				}
+-			/* fallthrough */
+-			default:
+-				g_string_append_c(stack, *src);
+-				break;
+-		}
+-	}
+-
+-	return g_string_free(stack, FALSE);
+-}
+-
+-#endif /* ! G_OS_WIN32 */
+-
+-
+ /* dir is the UTF-8 working directory to run cmd in. It can be NULL to use the
+  * idx document directory */
+ static void build_spawn_cmd(GeanyDocument *doc, const gchar *cmd, const gchar *dir)
+@@ -911,8 +785,7 @@ static gchar *prepare_run_cmd(GeanyDocument *doc, gchar **working_dir, guint cmd
+ 
+ 	cmd = get_build_cmd(doc, GEANY_GBG_EXEC, cmdindex, NULL);
+ 
+-	cmd_string_utf8 = command_replace_placeholders(cmd->command,
+-			utils_generate_document_replacements, doc);
++	cmd_string_utf8 = utils_command_replace_document_placeholders(doc, cmd->command);
+ 	cmd_working_dir =  cmd->working_dir;
+ 	if (EMPTY(cmd_working_dir))
+ 		cmd_working_dir = "%d";
+@@ -1292,8 +1165,7 @@ static void build_command(GeanyDocument *doc, GeanyBuildGroup grp, guint cmd, gc
+ 		full_command = cmdstr;
+ 
+ 	dir = utils_replace_document_placeholders(doc, buildcmd->working_dir);
+-	subs_command = command_replace_placeholders(full_command,
+-			utils_generate_document_replacements, doc);
++	subs_command = utils_command_replace_document_placeholders(doc, full_command);
+ 	build_info.grp = grp;
+ 	build_info.cmd = cmd;
+ 	build_spawn_cmd(doc, subs_command, dir);
+diff --git a/src/utils.c b/src/utils.c
+index 7905d4cd3a..bbf377f248 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2559,7 +2559,133 @@ gchar *utils_replace_placeholders(const gchar *str,
+ }
+ 
+ 
+-gboolean utils_generate_document_replacements(GString *buffer,
++#ifdef G_OS_WIN32
++
++static gchar *utils_command_replace_placeholders(const gchar *src,
++		gboolean (insert_replacement)(GString *buffer, gchar placeholder, gpointer data),
++		gpointer data)
++{
++	/* FIXME: check what a Windows implementation needs to do */
++	return utils_replace_placeholders(src, insert_replacement, data);
++}
++
++#else /* ! G_OS_WIN32 */
++
++/* Replaces %s-style placeholders in a shell-style string.
++ *
++ * This is similar to utils_replace_placeholders(), but works on a shell command, handling
++ * proper quoting of the replacements.
++ *
++ * This functions reads @p src as a shell-style input, understanding quoting (with "" and '')
++ * as well as nested sub-commands (with `` and $(), up to 16 levels).  It makes sure the
++ * placeholder replacements are properly quoted.
++ *
++ * Returns: a UTF-8 string with placeholders replaced. */
++static gchar *utils_command_replace_placeholders(const gchar *src,
++		gboolean (insert_replacement)(GString *buffer, gchar placeholder, gpointer data),
++		gpointer data)
++{
++	GString *stack;
++	struct {
++		gchar quote;
++		gchar terminator;
++	} nesting[16] = {{ 0, 0 }};
++	guint level = 0;
++	const gchar *const base = src;
++
++	if (src == NULL)
++		return NULL;
++
++	stack = g_string_new(NULL);
++	for (; *src; src++)
++	{
++		if (*src == nesting[level].terminator &&
++			! nesting[level].quote)
++		{
++			g_string_append_c(stack, *src);
++			level--;
++			continue;
++		}
++
++		switch (*src)
++		{
++			case '`':
++				g_string_append_c(stack, *src);
++				if (nesting[level].quote != '\'' &&
++					level < G_N_ELEMENTS(nesting))
++				{
++					level ++;
++					nesting[level].quote = 0;
++					nesting[level].terminator = *src;
++				}
++				break;
++
++			case '$':
++				g_string_append_c(stack, *src);
++				if (nesting[level].quote != '\'' &&
++					level < G_N_ELEMENTS(nesting) &&
++					src[1] == '(')
++				{
++					src++;
++					g_string_append_c(stack, *src);
++					level ++;
++					nesting[level].quote = 0;
++					nesting[level].terminator = ')';
++				}
++				break;
++
++			case '"':
++			case '\'':
++				if (! nesting[level].quote)
++					nesting[level].quote = *src;
++				else if (nesting[level].quote == *src)
++					nesting[level].quote = 0;
++				g_string_append_c(stack, *src);
++				break;
++
++			case '%':
++				src++;
++				if (nesting[level].quote) /* close the quote */
++					g_string_append_c(stack, nesting[level].quote);
++				GString *replacement = g_string_new(NULL);
++				if (! insert_replacement(replacement, *src, data))
++				{
++					geany_debug(_("Unknown placeholder \"%%%c\" in \"%s\""), *src, base);
++					/* unknown placeholder, leave it literally */
++					g_string_append_c(replacement, '%');
++					g_string_append_c(replacement, *src);
++				}
++				gchar *quoted = g_shell_quote(replacement->str);
++				g_string_append(stack, quoted);
++				g_free(quoted);
++				g_string_free(replacement, TRUE);
++				if (nesting[level].quote) /* re-open quote */
++					g_string_append_c(stack, nesting[level].quote);
++				break;
++
++			case '\\':
++				/* \ escapes the next character, unless in single-quote strings where
++				 * it has no special meaning (it's not possible to escape a single
++				 * quote inside a single quoted string) */
++				if (nesting[level].quote != '\'')
++				{
++					g_string_append_c(stack, *src);
++					src++;
++				}
++			/* fallthrough */
++			default:
++				g_string_append_c(stack, *src);
++				break;
++		}
++	}
++
++	return g_string_free(stack, FALSE);
++}
++
++#endif /* ! G_OS_WIN32 */
++
++
++static gboolean utils_generate_document_replacements(GString *buffer,
+ 		const gchar placeholder, gpointer data)
+ {
+ 	const GeanyDocument *doc = data;
+@@ -2655,3 +2781,11 @@ gchar *utils_replace_document_placeholders(const GeanyDocument *doc, const gchar
+ 
+ 	return utils_replace_placeholders(src, utils_generate_document_replacements, (gpointer) doc);
+ }
++
++
++gchar *utils_command_replace_document_placeholders(const GeanyDocument *doc, const gchar *cmd)
++{
++	g_return_val_if_fail(doc == NULL || doc->is_valid, NULL);
++
++	return utils_command_replace_placeholders(cmd, utils_generate_document_replacements, (gpointer) doc);
++}
+diff --git a/src/utils.h b/src/utils.h
+index b3629b3a0a..ae292e1590 100644
+--- a/src/utils.h
++++ b/src/utils.h
+@@ -346,11 +346,10 @@ gchar *utils_replace_placeholders(const gchar *str,
+ 		gboolean (insert_replacement)(GString *buffer, gchar placeholder, gpointer data),
+ 		gpointer data);
+ 
+-gboolean utils_generate_document_replacements(GString *buffer,
+-		const gchar placeholder, gpointer data);
+-
+ gchar *utils_replace_document_placeholders(const GeanyDocument *doc, const gchar *src);
+ 
++gchar *utils_command_replace_document_placeholders(const GeanyDocument *doc, const gchar *cmd);
++
+ #endif /* GEANY_PRIVATE */
+ 
+ G_END_DECLS
+
+From 9da06e2706cac98e9dcf870ed0efaa26913dd9dc Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Fri, 20 Nov 2026 22:26:25 +0100
+Subject: [PATCH 03/14] Fix corner cases replacing command placeholders and add
+ a test
+
+* Fix handling of trailing % and \es
+* Don't warn on nor quote %%, to allow a true escape
+* Don't let \ escape %
+
+Testing relies on the actual escaping rules from `g_shell_quote()`, but
+although it's documented as unspecified, it should stay fairly stable
+-- and in any case, any test will depend on it to some extent.
+---
+ src/utils.c        | 49 +++++++++++++++++++++-------------
+ src/utils.h        |  4 +++
+ tests/test_utils.c | 66 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 101 insertions(+), 18 deletions(-)
+
+diff --git a/src/utils.c b/src/utils.c
+index bbf377f248..e243899cf8 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2561,7 +2561,8 @@ gchar *utils_replace_placeholders(const gchar *str,
+ 
+ #ifdef G_OS_WIN32
+ 
+-static gchar *utils_command_replace_placeholders(const gchar *src,
++GEANY_EXPORT_SYMBOL
++gchar *utils_command_replace_placeholders(const gchar *src,
+ 		gboolean (insert_replacement)(GString *buffer, gchar placeholder, gpointer data),
+ 		gpointer data)
+ {
+@@ -2581,7 +2582,8 @@ static gchar *utils_command_replace_placeholders(const gchar *src,
+  * placeholder replacements are properly quoted.
+  *
+  * Returns: a UTF-8 string with placeholders replaced. */
+-static gchar *utils_command_replace_placeholders(const gchar *src,
++GEANY_EXPORT_SYMBOL
++gchar *utils_command_replace_placeholders(const gchar *src,
+ 		gboolean (insert_replacement)(GString *buffer, gchar placeholder, gpointer data),
+ 		gpointer data)
+ {
+@@ -2644,30 +2646,41 @@ static gchar *utils_command_replace_placeholders(const gchar *src,
+ 				break;
+ 
+ 			case '%':
++				if (! src[1])
++				{
++					g_string_append_c(stack, *src);
++					break;  /* don't advance which would allow the loop pass past \0 */
++				}
+ 				src++;
+-				if (nesting[level].quote) /* close the quote */
+-					g_string_append_c(stack, nesting[level].quote);
+-				GString *replacement = g_string_new(NULL);
+-				if (! insert_replacement(replacement, *src, data))
++				if (*src == '%') /* %% is literal % */
++					g_string_append_c(stack, *src);
++				else
+ 				{
+-					geany_debug(_("Unknown placeholder \"%%%c\" in \"%s\""), *src, base);
+-					/* unknown placeholder, leave it literally */
+-					g_string_append_c(replacement, '%');
+-					g_string_append_c(replacement, *src);
++					if (nesting[level].quote) /* close the quote */
++						g_string_append_c(stack, nesting[level].quote);
++					GString *replacement = g_string_new(NULL);
++					if (! insert_replacement(replacement, *src, data))
++					{
++						geany_debug(_("Unknown placeholder \"%%%c\" in \"%s\""), *src, base);
++						/* unknown placeholder, leave it literally */
++						g_string_append_c(replacement, '%');
++						g_string_append_c(replacement, *src);
++					}
++					gchar *quoted = g_shell_quote(replacement->str);
++					g_string_append(stack, quoted);
++					g_free(quoted);
++					g_string_free(replacement, TRUE);
++					if (nesting[level].quote) /* re-open quote */
++						g_string_append_c(stack, nesting[level].quote);
+ 				}
+-				gchar *quoted = g_shell_quote(replacement->str);
+-				g_string_append(stack, quoted);
+-				g_free(quoted);
+-				g_string_free(replacement, TRUE);
+-				if (nesting[level].quote) /* re-open quote */
+-					g_string_append_c(stack, nesting[level].quote);
+ 				break;
+ 
+ 			case '\\':
+ 				/* \ escapes the next character, unless in single-quote strings where
+ 				 * it has no special meaning (it's not possible to escape a single
+-				 * quote inside a single quoted string) */
+-				if (nesting[level].quote != '\'')
++				 * quote inside a single quoted string).
++				 * This escaping is for the shell, it does not escape a % placeholder */
++				if (src[1] && src[1] != '%' && nesting[level].quote != '\'')
+ 				{
+ 					g_string_append_c(stack, *src);
+ 					src++;
+diff --git a/src/utils.h b/src/utils.h
+index ae292e1590..c16c33e152 100644
+--- a/src/utils.h
++++ b/src/utils.h
+@@ -348,6 +348,10 @@ gchar *utils_replace_placeholders(const gchar *str,
+ 
+ gchar *utils_replace_document_placeholders(const GeanyDocument *doc, const gchar *src);
+ 
++gchar *utils_command_replace_placeholders(const gchar *src,
++		gboolean (insert_replacement)(GString *buffer, gchar placeholder, gpointer data),
++		gpointer data);
++
+ gchar *utils_command_replace_document_placeholders(const GeanyDocument *doc, const gchar *cmd);
+ 
+ #endif /* GEANY_PRIVATE */
+diff --git a/tests/test_utils.c b/tests/test_utils.c
+index ca187d3fb3..0c0eafa865 100644
+--- a/tests/test_utils.c
++++ b/tests/test_utils.c
+@@ -510,6 +510,71 @@ static void test_utils_replace_document_placeholders(void)
+ #undef CHECK_DOC_PL
+ }
+ 
++static gboolean replace_command_placeholders(GString *buffer, const gchar placeholder, gpointer data)
++{
++	g_assert_cmpint(GPOINTER_TO_INT(data), ==, 42);
++
++	switch (placeholder)
++	{
++		case 'd': g_string_append(buffer, "/some directory/with spaces"); break;
++		case 'e': g_string_append(buffer, "$(printf '%s\\' \"evil value\");echo \"`hello`\""); break;
++		case 'f': g_string_append(buffer, "tricky'file\\name\""); break;
++		case 'l': g_string_append(buffer, "42"); break;
++		case 'p': g_string_append(buffer, "4.200000"); break;
++		default: return FALSE;
++	}
++
++	return TRUE;
++}
++
++static void test_utils_command_replace_placeholders(void)
++{
++#define CHECK_CMD_DOC_PL(src, result) \
++	G_STMT_START {															\
++		gchar *r = utils_command_replace_placeholders(						\
++				src, replace_command_placeholders, GINT_TO_POINTER(42));	\
++		g_assert_cmpstr(r, ==, result);										\
++		g_free(r);															\
++	} G_STMT_END
++
++	CHECK_CMD_DOC_PL("some thing", "some thing");
++	CHECK_CMD_DOC_PL("some %% thing", "some % thing");
++	/* a trailing % is kept */
++	CHECK_CMD_DOC_PL("some %% thing %", "some % thing %");
++	CHECK_CMD_DOC_PL("some %%f thing %%", "some %f thing %");
++	CHECK_CMD_DOC_PL("some %%f thing %%%", "some %f thing %%");
++	CHECK_CMD_DOC_PL("some %%f thing %%%%", "some %f thing %%");
++	CHECK_CMD_DOC_PL("some %%f thing %%%%%", "some %f thing %%%");
++#ifdef G_OS_WIN32
++	/* FIXME: nothing special is done here ATM */
++#else /* ! G_OS_WIN32 */
++	/* basic replacements */
++	CHECK_CMD_DOC_PL("some %d thing %%", "some '/some directory/with spaces' thing %");
++	CHECK_CMD_DOC_PL("some %e thing %%", "some '$(printf '\\''%s\\'\\'' \"evil value\");echo \"`hello`\"' thing %");
++	CHECK_CMD_DOC_PL("some %f thing %%", "some 'tricky'\\''file\\name\"' thing %");
++	CHECK_CMD_DOC_PL("some %l thing %%", "some '42' thing %");
++	CHECK_CMD_DOC_PL("some %p thing %%", "some '4.200000' thing %");
++	/* Unknown placeholder, left as-is */
++	CHECK_CMD_DOC_PL("some %z thing %%", "some '%z' thing %");
++	/* escaping */
++	CHECK_CMD_DOC_PL("some \\'%f thing", "some \\''tricky'\\''file\\name\"' thing");
++	CHECK_CMD_DOC_PL("some \\\\'%f' thing", "some \\\\'''tricky'\\''file\\name\"''' thing");
++	/* \ does not escape % replacement */
++	CHECK_CMD_DOC_PL("some \\%f thing", "some \\'tricky'\\''file\\name\"' thing");
++	CHECK_CMD_DOC_PL("some \\%% thing", "some \\% thing");
++	CHECK_CMD_DOC_PL("some \\\\%f thing", "some \\\\'tricky'\\''file\\name\"' thing");
++	CHECK_CMD_DOC_PL("some \\\\%% thing", "some \\\\% thing");
++	/* quoting */
++	CHECK_CMD_DOC_PL("some '%f' thing", "some '''tricky'\\''file\\name\"''' thing");
++	CHECK_CMD_DOC_PL("some \"%f\" thing", "some \"\"'tricky'\\''file\\name\"'\"\" thing");
++	CHECK_CMD_DOC_PL("some \"`printf '%%s' \"%f\"`\" thing", "some \"`printf '%s' \"\"'tricky'\\''file\\name\"'\"\"`\" thing");
++	CHECK_CMD_DOC_PL("some \"$(printf '%%s' \"%f\")\" thing", "some \"$(printf '%s' \"\"'tricky'\\''file\\name\"'\"\")\" thing");
++	CHECK_CMD_DOC_PL("some \"$(printf '%%s' \"$(\"%f\")\")\" thing", "some \"$(printf '%s' \"$(\"\"'tricky'\\''file\\name\"'\"\")\")\" thing");
++#endif /* ! G_OS_WIN32 */
++
++#undef CHECK_CMD_DOC_PL
++}
++
+ int main(int argc, char **argv)
+ {
+ 	g_test_init(&argc, &argv, NULL);
+@@ -523,6 +588,7 @@ int main(int argc, char **argv)
+ 	UTIL_TEST_ADD("get_initals", test_utils_get_initials);
+ 	UTIL_TEST_ADD("replace_placeholders", test_utils_replace_placeholders);
+ 	UTIL_TEST_ADD("replace_document_placeholders", test_utils_replace_document_placeholders);
++	UTIL_TEST_ADD("command_replace_placeholders", test_utils_command_replace_placeholders);
+ 
+ 	return g_test_run();
+ }
+
+From 3e088550d6e0b930634024071bb36bb1fc015791 Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Fri, 20 Nov 2026 22:55:07 +0100
+Subject: [PATCH 04/14] printing: Fix command injection via crafted filename
+
+When using an external command for printing, we pass it to the shell to
+allow for complex constructs like pipes, so we need to properly escape
+placeholders like we do in build commands.
+
+Thanks to @jak01lr for reporting this injection vector.
+---
+ src/printing.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/printing.c b/src/printing.c
+index f687aa02d3..2eab33960b 100644
+--- a/src/printing.c
++++ b/src/printing.c
+@@ -594,7 +594,7 @@ static void print_external(GeanyDocument *doc)
+ 	}
+ 
+ 	/* replace placeholders in cmdline */
+-	cmdline = utils_replace_document_placeholders(doc, printing_prefs.external_print_cmd);
++	cmdline = utils_command_replace_document_placeholders(doc, printing_prefs.external_print_cmd);
+ 
+ 	if (dialogs_show_question(
+ 			_("The file \"%s\" will be printed with the following command:\n\n%s"),
+
+From 75f8cf4181eb7a2f8e69d128257c9b59649860e7 Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Sat, 21 Nov 2026 01:59:35 +0100
+Subject: [PATCH 05/14] Fix stack buffer overflow in command placeholder
+ replacement
+
+Fix the bound check for the nesting level not to go one past the upper
+bound.
+
+Thanks to @jak01lr for noticing.
+---
+ src/utils.c        | 4 ++--
+ tests/test_utils.c | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/src/utils.c b/src/utils.c
+index e243899cf8..2da5cf678c 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2614,7 +2614,7 @@ gchar *utils_command_replace_placeholders(const gchar *src,
+ 			case '`':
+ 				g_string_append_c(stack, *src);
+ 				if (nesting[level].quote != '\'' &&
+-					level < G_N_ELEMENTS(nesting))
++					level < G_N_ELEMENTS(nesting) - 1)
+ 				{
+ 					level ++;
+ 					nesting[level].quote = 0;
+@@ -2625,7 +2625,7 @@ gchar *utils_command_replace_placeholders(const gchar *src,
+ 			case '$':
+ 				g_string_append_c(stack, *src);
+ 				if (nesting[level].quote != '\'' &&
+-					level < G_N_ELEMENTS(nesting) &&
++					level < G_N_ELEMENTS(nesting) - 1 &&
+ 					src[1] == '(')
+ 				{
+ 					src++;
+diff --git a/tests/test_utils.c b/tests/test_utils.c
+index 0c0eafa865..dbe08dc36f 100644
+--- a/tests/test_utils.c
++++ b/tests/test_utils.c
+@@ -570,6 +570,8 @@ static void test_utils_command_replace_placeholders(void)
+ 	CHECK_CMD_DOC_PL("some \"`printf '%%s' \"%f\"`\" thing", "some \"`printf '%s' \"\"'tricky'\\''file\\name\"'\"\"`\" thing");
+ 	CHECK_CMD_DOC_PL("some \"$(printf '%%s' \"%f\")\" thing", "some \"$(printf '%s' \"\"'tricky'\\''file\\name\"'\"\")\" thing");
+ 	CHECK_CMD_DOC_PL("some \"$(printf '%%s' \"$(\"%f\")\")\" thing", "some \"$(printf '%s' \"$(\"\"'tricky'\\''file\\name\"'\"\")\")\" thing");
++	/* silly depth, to exercise depth limit, e.g. if building with ASan */
++	CHECK_CMD_DOC_PL("some $($($($($($($($($($($($($($($($($()))))))))))))))))", "some $($($($($($($($($($($($($($($($($()))))))))))))))))");
+ #endif /* ! G_OS_WIN32 */
+ 
+ #undef CHECK_CMD_DOC_PL
+
+From 072e3e925043d3a10034f0577214eb2045cf1ba4 Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Sat, 21 Nov 2026 11:43:43 +0100
+Subject: [PATCH 06/14] Let \ escape % in command placeholder replacement
+
+This prevents the \ from escaping the quoting of the placeholder
+replacement, which would effectively prevent the quoting from being
+effective.
+
+This requires a badly written command template, but it is better not to
+perform a potentially risky replacement.  As this is not the expected
+behavior, emit a message raising the issue and proposing appropriate
+fixes (either using `\\%...` or `%%`, depending on the intended
+behavior).
+
+Thanks to @jak01lr for reporting this flaw.
+---
+ src/utils.c        | 19 ++++++++++++++++---
+ tests/test_utils.c |  6 +++---
+ 2 files changed, 19 insertions(+), 6 deletions(-)
+
+diff --git a/src/utils.c b/src/utils.c
+index 2da5cf678c..cfbf8f6167 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2678,10 +2678,23 @@ gchar *utils_command_replace_placeholders(const gchar *src,
+ 			case '\\':
+ 				/* \ escapes the next character, unless in single-quote strings where
+ 				 * it has no special meaning (it's not possible to escape a single
+-				 * quote inside a single quoted string).
+-				 * This escaping is for the shell, it does not escape a % placeholder */
+-				if (src[1] && src[1] != '%' && nesting[level].quote != '\'')
++				 * quote inside a single quoted string). */
++				if (src[1] && nesting[level].quote != '\'')
+ 				{
++					/*
++					 * This escapes a % placeholder as well, because otherwise it could
++					 * result in the backslash escaping the quoting of the placeholder
++					 * replacement, effectively nullifying it.  Better make it obvious
++					 * the template was incorrect by not performing the replacement than
++					 * risk tripping the quote tracking logic. */
++					if (src[1] == '%')
++					{
++						geany_debug(_("'%%' escaped using '\\%%': you should either use "
++						            "`%%%%` if you mean a literal '%%', or double the "
++						            "'\\' if you mean literal '\\' followed by a "
++						            "placeholder (in \"%s\", offset %lu, near \"%s\")"),
++						            base, (gulong) (src - base), src);
++					}
+ 					g_string_append_c(stack, *src);
+ 					src++;
+ 				}
+diff --git a/tests/test_utils.c b/tests/test_utils.c
+index dbe08dc36f..679ac6b39e 100644
+--- a/tests/test_utils.c
++++ b/tests/test_utils.c
+@@ -559,9 +559,9 @@ static void test_utils_command_replace_placeholders(void)
+ 	/* escaping */
+ 	CHECK_CMD_DOC_PL("some \\'%f thing", "some \\''tricky'\\''file\\name\"' thing");
+ 	CHECK_CMD_DOC_PL("some \\\\'%f' thing", "some \\\\'''tricky'\\''file\\name\"''' thing");
+-	/* \ does not escape % replacement */
+-	CHECK_CMD_DOC_PL("some \\%f thing", "some \\'tricky'\\''file\\name\"' thing");
+-	CHECK_CMD_DOC_PL("some \\%% thing", "some \\% thing");
++	/* \ escape % placeholder, not to risk escaping the replacement's quote */
++	CHECK_CMD_DOC_PL("some \\%f thing", "some \\%f thing");
++	CHECK_CMD_DOC_PL("some \\%% thing", "some \\%'% 'thing"); /* tries replacing "% ", which is unknown */
+ 	CHECK_CMD_DOC_PL("some \\\\%f thing", "some \\\\'tricky'\\''file\\name\"' thing");
+ 	CHECK_CMD_DOC_PL("some \\\\%% thing", "some \\\\% thing");
+ 	/* quoting */
+
+From 64c7d13064bc0a0610815b99ca98edc424348ec3 Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Sat, 21 Nov 2026 21:57:41 +0100
+Subject: [PATCH 07/14] Add support for comments in command placeholder
+ replacement
+
+While it is pretty unlikely we see them they could trip quote tracking
+and cause issues with embedded newlines in a replacement, so we skip
+them and don't perform replacements.
+
+Thanks to @jak01lr for the suggestion.
+---
+ src/utils.c        | 18 ++++++++++++++++++
+ tests/test_utils.c | 17 +++++++++++++++++
+ 2 files changed, 35 insertions(+)
+
+diff --git a/src/utils.c b/src/utils.c
+index cfbf8f6167..fbdcecf9d7 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2611,6 +2611,24 @@ gchar *utils_command_replace_placeholders(const gchar *src,
+ 
+ 		switch (*src)
+ 		{
++			case '#':
++				/* comments, which are pretty unlikely but could trip quote tracking
++				 * and result in issue with embedded newlines in a replacement:
++				 * we skip them and don't perform replacements. */
++				g_string_append_c(stack, *src);
++				if (! nesting[level].quote && (src <= base || strchr("|&;()<> \t\n", src[-1])))
++				{
++					/* we work on src[1] not to risk moving src past \0 in the
++					 * outer loop */
++					for (; src[1]; src++)
++					{
++						if (src[1] == '\n')
++							break;
++						g_string_append_c(stack, src[1]);
++					}
++				}
++				break;
++
+ 			case '`':
+ 				g_string_append_c(stack, *src);
+ 				if (nesting[level].quote != '\'' &&
+diff --git a/tests/test_utils.c b/tests/test_utils.c
+index 679ac6b39e..fca00c6aed 100644
+--- a/tests/test_utils.c
++++ b/tests/test_utils.c
+@@ -521,6 +521,7 @@ static gboolean replace_command_placeholders(GString *buffer, const gchar placeh
+ 		case 'f': g_string_append(buffer, "tricky'file\\name\""); break;
+ 		case 'l': g_string_append(buffer, "42"); break;
+ 		case 'p': g_string_append(buffer, "4.200000"); break;
++		case 'n': g_string_append(buffer, "foo\nbar"); break;
+ 		default: return FALSE;
+ 	}
+ 
+@@ -554,6 +555,7 @@ static void test_utils_command_replace_placeholders(void)
+ 	CHECK_CMD_DOC_PL("some %f thing %%", "some 'tricky'\\''file\\name\"' thing %");
+ 	CHECK_CMD_DOC_PL("some %l thing %%", "some '42' thing %");
+ 	CHECK_CMD_DOC_PL("some %p thing %%", "some '4.200000' thing %");
++	CHECK_CMD_DOC_PL("some %n thing %%", "some 'foo\nbar' thing %");
+ 	/* Unknown placeholder, left as-is */
+ 	CHECK_CMD_DOC_PL("some %z thing %%", "some '%z' thing %");
+ 	/* escaping */
+@@ -570,6 +572,21 @@ static void test_utils_command_replace_placeholders(void)
+ 	CHECK_CMD_DOC_PL("some \"`printf '%%s' \"%f\"`\" thing", "some \"`printf '%s' \"\"'tricky'\\''file\\name\"'\"\"`\" thing");
+ 	CHECK_CMD_DOC_PL("some \"$(printf '%%s' \"%f\")\" thing", "some \"$(printf '%s' \"\"'tricky'\\''file\\name\"'\"\")\" thing");
+ 	CHECK_CMD_DOC_PL("some \"$(printf '%%s' \"$(\"%f\")\")\" thing", "some \"$(printf '%s' \"$(\"\"'tricky'\\''file\\name\"'\"\")\")\" thing");
++	/* comments */
++	CHECK_CMD_DOC_PL("# %n", "# %n");
++	CHECK_CMD_DOC_PL("echo # %e", "echo # %e");
++	CHECK_CMD_DOC_PL("echo # %n", "echo # %n");
++	CHECK_CMD_DOC_PL("echo\t# %n", "echo\t# %n");
++	CHECK_CMD_DOC_PL("echo\n# %n", "echo\n# %n");
++	CHECK_CMD_DOC_PL("echo|# %n", "echo|# %n");
++	CHECK_CMD_DOC_PL("echo&# %n", "echo&# %n");
++	CHECK_CMD_DOC_PL("echo;# %n", "echo;# %n");
++	CHECK_CMD_DOC_PL("echo(# %n", "echo(# %n");
++	CHECK_CMD_DOC_PL("echo)# %n", "echo)# %n");
++	CHECK_CMD_DOC_PL("echo<# %n", "echo<# %n");
++	CHECK_CMD_DOC_PL("echo># %n", "echo># %n");
++	CHECK_CMD_DOC_PL("echo# %n", "echo# 'foo\nbar'");
++	CHECK_CMD_DOC_PL("echo \"$(echo %d # don't see that %e\necho %l)\" %p", "echo \"$(echo '/some directory/with spaces' # don't see that %e\necho '42')\" '4.200000'");
+ 	/* silly depth, to exercise depth limit, e.g. if building with ASan */
+ 	CHECK_CMD_DOC_PL("some $($($($($($($($($($($($($($($($($()))))))))))))))))", "some $($($($($($($($($($($($($($($($($()))))))))))))))))");
+ #endif /* ! G_OS_WIN32 */
+
+From 72731702012f27134141a234cddbec100f6e3504 Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Sun, 22 Nov 2026 20:01:50 +0100
+Subject: [PATCH 08/14] Do not quote when not replacing build command
+ placeholders
+
+Unknown placeholders are emitted as-is, and should not be quoted to
+maximize backwards compatibility.
+
+This should however be converted to use %% in the template in any
+case.
+---
+ src/utils.c        | 21 ++++++++++++---------
+ tests/test_utils.c |  4 ++--
+ 2 files changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/src/utils.c b/src/utils.c
+index fbdcecf9d7..d1c0192baf 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2674,22 +2674,25 @@ gchar *utils_command_replace_placeholders(const gchar *src,
+ 					g_string_append_c(stack, *src);
+ 				else
+ 				{
+-					if (nesting[level].quote) /* close the quote */
+-						g_string_append_c(stack, nesting[level].quote);
+ 					GString *replacement = g_string_new(NULL);
+ 					if (! insert_replacement(replacement, *src, data))
+ 					{
+ 						geany_debug(_("Unknown placeholder \"%%%c\" in \"%s\""), *src, base);
+ 						/* unknown placeholder, leave it literally */
+-						g_string_append_c(replacement, '%');
+-						g_string_append_c(replacement, *src);
++						g_string_append_c(stack, '%');
++						g_string_append_c(stack, *src);
++					}
++					else
++					{
++						if (nesting[level].quote) /* close the quote */
++							g_string_append_c(stack, nesting[level].quote);
++						gchar *quoted = g_shell_quote(replacement->str);
++						g_string_append(stack, quoted);
++						g_free(quoted);
++						if (nesting[level].quote) /* re-open quote */
++							g_string_append_c(stack, nesting[level].quote);
+ 					}
+-					gchar *quoted = g_shell_quote(replacement->str);
+-					g_string_append(stack, quoted);
+-					g_free(quoted);
+ 					g_string_free(replacement, TRUE);
+-					if (nesting[level].quote) /* re-open quote */
+-						g_string_append_c(stack, nesting[level].quote);
+ 				}
+ 				break;
+ 
+diff --git a/tests/test_utils.c b/tests/test_utils.c
+index fca00c6aed..bdcc4a8ed2 100644
+--- a/tests/test_utils.c
++++ b/tests/test_utils.c
+@@ -557,13 +557,13 @@ static void test_utils_command_replace_placeholders(void)
+ 	CHECK_CMD_DOC_PL("some %p thing %%", "some '4.200000' thing %");
+ 	CHECK_CMD_DOC_PL("some %n thing %%", "some 'foo\nbar' thing %");
+ 	/* Unknown placeholder, left as-is */
+-	CHECK_CMD_DOC_PL("some %z thing %%", "some '%z' thing %");
++	CHECK_CMD_DOC_PL("some %z thing %%", "some %z thing %");
+ 	/* escaping */
+ 	CHECK_CMD_DOC_PL("some \\'%f thing", "some \\''tricky'\\''file\\name\"' thing");
+ 	CHECK_CMD_DOC_PL("some \\\\'%f' thing", "some \\\\'''tricky'\\''file\\name\"''' thing");
+ 	/* \ escape % placeholder, not to risk escaping the replacement's quote */
+ 	CHECK_CMD_DOC_PL("some \\%f thing", "some \\%f thing");
+-	CHECK_CMD_DOC_PL("some \\%% thing", "some \\%'% 'thing"); /* tries replacing "% ", which is unknown */
++	CHECK_CMD_DOC_PL("some \\%% thing", "some \\%% thing"); /* tries replacing "% ", which is unknown */
+ 	CHECK_CMD_DOC_PL("some \\\\%f thing", "some \\\\'tricky'\\''file\\name\"' thing");
+ 	CHECK_CMD_DOC_PL("some \\\\%% thing", "some \\\\% thing");
+ 	/* quoting */
+
+From 66f6a2c0d8f80541abb7a02d5a38dedcd134938e Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Sun, 22 Nov 2026 21:14:19 +0100
+Subject: [PATCH 09/14] Handle sub-shells and arithmetics when expanding build
+ command
+
+When replacing build command placeholders, track unquoted parenthesis in
+order to support sub-shells (`(...)`) and arithmetic expressions
+`$((...))`.
+---
+ src/utils.c        | 11 +++++++++++
+ tests/test_utils.c |  2 ++
+ 2 files changed, 13 insertions(+)
+
+diff --git a/src/utils.c b/src/utils.c
+index d1c0192baf..ea4e54826d 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2654,6 +2654,17 @@ gchar *utils_command_replace_placeholders(const gchar *src,
+ 				}
+ 				break;
+ 
++			case '(':  /* sub-shells, or $(()) */
++				g_string_append_c(stack, *src);
++				if (! nesting[level].quote &&
++					level < G_N_ELEMENTS(nesting) - 1)
++				{
++					level ++;
++					nesting[level].quote = 0;
++					nesting[level].terminator = ')';
++				}
++				break;
++
+ 			case '"':
+ 			case '\'':
+ 				if (! nesting[level].quote)
+diff --git a/tests/test_utils.c b/tests/test_utils.c
+index bdcc4a8ed2..100fde8188 100644
+--- a/tests/test_utils.c
++++ b/tests/test_utils.c
+@@ -572,6 +572,8 @@ static void test_utils_command_replace_placeholders(void)
+ 	CHECK_CMD_DOC_PL("some \"`printf '%%s' \"%f\"`\" thing", "some \"`printf '%s' \"\"'tricky'\\''file\\name\"'\"\"`\" thing");
+ 	CHECK_CMD_DOC_PL("some \"$(printf '%%s' \"%f\")\" thing", "some \"$(printf '%s' \"\"'tricky'\\''file\\name\"'\"\")\" thing");
+ 	CHECK_CMD_DOC_PL("some \"$(printf '%%s' \"$(\"%f\")\")\" thing", "some \"$(printf '%s' \"$(\"\"'tricky'\\''file\\name\"'\"\")\")\" thing");
++	CHECK_CMD_DOC_PL("echo \"$(echo $((1+1)) %f)\"", "echo \"$(echo $((1+1)) 'tricky'\\''file\\name\"')\"");
++	CHECK_CMD_DOC_PL("echo \"$( (cd /; pwd); echo %f)\"", "echo \"$( (cd /; pwd); echo 'tricky'\\''file\\name\"')\"");
+ 	/* comments */
+ 	CHECK_CMD_DOC_PL("# %n", "# %n");
+ 	CHECK_CMD_DOC_PL("echo # %e", "echo # %e");
+
+From db3b21a3339de8e1ad01bdcac19c58261bac778b Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Sun, 22 Nov 2026 22:03:26 +0100
+Subject: [PATCH 10/14] Do not expand command placeholders inside ``
+
+It is not enough to use `g_shell_quote()` inside `` sub-shells, because
+the  ` extends to the next ` regardless of quoting, so simply do not
+process placeholders in this context.
+
+Proper support would require special quoting in this situation, but the
+user can already switch to using `$()` which is basically always a
+better alternative.
+---
+ src/utils.c        | 36 +++++++++++++++++++++++++++++++-----
+ tests/test_utils.c |  6 +++++-
+ 2 files changed, 36 insertions(+), 6 deletions(-)
+
+diff --git a/src/utils.c b/src/utils.c
+index ea4e54826d..b109c033ed 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2630,13 +2630,39 @@ gchar *utils_command_replace_placeholders(const gchar *src,
+ 				break;
+ 
+ 			case '`':
++				/* we don't perform anything inside `` because they are too tricky to
++				 * support safely, and have weird semantics: just skip until the next
++				 * unescaped ` is the right thing to do.  A user wanting placeholder
++				 * expansion should use $() instead */
+ 				g_string_append_c(stack, *src);
+-				if (nesting[level].quote != '\'' &&
+-					level < G_N_ELEMENTS(nesting) - 1)
++				if (nesting[level].quote != '\'')
+ 				{
+-					level ++;
+-					nesting[level].quote = 0;
+-					nesting[level].terminator = *src;
++					/* we work on src[1] not to risk moving src past \0 in the
++					 * outer loop */
++					for (; src[1]; src++)
++					{
++						if (src[1] == '`')
++						{
++							g_string_append_c(stack, src[1]);
++							src++;
++							break;
++						}
++						else if (src[1] == '\\' && src[2])
++						{
++							g_string_append_c(stack, src[1]);
++							src++;
++						}
++						else if (src[1] == '%')
++						{
++							if (src[2] == '%')
++								src++;
++							else
++								geany_debug(_("Placeholders are not supported inside \"``\" "
++								              "(in \"%s\", offset %lu, near \"%s\")"),
++								            base, (gulong) (src + 1 - base), src + 1);
++						}
++						g_string_append_c(stack, src[1]);
++					}
+ 				}
+ 				break;
+ 
+diff --git a/tests/test_utils.c b/tests/test_utils.c
+index 100fde8188..3490ef5c3e 100644
+--- a/tests/test_utils.c
++++ b/tests/test_utils.c
+@@ -569,11 +569,15 @@ static void test_utils_command_replace_placeholders(void)
+ 	/* quoting */
+ 	CHECK_CMD_DOC_PL("some '%f' thing", "some '''tricky'\\''file\\name\"''' thing");
+ 	CHECK_CMD_DOC_PL("some \"%f\" thing", "some \"\"'tricky'\\''file\\name\"'\"\" thing");
+-	CHECK_CMD_DOC_PL("some \"`printf '%%s' \"%f\"`\" thing", "some \"`printf '%s' \"\"'tricky'\\''file\\name\"'\"\"`\" thing");
+ 	CHECK_CMD_DOC_PL("some \"$(printf '%%s' \"%f\")\" thing", "some \"$(printf '%s' \"\"'tricky'\\''file\\name\"'\"\")\" thing");
+ 	CHECK_CMD_DOC_PL("some \"$(printf '%%s' \"$(\"%f\")\")\" thing", "some \"$(printf '%s' \"$(\"\"'tricky'\\''file\\name\"'\"\")\")\" thing");
+ 	CHECK_CMD_DOC_PL("echo \"$(echo $((1+1)) %f)\"", "echo \"$(echo $((1+1)) 'tricky'\\''file\\name\"')\"");
+ 	CHECK_CMD_DOC_PL("echo \"$( (cd /; pwd); echo %f)\"", "echo \"$( (cd /; pwd); echo 'tricky'\\''file\\name\"')\"");
++	/* we don't support expansions in `` because quoting is not enough it there's a ` in
++	 * the replacement.  User must use $(), which provides the same feature with a more
++	 * robust syntax */
++	CHECK_CMD_DOC_PL("some \"`printf '%%s' \"%f\"`\" thing \"%f\"", "some \"`printf '%s' \"%f\"`\" thing \"\"'tricky'\\''file\\name\"'\"\"");
++	CHECK_CMD_DOC_PL("some \"`echo \\\"$(echo %f)\\\"`\"", "some \"`echo \\\"$(echo %f)\\\"`\"");
+ 	/* comments */
+ 	CHECK_CMD_DOC_PL("# %n", "# %n");
+ 	CHECK_CMD_DOC_PL("echo # %e", "echo # %e");
+
+From b44f218e7ce8c2948f66c604d2abe08ca3a37bdf Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Sun, 22 Nov 2026 22:24:25 +0100
+Subject: [PATCH 11/14] Small style fixup
+
+---
+ src/utils.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/src/utils.c b/src/utils.c
+index b109c033ed..251ab31a39 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2712,6 +2712,7 @@ gchar *utils_command_replace_placeholders(const gchar *src,
+ 				else
+ 				{
+ 					GString *replacement = g_string_new(NULL);
++
+ 					if (! insert_replacement(replacement, *src, data))
+ 					{
+ 						geany_debug(_("Unknown placeholder \"%%%c\" in \"%s\""), *src, base);
+@@ -2721,9 +2722,11 @@ gchar *utils_command_replace_placeholders(const gchar *src,
+ 					}
+ 					else
+ 					{
++						gchar *quoted;
++
+ 						if (nesting[level].quote) /* close the quote */
+ 							g_string_append_c(stack, nesting[level].quote);
+-						gchar *quoted = g_shell_quote(replacement->str);
++						quoted = g_shell_quote(replacement->str);
+ 						g_string_append(stack, quoted);
+ 						g_free(quoted);
+ 						if (nesting[level].quote) /* re-open quote */
+
+From 79e74e597ffde144931da3c9de81bae40179f79b Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Mon, 23 Nov 2026 02:05:09 +0100
+Subject: [PATCH 12/14] Do not consume unknown command placeholders
+
+We need not consume the character after the % sign if it does not make
+a known placeholder, because if it affects shell syntax if can corrupt
+further quote tracking.
+
+Although this would mean it is an incorrect template in the first
+place, better play it safe and continue quoting as the shell would.
+---
+ src/utils.c        | 6 +++---
+ tests/test_utils.c | 1 +
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/src/utils.c b/src/utils.c
+index 251ab31a39..b3134b0906 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2716,9 +2716,9 @@ gchar *utils_command_replace_placeholders(const gchar *src,
+ 					if (! insert_replacement(replacement, *src, data))
+ 					{
+ 						geany_debug(_("Unknown placeholder \"%%%c\" in \"%s\""), *src, base);
+-						/* unknown placeholder, leave it literally */
+-						g_string_append_c(stack, '%');
+-						g_string_append_c(stack, *src);
++						/* unknown placeholder, leave the % literally, and don't eat the
++						 * specifier in case it participates to quoting or other */
++						g_string_append_c(stack, *--src);
+ 					}
+ 					else
+ 					{
+diff --git a/tests/test_utils.c b/tests/test_utils.c
+index 3490ef5c3e..4bcf675933 100644
+--- a/tests/test_utils.c
++++ b/tests/test_utils.c
+@@ -558,6 +558,7 @@ static void test_utils_command_replace_placeholders(void)
+ 	CHECK_CMD_DOC_PL("some %n thing %%", "some 'foo\nbar' thing %");
+ 	/* Unknown placeholder, left as-is */
+ 	CHECK_CMD_DOC_PL("some %z thing %%", "some %z thing %");
++	CHECK_CMD_DOC_PL("some %' thing %l'", "some %' thing ''42'''");
+ 	/* escaping */
+ 	CHECK_CMD_DOC_PL("some \\'%f thing", "some \\''tricky'\\''file\\name\"' thing");
+ 	CHECK_CMD_DOC_PL("some \\\\'%f' thing", "some \\\\'''tricky'\\''file\\name\"''' thing");
+
+From 12b60072ed3fcd009c133cfadd28d4cb7aa28bba Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Mon, 23 Nov 2026 14:17:52 +0100
+Subject: [PATCH 13/14] doc: Mention command placeholder replacement quoting
+
+---
+ doc/geany.txt | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/doc/geany.txt b/doc/geany.txt
+index 138ae7f2a6..f649c61e05 100644
+--- a/doc/geany.txt
++++ b/doc/geany.txt
+@@ -3361,6 +3361,19 @@ fields is substituted by the items specified below:
+    and even checked into and out of version control without having to re-configure the
+    build menu.
+ 
++.. note::
++    Some care is taken to escape replacement values to neutralize shell control
++    characters in them.  As shell syntax is complex, placeholders should only
++    be used in reasonably simple constructs where the internal escapement logic
++    can determine the right thing to do.  Support includes single and
++    double-quoted strings (``'...'`` and ``"..."``) and sub-shells using the
++    ``$(...)`` syntax.  Most other constructs are not explicitly supported and
++    might yield incorrect quoting, potentially exposing the command to
++    arbitrary injections via crafted substitutions values.
++    Commands requiring complex syntax should use a separate script containing
++    the logic, or use shell temporary variables as intermediates, e.g.
++    ``f_value=%f; something "$f_value"``.
++
+ Build menu keyboard shortcuts
+ `````````````````````````````
+ 
+
+From b602331d11ee5ffd6557baca17d29df9cb130ea3 Mon Sep 17 00:00:00 2001
+From: Colomban Wendling <ban@herbesfolles.org>
+Date: Mon, 23 Nov 2026 14:42:54 +0100
+Subject: [PATCH 14/14] Handle NULL input the same was in all placeholder
+ replacement functions
+
+`utils_command_replace_placeholders()` was returning `NULL` for `NULL`
+input, whereas `utils_replace_placeholders()` return the empty string,
+and has done so since the dawn of times.  Align the former to return an
+empty string as well in this special case.
+---
+ src/utils.c        | 2 +-
+ tests/test_utils.c | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/utils.c b/src/utils.c
+index b3134b0906..ff08173b53 100644
+--- a/src/utils.c
++++ b/src/utils.c
+@@ -2596,7 +2596,7 @@ gchar *utils_command_replace_placeholders(const gchar *src,
+ 	const gchar *const base = src;
+ 
+ 	if (src == NULL)
+-		return NULL;
++		return g_strdup("");
+ 
+ 	stack = g_string_new(NULL);
+ 	for (; *src; src++)
+diff --git a/tests/test_utils.c b/tests/test_utils.c
+index 4bcf675933..68ad184c55 100644
+--- a/tests/test_utils.c
++++ b/tests/test_utils.c
+@@ -538,6 +538,7 @@ static void test_utils_command_replace_placeholders(void)
+ 		g_free(r);															\
+ 	} G_STMT_END
+ 
++	CHECK_CMD_DOC_PL(NULL, "");
+ 	CHECK_CMD_DOC_PL("some thing", "some thing");
+ 	CHECK_CMD_DOC_PL("some %% thing", "some % thing");
+ 	/* a trailing % is kept */

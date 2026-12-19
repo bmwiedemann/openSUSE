@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Dec 18 10:00:10 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- CVE-2026-132756: Geany through 2.1.0 contains an OS command injection
+  vulnerability that allows attackers to run shell commands by embedding
+  metacharacters in filenames substituted into build and execute commands.
+  Attackers can craft a file named with backticks or $(...) that executes via
+  /bin/sh when a user runs Compile, Build or Execute, gaining code execution as
+  the user.
+  * Add 4695.patch: backport fix from upstream.
+
+-------------------------------------------------------------------
 Sun Sep 20 14:10:11 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Migrate to _service managed package. This results in us now using
@@ -91,7 +102,7 @@ Fri Oct 20 05:48:50 UTC 2023 - Paolo Stivanin <info@paolostivanin.com>
   * Sync many parsers from the Universal Ctags project, this leads to
     updated symbol parsers (PR#2990, PR#2991, PR#3032).
   * Improved support for the ctags file format, which is now the recommended
-    format for tags files (PR#3049).  
+    format for tags files (PR#3049).
   * Enable local variables and improve autocompletion for C/C++ and
     some other languages (PR#3185, PR#3275).
 - Drop upstreamed geany-inttool.patch.
@@ -650,7 +661,7 @@ Sun Jul 26 21:48:45 UTC 2015 - trcs@gmx.com
     - Cleaner and safer TagManager API.
     - Entry point prototypes are now checked by the compiler.
     - Add pseudo-unique document IDs through GeanyDocument::id and
-      document_find_by_id(). This is a safer API for keeping a 
+      document_find_by_id(). This is a safer API for keeping a
       reference to a document for a long time (PR#256).
     - Add convenient and portable spawning API: spawn_sync(),
       spawn_async(), spawn_with_callbacks(), spawn_kill_process(),
