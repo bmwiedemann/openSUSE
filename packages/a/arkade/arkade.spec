@@ -17,7 +17,7 @@
 
 
 Name:           arkade
-Version:        0.12.1
+Version:        0.12.3
 Release:        0
 Summary:        Open Source Kubernetes Marketplace
 License:        Apache-2.0

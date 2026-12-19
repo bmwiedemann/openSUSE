@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sat Dec 19 18:24:32 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.12.3:
+  * Replace system binaries atomically during upgrades
+
+-------------------------------------------------------------------
+Sat Dec 19 07:31:55 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.12.2:
+  * Pin nova to v3.12.5
+
+-------------------------------------------------------------------
 Sun Nov 15 09:59:42 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.12.1:
