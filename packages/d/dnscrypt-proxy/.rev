@@ -404,4 +404,12 @@ version 2.1.6</comment>
     <comment>Update to version 2.1.21</comment>
     <requestid>1400611</requestid>
   </revision>
+  <revision rev="31" vrev="1">
+    <srcmd5>2cbf6963e978cf85c695606202ebc1f0</srcmd5>
+    <version>2.1.22</version>
+    <time>1797715680</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 2.1.22</comment>
+    <requestid>1407353</requestid>
+  </revision>
 </revisionlist>
