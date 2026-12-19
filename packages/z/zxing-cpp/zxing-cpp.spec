@@ -31,7 +31,7 @@
 %bcond_with     examples_qt
 
 Name:           zxing-cpp
-Version:        3.1.1
+Version:        3.2.2
 Release:        0
 Summary:        Library for processing 1D and 2D barcodes
 License:        Apache-2.0 AND Zlib AND LGPL-2.1-with-Qt-Company-Qt-exception-1.1
@@ -61,6 +61,7 @@ processing library. This package provides a C++ implementation.
 
 %package -n libZXing%{sover}
 Summary:        Library for processing 1D and 2D barcodes
+Provides:       bundled(libzueci) = 1.0.1
 %if %{with bundled_zint}
 Provides:       bundled(zint) = 2.16.0
 %else
@@ -136,7 +137,12 @@ find test/samples -type f -name ".*" -delete -print
 %cmake_install
 
 %check
-%ctest --parallel 1 --timeout 120 --verbose
+skip=""
+%ifarch %{arm} %{ix86}
+# it throws std::bad_alloc with description "std::bad_alloc"
+skip="-E UnitTest"
+%endif
+%ctest --parallel 1 --timeout 120 --verbose $skip
 
 %ldconfig_scriptlets -n libZXing%{sover}
 

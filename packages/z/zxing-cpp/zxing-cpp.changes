@@ -1,4 +1,93 @@
 -------------------------------------------------------------------
+Sat Dec 12 07:35:36 UTC 2026 - munix9@googlemail.com
+
+- Update to 3.2.2
+  * PDF417: fix a Reed-Solomon decoding regression
+  * QRCode: improve ring detection and support for irregular symbols
+  * Kotlin/Native: fix double-free and incorrect string size handling
+    for non-ASCII text
+  * iOS: fix the manual Unicode configuration and CocoaPods build
+  * Core: protect right guard detection from out-of-bounds reads
+
+- Update to 3.2.1
+  * Restore the 3.1.1 ToSVG() ABI (breakage of old writer ABI)
+  * MicroQRCode: fix regression with symbols that have a white
+    bottom-right corner
+  * Fix SVG output inversion in old writer API
+  * Fix Python package building and publishing from source distributions
+  * General: prevent several assertions and undefined behaviors
+    (mostly thanks to VaultLens)
+  * QRCode: improve symbol detection and decoder spec validation
+  * PDF417: improve decoding and rotation position handling
+  * MicroPDF417: improve pure-symbol detection and row direction tracking
+  * DataMatrix and Code128: add decoder validation and test coverage
+  * DataBar Expanded and EAN AddOn: fix GTIN validation and remove
+    invalid extra metadata
+  * SVG and PBM: fix dimension output, empty matrix handling, and
+    Windows binary output
+  * Rust: fix a memory leak in BarcodeFormats handling
+  * C API: improve argument limits and move-semantics safety
+  * improve 90-degree rotation performance (up to 5% speedup in general
+    use cases)
+  * PDFDetector: find every PDF417 symbol when several are in one image
+
+- Update to 3.2.0
+  * ReaderOptions: move tryDenoise feature out of experimental and
+    add API to wrappers
+  * Barcode: deprecate orientation() in favor of new rotation()
+  * Remove dependency of the core library on Threads (better embedded
+    systems support)
+  * improved MicroQRCode and QRCode detection (finding bottom-right
+    corner if useful)
+  * much improved rmQRCode detection via new LocalGrid implementation
+  * HybridBinarizer: speed up 2D image thresholding (1%-50%)
+  * libzueci: add cmake option ZXING_ENABLE_UNICODE (optionally remove
+    Unicode support to save 100kB binary size)
+  * cmake: add ZXING_DOXYGEN option to explicitly request documentation
+  * cmake: only build C-API test binary when ZXING_EXAMPLES is enabled
+  * dotnet: add native win32 dll
+  * dotnet: add direct image-buffer Read overloads (fix missing managed
+    memory pinning)
+  * python: publish wheels for Python 3.15 (and drop 3.10 and 3.13
+    free-threaded)
+  * Reduce the Android binary size by 43% (1,747 KB → 988 KB) y
+    @tim4724 in #1151
+  * Android: expose Barcode::extra() metadata as a Map on Result by
+    @bscanlon-kr in #1147
+  * iOS: expose Barcode::extra() metadata as a dictionary on ZXIResult
+    by @bscanlon-kr in #1148
+  * ios: fix use after free in the formats getter by @alexmanzer
+    in #1141
+  * ios: add MicroPDF417 to ZXIFormat by @alexmanzer in #1143
+  * ios: map reported format variants by @alexmanzer in #1145
+  * android: don't link the C++ demangler into the wrapper by
+    @tim4724 in #1152
+  * Build docs only for a top-level build by @Restia-Ashbell in #1158
+  * fix build with LLVM 23 by @DoDoENT in #1160
+  * c++: fix compiler warnings by @Restia-Ashbell in #1163
+  * fix(typo): should be 5 + 7 == 12 by @dynamsoft-h in #1176
+  * fix 11 bugs/inconsistencies reported by @Drakattila07 from
+    https://vaultlens.ch/ (#1184 #1185 #1188)
+  * fix minor bugs in MergeStructuredAppend
+  * ReadBarcodes() in isPure mode now returns empty list (instead
+    of invalid single Barcode)
+  * Rust: set MSRV to 1.85 and clean up dependencies
+  * fix UB in MicroPDF417 reader and implement MACRO_05/06 code word
+  * black box test reimplemented (better debugging and development
+    support)
+  * Aztec: implement UEC calculation for Aztec Runes
+  * ZXingReader: make -pngout deal with -rotate better
+  * use caching on CI to speed up compilation
+  * Code128: ignore checksum function code effects
+  * CreateBarcode: add extraEscapeMode option
+  * WriteBarcodeToUtf8: better support rotation, inversion and
+    quiet zones
+  * Fixed 2 externally reported security vulnerabilities
+  * Many more small fixes and improvements
+
+- Adjust fix-install-examples.patch
+
+-------------------------------------------------------------------
 Wed Jul 29 08:30:44 UTC 2026 - munix9@googlemail.com
 
 - Update to 3.1.1

@@ -1,6 +1,6 @@
 --- a/example/CMakeLists.txt
 +++ b/example/CMakeLists.txt
-@@ -29,6 +29,7 @@ if (ZXING_READERS)
+@@ -49,6 +49,7 @@ if (ZXING_READERS)
          add_executable (ZXingOpenCV ZXingOpenCV.cpp)
          target_include_directories (ZXingOpenCV PRIVATE ${OpenCV_INCLUDE_DIRS})
          target_link_libraries (ZXingOpenCV ZXing::ZXing ${OpenCV_LIBS})
