@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:45:37 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.11.0:
+  * 0.10.0 and 0.10.1: guest-org switching in place, fuller
+    calendar, chat/message-list navigation, oldest-first channel
+    posts, Flathub sign-in browser, quote-reply editing keeps its
+    quote, personal-account images reach recipients
+  * 0.11.0: Firefox sign-in no longer daily, passkey window opens,
+    spell check in the compose box, full emoji reaction picker,
+    calendar meeting forwarding, several new UI languages
+  * Token and update handling: crafted messages cannot reach
+    tokens, agent prompts or links; calendar tokens in the
+    keyring, unsigned updates refused, another user's debugging
+    port never driven; MCP token not readable by other users,
+    bot cards cannot receive your Teams token, anonymous
+    body-token requests refused
+  * Chat-only build unchanged: calling stack remains excised
+    (rebased stub, incl. no-op VA-API probe):
+    rusty-teams-0.9.0-calling-excision.patch
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+
+-------------------------------------------------------------------
 Mon Dec 14 08:25:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package version 0.9.0

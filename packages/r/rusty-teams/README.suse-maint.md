@@ -1,7 +1,7 @@
 # rusty-teams — openSUSE packaging notes
 
-Source0 is a **repacked** upstream v0.9.0
-(25e5d9f5a0a94a611f2700abd77c55b4d7dbe062,
+Source0 is a **repacked** upstream v0.11.0
+(7e1ad6c0841b88401548415456709b45fc1c8ac4,
 github.com/danieldaeschle/rusty-teams@master, MIT).
 
 ## What was removed from the tarball
@@ -10,13 +10,15 @@ The upstream calling stack cannot be built in OBS:
 `vendor/webrtc-sys/build.rs` downloads a prebuilt libwebrtc
 (`download_webrtc()`, LK_CUSTOM_WEBRTC zip) at build time, and
 there is no system libwebrtc to link against. The repack therefore
-removes, relative to the upstream v0.9.0 tree:
+removes, relative to the upstream v0.11.0 tree:
 
 - `crates/calling/` — the real calling implementation, including
   `assets/modnet_webcam_portrait_matting.onnx` and
   `assets/selfie_segmentation_landscape.onnx`;
-- `vendor/webrtc-sys/`, `vendor/libwebrtc/`, `vendor/nokhwa/`,
-  `vendor/nokhwa-bindings-macos/`;
+- `vendor/webrtc-sys/`, `vendor/webrtc-sys-build/`,
+  `vendor/libwebrtc/`, `vendor/nokhwa/`,
+  `vendor/nokhwa-bindings-linux/`, `vendor/nokhwa-bindings-macos/`,
+  `vendor/nokhwa-bindings-windows/`;
 - `vendor/deep_filter/` — including
   `models/DeepFilterNet3_onnx.tar.gz`;
 - `spikes/` (workspace-excluded prototypes), `tools/` (the
@@ -27,21 +29,22 @@ vendored crates are dropped from the root `Cargo.toml`; the x86_64
 clang/mold linker stanza is removed from `.cargo/config.toml`
 (the distro default linker is used); and `Cargo.lock` is pruned to
 the chat closure — packages reachable without the calling stack
-were removed, no retained crate changed version (67 packages
+were removed, no retained crate changed version (99 packages
 removed, including libwebrtc, webrtc-sys, nokhwa, ort, tract-onnx
-via ndarray consumers and deep_filter).
+via ndarray consumers, deep_filter and realfft).
 
 ## What the patch does
 
-`rusty-teams-0.9.0-calling-excision.patch` (Patch0) applies on top
-of the repack and:
+`rusty-teams-0.9.0-calling-excision.patch` (Patch0, filename kept
+from the 0.9.0 packaging) applies on top of the repack and:
 
 - adds a stub `crates/calling` crate: the pure data types and
   channel contracts the rest of the workspace uses are kept
   (signaling, roster, control channel, meeting parsing), while
   every media entry point is a no-op — device/camera enumeration
   returns empty lists, capture fails, background blur is a no-op,
-  and the call engine ends every outgoing call immediately with a
+  the Linux VA-API probe entry points report failure/no-op, and
+  the call engine ends every outgoing call immediately with a
   "Calling is not available in this chat-only build" notice;
 - unbundles rusqlite (`features = ["bundled"]` dropped in the root
   `Cargo.toml`) so the system sqlite3 is used
@@ -55,8 +58,8 @@ No application code (`crates/app`, `crates/app-state`,
 `vendor.tar.zst` was generated with the `cargo_vendor` service
 (`update=false`, `filter=true`) against the patched tree — apply
 Patch0 to the extracted sources before re-vendoring; the service
-does not apply patches itself. The five remaining
+does not apply patches itself. The six remaining
 `[patch.crates-io]` path forks (gpui-base, gpui-component,
-gpui-pre, gpui-pre-wgpu, gpui-pre-linux) stay in `Source0`
-under `vendor/`; `cargo vendor` does not copy path-patched crates,
-and the build resolves them from there.
+gpui-pre, gpui-pre-wgpu, gpui-pre-linux, xim-ctext) stay in
+`Source0` under `vendor/`; `cargo vendor` does not copy path-patched
+crates, and the build resolves them from there.

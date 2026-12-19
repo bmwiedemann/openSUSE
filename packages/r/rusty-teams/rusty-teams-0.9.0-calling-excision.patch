@@ -1,5 +1,5 @@
 diff --git a/Cargo.toml b/Cargo.toml
-index 52abb6b..874cc57 100644
+index c8d24e1..b229d37 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -17,7 +17,7 @@ directories = "6"
@@ -90,10 +90,10 @@ index 0000000..804cb19
 +return {status: response.status};
 diff --git a/crates/calling/src/audio.rs b/crates/calling/src/audio.rs
 new file mode 100644
-index 0000000..a937006
+index 0000000..896661c
 --- /dev/null
 +++ b/crates/calling/src/audio.rs
-@@ -0,0 +1,172 @@
+@@ -0,0 +1,177 @@
 +use std::f32::consts::TAU;
 +use std::io::Write;
 +use std::path::Path;
@@ -135,46 +135,10 @@ index 0000000..a937006
 +
 +impl ClipGenerator {
 +    pub fn from_wav(bytes: &[u8]) -> Option<Self> {
-+        let mut format = None;
-+        let mut offset = 12;
-+        if bytes.get(0..4)? != b"RIFF" || bytes.get(8..12)? != b"WAVE" {
-+            return None;
-+        }
-+        while offset + 8 <= bytes.len() {
-+            let chunk_id = &bytes[offset..offset + 4];
-+            let chunk_size =
-+                u32::from_le_bytes(bytes[offset + 4..offset + 8].try_into().ok()?) as usize;
-+            let body = bytes.get(offset + 8..(offset + 8 + chunk_size).min(bytes.len()))?;
-+            match chunk_id {
-+                b"fmt " => format = Some(body.get(0..16)?.to_vec()),
-+                b"data" => {
-+                    let format = format?;
-+                    let channels = u16::from_le_bytes([format[2], format[3]]);
-+                    let rate = u32::from_le_bytes(format[4..8].try_into().ok()?);
-+                    let bits = u16::from_le_bytes([format[14], format[15]]);
-+                    if u16::from_le_bytes([format[0], format[1]]) != 1
-+                        || channels != 1
-+                        || rate != SAMPLE_RATE
-+                        || bits != 16
-+                    {
-+                        return None;
-+                    }
-+                    let samples: Vec<i16> = body
-+                        .as_chunks::<2>()
-+                        .0
-+                        .iter()
-+                        .map(|pair| i16::from_le_bytes(*pair))
-+                        .collect();
-+                    return (!samples.is_empty()).then_some(ClipGenerator {
-+                        samples,
-+                        position: 0,
-+                    });
-+                }
-+                _ => {}
-+            }
-+            offset += 8 + chunk_size + chunk_size % 2;
-+        }
-+        None
++        read_wav(bytes).map(|samples| ClipGenerator {
++            samples,
++            position: 0,
++        })
 +    }
 +
 +    pub fn next_frame(&mut self) -> Vec<i16> {
@@ -186,6 +150,47 @@ index 0000000..a937006
 +            })
 +            .collect()
 +    }
++}
++
++/// Samples of a 48 kHz mono 16-bit PCM WAV; `None` for any other format or an empty file.
++pub fn read_wav(bytes: &[u8]) -> Option<Vec<i16>> {
++    let mut format = None;
++    let mut offset = 12;
++    if bytes.get(0..4)? != b"RIFF" || bytes.get(8..12)? != b"WAVE" {
++        return None;
++    }
++    while offset + 8 <= bytes.len() {
++        let chunk_id = &bytes[offset..offset + 4];
++        let chunk_size =
++            u32::from_le_bytes(bytes[offset + 4..offset + 8].try_into().ok()?) as usize;
++        let body = bytes.get(offset + 8..(offset + 8 + chunk_size).min(bytes.len()))?;
++        match chunk_id {
++            b"fmt " => format = Some(body.get(0..16)?.to_vec()),
++            b"data" => {
++                let format = format?;
++                let channels = u16::from_le_bytes([format[2], format[3]]);
++                let rate = u32::from_le_bytes(format[4..8].try_into().ok()?);
++                let bits = u16::from_le_bytes([format[14], format[15]]);
++                if u16::from_le_bytes([format[0], format[1]]) != 1
++                    || channels != 1
++                    || rate != SAMPLE_RATE
++                    || bits != 16
++                {
++                    return None;
++                }
++                let samples: Vec<i16> = body
++                    .as_chunks::<2>()
++                    .0
++                    .iter()
++                    .map(|pair| i16::from_le_bytes(*pair))
++                    .collect();
++                return (!samples.is_empty()).then_some(samples);
++            }
++            _ => {}
++        }
++        offset += 8 + chunk_size + chunk_size % 2;
++    }
++    None
 +}
 +
 +pub fn rms(samples: &[i16]) -> f32 {
@@ -494,10 +499,10 @@ index 0000000..e2dbbea
 +unsafe impl Sync for StayAwake {}
 diff --git a/crates/calling/src/background.rs b/crates/calling/src/background.rs
 new file mode 100644
-index 0000000..a0d3258
+index 0000000..89db0d8
 --- /dev/null
 +++ b/crates/calling/src/background.rs
-@@ -0,0 +1,406 @@
+@@ -0,0 +1,408 @@
 +use std::path::{Path, PathBuf};
 +
 +use base64::Engine as _;
@@ -520,6 +525,8 @@ index 0000000..a0d3258
 +#[derive(Debug, Clone, PartialEq, Eq)]
 +pub enum BackgroundChoice {
 +    None,
++    /// The camera must stay covered until the requested background is ready.
++    Pending,
 +    Blur,
 +    Image(PathBuf),
 +}
@@ -1003,10 +1010,10 @@ index 0000000..57864a0
 +}
 diff --git a/crates/calling/src/blur.rs b/crates/calling/src/blur.rs
 new file mode 100644
-index 0000000..141b8f2
+index 0000000..6df7f5b
 --- /dev/null
 +++ b/crates/calling/src/blur.rs
-@@ -0,0 +1,67 @@
+@@ -0,0 +1,72 @@
 +//! Stub background-blur settings: the ONNX segmentation models are excised,
 +//! so `compose` is a no-op and the settings only round-trip values.
 +
@@ -1037,6 +1044,11 @@ index 0000000..141b8f2
 +
 +    pub fn set_enabled(&self, enabled: bool) {
 +        self.enabled.store(enabled, Ordering::Relaxed);
++    }
++
++    pub fn wait_for_background(&self) {
++        // No segmentation/background artwork is applied in the chat-only
++        // build, so there is never a background to wait for.
 +    }
 +
 +    pub fn enabled(&self) -> bool {
@@ -1076,10 +1088,10 @@ index 0000000..141b8f2
 +pub fn compose(_rgba: &mut [u8], _width: usize, _height: usize, _mask: &Mask) {}
 diff --git a/crates/calling/src/breakout.rs b/crates/calling/src/breakout.rs
 new file mode 100644
-index 0000000..8c8a712
+index 0000000..e7875d3
 --- /dev/null
 +++ b/crates/calling/src/breakout.rs
-@@ -0,0 +1,321 @@
+@@ -0,0 +1,323 @@
 +use serde_json::Value;
 +
 +use crate::signaling::MeetingTarget;
@@ -1155,6 +1167,7 @@ index 0000000..8c8a712
 +    let context = context_of(after)?;
 +    Some(MeetingTarget {
 +        thread_id,
++        message_id: None,
 +        tenant_id: context["Tid"].as_str()?.to_owned(),
 +        organizer_id: context["Oid"].as_str()?.to_owned(),
 +        meeting_data: None,
@@ -1171,6 +1184,7 @@ index 0000000..8c8a712
 +    let thread_id = thread.replacen('_', ":", 1);
 +    thread_id.starts_with("19:").then(|| MeetingTarget {
 +        thread_id,
++        message_id: None,
 +        tenant_id: tenant_id.to_owned(),
 +        organizer_id: organizer_id.to_owned(),
 +        meeting_data: None,
@@ -2074,10 +2088,12 @@ index 0000000..7979161
 +}
 diff --git a/crates/calling/src/captions.rs b/crates/calling/src/captions.rs
 new file mode 100644
-index 0000000..6aaefc4
+index 0000000..c41b1a9
 --- /dev/null
 +++ b/crates/calling/src/captions.rs
-@@ -0,0 +1,481 @@
+@@ -0,0 +1,517 @@
++use std::collections::HashSet;
++
 +use serde_json::{Value, json};
 +
 +use crate::roster::CaptionBot;
@@ -2095,7 +2111,7 @@ index 0000000..6aaefc4
 +const RECOGNITION_RESULTS: &str = "recognitionResults";
 +const TEXT_TRACKS: &str = "textTracks";
 +
-+#[derive(Debug, Clone, PartialEq, Eq)]
++#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 +pub struct CaptionEntry {
 +    pub id: String,
 +    pub user_id: String,
@@ -2116,11 +2132,15 @@ index 0000000..6aaefc4
 +    let Ok(message) = serde_json::from_slice::<Value>(payload) else {
 +        return Vec::new();
 +    };
++    let mut seen = HashSet::new();
 +    [RECOGNITION_RESULTS, TEXT_TRACKS]
 +        .into_iter()
 +        .filter_map(|key| message[key].as_array())
 +        .flatten()
 +        .filter_map(entry_from)
++        // A speaker ID is only a fallback. Repeated words without an utterance
++        // ID could be separate captions.
++        .filter(|entry| entry.id == entry.user_id || seen.insert(entry.clone()))
 +        .collect()
 +}
 +
@@ -2385,6 +2405,36 @@ index 0000000..6aaefc4
 +        assert_eq!(entries[1].id, "u3");
 +        assert!(entries[1].is_final);
 +        assert_eq!(entries[1].display_name, "");
++    }
++
++    #[test]
++    fn repeated_caption_entries_in_one_message_are_emitted_once() {
++        let first = json!({"utteranceId": "first", "text": "Hello", "userId": "test-speaker"});
++        let final_result = json!({"utteranceId": "first", "text": "Hello there", "userId": "test-speaker", "isFinal": true});
++        let second = json!({"utteranceId": "second", "text": "Hello", "userId": "test-speaker"});
++        let message = json!({
++            "recognitionResults": [first, second],
++            "textTracks": [first, final_result],
++        });
++        let entries = parse_caption_message(message.to_string().as_bytes());
++        assert_eq!(
++            entries
++                .iter()
++                .map(|entry| entry.id.as_str())
++                .collect::<Vec<_>>(),
++            ["first", "second", "first"]
++        );
++        assert!(entries[2].is_final);
++    }
++
++    #[test]
++    fn repeated_words_without_an_utterance_id_are_preserved() {
++        let words = json!({"text": "Yes", "userId": "test-speaker"});
++        let message = json!({"recognitionResults": [words], "textTracks": [words]});
++        assert_eq!(
++            parse_caption_message(message.to_string().as_bytes()).len(),
++            2
++        );
 +    }
 +
 +    #[test]
@@ -2821,10 +2871,10 @@ index 0000000..bbc1778
 +}
 diff --git a/crates/calling/src/control.rs b/crates/calling/src/control.rs
 new file mode 100644
-index 0000000..59573b9
+index 0000000..bbe24a2
 --- /dev/null
 +++ b/crates/calling/src/control.rs
-@@ -0,0 +1,323 @@
+@@ -0,0 +1,547 @@
 +use std::future::Future;
 +use std::sync::Arc;
 +
@@ -2959,6 +3009,17 @@ index 0000000..59573b9
 +    Ringing,
 +}
 +
++/// Whether the others can hear the microphone of a user who is not muted.
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
++pub enum MicStatus {
++    #[default]
++    Ready,
++    Starting,
++    Failed,
++    /// Computer sound is shared without a microphone. Another device helps, an unmute does not.
++    FailedWhileSharing,
++}
++
 +#[derive(Debug, Clone, PartialEq)]
 +pub enum CallUpdate {
 +    State(CallState),
@@ -2973,6 +3034,7 @@ index 0000000..59573b9
 +        output: DeviceChoice,
 +    },
 +    ListenOnly(bool),
++    Microphone(MicStatus),
 +    Stats {
 +        inbound_packets: u64,
 +        outbound_packets: u64,
@@ -3047,7 +3109,10 @@ index 0000000..59573b9
 +    commands: UnboundedReceiver<CallCommand>,
 +    command_sender: UnboundedSender<CallCommand>,
 +    updates: UnboundedSender<CallUpdate>,
++    /// Commands the call loop put off itself. They run first.
 +    deferred: Vec<CallCommand>,
++    /// Commands already taken out of the channel, in the order they came.
++    seen: Vec<CallCommand>,
 +    pub video: Arc<VideoHub>,
 +}
 +
@@ -3066,6 +3131,7 @@ index 0000000..59573b9
 +            command_sender,
 +            updates: update_sender,
 +            deferred: Vec::new(),
++            seen: Vec::new(),
 +            video,
 +        },
 +    )
@@ -3088,9 +3154,72 @@ index 0000000..59573b9
 +        self.deferred.push(command);
 +    }
 +
++    /// Looks at the commands still in the channel without losing their order.
++    fn take_waiting(&mut self) {
++        while let Ok(command) = self.commands.try_recv() {
++            self.seen.push(command);
++        }
++    }
++
++    /// Capture can start before the command loop. Apply only the latest background
++    /// now, keeping the other setup commands in their original order.
++    pub(crate) fn take_background(&mut self) -> Result<Option<BackgroundChoice>> {
++        self.take_waiting();
++        // `silence_waits` and `until_hangup` may already have taken a hangup out of the channel.
++        if self.seen.contains(&CallCommand::Hangup) {
++            return Err(Error::Cancelled);
++        }
++        let mut choice = None;
++        let mut take = |command: &CallCommand| match command {
++            CallCommand::SetBackground(background) => {
++                choice = Some(background.clone());
++                false
++            }
++            _ => true,
++        };
++        // Same order as `recv`: the deferred commands run first, then the ones already seen.
++        self.deferred.retain(&mut take);
++        self.seen.retain(&mut take);
++        Ok(choice)
++    }
++
++    /// Whether the commands that wait for the call loop unmute a call that starts muted.
++    pub fn unmute_waits(&mut self) -> bool {
++        self.take_waiting();
++        let mut muted = true;
++        for command in self.deferred.iter().chain(&self.seen) {
++            match command {
++                CallCommand::Mute(mute) => muted = mute.target(muted),
++                CallCommand::DisableAudio => return false,
++                _ => {}
++            }
++        }
++        !muted
++    }
++
++    /// Whether a command that still waits for the call loop silences the microphone. `muted` is
++    /// the state before those commands.
++    pub fn silence_waits(&mut self, mut muted: bool) -> bool {
++        self.take_waiting();
++        for command in self.deferred.iter().chain(&self.seen) {
++            match command {
++                CallCommand::Mute(mute) => muted = mute.target(muted),
++                CallCommand::DisableAudio
++                | CallCommand::Hold(true)
++                | CallCommand::Hangup
++                | CallCommand::EndMeeting => return true,
++                _ => {}
++            }
++        }
++        muted
++    }
++
 +    pub fn try_recv_command(&mut self) -> Option<CallCommand> {
 +        if !self.deferred.is_empty() {
 +            return Some(self.deferred.remove(0));
++        }
++        if !self.seen.is_empty() {
++            return Some(self.seen.remove(0));
 +        }
 +        self.commands.try_recv().ok()
 +    }
@@ -3099,19 +3228,33 @@ index 0000000..59573b9
 +        if !self.deferred.is_empty() {
 +            return Some(self.deferred.remove(0));
 +        }
++        if !self.seen.is_empty() {
++            return Some(self.seen.remove(0));
++        }
 +        self.commands.recv().await
 +    }
 +
 +    /// Runs a setup step; a hangup while it is pending cancels it, other commands wait for the call loop.
 +    pub async fn until_hangup<T>(&mut self, step: impl Future<Output = T>) -> Result<T> {
 +        let CallControl {
-+            commands, deferred, ..
++            commands,
++            deferred,
++            seen,
++            ..
 +        } = self;
++        // `silence_waits` may already have taken it out of the channel.
++        if deferred
++            .iter()
++            .chain(seen.iter())
++            .any(|command| matches!(command, CallCommand::Hangup))
++        {
++            return Err(Error::Cancelled);
++        }
 +        let hangup = async {
 +            loop {
 +                match commands.recv().await {
 +                    Some(CallCommand::Hangup) | None => return,
-+                    Some(other) => deferred.push(other),
++                    Some(other) => seen.push(other),
 +                }
 +            }
 +        };
@@ -3125,6 +3268,137 @@ index 0000000..59573b9
 +#[cfg(test)]
 +mod tests {
 +    use super::*;
++
++    #[test]
++    fn setup_takes_the_latest_background_without_reordering_other_commands() {
++        let (handle, mut control) = call_channel();
++        assert_eq!(control.take_background().unwrap(), None);
++        control.defer(CallCommand::Mute(MuteCommand::Mute));
++        control.defer(CallCommand::SetBackground(BackgroundChoice::None));
++        handle.commands.send(CallCommand::SetCamera(true)).unwrap();
++        handle
++            .commands
++            .send(CallCommand::SetBackground(BackgroundChoice::Blur))
++            .unwrap();
++        assert_eq!(
++            control.take_background().unwrap(),
++            Some(BackgroundChoice::Blur)
++        );
++        assert_eq!(
++            control.try_recv_command(),
++            Some(CallCommand::Mute(MuteCommand::Mute))
++        );
++        assert_eq!(
++            control.try_recv_command(),
++            Some(CallCommand::SetCamera(true))
++        );
++        assert_eq!(control.try_recv_command(), None);
++    }
++
++    #[test]
++    fn accepting_video_picks_up_changes_since_preview_but_never_resets_the_choice() {
++        let (handle, mut control) = call_channel();
++        control.defer(CallCommand::SetBackground(BackgroundChoice::None));
++        assert_eq!(
++            control.take_background().unwrap(),
++            Some(BackgroundChoice::None)
++        );
++        assert_eq!(control.take_background().unwrap(), None);
++
++        control.defer(CallCommand::SetBackground(BackgroundChoice::Blur));
++        handle
++            .commands
++            .send(CallCommand::SetBackground(BackgroundChoice::Pending))
++            .unwrap();
++        assert_eq!(
++            control.take_background().unwrap(),
++            Some(BackgroundChoice::Pending)
++        );
++        assert_eq!(control.take_background().unwrap(), None);
++        handle.commands.send(CallCommand::Hangup).unwrap();
++        assert!(matches!(control.take_background(), Err(Error::Cancelled)));
++    }
++
++    #[test]
++    fn a_background_or_hangup_already_seen_still_counts_and_keeps_its_order() {
++        let (handle, mut control) = call_channel();
++        handle.commands.send(CallCommand::SetCamera(true)).unwrap();
++        handle
++            .commands
++            .send(CallCommand::SetBackground(BackgroundChoice::Blur))
++            .unwrap();
++        assert!(!control.silence_waits(false));
++        handle
++            .commands
++            .send(CallCommand::Mute(MuteCommand::Mute))
++            .unwrap();
++        assert_eq!(
++            control.take_background().unwrap(),
++            Some(BackgroundChoice::Blur)
++        );
++        assert_eq!(
++            control.try_recv_command(),
++            Some(CallCommand::SetCamera(true))
++        );
++        assert_eq!(
++            control.try_recv_command(),
++            Some(CallCommand::Mute(MuteCommand::Mute))
++        );
++        handle.commands.send(CallCommand::Hangup).unwrap();
++        assert!(control.silence_waits(false));
++        assert!(matches!(control.take_background(), Err(Error::Cancelled)));
++    }
++
++    #[test]
++    fn an_unmute_before_the_call_loop_is_seen_but_not_after_audio_was_switched_off() {
++        let unmute = || CallCommand::Mute(crate::mute::MuteCommand::Unmute);
++        let (handle, mut control) = call_channel();
++        assert!(!control.unmute_waits());
++        // The join dialog sends it right after the call starts, so it can still be in the channel.
++        let _ = handle.commands.send(unmute());
++        assert!(control.unmute_waits());
++        assert_eq!(control.try_recv_command(), Some(unmute()));
++        control.defer(unmute());
++        assert!(control.unmute_waits());
++        let _ = handle
++            .commands
++            .send(CallCommand::Mute(crate::mute::MuteCommand::Mute));
++        assert!(!control.unmute_waits(), "muted again before the call loop");
++        let _ = handle.commands.send(unmute());
++        assert!(control.unmute_waits());
++        control.defer(CallCommand::DisableAudio);
++        assert!(!control.unmute_waits());
++    }
++
++    #[tokio::test]
++    async fn a_waiting_mute_hold_or_hangup_silences_before_the_call_loop_sees_it() {
++        use crate::mute::MuteCommand;
++        let (handle, mut control) = call_channel();
++        assert!(!control.silence_waits(false));
++        assert!(control.silence_waits(true));
++        let _ = handle.commands.send(CallCommand::Mute(MuteCommand::Mute));
++        assert!(control.silence_waits(false));
++        let _ = handle.commands.send(CallCommand::Mute(MuteCommand::Unmute));
++        assert!(!control.silence_waits(false));
++        let _ = handle.commands.send(CallCommand::Hold(true));
++        assert!(control.silence_waits(false));
++        // What the call loop puts off itself still runs before the commands that were looked at.
++        control.defer(CallCommand::SetCamera(true));
++        assert!(matches!(
++            control.try_recv_command(),
++            Some(CallCommand::SetCamera(true))
++        ));
++        assert!(matches!(
++            control.try_recv_command(),
++            Some(CallCommand::Mute(MuteCommand::Mute))
++        ));
++        let (handle, mut control) = call_channel();
++        let _ = handle.commands.send(CallCommand::Hangup);
++        assert!(control.silence_waits(false));
++        // Looking at the hangup must not hide it from a step that a hangup cancels.
++        let step = control.until_hangup(std::future::pending::<()>()).await;
++        assert!(matches!(step, Err(Error::Cancelled)));
++    }
 +
 +    #[tokio::test]
 +    async fn hangup_cancels_a_pending_step_and_keeps_other_commands() {
@@ -3315,10 +3589,10 @@ index 0000000..34d0e04
 +}
 diff --git a/crates/calling/src/devices.rs b/crates/calling/src/devices.rs
 new file mode 100644
-index 0000000..e78cb20
+index 0000000..86d5c54
 --- /dev/null
 +++ b/crates/calling/src/devices.rs
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,98 @@
 +//! Stub audio device enumeration: no devices are ever reported in the
 +//! chat-only build (the real enumeration needs a libwebrtc factory).
 +
@@ -3403,6 +3677,10 @@ index 0000000..e78cb20
 +    PeerConnectionFactory
 +}
 +
++pub async fn shared_factory_async() -> PeerConnectionFactory {
++    PeerConnectionFactory
++}
++
 +pub fn list_devices(_factory: &PeerConnectionFactory) -> DeviceLists {
 +    DeviceLists::default()
 +}
@@ -3415,10 +3693,10 @@ index 0000000..e78cb20
 +}
 diff --git a/crates/calling/src/diagnostics.rs b/crates/calling/src/diagnostics.rs
 new file mode 100644
-index 0000000..6a306aa
+index 0000000..9000f1c
 --- /dev/null
 +++ b/crates/calling/src/diagnostics.rs
-@@ -0,0 +1,145 @@
+@@ -0,0 +1,163 @@
 +use crate::call::{CallReport, VideoReport};
 +use crate::sdp;
 +use crate::timeline::TimelineEntry;
@@ -3460,6 +3738,24 @@ index 0000000..6a306aa
 +    pub video: VideoReport,
 +    pub share_in_packets: u64,
 +    pub share_out_packets: u64,
++    pub audio: AudioCounters,
++}
++
++/// Running totals of the audio RTP streams, summed over all inbound streams of a meeting.
++#[derive(Debug, Clone, Default, PartialEq)]
++pub struct AudioCounters {
++    /// Engine time the counters were read at; `None` when reading the stats failed.
++    pub collected_ms: Option<u128>,
++    pub in_bytes: u64,
++    pub out_bytes: u64,
++    pub in_lost: u64,
++    pub in_samples: u64,
++    /// Concealed samples that were not silence (DTX pauses are left out).
++    pub in_concealed_samples: u64,
++    pub in_fec_packets: u64,
++    /// `mime payload fmtp` of the codec as negotiated, e.g. `audio/opus 111 usedtx=1`.
++    pub in_codec: String,
++    pub out_codec: String,
 +}
 +
 +#[derive(Debug, Clone, Default, PartialEq)]
@@ -3566,7 +3862,7 @@ index 0000000..6a306aa
 +}
 diff --git a/crates/calling/src/effects.rs b/crates/calling/src/effects.rs
 new file mode 100644
-index 0000000..4f0c085
+index 0000000..0d27b05
 --- /dev/null
 +++ b/crates/calling/src/effects.rs
 @@ -0,0 +1,60 @@
@@ -3718,10 +4014,10 @@ index 0000000..29939e9
 +}
 diff --git a/crates/calling/src/engine.rs b/crates/calling/src/engine.rs
 new file mode 100644
-index 0000000..13a22f6
+index 0000000..904d766
 --- /dev/null
 +++ b/crates/calling/src/engine.rs
-@@ -0,0 +1,169 @@
+@@ -0,0 +1,178 @@
 +//! Stub call engine: registers nothing, rings nothing, and ends every
 +//! outgoing call immediately with an explanatory notice. Incoming-call
 +//! events never occur because no Trouter socket is opened.
@@ -3730,7 +4026,7 @@ index 0000000..13a22f6
 +
 +use chatsvc::{InstanceNames, RealtimeConfig, StatusEvent};
 +use session::Session;
-+use tokio::sync::mpsc;
++use tokio::sync::{broadcast, mpsc};
 +
 +use crate::call::{AcceptMode, CallSpec};
 +use crate::control::{CallControl, CallHandle, CallUpdate, call_channel};
@@ -3766,6 +4062,7 @@ index 0000000..13a22f6
 +#[derive(Debug, Clone)]
 +pub struct EngineConfig {
 +    pub ringable: bool,
++    pub wait_for_background: bool,
 +    pub routing: TenantRouting,
 +    pub relay_host: String,
 +    pub trace: bool,
@@ -3777,6 +4074,7 @@ index 0000000..13a22f6
 +    fn default() -> Self {
 +        EngineConfig {
 +            ringable: true,
++            wait_for_background: false,
 +            routing: TenantRouting::default(),
 +            relay_host: DEFAULT_RELAY_HOST.to_owned(),
 +            trace: std::env::var_os(TRACE_ENV).is_some(),
@@ -3813,6 +4111,7 @@ index 0000000..13a22f6
 +    // Kept alive so the event receiver held by the launcher stays open
 +    // (pending forever) instead of ending the event pump.
 +    _events: Arc<mpsc::UnboundedSender<EngineEvent>>,
++    recovery: broadcast::Sender<&'static str>,
 +}
 +
 +impl CallEngine {
@@ -3822,10 +4121,12 @@ index 0000000..13a22f6
 +        _config: EngineConfig,
 +    ) -> Result<(CallEngine, mpsc::UnboundedReceiver<EngineEvent>)> {
 +        let (sender, receiver) = mpsc::unbounded_channel();
++        let (recovery, _) = broadcast::channel(16);
 +        Ok((
 +            CallEngine {
 +                session,
 +                _events: Arc::new(sender),
++                recovery,
 +            },
 +            receiver,
 +        ))
@@ -3833,6 +4134,10 @@ index 0000000..13a22f6
 +
 +    pub fn session(&self) -> Session {
 +        self.session.clone()
++    }
++
++    pub fn subscribe_recovery(&self) -> broadcast::Receiver<&'static str> {
++        self.recovery.subscribe()
 +    }
 +
 +    pub fn start_call(&self, _spec: CallSpec) -> CallHandle {
@@ -3893,10 +4198,10 @@ index 0000000..13a22f6
 +}
 diff --git a/crates/calling/src/error.rs b/crates/calling/src/error.rs
 new file mode 100644
-index 0000000..f2095b8
+index 0000000..9efce49
 --- /dev/null
 +++ b/crates/calling/src/error.rs
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,23 @@
 +#[derive(Debug, thiserror::Error)]
 +pub enum Error {
 +    #[error("sdp: {0}")]
@@ -3909,6 +4214,8 @@ index 0000000..f2095b8
 +    Webrtc(String),
 +    #[error("audio: {0}")]
 +    Audio(String),
++    #[error("audio: microphone access denied")]
++    MicrophoneDenied,
 +    #[error("call cancelled")]
 +    Cancelled,
 +    #[error(transparent)]
@@ -4322,10 +4629,10 @@ index 0000000..f0d8313
 +}
 diff --git a/crates/calling/src/host_load.rs b/crates/calling/src/host_load.rs
 new file mode 100644
-index 0000000..f372c0c
+index 0000000..3284347
 --- /dev/null
 +++ b/crates/calling/src/host_load.rs
-@@ -0,0 +1,305 @@
+@@ -0,0 +1,307 @@
 +use std::collections::HashMap;
 +
 +/// One thread and the CPU time it has used since the process started, in milliseconds.
@@ -4430,6 +4737,8 @@ index 0000000..f372c0c
 +
 +    pub fn thread_cpu() -> Vec<ThreadCpu> {
 +        unsafe {
++            // libc points at the `mach2` crate; this one call does not justify the extra dependency.
++            #[allow(deprecated)]
 +            let task = libc::mach_task_self();
 +            let mut threads: libc::thread_act_array_t = std::ptr::null_mut();
 +            let mut count: libc::mach_msg_type_number_t = 0;
@@ -4633,10 +4942,10 @@ index 0000000..f372c0c
 +}
 diff --git a/crates/calling/src/join.rs b/crates/calling/src/join.rs
 new file mode 100644
-index 0000000..5245cd0
+index 0000000..b0b00e3
 --- /dev/null
 +++ b/crates/calling/src/join.rs
-@@ -0,0 +1,116 @@
+@@ -0,0 +1,127 @@
 +use serde_json::{Value, json};
 +
 +use crate::error::{Error, Result};
@@ -4671,6 +4980,7 @@ index 0000000..5245cd0
 +    let not_found = || Error::Signaling("meeting not found".into());
 +    Ok(MeetingTarget {
 +        thread_id: chat_thread_id(body).ok_or_else(not_found)?,
++        message_id: answer_text(body, "/activeModalities/groupChat/messageId"),
 +        tenant_id: answer_text(body, "/meetingInfo/tenantId")
 +            .or_else(|| answer_text(body, "/tenantId"))
 +            .ok_or_else(not_found)?,
@@ -4728,6 +5038,16 @@ index 0000000..5245cd0
 +        assert_eq!(target.tenant_id, "tenant-1");
 +        assert_eq!(target.organizer_id, "organizer-1");
 +        assert_eq!(target.meeting_data, Some(meeting_data()));
++    }
++
++    #[test]
++    fn resolving_a_channel_meeting_keeps_the_post_that_hosts_its_chat() {
++        let body = json!({
++            "activeModalities": {"groupChat": {"threadId": "19:channel@thread.tacv2", "messageId": "12345"}},
++            "meetingInfo": {"tenantId": "tenant-1", "organizerId": "organizer-1"},
++        });
++        let target = target_from_answer(&body, &meeting_data()).unwrap();
++        assert_eq!(target.message_id.as_deref(), Some("12345"));
 +    }
 +
 +    #[test]
@@ -4929,10 +5249,10 @@ index 0000000..44964b7
 +}
 diff --git a/crates/calling/src/lib.rs b/crates/calling/src/lib.rs
 new file mode 100644
-index 0000000..28bf972
+index 0000000..f73f7a3
 --- /dev/null
 +++ b/crates/calling/src/lib.rs
-@@ -0,0 +1,110 @@
+@@ -0,0 +1,112 @@
 +//! Chat-only stub of the `calling` crate (openSUSE packaging).
 +//!
 +//! The real calling implementation (libwebrtc peer connections, camera and
@@ -5002,6 +5322,8 @@ index 0000000..28bf972
 +pub mod video_pattern;
 +pub mod video_quality;
 +pub mod video_send;
++#[cfg(target_os = "linux")]
++pub mod vaapi_probe;
 +pub mod voice_high_pass;
 +pub mod wav_dump;
 +pub mod whiteboard;
@@ -5013,7 +5335,7 @@ index 0000000..28bf972
 +pub use call::{AcceptMode, CallOptions, CallReport, CallSpec, run_test_call};
 +pub use camera::{CameraCaptureStats, CameraDevice, camera_entries};
 +pub use captions::{CaptionEntry, CaptionState, SPOKEN_LANGUAGES};
-+pub use control::{CallCommand, CallControl, CallHandle, CallUpdate, Progress, call_channel};
++pub use control::{CallCommand, CallControl, CallHandle, CallUpdate, MicStatus, Progress, call_channel};
 +pub use devices::{AudioDevice, DeviceChoice, DeviceEntry, DeviceLists};
 +pub use diagnostics::{CallDiagnostics, SdpLine, SdpSummary, StatsSample};
 +pub use effects::CameraEffects;
@@ -5024,7 +5346,7 @@ index 0000000..28bf972
 +pub use hold::HoldState;
 +pub use level::SpeakingDetector;
 +pub use meeting_options::{MeetingOptions, OptionWrite};
-+pub use mic_processing::{ApmConfig, DeviceTrackOptions, MicSettings, NoiseMode};
++pub use mic_processing::{ApmConfig, MicSettings, NoiseMode};
 +pub use mute::MuteCommand;
 +pub use organizer::{MeetingCapability, Modality, RecorderOption, modality_allowed};
 +pub use push::Caller;
@@ -5169,10 +5491,10 @@ index 0000000..2912e1a
 +}
 diff --git a/crates/calling/src/meeting.rs b/crates/calling/src/meeting.rs
 new file mode 100644
-index 0000000..d122b41
+index 0000000..5479843
 --- /dev/null
 +++ b/crates/calling/src/meeting.rs
-@@ -0,0 +1,223 @@
+@@ -0,0 +1,234 @@
 +use serde_json::Value;
 +use session::{Request, Session};
 +
@@ -5188,6 +5510,7 @@ index 0000000..d122b41
 +#[derive(Debug, Clone, PartialEq, Eq)]
 +pub struct LiveMeeting {
 +    pub thread_id: String,
++    pub message_id: Option<String>,
 +    pub conversation_url: Option<String>,
 +    pub expiration: Option<i64>,
 +    pub organizer_id: Option<String>,
@@ -5208,6 +5531,7 @@ index 0000000..d122b41
 +            .map(|code| serde_json::json!({"meetingCode": code, "passcode": self.passcode}));
 +        Some(MeetingTarget {
 +            thread_id: self.thread_id.clone(),
++            message_id: self.message_id.clone(),
 +            tenant_id: self.tenant_id.clone()?,
 +            organizer_id: self.organizer_id.clone()?,
 +            meeting_data,
@@ -5255,17 +5579,26 @@ index 0000000..d122b41
 +    entries
 +        .iter()
 +        .filter(|(key, _)| key.starts_with(LIVE_STATE_PREFIX))
-+        .filter_map(|(_, value)| as_object(value))
-+        .filter(|state| state["status"].as_str() == Some(ACTIVE_STATUS))
-+        .filter_map(|state| {
++        .filter_map(|(key, value)| {
++            let state = as_object(value)?;
++            if state["status"].as_str() != Some(ACTIVE_STATUS) {
++                return None;
++            }
 +            let expiration = expiration_seconds(&state["expiration"]);
 +            if expiration.is_some_and(|expires| expires <= now_unix) {
 +                return None;
 +            }
++            let key_message_id = key
++                .strip_prefix(LIVE_STATE_PREFIX)
++                .and_then(|rest| rest.strip_prefix(':'))
++                .filter(|id| !id.is_empty())
++                .map(str::to_owned);
++            let message_id = property_text(&state, "messageId").or(key_message_id);
 +            let info = &state["meetingInfo"];
 +            let fallback = meeting.as_ref();
 +            Some(LiveMeeting {
 +                thread_id: thread_id.to_owned(),
++                message_id,
 +                conversation_url: property_text(&state, "conversationUrl"),
 +                expiration,
 +                organizer_id: property_text(info, "organizerId")
@@ -5398,10 +5731,10 @@ index 0000000..d122b41
 +}
 diff --git a/crates/calling/src/meeting_options.rs b/crates/calling/src/meeting_options.rs
 new file mode 100644
-index 0000000..83eb746
+index 0000000..9dc37a9
 --- /dev/null
 +++ b/crates/calling/src/meeting_options.rs
-@@ -0,0 +1,354 @@
+@@ -0,0 +1,355 @@
 +use serde_json::{Value, json};
 +use session::{Method, Request, SPACES, Scope, Session};
 +
@@ -5648,6 +5981,7 @@ index 0000000..83eb746
 +    fn target() -> MeetingTarget {
 +        MeetingTarget {
 +            thread_id: "19:meeting_abc@thread.v2".into(),
++            message_id: None,
 +            tenant_id: "00000000-0000-0000-0000-000000000001".into(),
 +            organizer_id: "00000000-0000-0000-0000-000000000002".into(),
 +            meeting_data: None,
@@ -5892,10 +6226,10 @@ index 0000000..81fc29c
 +}
 diff --git a/crates/calling/src/mic_processing.rs b/crates/calling/src/mic_processing.rs
 new file mode 100644
-index 0000000..0978f09
+index 0000000..4e02f80
 --- /dev/null
 +++ b/crates/calling/src/mic_processing.rs
-@@ -0,0 +1,90 @@
+@@ -0,0 +1,77 @@
 +//! Stub microphone settings: pure value types only, no audio processing.
 +
 +#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -5938,12 +6272,6 @@ index 0000000..0978f09
 +}
 +
 +#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub struct DeviceTrackOptions {
-+    pub noise_suppression: bool,
-+    pub auto_gain_control: bool,
-+}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 +pub struct ApmConfig {
 +    pub echo_canceller: bool,
 +    pub gain_controller: bool,
@@ -5971,13 +6299,6 @@ index 0000000..0978f09
 +
 +    pub fn uses_device_track(self) -> bool {
 +        !self.music_mode
-+    }
-+
-+    pub fn device_track_options(self) -> DeviceTrackOptions {
-+        DeviceTrackOptions {
-+            noise_suppression: self.noise_suppression && !cfg!(windows),
-+            auto_gain_control: self.auto_gain,
-+        }
 +    }
 +
 +    pub fn ml_noise_suppression(self) -> bool {
@@ -6171,10 +6492,10 @@ index 0000000..334d692
 +}
 diff --git a/crates/calling/src/notices.rs b/crates/calling/src/notices.rs
 new file mode 100644
-index 0000000..2dc5a6e
+index 0000000..0ae738b
 --- /dev/null
 +++ b/crates/calling/src/notices.rs
-@@ -0,0 +1,114 @@
+@@ -0,0 +1,138 @@
 +//! Call notice payloads: i18n keys (and optional detail after [`NOTICE_DETAIL_SEP`]).
 +pub const NOTICE_DETAIL_SEP: char = '\u{1f}';
 +
@@ -6215,8 +6536,10 @@ index 0000000..2dc5a6e
 +pub const HOLD_CHANGE_FAILED_NOTICE: &str = "calls.notice.hold_change_failed";
 +pub const RECORDING_STOP_FAILED_NOTICE: &str = "calls.notice.recording_stop_failed";
 +pub const BACKGROUND_IMAGE_FAILED_NOTICE: &str = "calls.notice.background_image_failed";
++pub const CAMERA_EFFECTS_FAILED_NOTICE: &str = "calls.notice.camera_effects_failed";
 +pub const CAMERA_STOPPED_NOTICE: &str = "calls.notice.camera_stopped";
 +pub const SCREEN_SHARE_STOPPED_NOTICE: &str = "calls.notice.screen_share_stopped";
++pub const SHARE_STOPPED_GROUP_CALL_NOTICE: &str = "calls.notice.share_stopped_group_call";
 +pub const ADMIT_FAILED_NOTICE: &str = "calls.notice.admit_failed";
 +pub const ADMIT_ALL_FAILED_NOTICE: &str = "calls.notice.admit_all_failed";
 +pub const DENY_FAILED_NOTICE: &str = "calls.notice.deny_failed";
@@ -6231,6 +6554,28 @@ index 0000000..2dc5a6e
 +pub const INVITE_PERSON_FAILED_NOTICE: &str = "calls.notice.invite_person_failed";
 +pub const SPOTLIGHT_FAILED_NOTICE: &str = "calls.notice.spotlight_failed";
 +pub const STOP_SPOTLIGHT_FAILED_NOTICE: &str = "calls.notice.stop_spotlight_failed";
++
++pub const CAPTIONS_NO_CHAT_NOTICE: &str = "calls.notice.captions_no_chat";
++pub const MIC_DEFAULT_FALLBACK_NOTICE: &str = "calls.notice.mic_default_fallback";
++pub const MIC_UNAVAILABLE_SHARING_NOTICE: &str = "calls.notice.mic_unavailable_sharing";
++pub const COMPUTER_SOUND_FAILED_NOTICE: &str = "calls.notice.computer_sound_failed";
++pub const MIC_PROCESSING_FAILED_NOTICE: &str = "calls.notice.mic_processing_failed";
++pub const MIC_STARTING_NOTICE: &str = "calls.notice.mic_starting";
++pub const MIC_START_FAILED_NOTICE: &str = "calls.notice.mic_start_failed";
++pub const DEVICE_DISCONNECTED_NOTICE: &str = "calls.notice.device_disconnected";
++pub const DEVICE_DISCONNECTED_USING_NOTICE: &str = "calls.notice.device_disconnected_using";
++/// Details of a screen share stop. They are catalog keys, resolved when the notice is shown.
++pub const STOP_REASON_MACOS: &str = "calls.notice.stop_reason_macos";
++pub const STOP_REASON_SYSTEM: &str = "calls.notice.stop_reason_system";
++
++/// Two details after the key: `detail` then `detail2` in the catalog text.
++pub fn notice_with_two_details(
++    key: &'static str,
++    detail: impl std::fmt::Display,
++    detail2: impl std::fmt::Display,
++) -> String {
++    format!("{key}{NOTICE_DETAIL_SEP}{detail}{NOTICE_DETAIL_SEP}{detail2}")
++}
 +
 +pub fn notice_with_detail(key: &'static str, detail: impl std::fmt::Display) -> String {
 +    format!("{key}{NOTICE_DETAIL_SEP}{detail}")
@@ -6291,10 +6636,10 @@ index 0000000..2dc5a6e
 +}
 diff --git a/crates/calling/src/organizer.rs b/crates/calling/src/organizer.rs
 new file mode 100644
-index 0000000..fc7a9e4
+index 0000000..9aeedd7
 --- /dev/null
 +++ b/crates/calling/src/organizer.rs
-@@ -0,0 +1,697 @@
+@@ -0,0 +1,698 @@
 +use serde_json::{Value, json};
 +
 +use crate::roster::{AttendeeLimits, MeetingRole};
@@ -6779,6 +7124,7 @@ index 0000000..fc7a9e4
 +    fn inviting_into_a_meeting_names_the_organizer_and_asks_for_the_presenter_role() {
 +        let meeting = MeetingTarget {
 +            thread_id: "19:meeting_x@thread.v2".into(),
++            message_id: None,
 +            tenant_id: "tenant-1".into(),
 +            organizer_id: "organizer-1".into(),
 +            meeting_data: None,
@@ -9015,10 +9361,10 @@ index 0000000..0e0b155
 +}
 diff --git a/crates/calling/src/roster.rs b/crates/calling/src/roster.rs
 new file mode 100644
-index 0000000..5a2fe3c
+index 0000000..e04ab5d
 --- /dev/null
 +++ b/crates/calling/src/roster.rs
-@@ -0,0 +1,1333 @@
+@@ -0,0 +1,1432 @@
 +use std::collections::BTreeMap;
 +
 +use serde_json::Value;
@@ -9164,6 +9510,13 @@ index 0000000..5a2fe3c
 +    }
 +
 +    pub fn apply(&mut self, body: &Value) -> bool {
++        if body["type"] == "MultiPartyEndpoint" {
++            return self.apply_snapshot(body);
++        }
++        self.apply_update(body)
++    }
++
++    fn apply_update(&mut self, body: &Value) -> bool {
 +        let before = self.members.clone();
 +        let old_lobby_count = self.lobby_count;
 +        if let Some(count) = body["participantCounts"]["lobbyParticipants"].as_u64() {
@@ -9173,7 +9526,24 @@ index 0000000..5a2fe3c
 +            return self.lobby_count != old_lobby_count;
 +        };
 +        for (mri, participant) in participants {
-+            let state = participant["state"].as_str();
++            let state = participant["state"].as_str().or_else(|| {
++                let endpoints = participant["endpoints"].as_object()?;
++                // Full endpoint rosters need not carry the Delta membership
++                // state. Do not turn preview subscribers into live tiles.
++                if body["type"] != "MultiPartyEndpoint" {
++                    return None;
++                }
++                Some(
++                    if endpoints
++                        .values()
++                        .any(|ep| ep["lobby"].is_object() || live_endpoint(ep))
++                    {
++                        ACTIVE
++                    } else {
++                        "inactive"
++                    },
++                )
++            });
 +            let departed = participant.is_null() || state == Some("inactive");
 +            if state.is_none() && !departed {
 +                continue;
@@ -9226,11 +9596,27 @@ index 0000000..5a2fe3c
 +        self.members != before || self.lobby_count != old_lobby_count
 +    }
 +
++    pub(crate) fn stale_snapshot(&self, snapshot: &Value) -> bool {
++        snapshot["sequenceNumber"]
++            .as_u64()
++            .zip(self.snapshot_sequence)
++            .is_some_and(|(seq, floor)| seq < floor)
++    }
++
++    pub(crate) fn advances_snapshot(&self, snapshot: &Value) -> bool {
++        snapshot["sequenceNumber"]
++            .as_u64()
++            .is_some_and(|seq| self.snapshot_sequence.is_none_or(|floor| seq > floor))
++    }
++
 +    /// A conversation answer lists everyone present; deltas only ever name who changed.
 +    pub fn apply_snapshot(&mut self, snapshot: &Value) -> bool {
++        if self.stale_snapshot(snapshot) {
++            return false;
++        }
 +        let before = self.members.clone();
 +        let old_lobby_count = self.lobby_count;
-+        self.apply(snapshot);
++        self.apply_update(snapshot);
 +        if let (Some(sequence), Some(listed)) = (
 +            snapshot["sequenceNumber"].as_u64(),
 +            snapshot["participants"].as_object(),
@@ -9308,7 +9694,7 @@ index 0000000..5a2fe3c
 +
 +    /// Mute, lobby and stream directions per member for the call report: own entry
 +    /// first, the others by position. No names, MRIs or source ids. With more than
-+    /// `DIAGNOSTIC_PEERS` peers only the own entry and the peer count are written.
++    /// `DIAGNOSTIC_PEERS` peers only the own entry and aggregate counts are written.
 +    pub fn diagnostic_summary(&self, own_mri: &str) -> String {
 +        let peers = self
 +            .members
@@ -9316,6 +9702,7 @@ index 0000000..5a2fe3c
 +            .filter(|member| member.mri != own_mri)
 +            .count();
 +        let detailed = peers <= DIAGNOSTIC_PEERS;
++        let mut muted_peers = 0;
 +        let mut parts: Vec<String> = Vec::new();
 +        let mut position = 0;
 +        for member in &self.members {
@@ -9326,6 +9713,7 @@ index 0000000..5a2fe3c
 +                position += 1;
 +                format!("peer {position}")
 +            } else {
++                muted_peers += usize::from(member.muted);
 +                continue;
 +            };
 +            // Stream summaries read "<type> source <id> <direction> request <id>".
@@ -9352,7 +9740,7 @@ index 0000000..5a2fe3c
 +            }
 +        }
 +        if !detailed {
-+            parts.push(format!("{peers} peers"));
++            parts.push(format!("{peers} peers, {muted_peers} muted"));
 +        }
 +        parts.join("; ")
 +    }
@@ -9442,6 +9830,11 @@ index 0000000..5a2fe3c
 +    serde_json::json!({"participants": participants})
 +}
 +
++fn live_endpoint(endpoint: &Value) -> bool {
++    endpoint["call"].is_object()
++        && endpoint["endpointState"]["endpointProperties"]["preheatProperties"] != 1
++}
++
 +fn member_from(mri: &str, participant: &Value, version: u64, previous: Option<&Member>) -> Member {
 +    let display_name = participant["details"]["displayName"]
 +        .as_str()
@@ -9461,10 +9854,18 @@ index 0000000..5a2fe3c
 +        && endpoints
 +            .iter()
 +            .any(|endpoint| endpoint.get("lobby").is_some());
-+    let muted = !in_call.is_empty() && in_call.iter().all(|endpoint| endpoint_muted(endpoint));
-+    let server_muted = in_call
-+        .iter()
-+        .any(|endpoint| endpoint_server_muted(endpoint));
++    let muted = if participant.get("endpoints").is_none() {
++        previous.is_some_and(|member| member.muted)
++    } else {
++        !in_call.is_empty() && in_call.iter().all(|endpoint| endpoint_muted(endpoint))
++    };
++    let server_muted = if participant.get("endpoints").is_none() {
++        previous.is_some_and(|member| member.server_muted)
++    } else {
++        in_call
++            .iter()
++            .any(|endpoint| endpoint_server_muted(endpoint))
++    };
 +    let audio_sources = in_call
 +        .iter()
 +        .flat_map(|endpoint| audio_streams(endpoint))
@@ -9765,6 +10166,34 @@ index 0000000..5a2fe3c
 +    }
 +
 +    #[test]
++    fn full_endpoint_push_repairs_a_missed_mute_and_departure_without_losing_newer_changes() {
++        let mut roster = Roster::default();
++        roster.apply(&delta(json!({
++            "ana":participant("Ana", 1, ACTIVE, false, 201),
++            "gone":participant("Bo", 1, ACTIVE, false, 301),
++            "subscriber":participant("Dee", 1, ACTIVE, false, 501),
++            "later":participant("Cai", 6, ACTIVE, false, 401)
++        })));
++        let mut muted = participant("Ana", 4, ACTIVE, true, 201);
++        muted.as_object_mut().unwrap().remove("state");
++        let mut full = json!({"type":"MultiPartyEndpoint","sequenceNumber":5,
++            "participants":{"ana":muted,"subscriber":{"endpoints":{"ep":{}}}}});
++        assert!(roster.apply(&full));
++        assert_eq!(roster.entries().len(), 2);
++        assert!(roster.entries()[0].muted);
++        assert_eq!(roster.entries()[1].mri, "later");
++        full["sequenceNumber"] = json!(4);
++        full["participants"] = json!({});
++        assert!(!roster.apply(&full));
++        roster.apply(&json!({"sequenceNumber":7,"participants":{"ana":{"state":"active"}}}));
++        assert!(roster.entries()[0].muted);
++        roster.apply(&delta(
++            json!({"ana":participant("Ana", 8, ACTIVE, false, 201)}),
++        ));
++        assert!(!roster.entries()[0].muted);
++    }
++
++    #[test]
 +    fn lobby_endpoints_are_marked_and_admission_clears_it() {
 +        let mut roster = Roster::default();
 +        roster.apply(&delta(json!({"8:orgid:me": {
@@ -9877,7 +10306,7 @@ index 0000000..5a2fe3c
 +        let summary = roster_with_peers(300, false).diagnostic_summary("8:orgid:me");
 +        assert_eq!(
 +            summary,
-+            "self: role=- muted=false server_muted=false lobby=false streams=[audio ?, video ?]; 300 peers"
++            "self: role=- muted=false server_muted=false lobby=false streams=[audio ?, video ?]; 300 peers, 0 muted"
 +        );
 +    }
 +
@@ -9891,11 +10320,27 @@ index 0000000..5a2fe3c
 +    }
 +
 +    #[test]
-+    fn four_peers_give_only_the_count() {
-+        let summary = roster_with_peers(4, false).diagnostic_summary("8:orgid:me");
-+        assert!(summary.starts_with("self: "), "{summary}");
++    fn a_remote_mute_changes_the_large_meeting_report_without_identifying_the_peer() {
++        let mut roster = roster_with_peers(4, false);
++        let mut report = RosterReport::default();
++        let own = "8:orgid:me";
++        roster.apply(&delta(
++            json!({own: participant("Me", 2, ACTIVE, true, 201)}),
++        ));
++        assert!(
++            report
++                .line(&roster, own)
++                .unwrap()
++                .ends_with("4 peers, 0 muted")
++        );
++        roster.apply(&delta(
++            json!({"8:orgid:p1": participant("Peer", 2, ACTIVE, true, 1010)}),
++        ));
++        let summary = report.line(&roster, own).unwrap();
++        assert!(!summary.contains("orgid") && !summary.contains("Peer"));
 +        assert_eq!(summary.matches("peer ").count(), 0, "{summary}");
-+        assert!(summary.ends_with("; 4 peers"), "{summary}");
++        assert!(summary.ends_with("; 4 peers, 1 muted"), "{summary}");
++        assert!(report.line(&roster, own).is_none());
 +    }
 +
 +    #[test]
@@ -10390,10 +10835,10 @@ index 0000000..becbd60
 +}
 diff --git a/crates/calling/src/sdp.rs b/crates/calling/src/sdp.rs
 new file mode 100644
-index 0000000..4a66348
+index 0000000..59e5439
 --- /dev/null
 +++ b/crates/calling/src/sdp.rs
-@@ -0,0 +1,2038 @@
+@@ -0,0 +1,2151 @@
 +use std::collections::{HashMap, HashSet};
 +
 +use crate::error::{Error, Result};
@@ -10513,6 +10958,56 @@ index 0000000..4a66348
 +            .collect()
 +    }
 +}
++
++/// Teams accepts audio RED only under payload type 97, the number Teams clients and Teams web
++/// use; libwebrtc numbers it 63. Renumbers RED in the audio section of a local offer before it is
++/// set, so the RTP packets carry the payload type Teams answered with.
++pub fn with_teams_red_payload(sdp: &str) -> String {
++    let newline = if sdp.contains("\r\n") { "\r\n" } else { "\n" };
++    let mut lines: Vec<String> = sdp.split(newline).map(str::to_owned).collect();
++    let taken = format!("a=rtpmap:{TEAMS_RED_PAYLOAD} ");
++    if lines.iter().any(|line| line.starts_with(&taken)) {
++        return sdp.to_owned();
++    }
++    let Some(start) = lines.iter().position(|line| line.starts_with("m=audio ")) else {
++        return sdp.to_owned();
++    };
++    let end = lines[start + 1..]
++        .iter()
++        .position(|line| line.starts_with("m="))
++        .map_or(lines.len(), |offset| start + 1 + offset);
++    let Some(red) = lines[start..end].iter().find_map(|line| {
++        let (payload, encoding) = line.strip_prefix("a=rtpmap:")?.split_once(' ')?;
++        encoding
++            .eq_ignore_ascii_case("red/48000/2")
++            .then(|| payload.to_owned())
++    }) else {
++        return sdp.to_owned();
++    };
++    let media_line: Vec<&str> = lines[start].split(' ').collect();
++    lines[start] = media_line
++        .iter()
++        .enumerate()
++        .map(|(index, part)| {
++            if index >= 3 && *part == red {
++                TEAMS_RED_PAYLOAD
++            } else {
++                part
++            }
++        })
++        .collect::<Vec<_>>()
++        .join(" ");
++    for line in &mut lines[start + 1..end] {
++        for attribute in ["a=rtpmap:", "a=fmtp:", "a=rtcp-fb:"] {
++            if let Some(rest) = line.strip_prefix(&format!("{attribute}{red} ")) {
++                *line = format!("{attribute}{TEAMS_RED_PAYLOAD} {rest}");
++            }
++        }
++    }
++    lines.join(newline)
++}
++
++const TEAMS_RED_PAYLOAD: &str = "97";
 +
 +pub fn parse(text: &str) -> Result<SessionDescription> {
 +    let mut session = Session::default();
@@ -11262,15 +11757,19 @@ index 0000000..4a66348
 +        .collect()
 +}
 +
-+const OPUS_SEND_QUALITY: [(&str, &str); 2] =
-+    [("maxaveragebitrate", "40000"), ("maxplaybackrate", "48000")];
++const OPUS_SEND_QUALITY: [(&str, &str); 3] = [
++    ("maxaveragebitrate", "48000"),
++    ("maxplaybackrate", "48000"),
++    ("useinbandfec", "1"),
++];
 +
 +const OPUS_RECEIVE_FULLBAND: [(&str, &str); 2] = [
 +    ("maxplaybackrate", "48000"),
 +    ("sprop-maxcapturerate", "48000"),
 +];
 +
-+/// libwebrtc sizes its Opus encoder from these remote fmtp parameters; without them it picks its own bitrate.
++/// libwebrtc sizes its Opus encoder from these remote fmtp parameters; without them it picks its own
++/// bitrate and sends no in-band FEC. Teams answers Opus with `usedtx=1` at most.
 +fn with_opus_send_quality(fmtp: &str) -> String {
 +    with_fmtp_parameters(fmtp, &OPUS_SEND_QUALITY)
 +}
@@ -11901,7 +12400,17 @@ index 0000000..4a66348
 +            "rtcp" => attributes.push(Attribute::new("rtcp", BROWSER_RTCP)),
 +            "rtpmap" => attributes.push(Attribute::new("rtpmap", browser_rtpmap(value))),
 +            "extmap" => attributes.push(Attribute::new("extmap", browser_extmap(value))),
-+            "fmtp" => attributes.push(Attribute::new("fmtp", with_h264_send_quality(value))),
++            "fmtp" => {
++                let is_opus = rtpmap
++                    .get(value.split(' ').next().unwrap_or_default())
++                    .is_some_and(|encoding| encoding.to_ascii_lowercase().starts_with("opus/"));
++                let send_quality = if is_opus {
++                    with_opus_send_quality(value)
++                } else {
++                    with_h264_send_quality(value)
++                };
++                attributes.push(Attribute::new("fmtp", send_quality));
++            }
 +            "rtcp-fb" => match value.strip_prefix("* ") {
 +                Some(kind) => expanded_feedback.extend(
 +                    source
@@ -11914,6 +12423,17 @@ index 0000000..4a66348
 +            },
 +            _ => attributes.push(attribute.clone()),
 +        }
++    }
++    if let Some((opus, _)) = rtpmap
++        .iter()
++        .find(|(_, encoding)| encoding.to_ascii_lowercase().starts_with("opus/"))
++        .filter(|(opus, _)| {
++            !source
++                .values("fmtp")
++                .any(|value| value.split(' ').next() == Some(opus.as_str()))
++        })
++    {
++        attributes.push(Attribute::new("fmtp", with_opus_send_quality(opus)));
 +    }
 +    attributes.extend(expanded_feedback);
 +    attributes.extend(transport_from_teams(source, session));
@@ -12125,9 +12645,9 @@ index 0000000..4a66348
 +            "{browser}"
 +        );
 +        assert!(browser.contains("a=rtpmap:97 RED/48000/2\n"));
-+        assert!(
-+            browser.contains("a=fmtp:111 usedtx=1;maxaveragebitrate=40000;maxplaybackrate=48000\n")
-+        );
++        assert!(browser.contains(
++            "a=fmtp:111 usedtx=1;maxaveragebitrate=48000;maxplaybackrate=48000;useinbandfec=1\n"
++        ));
 +        assert!(browser.contains("a=fmtp:97 111/111\n"));
 +        assert!(browser.contains("a=rtcp-fb:111 transport-cc\n"));
 +        assert!(browser.contains("a=ssrc:1000 msid:mainAudio-1000 mainAudio-1000\n"));
@@ -12417,27 +12937,65 @@ index 0000000..4a66348
 +    }
 +
 +    #[test]
++    fn red_takes_the_payload_type_teams_web_offers() {
++        let offer = "v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111 63 9\r\na=rtpmap:111 opus/48000/2\r\na=rtpmap:63 red/48000/2\r\na=fmtp:63 111/111\r\nm=video 9 UDP/TLS/RTP/SAVPF 63\r\na=rtpmap:63 H264/90000\r\n";
++        let renumbered = with_teams_red_payload(offer);
++        assert!(renumbered.contains("m=audio 9 UDP/TLS/RTP/SAVPF 111 97 9\r\n"));
++        assert!(renumbered.contains("a=rtpmap:97 red/48000/2\r\na=fmtp:97 111/111\r\n"));
++        assert!(renumbered.contains("m=video 9 UDP/TLS/RTP/SAVPF 63\r\na=rtpmap:63 H264/90000"));
++    }
++
++    #[test]
++    fn red_keeps_its_payload_when_97_is_taken_or_red_is_missing() {
++        let taken = "m=audio 9 RTP 111 63\na=rtpmap:63 red/48000/2\nm=video 9 RTP 97\na=rtpmap:97 rtx/90000\n";
++        assert_eq!(with_teams_red_payload(taken), taken);
++        let without = "m=audio 9 RTP 111\na=rtpmap:111 opus/48000/2\n";
++        assert_eq!(with_teams_red_payload(without), without);
++    }
++
++    #[test]
 +    fn opus_fmtp_gets_the_send_quality_without_overriding_teams() {
 +        assert_eq!(
 +            with_opus_send_quality("111 minptime=10;useinbandfec=1"),
-+            "111 minptime=10;useinbandfec=1;maxaveragebitrate=40000;maxplaybackrate=48000"
++            "111 minptime=10;useinbandfec=1;maxaveragebitrate=48000;maxplaybackrate=48000"
 +        );
 +        assert_eq!(
 +            with_opus_send_quality("111 maxplaybackrate=16000"),
-+            "111 maxplaybackrate=16000;maxaveragebitrate=40000"
++            "111 maxplaybackrate=16000;maxaveragebitrate=48000;useinbandfec=1"
 +        );
 +        assert_eq!(
 +            with_opus_send_quality("111"),
-+            "111 maxaveragebitrate=40000;maxplaybackrate=48000"
++            "111 maxaveragebitrate=48000;maxplaybackrate=48000;useinbandfec=1"
++        );
++        assert_eq!(
++            with_opus_send_quality("111 useinbandfec=0"),
++            "111 useinbandfec=0;maxaveragebitrate=48000;maxplaybackrate=48000"
++        );
++    }
++
++    #[test]
++    fn a_teams_offer_without_opus_fmtp_gets_the_send_quality_too() {
++        let offer: String = include_str!("../tests/fixtures/teams_p2p_offer.sdp")
++            .split_inclusive('\n')
++            .filter(|line| !line.starts_with("a=fmtp:102 "))
++            .collect();
++        let browser = from_teams_offer(&offer).unwrap().browser_sdp;
++        let opus: Vec<&str> = browser
++            .lines()
++            .filter(|line| line.starts_with("a=fmtp:102 "))
++            .collect();
++        assert_eq!(
++            opus,
++            ["a=fmtp:102 maxaveragebitrate=48000;maxplaybackrate=48000;useinbandfec=1"]
 +        );
 +    }
 +}
 diff --git a/crates/calling/src/send_control.rs b/crates/calling/src/send_control.rs
 new file mode 100644
-index 0000000..02110fb
+index 0000000..708686a
 --- /dev/null
 +++ b/crates/calling/src/send_control.rs
-@@ -0,0 +1,553 @@
+@@ -0,0 +1,636 @@
 +use std::collections::{BTreeMap, HashMap};
 +use std::time::Instant;
 +
@@ -12448,7 +13006,6 @@ index 0000000..02110fb
 +const BITRATE_UNIT: u64 = 1200;
 +const SCALE_STEP: f64 = 1.01;
 +const MAX_SCALE: f64 = 16.0;
-+pub const KEYFRAME_NUDGE: f64 = 1.1;
 +const KNOWN_KEYS: [&str; 10] = [
 +    "max-fs",
 +    "max-fps",
@@ -12690,6 +13247,14 @@ index 0000000..02110fb
 +        .collect()
 +}
 +
++pub fn keyframe_rids(plans: &[LayerPlan]) -> Vec<String> {
++    plans
++        .iter()
++        .filter(|plan| plan.active && plan.keyframe)
++        .map(|plan| plan.rid.clone())
++        .collect()
++}
++
 +pub fn capture_macroblocks(width: u32, height: u32) -> u32 {
 +    macroblocks(f64::from(width), f64::from(height))
 +}
@@ -12697,6 +13262,7 @@ index 0000000..02110fb
 +const GOVERNOR_STRESS_RTT_MS: f64 = 400.0;
 +const GOVERNOR_STRESS_LOSS_PCT: f64 = 5.0;
 +const GOVERNOR_RECOVER_RTT_MS: f64 = 150.0;
++const GOVERNOR_RECOVER_LOSS_PCT: f64 = 1.0;
 +const GOVERNOR_FLOOR_BPS: u64 = 300_000;
 +const GOVERNOR_CUT: f64 = 0.7;
 +const GOVERNOR_RECOVER: f64 = 1.15;
@@ -12708,24 +13274,33 @@ index 0000000..02110fb
 +    stress_streak: u8,
 +    last_change: Option<Instant>,
 +    cap_bps: Option<u64>,
++    resume_target_bps: Option<u64>,
 +}
 +
 +impl BitrateGovernor {
 +    pub fn observe(&mut self, now: Instant, rtt_ms: f64, loss_pct: f64, target_bps: u64) -> bool {
-+        if target_bps == 0 {
++        if target_bps == 0
++            || !rtt_ms.is_finite()
++            || !loss_pct.is_finite()
++            || rtt_ms < 0.0
++            || loss_pct < 0.0
++        {
 +            return false;
 +        }
 +        let stressed = rtt_ms > GOVERNOR_STRESS_RTT_MS || loss_pct > GOVERNOR_STRESS_LOSS_PCT;
-+        let recovering = rtt_ms < GOVERNOR_RECOVER_RTT_MS && loss_pct == 0.0;
++        let recovering = rtt_ms < GOVERNOR_RECOVER_RTT_MS && loss_pct <= GOVERNOR_RECOVER_LOSS_PCT;
 +        if stressed {
 +            self.stress_streak = self.stress_streak.saturating_add(1);
 +            if self.stress_streak >= GOVERNOR_STRESS_SAMPLES {
-+                let base = self.cap_bps.unwrap_or(target_bps);
++                let ceiling = *self
++                    .resume_target_bps
++                    .get_or_insert_with(|| target_bps.max(GOVERNOR_FLOOR_BPS));
++                let base = self.cap_bps.unwrap_or(ceiling);
 +                let next = ((base as f64) * GOVERNOR_CUT).round() as u64;
-+                let next = next.max(GOVERNOR_FLOOR_BPS).min(target_bps);
++                let next = next.max(GOVERNOR_FLOOR_BPS).min(ceiling);
++                self.last_change = Some(now);
 +                if self.cap_bps != Some(next) {
 +                    self.cap_bps = Some(next);
-+                    self.last_change = Some(now);
 +                    return true;
 +                }
 +            }
@@ -12738,15 +13313,17 @@ index 0000000..02110fb
 +        if !recovering {
 +            return false;
 +        }
-+        let ready = self
-+            .last_change
-+            .is_none_or(|at| now.duration_since(at).as_secs() >= GOVERNOR_RECOVER_WAIT_SECS);
++        let ready = self.last_change.is_none_or(|at| {
++            now.saturating_duration_since(at).as_secs() >= GOVERNOR_RECOVER_WAIT_SECS
++        });
 +        if !ready {
 +            return false;
 +        }
++        let ceiling = self.resume_target_bps.unwrap_or(target_bps).max(target_bps);
 +        let next = ((cap as f64) * GOVERNOR_RECOVER).round() as u64;
-+        if next >= target_bps {
++        if next >= ceiling {
 +            self.cap_bps = None;
++            self.resume_target_bps = None;
 +            self.last_change = Some(now);
 +            return true;
 +        }
@@ -12757,6 +13334,10 @@ index 0000000..02110fb
 +
 +    pub fn cap_bps(&self) -> Option<u64> {
 +        self.cap_bps
++    }
++
++    pub fn reset(&mut self) {
++        *self = Self::default();
 +    }
 +}
 +
@@ -12927,6 +13508,16 @@ index 0000000..02110fb
 +    }
 +
 +    #[test]
++    fn a_keyframe_is_asked_only_for_active_layers_that_request_one() {
++        let mut limits = simulcast_request(1, THREE_LAYERS).limits;
++        limits[1].keyframe = true;
++        let mut plans = plan_layers(&limits, Some((1280, 720)), &rids());
++        assert_eq!(keyframe_rids(&plans), vec![plans[1].rid.clone()]);
++        plans[1].active = false;
++        assert!(keyframe_rids(&plans).is_empty());
++    }
++
++    #[test]
 +    fn the_keyframe_flag_stays_on_its_rid() {
 +        let mut limits = simulcast_request(1, THREE_LAYERS).limits;
 +        limits[1].keyframe = true;
@@ -12990,13 +13581,63 @@ index 0000000..02110fb
 +        assert!(governor.observe(start + Duration::from_secs(17), 100.0, 0.0, 1_000_000));
 +        assert_eq!(governor.cap_bps(), None);
 +    }
++
++    #[test]
++    fn bitrate_governor_recovers_gradually_with_clamped_target_and_minor_loss() {
++        let mut governor = BitrateGovernor::default();
++        let start = Instant::now();
++        assert!(!governor.observe(start, 550.0, 0.0, 1_000_000));
++        assert!(governor.observe(start + Duration::from_secs(2), 550.0, 0.0, 1_000_000));
++        assert_eq!(governor.cap_bps(), Some(700_000));
++
++        // Once the cap is applied, WebRTC's live target_bps stays <= cap_bps.
++        // Recovery should still step gradually back toward the pre-cap target
++        // even with minor background packet loss (<= 1%).
++        assert!(governor.observe(start + Duration::from_secs(7), 60.0, 0.5, 700_000));
++        assert_eq!(governor.cap_bps(), Some(805_000));
++        assert!(governor.observe(start + Duration::from_secs(12), 60.0, 1.0, 805_000));
++        assert_eq!(governor.cap_bps(), Some(925_750));
++        // Loss above 1% pauses recovery without cutting.
++        assert!(!governor.observe(start + Duration::from_secs(17), 60.0, 2.0, 925_750));
++        assert_eq!(governor.cap_bps(), Some(925_750));
++        assert!(governor.observe(start + Duration::from_secs(22), 60.0, 0.2, 925_750));
++        assert_eq!(governor.cap_bps(), None);
++    }
++
++    #[test]
++    fn bitrate_governor_does_not_cap_below_floor_when_live_target_dips() {
++        let mut governor = BitrateGovernor::default();
++        let start = Instant::now();
++        assert!(!governor.observe(start, 500.0, 0.0, 180_000));
++        assert!(governor.observe(start + Duration::from_secs(2), 500.0, 0.0, 180_000));
++        assert_eq!(governor.cap_bps(), Some(GOVERNOR_FLOOR_BPS));
++        // Prolonged stress at the floor postpones recovery until 4 s after stress ends.
++        assert!(!governor.observe(start + Duration::from_secs(8), 500.0, 0.0, 180_000));
++        assert!(!governor.observe(start + Duration::from_secs(10), 50.0, 0.0, 180_000));
++        assert!(governor.observe(start + Duration::from_secs(12), 50.0, 0.0, 180_000));
++        assert_eq!(governor.cap_bps(), None);
++    }
++
++    #[test]
++    fn bitrate_governor_ignores_invalid_samples_and_supports_reset() {
++        let mut governor = BitrateGovernor::default();
++        let start = Instant::now();
++        assert!(!governor.observe(start, 500.0, 0.0, 1_000_000));
++        // NaN or negative samples must not clear the stress streak.
++        assert!(!governor.observe(start + Duration::from_secs(1), 50.0, f64::NAN, 1_000_000));
++        assert!(!governor.observe(start + Duration::from_secs(1), -10.0, 0.0, 1_000_000));
++        assert!(governor.observe(start + Duration::from_secs(2), 500.0, 0.0, 1_000_000));
++        assert_eq!(governor.cap_bps(), Some(700_000));
++        governor.reset();
++        assert_eq!(governor.cap_bps(), None);
++    }
 +}
 diff --git a/crates/calling/src/signaling.rs b/crates/calling/src/signaling.rs
 new file mode 100644
-index 0000000..c9fa7fa
+index 0000000..a14cf18
 --- /dev/null
 +++ b/crates/calling/src/signaling.rs
-@@ -0,0 +1,2210 @@
+@@ -0,0 +1,2393 @@
 +use std::collections::BTreeMap;
 +
 +use serde_json::{Map, Value, json};
@@ -13030,6 +13671,9 @@ index 0000000..c9fa7fa
 +const BACKEND_SUFFIX: &str = ".skype.com";
 +const AUTHZ_SCOPE_NAME: &str = "authorization.readwrite";
 +const FLIGHTPROXY_EP: &str = "https://api.flightproxy.teams.microsoft.com/api/v2/ep";
++/// The parts of a conversation answer Teams applies like a conversationUpdate when the answer
++/// arrives (`processConversationServiceResponse` in the web client).
++const MEETING_STATE_KEYS: [&str; 2] = ["meetingDetails", "meetingStates"];
 +const CONVERSATION_LINK_NAMES: [&str; 11] = [
 +    "conversationEnd",
 +    "conversationUpdate",
@@ -13094,6 +13738,8 @@ index 0000000..c9fa7fa
 +#[derive(Debug, Clone, PartialEq)]
 +pub struct MeetingTarget {
 +    pub thread_id: String,
++    /// The chat message the meeting is anchored to; `None` falls back to `MEETING_MESSAGE_ID`.
++    pub message_id: Option<String>,
 +    pub tenant_id: String,
 +    pub organizer_id: String,
 +    pub meeting_data: Option<Value>,
@@ -13132,6 +13778,9 @@ index 0000000..c9fa7fa
 +    pub links: BTreeMap<String, String>,
 +    pub chat_thread: Option<String>,
 +    pub roster: Option<Value>,
++    /// Meeting details and states already set when the conversation answered, such as a
++    /// recording consent that is required from the start.
++    pub meeting_state: Option<Value>,
 +}
 +
 +impl Conversation {
@@ -14038,19 +14687,40 @@ index 0000000..c9fa7fa
 +        .await
 +    }
 +
++    pub(crate) async fn refresh_call_links(&self, url: &str, links: &CallbackLinks) -> Result<()> {
++        self.post_json("POST callLeg refresh", url, call_links_body(links))
++            .await
++    }
++
 +    pub async fn keep_conversation_alive(
 +        &self,
 +        conversation: &Conversation,
 +        from: &Participant,
 +        callbacks: &CallbackLinks,
 +    ) -> Result<()> {
++        self.refresh_conversation_links(conversation, from, callbacks)
++            .await
++            .map(|_| ())
++    }
++
++    pub(crate) async fn refresh_conversation_links(
++        &self,
++        conversation: &Conversation,
++        from: &Participant,
++        callbacks: &CallbackLinks,
++    ) -> Result<Option<Value>> {
 +        let url = conversation.link("notificationLinks")?;
-+        self.post_json(
-+            "POST notificationLinks",
-+            url,
-+            notification_links_body(from, callbacks),
-+        )
-+        .await
++        let mut response = self
++            .post_json_body(
++                "POST notificationLinks",
++                url,
++                notification_links_body(from, callbacks),
++            )
++            .await?;
++        Ok(response
++            .get_mut("roster")
++            .filter(|v| v.is_object())
++            .map(Value::take))
 +    }
 +}
 +
@@ -14140,7 +14810,10 @@ index 0000000..c9fa7fa
 +        InviteTarget::Echo => Value::Null,
 +        InviteTarget::People { thread_id, .. } => json!({"threadId": thread_id, "messageId": null}),
 +        InviteTarget::Meeting(meeting) => {
-+            json!({"threadId": meeting.thread_id, "messageId": MEETING_MESSAGE_ID})
++            json!({
++                "threadId": meeting.thread_id,
++                "messageId": meeting.message_id.as_deref().unwrap_or(MEETING_MESSAGE_ID),
++            })
 +        }
 +    }
 +}
@@ -14218,7 +14891,10 @@ index 0000000..c9fa7fa
 +    json!({
 +        "conversationRequest": subscribe_request(callbacks),
 +        "participants": {"from": from.wire()},
-+        "groupChat": {"threadId": meeting.thread_id, "messageId": MEETING_MESSAGE_ID},
++        "groupChat": {
++            "threadId": meeting.thread_id,
++            "messageId": meeting.message_id.as_deref().unwrap_or(MEETING_MESSAGE_ID),
++        },
 +        "meetingInfo": {"tenantId": meeting.tenant_id, "organizerId": meeting.organizer_id},
 +        "endpointState": endpoint_state(),
 +    })
@@ -14381,6 +15057,40 @@ index 0000000..c9fa7fa
 +    })
 +}
 +
++fn call_links_body(callbacks: &CallbackLinks) -> Value {
++    // Teams web updateKeepAliveUrl: replace the call and media controller URLs together.
++    let events = [
++        "mediaAcknowledgement",
++        "rejection",
++        "acknowledgement",
++        "mediaRenegotiation",
++        "replacement",
++        "progress",
++        "mediaAnswer",
++        "newMediaOffer",
++        "redirection",
++        "balanceUpdate",
++        "acceptance",
++        "controlVideoStreaming",
++        "dominantSpeakerInfo",
++        "csrcInfo",
++        "end",
++        "retargetCompletion",
++        "transfer",
++        "transferAcceptance",
++        "transferCompletion",
++        "holdCompletion",
++        "resumeCompletion",
++        "updateMediaDescriptions",
++        "monitorCompletion",
++        "updateCallStateCompletion",
++    ];
++    json!({"callParticipantUpdate": {
++        "links": link_map(&events, |name| callbacks.call(name)),
++        "clientContentForMediaController": media_controller_links(callbacks),
++    }})
++}
++
 +pub fn notification_links_body(from: &Participant, callbacks: &CallbackLinks) -> Value {
 +    json!({
 +        "participants": {"from": from.wire()},
@@ -14411,7 +15121,32 @@ index 0000000..c9fa7fa
 +        links,
 +        chat_thread: chat_thread_id(body),
 +        roster,
++        meeting_state: meeting_state_from(body),
 +    })
++}
++
++fn meeting_state_from(body: &Value) -> Option<Value> {
++    let state: serde_json::Map<String, Value> = MEETING_STATE_KEYS
++        .iter()
++        .filter_map(|key| {
++            body.get(*key)
++                .filter(|value| value.is_object())
++                .map(|value| ((*key).to_owned(), value.clone()))
++        })
++        .collect();
++    (!state.is_empty()).then_some(Value::Object(state))
++}
++
++/// Teams applies the subscribe answer, then the join answer, so a key the join answer lacks
++/// keeps the subscribe answer's value.
++fn merged_meeting_state(subscribed: Option<&Value>, joined: Option<Value>) -> Option<Value> {
++    let Some(Value::Object(mut merged)) = subscribed.cloned() else {
++        return joined;
++    };
++    if let Some(Value::Object(joined)) = joined {
++        merged.extend(joined);
++    }
++    Some(Value::Object(merged))
 +}
 +
 +fn joined_conversation(subscribed: &Conversation, answer: &Value) -> Conversation {
@@ -14427,6 +15162,10 @@ index 0000000..c9fa7fa
 +            .chat_thread
 +            .or_else(|| subscribed.chat_thread.clone()),
 +        roster: joined.roster.or_else(|| subscribed.roster.clone()),
++        meeting_state: merged_meeting_state(
++            subscribed.meeting_state.as_ref(),
++            joined.meeting_state,
++        ),
 +    }
 +}
 +
@@ -14871,6 +15610,7 @@ index 0000000..c9fa7fa
 +    fn meeting_join_body_carries_thread_and_meeting_info() {
 +        let target = InviteTarget::Meeting(MeetingTarget {
 +            thread_id: "19:meeting_x@thread.v2".into(),
++            message_id: None,
 +            tenant_id: "tenant".into(),
 +            organizer_id: "organizer".into(),
 +            meeting_data: Some(json!({"meetingCode": "123"})),
@@ -14895,9 +15635,34 @@ index 0000000..c9fa7fa
 +    }
 +
 +    #[test]
++    fn reconnect_readdresses_roster_call_and_media_callbacks_on_the_same_route() {
++        let old = callbacks();
++        let new = CallbackLinks::new("https://example.test/new", old.call_id());
++        let conversation = notification_links_body(&from(), &new);
++        let call = call_links_body(&new);
++        let update = &call["callParticipantUpdate"];
++        for url in [
++            &conversation["roster"]["rosterUpdate"],
++            &conversation["links"]["conversationEnd"],
++            &update["links"]["mediaRenegotiation"],
++            &update["links"]["end"],
++            &update["clientContentForMediaController"]["controlVideoStreaming"],
++            &update["clientContentForMediaController"]["csrcInfo"],
++        ] {
++            assert!(
++                url.as_str()
++                    .unwrap()
++                    .starts_with("https://example.test/new/callAgent/call-1/")
++            );
++        }
++        assert_eq!(conversation["participants"]["from"], from().wire());
++    }
++
++    #[test]
 +    fn meeting_subscribe_is_roster_only() {
 +        let meeting = MeetingTarget {
 +            thread_id: "19:meeting_x@thread.v2".into(),
++            message_id: None,
 +            tenant_id: "tenant".into(),
 +            organizer_id: "organizer".into(),
 +            meeting_data: None,
@@ -15038,6 +15803,65 @@ index 0000000..c9fa7fa
 +            joined_conversation(&subscribed, &json!({})).controller,
 +            "https://conv/subscribed"
 +        );
++    }
++
++    #[test]
++    fn a_meeting_answer_keeps_the_meeting_state_that_is_active_at_join() {
++        let consent = json!({"recordingConsentDetails": {"explicitRecordingConsentEnabled": true, "consentActivelyRequired": true}});
++        let states = json!({"transcription": {"value": {"State": "Active"}, "sequenceNumber": 4}});
++        let subscribed = conversation_from(&json!({
++            "conversationController": "https://conv/subscribed",
++            "links": {},
++            "meetingDetails": {"title": "Standup"},
++        }))
++        .unwrap();
++        assert_eq!(
++            subscribed.meeting_state,
++            Some(json!({"meetingDetails": {"title": "Standup"}}))
++        );
++        let joined = joined_conversation(
++            &subscribed,
++            &json!({
++                "conversationController": "https://conv/joined",
++                "links": {},
++                "meetingDetails": consent,
++                "meetingStates": states,
++            }),
++        );
++        assert_eq!(
++            joined.meeting_state,
++            Some(json!({"meetingDetails": consent, "meetingStates": states}))
++        );
++        let change = crate::recording::RecordingStatus::default()
++            .apply(joined.meeting_state.as_ref().unwrap());
++        assert_eq!(change.consent_required, Some(true));
++        assert_eq!(change.transcription, Some(true));
++        let subscribed_states = conversation_from(&json!({
++            "conversationController": "https://conv/subscribed",
++            "meetingStates": states,
++        }))
++        .unwrap();
++        let details_only = joined_conversation(
++            &subscribed_states,
++            &json!({"conversationController": "https://conv/joined", "meetingDetails": consent}),
++        );
++        assert_eq!(
++            details_only.meeting_state,
++            Some(json!({"meetingDetails": consent, "meetingStates": states}))
++        );
++        let without_state = joined_conversation(
++            &subscribed,
++            &json!({"conversationController": "https://conv/joined", "links": {}}),
++        );
++        assert_eq!(without_state.meeting_state, subscribed.meeting_state);
++        let plain =
++            conversation_from(&json!({"conversationController": "https://conv/c"})).unwrap();
++        assert_eq!(plain.meeting_state, None);
++        let null_details = conversation_from(
++            &json!({"conversationController": "https://conv/c", "meetingDetails": null}),
++        )
++        .unwrap();
++        assert_eq!(null_details.meeting_state, None);
 +    }
 +
 +    #[test]
@@ -15692,7 +16516,7 @@ index 0000000..b473226
 +}
 diff --git a/crates/calling/src/trouter_events.rs b/crates/calling/src/trouter_events.rs
 new file mode 100644
-index 0000000..f4bc073
+index 0000000..ff9c823
 --- /dev/null
 +++ b/crates/calling/src/trouter_events.rs
 @@ -0,0 +1,916 @@
@@ -16204,7 +17028,7 @@ index 0000000..f4bc073
 +}
 +
 +/// Callback URLs the client invents under its Trouter `surl`; Trouter routes them to the socket without registration.
-+#[derive(Debug, Clone)]
++#[derive(Debug, Clone, PartialEq, Eq)]
 +pub struct CallbackLinks {
 +    base: String,
 +    call_id: String,
@@ -16612,6 +17436,26 @@ index 0000000..f4bc073
 +        assert!(!is_acceptance_callback("unifiedPresenceService"));
 +    }
 +}
+diff --git a/crates/calling/src/vaapi_probe.rs b/crates/calling/src/vaapi_probe.rs
+new file mode 100644
+index 0000000..a54f0d3
+--- /dev/null
++++ b/crates/calling/src/vaapi_probe.rs
+@@ -0,0 +1,14 @@
++//! Chat-only stub of the VA-API DRM probe (Linux): there is no hardware
++//! video encoding in this build, so the probe child always reports the
++//! node unsafe and no subprocess hook is installed.
++
++pub const PROBE_FLAG: &str = "--probe-vaapi-drm";
++
++/// Hidden child-process entry point used by the app binary on Linux.
++/// Without libwebrtc/VA-API there is nothing to probe, so exit as failure.
++pub fn run_child(_path: Option<&str>) -> ! {
++    std::process::exit(1);
++}
++
++/// No-op in the chat-only build: no encoder/decoder probes run in-process.
++pub fn install_subprocess_probe() {}
 diff --git a/crates/calling/src/video_frame.rs b/crates/calling/src/video_frame.rs
 new file mode 100644
 index 0000000..143950e
@@ -17225,10 +18069,10 @@ index 0000000..e18ac9f
 +}
 diff --git a/crates/calling/src/wav_dump.rs b/crates/calling/src/wav_dump.rs
 new file mode 100644
-index 0000000..55aa62e
+index 0000000..0bc4826
 --- /dev/null
 +++ b/crates/calling/src/wav_dump.rs
-@@ -0,0 +1,137 @@
+@@ -0,0 +1,131 @@
 +use std::fs::File;
 +use std::io::{BufWriter, Seek, SeekFrom, Write};
 +use std::path::{Path, PathBuf};
@@ -17300,13 +18144,7 @@ index 0000000..55aa62e
 +}
 +
 +impl StageDumps {
-+    pub const STAGES: [&str; 5] = [
-+        "0-far-end",
-+        "1-raw",
-+        "2-echo-highpass",
-+        "3-gain",
-+        "4-noise-gain",
-+    ];
++    pub const STAGES: [&str; 5] = ["0-far-end", "1-raw", "2-echo-highpass", "3-gain", "4-noise"];
 +
 +    pub fn from_env() -> Option<StageDumps> {
 +        let directory = PathBuf::from(std::env::var_os(AUDIO_DUMP_ENV)?);
@@ -17363,15 +18201,15 @@ index 0000000..55aa62e
 +            .map(|entry| entry.unwrap().file_name().into_string().unwrap())
 +            .collect();
 +        assert_eq!(names.len(), StageDumps::STAGES.len());
-+        assert!(names.iter().any(|name| name.ends_with("4-noise-gain.wav")));
++        assert!(names.iter().any(|name| name.ends_with("4-noise.wav")));
 +    }
 +}
 diff --git a/crates/calling/src/whiteboard.rs b/crates/calling/src/whiteboard.rs
 new file mode 100644
-index 0000000..45a74ec
+index 0000000..f22f948
 --- /dev/null
 +++ b/crates/calling/src/whiteboard.rs
-@@ -0,0 +1,172 @@
+@@ -0,0 +1,173 @@
 +use serde_json::Value;
 +use session::{Method, Request, SPACES, Scope, Session};
 +
@@ -17532,6 +18370,7 @@ index 0000000..45a74ec
 +    fn the_board_request_names_the_meeting() {
 +        let target = MeetingTarget {
 +            thread_id: "19:meeting_x@thread.v2".into(),
++            message_id: None,
 +            tenant_id: "t-1".into(),
 +            organizer_id: "o-1".into(),
 +            meeting_data: None,
@@ -17887,3 +18726,154 @@ index 0000000..5d4f1d2
 +    "type": "Delta"
 +  }
 +}
+diff --git a/crates/calling/tests/fixtures/teams_p2p_offer.sdp b/crates/calling/tests/fixtures/teams_p2p_offer.sdp
+new file mode 100644
+index 0000000..67a285c
+--- /dev/null
++++ b/crates/calling/tests/fixtures/teams_p2p_offer.sdp
+@@ -0,0 +1,144 @@
++v=0
++o=- 0 0 IN IP4 192.0.2.1
++s=session
++c=IN IP4 192.0.2.1
++b=CT:4000
++t=0 0
++a=x-mediabw:main-video send=12000;recv=12000
++a=group:BUNDLE audio_0 video_1
++m=audio 3480 RTP/SAVP 109 108 104 102 9 111 18 0 8 103 97 13 118 117 120 101
++a=x-ssrc-range:60082-60082
++a=rtcp-fb:* x-message app send:dsh,x-gain recv:dsh,x-gain
++a=rtcp-fb:* nack
++a=rtcp-fb:* transport-cc
++a=rtcp-rsize
++a=label:main-audio
++a=x-source:main-audio
++a=ice-ufrag:abcd
++a=ice-pwd:abcdefghijklmnopqrstuvwx
++a=candidate:8 1 UDP 1258287615 192.0.2.1 3480 typ relay raddr 192.0.2.1 rport 50000 MTURNID 18360964928163898315
++a=candidate:8 2 UDP 1258287102 192.0.2.1 3481 typ relay raddr 192.0.2.1 rport 50001 MTURNID 15674170705013573560
++a=x-candidate-info:8 network-type=wlan
++a=candidate:6 1 UDP 2130703871 192.0.2.1 50000 typ host
++a=candidate:6 2 UDP 2130703358 192.0.2.1 50001 typ host
++a=x-candidate-info:6 network-type=wlan
++a=candidate:3 1 TCP-ACT 2121005566 192.0.2.1 50000 typ host
++a=candidate:3 2 TCP-ACT 2121005566 192.0.2.1 50000 typ host
++a=x-candidate-info:3 network-type=wlan
++a=candidate:7 1 UDP 1694495743 192.0.2.1 50000 typ srflx raddr 192.0.2.1 rport 50000
++a=candidate:7 2 UDP 1694495230 192.0.2.1 50001 typ srflx raddr 192.0.2.1 rport 50001
++a=x-candidate-info:7 network-type=wlan
++a=candidate:9 1 UDP 1258287103 192.0.2.1 3480 typ relay raddr 192.0.2.1 rport 50000 MTURNID 18360964928163898315
++a=candidate:9 2 UDP 1258286590 192.0.2.1 3481 typ relay raddr 192.0.2.1 rport 50001 MTURNID 15674170705013573560
++a=x-candidate-info:9 network-type=wlan
++a=candidate:10 1 TCP-ACT 1684794366 192.0.2.1 59611 typ srflx raddr 192.0.2.1 rport 50009
++a=candidate:10 2 TCP-ACT 1684794366 192.0.2.1 59611 typ srflx raddr 192.0.2.1 rport 50009
++a=x-candidate-info:10 network-type=wlan
++a=candidate:11 1 TCP-PASS 1248193022 192.0.2.1 57050 typ relay raddr 192.0.2.1 rport 59611
++a=candidate:11 2 TCP-PASS 1248193022 192.0.2.1 57050 typ relay raddr 192.0.2.1 rport 59611
++a=x-candidate-info:11 network-type=wlan
++a=candidate:12 1 TCP-ACT 1248585726 192.0.2.1 57050 typ relay raddr 192.0.2.1 rport 59611
++a=candidate:12 2 TCP-ACT 1248585726 192.0.2.1 57050 typ relay raddr 192.0.2.1 rport 59611
++a=x-candidate-info:12 network-type=wlan
++a=crypto:1 AES_CM_128_HMAC_SHA1_32 inline:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA|2^31
++a=crypto:2 AES_CM_128_HMAC_SHA1_80 inline:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA|2^31
++a=crypto:3 AES_CM_128_HMAC_SHA1_80 192.0.2.1
++a=crypto:4 AEAD_AES_256_GCM inline:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA|2^31
++a=crypto:5 AEAD_AES_256_GCM 192.0.2.1
++a=fingerprint:sha-256 AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99
++a=maxptime:200
++a=rtcp:3481
++a=mid:audio_0
++a=rtpmap:109 SATINFB/48000/2
++a=fmtp:109 decoderversion=1
++a=rtpmap:108 SATIN/48000
++a=rtpmap:104 SILK/16000
++a=fmtp:104 useinbandfec=0; usedtx=0
++a=rtpmap:102 opus/48000/2
++a=fmtp:102 maxplaybackrate=16000; sprop-maxcapturerate=16000; useinbandfec=1; usedtx=1; minptime=10
++a=rtpmap:9 G722/8000
++a=rtpmap:111 SIREN/16000
++a=fmtp:111 bitrate=16000
++a=rtpmap:18 G729/8000
++a=rtpmap:0 PCMU/8000
++a=rtpmap:8 PCMA/8000
++a=rtpmap:103 SILK/8000
++a=fmtp:103 useinbandfec=0; usedtx=0
++a=rtpmap:97 RED/8000
++a=rtpmap:13 CN/8000
++a=rtpmap:118 CN/16000
++a=rtpmap:117 CN/24000
++a=rtpmap:120 CN/48000
++a=rtpmap:101 telephone-event/8000
++a=fmtp:101 0-16
++a=rtcp-mux
++a=ptime:20
++a=extmap:1 http:\\www.webrtc.org\experiments\rtp-hdrext\abs-send-time
++a=extmap:3 http:\\skype.com\experiments\rtp-hdrext\fast_bandwidth_feedback#version_3
++a=x-bwealgorithm:rmestimator bwc packetpair webrtc
++m=video 3480 RTP/SAVP 119 100 122 125 107 99 114 115 123
++c=IN IP4 192.0.2.1
++a=x-ssrc-range:60083-60182
++a=ssrc-group:FID 60083 60133
++a=rtcp-fb:* x-message app send:src,x-pli recv:src,x-pli
++a=rtcp-fb:* nack
++a=rtcp-fb:* nack pli
++a=rtcp-fb:* goog-remb
++a=rtcp-fb:* transport-cc
++a=rtcp-rsize
++a=label:main-video
++a=x-source:main-video
++a=ice-ufrag:abcd
++a=ice-pwd:abcdefghijklmnopqrstuvwx
++a=candidate:8 1 UDP 1258287615 192.0.2.1 3480 typ relay raddr 192.0.2.1 rport 50026 MTURNID 14938924457751333887
++a=candidate:8 2 UDP 1258287102 192.0.2.1 3481 typ relay raddr 192.0.2.1 rport 50027 MTURNID 10199217693896611612
++a=x-candidate-info:8 network-type=wlan
++a=candidate:6 1 UDP 2130703871 192.0.2.1 50026 typ host
++a=candidate:6 2 UDP 2130703358 192.0.2.1 50027 typ host
++a=x-candidate-info:6 network-type=wlan
++a=candidate:3 1 TCP-ACT 2121005566 192.0.2.1 50020 typ host
++a=candidate:3 2 TCP-ACT 2121005566 192.0.2.1 50020 typ host
++a=x-candidate-info:3 network-type=wlan
++a=candidate:7 1 UDP 1694495743 192.0.2.1 50026 typ srflx raddr 192.0.2.1 rport 50026
++a=candidate:7 2 UDP 1694495230 192.0.2.1 50027 typ srflx raddr 192.0.2.1 rport 50027
++a=x-candidate-info:7 network-type=wlan
++a=candidate:9 1 UDP 1258287103 192.0.2.1 3480 typ relay raddr 192.0.2.1 rport 50026 MTURNID 14938924457751333887
++a=candidate:9 2 UDP 1258286590 192.0.2.1 3481 typ relay raddr 192.0.2.1 rport 50027 MTURNID 10199217693896611612
++a=x-candidate-info:9 network-type=wlan
++a=candidate:10 1 TCP-ACT 1684794366 192.0.2.1 61504 typ srflx raddr 192.0.2.1 rport 50037
++a=candidate:10 2 TCP-ACT 1684794366 192.0.2.1 61504 typ srflx raddr 192.0.2.1 rport 50037
++a=x-candidate-info:10 network-type=wlan
++a=candidate:11 1 TCP-PASS 1248193022 192.0.2.1 54727 typ relay raddr 192.0.2.1 rport 61504
++a=candidate:11 2 TCP-PASS 1248193022 192.0.2.1 54727 typ relay raddr 192.0.2.1 rport 61504
++a=x-candidate-info:11 network-type=wlan
++a=candidate:12 1 TCP-ACT 1248585726 192.0.2.1 54727 typ relay raddr 192.0.2.1 rport 61504
++a=candidate:12 2 TCP-ACT 1248585726 192.0.2.1 54727 typ relay raddr 192.0.2.1 rport 61504
++a=x-candidate-info:12 network-type=wlan
++a=crypto:1 AES_CM_128_HMAC_SHA1_32 inline:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA|2^31
++a=crypto:2 AES_CM_128_HMAC_SHA1_80 inline:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA|2^31
++a=crypto:3 AES_CM_128_HMAC_SHA1_80 192.0.2.1
++a=crypto:4 AEAD_AES_256_GCM inline:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA|2^31
++a=crypto:5 AEAD_AES_256_GCM 192.0.2.1
++a=fingerprint:sha-256 AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99
++a=rtcp:3481
++a=mid:video_1
++a=rtpmap:119 X-MSAV1/90000
++a=rtpmap:100 rtx/90000
++a=fmtp:100 apt=119
++a=rtpmap:122 X-H264UC/90000
++a=fmtp:122 packetization-mode=1;mst-mode=NI-TC
++a=rtpmap:125 rtx/90000
++a=fmtp:125 apt=122
++a=rtpmap:107 H264/90000
++a=fmtp:107 profile-level-id=42C02A;packetization-mode=1;max-mbps=3600;max-fs=240;max-br=208;max-fps=1500
++a=rtpmap:99 rtx/90000
++a=fmtp:99 apt=107
++a=rtpmap:114 H265v2/90000
++a=rtpmap:115 rtx/90000
++a=fmtp:115 apt=114
++a=rtpmap:123 x-ulpfecuc/90000
++a=rtcp-mux
++a=extmap:1 http:\\www.webrtc.org\experiments\rtp-hdrext\abs-send-time
++a=extmap:2 http:\\skype.com\experiments\rtp-hdrext\frame-counters
++a=extmap:3 http:\\skype.com\experiments\rtp-hdrext\fast_bandwidth_feedback#version_3
++a=x-bwealgorithm:rmestimator bwc packetpair webrtc
+\ No newline at end of file

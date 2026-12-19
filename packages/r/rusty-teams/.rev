@@ -8,4 +8,12 @@
 - devel SR 1405989 accepted 2026-12-17; devel TW/16.1 x86_64 green, aarch64 in flight</comment>
     <requestid>1406819</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>8bca66ebd3319374f71f6deca3fb3ea3</srcmd5>
+    <version>0.11.0</version>
+    <time>1797715683</time>
+    <user>dimstar_suse</user>
+    <comment>Update rusty-teams to 0.11.0.</comment>
+    <requestid>1407354</requestid>
+  </revision>
 </revisionlist>
