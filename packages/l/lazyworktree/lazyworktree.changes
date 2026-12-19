@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:09:27 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.54.0:
+  This release introduces a new compact layout mode optimized for
+  narrow terminals, alongside improved Git configuration isolation
+  during test runs.
+  * Features
+    - Compact Layout Mode: Added a single-pane layout mode designed
+      for narrow screens and mobile terminal emulators. It
+      automatically engages on terminals narrower than 80 columns
+      (controlled via auto_compact, enabled by default) and can be
+      cycled manually using L or set via layout: compact. Includes
+      condensed headers and footers, narrow-view table formatting,
+      and simplified navigation using Esc to return to the worktree
+      pane.
+  * Bug Fixes
+    - Test Environment Git Isolation: Scratch test repositories now
+      ignore ambient system and global Git configurations (such as
+      commit.gpgsign or custom default branches), preventing local
+      user configurations from causing unexpected test failures.
+
+-------------------------------------------------------------------
 Sat Dec 12 10:11:45 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.53.0:
