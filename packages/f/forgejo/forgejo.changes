@@ -1,4 +1,76 @@
 -------------------------------------------------------------------
+Thu Dec 17 20:26:21 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- update to 17.0.4:
+  - Security bug fixes
+    - PR: fix: prevent unexpected writes outside temp dir during
+      repo initialization. A user with access to create
+      repositories can exploit a race condition and a path
+      sanitization bug to write to arbitrary files on the host
+      system where Forgejo runs, as the user the Forgejo daemon is
+      running as. This can be used to perform a remote code
+      execution attack against the system. When initializing a new
+      repository with templated README.md, .gitignore, or LICENSE
+      file content, Forgejo creates a repository in a temporary
+      directory, clones the new repository from a bare repo, writes
+      the new file content, and then pushes the commit to the new
+      repository. A race condition is possible that causes the
+      cloned repository to be user-initialized content, rather than
+      an empty repository. This race condition could be abused to
+      place symlinks to sensitive files into the temporary
+      directory, and those symlinks would be written through during
+      repository initialization. Forgejo now sandboxes the writes
+      to the temporary repository, preventing any content from
+      escaping the temporary repository. Potential race conditions
+      which could initialize the repository with unexpected content
+      are not addressed by this patch, but those race conditions
+      have no known security impact and will be addressed by later
+      routine bugfix patches.
+    - PR: fix: require basic auth to create user SSH keys. An
+      access token or authorized integration with write:user access
+      could create new SSH keys on the user which would escalate
+      their access beyond the intended restriction. Combined
+      between SSH access and SSH-key HTTP signing, all repositories
+      and all APIs would be accessible to the newly added SSH key.
+      To prevent this escalation, Forgejo now requires basic
+      username/password authentication to the POST /user/keys API,
+      matching the same restriction that exists on the POST
+      /user/tokens API.
+    - PR: fix: prevent proc-receive hook from operating on wiki
+      repos. Forgejo's proc-receive git hook was not aware of
+      whether it was operating on a code repository, or a wiki
+      repository, and performed all modifications against the code
+      repository. Modifications to wiki repositories require
+      different permission checks that are more accessible. By
+      abusing this error in the proc-receive implementation, it was
+      possible to rewrite another user's PRs to point to different
+      commits. proc-receive no longer performs any actions on wiki
+      repositories.
+    - PR: fix: branch protection file-protection bypass by quoted
+      filenames. When evaluating a branch protection rule for
+      changed files in the pre-receive hook, Forgejo read git
+      command output in a way which didn't handle quoted filenames.
+      As a result, filenames that should have matched branch
+      protection rules were able to bypass those rules. The git
+      command output parsing has been corrected.
+    - PR: fix: the commit status previously accepted all valid
+      URIs, including javascript. This has now been restricted to
+      HTTP and HTTPS URLs to prevent XSS by clicking on the commit
+      status.
+  - Bug fixes
+    - PR (backported): fix: incoming email system prevents clean
+      server shutdown
+    - PR (backported): fix: don't recommend LTS when it is older
+      than current release
+    - PR (backported): fix(api): return 422 when creating a team
+      without units
+  - Included for completeness but not user-facing (chores, etc.)
+    - PR: Update module github.com/go-chi/chi/v5 to v5.5.0
+      [SECURITY] (v17.0/forgejo)
+    - PR: Update module golang.org/x/net to v0.64.0 [SECURITY]
+      (v17.0/forgejo)
+
+-------------------------------------------------------------------
 Thu Dec 10 15:43:39 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - update to 17.0.3:
