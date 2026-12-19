@@ -162,8 +162,8 @@
 # _md5.cpython-38m-x86_64-linux-gnu.so
 %define dynlib() %{sitedir}/lib-dynload/%{1}.cpython-%{abi_tag}-%{archname}-%{_os}%{?_gnu}%{?armsuffix}.so
 Name:           %{python_pkg_name}%{psuffix}
-Version:        3.16.0~a2
-%define         tarversion 3.16.0a2
+Version:        3.16.0~a3
+%define         tarversion 3.16.0a3
 %define         tarname    Python-%{tarversion}
 Release:        0
 Summary:        Python 3 Interpreter
@@ -193,9 +193,9 @@ Source100:      PACKAGING-NOTES
 # PATCH-FEATURE-UPSTREAM F00251-change-user-install-location.patch bsc#[0-9]+ mcepl@suse.com
 # Fix installation in /usr/local (boo#1071941), originally from Fedora
 # https://src.fedoraproject.org/rpms/python3/blob/master/f/00251-change-user-install-location.patch
-# Set values of prefix and exec_prefix in distutils install command
-# to /usr/local if executable is /usr/bin/python* and RPM build
-# is not detected to make pip and distutils install into separate location
+# Set values of base and platbase in sysconfig from /usr to /usr/local
+# when RPM build is not detected to make pip and similar tools install
+# into a separate location.
 Patch02:        F00251-change-user-install-location.patch
 # support finding packages in /usr/local, install to /usr/local by default
 Patch03:        python-3.3.0b1-localpath.patch
@@ -310,7 +310,7 @@ Recommends:     %{python_pkg_name}-pip
 %{?suse_build_hwcaps_libs}
 
 %description
-Python 3 is modern interpreted, object-oriented programming language,
+Python 3 is a modern interpreted, object-oriented programming language,
 often compared to Tcl, Perl, Scheme, or Java.  You can find an overview
 of Python in the documentation and tutorials included in the python3-doc
 package.
@@ -458,9 +458,6 @@ This package contains header files, a static library, and development
 tools for building Python modules, extending the Python interpreter or
 embedding Python in applications.
 
-This also includes the Python distutils, which were in the Python
-package up to version 2.2.2.
-
 %package -n %{python_pkg_name}-testsuite
 Summary:        Unit tests for Python and its standard library
 Requires:       %{python_pkg_name} = %{version}
@@ -482,7 +479,7 @@ often compared to Tcl, Perl, Scheme, or Java.  You can find an overview
 of Python in the documentation and tutorials included in the python-doc
 (HTML) or python-doc-pdf (PDF) packages.
 
-This package contains libpython3.2 shared library for embedding in
+This package contains libpython%{so_version} shared library for embedding in
 other applications.
 
 %prep
@@ -720,7 +717,7 @@ done
 for library in \
     array binascii _bisect _bz2 cmath _codecs_* \
     _csv _ctypes _decimal fcntl grp \
-    _hashlib _heapq _hmac _json _lsprof _lzma math mmap _math_integer \
+    _hashlib _heapq _hmac _json _lsprof _lzma mmap \
     _multibytecodec _multiprocessing _pickle _posixshmem \
     _posixsubprocess _queue _random resource select _ssl _socket \
     _statistics _struct syslog termios _testbuffer _testimportmultiple \
@@ -733,6 +730,7 @@ for library in \
 do
     eval rm "%{buildroot}%{sitedir}/lib-dynload/$library.*"
 done
+rm -r %{buildroot}%{sitedir}/lib-dynload/math
 
 # Idle is not packaged in base due to the appstream-glib dependency
 # and even more because of the dependency on tkinter and thus Tcl/Tk
@@ -1005,9 +1003,10 @@ fi
 %{dynlib _json}
 %{dynlib _lsprof}
 %{dynlib _lzma}
-%{dynlib math}
+%dir %{sitedir}/lib-dynload/math
+%{dynlib math/__init__}
+%{dynlib math/integer}
 %{dynlib mmap}
-%{dynlib _math_integer}
 %{dynlib _multibytecodec}
 %{dynlib _multiprocessing}
 %{dynlib _pickle}

@@ -70,4 +70,41 @@ I get old revision. Lovely.</comment>
       when the caller specifies ca_certs. (bsc#1290435)</comment>
     <requestid>1401516</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>1099e13c2d4f3e9e1063e12e4f935707</srcmd5>
+    <version>3.16.0~a3</version>
+    <time>1797715573</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to Python 3.16.0a3.
+  - Security
+    - CVE-2026-147483 (bsc#1294971), gh-163335:
+      http.client.HTTPResponse now raises HTTPException if
+      the server’s response contains multiple different
+      Content-Length values. This complies with RFC 9112 to help
+      prevent response splitting attacks.
+    - gh-162577: Update zstd to v1.6.0 in Android, iOS, and
+      Windows builds to address CVE-2026-124851.
+    - gh-162493: Update bundled libexpat to version 2.11.0 for
+      the fixes to CVE-2026-124317, CVE-2026-128241, and CVE
+      2026-134703.
+    - CVE-2026-16052 (bsc#1290439), gh-161707: http.cookies now
+      raises CookieError on any attempt to set a value string
+      that contains the reserved separator character ; to any
+      attribute except comment.
+    - gh-158907: ProxyBasicAuthHandler and ProxyDigestAuthHandler
+      no longer send credentials in response to 407 from a direct
+      origin. A scheme-less lookup against the origin host could
+      match passwords stored for an HTTPS URL and retry the
+      cleartext request with Proxy-Authorization.
+    - CVE-2026-115559 (bsc#1294214), gh-160370:
+      imaplib.IMAP4.starttls() can lead to plaintext response
+      injection.
+    - CVE-2026-115557 (bsc#1287903), gh-160042: Ensure
+      user safety even without certificate revocation configured and
+      add denylist for known compromised certificates to the ssl
+      module.
+    - CVE-2026-114583 (bsc#1288258), gh-160098:
+      tarfile.tar_filter path traversal bypass allows writing</comment>
+    <requestid>1407276</requestid>
+  </revision>
 </revisionlist>
