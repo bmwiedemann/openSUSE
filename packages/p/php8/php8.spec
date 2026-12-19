@@ -113,10 +113,23 @@ BuildRequires:  net-snmp-devel
 BuildRequires:  openldap2-devel
 BuildRequires:  pkgconfig
 BuildRequires:  postfix
-%if 0%{suse_version} >= 1600
-BuildRequires:  postgresql-devel
-%else
+#
+# The version of postgresqlXX-devel must match with the major version of libpq5
+# PHP searches for capabilities in libpq5 and the include headers must match
+# that version in order to prevent nasty surprises. Note that postgresql-devel
+# is unfortunately one or two versions behind the major version of libpq5)
+#
+%if 0%{?sle_version} <= 150500 && !0%{?is_opensuse}
 BuildRequires:  postgresql17-devel
+BuildRequires:  libpq5 >= 17, libpq5 < 18
+%else
+%if 0%{?suse_version} < 1699
+BuildRequires:  postgresql18-devel
+BuildRequires:  libpq5 >= 18, libpq5 < 19
+%else
+BuildRequires:  postgresql19-devel
+BuildRequires:  libpq5 >= 19, libpq5 < 20
+%endif
 %endif
 BuildRequires:  re2c
 BuildRequires:  tcpd-devel

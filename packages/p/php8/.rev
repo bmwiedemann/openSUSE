@@ -2233,4 +2233,12 @@
     - Fixed use-after-free when the error handler releases a string</comment>
     <requestid>1406832</requestid>
   </revision>
+  <revision rev="119" vrev="2">
+    <srcmd5>e22cdc138698e77bfbb1d7aab0468e0d</srcmd5>
+    <version>8.5.14</version>
+    <time>1797715343</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1407122</requestid>
+  </revision>
 </revisionlist>

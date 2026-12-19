@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:11:41 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- The version of postgresqlXX-devel must match with the major version of
+  libpq5. PHP searches for capabilities in libpq5 and the include headers
+  must match that version in order to prevent nasty surprises. Note that
+  postgresql-devel is unfortunately one or two versions behind the major
+  version of libpq5) [boo#1294533]
+
+-------------------------------------------------------------------
+Fri Dec 18 13:39:31 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Always build with atleast pg17 because PQclosePrepared is needed
+  by PDO and this was only introduced there. We should also force a
+  libpg5 of at least 17 then.
+
+-------------------------------------------------------------------
 Thu Dec 17 14:28:29 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - version update to 8.5.14
