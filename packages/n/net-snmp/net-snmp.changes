@@ -7,6 +7,17 @@ Thu Dec 10 23:08:21 UTC 2026 - Alexander Bergmann <abergmann@suse.com>
   * net-snmp-5.9.5.2-smux-nonblocking-accept.patch
 
 -------------------------------------------------------------------
+Sat Nov 28 12:02:12 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests: run make test in %check. Tests
+  were dropped in 2018 because most of them failed; that does not
+  reproduce with 5.9.5.2.
+- Add net-tools-deprecated for netstat, used by the test harness
+  to find free ports.
+- Skip T070com2sec: the SUSE netgroups patch logs a second error
+  for an unresolvable com2sec source and the test expects one.
+
+-------------------------------------------------------------------
 Tue May 12 12:09:25 UTC 2026 - Alexander Bergmann <abergmann@suse.com>
 
 - net-snmp Immutable Mode adaptation
