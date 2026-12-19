@@ -1,0 +1,48 @@
+From: Martin Pluskal <mpluskal@suse.com>
+Subject: test(multipart): record only test-thread sleeps in no_sleep fixture
+Upstream PR: https://github.com/langchain-ai/langsmith-python/pull/173
+
+Patching urllib3.util.retry.time.sleep patches the stdlib time module
+process-wide, so the mock also recorded sleeps from background threads
+(e.g. a client retrying GET /info against the real API when there is no
+network), intermittently polluting call_args_list with an extra backoff
+entry ([2, 2.0, 2, 2] instead of [2] * 3). Only record sleeps from the
+thread running the test; the retries under test are synchronous on
+that thread.
+
+diff --git a/tests/unit_tests/test_multipart_retry_matrix.py b/tests/unit_tests/test_multipart_retry_matrix.py
+--- a/tests/unit_tests/test_multipart_retry_matrix.py
++++ b/tests/unit_tests/test_multipart_retry_matrix.py
+@@ -94,9 +94,29 @@ def endpoint(socket_enabled):
+ 
+ @pytest.fixture
+ def no_sleep():
+-    """Keep urllib3's backoff decisions, drop the wall-clock cost."""
+-    with mock.patch("urllib3.util.retry.time.sleep") as slept:
+-        yield slept
++    """Keep urllib3's backoff decisions, drop the wall-clock cost.
++
++    Patching ``time.sleep`` is process-wide -- ``urllib3.util.retry.time``
++    is the stdlib ``time`` module -- so a mock would also record sleeps from
++    background threads (e.g. a client retrying ``GET /info`` against the
++    real API when there is no network). Only sleeps from the thread running
++    the test count; the client retries under test are synchronous and run
++    on that thread.
++    """
++    test_thread = threading.get_ident()
++    calls = []
++
++    def _sleep(seconds):
++        if threading.get_ident() == test_thread:
++            calls.append(mock.call(seconds))
++
++    class _Slept:
++        @property
++        def call_args_list(self):
++            return calls
++
++    with mock.patch("urllib3.util.retry.time.sleep", _sleep):
++        yield _Slept()
+ 
+ 
+ def _ops(n_runs=1):

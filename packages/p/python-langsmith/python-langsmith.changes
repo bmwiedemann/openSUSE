@@ -1,4 +1,41 @@
 -------------------------------------------------------------------
+Sat Dec 19 19:23:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Add langsmith-no-sleep-thread-filter.patch
+  (langchain-ai/langsmith-python#173): the no_sleep fixture
+  in test_multipart_retry_matrix now records only sleeps
+  from the test thread, so background-thread time.sleep
+  (e.g. GET /info retries with no network) no longer
+  intermittently fails
+  test_retry_after_header_value_drives_the_delay
+- Drop the test_app_loop_does_not_back_off deselect from
+  %check; the same fix covers it
+- No security fixes
+
+-------------------------------------------------------------------
+Wed Dec 16 09:31:47 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.17.0:
+  * 0.17.0: annotation queues items.list now returns
+    bidirectional cursor pagination and exposes
+    previous_cursor; cursor-paginated trace runs endpoint
+  * 0.17.0: BYOC custom domains for AWS/GCP data planes;
+    CLI/MCP catalog exposes org model prices, project end
+    users, prompt repos/commits and user groups
+  * 0.17.0: one-call raven-1 trajectory model evaluators;
+    experiment webhook support with SDK end_time; fleet
+    agent/thread operations; regional GCS sandbox mounts
+  * 0.17.0: validate scores against explicit feedback
+    configs; reject non-MCP servers in wrap_mcp_server;
+    async spans on the event loop for batched traces
+  * 0.16.11: replace orjson with meteorjson >= 3.13.0
+    (Rust extension) for JSON serialization
+  * 0.16.11, 0.16.12: fix schemas import on pydantic < 2.9;
+    stop DeprecationWarning on wrappers import; BYOC data
+    plane hostnames
+  * No security fixes
+
+-------------------------------------------------------------------
 Tue Dec  8 16:58:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.16.10:

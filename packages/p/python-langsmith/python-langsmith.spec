@@ -17,7 +17,7 @@
 
 
 Name:           python-langsmith
-Version:        0.16.10
+Version:        0.17.0
 Release:        0
 Summary:        Client library for the LangSmith LLM tracing and evaluation platform
 License:        MIT
@@ -25,6 +25,8 @@ URL:            https://github.com/langchain-ai/langsmith-python
 Source:         https://files.pythonhosted.org/packages/source/l/langsmith/langsmith-%{version}.tar.gz
 # PATCH-FIX-OPENSUSE langsmith-uuid-utils-1.0-compat.patch mpluskal@suse.com -- support uuid-utils 1.0 uuid7(nanoseconds=...); 0.x timestamp=/nanos= removed, breaks %check with TypeError
 Patch1:         langsmith-uuid-utils-1.0-compat.patch
+# PATCH-FIX-UPSTREAM langsmith-no-sleep-thread-filter.patch https://github.com/langchain-ai/langsmith-python/pull/173 -- no_sleep fixture recorded time.sleep from background threads (process-wide patch); intermittently fails test_retry_after_header_value_drives_the_delay
+Patch2:         langsmith-no-sleep-thread-filter.patch
 BuildRequires:  %{python_module hatch-fancy-pypi-readme}
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}
@@ -33,7 +35,7 @@ BuildRequires:  python-rpm-macros
 Requires:       python-anyio >= 3.5.0
 Requires:       python-distro >= 1.7.0
 Requires:       python-httpx2 >= 2
-Requires:       python-orjson >= 3.9.14
+Requires:       python-meteorjson >= 3.13.0
 Requires:       python-packaging >= 23.2
 Requires:       python-pydantic >= 2
 Requires:       python-requests >= 2.0.0
@@ -53,6 +55,7 @@ BuildRequires:  %{python_module distro >= 1.7.0}
 BuildRequires:  %{python_module freezegun}
 BuildRequires:  %{python_module httpx2 >= 2}
 BuildRequires:  %{python_module httpx}
+BuildRequires:  %{python_module meteorjson >= 3.13.0}
 BuildRequires:  %{python_module multipart}
 # The otel exporter tests need opentelemetry.exporter.otlp.proto.http, which
 # ships in its own distribution, not in opentelemetry-sdk; _import_otel_client()
@@ -60,7 +63,6 @@ BuildRequires:  %{python_module multipart}
 # ImportError instead of testing the endpoint resolution.
 BuildRequires:  %{python_module opentelemetry-exporter-otlp-proto-http >= 1.30.0}
 BuildRequires:  %{python_module opentelemetry-sdk >= 1.30.0}
-BuildRequires:  %{python_module orjson >= 3.9.14}
 BuildRequires:  %{python_module packaging >= 23.2}
 BuildRequires:  %{python_module pydantic >= 2}
 BuildRequires:  %{python_module pytest-asyncio}
@@ -108,7 +110,7 @@ export PYTHONPATH="$PWD/tests/httpx2_alias${PYTHONPATH:+:$PYTHONPATH}"
 # Unit tests only: --ignore wrappers/sandbox/cli/evaluation, client and
 # helper files (optional providers, langchain-core cycle, upstream skip,
 # git-only bench), plus fragile -k deselects (concurrency, wall-clock, races).
-%pytest tests/unit_tests -p no:langsmith_plugin --ignore tests/unit_tests/wrappers --ignore tests/unit_tests/sandbox --ignore tests/unit_tests/cli --ignore tests/unit_tests/evaluation --ignore tests/unit_tests/test_async_client.py --ignore tests/unit_tests/test_client.py --ignore tests/unit_tests/test_run_helpers.py --ignore tests/unit_tests/test_hybrid_tracing.py --ignore tests/unit_tests/test_background_thread.py -k 'not test_client_gc and not test_git_info and not test_as_runnable and not test_admission_under_concurrency and not test_extract_string_nodes_scales_linearly and not test_langchain_tool_attributes_reach_otel_spans and not test_refresh_failure_keeps_stale and not test_app_loop_does_not_back_off and not test_warning_lists_every_run_in_the_batch and not test_warning_message_when_not_retryable'
+%pytest tests/unit_tests -p no:langsmith_plugin --ignore tests/unit_tests/wrappers --ignore tests/unit_tests/sandbox --ignore tests/unit_tests/cli --ignore tests/unit_tests/evaluation --ignore tests/unit_tests/test_async_client.py --ignore tests/unit_tests/test_client.py --ignore tests/unit_tests/test_run_helpers.py --ignore tests/unit_tests/test_hybrid_tracing.py --ignore tests/unit_tests/test_background_thread.py -k 'not test_client_gc and not test_git_info and not test_as_runnable and not test_admission_under_concurrency and not test_extract_string_nodes_scales_linearly and not test_langchain_tool_attributes_reach_otel_spans and not test_refresh_failure_keeps_stale and not test_warning_lists_every_run_in_the_batch and not test_warning_message_when_not_retryable'
 # test_warning_lists_every_run_in_the_batch,
 # test_warning_message_when_not_retryable: offline buildroot adds extra
 # warnings, so _only_warning sees 3 not 1 (aarch64 red, x86_64 green).

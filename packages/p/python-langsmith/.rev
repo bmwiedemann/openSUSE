@@ -619,4 +619,13 @@ consumer passes the removed arguments.
     <comment>Update python-langsmith to 0.16.10: py3.14 import DeprecationWarning fix, v1 sunset 2027-02-15</comment>
     <requestid>1404049</requestid>
   </revision>
+  <revision rev="52" vrev="1">
+    <srcmd5>cdfd2aa8326dac311d6c62ab0132648a</srcmd5>
+    <version>0.17.0</version>
+    <time>1797715673</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langsmith to 0.17.0: orjson replaced by meteorjson, annotation pagination, BYOC domains.
+- Includes test-thread sleep fix; upstream langchain-ai/langsmith-python#173.</comment>
+    <requestid>1407375</requestid>
+  </revision>
 </revisionlist>
