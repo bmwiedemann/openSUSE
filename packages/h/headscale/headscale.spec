@@ -16,6 +16,9 @@
 #
 
 
+%define alpha_version 0.30.0~alpha.1
+%define alpha_dir headscale-%{alpha_version}
+
 Name:           headscale
 Version:        0.29.8
 Release:        0
@@ -29,6 +32,9 @@ Source3:        headscale.tmpfs.conf
 Source4:        headscale.systemd.service
 Source5:        config-example.yaml
 Source6:        derp-example.yaml
+Source10:       %{alpha_dir}.tar.zst
+Source11:       vendor-0.30.tar.zst
+Source12:       README-0.30.md
 BuildRequires:  go >= 1.27.3
 BuildRequires:  sysuser-shadow
 BuildRequires:  sysuser-tools
@@ -49,6 +55,12 @@ a small open-source organisation.
 %prep
 %autosetup -a1 -p1
 
+tar xf %{SOURCE10}
+pushd %{alpha_dir}
+tar xf %{SOURCE11}
+popd
+cp %{SOURCE12} .
+
 %build
 # currently setting the version and commit hash via ldflags does
 # not look functional. So we patch the values in via perl for now.
@@ -65,6 +77,15 @@ rm -f ${version_file}.bak
 # non_working_ldflags='-ldflags "-X main.version=%{version} -X ${version_prefix}.Version=%{version} -X ${version_prefix}.GitCommitHash=v%{version} -X ${version_prefix}.BuildTime=${BUILD_DATE}"'
 go build -v -buildmode=pie -mod=vendor -o headscale ./cmd/headscale
 
+pushd %{alpha_dir}
+version_file="hscontrol/types/version.go"
+
+perl -p -i.bak -e "s|(Version:\s+)\"dev\"|\$1\"%{alpha_version}\"|g ; s|(Commit:\s+)\"unknown\"|\$1\"v%{alpha_version}\"|g ; s|(BuildTime:\s+)\"unknown\"|\$1\"${BUILD_DATE}\"|g" ${version_file}
+diff -urN ${version_file}{.bak,} ||:
+rm -f ${version_file}.bak
+go build -v -buildmode=pie -mod=vendor -o ../headscale-0.30 ./cmd/headscale
+popd
+
 %sysusers_generate_pre %{SOURCE2} %{name} %{name}.conf
 
 %check
@@ -73,7 +94,7 @@ go build -v -buildmode=pie -mod=vendor -o headscale ./cmd/headscale
 %install
 mkdir -p %{buildroot}%{_sysconfdir}/%{name}
 mkdir -p %{buildroot}%{_sharedstatedir}/%{name}
-install -D -m 755 %{name} %{buildroot}%{_bindir}/%{name}
+install -D -m 755 -t %{buildroot}%{_bindir}/ %{name} headscale-0.30
 install -D -m 644 %{SOURCE2} %{buildroot}%{_sysusersdir}/%{name}.conf
 install -D -m 644 %{SOURCE3} %{buildroot}%{_tmpfilesdir}/%{name}.conf
 install -D -m 644 %{SOURCE4} %{buildroot}%{_unitdir}/%{name}.service
@@ -100,8 +121,9 @@ install -D -m 644 %{SOURCE6} %{buildroot}/%{_distconfdir}/%{name}/derp-example.y
 
 %files
 %license LICENSE
-%doc CHANGELOG.md README.md
+%doc CHANGELOG.md README.md README-0.30.md
 %{_bindir}/%{name}
+%{_bindir}/headscale-0.30
 %dir %{_sysconfdir}/%{name}
 %dir %{_sharedstatedir}/%{name}
 %if 0%{?suse_version} == 1500

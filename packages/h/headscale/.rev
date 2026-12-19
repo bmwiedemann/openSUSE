@@ -330,4 +330,20 @@
     connect to an older one #3724 (forwarded request 1400947 from darix)</comment>
     <requestid>1401211</requestid>
   </revision>
+  <revision rev="24" vrev="2">
+    <srcmd5>fbcb4a1244a6873bc1a392ef56aa9e23</srcmd5>
+    <version>0.29.8</version>
+    <time>1797715421</time>
+    <user>dimstar_suse</user>
+    <comment>- Add build for 0.30.0~alpha1 as 0.30.0 will require some cleanup
+  of configurations:
+  Please follow
+  - https://github.com/juanfont/headscale/releases/tag/v0.30.0-alpha.1
+  - /usr/share/doc/packages/headscale/README-0.30.md
+  This is not meant to be used in production but testing your
+  config.
+
+- Switch build to tar_scm instead of obs_scm (forwarded request 1406879 from darix)</comment>
+    <requestid>1407137</requestid>
+  </revision>
 </revisionlist>

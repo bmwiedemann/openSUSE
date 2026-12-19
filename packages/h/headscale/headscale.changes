@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Thu Dec 17 19:45:03 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Add build for 0.30.0~alpha1 as 0.30.0 will require some cleanup
+  of configurations:
+
+  Please follow
+  - https://github.com/juanfont/headscale/releases/tag/v0.30.0-alpha.1
+  - /usr/share/doc/packages/headscale/README-0.30.md
+
+  This is not meant to be used in production but testing your
+  config.
+
+-------------------------------------------------------------------
+Thu Dec 17 19:44:52 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Switch build to tar_scm instead of obs_scm 
+
+-------------------------------------------------------------------
 Thu Nov 26 16:43:06 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 0.29.8:

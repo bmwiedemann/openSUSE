@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <services>
-  <service name="obs_scm" mode="manual">
+  <service name="tar_scm" mode="manual">
     <param name="scm">git</param>
     <param name="url">https://github.com/juanfont/headscale.git</param>
     <param name="revision">refs/tags/v0.29.8</param>
@@ -8,13 +8,25 @@
     <param name="versionrewrite-pattern">v(.*)</param>
     <param name="changesgenerate">disable</param>
   </service>
-  <service name="tar" mode="buildtime" />
-  <service name="recompress" mode="buildtime">
-    <param name="file">headscale*.tar</param>
-    <param name="compression">zst</param>
-  </service>
   <service name="set_version" mode="manual" />
   <service name="go_modules" mode="manual">
+    <param name="compression">zst</param>
+  </service>
+  <service name="tar_scm" mode="manual">
+    <param name="scm">git</param>
+    <param name="url">https://github.com/juanfont/headscale.git</param>
+    <param name="revision">refs/tags/v0.30.0-alpha.1</param>
+    <param name="versionformat">@PARENT_TAG@</param>
+    <param name="versionrewrite-pattern">v(.*)-(.*)</param>
+    <param name="versionrewrite-replacement">\1~\2</param>
+    <param name="changesgenerate">disable</param>
+  </service>
+  <service name="go_modules" mode="manual">
+    <param name="vendorname">vendor-0.30</param>
+    <param name="compression">zst</param>
+  </service>
+  <service name="recompress" mode="manual">
+    <param name="file">headscale*.tar</param>
     <param name="compression">zst</param>
   </service>
 </services>
