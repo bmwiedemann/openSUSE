@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Fri Dec 18 23:06:21 UTC 2026 - Ich <ej@inai.de>
+
+- Update to release 20261218
+  * The UI was ported from SDL2 to SDL3.
+  * Sound effects are now decoded with libsndfile, and MIDI music
+    is synthesized with FluidSynth directly. Soundfonts are still
+    looked up via the SDL_SOUNDFONTS environment variable, the
+    soundfont configuration parameter and the usual system
+    directories. If none is found, the game falls back to
+    libADLMIDI.
+  * The boss screen is now only shown on levels that have a known
+    boss, instead of on every level except level 30.
+  * Fix a possible crash in DrawTransformedPlanes when no visible
+    object is left to draw.
+- Add 0001-DrawWallPost-fix-the-previous-fix.patch,
+  0002-Better-fix-for-the-fix.patch
+
+-------------------------------------------------------------------
 Thu Dec  3 08:23:23 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 20261129

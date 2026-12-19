@@ -1,0 +1,67 @@
+From 0c9efde5e2fffb627f701519747eb82e6551c2cc Mon Sep 17 00:00:00 2001
+From: Fabian Greffrath <fabian@greffrath.com>
+Date: Fri, 18 Dec 2026 22:28:17 +0100
+Subject: [PATCH 1/2] DrawWallPost: fix the previous fix
+
+---
+ rott/rt_draw.c | 29 ++++++++++++++---------------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
+
+diff --git a/rott/rt_draw.c b/rott/rt_draw.c
+index d2245d3..f5378e8 100644
+--- a/rott/rt_draw.c
++++ b/rott/rt_draw.c
+@@ -1661,18 +1661,11 @@ void DrawWallPost(wallcast_t *post, byte *buf)
+ 	int ht;
+ 	int topscreen;
+ 	int bottomscreen;
+-	byte *src;
+-	byte *src2;
++	byte *src = NULL;
++	byte *src2 = NULL;
+ 
+-	// no wall texture in this column, so there is nothing to draw
+-	if (!post->lump)
+-	{
+-		post->ceilingclip = viewheight;
+-		post->floorclip = viewheight - 1;
+-		return;
+-	}
+-
+-	src = W_CacheLumpNum(post->lump, PU_CACHE, CvtNull, 1);
++	if (post->lump)
++		src = W_CacheLumpNum(post->lump, PU_CACHE, CvtNull, 1);
+ 	if (post->alttile != 0)
+ 	{
+ 		if (post->alttile == -1)
+@@ -1741,8 +1734,11 @@ void DrawWallPost(wallcast_t *post, byte *buf)
+ 
+ 	post->ceilingclip = dc_yl;
+ 	post->floorclip = dc_yh - 1;
+-	dc_source = src2 + ((post->texture >> 4) & 0xfc0);
+-	R_DrawWallColumn(buf);
++	if (src2)
++	{
++		dc_source = src2 + ((post->texture >> 4) & 0xfc0);
++		R_DrawWallColumn(buf);
++	}
+ 
+ bottomcheck:
+ 
+@@ -1764,8 +1760,11 @@ bottomcheck:
+ 	else if (dc_yh > viewheight)
+ 		dc_yh = viewheight;
+ 	post->floorclip = dc_yh - 1;
+-	dc_source = src + ((post->texture >> 4) & 0xfc0);
+-	R_DrawWallColumn(buf);
++	if (src)
++	{
++		dc_source = src + ((post->texture >> 4) & 0xfc0);
++		R_DrawWallColumn(buf);
++	}
+ }
+ 
+ /*
+-- 
+2.56.1
+
