@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec  1 19:48:18 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Run the upstream CTest suite in %check on Tumbleweed and Leap 16
+  (7 tests). The tests compile only in %check, the shipped package
+  is unchanged.
+- Factory had a %ctest hook until 2022, but it ran no tests because
+  the test subproject was not enabled. Enable the real suite now.
+
+-------------------------------------------------------------------
 Tue Aug  8 20:54:59 UTC 2023 - Fridrich Strba <fstrba@suse.com>
 
 - Build with g++ >= 7 since it is the version that allows C++17

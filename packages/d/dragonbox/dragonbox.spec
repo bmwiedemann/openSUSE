@@ -1,7 +1,7 @@
 #
 # spec file for package dragonbox
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -72,6 +72,16 @@ export CXXFLAGS="-std=c++17"
 
 %install
 %cmake_install
+
+%check
+# Keep the shared SLE 15 and Leap 15 builds unchanged; suse_version is
+# 1500 there. The test subproject also needs CMake >= 3.14.
+%if 0%{?suse_version} > 1500
+cd subproject/test
+cmake .
+%make_build
+ctest --output-on-failure %{?_smp_mflags}
+%endif
 
 %files devel
 %doc README.md
