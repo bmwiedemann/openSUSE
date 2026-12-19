@@ -87,6 +87,11 @@ find %{buildroot} -type f -name "*.la" -delete -print
 # missing config.h header
 install -m 0644 src/config.h %{buildroot}%{_includedir}/libnumbertext/config.h
 
+%if 0%{?suse_version} > 1500
+%check
+%make_build check
+%endif
+
 %post -n %{libname} -p /sbin/ldconfig
 %postun -n %{libname} -p /sbin/ldconfig
 

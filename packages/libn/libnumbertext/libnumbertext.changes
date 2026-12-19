@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec  2 01:01:39 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit test suite with make check for
+  Tumbleweed and Leap 16.
+
+-------------------------------------------------------------------
 Sat Jan  7 16:15:17 UTC 2023 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.0.11:
