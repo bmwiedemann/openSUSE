@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sat Dec 19 02:54:32 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.18.0:
+  * Songs can be dragged between the queue and next songs
+  * Likes beyond the first 50 are no longer missed, also when
+    playing, shuffling, queueing or downloading them
+  * Playing an artist plays all top songs, and View All on an
+    artist's page shows everything
+  * The heart on your own playlist no longer deletes it without
+    asking
+  * Fix playlist changes getting lost, doubled or reported as
+    failed, and playlist pages showing old names, deleted
+    playlists or missing songs
+  * Fix deleting folders with more than 20 playlists, special
+    characters in playlist and folder names, and a double click
+    making two folders
+  * Fix the window freezing while it is resized, and buttons cut
+    off in small windows
+  * Show the right message when Last.fm or ListenBrainz can't be
+    reached
+  * Updated translations
+
+-------------------------------------------------------------------
 Thu Dec 17 22:21:50 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Update to version 1.17.1:
