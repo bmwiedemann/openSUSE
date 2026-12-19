@@ -57,4 +57,13 @@ source and tests are byte-identical between v2.2.0 and v2.3.0, and the
 SDK pins mcp-types=={{version}}. No dependency change, no CVE.</comment>
     <requestid>1382317</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>4da1c49a7ac8306d7172d2e7ea00d35b</srcmd5>
+    <version>2.4.0</version>
+    <time>1797715678</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-mcp-types to 2.4.0: fail-fast validation, capabilities keep unknown keys, extensions on legacy initialize.
+- Stage with the python-mcp 2.4.0 update in devel, which pins mcp-types = its version.</comment>
+    <requestid>1407347</requestid>
+  </revision>
 </revisionlist>

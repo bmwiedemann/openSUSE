@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sat Dec 19 06:32:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.4.0:
+  * Validation fails fast on invalid collection elements:
+    model validation stops at the first bad list/dict/set
+    or tuple element instead of one error per element
+  * Client/ServerCapabilities now keep unknown keys
+    (extra="allow"); capabilities are not a closed set
+  * Pre-2026 (2025-11-25) capabilities gain `extensions`,
+    carried on legacy `initialize` handshakes too
+  * Require Python >= 3.11 (3.10 dropped); pydantic floor
+    is >= 2.14.0 only on Python >= 3.15, >= 2.12.0 below it
+  * Remaining 2.4.0 SDK changes (OAuth client, Skills,
+    middleware, extensions API) are in the mcp package,
+    not this wire-types subproject; generated surface
+    types are reformatted to single-line model_config
+
+-------------------------------------------------------------------
 Sun Oct  4 06:32:19 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.3.0:
@@ -24,4 +42,3 @@ Tue Sep  1 06:30:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
     python-fastmcp 4.x
   * built from the python-sdk tag archive, not the PyPI sdist, which
     ships no tests
-
