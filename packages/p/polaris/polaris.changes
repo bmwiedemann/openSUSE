@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 19 08:36:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 10.2.9:
+  * INS-3361 - Update golang and dependencies to fix cve's (#1293)
+  * Update all non-major dependencies to v0.37.4 (#1292)
+  * Update all non-major dependencies (#1290)
+
+-------------------------------------------------------------------
 Sat Dec 12 12:13:44 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 10.2.8:
