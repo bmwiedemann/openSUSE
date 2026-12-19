@@ -468,4 +468,12 @@ claude-sonnet-4-5 is deprecated. No new dependencies.
     <comment>Update python-anthropic to 2.21.0: webhook resource IDs, skill/batch IDs, usage tags, plugins GA, AWS/Bedrock fixes.</comment>
     <requestid>1406835</requestid>
   </revision>
+  <revision rev="46" vrev="1">
+    <srcmd5>9c2fd463957c176c89919849473b7f05</srcmd5>
+    <version>2.23.0</version>
+    <time>1797715688</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-anthropic to 2.23.0 (skipped 2.22.0): Bedrock IAM and MCP images, tool hardening, deprecated beta headers removed.</comment>
+    <requestid>1407380</requestid>
+  </revision>
 </revisionlist>

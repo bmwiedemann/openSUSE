@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sat Dec 19 06:23:35 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.23.0 (skipped 2.22.0):
+  * 2.22.0: Bedrock IAM/root callers and token counting;
+    telemetry destinations GA (delivery_health.traces;
+    telemetry_destination_id on delete)
+  * 2.22.0 fixes: correct fallback token usage on spans;
+    API key trimmed and out of header-error tracebacks
+  * 2.23.0 API: Claude Science usage filter; MCP images
+    (mcp-client-2026-11-21; text or image); safeguards
+    none; new 403 codes for disabled MCP/media, 429 for
+    schema-compile limit; Claude Tag delete IDs, id deprecated
+  * 2.23.0 breaking: deprecated beta headers removed
+    (message-batches, prompt-caching, pdfs, token-counting,
+    token-efficient-tools, extended-cache-ttl, cache-
+    diagnosis, ce-user-management); files/skills strings
+  * 2.23.0 hardening: file/glob/memory/skill tools refuse
+    escaping symlinks/control chars, owner-only writes;
+    rg 60 s, env stripped; bash group-kill, 8 MiB caps;
+    other users' credential files refused
+  * 2.23.0 fixes: Bedrock betas in body; middleware None
+    raises; truststore >= 0.10.5 on macOS/Windows only
+
+-------------------------------------------------------------------
 Mon Dec 14 21:31:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.21.0:

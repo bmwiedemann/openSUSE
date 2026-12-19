@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-anthropic
-Version:        2.21.0
+Version:        2.23.0
 Release:        0
 Summary:        The official Python library for the Anthropic API
 # Legal-Review-Notice: ships vendored httpx_aiohttp (BSD-3-Clause)
@@ -70,8 +70,8 @@ cp -a src/anthropic/_vendor/httpx_aiohttp/LICENSE httpx_aiohttp.LICENSE
 
 %install
 %pyproject_install
-# Drop the empty placeholder shipped in the wheel.
-%python_expand rm -f %{buildroot}%{$python_sitelib}/anthropic/lib/.keep
+# Drop the empty placeholders shipped in the wheel.
+%python_expand find %{buildroot}%{$python_sitelib}/anthropic -name .keep -delete
 # Drop pip's precompiled bytecode and recompile with hash-based invalidation
 # so rpmlint does not flag python-bytecode-inconsistent-mtime.
 %python_expand find %{buildroot}%{$python_sitelib} -name __pycache__ -type d -exec rm -rf {} +
