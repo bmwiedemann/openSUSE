@@ -392,4 +392,12 @@
     <comment>1</comment>
     <requestid>1386908</requestid>
   </revision>
+  <revision rev="33" vrev="1">
+    <srcmd5>f8046e0ba45d5b227338ff6fb6fc11d7</srcmd5>
+    <version>0.6.10</version>
+    <time>1797715419</time>
+    <user>dimstar_suse</user>
+    <comment>- add license (forwarded request 1407217 from dirkmueller)</comment>
+    <requestid>1407280</requestid>
+  </revision>
 </revisionlist>
