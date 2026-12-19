@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sat Dec 19 06:43:19 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.430 (crosses 0.3.429; manifest grows 795 to
+  802 entries):
+  * 0.3.429 adds 7 media-assets-03 entries: three Quiver
+    Arrow 2.5 (icon set and image/text-to-SVG) and four
+    Seedance 2.6 (image/reference/text-to-video and
+    video editing)
+  * 0.3.429 refreshes 29 template JSONs (FLUX.2 Klein,
+    Qwen Image, LTX-2.3, Wan 2.2 and others) and the 15
+    search indexes; 0.3.430 refreshes only the indexes
+  * Raise the json floor to >= 0.1.164: the new and
+    refreshed JSONs first ship there (hash-verified;
+    0.1.165 differs only in the indexes, whose hashes
+    match no published json build)
+- No code change: loader.py is byte-identical and the sdist
+  still declares no runtime requirements
+- The 9 new previews (for the 7 new entries) live in
+  media-assets-03 0.1.20, past the packaged 0.1.19, so
+  they stay preview-less until that bundle updates; no
+  new Requires is added rather than made unresolvable
+
+-------------------------------------------------------------------
 Thu Dec 17 07:26:50 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.3.428 (crosses 0.3.427; manifest grows 775 to

@@ -505,4 +505,13 @@ checksums. Data only, no code or dependency change.</comment>
 - Needs python-comfyui-workflow-templates-json 0.1.163 in devel first (core floor).</comment>
     <requestid>1406728</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>00c98b5b23ce18c1a00f9ef9b09bd0e1</srcmd5>
+    <version>0.3.430</version>
+    <time>1797715668</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-core to 0.3.430: +7 templates (Quiver Arrow 2.5, Seedance 2.6), json floor &gt;= 0.1.164.
+- Needs python-comfyui-workflow-templates-json &gt;= 0.1.164 in Factory first (core floor).</comment>
+    <requestid>1407213</requestid>
+  </revision>
 </revisionlist>
