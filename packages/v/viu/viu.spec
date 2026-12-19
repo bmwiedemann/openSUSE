@@ -17,7 +17,7 @@
 
 
 Name:           viu
-Version:        1.7.0
+Version:        1.8.0
 Release:        0
 Summary:        Terminal image viewer with native support
 # Legal-Review-Notice: viu itself is MIT; the statically linked
@@ -27,6 +27,7 @@ License:        LGPL-3.0-or-later AND MIT
 URL:            https://github.com/atanunq/viu
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
+# Source-Binary-Exception: vendor.tar.zst:vendor/winapi-*-pc-windows-gnu-*/lib/* -- other-platform: Windows import libraries never used on Linux
 BuildRequires:  cargo-packaging
 
 %description

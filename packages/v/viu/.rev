@@ -31,4 +31,12 @@
     <comment>Update viu to 1.7.0: icy_sixel SIXEL backend by default, pure-Rust replaces bundled libsixel.</comment>
     <requestid>1406541</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>344512191645d1aa0131bc29c7d62cfd</srcmd5>
+    <version>1.8.0</version>
+    <time>1797715608</time>
+    <user>dimstar_suse</user>
+    <comment>Update viu to 1.8.0: --protocol selection, viuer 0.14, re-vendored, licences re-derived.</comment>
+    <requestid>1407306</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sat Dec 19 06:12:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.8.0:
+  * Add a --protocol option (auto, kitty, iterm, sixel or
+    blocks) to select the output protocol without probing the
+    terminal; -b/--blocks is a shortcut for --protocol blocks
+    and cannot be combined with --protocol
+  * Update viuer to 0.14; use only the gif feature of the
+    image crate, dropping the other image-format dependencies
+  * Fix GIF playback sizing for the selected protocol so
+    graphics protocols keep the original pixels (e.g. SIXEL
+    GIF frames keep the same detail as PNG frames)
+  * Reject --frame-rate 0 as an invalid value
+- Declare the vendored Windows import libraries
+  (winapi-*-pc-windows-gnu) as other-platform sources; they
+  are never used by the Linux build
+
+-------------------------------------------------------------------
 Wed Dec 16 12:55:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.7.0:
