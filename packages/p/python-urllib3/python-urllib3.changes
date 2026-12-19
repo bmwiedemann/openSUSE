@@ -1,4 +1,87 @@
 -------------------------------------------------------------------
+Fri Dec 18 16:26:15 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 2.8.1:
+  * Sensitive proxy headers disclosed through tunnels in low-
+    level redirects. (High severity, GHSA-rhw4-jf8v-p749,
+    CVE-2026-141412, bsc#1296915)
+  * Multi-member gzip streaming can repeat data and exhaust
+    memory. (High severity, GHSA-8qhf-47q9-4g2j, CVE-2026-141413,
+    bsc#1296916)
+  * Denial of service when reading chunked responses with
+    negative chunk sizes. (High severity, GHSA-3964-798m-7ccq,
+    CVE-2026-141414, bsc#1296917)
+  * Chunked Brotli streaming with brotlicffi can enter an
+    infinite loop. (Medium severity, GHSA-c576-wqhc-7pm8,
+    CVE-2026-141415, bsc#1296918)
+  * Tightened numeric validation of response framing fields.
+    Content-Length values such as 1_000 are now ignored when
+    tracking response length, and chunk sizes such as 0x5 are now
+    rejected when streaming chunked responses.
+  * Fixed PoolManager.urlopen() using the proxy's origin to
+    decide when to apply remove_headers_on_redirect. The Host
+    header is now updated on cross-origin redirects.
+  * Fixed response header values keeping a raw CR or LF when a
+    server uses bare-LF line endings. Such a line break is not an
+    obsolete line fold, so each CR, LF or NUL left in a value is
+    now replaced with a space and leading and trailing whitespace
+    is trimmed, as required by RFC 9110.
+  * Fixed concurrent HTTP/2 probes leaving waiting connection
+    threads blocked after the probe result was cached.
+  * Fixed a regression where unbracketed scoped IPv6 addresses
+    passed to HTTPConnectionPool or HTTPSConnectionPool were
+    rejected or incorrectly normalized. Preserved the case of
+    IPv6 zone identifiers so distinct interface names use
+    distinct connection pools and are compared as different
+    hosts. Fixed a regression where repeated normalization of
+    IPv6 zone identifiers in ProxyManager caused the forwarded
+    request target to disagree with the Host header. Fixed
+    repeated normalization of IPv6 zone identifiers when retrying
+    requests after connection errors or retryable responses.
+  * Prevented a suppressed GzipDecoder decompression error caused
+    by invalid trailing data from resurfacing during flush() on
+    newer Python versions.
+  * Fixed SSLTransport.recv() and SSLTransport.read() returning
+    the integer 0 instead of an empty bytes object when a TLS-in-
+    TLS connection was closed without a close_notify alert and
+    suppress_ragged_eofs was enabled.
+  * Fixed an OverflowError in retry backoff after many
+    consecutive failures, including when exponential backoff was
+    disabled.
+  * Fixed Retry.parse_retry_after() raising ValueError or
+    OverflowError for a Retry-After date outside the supported
+    range. It now raises InvalidHeader like other invalid values.
+  * Fixed HTTPResponse.read(amt) and HTTPResponse.stream(amt) not
+    flushing the decoder at EOF, which truncated raw deflate
+    bodies and let a truncated zstd body end without DecodeError.
+  * Fixed PoolManager to honor the Retry-After header on
+    redirects, matching HTTPConnectionPool. Previously the header
+    was ignored when PoolManager followed a redirect.
+  * Fixed rejected decoding-mode switches in HTTPResponse.read()
+    consuming or returning response data before raising
+    RuntimeError.
+  * Fixed PoolManager replacing its cached pool key with the key
+    of each new request to the same host.
+  * Improved performance of single-value header handling in
+    HTTPConnection.putheader().
+  * Improved performance of the common single-output gzip
+    decompression path.
+  * Improved performance of parse_url() for URLs with an ASCII
+    host and no dot segments in the path.
+  * Added guidance on streaming file uploads and tuning blocksize
+    for upload performance.
+  * Documented best practices for configuring
+    Retry.backoff_factor and backoff_jitter in production
+    environments.
+  * Corrected the custom JSON request example to set the Content-
+    Type header.
+  * Enabled parallel execution of the test suite with pytest-
+    xdist.
+  * Fixed flaky tests.
+  * Fixed performance and correctness issues in the tests.
+- drop gzip-tests.patch, ssl-test.patch (upstream)
+
+-------------------------------------------------------------------
 Fri Oct 16 08:49:45 UTC 2026 - Nico Krapp <nico.krapp@suse.com>
 
 - add gzip-tests.patch and ssl-test.patch to fix tests
@@ -88,7 +171,7 @@ Fri Oct  2 06:38:18 UTC 2026 - Daniel Garcia <daniel.garcia@suse.com>
     ``ProxyConfig.ssl_context``'s certificate policy and proxy
     identity checks with the target connection's TLS settings when
     forwarding through an HTTPS proxy.
-  
+
     ``HTTPSConnection`` no longer applies target SNI, assertions, or
     client credentials to forwarding proxy handshakes and continues to
     use its ``ssl_context`` as a fallback when an HTTPS proxy forwards

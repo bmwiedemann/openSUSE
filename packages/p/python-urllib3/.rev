@@ -1042,4 +1042,41 @@
     <comment>1</comment>
     <requestid>1385157</requestid>
   </revision>
+  <revision rev="79" vrev="1">
+    <srcmd5>a4a22c33adc2e090cc4d43d8df287682</srcmd5>
+    <version>2.8.1</version>
+    <time>1797715337</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 2.8.1:
+  * Sensitive proxy headers disclosed through tunnels in low-
+    level redirects. (High severity, GHSA-rhw4-jf8v-p749,
+    CVE-2026-141412, bsc#1296915)
+  * Multi-member gzip streaming can repeat data and exhaust
+    memory. (High severity, GHSA-8qhf-47q9-4g2j, CVE-2026-141413,
+    bsc#1296916)
+  * Denial of service when reading chunked responses with
+    negative chunk sizes. (High severity, GHSA-3964-798m-7ccq,
+    CVE-2026-141414, bsc#1296917)
+  * Chunked Brotli streaming with brotlicffi can enter an
+    infinite loop. (Medium severity, GHSA-c576-wqhc-7pm8,
+    CVE-2026-141415, bsc#1296918)
+  * Tightened numeric validation of response framing fields.
+    Content-Length values such as 1_000 are now ignored when
+    tracking response length, and chunk sizes such as 0x5 are now
+    rejected when streaming chunked responses.
+  * Fixed PoolManager.urlopen() using the proxy's origin to
+    decide when to apply remove_headers_on_redirect. The Host
+    header is now updated on cross-origin redirects.
+  * Fixed response header values keeping a raw CR or LF when a
+    server uses bare-LF line endings. Such a line break is not an
+    obsolete line fold, so each CR, LF or NUL left in a value is
+    now replaced with a space and leading and trailing whitespace
+    is trimmed, as required by RFC 9110.
+  * Fixed concurrent HTTP/2 probes leaving waiting connection
+    threads blocked after the probe result was cached.
+  * Fixed a regression where unbracketed scoped IPv6 addresses
+    passed to HTTPConnectionPool or HTTPSConnectionPool were
+    rejected or incorrectly normalized. Preserved the case of</comment>
+    <requestid>1407101</requestid>
+  </revision>
 </revisionlist>
