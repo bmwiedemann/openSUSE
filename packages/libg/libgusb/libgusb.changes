@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec  2 12:54:28 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream test suite: build with tests=true and
+  umockdev=enabled, run meson test and the gusb-self-test suite.
+  Add pkgconfig(hwdata) and pkgconfig(umockdev-1.0) BuildRequires.
+  The two tests that enumerate real USB devices are skipped because
+  build workers have no USB bus.
+- The test build was disabled in the 0.4.7 update in 2023. The
+  umockdev based tests run in the build environment.
+
+-------------------------------------------------------------------
 Thu Jul 18 14:26:24 UTC 2024 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.4.9:

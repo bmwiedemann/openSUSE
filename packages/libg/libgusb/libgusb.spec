@@ -36,8 +36,10 @@ BuildRequires:  pkgconfig(gi-docgen)
 BuildRequires:  pkgconfig(glib-2.0) >= 2.44.0
 BuildRequires:  pkgconfig(gobject-introspection-1.0) >= 1.29
 BuildRequires:  pkgconfig(gudev-1.0)
+BuildRequires:  pkgconfig(hwdata)
 BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(libusb-1.0) >= 1.0.19
+BuildRequires:  pkgconfig(umockdev-1.0)
 
 %description
 GUsb is a GObject wrapper for libusb1 that makes it easy to do
@@ -78,12 +80,19 @@ cancellation and integration into a mainloop.
 
 %build
 %meson \
-	-D tests=false \
+	-D tests=true \
+	-D umockdev=enabled \
 	%{nil}
 %meson_build
 
 %install
 %meson_install
+
+%check
+# The self test enumerates real USB devices. Build workers have no USB bus,
+# so skip the two hardware dependent cases and run the rest.
+%meson_test gusb-exported-api gusb-umockdev-test
+%{_vpath_builddir}/gusb/gusb-self-test -s /gusb/context -s /gusb/device
 
 %ldconfig_scriptlets -n libgusb2
 
