@@ -2903,4 +2903,12 @@ Note: The previously pushed version 3.89.0 never existed. This was a typo, which
     <comment>update to 3.100.1 (forwarded request 1400196 from ojkastl_buildservice)</comment>
     <requestid>1400259</requestid>
   </revision>
+  <revision rev="145" vrev="1">
+    <srcmd5>ec57a13baf7893cc902bd7526bcc49ec</srcmd5>
+    <version>3.100.2</version>
+    <time>1797715653</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.100.2 (forwarded request 1407238 from ojkastl_buildservice)</comment>
+    <requestid>1407368</requestid>
+  </revision>
 </revisionlist>
