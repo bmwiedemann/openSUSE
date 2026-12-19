@@ -31,4 +31,12 @@
     <comment>Switch opendeck to distro-default Node.js: nodejs-default/npm-default/nodejs-devel-default, no pins.</comment>
     <requestid>1405189</requestid>
   </revision>
+  <revision rev="5" vrev="4">
+    <srcmd5>da1e1a6dc7fd6b256052cf7cfb05b753</srcmd5>
+    <version>2.14.3</version>
+    <time>1797715620</time>
+    <user>dimstar_suse</user>
+    <comment>Refresh vendored dompurify to 3.5.1: fixes CVE-2026-140391 and CVE-2026-144292 (boo#1296775, boo#1296789).</comment>
+    <requestid>1407352</requestid>
+  </revision>
 </revisionlist>

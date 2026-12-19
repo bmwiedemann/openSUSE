@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:25:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- CVE-2026-0540: SAFE_FOR_XML XSS, CVE-2026-65914: mXSS,
+  CVE-2026-65913: USE_PROFILES pollution, CVE-2026-65912: ADD_ATTR
+  URI bypass, CVE-2026-65911: ADD_TAGS state leak,
+  CVE-2026-65903/CVE-2026-41240: FORBID_TAGS bypass,
+  CVE-2026-65904: cross-window IN_PLACE XSS, CVE-2026-65902: hook
+  pollution, CVE-2026-65901: IN_PLACE nodeName XSS, CVE-2026-65900:
+  <template> XSS, CVE-2026-65899: Trusted Types leak,
+  CVE-2026-65898: ALLOWED_ATTR leak, CVE-2026-66010:
+  CUSTOM_ELEMENT_HANDLING bypass (bsc#1273395)
+- CVE-2026-140391: template reparse XSS (boo#1296775),
+  CVE-2026-144292: nested-form template XSS (boo#1296789),
+  CVE-2026-41238: CUSTOM_ELEMENT_HANDLING XSS, CVE-2026-41239:
+  SAFE_FOR_TEMPLATES RETURN_DOM bypass, CVE-2026-49458: cross-realm
+  IN_PLACE XSS (bsc#1271508), CVE-2026-49459: root-clobber IN_PLACE
+  XSS (bsc#1271509), CVE-2026-49978: shadow-root IN_PLACE XSS
+  (bsc#1271510), CVE-2026-75838: hook-removal XSS (bsc#1277278),
+  CVE-2026-109345: rawtext XSS (bsc#1285100), CVE-2026-116802: SMIL
+  XHTML bypass, CVE-2026-116803: detached hook XSS (bsc#1288109)
+- Refresh vendored dompurify 3.3.1 to 3.5.1 (node_modules.*,
+  package-lock.json, opendeck-npm-build-deps.patch)
+
+-------------------------------------------------------------------
 Fri Dec 11 11:07:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Build with distro-default Node.js: use nodejs-default,
