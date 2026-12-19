@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Fri Dec 18 06:30:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.61:
+  * Perforce VCS backend, remote P2P projects, Android run/debug
+    on devices/emulators, deeper Unity support, sbt projects,
+    Method Hierarchy/Show Bytecode, WYSIWYG Markdown (TipTap)
+  * HTTP pre-request scripts; agent observability/shared model
+    providers; global SDK registry; plugin API 1.24 (change
+    review views, Project Structure, language servers)
+  * Security: plugin consent/trust boundaries, MCP path checks,
+    webview/Markdown/Mermaid CSPs, web token/askpass, HTTP redirect
+    header stripping, Git option-injection guards, HTTPS downloads
+  * CVE-2026-144292: DOMPurify SAFE_FOR_TEMPLATES bypass via
+    nested <form> reparses template expressions (DOMPurify 3.5.1)
+  * CVE-2026-140391: DOMPurify SAFE_FOR_TEMPLATES bypass via
+    nested <form> and orphaned end tags (DOMPurify 3.5.1)
+  * Rebase openidea-no-tool-installs.patch, apply upstream's
+    @lezer/common patch, refresh cargo (732) and npm (545) vendors
+    (former strips now exceptions), skip 5 new installer tests the
+    patch disables; License tags gain MIT-0 (borrow-or-share)
+  * Build: thin LTO off with 16 codegen units (upstream thin LTO
+    with 1 unit OOM-killed the final aarch64 rustc over 30 GB RSS)
+
+-------------------------------------------------------------------
 Mon Dec 14 22:11:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.60:

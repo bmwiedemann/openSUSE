@@ -20,7 +20,7 @@
 # Full DWARF pushed upstream's fat-LTO link past 37 GB: line tables only, as zed
 %global build_rustflags -Clink-arg=-Wl,-z,relro,-z,now -C debuginfo=1 -C strip=none
 Name:           openidea
-Version:        0.1.60
+Version:        0.1.61
 Release:        0
 Summary:        IntelliJ IDEA-style IDE with a Rust core
 # Legal-Review-Notice: upstream is Apache-2.0; the rest is derived from what the
@@ -33,6 +33,7 @@ Summary:        IntelliJ IDEA-style IDE with a Rust core
 #    macros, dtoa-short, selectors 0.41.0, version-ranges: MPL-2.0
 #  * webpki-roots: CDLA-Permissive-2.0; notify: CC0-1.0; ICU crates: Unicode-3.0
 #  * foldhash, slotmap, zlib-rs: Zlib
+#  * borrow-or-share: MIT-0
 #  * ring, aws-lc, rustls-webpki, dalek and others: ISC, BSD-3-Clause;
 #    Inflector, spez: BSD-2-Clause
 #  * Vite bundle (npm packages, per its source maps): MIT, ISC; d3: BSD-3-Clause
@@ -44,19 +45,22 @@ Summary:        IntelliJ IDEA-style IDE with a Rust core
 #    java-build, jdbc-bridge, junit-runner, jvm-inspect, sample plugins
 #  * Not shipped: dev-only npm tools; rolldown (MIT), lightningcss (MPL-2.0): build only
 #  * MPL-2.0 and EPL-2.0 sources ship in the source package
-License:        Apache-2.0 AND MIT AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND EPL-2.0 AND ISC AND MPL-2.0 AND OFL-1.1 AND Unicode-3.0 AND Zlib
+License:        Apache-2.0 AND MIT AND MIT-0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND EPL-2.0 AND ISC AND MPL-2.0 AND OFL-1.1 AND Unicode-3.0 AND Zlib
 URL:            https://github.com/l0ng-ai/openidea
 # Tag repacked without prebuilt jars, fixture/official plugin.wasm and
 # p0-probe full/min.wasm (their .wasm.sources provenance files stay)
 Source0:        %{name}-%{version}.tar.zst
-# All vendor trees: cargo_vendor update=false filter=true, minus prebuilt files and
-# their .cargo-checksum.json entries. Here: aws-lc-sys, ring Windows nasm objects, binary
-# fixtures of libloading (0.7.4 and 0.8.9 test DLLs), wit-parser, wry, async-compression,
-# rquickjs-sys's WASI libc.a (wasm-only); wit-component's libdl.so
-# emptied: only its dylib Linker reads it, which wasmtime bindgen never calls.
-# The registry tree ships as vendor.d/: upstream's [patch.crates-io] path dependency lives
-# in the source tree's own vendor/ dir, which a directory source would otherwise scan.
+# Source-Binary-Exception: openidea-*.tar.zst:openidea-*/crates/ide-core/resources/conpty/*/* -- other-platform: Windows OpenConsole and conpty binaries (x86, x64, ARM64), never used on Linux
+# All vendor trees: cargo_vendor update=false filter=true, registry tree as
+# vendor.d/ (upstream's [patch.crates-io] path dep lives in source vendor/).
+# wit-component's libdl.so emptied + checksum updated (linked, never called).
 Source1:        vendor.tar.zst
+# Source-Binary-Exception: vendor.tar.zst:vendor.d/ring-*/pregenerated/*.o -- other-platform: Windows COFF objects for ring builds without nasm; Linux assembles the .S sources
+# Source-Binary-Exception: vendor.tar.zst:vendor.d/aws-lc-sys-*/builder/prebuilt-nasm/*.obj -- other-platform: Windows COFF objects for aws-lc builds without nasm
+# Source-Binary-Exception: vendor.tar.zst:vendor.d/rquickjs-sys-*/vendor/wasi-libc/lib/libc.a -- other-platform: wasm32-wasi libc archive
+# Source-Binary-Exception: vendor.tar.zst:vendor.d/libloading-*/tests/nagisa*.dll -- test-data: libloading test fixtures, loaded only by that crate's own tests
+# Source-Binary-Exception: vendor.tar.zst:vendor.d/wit-parser-*/tests/ui/kinds-of-deps/deps/e.wasm -- test-data: golden-file fixture of wit-parser's UI tests
+# Source-Binary-Exception: vendor.tar.zst:vendor.d/wry-*/examples/custom_protocol/wasm.wasm -- test-data: example asset, not built or run by this package
 # rolldown NAPI binding, built from source; its vendor tree lacks mimalloc's Windows bin/
 # and libloading's, pnp's binary test fixtures; napi-build's wasi_heap_sync_exports.o emptied
 Source2:        https://github.com/rolldown/rolldown/archive/refs/tags/v%{rolldown_version}.tar.gz#/rolldown-%{rolldown_version}.tar.gz
@@ -89,12 +93,12 @@ Patch6:         openidea-no-jdk-downloads.patch
 Patch7:         openidea-no-agent-installs.patch
 # PATCH-FIX-OPENSUSE openidea-no-coverage-installs.patch -- no coverage/profiler installs
 Patch8:         openidea-no-coverage-installs.patch
+# The ide-core session test shells out to ps.
+BuildRequires:  /usr/bin/ps
 BuildRequires:  cargo-packaging
 BuildRequires:  cmake
 # The ide-agent and ide-tools tests run git and curl.
 BuildRequires:  curl
-# The ide-core session test shells out to ps.
-BuildRequires:  /usr/bin/ps
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  git-core
@@ -156,12 +160,12 @@ and for a missing one the IDE names the openSUSE package to install.
 
 %package server
 Summary:        Remote development server for OpenIDEA
-# Legal-Review-Notice: derived as above, over the 613 crates linked into openidea-server.
+# Legal-Review-Notice: derived as above, over the 618 crates linked into openidea-server.
 #  * No GUI or frontend: no EPL-2.0, OFL-1.1
 #  * Wasmtime, Cranelift (plugin runtime): Apache-2.0 WITH LLVM-exception
 #  * MPL-2.0, CDLA-Permissive-2.0, CC0-1.0, Unicode-3.0, Zlib, ISC, BSD-3-Clause,
-#    BSD-2-Clause: from the same crates as above
-License:        Apache-2.0 AND MIT AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND ISC AND MPL-2.0 AND Unicode-3.0 AND Zlib
+#    BSD-2-Clause, MIT-0 (borrow-or-share): from the same crates as above
+License:        Apache-2.0 AND MIT AND MIT-0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND ISC AND MPL-2.0 AND Unicode-3.0 AND Zlib
 
 %description server
 openidea-server is the OpenIDEA backend for remote development. When
@@ -189,10 +193,12 @@ local-npm-registry %{_sourcedir} install --include=dev --ignore-scripts --no-aud
 # and the editor tests see the same patched code upstream tests.
 patch -s -p1 -d node_modules/@codemirror/view < patches/@codemirror__view.patch
 patch -s -p1 -d node_modules/@codemirror/language < patches/@codemirror__language@6.13.1.patch
+patch -s -p1 -d node_modules/@lezer/common < patches/@lezer__common@1.5.6.patch
 patch -s -p1 -d node_modules/@lezer/lr < patches/@lezer__lr.patch
 patch -s -p1 -d node_modules/@replit/codemirror-vim-core < patches/@replit__codemirror-vim-core@0.1.0.patch
 patch -s -p1 -d node_modules/@replit/codemirror-vim < patches/@replit__codemirror-vim@6.4.0.patch
-# Build-time helpers only: no LTO, so they build quickly.
+# No LTO + 16 codegen units, helpers and both bins: upstream's thin LTO
+# with 1 unit OOM-killed one rustc at 30+ GB RSS on TW aarch64.
 export CARGO_HOME=$PWD/.cargo-home CARGO_NET_OFFLINE=true
 export CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
 tar xzf %{SOURCE2}
@@ -209,7 +215,6 @@ printf '[source.crates-io]\nreplace-with = "vendored-sources"\n[source.vendored-
 (cd lightningcss-%{lightningcss_version} && RUSTFLAGS="-C link-args=-Wl,-z,nodelete" cargo build %{?_smp_mflags} --release --locked --offline -p lightningcss_node)
 install -D -m0755 lightningcss-%{lightningcss_version}/target/release/liblightningcss_node.so node_modules/lightningcss/lightningcss.linux-$napi_arch-gnu.node
 rm -rf rolldown-%{rolldown_version} lightningcss-%{lightningcss_version}
-unset CARGO_PROFILE_RELEASE_LTO CARGO_PROFILE_RELEASE_CODEGEN_UNITS
 # tauri-build embeds this bundle into the binary.
 node node_modules/vite/bin/vite.js build
 # The vendored grammars' old tree-sitter array.h has a strict-aliasing bug that corrupts
@@ -217,7 +222,7 @@ node node_modules/vite/bin/vite.js build
 export LIBSQLITE3_SYS_USE_PKG_CONFIG=1 CFLAGS=-fno-strict-aliasing
 # custom-protocol serves the embedded bundle; the Tauri CLI sets it for release builds.
 %cargo_build -- -p openidea --features tauri/custom-protocol
-# Separate run so the two fat-LTO links never run at the same time.
+# Separate run so the two final links never run at the same time.
 %cargo_build -- -p ide-host --bin openidea-server
 
 %install
@@ -249,7 +254,7 @@ node node_modules/vitest/vitest.mjs run --testTimeout=60000 \
   --exclude '**/scripts/smoke-paths.test.ts'
 export LIBSQLITE3_SYS_USE_PKG_CONFIG=1 CFLAGS=-fno-strict-aliasing
 # These exercise the installers openidea-no-tool-installs.patch disables.
-# 0.1.39-0.1.59 added install tests needing Tools::install() the same way,
+# 0.1.39-0.1.61 added install tests needing Tools::install() the same way,
 # plus 2 host-sensitive tests (no pip / allocator-bound peak); see .changes.
 skip=
 for t in dotnet_tool_install_into_tool_path elixir_ls_needs_elixir_and_lists_its_debugger \
@@ -281,7 +286,12 @@ for t in dotnet_tool_install_into_tool_path elixir_ls_needs_elixir_and_lists_its
          swiftlint_is_an_installable_tool_of_swift \
          vue_installs_the_selected_release_without_replacing_other_projects \
          additional_args_cannot_modify_managed_or_non_acp_launches \
-         unsatisfied_requirements_are_judged_by_the_interpreter process_tree_lists_the_child_of_a_shell; do
+         unsatisfied_requirements_are_judged_by_the_interpreter process_tree_lists_the_child_of_a_shell \
+         a_corrupt_download_leaves_the_installed_version_intact \
+         a_downloaded_release_update_is_installed_by_the_next_install \
+         a_stale_downloaded_update_is_dropped \
+         dotnet_tool_install_keeps_to_the_configured_sources_when_asked \
+         npm_updates_are_reported_but_only_installed_on_request; do
   skip="$skip --skip tests::$t"
 done
 # process_tree_lists_the_child_of_a_shell polls ps with a 2 s deadline; loaded builders miss it.

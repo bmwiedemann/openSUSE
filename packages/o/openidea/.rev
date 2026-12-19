@@ -58,4 +58,15 @@
 - Rebased patches, refreshed cargo/npm vendors, BSD-2-Clause tags</comment>
     <requestid>1406076</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>0bd7fa94c79a0badb8f2142a6b9716f2</srcmd5>
+    <version>0.1.61</version>
+    <time>1797715463</time>
+    <user>dimstar_suse</user>
+    <comment>Update openidea to 0.1.61: security hardening, Perforce/P2P/Android-device support, DOMPurify CVE fixes, vendors refreshed.
+- CVE-2026-144292 and CVE-2026-140391 fixed via DOMPurify 3.5.1 in the npm lock.
+- Former vendor strips are now declared Source-Binary-Exceptions; licences gain MIT-0.
+- Build: thin LTO off, 16 codegen units, _constraints 32 G (upstream thin LTO OOM at 30+ GB).</comment>
+    <requestid>1407182</requestid>
+  </revision>
 </revisionlist>

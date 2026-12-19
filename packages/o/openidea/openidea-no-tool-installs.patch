@@ -66,37 +66,37 @@ and used; the detection test now checks the message as well.
  #[cfg(unix)]
 --- a/src/features/tools/missing.ts
 +++ b/src/features/tools/missing.ts
-@@ -32,7 +32,8 @@ export async function promptInstall(
-   if (!useTools.getState().loaded) await refreshTools();
-   const tool = toolByName(name);
-   const refactoring = typeof purpose === "object" ? purpose.refactoring : null;
--  if (!tool || !tool.canInstall || tool.status !== "missing" || (tool.companion && !refactoring)) return false;
-+  // Distribution build: say where to get a tool that cannot be installed here.
-+  if (!tool || tool.status !== "missing" || (!tool.canInstall && !tool.unavailableReason) || (tool.companion && !refactoring)) return false;
-   const position = tool.alternatives.indexOf(name);
-   if (position > 0 && tool.alternatives.slice(0, position).some((n) => offered.has(n))) return false;
-   const formatter = purpose === "formatter" || tool.kind === "formatter";
-@@ -54,15 +55,17 @@ export async function promptInstall(
-     group: "tools",
-     level: "warning",
-     title: tx`${tool.displayName} is not installed`,
--    body: refactoring
--      ? tx`${refactoring} needs ${tool.displayName}. Install it via ${tool.installMethod}?`
--      : formatter
--        ? tx`Reformat Code needs ${tool.displayName}. Install it via ${tool.installMethod}?`
--        : tx`Code insight for ${langs} needs ${tool.command}. Install it via ${tool.installMethod}?`,
-+    body: !tool.canInstall
-+      ? tool.unavailableReason
-+      : refactoring
-+        ? tx`${refactoring} needs ${tool.displayName}. Install it via ${tool.installMethod}?`
-+        : formatter
-+          ? tx`Reformat Code needs ${tool.displayName}. Install it via ${tool.installMethod}?`
-+          : tx`Code insight for ${langs} needs ${tool.command}. Install it via ${tool.installMethod}?`,
-     key,
-     sticky,
-     actions: [
--      { label: "Install", run: () => void installTool(name, { notificationKey: key }) },
-+      ...(tool.canInstall ? [{ label: "Install", run: () => void installTool(name, { notificationKey: key }) }] : []),
-       { label: "Language Servers…", run: () => void executeAction("file.settings", SETTINGS_PAGE_ID) },
-     ],
-   });
+@@ -36,15 +36,15 @@
+   if (!tool || tool.status !== "missing" || (tool.companion && !refactoring)) return false;
+   const key = missingKey(name);
+   if (!tool.canInstall) {
+-    // An action the user invoked still says what it needs when the IDE can't install it here.
+-    if (!refactoring) return false;
++    // Distribution build: tools are never installed here; say where to get the tool.
++    if (!tool.unavailableReason) return false;
+     notifications().notify({
+       group: "tools",
+       level: "warning",
+       title: tx`${tool.displayName} is not installed`,
+-      body: tool.unavailableReason
++      body: refactoring
+         ? tx`${refactoring} needs ${tool.displayName}: ${tool.unavailableReason}`
+-        : (tool.installHint ?? undefined),
++        : tool.unavailableReason,
+       key,
+       sticky,
+       actions: [{ label: "Language Servers…", run: () => void executeAction("file.settings", SETTINGS_PAGE_ID) }],
+--- a/src/features/tools/__tests__/tools.test.tsx
++++ b/src/features/tools/__tests__/tools.test.tsx
+@@ -465,8 +465,9 @@
+       unavailableReason: ".NET SDK is required",
+       alternatives: [],
+     });
+-    // Opening files stays quiet: only an action the user invoked explains itself.
+-    expect(await promptInstall("t4")).toBe(false);
++    // Distribution build: the notice names where to get the tool, invoked or not.
++    expect(await promptInstall("t4")).toBe(true);
++    expect(notes.at(-1)).toMatchObject({ body: ".NET SDK is required" });
+     expect(await promptInstall("t4", true, new Set(), { refactoring: "Run T4 Template" })).toBe(true);
+     expect(notes.at(-1)).toMatchObject({
+       title: "T4 (dotnet-t4) is not installed",

@@ -1,7 +1,10 @@
 <constraints>
+  <!-- Upstream thin LTO + 1 codegen unit peaked one rustc past 30 GB RSS
+       (TW aarch64 OOM); the spec turns LTO off with 16 units, and 32 G
+       here leaves headroom for the final links and parallel phase. -->
   <hardware>
     <physicalmemory>
-      <size unit="G">28</size>
+      <size unit="G">32</size>
     </physicalmemory>
     <disk>
       <size unit="G">30</size>
