@@ -7,4 +7,12 @@
     <comment>new package argo-workflows: CLI for the Argo Workflows open source container-native workflow engine for orchestrating parallel jobs on Kubernetes</comment>
     <requestid>1402567</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>0cf6db9a00545eadb467c368ee9295df</srcmd5>
+    <version>4.1.8</version>
+    <time>1797715494</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1407231</requestid>
+  </revision>
 </revisionlist>

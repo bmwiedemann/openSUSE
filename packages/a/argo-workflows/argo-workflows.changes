@@ -1,4 +1,115 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:40:59 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 4.1.8:
+  * fix: remove sprig getHostByName from expressions (release-4.1)
+  * chore(deps): update gcr.io/distroless/static-debian13:latest
+    docker digest to 4c2cd1d (release-4.1) (#18106)
+  * chore(deps): update sigs.k8s.io/json digest to 11ed52e
+    (release-4.1) (#18107)
+  * chore(deps): update dependency @babel/core to v7.29.20
+    (release-4.1) (#18108)
+  * chore(deps): update google.golang.org/genproto/googleapis/api
+    digest to 5f09e1c (release-4.1) (#18104)
+  * chore(deps): update module github.com/expr-lang/expr to v1.18.2
+    (release-4.1) (#18105)
+  * chore(deps): update dependency @testing-library/react to
+    v16.3.3 (release-4.1) (#18110)
+  * chore(deps): update dependency @types/react to v16.14.72
+    (release-4.1) (#18111)
+  * chore(deps): update dependency @testing-library/dom to v10.4.2
+    (release-4.1) (#18109)
+  * fix(manifests): only pin Argo image tags in release manifests.
+    Fixes … (cherry-pick #18073 for 4.1) (#18079)
+  * docs(cli): fix Authorization header in argo auth token example
+    (cherry-pick #18074 for 4.1) (#18078)
+  * chore(deps): update module github.com/go-jose/go-jose/v4 to
+    v4.1.9 (release-4.1) (#18043)
+  * fix(artifacts): sign S3 requests with trimmed keys (cherry-pick
+    #18051 for 4.1) (#18065)
+  * chore(deps): update module github.com/go-openapi/jsonreference
+    to v1.0.4 (release-4.1) (#18044)
+  * chore(deps): update module github.com/aliyun/credentials-go to
+    v1.4.15 (release-4.1) (#18039)
+  * chore(deps): update module github.com/go-git/go-git/v5 to
+    v5.19.5 (release-4.1) (#18042)
+  * fix(artifacts): send Content-Length when saving HTTP artifacts
+    (cherry-pick #17968 for 4.1) (#18017)
+  * chore(deps): update module go.yaml.in/yaml/v3 to v3.0.6
+    (release-4.1) (#18046)
+  * chore(deps): update module github.com/argoproj/argo-events to
+    v1.9.14 (release-4.1) (#18040)
+  * chore(deps): update module github.com/alibabacloud-go/tea to
+    v1.5.4 (release-4.1) (#18038)
+  * chore(deps): update module github.com/itchyny/gojq to v0.12.21
+    (release-4.1) (#18045)
+  * chore(deps): update module
+    github.com/azure/azure-sdk-for-go/sdk/storage/azblob to v1.8.4
+    (release-4.1) (#18041)
+  * chore(deps): update
+    zgosalvez/github-actions-ensure-sha-pinned-actions action to
+    v5.0.12 (release-4.1) (#18049)
+  * chore(deps): update k8s.io/gengo digest to 14b0fe4
+    (release-4.1) (#18037)
+  * chore(deps): update sigstore/cosign-installer action to v4.1.4
+    (release-4.1) (#18048)
+  * chore(deps): update peter-evans/create-pull-request action to
+    v8.1.4 (release-4.1) (#18047)
+  * fix: recover database sessions after reconnect exhaustion
+    (cherry-pick #16905 for 4.1) (#18027)
+  * fix(server): apply server labels after submit labels
+    (cherry-pick #17829 for 4.1) (#18005)
+  * chore(deps): update dependency semver to v7.8.6 [security]
+    (release-4.1) (#18001)
+  * fix(controller): pin PodGC deletions to the original pod UID
+    (cherry-pick #17955 for 4.1) (#17974)
+  * docs: make the release page and installation guide install
+    commands work as written (cherry-pick #17850 for 4.1) (#17960)
+  * chore(deps): update module golang.org/x/net to v0.64.0
+    [security] (release-4.1) (#17945)
+  * chore(deps): update go to 1.26.12 (release-4.1) (#17930)
+  * fix(controller): record workflow phase metrics only after the
+    update is persisted (cherry-pick #17581 for 4.1) (#17910)
+  * fix(controller): release the throttler slot when a delete
+    arrives as a tombstone (cherry-pick #17242 for 4.1) (#17900)
+  * fix(controller): skip dangling child in
+    nodeRequiresTaskSetReconciliation instead of fatal
+    (release-4.1) (#17847)
+  * fix: create artifact plugin socket dir before starting the
+    plugin server. Fixes #16784 (cherry-pick #16785 for 4.1)
+    (#17854)
+  * fix(cron): record lastScheduledTime when the workflow already
+    exists. Fixes #14719 (cherry-pick #17717 for 4.1) (#17744)
+  * fix(server): stop workflow log requests without logOptions from
+    panicking (cherry-pick #17760 for 4.1) (#17781)
+  * chore(server): return an error when a commit to the argo-server
+    workflow cache fails (cherry-pick #17757 for 4.1) (#17788)
+  * ci: run the PR title check on pull_request, not
+    pull_request_target (cherry-pick #17754 for 4.1) (#17776)
+  * docs: clarify the artifact repository security model
+    (cherry-pick #17745 for 4.1) (#17771)
+  * fix(sqldb): keep in-use session open across reconnect
+    (cherry-pick #17379 for 4.1) (#17726)
+  * fix(controller): keep '%' in node messages intact in node
+    events (cherry-pick #17670 for 4.1) (#17708)
+  * chore: keep the cspell inline code pattern on one line
+    (cherry-pick #17675 for 4.1) (#17703)
+  * fix(controller): avoid retry backoff for normal pod cleanup
+    events (cherry-pick #17552 for 4.1) (#17642)
+  * fix: stop requeueing unchanged semaphore waiters. Fixes #17542
+    (cherry-pick #17543 for 4.1) (#17646)
+  * fix(controller): preserve template identity in artifact GC
+    (cherry-pick #17502 for 4.1) (#17626)
+  * ci: run fewer Windows test binaries at once in private
+    repositories (cherry-pick #17617 for 4.1) (#17619)
+  * docs: fix leftovers from the docs style pass (cherry-pick
+    #17600 for 4.1) (#17609)
+  * ci: run heavy Linux CI jobs on CNCF runners (cherry-pick #17557
+    for 4.1) (#17607)
+  * docs: clarify SSO RBAC namespace delegation service account
+    matching (cherry-pick #17580 for 4.1) (#17606)
+
+-------------------------------------------------------------------
 Tue Dec 01 20:19:11 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 4.1.7:

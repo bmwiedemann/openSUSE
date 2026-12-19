@@ -19,7 +19,7 @@
 %define executable_name argo
 
 Name:           argo-workflows
-Version:        4.1.7
+Version:        4.1.8
 Release:        0
 Summary:        CLI for the Argo Workflow Engine for Kubernetes
 License:        Apache-2.0
@@ -28,7 +28,7 @@ Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  bash-completion
 BuildRequires:  fish
-BuildRequires:  go1.26 >= 1.26.10
+BuildRequires:  go1.26 >= 1.26.12
 BuildRequires:  zsh
 #
 Provides:       argo = %{version}
