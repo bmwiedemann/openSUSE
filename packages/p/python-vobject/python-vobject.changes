@@ -1,4 +1,39 @@
 -------------------------------------------------------------------
+Fri Dec 18 01:18:26 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
+
+- Update to 0.9.12:
+  * Limit BEGIN/END block nesting (default 100 via readComponents(...,
+    max_nesting=N)) to raise ParseError instead of crashing
+  * Support RDATE values with VALUE=PERIOD and expand them in getrruleset()
+  * Use zoneinfo timezone keys as TZID instead of ambiguous abbreviations
+  * Allow VTIMEZONEs with no STANDARD or DAYLIGHT observances
+  * Include singleton parameters in repr(), str(), prettyPrint(),
+    attribute access, and serialization
+  * Fix parsing of folded quoted-printable lines that become whitespace
+  * Fix line numbers in parse errors and trailing lines without newlines
+  * Fix NameError for newFromBehavior and TimezoneComponent.prettyPrint()
+    default arguments
+  * Fix vCard BASE64 and 8BIT/7BIT ENCODING handling
+  * Fix generated VTIMEZONEs for VEVENT years and preserve offset seconds
+  * Fix folded line lengths by counting octets instead of characters
+  * Fix comma handling in single-valued TEXT, ORG, NICKNAME, and non-TEXT
+    values, and line breaks in parameter values
+  * Fix quadratic-time parsing of quoted-printable folded lines
+    (CVE-2026-150782, bsc#1295565)
+  * Fix exponential-time parameter parsing on malformed lines
+  * Fix DATE-valued RDATE/EXDATE with DATE-TIME DTSTART and mixed-TZ RRULEs
+  * Include every RDATE PERIOD instance in RRULE recurrence sets
+  * Fix binary stream serialization with line folding or QUOPRI
+  * Keep empty parameter values (CN=, TZID=) instead of bare parameters
+  * Generate version 4 UUIDs for UIDs instead of leaking the hostname
+  * Resolve TZIDs without VTIMEZONE via zoneinfo/dateutil instead of pytz,
+    preserving DST across recurrences (pytz-only methods no longer apply)
+  * Fix leap-second handling in DATE-TIME (second 60 read as 59)
+  * Fix VTIMEZONE observance parsing when an RDATE line has multiple dates
+  * Add tzdata dependency on Python 3.9+ 
+- Refresh no-six.patch.
+
+-------------------------------------------------------------------
 Wed Jun 25 12:51:21 UTC 2025 - Markéta Machová <mmachova@suse.com>
 
 - Convert to libalternatives
