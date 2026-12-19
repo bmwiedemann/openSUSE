@@ -3810,4 +3810,16 @@ autoforward-gate ELIGIBLE, no competing Factory SR).</comment>
     <comment>Update to 0.17.7</comment>
     <requestid>1404997</requestid>
   </revision>
+  <revision rev="139" vrev="1">
+    <srcmd5>9d50c8696b22b1f0f2f10a5e10004e69</srcmd5>
+    <version>0.17.8</version>
+    <time>1797715384</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-ruff to 0.17.8
+- Preview rule category/default changes and C413/C419 splits, RUF038 restriction
+- Bug fixes: re-lex stale errors, elif TYPE_CHECKING, UP040/UP046/UP047, RUF068
+- Re-vendored Rust deps (zip 9.9.0 -&gt; 9.10.0); licence unchanged MIT AND MPL-2.0
+- No new dependencies; PKG-INFO Requires-Dist unchanged</comment>
+    <requestid>1406951</requestid>
+  </revision>
 </revisionlist>

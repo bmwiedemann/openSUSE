@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Fri Dec 18 06:05:31 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.17.8:
+  * Preview: categories of 224 rules updated and the security
+    category removed; 24 rules now enabled by default (incl.
+    E713/E714 and the S306/S323/S401/S501-S509 rules), 8 no
+    longer enabled by default (DJ008, PD003, PD004, PLC0414,
+    PT028, RUF069, SIM118, UP039)
+  * Preview: split reversed(sorted(...)) out of C413 and
+    sum/min/max out of C419; restrict RUF038 to type
+    definitions
+  * Bug fixes: discard stale lexer errors when re-lexing a
+    logical line; recognize elif TYPE_CHECKING blocks;
+    UP040/UP046/UP047 ignore TypeVars with unpacked keywords;
+    RUF068 no longer parenthesizes a __all__ tuple
+- Re-vendored Rust dependencies (vendored zip 9.9.0 ->
+  9.10.0); licence set unchanged (MIT AND MPL-2.0)
+
+-------------------------------------------------------------------
 Thu Dec 10 17:33:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.17.7:
