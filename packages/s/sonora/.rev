@@ -17,4 +17,12 @@
 - Drop mold BuildRequires, upstream links with default linker</comment>
     <requestid>1406366</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>68227acbc1a734f5fb6910ea86c28ff3</srcmd5>
+    <version>0.55.0</version>
+    <time>1797715611</time>
+    <user>dimstar_suse</user>
+    <comment>Update sonora to 0.55.0: mini player, Apple stations, interface scale, widevine licences shipped.</comment>
+    <requestid>1407307</requestid>
+  </revision>
 </revisionlist>

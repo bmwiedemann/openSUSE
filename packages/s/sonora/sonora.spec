@@ -15,7 +15,7 @@
 
 %global appid io.github.nolight132.sonora
 Name:           sonora
-Version:        0.54.0
+Version:        0.55.0
 Release:        0
 Summary:        Native music streaming client
 # Legal-Review-Notice: the tag covers the linked closure, not just the workspace:
@@ -127,13 +127,15 @@ install -D -m 0644 completions.bash %{buildroot}%{_datadir}/bash-completion/comp
 install -D -m 0644 completions.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/sonora.fish
 install -D -m 0644 completions.zsh %{buildroot}%{_datadir}/zsh/site-functions/_sonora
 
-# %%license installs by basename, so the per-pack icon texts and the font
-# licence need names of their own.
+# %%license installs by basename, so the per-pack icon texts, the font
+# licence and the widevine licences need names of their own.
 cp assets/fonts/LICENSE.txt LICENSE.Inter.txt
 cp assets/icons/LICENSE LICENSE.icons.txt
 for pack in lucide iconoir remix solar common; do
   cp assets/icons/$pack/LICENSE LICENSE.icons.$pack.txt
 done
+cp crates/widevine/shim/LICENSE LICENSE.widevine.txt
+cp crates/widevine/shim/cdm/LICENSE LICENSE.widevine-cdm.txt
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{appid}.desktop
@@ -142,7 +144,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{appid}.desktop
 %{buildroot}%{_bindir}/sonora --version
 
 %files
-%license COPYING docs/THIRD-PARTY.md LICENSE.Inter.txt LICENSE.icons.txt LICENSE.icons.lucide.txt LICENSE.icons.iconoir.txt LICENSE.icons.remix.txt LICENSE.icons.solar.txt LICENSE.icons.common.txt
+%license COPYING docs/THIRD-PARTY.md LICENSE.Inter.txt LICENSE.icons.txt LICENSE.icons.lucide.txt LICENSE.icons.iconoir.txt LICENSE.icons.remix.txt LICENSE.icons.solar.txt LICENSE.icons.common.txt LICENSE.widevine.txt LICENSE.widevine-cdm.txt
 %doc README.md CHANGELOG.md
 %{_bindir}/sonora
 %{_datadir}/applications/%{appid}.desktop

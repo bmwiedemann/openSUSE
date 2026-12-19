@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:36:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.55.0:
+  * New always-on-top mini player with artwork, lyrics, queue
+    and a remembered window position.
+  * Apple Music stations, which keep playing as long as you
+    listen.
+  * New interface scale in Settings, scaling the whole UI
+    including icons; YouTube Music lists new releases from
+    followed artists.
+  * Synced lyrics show springy dots for instrumental breaks
+    instead of notes.
+  * Ship the Widevine shim (MIT) and Chromium CDM header
+    (BSD-3-Clause) licences, now credited in THIRD-PARTY.md
+    and installed by upstream's scripts/install-licenses.sh.
+  * Fixes: opus files played too loud, picking a Spotify
+    Connect speaker after a long pause spinning forever,
+    Subsonic playlists sorting by date added, emoji blank on
+    Fedora 43, and the album/playlist header fold on scroll.
+  * Korean and Turkish translations complete again.
+  * Many more UI and playback fixes; see upstream notes.
+
+-------------------------------------------------------------------
 Tue Dec 15 21:46:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.54.0:
