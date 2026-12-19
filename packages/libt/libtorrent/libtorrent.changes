@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 19 00:44:12 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 0.16.30
+  * Cancel the UDP router's connections and clear its queues
+    whenever it is closed.
+  * Add download start and stop lifecycle callbacks.
+
+-------------------------------------------------------------------
 Sun Dec  6 23:25:11 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 0.16.29
