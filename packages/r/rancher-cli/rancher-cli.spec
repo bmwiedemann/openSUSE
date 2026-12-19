@@ -17,14 +17,14 @@
 
 
 Name:           rancher-cli
-Version:        2.16.0
+Version:        2.16.1
 Release:        0
 Summary:        Rancher CLI
 License:        Apache-2.0
 URL:            https://github.com/rancher/cli
 Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
-BuildRequires:  go1.27 >= 1.27.4
+BuildRequires:  go1.27 >= 1.27.5
 
 %description
 The Rancher Command Line Interface (CLI) is a unified tool for interacting with

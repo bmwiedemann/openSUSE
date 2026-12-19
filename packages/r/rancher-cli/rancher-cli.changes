@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 19 08:23:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.16.1:
+  * Update Rancher refs to v2.16.1 (#871)
+  * Bump rancher to release/v2.16
+    (53af6c1f74bfc2a79ba2a3883d39557616946bd7) (#860)
+  * Update module golang.org/x/net to v0.64.0 [SECURITY] (#855)
+  * Update dependency go to v1.27.5 (#848)
+  * Update Kubernetes dependencies to v0.37.3 (#842)
+
+-------------------------------------------------------------------
 Thu Dec 03 05:44:46 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.16.0:
