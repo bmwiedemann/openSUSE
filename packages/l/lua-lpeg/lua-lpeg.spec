@@ -77,7 +77,7 @@ install -Dm 644 re.lua %{buildroot}%{lua_noarchdir}
 LUA_PATH='%{_datadir}/lua/%{lua_version}/?.lua'
 LUA_PATH="%{buildroot}%{lua_noarchdir}/?/init.lua;${LUA_PATH}"
 export LUA_PATH="%{buildroot}%{lua_noarchdir}/?.lua;${LUA_PATH}"
-%{_bindir}/lua test.lua
+%{lua_exec} test.lua
 
 %files
 %{lua_archdir}/lpeg.so
