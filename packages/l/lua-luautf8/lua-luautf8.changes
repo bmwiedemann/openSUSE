@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:46:31 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Use %%{lua_exec} instead of unversioned lua in %%check so that
+  tests run against the built flavour.
+
+-------------------------------------------------------------------
 Tue Feb  3 01:37:49 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Upgrade to 0.2.0, Modernized API & New Truncation Features:

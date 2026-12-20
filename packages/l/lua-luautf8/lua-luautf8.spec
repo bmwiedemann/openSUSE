@@ -71,7 +71,7 @@ install -p -m 755 lua-utf8.so %{buildroot}%{lua_archdir}
 %check
 for testf in test*.lua
 do
-lua $testf
+%{lua_exec} $testf
 done
 
 %files
