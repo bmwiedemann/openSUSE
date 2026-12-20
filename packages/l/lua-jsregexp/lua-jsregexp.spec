@@ -62,7 +62,7 @@ mkdir -p %{buildroot}%{lua_noarchdir}
 install jsregexp.so %{buildroot}%{lua_archdir}
 
 %check
-%{_bindir}/lua test.lua
+%{lua_exec} test.lua
 
 %files
 %license LICENSE

@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:46:42 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Use %{lua_exec} instead of unversioned %{_bindir}/lua in %check
+  so tests run with the target Lua flavour.
+
+-------------------------------------------------------------------
 Wed Mar  4 12:41:02 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Update to 0.2.0:
