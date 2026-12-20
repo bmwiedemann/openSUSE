@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sun Dec 20 06:31:51 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 7.2.0
+  * The service status indicators in the now playing card are
+    arranged in a grid and grouped by function.
+  * New DRC indicator (Dynamic Range Control data present; for DAB+
+    only with FDK-AAC; DRC is not applied to the audio yet).
+    and DL+ indicator (lit while valid Dynamic Label Plus tags are
+    present, flickers on new DL+ data).
+  * Country flags are shown in the ensemble list and in the
+    ensemble details. The ensemble frequency moved to the tool tip.
+  * For ensemble files, the DAB channel name is shown.
+  * The EPG window shows the cached service logos also of the not
+    current played ensemble.
+  * Logos of services of other ensembles that are transmitted in
+    the SPI data (e.g. channel 5C also carries logos for 5D) are
+    now stored in the logo cache as well (issue #147).
+  * more null symbols are used for the TII detection, the Viterbi
+    decoder renormalizes after every bit, and a useless FFT start
+    in the time synchronization was removed.
+  * Some smaller changes made.
+
+-------------------------------------------------------------------
 Mon Dec 14 10:09:05 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 7.1.0
