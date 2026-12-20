@@ -76,4 +76,20 @@
             in JSON-Schema-Test-Suite</comment>
     <requestid>1405183</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>b517d3001b9abf5b60fb91a9f47fab27</srcmd5>
+    <version>1.45.0</version>
+    <time>1797797229</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 1.45.0 (1.045)
+   see /usr/share/doc/packages/perl-Test-JSON-Schema-Acceptance/Changes
+  1.045     2026-12-16 00:07:41Z
+          - no changes from last trial release
+  1.044     2026-12-10 20:02:19Z (TRIAL RELEASE)
+          - make the Makefile.PL hackery a little cleaner
+  1.043     2026-12-09 23:26:09Z (TRIAL RELEASE)
+          - now deleting old test files from the sharedir at install time,
+            via some scary monkeypatching of ExtUtils::MakeMaker</comment>
+    <requestid>1407491</requestid>
+  </revision>
 </revisionlist>

@@ -18,10 +18,10 @@
 
 %define cpan_name Test-JSON-Schema-Acceptance
 Name:           perl-Test-JSON-Schema-Acceptance
-Version:        1.42.0
+Version:        1.45.0
 Release:        0
-# 1.042 -> normalize -> 1.42.0
-%define cpan_version 1.042
+# 1.045 -> normalize -> 1.45.0
+%define cpan_version 1.045
 License:        MIT
 Summary:        Acceptance testing for JSON-Schema based validators
 URL:            https://metacpan.org/release/%{cpan_name}

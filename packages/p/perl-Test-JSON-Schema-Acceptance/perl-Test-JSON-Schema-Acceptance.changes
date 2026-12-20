@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Wed Dec 16 01:18:21 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.45.0 (1.045)
+   see /usr/share/doc/packages/perl-Test-JSON-Schema-Acceptance/Changes
+
+  1.045     2026-12-16 00:07:41Z
+          - no changes from last trial release
+
+  1.044     2026-12-10 20:02:19Z (TRIAL RELEASE)
+          - make the Makefile.PL hackery a little cleaner
+
+  1.043     2026-12-09 23:26:09Z (TRIAL RELEASE)
+          - now deleting old test files from the sharedir at install time,
+            via some scary monkeypatching of ExtUtils::MakeMaker
+
+-------------------------------------------------------------------
 Wed Dec  9 19:05:40 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.42.0 (1.042)
