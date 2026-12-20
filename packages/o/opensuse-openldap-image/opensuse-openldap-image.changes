@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 13:20:16 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
+
+- Update to version 1797598659.73abd05:
+  * openldap: update README.md
+  * openldap: set TLS certificate variables with every start
+
+-------------------------------------------------------------------
 Tue Dec 15 16:35:51 UTC 2026 - Thorsten Kukuk <kukuk@suse.com>
 
 - Update to version 1797352520.1ae8f9b:

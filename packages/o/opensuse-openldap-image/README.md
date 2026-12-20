@@ -97,19 +97,31 @@ podman run -v /srv/openldap/certs:/etc/openldap/certs:Z \
        -d registry.opensuse.org/opensuse/openldap:latest
 ```
 
-The variables `LDAP_TLS_CA_CRT`, `LDAP_TLS_CRT` and `LDAP_TLS_KEY` are stored
-during the first start of the container in the LDAP configuration. Changes to
-the variables on further starts will have no affect.
+The variables `LDAP_TLS_CA_CRT`, `LDAP_TLS_CRT`, `LDAP_TLS_KEY`,
+`LDAP_TLS_DH_PARAM`, `LDAP_TLS_CIPHER_SUITE` and `LDAP_TLS_VERIFY_CLIENT` are
+written into the LDAP configuration at every start of the container, so changed
+paths or settings take effect after a restart. Renewed certificates are
+picked up the same way.
 
 An example with certificates from `Let's Encrypt`:
 
 ```sh
 podman run -v /etc/letsencrypt:/etc/letsencrypt \
-       -e LDAP_TLS_CRT=/etc/letsencrypt/live/example.org/cert.pem \
+       -e LDAP_TLS_CRT=/etc/letsencrypt/live/example.org/fullchain.pem \
        -e LDAP_TLS_KEY=/etc/letsencrypt/live/example.org/privkey.pem \
-       -e LDAP_TLS_CA_CRT=/etc/letsencrypt/live/example.org/fullchain.pem \
+       -e LDAP_TLS_CA_CRT=/etc/ssl/ca-bundle.pem \
        -d registry.opensuse.org/opensuse/openldap:latest
 ```
+
+`fullchain.pem` contains the server certificate and the intermediate
+certificate, so slapd sends the complete chain to the clients.
+`LDAP_TLS_CA_CRT` is used by slapd to verify client certificates and by
+the ldap tools inside the container to verify the server, so the system
+CA bundle, which contains the Let's Encrypt root CA, is used instead.
+
+Note that the entrypoint changes the owner of `LDAP_TLS_CRT` and `LDAP_TLS_KEY`
+to the `ldap` user, so that slapd can read them. As the files in `live/` are
+symlinks, this affects the files in `/etc/letsencrypt/archive/` on the host.
 
 ### Disable TLS
 
@@ -139,7 +151,7 @@ Add --env LDAP_TLS=0 to the run command: `podman run -e LDAP_TLS=0 ...`
 - `LDAP_TLS_DH_PARAM`	   LDAP ssl certificate dh param file.
 - `LDAP_TLS_ENFORCE=[0|1]` Enforce TLS but except ldapi connections. Defaults to `0` (false).
 - `LDAP_TLS_CIPHER_SUITE`  TLS cipher suite.
-- `LDAP_TLS_VERIFY_CLIENT` TLS verify client. Defaults to `demand`.
+- `LDAP_TLS_VERIFY_CLIENT` TLS verify client. Defaults to `try`.
 
 ### Various configuration variables:
 - `LDAP_NOFILE` 	   Number of open files (ulimt -n), default `1024`
