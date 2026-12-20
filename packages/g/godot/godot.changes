@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Thu Dec 17 12:00:00 UTC 2026 - cunix@mail.de
+
+- Update to 4.8
+  * migration guide: https://docs.godotengine.org/en/4.8/tutorials/migrating/upgrading_to_godot_4.8.html
+  * Trail3D class
+  * Expose fuzzy search API to scripting
+  * Change main screen plugins into docks
+  * Add theme sound items and playback on common UI events
+  * Add simple symbol renaming
+  * Add BoneSpaceAdjuster3D and "skin_scale" property to Bone in Skeleton3D
+  * Add GUI sticky tree item support
+  * Add resize font to fit option to Label and RichTextLabel
+  * Show inspector warning on deprecated properties 
+  * Add replace preview to Find in Files
+  * Add an option to run the project upgrade tool when updating to a new Godot version
+  * Embed the game view in the main editor window as the default
+  * PhysicsDirectSpaceState2D/3D: Add non-allocating query methods
+  * Add a function to update Atlases (such as DecalAtlas)
+    with changes to individual textures
+  * Add screen space contact shadows for directional lights
+  * GDShader: Add implicit conversion of bool constants to float, int, and uint
+  * Add directional lightmap specular light
+  * Add decal support to Compatibility renderer
+  * Implement multi-layer projection camera
+  * Disallow strings as comments
+  * and much more: https://godotengine.github.io/godot-interactive-changelog/#4.8
+
+- added restore_support_for_building_against_system_pcre2.patch
+
+-------------------------------------------------------------------
 Fri Aug 21 12:00:00 UTC 2026 - cunix@mail.de
 
 - Update to 4.7.2

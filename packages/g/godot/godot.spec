@@ -29,7 +29,7 @@
 %define compiler_version_leap 13
 
 Name:           godot
-Version:        4.7.2
+Version:        4.8
 Release:        0
 Summary:        Cross-Platform Game Engine with an Integrated Editor
 License:        MIT
@@ -37,6 +37,11 @@ Group:          Development/Tools/Other
 URL:            https://godotengine.org/
 Source0:        https://github.com/godotengine/%{name}/releases/download/%{version}-stable/%{name}-%{version}-stable.tar.xz
 Source1:        https://github.com/godotengine/%{name}/releases/download/%{version}-stable/%{name}-%{version}-stable.tar.xz.sha256
+# RegEx: Restore support for building against system pcre2
+# https://github.com/godotengine/godot/pull/126515
+# https://github.com/godotengine/godot/commit/2a1aa6d2f5bdcc508bc7545b80cd58760ae435fb
+# Accepted upstream: expected in 4.8.1
+Patch0:         restore_support_for_building_against_system_pcre2.patch
 BuildRequires:  Mesa-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  fdupes
@@ -50,11 +55,11 @@ BuildRequires:  gcc%{compiler_version_leap}-c++
 # pkgconfig broken for freetype2 ?
 BuildRequires:  freetype2-devel >= 2.14
 BuildRequires:  pkgconfig
-BuildRequires:  python3 > 3.9
+BuildRequires:  python3 > 3.10
+BuildRequires:  python3-zstandard
 BuildRequires:  scons > 4.9.0
 BuildRequires:  wayland-devel
 BuildRequires:  yasm-devel
-BuildRequires:  (mbedtls-devel >= 3 with mbedtls-devel < 4)
 BuildRequires:  pkgconfig(alsa)
 BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(fontconfig)
@@ -72,6 +77,7 @@ BuildRequires:  pkgconfig(libudev)
 BuildRequires:  pkgconfig(libwebp)
 BuildRequires:  pkgconfig(libwslay)
 BuildRequires:  pkgconfig(libzstd)
+BuildRequires:  pkgconfig(mbedtls) >= 4
 BuildRequires:  pkgconfig(miniupnpc)
 BuildRequires:  pkgconfig(ogg)
 BuildRequires:  pkgconfig(opusfile)
@@ -135,19 +141,19 @@ Provides:       bundled(FastNoiseLite)
 Provides:       bundled(JetBrainsMono_Regular)
 Provides:       bundled(RVO2-3D)
 Provides:       bundled(Tangent_Space_Normal_Maps)
-Provides:       bundled(accesskit) = 0.22.3
+Provides:       bundled(accesskit) = 0.23.1
 Provides:       bundled(amd-fsr) = 1.0.2
 Provides:       bundled(amd-fsr2) = 2.2.1
 Provides:       bundled(angle)
 Provides:       bundled(astcenc) = 5.3.0
 Provides:       bundled(basis_universal) = b1110111d4a93c7dd7de93ce3d9ed8fcdfd114f2
-Provides:       bundled(clipper2) = 1.5.4
+Provides:       bundled(clipper2) = 2.0.1
 Provides:       bundled(cvtt)
 Provides:       bundled(d3d12ma) = 3.1.0
 Provides:       bundled(directx_headers) = 25411c74bb9cc7c416b2ff01b3ad8a306811dfdd
-Provides:       bundled(doctest) = 2.4.12
-Provides:       bundled(dr_libs) = 5690d4671d7ad07ae6021756d7222eb159745f06
-Provides:       bundled(etcpak) = 2.0
+Provides:       bundled(doctest) = 2.5.3
+Provides:       bundled(dr_libs) = aec2dd20667f54acfdb66031217df6d240f56c52
+Provides:       bundled(etcpak) = 2.1
 Provides:       bundled(gamepadmotionhelpers) = 39b578aacf34c3a1c584d8f7f194adc776f88055
 Provides:       bundled(glad) = 2.0.8
 # same version for glslang, spirv-reflect, volk and vulkan needed
@@ -156,19 +162,20 @@ Provides:       bundled(google-droid-fonts)
 Provides:       bundled(grisu2) = 667d0ed3c77f55cbda2082b034168d69898d1f88
 # gdextension crash with unbundled harfbuzz or icu4c
 # https://github.com/godotengine/godot/issues/91401
-Provides:       bundled(harfbuzz) = 14.2.0
-Provides:       bundled(icu4c) = 78.3
+Provides:       bundled(harfbuzz) = 15.0.0
+Provides:       bundled(icu4c) = 79.1
 Provides:       bundled(ifaddrs-android)
-Provides:       bundled(jolt_physics) = 5.5.0
+Provides:       bundled(jolt_physics) = 5.6.0
 Provides:       bundled(libbacktrace)
 Provides:       bundled(libktx) = 4.4.2
-Provides:       bundled(manifold) = 3.3.2
-Provides:       bundled(meshoptimizer) = 1.1.1
+Provides:       bundled(manifold) = 3.5.2
+Provides:       bundled(meshoptimizer) = 1.3
 Provides:       bundled(mingw-std-threads)
 Provides:       bundled(msdfgen) = 1.13
 Provides:       bundled(noto-sans-fonts)
 Provides:       bundled(nvapi) = R525
-Provides:       bundled(openxr) = 1.1.54
+Provides:       bundled(offset_allocator) = 3610a7377088b1e8c8f1525f458c96038a4e6fc0
+Provides:       bundled(openxr) = 1.1.63
 Provides:       bundled(pcg)
 Provides:       bundled(polyclipping)
 Provides:       bundled(polypartition)
@@ -177,14 +184,14 @@ Provides:       bundled(qoa)
 Provides:       bundled(re-spirv) = 29a77fca357567d00aa37b8ffde19c19cfe477c4
 Provides:       bundled(smaa)
 Provides:       bundled(smaz)
-Provides:       bundled(spirv-cross) = fb0c1a307cca4b4a9d891837bf4c44d17fe2d324
+Provides:       bundled(spirv-cross) = sdk-1.4.335.0
 Provides:       bundled(spirv-headers) = sdk-1.4.335.0
 Provides:       bundled(spirv-reflect) = sdk-1.4.335.0
 Provides:       bundled(stb)
 Provides:       bundled(swappy-frame-pacing)
-Provides:       bundled(thorvg) = 1.0.3
-Provides:       bundled(tinyexr) = 1.0.13
-Provides:       bundled(ufbx) = 0.21.3
+Provides:       bundled(thorvg) = 1.1.3
+Provides:       bundled(tinyexr) = 3.2.0
+Provides:       bundled(ufbx) = 0.23.1
 Provides:       bundled(vhacd)
 Provides:       bundled(volk) = sdk-1.4.335.0
 Provides:       bundled(vulkan) = sdk-1.4.335.0
