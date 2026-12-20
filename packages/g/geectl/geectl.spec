@@ -17,7 +17,7 @@
 
 
 Name:           geectl
-Version:        0.4.1
+Version:        0.4.4
 Release:        0
 Summary:        CLI for openSUSE packaging workflows
 License:        Apache-2.0
@@ -25,6 +25,7 @@ URL:            https://github.com/geckonia/geectl
 Source0:        %{name}-%{version}.tar.zst
 Source1:        vendor.tar.zst
 BuildRequires:  cargo-packaging
+BuildRequires:  rust >= 1.100.1
 
 %description
 Geeko Controller (geectl) is a machine-first CLI for openSUSE packaging
