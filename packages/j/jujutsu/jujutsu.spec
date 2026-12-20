@@ -21,7 +21,7 @@ Name:           jujutsu
 Version:        0.48.0
 Release:        0
 Summary:        Git-compatible DVCS that is both simple and powerful
-License:        MIT
+License:        Apache-2.0 AND MIT AND MPL-2.0 AND Unicode-3.0 AND Zlib
 URL:            https://github.com/jj-vcs/jj
 Source0:        %{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
