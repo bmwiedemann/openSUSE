@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sun Dec 20 11:02:21 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.110.0 (1.11)
+   see /usr/share/doc/packages/perl-Statistics-CaseResampling/Changes
+
+  1.11  Sat Dec 19 15:20:00 2026
+    - Use a relative IEEE-754 double tolerance for the 1e308 overflow/finiteness
+      checks in t/04_statistics.t so -Duselongdouble Perls (where 1e308L differs
+      from rounded binary64 double 1e308 by ~1.1e-17) pass cleanly.
+    - Add a -Duselongdouble Perl 5.40.1 CI job and trigger CI on feature-branch
+      pushes in .github/workflows/ci.yml.
+
+-------------------------------------------------------------------
 Mon Dec 14 22:44:31 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.100.0 (1.10)

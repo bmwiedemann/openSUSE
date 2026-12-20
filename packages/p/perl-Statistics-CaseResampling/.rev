@@ -134,4 +134,19 @@
     - Add cs_quantile_pair() with shared top-level partitioning to compute lower</comment>
     <requestid>1406489</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>c9ada5dbb858def1ce668a062fb5f3d3</srcmd5>
+    <version>1.110.0</version>
+    <time>1797797235</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 1.110.0 (1.11)
+   see /usr/share/doc/packages/perl-Statistics-CaseResampling/Changes
+  1.11  Sat Dec 19 15:20:00 2026
+    - Use a relative IEEE-754 double tolerance for the 1e308 overflow/finiteness
+      checks in t/04_statistics.t so -Duselongdouble Perls (where 1e308L differs
+      from rounded binary64 double 1e308 by ~1.1e-17) pass cleanly.
+    - Add a -Duselongdouble Perl 5.40.1 CI job and trigger CI on feature-branch
+      pushes in .github/workflows/ci.yml.</comment>
+    <requestid>1407504</requestid>
+  </revision>
 </revisionlist>
