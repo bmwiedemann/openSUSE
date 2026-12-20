@@ -49,4 +49,12 @@
     <comment>- Enable lua55 build.</comment>
     <requestid>1336360</requestid>
   </revision>
+  <revision rev="7" vrev="7">
+    <srcmd5>f5890071afeaf42272ea7f24e439112c</srcmd5>
+    <version>1.17.0</version>
+    <time>1797810954</time>
+    <user>dimstar_suse</user>
+    <comment>Use %{lua_exec} instead of unversioned lua in %check so tests run against the target Lua flavour.</comment>
+    <requestid>1407587</requestid>
+  </revision>
 </revisionlist>

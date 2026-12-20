@@ -53,7 +53,7 @@ coroutines yielding inside the call to pcall or xpcall.
 %make_install LUA_DIR=%{lua_noarchdir}
 
 %check
-lua tests/test.lua
+%{lua_exec} tests/test.lua
 
 %files
 %license doc/license.html
