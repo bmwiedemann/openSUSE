@@ -21,7 +21,7 @@
 %define _group  proxy
 %define _home   %{_localstatedir}/lib/%{name}
 Name:           3proxy
-Version:        1.0.5
+Version:        1.0.6
 Release:        0
 Summary:        Tiny proxy servers set
 License:        Apache-2.0 OR BSD-3-Clause OR GPL-2.0-or-later OR LGPL-2.1-or-later
@@ -50,7 +50,6 @@ based on username, client IP, target IP, day time, day of week, etc.
 sed -i -e 's/USER/%{_user}/' -e 's/GROUP/%{_group}/' %{SOURCE2}
 
 %build
-export CMAKE_GENERATOR=Ninja
 %cmake -LA -D3PROXY_BUILD_NONE=ON
 
 %install

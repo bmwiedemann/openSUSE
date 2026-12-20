@@ -160,4 +160,13 @@
     <comment>- Fixed run service (an unfortunate lapse in attention).</comment>
     <requestid>1403576</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>406e0cf2630941c09d716443c815c23a</srcmd5>
+    <version>1.0.6</version>
+    <time>1797808227</time>
+    <user>dimstar_suse</user>
+    <comment>- Updated to 1.0.6
+  * https://github.com/3proxy/3proxy/releases/tag/1.0.6</comment>
+    <requestid>1407566</requestid>
+  </revision>
 </revisionlist>
