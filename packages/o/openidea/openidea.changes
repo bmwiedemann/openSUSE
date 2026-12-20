@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sat Dec 19 23:02:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Add bug references for the following CVE fixes already
+  in 0.1.61:
+  * CVE-2026-140391: DOMPurify SAFE_FOR_TEMPLATES bypass
+    via nested <form> and orphaned end tags (boo#1296776)
+  * CVE-2026-144292: DOMPurify SAFE_FOR_TEMPLATES bypass
+    via nested <form> reparsing template expressions (boo#1296791)
+
+-------------------------------------------------------------------
 Fri Dec 18 06:30:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.61:

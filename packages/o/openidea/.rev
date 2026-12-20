@@ -69,4 +69,13 @@
 - Build: thin LTO off, 16 codegen units, _constraints 32 G (upstream thin LTO OOM at 30+ GB).</comment>
     <requestid>1407182</requestid>
   </revision>
+  <revision rev="9" vrev="2">
+    <srcmd5>77e9d7272a5b47ee815cecd64889b7ad</srcmd5>
+    <version>0.1.61</version>
+    <time>1797797159</time>
+    <user>dimstar_suse</user>
+    <comment>Add boo# references for 0.1.61 CVE fixes (boo#1296776, boo#1296791).
+- .changes-only; CVEs already fixed in 0.1.61.</comment>
+    <requestid>1407413</requestid>
+  </revision>
 </revisionlist>
