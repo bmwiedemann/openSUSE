@@ -593,4 +593,14 @@ aarch64, all 5 patches still apply.</comment>
 </comment>
     <requestid>1406831</requestid>
   </revision>
+  <revision rev="40" vrev="1">
+    <srcmd5>d9057365e92d688901f5a5ff11f4fb5a</srcmd5>
+    <version>2.6.4</version>
+    <time>1797797136</time>
+    <user>dimstar_suse</user>
+    <comment>Update opencode to 2.6.4.
+- Lockstep with opentui 0.9.19 (exact Requires, @opentui/* pin rebased).
+- Sessions sidebar, unified model picker, middle-truncation of tool output.</comment>
+    <requestid>1407333</requestid>
+  </revision>
 </revisionlist>

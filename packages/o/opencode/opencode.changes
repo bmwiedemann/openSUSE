@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sat Dec 19 08:16:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.6.4:
+  * Sessions sidebar back (tabs or sidebar, optional
+    grouping); unified model picker now the default.
+  * Home back in the Desktop sidebar/titlebar; Web UI
+    restores v2.5.1 tabs/settings and shows the real
+    version/channel; same-origin credentials for proxies.
+  * Core: long tool outputs truncate from the middle by
+    default; non-interactive env defaults for pipe-backed
+    shell commands; server keep-alive 5s -> 60s.
+  * TUI: Ctrl+Shift+P / Super+K palette shortcuts.
+  * Many more fixes; see upstream's notes.
+- Move with @opentui/core 0.9.19 (exact Requires); fff,
+  bun-pty, photon, parcel, pty, iroh pins, bun 1.4.4 same.
+- Re-trace vendor keep list (312, only @opentui/* move);
+  process-daemon unchanged (Cargo.lock identical).
+- Licence re-derived: same set over 307 packages; all
+  seven patches apply as-is (offsets only).
+
+-------------------------------------------------------------------
 Thu Dec 17 13:34:59 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.6.0:

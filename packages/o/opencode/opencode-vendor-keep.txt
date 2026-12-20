@@ -86,11 +86,11 @@
 @opencode+pty-linux-arm64-gnu@0.6.1
 @opencode+pty-linux-x64-gnu@0.6.1
 @opencode+pty@0.6.1
-@opentui+core-linux-arm64@0.9.18
-@opentui+core-linux-x64@0.9.18
-@opentui+core@0.9.18+eff4d38d6a4a2cd9
-@opentui+keymap@0.9.18+46ae89f1d41a9485
-@opentui+solid@0.9.18+b50d6bd07c24affe
+@opentui+core-linux-arm64@0.9.19
+@opentui+core-linux-x64@0.9.19
+@opentui+core@0.9.19+eff4d38d6a4a2cd9
+@opentui+keymap@0.9.19+fdb263096340d2a0
+@opentui+solid@0.9.19+b50d6bd07c24affe
 @opentunnel+client@0.6.2+324258a92c0c1213
 @opentunnel+protocol@0.6.2+2155bb14b3e64f80
 @parcel+watcher-linux-arm64-glibc@2.5.1
