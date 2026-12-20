@@ -18,7 +18,7 @@
 
 %define  sover  9
 Name:           libzim
-Version:        9.8.2
+Version:        9.9.1
 Release:        0
 Summary:        Reference implementation for the ZIM file format
 License:        GPL-2.0-or-later
@@ -28,11 +28,11 @@ BuildRequires:  c++_compiler
 BuildRequires:  meson
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(gtest)
+BuildRequires:  pkgconfig(gtest) >= 1.10.0
 BuildRequires:  pkgconfig(icu-i18n)
 BuildRequires:  pkgconfig(liblzma)
 BuildRequires:  pkgconfig(libzstd)
-BuildRequires:  pkgconfig(xapian-core)
+BuildRequires:  pkgconfig(xapian-core) >= 1.4.12
 
 %description
 The ZIM library is the reference implementation for the ZIM file format.

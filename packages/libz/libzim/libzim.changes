@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Sun Dec 20 05:45:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 9.9.1:
+  * Check raw read result in test helper getBytes()
+- Update to version 9.9.0:
+  * Support true file-descriptor based ZIM archive access
+  * Add getDirectAccessInfo() and getPathOfArchivePart();
+    deprecate getDirectAccessInformation()
+  * Fix random entry selection and uninitialized
+    HtmlParser state
+  * Fix checksum validation for multipart ZIM files;
+    speed up checksum calculation and title listing
+  * Fix full-text search when Xapian database is not
+    preloaded
+  * Check cluster numbers when grouping entries by cluster
+  * Do not count redirections in getArticleCount()
+- Add xapian-core >= 1.4.12 and gtest >= 1.10.0 floors
+
+-------------------------------------------------------------------
 Thu Aug 13 05:02:32 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 9.8.2:
