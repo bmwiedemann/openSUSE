@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:46:30 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Use %{lua_exec} instead of unversioned lua in %build so
+  options.lua runs under the selected Lua flavour.
+
+-------------------------------------------------------------------
 Fri Jan 23 21:39:13 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Enable lua55 build.

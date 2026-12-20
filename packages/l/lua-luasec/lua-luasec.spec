@@ -49,7 +49,7 @@ session between the peers.
 %build
 # regenerate OpenSSL options
 cd src
-lua options.lua -g /usr/include/openssl/ssl.h > options.c
+%{lua_exec} options.lua -g /usr/include/openssl/ssl.h > options.c
 cd ..
 #
 make %{?_make_output_sync} %{?_smp_mflags} linux \

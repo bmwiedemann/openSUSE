@@ -105,4 +105,12 @@
     <comment>Enable lua55 build</comment>
     <requestid>1335894</requestid>
   </revision>
+  <revision rev="12" vrev="4">
+    <srcmd5>6a1704a19f6b74373d0b784894b2c338</srcmd5>
+    <version>1.3.1</version>
+    <time>1797810964</time>
+    <user>dimstar_suse</user>
+    <comment>Use %{lua_exec} instead of unversioned lua in %build so options.lua runs under the selected Lua flavour.</comment>
+    <requestid>1407593</requestid>
+  </revision>
 </revisionlist>
