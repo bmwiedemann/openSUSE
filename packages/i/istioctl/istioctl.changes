@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Dec 20 07:30:14 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 1.32.2:
+  https://istio.io/news/releases/1.32.x/announcing-1.32.2/
+  https://istio.io/latest/news/security/istio-security-2026-011/
+  No istioctl-related changes
+
+-------------------------------------------------------------------
 Thu Dec  3 06:17:41 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 1.32.1:
