@@ -207,4 +207,13 @@
 - Drop mvapich 2 and 3 builds</comment>
     <requestid>1400776</requestid>
   </revision>
+  <revision rev="22" vrev="22">
+    <srcmd5>236e7fa84d7b1ed73f489673eadc5243</srcmd5>
+    <version>3.2</version>
+    <time>1797808224</time>
+    <user>dimstar_suse</user>
+    <comment>Merge ucx/ofi version of mvapich4 and mvapich5
+New ch4 transport layer support multiple support builtin with runtime selection dropping the need to multi packages</comment>
+    <requestid>1407048</requestid>
+  </revision>
 </revisionlist>

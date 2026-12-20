@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 18 08:18:59 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Replace openmpi4 with openmpi6
+
+-------------------------------------------------------------------
+Wed Dec 16 09:28:51 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Switch to merged mvapich[45] and mpich  ucx/ofi  packages
+
+-------------------------------------------------------------------
 Fri Nov  6 16:48:55 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
 
 - Enable mpitests build for mvapich5
