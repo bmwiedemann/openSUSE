@@ -54,4 +54,14 @@
 - Add a hardware-independent urinfo smoke test</comment>
     <requestid>1374898</requestid>
   </revision>
+  <revision rev="6" vrev="3">
+    <srcmd5>66044dea934f766f6bd773ea6180952e</srcmd5>
+    <version>0.11.10</version>
+    <time>1797797150</time>
+    <user>dimstar_suse</user>
+    <comment>- Add 0001-Fix-umfDisjointPoolSharedLimitsCreate.patch to fix build
+  failure against updated UMF. The UMF API updated the
+  umfDisjointPoolSharedLimitsCreate function signature.</comment>
+    <requestid>1407403</requestid>
+  </revision>
 </revisionlist>

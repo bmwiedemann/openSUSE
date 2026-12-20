@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sat Dec 12 20:55:03 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the rcs-tests subpackage with the upstream testsuite.
+  Run /usr/libexec/rcs-tests/run against the installed tools.
+
+-------------------------------------------------------------------
 Tue Oct  1 08:40:28 UTC 2024 - Manfred Schwarb <manfred99@gmx.ch>
 
 - remove patch rcs-glibc-2.34.patch, all current repos seem to build

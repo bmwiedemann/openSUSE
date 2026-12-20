@@ -30,6 +30,7 @@ URL:            https://github.com/oneapi-src/unified-runtime
 Source0:        https://github.com/oneapi-src/unified-runtime/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch1:         remove-link.patch
 Patch2:         opencl-enable-beta-extensions.patch
+Patch3:         0001-Fix-umfDisjointPoolSharedLimitsCreate.patch
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  ninja

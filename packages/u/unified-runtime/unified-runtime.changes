@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 19:38:43 UTC 2026 - dimstar@opensuse.org
+
+- Add 0001-Fix-umfDisjointPoolSharedLimitsCreate.patch to fix build
+  failure against updated UMF. The UMF API updated the
+  umfDisjointPoolSharedLimitsCreate function signature.
+
+-------------------------------------------------------------------
 Mon Aug 31 15:52:12 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
 
 - Add opencl-enable-beta-extensions.patch to fix building the OpenCL
