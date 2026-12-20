@@ -435,4 +435,41 @@
   * Add Version to linker (forwarded request 1406323 from fipoac)</comment>
     <requestid>1406364</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>bb0583a16ef6f0ab94ee7c7a9b1d1e25</srcmd5>
+    <version>0.12.0</version>
+    <time>1797797161</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.12.0:
+  * D2 v0.12 improves TALA, grids and sequence diagrams. You can
+    now connect to a named port or even to another
+    connection. There's a fair amount of breaking changes as we get
+    ready to cut v1.0.
+  * Better layouts with TALA: TALA is much improved, in both
+    performance and results.
+  * Grids get a huge upgrade of enhancements and ergonomics. They
+    are now declared with layout: grid.
+  * Declare a port with Orders.place.shape: port. Then connect to
+    it with Store -&gt; Orders.place.
+  * Endpoints of connections may now be declared as other
+    connections.
+  * Sequence diagrams now use layout: sequence and number messages
+    by default. Ton of new features like actor lifetimes, messages
+    crossing in flight, lost replies, timeouts, and numbered
+    branches. Also a new look.
+  * Move placement to layout. Before D2 1.0, replace shape:
+    hierarchy with layout: hierarchical and shape: sequence-diagram
+    with layout: sequence. Move the options on those declarations
+    to layout as well. Message frames still use shape: edge-group.
+  * Reserved names. Quote objects named &quot;layout&quot; or &quot;grid-map&quot; in
+    declarations and references, including paths like
+    &quot;layout&quot;.input. Reserved keywords
+  * Wildcard paths. A wildcard path now selects existing objects
+    all the way to the last name. With prod.api and qa.db,
+    *.api.style.fill: salmon colors only prod.api. To create an API
+    under both parents, write *: {api.style.fill: salmon}. The same
+    rule applies to wildcard connection endpoints. #1724
+  * Recursive globs. **.Question* now matches objects at the top (forwarded request 1407412 from jfkw)</comment>
+    <requestid>1407414</requestid>
+  </revision>
 </revisionlist>
