@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec 16 09:23:08 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Merge mvapich4-ucx and mvapich4-ofi packages
+  - Multiple CH4 netmods can be build in a single package removing the need to build
+    mvapich4 multiple times.
+  - Runtime selection is done through:
+    MPIR_CVAR_CH4_NETMOD=ofi or MPIR_CVAR_CH4_NETMOD=ucx
+
+-------------------------------------------------------------------
 Mon Nov 10 13:53:04 UTC 2025 - Nicolas Morey <nicolas.morey@suse.com>
 
 - Refresh upstream tarball (was re-released with same version ID)

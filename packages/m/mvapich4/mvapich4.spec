@@ -26,29 +26,11 @@
 %define pname mvapich4
 %define rc_ver %nil
 
-%if "%{flavor}" == ""
-ExclusiveArch:  do_not_build
-%endif
-
-%if "%{flavor}" == "ucx"
-%define build_flavor ucx
-%endif
-%if "%{flavor}" == "ucx-testsuite"
-%define build_flavor ucx
+%if "%{flavor}" == "testsuite"
 %define testsuite 1
 %endif
 
-%if "%{flavor}" == "ofi"
-%define build_flavor ofi
-%endif
-%if "%{flavor}" == "ofi-testsuite"
-%define build_flavor ofi
-%define testsuite 1
-%endif
-
-%define pack_suff %{?build_flavor:-%{build_flavor}}
-
-%define module_name mvapich4%{?pack_suff}
+%define module_name mvapich4
 %define p_prefix /usr/%_lib/mpi/gcc/%{module_name}
 %define p_bindir  %{p_prefix}/bin
 %define p_datadir %{p_prefix}/share
@@ -57,7 +39,7 @@ ExclusiveArch:  do_not_build
 %define p_libdir  %{p_prefix}/%{_lib}
 %define p_libexecdir %{p_prefix}/%{_lib}
 %define _moduledir /usr/share/modules/gnu-%{module_name}
-%define package_name mvapich4%{?pack_suff}
+%define package_name mvapich4
 %{bcond_with pmix}
 %{bcond_with hwloc}
 
@@ -104,21 +86,20 @@ BuildRequires:  hwloc-devel
 %if %{with pmix}
 BuildRequires:  pmix-devel
 %endif
-%if "%{build_flavor}" == "ofi"
 BuildRequires:  libfabric-devel
-%endif
-%if "%{build_flavor}" == "ucx"
 BuildRequires:  libucm-devel
 BuildRequires:  libucp-devel
 BuildRequires:  libucs-devel
 BuildRequires:  libuct-devel
-# UCX is only available for 64b archs
-ExcludeArch:    %ix86 %arm
-%endif
 Requires:       mpi-selector
 %if 0%{?testsuite}
 BuildRequires:  %{name}-devel
 %endif
+# UCX and OFI packages have been merged into a single one
+Obsoletes:       mvapich4-ucx <= %{version}
+Provides:        mvapich4-ucx = %{version}
+Obsoletes:       mvapich4-ofi <= %{version}
+Provides:        mvapich4-ofi = %{version}
 
 %description
 This is an MPI-3 implementation which includes all MPI-1 and MPI-2 features. It
@@ -193,15 +174,10 @@ autoreconf -fi
 %if %{with pmix}
    --with-pmix=${_prefix} \
 %endif
-%if "%{build_flavor}" == "ofi"
    --with-ofi \
-   --with-device=ch4:ofi \
-%endif
-%if "%{build_flavor}" == "ucx"
    --with-ucx \
-   --with-device=ch4:ucx \
-%endif
-  --without-mpe
+   --with-device=ch4:ofi,ucx \
+   --without-mpe
 
 %if 0%{?testsuite}
 %install
@@ -277,7 +253,7 @@ EOF
 # Always register. We might be already registered in the case of an udate
 # but mpi-selector handles it fine
 /usr/bin/mpi-selector \
-        --register %{name}%{?pack_suff} \
+        --register %{name} \
         --source-dir %{p_bindir} \
         --yes
 
@@ -285,9 +261,9 @@ EOF
 /sbin/ldconfig
 # Only unregister when uninstalling
 if [ "$1" = "0" ]; then
-	/usr/bin/mpi-selector --unregister %{name}%{?pack_suff} --yes
+	/usr/bin/mpi-selector --unregister %{name} --yes
 	# Deregister the default if we are uninstalling it
-	if [ "$(/usr/bin/mpi-selector --system --query)" = "%{name}%{?pack_suff}" ]; then
+	if [ "$(/usr/bin/mpi-selector --system --query)" = "%{name}" ]; then
 		/usr/bin/mpi-selector --system --unset --yes
 	fi
 fi
