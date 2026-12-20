@@ -61,8 +61,8 @@ when LPeg is available dkjson can use it to speed up decoding.
 install -D -m 0644 -t %{buildroot}%{lua_noarchdir} -p dkjson.lua
 
 %check
-lua speedtest.lua dkjson
-lua jsontest.lua
+%{lua_exec} speedtest.lua dkjson
+%{lua_exec} jsontest.lua
 
 %files
 # license is included in readme.txt file
