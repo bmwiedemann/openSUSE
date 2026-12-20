@@ -1,4 +1,105 @@
 -------------------------------------------------------------------
+Sat Dec 19 10:59:01 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.0.0 (2.00)
+   see /usr/share/doc/packages/perl-Net-SSLeay/Changes
+
+  2.00 2026-12-18
+  	- New stable release that remediates CVE-2026-92292 in Net::SSLeay::Handle,
+  	  which was not fully remediated in version 1.98.
+  1.98 2026-12-18
+  	- New stable release incorporating all changes from developer releases 1.97_01
+  	  to 1.97_03.
+  	- Summary of major changes since version 1.96:
+  	  - The remediation of CVE-2026-92292, a medium-severity injection
+  	    vulnerability in all prior versions of Net::SSLeay::Handle.
+  	  - Official support for all stable releases of OpenSSL 4.0 and 4.1 and
+  	    LibreSSL 4.3 and 4.4.
+  	  - The exposure of libssl's get0_verified_chain function, which returns the
+  	    peer's verified certificate chain.
+  	  - A fix for a memory leak in Net::SSLeay::Handle that is triggered when the
+  	    handle is not explicitly closed.
+  	  - The elimination of all discarded qualifier compiler warnings when building
+  	    against any supported version of OpenSSL or LibreSSL.
+  1.97_03 2026-12-17
+  	- In Net::SSLeay::Handle, perform character set and length validation on the
+  	  server hostname and port number before connecting via a proxy. Remediates
+  	  CVE-2026-92292. Thanks to Michal Josef Špaček for the report.
+  1.97_02 2026-12-17
+  	- Document Net-SSLeay's support for OpenSSL 4.0 and LibreSSL 4.3.
+  	- Fix ten memory leaks in 39_pkcs12.t, caused by memory allocated to four
+  	  EVP_PKEYs and six X509s not being freed before they are garbage-collected.
+  	  Thanks to NATARAJ (Nikolay Shaplov) for the patch.
+  	- Fix a memory leak in 40_npn_support.t, caused by memory allocated to an
+  	  SSL_CTX not being freed before it is garbage-collected. Thanks to NATARAJ
+  	  (Nikolay Shaplov) for the patch.
+  	- Fix two memory leaks in 42_info_callback.t, caused by memory allocated to an
+  	  SSL and an SSL_CTX not being freed before they are garbage-collected. Thanks
+  	  to NATARAJ (Nikolay Shaplov) for the patch.
+  	- Fix 28 memory leaks in 44_sess.t, caused by memory allocated to 14 SSL_CTXs
+  	  and 14 SSL_SESSIONs not being freed before they are garbage-collected. Thanks
+  	  to NATARAJ (Nikolay Shaplov) for the patch.
+  	- Fix 8 memory leaks in 45_exporter.t, caused by memory allocated to SSL_CTXs
+  	  not being freed before they are garbage-collected. Thanks to NATARAJ (Nikolay
+  	  Shaplov) for the patch.
+  	- Ensure Net-SSLeay and its test suite behave correctly under Perl 5.44.
+  	- Remove the dependency on the AutoLoader, DynaLoader and vars modules - none
+  	  of these are necessary when running under Perl 5.8.1 onwards. Thanks to
+  	  Graham Knop for the patch.
+  	- Eliminate discarded qualifier compiler warnings under OpenSSL 4.0.0 and
+  	  above. This occurred because several functions that accept or return
+  	  various X509_* and ASN1_* types now include const qualifiers for those
+  	  types in OpenSSL 4.0.0 onwards. Thanks to Shoichi Kaji for the patch.
+  	- Eliminate a discarded qualifier compiler warning under LibreSSL 4.0.0 and
+  	  above. This occurred because X509_LOOKUP_hash_dir's return type includes a
+  	  const qualifier in LibreSSL 4.0.0 onwards.
+  	- Avoid using the #elif C preprocessor directive in SSLeay.xs due to a bug
+  	  in ExtUtils::ParseXS <= 3.47 that results in the directive being ignored,
+  	  potentially causing unexpected behaviour when building Net-SSLeay under
+  	  versions of Perl before 5.38 that do not have a newer version of
+  	  ExtUtils::ParseXS installed.
+  	- Document Net-SSLeay's support for OpenSSL 4.1.
+  	- Expose SSL_get0_verified_chain. Requires at least OpenSSL 1.1.0 or LibreSSL
+  	  3.5.0. Thanks to Steffen Ullrich for the patch.
+  	- Document Net-SSLeay's support for LibreSSL 4.4.
+  1.97_01 2026-09-30
+  	- Support for OpenSSL 4.0.0. Contributed by Michal Josef Špaček.
+  	  - Net::SSLeay specific functions CTX_tlsv1_new(),
+  	    CTX_tlsv1_1_new() and CTX_tlsv1_2_new() with OpenSSL 4.0.0
+  	    and later are emulated using TLS_method() with
+  	    SSL_CTX_set_min_proto_version() and
+  	    SSL_CTX_set_max_proto_version() for backward
+  	    compatibility. It is recommended to use
+  	    Net::SSLeay::CTX_new() with
+  	    Net::SSLeay::CTX_set_min_proto_version() and
+  	    Net::SSLeay::CTX_set_max_proto_version() instead.
+  	  - TLSv1_method, TLSv1_server_method and TLSv1_client_method,
+  	    TLSv1_1_method, TLSv1_1_server_method and
+  	    TLSv1_1_client_method, TLSv1_2_method,
+  	    TLSv1_2_server_method and TLSv1_2_client_method are
+  	    removed in OpenSSL 4.0.0. Use TLS_method() with
+  	    CTX_set_min_proto_version() and
+  	    CTX_set_max_proto_version() instead.
+  	  - CTX_v3_new() is removed with OpenSSL 4.0.0 and later.
+  	- Fix a memory leak in Net::SSLeay::Handle when the handle is not explicitly
+  	  closed. Thanks to NATARAJ (Nikolay Shaplov) for the patch.
+  	- Correct the example code in the Net::SSLeay::Handle documentation so that
+  	  the remote HTTP server actually responds to the request. Thanks to NATARAJ
+  	  (Nikolay Shaplov) for the patch.
+  	- Fix a memory leak in 11_read.t, caused by an SSL_CTX's allocated memory not
+  	  being freed before it is garbage-collected. Thanks to NATARAJ (Nikolay
+  	  Shaplov) for the patch.
+  	- Fix memory leaks in 32_x509_get_cert_info.t, caused by memory allocated to
+  	  two EVP_PKEYs, an X509 and a BIO not being freed before they are
+  	  garbage-collected. Thanks to NATARAJ (Nikolay Shaplov) for the patch.
+  	- Fix memory leaks in 33_x509_create_cert.t, caused by memory allocated to
+  	  eight BIGNUMs not being freed before they are garbage-collected. Thanks to
+  	  NATARAJ (Nikolay Shaplov) for the patch.
+  	- When building Net-SSLeay on Linux and similar platforms, only search
+  	  $prefix/lib64 and $prefix/lib/64 for libssl and libcrypto when using a 64-bit
+  	  Perl. Thanks to Graham Ollis for the patch.
+
+-------------------------------------------------------------------
 Sun Jun 14 13:21:04 UTC 2026 - Tina Müller <tina.mueller@suse.com>
 
 - Remove test-32_x509_get_cert_info-allow-single-colon.patch (fixed upstream)

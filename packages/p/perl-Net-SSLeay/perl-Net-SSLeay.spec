@@ -18,10 +18,10 @@
 
 %define cpan_name Net-SSLeay
 Name:           perl-Net-SSLeay
-Version:        1.960.0
+Version:        2.0.0
 Release:        0
-# 1.96 -> normalize -> 1.960.0
-%define cpan_version 1.96
+# 2.00 -> normalize -> 2.0.0
+%define cpan_version 2.00
 License:        Artistic-2.0
 Summary:        Perl bindings for OpenSSL and LibreSSL
 URL:            https://metacpan.org/release/%{cpan_name}

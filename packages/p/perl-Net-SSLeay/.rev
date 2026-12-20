@@ -423,4 +423,41 @@
   	  changes in QEMU setup, changes in Cygwin, etc.</comment>
     <requestid>1359509</requestid>
   </revision>
+  <revision rev="41" vrev="1">
+    <srcmd5>7a56a32c783f63fde0ca0bef7d4886d7</srcmd5>
+    <version>2.0.0</version>
+    <time>1797797118</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 2.0.0 (2.00)
+   see /usr/share/doc/packages/perl-Net-SSLeay/Changes
+  2.00 2026-12-18
+  	- New stable release that remediates CVE-2026-92292 in Net::SSLeay::Handle,
+  	  which was not fully remediated in version 1.98.
+  1.98 2026-12-18
+  	- New stable release incorporating all changes from developer releases 1.97_01
+  	  to 1.97_03.
+  	- Summary of major changes since version 1.96:
+  	  - The remediation of CVE-2026-92292, a medium-severity injection
+  	    vulnerability in all prior versions of Net::SSLeay::Handle.
+  	  - Official support for all stable releases of OpenSSL 4.0 and 4.1 and
+  	    LibreSSL 4.3 and 4.4.
+  	  - The exposure of libssl's get0_verified_chain function, which returns the
+  	    peer's verified certificate chain.
+  	  - A fix for a memory leak in Net::SSLeay::Handle that is triggered when the
+  	    handle is not explicitly closed.
+  	  - The elimination of all discarded qualifier compiler warnings when building
+  	    against any supported version of OpenSSL or LibreSSL.
+  1.97_03 2026-12-17
+  	- In Net::SSLeay::Handle, perform character set and length validation on the
+  	  server hostname and port number before connecting via a proxy. Remediates
+  	  CVE-2026-92292. Thanks to Michal Josef Špaček for the report.
+  1.97_02 2026-12-17
+  	- Document Net-SSLeay's support for OpenSSL 4.0 and LibreSSL 4.3.
+  	- Fix ten memory leaks in 39_pkcs12.t, caused by memory allocated to four
+  	  EVP_PKEYs and six X509s not being freed before they are garbage-collected.
+  	  Thanks to NATARAJ (Nikolay Shaplov) for the patch.
+  	- Fix a memory leak in 40_npn_support.t, caused by memory allocated to an
+  	  SSL_CTX not being freed before it is garbage-collected. Thanks to NATARAJ</comment>
+    <requestid>1407277</requestid>
+  </revision>
 </revisionlist>
