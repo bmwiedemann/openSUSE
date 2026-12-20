@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sun Dec 20 16:21:42 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.0.0 (2.00)
+   see /usr/share/doc/packages/perl-Cache-Cache/CHANGES
+
+  2.00 2026-12-20
+   - SECURITY: FileCache no longer runs file names found in the cache tree
+     as shell commands (CVE-2026-151779; thanks, Robert Rothenberg and
+     CPANSec)
+   - FileCache ignores files it didn't write, and never follows symlinks
+     while walking the cache tree
+   - INCOMPATIBLE: FileCache's default directory_umask is now 077, not 000,
+     and FileCache refuses to use a cache directory that other users could
+     write to; a second account using the default cache_root will now get
+     an exception, so give each account its own cache_root, or share one
+     deliberately with a directory_umask like 002 (see the docs)
+   - existing cache directories that are too permissive for the umask are
+     tightened in place on first use
+
+-------------------------------------------------------------------
 Thu Jun 12 18:03:17 UTC 2025 - Tina Müller <tina.mueller@suse.com>
 
 - Normalize CPAN version

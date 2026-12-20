@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Cache-Cache
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,24 +18,25 @@
 
 %define cpan_name Cache-Cache
 Name:           perl-Cache-Cache
-Version:        1.80.0
+Version:        2.0.0
 Release:        0
-# 1.08 -> normalize -> 1.80.0
-%define cpan_version 1.08
+# 2.00 -> normalize -> 2.0.0
+%define cpan_version 2.00
 #Upstream: CHECK(Artistic-1.0 or GPL-1.0-or-later)
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        The Cache interface
 URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/R/RJ/RJBS/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
 BuildRequires:  perl(Digest::SHA1) >= 2.20
-BuildRequires:  perl(Error) >= 0.15
+BuildRequires:  perl(Error) >= 0.150
 BuildRequires:  perl(IPC::ShareLite) >= 0.90
 Requires:       perl(Digest::SHA1) >= 2.20
-Requires:       perl(Error) >= 0.15
+Requires:       perl(Error) >= 0.150
 Requires:       perl(IPC::ShareLite) >= 0.90
 Provides:       perl(Cache::BaseCache)
 Provides:       perl(Cache::BaseCacheTester)
