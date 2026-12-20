@@ -122,4 +122,12 @@
     <comment>Update lout to 3.43.6: CodeQL buffer-overflow fixes, malloc checks.</comment>
     <requestid>1406983</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>8a2196da07346e221b0f9c35da01d54f</srcmd5>
+    <version>3.43.7</version>
+    <time>1797797173</time>
+    <user>dimstar_suse</user>
+    <comment>Update lout to 3.43.7: kerning-pair heap overflow fix, index overflow fix, @Case speedup.</comment>
+    <requestid>1407431</requestid>
+  </revision>
 </revisionlist>

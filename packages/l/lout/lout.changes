@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sun Dec 20 05:46:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.43.7 (upstream tag, same maintained fork):
+  * Fix heap overflow when a font file has more kerning pairs
+    than its StartKernPairs count, and report an error for a
+    font file with two StartKernPairs sections instead of
+    reading outside the kerning tables
+  * Fix wrong kerning for fonts with more than 255 distinct
+    kerning values; accept fonts in which every kerning pair
+    has a different value
+  * Fix a one-byte buffer overflow when a line in an index
+    file is too long
+  * Check for a null object in DisposeObject before the debug
+    output uses it
+  * Close the output file before exiting so AddressSanitizer
+    builds do not lose the end of the output
+  * Copy only the selected branch of @Case when expanding a
+    symbol instead of every branch; the User's Guide builds
+    about 30% faster
+
+-------------------------------------------------------------------
 Fri Dec 18 08:24:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.43.6 (upstream tag, same maintained fork):

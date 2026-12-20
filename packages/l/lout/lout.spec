@@ -17,7 +17,7 @@
 
 
 Name:           lout
-Version:        3.43.6
+Version:        3.43.7
 Release:        0
 Summary:        A document formatting system
 License:        GPL-3.0-or-later
