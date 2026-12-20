@@ -36,6 +36,10 @@ Source1:        baselibs.conf
 Patch1:         libraw-CVE-2026-135167.patch
 # CVE-2026-135177: an out-of-bounds read vulnerability in LibRaw:pentax_4shot_load_raw() [bsc#1291641]
 Patch2:         libraw-CVE-2026-135177.patch
+# CVE-2026-150718: Denial of Service via null pointer dereference in CR3 parser [bsc#1296119]
+Patch3:         libraw-CVE-2026-150718.patch
+# CVE-2026-150694: Denial of service via out-of-bounds write in Canon CR3 decoder [bsc#1296121]
+Patch4:         libraw-CVE-2026-150694.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  fdupes
@@ -104,7 +108,9 @@ This package contains static libraries that applications can use to build
 against LibRaw. LibRaw does not provide dynamic libraries.
 
 %prep
-%autosetup -p1 -n %{tar_name}-%{version}
+%setup -q -n %{tar_name}-%{version}
+sed -i 's/\r$//' src/decoders/crx.cpp
+%autopatch -p1
 
 %build
 %global _lto_cflags %{_lto_cflags} -ffat-lto-objects

@@ -849,4 +849,12 @@ The only dup reported was for /usr/lib64/libraw.a and libraw_r.a (forwarded requ
     <comment>[bsc#1294858]</comment>
     <requestid>1405939</requestid>
   </revision>
+  <revision rev="75" vrev="3">
+    <srcmd5>dacce20d9caf1d0b68af19ab10209157</srcmd5>
+    <version>0.22.3</version>
+    <time>1797797114</time>
+    <user>dimstar_suse</user>
+    <comment>[bsc#1296119], [bsc#1296121], CVE-2026-150694, CVE-2026-150718</comment>
+    <requestid>1407150</requestid>
+  </revision>
 </revisionlist>

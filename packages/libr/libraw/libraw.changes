@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 18 21:21:14 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- added patches
+  CVE-2026-150694: Denial of service via out-of-bounds write in Canon CR3 decoder [bsc#1296121]
+  * libraw-CVE-2026-150694.patch
+  CVE-2026-150718: Denial of Service via null pointer dereference in CR3 parser [bsc#1296119]
+  * libraw-CVE-2026-150718.patch
+
+-------------------------------------------------------------------
 Wed Nov 25 09:36:22 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - version update to 0.22.3
