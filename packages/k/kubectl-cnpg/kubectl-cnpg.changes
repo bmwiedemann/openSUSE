@@ -1,4 +1,233 @@
 -------------------------------------------------------------------
+Sun Dec 20 07:23:04 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.31.0:
+  * Failure domain-aware synchronous replication: added the
+    mutually exclusive podFailureDomainKeys and
+    nodeFailureDomainKeys options to .spec.postgresql.synchronous.
+    They restrict the selection of synchronous standbys to
+    instances in a failure domain (such as an availability zone)
+    different from the one of the primary. An outage of a single
+    zone can then no longer stop the primary and all its
+    synchronous replicas at once. The constraint applies only when
+    it can be fully satisfied. Otherwise the operator uses the
+    regular selection. The new SyncReplicationTopologySatisfied
+    condition reports whether the constraint is met, and kubectl
+    cnpg status groups the instances by failure domain. (#11144)
+  * Enhancements
+    - kubectl cnpg status now shows readable labels for the
+      Instance Sidecar Injection, Instance Job Sidecar Injection
+      and Metrics plugin capabilities, instead of the raw
+      enumeration names. (#12140)
+    - kubectl cnpg promote now refuses an instance whose Pod is
+      not ready, with or without --force, when no switchover or
+      failover is in progress. Before, a switchover to such an
+      instance left the cluster without a primary, for example
+      with the previous primary of a switchover that has just
+      completed. (#12066)
+  * Fixes
+   - Fixed the kubectl cnpg help examples of fio, pgadmin4 and
+     pgbench, which used the binary name kubectl-cnpg and the old
+     pgadmin command name. (#10944)
+  * Dependencies
+    - fix(deps): update all non-major go dependencies
+    - fix(deps): update kubernetes patches
+    - chore(deps): update go toolchain directive to v1.27.5
+    - chore(deps): update dependency boto3 to v1.44.19
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.43.3
+    - fix(deps): update ginkgo to v2.35.0
+    - chore(deps): group ginkgo updates in renovate (#12097)
+    - fix(deps): update module github.com/cloudnative-pg/machinery
+      to v0.7.1
+    - fix(deps): update machinery to present the rotated OTLP
+      client certificate (#12042)
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.42.7
+    - chore(deps): update dependency boto3 to v1.44.15
+    - fix(deps): update kubernetes patches to v0.37.3
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.42.4
+    - chore(deps): update cuelang/cue docker tag to v0.18.0
+    - chore(deps): update workflow requirements
+    - chore(deps): update
+      docker.io/otel/opentelemetry-collector-contrib docker tag to
+      v0.166.0
+    - chore(deps): update dependency
+      redhat-openshift-ecosystem/openshift-preflight to v1.23.0
+    - chore(deps): update backup test tools
+    - chore(deps): update kubernetes csi
+    - fix(deps): update all non-major go dependencies
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.42.3
+    - chore(deps): update
+      docker.io/otel/opentelemetry-collector-contrib docker tag to
+      v0.165.0
+    - fix(deps): update module github.com/cloudnative-pg/machinery
+      to v0.7.0
+    - fix(deps): update module sigs.k8s.io/controller-runtime to
+      v0.25.3
+    - chore(deps): update dependency boto3 to v1.44.3
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.40.3
+    - chore(deps): update ghcr.io/cloudnative-pg/pgvector docker
+      tag to v0.8.7
+    - fix(deps): update all non-major go dependencies
+    - fix(deps): update module
+      github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring
+      to v0.95.2
+    - chore(deps): update go toolchain directive to v1.27.4
+    - fix(deps): update module golang.org/x/term to v0.48.0
+    - chore(deps): stop Renovate pinning the pvtr-publish-results
+      workflow (#11881)
+    - chore(deps): update dependency boto3 to v1.43.126
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.39.6
+    - chore(deps): update dependency rook/rook to v1.21.2
+    - fix(deps): update module go.yaml.in/yaml/v3 to v4
+    - chore(deps): bump golang.org/x/net to v0.62.0 (#11867)
+    - fix(deps): update module
+      github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring
+      to v0.95.1
+    - fix(deps): update all non-major go dependencies
+    - fix(deps): update all non-major go dependencies
+    - chore(deps): update dependency onsi/ginkgo to v2.34.0
+    - chore(deps): tidy tests module for go.yaml.in/yaml/v3 v3.0.6
+    - fix(deps): update module go.yaml.in/yaml/v3 to v3.0.6
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.39.3
+    - fix(deps): update module github.com/jackc/pgx/v5 to v5.12.0
+    - chore(deps): update dependency boto3 to v1.43.123
+    - fix(deps): update kubernetes patches to v0.37.2
+    - chore(deps): update dependency
+      redhat-openshift-ecosystem/openshift-preflight to v1.22.0
+    - chore(deps): update dependency rook/rook to v1.21.1 (#11768)
+    - fix(deps): update module google.golang.org/grpc to v1.85.0
+      (#11772)
+    - chore(deps): update dependency cert-manager/cert-manager to
+      v1.21.3
+    - fix(deps): update kubernetes patches
+    - chore(deps): refresh pip-compile outputs
+    - chore(deps): update dependency boto3 to v1.43.119
+    - chore(deps): update dependency
+      kubernetes-csi/csi-driver-host-path to v1.19.0
+    - fix(deps): update all non-major go dependencies
+    - chore(deps): update module sigs.k8s.io/controller-tools to
+      v0.23.0 (#11709)
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.38.5
+    - fix(deps): update module
+      github.com/cloudnative-pg/barman-cloud to v0.7.0 (#11711)
+    - chore(deps): update go toolchain directive to v1.27.3
+      (#11705)
+    - chore(deps): update dependency python to 3.15 (#11708)
+    - chore(deps): update dependency golangci/golangci-lint to
+      v2.15.0 (#11707)
+    - chore(deps): update curlimages/curl docker tag to v8.23.0
+      (#11706)
+    - chore(deps): update dependency onsi/ginkgo to v2.33.1
+      (#11694)
+    - fix(deps): update module github.com/cloudnative-pg/machinery
+      to v0.6.1 (#11634)
+    - chore(deps): update dependency
+      redhat-openshift-ecosystem/openshift-preflight to v1.21.2
+      (#11697)
+    - chore(deps): update kubernetes csi (#11623)
+    - fix(deps): update module sigs.k8s.io/controller-runtime to
+      v0.25.2 (#11599)
+    - fix(deps): update all non-major go dependencies (#11593)
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.38.1 (#11583)
+    - fix(deps): bump golang.org/x modules to fix govulncheck
+      findings (#11631)
+    - chore(deps): update go toolchain directive to v1.27.2
+      (#11633)
+    - chore(deps): update dependency rook/rook to v1.20.8 (#11589)
+    - fix(deps): update module github.com/onsi/gomega to v1.44.0
+      (#11586)
+    - chore(deps): update dependency golangci/golangci-lint to
+      v2.14.0 (#11584)
+    - chore(deps): update dependency
+      redhat-openshift-ecosystem/openshift-preflight to v1.21.1
+      (#11580)
+    - chore(deps): update dependency
+      kubernetes-csi/external-resizer to v2.3.0 (#11585)
+    - chore(deps): update backup test tools (#11569)
+    - chore(deps): update ghcr.io/cloudnative-pg/pgbouncer docker
+      tag to v1.26.0 (#11571)
+    - fix(deps): update kubernetes patches (#11574)
+    - chore(deps): group workflow-requirements.txt bumps weekly
+      (#11577)
+    - chore(deps): update dependency boto3 to v1.43.103 (#11415)
+    - chore(deps): update dependency packaging to v26.3 (#11432)
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.37.4 (#11537)
+    - chore(deps): refresh pip-compile outputs (#11444)
+    - chore(deps): update dependency onsi/ginkgo to v2.33.0
+      (#11529)
+    - fix(deps): update module
+      github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring
+      to v0.94.0 (#11530)
+    - fix(deps): update module sigs.k8s.io/controller-runtime to
+      v0.25.1 (#11528)
+    - chore(deps): update dependency ubuntu to v26 (#11531)
+    - fix(deps): update all non-major go dependencies (#11439)
+    - chore(deps): update dependency cert-manager/cert-manager to
+      v1.21.2 (#11527)
+    - chore(deps): update backup test tools (#11524)
+    - chore(deps): update ghcr.io/cloudnative-pg/pgbouncer docker
+      tag to v1.25.2 (#11535)
+    - chore(deps): update objectstore test images (#11435)
+    - chore(deps): update dependency
+      kubernetes-csi/external-attacher to v4.13.0 (#11428)
+    - chore(deps): update objectstore test images (#11426)
+    - chore(deps): update dependency onsi/ginkgo to v2.32.1
+      (#11417)
+    - chore(deps): update dependency cert-manager/cert-manager to
+      v1.21.1 (#11412)
+    - chore(deps): update kindest/node docker tag to v1.37.0
+      (#11420)
+    - chore(deps): update curlimages/curl docker tag to v8.22.0
+      (#11418)
+    - chore(deps): update operator framework (#11421)
+    - fix(deps): update module sigs.k8s.io/controller-runtime to
+      v0.25.0 (#11423)
+    - fix(deps): update module
+      github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring
+      to v0.93.1 (#11422)
+    - chore(deps): pin go toolchain to 1.27.1 (#11425)
+    - fix(deps): update cnpg to v0.6.0 (#11399)
+    - fix(deps): update kubernetes monorepo to v0.37.0 (#11400)
+    - fix(deps): update all non-major go dependencies (#11404)
+    - chore(deps): update kubernetes csi (#11209)
+    - chore(deps): update dependency golangci/golangci-lint to
+      v2.13.2 (#11402)
+    - chore(deps): update module sigs.k8s.io/controller-tools to
+      v0.22.0 (#11403)
+    - chore(deps): update cuelang/cue docker tag to v0.17.1
+      (#11226)
+    - chore(deps): update dependency boto3 to v1.43.87 (#11162)
+    - fix(deps): update module google.golang.org/grpc to v1.83.1
+      [security] (#11394)
+    - chore(deps): update objectstore test images (#11163)
+    - fix(deps): bump go toolchain to 1.26.6 (#11323)
+    - fix(deps): update module golang.org/x/text to v0.39.0
+      (#11240)
+    - fix(deps): update module github.com/cloudnative-pg/cnpg-i to
+      v0.6.0 (#11235)
+    - fix(deps): update all non-major go dependencies (#11160)
+    - fix(deps): update kubernetes patches (#11104)
+    - chore(deps): update kubernetes csi (#11158)
+    - chore(deps): update cuelang/cue docker tag to v0.17.0
+      (#11124)
+    - chore(deps): update docker.io/amazon/aws-cli docker tag to
+      v2.35.19 (#11101)
+    - chore(deps): update dependency cert-manager/cert-manager to
+      v1.21.0 (#11156)
+    - chore(deps): update dependency boto3 to v1.43.44 (#11100)
+    - fix(deps): bump go toolchain to 1.26.5 (#11155)
+
+-------------------------------------------------------------------
 Thu Dec 17 06:12:11 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.30.3:
