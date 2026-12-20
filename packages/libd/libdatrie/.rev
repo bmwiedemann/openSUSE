@@ -214,4 +214,31 @@
   10 tests pass.</comment>
     <requestid>1402301</requestid>
   </revision>
+  <revision rev="25" vrev="3">
+    <srcmd5>b7874a7dc6bd9e02d8d53df77c3f1555</srcmd5>
+    <version>0.2.14</version>
+    <time>1797797123</time>
+    <user>dimstar_suse</user>
+    <comment>Add a libdatrie-tests subpackage that ships the upstream automake test
+suite and a runner at /usr/libexec/libdatrie-tests/run. This lets QE and
+openQA run the upstream tests against the installed library instead of
+maintaining a separate suite in the distribution. devel:libraries:c_c++
+is a branch link of openSUSE:Factory, so an accepted request is
+forwarded there.
+
+The suite is the same ten tests that %check runs; it adds no new cases.
+Its value is running the public-API tests against the installed
+libdatrie in a clean root. The tests link the library through its
+soname and need coreutils for mktemp and timeout; %check is unchanged.
+
+openSUSE_Factory x86_64, i586, aarch64 and armv7l,
+openSUSE_Factory_PowerPC ppc64le, and 16.0 and 16.1 x86_64 build and
+ship libdatrie-tests. The OBS-built x86_64 binaries pass the installed
+tests: 10 passed, 0 failed, 0 skipped. The ten test programs are built
+without debug info, so no -tests-debuginfo is produced. Not covered:
+s390x is blocked on doxygen and Debian_12 is disabled in the devel
+project, and 15.7 fails in %build on autoconf &lt; 2.71, all before this
+change. (forwarded request 1405743 from bzoltan1)</comment>
+    <requestid>1407382</requestid>
+  </revision>
 </revisionlist>
