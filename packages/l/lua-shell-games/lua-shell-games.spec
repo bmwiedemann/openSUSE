@@ -75,7 +75,7 @@ export REFUTE_LUA52_BEHAVIOR="true"
 export EXPECTED_LUAJIT_VERSION="LuaJIT 2.1"
 %endif
 export EXPECTED_LUA_VERSION="Lua %{lua_version}"
-busted --lua="/usr/bin/lua"
+busted --lua="%{_bindir}/%{lua_exec}"
 
 %files
 %license LICENSE.txt

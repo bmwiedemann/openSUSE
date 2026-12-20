@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:46:32 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Use %{_bindir}/%{lua_exec} instead of unversioned /usr/bin/lua
+  in %check so busted invokes the interpreter for the current
+  build flavour.
+
+-------------------------------------------------------------------
 Fri Jan 23 21:40:13 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Enable lua55 build.
