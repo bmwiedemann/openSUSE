@@ -379,4 +379,12 @@ Single upstream bug fix; no dependency or packaging changes.
     <comment>Update python-cyclopts to 5.8.0: re.Pattern parameters, os.PathLike to Path, completion multi-word value fixes.</comment>
     <requestid>1406948</requestid>
   </revision>
+  <revision rev="39" vrev="1">
+    <srcmd5>eff2f5eb31d209f699bf99dc2e468490</srcmd5>
+    <version>5.8.1</version>
+    <time>1797797196</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-cyclopts to 5.8.1: typing.Pattern compiled like re.Pattern, negative UTC offsets accepted for datetime.timezone.</comment>
+    <requestid>1407457</requestid>
+  </revision>
 </revisionlist>

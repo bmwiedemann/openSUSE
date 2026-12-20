@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec 20 07:23:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 5.8.1 (PyPI release 2026-12-18):
+  * typing.Pattern annotations (typing.Pattern[str] and
+    typing.Pattern[bytes]) are compiled with re.compile,
+    same as re.Pattern
+  * A negative UTC offset is accepted as the value of a
+    datetime.timezone parameter, both positionally and
+    space-separated after its option (e.g. --zone -05:30);
+    previously only the --zone=-05:30 form worked
+
+-------------------------------------------------------------------
 Fri Dec 18 06:03:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 5.8.0 (PyPI release 2026-12-17):
