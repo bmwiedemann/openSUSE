@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=QOllama
+Comment=Cross-platform Qt client for Ollama
+Exec=qollama
+Icon=qollama
+Terminal=false
+Categories=Network;Chat;Utility;

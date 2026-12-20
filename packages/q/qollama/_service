@@ -1,0 +1,30 @@
+<services>
+  <service name="tar_scm" mode="manual">
+    <param name="scm">git</param>
+    <param name="url">https://github.com/farleyrunkel/qollama.git</param>
+    <param name="revision">219902db715e27b3f02c9ae1a7288156a5ab8418</param>
+    <param name="filename">qollama</param>
+    <param name="version">1.1+git20250314.219902db</param>
+    <param name="submodules">disable</param>
+  </service>
+  <service name="tar_scm" mode="manual">
+    <param name="scm">git</param>
+    <param name="url">https://github.com/farleyrunkel/QGalleryWidget.git</param>
+    <param name="revision">88f27ccbd7cd5555ff885bffcf3f7e2b77498b25</param>
+    <param name="filename">QGalleryWidget</param>
+    <param name="version">88f27ccbd7cd5555ff885bffcf3f7e2b77498b25</param>
+    <param name="submodules">disable</param>
+  </service>
+  <service name="tar_scm" mode="manual">
+    <param name="scm">git</param>
+    <param name="url">https://github.com/snowwlex/QtWaitingSpinner.git</param>
+    <param name="revision">a1325a2ef1bac0ce37e9fe05d7be26554e33bba5</param>
+    <param name="filename">QtWaitingSpinner</param>
+    <param name="version">a1325a2ef1bac0ce37e9fe05d7be26554e33bba5</param>
+    <param name="submodules">disable</param>
+  </service>
+  <service name="recompress" mode="manual">
+    <param name="compression">gz</param>
+    <param name="file">*.tar</param>
+  </service>
+</services>

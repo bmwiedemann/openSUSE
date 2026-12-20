@@ -1,0 +1,10 @@
+--- a/src/3rdParty/qgallerywidget/src/interactivebuttonbase.cpp
++++ b/src/3rdParty/qgallerywidget/src/interactivebuttonbase.cpp
+@@ -1532,6 +1532,7 @@
+         else
+             return 1.0 + (100-p) / 200.0;
+     }
++    return 0.0;
+ }
+ 
+ /**

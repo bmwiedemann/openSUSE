@@ -1,0 +1,13 @@
+-------------------------------------------------------------------
+Fri Dec 18 10:30:25 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Fix build failure on openSUSE Tumbleweed by adding a missing
+  return value in QGalleryWidget
+- Run tests with the offscreen Qt platform plugin
+- Use source services based on tar_scm to prepare the source
+  archives
+
+-------------------------------------------------------------------
+Tue Dec 16 22:50:00 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Initial package
