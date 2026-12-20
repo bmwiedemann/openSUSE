@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec 16 09:23:08 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Merge mvapich5-ucx and mvapich5-ofi packages
+  - Multiple CH4 netmods can be build in a single package removing the need to build
+    mvapich5 multiple times.
+  - Runtime selection is done through:
+    MPIR_CVAR_CH4_NETMOD=ofi or MPIR_CVAR_CH4_NETMOD=ucx
+- Add a /usr/lib64/mpi/gcc/mvapich5/share to match behaviour of mvapich2
+
+-------------------------------------------------------------------
 Fri Nov  6 12:54:29 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
 
 - Initial version 5.0.0.b

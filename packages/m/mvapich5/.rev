@@ -7,4 +7,13 @@
     <comment>Add mvapich5 package</comment>
     <requestid>1397887</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>068150e22aa63039186a747ab7bc12e6</srcmd5>
+    <version>5.0</version>
+    <time>1797808222</time>
+    <user>dimstar_suse</user>
+    <comment>Merge ucx/ofi version of mvapich4 and mvapich5
+New ch4 transport layer support multiple support builtin with runtime selection dropping the need to multi packages</comment>
+    <requestid>1407045</requestid>
+  </revision>
 </revisionlist>
