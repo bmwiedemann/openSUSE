@@ -18,10 +18,10 @@
 
 %define cpan_name Crypt-JWT
 Name:           perl-Crypt-JWT
-Version:        0.38.0
+Version:        0.39.0
 Release:        0
-# 0.038 -> normalize -> 0.38.0
-%define cpan_version 0.038
+# 0.039 -> normalize -> 0.39.0
+%define cpan_version 0.039
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        JSON Web Token
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -32,11 +32,11 @@ BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
 BuildRequires:  perl(Compress::Raw::Zlib) >= 2.057
-BuildRequires:  perl(CryptX) >= 0.67
+BuildRequires:  perl(CryptX) >= 0.89
 BuildRequires:  perl(JSON)
 BuildRequires:  perl(Test::More) >= 0.88
 Requires:       perl(Compress::Raw::Zlib) >= 2.057
-Requires:       perl(CryptX) >= 0.67
+Requires:       perl(CryptX) >= 0.89
 Requires:       perl(JSON)
 Requires:       perl(Test::More) >= 0.88
 Provides:       perl(Crypt::JWT) = %{version}

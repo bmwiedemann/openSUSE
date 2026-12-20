@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Sat Dec 19 10:52:34 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.39.0 (0.039)
+   see /usr/share/doc/packages/perl-Crypt-JWT/Changes
+
+  0.039   2026-12-18
+          - fix: RSA1_5 decryption no longer reveals padding errors (RFC 7516 section 11.5)
+          - fix: decode_jwt croaks on A*GCM tag mismatch (used to return undef)
+          - PR #45 new encode_jwt option auto_jti (sets the jti claim to a random UUIDv4)
+          - fix #46 new JWS algs Ed25519 + Ed448 (RFC 9864), EdDSA still supported
+          - fix #36 new decode_jwt option verify_claims (checks other claims e.g. nonce)
+          - require CryptX >= 0.089
+
+-------------------------------------------------------------------
 Sun May 17 07:45:02 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.38.0 (0.038)
