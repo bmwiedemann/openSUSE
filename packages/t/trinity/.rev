@@ -1008,4 +1008,41 @@
     detection and related stats/telemetry</comment>
     <requestid>1396270</requestid>
   </revision>
+  <revision rev="88" vrev="1">
+    <srcmd5>130455ed1fcf3ce5a724c6bcea41da64</srcmd5>
+    <version>1.9+git.20261218</version>
+    <time>1797797129</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.9+git.20261218 (23 upstream commits):
+  * race: new contained-grandchild customer races its own
+    descendant (seize/inspect/kill mid-stop, exec from a
+    memfd); futex PI contention, fd-table churn under an
+    epoll waiter, seccomp pathname rewrite, userfaultfd
+    monitor faults
+  * io_uring churn: new childop driving churned
+    registrations on two rings, with core, filesystem and
+    network scenarios and a helper exiting on its own ring
+  * grandchild: name the run in diagnostics, wire the race
+    op around its mm customer, judge bracketless ops on
+    counters, capture inherited affinity before the CPU pin
+  * shm: tag tracked regions image/holed/hugetlb-wide and
+    unmap only on a proved range
+  * uapi: mirror the io_uring surface past old headers
+  * lib: share per-pid tmpdir cleanup by prefix, give
+    mono_ns() a header, put splitmix64 on explicit state
+
+- Update to version 1.9+git.20261215 (1 upstream commit):
+  * ioctls/vt-tioc: avoid struct termio, which has no providing
+    header (upstream PR #65)
+- Drop vt-tioc-struct-termio.patch: superseded by the upstream
+  fix contained in this snapshot
+
+- Update to version 1.9+git.20261211 (803 upstream commits):
+  * New syscall, ioctl and netlink coverage (rtnl, devlink,
+    tc actions and filters, nftables/ipset, bpf, Bluetooth)
+  * Wider socket-option, compat and time32 coverage, per-ABI
+    splits and fd pooling improvements
+  * Sandboxing and hardening: unshares, capability drop,</comment>
+    <requestid>1407324</requestid>
+  </revision>
 </revisionlist>

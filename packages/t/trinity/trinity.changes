@@ -1,4 +1,52 @@
 -------------------------------------------------------------------
+Sat Dec 19 08:19:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.9+git.20261218 (23 upstream commits):
+  * race: new contained-grandchild customer races its own
+    descendant (seize/inspect/kill mid-stop, exec from a
+    memfd); futex PI contention, fd-table churn under an
+    epoll waiter, seccomp pathname rewrite, userfaultfd
+    monitor faults
+  * io_uring churn: new childop driving churned
+    registrations on two rings, with core, filesystem and
+    network scenarios and a helper exiting on its own ring
+  * grandchild: name the run in diagnostics, wire the race
+    op around its mm customer, judge bracketless ops on
+    counters, capture inherited affinity before the CPU pin
+  * shm: tag tracked regions image/holed/hugetlb-wide and
+    unmap only on a proved range
+  * uapi: mirror the io_uring surface past old headers
+  * lib: share per-pid tmpdir cleanup by prefix, give
+    mono_ns() a header, put splitmix64 on explicit state
+
+-------------------------------------------------------------------
+Wed Dec 16 12:52:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.9+git.20261215 (1 upstream commit):
+  * ioctls/vt-tioc: avoid struct termio, which has no providing
+    header (upstream PR #65)
+- Drop vt-tioc-struct-termio.patch: superseded by the upstream
+  fix contained in this snapshot
+
+-------------------------------------------------------------------
+Mon Dec 14 21:40:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.9+git.20261211 (803 upstream commits):
+  * New syscall, ioctl and netlink coverage (rtnl, devlink,
+    tc actions and filters, nftables/ipset, bpf, Bluetooth)
+  * Wider socket-option, compat and time32 coverage, per-ABI
+    splits and fd pooling improvements
+  * Sandboxing and hardening: unshares, capability drop,
+    prctl options, input validation and assorted fuzzer fixes
+- Add vt-tioc-struct-termio.patch: fix build with current glibc
+  headers, which no longer provide struct termio
+
+-------------------------------------------------------------------
+Mon Nov  9 19:58:27 UTC 2026 - Andreas Schwab <schwab@suse.de>
+
+- Enable build on riscv64
+
+-------------------------------------------------------------------
 Sat Nov  7 12:09:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.9+git.20261107 (1000 upstream commits):
@@ -1390,4 +1438,3 @@ Fri Nov 30 12:52:03 UTC 2012 - jslaby@suse.com
 Mon Oct 29 11:39:04 UTC 2012 - jslaby@suse.com
 
 - initial package
-
