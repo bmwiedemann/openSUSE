@@ -17,7 +17,7 @@
 
 
 Name:           zpaqfranz
-Version:        66.5
+Version:        66.6
 Release:        0
 Summary:        A journaling, incremental, deduplicating archiver
 # Legal-Review-Notice: zpaqfranz is a single-translation-unit program that

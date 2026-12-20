@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sun Dec 20 06:26:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 66.6:
+  * Every check command (t, pp, p, tw, v, c, sync, testbackup and
+    w -test) now ends with the same few-line report, the verdict
+    as the last line, coloured by outcome; the old per-command
+    final lines are gone and some exit codes changed, notably
+    t -crc32 with no CRC stored, sync on a damaged archive and
+    zero-hash files now exit 1 instead of 0
+  * -wim is faster on archives with many versions: only the last
+    version of the index is read, and it now combines with
+    -fastadd by itself (except with -index, -chunk or -nolfast)
+  * pp and tw on Linux with little memory are no longer killed
+    by the system: they now count the RAM really used, and
+    -ramsize/-ram also apply to w and tw
+  * Fixed a -image -fastadd that could read the wrong disk after
+    a password change or with -until, and sync reporting a
+    damaged archive as VERY GOOD
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+
+-------------------------------------------------------------------
 Tue Dec 15 18:29:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 66.5:

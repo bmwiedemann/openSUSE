@@ -338,4 +338,12 @@ Built and checked locally on aarch64: autotest OK 16, ERROR 0; rpmlint
     <comment>Update zpaqfranz to 66.5: passwords on every archive kind, makebackup, backup lookup, mount review.</comment>
     <requestid>1406320</requestid>
   </revision>
+  <revision rev="35" vrev="1">
+    <srcmd5>8fddaf235b04ef2a7c1c741dd4273d28</srcmd5>
+    <version>66.6</version>
+    <time>1797797167</time>
+    <user>dimstar_suse</user>
+    <comment>Update zpaqfranz to 66.6: unified test report and exit codes, faster -wim, -image/-fastadd and sync fixes.</comment>
+    <requestid>1407442</requestid>
+  </revision>
 </revisionlist>
