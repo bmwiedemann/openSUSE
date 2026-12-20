@@ -85,4 +85,12 @@
     <comment>Update rpmcrab to 0.4.6: SpecCheck/PythonCheck fixes, hex digests, batched probes, re-vendored.</comment>
     <requestid>1406521</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>fc6c790d89e3ecd608b2bcecdd831d0f</srcmd5>
+    <version>0.4.7</version>
+    <time>1797797131</time>
+    <user>dimstar_suse</user>
+    <comment>Update rpmcrab to 0.4.7: URL/date/version parsing on url/time/pep440_rs, PEP 508 marker parser mirroring packaging 26.3, License correction, re-vendored.</comment>
+    <requestid>1407325</requestid>
+  </revision>
 </revisionlist>

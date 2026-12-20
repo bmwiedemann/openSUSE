@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:40:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.4.7:
+  * Core: replace hand-rolled URL, date and version parsing
+    with url, time and pep440_rs; malformed URLs warn,
+    malformed marker versions fail closed
+  * Python: PEP 508 marker evaluation rewritten as a parser
+    mirroring packaging 26.3; trim egg-info requires.txt
+    lines like importlib
+  * Core: report sub-checks skipped for absent tools or the
+    dictionary once per run, only where needed; add
+    observability counters to the JSON summary
+  * Config: appended suppressions carry named exits and
+    refuse upstream adoption; resolver 3 (MSRV 1.89)
+- Correct License: to GPL-2.0-or-later AND LGPL-2.0-or-later
+  AND MPL-2.0 (linked copyleft set unchanged, re-derived)
+- Regenerate vendor.tar.zst via cargo_vendor (filter=true)
+
+-------------------------------------------------------------------
 Wed Dec 16 12:06:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.4.6:

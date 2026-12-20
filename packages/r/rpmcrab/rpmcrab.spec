@@ -14,10 +14,13 @@
 #
 
 Name:           rpmcrab
-Version:        0.4.6
+Version:        0.4.7
 Release:        0
 Summary:        Rust rewrite of rpmlint
-License:        GPL-2.0-or-later
+# Legal-Review-Notice: copyleft licences in the linked graph
+# - LGPL-2.0-or-later: sequoia-openpgp, buffered-reader
+# - MPL-2.0: librpm crates and spellbook; source in vendor.tar.zst
+License:        GPL-2.0-or-later AND LGPL-2.0-or-later AND MPL-2.0
 URL:            https://github.com/geckonia/rpmcrab
 Source:         https://github.com/geckonia/rpmcrab/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # Vendored per bump with the cargo_vendor service in _service
