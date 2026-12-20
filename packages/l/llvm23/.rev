@@ -115,4 +115,14 @@
     This release is API and ABI compatible with 23.1.0.</comment>
     <requestid>1402564</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>038102de0e012ffdff5846e933f0370c</srcmd5>
+    <version>23.1.8</version>
+    <time>1797797119</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 23.1.8.
+  * This release contains bug-fixes for the LLVM 23.1.0 release.
+    This release is API and ABI compatible with 23.1.0.</comment>
+    <requestid>1407318</requestid>
+  </revision>
 </revisionlist>
