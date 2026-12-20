@@ -148,4 +148,28 @@
 </comment>
     <requestid>1392312</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>18d33a8e7805c6b58771fe3acfe01d9f</srcmd5>
+    <version>35</version>
+    <time>1797797121</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version (wasi-sdk-)35.
+  * Update Musl.
+  * Fix infinite spin with pthread_cond_timedwait.
+  * Return `ENOENT` from `stat`, `lstat`, and `fstatat` for an
+    empty pathname.
+  * Share TLS amongst all component model tasks.
+  * Don't trap in single-threaded futex with timeouts.
+  * Add numeric getnameinfo support.
+  * Release resources on reset and allocation failure.
+  * Fix using wrong streams on seek.
+  * Invalidate other-half file streams on I/O.
+  * Cap streams length to spec max.
+  * Prevent stderr being linked when in-memory stdio is used.
+  * Handle AT_FDCWD with AT_EMPTY_PATH in fstatat.
+  * Fix behavior of O_APPEND and file offsets.
+  * Add POSIX TZ support for WASI.
+</comment>
+    <requestid>1407355</requestid>
+  </revision>
 </revisionlist>

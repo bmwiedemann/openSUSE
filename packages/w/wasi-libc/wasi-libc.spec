@@ -17,7 +17,7 @@
 
 
 Name:           wasi-libc
-Version:        34
+Version:        35
 Release:        0
 Summary:        WASI libc implementation for WebAssembly
 # FIXME: Select a correct license from https://github.com/openSUSE/spec-cleaner#spdx-licenses

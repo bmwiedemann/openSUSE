@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sat Dec 19 18:32:12 UTC 2026 - Aaron Puchert <aaronpuchert@alice-dsl.net>
+
+- Update to version (wasi-sdk-)35.
+  * Update Musl.
+  * Fix infinite spin with pthread_cond_timedwait.
+  * Return `ENOENT` from `stat`, `lstat`, and `fstatat` for an
+    empty pathname.
+  * Share TLS amongst all component model tasks.
+  * Don't trap in single-threaded futex with timeouts.
+  * Add numeric getnameinfo support.
+  * Release resources on reset and allocation failure.
+  * Fix using wrong streams on seek.
+  * Invalidate other-half file streams on I/O.
+  * Cap streams length to spec max.
+  * Prevent stderr being linked when in-memory stdio is used.
+  * Handle AT_FDCWD with AT_EMPTY_PATH in fstatat.
+  * Fix behavior of O_APPEND and file offsets.
+  * Add POSIX TZ support for WASI.
+
+-------------------------------------------------------------------
 Sat Oct 24 21:17:44 UTC 2026 - Aaron Puchert <aaronpuchert@alice-dsl.net>
 
 - Update to version (wasi-sdk-)34.
