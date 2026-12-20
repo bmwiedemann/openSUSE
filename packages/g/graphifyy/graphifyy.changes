@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:50:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.131:
+  * Security: document secrets redacted before extraction
+    backends; validate_url redacts credentials from errors
+    and closes SSRF gaps (metadata host, IP, CONNECT tunnel);
+    _clone_repo GitHub allowlist blocks traversal, arbitrary-
+    host clone and a git ext:: remote-helper RCE
+  * Robustness: save_cached fd double-close and short writes
+    fixed; cluster topology hash modular addition (label v2);
+    serve/CLI/analyze inputs validate fail-closed; null
+    docx/wiki/tsconfig/prs fields no longer abort
+  * Extractor accuracy: Objective-C owner/selector resolution
+    and enum-only headers; Kotlin negated receivers; Java
+    qualified static, supertype and enum-constant calls; C++
+    ns::func() binding, Arduino .ino as C++; C# duplicate type
+    resolves to the referrer's checkout
+  * AST cache schema 67 to 68: Objective-C, Kotlin, Java and
+    C++ inputs re-extract on the first build after upgrading
+  * %check: deselect the two new serve validation tests;
+    Factory mcp 1.30 schema-validates before the handler text
+
+-------------------------------------------------------------------
 Tue Dec 15 06:02:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Deselect the 2s liquid-masking timing test on i586 too:

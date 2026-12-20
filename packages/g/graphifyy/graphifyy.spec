@@ -20,7 +20,7 @@
 # (successor of the python-graphifyy multibuild package).
 %define pythons %{primary_python}
 Name:           graphifyy
-Version:        0.9.130
+Version:        0.9.131
 Release:        0
 Summary:        Code knowledge graph builder and query CLI for AI assistants
 License:        Apache-2.0 AND MIT
@@ -245,9 +245,9 @@ python%{python_version} -m compileall -q -f -o 0 -o 1 --invalidation-mode unchec
 # PYTEST_ADDOPTS --basetemp avoids pytest-of-abuild: two query CLI
 # tests assert "build" not in the output, which matches the OBS user
 export PYTEST_ADDOPTS="--basetemp=%{_tmppath}/gfytmp"
-# the three rejected-arguments tests assert the new serve tool's own handler
-# messages, but Factory ships mcp 1.30 (upstream lockfile: 2.3.0) whose
-# server schema-validates tool input first ("Input validation error: ...")
+# the rejected-arguments tests (incl. the two 0.9.131 pr_number/question
+# ones) assert the serve tools' own handler messages, but Factory ships
+# mcp 1.30 (upstream lockfile: 2.3.0) whose server schema-validates first
 # test_two_megabyte_file_is_fast asserts a 2s wall-clock budget for a 2MB
 # Liquid file; slower build workers take ~8s on a healthy linear scan.
 # Upstream loosened it to 15s post-0.9.122 for the same CI flake.
@@ -264,7 +264,7 @@ i?86) graphifyy_arch_deselect='or test_betweenness_sums_in_networkx_order or tes
 s390x) graphifyy_arch_deselect='or test_megabyte_of_css_is_fast or test_concurrent_first_load_of_new_path_builds_once or test_concurrent_tool_calls_served_from_current_graph_during_reload or test_stale_entry_served_while_a_reload_is_in_flight or test_utf16_le_file_starting_with_nul_is_not_mistaken_for_utf32 or test_metafield_regex_is_linear_on_a_huge_line or test_custom_element_scan_of_a_megabyte_of_html_is_fast or test_project_call_during_default_reload_answers_its_own_graph or test_masking_a_megabyte_of_liquid_stays_linear' ;;
 *) graphifyy_arch_deselect='' ;;
 esac
-%pytest --ignore tests/test_skillgen.py --ignore tests/test_hooks.py --ignore tests/test_terraform.py --ignore tests/test_terraform_modules.py --ignore tests/test_security.py --ignore tests/test_home_sandbox.py --ignore tests/test_manifest_ingest.py --ignore tests/test_llm_backends.py --ignore tests/test_install_strings.py --ignore tests/test_detect.py --ignore tests/test_erlang_extractor.py --ignore tests/test_r_extractor.py --ignore tests/test_solidity_extractor.py --ignore tests/test_vbnet_extractor.py --ignore tests/test_ext_tagged_id_clash.py -k "not (anthropic or openai or gemini or bedrock or ollama or test_label_communities_batches_when_over_batch_size or test_built_wheel_ships_the_full_skill_payload or test_strings_and_comments_are_never_blanked or test_julia_qualified_and_relative_imports or test_julia_enum_and_members_are_extracted or test_julia_struct_field_type_context or test_recovery_keeps_a_real_routine_sharing_the_misread_line or test_call_through_a_global_reaches_the_method or test_parameterless_qualified_call_is_seen_at_all or test_global_call_beats_a_same_named_method_on_the_caller or test_method_inherited_by_the_globals_class_resolves or test_shadowed_names_produce_no_call_at_all or test_local_and_field_qualifiers_are_withheld_by_the_extractor or test_array_typed_global_is_not_given_its_element_type or test_global_is_invisible_without_a_uses_clause or test_resolver_only_adds_extracted_call_edges or test_affected_rejects_bad_arguments or test_query_graph_rejects_malformed_seeds or test_mcp_tools_reject_malformed_numeric_arguments or test_two_megabyte_file_is_fast or test_merge_key_sequence_earlier_map_wins or test_hyperedge_toggle_and_alpha_scaling_5787 or test_warning_names_the_multiline_region_not_an_earlier_recovery $graphifyy_arch_deselect)"
+%pytest --ignore tests/test_skillgen.py --ignore tests/test_hooks.py --ignore tests/test_terraform.py --ignore tests/test_terraform_modules.py --ignore tests/test_security.py --ignore tests/test_home_sandbox.py --ignore tests/test_manifest_ingest.py --ignore tests/test_llm_backends.py --ignore tests/test_install_strings.py --ignore tests/test_detect.py --ignore tests/test_erlang_extractor.py --ignore tests/test_r_extractor.py --ignore tests/test_solidity_extractor.py --ignore tests/test_vbnet_extractor.py --ignore tests/test_ext_tagged_id_clash.py -k "not (anthropic or openai or gemini or bedrock or ollama or test_label_communities_batches_when_over_batch_size or test_built_wheel_ships_the_full_skill_payload or test_strings_and_comments_are_never_blanked or test_julia_qualified_and_relative_imports or test_julia_enum_and_members_are_extracted or test_julia_struct_field_type_context or test_recovery_keeps_a_real_routine_sharing_the_misread_line or test_call_through_a_global_reaches_the_method or test_parameterless_qualified_call_is_seen_at_all or test_global_call_beats_a_same_named_method_on_the_caller or test_method_inherited_by_the_globals_class_resolves or test_shadowed_names_produce_no_call_at_all or test_local_and_field_qualifiers_are_withheld_by_the_extractor or test_array_typed_global_is_not_given_its_element_type or test_global_is_invisible_without_a_uses_clause or test_resolver_only_adds_extracted_call_edges or test_affected_rejects_bad_arguments or test_query_graph_rejects_malformed_seeds or test_mcp_tools_reject_malformed_numeric_arguments or test_get_pr_impact_rejects_invalid_pr_number_without_calling_gh or test_query_graph_rejects_missing_or_non_string_question or test_two_megabyte_file_is_fast or test_merge_key_sequence_earlier_map_wins or test_hyperedge_toggle_and_alpha_scaling_5787 or test_warning_names_the_multiline_region_not_an_earlier_recovery $graphifyy_arch_deselect)"
 
 %files
 %doc README.md

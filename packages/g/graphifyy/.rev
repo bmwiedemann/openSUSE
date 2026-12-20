@@ -234,4 +234,12 @@
 - Green on all arches from current devel sources, incl. i586/s390x deselects.</comment>
     <requestid>1406132</requestid>
   </revision>
+  <revision rev="30" vrev="1">
+    <srcmd5>2f321d59c767050c219ecff9f86a6221</srcmd5>
+    <version>0.9.131</version>
+    <time>1797797132</time>
+    <user>dimstar_suse</user>
+    <comment>Update graphifyy to 0.9.131: security fixes (clone RCE, SSRF, secret redaction); %check deselects for mcp 1.30.</comment>
+    <requestid>1407331</requestid>
+  </revision>
 </revisionlist>
