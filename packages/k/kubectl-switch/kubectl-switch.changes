@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sun Dec 20 07:34:12 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.4.45:
+  * Bug Fixes
+    - 29e327b: fix(go): update charm.land/bubbletea/v2 (v2.3.0 →
+      v2.4.0)
+    - 304f786: fix(go): update charm.land/bubbletea/v2 (v2.4.0 →
+      v2.4.1)
+    - 24ab6ad: fix(go): update kubernetes monorepo (v0.37.4 →
+      v0.38.0)
+  * Chores
+    - 6f5ffd1: chore(mise): update github:goreleaser/goreleaser
+      (v2.20.5 → v2.20.6)
+    - b313be1: chore(mise): update golangci-lint (2.15.0 → 2.16.0)
+
+-------------------------------------------------------------------
 Mon Dec 14 05:45:34 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.4.44:
