@@ -11,9 +11,9 @@
 #
 
 
-%define sover 2_8_6
+%define sover 2_8_8
 Name:           tqsl
-Version:        2.8.6
+Version:        2.8.8
 Release:        0
 Summary:        TrustedQSL ham-radio applications
 # https://spdx.org/licenses/TrustedQSL.html
@@ -24,6 +24,7 @@ Source:         https://www.arrl.org/tqsl/%{name}-%{version}.tar.gz
 Patch0:         tqsl-tqsllib.patch
 BuildRequires:  c++_compiler
 BuildRequires:  cmake
+BuildRequires:  fdupes
 BuildRequires:  pkgconfig
 BuildRequires:  wxWidgets-devel
 BuildRequires:  pkgconfig(expat)
@@ -63,6 +64,7 @@ Header files needed to build TrustedQSL applications.
 %install
 %cmake_install
 %find_lang tqslapp
+%fdupes %{buildroot}%{-datadir}
 
 %check
 %ctest

@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec 16 22:09:35 UTC 2026 - Wojciech Kazubski <wk@ire.pw.edu.pl>
+
+- Update to 2.8.8
+  * When processing an ADIF file with an overly-long header field,
+    do not issue an error about the problem and use the first
+    characters in the input field.
+  * When reporting clock errors, say if the clock is ahead of or
+    behind the correct time.
+  * Update the label for pending callsign certificates to read
+    “Certificates waiting for ARRL approval” rather than the jargon
+    about TQ6 files.
+- Update to 2.8.7
+  * Correct an error that was causing an unexpected message about
+    deleting a mutex to appear in the command line.
+  * Add the build date to the “About” message.
+  * Warn about overwriting an existing station location when
+    creating a new station location.
+  * Check the computer’s clock at startup time to detect issues
+    caused by date/time errors.    
+- Rebase patch tqsl-tqsllib.patch
+
+-------------------------------------------------------------------
 Thu Jun  4 13:02:03 UTC 2026 - Wojciech Kazubski <wk@ire.pw.edu.pl>
 
 - update to 2.8.6
