@@ -16,16 +16,9 @@
 #
 
 
-%if "@BUILD_FLAVOR@" != ""
-%define pprefix @BUILD_FLAVOR@-
-%define psuffix -@BUILD_FLAVOR@
-%else
-%define psuffix %nil
-%endif
+Name:           libuna
 %define lname libuna1
-
-Name:           libuna%psuffix
-Version:        20260602
+Version:        20261220
 Release:        0
 Summary:        Library to support Unicode and ASCII (byte string) conversions
 License:        LGPL-3.0-or-later
@@ -37,13 +30,7 @@ Source3:        libuna.keyring
 Source99:       libuna-rpmlintrc
 BuildRequires:  c_compiler
 BuildRequires:  pkg-config
-BuildRequires:  pkgconfig(libcdatetime) >= 20260520
 BuildRequires:  pkgconfig(libcerror) >= 20260513
-%if "@BUILD_FLAVOR@" != "mini"
-BuildRequires:  pkgconfig(libcfile) >= 20260520
-%endif
-BuildRequires:  pkgconfig(libclocale) >= 20260520
-BuildRequires:  pkgconfig(libcnotify) >= 20260520
 # Various notes: https://en.opensuse.org/libyal
 
 %description
@@ -52,14 +39,12 @@ conversions. It currently supports: 7-bit ASCII, ISO 8859-{1..15},
 Windows 874, 932, 936, 949, 950, 1250, 1251, 1252, 1253, 1254, 1255,
 1256, 1257, 1258, KOI8-R, KOI8-U, UTF-7, UTF-8, UTF-16, UTF-32.
 
-%package -n %lname%psuffix
+%package -n %lname
 Summary:        Library to support Unicode and ASCII (byte string) conversions
 Group:          System/Libraries
-%if "@BUILD_FLAVOR@" == ""
 Obsoletes:      %lname-mini
-%endif
 
-%description -n %lname%psuffix
+%description -n %lname
 libuna is a library to support Unicode and ASCII (byte string)
 conversions.
 
@@ -73,10 +58,8 @@ Several tools for converting Unicode and ASCII (byte stream) based text.
 %package devel
 Summary:        Development files for libuna, a library to support Unicode/ASCII conversions
 Group:          Development/Libraries/C and C++
-Requires:       %lname%psuffix = %version
-%if "@BUILD_FLAVOR@" == ""
+Requires:       %lname = %version
 Obsoletes:      libuna-mini-devel
-%endif
 
 %description devel
 libuna is a library to support Unicode and ASCII (byte string)
@@ -91,35 +74,21 @@ applications that want to make use of libuna.
 %build
 echo "V_%version { global: *; };" >v.sym
 %configure \
-%if "@BUILD_FLAVOR@" == "mini"
-	--disable-tools \
-%endif
 	--disable-static --enable-wide-character-type \
 	LDFLAGS="-Wl,--version-script=$PWD/v.sym"
-%if "@BUILD_FLAVOR@" != "mini"
 grep '  local' config.log && exit 1
-%endif
 %make_build
 
 %install
 %make_install
 b="%buildroot"
 rm -f "$b/%_libdir"/*.la
-%if "@BUILD_FLAVOR@" == "mini"
-rm -Rf "$b/%_bindir" "$b/%_mandir/man1"
-%endif
 
-%ldconfig_scriptlets -n %lname%psuffix
+%ldconfig_scriptlets -n %lname
 
-%files -n %lname%psuffix
+%files -n %lname
 %license COPYING
 %_libdir/libuna.so.1*
-
-%if "@BUILD_FLAVOR@" != "mini"
-%files tools
-%_bindir/una*
-%_mandir/man1/unaexport.1*
-%endif
 
 %files devel
 %_includedir/libuna*
