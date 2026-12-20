@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec 19 18:31:24 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 9.8.3:
+  * Restricted local and non-public IP asset requests by default
+    (GHSA-pfj4-xpx6-c23w)
+  * Prevented ambient .netrc credentials on asset requests
+    (GHSA-pcq3-h289-56q2)
+
+-------------------------------------------------------------------
 Fri Nov 20 05:38:03 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 9.8.2:

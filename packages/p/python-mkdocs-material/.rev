@@ -888,4 +888,12 @@ update to 9.6.20</comment>
     <comment>1</comment>
     <requestid>1398960</requestid>
   </revision>
+  <revision rev="108" vrev="1">
+    <srcmd5>5a3cc87a7ebf6f1144ad3f3ae24a1e0a</srcmd5>
+    <version>9.8.3</version>
+    <time>1797808718</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1407575</requestid>
+  </revision>
 </revisionlist>
