@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Sun Dec 20 15:35:03 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
+
+- update to version 14.0.1:
+  * ENHANCE: Tasklist: Reduce memory usage by processing list
+    items directly under each parent.
+  * ENHANCE: Caption, Tabbed, Blocks Tab: Only build a
+    document-wide parent map when it is actually needed.
+  * FIX: Blocks: Fix parsing slowing down dramatically as the
+    amount of content inside a block grows.
+  * FIX: Slugs: Treat backslashes in a word separator literally
+    instead of as replacement escapes.
+  * FIX: ProgressBar: Better fraction and progress class level
+    calculations.
+  * FIX: SmartSymbols: Do not convert fractions that are part
+    of a longer slash-separated sequence, such as the date
+    1/2/2025 or the path /api/1/2.
+  * FIX: PathConverter: Keep the trailing slash on converted
+    links that point to a directory, such as guide/ or
+    guide/?lang=en#intro. On Windows, a trailing backslash is
+    kept as a trailing slash.
+  * FIX: PathConverter, B64: Convert unquoted src and href
+    (PathConverter only) values in raw HTML.
+  * FIX: PathConverter, B64: Read attributes in raw HTML the
+    way browsers do, just like StripHTML, so that a tag is no
+    longer skipped due to things like attribute names such as
+    @click or attributes separated by /.
+
+-------------------------------------------------------------------
 Mon Dec 14 20:44:52 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
 
 - update to version 14.0:
