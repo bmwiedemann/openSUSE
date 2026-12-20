@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Fri Dec 18 22:30:00 UTC 2026 - Julien Niedergang <julien.niedergang@suse.com>
+
+- Updates in VMDP-WIN-2.5.6
+  https://github.com/SUSE/vmdp/releases/tag/v2.5.6
+
+- pvvxblk 2.6.0.30:
+  - Complete every outstanding request exactly once on a bus reset, so a
+    request the device never finishes can no longer block a shutdown or a
+    reset.
+  - Report the full queue capacity to StorPort and spread requests across
+    all queues.
+  - Keep the queue count across configuration changes and handle
+    shared-vector configuration interrupts.
+  - Report the physical block size, alignment and LBPME in READ
+    CAPACITY(16), a unique page 83 identifier, and reject GET LBA STATUS.
+  - Support VIRTIO_BLK_F_CONFIG_WCE and MODE SELECT of the caching page;
+    do not hide a failed write-through write behind the flush status.
+- pvvxscsi 1.0.1.20: set the number of queues only at initialization.
+- pvvxnet 2.6.1.52: do not stop transmitting after a send error or a link
+  flap in NdisPoll mode.
+- virtio_base: do not add an indirect buffer to a full split ring.
+- pvvxblk, pvvxnet and pvvxscsi are linked with /CETCOMPAT.
+
+Known issues:
+Windows Server 2016 drivers are signed by SUSE LLC only and load only with
+test signing enabled; the WHQL signed catalogs will follow.
+The ISO does not contain the self-extracting exe nor the virt-v2v tarball
+(v2v_scripts/*_virtio_win.tar.gz); use setup.exe from the ISO, and
+VMDP-WIN-2.5.5.3 for virt-v2v migrations until the follow-up release.
+
+-------------------------------------------------------------------
 Fri Oct 23 20:41:12 UTC 2026 - Kirk Allan <kallan@suse.com>
 
 - Updates in VMDP-WIN-2.5.5.3
