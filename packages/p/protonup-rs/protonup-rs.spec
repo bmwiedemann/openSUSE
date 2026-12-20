@@ -17,7 +17,7 @@
 
 
 Name:           protonup-rs
-Version:        0.15.1
+Version:        0.16.0
 Release:        0
 Summary:        A app to automate the management of Linux Gaming Compatibility tools
 License:        GPL-3.0-only

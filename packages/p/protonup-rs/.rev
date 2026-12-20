@@ -10,4 +10,12 @@ Vendor dependencies (cargo crates) are generated using service 'cargo_vendor' in
 Thanks for reviewing! </comment>
     <requestid>1385384</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>39a54a2bdff5092bb8585ec8a9620c63</srcmd5>
+    <version>0.16.0</version>
+    <time>1797797182</time>
+    <user>dimstar_suse</user>
+    <comment>Update protonup-rs to upstream version v0.16.0</comment>
+    <requestid>1407429</requestid>
+  </revision>
 </revisionlist>
