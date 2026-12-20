@@ -292,4 +292,23 @@
     <comment>- Update to 1.18.0</comment>
     <requestid>1407065</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>a13749f5bc5552dc909491f268a73fde</srcmd5>
+    <version>1.18.1</version>
+    <time>1797797242</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 1.18.1
+  - Added
+    - add pure-Go OpenPGP backend, offline QR pairing, and expanded
+      non-CLI API (#3836)
+  - Fixed
+    - Fix pager regression (#3835)
+    - age: load every identity of the keyring into the agent
+      session (#3834)
+    - termio: ignore the global git config in the identity tests
+      (#3833)
+
+- Update to 1.18.0</comment>
+    <requestid>1407507</requestid>
+  </revision>
 </revisionlist>
