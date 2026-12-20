@@ -16,10 +16,10 @@
 #
 
 
-%define commit acc53c0
+%define commit 6be1da3
 
 Name:           kubo
-Version:        0.43.1
+Version:        0.43.2
 Release:        0
 Summary:        IPFS implementation in Go
 License:        Apache-2.0 AND MIT

@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec 20 20:53:55 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to 0.43.2:
+  * Fix the node no longer accepting inbound peers after running
+    for a while: leaked connection reservations filled the
+    inbound connection limit
+  * Fix AutoNAT wrongly reporting the node addresses as
+    unreachable, a side effect of the refused inbound connections
+  * Update go-libp2p to 0.52.0
+  * Changelog: https://github.com/ipfs/kubo/releases/tag/v0.43.2
+
+-------------------------------------------------------------------
 Thu Oct  8 13:33:15 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
 
 - Fix sysusers pre-install scriptlet; systemd 261 requires a .conf
