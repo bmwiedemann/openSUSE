@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Sun Dec 20 23:07:20 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Drop temporary tests-s390x-luajit-debug.patch now that the s390x test failures are fixed by 003-callable-fix-enum-return-big-endian.patch.
+
+-------------------------------------------------------------------
+Sun Dec 13 23:58:37 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add tests-s390x-luajit-debug.patch (temporary): unbuffered
+  test output, per-test trace (LGI_TEST_TRACE), TEST_WRAPPER
+  to run the tests under gdb, and LGI_TEST_SKIP_CBK_ERRORS to
+  skip Lua errors raised inside FFI closures, for debugging the
+  crash of the luajit flavour on s390x.
+
+-------------------------------------------------------------------
+Sun Dec 13 18:31:46 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add 003-callable-fix-enum-return-big-endian.patch (upstream
+  commit a127f82a, gh#lgi-devs/lgi#212): enum return values
+  narrower than ffi_arg were read as int, which yields 0 on
+  64-bit big-endian architectures and made the cairo tests fail
+  on s390x.
+- Add tests-luajit-nojit.patch to allow running of the test suite
+  on systems without LuaJIT (e.g., PPC64LE).
+
+-------------------------------------------------------------------
 Sat Oct 24 16:30:38 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Add lua55.patch: use locals instead of assigning to generic

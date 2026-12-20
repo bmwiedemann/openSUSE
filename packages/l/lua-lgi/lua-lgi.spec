@@ -24,8 +24,8 @@ Release:        0
 Summary:        Lua bindings to GObject libraries
 License:        MIT
 Group:          Development/Languages/Other
-URL:            https://github.com/pavouk/lgi
-Source0:        https://github.com/pavouk/%{mod_name}/archive/%{version}.tar.gz#/%{mod_name}-%{version}.tar.gz
+URL:            https://github.com/lgi-devs/lgi
+Source0:        https://github.com/lgi-devs/%{mod_name}/archive/%{version}.tar.gz#/%{mod_name}-%{version}.tar.gz
 Patch0:         lua54.patch
 # PATCH-FIX-UPSTREAM 001-Fix-GLib-2.86-regression.patch boo#1250526
 Patch1:         001-Fix-GLib-2.86-regression.patch
@@ -42,6 +42,12 @@ Patch4:         network_metered-property.patch
 Patch5:         002-Fix-GLib-2.87-regressions.patch
 # PATCH-FIX-UPSTREAM lua55.patch -- avoid assigning to Lua 5.5 const loop variables
 Patch6:         lua55.patch
+# PATCH-FIX-UPSTREAM 003-callable-fix-enum-return-big-endian.patch gh#lgi-devs/lgi#212 mcepl@suse.com
+# read enum return values as ffi_sarg; fixes cairo test failures on s390x
+Patch7:         003-callable-fix-enum-return-big-endian.patch
+# PATCH-FIX-UPSTREAM tests-luajit-nojit.patch bsc#[0-9]+ mcepl@suse.com
+# allows building even on platforms where LuaJIT is not available at all
+Patch8:         tests-luajit-nojit.patch
 BuildRequires:  lua-macros
 BuildRequires:  %{flavor}-devel
 BuildRequires:  pkgconfig
