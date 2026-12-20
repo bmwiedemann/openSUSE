@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sun Dec 20 07:29:04 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.2.38:
+  * Fix tray menu memory leak by reusing submenus and skipping
+    unchanged rebuilds (#148)
+  * [Windows] - Add auto startup for Windows (#147)
+  * Expand copy menu on devices tab to include all IPs and
+    hostname(s)
+  * Expand copy tray menu to include all IPs and hostname(s)
+  * Revise support section in README
+  * Add Ko-fi support widget to README
+  * Add Ko-fi username for funding
+  * Build from source additions - Add qt6-svg as a required install
+    dep. to make sure tray icon can render on desktops properly
+    when not running KDE
+
+-------------------------------------------------------------------
 Sun Oct 04 16:50:19 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.2.36:
