@@ -7,4 +7,21 @@
     <comment>needed for Codecov reports</comment>
     <requestid>633019</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>6b02f2c1654d0d8fca074348f38f36b5</srcmd5>
+    <version>0.70.0</version>
+    <time>1797797233</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 0.70.0 (0.07)
+   see /usr/share/doc/packages/perl-Sub-Retry/Changes
+  0.07 2026-12-19T15:44:01Z
+      - Always propagate an exception thrown by the main callback, even when
+        a custom retry_if callback is given (karupanerura, #7)
+      - Fix the SYNOPSIS so the example actually throws on HTTP errors
+        (eserte, #11)
+      - Replace Travis CI with GitHub Actions
+      - Document the return value when every attempt fails (#10)
+      - Require Perl 5.24 or later (the Perl toolchain minimum)</comment>
+    <requestid>1407503</requestid>
+  </revision>
 </revisionlist>

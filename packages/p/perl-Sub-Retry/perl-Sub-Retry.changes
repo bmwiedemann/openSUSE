@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sun Dec 20 11:03:10 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.70.0 (0.07)
+   see /usr/share/doc/packages/perl-Sub-Retry/Changes
+
+  0.07 2026-12-19T15:44:01Z
+
+      - Always propagate an exception thrown by the main callback, even when
+        a custom retry_if callback is given (karupanerura, #7)
+      - Fix the SYNOPSIS so the example actually throws on HTTP errors
+        (eserte, #11)
+      - Replace Travis CI with GitHub Actions
+      - Document the return value when every attempt fails (#10)
+      - Require Perl 5.24 or later (the Perl toolchain minimum)
+
+-------------------------------------------------------------------
 Tue Sep  4 12:55:05 UTC 2018 - coolo@suse.com
 
 - initial package 0.06
