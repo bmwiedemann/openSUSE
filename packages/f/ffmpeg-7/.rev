@@ -280,4 +280,14 @@ retry submit due to git-&gt;obs autosync delays</comment>
     <comment>- Synchronize codec enablement list from ffmpeg-9</comment>
     <requestid>1384349</requestid>
   </revision>
+  <revision rev="34" vrev="5">
+    <srcmd5>0c0291f0cdfe38b567e667fef2250642</srcmd5>
+    <version>7.1.5</version>
+    <time>1797797239</time>
+    <user>dimstar_suse</user>
+    <comment>- Add vulkan-370.patch
+- delete mini flavor
+- cve patches</comment>
+    <requestid>1407494</requestid>
+  </revision>
 </revisionlist>

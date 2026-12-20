@@ -1,0 +1,41 @@
+From 8538c65284488a4d6fb16e1a2f1624269b98e7bc Mon Sep 17 00:00:00 2001
+From: Lynne <dev@lynne.ee>
+Date: Sun, 6 Dec 2026 15:01:18 +0800
+Subject: [PATCH] avutil/hwcontext_vulkan: fix build with Vulkan-Headers
+ 1.4.370
+
+VK_KHR_portability_subset was marked as permanently disabled in the
+registry, so the headers no longer define its extension name. Devices
+from existing portability implementations still expose it, and older
+loaders and validation layers expect it to be enabled when exposed.
+---
+ fftools/ffplay_renderer.c    |    2 +-
+ libavutil/hwcontext_vulkan.c |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+Index: ffmpeg-7.1.5/fftools/ffplay_renderer.c
+===================================================================
+--- ffmpeg-7.1.5.orig/fftools/ffplay_renderer.c
++++ ffmpeg-7.1.5/fftools/ffplay_renderer.c
+@@ -107,7 +107,7 @@ static void vk_log_cb(void *log_priv, en
+ // Should keep sync with optional_device_exts inside hwcontext_vulkan.c
+ static const char *optional_device_exts[] = {
+     /* Misc or required by other extensions */
+-    VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME,
++    "VK_KHR_portability_subset",
+     VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME,
+     VK_KHR_SAMPLER_YCBCR_CONVERSION_EXTENSION_NAME,
+     VK_EXT_DESCRIPTOR_BUFFER_EXTENSION_NAME,
+Index: ffmpeg-7.1.5/libavutil/hwcontext_vulkan.c
+===================================================================
+--- ffmpeg-7.1.5.orig/libavutil/hwcontext_vulkan.c
++++ ffmpeg-7.1.5/libavutil/hwcontext_vulkan.c
+@@ -421,7 +421,7 @@ static const VulkanOptExtension optional
+ 
+ static const VulkanOptExtension optional_device_exts[] = {
+     /* Misc or required by other extensions */
+-    { VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME,               FF_VK_EXT_NO_FLAG                },
++    { "VK_KHR_portability_subset",                            FF_VK_EXT_NO_FLAG                },
+     { VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME,                  FF_VK_EXT_PUSH_DESCRIPTOR        },
+     { VK_EXT_DESCRIPTOR_BUFFER_EXTENSION_NAME,                FF_VK_EXT_DESCRIPTOR_BUFFER,     },
+     { VK_EXT_PHYSICAL_DEVICE_DRM_EXTENSION_NAME,              FF_VK_EXT_DEVICE_DRM             },

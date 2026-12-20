@@ -17,16 +17,13 @@
 
 
 %define flavor @BUILD_FLAVOR@%nil
-#
-# preamble is present twice, watch out
-#
-%if "%flavor" != "ffmpeg-7-mini"
 
 # Create proper conflicts to make sure we require all from one version
 # p:   Conflict string, eg if you need them all for requires instead
 #      Default value Conflicts:
 # c:   copmare string ie "<" or ">=", must be defined
 # v:   version string ie. "< 42.3.4" or ">= 15.0.2.1", must be defined
+#
 %define devel_conflicts(p:c:v:) \
 %define preamble_string %{-p:%{-p*}}%{!-p:Conflicts:} \
 %define comparator %{-c:%{-c*}}%{!-c:%{error:Comparator not defined}} \
@@ -42,21 +39,18 @@
 %preamble_string libswscale-devel %comparator %conflicts_version \
 %nil
 
-%if 0%{?BUILD_ORIG}
-%bcond_without amf_sdk
-%bcond_without cuda_sdk
-%else
-# If software H264 is disabled, the hw driver must be as well:
-# HW drivers can fail to initialize, namely when the hardware is absent.
-# Browsers choose video formats on sites like youtube based on `ffmpeg
-# -codecs` rather than the success/failure status of libav* initialization.
-# This becomes a problem when a format only has a HW driver;
-# the browser thinks it can do H264 but never succeeds.
+#
+# Many programs only look for one decoder and implement no fallback to other
+# drivers or codecs. For this reason, the decoder list is trimmed in
+# BUILD_ORIG=0 so that no decoder with potential to initialization failure
+# (mostly concerns HW accelerators) ever becomes first preference, even if that
+# means completely throwing away an entire codec (group of decoders).
+#
+# By default, start with a disabled state
+#
 %bcond_with    amf_sdk
-%bcond_with    cuda_sdk
-%endif
-
 %bcond_with    amrwb
+%bcond_with    cuda_sdk
 %bcond_with    fdk_aac_dlopen
 %bcond_with    opencore
 %bcond_with    smbclient
@@ -65,38 +59,49 @@
 %bcond_with    x265
 %bcond_with    xvid
 
-%if 0%{?suse_version} >= 1699
-%bcond_without mysofa
-%bcond_without vidstab
-%bcond_without codec2
-%bcond_without rubberband
-%bcond_without vulkan
-%bcond_without amrwb
-%bcond_without opencore
-%bcond_without xvid
-%else
-%if 0%{?suse_version} > 1500
-%bcond_without mysofa
-%bcond_without vidstab
-%bcond_without codec2
-%bcond_without rubberband
-%bcond_without vulkan
-%bcond_without amrwb
-%bcond_without opencore
-%else
-%bcond_with mysofa
-%bcond_with vidstab
-%bcond_with codec2
-%bcond_with rubberband
-%bcond_with vulkan
-%endif
+# Then we enable them one by one for various targets
+#
+%if 0%{?BUILD_ORIG}
+%bcond_without amf_sdk
+%bcond_without cuda_sdk
 %endif
 
-%define _name ffmpeg
+%if 0%{?suse_version} >= 1699
+# TW has everything
+#
+%bcond_without amrwb
+%bcond_without codec2
+%bcond_without mysofa
+%bcond_without opencore
+%bcond_without rubberband
+%bcond_without vidstab
+%bcond_without vulkan
+%bcond_without xvid
+%elif 0%{?suse_version} >= 1600
+# Leap 16 is missing xvid
+#
+%bcond_without amrwb
+%bcond_without codec2
+%bcond_without mysofa
+%bcond_without opencore
+%bcond_without rubberband
+%bcond_without vidstab
+%bcond_without vulkan
+%else
+# Even fewer things in Leap 15
+#
+%bcond_with codec2
+%bcond_with mysofa
+%bcond_with rubberband
+%bcond_with vidstab
+%bcond_with vulkan
+%endif
+
+Name:           ffmpeg-7
+
 %define _major_version 7
 %define _major_expected 8
 
-Name:           ffmpeg-7
 Version:        7.1.5
 Release:        0
 Summary:        Set of libraries for working with various multimedia formats
@@ -104,8 +109,8 @@ License:        GPL-3.0-or-later
 Group:          Productivity/Multimedia/Video/Editors and Convertors
 #Git-Clone:     git://source.ffmpeg.org/ffmpeg
 URL:            https://ffmpeg.org/
-Source:         https://www.ffmpeg.org/releases/%_name-%version.tar.xz
-Source2:        https://www.ffmpeg.org/releases/%_name-%version.tar.xz.asc
+Source:         https://www.ffmpeg.org/releases/ffmpeg-%version.tar.xz
+Source2:        https://www.ffmpeg.org/releases/ffmpeg-%version.tar.xz.asc
 Source3:        ffmpeg-7-rpmlintrc
 Source4:        enable_decoders
 Source5:        enable_encoders
@@ -150,7 +155,221 @@ Patch34:        ffmpeg-7-CVE-2026-75146.patch
 Patch35:        ffmpeg-7-CVE-2026-38345.patch
 Patch36:        ffmpeg-7-CVE-2026-38350_part01_aca41d3.patch
 Patch37:        ffmpeg-7-CVE-2026-38350_part02_c44d237.patch
-# There is another Patch section further below!
+Patch38:        fix-CVE-2026-65705.patch
+Patch39:        fix-CVE-2026-90816-part01.patch
+Patch40:        fix-CVE-2026-90816-part02.patch
+Patch41:        fix-CVE-2026-90816-part03.patch
+Patch42:        fix-CVE-2026-90816-part04.patch
+Patch43:        fix-CVE-2026-125190.patch
+Patch44:        fix-CVE-2026-137907.patch
+Patch45:        fix-CVE-2026-125267-shim01-b6eb55c.patch
+Patch46:        fix-CVE-2026-137905.patch
+Patch47:        fix-CVE-2026-137906.patch
+Patch48:        fix-CVE-2026-107695-part01-2c2ee14.patch
+Patch49:        fix-CVE-2026-125178-shim01-4a40bf1.patch
+Patch50:        fix-CVE-2026-107697.patch
+Patch51:        fix-CVE-2026-107696-shim01-7ad4ccd.patch
+Patch52:        fix-CVE-2026-75142.patch
+Patch53:        fix-CVE-2026-125262-shim01-4d424dc.patch
+Patch54:        fix-CVE-2026-125201.patch
+Patch55:        fix-CVE-2026-125228.patch
+Patch56:        fix-CVE-2026-125267-part01-21787ef.patch
+Patch57:        fix-CVE-2026-107660.patch
+Patch58:        fix-CVE-2026-125174.patch
+Patch59:        fix-CVE-2026-125209.patch
+Patch60:        fix-CVE-2026-125203.patch
+Patch61:        fix-CVE-2026-125244.patch
+Patch62:        fix-CVE-2026-125257-part01-81f0d4d.patch
+Patch63:        fix-CVE-2026-125257-part02-e6d7316.patch
+Patch64:        fix-CVE-2026-125257-part03-fd967d0.patch
+Patch65:        fix-CVE-2026-125257-part04-92f1a21.patch
+Patch66:        fix-CVE-2026-125257-part05-b4ab445.patch
+Patch67:        fix-CVE-2026-125257-part06-3a3fbff.patch
+Patch68:        fix-CVE-2026-125215-part01-c984b5d.patch
+Patch69:        fix-CVE-2026-133519.patch
+Patch70:        fix-CVE-2026-125192.patch
+Patch71:        fix-CVE-2026-125206.patch
+Patch72:        fix-CVE-2026-125188-part01-c24cab6.patch
+Patch73:        fix-CVE-2026-125188-part02-8844e46.patch
+Patch74:        fix-CVE-2026-125177.patch
+Patch75:        fix-CVE-2026-125170.patch
+Patch76:        fix-CVE-2026-125175-part01-e6f01bd.patch
+Patch77:        fix-CVE-2026-125175-part02-5089b7f.patch
+Patch78:        fix-CVE-2026-107677.patch
+Patch79:        fix-CVE-2026-125178-part01-0e87021.patch
+Patch80:        fix-CVE-2026-125182.patch
+Patch81:        fix-CVE-2026-107676.patch
+Patch82:        fix-CVE-2026-125176.patch
+Patch83:        fix-CVE-2026-120246.patch
+Patch84:        fix-CVE-2026-107696-part01-ae86b34.patch
+Patch85:        fix-CVE-2026-125181-part01-db7516d.patch
+Patch86:        fix-CVE-2026-125181-part02-9224a35.patch
+Patch87:        fix-CVE-2026-135730.patch
+Patch88:        fix-CVE-2026-135704.patch
+Patch89:        fix-CVE-2026-135706.patch
+Patch90:        fix-CVE-2026-135718.patch
+Patch91:        fix-CVE-2026-135707.patch
+Patch92:        fix-CVE-2026-135719.patch
+Patch93:        fix-CVE-2026-120243.patch
+Patch94:        fix-CVE-2026-120245-part01-fd67dc3.patch
+Patch95:        fix-CVE-2026-120244.patch
+Patch96:        fix-CVE-2026-125179.patch
+Patch97:        fix-CVE-2026-120247.patch
+Patch98:        fix-CVE-2026-135725.patch
+Patch99:        fix-CVE-2026-135714.patch
+Patch100:       fix-CVE-2026-135721.patch
+Patch101:       fix-CVE-2026-135731.patch
+Patch102:       fix-CVE-2026-135727.patch
+Patch103:       fix-CVE-2026-135705.patch
+Patch104:       fix-CVE-2026-135726.patch
+Patch105:       fix-CVE-2026-135713.patch
+Patch106:       fix-CVE-2026-135703.patch
+Patch107:       fix-CVE-2026-135723.patch
+Patch108:       fix-CVE-2026-135711.patch
+Patch109:       fix-CVE-2026-135729.patch
+Patch110:       fix-CVE-2026-135728-part01-d63ae50.patch
+Patch111:       fix-CVE-2026-135728-part02-6fd6913.patch
+Patch112:       fix-CVE-2026-120245-part02-b8771ff.patch
+Patch113:       fix-CVE-2026-125247.patch
+Patch114:       fix-CVE-2026-125259-shim01-81733b8.patch
+Patch115:       fix-CVE-2026-135716.patch
+Patch116:       fix-CVE-2026-135732.patch
+Patch117:       fix-CVE-2026-135722.patch
+Patch118:       fix-CVE-2026-135712.patch
+Patch119:       fix-CVE-2026-135715.patch
+Patch120:       fix-CVE-2026-135709-part01-29530a8.patch
+Patch121:       fix-CVE-2026-135724.patch
+Patch122:       fix-CVE-2026-107678-part01-b6019b4.patch
+Patch123:       fix-CVE-2026-137909.patch
+Patch124:       fix-CVE-2026-125204-shim01-bed4f56.patch
+Patch125:       fix-CVE-2026-125171.patch
+Patch126:       fix-CVE-2026-125181-part03-0c8a1aa.patch
+Patch127:       fix-CVE-2026-107695-part02-755849a.patch
+Patch128:       fix-CVE-2026-125246.patch
+Patch129:       fix-CVE-2026-125253.patch
+Patch130:       fix-CVE-2026-125227.patch
+Patch131:       fix-CVE-2026-125265.patch
+Patch132:       fix-CVE-2026-125255.patch
+Patch133:       fix-CVE-2026-125262-shim02-564d016.patch
+Patch134:       fix-CVE-2026-125262-part01-0514088.patch
+Patch135:       fix-CVE-2026-137908.patch
+Patch136:       fix-CVE-2026-125200.patch
+Patch137:       fix-CVE-2026-125172.patch
+Patch138:       fix-CVE-2026-125238.patch
+Patch139:       fix-CVE-2026-125173-part01-0cb1848.patch
+Patch140:       fix-CVE-2026-125259-part01-b950fbb.patch
+Patch141:       fix-CVE-2026-125229-part01-a2d03d4.patch
+Patch142:       fix-CVE-2026-125256.patch
+Patch143:       fix-CVE-2026-125215-part02-ca442a3.patch
+Patch144:       fix-CVE-2026-125071.patch
+Patch145:       fix-CVE-2026-125070.patch
+Patch146:       fix-CVE-2026-125069.patch
+Patch147:       fix-CVE-2026-125068.patch
+Patch148:       fix-CVE-2026-125067.patch
+Patch149:       fix-CVE-2026-125066.patch
+Patch150:       fix-CVE-2026-125065.patch
+Patch151:       fix-CVE-2026-125064.patch
+Patch152:       fix-CVE-2026-125230.patch
+Patch153:       fix-CVE-2026-125225.patch
+Patch154:       fix-CVE-2026-125264.patch
+Patch155:       fix-CVE-2026-125186.patch
+Patch156:       fix-CVE-2026-125205.patch
+Patch157:       fix-CVE-2026-125221.patch
+Patch158:       fix-CVE-2026-125183.patch
+Patch159:       fix-CVE-2026-125185.patch
+Patch160:       fix-CVE-2026-125251.patch
+Patch161:       fix-CVE-2026-125254.patch
+Patch162:       fix-CVE-2026-125073.patch
+Patch163:       fix-CVE-2026-125072.patch
+Patch164:       fix-CVE-2026-125184.patch
+Patch165:       fix-CVE-2026-125101.patch
+Patch166:       fix-CVE-2026-125261.patch
+Patch167:       fix-CVE-2026-125250.patch
+Patch168:       fix-CVE-2026-137910.patch
+Patch169:       fix-CVE-2026-125216.patch
+Patch170:       fix-CVE-2026-137911.patch
+Patch171:       fix-CVE-2026-125191.patch
+Patch172:       fix-CVE-2026-125204-part01-3cfcfe8.patch
+Patch173:       fix-CVE-2026-125214.patch
+Patch174:       fix-CVE-2026-125099.patch
+Patch175:       fix-CVE-2026-125098.patch
+Patch176:       fix-CVE-2026-125095.patch
+Patch177:       fix-CVE-2026-125097.patch
+Patch178:       fix-CVE-2026-125100.patch
+Patch179:       fix-CVE-2026-125096-part01-e625e98.patch
+Patch180:       fix-CVE-2026-125096-part02-fe52bd7.patch
+Patch181:       fix-CVE-2026-125207.patch
+Patch182:       fix-CVE-2026-125226.patch
+Patch183:       fix-CVE-2026-125104.patch
+Patch184:       fix-CVE-2026-125102.patch
+Patch185:       fix-CVE-2026-125103.patch
+Patch186:       fix-CVE-2026-125231.patch
+Patch187:       fix-CVE-2026-125241.patch
+Patch188:       fix-CVE-2026-125222.patch
+Patch189:       fix-CVE-2026-125213.patch
+Patch190:       fix-CVE-2026-125193.patch
+Patch191:       fix-CVE-2026-125194.patch
+Patch192:       fix-CVE-2026-125187.patch
+Patch193:       fix-CVE-2026-125217.patch
+Patch194:       fix-CVE-2026-125195.patch
+Patch195:       fix-CVE-2026-125234.patch
+Patch196:       fix-CVE-2026-125197.patch
+Patch197:       fix-CVE-2026-125269.patch
+Patch198:       fix-CVE-2026-125268.patch
+Patch199:       fix-CVE-2026-125220.patch
+Patch200:       fix-CVE-2026-125210.patch
+Patch201:       fix-CVE-2026-125211.patch
+Patch202:       fix-CVE-2026-125258.patch
+Patch203:       fix-CVE-2026-125219.patch
+Patch204:       fix-CVE-2026-125202.patch
+Patch205:       fix-CVE-2026-125239.patch
+Patch206:       fix-CVE-2026-125249.patch
+Patch207:       fix-CVE-2026-125229-part02-da87ed1.patch
+Patch208:       fix-CVE-2026-135743.patch
+Patch209:       fix-CVE-2026-135742.patch
+Patch210:       fix-CVE-2026-135739.patch
+Patch211:       fix-CVE-2026-135736.patch
+Patch212:       fix-CVE-2026-125173-part02-2272239.patch
+Patch213:       fix-CVE-2026-135745.patch
+Patch214:       fix-CVE-2026-135744.patch
+Patch215:       fix-CVE-2026-135740.patch
+Patch216:       fix-CVE-2026-135734.patch
+Patch217:       fix-CVE-2026-135737.patch
+Patch218:       fix-CVE-2026-135738.patch
+Patch219:       fix-CVE-2026-135735.patch
+Patch220:       fix-CVE-2026-135741.patch
+Patch221:       fix-CVE-2026-135710.patch
+Patch222:       fix-CVE-2025-71476.patch
+Patch223:       fix-CVE-2026-125252-shim01-66e2e3e.patch
+Patch224:       fix-CVE-2026-125252-shim02-b645e37.patch
+Patch225:       fix-CVE-2026-125252-shim03-0be3806.patch
+Patch226:       fix-CVE-2026-125252-shim04-c36a6a0.patch
+Patch227:       fix-CVE-2026-125232-part01-95ee221.patch
+Patch228:       fix-CVE-2026-125232-part02-dd3a3bf.patch
+Patch229:       fix-CVE-2026-125232-part03-ce58c15.patch
+Patch230:       fix-CVE-2026-125233.patch
+Patch231:       fix-CVE-2026-38350.patch
+Patch232:       fix-CVE-2026-107698-shim01-394a7ff.patch
+Patch233:       fix-CVE-2026-107698-shim02-987d13d.patch
+Patch234:       fix-CVE-2026-107698-part01-2326bc5.patch
+Patch235:       fix-CVE-2026-38349.patch
+Patch236:       fix-CVE-2026-125198.patch
+Patch237:       fix-CVE-2026-107675.patch
+Patch238:       fix-CVE-2026-135709-part02-a659cd8.patch
+Patch239:       fix-CVE-2026-107678-part02-d143451.patch
+Patch240:       fix-CVE-2026-107678-part03-71403a2.patch
+Patch241:       fix-CVE-2026-125236.patch
+Patch242:       fix-CVE-2026-125245.patch
+Patch243:       fix-CVE-2026-125252-shim05-aba02c1.patch
+Patch244:       fix-CVE-2026-125242-part01-eac2bed.patch
+Patch245:       fix-CVE-2026-125242-part02-2c6cd80.patch
+Patch246:       fix-CVE-2026-125252-part01-838c660.patch
+Patch247:       fix-CVE-2026-125252-part02-4221a63.patch
+Patch248:       fix-CVE-2026-125243.patch
+Patch249:       fix-CVE-2026-125208.patch
+Patch250:       fix-CVE-2026-125224.patch
+Patch251:       fix-CVE-2026-135733.patch
+Patch252:       vulkan-370.patch
 BuildRequires:  ladspa-devel
 BuildRequires:  libgsm-devel
 BuildRequires:  nasm
@@ -162,7 +381,6 @@ BuildRequires:  pkgconfig(ffnvcodec) >= 8.1.24.15
 BuildRequires:  pkgconfig(fontconfig) >= 2.4.2
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(fribidi) >= 0.19.0
-BuildRequires:  pkgconfig(gnutls)
 BuildRequires:  pkgconfig(jack)
 BuildRequires:  pkgconfig(libass) >= 0.11.0
 BuildRequires:  pkgconfig(libavc1394)
@@ -192,6 +410,7 @@ BuildRequires:  pkgconfig(libzmq) >= 4.2.1
 BuildRequires:  pkgconfig(lilv-0)
 BuildRequires:  pkgconfig(ogg)
 BuildRequires:  pkgconfig(openh264)
+BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(opus)
 BuildRequires:  pkgconfig(sdl2) >= 2.0.1
 BuildRequires:  pkgconfig(soxr)
@@ -211,7 +430,6 @@ BuildRequires:  pkgconfig(xext)
 BuildRequires:  pkgconfig(zimg) >= 2.7.0
 BuildRequires:  pkgconfig(zlib)
 BuildRequires:  pkgconfig(zvbi-0.2) >= 0.2.28
-
 %if %{with amf_sdk}
 BuildRequires:  AMF-devel
 %endif
@@ -259,13 +477,11 @@ BuildRequires:  pkgconfig(x264)
 %if %{with x265}
 BuildRequires:  pkgconfig(x265)
 %endif
-
 %ifarch x86_64 %x86_64 aarch64
 %if 0%{?suse_version} >= 1550 || 0%{?sle_version} >= 150500
 BuildRequires:  pkgconfig(SvtAv1Enc) >= 0.9.0
 %endif
 %endif
-
 %if %{with vulkan}
 %if 0%{?suse_version} >= 1550 || 0%{?sle_version} >= 150600
 BuildRequires:  pkgconfig(libplacebo) >= 6.292.0
@@ -275,7 +491,6 @@ BuildRequires:  (pkgconfig(libplacebo) >= 4.192.0 with pkgconfig(libplacebo) < 6
 BuildRequires:  pkgconfig(shaderc) >= 2019.1
 BuildRequires:  pkgconfig(vulkan) >= 1.3.255
 %endif
-
 %if 0%{?suse_version} >= 1550 || 0%{?sle_version} >= 150500
 %ifarch x86_64 %x86_64
 BuildRequires:  pkgconfig(vpl) >= 2.6
@@ -299,8 +514,9 @@ Requires:       (libswscale8 = %version-%release or ffmpeg-7-mini-libs = %versio
 FFmpeg is a multimedia framework, able to decode, encode,
 transcode, mux, demux, stream, filter and play several formats
 that humans and machines have created.
-%if !0%{?BUILD_ORIG}
 
+This subpackage contains the command-line utilities.
+%if !0%{?BUILD_ORIG}
 This build of ffmpeg is limited in the number of codecs supported.
 %endif
 
@@ -562,10 +778,10 @@ pixel format conversion operations.
 This subpackage contains the headers for FFmpeg libswscale.
 
 %prep
-%autosetup -p1 -a6 -n %_name-%version
+%autosetup -p1 -a6 -n ffmpeg-%version
 
 %build
-%ifarch %ix86 %arm
+%ifarch %ix86 %x86_64 %arm
 %define _lto_cflags %nil
 %endif
 %if "%_lto_cflags" != ""
@@ -595,8 +811,8 @@ LDFLAGS="%_lto_cflags" \
 %if %{with smbclient}
 	--enable-libsmbclient \
 %endif
-	--disable-openssl \
-	--enable-gnutls \
+	--enable-openssl \
+	--disable-gnutls \
 	--enable-ladspa \
 %if %{with vulkan}
 	--enable-libshaderc \
@@ -710,7 +926,7 @@ LDFLAGS="%_lto_cflags" \
 	--enable-demuxers \
 	--disable-encoders \
 	--disable-decoders \
-	--disable-decoder=h264,hevc,vc1,vvc \
+	--disable-decoder=h264,hevc,vc1,prores_raw,vvc \
 	--enable-encoder="$(perl -pe 's{^(\w*).*}{$1,}gs' <%_sourcedir/enable_encoders)" \
 	--enable-decoder="$(perl -pe 's{^(\w*).*}{$1,}gs' <%_sourcedir/enable_decoders)" \
 
@@ -721,9 +937,7 @@ done
 
 cat config.h
 %make_build
-
 %global extratools aviocat cws2fws ffescape ffeval ffhash fourcc2pixfmt graph2dot ismindex pktdumper probetest qt-faststart seek_print sidxindex trasher
-
 for i in %extratools; do
 	%make_build "tools/$i"
 done
@@ -731,9 +945,9 @@ done
 %install
 b="%buildroot"
 %make_install install-man
-rm -Rf "$b/%_datadir/ffmpeg/examples"
+rm -Rfv "$b/%_datadir/ffmpeg/examples"
 for i in %extratools; do
-	cp -a "tools/$i" "$b/%_bindir/"
+	cp -av "tools/$i" "$b/%_bindir/"
 done
 
 %ldconfig_scriptlets -n libavcodec61
@@ -837,138 +1051,5 @@ done
 %_libdir/libswscale.so
 %_libdir/pkgconfig/libswscale.pc
 %_mandir/man3/libswscale.3*
-
-%else
-%define _name ffmpeg
-# Patches may subtly change internal APIs, so we're sticking %%release in
-# Requires lines. It also conveniently blocks openSUSE libav* being combined
-# with Packman libav*, due to PM's unique %%release numbers.
-# This use of %%release with %flavor however requires bcnt synchro:
-#
-#!BcntSyncTag:  ffmpeg-7
-Name:           ffmpeg-7-mini
-Version:        7.1.5
-Release:        0
-Summary:        Set of libraries for working with various multimedia formats
-License:        GPL-3.0-or-later
-URL:            https://ffmpeg.org/
-#Git-Clone:     git://source.ffmpeg.org/ffmpeg
-Source:         https://www.ffmpeg.org/releases/%_name-%version.tar.xz
-Source2:        https://www.ffmpeg.org/releases/%_name-%version.tar.xz.asc
-Source3:        ffmpeg-7-rpmlintrc
-Source98:       http://ffmpeg.org/ffmpeg-devel.asc#/ffmpeg-7.keyring
-Patch1:         ffmpeg-arm6l.diff
-Patch2:         ffmpeg-new-coder-errors.diff
-Patch3:         ffmpeg-codec-choice.diff
-Patch4:         ffmpeg-4.2-dlopen-fdk_aac.patch
-Patch5:         work-around-abi-break.patch
-Patch6:         ffmpeg-chromium.patch
-Patch7:         11013-avcodec-decode-clean-up-if-get_hw_frames_parameters-.patch
-Patch8:         ffmpeg-7-CVE-2026-64835.patch
-Patch9:         ffmpeg-7-CVE-2026-64832.patch
-Patch10:        ffmpeg-7-CVE-2026-64830.patch
-Patch11:        ffmpeg-7-CVE-2026-66038.patch
-Patch12:        ffmpeg-7-CVE-2026-66039.patch
-Patch13:        ffmpeg-7-CVE-2026-66041.patch
-BuildRequires:  c_compiler
-BuildRequires:  pkgconfig(openh264)
-Requires:       this-is-only-for-build-envs
-
-%description
-FFmpeg is a multimedia framework.
-This package merely builds the API for the sake of other packages.
-
-%package libs
-# Even with mini, we want ff5 libs to be coinstallable to ff4-devel(!),
-# hence mini-libs and mini-devel are still separated.
-Summary:        Feature-reduced build of FFmpeg, a multimedia framework
-Conflicts:      libavcodec61
-Conflicts:      libavdevice61
-Conflicts:      libavfilter10
-Conflicts:      libavformat61
-Conflicts:      libavutil59
-Conflicts:      libpostproc58
-Conflicts:      libswresample5
-Conflicts:      libswscale8
-Requires:       this-is-only-for-build-envs
-
-%description libs
-FFmpeg is a multimedia framework.
-This package contains a cut-down version for building other packages.
-
-%package devel
-Summary:        Header files for feature-reduced FFmpeg build
-Provides:       libavcodec-devel = %version-%release
-Conflicts:      libavcodec-devel
-Provides:       libavdevice-devel = %version-%release
-Conflicts:      libavdevice-devel
-Provides:       libavfilter-devel = %version-%release
-Conflicts:      libavfilter-devel
-Provides:       libavformat-devel = %version-%release
-Conflicts:      libavformat-devel
-Provides:       libavutil-devel = %version-%release
-Conflicts:      libavutil-devel
-Provides:       libpostproc-devel = %version-%release
-Conflicts:      libpostproc-devel
-Provides:       libswresample-devel = %version-%release
-Conflicts:      libswresample-devel
-Provides:       libswscale-devel = %version-%release
-Conflicts:      libswscale-devel
-Requires:       %name-libs = %version-%release
-Requires:       this-is-only-for-build-envs
-
-%description devel
-FFmpeg is a multimedia framework.
-This package contains the headers accompanying %name.
-
-%prep
-%autosetup -p1 -n %_name-%version
-
-%build
-%define _lto_cflags %nil
-CFLAGS="%optflags" \
-./configure \
-	--prefix="%_prefix" \
-	--libdir="%_libdir" \
-	--shlibdir="%_libdir" \
-	--incdir="%_includedir/ffmpeg" \
-	--extra-cflags="%optflags" \
-	--optflags="%optflags" \
-	--disable-htmlpages --disable-stripping --disable-x86asm \
-	--disable-static --enable-shared --enable-pic \
-	--enable-gpl --enable-version3 \
-	--disable-muxers --disable-demuxers \
-	--disable-encoders --disable-decoders \
-	--disable-programs --disable-doc
-for i in H264 HEVC VC1 VVC; do
-	grep -q "#define CONFIG_${i}_DECODER 0" config_components.h
-done
-cat config.h
-%make_build
-
-%install
-b="%buildroot"
-%make_install
-rm -Rf "$b/%_datadir/ffmpeg/examples"
-
-%ldconfig_scriptlets libs
-
-%files libs
-%_libdir/libavcodec.so.*
-%_libdir/libavdevice.so.*
-%_libdir/libavfilter.so.*
-%_libdir/libavformat.so.*
-%_libdir/libavutil.so.*
-%_libdir/libpostproc.so.*
-%_libdir/libswresample.so.*
-%_libdir/libswscale.so.*
-
-%files devel
-%license COPYING.GPLv2 LICENSE.md
-%_libdir/*.so
-%_libdir/pkgconfig/*.pc
-%_includedir/ffmpeg/
-
-%endif
 
 %changelog
