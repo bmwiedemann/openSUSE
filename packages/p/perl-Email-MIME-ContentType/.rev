@@ -55,4 +55,32 @@
     <comment></comment>
     <requestid>1062260</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>be9e6f7d54209028d48427080ef76754</srcmd5>
+    <version>1.29.0</version>
+    <time>1797798238</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 1.29.0 (1.029)
+   see /usr/share/doc/packages/perl-Email-MIME-ContentType/Changes
+  1.029     2026-12-20 11:29:25-05:00 America/New_York
+          - This release fixes a number of security problems reported by the
+            CPAN Security Group, with thanks to Robert Rothenberg.
+          - CVE-2026-120614: checking whether a value is all token characters
+            no longer takes quadratic time; as a side effect, a value ending
+            in a newline is no longer taken as a token
+          - CVE-2026-120617: parsing parameters no longer takes time quadratic
+            in the number of parameters
+          - CVE-2026-120618: parsing a header with more than one boundary
+            parameter, or both plain and RFC 2231 forms of it, now warns; the
+            last, or the RFC 2231 form, is still used
+          - a value that is percent-encoded as a US-ASCII RFC 2231 extended
+            value, because it contains a character like DEL, is no longer
+            wrongly quoted, and no longer croaks when long (thanks, Man Min
+            Yan)
+          - the documentation of build_content_type said to set $STRICT to turn
+            off the pre-RFC 2231 form of parameters, but $STRICT was replaced by
+            $PRE_2231_FORM in 1.027; it now says to set $PRE_2231_FORM to false
+            (setting $STRICT has done nothing since 1.027)</comment>
+    <requestid>1407543</requestid>
+  </revision>
 </revisionlist>
