@@ -18,12 +18,14 @@
 
 %define libname libumf1
 Name:           unified-memory-framework
-Version:        1.3.0
+Version:        1.3.1
 Release:        0
 Summary:        oneAPI Unified Memory Framework (UMF)
 License:        Apache-2.0 WITH LLVM-exception
 URL:            https://github.com/oneapi-src/unified-memory-framework
 Source0:        https://github.com/oneapi-src/unified-memory-framework/archive/v%{version}/%{name}-%{version}.tar.gz
+# Upstream requires size_t to be 64 bits.
+ExclusiveArch:  x86_64 aarch64 ppc64 ppc64le s390x riscv64 loongarch64
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  hwloc-devel

@@ -49,4 +49,12 @@
 - Correct the license to include the LLVM exception.</comment>
     <requestid>1398141</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>25258f74f2543eba65a828e0f2aa1a2f</srcmd5>
+    <version>1.3.1</version>
+    <time>1797797245</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 1.3.1 and restrict builds to 64-bit architectures</comment>
+    <requestid>1407522</requestid>
+  </revision>
 </revisionlist>
