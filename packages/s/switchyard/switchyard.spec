@@ -18,7 +18,7 @@
 
 %define python_subpackage_only 1
 Name:           switchyard
-Version:        0.4.0
+Version:        0.5.0
 Release:        0
 Summary:        Routing and translating proxy for LLM traffic
 # Legal-Review-Notice: the shipped binaries statically link their Rust
@@ -27,15 +27,15 @@ Summary:        Routing and translating proxy for LLM traffic
 #    extension module) - not the whole vendor tree.
 #  - Method: vendor.tar.zst extracted over the sources, then cargo tree
 #    --offline -p <target> -e normal --prefix none per target triple.
-#  - 229 crates in the server closure, 238 in the extension's (a strict
-#    superset); each mapped to vendor/<name>-<version>/Cargo.toml.
+#  - 278 crates in the server closure, 287 in the extension's (a strict
+#    superset, unioned over aarch64+x86_64); each mapped to its Cargo.toml.
 #  - No GPL/LGPL/AGPL/MPL/EPL/CDDL/CC-BY-SA/SSPL/OSL crate in either closure.
 #  - Where offered, Apache-2.0 is elected (MIT where Apache-2.0 is not on
 #    offer); dual-licensed crates collapse into Apache-2.0/MIT as follows.
-#  - "MIT OR Apache-2.0" (115), "Apache-2.0 OR MIT" (12), "Apache-2.0 OR ISC
+#  - "MIT OR Apache-2.0" (137), "Apache-2.0 OR MIT" (14), "Apache-2.0 OR ISC
 #    OR MIT" (3), "Unlicense OR MIT" (2), one BSL-1.0 and one BSD-2-Clause.
-#  - Irreducible remainder: MIT-only (52, incl. pythonize), Unicode-3.0 (19,
-#    incl. unicode-ident), Zlib (foldhash), MIT-0 (borrow-or-share).
+#  - Irreducible: MIT-only (67, incl. pythonize), Unicode-3.0 (20, incl.
+#    unicode-ident), Unicode-DFS-2016 (unicode_names2), Zlib, MIT-0.
 #  - ISC (aws-lc-rs, aws-lc-sys, rustls-webpki, untrusted), BSD-3-Clause
 #    (subtle, matchit, aws-lc-sys): all on openSUSE's accepted list.
 #  - The extension adds nine crates over the daemon (pyo3 family, pythonize,
@@ -44,7 +44,7 @@ Summary:        Routing and translating proxy for LLM traffic
 #    proc-macro helper, never linked into either shipped artifact.
 #  - Workspace crates not built (soak, nemo-relay-plugin, examples) impose
 #    nothing - see %%build's -p scoping.
-License:        Apache-2.0 AND MIT AND BSD-3-Clause AND ISC AND MIT-0 AND Unicode-3.0 AND Zlib
+License:        Apache-2.0 AND MIT AND BSD-3-Clause AND ISC AND MIT-0 AND Unicode-3.0 AND Unicode-DFS-2016 AND Zlib
 URL:            https://github.com/NVIDIA-NeMo/Switchyard
 Source0:        Switchyard-%{version}.tar.zst
 Source1:        vendor.tar.zst
@@ -54,6 +54,7 @@ Source1:        vendor.tar.zst
 # Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.o -- other-platform: prebuilt wasm objects wit-bindgen links only into wasm targets
 # Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.a -- other-platform: prebuilt wasm archive wit-bindgen links only into wasm targets
 # Source-Binary-Exception: vendor.tar.zst:vendor/napi-build-*/src/*.o -- other-platform: prebuilt wasm object napi links only for wasm targets
+# Source-Binary-Exception: vendor.tar.zst:vendor/psm-*/src/arch/wasm32.o -- other-platform: wasm relocatable object psm links only into wasm32 targets
 # wasi-cli@*.wasm is a module, so other-platform refuses it; stripped from
 # vendor.tar.zst instead (nothing in the Linux closure uses it) - redo each re-vendor.
 Source2:        %{name}.service
@@ -72,6 +73,8 @@ BuildRequires:  cargo-packaging >= 1.2.0
 # C sources through cmake.
 BuildRequires:  cmake
 BuildRequires:  fdupes
+BuildRequires:  gcc
+BuildRequires:  make
 BuildRequires:  python-rpm-macros
 # Cargo enforces the workspace's rust-version = "1.96.1", so declare the floor
 # rather than letting OBS start a build that can only die in cargo.

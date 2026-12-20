@@ -142,4 +142,14 @@ cadence up front.</comment>
     <comment>Update switchyard to 0.4.0: Stage routing profiles, decision-model routing, server binds 127.0.0.1 by default.</comment>
     <requestid>1401092</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>b14b937dab233c3df54af769f646fff5</srcmd5>
+    <version>0.5.0</version>
+    <time>1797797198</time>
+    <user>dimstar_suse</user>
+    <comment>Update switchyard to 0.5.0: multi-model pools, Bedrock Converse, provider-key redaction, licences re-derived.
+- Stage config key max_switch_cost_overhead is replaced by max_cache_penalty (default 2.5).
+- Licence closure re-derived (278/287); adds Unicode-DFS-2016; explicit gcc/make.</comment>
+    <requestid>1407449</requestid>
+  </revision>
 </revisionlist>

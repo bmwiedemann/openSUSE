@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sun Dec 20 06:13:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.5.0:
+  * Stage and Composite routing can now route across a pool
+    of more than two models; cache-aware Stage routing
+    (opt-in alpha) uses phase-tracked session costs to skip
+    switches that would lose too much cached input, replacing
+    max_switch_cost_overhead with max_cache_penalty (default 2.5)
+  * Amazon Bedrock Converse support with buffered and
+    streaming translation. The server can reload its
+    configuration on SIGHUP and /v1/models descriptions
+    carry version and route TOML
+  * Translation preserves tool call order, tool IDs and stop
+    reasons across protocol conversions, keeps intermediate
+    Stage targets for the configured number of turns, and
+    includes decision-only classifier calls in session costs
+  * Provider API keys are now redacted from JSON responses,
+    including when JSON-escaped
+  * Re-derived the license closure (278/287 crates, adds
+    Unicode-DFS-2016 from unicode_names2); dependency floors
+    re-verified unchanged (rust 1.96.1, maturin >= 1.9,
+    python >= 3.10, no runtime dependencies)
+
+-------------------------------------------------------------------
 Fri Nov 27 09:54:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.4.0 (breaking upstream release):
