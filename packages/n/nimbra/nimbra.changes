@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sun Dec 20 06:00:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.75 (0.1.73, 0.1.74; nimbra-core 0.1.101):
+  copy a link to an email, view/copy/save a message's
+  source, file a conversation from its right-click menu,
+  and Space can open the next unread (off by default).
+- Signature pictures can sit anywhere in the text, beside
+  it or full width, and can be dropped into a message;
+  new accounts start with a "Sent with Nimbra" signature.
+- List options: two-line previews, account colours,
+  unread mail stands out, invitations show a calendar,
+  and an account can be turned off without signing out.
+- Fixes include Gmail IMAP stuck offline on a literal
+  label, settings backups keeping every setting, and
+  Linux keyboard/sidebar/snooze glitches.
+- Register the nimbra:// scheme handler on Linux.
+  Regenerate vendor.tar.zst for nimbra-core 0.1.101,
+  keeping the freetype2 unbundle; gpui.patch unchanged.
+- Raise the open-file limit in %%check to the hard limit so the
+  test suite no longer fails with EMFILE near the end of the run.
+
+-------------------------------------------------------------------
 Fri Dec 18 07:33:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.72 (0.1.67, 0.1.68, 0.1.69, 0.1.70, 0.1.71;

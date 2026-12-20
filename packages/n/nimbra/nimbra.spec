@@ -17,7 +17,7 @@
 
 
 Name:           nimbra
-Version:        0.1.72
+Version:        0.1.75
 Release:        0
 Summary:        A calm, fast native email client
 # Legal-Review-Notice: Nimbra itself is MIT, but the binaries statically
@@ -130,6 +130,9 @@ done
 
 %check
 export CARGO_NET_OFFLINE=true
+# The test binary accumulates descriptors across ~1200 tests and hits
+# the worker's 1024 open-file limit (EMFILE) near the end of the run.
+ulimit -n "$(ulimit -Hn)"
 %{cargo_test}
 
 %files
