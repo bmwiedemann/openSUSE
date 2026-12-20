@@ -74,4 +74,12 @@ set, fixing the build for Lua 5.5 on distributions with CMake &lt;
 4.3.</comment>
     <requestid>1401366</requestid>
   </revision>
+  <revision rev="9" vrev="9">
+    <srcmd5>4c2091a55d8f516a6e4966e057d84e09</srcmd5>
+    <version>0.3.0</version>
+    <time>1797810956</time>
+    <user>dimstar_suse</user>
+    <comment>Revert CMake &lt; 4.3 FindLua workaround in build-with-lua51.patch: system CMake FindLua.cmake now supports Lua 5.5 across Factory and older SUSE codestreams.</comment>
+    <requestid>1407589</requestid>
+  </revision>
 </revisionlist>

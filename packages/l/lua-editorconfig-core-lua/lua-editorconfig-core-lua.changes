@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec 13 17:28:11 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Revert CMake < 4.3 FindLua workaround in build-with-lua51.patch: system CMake FindLua.cmake now supports Lua 5.5 across Factory and older SUSE codestreams.
+
+-------------------------------------------------------------------
+Sun Dec 13 16:46:41 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Use %{lua_exec} instead of unversioned lua in %check so tests
+  run with the target Lua flavour, and add missing BuildRequires
+  on lua-macros.
+
+-------------------------------------------------------------------
 Wed Nov 25 19:16:26 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Update build-with-lua51.patch: do not call find_package(Lua)
