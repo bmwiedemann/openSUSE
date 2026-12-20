@@ -15,4 +15,12 @@
     <comment>Update zcode to 4.0.0: CLI 0.18.0, undici 7.30.3 security fixes, @opentui JS 0.9.13.</comment>
     <requestid>1405985</requestid>
   </revision>
+  <revision rev="3" vrev="2">
+    <srcmd5>c526c9e12c2f902c1144744b2726f22b</srcmd5>
+    <version>4.0.0</version>
+    <time>1797797134</time>
+    <user>dimstar_suse</user>
+    <comment>Fix CVE-2026-144580 in vendored protobufjs: digit-leading names (boo#1296611).</comment>
+    <requestid>1407332</requestid>
+  </revision>
 </revisionlist>

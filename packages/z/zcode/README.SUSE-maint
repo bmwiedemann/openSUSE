@@ -105,6 +105,13 @@ zcode-workflow-private-tmpdir.patch the run-entry file fell back to the
                                     fixed $TMPDIR/zcode-workflow-runs,
                                     which another user can plant; now a new
                                     mkdtemp directory (0700).
+zcode-protobufjs-digit-leading-names.patch
+                                    vendored protobufjs 7.6.6 (via
+                                    @opentelemetry/otlp-transformer):
+                                    digit-leading field/oneof names broke
+                                    the generated code (CVE-2026-144580,
+                                    boo#1296611); backport of upstream
+                                    protobufjs#2471, applied in %build.
 patches/@ai-sdk__*.patch            upstream's own pnpm patches, applied by
                                     hand in %build (npm ignores
                                     patchedDependencies).

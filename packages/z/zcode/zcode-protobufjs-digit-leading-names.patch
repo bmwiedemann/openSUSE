@@ -1,0 +1,29 @@
+CVE-2026-144580 (boo#1296611): backport of the src/util.js hunk of
+protobufjs/protobuf.js#2471 ("Use bracket notation for property names
+starting with a digit", open upstream PR fixing #2470); no fixed
+protobufjs release exists yet (the vendored 7.6.6 and the latest 8.8.1
+are both affected). Names starting with a digit must use bracket
+notation in generated code, not dot notation.
+
+--- a/node_modules/protobufjs/src/util.js
++++ b/node_modules/protobufjs/src/util.js
+@@ -18,6 +18,10 @@
+ 
+ var reservedRe = util.patterns.reservedRe;
+ 
++// A property name that can be appended to an identifier with dot notation. Names that start
++// with a digit or contain other characters must use bracket notation.
++var safePropRe = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
++
+ /**
+  * Node's fs module if available.
+  * @type {Object.<string,*>}
+@@ -87,7 +91,7 @@
+  * @returns {string} Safe accessor
+  */
+ util.safeProp = function safeProp(prop) {
+-    if (!/^[$\w_]+$/.test(prop) || reservedRe.test(prop))
++    if (!safePropRe.test(prop) || reservedRe.test(prop))
+         return "[" + JSON.stringify(prop) + "]";
+     return "." + prop;
+ };

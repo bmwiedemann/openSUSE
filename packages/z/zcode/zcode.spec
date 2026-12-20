@@ -82,6 +82,8 @@ Patch12:        zcode-workflows-yolo-only.patch
 Patch13:        zcode-workflow-resume-ask.patch
 # PATCH-FIX-OPENSUSE zcode-workflow-private-tmpdir.patch GHSA-3c25-29h8-g8pq martin@pluskal.org -- private run-entry fallback
 Patch14:        zcode-workflow-private-tmpdir.patch
+# PATCH-FIX-UPSTREAM zcode-protobufjs-digit-leading-names.patch https://github.com/protobufjs/protobuf.js/pull/2471 -- CVE-2026-144580
+Patch15:        zcode-protobufjs-digit-leading-names.patch
 BuildRequires:  esbuild = %{esbuild_version}
 BuildRequires:  fdupes
 # Literal (spec-cleaner --perl rewrites git-core into perl(Git::*)); %%check
@@ -188,6 +190,8 @@ export ESBUILD_BINARY_PATH="$PWD/.esbuild/esbuild"
 # pnpm applies these from patchedDependencies; npm does not.
 patch --fuzz=0 --no-backup-if-mismatch -p1 -d node_modules/@ai-sdk/anthropic < "patches/@ai-sdk__anthropic@3.0.81.patch"
 patch --fuzz=0 --no-backup-if-mismatch -p1 -d node_modules/@ai-sdk/openai-compatible < "patches/@ai-sdk__openai-compatible@2.0.60.patch"
+# CVE-2026-144580 (boo#1296611): vendored protobufjs 7.6.6, upstream #2471.
+patch --fuzz=0 --no-backup-if-mismatch -p1 < %PATCH15
 
 # zod 3 sits once under every @jimp package, and upstream's bundler keeps
 # whichever identical copy it resolves first; one directory keeps the
@@ -631,6 +635,20 @@ if (r.loaded || Object.keys(env).length) {
 EOF
 %{_bindir}/esbuild --bundle .envtest/t.ts --platform=node --format=cjs --log-level=error --outfile=.envtest/t.cjs
 node26 .envtest/t.cjs "$PWD/.envtest"
+
+# CVE-2026-144580 (boo#1296611): digit-leading field/oneof names use bracket notation.
+cat > .pbtest.cjs <<'EOF'
+const protobuf = require("./node_modules/protobufjs");
+const u = protobuf.util;
+if (u.safeProp("1field") !== '["1field"]') { console.error("a digit-leading name uses dot notation"); process.exit(1); }
+if (u.safeProp("$field") !== ".$field" || u.safeProp("_field") !== "._field" || u.safeProp("validName") !== ".validName") { console.error("a valid name lost dot notation"); process.exit(1); }
+const root = protobuf.Root.fromJSON({nested:{Message:{oneofs:{"1choice":{oneof:["a"]}},fields:{"1field":{type:"int32",id:1},a:{type:"int32",id:2,oneof:"1choice"}}}}});
+const Message = root.lookupType("Message");
+const object = {"1field":5, a:7};
+if (Message.verify(object) !== null) process.exit(1);
+if (JSON.stringify(Message.toObject(Message.decode(Message.encode(object).finish()))) !== JSON.stringify(object)) process.exit(1);
+EOF
+node26 .pbtest.cjs
 
 %files
 %license LICENSE NOTICE.md THIRD-PARTY-NOTICES.md

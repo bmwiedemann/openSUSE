@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 19 07:13:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- CVE-2026-144580: vendored protobufjs 7.6.6 (via
+  @opentelemetry/otlp-transformer) emitted invalid dot notation
+  for digit-leading field/oneof names from a JSON descriptor,
+  breaking generated encode/decode/verify code (boo#1296611)
+  * zcode-protobufjs-digit-leading-names.patch: backport of the
+    src/util.js hunk of protobufjs/protobuf.js#2471 (no fixed
+    protobufjs release exists yet)
+
+-------------------------------------------------------------------
 Sun Dec 13 10:20:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Re-vendor the TUI's @opentui/* JS 0.5.12 -> 0.9.13 to match the
