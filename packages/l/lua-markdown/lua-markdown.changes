@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:46:31 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Use %%{lua_exec} instead of unversioned lua in %%check so that
+  tests run against the built flavour.
+
+-------------------------------------------------------------------
 Thu Jan 22 14:45:56 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Add lua55-build.patch to fix incompatibility with Lua 5.5

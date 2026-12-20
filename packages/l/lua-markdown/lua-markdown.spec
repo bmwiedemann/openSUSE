@@ -54,7 +54,7 @@ sed -i '\|%{_bindir}/env |d' markdown.lua
 install -v -D -m 0644 -p -t %{buildroot}%{lua_noarchdir} markdown.lua
 
 %check
-lua markdown-tests.lua
+%{lua_exec} markdown-tests.lua
 
 %files
 %license LICENSE

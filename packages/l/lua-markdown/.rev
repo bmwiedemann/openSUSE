@@ -52,4 +52,12 @@
   (gh#mpeterv/markdown!8).</comment>
     <requestid>1328835</requestid>
   </revision>
+  <revision rev="7" vrev="7">
+    <srcmd5>962e5f829b222bcbbb6e99798ff83b39</srcmd5>
+    <version>0.331</version>
+    <time>1797810970</time>
+    <user>dimstar_suse</user>
+    <comment>Use %{lua_exec} instead of unversioned lua in %check so that tests run against the built flavour.</comment>
+    <requestid>1407596</requestid>
+  </revision>
 </revisionlist>
