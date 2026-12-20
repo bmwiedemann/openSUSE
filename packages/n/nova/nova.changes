@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sun Dec 20 07:28:35 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 3.13.1:
+  * Managed by Terraform
+  * Managed by Terraform
+- Update to version 3.13.0:
+  * INS-3349: Update nova to support ArgoCD manifests (#503)
+  * Update alpine Docker tag to v3.25.0 (#504)
+
+-------------------------------------------------------------------
 Sat Dec 12 12:08:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 3.12.5:
