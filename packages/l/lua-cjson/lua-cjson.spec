@@ -27,10 +27,6 @@ Source:         https://github.com/openresty/lua-%{mod_name}/archive/refs/tags/%
 # PATCH-FIX-UPSTREAM test_environment.patch gh#mpx/lua-cjson#75 mcepl@suse.com
 # Make it possible for tests to be influenced by the variables
 Patch0:         test_environment.patch
-# PATCH-FIX-OPENSUSE cmake_lua55.patch mcepl@suse.com
-# Do not call find_package(Lua) when LUA_INCLUDE_DIR is already provided
-# (CMake < 4.3 FindLua.cmake rejects Lua 5.5 headers).
-Patch1:         cmake_lua55.patch
 BuildRequires:  lua-macros
 BuildRequires:  %{flavor}-devel
 Requires:       %{flavor}
@@ -81,9 +77,9 @@ export LUA_PATH="%{buildroot}%{lua_noarchdir}/?.lua;%{buildroot}%{lua_noarchdir}
 export SKIP_TESTS="encode_keep_buffer"
 ( cd tests
 perl ./genutf8.pl
-lua -e 'print("Testing Lua CJSON version " .. require("cjson")._VERSION)'
+%{lua_exec} -e 'print("Testing Lua CJSON version " .. require("cjson")._VERSION)'
 # We have GNU/grep, so we don’t have to work around Solaris/grep limitations
-./test.lua 2>/dev/null | grep -Ev "$SKIP_TESTS" \
+%{lua_exec} ./test.lua 2>/dev/null | grep -Ev "$SKIP_TESTS" \
     | grep -E -A 3 'FAIL|Summary' | grep -v 'PASS' | cut -c -150
 )
 

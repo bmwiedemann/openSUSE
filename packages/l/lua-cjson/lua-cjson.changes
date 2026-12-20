@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec 13 17:28:07 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Drop cmake_lua55.patch: system CMake FindLua.cmake now supports Lua 5.5 across openSUSE Factory and older SUSE codestreams.
+
+-------------------------------------------------------------------
+Sun Dec 13 16:46:29 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Use %{lua_exec} instead of unversioned lua in %check (including
+  invoking ./test.lua explicitly) so tests run against the target
+  Lua flavour.
+
+-------------------------------------------------------------------
 Wed Nov 25 18:47:40 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Add cmake_lua55.patch: do not call find_package(Lua) when
