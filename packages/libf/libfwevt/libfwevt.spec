@@ -18,7 +18,7 @@
 
 %define lname	libfwevt1
 Name:           libfwevt
-Version:        20260702
+Version:        20261220
 Release:        0
 Summary:        Library for Windows XML Event Log (EVTX) data types
 License:        GFDL-1.3-or-later AND LGPL-3.0-or-later
@@ -29,15 +29,15 @@ Source2:        https://github.com/libyal/%name/releases/download/%version/%name
 Source3:        %name.keyring
 BuildRequires:  c_compiler
 BuildRequires:  pkg-config
-BuildRequires:  pkgconfig(libcdata) >= 20260612
-BuildRequires:  pkgconfig(libcerror) >= 20260612
-BuildRequires:  pkgconfig(libcnotify) >= 20260612
-BuildRequires:  pkgconfig(libcthreads) >= 20260615
+BuildRequires:  pkgconfig(libcdata) >= 20260703
+BuildRequires:  pkgconfig(libcerror) >= 20261202
+BuildRequires:  pkgconfig(libcnotify) >= 20260703
+BuildRequires:  pkgconfig(libcthreads) >= 20260703
 BuildRequires:  pkgconfig(libfdatetime) >= 20260521
 BuildRequires:  pkgconfig(libfguid) >= 20260521
 BuildRequires:  pkgconfig(libfvalue) >= 20260531
 BuildRequires:  pkgconfig(libfwnt) >= 20260602
-BuildRequires:  pkgconfig(libuna) >= 20260602
+BuildRequires:  pkgconfig(libuna) >= 20261220
 # Various notes: https://en.opensuse.org/libyal
 
 %description

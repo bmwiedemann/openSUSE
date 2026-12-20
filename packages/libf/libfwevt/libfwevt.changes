@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 20 19:09:35 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 20261220
+  * Added a limit for XML template recursion
+
+-------------------------------------------------------------------
 Thu Jul  2 08:54:56 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 20260702
