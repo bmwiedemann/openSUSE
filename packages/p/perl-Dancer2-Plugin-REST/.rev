@@ -26,4 +26,20 @@
    - code churn: 13 files changed, 174 insertions(+), 19 deletions(-)</comment>
     <requestid>1359241</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>3ddd7f0794e4ef1d67fd58a517a13731</srcmd5>
+    <version>2.0.0</version>
+    <time>1797797236</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 2.0.0 (2.00)
+   see /usr/share/doc/packages/perl-Dancer2-Plugin-REST/Changes
+  2.00 2026-12-19
+    [API CHANGES]
+    - Removed 'Dancer2::Serializer::Dumper' from the default configuration,
+      to align with the latest version of `Dancer2::Serializer::Mutable`.
+      (GH#20)
+    [STATISTICS]
+    - code churn: 6 files changed, 195 insertions(+), 130 deletions(-)</comment>
+    <requestid>1407505</requestid>
+  </revision>
 </revisionlist>

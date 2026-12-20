@@ -18,10 +18,10 @@
 
 %define cpan_name Dancer2-Plugin-REST
 Name:           perl-Dancer2-Plugin-REST
-Version:        1.30.0
+Version:        2.0.0
 Release:        0
-# 1.03 -> normalize -> 1.30.0
-%define cpan_version 1.03
+# 2.00 -> normalize -> 2.0.0
+%define cpan_version 2.00
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Plugin for writing RESTful apps with Dancer2
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -33,8 +33,8 @@ BuildRequires:  perl-macros
 BuildRequires:  perl(Dancer2) >= 0.203
 BuildRequires:  perl(Dancer2::Core::HTTP) >= 0.203
 BuildRequires:  perl(Dancer2::Core::Request)
+BuildRequires:  perl(Dancer2::Core::Role::Serializer)
 BuildRequires:  perl(Dancer2::Plugin)
-BuildRequires:  perl(Dancer2::Serializer::Mutable)
 BuildRequires:  perl(HTTP::Request::Common)
 BuildRequires:  perl(JSON)
 BuildRequires:  perl(Module::Runtime)
@@ -44,8 +44,8 @@ BuildRequires:  perl(Test2::Bundle::More)
 BuildRequires:  perl(Test::Requires)
 Requires:       perl(Dancer2) >= 0.203
 Requires:       perl(Dancer2::Core::HTTP) >= 0.203
+Requires:       perl(Dancer2::Core::Role::Serializer)
 Requires:       perl(Dancer2::Plugin)
-Requires:       perl(Dancer2::Serializer::Mutable)
 Requires:       perl(Moo)
 Provides:       perl(Dancer2::Plugin::REST) = %{version}
 %undefine       __perllib_provides
