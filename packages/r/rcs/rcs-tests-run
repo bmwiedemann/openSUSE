@@ -1,0 +1,62 @@
+#!/bin/sh
+# Run the RCS upstream testsuite against the installed rcs commands.
+#
+# The tests are the upstream tests/* scripts. They expect the btdt test
+# helper and the fake/ data beside them, and they write their working
+# directories next to themselves, so run them from a writable copy.
+
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cp -a "$here"/. "$work"/ || exit 1
+cd "$work" || exit 1
+
+# Tests find the commands under test through PATHPREFIX, and their data
+# through srcdir. COMPONENTS=1 runs the component tests too; btdt is
+# installed here, so they do not need the build tree.
+BINDIR=@BINDIR@
+PATH="$work:$PATH"
+PATHPREFIX="$BINDIR" ; export PATHPREFIX
+srcdir="$work" ; export srcdir
+COMPONENTS=1 ; export COMPONENTS
+LC_ALL=C.UTF-8 ; export LC_ALL
+
+pass=0
+fail=0
+skip=0
+
+for t in t[0-9][0-9][0-9] ; do
+    [ -f "$t" ] || continue
+    log="$work/$t.log"
+    timeout 120 sh "./$t" >"$log" 2>&1
+    rc=$?
+    case $rc in
+        0)
+            pass=$((pass + 1))
+            ;;
+        77)
+            skip=$((skip + 1))
+            echo "skip $t (exit 77: feature probe or build-tree-only test)"
+            ;;
+        124|137)
+            fail=$((fail + 1))
+            echo "FAIL $t (timeout)"
+            sed 's/^/    /' "$log"
+            ;;
+        *)
+            fail=$((fail + 1))
+            echo "FAIL $t (exit $rc)"
+            sed 's/^/    /' "$log"
+            ;;
+    esac
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] || exit 1
+[ "$pass" -gt 0 ] || { echo "no tests ran" >&2 ; exit 1 ; }
+exit 0

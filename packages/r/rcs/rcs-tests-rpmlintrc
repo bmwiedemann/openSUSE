@@ -1,0 +1,7 @@
+# The fake/ tree is upstream RCS test data: empty files are intentional
+# expected output, the *,v files are RCS test input, and the *.make files
+# are fixture snippets, not runnable scripts.
+addFilter("rcs-tests.*zero-length .*/rcs-tests/fake/")
+addFilter("rcs-tests.*version-control-internal-file .*/rcs-tests/fake/")
+addFilter("rcs-tests.*non-executable-script .*/rcs-tests/fake/")
+addFilter("rcs-tests.*files-duplicate .*/rcs-tests/fake/")
