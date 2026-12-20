@@ -23,16 +23,16 @@
 %if "%{lua_version_nodots}" == "%{lua_version_default_nodots}"
 %define with_main 1
 %endif
-Version:        1.14.0
+Version:        1.15.0
 Release:        0
 Summary:        Generally useful modules inspired by the Python standard libraries
 License:        MIT
 Group:          Development/Languages/Other
 URL:            https://lunarmodules.github.io/Penlight/
 Source0:        https://github.com/lunarmodules/Penlight/archive/%{version}/%{rname}-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM lua55-build.patch gh#lunarmodules/Penlight!512 mcepl@suse.com
-# Make the package working with Lua 5.5
-Patch0:         lua55-build.patch
+# # PATCH-FIX-UPSTREAM lua55-build.patch gh#lunarmodules/Penlight!512 mcepl@suse.com
+# # Make the package working with Lua 5.5
+# Patch0:         lua55-build.patch
 BuildRequires:  %{flavor}-devel
 BuildRequires:  %{flavor}-ldoc
 BuildRequires:  %{flavor}-luafilesystem
@@ -78,11 +78,11 @@ cp -av lua/pl %{buildroot}%{lua_noarchdir}
 chmod -x %{buildroot}%{lua_noarchdir}/pl/dir.lua
 
 # build and install README etc.
-lua %{lua_noarchdir}/markdown.lua *.md
+%{lua_exec} %{lua_noarchdir}/markdown.lua *.md
 
 %check
 LUA_PATH="%{buildroot}%{lua_noarchdir}/?/init.lua;%{buildroot}%{lua_noarchdir}/?.lua;;" \
-lua run.lua tests
+%{lua_exec} run.lua tests
 
 %files
 %license LICENSE.md

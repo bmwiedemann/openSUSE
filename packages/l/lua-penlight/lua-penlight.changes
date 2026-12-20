@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sun Dec 20 23:09:31 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Drop lua55-build.patch; the 1.15.0 update includes the Lua 5.5 fixes.
+
+-------------------------------------------------------------------
+Sun Dec 13 16:46:32 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Use %{lua_exec} instead of unversioned lua in %install and
+  %check so each build flavour invokes its own interpreter.
+
+-------------------------------------------------------------------
+Thu Feb 12 22:06:44 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Update to 1.15.0:
+  - docs: many (small) documentation updates and fixes
+  - feat: added support for Lua 5.5 #498
+  - fix(types): callable would return false positive if __call
+    was nested #489
+  - fix(abspath): validate path #485
+
+-------------------------------------------------------------------
 Fri Jan 23 01:22:28 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Add lua55-build.patch to fix Lua 5.5 compatibility issues
@@ -17,7 +38,7 @@ Sun Oct 12 00:08:17 UTC 2025 - Matej Cepl <mcepl@cepl.eu>
 -------------------------------------------------------------------
 Thu Jun 13 16:05:42 UTC 2024 - Gordon Leung <pirateclip@protonmail.com>
 
-- Update to version 0.14.0:
+- Update to version 1.14.0:
   * fix(path): make `path.expanduser` more sturdy
   * feat(func): extend `compose` to support N functions
   * fix(utils) `nil` values in `utils.choose(cond, val1, val2)`

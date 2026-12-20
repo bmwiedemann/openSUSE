@@ -79,4 +79,12 @@
   (gh#lunarmodules/Penlight!512)</comment>
     <requestid>1328813</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>031ad87797a957028ed9f6cf4e09c4b1</srcmd5>
+    <version>1.15.0</version>
+    <time>1797811059</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 1.15.0 and use %{lua_exec} instead of unversioned lua in %install and %check so each build flavour invokes its own interpreter. The changelog now also records dropping the obsolete lua55-build.patch.</comment>
+    <requestid>1407609</requestid>
+  </revision>
 </revisionlist>
