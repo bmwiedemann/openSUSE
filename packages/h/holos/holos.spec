@@ -17,7 +17,7 @@
 
 
 Name:           holos
-Version:        0.106.0
+Version:        0.108.2
 Release:        0
 Summary:        Kubernetes configuration management implementing the rendered manifests pattern
 License:        Apache-2.0
@@ -26,8 +26,8 @@ Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  bash-completion
 BuildRequires:  fish
-BuildRequires:  golang(API) >= 1.24
 BuildRequires:  zsh
+BuildRequires:  golang(API) >= 1.27
 
 %description
 Holos is a configuration management tool for Kubernetes implementing the

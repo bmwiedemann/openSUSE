@@ -1,4 +1,245 @@
 -------------------------------------------------------------------
+Sun Dec 20 07:35:14 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.108.2:
+  This release changes the docs only. The holos binary is the same
+  as v0.108.1, and a platform that renders with v0.108.1 renders
+  the same with v0.108.2.
+  * build(deps): bump holos-run/.github/.github/workflows/dco.yml
+- Update to version 0.108.1:
+  This release fixes one error message. Nothing else changes, and a
+  platform that renders with v0.108.0 renders the same with
+  v0.108.1.
+  * A short error for a type meta that does not match the platform
+    A v1beta1 platform keys spec.components by component key. When
+    the CUE has that shape but platform/typemeta.yaml still says
+    v1alpha6, or the platform has no typemeta.yaml, holos read it
+    as a v1alpha6 or v1alpha5 platform.  The load then failed with
+    CUE's decode error, which printed the whole platform:
+
+    error at platform/v1alpha6/v1alpha6.go:28: holos.spec.components: cannot use value {"treasury:cilium":{...},...} (type struct) as list
+
+    For holos-run/distro that message was 97 KB, printed twice. The
+    load now fails in a few lines that name the type meta file and
+    say what to set, with the CUE positions of spec.components:
+    spec.components is a struct keyed by component key, the v1beta1
+    platform shape, but platform/typemeta.yaml says apiVersion
+    v1alpha6, whose platform lists its components: set apiVersion:
+    v1beta1 in it, which holos v0.107.0 or later renders (see the
+    v1beta1 upgrade guide)
+    Any struct fails that decode, so the check changes only the
+    message of a load that fails anyway. The v1alpha5 and v1alpha6
+    loaders are not changed. See
+  #526.
+  * Changelog
+    - 5f8d919 build(deps): bump the go_modules group across 1
+      directory with 8 updates
+    - 33f9451 build(deps): bump the npm_and_yarn group across 1
+      directory with 9 updates
+    - a51a767 platform: explain a map-shaped v1alpha5 or v1alpha6
+      platform
+- Update to version 0.108.0:
+  This release changes how v1beta1 tasks share a run. A task now
+  runs on its own inputs unless it sets dedupe: true. The release
+  breaks a v0.107.0 platform that sets allowDuplicates. Read
+  Upgrade from v0.107.0 before you upgrade.
+  https://github.com/holos-run/holos/blob/v0.108.0/doc/hugo/v1beta1/upgrade.md#upgrade-from-v01070
+  * Breaking changes
+    - allowDuplicates is removed. There is no alias. The schema is
+    - closed, so a platform that still sets it fails CUE validation
+      with
+    - allowDuplicates: field not allowed. Remove the field.
+    - Dedupe is opt-in. Every v1beta1 task has dedupe, false by
+      default.
+    - Set dedupe: true on each task that should share its run, such
+      as a
+    - Helm render that many components run with the same values.
+      The author
+    - #Helm wrapper has a Dedupe field for its helm task. A render
+    - without dedupe: true writes the same bytes, but counts more
+      runs.
+  * The chart pull is a task
+    - Holos pulls and unpacks a chart that is not committed in
+    - vendor/<version>/<chart> in a pull task,
+    - holos.internal:pull-<chart>-<digest>. Set it from CUE with
+    - helm: pull: {dedupe, identity}.
+    - The author #Helm wrapper sets pull: dedupe: true by default,
+      so each
+    - chart is pulled and unpacked one time. This is recommended.
+    - With pull: dedupe: false, each Helm task pulls its own copy.
+  * A user identity
+    - Every task, and the pull, takes an identity string. With
+    - dedupe: true, tasks of the same kind with the same string
+      share one run,
+    - in place of the identity that holos calculates. The manifest
+      records the
+    - string.
+    - A Command task, or a Kustomize task that is not hermetic, can
+      share a
+    - run only with identity set. dedupe: true without an identity
+      on
+    - such a task fails the render and names the task.
+    - Without dedupe: true, identity has no effect.
+  * Fixes
+    - The pull tasks of instanced components that share a vendor
+      directory no
+    - longer race when they copy the chart.
+  * Changelog
+    - 8e11484 Honor an absolute write-to in render component for
+      v1beta1
+    - 03c5d85 Make task dedupe opt-in and add a user task identity
+    - e7dae63 go: track CUE master for two v0.18.0 evaluator fixes
+- Update to version 0.107.0:
+  This release adds the v1beta1 platform. A v1beta1 platform
+  renders in one process, as one graph of tasks. Read the upgrade
+  guide before you upgrade.
+  https://github.com/holos-run/holos/blob/v0.107.0/doc/hugo/v1beta1/upgrade.md
+  * v1beta1 platforms
+    - Upgrade. Copy the v1beta1 schemas into cue.mod, set
+      apiVersion: v1beta1, and import the v1beta1 author #Platform.
+      spec.components is a struct, keyed by a component key such as
+      <cluster>:<name>. Components can stay at v1alpha5 or
+      v1alpha6.
+    - TaskSets. A v1beta1 component exports a TaskSet, a graph of
+      tasks.
+    - Shared runs. Tasks with the same kind, options and input
+      bytes run one time. Set allowDuplicates: true for a chart
+      with random output.
+    - Manifest. The render writes holos.manifest.json and its
+      sidecar holos.manifest.json.sha256. Commit the two files. A
+      merge conflict on them needs one render for each side. See
+      the guide.
+    - Pruning. The render deletes the files that it wrote before
+      and no longer writes, also files edited by hand, with a
+      warning. The first render prunes nothing. Remove scripts such
+      as rm -rf deploy/.... New flag: --no-prune.
+    - Lock. A render locks the write-to directory. A second render
+      waits.  Argo CD. An Application whose path is the write-to
+      directory reads holos.manifest.json. Point each Application
+      at a component directory, or exclude the file.
+    - New errors. A platform with a CUE error, a list in
+      spec.components, a component whose type meta disagrees with
+      its typemeta.yaml, and an unknown field in a TaskSet now
+      fail.
+  * All platforms
+    - An unknown platform apiVersion now fails.
+    - The console log format starts each warning with warning: .
+    - v1alpha5 and v1alpha6 platforms otherwise render as before.
+      They write no manifest and prune nothing.
+  * Changelog
+    - cd504cf Add distro and unmanaged to the cspell words
+    - 4357fce Check a v1beta1 component's exported type meta
+    - 24bb96c Design task identity, the render manifest and pruning
+      for v1beta1
+    - 9cb0284 Explain a list-shaped v1beta1 platform
+    - e1c6770 Give v1beta1 its own case at every version switch
+    - 3b4db7f Key v1beta1 platform components by component key
+    - 0994f5d Let legacy components share an artifact directory
+    - 858f791 Lock the write-to directory during a v1beta1 render
+    - a886124 Make v1beta1 render messages clearer and add
+      --no-prune
+    - 2053da3 Make v1beta1 the development target in CLAUDE.md
+    - b8ace03 Prune stale files after a v1beta1 render
+    - ef613dd Render a v1beta1 platform as one platform-wide task
+      graph
+    - 49ea0d7 Share identical tasks across a v1beta1 platform
+      render
+    - 4933b55 Write a manifest of the files a v1beta1 render
+      manages
+    - 55752fa Write the v1beta1 upgrade guide and v0.107.0 release
+      notes
+    - d072f02 api: add author v1beta1 schema package
+    - 55baf04 api: add core v1beta1 TaskSet schema package
+    - 0c12e41 api: address code review round 1 finding
+    - 48e0877 api: address code review round 1 findings
+    - abc4d98 api: address code review round 1 findings
+    - d113247 api: address code review round 1 findings
+    - cdf5861 api: address code review round 2 style finding
+    - 169dd9c api: address code review round 3 finding, scope out
+      Repository sync
+    - 8472a68 api: fix doc comment typos in v1beta1 and v1alpha6
+    - 10fa5a7 api: require v1alpha6 chart repository url unless the
+      chart is oci
+    - f6d4197 build(deps): bump azure/setup-helm from 4 to 5
+    - 3095095 build(deps): bump body-parser and express in
+      /doc/website
+    - 3116e39 build(deps): bump github.com/moby/spdystream from
+      0.5.0 to 0.5.1
+    - 30f85dd build(deps): bump ko-build/setup-ko from 0.7 to 0.10
+    - 1359669 build(deps): bump the go_modules group across 1
+      directory with 4 updates
+    - 4bccc51 build(deps): bump the npm_and_yarn group across 1
+      directory with 30 updates
+    - 4183b09 cli: show buildplans emits BuildPlan and TaskSet for
+      mixed platform
+    - 949bd5e cmd: add v1beta1 txtar test suite
+    - 04e7677 component: add v1beta1 TaskSet execution engine
+    - 17f9575 component: add v1beta1 fixture-driven engine tests
+    - c4d8a8d component: address code review round 1 findings
+    - 077dfb6 component: address code review round 1 findings
+    - 4e52efb component: address code review round 2 findings
+    - 5cc5168 component: address code review round 2 style findings
+    - ce516b4 component: address code review round 3 findings
+    - 71c4a8c component: dispatch v1beta1 across render, platform,
+      show, and compile
+    - 9156b6c contributing: replace the CLA with a DCO sign-off
+      check
+    - 22337b9 doc: add contributor license agreement and
+      contributing guide
+    - 25bda6e doc: add v1beta1 design doc skeleton, design inputs,
+      and layer model
+    - 5d231ff doc: address code review round 1 findings
+    - bd85713 doc: address code review round 1 findings
+    - 3425e6b doc: address code review round 1 findings
+    - c0e1a3f doc: address code review round 1 findings
+    - f084d63 doc: address code review round 1 findings
+    - bce800e doc: address code review round 1 findings
+    - 50ec0cd doc: address code review round 2 findings
+    - 4e58ab1 doc: address code review round 2 findings
+    - 02e759b doc: address code review round 2 findings
+    - f54b766 doc: address code review round 2 findings
+    - f535d89 doc: address code review round 3 finding
+    - 3028b1c doc: address code review round 3 style finding
+    - 6afb5eb doc: regenerate api reference and update blog author
+      titles
+    - 11ba99f doc: show holos 0.107.0 in the tutorials
+    - 15c0a9b doc: v1beta1 design review — consistency fixes and AC
+      matrix
+    - 90498ba doc: v1beta1 modules chapter — CUE packaging, OCI
+      distribution, rdeps
+    - 3629629 doc: v1beta1 rendering chapter — compiler pool and
+      platform DAG
+    - 3a4c102 doc: v1beta1 resources chapter — rendered-resource
+      round-trip
+    - c6624cc doc: v1beta1 schema chapter — TaskSet, Task, and
+      first-class Command
+    - 2fad22a doc: v1beta1 use-case chapter — canonical management
+      cluster
+    - 212fb7b generate: add v1beta1 platform templates and typemeta
+      scaffolding
+    - f2e9d60 generate: address code review round 1 findings
+    - b2ff8f9 generate: address code review round 2 findings
+    - efa662c generate: address code review round 2 findings
+    - 9a492ec generate: address code review round 4 findings
+    - f0ea314 generate: enforce Command stdin names a declared
+      input
+    - d6a4f73 go: update to go 1.27, cue v0.18.0, and golangci-lint
+      v2.15.0
+    - 2fac888 platforms: remove obsolete GODEBUG=gotypesalias=0
+      from go:generate
+    - 0d9858d skip nix with guard and friendly error
+    - b1e7b37 testutil: add v1beta1 component fixtures with golden
+      files
+    - 538400f tools: add kubectl v0.34.3 as versioned tool
+      dependency
+    - 8e4b7d9 tools: add testscript to make tools
+    - 21b4ba6 version: bump to 0.107.0 for the v1beta1 platform
+      graph
+    - 945e819 website: move .nvmrc to repository root
+    - 53096cb website: remove the holos.run/distro go-import page
+    - f489025 website: serve go-import tag for holos.run/distro
+
+-------------------------------------------------------------------
 Mon Feb 16 07:23:05 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.106.0:
