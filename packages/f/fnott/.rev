@@ -173,4 +173,28 @@
 </comment>
     <requestid>1294190</requestid>
   </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>84265e4f6457a28def8f3b27b9954121</srcmd5>
+    <version>1.9.0</version>
+    <time>1797797187</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.9.0:
+  * Added
+    - status command to fnottctl. Prints paused on stdout if fnott has been paused with fnottctl pause, or unpaused if fnott has not been paused.
+    - Support for font fallback lists.
+    - Nanosvg updated to 239e102ec2c691f2902e20ace2ed36ee4a35cfe6
+    - Configuration options progress-background and progress-border, to enable/disable the border of the progress bar, and progress-padding, defining the padding between the progress indicator and the notification text.
+    - include global option in section default
+  * Changed
+    - The regex fnott uses to translate HTML entities has been converted to an &quot;POSIX Extended Regular Expression&quot;. This fixes an issue on FreeBSD, where HTML entities were not handled correctly.
+    - If fnott is forced to truncate a notification, the displayed text now ends with an ….
+    - top-center and bottom-center to the anchor option.
+  * Deprecated
+    - progress-bar-color -&gt; progress-color
+    - progress-bar-height -&gt; progress-height
+  * Fixed
+    - Crash when provided icon is either invalid, or in an unsupported format.
+    - SHM cache growing indefinitely</comment>
+    <requestid>1407454</requestid>
+  </revision>
 </revisionlist>

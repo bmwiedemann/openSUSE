@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sun Dec 20 07:26:37 UTC 2026 - Soc Virnyl Estela <uncomfyhalomacro@opensuse.org>
+
+- Update to version 1.9.0:
+  * Added
+    - status command to fnottctl. Prints paused on stdout if fnott has been paused with fnottctl pause, or unpaused if fnott has not been paused.
+    - Support for font fallback lists.
+    - Nanosvg updated to 239e102ec2c691f2902e20ace2ed36ee4a35cfe6
+    - Configuration options progress-background and progress-border, to enable/disable the border of the progress bar, and progress-padding, defining the padding between the progress indicator and the notification text.
+    - include global option in section default
+  * Changed
+    - The regex fnott uses to translate HTML entities has been converted to an "POSIX Extended Regular Expression". This fixes an issue on FreeBSD, where HTML entities were not handled correctly.
+    - If fnott is forced to truncate a notification, the displayed text now ends with an ….
+    - top-center and bottom-center to the anchor option.
+  * Deprecated
+    - progress-bar-color -> progress-color
+    - progress-bar-height -> progress-height
+  * Fixed
+    - Crash when provided icon is either invalid, or in an unsupported format.
+    - SHM cache growing indefinitely
+
+-------------------------------------------------------------------
 Thu Jul 17 14:21:55 UTC 2025 - Soc Virnyl Estela <uncomfyhalomacro@opensuse.org>
 
 - Update to version 1.8.0:
