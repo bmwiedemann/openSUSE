@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sun Dec 20 05:55:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.9.1:
+  * Labs (off by default): Read text from screen
+    captures the focused window on Linux (X11,
+    Sway, KDE) for local OCR dictation context;
+    OCR models download on first use. The new
+    settings window lists keyboard shortcuts.
+  * Meetings: Slack huddle detection waits ~20 s;
+    Blood Slack huddles recognised; remote lines
+    with several quick speaker turns split in the
+    speaker diarization lab.
+  * Fixes: Annotate accepts tiny screenshots and
+    text selections, snaps recording bounds; the
+    rest is macOS/Windows only.
+- Re-vendor for 3.9.1 (jpeg-encoder added for
+  bounded JPEG window captures; licence set
+  unchanged).
+- Declare KDE ScreenShot2 in the desktop entry
+  for KDE window capture.
+
+-------------------------------------------------------------------
 Fri Dec 18 06:32:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.9.0:

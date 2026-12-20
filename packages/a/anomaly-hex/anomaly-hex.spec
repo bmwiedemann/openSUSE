@@ -17,26 +17,30 @@
 
 
 Name:           anomaly-hex
-Version:        3.9.0
+Version:        3.9.1
 Release:        0
 Summary:        Local voice dictation
 # Legal-Review-Notice: upstream is MIT; the binary statically links the
-# vendored Rust dependencies, re-derived on the 3.9.0 vendor.
+# vendored Rust dependencies, re-derived on the 3.9.1 vendor.
 # - MPL-2.0: symphonia 0.5.5 and its codec/format/metadata siblings
 #   (via rodio), opuscule 0.2.2, option-ext 0.2.0 (via dirs).
 # - CDLA-Permissive-2.0: webpki-root-certs 1.0.10, Mozilla root data
 #   embedded through ureq's TLS stack; no GPL/LGPL/AGPL in the graph.
+# - jpeg-encoder 0.6.1 ((MIT OR Apache-2.0) AND IJG) is the only new
+#   crate; permissive, so the copyleft set above is unchanged.
 # - MPL-2.0 section 3.2 is satisfied: vendor.tar.zst ships in the src.rpm.
-# - Speech models download on first run; none ship in this package.
+# - Speech and OCR models download on first run; none ship here.
 License:        MIT AND MPL-2.0 AND CDLA-Permissive-2.0
 URL:            https://github.com/anomalyco/hex
 Source0:        https://github.com/anomalyco/hex/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
-# wasi-cli@0.2.0.wasm (wit-bindgen) and wasi-libc/lib/libc.a (rquickjs-sys)
-# are removed from the vendor tree, both unread by the Linux build;
-# re-remove after every re-vendor.
 Source2:        %{name}.desktop
 Source3:        %{name}.service
+# Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/wasi-cli@0.2.0.wasm -- other-platform: WASI wasm module for wasm32 targets, never read or linked by the Linux build
+# Source-Binary-Exception: vendor.tar.zst:vendor/rquickjs-sys-*/vendor/wasi-libc/lib/libc.a -- other-platform: WASI libc static archive for wasm32 targets, never read or linked by the Linux build
+# Source-Binary-Exception: anomaly-hex-*.tar.gz:hex-*/site/public/annotate/*.wasm -- other-platform: website WebAssembly assets for the web demo, never read, linked or installed by the Linux RPM build
+# Source-Binary-Exception: vendor.tar.zst:vendor/libwebp-sys-0.9.6/vendor/gradle/wrapper/gradle-wrapper.jar -- other-platform: upstream Android Gradle wrapper jar, the Linux build never runs gradle or enters vendor/gradle
+# Source-Binary-Exception: vendor.tar.zst:vendor/libwebp-sys-0.9.6/vendor/swig/libwebp.jar -- other-platform: upstream SWIG Java bindings jar, the Linux build never runs Java or installs anything from vendor/swig
 # Source-Binary-Exception: vendor.tar.zst:vendor/winapi-*/lib/* -- other-platform: Windows import libraries, never linked on a Linux target
 # Source-Binary-Exception: vendor.tar.zst:vendor/windows_*/lib/* -- other-platform: Windows import libraries, never linked on a Linux target
 # Source-Binary-Exception: vendor.tar.zst:vendor/psm-*/src/arch/wasm32.o -- other-platform: wasm32 relocatable object psm uses only on wasm32 targets

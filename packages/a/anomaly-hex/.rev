@@ -57,4 +57,15 @@
 - Re-vendors (Rune/transcribe.cpp pins bumped); licence set unchanged</comment>
     <requestid>1407010</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>2f369fe73491c927ccce89f02ce721f9</srcmd5>
+    <version>3.9.1</version>
+    <time>1797797225</time>
+    <user>dimstar_suse</user>
+    <comment>Update anomaly-hex to 3.9.1: Labs local-OCR capture, meetings fixes, Annotate fix
+- Labs local-OCR focused-window capture on Linux (off by default)
+- Meetings Slack timing/diarization fixes; Annotate tiny-selection fix
+- Re-vendor (jpeg-encoder added); KDE ScreenShot2 desktop declaration</comment>
+    <requestid>1407484</requestid>
+  </revision>
 </revisionlist>
