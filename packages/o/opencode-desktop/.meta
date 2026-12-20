@@ -1,0 +1,22 @@
+<package name="opencode-desktop" project="openSUSE:Factory">
+  <title>Native desktop client for the OpenCode AI coding agent</title>
+  <description>opencode-desktop is the native Rust desktop client for OpenCode,
+the AI coding agent (the `opencode` package). It is a workspace
+client: it connects to an opencode server — one it spawns itself
+from the system `opencode` binary, one already running, or a
+remote one — and provides the graphical session, terminal,
+editor and review surfaces on top of it.
+
+This build does not download anything:
+
+* the embedded browser's engine (a CEF sidecar upstream fetches
+  at first use) is not configured in this build, so the browser
+  pane reports itself unavailable instead of downloading;
+* the Office preview engine is not compiled in, so Word, Excel
+  and PowerPoint files open as plain (binary) text;
+* the in-app updater is disabled: the app is updated with the
+  rest of the system through the package manager.
+
+Set OPENCODE_ENABLE_AUTOUPDATE=1 to re-enable the updater.</description>
+  <url>https://opencode.ai</url>
+</package>

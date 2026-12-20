@@ -1,0 +1,23 @@
+-------------------------------------------------------------------
+Fri Dec 18 00:21:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- New package opencode-desktop 2.6.0 (native Rune desktop client
+  for opencode, from anomalyco/opencode tag v2.6.0,
+  packages/desktop):
+  * Source0: packages/desktop subtree repacked (workspace
+    at the top); Source1: cargo_vendor service closure
+    (Linux-filtered), prebuilt wasm modules stripped/emptied
+  * libghostty-vt is built from source with zig 0.17 and
+    pre-fetched zig packages (Source3; Source2 is Ghostty,
+    caches cleaned from the tree), handed to cargo via
+    GHOSTTY_VT_LIB; the cargo build runs fully offline
+  * built with release-thin profile (thin LTO, 4 codegen
+    units) and debuginfo line tables; fat-LTO release OOMs
+    OBS aarch64 workers
+  * browser/Office engines not configured/compiled in;
+    math renders as source text (wasm guest emptied), so
+    nothing downloads at run time; Patch0 (opencode-desktop-
+    package-managed-no-updater.patch, anomalyco/opencode#72188,
+    issue #72202) disables the self-updater for
+    package-managed builds (OPENCODE_ENABLE_AUTOUPDATE=1
+    re-enables it)

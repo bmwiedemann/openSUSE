@@ -1,0 +1,21 @@
+<services>
+  <!-- Locked cargo closure for Source1 (vendor-cratesio.tar.zst).
+       Regenerate by running this service manually on Source0
+       after a version bump, strip the rune-highlights wasm
+       module (README.SUSE-maint "Sources"), then commit the
+       tarball. tag=cratesio: upstream ships vendor/ with the
+       patched libmimalloc-sys ([patch.crates-io] path copy), so
+       the registry closure goes to vendor-cratesio/ to keep
+       both trees. filter=true drops the crates no Linux target
+       uses; it does not verify the lockfile, so verify the
+       crate set against Cargo.lock on every regeneration
+       (2026-12-17: identical to the unfiltered locked closure,
+       382 crates, same versions). -->
+  <service name="cargo_vendor" mode="manual">
+    <param name="update">false</param>
+    <param name="srctar">opencode-desktop-2.6.0.tar.zst</param>
+    <param name="compression">zst</param>
+    <param name="tag">cratesio</param>
+    <param name="filter">true</param>
+  </service>
+</services>
