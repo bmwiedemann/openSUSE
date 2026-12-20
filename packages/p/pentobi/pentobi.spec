@@ -17,7 +17,7 @@
 
 
 Name:           pentobi
-Version:        31.1
+Version:        32.0
 Release:        0
 Summary:        Program to play the board game Blokus
 License:        GPL-3.0-only

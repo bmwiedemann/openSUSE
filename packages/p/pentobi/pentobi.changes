@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sun Dec 20 13:27:32 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 32.0
+  * Removed bonus points rule, as it is now optional under Mattel's
+    official rules and adds little to gameplay..
+  * New compile option PENTOBI_USE_QAPPLICATION for native file
+    dialogs if KDE theme plugin is used (adds dependency on
+    QWidgets).
+  * Fixed localization rebuilds of manual when translations change.
+  * Removed documentation for no longer supported GTP command
+    get_place.
+  * Removed obsolete data from previously supported twogtp option
+     --fastopen from result files.
+
+-------------------------------------------------------------------
 Mon Nov 30 10:24:52 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 31.1
