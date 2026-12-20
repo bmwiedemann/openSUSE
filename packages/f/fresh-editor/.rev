@@ -191,4 +191,12 @@
     <comment>Update fresh-editor to 0.5.11: Alt+Click multi-cursor, Workboard, conflict highlighting, vendored serde_json bump.</comment>
     <requestid>1404623</requestid>
   </revision>
+  <revision rev="25" vrev="1">
+    <srcmd5>ccf7ea3ad8aaff5b791a6f643c4123f3</srcmd5>
+    <version>0.5.13</version>
+    <time>1797797216</time>
+    <user>dimstar_suse</user>
+    <comment>Update fresh-editor to 0.5.13</comment>
+    <requestid>1407478</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sun Dec 20 09:03:26 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 0.5.13 (0.5.12 was tagged upstream without
+  release notes of its own; its changes are covered here):
+  * Right-to-left text: mixed-direction lines reordered, Arabic
+    letters joined, mirrored UI, new Hebrew and Arabic
+    translations.
+  * Markdown and Typst compose mode draws code blocks as pictures
+    through built-in TeX, TikZ and Typst renderers; pictures can be
+    switched off by a setting or per document, and code-block tools
+    only run in a trusted folder.
+  * Export a document, source file or terminal scrollback to HTML
+    or PDF (experimental), with a live preview.
+  * Lean 4 support: syntax highlighting, the lake language server
+    and proof checks for Lean code blocks.
+  * Full-sync and universal LSP servers stay in step with edits;
+    semantic colours no longer flash back to grammar colours while
+    typing.
+  * Emoji with a variation selector lay out correctly, a file being
+    written opens editable, and --locale is remembered.
+  * Package manager: a failed install restores the previous
+    version; a same-named package from another source is refused.
+
+-------------------------------------------------------------------
 Thu Dec 10 09:45:56 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 0.5.11:
