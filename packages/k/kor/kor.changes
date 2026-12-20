@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sun Dec 20 07:34:32 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.8.0:
+  * Breaking Changes
+    - Removed the finalizer command in #687
+      The standalone finalizer subcommand has been removed.
+      Finalizer cleanup for stuck resources is now handled
+      automatically during regular deletion (#686).
+      Action required: Remove any calls to the finalizer command
+      from your scripts, CI/CD pipelines, or automation.
+  * What's Changed
+    - feat: Delete integration tests in #447
+    - fix: delete each resource once in multi and use the listed
+      API versions in #683
+    - fix(context): propagate cancellation to Kubernetes API calls
+      in #685
+    - feat: clear finalizers of stuck resources in the regular
+      delete in #686
+    - feat!: remove the finalizer command in #687
+
+-------------------------------------------------------------------
 Sat Dec 19 18:22:42 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.7.3:
