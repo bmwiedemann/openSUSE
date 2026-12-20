@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 19 18:59:56 UTC 2026 - Holden Fried <holden@opensuse.org>
+
+- Update to v0.85.2:
+
+  - [misc] Refresh UBI base images to ubi9-minimal 9.9 (#9002)
+    (#9007)
+  - [client] Add NB_DNS_KEEP_UPSTREAM_ORDER to keep the DNS
+    upstream order (#8985) (#8993)
+
+
+-------------------------------------------------------------------
 Sat Dec 12 00:41:28 UTC 2026 - Holden Fried <holden@opensuse.org>
 
 - Update to v0.85.1:
