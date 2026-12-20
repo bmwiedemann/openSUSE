@@ -19,6 +19,13 @@
 
     The codex-rs/vendor removal drops the bundled bubblewrap 0.11.2 C sources,
     which %prep removes as well - codex uses the system bubblewrap instead.
+
+    The committed vendor.tar.zst additionally has the rama-net fingerprint
+    members (vendor/rama-net-0.3.0-alpha.4/src/fingerprint/**) removed, with
+    their keys dropped from that crate's .cargo-checksum.json, for
+    boo#1296803: legal scanning reads the submitted tarball, so the deletion
+    in %prep alone is not enough. Redo the strip after every re-vendor;
+    %prep still drops the module declaration fail-closed.
   -->
   <!--
     update=false is deliberate, not an oversight.  source_validator suggests

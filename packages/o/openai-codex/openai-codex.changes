@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 16:34:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Remove the unused rama-net fingerprint module, which
+  carries non-free FoxIO-1.1 and GPL version 3 code
+  (boo#1296803)
+
+-------------------------------------------------------------------
 Fri Dec 18 06:22:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.179.0:

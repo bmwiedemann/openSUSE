@@ -201,6 +201,8 @@ Summary:        OpenAI Codex coding agent for the terminal
 # - rmcp 3.12.1 -> 3.14.0 (git source) is Apache-2.0 either way.
 # - gix-pack stays 0.77.0 (boo#1285151 stays fixed) and zip stays
 #   9.9.0 (boo#1287915 stays fixed).
+# - rama-net fingerprint (FoxIO-1.1/GPL-3.0-only) is not shipped:
+#   removed from vendor.tar.zst, declaration dropped in %%prep (boo#1296803).
 License:        Apache-2.0 AND MIT AND Unicode-3.0 AND MPL-2.0 AND ISC AND BSD-3-Clause AND Zlib AND BSD-2-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND bzip2-1.0.6 AND 0BSD
 URL:            https://github.com/openai/codex
 Source0:        https://github.com/openai/codex/archive/refs/tags/rust-v%{version}.tar.gz#/codex-rust-v%{version}.tar.gz
@@ -315,6 +317,13 @@ tar -xf %{SOURCE1} -C codex-rs
 # Removed from the workspace by Patch0 because they pull in the v8 crate,
 # whose build script downloads a prebuilt library from the network.
 rm -rf codex-rs/v8-poc codex-rs/code-mode-runtime codex-rs/code-mode-host
+# Drop the unused rama-net fingerprint module (FoxIO-1.1 ja4/http.rs and
+# GPL-3.0-only peet/tls.rs; nothing uses rama_net::fingerprint) - boo#1296803.
+grep -q '^pub mod fingerprint;$' codex-rs/vendor/rama-net-0.3.0-alpha.4/src/lib.rs || { echo "rama-net fingerprint declaration not found" >&2; exit 1; }
+sed -i '/^#\[cfg(any(feature = "tls", feature = "http"))\]$/,+2d' codex-rs/vendor/rama-net-0.3.0-alpha.4/src/lib.rs
+rm -rf codex-rs/vendor/rama-net-0.3.0-alpha.4/src/fingerprint
+perl -i -pe 's/"files":\{[^}]*\}/"files":{}/' codex-rs/vendor/rama-net-0.3.0-alpha.4/.cargo-checksum.json
+grep -q '"files":{}' codex-rs/vendor/rama-net-0.3.0-alpha.4/.cargo-checksum.json || { echo "could not clear rama-net checksums" >&2; exit 1; }
 
 %build
 # %%cargo_build otherwise fans out one job per CPU, which OOM-kills the build
