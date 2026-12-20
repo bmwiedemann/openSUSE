@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sun Dec 20 05:49:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.0:
+  * Add guarded bug moves: a new move capability, an
+    allow_moves opt-in, and the grant required on both
+    the bug and its destination (fourteen capabilities)
+  * Retry transient upstream GET failures (HTTP 429,
+    timeouts, connect errors) with jittered backoff, so
+    throttling no longer renders accessible bugs as
+    restricted; writes are never retried
+  * Keep available bug bodies in batch reads when one
+    body fetch fails after classification, and name a
+    rejected create input when no rule could hide it
+  * Avoid allocating strings for local bug-link checks
+- Vendored serde_json 1.0.157 for RUSTSEC-2026-0649 and
+  RUSTSEC-2026-0650, with rmcp 3.13.0 (code adapted to
+  rmcp 3.12.1's pre-init notification tolerance), jiff
+  1.1.1, http 1.6.0 and serde 1.0.230 off the yanked
+  1.0.229, in a refreshed Cargo.lock.
+- Re-vendor with upstream's Cargo.lock (update=false); the
+  prebuilt Windows objects in ring and aws-lc-sys stay
+  declared other-platform.
+
+-------------------------------------------------------------------
 Sat Dec  5 15:17:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.8.1:

@@ -17,7 +17,7 @@
 
 
 Name:           bugwarden
-Version:        0.8.1
+Version:        0.9.0
 Release:        0
 Summary:        MCP server for Bugzilla with operator-controlled security guards
 # Apache-2.0 plus the vendored crates statically linked into the binary
@@ -37,7 +37,7 @@ ExclusiveArch:  %{rust_tier1_arches}
 %description
 bugwarden exposes Bugzilla to MCP (Model Context Protocol) clients through a
 guard policy that the client can neither read nor change. The policy is a TOML
-file read once at startup and decides, per bug, which of thirteen capabilities
+file read once at startup and decides, per bug, which of fourteen capabilities
 a client is granted, so an operator can expose a Bugzilla instance to an LLM
 client while keeping undisclosed security bugs, private comments and write
 access out of reach.
