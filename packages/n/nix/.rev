@@ -296,4 +296,41 @@ support for software auditability among other things</comment>
     <comment>1</comment>
     <requestid>1396485</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>d0fe6a2f184463e9e9afe825b7b9dbc1</srcmd5>
+    <version>2.36.1</version>
+    <time>1797797148</time>
+    <user>dimstar_suse</user>
+    <comment>- nix-tests: stop the runner on HUP, INT and TERM instead of
+  removing its temporary directory and carrying on.
+
+- Add the nix-tests subpackage with the upstream functional test
+  suite. Run /usr/libexec/nix-tests/run to test the installed nix.
+
+- Drop the boost 1.75 workaround for Leap 15 and SLE 15, upstream
+  requires boost 1.87 or newer.
+
+- Update to version 2.36.1:
+  * nix-daemon --stdio and nix-store --serve no longer leak
+    connection file descriptors into child processes such as
+    pre-build-hook and diff-hook.
+  * Interrupting a tarball download now ends cleanly instead of
+    failing with &quot;cannot get archive member name&quot;.
+  * Adapt the download client to the paused transfer behaviour of
+    newer libcurl, avoiding stalled transfers.
+
+- Update to version 2.36.0:
+  * nix-daemon now spawns each worker by executing itself in
+    --stdio mode instead of forking. The worker command line is
+    now nix-daemon.worker-&lt;peer pid&gt;, and changes to nix.conf
+    apply to new workers without restarting the daemon.
+  * The --force-untrusted, --force-trusted, --default-trust and
+    --process-ops daemon flags are no longer experimental.
+  * With use-cgroups the daemon enables the cpu, memory, io and
+    pids controllers for build cgroups, which are now named
+    nix-build@&lt;drv-hash&gt;-&lt;uid or pid&gt;.
+  * nix run, nix search and nix bundle call functions given with
+    --file or --expr, like nix build already does.</comment>
+    <requestid>1407404</requestid>
+  </revision>
 </revisionlist>

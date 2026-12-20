@@ -1,4 +1,66 @@
 -------------------------------------------------------------------
+Mon Dec 14 23:04:19 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- nix-tests: stop the runner on HUP, INT and TERM instead of
+  removing its temporary directory and carrying on.
+
+-------------------------------------------------------------------
+Mon Dec 14 22:18:52 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the nix-tests subpackage with the upstream functional test
+  suite. Run /usr/libexec/nix-tests/run to test the installed nix.
+
+-------------------------------------------------------------------
+Mon Dec 14 21:30:06 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Drop the boost 1.75 workaround for Leap 15 and SLE 15, upstream
+  requires boost 1.87 or newer.
+
+-------------------------------------------------------------------
+Sun Dec 13 21:56:13 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 2.36.1:
+  * nix-daemon --stdio and nix-store --serve no longer leak
+    connection file descriptors into child processes such as
+    pre-build-hook and diff-hook.
+  * Interrupting a tarball download now ends cleanly instead of
+    failing with "cannot get archive member name".
+  * Adapt the download client to the paused transfer behaviour of
+    newer libcurl, avoiding stalled transfers.
+
+-------------------------------------------------------------------
+Fri Nov 20 00:38:58 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 2.36.0:
+  * nix-daemon now spawns each worker by executing itself in
+    --stdio mode instead of forking. The worker command line is
+    now nix-daemon.worker-<peer pid>, and changes to nix.conf
+    apply to new workers without restarting the daemon.
+  * The --force-untrusted, --force-trusted, --default-trust and
+    --process-ops daemon flags are no longer experimental.
+  * With use-cgroups the daemon enables the cpu, memory, io and
+    pids controllers for build cgroups, which are now named
+    nix-build@<drv-hash>-<uid or pid>.
+  * nix run, nix search and nix bundle call functions given with
+    --file or --expr, like nix build already does.
+  * Add the nix version command and an optimize alias for optimise.
+  * Remove the impersonate-linux-26 setting.
+  * nix develop no longer disables ASLR.
+  * post-build-hook no longer runs with a writable Nix store.
+  * builtins.pathExists no longer hides access errors raised while
+    evaluating its argument.
+  * nix eval --write-to and the derivation parser are stricter.
+  * Deprecate the host:port form of the S3 endpoint parameter, use
+    a full URL instead.
+  * Fix several crashes and infinite loops with truncated Brotli
+    NARs, compressed stream write errors, and non-canonical
+    home-path literals.
+  * Harden logging, derivation, NAR and git tree parsing against
+    crafted inputs, and reject NUL bytes in builder and args.
+  * Full release notes at
+    /usr/share/doc/packages/nix/rl-2.36.md
+
+-------------------------------------------------------------------
 Tue Nov 10 09:12:58 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 2.35.6:

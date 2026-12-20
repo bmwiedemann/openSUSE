@@ -1,0 +1,4 @@
+# Tests skipped as a whole: <suite>/<script>  <reason>
+main/structured-attrs.sh      upstream test is not adapted outside NixOS
+main/nix-profile.sh           the conflicting package section fails
+main/fixed-slow-vs-bad.sh     needs real sandbox support

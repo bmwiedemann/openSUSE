@@ -18,15 +18,10 @@
 
 
 %global services nix-daemon.socket nix-daemon.service
-
-%if 0%{?suse_version} == 1500
-%global force_boost_version 1_75_0
-%endif
-
+%global testsdir %{_libexecdir}/nix-tests
 %bcond_with docs
-
 Name:           nix
-Version:        2.35.6
+Version:        2.36.1
 Release:        0
 Summary:        The purely functional package manager
 License:        LGPL-2.1-only
@@ -35,10 +30,14 @@ Source:         https://github.com/NixOS/nix/archive/refs/tags/%{version}/%{name
 Source1:        nix.conf
 Source2:        sysusers.conf
 Source3:        README.SUSE
+Source4:        nix-tests.run
+Source5:        nix-tests.skip
+Source6:        nix.rpmlintrc
 Source9:        series
 Patch2:         0002-restrict-nix-daemon-socket.patch
 BuildRequires:  bison
 BuildRequires:  boost-devel
+# Needed by -Dembedded-sandbox-shell
 BuildRequires:  busybox-static
 BuildRequires:  cmake
 BuildRequires:  curl
@@ -47,11 +46,11 @@ BuildRequires:  fdupes
 BuildRequires:  flex
 BuildRequires:  gcc-c++
 BuildRequires:  jq
-BuildRequires:  libboost_container%{?force_boost_version}-devel
-BuildRequires:  libboost_context%{?force_boost_version}-devel
-BuildRequires:  libboost_coroutine%{?force_boost_version}-devel
-BuildRequires:  libboost_iostreams%{?force_boost_version}-devel
-BuildRequires:  libboost_url%{?force_boost_version}-devel
+BuildRequires:  libboost_container-devel
+BuildRequires:  libboost_context-devel
+BuildRequires:  libboost_coroutine-devel
+BuildRequires:  libboost_iostreams-devel
+BuildRequires:  libboost_url-devel
 BuildRequires:  libtool
 BuildRequires:  lowdown
 BuildRequires:  lsof
@@ -74,12 +73,12 @@ BuildRequires:  pkgconfig(libgit2) >= 1.9.0
 BuildRequires:  pkgconfig(libseccomp) >= 2.5.5
 BuildRequires:  pkgconfig(libsodium)
 BuildRequires:  pkgconfig(lowdown)
+BuildRequires:  pkgconfig(mimalloc)
 BuildRequires:  pkgconfig(nlohmann_json)
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  pkgconfig(systemd)
-BuildRequires:  pkgconfig(mimalloc)
-# Needed by -Dembedded-sandbox-shell
+# Runtime. busybox-static is the embedded sandbox shell.
 Requires:       busybox-static
 Requires:       jq
 %{?systemd_ordering}
@@ -144,6 +143,31 @@ BuildArch:      noarch
 %description fish-completion
 Fish command-line completion for the Nix package manager.
 
+%package tests
+Summary:        Upstream functional testsuite for %{name}
+Requires:       %{name} = %{version}-%{release}
+Requires:       bash
+Requires:       bzip2
+Requires:       coreutils
+Requires:       diffutils
+Requires:       findutils
+Requires:       gawk
+Requires:       git-core
+Requires:       grep
+Requires:       gzip
+Requires:       jq
+Requires:       mercurial
+Requires:       sed
+Requires:       tar
+Requires:       util-linux
+Requires:       xz
+BuildArch:      noarch
+
+%description tests
+The upstream functional testsuite for Nix. It runs the shell based
+integration tests against the installed nix tools. Run
+%{_libexecdir}/nix-tests/run to execute the tests.
+
 %prep
 %autosetup -p1
 cp %{SOURCE3} .
@@ -151,16 +175,9 @@ cp %{SOURCE3} .
 %build
 echo %{version} > .version
 
-# Warning
-# It is best not to change the Nix store from its default, since
-# doing so makes it impossible to use pre-built binaries from the
-# standard Nixpkgs channels — that is, all packages will need to
-# be built from source.
-#
+# Keep the default Nix store (/nix/store). With another path the binaries
+# from the nixpkgs channels cannot be used and everything is built from source.
 # https://nix.dev/manual/nix/2.28/installation/building-source
-#
-# Nix keeps its store (the place where packages are stored) in
-# /nix/store by default. This can be changed using -Dstore-dir=path.
 
 %meson \
     --localstatedir=%{_sharedstatedir}/nix \
@@ -206,7 +223,97 @@ echo "%{_libdir}/nix/" > %{buildroot}/%{_sysconfdir}/ld.so.conf.d/nix.conf
 
 install -D -m 0644 %{SOURCE3} %{buildroot}%{_localstatedir}/adm/update-messages/%{name}-security
 
+# Deduplicate before adding the tests: their fixtures must stay separate files.
 %fdupes %{buildroot}
+
+#
+# nix-tests: the upstream functional testsuite
+#
+testsdir=%{buildroot}%{testsdir}
+functional="$testsdir/tests/functional"
+
+# Copy the tests
+install -d "$testsdir/tests" "$testsdir/scripts"
+cp -a tests/functional "$testsdir/tests/"
+install -m 0644 scripts/nix-profile.sh.in "$testsdir/scripts/"
+
+# Drop what cannot run from an installed package: the two tests that need
+# helper libraries we do not build, and the files only meson uses
+(
+    cd "$functional"
+    rm -rf plugins test-libstoreconsumer nix-meson-build-support .version
+    rm -f plugins.sh test-libstoreconsumer.sh meson.options common/subst-vars.sh.in
+    # the runner recreates this dangling symlink in its own copy
+    rm -f lang/symlink-resolution/broken
+    find . -name meson.build -delete
+)
+
+# Scripts with a shebang become executable, sourced helpers do not
+find "$functional" -type f -name '*.sh' | while IFS= read -r script; do
+    case "$(head -n 1 "$script")" in
+        '#!%{_bindir}/env bash')
+            sed -i '1s|^#!%{_bindir}/env bash$|#!/bin/bash|' "$script"
+            chmod 0755 "$script" ;;
+        '#!/bin/bash'|'#!/bin/sh'|'#!%{_bindir}/env sh')
+            chmod 0755 "$script" ;;
+        *)
+            chmod 0644 "$script" ;;
+    esac
+done
+chmod 0644 "$functional"/shell.shebang.*
+
+# Let the runner switch off the sandboxed build tests
+cat >> "$functional/common/vars.sh" <<'INNEREOF'
+
+# The distribution tools are not Nix store paths, so sandboxed builds
+# cannot find a shell. Allow the runner to disable those tests.
+if [[ -n "${NIX_TESTS_NO_SANDBOX:-}" ]]; then
+    unset _canUseSandbox
+fi
+INNEREOF
+
+# Install the runner and the skip list
+sed -e "s|@BINDIR@|%{_bindir}|g" %{SOURCE4} > "$testsdir/run"
+chmod 0755 "$testsdir/run"
+if grep -q '@BINDIR@' "$testsdir/run"; then
+    echo "unexpanded @BINDIR@ in $testsdir/run" >&2
+    exit 1
+fi
+install -m 0644 %{SOURCE5} "$testsdir/skip.list"
+
+# Write tests.list ("suite script" per line) from the upstream meson.build files
+tests_in() {
+    grep -oE "'[A-Za-z0-9._-]+\.sh'" "$1/meson.build" | tr -d "'"
+}
+manifest="$testsdir/tests.list"
+: > "$manifest"
+
+# the main suite
+for t in $(tests_in tests/functional | grep -vE '^(plugins|test-libstoreconsumer)\.sh$'); do
+    echo "main $t" >> "$manifest"
+done
+
+# one suite for each subdirectory
+for suite in $(grep -oE "subdir\('[^']+'\)" tests/functional/meson.build | sed -e "s/^subdir('//" -e "s/')$//"); do
+    case "$suite" in
+        common|plugins|test-libstoreconsumer) continue ;;
+    esac
+    [ -f "tests/functional/$suite/meson.build" ] || continue
+    for t in $(tests_in "tests/functional/$suite"); do
+        echo "$suite $t" >> "$manifest"
+    done
+done
+
+# Fail the build if a listed test is missing or the list is suspiciously short
+while read -r suite t; do
+    if [ "$suite" = main ]; then
+        script="$functional/$t"
+    else
+        script="$functional/$suite/$t"
+    fi
+    [ -f "$script" ] || { echo "missing test $suite/$t" >&2; exit 1; }
+done < "$manifest"
+[ "$(wc -l < "$manifest")" -gt 100 ] || { echo "too few tests in $manifest" >&2; exit 1; }
 
 %check
 %meson_test
@@ -229,7 +336,7 @@ install -D -m 0644 %{SOURCE3} %{buildroot}%{_localstatedir}/adm/update-messages/
 %files
 %license COPYING
 %{_localstatedir}/adm/update-messages/%{name}-security
-%doc doc/manual/source/release-notes/rl-2.35.md
+%doc doc/manual/source/release-notes/rl-2.36.md
 %doc CONTRIBUTING.md README.md README.SUSE
 # config files
 %config(noreplace) %{_sysconfdir}/nix/
@@ -289,5 +396,15 @@ install -D -m 0644 %{SOURCE3} %{buildroot}%{_localstatedir}/adm/update-messages/
 %dir %{_datadir}/fish/
 %dir %{_datadir}/fish/vendor_completions.d
 %{_datadir}/fish/vendor_completions.d/nix.fish
+
+%files tests
+%dir %{testsdir}
+%dir %{testsdir}/scripts
+%dir %{testsdir}/tests
+%{testsdir}/run
+%{testsdir}/skip.list
+%{testsdir}/tests.list
+%{testsdir}/scripts/nix-profile.sh.in
+%{testsdir}/tests/functional/
 
 %changelog
