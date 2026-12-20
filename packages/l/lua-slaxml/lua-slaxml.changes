@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:46:33 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Use %{lua_exec} instead of unversioned lua in %check so each
+  build flavour runs tests with its own interpreter.
+
+-------------------------------------------------------------------
 Fri Jan 23 21:40:16 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Enable lua55 build.

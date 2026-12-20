@@ -63,7 +63,7 @@ install -D -m 0644 -t %{buildroot}%{lua_noarchdir} slaxml.lua slaxdom.lua
 
 %check
 cd test
-lua test.lua
+%{lua_exec} test.lua
 
 %files
 %license LICENSE.txt

@@ -49,4 +49,12 @@
     <comment>- Enable lua55 build.</comment>
     <requestid>1336343</requestid>
   </revision>
+  <revision rev="6" vrev="3">
+    <srcmd5>fd9666da435b5820c710f4cd85b7e885</srcmd5>
+    <version>0.7+git20230101.756ffad</version>
+    <time>1797810972</time>
+    <user>dimstar_suse</user>
+    <comment>Use %{lua_exec} instead of unversioned lua in %check so each build flavour runs tests with its own interpreter.</comment>
+    <requestid>1407599</requestid>
+  </revision>
 </revisionlist>
