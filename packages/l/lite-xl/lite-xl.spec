@@ -1,7 +1,7 @@
 #
 # spec file for package lite-xl
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -24,13 +24,17 @@ Group:          Productivity/Text/Editors
 License:        MIT
 URL:            https://github.com/lite-xl/lite-xl
 #Source:         %%{name}-%%{version}.tar.gz
-Source:         https://github.com/%{name}/%{name}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source0:        https://github.com/%{name}/%{name}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source100:      README.md
+Patch0:         issue2209.diff
 BuildRequires:  cmake
 BuildRequires:  git-core
 BuildRequires:  meson
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(libpcre2-8)
-BuildRequires:  pkgconfig(lua) >= 5.4
+BuildRequires:  -lua53-devel
+BuildRequires:  lua54-devel
+BuildRequires:  -lua55-devel
 BuildRequires:  pkgconfig(sdl3)
 %if 0%{?sle_version} == 150500
 BuildRequires:  python311-base
@@ -50,7 +54,7 @@ lite is to be more user friendly, improve the quality of font rendering, and
 reduce CPU usage.
 
 %prep
-%autosetup
+%autosetup -p1
 
 %build
 %meson -Duse_system_lua=true
