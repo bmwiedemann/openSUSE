@@ -32,6 +32,7 @@ Source50:       tests-modules-load.lua
 Patch0:         luadbi-postgresql-headers.patch
 BuildRequires:  %{flavor}-devel
 BuildRequires:  libmysqld-devel
+BuildRequires:  lua-macros
 BuildRequires:  postgresql-devel
 BuildRequires:  postgresql-server-devel
 BuildRequires:  sqlite3-devel
@@ -72,7 +73,7 @@ make install_lua install_mysql install_psql install_sqlite3 \
 
 %check
 # run tests
-lua %{SOURCE50} %{buildroot}
+%{lua_exec} %{SOURCE50} %{buildroot}
 
 %files
 %license COPYING

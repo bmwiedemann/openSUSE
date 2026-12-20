@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:46:29 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Use %{lua_exec} instead of unversioned lua in %check so tests
+  run under the selected Lua flavour, and add missing
+  BuildRequires on lua-macros.
+
+-------------------------------------------------------------------
 Fri Jan 23 21:38:41 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Enable lua55 build.

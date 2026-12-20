@@ -111,4 +111,12 @@
     <comment>- Enable lua55 build.</comment>
     <requestid>1336373</requestid>
   </revision>
+  <revision rev="12" vrev="3">
+    <srcmd5>133d44446d4865511e336b2185435c02</srcmd5>
+    <version>0.7.5</version>
+    <time>1797810962</time>
+    <user>dimstar_suse</user>
+    <comment>Use %{lua_exec} instead of unversioned lua in %check so tests run under the selected Lua flavour, and add missing BuildRequires on lua-macros.</comment>
+    <requestid>1407592</requestid>
+  </revision>
 </revisionlist>
