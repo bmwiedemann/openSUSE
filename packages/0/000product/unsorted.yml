@@ -211,7 +211,6 @@ unsorted:
   - OpenImageIO 
   - OpenImageIO-devel 
   - OpenImageIO-plugin-osl 
-  - OpenLP 
   - OpenMoji-Black 
   - OpenMoji-Color 
   - OpenRGB 
@@ -14993,6 +14992,7 @@ unsorted:
   - liboapv11-32bit 
   - liboath-devel 
   - liboauth-devel 
+  - liboauth-tests 
   - libobby-0_4-1 
   - libobjc2-devel 
   - libobjc4-32bit 
@@ -16643,7 +16643,7 @@ unsorted:
   - libtorrent-rasterbar-devel 
   - libtorrent-rasterbar-doc 
   - libtorrent-rasterbar2_1 
-  - libtorrent57 
+  - libtorrent58 
   - libtoxcore2 
   - libtpl-extensions3 
   - libtpm2-totp0 
@@ -17824,6 +17824,7 @@ unsorted:
   - lttng-ust-doc 
   - lttoolbox 
   - lttoolbox-devel 
+  - lttoolbox-tests 
   - lua-Hamliblua 
   - lua-clingo 
   - lua-fennel-doc 
@@ -23624,6 +23625,8 @@ unsorted:
   - postgresql19-plr 
   - postgresql19-plr-doc 
   - postgresql19-pltcl 
+  - postgresql19-postgis 
+  - postgresql19-postgis-utils 
   - postgresql19-server 
   - postgresql19-server-devel 
   - postgresql19-test 
@@ -33759,7 +33762,6 @@ unsorted:
   - rke 
   - rke2 
   - rke2-1.33 
-  - rke2-1.34 
   - rke2-1.35 
   - rke2-1.36 
   - rke2-selinux 
@@ -34706,6 +34708,7 @@ unsorted:
   - sfml2-devel 
   - sfml2-doc 
   - sfml3-devel 
+  - sfml3-tests 
   - sfsexp-devel 
   - sgi-bitmap-fonts 
   - sgmltool 
@@ -34945,7 +34948,9 @@ unsorted:
   - snakeyaml-javadoc 
   - snallygaster 
   - snapper-backup 
+  - snapper-fish-completion 
   - snapper-testsuite 
+  - snapper-zsh-completion 
   - snappy-devel 
   - snapraid 
   - snd 
@@ -46660,6 +46665,7 @@ unsorted:
   - ugrep 
   - ugrep-bash-completion 
   - ugrep-fish-completion 
+  - ugrep-tests 
   - ugrep-zsh-completion 
   - uhd-devel 
   - uhd-doc 

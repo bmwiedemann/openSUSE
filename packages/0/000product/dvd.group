@@ -3802,6 +3802,7 @@
     <package name="smartmontools" supportstatus="unsupported"/> <!-- reason: dvd:patterns-kde-kde -->
     <package name="smp_utils" supportstatus="unsupported"/> <!-- reason: dvd:patterns-base-console -->
     <package name="snapper" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
+    <package name="snapper-bash-completion" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
     <package name="snapper-lang" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
     <package name="snapper-zypp-plugin" supportstatus="unsupported"/> <!-- reason: dvd:patterns-media-rest_cd_core -->
     <package name="snapshot" supportstatus="unsupported"/> <!-- reason: dvd:patterns-gnome-gnome -->
