@@ -384,4 +384,12 @@
   * %check enable tests excluding tests with network access (forwarded request 1242290 from jfkw)</comment>
     <requestid>1242291</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>7b84c75355dc38c4a9ec4988b82808e1</srcmd5>
+    <version>0.87.1</version>
+    <time>1797798196</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 0.87.1 (forwarded request 1407523 from VaiTon)</comment>
+    <requestid>1407534</requestid>
+  </revision>
 </revisionlist>
