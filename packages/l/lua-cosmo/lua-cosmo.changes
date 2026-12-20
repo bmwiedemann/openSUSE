@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:46:29 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Use %{lua_exec} instead of unversioned lua in %check so tests
+  run against the target Lua flavour.
+
+-------------------------------------------------------------------
 Thu Jan 29 19:18:41 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Enable building with Lua 5.5.

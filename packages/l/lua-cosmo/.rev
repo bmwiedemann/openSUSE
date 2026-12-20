@@ -53,4 +53,12 @@
   5.5.</comment>
     <requestid>1335533</requestid>
   </revision>
+  <revision rev="7" vrev="7">
+    <srcmd5>f28fd5f0f79a62a0815bad51be4a9a8e</srcmd5>
+    <version>16.06.04</version>
+    <time>1797810953</time>
+    <user>dimstar_suse</user>
+    <comment>Use %{lua_exec} instead of unversioned lua in %check so tests run against the target Lua flavour.</comment>
+    <requestid>1407586</requestid>
+  </revision>
 </revisionlist>

@@ -60,7 +60,7 @@ sed -i -e '/lpeg >=/d' "rockspec/%{mod_name}-%{rock_version}.rockspec"
 %check
 export LUA_PATH="%{buildroot}%{lua_noarchdir}/?.lua;%{buildroot}%{lua_noarchdir}/?/init.lua;;"
 cd tests
-lua test_cosmo.lua
+%{lua_exec} test_cosmo.lua
 
 %files
 %doc README __rocktree/*
