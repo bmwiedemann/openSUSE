@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sun Dec 20 16:31:11 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to release 2026.24.2:
+  * Breaking in 2026.20: methods use HLSL receiver conventions,
+    and "<" after a swizzle or other value-typed expression is
+    parsed as less-than.
+  * Breaking in 2026.23: joins of basic types fail when neither
+    type is better, and HLSL declarations are supported as the
+    condition of if and while.
+  * Add GLSL support for SampleCmpBias and SampleCmpGrad.
+  * Add SPIR-V lexical debug scopes.
+  * Add shaped select support to slang.numerics.
+  * Overhaul integer constant folding in the front-end.
+  * Fix SPIR-V crash when a function uses a texture chosen at
+    run time.
+  * Fix mixed-type vector shifts on CPU and CUDA.
+- Refresh 0001-system.patch: upstream now supports a system Lua
+  with SLANG_USE_SYSTEM_LUA, so drop the Lua changes from the
+  patch and enable that option in the spec
+
+-------------------------------------------------------------------
 Thu Dec  3 03:36:00 UTC 2026 - Joshua Gagen <joshuagagen@gmail.com>
 
 - Move runtime-loaded libslang-glsl-module and libslang-glslang

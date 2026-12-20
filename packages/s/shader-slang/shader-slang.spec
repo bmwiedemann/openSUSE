@@ -16,9 +16,9 @@
 #
 
 
-%define lname libslang0_2026_18_3
+%define lname libslang0_2026_24_2
 Name:           shader-slang
-Version:        2026.18.3
+Version:        2026.24.2
 Release:        0
 Summary:        A shading language compiler and tools
 License:        Apache-2.0 WITH LLVM-exception
@@ -105,6 +105,7 @@ export CXXFLAGS="$CXXFLAGS -I%_includedir/glslang"
 	-DSLANG_USE_SYSTEM_SPIRV_TOOLS=ON \
 	-DSLANG_USE_SYSTEM_GLSLANG=ON \
 	-DSLANG_USE_SYSTEM_CMARK=ON \
+	-DSLANG_USE_SYSTEM_LUA=ON \
 	-DSLANG_SLANG_LLVM_FLAVOR=DISABLE \
 	-DSLANG_EMBED_CORE_MODULE:BOOL=TRUE \
 	-DSLANG_EMBED_CORE_MODULE_SOURCE:BOOL=FALSE

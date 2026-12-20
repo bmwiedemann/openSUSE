@@ -8,35 +8,21 @@ So many bugs :-(
 * depends on cmark-gfm APIs that are not in cmark, but gfm has not had a tag in a long time
 * "Vulkan-Headers" is not a library and linking fails
 * without -DSLANG_ENABLE_GFX=ON, tools/gfx/gfx.slang is not copied to build/RelWithDebInfo/bin/gfx.slang...
-* lua is missing extern "C" wraps
 
 ---
- CMakeLists.txt                             |    8 +++++++
- external/CMakeLists.txt                    |   20 +++++++++--------
- source/slang/CMakeLists.txt                |    2 -
- source/slang/slang-markdown.cpp            |   33 ++++++++++++++++++++++++++++-
- tools/CMakeLists.txt                       |    5 +++-
- tools/gfx/vulkan/glslang-module.h          |    2 -
- tools/gfx/vulkan/vk-shader-program.cpp     |    2 -
- tools/slang-fiddle/slang-fiddle-lua.cpp    |    1 
- tools/slang-fiddle/slang-fiddle-scrape.h   |    4 ++-
- tools/slang-fiddle/slang-fiddle-script.cpp |    8 ++++---
- tools/slang-fiddle/slang-fiddle-script.h   |    6 +++--
- 11 files changed, 70 insertions(+), 21 deletions(-)
 
-Index: ql/CMakeLists.txt
-===================================================================
---- ql.orig/CMakeLists.txt
-+++ ql/CMakeLists.txt
-@@ -209,6 +209,7 @@ option(SLANG_ENABLE_REPLAYER "Enable sla
- 
+diff -ruN -x '*.rej' a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt	2026-12-18 06:22:40.000000000 +0100
++++ b/CMakeLists.txt	2026-12-20 17:30:34.354968611 +0100
+@@ -266,6 +266,7 @@
  advanced_option(SLANG_USE_SYSTEM_MINIZ "Build using system Miniz library" OFF)
  advanced_option(SLANG_USE_SYSTEM_LZ4 "Build using system LZ4 library" OFF)
+ advanced_option(SLANG_USE_SYSTEM_LUA "Build slang-fiddle using system Lua" OFF)
 +advanced_option(SLANG_USE_SYSTEM_CMARK "Build using system cmark library" OFF)
  advanced_option(
      SLANG_USE_SYSTEM_VULKAN_HEADERS
      "Build using system Vulkan headers"
-@@ -586,6 +587,13 @@ if(${SLANG_USE_SYSTEM_LZ4})
+@@ -670,6 +671,13 @@
      endif()
  endif()
  
@@ -50,11 +36,10 @@ Index: ql/CMakeLists.txt
  if(${SLANG_USE_SYSTEM_VULKAN_HEADERS})
      find_package(VulkanHeaders REQUIRED)
  endif()
-Index: ql/external/CMakeLists.txt
-===================================================================
---- ql.orig/external/CMakeLists.txt
-+++ ql/external/CMakeLists.txt
-@@ -129,15 +129,17 @@ set(_prev_BUILD_TESTING ${BUILD_TESTING}
+diff -ruN -x '*.rej' a/external/CMakeLists.txt b/external/CMakeLists.txt
+--- a/external/CMakeLists.txt	2026-12-18 06:22:40.000000000 +0100
++++ b/external/CMakeLists.txt	2026-12-20 17:30:26.150509380 +0100
+@@ -129,15 +129,17 @@
  set(_prev_BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS})
  set(BUILD_TESTING OFF)
  set(BUILD_SHARED_LIBS OFF)
@@ -81,11 +66,10 @@ Index: ql/external/CMakeLists.txt
  endif()
  set(BUILD_TESTING ${_prev_BUILD_TESTING})
  set(BUILD_SHARED_LIBS ${_prev_BUILD_SHARED_LIBS})
-Index: ql/source/slang/CMakeLists.txt
-===================================================================
---- ql.orig/source/slang/CMakeLists.txt
-+++ ql/source/slang/CMakeLists.txt
-@@ -277,7 +277,7 @@ set(slang_link_args
+diff -ruN -x '*.rej' a/source/slang/CMakeLists.txt b/source/slang/CMakeLists.txt
+--- a/source/slang/CMakeLists.txt	2026-12-18 06:22:40.000000000 +0100
++++ b/source/slang/CMakeLists.txt	2026-12-20 17:30:26.150575505 +0100
+@@ -324,7 +324,7 @@
      slang-fiddle-output
      slang-lookup-tables
      SPIRV-Headers::SPIRV-Headers
@@ -94,10 +78,9 @@ Index: ql/source/slang/CMakeLists.txt
  )
  set(slang_interface_args INCLUDE_DIRECTORIES_PUBLIC ${slang_SOURCE_DIR}/include)
  set(slang_public_lib_args
-Index: ql/source/slang/slang-markdown.cpp
-===================================================================
---- ql.orig/source/slang/slang-markdown.cpp
-+++ ql/source/slang/slang-markdown.cpp
+diff -ruN -x '*.rej' a/source/slang/slang-markdown.cpp b/source/slang/slang-markdown.cpp
+--- a/source/slang/slang-markdown.cpp	2026-12-18 06:22:40.000000000 +0100
++++ b/source/slang/slang-markdown.cpp	2026-12-20 17:30:26.150632272 +0100
 @@ -2,8 +2,39 @@
  
  #include "core/slang-io.h"
@@ -139,29 +122,10 @@ Index: ql/source/slang/slang-markdown.cpp
  
  namespace Slang
  {
-Index: ql/tools/CMakeLists.txt
-===================================================================
---- ql.orig/tools/CMakeLists.txt
-+++ ql/tools/CMakeLists.txt
-@@ -2,6 +2,9 @@
- # Tools used to generate source during the build:
- #
- 
-+find_package(PkgConfig REQUIRED)
-+pkg_check_modules(LUA REQUIRED IMPORTED_TARGET lua)
-+
- # PCH header for tools that use slang core types
- set(SLANG_TOOLS_PCH ${slang_SOURCE_DIR}/source/core/slang-basic.h)
- 
-@@ -64,6 +67,7 @@ if(NOT SLANG_OVERRIDE_LUA_PATH)
-         INCLUDE_DIRECTORIES_PUBLIC
-         ${slang_SOURCE_DIR}/external
-     )
-+    target_link_libraries(slang-fiddle PRIVATE PkgConfig::LUA)
- else()
-     generator(
-         slang-fiddle
-@@ -151,7 +155,6 @@ if(SLANG_ENABLE_GFX)
+diff -ruN -x '*.rej' a/tools/CMakeLists.txt b/tools/CMakeLists.txt
+--- a/tools/CMakeLists.txt	2026-12-18 06:22:40.000000000 +0100
++++ b/tools/CMakeLists.txt	2026-12-20 17:30:34.358892707 +0100
+@@ -194,7 +194,6 @@
          LINK_WITH_PRIVATE
              core
              slang
@@ -169,10 +133,9 @@ Index: ql/tools/CMakeLists.txt
              metal-cpp
              stb
              $<$<BOOL:${SLANG_ENABLE_XLIB}>:X11::X11>
-Index: ql/tools/gfx/vulkan/glslang-module.h
-===================================================================
---- ql.orig/tools/gfx/vulkan/glslang-module.h
-+++ ql/tools/gfx/vulkan/glslang-module.h
+diff -ruN -x '*.rej' a/tools/gfx/vulkan/glslang-module.h b/tools/gfx/vulkan/glslang-module.h
+--- a/tools/gfx/vulkan/glslang-module.h	2026-12-18 06:22:40.000000000 +0100
++++ b/tools/gfx/vulkan/glslang-module.h	2026-12-20 17:30:26.150727863 +0100
 @@ -6,7 +6,7 @@
  #include "slang-com-ptr.h"
  #include "slang-glslang/slang-glslang.h"
@@ -182,10 +145,9 @@ Index: ql/tools/gfx/vulkan/glslang-module.h
  
  namespace gfx
  {
-Index: ql/tools/gfx/vulkan/vk-shader-program.cpp
-===================================================================
---- ql.orig/tools/gfx/vulkan/vk-shader-program.cpp
-+++ ql/tools/gfx/vulkan/vk-shader-program.cpp
+diff -ruN -x '*.rej' a/tools/gfx/vulkan/vk-shader-program.cpp b/tools/gfx/vulkan/vk-shader-program.cpp
+--- a/tools/gfx/vulkan/vk-shader-program.cpp	2026-12-18 06:22:40.000000000 +0100
++++ b/tools/gfx/vulkan/vk-shader-program.cpp	2026-12-20 17:30:26.150757649 +0100
 @@ -1,7 +1,7 @@
  // vk-shader-program.cpp
  #include "vk-shader-program.h"
@@ -194,64 +156,4 @@ Index: ql/tools/gfx/vulkan/vk-shader-program.cpp
 +#include <spirv-tools/linker.hpp>
  #include "vk-device.h"
  #include "vk-util.h"
- 
-Index: ql/tools/slang-fiddle/slang-fiddle-lua.cpp
-===================================================================
---- ql.orig/tools/slang-fiddle/slang-fiddle-lua.cpp
-+++ ql/tools/slang-fiddle/slang-fiddle-lua.cpp
-@@ -7,4 +7,3 @@
- #define LUA_USE_POSIX
- #endif
- 
--#include "lua/onelua.c"
-Index: ql/tools/slang-fiddle/slang-fiddle-scrape.h
-===================================================================
---- ql.orig/tools/slang-fiddle/slang-fiddle-scrape.h
-+++ ql/tools/slang-fiddle/slang-fiddle-scrape.h
-@@ -2,7 +2,9 @@
- #pragma once
- 
- #include "compiler-core/slang-lexer.h"
--#include "lua/lauxlib.h"
-+extern "C" {
-+#include <lauxlib.h>
-+}
- #include "slang-fiddle-diagnostics.h"
- 
- namespace fiddle
-Index: ql/tools/slang-fiddle/slang-fiddle-script.cpp
-===================================================================
---- ql.orig/tools/slang-fiddle/slang-fiddle-script.cpp
-+++ ql/tools/slang-fiddle/slang-fiddle-script.cpp
-@@ -2,9 +2,11 @@
- #include "slang-fiddle-script.h"
- 
- #include "compiler-core/slang-diagnostic-sink.h"
--#include "lua/lapi.h"
--#include "lua/lauxlib.h"
--#include "lua/lualib.h"
-+extern "C" {
-+#include <lua.h>
-+#include <lauxlib.h>
-+#include <lualib.h>
-+}
- 
- #include <cstdio>
- 
-Index: ql/tools/slang-fiddle/slang-fiddle-script.h
-===================================================================
---- ql.orig/tools/slang-fiddle/slang-fiddle-script.h
-+++ ql/tools/slang-fiddle/slang-fiddle-script.h
-@@ -4,8 +4,10 @@
- #include "compiler-core/slang-source-loc.h"
- #include "core/slang-list.h"
- #include "core/slang-string.h"
--#include "lua/lapi.h"
--#include "lua/lauxlib.h"
-+extern "C" {
-+#include <lua.h>
-+#include <lauxlib.h>
-+}
- #include "slang-fiddle-diagnostics.h"
- #include "slang-fiddle-scrape.h"
  
