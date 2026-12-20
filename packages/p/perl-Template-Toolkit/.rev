@@ -355,4 +355,41 @@
    see /usr/share/doc/packages/perl-Template-Toolkit/Changes</comment>
     <requestid>1358548</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>dbd202b4b85054ba2122ad176402ebec</srcmd5>
+    <version>3.107.0</version>
+    <time>1797797231</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 3.107.0 (3.107)
+   see /usr/share/doc/packages/perl-Template-Toolkit/Changes
+  3.107 2026-12-17
+    [Security]
+    - Upgrade notice: before restarting workers, remove all compiled templates
+      from COMPILE_DIR and any COMPILE_EXT files next to the source templates.
+      Compiled files written by older versions keep their generated Perl code.
+    - Harden the Perl code generated for templates: quoted strings, BLOCK
+      names, CONSTANTS values, file names and variable names can no longer
+      inject Perl code.
+    - Templates can no longer reach Template::Context, Template::Document or
+      plugin internals to run Perl when EVAL_PERL and LOAD_PERL are off.
+    - Enforce the private-member rule in hash slices, hash virtual methods,
+      package-qualified method names and imported data, and stop stash and
+      filter state from carrying over between requests.
+    - Fix memory safety issues (use-after-free, heap over-read, stack
+      underflow) in the XS stash, virtual methods and the String plugin.
+    - Tighten path checks in the redirect filter, RELATIVE on Windows and
+      COMPILE_DIR file names, and bound the provider's not-found cache.
+    - Fix XSS in the Image plugin tag() and harden ttree --preserve and --link.
+    - EVAL_PERL and LOAD_PERL off is still not a sandbox for untrusted
+      templates: only load templates from authors you trust.
+    - These issues were discovered by Anthropic's OSS Scanner.
+    [Compatibility]
+    - can() called from a template returns 1 instead of a code reference.
+      Method names containing a colon or an apostrophe are refused.
+    - Slices of the root stash return nothing. Private keys in a slice yield
+      undef. List first, last and slice no longer pad or wrap out-of-range
+      results.
+    - Dumper drops Freezer and get_dump_obj. Sortkeys is a boolean option.</comment>
+    <requestid>1407501</requestid>
+  </revision>
 </revisionlist>

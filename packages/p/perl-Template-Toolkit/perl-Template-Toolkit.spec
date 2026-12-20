@@ -18,14 +18,14 @@
 
 %define cpan_name Template-Toolkit
 Name:           perl-Template-Toolkit
-Version:        3.106.0
+Version:        3.107.0
 Release:        0
-# 3.106 -> normalize -> 3.106.0
-%define cpan_version 3.106
+# 3.107 -> normalize -> 3.107.0
+%define cpan_version 3.107
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Comprehensive template processing system
 URL:            https://metacpan.org/release/%{cpan_name}
-Source0:        https://cpan.metacpan.org/authors/id/T/TO/TODDR/%{cpan_name}-%{cpan_version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
 Source100:      README.md
 BuildRequires:  perl
