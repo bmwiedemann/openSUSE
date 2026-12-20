@@ -43,4 +43,12 @@ Green on x86_64 and aarch64 across Tumbleweed, Slowroll and Leap
     <comment>Update tilth to 0.15.0: qualified search, central Config, Query cache, diff expand</comment>
     <requestid>1400213</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>551f4dee63b2eafed3a9323e57265a16</srcmd5>
+    <version>0.16.0</version>
+    <time>1797797199</time>
+    <user>dimstar_suse</user>
+    <comment>Update tilth to 0.16.0: serde_json RUSTSEC-2026-0650 fix, MCP panic survival, re-vendored, licences re-derived.</comment>
+    <requestid>1407450</requestid>
+  </revision>
 </revisionlist>

@@ -17,7 +17,7 @@
 
 
 Name:           tilth
-Version:        0.15.0
+Version:        0.16.0
 Release:        0
 Summary:        Tree-sitter indexed code lookups for humans and AI agents
 # Legal-Review-Notice: upstream is MIT; the remaining tags come from crates
@@ -34,10 +34,9 @@ License:        Apache-2.0 AND BSD-3-Clause AND MIT AND Zlib
 URL:            https://crates.io/crates/tilth
 Source0:        https://crates.io/api/v1/crates/%{name}/%{version}/download#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
-# Stripped from vendor.tar.zst after re-vendoring: wit-bindgen's prebuilt
-# src/rt/libwit_bindgen_cabi.a and wasi-cli@*.wasm (wasm-only inputs; the
-# Linux build never uses them, its build.rs runs on wasm targets only)
 # Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.o -- other-platform: prebuilt CABI objects for wasm32-wasip2/wasip3 targets, unused by the Linux build
+# Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.a -- other-platform: prebuilt wasm32-wasip2/wasip3 CABI static library, unused by the Linux build
+# Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/wasi-cli@*.wasm -- other-platform: wasm32 component used only by wit-bindgen's doc examples, unused by the Linux build
 BuildRequires:  cargo-packaging
 # "tilth diff"/"overview" shell out to git at runtime; %%check builds throwaway repos
 BuildRequires:  git-core

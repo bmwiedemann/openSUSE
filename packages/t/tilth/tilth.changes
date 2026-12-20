@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sun Dec 20 06:15:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.16.0:
+  * Security: serde_json 1.0.157 fixes a stack overflow
+    on crafted JSON input the MCP server parses (RUSTSEC-2026-0650)
+  * MCP server survives a panicking tool call: error
+    result, next call answered, writes/overview included
+  * tilth_write runs to completion; only its blast-radius
+    walk is bounded by the time limit
+  * MCP overview stops at its 250 ms deadline (cut-short
+    count reads as a lower bound) once the root is known
+  * Deps: import-confirmed/same-package dependents first
+    (15), then by-name callers (5, or all where no import
+    can name the target); Rust imports resolve by module
+    tree (mod, #[path], self::/super::)
+  * --glob only narrows the walk, never bringing back a
+    file an ignore file hides; qualified usages say so in
+    their header, control-char file names are escaped
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list
+- Ship cargo_vendor's vendor tarball unmodified, wit-bindgen's
+  prebuilt wasm .a/.wasm declared other-platform, not stripped
+
+-------------------------------------------------------------------
 Sat Nov 21 07:11:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.15.0 (skips 0.14.0, no separate update staged):
@@ -79,4 +103,3 @@ Thu Sep 10 17:45:32 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
     Zlib (foldhash)
   * requires git-core at runtime: "tilth diff" and the file overview
     shell out to git
-
