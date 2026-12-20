@@ -1,0 +1,119 @@
+#!/bin/sh
+# Run the installed sdbus-c++ unit and integration tests.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bin="$here/bin"
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/sdbus-cpp-tests.XXXXXX") || exit 1
+bus_pid=
+cleanup() {
+    [ -n "$bus_pid" ] && kill "$bus_pid" 2>/dev/null
+    rm -rf "$work"
+}
+trap cleanup EXIT HUP INT TERM
+
+pass=0
+fail=0
+skip=0
+
+for t in sdbus-c++-unit-tests sdbus-c++-integration-tests; do
+    if [ ! -x "$bin/$t" ]; then
+        echo "missing test binary: $bin/$t" >&2
+        exit 1
+    fi
+done
+
+# The integration tests use sd_bus_open(), i.e. the system bus, and the
+# system conf allows only the registered test names. Start a private
+# system bus with the same restriction.
+cat > "$work/system.conf" <<EOF
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <type>system</type>
+  <listen>unix:tmpdir=$work</listen>
+  <auth>EXTERNAL</auth>
+  <policy context="default">
+    <allow user="*"/>
+    <allow send_destination="*" eavesdrop="true"/>
+    <allow receive_sender="*" eavesdrop="true"/>
+    <deny own="*"/>
+    <allow own="org.sdbuscpp.integrationtests"/>
+    <allow own="org.sdbuscpp.integrationtests2"/>
+  </policy>
+</busconfig>
+EOF
+
+bus=$(dbus-daemon --config-file="$work/system.conf" --print-address=1 --print-pid=1 --fork) || {
+    echo "cannot start the private D-Bus system bus" >&2
+    exit 1
+}
+bus_addr=$(printf '%s\n' "$bus" | head -n 1)
+bus_pid=$(printf '%s\n' "$bus" | tail -n 1)
+export DBUS_SYSTEM_BUS_ADDRESS="$bus_addr"
+
+# run_gtest NAME TIMEOUT MIN COMMAND...
+# Run one gtest binary, add its counts and print the log on a failure.
+# A crash without a gtest summary counts as one failure. MIN is the
+# number of test cases upstream 2.4.0 registers; a lower count means
+# tests were removed, not skipped.
+run_gtest() {
+    name=$1
+    tmo=$2
+    min=$3
+    shift 3
+    log="$work/$name.log"
+    timeout "$tmo" "$@" >"$log" 2>&1
+    rc=$?
+
+    p=$(awk '/^\[  PASSED  \] [0-9]+ tests?\./ { n=$4; sub(/\.$/, "", n); v=n } END { print v+0 }' "$log")
+    f=$(awk '/^\[  FAILED  \] [0-9]+ tests?, listed below:/ { n=$4; sub(/,.*/, "", n); v+=n } END { print v+0 }' "$log")
+    s=$(awk '/^\[  SKIPPED \] [0-9]+ tests?, listed below:/ { n=$4; sub(/,.*/, "", n); v+=n } END { print v+0 }' "$log")
+    total=$((p + f + s))
+
+    if ! grep -q '^\[==========\].* ran\.' "$log"; then
+        echo "FAIL $name (no gtest summary, exit $rc)"
+        sed 's/^/    /' "$log"
+        fail=$((fail + 1))
+        return
+    fi
+    if [ "$f" -gt 0 ] || [ "$rc" -ne 0 ]; then
+        echo "FAIL $name"
+        sed 's/^/    /' "$log"
+        [ "$f" -eq 0 ] && f=1
+    elif [ "$total" -lt "$min" ]; then
+        echo "FAIL $name (ran $total tests, expected at least $min)"
+        sed 's/^/    /' "$log"
+        fail=$((fail + 1))
+    fi
+    if [ "$s" -gt 0 ]; then
+        # Print each skip with the GTEST_SKIP message from the test output.
+        awk '
+            /^\[ RUN      \] / { inrun=1; reason=""; next }
+            inrun && /^\[  SKIPPED \] / {
+                name=$4
+                sub(/[; ]+$/, "", reason)
+                if (reason == "") reason="no reason given"
+                print "skip " name " (" reason ")"
+                inrun=0; next
+            }
+            inrun && /^\[/ { inrun=0; next }
+            inrun {
+                line=$0
+                if (line == "" || line ~ /:[0-9]+: Skipped$/) next
+                reason = reason (reason=="" ? "" : "; ") line
+            }
+        ' "$log"
+    fi
+    pass=$((pass + p))
+    fail=$((fail + f))
+    skip=$((skip + s))
+}
+
+# 176 unit and 259 integration test cases in upstream 2.4.0.
+run_gtest sdbus-c++-unit-tests 300 176 "$bin/sdbus-c++-unit-tests"
+run_gtest sdbus-c++-integration-tests 600 259 "$bin/sdbus-c++-integration-tests"
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

@@ -31,9 +31,11 @@ Group:          Development/Libraries/C and C++
 
 URL:            https://github.com/Kistler-Group/sdbus-cpp
 Source0:        %{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source1:        %{name}-tests-run
 
 BuildRequires:  cmake >= 3.12
 BuildRequires:  gcc-c++
+BuildRequires:  gmock >= 1.12.1
 BuildRequires:  pkgconfig(libsystemd) >= 236
 
 %description
@@ -74,22 +76,51 @@ BuildRequires:  pkgconfig(expat)
 The stub code generator for generating the adapter and proxy interfaces
 out of the D-Bus IDL XML description.
 
+%package tests
+Summary:        Upstream testsuite for %{name}
+Group:          Development/Libraries/C and C++
+Requires:       /bin/sh
+Requires:       coreutils
+Requires:       dbus-1-daemon
+Requires:       gawk
+Requires:       grep
+Requires:       libsdbus-c++2 = %{version}-%{release}
+Requires:       sed
+
+%description tests
+The upstream unit and integration tests for sdbus-c++, built from the
+same sources as the library. Run %{_libexecdir}/sdbus-cpp-tests/run to
+exercise the library; the integration tests load the installed shared
+library over a private D-Bus system bus, and the unit tests cover the
+library internals.
+
 %prep
 %autosetup -n %{name}-%{version}
 
 %build
+# The test binaries embed __FILE__ strings; map the build root so the
+# installed payload carries no build tree paths. Older codestreams ship
+# gmock 1.12.1, so keep that minimum and use the system gmock.
+export CXXFLAGS="${CXXFLAGS:-%{optflags}} -fmacro-prefix-map=%{_builddir}=."
 %cmake . \
     -DCMAKE_INSTALL_DOCDIR=/usr/share/doc/packages/sdbus-c++ \
     -DCMAKE_BUILD_TYPE=Release \
     -DBUILD_CODE_GEN=ON \
     -DSDBUSCPP_BUILD_CODEGEN=ON \
     -DSDBUSCPP_BUILD_DOCS=ON \
-    -DSDBUSCPP_BUILD_DOXYGEN_DOCS=ON
+    -DSDBUSCPP_BUILD_DOXYGEN_DOCS=ON \
+    -DSDBUSCPP_BUILD_TESTS=ON \
+    -DSDBUSCPP_GOOGLETEST_VERSION=1.12.1 \
+    -DSDBUSCPP_TESTS_INSTALL_PATH=%{_libexecdir}/sdbus-cpp-tests/bin
 %cmake_build
 %cmake_build docs
 
 %install
 %cmake_install
+# The tests run on a private bus and need no system bus policy.
+test -f %{buildroot}%{_sysconfdir}/dbus-1/system.d/org.sdbuscpp.integrationtests.conf || { echo "dbus policy file not installed" >&2; exit 1; }
+rm -f %{buildroot}%{_sysconfdir}/dbus-1/system.d/org.sdbuscpp.integrationtests.conf
+install -Dpm 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/sdbus-cpp-tests/run
 
 %post -n libsdbus-c++2 -p /sbin/ldconfig
 
@@ -126,5 +157,9 @@ out of the D-Bus IDL XML description.
 %files xml2cpp
 %{_bindir}/sdbus-c++-xml2cpp
 %license COPYING
+
+%files tests
+%license COPYING
+%{_libexecdir}/sdbus-cpp-tests/
 
 %changelog

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 22:52:12 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the sdbus-cpp-tests subpackage with the upstream unit and
+  integration tests. Run /usr/libexec/sdbus-cpp-tests/run to test
+  the installed library.
+
+-------------------------------------------------------------------
 Sat Nov 28 12:58:40 UTC 2026 - Khang Lê <neyfua@proton.me>
 
 - Update to version 2.4.0 
