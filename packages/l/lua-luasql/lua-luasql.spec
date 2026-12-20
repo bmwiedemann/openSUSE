@@ -79,7 +79,7 @@ export LUA_INC="%{lua_incdir}"
 %check
 export LUA_PATH='%{buildroot}%{lua_archdir}/?.lua;'
 export LUA_CPATH='%{buildroot}%{lua_archdir}/?.so'
-lua tests/test.lua sqlite3
+%{lua_exec} tests/test.lua sqlite3
 
 %files
 %doc doc/us/*
