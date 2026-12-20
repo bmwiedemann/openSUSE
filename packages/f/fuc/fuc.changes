@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sun Dec 20 08:51:46 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 3.3.0:
+  * Overwrite existing symlinks when --force is passed in
+  * Upgrade vendored dependencies
+- Pin the .changes author in _service, so the manual service run
+  needs no oscrc
+
+-------------------------------------------------------------------
 Mon Oct  5 09:19:52 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to version 3.2.1:

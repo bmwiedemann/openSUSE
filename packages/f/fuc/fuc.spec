@@ -18,7 +18,7 @@
 
 
 Name:           fuc
-Version:        3.2.1
+Version:        3.3.0
 Release:        0
 Summary:        Modern unix commands focused on performance
 License:        Apache-2.0

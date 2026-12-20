@@ -3,11 +3,12 @@
     <param name="url">https://github.com/SUPERCILEX/fuc.git</param>
     <param name="versionformat">@PARENT_TAG@</param>
     <param name="scm">git</param>
-    <param name="revision">3.2.1</param>
+    <param name="revision">3.3.0</param>
     <param name="match-tag">*</param>
     <param name="versionrewrite-pattern">(\d+\.\d+\.\d+)</param>
     <param name="versionrewrite-replacement">\1</param>
     <param name="changesgenerate">enable</param>
+    <param name="changesauthor">Andrea Manzini &lt;andrea.manzini@suse.com&gt;</param>
   </service>
   <service mode="manual" name="tar" />
   <service mode="manual" name="recompress">

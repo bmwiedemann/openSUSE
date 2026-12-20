@@ -95,4 +95,12 @@
     <comment>1</comment>
     <requestid>1382489</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>c1e024289f7e2c777279e365f3cb3c32</srcmd5>
+    <version>3.3.0</version>
+    <time>1797797222</time>
+    <user>dimstar_suse</user>
+    <comment>Update fuc to 3.3.0</comment>
+    <requestid>1407477</requestid>
+  </revision>
 </revisionlist>
