@@ -22,6 +22,7 @@
 %define min_cmake_version 3.28
 %define openmw_commit ed60b8c351a0f0b6a71ad19aae019b800bdd1832
 %define glm_version 1.0.1
+%define autosetup_unpack_dir %{name}-%{openmw_commit}
 %if 0%{?suse_version} >= 1699
 # only Tumbleweed has glm-dev >= 1.0.1
 %bcond_without use_system_glm
@@ -30,32 +31,36 @@
 %endif
 %else
 %define min_cmake_version 3.16
+%define autosetup_unpack_dir %{name}-%{name}-%{archive_ver}
 %endif
 
 # The first boost version that supports C++ 20 is v1.69
 %define min_boost_version 1.69
 # RCs have archive_ver different than version
-%define archive_ver 52-rc2
+%define archive_ver 52-rc4
 # commits / versions below are the one used in extern/CMakeLists.txt for vendored libs
 %define osg_commit e568aace1e62de021df9955c62429cbe55516fd3
 %define recastnavigation_commit 03259f3287ff8330f0d66fcd98d022edddffaa97
 # used for components tests. Commit is the one used in apps/components_tests/CMakeLists.txt
 %define omwgame_commit 8966dab24692555eec720c854fb0f73d108070cd
+# MyGUI version referenced in extern/CMakeLists.txt. Newer versions are not guaranteed to compile
 %define mygui_version 3.4.3
 
 %bcond_with use_system_mygui
 %bcond_with use_system_osg
 %bcond_with use_system_recastnavigation
 %ifarch %{ix86}
+# disable tests on x86 as a handful of them fail, assuming 64-bit arch
+# upstream does not officially support 32-bit, although in my testing it builds and runs fine
 %bcond_with run_tests
 %else
 %bcond_without run_tests
 %endif
 
 Name:           openmw
-Version:        0.52rc2
+Version:        0.52rc4
 Release:        0
-Summary:        OpenMW is an open-source open-world RPG game engine that supports playing Morrowind
+Summary:        Open-world RPG game engine that supports playing Morrowind
 # Licenses for openmw and bundled libraries in this order:
 # openmw AND OpenSceneGraph AND miscellaneous extern code AND bundled fonts
 License:        GPL-3.0-only AND LGPL-2.1-only WITH WxWindows-exception-3.1 AND MIT AND OFL-1.1-RFN
@@ -95,10 +100,8 @@ BuildRequires:  cmake(yaml-cpp)
 BuildRequires:  pkgconfig(fontconfig)
 # needed on aarch64 for some reason, to pull Mesa-libGL-devel
 BuildRequires:  pkgconfig(gl)
-%if %{with use_git_version}
-%if %{with use_system_glm}
+%if %{with use_git_version} && %{with use_system_glm}
 BuildRequires:  pkgconfig(glm) >= %{glm_version}
-%endif
 %endif
 BuildRequires:  pkgconfig(icu-i18n)
 BuildRequires:  pkgconfig(icu-uc)
@@ -156,11 +159,7 @@ You need to own the game for OpenMW to play Morrowind.
 OpenMW also comes with OpenMW-CS, a replacement for Bethesda's Construction Set.
 
 %prep
-%if %{with use_git_version}
-%autosetup -p1 -n %{name}-%{openmw_commit}
-%else
-%autosetup -p1 -n %{name}-%{name}-%{archive_ver}
-%endif
+%autosetup -p1 -n %{autosetup_unpack_dir}
 
 %if %{without use_system_osg}
 if ! grep %{osg_commit} extern/CMakeLists.txt > /dev/null; then
@@ -178,14 +177,12 @@ fi
 tar xf %{SOURCE2} -C %{_builddir}
 %endif
 
-%if %{with use_git_version}
-%if %{without use_system_glm}
+%if %{with use_git_version} && %{without use_system_glm}
 if ! grep "https://github.com/g-truc/glm/archive/refs/tags/%{glm_version}.tar.gz" extern/CMakeLists.txt > /dev/null; then
     echo "glm_version does not match the version in extern/CMakeLists.txt"
     exit 1
 fi
 tar xf %{SOURCE3} -C %{_builddir}
-%endif
 %endif
 
 %if %{without use_system_mygui}
@@ -201,19 +198,16 @@ if ! grep %{omwgame_commit} apps/components_tests/CMakeLists.txt > /dev/null; th
     echo "omwgame_commit does not match the commit in apps/components_tests/CMakeLists.txt"
     exit 1
 fi
-
 %if %{without use_git_version}
 # removed hard-coded download of template.omwgame used for components tests
 sed -i '133,137d' apps/components_tests/CMakeLists.txt
 %endif
-
 %endif
 
 cp files/data/fonts/*FontLicense.txt .
 
 %build
 
-# -fsigned-char is needed for components-tests to pass on aarch64 and riscv64 (on x86_64 it is the default)
 %cmake \
        -DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir} \
        -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
@@ -229,22 +223,18 @@ cp files/data/fonts/*FontLicense.txt .
 %else
        -DOPENMW_USE_SYSTEM_RECASTNAVIGATION=ON \
 %endif
-%if %{with use_git_version}
-%if %{with use_system_glm}
+%if %{with use_git_version} && %{with use_system_glm}
        -DOPENMW_USE_SYSTEM_GLM=ON \
 %else
        -DFETCHCONTENT_SOURCE_DIR_GLM=%{_builddir}/glm-%{glm_version} \
-%endif
 %endif
 %if %{without use_system_mygui}
        -DOPENMW_USE_SYSTEM_MYGUI=OFF \
        -DFETCHCONTENT_SOURCE_DIR_MYGUI=%{_builddir}/mygui-MyGUI%{mygui_version} \
 %endif
 %if %{with run_tests}
-       -DCMAKE_CXX_FLAGS="%{optflags} -fsigned-char" \
 %if %{with use_git_version}
        -DTEMPLATE_OMWGAME_URL=file://%{SOURCE10} \
-%else
 %endif
        -DBUILD_OPENMW_TESTS=ON \
        -DBUILD_OPENCS_TESTS=ON \
@@ -253,12 +243,10 @@ cp files/data/fonts/*FontLicense.txt .
 %endif
        -DUSE_SYSTEM_TINYXML=ON
 
-%if %{without use_git_version}
-%if %{with run_tests}
+%if %{with run_tests} && %{without use_git_version}
 test_data_dir=apps/components_tests/data
 mkdir -p "$test_data_dir"
 cp %{SOURCE10} "$test_data_dir"
-%endif
 %endif
 
 %cmake_build
