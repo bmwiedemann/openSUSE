@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Fri Dec 18 07:44:42 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 1.28.0:
+  * *: v1.28.0 (#4488)
+  * proc/native: remove the macOS native backend (#4487)
+  * proc/native,service/dap: accept an executable path on attach (#4463)
+  * service: make RPCClient.Disconnect(true) atomic (#4480)
+  * proc: keep stack watchpoints active during deferred calls (#4475)
+  * dwarf/frame: use the value of DW_CFA_def_cfa_expression (#4476)
+  * proc: treat runtime.Goexit like runtime.gopanic for defer breakpoints (#4474)
+  * proc: support go1.28 on Windows (#4469)
+  * proc: decode AVX-512 ZMM16-ZMM31 from XSAVE (#4440)
+  * proc,terminal: fix some tests for the rr backend with PIE builds (#4473)
+  * cmd/dlv: clarify how to set build flags in DAP mode (#4471)
+  * tests: fix TestWaitForSearchPastSeenProcess flake (#4442)
+  * proc_test: fix TestInlineBreakpoint so that it passes on go1.28 (#4468)
+  * dwarf: stop reading truncated compilation units (#4470)
+  * service/dap: report restart as unsupported in noDebug sessions (#4465)
+  * proc: fix issues when attaching to a non-Go process that has already loaded a Go shared library (#4456)
+  * proc: wrap unary - and ^ results to the operand's integer type (#4459)
+  * proc: find gnu_debuglink files across mount namespaces (#4461)
+  * proc: load split DWARF from Darwin dSYM bundles (#4457)
+  * cmd/dlv: fix CI tooling for Go 1.27 (#4458)
+  * proc: use DWARF targets for linker trampolines (#4454)
+  * service/dap/test: extend 'ps aux' call to arm64 (#4450)
+  * terminal: fix duplicate aliases (#4453)
+  * proc,terminal,service: add timeout to expression evaluation (#4449)
+  * proc: fix TestCGlobal failure  (#4451)
+  * docs: use singular information in CLI help (#4437)
+  * proc: step through ARM64 linker trampolines (#4448)
+
+-------------------------------------------------------------------
 Wed Sep 09 15:48:17 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
 
 - Update to version 1.27.2:
