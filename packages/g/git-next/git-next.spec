@@ -24,6 +24,8 @@ License:        MIT
 URL:            https://codeberg.org/kemitix/git-next
 Source0:        %{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
+# PATCH-FIX-UPSTREAM git-url-parse-dyn-parser.patch gh#tjtelan/git-url-parse-rs#84 -- remove invalid dyn Parser usage rejected by modern rustc
+Patch0:         git-url-parse-dyn-parser.patch
 BuildRequires:  cargo >= 1.81
 BuildRequires:  cargo-packaging
 BuildRequires:  git-core
@@ -56,6 +58,7 @@ Features
 
 %prep
 %autosetup -p 1 -a 1
+sed -i -e 's/"files":{[^}]*}/"files":{}/' vendor/git-url-parse-0.6.0/.cargo-checksum.json
 
 %build
 %{cargo_build}

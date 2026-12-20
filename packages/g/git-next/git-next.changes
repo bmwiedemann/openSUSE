@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec 19 17:55:58 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add git-url-parse-dyn-parser.patch: fix build with modern rustc
+  by removing uses of `dyn Parser`, which is not dyn-compatible
+  (gh#tjtelan/git-url-parse-rs#84).
+- In %prep, reset cargo checksum validation for vendored
+  git-url-parse-0.6.0 crate.
+
+-------------------------------------------------------------------
 Mon Oct 12 04:58:55 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2026.10.3:
