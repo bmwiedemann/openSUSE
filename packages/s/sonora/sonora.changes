@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec 21 06:33:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.55.1:
+  * Turn on a limiter in the advanced equalizer to boost
+    the level without clipping.
+  * Find lyrics from Genius, the crowd-annotated lyrics
+    catalogue.
+  * Radio stations show the logo uploaded for them on
+    Navidrome.
+  * Linux volume mixers show the song Sonora is playing.
+  * Edit a stored Subsonic server's address or sign-in,
+    and give the server a name.
+  * Fixes: a see-through mini player shows the desktop
+    instead of a white or black fill; the mini player
+    button is hidden from the player bar by default; on
+    wide windows the folded page header stays within the
+    song list; the Now playing view picker glides
+    smoothly; Korean translation complete again.
+  * Many more UI and playback fixes; see upstream notes.
+
+-------------------------------------------------------------------
 Sat Dec 19 07:36:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.55.0:

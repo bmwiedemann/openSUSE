@@ -15,7 +15,7 @@
 
 %global appid io.github.nolight132.sonora
 Name:           sonora
-Version:        0.55.0
+Version:        0.55.1
 Release:        0
 Summary:        Native music streaming client
 # Legal-Review-Notice: the tag covers the linked closure, not just the workspace:
