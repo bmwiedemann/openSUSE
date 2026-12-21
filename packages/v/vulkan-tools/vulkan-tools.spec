@@ -17,7 +17,7 @@
 
 
 Name:           vulkan-tools
-Version:        1.4.363
+Version:        1.4.370
 Release:        0
 Summary:        Diagnostic utilities for Vulkan
 License:        Apache-2.0
@@ -59,5 +59,7 @@ ln -fsv /usr/bin/glslangValidator glslang/bin/
 %files
 %license LICENSE.txt
 %_bindir/*
+%_datadir/applications/
+%_datadir/icons/*
 
 %changelog
