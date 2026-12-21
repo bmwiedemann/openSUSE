@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 14 11:13:22 UTC 2026 - Takashi Iwai <tiwai@suse.com>
+
+- Add a conflict with anthy-unicode;
+  both with anthy-unicode to provide anthy-conversion-engine
+
+-------------------------------------------------------------------
 Mon Aug 21 10:05:18 UTC 2023 - Marguerite Su <i@marguerite.su>
 
 - add anthy-set-face-underline-p.patch

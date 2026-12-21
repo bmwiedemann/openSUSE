@@ -1,7 +1,7 @@
 #
 # spec file for package anthy
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -51,6 +51,8 @@ BuildRequires:  libtool
 %if %{with xemacs}
 BuildRequires:  xemacs
 %endif
+Provides:       anthy-conversion-engine
+Conflicts:      anthy-unicode
 
 %description
 Anthy is a package for an input method editor backend for Unix-like
@@ -63,6 +65,7 @@ an input method framework such as ibus, fcitx or SCIM.
 Summary:        Kana–Kanji conversion engine
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 Group:          System/Libraries
+Conflicts:      anthy-unicode
 
 %description -n libanthy0
 A Kana–Kanji conversion engine.
@@ -72,6 +75,7 @@ Summary:        Header files for the Anthy Kana–Kanji conversion engine
 License:        GPL-2.0-or-later
 Group:          Development/Libraries/C and C++
 Requires:       libanthy0 = %{version}
+Conflicts:      anthy-unicode
 # Summary(ja): Anthy のヘッダファイル及びライブラリです。
 # %description devel -l ja
 # Anthy のヘッダファイル及びライブラリです。
