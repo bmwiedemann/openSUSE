@@ -399,4 +399,13 @@
     <comment>Update tesseract-ocr to 5.5.5: security-hardening release, layout finds more text, valid ToUnicode CMap, faster LSTM.</comment>
     <requestid>1401163</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>953b72254b5dc56395ed5b552b573736</srcmd5>
+    <version>5.5.6</version>
+    <time>1797875376</time>
+    <user>dimstar_suse</user>
+    <comment>Update tesseract-ocr to 5.5.6: security hardening for crafted images and model files, faster LSTM on ARM64 and x86_64.
+- Legacy seam search unlimited by default; source SBOM added.</comment>
+    <requestid>1407441</requestid>
+  </revision>
 </revisionlist>

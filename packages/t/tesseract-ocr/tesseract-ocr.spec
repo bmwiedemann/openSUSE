@@ -18,7 +18,7 @@
 
 %define lname	libtesseract5
 Name:           tesseract-ocr
-Version:        5.5.5
+Version:        5.5.6
 Release:        0
 Summary:        Open Source OCR Engine
 License:        Apache-2.0 AND GPL-2.0-or-later
@@ -55,8 +55,8 @@ open-sourced by HP and UNLV in 2005. From 2007 it is developed by Google.
 
 %package common
 Summary:        Tesseract Open Source OCR Engine Common files
-Requires:       tesseract-ocr-traineddata-provider
 Requires:       (%{name} = %{version} or %{lname} = %{version})
+Requires:       tesseract-ocr-traineddata-provider
 Recommends:     tesseract-ocr-traineddata-eng
 BuildArch:      noarch
 

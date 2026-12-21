@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Sun Dec 20 06:16:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 5.5.6:
+  * Security-hardening release: fixes many crashes, memory
+    errors, endless loops and long run times with crafted
+    images, model files or parameter values (found by a
+    security scan and OSS-Fuzz)
+  * Faster LSTM recognition and training on ARM64 (NEON,
+    SDOT, i8mm) and x86_64 (SSE4.1, AVX2, AVX512-VNNI)
+  * Legacy engine no longer limits the seam search of a
+    page by default; fix CJK legacy-engine over-segmentation
+  * Fix TessBaseAPI, hOCR page bbox and PageIterator
+    rectangle handling bugs
+  * Source now includes a software bill of materials
+    (sbom.spdx.json)
+  * Spec cleanup: order Requires in the common subpackage
+    as spec-cleaner does (no semantic change)
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list
+
+-------------------------------------------------------------------
 Thu Nov 26 18:06:56 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 5.5.5:
@@ -616,7 +637,7 @@ Mon Oct 25 08:29:19 UTC 2010 - prusnak@opensuse.org
 - added missing post/postun scripts calling ldconfig
 
 -------------------------------------------------------------------
-Sat Sep 23 22:20:00 CEST 2010 - michal.smrz@opensuse.cz
+Sat Sep 23 22:20:00 UTC 2010 - michal.smrz@opensuse.cz
 
 - update to tesseract-3.00
 - added plenty od new supported languages
@@ -624,7 +645,7 @@ Sat Sep 23 22:20:00 CEST 2010 - michal.smrz@opensuse.cz
   updates easier
 
 -------------------------------------------------------------------
-Fri Jul 10 12:13:04 CEST 2009 - puzel@novell.com
+Fri Jul 10 12:13:04 UTC 2009 - puzel@novell.com
 
 - update to tesseract-2.04
   * Integrated bug fixes and patches and misc changes for portability.
@@ -632,4 +653,3 @@ Fri Jul 10 12:13:04 CEST 2009 - puzel@novell.com
   * Removed dependence on lua from the viewer, speeding it up
     dramatically.
   * Fixed the viewer so it compiles and runs properly!
-
