@@ -7,4 +7,12 @@
     <comment>Snowflake is a pluggable transport used in the Tor network to help users bypass internet censorship. It disguises Tor traffic as normal web traffic, making it harder for governments or ISPs to block access to Tor.</comment>
     <requestid>1265209</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>b005bd2ddb372004957e1477d492805d</srcmd5>
+    <version>2.15.5</version>
+    <time>1797875414</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1407570</requestid>
+  </revision>
 </revisionlist>

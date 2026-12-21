@@ -17,15 +17,15 @@
 
 
 Name:           snowflake
-Version:        2.11.0
+Version:        2.15.5
 Release:        0
-Summary:        Pluggable Transport using WebRTC, inspired by Flashproxy.
+Summary:        Pluggable Transport using WebRTC, inspired by Flashproxy
 License:        BSD-3-Clause
 URL:            https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake
 Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
 Source2:        %{name}.service
-BuildRequires:  go >= 1.21
+BuildRequires:  go1.26 >= 1.26.10
 
 %description
 Snowflake proxy to help censored users connect to the Tor network

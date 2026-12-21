@@ -1,4 +1,46 @@
 -------------------------------------------------------------------
+Sun Dec 20 21:11:11 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 2.15.5:
+  * Update dependencies with security fixes for pion/dtls and
+    golang.org/x/net
+- Update to version 2.15.4:
+  * Update dependencies, including security fixes
+- Update to version 2.15.3:
+  * Proxy: fix a deadlock in fixed capacity proxies
+- Update to version 2.15.2:
+  * Proxy: apply the outbound address filter to srflx candidates
+  * Bump the minimum required Go version to 1.26.10
+- Update to version 2.15.0:
+  * Proxy: add the -interface option to filter the outbound
+    interface
+  * Proxy: only accept the first opened data channel
+  * Proxy: count a missing client IP as ?? in the stats
+  * Add support for three interactive connectivity types in the
+    broker, client and proxy
+- Update to version 2.14.1:
+  * Check type assertions and validate WebRTC offers and answers
+- Update to version 2.14.0:
+  * Proxy: honour the NextPoll field sent by the broker to adjust
+    the poll interval
+  * Update covert-dtls and improve its public API
+  * Ensure self-reported client counts are 0 or greater
+- Update to version 2.13.0:
+  * Proxy: set the covert-dtls config to randomizemimic by default
+- Update to version 2.12.0:
+  * Add covert-dtls to the proxy and the client
+  * Proxy: poll only if the default relay is reachable
+  * Proxy: disable periodic stats if SummaryInterval is 0
+  * Update the pion stack with a security fix
+  * Add support for multiple SQS channels
+  * Bump the minimum supported Go version to 1.23.0
+- Require go1.26 1.26.10 or newer, as upstream does since 2.15.2.
+  Name the package, as the generic go requirement is ambiguous on
+  SLE.
+- Remove the trailing dot from the summary (rpmlint
+  summary-ended-with-dot).
+
+-------------------------------------------------------------------
 Tue Mar 18 21:12:53 UTC 2025 - opensuse_buildservice@ojkastl.de
 
 - Update to version 2.11.0:
