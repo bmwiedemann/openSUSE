@@ -1,4 +1,43 @@
 -------------------------------------------------------------------
+Mon Dec 21 13:19:50 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 1.4.6:
+  * Fixed crash after converting a film (e.g. AVI) to SER
+  * Fixed crash when cropping, mirroring or otherwise transforming a
+    plate-solved image with OpenCV >= 5, and the build failure with
+    OpenCV 5.1
+  * Fixed crash when adding a FITS keyword with a value but no name
+  * Fixed crash when HD AutoStretch was enabled while a non-float
+    image was loaded
+  * Fixed PSF fitting converging on wrong solutions when the width
+    parameter became negative
+  * Fixed wrong Bayer pattern when saving CFA images to SER if their
+    row order was not given by the ROWORDER keyword
+  * Fixed sequence processing with SER or FITS sequence output and
+    `convert` hanging in some cases
+  * Fixed several drizzle issues: empty frames, clipped or rounded
+    weights, wrong colours with differing CFA patterns, integer
+    overflows, a memory leak and leaks on error paths
+  * Fixed deconvolution and planetary DFT registration ignoring the
+    FFTW planning strategy preference
+  * Fixed the `-i` (`--initfile`) option being ignored by the GUI
+  * Fixed Python scripts run with `pyscript` hanging on large output
+    and headless Siril exiting during the Python environment check
+  * Fixed Ha-OIII extraction of 16-bit images with a GBRG pattern
+  * Fixed opening FITS sequences from another directory
+  * Fixed the linked channels button not following the state set
+    from Python with `set_siril_stf_linked()`
+  * Fixed several sirilpy TorchHelper, ONNXHelper and JaxHelper
+    issues (GPU detection, CUDA/ROCm builds, ONNX Runtime install)
+  * Fixed PyTorch ROCm builds on Linux failing to use AMD GPUs
+  * Fixed siril-cli crashing when the first remote SPCC catalogue
+    mirror fails
+  * Added support for the Gaia DR4 astrometric and photometric
+    catalogues
+  * Added a choice of mirror servers for SIMBAD and VizieR queries
+  * Planetary DFT registration is faster
+
+-------------------------------------------------------------------
 Wed Oct 28 07:43:30 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to 1.4.5:
