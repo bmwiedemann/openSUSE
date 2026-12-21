@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sun Dec 20 12:10:40 UTC 2026 - Sebastian Wagner <sebix@sebix.at>
+
+- update to version 3.4:
+ -   **NEW**: Don't expand braces nested inside `${...}`, such as `${x:-{a,b}}`. Like Bash, `${` inhibits brace
+     expansion until its closing `}`.
+ -   **FIX**: `iexpand` no longer formats every value of a group before yielding the first result. A range is
+     streamed, even with text or other groups around it, and full expansion is faster.
+- update to version 3.3:
+ -   **NEW**: Require Python 3.11.5 or newer, as earlier 3.11 releases have broken possessive quantifiers.
+ -   **FIX**: Avoid catastrophic backtracking when a brace group contains long runs of zeros that look like a numeric
+     range but are not one.
+ -   **FIX**: Avoid recursion errors on patterns with many adjacent brace groups or long comma lists.
+ -   **FIX**: Raise the expansion limit exception as soon as adjacent brace groups exceed the limit, without parsing the
+     rest of them.
+ -   **FIX**: Avoid quadratic parse time on long patterns with many sequence-like groups, such as `{x..` repeated.
+
+-------------------------------------------------------------------
 Tue Nov 24 23:47:52 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 3.2.4:

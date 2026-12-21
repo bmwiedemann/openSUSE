@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-bracex
-Version:        3.2.4
+Version:        3.4
 Release:        0
 Summary:        Bash style brace expander
 License:        MIT
