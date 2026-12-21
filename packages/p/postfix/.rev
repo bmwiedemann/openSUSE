@@ -2840,4 +2840,12 @@ successfully tested on Tumbleweed x86_64</comment>
     <comment>1</comment>
     <requestid>1401439</requestid>
   </revision>
+  <revision rev="283" vrev="2">
+    <srcmd5>1f24f0c6adb258c5e26cddbfdd95c871</srcmd5>
+    <version>3.11.8</version>
+    <time>1797875392</time>
+    <user>dimstar_suse</user>
+    <comment>some fixes for postfix-config (forwarded request 1407578 from computersalat)</comment>
+    <requestid>1407580</requestid>
+  </revision>
 </revisionlist>
