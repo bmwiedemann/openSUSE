@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Mon Dec 21 06:16:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.16.1:
+  * MCP server keeps no record between calls of what it
+    showed: a body another agent (or a context that
+    dropped it) had been sent came back as "[shown
+    earlier]" without the code (#434); the same call now
+    gives the same answer, whoever sends it and however
+    often
+  * Inside one response a repeated definition is still
+    printed once, now marked "[shown above]" where its
+    body appears
+  * tilth-core unchanged, republished as 0.16.1
+
+-------------------------------------------------------------------
 Sun Dec 20 06:15:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.16.0:

@@ -51,4 +51,12 @@ Green on x86_64 and aarch64 across Tumbleweed, Slowroll and Leap
     <comment>Update tilth to 0.16.0: serde_json RUSTSEC-2026-0650 fix, MCP panic survival, re-vendored, licences re-derived.</comment>
     <requestid>1407450</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>1d68ead9fbbc23f58286e14598de1ce3</srcmd5>
+    <version>0.16.1</version>
+    <time>1797875557</time>
+    <user>dimstar_suse</user>
+    <comment>Update tilth to 0.16.1: MCP repeats return full bodies, no cross-call shown-earlier memory, re-vendored.</comment>
+    <requestid>1407663</requestid>
+  </revision>
 </revisionlist>
