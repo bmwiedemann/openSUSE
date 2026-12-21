@@ -1,5 +1,6 @@
---- a/scripts/rune/bundle-web.mjs
-+++ b/scripts/rune/bundle-web.mjs
+diff -ruN a/scripts/rune/bundle-web.mjs b/scripts/rune/bundle-web.mjs
+--- a/scripts/rune/bundle-web.mjs	2026-12-20 06:00:52.278808233 +0000
++++ b/scripts/rune/bundle-web.mjs	2026-12-20 06:00:57.147355903 +0000
 @@ -10,7 +10,6 @@
  import {parseArgs} from 'node:util'
  import path from 'node:path'
@@ -28,11 +29,12 @@
 +  // PATCH-FIX-OPENSUSE: sharp is unavailable offline; the red-dot overlay
 +  // on favicon-unread.png is cosmetic, ship the plain icon twice.
 +  await copyFile(icon, path.join(staging, 'favicon-unread.png'))
-   await writeFile(path.join(staging, 'index.html'), shell(messages.fr, index.directions.fr))
+   await writeFile(path.join(staging, 'index.html'), shell(messages.en, index.directions.en, 'en'))
    const uiVersion = process.env.CODENOMAD_RUNE_VERSION?.trim()
    if (uiVersion) await writeFile(path.join(staging, 'ui-version.json'), JSON.stringify({uiVersion}) + '\n')
---- a/scripts/rune/source.mjs
-+++ b/scripts/rune/source.mjs
+diff -ruN a/scripts/rune/source.mjs b/scripts/rune/source.mjs
+--- a/scripts/rune/source.mjs	2026-12-20 06:00:52.278808233 +0000
++++ b/scripts/rune/source.mjs	2026-12-20 06:00:57.147355903 +0000
 @@ -20,7 +20,9 @@
  
  export async function bundleMermaid(run, rune, target, staging) {

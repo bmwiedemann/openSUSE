@@ -15,19 +15,19 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-# 2.0.0 is a full rewrite (Rune desktop + Rust server, no Node runtime); disable the node dep generator so vendored package.json files emit no bogus npm(...) deps - nothing JS ships beyond the bundled plugin.
+# The 2.0.0 rewrite (Rune desktop + Rust server, no Node runtime) disables the node dep generator so vendored package.json files emit no bogus npm(...) deps - nothing JS ships beyond the bundled plugin.
 %global __nodejs_provides %{nil}
 %global __nodejs_requires %{nil}
 Name:           codenomad
-Version:        2.0.0
+Version:        2.0.3
 Release:        0
 Summary:        AI coding command center (Rune desktop)
-# Upstream is MIT. License derived over the shipped trees (offline cargo metadata reachability for codenomad-rune-app on Linux+wasm32 and codenomad-rs, 426+293 crates; offered alternatives listed, as before).
-# Apache-2.0 WITH LLVM-exception via aws-lc-rs, BSL-1.0 via ring, CDLA-Permissive-2.0 via webpki-roots, Unicode-3.0 via ICU crates, OFL-1.1 = Inter/Plex fonts (embedded + public/); GPL-2.0-only is self_cell's alternative shipped under Apache-2.0, LGPL-2.1-or-later r-efi's under MIT/Apache-2.0; bundled plugin JS deps are all MIT; MPL-2.0 via avif-parse, BSD-2-Clause via rav1d/zerocopy. Re-derive on every bump.
-License:        MIT AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND ISC AND BSD-3-Clause AND 0BSD AND MIT-0 AND CC0-1.0 AND Unicode-3.0 AND Zlib AND Unlicense AND CDLA-Permissive-2.0 AND BSL-1.0 AND OFL-1.1 AND GPL-2.0-only AND LGPL-2.1-or-later AND BSD-2-Clause AND MPL-2.0
+# Upstream is MIT. License derived over the shipped trees (offline cargo metadata reachability for codenomad-rune-app on Linux+wasm32 and codenomad-rs, 400+279 crates; offered alternatives listed, as before).
+# Apache-2.0 WITH LLVM-exception via rustix/linux-raw-sys family, BSL-1.0 via ring, CDLA-Permissive-2.0 via webpki-roots/webpki-root-certs cert bundles, Unicode-3.0 via ICU crates, OFL-1.1 = Inter/Plex fonts (embedded + public/); GPL-2.0-only is self_cell's alternative shipped under Apache-2.0, LGPL-2.1-or-later r-efi's under MIT/Apache-2.0; bundled plugin JS deps are all MIT; MPL-2.0 via avif-parse. Re-derive on every bump.
+License:        MIT AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND ISC AND BSD-3-Clause AND 0BSD AND MIT-0 AND CC0-1.0 AND Unicode-3.0 AND Zlib AND Unlicense AND CDLA-Permissive-2.0 AND BSL-1.0 AND OFL-1.1 AND GPL-2.0-only AND LGPL-2.1-or-later AND MPL-2.0
 URL:            https://github.com/NeuralNomadsAI/CodeNomad
 Source0:        %{name}-%{version}.tar.gz
-# Root-workspace vendor tree: /usr/lib/obs/service/cargo_vendor --src CodeNomad-2.0.0 --outdir vendor-out --compression zst --tag crates --update false
+# Root-workspace vendor tree: /usr/lib/obs/service/cargo_vendor --src CodeNomad-2.0.3 --outdir vendor-out --compression zst --tag crates --update false
 # Repack deletions (+.cargo-checksum.json repair): Windows-only binaries (winapi/windows *.a, webview2/libloading *.dll, system-deps test .a, ring nasm/win32 .o - Linux builds ring from shipped .S) and rune-highlights' highlights.wasm (rebuilt in %%build from Source5).
 Source1:        vendor-crates.tar.zst
 # server-rs vendor tree (standalone workspace): the OBS service cannot vendor it (path dep codenomad-tls-pin escapes its temp root), so plain (cd packages/server-rs && cargo vendor --locked vendor-server-out), repacked under vendor-crates/ and kept as a separate tree (%%prep appends its source replacement); same deletions+repair (aws-lc-sys nasm *.obj too).
@@ -37,10 +37,10 @@ Source2:        vendor-server.tar.zst
 Source3:        vendor-wbindgen.tar.zst
 # wasm-bindgen-cli 0.2.130 from crates.io (upstream Cargo.lock pin; Factory ships only 0.2.100): https://crates.io/api/v1/crates/wasm-bindgen-cli/0.2.130/download
 Source4:        wasm-bindgen-cli-0.2.130.tar.gz
-# @pierre/highlights 0.2.0 WAT sources (packages/highlights/{src,scripts} of pierre tag highlights-v0.2.0, repacked); scripts/build.ts patched via Source15 to drive system wat2wasm (Source7) - its unoptimized output is what rune-highlights embeds.
-Source5:        pierre-highlights-0.2.0.tar.gz
-# Rune tools/mermaid-wasm + crates/rune-mermaid subtree at the Cargo.toml-pinned rev (66711e01, repacked); builds mermaid.wasm in %%build.
-Source6:        rune-66711e01-tools.tar.gz
+# @pierre/highlights 0.7.0 WAT sources (packages/highlights/src + packages/wat-tools/{core.ts,highlights.ts,index.ts,wat} of pierre tag highlights-v0.7.0, repacked); wat-tools patched via Source15 to drive system wat2wasm (Source7) - its unoptimized output is what rune-highlights embeds.
+Source5:        pierre-highlights-0.7.0.tar.gz
+# Rune tools/mermaid-wasm + crates/rune-mermaid (+ rune-alloc sort.rs/sort_tests.rs) subtree at the Cargo.toml-pinned rev (6b550695, repacked); builds mermaid.wasm in %%build.
+Source6:        rune-6b550695-tools.tar.gz
 # wabt 1.0.39 sources (@pierre/highlights' pinned version; no Factory package; two unused .wasm test modules stripped at repack), built in %%build for wat2wasm only: https://github.com/WebAssembly/wabt/archive/refs/tags/1.0.39.tar.gz
 Source7:        wabt-1.0.39.tar.gz
 # PicoSHA2 header at wabt 1.0.39's submodule pin (the GitHub archive
@@ -57,13 +57,13 @@ Source12:       node_modules.sums
 Source13:       codenomad-jsdeps.package.json
 # Driver that builds highlights.wasm from Source5 (see Source5).
 Source14:       codenomad-build-highlights.mjs
-# build.ts patch for Source5 (system wat2wasm, no Binaryen pass), applied manually in %%prep - it does not apply to Source0, hence a Source:, not a Patch:.
+# wat-tools patch for Source5 (system wat2wasm, no Binaryen pass), applied manually in %%prep - it does not apply to Source0, hence a Source:, not a Patch:.
 Source15:       codenomad-highlights-wat2wasm.patch
 # From-source esbuild 0.28.2 (Go proxy repack with x/sys c0bba94a).
 Source20:       esbuild-0.28.2.tar.gz
 Source21:       go-x-sys-c0bba94a.tar.gz
 # Source-Binary-Exception: go-x-sys-c0bba94a.tar.gz:x-sys/windows/testdata/ev-signed-file.exe -- test-data: Authenticode test fixture never executed
-# Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/webview2-com-sys-0.39.1/*/* -- other-platform: Windows MSVC import libraries, never used on Linux
+# Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/webview2-com-sys-0.39.1/*/*.lib -- other-platform: Windows MSVC import libraries, never used on Linux
 # Source-Binary-Exception: vendor-crates.tar.zst:vendor-crates/windows_*_msvc-0.52.6/lib/windows.0.52.0.lib -- other-platform: Windows MSVC import libraries, never used on Linux
 # Source-Binary-Exception: vendor-server.tar.zst:vendor-crates/windows_*_msvc/lib/windows.0.52.0.lib -- other-platform: Windows MSVC import libraries, never used on Linux
 # Source-Binary-Exception: vendor-wbindgen.tar.zst:vendor-crates/windows_*_msvc/lib/windows.0.52.0.lib -- other-platform: Windows MSVC import libraries, never used on Linux
@@ -74,9 +74,12 @@ Patch0:         %{name}-esbuild-plugin-build.patch
 # sharp favicon overlay (cosmetic), redirect the mermaid guest to
 # Source6 (CODENOMAD_RUNE_MERMAID_GUEST), fix the versioned path.
 Patch1:         %{name}-offline-web-bundle.patch
-# PATCH-FIX-UPSTREAM codenomad-test-fixture-deadlines.patch gh#NeuralNomadsAI/CodeNomad#2742 -- test
-# fixture hang guards raised (15s/5s budgets flake on loaded builders).
-Patch2:         %{name}-test-fixture-deadlines.patch
+# PATCH-FIX-UPSTREAM codenomad-clipping-test-view-fn.patch: backport
+# NeuralNomadsAI/CodeNomad#3070 -- test closure vs Runtime::new fn pointer.
+Patch2:         %{name}-clipping-test-view-fn.patch
+# PATCH-FIX-UPSTREAM codenomad-lazy-virtual-selection.patch: backport
+# NeuralNomadsAI/CodeNomad#3077 -- virtualized-step drag selection was dropped.
+Patch3:         %{name}-lazy-virtual-selection.patch
 # Distro default Node.js via nodejs-common file deps (boo#1289933):
 # literal paths - the scheduler does not expand the bindir macro
 # here. Build time only: the web bundle scripts run under it.
@@ -227,7 +230,7 @@ install -D -m0644 codenomad.desktop %{buildroot}%{_datadir}/applications/codenom
 export CARGO_NET_OFFLINE=true
 # Upstream CI runs the crate tests headless (dev profile,
 # cargo test --locked --workspace); the shipped crate only.
-# Threads=2: loaded builders starve the poll loops (Patch2).
+# Threads=2: loaded builders starve the poll loops; upstream #2742 fixture budgets are in-tree.
 cargo test --locked --offline -j %{jobs} -p codenomad-rune-app -- --test-threads=2
 # Shipped payload shape (sources maps are not part of the bundle).
 test -s %{buildroot}%{_bindir}/plugins/codenomad/plugin.mjs

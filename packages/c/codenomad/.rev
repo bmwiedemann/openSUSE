@@ -58,4 +58,13 @@
 - Leap 16.1 x86_64 red: Leap rust lacks wasm32 stdlib; TW ships it.</comment>
     <requestid>1406900</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>7b5ba441715c9f883df14787d7f052b4</srcmd5>
+    <version>2.0.3</version>
+    <time>1797875399</time>
+    <user>dimstar_suse</user>
+    <comment>Update codenomad to 2.0.3: Pierre highlights 0.7.0, Rune tools refresh, @opencode 2.6.4.
+- Drop codenomad-test-fixture-deadlines.patch: merged upstream (gh#2742).</comment>
+    <requestid>1407485</requestid>
+  </revision>
 </revisionlist>

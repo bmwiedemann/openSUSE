@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sun Dec 20 06:01:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.0.3:
+  * 2.0.1/2.0.2: CJK and Linux X11 IME fixes, web prompt-send
+    freeze, font preferences, paired recents/transcript fixes;
+    OpenCode 2.6.4 qualified (2.4.2 minimum).
+  * 2.0.3: browser locale and service-worker
+    recovery, web CJK/IME fixes, local Remote
+    Access approval and updater sorting.
+- Refresh vendored trees for 2.0.3 (cargo root/server,
+  @opencode JS 2.6.4, @pierre/highlights 0.7.0, Rune
+  mermaid tools at the new pin). License re-derived.
+- Drop codenomad-test-fixture-deadlines.patch
+  (upstream #2742 is in-tree); %check stays at
+  --test-threads=2.
+- Rebase codenomad-offline-web-bundle.patch; refresh
+  codenomad-highlights-wat2wasm.patch for 0.7.0
+  wat-tools and repoint codenomad-build-highlights.mjs.
+- Add codenomad-clipping-test-view-fn.patch and
+  codenomad-lazy-virtual-selection.patch: backport upstream
+  #3070 + #3077, both required by the pinned Rune rev.
+
+-------------------------------------------------------------------
 Thu Dec 17 06:10:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.0.0:
