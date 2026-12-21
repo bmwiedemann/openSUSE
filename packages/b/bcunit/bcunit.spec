@@ -19,7 +19,7 @@
 %define soname  libbcunit
 %define sover   1
 Name:           bcunit
-Version:        5.4.102
+Version:        5.4.126
 Release:        0
 Summary:        Provide C programmers basic testing functionality
 License:        LGPL-2.0-or-later
@@ -35,7 +35,11 @@ Patch2:         bcunit-sover.patch
 # PATCH-FIX-UPSTREAM
 Patch3:         set_current_version.patch
 BuildRequires:  cmake >= 3.22
-BuildRequires:  git-core >= 1.7.10
+%if 0%{?suse_version} < 1600
+BuildRequires:  gcc8-c++
+%else
+BuildRequires:  gcc-c++
+%endif
 BuildRequires:  pkgconfig
 
 %description
@@ -58,6 +62,7 @@ This package installs the BCUnit development files.
 %package doc
 Summary:        BCUnit documentation
 Requires:       %{soname}%{sover} = %{version}
+BuildArch:      noarch
 
 %description doc
 BCUnit is a unit testing framework for C.
@@ -74,6 +79,10 @@ This package installs the BCUnit shared library.
 %autosetup -p1
 
 %build
+%if 0%{?suse_version} < 1600
+export CC=/usr/bin/gcc-8
+export CXX=/usr/bin/g++-8
+%endif
 %cmake \
   -DENABLE_BCUNIT_DOC=ON
 %cmake_build
