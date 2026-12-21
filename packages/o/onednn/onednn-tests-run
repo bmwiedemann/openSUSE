@@ -1,0 +1,98 @@
+#!/bin/sh
+# Run the upstream benchdnn smoke correctness batches against the
+# installed oneDNN library and the installed benchdnn tool.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir="@BINDIR@"
+datadir="@DATADIR@"
+benchdnn="$bindir/benchdnn"
+inputs="$datadir/benchdnn/inputs"
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/onednn-tests.XXXXXX") || {
+    echo "cannot create a work directory" >&2
+    echo "SUMMARY: pass=0 fail=0 skip=0"
+    exit 1
+}
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+if [ ! -x "$benchdnn" ]; then
+    echo "benchdnn not found at $benchdnn" >&2
+    echo "SUMMARY: pass=0 fail=0 skip=0"
+    exit 1
+fi
+if [ ! -d "$inputs" ]; then
+    echo "benchdnn inputs not found at $inputs" >&2
+    echo "SUMMARY: pass=0 fail=0 skip=0"
+    exit 1
+fi
+
+LC_ALL=C
+export LC_ALL
+
+pass=0
+fail=0
+skip=0
+ran=0
+
+for dir in "$inputs"/*/; do
+    [ -d "$dir" ] || continue
+    driver=$(basename "$dir")
+    batch="test_${driver}_smoke"
+    [ -f "$dir/$batch" ] || continue
+    ran=$((ran + 1))
+    log="$work/$driver.log"
+    ( cd "$dir" && timeout 900 "$benchdnn" --mode=C -v2 --engine=cpu \
+        "--$driver" "--batch=$batch" ) >"$log" 2>&1
+    rc=$?
+
+    stats=$(grep -E '^tests:[0-9]+ passed:[0-9]+ skipped:[0-9]+ ' "$log" | tail -n 1)
+    if [ -z "$stats" ]; then
+        echo "FAIL $driver (no benchdnn summary line, exit $rc)"
+        tail -n 80 "$log" | while IFS= read -r line; do printf '    %s\n' "$line"; done
+        fail=$((fail + 1))
+        continue
+    fi
+
+    p=$(printf '%s\n' "$stats" | grep -o 'passed:[0-9]*' | cut -d: -f2)
+    s=$(printf '%s\n' "$stats" | grep -o 'skipped:[0-9]*' | cut -d: -f2)
+    u=$(printf '%s\n' "$stats" | grep -o 'unimplemented:[0-9]*' | cut -d: -f2)
+    ia=$(printf '%s\n' "$stats" | grep -o 'invalid_arguments:[0-9]*' | cut -d: -f2)
+    f=$(printf '%s\n' "$stats" | grep -o 'failed:[0-9]*' | cut -d: -f2)
+
+    if [ "$rc" -ne 0 ] || [ "$f" -ne 0 ]; then
+        echo "FAIL $driver (exit $rc, $f failed)"
+        tail -n 80 "$log" | while IFS= read -r line; do printf '    %s\n' "$line"; done
+        pass=$((pass + p))
+        if [ "$f" -gt 0 ]; then
+            fail=$((fail + f))
+        else
+            fail=$((fail + 1))
+        fi
+    elif [ "$ia" -gt 0 ]; then
+        echo "FAIL $driver ($ia invalid argument cases)"
+        tail -n 80 "$log" | while IFS= read -r line; do printf '    %s\n' "$line"; done
+        pass=$((pass + p))
+        skip=$((skip + s + u))
+        fail=$((fail + ia))
+    else
+        pass=$((pass + p))
+        skip=$((skip + s + u))
+        if [ "$((s + u))" -gt 0 ]; then
+            reason=$(grep -m1 '\[SKIP\]' "$log" | sed -e 's/^[[:space:]]*//' -e 's| (.*\.cpp:[0-9]*)$||')
+            echo "skip $driver (benchdnn skipped=$s unimplemented=$u; first: ${reason:-no reason line})"
+        fi
+        echo "ok $driver (passed=$p)"
+    fi
+done
+
+if [ "$ran" -lt 20 ]; then
+    echo "expected at least 20 benchdnn smoke batches, found $ran" >&2
+    fail=$((fail + 1))
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+if [ "$fail" -gt 0 ] || [ "$pass" -eq 0 ]; then
+    exit 1
+fi
+exit 0

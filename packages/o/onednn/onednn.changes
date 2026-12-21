@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 18 06:26:55 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add onednn-tests with a runner for the upstream benchdnn smoke
+  correctness batches. Run /usr/libexec/onednn-tests/run to check
+  the installed library and benchdnn. Not built on Leap 15, where
+  libexec is /usr/lib.
+
+-------------------------------------------------------------------
 Sat Oct 24 04:48:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.14:

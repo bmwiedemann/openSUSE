@@ -45,6 +45,7 @@ Summary:        oneAPI Deep Neural Network Library (oneDNN)
 License:        Apache-2.0
 URL:            https://github.com/uxlfoundation/oneDNN
 Source0:        https://github.com/uxlfoundation/oneDNN/archive/v%{version}/oneDNN-%{version}.tar.gz
+Source1:        onednn-tests-run
 # PATCH-FIX-UPSTREAM doxygen-mainpage-path.patch -- Doxyfile.in points
 # USE_MDFILE_AS_MAINPAGE at a relative path unresolvable in out-of-source
 # builds; fatal since upstream turned doxygen warnings into errors
@@ -128,6 +129,21 @@ BuildArch:      noarch
 The reference documentation for the Intel Math Kernel Library can be installed
 with this package.
 
+%if 0%{?suse_version} > 1500
+%package tests
+Summary:        Upstream benchdnn tests for oneDNN
+Requires:       benchdnn = %{version}-%{release}
+Requires:       coreutils
+Requires:       grep
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+The upstream benchdnn smoke correctness batches for the installed oneDNN
+library and the installed benchdnn tool. Run
+%{_libexecdir}/onednn-tests/run to test the installed build.
+%endif
+
 %package -n %{libname}
 Summary:        Header files of Intel Math Kernel Library
 
@@ -186,6 +202,17 @@ install -D build/tests/benchdnn/benchdnn %{buildroot}/%{_bindir}/benchdnn
 # move install shared lib
 mkdir -vp %{buildroot}%{_datadir}/benchdnn
 cp -vr build/tests/benchdnn/inputs  %{buildroot}%{_datadir}/benchdnn
+# install the runner for the upstream benchdnn smoke correctness batches
+%if 0%{?suse_version} > 1500
+smoke_count=$(find build/tests/benchdnn/inputs -name 'test_*_smoke' | wc -l)
+[ "$smoke_count" -ge 20 ] || { echo "expected at least 20 benchdnn smoke batches, found $smoke_count" >&2; exit 1; }
+install -D -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/onednn-tests/run
+sed -i -e 's|@BINDIR@|%{_bindir}|g' -e 's|@DATADIR@|%{_datadir}|g' %{buildroot}%{_libexecdir}/onednn-tests/run
+if grep -q -e '@BINDIR@' -e '@DATADIR@' %{buildroot}%{_libexecdir}/onednn-tests/run; then
+    echo 'unexpanded placeholder in the onednn-tests runner' >&2
+    exit 1
+fi
+%endif
 %ifarch aarch64
 # Drop upstream's install of the bundled KleidiAI: it is linked into
 # libdnnl statically (no shared lib shipped), so the headers, cmake
@@ -232,6 +259,12 @@ popd
 
 %files doc
 %{_docdir}/%{name}
+
+%if 0%{?suse_version} > 1500
+%files tests
+%license LICENSE
+%{_libexecdir}/onednn-tests/
+%endif
 
 %files -n %{libname}
 %license LICENSE
