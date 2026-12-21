@@ -26,6 +26,7 @@ License:        LGPL-2.1+
 Group:          Productivity/File utilities
 Url:            https://sourceforge.net/projects/libcsv/
 Source0:        http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
+Source1:        libcsv-tests.run
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 
 %description
@@ -50,6 +51,16 @@ libcsv is a CSV library written in ANSI C89 that can read and write
 CSV data. It provides an interface using callback functions to handle
 parsed fields and rows and can parse improperly formatted CSV files.
 
+%package tests
+Summary:        Upstream testsuite for %{name}
+Group:          Development/Tools/Testing
+Requires:       coreutils
+Requires:       sed
+
+%description tests
+Upstream functional tests for libcsv. Install libcsv-tests and run
+%{_libexecdir}/libcsv-tests/run to validate the installed library.
+
 %prep
 %setup -q
 
@@ -58,8 +69,15 @@ parsed fields and rows and can parse improperly formatted CSV files.
  --disable-static
 make %{?_smp_mflags}
 
+# Build the check_PROGRAMS test program without running the suite.
+%make_build check TESTS=
+
 %install
 %make_install
+
+# check_csv is built by check_PROGRAMS and is not installed by make install.
+install -D -m 0755 .libs/check_csv %{buildroot}%{_libexecdir}/libcsv-tests/bin/check_csv
+install -D -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/libcsv-tests/run
 
 # Remove libtool config files
 find %{buildroot} -type f -name "*.la" -delete -print
@@ -81,5 +99,8 @@ make check %{?_smp_mflags}
 %files -n libcsv%{so_ver}
 %defattr(-,root,root,-)
 %{_libdir}/libcsv.so.%{so_ver}*
+
+%files tests
+%{_libexecdir}/libcsv-tests
 
 %changelog

@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 17 23:15:53 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add libcsv-tests with the upstream check_csv test program.
+  Run /usr/libexec/libcsv-tests/run (or /usr/lib/libcsv-tests/run
+  on Leap 15) to test the installed library.
+
+-------------------------------------------------------------------
 Thu Feb  2 01:35:18 UTC 2017 - jengelh@inai.de
 
 - Trim filler words from description
