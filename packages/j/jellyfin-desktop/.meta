@@ -1,0 +1,4 @@
+<package name="jellyfin-desktop" project="openSUSE:Factory">
+  <title>Jellyfin desktop client</title>
+  <description>Jellyfin Desktop is a Jellyfin desktop client built with Qt WebEngine and libmpv.</description>
+</package>

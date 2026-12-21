@@ -1,0 +1,5 @@
+-------------------------------------------------------------------
+Sun Dec 20 08:22:36 UTC 2026 - Guo Yunhe <i@guoyunhe.me>
+
+- Initial package of jellyfin-desktop 2.0.0.
+- Add mpvqt-1.2.0-compat.patch to fix the build against mpvqt 1.2.0.
