@@ -19,7 +19,7 @@
 %define so_ver 10
 %define __builder ninja
 Name:           cfitsio
-Version:        4.7.0
+Version:        4.8.0
 Release:        0
 Summary:        Library for manipulating FITS data files
 License:        NASA-1.3
