@@ -44,7 +44,8 @@ BuildRequires:  swig
 BuildRequires:  pkgconfig(gdlib)
 BuildRequires:  pkgconfig(libusb-1.0)
 BuildRequires:  pkgconfig(libxml-2.0)
-BuildRequires:  pkgconfig(lua)
+# Hamlib 4.7.2 supports Lua >= 5.2 up to 5.4
+BuildRequires:  pkgconfig(lua5.4)
 BuildRequires:  pkgconfig(python3)
 BuildRequires:  pkgconfig(tcl)
 
@@ -119,6 +120,7 @@ other shack hardware.
 %autosetup -p1
 
 %build
+export LUA=%{_bindir}/lua5.4
 autoreconf -fiv
 %configure \
   --with-perl-binding \

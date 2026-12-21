@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sun Dec 20 23:01:09 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Build against Lua 5.4: Hamlib 4.7.2 only accepts Lua >= 5.2, < 5.5, while the default Lua in Tumbleweed is now 5.5.
+
+-------------------------------------------------------------------
 Mon Nov 16 15:30:00 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Add hamlib-swig-py3.patch: replace obsolete PyInt_FromLong with

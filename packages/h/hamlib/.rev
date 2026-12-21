@@ -260,4 +260,12 @@
     <comment>Modernize PyInt_FromLong to PyLong_FromLong in bindings/hamlib.swg</comment>
     <requestid>1398082</requestid>
   </revision>
+  <revision rev="31" vrev="3">
+    <srcmd5>757490d077594277f454ffbeaaf299be</srcmd5>
+    <version>4.7.2</version>
+    <time>1797875568</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1407671</requestid>
+  </revision>
 </revisionlist>
