@@ -55,6 +55,8 @@ Group:          Development/Languages/C and C++
 URL:            https://www.swig.org/
 Source:         https://prdownloads.sourceforge.net/%{origname}/%{origname}-%{version}.tar.gz
 Source1:        %{origname}.rpmlintrc
+# PATCH-FIX-UPSTREAM swig-4.5.1-ruby-4.1-typeddata-test.patch 441dbf3deb1d8e -- Ruby 4.1 does not embed non-thread-safe TypedData; adjust the testcase
+Patch0:         swig-4.5.1-ruby-4.1-typeddata-test.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  bison >= 3.5

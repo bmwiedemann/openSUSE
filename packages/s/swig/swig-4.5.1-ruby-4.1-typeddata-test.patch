@@ -1,0 +1,116 @@
+From: William S Fulton <wsf@fultondesigns.co.uk>
+Date: Fri, 11 Dec 2026 20:48:20 +0000
+Subject: [PATCH] [Ruby] Fix ruby_typeddata_embedded testcase for Ruby 4.1
+References: https://github.com/swig/swig/commit/441dbf3deb1d8e
+
+Ruby 4.1 no longer embeds the TypedData wrapper of a SWIG object in the
+object slot. An embeddable type is only embedded if its dfree function is
+NULL or RUBY_DEFAULT_FREE, or if the type has the RUBY_TYPED_THREAD_SAFE_FREE
+flag. The flag declares that dfree can run on any thread, in parallel with
+other dfree functions and Ruby code. SWIG's dfree runs C++ destructors,
+%freefunc functions, director destructors and the object tracking code,
+which changes a global st_table without a lock. It cannot make that promise,
+so the flag is not set. The wrapper is then allocated separately, as on Ruby
+3.2 and earlier. Ruby frees it after calling dfree because the type is
+embeddable, so it is not leaked.
+
+RTYPEDDATA_EMBEDDED_P was also made internal only in Ruby 4.1, so the test
+now checks with RTYPEDDATA_TYPE that the descriptor requests embedding, and
+checks actual embeddedness only on Ruby 3.3 to 4.0, comparing
+RTYPEDDATA_GET_DATA with the address of the data member.
+
+Adapted for 4.5.1: the test helpers keep their swig_ prefix and the
+CHANGES.current hunk is omitted.
+
+--- swig-4.5.1.orig/Examples/test-suite/ruby_typeddata_embedded.i	2026-09-03 20:20:57.000000000 +0200
++++ swig-4.5.1/Examples/test-suite/ruby_typeddata_embedded.i	2026-12-15 15:26:48.551699112 +0100
+@@ -4,8 +4,8 @@
+    slot (RUBY_TYPED_EMBEDDABLE) on Ruby 3.3 and later. If the per-class cext_type
+    descriptor does not request embedding, the swig_ruby_wrapped_object is malloc'd
+    and, because the free callback skips ruby_xfree when embedding is compiled in,
+-   leaked on every object. The runme checks that a wrapped object really is
+-   embedded so the leak can not silently come back. */
++   leaked on every object. The runme checks that the descriptor requests embedding
++   so the leak can not silently come back. */
+ 
+ %inline %{
+ class Thing {
+@@ -14,12 +14,23 @@
+   Thing(int v) : value(v) {}
+ };
+ 
++/* True when obj's TypedData descriptor requests embedding. Always false on Ruby older than 3.3. */
++bool swig_wrapper_embeddable(VALUE obj) {
++#ifdef TYPED_DATA_EMBEDDED
++  return (RTYPEDDATA_TYPE(obj)->flags & RUBY_TYPED_EMBEDDABLE) != 0;
++#else
++  (void)obj;
++  return false;
++#endif
++}
++
+ /* True when obj's TypedData wrapper is stored inside the Ruby object slot rather
+    than a separate allocation. Always false on Ruby older than 3.3, which has no
+    embedding support. */
+ bool swig_wrapper_embedded(VALUE obj) {
+ #ifdef TYPED_DATA_EMBEDDED
+-  return RTYPEDDATA_EMBEDDED_P(obj) ? true : false;
++  /* The data of an embedded wrapper is at the data member. RTYPEDDATA_EMBEDDED_P is internal only from Ruby 4.1. */
++  return RTYPEDDATA_GET_DATA(obj) == (void *)&RTYPEDDATA(obj)->data;
+ #else
+   (void)obj;
+   return false;
+--- swig-4.5.1.orig/Examples/test-suite/ruby/ruby_typeddata_embedded_runme.rb	2026-09-03 20:20:57.000000000 +0200
++++ swig-4.5.1/Examples/test-suite/ruby/ruby_typeddata_embedded_runme.rb	2026-12-15 15:26:58.558815578 +0100
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env ruby
+ #
+-# Verify that wrapped objects use Ruby's embedded TypedData slot on Ruby 3.3+.
++# Verify that wrapped objects can use Ruby's embedded TypedData slot on Ruby 3.3+.
+ #
+ 
+ require 'swig_assert'
+@@ -12,8 +12,12 @@
+ swig_assert_equal(42, thing.value, binding)
+ 
+ # From Ruby 3.3 the per-class descriptor enables RUBY_TYPED_EMBEDDABLE, so the
+-# wrapper is embedded in the object slot. Without it the wrapper is malloc'd and
++# wrapper can be embedded in the object slot. Without it the wrapper is malloc'd and
+ # leaked, since the free callback no longer releases it.
+ if RUBY_VERSION >= "3.3"
+-  swig_assert(swig_wrapper_embedded(thing), binding, "wrapper should be embedded on Ruby >= 3.3")
++  swig_assert(swig_wrapper_embeddable(thing), binding, "wrapper should be embeddable on Ruby >= 3.3")
++  # Ruby 4.1 only embeds the data of a type whose free function is thread safe, which SWIG's is not
++  if RUBY_VERSION < "4.1"
++    swig_assert(swig_wrapper_embedded(thing), binding, "wrapper should be embedded on Ruby 3.3 to 4.0")
++  end
+ end
+--- swig-4.5.1.orig/Lib/ruby/rubyhead.swg	2026-09-03 20:20:57.000000000 +0200
++++ swig-4.5.1/Lib/ruby/rubyhead.swg	2026-12-15 15:26:43.325842790 +0100
+@@ -123,7 +123,13 @@
+    '#ifdef RUBY_TYPED_FREE_IMMEDIATELY' and is simply absent on older Ruby. Ruby
+    3.3+ additionally defines TYPED_DATA_EMBEDDED and can store the small, fixed
+    size swig_ruby_wrapped_object inside the object slot rather than a separate
+-   malloc; that embedding also needs FREE_IMMEDIATELY. */
++   malloc; that embedding also needs FREE_IMMEDIATELY. Ruby 4.1 embeds it only if
++   RUBY_TYPED_THREAD_SAFE_FREE declares that the free function can run on any
++   thread at the same time as other free functions and Ruby code. SWIG's free
++   function runs destructors, %freefunc functions and the object tracking code,
++   which cannot promise that, so the flag is not set and Ruby 4.1 allocates the
++   wrapper separately. Ruby frees the wrapper of an embeddable type whether or not
++   it is embedded. */
+ #ifdef RUBY_TYPED_FREE_IMMEDIATELY
+ # ifdef TYPED_DATA_EMBEDDED
+ #  define SWIG_RUBY_TYPED_DATA_FLAGS (RUBY_TYPED_FREE_IMMEDIATELY | RUBY_TYPED_EMBEDDABLE)
+--- swig-4.5.1.orig/Lib/ruby/rubyrun.swg	2026-09-03 20:20:57.000000000 +0200
++++ swig-4.5.1/Lib/ruby/rubyrun.swg	2026-12-15 15:26:43.326067444 +0100
+@@ -181,7 +181,8 @@
+  * SWIG_Ruby_free_swig_type()
+  *
+  * Generic free callback for the TypedData wrapper. It forwards to the per-object
+- * free function recorded in the wrapper, if one was set, then frees the wrapper.
++ * free function recorded in the wrapper, if one was set. Before Ruby 3.3 it then
++ * frees the wrapper. Ruby 3.3 and later free it themselves, see SWIG_RUBY_TYPED_DATA_FLAGS.
+  * --------------------------------------------------------------------------- */
+ static void SWIG_Ruby_free_swig_type(void *data) {
+   struct swig_ruby_wrapped_object *wrobj = (struct swig_ruby_wrapped_object *)data;

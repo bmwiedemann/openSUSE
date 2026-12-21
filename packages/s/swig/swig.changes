@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 15 14:27:30 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Adjust the Ruby TypedData embedded testcase for Ruby 4.1
+  * add swig-4.5.1-ruby-4.1-typeddata-test.patch (backport of
+    upstream 441dbf3): Ruby 4.1 only embeds non-thread-safe
+    TypedData on the heap, which it frees itself
+
+-------------------------------------------------------------------
 Mon Sep 28 12:50:55 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - fix typo
