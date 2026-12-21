@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sun Dec 20 19:14:43 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 20261220
+  * The new datadir parameter forces the game data directory
+    instead of searching the default locations.
+  * Shareware demos can be played back again when running the
+    registered version. The shorter shareware demo header is
+    converted on the fly and the levels are loaded from
+    huntbgin.rtl, if it is found in the data directory.
+  * The episodes found in the data directory are no longer added to
+    the episode menu when a custom level file is given with
+    filertl.
+- Delete 0001-DrawWallPost-fix-the-previous-fix.patch,
+  0002-Better-fix-for-the-fix.patch (merged)
+
+-------------------------------------------------------------------
 Fri Dec 18 23:06:21 UTC 2026 - Ich <ej@inai.de>
 
 - Update to release 20261218

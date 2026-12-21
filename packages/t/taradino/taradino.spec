@@ -17,7 +17,7 @@
 
 
 Name:           taradino
-Version:        20261218
+Version:        20261220
 Release:        0
 Summary:        SDL port of the Rise of the Triad engine
 License:        GPL-2.0-or-later
@@ -25,8 +25,6 @@ Group:          Amusements/Games/3D/Shoot
 #URL:            https://icculus.org/rott/
 URL:            https://github.com/fabiangreffrath/taradino
 Source:         https://github.com/fabiangreffrath/taradino/archive/refs/tags/%version.tar.gz
-Patch1:         0001-DrawWallPost-fix-the-previous-fix.patch
-Patch2:         0002-Better-fix-for-the-fix.patch
 BuildRequires:  c++_compiler
 BuildRequires:  cmake
 BuildRequires:  pkg-config
