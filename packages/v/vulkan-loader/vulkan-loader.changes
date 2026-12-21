@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec 16 12:15:09 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to tag SDK-1.4.370.0
+  * Support Guarded Control Stack in aarch64 assembly
+  * Fixed an infinite loop in terminator_EnumeratePhysicalDeviceGroups
+  * Add VK_SEC_ubm_surface support
+  * Fix double free of reused group in EnumeratePhysicalDeviceGroups
+
+-------------------------------------------------------------------
 Mon Sep 28 23:01:16 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to tag SDK-1.4.363.0

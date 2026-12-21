@@ -535,4 +535,12 @@ break cycle to pkgconfig(vulkan)</comment>
     <comment>- Update to tag SDK-1.4.363.0</comment>
     <requestid>1381540</requestid>
   </revision>
+  <revision rev="67" vrev="1">
+    <srcmd5>5cc461ba244b5e2aad6ec7d1926fb332</srcmd5>
+    <version>1.4.370</version>
+    <time>1797875374</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to tag SDK-1.4.370.0</comment>
+    <requestid>1406622</requestid>
+  </revision>
 </revisionlist>
