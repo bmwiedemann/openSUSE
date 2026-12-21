@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Mon Dec 21 01:05:18 UTC 2026 - Jehu Marcos Herrera Puentes <jehuherrerap@hotmail.com>
+
+- Bump to version 2.11.0:
+  * ui: Fix refresh artwork after closing the dialog
+  * l10n: update Russian translation (#125)
+  * appimage: Fix the appimage failing under SDL3 distros
+  * Update translations
+  * ui: Add relative last played in the app grid
+  * l10n: fix to Russian entries in .desktop file (#124)
+  * l10n: add Russian translation to .desktop file (#123)
+  * ui: New logo
+  * l10n: add Chinese translation (#116)
+  * l10n: add Russian translation (#115)
+  * Update commit and sha
+- For version 2.10.0:
+  * feat: Use kirigami wheel handler
+  * feat: Offer to install opened exe's through assoc.
+  * feat: Duplicate game/app
+  * Add workdir option in advanced settings
+  * Update commits and sums
+- For version to 2.9.0:
+  * fix: Nix QT build
+  * fix: Track running games based on appid rather than exe path
+  * feat: Add Proton Wineland (Salkim)
+  * feat: Backup and restore
+  * Update SHAs and commits
+  * Protons updates folders (#103)
+  * Protons, folders, updates (#102)
+  * Update commits and sums
+
+-------------------------------------------------------------------
 Tue Nov 03 22:00:04 UTC 2026 - jehuherrerap@hotmail.com
 
 - Bump to version 2.7.0:
