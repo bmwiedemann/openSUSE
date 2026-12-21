@@ -1,0 +1,71 @@
+#!/bin/sh
+# Run the upstream resynthesizer test plugin inside GIMP.
+# The tests drive the installed resynthesizer plugins through the GIMP PDB
+# and compare the generated images with the reference images.
+set -u
+
+# The test plugin creates and displays images, so GIMP needs a display.
+# xvfb-run is a hard runtime requirement; fall back to a private X server.
+if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
+  if ! command -v xvfb-run >/dev/null 2>&1; then
+    echo "FAIL testResynth (no display and xvfb-run not installed)"
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+  fi
+  exec xvfb-run -a "$0" "$@"
+fi
+
+# GIMP writes its profile and the test writes its output below $HOME.
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/gimp-plugin-resynthesizer-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+export HOME="$work/home"
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_DATA_HOME="$HOME/.local/share"
+mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME"
+
+export RESYNTH_TEST_TMPDIR="$work/out"
+mkdir -p "$RESYNTH_TEST_TMPDIR"
+
+gimp_log="$work/gimp.log"
+
+gimp --new-instance --no-splash --quit --console-messages \
+  -b '(plug-in-test-resynth RUN-NONINTERACTIVE)' >"$gimp_log" 2>&1
+rc=$?
+
+log=$(ls "$RESYNTH_TEST_TMPDIR"/testResynth*/resynth-test.log 2>/dev/null | head -n 1)
+
+if [ -z "$log" ] || ! grep -q '^Temp directory:' "$log"; then
+  echo "FAIL testResynth (test run did not complete, gimp exit $rc)"
+  grep -v '^INFO:' "$gimp_log" | while IFS= read -r line; do
+    echo "    $line"
+  done
+  echo "SUMMARY: pass=0 fail=1 skip=0"
+  exit 1
+fi
+
+pass=$(grep -c '^PASSED ' "$log")
+fail=$(grep -cE '^(FAILED|EXCEPTION|IMPROPER) ' "$log")
+skip=$(grep -c '^UNKNOWN' "$log")
+
+# A nonzero GIMP exit means the harness did not finish cleanly, even if
+# the log already holds PASSED lines.
+if [ "$rc" -ne 0 ]; then
+  echo "FAIL testResynth (gimp exited $rc)"
+  grep -v '^INFO:' "$gimp_log" | while IFS= read -r line; do
+    echo "    $line"
+  done
+fi
+
+if [ "$fail" -gt 0 ] || [ "$pass" -eq 0 ]; then
+  echo "--- resynth-test.log (tail) ---"
+  tail -n 40 "$log" | while IFS= read -r line; do
+    echo "    $line"
+  done
+fi
+
+echo "gimp exit $rc"
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$rc" -eq 0 ] && [ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

@@ -1,0 +1,28 @@
+From: Zoltan Balogh <zbalogh@suse.com>
+Subject: [PATCH] test: fall back to the passed image for the result
+
+GIMP 3.2 names an image loaded from a file after the file, so an
+in-place plugin leaves no image named "[Untitled]" for the test harness
+to find.  When findUnnamedImage() reports that, use the image that was
+passed to postProcessOutImage(); the previous behaviour is unchanged
+when an untitled image exists.
+
+--- a/test/testResynth.py	2026-12-17 13:36:02.034212436 +0000
++++ b/test/testResynth.py	2026-12-17 13:36:02.047999893 +0000
+@@ -736,7 +736,15 @@
+ '''
+ def postProcessOutImage (image, outfilename, outfilepath):
+ 
+-  resultImage = findUnnamedImage()
++  try:
++    resultImage = findUnnamedImage()
++  except RuntimeError as inst:
++    # GIMP 3.2 names an image loaded from a file after the file, so an
++    # in-place plugin leaves no image named "[Untitled]".  The image that
++    # was passed in is the result in that case.
++    if "No unsaved image found" not in str(inst):
++      raise
++    resultImage = image
+ 
+   # flatten always, even if image might already be flat (no alpha and one layer)
+   resultImage.flatten()
