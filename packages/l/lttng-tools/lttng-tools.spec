@@ -95,6 +95,12 @@ export LDFLAGS="-fPIE ${LDFLAGS}"
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
 
+%check
+# Run the upstream unit tests. The regression, stress and destructive
+# integration suites need a live session daemon and kernel tracing and
+# are left out of %check.
+%make_build -C tests/unit check
+
 %post -n %{soname_ctl}%{sover_ctl} -p /sbin/ldconfig
 
 %postun -n %{soname_ctl}%{sover_ctl} -p /sbin/ldconfig

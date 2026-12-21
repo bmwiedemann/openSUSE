@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec  1 12:33:34 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream unit tests in %check with
+  make -C tests/unit check. The regression, stress and
+  destructive integration suites need a live session daemon
+  and kernel tracing and are left out of %check.
+
+-------------------------------------------------------------------
 Wed Dec  3 11:47:50 AM UTC 2025 - Héctor Orón Martínez <hector.oron@gmail.com>
 
 - Disable LTO build to avoid object compatibility conflict between g++-15 and
