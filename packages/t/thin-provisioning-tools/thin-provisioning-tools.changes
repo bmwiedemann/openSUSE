@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 16 12:53:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.3.5:
+  * Cache tools now cope with metadata from an unclean shutdown:
+    cache_check no longer reports stale dirty bits as fatal,
+    cache_dump and cache_repair treat every mapping as dirty,
+    matching what the kernel loads
+    (gh#jthornber/thin-provisioning-tools#330).
+  * cache_dump gains a hidden --raw diagnostic dump of the stored
+    dirty bits, hints and superblock flags.
+  * cache_dump/restore handle partially initialized metadata;
+    hint array stays uninitialized without hints; cache_restore
+    supports optional superblock flags, fixes read_misses init.
+  * Fix tebibyte unit names to TiB/tebibyte so they parse back.
+  * Address RUSTSEC-2026-0194, RUSTSEC-2026-0195 (quick-xml
+    0.42.0).
+  * Refresh the vendored Rust crates: 77 changed version, three
+    dropped (defmt, defmt-macros, defmt-parser), none added.
+  * Re-derive License from the linked crates: unchanged (zlib-rs
+    stays unlinked as flate2 defaults to miniz_oxide).
+  * Declare vendored Windows/wasm prebuilt objects as
+    other-platform/test-data exceptions; never used on Linux.
+
+-------------------------------------------------------------------
 Sun Sep 20 19:13:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.3.4:
@@ -624,4 +648,3 @@ Tue Jul 31 14:44:47 CEST 2012 - fehr@suse.de
 
 - Make initial version of package from version 0.1.5 of 
   thin-provisioning-tools
-

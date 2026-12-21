@@ -27,47 +27,37 @@
 %endif
 %define origname thin-provisioning-tools
 Name:           %{origname}%{psuffix}
-Version:        1.3.4
+Version:        1.3.5
 Release:        0
 Summary:        Thin Provisioning Tools
-# Legal-Review-Notice: upstream itself is GPL-3.0-only (COPYING), but every
-# shipped tool is a symlink to one statically linked Rust binary
-# (pdata_tools), so the binary also contains the vendored crates.
-# Re-derived on this re-vendor with "cargo tree --offline -p thinp -e normal"
-# over the refreshed vendor.tar.zst: 77 of the 203 vendored crates are
-# actually linked. Build-only and dev-only crates are deliberately excluded
-# because their code is not in the binary - notably bindgen (BSD-3-Clause),
-# clang-sys (Apache-2.0) and libloading (ISC), which devicemapper-sys uses
-# only to generate FFI bindings at build time, and r-efi, whose
-# LGPL-2.1-or-later option is UEFI-target-only and absent from the Linux
-# graph. New in 1.3.4: flate2 1.1.10 drags zlib-rs (Zlib) into the
-# lockfile as an optional backend, but the default backend is still
-# miniz_oxide, so zlib-rs is vendored without being linked.
-# Where a crate offers a choice we elect MIT: it is on offer from every
-# dual/multi-licensed crate in the linked set, so a single election covers
-# all of them and no Zlib, 0BSD, BSD-2-Clause, Unlicense or BSL-1.0
-# obligation is taken on. Only the unavoidable licences are declared:
-#  - GPL-3.0-only  upstream itself
-#  - MIT           12 crates offering nothing else (console, data-encoding,
-#                  indicatif, libudev-sys, nix, nom, quick-xml, retry,
-#                  simd-adler32, strsim, udev, unit-prefix), plus every
-#                  crate for which MIT was elected
-#  - Apache-2.0    exitcode 1.1.2, which offers no alternative
-#  - MPL-2.0       devicemapper 0.34.8 and devicemapper-sys 0.3.3, reached
-#                  through the thin_migrate tool
-#  - Unicode-3.0   unicode-ident 1.0.26, whose expression is an AND
-# Compatibility, flagged rather than silently assumed: Apache-2.0 and
-# MPL-2.0 are each one-way compatible with GPLv3, so the combined binary is
-# distributable and is effectively GPL-3.0-only as a whole; the reverse
-# direction is not claimed. MPL-2.0 section 3.2 source availability is
-# satisfied because the complete vendor.tar.zst ships in the src.rpm.
-# The licence text of every linked crate that ships one is installed below
-# %%{_defaultlicensedir} (crc32c 0.6.8 declares MIT OR Apache-2.0 but ships
-# no licence file of its own).
+# Legal-Review-Notice: upstream is GPL-3.0-only (COPYING), but every shipped
+# tool is a symlink to one statically linked Rust binary (pdata_tools).
+# - Linked set: 77 of the 200 vendored crates, re-derived with
+#   cargo tree --offline -e normal over the refreshed vendor.tar.zst.
+# - Excluded build-only: bindgen (BSD-3-Clause), clang-sys (Apache-2.0),
+#   libloading (ISC) and r-efi (LGPL option UEFI-only, not on Linux).
+# - zlib-rs is vendored but unlinked: flate2's default backend is still
+#   miniz_oxide, so no Zlib licence is taken on.
+# - MIT-only linked crates: console, data-encoding, indicatif, libudev-sys,
+#   nix, nom, quick-xml, retry, simd-adler32, strsim, udev, unit-prefix.
+# - MIT election: every dual/multi-licensed linked crate offers MIT, so
+#   electing MIT everywhere covers all of them.
+# - Apache-2.0: exitcode 1.1.2, which offers no alternative.
+# - MPL-2.0: devicemapper 0.34.8 and devicemapper-sys 0.3.3, reached
+#   through thin_migrate; vendor.tar.zst in the src.rpm satisfies MPL 3.2.
+# - Unicode-3.0: unicode-ident 1.0.27, whose expression is an AND.
+# - GPL-3.0-only upstream; Apache-2.0 and MPL-2.0 are one-way compatible
+#   with GPLv3 (reverse direction not claimed), so the binary ships.
+# - Licence texts: installed for all 77 linked crates below
+#   %%{_defaultlicensedir}, including crc32c 0.6.9 (Apache-2.0 and MIT).
 License:        Apache-2.0 AND GPL-3.0-only AND MIT AND MPL-2.0 AND Unicode-3.0
 URL:            https://github.com/jthornber/thin-provisioning-tools/
 Source0:        %{origname}-%{version}.tar.zst
 Source1:        vendor.tar.zst
+# Source-Binary-Exception: vendor.tar.zst:vendor/libloading-*/tests/*.dll -- test-data: fixtures loaded only by libloading's Windows-only tests, never on Linux
+# Source-Binary-Exception: vendor.tar.zst:vendor/windows_*/lib/* -- other-platform: Windows import libraries, never used by the Linux build
+# Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.a -- other-platform: archive of WebAssembly relocatable objects for wasm targets, never used by the Linux build
+# Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.o -- other-platform: WebAssembly relocatable objects for wasm targets, never used by the Linux build
 BuildRequires:  cargo-packaging
 BuildRequires:  clang-devel
 BuildRequires:  pkgconfig
