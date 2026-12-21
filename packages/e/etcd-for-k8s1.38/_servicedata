@@ -1,0 +1,4 @@
+<servicedata>
+<service name="tar_scm">
+                <param name="url">https://github.com/etcd-io/etcd.git</param>
+              <param name="changesrevision">0a173d0410a96d01091b484daae81365bbcde57e</param></service></servicedata>

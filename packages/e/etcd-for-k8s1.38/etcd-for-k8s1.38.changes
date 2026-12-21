@@ -1,0 +1,6 @@
+-------------------------------------------------------------------
+Mon Dec 21 06:22:57 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
+
+- Initial package version 3.7.3:
+  * Version specified in kubernetes v1.38.0
+    ref: https://github.com/kubernetes/kubernetes/blob/v1.38.0/build/dependencies.yaml#L53-L55
