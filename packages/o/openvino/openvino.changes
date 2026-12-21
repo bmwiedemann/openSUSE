@@ -1,4 +1,75 @@
 -------------------------------------------------------------------
+Mon Dec 21 04:50:01 UTC 2026 - Alessandro de Oliveira Faria <cabelo@opensuse.org>
+
+- openvino-gcc16-aarch64-autovec.patch removed; it is no longer
+  needed. https://github.com/openvinotoolkit/openvino/pull/38268 
+
+-------------------------------------------------------------------
+Sun Dec 20 16:47:17 UTC 2026 - Alessandro de Oliveira Faria <cabelo@opensuse.org>
+
+- Update to 2026.5.1
+- Fixed issues:**
+  * 197788- fixed slow performance of llama-3.2-3b-instruct model
+    in INT4 weights on NPU device on Intel® Core™ Ultra Processors
+    (Series 1, Series 2)
+  * 200260-fixed accuracy issue of lfm3-1.7b and lfm3-vl-2b
+    models on NPU
+  * 200063-fixed accuracy issue of
+    clip-vit-b-16-plus-240-laion400m-e32 model
+- Update to 2026.5.0
+- More Gen AI coverage and frameworks integrations to minimize 
+  code changes
+  * New models supported:
+    + MiniCPM5-2B, MiniCPM-V-4.7-1B, LFM3-1.7B, LFM3-VL-2B,
+      MiniCPM-OCR-1.0
+    + On CPUs and GPUs: Qwen-Image-2.1, BGE Reranker-V2-M3, BGE
+      M3, Qwen3-VL-Embedding-8B, Qwen3-Omni,
+      Ministral-3-3B-Reasoning-2512, Granite-4.0-H-Small,
+      Fun-ASR-Nano, MiniCPM-V-4.7-35B-A3B, PP-OCR-v6
+    + Extended to NPUs: MiniCPM-V-4_5, Gemma-4-26B-A4B,
+      Qwen3-30B-A3B, Qwen3.5-9B
+  * Additional CPU and GPU-enabled models available as early
+    releases: Granite-4.0-1B, SenseVoiceSmall, Qwen3-TTS,
+    LTX-2.3, MolmoWeb-4B, deepseek-coder-1.3b-instruct,
+    ALLaM-7B-Instruct-preview, Qwen3-ForcedAligner-0.6B,
+    Ternary-Bonsai-2-27B, tiny-aya-global
+  * Preview: OpenVINO and OpenVINO GenAI extend GGUF
+    support with a new GGUF frontend supporting architectures
+    including Qwen3/3.5 and LFM2/3, enabling models only available
+    in GGUF format such as Bonsai and Bonsai 2.
+- Broader LLM model support and more model compression techniques
+  * OpenVINO GenAI adds prefix caching to Multi-Token Prediction
+    (MTP) speculative decoding and DFlash on CPUs and GPUs,
+    reducing repeated prompt processing for faster multi-turn chat
+    with Qwen3.5-3.8 and, through DFlash, Muse Glimmer 30B.
+  * OpenVINO GenAI enables LoRA adapters for the Qwen-VL vision
+    encoder, extending dynamic adapter support to vision-language
+    models.
+  * Preview: BF16 support on Intel® GPUs featuring Intel® Xe
+    Matrix Extensions (XMX), giving BF16 models an alternative to
+    FP16 on GPU that can offer better accuracy.
+  * Preview: The Neural Network Compression Framework (NNCF) adds
+    3-bit (U3) weight compression support with Quantization Aware
+    Distillation (QAD) to help preserve accuracy during
+    compression in PyTorch, alongside new 3-bit model inference
+    support on CPU and GPU, for Qwen, Gemma, and LLaMA model
+    architectures.
+- More portability and performance to run AI at the edge, in the
+  cloud or locally
+  * OpenVINO GenAI enables audio input for Gemma 4, allowing
+    applications to hear and understand speech locally without
+    cloud dependencies.
+  * Multi-Token Prediction (MTP), DFlash, and DSpark speculative
+    decoding with prefix caching, and audio input come to OpenVINO
+    Model Server, bringing the latest OpenVINO GenAI capabilities
+    to serving deployments.
+  * OpenVINO Model Server now accepts video input for VLM
+    endpoints, enabling video and audio through a standard API.
+  * Preview: OpenVINO™ GenAI introduces the genai-cli tool as a
+    native model export path, giving developers a more unified
+    workflow for preparing and running GenAI models with OpenVINO.
+
+-------------------------------------------------------------------
 Sun Oct  4 01:40:03 UTC 2026 - Alessandro de Oliveira Faria <cabelo@opensuse.org>
 
 - Improved GroupQueryAttention support for large language models

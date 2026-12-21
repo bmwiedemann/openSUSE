@@ -25,13 +25,13 @@
 %define pythons python3
 %endif
 %define __builder ninja
-%define so_ver 2641
+%define so_ver 2651
 %define shlib lib%{name}%{so_ver}
 %define shlib_c lib%{name}_c%{so_ver}
 %define prj_name OpenVINO
 
 Name:           openvino
-Version:        2026.4.1
+Version:        2026.5.1
 Release:        0
 Summary:        A toolkit for optimizing and deploying AI inference
 # Let's be safe and put all third party licenses here, no matter that we use specific thirdparty libs or not
@@ -45,8 +45,6 @@ Patch0:         openvino-fix-install-paths.patch
 Patch1:         openvino-ComputeLibrary-include-string.patch
 # PATCH-FIX-UPSTREAM openvino-fix-build-sample-path.patch cabelo@opensuse.org -- Fix sample source path in build script
 Patch2:         openvino-fix-build-sample-path.patch
-# PATCH-FIX-UPSTREAM openvino-gcc16-aarch64-autovec.patch @opensuse.org -- Fix AArch64 auto-vectorization flag compatibility with GCC 16
-Patch3:         openvino-gcc16-aarch64-autovec.patch
 BuildRequires:  ade-devel
 BuildRequires:  cmake
 BuildRequires:  fdupes
@@ -293,6 +291,8 @@ export CXXFLAGS="$CXXFLAGS -Wno-error=free-nonheap-object"
 %ifarch %{x86_64}
 %define build_ldflags -Wl,-z,noexecstack
 %endif
+# On x86_64, keep ninja install from rerunning the private oneDNN
+# install step with the RPM build root as DESTDIR.
 %cmake \
       -DCMAKE_CXX_STANDARD=17 \
       -DBUILD_SHARED_LIBS=ON \
@@ -304,6 +304,7 @@ export CXXFLAGS="$CXXFLAGS -Wno-error=free-nonheap-object"
       -DENABLE_OV_TF_LITE_FRONTEND=ON \
 %ifarch %{x86_64}
       -DENABLE_INTEL_GPU=ON \
+      -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON \
 %else
       -DENABLE_INTEL_GPU=OFF \
 %endif
@@ -358,6 +359,7 @@ rm -fr %{buildroot}%{_prefix}/install_dependencies \
 
 %{python_expand rm %{buildroot}%{$python_sitearch}/requirements.txt
 chmod -x %{buildroot}%{$python_sitearch}/%{name}/tools/ovc/ovc.py
+chmod a-x %{buildroot}%{$python_sitearch}/%{name}/tools/benchmark/main.py
 cp -r %{name}-%{version}.dist-info %{buildroot}%{$python_sitearch}/
 %fdupes %{buildroot}%{$python_sitearch}/%{name}/
 }
