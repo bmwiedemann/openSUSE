@@ -245,4 +245,12 @@
 - Removed patch riscv-pic.patch as now upstream supported</comment>
     <requestid>1208883</requestid>
   </revision>
+  <revision rev="19" vrev="1">
+    <srcmd5>fa5574ad5485965a78a583a13845c52a</srcmd5>
+    <version>2.6</version>
+    <time>1797875598</time>
+    <user>dimstar_suse</user>
+    <comment>- version update to 2.6:</comment>
+    <requestid>1407818</requestid>
+  </revision>
 </revisionlist>

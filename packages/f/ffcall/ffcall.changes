@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  9 11:39:19 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- version update to 2.6:
+  * Added support for arm64 on Windows.
+  * Fixed callbacks support for arm64 on macOS 26.
+- Update ffcall.keyring with Bruno Haible's new Ed25519 signing
+  key.
+
+-------------------------------------------------------------------
 Fri Oct 18 13:31:33 UTC 2024 - Dr. Werner Fink <werner@suse.de>
 
 - Update to (lib)fcall-2.5 release
