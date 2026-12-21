@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Sat Dec 19 18:23:03 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.2.23:
+  * What's Changed
+    - Warn when convert-kubeconfig writes one --pop-claims value to
+      several users (#839)
+    - build(deps): update golang.org/x/net to v0.62.0 (#831)
+  * Bug Fixes
+    - fix: use private temp dir for PoP cache storage test (#841)
+  * Maintenance
+    - chore(deps): bump github.com/google/go-cmp from 0.6.0 to
+      0.7.0 (#832)
+    - chore(deps): bump docker/login-action from 4.7.0 to 4.8.0
+      (#834)
+    - chore(deps): bump peter-evans/create-pull-request from 8.1.2
+      to 8.1.3 (#836)
+    - chore(deps): bump actions/dependency-review-action from 5.0.0
+      to 5.0.1 (#838)
+    - chore(deps): bump softprops/action-gh-release from 3.0.3 to
+      3.0.5 (#840)
+    - chore(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (#837)
+    - chore(deps): bump peter-evans/create-pull-request from 8.1.1
+      to 8.1.2 (#835)
+    - chore(deps): bump github.com/spf13/cobra from 1.8.1 to 1.10.2
+      (#827)
+    - Bump go.uber.org/mock from 0.5.0 to 0.6.0 (#810)
+
+-------------------------------------------------------------------
 Tue Oct 27 06:57:55 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.2.22:
