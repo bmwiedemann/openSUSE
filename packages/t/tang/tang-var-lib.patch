@@ -1,0 +1,94 @@
+From: Timo Schusser <opensuse@zeta17.eu>
+Subject: Store the key database in /var/lib/tang
+
+openSUSE does not allow /var/db (FHS). Move the key directory to
+/var/lib/tang, as Debian does, and update the docs and the help text
+of tangd-rotate-keys to match.
+
+Upstream: not submitted as is. The path is hard-coded in meson.build;
+a meson option for the key directory would make this patch unnecessary.
+
+--- a/README.md
++++ b/README.md
+@@ -156,7 +156,7 @@
+     $ ninja
+     $ meson test # if you want to run the tests
+     (as root) # ninja install
+-    (as root) # mkdir -m 0700 /var/db/tang
++    (as root) # mkdir -m 0700 /var/lib/tang
+ 
+ Once built it does not require the many packages above, but still requires
+ jose and llhttp. 
+@@ -181,12 +181,12 @@
+ 
+ First, generate the new keys (see jose documentation for more options):
+ 
+-    $ sudo jose jwk gen -i '{"alg":"ES512"}' -o /var/db/tang/newsig.jwk
+-    $ sudo jose jwk gen -i '{"alg":"ECMR"}' -o /var/db/tang/newexc.jwk
++    $ sudo jose jwk gen -i '{"alg":"ES512"}' -o /var/lib/tang/newsig.jwk
++    $ sudo jose jwk gen -i '{"alg":"ECMR"}' -o /var/lib/tang/newexc.jwk
+ 
+ Second, disable advertisement of the previous key:
+ 
+-    $ sudo mv /var/db/tang/oldsig.jwk /var/db/tang/.oldsig.jwk
++    $ sudo mv /var/lib/tang/oldsig.jwk /var/lib/tang/.oldsig.jwk
+ 
+ Third, after some reasonable period of time you may delete the old keys. You
+ should only delete the old keys when you are sure that no client require them
+--- a/doc/tang.8.adoc
++++ b/doc/tang.8.adoc
+@@ -104,10 +104,10 @@
+ This can also be performed manually as described below.
+ 
+ To rotate keys, first we need to generate new keys in the key database
+-directory. This is typically */var/db/tang*. For example, you can create
++directory. This is typically */var/lib/tang*. For example, you can create
+ new signature and exchange keys with the following commands:
+ 
+-    # DB=/var/db/tang
++    # DB=/var/lib/tang
+     # jose jwk gen -i '{"alg":"ES512"}' -o $DB/new_sig.jwk
+     # jose jwk gen -i '{"alg":"ECMR"}' -o $DB/new_exc.jwk
+ 
+--- a/doc/tangd-rotate-keys.1.adoc
++++ b/doc/tangd-rotate-keys.1.adoc
+@@ -17,7 +17,7 @@
+ key sizes and institutional policy. For some common recommendations, see: https://www.keylength.com.
+ 
+ *tangd-rotate-keys* generates new keys in the key database directory given by the *-d* option.
+-This is typically */var/db/tang*. It also rename the old keys to have a leading . in order to
++This is typically */var/lib/tang*. It also rename the old keys to have a leading . in order to
+ hide them from advertisement.
+ 
+ Tang will immediately pick up all changes. No restart is required.
+@@ -29,7 +29,7 @@
+ 
+ == OPTIONS
+ *  *-d* <KEYDIR>:
+-  The directory with the keys, e.g. /var/db/tang
++  The directory with the keys, e.g. /var/lib/tang
+ 
+ * *-h*:
+   Display the usage information
+--- a/meson.build
++++ b/meson.build
+@@ -19,7 +19,7 @@
+ if host_machine.system() == 'freebsd'
+   licensedir += '-'+meson.project_version()
+ endif
+-jwkdir = join_paths(get_option('localstatedir'), 'db', meson.project_name())
++jwkdir = join_paths(get_option('localstatedir'), 'lib', meson.project_name())
+ 
+ data = configuration_data()
+ data.set('libexecdir', libexecdir)
+--- a/src/tangd-rotate-keys.in
++++ b/src/tangd-rotate-keys.in
+@@ -27,7 +27,7 @@
+     echo
+     echo "${SUMMARY}"
+     echo
+-    echo "  -d KEYDIR  The directory with the keys, e.g. /var/db/tang"
++    echo "  -d KEYDIR  The directory with the keys, e.g. /var/lib/tang"
+     echo
+     echo "  -h         Display this usage information"
+     echo

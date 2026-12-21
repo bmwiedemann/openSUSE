@@ -1,0 +1,6 @@
+<package name="tang" project="openSUSE:Factory">
+  <title>Server for binding data to network presence</title>
+  <description>Tang is a server for binding data to network presence. Clevis (security/clevis)
+uses it to unlock LUKS volumes automatically while the Tang server is reachable.
+Upstream: https://github.com/latchset/tang</description>
+</package>

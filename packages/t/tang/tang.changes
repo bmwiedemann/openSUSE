@@ -1,0 +1,16 @@
+-------------------------------------------------------------------
+Thu Dec 17 10:10:40 UTC 2026 - Timo Schusser <opensuse@zeta17.eu>
+
+- Build against http-parser where llhttp is not available (Leap 16.0)
+- Require selinux-policy-targeted >= 20261215 on Tumbleweed, which
+  labels /var/lib/tang as tangd_var_lib_t (bsc#1291210)
+- On Leap 16.0 with SELinux enforcing, tangd cannot read its keys
+  until the policy fix is backported to SLFO
+
+-------------------------------------------------------------------
+Sat Nov 21 15:35:11 UTC 2026 - Timo Schusser <opensuse@zeta17.eu>
+
+- Initial package of tang 16
+- Add tang-var-lib.patch: keep the key database in /var/lib/tang
+  instead of /var/db/tang (FHS)
+- Create /var/lib/tang via tmpfiles.d

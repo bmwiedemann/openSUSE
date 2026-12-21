@@ -1,0 +1,45 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>d4f6a8545baa913b01eaff7f7e4c1566</srcmd5>
+    <version>16</version>
+    <time>1797875660</time>
+    <user>dimstar_suse</user>
+    <comment>New package: tang 16, the server side of Clevis network-bound disk encryption
+(NBDE). clevis 21 is already in Factory and ships the tang pin; this adds the
+matching server. Devel project: security.
+
+Packaging:
+- Key database in /var/lib/tang instead of upstream's /var/db/tang (FHS), the
+  same as Debian (tang-var-lib.patch, PATCH-FIX-OPENSUSE; a meson option would
+  make it unnecessary upstream).
+- User and group via sysusers, /var/lib/tang (0700) via tmpfiles.d.
+- Socket-activated (tangd.socket, port 80), service macros for the socket.
+
+SELinux:
+- Upstream policy only labelled /var/db/tang. /var/lib/tang is labelled
+  tangd_var_lib_t since fedora-selinux/selinux-policy#3541, which is in
+  selinux-policy 20261215 (SR#1406232, accepted 2026-12-18, bsc#1291210).
+- tang requires selinux-policy-targeted &gt;= 20261215 if selinux-policy-targeted
+  is installed, so it cannot land on a system whose policy lacks the label.
+
+Checks:
+- Upstream test suite in %check: 9/9 pass.
+- rpmlint: 0 errors; 2 warnings (non-standard uid/gid on /var/lib/tang, the
+  service user's own directory, intended).
+- Runtime tests on Tumbleweed aarch64, SELinux enforcing, with a local file
+  context rule labelling /var/lib/tang as tangd_db_t in place of the new
+  policy; details in bsc#1291210: fresh install with /var/lib/tang created by
+  tmpfiles.d, key generation on first request, key rotation, clevis
+  encrypt/decrypt via the tang pin including a binding made before the
+  rotation, reboot, no AVCs.
+- Re-checked on 2026-12-21 (snapshot 20261216): rotation, decrypt of an older
+  binding, /adv after reboot; no tang-related AVCs in the audit log since
+  2026-11-21.
+- A re-check with the shipped policy (tangd_var_lib_t, no local rule) follows
+  once selinux-policy 20261215 reaches the aarch64 snapshot.
+
+Maintainer: zeta17
+</comment>
+    <requestid>1407864</requestid>
+  </revision>
+</revisionlist>
