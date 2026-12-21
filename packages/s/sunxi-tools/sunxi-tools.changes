@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 09:02:02 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the sunxi-tools-tests subpackage with the upstream FEX
+  conversion tests. Run /usr/libexec/sunxi-tools-tests/run to test
+  the installed binaries, not the build tree.
+
+-------------------------------------------------------------------
 Thu Oct 01 11:06:53 UTC 2026 - Ignaz Forster <iforster@suse.com>
 
 - Update to version 1.4.2+git20260608115330:

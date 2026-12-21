@@ -1,0 +1,61 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+tests="$here/tests"
+
+if [ ! -d "$tests" ]; then
+	echo "FAIL tests directory missing: $tests"
+	echo "SUMMARY: pass=0 fail=1 skip=0"
+	exit 1
+fi
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/sunxi-tools-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT INT TERM
+
+cp -a "$tests" "$work/tests" || {
+	echo "FAIL could not copy the test tree"
+	echo "SUMMARY: pass=0 fail=1 skip=0"
+	exit 1
+}
+cd "$work/tests" || exit 1
+
+pass=0
+fail=0
+skip=0
+log="$work/test.log"
+list="$work/fexfiles.lst"
+
+find sunxi-boards -name '*.fex' | sort > "$list"
+if [ ! -s "$list" ]; then
+	echo "FAIL no .fex files found under sunxi-boards"
+	echo "SUMMARY: pass=0 fail=1 skip=0"
+	exit 1
+fi
+
+while IFS= read -r fex; do
+	name=${fex#sunxi-boards/}
+	if timeout 120 ./fextest.sh "$fex" > "$log" 2>&1; then
+		pass=$((pass + 1))
+	else
+		rc=$?
+		fail=$((fail + 1))
+		echo "FAIL $name (rc=$rc)"
+		sed 's/^/    /' "$log"
+	fi
+done < "$list"
+
+for t in test_fex2bin_corner_cases.sh test_bin2fex_corner_cases.sh; do
+	if timeout 120 "./$t" > "$log" 2>&1; then
+		pass=$((pass + 1))
+	else
+		rc=$?
+		fail=$((fail + 1))
+		echo "FAIL $t (rc=$rc)"
+		sed 's/^/    /' "$log"
+	fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
