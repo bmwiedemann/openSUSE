@@ -1,7 +1,7 @@
 #
 # spec file for package ioquake3
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,19 +16,19 @@
 #
 
 
-%define _lto_cflags %{nil}
 # Some arch have no VM (aarch64, ...)
 %define arch_with_vm  %{ix86} x86_64 ppc ppc64 armv7l armv7hl
 Name:           ioquake3
-Version:        1.36+git.20250612
+Version:        1.36+git.20261215
 Release:        0
 Summary:        Quake III
 License:        GPL-2.0-or-later
 Group:          Amusements/Games/3D/Shoot
 URL:            https://ioquake3.org
-Source:         %{name}-%{version}.tar.xz
-# PATCH-FIX-UPSTREAM ioquake3-drop-build-date-from-generated-file.patch -- Fix reproducible builds -- https://github.com/ioquake/ioq3/pull/704
-Patch0:         ioquake3-drop-build-date-from-generated-file.patch
+Source:         %{name}-%{version}.tar
+Source1:        %{name}.desktop
+BuildRequires:  cmake >= 3.25
+BuildRequires:  hicolor-icon-theme
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  pkgconfig(libjpeg)
@@ -37,7 +37,9 @@ BuildRequires:  pkgconfig(openal)
 BuildRequires:  pkgconfig(opus)
 BuildRequires:  pkgconfig(opusfile)
 BuildRequires:  pkgconfig(sdl2)
+BuildRequires:  pkgconfig(vorbis)
 BuildRequires:  pkgconfig(vorbisfile)
+BuildRequires:  pkgconfig(zlib)
 ExcludeArch:    armv6l armv6hl
 
 %package devel
@@ -55,86 +57,47 @@ q3asm
 
 %prep
 %autosetup -p1
-rm -Rf code/SDL2 code/libs code/AL code/curl* code/jpeg-8c code/libogg* code/libvorbis* code/opus* code/zlib
 
 %build
-cat > dobuild <<'EOF'
-#!/bin/sh
-%make_build \
-%ifarch armv7l armv7hl
-    COMPILE_ARCH=armv7l \
+# also used by the separately configured QVM tools
+export CFLAGS="%{optflags}"
+%cmake \
+%ifnarch %{arch_with_vm}
+	-DBUILD_GAME_QVMS=OFF \
 %endif
-%ifarch aarch64
-    COMPILE_ARCH=aarch64 \
-%endif
-	VERSION=%{version} \
-	RELEASE=%{release} \
-	OPTIMIZE="%{optflags} -O3 -ffast-math -fno-strict-aliasing" \
-	TOOLS_OPTIMIZE="%{optflags} -fno-strict-aliasing" \
-	GENERATE_DEPENDENCIES=0 \
-	USE_LOCAL_HEADERS=0 \
-        USE_INTERNAL_LIBS=0 \
-	V=1 \
-	"$@"
-EOF
-chmod 755 dobuild
-
-./dobuild release
+	-DCMAKE_INSTALL_PREFIX=%{_prefix}/lib/ioquake3 \
+	-DPRODUCT_VERSION=%{version} \
+	-DUSE_INTERNAL_LIBS=OFF
+%cmake_build
 
 %install
-arch=`uname -m`
-case $arch in
-	i?86) arch=x86 ;;
-esac
+%cmake_install
 q3dir=%{buildroot}%{_prefix}/lib/ioquake3
-install -d -m 755 $q3dir
-%ifarch %{arch_with_vm}
-install -d -m 755 $q3dir/baseq3/vm
-%else
-install -d -m 755 $q3dir/baseq3
-%endif
 install -d -m 755 $q3dir/demoq3
-%ifarch %{arch_with_vm}
-install -d -m 755 $q3dir/missionpack/vm
-%else
-install -d -m 755 $q3dir/missionpack
-%endif
-pushd build/release-linux-$arch/
-install -m 755 ioquake3.$arch $q3dir/
-install -m 755 ioq3ded.$arch $q3dir/
-install -m 644 renderer_opengl1_$arch.so $q3dir/
-install -m 644 renderer_opengl2_$arch.so $q3dir/
-install -m 644 baseq3/*.so $q3dir/baseq3
-%ifarch %{arch_with_vm}
-install -m 644 baseq3/vm/*.qvm $q3dir/baseq3/vm
-%endif
 pushd $q3dir/demoq3
 ln -s ../baseq3/*.so .
-popd
-install -m 644 missionpack/*.so $q3dir/missionpack
-%ifarch %{arch_with_vm}
-install -m 644 missionpack/vm/*.qvm $q3dir/missionpack/vm
-%endif
 popd
 
 # icons and start scripts
 install -d -m 755 %{buildroot}%{_bindir}
-install -d -m 755 %{buildroot}%{_datadir}/pixmaps
-install -d -m 755 %{buildroot}%{_datadir}/applications
-install -m 644 misc/quake3.png %{buildroot}%{_datadir}/pixmaps
-install -m 644 misc/setup/ioquake3.desktop %{buildroot}%{_datadir}/applications/ioquake3.desktop
-install -m 755 misc/setup/ioq3demo.sh $q3dir/
-install -m 755 misc/setup/ioquake3.sh $q3dir/
+install -D -m 644 misc/quake3.png %{buildroot}%{_datadir}/pixmaps/quake3.png
+install -D -m 644 misc/quake3.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/quake3.svg
+install -D -m 644 %{SOURCE1} %{buildroot}%{_datadir}/applications/ioquake3.desktop
+install -D -m 644 misc/linux/org.ioquake3.ioquake3.metainfo.xml %{buildroot}%{_datadir}/metainfo/org.ioquake3.ioquake3.metainfo.xml
 
-for i in ioq3demo ioquake3; do
-	echo -e "#!/bin/sh\nexec %{_prefix}/lib/ioquake3/$i.sh \"\$@\"" > %{buildroot}%{_bindir}/$i
-	chmod 755 %{buildroot}%{_bindir}/$i
-done
+cat > %{buildroot}%{_bindir}/ioquake3 <<'EOF'
+#!/bin/sh
+exec %{_prefix}/lib/ioquake3/ioquake3 "$@"
+EOF
+cat > %{buildroot}%{_bindir}/ioq3demo <<'EOF'
+#!/bin/sh
+exec %{_prefix}/lib/ioquake3/ioquake3 +set sv_pure 0 +set vm_cgame 0 +set vm_game 0 +set vm_ui 0 +set fs_game demoq3 "$@"
+EOF
+chmod 755 %{buildroot}%{_bindir}/ioquake3 %{buildroot}%{_bindir}/ioq3demo
 
 # devel tools
 %ifarch %{arch_with_vm}
-install -d -m 755 %{buildroot}%{_bindir}
-install -m 755 build/release-linux-$arch/tools/q3{lcc,cpp,rcc,asm} %{buildroot}%{_bindir}
+install -m 755 %{__builddir}/tools/*/q3{lcc,cpp,rcc,asm} %{buildroot}%{_bindir}
 %endif
 
 %post
@@ -142,11 +105,13 @@ echo 'copy pak[0-8].pk3 to /usr/lib/ioquake3/baseq3/'
 
 %files
 %license COPYING.txt
-%doc README* id-readme.txt
-%doc voip-readme.txt opengl2-readme.md
+%doc README.md docs/id-readme.txt
+%doc docs/voip-readme.txt docs/opengl2-readme.md
 %{_bindir}/ioq*
 %{_prefix}/lib/ioquake3
 %{_datadir}/applications/*
+%{_datadir}/icons/hicolor/scalable/apps/quake3.svg
+%{_datadir}/metainfo/*
 %{_datadir}/pixmaps/*
 
 %files devel

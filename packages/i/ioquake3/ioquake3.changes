@@ -1,4 +1,225 @@
 -------------------------------------------------------------------
+Mon Dec 21 08:30:28 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Switch to obs_scm with buildtime tarball creation, no recompress
+- Drop patches included upstream:
+  * ioquake3-drop-build-date-from-generated-file.patch
+- Exclude the bundled code/thirdparty libraries from the source
+- Build with CMake, as upstream removed the Makefile
+  * binaries and modules no longer carry an architecture suffix
+    (e.g. /usr/lib/ioquake3/ioq3ded, baseq3/cgame.so)
+  * build with default optimization instead of -O3 -ffast-math
+  * LTO is now enabled (upstream default)
+- Add ioquake3.desktop and call the binaries directly from the
+  start scripts, as upstream removed misc/setup
+- Install the AppStream metainfo file and a scalable icon
+- Update to version 1.36+git.20261215:
+  * General tidy-up to Huff_Decompress (fixes #894)
+  * improvement: don't warn about g_sync if autoRecord
+  * Read and write CD key in lowercase
+  * Fix trap_BotFreeItemWeights() for qagame.qvm
+  * Improve CD key prevalidation (#880)
+  * Single source of truth for library versions
+  * Fix incorrect variable reference
+  * Set the maximum file limit for POSIX systems
+  * Create SDL window after all SDL_GL_SetAttribute calls
+  * Remove Makefile things from .gitignore
+  * fix: `s_list` command with `s_useOpenAL 1` (#844)
+  * Improve PVR image support
+  * Disable LTO on debug builds
+  * Use case-insensitive comparison for all Info_Key functions
+  * Enable LTO if available
+  * Remove some dead library code (issue #839)
+  * add support for loading PVR images
+  * refactor: un-magic `#define INVUL_RADIUS 42`
+  * Double MAX_RENDER_COMMANDS
+  * Print warning when a render command is dropped
+  * Remove obsolete installer/package scripts
+  * Reorganise misc directory
+  * Increase DEF_COMZONEMEGS
+  * refactor: `#define DEAD_HEIGHT -8`
+  * refactor: name some magic numbers in `bg_pmove`
+  * renderergl2: allow DDS fallback when r_ext_compressed_textures=0
+  * renderergl2: reimplement greyscale as backend post after all 2D+3D draws
+  * Move autoupdater to its own repo (https://github.com/ioquake/autoupdater)
+  * Guard autoupdater more completely
+  * Delete Makefile
+  * Revert "Bug 5066 - Plasmagun and BFG don't play the explosion when they hit players, patch by Ensiform" (#824)
+  * Add range for con_scale
+  * Open file manager folder for Team Arena when missing
+  * Add con_notifylines, to configure number of lines in notify area
+  * Make con_* variables CVAR_ARCHIVE
+  * Fix incorrect 'say:' prompt offset
+  * Add con_scale, for high DPI displays
+  * Use full screen width for console
+  * Increase MAX_PATCH_PLANES
+  * Remove commented code
+  * Set MIN_COMHUNKMEGS to match DEF_COMHUNKMEGS
+  * Flush logfile when writing hunk log
+  * XDG home directory support
+  * Fix demo command file completion
+  * Fix Com_Filter
+  * Fix flare visibility in mirrors
+  * Handle case where ioq3 is present as a git submodule
+  * Change renderergl1 r_mode default to match renderergl2
+  * Use CMAKE_DL_LIBS
+  * Use FS_CreatePath in Sys_ErrorDialog
+  * Use PRODUCT_NAME in config file comments
+  * Better un-pure client error message
+  * Stricter Info_Validate
+  * Remove inconsistent '.' in server message
+  * Render ANSI black text inverse (so that it is readable on black terminals)
+  * Extend size of serverInfo_t.hostName (handle longer server names)
+  * Add CONFIG_PREFIX, for customising the config name
+  * When arch detection fails, show the compiler output
+  * When pak?.pk3 missing, open the destination folder in the file manager
+  * Add Sys_OpenFolderInFileManager
+  * Move Sys_Exec within the file
+  * Centralise version extraction
+  * Don't append the git revision if tagged to match the current version
+  * Drop build date from generated file
+  * Remove unused/outdated null_* files
+  * Fix warnings
+  * Set the overflow flag when the number of bits written reaches the maximum size
+  * Implement ShowNormals in RendererGL2
+  * Make sound channel exhaustion warning a Com_DPrintf
+  * Set CMP0177 directly rather than by version
+  * Change CONTACT_EMAIL to something more real
+  * SV_RehashBans_f may be executed when the server isn't running (#785)
+  * Increase start server map limit in Team Arena ui to match q3_ui
+  * Don't add quotes when not needed for LCC process spawning
+  * Do post configure function(s) more generically
+  * Revert CMake minimum to previous value (by setting cmake_policy)
+  * Basic standalone Debian package
+  * Set CMAKE_INSTALL_PREFIX default more correctly
+  * Remove pointless conditional
+  * Fold install(...) calls into set_output_dirs
+  * Add -Wshadow to compiler warnings
+  * Fix typo
+  * Better warning fix (that doesn't crash)
+  * Wrap __attribute__s in macros
+  * Fix various warnings
+  * Fix warnings not being disabled for zlib
+  * Add q3rcc and q3cpp to dependency chain
+  * Fix uninitialised variable warning
+  * Require positive Makefile deprecation acknowledgement
+  * Remove build systems replaced by CMake
+  * More generic de-duplication of path vars
+  * Move online store defines closer to where they're used
+  * Add null/empty parameter guard to FS_CreatePath
+  * Remove unused homedir botlib variable
+  * Remove redundant buffers on *nix
+  * Remove (non-existent) Sys_SetDefaultHomePath declaration
+  * Remove unused FS_Rename
+  * Replace FS_*_FOpenFileWrite bodies with call to FS_OSPath_FOpenFileWrite
+  * Add const to FS_CreatePath argument
+  * Rename FS_SV_* to FS_BaseDir_*
+  * Add FS_BaseDir_BuildOSPath and replace hacky uses of FS_BuildOSPath
+  * Reduce duplication in FS path search code
+  * Updated for DCMAKE_INSTALL_PREFIX as a replacement for copyfiles
+  * Need a replacement for cmake copyfiles here in server_compile.sh
+  * First attempt at updating server_compile.sh for CMake
+  * Update start_server.sh for archless ioq3ded
+  * q3a.service to use new non-arch specific binary & URL fix
+  * Update Makefile to point to the news post...
+  * qcommon: Reverse the sense of NO_VM_COMPILED
+  * qcommon: Assume that unknown architectures don't have a JIT for QVMs
+  * Add SOURCE_DATE_EPOCH support
+  * Allow ARCH_STRING to be undefined
+  * Fallback on legacy game library name if canonical name doesn't exist
+  * Remove architecture from binary filenames
+  * Update sv_init.c to point to new directory server address
+  * OCD
+  * Add missing INCLUDE_DIRS/DEFINITIONS for Opus and Vorbis
+  * Simplify find_include_dirs
+  * Update USE_INTERNAL_LIBS OFF dependencies
+  * cmake: define USE_CODEC regardless of USE_INTERNAL
+  * client: Remove i386 GNU assembler version of S_WriteLinearBlastStereo16()
+  * Remove unused matha.S
+  * Add DEFAULT_RELATIVE_BASEDIR
+  * asm: Remove unused S_PaintChannelFrom8
+  * Fix HTTP downloads being disabled after first download (issue #768)
+  * cmake: Only link snd_mixa into the client, not the dedicated server
+  * Add -fvisibility=hidden to GCC/Clang compiler flags
+  * Fix GCC x86 build
+  * cmake: Allow PRODUCT_VERSION to be overridden at build-time
+  * cmake: Don't override CMAKE_INSTALL_PREFIX if set by user
+  * Add -fno-string-aliasing (issue #760)
+  * Enable ASM language as required
+  * CMake install configuration
+  * Improve QVM tools dependencies
+  * Add guards preventing various illogical combinations of BUILD_* options
+  * Warn users that the Makefile is now deprecated (#750)
+  * Unconditionally rebuild QVM tools every time
+  * Fix missing USE_INTERNAL_SDL_HEADERS definitions
+  * Add CMake USE_INTERNAL_SDL option, defaulting to ON
+  * Fix typo when trying to include curl directories
+  * Link game modules to COMMON_LIBRARIES
+  * Detect architecture from the compiler instead of the host
+  * Just build all (now guarded) architecture specific vm_*
+  * Move responsibility for defining NO_VM_COMPILED from build system to q_platform.h
+  * Add architecture guards to VMs
+  * Simplify VM sources for old architectures
+  * Use the correct file name for the ARM VM
+  * Whitespace fixes
+  * http -> https on URLs
+  * Map SDL gamepad buttons to keys explicitly
+  * Add missing USE_ICON to RENDERER_DEFINITIONS
+  * Can't forget the sparc VM!
+  * CMake build system
+  * ...and adjust update-libs.sh to match
+  * Move third party code to code/thirdparty
+  * Move puff.* to renderercommon
+  * Merge identical tr_subs.c into renderercommon
+  * Make the fallback renderer the default renderer
+  * Add USE_ARCHLESS_FILENAMES
+  * Move Linux ARCH_STRING definition out of Makefile
+  * CLIENT: restore older curl version support
+  * Remove USE_LOCAL_HEADERS
+  * Replace USE_LOCAL_HEADERS with USE_INTERNAL_*
+  * Cleanup opus and vorbis more
+  * *Don't* configure zlib so we get the generic zconf.h
+  * *Don't* configure SDL so that we get the generic SDL_config.h
+  * Update SDL
+  * Add SDL to update script
+  * Move library versions to lib-versions.sh
+  * Update OpenAL (headers)
+  * Match literal .
+  * Replace strncpy usage with Q_strncpyz
+  * Add range check for UI text buffer
+  * Fix possible CGame network buffer overflow
+  * Ignore CHAR_WIDTH from C23 spec
+  * Revert "Rename CHAR_WIDTH to CHARACTER_WIDTH"
+  * Fix server compile flags for unzip.c and ioapi.c
+  * Remove more dead 3rd party code
+  * Pull out non curl specific code from the curl backend
+  * Add abstract frontend to HTTP support and stop using curl on Windows
+  * Fix curl deprecations and remove FTP support
+  * Update curl
+  * Be slightly more targetted in cleaning up jpeg source
+  * Undefine real error codes to fix warnings
+  * Revert "define guards to prevent warnings" (fixes #737)
+  * Selectively disable -Warray-bounds
+  * Add CC_VERSION to info message
+  * Use correct abs function in FBO_FastBlit
+  * Treat unzip.c and ioapi.c as third party code
+  * Update libjpeg
+  * Separate out CFLAGS so that third party code is compiled with warnings disabled
+  * Update zlib
+  * define guards to prevent warnings
+  * Fix a few misleading indentation warnings
+  * Fix GCC warning
+  * Update xiph.org internal libs
+  * Add a script for updating 3rd party libraries
+  * Expand buffers to prevent potential truncation
+  * Replace various sprintf calls with snprintf calls
+
+-------------------------------------------------------------------
+Mon Dec 21 08:12:22 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Build the native game modules with optflags (OPTIMIZEVM)
+
+-------------------------------------------------------------------
 Mon Jun 23 18:04:06 UTC 2025 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to version 1.36+git.20250612:

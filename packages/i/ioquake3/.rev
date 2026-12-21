@@ -95,4 +95,41 @@
     <comment></comment>
     <requestid>1291217</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>e40f9536191bb2d427fd9e9d21c24366</srcmd5>
+    <version>1.36+git.20261215</version>
+    <time>1797875586</time>
+    <user>dimstar_suse</user>
+    <comment>Switch to obs_scm with buildtime tarball creation, no recompress
+- Drop patches included upstream:
+  * ioquake3-drop-build-date-from-generated-file.patch
+- Exclude the bundled code/thirdparty libraries from the source
+- Build with CMake, as upstream removed the Makefile
+  * binaries and modules no longer carry an architecture suffix
+    (e.g. /usr/lib/ioquake3/ioq3ded, baseq3/cgame.so)
+  * build with default optimization instead of -O3 -ffast-math
+  * LTO is now enabled (upstream default)
+- Add ioquake3.desktop and call the binaries directly from the
+  start scripts, as upstream removed misc/setup
+- Install the AppStream metainfo file and a scalable icon
+- Update to version 1.36+git.20261215:
+  * General tidy-up to Huff_Decompress (fixes #894)
+  * improvement: don't warn about g_sync if autoRecord
+  * Read and write CD key in lowercase
+  * Fix trap_BotFreeItemWeights() for qagame.qvm
+  * Improve CD key prevalidation (#880)
+  * Single source of truth for library versions
+  * Fix incorrect variable reference
+  * Set the maximum file limit for POSIX systems
+  * Create SDL window after all SDL_GL_SetAttribute calls
+  * Remove Makefile things from .gitignore
+  * fix: `s_list` command with `s_useOpenAL 1` (#844)
+  * Improve PVR image support
+  * Disable LTO on debug builds
+  * Use case-insensitive comparison for all Info_Key functions
+  * Enable LTO if available
+  * Remove some dead library code (issue #839)
+  * add support for loading PVR images</comment>
+    <requestid>1407704</requestid>
+  </revision>
 </revisionlist>
