@@ -160,4 +160,31 @@
 </comment>
     <requestid>1361284</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>e5c2d28742f94eb5e18c4319c80023a9</srcmd5>
+    <version>1.1.4</version>
+    <time>1797875563</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 1.1.4
+  * Fix arbitrary file write above the extraction directory via a
+    symlink chain (incomplete fix of CVE-2026-23879, GHSA-jwx8-hv8g-gjjq)
+  * Fix memory exhaustion when opening a crafted archive header
+    (GHSA-6pr6-cqpq-x889)
+  * Fix extraction hang on a crafted COPY stream (GHSA-v999-q5cj-95jg)
+  * Raise PasswordRequired when an archive is opened in write or append
+    mode with a crypto filter but no password.
+  * Limit concurrent extraction workers for non-solid archives to
+    os.cpu_count().
+  * Fix AttributeError in archiveinfo() for archives with no compressed
+    content.
+  * Fix io.UnsupportedOperation in extract() and extractall() when a
+    WriterFactory returns a non-seekable handle
+  * Raise Bad7zFile instead of struct.error when a header is truncated
+    in the middle of an integer field.
+  * Fix CrcError during extraction when available memory drops below 256
+    MiB, for example under many parallel extractions.
+  * Bump libarchive to 3.8.8.
+</comment>
+    <requestid>1407677</requestid>
+  </revision>
 </revisionlist>

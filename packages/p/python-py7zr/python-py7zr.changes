@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec 18 10:11:04 UTC 2026 - Marketa Machova <mmachova@suse.com>
+
+- Update to 1.1.4
+  * Fix arbitrary file write above the extraction directory via a
+    symlink chain (incomplete fix of CVE-2026-23879, GHSA-jwx8-hv8g-gjjq)
+  * Fix memory exhaustion when opening a crafted archive header
+    (GHSA-6pr6-cqpq-x889)
+  * Fix extraction hang on a crafted COPY stream (GHSA-v999-q5cj-95jg)
+  * Raise PasswordRequired when an archive is opened in write or append
+    mode with a crypto filter but no password.
+  * Limit concurrent extraction workers for non-solid archives to
+    os.cpu_count().
+  * Fix AttributeError in archiveinfo() for archives with no compressed
+    content.
+  * Fix io.UnsupportedOperation in extract() and extractall() when a
+    WriterFactory returns a non-seekable handle
+  * Raise Bad7zFile instead of struct.error when a header is truncated
+    in the middle of an integer field.
+  * Fix CrcError during extraction when available memory drops below 256
+    MiB, for example under many parallel extractions.
+  * Bump libarchive to 3.8.8.
+
+-------------------------------------------------------------------
 Mon Jun 22 10:04:43 UTC 2026 - Nico Krapp <nico.krapp@suse.com>
 
 - Update to 1.1.3 (fixes CVE-2026-23879 (bsc#1268669),
