@@ -18,10 +18,10 @@
 
 %define cpan_name Crypt-OpenSSL-RSA
 Name:           perl-Crypt-OpenSSL-RSA
-Version:        0.410.0
+Version:        0.420.0
 Release:        0
-# 0.41 -> normalize -> 0.410.0
-%define cpan_version 0.41
+# 0.42 -> normalize -> 0.420.0
+%define cpan_version 0.42
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        RSA encoding and decoding, using the openSSL libraries
 URL:            https://metacpan.org/release/%{cpan_name}

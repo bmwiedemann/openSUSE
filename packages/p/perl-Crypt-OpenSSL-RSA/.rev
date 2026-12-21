@@ -231,4 +231,20 @@
    see /usr/share/doc/packages/perl-Crypt-OpenSSL-RSA/Changes</comment>
     <requestid>1359244</requestid>
   </revision>
+  <revision rev="27" vrev="1">
+    <srcmd5>2e7b4fc067fb5df17256b613ec3beb8e</srcmd5>
+    <version>0.420.0</version>
+    <time>1797875382</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 0.420.0 (0.42)
+   see /usr/share/doc/packages/perl-Crypt-OpenSSL-RSA/Changes
+    [Bug Fixes]
+    - PR #208: Can no longer parse RSA private keys with additional text
+    - POD documentation: Fix incorrect synopsis variables, PEM headers,
+    and sign/verify docs lacked return value and parameter descriptions.
+    Examples use 2048-bits and SHA256 is the documented default.
+    - Remove redundant BEGIN eval block for Crypt::OpenSSL::Bignum as
+    it is now a required prerequisite.</comment>
+    <requestid>1407500</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Sun Dec 20 10:53:05 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.420.0 (0.42)
+   see /usr/share/doc/packages/perl-Crypt-OpenSSL-RSA/Changes
+
+    [Bug Fixes]
+    - PR #208: Can no longer parse RSA private keys with additional text
+    - POD documentation: Fix incorrect synopsis variables, PEM headers,
+    and sign/verify docs lacked return value and parameter descriptions.
+    Examples use 2048-bits and SHA256 is the documented default.
+    - Remove redundant BEGIN eval block for Crypt::OpenSSL::Bignum as
+    it is now a required prerequisite.
+
+-------------------------------------------------------------------
 Sun Jun 14 12:50:31 UTC 2026 - Tina Müller <tina.mueller@suse.com>
 
 - Rebase Crypt-OpenSSL-RSA.patch
