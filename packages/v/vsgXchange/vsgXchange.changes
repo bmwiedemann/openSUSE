@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 15 06:19:56 UTC 2026 - Ralf Habacker <ralf.habacker@freenet.de>
+
+- Update to version 1.1.15
+  * Added assignment of animation names
+  * Added console warnings to help with debugging
+  * Added meshoptimizer version check and quietened down checks for dreaco and ktx.
+
+-------------------------------------------------------------------
 Sun Oct 18 09:20:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.1.14
@@ -35,7 +43,7 @@ Tue Nov 25 08:08:18 UTC 2025 - Ralf Habacker <ralf.habacker@freenet.de>
 Mon Oct 23 07:08:41 UTC 2023 - Ralf Habacker <ralf.habacker@freenet.de>
 
 - Migrate service file to use 'manual' instead of 'disabled' as
-  suggested by osc  
+  suggested by osc
 
 -------------------------------------------------------------------
 Fri Sep 15 20:32:13 UTC 2023 - Ralf Habacker <ralf.habacker@freenet.de>

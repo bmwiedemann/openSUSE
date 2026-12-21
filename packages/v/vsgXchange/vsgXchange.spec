@@ -18,7 +18,7 @@
 
 %define _vsg_so_nr 3
 Name:           vsgXchange
-Version:        1.1.14
+Version:        1.1.15
 Release:        0
 Summary:        3D graphics toolkit
 License:        MIT
