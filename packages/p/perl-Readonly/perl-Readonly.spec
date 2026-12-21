@@ -18,10 +18,10 @@
 
 %define cpan_name Readonly
 Name:           perl-Readonly
-Version:        2.50.0
+Version:        2.60.0
 Release:        0
-# 2.05 -> normalize -> 2.50.0
-%define cpan_version 2.05
+# 2.06 -> normalize -> 2.60.0
+%define cpan_version 2.06
 #Upstream: Artistic-2.0
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Facility for creating read-only scalars, arrays, hashes

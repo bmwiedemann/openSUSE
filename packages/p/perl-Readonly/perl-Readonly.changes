@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 19 11:00:24 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.60.0 (2.06)
+   see /usr/share/doc/packages/perl-Readonly/Changes
+
+  2.06 2026-12-19T00:39:14Z
+      - Removing defunct sanko@cpan.org address from metadata and docs
+      - Workaround argument count message change around perl 5.26 (according to failing CPAN Tester
+        reports such as https://www.cpantesters.org/cpan/report/846799aa-9e78-11e9-8bc6-d738850d707a)
+
+-------------------------------------------------------------------
 Fri Nov  6 21:07:52 UTC 2026 - Tina Müller <tina.mueller@suse.com>
 
 - Normalize CPAN version
