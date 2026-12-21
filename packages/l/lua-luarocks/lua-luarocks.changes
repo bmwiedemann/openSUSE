@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:58:19 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Preserve #!/usr/bin/luajit shebang in luarocks and
+  luarocks-admin instead of rewriting it to unversioned
+  /usr/bin/lua, avoiding Lua ABI mismatches with the default
+  system interpreter.
+- Fix the /usr/bin/luarocks-admin update-alternatives symlink to
+  point to /etc/alternatives/luarocks-admin rather than
+  /etc/alternatives/luarocks.
+
+-------------------------------------------------------------------
 Tue Jun  2 13:56:41 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Don't define %lua_value, use the one defined in macros.lua

@@ -73,7 +73,6 @@ repositories, and multiple local rocks trees.
   --prefix=%{_prefix} \
   --lua-version=%{lua_version}
 make %{?_smp_mflags} build
-sed -i '1s,#!/usr/bin/luajit,#!/usr/bin/lua,' build/luarocks build/luarocks-admin
 
 %install
 %make_install
@@ -85,7 +84,7 @@ mkdir -p %{buildroot}%{_sysconfdir}/alternatives/
 touch %{buildroot}%{_sysconfdir}/alternatives/luarocks
 ln -sf %{_sysconfdir}/alternatives/luarocks %{buildroot}%{_bindir}/luarocks
 touch %{buildroot}%{_sysconfdir}/alternatives/luarocks-admin
-ln -sf %{_sysconfdir}/alternatives/luarocks %{buildroot}%{_bindir}/luarocks-admin
+ln -sf %{_sysconfdir}/alternatives/luarocks-admin %{buildroot}%{_bindir}/luarocks-admin
 
 # rockstree
 mkdir -p %{buildroot}%{luarocks_treedir}

@@ -199,4 +199,12 @@
     <comment>- Don't define %lua_value, use the one defined in macros.lua</comment>
     <requestid>1401360</requestid>
   </revision>
+  <revision rev="20" vrev="4">
+    <srcmd5>5049d86534de85f0341edc6769cc56b6</srcmd5>
+    <version>3.13.0</version>
+    <time>1797875393</time>
+    <user>dimstar_suse</user>
+    <comment>Preserve #!/usr/bin/luajit shebang in luarocks and luarocks-admin instead of rewriting it to unversioned /usr/bin/lua, avoiding Lua ABI mismatches with the default system interpreter. Also fix the /usr/bin/luarocks-admin update-alternatives symlink to point to /etc/alternatives/luarocks-admin.</comment>
+    <requestid>1407600</requestid>
+  </revision>
 </revisionlist>
