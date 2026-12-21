@@ -25,6 +25,7 @@ URL:            https://eureka-editor.sourceforge.net/
 Source:         eureka-editor-%{version}.tar.gz
 # https://github.com/ioan-chera/eureka-editor/pull/268
 Patch0:         0001-Fixed-aarch64-not-being-detected-as-little-endian-26.patch
+Patch1:         0002-Add-explicit-operator-bool-to-FFixedPoint.patch
 BuildRequires:  cmake >= 3.13
 # Leap 15 requires a newer GCC to fix a bunch of std::optional-related errors
 %if 0%{?suse_version} < 1600

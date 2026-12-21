@@ -17,4 +17,12 @@
 - Add a patch that fixes endianness detection for aarch64, without which everything is broken</comment>
     <requestid>1310554</requestid>
   </revision>
+  <revision rev="3" vrev="2">
+    <srcmd5>a5fb46d93bc85b04c713b094c6342454</srcmd5>
+    <version>2.1.0</version>
+    <time>1797875652</time>
+    <user>dimstar_suse</user>
+    <comment>Fix build failure with GoogleTest 1.15+: define explicit operator bool in FFixedPoint (forwarded request 1407319 from dimstar)</comment>
+    <requestid>1407837</requestid>
+  </revision>
 </revisionlist>
