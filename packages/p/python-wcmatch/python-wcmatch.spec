@@ -19,14 +19,14 @@
 %{?sle15_python_module_pythons}
 %{?python_enable_dependency_generator}
 Name:           python-wcmatch
-Version:        12.0.4
+Version:        13.0.2
 Release:        0
 Summary:        Wildcard/glob file name matcher
 License:        MIT
 URL:            https://github.com/facelessuser/wcmatch
 Source:         https://files.pythonhosted.org/packages/source/w/wcmatch/wcmatch-%{version}.tar.gz
-BuildRequires:  %{python_module base > 3.6}
-BuildRequires:  %{python_module bracex >= 3.0}
+BuildRequires:  %{python_module base >= 3.11}
+BuildRequires:  %{python_module bracex >= 3.4}
 BuildRequires:  %{python_module hatchling >= 0.21.1}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest}
