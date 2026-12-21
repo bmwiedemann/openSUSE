@@ -17,7 +17,7 @@
 
 
 Name:           tidemail
-Version:        1.12.0
+Version:        1.13.0
 Release:        0
 Summary:        Keyboard-driven terminal email client
 License:        MIT
@@ -27,6 +27,8 @@ Source1:        vendor.tar.gz
 BuildRequires:  desktop-file-utils
 BuildRequires:  golang(API) >= 1.26
 BuildRequires:  hicolor-icon-theme
+# ps, used by the password command tests
+BuildRequires:  procps
 # go1.27 PIE binaries crash on ppc64le at startup (SIGBUS/SIGSEGV in the
 # runtime, any linkmode, with or without cgo); a normal executable works
 %ifarch ppc64le
@@ -59,6 +61,12 @@ install -Dm0644 images/%{name}-icon.png \
 
 %check
 export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off
+%ifarch %{arm}
+# The internal/ui test binary is ~370 MB on armv7l and segfaults at
+# startup when dynamically linked with cgo; a static (no cgo) one works.
+# Only the tests are affected, the packaged binary is built as usual.
+export CGO_ENABLED=0
+%endif
 # Skip timing dependent tests that fail randomly on slow builders. The
 # settle() test helper drops any command that takes over 200 ms, so a
 # plugin process that starts slowly counts as never run ("ran []").

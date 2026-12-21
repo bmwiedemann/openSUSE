@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sun Dec 20 22:54:29 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.13.0:
+  * Filters can add and match tags, can be built or edited by hand
+  * Retention policies move old mail out of a folder
+  * Password commands (password_command) and separate SMTP password
+  * OpenAI-compatible AI provider, local AI servers besides Ollama
+  * Empty Trash/Junk, open an attachment with the default app
+  * French spell check
+  * Replied-to and attachment markers in the message list
+  * d/a act on a whole collapsed conversation
+  * Wait up to a minute for the keyring prompt at startup
+  * SMTP AUTH LOGIN support (e.g. on-premises Exchange)
+  * Gmail archive works with localized All Mail folders
+  * go.mod now requires Go 1.26.12 or newer
+- BuildRequires procps, the new password command tests call ps
+- Run the tests without cgo on armv7l, the large internal/ui test
+  binary segfaults at startup there when linked with cgo
+
+-------------------------------------------------------------------
 Wed Dec  9 07:25:50 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Build a non-PIE binary on ppc64le, go1.27 PIE binaries crash there
