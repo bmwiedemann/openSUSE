@@ -1,0 +1,15 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>e3e87f7c5fed8f3882fbb6314f3900e6</srcmd5>
+    <version>0.12.0</version>
+    <time>1797875401</time>
+    <user>dimstar_suse</user>
+    <comment>Add gardenlogin 0.12.0 (Gardener kubectl credential plugin)
+
+* Pure-Go build (CGO_ENABLED=0 -trimpath -buildmode=pie); provides /usr/bin/gardenlogin and relative kubectl-gardenlogin symlink.
+* Includes noarch bash, fish, and zsh completion subpackages matching /usr/bin/gardenlogin.
+* License: Apache-2.0 AND CC-BY-4.0 (per upstream REUSE.toml; ships LICENSE and LICENSES/CC-BY-4.0.txt).
+* Built and passed %check across x86_64, aarch64, ppc64le, and s390x in devel:kubic; rpmlint shows only the expected E: statically-linked-binary (badness 1), matching openSUSE:Factory/kubelogin.</comment>
+    <requestid>1407512</requestid>
+  </revision>
+</revisionlist>
