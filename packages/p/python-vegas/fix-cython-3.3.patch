@@ -1,0 +1,51 @@
+Fix compilation with Cython 3.3.
+
+In Cython 3.3.0, tuples containing memory views are inferred as ctuples
+(C structs). Cython rejects memory view members in C structs with
+"C struct/union member cannot be a memory view".
+Casting the memory view slices to `<object>` ensures Cython constructs
+standard Python tuples instead.
+
+--- a/src/vegas/_vegas.pyx
++++ b/src/vegas/_vegas.pyx
+@@ -1750,12 +1750,12 @@
+                     if yield_hcube:
+                         hcube_array[i] = hcube_base + ihcube
+                 i_start += neval_hcube[ihcube]
+-            answer = (x[:neval_batch, :],)
++            answer = (<object> x[:neval_batch, :],)
+             if yield_y:
+-                answer += (y[:neval_batch, :],)
+-            answer += (jac[:neval_batch],)
++                answer += (<object> y[:neval_batch, :],)
++            answer += (<object> jac[:neval_batch],)
+             if yield_hcube:
+-                answer += (hcube_array[:neval_batch],)
++                answer += (<object> hcube_array[:neval_batch],)
+             yield answer
+ 
+             # reset parameters for main loop
+@@ -1799,19 +1799,19 @@
+         if yield_hcube and yield_y:
+             for x, y, wgt, hcube in self.random_batch(yield_hcube=True, yield_y=True):
+                 for i in range(x.shape[0]):
+-                    yield (x[i], y[i], wgt[i], hcube[i])
++                    yield (<object> x[i], <object> y[i], wgt[i], hcube[i])
+         elif yield_y:
+             for x, y, wgt in self.random_batch(yield_y=True):
+                 for i in range(x.shape[0]):
+-                    yield (x[i], y[i], wgt[i])
++                    yield (<object> x[i], <object> y[i], wgt[i])
+         elif yield_hcube:
+             for x, wgt, hcube in self.random_batch(yield_hcube=True):
+                 for i in range(x.shape[0]):
+-                    yield (x[i], wgt[i], hcube[i])
++                    yield (<object> x[i], wgt[i], hcube[i])
+         else:
+             for x,wgt in self.random_batch():
+                 for i in range(x.shape[0]):
+-                    yield (x[i], wgt[i])
++                    yield (<object> x[i], wgt[i])
+ 
+     def sample(self, nbatch=None, mode='rbatch'):
+         r""" Generate random sample of integration weights and points.

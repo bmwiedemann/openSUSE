@@ -1,7 +1,7 @@
 #
 # spec file for package python-vegas
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -23,12 +23,13 @@ Summary:        Tools for adaptive multidimensional Monte Carlo integration
 License:        GPL-3.0-only
 URL:            https://github.com/gplepage/vegas
 Source:         https://files.pythonhosted.org/packages/source/v/vegas/vegas-%{version}.tar.gz
-BuildRequires:  python-rpm-macros
+Patch0:         fix-cython-3.3.patch
 BuildRequires:  %{python_module Cython >= 3.0}
 BuildRequires:  %{python_module numpy >= 2.0}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
+BuildRequires:  python-rpm-macros
 # SECTION test requirements
 BuildRequires:  %{python_module gvar >= 13.1.5}
 BuildRequires:  %{python_module numpy >= 2.0}

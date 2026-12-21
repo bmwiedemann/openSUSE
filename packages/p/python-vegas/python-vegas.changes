@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec 19 18:42:25 UTC 2026 - dimstar@opensuse.org
+
+- Add fix-cython-3.3.patch to fix compilation with Cython 3.3,
+  where tuples containing memory views are inferred as ctuples
+  (C structs), resulting in "C struct/union member cannot be a
+  memory view" errors. Explicitly cast memory view slices to
+  <object> to ensure standard Python tuples are constructed.
+
+-------------------------------------------------------------------
 Mon Feb  2 03:00:47 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 6.4.1:
