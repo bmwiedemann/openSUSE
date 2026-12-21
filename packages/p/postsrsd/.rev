@@ -191,4 +191,12 @@
     <comment>- Update to release 2.4.1</comment>
     <requestid>1383619</requestid>
   </revision>
+  <revision rev="25" vrev="1">
+    <srcmd5>544ac08c7299969863533e2393678b54</srcmd5>
+    <version>2.4.2</version>
+    <time>1797875658</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 2.4.2</comment>
+    <requestid>1407855</requestid>
+  </revision>
 </revisionlist>
