@@ -193,4 +193,15 @@
     <comment>1</comment>
     <requestid>1382827</requestid>
   </revision>
+  <revision rev="20" vrev="4">
+    <srcmd5>79362de3ed021e5ec1fe3a3d7e2e4967</srcmd5>
+    <version>0.5.3</version>
+    <time>1797875599</time>
+    <user>dimstar_suse</user>
+    <comment>- CVE-2026-144292: dompurify: nested &lt;form&gt; makes a template
+  expression reassemble when sanitized output is reparsed
+  (bsc#1296795)
+  - Refresh javascript dependencies to update dompurify</comment>
+    <requestid>1407731</requestid>
+  </revision>
 </revisionlist>

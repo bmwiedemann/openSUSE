@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec 21 10:27:28 UTC 2026 - Daniel Garcia <daniel.garcia@suse.com>
+
+- CVE-2026-144292: dompurify: nested <form> makes a template
+  expression reassemble when sanitized output is reparsed
+  (bsc#1296795)
+  - Refresh javascript dependencies to update dompurify
+
+
+-------------------------------------------------------------------
 Mon Oct  5 12:35:25 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - CVE-2026-103923: katex: inherited Object.prototype properties in
