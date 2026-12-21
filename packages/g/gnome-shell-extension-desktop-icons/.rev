@@ -93,4 +93,13 @@
     monitors</comment>
     <requestid>1406483</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>2352476e1b9e6e6623381f62bca18fc8</srcmd5>
+    <version>51.6.0</version>
+    <time>1797875657</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 51.6.0:
+  * Fix fall-through execution when launching appimages</comment>
+    <requestid>1407860</requestid>
+  </revision>
 </revisionlist>
