@@ -1,4 +1,80 @@
 -------------------------------------------------------------------
+Mon Dec 21 05:39:58 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 1.0.88:
+  * General
+    - [Server] Enforce organization membership on GET org users
+      keys (#25652)
+    - [Server] Default empty design/filter visibility to private on
+      remote save (#25651)
+    - [Docs] Fix Database figure caption and add alt text to
+      Architecture diagrams (#25603)
+    - fix(server): pin legacy-spelled relationship selector kinds
+      in policies test (#25637)
+    - fix(server): close capability response bodies (#25643)
+    - fix(server): seed default organization before catalog
+      patterns (#25615)
+    - [mesheryctl] Link filter delete and import errors to their
+      docs pages (#25614)
+    - fix(mesheryctl): propagate command context in system
+      dashboard and guard nil commands (#25379)
+    - fix(server): safely parse broker endpoints and close TCP
+      probes (#25557)
+    - fix(server): compare local design update cutoffs by instant
+      (#25177)
+    - fix(mesheryctl): preserve configured log level unless debug
+      is enabled (#25564)
+    - fix(server): skip hidden Prometheus queries in Grafana
+      dashboards (#25579)
+    - fix(ui): clear save progress on error and validate
+      performance numeric inputs (#25372)
+    - fix(helm): render valid Ingress backends for the Meshery
+      operator (#25563)
+    - fix(server): return 500 when registry component query fails
+      (#25531)
+    - fix(server): prevent nil-error panics in event and connection
+      handlers (#25518)
+    - fix(server): coalesce relationship evals by payload and cap
+      concurrency (#25435)
+    - [Helm] Default the meshery chart Ingress to
+      networking.k8s.io/v1 (#25525)
+    - [mesheryctl] Exit non-zero from system check --preflight when
+      prerequisites are not met (#25527)
+    - fix(mesheryctl): handle pattern parse and marshal errors in
+      design deploy (#25515)
+    - fix(helm): honor service name and port overrides in Istio
+      routing (#25520)
+    - [mesheryctl] Propagate cancellation through system stop
+      (#24989)
+    - [Docs] Fix relative aliases that make old contributing URLs
+      404 (#25470)
+    - fix(models): repair seeded relationship data (#25506)
+    - fix(mesheryctl): trim whitespace from organization IDs
+      (#25462)
+    - fix(helm): quote chart environment variable values (#25496)
+    - fix(mesheryctl): explain design contents after import and in
+      view (#25495)
+    - [mesheryctl] Add model build end-to-end tests (#25306)
+    - [Docs] Fix Sistent import syntax, CSS color property, and
+      example props (#25420)
+    - [Docs] Align contributing-schemas guide with (#25421)
+    - [Docs] Document the MeshSync --version flag (#25445)
+    - [Docs][CI] Sync GraphQL reference with schema.graphql and add
+      drift check (#25249)
+  * Meshery CLI
+    - fix(mesheryctl): match exact design names across paginated
+      apply and deploy results (#23789)
+    - fix(mesheryctl): validate and trim component and model
+      search/view queries (#24403)
+  * Documentation
+    - [Server] Require admin role for GraphQL database reset and
+      MeshSync flush (#25654)
+    - [Server] Require admin role to reset system database (#25641)
+    - [Docs] Improve sidebar text contrast in light mode (#24586)
+    - [Docs] Correct the parent-wallet relationship example
+      (#24797)
+
+-------------------------------------------------------------------
 Sat Dec 12 14:37:45 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 1.0.87:
