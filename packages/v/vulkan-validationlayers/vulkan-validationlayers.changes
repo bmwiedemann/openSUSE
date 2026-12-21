@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Wed Dec 16 21:46:32 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to tag SDK-1.4.370.0
+  * layers: Allow color access for depth/stencil resolves in BP
+  * gpuav: Validate mesh draws with device address commands
+  * layers: Validate memory backing of deferred swapchain images
+  * layers: Added DAC support to Vertex Buffers
+  * sync: Added initial queue command support
+  * layers: Added VK_QCOM_data_graph_model cache validation
+  * layers: Added VK_QCOM_data_graph_model engine validation
+
+-------------------------------------------------------------------
 Tue Sep 29 14:14:16 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to tag SDK-1.4.363.0

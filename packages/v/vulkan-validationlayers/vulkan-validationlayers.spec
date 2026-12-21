@@ -21,7 +21,7 @@
 %endif
 
 Name:           vulkan-validationlayers
-Version:        1.4.363
+Version:        1.4.370
 Release:        0
 Summary:        Validation layers for Vulkan
 License:        Apache-2.0
@@ -37,7 +37,7 @@ BuildRequires:  memory-constraints
 BuildRequires:  pkg-config
 BuildRequires:  python3-base
 BuildRequires:  spirv-headers >= 1.202609
-BuildRequires:  spirv-tools-devel >= 2026.4~rc2
+BuildRequires:  spirv-tools-devel >= 2026.5~rc1
 BuildRequires:  vulkan-headers >= %version
 BuildRequires:  vulkan-utility-libraries-devel >= %version
 BuildRequires:  pkgconfig(libxxhash)

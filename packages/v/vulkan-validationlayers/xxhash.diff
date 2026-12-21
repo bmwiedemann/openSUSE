@@ -11,11 +11,19 @@ xxhash as well, so that the ABI matches.
  layers/utils/hash_util.cpp |    7 +------
  2 files changed, 2 insertions(+), 7 deletions(-)
 
-Index: Vulkan-ValidationLayers-vulkan-sdk-1.4.363.0/layers/CMakeLists.txt
+Index: Vulkan-ValidationLayers-vulkan-sdk-1.4.370.0/layers/CMakeLists.txt
 ===================================================================
---- Vulkan-ValidationLayers-vulkan-sdk-1.4.363.0.orig/layers/CMakeLists.txt
-+++ Vulkan-ValidationLayers-vulkan-sdk-1.4.363.0/layers/CMakeLists.txt
-@@ -37,7 +37,6 @@ target_sources(VkLayer_utils PRIVATE
+--- Vulkan-ValidationLayers-vulkan-sdk-1.4.370.0.orig/layers/CMakeLists.txt
++++ Vulkan-ValidationLayers-vulkan-sdk-1.4.370.0/layers/CMakeLists.txt
+@@ -34,6 +34,7 @@ target_link_libraries(vvl_core PUBLIC
+     SPIRV-Headers::SPIRV-Headers
+     SPIRV-Tools-opt
+     ${CMAKE_DL_LIBS}
++    -lxxhash
+ )
+ target_include_directories(vvl_core SYSTEM PRIVATE external)
+ target_include_directories(vvl_core PRIVATE . ${API_TYPE})
+@@ -489,7 +490,6 @@ target_sources(vvl_core PRIVATE
      error_message/error_location.h
      error_message/record_object.h
      error_message/log_message_type.h
@@ -23,18 +31,10 @@ Index: Vulkan-ValidationLayers-vulkan-sdk-1.4.363.0/layers/CMakeLists.txt
      external/inplace_function.h
      ${API_TYPE}/generated/error_location_helper.cpp
      ${API_TYPE}/generated/error_location_helper.h
-@@ -99,6 +98,7 @@ target_link_libraries(VkLayer_utils PUBL
-     Vulkan::SafeStruct
-     Vulkan::UtilityHeaders
-     ${CMAKE_DL_LIBS}
-+    -lxxhash
- )
- target_include_directories(VkLayer_utils SYSTEM PRIVATE external)
- target_include_directories(VkLayer_utils PUBLIC . ${API_TYPE})
-Index: Vulkan-ValidationLayers-vulkan-sdk-1.4.363.0/layers/utils/hash_util.cpp
+Index: Vulkan-ValidationLayers-vulkan-sdk-1.4.370.0/layers/utils/hash_util.cpp
 ===================================================================
---- Vulkan-ValidationLayers-vulkan-sdk-1.4.363.0.orig/layers/utils/hash_util.cpp
-+++ Vulkan-ValidationLayers-vulkan-sdk-1.4.363.0/layers/utils/hash_util.cpp
+--- Vulkan-ValidationLayers-vulkan-sdk-1.4.370.0.orig/layers/utils/hash_util.cpp
++++ Vulkan-ValidationLayers-vulkan-sdk-1.4.370.0/layers/utils/hash_util.cpp
 @@ -23,12 +23,7 @@
  #define XXH_IMPLEMENTATION
  

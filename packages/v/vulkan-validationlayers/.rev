@@ -505,4 +505,12 @@
     <comment>- Update to tag SDK-1.4.363.0</comment>
     <requestid>1381551</requestid>
   </revision>
+  <revision rev="64" vrev="1">
+    <srcmd5>de2e642968e8b0f64631ae8f85356d87</srcmd5>
+    <version>1.4.370</version>
+    <time>1797875397</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to tag SDK-1.4.370.0</comment>
+    <requestid>1406627</requestid>
+  </revision>
 </revisionlist>
