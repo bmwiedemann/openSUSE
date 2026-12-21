@@ -7,4 +7,12 @@
     <comment>New package emscripten 6.0.3 (last release on LLVM 23, uses system clang23/binaryen); needed to build web-tree-sitter from source for opencode.</comment>
     <requestid>1396154</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>3824f187431bfeb523b592d580c221d8</srcmd5>
+    <version>6.0.3</version>
+    <time>1797875640</time>
+    <user>dimstar_suse</user>
+    <comment>Forward fix to Factory</comment>
+    <requestid>1407810</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sat Dec 19 19:06:25 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Fix %check on s390x by enabling SUPPORT_BIG_ENDIAN in EMCC_CFLAGS.
+
+-------------------------------------------------------------------
+Sat Dec 19 16:31:44 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Fix EXPECTED_BINARYEN_VERSION substitution in %prep: sanitize
+  the version query to leading numeric digits so suffixes like
+  "134.a" do not result in Python SyntaxError in tools/building.py.
+
+-------------------------------------------------------------------
 Sun Nov  8 12:22:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Initial package of emscripten 6.0.3, the last release that

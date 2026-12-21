@@ -96,7 +96,8 @@ npm pkg delete devDependencies dependencies.google-closure-compiler dependencies
 cp %{SOURCE10} package-lock.json
 local-npm-registry %{_sourcedir} install --omit=dev --ignore-scripts
 # expect the binaryen the smoke tests run against, so -Werror links do not fail on -Wversion-check
-sed -i "s/^EXPECTED_BINARYEN_VERSION = .*/EXPECTED_BINARYEN_VERSION = $(rpm -q --qf '%%{VERSION}' binaryen)/" tools/building.py
+binver=$(rpm -q --qf '%%{VERSION}' binaryen 2>/dev/null | sed 's/[^0-9].*//')
+sed -i "s/^EXPECTED_BINARYEN_VERSION = .*/EXPECTED_BINARYEN_VERSION = ${binver:-129}/" tools/building.py
 
 %build
 python3 tools/maint/create_entry_points.py
@@ -143,6 +144,9 @@ printf '#include "%{_includedir}/stb/stb_image.h"\n' > $d/third_party/stb_image.
 %check
 em=%{buildroot}%{_datadir}/%{name}
 export EM_CACHE=$PWD/em-cache
+%ifarch s390x
+export EMCC_CFLAGS="-sSUPPORT_BIG_ENDIAN=1"
+%endif
 mkdir smoke
 cd smoke
 $em/emcc --version
