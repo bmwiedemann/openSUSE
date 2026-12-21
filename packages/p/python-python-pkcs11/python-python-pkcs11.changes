@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sun Dec 20 20:12:44 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
+
+- Update to version 0.10.1
+  * C_GetInterface for PKCS#11 3.0, 3.2 APIs
+  * Add ML-KEM support (PKCS#11 v3.2 / FIPS 203)
+  * Dedupe key argument validation in _pkcs11.pyx
+  * Fix issues flagged by new ruff version
+  * Un-xfail two wrapping tests for opencryptoki
+  * Advertise support for Python 3.15
+
+-------------------------------------------------------------------
 Thu Jul 30 02:48:32 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 0.9.5:

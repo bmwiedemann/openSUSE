@@ -17,7 +17,7 @@
 
 
 Name:           python-python-pkcs11
-Version:        0.9.5
+Version:        0.10.1
 Release:        0
 Summary:        PKCS#11 (Cryptoki) support for Python
 License:        MIT
