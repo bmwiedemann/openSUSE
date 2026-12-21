@@ -316,4 +316,18 @@
     https://github.com/gflohr/libintl-perl/issues/14</comment>
     <requestid>1332531</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>7f4ca5f511d08173fdd67ebd2fad1e5e</srcmd5>
+    <version>1.380.0</version>
+    <time>1797875381</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 1.380.0 (1.38)
+   see /usr/share/doc/packages/perl-libintl-perl/Changes
+  1.38 17 Dec 2026
+    - allow arbitrary region names in locale identifiers (see
+      https://github.com/gflohr/libintl-perl/pull/27)
+    - fix gettext_dumb to completely ignore the system locale (see
+      https://github.com/gflohr/libintl-perl/pull/31)</comment>
+    <requestid>1407499</requestid>
+  </revision>
 </revisionlist>

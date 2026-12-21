@@ -18,10 +18,10 @@
 
 %define cpan_name libintl-perl
 Name:           perl-libintl-perl
-Version:        1.370.0
+Version:        1.380.0
 Release:        0
-# 1.37 -> normalize -> 1.370.0
-%define cpan_version 1.37
+# 1.38 -> normalize -> 1.380.0
+%define cpan_version 1.38
 #Upstream: CHECK(Artistic-1.0 or GPL-1.0-or-later)
 License:        GPL-3.0-or-later
 Summary:        High-Level Interface to Uniforum Message Translation
@@ -35,7 +35,6 @@ BuildRequires:  perl-macros
 BuildRequires:  perl(version) >= 0.77
 Requires:       perl(version) >= 0.77
 Provides:       perl(Locale::Messages) = %{version}
-Provides:       perl(Locale::Messages::Debug)
 Provides:       perl(Locale::Recode)
 Provides:       perl(Locale::RecodeData)
 Provides:       perl(Locale::RecodeData::ASMO_449)
