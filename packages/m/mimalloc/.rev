@@ -113,4 +113,12 @@
     <comment>- Update to release 3.6.0</comment>
     <requestid>1392216</requestid>
   </revision>
+  <revision rev="13" vrev="2">
+    <srcmd5>99e134d79325c38216c173ff54cb57b8</srcmd5>
+    <version>3.6.0</version>
+    <time>1797875642</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1407816</requestid>
+  </revision>
 </revisionlist>

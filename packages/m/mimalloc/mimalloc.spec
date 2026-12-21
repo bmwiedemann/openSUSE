@@ -19,6 +19,10 @@
 
 %global sover   3
 %global libname libmimalloc%{sover}
+%global mi_test_cflags %{optflags}
+%if 0%{?suse_version} > 1500
+%global mi_test_cflags %{mi_test_cflags} -ffile-prefix-map=%{_builddir}/%{name}-%{version}=.
+%endif
 Name:           mimalloc
 Version:        3.6.0
 Release:        0
@@ -27,6 +31,7 @@ License:        MIT
 Group:          Development/Libraries/C and C++
 URL:            https://github.com/microsoft/mimalloc
 Source:         https://github.com/microsoft/mimalloc/archive/v%{version}.tar.gz
+Source1:        mimalloc-tests-run
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 
@@ -64,10 +69,33 @@ programs without code changes.
 This subpackage contains libraries and header files for developing
 applications that want to make use of mimalloc.
 
+%package tests
+Summary:        Upstream test suite for mimalloc
+Group:          Development/Libraries/C and C++
+Requires:       %{libname} = %{version}-%{release}
+Requires:       coreutils
+
+%description tests
+The upstream API, stress and fork tests for mimalloc. They run against
+the installed libmimalloc shared library. Run the installed
+mimalloc-tests/run script to execute the suite.
+
 %prep
 %autosetup -p1
 
 %build
+cmake -S . -B tests-build \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DCMAKE_C_FLAGS="%{mi_test_cflags}" \
+  -DCMAKE_CXX_FLAGS="%{mi_test_cflags}" \
+  -DCMAKE_SKIP_BUILD_RPATH=ON \
+%ifarch aarch64
+  -DMI_NO_OPT_ARCH=ON \
+%endif
+  -DMI_INSTALL_TOPLEVEL=ON \
+  -DMI_BUILD_OBJECT=OFF \
+  -DMI_BUILD_STATIC=OFF
+cmake --build tests-build --parallel
 %cmake \
 %ifarch aarch64
   -DMI_NO_OPT_ARCH=ON \
@@ -82,6 +110,16 @@ applications that want to make use of mimalloc.
 
 %install
 %cmake_install
+install -d %{buildroot}%{_libexecdir}/mimalloc-tests/bin
+for t in api api-fill stress stress-heaps stress-subprocs profile pprof fork stress-dynamic ; do
+  test -x "tests-build/mimalloc-test-$t" || { echo "missing test binary: tests-build/mimalloc-test-$t" >&2 ; exit 1 ; }
+  install -m0755 "tests-build/mimalloc-test-$t" %{buildroot}%{_libexecdir}/mimalloc-tests/bin/
+done
+install -m0755 %{SOURCE1} %{buildroot}%{_libexecdir}/mimalloc-tests/run
+sed -i 's|@LIBDIR@|%{_libdir}|g' %{buildroot}%{_libexecdir}/mimalloc-tests/run
+if grep -q '@LIBDIR@' %{buildroot}%{_libexecdir}/mimalloc-tests/run ; then
+  echo "libdir placeholder not substituted in the test runner" >&2 ; exit 1
+fi
 
 %ldconfig_scriptlets -n %{libname}
 
@@ -95,5 +133,9 @@ applications that want to make use of mimalloc.
 %{_libdir}/cmake/%{name}/
 %{_libdir}/pkgconfig/%{name}.pc
 %{_includedir}/*
+
+%files tests
+%license LICENSE
+%{_libexecdir}/mimalloc-tests/
 
 %changelog

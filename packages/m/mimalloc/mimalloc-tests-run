@@ -1,0 +1,67 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+libdir="@LIBDIR@"
+bindir="$here/bin"
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/mimalloc-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+mkdir -p "$work/profile" || exit 1
+cd "$work" || exit 1
+
+export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+pass=0
+fail=0
+skip=0
+
+run_one() {
+  name=$1
+  shift
+  log="$work/$name.log"
+  if [ ! -x "$bindir/$name" ]; then
+    echo "FAIL $name (missing $bindir/$name)"
+    fail=$((fail + 1))
+    return
+  fi
+  timeout 600 "$@" >"$log" 2>&1
+  rc=$?
+  if [ "$rc" -eq 0 ]; then
+    pass=$((pass + 1))
+    echo "PASS $name"
+  else
+    fail=$((fail + 1))
+    echo "FAIL $name (exit $rc)"
+    sed 's/^/  /' "$log"
+  fi
+}
+
+run_one mimalloc-test-api "$bindir/mimalloc-test-api"
+run_one mimalloc-test-api-fill "$bindir/mimalloc-test-api-fill"
+run_one mimalloc-test-stress "$bindir/mimalloc-test-stress"
+run_one mimalloc-test-stress-heaps env MIMALLOC_ARENA_EAGER_COMMIT=0 MIMALLOC_PAGE_COMMIT_ON_DEMAND=0 "$bindir/mimalloc-test-stress-heaps"
+run_one mimalloc-test-stress-subprocs "$bindir/mimalloc-test-stress-subprocs"
+run_one mimalloc-test-profile "$bindir/mimalloc-test-profile"
+case "$(uname -m)" in
+  armv6l|armv7l|armv8l)
+    echo "skip mimalloc-test-pprof (arm32 has no unwind tables, upstream does not run it there)"
+    skip=$((skip + 1))
+    ;;
+  *)
+    run_one mimalloc-test-pprof "$bindir/mimalloc-test-pprof"
+    ;;
+esac
+run_one mimalloc-test-fork "$bindir/mimalloc-test-fork"
+
+libmimalloc="$libdir/libmimalloc.so.3"
+if [ -e "$libmimalloc" ]; then
+  run_one mimalloc-test-stress-dynamic env MIMALLOC_VERBOSE=1 LD_PRELOAD="$libmimalloc" "$bindir/mimalloc-test-stress-dynamic"
+else
+  echo "FAIL mimalloc-test-stress-dynamic (missing $libmimalloc)"
+  fail=$((fail + 1))
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$pass" -gt 0 ] && [ "$fail" -eq 0 ]

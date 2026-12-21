@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 03:10:57 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add mimalloc-tests with the upstream API, stress and fork tests.
+  Run the installed mimalloc-tests/run script to exercise the
+  shipped libmimalloc shared library.
+
+-------------------------------------------------------------------
 Sat Oct 24 10:03:13 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 3.6.0
