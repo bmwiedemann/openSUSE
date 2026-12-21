@@ -1,4 +1,52 @@
 -------------------------------------------------------------------
+Sun Dec 20 22:26:03 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 4.4.5:
+  * kew shuffle list <.m3u list name> and kew shuffle play  are
+    now possible. By @roverton.
+  * kew  command now takes you to search view if there are
+    multiple hits. By @ravachol and @petoem.
+  * Add support for fixed-distance seeking alongside the existing
+    progress-bar-based seeking. By @kann4n.
+  * Fix SMTC support on Windows. By @ravachol.
+  * Fix kew.desktop shortcut so it only uses kew play if there
+    are files selected. By @ArrBrants and @petoem, suggested by
+    Xeniume.
+  * Fix race condition that messed with playlist/album order. By
+    @ravachol. Reported by @imjrj.
+  * Fix a slight distortion at the beginning of a song after a
+    switch sometimes. By @ravachol.
+  * Fix many minor issues in the sys module (mpris,
+    notifications, etc). By @ravachol.
+  * Fix cover being printed on the third columen instead of the
+    second in landscape mode. By @ravachol.
+  * Fix first ascii cover character being black. By @ravachol.
+  * Fix mpris / playerctl not setting repeat state until the next
+    song. By @ravachol. Found by @roadbloack.
+- update to 4.4.4:
+  * kew shuffle list <.m3u list name> and kew shuffle play  are
+    now possible. By @roverton.
+  * kew  command now takes you to search view if there are
+    multiple hits. By @ravachol and @petoem.
+  * Add support for fixed-distance seeking alongside the existing
+    progress-bar-based seeking. By @kann4n.
+  * Fix SMTC support on Windows. By @ravachol.
+  * Fix kew.desktop shortcut so it only uses kew play if there
+    are files selected. By @ArrBrants and @petoem, suggested by
+    Xeniume.
+  * Fix race condition that messed with playlist/album order. By
+    @ravachol. Reported by @imjrj.
+  * Fix a slight distortion at the beginning of a song after a
+    switch sometimes. By @ravachol.
+  * Fix many minor issues in the sys module (mpris,
+    notifications, etc). By @ravachol.
+  * Fix cover being printed on the third columen instead of the
+    second in landscape mode. By @ravachol.
+  * Fix first ascii cover character being black. By @ravachol.
+  * Fix mpris / playerctl not setting repeat state until the next
+    song. By @ravachol. Found by @roadbloack.
+
+-------------------------------------------------------------------
 Tue Nov 24 19:07:42 UTC 2026 - Victorhck <victorhhck@opensuse.org>
 
 - Update to version 4.4.3

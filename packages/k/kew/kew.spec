@@ -19,7 +19,7 @@
 
 %bcond_without aac
 Name:           kew
-Version:        4.4.3
+Version:        4.4.5
 Release:        0
 Summary:        A command-line music player
 License:        GPL-2.0-only
