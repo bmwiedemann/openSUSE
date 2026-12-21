@@ -1,0 +1,80 @@
+#!/usr/bin/bash
+#
+# Run the upstream wimlib tests against the installed wimlib-imagex tools.
+# The test scripts expect a source-tree-like layout (tests/ and src/*.c),
+# so the installed tree is copied to a writable directory first.
+
+set -u
+
+PATH="/usr/sbin:/sbin:$PATH"
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/wimlib-tests.XXXXXX") || {
+	echo "cannot create work directory" >&2
+	exit 1
+}
+trap 'rm -rf "$work"' EXIT
+
+cp -a "$here/." "$work/tree" || exit 1
+cd "$work/tree" || exit 1
+
+pass=0
+fail=0
+skip=0
+
+run_test() {
+	local t=$1
+	local log="$work/$t.log"
+	local rc
+
+	if bash "tests/$t" >"$log" 2>&1; then
+		pass=$((pass + 1))
+		echo "PASS $t"
+	else
+		rc=$?
+		if [ "$rc" -eq 77 ]; then
+			skip=$((skip + 1))
+			echo "skip $t (exit 77: test reported it cannot run here)"
+			if [ -s "$log" ]; then
+				tail -n 10 "$log" | sed 's/^/    /'
+			fi
+		else
+			fail=$((fail + 1))
+			echo "FAIL $t (exit $rc)"
+			sed 's/^/    /' "$log"
+		fi
+	fi
+}
+
+run_test test-imagex
+run_test test-imagex-capture_and_apply
+run_test test-imagex-update_and_extract
+
+if [ -r /dev/fuse ] && [ -w /dev/fuse ]; then
+	run_test test-imagex-mount
+else
+	skip=$((skip + 1))
+	echo "skip test-imagex-mount (no accessible /dev/fuse)"
+fi
+
+if [ "$(id -u)" -eq 0 ]; then
+	if command -v ntfs-3g >/dev/null 2>&1 &&
+	   command -v mkntfs >/dev/null 2>&1 &&
+	   command -v setfattr >/dev/null 2>&1 &&
+	   command -v fusermount >/dev/null 2>&1; then
+		run_test test-imagex-ntfs
+	else
+		skip=$((skip + 1))
+		echo "skip test-imagex-ntfs (ntfs-3g, mkntfs, setfattr or fusermount not installed)"
+	fi
+else
+	skip=$((skip + 1))
+	echo "skip test-imagex-ntfs (requires root to mount NTFS-3G volumes)"
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+if [ "$fail" -gt 0 ] || [ "$pass" -eq 0 ]; then
+	exit 1
+fi
+exit 0

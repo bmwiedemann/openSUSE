@@ -1,0 +1,3 @@
+# The wimlib C sources are captured by the upstream tests as input data,
+# not shipped for development.
+addFilter(r"devel-file-in-non-devel-package .*/wimlib-tests/src/.*\.c$")

@@ -127,4 +127,12 @@
     LGPLv2.1+. (forwarded request 1382866 from dirkmueller)</comment>
     <requestid>1382883</requestid>
   </revision>
+  <revision rev="12" vrev="2">
+    <srcmd5>8766b93d8b507d538fd137743f1d477f</srcmd5>
+    <version>1.14.5</version>
+    <time>1797875610</time>
+    <user>dimstar_suse</user>
+    <comment>- Add wimlib-tests</comment>
+    <requestid>1407730</requestid>
+  </revision>
 </revisionlist>

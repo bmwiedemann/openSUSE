@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 14:35:57 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add wimlib-tests with the upstream wimlib-imagex tests.
+  Run /usr/libexec/wimlib-tests/run to test the installed tools.
+  On Leap 15 the runner is /usr/lib/wimlib-tests/run.
+
+-------------------------------------------------------------------
 Tue Oct  6 20:31:40 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.14.5:
