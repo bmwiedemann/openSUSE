@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+here=$(cd "$(dirname "$0")/.." && pwd)
+name=${1:?module name missing}
+
+gcc -c -o "$name.o" -I"$here/include" -fPIC "$name.c"
+gcc -shared -o "$name.so" "$name.o" -L"$here/lib" -lpari -lc -lm

@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec 17 18:11:40 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the gp2c-tests subpackage with the upstream testsuite.
+  Run /usr/libexec/gp2c-tests/run to test the installed compiler
+  against the installed PARI library (Leap 15 uses
+  /usr/lib/gp2c-tests/run).
+- Add gp2c-tests-run, gp2c-tests-module-build and gp2c.rpmlintrc.
+
+-------------------------------------------------------------------
 Fri Oct  2 12:29:12 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 0.0.15

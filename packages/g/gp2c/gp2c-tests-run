@@ -1,0 +1,83 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+tmp=$(mktemp -d "${TMPDIR:-/var/tmp}/gp2c-tests.XXXXXX") || {
+	echo "could not create a work directory" >&2
+	exit 1
+}
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+
+cp -a "$here/." "$tmp"/ || exit 1
+gp2c_bin=$(command -v gp2c) || {
+	echo "gp2c not found" >&2
+	exit 1
+}
+func_dsc=$(dirname "$(dirname "$here")")/share/gp2c/func.dsc
+[ -r "$func_dsc" ] || {
+	echo "func.dsc not found at $func_dsc" >&2
+	exit 1
+}
+mkdir -p "$tmp/src" "$tmp/desc"
+ln -s "$gp2c_bin" "$tmp/src/gp2c"
+ln -s "$func_dsc" "$tmp/desc/func.dsc"
+cd "$tmp" || exit 1
+srcdir=.
+export srcdir
+LC_ALL=C
+export LC_ALL
+
+log=$tmp/run.log
+scripts/runtest >"$log" 2>&1
+rc=$?
+cat "$log"
+
+pass=$(grep -c 'OK\.$' "$log" || true)
+fail=$(grep -c 'BUG\.$' "$log" || true)
+[ -n "$pass" ] || pass=0
+[ -n "$fail" ] || fail=0
+if [ "$rc" -ne 0 ] && [ "$fail" -eq 0 ]; then
+	fail=1
+fi
+
+for suite in test test2 test3 test4 test5; do
+	[ -d "$tmp/$suite/res" ] || continue
+	ls "$tmp/$suite"/*.res >/dev/null 2>&1 || continue
+	for ref in "$tmp/$suite"/res/*.res; do
+		[ -e "$ref" ] || continue
+		name=${ref##*/}
+		name=${name%.res}
+		actual=$tmp/$suite/$name.res
+		if [ ! -f "$actual" ] || ! cmp -s "$ref" "$actual"; then
+			echo "FAIL $suite/$name"
+			if [ -f "$actual" ]; then
+				diff -u "$ref" "$actual" | sed 's/^/  /'
+			else
+				echo "  no result produced"
+			fi
+		fi
+	done
+done
+
+skip=0
+if [ "$rc" -eq 0 ]; then
+	for suite in test test2 test3 test4 test5; do
+		case $suite in
+		test) label=traditional ;;
+		test2) label=closure ;;
+		test3) label=ranges ;;
+		test4) label=iterators ;;
+		test5) label=multivar ;;
+		esac
+		if ! grep -q "^Running test $label$" "$log"; then
+			for input in "$here/$suite"/input/*; do
+				[ -e "$input" ] || continue
+				echo "skip $suite/${input##*/} (suite not run for this PARI version)"
+				skip=$((skip + 1))
+			done
+		fi
+	done
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
