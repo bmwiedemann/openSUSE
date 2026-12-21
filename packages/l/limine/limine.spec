@@ -15,7 +15,7 @@
 #
 
 Name:           limine
-Version:        12.10.0
+Version:        12.12.0
 Release:        0
 Summary:        Modern, secure, portable, multiprotocol bootloader and boot manager
 License:        BSD-2-Clause

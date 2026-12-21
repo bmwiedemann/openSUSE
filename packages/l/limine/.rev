@@ -423,4 +423,12 @@
     <comment>Update to 12.10.0</comment>
     <requestid>1397950</requestid>
   </revision>
+  <revision rev="54" vrev="1">
+    <srcmd5>c0f45ecb32f03079a210572328a03543</srcmd5>
+    <version>12.12.0</version>
+    <time>1797875634</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 12.12.0</comment>
+    <requestid>1407796</requestid>
+  </revision>
 </revisionlist>
