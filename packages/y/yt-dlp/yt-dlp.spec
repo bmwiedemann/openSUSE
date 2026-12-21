@@ -28,7 +28,7 @@
 %endif
 
 Name:           yt-dlp
-Version:        2026.12.06
+Version:        2026.12.12
 %define ejsver  0.9.0
 Release:        0
 Summary:        Enhanced fork of youtube-dl, a video site downloader for offline watching

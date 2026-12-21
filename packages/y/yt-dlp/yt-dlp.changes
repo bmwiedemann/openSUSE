@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Dec 13 00:31:17 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2026.12.12
+  * yt: update `tv_simply` client extraction
+  * yt: Give clear warnings for gated videos
+  * yt: Try to get muxed m3u8 formats for livestreams
+
+-------------------------------------------------------------------
 Sat Dec 12 21:19:13 UTC 2026 - Lubos Kocman <lubos.kocman@suse.com>
 
 - Add MIT and ISC to the License

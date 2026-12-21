@@ -790,4 +790,12 @@
     <comment>- Add MIT and ISC to the License</comment>
     <requestid>1405577</requestid>
   </revision>
+  <revision rev="99" vrev="1">
+    <srcmd5>ae90bc9dd9fc08b821713124e6fabce7</srcmd5>
+    <version>2026.12.12</version>
+    <time>1797875653</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 2026.12.12</comment>
+    <requestid>1407843</requestid>
+  </revision>
 </revisionlist>
