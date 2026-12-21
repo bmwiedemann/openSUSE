@@ -939,4 +939,41 @@
     <comment>Bump to version 2.5.7</comment>
     <requestid>1394817</requestid>
   </revision>
+  <revision rev="46" vrev="1">
+    <srcmd5>30182dbeea61a19d4f7b486d55a16b4e</srcmd5>
+    <version>2.6.6</version>
+    <time>1797875419</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 2.6.6:
+  * Renamed Carrousel mode to Showcase and added a Shelf style
+  * Moved the main controls to a top bar in Grid/Covers/Showcase modes;
+    buttons can be reordered by dragging in edit mode
+  * Clicking the clock in edit mode toggles between 12h and 24h
+  * Added a play button on the selected game
+  * Added zoom and fade animation to game cards on start/stop
+  * Animated reordering of games in the Custom sort
+  * Renamed Cloud Saves to Cloud Sync and added playtime sync
+  * GOG playtime is now synced with the cloud
+  * Epic and GOG games can now be renamed after being added
+  * Badges and the default widget color now follow the widget settings
+  * Clicking Backup asks to save changed backup settings
+  * Reverted the game icon on the taskbar
+  * Added WebKitGTK 6.0 support for sign-in and What's New dialogs
+  * Updated translations
+- For version 2.6.5:
+  * Added GOG support using heroic-gogdl in place of GOG Galaxy
+    (sign in, library, install, update, repair and uninstall)
+  * Added a Cloud Saves option for GOG and Epic games
+  * Epic and GOG install locations can now be changed and remembered
+  * Split the launcher list into games and launchers with section headers
+  * Removed the Run button and reorganized Add/Edit Game tools
+  * Show the Flow Scale value in Lossless Scaling settings
+  * Show the chosen game icon on the taskbar
+  * Unified and smoothed window animations
+  * Fixed Epic games prerequisites and Rockstar games from Epic
+  * Fixed gamepad navigation inside pages
+  * Fixed List mode window size on Hyprland
+  * Updated translations</comment>
+    <requestid>1407625</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,82 @@
 -------------------------------------------------------------------
+Mon Dec 21 02:29:39 UTC 2026 - Jehu Marcos Herrera Puentes <jehuherrerap@hotmail.com>
+
+- Update to version 2.6.6:
+  * Renamed Carrousel mode to Showcase and added a Shelf style
+  * Moved the main controls to a top bar in Grid/Covers/Showcase modes;
+    buttons can be reordered by dragging in edit mode
+  * Clicking the clock in edit mode toggles between 12h and 24h
+  * Added a play button on the selected game
+  * Added zoom and fade animation to game cards on start/stop
+  * Animated reordering of games in the Custom sort
+  * Renamed Cloud Saves to Cloud Sync and added playtime sync
+  * GOG playtime is now synced with the cloud
+  * Epic and GOG games can now be renamed after being added
+  * Badges and the default widget color now follow the widget settings
+  * Clicking Backup asks to save changed backup settings
+  * Reverted the game icon on the taskbar
+  * Added WebKitGTK 6.0 support for sign-in and What's New dialogs
+  * Updated translations
+- For version 2.6.5:
+  * Added GOG support using heroic-gogdl in place of GOG Galaxy
+    (sign in, library, install, update, repair and uninstall)
+  * Added a Cloud Saves option for GOG and Epic games
+  * Epic and GOG install locations can now be changed and remembered
+  * Split the launcher list into games and launchers with section headers
+  * Removed the Run button and reorganized Add/Edit Game tools
+  * Show the Flow Scale value in Lossless Scaling settings
+  * Show the chosen game icon on the taskbar
+  * Unified and smoothed window animations
+  * Fixed Epic games prerequisites and Rockstar games from Epic
+  * Fixed gamepad navigation inside pages
+  * Fixed List mode window size on Hyprland
+  * Updated translations
+- For version 2.6.4:
+  * Added Epic Games playtime sync
+  * Added an edit mode to customize appearance (opacity and colors for
+    widgets, background and overview)
+  * Windows were restyled and now open as pages inside the main window
+  * Backup now shows progress; closing during backup/install asks for confirmation
+  * Reduced resource usage by watching running games without polling
+  * Removed the warning sound
+  * Updated translations
+- For version 2.6.3:
+  * Added Epic Games support using Legendary (login, library, install path,
+    repair and uninstall, automatic install/update on launch)
+  * Removed the old Epic Games installer
+  * Added an option to show platform icons
+  * Added a startup window with release notes after updates
+  * AppImage now ships Full and Light variants
+  * Updated translations
+- For version 2.6.1:
+  * Redesigned the Overview panel and improved dominant color extraction
+  * Added an option to hide the title bar
+  * Added hover zoom and border to covers in Covers mode
+  * Replaced the power menu with a fullscreen overlay, also available in
+    windowed mode
+  * Moved GPU Selector, Wayland driver and WOW64 to per-game settings
+  * Removed interface sounds; warnings use the system bell
+  * Added Proton Voice Files download for text-to-speech support
+  * Components are now updated only as needed by each game type
+  * Proton Manager now shows fetch errors and installed runners
+  * Added support for the GITHUB_TOKEN environment variable
+  * Added Russian to the desktop entries
+  * Fixed Discord IPC socket detection on native Discord installs
+  * Fixed config corruption on crashes and crashes reopening the Edit dialog
+  * Updated translations
+- For version 2.5.9:
+  * Ctrl+F focuses the search field and ESC clears it
+  * Added timeouts for cover search requests
+  * Fixed Splash Window getting stuck without an internet connection
+  * Fixed Auto-close not working in the AppImage
+  * Updated translations
+- Spec changes:
+  * Add typelib(WebKit) = 6.0 and typelib(Manette) = 0.2 runtime requirements
+  * Add python-pefile requirement for direct pefile imports
+  * Add CC0-1.0 to the license expression and package its license text
+    for the Simple Icons platform icons
+
+-------------------------------------------------------------------
 Tue Nov 03 21:24:55 UTC 2026 - jehuherrerap@hotmail.com
 
 - Bump to version 2.5.7:

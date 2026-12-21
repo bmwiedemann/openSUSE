@@ -22,15 +22,17 @@
 %{?single_pythons_311plus}
 
 Name:           faugus-launcher
-Version:        2.5.7
+Version:        2.6.6
 Release:        0
 Summary:        A simple and lightweight app for running Windows games using UMU-Launcher
-License:        MIT AND CC-BY-4.0
+License:        MIT AND CC-BY-4.0 AND CC0-1.0
 URL:            https://github.com/Faugus/faugus-launcher
 # Get the source from tar_scm
 Source0:        %{name}-%{version}.tar.xz
 # Exclusions
 Source1:        faugus-launcher.rpmlintrc
+# License text for CC0-1.0 platform icons (Simple Icons)
+Source2:        LICENSE.CC0-1.0
 BuildRequires:  appstream-glib
 BuildRequires:  desktop-file-utils
 # To remove duplicated files
@@ -45,12 +47,15 @@ Requires:       %{python_module Pillow}
 Requires:       %{python_module base}
 Requires:       %{python_module gobject}
 Requires:       %{python_module icoextract}
+Requires:       %{python_module pefile}
 Requires:       %{python_module psutil}
 Requires:       %{python_module requests}
 Requires:       %{python_module vdf}
 Requires:       typelib(Adw) = 1
-# GObject Introspection typelibs for GTK4 and libadwaita
+# GObject Introspection typelibs for GTK4, libadwaita, libmanette and WebKitGTK
 Requires:       typelib(Gtk) = 4.0
+Requires:       typelib(Manette) = 0.2
+Requires:       typelib(WebKit) = 6.0
 Recommends:     ca-certificates-steamtricks
 Recommends:     gamemode%{?_isa}
 Recommends:     gamescope
@@ -100,6 +105,7 @@ chmod 0644 %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/*.svg
 rm -rf %{buildroot}%{_defaultlicensedir}/%{name}/LICENSE
 cp LICENSE %{buildroot}%{_defaultlicensedir}/%{name}/LICENSE.code
 cp assets/LICENSE %{buildroot}%{_defaultlicensedir}/%{name}/LICENSE.assets
+cp %{SOURCE2} %{buildroot}%{_defaultlicensedir}/%{name}/LICENSE.CC0-1.0
 
 # Remove duplicated files
 %fdupes %{buildroot}%{_datadir}
@@ -116,6 +122,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.xml
 %dir %{_defaultlicensedir}/%{name}
 %license %{_defaultlicensedir}/%{name}/LICENSE.code
 %license %{_defaultlicensedir}/%{name}/LICENSE.assets
+%license %{_defaultlicensedir}/%{name}/LICENSE.CC0-1.0
 
 # Application data
 %dir %{_datadir}/faugus-launcher
