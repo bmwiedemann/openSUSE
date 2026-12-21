@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec 15 14:50:15 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Update to version 2.3.4:
+ * SPD upto 5 profiles decode and only show valid, Vram info.
+ * New Live graph GTK2/3/4, removed uber, loadgraph, ui-manager,
+   stockicons.
+ * Translations updated, fixing broken brackets
+ * minor fixes - sysbench output locale is always in C, 
+   use g_new0 for zero allocations.
+ * minor fixes - Storage vendor SanDisk/WD fixup, NVME smart,
+   Storage serial, Kernel parameters.
+ * minor fixes - Memory leaks, gcc warnings, compat,
+   missing include.
+
+-------------------------------------------------------------------
 Sun Jul  5 18:07:44 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to version 2.3.1:
