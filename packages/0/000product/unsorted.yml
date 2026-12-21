@@ -4330,8 +4330,6 @@ unsorted:
   - ffmpeg-7-libpostproc-devel 
   - ffmpeg-7-libswresample-devel 
   - ffmpeg-7-libswscale-devel 
-  - ffmpeg-7-mini-devel 
-  - ffmpeg-7-mini-libs 
   - ffmpeg-8 
   - ffmpeg-8-libavcodec-devel 
   - ffmpeg-8-libavdevice-devel 
@@ -8667,10 +8665,8 @@ unsorted:
   - imake 
   - imapfilter 
   - imb-mpich 
-  - imb-mvapich4-ofi 
-  - imb-mvapich4-ucx 
-  - imb-mvapich5-ofi 
-  - imb-mvapich5-ucx 
+  - imb-mvapich4 
+  - imb-mvapich5 
   - imb-openmpi4 
   - imb-openmpi5 
   - imgp 
@@ -9703,7 +9699,6 @@ unsorted:
   - katomic 
   - katomic-lang 
   - kauth-devel 
-  - kawaii-player 
   - kbackup 
   - kbackup-lang 
   - kbd-devel 
@@ -12738,6 +12733,7 @@ unsorted:
   - libdatovka-devel 
   - libdatovka11 
   - libdatrie-devel 
+  - libdatrie-tests 
   - libdatrie1-32bit 
   - libdav1d7-32bit 
   - libdavix0 
@@ -16210,7 +16206,7 @@ unsorted:
   - libsixel1 
   - libskk-devel 
   - libskk0 
-  - libslang0_2026_18_3 
+  - libslang0_2026_24_2 
   - libslang2-32bit 
   - libsleef3 
   - libslirp-devel 
@@ -16650,7 +16646,7 @@ unsorted:
   - libtpm2-totp0-devel 
   - libtpm_unseal1 
   - libtpms-devel 
-  - libtqsllib2_8_6 
+  - libtqsllib2_8_8 
   - libtracecmd-devel 
   - libtracecmd1 
   - libtraceevent-devel 
@@ -16761,10 +16757,7 @@ unsorted:
   - libumockdev-preload0 
   - libumockdev0 
   - libuna-devel 
-  - libuna-mini-devel 
-  - libuna-tools 
   - libuna1 
-  - libuna1-mini 
   - libunbound-devel-mini 
   - libunibilium4 
   - libunibreak-devel 
@@ -19344,22 +19337,14 @@ unsorted:
   - mpiP-mpich-devel 
   - mpiP-mpich-devel-static 
   - mpiP-mpich-doc 
-  - mpiP-mvapich4-ofi 
-  - mpiP-mvapich4-ofi-devel 
-  - mpiP-mvapich4-ofi-devel-static 
-  - mpiP-mvapich4-ofi-doc 
-  - mpiP-mvapich4-ucx 
-  - mpiP-mvapich4-ucx-devel 
-  - mpiP-mvapich4-ucx-devel-static 
-  - mpiP-mvapich4-ucx-doc 
-  - mpiP-mvapich5-ofi 
-  - mpiP-mvapich5-ofi-devel 
-  - mpiP-mvapich5-ofi-devel-static 
-  - mpiP-mvapich5-ofi-doc 
-  - mpiP-mvapich5-ucx 
-  - mpiP-mvapich5-ucx-devel 
-  - mpiP-mvapich5-ucx-devel-static 
-  - mpiP-mvapich5-ucx-doc 
+  - mpiP-mvapich4 
+  - mpiP-mvapich4-devel 
+  - mpiP-mvapich4-devel-static 
+  - mpiP-mvapich4-doc 
+  - mpiP-mvapich5 
+  - mpiP-mvapich5-devel 
+  - mpiP-mvapich5-devel-static 
+  - mpiP-mvapich5-doc 
   - mpiP-openmpi4 
   - mpiP-openmpi4-devel 
   - mpiP-openmpi4-devel-static 
@@ -19376,13 +19361,10 @@ unsorted:
   - mpich-ofi-devel 
   - mpitests 
   - mpitests-mpich 
-  - mpitests-mpich-ofi 
-  - mpitests-mvapich4-ofi 
-  - mpitests-mvapich4-ucx 
-  - mpitests-mvapich5-ofi 
-  - mpitests-mvapich5-ucx 
-  - mpitests-openmpi4 
+  - mpitests-mvapich4 
+  - mpitests-mvapich5 
   - mpitests-openmpi5 
+  - mpitests-openmpi6 
   - mplus-code-latin-variable-fonts 
   - mplus-code-latin50-fonts 
   - mplus-code-latin60-fonts 
@@ -19536,18 +19518,12 @@ unsorted:
   - mvapich2-psm2-devel 
   - mvapich2-psm2-devel-static 
   - mvapich2-psm2-doc 
-  - mvapich4-ofi 
-  - mvapich4-ofi-devel 
-  - mvapich4-ofi-doc 
-  - mvapich4-ucx 
-  - mvapich4-ucx-devel 
-  - mvapich4-ucx-doc 
-  - mvapich5-ofi 
-  - mvapich5-ofi-devel 
-  - mvapich5-ofi-doc 
-  - mvapich5-ucx 
-  - mvapich5-ucx-devel 
-  - mvapich5-ucx-doc 
+  - mvapich4 
+  - mvapich4-devel 
+  - mvapich4-doc 
+  - mvapich5 
+  - mvapich5-devel 
+  - mvapich5-doc 
   - mwic 
   - mxml-devel 
   - mxml-doc 
@@ -20028,6 +20004,7 @@ unsorted:
   - nix-bash-completion 
   - nix-devel 
   - nix-fish-completion 
+  - nix-tests 
   - nix-zsh-completion 
   - nload 
   - nlohmann_json-devel 
@@ -20753,6 +20730,7 @@ unsorted:
   - opencloud-extensions-resources 
   - opencloud-server 
   - opencode 
+  - opencode-desktop 
   - openconnect-devel 
   - openconnect-doc 
   - opencsg-devel 
@@ -27695,8 +27673,6 @@ unsorted:
   - python313-qtdatavis3d-qt5-doc 
   - python313-qtnetworkauth-qt5 
   - python313-qtnetworkauth-qt5-devel 
-  - python313-qtwebengine-qt5 
-  - python313-qtwebengine-qt5-devel 
   - python313-quantities 
   - python313-quart-trio 
   - python313-questionary 
@@ -31880,8 +31856,6 @@ unsorted:
   - python314-qtdatavis3d-qt5-doc 
   - python314-qtnetworkauth-qt5 
   - python314-qtnetworkauth-qt5-devel 
-  - python314-qtwebengine-qt5 
-  - python314-qtwebengine-qt5-devel 
   - python314-quantities 
   - python314-quart-trio 
   - python314-questionary 
@@ -32880,6 +32854,7 @@ unsorted:
   - qodem 
   - qoi-devel 
   - qoi-tools 
+  - qollama 
   - qore 
   - qore-devel 
   - qore-devel-doc 
@@ -33516,6 +33491,7 @@ unsorted:
   - rclone-zsh-completion 
   - rcm 
   - rcs 
+  - rcs-tests 
   - rcshist 
   - rdap 
   - rdfind 
@@ -34612,6 +34588,7 @@ unsorted:
   - sdbootutil-jeos-firstboot-uki 
   - sdbus-cpp-devel 
   - sdbus-cpp-devel-doc 
+  - sdbus-cpp-tests 
   - sdbus-cpp-xml2cpp 
   - sdcc 
   - sdcc-doc 
