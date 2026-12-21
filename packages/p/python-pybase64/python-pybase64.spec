@@ -23,7 +23,7 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-pybase64
-Version:        1.5.3
+Version:        1.5.4
 Release:        0
 Summary:        Fast Base64 encoding/decoding
 License:        BSD-2-Clause

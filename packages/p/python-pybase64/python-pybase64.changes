@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Dec 21 06:27:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.5.4:
+  * Fix canonical=True on some valid inputs (revert bundled
+    libbase64 to 5d5074cb856b9a53fe64f04ddf47812a85f4fb5a)
+  * Fix iOS wheels not to use bundle (regression from moving
+    to the scikit-build-core build backend)
+- Refresh pybase64-no-cmake-fallback.patch for 1.5.4
+
+-------------------------------------------------------------------
 Sun Dec 13 12:51:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.5.3:

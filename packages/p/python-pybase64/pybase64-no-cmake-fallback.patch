@@ -9,10 +9,10 @@ so a failed native configure must fail the build loudly rather than
 silently shipping the fallback wheel. Keep the stanza dropped even after
 the distro backend catches up.
 
-Index: pybase64-1.5.3/pyproject.toml
+Index: pybase64-1.5.4/pyproject.toml
 ===================================================================
---- pybase64-1.5.3.orig/pyproject.toml
-+++ pybase64-1.5.3/pyproject.toml
+--- pybase64-1.5.4.orig/pyproject.toml
++++ pybase64-1.5.4/pyproject.toml
 @@ -56,11 +56,6 @@
  if.env.READTHEDOCS = true
  wheel.cmake = false

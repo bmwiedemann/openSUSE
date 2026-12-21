@@ -60,4 +60,12 @@ Built and verified on x86_64: rpmlint 0 errors / 0 warnings / 0 badness, %check 
     <comment>Update python-pybase64 to 1.5.3; Leap 16.1/15.7 builds disabled in the branch (scikit-build-core&gt;=1 missing on Leap)</comment>
     <requestid>1405879</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>9e3381404b2d107228362120cf276471</srcmd5>
+    <version>1.5.4</version>
+    <time>1797875555</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-pybase64 to 1.5.4: canonical=True fix (libbase64 revert), iOS wheels bundle fix.</comment>
+    <requestid>1407664</requestid>
+  </revision>
 </revisionlist>
