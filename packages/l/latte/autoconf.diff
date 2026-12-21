@@ -1,17 +1,28 @@
----
- configure.ac |    2 --
- 1 file changed, 2 deletions(-)
+From b9bd9b7658054258db2d76d0013399d0c0fdd020 Mon Sep 17 00:00:00 2001
+From: Jan Engelhardt <jengelh@inai.de>
+Date: Mon, 21 Dec 2026 10:13:04 +0100
+Subject: [PATCH] build: delete duplicate AC_PROG_LIBTOOL
+References: https://github.com/latte-int/latte/pull/48
 
-Index: latte-int-1.7.6/configure.ac
-===================================================================
---- latte-int-1.7.6.orig/configure.ac
-+++ latte-int-1.7.6/configure.ac
-@@ -17,8 +17,6 @@ AC_USE_SYSTEM_EXTENSIONS
+AC_PROG_LIBTOOL is unnecessary, because LT_INIT was already invoked.
+AC_PROG_LIBTOOL must also not appear after #, because it it is still
+expanded, and only the first line of the expansion gets commented out.
+---
+ configure.ac | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/configure.ac b/configure.ac
+index 6c443fe..3e6d468 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -17,7 +17,6 @@ AC_USE_SYSTEM_EXTENSIONS
  LT_INIT
  AC_PROG_CC
  AC_PROG_CXX
--AC_CONFIG_MACRO_DIR([m4])
 -# AC_PROG_LIBTOOL
  
  # For Gnulib relocatable-prog
  gl_EARLY
+-- 
+2.56.1
+

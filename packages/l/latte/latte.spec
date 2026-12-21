@@ -1,7 +1,7 @@
 #
 # spec file for package latte
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,23 +17,23 @@
 
 
 Name:           latte
-Version:        1.7.6
+Version:        1.7.7
 Release:        0
 Summary:        Computations with polyhedra
 License:        GPL-2.0-or-later
 Group:          Productivity/Scientific/Math
 URL:            https://www.math.ucdavis.edu/~latte/
-Source:         https://github.com/latte-int/latte/releases/download/version_1_7_6/latte-int-1.7.6.tar.gz
-Patch1:         nothrow.diff
+#Git-Clone:     https://github.com/latte-int/latte
+Source:         https://github.com/latte-int/latte/releases/download/version_1_7_7/latte-int-1.7.7.tar.gz
 Patch2:         autoconf.diff
-BuildRequires:  pkgconfig(cddlib) >= 0.94l
 BuildRequires:  4ti2-devel
 BuildRequires:  cddlib-tools
 BuildRequires:  fdupes
-BuildRequires:  gmp-devel >= 3.1.1
 BuildRequires:  gcc-c++
+BuildRequires:  gmp-devel >= 3.1.1
 BuildRequires:  libtool
 BuildRequires:  ntl-devel >= 5.4
+BuildRequires:  pkgconfig(cddlib) >= 0.94l
 Requires:       4ti2
 Requires:       cddlib-tools
 
@@ -54,13 +54,13 @@ autoreconf -fi
 %install
 %make_install
 b="%buildroot"
-rm -f "$b/%_libdir"/*.la
+rm -fv "$b/%_libdir"/*.la
 # No headers available
-rm -f "$b/%_libdir/liblatte.so"
+rm -fv "$b/%_libdir/liblatte.so"
 
-mkdir -p "$b/%_docdir"
-mv "$b/%_datadir/latte-int/doc" "$b/%_docdir/%name"
-ln -s "%_docdir/%name" "$b/%_datadir/latte-int/doc"
+mkdir -pv "$b/%_docdir"
+mv -v "$b/%_datadir/latte-int/doc" "$b/%_docdir/%name"
+ln -sv "%_docdir/%name" "$b/%_datadir/latte-int/doc"
 %fdupes %buildroot/%_prefix
 
 %check

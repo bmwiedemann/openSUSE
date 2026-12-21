@@ -15,4 +15,12 @@
     <comment>- Build with -std=c++17 to bypass a build failure</comment>
     <requestid>1369397</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>f35417aae25fdb95295eea8b56477149</srcmd5>
+    <version>1.7.7</version>
+    <time>1797875582</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 1.7.7</comment>
+    <requestid>1407697</requestid>
+  </revision>
 </revisionlist>
