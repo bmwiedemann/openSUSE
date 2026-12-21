@@ -907,4 +907,15 @@
     <comment>Update to version 1.46.0 (forwarded request 1392641 from danishprakash)</comment>
     <requestid>1393643</requestid>
   </revision>
+  <revision rev="113" vrev="1">
+    <srcmd5>322600ac3f751e71bca03b8277fd8a19</srcmd5>
+    <version>1.46.1</version>
+    <time>1797875646</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.46.1:
+  * [release-1.46] Bump Buildah to v1.46.1
+  * [release-1.46] Bump c/storage to v1.65.1, c/image to v5.42.1
+  * vendor: update golang.org/x/sys to v0.50.0 (forwarded request 1405190 from rbranco)</comment>
+    <requestid>1407821</requestid>
+  </revision>
 </revisionlist>

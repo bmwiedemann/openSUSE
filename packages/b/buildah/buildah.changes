@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Nov 15 19:55:21 UTC 2026 - Ricardo Branco <rbranco@suse.com>
+
+- Update to version 1.46.1:
+  * [release-1.46] Bump Buildah to v1.46.1
+  * [release-1.46] Bump c/storage to v1.65.1, c/image to v5.42.1
+  * vendor: update golang.org/x/sys to v0.50.0
+
+-------------------------------------------------------------------
 Mon Oct 26 05:43:01 UTC 2026 - Danish Prakash <danish.prakash@suse.com>
 
 - Update to version 1.46.0:
