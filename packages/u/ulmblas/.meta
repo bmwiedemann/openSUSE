@@ -1,0 +1,13 @@
+<package name="ulmblas" project="openSUSE:Factory">
+  <title>BLAS with micro kernels selected for the CPU at load time</title>
+  <description>ulmBLAS implements all routines of the reference BLAS (Basic Linear
+Algebra Subprograms) for single, double, complex and double complex
+precision with the Fortran 77 and the C (CBLAS) interface. On x86-64
+libulmblas.so.0 selects the kernels for the CPU at load time (AVX-512,
+AVX2 and FMA, SSE3 or generic x86-64) and can replace libblas.so.3 and
+libcblas.so.3 through update-alternatives; on aarch64 it uses NEON
+kernels.
+
+https://github.com/michael-lehn/ulmBLAS
+</description>
+</package>

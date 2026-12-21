@@ -1,0 +1,15 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>1f691d22de1f55de2a7dee6dba0a56db</srcmd5>
+    <version>0.4.2</version>
+    <time>1797875395</time>
+    <user>dimstar_suse</user>
+    <comment>ulmBLAS 0.4.2: an implementation of BLAS (Basic Linear Algebra Subprograms) with the Fortran 77 and the C interface, an alternative for libblas.so.3 and libcblas.so.3 like openblas. On x86-64 the kernels for the processor are selected at load time, on aarch64 it uses NEON kernels. %check runs the Netlib test programs of BLAS and CBLAS. For Tumbleweed only, not for Leap (update-alternatives), as agreed in sr#1400061.
+
+The file conflict of sr#1406368 is fixed. Like libblas3, libcblas3 and the compatlibopenblas packages, libulmblas0 is a member of the update-alternatives groups libblas.so.3_ARCH and libcblas.so.3_ARCH, and now the links %{_libdir}/libblas.so.3 and libcblas.so.3 and the entries in /etc/alternatives are %ghost with the same attributes as in those packages.
+
+Supersedes sr#1406504: libulmblas0 no longer provides libblas.so.3()(64bit) and libcblas.so.3()(64bit) (automatic provides of the copies in %{_libdir}/ulmblas), which made the choice ambiguous for every package that needs libblas.so.3 (&quot;have choice ... libblas3 libulmblas0&quot; in science); as with openblas, libblas3 and libcblas3 are the only providers again.
+</comment>
+    <requestid>1406872</requestid>
+  </revision>
+</revisionlist>

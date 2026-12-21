@@ -1,0 +1,35 @@
+-------------------------------------------------------------------
+Thu Dec 17 17:59:23 UTC 2026 - Michael Lehn <michael.lehn@uni-ulm.de>
+
+- No automatic provides libblas.so.3()(64bit) and libcblas.so.3()(64bit)
+  from %{_libdir}/ulmblas: they made the choice between libblas3 and
+  libulmblas0 ambiguous for every package that needs libblas.so.3
+
+-------------------------------------------------------------------
+Wed Dec 16 10:17:17 UTC 2026 - Michael Lehn <michael.lehn@uni-ulm.de>
+
+- Mark the links libblas.so.3 and libcblas.so.3 of update-alternatives
+  as %ghost and no longer create the files in /etc/alternatives, as
+  libblas3, libcblas3 and the openblas compat libraries do (file
+  conflict)
+
+-------------------------------------------------------------------
+Tue Dec 15 18:31:43 UTC 2026 - Michael Lehn <michael.lehn@uni-ulm.de>
+
+- Add ulmblas-rpmlintrc as Source99
+
+-------------------------------------------------------------------
+Mon Nov 23 20:15:56 UTC 2026 - Michael Lehn <michael.lehn@uni-ulm.de>
+
+- Update to 0.4.2:
+  * error handlers set at run time (cblas_set_xerbla, set_blas_xerbla_)
+  * hooks for FlexiBLAS
+  * the LAPACK (Linear Algebra PACKage) functions of ulmBLAS (?getrf,
+    ?potrf, ...) in libulmblas
+  * no C++ runtime linked
+- libblas.so.3 and libcblas.so.3 also on aarch64 (ULMBLAS_SONAMES=yes)
+
+-------------------------------------------------------------------
+Sat Nov 21 19:00:00 UTC 2026 - Michael Lehn <michael.lehn@uni-ulm.de>
+
+- Initial package of ulmBLAS 0.4.1
