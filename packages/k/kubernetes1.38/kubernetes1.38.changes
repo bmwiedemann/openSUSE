@@ -1,0 +1,11 @@
+-------------------------------------------------------------------
+Mon Dec 21 08:57:49 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
+
+- Drop unused go-bindata BuildRequires and stale kubernetes-rpmlintrc
+- kubelet.sh: use POSIX '.' instead of 'source' (potential-bashisms)
+
+-------------------------------------------------------------------
+Mon Dec 21 06:18:15 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
+
+- initial package for kubernetes v1.38.0
+  * Full changelog - https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md#v1380

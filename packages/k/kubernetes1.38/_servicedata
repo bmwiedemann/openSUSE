@@ -1,0 +1,4 @@
+<servicedata>
+<service name="tar_scm">
+                <param name="url">https://github.com/kubernetes/kubernetes.git</param>
+              <param name="changesrevision">bc998a1c03da86cbfa27d4904077a94ac827033f</param></service></servicedata>
