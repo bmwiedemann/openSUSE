@@ -1,7 +1,7 @@
 #
 # spec file for package libsearpc
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -25,6 +25,8 @@ License:        Apache-2.0
 Group:          System/Libraries
 URL:            https://github.com/haiwen/libsearpc/
 Source0:        %{name}-%{version}.tar.gz
+Source1:        libsearpc-tests-run.sh
+Source2:        LICENSE-ISC.txt
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
@@ -75,8 +77,22 @@ Requires:       %{name}%{sover} = %{version}
 %description    -n python3-pysearpc
 The python-pysearpc package contains python files to make use of %{name}.
 
+%package        tests
+Summary:        Upstream testsuite for %{name}
+Group:          System/Libraries
+License:        Apache-2.0 AND ISC
+Requires:       %{name}%{sover} = %{version}-%{release}
+Requires:       coreutils
+Requires:       sed
+
+%description    tests
+The upstream libsearpc test suite built from the same sources.
+Run /usr/libexec/libsearpc-tests/run to execute it against the
+installed libraries.
+
 %prep
 %autosetup -p1
+cp %{SOURCE2} .
 
 %build
 ./autogen.sh
@@ -84,11 +100,22 @@ The python-pysearpc package contains python files to make use of %{name}.
 %make_build
 sed -i -e 's#^prefix.*#prefix=/usr#g' libsearpc.pc
 sed -i -e 's/#!\/usr\/bin\/env python/#!\/usr\/bin\/python3/' lib/searpc-codegen.py
+%make_build -C tests gensource
+%make_build -C tests test-searpc test_searpc_LDFLAGS= test_searpc_LDADD='-L../lib/.libs -lsearpc -lgobject-2.0 -lglib-2.0 -ljansson'
 
 %install
 %make_install
 find %{buildroot} -type f -name "*.la" -delete -print
 find %{buildroot} -type f -name "*.opt-1.pyc" -delete -print
+install -d %{buildroot}%{_libexecdir}/libsearpc-tests/bin
+install -m 0755 tests/.libs/test-searpc %{buildroot}%{_libexecdir}/libsearpc-tests/bin/
+install -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/libsearpc-tests/run
+sed -i "s|@LIBDIR@|%{_libdir}|" %{buildroot}%{_libexecdir}/libsearpc-tests/run
+grep -q '@LIBDIR@' %{buildroot}%{_libexecdir}/libsearpc-tests/run && { echo "@LIBDIR@ was not substituted" >&2; exit 1; }
+grep '^    { "[A-Za-z0-9_]*", &test_searpc__' tests/clar.suite | sed -e 's/^    { "//' -e 's/", .*//' > %{buildroot}%{_libexecdir}/libsearpc-tests/tests.list
+expected=$(sed -n 's/^static const size_t _clar_callback_count = \([0-9][0-9]*\);/\1/p' tests/clar.suite)
+actual=$(wc -l < %{buildroot}%{_libexecdir}/libsearpc-tests/tests.list)
+[ -n "$expected" ] && [ "$expected" -eq "$actual" ] || { echo "test list count $actual does not match clar callback count '$expected'" >&2; exit 1; }
 
 %post   -n %{name}%{sover} -p /sbin/ldconfig
 %postun -n %{name}%{sover} -p /sbin/ldconfig
@@ -110,5 +137,10 @@ find %{buildroot} -type f -name "*.opt-1.pyc" -delete -print
 %{python3_sitearch}/pysearpc/*.py
 %dir %{python3_sitearch}/pysearpc/__pycache__/
 %{python3_sitearch}/pysearpc/__pycache__/*.pyc
+
+%files tests
+%{_libexecdir}/libsearpc-tests/
+%license LICENSE.txt
+%license LICENSE-ISC.txt
 
 %changelog

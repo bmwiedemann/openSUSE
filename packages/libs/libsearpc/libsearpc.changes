@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 18 01:19:55 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add libsearpc-tests with the upstream C test suite.
+  Run /usr/libexec/libsearpc-tests/run to test the library.
+
+-------------------------------------------------------------------
 Tue Apr 15 06:22:09 UTC 2025 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to version 3.3.0.20250303:
