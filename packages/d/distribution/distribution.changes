@@ -1,4 +1,120 @@
 -------------------------------------------------------------------
+Mon Dec 21 10:34:41 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- add CVE-2026-156266.patch (CVE-2026-156266, bsc#1297079)
+
+-------------------------------------------------------------------
+Mon Dec 21 10:25:30 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- Update to version 3.1.4:
+  * chore(release): prepare v3.1.4
+  * fix(proxy): restrict cross-origin redirects to public IP addresses
+  * fix(registry): bound request header read time
+  * chore(ci): bump Alpine image version to 3.25
+  * build: bump Go to 1.26.12
+  * feat(proxy): add proxy.trustedrealms for separate token services
+  * fix(htpasswd): check type assertion for overrideDummyHash option
+  * chore(deps): Bump otel deps
+  * Add Jeff Carter as a reviewer
+  * build: preserve git metadata through shared bake config
+  * build: enable sbom scan for artifacts
+  * build: fetch full git history and tags for version detection
+  * ci: use docker/github-builder for binary and image builds
+  * fix(security): bump dependencies
+  * docs: fix typo in documentation
+  * perf(handlers): call dispatchers directly without per-request http.Handler factories
+  * perf(handlers): lazily initialize v2.URLBuilder on demand
+  * perf(handlers): replace per-request gorilla MethodHandler maps with method switches
+  * perf(storage/driver/base): guard OTel span attributes with IsRecording
+  * perf(storage): pool bufio.Reader buffers in fileReader
+  * perf(handlers): skip noop notifications.Listen when no sinks are configured
+  * perf(storage): avoid duplicate Stat in linkedBlobStore.ServeBlob
+  * perf(storage): avoid duplicate SHA-256 hash in linkedBlobStore.Put
+  * test: add local OCI 1.1 conformance test runner
+  * chore(release): prepare v3.1.3
+  * build: bump Go to 1.26.11
+  * chore(deps): bump go-jose to v4.1.9
+  * fix(proxy): restrict bearer realms to trusted HTTPS authorities
+  * fix(storage): list unpaginated tags with one directory read
+  * perf(gcs): use listing metadata to avoid a lookup for every entry
+  * registry: log the client address from proxy headers in the access log
+  * fix: return DIGEST_INVALID for malformed manifest references
+  * registry: forward ReadFrom so that net/http can use sendfile(2)
+  * proxy: test that an in-flight blob copy uses Write
+  * deps: update otelhttp for ReadFrom response accounting
+  * fix(proxy): keep blob headers off early error responses
+  * Fix flaky concurrent file stream test by waiting to clean up
+  * fix(handlers): separate mail hook recipients with commas
+  * registry: fix response size and status in access log lines
+  * filesystem: cancel PutContent writer when committing fails
+  * fix(storage): cache blob descriptors only after linking
+  * docs: make the full example configuration valid YAML
+  * build(deps): bump actions/setup-go from 7.0.0 to 7.1.0
+  * storage: keep GC revision inventory tracking local
+  * storage: cover alias traversal with a complete GC inventory
+  * storage: fall back after skipped manifest revisions
+  * storage: keep GC lookup errors unchanged and cover fallback traversal
+  * storage: reuse enumerated manifests during garbage collection
+  * storage: exercise garbage collection reference traversal
+  * storage: open filesystem blobs for HEAD requests
+  * docs: fix doubled word
+  * docs: fix typos
+  * storage: serve filesystem blobs directly from the file
+  * build(deps): bump docker/login-action
+  * docs: make the Apache proxy recipe runnable
+  * build(deps): bump go.opentelemetry.io/otel/sdk/log
+  * tests: fix actual status code being shown as "expected"
+  * storage: do not set Content-Length before http.ServeContent
+  * deps: update go-jose to v4.1.6
+  * fix(handlers): propagate blob upload close errors
+  * chore(deps): golang.org/x/sys v0.49.0
+  * deps: update otelhttp to v0.72.0
+  * registry/storage: avoid duplicate upload checkpoints after Close
+  * fix(proxy): quote blob ETags consistently with local storage
+  * build(deps): bump docker/login-action
+  * storage: cap file reader buffers at the blob size
+  * storage: benchmark cold file reader streams
+  * fix(api/v2): reject duplicate quoted parameters in Forwarded header
+  * docs: fix systemd unit installation directory
+  * fix(s3): bound pooled part buffer growth to chunk size
+  * filesystem: make the write buffer size configurable
+  * docs: implement the push restriction in the nginx recipe
+  * docs: describe the notification event target fields separately
+  * build(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc
+  * fix(deps): bump vulnerable deps
+  * client: preserve blob digest after redirects
+  * build: bump Go to 1.26.10 in Dockerfiles
+  * proxy: add opt-in Range pass-through
+  * build(deps): bump docker/bake-action
+  * build(deps): bump the codeql-actions group across 1 directory with 4 updates
+  * build(deps): bump ossf/scorecard-action from 2.4.4 to 2.5.0
+  * registry/storage: do not write hash state when closing a cancelled upload
+  * docs(storage-drivers/gcs): document credentials, maxconcurrency and useragent
+  * docs(storage-drivers/gcs): correct the documented chunksize default
+  * docs: fix the YAML key name in the platforms validation section
+  * build(deps): bump actions/upload-artifact from 7.0.1 to 7.0.2
+  * ci: run unit tests on Linux and Windows
+  * driver/filesystem: fix uploads on Windows
+  * Include filesystem rootdirectory in PathNotFound errors
+  * build(deps): bump codecov/codecov-action from 6.0.1 to 7.1.1
+  * build(deps): bump the codeql-actions group across 1 directory with 4 updates
+  * Add a regression test for inmemory race
+  * build: reduce binary size via improved dead‑code elimination
+  * Fix inmemory driver `find` traversing too deep into directory nodes
+  * docs: restore generated API error-code anchor
+  * fix(handlers): return 400 NAME_INVALID for over-long repository names
+  * docs: fix "offical" typo and stale Errors anchor
+  * build(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4
+  * build(deps): bump actions/checkout from 6.0.2 to 7.0.1
+  * build(deps): bump the codeql-actions group across 1 directory with 4 updates
+  * Read from and mount from the query string
+  * build(deps): bump actions/labeler from 6.1.0 to 7.0.0
+  * registry/storage: avoid duplicate SHA-256 in canonical full-fallback validation
+  * storage: reduce manifest verification latency
+  * Update containerd client link `.../{master => main/core}/remotes/docker`
+  * wire validateManifestList into manifest list unmarshal
+
+-------------------------------------------------------------------
 Sun Dec 13 13:14:16 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update vendor.tar to address:

@@ -427,4 +427,41 @@
     truncation bypass</comment>
     <requestid>1405719</requestid>
   </revision>
+  <revision rev="31" vrev="1">
+    <srcmd5>cec7446b60b0dc9501573d361b19a7c3</srcmd5>
+    <version>3.1.4</version>
+    <time>1797875614</time>
+    <user>dimstar_suse</user>
+    <comment>- add CVE-2026-156266.patch (CVE-2026-156266, bsc#1297079)
+
+- Update to version 3.1.4:
+  * chore(release): prepare v3.1.4
+  * fix(proxy): restrict cross-origin redirects to public IP addresses
+  * fix(registry): bound request header read time
+  * chore(ci): bump Alpine image version to 3.25
+  * build: bump Go to 1.26.12
+  * feat(proxy): add proxy.trustedrealms for separate token services
+  * fix(htpasswd): check type assertion for overrideDummyHash option
+  * chore(deps): Bump otel deps
+  * Add Jeff Carter as a reviewer
+  * build: preserve git metadata through shared bake config
+  * build: enable sbom scan for artifacts
+  * build: fetch full git history and tags for version detection
+  * ci: use docker/github-builder for binary and image builds
+  * fix(security): bump dependencies
+  * docs: fix typo in documentation
+  * perf(handlers): call dispatchers directly without per-request http.Handler factories
+  * perf(handlers): lazily initialize v2.URLBuilder on demand
+  * perf(handlers): replace per-request gorilla MethodHandler maps with method switches
+  * perf(storage/driver/base): guard OTel span attributes with IsRecording
+  * perf(storage): pool bufio.Reader buffers in fileReader
+  * perf(handlers): skip noop notifications.Listen when no sinks are configured
+  * perf(storage): avoid duplicate Stat in linkedBlobStore.ServeBlob
+  * perf(storage): avoid duplicate SHA-256 hash in linkedBlobStore.Put
+  * test: add local OCI 1.1 conformance test runner
+  * chore(release): prepare v3.1.3
+  * build: bump Go to 1.26.11
+  * chore(deps): bump go-jose to v4.1.9</comment>
+    <requestid>1407744</requestid>
+  </revision>
 </revisionlist>

@@ -18,7 +18,7 @@
 
 %define goipath github.com/distribution/distribution/v3
 Name:           distribution
-Version:        3.1.2
+Version:        3.1.4
 Release:        0
 Summary:        The toolset to pack, ship, store, and deliver content
 License:        Apache-2.0
@@ -31,11 +31,12 @@ Source3:        %{name}-registry.tmpfiles
 Source4:        README-registry.SUSE
 Source5:        registry-configuration.yml
 Source10:       system-user-registry.conf
+Patch1:         CVE-2026-156266.patch
 BuildRequires:  golang-packaging
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  sysuser-tools
 BuildRequires:  zstd
-BuildRequires:  golang(API) = 1.26
+BuildRequires:  golang(API) = 1.27
 Provides:       docker-distribution = %{version}
 Obsoletes:      docker-distribution < %{version}
 ExclusiveArch:  %ix86 x86_64 %arm aarch64 ppc64 ppc64le s390x riscv64
@@ -66,9 +67,8 @@ Requires(pre):  /usr/sbin/nologin
 Registry server for Docker (hosting/delivering of repositories and images).
 
 %prep
-%setup -q -n distribution-%{version} -a1
-
-cp %{SOURCE4} .
+%autosetup -p1 -n distribution-%{version} -a1
+cp -p %{SOURCE4} .
 
 %build
 %sysusers_generate_pre %{SOURCE10} registry system-user-registry.conf
