@@ -1,4 +1,51 @@
 -------------------------------------------------------------------
+Mon Dec 21 05:53:34 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 3.17.145:
+  * chore(deps): upgrade jenkins-x-plugins/jx-preview to version
+    0.7.33
+- Update to version 3.17.144:
+  * chore(deps): upgrade jenkins-x-plugins/jx-preview to version
+    0.7.32
+- Update to version 3.17.143:
+  * chore(deps): upgrade jenkins-x-plugins/jx-changelog to version
+    0.10.34
+- Update to version 3.17.142:
+  * chore(deps): upgrade jenkins-x-plugins/jx-application to
+    version 0.3.16
+- Update to version 3.17.141:
+  * chore(deps): upgrade jenkins-x-plugins/jx-verify to version
+    0.3.23
+- Update to version 3.17.140:
+  * chore(deps): upgrade jenkins-x-plugins/jx-test to version
+    0.4.17
+- Update to version 3.17.139:
+  * chore(deps): upgrade jenkins-x-plugins/jx-pipeline to version
+    0.7.57
+- Update to version 3.17.138:
+  * chore(deps): upgrade jenkins-x-plugins/jx-gitops to version
+    1.4.26
+- Update to version 3.17.137:
+  * chore(deps): upgrade jenkins-x-plugins/jx-gitops to version
+    1.4.25
+- Update to version 3.17.136:
+  * chore(deps): upgrade jenkins-x-plugins/jx-admin to version
+    0.3.39
+- Update to version 3.17.135:
+  * chore(deps): upgrade jenkins-x-plugins/jx-preview to version
+    0.7.31
+- Update to version 3.17.134:
+  * chore(deps): bump github.com/go-openapi/swag/yamlutils
+- Update to version 3.17.133:
+  * chore(deps): upgrade jenkins-x-plugins/jx-admin to version
+    0.3.38
+- Update to version 3.17.132:
+  * chore(deps): upgrade jenkins-x-plugins/jx-release-version to
+    version 2.10.9
+- Update to version 3.17.131:
+  * chore(deps): bump anchore/sbom-action from 0.24.3 to 0.24.4
+
+-------------------------------------------------------------------
 Wed Dec 02 05:46:21 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 3.17.130:
