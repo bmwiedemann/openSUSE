@@ -310,4 +310,12 @@
     <comment>1</comment>
     <requestid>1396271</requestid>
   </revision>
+  <revision rev="39" vrev="2">
+    <srcmd5>ddf544543e3c801a875feb4c09f25b4c</srcmd5>
+    <version>3.2.7</version>
+    <time>1797875410</time>
+    <user>dimstar_suse</user>
+    <comment>Build against Lua 5.4: Tumbleweed's default Lua is 5.5 now, and freeciv 3.2 only accepts 5.4 for -Dsyslua=true.</comment>
+    <requestid>1407602</requestid>
+  </revision>
 </revisionlist>

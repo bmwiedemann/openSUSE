@@ -43,7 +43,7 @@ BuildRequires:  pkgconfig(icu-uc)
 BuildRequires:  pkgconfig(libcurl) >= 7.15.4
 BuildRequires:  pkgconfig(liblzma)
 BuildRequires:  pkgconfig(libzstd)
-BuildRequires:  pkgconfig(lua) >= 5.4
+BuildRequires:  pkgconfig(lua5.4)
 BuildRequires:  pkgconfig(sqlite3) >= 3.0.0
 BuildRequires:  pkgconfig(zlib)
 Requires:       freeciv_client-%{version}

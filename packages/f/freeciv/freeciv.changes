@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:10:35 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Build against lua 5.4: Tumbleweed's default lua is 5.5 now, and
+  freeciv 3.2 only accepts 5.4 for -Dsyslua=true
+
+-------------------------------------------------------------------
 Sun Nov  8 06:00:02 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to 3.2.7:
