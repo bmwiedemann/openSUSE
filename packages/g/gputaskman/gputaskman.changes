@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Mon Dec 21 06:15:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.8.0:
+  * Show per-process NUMA placement on Linux Grace Hopper and
+    Grace Blackwell systems, including zero-capacity nodes and
+    diff/replay support for recorded placements
+  * Linux: trust container-local NVML PIDs on the open kernel
+    module when every PID resolves locally, avoiding duplicate
+    unresolved host-PID rows
+  * Recognize vLLM pipeline-parallel worker titles without
+    probing their listeners, and keep inherited launcher
+    settings out of vLLM worker evidence
+  * Report llama.cpp buffer tiers and llama.cpp/vLLM offload
+    settings
+  * Harden summary, diff, replay, GGUF and store parsing
+    against malformed or overflowing values, and redact
+    underscore-spelled secret flags
+
+-------------------------------------------------------------------
 Fri Dec 18 06:46:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.7.0:

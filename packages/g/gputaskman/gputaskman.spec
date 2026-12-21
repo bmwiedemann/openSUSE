@@ -19,7 +19,7 @@
 # Single-flavour application: build against the primary python only, tracking it as it moves.
 %define pythons %{primary_python}
 Name:           gputaskman
-Version:        0.7.0
+Version:        0.8.0
 Release:        0
 Summary:        GPU task manager with per-process VRAM and LLM insights
 License:        MIT
