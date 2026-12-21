@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec 20 10:54:08 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.93.0 (0.093)
+   see /usr/share/doc/packages/perl-CryptX/Changes
+
+  0.093   2026-12-19
+          - bundled libtomcrypt update branch:develop (commit:9cbe7dba 2026-12-16)
+          - bundled libtommath update branch:develop (commit:ad0d00f 2026-12-15)
+          - security fix https://github.com/DCIT/perl-CryptX/security/advisories/GHSA-9cj3-4h27-hvjx
+          - security fix https://github.com/DCIT/perl-CryptX/security/advisories/GHSA-6m3v-rfwh-943h
+
+-------------------------------------------------------------------
 Mon Dec 14 22:40:42 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.92.0 (0.092)

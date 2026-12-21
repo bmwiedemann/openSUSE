@@ -264,4 +264,18 @@ so the bots can find them
           - fix #126 perl-CryptX failes some tests on IBM AIX</comment>
     <requestid>1406248</requestid>
   </revision>
+  <revision rev="27" vrev="1">
+    <srcmd5>9d39866367298252ab0e4adf2f1d2a22</srcmd5>
+    <version>0.93.0</version>
+    <time>1797875383</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 0.93.0 (0.093)
+   see /usr/share/doc/packages/perl-CryptX/Changes
+  0.093   2026-12-19
+          - bundled libtomcrypt update branch:develop (commit:9cbe7dba 2026-12-16)
+          - bundled libtommath update branch:develop (commit:ad0d00f 2026-12-15)
+          - security fix https://github.com/DCIT/perl-CryptX/security/advisories/GHSA-9cj3-4h27-hvjx
+          - security fix https://github.com/DCIT/perl-CryptX/security/advisories/GHSA-6m3v-rfwh-943h</comment>
+    <requestid>1407502</requestid>
+  </revision>
 </revisionlist>

@@ -18,10 +18,10 @@
 
 %define cpan_name CryptX
 Name:           perl-CryptX
-Version:        0.92.0
+Version:        0.93.0
 Release:        0
-# 0.092 -> normalize -> 0.92.0
-%define cpan_version 0.092
+# 0.093 -> normalize -> 0.93.0
+%define cpan_version 0.093
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Cryptographic toolkit
 URL:            https://metacpan.org/release/%{cpan_name}
