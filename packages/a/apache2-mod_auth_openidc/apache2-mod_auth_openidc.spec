@@ -18,7 +18,7 @@
 
 
 Name:           apache2-mod_auth_openidc
-Version:        2.4.20.5
+Version:        2.4.20.6
 Release:        0
 Summary:        Apache2.x module for an OpenID Connect enabled Identity Provider
 License:        Apache-2.0
@@ -28,6 +28,7 @@ Source:         https://github.com/zmartzone/mod_auth_openidc/releases/download/
 BuildRequires:  apache-rpm-macros
 BuildRequires:  apache2-devel
 BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(check) >= 0.9.4
 BuildRequires:  pkgconfig(cjose) >= 0.5.1
 BuildRequires:  pkgconfig(jansson) >= 2.0
 BuildRequires:  pkgconfig(libcurl)

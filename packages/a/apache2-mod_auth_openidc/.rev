@@ -616,4 +616,12 @@ Bugfixes
     <comment>GHSA-98m5-m556-8684, GHSA-gwg9-pmp9-m6wv, GHSA-j3g4-73w8-p842</comment>
     <requestid>1403158</requestid>
   </revision>
+  <revision rev="46" vrev="1">
+    <srcmd5>e413174b63feec56578715020d072948</srcmd5>
+    <version>2.4.20.6</version>
+    <time>1797875644</time>
+    <user>dimstar_suse</user>
+    <comment>[bsc#1284478]</comment>
+    <requestid>1407819</requestid>
+  </revision>
 </revisionlist>

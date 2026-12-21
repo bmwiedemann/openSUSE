@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Mon Dec 21 14:26:11 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- add pkgconfig(check) to build requires to actually run
+  the testsuite
+
+-------------------------------------------------------------------
+Mon Dec 21 13:19:16 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to version 2.4.20.6:
+  * Bound number of chunks from counter cookie to prevent DoS
+    via large number of Set-Cookie headers
+    (GHSA-ww76-2prx-j357).
+  * Copy values of claims passed in environment variables with
+    OIDCPassClaimsAs and "none" encoding to prevent reading
+    stale memory (GHSA-4hf6-8r46-w7f5).
+  * Evaluate each "Require claim" specification on its own to
+    prevent request value injection.
+  * Only serve session info for a session that was checked for
+    the request in info hook.
+  * Apply cookie domain and OIDCSessionMaxDuration checks in
+    refresh hook.
+  * Only decrypt encrypted JWTs whose alg is supported
+    (disallowing RSA1_5 with older cjose).
+  * Support ECDH-ES key agreement algorithms for encrypted ID
+    token or UserInfo response with cjose >= 0.8.0.
+  * Fix module initialization when loaded during server
+    restart or graceful restart.
+  * Fix memory leaks and dropped counts in metrics subsystem.
+- fixes [bsc#1284478]
+
+-------------------------------------------------------------------
 Fri Dec  4 18:39:14 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - Update to version 2.4.20.5:
