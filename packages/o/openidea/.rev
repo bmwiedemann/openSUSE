@@ -78,4 +78,15 @@
 - .changes-only; CVEs already fixed in 0.1.61.</comment>
     <requestid>1407413</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>82b4a1a97b4c858e84177b5e91fb37ff</srcmd5>
+    <version>0.1.62</version>
+    <time>1797875612</time>
+    <user>dimstar_suse</user>
+    <comment>Update openidea to 0.1.62: R plots, Android/Compose previews, Spring navigation, P2P Remote Host, plugin API 1.25, wasmtime security fixes.
+- RUSTSEC-2026-0691..0693 fixed via wasmtime 51.0.2 in the cargo lock.
+- Repacked tag drops 80 prebuilt binaries (70 .wasm, 10 .jar); patch rebased.
+- Vendors refreshed (cargo 734 main / 619 server crates linked; npm 545 tarballs unchanged).</comment>
+    <requestid>1407729</requestid>
+  </revision>
 </revisionlist>

@@ -1,9 +1,10 @@
 From: Martin Pluskal <martin@pluskal.org>
 Subject: [PATCH] Drop the embedded prebuilt JDT LS jars
 
-Upstream embeds three prebuilt jars with include_bytes!: the Java usages
+Upstream embeds prebuilt jars with include_bytes!: the Java usages
 and Kotlin bridge JDT LS extensions, which only build against the Eclipse
-JDT LS jars, and a patched Lombok agent. They are removed from the source
+JDT LS jars, the Android preview host helper, which needs the layoutlib
+engine jars fetched from Google Maven, and a patched Lombok agent. They are removed from the source
 archive. Without the extensions Find Usages falls back to standard LSP
 references and Kotlin libraries are not bridged into the Java model, as
 upstream already does when they fail to install. The Lombok tool entry
@@ -11,9 +12,11 @@ goes back to its 0.1.30 form; jdtls takes Lombok from the project's
 Maven or Gradle cache or a -javaagent option. The tests of the embedded
 jars go with them.
 
+diff --git a/crates/ide-sdk/src/java.rs b/crates/ide-sdk/src/java.rs
+index e7988d6..6b6dc4b 100644
 --- a/crates/ide-sdk/src/java.rs
 +++ b/crates/ide-sdk/src/java.rs
-@@ -1704,84 +1704,52 @@ echo 'openjdk version 1.8'
+@@ -1768,94 +1768,60 @@ echo 'openjdk version 1.8'
  
  /// The same jar supplies the JDT command and the private Maven output redirector.
  pub fn kotlin_bridge_bundle(data_dir: &Path) -> Option<PathBuf> {
@@ -69,7 +72,7 @@ jars go with them.
 -    install_bundle(
 -        data_dir,
 -        "java-usages",
--        "1.20.1",
+-        "1.20.2",
 -        include_bytes!("../../../java/java-usages/openidea-java-usages.jar"),
 -    )
 +    // Distribution build: the prebuilt usages jar is not shipped (it needs the
@@ -104,6 +107,20 @@ jars go with them.
 +    None
  }
  
+ /// Extracts the Android preview host helper (`java/android-preview`) into the application's data directory.
+ pub fn android_preview_jar(data_dir: &Path) -> Option<PathBuf> {
+-    install_bundle(
+-        data_dir,
+-        "android-preview",
+-        "1.0.0",
+-        include_bytes!("../../../java/android-preview/openidea-android-preview.jar"),
+-    )
++    // Distribution build: the prebuilt jar is not shipped (it needs the
++    // layoutlib engine jars to build, fetched from Google Maven).
++    let _ = data_dir;
++    None
+ }
+ 
  /// The IDE's Java build (`java/java-build`): the resident javac server and the Maven
  /// extension that records the build model.
 -const JAVA_BUILD: &[u8] = include_bytes!("../../../java/java-build/openidea-java-build.jar");
@@ -118,7 +135,7 @@ jars go with them.
  }
  
  /// Changes whenever the embedded Java build jar does (FNV-1a of its bytes), so build models
-@@ -1875,12 +1843,9 @@ mod junit_launcher_tests {
+@@ -1949,12 +1915,9 @@ mod junit_launcher_tests {
  
  /// Installs the app-owned JDT LS bundle that inspects java-debug's JVMs.
  pub fn jvm_inspect_bundle(data_dir: &Path) -> Option<PathBuf> {
@@ -134,7 +151,7 @@ jars go with them.
  }
  
  /// `version` must match the jar's `Bundle-Version`: jdtls (OSGi) caches bundles by it.
-@@ -1946,46 +1911,12 @@ fn clean_bundles(data_dir: &Path, stem: &str, current: &Path) {
+@@ -2020,57 +1983,13 @@ fn clean_bundles(data_dir: &Path, stem: &str, current: &Path) {
  #[cfg(test)]
  mod usages_bundle_tests {
      #[test]
@@ -180,16 +197,30 @@ jars go with them.
 -        assert_eq!(std::fs::read(&jar).unwrap(), include_bytes!("../../../java/java-usages/openidea-java-usages.jar"));
 -        assert_eq!(super::usages_bundle(dir.path()), Some(jar));
 -        assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1);
+-    }
+-
+-    #[test]
+-    fn android_preview_jar_installs_and_matches_embedded_bytes() {
+-        let dir = tempfile::tempdir().unwrap();
+-        let jar = super::android_preview_jar(dir.path()).unwrap();
+-        assert_eq!(jar, dir.path().join("android-preview-1.0.0.jar"));
+-        assert_eq!(
+-            std::fs::read(&jar).unwrap(),
+-            include_bytes!("../../../java/android-preview/openidea-android-preview.jar")
+-        );
 +        assert_eq!(super::usages_bundle(dir.path()), None);
 +        assert_eq!(super::jvm_inspect_bundle(dir.path()), None);
 +        assert_eq!(super::jdbc_bridge_jar(dir.path()), None);
 +        assert_eq!(super::junit_runner_jar(dir.path()), None);
++        assert_eq!(super::android_preview_jar(dir.path()), None);
 +        assert_eq!(super::java_build_jar(dir.path()), None);
      }
  }
+diff --git a/crates/ide-tools/src/registry.rs b/crates/ide-tools/src/registry.rs
+index 669b302..59f497d 100644
 --- a/crates/ide-tools/src/registry.rs
 +++ b/crates/ide-tools/src/registry.rs
-@@ -1107,17 +1107,16 @@ pub static TOOLS: &[ToolSpec] = &[
+@@ -1115,17 +1115,16 @@ pub static TOOLS: &[ToolSpec] = &[
          display: "Lombok (jdtls agent)",
          kind: Plugin,
          commands: &["lombok.jar"],
@@ -217,6 +248,8 @@ jars go with them.
          },
          fallback: None,
          version: V,
+diff --git a/crates/ide-tools/src/tests.rs b/crates/ide-tools/src/tests.rs
+index 927c6e0..63b33aa 100644
 --- a/crates/ide-tools/src/tests.rs
 +++ b/crates/ide-tools/src/tests.rs
 @@ -67,65 +67,6 @@ fn unity_adapter_download_is_pinned_and_checksum_verified() {

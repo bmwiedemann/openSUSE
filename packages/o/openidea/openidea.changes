@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec 21 06:47:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.62:
+  * R plots, Android XML and Jetpack Compose previews,
+    external Java library classes, Spring navigation, Svelte
+  * P2P file transfer in Remote Host, phone project switching
+    across SSH/P2P hosts, idle project-tab hibernation,
+    custom icons, Settings Sync into a Git folder
+  * Plugin API 1.25: inline labels, input-method events,
+    plugin-managed document sessions, rendered docs
+  * RUSTSEC-2026-0691: wasmtime guest aborts host from nested
+    async-fiber entry (wasmtime 51.0.2)
+  * RUSTSEC-2026-0692: wasmtime Winch table.copy/fill/init
+    corrupts host memory (wasmtime 51.0.2)
+  * RUSTSEC-2026-0693: wasmtime cross-thread GC corrupts
+    the GC heap (wasmtime 51.0.2)
+  * Rebase openidea-no-prebuilt-jars.patch; refresh cargo
+    (734 main, 619 server crates; simd_cesu8 added) and
+    npm (545) vendors; repacked tag drops 80 prebuilt binaries
+
+-------------------------------------------------------------------
 Sat Dec 19 23:02:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Add bug references for the following CVE fixes already

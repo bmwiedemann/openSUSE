@@ -20,12 +20,12 @@
 # Full DWARF pushed upstream's fat-LTO link past 37 GB: line tables only, as zed
 %global build_rustflags -Clink-arg=-Wl,-z,relro,-z,now -C debuginfo=1 -C strip=none
 Name:           openidea
-Version:        0.1.61
+Version:        0.1.62
 Release:        0
 Summary:        IntelliJ IDEA-style IDE with a Rust core
 # Legal-Review-Notice: upstream is Apache-2.0; the rest is derived from what the
 # binary carries, not from upstream's THIRD_PARTY_LICENSES.md.
-#  * Rust: 732 crates linked on Linux (no proc-macros), MIT or Apache-2.0 arm taken
+#  * Rust: 734 crates linked on Linux (no proc-macros), MIT or Apache-2.0 arm taken
 #  * Wasmtime, Cranelift: Apache-2.0 WITH LLVM-exception
 #  * oracledb (Oracle data sources): UPL-1.0 OR Apache-2.0,
 #    distributed under the Apache-2.0 arm
@@ -47,8 +47,8 @@ Summary:        IntelliJ IDEA-style IDE with a Rust core
 #  * MPL-2.0 and EPL-2.0 sources ship in the source package
 License:        Apache-2.0 AND MIT AND MIT-0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND EPL-2.0 AND ISC AND MPL-2.0 AND OFL-1.1 AND Unicode-3.0 AND Zlib
 URL:            https://github.com/l0ng-ai/openidea
-# Tag repacked without prebuilt jars, fixture/official plugin.wasm and
-# p0-probe full/min.wasm (their .wasm.sources provenance files stay)
+# Tag repacked without 80 prebuilt binaries (70 .wasm, 10 .jar);
+# their .wasm.sources provenance files stay
 Source0:        %{name}-%{version}.tar.zst
 # Source-Binary-Exception: openidea-*.tar.zst:openidea-*/crates/ide-core/resources/conpty/*/* -- other-platform: Windows OpenConsole and conpty binaries (x86, x64, ARM64), never used on Linux
 # All vendor trees: cargo_vendor update=false filter=true, registry tree as
@@ -160,7 +160,7 @@ and for a missing one the IDE names the openSUSE package to install.
 
 %package server
 Summary:        Remote development server for OpenIDEA
-# Legal-Review-Notice: derived as above, over the 618 crates linked into openidea-server.
+# Legal-Review-Notice: derived as above, over the 619 crates linked into openidea-server.
 #  * No GUI or frontend: no EPL-2.0, OFL-1.1
 #  * Wasmtime, Cranelift (plugin runtime): Apache-2.0 WITH LLVM-exception
 #  * MPL-2.0, CDLA-Permissive-2.0, CC0-1.0, Unicode-3.0, Zlib, ISC, BSD-3-Clause,
