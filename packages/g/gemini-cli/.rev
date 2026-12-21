@@ -1401,4 +1401,30 @@
     v0.72.0-preview.0 and create version 0.72.0-preview.1</comment>
     <requestid>1404376</requestid>
   </revision>
+  <revision rev="54" vrev="1">
+    <srcmd5>0b5a36b4d83dea0c742082732a842238</srcmd5>
+    <version>0.74.1</version>
+    <time>1797875408</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 0.74.1:
+  * fix(patch): cherry-pick 34a994f to release/v0.74.0-pr-30864
+    to patch version v0.74.0 and create version 0.74.1
+  * **Full Changelog**: https://github.com/google-gemini/gemini-
+    cli/compare/v0.74.0...v0.74.1
+- update to 0.74.0:
+  * fix(core): add a time limit to web search and stop retries on
+    abort
+  * refactor(docker): ship bundled CLI on clean multi-stage Node
+    22 runtime
+  * chore(deps): update workspace dependencies and sandbox
+    runtime pins
+  * chore(gcp): tag superseded sandbox images with update-
+    available lifecycle tags
+  * chore(docker): omit global npm/npx from default sandbox image
+    and document opt-in
+  * fix(patch): cherry-pick 35ffa2f to
+    release/v0.74.0-preview.0-pr-30711 to patch version
+    v0.74.0-preview.0 and create version 0.74.0-preview.1</comment>
+    <requestid>1407569</requestid>
+  </revision>
 </revisionlist>
