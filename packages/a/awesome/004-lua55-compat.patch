@@ -1,0 +1,40 @@
+From: Matěj Cepl <mcepl@cepl.eu>
+Subject: Do not assign to read-only for-loop control variables
+
+In Lua 5.5 the control variables of a for loop are read-only
+(const), so assigning to them is a compile-time error
+("attempt to assign to const variable 'k'"). This broke
+awful.layout.suit.fair at runtime.
+
+Backport of the hunks of upstream PR #4110 applicable to 4.3.
+
+Upstream: https://github.com/awesomeWM/awesome/pull/4110
+---
+--- a/docs/ldoc.ltp
++++ b/docs/ldoc.ltp
+@@ -289,9 +289,9 @@
+   <p>$(M(ldoc.full_description,nil))</p>
+ # end
+ 
+-# for kind, mods in ldoc.kinds() do
+-<h2>$(kind)</h2>
+-# kind = kind:lower()
++# for k, mods in ldoc.kinds() do
++<h2>$(k)</h2>
++# kind = k:lower()
+ <table class="module_list">
+ # for m in mods() do
+ 	<tr>
+--- a/lib/awful/layout/suit/fair.lua
++++ b/lib/awful/layout/suit/fair.lua
+@@ -41,8 +41,8 @@
+             cols = math.ceil(#cls / rows)
+         end
+ 
+-        for k, c in ipairs(cls) do
+-            k = k - 1
++        for i, c in ipairs(cls) do
++            local k = i - 1
+             local g = {}
+ 
+             local row, col

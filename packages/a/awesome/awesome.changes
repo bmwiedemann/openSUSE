@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 17:27:00 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add 004-lua55-compat.patch (gh#awesomeWM/awesome#4110):
+  for-loop control variables are read-only in Lua 5.5, which
+  made awful.layout.suit.fair fail to load at runtime.
+
+-------------------------------------------------------------------
 Thu Nov  6 10:23:11 UTC 2025 - Paulo Gomes <pjbgf@linux.com>
 
 - Update changelog to include added patches.

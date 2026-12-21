@@ -1,7 +1,7 @@
 #
 # spec file for package awesome
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -31,6 +31,9 @@ Patch0:         001-extern-vars-declaration-fix-gcc10.patch
 Patch1:         002-giounix-platform-specific.patch
 # PATCH-FIX-OPENSUSE 003-Update-CMake-support-to-3.5.0.patch
 Patch2:         003-Update-CMake-support-to-3.5.0.patch
+# PATCH-FIX-UPSTREAM 004-lua55-compat.patch gh#awesomeWM/awesome#4110 mcepl@cepl.eu
+# Do not assign to read-only for-loop control variables (Lua 5.5)
+Patch3:         004-lua55-compat.patch
 BuildRequires:  ImageMagick
 BuildRequires:  cmake
 BuildRequires:  doxygen
@@ -103,7 +106,7 @@ sed -i 's/nano/vi/g' %{name}rc.lua
 sed -i 's/^\(Type=\).*$/\1XSession/' %{name}.desktop
 sed -i 's/#!\/usr\/bin\/env bash/#!\/bin\/bash/' ./utils/awesome-client
 %if 0%{?suse_version} >= 1500
-%patch -P 0 -P 1 -P 2 -p1
+%patch -P 0 -P 1 -P 2 -P 3 -p1
 %endif
 
 %build
