@@ -1,7 +1,7 @@
 #
 # spec file for package ktoblzcheck
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -24,6 +24,7 @@ Group:          Productivity/Office/Finance
 Version:        1.59
 Release:        0
 Source:         http://downloads.sourceforge.net/project/%{name}/%{name}-%{version}.tar.gz
+Source1:        ktoblzcheck-tests-run
 URL:            http://ktoblzcheck.sourceforge.net
 BuildRequires:  cmake
 BuildRequires:  fdupes
@@ -71,6 +72,20 @@ Obsoletes:      python-%{name} < %{version}
 %description -n python3-%{name}
 This package contains the python-bindings for ktoblzcheck.
 
+%package tests
+Summary:        Upstream testsuite for ktoblzcheck
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       ktoblzcheck-data
+Requires:       python3-%{name} = %{version}-%{release}
+
+%description tests
+Upstream functional tests for ktoblzcheck. They exercise the installed
+ktoblzcheck and ibanchk command line tools and the Python bindings
+against the ktoblzcheck-data bank data. Run
+%{_libexecdir}/ktoblzcheck-tests/run to execute them.
+
 %prep
 %autosetup -p1
 
@@ -80,6 +95,15 @@ This package contains the python-bindings for ktoblzcheck.
 
 %install
 %cmake_install
+
+install -Dpm0755 %{SOURCE1} %{buildroot}%{_libexecdir}/ktoblzcheck-tests/run
+install -Dpm0755 src/python/test_ktoblzcheck.py %{buildroot}%{_libexecdir}/ktoblzcheck-tests/test_ktoblzcheck.py
+run=%{buildroot}%{_libexecdir}/ktoblzcheck-tests/run
+grep -q '@BINDIR@' "$run" && grep -q '@DATADIR@' "$run" || { echo "@BINDIR@/@DATADIR@ not in $run" >&2; exit 1; }
+sed -i -e 's|@BINDIR@|%{_bindir}|g' -e 's|@DATADIR@|%{_datadir}/ktoblzcheck|g' "$run"
+py=%{buildroot}%{_libexecdir}/ktoblzcheck-tests/test_ktoblzcheck.py
+grep -q '^#!.*python' "$py" || { echo "python shebang not in $py" >&2; exit 1; }
+sed -i '1s|^#!.*|#!/usr/bin/python3|' "$py"
 
 %fdupes -s %{buildroot}
 
@@ -112,5 +136,8 @@ This package contains the python-bindings for ktoblzcheck.
 %files -n python3-%{name}
 %{_libdir}/python*/site-packages
 %{python3_sitearch}/*
+
+%files tests
+%{_libexecdir}/ktoblzcheck-tests/
 
 %changelog

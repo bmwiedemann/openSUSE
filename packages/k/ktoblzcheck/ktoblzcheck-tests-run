@@ -1,0 +1,79 @@
+#!/bin/sh
+# Run the upstream ktoblzcheck functional tests against the installed
+# ktoblzcheck and ibanchk tools and the ktoblzcheck-data bank data.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir="@BINDIR@"
+datadir="@DATADIR@"
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/ktoblzcheck-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+pass=0
+fail=0
+skip=0
+
+show_log() {
+    while IFS= read -r line; do
+        printf '    %s\n' "$line"
+    done < "$1"
+}
+
+check() {
+    name=$1
+    expected=$2
+    shift 2
+    log="$work/$name.log"
+    "$@" >"$log" 2>&1
+    rc=$?
+    if [ "$rc" -eq "$expected" ]; then
+        pass=$((pass + 1))
+        printf 'PASS %s\n' "$name"
+    else
+        fail=$((fail + 1))
+        printf 'FAIL %s (expected exit %s, got %s)\n' "$name" "$expected" "$rc"
+        show_log "$log"
+    fi
+}
+
+# AccountNumberCheck::OK
+check ktoblzcheck_de 0 "$bindir/ktoblzcheck" --file="$datadir/bankdata.de.db" 20050550 1262693334
+check ktoblzcheck_nl 0 "$bindir/ktoblzcheck" --file="$datadir/bankdata.nl.db" ABNA 0417164300
+check ktoblzcheck_ch 0 "$bindir/ktoblzcheck" --file="$datadir/bankdata.ch.db" 00761 011623852957
+
+# AccountNumberCheck::ERROR
+check ktoblzcheck_de_invalid1 2 "$bindir/ktoblzcheck" --file="$datadir/bankdata.de.db" 20050550 1262693333
+check ktoblzcheck_nl_invalid1 2 "$bindir/ktoblzcheck" --file="$datadir/bankdata.nl.db" ABNA 126269333345
+check ktoblzcheck_ch_invalid1 2 "$bindir/ktoblzcheck" --file="$datadir/bankdata.ch.db" 00761 01162385295700
+
+# AccountNumberCheck::BANK_NOT_KNOWN
+check ktoblzcheck_de_invalid2 3 "$bindir/ktoblzcheck" --file="$datadir/bankdata.de.db" 2005055 1262693334
+check ktoblzcheck_nl_invalid2 3 "$bindir/ktoblzcheck" --file="$datadir/bankdata.nl.db" ABNAA 0417164300
+check ktoblzcheck_ch_invalid2 3 "$bindir/ktoblzcheck" --file="$datadir/bankdata.ch.db" 0076 011623852957
+
+# AccountNumberCheck::UNKNOWN
+check ktoblzcheck_de_invalid3 1 "$bindir/ktoblzcheck" --file="$datadir/bankdata.de.db" --method=100 2005055 1262693334
+
+# ibanchk complete IBANs
+check ibanchk_de 0 "$bindir/ibanchk" --file="$datadir/ibandata.txt" "DE89 3704 0044 0532 0130 00"
+check ibanchk_fr 0 "$bindir/ibanchk" --file="$datadir/ibandata.txt" "fr14 2004 1010 0505 0001 3m02 606"
+
+# Python bindings: the installed python3-ktoblzcheck module runs its
+# unittest module (8 cases) through the public library API.
+XDG_DATA_DIRS="$datadir" "$here/test_ktoblzcheck.py" >"$work/test_ktoblzcheck_python.log" 2>&1
+rc=$?
+if [ "$rc" -eq 0 ]; then
+    pass=$((pass + 1))
+    printf 'PASS test_ktoblzcheck_python\n'
+else
+    fail=$((fail + 1))
+    printf 'FAIL test_ktoblzcheck_python (expected exit 0, got %s)\n' "$rc"
+    show_log "$work/test_ktoblzcheck_python.log"
+fi
+
+printf 'SUMMARY: pass=%s fail=%s skip=%s\n' "$pass" "$fail" "$skip"
+if [ "$fail" -gt 0 ] || [ "$pass" -eq 0 ]; then
+    exit 1
+fi
+exit 0
