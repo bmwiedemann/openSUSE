@@ -1,4 +1,60 @@
 -------------------------------------------------------------------
+Mon Dec 21 06:10:21 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.6.2:
+  * Highlights
+    - Faster JSON validation and formatting
+      We replaced the separate parsers behind check-json,
+      check-jsonc, check-json5, and pretty-format-json with a
+      single new parser, prek-json.  The rewrite makes these
+      built-in hooks faster on large files. They also handle
+      invalid input more consistently and report errors more
+      precisely. For example, check-json pinpoints trailing commas,
+      and pretty-format-json --autofix reports duplicate keys
+      without rewriting the file.
+      On a 5.7 MB array of JSON objects, check-json took 19% less
+      time and pretty-format-json took 61% less time than in 0.6.1.
+      Peak memory use for the formatting check fell from 82 MiB to
+      18 MiB. These are medians from 30 CLI runs on an already
+      formatted file. Small files saw little change. (#3185, #3186,
+      #3187, #3189, #3200, #3201)
+  * Enhancements
+    - prek validate-config now catches unknown hook IDs and invalid
+      hook settings. By default, it skips remote revisions that
+      aren't cached. Use prek validate-config --full to fetch
+      missing revisions and check every hook without installing or
+      running it. (#3144)
+    - prek can now better infer which Python version a hook needs,
+      even when the requirement comes from a dependency. (#2396)
+    - Use types = ["just"] to match justfiles and .just modules.
+      (#3183)
+  * Bug fixes
+    - prek now ignores your project's manifest when installing
+      local Julia, Dart, and Haskell hooks. (#3190)
+    - prek now sets safe.directory for Git commands it runs in its
+      own temporary worktrees. (#3198)
+    - On Linux, prek can now download uv from PyPI and its mirrors
+      even when the wheel lists its platform tags in a different
+      order. (#3151)
+    - Remote Node.js hooks install correctly with npm versions
+      older than 7.18.0. (#3179)
+  * Other changes
+    - Document when Rust hooks can run the wrong binary in a Cargo
+      workspace. (#3192)
+    - Release archives, PyPI and npm packages, and Docker images
+      now include THIRD_PARTY_NOTICES alongside LICENSE. (#3204)
+  * Dependencies
+    - Update dependency zensical to >=0.1.6 (#3167)
+    - Update Rust crate serde to v1.0.230 (#3168)
+    - Update Docker images (#3159)
+    - Update serde-saphyr and granit-parser to v3 (#3165)
+    - Update dependency zensical to >=0.1.5 (#3158)
+    - Update Rust crate fancy-regex to 0.21.0 (#3163)
+    - Update Rust dependencies (#3160)
+    - Update Rust to v1.100.1 (#3161)
+    - Update prek hooks (#3153)
+
+-------------------------------------------------------------------
 Tue Dec 08 05:43:13 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.6.1:
