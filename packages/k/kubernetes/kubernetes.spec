@@ -17,45 +17,45 @@
 
 
 # baseversion - base minor version (n) of kubernetes for this package
-%define baseversion 1.37
+%define baseversion 1.38
 
 # baseversionminus1 - previous base minor (n-1) version of kubernetes
-%define baseversionminus1 1.36
+%define baseversionminus1 1.37
 # versionminus1 - full previous base minor (n-1) version of kubernetes, including point revision
-%define versionminus1 1.36.8
+%define versionminus1 1.37.4
 
 # baseversionminus2 - previous base minor (n-2) version of kubernetes
-%define baseversionminus2 1.35
+%define baseversionminus2 1.36
 # versionminus2 - full previous base minor (n-2) version of kubernetes, including point revision
-%define versionminus2 1.35.12
+%define versionminus2 1.36.8
 
 # baseversionminus3 - previous base minor (n-3) version of kubernetes
-%define baseversionminus3 1.34
+%define baseversionminus3 1.35
 # versionminus3 - full previous base minor (n-3) version of kubernetes, including point revision
-%define versionminus3 1.34.13
+%define versionminus3 1.35.12
 
 
 # etcdversion - version of etcd
-%define etcdversion 3.7.0
+%define etcdversion 3.7.3
 # etcdversionminus1 - version of etcd for versionminus1
-%define etcdversionminus1 3.6.8
+%define etcdversionminus1 3.7.0
 # etcdversionminus2 - version of etcd for versionminus2
-%define etcdversionminus2 3.6.6
+%define etcdversionminus2 3.6.8
 # etcdversionminus3 - version of etcd for versionminus3
-%define etcdversionminus3 3.6.5
+%define etcdversionminus3 3.6.6
 
 
 # corednsversion - version of coredns
-%define corednsversion 1.14.6
+%define corednsversion 1.15.0
 # corednsversionminus1 - version of coredns for versionminus1
-%define corednsversionminus1 1.14.2
+%define corednsversionminus1 1.14.6
 # corednsversionminus2 - version of coredns for versionminus2
-%define corednsversionminus2 1.13.1
+%define corednsversionminus2 1.14.2
 # corednsversionminus3 - version of coredns for versionminus3
-%define corednsversionminus3 1.12.1
+%define corednsversionminus3 1.13.1
 
 Name:           kubernetes
-Version:        1.37.4
+Version:        1.38.0
 Release:        0
 Summary:        Container Scheduling and Management
 License:        Apache-2.0
