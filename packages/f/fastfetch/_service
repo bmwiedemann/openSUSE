@@ -6,8 +6,8 @@
     <param name="scm">git</param>
     <param name="version">master</param>
     <param name="versionformat">@PARENT_TAG@</param>
-    <param name="revision">2.72.0</param>
-    <!-- <param name="changesgenerate">enable</param> -->
+    <param name="revision">2.73.1</param>
+    <param name="changesgenerate">enable</param>
     <!-- <param name="changesauthor">RN</param> -->
   </service>
   <service name="set_version" mode="manual"/>

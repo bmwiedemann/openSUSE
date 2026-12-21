@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Sun Dec 20 16:33:27 UTC 2026 - ecsos@opensuse.org
+
+- Update to version 2.73.1:
+  * CI (iOS): builds deb packages via cpack
+  * Release: v2.73.1
+  * Doc: updates changelog
+  * PhysicalMemory (iOS): don't print a dangling ` - ` when the memory type is unavailable
+  * Brightness (Linux): don't probe non-display I2C adapters such as AMDGPU SMU buses
+  * PowerProfile (Android): adds Battery Saver mode detection
+  * NPU (Linux): fixes building with kernel headers older than 6.19
+
+-------------------------------------------------------------------
+Sun Dec 20 16:32:24 UTC 2026 - ecsos@opensuse.org
+
+- Update to version 2.73.0:
+  * Media (macOS): resolve fallback player name via NSWorkspace
+  * Media (iOS): resolve player name via LaunchServices
+  * Common (Apple): reads app version from iOS-style bundles
+  * TerminalFont (iOS): detects NewTerm's configured font
+  * iOS: enables Theme, WM Theme and Wallpaper detection
+  * PhysicalDisk (iOS): enables the IOKit based detector
+  * Host (iOS): reads the UUID from IOPlatformExpertDevice
+  * GPU (iOS): reads core count, usage and driver from IOGPU
+  * Swap (Apple): checks compressor mode on iOS 26 and later
+
+-------------------------------------------------------------------
 Sun Nov 29 08:03:02 UTC 2026 - RN <R_Nik_C@proton.me>
 
 - Update to version 2.72.0:
