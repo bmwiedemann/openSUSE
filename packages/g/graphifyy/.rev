@@ -242,4 +242,12 @@
     <comment>Update graphifyy to 0.9.131: security fixes (clone RCE, SSRF, secret redaction); %check deselects for mcp 1.30.</comment>
     <requestid>1407331</requestid>
   </revision>
+  <revision rev="31" vrev="1">
+    <srcmd5>0db9f4c0fcfd432feb24ea6113354b17</srcmd5>
+    <version>0.9.132</version>
+    <time>1797875570</time>
+    <user>dimstar_suse</user>
+    <comment>Update graphifyy to 0.9.132: resolver accuracy across Go/Kotlin/PHP/Python/TS-JS/Rust/Markdown, AST cache schema 68 to 70.</comment>
+    <requestid>1407683</requestid>
+  </revision>
 </revisionlist>

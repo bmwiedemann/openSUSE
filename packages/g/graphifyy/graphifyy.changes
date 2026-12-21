@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec 21 06:30:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.132:
+  * Resolver accuracy in Go (composite-literal, factory
+    and chained receivers, method values in handler
+    tables), Kotlin (per-overload nodes, backing-field
+    recovery, local-function attribution, typealias and
+    enum-constant calls) and Rust associated calls
+  * PHP closures and nullsafe calls resolve; Python
+    local bindings no longer fabricate calls, dotted
+    imports and re-export rebindings resolve correctly
+  * TS/JS super, inherited this and chained new calls
+    resolve; Markdown ignores HTML-comment headings and
+    retains wikilink predicates
+  * Terse/query/analyze refinements; AST cache schema
+    68 to 70, so Go/Kotlin/PHP/Python/Markdown inputs
+    re-extract on the first build
+  * %check: deselect the except* local-binding param; it
+    targets tree-sitter-python 0.25, Factory ships 0.23.6
+
+-------------------------------------------------------------------
 Sat Dec 19 07:50:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.131:
