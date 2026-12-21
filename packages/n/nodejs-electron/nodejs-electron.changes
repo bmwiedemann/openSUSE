@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 19 15:54:18 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add v8-icu-79-case-equivalence.patch: Discard supplementary case
+  equivalents of BMP characters in V8's gen-regexp-special-case
+  generator and runtime non-unicode closures to fix build with
+  system ICU 79.1 / Unicode 18 (chromium#571232615).
+
+-------------------------------------------------------------------
 Wed Nov 18 14:50:50 UTC 2026 - Bernhard M. Wiedemann <bwiedemann@suse.com>
 
 - Add gn-check_includes_strict.patch to fix build with gn >= 0.20261007,

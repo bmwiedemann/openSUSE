@@ -393,6 +393,7 @@ Patch3228:      quiche-quiche_buffer_allocator-missing-memcpy.patch
 Patch3229:      remote_syscall_arg_handler-missing-PATH_MAX.patch
 Patch3230:      ncrypto-missing-INT_MAX.patch
 Patch3231:      gn-check_includes_strict.patch
+Patch3232:      v8-icu-79-case-equivalence.patch
 
 # Patches to re-enable upstream force disabled features.
 # There's no sense in submitting them but they may be reused as-is by other packagers.

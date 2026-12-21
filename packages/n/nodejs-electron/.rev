@@ -1555,4 +1555,15 @@ to Staging:F with it</comment>
     <comment>Fix build with gn &gt;= 0.20261007: add gn-check_includes_strict.patch</comment>
     <requestid>1402857</requestid>
   </revision>
+  <revision rev="180" vrev="6">
+    <srcmd5>4dba99d2e47e3feff46a63c043c553d5</srcmd5>
+    <version>37.10.2</version>
+    <time>1797875628</time>
+    <user>dimstar_suse</user>
+    <comment>- Add v8-icu-79-case-equivalence.patch: Discard supplementary case
+  equivalents of BMP characters in V8's gen-regexp-special-case
+  generator and runtime non-unicode closures to fix build with
+  system ICU 79.1 / Unicode 18 (chromium#571232615).</comment>
+    <requestid>1407791</requestid>
+  </revision>
 </revisionlist>
