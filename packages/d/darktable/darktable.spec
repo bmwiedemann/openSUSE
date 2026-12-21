@@ -140,7 +140,7 @@
 %endif
 
 Name:           darktable
-Version:        5.6.2
+Version:        5.8.0
 Release:        0
 %global pkg_name darktable
 %global pkg_version %{version}
@@ -155,9 +155,6 @@ Source98:       debian.tar.xz
 Source99:       README.openSUSE
 #
 Patch0:         darktable-rawspeed-build-type-override.patch
-# Link libwayland-client explicitly (gtk.c SSD detection calls it directly;
-# --as-needed/LTO drop the transitive dep). Upstreamable.
-Patch1:         darktable-link-wayland-client.patch
 #
 ExclusiveArch:  x86_64 aarch64 ppc64le
 # build time tools
@@ -440,6 +437,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor >/dev/null 2>/dev/null || :
 %{_bindir}/darktable-chart
 %{_bindir}/darktable-cmstest
 %{_bindir}/darktable-rs-identify
+%{_bindir}/darktable-mcp
 %{_libdir}/darktable
 %{_datadir}/applications/%{desktop_filename}.desktop
 %{_datadir}/darktable

@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec 21 13:24:35 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to version 5.8.0:
+  * https://github.com/darktable-org/darktable/releases/tag/release-5.8.0
+- Package the new darktable-mcp binary
+- Drop darktable-link-wayland-client.patch: gtk.c no longer calls
+  libwayland-client directly and upstream now links it itself
+
+-------------------------------------------------------------------
 Thu Oct 22 12:00:00 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Fix Tumbleweed build: skip LLVM-based OpenCL test-compilation, since
