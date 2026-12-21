@@ -1,21 +1,21 @@
 --- a/scripts/build/rust.ts
 +++ b/scripts/build/rust.ts
-@@ -325,6 +325,19 @@
+@@ -366,6 +366,19 @@
    // Keep frame pointers — matches the C++ side's `-fno-omit-frame-pointer`
    // (flags.ts:293-301). Needed so profilers and crash backtraces can walk Rust frames.
    rustflags.push("-Cforce-frame-pointers=yes");
-+  // Emit the same DWARF version as everything else linked in. Clang and the
-+  // standard library (built from source with these same flags) are both
-+  // DWARF 5; rustc still defaults to 4, so
-+  // the binary ends up carrying .debug_ranges and .debug_rnglists at once.
++  // openSUSE: emit the same DWARF version as everything else linked in.
++  // Clang and the standard library (built from source with these same
++  // flags) are both DWARF 5; rustc still defaults to 4, so the binary
++  // ends up carrying .debug_ranges and .debug_rnglists at once.
 +  // debugedit cannot read that mixture - it aborts on
-+  // "string_find_entry: Assertion `ret != NULL' failed" - and rpm then cannot
-+  // split a debuginfo package off the executable at all.
++  // "string_find_entry: Assertion `ret != NULL' failed" - and rpm then
++  // cannot split a debuginfo package off the executable at all.
 +  rustflags.push("-Cdwarf-version=5");
-+  // ...but not the DWARF 5 accelerator table that comes with it. It is a name
-+  // index for debuggers, nothing depends on it, and debugedit does not know
-+  // the section at all: "Unknown debugging section .debug_names", then the
-+  // same assertion.
++  // ...but not the DWARF 5 accelerator table that comes with it. It is a
++  // name index for debuggers, nothing depends on it, and debugedit does
++  // not know the section at all: "Unknown debugging section
++  // .debug_names", then the same assertion.
 +  rustflags.push("-Cllvm-args=-accel-tables=Disable");
    // The one of `hardeningFlags` (flags.ts) rustc has and does not already do:
    // its stack probes are inline on this target with or without this.

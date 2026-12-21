@@ -1,0 +1,56 @@
+--- a/src/sys/lib.rs
++++ b/src/sys/lib.rs
+@@ -363,7 +363,10 @@
+                 end_index: 0,
+             }
+         }
+-        fn next(&mut self, dir: Fd) -> Result<Option<IteratorResult<'_>>> {
++        fn next_parsed(
++            &mut self,
++            dir: Fd,
++        ) -> Result<Option<(usize, usize, EntryKind, u64)>> {
+             loop {
+                 if self.index >= self.end_index {
+                     // glibc doesn't expose getdents64; go straight to the syscall.
+@@ -383,12 +386,35 @@
+                 self.index = record.next;
+                 let Some(entry) = record.entry else { continue };
+ 
+-                return Ok(Some(IteratorResult {
+-                    name: Name(entry.name),
+-                    kind: kind_from_dt(entry.d_type),
+-                    ino: entry.ino,
+-                }));
+-            }
++                // `entry.name` points into the filled record bytes; hand back
++                // its offset/length instead of the reference so no borrow of
++                // `self.buf` is live across the next refill.
++                // SAFETY: same buffer `record_at` parsed - `end_index` is the
++                // length of the last refill and `entry.name` lies within it.
++                let filled = unsafe { self.buf.filled(self.end_index) };
++                let start = entry.name as *const ZStr as *const u8;
++                let start = unsafe { start.offset_from(filled.as_ptr()) as usize };
++                let len = entry.name.len();
++                return Ok(Some((
++                    start,
++                    len,
++                    kind_from_dt(entry.d_type),
++                    entry.ino,
++                )));
++            }
++        }
++
++        fn next(&mut self, dir: Fd) -> Result<Option<IteratorResult<'_>>> {
++            let Some((start, len, kind, ino)) = self.next_parsed(dir)? else {
++                return Ok(None);
++            };
++            // SAFETY: `next_parsed` parsed this buffer and no refill happened since.
++            let filled = unsafe { self.buf.filled(self.end_index) };
++            Ok(Some(IteratorResult {
++                name: Name(ZStr::from_buf(&filled[start..], len)),
++                kind,
++                ino,
++            }))
+         }
+     }
+ 

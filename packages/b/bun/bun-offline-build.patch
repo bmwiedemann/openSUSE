@@ -1,39 +1,33 @@
-diff --git a/scripts/build/rust.ts b/scripts/build/rust.ts
 --- a/scripts/build/rust.ts
 +++ b/scripts/build/rust.ts
-@@ -281,6 +281,14 @@
+@@ -312,6 +312,12 @@
      "--profile",
      profile,
      "--locked",
-+    // Distribution builds have no network: resolve everything from the
-+    // pre-vendored crate tree (workspace crates) and rust-src (-Zbuild-std
-+    // below) instead. CARGO_NET_OFFLINE is set in the environment too; this
-+    // states the requirement at the invocation that needs it. (1.4.3 builds
-+    // std from source unconditionally - the link consumes each crate's rlib
-+    // as a ninja edge - so unlike before there is no prebuilt-std path left
-+    // to gate on the profile here.)
++    // openSUSE: distribution builds have no network: resolve everything
++    // from the pre-vendored crate tree (workspace crates) and rust-src
++    // (-Zbuild-std below) instead. CARGO_NET_OFFLINE is set in the
++    // environment too; this states the requirement at the invocation
++    // that needs it.
 +    "--offline",
    ];
    // std is compiled from source (cargoBuildStdArg) in every build: the link is bun's own and takes each crate's rlib
    // as the output of an edge (rust/units.ts linkedRlibs), so std's crates have to be units of the graph like the
-diff --git a/scripts/build/codegen.ts b/scripts/build/codegen.ts
 --- a/scripts/build/codegen.ts
 +++ b/scripts/build/codegen.ts
-@@ -159,11 +159,14 @@
+@@ -106,8 +106,14 @@
    //
    // CMake only tracked package.json as input; we add bun.lock so lockfile
    // version bumps actually reinstall.
 +  //
-+  // Distribution builds do not run the install: node_modules is supplied
-+  // already populated and there is no network to reach the registry. Ninja
-+  // treats every edge as dirty on a fresh build directory, so this edge always
-+  // fires however up to date the tree is - only stamping it keeps it offline.
-   const touch = hostWin ? "type nul >" : "touch";
++  // openSUSE: distribution builds do not run the install: node_modules
++  // is supplied already populated and there is no network to reach the
++  // registry. With stamp: true the build touches the stamp itself once
++  // the command succeeds, so a no-op is all this edge needs to stay
++  // offline.
    n.rule("bun_install", {
--    command: hostWin
--      ? `cmd /c "cd /d $dir && ${bun} install --frozen-lockfile && ${touch} $stamp"`
--      : `cd $dir && ${bun} install --frozen-lockfile && ${touch} $stamp`,
-+    command: hostWin ? `cmd /c "cd /d $dir && ${touch} $stamp"` : `cd $dir && ${touch} $stamp`,
+-    command: `${bun} install --frozen-lockfile --no-summary`,
++    command: hostWin ? `cmd /c "exit 0"` : "true",
      description: "install $dir",
-     restat: true,
-     // bun install can be memory-hungry and grabs a lockfile; serialize.
+     cwd: "$dir",
+     stamp: true,

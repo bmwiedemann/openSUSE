@@ -17,30 +17,23 @@
 
 
 # 1.4.0 is the first release written in Rust (1.3.14 was the last in Zig).
-# git_commit is the bun-v1.4.4 tag peel (38afee6c), used as GIT_SHA for
+# git_commit is the bun-v1.5.0 tag peel (9749a871a), used as GIT_SHA for
 # bun --revision; it is not part of the RPM version.
-%define git_commit 38afee6c84fcf48c0edb2466aa4b27d287a59c30
-%define git_short 38afee6c8
-# The WebKit revision Source1 was made from, for reference; it is read out of
-# the Bun tarball by bun_webkit, not set here.
-# d6375c72affe0f70222cdcb45012b10f0bf3a9d5
+%define git_commit 9749a871ac9f4fec0bc51eea60116890314e5e37
+%define git_short 9749a871a
+# WebKit revision Source1 was made from (read out of the tarball by
+# bun_webkit); since 1.5.0 upstream pins an autobuild-<commit> tag:
+# autobuild-98ba5155977261a0fdb17431816ab17b7fff031b
 # The SQLite amalgamation in Bun's tree. Used for both the bundled() Provides
 # and the %%check that asserts it against sqlite_version(), so the two cannot
 # drift apart on a version bump.
 %define bundled_sqlite 3.54.1
-%define bootstrap_version 1.3.14
+%define bootstrap_version 1.4.5
 %define dl_boot https://github.com/oven-sh/bun/releases/download/bun-v%{bootstrap_version}
-# Building Bun requires an existing Bun. The build driver runs on Node, but 24
-# of the code-generation steps do not: they use Bun.build and Bun.Transpiler,
-# for which Node.js has no equivalent, and Bun's own bundler is what emits the
-# JavaScript builtins with JavaScriptCore private-name intrinsics. Upstream
-# tracks removing that dependency (scripts/build/CLAUDE.md) but it is not
-# removable today.
-#
-# So, as for ghc, rust and sbcl, the first build has to start from an upstream
-# binary. Turn this switch off once the package is in the distribution: it then
-# builds with the Bun that is already there, and no foreign binary is involved.
-%bcond_without bootstrap
+# Building Bun requires an existing Bun for its code-generation steps. The
+# distribution's Bun is used by default; --with bootstrap builds with the
+# upstream binary (Source100/101) where there is none.
+%bcond_with bootstrap
 # Bun pins a Rust nightly, but every unstable feature it uses is present in the
 # Rust that Factory ships; only the nightly gate is missing. Rather than
 # packaging a dated nightly snapshot, build with the distribution compiler and
@@ -51,21 +44,15 @@
 # slower but keeps the package free of foreign binaries.
 %bcond_without webkit_source
 Name:           bun
-Version:        1.4.5
+Version:        1.5.0
 Release:        0
 Summary:        Fast all-in-one JavaScript runtime and toolkit
-# Bun itself is MIT, but it is one statically linked executable and everything
-# in the Provides: bundled() list below ends up inside it, so the tag covers the
-# whole binary. The notable ones are JavaScriptCore and tinycc (LGPL-2.1) and
-# the Servo CSS crates (MPL-2.0); blessing comes from the SQLite amalgamation,
-# Unicode-3.0 from unicode-ident, BSD-3-Clause from lol-html and lsquic.
-# picohttpparser (MIT OR Artistic-1.0-Perl) is taken under its permissive half.
-# See LICENSE.md, which upstream keeps current, and re-check this on every
-# version bump. IJG is carried by the bundled libjpeg-turbo source.
+# One static binary: the tag covers everything in the bundled() Provides below
+# (JavaScriptCore/tinycc LGPL, Servo MPL-2.0, SQLite blessing, ISC lint/fmt ports).
 #
 # LGPL-2.1 section 6 is satisfied by shipping the engine's source: WebKit is
 # Source1 and is part of the src.rpm.
-License:        Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND IJG AND LGPL-2.1-or-later AND MIT AND MPL-2.0 AND Unicode-3.0 AND Zlib AND blessing
+License:        Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND IJG AND ISC AND LGPL-2.1-or-later AND MIT AND MPL-2.0 AND Unicode-3.0 AND Zlib AND blessing
 URL:            https://bun.sh/
 Source0:        https://github.com/oven-sh/bun/archive/refs/tags/bun-v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # JavaScriptCore source. Upstream's fork, at the revision Bun is developed
@@ -98,47 +85,51 @@ Source101:      %{dl_boot}/bun-linux-aarch64.zip
 NoSource:       100
 NoSource:       101
 # Legal-Review-Notice: Source100 and Source101 are prebuilt Bun binaries from
-# upstream's own release, used at build time only to run Bun's code generators
-# - Bun cannot be built without an existing Bun. They are not installed, not
-# shipped, and not linked into the result. NoSource: keeps them out of the
-# src.rpm but they remain published with the package sources. Same arrangement
-# as rust, sbcl, fpc, ghc and deno. Removed once the package can build with the
-# Bun already in the distribution (%%bcond bootstrap).
-#
-# NoSource: otherwise makes post-build-checks delete the debuginfo and
-# debugsource packages (post-build-checks/checks/50-check-debuginfo).
+# upstream's release; never installed, shipped or linked into the result.
+# - Used only with --with bootstrap when no distribution Bun exists; the
+#   default build uses the distribution's Bun.
+# - NoSource keeps them out of the src.rpm, published with the package
+#   sources; same arrangement as rust, sbcl, fpc, ghc and deno.
+# - Otherwise post-build-checks would delete the debuginfo and debugsource
+#   packages (post-build-checks/checks/50-check-debuginfo).
 #KEEP NOSOURCE DEBUGINFO
-# Bun's build installs the pinned Rust nightly with rustup and downloads its
-# dependencies. Neither is possible in a build environment, and both are
-# avoidable: serve the downloads from the prefetch cache and use the Rust that
-# Factory ships.
+
+# PATCH-FIX-OPENSUSE bun-offline-build.patch mpluskal@suse.com -- offline builds: cargo --offline from the vendored tree and a no-op bun_install edge (node_modules is supplied populated, no network in the build)
 Patch0:         bun-offline-build.patch
-# Two allow() attributes name a lint that is newer than the released compiler,
-# and the workspace denies warnings, so the unknown lint is fatal. Allowing
-# unknown_lints alongside it is correct on both compilers.
+# PATCH-FIX-OPENSUSE bun-unknown-lint.patch mpluskal@suse.com -- allow unknown_lints beside suspicious_runtime_symbol_definitions, which the shipped compiler does not know yet; the workspace denies warnings
 Patch1:         bun-unknown-lint.patch
-# Emit debug information debugedit can read, so rpm can build a debuginfo
-# package: DWARF 5 from rustc, as clang and the standard library already emit,
-# and without the DWARF 5 accelerator table, which debugedit does not know.
+# PATCH-FIX-OPENSUSE bun-uniform-dwarf.patch mpluskal@suse.com -- DWARF 5 without accelerator tables from rustc, so debugedit can split the debuginfo package
 Patch2:         bun-uniform-dwarf.patch
-# Do not let WebKit put types in their own units. The linker keeps one copy of
-# each and drops the rest, leaving .debug_str_offsets entries no unit refers to
-# any more, and debugedit asserts on the first of those.
+# PATCH-FIX-OPENSUSE bun-webkit-no-type-units.patch mpluskal@suse.com -- -fno-debug-types-section: type units leave orphan .debug_str_offsets entries that debugedit asserts on
 Patch3:         bun-webkit-no-type-units.patch
-# Link zstd, brotli, libdeflate, libspng and libwebp from the distribution
-# instead of the vendored copies. These are the bundled C
-# libraries whose pin is an unmodified upstream release rather than a fork and
-# that Bun reaches through their installed public headers, so each can be
-# tracked like any other shared library. See the patch header for the details
-# that are specific to each of them.
-Patch4:         bun-system-libs.patch
-# Rust 1.99 has TypeId reflection methods, but not the type_info::of
-# convenience function used by upstream. Call the compiler intrinsic directly.
-Patch5:         bun-rust-type-info.patch
-# std::sync::Once has no Default implementation in the shipped Rust compiler.
-Patch6:         bun-rust-once-default.patch
-# PATCH-FIX-OPENSUSE bun-rust-allocator-ext.patch neyfua@proton.me -- use allocator_ext for Rust 1.100's remaining allocator APIs
-Patch7:         bun-rust-allocator-ext.patch
+# PATCH-FIX-OPENSUSE bun-rust-type-info.patch mpluskal@suse.com -- call the type_id compiler intrinsic directly; shipped compilers lack a working type_info::of for the reflected types
+Patch4:         bun-rust-type-info.patch
+# PATCH-FIX-OPENSUSE bun-rust-optimize-attribute.patch mpluskal@suse.com -- declare optimize_attribute in the 14 crates using #[optimize(size)]; upstream's nightly accepts it bare, the shipped compiler does not
+Patch5:         bun-rust-optimize-attribute.patch
+# PATCH-FIX-OPENSUSE bun-rust-allocator-nightly.patch mpluskal@suse.com -- name std::alloc::AllocatorNightly for AstAlloc; the trait is there on the shipped compiler (core::alloc lacks it) and drain/splice/extract_if are bound on it (upstream nightly has it under core::alloc)
+Patch6:         bun-rust-allocator-nightly.patch
+# PATCH-FIX-OPENSUSE bun-rust-polonius-which.patch mpluskal@suse.com -- return the probe length from which()'s check helper instead of a reference borrowed across loop iterations; the shipped borrow checker (pre-Polonius) rejects that shape, upstream's nightly defaults to Polonius
+Patch7:         bun-rust-polonius-which.patch
+# PATCH-FIX-OPENSUSE bun-rust-polonius-entry.patch mpluskal@suse.com -- find the occupied slot index under a shared borrow and borrow it once after the probe loop; returning it from inside the loop needs Polonius
+Patch8:         bun-rust-polonius-entry.patch
+# PATCH-FIX-OPENSUSE bun-rust-polonius-diriter.patch mpluskal@suse.com -- next_parsed returns the dirent name offset/length instead of a reference into the refill buffer; next() reborrows it after the refill loop
+Patch9:         bun-rust-polonius-diriter.patch
+# PATCH-FIX-OPENSUSE bun-rust-lsquic-fnitem.patch mpluskal@suse.com -- pass a closure to map_or; an extern "C" fn item does not implement FnOnce on the shipped compiler
+Patch10:        bun-rust-lsquic-fnitem.patch
+# PATCH-FIX-OPENSUSE bun-rust-polonius-scope.patch mpluskal@suse.com -- grow Members Empty->Small->Inline->Table in a pre-pass loop that returns no borrow, then dispatch once; returning a slot reference from the grow loop needs Polonius
+Patch11:        bun-rust-polonius-scope.patch
+# PATCH-FIX-OPENSUSE bun-rust-arc-is-unique.patch mpluskal@suse.com -- declare arc_is_unique in bun_icu; Arc::is_unique is accepted bare on upstream's nightly but is unstable on the shipped compiler
+Patch12:        bun-rust-arc-is-unique.patch
+# PATCH-FIX-OPENSUSE bun-rust-uws-fnitem.patch mpluskal@suse.com -- pass closures to with_open_ssl; an extern "C" fn item does not implement FnOnce on the shipped compiler
+Patch13:        bun-rust-uws-fnitem.patch
+# PATCH-FIX-OPENSUSE bun-rust-test-runner-fnitem.patch mpluskal@suse.com -- pass closures to is_some_and/unwrap_or_else in the test runner; an extern "C" fn item does not implement FnOnce on the shipped compiler
+Patch14:        bun-rust-test-runner-fnitem.patch
+# PATCH-FIX-OPENSUSE bun-rust-crash-abort.patch mpluskal@suse.com -- call core::intrinsics::abort; abort_immediate does not exist on the shipped compiler
+Patch15:        bun-rust-crash-abort.patch
+# PATCH-FIX-OPENSUSE bun-rust-react-alloc-ext.patch mpluskal@suse.com -- declare allocator_ext; this crate uses allocator-extended slice iterators, which upstream's nightly accepts bare
+Patch16:        bun-rust-react-alloc-ext.patch
+# PATCH-FIX-OPENSUSE bun-rust-polonius-get-or-insert.patch mpluskal@suse.com -- probe before inserting at the three get-or-insert sites; returning the borrowed entry across the insert needs Polonius
+Patch17:        bun-rust-polonius-get-or-insert.patch
 BuildRequires:  cargo
 # LLVM 23.1.x: upstream pins 23.1.1 (scripts/build/ci-images/spec.ts) and
 # scripts/build/tools.ts accepts the same major.minor, so the distribution's
@@ -153,7 +144,7 @@ BuildRequires:  git-core
 BuildRequires:  lld23
 BuildRequires:  llvm23
 BuildRequires:  ninja
-# The build driver runs on Node, and 1.4.4 refuses anything below 25
+# The build driver runs on Node, and the build refuses anything below 25
 # (scripts/build/configure.ts): the codegen scripts gate on import.meta.main,
 # and upstream set the floor at the release after the one that added it rather
 # than at 24.2. 26 is what upstream CI installs and what bun's own node headers
@@ -164,51 +155,26 @@ BuildRequires:  nodejs26
 BuildRequires:  perl
 BuildRequires:  pkgconfig
 BuildRequires:  python3
-# Not an upstream floor, but 1.4.5 needs Rust 1.100: LLVM 23 for clang23,
-# and allocator_ext after allocator_api's partial stabilization (Patch7).
+# Not an upstream floor, but 1.5.0 needs Rust 1.100: LLVM 23 for clang23,
+# and the allocator_ext / type_info reflection APIs the workspace uses.
 BuildRequires:  rust >= 1.100
-# 1.4.4 builds the standard library from source in every profile
+# The build compiles the standard library from source in every profile
 # (scripts/build/rust.ts), which needs the rust-src component.
 BuildRequires:  rust-src
 BuildRequires:  unzip
 BuildRequires:  zstd
-# Unbundled by Patch4. brotlicommon has no header of its own but is a separate
-# pkg-config module, and the link line names it. libwebp's sharpyuv needs no
-# entry of its own: it is a transitive dependency of libwebp.so.
-BuildRequires:  pkgconfig(libbrotlicommon)
-BuildRequires:  pkgconfig(libbrotlidec)
-BuildRequires:  pkgconfig(libbrotlienc)
-BuildRequires:  pkgconfig(libdeflate)
-BuildRequires:  pkgconfig(libwebp)
-BuildRequires:  pkgconfig(libwebpdemux)
-BuildRequires:  pkgconfig(libwebpmux)
-BuildRequires:  pkgconfig(libzstd)
-BuildRequires:  pkgconfig(spng)
 # Bun.secrets dlopens libsecret at run time, so no ELF dependency is generated
 # for it. Without it that API fails with "libsecret not available"; everything
 # else works, hence Recommends rather than Requires.
 Recommends:     libsecret-1-0
-# Bun is a single statically linked executable and everything still listed here
-# ends up inside it. Each is pinned to an exact commit, several are upstream
-# forks (boringssl, tinycc, mimalloc, lol-html) and the JavaScript engine is a
-# fork of WebKit, so none of them can be unbundled the way the five in Patch4
-# were. Unversioned because upstream pins commits rather than releases.
-# Regenerate from bun-prefetch.manifest, LICENSE.md and the crates.io
-# dependencies in Cargo.toml on a version bump - the manifest and LICENSE.md
-# do not list the Rust crates.
+# Everything listed ends up in the static binary; the libraries upstream replaced
+# with Rust ports in 1.5.0 are derived code now and are no longer listed here.
 Provides:       bundled(bcrypt) = 0.19.0
 Provides:       bundled(boringssl)
-Provides:       bundled(c-ares)
-Provides:       bundled(hdr_histogram)
 Provides:       bundled(highway)
-Provides:       bundled(libarchive)
-Provides:       bundled(libjpeg-turbo)
 Provides:       bundled(lol-html)
-Provides:       bundled(ls-hpack)
 Provides:       bundled(ls-qpack)
 Provides:       bundled(lsquic)
-Provides:       bundled(mimalloc)
-Provides:       bundled(picohttpparser)
 Provides:       bundled(rust-argon2)
 # bun:sqlite and node:sqlite are built against the SQLite amalgamation in
 # Bun's own tree. Unbundling is not possible even in principle: the alternative
@@ -220,13 +186,8 @@ Provides:       bundled(tinycc)
 Provides:       bundled(usockets)
 Provides:       bundled(uwebsockets)
 Provides:       bundled(webkit)
-Provides:       bundled(zlib-ng)
-# Upstream supports linux-x64 and linux-arm64 only, and Bun can only be built
-# where an upstream bootstrap binary is published for the same architecture.
+# Upstream supports linux-x64 and linux-arm64 only.
 ExclusiveArch:  x86_64 aarch64
-%ifarch x86_64
-BuildRequires:  nasm
-%endif
 %if %{with webkit_source}
 # JavaScriptCore's own build system.
 BuildRequires:  ruby
@@ -234,7 +195,7 @@ BuildRequires:  pkgconfig(icu-i18n)
 BuildRequires:  pkgconfig(icu-uc)
 %endif
 %if %{without bootstrap}
-BuildRequires:  bun
+BuildRequires:  bun >= 1.4.0
 %endif
 
 %description
@@ -302,7 +263,7 @@ EOF
 %if %{without rust_nightly}
 # Bun pins a Rust nightly. Use the distribution compiler instead and open the
 # unstable-feature gate, as rustc's own bootstrap does. Keep a placeholder:
-# 1.4.4 tracks the file as a ninja input, so deleting it breaks the build.
+# the build tracks the file as a ninja input, so deleting it breaks the build.
 echo '# distro build uses system rust' > rust-toolchain.toml
 %endif
 
@@ -331,12 +292,6 @@ export CXX=clang++-23
 export AR=llvm-ar-23
 export RANLIB=llvm-ranlib-23
 export GIT_SHA="%{git_commit}"
-# process.versions.zstd and .libdeflate are generated from the vendored commit
-# hashes, which say nothing once the distribution libraries are linked instead
-# (Patch4). Report what is actually linked. The other four have no such macro,
-# so they need no counterpart.
-export BUN_SYSTEM_VERSION_ZSTD="$(pkg-config --modversion libzstd)"
-export BUN_SYSTEM_VERSION_LIBDEFLATE="$(pkg-config --modversion libdeflate)"
 export CARGO_HOME="$PWD/.cargo-home"
 export CARGO_NET_OFFLINE=true
 %if %{without rust_nightly}
@@ -350,7 +305,7 @@ export PATH="$PWD/bootstrap:$PATH"
 %endif
 
 # The build driver itself runs on Node - upstream's own CI invokes it this way
-# (.buildkite/ci.mjs) - so the bootstrap Bun above is reached only by the code
+# (.buildkite/ci.mjs) - so the Bun above is reached only by the code
 # generators that genuinely need it.
 #
 # --canary=off  otherwise the version is reported as a canary build.
@@ -414,25 +369,16 @@ int tcc_smoke(int x) { return x * 2 + 2; }
 EOF
 %{buildroot}%{_bindir}/bun -e 'import{cc}from"bun:ffi";const{symbols:{tcc_smoke:g}}=cc({source:"./_tcc_check.c",symbols:{tcc_smoke:{args:["int"],returns:"int"}}});const r=g(20);if(r!==42)throw new Error("bundled(tinycc) returned "+r)'
 
-# Patch4 must have taken effect: every unbundled library has to be an ELF
-# dependency now. A silently reverted patch would otherwise still build and
-# still pass every test above.
-ldd %{buildroot}%{_bindir}/bun
-for lib in libzstd libbrotlienc libbrotlidec libbrotlicommon libdeflate \
-           libspng libwebp libwebpmux libwebpdemux; do
-    ldd %{buildroot}%{_bindir}/bun | grep -qE "\<$lib\.so" || \
-        { echo "$lib is not linked - Patch4 did not take effect"; exit 1; }
-done
-# ... and each one works through the binary, not just at link time.
+# The compression and image codecs are Rust ports in Bun's own tree since
+# 1.5.0; exercise them through the binary so a broken port fails here.
 %{buildroot}%{_bindir}/bun -e 'const c=Bun.zstdCompressSync(Buffer.from("z".repeat(4096)));if(Bun.zstdDecompressSync(c).length!==4096)throw new Error("zstd round trip failed")'
 %{buildroot}%{_bindir}/bun -e 'const z=require("node:zlib");const c=z.brotliCompressSync(Buffer.from("b".repeat(4096)));if(z.brotliDecompressSync(c).length!==4096)throw new Error("brotli round trip failed")'
-# Bun.gzipSync/deflateSync are libdeflate, not zlib-ng.
+# Bun.gzipSync/deflateSync go through the derived deflate port.
 %{buildroot}%{_bindir}/bun -e 'const b=Buffer.from("d".repeat(4096));for(const[c,d]of[[Bun.gzipSync,Bun.gunzipSync],[Bun.deflateSync,Bun.inflateSync]])if(d(c(b)).length!==4096)throw new Error("libdeflate round trip failed")'
 # The three image codecs, chained so that one seed exercises all of them:
-# libspng decodes, libjpeg-turbo re-encodes and decodes, libwebp likewise, and
-# libspng encodes at the end. A struct-layout or ABI-constant mismatch between
-# Bun's hand-written Rust externs and the distribution headers shows up here as
-# a wrong size or a decode failure rather than at link time.
+# the derived PNG/JPEG/WebP codecs encode and decode in turn. A layout or
+# constant mismatch in a port shows up here as a wrong size or a decode
+# failure rather than at link time.
 cat > _img_check.mjs <<'EOF'
 const seed = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAXklEQVR42hXKMQHAMAgAsEqp" +
@@ -449,8 +395,6 @@ for (const fmt of ["jpeg", "webp", "png"]) {
 }
 EOF
 %{buildroot}%{_bindir}/bun run _img_check.mjs
-# process.versions reports the linked libraries, not the vendored commits.
-%{buildroot}%{_bindir}/bun -e 'for(const[k,w]of[["zstd","'"$(pkg-config --modversion libzstd)"'"],["libdeflate","'"$(pkg-config --modversion libdeflate)"'"]]){const v=process.versions[k];if(v!==w)throw new Error("process.versions."+k+" is "+v+", linked is "+w)}'
 
 %files
 %license LICENSE.md

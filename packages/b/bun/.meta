@@ -2,4 +2,5 @@
   <title>Fast all-in-one JavaScript runtime and toolkit</title>
   <description>Bun is an all-in-one JavaScript runtime and toolkit with a bundler, test
 runner, and Node.js-compatible package manager.</description>
+  <devel project="devel:tools:building" package="bun"/>
 </package>

@@ -158,4 +158,12 @@ unbundled libraries, and the image codec chain).</comment>
     <comment>.</comment>
     <requestid>1400494</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>3588e771a667460a38d71e3f25b3a9db</srcmd5>
+    <version>1.5.0</version>
+    <time>1797875418</time>
+    <user>dimstar_suse</user>
+    <comment>Update bun to 1.5.0: Rust ports replace 16 C/C++ libs, CVE-2026-143937 fix, shipped-rustc compat patches.</comment>
+    <requestid>1407627</requestid>
+  </revision>
 </revisionlist>

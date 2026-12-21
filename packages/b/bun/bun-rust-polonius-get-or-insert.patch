@@ -1,0 +1,39 @@
+--- a/src/aot/compile/runtime_reach.rs
++++ b/src/aot/compile/runtime_reach.rs
+@@ -1343,8 +1343,8 @@
+     }
+ 
+     fn units_of(&mut self, file: FileId) -> &mut FileUnits {
+-        if let Some(units) = &mut self.files[file.idx()] {
+-            return units;
++        if self.files[file.idx()].is_some() {
++            return self.files[file.idx()].as_mut().unwrap();
+         }
+         let units = self.scan(file);
+         self.files[file.idx()].insert(Box::new(units))
+--- a/src/install/PackageManager/WorkspacePackageJSONCache.rs
++++ b/src/install/PackageManager/WorkspacePackageJSONCache.rs
+@@ -176,7 +176,8 @@
+         #[cfg(windows)]
+         let path: &[u8] = &bun_paths::Path::join(&[abs_package_json_path]).into_portable();
+ 
+-        if let Some(entry) = self.map.get_mut(path) {
++        if self.map.get(path).is_some() {
++            let entry = self.map.get_mut(path).unwrap();
+             if opts.guess_indentation && !entry.indentation_guessed {
+                 entry.indentation = json::guess_indentation(&entry.source.contents);
+                 entry.indentation_guessed = true;
+--- a/src/sourcemap_jsc/CodeCoverage.rs
++++ b/src/sourcemap_jsc/CodeCoverage.rs
+@@ -1335,9 +1335,8 @@
+     let source_hash = bun_wyhash::hash(source_contents.slice());
+ 
+     // Another text replaces the entry: the line table and the saved source map describe one text.
+-    if let Some(existing) = map.get_mut(&hash)
+-        && existing.source_hash == source_hash
+-    {
++    if map.get(&hash).is_some_and(|e| e.source_hash == source_hash) {
++        let existing = map.get_mut(&hash).unwrap();
+         existing.source_ids.extend(source_id);
+         return existing;
+     }

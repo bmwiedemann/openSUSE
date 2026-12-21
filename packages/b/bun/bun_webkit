@@ -74,7 +74,7 @@ echo "reading the pinned WebKit revision from $source_archive"
 tar -xf "$source_archive" -C "$workdir" --wildcards '*/scripts/build/deps/webkit.ts'
 webkit_ts=$(find "$workdir" -name webkit.ts -path '*/scripts/build/deps/*' | head -1)
 [ -n "$webkit_ts" ] || { echo "$0: scripts/build/deps/webkit.ts not found" >&2; exit 1; }
-commit=$(grep -oE 'WEBKIT_VERSION[[:space:]]*=[[:space:]]*"[0-9a-f]{40}"' "$webkit_ts" |
+commit=$(grep -oE 'WEBKIT_VERSION[[:space:]]*=[[:space:]]*"(autobuild-)?[0-9a-f]{40}"' "$webkit_ts" |
          grep -oE '[0-9a-f]{40}')
 [ -n "$commit" ] || { echo "$0: could not read WEBKIT_VERSION" >&2; exit 1; }
 echo "  $commit"

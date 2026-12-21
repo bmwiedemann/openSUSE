@@ -1,0 +1,11 @@
+--- a/src/icu/lib.rs
++++ b/src/icu/lib.rs
+@@ -9,7 +9,7 @@
+     clippy::unreachable
+ )]
+ #![warn(unused_must_use)]
+-#![feature(allocator_ext, fn_align)]
++#![feature(allocator_ext, arc_is_unique, fn_align)]
+ 
+ mod capi;
+ mod common;

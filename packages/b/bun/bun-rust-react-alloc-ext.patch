@@ -1,0 +1,10 @@
+--- a/src/react_compiler/lib.rs
++++ b/src/react_compiler/lib.rs
+@@ -4,6 +4,7 @@
+ //! AST-boundary code (`react_compiler_lowering`, `codegen_reactive_function`,
+ //! `react_compiler::entrypoint`) to read and write `bun_ast` directly, and
+ //! depends on the vendored HIR-level crates unmodified.
++#![feature(allocator_ext)]
+ 
+ pub mod collections;
+ pub mod diagnostics;

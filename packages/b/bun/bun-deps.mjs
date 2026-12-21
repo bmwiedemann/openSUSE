@@ -56,6 +56,14 @@ const cfg = {
 
 let failed = 0;
 for (const dep of allDeps) {
+  // WebKit in local mode is supplied as a separate source tarball (Source1),
+  // never fetched into the prefetch cache. Since 1.5.0 its source() reports
+  // a github-archive at the autobuild-<commit> tag in local mode, which
+  // GitHub will not serve as an archive - report it local, as before.
+  if (dep.name === "WebKit" && webkitMode !== "prebuilt") {
+    process.stdout.write(`local\t${dep.name}\t-\n`);
+    continue;
+  }
   let src;
   try {
     src = dep.source(cfg);

@@ -1,15 +1,15 @@
 --- a/src/collections/multi_array_list.rs
 +++ b/src/collections/multi_array_list.rs
-@@ -47,7 +47,7 @@
- 
+@@ -42,7 +42,7 @@
  use core::alloc::Layout;
+ use core::cmp::Ordering;
  use core::marker::PhantomData;
 -use core::mem::type_info;
 +use core::intrinsics::type_id;
  use core::mem::{ManuallyDrop, MaybeUninit};
  use core::ptr::{self, NonNull};
  use std::alloc::{Allocator, Global};
-@@ -253,7 +253,7 @@
+@@ -211,7 +211,7 @@
  
  // The reflection methods on `TypeId` are compile-time-only functions: they can
  // be called from a `const` item or an inline `const { }` block, not from a
@@ -18,16 +18,22 @@
  // bound — reflected field ids are not `'static`-restricted, and column callers
  // routinely use lifetime-carrying field types (`&'a [u8]`, `Ref<'a>`).
  
-@@ -318,7 +318,7 @@
-     /// fields cannot sum past `size_of::<T>()`). A single-variant enum with an
-     /// explicit `#[repr(int)]` still passes; its tag would never be written.
+@@ -269,11 +269,12 @@
+     /// Number of fields in `T`; const-panics unless `T` is a struct. A tuple
+     /// crashes rustc in `Type::of` instead (rust-lang/rust#165150).
      const COUNT: usize = {
--        let id = type_info::of::<T>();
 +        let id = type_id::<T>();
          assert!(
-             id.variants() == 1,
+-            matches!(type_info::Type::of::<T>().kind, type_info::TypeKind::Struct),
++            id.variants() == 1,
              "MultiArrayList<T>: T must be a struct with named fields",
-@@ -352,7 +352,7 @@
+         );
+-        type_info::of::<T>().fields(0)
++        id.fields(0)
+     };
+     const ALIGN: usize = core::mem::align_of::<T>();
+ 
+@@ -284,7 +285,7 @@
  
      /// `[FieldMeta; COUNT]` in declaration order.
      const META: [FieldMeta; MAX_FIELDS] = {
@@ -36,7 +42,7 @@
          let n = Self::COUNT;
          assert!(
              n <= MAX_FIELDS,
-@@ -443,7 +443,7 @@
+@@ -373,7 +374,7 @@
      #[cfg(test)]
      const fn index_of<const NAME: &'static str>() -> usize {
          const {
@@ -45,8 +51,8 @@
              let mut i = 0;
              while i < Self::COUNT {
                  if const_str_eq(id.field(0, i).name(), NAME) {
-@@ -466,12 +466,12 @@
-     /// rejected.
+@@ -389,13 +390,13 @@
+     /// Const-panics unless field `NAME` exists and has type `F`.
      const fn check<const NAME: &'static str, F>() -> usize {
          const {
 -            let id = type_info::of::<T>();
@@ -55,11 +61,12 @@
              while i < Self::COUNT {
                  let f = id.field(0, i);
                  if const_str_eq(f.name(), NAME) {
--                    if !(f.type_id() == type_info::of::<F>()) {
-+                    if !(f.type_id() == type_id::<F>()) {
-                         assert!(
-                             Self::META[i].size == core::mem::size_of::<F>(),
-                             "MultiArrayList: column type does not match field type",
+                     assert!(
+-                        f.type_id() == type_info::of::<F>(),
++                        f.type_id() == type_id::<F>(),
+                         "MultiArrayList: column type does not match field type",
+                     );
+                     break;
 --- a/src/collections/lib.rs
 +++ b/src/collections/lib.rs
 @@ -2,13 +2,14 @@
@@ -71,7 +78,7 @@
      unsized_const_params,
      const_cmp,
      const_trait_impl,
-     allocator_api
+     core_io_borrowed_buf
  )]
 -#![allow(incomplete_features)]
 +#![allow(incomplete_features, internal_features)]

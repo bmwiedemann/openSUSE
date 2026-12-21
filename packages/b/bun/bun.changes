@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sat Dec 19 06:27:55 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.5.0:
+  * `bun compile` AOT; `bun lint`; `bun check`; `bun test` Vitest
+  * CVE-2026-143937: TLS resumption skipped pskCallback, so
+    one server's clients could resume into another (boo#1295633)
+  * Breaking: Bun.serve()/bun build default to production,
+    async assertions need await, vi.mock hoisting
+- Rebase bun-offline-build, bun-unknown-lint, bun-uniform-dwarf,
+  bun-webkit-no-type-units and bun-rust-type-info; drop
+  bun-system-libs.patch, bun-rust-allocator-ext.patch,
+  bun-rust-once-default.patch (rust ports); add
+  bun-rust-optimize-attribute.patch (optimize_attribute),
+  bun-rust-allocator-nightly.patch (AllocatorNightly),
+  bun-rust-polonius-which.patch, bun-rust-polonius-entry.patch,
+  bun-rust-polonius-diriter.patch, bun-rust-polonius-scope.patch,
+  bun-rust-polonius-get-or-insert.patch (pre-Polonius borrows),
+  bun-rust-lsquic-fnitem.patch, bun-rust-arc-is-unique.patch,
+  bun-rust-uws-fnitem.patch, bun-rust-test-runner-fnitem.patch,
+  bun-rust-crash-abort.patch, bun-rust-react-alloc-ext.patch;
+  regenerated, drop Provides/nasm, ISC license, distro default
+  (zips 1.4.5; WebKit >= 1.4)
+
+-------------------------------------------------------------------
 Wed Nov 25 03:54:41 UTC 2026 - Khang Lê <neyfua@proton.me>
 
 - Build with Rust 1.100: refresh bun-vendor-1.4.5.tar.zst for

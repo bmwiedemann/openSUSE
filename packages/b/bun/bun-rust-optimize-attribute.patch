@@ -1,0 +1,133 @@
+--- a/src/aot/lib.rs
++++ b/src/aot/lib.rs
+@@ -1,6 +1,7 @@
+ #![cfg_attr(test, feature(linkage))]
+ #![feature(maybe_uninit_as_bytes)]
+ 
++#![feature(optimize_attribute)]
+ #[cfg(test)]
+ pub mod builtins;
+ pub mod compile;
+--- a/src/archive/lib.rs
++++ b/src/archive/lib.rs
+@@ -1,6 +1,7 @@
+ //! Moves archives to and from the disk. The formats themselves are `bun_tar`'s and `bun_zip`'s.
+ #![forbid(unsafe_code)]
+ #![warn(unused_must_use)]
++#![feature(optimize_attribute)]
+ // `#[optimize(size)]` is for what is large, and not where the time goes.
+ 
+ use bun_alloc::AllocError;
+--- a/src/ast/lib.rs
++++ b/src/ast/lib.rs
+@@ -1,3 +1,4 @@
++#![feature(optimize_attribute)]
+ // `#[thread_local]` for the per-node-allocation hot-path TLS
+ // (`NODE_ARENA`, `DATA_STORE_OVERRIDE`, `Expr/Stmt::data::Store::INSTANCE`): bare
+ // `__thread` slot, vs the `thread_local!`
+--- a/src/bundler/lib.rs
++++ b/src/bundler/lib.rs
+@@ -5,6 +5,7 @@
+ #![allow(non_snake_case, non_upper_case_globals)]
+ #![warn(unused_must_use)]
+ 
++#![feature(optimize_attribute)]
+ #[cfg(test)]
+ use bun_aot_compiler as _;
+ #[cfg(test)]
+--- a/src/css/lib.rs
++++ b/src/css/lib.rs
+@@ -1,5 +1,6 @@
+ #![forbid(unsafe_code)]
+ #![warn(unused_must_use)]
++#![feature(optimize_attribute)]
+ // Allow `use bun_css as css;` from inside the crate — the ported submodules
+ // were translated against the crate's public surface and refer to it by name.
+ extern crate self as bun_css;
+--- a/src/format/lib.rs
++++ b/src/format/lib.rs
+@@ -9,6 +9,7 @@
+ //! license, which is the specification wherever they differ from it.
+ 
+ #![forbid(unsafe_code)]
++#![feature(optimize_attribute)]
+ // `#[optimize(size)]` is for code that only `--debug-check` runs: it roughly halves its size, and its speed doesn't matter.
+ 
+ pub mod css;
+--- a/src/js_parser/lib.rs
++++ b/src/js_parser/lib.rs
+@@ -8,6 +8,7 @@
+ #![forbid(unsafe_code)]
+ #![feature(adt_const_params)]
+ 
++#![feature(optimize_attribute)]
+ pub mod error;
+ pub mod function_identities;
+ pub use error::Error;
+--- a/src/lint/lib.rs
++++ b/src/lint/lib.rs
+@@ -15,6 +15,7 @@
+ 
+ #![forbid(unsafe_code)]
+ #![deny(clippy::iter_over_hash_type)]
++#![feature(optimize_attribute)]
+ // `#[optimize(size)]` is for code that only builds error text. Nothing that runs for a file without errors has it.
+ 
+ pub mod ast;
+--- a/src/lint/driver/lib.rs
++++ b/src/lint/driver/lib.rs
+@@ -8,6 +8,7 @@
+ 
+ #![forbid(unsafe_code)]
+ #![deny(clippy::iter_over_hash_type)]
++#![feature(optimize_attribute)]
+ // `#[optimize(size)]` is for code that a flag like `--doctor`, `--rules` or `--init` runs once. Nothing that runs per
+ // file has it.
+ 
+--- a/src/resolver/lib.rs
++++ b/src/resolver/lib.rs
+@@ -4,6 +4,7 @@
+ #![feature(adt_const_params)]
+ #![feature(core_io_borrowed_buf)]
+ #![cfg_attr(debug_assertions, feature(breakpoint))]
++#![feature(optimize_attribute)]
+ // ──────────────────────────────────────────────────────────────────────────
+ // Resolver body. Higher-tier deps are reached via lower-tier crates:
+ // bun_install -> bun_install_types::AutoInstaller trait; bun_standalone_graph ->
+--- a/src/runtime/lib.rs
++++ b/src/runtime/lib.rs
+@@ -1,4 +1,5 @@
+ #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
++#![feature(optimize_attribute)]
+ // FFI signatures with non-repr(C) types are silent ABI corruption — promote to
+ // hard errors. Opaque-pointer round-trips (C++ stores `void*`, never derefs)
+ // are individually `#[allow]`ed at the extern block with a justification.
+--- a/src/sema/driver/lib.rs
++++ b/src/sema/driver/lib.rs
+@@ -3,6 +3,7 @@
+ //! `bun check`, `bun build --check` and `bun run --check` all use this, with different roots and different output
+ //! formatting.
+ 
++#![feature(optimize_attribute)]
+ mod compile;
+ pub mod declaration_imports;
+ pub mod format;
+--- a/src/sort/lib.rs
++++ b/src/sort/lib.rs
+@@ -6,6 +6,7 @@
+ //! - [`SharedSort`] is for everything else. It makes a call for every comparison.
+ //!
+ //! test/internal/source-lints/shared-sorts.test.ts refuses the standard library's.
++#![feature(optimize_attribute)]
+ mod by_number;
+ mod by_text;
+ pub mod index_sort;
+--- a/src/zip/lib.rs
++++ b/src/zip/lib.rs
+@@ -1,5 +1,6 @@
+ //! The ZIP format without I/O. Section numbers are those of PKWARE's APPNOTE.TXT 6.3.10.
+ #![forbid(unsafe_code)]
++#![feature(optimize_attribute)]
+ // Archives come from anywhere and a panic aborts the process.
+ #![deny(
+     clippy::indexing_slicing,

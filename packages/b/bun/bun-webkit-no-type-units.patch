@@ -1,23 +1,18 @@
 --- a/scripts/build/deps/webkit.ts
 +++ b/scripts/build/deps/webkit.ts
-@@ -260,6 +260,20 @@
-     // PIE-default distros — without it the driver still passes -pie and the
-     // -fno-pic probe object fails R_X86_64_32S relocation, killing FindThreads.
-     if (cfg.unix && cfg.abi !== "android") optFlags.push("-fno-pic", "-fno-pie", "-no-pie");
-+    // Do not put types in their own units. WebKit's cmake turns them on for
-+    // clang (Source/cmake/WebKitCompilerFlags.cmake) and notes right there
-+    // that they break Linux distribution debuginfo generation - it already
-+    // disables them for gcc for that reason. They break it for clang too:
-+    // type units are comdat, the linker keeps one copy of each and drops the
-+    // rest, but the .debug_str_offsets slots for the strings only a dropped
-+    // unit named stay behind. debugedit rewrites that table entry by entry
-+    // and asserts on the first slot no unit refers to any more
-+    // ("string_find_entry: Assertion `ret != NULL' failed"), so rpm cannot
-+    // split a debuginfo package off the executable at all. In a release
-+    // build the type units are 14 MB of 437 MB of .debug_info, so this costs
-+    // very little. WebKit prepends its own flags to CMAKE_CXX_FLAGS and
-+    // these are appended, so this one wins.
-+    if (cfg.unix && !cfg.darwin) optFlags.push("-fno-debug-types-section");
-     if (cfg.hardened) optFlags.push(...hardeningFlags);
-     if (cfg.lto) optFlags.push("-flto=thin");
-     if (cfg.pgoGenerate) optFlags.push(`-fprofile-generate=${cfg.pgoGenerate}`);
+@@ -1058,7 +1058,14 @@
+         "-gsimple-template-names",
+         "-mllvm",
+         "-dwarf-linkage-names=Abstract",
+-        ...(cfg.darwin ? [] : ["-fdebug-types-section"]),
++        // openSUSE: no type units on Linux. They are comdat, the linker
++        // keeps one copy of each and drops the rest, leaving
++        // .debug_str_offsets entries no unit refers to any more, and
++        // debugedit asserts on the first of those ("string_find_entry:
++        // Assertion `ret != NULL' failed"), so rpm cannot split a
++        // debuginfo package off the executable at all. WebKit's own cmake
++        // disabled them for gcc for exactly this reason.
++        ...(cfg.darwin ? [] : ["-fno-debug-types-section"]),
+         // ASAN: keep tail-call frames (WebKitCompilerFlags.cmake does the same),
+         // so LeakSanitizer's allocation stacks — and test/leaksan.supp, which
+         // matches JSC frames by name — see every caller.

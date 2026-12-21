@@ -1,0 +1,44 @@
+--- a/src/bun_core/util.rs
++++ b/src/bun_core/util.rs
+@@ -3672,7 +3672,7 @@
+     }
+     // If `bin` contains a separator, resolve relative to cwd only.
+     let has_sep = crate::strings::contains_char(bin, b'/');
+-    fn check<'a>(buf: &'a mut PathBuffer, dir: &[u8], bin: &[u8]) -> Option<&'a ZStr> {
++    fn check(buf: &mut PathBuffer, dir: &[u8], bin: &[u8]) -> Option<usize> {
+         let mut n = 0usize;
+         if !dir.is_empty() {
+             if dir.len() + 1 + bin.len() + 1 > buf.0.len() {
+@@ -3691,11 +3691,11 @@
+         buf.0[n..n + bin.len()].copy_from_slice(bin);
+         n += bin.len();
+         let path = ZStr::nul_terminate(buf, n);
+-        (crate::ffi::access(path.into(), libc::X_OK) == 0).then_some(path)
++        (crate::ffi::access(path.into(), libc::X_OK) == 0).then_some(n)
+     }
+     // Absolute `bin` → probe it directly without joining `cwd`.
+     if bin.starts_with(b"/") {
+-        return check(buf, b"", bin);
++        return check(buf, b"", bin).map(|n| ZStr::nul_terminate(buf, n));
+     }
+     if has_sep {
+         // Relative with separator → resolve against cwd only; trim
+@@ -3708,15 +3708,15 @@
+             c
+         };
+         let bin = bin.strip_prefix(b"./").unwrap_or(bin);
+-        return check(buf, cwd, bin);
++        return check(buf, cwd, bin).map(|n| ZStr::nul_terminate(buf, n));
+     }
+     // Bare names go straight to PATH — do NOT consult cwd.
+     for dir in crate::strings::split(path, b":") {
+         if dir.is_empty() {
+             continue;
+         }
+-        if let Some(found) = check(buf, dir, bin) {
+-            return Some(found);
++        if let Some(n) = check(buf, dir, bin) {
++            return Some(ZStr::nul_terminate(buf, n));
+         }
+     }
+     None

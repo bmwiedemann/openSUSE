@@ -77,7 +77,9 @@ next to the archive, so a version bump cannot leave the engine behind.
 Source2 - the C and C++ dependencies
 ------------------------------------
 
-Bun's build downloads about twenty C and C++ dependencies. Upstream supports
+Bun's build downloads eight C and C++ dependencies in 1.5.0 (down from about
+twenty in 1.4.x, after upstream replaced most of them with Rust ports).
+Upstream supports
 running that offline: every download is looked up first in a content-addressed
 cache, at
 
@@ -129,8 +131,8 @@ Source4 - the npm packages
 
 Bun's code generators run `bun install` in three directories. The packages are
 installed by bun_prefetch and unpacked in %prep, and bun-offline-build.patch
-reduces the install steps to touching their ninja stamps, so nothing in the
-build reaches the registry.
+reduces the install steps to no-ops - the rules carry stamp: true, so the
+build touches the stamp itself - so nothing in the build reaches the registry.
 
 Patching the rule is what it takes. Pre-creating those stamp files from %build
 does not work: on a fresh build directory ninja has no .ninja_log entry for any
@@ -168,7 +170,7 @@ Source100, Source101 - the bootstrap binaries
 Building Bun requires an existing Bun. Not to drive the build - that is a
 TypeScript program which runs on plain Node, and upstream's own CI runs it that
 way (.buildkite/ci.mjs), which is why %build invokes it with node rather than
-with the bootstrap binary. But 24 of the ninja edges it generates do need Bun -
+with Bun. But 24 of the ninja edges it generates do need Bun -
 the code-generation steps. (Upstream has three `bun install` edges as well;
 bun-offline-build.patch stamps those out.) The code generators use
 Bun.build and Bun.Transpiler, and it is Bun's own bundler that emits the
@@ -176,29 +178,28 @@ JavaScript builtins with JavaScriptCore private-name intrinsics; esbuild cannot
 substitute for it. Two further calls happen at configure time
 (scripts/build/codegen.ts, bindgenv2 output listing).
 
-So, as for ghc, rust and sbcl, the first build starts from an upstream binary.
+So, as for ghc, rust and sbcl, the first build starts from an existing Bun.
 Upstream tracks removing the dependency entirely (scripts/build/CLAUDE.md, "TODO
-- remaining cfg.bun usage"); until then, turn %bcond bootstrap off once the
-package is in the distribution and it will build with the Bun already there.
+- remaining cfg.bun usage"); until then the package builds with the Bun already
+in the distribution by default (%bcond_with bootstrap). Pass --with bootstrap
+to build with the upstream binary (Source100/101) instead, where there is no
+distribution Bun to build with.
 
-1.3.14 is old - it is the last Zig release, while the source here is a 1.4.x
-Rust tree - but it does the job: the build applies no minimum Bun version, and
-upstream's own CI bootstraps this tree with 1.3.13 (scripts/bootstrap.sh).
-Keep 1.3.14 until bun is in the distribution, then turn %bcond bootstrap off
-so the package builds with itself. Do not switch the bootstrap zips to a 1.4.x
-while this package is still the only 1.4.x in the distro - that would be
-another foreign binary for no gain.
+The bootstrap zips are 1.4.5, the version the distribution carries. They were
+1.3.14 until 1.5.0: WebKit's generate-web-preference-options.ts now requires
+Bun >= 1.4.0 (it calls Bun.semver), which 1.3.14 fails. Keep the zips at the
+distribution's version on a bump.
 
 The binaries are NoSource: uploaded to the build service but not shipped in the
 src.rpm, and used during %build only - never installed.
 
-    bun-v1.3.14/bun-linux-x64-baseline.zip
-      a063908ae08b7852ca10939bbdc6ceed3ddabce8fb9402dce83d65d73b36e6c7
-    bun-v1.3.14/bun-linux-aarch64.zip
-      a27ffb63a8310375836e0d6f668ae17fa8d8d18b88c37c821c65331973a19a3b
+    bun-v1.4.5/bun-linux-x64-baseline.zip
+      dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463
+    bun-v1.4.5/bun-linux-aarch64.zip
+      18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84
 
 Verify against
-https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/SHASUMS256.txt
+https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/SHASUMS256.txt
 
 
 The Rust toolchain
@@ -221,7 +222,7 @@ Patches
 bun-offline-build.patch passes --offline to cargo (--locked is upstream's own
 since 1.4.0), so the workspace and the standard library resolve from the
 pre-vendored crate tree and rust-src instead of crates.io, and reduces the
-`bun install` ninja rule to touching its stamp - see "Source4 - the npm
+`bun install` ninja rule to a no-op (stamp: true) - see "Source4 - the npm
 packages". (Up to 1.4.2 the patch also kept release builds off rebuilding
 the Rust standard library; 1.4.3 builds std from source unconditionally -
 its link consumes each crate's rlib as a ninja edge, so there is no
@@ -286,9 +287,9 @@ suggests LLDB. Checking the objects is what settles it - of the 1905 objects
 and archives in a release build, the two that carry .debug_names are
 libbun_rust.a and its deps/ copy.
 
-bun-webkit-no-type-units.patch adds -fno-debug-types-section to the flags bun
-passes to WebKit's cmake. It is the second thing that stopped rpm extracting a
-debuginfo package, and it presents as the same assertion as above, with none of
+bun-webkit-no-type-units.patch flips the -fdebug-types-section bun passes
+for WebKit to -fno-debug-types-section. It is the second thing that stopped
+rpm extracting a debuginfo package, and it presents as the same assertion as above, with none of
 the preceding messages - which is why it only became visible once the two
 rustflags were in place.
 
