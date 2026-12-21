@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Mon Dec 21 10:22:43 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797848544.84195d57:
+  * build: Use of `postgresql18-server` at build/test time
+  * perf(parser): avoid repeated DOM selectors in JUnit parsing
+  * build: Enforce use of `postgresql16-server` at build/test time
+  * fix: Bump required PostgreSQL version for use of `any_value`
+
+-------------------------------------------------------------------
+Sat Dec 19 12:28:53 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797683298.c6efc959:
+  * chore(deps): bump d3-transition from 3.0.1 to 3.0.2 (#8286)
+
+-------------------------------------------------------------------
 Sat Dec 19 05:11:55 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1797657104.a06604bd:
