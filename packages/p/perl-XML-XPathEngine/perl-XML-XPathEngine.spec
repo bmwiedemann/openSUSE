@@ -1,7 +1,7 @@
 #
 # spec file for package perl-XML-XPathEngine
 #
-# Copyright (c) 2013 SUSE LINUX Products GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -12,37 +12,36 @@
 # license that conforms to the Open Source Definition (Version 1.9)
 # published by the Open Source Initiative.
 
-# Please submit bugfixes or comments via http://bugs.opensuse.org/
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
 
-Name:           perl-XML-XPathEngine
-Version:        0.14
-Release:        0
 %define cpan_name XML-XPathEngine
+Name:           perl-XML-XPathEngine
+Version:        0.140.0
+Release:        0
+# 0.14 -> normalize -> 0.140.0
+%define cpan_version 0.14
+License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Re-usable XPath engine for DOM-like trees
-License:        GPL-1.0+ or Artistic-1.0
-Group:          Development/Libraries/Perl
-Url:            http://search.cpan.org/dist/XML-XPathEngine/
-Source:         http://www.cpan.org/authors/id/M/MI/MIROD/%{cpan_name}-%{version}.tar.gz
+URL:            https://metacpan.org/release/%{cpan_name}
+Source0:        https://cpan.metacpan.org/authors/id/M/MI/MIROD/%{cpan_name}-%{cpan_version}.tar.gz
+Source100:      README.md
 BuildArch:      noarch
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  perl
 BuildRequires:  perl-macros
-#BuildRequires: perl(attribute)
-#BuildRequires: perl(minidom::node)
-#BuildRequires: perl(minitree)
-#BuildRequires: perl(XML::XPathEngine)
-#BuildRequires: perl(XML::XPathEngine::Boolean)
-#BuildRequires: perl(XML::XPathEngine::Expr)
-#BuildRequires: perl(XML::XPathEngine::Function)
-#BuildRequires: perl(XML::XPathEngine::Literal)
-#BuildRequires: perl(XML::XPathEngine::LocationPath)
-#BuildRequires: perl(XML::XPathEngine::NodeSet)
-#BuildRequires: perl(XML::XPathEngine::Number)
-#BuildRequires: perl(XML::XPathEngine::Root)
-#BuildRequires: perl(XML::XPathEngine::Step)
-#BuildRequires: perl(XML::XPathEngine::Variable)
+Provides:       perl(XML::XPathEngine) = %{version}
+Provides:       perl(XML::XPathEngine::Boolean)
+Provides:       perl(XML::XPathEngine::Expr)
+Provides:       perl(XML::XPathEngine::Function)
+Provides:       perl(XML::XPathEngine::Literal)
+Provides:       perl(XML::XPathEngine::LocationPath)
+Provides:       perl(XML::XPathEngine::NodeSet)
+Provides:       perl(XML::XPathEngine::Number)
+Provides:       perl(XML::XPathEngine::Root)
+Provides:       perl(XML::XPathEngine::Step)
+Provides:       perl(XML::XPathEngine::Variable)
+%undefine       __perllib_provides
 %{perl_requires}
 
 %description
@@ -55,10 +54,10 @@ dictates how much of the XPath features can be used. A module implementing
 all of the DOM should be able to use this module very easily (you might
 need to add the cmp method on nodes in order to get ordered result sets).
 
-This code is a more or less direct copy of the the XML::XPath manpage
-module by Matt Sergeant. I only removed the XML processing part to remove
-the dependency on XML::Parser, applied a couple of patches, renamed a whole
-lot of methods to make Pod::Coverage happy, and changed the docs.
+This code is a more or less direct copy of the XML::XPath module by Matt
+Sergeant. I only removed the XML processing part to remove the dependency
+on XML::Parser, applied a couple of patches, renamed a whole lot of methods
+to make Pod::Coverage happy, and changed the docs.
 
 The article eXtending XML XPath,
 http://www.xmltwig.com/article/extending_xml_xpath/ should give authors who
@@ -70,14 +69,14 @@ Otherwise, my email is below ;--)
 lacks docs. As they say, "patches welcome"...
 
 %prep
-%setup -q -n %{cpan_name}-%{version}
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
 
 %build
-%{__perl} Makefile.PL INSTALLDIRS=vendor
-%{__make} %{?_smp_mflags}
+perl Makefile.PL INSTALLDIRS=vendor
+%make_build
 
 %check
-%{__make} test
+make test
 
 %install
 %perl_make_install
@@ -85,7 +84,6 @@ lacks docs. As they say, "patches welcome"...
 %perl_gen_filelist
 
 %files -f %{name}.files
-%defattr(-,root,root,755)
 %doc Changes README
 
 %changelog

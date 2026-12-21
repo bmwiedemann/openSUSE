@@ -77,4 +77,13 @@
     <user>adrianSuSE</user>
     <comment>Split 13.2 from Factory</comment>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>5b8d0532ac2fd10892eab551d53c38df</srcmd5>
+    <version>0.140.0</version>
+    <time>1797875384</time>
+    <user>dimstar_suse</user>
+    <comment>- Normalize CPAN version
+  See https://github.com/openSUSE/cpanspec/issues/47 for details</comment>
+    <requestid>1407506</requestid>
+  </revision>
 </revisionlist>
