@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec 21 05:46:43 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.6.0:
+  * Features
+    - add scale deployment command palette action to deployments
+      view
+  * Bug Fixes
+    - filter resource consumers in the background to avoid slow
+      used by lists
+    - fix mouse menu width in shell views
+
+-------------------------------------------------------------------
 Mon Dec 07 05:48:42 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.5.0:
