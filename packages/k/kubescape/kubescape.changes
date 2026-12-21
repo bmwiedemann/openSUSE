@@ -1,4 +1,2072 @@
 -------------------------------------------------------------------
+Sat Dec 19 18:43:07 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 4.0.23 (.22 was not released):
+  * ci(release): use Python 3.13, which the Ubuntu 26.04 runner
+    provides (#6973)
+  * fix(deps): bump Go to 1.27.5 (#6970)
+  * fix(config): keep the saved cluster name when a scan saves the
+    config (#6959)
+  * fix(mcpserver): mark package rows with ambiguous excluded
+    findings and document the exclusion (#6948)
+  * fix(imagescan): redact HTTP/2 pseudo-header and spaced URL text
+    in database errors (#6905)
+  * fix(sarif): keep "+" in fix suggestion text (#6930)
+  * fix(imagescan): accept https:// registry addresses in GCP and
+    ECR Login (#6957)
+  * fix(imagescan): reconcile GitLab scan evidence across state
+    filters (#6961)
+  * fix(opaprocessor): mask true/false and flag-like password
+    values (#6938)
+  * fix(imagescan): filter GitLab vulnerabilities to active states
+    by default (#6922)
+  * fix(anonymizer): mask numeric label operands in pull
+    diagnostics (#6946)
+  * fix(vapreconcile): make coverage reasons and failing resource
+    order deterministic (#6927) (#6928)
+  * fix(opaprocessor): mask the password in smbclient -U user%pass
+    and lftp -u user,pass (#6765)
+  * fix(mcpserver): avoid ambiguous namespace-less package
+    attribution (#6838)
+  * fix(mcpserver): isolate stdout for stdio JSON-RPC transport
+    (#6881)
+  * fix(config): clear cached access key when deleting accountID
+    (#6904)
+  * docs(cel): add Rego-to-CEL conversion guide and migration log
+    (#6724)
+  * ci(workflows): align PR concurrency grouping across workflows
+    (#6722)
+  * fix(core): scan the images, pull secrets and platform of a
+    PodTemplate (#6931)
+  * fix(resourcehandler): add Azure AKS to DescribeRepositories
+    (#6711)
+  * test(reportcrypto): add unit tests for network identifier
+    rewriting and decryption (#6884)
+  * perf(mcpserver): list vulnerability summaries only in the
+    requested namespace (#6872)
+  * test(jsonstream): check adjacent object positions after a large
+    Unicode value (#6789)
+  * test(parity): pin passing CPU and memory default verdicts
+    (#6788)
+  * fix(printer): guard nil package and severity entries in pretty
+    image printer (#6773)
+  * fix(fleet): sanitize per-context report filenames on Windows
+    (#6714)
+  * fix(printer): normalize severity case-insensitively in GitLab
+    reports (#6774)
+  * fix(pdf): guard nil getTextColor callback in PDF table rows
+    (#6770)
+  * fix(notification): normalize severity keys case-insensitively
+    in image payloads (#6771)
+  * fix(core): bound OCI image classification budget and index tar
+    in single pass (#6764)
+  * fix(mcpserver): validate every Origin header in SSE
+    cross-origin guard (#6766)
+  * fix(getter): keep HTTP error body excerpt valid UTF-8 (#6626)
+  * fix(imagescan): cap Docker Hub Retry-After and share
+    overflow-safe backoff (#6625)
+  * fix(predict): resolve missing parent traversals before checking
+    output overwrites (#6599) (#6600)
+  * fix(imagescan): keep GitLab GraphQL error snippet valid UTF-8
+    (#6624)
+  * fix(install): preserve working binary during Unix upgrade
+    (#6332)
+  * fix(printer): match FixedState case-insensitively when counting
+    fixable CVEs (#6913)
+  * fix(opaprocessor): redact secrets across shell line
+    continuations (#6890)
+  * docs(mcpserver): clarify narrow_with namespace omission (#6866)
+  * fix(opaprocessor): mask redis --requirepass/--masterauth and
+    keytool -storepass/-keypass values (#6752)
+  * fix(networkpolicy): rule out pod label mismatches before
+    namespace uncertainty (#6177)
+  * fix(config): normalize text format for empty API output (#6841)
+  * ci: run Windows installer argument validation test (#6840)
+  * fix(mcpserver): align top vulnerabilities note with partial
+    coverage (#6900)
+  * fix(watch): check cancellation after single-file access
+    initialization (#6899)
+  * fix(opaprocessor): keep shell command substitutions intact
+    during redaction (#6889)
+  * fix(reportcrypto): recognize closed truncated ciphertext
+    envelopes (#6859)
+  * fix(printer): match VEX status case-insensitively in
+    PolicyReport output (#6914)
+  * fix(docs): set YAML Content-Type and restrict HTTP methods in
+    ServeOpenAPISpec (#6910)
+  * fix(scan): report requested controls that are out of scope
+    (#6853)
+  * fix(policyhandler): release invalidated timed-cache payloads
+    (#6875)
+  * docs(mcpserver): clarify partial vulnerability coverage (#6867)
+  * fix(watch): honor cancellation during initial directory
+    registration (#6874)
+  * fix(imagescan): keep an advisory until all of its CVEs are
+    waived (#6888)
+  * fix(lsp): handle large exception files in exclude actions
+    (#6809)
+  * feat(imagescan): add ListImages enumeration to GitlabAdaptor
+    (#6749)
+  * perf(mcpserver): reuse full-image vulnerability indexes across
+    workloads (#6873)
+  * test(diff): add unit tests for incompatibleScopeReasons (#6195)
+  * fix(opaprocessor): mask secret flag values that start with a
+    dash (#6851)
+  * test(cautils): add unit tests for Terraform local module path
+    helpers (#6145)
+  * docs(mcpserver): clarify top vulnerabilities pagination (#6858)
+  * fix(imagescan): keep HTTP/2 and proxy response text out of
+    database errors (#6839)
+  * fix(opaprocessor): mask credentials in pod volumes (#6848)
+  * test(ci): run Windows atomic output DACL regression (#6787)
+  * perf(rbacgraph): index queued escalation subjects (#6808)
+  * fix(decrypt): only reject a whole envelope after a spaced
+    marker (#6794)
+  * test(pathcontainment): cover base resolution and missing-tail
+    traversal (#6778)
+  * fix(reporter): resolve RBAC subject source from binding and
+    deflake upload cancel test (#6864)
+  * fix(mcpserver): return explain_control file paths with forward
+    slashes (#6844)
+  * fix(opaprocessor): mask the value of a --data-source-name flag
+    (#6845)
+  * fix(mcpserver): find cve_details by a related CVE and ignore
+    case (#6818)
+  * fix(html): guard nil Resource in HTML resource table template
+    (#6769)
+  * fix(printer): normalize severity case-insensitively in
+    PolicyReport output (#6775)
+  * fix(imagescan): keep URLs and response text out of database
+    download errors (#6795)
+  * docs: explain how to rescan older Kustomize reports (#6824)
+  * fix(imagescan): stop Quay image listing when pagination never
+    ends (#6746)
+  * fix(diff): keep image attribution with the highest-severity
+    finding (#6755)
+  * fix(mcpserver): find workloads by a CVE grype reports under a
+    GHSA (#6817)
+  * feat(mcpserver): add top_vulnerabilities, the worst CVEs across
+    workloads (#6760)
+  * chore(cel): bump cel-admission-library to v0.17 (#6756)
+  * build(deps): bump github.com/mark3labs/mcp-go from 1.4.0 to
+    1.8.0 (#6743)
+  * fix(mcpserver): refresh expiry TTL when an image scan job fails
+    (#6768)
+  * docs: document the CLI flags missing from the reference (#6710)
+  * fix(opaprocessor): mask sshpass -p, ldap* -w and sqlcmd/bcp -P
+    passwords (#6762)
+  * fix(opaprocessor): mask URL passwords in annotation values
+    (#6814)
+  * test(lsp): wait for symlink target watch attachment before
+    writing retargeted file (#6855)
+  * fix(printer): skip nil severity and package entries in Markdown
+    image reports (#6772)
+  * fix(mcpserver): centralize nil Kubernetes client and
+    DynamicClient guards (#6767)
+  * test(fleetconfig): cover malformed context and retry decoding
+    (#6780)
+  * fix(mcpserver): require unsigned digits for sourcePath document
+    index (#6761)
+  * test(scancontract): cover metadata and contract validation
+    edges (#6779)
+  * fix(scan): reject signed ports in validateHarborRegistryPort
+    (#6757)
+  * test(pathparse): cover list indexing and raw value extraction
+    edges (#6777)
+  * fix(opaprocessor): redact env values and secrets of a reported
+    PodTemplate (#6796)
+  * fix(vap): describe the paramKind error as guidance (#6725)
+  * fix(anonymizer): protect custom control identities in privacy
+    reports (#6776)
+  * fix(cautils): read a config.json saved with a byte order mark
+    or as UTF-16 (#6825)
+  * fix(imagescan): apply a CVE exception to a match grype reports
+    as a GHSA (#6819)
+  * fix(clustercomponents): recognize Alibaba ACK and Tencent TKE
+    Kubernetes versions (#6822)
+  * fix(lsp): decode UTF-16 when verifying saved text (#6806)
+  * ci: bump github/codeql-action/upload-sarif from 4.39.5 to
+    4.39.6 (#6744)
+  * feat(webhook): support version-qualified workload filters
+    (#6736)
+  * build(deps): bump golang.org/x/sys from 0.50.0 to 0.51.0
+    (#6741)
+  * fix(install): reject invalid Unix installer arguments (#6709)
+  * fix(diff): guard nil VulnerabilityChangeSet in
+    PrintVulnerabilityMarkdown and PrintVulnerabilityPretty (#6781)
+  * fix(opaprocessor): mask the value of a --dsn flag in container
+    args (#6753)
+  * fix(reporter): account for JSON report envelope when chunking
+    (#6807)
+  * fix(config): say when config view has nothing to show (#6821)
+  * build(deps): bump the kubernetes group with 6 updates (#6740)
+  * fix(fixhandler): skip cluster resources with redacted values
+    (#6784)
+  * fix(reporter): cancel in-flight posture uploads (#6805)
+  * build(deps): bump go.opentelemetry.io/proto/otlp from 1.11.1 to
+    1.12.0 (#6742)
+  * docs(cli-reference): clarify failed vs incomplete watch scans
+    (#6816)
+  * test(locationresolver): cover partially decoded document
+    identities (#6735)
+  * docs(mcpserver): clarify vulnerability exposure finding
+    uniqueness (#6739)
+  * fix(install): reject unknown arguments in Windows installer
+    (#6707)
+  * feat(mcpserver): add find_workloads_by_package to find
+    workloads running a package (#6553)
+  * feat(mcpserver): add explain_workload_risk, explaining one
+    workload's rank from what_to_fix_first (#6622)
+  * fix(diff): don't report a Kustomize directory as a manifest
+    file (#6654)
+  * test(rbacgraph): cover namespaces with only an empty binding
+    (#6663)
+  * fix(anonymizer): protect node names, hostnames and IPs under
+    --hide/--encrypt (#6291)
+  * feat(mcpserver): add find_workloads_by_cve tool (#6696)
+  * feat(lsp): support --exceptions flag and per-workload exclude
+    quick fixes (#6699)
+  * fix(decrypt): tell plain text after an encryption marker from
+    damaged values (#6658)
+  * perf(cautils): remove duplicate author-date index (#6693)
+  * fix(imagescan): report a failed vulnerability database update
+    check (#6655)
+  * perf(prioritize): bound scored top findings selection (#6662)
+  * docs(cli-reference): document scan --watch and decrypt
+    --max-report-size (#6676)
+  * perf(printer): shortlist GitHub Actions annotations before
+    rendering (#6661)
+  * fix(fixhandler): write the profile drift drop list with
+    json.Marshal (#6797)
+  * test(componentvulns): lock the EPSS tie-break in vulnerability
+    order (#6704)
+  * Fix false Kustomize skips for components rendered through
+    transformers (#6154)
+  * feat(cli,imagescan): support --registry harbor enumeration in
+    scan image (#6572)
+  * ci: add CodeQL workflow that also scans fork PRs (#6684)
+  * fix(imagescan): warn on unanchored image exception patterns and
+    document regex matching (#6700)
+  * fix(cautils,scan): anchor atomic output validation and
+    replacement to a single directory handle (#6362)
+  * test(jsonstream): lock the JSON stream contract (#6702)
+  * test(k8scveindex): reject version components a number cannot
+    hold (#6705)
+  * test(cel): cover the CPU bounds for C-0050, C-0268 and C-0270
+    in the parity harness (#6155)
+  * fix(patch): validate output printers before scanning and
+    patching (#6691)
+  * test(pss): a directory scan skips a saved report (#6706)
+  * Create codeql.yml
+  * feat(attackscenario): complete the 29-scenario catalog (#6617)
+  * fix(fix): keep the end of a JSON manifest as written when a fix
+    adds a field (#6667)
+  * perf(printer): index rendered evidence entries (#6694)
+  * docs(lsp): use a placeholder in the VS Code PATH example
+    (#6656)
+  * feat(attackscenario): add impact and control-plane scenarios
+    (#6616)
+  * fix(telemetry): reject out-of-range ports in --otel-endpoint
+    URLs (#6649)
+  * fix(clustercomponents): recognize VMware Tanzu Kubernetes
+    versions (#6701)
+  * fix(mcpserver): align vulnerability summary fields compatibly
+    (#6668)
+  * fix(webhook): support group-qualified workload filters (#6669)
+  * test(fleet): use a dead cluster address no server can take
+    (#6683)
+  * fix(fixhandler): write a patch for UTF-16 manifests with
+    --output-patch (#6670)
+  * perf(locationresolver): index manifest document identities
+    (#6692)
+  * fix(scan): fail when --use-artifacts-from has no usable
+    framework (#6650)
+  * perf(exposure): index routes by backend Service (#6660)
+  * fix(fix): fix a JSON manifest saved with a UTF-8 byte order
+    mark (#6665)
+  * fix(mcpserver): take the profile's status from the filtered
+    report in what_to_fix_first (#6657)
+  * fix(list): say when list controls has no matches (#6678)
+  * fix(cli): tidy download, diff and scan help text (#6677)
+  * fix(resourcehandler): warn and record skipped CRD workloads
+    with embedded PodSpecs (#6598)
+  * fix(printer): validate SBOM inputs before PrepareOutput (#6609)
+  * fix(reconcile): guard nil KubernetesApi and DynamicClient in
+    Collect (#6611)
+  * fix(httphandler): remove cancelled scan results before clearing
+    busy (#6433)
+  * fix(mcpserver): tighten isLoopbackOrigin origin validation
+    (#6552)
+  * refactor(scan): use filesizelimit.GetMaxFileSize for the cache
+    and fleet limits (#6246)
+  * fix(vulnexposure): deduplicate identical workload findings
+    (#6633)
+  * feat(imagescan): support package and tag filtering during
+    registry enumeration (#6605)
+  * feat(attackscenario): add workload and node scenarios (#6615)
+  * feat(attackscenario): add identity transition scenarios (#6614)
+  * feat(attackscenario): add admission consequence scenarios
+    (#6613)
+  * Merge commit from fork
+  * feat(clustercomponents): recognize k0s Kubernetes versions
+    (#6184)
+  * fix(rbacgraph): retain editable empty bindings (#6534)
+  * fix: preserve remaining JSON numeric literals during
+    remediation (#6603)
+  * fix(imagescan): honor the Pod OS when no Node platform is known
+    (#6646)
+  * fix(mcpserver): find workloads that have only their image's
+    report in analyze_vulnerability_exposure (#6630)
+  * fix(fixhandler): keep standalone documents when a file contains
+    a List (#6509) (#6619)
+  * fix(fixhandler): keep a control's capability when the profile
+    rewrites the drop list (#6586)
+  * feat(mcpserver): serve failing_resources_by_control from
+    storage (#6627)
+  * feat(attackscenario): add admission primitive scenarios (#6612)
+  * fix(webhook): distinguish typed lists by metadata identity
+    (#6644)
+  * feat(mcpserver): add on-demand scan_image tool for clusterless
+    image scanning (#6179)
+  * docs(lsp): complete editor setup and clarify policy selection
+    (#6645)
+  * fix(customrules): read rule files saved with a byte order mark
+    or as UTF-16 (#6621)
+  * fix(policytest): fail when Rego rule directory is missing
+    rule.metadata.json (#6618) (#6620)
+  * fix(decrypt): avoid treating SOPS values as remaining report
+    ciphertext (#6556)
+  * test(lsp): match the overlay test to the scoped code actions
+    (#6648)
+  * fix(prioritize): make finding tie-breakers deterministic
+    (#6606)
+  * fix(prettyprinter): guard nil summaries and workloads and empty
+    image header (#6608)
+  * fix(helmprovenance): track with scopes inside else with actions
+    (#6607)
+  * fix(k8scveindex): reject signed version components in
+    parseVersion (#6549)
+  * fix(cautils): load BOM-encoded frameworks with
+    --use-artifacts-from (#6604)
+  * fix(webhook): fail when --workload or --webhook selects nothing
+    (#6602)
+  * feat(lsp): improve Neovim/Zed compatibility and add LSP editor
+    docs (#6589)
+  * fix(core): scan a Pod's image when its nodeName names no
+    observed Node platform (#6584)
+  * fix(diff): emit ControlChange.SourcePath in PrintGitLabSAST
+    location.file (#6590)
+  * perf(printer): reuse normalized resource object across controls
+    in enrichResultWithSeverity (#6366)
+  * feat(attackscenario): compose workload identity permissions
+    (#6536)
+  * perf(fleet): send compact child status without fleet
+    aggregation (#6578)
+  * fix(mcpserver): reject signed and empty document indices in
+    getFilePathAndIndex (#6551)
+  * fix: point control documentation links at kubescape.io (#6587)
+  * fix(watch): require unsigned digits for document index in
+    fileOfSourcePath (#6550)
+  * fix(telemetry): reject signed and out-of-range ports in
+    validateHostPort (#6548)
+  * test(imagescan): verify Quay request cancellation propagates
+    promptly (#6581)
+  * test(lsp): cover unsaved overlay code actions and warning
+    deduplication (#6592)
+  * fix(diff): emit file= property in PrintGitHubActions when
+    SourcePath is present (#6591)
+  * fix(printer): validate GitLab printer inputs before
+    PrepareOutput (#6610)
+  * fix(fix): keep a JSON manifest's numbers as written when a fix
+    adds a field (#6596)
+  * fix(fixhandler): fix UTF-16 manifests and keep their encoding
+    (#6582)
+  * fix(fix): keep a JSON manifest's line breaks and tab
+    indentation (#6594)
+  * feat(attackscenario): add RBAC escalation scenarios (#6505)
+  * fix(fleet): bound parallel fleet scheduler workers (#6577)
+  * feat(mcpserver): filter what_to_fix_first by exposure, loaded
+    and fixable (#6554)
+  * fix(printer): check nil writer and prepare output for
+    github-actions image scans (#6559)
+  * test(policy): restore the color environment after the
+    file-destination test (#6555)
+  * fix(mcpserver): match the loaded signal on package type and
+    PURL (#6562)
+  * fix(attackpath): include grant provenance in escalation
+    evidence (#6517)
+  * test(httphandler): cover pprof active-request shutdown and
+    deadline fallback (#6518)
+  * fix(anonymizer): hide the scan contract's paths and
+    CLI-override namespaces (#6524)
+  * fix(mcpserver): deduplicate case variants when resolving
+    control config aliases (#6519)
+  * fix(fixhandler): preserve capability drop ALL from container
+    profiles (#6566)
+  * docs(mcp): clarify null configuration drift results (#6569)
+  * fix(mcpserver): rank workloads that have only their image's
+    report in what_to_fix_first (#6561)
+  * fix(webhook): accept kubectl kind aliases in the coverage
+    workload filter (#6564)
+  * fix(mcpserver): restore list_controls hint on configuration
+    summaries (#6563)
+  * fix(reportcrypto): restore namespace-count keys and scan-images
+    names on decrypt (#6558)
+  * feat(attackscenario): adapt CLI image findings (#6504)
+  * fix(watch): rescan directly watched manifests on read-access
+    changes (#6531)
+  * test: cover Quay image enumeration pagination and failure paths
+    (#6540)
+  * feat(imagescan): add Docker Hub (docker.io) adaptor (#6527)
+  * feat(networkpolicy): detect AdminNetworkPolicy,
+    BaselineAdminNetworkPolicy and ClusterNetworkPolicy (#6542)
+  * test(reportcrypto): verify ciphertext authentication in skipped
+    manifest resources (#6522)
+  * test(webhook): isolate sanitization test from color env (#6546)
+  * fix(predict): accept kubectl kind aliases in the pss workload
+    filter (#6543)
+  * test(mcpserver): cover verify_remediation tools/call dispatch
+    (#6495)
+  * fix(storage): sweep orphaned workload scans without summaries
+    (#6544)
+  * docs: clarify file-path and positional target conflict in CLI
+    reference (#6541)
+  * docs(mcp): document the eleven tools missing from the MCP
+    server reference (#6528)
+  * fix(attackscenario): treat a CRD that preserves unknown fields
+    as an open schema (#6521)
+  * fix(lsp): keep overlay report JSON valid when remapping real
+    paths (#6489)
+  * fix(webhook): neutralise manifest strings in coverage output
+    (#6488)
+  * fix(decrypt): preserve symlink parent paths when opening
+    reports (#6481)
+  * fix(download): preserve artifact output directory semantics
+    (#6506)
+  * docs: add missing CLI flags to cli-reference (#6466)
+  * fix(color): honor forced color on redirected Windows stdout and
+    TERM=dumb in fix (#6380)
+  * fix(diff): accept reports that kubescape decrypt has restored
+    (#6479)
+  * fix(attackpath): cite what proved cluster-admin in the
+    escalation evidence (#6486)
+  * feat(attackscenario): add the attack-scenario scan view (#6500)
+  * fix: exclude already selected config keys when aliases are used
+    (#6497)
+  * feat(mcpserver): serve
+    list_configuration_security_scan_summaries from storage (#6421)
+  * test(cel): cover C-0034 inherited
+    automountServiceAccountToken=false (#6496)
+  * fix(scan): retain network policy context in kind-filtered scans
+    (#6467)
+  * test(patch): isolate OCI output path in normalization test
+    (#6494)
+  * fix(lsp): support unsaved-buffer quick fixes and handle
+    unfinalized scanner reports (#6498)
+  * feat(mcpserver): add what_to_fix_first, ranking stored
+    vulnerabilities by what makes them urgent (#6449)
+  * fix(watch): identify objects that a control builds from related
+    objects (#6472)
+  * fix(imagescan): use quayExponentialBackoff in
+    DoRequestWithHeaders retry loop (#6471)
+  * fix(operator): validate normalized namespace filters (#6508)
+  * fix(reportcrypto): decrypt skippedManifests resources in
+    scanCoverage (#6493)
+  * fix(mcpserver): resolve unambiguous control_id aliases in
+    list_controls_config (#6474)
+  * fix(watch): list changed and renamed findings under a heading,
+    with how many more (#6476)
+  * fix(networkpolicy): preserve direction scope when
+    enableDefaultDeny has no rules (#6492)
+  * fix(imagescan): use the shared registry parser in Azure Login
+    (#6477)
+  * fix(scan): normalize --view before validation (#6487)
+  * fix(httphandler): include pprof in graceful shutdown (#6507)
+  * fix(httphandler): keep no outcome for /v1/metrics scans (#6483)
+  * fix(scan): accept padded control ID aliases in filters (#6441)
+  * fix(webhook): resolve #6355 edge cases and reconcile shared
+    termcolor policy (#6361)
+  * fix(rbacgraph): report missing escalate-verb targets per name
+    and include subject namespace in bindVerbEdges (#6374)
+  * fix(storage): keep live RBAC posture records across excluded
+    namespaces and incomplete collection (#6373)
+  * feat(cli,imagescan): support --registry quay enumeration in
+    scan image (#6439)
+  * docs: keep the master key for decrypt and qualify output limits
+    (#6422)
+  * refactor(httphandler): use the config package's bounded file
+    helpers in main (#6248)
+  * fix(fixhandler): preserve quoted keys when parsing failed paths
+    (#6442)
+  * fix(mcpserver): find a namespace's vulnerabilities in
+    analyze_vulnerability_exposure (#6447)
+  * fix(mcpserver): keep a workload's name when it matches a
+    Kubernetes kind (#6448)
+  * feat(attackscenario): Phase 3 - embed reviewed seed scenarios
+    (#6404)
+  * feat(attackscenario): Phase 2B - adapt completed Kubescape scan
+    sessions (#6396)
+  * fix(anonymizer): keep terraform source locations after
+    re-keying (#6319)
+  * fix(anonymizer): hide scan metadata namespaces and policy paths
+    (#6318)
+  * fix(mcp): clarify control ID matching for remediation scans
+    (#6397)
+  * fix(printer): keep standard alternative output extensions
+    (#6463)
+  * fix(lsp): keep the namespace out of the workload code span in
+    hover (#6430)
+  * fix: preserve RBAC records when core discovery fails (#6434)
+  * fix(lsp): compare UTF-16 documents with decoded disk text
+    (#6420)
+  * fix(attackpath): ignore PermissionsUnconfirmed findings in
+    escalationEvidence (#6437)
+  * fix(fixhandler): enforce sourceRoot containment in ApplyChanges
+    and Kustomize discovery (#6438)
+  * perf(resourcehandler): bound eager collection workers (#6459)
+  * fix(mcpserver): preserve distinct padded control IDs in
+    explain_control (#6426)
+  * perf(diff): append rule evidence to the result slice (#6461)
+  * perf(printer): reuse SARIF fingerprint sort keys (#6460)
+  * fix(scan): keep RBAC and NetworkPolicy context when
+    --label-selector narrows a scan (#6411)
+  * feat(attackscenario): Phase 2A – normalize vulnerability
+    observations (#6394)
+  * fix(config): reject cloud URLs with a port but no hostname
+    (#6324)
+  * feat(attackscenario): Phase 1B – static snapshot boundary and
+    schema (#6393)
+  * feat(lsp): add hover, quick-fix code actions, and live buffer
+    support (#6300)
+  * fix(httphandler): report a finished scan's outcome from
+    /v1/status (#6403)
+  * feat(attackscenario): Phase 1 – bounded three-valued evaluator
+    (library only) (#6390)
+  * fix(diff): write empty posture diff buckets as [] instead of
+    null (#6402)
+  * fix(rules): treat batch/jobs templates as immutable in
+    assign-serviceaccount-to-pod-v1 (#6409)
+  * fix(remediationverify): canonicalize numeric control IDs across
+    padding variants (#6412)
+  * fix(diff): match RBAC subject findings after a YAML document
+    shift (#6371)
+  * test(lsp): cover diagnostic columns after an emoji in UTF-16
+    manifests (#6389)
+  * fix(webhook): give each decoded document its own start line
+    (#6369)
+  * docs: sync cli-reference and pss-predictor with the CLI (#6399)
+  * chore(deps): bump github.com/kubescape/k8s-interface to
+    v0.0.239 (#6416)
+  * fix(pss): retain fail-closed Restricted level and warn on
+    invalid enforce labels (#6351)
+  * test(rules): cover named node update in steal-privileged-pods
+    (#6378)
+  * fix(diff): preserve available fix versions for duplicate
+    findings (#6208)
+  * feat(cli): add --registry, --org, and --user enumeration flags
+    to scan image (#6302)
+  * test(core): cover .helmignore output collisions through nested
+    globs (#6385)
+  * fix(imagescan): avoid double sleep and cap Retry-After delay in
+    GHCRAdaptor (#6329)
+  * chore(deps): bump
+    go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp
+    (#6357)
+  * chore(deps): bump github.com/kubescape/k8s-interface (#6358)
+  * chore(deps): bump github.com/klauspost/compress from 1.20.3 to
+    1.20.5 (#6359)
+  * chore(deps): bump github.com/gofrs/flock from 0.13.0 to 0.13.2
+    (#6360)
+  * fix(vap): reject an empty --namespace, --label or
+    --resource-rule in create-policy-binding (#6364)
+  * fix(mcpserver): match differently padded numeric control IDs
+    consistently (#6379)
+  * fix(attackpath): wire CalicoPolicies into BuildGraph (#6383)
+  * fix(lsp): decode UTF-16 manifests before building diagnostic
+    lines (#6367)
+  * docs: clarify Calico policy direction defaults by API group
+    (#6352)
+  * fix(imagescan): invalidate Azure session in Destroy and wait
+    for pending Login (#6384)
+  * test(scan): add staged-stdin and YAML compatibility tests for
+    truncated JSON streams (#6261)
+  * fix: clear stale cached accessKey when changing accountID
+    (#6333)
+  * fix(github-actions): reject symlinked parent directories in the
+    step summary path (#6317)
+  * fix(pathcontainment): resolve Windows directory junctions like
+    symlinks (#6266)
+  * fix(color): read NO_COLOR, FORCE_COLOR and TERM the same way in
+    every command (#6229)
+  * fix(scancache): respect cancellation while acquiring cache
+    locks (#6285)
+  * feat(mcpserver): add skip_control_ids option to suggest_fix and
+    apply_remediation (#6223)
+  * fix(scancache): reject oversized cache generations before
+    publication (#6286)
+  * test(cel): assert expected passing C-0020 fixture verdicts
+    (#6294)
+  * fix(predict): strip ASCII control characters in github-actions
+    annotations (#6293)
+  * test(install): add Windows installer PATH regression tests to
+    CI (#6253)
+  * fix(imagescan): check Link pagination in GHCR
+    ListPackageVersions (#6314)
+  * fix(attackpath): wire UnsupportedPolicies and CiliumPolicies
+    into BuildGraph (#6315)
+  * docs(httphandler): document scan env vars (#6297)
+  * fix(patch): validate patched image tag format (#6218)
+  * fix(scan): prevent output collision from clobbering .helmignore
+    (#6298)
+  * feat(cli): add kubescape webhook coverage command (#6345)
+  * fix(rules): count deletecollection on nodes in
+    steal-privileged-pods-v1 (#6299)
+  * fix(rules): ignore escalate on clusterroles granted through a
+    RoleBinding (#6335)
+  * fix(locations): resolve source locations for UTF-16 JSON
+    streams (#6281)
+  * fix(httphandler): prevent silent loss of scan exceptions
+    (#6311)
+  * fix(printer): percent-encode file paths in SARIF result URIs
+    (#6289)
+  * fix(rbacgraph): count Pods and Jobs created through server-side
+    apply as assignable (#6304)
+  * fix(cmd): initialize cache dir before service discovery (#6296)
+  * fix(printer): keep the outside-input Terraform module skip
+    reason in SARIF and GitLab SAST (#6280)
+  * fix(imagescan): clear the GHCR session at the start of Login
+    (#6316)
+  * docs: add missing scan and fix flags to CLI reference (#6284)
+  * fix(scan): keep JSON stream line mapping from growing with
+    blank lines (#6346)
+  * fix(printer): anchor a finding with no path at its own document
+    in SARIF and GitLab SAST (#6321)
+  * fix(rules): report named pod and node removal in
+    steal-privileged-pods (#6303)
+  * fix(diff): match manifest findings after YAML document shifts
+    (#6307)
+  * docs(policyreport): clarify namespace inference for built-in
+    kinds (#6310)
+  * fix(patch): validate output path before patching (#6219)
+  * Omit raw credential authority from registry login errors
+    (#6270)
+  * test(pathcontainment): run Windows case regression
+    independently of 8.3 aliases (#6256)
+  * fix(imagescan): resolve and use credentials for mapped
+    registries (#6232)
+  * fix(resourcehandler): scope named workload LIST fallback to its
+    namespace (#6196)
+  * feat(networkpolicy): evaluate a bounded subset of Calico
+    policies (#6202)
+  * docs(predict): clarify all-namespaces partial evaluation and
+    --namespace help (#6275)
+  * fix(scan): report what follows the first JSON object in YAML
+    input and stdin (#6273)
+  * fix(patch): validate generated output tags before scanning
+    (#6271)
+  * fix(scan): resolve source locations for JSON objects written
+    one after another (#6274)
+  * test(cel): verify Agent Sandbox parity for null, empty, and
+    missing manifest fields (#6267)
+  * fix(imagescan): validate GCP registry host/project and clear
+    projectID on Login failure (#6237)
+  * feat(terraform): support startswith, endswith, strcontains,
+    alltrue, anytrue, one, sum, index, and setsymmetricdifference
+    (#6199)
+  * fix(exposure): match Gateway hostnames case-insensitively and
+    reject empty wildcard prefixes (#6236)
+  * fix(custom-rules): read every policy of a JSON stream in a
+    custom rules file (#6226)
+  * test(cel): add configured Rego/CEL parity coverage for C-0313
+    (#6272)
+  * fix(mcpserver): preserve reachability analysis when Namespace
+    LIST is forbidden (#6200)
+  * test(cel): cover the Agent Sandbox image registry control in
+    the parity harness (#6228)
+  * test(cel): cover the probe, cronjob, service account, ssh and
+    certificate approval controls in the parity harness (#6152)
+  * fix(terraform): report a local module whose source is outside
+    the scan input (#6206)
+  * fix(scan): read a YAML list of manifests like the JSON reader
+    reads an array (#6214)
+  * feat(predict): support gitlab-codequality output format for
+    kubescape predict pss (#6172)
+  * fix(imagescan): use the shared registry parser in Quay Login
+    (#6210)
+  * test(mcpserver): resolve temp dir symlinks in exception filter
+    test (#6186)
+  * fix(printer): show the loader's own skip reasons instead of
+    "could not be loaded" (#6224)
+  * fix(fix): report partial remediation when a covering edit fixes
+    only some failed paths (#6187)
+  * fix(mcpserver): enforce workspace containment and structured
+    output in verify_remediation (#6239)
+  * fix(printer): resolve PolicyReport scope for current built-in
+    kinds (#6188)
+  * feat(imagescan): add GitHub Container Registry (ghcr.io)
+    adaptor (#6147)
+  * feat(predict): add pss all-namespaces readiness (#6233)
+  * fix(scan): stop `scan control` from logging a duplicate
+    --verbose hint (#6249)
+  * test(fleet): add unit tests for matrix cell status and
+    tie-breaking helpers (#6194)
+  * fix(fixhandler): include named init containers in profile drift
+    analysis (#6191)
+  * fix(predict): skip saved PSS JSON reports in directory scans
+    (#6217)
+  * fix(scan): read every object of a JSON stream in YAML input and
+    stdin (#6211)
+  * test(cel): cover the Agent Sandbox runtime controls in the
+    parity harness (#6227)
+  * test(cel): fix AppArmor parity fixture and isolate AppArmor
+    coverage (#6174)
+  * fix(install): keep %VAR% entries in the user Path on Windows
+    (#6159)
+  * test(cel): give the parity harness a per-case cloud provider
+    (#6162)
+  * fix(pss,cel): decode BOM and UTF-16 before splitting
+    multi-document YAML (#6170)
+  * fix(decrypt): decode UTF-8 and UTF-16 BOM before parsing
+    encrypted reports (#6168)
+  * ci: run the path containment tests on Windows (#6230)
+  * test(printer): align github-actions missing-results assertions
+    with the printer (#6183)
+  * docs: add missing entries to document status table (#6156)
+  * docs: mark Harbor integration as community/experimental in
+    README index (#6150)
+  * fix(policyreport): default omitted manifest namespaces (#6158)
+  *  test(cel): cover the image registry, pull policy and label
+     controls in the parity harness (#6148)
+  * docs(fixhandler): restore dropShadowedPlaceholders doc comment
+    (#6143)
+  * feat(completion): add shell flag value completions for vap and
+    policy init (#6125)
+  * feat(completion): add shell completions for operator remediate
+    and config delete (#6140)
+  * test(pss): add unit tests for Pod Security Standards check
+    helpers (#6135)
+  * test(rbacgraph): add unit tests for
+    serviceAccountImpersonationTargets (#6134)
+  * docs(todo): mark shipped goreleaser e2e items done (#5385)
+  * fix(patch): remove dead --ignore-errors flag that masked
+    partial patch failures (#5700)
+  * Feat/cilium policy support (#6118)
+  * fix(ksinit): build the storage client for the selected kube
+    context (#6087)
+  * fix(mcpserver): mask secrets by UTF-8 runes instead of bytes
+    (#6123)
+  * fix(printer): prevent nil receiver panics in v1 JSON printer
+    (#5675) (#5676)
+  * fix(printer): prevent nil writer and nil receiver panics in
+    GitHub Actions printer (#5417)
+  * docs: add missing integration and output-format guides to index
+    (#6116)
+  * fix(pathcontainment): accept short and differently cased
+    Windows paths (#6129)
+  * fix(kustomize): report a nested configuration that a build only
+    reads as data (#6133)
+  * fix(opaprocessor): count scan targets before evaluation in
+    streaming scans (#6127)
+  * perf(pathparse): avoid unnecessary JSON round trips in
+    NormalizeForPathExtraction (#6130)
+  * fix(scan): discover scaffolded CEL rules in custom rule
+    directories (#6093)
+  * fix(fixhandler): populate structured FixPath for
+    container-profile drift fixes (#6098)
+  * fix(policyhandler): guard nil scanInfo and clone cached
+    exceptions and control inputs (#6097)
+  * feat(predict): support github-actions output format for
+    kubescape predict pss (#6062)
+  * fix(scan): reject --image-scan-concurrency below 1 (#6115)
+  * test(cel): cover the host path, docker socket and cloud
+    credential controls in the parity harness (#6110)
+  * perf(mcpserver): bucket services by namespace (#6057)
+  * perf(terraform): cache transitive callers in module loop
+    fallback (#6059)
+  * feat(attackpath): Phase 2 – graph builder, bounded path search,
+    and scoring (#4024)
+  * fix(opaprocessor): don't mask the next command after a flag
+    with no value (#6113)
+  * test(patch): set Timeout in
+    Test_validateImagePatchInfo_ThirdPartyRegistryWithDockerPrefix
+    (#6122)
+  * chore(ci): removed un-necessary comments from
+    pull_request_template (#6068)
+  * feat(mcp): report CNI policy uncertainty in reachability and
+    vulnerability exposure (#6103)
+  * fix(predict): fail when --namespace matches no workloads in
+    local manifests (#6106)
+  * docs: describe the digest-only default in patch --tag help
+    (#6111)
+  * fix(update): ignore build metadata in release candidate
+    detection (#6092)
+  * fix(anonymizer): protect ScanCoverage diagnostic identities
+    (#6016)
+  * test(policytest): add unit tests for CEL scaffold generator
+    (#6071)
+  * test(cautils): wait for cancelled clone cleanup (#6100)
+  * fix(patch): compare 128-bit file ID for Windows OCI export
+    (#6070)
+  * test(diff): add unit tests for coverage gap and risk helpers
+    (#6078)
+  * fix(diff): use manifest paths in posture SARIF reports (#6083)
+  * fix(patch): validate --timeout must be greater than 0 (#6089)
+  * feat(patch): support comma-separated --format and --push-aware
+    --output-mode completions (#6082)
+  * fix(fleet): read a large cluster's result back under --parallel
+    (#6058)
+  * perf(reporter): count encoded JSON bytes without allocating
+    per-item buffers (#6076)
+  * fix: support digest images in patch (#6067)
+  * fix(opaprocessor): delegate scope-less exceptions directly to
+    opa-utils processor (#6096)
+  * fix(scan): warn when --compliance-threshold is ignored on
+    contract-driven security-view scans (#6084)
+  * fix(cautils): scan a remote repository at a tag (#6055)
+  * fix(cautils): preserve Helm values fetch errors with @ in the
+    path (#6054)
+  * test(cel): cover the privilege and pod security controls in the
+    parity harness (#6056)
+  * fix(fix): let --include-controls apply the edit that covers a
+    selected control (#6064)
+  * test(rbacgraph): add unit tests for canEditBinding (#6081)
+  * fix(resourcehandler): apply the kind filter to injected RBAC
+    objects (#6065)
+  * fix(scan): recognize the "all" framework keyword in any casing
+    (#6060)
+  * fix(diff): prevent spreadsheet formula injection in diff
+    summary CSV (#5859)
+  * feat(networkpolicy): report Unknown when unsupported CNI policy
+    may apply (#6044)
+  * feat(predict): support markdown output format for kubescape
+    predict pss (#6037)
+  * fix(opaprocessor): fix the redaction edge cases left from #6004
+    (#6025)
+  * test(cel): cover the resource limit and request controls in the
+    parity harness (#6048)
+  * fix(scan): warn when the security view ignores compliance
+    thresholds (#6024)
+  * fix(cautils): make remote git repository cloning context-aware
+    (#4936)
+  * fix(cautils): report unreadable subfolders and
+    workspace-escaping files in NotInBuildSkips (#6022)
+  * fix(scan): preserve description and remediation for custom CEL
+    policies (#6047)
+  * feat(completion): add flag value completions for patch and
+    predict pss (#6040)
+  * fix(cautils): accept a UTF-16 ignore file that holds a literal
+    U+FFFD (#6033)
+  * fix(scan): keep RBAC context when the kind filter prunes
+    resources (#6049)
+  * fix(reportcrypto): preserve and decrypt clusterName in
+    encrypted reports (#6042)
+  * test(cel): refresh the parity fixtures to regolibrary v2.0.39
+    (#6046)
+  * fix(cautils): don't print the user name of a Helm values
+    redirect in errors (#6031)
+  * fix(cautils): hide the Helm values URL password when it holds a
+    raw '@' (#6029)
+  * fix(predict): prevent symlink following and enforce 0600
+    permissions on --output (CWE-59 / CWE-732) (#5983)
+  * fix(fix): fail on an unusable --container-profile before
+    writing (#5985)
+  * perf(resourcehandler): optimize namespace filter lookups
+    (#5994)
+  * fix(policyhandler): prevent nil pointer panics in
+    PolicyHandler, TimedCache, and registry sweep (#5699)
+  * perf(mcpserver): cache service selectors during exposure
+    matching (#5996)
+  * fix(core): prevent nil pointer panics in ProgressHandler
+    methods and terminal display helpers (#5690) (#5692)
+  * fix(scan): decode UTF-16 .kubescapeignore files before matching
+    patterns (#5987)
+  * fix(fleet): prevent nil pointer panics in ClusterResult
+    methods, framework helpers, and fleet printer (#5687) (#5688)
+  * fix(resourcehandler): say why nothing was scanned when every
+    input was skipped (#6003)
+  * fix(reportcrypto): decrypt pod volume source references (#6013)
+  * fix(pss): treat a volume with no source as emptyDir (#6005)
+  * fix(scan): enforce strict release-tag validation for
+    controlsVersion (CWE-20 / CWE-22) (#5984)
+  * docs(helm): clarify the 100 MiB decompressed chart limit
+    (#6014)
+  * fix(diff): preserve image attribution for duplicate findings
+    (#6010)
+  * feat(mcpserver): annotate tools with readOnlyHint and populate
+    structured output (#5986)
+  * docs: use scan framework all for CI threshold steps (#6001)
+  * test: resolve symlinks in paths built from the checkout (#5990)
+  * fix(cautils): list what a Kustomize folder input leaves out of
+    its build (#5992)
+  * fix(terraform): leave out typed resources when try() hides an
+    unset value in a nested block (#5978)
+  * fix(cautils): report Kustomize root discovery errors (#6017)
+  * fix(opaprocessor): mask more common credential forms in args
+    and annotations (#6004)
+  * fix(cautils): skip non-framework JSON files in
+    setUseArtifactsFrom and GetFrameworks (#5972)
+  * perf(cautils): optimize covered posture scope indexing (#5982)
+  * test(policy): cover cel namespace fixtures and skipped
+    evaluations (#6002)
+  * fix(anonymizer): hide and encrypt a single related object
+    (#6011)
+  * fix(terraform): match a module source to its folder when only
+    the case differs (#5976)
+  * fix(core): anchor directory collision PathFilter at resolvedDir
+    for symlinked scan roots (#5973)
+  * chore(cel): bump cel-admission-library to v0.16 (#5988)
+  * fix(terraform): scan a module in a module call loop only once
+    (#5977)
+  * feat(image-scan): let image vulnerability exceptions expire
+    with an optional expirationDate field (#6015)
+  * perf: cache ClusterSecurityException namespace selector
+    resolution (#5949)
+  * fix(printers): prevent nil pointer panics in PdfPrinter and
+    PrometheusPrinter methods (#5695) (#5697)
+  * docs(helm): document KUBESCAPE_MAX_FILE_SIZE scope and Helm
+    loader parity (#5802)
+  * feat(diff): support gitlab-container-scanning output format for
+    image diffs (#5936)
+  * fix(cautils): list unreadable subfolders when the scan input is
+    a Kustomize folder (#5950)
+  * build(deps): bump helm.sh/helm/v3 from 3.21.4 to 3.22.1 (#5963)
+  * fix(terraform): module call follow-ups: single .tf file input,
+    relative scan root, fallback readiness (#5903)
+  * perf(printer): decode a manifest once for all its fix
+    expressions (#5967)
+  * fix(escalate-roles): flag an empty resourceName with the
+    wildcard verb (#5955)
+  * fix(cautils): report a nested kustomization that fails to
+    render (#5954)
+  * fix(mcp): read BOM-encoded reports in explain_control and
+    remediation tools (#5956)
+  * build(deps): bump github.com/openvex/go-vex from 0.2.7 to 0.2.9
+    (#5960)
+  * ci: bump github/codeql-action/upload-sarif from 4.39.4 to
+    4.39.5 (#5966)
+  * feat(policy): scaffold cel policies with policy init (#5948)
+  * build(deps): bump github.com/prometheus/common from 0.73.1 to
+    0.74.0 (#5962)
+  * fix(imagescan): redact and refuse a Grype DB URL whose user
+    info a raw '/', '?' or '#' cut short (#5947)
+  * ci: bump anchore/sbom-action/download-syft from 0.24.3 to
+    0.24.4 (#5965)
+  * fix(imagescan): read a UTF-16 --exceptions file with a byte
+    order mark (#5958)
+  * build(deps): bump the kubernetes group with 6 updates (#5959)
+  * docs(mcp): explain namespace labels and ANALYSIS_UNAVAILABLE
+    for webhook coverage (#5932)
+  * fix(terraform): report kubernetes_manifest with try/can
+    fallbacks hiding unresolved variables in skippedManifests
+    (#5918)
+  * docs(gitlab-ci): clarify MR-pipeline usage for differential
+    security reports (#5942)
+  * fix(diff): preserve evidence paths in GitHub Actions
+    annotations (#5901)
+  * fix: support BOM-encoded scan reports (#5939)
+  * fix(install): accept -v without the leading v (#5915)
+  * fix(escalate-roles): flag empty resourceName with create as
+    escalation (#5912)
+  * feat(mcpserver): support honor_inline_exceptions and exceptions
+    in scan tools (#5907)
+  * fix(cautils): redact Helm values URL passwords that contain
+    '#', '?' or '/' (#5911)
+  * perf(mcpserver): release scanResultStore mutex before
+    marshaling in firstPage (#5920)
+  * fix(imagescan): redact Grype DB URL credentials in logs/errors
+    and reject cleartext HTTP credentials (CWE-532 / CWE-319)
+    (#5927)
+  * feat(scan): support baseline drift gating for image scans
+    against saved image reports (#5937)
+  * feat(diff): support csv output format for posture and
+    vulnerability diffs (#5923)
+  * fix(cautils): skip a folder that can't be read instead of
+    stopping the walk (#5913)
+  * fix(terraform): default pod failure policy condition status
+    (#5902)
+  * fix(download): warn about every output name a bulk framework
+    download ignores (#5917)
+  * feat(mcpserver): adopt standard ruleset format for
+    detect_secret_exposure (#5905)
+  * fix(patch): prevent symlink following and enforce 0600
+    permissions on OCI export output (CWE-59 / CWE-732) (#5928)
+  * fix(printer): report RBAC subject source in JSON and verbose
+    output (#5909)
+  * fix(operator): report commands created before a partial failure
+    (#5249)
+  * fix(prettyprinter): prevent nil receiver and nil writer panics
+    in table printers (#5686)
+  * fix: map Terraform findings to attribute-level source locations
+    (#5842)
+  * fix(rules): report impersonation grants narrowed to named
+    identities (#5892)
+  * feat(policy): support CEL admission policies in policy test
+    (#5881)
+  * fix(imagescan): require opt-in for plaintext HTTP credentials
+    and enforce authority binding in GitLab/Harbor adaptors
+    (CWE-319) (#5888)
+  * fix(plugin): make Claude plugin skills-only for directory
+    validation (#5931)
+  * fix(plugin): bundle Node MCP launcher for Claude validation and
+    remove secret-like placeholders (#5930)
+  * chore(opaprocessor): remove accidentally committed
+    allResourcesMock.json and unzip in memory (#5929)
+  * chore: remove .gitattributes and generate CRLF fixhandler test
+    in Go (#5921)
+  * fix(fleet): surface parallel scan report errors and log tails
+    (#5239)
+  * fix(printer): render step-summary URLs and angle brackets
+    literally (#5246)
+  * fix(scan): validate globs with literal opening braces (#5844)
+  * fix(terraform): report unresolved top-level attribute
+    references (#5869)
+  * fix(terraform): scan local modules with the values their
+    callers pass (#5866)
+  * fix(reporter): prevent nil receiver and nil input panics in
+    ReportEventReceiver and ReportMock (#5683)
+  * fix(resultshandling): prevent nil receiver panics in
+    ResultsHandler methods (#5677) (#5679)
+  * fix(opaprocessor): keep same-named exceptions apart in the
+    exception audit (#5724)
+  * fix(reportcrypto): decrypt control evidence values (#5886)
+  * fix(cautils): redact Helm value URL credentials in errors and
+    enforce safe HTTP redirect policy (CWE-532 / CWE-319) (#5889)
+  * docs: add agent skills plugin marketplace (#5882)
+  * fix(printer): use reportedSource for RBAC subject source paths
+    in CSV and JUnit printers (#5875)
+  * fix(download): warn when bulk framework downloads ignore an
+    output fi… (#5876)
+  * fix(rules): report named pod writes in modify-privileged-pods
+    (#5890)
+  * fix(imagescan): respect the OS defined in the Pod spec (#5865)
+  * fix(terraform): convert volume_device, dns_config option,
+    ephemeral volume_claim_template and on_pod_condition to
+    Kubernetes shapes (#5863)
+  * fix(terraform): report a kubernetes_manifest that can't be
+    resolved (#5878)
+  * fix(terraform): keep Secret data in the fields the scan masks
+    (#5871)
+  * fix(rules): report bind and escalate grants narrowed to named
+    roles (#5891)
+  * fix(scan): read UTF-16 manifests and policy files that have a
+    byte order mark (#5870)
+  * test(version): add unit tests for color output helpers (#5854)
+  * test(scancontract): add unit tests for contract digest helpers
+    (#5853)
+  * feat(diff): support gitlab-codequality output format for MR
+    diff widgets (#5823)
+  * fix(image-scan): normalize GHSA exception casing (#5803)
+  * fix(terraform): leave out only resources with unresolved values
+    (#5856)
+  * test(diff): add unit tests for report scope and normalization
+    helpers (#5855)
+  * fix(metrics): make metrics scrapes read-only (#5848)
+  * fix(terraform): read "true" and "false" on bool arguments as
+    bools (#5857)
+  * fix(httphandler): bound startup service discovery and
+    credentials file reads (CWE-400) (#5840)
+  * feat(mcpserver): add generate_vap tool to emit
+    ValidatingAdmissionPolicy manifests (#5843)
+  * fix(downloader): honor the shared context during retry backoff
+    (#5846)
+  * docs: fix dead NixOS wiki and Grafana dashboard links (#5845)
+  * fix(exceptions): bump opa-utils to v0.0.322 so controlName
+    exceptions stop hiding every control (#5841)
+  * fix(config): bound clusterData.json reads and reject
+    non-regular files in LoadConfig (CWE-400) (#5838)
+  * fix(metrics): do not persist a framework-filtered scrape
+    (#5835)
+  * fix(telemetry): validate OTLP protocol only when telemetry is
+    enabled (#5824)
+  * fix(terraform): drop provider control arguments from manifests
+    (#5827)
+  * fix(httphandler): clear scan state before unblocking cancelled
+    queued scan waiters (#5836)
+  * perf(mcpserver): pre-allocate CVE list and avoid Match struct
+    copies in ReadResource (#5831)
+  * fix(scan): fall back to filepath.Match on doublestar pattern
+    errors (#5813)
+  * fix(config): preserve saved settings during configuration
+    updates (#5815)
+  * fix(terraform): keep source locations per scan, not in a global
+    map (#5825)
+  * fix(watch): bound and validate .helmignore reads in
+    dependencywatch (CWE-400) (#5819)
+  *  perf(mcpserver): encode scan result pages outside the snapshot
+     store lock (#5829)
+  * fix(core): enforce path segment boundary in registryKey.matches
+    (#5822)
+  * fix(listener): bound TLS certificate and key reads and reject
+    non-regular files (CWE-400) (#5821)
+  * fix(scan): verify Helm template file identity (#5812)
+  * fix(exceptions): warn when an exception picks a control by
+    controlName (#5816)
+  * build(deps): bump github.com/containerd/containerd/v2 (#5811)
+  * fix(resourcehandler): trim whitespace from environment
+    variables in k8s resource handler (#5711)
+  * fix(cel): keep scanning a policy matched by several bindings
+    that supply no params (#5761)
+  * fix(fixhandler): handle nil reports in ScanRoots (#5807)
+  * test(update): strengthen colorBuilder colored-output assertion
+    (#5805)
+  * fix(scan): support wildcards in manifest glob directories
+    (#5794)
+  * fix(scan): resolve Helm workload template paths (#5798)
+  * fix(diff): bound github-actions step summary by existing size
+    and truncate at rune boundary (#5792)
+  * fix(scan): keep rendered resources when a helper file fails to
+    parse (#5804)
+  * fix(printer): prefer roleRef.name over other binding paths in
+    rbacSubjectPaths (#5797)
+  * test(cautils): add unit tests for Terraform expression type
+    helpers (#5672)
+  * test(fixhandler): add unit tests for rescan metadata helpers
+    (#5668)
+  * test(fixhandler): add unit tests for YAML operation parser
+    (#5666)
+  * fix(mcpserver): honor per-caller limits for shared scans
+    (#5774)
+  * test(update): add unit tests for color output helpers (#5674)
+  * test(scancontract): add unit tests for validation helpers
+    (#5670)
+  * fix(terraform): merge override files during scanning (#5776)
+  * fix(cautils): bound and validate Helm chart loading in
+    NewHelmChart (CWE-400) (#5783)
+  * test(watch): make ancestor render dependency test robust to
+    late rename events (#5795)
+  * test(mcpserver): release blocked scans in assertScanReuse test
+    teardown (#5768) (#5786)
+  * feat(diff): support github-actions output format with PR
+    annotations and step summary (#5789)
+  * fix(terraform): convert fields the provider renames or parses
+    (#5773)
+  * feat(mcpserver): support min_severity filter in diff_reports
+    (#5780)
+  * feat(printer): show the Role in SARIF for RBAC subject findings
+    (#5781)
+  * fix(cautils): reject symlinked directories in Helm charts
+    before build (#5777)
+  * fix(cautils): bound and validate Helm value overrides in
+    MergeValues (CWE-400) (#5785)
+  * fix(getter): retry policy file reads during replace on Windows
+    (#5775)
+  * perf(resourcehandler): fast-path dedupeServedVersionAliases to
+    skip redundant key sorting (#5750)
+  * feat(evidence): preserve secret values under --show-secrets
+    (#5694)
+  * feat(mcpserver): expose admission webhook coverage analysis
+    (#5744)
+  * fix(scan): bump kubescape/backend to v0.0.54 (#5729)
+  * fix(getter): retry SaveInFile's rename on Windows while the
+    cache file is open (#5745)
+  * fix(diff): distinguish JUnit findings across package types
+    (#5751)
+  * test(mcpserver): extract scan cache key builders and assert
+    scan reuse in tests (#5678)
+  * fix(fleet): prevent CSV report overwrites (#5701)
+  * fix(mcpserver): use file scope for inline manifest scans
+    (#5747)
+  * fix(printer): report RBAC subject findings on file scans
+    (#5767)
+  * fix(mcpserver): read requested frameworks from the cache when
+    the download fails (#5756)
+  * fix(cautils): bound kustomize build filesystem reads (CWE-400)
+    (#5755)
+  * fix(terraform): keep single list blocks as lists (#5764)
+  * feat(completion): add diff flag and scan --whole-cluster-policy
+    completions (#5766)
+  * fix(getter): bound HTTPPost error response body drain (CWE-400)
+    (#5759)
+  * fix(printer): deterministically order PriorityVector in
+    printAttackTracks without mutating input (#5762)
+  * fix(mcpserver): enforce the retention budget while buliding
+    scan snapshot (#5730)
+  * fix(fix): address Kustomize overlay remediation follow-ups
+    (#5702)
+  * fix(scan): avoid 64KB bufio.Scanner line limit in
+    hasKubernetesManifestSignatures (#5742)
+  * feat(printer): annotate image scan vulnerabilities in
+    github-actions output with step summary (#5719)
+  * fix(printer): point Terraform findings at their resource block
+    (#5731)
+  * fix(printer): strip control characters from resource fields in
+    -v output (#5728)
+  * fix(rules): report named pod grants in
+    attach-ephemeral-container (#5721)
+  * fix(fixhandler): bound and validate CRD file reads in
+    extractCRDsFromChartDir (CWE-400) (#5739)
+  * fix(policy): return an error when no test cases are found
+    (#5741)
+  * fix(scan): bound stdin manifest staging to configured file size
+    limit (CWE-400) (#5736)
+  * perf(opaprocessor): append resource results to the summary in
+    one batch (#5723)
+  * fix(cmd): normalize logger level casing and handle zap success
+    level (#5646)
+  * test(mcpserver): assert scan_manifest min_severity/limit
+    filters take effect (#5696)
+  * test(download): assert explicit sequence in downloadArtifacts
+    deterministic test (#5649)
+  * docs(gitlab-ci): say GitLab merges platform variants of a
+    container finding (#5083)
+  * fix(junit): distinguish image findings by installed package
+    version (#5704)
+  * fix(watch): rescan on Kustomize dependency changes (#5651)
+  * fix(scan): read requested frameworks from the cache when the
+    download fails (#5727)
+  * fix(mcpserver): query-escape namespace and use mcpScanNamespace
+    in control/framework cache keys (#5660)
+  * fix(printer): canonicalize vulnerability severities in
+    setSeverityToSummaryMap and Prometheus image metrics (#5654)
+  * fix(kustomize): tighten reference and origin provenance checks
+    (#5607)
+  * fix(getter): trim and validate release version tag in
+    NewDownloadReleasedPolicyWithVersion (#5656)
+  * fix(reportcrypto): trim whitespace from master key environment
+    variables in GetMasterKeyFromEnv (#5658)
+  * fix(printer): fallback empty namespace to
+    ClusterScopedNamespace in Markdown failed resources table
+    (#5604) (#5705)
+  * fix(httphandler): synchronize global credentials access to
+    prevent data races (#5645)
+  * fix(imagescan): trim and deduplicate vulnerability links and
+    IDs in GitLab image adaptor (#5682)
+  * fix(prettyprinter): ensure deterministic tie-breaking in
+    printImageScanningSummary and sortControlSummaries (#5685)
+  * fix(rules): detect node-proxy grants restricted to named nodes
+    (#5644)
+  * fix(imagescan): sort Harbor vulnerability report mimeTypes
+    deterministically (#5680)
+  * fix(download): propagate errors from bulk control downloads
+    (#5718)
+  * test(fixhandler): add remediation test coverage for
+    initContainers and multi-container workloads (#5693)
+  * fix(terraform): expand count and for_each instances before
+    scanning (#5709)
+  * test(tableprinter): exercise severity colors without a terminal
+    (#5647)
+  * fix(cautils): treat non-semver build versions like a local
+    build in rule gating (#5714)
+  * fix(scan): stop waiting on the update check after 5s or on
+    cancel (#5715)
+  * test(operator): hermetically mock checkOperatorVersion in
+    TestOperatorRemediateCmd_ReasonWarning (#5652)
+  * feat(webhookcoverage): collect webhook configurations and
+    analyze workloads (#5492)
+  * docs(cli-reference): add kubescape prerequisites command
+    (#5382)
+  * docs: document streaming env vars and link implementation doc
+    (#5384)
+  * fix(cautils): normalize and deduplicate namespaces and
+    frameworks in operator scan request payloads (#5618)
+  * fix(gitlab): trim whitespace from vulnerability IDs in
+    gitLabAdvisoryIdentifier (#5628)
+  * fix(terraform): load modules from directories with brackets
+    (#5638)
+  * fix(printer): resolve Kustomize and Helm evidence lines for
+    container fields (#5636)
+  * fix(prettyprinter): ensure deterministic tie-breaking in
+    getSortPackageScores and getSortedCVEsBySeverity (#5624)
+  * fix(download): download artifacts in deterministic order in
+    downloadArtifacts (#5622)
+  * fix(cautils): trim whitespace in ParseIntEnvVar,
+    ParseBoolEnvVar, and ParseDurationEnvVar (#5626)
+  * fix(prettyprinter): normalize severity matching
+    case-insensitively in filterCVEsBySeverities and
+    getFilteredCVEs (#5620)
+  * fix(cautils): sort MapExternalResource output deterministically
+    and avoid duplicate matches (#5616)
+  * fix(junit): always record image property in image scan
+    testsuite properties (#5630)
+  * fix(kustomize): keep origins only if the graph did not change
+    during the build (#5634)
+  * fix(mcpserver): canonicalize control IDs and framework names in
+    scan cache keys (#5633)
+  * fix(tableprinter): normalize image severity strings
+    case-insensitively with whitespace trimming (#5612)
+  * fix(terraform): close remaining dynamic for_each
+    reference-check gaps (#5608)
+  * test(mcpserver): add dispatch-level test for scan_manifest
+    without control_ids (#5605)
+  * fix(cautils): trim whitespace from control ID in GetControlLink
+    documentation URL generation (#5614)
+  * fix(networkpolicy): deterministic attribution for open policies
+    and structured AdmitsNothing flag (#5601)
+  * feat(fix): GitOps-aware surgical remediation for Kustomize
+    overlays (#5462)
+  * fix(completion): preserve typed case and trim selected formats
+    (#5602)
+  * fix(resourcehandler): update manifestloader for
+    findScanObjectResource IMetadata return (#5609)
+  * fix(terraform): harden dynamic for_each reference checks
+    (#5570) (#5590)
+  * fix(kustomize): attribute a resource only to the file Kustomize
+    read (#5573)
+  * fix(scan): preserve local workload source mappings (#5593)
+  * fix(imagescan): don't report an empty link for an ECR finding
+    without a URI (#5442)
+  * fix(resourcesprioritization): preserve shared attack-track
+    cache (#5591)
+  * fix(prometheus): normalize framework names and deduplicate
+    framework compliance metrics (#5584)
+  * fix(helm): include JSON templates in chart scans (#5592)
+  * fix(watch): rescan when Helm chart dependencies change (#5595)
+  * feat(completion): add scan flag value completions (#5578)
+  * feat(mcpserver): add scan_manifest tool to evaluate raw
+    YAML/JSON manifests in memory (#5597)
+  * fix(cautils): trim padded namespaces once at manifest ingestion
+    (#5574)
+  * fix(mcpserver): accept a null namespace in the scan tools
+    (#5441)
+  * fix(shared): normalize severity thresholds and reject
+    explicitly empty severity flags in ValidateCommonScanFlags
+    (#5582)
+  * fix(prettyprinter): trim framework names before filtering
+    compliance frameworks in cluster scan summary (#5586)
+  * fix(networkpolicy): prioritize admitting rules over zero-rule
+    isolating policies in exposure attribution (#5576)
+  * feat(vulnexposure): correlate workload egress network policy
+    exposure with vulnerability findings (#5588)
+  * fix(diff): reject encrypted reports with a clear decryption
+    recommendation (#5580)
+  * test(getter): cover the remaining BOM decode paths in
+    LoadPolicy (#5594)
+  * test(cautils): resolve temp dirs in the patched origin
+    annotation test (#5572)
+  * fix(cmd): reject whitespace and empty namespace filters in
+    ValidateNamespaceFilters (#5546)
+  * feat(mcpserver): add list_controls_config tool and natural
+    sorting for framework listings (#5455)
+  * fix(mcpserver): avoid per-caller full decode before retention
+    limit check (#5523)
+  * fix(kustomize): close remaining patch attribution gaps (#5547)
+  * fix(terraform): map HPA v2beta2, rbd field names and claim_ref
+    namespace (#5554)
+  * fix(cautils): trim whitespace and skip empty policy identifiers
+    in AppendPolicyIdentifiers (#5542)
+  * fix(cmd): validate empty control identifiers in
+    --include-controls and --skip-controls (#5544)
+  * fix(printer): prevent nil receiver panics in Markdown printer
+    (#5562) (#5563)
+  * fix(printer): prevent nil receiver panics in HTML printer
+    (#5566) (#5567)
+  * fix(printer): prevent nil receiver panics in JUnit printer
+    (#5564) (#5565)
+  * fix(cmd): normalize patch output mode before validation (#5531)
+  * fix(printer): reject source-only ancestors for evidence lines
+    (#5526)
+  * fix(printer): prevent nil receiver panics in CSV printer
+    (#5560) (#5561)
+  * fix(scan): require a registry authority for workload image
+    credentials (#5530)
+  * fix(scan): reject --baseline with --encrypt (#5569)
+  * fix(policytest): normalize target workload kind
+    case-insensitively in Scaffold (#5537)
+  * fix(printer): prevent nil receiver panics in PolicyReport
+    printer (#5558) (#5559)
+  * fix(printer): prevent nil receiver panics in JSON printer
+    (#5551) (#5552)
+  * fix(cel): run the bundled policy for a CEL rule that still
+    holds Rego text (#5540)
+  * fix(cautils): trim explicit target and selector fields in
+    RemediationInfo (#5539)
+  * test(cautils): cover size limits for Kustomize origin reads
+    (#5528)
+  * fix(printer): prevent nil receiver panic in
+    PrettyPrinter.SetWriter (#5553) (#5555)
+  * fix(cautils): trim namespace and normalize whitespace in
+    BuildNamespaceSummariesFromCatalog (#5549)
+  * fix(printer): prevent nil receiver panics in YAML printer
+    (#5556) (#5557)
+  * fix(predict): normalize workload filter and trim whitespace in
+    PSS prediction (#5534)
+  * fix(terraform): expand dynamic blocks before scanning (#5485)
+  * feat(mcpserver): support configurable first-page limit on scan
+    tools (#5496)
+  * fix(httphandler): reject non-regular files and prevent FIFO
+    hangs in namespace filters (CWE-400) (#5490)
+  * ci: bump github.com/mikefarah/yq/v4 from 4.29.1 to 4.54.3
+    (#5007)
+  * fix(kustomize): attribute evidence to the effective overlay
+    patch (#5489)
+  * feat(networkpolicy): classify pod egress exposure (#5510)
+  * ci: bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#5521)
+  * build(deps): bump google.golang.org/api from 0.308.0 to 0.316.0
+    (#5516)
+  * build(deps): bump github.com/sigstore/cosign/v3 from 3.0.6 to
+    3.1.4 (#5518)
+  * build(deps): bump github.com/open-policy-agent/opa from 1.22.0
+    to 1.22.4 (#5517)
+  * ci: bump actions/create-github-app-token from 3.3.0 to 3.4.0
+    (#5520)
+  * ci: bump github/codeql-action/upload-sarif from 4.39.3 to
+    4.39.4 (#5522)
+  * build(deps): bump github.com/johnfercher/maroto/v2 from 2.4.2
+    to 2.4.4 (#5515)
+  * ci: bump actions/setup-go from 7.0.0 to 7.1.0 (#5519)
+  * fix(diff): sanitize control characters and backticks in diff
+    markdown export (#5484)
+  * fix(cautils): specify embedded PortalBase in PolicyRule and
+    Framework struct literals (#5491)
+  * fix(cautils): bound HTTP response body read and prevent
+    allocation panic (CWE-400) (#5493)
+  * fix(diff): sanitize illegal XML 1.0 control characters in diff
+    JUnit export (#5474)
+  * fix(cautils): deduplicate framework names in Policies.Set
+    (#5476)
+  * fix(terraform): unwrap object keys in hasUnresolvableVariables
+    (#5472)
+  * fix(fleet): name each cluster's report inside a directory
+    --output (#5512)
+  * fix(printer): guard against empty and whitespace control IDs in
+    category table links (#5508)
+  * fix(fix): treat ephemeralContainers as container-scoped in Helm
+    values correlation (#5513)
+  * fix(cmd): trim whitespace from account and access-key flags in
+    flagValidationDownload (#5480)
+  * fix(shared): trim whitespace in registry credentials validation
+    (#5503)
+  * fix(installer): reset terminal colors on stderr at exit (#5486)
+  * fix(cautils): trim surrounding whitespace in NormalizeImageName
+    (#5478)
+  * fix(mcpserver): allow null in the exclude_controls schema
+    (#5487)
+  * fix(httphandler): trim whitespace and fallback empty values in
+    envToString and envToBool (#5482)
+  * fix(cautils): use bounded and non-blocking file reader in
+    kustomize origin analysis (#5494)
+  * fix(cmd): trim whitespace from account ID in list command
+    validation (#5506)
+  * fix(webhookcoverage): decide the conservative Indeterminate
+    cases from #5469 (#5488)
+  * fix(prometheus): sanitize null bytes in Prometheus label values
+    (#5501)
+  * feat(operator): enforce min operator version and show dry-run
+    plan for patch remediation (#5396)
+  * feat(mcpserver): paginate scan completed results (#5398)
+  * test(printer): cover nil summary controls row paths in CSV
+    printer (#5389)
+  * fix(rules): ignore invalid pod names in
+    assign-serviceaccount-to-pod overlap (#5391)
+  * test(scan): add unit tests for ordinaryCLIOverrides (#5386)
+  * fix(mcpserver): pass canonical control ID to ControlStatus and
+    FailedRules in explain_control (#5390)
+  * fix(terraform): map legacy PDB to policy/v1beta1, matchFields
+    array, targetWWNs, and cephfs (#5388)
+  * feat(evidence): resolve line numbers for Kustomize and Helm
+    templates… (#5344)
+  * feat(fix): correlate and propose values.yaml remediation for
+    Helm misconfigurations (#5463)
+  * fix(printer): fallback empty namespace to
+    ClusterScopedNamespace in namespace summary table (#5433)
+  * fix(mcpserver): treat an unset exclude_controls as no filter
+    (#5468)
+  * feat(webhookcoverage): add admission webhook matching library
+    (#5448)
+  * fix(policytest): stop Compare from reordering the caller's path
+    lists (#5435)
+  * fix(fix): don't suggest a capabilities drop on a container that
+    drops ALL (#5440)
+  * fix(printer): prevent nil writer panic in JSON printer (#5401)
+    (#5403)
+  * fix(kustomize): reject origin annotations altered by
+    transformations (#4876)
+  * fix(printer): prevent nil receiver and uninitialized
+    mainPrinter panics in Pretty printer (#5405)
+  * fix(printer): prevent nil receiver panics in CycloneDX and SPDX
+    printers (#5438) (#5458)
+  * fix(diff): reject control granularity for image reports and
+    name vulnerabilities in gate (#5402)
+  * fix(printer): prevent nil writer and nil receiver panics in
+    GitLab container scanning printer (#5408)
+  * fix(printer): prevent nil receiver panics in Exceptions printer
+    (#5425) (#5430)
+  * fix(cautils): attribute Kustomize resources to their file when
+    TMPDIR is a symlink (#5436)
+  * fix(lsp): avoid hanging on named-pipe manifests (#5395)
+  * feat(terraform): support admission webhooks, storage class,
+    ingress class, and cluster infrastructure resources (#5443)
+  * test(printer): make jsonStream sticky-error test detect writes
+    after failure (#5383)
+  * fix(rules): report named pod write and exec grants in
+    weak-namespace-pod-rce (#5451)
+  * fix(printer): prevent nil receiver and nil
+    DirectoryContextMetadata panics in SARIF printer (#5418)
+    (#5419)
+  * fix(cautils): prevent nil map assignment panic in
+    isRuleKubescapeVersionCompatible (#5426)
+  * fix(resourcehandler): scan repositories reached through a
+    symlink (#5392)
+  * test(watch): drain the backend in tests that drive the watcher
+    by hand (#5460)
+  * fix(cautils): reject surrounding whitespace in config URL
+    validation (#5428)
+  * fix(getter): handle UTF-8 BOM in policy inputs (#5379)
+  * fix(terraform): evaluate can() function and compound
+    expressions in hasUnresolvableVariables (#5457)
+  * fix(printer): prevent nil receiver panics in GitLab SAST and
+    CodeQuality printers (#5422) (#5423)
+  * fix(install): reset terminal colors on exit (#5446)
+  * feat(mcpserver): support keyword search and natural sorting on
+    list_controls tool (#5449)
+  * fix(report): preserve v1 resource IDs and finding order (#5397)
+  * feat(diff): add summary json, yaml and csv output for image
+    vulnerability diffs (#5387)
+  * fix(core): bound OperatorCommand creation with the operator
+    timeout (#5454)
+  * fix(cautils): prevent nil pointer panics in ControlIdentifiers
+    and ControlMatchesAny (#5409)
+  * fix(scan): prevent nil pointer panics in deriveTimeoutContext
+    (#5420) (#5421)
+  * fix(printer): ignore typed-nil framework and control summaries
+    (#5453)
+  * fix(patch): prevent nil pointer panic in validateImagePatchInfo
+    (#5411)
+  * fix(operator): prevent nil pointer panic when OperatorInfo is
+    nil in scan commands (#5416)
+  * test(lsp): add unit tests for LSP command and ClaimStdout
+    (#5326)
+  * feat(kustomize): name the overlay that patched a value in
+    --show-evidence (#5340) (#5343)
+  * fix(cautils): prevent nil pointer panics on LocalConfig and
+    ClusterConfig getter methods (#5413)
+  * fix(cmd): trim whitespace from KS_LOGGER, KS_CACHE_DIR, and
+    KS_LOGGER_NAME environment variables (#5431)
+  * test(printer): align nil-writer error assertions with
+    PrepareOutput (#5394)
+  * fix(rules): read null securityContext as unset and cover
+    ReplicaSets in host-users-root-workload (#5346)
+  * fix(scan): name a manifest read from stdin stdin.yaml in
+    reports (#5300)
+  * feat(operator): add patch action to remediate CLI subcommand
+    (#4904)
+  * fix(install): preserve existing kubescape.exe on failed Windows
+    upgrade (#5329)
+  * fix(cautils): prevent nil pointer panic and nil map assignment
+    in Policies.Set (#5369)
+  * fix(score): prevent nil pointer panics on uninitialized
+    ScoreWrapper and nil SessionObj (#5367)
+  * fix(prometheus): prevent nil pointer panics on nil writer in
+    Score and ActionPrint (#5352)
+  * fix(printer): prevent nil pointer panics on nil writer in SARIF
+    printer (#5360)
+  * fix(printer): prevent nil writer panic in PDF printer (#5322)
+    (#5323)
+  * fix(getter): let scan control find a control by its name
+    (#5296)
+  * fix(printer): prevent nil writer panics across all result
+    printers via PrepareOutput (#5363)
+  * fix(sarif): assign category to image run in combined
+    single-image scan (#5333)
+  * fix(prettyprinter): omit --namespace for cluster-scoped
+    workloads in cluster scan (#5335)
+  * test(scan): add unit tests for contract provenance helpers
+    (#5328)
+  * fix(prerequisites): honor --kube-context and KUBECONFIG when
+    choosing the cluster (#5303)
+  * fix(printer): prevent nil pointer panics on nil writer in
+    GitLab SAST and CodeQuality printers (#5356)
+  * fix(mcpserver): normalize failed paths and report base_path
+    exclusions in explain_control (#5306)
+  * fix(printer): write the default report inside --output . and
+    --output .. (#5298)
+  * fix(cel): collect ControlConfigurations for binding paramRefs
+    (#5336)
+  * feat(terraform): support storage, policy, autoscaling, and
+    scheduling resources (#5342)
+  * fix(printer): prevent nil writer panic in CycloneDX printer
+    (#5324) (#5325)
+  * fix(printer): prevent nil writer panics and nil summary
+    controls in CSV printer (#5316) (#5317)
+  * fix(printer): keep raw control ID as failure key in exceptions
+    printer (#5308)
+  * fix(printer): prevent nil writer panic in SPDX printer (#5327)
+    (#5330)
+  * fix(printer): prevent nil pointer panics on nil status,
+    resource list, session, and writer in Markdown printer (#5313)
+    (#5314)
+  * fix(scan): handle UTF-8 BOM in ignore files (#5339)
+  * fix(config): preserve symlink parent paths in loading and
+    reports (#5304)
+  * fix(rules): ignore TokenRequest grants narrowed to "" or "*" in
+    weak-namespace-token-access (#5347)
+  * fix(prettyprinter): render highest-stake workloads when one is
+    present and handle nil source (#5315)
+  * fix(rules): report pod creation through server-side apply in
+    assign-serviceaccount-to-pod (#5348)
+  * test(printer): add unit tests for jsonStream framing and sticky
+    errors (#5331)
+  * fix(terraform): enforce size limit on converted coalesce result
+    (#5307)
+  * fix(printer): prevent nil writer, nil session, and nil summary
+    controls panics in PolicyReport printer (#5318) (#5319)
+  * feat(mcpserver): support CLI scan filters and severity sorting
+    on live scan tools (#5365)
+  * fix(fixhandler): prevent nil pointer panic on nil FixInfo and
+    validate empty patch destination (#5371)
+  * fix(printer): prevent nil writer and nil controls panics in
+    HTML printer (#5320) (#5321)
+  * test(scan): clear the parsed kubeconfig around the cluster
+    SARIF test (#5361)
+  * fix(terraform): evaluate coalesce arguments in order when
+    checking unresolvable variables (#5272)
+  * build: add s390x to the CLI release matrix (#5283)
+  * fix(mcpserver): add resource details to configuration drift
+    errors (#5294)
+  * fix(anonymizer): hide the ignore file the loader recorded for a
+    skipped input (#5288)
+  * feat(completion): preserve typed case prefix for list and
+    download suggestions (#5289)
+  * fix(cmd): give controller-runtime a logger so a long scan does
+    not print a stack trace (#5287)
+  * fix(opaprocessor): apply namespace selectors to Namespace
+    objects by name (#5291)
+  * fix(cautils): keep git metadata when the branch section names
+    no usable remote (#5293)
+  * fix(scan): anchor an exclude pattern that starts with ./ at the
+    scan root (#5285)
+  * fix(rules): restrict namespace-less Role pairing to matching
+    release namespace (#5264)
+  * fix(cautils): read a JSON manifest that starts with a UTF-8 BOM
+    (#5282)
+  * fix(scan): reject empty or whitespace contract flag value
+    (#5267)
+  * fix(terraform): take the provider default when try() catches a
+    missing key of a known value (#5277)
+  * fix(printer): prevent nil pointer panics on nil session,
+    report, and controls in resource table printers (#5260) (#5261)
+  * fix(printer): prevent nil pointer panics on nil controls,
+    status, resources, and writer in JUnit printer (#5270) (#5271)
+  * feat(completion): add list and download value suggestions
+    (#5266)
+  * fix(results): allow SARIF output for live cluster scans (#5269)
+  * docs: remove deprecated roadmap page (#5268)
+  * fix(printer): prevent nil pointer panics on nil status,
+    counters, and resources in configuration table printer (#5258)
+    (#5259)
+  * test(reportcrypto): strengthen empty-name non-RBAC vector
+    assertions (#5257)
+  * fix(printer): prevent empty control ID wildcard exceptions and
+    nil writer panic in exceptions printer (#5262) (#5263)
+  * test(printer): pin C-0012 evidence down to the env var and
+    ConfigMap key (#5278)
+  * fix(custom-rules): accept a leading --- before a VAP preamble
+    or an empty document (#5275)
+  * fix(terraform): preserve provider defaults when unused fallback
+    references an unresolvable variable (#5234)
+  * fix(anonymizer): hide the ignore file path of a skipped input
+    (#5256)
+  * feat(resourcehandler): configurable parallel resource pulls and
+    429 adaptive backoff (#5237)
+  * feat(mcpserver): add explain_control tool (#5176)
+  * fix(imagescan): reject unknown fields when loading image
+    exceptions (#5250)
+  * fix(cautils): prevent nil pointer panics in effective status
+    functions (#5214)
+  * fix(watch): respect relative kustomization watch roots (#5243)
+  * fix(scan): resolve glob inputs from their base directory
+    (#5251)
+  * fix(mcp): use Scale metadata for admission policy matching
+    (#5247)
+  * docs(scan): qualify custom-rules parameter-kind and base score
+    restrictions (#5235)
+  * docs(gitlab-ci): don't suggest SARIF for cluster scans (#5238)
+  * fix(watch): signal the removal of dependency files whose path
+    no longer looks like a file (#5245)
+  * docs: fix typo in cli-reference (#5252)
+  * fix(watch): update AcceptDependencies signature in
+    TestFileWatcherDependenciesAreFiles (#5254)
+  * fix(printer): sanitize illegal control characters in junit xml
+    export (CWE-150) (#5160)
+  * fix(printer): synthesize virtual locations for live cluster
+    SARIF reports (#5167)
+  * fix(install): report latest version lookup failures (#5233)
+  * fix(watch): take only files for a rendered root's dependencies
+    (#5218)
+  * fix(watch): watch the dependencies of kustomizations below the
+    root (#5220)
+  * fix(printer): use mdEscapeInline for heading control IDs and
+    scope vuln table test (#5200)
+  * fix(hostsensor): bound cache file reads and reject non-regular
+    files (CWE-400) (#5202)
+  * fix(cautils): don't take a missing path named helm for a Helm
+    failure (#5210)
+  * chore: add resource details to mcp storage read errors (#5221)
+  * fix(httphandler): bound results file reads and reject
+    non-regular files (CWE-400) (#5201)
+  * fix(watch): drop newly excluded directories when reconciling
+    after an overflow (#5216)
+  * fix(printer): prevent nil pointer panics in configuration table
+    printer (#5191) (#5193)
+  * fix(scan): validate scan-contract and fleet flags and reject
+    them on image scan (#5189) (#5190)
+  * fix(printer): prevent out-of-bounds index panic and nil
+    dereference in table printer utils (#5194) (#5195)
+  * fix(printer): escape Markdown-significant characters in GitHub
+    Actions step-summary table cells (#5186)
+  * fix(fleet): bound child report and log file reads and reject
+    non-regular files (CWE-400) (#5199)
+  * fix(rules): address follow-ups for namespace-less
+    Role/RoleBinding pairing (#5192)
+  * fix(completion): use stable installation paths in shell
+    examples (#5187)
+  * fix(mcp): use live StatefulSet Pods for vulnerability exposure
+    (#5206)
+  * fix(rules): count a CSR named "*" in approve-csr-v1 (#5208)
+  * fix(decrypt): harden sourcePath validation and ID restoration
+    for vectors (#5184)
+  * fix(prometheus): prevent nil pointer panics in metrics counters
+    set methods (#5211) (#5212)
+  * feat(custom-rules): accept multi-document
+    ValidatingAdmissionPolicy bundles (#5182)
+  * fix(scancache): bound cache file reads and reject non-regular
+    files (CWE-400) (#5197)
+  * fix(printer): prevent nil pointer panics in PDF and pretty
+    printer control tables (#5196) (#5198)
+  * fix(scan): reject empty or whitespace --file-path and
+    --chart-path flags and trim surrounding whitespace (#5204)
+  * feat(config): support clusterName in config set and honor cobra
+    writers (#5170)
+  * fix(prettyprinter): stop treating dynamic text and control info
+    as format strings (#5133) (#5134)
+  * fix(terraform): leave provider defaults unset when try() hides
+    an unresolvable reference (#5188)
+  * fix(lsp): keep the diagnostics of files in a skipped folder
+    (#5123)
+  * fix(resourcehandler): recover from per-input ignore-file errors
+    (#5112)
+  * fix(rules): ignore pod writes narrowed to "" or "*" in
+    steal-privileged-pods (#5173)
+  * fix(printer): dedupe markdown escaping helpers and strip C1
+    control characters (#5163)
+  * fix(printer): reject image scan findings in exceptions output
+    (#5135) (#5136)
+  * fix(completion): correct shell completion instructions (#5177)
+  * fix(lsp): tell the user when a scan fails (#5168)
+  * fix(lsp): re-verify disk content after DidOpen registration to
+    close write race (#5174)
+  * fix(rules): pair Roles and RoleBindings that leave out the
+    namespace (#5171)
+  * fix(terraform): apply the provider's default namespace to
+    metadata and RBAC subjects (#5172)
+  * fix(cel): preserve integer types and precision (#5158)
+  * fix(reporter): pass dynamic message as format argument in
+    DisplayMessage (#5157)
+  * fix(printer): sanitize control characters and backticks in
+    github actions output (CWE-150) (#5162)
+  * fix(scan): enforce compliance gate for contract-driven policy
+    scans (#5140)
+  * fix(printer): sanitize backticks and control characters in
+    markdown image tables (CWE-150) (#5121)
+  * fix(lsp): pass dirty=false to docs.open in
+    TestPendingSaveDoesNotBelongToAReopenedDocument (#5164)
+  * fix(fixhandler): quote single-letter and non-canonical boolean
+    strings in FixPathToValidYamlExpression (#5125)
+  * fix(scan): re-evaluate watch dependencies when a kustomization
+    appears (#5115)
+  * fix(decrypt): limit path= sourcePath exemption to RBAC
+    User/Group subjects (#5154)
+  * fix(lsp): register opened document dirty state atomically in
+    DidOpen (#5152)
+  * fix(scancontract): validate output formats case-insensitively
+    and normalize when applied (#5147)
+  * fix(lsp): retain document lifecycle in pending saves (#5114)
+  * fix(cautils): reject YAML keys that collide after JSON
+    conversion (#5113)
+  * test(fix): assert decrypted remediation retains all resources
+    (#5111)
+  * fix(scan): reject empty or whitespace path flags in scan
+    validation (#5126)
+  * fix(rules): stop treating a literal "*" resourceName as a real
+    object (#5142)
+  * fix(resultshandling): resolve a workload's line in its own
+    document after an empty one (#5108)
+  * fix(printer): format N/A for uncalculated compliance scores
+    before rounding (#5129) (#5130)
+  * fix(terraform): apply the provider's
+    automountServiceAccountToken default to pod specs (#5144)
+  * fix(watch): stop watching directories the ignore file now
+    excludes (#5145)
+  * fix(decrypt): restore an RBAC subject's ID from its related
+    objects (#5120)
+  * fix(diff): keep findings unchanged across distro point releases
+    (#5143)
+  * fix(prettyprinter): format N/A for uncalculated framework
+    compliance scores (#5131) (#5132)
+  * fix(resourcehandler): enforce workspace containment for Helm
+    chart-and-file scans (CWE-22) (#5117)
+  * fix(lsp): use POSIX path cleaning for Unix URIs and guard nil
+    reports and empty manifests (#5078)
+  * fix(httphandler): keep metrics output in Prometheus format
+    (#5141)
+  * fix(k8scveindex): parse component names and version bounds
+    case-insensitively (#5128)
+  * fix(lsp): treat a document opened with unsaved changes as dirty
+    (#5110)
+  * fix(printer): keep the existing output file until the scan has
+    a report to write (#4925)
+  * fix(cautils): probe Helm command on Helm render errors and
+    directory generators (#5079)
+  * fix(scan): detect ignore-file changes when metadata is
+    preserved (#5092)
+  * fix(lsp): bound the coordinator wait when a session ends
+    (#5077)
+  * fix(decrypt): preserve local resource IDs for remediation
+    (#5096)
+  * test(core): stop the scan from inside the slow cluster
+    connection (#5076)
+  * fix(printer): format N/A for uncalculated compliance scores in
+    summary footer (#5087)
+  * fix(lsp): scan the other inputs when one has no manifests
+    (#5094)
+  * fix(prerequisites): reject empty or whitespace --kubeconfig
+    flag path (#5098)
+  * fix(resourcehandler): recover valid manifests during
+    multi-input scan when one input fails (#5089)
+  * fix(lsp): keep publishing diagnostics when a manifest in the
+    workspace doesn't parse (#5091)
+  * fix(watch): trigger rescan on edits to Kustomize patch files
+    and dependencies (#5081)
+  * fix(cautils): preserve non-string keys in YAML mapping
+    conversion (#5095) (#5099)
+  * fix(printer): format N/A for uncalculated compliance scores in
+    namespace table view (#5085)
+  * fix(lsp): track document open generation and key coordinator
+    versions by document path (#5100)
+  * fix(printer): read what follows a registry scheme as an image
+    reference only (#5075)
+  * fix(watch): rescan single-file inputs when ignore file changes
+    (#5082)
+  * docs(httphandler): document missing environment variables
+    (#4873)
+  * fix(printer): log output file for image scans and at end of
+    pretty printing (#5058) (#5059)
+  * refactor(mcpserver): deduplicate suggest_fix and
+    apply_remediation, test default allcontrols scan (#5072)
+  * fix(imagescan): prefer embedded metadata and handle nil safely
+    in filterMatchesBasedOnSeverity (#5074)
+  * feat(lsp): add built-in language server (#5064)
+  * fix(fix): validate control selection in core FixInfo and ks.Fix
+    (#5057)
+  * fix(predict): reject empty or whitespace --output and
+    --namespace flags (#5052) (#5054)
+  * fix(scan): recover watch after Kustomize input errors (#5046)
+  * fix(mcpserver): classify k8s api timeouts (#5065)
+  * fix(cautils): normalize rule version bounds in
+    isRuleKubescapeVersionCompatible (#5055)
+  * fix(diff): normalize format and default empty format to pretty
+    in diff (#5039)
+  * fix(core): respect context deadline during cluster connection
+    (#5044)
+  * fix(decrypt): reject empty or whitespace report file path
+    (#5050) (#5051)
+  * fix(printer): keep a source scheme apart from the image name in
+    gitlab-container-scanning (#5061)
+  * fix(workload): prevent nil pointer panic on workload scan
+    without SingleResourceScan (#5042)
+  * fix(scan): follow edits to .kubescapeignore in --watch (#5037)
+  * fix(diff): use escaped relative SARIF artifact URIs (#5047)
+  * fix(printer): sanitize control IDs in GitHub Actions step
+    summary (#5048) (#5049)
+  * feat(printer): surface kev and epss details in gitlab image
+    vulnerability reports (#5038)
+  * fix(fixhandler): edit a JSON manifest in place so a fix keeps
+    what it doesn't touch (#5063)
+  * fix(scan): watch a kustomization or Terraform file input
+    through its directory (#5020)
+  * test(workflows): strengthen fork-guard regression test for OSPS
+    publishing (#4999)
+  * feat(mcpserver): add suggest_fix tool for dry-run remediation
+    diffs (#5032)
+  * feat(diff): add sarif output for image vulnerability diffs in
+    code scanning (#5033)
+  * fix(core): say why an OperatorCommand could not be read when
+    the wait times out (#5023)
+  * fix(fixhandler): enforce base-path containment on Helm
+    FileValues with strvals parser (#5025) (#5026)
+  * chore(k8scveindex): refresh embedded Kubernetes CVE feed
+    (#5024)
+  * fix(scan): keep watching when the first scan fails on input a
+    manifest edit fixes (#5028)
+  * fix(printer): address gitlab-container-scanning follow-ups for
+    issue 5021 (#5031)
+  * fix(patch): reject empty or whitespace --output file path
+    (#5029) (#5030)
+  * chore(deps): bump github.com/zclconf/go-cty from 1.19.0 to
+    1.20.0 (#5009)
+  * fix(printer): neutralize line breaks in markdown table cells
+    (CWE-150) (#4914)
+  * docs(rules): clarify Azure workload-identity semantics in
+    provider-iam-assumption-v1 (#5000)
+  * fix(printer): use --flag=value syntax for cluster context and
+    kubeconfig (#5014)
+  * chore(deps): bump cloud.google.com/go/grafeas from 0.5.0 to
+    0.6.1 (#5008)
+  * chore(deps): bump golang.org/x/mod from 0.42.0 to 0.43.0
+    (#5006)
+  * test(mcpserver): cover storage read cancellation and deadlines
+    (#5002)
+  * fix(terraform): leave an attribute set to null, or an empty ID,
+    out of the manifest (#5018)
+  * fix(opa): require non-empty DSSE signatures in
+    cosign.has_signature (#5010)
+  * feat(diff): add markdown and junit output for image
+    vulnerability diffs (#5011)
+  * chore(deps): bump github.com/quay/claircore from 1.6.2 to 1.6.3
+    (#5005)
+  * fix(terraform): support kubernetes_default_service_account and
+    pluralize ServiceAccount secret and image_pull_secret (#5003)
+  * fix(csv): keep formula-like cells inert after spreadsheet
+    re-export (#5004)
+  * feat(printer): add gitlab-container-scanning output format for
+    image vulnerability findings (#5012)
+  * fix(watch): avoid rename detection with unidentified
+    result-free resources (#4918)
+  * fix(printer): validate cluster context and kubeconfig for shell
+    commands (CWE-78) (#4948)
+  * fix(cmd): check nil kubescape interface in scan subcommands
+    (#4966) (#4967)
+  * fix(cautils): enforce workspace containment for Helm FileValues
+    (CWE-22) (#4986)
+  * fix(exceptions): ensure sound coverage for dot-only regex
+    scopes in exception precedence (#4970)
+  * ci(workflows): guard OSPS baseline publishing against
+    repository forks (#4992)
+  * fix(rules): treat null resourceNames as unrestricted in RBAC
+    rules (#4982)
+  * fix(terraform): convert the provider's quoted numeric fields to
+    numbers (#4981)
+  * fix(rules): skip empty cloud identity annotations in
+    provider-iam-assumption-v1 (#4983)
+  * fix(opa): detect Sigstore bundle signatures in
+    cosign.has_signature for C-0237 (#4980)
+  * fix(csv): consolidate formula-injection safety and verify
+    spreadsheet round-trip (#4993)
+  * fix(operator): retry transient API errors while waiting for
+    OperatorCommands (#4991)
+  * fix(prometheus): neutralize carriage returns in label values
+    (CWE-93) (#4989)
+  * fix(scan): reject cluster-specific and posture-execution flags
+    on image scans (#4978)
+  * fix(resultshandling): keep timed-out controls at 0 when a
+    severity filter recomputes the score (#4972)
+  * fix(printer): reject image scan findings in github-actions
+    output (#4973) (#4974)
+  * fix(scan): reject github-actions format when combined with
+    image scanning (#4975) (#4976)
+  * fix(printer): keep a GitLab Code Quality fingerprint when the
+    resource moves in its file (#4933)
+  * fix(cautils): preserve Ingress backend service port object
+    shape and default pathType (#4929)
+  * fix(fixhandler): run renderer.bat for kustomize directories
+    with ! ^ or [ ] (#4969)
+  * feat(printer): emit image vulnerabilities as
+    ClusterPolicyReports in policyreport output (#4979)
+  * feat(scan): add --watch for continuous scanning of local
+    manifests (#4937)
+  * fix(exceptions): let a primary exception cover framework names
+    with dots (#4963)
+  * test(printer): cover image fallback with nil posture reports in
+    JUnit, SARIF, and HTML (#4958)
+  * fix(fixhandler): validate resolved kustomize path before script
+    emission (#4961)
+  * fix(watch): pair a renamed resource's findings when one side is
+    incomparable (#4935)
+  * fix(watch): keep reading fsnotify's events while registering
+    directories (#4891)
+  * docs: replace architecture PNGs with themed SVG diagrams
+    (#4944)
+  * fix(opaprocessor): do not subtract unscored control sentinel
+    during reweightComplianceScores (#4956) (#4957)
+  * fix(terraform): convert downward_api to downwardAPI (#4952)
+  * fix(printer): guard nil posture report and fallback to image
+    scan (#4939)
+  * fix(prometheus): guard nil posture report and fallback to image
+    scan (#4945)
+  * fix(fixhandler): prevent command injection in post-renderer
+    scripts (CWE-78) (#4950)
+  * fix(cmd): check nil kubescape interface in list and patch
+    subcommands (#4943)
+  * fix(mcpserver): normalize relative and symlinked roots in
+    openFileUnderRoot (CWE-22) (#4923)
+  * fix(rules): do not report create-only secret grants in
+    weak-namespace-token-access-v1 (#4930)
+  * fix: honor SecurityException API-group constraints (#3955)
+  * fix(terraform): support NetworkPolicy and missing unversioned
+    Kubernetes resources (#4898)
+  * docs(providers): list Red Hat Quay provider (#4924)
+  * fix(csv): prevent formula injection bypass via leading
+    whitespace (CWE-1236) (#4921)
+  * fix(rules): show the patch grant behind a cross-role create in
+    create-persistentvolumes-v1 evidence (#4940)
+  * fix(rules): handle null and wildcard resourceNames in
+    assign-serviceaccount-to-pod-v1 (#4927)
+  * docs(fleet): document --parallel (#4931)
+  * fix(resultshandling): do not subtract unscored control sentinel
+    from compliance score (#4942)
+  * test(fixhandler): add symlink-root regression coverage for
+    rooted manifest access (#4919)
+  * ci(workflows): run Windows-tagged core tests in PR scanner
+    (#4908)
+  * fix(terraform): replace null with the default for a
+    non-nullable variable (#4887)
+  * feat(core): add LocalScanner for repeated scans of local
+    manifests (#4902)
+  * fix(core): bound blob reads and reject non-regular files in
+    image scanning (CWE-400) (#4879)
+  * feat(scan): add --contract-allow flag to filter applied
+    contract sections (#4907)
+  * fix(rules): do not flag status modification rules on empty or
+    invalid resourceNames (#4901)
+  * fix(config): check nil kubescape interface across subcommands
+    and validate view format (#4586)
+  * feat(printer): add gitlab-codequality output format for merge
+    request widget findings (#4909)
+  * feat(printer): add CSV output for image vulnerability scans and
+    scan-images reports (#4903)
+  * fix(terraform): scan kubernetes_role_v1 and other v1 RBAC
+    resources (#4893)
+  * fix(rules): guard create-serviceaccount-token-v1 with
+    resourceNames (#4896)
+  * fix(core): prevent nil pointer dereference in Scan and
+    ScanImage (#4882)
+  * fix(hostsensor): prevent path traversal in cache file paths
+    (CWE-22) (#4912)
+  * test(opaprocessor): fix struct literal and harden wholecluster
+    drift guard (#4897)
+  * fix(fixhandler): normalize relative and symlinked os.Root names
+    (#4894)
+  * feat(mcpserver): serve the read tools from storage's
+    pkg/mcp/tools (#4875)
+  * fix(cautils): guard against nil ScanInfo receiver calls and
+    scanExceptionRecorder (#4899)
+  * fix(cautils): bound config reads and validate regular files in
+    customerloader (CWE-400) (#4880)
+  * fix(printer): handle missing posture reports across result
+    printers (#4871)
+  * fix(terraform): keep Kubernetes initialisms like hostPID when
+    converting typed resource fields (#4892)
+  * fix(rules): do not treat resourceNames [""] as a named secret
+    (#4872)
+  * test(anonymizer): assert RBAC binding references match
+    resources (#4906)
+  * fix(terraform): count an object's attributes in length()
+    (#4885)
+  * feat(watch): add a scan baseline that detects renamed manifests
+    (#4868)
+  * feat(fleet): scan contexts in parallel processes behind
+    --parallel (#4828)
+  * fix(watch): signal changes to Terraform and Helm files a scan
+    reads (#4889)
+  * test(opaprocessor): retry an inconclusive attempt in the
+    control timeout test (#4883)
+  * fix(core): guard against nil parameters in SetCachedConfig and
+    ViewCachedConfig (#4874)
+  * docs: remove stale optimization plan (#4869)
+  * feat(terraform): resolve tfvars files, locals and built-in
+    functions when scanning Terraform (#4815)
+
+-------------------------------------------------------------------
 Sun Nov 15 10:13:52 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 4.0.21:
