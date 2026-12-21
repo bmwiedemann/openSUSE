@@ -1,0 +1,6 @@
+# The upstream testsuite uses intentionally empty files (for example an
+# empty /proc/cpuinfo to mean "no file content") and identical recorded
+# helpers in many test directories, so these checks are expected there.
+addFilter("zero-length .*/virt-what-tests/tests/")
+addFilter("hidden-file-or-dir .*/virt-what-tests/tests/docker/")
+addFilter("files-duplicate .*/virt-what-tests/tests/")

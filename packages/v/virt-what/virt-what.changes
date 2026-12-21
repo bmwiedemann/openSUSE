@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 13 22:43:14 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the virt-what-tests subpackage with the upstream testsuite.
+  Run /usr/libexec/virt-what-tests/run to test the installed
+  virt-what; on Leap 15 use /usr/lib/virt-what-tests/run.
+
+-------------------------------------------------------------------
 Mon Jan 27 16:08:35 MST 2025 - carnold@suse.com
 
 - update to 1.27:
