@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec 16 09:13:59 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to tag SDK-1.4.370.0
+  * New: VK_GOOGLE_hdr_SMPTE_ST_2094_50_metadata,
+    VK_KHR_maintenance12,
+    VK_EXT_vertex_address_binding_unrestricted,
+    VK_NV_internal_handle,
+    VK_AMDX_multi_level_acceleration_structure,
+    VK_EXT_cooperative_vector,
+    VK_EXT_external_semaphore_drm_syncobj,
+    VK_EXT_shader_early_and_late_fragment_tests,
+    VK_NV_ycbcr_image_mip1maps.
+
+-------------------------------------------------------------------
 Mon Sep 28 22:57:54 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to tag SDK-1.4.363.0
