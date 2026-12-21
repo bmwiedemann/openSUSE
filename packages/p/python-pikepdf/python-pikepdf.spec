@@ -18,7 +18,7 @@
 
 
 Name:           python-pikepdf
-Version:        10.18.4
+Version:        10.18.5
 Release:        0
 Summary:        Read and write PDFs with Python, powered by qpdf
 License:        MPL-2.0
