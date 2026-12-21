@@ -17,17 +17,13 @@
 
 
 %define flavor @BUILD_FLAVOR@%nil
-#
-# preamble is present twice, watch out.
-# buildtest with BUILD_ORIG=1 too.
-#
-%if "%flavor" != "mini"
 
 # Create proper conflicts to make sure we require all from one version
 # p:   Conflict string, eg if you need them all for requires instead
 #      Default value Conflicts:
 # c:   copmare string ie "<" or ">=", must be defined
 # v:   version string ie. "< 42.3.4" or ">= 15.0.2.1", must be defined
+#
 %define devel_conflicts(p:c:v:) \
 %define preamble_string %{-p:%{-p*}}%{!-p:Conflicts:} \
 %define comparator %{-c:%{-c*}}%{!-c:%{error:Comparator not defined}} \
@@ -42,13 +38,16 @@
 %preamble_string libswscale-devel %comparator %conflicts_version \
 %nil
 
+%if "%flavor" != "mini"
+#
 # Many programs only look for one decoder and implement no fallback to other
 # drivers or codecs. For this reason, the decoder list is trimmed in
 # BUILD_ORIG=0 so that no decoder with potential to initialization failure
 # (mostly concerns HW accelerators) ever becomes first preference, even if that
 # means completely throwing away an entire codec (group of decoders).
-
+#
 # By default, start with a disabled state
+#
 %bcond_with    amf_sdk
 %bcond_with    amrwb
 %bcond_with    cuda_sdk
@@ -61,13 +60,15 @@
 %bcond_with    xvid
 
 # Then we enable them one by one for various targets
+#
 %if 0%{?BUILD_ORIG}
 %bcond_without amf_sdk
 %bcond_without cuda_sdk
 %endif
 
 %if 0%{?suse_version} >= 1699
-# TW has all the deps
+# TW has everything
+#
 %bcond_without amrwb
 %bcond_without codec2
 %bcond_without mysofa
@@ -78,6 +79,7 @@
 %bcond_without xvid
 %elif 0%{?suse_version} >= 1600
 # Leap 16 is missing xvid
+#
 %bcond_without amrwb
 %bcond_without codec2
 %bcond_without mysofa
@@ -87,6 +89,7 @@
 %bcond_without vulkan
 %else
 # Even fewer things in Leap 15
+#
 %bcond_with codec2
 %bcond_with mysofa
 %bcond_with rubberband
@@ -94,11 +97,22 @@
 %bcond_with vulkan
 %endif
 
-%define _name ffmpeg
+Name:           ffmpeg-9
+
+%else
+#
+# Patches may subtly change internal APIs, so we're sticking %%release in
+# Requires lines. It also conveniently blocks openSUSE libav* being combined
+# with Packman libav*, due to PM's unique %%release numbers.
+# This use of %%release with %%flavor however requires bcnt synchro:
+#
+#!BcntSyncTag:  ffmpeg-9
+Name:           ffmpeg-9-mini
+%endif
+
 %define _lower_reject 9
 %define _upper_reject 10
 
-Name:           ffmpeg-9
 Version:        9.1
 Release:        0
 Summary:        Set of libraries for working with various multimedia formats
@@ -106,8 +120,8 @@ License:        GPL-3.0-or-later
 Group:          Productivity/Multimedia/Video/Editors and Convertors
 #Git-Clone:     git://source.ffmpeg.org/ffmpeg
 URL:            https://ffmpeg.org/
-Source:         https://www.ffmpeg.org/releases/%_name-%version.tar.xz
-Source2:        https://www.ffmpeg.org/releases/%_name-%version.tar.xz.asc
+Source:         https://www.ffmpeg.org/releases/ffmpeg-%version.tar.xz
+Source2:        https://www.ffmpeg.org/releases/ffmpeg-%version.tar.xz.asc
 Source3:        ffmpeg-9-rpmlintrc
 Source4:        enable_decoders
 Source5:        enable_encoders
@@ -115,6 +129,7 @@ Source6:        ffmpeg-dlopen-headers.tar.xz
 Source92:       ffmpeg_get_dlopen_headers.sh
 Source98:       http://ffmpeg.org/ffmpeg-devel.asc#/ffmpeg-9.keyring
 Source99:       baselibs.conf
+Patch1:         vulkan-370.patch
 Patch2:         ffmpeg-new-coder-errors.diff
 Patch3:         ffmpeg-codec-choice.diff
 Patch4:         ffmpeg-4.2-dlopen-fdk_aac.patch
@@ -124,6 +139,12 @@ Patch15:        11013-avcodec-decode-clean-up-if-get_hw_frames_parameters-.patch
 Patch16:        fix-CVE-2026-125243.patch
 Patch17:        fix-CVE-2026-125208.patch
 Patch18:        fix-CVE-2026-135733.patch
+
+%if "%flavor" == "mini"
+BuildRequires:  c_compiler
+Requires:       this-is-only-for-build-envs
+
+%else
 BuildRequires:  c++_compiler
 BuildRequires:  ladspa-devel
 BuildRequires:  libgsm-devel
@@ -187,7 +208,6 @@ BuildRequires:  pkgconfig(xext)
 BuildRequires:  pkgconfig(zimg) >= 2.7.0
 BuildRequires:  pkgconfig(zlib)
 BuildRequires:  pkgconfig(zvbi-0.2) >= 0.2.28
-
 %if %{with amf_sdk}
 BuildRequires:  AMF-devel
 %endif
@@ -235,13 +255,11 @@ BuildRequires:  pkgconfig(x264)
 %if %{with x265}
 BuildRequires:  pkgconfig(x265)
 %endif
-
 %ifarch x86_64 %x86_64 aarch64
 %if 0%{?suse_version} >= 1550 || 0%{?sle_version} >= 150500
 BuildRequires:  pkgconfig(SvtAv1Enc) >= 0.9.0
 %endif
 %endif
-
 %if %{with vulkan}
 %if 0%{?suse_version} >= 1550 || 0%{?sle_version} >= 150600
 BuildRequires:  pkgconfig(libplacebo) >= 6.292.0
@@ -251,10 +269,10 @@ BuildRequires:  (pkgconfig(libplacebo) >= 4.192.0 with pkgconfig(libplacebo) < 6
 BuildRequires:  pkgconfig(SPIRV-Headers)
 BuildRequires:  pkgconfig(vulkan) >= 1.3.255
 %endif
-
 %if 0%{?suse_version} >= 1550 || 0%{?sle_version} >= 150500
 %ifarch x86_64 %x86_64
 BuildRequires:  pkgconfig(vpl) >= 2.6
+%endif
 %endif
 %endif
 
@@ -288,6 +306,46 @@ This subpackage contains the command-line utilities.
 %if !0%{?BUILD_ORIG}
 This build of ffmpeg is limited in the number of codecs supported.
 %endif
+
+%package libs
+Summary:        Feature/dependency-reduced build of FFmpeg
+Conflicts:      libavcodec63
+Conflicts:      libavdevice63
+Conflicts:      libavfilter12
+Conflicts:      libavformat63
+Conflicts:      libavutil61
+Conflicts:      libswresample7
+Conflicts:      libswscale10
+Requires:       this-is-only-for-build-envs
+
+%description libs
+FFmpeg is a multimedia framework.
+This package contains a cut-down version for building other packages.
+Their testsuites may be unable to complete if they expect a particular
+feature.
+
+%package devel
+Summary:        Header files for feature-reduced FFmpeg build
+Provides:       libavcodec-devel = %version-%release
+Conflicts:      libavcodec-devel
+Provides:       libavdevice-devel = %version-%release
+Conflicts:      libavdevice-devel
+Provides:       libavfilter-devel = %version-%release
+Conflicts:      libavfilter-devel
+Provides:       libavformat-devel = %version-%release
+Conflicts:      libavformat-devel
+Provides:       libavutil-devel = %version-%release
+Conflicts:      libavutil-devel
+Provides:       libswresample-devel = %version-%release
+Conflicts:      libswresample-devel
+Provides:       libswscale-devel = %version-%release
+Conflicts:      libswscale-devel
+Requires:       %name-libs = %version-%release
+Requires:       this-is-only-for-build-envs
+
+%description devel
+FFmpeg is a multimedia framework.
+This package contains the headers accompanying %name.
 
 %package -n libavcodec63
 Summary:        FFmpeg codec library
@@ -517,10 +575,10 @@ pixel format conversion operations.
 This subpackage contains the headers for FFmpeg libswscale.
 
 %prep
-%autosetup -p1 -a6 -n %_name-%version
+%autosetup -p1 -a6 -n ffmpeg-%version
 
 %build
-%ifarch %ix86 x86_64 %arm
+%ifarch %ix86 %x86_64 %arm
 %define _lto_cflags %nil
 %endif
 %if "%_lto_cflags" != ""
@@ -547,6 +605,12 @@ LDFLAGS="%_lto_cflags" \
 	--disable-static \
 	--enable-gpl \
 	--enable-version3 \
+%if "%flavor" == "mini"
+	--disable-asm \
+	--enable-muxers --enable-demuxers \
+	--disable-encoders --disable-decoders \
+	--disable-programs --disable-doc \
+%else
 %if %{with smbclient}
 	--enable-libsmbclient \
 %endif
@@ -670,6 +734,7 @@ LDFLAGS="%_lto_cflags" \
 	--enable-encoder="$(perl -pe 's{^(\w*).*}{$1,}gs' <%_sourcedir/enable_encoders)" \
 	--enable-decoder="$(perl -pe 's{^(\w*).*}{$1,}gs' <%_sourcedir/enable_decoders)" \
 
+%endif
 for i in H264 HEVC VC1 VVC; do
 	grep -q "#define CONFIG_${i}_DECODER 0" config_components.h
 done
@@ -677,6 +742,12 @@ done
 
 cat config.h
 %make_build
+%if "%flavor" != "mini"
+%global extratools aviocat cws2fws ffescape ffeval ffhash fourcc2pixfmt graph2dot ismindex pktdumper probetest qt-faststart seek_print sidxindex trasher
+for i in %extratools; do
+	%make_build "tools/$i"
+done
+%endif
 
 >machine_report.txt >user_report.txt
 for i in lib*/lib*.so.*; do
@@ -692,20 +763,19 @@ if [ -s machine_report.txt ]; then
 	exit 1
 fi
 
-%global extratools aviocat cws2fws ffescape ffeval ffhash fourcc2pixfmt graph2dot ismindex pktdumper probetest qt-faststart seek_print sidxindex trasher
-
-for i in %extratools; do
-	%make_build "tools/$i"
-done
-
 %install
 b="%buildroot"
 %make_install install-man
-rm -Rf "$b/%_datadir/ffmpeg/examples"
+rm -Rfv "$b/%_datadir/ffmpeg/examples"
+%if "%flavor" == "mini"
+rm -Rfv "$b/%_datadir/man"
+%else
 for i in %extratools; do
-	cp -a "tools/$i" "$b/%_bindir/"
+	cp -av "tools/$i" "$b/%_bindir/"
 done
+%endif
 
+%ldconfig_scriptlets libs
 %ldconfig_scriptlets -n libavcodec63
 %ldconfig_scriptlets -n libavdevice63
 %ldconfig_scriptlets -n libavfilter12
@@ -714,6 +784,24 @@ done
 %ldconfig_scriptlets -n libswresample7
 %ldconfig_scriptlets -n libswscale10
 
+%if "%flavor" == "mini"
+%files libs
+%_libdir/libavcodec.so.*
+%_libdir/libavdevice.so.*
+%_libdir/libavfilter.so.*
+%_libdir/libavformat.so.*
+%_libdir/libavutil.so.*
+%_libdir/libswresample.so.*
+%_libdir/libswscale.so.*
+
+%files devel
+%license COPYING.GPLv2 LICENSE.md
+%_libdir/*.so
+%_libdir/pkgconfig/*.pc
+%_includedir/ffmpeg/
+%endif
+
+%if "%flavor" != "mini"
 %files -n ffmpeg
 %doc Changelog CREDITS README.md
 %_bindir/*
@@ -796,132 +884,6 @@ done
 %_libdir/libswscale.so
 %_libdir/pkgconfig/libswscale.pc
 %_mandir/man3/libswscale.3*
-
-%else
-%define _name ffmpeg
-# Patches may subtly change internal APIs, so we're sticking %%release in
-# Requires lines. It also conveniently blocks openSUSE libav* being combined
-# with Packman libav*, due to PM's unique %%release numbers.
-# This use of %%release with %flavor however requires bcnt synchro:
-#
-#!BcntSyncTag:  ffmpeg-9
-Name:           ffmpeg-9-mini
-Version:        9.1
-Release:        0
-Summary:        Set of libraries for working with various multimedia formats
-License:        GPL-3.0-or-later
-URL:            https://ffmpeg.org/
-#Git-Clone:     git://source.ffmpeg.org/ffmpeg
-Source:         https://www.ffmpeg.org/releases/%_name-%version.tar.xz
-Source2:        https://www.ffmpeg.org/releases/%_name-%version.tar.xz.asc
-Source3:        ffmpeg-9-rpmlintrc
-Source98:       http://ffmpeg.org/ffmpeg-devel.asc#/ffmpeg-9.keyring
-Patch3:         ffmpeg-codec-choice.diff
-Patch4:         ffmpeg-4.2-dlopen-fdk_aac.patch
-Patch5:         work-around-abi-break.patch
-Patch10:        ffmpeg-chromium.patch
-Patch15:        11013-avcodec-decode-clean-up-if-get_hw_frames_parameters-.patch
-BuildRequires:  c_compiler
-Requires:       this-is-only-for-build-envs
-
-%description
-FFmpeg is a multimedia framework.
-This package merely builds the API for the sake of other packages.
-
-%package libs
-Summary:        Feature/dependency-reduced build of FFmpeg
-Conflicts:      libavcodec63
-Conflicts:      libavdevice63
-Conflicts:      libavfilter12
-Conflicts:      libavformat63
-Conflicts:      libavutil61
-Conflicts:      libswresample7
-Conflicts:      libswscale10
-Requires:       this-is-only-for-build-envs
-
-%description libs
-FFmpeg is a multimedia framework.
-This package contains a cut-down version for building other packages.
-Their testsuites may be unable to complete if they expect a particular
-feature.
-
-%package devel
-Summary:        Header files for feature-reduced FFmpeg build
-Provides:       libavcodec-devel = %version-%release
-Conflicts:      libavcodec-devel
-Provides:       libavdevice-devel = %version-%release
-Conflicts:      libavdevice-devel
-Provides:       libavfilter-devel = %version-%release
-Conflicts:      libavfilter-devel
-Provides:       libavformat-devel = %version-%release
-Conflicts:      libavformat-devel
-Provides:       libavutil-devel = %version-%release
-Conflicts:      libavutil-devel
-Provides:       libswresample-devel = %version-%release
-Conflicts:      libswresample-devel
-Provides:       libswscale-devel = %version-%release
-Conflicts:      libswscale-devel
-Requires:       %name-libs = %version-%release
-Requires:       this-is-only-for-build-envs
-
-%description devel
-FFmpeg is a multimedia framework.
-This package contains the headers accompanying %name.
-
-%prep
-%autosetup -p1 -n %_name-%version
-
-%build
-# configure is expected to ignore enable-encoder names that cannot be enabled
-# due to absent dependencies.
-#
-%define _lto_cflags %nil
-CFLAGS="%optflags" \
-./configure \
-	--prefix="%_prefix" \
-	--libdir="%_libdir" \
-	--shlibdir="%_libdir" \
-	--incdir="%_includedir/ffmpeg" \
-	--extra-cflags="%optflags" \
-	--optflags="%optflags" \
-	--disable-htmlpages --disable-stripping --disable-x86asm \
-	--disable-static --enable-shared --enable-pic \
-	--enable-gpl --enable-version3 \
-	--enable-muxers \
-	--enable-demuxers \
-	--disable-encoders \
-	--disable-decoders \
-	--enable-encoder="$(perl -pe 's{^(\w*).*}{$1,}gs' <%_sourcedir/enable_encoders)" \
-	--enable-decoder="$(perl -pe 's{^(\w*).*}{$1,}gs' <%_sourcedir/enable_decoders)" \
-	--disable-decoder=h264,hevc,vc1,prores_raw,vvc \
-	--disable-programs --disable-doc
-for i in H264 HEVC VC1 VVC; do
-	grep -q "#define CONFIG_${i}_DECODER 0" config_components.h
-done
-cat config.h
-%make_build
-
-%install
-b="%buildroot"
-%make_install
-rm -Rf "$b/%_datadir/ffmpeg/examples"
-
-%ldconfig_scriptlets libs
-
-%files libs
-%_libdir/libavcodec.so.*
-%_libdir/libavdevice.so.*
-%_libdir/libavfilter.so.*
-%_libdir/libavformat.so.*
-%_libdir/libavutil.so.*
-%_libdir/libswresample.so.*
-%_libdir/libswscale.so.*
-
-%files devel
-%license COPYING.GPLv2 LICENSE.md
-%_libdir/*.so
-%_libdir/pkgconfig/*.pc
-%_includedir/ffmpeg/
 
 %endif
 

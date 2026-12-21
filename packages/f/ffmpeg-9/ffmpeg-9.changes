@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Dec 18 23:11:38 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Add vulkan-370.patch
+
+-------------------------------------------------------------------
 Thu Dec 10 02:21:07 UTC 2026 - Cliff Zhao <qzhao@suse.com>
 
 - CVE-2026-135733: avfilter/f_zmq: bind to the loopback interface by
