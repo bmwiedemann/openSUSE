@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Mon Dec 21 06:26:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.79 (0.1.76, 0.1.77, 0.1.78;
+  nimbra-core 0.1.106): open .eml files and
+  attached messages in Nimbra, click a PDF or
+  photo attachment to open it, Spaces group
+  accounts, IMAP tags are kept as keywords,
+  and assistants can label mail at Triage level.
+- Drag recipients between To, Cc and Bcc,
+  sign-out forgets only this device, the
+  message being written follows the mail text
+  size, and mail can be kept for a week/month.
+- Fixes: Drafts and Sent stuck on big accounts,
+  an expired sign-in keeps downloaded mail,
+  Space starts at the first unread, and Linux
+  Move to / Add a label menus open on hover.
+- Relicense to GPL-3.0-or-later (upstream and
+  nimbra-core); regenerate vendor.tar.zst for
+  nimbra-core 0.1.106, keeping the freetype2
+  unbundle; gpui.patch unchanged.
+
+-------------------------------------------------------------------
 Sun Dec 20 06:00:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.75 (0.1.73, 0.1.74; nimbra-core 0.1.101):

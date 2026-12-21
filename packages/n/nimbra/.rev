@@ -26,4 +26,13 @@
 - gpui.patch unchanged (identical to upstream 0.1.75); vendor re-vendored (freetype2 unbundled).</comment>
     <requestid>1407464</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>b07026df68d8759a744a28a3559acec4</srcmd5>
+    <version>0.1.79</version>
+    <time>1797875561</time>
+    <user>dimstar_suse</user>
+    <comment>Update nimbra to 0.1.79: nimbra-core 0.1.106, .eml opening, Spaces, IMAP tags, relicensed GPL-3.0-or-later.
+- gpui.patch unchanged (identical to upstream 0.1.79); vendor re-vendored (freetype2 unbundled).</comment>
+    <requestid>1407675</requestid>
+  </revision>
 </revisionlist>

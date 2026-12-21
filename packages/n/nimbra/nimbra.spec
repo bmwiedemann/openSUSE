@@ -17,11 +17,11 @@
 
 
 Name:           nimbra
-Version:        0.1.75
+Version:        0.1.79
 Release:        0
 Summary:        A calm, fast native email client
-# Legal-Review-Notice: Nimbra itself is MIT, but the binaries statically
-# link the vendored Rust dependencies.
+# Legal-Review-Notice: Nimbra itself is GPL-3.0-or-later, but the binaries
+# statically link the vendored Rust dependencies.
 # - MPL-2.0 from cssparser, selectors, cssparser-macros, dtoa-short
 #   and option-ext; vendor.tar.zst ships in the src.rpm.
 # - the embedded Geist and Instrument Serif fonts are OFL-1.1.
@@ -29,7 +29,7 @@ Summary:        A calm, fast native email client
 #   declared MIT, from KDE's blur.xml); source ships in the src.rpm.
 # - everything else linked is permissive; the freetype2 amalgam is
 #   system-linked while SQLCipher 4.21.0 builds from vendor.tar.zst.
-License:        MIT AND OFL-1.1 AND Apache-2.0 AND MPL-2.0 AND LGPL-2.1-or-later AND Unicode-3.0 AND ISC AND BSD-2-Clause AND BSD-3-Clause AND CDLA-Permissive-2.0 AND Zlib AND CC0-1.0 AND blessing AND WTFPL
+License:        GPL-3.0-or-later AND OFL-1.1 AND Apache-2.0 AND MPL-2.0 AND LGPL-2.1-or-later AND Unicode-3.0 AND ISC AND BSD-2-Clause AND BSD-3-Clause AND CDLA-Permissive-2.0 AND Zlib AND CC0-1.0 AND blessing AND WTFPL
 URL:            https://github.com/nimbra-mail/desktop
 Source0:        https://github.com/nimbra-mail/desktop/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
