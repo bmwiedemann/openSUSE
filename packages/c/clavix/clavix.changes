@@ -1,0 +1,243 @@
+-------------------------------------------------------------------
+Tue Dec 15 16:25:36 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to version 0.41.1:
+  * Security: locking the vault now ends every SSH agent connection
+    already open, refuses requests on a stopped agent and empties its
+    key store. Before, a connection opened before the lock (e.g. a
+    forwarded agent in an `ssh -A` session) could keep signing with
+    vault keys. Also fixes a race between a lock and the agent's start
+    and checks the uid of each agent client (GHSA-cc96-3gp9-73xq).
+  * Move to rsa 0.10 and ssh-key 0.7: fixes the Marvin Attack timing
+    side channel in RSA (RUSTSEC-2023-0071, GHSA-c38w-74pg-36hr) and
+    brings elliptic-curve 0.14 / crypto-bigint 0.7 (RUSTSEC-2026-0387)
+    and curve25519-dalek 5.1 (RUSTSEC-2026-0620).
+  * Bump p521 to 0.14.1 (RUSTSEC-2026-0662), cookie to 0.18.3
+    (RUSTSEC-2026-0594), url to 2.5.9 (RUSTSEC-2026-0592),
+    serde_json to 1.0.157 (RUSTSEC-2026-0649) and quinn-udp to 0.5.16
+    (RUSTSEC-2026-0538, not compiled into Clavix).
+  * New `clavix item` command line: creates and changes logins,
+    notes and generated SSH keys in the vault of the running,
+    unlocked Clavix. Write-only, off by default (Preferences >
+    Security > Command line).
+  * Vault: keep passkeys and URL rules when an item is edited.
+  * SSH agent: bring the consent prompt to the front and keep it
+    there.
+  * Tray: show the lock state on the icon and in its menu.
+  * UI: show when the next automatic sync is due, keep Ctrl+A in
+    fields, add a copy button to notes, word a zxcvbn estimate apart
+    from measured entropy, add a credit line to the About section.
+  * Bump keepass to 0.18 (KeePass import), rusqlite to 0.43 and zbus.
+  * New phone-approval feature (SSH approvals and signing on a phone
+    paired with the Clavix Approve app, phone-only mode): not enabled
+    in this package, which builds with --no-default-features.
+- Set CARGO_TARGET_DIR in the spec: cargo-packaging 1.2.0
+  (Leap 16.x) does not set it, so the binary ended up under
+  src-tauri/target/ and the install section failed
+- Web UI: clavix-0.41.1-frontend.tar.gz, sha256
+  4e84675a0f36d2ce110200c4fd26e4568c2b7295e35a035d961b982f7def735f
+
+-------------------------------------------------------------------
+Thu Nov 12 08:30:00 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Update to version 0.33.1:
+  * Editor: suggest known usernames in the username fields, drawn
+    as an in-app list.
+  * Bump rustix to 1.1.6 (RUSTSEC-2026-0486).
+- Web UI: clavix-0.33.1-frontend.tar.gz, sha256
+  ddaebadc7e52ce4db0a7d1929e7ae92b6df0b45d8118d8014980d3188e9ac99d
+
+-------------------------------------------------------------------
+Mon Nov  9 08:50:00 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Update to version 0.32.0:
+  * SSH agent: show where a signature goes (session-bind).
+  * SSH agent: sign with ECDSA keys, verify ECDSA host keys.
+  * Flatpak: add a manifest, single instance and start at login
+    inside the sandbox, reach the session and system bus from
+    inside Flatpak (no effect on this package).
+- Upstream moved to https://github.com/clavix-org/clavix, URL, _service
+  and the attestation check follow.
+- Web UI: clavix-0.32.0-frontend.tar.gz, sha256
+  bb8e1596e6dd1483427f808f158195c5f0c90b079ebba058ac63c4abcc26fd7e
+
+-------------------------------------------------------------------
+Tue Nov  3 15:10:00 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Update to version 0.31.0:
+  * Search: Esc clears the query, and a lone match takes Ctrl+C.
+- Back to building from the upstream release tag, with the attested
+  web UI release asset (clavix-0.31.0-frontend.tar.gz, sha256
+  a68bd0cf24b1b8d610f9fdf10e836838a3b2a244115f6d934604d7a3b418b2ea).
+
+-------------------------------------------------------------------
+Tue Nov  3 13:50:41 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Test snapshot 0.30.0+git20261103.8704f97:
+  * The outline on a search's only match is drawn only while the
+    search box has focus, where Ctrl+C/B/T/U actually reach it.
+- vendor.tar.zst: async-executor 1.14.0 -> 1.14.1 (1.14.0 was yanked
+  upstream). Only that crate was swapped in, the .crate checked
+  against the sha256 in Cargo.lock.
+- Web UI built locally from the same commit; sha256:
+  1433fd0f22f277ebada70c567bbd5738740b200ba68e817a2163af2f3887f632
+
+-------------------------------------------------------------------
+Tue Nov  3 10:14:32 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Test snapshot 0.30.0+git20261103.748f47e:
+  * With no item left open, Esc from the list also clears the search
+    query and puts the cursor back in the search box (Enter in the
+    search box moves focus onto the opened row, so Esc never got
+    back to the query).
+- Web UI built locally from the same commit; sha256:
+  828b43c46f7f31fa4ad59a006c89a058e6f412bed0f38941edc41c8b0df7bb80
+
+-------------------------------------------------------------------
+Tue Nov  3 09:38:32 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Test snapshot 0.30.0+git20261103.8ec421e, from the master branch
+  of github.com/paolostivanin/clavix:
+  * Esc in the search box clears the query; with the box already
+    empty it still closes the detail panel.
+  * When a search leaves a single item, it is outlined and
+    Ctrl+C/B/T/U act on it straight from the search box.
+- Web UI built locally from the same commit (no release asset for a
+  snapshot); sha256:
+  6dc88e1a06758157f8f7bf820772f2b40fd80b2463438e094a8c45a74cc479d5
+- vendor.tar.zst kept: src-tauri is unchanged since 0.30.0.
+
+-------------------------------------------------------------------
+Mon Nov  2 09:00:00 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Update to version 0.30.0:
+  * Search also looks inside notes, with a preference to turn it off.
+  * TLS connections trust the system certificate store on top of the
+    bundled roots, so a server behind a private CA works once the CA
+    is added with update-ca-certificates / update-ca-trust.
+  * The UI starts in English for system languages without a
+    translation, and the document language follows the UI language.
+  * The security audit keeps the space between reused-password item
+    names.
+  * The AppStream metainfo now has screenshots; Windows bundle
+    publisher changed (not relevant here).
+- Web UI: clavix-0.30.0-frontend.tar.gz, attestation verified by
+  prepare-vendor.sh; sha256:
+  7fb5775d36327fa89a20eb79c1f3ba54088db45b0f09cbe769f565f4be701c3f
+- Install the third-party licenses file shipped in the web UI
+  (build/THIRD_PARTY_LICENSES.txt) as %license.
+
+-------------------------------------------------------------------
+Fri Oct 30 12:40:00 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Update to version 0.29.0:
+  * The application identifier is now org.clavix.Clavix. The profile
+    directories of the old identifier are migrated on the first
+    start, and a failed move is retried on the next one.
+  * The single-instance guard stays on the old D-Bus name, so
+    upgrading while the old version sits in the tray does not start
+    a second instance.
+  * The update check is now the "update-check" cargo feature.
+  * Upstream ships a desktop file and AppStream metainfo.
+- Build with --no-default-features: the binary has no update check,
+  updates come from the package manager.
+- Install the desktop file and the AppStream metainfo shipped by
+  upstream, validate both in the check section, and drop the
+  package's own clavix.desktop.
+- Use the web UI built by upstream's release workflow
+  (clavix-0.29.0-frontend.tar.gz) instead of building it from
+  node_modules. Its attestation is verified by prepare-vendor.sh;
+  sha256:
+  a3f9b75cb103189b48259a85d125493c762ea54851e96b4ef4a627f365c82c20
+- This drops the nodejs24 BuildRequires, the svelteTesting sed and
+  the inlang plugin cache; vendor.tar.zst now holds only the crates.
+- Drop ExclusiveArch: the prebuilt x86_64 build tools are gone.
+- Add the licenses of the bundled crates and fonts to License.
+- Add the javascriptcoregtk-4.1 BuildRequires.
+
+-------------------------------------------------------------------
+Thu Oct 29 16:36:52 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Refresh vendor.tar.zst without the prebuilt esbuild, oxc-minify
+  and jco-node-fs binaries; the frontend build does not use them.
+
+-------------------------------------------------------------------
+Thu Oct 29 16:02:03 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Link the system libsqlite3 instead of the copy built by the
+  rusqlite "bundled" feature.
+- Build through the cargo_build macro, which embeds the dependency
+  list in the binary with cargo-auditable.
+- Run the Rust unit tests in the check section.
+- Install the scalable SVG icon.
+- Drop the unneeded gcc-c++, openssl and ayatana-appindicator3
+  BuildRequires; the latter is only dlopen()ed at runtime.
+
+-------------------------------------------------------------------
+Thu Oct 29 15:30:00 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Update to version 0.28.0:
+  * Ctrl+Q quits the app.
+  * Add tray icon styles and optional startup in the tray.
+  * Remember the window size and position across restarts, and keep
+    the size when hidden into the tray on Wayland.
+- Build from the upstream v0.28.0 tag (Upellift99/clavix) instead of
+  the master branch of the paolostivanin fork.
+- Refresh vendor.tar.zst.
+
+-------------------------------------------------------------------
+Thu Oct 29 11:11:29 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Update to version 0.27.0+git20261029.2e84d83:
+  * Drop the tao 0.35 Wayland titlebar workaround, dead code since
+    the Tauri 2.12 bump.
+
+-------------------------------------------------------------------
+Thu Oct 29 08:28:41 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Update to version 0.27.0+git20261029.a1a0038:
+  * Rebase on the upstream 0.27.0 release.
+  * Keep the window size when it is hidden into the tray and
+    reopened on KDE Plasma Wayland; it came back at 800x600.
+  * Ctrl+Q quits the app.
+- Bump the versionformat base in _service to 0.27.0.
+- Refresh vendor.tar.zst.
+
+-------------------------------------------------------------------
+Wed Oct 28 20:57:10 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Build from the master branch of the paolostivanin fork through
+  obs_scm; set_version now keeps Version in sync.
+- Update to version 0.26.2+git20261028.9235d72:
+  * Remember the window size, position and maximised state across
+    restarts.
+  * Archive and unarchive vault items; editing an archived item no
+    longer unarchives it.
+  * Tauri 2.12, tauri-plugin-autostart 2.7, zbus 6, keepass 0.17
+    and other dependency updates.
+- Drop tray-style-autostart.patch, wayland-titlebar-buttons.patch
+  and tray-monochrome.png: merged in the source.
+- Refresh vendor.tar.zst for the new lockfiles.
+
+-------------------------------------------------------------------
+Wed Oct 28 15:20:02 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Add wayland-titlebar-buttons.patch:
+  * Drop the input overlay tao stacks over the GTK headerbar on
+    Wayland; after restoring from the tray it made the title bar
+    buttons unclickable until the window was maximised.
+
+-------------------------------------------------------------------
+Wed Oct 28 14:04:00 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Add tray-style-autostart.patch:
+  * Add Color, White and Black tray icon choices.
+  * Add optional login startup with Clavix hidden in the tray.
+- Ship the monochrome tray asset separately as Source3.
+- Apply package patches when generating vendor.tar.zst and refresh
+  vendored dependencies for the autostart plugin.
+
+-------------------------------------------------------------------
+Wed Oct 28 13:00:00 UTC 2026 - Paolo Stivanin <paolo.stivanin@gmail.com>
+
+- Initial package, version 0.26.2
