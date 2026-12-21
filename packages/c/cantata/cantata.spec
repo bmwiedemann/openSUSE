@@ -16,8 +16,8 @@
 #
 
 
+%define __builder ninja
 %define appid dog.unix.cantata.Cantata
-
 Name:           cantata
 Version:        3.5.0
 Release:        0
@@ -25,32 +25,31 @@ Summary:        Client for the Music Player Daemon (MPD)
 License:        GPL-3.0-only
 Group:          Productivity/Multimedia/Sound/Players
 URL:            https://github.com/nullobsi/cantata/
-Source:         https://github.com/nullobsi/cantata/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-
-%if 0%{?suse_version} == 1600 && 0%{?is_opensuse}
-%define gcc_ver 15
-BuildRequires:  gcc%{gcc_ver}
-BuildRequires:  gcc%{gcc_ver}-c++
-%else
-BuildRequires:  gcc-c++
-%endif
+Source0:        https://github.com/nullobsi/cantata/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+# https://github.com/nullobsi/cantata/issues/179 https://github.com/nullobsi/cantata/pull/180
+Patch0:         %{name}-lrclib.patch
+BuildRequires:  cmake
 BuildRequires:  fdupes
+BuildRequires:  gcc-c++
 BuildRequires:  media-player-info
+BuildRequires:  ninja
 BuildRequires:  pkgconfig
 BuildRequires:  cmake(KF6Archive)
 BuildRequires:  cmake(KF6CoreAddons)
 BuildRequires:  cmake(KF6ItemViews)
+BuildRequires:  cmake(Qt6Concurrent)
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6DBus)
+BuildRequires:  cmake(Qt6Gui)
 BuildRequires:  cmake(Qt6LinguistTools)
-BuildRequires:  pkgconfig(Qt6Concurrent)
-BuildRequires:  pkgconfig(Qt6Core)
-BuildRequires:  pkgconfig(Qt6DBus)
-BuildRequires:  pkgconfig(Qt6Gui)
-BuildRequires:  pkgconfig(Qt6Multimedia)
-BuildRequires:  pkgconfig(Qt6Network)
-BuildRequires:  pkgconfig(Qt6Sql)
-BuildRequires:  pkgconfig(Qt6Svg)
-BuildRequires:  pkgconfig(Qt6Widgets)
-BuildRequires:  pkgconfig(Qt6Xml)
+BuildRequires:  cmake(Qt6Multimedia)
+BuildRequires:  cmake(Qt6Network)
+BuildRequires:  cmake(Qt6Sql)
+BuildRequires:  cmake(Qt6Svg)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  cmake(Qt6Xml)
+BuildRequires:  cmake(taglib)
+BuildRequires:  cmake(zlib)
 BuildRequires:  pkgconfig(avahi-core)
 BuildRequires:  pkgconfig(libavcodec)
 BuildRequires:  pkgconfig(libavformat)
@@ -62,9 +61,7 @@ BuildRequires:  pkgconfig(libmpg123)
 BuildRequires:  pkgconfig(libmtp)
 BuildRequires:  pkgconfig(libmusicbrainz5)
 BuildRequires:  pkgconfig(libudev)
-BuildRequires:  pkgconfig(taglib)
 BuildRequires:  pkgconfig(udisks2)
-BuildRequires:  pkgconfig(zlib)
 Requires:       fontawesome-fonts
 Requires:       media-player-info
 Requires:       mpd
@@ -104,20 +101,11 @@ information, please refer to the main README.
 
 %prep
 %autosetup -p1
+sed -i 's/env perl/perl/' playlists/cantata-dynamic.cmake
 
 %build
-%cmake \
-    -DENABLE_REMOTE_DEVICES=OFF \
-    -DENABLE_CATEGORIZED_VIEW=OFF \
-    -DBUILD_PLUGIN_DEBUG=OFF \
-    -DBUNDLED_FONTAWESOME=OFF \
-    -DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS} -Wno-error=unused-result -Wno-error=deprecated-declarations" \
-%if 0%{?suse_version} == 1600 && 0%{?is_opensuse}
-    -DCMAKE_C_COMPILER:STRING=gcc-%{gcc_ver} \
-    -DCMAKE_CXX_COMPILER:STRING=g++-%{gcc_ver} \
-%endif
-    %{nil}
-
+%cmake -LA \
+    -DBUNDLED_FONTAWESOME=OFF
 %cmake_build
 
 %install
