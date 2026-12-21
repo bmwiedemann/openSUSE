@@ -312,4 +312,34 @@
 - Update generated using pbuild-ai</comment>
     <requestid>1406847</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>690c42d2825079efa322dcee362d5330</srcmd5>
+    <version>0.44.0</version>
+    <time>1797875575</time>
+    <user>dimstar_suse</user>
+    <comment>- Adding NemoChonk default config file
+
+- Updated to version 0.44.0
+  * Add NemoChonk-Nano-95B-A7B extension with image input
+  * Allow DeepSeek V4.1 Flash to accept images on a TP=2 pair
+  * Boost Qwen4 35B-A3B prefill throughput ~13% at 512K,
+    and ~32% at 1M tokens
+  * Speed up sampled decoding on Qwen4 (top-k disabled) by
+    22 to 30 percent
+  * Default two-machine control transport to RDMA
+  * Change benchmark results file format for better comparison
+  * Support timestamp selection and speaker-attributed ASR
+  * Fix cache sizing for containers with small GPU heaps
+  * Report live draft acceptance per slot in the /slots endpoint
+  * Let clients choose a media job's ID
+  * Allow portable Linux launcher to follow symbolic links
+  * Release notes: https://github.com/gufo-org/gufo/releases/tag/v0.44.0
+- Update generated using pbuild-ai
+
+- set --cache-ram* for qwen models which broke lately with
+  invalid OOM errors
+
+- fix revision and compiler reporting in diagnose command</comment>
+    <requestid>1407684</requestid>
+  </revision>
 </revisionlist>

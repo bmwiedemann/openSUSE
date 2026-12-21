@@ -17,12 +17,18 @@
 
 
 Name:           gufo
-Version:        0.43.0
+Version:        0.44.0
 Release:        0
 Summary:        Local inference engine for AMD Strix Halo hardware
 License:        MIT
 URL:            https://github.com/gufo-org/gufo
+%if 0
+#!RemoteAsset:   git+https://github.com/gufo-org/gufo
+#!CreateArchive
+Source:         gufo-%{version}.tar.gz
+%else
 Source:         https://github.com/gufo-org/gufo/archive/refs/tags/v%{version}.tar.gz#/gufo-%{version}.tar.gz
+%endif
 Source1:        gufo.service
 Source2:        90-gufo.preset
 Source3:        sysconfig.%{name}
@@ -114,6 +120,8 @@ export CXXFLAGS="$CXXFLAGS -fPIC"
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
     -DCMAKE_INSTALL_PREFIX=%{_prefix} \
     -DBUILD_TESTING=OFF \
+    -DGUFO_CXX_COMPILER=%gcc_version \
+    -DGUFO_REVISION=%version \
     -DGUFO_BUILD_TOOLS=OFF \
     -DROCM_PATH=%{_libdir}/rocm \
     -DENGINE_ENABLE_HIP=ON

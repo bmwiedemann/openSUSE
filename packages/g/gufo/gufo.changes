@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Mon Dec 21 08:13:05 UTC 2026 - Adrian Schroeter <adrian@suse.de>
+
+- Adding NemoChonk default config file
+
+-------------------------------------------------------------------
+Mon Dec 21 06:49:03 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- Updated to version 0.44.0
+  * Add NemoChonk-Nano-95B-A7B extension with image input
+  * Allow DeepSeek V4.1 Flash to accept images on a TP=2 pair
+  * Boost Qwen4 35B-A3B prefill throughput ~13% at 512K,
+    and ~32% at 1M tokens
+  * Speed up sampled decoding on Qwen4 (top-k disabled) by
+    22 to 30 percent
+  * Default two-machine control transport to RDMA
+  * Change benchmark results file format for better comparison
+  * Support timestamp selection and speaker-attributed ASR
+  * Fix cache sizing for containers with small GPU heaps
+  * Report live draft acceptance per slot in the /slots endpoint
+  * Let clients choose a media job's ID
+  * Allow portable Linux launcher to follow symbolic links
+  * Release notes: https://github.com/gufo-org/gufo/releases/tag/v0.44.0
+- Update generated using pbuild-ai
+
+-------------------------------------------------------------------
+Sat Dec 19 09:01:23 UTC 2026 - Adrian Schroeter <adrian@suse.de>
+
+- set --cache-ram* for qwen models which broke lately with
+  invalid OOM errors
+
+-------------------------------------------------------------------
+Fri Dec 18 10:44:42 UTC 2026 - Adrian Schroeter <adrian@suse.de>
+
+- fix revision and compiler reporting in diagnose command
+
+-------------------------------------------------------------------
 Thu Dec 17 15:21:39 UTC 2026 - Adrian Schröter <adrian@suse.de>
 
 - Updated to version 0.43.0

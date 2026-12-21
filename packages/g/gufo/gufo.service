@@ -7,6 +7,7 @@ Wants=rocminfo.target
 [Service]
 Type=simple
 User=gufo
+LimitMEMLOCK=infinity
 EnvironmentFile=-/etc/sysconfig/gufo
 # Per-instance configuration, e.g. /etc/gufo/qwen3.conf for gufo@qwen3.service
 EnvironmentFile=-/etc/gufo/%i.conf
