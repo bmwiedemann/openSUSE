@@ -1,0 +1,28 @@
+Link libsuricata.so against the libraries it uses
+
+The shared library was linked without any of its dependencies, so it
+carries no DT_NEEDED entries for libpcap, libhs, libbpf and so on, and
+the undefined symbols are only resolved if the host process happens
+to have loaded those libraries already.
+
+Pass the libraries to the link and fail the build if a symbol is left
+unresolved. LDFLAGS is needed as well, because configure adds -lhwloc
+there and not to LIBS.
+
+--- a/src/Makefile.am	2026-12-20 19:50:01.995657764 +0100
++++ b/src/Makefile.am	2026-12-20 20:07:55.084374724 +0100
+@@ -1301,10 +1301,12 @@
+ 
+ if BUILD_SHARED_LIBRARY
+ libsuricata.so.$(VERSION): libsuricata_c.a
+-	$(CC) -shared -o $@ -Wl,-soname,$@ -Wl,--whole-archive \
++	$(CC) -shared -o $@ -Wl,-soname,$@ -Wl,--no-undefined \
++		-Wl,--whole-archive \
+ 		libsuricata_c.a \
+ 		$(RUST_SURICATA_LIB) \
+-		-Wl,--no-whole-archive
++		-Wl,--no-whole-archive \
++		$(RUST_LDADD) $(LIBS) $(LDFLAGS)
+ libsuricata.so: libsuricata.so.$(VERSION)
+ else
+ libsuricata.so:

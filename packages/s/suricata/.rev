@@ -93,4 +93,12 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1400396</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>99db242db915f088206f06b03a2a2764</srcmd5>
+    <version>8.0.9</version>
+    <time>1797875405</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 8.0.9 (security release): fix soname, link libsuricata against its dependencies, complete the License tag</comment>
+    <requestid>1407564</requestid>
+  </revision>
 </revisionlist>

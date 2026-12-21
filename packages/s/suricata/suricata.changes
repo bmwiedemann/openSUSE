@@ -1,4 +1,72 @@
 -------------------------------------------------------------------
+Sun Dec 20 20:26:39 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Complete the License tag with the licenses of the bundled code:
+  BSD-2-Clause and BSD-3-Clause (libhtp and some C sources), MIT
+  and MIT-0 (Lua, Rust crates, systemd helper), Unicode-3.0 and
+  Zlib (Rust crates) and PSF-2.0 (argparse, used by
+  suricata-update).
+- Ship the license of the bundled libhtp (rust/htp/LICENSE) with
+  %license, in the main package and in the library package.
+
+-------------------------------------------------------------------
+Sun Dec 20 20:26:37 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Install only the *.rules files into /etc/suricata/rules: the
+  whole directory was copied, which also shipped Makefile,
+  Makefile.am, Makefile.in and README.md.
+
+-------------------------------------------------------------------
+Sun Dec 20 20:00:29 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Add suricata-link-shared-library-deps.patch: link libsuricata.so
+  against the libraries it uses, so that it records them as
+  dependencies, and fail the build on unresolved symbols.
+- Run autoreconf, as the patch changes Makefile.am, and add
+  autoconf, automake and libtool to the build requirements.
+
+-------------------------------------------------------------------
+Sun Dec 20 20:00:09 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Do not require the library package from the main package: the
+  suricata binary links the engine statically and does not load
+  libsuricata. The library stays required by suricata-devel.
+
+-------------------------------------------------------------------
+Sun Dec 20 17:42:07 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Use a named group in the rpmlint filter for the dpdk library
+  name, as the numbered reference does not work with the rpmlint
+  shipped with SLE 15.
+
+-------------------------------------------------------------------
+Sun Dec 20 16:21:56 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Fix the rpmlint filter for the dpdk library name so that it also
+  matches the message format of the rpmlint shipped with SLE 15.
+
+-------------------------------------------------------------------
+Sun Dec 20 15:58:33 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Fix the library package name for 8.0.9: bump the soname to
+  8_0_9, as rpmlint rejected libsuricata8_0_8 (shlib-policy).
+- Narrow the rpmlint filter for the dpdk library name, so that it
+  no longer hides a package name that does not match the SONAME.
+
+-------------------------------------------------------------------
+Sat Dec 19 22:55:25 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 8.0.9:
+  * Security release fixing 33 vulnerabilities (0 critical, 10
+    high, 7 moderate, 16 low), along with performance, accuracy,
+    and stability issues.
+  * CVE assignments were pending at the time of release.
+  * All tickets:
+    https://redmine.openinfosecfoundation.org/versions/239
+  * Release announcement:
+    https://forum.suricata.io/t/suricata-8-0-9-released/6642
+
+-------------------------------------------------------------------
 Tue Nov 17 20:17:21 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
 
 - Add rpmlint exceptions for the intentional multibuild spec,
@@ -40,8 +108,13 @@ Fri Sep 18 11:13:47 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
 - Update to version 8.0.7:
   * Security release fixing vulnerabilities and various security,
     performance, accuracy, and stability issues.
+  * CVE-2026-94083: CRITICAL: DoH2: upgrade from HTTP2 to DoH2 can
+    cause a type-confused free
+  * CVE-2026-94084: CRITICAL: detect/http2: header inspection can
+    trigger a use-after-free
   * Security fixes for tickets #9013, #9009, #9005, #9004, #9002,
     #9000, #8998, and #8989 (CVE IDs pending publication).
+  * Other vulnerabilities still pending a CVE.
   * All tickets available at:
     https://redmine.openinfosecfoundation.org/versions/236
   * Release announcement:
@@ -57,12 +130,40 @@ Fri Sep 18 11:13:47 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
 Sat Jul 11 13:56:39 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
 
 - Update to version 8.0.6:
-  * CVE-2026-57227: HIGH
-  * CVE-2026-57229: MODERATE
-  * CVE-2026-57224: MODERATE
-  * CVE-2026-57222: MODERATE
-  * CVE-2026-57228: HIGH
-  * Multiple vulnerabilities still pending a CVE
+  * CVE-2026-57227: HIGH: mqtt: unbounded resource consumption from
+    repeated pubrec and pubrel messages
+  * CVE-2026-57229: MODERATE: smtp/mime: incomplete state reset
+    allows detection bypass
+  * CVE-2026-57224: MODERATE: dhcp/rdp: unbounded transactions in
+    unidirectional traffic can lead to resource exhaustion
+  * CVE-2026-57222: MODERATE: ippair: hash collision can cause
+    incorrect state reuse across IPv4 and IPv6
+  * CVE-2026-57228: HIGH: smtp/mime: heap out-of-bounds read
+    quoted-printable decoder
+  * CVE-2026-57223: HIGH: windows: unquoted LocalSystem service
+    ImagePath can allow local privilege escalation
+  * CVE-2026-57225: LOW: datasets: NULL pointer dereference in
+    JSON/NDJSON dataset loading
+  * CVE-2026-57226: LOW: swf: heap buffer overflow in SWF
+    decompression depth handling
+  * CVE-2026-63446: HIGH: app-layer: passed flows can retain
+    transactions, causing resource exhaustion
+  * CVE-2026-63447: HIGH: ftp: crafted FTP traffic can cause
+    quadratic CPU consumption
+  * CVE-2026-63448: MODERATE: smb: some SMB flows can cause
+    resource exhaustion
+  * CVE-2026-63449: LOW: sip: large SIP message bodies can evade
+    detection with frame keyword
+  * CVE-2026-63450: LOW: ftp: RETR/STOR before PORT/PASV can
+    disable further IDS app-layer detection
+  * CVE-2026-63451: LOW: detect: frame rules without content and
+    with transform can cause heap buffer overflow during rule load
+  * CVE-2026-63452: HIGH: http1: repeated brotli compression bombs
+    can cause excessive CPU consumption
+  * CVE-2026-71418: HIGH: doh2: crafted HTTP/2 DATA frames can
+    cause quadratic CPU consumption
+  * CVE-2026-71855: MODERATE: flow: IPv4/IPv6 hash collision can
+    reuse wrong flow state
 
 -------------------------------------------------------------------
 Mon Jul  6 12:38:00 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>

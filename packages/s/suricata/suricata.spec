@@ -18,7 +18,7 @@
 
 
 %global flavor @BUILD_FLAVOR@%{nil}
-%define soname 8_0_8
+%define soname 8_0_9
 %if "%{?flavor}" == "dpdk"
 %define dpdk_flavor 1
 %define package_name suricata-dpdk
@@ -75,10 +75,10 @@
 %endif
 
 Name:           %{package_name}
-Version:        8.0.8
+Version:        8.0.9
 Release:        0
 Summary:        Open Source Next Generation Intrusion Detection and Prevention Engine
-License:        GPL-2.0-only
+License:        GPL-2.0-only AND BSD-2-Clause AND BSD-3-Clause AND MIT AND MIT-0 AND PSF-2.0 AND Unicode-3.0 AND Zlib
 URL:            https://www.openinfosecfoundation.org/
 Source0:        %{URL}/download/suricata-%{version}.tar.gz
 Source1:        %{URL}/download/suricata-%{version}.tar.gz.sig
@@ -88,10 +88,15 @@ Source4:        suricata.sysconfig
 Source5:        suricata.logrotate
 Source6:        suricata-user.conf
 Source99:       suricata-rpmlintrc
+# PATCH-FIX-OPENSUSE suricata-link-shared-library-deps.patch -- link libsuricata.so against its dependencies
+Patch0:         suricata-link-shared-library-deps.patch
+BuildRequires:  autoconf
+BuildRequires:  automake
 BuildRequires:  cargo
 BuildRequires:  cargo-packaging
 BuildRequires:  chrpath
 BuildRequires:  dos2unix
+BuildRequires:  libtool
 BuildRequires:  pkgconfig
 BuildRequires:  python3
 BuildRequires:  python3-PyYAML
@@ -132,7 +137,6 @@ Conflicts:      suricata
 %else
 Conflicts:      suricata-dpdk
 %endif
-Requires:       %{library_name} = %{version}-%{release}
 Requires:       python3-PyYAML
 Requires(pre):  %fillup_prereq
 Recommends:     jq
@@ -212,13 +216,16 @@ Prevention Engine.
 This package contains the development files for the Suricata engine library.
 
 %prep
-%autosetup -n suricata-%{version}
+%autosetup -p1 -n suricata-%{version}
 # Fix path in manpage
 sed -i 's|%{_prefix}/local||g' doc/userguide/suricata.1
 
 %build
 %global _lto_cflags %{nil}
 export HAVE_PYTHON=%{_bindir}/python3
+
+# Makefile.am is patched
+autoreconf -fiv
 
 %configure \
     --disable-dependency-tracking \
@@ -269,7 +276,8 @@ mkdir -p            %{buildroot}%{_sysconfdir}/suricata
 cp *.config         %{buildroot}%{_sysconfdir}/suricata/
 cp etc/*.config     %{buildroot}%{_sysconfdir}/suricata/
 cp suricata.yaml    %{buildroot}%{_sysconfdir}/suricata/
-cp -R rules         %{buildroot}%{_sysconfdir}/suricata/
+mkdir -p            %{buildroot}%{_sysconfdir}/suricata/rules
+cp rules/*.rules    %{buildroot}%{_sysconfdir}/suricata/rules/
 
 rm -rf %{buildroot}/%{_datadir}/doc/suricata
 rm -rf %{buildroot}%{python3_sitelib}/suricata/__pycache__
@@ -334,6 +342,7 @@ suricata-update || :
 
 %files
 %license COPYING
+%license rust/htp/LICENSE
 %doc doc/AUTHORS doc/Basic_Setup.txt doc/Setting_up_IPSinline_for_Linux.txt doc/Third_Party_Installation_Guides.txt doc/TODO
 %config(noreplace)%{_sysconfdir}/suricata
 %{_bindir}/suricata
@@ -360,6 +369,8 @@ suricata-update || :
 %ghost %attr(0644,root,root) %{_localstatedir}/adm/update-messages/%{name}-%{version}-%{release}
 
 %files -n %{library_name}
+%license COPYING
+%license rust/htp/LICENSE
 %{_libdir}/libsuricata.so.*
 
 %files devel

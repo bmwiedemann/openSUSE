@@ -2,6 +2,9 @@
 # suricata-dpdk. The mismatch is intentional for this multibuild flavor.
 addFilter(r'^suricata-dpdk\.src: E: invalid-spec-name$')
 # The flavor suffix distinguishes the mutually exclusive library builds.
-addFilter(r'^libsuricata[0-9_]+-dpdk\.[^:]+: E: shlib-policy-name-error')
+# It only matches when the suffix of the package name is the one rpmlint
+# expects for the SONAME, so a stale soname is still reported. Both the
+# old rpmlint format (SLE 15) and the new one are matched.
+addFilter(r'^libsuricata(?P<so>[0-9_]+)-dpdk\.[^:]+: E: shlib-policy-name-error (?:\(Badness: \d+\) )?(?:.*expected package suffix: (?P=so)|libsuricata(?P=so))$')
 # Both conflicting flavors manage the same logrotate configuration.
 addFilter(r'^suricata-dpdk\.[^:]+: E: incoherent-logrotate-file /etc/logrotate\.d/suricata$')
