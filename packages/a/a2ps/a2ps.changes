@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 12:50:09 UTC 2026 - Dr. Werner Fink <werner@suse.de>
+
+- Add patch a2ps-CVE-2026-150712.patch
+  * Fix bsc#1295242 (CVE-2026-150712) 
+  * It is recommended to use paps
+
+-------------------------------------------------------------------
 Tue Sep 29 08:06:00 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Drop obsolete -fstack-protector from CFLAGS (added 2006, predates

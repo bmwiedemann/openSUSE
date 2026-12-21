@@ -40,7 +40,7 @@
 
 --- afm/fontsmap
 +++ afm/fontsmap	2023-03-10 14:05:47.162620757 +0000
-@@ -47,6 +47,14 @@ Bookman-Demi                  pbkd
+@@ -46,6 +46,14 @@ Bookman-Demi                  pbkd
  Bookman-DemiItalic            pbkdi
  Bookman-Light                 pbkl
  Bookman-LightItalic           pbkli
@@ -55,7 +55,7 @@
  Courier                       pcrr
  Courier-Bold                  pcrb
  Courier-Bold-Ogonki           pcrb-o
-@@ -55,6 +63,9 @@ Courier-BoldOblique-Ogonki    pcrbo-o
+@@ -54,6 +62,9 @@ Courier-BoldOblique-Ogonki    pcrbo-o
  Courier-Oblique               pcrro
  Courier-Oblique-Ogonki        pcrro-o
  Courier-Ogonki                pcrr-o
@@ -65,7 +65,7 @@
  Helvetica                     phvr
  Helvetica-Bold                phvb
  Helvetica-Bold-Ogonki         phvb-o
-@@ -71,11 +82,25 @@ NewCenturySchlbk-Bold         pncb
+@@ -70,11 +81,25 @@ NewCenturySchlbk-Bold         pncb
  NewCenturySchlbk-BoldItalic   pncbi
  NewCenturySchlbk-Italic       pncri
  NewCenturySchlbk-Roman        pncr
@@ -91,7 +91,7 @@
  Symbol                        psyr
  Times-Bold                    ptmb
  Times-Bold-Ogonki             ptmb-o
-@@ -85,5 +110,20 @@ Times-Italic                  ptmi
+@@ -84,5 +109,20 @@ Times-Italic                  ptmi
  Times-Italic-Ogonki           ptmri-o
  Times-Roman                   ptmr
  Times-Roman-Ogonki            ptmr-o
@@ -356,7 +356,7 @@
      ac_psfont_path="$ac_psfont_path:$ac_dir";
 --- configure
 +++ configure	2023-03-10 14:05:47.170620611 +0000
-@@ -38989,8 +38989,9 @@ printf %s "checking for PostScript fonts
+@@ -44612,8 +44612,9 @@ printf %s "checking for PostScript fonts
  # Try to find some PostScript fonts.
  # Find out if ghostscript is installed
  ac_psfont_path=
@@ -370,7 +370,7 @@
      ac_psfont_path="$ac_psfont_path:$ac_dir";
 --- doc/Makefile.in
 +++ doc/Makefile.in	2023-03-10 14:07:12.217071920 +0000
-@@ -998,7 +998,7 @@ INCLUDE_NEXT = @INCLUDE_NEXT@
+@@ -1254,7 +1254,7 @@ INCLUDE_NEXT = @INCLUDE_NEXT@
  INCLUDE_NEXT_AS_FIRST_DIRECTIVE = @INCLUDE_NEXT_AS_FIRST_DIRECTIVE@
  INSTALL = @INSTALL@
  INSTALL_DATA = @INSTALL_DATA@
@@ -381,7 +381,7 @@
  INT32_MAX_LT_INTMAX_MAX = @INT32_MAX_LT_INTMAX_MAX@
 --- encoding/encoding.map
 +++ encoding/encoding.map	2023-03-10 14:05:47.174620539 +0000
-@@ -84,6 +84,10 @@ iso15			iso15
+@@ -83,6 +83,10 @@ iso15			iso15
  latin9			iso15
  latin0			iso15
  iso-8859-15		iso15
@@ -394,7 +394,7 @@
  # Other encodings
 --- etc/Makefile.in
 +++ etc/Makefile.in	2023-03-10 14:09:35.798457473 +0000
-@@ -1653,7 +1653,7 @@ uninstall-local:
+@@ -1965,7 +1965,7 @@ uninstall-local:
  
  # Building the correct a2ps.cfg
  a2ps.cfg: a2ps_cfg Makefile
@@ -405,7 +405,7 @@
  README: README.in Makefile
 --- etc/a2ps_cfg.in
 +++ etc/a2ps_cfg.in	2023-03-10 14:13:08.346587555 +0000
-@@ -45,7 +45,37 @@
+@@ -44,7 +44,37 @@
  # Medium: name, width height [llx lly urx ury]
  Medium: Quarto	    610     780
  
@@ -444,7 +444,7 @@
  
  #################################################################
  # 2)	Path to the a2ps resource				#
-@@ -55,7 +85,7 @@ LibraryPath: @libpath@
+@@ -54,7 +84,7 @@ LibraryPath: @libpath@
  
  # It may be useful to extend it so that a2ps can see some
  # TeX or X11 resources: it likes AFM files and PF[AB] files.
@@ -453,7 +453,7 @@
  
  
  #################################################################
-@@ -154,8 +184,9 @@ Variable: del.imagick @convert@ -page #w
+@@ -153,8 +183,9 @@ Variable: del.imagick @convert@ -page #w
  # Either GV (prefered) or Ghostview will be used as the "display" printer
  # We give -dNOPLATFONTS so that real fonts are used
  # (Strange results appear with Ogonkify's fonts for instance).
@@ -467,7 +467,7 @@
  # Use as `#{ps2pdf} INPUT OUTPUT'.
 --- liba2ps/jobs.c
 +++ liba2ps/jobs.c	2023-03-10 14:21:57.688946141 +0000
-@@ -119,6 +119,13 @@ a2ps_job_new (void)
+@@ -118,6 +118,13 @@ a2ps_job_new (void)
    setlocale (LC_TIME, "");
    setlocale (LC_MESSAGES, "");
    setlocale (LC_CTYPE, "");
@@ -483,7 +483,7 @@
    bindtextdomain (PACKAGE "-gnulib", LOCALEDIR);
 --- liba2ps/metaseq.c
 +++ liba2ps/metaseq.c	2023-03-10 14:05:47.178620465 +0000
-@@ -183,7 +183,7 @@ grow_user_string_obstack (struct obstack
+@@ -182,7 +182,7 @@ grow_user_string_obstack (struct obstack
    int justification = 1;
  
    /* Format string. */
@@ -537,7 +537,7 @@
  	 * encoding.map, one has to know the lib path, and to know
 --- ogonkify/Makefile.in
 +++ ogonkify/Makefile.in	2023-03-10 14:05:54.442488190 +0000
-@@ -397,7 +397,7 @@ PSPROGS = allchars.ps compose.ps helper.
+@@ -402,7 +402,7 @@ PSPROGS = allchars.ps compose.ps helper.
  #
  @EXTENSIONS_TRUE@bin_SCRIPTS = ogonkify composeglyphs
  @EXTENSIONS_TRUE@ogonkify_DATA = $(ENCODINGS_VECTORS) $(CREATED_FONTS) $(PSPROGS) README
@@ -787,7 +787,7 @@
  C -1 ; WX 444 ; N yacute ; B -24 -206 459 664 ;
 --- src/main.c
 +++ src/main.c	2023-03-10 14:28:23.305923037 +0000
-@@ -25,6 +25,7 @@
+@@ -24,6 +24,7 @@
  #include <config.h>
  
  #include <signal.h>
@@ -795,7 +795,7 @@
  #include <locale.h>
  
  #include "a2ps.h"
-@@ -917,6 +918,7 @@ int
+@@ -914,6 +915,7 @@ int
  main (int argc, char *argv[])
  {
    int argn;
@@ -803,7 +803,7 @@
  
    /* Name under which this program was called. */
    program_name = base_name (argv[0]);
-@@ -926,7 +927,15 @@ main (int argc, char *argv[])
+@@ -923,7 +925,15 @@ main (int argc, char *argv[])
    setlocale (LC_TIME, "");
    setlocale (LC_MESSAGES, "");
    setlocale (LC_CTYPE, "");

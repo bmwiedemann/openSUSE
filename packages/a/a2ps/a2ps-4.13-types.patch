@@ -5,7 +5,7 @@
 
 --- liba2ps/liba2ps.h.in
 +++ liba2ps/liba2ps.h.in	2023-03-10 13:23:48.196486749 +0000
-@@ -39,6 +39,9 @@
+@@ -38,6 +38,9 @@
  # define __END_DECLS /* empty */
  #endif
  
@@ -17,7 +17,7 @@
  /*
 --- liba2ps/liba2ps.h
 +++ liba2ps/liba2ps.h	2023-03-10 13:23:58.020307717 +0000
-@@ -39,6 +39,9 @@
+@@ -38,6 +38,9 @@
  # define __END_DECLS /* empty */
  #endif
  

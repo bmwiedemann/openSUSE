@@ -7,7 +7,7 @@
 
 --- etc/a2ps_cfg.in
 +++ etc/a2ps_cfg.in	2023-03-10 13:06:52.122978624 +0000
-@@ -199,6 +199,9 @@ $3p<-$3p> $4l# lines\n||
+@@ -198,6 +198,9 @@ $3p<-$3p> $4l# lines\n||
  #               rm is done by a2ps itself.  No need to quote.
  #
  
@@ -19,7 +19,7 @@
  # A consequence is that the decompressed file may be delegated.
 --- sheets/sheets.map
 +++ sheets/sheets.map	2023-03-10 13:06:52.122978624 +0000
-@@ -146,6 +146,9 @@ gmake:	/GNUmakefile/	/*\/GNUmakefile/
+@@ -145,6 +145,9 @@ gmake:	/GNUmakefile/	/*\/GNUmakefile/
  plain:	/*.doc/
  	/*.txt/
  
@@ -31,7 +31,7 @@
  
 --- src/buffer.c
 +++ src/buffer.c	2023-03-10 13:15:24.785647598 +0000
-@@ -175,6 +175,35 @@ buffer_self_print (buffer_t * buffer, FI
+@@ -174,6 +174,35 @@ buffer_self_print (buffer_t * buffer, FI
      fprintf (stream, "Content = `%s'\n", buffer->content);
  }
  
@@ -69,7 +69,7 @@
  {
 --- src/generate.c
 +++ src/generate.c	2023-03-10 13:17:27.919406928 +0000
-@@ -29,7 +29,7 @@ char *sample_tmpname = NULL;
+@@ -28,7 +28,7 @@ char *sample_tmpname = NULL;
   */
  enum style_kind_e
  {
@@ -78,7 +78,7 @@
  };
  
  static enum style_kind_e
-@@ -43,6 +43,8 @@ string_to_style_kind (const char * strin
+@@ -42,6 +42,8 @@ string_to_style_kind (const char * strin
      return no_style;
    else if (STREQ (string, "delegate"))
      return delegate;
@@ -87,7 +87,7 @@
    return sshparser;
  }
  /************************************************************************/
-@@ -350,6 +352,76 @@ print (char * filename, int * native_job
+@@ -349,6 +351,76 @@ print (char * filename, int * native_job
        msg_file_pages_printed (job, _("plain"));
        (*native_jobs)++;
        break;

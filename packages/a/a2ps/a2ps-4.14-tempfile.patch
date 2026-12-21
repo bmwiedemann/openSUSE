@@ -1,7 +1,7 @@
 diff -rupN a2ps-4.14.old/contrib/card.in a2ps-4.14/contrib/card.in
 --- a2ps-4.14.old/contrib/card.in	2007-12-28 18:11:47.000000000 -0800
 +++ a2ps-4.14/contrib/card.in	2014-08-06 20:08:33.925684483 -0700
-@@ -41,7 +41,6 @@ LC_ALL="${LC_ALL-C}" export LC_ALL
+@@ -40,7 +40,6 @@ LC_ALL="${LC_ALL-C}" export LC_ALL
  print_form_feeds=:
  RM="/bin/rm -rf"
  tmp_dir=`mktemp -d -t card.XXXXXX` || { echo "$program: Cannot create temporary dir!" >&2 ; exit 1; }
@@ -9,7 +9,7 @@ diff -rupN a2ps-4.14.old/contrib/card.in a2ps-4.14/contrib/card.in
  success=false
  verbose=:
  version_short="card $card_version (@GNU_PACKAGE@ @VERSION@)"
-@@ -192,7 +191,14 @@ if test $# = 0 && test "X$commands" = X;
+@@ -191,7 +190,14 @@ if test $# = 0 && test "X$commands" = X;
  fi
  
  # Create a tmp dir and be ready to clean up

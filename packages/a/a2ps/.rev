@@ -509,4 +509,12 @@ below the new entry is exactly that one line. (forwarded request 1377742 from pl
     <comment>Drop obsolete -fstack-protector (distro optflags carry -fstack-protector-strong by default; the trailing basic flag silently downgraded strong to basic) (forwarded request 1381340 from scarabeus_iv)</comment>
     <requestid>1382136</requestid>
   </revision>
+  <revision rev="58" vrev="3">
+    <srcmd5>f5b1b650b9919697f28557b6cbb04888</srcmd5>
+    <version>4.15.8</version>
+    <time>1797875630</time>
+    <user>dimstar_suse</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1407798</requestid>
+  </revision>
 </revisionlist>

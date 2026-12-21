@@ -38,6 +38,7 @@ Patch10:        a2ps-4.13-types.patch
 Patch17:        a2ps-buildcompare.patch
 # https://savannah.gnu.org/bugs/?66678
 Patch18:        a2ps-gcc15.patch
+Patch19:        a2ps-CVE-2026-150712.patch
 # Keep the coarse texlive-latex/texinfo/autoconf/automake deps as-is:
 # spec-cleaner would expand them into tex()/perl() file deps and drop
 # autoconf+automake, but %%build runs autoreconf and texi2html directly.
@@ -119,6 +120,7 @@ touch -r configure.ac .ref
 %patch -P 17 -p1 -b .p17
 %patch -P 0   -b .p0
 %patch -P 18 -p1
+%patch -P 19
 cp -f %{SOURCE3} po/ko.po
 find -type f | grep -vE '(parseppd|parsessh).y' | xargs \
 sed -ri 's/59 Temple Place(,| -) Suite 330/51 Franklin Street, Fifth Floor/;s/02111-1307/02110-1301/'
