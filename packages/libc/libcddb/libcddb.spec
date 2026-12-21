@@ -1,7 +1,7 @@
 #
 # spec file for package libcddb
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -37,6 +37,9 @@ Patch0:         libcddb-no-examples.patch
 # PATCH-FIX-UPSTREAM pointer-types.patch bsc#1221698 mcepl@suse.com
 # Patch from https://src.fedoraproject.org/rpms/libcddb/raw/rawhide/f/pointer-types.patch
 Patch1:         pointer-types.patch
+# PATCH-FIX-UPSTREAM CVE-2021-48029.patch bsc#1295835 mcepl@suse.com
+# Bound cddb_write_data() output with the snprintf() return value.
+Patch2:         CVE-2021-48029.patch
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
 %if %{BUILD_UTILS}
@@ -83,6 +86,7 @@ tries to be as cross-platform as possible.
 sed -i 's:\(\.\.\|\$(top_builddir)\)/[^/]*/lib\([^ ]*\)\.la:-l\2:g' */Makefile.am
 %endif
 %patch -p1 -P 1
+%patch -p1 -P 2
 
 %build
 autoreconf -f -i -I /usr/share/gettext/m4

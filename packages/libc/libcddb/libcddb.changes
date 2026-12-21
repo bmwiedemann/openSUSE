@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 14:17:16 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- CVE-2021-48029: Fix stack-based buffer overflow in
+  cddb_write_data() (bsc#1295835)
+  Add patch CVE-2021-48029.patch
+
+-------------------------------------------------------------------
 Mon Jul 21 12:52:52 UTC 2025 - Matej Cepl <mcepl@cepl.eu>
 
 - Tighten %files, don't glob so much.
