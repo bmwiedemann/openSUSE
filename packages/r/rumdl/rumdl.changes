@@ -1,4 +1,190 @@
 -------------------------------------------------------------------
+Mon Dec 21 05:47:28 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.4.3:
+  * Added
+    - MD051: add Forgejo heading anchors (#1114) (3971150)
+    - MD102: add the opt-in link-boundaries rule (#1080) (8612d86)
+    - MD088: normalize reversed prime marks (5dc9e89)
+    - init: open generated config files with a schema directive
+      (34d331f)
+    - MD101: align closing code fence indentation with the opening
+      fence (8440c62)
+    - MD057: add ignore-patterns to skip link destinations by regex
+      (c0ab029)
+  * Fixed
+    - npm: install the x64 binary for emulation on Windows 11 on
+      Arm (9ea1423)
+    - mdx: preserve custom heading IDs during formatting and editor
+      selection (3f97fc0)
+    - MD051: recognize escaped and pipe-delimited custom heading
+      IDs in MDX (#1119) (0103c76)
+    - MD101: check standalone MyST directives and preserve literal
+      examples (a158844)
+    - MD051: match Forgejo heading sources and unique IDs (d100251)
+    - output: escape Azure Pipelines logging command values (#1115)
+      (4c54459)
+    - cache: resolve the default cache directory from the working
+      directory with an explicit config (#1099) (d5fba03)
+    - ci: stop flagging complete dependency reports as failed
+      (236768a)
+    - MD034: read template regions as their expansion when finding
+      bare URLs (600043d)
+    - MD013: keep the first line of a task item within the limit
+      (85985ff)
+    - MD085: leave paragraphs that open at code indentation alone
+      (#1098) (592e6ef)
+    - utils: compare trimmed length in parse_single_char (#1097)
+      (c833e0f)
+    - output/sarif: keep relative paths with a colon relative
+      (#1094) (a5e0852)
+    - lsp: strip link titles after any whitespace (#1090) (b3ef7ff)
+    - utils: handle a tab after the final blockquote marker (#1085)
+      (97282da)
+    - MD005: expand tabs to 4-column stops for list indentation
+      (#1101) (c61ad70)
+    - MD023: leave a heading indented with its JSX component
+      (2177d94)
+    - MD035: keep a divider's indentation inside a JSX component
+      (e013384)
+    - lint_context: read an indented thematic break inside a JSX
+      component (a5c9cec)
+    - MD007: measure a list inside a JSX component from its own
+      column (bd54379)
+    - MD004: pick sublist markers by list depth, not indent width
+      (fbc6705)
+    - MD013: read an all-caps word as an acronym, not a default
+      abbreviation (c7f7c0b)
+    - MD013: keep a callout marker line apart from its body in any
+      case (090b36e)
+    - MD033: offer a fix only where the Markdown renders the same
+      (8b99c0e)
+    - MD013: resume semantic breaks after wrapping and preserve
+      Markdown structure (19087f5)
+    - exclude: match only directories when a pattern ends in a
+      slash (a293fc5)
+    - MD033: convert tags touching a wrapper and keep words apart
+      (64b7b28)
+    - obsidian: preserve commented examples and isolate hidden
+      references (bac38d2)
+    - MD014: preserve literal shell examples and edit each block
+      once (f2458f7)
+    - mkdocs: preserve literal markup when rewriting links and
+      images (db937b1)
+    - obsidian: preserve hidden Markdown and ignore hidden
+      directives (f73a876)
+    - obsidian: keep hidden fences out of code formatting (e23113a)
+    - parser: isolate front matter fences from Markdown body code
+      (79f14c4)
+    - lsp: keep ignore comments out of code examples (916e15a)
+    - MD013: keep manual reflow out of code blocks and headings
+      (27346f2)
+    - MD013: reflow quoted paragraphs after hard breaks (155382d)
+    - lsp: offer one MD013 reflow action per paragraph (0316270)
+    - lsp: preserve mixed line endings and index quick fix
+      positions (f356748)
+    - MD013: preserve paragraph boundaries and batch editor reflow
+      (f508846)
+    - config: accept documented aliases in per-file-flavor (#1095)
+      (3da86a4)
+    - MD054: preserve inline code when math changes link boundaries
+      (59288b2)
+    - MD054: keep generated definitions from resolving literal
+      references (be63bba)
+    - output/junit: keep warnings from duplicate paths in the batch
+      report (4fc1ed3)
+    - junit: escape rule names in failure types (#1092) (b825cee)
+    - lsp: handle non-ASCII rule names in diagnostics (#1093)
+      (481873c)
+    - MD057: compact only verified Markdown destinations (c8e7f54)
+    - parser: preserve image descriptions containing literal
+      brackets (dda98d3)
+    - cli: use the same fixable rules for diagnostics, formatting
+      and caching (5d56a77)
+    - config: honor the all keyword in fixable and unfixable
+      (8a95e80)
+    - config: apply only CLI overrides that were actually set
+      (8080503)
+    - MD063: preserve CRLF line endings when fixing headings
+      (#1089) (d0dd439)
+    - lint: detect indented blockquotes in the category prefilter
+      (#1086) (fc6aafa)
+    - MD072: respect inline disable comments when sorting keys
+      (#1083) (2860d97)
+    - MD099: respect inline disable comments when replacing
+      entities (#1082) (b318e92)
+    - MD012: preserve code in an unclosed fence after blank lines
+      (#1084) (1f6b15d)
+    - MD039: preserve link targets and quote markers when trimming
+      labels (0464cf4)
+    - MD062: limit whitespace edits to link and image destinations
+      (7a64e39)
+    - MD089: keep CJK spacing edits outside inline code (215df8a)
+    - MD088: preserve inline code across math delimiters (0862495)
+    - MD039: protect literal code and backslashes when trimming
+      labels (e372fca)
+    - MD064: preserve inline code across math delimiters and report
+      character columns (043c088)
+    - cli: check cross-file links against successfully written
+      edits (e11e708)
+    - fmt: protect file permissions during atomic replacement
+      (3d8019d)
+    - MD054: reuse no Pandoc definition a later one of its label
+      shadows (3475dbe)
+    - MD054: write no reference a neighbouring bracket joins
+      (f3f7ea0)
+    - mkdocs: end an HTML element at an end tag with text after its
+      name (4983322)
+    - MD054: reuse no definition Pandoc gives attributes (638890b)
+    - MD054: write no MkDocs definition with a label
+      Python-Markdown misses (f1830ee)
+    - lint_context: read no reference definitions in front matter
+      (88a1b4b)
+    - MD054: leave links alone whose destination the flavor reads
+      differently (08ef1cc)
+    - MD054: write no backslash escape that Python-Markdown or
+      kramdown keeps (27f770f)
+    - MD054: write autolinks only for schemes the flavor links
+      (1b9e02b)
+    - MD054: reuse no definition a setext underline turns into a
+      heading (da960a5)
+    - MD054: reuse no definition kramdown reads as HTML or
+      paragraph text (dc8509a)
+    - MD088: leave quotes inside template code unfixed (149c2cd)
+    - MD088: leave quotes inside attribute lists unfixed (f51b830)
+    - MD053: do not count the text of an inline link as a usage
+      (e572401)
+    - MD054: compare decoded destinations when reusing a definition
+      (2101894)
+    - lint_context: read link reference definitions as the parser
+      does (e37f738)
+    - MD088: leave quotes inside HTML and JavaScript unfixed
+      (1356812)
+    - config: preserve inherited TOC indentation in exported
+      defaults (1da4f6b)
+    - MD074: report directory nav entries as not found (6eca21d)
+    - lint_context: match reference labels the way CommonMark does
+      (ef45de4)
+    - MD022: keep the fix in sync with the front-matter exemption
+      (#1079) (5d4f99e)
+    - MD091: normalize reference labels before resolving (#1077)
+      (d04e9ed)
+    - MD071: preserve CRLF line endings when fixing (#1076)
+      (ddbee9a)
+  * Performance
+    - discovery: share enclosing repository scans across documents
+      (e87c5f2)
+    - lint: bound encoding reports and index heading and math
+      checks (67942d6)
+    - lsp: batch quick fixes and skip unrequested code actions
+      (9442a39)
+    - MD061: avoid rescanning code spans and Unicode line prefixes
+      (985aa53)
+    - lint_context: scan primary code spans once across containers
+      (25a0d50)
+    - myst: scan HTML blocks once when detecting targets (b2f6caa)
+
+-------------------------------------------------------------------
 Sat Dec 12 12:18:23 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.4.2:
