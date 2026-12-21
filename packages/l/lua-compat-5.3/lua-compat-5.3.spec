@@ -33,7 +33,7 @@ Summary:        Lua-5.3-style APIs for Lua 5.2 and 5.1
 License:        MIT
 Group:          Development/Libraries/Other
 URL:            https://github.com/lunarmodules/lua-compat-5.3
-Source0:        https://github.com/lunarmodules/lua-compat-5.3/archive/v%{version}.tar.gz#$/%{mod_name}-%{version}.tar.gz
+Source0:        https://github.com/lunarmodules/lua-compat-5.3/archive/v%{version}.tar.gz#/%{mod_name}-%{version}.tar.gz
 Source99:       lua-compat-5.3.rpmlintrc
 # PATCH-FIX-UPSTREAM lua55-build.patch bugno mcepl@suse.com
 # Bump the maximum compatibility version to 5.5
@@ -54,7 +54,9 @@ Name:           %{flavor}-compat-5.3
 %endif
 
 %description
-This package provides terminal operations for Lua
+This package provides Lua 5.3-style APIs and C-API compatibility
+modules for Lua, enabling code written for Lua 5.3 to run on older
+Lua versions and LuaJIT.
 
 %if %{without bit32}
 %package bit32
@@ -82,8 +84,6 @@ if [ "x${EXTERNAL:-}" = xtrue ]; then
     export DEF="-DCOMPAT53_PREFIX=compat53" SRC="c-api/compat-5.3.c"
 fi
 # Then use it in your build commands
-gcc $CFLAGS -shared -o utf8.so lutf8lib.c
-gcc $CFLAGS -shared -o table.so ltablib.c
 gcc ${CFLAGS} -Iinclude ${DEF} -shared -o utf8.so lutf8lib.c
 gcc ${CFLAGS} -Iinclude ${DEF} -shared -o table.so ltablib.c
 gcc ${CFLAGS} -Iinclude ${DEF} -shared -o string.so lstrlib.c

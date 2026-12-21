@@ -148,4 +148,12 @@
   working for Lua 5.5.</comment>
     <requestid>1328829</requestid>
   </revision>
+  <revision rev="16" vrev="14">
+    <srcmd5>bb63aa7a2d9fcfd345a73128f529fa74</srcmd5>
+    <version>unknown</version>
+    <time>1797875394</time>
+    <user>dimstar_suse</user>
+    <comment>Fix packaging defects: correct Source0 URL fragment typo, replace copy-pasted lua-luaterm description with an accurate lua-compat-5.3 description, and remove redundant utf8.so and table.so compile lines.</comment>
+    <requestid>1407601</requestid>
+  </revision>
 </revisionlist>

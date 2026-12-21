@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sun Dec 13 16:58:10 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Fix packaging defects in lua-compat-5.3.spec:
+  * Fix '#$/' typo in Source0 URL fragment.
+  * Replace copy-pasted lua-luaterm description with an accurate
+    description of lua-compat-5.3.
+  * Remove redundant utf8.so and table.so compile lines in the
+    build section.
+
+-------------------------------------------------------------------
 Thu Jan 22 23:07:16 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Add lua55-build.patch and modify `CFLAGS` to make the build
