@@ -603,4 +603,14 @@ aarch64, all 5 patches still apply.</comment>
 - Sessions sidebar, unified model picker, middle-truncation of tool output.</comment>
     <requestid>1407333</requestid>
   </revision>
+  <revision rev="41" vrev="1">
+    <srcmd5>56a1b336c8d32cfdfa3a1b9ada99741f</srcmd5>
+    <version>2.6.7</version>
+    <time>1797875570</time>
+    <user>dimstar_suse</user>
+    <comment>Update opencode to 2.6.7.
+- @opentui stays 0.9.19 (exact Requires); upstream pin rebased in vendor.
+- Vendor retraced, keep list unchanged; process-daemon unchanged.</comment>
+    <requestid>1407673</requestid>
+  </revision>
 </revisionlist>

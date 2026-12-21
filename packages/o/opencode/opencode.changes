@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Mon Dec 21 06:48:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.6.7:
+  * Quiet TUI at low verbosity: prompts/prose visible,
+    tool detail behind <leader>d; activity line and
+    graphical/Braille spinner choice.
+  * Local GUI plugins reload when their files change
+    (core watcher).
+  * Core: continue after empty stop responses; Code Mode
+    llm() stateless; Gemini Helium the Google AI default.
+  * TUI jobs tab for running image/video jobs; cache
+    telemetry; pinned sessions outside the loaded page.
+  * Desktop/Web unified Search, Media infinite scroll,
+    finished shell output retained; upstream notes rest.
+- @opentui/core stays 0.9.19 (exact Requires, rebased in
+  vendor); fff, bun-pty, photon, parcel, pty, iroh pins
+  and bun 1.4.4 unchanged.
+- Re-trace vendor keep list (312, unchanged); process-
+  daemon unchanged (Cargo.lock identical).
+- Licence re-derived: same set over 307 packages; all
+  seven patches apply as-is (offsets only).
+
+-------------------------------------------------------------------
 Sat Dec 19 08:16:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.6.4:

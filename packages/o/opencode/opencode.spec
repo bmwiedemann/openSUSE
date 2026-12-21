@@ -68,13 +68,13 @@
 %global node_arch arm64
 %endif
 Name:           opencode
-Version:        2.6.4
+Version:        2.6.7
 Release:        0
 Summary:        AI coding agent for the terminal
 # opencode itself is MIT. The npm dependency tree is compiled into the
 # executable, so its licences are part of the binary; see README.SUSE-maint
 # for how the expression below is derived and rechecked on a bump.
-# Legal-Review-Notice: rederived for 2.6.4 from the declared license
+# Legal-Review-Notice: rederived for 2.6.7 from the declared license
 # field of all 307 vendor-tarball packages.
 # - 308 store entries (one is the symlink farm, not a package); several
 #   names resolve at two versions, same as before.

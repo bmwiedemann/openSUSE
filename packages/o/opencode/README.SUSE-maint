@@ -267,11 +267,11 @@ Licensing
 
 The dependency tree is compiled into the executable, so its licences are part
 of the binary and the License: tag has to cover all of them.
-As of 2.6.0, across the 307 shipped packages:
+As of 2.6.7, across the 307 shipped packages:
 
     MIT 170, Apache-2.0 52, ISC 61, BlueOak-1.0.0 8, BSD-2-Clause 8,
     BSD-3-Clause 2, 0BSD 1, CC0-1.0 1, CC-BY-3.0 1, CC-BY-4.0 1,
-    plus the two @opentui/core-linux-* 0.9.18 entries declaring
+    plus the two @opentui/core-linux-* 0.9.19 entries declaring
     MIT AND LGPL-2.1-or-later (was MIT at 0.8.0; opentui 0.8.3
     decodes video in native code via FFmpeg, built from source in
     its own package). Their prebuilt .so files are deleted from
