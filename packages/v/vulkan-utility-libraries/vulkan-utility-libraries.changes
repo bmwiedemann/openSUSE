@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 16 19:51:23 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to tag SDK-1.4.370.0
+  * Made vk_small_containers.hpp self-contained
+  * Mark small::vector move operations noexcept
+
+-------------------------------------------------------------------
 Tue Sep 29 14:07:04 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to tag SDK-1.4.363.0

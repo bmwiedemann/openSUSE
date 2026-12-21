@@ -21,8 +21,8 @@
 %endif
 
 Name:           vulkan-utility-libraries
-Version:        1.4.363
-%define lname libVulkanLayerSettings-1_4_363
+Version:        1.4.370
+%define lname libVulkanLayerSettings-1_4_370
 Release:        0
 Summary:        Utility libraries for Vulkan
 License:        Apache-2.0
@@ -92,6 +92,7 @@ ln -s libVulkanSafeStruct-%version.so "%buildroot/%_libdir/libVulkanSafeStruct.s
 %_libdir/cmake/
 %_libdir/libVulkanLayerSettings.so
 %_libdir/libVulkanSafeStruct.so
+%_datadir/vulkan/
 %license LICENSE.md
 
 %changelog
