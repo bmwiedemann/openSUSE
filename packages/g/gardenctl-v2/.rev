@@ -1,0 +1,15 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>f0ba837fc1d37f13a102db7576306df7</srcmd5>
+    <version>2.20.0</version>
+    <time>1797875402</time>
+    <user>dimstar_suse</user>
+    <comment>Add gardenctl-v2 2.20.0 (Gardener CLI)
+
+* Pure-Go build (CGO_ENABLED=0 -trimpath -buildmode=pie); skips unused vendored gozstd static archives via VictoriaMetrics' pure-Go zstd fallback.
+* Includes noarch bash, fish, and zsh completion subpackages matching /usr/bin/gardenctl (generated from ./bin/gardenctl).
+* License: Apache-2.0 AND CC-BY-4.0 (per upstream REUSE.toml; ships LICENSE and LICENSES/CC-BY-4.0.txt).
+* Built and passed %check across x86_64, aarch64, ppc64le, and s390x in devel:kubic (rev 2); rpmlint shows only the expected E: statically-linked-binary (badness 1), matching openSUSE:Factory/kubelogin.</comment>
+    <requestid>1407513</requestid>
+  </revision>
+</revisionlist>
