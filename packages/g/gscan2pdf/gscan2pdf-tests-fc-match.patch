@@ -1,0 +1,11 @@
+--- a/t/1161_save_multipage_pdf_with_utf8.t	2026-12-17 18:40:15.767158224 +0000
++++ b/t/1161_save_multipage_pdf_with_utf8.t	2026-12-17 18:40:15.769789903 +0000
+@@ -26,7 +26,7 @@
+ my $n = 3;
+ 
+ my %options;
+-$options{font} = capture('fc-list : file | grep ttf 2> /dev/null | head -n 1');
++$options{font} = capture("fc-match -f '%{file}\n' 'DejaVu Sans'");
+ chomp $options{font};
+ $options{font} =~ s/: $//;
+ 

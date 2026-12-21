@@ -25,6 +25,11 @@ URL:            https://sourceforge.net/projects/gscan2pdf/
 Source0:        https://sourceforge.net/projects/gscan2pdf/files/gscan2pdf/%{version}/gscan2pdf-%{version}.tar.xz
 Source1:        https://sourceforge.net/projects/gscan2pdf/files/gscan2pdf/%{version}/gscan2pdf-%{version}.tar.xz.asc
 Source9:        gscan2pdf.keyring
+Source10:       gscan2pdf-tests.run
+Source11:       gscan2pdf-tests.magick
+# PATCH-FIX-UPSTREAM gscan2pdf-tests-fc-match.patch -- The first TTF from
+# fc-list often lacks Cyrillic; select DejaVu Sans for the Cyrillic PDF test.
+Patch0:         gscan2pdf-tests-fc-match.patch
 BuildRequires:  fdupes
 Requires:       perl-base = %{perl_version}
 Requires:       unpaper
@@ -74,10 +79,41 @@ Features:
  * Place OCR output at boundary boxes supplied by Ocropus
  * Incorporate PDF metadata in filename
 
+%package tests
+Summary:        Upstream testsuite for %{name}
+Requires:       %{name} = %{version}-%{release}
+Requires:       ImageMagick-extra
+Requires:       coreutils
+Requires:       dejavu-fonts
+Requires:       file
+Requires:       fontconfig
+Requires:       ghostscript
+Requires:       gocr
+Requires:       grep
+Requires:       poppler-tools
+Requires:       sane-backends
+Requires:       sed
+Requires:       tesseract-ocr
+Requires:       tesseract-ocr-traineddata-eng
+Requires:       xvfb-run
+Requires:       perl(HTML::TokeParser)
+Requires:       perl(IPC::System::Simple)
+Requires:       perl(Sub::Override)
+Requires:       perl(TAP::Parser)
+
+%description tests
+The upstream functional testsuite for %{name}, installed from the same
+source as the program. It exercises the installed Perl modules together
+with the external tools (ImageMagick, poppler, DjVuLibre, unpaper,
+pdftk and sane).
+
+Run them with:
+  /usr/libexec/%{name}-tests/run
+
 %lang_package
 
 %prep
-%autosetup
+%autosetup -p1
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor
@@ -88,6 +124,13 @@ perl Makefile.PL INSTALLDIRS=vendor
 %perl_process_packlist
 %find_lang %{name} %{?no_lang_C}
 %fdupes %{buildroot}
+mkdir -p %{buildroot}%{_libexecdir}/%{name}-tests/bin
+cp -a t scanners %{buildroot}%{_libexecdir}/%{name}-tests/
+install -m 0755 %{SOURCE10} %{buildroot}%{_libexecdir}/%{name}-tests/run
+install -m 0755 %{SOURCE11} %{buildroot}%{_libexecdir}/%{name}-tests/bin/magick
+grep -q '@BINDIR@' %{buildroot}%{_libexecdir}/%{name}-tests/bin/magick || exit 1
+sed -i 's|@BINDIR@|%{_bindir}|' %{buildroot}%{_libexecdir}/%{name}-tests/bin/magick
+%fdupes %{buildroot}%{_libexecdir}/%{name}-tests
 
 %files
 %doc %{_datadir}/help/C/%{name}/
@@ -100,6 +143,9 @@ perl Makefile.PL INSTALLDIRS=vendor
 %{_datadir}/pixmaps/gscan2pdf.svg
 %{_mandir}/man1/gscan2pdf.1p%{?ext_man}
 %{perl_vendorlib}/Gscan2pdf/
+
+%files tests
+%{_libexecdir}/%{name}-tests/
 
 %files lang -f %{name}.lang
 

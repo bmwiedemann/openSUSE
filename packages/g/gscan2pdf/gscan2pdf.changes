@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec 17 18:40:50 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the gscan2pdf-tests subpackage with the upstream test suite.
+  Run /usr/libexec/gscan2pdf-tests/run to test the installed
+  modules and tools.
+- Add gscan2pdf-tests-fc-match.patch, which selects DejaVu Sans for
+  the Cyrillic PDF test.
+
+-------------------------------------------------------------------
 Sat Nov 22 21:17:43 CET 2025 - Stanislav Brabec <sbrabec@suse.com>
 
 - Remove unused BuildRequires: update-desktop-files.

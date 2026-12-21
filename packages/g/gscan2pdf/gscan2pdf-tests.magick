@@ -1,0 +1,4 @@
+#!/bin/sh
+# ImageMagick 7 has no default font for label:. The upstream tests rely on
+# the ImageMagick 6 default, so give them one for the test run only.
+exec @BINDIR@/magick -font DejaVu-Sans "$@"
