@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:35:17 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 1.28.2:
+  * tabpopup: report the window as active to accessibility tools
+    while shown; stop spamming them with label changes at startup
+  * window-props: fix XResQueryClientIds() success detection and
+    remove an incorrect mask check (client pid detection)
+  * window: parse _GTK_APPLICATION_ID and _BAMF_DESKTOP_FILE
+  * iconcache: look up GDesktopAppInfo by desktop_id
+  * screen: add support for dynamic HiDPI scale changes
+  * theme: extend the button clickable area to the screen edge, fix
+    left-side Fitts' law, include shadow and resize borders
+  * keybindings: fix move-to-center, spawn commands with
+    posix_spawn, release the keyboard grab on screenshot commands
+  * window: fix corner-tiled windows maximizing on reload; fix GTK
+    deprecations
+- Fetch the source from the GitHub release asset;
+  pub.mate-desktop.org now answers 404 on every path
+- Spec cleanup: drop the obsolete Group tags and the explicit
+  lang subpackage Recommends, following spec-cleaner's policy
+
+-------------------------------------------------------------------
 Mon Jan 19 14:31:47 UTC 2026 - Maurizio Galli <maurizio.galli@suse.com>
 
 - Build with Xpresent to enable Xpresent compositor option
@@ -517,4 +539,3 @@ Wed Mar  5 10:51:09 UTC 2014 - p.drouand@gmail.com
 Mon Feb 10 15:00:14 UTC 2014 - p.drouand@gmail.com
 
 - Initial release (version 1.7.0)
-

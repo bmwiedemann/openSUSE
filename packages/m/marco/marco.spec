@@ -19,15 +19,14 @@
 %define soname  libmarco-private
 %define sover   2
 %define _version 1.28
-
 Name:           marco
-Version:        1.28.1
+Version:        1.28.2
 Release:        0
 Summary:        MATE window manager
 License:        GPL-2.0-or-later
-Group:          System/GUI/Other
 URL:            https://mate-desktop.org/
-Source:         https://pub.mate-desktop.org/releases/%{_version}/%{name}-%{version}.tar.xz
+# pub.mate-desktop.org is gone (GitHub Pages 404), so take the release asset.
+Source:         https://github.com/mate-desktop/marco/releases/download/v%{version}/%{name}-%{version}.tar.xz
 BuildRequires:  fdupes
 BuildRequires:  mate-common >= %{_version}
 BuildRequires:  meson
@@ -49,7 +48,6 @@ BuildRequires:  pkgconfig(xpresent)
 BuildRequires:  pkgconfig(xrandr)
 BuildRequires:  pkgconfig(xres)
 Requires:       zenity
-Recommends:     %{name}-lang
 Provides:       windowmanager
 # mate-window-manager was last used in openSUSE 13.1.
 Provides:       mate-window-manager = %{version}
@@ -81,7 +79,6 @@ developed mainly for the MATE Desktop.
 
 %package devel
 Summary:        MATE window manager development files
-Group:          Development/Libraries/X11
 Requires:       %{soname}%{sover} = %{version}
 # mate-window-manager-devel was last used in openSUSE 13.1.
 Provides:       mate-window-manager-devel = %{version}
@@ -110,7 +107,6 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %fdupes %{buildroot}%{_datadir}/themes/
 
 %post -n %{soname}%{sover} -p /sbin/ldconfig
-
 %postun -n %{soname}%{sover} -p /sbin/ldconfig
 
 %files
