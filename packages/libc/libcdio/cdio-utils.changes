@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 20:07:02 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- CVE-2026-146825: Guard against using a NULL udf_dirent
+  psz_name (bsc#1296056).
+  CVE-2026-146825.patch
+
+-------------------------------------------------------------------
 Sat Oct 17 17:03:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.4.0: sync with libcdio (soname bumps in the

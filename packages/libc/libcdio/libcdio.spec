@@ -30,6 +30,8 @@ URL:            https://savannah.gnu.org/projects/libcdio
 Source0:        https://github.com/libcdio/libcdio/releases/download/%{version}/libcdio-%{version}.tar.bz2
 Source3:        baselibs.conf
 Patch1:         c99.patch
+# PATCH-FIX-SECURITY CVE-2026-146825.patch bsc#1296056 CVE-2026-146825 mcepl@suse.com -- Guard against using a NULL udf_dirent psz_name.
+Patch2:         CVE-2026-146825.patch
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  help2man
