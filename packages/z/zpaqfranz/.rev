@@ -346,4 +346,17 @@ Built and checked locally on aarch64: autotest OK 16, ERROR 0; rpmlint
     <comment>Update zpaqfranz to 66.6: unified test report and exit codes, faster -wim, -image/-fastadd and sync fixes.</comment>
     <requestid>1407442</requestid>
   </revision>
+  <revision rev="36" vrev="1">
+    <srcmd5>ce5e015e652dcd999aa444694217ecab</srcmd5>
+    <version>66.7</version>
+    <time>1797956454</time>
+    <user>dimstar_suse</user>
+    <comment>Update zpaqfranz to 66.7
+- SMB cloud backups (smb/work smb), signed, -smbencrypt for SMB 3
+- built-in -wireguard tunnel for sftp/ssh/smb runs
+- -jpg keeps .jpg; pre-66.7 -jpg archives extract as .komla
+- -jit2 faster -m3/-m4/-m5, archives byte-identical
+- s390x autotest HIGHWAY128/256 mismatch pre-existing in 66.6</comment>
+    <requestid>1407963</requestid>
+  </revision>
 </revisionlist>

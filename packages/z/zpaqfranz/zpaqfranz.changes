@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Tue Dec 22 06:32:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 66.7:
+  * cloud, cloudbackup, cloudimage and cloudtar can now back
+    up to SMB shares (NAS, Windows PC or Samba) via -remote
+    with -user/-password, no SSH; new smb/work smb commands;
+    messages signed, unsigned servers refused, -smbencrypt
+    asks for SMB 3 encryption
+  * New -wireguard runs sftp, ssh and smb inside a built-in
+    WireGuard tunnel from a client .conf, for that run only,
+    never outside it; IPv4, one peer
+  * -jpg stores photos as .jpg, not .jpg.komla, in a Komla
+    block zpaq 7.15 also extracts (slowly); each photo is
+    decoded and compared before storing. Pre-66.7 -jpg
+    archives extract as .komla; an older exe converts back
+  * New -jit2 speeds up -m3/-m4/-m5 (AVX2 or SSE4.1 checked
+    at start-up, usual JIT fallback); archives byte-identical
+  * Windows-first intermediate release upstream (*nix builds
+    follow); same TU here, many more fixes in release notes
+- Credits gained entry 33 (franzwireguard: lwIP and
+  wireguard-lwip, BSD-3-Clause already in tag); count updated
+
+-------------------------------------------------------------------
 Sun Dec 20 06:26:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 66.6:

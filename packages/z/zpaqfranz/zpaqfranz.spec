@@ -17,13 +17,13 @@
 
 
 Name:           zpaqfranz
-Version:        66.6
+Version:        66.7
 Release:        0
 Summary:        A journaling, incremental, deduplicating archiver
 # Legal-Review-Notice: zpaqfranz is a single-translation-unit program that
 # embeds a large amount of third-party code. Upstream enumerates every piece
 # in the "Credits and copyrights and licenses" block of zpaqfranz.cpp
-#  - 33 entries, numbered 0 to 32; the tag below is the union of that
+#  - 34 entries, numbered 0 to 33; the tag below is the union of that
 #    block, electing the permissive side of the three dual-licensed pieces.
 #  - zpaqfranz itself and libdivsufsort, Embedded Artistry, nilsimsa, zsfx
 #    and ascii-art: MIT (LICENSE is the MIT text),
@@ -52,6 +52,8 @@ Summary:        A journaling, incremental, deduplicating archiver
 #    OR CC0-1.0, we elect BSD-2-Clause (already via xxHash).
 #  - Komla strong JPEG mode (entry 32), ported C++98 with its zstd-compressed
 #    priors: MIT, the licence of the rest of this file, so the tag is unchanged.
+#  - franzwireguard (entry 33), the built-in -wireguard client: lwIP and
+#    wireguard-lwip, both BSD-3-Clause, already in the tag via zstd.
 # The bundled curl.h is licensed under the curl licence, but only the header
 # is present: libcurl and libssh are dlopened at run time and no curl or
 # libssh code is linked into the binary, so it is not part of this tag.
