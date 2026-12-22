@@ -1,4 +1,44 @@
 -------------------------------------------------------------------
+Tue Dec 22 12:06:45 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.630.0 (0.63)
+   see /usr/share/doc/packages/perl-CHI/Changes
+
+  0.63  Dec 22, 2026
+  * Security fixes
+    - ** CVE-2026-140326 - Encode all keys as UTF-8 to distinguish Unicode
+      strings from their byte sequences. Clear persistent caches or switch
+      to a fresh namespace before upgrading. Old entries can otherwise
+      resolve to the wrong key. Do not share a namespace across versions.
+    - Credits to Robert and CPANSec
+  * Tests
+    - Verify that Memory, RawMemory and File keep Unicode keys and their
+      UTF-8 byte sequences separate.
+  0.62  Dec 22, 2026
+  * Security fixes
+    - ** CVE-2026-140325 - File now defaults to chi-driver-file-<uid> in
+      the system temporary directory. Except on Windows, the driver checks
+      ownership and permissions and rejects symlinks. The old shared cache
+      is neither read nor removed. Explicit root_dir settings are unchanged.
+    - CVE-2026-140322 - Prevent temporary filename collisions between
+      forked processes and Perl threads in the File driver.
+    - CVE-2026-140323 - Apply expire and busy_lock to the correct entry
+      for reference keys, wide characters and keys exceeding max_key_length.
+    - CVE-2026-140324 - Prevent unbounded LRU metadata growth on cache
+      misses in Memory and RawMemory. Remove LRU metadata on clear.
+    - Credits to Robert and CPANSec
+  * Fixes
+    - Track LRU order with per-namespace access counters in Memory and
+      RawMemory. This isolates keys across namespaces and preserves access
+      order within the same second.
+  * Improvements
+    - Replace List::MoreUtils with List::Util to reduce dependencies - PR #34
+  * Tests
+    - Add regression tests for the security fixes and LRU ordering.
+  * Docs
+    - Update developer instructions for testing and building with Dist::Zilla.
+
+-------------------------------------------------------------------
 Thu Jun 12 18:00:04 UTC 2025 - Tina Müller <tina.mueller@suse.com>
 
 - Normalize CPAN version

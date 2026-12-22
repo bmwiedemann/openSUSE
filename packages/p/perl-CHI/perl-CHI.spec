@@ -1,7 +1,7 @@
 #
 # spec file for package perl-CHI
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,15 +18,16 @@
 
 %define cpan_name CHI
 Name:           perl-CHI
-Version:        0.610.0
+Version:        0.630.0
 Release:        0
-# 0.61 -> normalize -> 0.610.0
-%define cpan_version 0.61
+# 0.63 -> normalize -> 0.630.0
+%define cpan_version 0.63
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Unified cache handling interface
 URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/A/AS/ASB/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
@@ -37,11 +38,11 @@ BuildRequires:  perl(Data::UUID)
 BuildRequires:  perl(Date::Parse)
 BuildRequires:  perl(Digest::JHash)
 BuildRequires:  perl(Hash::MoreUtils)
-BuildRequires:  perl(JSON::MaybeXS) >= 1.003003
-BuildRequires:  perl(List::MoreUtils) >= 0.130
+BuildRequires:  perl(JSON::MaybeXS) >= 1.3.3
+BuildRequires:  perl(List::Util) >= 1.45
 BuildRequires:  perl(Log::Any) >= 0.80
 BuildRequires:  perl(Module::Mask)
-BuildRequires:  perl(Moo) >= 1.003
+BuildRequires:  perl(Moo) >= 1.3
 BuildRequires:  perl(MooX::Types::MooseLike) >= 0.230
 BuildRequires:  perl(MooX::Types::MooseLike::Base)
 BuildRequires:  perl(MooX::Types::MooseLike::Numeric)
@@ -51,7 +52,7 @@ BuildRequires:  perl(Test::Class)
 BuildRequires:  perl(Test::Deep)
 BuildRequires:  perl(Test::Exception)
 BuildRequires:  perl(Test::Warn)
-BuildRequires:  perl(Time::Duration) >= 1.06
+BuildRequires:  perl(Time::Duration) >= 1.60
 BuildRequires:  perl(Time::Duration::Parse) >= 0.30
 BuildRequires:  perl(Try::Tiny) >= 0.50
 Requires:       perl(Carp::Assert) >= 0.200
@@ -59,16 +60,16 @@ Requires:       perl(Class::Load)
 Requires:       perl(Data::UUID)
 Requires:       perl(Digest::JHash)
 Requires:       perl(Hash::MoreUtils)
-Requires:       perl(JSON::MaybeXS) >= 1.003003
-Requires:       perl(List::MoreUtils) >= 0.130
+Requires:       perl(JSON::MaybeXS) >= 1.3.3
+Requires:       perl(List::Util) >= 1.45
 Requires:       perl(Log::Any) >= 0.80
-Requires:       perl(Moo) >= 1.003
+Requires:       perl(Moo) >= 1.3
 Requires:       perl(MooX::Types::MooseLike) >= 0.230
 Requires:       perl(MooX::Types::MooseLike::Base)
 Requires:       perl(MooX::Types::MooseLike::Numeric)
 Requires:       perl(String::RewritePrefix)
 Requires:       perl(Task::Weaken)
-Requires:       perl(Time::Duration) >= 1.06
+Requires:       perl(Time::Duration) >= 1.60
 Requires:       perl(Time::Duration::Parse) >= 0.30
 Requires:       perl(Try::Tiny) >= 0.50
 Provides:       perl(CHI) = %{version}
@@ -88,6 +89,7 @@ Provides:       perl(CHI::Driver::Role::IsSizeAware) = %{version}
 Provides:       perl(CHI::Driver::Role::IsSubcache) = %{version}
 Provides:       perl(CHI::Driver::Role::Universal) = %{version}
 Provides:       perl(CHI::Stats) = %{version}
+Provides:       perl(CHI::Test) = %{version}
 Provides:       perl(CHI::Types) = %{version}
 Provides:       perl(CHI::Util) = %{version}
 %undefine       __perllib_provides
