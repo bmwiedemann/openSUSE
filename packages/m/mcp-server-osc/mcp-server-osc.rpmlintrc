@@ -1,0 +1,4 @@
+addFilter (".* E: statically-linked-binary /usr/bin/mcp-server-osc")
+addFilter (".* E: statically-linked-binary /usr/bin/osc-mcp")
+addFilter (".* E: statically-linked-binary /usr/bin/parse_log")
+addFilter (".* E: statically-linked-binary /usr/bin/write-report")
