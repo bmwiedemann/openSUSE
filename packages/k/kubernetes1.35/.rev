@@ -116,4 +116,12 @@ Also, includes a changelog entry pointing to the mitigation steps suggested by t
     <comment>Monthly Patch Release – Dec, 2026: Update to version 1.35.12</comment>
     <requestid>1406166</requestid>
   </revision>
+  <revision rev="15" vrev="2">
+    <srcmd5>c8f03e5daf7cb09095630cbfd1913668</srcmd5>
+    <version>1.35.12</version>
+    <time>1797960357</time>
+    <user>dimstar_suse</user>
+    <comment>add patch files to fix CVE-2026-78660 (bsc#1284769), CVE-2026-78669 (bsc#1284772)</comment>
+    <requestid>1408075</requestid>
+  </revision>
 </revisionlist>

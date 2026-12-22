@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Tue Dec 22 11:23:30 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
+
+- add patch file: CVE-2026-78660-x-net-http2-delete-malformed-framing-related-headers.patch
+  * fixes CVE-2026-78660, bsc#1284769
+  * ref: upstream fix - https://github.com/golang/net/commit/1431957440b7c4ac61d8dd2704a66196209f9436
+
+- add patch file: CVE-2026-78669-x-net-http2-avoid-excessive-work-on-initial-window-changes.patch
+  * fixes CVE-2026-78669, bsc#1284772
+  * ref: upstream fix - https://github.com/golang/net/commit/3c13e1db9c3e59c8a2fbadc7cc5703d221f39c7a
+
+-------------------------------------------------------------------
 Fri Dec 11 09:24:08 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
 
 - Update to version 1.35.12:

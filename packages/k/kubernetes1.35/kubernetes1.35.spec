@@ -53,6 +53,12 @@ Patch5:         revert-coredns-image-renaming.patch
 # ref: https://github.com/open-telemetry/opentelemetry-go/commit/97447f5c54
 # ref: https://github.com/open-telemetry/opentelemetry-go/commit/f02feacf86
 Patch6:         CVE-2026-41178-otel-baggage-upstream.patch
+# Patch to fix CVE-2026-78660, delete malformed framing-related headers received by the HTTP/2 transport, bsc#1284769
+# Ref: https://github.com/golang/net/commit/1431957440b7c4ac61d8dd2704a66196209f9436
+Patch7:         CVE-2026-78660-x-net-http2-delete-malformed-framing-related-headers.patch
+# Patch to fix CVE-2026-78669, avoid excessive CPU consumption from repeated HTTP/2 initial window changes, bsc#1284772
+# Ref: https://github.com/golang/net/commit/3c13e1db9c3e59c8a2fbadc7cc5703d221f39c7a
+Patch8:         CVE-2026-78669-x-net-http2-avoid-excessive-work-on-initial-window-changes.patch
 BuildRequires:  fdupes
 BuildRequires:  git
 BuildRequires:  go >= 1.26.11
@@ -222,6 +228,8 @@ Fish command line completion support for %{name}-client.
 %patch -P 4 -p0
 %patch -P 5 -p1
 %patch -P 6 -p1
+%patch -P 7 -p1
+%patch -P 8 -p1
 
 %build
 # This is fixing bug bsc#1065972
