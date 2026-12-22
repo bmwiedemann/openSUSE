@@ -7,9 +7,6 @@ this patch; Cargo uses those folders through [patch.crates-io] in Cargo.toml.
 
 What GPUI 0.3.0 does not do yet, and Nimbra needs:
 
-gpui (keystroke.rs): on Windows and Linux, "cmd" in a key binding is Ctrl, so the Mac's ⌘
-shortcuts are Ctrl ones there; the Windows (Super) key keeps "super" and "win".
-
 gpui (app.rs, keymap/binding.rs), for the API Nimbra was written against:
 - App::open_window_sync is public: it opens the window at once and returns its handle, as
   open_window did before it returned a task.
@@ -286,25 +283,6 @@ index 27c20c00badc50a965560073885f09a4e271ce5e..724e000ae2363fded69923c5528989a7
          });
          assert_eq!(
              match &submenu {
-diff --git a/third_party/gpui/gpui/src/platform/keystroke.rs b/third_party/gpui/gpui/src/platform/keystroke.rs
-index b995508cc3f554e82bf3990708e248671b5c90aa..2e4c8438b5c8a712cb028a761fcb8dcb662969d4 100644
---- a/third_party/gpui/gpui/src/platform/keystroke.rs
-+++ b/third_party/gpui/gpui/src/platform/keystroke.rs
-@@ -167,6 +167,14 @@ impl Keystroke {
-                 continue;
-             }
- 
-+            // Nimbra: on Windows and Linux, "cmd" is Ctrl, as the Mac's ⌘ shortcuts are Ctrl
-+            // ones there; the Windows (Super) key keeps "super" and "win".
-+            if cfg!(any(target_os = "windows", target_os = "linux"))
-+                && component.eq_ignore_ascii_case("cmd")
-+            {
-+                modifiers.control = true;
-+                continue;
-+            }
-             let is_platform = component.eq_ignore_ascii_case("cmd")
-                 || component.eq_ignore_ascii_case("super")
-                 || component.eq_ignore_ascii_case("win");
 diff --git a/third_party/gpui/gpui/src/window.rs b/third_party/gpui/gpui/src/window.rs
 index 1e993e6493892a51fa90956743cc259efdbeb32e..5418f277b5a71149fb4b8b6b80acd642d770d25a 100644
 --- a/third_party/gpui/gpui/src/window.rs

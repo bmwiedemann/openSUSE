@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec 22 06:44:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.80 (nimbra-core 0.1.108): pick the
+  colour of a sender's initials, choose the folders
+  for Archive, Trash, Spam, Sent and Drafts per
+  account, and search Settings.
+- A new message or reply replaces the one being
+  written (saved to Drafts, Undo restores it); a
+  reply switches between Reply, Reply all and
+  Forward, and recipients reorder by dragging.
+- Keep a Space off the badge or mute it; a paused
+  download says why it paused and when it resumes,
+  and Gmail over IMAP downloads faster, within a
+  daily budget.
+- Fixes: no doubled Re:/Fwd: prefixes, replies keep
+  the answered email in view, no phantom Drafts count,
+  and Nimbra rests in the background.
+- Regenerate vendor.tar.zst for nimbra-core 0.1.108,
+  keeping the freetype2 unbundle; update gpui.patch
+  (its cmd hunk dropped for GPUI secondary keys);
+  disable upstream's strip/LTO release profile
+  (fat LTO OOMs a 16G worker; keeps debuginfo).
+
+-------------------------------------------------------------------
 Mon Dec 21 06:26:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.79 (0.1.76, 0.1.77, 0.1.78;

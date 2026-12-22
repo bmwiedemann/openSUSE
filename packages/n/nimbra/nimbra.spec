@@ -17,7 +17,7 @@
 
 
 Name:           nimbra
-Version:        0.1.79
+Version:        0.1.80
 Release:        0
 Summary:        A calm, fast native email client
 # Legal-Review-Notice: Nimbra itself is GPL-3.0-or-later, but the binaries
@@ -113,6 +113,11 @@ done
 %build
 %limit_build -m 2000
 export CARGO_NET_OFFLINE=true
+# Upstream's strip/LTO profile: strip=true would empty debuginfo, and
+# fat LTO OOM-kills rustc on the 16G worker; keep DWARF, build without LTO.
+export CARGO_PROFILE_RELEASE_STRIP=none
+export CARGO_PROFILE_RELEASE_LTO=false
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
 # NIMBRA_UPDATE_FEED stays unset so the self-updater is fully inert.
 %{cargo_build}
 
