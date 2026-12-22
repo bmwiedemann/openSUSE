@@ -66,4 +66,12 @@ SDK pins mcp-types=={{version}}. No dependency change, no CVE.</comment>
 - Stage with the python-mcp 2.4.0 update in devel, which pins mcp-types = its version.</comment>
     <requestid>1407347</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>5656e94bc37549daf83496014f179bfb</srcmd5>
+    <version>2.4.1</version>
+    <time>1797956465</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-mcp-types to 2.4.1: bound ElicitResult.content multi-select lists to 1000 items.</comment>
+    <requestid>1407970</requestid>
+  </revision>
 </revisionlist>

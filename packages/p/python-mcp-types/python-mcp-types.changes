@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec 22 07:02:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.4.1:
+  * Bound `ElicitResult.content` multi-select lists
+    to 1,000 items at wire validation
+    (`Annotated[list[str], Field(max_length=1000)]`);
+    longer lists are now rejected on both the legacy
+    `elicitation/create` and 2026-07-28 parse paths
+  * The other 2.4.1 SDK changes (bounded Streamable
+    HTTP JSON decoding, Rich log truncation) are in
+    the mcp package, not this wire-types subproject
+  * mcp-types dependencies are unchanged
+
+-------------------------------------------------------------------
 Sat Dec 19 06:32:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.4.0:
