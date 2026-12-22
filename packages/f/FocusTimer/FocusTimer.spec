@@ -18,14 +18,14 @@
 
 %global __requires_exclude typelib\\(Meta\\)
 Name:           FocusTimer
-Version:        1.1.5
+Version:        1.1.7
 Release:        0
 Summary:        A time management utility for GNOME
 License:        GPL-3.0-or-later
 Group:          Productivity/Office/Other
 URL:            https://github.com/focustimerhq/FocusTimer
 Source:         https://github.com/focustimerhq/FocusTimer/archive/refs/tags/%{version}.tar.gz
-BuildRequires:  (gnome-shell >= 46 with gnome-shell < 52)
+BuildRequires:  gnome-shell >= 48
 BuildRequires:  desktop-file-utils
 BuildRequires:  docbook-utils
 BuildRequires:  gettext-devel >= 0.19.6
@@ -44,7 +44,7 @@ BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires:  pkgconfig(libpeas-2) >= 2.0.0
 BuildRequires:  pkgconfig(sqlite3)
-Requires:       (gnome-shell >= 46 with gnome-shell < 51)
+Requires:       gnome-shell >= 48
 Requires:       gstreamer
 Requires:       gtk3 >= 3.20.0
 Recommends:     gstreamer-plugins-base

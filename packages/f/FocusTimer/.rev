@@ -35,4 +35,38 @@
   * Removed dependency on cairo</comment>
     <requestid>1379393</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>3d325856c1fd0945ed42dd07ebb32dbb</srcmd5>
+    <version>1.1.7</version>
+    <time>1797956337</time>
+    <user>dimstar_suse</user>
+    <comment>Ups! Forgot about the requires, only changed the BR earlier
+
+- Update to 1.1.7:
+  * Update statistics live while the timer is running
+  * Make the tick cadence smoother during the last second of the countdown
+  * Tighter rules for counting overdue time
+  * Show timer progress in the tray icon on COSMIC
+  * Allow running in the background when the Background portal is missing
+
+- Update to 1.1.6:
+  New:
+  * Blur effect for the screen overlay (limited desktop support)
+  * Close the screen overlay with a gesture
+  * Scroll over the timer to shorten or extend the countdown
+  * Choose how early you're warned before the countdown ends
+  * Screensaver is inhibited while the screen overlay is open
+  * Customize the session expiry timeout (hidden setting)
+  * Play background sound alongside other media (hidden setting)
+  Improved:
+  * Smoother fade in and out of the screen overlay (limited desktop support)
+  * Clearer wording in the interface
+  * Better handling of missing Background permission
+  * Updated Simplified Chinese translation
+  Fixed:
+  * Crash following the use of Skip Break
+  * Ensure statistics are saved when you close the app
+  * Sound on/off switch not working</comment>
+    <requestid>1407985</requestid>
+  </revision>
 </revisionlist>
