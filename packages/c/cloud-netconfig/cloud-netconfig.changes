@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 10 14:43:02 UTC 2026 - Joachim Gleissner <jgleissner@suse.com>
+
+- Update to version 1.21
+  + Handle error when getting interface MAC address
+    (bsc#1290930 bsc#1290962)
+
+-------------------------------------------------------------------
 Tue Mar 17 16:33:57 UTC 2026 - Joachim Gleissner <jgleissner@suse.com>
 
 - Update to version 1.20
