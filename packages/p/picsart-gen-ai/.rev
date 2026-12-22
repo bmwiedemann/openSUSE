@@ -355,4 +355,12 @@ unchanged; re-vendoring moves ansi-regex 6.3.0 -&gt; 6.4.0.
     <comment>Update to version 2.100.0</comment>
     <requestid>1406696</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>c7b2c476dc942bfd3ba5b6988c53face</srcmd5>
+    <version>2.102.0</version>
+    <time>1797956443</time>
+    <user>dimstar_suse</user>
+    <comment>Update picsart-gen-ai to 2.102.0: ai-sdk 7.75 inlined, re-vendored (3 floats), Node 22 floor stands.</comment>
+    <requestid>1407960</requestid>
+  </revision>
 </revisionlist>
