@@ -17,7 +17,7 @@
 
 
 Name:           gap-autodoc
-Version:        2026.06.30
+Version:        2026.12.22
 Release:        0
 Summary:        GAP: Tools for generating automatic GAPDoc documentations
 License:        GPL-2.0-only
@@ -29,7 +29,7 @@ Source:         https://github.com/gap-packages/AutoDoc/releases/download/v%vers
 BuildRequires:  fdupes
 BuildRequires:  gap-rpm-devel
 BuildArch:      noarch
-Requires:       gap-core >= 4.11
+Requires:       gap-core >= 4.13
 Requires:       gap-gapdoc >= 1.6.3
 
 %description

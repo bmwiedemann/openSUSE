@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Mon Dec 21 23:32:41 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2026.12.22
+  * Remove support for calling `AutoDoc()` with a package name;
+    pass the package directory as an `IsDirectory` object instead,
+    or omit it.
+  * Remove support for passing `AutoDoc()` options such as `dir`,
+    `scaffold`, `autodoc`, `gapdoc` and `extract_examples` via GAP
+    global options; use the option record instead.
+    `AutoDocWorksheet()` still accepts them, but this is
+    deprecated.
+  * Do not scan for AutoDoc comments merely because a package
+    depends on AutoDoc; set `autodoc := true` or an `autodoc`
+    record instead.
+
+-------------------------------------------------------------------
+Wed Sep  9 07:09:23 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2026.09.09
+  * Fix a spurious "chunk ... was defined but never inserted"
+    warning for chunks that are only inserted from within the body
+    of another chunk.
+  * Add `AutoDocExtractExamples`, which extracts the manual
+    examples of a package into a temporary directory by running its
+    `makedoc.g` without building the manual. This allows running
+    the examples from `tst/testall.g` without storing generated
+    `.tst` files in the repository, and works from a read-only
+    package directory.
+  * Report the true origin of an extracted example: generated
+    `.tst` files now point at the `.autodoc` file or AutoDoc
+    comment the example was written in, instead of the intermediate
+    XML file generated from it.
+
+-------------------------------------------------------------------
 Mon Jul  6 19:41:34 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2026.06.30
