@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec 22 10:48:18 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 1.18.2
+  - Added
+    - api: add mount options, default path, and identity listing
+      (#3845)
+    - support post-quantum age keys in pair and add migrate-pqc
+      (#3843)
+  - Fixed
+    - age: keep the current recipients if .age-ids can't be removed
+      (#3846)
+    - otp: fall back to otpauth URL counter for HOTP (#3844)
+
+-------------------------------------------------------------------
 Sun Dec 20 13:54:28 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 1.18.1

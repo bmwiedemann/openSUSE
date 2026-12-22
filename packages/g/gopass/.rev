@@ -311,4 +311,21 @@
 - Update to 1.18.0</comment>
     <requestid>1407507</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>4fb90646f1ee95d99aca1fc564cbca81</srcmd5>
+    <version>1.18.2</version>
+    <time>1797956485</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 1.18.2
+  - Added
+    - api: add mount options, default path, and identity listing
+      (#3845)
+    - support post-quantum age keys in pair and add migrate-pqc
+      (#3843)
+  - Fixed
+    - age: keep the current recipients if .age-ids can't be removed
+      (#3846)
+    - otp: fall back to otpauth URL counter for HOTP (#3844)</comment>
+    <requestid>1408011</requestid>
+  </revision>
 </revisionlist>
