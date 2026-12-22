@@ -2371,6 +2371,7 @@ unsorted:
   - clapper-enhancers-yt-dlp 
   - clapper-lang 
   - clatd 
+  - clavix 
   - claws-mail 
   - claws-mail-devel 
   - claws-mail-lang 
@@ -2755,6 +2756,8 @@ unsorted:
   - coredns-for-k8s1.36-extras 
   - coredns-for-k8s1.37 
   - coredns-for-k8s1.37-extras 
+  - coredns-for-k8s1.38 
+  - coredns-for-k8s1.38-extras 
   - coreos-installer 
   - coreutils-doc 
   - coreutils-single 
@@ -4006,6 +4009,7 @@ unsorted:
   - etcd-for-k8s1.35 
   - etcd-for-k8s1.36 
   - etcd-for-k8s1.37 
+  - etcd-for-k8s1.38 
   - etcdctl 
   - etcdutl 
   - etckeeper 
@@ -4984,6 +4988,14 @@ unsorted:
   - gap-yangbaxter 
   - gap-zeromqinterface 
   - garage 
+  - gardenctl-v2 
+  - gardenctl-v2-bash-completion 
+  - gardenctl-v2-fish-completion 
+  - gardenctl-v2-zsh-completion 
+  - gardenlogin 
+  - gardenlogin-bash-completion 
+  - gardenlogin-fish-completion 
+  - gardenlogin-zsh-completion 
   - garlic 
   - garlic-doc 
   - gasket-driver 
@@ -6706,6 +6718,7 @@ unsorted:
   - gimp-lang 
   - gimp-plugin-gmic 
   - gimp-plugin-resynthesizer 
+  - gimp-plugin-resynthesizer-tests 
   - gimp-vala 
   - ginac 
   - ginac-devel 
@@ -7543,6 +7556,7 @@ unsorted:
   - govulncheck-vulndb 
   - gowitness 
   - gp2c 
+  - gp2c-tests 
   - gpa 
   - gpa-lang 
   - gpart 
@@ -7749,6 +7763,7 @@ unsorted:
   - gsasl-lang 
   - gscan2pdf 
   - gscan2pdf-lang 
+  - gscan2pdf-tests 
   - gsequencer 
   - gsequencer-devel 
   - gsequencer-devel-doc 
@@ -9240,6 +9255,7 @@ unsorted:
   - jedit 
   - jedit-javadoc 
   - jefferson 
+  - jellyfin-desktop 
   - jemalloc 
   - jemalloc-devel 
   - jemmy 
@@ -10344,6 +10360,7 @@ unsorted:
   - ktoblzcheck 
   - ktoblzcheck-data 
   - ktoblzcheck-devel 
+  - ktoblzcheck-tests 
   - ktop 
   - ktorrent 
   - ktorrent-lang 
@@ -10511,6 +10528,17 @@ unsorted:
   - kubernetes1.37-kubelet-common 
   - kubernetes1.37-proxy 
   - kubernetes1.37-scheduler 
+  - kubernetes1.38-apiserver 
+  - kubernetes1.38-client 
+  - kubernetes1.38-client-bash-completion 
+  - kubernetes1.38-client-common 
+  - kubernetes1.38-client-fish-completion 
+  - kubernetes1.38-controller-manager 
+  - kubernetes1.38-kubeadm 
+  - kubernetes1.38-kubelet 
+  - kubernetes1.38-kubelet-common 
+  - kubernetes1.38-proxy 
+  - kubernetes1.38-scheduler 
   - kubescape 
   - kubeseal 
   - kubesec 
@@ -11502,7 +11530,7 @@ unsorted:
   - libUil4 
   - libUnitTest++-2_0_0 
   - libVFlib3-10 
-  - libVulkanLayerSettings-1_4_363 
+  - libVulkanLayerSettings-1_4_370 
   - libWN3 
   - libWPEBackend-fdo-1_0-1 
   - libWPEWebKit-2_0-1 
@@ -12677,6 +12705,7 @@ unsorted:
   - libcss-devel 
   - libcss0 
   - libcsv-devel 
+  - libcsv-tests 
   - libcsv3 
   - libct4 
   - libctemplate-devel 
@@ -15131,15 +15160,15 @@ unsorted:
   - libopentimelineio18 
   - libopentracing-cpp1 
   - libopenvdb13_1 
-  - libopenvino2641 
-  - libopenvino_c2641 
-  - libopenvino_gguf_frontend2641 
-  - libopenvino_ir_frontend2641 
-  - libopenvino_onnx_frontend2641 
-  - libopenvino_paddle_frontend2641 
-  - libopenvino_pytorch_frontend2641 
-  - libopenvino_tensorflow_frontend2641 
-  - libopenvino_tensorflow_lite_frontend2641 
+  - libopenvino2651 
+  - libopenvino_c2651 
+  - libopenvino_gguf_frontend2651 
+  - libopenvino_ir_frontend2651 
+  - libopenvino_onnx_frontend2651 
+  - libopenvino_paddle_frontend2651 
+  - libopenvino_pytorch_frontend2651 
+  - libopenvino_tensorflow_frontend2651 
+  - libopenvino_tensorflow_lite_frontend2651 
   - libopenvswitch-3_7-0 
   - liboping-devel 
   - liboping0 
@@ -16103,6 +16132,7 @@ unsorted:
   - libseafile0 
   - libseagull0 
   - libsearpc-devel 
+  - libsearpc-tests 
   - libsearpc1 
   - libseccomp-devel 
   - libseccomp-tests 
@@ -16469,8 +16499,8 @@ unsorted:
   - libsuperlu7 
   - libsuperlu7-32bit 
   - libsurgescript0_6_1 
-  - libsuricata8_0_8 
-  - libsuricata8_0_8-dpdk 
+  - libsuricata8_0_9 
+  - libsuricata8_0_9-dpdk 
   - libsuseconnect 
   - libsvm-devel 
   - libsvm-java 
@@ -16751,6 +16781,7 @@ unsorted:
   - libuhd4_11_0 
   - libuhttpmock-1_0-1 
   - libulfius2_7 
+  - libulmblas0 
   - libulockmgr1 
   - libumf1 
   - libumfpack-doc 
@@ -18889,6 +18920,7 @@ unsorted:
   - miller 
   - miltertest 
   - mimalloc-devel 
+  - mimalloc-tests 
   - mimepull 
   - mimepull-javadoc 
   - mimetreeparser-devel 
@@ -20547,6 +20579,7 @@ unsorted:
   - onboard-lang 
   - onednn-devel 
   - onednn-doc 
+  - onednn-tests 
   - onedrive 
   - onedrive-completion-bash 
   - onedrive-completion-fish 
@@ -35319,6 +35352,7 @@ unsorted:
   - sunpinyin-tools 
   - sunwait 
   - sunxi-tools 
+  - sunxi-tools-tests 
   - super-csv 
   - super-csv-javadoc 
   - supercollider 
@@ -46116,8 +46150,6 @@ unsorted:
   - tree-sitter-scala-wasm 
   - tree-sitter-scheme 
   - tree-sitter-scheme-devel 
-  - tree-sitter-scss 
-  - tree-sitter-scss-devel 
   - tree-sitter-smali 
   - tree-sitter-smali-devel 
   - tree-sitter-squirrel 
@@ -46663,6 +46695,7 @@ unsorted:
   - uki-tool-doc 
   - uki-vanilla 
   - ulfius-devel 
+  - ulmblas-devel 
   - ulogd 
   - ulogd-json 
   - ulogd-mysql 
@@ -47064,6 +47097,7 @@ unsorted:
   - virt-v2v-man-pages-ja 
   - virt-v2v-man-pages-uk 
   - virt-viewer 
+  - virt-what-tests 
   - virt-win-reg 
   - virtme 
   - virtualbox 
@@ -47354,6 +47388,7 @@ unsorted:
   - wildmidi 
   - wildmidi-devel 
   - wimlib-devel 
+  - wimlib-tests 
   - wimtools 
   - winboat 
   - wine 
