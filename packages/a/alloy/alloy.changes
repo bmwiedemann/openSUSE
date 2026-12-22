@@ -1,4 +1,179 @@
 -------------------------------------------------------------------
+Sat Dec 19 09:10:38 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 1.23.0:
+  * BREAKING CHANGES
+    - otelcol: This update has the following breaking changes:
+      - HTTP server components (otelcol.receiver.otlp,
+        otelcol.receiver.zipkin, otelcol.receiver.jaeger,
+        otelcol.receiver.splunkhec, otelcol.receiver.faro,
+        otelcol.receiver.influxdb, otelcol.receiver.datadog, and
+        otelcol.extension.jaeger_remote_sampling):
+        keep_alives_enabled = false is now a configuration error.
+        The OpenTelemetry Collector no longer supports disabling
+        HTTP server keep-alives. Remove the argument.
+      - otelcol.receiver.fluentforward: the new max_connections
+        argument defaults to 100. Earlier versions had no
+        connection limit. Set max_connections = 0 for no limit.
+      - Collector configuration conversion (alloy convert): the
+        flat HTTP client keep-alive keys, such as max_idle_conns at
+        the top level of an otlphttp exporter, are rejected.
+        Upstream moved them into the keepalive section. Update the
+        source configuration before you convert it.
+      - prometheus.remote_write: the
+        prometheus_remote_storage_metadata_bytes_total,
+        prometheus_remote_storage_metadata_total,
+        prometheus_remote_storage_metadata_failed_total, and
+        prometheus_remote_storage_metadata_retried_total metrics
+        are only reported for Remote Write 1.0 queues. Remote Write
+        2.0 queues no longer report them. Update alerts and
+        dashboards that use these metrics for Remote Write 2.0.
+      - Upstream default changes that Alloy inherits: the
+        otelcol.exporter.kafka max_inflight_requests_per_broker
+        default is 1, and otelcol.processor.memory_limiter has a
+        new garbage_collector section that is enabled by default.
+    - pyroscope.enrich: Use shared matcher and
+      target_to_profile_match argument (#7884)
+    - clustering: --cluster.wait-for-size now only applies at
+      startup. After an instance sees the cluster reach the minimum
+      size, it continues to process traffic in cluster-enabled
+      components, even if the cluster shrinks below the minimum
+      size later. Before, the instance stopped processing traffic
+      until the cluster grew back to the minimum size or
+      --cluster.wait-timeout passed. You don't need to change your
+      configuration. (#7690)
+  * Features
+    - Add Azure Blob exporter (#4447) (f5a2956)
+    - Add goroutine stack traces to support bundles (#7629)
+      (ba34f77)
+    - Attach Socket SBOM to GitHub releases (#7743) (18f98f3)
+    - beyla.ebpf: Bump Beyla to v3.43.0 (#7738) (89e4b66)
+    - beyla.ebpf: Bump Beyla to v3.44.0 (#7819) (2564e4b)
+    - beyla.ebpf: Compress the Beyla executable (#7802) (14af3c5)
+    - beyla: Update beyla to 3.46.0 (#7867) (360b3c2)
+    - ci: Use Zig instead of Viceroy in Alloy build image (#7900)
+      (cad6d72)
+    - cli: Add --config.base64.from-env flag to run command (#7789)
+      (2104bf2)
+    - database_observability.mysql: Log the warnings of the explain
+      plan at debug level (#7753) (094faa0)
+    - database_observability.postgres: Apply top-level filters to
+      embedded exporter collectors (#7865) (cc9493f)
+    - database_observability.postgres: Enable default instance and
+      database metrics collectors (#7682) (d61cd8c)
+    - database_observability.postgres: Log a verbose, unpruned plan
+      at debug level (#7752) (450872d)
+    - database_observability.sql_server: Collect query metrics from
+      the plan cache on read-only replicas (#7843) (1f98754)
+    - database_observability.sql_server: Collect query metrics on
+      Query Store-enabled secondary replicas (#7806) (34196c1)
+    - database_observability: Add query_details collector
+      throttling to Postgres (#7799) (7cee771)
+    - database_observability: Throttle MySQL query_details
+      collector (#7773) (3095f56)
+    - faro.receiver: Allow extra CORS request headers (#7618)
+      (9311646)
+    - http: Support X25519MLKEM768 in TLS curve_preferences (#7866)
+      (687aa13)
+    - Implement Beyla config refresh without reload (#7660)
+      (eea86d4)
+    - loki.source.kafka: Add rack_id to fetch from the closest
+      replica (#7072) (dbea090)
+    - loki.write: Add self-monitoring for log entries dropped
+      without a counter (#7235) (5415815)
+    - otelcol.receiver.awsecscontainermetrics: Promote to public
+      preview (#7766) (3d10771)
+    - otelcol.receiver.loki: Add labels_as_resource_attributes
+      argument (#7685) (ebbd0e3)
+    - otelcol: Update OTel Collector to v0.166.0 (#7791) (332325e)
+    - prometheus.operator.probes: Support Probe query parameters
+      (#7651) (3a253b5)
+    - pyroscope.enrich: Use shared matcher and
+      target_to_profile_match argument (#7884) (ab04796)
+  * Bug Fixes
+    - Bump go version to v1.27.5 (#7929) (6f4efb5)
+    - ci: Use the Docker daemon's API version in the Linux packages
+      test (#7937) (a4e4767)
+    - clustering: Keep admitting traffic when the cluster shrinks
+      below the minimum size (#7690) (1cf3b1f)
+    - clustering: Update ckit to add cluster_name to
+      cluster_node_info (#7786) (c275c5d)
+    - converter: Emit static integrations in a stable order (#7872)
+      (82eca31)
+    - converter: Use Promtail defaults for unset multiline, metrics
+      and pack stage fields (#7649) (ead11a5)
+    - database_observability.mysql: Always emit query_association
+      regardless of table extraction (#7763) (8f4b222)
+    - database_observability.mysql: Parse MySQL INSERT row alias
+      upserts with updated TiDB parser (#7829) (c6141ea)
+    - database_observability.mysql: Stop query_samples from missing
+      statements around each poll (#7751) (64f2c2e)
+    - database_observability.postgres: Do not include the DSN in
+      Postgres DSN parse errors (#7875) (92bd4fb)
+    - database_observability.postgres: Redact only SQL expressions
+      in debug plans (#7742) (038d56c)
+    - database_observability.postgres: Update postgres_exporter
+      fork (#7774) (1f2a41f)
+    - database_observability.sql_server: Connect cursor populate
+      and fetch explain plans (#7925) (25e0baf)
+    - database_observability.sql_server: Exclude Azure SQL internal
+      queries from query metrics (#7823) (22e509d)
+    - database_observability.sql_server: Exclude secondary replica
+      executions from primary query metrics (#7797) (0e92359)
+    - database_observability.sql_server: Identify Azure SQL
+      Database replica roles by service tier (#7841) (44edc1c)
+    - database_observability.sql_server: Increase default
+      query_timeout to 30s (#7895) (9c91fac)
+    - database_observability.sql_server: Keep collecting schema
+      details after a connection loss (#7897) (7aa92a0)
+    - database_observability.sql_server: Parse cursor explain plans
+      (#7889) (a037b02)
+    - database_observability.sql_server: Stop schema collection
+      after connection loss (#7877) (33a34ff)
+    - database_observability.sql_server: Track queries that run
+      only on a secondary replica (#7817) (353289c)
+    - database_observability.sql_server: Use exact
+      INFORMATION_SCHEMA casing in schema_details (#7919) (e91809f)
+    - database_observability: Avoid duplicate collection while a
+      new cluster is forming (#7722) (2ef3de2)
+    - loki.process: Move drop to syntax.Validator (#7671) (b25ac96)
+    - loki.process: Move structured_metadata to syntax.Validator
+      (#7517) (28530d4)
+    - loki.process: Mv stage.pattern to Valdiator (#7692) (23f83f9)
+    - loki.process: Stage.timestamp mv to validator (#7691)
+      (67726f2)
+    - loki.process: Use upstream logql package for selector (#7676)
+      (dd17a5e)
+    - loki.source.docker: Keep positions on config reload and don't
+      block reload or shutdown (#7796) (35ee3a4)
+    - loki.source.file: Do not lose lines when a file is
+      temporarily unreadable during rotation (#7902) (b74bab3)
+    - loki.source.file: Drain deleted file on removal (#7661)
+      (9595eec)
+    - loki.source.file: Release pending buffer after long lines
+      (#7693) (c3e1ae8)
+    - loki.source.file: Stop tailing files that exceed
+      ignore_older_than (#7721) (12f899e)
+    - otelcol: Prevent config reloads from hanging when they add a
+      component downstream of an updated component (#7787)
+      (2438294)
+    - prometheus.exporter.windows: Apply the update block settings
+      (#7750) (b1c0264)
+    - prometheus.operator: Handle tombstones in CRD delete handlers
+      (#7714) (c68ceab)
+    - pyroscope.ebpf: Keep probes referenced while Run executes
+      (#7688) (6d7f1c5)
+    - remote.vault: Keep retrying when a token or secret can't be
+      retrieved after its lease ends (#7835) (54060a8)
+    - remotecfg: Start from the cached configuration when the
+      server is unreachable (#7808) (4db68cc)
+    - runtime: Allow empty declare body (#7830) (cb11476)
+    - security: Update x/crypto to v0.59.0 and otel/sdk/log to
+      v1.47.0 (#7776) (94b0cb8)
+    - support bundle: Return error on non-2xx responses when
+      collecting endpoints (#7758) (7ef2ccf)
+
+-------------------------------------------------------------------
 Sat Dec 12 12:49:00 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 1.22.1:
