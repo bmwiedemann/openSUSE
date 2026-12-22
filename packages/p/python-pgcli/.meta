@@ -1,0 +1,5 @@
+<package name="python-pgcli" project="openSUSE:Factory">
+  <title>CLI for Postgres Database with auto-completion and syntax highlighting</title>
+  <description>pgcli is a command line interface for PostgreSQL with auto-completion
+and syntax highlighting.</description>
+</package>
