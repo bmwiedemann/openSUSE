@@ -17,7 +17,7 @@
 
 
 Name:           gap-semigroups
-Version:        5.7.1
+Version:        5.8.0
 Release:        0
 Summary:        GAP: Computing with Semigroups of Transformations and Partial Permutations
 License:        GPL-2.0-or-later
