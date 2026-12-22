@@ -1,4 +1,91 @@
 -------------------------------------------------------------------
+Mon Dec 21 19:58:49 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 0.25.0:
+  * Let options set in [delta] override features named in DELTA_FEATURES or --features again #2447
+  * Don't panic on a non-ASCII line after a combined diff hunk #2415
+  * Open the stashes of git stash list in delta tui #2437
+  * fix: show line endings only when they differ #2425
+  * Open the TUI's status screen when delta is run with no arguments in a git repository #2450
+  * Render delta rgi in light colors in a light terminal #2429
+
+-------------------------------------------------------------------
+Mon Dec 21 19:56:57 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 0.24.0:
+  What's Changed:
+  * Add dark-features/light-features for per-mode feature activation [rebase] #2327
+  * Fix pager args #2373
+  * Fix rg json utf8 panic #2374
+  * Fix no newline highlighting #2375
+  * Preserve format-patch signature separators outside completed hunks #2249
+  * Bound within-line diff #2376
+  * Cut the memory of within-line highlighting #2377
+  * Don't hyperlink the old path of a renamed file #2248
+  * Render markdown in-process in delta tui using delta-mdcat #2391
+  * Mode feature precedence #2394
+  * delta cat #2395
+  * delta rgi #2397
+  * Fix file name of quoted paths followed by a tab in diff headers #2404
+  * Don't panic on blame authors with double-width characters #2402
+  * Don't panic on a truncated diff --git header #2401
+  * fix(git_config): strip .git suffix from SourceHut remote URLs #2392
+  * Read a single positional file argument as the diff to display #2389
+  * Don't hyperlink the path of a removed file #2393
+  * docs: show how to override only the dark syntax theme #2398
+  * Fix clippy and rustfmt failures in hyperlinks.rs #2410
+  * perf: optimize edit alignment, style superimposition, and highlighter reuse #2368
+  * Open the commits of a --oneline or --graph log in delta tui #2423
+  * Keep blame formatting when commit-regex matches an abbreviated hash #2426
+  TUI:
+  * Code review, comment threads and messages to coding agents (see above) dandavison/delta-tui@2aff365c
+  * Open a file whole with . or delta tui <file> [--line <n>], drawn by delta cat; . with no file under the cursor picks one, including untracked files dandavison/delta-tui@79cf2184 dandavison/delta-tui@5c2d9fcc dandavison/delta-tui@b6febaba
+  * Render markdown in-process: markdown files in the file view, new markdown files in diffs, and PR descriptions and comments; # toggles the render-markdown feature dandavison/delta-tui@88a1c739 dandavison/delta-tui@51d734c0 dandavison/delta-tui@5eb0dbb8
+  * Fold markdown <details> blocks in the file view dandavison/delta-tui@5fe0bb27
+  * Fold markdown sections by heading in the file view, as org-mode does: tab folds a section, shift+tab folds the outermost headings dandavison/delta-tui@20c54b0c dandavison/delta-tui@e8abc0b9 dandavison/delta-tui@4340e204
+  * Draw a markdown file's images in the file view with inline-images = sixel, at most inline-image-max-height of the screen (three quarters by default) dandavison/delta-tui@9169634f dandavison/delta-tui@9fc4ecc9 dandavison/delta-tui@56f5ea2b
+  * Search the repository with ,, which runs delta rgi dandavison/delta-tui@a865d20f
+  * Draw a markdown code block as an image made by a command (image-command = <language> <command>, with inline-images = sixel): I toggles between the image and the code, and + and - make the image larger or smaller. Images and their sizes are kept between sessions dandavison/delta-tui@8007c297 dandavison/delta-tui@543c6d3a dandavison/delta-tui@b5eed18f dandavison/delta-tui@3784ed41 dandavison/delta-tui@4c17db6b
+  * Show line numbers on a markdown file when line-numbers is on dccf75e5
+  * Show <br> in markdown table cells as line breaks, and wrap wide tables 3c1356b3
+  * Open the blame screen for git blame, and the status screen for git status, when delta tui is git's pager dandavison/delta-tui@0ce77ba6 dandavison/delta-tui@69fd09cb
+  * d on a commit opens the diff from that commit to HEAD. Hiding a file moves from d to backspace, and backspace no longer pages up dandavison/delta-tui@784104f5 dandavison/delta-tui@08b83720
+  * Show an error above a log in which delta found no commits, saying to set delta.commit-regex dandavison/delta-tui@fd1c13b6
+  * Draw the rebase todo's commits as the log view does, with every action in bold red dandavison/delta-tui@bfa2f0e0 dandavison/delta-tui@327dc425
+  * right opens a commit in git log --oneline and git log --graph (#2418) #2423
+  * Start every patch with its files folded (start-folded = true, the new default; false never folds, and auto folds a patch that has more than one file and does not fit on the screen, and always folds git log -p) dandavison/delta-tui@c0dd9b32 dandavison/delta-tui@d869cee5
+  * Fold each file to its diffstat row by default; file-folded-style = file-style folds it to delta's row with its name instead. This replaces the word diffstat in file-style, which is now an error dandavison/delta-tui@c0dd9b32 10901174
+  * Head the files of a patch that opens unfolded with delta's file headers, as after unfolding everything dandavison/delta-tui@bfe5ebaa
+  * Show a blank row before each file header after an unfolded file, as delta does dandavison/delta-tui@2e39110c
+  * Bind a key to several actions; it runs the first that applies where the cursor is dandavison/delta-tui@215693ae
+  * ? k says what a key does at the cursor, marking with * the action it would run dandavison/delta-tui@537a8f52 dandavison/delta-tui@9d29168b
+  * Type @@ in the comment box to save the comment and send it to the agent dandavison/delta-tui@49661298
+  * Draw comments in a box, in a light or dark theme for delta's light or dark mode, without any comment config dandavison/delta-tui@52b09fb7
+  * Undo and redo in the comment box with ctrl+z and ctrl+shift+z dandavison/delta-tui@0373d0ee
+  * Show messages and the agent's status in one message area at the bottom of the screen dandavison/delta-tui@a6953b9c
+  * Wrap a rendered markdown line in a comment when it is wider than the comment box dandavison/delta-tui@48c40bfe
+  * Page piped diffs outside a git repository dandavison/delta-tui@d87cc5a8
+  * Allow modifiers in feature keys (feature-key = notion-push ctrl+p) dandavison/delta-tui@131ae046
+  * Add the user's feature keys to the default ones instead of replacing them dandavison/delta-tui@51c47aae dandavison/delta-tui@19b7f30d
+  * Let user key bindings and feature keys override default bindings, and show a bad binding inside the TUI instead of refusing to start dandavison/delta-tui@10588760 dandavison/delta-tui@9fb42b27
+  * Apply mouse support, read-only, refresh-on-file-change and key bindings when a feature turned on or off changes them dandavison/delta-tui@b58a811f dandavison/delta-tui@98413f5c
+  * Flash the status for 500ms when a key toggles a feature (flash-feature-toggle = false turns this off) dandavison/delta-tui@396e9e78 dandavison/delta-tui@4a7eb4f8
+  * Run difftastic in the background, per file, and only once a folded file is unfolded dandavison/delta-tui@3d09f2c5 dandavison/delta-tui@1a205d4c
+  * Format recent commits on the status screen with status-log-args dandavison/delta-tui@3691f3f9
+  * Keep git log's decorations when delta tui is git's pager dandavison/delta-tui@5b948694
+  * Stage, unstage and discard in the right file when git's diffs have no a/ and b/ prefixes dandavison/delta-tui@5c43fa7c
+  * Write a path in a diffstat row as git --stat writes it, quoted and escaped where git quotes it dandavison/delta-tui@56c13fe4
+  * Show the correct line in diff parse errors (dandavison/delta-tui#21) dandavison/delta-tui@37152e28
+  * Show Bin, not 0, in a binary file's diffstat row dandavison/delta-tui@05f2b2fc
+  * Exit without opening the TUI when the paged input is empty dandavison/delta-tui@f7e7041e
+  * Make shift+enter work inside tmux (with tmux's extended-keys on) dandavison/delta-tui@98224168
+  * Release the mouse after a panic 32041419
+  * Reduce flicker by buffering output and using synchronized terminal updates dandavison/delta-tui@a2ad0678
+  * Reload git config on g r dandavison/delta-tui@163b63f2
+  * List the TUI's settings in delta tui -h and --help dandavison/delta-tui@e4ddd3f2 a684dab9
+  * Log frame build and write times, and key handling times, with --log dandavison/delta-tui@8405b730
+
+-------------------------------------------------------------------
 Mon Nov 30 08:11:45 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 0.23.0:

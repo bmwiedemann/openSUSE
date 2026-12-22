@@ -228,4 +228,41 @@
   * Head each file with its diffstat row when delta's file-style contains diffstat</comment>
     <requestid>1401562</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>84131a80fd138ae3c96f1f3946148478</srcmd5>
+    <version>0.25.0</version>
+    <time>1797956386</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 0.25.0:
+  * Let options set in [delta] override features named in DELTA_FEATURES or --features again #2447
+  * Don't panic on a non-ASCII line after a combined diff hunk #2415
+  * Open the stashes of git stash list in delta tui #2437
+  * fix: show line endings only when they differ #2425
+  * Open the TUI's status screen when delta is run with no arguments in a git repository #2450
+  * Render delta rgi in light colors in a light terminal #2429
+
+- Update to 0.24.0:
+  What's Changed:
+  * Add dark-features/light-features for per-mode feature activation [rebase] #2327
+  * Fix pager args #2373
+  * Fix rg json utf8 panic #2374
+  * Fix no newline highlighting #2375
+  * Preserve format-patch signature separators outside completed hunks #2249
+  * Bound within-line diff #2376
+  * Cut the memory of within-line highlighting #2377
+  * Don't hyperlink the old path of a renamed file #2248
+  * Render markdown in-process in delta tui using delta-mdcat #2391
+  * Mode feature precedence #2394
+  * delta cat #2395
+  * delta rgi #2397
+  * Fix file name of quoted paths followed by a tab in diff headers #2404
+  * Don't panic on blame authors with double-width characters #2402
+  * Don't panic on a truncated diff --git header #2401
+  * fix(git_config): strip .git suffix from SourceHut remote URLs #2392
+  * Read a single positional file argument as the diff to display #2389
+  * Don't hyperlink the path of a removed file #2393
+  * docs: show how to override only the dark syntax theme #2398
+  * Fix clippy and rustfmt failures in hyperlinks.rs #2410</comment>
+    <requestid>1407903</requestid>
+  </revision>
 </revisionlist>
