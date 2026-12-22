@@ -17,7 +17,7 @@
 
 
 Name:           python-arviz-plots
-Version:        1.3.0
+Version:        1.3.2
 Release:        0
 Summary:        Ready to use and composable plots for Bayesian Workflow
 License:        Apache-2.0
@@ -29,20 +29,20 @@ BuildRequires:  %{python_module pip}
 BuildRequires:  python-rpm-macros
 # SECTION test requirements
 BuildRequires:  %{python_module arviz-base >= 1.3.0}
-BuildRequires:  %{python_module arviz-stats >= 1.3.0}
-BuildRequires:  %{python_module bokeh}
+BuildRequires:  %{python_module arviz-stats >= 1.3.3}
+BuildRequires:  %{python_module bokeh >= 3.4}
 BuildRequires:  %{python_module dask}
 BuildRequires:  %{python_module h5netcdf}
 BuildRequires:  %{python_module hypothesis}
 BuildRequires:  %{python_module matplotlib >= 3.9}
-BuildRequires:  %{python_module plotly}
+BuildRequires:  %{python_module plotly >= 5.19}
 BuildRequires:  %{python_module pytest-cov}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module webcolors}
 # /SECTION
 BuildRequires:  fdupes
 Requires:       python-arviz-base >= 1.3.0
-Requires:       python-arviz-stats >= 1.3.0
+Requires:       python-arviz-stats >= 1.3.3
 Suggests:       python-plotly
 Suggests:       python-webcolors
 Suggests:       python-matplotlib >= 3.9
@@ -54,6 +54,7 @@ ArviZ plotting elements and static battery included plots
 
 %prep
 %autosetup -p1 -n arviz-plots-%{version}
+sed -i 's/arviz-base >=1.3.1/arviz-base >=1.3.0/' pyproject.toml
 
 %build
 %pyproject_wheel
