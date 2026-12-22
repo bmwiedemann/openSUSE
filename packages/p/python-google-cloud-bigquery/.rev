@@ -7,4 +7,13 @@
     <comment>needed for python-google-adk</comment>
     <requestid>1351532</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>71912f559904a8ef73a2d23222b0facd</srcmd5>
+    <version>3.46.1</version>
+    <time>1797956519</time>
+    <user>dimstar_suse</user>
+    <comment>- Add opentelemetry-api and opentelemetry-instrumentation to BuildRequires.
+- Add BuildRequires on opentelemetry-sdk to fix unit test collection.</comment>
+    <requestid>1408045</requestid>
+  </revision>
 </revisionlist>

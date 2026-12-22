@@ -1,4 +1,92 @@
 -------------------------------------------------------------------
+Tue Dec  8 10:28:23 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add opentelemetry-api and opentelemetry-instrumentation to BuildRequires.
+
+-------------------------------------------------------------------
+Tue Dec  8 10:25:32 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add BuildRequires on opentelemetry-sdk to fix unit test collection.
+
+-------------------------------------------------------------------
+Mon Oct  5 11:19:21 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to 3.46.1
+  * **bigquery:** account for range element type, rounding mode,
+    and foreign type in SchemaField equality (#18540)
+- from version 3.46.0
+  * **bigquery:** Declare Python 3.15 support (#18525)
+  * repair broken and stale repository URLs in package metadata (#18498)
+- from version 3.45.2
+  * disambiguate google-cloud-bigquery `to_dataframe` usage from
+    `pandas-gbq` in ua. (#18369)
+- from version 3.45.1
+  * bump idna from 3.10 to 3.15 in /packages/google-cloud-bigquery/
+    samples/geography (#18309)
+  * bump pyarrow from 21.0.0 to 23.0.1 in /packages/google-cloud-bigquery/
+    samples/geography (#18313)
+  * bump pyasn1 from 0.6.2 to 0.6.4 in /packages/google-cloud-bigquery/
+    samples/geography (#18310)
+  * bump pytest from 8.4.2 to 9.0.3 in /packages/google-cloud-bigquery/
+    samples/desktopapp (#18322)
+  * bump pytest from 8.4.2 to 9.0.3 in /packages/google-cloud-bigquery/
+    samples/magics (#18312)
+  * bump requests from 2.32.5 to 2.33.0 in /packages/google-cloud-bigquery/
+    samples/geography (#18323)
+  * bump urllib3 from 2.6.3 to 2.7.0 in /packages/google-cloud-bigquery/
+    samples/geography (#18311)
+  * **bigquery:** fix table rendering in markdown docs (#18294)
+  * migrate code from googleapis/python-bigquery (#18303)
+- Update upstream URL in URL field
+
+-------------------------------------------------------------------
+Thu Sep 10 07:06:27 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to 3.45.0
+ * add user-agent delegation telemetry for pandas-gbq (#18184)
+- from version 3.44.0
+  * add PendingDeprecationWarning for to_dataframe and to_arrow
+    conversion methods (#18021)
+  * **bigquery:** add PendingDeprecationWarning for from_dataframe
+    methods (#18048)
+  * **bigquery:** support queryResultsFormat and compressionCodec
+    in query_and_wait (#18027)
+  * check python and dependency versions in bigquery and ndb (#18075)
+  * **handwritten:** centralize CONTRIBUTING.rst pointers (#17642)
+- from version 3.43.0
+  * add pandas-gbq capability helper (#17957)
+  * **bigquery:** Fix bigquery socket leak (#17953)
+  * remove stray debug print in RangeQueryParameter constructor (#17973)
+  * add connector libraries overview table to package README (#17939)
+  * correct return type in CellDataParser.time_to_py docstring (#17972)
+- from version 3.42.3
+  * **bigquery:** dbapi socket leak (#17921)
+  * bump grpcio to 1.59.0; require Python 3.10+ (#17351)
+  * require Protobuf 6.33.5+ (#17743)
+- from version 3.42.2
+  * **bigquery:** avoid SSLError retry loop (#17489)
+  * include amended user agent in read client (#17592)
+- from version 3.42.1
+  * **bigquery:** close GAPIC storage transport and auth sessions
+    to prevent socket leaks (#17508)
+- from version 3.42.0
+  * fix FAQ grammar in httplib2 example
+  * same block as other sections
+  * Bump github/codeql-action from 4.33.0 to 4.34.1
+  * Bump github/codeql-action from 4.32.0 to 4.33.0
+  * exclude Response.is_permanent_redirect from API docs (#7244)
+  * clarify Quickstart POST example (#6960)
+  * Additional commits viewable in compare view
+  * drop Python 3.7-3.9 support and regenerate (#17187)
+  * include pyopenssl as a dependency (#17345)
+  * bump requests from 2.21.0 to 2.33.0 in /packages/google-cloud-bigquery (#17192)
+  * bump tqdm from 4.23.4 to 4.66.3 in /packages/google-cloud-bigquery (#17194)
+  * bump opentelemetry-instrumentation from 0.37b0 to 0.41b0 in
+    /packages/google-cloud-bigquery (#17195)
+  * allow multi-part dataset IDs to support BigLake tables (#17137)
+- Update BuildRequires and Requires from pyproject.toml
+
+-------------------------------------------------------------------
 Thu May  7 12:04:08 UTC 2026 - Christian Goll <cgoll@suse.com>
 
 - initial commit for python-google-cloud-bigquery 3.41
