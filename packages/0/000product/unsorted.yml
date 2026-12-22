@@ -448,6 +448,7 @@ unsorted:
   - adios2-mpich-devel 
   - adios2-mvapich2-devel 
   - adios2-openmpi4-devel 
+  - adios2-tests 
   - adjtimex 
   - adlmidi-tools 
   - adminer 
@@ -2748,8 +2749,6 @@ unsorted:
   - coreboot-utils 
   - coredns 
   - coredns-extras 
-  - coredns-for-k8s1.34 
-  - coredns-for-k8s1.34-extras 
   - coredns-for-k8s1.35 
   - coredns-for-k8s1.35-extras 
   - coredns-for-k8s1.36 
@@ -3359,6 +3358,7 @@ unsorted:
   - delaguardo-inconsolata_lgc-fonts 
   - delayacct-utils 
   - delayacct-utils-rebuild 
+  - deltacat 
   - deltachat-repl 
   - deltachat-rpc-server 
   - deltarpm 
@@ -4005,7 +4005,6 @@ unsorted:
   - espresso 
   - etc-update 
   - etcd 
-  - etcd-for-k8s1.34 
   - etcd-for-k8s1.35 
   - etcd-for-k8s1.36 
   - etcd-for-k8s1.37 
@@ -10484,17 +10483,6 @@ unsorted:
   - kubernetes-scheduler-minus1 
   - kubernetes-scheduler-minus2 
   - kubernetes-scheduler-minus3 
-  - kubernetes1.34-apiserver 
-  - kubernetes1.34-client 
-  - kubernetes1.34-client-bash-completion 
-  - kubernetes1.34-client-common 
-  - kubernetes1.34-client-fish-completion 
-  - kubernetes1.34-controller-manager 
-  - kubernetes1.34-kubeadm 
-  - kubernetes1.34-kubelet 
-  - kubernetes1.34-kubelet-common 
-  - kubernetes1.34-proxy 
-  - kubernetes1.34-scheduler 
   - kubernetes1.35-apiserver 
   - kubernetes1.35-client 
   - kubernetes1.35-client-bash-completion 
@@ -12756,7 +12744,7 @@ unsorted:
   - libdar64-7000 
   - libdat2-2 
   - libdatachannel-devel 
-  - libdatachannel0_24 
+  - libdatachannel0_25 
   - libdataquay0 
   - libdatovka 
   - libdatovka-devel 
@@ -16669,7 +16657,7 @@ unsorted:
   - libtorrent-rasterbar-devel 
   - libtorrent-rasterbar-doc 
   - libtorrent-rasterbar2_1 
-  - libtorrent58 
+  - libtorrent61 
   - libtoxcore2 
   - libtpl-extensions3 
   - libtpm2-totp0 
@@ -18773,6 +18761,7 @@ unsorted:
   - mcp-server-filesystem 
   - mcp-server-managesw 
   - mcp-server-memory 
+  - mcp-server-osc 
   - mcp-server-sequential-thinking 
   - mcp-server-snapper 
   - mcp-server-snapper-testsuite 
@@ -20882,6 +20871,7 @@ unsorted:
   - openscap-content 
   - openscap-devel 
   - openscap-report 
+  - openscap-tests 
   - openscap-utils 
   - openshell 
   - openshell-gateway 
@@ -20974,6 +20964,7 @@ unsorted:
   - opus-tools 
   - opusfile-devel 
   - oqs-provider 
+  - oqs-provider-tests 
   - oras 
   - oras-bash-completion 
   - oras-fish-completion 
@@ -27049,6 +27040,8 @@ unsorted:
   - python313-persistent 
   - python313-persistent-devel 
   - python313-petact 
+  - python313-pgcli 
+  - python313-pgspecial 
   - python313-phabricator 
   - python313-phonenumbers 
   - python313-photutils 
@@ -31212,6 +31205,8 @@ unsorted:
   - python314-persistent-devel 
   - python314-petact 
   - python314-pexpect 
+  - python314-pgcli 
+  - python314-pgspecial 
   - python314-phabricator 
   - python314-phonenumbers 
   - python314-photutils 
@@ -35669,6 +35664,7 @@ unsorted:
   - talosctl-bash-completion 
   - talosctl-fish-completion 
   - talosctl-zsh-completion 
+  - tang 
   - tango-icon-theme 
   - taplo 
   - tar-backup-scripts 
