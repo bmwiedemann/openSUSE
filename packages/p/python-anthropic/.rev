@@ -476,4 +476,12 @@ claude-sonnet-4-5 is deprecated. No new dependencies.
     <comment>Update python-anthropic to 2.23.0 (skipped 2.22.0): Bedrock IAM and MCP images, tool hardening, deprecated beta headers removed.</comment>
     <requestid>1407380</requestid>
   </revision>
+  <revision rev="47" vrev="1">
+    <srcmd5>9ae505cf735e06b05243e92fd5a239f6</srcmd5>
+    <version>2.24.0</version>
+    <time>1797956460</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-anthropic to 2.24.0: Claude Opus/Sonnet 5-6, Academy enrollments, cmek_not_approved, Admin API key delete endpoint removed.</comment>
+    <requestid>1407969</requestid>
+  </revision>
 </revisionlist>
