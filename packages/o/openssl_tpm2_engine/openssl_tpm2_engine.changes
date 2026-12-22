@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec 21 14:59:36 UTC 2026 - James Bottomley <james.bottomley@hansenpartnership.com>
+
+- Update to version 4.4.4
+  * tests: add check for null seed mismatch
+  * libcommon: fix null seed check
+  * provider: fix uninitialized variable
+  * tools: add missing short options
+  * tests: ignore local openssl configuration on swtpm start
+  * tpm2-common.c: Fix rsaParent check for deprecated keys
+  * provider: fix key selection bug with OSSL_STORE_load
+  * tools: add ability to specify creation data and pcrs
+  * tpm2-common: break out pcr handling functions
+  * Add creation data ASN.1 and ability to process it
+  * tss: add creation data to tpm2_Create
+  * doc: add creation data
+  * tpm2-common: process and reject RSA parent flag
+  * load_tpm2_key: add output of description field
+  * Add description field to all file production commands
+  * load_tpm2_key: add ability to print out details of key file
+
+-------------------------------------------------------------------
 Wed Nov 12 15:20:44 UTC 2025 - James Bottomley <James.Bottomley@HansenPartnership.com>
 
 - Update to version 4.4.3
