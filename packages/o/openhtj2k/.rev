@@ -419,4 +419,25 @@
   * Encoder: the experimental -rate option and its library functions,</comment>
     <requestid>1403824</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>146eb84443fa8cacd59f6da4b8e15b56</srcmd5>
+    <version>0.32.0</version>
+    <time>1797956365</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 0.32.0:
+  * Fixes and speed. A thread that waits for its tasks in the thread pool now
+    runs queued tasks meanwhile, so a lost wake-up can no longer leave it
+    waiting for good, and the pool has one thread per physical core. The
+    transcoder writes the CPF marker segment as ISO/IEC 15444-15 A.6 defines it
+    and keeps a PRF profile on a round trip. MSVC builds decode as GCC and
+    Clang builds do. The progression orders go over the precincts that exist,
+    so crafted codestreams with large sub-sampling factors or tiles without
+    samples decode in milliseconds where they took up to 0.6 s. Multi-threaded
+    encodes, and lossless encodes of portable x86-64 builds compiled with GCC
+    12 or later, are faster. The RTP receiver's frame pacer no longer holds
+    every picture after a late one, and the receiver shows components of fewer
+    than 8 bits at full range.
+  * For details see https://github.com/osamu620/OpenHTJ2K/releases/tag/v0.32.0</comment>
+    <requestid>1407894</requestid>
+  </revision>
 </revisionlist>
