@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Wed Dec 16 10:43:46 UTC 2026 - Andreas Schwab <schwab@suse.de>
+
+- re-copy-regs-double-free.patch: posix: Fix double free in re_copy_regs
+  (CVE-2026-145112, bsc#1296017, BZ #35136)
+- cp1255-mb-cur-max.patch: Fix MB_CUR_MAX in locales with stateful
+  converters (CVE-2026-146838, bsc#1295889, BZ #35092)
+- resolv-overlong-res-noaaaa.patch: resolv: Handle overlong server
+  responses with RES_NOAAAA (CVE-2026-148716, bsc#1296223, BZ #35140)
+- catopen-path-traversal.patch: catgets: Restrict path traversal in
+  catopen (CVE-2026-146837, bsc#1295888, BZ #35137)
+
+-------------------------------------------------------------------
+Wed Dec  9 16:41:03 UTC 2026 - Andreas Schwab <schwab@suse.de>
+
+- s390-iconv-8bit-generic.patch: s390: Fix missing early-clobber in
+  __to_generic_vx (bsc#1294291, BZ #34952)
+
+-------------------------------------------------------------------
 Thu Nov 26 14:39:29 UTC 2026 - Andreas Schwab <schwab@suse.de>
 
 - intl-ignore-output-charset-at-secure.patch: intl: Ignore OUTPUT_CHARSET
@@ -12,10 +30,10 @@ Thu Nov 26 14:39:29 UTC 2026 - Andreas Schwab <schwab@suse.de>
 Mon Nov 16 13:49:43 UTC 2026 - Andreas Schwab <schwab@suse.de>
 
 - regex-alloc-fail-double-free.patch: posix: Fix double free after
-  allocation failure in regcomp and regexec (CVE-2026-100290, bsc#1290239,
+  allocation failure in regcomp and regexec (CVE-2026-100290, bsc#1290240,
   BZ #34991)
 - wide-scanf-double-null.patch: stdio-common: Fix double null terminator
-  in wide scanf %s and %[ (CVE-2026-115819, bsc#1290240, BZ #34989)
+  in wide scanf %s and %[ (CVE-2026-115819, bsc#1290239, BZ #34989)
 - iso-2022-cn-ext-so-handling.patch: iconv: ISO-2022-CN-EXT: fix SO
   handling without a designation (CVE-2026-121758, bsc#1290813, BZ #34774)
 - ibm139x-read-input-bounds.patch: IBM1390/IBM1399 encoders read past

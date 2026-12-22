@@ -380,11 +380,21 @@ Patch1025:      iso-2022-cn-ext-so-handling.patch
 # PATCH-FIX-UPSTREAM IBM1390/IBM1399 encoders read past input bounds (CVE-2026-124024, BZ #34914)
 Patch1026:      ibm139x-read-input-bounds.patch
 # PATCH-FIX-UPSTREAM intl: Ignore OUTPUT_CHARSET in AT_SECURE programs (CVE-2026-136270)
-Patch1040:      intl-ignore-output-charset-at-secure.patch
+Patch1027:      intl-ignore-output-charset-at-secure.patch
 # PATCH-FIX-UPSTREAM posix: Fix double free after allocation failure in glob (CVE-2026-126765, BZ #34993)
-Patch1041:      glob-double-free-alloc-fail.patch
+Patch1028:      glob-double-free-alloc-fail.patch
 # PATCH-FIX-UPSTREAM Avoid advancing read pointer twice on UHC/CP949 decode error (CVE-2026-121757, BZ #35016)
-Patch1042:      cp949-read-input-bounds.patch
+Patch1029:      cp949-read-input-bounds.patch
+# PATCH-FIX-UPSTREAM s390: Fix missing early-clobber in __to_generic_vx (BZ #34952)
+Patch1030:      s390-iconv-8bit-generic.patch
+# PATCH-FIX-UPSTREAM posix: Fix double free in re_copy_regs (CVE-2026-145112, BZ #35136)
+Patch1031:      re-copy-regs-double-free.patch
+# PATCH-FIX-UPSTREAM Fix MB_CUR_MAX in locales with stateful converters (CVE-2026-146838, BZ #35092)
+Patch1032:      cp1255-mb-cur-max.patch
+# PATCH-FIX-UPSTREAM resolv: Handle overlong server responses with RES_NOAAAA (CVE-2026-148716, BZ #35140)
+Patch1033:      resolv-overlong-res-noaaaa.patch
+# PATCH-FIX-UPSTREAM catgets: Restrict path traversal in catopen (CVE-2026-146837, BZ #35137)
+Patch1034:      catopen-path-traversal.patch
 %endif
 
 ###

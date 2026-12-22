@@ -1,0 +1,46 @@
+From ff45d05f8b0f3c8f576b2d3992263aad06488d40 Mon Sep 17 00:00:00 2001
+From: Florian Fuchs <fuchsfl@gmail.com>
+Date: Thu, 5 Nov 2026 01:13:54 +0100
+Subject: [PATCH] s390: Fix missing early-clobber in __to_generic_vx [BZ
+ #34952]
+
+R_TMP is declared as a plain output ("=d") without an early-clobber, so
+the compiler may give it the same register as one of the inputs.
+
+At -O1, GCC does so for R_BUF: the buffer address is zeroed and the
+following "vst %v16,0(%[R_I],%[R_BUF])" stores to address 0. Any
+conversion of 16 or more characters to IBM037, IBM1047 or a similar
+8-bit charset then crashes. -O2 and -Os happen to allocate different
+registers.
+
+Mark R_TMP as early-clobber ("=&d"), like R_I in the same asm.
+
+Reproducer, when glibc built with -O1:
+
+	head -c16 /dev/zero | tr '\0' A | iconv -f UTF-8 -t IBM1047
+
+Tested on s390x with glibc built with -O1: the reproducer above
+crashes without this change and works with it.
+
+Signed-off-by: Florian Fuchs <fuchsfl@gmail.com>
+Reviewed-by: Stefan Liebler <stli@linux.ibm.com>
+---
+ sysdeps/s390/multiarch/8bit-generic.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sysdeps/s390/multiarch/8bit-generic.c b/sysdeps/s390/multiarch/8bit-generic.c
+index 8224cec557..18671a8775 100644
+--- a/sysdeps/s390/multiarch/8bit-generic.c
++++ b/sysdeps/s390/multiarch/8bit-generic.c
+@@ -266,7 +266,7 @@
+ 			  ".machine pop"				\
+ 			  : /* outputs */ [R_IN] "+a" (inptr)		\
+ 			    , [R_I] "=&a" (index)			\
+-			    , [R_TMP] "=d" (tmp)			\
++			    , [R_TMP] "=&d" (tmp)			\
+ 			    , [R_LI] "+d" (remaining_loop_count)	\
+ 			  : /* inputs */ [R_BUF] "a" (buf)		\
+ 			    , [R_MAX] "d" (max)				\
+-- 
+2.56.1
+

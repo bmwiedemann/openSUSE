@@ -3357,4 +3357,19 @@ do special case rings. (forwarded request 934053 from matz2)</comment>
   UHC/CP949 decode error (CVE-2026-121757, bsc#1290812, BZ #35016) (forwarded request 1404587 from Andreas_Schwab)</comment>
     <requestid>1404588</requestid>
   </revision>
+  <revision rev="313" vrev="7">
+    <srcmd5>ce2ce03ae426c9f88b882359b671e6e6</srcmd5>
+    <version>2.44</version>
+    <time>1797956270</time>
+    <user>dimstar_suse</user>
+    <comment>- re-copy-regs-double-free.patch: posix: Fix double free in re_copy_regs
+  (CVE-2026-145112, bsc#1296017, BZ #35136)
+- cp1255-mb-cur-max.patch: Fix MB_CUR_MAX in locales with stateful
+  converters (CVE-2026-146838, bsc#1295889, BZ #35092)
+- resolv-overlong-res-noaaaa.patch: resolv: Handle overlong server
+  responses with RES_NOAAAA (CVE-2026-148716, bsc#1296223, BZ #35140)
+- catopen-path-traversal.patch: catgets: Restrict path traversal in
+  catopen (CVE-2026-146837, bsc#1295888, BZ #35137) (forwarded request 1407709 from Andreas_Schwab)</comment>
+    <requestid>1407710</requestid>
+  </revision>
 </revisionlist>
