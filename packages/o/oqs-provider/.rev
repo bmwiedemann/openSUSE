@@ -198,4 +198,32 @@
     <comment>- use temporary git take to build against liboqs 0.16.0 (forwarded request 1368045 from msmeissn)</comment>
     <requestid>1368046</requestid>
   </revision>
+  <revision rev="15" vrev="2">
+    <srcmd5>6fbd77a0d827ccd9c573fdccad2641b3</srcmd5>
+    <version>0.11.0.32</version>
+    <time>1797956475</time>
+    <user>dimstar_suse</user>
+    <comment>Add the oqs-provider-tests subpackage with the upstream command line
+test scripts. Run /usr/libexec/oqs-provider-tests/run on Factory and
+16.x, or /usr/lib/oqs-provider-tests/run on 15.7, to test the installed
+provider through the OpenSSL 3 command line.
+
+The subpackage Requires openssl-3 and the basic shell tools (bash,
+coreutils, diffutils, grep, sed).
+
+The runner reuses the upstream scripts from the same tarball for
+certificate generation and verification, CMS signing, CA handling and
+PKCS#12 export over every enabled oqsprovider signature algorithm. The
+API ctest suite already runs in %check; this command line suite does
+not, so the package lets QE and openQA run the upstream tests against
+the installed package instead of maintaining their own. The tests are
+local, with no network or root.
+
+openSUSE_Factory x86_64, i586, aarch64, armv7l, ppc64le and s390x,
+plus 15.7, 16.0 and 16.1 build and all produce oqs-provider-tests. The
+suite from the OBS-built Factory x86_64 binaries passes: 47 passed, 0
+failed, 0 skipped. Debian_12 is out of scope because the devel project
+disables it. (forwarded request 1407925 from bzoltan1)</comment>
+    <requestid>1407999</requestid>
+  </revision>
 </revisionlist>

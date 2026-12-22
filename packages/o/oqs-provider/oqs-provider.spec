@@ -25,6 +25,7 @@ Group:          Productivity/Security
 URL:            https://github.com/open-quantum-safe/oqs-provider/
 #Source:         https://github.com/open-quantum-safe/oqs-provider/archive/refs/tags/%{version}.tar.gz#/%name-%version.tar.gz
 Source:         oqs-provider-%version.tar.bz2
+Source1:        oqs-provider-tests.run
 BuildRequires:  cmake
 BuildRequires:  libopenssl-3-devel
 BuildRequires:  pkgconfig(liboqs)
@@ -36,6 +37,25 @@ This is a plugin/shared library making available quantum-safe cryptography
 Sample call:
 
 openssl-3 ciphers -provider oqsprovider
+
+%package tests
+Summary:        Upstream command line tests for oqs-provider
+BuildArch:      noarch
+Requires:       %{name} = %{version}-%{release}
+Requires:       bash
+Requires:       coreutils
+Requires:       diffutils
+Requires:       grep
+Requires:       openssl-3
+Requires:       sed
+
+%description tests
+This package contains the upstream command-line test scripts for
+oqs-provider. They generate and verify certificates, CMS signatures,
+CA certificates and PKCS#12 files with the installed OpenSSL 3 and the
+oqsprovider module.
+
+Run %{_libexecdir}/oqs-provider-tests/run to test the installed package.
 
 %prep
 %autosetup
@@ -59,9 +79,23 @@ install -d %buildroot/%{_libdir}/ossl-modules/
 
 install -m 755 -c build/lib/oqsprovider.so %buildroot/%{_libdir}/ossl-modules/
 
+install -d %buildroot/%{_libexecdir}/%{name}-tests
+install -m 755 %{_builddir}/%{name}-%{version}/scripts/oqsprovider-certgen.sh \
+               %{_builddir}/%{name}-%{version}/scripts/oqsprovider-certverify.sh \
+               %{_builddir}/%{name}-%{version}/scripts/oqsprovider-cmssign.sh \
+               %{_builddir}/%{name}-%{version}/scripts/oqsprovider-ca.sh \
+               %{_builddir}/%{name}-%{version}/scripts/oqsprovider-pkcs12gen.sh \
+               %buildroot/%{_libexecdir}/%{name}-tests/
+install -m 644 %{_builddir}/%{name}-%{version}/scripts/openssl-ca.cnf %buildroot/%{_libexecdir}/%{name}-tests/
+install -m 755 %{SOURCE1} %buildroot/%{_libexecdir}/%{name}-tests/run
+
 %files
 %license LICENSE.txt
 %dir /%{_libdir}/ossl-modules
 /%{_libdir}/ossl-modules/oqsprovider.so
+
+%files tests
+%license LICENSE.txt
+%{_libexecdir}/%{name}-tests/
 
 %changelog
