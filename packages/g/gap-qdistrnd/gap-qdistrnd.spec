@@ -1,7 +1,7 @@
 #
 # spec file for package gap-qdistrnd
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,7 +17,7 @@
 
 
 Name:           gap-qdistrnd
-Version:        0.9.5
+Version:        0.10.0
 Release:        0
 Summary:        GAP: Q-ary quantum stabilizer code distance
 License:        GPL-2.0-or-later
@@ -27,8 +27,8 @@ URL:            https://qec-pages.github.io/QDistRnd/
 Source:         https://github.com/QEC-pages/QDistRnd/releases/download/v%version/qdistrnd-%version.tar.gz
 BuildArch:      noarch
 BuildRequires:  gap-rpm-devel
-Requires:       gap-core >= 4.11
 Requires:       gap-autodoc >= 1.5
+Requires:       gap-core >= 4.11
 Requires:       gap-gapdoc >= 1.5
 Requires:       gap-guava >= 3.14
 
