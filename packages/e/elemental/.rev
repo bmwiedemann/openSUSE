@@ -41,4 +41,41 @@
   * bump containerd to address CVE-2026-53493 and others</comment>
     <requestid>1384789</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>5fd0dc7670035a636835a6c77a692628</srcmd5>
+    <version>3.1.1</version>
+    <time>1797956491</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 3.1.1:
+  * Fixed OS upgrades failing immediately with `snapshot
+    &quot;extraction-view-...&quot; already exists` after an earlier
+    upgrade was interrupted, e.g. by a power loss. Each OCI
+    unpack from containerd now uses its own snapshot view, and
+    errors creating its lease are reported instead of ignored
+    (#678).
+  * Fixed `elemental3ctl upgrade` aborting with `invalid number
+    of fields for fstab line` when `/etc/fstab` contains comment
+    or blank lines. Such lines are now preserved (#680).
+  * Fixed pulling Helm charts from repositories whose index
+    references OCI artifacts, such as
+    `https://charts.rancher.io`. Chart versions with build
+    metadata, e.g. `110.0.4+up2.11.4`, failed with a version
+    mismatch, and pulled archives named after a digest were not
+    found (#694).
+  * Fixed extracting files, such as the release manifest, from
+    OCI images as an unprivileged user failing with `lchown:
+    operation not permitted` (#684).
+  * Corrected the spelling of SELinux in log and error messages
+    (#686).
+  * `elemental3 customize` no longer prints the generated cluster
+    token to the build log. The token is still written to the
+    server configuration in the image (#679).
+  * Helm chart names are now escaped when joined onto OCI
+    repository URLs (#692).
+  * Updated Go to 1.27.5, including for building the container
+    image, to address CVE-2026-94448, CVE-2026-97030,
+    CVE-2026-78659, CVE-2026-56857, CVE-2026-56866,
+    CVE-2026-97031, CVE-2026-94440, CVE-2026-78667,</comment>
+    <requestid>1408029</requestid>
+  </revision>
 </revisionlist>

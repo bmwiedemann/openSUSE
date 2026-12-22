@@ -1,4 +1,148 @@
 -------------------------------------------------------------------
+Tue Dec 22 11:39:44 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 3.1.1:
+  * Fixed OS upgrades failing immediately with `snapshot
+    "extraction-view-..." already exists` after an earlier
+    upgrade was interrupted, e.g. by a power loss. Each OCI
+    unpack from containerd now uses its own snapshot view, and
+    errors creating its lease are reported instead of ignored
+    (#678).
+  * Fixed `elemental3ctl upgrade` aborting with `invalid number
+    of fields for fstab line` when `/etc/fstab` contains comment
+    or blank lines. Such lines are now preserved (#680).
+  * Fixed pulling Helm charts from repositories whose index
+    references OCI artifacts, such as
+    `https://charts.rancher.io`. Chart versions with build
+    metadata, e.g. `110.0.4+up2.11.4`, failed with a version
+    mismatch, and pulled archives named after a digest were not
+    found (#694).
+  * Fixed extracting files, such as the release manifest, from
+    OCI images as an unprivileged user failing with `lchown:
+    operation not permitted` (#684).
+  * Corrected the spelling of SELinux in log and error messages
+    (#686).
+  * `elemental3 customize` no longer prints the generated cluster
+    token to the build log. The token is still written to the
+    server configuration in the image (#679).
+  * Helm chart names are now escaped when joined onto OCI
+    repository URLs (#692).
+  * Updated Go to 1.27.5, including for building the container
+    image, to address CVE-2026-94448, CVE-2026-97030,
+    CVE-2026-78659, CVE-2026-56857, CVE-2026-56866,
+    CVE-2026-97031, CVE-2026-94440, CVE-2026-78667,
+    CVE-2026-78660, CVE-2026-78669, CVE-2026-78663,
+    CVE-2026-94439, CVE-2026-97032, CVE-2026-111943,
+    CVE-2026-97054, CVE-2026-97048, CVE-2026-97049,
+    CVE-2026-97053, CVE-2026-97044, and CVE-2026-97047 (#697).
+  * Updated `golang.org/x/net` to v0.64.0 to address
+    CVE-2026-97044 and CVE-2026-97047 (#697).
+  * `elemental3 customize --airgap` builds images that bootstrap
+    Kubernetes and deploy their workloads without network access.
+    Helm charts, RKE2 images, and workload container images are
+    embedded at customization time, and an embedded Hauler
+    registry serves them on the node (#593, #637, #647).
+  * `elemental3 customize` caches downloaded artifacts and can
+    run fully offline from a prepared cache with `--cache
+    offline` (#593).
+  * Generated Ignition configuration is now shipped as Ignition
+    base config inside an initrd extension, so platform-provided
+    configuration such as cloud user-data can be merged on top of
+    it (#522, #523, #528, #611, #646).
+  * Release manifests gained schema `v1`, with Elemental version
+    metadata for Core Platforms and per-chart `priorityUpgrade`.
+    `elemental3 customize` now checks that it is compatible with
+    the selected Core Platform, and still supports Elemental 3.0
+    Core Platforms (#534, #635, #631, #646, #644).
+  * Elemental Lifecycle Manager is now required for Kubernetes
+    deployments and is added by `elemental3 init` (#639, #559).
+  * Cloud deployment support (Tech Preview), starting with AWS:
+    external API load balancers, runtime node roles supplied
+    through Ignition, and a Terraform demo deployment (#578,
+    #579, #601, #602).
+  * New output formats: a sparse `qcow2` image type with thin
+    per-node overlays, and netboot artifacts for customized ISOs
+    (#653, #590).
+  * SLES 16.1 support: SELinux policy refresh during upgrades, no
+    manual RKE2 SELinux module installation, and SELinux-
+    compatible Hauler placement (#618, #626, #647, #651, #660).
+  * Added `elemental3 customize --airgap`. It embeds the
+    configured Helm charts as `chartContent` in their HelmChart
+    resources. It also collects container images from templated
+    Helm charts, Kubernetes manifests, release manifest chart
+    image lists, and `embeddedRegistry.containerImages`, and
+    stores them in an embedded registry (#593).
+  * Added RKE2 image embedding for air-gapped builds. Image lists
+    are read from the `rke2-images-<set>.linux-<arch>.txt` files
+    in the Core Platform Kubernetes image. The `core` set is
+    always included, plus the configured CNI plugins and any non-
+    default ingress controller (#637).
+  * Added `elemental-registry.service`, which serves air-gapped
+    images with Hauler on port 6545 before RKE2 starts. The
+    service is configured as the first mirror endpoint in
+    `registries.yaml` for every registry the images come from.
+    Image data lives in `/var/lib/elemental/registry`, and the
+    Hauler binary is shipped by the OS image, so air-gapped
+    images can also be customized for another architecture (#593,
+    #647, #663).
+  * Added an artifact cache to `elemental3 customize` with the
+    `--cache` (`auto`, `offline`, `refresh`, `off`) and `--cache-
+    dir` options. OCI images are kept in an OCI layout under
+    `<cache>/oci`, and downloaded files under `<cache>/files`
+    (#593).
+  * Added the `qcow2` image type to `elemental3 customize` and
+    `elemental3ctl build-installer`. Added `customize --overlay
+    <name>` to create thin per-node `<name>.qcow2` overlays on
+    top of the customized image (#653).
+  * Added netboot support. When `iso.netbootURL` is set,
+    `customize --type iso` also produces a `<image>-netboot/`
+    directory with the kernel, initrd, and GRUB EFI artifacts
+    that boot the customized ISO from that URL (#590).
+  * Added initrd extensions to deployment descriptions and
+    installer media. CPIO archives are loaded ahead of the OS
+    image's stock initrd (#522, #523).
+  * Added release manifest schema `v1`, with automatic in-memory
+    migration of `v0` manifests (#534, #635).
+  * Added `priorityUpgrade` for Helm charts in `v1` release
+    manifests (#644).
+  * Added a compatibility check between `elemental3` and the Core
+    Platform's Elemental version. It warns when `elemental3` is
+    older than the Core Platform within the same minor version
+    (#631, #646).
+  * Added `releaseName` to the Helm charts of
+    `kubernetes/cluster.yaml` to set their Helm release name,
+    e.g. to deploy the same chart more than once (#474).
+  * Added `network.apiVIPMode: external` for API VIPs served by
+    third-party load balancers. MetalLB and Endpoint Copier
+    Operator are then not deployed (#578).
+  * Added runtime node role configuration through
+    `/var/lib/elemental/runtime.env`, so a single customized
+    image can boot as an initializing server, joining server, or
+    agent (#578).
+  * Added Terraform automation under `terraform/` to deploy demo
+    single-node and multi-node clusters on AWS with `make -C
+    terraform up` (#601).
+  * Added AWS configuration directory and runtime Ignition
+    examples under `examples/elemental/customize/aws` and
+    `examples/elemental/runtime-configs` (#579).
+  * Added merge conflict reporting during upgrades. Files changed
+    by both the user and the new OS image are listed in a
+    warning, and the user version is kept (#508).
+  * Added `elemental-lifecycle-manager` to the `release.yaml`
+    generated by `elemental3 init` (#639).
+  * Added an "Installer" row with the installer ISO image to
+    `elemental3 release-info` (#553).
+  * Added `--platform` to `elemental3 release-info`, to inspect
+    release manifest images published only for another
+    architecture than the host one, e.g. `rke2-nvidia64kb-
+    manifest`.
+
+-------------------------------------------------------------------
+Mon Nov 16 11:25:38 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- fix requires
+
+-------------------------------------------------------------------
 Wed Oct 14 12:23:05 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 3.0.4:

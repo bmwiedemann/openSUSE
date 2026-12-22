@@ -17,7 +17,7 @@
 
 
 Name:           elemental
-Version:        3.0.4
+Version:        3.1.1
 Release:        0
 Summary:        Elemental 3
 License:        Apache-2.0
@@ -26,7 +26,7 @@ Source0:        https://github.com/SUSE/elemental/archive/refs/tags/v%{version}.
 Source1:        vendor.tar.zst
 BuildRequires:  rsync
 BuildRequires:  zstd
-BuildRequires:  golang(API) = 1.26
+BuildRequires:  golang(API) = 1.27
 
 %description
 Elemental is a software stack managing cloud-native, immutable OS and Kubernetes
@@ -36,12 +36,16 @@ lifecycles.
 Summary:        Elemental 3
 Requires:       btrfsmaintenance
 Requires:       btrfsprogs
+Requires:       cpio
 Requires:       dosfstools
 Requires:       e2fsprogs
 Requires:       gptfdisk
 Requires:       grub2-common
+Requires:       hauler
+Requires:       helm
 Requires:       lvm2
 Requires:       mtools
+Requires:       qemu-img
 Requires:       rsync
 Requires:       snapper
 Requires:       udev
@@ -62,7 +66,6 @@ Requires:       e2fsprogs
 Requires:       efibootmgr
 Requires:       grub2-common
 Requires:       mtools
-Requires:       policycoreutils
 Requires:       rsync
 Requires:       snapper
 Requires:       squashfs
@@ -70,6 +73,7 @@ Requires:       udev
 Requires:       util-linux
 Requires:       util-linux-systemd
 Requires:       xorriso
+
 Provides:       elemental3-toolkit = %{version}
 Obsoletes:      elemental3-toolkit < %{version}
 
@@ -81,7 +85,9 @@ technologies.
 %autosetup -p1 -a1 -n elemental-%{version}
 
 %build
-%make_build GIT_TAG='%{version}' GO_EXTRA_ARGS='-trimpath -buildmode=pie' all
+version="%{version}"
+version="${version/\~/-}"
+%make_build GIT_TAG="${version}" GO_EXTRA_ARGS='-trimpath -buildmode=pie' all
 
 %install
 install -m 0755 -D build/%{name}3 %{buildroot}/%{_bindir}/%{name}3
