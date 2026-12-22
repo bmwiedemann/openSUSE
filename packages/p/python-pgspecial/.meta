@@ -1,0 +1,5 @@
+<package name="python-pgspecial" project="openSUSE:Factory">
+  <title>Meta-commands handler for Postgres Database</title>
+  <description>Provides an API to execute meta-commands (AKA &quot;special&quot;, or &quot;backslash
+commands&quot;) on PostgreSQL, such as \d, \dt or \l. It is used by pgcli.</description>
+</package>

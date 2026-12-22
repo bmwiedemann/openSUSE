@@ -1,0 +1,12 @@
+-------------------------------------------------------------------
+Tue Dec 22 09:23:12 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to 2.3.0 (GitHub release, not on PyPI):
+  * Add the S modifier to relation commands to include system objects
+  * Show relation titles in \d and \d+ output for wildcard describe
+  * Show disabled triggers in their own section in \d table
+
+-------------------------------------------------------------------
+Tue Dec 22 02:23:07 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Initial package of pgspecial 2.2.1, needed by pgcli
