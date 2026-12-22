@@ -1,4 +1,110 @@
 -------------------------------------------------------------------
+Tue Dec 22 17:16:50 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.141.0:
+  * Features
+    - feat(analytics): build a GLQL block from query flags
+      (3c7af05c)
+    - feat(analytics): format rates, durations and nested values in
+      query tables (72a3e08f)
+    - feat(artifact-central): use the job's token for login --dnf
+      (74f56db8)
+    - feat(minder): add a hidden headers helper that attributes MCP
+      tool calls to the session (bc84065c)
+    - feat(minder): match OpenCode tool calls against the policy
+      snapshot (24d6f3f7)
+    - feat(minder): record policy matches in the PreToolUse hook
+      (16e4158c)
+    - feat(minder): upload spooled policy decisions as audit events
+      (27be6b34)
+    - feat(mr): add --re-request-review flag to mr update
+      (a9b375b3)
+  * Bug Fixes
+    - fix(api): isolate environment OAuth tokens from stored OAuth
+      (5b0b1e0c)
+    - fix(df): keep gradle.properties from routing job-proxy Gradle
+      around the firewall (668acb83)
+    - fix(df): make twine trust both the proxy and a company CA
+      (9e2d073a)
+    - fix(df): pin pnpm's own proxy settings so pnpm 11+ is
+      inspected (1ed82e76)
+    - fix(df): reuse the running job proxy when start runs again
+      (fff247f0)
+    - fix(df): trust npm and Yarn CA settings in the job-level
+      proxy (6db276ed)
+    - fix(help): show link URLs when hyperlinks are off (84ff9892)
+    - fix(minder): fail uninstall when recorded Claude settings are
+      unreadable (e4d198db)
+    - fix(minder): fall back to the working directory when
+      GITLAB_HOST matches no session remote (e990c874)
+    - fix(minder): match file patterns without case where file
+      systems ignore it (e82965f0)
+    - fix(minder): remove hooks from recorded Claude settings
+      (d040ec67)
+    - fix(minder): tell the user to log in when the policy refresh
+      needs it (3378c747)
+    - fix(telemetry): only send properties the GitLab instance
+      declares (e5f52dfa)
+    - fix(tokenexchange): drop test precondition that jwt/v5 v5.4.0
+      now fails (fb004123)
+    - fix: refuse to run with setuid or setgid privileges
+      (badff403)
+  * Documentation
+    - docs(artifact-central): fix the Docker helper's token order,
+      isolate helper tests (c3094744)
+    - docs(ssh-key): document post-quantum keys and test --replace
+      with one (2cdc13e9)
+    - docs: sync documentation lint configuration from gitlab
+      (076edb60)
+  * Maintenance
+    - ci(duo): use an image that has curl (ea7db4b6)
+    - refactor(api): use a separate switch arm for
+      environment-owned OAuth tokens (668d50ee)
+    - refactor(minder): drop the fallback session key, return the
+      session ID (e45f363b)
+    - refactor(minder): drop the govern session alias (8c381e7d)
+    - refactor(minder): name session files by PID and start time,
+      drop the session lock (aa8f05a5)
+  * Dependencies
+    - chore(deps): update dependency shellcheck to v0.12.0
+      (de7b6ade)
+    - chore(deps): update module charm.land/bubbletea/v2 to v2.3.0
+      (bc3f312d)
+    - chore(deps): update module github.com/docker/cli to
+      v29.10.2+incompatible (645f8c15)
+    - chore(deps): update module github.com/golang-jwt/jwt/v5 to
+      v5.4.0 (6b5cd93b)
+    - chore(deps): update module github.com/mattn/go-runewidth to
+      v0.0.32 (712d0d43)
+    - chore(deps): update module github.com/mattn/go-runewidth to
+      v0.0.33 (6a5c6b17)
+    - chore(deps): update module github.com/yuin/goldmark/v2 to
+      v2.1.17 (2a192d1b)
+    - chore(deps): update module github.com/zalando/go-keyring to
+      v0.2.9 (74b4904a)
+    - chore(deps): update module
+      gitlab.com/gitlab-org/protos/gen/go/gitlab/autoflow to
+      v0.1.22 (ccaa7b17)
+    - chore(deps): update module
+      gitlab.com/gitlab-org/protos/gen/go/gitlab/autoflow to
+      v0.1.23 (2218d88d)
+    - chore(deps): update module
+      gitlab.com/gitlab-org/protos/gen/go/gitlab/autoflow to
+      v0.1.24 (b501463a)
+    - chore(deps): update module golang.org/x/crypto to v0.61.0
+      (b78d7288)
+    - chore(deps): update module golang.org/x/net to v0.65.0
+      (eddc845a)
+    - chore(deps): update module golang.org/x/text to v0.45.0
+      (97c74b1c)
+    - chore(deps): update module google.golang.org/grpc to v1.85.1
+      (fabe9be1)
+    - chore(deps): update module k8s.io/client-go to v0.37.4
+      (21f8139b)
+    - chore(deps): update module software.sslmate.com/src/go-pkcs12
+      to v0.8.0 (f7683aa2)
+
+-------------------------------------------------------------------
 Tue Dec 15 18:57:12 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.140.0:
