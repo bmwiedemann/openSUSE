@@ -19,11 +19,11 @@
 %define __builder Ninja
 %bcond_without qt6
 
-%define _mtime 1785666647
-%define _commit 70e6b828
+%define _mtime 1797863057
+%define _commit 80d8203c
 
 Name:           QMPlay2
-Version:        26.08.02
+Version:        26.12.21
 Release:        0
 Summary:        A Qt based media player, streamer and downloader
 License:        LGPL-3.0-or-later
@@ -32,8 +32,6 @@ URL:            https://github.com/zaps166/QMPlay2
 Source:         %{name}-%{version}.%{_mtime}.%{_commit}.tar.gz
 # PATCH-FEATURE-OPENSUSE 0001-add-opensuse-customizations.patch -- Fix python executable detection and add branding
 Patch1:         0001-add-opensuse-customizations.patch
-# PATCH-FIX-UPSTREAM 0002-fix-youtube-streams.patch -- Fix YouTube stream waiting for yt-dlp
-Patch2:         0002-fix-youtube-streams.patch
 BuildRequires:  clang
 BuildRequires:  cmake >= 3.16
 BuildRequires:  lld

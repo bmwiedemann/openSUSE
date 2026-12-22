@@ -1,8 +1,8 @@
 <services>
   <service name="obs_scm" mode="manual">
-    <param name="versionprefix">26.08.02</param>
+    <param name="versionprefix">26.12.21</param>
     <param name="url">https://github.com/zaps166/QMPlay2.git</param>
-    <param name="revision">70e6b82805144f7fb78c45551ff0eec48c72435d</param>
+    <param name="revision">80d8203c0cd8c0861062109ab7e0af215c6bb1fb</param>
     <param name="scm">git</param>
     <param name="submodules">enable</param>
     <param name="changesgenerate">disable</param>

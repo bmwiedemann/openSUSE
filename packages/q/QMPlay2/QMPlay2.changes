@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Mon Dec 21 16:44:12 UTC 2026 - Simon Vogl <simon.vogl@gmx.net>
+
+- Update to version 26.12.21:
+  * add option to allow automatic audio translation on YouTube,
+  * download covers from Deezer instead of Last.fm,
+  * add gamma, rotation and video/OSD panning in QPainter,
+  * add real 10-bit OpenGL support
+    (opt-in via QMPLAY2_OPENGL_10BIT),
+  * improve Vulkan HQ downscale quality,
+  * fix DXV YCgCo and NotchLC colorspaces,
+  * fix zoom and predefined aspect ratio rounding errors,
+  * refactor settings apply flow,
+  * fix YouTube itags bug and wait for stream availability,
+  * require RubberBand 3.1,
+  * update translations,
+  * other minor fixes.
+- Drop 0002-fix-youtube-streams.patch as it is merged upstream
+
+-------------------------------------------------------------------
 Tue Nov 17 16:36:29 UTC 2026 - Simon Vogl <simon.vogl@gmx.net>
 
 - Add 0002-fix-youtube-streams.patch to allow QMPlay2 to wait for
