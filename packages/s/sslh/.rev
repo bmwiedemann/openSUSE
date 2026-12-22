@@ -264,4 +264,21 @@
 	possible to know what is compiled in.</comment>
     <requestid>1338189</requestid>
   </revision>
+  <revision rev="19" vrev="1">
+    <srcmd5>0dd8a78d31d16398dfbacd7fa604b490</srcmd5>
+    <version>2.3.2</version>
+    <time>1797956357</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 2.3.2:
+  * Silently ignore EAGAIN/EWOULDBLOCK to avoid spurrious error logs upon UDP
+    port scans.
+  * verbose_packet now also dumps UDP packets.
+  * print_message() restores errno, fix sslh-fork exiting upong log errors.
+  * Add incoming connection timeout management, which was strangely missing.
+  * Do not connect to `timeout` protocol when receiving a PQC TCP ClientHello
+    that spans 2 TCP segments.
+  * Various documentation fixes and improvements.
+  * Many other various minor robustness and fixes.</comment>
+    <requestid>1407893</requestid>
+  </revision>
 </revisionlist>

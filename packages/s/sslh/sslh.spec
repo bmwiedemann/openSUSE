@@ -18,7 +18,7 @@
 
 
 Name:           sslh
-Version:        2.3.1
+Version:        2.3.2
 Release:        0
 Summary:        SSL/SSH multiplexer
 License:        GPL-2.0-or-later
