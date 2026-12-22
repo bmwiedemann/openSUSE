@@ -17,7 +17,7 @@
 
 
 Name:           gap-liealgdb
-Version:        2.3.1
+Version:        2.4.0
 Release:        0
 Summary:        GAP: A database of Lie algebras
 License:        GPL-2.0-only
@@ -26,7 +26,7 @@ URL:            https://gap-packages.github.io/liealgdb/
 #Git-Clone:     https://github.com/gap-packages/liealgdb
 Source:         https://github.com/gap-packages/liealgdb/releases/download/v%version/liealgdb-%version.tar.gz
 BuildRequires:  gap-rpm-devel
-Requires:       gap-core >= 4.8
+Requires:       gap-core >= 4.12
 
 %description
 The package LieAlgDB provides access to several classifications of
