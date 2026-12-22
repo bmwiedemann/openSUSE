@@ -18,7 +18,7 @@
 
 %define sover	0
 Name:           libzen
-Version:        0.4.41
+Version:        0.4.42
 Release:        0
 Summary:        C++ utility library
 License:        Zlib

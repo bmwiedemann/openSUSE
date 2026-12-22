@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:54:30 UTC 2026 - Maxime Gervais <maxime@mediaarea.net>
+
+- Update to version 0.4.42
+  Added features:
+  * File names: support of names longer than MAX_PATH on Windows
+  * File names: both "/" and "\" are accepted as path separators on
+    Windows
+  * FileName: methods for the names related to a name
+    (FullName_Get(), Root_Get(), Absolute_Get(),
+    FolderPath_Get()...)
+  * FileName_To_Native() and FileName_From_Native(), conversions
+    from/to the encoding of file names of the system
+  * File: Sizes_Get() for quickly getting the sizes of many files,
+    RealName_Get()
+  * File: creation date on Linux and macOS
+  * Dir: hidden files and directories are handled the same way on
+    all platforms
+  * BitStream_Fast: faster reads, GetUE() and GetSE() for Exp-Golomb
+    codes, emulation prevention mode
+  * Thread: RequestTerminateAndDelete()
+  * Ztring, ZtringListList: faster conversions, replacements, and
+    CSV load and save
+  * Same strings and file names with and without Unicode
+  * CMake: min version is 3.5, precompiled headers, latest C++
+    standard if available, thanks to cjee21
+  Fixed bugs:
+  * Fix of opening of files with non-ASCII names with an ASCII
+    locale, thanks to Louis Sautier
+  * Dir: names which can not be decoded do not stop the listing,
+    thanks to Louis Sautier
+  * Dir: "." and ".." are not listed from a name with wildcards,
+    hidden names are listed only if requested
+  * Ztring: fix of a crash with Android 7 and of an endless
+    directory listing with EUC-JP on FreeBSD
+  * Ztring: invalid UTF-16 surrogates are replaced by U+FFFD
+  * ZtringListListF: values with ";" are kept when a .cfg file is
+    saved
+  * Http_Utils: fix of decoding of URLs with UTF-8 content
+  * BitStream, BitStream_LE: fix of reads after the end of the
+    buffer and of undefined behaviors, thanks to cjee21
+  * File: size of a directory is 0 on all platforms
+  * Fix of warnings and incompatibilities with recent compilers,
+    thanks to cjee21 and Nick Korotysh
+
+-------------------------------------------------------------------
 Fri Apr  7 11:49:34 UTC 2023 - zero mind <zeromind@gmx.com>
 
 - update to 0.4.41:
@@ -110,7 +155,6 @@ Thu Mar 27 20:11:48 UTC 2014 - i@margueirte.su
   * File: accepts Windows "\\?\" magic value
 
 -------------------------------------------------------------------
-
 Thu Oct  4 00:17:53 UTC 2012 - i@marguerite.su  
 
 - Update to 0.4.28
