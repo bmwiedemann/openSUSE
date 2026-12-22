@@ -17,7 +17,7 @@
 
 
 Name:           gap-sglppow
-Version:        2.7
+Version:        2.8
 Release:        0
 Summary:        GAP: Database of groups of prime-power order for some prime powers
 License:        Artistic-2.0
@@ -27,7 +27,7 @@ URL:            https://gap-packages.github.io/sglppow/
 Source:         https://github.com/gap-packages/sglppow/releases/download/v%version/sglppow-%version.tar.gz
 BuildArch:      noarch
 BuildRequires:  gap-rpm-devel
-Requires:       gap-core >= 4.10
+Requires:       gap-core >= 4.13
 Requires:       gap-smallgrp >= 1.3
 Suggests:       gap-liepring >= 1.8
 Suggests:       gap-liering >= 2.2
