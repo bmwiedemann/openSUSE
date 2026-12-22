@@ -17,7 +17,7 @@
 
 
 Name:           gap-typeset
-Version:        1.2.4
+Version:        1.3.0
 Release:        0
 Summary:        GAP: Automatic typesetting framework for common GAP objects
 License:        GPL-2.0-or-later
@@ -27,7 +27,7 @@ URL:            https://gap-packages.github.io/typeset/
 Source:         https://github.com/gap-packages/typeset/releases/download/v%version/typeset-%version.tar.gz
 BuildArch:      noarch
 BuildRequires:  gap-rpm-devel
-Requires:       gap-core >= 4.11
+Requires:       gap-core >= 4.13
 Suggests:       gap-digraphs >= 1.5.0
 
 %description
