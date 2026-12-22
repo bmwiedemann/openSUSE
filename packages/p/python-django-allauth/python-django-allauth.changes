@@ -1,7 +1,7 @@
 -------------------------------------------------------------------
 Wed Dec  9 12:24:08 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
-- update to 65.23.1:
+- update to 65.23.1 (bsc#1292283, CVE-2026-137993):
   * socialaccount: An ID token without a kid or alg header
     resulted in a server error instead of being rejected as
     invalid.
