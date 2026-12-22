@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Mon Dec 21 19:10:00 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Fix build failure with modern Boost and GCC:
+  * 0004-Fix-compiler-warning-about-std-binary_function.patch:
+    avoid deprecated/removed std::binary_function
+    (gh#ledger/ledger#2319).
+  * 0005-Update-to-C-17.patch: build with C++17 standard to satisfy
+    Boost 1.87+ headers, and remove dynamic exception specifications
+    removed in C++17 (gh#ledger/ledger#2375, gh#ledger/ledger#2382).
+
+-------------------------------------------------------------------
 Sat Oct 11 15:14:21 UTC 2025 - Arjen de Korte <suse+build@de-korte.org>
 
 - Add upstream change to fix build failure with boost 1.89:

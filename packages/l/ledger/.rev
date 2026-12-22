@@ -159,4 +159,12 @@
   * 0003-Fix-build-with-Boost-1.89.0.patch (forwarded request 1310734 from adkorte)</comment>
     <requestid>1310737</requestid>
   </revision>
+  <revision rev="17" vrev="5">
+    <srcmd5>0aba86330326d89f7eaf971e628931f1</srcmd5>
+    <version>3.3.2</version>
+    <time>1797961194</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1408081</requestid>
+  </revision>
 </revisionlist>

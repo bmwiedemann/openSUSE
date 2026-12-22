@@ -1,7 +1,7 @@
 #
 # spec file for package ledger
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -30,6 +30,10 @@ Patch0:         0001-Fix-build-with-Boost-1.85.0.patch
 Patch1:         0002-Fix-build-with-Boost-1.86.0.patch
 # PATCH-FIX-UPSTREAM - https://github.com/ledger/ledger/pull/2430
 Patch2:         0003-Fix-build-with-Boost-1.89.0.patch
+# PATCH-FIX-UPSTREAM - https://github.com/ledger/ledger/pull/2319
+Patch3:         0004-Fix-compiler-warning-about-std-binary_function.patch
+# PATCH-FIX-UPSTREAM - https://github.com/ledger/ledger/pull/2382
+Patch4:         0005-Update-to-C-17.patch
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  libboost_date_time-devel >= 1.72.0
