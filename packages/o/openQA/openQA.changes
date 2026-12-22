@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Mon Dec 21 21:23:30 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797888199.99f9aaa9:
+  * feat(script): Add openqa-archive-jobs for manual job archiving
+
+-------------------------------------------------------------------
+Mon Dec 21 16:54:21 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797867847.6b682743:
+  * fix(api): prevent option injection into git grep in search
+  * fix(api): escape SQL LIKE wildcards in search queries
+  * fix(api): sort job template search results deterministically
+  * fix(api): require at least 3 characters for search queries
+
+-------------------------------------------------------------------
+Mon Dec 21 13:38:20 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797860289.517ce95b:
+  * test(ui): wait for product log rows before asserting
+
+-------------------------------------------------------------------
 Mon Dec 21 10:22:43 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1797848544.84195d57:
