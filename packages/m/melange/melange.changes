@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Tue Dec 22 05:53:29 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.67.0:
+  * chore(go.mod): update golang.org/x/ modules (#2789)
+  * feat(bump): let callers resolve the commit of each checkout
+    source (#2785)
+  * feat(sca): depend on NIST-CMVP-5581 for the Go Cryptographic
+    Module v1.26.0 (#2788)
+  * docs(pipelines): say that fetch only uses directory when
+    extracting (#2787)
+  * fix(test): install discovered APK repository keys in test
+    guests (#2784)
+  * feat(sca): depend on PQC-* packages for post-quantum Go
+    binaries (#2786)
+
+-------------------------------------------------------------------
 Thu Dec 17 05:59:14 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.66.4:

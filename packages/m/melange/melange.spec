@@ -17,7 +17,7 @@
 
 
 Name:           melange
-Version:        0.66.4
+Version:        0.67.0
 Release:        0
 Summary:        Build APKs from source code
 License:        Apache-2.0
