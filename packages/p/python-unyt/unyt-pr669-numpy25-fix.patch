@@ -1,0 +1,54 @@
+From 8a744482708797d941b4e5a07a850670e1cbbd5e Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Cl=C3=A9ment=20Robert?= <cr52@protonmail.com>
+Date: Tue, 1 Sep 2026 14:56:21 +0100
+Subject: [PATCH] TST: ignore deprecation warnings from numpy.fix in CI
+
+---
+ unyt/tests/test_array_functions.py |  1 +
+ unyt/tests/test_subclass.py        | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
+
+diff --git a/unyt/tests/test_array_functions.py b/unyt/tests/test_array_functions.py
+index 6d55b1bb..f5dfea6a 100644
+--- a/unyt/tests/test_array_functions.py
++++ b/unyt/tests/test_array_functions.py
+@@ -1585,6 +1585,7 @@ def test_diagx(func):
+     assert y.units == cm
+ 
+ 
++@pytest.mark.filterwarnings("ignore:numpy.fix is deprecated:DeprecationWarning")
+ def test_fix():
+     y = np.fix(1.2 * cm)
+     assert y == 1.0 * cm
+diff --git a/unyt/tests/test_subclass.py b/unyt/tests/test_subclass.py
+index b1b9075e..6ccd8589 100644
+--- a/unyt/tests/test_subclass.py
++++ b/unyt/tests/test_subclass.py
+@@ -596,6 +596,12 @@ def test_explicitly_handled_funcs(self):
+                             category=UserWarning,
+                             message="numpy.savetxt does not preserve units",
+                         )
++                    if fname == "fix":
++                        warnings.filterwarnings(
++                            action="ignore",
++                            category=DeprecationWarning,
++                            message="numpy.fix is deprecated",
++                        )
+                     try:
+                         ua_result = func(*ua_args)
+                     except:
+@@ -623,6 +629,12 @@ def test_explicitly_handled_funcs(self):
+                         category=UserWarning,
+                         message="numpy.savetxt does not preserve units or extra_attr",
+                     )
++                if fname == "fix":
++                    warnings.filterwarnings(
++                        action="ignore",
++                        category=DeprecationWarning,
++                        message="numpy.fix is deprecated",
++                    )
+                 try:
+                     result = func(*args)
+                 except:
+-- 
+2.48.1

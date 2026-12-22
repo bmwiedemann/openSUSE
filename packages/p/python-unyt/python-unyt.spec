@@ -24,6 +24,10 @@ Summary:        A package for handling numpy arrays with units
 License:        BSD-3-Clause
 URL:            https://github.com/yt-project/unyt
 Source:         https://files.pythonhosted.org/packages/source/u/unyt/unyt-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM unyt-pr637-numpy25-dtype.patch gh#yt-project/unyt#637 cr52@protonmail.com -- avoid deprecation warnings from numpy 2.5 when updating an array's dtype in place
+Patch0:         unyt-pr637-numpy25-dtype.patch
+# PATCH-FIX-UPSTREAM unyt-pr669-numpy25-fix.patch gh#yt-project/unyt#669 cr52@protonmail.com -- ignore deprecation warnings from numpy.fix in CI
+Patch1:         unyt-pr669-numpy25-fix.patch
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module flit-core >= 3.11}
 BuildRequires:  %{python_module pip}

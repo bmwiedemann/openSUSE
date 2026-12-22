@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Dec 21 10:51:32 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add patches to fix test suite failures with NumPy 2.5:
+  * unyt-pr637-numpy25-dtype.patch: avoid deprecation warnings from
+    numpy 2.5 when updating an array's dtype in place
+    (gh#yt-project/unyt#637).
+  * unyt-pr669-numpy25-fix.patch: ignore deprecation warnings from
+    numpy.fix in tests (gh#yt-project/unyt#669).
+
+-------------------------------------------------------------------
 Wed Mar  4 04:08:38 UTC 2026 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Update to 3.1.0:
