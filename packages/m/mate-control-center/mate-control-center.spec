@@ -1,7 +1,7 @@
 #
 # spec file for package mate-control-center
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -29,7 +29,7 @@ Summary:        MATE Desktop control center
 License:        GPL-2.0-or-later
 Group:          System/GUI/Other
 URL:            https://mate-desktop.org/
-Source:         https://pub.mate-desktop.org/releases/%{_version}/%{name}-%{version}.tar.xz
+Source:         https://github.com/mate-desktop/%{name}/releases/download/v%{version}/%{name}-%{version}.tar.xz
 BuildRequires:  fdupes
 BuildRequires:  mate-common
 BuildRequires:  meson
@@ -125,7 +125,7 @@ This package provides MATE control center development files.
 %install
 %make_install
 
-rm -f %{buildroot}%{_datadir}/applications/mimeinfo.cache
+rm -f %{buildroot}%{_datadir}/applications/{mimeinfo,intent}.cache
 find %{buildroot} -type f -name "*.la" -delete -print
 %find_lang %{name} %{?no_lang_C}
 

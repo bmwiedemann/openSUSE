@@ -259,4 +259,13 @@ Submit HEAD</comment>
     <comment></comment>
     <requestid>1165591</requestid>
   </revision>
+  <revision rev="32" vrev="2">
+    <srcmd5>8acddebd0f9715cd52ca8380ca6cb80b</srcmd5>
+    <version>1.28.0</version>
+    <time>1797956310</time>
+    <user>dimstar_suse</user>
+    <comment>- Set URL for source tarball to github.com after pub.mate-desktop.org has been
+  deprecated. (forwarded request 1407965 from dimstar)</comment>
+    <requestid>1407976</requestid>
+  </revision>
 </revisionlist>
