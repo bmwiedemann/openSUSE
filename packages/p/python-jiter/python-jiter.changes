@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Tue Dec 22 12:08:56 UTC 2026 - Eduardo Navarro <enavarro@suse.com>
+
+- Update to 0.21.0:
+  * Add to_json and its alias dumps, and loads as an alias of
+    from_json, to the Python package
+  * Add CustomFormat for separators, indentation and ASCII escaping
+  * Reject invalid delimiters in partial JSON
+  * Fix partial string parsing at the end of the input, truncated
+    escapes and incomplete UTF-8 sequences in partial mode
+  * Deserialize -0 as negative zero
+  * Bump PyO3 to 0.30
+  * Drop Python 3.10 support
+- Require maturin >= 1.16.0, as upstream does
+- Run the to_json tests (test_to_json_pydantic.py) in %check
+
+-------------------------------------------------------------------
 Sun Jun 28 09:50:31 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.15.0:

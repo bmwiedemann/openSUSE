@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-jiter
-Version:        0.15.0
+Version:        0.21.0
 Release:        0
 Summary:        Fast iterable JSON parser
 License:        MIT
@@ -26,7 +26,7 @@ URL:            https://github.com/pydantic/jiter/
 Source0:        https://files.pythonhosted.org/packages/source/j/jiter/jiter-%{version}.tar.gz
 Source1:        vendor.tar.xz
 BuildRequires:  %{python_module dirty-equals}
-BuildRequires:  %{python_module maturin >= 1}
+BuildRequires:  %{python_module maturin >= 1.16.0}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  cargo-packaging
@@ -49,7 +49,7 @@ This is a standalone version of the JSON parser used in `pydantic-core`. The rec
 
 %check
 pushd crates/jiter-python/tests
-%pytest_arch test_jiter.py
+%pytest_arch test_jiter.py test_to_json_pydantic.py
 popd
 
 %files %{python_files}
