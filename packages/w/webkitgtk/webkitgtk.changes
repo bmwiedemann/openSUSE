@@ -41,6 +41,8 @@ Wed Dec  2 10:25:55 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
   * Fix the build with release logging disabled.
   * Fix the build when using the bundled libsysprof-capture library.
   * Fix several crashes and rendering issues.
+  + Security fixes: CVE-2026-112702, CVE-2026-113949,
+    CVE-2026-132500.
 - Drop webkit2gtk3-skia-build-fix.patch: fixed upstream.
 
 -------------------------------------------------------------------
@@ -66,7 +68,9 @@ Sat Nov 21 13:10:57 UTC 2026 - Michael Gorse <mgorse@suse.com>
     CVE-2026-112673, CVE-2026-112684, CVE-2026-112686,
     CVE-2026-112693, CVE-2026-112695, CVE-2026-113897,
     CVE-2026-113901, CVE-2026-113903, CVE-2026-113904,
-    CVE-2026-86973, CVE-2026-86974, CVE-2026-86985, CVE-2026-86986.
+    CVE-2026-86973, CVE-2026-86974, CVE-2026-86985, CVE-2026-86986,
+    CVE-2026-112697, CVE-2026-135055, CVE-2026-146739,
+    CVE-2026-154236.
 - Add webkit2gtk3-skia-build-fix.patch: fix a build failure.
 
 -------------------------------------------------------------------
