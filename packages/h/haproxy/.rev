@@ -2208,4 +2208,13 @@
   * BUG/MINOR: http_ext: fix double &quot;option forwarded&quot; definition causing undefined behavior</comment>
     <requestid>1406883</requestid>
   </revision>
+  <revision rev="203" vrev="2">
+    <srcmd5>8834f1018594ef9e17306d5038b496de</srcmd5>
+    <version>3.5.1+git0.22fed85b8</version>
+    <time>1797956502</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.5.0+git93.6e0f65b35: (bsc#1296869)
+- Update to version 3.5.0+git92.f67c9f6d6: (bsc#1296868)</comment>
+    <requestid>1408036</requestid>
+  </revision>
 </revisionlist>

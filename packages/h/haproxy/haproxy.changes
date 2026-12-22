@@ -26,13 +26,13 @@ Thu Dec 17 15:04:25 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 -------------------------------------------------------------------
 Wed Dec 16 14:25:48 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
-- Update to version 3.5.0+git93.6e0f65b35:
+- Update to version 3.5.0+git93.6e0f65b35: (bsc#1296869)
   * BUG/MAJOR: mux-quic: fix BUG_ON() failure on SS/RS send list ordering
 
 -------------------------------------------------------------------
 Tue Dec 15 16:27:56 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
-- Update to version 3.5.0+git92.f67c9f6d6:
+- Update to version 3.5.0+git92.f67c9f6d6: (bsc#1296868)
   * BUG/MEDIUM: payload: reject fragmented ClientHello in SNI/ALPN parse
   * BUG/MINOR: stick-tables: only call pool_gc() once when stopping
   * BUG/MEDIUM: map: automatically allocate a large trash if needed on map_regm()
