@@ -1066,4 +1066,12 @@
     <comment>Update to 4.10.5</comment>
     <requestid>1401800</requestid>
   </revision>
+  <revision rev="102" vrev="1">
+    <srcmd5>c1eb95bbe05a5dc3c079572d5d2b8faa</srcmd5>
+    <version>4.10.6</version>
+    <time>1797956395</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 4.10.6</comment>
+    <requestid>1407912</requestid>
+  </revision>
 </revisionlist>
