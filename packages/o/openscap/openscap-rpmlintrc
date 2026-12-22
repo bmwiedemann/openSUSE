@@ -2,3 +2,7 @@
 addFilter("files-duplicate /usr/share/doc/packages/openscap/html/search")
 # ignore duplicates in different schema versions
 addFilter("files-duplicate /usr/share/openscap/schemas")
+# The tests payload ships intentional duplicate fixtures. The
+# files-duplicated-waste message only carries a byte count, not a path, so it
+# cannot be scoped; it is emitted only because of the -tests payload.
+addFilter("files-duplicated-waste")

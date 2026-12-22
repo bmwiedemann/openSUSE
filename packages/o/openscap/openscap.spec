@@ -39,6 +39,7 @@ Source3:        scap-yast2sec-xccdf.xml
 Source4:        scap-yast2sec-oval.xml
 Source5:        oscap-scan.service
 Source6:        oscap-scan.sh
+Source7:        openscap-tests-run
 Patch3:         0003-Use-openSUSE-SUSE-cpe-links.patch
 %if 0%{?suse_version} != 1599
 Patch4:         0004-oscap-remediate-is-located-in-bindir.patch
@@ -166,6 +167,36 @@ Requires:       libopenscap%{sover} >= %{version}-%{release}
 %description    content
 SCAP content for Fedora delivered by Open-SCAP project.
 
+%package        tests
+Summary:        Upstream testsuite for %{name}
+Requires:       %{name}-utils = %{version}-%{release}
+Requires:       bzip2
+Requires:       coreutils
+Requires:       curl
+Requires:       diffutils
+Requires:       findutils
+Requires:       gawk
+Requires:       grep
+Requires:       gzip
+Requires:       hostname
+Requires:       libopenscap%{sover} = %{version}-%{release}
+Requires:       libopenscap_sce%{sover} = %{version}-%{release}
+Requires:       lua
+Requires:       net-tools
+Requires:       openssl
+Requires:       perl-XML-XPath
+Requires:       procps
+Requires:       python3
+Requires:       rpm
+Requires:       rpm-build
+Requires:       sed
+Requires:       which
+
+%description    tests
+The upstream functional testsuite for OpenSCAP, run against the
+installed tools and libraries. Run /usr/libexec/%{name}-tests/run to
+execute it.
+
 %package -n libopenscap_sce%{sover}
 Summary:        Script Checking Engine Library for OpenSCAP
 Group:          System/Libraries
@@ -185,6 +216,7 @@ This package contains the Script Checking Engine Library (SCE) for OpenSCAP.
 	-DCMAKE_INSTALL_DOCDIR:PATH=%{_docdir}/%{name} \
 %endif
 	-DCMAKE_SHARED_LINKER_FLAGS="" \
+	-DCMAKE_SKIP_BUILD_RPATH=ON \
 	-DENABLE_OSCAP_REMEDIATE_SERVICE=TRUE \
 	-DWITH_PCRE2=ON \
 %if !0%{?with_bindings}
@@ -246,6 +278,55 @@ mv %{buildroot}/%{_libexecdir}/oscap-remediate %{buildroot}/%{_bindir}
 mv %{buildroot}/%{_prefix}/libexec/oscap-remediate %{buildroot}/%{_bindir}
 %endif
 %endif
+
+# upstream functional tests, shipped as an opt-in subpackage
+testsdir=%{buildroot}%{_libexecdir}/openscap-tests
+mkdir -p "$testsdir"
+cp -a tests "$testsdir/tests"
+sed -e 's|@CMAKE_BINARY_DIR@|%{_libexecdir}/openscap-tests|g' \
+	-e 's|@CMAKE_SOURCE_DIR@|%{_libexecdir}/openscap-tests|g' \
+	-e 's|@PREFERRED_PYTHON_PATH@|%{_bindir}/python3|g' \
+	-e 's|@ENABLE_VALGRIND@|OFF|g' \
+	-e 's|@OPENSCAP_ENABLE_MD5@|OFF|g' \
+	-e 's|@OPENSCAP_ENABLE_SHA1@|OFF|g' \
+	tests/test_common.sh.in > "$testsdir/tests/test_common.sh"
+chmod 755 "$testsdir/tests/test_common.sh"
+rm -rf "$testsdir/tests/bindings"
+find "$testsdir/tests" -name CMakeLists.txt -delete
+find "$testsdir/tests" \( -name '*.c' -o -name '*.h' -o -name '*.in' \) -delete
+( cd build/tests && find . -type f -perm -u+x ! -name '*.sh' -print ) | while read -r f; do
+	install -D -m 755 "build/tests/$f" "$testsdir/tests/$f"
+done
+cp -a cpe "$testsdir/cpe"
+cp -a xsl "$testsdir/xsl"
+mkdir -p "$testsdir/schemas"
+cp -a schemas/sds "$testsdir/schemas/sds"
+find "$testsdir/cpe" "$testsdir/xsl" -name CMakeLists.txt -delete
+find "$testsdir/schemas" -name '*.sch.original' -delete
+mkdir -p "$testsdir/utils"
+printf '#!/bin/sh\nexec %s/oscap "$@"\n' '%{_bindir}' > "$testsdir/utils/oscap"
+chmod 755 "$testsdir/utils/oscap"
+autotailor_test="$testsdir/tests/utils/autotailor_integration_test.sh"
+grep -q 'autotailor="$top_srcdir/utils/autotailor"' "$autotailor_test" || { echo "autotailor path not found in $autotailor_test" >&2; exit 1; }
+sed -i 's|autotailor="$top_srcdir/utils/autotailor"|autotailor="%{_bindir}/autotailor"|' "$autotailor_test"
+( cd build && ctest -N ) | sed -n 's/^ *Test *#[0-9]*: //p' > "$testsdir/tests.list"
+find "$testsdir/tests" -type f \( -name '*.sh' -o -name '*.pl' -o -name '*.py' -o -name '*.lua' \) -exec sed -i \
+	-e '1s|^#!/usr/bin/env bash|#!/usr/bin/bash|' \
+	-e '1s|^#!/usr/bin/env python3|#!/usr/bin/python3|' \
+	-e '1s|^#!/usr/bin/env python|#!/usr/bin/python3|' \
+	-e '1s|^#!/usr/bin/env perl|#!/usr/bin/perl|' \
+	-e '1s|^#!/usr/bin/env lua|#!/usr/bin/lua|' {} +
+find "$testsdir/tests" -type f -name '*.sh' -exec sh -c '
+	for f do
+		case "$(head -n 1 "$f")" in
+		"#!"*) ;;
+		*) sed -i "1i #!/usr/bin/bash" "$f" ;;
+		esac
+		chmod 755 "$f"
+	done' sh {} +
+find "$testsdir/tests" -type f -name '*.xml' -exec chmod 644 {} +
+install -D -m 755 %{SOURCE7} "$testsdir/run"
+sed -i 's|@OSCAP@|%{_bindir}/oscap|' "$testsdir/run"
 
 %post -n libopenscap%{sover} -p /sbin/ldconfig
 %postun -n libopenscap%{sover} -p /sbin/ldconfig
@@ -331,6 +412,9 @@ mv %{buildroot}/%{_prefix}/libexec/oscap-remediate %{buildroot}/%{_bindir}
 
 %files content
 %{_datadir}/openscap/scap*.xml
+
+%files tests
+%{_libexecdir}/openscap-tests/
 
 %files -n libopenscap_sce%{sover}
 %{_libdir}/libopenscap_sce.so.*

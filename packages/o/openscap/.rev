@@ -1328,4 +1328,40 @@
     - CPE/XCCDF/DS: fix infinite loops in parsers on malformed input (forwarded request 1387244 from abergmann)</comment>
     <requestid>1388021</requestid>
   </revision>
+  <revision rev="92" vrev="2">
+    <srcmd5>11276ec8faf06edcc51660ffe4c19d20</srcmd5>
+    <version>1.4.6</version>
+    <time>1797956478</time>
+    <user>dimstar_suse</user>
+    <comment>Add the openscap-tests subpackage. It ships the upstream cmake test
+suite from the same tarball and runs it against the installed oscap
+tools and libopenscap through /usr/libexec/openscap-tests/run. It
+requires openscap-utils, libopenscap33, libopenscap_sce33 and the tools
+the tests call, among them perl-XML-XPath, python3, rpm/rpm-build,
+bzip2, gzip, openssl, net-tools and lua. The goal is to run the upstream
+tests against the installed package instead of developing and
+maintaining our own QE and openQA tests.
+
+On the OBS-built openSUSE_Tumbleweed x86_64 binaries the installed run
+passes: 227 passed, 0 failed, 74 skipped. Most skips need the chroot
+capability, systemd or dbus, internet, or optional probe support. Three
+named skips have an upstream cause: report_variable_values needs at
+least five /etc/passwd entries in the test VM (upstream issue 1256),
+test_probes_file_behaviour hits the symlink recursion regression in
+upstream issue 2440, and dev_to_tty cannot map the VM init tty with the
+process58 probe; all three also fail in the devel %check.
+
+The branch builds the -tests package on Tumbleweed i586/x86_64, Factory
+x86_64, Factory zSystems s390x, PowerPC ppc64le, ARM aarch64, 16.1 and
+16.0 on x86_64/aarch64/ppc64le/s390x, 15.7 x86_64, and
+SLE_15_SP5_Update/SP6_Update on x86_64/ppc64le. Out of scope:
+Factory_ARM/armv7l is broken in the devel project, and the SLE_12_SP5
+and SLE_12_SP5_Update targets are unresolvable or failed there too. The
+build-time %check still runs ctest with || : and does not gate the
+suite; the installed run does. The build sets CMAKE_SKIP_BUILD_RPATH=ON
+so the copied test ELFs carry no build-tree RPATH, and the run installs
+openSUSE-release so the rpm probe tests find an /etc/os-release owned
+by a package. (forwarded request 1407968 from bzoltan1)</comment>
+    <requestid>1408000</requestid>
+  </revision>
 </revisionlist>

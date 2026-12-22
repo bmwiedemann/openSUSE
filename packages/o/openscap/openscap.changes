@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec 22 05:06:45 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the openscap-tests subpackage with the upstream test suite.
+  Run /usr/libexec/openscap-tests/run to test the installed tools
+  and libraries.
+
+-------------------------------------------------------------------
 Fri Oct 23 06:53:04 UTC 2026 - Alexander Bergmann <abergmann@suse.com>
 
 - update to 1.4.6:
