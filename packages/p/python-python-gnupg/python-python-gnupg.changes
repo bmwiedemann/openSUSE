@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec 21 19:49:45 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- update to 0.5.7:
+  * Add quick_sign_key function
+  * Add hidden recipients to encrypt_file
+  * Allow paths in verify_file
+- drop gpg2521.patch
+
+-------------------------------------------------------------------
 Fri Sep 11 15:17:06 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - Add gpg2521.patch to fix tests with gpg 2.5.21
