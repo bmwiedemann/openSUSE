@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Mon Dec 21 12:37:01 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Update to version 0.4.5:
+  * Auth: prefer SSH Signature authentication for OBS and
+    refuse a password configured beside an SSH key; the
+    resolved credential is exposed as a typed descriptor.
+  * Remote: capped text reads with .changes transcoding;
+    typed decode errors name the refusal kind instead of
+    printing undecodable bytes.
+
+-------------------------------------------------------------------
 Sat Dec 19 23:48:18 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Update to version 0.4.4 (through 0.4.2 and 0.4.3):
