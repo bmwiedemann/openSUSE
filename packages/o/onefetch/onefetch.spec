@@ -17,7 +17,7 @@
 
 
 Name:           onefetch
-Version:        3.4.0
+Version:        3.5.0
 Release:        0
 Summary:        Git repository summary on your terminal
 License:        GPL-2.0-only AND MIT

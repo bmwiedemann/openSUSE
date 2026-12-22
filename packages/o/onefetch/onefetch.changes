@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Mon Dec 21 18:57:24 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 3.5.0:
+  Breaking Changes:
+  * --languages is renamed to --list-languages and --package-managers to
+    --list-manifest-types. -l still works, but the -p short flag is removed #1982 and a248448
+  * Dependencies now shows only the count; the manifest type moves to a new
+    Manifest field. In JSON/YAML output, read manifestType from the new
+    ManifestInfo entry instead of DependenciesInfo #1981
+  * When a repository has several manifests (e.g. Cargo.toml and package.json),
+    none is used, so the description, dependencies and manifest version are
+    hidden instead of coming from a random one #1979
+  * Licenses detected from license files now take precedence over the license in the manifest #1980
+  New Features:
+  * --list-fields prints every info field with a short description #1971
+  * New Manifest field showing the type of the detected manifest (Npm, Cargo or PyProject) #1981
+  * Add Fennel language support #1935
+  * Add Janet language support #1984
+  Bug Fixes:
+  * The Project field falls back to the manifest name when the repository has no remote #1991
+  * --image now skipped when used with -o or --no-art #1975
+  * License files named in lower or mixed case (e.g. license, License.md) are now detected #1970
+  * The title underline has the right length when the name contains wide characters (e.g. CJK or emoji) #1969
+  * --number-separator now applies to the Pending counts #1967
+
+-------------------------------------------------------------------
 Sun Dec 13 21:29:55 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 3.4.0:
