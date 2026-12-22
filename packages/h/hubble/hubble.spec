@@ -17,7 +17,7 @@
 
 
 Name:           hubble
-Version:        1.20.5
+Version:        1.20.6
 Release:        0
 Summary:        Network, Service & Security Observability for Kubernetes using eBPF
 License:        Apache-2.0
@@ -26,7 +26,7 @@ Source:         hubble-%{version}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  bash-completion
 BuildRequires:  fish
-BuildRequires:  go1.27 >= 1.27.4
+BuildRequires:  go1.27 >= 1.27.5
 BuildRequires:  zsh
 
 %description
