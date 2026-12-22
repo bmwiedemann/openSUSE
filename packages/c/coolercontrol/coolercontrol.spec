@@ -20,7 +20,7 @@
 %global _daemon coolercontrold
 %{!?_metainfodir: %define _metainfodir %{_datadir}/metainfo}
 Name:           coolercontrol
-Version:        5.1.2
+Version:        5.2.1
 Release:        0
 Summary:        Cooling control and monitoring
 License:        GPL-3.0-or-later

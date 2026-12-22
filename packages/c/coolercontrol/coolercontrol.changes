@@ -1,4 +1,149 @@
 -------------------------------------------------------------------
+Sun Dec 20 13:59:43 UTC 2026 - ecsos@opensuse.org
+
+- Update to version 5.2.1:
+  * Release 5.2.1
+  * Refactor: improve driver rejected firmware message
+  * Fix: minor issues from testing
+  * Refactor: const assert rules
+  * Feat: systemd-sysext package for atomic / immutable distros
+  * Fix: alert sse queue overflow
+  * Fix: liqctld failsafe timing
+  * Refactor: liqctld stuck handling
+  * Refactor liqctld broken pipe log
+  * Fix/liquidctl recover without restart
+  * Refactor: agent guide
+  * fix(detect): drop report request for unknown chips
+  * Feat: enable auto table
+  * Fix: openrc plugin sigterm
+  * Fix: repeated member profiles
+  * fix(deps): [security] bump vite
+  * New Function setting: Stabilization window
+  * Refactor: check for disconnected fan right away and related UI tweaks
+  * Resolve "Qt App: Chart text doesn't scale"
+  * Fix: rare hwmon shutdown case
+  * fix(api): answer stress test calls with no body
+
+-------------------------------------------------------------------
+Mon Dec 14 21:11:41 UTC 2026 - ecsos@opensuse.org
+
+- Update to version 5.2.0:
+  * Release 5.2.0
+  * fix(release): include man pages and drop Qt stderr
+  * Fix: flaky test
+  * Feat: Auto-scale Qt desktop app from Desktop Env settings
+  * Release Prep: remove 5.2 deprecations
+  * test(daemon): serialize route auth test on tokens file
+  * Refactor some Daemon Tests
+  * fix(deps): drop unused vite-svg-loader
+  * Improved some text and ci
+  * Fix: minor UI bugs
+  * Fix some minor daemon bugs
+  * Improve creds failure handling
+  * fix(deps): update vulnerable crates
+  * Refactor: comments
+  * Fix various medium-level issues
+  * Improve various correctness issues
+  * Fix: calibration cancellation
+  * Fix: config load panics
+  * Fix/secret file hardening
+  * fix(deps): update vulnerable crates
+  * Improve: cpu stress test
+  * Refactor: API hardening
+  * Refactor: Settings Page
+  * Feat: automatic config backups
+  * fix(deps): [security] bump the npm-security group across 1 directory with 3 updates
+  * Feat: Panel scroll per section
+  * Feat: config safe mode
+  * Resolve "Bug: Corrupted alerts.json prevents CoolerControl Web UI from starting"
+  * feat: Guide for assisting the user in creating their cooling setup
+  * fix(deps): [security] raise glob and minimatch overrides
+  * fix(deps): update vulnerable crates
+  * fix(deps): [security] bump terser
+  * Refactor: main thread empty polls
+  * Feat: device poll timings
+  * fix(deps): [security] bump cross-spawn
+  * Improve Time in Range
+  * Bug: Reset doesn't cancel kick-in
+  * Feat: hwmon device models
+  * docs(hwmon): describe the full spd5118 init test
+  * refactor(hwmon): rename model string capacity
+  * refactor(hwmon): assert DIMM capacity invariants
+  * feat(hwmon): name DIMMs by maker and capacity
+  * feat(hwmon): show DDR5 part number as DIMM model
+  * refactor(hwmon): keep the detected hwmon name
+  * fix(hwmon): restore renamed DIMM devices on wake
+  * fix(cargo): update docs url
+  * fix(hwmon): skip spd5118 toggle for disabled temps
+  * fix(hwmon): bound the wake restore pass
+  * fix(hwmon): toggle spd5118 only when it reads 0
+  * test(hwmon): pin spd5118 init and wake wiring
+  * fix(hwmon): log failed spd5118 re-enable at info
+  * fix(hwmon): stop spd5118 re-enable on a timeout
+  * fix(hwmon): re-enable spd5118 temps after resume
+  * Resolve "RAM stress test: show DIMM temperatures (spd5118) instead of CPU temps"
+  * Picomatch Advisory dropped
+  * fix(nvidia): call nvapi undocumented in logs
+  * feat(nvidia): log a missing nvapi library at info
+  * fix(deps): update vulnerable crates
+  * build(docker): drop the kmod comments
+  * docs(detect): drop read-only from the blacklist note
+  * fix(detect): infer lockdown only from EPERM
+  * docs(detect): note host blacklists in containers
+  * test(detect): state test goals and use .not()
+  * fix(detect): refuse invalid module names
+  * fix(detect): log an inferred lockdown at info
+  * fix(detect): infer lockdown from a refused /dev/port
+  * refactor(detect): drop the udevadm settle
+  * build(docker): detect sensors by default
+  * fix(detect): fall back when /dev/port will not open
+  * build(docker): add kmod to the images
+  * feat(detect): load modules from a container
+  * build: run pr-check daemon checks in both profiles
+  * fix: keep ccont Qt builds in their own dir
+  * build: build the missing UI in pr-check
+  * fix: run ccont in the caller's worktree
+  * fix: forward piped stdin into ccont
+  * fix: allow ccont runs without a terminal
+  * fix: run the dev container on the host network
+  * ci: ignore the unfixed picomatch ReDoS advisory
+  * refactor(ui): drop the signature rejected headline
+  * fix(daemon): name the real cause of missing report findings
+  * refactor(daemon): derive report findings with compute_findings
+  * test(daemon): cover unreadable machine facts findings
+  * fix(cc-detect): accept any hasher in select_candidates
+  * docs(daemon): document kernel_probed module_status
+  * fix(daemon): assert Secure Boot fallback invariants
+  * refactor(cc-detect): split compound conditions
+  * refactor(cc-detect): track loads without string compares
+  * test(cc-detect): cover the no-probe fallback gate
+  * fix(ui): add kernel_probed to the detection model
+  * fix(daemon): derive report findings on the blocking pool
+  * fix(cc-detect): keep modules_disabled out of signature refusals
+  * fix(cc-detect): gate the fallback on bound drivers
+  * docs(daemon): fix proxy origin port wording
+  * feat(ui): show drivers rejected for their signature
+  * feat(daemon): report drivers rejected for their signature
+  * feat(cc-detect): load out-of-tree drivers under lockdown
+  * fix(daemon): reword the Secure Boot detection messages
+  * fix(daemon): only report a blocked probe that matters
+  * docs(daemon): note proxy origins for writes
+  * refactor(daemon): split origin checks and add asserts
+  * test(daemon): use .not() in origin tests
+  * fix(daemon): check Origin when Sec-Fetch-Site is absent
+  * fix(daemon): refuse writes from other origins
+  * feat(ui): proxy the daemon from the dev server
+  * feat: replace shell.nix with a dev container
+  * docs: drop the Docker Hub image links release step
+  * feat(daemon): sandbox unprivileged plugin units
+  * feat(packaging): sandbox the daemon systemd unit
+  * ci: use Docker Hub's token API and log failures
+  * fix(ui): correct ko duty and menu strings
+  * fix(ui): align zh-tw with zh and Taiwan usage
+  * fix(ui): translate Function term in CJK locales
+  * fix(ui): finish zh daemon and unit terms
+
+-------------------------------------------------------------------
 Thu Nov 26 09:45:21 UTC 2026 - ecsos@opensuse.org
 
 - Update to version 5.1.2:

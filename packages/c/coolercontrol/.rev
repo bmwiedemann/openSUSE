@@ -33,4 +33,12 @@ Updaze to 4.3.1 and fix the package.</comment>
 The package in Factory is very old and not linked</comment>
     <requestid>1400814</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>c99081bace097ee0b93121ea9585d102</srcmd5>
+    <version>5.2.1</version>
+    <time>1797956392</time>
+    <user>dimstar_suse</user>
+    <comment>Update coolercontrol to 5.2.1 from hardware</comment>
+    <requestid>1407910</requestid>
+  </revision>
 </revisionlist>

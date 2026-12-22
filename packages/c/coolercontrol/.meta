@@ -2,5 +2,6 @@
   <title>Cooling control and monitoring</title>
   <description>CoolerControl is an application for monitoring and controlling supported cooling devices.
 It features flexible control options, and live thermal data.</description>
+  <devel project="hardware" package="coolercontrol"/>
   <url>https://gitlab.com/coolercontrol/coolercontrol</url>
 </package>
