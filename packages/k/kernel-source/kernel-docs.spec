@@ -17,8 +17,8 @@
 
 
 %define srcversion 7.3
-%define patchversion 7.3.9
-%define git_commit 9b07f76dd4bb099610b1aebd07d326f1a720b74d
+%define patchversion 7.3.10
+%define git_commit 00c0351fcae781d86c1f71ceee6390bce9e05bfe
 %define variant %{nil}
 %define build_html 1
 %define build_pdf 0
@@ -28,9 +28,9 @@
 %(chmod +x %_sourcedir/{guards,apply-patches,check-for-config-changes,group-source-files.pl,split-modules,modversions,kabi.pl,arch-symbols,check-module-license,splitflist,mergedep,moddep,modflist,kernel-subpackage-build})
 
 Name:           kernel-docs
-Version:        7.3.9
+Version:        7.3.10
 %if 0%{?is_kotd}
-Release:        <RELEASE>.g9b07f76
+Release:        <RELEASE>.g00c0351
 %else
 Release:        0
 %endif

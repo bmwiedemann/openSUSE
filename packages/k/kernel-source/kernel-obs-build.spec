@@ -19,7 +19,7 @@
 
 #!BuildIgnore: post-build-checks
 
-%define patchversion 7.3.9
+%define patchversion 7.3.10
 %define variant %{nil}
 
 %include %_sourcedir/kernel-spec-macros
@@ -38,23 +38,23 @@
 %endif
 %endif
 %endif
-%global kernel_package kernel%kernel_flavor-srchash-9b07f76dd4bb099610b1aebd07d326f1a720b74d
+%global kernel_package kernel%kernel_flavor-srchash-00c0351fcae781d86c1f71ceee6390bce9e05bfe
 %endif
 %if 0%{?rhel_version}
 %global kernel_package kernel
 %endif
 
 Name:           kernel-obs-build
-Version:        7.3.9
+Version:        7.3.10
 %if 0%{?is_kotd}
-Release:        <RELEASE>.g9b07f76
+Release:        <RELEASE>.g00c0351
 %else
 Release:        0
 %endif
 Summary:        package kernel and initrd for OBS VM builds
 License:        GPL-2.0-only
 Group:          SLES
-Provides:       kernel-obs-build-srchash-9b07f76dd4bb099610b1aebd07d326f1a720b74d
+Provides:       kernel-obs-build-srchash-00c0351fcae781d86c1f71ceee6390bce9e05bfe
 BuildRequires:  coreutils
 BuildRequires:  device-mapper
 BuildRequires:  dracut

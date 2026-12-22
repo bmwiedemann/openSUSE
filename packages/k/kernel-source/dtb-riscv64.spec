@@ -17,7 +17,7 @@
 
 
 %define srcversion 7.3
-%define patchversion 7.3.9
+%define patchversion 7.3.10
 %define variant %{nil}
 
 %include %_sourcedir/kernel-spec-macros
@@ -25,9 +25,9 @@
 %(chmod +x %_sourcedir/{guards,apply-patches,check-for-config-changes,group-source-files.pl,split-modules,modversions,kabi.pl,arch-symbols,check-module-license,splitflist,mergedep,moddep,modflist,kernel-subpackage-build})
 
 Name:           dtb-riscv64
-Version:        7.3.9
+Version:        7.3.10
 %if 0%{?is_kotd}
-Release:        <RELEASE>.g9b07f76
+Release:        <RELEASE>.g00c0351
 %else
 Release:        0
 %endif
