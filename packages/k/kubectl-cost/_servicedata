@@ -3,4 +3,6 @@
                 <param name="url">https://github.com/kubecost/kubectl-cost</param>
               <param name="changesrevision">33d395bea3a9b26631898cc8ca78630b71db2899</param></service><service name="tar_scm">
                 <param name="url">https://github.com/johanneskastl/kubectl-cost</param>
-              <param name="changesrevision">a9498a30c672ac5596a2b1d6d92606a1f784a150</param></service></servicedata>
+              <param name="changesrevision">a9498a30c672ac5596a2b1d6d92606a1f784a150</param></service><service name="tar_scm">
+                <param name="url">https://github.com/kubecost/kubectl-cost.git</param>
+              <param name="changesrevision">14a796b06bea78eaea58b61c12aac52faa649a46</param></service></servicedata>

@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec 22 05:53:01 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.6.7:
+  * Pass the service port to ProxyGet as decimal digits (#236)
+  * Revert proxy service port fix from #241 (#242)
+  * fix(deps): bump x/net, x/text, x/sys, k8s.io v0.37.4,
+    spdystream for PSIRT findings (#241)
+  * Pin krew-release-bot checkout to SHA (#240)
+  * Pin external actions to SHA (#239)
+  * Add explicit permissions to workflows (#238)
+  * Replace .github codeowners with the SRE reviewers group (#237)
+  * Add CODEOWNERS file (#227)
+  * Update whitesource file to work on github.com (#232)
+
+-------------------------------------------------------------------
 Thu Jul 11 19:56:49 UTC 2024 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - new package kubectl-cost: CLI for determining the cost of

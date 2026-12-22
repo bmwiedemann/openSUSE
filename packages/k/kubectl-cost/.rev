@@ -7,4 +7,12 @@
     <comment>new package kubectl-cost: CLI for determining the cost of Kubernetes workloads</comment>
     <requestid>1204375</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>57b06acc01cfdd0de8ef41b812f25a9a</srcmd5>
+    <version>0.6.7</version>
+    <time>1797956431</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1407953</requestid>
+  </revision>
 </revisionlist>
