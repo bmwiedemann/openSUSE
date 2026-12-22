@@ -58,6 +58,16 @@
 %endif
 %endif
 
+# Ship the upstream Python API tests as an installed-tests subpackage. Only
+# the main (serial) build has the Python bindings without a name suffix.
+%if "%{flavor}" == ""
+%if %{with python}
+%if !0%{?debug_build} && !0%{?asan_build}
+%global with_adios2_tests 1
+%endif
+%endif
+%endif
+
 # Paths  ----------------------------------------------------------------------
 %{?mpi_flavor:%{bcond_without mpi}}%{!?mpi_flavor:%{bcond_with mpi}}
 %{?with_mpi:%{!?mpi_flavor:%global mpi_flavor openmpi}}
@@ -81,6 +91,7 @@ Group:          Productivity/Scientific/Other
 URL:            https://adios2.readthedocs.io/en/
 Source0:        https://github.com/ornladios/ADIOS2/archive/refs/tags/v%{version}.tar.gz#/ADIOS2-%{version}.tar.gz
 Source1:        adios2-rpmlintrc
+Source2:        adios2-tests.run
 ExcludeArch:    %{ix86}
 BuildRequires:  cmake
 BuildRequires:  fdupes
@@ -179,6 +190,28 @@ dependencies like HDF5, ZFP, Blosc2, PNG, and ZeroMQ.
 
 %endif
 
+%if 0%{?with_adios2_tests}
+%package tests
+Summary:        Upstream Python tests for %{name}
+License:        Apache-2.0
+Group:          Productivity/Scientific/Other
+Requires:       %{pylib} = %{version}-%{release}
+# Each ADIOS2 flavor provides the same libadios2_core.so soname, so pin the
+# serial library the Python bindings in this flavor are built against.
+Requires:       %{shlib} = %{version}-%{release}
+Requires:       bash
+Requires:       coreutils
+Requires:       python3
+Requires:       python3-numpy
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+The upstream ADIOS2 Python API tests from the same source tarball as the
+installed package. Run /usr/libexec/adios2-tests/run to test the installed
+Python bindings of ADIOS2.
+%endif
+
 %package devel
 Summary:        Development files for %{name}
 Group:          Development/Libraries/Parallel
@@ -274,6 +307,16 @@ source %{pkg_prefix}/bin/mpivars.sh
 %cmake_install
 %fdupes %{buildroot}
 
+%if 0%{?with_adios2_tests}
+install -d %{buildroot}%{_libexecdir}/adios2-tests/tests
+for test in TestADIOS TestAttribute TestEngine TestIO TestOperator TestStream TestVariable TestFileReader; do
+    install -m 0644 "%{_builddir}/ADIOS2-%{version}/testing/adios2/python/${test}.py" \
+        %{buildroot}%{_libexecdir}/adios2-tests/tests/${test}.py
+done
+install -D -m 0755 %{SOURCE2} %{buildroot}%{_libexecdir}/adios2-tests/run
+sed -i 's|@PYTHON@|%{_bindir}/python3|' %{buildroot}%{_libexecdir}/adios2-tests/run
+%endif
+
 %post -n %{shlib} -p /sbin/ldconfig
 %postun -n %{shlib} -p /sbin/ldconfig
 
@@ -303,6 +346,12 @@ source %{pkg_prefix}/bin/mpivars.sh
 %if %{with mpi}
 %dir %{pkg_libdir}/cmake
 %{pkg_datadir}/iotest-config
+%endif
+
+%if 0%{?with_adios2_tests}
+%files tests
+%license Copyright.txt
+%{_libexecdir}/adios2-tests/
 %endif
 
 %changelog

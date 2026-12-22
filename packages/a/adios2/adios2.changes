@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 16 22:21:49 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the adios2-tests subpackage with the upstream Python tests.
+  Run /usr/libexec/adios2-tests/run against the installed bindings.
+
+-------------------------------------------------------------------
 Wed Nov  4 00:00:00 UTC 2026 - Vicente Adolfo Bolea Sanchez <vicente.bolea@gmail.com> - 2.12.1
 
 - Update to version 2.12.1:
