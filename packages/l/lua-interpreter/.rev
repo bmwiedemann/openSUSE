@@ -24,4 +24,12 @@
   if there’s any.</comment>
     <requestid>1299347</requestid>
   </revision>
+  <revision rev="4" vrev="4">
+    <srcmd5>0d65b09fec1b4d844e9214a720dfe0a0</srcmd5>
+    <version>5</version>
+    <time>1797956276</time>
+    <user>dimstar_suse</user>
+    <comment>Rebuild lua-interpreter against the current Factory project configuration so it emits Suggests: lua55 (the spec already uses %{?lua_pref:Suggests: %{lua_pref}}).</comment>
+    <requestid>1407614</requestid>
+  </revision>
 </revisionlist>

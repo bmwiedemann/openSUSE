@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sun Dec 20 23:12:24 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Trigger rebuild against the current Factory project configuration, which now sets lua_pref to lua55 and makes the package emit Suggests: lua55.
+
+-------------------------------------------------------------------
 Thu Aug 14 07:33:57 UTC 2025 - Matej Cepl <mcepl@cepl.eu>
 
 - Simplify Suggests:, rely on the project configured %{lua_pref},
