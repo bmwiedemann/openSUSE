@@ -366,4 +366,37 @@ The package has 2 maintainers/bugowner and the binary has shown its stability du
     - Document TLS settings skipped when repo-storage-verify-tls=n.</comment>
     <requestid>1397907</requestid>
   </revision>
+  <revision rev="30" vrev="1">
+    <srcmd5>3a36cd006d2a01390b92c6fa5bc8febd</srcmd5>
+    <version>2.60.2</version>
+    <time>1797956332</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 2.60.2
+  - Bug Fixes:
+    - Fix async archive-push not pushing to healthy repositories
+      after a repository error. (Reviewed by Douglas J Hunley,
+      Stefan Fercot, Jorge B. Reported by Jorge B.)
+    - Fix restore when target-timeline is the timeline of the
+      backup. (Reviewed by Stefan Fercot, Douglas J Hunley.
+      Reported by Stefan Fercot.)
+    - Fix expire removing backup history manifests of unexpired
+      backups. (Reviewed by Stefan Fercot.)
+    - Fix backup history expiration with multiple repositories.
+      (Reviewed by Stefan Fercot.)
+    - Fix check timeout after a concurrent WAL switch on PostgreSQL
+      &gt;= 17. (Fixed by Stefan Fercot. Reviewed by David Steele.
+      &gt;Reported by mogadanielmk5.)
+    - Fix assertion in async archive-push and archive-get with
+      multiple repositories. (Reviewed by Douglas J Hunley, Stefan
+      Fercot. Reported by c0m4r.)
+    - Fix protocol session cleanup after a protocol error.
+      (Reviewed by Douglas J Hunley, Stefan Fercot. Reported by
+      Qinru Yao, Stefan Fercot.)
+    - Fix possible block incremental offset overflow on 32-bit
+      platforms. (Reviewed by Stefan Fercot, Douglas J Hunley.)
+  - Documentation Improvements:
+    - Fix typos and grammar in the reference and user guide.
+    - Update PostgreSQL versions in the user guides.</comment>
+    <requestid>1407875</requestid>
+  </revision>
 </revisionlist>
