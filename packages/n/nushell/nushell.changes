@@ -1,4 +1,129 @@
 -------------------------------------------------------------------
+Mon Dec 21 14:46:52 UTC 2026 - Andrei Dziahel <develop7@develop7.info>
+
+- Update to version 0.118.0:
+  + Destructuring patterns in `let`, `mut`, `const`, `for`, closure
+    parameters and assignment; records, lists and tables come apart
+    in one step, with optional fields, defaults and `..$rest`;
+    `match` patterns destructure ranges and accept quoted keys
+  + Dates can carry an IANA time zone (DST-aware); new `date diff`
+    for calendar differences; dates moved from chrono to jiff
+  + Streaming `$in`: a block that pipes `$in` once streams its input
+    instead of collecting it
+  + Line editor auto-pairing of brackets and quotes
+    (`$env.config.auto_pairs.enable = true`, off by default)
+  + New Reedline frame painter (experimental option `frame-painter`,
+    enabled by default; old painter can be restored)
+  + Breaking changes:
+    * `from csv`/`from tsv` keep every field a string; `--infer`
+      opts into type inference
+    * Reloading a module picks up edits and drops removed definitions
+    * `overlay hide`/`overlay use` no longer change the directory
+    * `http` decodes percent-escapes in proxy credentials
+    * `sys cpu` reports no load average on Windows
+    * An alias can end with a flag that takes a value
+    * Dates move from chrono to jiff; existing scripts reading,
+      printing or saving dates may need updates
+    * `$in` streams: statements before the first `$in` no longer get
+      the input, and `save` can empty the file it is reading
+    * `save` faster on streams of small chunks; `drop` streams
+    * Ranges only count up; a negative range end counts from the end
+      only in slices; slices use the range's step; ranges work as
+      lists of numbers; `in`/`match` check range bounds; ranges print
+      without their default step; `random int`/`float` empty range
+    * Environment variable names are case-sensitive on Linux and
+      macOS; Windows keeps one spelling; inherited variables no
+      longer replace `$env.config` or `PATH`
+    * Prompt variables are no longer set by default; prompt is
+      configured through `$env.config.prompt`
+    * `join` compares keys by value and type
+    * `idx` globs without a slash match file names
+    * Behavior changes in `tui`
+    * `transpose --as-record` returns an empty record for empty input
+    * Errors and `exit` in a stream are no longer lost;
+      `$env.LAST_EXIT_CODE` keeps failures until reset
+    * `clip copy`/`clip paste` are built in
+    * Cell paths are type-checked while parsing; `def` bodies check
+      the types of `if` and `match`
+    * `from nuon` rejects empty documents and raw NUL characters
+    * Multiple default values in signatures are an error
+  + Additions:
+    * `into datetime` accepts durations
+    * `tui table --column-sizes`, `tui preview --threads`; `tui`
+      hooks move a list's highlight, open dialogs, draw ANSI colors
+      and scrollbars; images, theming and key sequences
+    * Passing `null` directly to a flag value
+    * Hook lists still return a value
+    * `to csv`/`to tsv` `--quote` and `--escape`
+    * `compact` accepts cell paths
+    * Striped table rows
+    * `from xml --namespaces` keeps namespace prefixes
+    * `glob` supports returning relative paths
+    * `tutor error-handling`
+    * `nu-check examples` tests a module's `@example`s
+    * `dt pretty-print-duration` drops its trailing space
+    * `gstat` faster when called repeatedly, with `--exact-tag`
+    * `idx save`/`idx load` reuse an index without scanning; `idx`
+      watcher skips hidden files outside Git repositories
+    * Saving TOML keeps inline comments
+    * `http --method` picks the method from a value
+    * Nushell recovers when the current directory disappears
+    * Flake moved to the root with a standalone overlay
+  + Performance:
+    * Faster IR evaluator; releases built with opt-level 3
+    * Faster JSON, CSV, YAML and TOML conversion on big inputs
+      (`from json` now rejects nesting deeper than 1024 levels)
+    * Faster `ls` and `table`
+    * `sort-by` runs key closures once per item
+    * `drop` streams its input
+  + Deprecations:
+    * `du --min-size`
+  + Other changes:
+    * New experimental option `frame-painter`
+    * String hooks behave like closure ones; a switch given a
+      non-bool value is an error
+    * `explain` no longer crashes on `else if` or runs aliased
+      commands, and no longer runs arguments; `view ir` shows parser
+      info as values
+    * Match guards in closures capture outside variables and see
+      `$in`
+    * `source-env` sets `$env.FILE_PWD` from the file it read
+    * History with a plaintext file numbers entries from 1 and `!n`
+      recalls the entry `history` lists as `n`
+  + Bug fixes:
+    * Script arguments no longer run as code
+    * `seq date` returns the correct amount of dates
+    * Type mismatch errors name the fields that don't match
+    * `from csv`/`from tsv` and `headers` rename repeated headers
+      instead of dropping data
+    * `cp -rn` keeps copying after a skipped file; `cp -r` applies
+      the umask to directories
+    * `try` runs `catch` when piped into `ignore`, `complete`, `save`
+      or `tee`
+    * `into datetime --timezone`/`--offset` apply to strings without
+      `--format` and reject bad values for every input
+    * Records with different columns sort consistently
+    * Operator precedence with `if` or `match` on the right-hand side
+    * Raw strings let the body start with `#`
+    * `hide-env` hides variables assigned in the same block
+    * `use`/`source-env` no longer change `$env.FILE_PWD` and
+      `$env.CURRENT_FILE`
+    * `du --exclude` skips matching directories; `glob --exclude`
+      handles absolute and home-relative patterns
+    * `from ssv` streams rows
+    * `open` without `--raw` no longer loses bytes on pipes/FIFOs
+    * `watch --glob` reports rename events whose new path matches
+    * `to md --pretty` aligns columns by display width
+    * Background job output prints above the prompt
+    * `nu --lsp`, `--dap` and `--mcp` keep stdout for the protocol
+    * DAP fixes for `def main` scripts, Run Without Debugging and
+      `restart`; LSP answers requests it doesn't support
+    * `ulimit -S`/`soft` set the limits they name
+    * `random pass` and `umask` fixes
+  + For a full list of changes with detailed descriptions, see:
+    https://www.nushell.sh/blog/2026-12-19-nushell_v0_118_0.html
+
+-------------------------------------------------------------------
 Tue Nov 10 05:21:49 UTC 2026 - Dead Mozay <dead_mozay@opensuse.org>
 
 - Update to version 0.117.0:

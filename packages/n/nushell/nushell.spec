@@ -17,7 +17,7 @@
 
 
 Name:           nushell
-Version:        0.117.0
+Version:        0.118.0
 Release:        0
 Summary:        A new type of shell
 License:        MIT
@@ -133,6 +133,7 @@ install -d %{buildroot}/%{_datadir}/%{name}
 %doc README.md
 %{_bindir}/nu
 %{_datadir}/%{name}/
+%{_datarootdir}/%{name}/
 
 %files plugin_custom_values
 %{_bindir}/nu_plugin_custom_values
