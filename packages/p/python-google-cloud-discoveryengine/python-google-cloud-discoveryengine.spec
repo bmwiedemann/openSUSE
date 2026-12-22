@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-google-cloud-discoveryengine
-Version:        0.18.0
+Version:        0.20.5
 Release:        0
 Summary:        Google Cloud Discoveryengine API client library
 License:        Apache-2.0
@@ -29,22 +29,29 @@ BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  python-rpm-macros
 # Core dependencies
-BuildRequires:  %{python_module google-api-core >= 2.11.0}
+BuildRequires:  %{python_module grpcio >= 1.59.0 if %python-base < 3.14}
+BuildRequires:  %{python_module google-api-core >= 2.17.1}
 BuildRequires:  %{python_module google-auth >= 2.14.1}
-BuildRequires:  %{python_module grpcio >= 1.33.2}
-BuildRequires:  %{python_module proto-plus >= 1.22.3}
-BuildRequires:  %{python_module protobuf >= 4.25.8}
-BuildRequires:  %{python_module pytest}
+BuildRequires:  %{python_module grpc-google-iam-v1 >= 0.14.2}
+BuildRequires:  %{python_module grpcio >= 1.75.1 if %python-base >= 3.14}
+BuildRequires:  %{python_module proto-plus >= 1.26.1}
+BuildRequires:  %{python_module protobuf >= 6.33.5}
 BuildRequires:  %{python_module pytest-asyncio}
+BuildRequires:  %{python_module pytest}
 
 BuildRequires:  fdupes
 BuildArch:      noarch
 # Runtime dependencies
-Requires:       python-google-api-core >= 2.11.0
+%if %python_version_nodots < 314
+Requires:       python-grpcio >= 1.59.0
+%else
+Requires:       python-grpcio >= 1.75.1
+%endif
+Requires:       python-google-api-core >= 2.17.1
 Requires:       python-google-auth >= 2.14.1
-Requires:       python-grpcio >= 1.33.2
-Requires:       python-proto-plus >= 1.22.3
-Requires:       python-protobuf >= 4.25.8
+Requires:       python-grpc-google-iam-v1 >= 0.14.2
+Requires:       python-proto-plus >= 1.26.1
+Requires:       python-protobuf >= 6.33.5
 
 %python_subpackages
 
@@ -63,7 +70,8 @@ Google Cloud Discoveryengine API client library.
 
 %check
 # Skip async tests that hit "too many open files" resource limits
-%pytest -k 'not async'
+# Skip deprecated get_mtls_endpoint_and_cert_source tests
+%pytest -k 'not async and not get_mtls_endpoint_and_cert_source'
 
 %files %{python_files}
 %dir %{python_sitelib}/google

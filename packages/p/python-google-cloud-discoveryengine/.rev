@@ -7,4 +7,32 @@
     <comment>needed for python-google-adk</comment>
     <requestid>1351536</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>6e94665a71ba85ca1ec267c141a5ae52</srcmd5>
+    <version>0.20.5</version>
+    <time>1797956525</time>
+    <user>dimstar_suse</user>
+    <comment>- Deselect deprecated get_mtls_endpoint_and_cert_source tests.
+
+- Update to 0.20.5
+  * declare Python3.15 support
+- from version 0.20.4
+  * update API sources and regenerate (#18396)
+  * update API sources and regenerate
+
+- Update to 0.20.3
+  * update googleapis and regenerate (#18229)
+- Update BuildRequires and Requires from setup.py
+
+- Update to 0.20.2
+  * update googleapis and regenerate (#17725)
+- from version 0.20.1
+  * update googleapis and regenerate (#17554)
+- from version 0.20.0
+  * regenerate google-cloud-d packages (#17092)
+- from version 0.19.0
+  * (no changes)
+- Update BuildRequires and Requires from setup.py</comment>
+    <requestid>1408047</requestid>
+  </revision>
 </revisionlist>

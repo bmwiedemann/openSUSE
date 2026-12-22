@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Tue Dec  8 10:36:09 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Deselect deprecated get_mtls_endpoint_and_cert_source tests.
+
+-------------------------------------------------------------------
+Tue Oct  6 11:11:00 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to 0.20.5
+  * declare Python3.15 support
+- from version 0.20.4
+  * update API sources and regenerate (#18396)
+  * update API sources and regenerate
+
+-------------------------------------------------------------------
+Thu Sep 10 07:37:13 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to 0.20.3
+  * update googleapis and regenerate (#18229)
+- Update BuildRequires and Requires from setup.py
+
+-------------------------------------------------------------------
+Tue Aug 11 11:06:16 UTC 2026 - John Paul Adrian Glaubitz <adrian.glaubitz@suse.com>
+
+- Update to 0.20.2
+  * update googleapis and regenerate (#17725)
+- from version 0.20.1
+  * update googleapis and regenerate (#17554)
+- from version 0.20.0
+  * regenerate google-cloud-d packages (#17092)
+- from version 0.19.0
+  * (no changes)
+- Update BuildRequires and Requires from setup.py
+
+-------------------------------------------------------------------
 Thu May  7 13:21:29 UTC 2026 - Christian Goll <cgoll@suse.com>
 
 - Initial package creation for python-google-cloud-discoveryengine 0.18.0
