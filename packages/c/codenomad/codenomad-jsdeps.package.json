@@ -1,11 +1,11 @@
 {
   "name": "codenomad-jsdeps",
-  "version": "2.0.3",
+  "version": "2.0.5",
   "private": true,
   "license": "MIT",
   "dependencies": {
-    "@opencode/client": "2.6.4",
-    "@opencode/schema": "2.6.4",
+    "@opencode/client": "2.6.6",
+    "@opencode/schema": "2.6.6",
     "dom-accessibility-api": "0.7.1",
     "effect": "4.1.0"
   }

@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Tue Dec 22 06:54:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.0.5:
+  * 2.0.4: active shortcut hints, workspace state preservation,
+    service-worker self-heal scope fix; OpenCode 2.6.6 qualified
+    (2.4.2 minimum unchanged).
+  * 2.0.5: Direct channel/Web Push/Telegram bridge, expanded
+    Command Palette, Workspace search, context usage, JSON export,
+    project Stats, saved permissions/background jobs, reliability.
+- Refresh vendored trees (cargo root/server, @opencode JS 2.6.6,
+  Rune mermaid tools at new pin); license re-derived, unchanged.
+- Drop codenomad-clipping-test-view-fn.patch and
+  codenomad-lazy-virtual-selection.patch: upstream
+  #3070 and #3077 were absorbed in 2.0.4.
+- Rebase codenomad-offline-web-bundle.patch for the
+  new 2.0.5 sharp icon resizes (plain icon copies).
+- Restore Windows-only vendor prebuilts in the cargo vendor
+  trees as declared other-platform files (rune-highlights
+  highlights.wasm still removed and rebuilt from Source5).
+- Add codenomad-binding-tests-harness.patch: backport upstream
+  #3375, fixing six media binding_tests harness failures.
+
+-------------------------------------------------------------------
 Sun Dec 20 06:01:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.0.3:

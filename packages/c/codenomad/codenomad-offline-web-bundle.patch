@@ -1,12 +1,12 @@
 diff -ruN a/scripts/rune/bundle-web.mjs b/scripts/rune/bundle-web.mjs
---- a/scripts/rune/bundle-web.mjs	2026-12-20 06:00:52.278808233 +0000
-+++ b/scripts/rune/bundle-web.mjs	2026-12-20 06:00:57.147355903 +0000
+--- a/scripts/rune/bundle-web.mjs	2026-12-21 22:41:36.000000000 +0000
++++ b/scripts/rune/bundle-web.mjs	2026-12-22 06:40:12.275017601 +0000
 @@ -10,7 +10,6 @@
  import {parseArgs} from 'node:util'
  import path from 'node:path'
  import {constants, createBrotliCompress, createGzip} from 'node:zlib'
 -import sharp from 'sharp'
- import {pairShell, shell, themeCss} from './web-shell.mjs'
+ import {pairShell, shell, themeCss, webManifest} from './web-shell.mjs'
  import {bundleMermaid, runeSource} from './source.mjs'
  
 @@ -68,7 +67,8 @@
@@ -19,22 +19,27 @@ diff -ruN a/scripts/rune/bundle-web.mjs b/scripts/rune/bundle-web.mjs
    // Path dependencies in the guest must not reuse another Rune checkout's intermediates.
    const checkout = createHash('sha256').update(path.resolve(rune, '../..')).digest('hex').slice(0, 16)
    await bundleMermaid(run, rune, path.join(target, checkout), staging)
-@@ -102,9 +102,10 @@
-   await writeFile(path.join(staging, 'theme.css'), css)
+@@ -110,11 +110,13 @@
    await writeFile(path.join(staging, 'shell.css'), pageStyle)
    const icon = path.join(root, 'images/CodeNomad-Icon-32.png')
+   const appIcon = path.join(root, 'images/CodeNomad-Icon.png')
 -  const dot = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="25" cy="7" r="6" fill="#dc2626" stroke="#fff" stroke-width="2"/></svg>')
    await copyFile(icon, path.join(staging, 'favicon.png'))
 -  await sharp(icon).composite([{input:dot}]).png().toFile(path.join(staging, 'favicon-unread.png'))
+-  await sharp(appIcon).resize(192, 192).png().toFile(path.join(staging, 'icon-192.png'))
+-  await sharp(appIcon).resize(512, 512).png().toFile(path.join(staging, 'icon-512.png'))
 +  // PATCH-FIX-OPENSUSE: sharp is unavailable offline; the red-dot overlay
-+  // on favicon-unread.png is cosmetic, ship the plain icon twice.
++  // on favicon-unread.png and the 192/512 icon resizes are cosmetic, ship
++  // the plain icons as-is (the 1024px app icon serves both sizes).
 +  await copyFile(icon, path.join(staging, 'favicon-unread.png'))
++  await copyFile(appIcon, path.join(staging, 'icon-192.png'))
++  await copyFile(appIcon, path.join(staging, 'icon-512.png'))
+   await writeFile(path.join(staging, 'manifest.webmanifest'), webManifest(messages.en, theme))
    await writeFile(path.join(staging, 'index.html'), shell(messages.en, index.directions.en, 'en'))
    const uiVersion = process.env.CODENOMAD_RUNE_VERSION?.trim()
-   if (uiVersion) await writeFile(path.join(staging, 'ui-version.json'), JSON.stringify({uiVersion}) + '\n')
 diff -ruN a/scripts/rune/source.mjs b/scripts/rune/source.mjs
---- a/scripts/rune/source.mjs	2026-12-20 06:00:52.278808233 +0000
-+++ b/scripts/rune/source.mjs	2026-12-20 06:00:57.147355903 +0000
+--- a/scripts/rune/source.mjs	2026-12-21 22:41:36.000000000 +0000
++++ b/scripts/rune/source.mjs	2026-12-22 06:40:12.275017601 +0000
 @@ -20,7 +20,9 @@
  
  export async function bundleMermaid(run, rune, target, staging) {

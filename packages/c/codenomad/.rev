@@ -67,4 +67,15 @@
 - Drop codenomad-test-fixture-deadlines.patch: merged upstream (gh#2742).</comment>
     <requestid>1407485</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>2092c93bc5bf84ef408b1d3e6ad92c09</srcmd5>
+    <version>2.0.5</version>
+    <time>1797956483</time>
+    <user>dimstar_suse</user>
+    <comment>Update codenomad to 2.0.5: Direct channel/Web Push/Telegram bridge, expanded Command Palette, @opencode 2.6.6, Rune tools refresh.
+- Drop Patch2/Patch3 backports: upstream #3070/#3077 absorbed in 2.0.4.
+- Add binding-tests-harness patch: backport upstream #3375.
+- Restore Windows vendor prebuilts as other-platform files.</comment>
+    <requestid>1408008</requestid>
+  </revision>
 </revisionlist>
