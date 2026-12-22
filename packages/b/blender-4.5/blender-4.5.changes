@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Sat Dec 19 00:09:44 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 4.5.18
+  - 4b433dc91dc Fix: Anim: Crash with invalid bone collection
+    hierarchy in blend file
+  - fed183dfddf Release: Bump to 4.5.18 release
+  - ab2734ca86a Fix: glTF: Handle corrupt files with invalid byte
+    strides
+  - 27e4cc1d356 Fix: Core: Invalid handling of SDNA member numbers
+  - 1ff227d5130 Fix: Cycles: Metal may read an uninitialized error
+    pointer
+  - d15ae9f56ac Fix: Cycles: Missing updates due to race in
+    parallel geometry sync
+  - 285fa8d60b6 Fix: OBJ: Validate knots for NURBS import
+  - e84ad335713 Fix: Core: Validate SDNA struct members are not
+    negative
+  - bfc0c6a3b33 Fix: Readfile: Crash with missing scene tool
+    settings in blend file
+  - 2ad136602f6 Fix: readfile: Corrupt preferences file not
+    rejected as regular blendfiles
+  - 9abc2484672 Fix #91006: Topbar obscures workspaces after new
+    window + topbar draw change
+  - 79b4b3999c7 Fix: Anim: Snap toggle (Shift+Tab) ignored during
+    transform in Action editors
+  - 98441d66cf4 Fix: BLI_path_normalize reading past null
+    terminator
+  - 097633e0756 Fix: VSE: Crash using move_to_meta with effect
+    inputs
+
+-------------------------------------------------------------------
 Thu Nov 26 01:38:52 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to 4.5.17
