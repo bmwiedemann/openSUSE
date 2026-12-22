@@ -63,4 +63,12 @@ Difference to 360232: Fixed build.</comment>
     <comment>- Replace usage of %jobs for reproducible builds (boo#1237231)</comment>
     <requestid>1315197</requestid>
   </revision>
+  <revision rev="8" vrev="5">
+    <srcmd5>a7ddba2ffaa110385619493c37821bef</srcmd5>
+    <version>0.9.1+git20150408.a0edf58</version>
+    <time>1797956470</time>
+    <user>dimstar_suse</user>
+    <comment>Fix broken limit_jobs shell syntax in %build and raise ppc64le mem_per_process to 2000 MB to prevent cc1plus OOM kills.</comment>
+    <requestid>1407992</requestid>
+  </revision>
 </revisionlist>

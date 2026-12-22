@@ -77,13 +77,16 @@ ulimit -a
 if test -n "$limit_jobs" -a "$limit_jobs" -gt 1 ; then
 %ifarch ppc64le
     # tuned arbitrarily to avoid oom
-    mem_per_process=1500
+    mem_per_process=2000
 %else
     mem_per_process=350
 %endif
     max_mem=`LANG=C free -t -m | sed -n "s|^Mem: *\([0-9]*\).*$|\1|p"`
     max_jobs="$(($max_mem / $mem_per_process))"
-    test "$limit_jobs" -gt "$max_jobs" && limit_jobs="$max_jobs" echo "Warning: Reducing number of jobs to $max_jobs because of memory limits"
+    if test "$limit_jobs" -gt "$max_jobs" ; then
+        limit_jobs="$max_jobs"
+        echo "Warning: Reducing number of jobs to $max_jobs because of memory limits"
+    fi
 fi
 test "$limit_jobs" -le 0 && limit_jobs=1 && echo "Warning: Do not use the parallel build at all becuse of memory limits"
 

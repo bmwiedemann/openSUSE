@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 21 23:38:46 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Fix parallel job limiting in %build (limit_jobs assignment was
+  only scoped to echo) and raise ppc64le mem_per_process to
+  2000 MB to prevent OOM kills.
+
+-------------------------------------------------------------------
 Mon Jun  9 12:59:38 UTC 2025 - Bernhard Wiedemann <bwiedemann@suse.com>
 
 - Replace usage of %jobs for reproducible builds (boo#1237231)
