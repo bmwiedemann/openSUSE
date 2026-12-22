@@ -396,4 +396,12 @@
     <comment>- Update to release 0.16.30</comment>
     <requestid>1407169</requestid>
   </revision>
+  <revision rev="50" vrev="1">
+    <srcmd5>10f6d2b34d8ff428da6c6c00f823209c</srcmd5>
+    <version>0.16.31</version>
+    <time>1797956346</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 0.16.31</comment>
+    <requestid>1408069</requestid>
+  </revision>
 </revisionlist>

@@ -16,9 +16,9 @@
 #
 
 
-%define lname	libtorrent58
+%define lname	libtorrent61
 Name:           libtorrent
-Version:        0.16.30
+Version:        0.16.31
 Release:        0
 Summary:        A BitTorrent library written in C++
 License:        SUSE-GPL-2.0+-with-openssl-exception
@@ -81,6 +81,7 @@ find "%buildroot" -type f -name "*.la" -delete
 %ldconfig_scriptlets -n %lname
 
 %files -n %lname
+%license COPYING
 %_libdir/libtorrent.so.*
 
 %files devel

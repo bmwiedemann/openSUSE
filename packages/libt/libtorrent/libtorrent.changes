@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec 22 11:12:51 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- include license in filelist
+
+-------------------------------------------------------------------
+Mon Dec 21 16:28:48 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 0.16.31
+  * Move download tick accounting into lifecycle callbacks.
+  * Move chunk hashing into HashTorrent and use thread callbacks
+    for deferrment.
+  * Move hash result handling out of DownloadCore.
+
+-------------------------------------------------------------------
 Sat Dec 19 00:44:12 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 0.16.30
