@@ -1858,4 +1858,12 @@ Dropped CVE-2019-11372_CVE-2019-11373.patch (merged upstream)
 </comment>
     <requestid>1382966</requestid>
   </revision>
+  <revision rev="48" vrev="1">
+    <srcmd5>b00db05b47d8b4c581c8618e7f8d4976</srcmd5>
+    <version>26.12</version>
+    <time>1797956287</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 26.12</comment>
+    <requestid>1407688</requestid>
+  </revision>
 </revisionlist>

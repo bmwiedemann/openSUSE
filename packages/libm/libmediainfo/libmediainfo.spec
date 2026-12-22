@@ -1,7 +1,7 @@
 #
 # spec file for package libmediainfo
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2016 Packman Team <packman@links2linux.de>
 #
 # All modifications and additions to the file contributed by third parties
@@ -19,7 +19,7 @@
 
 %define sover	0
 Name:           libmediainfo
-Version:        26.10
+Version:        26.12
 Release:        0
 Summary:        Library for supplying technical and tag information about a video or audio file
 License:        BSD-2-Clause
@@ -30,12 +30,13 @@ Source1:        baselibs.conf
 BuildRequires:  doxygen
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
+BuildRequires:  libbrotli-devel
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  pkgconfig(libmms)
-BuildRequires:  pkgconfig(libzen) >= 0.4.40
+BuildRequires:  pkgconfig(libzen) >= 0.4.42
 BuildRequires:  pkgconfig(zlib)
 
 %description
@@ -112,6 +113,7 @@ pushd Project/GNU/Library
     %configure \
     	--enable-shared \
     	--disable-static \
+    	--with-brotli \
     	--with-libcurl \
     	--with-libmms=%{_libdir}
     make %{?_smp_mflags}
