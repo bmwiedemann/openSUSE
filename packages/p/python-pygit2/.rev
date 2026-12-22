@@ -571,4 +571,12 @@ Update to pygit2 1.17.0 and make sure it builds with libgit2 1.9.
     <comment>1</comment>
     <requestid>1378557</requestid>
   </revision>
+  <revision rev="48" vrev="3">
+    <srcmd5>e62fc01b4b009e4d459e504f53891b59</srcmd5>
+    <version>1.19.3</version>
+    <time>1797956508</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1408039</requestid>
+  </revision>
 </revisionlist>

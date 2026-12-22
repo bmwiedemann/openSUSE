@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 21 10:03:45 UTC 2026 - Michal Suchanek <msuchanek@suse.de>
+
+- Add Repository.merge_bases (gh#libgit2/pygit2#1529).
+  * Add-Repository.merge_bases.patch
+
+-------------------------------------------------------------------
 Mon Sep 14 07:06:00 UTC 2026 - Michal Suchanek <msuchanek@suse.de>
 
 - Exclude another broken test (bsc#1278723)

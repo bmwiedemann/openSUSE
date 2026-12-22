@@ -1,0 +1,141 @@
+From 035c9ce5e58bde324997437a33fb1c22df717486 Mon Sep 17 00:00:00 2001
+From: JROtto5 <222316562+JROtto5@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 14:04:58 -0500
+Subject: [PATCH] Add Repository.merge_bases()
+
+Git-commit: 035c9ce5e58bde324997437a33fb1c22df717486
+
+Wrap git_merge_bases(), which returns every merge base of two commits
+(like `git merge-base --all`). merge_base() only returns one of them,
+so with a criss-cross history there was no way to get the others.
+
+Returns an empty list when the commits have no merge base.
+
+Fixes #1462
+
+Assisted-by: Claude Opus 5.5
+---
+ docs/merge.rst          |  1 +
+ pygit2/_pygit2.pyi      |  1 +
+ src/repository.c        | 57 +++++++++++++++++++++++++++++++++++++++++
+ test/test_repository.py | 20 +++++++++++++++
+ 4 files changed, 79 insertions(+)
+
+Index: pygit2-1.19.3/pygit2/_pygit2.pyi
+===================================================================
+--- pygit2-1.19.3.orig/pygit2/_pygit2.pyi
++++ pygit2-1.19.3/pygit2/_pygit2.pyi
+@@ -725,6 +725,7 @@ class Repository:
+         self, their_head: _OidArg, our_ref: str = 'HEAD'
+     ) -> tuple[MergeAnalysis, MergePreference]: ...
+     def merge_base(self, oid1: _OidArg, oid2: _OidArg) -> Oid: ...
++    def merge_bases(self, oid1: _OidArg, oid2: _OidArg) -> list[Oid]: ...
+     def merge_base_many(self, oids: list[_OidArg]) -> Oid: ...
+     def merge_base_octopus(self, oids: list[_OidArg]) -> Oid: ...
+     def notes(self) -> Iterator[Note]: ...
+Index: pygit2-1.19.3/src/repository.c
+===================================================================
+--- pygit2-1.19.3.orig/src/repository.c
++++ pygit2-1.19.3/src/repository.c
+@@ -585,6 +585,62 @@ Repository_merge_base(Repository *self,
+     return git_oid_to_python(&oid);
+ }
+ 
++PyDoc_STRVAR(Repository_merge_bases__doc__,
++  "merge_bases(oid1: Oid, oid2: Oid) -> list[Oid]\n"
++  "\n"
++  "Find all the merge bases between two commits, like `git merge-base --all`.\n"
++  "Returns an empty list if there is no merge base between the commits");
++
++PyObject *
++Repository_merge_bases(Repository *self, PyObject *args)
++{
++    PyObject *value1;
++    PyObject *value2;
++    PyObject *py_result;
++    PyObject *py_oid;
++    git_oidarray oids;
++    git_oid oid1;
++    git_oid oid2;
++    size_t i;
++    int err;
++
++    if (!PyArg_ParseTuple(args, "OO", &value1, &value2))
++        return NULL;
++
++    err = py_oid_to_git_oid_expand(self->repo, value1, &oid1);
++    if (err < 0)
++        return NULL;
++
++    err = py_oid_to_git_oid_expand(self->repo, value2, &oid2);
++    if (err < 0)
++        return NULL;
++
++    err = git_merge_bases(&oids, self->repo, &oid1, &oid2);
++
++    if (err == GIT_ENOTFOUND)
++        return PyList_New(0);
++
++    if (err < 0)
++        return Error_set(err);
++
++    py_result = PyList_New(oids.count);
++    if (py_result == NULL)
++        goto out;
++
++    for (i = 0; i < oids.count; i++) {
++        py_oid = git_oid_to_python(&oids.ids[i]);
++        if (py_oid == NULL) {
++            Py_CLEAR(py_result);
++            goto out;
++        }
++        PyList_SET_ITEM(py_result, i, py_oid);
++    }
++
++out:
++    git_oidarray_dispose(&oids);
++    return py_result;
++}
++
+ typedef int (*git_merge_base_xxx_t)(git_oid *out, git_repository *repo, size_t length, const git_oid input_array[]);
+ 
+ static PyObject *
+@@ -2436,6 +2492,7 @@ static PyMethodDef Repository_methods[]
+     METHOD(Repository, walk, METH_VARARGS),
+     METHOD(Repository, descendant_of, METH_VARARGS),
+     METHOD(Repository, merge_base, METH_VARARGS),
++    METHOD(Repository, merge_bases, METH_VARARGS),
+     METHOD(Repository, merge_base_many, METH_VARARGS),
+     METHOD(Repository, merge_base_octopus, METH_VARARGS),
+     METHOD(Repository, merge_analysis, METH_VARARGS),
+Index: pygit2-1.19.3/test/test_repository.py
+===================================================================
+--- pygit2-1.19.3.orig/test/test_repository.py
++++ pygit2-1.19.3/test/test_repository.py
+@@ -291,6 +291,26 @@ def test_merge_base(testrepo: Repository
+     assert testrepo.merge_base(indep, commit) is None
+ 
+ 
++def test_merge_bases(testrepo: Repository) -> None:
++    # Criss-cross history: both merges have base1 and base2 as merge bases
++    sig = pygit2.Signature('me', 'me@example.com')
++    head = testrepo.head.target
++    tree = testrepo[head].peel(pygit2.Tree).id
++    base1 = testrepo.create_commit(None, sig, sig, 'base1', tree, [head])
++    base2 = testrepo.create_commit(None, sig, sig, 'base2', tree, [head])
++    merge1 = testrepo.create_commit(None, sig, sig, 'merge1', tree, [base1, base2])
++    merge2 = testrepo.create_commit(None, sig, sig, 'merge2', tree, [base2, base1])
++
++    bases = testrepo.merge_bases(merge1, merge2)
++    assert sorted(bases) == sorted([base1, base2])
++    assert testrepo.merge_base(merge1, merge2) in bases
++
++    assert testrepo.merge_bases(base1, merge1) == [base1]
++
++    indep = testrepo.create_commit(None, sig, sig, 'a new root commit', tree, [])
++    assert testrepo.merge_bases(indep, head) == []
++
++
+ def test_descendent_of(testrepo: Repository) -> None:
+     assert not testrepo.descendant_of(
+         '5ebeeebb320790caf276b9fc8b24546d63316533',

@@ -26,6 +26,7 @@ License:        GPL-2.0-only
 URL:            https://github.com/libgit2/pygit2
 Source:         https://files.pythonhosted.org/packages/source/p/pygit2/pygit2-%{version}.tar.gz
 Patch1:         Fix-BlobIO-cleanup-deadlock.patch
+Patch2:         Add-Repository.merge_bases.patch
 BuildRequires:  %{python_module base >= 3.10}
 BuildRequires:  %{python_module cached-property}
 BuildRequires:  %{python_module cffi >= 1.17.0}
