@@ -1,4 +1,101 @@
 -------------------------------------------------------------------
+Tue Dec 22 11:19:18 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 0.25.0:
+  * Fix build with libcxx 20.1.8
+  * Bump `OpenSSL API` version
+  * Add support for PEM CA certificates
+  * Add VP8 packetizer and depacketizer
+  * Google Video Layers Allocation extension support
+  * Expose PacingHandler in the C API
+  * Improve PacingHandler
+  * Bump bytes from 1.5.0 to 1.11.1 in /examples/signaling-
+    server-rust
+  * Fix MbedTLS link order in FindMbedTLS.cmake
+  * Implement custom WebSocket HTTP request headers
+  * RFC 8851 attributes for simulcast in the SDP
+  * Fix compiling on gcc13 when -pedantic is used
+  * Expose H264, H265, AAC, and Opus RTP depacketizers in C API
+  * Update libsrtp to v2.8.0
+  * Parse simulcast layers (rids) including RFC 8851 attributes
+  * Expose onFrame callback in C API
+  * RFC 4588 RTX implementation
+  * Export sync timestamps in C API.
+  * Fix typo in error message for local description type
+  * Add TCP connection timeout for WebSocket
+  * Add release workflow
+  * Bump rand from 0.8.5 to 0.8.6 in /examples/signaling-server-
+    rust
+  * docs: update C API documentation to match headers
+  * Add abs-capture-time RTP header extension
+  * Refactor temporary variables in RtpPacketizer
+  * Add contribution guidelines
+  * Vp9 packetizer
+  * Add certificate PEM fields to PeerConnection C API
+  * Return whether preload performed initialization
+  * Fix conflict with external define None
+  * Implement RTCP App packet sending and receiving
+  * Implement RFC 5104 RTCP FIR support
+  * Export remaining C-API symbols for the Windows DLL
+  * Add missing C-API depacketizer/packetizer setters
+  * Fix single-packet frames being silently dropped in the VP8
+    depacketizer
+  * Add rtcGetPayloadTypesForCodec and fix wildcard rtcp-fb
+    parsing
+  * Expose parts of the C++ API that were not available to C:
+  * perf: reduce internal message handoff overhead
+  * Function ntp_time moved to utils
+  * Add AV1 RTP depacketizer
+  * pass -A to cmake, based on b2's address-model (64 or 32 bits)
+  * address some clang-tidy warnings
+  * Add support for mbedTLS 4.1, use PSA Crypto API
+  * Report errno and SSL_want for SSL_ERROR_SYSCALL
+  * Use tryPush for DTLS incoming queue in GnuTLS and MbedTLS
+    backends
+  * Provide policy_max to cmake_minimum_required to postpone
+    future breakage with newer versions of CMake.
+  * Define NOMINMAX for all Windows compilers
+  * Add prebuilds for Windows
+  * Introduce safe methods to access RTP extension header and
+    body
+- update to 0.24.9:
+  * Fix use-after-free when WebSocket sends while closing
+  * Serialize PeerConnection::initSctpTransport()
+  * Fix exception due to race in setRemoteDescription when the
+    peer connection closes
+  * Fix deadlock in TLS transport with Mbed TLS on read timeout
+  * Update libjuice to v1.7.6
+  * **Full Changelog**: https://github.com/paullouisageneau/libda
+    tachannel/compare/v0.24.8...v0.24.9
+- update to 0.24.8:
+  * Fix erroneous locale-based thousands separators in serialized
+    values
+  * Remove unecessary extended grammar for URL-matching regexes
+  * Fix infinite loop in PeerConnection::dispatchMedia on invalid
+    RTCP SDES
+  * Fix missing sequence header size check in
+    AV1RtpPacketizer::fragmentObu
+  * Fix missing header length check in RtcpReceivingSession
+  * Update usrsctp
+  * **Full Changelog**: https://github.com/paullouisageneau/libda
+    tachannel/compare/v0.24.6...v0.24.8
+- update to 0.24.7:
+  * Keep pacing queue valid after send failure by @peshkoff1 in
+    #1653
+  * Fix uninitialized mStopped flag in IceUdpMuxListener by
+    @K-Adam in #1662
+  * Fix IPv6 dependency in poll interrupter on Windows by @ungive
+    in #1656
+  * Fix IPv6 literals in WebSocket URLs by @ruurdadema in #1658
+  * Set DTLS MTU before registering incoming by @paullouisageneau
+    in #1663
+  * Fix fraction lost mask in RTCP report block by @l1tsolaiki in
+    #1659
+  * Update libjuice to v1.7.5
+  * **Full Changelog**: https://github.com/paullouisageneau/libda
+    tachannel/compare/v0.24.6...v0.24.7
+
+-------------------------------------------------------------------
 Sun Oct 25 11:02:15 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.24.6:

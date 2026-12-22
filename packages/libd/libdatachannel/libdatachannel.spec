@@ -17,23 +17,23 @@
 
 
 #%%define soversion() %%(echo "%%{1}" | awk -F. '{print $1"."$2}')
-%define son 24
+%define son 25
 %define soversion 0_%{son}
 %define libname %{name}%{soversion}
 Name:           libdatachannel
-Version:        0.24.6
+Version:        0.25.0
 Release:        0
 Summary:        WebRTC network library featuring Data Channels, Media Transport, and WebSockets
 License:        MPL-2.0
-URL:            https://libdatachannel.org/
 Group:          Development/Libraries/C and C++
+URL:            https://libdatachannel.org/
 Source0:        https://github.com/paullouisageneau/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildRequires:  cmake
-BuildRequires:  cmake(plog)
 BuildRequires:  gawk
 BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  pkgconfig
+BuildRequires:  cmake(plog)
 # Not yet needed and not packaged in openSUSE yet
 #BuildRequires:  cmake(LibJuice)
 BuildRequires:  pkgconfig(gio-unix-2.0)
