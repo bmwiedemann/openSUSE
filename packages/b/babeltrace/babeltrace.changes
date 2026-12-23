@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Nov 18 14:08:16 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 1.5.11:
+  * Fix use-after-free with popt 1.19 in parse_options.
+  * Python bindings: replace distutils with setuptools for
+    Python 3.12 compatibility.
+  * Python bindings: import collections.abc first for forward
+    compatibility with Python 3.9+.
+  * Basic fixes for autoconf 2.70 in configure.ac.
+  * Fix typo in babeltrace.1 man page.
+  * FreeBSD compatibility fixes.
+
+-------------------------------------------------------------------
 Wed Jan 29 15:35:29 UTC 2025 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Add explicit python3-setuptools BuildRequires: needed when

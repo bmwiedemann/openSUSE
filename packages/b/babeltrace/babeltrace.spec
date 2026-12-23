@@ -1,7 +1,7 @@
 #
 # spec file for package babeltrace
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -19,7 +19,7 @@
 %define soname  libbabeltrace
 %define sover   1
 Name:           babeltrace
-Version:        1.5.8
+Version:        1.5.11
 Release:        0
 Summary:        Common Trace Format Babel Tower
 License:        GPL-2.0-only AND MIT
@@ -27,6 +27,7 @@ URL:            https://diamon.org/babeltrace
 Source:         https://efficios.com/files/babeltrace/%{name}-%{version}.tar.bz2
 Source1:        https://efficios.com/files/babeltrace/%{name}-%{version}.tar.bz2.asc
 Source2:        %{name}.keyring
+# Source-Binary-Exception: *tests/debug-info-data/* -- test-data: DWARF and ELF fixtures used only by test suite for debug info analysis
 BuildRequires:  bison
 BuildRequires:  flex
 BuildRequires:  pkgconfig
@@ -89,7 +90,6 @@ find %{buildroot} -type f -name "*.la" -delete -print
 rm %{buildroot}%{_docdir}/%{name}/{LICENSE,mit-license.txt,gpl-2.0.txt}
 
 %post -p /sbin/ldconfig
-
 %postun -p /sbin/ldconfig
 
 %files
