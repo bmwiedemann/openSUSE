@@ -1,0 +1,54 @@
+#!/bin/sh
+set -u
+here=$(cd "$(dirname "$0")" && pwd)
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/simdutf-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+# The extensive UTF-16 tests read this data file from the current
+# directory; the fuzzers write their scratch logs there too.
+if [ -d "$here/data" ]; then
+	cp -a "$here/data/." "$work"/ 2>/dev/null || :
+fi
+
+export LC_ALL=C
+export LD_LIBRARY_PATH="@SIMDUTF_LIBDIR@${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+unset srcdir abs_srcdir abs_top_srcdir abs_top_builddir SOURCE_DIR PYTHONPATH
+
+logdir=$work/logs
+mkdir -p "$logdir"
+cd "$work" || exit 1
+
+pass=0
+fail=0
+skip=0
+
+while IFS= read -r t; do
+	[ -n "$t" ] || continue
+	exe=$here/bin/$t
+	if [ ! -x "$exe" ]; then
+		echo "skip $t (missing executable)"
+		skip=$((skip + 1))
+		continue
+	fi
+	log=$logdir/$t.log
+	timeout 900 "$exe" >"$log" 2>&1
+	rc=$?
+	case $rc in
+	0)
+		pass=$((pass + 1))
+		;;
+	77)
+		echo "skip $t (upstream skip)"
+		skip=$((skip + 1))
+		;;
+	*)
+		echo "FAIL $t (exit $rc)"
+		sed 's/^/    /' "$log"
+		fail=$((fail + 1))
+		;;
+	esac
+done < "$here/tests.list"
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

@@ -1,4 +1,59 @@
 -------------------------------------------------------------------
+Mon Dec 21 11:57:07 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 9.6.0:
+  * Arm64: validate UTF-16 without surrogate-dependent branches
+  * Arm64: check the last UTF-16 block with an overlapping load
+  * Document why the three-byte fast path is disabled (haswell, UTF-16 to
+    UTF-8)
+  * Disable the RVV kernel on big-endian RISC-V
+  * Base64: repeat the fast path in base64_to_binary_safe while room remains
+  * Rvv: validate_ascii checks for errors every 4 KiB
+  * Fix RVV automatic implementation selection
+  * Use segmented memory operations in RVV Base64 encoding
+  * Rvv: simplify UTF-16BE to UTF-8 length calculation
+  * Rvv: simplify UTF-16BE counting and UTF-32 length calculation
+  * Icelake: faster UTF-8 validation, adapted from ffutf
+  * Release.py: stop on every failure, clean up
+  * Fix C++ build when <uchar.h> is unavailable
+  * Implement early exit on failure for utf32 validation
+  * Arm64: to_well_formed_utf16 with plain loads and stores
+  * Arm64: screen 64-unit blocks for surrogates before the UTF-16 pair check
+  * Haswell: screen 64-unit blocks for surrogates before the UTF-16 pair check
+  * Arm64: use generic implementation of utf8_length_from_utf32
+  * UTF-8 validation: skip ASCII runs 128 bytes at a time
+  * Arm64: inline masked conversion helpers
+  * Arm64: use vertical accumulators in utf16_length_from_utf32
+  * Westmere, haswell: use vertical accumulators in utf16_length_from_utf32
+  * Arm64: use vertical accumulators in count_utf8
+  * Arm64: use vertical accumulators in utf8_length_from_latin1
+  * Arm64: use chunking and rescan in validate_utf32_with_errors
+  * Rvv: return end from find() when start >= end
+  * Westmere, haswell: bytemask loop in utf32_length_from_utf8
+  * Generic: screen four vectors per branch in utf32::validate_with_errors
+  * Westmere, haswell: vertical loop in utf8_length_from_latin1 from 256 bytes
+  * README: dark-theme versions of the benchmark charts
+  * Arm64: encode base64 lines without memmove
+  * Perf(scalar/utf16): SWAR fast path for validate_utf16 and
+    validate_utf16_as_ascii
+  * Write every byte of an sutf UTF-16 endian swap
+  * Base64: decode the valid prefix in the kernels instead of replaying it
+  * Replace runs of stray UTF-8 continuation bytes in linear time
+  * Base64: bound the '=' search of the safe scalar tail with garbage
+  * Generic: find without scalar prologue and epilogue
+  * Arm64: faster utf8_length_from_utf16 from 128 code units
+  * Arm64: fix UTF-16 byte selection on big-endian hosts
+- Update lib_ver to 40.0.0 and so_ver to 40: follow upstream
+  changes.
+
+-------------------------------------------------------------------
+Sat Dec 19 03:35:47 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the simdutf-tests subpackage with the upstream C and C++ API
+  test programs. Run /usr/libexec/simdutf-tests/run to test the
+  installed libsimdutf.
+
+-------------------------------------------------------------------
 Tue Dec  1 08:46:08 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 9.5.1:
