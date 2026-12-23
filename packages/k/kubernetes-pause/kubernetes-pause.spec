@@ -1,7 +1,7 @@
 #
 # spec file for package kubernetes-pause
 #
-# Copyright (c) 2020 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,14 +17,14 @@
 
 
 Name:           kubernetes-pause
-Version:        3.2
+Version:        3.10.2
 Release:        0
 Summary:        A binary reaping children
 License:        Apache-2.0
 Group:          System/GUI/KDE
 URL:            https://github.com/kubernetes/kubernetes/tree/master/build/pause
-Source1:        https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.18/build/pause/pause.c
-Source2:        https://raw.githubusercontent.com/kubernetes/kubernetes/release-1.18/LICENSE
+Source1:        https://raw.githubusercontent.com/kubernetes/kubernetes/v1.38.0/build/pause/linux/pause.c
+Source2:        https://raw.githubusercontent.com/kubernetes/kubernetes/v1.38.0/LICENSE
 Provides:       kubic-pause = %version-%release
 Obsoletes:      kubic-pause < %version-%release
 BuildRequires:  gcc

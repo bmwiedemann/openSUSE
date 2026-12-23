@@ -15,4 +15,18 @@
     <comment></comment>
     <requestid>788929</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>5c86d951139f17681aadcbf46ef1fb28</srcmd5>
+    <version>3.10.2</version>
+    <time>1798036471</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 3.10.2 from Kubernetes 1.38
+
+- Use raw.githubusercontent.com source URLs (pinned to v1.38.0) so download_files works
+
+---
+
+address - https://build.opensuse.org/request/show/1407718#status-history-44645016</comment>
+    <requestid>1407750</requestid>
+  </revision>
 </revisionlist>

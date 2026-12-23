@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Thu Dec 17 08:11:06 UTC 2026 - Priyanka Saggu <priyanka.saggu@suse.com>
+
+- Update to 3.10.2 from Kubernetes 1.38
+* ref: https://github.com/kubernetes/kubernetes/blob/v1.38.0/build/dependencies.yaml#L173-L225
+- Use raw.githubusercontent.com source URLs (pinned to v1.38.0) so download_files works
+
+-------------------------------------------------------------------
+Mon Aug  7 07:44:04 UTC 2023 - Priyanka Saggu <priyanka.saggu@suse.com>
+
+- Bump to v3.9 relative to Kubernetes 1.27.0
+  * v3.8 - Unsupported Windows Semi-Annual Channel container images removed (OS Versions removed: 20H2). (#112924, @marosset)
+  * v3.8 - Updating base image for Windows container images from nanoserver to mcr.microsoft.com/oss/kubernetes/windows-pause-image-base which gets built on a Windows machine. This addresses Cannot modify registry keys during Windows pause image build process #109161
+  * v3.7 - Unsupported Windows Semi-Annual Channel container images removed (OS Versions removed: 1903, 1909, 2004). (#107056, @jsturtevant)
+  * v3.6 - Support for Windows container images (OS Versions: 2022) was added. (#104438, @nick5616)
+  * v3.5 - Run the container image as non root user per default (#97963)
+  * v3.4.1 - Support for Windows container images (OS Versions: 20H2) was added.(#97322, @claudiubelu)
+  * v3.4 - Support for Windows container images (OS Versions: 1809, 1903, 1909, 2004) was added. (#91452, @claudiubelu)
+  * v3.3 - update debian-base version to v2.1.0 (#90665, [@justaugustus] 
+
+-------------------------------------------------------------------
 Fri Mar 27 09:17:13 UTC 2020 - Richard Brown <rbrown@suse.com>
 
 - Update to 3.2 from Kubernetes 1.18.0 
