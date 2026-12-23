@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 12 22:16:42 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the upower-tests subpackage with the upstream integration
+  testsuite. Run gnome-desktop-testing-runner -t 1800 upower to
+  test the installed daemon and CLI.
+
+-------------------------------------------------------------------
 Sun Oct 18 10:55:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.91.5:

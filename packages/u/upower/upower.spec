@@ -111,6 +111,30 @@ service on the system can access the org.freedesktop.UPower service
 via the system message bus. Some operations (such as suspending the
 system) are restricted using PolicyKit.
 
+%package tests
+Summary:        Upstream testsuite for UPower
+License:        GPL-2.0-or-later AND LGPL-2.1-or-later
+# The integration test launches the installed daemon and CLI
+Requires:       %{name} = %{version}-%{release}
+Requires:       gnome-desktop-testing
+Requires:       python3-dbus-python
+Requires:       python3-dbusmock
+Requires:       python3-gobject
+Requires:       python3-packaging
+Requires:       typelib-1_0-UpowerGlib-1_0 = %{version}
+Requires:       umockdev
+Requires:       (libumockdev-preload.so.0()(64bit) or libumockdev-preload.so.0)
+Requires:       typelib(UMockdev)
+BuildArch:      noarch
+
+%description tests
+The upstream integration testsuite for UPower. It exercises the
+installed upowerd daemon and the upower command line tool through a
+private D-Bus instance and a simulated sysfs, using umockdev.
+
+Run the tests with:
+  gnome-desktop-testing-runner -t 1800 upower
+
 %lang_package
 
 %prep
@@ -126,6 +150,18 @@ system) are restricted using PolicyKit.
 %install
 %meson_install
 %find_lang %{name}
+
+# Install the upstream integration test for the tests subpackage
+testlibexec=%{buildroot}%{_libexecdir}/upower
+install -d "$testlibexec/tests"
+install -m 0755 src/linux/integration-test.py "$testlibexec/"
+install -m 0755 src/linux/output_checker.py "$testlibexec/"
+grep -q '^#! *%{_bindir}/env python3' "$testlibexec/output_checker.py" || { echo 'output_checker.py lost its env shebang' >&2; exit 1; }
+sed -i '1s|^#! *%{_bindir}/env python3.*|#!%{_bindir}/python3|' "$testlibexec/output_checker.py"
+install -m 0644 src/linux/tests/*.device "$testlibexec/tests/"
+install -d %{buildroot}%{_datadir}/installed-tests/upower
+grep -q '@libexecdir@' src/upower-integration.test.in || { echo 'upower-integration.test.in lost the @libexecdir@ placeholder' >&2; exit 1; }
+sed 's|@libexecdir@|%{_libexecdir}|g' src/upower-integration.test.in > %{buildroot}%{_datadir}/installed-tests/upower/upower-integration.test
 
 %check
 %meson_test
@@ -177,6 +213,15 @@ system) are restricted using PolicyKit.
 # ReadWritePaths=/var/lib/upower
 # StateDirectory=upower
 %ghost %dir %attr(0755, root, root) %{_localstatedir}/lib/upower
+
+%files tests
+%license COPYING
+%{_libexecdir}/upower/integration-test.py
+%{_libexecdir}/upower/output_checker.py
+%{_libexecdir}/upower/tests/
+%dir %{_datadir}/installed-tests
+%dir %{_datadir}/installed-tests/upower
+%{_datadir}/installed-tests/upower/upower-integration.test
 
 %files -n libupower-glib3
 %{_libdir}/libupower-glib.so.*
