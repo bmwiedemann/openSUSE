@@ -1,4 +1,50 @@
 -------------------------------------------------------------------
+Tue Dec 22 19:08:13 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1+git20261222.ba7c1eb:
+  * Accept a failed package script in the swtpm VM
+  * Start the boot services after systemd-bless-boot
+  * Write the boot files of a transaction before it is closed
+  * Run tests/swtpm in a VM in the CI
+  * Skip the TPM2 recovery cases without /run/systemd/ask-password
+  * Take the db entry of the new board in the escrow prediction
+  * Bind the escrow answer to the EK of the TPM2
+  * Test the TPM2 recovery with swtpm
+  * Say that a lost key signs nothing during update-mok
+  * Replace a PCR 11 key that does not open in update-mok
+  * Remove the /run copy of a policy of another TPM2
+  * Show and document the TPM2 recovery
+  * Escrow the PCR 11 key of local UKIs
+  * Finish the TPM2 recovery at boot
+  * Add the initrd unit of the TPM2 recovery
+  * Add tpm2-recovery-restore
+  * Add tpm2-recovery-request
+  * Escrow the PCR 7 record of the TPM2 recovery
+  * Document the TPM2 recovery slot
+  * Add the TPM2 recovery slot
+  * Accept RSA 3072 and ECC P-384 escrow keys
+  * Document the enrollment after a new TPM2
+  * Enroll a replaced TPM2 again
+  * Point to mkinitrd to write the entries again
+  * Hash an ESP file again when it is recorded
+  * Add the systemd version to the pcrlock cache key
+  * Test that the initial entries put the default entry first
+  * Remove repeated PCRs from a PCR list
+  * Accept auto-* and type #2 entries in set-default
+  * Leave PCRs out in status by the rules of the prediction
+  * Enroll the TPM2 with FIDO2 again in the jeos UKI module
+  * Keep the default entry when the next boot changes kind
+  * Reuse helpers and results that the code already has
+  * Test that add-kernel keeps an entry unless --force is given
+  * Clean up the ESP after the rollback of a failed enrollment
+  * Restore an empty pcrlock policy from its other copy
+  * Find the PIN column of the FIDO2 keys from the table header
+  * Keep the old recovery keys until the new one is escrowed
+  * Move the default entry to the btrfs default snapshot in remove-all-kernels
+  * Rename an array in the remove_kernel test
+  * Keep the default entry on the same snapshot in remove-kernel
+
+-------------------------------------------------------------------
 Fri Dec 18 13:55:24 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
 
 - Update to version 1+git20261218.7e4c718:

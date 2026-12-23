@@ -1086,4 +1086,41 @@
   * Add the steps to move to the UKIs and back (forwarded request 1407063 from aplanas)</comment>
     <requestid>1407064</requestid>
   </revision>
+  <revision rev="121" vrev="1">
+    <srcmd5>dd03c7a3e2ada183e76eb29248d12407</srcmd5>
+    <version>1+git20261222.ba7c1eb</version>
+    <time>1798036434</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1+git20261222.ba7c1eb:
+  * Accept a failed package script in the swtpm VM
+  * Start the boot services after systemd-bless-boot
+  * Write the boot files of a transaction before it is closed
+  * Run tests/swtpm in a VM in the CI
+  * Skip the TPM2 recovery cases without /run/systemd/ask-password
+  * Take the db entry of the new board in the escrow prediction
+  * Bind the escrow answer to the EK of the TPM2
+  * Test the TPM2 recovery with swtpm
+  * Say that a lost key signs nothing during update-mok
+  * Replace a PCR 11 key that does not open in update-mok
+  * Remove the /run copy of a policy of another TPM2
+  * Show and document the TPM2 recovery
+  * Escrow the PCR 11 key of local UKIs
+  * Finish the TPM2 recovery at boot
+  * Add the initrd unit of the TPM2 recovery
+  * Add tpm2-recovery-restore
+  * Add tpm2-recovery-request
+  * Escrow the PCR 7 record of the TPM2 recovery
+  * Document the TPM2 recovery slot
+  * Add the TPM2 recovery slot
+  * Accept RSA 3072 and ECC P-384 escrow keys
+  * Document the enrollment after a new TPM2
+  * Enroll a replaced TPM2 again
+  * Point to mkinitrd to write the entries again
+  * Hash an ESP file again when it is recorded
+  * Add the systemd version to the pcrlock cache key
+  * Test that the initial entries put the default entry first
+  * Remove repeated PCRs from a PCR list
+  * Accept auto-* and type #2 entries in set-default (forwarded request 1408096 from aplanas)</comment>
+    <requestid>1408097</requestid>
+  </revision>
 </revisionlist>
