@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Tue Dec 22 23:44:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.5.21:
+  * New node docs: Kling 4.5 (Text to Video, Image to Video,
+    Draft to Final), PixVerse V7, ByteDance Seed3D 3.0,
+    Hi3D model/relief/split/texture nodes, Seamless Tiling
+    (+VAE) and Image Offset nodes
+  * New node docs: Recast Pro, VEED Fabric 2.0, Viggle
+    Remake, LTX Layout to Render and Quiver Icon Set nodes
+  * Update Create Camera Orbit, Meshy Smart Topology,
+    OpenAI ChatGPT, Gemini Nano Banana 3 and Generate Text
+    pages for new source options/inputs; add gemini-decision-2
+    to the Gemini Decision pages
+  * Correct node limits and the save-widget note; sync
+    Tripo, Tencent and Seedance pages
+  * Many more fixes and improvements; see upstream release notes
+    for the full list
+
+-------------------------------------------------------------------
 Tue Dec 15 00:29:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.5.20:

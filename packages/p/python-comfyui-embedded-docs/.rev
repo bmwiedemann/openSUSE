@@ -132,4 +132,12 @@ counts exactly 1018 node directories, and no file ships executable.</comment>
     <comment>Update python-comfyui-embedded-docs to 0.5.20: new Ideogram 4.6, FLUX 3.1 video, Seed TTS 3.0 docs; Meshy API v2 alignment.</comment>
     <requestid>1406068</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>51f682f5dc8ef9e5f05c47184d00d8d7</srcmd5>
+    <version>0.5.21</version>
+    <time>1798036534</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-embedded-docs to 0.5.21: new node docs (Kling 4.5, PixVerse V7, ByteDance Seed3D, Hi3D, Seamless Tiling).</comment>
+    <requestid>1408134</requestid>
+  </revision>
 </revisionlist>
