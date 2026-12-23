@@ -121,4 +121,12 @@
   * Set requires-python = &quot;&gt;=3.9&quot; explicitly in pyproject.toml</comment>
     <requestid>1378494</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>aa1af08d707183d53a23012ea7026292</srcmd5>
+    <version>0.6.12</version>
+    <time>1798036569</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1408193</requestid>
+  </revision>
 </revisionlist>
