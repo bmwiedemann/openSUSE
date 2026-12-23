@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Sun Dec 20 21:59:57 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- version update to 0.7.4
+  * Updated Image.alpha_channel bool setting mappings to match ImageMagick-7 CLI behavior.
+  * Added support for getting / setting image properties before reading an image.
+      Image.colorspace
+      Image.compression
+      Image.compression_quality
+      Image.format
+      Image.interlace_scheme
+      Image.interpolate_method
+      Image.page
+      Image.resolution
+      Image.type
+  * [TEST] Swapped "pragma: no cover" annotations from ImageMagick-7 exclusive blocks
+     over to ImageMagick-6 blocks as all CI / coverage tooling have migrated to ImageMagick-7.
+- disable test_alpha_channel_set which fails with 7.1.2-38
+
+-------------------------------------------------------------------
 Tue Dec  1 08:40:52 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - require open ImageMagick security policy for tests

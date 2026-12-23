@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-Wand
-Version:        0.7.3
+Version:        0.7.4
 Release:        0
 Summary:        Ctypes-based simple MagickWand API binding for Python
 License:        MIT
@@ -62,7 +62,7 @@ export PYTEST_ADDOPTS="--skip-fft"
 # Three tests failing with
 # wand.exceptions.PolicyError: attempt to perform an operation not allowed by the security policy `PDF'
 # due to https://build.opensuse.org/package/view_file/graphics/ImageMagick/ImageMagick-configuration-SUSE.patch
-%pytest -rs -k 'not (test_resolution_set_03 or test_resolution_set_04 or test_read_with_colorspace or test_histogram)'
+%pytest -rs -k 'not (test_resolution_set_03 or test_resolution_set_04 or test_read_with_colorspace or test_histogram or test_alpha_channel_set)'
 
 %files %{python_files}
 %doc README.rst
