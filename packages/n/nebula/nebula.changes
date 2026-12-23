@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec 21 03:55:49 UTC 2026 - Timur M <tim11mik@gmail.com>
+
+- Allow AF_UNIX in both systemd service units to fix readiness notification and local control socket support.
+
+-------------------------------------------------------------------
 Fri Nov 13 10:14:09 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
 
 - Update to version 1.12.0
