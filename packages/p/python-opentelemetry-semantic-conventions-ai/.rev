@@ -122,4 +122,12 @@ range, which fixes 7 issues in other instrumentors. No CVE.</comment>
     <comment>Update python-opentelemetry-semantic-conventions-ai monorepo to 0.64.1: macro-only bump, shipped subdir byte-identical.</comment>
     <requestid>1406604</requestid>
   </revision>
+  <revision rev="9" vrev="8">
+    <srcmd5>7d82fe8c093903dca5a9dfebc806b20c</srcmd5>
+    <version>0.5.2</version>
+    <time>1798036558</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-opentelemetry-semantic-conventions-ai monorepo to 0.64.2: macro-only bump, shipped subdir byte-identical.</comment>
+    <requestid>1408170</requestid>
+  </revision>
 </revisionlist>

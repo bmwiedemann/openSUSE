@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec 23 08:21:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Bump monorepo_ver to 0.64.2; this package's own version stays
+  0.5.2, because the in-tree pyproject.toml declares 0.5.2 at
+  both monorepo tags
+  * The packages/opentelemetry-semantic-conventions-ai subdirectory
+    is byte-identical to 0.64.1, so this refresh carries no code
+    change
+  * Of the 23 commits, one is the version bump and three are
+    dependency or test-only chores; the rest fix other
+    instrumentors (anthropic, openai, bedrock, sagemaker,
+    litellm, voyageai, lancedb, milvus, cohere and
+    google-generativeai) and shared instrumentation code, none
+    of which this package builds or ships
+  * No security fix in this range
+  * Requires are unchanged at opentelemetry-sdk >= 1.42.0 and
+    opentelemetry-semantic-conventions >= 0.63b1, re-verified
+    against the 0.64.2 tarball
+
+-------------------------------------------------------------------
 Wed Dec 16 19:36:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Bump monorepo_ver to 0.64.1; this package's own version stays
