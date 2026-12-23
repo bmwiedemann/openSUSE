@@ -1,34 +1,36 @@
-Index: ImageMagick-7.1.2-35/config/policy-SUSE.xml
+Index: ImageMagick-7.1.2-38/config/policy-SUSE.xml
 ===================================================================
---- ImageMagick-7.1.2-35.orig/config/policy-SUSE.xml
-+++ ImageMagick-7.1.2-35/config/policy-SUSE.xml
-@@ -105,6 +105,8 @@
+--- ImageMagick-7.1.2-38.orig/config/policy-SUSE.xml
++++ ImageMagick-7.1.2-38/config/policy-SUSE.xml
+@@ -105,6 +105,9 @@
  
    <!-- Prevent access to sensitive system directories. -->
    <policy domain="path" rights="none" pattern="/etc/*"/>
 +  <!-- but allow to read own data. -->
 +  <policy domain="path" rights="read" pattern="/etc/IM*"/>
- 
-   <!-- Prevent directory traversal via relative paths. -->
-   <policy domain="path" rights="none" pattern="*../*"/>
-Index: ImageMagick-7.1.2-35/config/policy-limited.xml
++
+   <!-- Prevent access to Linux virtual filesystems. -->
+   <policy domain="path" rights="none" pattern="/proc/*"/>
+   <policy domain="path" rights="none" pattern="/sys/*"/>
+Index: ImageMagick-7.1.2-38/config/policy-limited.xml
 ===================================================================
---- ImageMagick-7.1.2-35.orig/config/policy-limited.xml
-+++ ImageMagick-7.1.2-35/config/policy-limited.xml
-@@ -108,6 +108,8 @@
+--- ImageMagick-7.1.2-38.orig/config/policy-limited.xml
++++ ImageMagick-7.1.2-38/config/policy-limited.xml
+@@ -107,6 +107,9 @@
  
    <!-- Prevent access to sensitive system configuration files. -->
    <policy domain="path" rights="none" pattern="/etc/*"/>
 +  <!-- but allow to read own data. -->
 +  <policy domain="path" rights="read" pattern="/etc/IM*"/>
- 
-   <!-- Prevent indirect file reads using @filename syntax. -->
-   <policy domain="path" rights="none" pattern="@*"/>
-Index: ImageMagick-7.1.2-35/config/policy-open.xml
++
+   <!-- Prevent access to Linux virtual filesystems. -->
+   <policy domain="path" rights="none" pattern="/proc/*"/>
+   <policy domain="path" rights="none" pattern="/sys/*"/>
+Index: ImageMagick-7.1.2-38/config/policy-open.xml
 ===================================================================
---- ImageMagick-7.1.2-35.orig/config/policy-open.xml
-+++ ImageMagick-7.1.2-35/config/policy-open.xml
-@@ -167,6 +167,8 @@
+--- ImageMagick-7.1.2-38.orig/config/policy-open.xml
++++ ImageMagick-7.1.2-38/config/policy-open.xml
+@@ -161,6 +161,8 @@
  
    <!-- Prevent access to sensitive system locations. -->
    <!-- <policy domain="path" rights="none" pattern="/etc/*"/> -->
@@ -37,23 +39,24 @@ Index: ImageMagick-7.1.2-35/config/policy-open.xml
  
    <!-- Disable indirect file reads (@filename). -->
    <!-- <policy domain="path" rights="none" pattern="@*"/> -->
-Index: ImageMagick-7.1.2-35/config/policy-secure.xml
+Index: ImageMagick-7.1.2-38/config/policy-secure.xml
 ===================================================================
---- ImageMagick-7.1.2-35.orig/config/policy-secure.xml
-+++ ImageMagick-7.1.2-35/config/policy-secure.xml
-@@ -105,6 +105,8 @@
+--- ImageMagick-7.1.2-38.orig/config/policy-secure.xml
++++ ImageMagick-7.1.2-38/config/policy-secure.xml
+@@ -105,6 +105,9 @@
  
    <!-- Prevent access to sensitive system directories. -->
    <policy domain="path" rights="none" pattern="/etc/*"/>
 +  <!-- but allow to read own data. -->
 +  <policy domain="path" rights="read" pattern="/etc/IM*"/>
- 
-   <!-- Prevent directory traversal via relative paths. -->
-   <policy domain="path" rights="none" pattern="*../*"/>
-Index: ImageMagick-7.1.2-35/config/policy-websafe.xml
++
+   <!-- Prevent access to Linux virtual filesystems. -->
+   <policy domain="path" rights="none" pattern="/proc/*"/>
+   <policy domain="path" rights="none" pattern="/sys/*"/>
+Index: ImageMagick-7.1.2-38/config/policy-websafe.xml
 ===================================================================
---- ImageMagick-7.1.2-35.orig/config/policy-websafe.xml
-+++ ImageMagick-7.1.2-35/config/policy-websafe.xml
+--- ImageMagick-7.1.2-38.orig/config/policy-websafe.xml
++++ ImageMagick-7.1.2-38/config/policy-websafe.xml
 @@ -103,6 +103,8 @@
  
    <!-- Prevent access to operating system configuration files. -->

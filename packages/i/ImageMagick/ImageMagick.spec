@@ -21,7 +21,7 @@
 %define debug_build    0
 %define asan_build     0
 %define mfr_version    7.1.2
-%define mfr_revision   36
+%define mfr_revision   38
 %define quantum_depth  16
 %define source_version %{mfr_version}-%{mfr_revision}
 %define clibver        10
@@ -59,6 +59,8 @@ Patch1:         ImageMagick-configuration-SUSE.patch
 # library installation
 Patch2:         ImageMagick-library-installable-in-parallel.patch
 Patch3:         ImageMagick-s390x-disable-tests.patch
+# https://github.com/ImageMagick/ImageMagick/commit/d1150d4cc38190ff70463ae1b176d68d6f7a03c4
+Patch4:         ImageMagick-fix-tests.patch
 
 BuildRequires:  chrpath
 BuildRequires:  dejavu-fonts
@@ -395,7 +397,7 @@ sed -i 's:%{buildroot}::' %{buildroot}/%{_libdir}/ImageMagick-%{mfr_version}/con
 %postun -n libMagick++%{libspec}%{cxxlibver} -p /sbin/ldconfig
 
 %files
-%license LICENSE
+%license LICENSE.md
 %{_bindir}/[^MW]*
 %{_mandir}/man1/*
 %exclude %{_mandir}/man1/*-config.1%{ext_man}
@@ -404,7 +406,7 @@ sed -i 's:%{buildroot}::' %{buildroot}/%{_libdir}/ImageMagick-%{mfr_version}/con
 %exclude %{_sysconfdir}/%{config_dir}/policy.xml
 
 %files -n libMagickCore%{libspec}%{clibver}
-%license LICENSE
+%license LICENSE.md
 %{_libdir}/libMagickCore*.so.%{clibver}*
 %dir %{_libdir}/ImageMagick*
 %if !%{debug_build}

@@ -1,8 +1,8 @@
-Index: ImageMagick-7.1.2-36/configure
+Index: ImageMagick-7.1.2-38/configure
 ===================================================================
---- ImageMagick-7.1.2-36.orig/configure
-+++ ImageMagick-7.1.2-36/configure
-@@ -37236,7 +37236,9 @@ fi
+--- ImageMagick-7.1.2-38.orig/configure
++++ ImageMagick-7.1.2-38/configure
+@@ -37259,7 +37259,9 @@ fi
  
  
  # Subdirectory to place architecture-dependent configuration files

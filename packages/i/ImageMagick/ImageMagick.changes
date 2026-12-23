@@ -1,4 +1,88 @@
 -------------------------------------------------------------------
+Sun Dec 20 21:39:10 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- version update to 7.1.2.38
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-974f-3pp8-c4vr
+  * find the correction location for subimage-search for two images of the same dimensions
+  * an off-by-one wrote one slot past a buffer under certain circumstances
+  * check for empty splay-tree + return the value for GetNextValueInLinkedList without a reset
+  * FormatLocaleStringList() NUL-terminates the buffer whenever the formatted output fills or overflows
+  * AcquireRandomInfoTLS() range-checks the 64-bit ThreadResource limit before narrowing it to size_t
+  * MagickSetImagePixelColor() now calls SyncCacheViewAuthenticPixels() and returns its status
+  * Cosmetic.
+  * Revert patch to fix AIX build (#9182)
+  * revert base64 ABI change
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-fx3c-vcf5-3fxf
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-94qf-gw9c-hgpg
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-2cx6-mprq-r5j6
+  * https://github.com/ImageMagick/ImageMagick/issues/9133
+  * fftw_cleanup() could run while another thread was still using a plan
+  * Channels left out by -channel, and the mask channels, were skipped before opying them
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-7895-9fv7-766p
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-7r3f-5pgr-4jvh
+  * support the guided image filter
+  * eliminate compiler warning
+  * support guided image filter
+  * improve documentation
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-97qw-mhgq-mqm5
+  * https://github.com/ImageMagick/ImageMagick/issues/9183
+  * compare expected size vs. file size to prevent huge resource consumption
+  * https://github.com/ImageMagick/ImageMagick/issues/9184
+  * -red-primary was missing a break + -respect-parentheses resets the drawing settings
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-fcp7-h6cg-gm9g
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-x4xh-p2vh-mrg3
+  * Only sign the MSIX files when publishing a release.
+  * Switch to 7z on Windows.
+  * reader and writer now check that the per-row byte count can’t overflow
+  * latest documentation update
+  * Corrected tests for Q32 and Q64.
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-rrg6-6h8x-q83f
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-rrg6-6h8x-q83f
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-2gxp-3jh9-jx92
+  * more robust EOF check
+  * convert huge, NaN or near-zero double values into safe integers, reciprocals, etc.
+  * fix possible memory leak edge cases
+  * fix edge cases for possible memory leak
+  * fixed edge case memory/file leaks
+  * a user policy cannot loosen the system policy + check policy for delegates
+  * check policy for backup files and fd:N
+  * don’t skip the delegate policy check
+  * Correct the value in our policy (GHSA-9m33-v4q4-4q69)
+  * Updated the dependencies.
+  * add PCL to the coder list
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-f3cg-97v8-wfg8
+  * https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-46x2-79cw-652w
+  * Disable signing because of billing issues in Azure.
+- modified patches
+  * ImageMagick-configuration-SUSE.patch (refreshed)
+  * ImageMagick-library-installable-in-parallel.patch (refreshed)
+  * ImageMagick_policy_etc.patch (refreshed)
+- fixes CVE-2026-151153 [bsc#1295993]
+        CVE-2026-151767 [bsc#1295994]
+- add ImageMagick-fix-tests.patch to fix tests
+
+-------------------------------------------------------------------
+Mon Dec  7 18:31:37 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- version update to 7.1.2.37
+  * add openSUSE instructions for the JPEG delegate example #9172
+  * Bump the codeql-action group across 1 directory with 3 updates #9170
+  * Avoid signed overflow for extreme composite, extent and chop offsets #9165
+  * Include unnamed policies in GetPolicyInfoList wildcard queries #9164
+  * Bump the codeql-action group across 1 directory with 3 updates #9161
+  * Bump msys2/setup-msys2 from 2.33.0 to 2.34.0 #9162
+  * Drop process-wide SIGBUS handler from matrix cache #9159
+  * Bump actions/create-github-app-token from 3.3.0 to 3.4.0 #9155
+  * Bump ossf/scorecard-action from 2.5.0 to 2.6.0 #9158
+  * Install-unix.txt: Fix various typos #9136
+  * Bump ubuntu from 6a06111 to d66b366 in /.devcontainer #9140
+  * Parse font family lists with family names that contain spaces #9129
+  * Fix the dead “Usage” links in README.md #9123
+  * build(deps): bump ubuntu from c098726 to 6a06111 in /.devcontainer #9100
+- modified patches
+  * ImageMagick-configuration-SUSE.patch (refreshed)
+
+-------------------------------------------------------------------
 Mon Nov 23 07:29:10 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - version update to 7.1.2.36
