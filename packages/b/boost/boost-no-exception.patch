@@ -1,8 +1,8 @@
 On Linux the boost exception library is a stub and no package is
 generated for it. See comments in spec file.
 
---- libs/accumulators/build.jam
-+++ libs/accumulators/build.jam
+--- a/libs/accumulators/build.jam
++++ b/libs/accumulators/build.jam
 @@ -21,7 +21,6 @@
      /boost/preprocessor//boost_preprocessor
      /boost/range//boost_range
@@ -11,8 +11,8 @@ generated for it. See comments in spec file.
      /boost/tuple//boost_tuple
      /boost/type_traits//boost_type_traits
      /boost/typeof//boost_typeof ;
---- libs/algorithm/build.jam
-+++ libs/algorithm/build.jam
+--- a/libs/algorithm/build.jam
++++ b/libs/algorithm/build.jam
 @@ -12,13 +12,11 @@
      /boost/concept_check//boost_concept_check
      /boost/config//boost_config
@@ -27,8 +27,8 @@ generated for it. See comments in spec file.
      /boost/tuple//boost_tuple
      /boost/type_traits//boost_type_traits
      /boost/unordered//boost_unordered ;
---- libs/any/build.jam
-+++ libs/any/build.jam
+--- a/libs/any/build.jam
++++ b/libs/any/build.jam
 @@ -8,7 +8,6 @@
  constant boost_dependencies :
      /boost/assert//boost_assert
@@ -37,8 +37,8 @@ generated for it. See comments in spec file.
      /boost/type_index//boost_type_index ;
  
  project /boost/any
---- libs/array/build.jam
-+++ libs/array/build.jam
+--- a/libs/array/build.jam
++++ b/libs/array/build.jam
 @@ -8,7 +8,6 @@
  constant boost_dependencies :
      /boost/assert//boost_assert
@@ -47,8 +47,8 @@ generated for it. See comments in spec file.
      ;
  
  project /boost/array ;
---- libs/assign/build.jam
-+++ libs/assign/build.jam
+--- a/libs/assign/build.jam
++++ b/libs/assign/build.jam
 @@ -13,7 +13,6 @@
      /boost/preprocessor//boost_preprocessor
      /boost/ptr_container//boost_ptr_container
@@ -57,8 +57,8 @@ generated for it. See comments in spec file.
      /boost/tuple//boost_tuple
      /boost/type_traits//boost_type_traits ;
  
---- libs/beast/build.jam
-+++ libs/beast/build.jam
+--- a/libs/beast/build.jam
++++ b/libs/beast/build.jam
 @@ -23,7 +23,6 @@
      /boost/smart_ptr//boost_smart_ptr
      /boost/static_string//boost_static_string
@@ -67,8 +67,8 @@ generated for it. See comments in spec file.
      /boost/type_index//boost_type_index
      /boost/type_traits//boost_type_traits
      /boost/winapi//boost_winapi ;
---- libs/bimap/build.jam
-+++ libs/bimap/build.jam
+--- a/libs/bimap/build.jam
++++ b/libs/bimap/build.jam
 @@ -15,7 +15,6 @@
      /boost/mpl//boost_mpl
      /boost/multi_index//boost_multi_index
@@ -77,8 +77,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      /boost/utility//boost_utility ;
  
---- libs/bloom/build.jam
-+++ libs/bloom/build.jam
+--- a/libs/bloom/build.jam
++++ b/libs/bloom/build.jam
 @@ -10,7 +10,6 @@
      /boost/config//boost_config
      /boost/container_hash//boost_container_hash
@@ -87,8 +87,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      ;
  
---- libs/chrono/build.jam
-+++ libs/chrono/build.jam
+--- a/libs/chrono/build.jam
++++ b/libs/chrono/build.jam
 @@ -15,7 +15,6 @@
      /boost/predef//boost_predef
      /boost/ratio//boost_ratio
@@ -97,8 +97,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      /boost/typeof//boost_typeof
      /boost/utility//boost_utility
---- libs/circular_buffer/build.jam
-+++ libs/circular_buffer/build.jam
+--- a/libs/circular_buffer/build.jam
++++ b/libs/circular_buffer/build.jam
 @@ -11,7 +11,6 @@
      /boost/config//boost_config
      /boost/core//boost_core
@@ -107,8 +107,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits ;
  
  project /boost/circular_buffer
---- libs/cobalt/build.jam
-+++ libs/cobalt/build.jam
+--- a/libs/cobalt/build.jam
++++ b/libs/cobalt/build.jam
 @@ -23,7 +23,6 @@
      /boost/smart_ptr//boost_smart_ptr
      /boost/static_string//boost_static_string
@@ -117,8 +117,8 @@ generated for it. See comments in spec file.
      /boost/variant2//boost_variant2 ;
  
  project /boost/cobalt
---- libs/compat/build.jam
-+++ libs/compat/build.jam
+--- a/libs/compat/build.jam
++++ b/libs/compat/build.jam
 @@ -8,7 +8,6 @@
  constant boost_dependencies :
      /boost/assert//boost_assert
@@ -127,8 +127,8 @@ generated for it. See comments in spec file.
      ;
  
  project /boost/compat ;
---- libs/compute/build.jam
-+++ libs/compute/build.jam
+--- a/libs/compute/build.jam
++++ b/libs/compute/build.jam
 @@ -27,7 +27,6 @@
      /boost/range//boost_range
      /boost/smart_ptr//boost_smart_ptr
@@ -137,8 +137,8 @@ generated for it. See comments in spec file.
      /boost/tuple//boost_tuple
      /boost/type_traits//boost_type_traits
      /boost/typeof//boost_typeof
---- libs/contract/build.jam
-+++ libs/contract/build.jam
+--- a/libs/contract/build.jam
++++ b/libs/contract/build.jam
 @@ -10,7 +10,6 @@
      /boost/assert//boost_assert
      /boost/config//boost_config
@@ -147,8 +147,8 @@ generated for it. See comments in spec file.
      /boost/function//boost_function
      /boost/function_types//boost_function_types
      /boost/mpl//boost_mpl
---- libs/core/build.jam
-+++ libs/core/build.jam
+--- a/libs/core/build.jam
++++ b/libs/core/build.jam
 @@ -8,7 +8,6 @@
  constant boost_dependencies :
      /boost/assert//boost_assert
@@ -157,8 +157,8 @@ generated for it. See comments in spec file.
      ;
  
  project /boost/core ;
---- libs/coroutine/build.jam
-+++ libs/coroutine/build.jam
+--- a/libs/coroutine/build.jam
++++ b/libs/coroutine/build.jam
 @@ -10,10 +10,8 @@
      /boost/config//boost_config
      /boost/context//boost_context
@@ -170,8 +170,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      /boost/utility//boost_utility ;
  
---- libs/date_time/build.jam
-+++ libs/date_time/build.jam
+--- a/libs/date_time/build.jam
++++ b/libs/date_time/build.jam
 @@ -15,7 +15,6 @@
      /boost/numeric_conversion//boost_numeric_conversion
      /boost/range//boost_range
@@ -180,8 +180,8 @@ generated for it. See comments in spec file.
      /boost/tokenizer//boost_tokenizer
      /boost/type_traits//boost_type_traits
      /boost/utility//boost_utility
---- libs/dll/build.jam
-+++ libs/dll/build.jam
+--- a/libs/dll/build.jam
++++ b/libs/dll/build.jam
 @@ -12,7 +12,6 @@
      /boost/filesystem//boost_filesystem
      /boost/predef//boost_predef
@@ -190,8 +190,8 @@ generated for it. See comments in spec file.
      /boost/type_index//boost_type_index
      /boost/winapi//boost_winapi ;
  
---- libs/exception/build.jam
-+++ libs/exception/build.jam
+--- a/libs/exception/build.jam
++++ b/libs/exception/build.jam
 @@ -10,7 +10,6 @@
      /boost/config//boost_config
      /boost/core//boost_core
@@ -200,8 +200,8 @@ generated for it. See comments in spec file.
      /boost/tuple//boost_tuple
      /boost/type_traits//boost_type_traits ;
  
---- libs/flyweight/build.jam
-+++ libs/flyweight/build.jam
+--- a/libs/flyweight/build.jam
++++ b/libs/flyweight/build.jam
 @@ -17,7 +17,6 @@
      /boost/parameter//boost_parameter
      /boost/preprocessor//boost_preprocessor
@@ -210,8 +210,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits ;
  
  project /boost/flyweight
---- libs/format/build.jam
-+++ libs/format/build.jam
+--- a/libs/format/build.jam
++++ b/libs/format/build.jam
 @@ -11,7 +11,6 @@
      /boost/core//boost_core
      /boost/optional//boost_optional
@@ -220,8 +220,8 @@ generated for it. See comments in spec file.
      /boost/utility//boost_utility ;
  
  project /boost/format
---- libs/function/build.jam
-+++ libs/function/build.jam
+--- a/libs/function/build.jam
++++ b/libs/function/build.jam
 @@ -10,7 +10,6 @@
      /boost/bind//boost_bind
      /boost/config//boost_config
@@ -230,8 +230,8 @@ generated for it. See comments in spec file.
      ;
  
  project /boost/function ;
---- libs/geometry/build.jam
-+++ libs/geometry/build.jam
+--- a/libs/geometry/build.jam
++++ b/libs/geometry/build.jam
 @@ -32,7 +32,6 @@
      /boost/rational//boost_rational
      /boost/serialization//boost_serialization
@@ -240,8 +240,8 @@ generated for it. See comments in spec file.
      /boost/tokenizer//boost_tokenizer
      /boost/tuple//boost_tuple
      /boost/variant//boost_variant
---- libs/graph/build.jam
-+++ libs/graph/build.jam
+--- a/libs/graph/build.jam
++++ b/libs/graph/build.jam
 @@ -28,7 +28,6 @@
      /boost/property_map//boost_property_map
      /boost/random//boost_random
@@ -250,8 +250,8 @@ generated for it. See comments in spec file.
      /boost/tuple//boost_tuple
      /boost/type_traits//boost_type_traits
      /boost/unordered//boost_unordered
---- libs/histogram/build.jam
-+++ libs/histogram/build.jam
+--- a/libs/histogram/build.jam
++++ b/libs/histogram/build.jam
 @@ -16,7 +16,6 @@
      /boost/config//boost_config
      /boost/core//boost_core
@@ -260,8 +260,8 @@ generated for it. See comments in spec file.
      /boost/variant2//boost_variant2 ;
  
  project /boost/histogram ;
---- libs/integer/build.jam
-+++ libs/integer/build.jam
+--- a/libs/integer/build.jam
++++ b/libs/integer/build.jam
 @@ -9,7 +9,6 @@
      /boost/assert//boost_assert
      /boost/config//boost_config
@@ -270,8 +270,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits ;
  
  project /boost/integer
---- libs/iostreams/build.jam
-+++ libs/iostreams/build.jam
+--- a/libs/iostreams/build.jam
++++ b/libs/iostreams/build.jam
 @@ -22,7 +22,6 @@
      /boost/range//boost_range
      /boost/regex//boost_regex
@@ -280,8 +280,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      /boost/utility//boost_utility ;
  
---- libs/log/build/Jamfile.v2
-+++ libs/log/build/Jamfile.v2
+--- a/libs/log/build/Jamfile.v2
++++ b/libs/log/build/Jamfile.v2
 @@ -69,7 +69,6 @@
  constant boost_log_private_deps :
      <library>/boost/align//boost_align
@@ -306,8 +306,8 @@ generated for it. See comments in spec file.
      <library>/boost/spirit//boost_spirit
      <library>/boost/xpressive//boost_xpressive
      ;
---- libs/mpi/build.jam
-+++ libs/mpi/build.jam
+--- a/libs/mpi/build.jam
++++ b/libs/mpi/build.jam
 @@ -19,7 +19,6 @@
      /boost/optional//boost_optional
      /boost/serialization//boost_serialization
@@ -316,8 +316,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits ;
  
  project /boost/mpi
---- libs/multi_index/build.jam
-+++ libs/multi_index/build.jam
+--- a/libs/multi_index/build.jam
++++ b/libs/multi_index/build.jam
 @@ -15,7 +15,6 @@
      /boost/mp11//boost_mp11
      /boost/preprocessor//boost_preprocessor
@@ -326,8 +326,8 @@ generated for it. See comments in spec file.
      /boost/tuple//boost_tuple
      /boost/type_traits//boost_type_traits
      /boost/utility//boost_utility ;
---- libs/mysql/build.jam
-+++ libs/mysql/build.jam
+--- a/libs/mysql/build.jam
++++ b/libs/mysql/build.jam
 @@ -20,7 +20,6 @@
      /boost/optional//boost_optional
      /boost/pfr//boost_pfr
@@ -336,8 +336,8 @@ generated for it. See comments in spec file.
      /boost/variant2//boost_variant2 ;
  
  project /boost/mysql
---- libs/numeric/conversion/build.jam
-+++ libs/numeric/conversion/build.jam
+--- a/libs/numeric/conversion/build.jam
++++ b/libs/numeric/conversion/build.jam
 @@ -11,7 +11,6 @@
      /boost/core//boost_core
      /boost/mpl//boost_mpl
@@ -346,8 +346,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits ;
  
  project /boost/numeric_conversion
---- libs/numeric/odeint/build.jam
-+++ libs/numeric/odeint/build.jam
+--- a/libs/numeric/odeint/build.jam
++++ b/libs/numeric/odeint/build.jam
 @@ -19,7 +19,6 @@
      /boost/ublas//boost_ublas
      /boost/preprocessor//boost_preprocessor
@@ -356,8 +356,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      /boost/units//boost_units
      /boost/utility//boost_utility ;
---- libs/optional/build.jam
-+++ libs/optional/build.jam
+--- a/libs/optional/build.jam
++++ b/libs/optional/build.jam
 @@ -9,7 +9,6 @@
      /boost/assert//boost_assert
      /boost/config//boost_config
@@ -366,8 +366,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits ;
  
  project /boost/optional ;
---- libs/outcome/build.jam
-+++ libs/outcome/build.jam
+--- a/libs/outcome/build.jam
++++ b/libs/outcome/build.jam
 @@ -8,7 +8,6 @@
  constant boost_dependencies :
      /boost/assert//boost_assert
@@ -376,8 +376,8 @@ generated for it. See comments in spec file.
      /boost/system//boost_system
      /boost/throw_exception//boost_throw_exception ;
  
---- libs/pool/build.jam
-+++ libs/pool/build.jam
+--- a/libs/pool/build.jam
++++ b/libs/pool/build.jam
 @@ -9,7 +9,6 @@
      /boost/assert//boost_assert
      /boost/config//boost_config
@@ -386,8 +386,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      /boost/winapi//boost_winapi ;
  
---- libs/process/build.jam
-+++ libs/process/build.jam
+--- a/libs/process/build.jam
++++ b/libs/process/build.jam
 @@ -22,7 +22,6 @@
      /boost/move//boost_move
      /boost/optional//boost_optional
@@ -396,8 +396,8 @@ generated for it. See comments in spec file.
      /boost/tokenizer//boost_tokenizer
      /boost/type_index//boost_type_index
      /boost/type_traits//boost_type_traits
---- libs/program_options/build.jam
-+++ libs/program_options/build.jam
+--- a/libs/program_options/build.jam
++++ b/libs/program_options/build.jam
 @@ -14,7 +14,6 @@
      /boost/iterator//boost_iterator
      /boost/lexical_cast//boost_lexical_cast
@@ -406,8 +406,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits ;
  
  project /boost/program_options
---- libs/property_map/build.jam
-+++ libs/property_map/build.jam
+--- a/libs/property_map/build.jam
++++ b/libs/property_map/build.jam
 @@ -16,7 +16,6 @@
      /boost/lexical_cast//boost_lexical_cast
      /boost/mpl//boost_mpl
@@ -416,8 +416,8 @@ generated for it. See comments in spec file.
      /boost/type_index//boost_type_index
      /boost/type_traits//boost_type_traits
      /boost/utility//boost_utility ;
---- libs/property_tree/build.jam
-+++ libs/property_tree/build.jam
+--- a/libs/property_tree/build.jam
++++ b/libs/property_tree/build.jam
 @@ -17,7 +17,6 @@
      /boost/optional//boost_optional
      /boost/range//boost_range
@@ -426,8 +426,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits ;
  
  project /boost/property_tree
---- libs/qvm/test/Jamfile.v2
-+++ libs/qvm/test/Jamfile.v2
+--- a/libs/qvm/test/Jamfile.v2
++++ b/libs/qvm/test/Jamfile.v2
 @@ -6,7 +6,6 @@
  project
      : requirements
@@ -436,8 +436,8 @@ generated for it. See comments in spec file.
          <library>/boost/test//included
      ;
  
---- libs/random/build.jam
-+++ libs/random/build.jam
+--- a/libs/random/build.jam
++++ b/libs/random/build.jam
 @@ -13,7 +13,6 @@
      /boost/integer//boost_integer
      /boost/io//boost_io
@@ -446,8 +446,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      /boost/utility//boost_utility ;
  
---- libs/rational/build.jam
-+++ libs/rational/build.jam
+--- a/libs/rational/build.jam
++++ b/libs/rational/build.jam
 @@ -10,7 +10,6 @@
      /boost/config//boost_config
      /boost/core//boost_core
@@ -456,8 +456,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      /boost/utility//boost_utility ;
  
---- libs/regex/build.jam
-+++ libs/regex/build.jam
+--- a/libs/regex/build.jam
++++ b/libs/regex/build.jam
 @@ -10,7 +10,6 @@
      /boost/concept_check//boost_concept_check
      /boost/config//boost_config
@@ -466,8 +466,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits ;
  
  project /boost/regex
---- libs/serialization/build.jam
-+++ libs/serialization/build.jam
+--- a/libs/serialization/build.jam
++++ b/libs/serialization/build.jam
 @@ -22,7 +22,6 @@
      /boost/preprocessor//boost_preprocessor
      /boost/smart_ptr//boost_smart_ptr
@@ -476,8 +476,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      /boost/utility//boost_utility
      /boost/variant//boost_variant
---- libs/signals2/build.jam
-+++ libs/signals2/build.jam
+--- a/libs/signals2/build.jam
++++ b/libs/signals2/build.jam
 @@ -17,7 +17,6 @@
      /boost/parameter//boost_parameter
      /boost/preprocessor//boost_preprocessor
@@ -486,8 +486,8 @@ generated for it. See comments in spec file.
      /boost/tuple//boost_tuple
      /boost/type_traits//boost_type_traits
      /boost/variant//boost_variant ;
---- libs/smart_ptr/build.jam
-+++ libs/smart_ptr/build.jam
+--- a/libs/smart_ptr/build.jam
++++ b/libs/smart_ptr/build.jam
 @@ -9,7 +9,6 @@
      /boost/assert//boost_assert
      /boost/config//boost_config
@@ -496,8 +496,8 @@ generated for it. See comments in spec file.
      ;
  
  project /boost/smart_ptr ;
---- libs/spirit/build.jam
-+++ libs/spirit/build.jam
+--- a/libs/spirit/build.jam
++++ b/libs/spirit/build.jam
 @@ -37,7 +37,6 @@
      /boost/regex//boost_regex
      /boost/smart_ptr//boost_smart_ptr
@@ -506,8 +506,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      /boost/typeof//boost_typeof
      /boost/unordered//boost_unordered
---- libs/static_string/build.jam
-+++ libs/static_string/build.jam
+--- a/libs/static_string/build.jam
++++ b/libs/static_string/build.jam
 @@ -10,7 +10,6 @@
      /boost/config//boost_config
      /boost/container_hash//boost_container_hash
@@ -516,8 +516,8 @@ generated for it. See comments in spec file.
      /boost/utility//boost_utility ;
  
  project /boost/static_string
---- libs/system/build.jam
-+++ libs/system/build.jam
+--- a/libs/system/build.jam
++++ b/libs/system/build.jam
 @@ -9,7 +9,6 @@
      /boost/assert//boost_assert
      /boost/compat//boost_compat
@@ -526,8 +526,8 @@ generated for it. See comments in spec file.
      /boost/variant2//boost_variant2
      /boost/winapi//boost_winapi
      ;
---- libs/test/build.jam
-+++ libs/test/build.jam
+--- a/libs/test/build.jam
++++ b/libs/test/build.jam
 @@ -12,7 +12,6 @@
      /boost/config//boost_config
      /boost/core//boost_core
@@ -536,8 +536,8 @@ generated for it. See comments in spec file.
      /boost/function//boost_function
      /boost/io//boost_io
      /boost/iterator//boost_iterator
---- libs/thread/build.jam
-+++ libs/thread/build.jam
+--- a/libs/thread/build.jam
++++ b/libs/thread/build.jam
 @@ -16,7 +16,6 @@
      /boost/container_hash//boost_container_hash
      /boost/core//boost_core
@@ -554,8 +554,8 @@ generated for it. See comments in spec file.
      /boost/tuple//boost_tuple
      /boost/type_traits//boost_type_traits
      /boost/utility//boost_utility
---- libs/tokenizer/build.jam
-+++ libs/tokenizer/build.jam
+--- a/libs/tokenizer/build.jam
++++ b/libs/tokenizer/build.jam
 @@ -9,7 +9,6 @@
      /boost/assert//boost_assert
      /boost/config//boost_config
@@ -564,8 +564,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits ;
  
  project /boost/tokenizer
---- libs/type_erasure/build.jam
-+++ libs/type_erasure/build.jam
+--- a/libs/type_erasure/build.jam
++++ b/libs/type_erasure/build.jam
 @@ -15,7 +15,6 @@
      /boost/mpl//boost_mpl
      /boost/preprocessor//boost_preprocessor
@@ -574,8 +574,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      /boost/typeof//boost_typeof
      /boost/vmd//boost_vmd ;
---- libs/unordered/build.jam
-+++ libs/unordered/build.jam
+--- a/libs/unordered/build.jam
++++ b/libs/unordered/build.jam
 @@ -12,7 +12,6 @@
      /boost/core//boost_core
      /boost/mp11//boost_mp11
@@ -584,8 +584,8 @@ generated for it. See comments in spec file.
      ;
  
  project /boost/unordered ;
---- libs/utility/build.jam
-+++ libs/utility/build.jam
+--- a/libs/utility/build.jam
++++ b/libs/utility/build.jam
 @@ -11,7 +11,6 @@
      /boost/core//boost_core
      /boost/io//boost_io
@@ -594,8 +594,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits ;
  
  project /boost/utility
---- libs/uuid/build.jam
-+++ libs/uuid/build.jam
+--- a/libs/uuid/build.jam
++++ b/libs/uuid/build.jam
 @@ -8,7 +8,6 @@
  constant boost_dependencies :
      /boost/assert//boost_assert
@@ -604,8 +604,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      ;
  
---- libs/variant/build.jam
-+++ libs/variant/build.jam
+--- a/libs/variant/build.jam
++++ b/libs/variant/build.jam
 @@ -14,7 +14,6 @@
      /boost/integer//boost_integer
      /boost/mpl//boost_mpl
@@ -614,8 +614,8 @@ generated for it. See comments in spec file.
      /boost/type_index//boost_type_index
      /boost/type_traits//boost_type_traits
      /boost/utility//boost_utility ;
---- libs/wave/build.jam
-+++ libs/wave/build.jam
+--- a/libs/wave/build.jam
++++ b/libs/wave/build.jam
 @@ -22,7 +22,6 @@
      /boost/serialization//boost_serialization
      /boost/smart_ptr//boost_smart_ptr
@@ -624,8 +624,8 @@ generated for it. See comments in spec file.
      /boost/type_traits//boost_type_traits
      ;
  
---- libs/xpressive/build.jam
-+++ libs/xpressive/build.jam
+--- a/libs/xpressive/build.jam
++++ b/libs/xpressive/build.jam
 @@ -10,7 +10,6 @@
      /boost/config//boost_config
      /boost/conversion//boost_conversion

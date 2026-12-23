@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec 15 10:29:26 CET 2026 - Arvin Schnell <aschnell@suse.com>
+
+- use %autosetup
+- boost-no-exception.patch: updated
+- boost-no_type_punning.patch: updated
+- boost-pool_check_overflow.patch: updated
+- boost-rpmoptflags-only.patch: updated
+- boost-strict_aliasing.patch: updated
+
+-------------------------------------------------------------------
 Fri Dec 11 20:26:43 CET 2026 - Arvin Schnell <aschnell@suse.com>
 
 - update to 1.93.0

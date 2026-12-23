@@ -1070,23 +1070,9 @@ documentation using simple rules and markup for simple formatting
 tasks.
 
 %prep
-%setup -q -n boost_%{library_version}
+%autosetup -n boost_%{library_version} -p 1
 #everything in the tarball has the executable flag set ...
 find -type f ! \( -name \*.sh -o -name \*.py -o -name \*.pl \) -exec chmod -x {} +
-%patch -P 1 -p1
-%patch -P 2
-%patch -P 4
-%patch -P 5
-%patch -P 6 -p1
-%patch -P 7
-%patch -P 9 -p1
-%patch -P 15 -p1
-%patch -P 16 -p1
-%patch -P 17 -p1
-%patch -P 18 -p1
-%patch -P 20 -p1
-%patch -P 21 -p1
-%patch -P 25
 
 %build
 find . -type f -exec chmod u+w {} +

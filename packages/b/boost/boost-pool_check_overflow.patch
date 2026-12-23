@@ -4,8 +4,8 @@ Check that request size doesn't overflow.
 
 Index: boost/pool/pool.hpp
 ===================================================================
---- boost/pool/pool.hpp.orig
-+++ boost/pool/pool.hpp
+--- a/boost/pool/pool.hpp
++++ b/boost/pool/pool.hpp
 @@ -10,6 +10,8 @@
  #define BOOST_POOL_HPP
  
