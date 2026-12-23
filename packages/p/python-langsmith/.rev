@@ -628,4 +628,12 @@ consumer passes the removed arguments.
 - Includes test-thread sleep fix; upstream langchain-ai/langsmith-python#173.</comment>
     <requestid>1407375</requestid>
   </revision>
+  <revision rev="53" vrev="1">
+    <srcmd5>fed0d68f0757493dd07d049357c3532f</srcmd5>
+    <version>0.18.2</version>
+    <time>1798036528</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langsmith to 0.18.2: sandboxes on main client, federated logins, uuid-utils compat patch dropped upstream.</comment>
+    <requestid>1408127</requestid>
+  </revision>
 </revisionlist>

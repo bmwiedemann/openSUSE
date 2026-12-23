@@ -17,16 +17,14 @@
 
 
 Name:           python-langsmith
-Version:        0.17.0
+Version:        0.18.2
 Release:        0
 Summary:        Client library for the LangSmith LLM tracing and evaluation platform
 License:        MIT
 URL:            https://github.com/langchain-ai/langsmith-python
 Source:         https://files.pythonhosted.org/packages/source/l/langsmith/langsmith-%{version}.tar.gz
-# PATCH-FIX-OPENSUSE langsmith-uuid-utils-1.0-compat.patch mpluskal@suse.com -- support uuid-utils 1.0 uuid7(nanoseconds=...); 0.x timestamp=/nanos= removed, breaks %check with TypeError
-Patch1:         langsmith-uuid-utils-1.0-compat.patch
 # PATCH-FIX-UPSTREAM langsmith-no-sleep-thread-filter.patch https://github.com/langchain-ai/langsmith-python/pull/173 -- no_sleep fixture recorded time.sleep from background threads (process-wide patch); intermittently fails test_retry_after_header_value_drives_the_delay
-Patch2:         langsmith-no-sleep-thread-filter.patch
+Patch1:         langsmith-no-sleep-thread-filter.patch
 BuildRequires:  %{python_module hatch-fancy-pypi-readme}
 BuildRequires:  %{python_module hatchling}
 BuildRequires:  %{python_module pip}

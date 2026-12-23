@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec 22 23:36:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.18.2:
+  * 0.18.0: sandboxes on main client (SandboxClient
+    deprecated); 7-day memory warn-only, download
+    links behind a token; thread feedback, duration
+  * 0.18.1: federated agent logins; annotation-queue
+    reviewers/delete by run, legacy methods to items
+    endpoints; CLI/MCP audit logs, create-rule, runs
+    users, projects update-v2; saved views v2, BYOC
+    GCP image registry, sandbox SSE/RWX mounts;
+    fleet shared agents; anonymizer cache on by
+    default; fleet cleanup, sandbox async-client and
+    replica-metadata fixes
+  * 0.18.2: per-client Claude Agent SDK tracing
+    (optional claude-agent-sdk extra, not enabled)
+  * Drop langsmith-uuid-utils-1.0-compat.patch:
+    upstream allows uuid-utils < 2.0 and handles
+    both uuid7 signatures itself
+  * Keep langsmith-no-sleep-thread-filter.patch
+    unchanged (PR #173 open, test file unchanged)
+  * No security fixes
+
+-------------------------------------------------------------------
 Sat Dec 19 19:23:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Add langsmith-no-sleep-thread-filter.patch
