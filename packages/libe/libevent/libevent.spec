@@ -34,6 +34,7 @@ Source0:        https://github.com/%{name}/%{name}/releases/download/release-%{v
 Source1:        https://github.com/%{name}/%{name}/releases/download/release-%{version}-%{version_suffix}/%{name}-%{version}-%{version_suffix}.tar.gz.asc
 Source2:        %{name}.keyring
 Source3:        libevent-rpmlintrc
+Source4:        libevent-tests-run
 Source99:       baselibs.conf
 Patch0:         python3-shebang.patch
 # PATCH-FEATURE-UPSTREAM 0001-evwatch-Add-prepare-and-check-watchers.patch
@@ -110,16 +111,38 @@ signals or regular timeouts.
 
 This package holds the static libraries for libevent2.
 
+%package tests
+Summary:        Upstream testsuite for libevent
+Requires:       coreutils
+Requires:       grep
+Requires:       sed
+
+%description tests
+Upstream functional tests for libevent. Install the %{libsoname} and
+libevent-tests packages and run /usr/libexec/libevent-tests/run to test
+the installed library.
+
 %prep
 %autosetup -p1  -n %{name}-%{version}-%{version_suffix}
 
 %build
 %global _lto_cflags %{_lto_cflags} -ffat-lto-objects
 ./autogen.sh
+
+# Build the test programs in a separate copy so that %%check and the main
+# build stay unchanged.
+cp -a . %{_builddir}/libevent-tests-build
+
 export ac_cv_func_select=no
 %configure \
 	--disable-libevent-regress
 %make_build
+
+pushd %{_builddir}/libevent-tests-build
+%configure \
+	--enable-libevent-regress
+%make_build
+popd
 
 %check
 %make_build check
@@ -128,6 +151,18 @@ export ac_cv_func_select=no
 %make_install %{?_smp_mflags}
 find %{buildroot}%{_libdir} -type f -name "*.la" -delete -print
 %python3_fix_shebang
+
+# Install the upstream test programs and harness for libevent-tests.
+tb=%{_builddir}/libevent-tests-build
+test -d "$tb" || { echo "test build tree $tb not found" >&2; exit 1; }
+install -d %{buildroot}%{_libexecdir}/%{name}-tests
+for t in regress test-init test-eof test-closed test-weof test-time \
+	test-changelist test-fdleak test-dumpevents test-ratelim; do
+	[ -x "$tb/test/.libs/$t" ] || { echo "test binary $t not built" >&2; exit 1; }
+	install -m 0755 "$tb/test/.libs/$t" %{buildroot}%{_libexecdir}/%{name}-tests/
+done
+install -m 0755 "$tb/test/test.sh" %{buildroot}%{_libexecdir}/%{name}-tests/test.sh
+install -m 0755 %{SOURCE4} %{buildroot}%{_libexecdir}/%{name}-tests/run
 
 %ldconfig_scriptlets -n %{libsoname}
 
@@ -165,5 +200,8 @@ find %{buildroot}%{_libdir} -type f -name "*.la" -delete -print
 %{_libdir}/%{name}_extra.a
 %{_libdir}/%{name}_openssl.a
 %{_libdir}/%{name}_pthreads.a
+
+%files tests
+%{_libexecdir}/%{name}-tests
 
 %changelog

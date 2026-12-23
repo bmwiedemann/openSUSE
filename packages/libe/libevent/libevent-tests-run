@@ -1,0 +1,72 @@
+#!/bin/sh
+# Run the installed libevent test suite against the installed library.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd) || exit 1
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+out="$work/test.sh.out"
+detail="$work/test.sh.log"
+
+# dns/initialize_nameservers needs a nameserver in /etc/resolv.conf; it cannot
+# pass on a host without one, so name the skip instead of failing.
+no_nameserver=0
+if ! grep -Eq '^[[:space:]]*nameserver[[:space:]]' /etc/resolv.conf 2>/dev/null; then
+	REGRESS_ARGS=":dns/initialize_nameservers"
+	no_nameserver=1
+else
+	REGRESS_ARGS=
+fi
+export REGRESS_ARGS
+
+TEST_OUTPUT_FILE="$detail" "$here/test.sh" >"$out" 2>&1
+rc=$?
+
+pass=0
+fail=0
+skip=0
+backend=
+if [ "$no_nameserver" -eq 1 ]; then
+	skip=$((skip + 1))
+	printf 'skip dns/initialize_nameservers (no nameserver in /etc/resolv.conf)\n'
+fi
+
+while IFS= read -r line; do
+	case $line in
+	*": OKAY"*)
+		pass=$((pass + 1))
+		;;
+	*": FAILED"*)
+		fail=$((fail + 1))
+		name=${line# }
+		name=${name%%:*}
+		printf 'FAIL %s%s\n' "${backend:+$backend/}" "$name"
+		;;
+	*"Skipping test"*)
+		skip=$((skip + 1))
+		printf 'skip %s (event backend not available in this build)\n' \
+			"${backend:-unknown}"
+		;;
+	*)
+		trimmed=$(printf '%s' "$line" | sed 's/[[:space:]]*$//')
+		case $trimmed in
+		''|'Running tests:'|*:*) ;;
+		*) backend=$trimmed ;;
+		esac
+		;;
+	esac
+done <"$out"
+
+if [ "$fail" -gt 0 ]; then
+	printf 'FAIL detail from %s:\n' "$detail"
+	tail -n 100 "$detail" | sed 's/^/    /'
+elif [ "$pass" -eq 0 ] || [ "$rc" -ne 0 ]; then
+	printf 'FAIL harness exited %s without passing tests:\n' "$rc"
+	sed 's/^/    /' "$out"
+	[ "$fail" -eq 0 ] && fail=1
+fi
+
+printf 'SUMMARY: pass=%d fail=%d skip=%d\n' "$pass" "$fail" "$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

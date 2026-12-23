@@ -378,4 +378,28 @@ gruss friseer (forwarded request 77922 from Friseer)</comment>
   - Backport fixes for numerous compiler warnings. (forwarded request 1393086 from msmeissn)</comment>
     <requestid>1393087</requestid>
   </revision>
+  <revision rev="46" vrev="2">
+    <srcmd5>d32175b0f168093b56156f6f43fcdc88</srcmd5>
+    <version>2.1.13</version>
+    <time>1798036458</time>
+    <user>dimstar_suse</user>
+    <comment>Add libevent-tests subpackage
+
+Ship the upstream test programs and test.sh harness as an installable
+package so QE and openQA can run the upstream tests against the
+installed library instead of maintaining their own. Run
+/usr/libexec/libevent-tests/run; it runs the regress suite and the
+standalone tests on the available event backends. The package is
+opt-in, needs coreutils, grep and sed besides the library, and leaves
+the other subpackages unchanged.
+
+The branch builds libevent-tests on openSUSE_Factory x86_64, i586,
+aarch64 and armv7l, openSUSE_Factory_PowerPC ppc64le,
+openSUSE_Factory_zSystems s390x and 15.7/16.0/16.1 x86_64. Debian_12
+is excluded because the devel project disables it. The installed tests
+pass on the OBS-built binaries: 18 passed, 6 skipped (5 event backends
+unavailable or disabled in this build, no /etc/resolv.conf for
+dns/initialize_nameservers). (forwarded request 1404273 from bzoltan1)</comment>
+    <requestid>1407699</requestid>
+  </revision>
 </revisionlist>
