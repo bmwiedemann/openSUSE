@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Class-XSAccessor
 #
-# Copyright (c) 2013 SUSE LINUX Products GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -12,26 +12,26 @@
 # license that conforms to the Open Source Definition (Version 1.9)
 # published by the Open Source Initiative.
 
-# Please submit bugfixes or comments via http://bugs.opensuse.org/
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
 
-Name:           perl-Class-XSAccessor
-Version:        1.19
-Release:        0
 %define cpan_name Class-XSAccessor
+Name:           perl-Class-XSAccessor
+Version:        1.220.0
+Release:        0
+# 1.22 -> normalize -> 1.220.0
+%define cpan_version 1.22
+License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Generate fast XS accessors without runtime compilation
-License:        Artistic-1.0 or GPL-1.0+
-Group:          Development/Libraries/Perl
-Url:            http://search.cpan.org/dist/Class-XSAccessor/
-Source:         http://www.cpan.org/authors/id/S/SM/SMUELLER/%{cpan_name}-%{version}.tar.gz
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
+URL:            https://metacpan.org/release/%{cpan_name}
+Source0:        https://cpan.metacpan.org/authors/id/S/SM/SMUELLER/%{cpan_name}-%{cpan_version}.tar.gz
+Source100:      README.md
 BuildRequires:  perl
 BuildRequires:  perl-macros
-#BuildRequires: perl(Class::XSAccessor)
-#BuildRequires: perl(Class::XSAccessor::Array)
-#BuildRequires: perl(Class::XSAccessor::Heavy)
-#BuildRequires: perl(Modern::Perl)
+Provides:       perl(Class::XSAccessor) = %{version}
+Provides:       perl(Class::XSAccessor::Array) = %{version}
+%undefine       __perllib_provides
 %{perl_requires}
 
 %description
@@ -39,9 +39,9 @@ Class::XSAccessor implements fast read, write and read/write accessors in
 XS. Additionally, it can provide predicates such as 'has_foo()' for testing
 whether the attribute 'foo' exists in the object (which is different from
 "is defined within the object"). It only works with objects that are
-implemented as ordinary hashes. the Class::XSAccessor::Array manpage
-implements the same interface for objects that use arrays for their
-internal representation.
+implemented as ordinary hashes. Class::XSAccessor::Array implements the
+same interface for objects that use arrays for their internal
+representation.
 
 Since version 0.10, the module can also generate simple constructors
 (implemented in XS). Simply supply the 'constructor => 'constructor_name''
@@ -74,8 +74,8 @@ accessors (mutators) do the same. This behaviour can be changed with the
 Since version 1.01, 'Class::XSAccessor' can generate extremely simple
 methods which just return true or false (and always do so). If that seems
 like a really superfluous thing to you, then consider a large class
-hierarchy with interfaces such as the PPI manpage. These methods are
-provided by the 'true' and 'false' options - see the synopsis.
+hierarchy with interfaces such as PPI. These methods are provided by the
+'true' and 'false' options - see the synopsis.
 
 'defined_predicates' check whether a given object attribute is defined.
 'predicates' is an alias for 'defined_predicates' for compatibility with
@@ -83,14 +83,14 @@ older versions of 'Class::XSAccessor'. 'exists_predicates' checks whether
 the given attribute exists in the object using 'exists'.
 
 %prep
-%setup -q -n %{cpan_name}-%{version}
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
 
 %build
-%{__perl} Makefile.PL INSTALLDIRS=vendor OPTIMIZE="%{optflags}"
-%{__make} %{?_smp_mflags}
+perl Makefile.PL INSTALLDIRS=vendor OPTIMIZE="%{optflags}"
+%make_build
 
 %check
-%{__make} test
+make test
 
 %install
 %perl_make_install
@@ -98,7 +98,6 @@ the given attribute exists in the object using 'exists'.
 %perl_gen_filelist
 
 %files -f %{name}.files
-%defattr(-,root,root,755)
-%doc Changes README
+%doc Changes README README.md
 
 %changelog

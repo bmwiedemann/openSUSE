@@ -1,4 +1,96 @@
 -------------------------------------------------------------------
+Tue Dec 22 21:38:32 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.220.0 (1.22)
+   see /usr/share/doc/packages/perl-Class-XSAccessor/Changes
+
+  1.22 - 2026-12-22
+    - Add positional_constructor / positional_constructors to
+      Class::XSAccessor::Array (equivalent to bless [ @_ ], ref($class)||$class)
+      while keeping constructor / constructors argument-discarding.
+    - Guard non-lvalue accessors against lvalue assignment on Perl
+      5.16.1-5.17.11 (Perl RT #117947) with a zero-overhead #ifdef macro.
+    - Free the process-global hashkey registry in a DSO destructor on
+      GCC/Clang non-Win32 builds so Valgrind / Test::Valgrind reports zero
+      still-reachable blocks from XSAccessor.so without reintroducing
+      END-time or ithreads teardown crashes.
+    - Expand test suite completeness in t/21completeness.t and add author test
+      xt/valgrind.t using Test::Valgrind.
+  1.21 - 2026-12-22
+    - Fix RT #184305: use SvSetMagicSV_nosteal in CXSA_HASH_STORE and
+      CXSA_ARRAY_STORE so setters and write accessors do not steal the PV
+      buffer from PADTMP/TEMP arguments and return undef.
+  1.20 - 2026-12-19
+    - Promotes 1.19_03 to a stable release (see 1.19_01..1.19_03 for full
+      details).
+  1.19_03 - 2026-12-18
+    - Fix t/16contexts.t read-only check for true/false accessors on Perl 5.10.1
+      where Test2::API leaves SVs_PADTMP set on PL_sv_yes.
+  1.19_02 - 2026-12-14
+    [Correctness & Portability]
+    - Support PERL_RC_STACK on Perl 5.40+ with native rpp_* stack operations
+      inside custom entersub PP ops.
+    - Define PERL_NO_GET_CONTEXT unconditionally and pass pTHX_/aTHX_ cleanly
+      (fixing 1.19_01 Windows Perl 5.8-5.16 my_perl build failures); remove the
+      legacy PERL_CORE hack around XSUB.h.
+    - Fix lvalue_accessor PVLV/magic/refcount leaks on both hash and array
+      accessors.
+    - Store array slot indices directly in XSANY.any_i32, eliminating the
+      Class::XSAccessor::Array ithreads realloc race and read autovivification.
+    - Support UTF-8 hash keys with canonical Latin-1 downgrading so byte-
+      identical Latin-1 and upgraded UTF-8 keys map consistently.
+    - Fix tied/restricted hash semantics, scalar GETMAGIC/SETMAGIC,
+      stack-reallocation safety during DESTROY, and uneven constructor leaks.
+    - Use PerlMemShared_* for the thread-shared hash key registry (fixing
+      PERL_TRACK_MEMPOOL panics under -DDEBUGGING + USE_ITHREADS and 1.19_01
+      Windows PERL_IMPLICIT_SYS VMem crashes in t/80threadbomb.t) and guard
+      the global lock with ENTER/SAVEDESTRUCTOR_X/LEAVE.
+    - Upgrade ppport.h from Devel::PPPort 3.62 to 3.72 and fix Perl 5.8
+      croak_xs_usage formatting.
+    [Performance]
+    - Inline hot hash and array accessor bodies directly into monomorphic
+      cxah_entersub_* and cxaa_entersub_* OP_ENTERSUB handlers.
+    - Inline HvARRAY bucket probing (for non-magical/non-rehashed hashes)
+      and AvARRAY direct indexing (for non-magical arrays).
+    - Short-circuit G_VOID setters, return single values via ST(0)/XSRETURN(1),
+      pre-size hash constructors with >= 6 pairs via hv_ksplit, and move cold
+      croak paths into NOINLINE helpers with UNLIKELY() hints.
+    - Combined Phase 2 Dumbbench 0.600 gains (Perl 5.40.1, vs 1.19_01 base):
+      hash_getter (-16.7%), hash_setter_void (-15.8%), hash_accessor_write
+      (-17.8%), hash_lvalue_write (-18.2%), hash_new_12kv (-9.0%),
+      array_getter (-8.4%), array_setter_void (-13.3%).
+    [Testing & CI]
+    - Fix t/71_security_xsa02.t on 32-bit IV Perls ($Config{ivsize} < 8,
+      e.g. armv6l-linux) where SvIV(4294967296) saturates to -1.
+    - Expand test suite to 40 test files (828 tests) covering UTF-8 keys,
+      tied/restricted containers, placeholders, FieldHash, scalar magic,
+      refcounts/leaks, calling contexts, reentrancy, taint, and CV reuse.
+    - Modernize GitHub Actions CI across Linux (5.8-5.44 + ARM64), macOS,
+      Windows Strawberry, GCC/Clang strict warnings, ASan+UBSan, and
+      -DPERL_RC_STACK.
+  1.19_01 - 2026-10-10
+    - Fix Class::XSAccessor::Array method installation: ensure getters and
+      predicates are not accidentally overwritten as read-write accessors.
+    - Use key length comparison and memcmp instead of strcmp in hash registry
+      to prevent key aliasing on embedded NUL bytes and improve lookup speed;
+      eliminate redundant key re-allocation on shared hash keys and enforce
+      bounded key copy in hash table storage (XSA-04, XSA-05).
+    - Safe package stash resolution and invocant validation in constructors:
+      use gv_stashsv to support full package names, validate that invocants
+      are defined and blessed (if references), and check for NULL stash (XSA-11).
+    - Validate hash key length against I32 limits to prevent integer wrapping
+      and buffer overflows with excessive key lengths (XSA-05).
+    - Normalize old package separator (') to (::) in subroutine names and
+      package parameters, and reject subroutine names containing embedded
+      NUL bytes in both Perl and XS layers (XSA-03).
+    - Validate array index bounds (must be 0..10_000_000) to prevent negative
+      index out-of-bounds access, realloc(0) deallocation, and excessive
+      memory allocation, with portable IVdf error formatting (XSA-02).
+    - B::C compatibility fix (thanks, Todd Rinaldo)
+    - Clean up macros (thanks, Nicolas R)
+    - Re-enable erroneously disabled test (thanks, Peter Rabbitson)
+
+-------------------------------------------------------------------
 Tue Nov 26 07:35:24 UTC 2013 - coolo@suse.com
 
 - updated to 1.19

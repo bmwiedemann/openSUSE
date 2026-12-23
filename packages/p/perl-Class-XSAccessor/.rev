@@ -118,4 +118,41 @@
     <user>adrianSuSE</user>
     <comment>Split 13.2 from Factory</comment>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>9b503cd572837641191a1cb0b0ce58f7</srcmd5>
+    <version>1.220.0</version>
+    <time>1798036512</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 1.220.0 (1.22)
+   see /usr/share/doc/packages/perl-Class-XSAccessor/Changes
+  1.22 - 2026-12-22
+    - Add positional_constructor / positional_constructors to
+      Class::XSAccessor::Array (equivalent to bless [ @_ ], ref($class)||$class)
+      while keeping constructor / constructors argument-discarding.
+    - Guard non-lvalue accessors against lvalue assignment on Perl
+      5.16.1-5.17.11 (Perl RT #117947) with a zero-overhead #ifdef macro.
+    - Free the process-global hashkey registry in a DSO destructor on
+      GCC/Clang non-Win32 builds so Valgrind / Test::Valgrind reports zero
+      still-reachable blocks from XSAccessor.so without reintroducing
+      END-time or ithreads teardown crashes.
+    - Expand test suite completeness in t/21completeness.t and add author test
+      xt/valgrind.t using Test::Valgrind.
+  1.21 - 2026-12-22
+    - Fix RT #184305: use SvSetMagicSV_nosteal in CXSA_HASH_STORE and
+      CXSA_ARRAY_STORE so setters and write accessors do not steal the PV
+      buffer from PADTMP/TEMP arguments and return undef.
+  1.20 - 2026-12-19
+    - Promotes 1.19_03 to a stable release (see 1.19_01..1.19_03 for full
+      details).
+  1.19_03 - 2026-12-18
+    - Fix t/16contexts.t read-only check for true/false accessors on Perl 5.10.1
+      where Test2::API leaves SVs_PADTMP set on PL_sv_yes.
+  1.19_02 - 2026-12-14
+    [Correctness &amp; Portability]
+    - Support PERL_RC_STACK on Perl 5.40+ with native rpp_* stack operations
+      inside custom entersub PP ops.
+    - Define PERL_NO_GET_CONTEXT unconditionally and pass pTHX_/aTHX_ cleanly
+      (fixing 1.19_01 Windows Perl 5.8-5.16 my_perl build failures); remove the</comment>
+    <requestid>1408119</requestid>
+  </revision>
 </revisionlist>
