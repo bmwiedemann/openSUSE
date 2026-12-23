@@ -514,4 +514,13 @@ checksums. Data only, no code or dependency change.</comment>
 - Needs python-comfyui-workflow-templates-json &gt;= 0.1.164 in Factory first (core floor).</comment>
     <requestid>1407213</requestid>
   </revision>
+  <revision rev="46" vrev="1">
+    <srcmd5>ac54588e002e26729ed39d112052469e</srcmd5>
+    <version>0.3.432</version>
+    <time>1798036533</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-core to 0.3.432: +24 templates, json floor &gt;= 0.1.166, media-assets-04 mapping.
+- Stage with sr#1408132 (python-comfyui-workflow-templates-json)</comment>
+    <requestid>1408133</requestid>
+  </revision>
 </revisionlist>

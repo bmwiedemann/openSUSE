@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec 22 23:36:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.432 (crosses 0.3.431; manifest grows
+  802 to 826 entries):
+  * 0.3.431 adds 24 media-assets-04 entries (Creatify
+    Boreal H3 x3, Meshy x2, Meta Muse 2 x6, MOSS x2,
+    Rodin3D and Viggle x2 each, Direct3D v3 refine,
+    Nano Banana Pro 3 SVG, Pika soundtrack, ACE Music
+    Flash x2, Kandinsky upscale and Wan ID v2v)
+  * 0.3.431 moves 13 media-image entries (ElevenLabs
+    x6, ACE-Step x7) and 11 index_logo logos to
+    media-assets-04; refreshes 10 JSONs (eight
+    LTX-2.3, Topaz Astra2, SenseNova) and 15 indexes
+  * 0.3.432 refreshes only 14 indexes
+  * Raise the json floor to >= 0.1.166 (hash-verified;
+    0.1.165 lacks the 24 new JSONs and mismatches the
+    10 refreshed; index hashes match no published build)
+- Code change: loader.py gains the media-assets-04
+  mapping; still no runtime requirements declared
+- media-assets-04 assets live upstream, not yet packaged
+  here, so those entries stay incomplete until it lands;
+  no new Requires added rather than made unresolvable
+
+-------------------------------------------------------------------
 Sat Dec 19 06:43:19 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.3.430 (crosses 0.3.429; manifest grows 795 to
