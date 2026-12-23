@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Tue Dec 22 17:25:25 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 1.14.9:
+  * Dependency Changes
+    - github.com/klauspost/compress v1.20.2 -> v1.21.0
+    - github.com/klauspost/cpuid/v2 v2.4.0 -> v2.4.2
+    - github.com/siderolabs/go-blockdevice/v2 v2.0.32 -> v2.0.38
+    - github.com/siderolabs/pkgs v1.14.0-70-g192ef25 ->
+      v1.14.0-74-g0d77e64
+    - github.com/siderolabs/talos/pkg/machinery v1.14.8 -> v1.14.9
+    - go.etcd.io/etcd/api/v3 v3.7.4 -> v3.7.5
+    - go.etcd.io/etcd/client/pkg/v3 v3.7.4 -> v3.7.5
+    - go.etcd.io/etcd/client/v3 v3.7.4 -> v3.7.5
+    - go.etcd.io/etcd/etcdutl/v3 v3.7.4 -> v3.7.5
+    - golang.org/x/net v0.62.0 -> v0.64.0
+    - golang.org/x/sync v0.24.0 -> v0.25.0
+    - golang.org/x/sys v0.49.0 -> v0.51.0
+    - golang.org/x/term v0.47.0 -> v0.48.0
+    - golang.org/x/text v0.43.0 -> v0.45.0
+    - golang.org/x/time v0.15.0 -> v0.16.0
+
+-------------------------------------------------------------------
 Sat Dec 12 12:24:22 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 1.14.8:
