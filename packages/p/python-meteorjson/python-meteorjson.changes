@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec 16 12:45:31 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Refresh test-issue19-small-stack-thread.patch to the current
+  upstream PR trailofbits/meteorjson#116 head: run the worker check
+  in a subprocess so a native stack overflow fails the test instead
+  of killing the suite.
+
+-------------------------------------------------------------------
 Mon Dec 14 18:13:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Fix test_deep_loads_with_small_stack on Python 3.14.11+
