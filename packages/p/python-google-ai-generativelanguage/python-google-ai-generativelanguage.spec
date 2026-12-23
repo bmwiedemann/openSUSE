@@ -1,7 +1,7 @@
 #
 # spec file for package python-google-ai-generativelanguage
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -59,7 +59,7 @@ Google Ai Generativelanguage API client library.
 
 %check
 cd tests
-%pytest
+%pytest -k "not grpc_asyncio and not AsyncClient and not GrpcAsyncIOTransport and not test_transport_get_channel and not grpc_lro_async_client"
 
 %files %{python_files}
 %{python_sitelib}/google

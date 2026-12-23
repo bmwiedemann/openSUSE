@@ -32,4 +32,12 @@ Tue Aug 27 22:57:08 UTC 2024 - Guang Yee &lt;gyee@suse.com&gt;
     <comment></comment>
     <requestid>1219040</requestid>
   </revision>
+  <revision rev="4" vrev="3">
+    <srcmd5>36d31a813bc912f15b2cbb30fc5b6ff3</srcmd5>
+    <version>0.6.10</version>
+    <time>1798036585</time>
+    <user>dimstar_suse</user>
+    <comment>Deselect broken async gRPC tests under Python 3.14. (forwarded request 1403915 from dimstar)</comment>
+    <requestid>1408214</requestid>
+  </revision>
 </revisionlist>
