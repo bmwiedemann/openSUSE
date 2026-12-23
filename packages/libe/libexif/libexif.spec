@@ -28,6 +28,7 @@ Source0:        https://github.com/libexif/libexif/releases/download/v%version/l
 Source2:        https://github.com/libexif/libexif/releases/download/v%version/libexif-%version.tar.bz2.asc
 Source3:        %name.keyring
 Source1:        baselibs.conf
+Source4:        libexif-tests-run
 BuildRequires:  doxygen
 BuildRequires:  pkg-config
 
@@ -59,6 +60,19 @@ Requires:       glibc-devel
 This library is used to parse EXIF information from JPEGs created by
 digital cameras.
 
+%package tests
+Summary:        Upstream test suite for libexif
+Group:          Development/Libraries/C and C++
+Requires:       coreutils
+Requires:       diffutils
+Requires:       libexif12 = %{version}-%{release}
+Requires:       sed
+
+%description tests
+This package contains the upstream test suite for libexif, including the
+test images it parses. Run %{_libexecdir}/libexif-tests/run to test the
+installed library.
+
 %prep
 %setup -q
 
@@ -67,7 +81,9 @@ export CFLAGS="%optflags $(getconf LFS_CFLAGS)"
 %configure \
 	--disable-static \
 	--with-doc-dir=%{_docdir}/%{name}
-make %{?_smp_mflags}
+%make_build
+# Build the check programs for the -tests subpackage without running them.
+%make_build -C test check-am TESTS=
 
 %check
 make check
@@ -76,6 +92,20 @@ make check
 %makeinstall
 %find_lang %{name}-12
 rm -f %{buildroot}/%{_libdir}/*.la
+
+mkdir -p %{buildroot}%{_libexecdir}/libexif-tests/testdata
+for t in test-mem test-mnote test-value test-integers test-parse \
+	test-parse-from-data test-tagtable test-sorted test-fuzzer \
+	test-extract test-null test-gps; do
+	install -m 0755 test/.libs/$t %{buildroot}%{_libexecdir}/libexif-tests/
+done
+install -m 0755 test/parse-regression.sh test/swap-byte-order.sh \
+	test/extract-parse.sh test/check-mnote.sh test/check-failmalloc.sh \
+	%{buildroot}%{_libexecdir}/libexif-tests/
+install -m 0644 test/inc-comparetool.sh %{buildroot}%{_libexecdir}/libexif-tests/
+install -m 0644 test/testdata/* %{buildroot}%{_libexecdir}/libexif-tests/testdata/
+install -m 0755 %{SOURCE4} %{buildroot}%{_libexecdir}/libexif-tests/run
+sed -i 's|@LIBDIR@|%{_libdir}|g' %{buildroot}%{_libexecdir}/libexif-tests/run
 
 %post -n %{pname} -p /sbin/ldconfig
 
@@ -91,5 +121,9 @@ rm -f %{buildroot}/%{_libdir}/*.la
 %{_libdir}/*.so
 %{_libdir}/pkgconfig/*.pc
 %{_includedir}/*
+
+%files tests
+%defattr(-,root,root)
+%{_libexecdir}/libexif-tests/
 
 %changelog

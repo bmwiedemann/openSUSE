@@ -1,0 +1,77 @@
+#!/bin/sh
+# Run the upstream libexif test suite against the installed library.
+#
+# The test programs, the shell helpers and the test images are installed
+# beside this script. They are copied to a writable temporary directory and
+# run from there, so the installed tree is never modified. The last line is
+# the count summary read by the installed-tests runner.
+
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/libexif-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cp -a "$here"/. "$work"/ || exit 1
+cd "$work" || exit 1
+
+srcdir=$work
+EXEEXT=
+LC_ALL=C
+export srcdir EXEEXT LC_ALL
+LD_LIBRARY_PATH="@LIBDIR@${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
+unset DIFF DIFF_U FAILMALLOC_PATH
+
+images=0
+for f in "$work"/testdata/*.jpg; do
+    [ -e "$f" ] && images=$((images + 1))
+done
+if [ "$images" -eq 0 ]; then
+    echo "no test images installed under $work/testdata" >&2
+    printf 'SUMMARY: pass=0 fail=1 skip=0\n'
+    exit 1
+fi
+
+pass=0
+fail=0
+skip=0
+
+run_test () {
+    name=$1
+    shift
+    log=$work/$name.log
+    if "$@" >"$log" 2>&1; then
+        pass=$((pass + 1))
+        printf 'PASS %s\n' "$name"
+    else
+        rc=$?
+        if [ "$rc" -eq 77 ]; then
+            skip=$((skip + 1))
+            printf 'skip %s (%s)\n' "$name" "$(sed -n '1p' "$log")"
+        else
+            fail=$((fail + 1))
+            printf 'FAIL %s\n' "$name"
+            sed 's/^/    /' "$log"
+        fi
+    fi
+}
+
+run_test test-mem "$work/test-mem"
+run_test test-value "$work/test-value"
+run_test test-integers "$work/test-integers"
+run_test test-parse "$work/test-parse" "$work"/testdata/*.jpg
+run_test test-parse-from-data "$work/test-parse-from-data" "$work"/testdata/*.jpg
+run_test test-tagtable "$work/test-tagtable"
+run_test test-sorted "$work/test-sorted"
+run_test test-fuzzer "$work/test-fuzzer" "$work"/testdata/*.jpg
+run_test test-null "$work/test-null"
+run_test test-gps "$work/test-gps"
+run_test parse-regression.sh "$work/parse-regression.sh"
+run_test swap-byte-order.sh "$work/swap-byte-order.sh"
+run_test extract-parse.sh "$work/extract-parse.sh"
+run_test check-mnote.sh "$work/check-mnote.sh"
+run_test check-failmalloc.sh "$work/check-failmalloc.sh"
+
+printf 'SUMMARY: pass=%d fail=%d skip=%d\n' "$pass" "$fail" "$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

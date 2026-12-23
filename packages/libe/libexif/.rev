@@ -444,4 +444,34 @@
     Serbian, Swedish, Ukrainian, Chinese</comment>
     <requestid>1351185</requestid>
   </revision>
+  <revision rev="48" vrev="2">
+    <srcmd5>9951e84f9cedebc875b070d9bfcbbfeb</srcmd5>
+    <version>0.6.26</version>
+    <time>1798036401</time>
+    <user>dimstar_suse</user>
+    <comment>Add a libexif-tests subpackage with the upstream test suite and its test
+images. Run the tests against the installed library with
+/usr/libexec/libexif-tests/run; the runner prints
+SUMMARY: pass=N fail=N skip=N.
+
+The suite drives the public libexif API with the upstream test programs
+and shell wrappers over every shipped test image. The build-time check
+runs the same suite; the installed run repeats it against the installed
+library and feeds the images to test-fuzzer, which the build-time check
+runs without input. check-failmalloc.sh skips because libfailmalloc is
+not packaged. Runtime requires are libexif12 (pinned), coreutils,
+diffutils and sed. The goal is to let QE and openQA run the upstream
+tests against the installed package.
+
+The devel project builds openSUSE_Factory x86_64 and i586 and
+openSUSE_Factory_PowerPC ppc64le. The OBS-built binaries for
+openSUSE_Factory x86_64 and openSUSE_Tumbleweed x86_64 pass the
+installed run: 14 passed, 0 failed, 1 skipped (libfailmalloc is not
+available).
+Tumbleweed, Slowroll, Factory_ARM, 15.7, 16.0 and 16.1 are not built by
+the devel project (disabled; armv7l is broken there), so they are out of
+scope for this submission. The branch builds them and libexif-tests
+exists in each. (forwarded request 1407869 from bzoltan1)</comment>
+    <requestid>1407997</requestid>
+  </revision>
 </revisionlist>
