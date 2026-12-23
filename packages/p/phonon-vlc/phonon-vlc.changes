@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 18 15:31:12 UTC 2026 - Fabian Vogt <fabian@ritter-vogt.de>
+
+- Weaken version requirement on vlc, relying on the libvlc*
+  dependencies should be sufficient (boo#1295563)
+
+-------------------------------------------------------------------
 Wed Oct  7 17:19:46 UTC 2026 - Shawn Dunn <sfalken@kalpadesktop.org>
 
 - Update Requires to new vlc-plugins-desktop, removes installation

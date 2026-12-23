@@ -1,7 +1,7 @@
 #
 # spec file for package phonon-vlc
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -70,14 +70,15 @@ Provides:       phonon-qt6-backend = %{version}
 # AFAIK locale(pkg:xx) might not work with provides, do it explicitly
 Recommends:     phonon-vlc-lang
 # The plugins are split between non-X11 (vlc-noX) and the others, the vlc backend needs both (boo#1219416)
+# Using >= here should be ok, the ABI compatibility should be handled through automatic deps on libvlc*.so.
 %if 0%{?suse_version} >= 1699
 # Tumbleweed
-%requires_eq    vlc-plugins-desktop
+%requires_ge    vlc-plugins-desktop
 %else
 # Leap 16.0 / 16.1
-%requires_eq    vlc
+%requires_ge    vlc
 %endif
-%requires_eq    vlc-noX
+%requires_ge    vlc-noX
 
 %description
 Phonon is a cross-platform portable Multimedia Support Abstraction,
@@ -89,6 +90,7 @@ This is the VLC backend for Phonon
 
 # It's phonon_vlc_qt.qm for both. To avoid conflicts, use the Qt 5 translations
 # for both.
+
 %package -n phonon-vlc-lang
 Summary:        Translations for phonon-vlc plugin
 Requires:       (phonon-vlc-qt5 or phonon-vlc-qt6)
