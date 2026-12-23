@@ -25,4 +25,12 @@
   * Removing appx-util-openssl3-support.patch</comment>
     <requestid>1110363</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>ca78d15d925f26b0f3b5d4cc09aa84fe</srcmd5>
+    <version>0.5</version>
+    <time>1798036443</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1408114</requestid>
+  </revision>
 </revisionlist>
