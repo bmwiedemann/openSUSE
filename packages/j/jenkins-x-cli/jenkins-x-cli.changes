@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Wed Dec 23 05:50:30 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 3.17.153:
+  * chore(deps): upgrade jenkins-x-plugins/jx-preview to version
+    0.7.40
+- Update to version 3.17.152:
+  * chore(deps): upgrade jenkins-x-plugins/jx-preview to version
+    0.7.36
+- Update to version 3.17.151:
+  * chore(deps): upgrade jenkins-x-plugins/jx-preview to version
+    0.7.35
+- Update to version 3.17.150:
+  * chore(deps): upgrade jenkins-x-plugins/jx-preview to version
+    0.7.34
+
+-------------------------------------------------------------------
+Tue Dec 22 06:04:07 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 3.17.149:
+  CI-only change (Github Action)
+- Update to version 3.17.148:
+  CI-only change (Github Action)
+- Update to version 3.17.147:
+  CI-only change (Github Action)
+- Update to version 3.17.146:
+  CI-only change (Github Action)
+
+-------------------------------------------------------------------
 Mon Dec 21 05:53:34 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 3.17.145:
