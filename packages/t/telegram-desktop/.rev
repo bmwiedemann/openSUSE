@@ -1921,4 +1921,22 @@
   * https://github.com/telegramdesktop/tdesktop/releases/tag/v7.4.7</comment>
     <requestid>1401095</requestid>
   </revision>
+  <revision rev="181" vrev="1">
+    <srcmd5>3dfefba363565b5be529f2978a4f242c</srcmd5>
+    <version>7.5.4</version>
+    <time>1798036516</time>
+    <user>dimstar_suse</user>
+    <comment>- Deleted tlottie-cargo.toml
+- Updated tg_owt to git20261209
+  * No changes provides.
+- Updated td to git20261209
+  * No changes provides.
+- Updated telegram-desktop to 7.5.4
+  * Added tinyasr-git20261211.tar.xz
+  * Added tinylid-git20261123.tar.xz
+  * Added tmarkdown-git20261217.tar.xz
+  * Added tmath-git20261217.tar.xz
+  * https://github.com/telegramdesktop/tdesktop/releases/tag/v7.5.4</comment>
+    <requestid>1408121</requestid>
+  </revision>
 </revisionlist>

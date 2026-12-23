@@ -21,18 +21,22 @@
 %define api_id    611335
 %define api_hash  d524b414d21f4d37f08684c1df41ac9c
 %define ada_ver   4.1.1
-%define owt_ver   git20261122
-%define td_ver    git20261126
+%define owt_ver   git20261209
+%define td_ver    git20261209
 %define tlottie_ver 1.0.6
 %define wallet_engine_ver 0.0.7
+%define tinyasr_ver git20261211
+%define tinylid_ver git20261123
+%define tmarkdown_ver git20261217
+%define tmath_ver git20261217
 Name:           telegram-desktop
-Version:        7.4.7
+Version:        7.5.4
 Release:        0
 Summary:        Messaging application with a focus on speed and security
 License:        GPL-3.0-only
 URL:            https://github.com/telegramdesktop/tdesktop
 Source0:        https://github.com/telegramdesktop/tdesktop/releases/download/v%{version}/tdesktop-%{version}-full.tar.gz
-# n=twidget-vendor && v=7.4.7 && d=$n-$v && f=$d.tar.xz && dt=tdesktop-$v-full && cd /tmp && curl -fsSL https://github.com/telegramdesktop/tdesktop/releases/download/v$v/$dt.tar.gz | tar -xz && pushd $dt/Telegram/ThirdParty/twidget/rust && mkdir .cargo && cargo vendor vendor > .cargo/config.toml && mkdir "$d" && mv .cargo vendor "$d" && tar c --remove-files "$d" | xz -9e > "../../../../../$f" && popd && rm -r "$dt"
+# n=twidget-vendor && v=7.5.4 && d=$n-$v && f=$d.tar.xz && dt=tdesktop-$v-full && cd /tmp && curl -fsSL https://github.com/telegramdesktop/tdesktop/releases/download/v$v/$dt.tar.gz | tar -xz && pushd $dt/Telegram/ThirdParty/twidget/rust && mkdir .cargo && cargo vendor vendor > .cargo/config.toml && mkdir "$d" && mv .cargo vendor "$d" && tar c --remove-files "$d" | xz -9e > "../../../../../$f" && popd && rm -r "$dt"
 Source1:        twidget-vendor-%{version}.tar.xz
 Source2:        https://github.com/ada-url/ada/archive/refs/tags/v%{ada_ver}.tar.gz#/ada-%{ada_ver}.tar.gz
 # n=tg_owt && cd /tmp && git clone --depth=1 https://github.com/desktop-app/$n && pushd $n && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && git -c gc.autoDetach=false -c maintenance.autoDetach=false submodule update --init --depth=1 && rm -rf .??* && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
@@ -40,9 +44,18 @@ Source3:        tg_owt-%{owt_ver}.tar.xz
 # n=td && cd /tmp && git clone --depth=1 https://github.com/tdlib/$n && pushd $n && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && rm -rf .??* && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
 Source4:        td-%{td_ver}.tar.xz
 Source5:        https://github.com/dkaraush/tlottie/archive/refs/tags/v%{tlottie_ver}.tar.gz#/tlottie-%{tlottie_ver}.tar.gz
-Source6:        tlottie-cargo.toml
 # n=wallet-engine && v=0.0.7 && d=$n-$v && f=$d-full.tar.xz && cd /tmp && curl -fsSL https://github.com/i582/wallet-engine/archive/refs/tags/v$v.tar.gz | tar -xz && pushd $d && curl -fsSL https://github.com/desktop-app/patches/raw/refs/heads/master/wallet-engine.patch | patch -p1 --no-backup-if-mismatch && cargo xtask bindings cpp && rm -r .??* target && mkdir .cargo && cargo vendor vendor > .cargo/config.toml && for vd in vendor/*/; do if [ -d "$vd" ] && [ ! -f "$vd/.cargo-checksum.json" ]; then echo '{"files":{}}' > "$vd/.cargo-checksum.json"; fi; done && popd && tar c --remove-files "$d" | xz -9e > "$f"
-Source7:        wallet-engine-%{wallet_engine_ver}-full.tar.xz
+Source6:        wallet-engine-%{wallet_engine_ver}-full.tar.xz
+# https://github.com/telegramdesktop/tdesktop/blob/dev/Telegram/build/docker/centos_env/Dockerfile#L1053
+# n=tinyasr && c=bd8e59900de75a18ce1dc0041d6afb703a53c117 && cd /tmp && git clone https://github.com/dkaraush/$n && pushd $n && git checkout "$c" && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && rm -rf .??* models web && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
+Source7:        tinyasr-%{tinyasr_ver}.tar.xz
+# https://github.com/telegramdesktop/tdesktop/blob/dev/Telegram/build/docker/centos_env/Dockerfile#L1059
+# n=tinylid && c=dc720ee2289ff0cbf5959a888294be1b928ac072 && cd /tmp && git clone https://github.com/dkaraush/$n && pushd $n && git checkout "$c" && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && rm -rf .??* && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
+Source8:        tinylid-%{tinylid_ver}.tar.xz
+# n=tmarkdown && cd /tmp && git clone --depth=1 https://github.com/desktop-app/$n && pushd $n && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && rm -rf .??* && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
+Source9:        tmarkdown-%{tmarkdown_ver}.tar.xz
+# n=tmath && cd /tmp && git clone --depth=1 https://github.com && pushd $n && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && rm -rf .??* && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
+Source10:        tmath-%{tmath_ver}.tar.xz
 BuildRequires:  cargo
 BuildRequires:  cmake >= 4
 BuildRequires:  gcc-c++
@@ -96,6 +109,7 @@ BuildRequires:  pkgconfig(libjpeg)
 BuildRequires:  pkgconfig(libjxl)
 BuildRequires:  pkgconfig(liblzma)
 BuildRequires:  pkgconfig(libpipewire-0.3)
+BuildRequires:  pkgconfig(libpulse)
 BuildRequires:  pkgconfig(libswresample)
 BuildRequires:  pkgconfig(libswscale)
 BuildRequires:  pkgconfig(libwebp)
@@ -136,21 +150,21 @@ always immediately published, whereas its server-side code is closed-source and 
 The service also provides APIs to independent developers.
 
 %prep
-%setup -q -n tdesktop-%{version}-full -b1 -b2 -b3 -b4 -b5 -b7
+%setup -q -n tdesktop-%{version}-full -b1 -b2 -b3 -b4 -b5 -b6 -b7 -b8 -b9 -b10
 mkdir -p build/widget_helper_rust
 mv ../twidget-vendor-%{version}/{.cargo,vendor} build/widget_helper_rust
 mv ../ada-%{ada_ver} Telegram/ThirdParty/ada
 mv ../tg_owt-%{owt_ver} Telegram/ThirdParty/tg_owt
 mv ../td-%{td_ver} Telegram/ThirdParty/td
 mv ../tlottie-%{tlottie_ver} Telegram/ThirdParty/tlottie
-install -pm0644 %{SOURCE6} Telegram/ThirdParty/tlottie/Cargo.toml
-sed -i 's/TLOTTIE_VER/%{tlottie_ver}/' Telegram/ThirdParty/tlottie/Cargo.toml
+sed -i -e 's/^no-std =.*/no-std = []/' -e '/^hashbrown =/d' -e '/^dlmalloc =/d' -e '/^\[lints\.rust\]/a dead_code = "allow"' Telegram/ThirdParty/tlottie/Cargo.toml
 
 %build
 %global _lto_cflags %{_lto_cflags} -ffat-lto-objects
+# mold: error: duplicate symbol (Telegram don't linked with many rust static libs)
+export CARGO_PROFILE_RELEASE_LTO=off
 export CFLAGS="%{optflags} -fPIC -g1 -Wl,-v -fuse-ld=mold"
 export CXXFLAGS="$CFLAGS"
-export CMAKE_GENERATOR="Ninja"
 mkdir %{_builddir}/local
 
 cd %{_builddir}/tdesktop-%{version}-full/Telegram/ThirdParty/ada
@@ -194,7 +208,7 @@ cd %{_builddir}/tdesktop-%{version}-full/Telegram/ThirdParty/td
 ninja install
 
 cd %{_builddir}/tdesktop-%{version}-full/Telegram/ThirdParty/tlottie
-cargo build --release --offline --features c-api
+cargo rustc --release --offline --features c-api --lib --crate-type staticlib
 install -Dpm0644 target/release/libtlottie.a %{_builddir}/local/lib64/libtlottie.a
 install -Dpm0644 include/tlottie.h %{_builddir}/local/include/tlottie/tlottie.h
 
@@ -203,6 +217,27 @@ cargo build --release --offline
 install -Dpm0644 target/release/libwallet_engine.a %{_builddir}/local/lib64/libwallet_engine.a
 mkdir -p %{_builddir}/local/include/wallet_engine
 install -pm0644 bindings/cpp-experimental/* %{_builddir}/local/include/wallet_engine
+
+cd %{_builddir}/tinyasr-%{tinyasr_ver}
+cargo build --release --offline --features c-api
+install -Dpm0644 target/release/libtinyasr.a %{_builddir}/local/lib64/libtinyasr.a
+install -Dpm0644 include/tinyasr.h %{_builddir}/local/include/tinyasr/tinyasr.h
+
+cd %{_builddir}/tinylid-%{tinylid_ver}
+cargo rustc --release --offline --features c-api --lib --crate-type staticlib
+install -Dpm0644 target/release/libtinylid.a %{_builddir}/local/lib64/libtinylid.a
+install -Dpm0644 include/tinylid.h %{_builddir}/local/include/tinylid/tinylid.h
+
+cd %{_builddir}/tmarkdown-%{tmarkdown_ver}
+cargo build --release --offline -p tmarkdown-c
+install -Dpm0644 target/release/libtmarkdown_c.a %{_builddir}/local/lib64/libtmarkdown_c.a
+install -Dpm0644 include/tmarkdown.h %{_builddir}/local/include/tmarkdown/tmarkdown.h
+
+cd %{_builddir}/tmath-%{tmath_ver}
+cargo build --release --offline -p tmath-c
+install -Dpm0644 target/release/libtmath_c.a %{_builddir}/local/lib64/libtmath_c.a
+install -Dpm0644 include/tmath.h %{_builddir}/local/include/tmath/tmath.h
+cp -a replay/* %{_builddir}/local/include/tmath
 
 cd %{_builddir}/tdesktop-%{version}-full
 %cmake -LA \

@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec 22 22:47:39 UTC 2026 - Илья Индиго <ilya@ilya.top>
+
+- Deleted tlottie-cargo.toml
+- Updated tg_owt to git20261209
+  * No changes provides.
+- Updated td to git20261209
+  * No changes provides.
+- Updated telegram-desktop to 7.5.4
+  * Added tinyasr-git20261211.tar.xz
+  * Added tinylid-git20261123.tar.xz
+  * Added tmarkdown-git20261217.tar.xz
+  * Added tmath-git20261217.tar.xz
+  * https://github.com/telegramdesktop/tdesktop/releases/tag/v7.5.4
+
+-------------------------------------------------------------------
 Fri Nov 27 11:13:59 UTC 2026 - Илья Индиго <ilya@ilya.top>
 
 - Updated td to git20261126
