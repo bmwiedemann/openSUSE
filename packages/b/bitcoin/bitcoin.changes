@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Wed Dec 23 08:00:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 32.2 via obs_scm git tag v32.2:
+  * Net: only use the select error set while connecting;
+    parse NAT-PMP result code as 16-bit in the PCP fallback
+  * Indexes: save progress on early flushes
+  * Mempool: keep witness stacks in serialized form in
+    CScriptWitness
+  * RPC: fix getmempoolfeeratediagram result description
+  * GUI: use PSBT v0
+  * Build: drop LSArchitecturePriority from the Apple plist;
+    remove *dev* errors from dev-mode
+  * Seeds: add fish.foo as a makeseeds source and drop
+    21.ninja; replace achownodes.xyz with achownodes.org
+- spec-cleaner: use pkgconfig(Qt6Linguist) instead of
+  qt6-linguist-devel
+
+-------------------------------------------------------------------
 Mon Oct 26 19:27:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 32.1:
@@ -4484,4 +4502,3 @@ Thu Dec 22 01:22:02 UTC 2011 - prusnak@opensuse.org
 Thu Nov 24 09:55:05 UTC 2011 - prusnak@opensuse.org
 
 - created package (version 0.5.0)
-

@@ -24,7 +24,7 @@
 %define consensus 0
 %define is_base 1
 Name:           bitcoin
-Version:        32.1
+Version:        32.2
 Release:        0
 Summary:        P2P Digital Currency
 License:        MIT
@@ -40,11 +40,11 @@ BuildRequires:  gcc-c++
 BuildRequires:  libboost_headers-devel >= 1.74.0
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
-BuildRequires:  qt6-linguist-devel
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(Qt6Core) >= 6.2
 BuildRequires:  pkgconfig(Qt6DBus) >= 6.2
 BuildRequires:  pkgconfig(Qt6Gui) >= 6.2
+BuildRequires:  pkgconfig(Qt6Linguist)
 BuildRequires:  pkgconfig(Qt6Network) >= 6.2
 BuildRequires:  pkgconfig(Qt6Test) >= 6.2
 BuildRequires:  pkgconfig(Qt6Widgets) >= 6.2
