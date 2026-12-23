@@ -26,6 +26,7 @@ Group:          System/Libraries
 URL:            http://libvirt.org
 Source0:        http://libvirt.org/sources/glib/%{name}-%{version}.tar.xz
 Source1:        http://libvirt.org/sources/glib/%{name}-%{version}.tar.xz.asc
+Source2:        libvirt-glib-tests-run
 
 BuildRequires:  fdupes
 BuildRequires:  gettext-devel
@@ -124,6 +125,18 @@ resources are driven by a Linux instance. The library aim at providing
 long term stable C API initially for the Xen paravirtualization but
 should be able to integrate other virtualization mechanisms if needed
 
+%package tests
+Summary:        Upstream testsuite for %{name}
+Requires:       coreutils
+Requires:       gawk
+Requires:       libvirt-glib-1_0-0 = %{version}-%{release}
+Requires:       sed
+
+%description tests
+The upstream test programs for the libvirt-glib and libvirt-gconfig
+bindings, built from the same sources. Run the installed tests with
+the run script in the libexec directory (libvirt-glib-tests/run).
+
 %prep
 %autosetup -p1
 
@@ -136,6 +149,26 @@ should be able to integrate other virtualization mechanisms if needed
 %meson_install
 %find_lang %{name}
 %fdupes %{buildroot}/%{_datadir}/gtk-doc/
+
+testsdir=%{buildroot}%{_libexecdir}/libvirt-glib-tests
+bdir=%{_vpath_builddir}
+install -d "$testsdir/bin" "$testsdir/xml" "$testsdir/gconfig-tests"
+for t in test-gconfig test-events; do
+    test -x "$bdir/tests/$t" || { echo "missing $bdir/tests/$t" >&2; exit 1; }
+    install -m0755 "$bdir/tests/$t" "$testsdir/bin/"
+done
+for t in test-domain-create test-domain-parse test-capabilities-parse; do
+    test -x "$bdir/libvirt-gconfig/tests/$t" || { echo "missing $bdir/libvirt-gconfig/tests/$t" >&2; exit 1; }
+    install -m0755 "$bdir/libvirt-gconfig/tests/$t" "$testsdir/bin/"
+done
+install -m0644 tests/xml/*.xml "$testsdir/xml/"
+install -m0644 libvirt-gconfig/tests/test-domain.xml libvirt-gconfig/tests/test-capabilities-parse.xml "$testsdir/gconfig-tests/"
+install -m0755 %{SOURCE2} "$testsdir/run"
+sed -i 's|@LIBDIR@|%{_libdir}|g' "$testsdir/run"
+if grep -q '@LIBDIR@' "$testsdir/run"; then
+    echo "LIBDIR placeholder left in runner" >&2
+    exit 1
+fi
 
 %check
 %meson_test
@@ -183,5 +216,15 @@ should be able to integrate other virtualization mechanisms if needed
 %{_datadir}/vala/vapi/libvirt-glib-1.0.vapi
 %{_datadir}/vala/vapi/libvirt-gobject-1.0.deps
 %{_datadir}/vala/vapi/libvirt-gobject-1.0.vapi
+
+%files tests
+%dir %{_libexecdir}/libvirt-glib-tests
+%dir %{_libexecdir}/libvirt-glib-tests/bin
+%dir %{_libexecdir}/libvirt-glib-tests/xml
+%dir %{_libexecdir}/libvirt-glib-tests/gconfig-tests
+%{_libexecdir}/libvirt-glib-tests/run
+%{_libexecdir}/libvirt-glib-tests/bin/*
+%{_libexecdir}/libvirt-glib-tests/xml/*.xml
+%{_libexecdir}/libvirt-glib-tests/gconfig-tests/*.xml
 
 %changelog

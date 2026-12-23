@@ -1,0 +1,68 @@
+#!/bin/sh
+# Run the installed upstream test programs of libvirt-glib.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+libdir='@LIBDIR@'
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+cd "$work" || exit 1
+
+export G_TEST_SRCDIR="$here"
+export G_TEST_BUILDDIR="$here"
+export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LC_ALL=C
+
+pass=0
+fail=0
+skip=0
+
+# GLib g_test programs print TAP; count the cases from it.
+run_tap() {
+    name=$1
+    shift
+    log="$work/$name.log"
+    "$@" >"$log" 2>&1
+    rc=$?
+    p=$(awk '/^ok /{ if ($0 ~ /# SKIP/) next; p++ } END{print p+0}' "$log")
+    s=$(awk '/^ok /{ if ($0 ~ /# SKIP/) s++ } END{print s+0}' "$log")
+    f=$(awk '/^not ok /{ f++ } END{print f+0}' "$log")
+    if [ "$rc" -ne 0 ] && [ "$f" -eq 0 ]; then
+        f=1
+    fi
+    pass=$((pass + p))
+    fail=$((fail + f))
+    skip=$((skip + s))
+    if [ "$f" -gt 0 ]; then
+        echo "FAIL $name"
+        sed 's/^/    /' "$log"
+    elif [ "$p" -eq 0 ]; then
+        echo "FAIL $name (no test cases ran)"
+        sed 's/^/    /' "$log"
+        fail=$((fail + 1))
+    fi
+}
+
+# Standalone test programs have no TAP output; the exit status decides.
+run_simple() {
+    name=$1
+    shift
+    log="$work/$name.log"
+    if "$@" >"$log" 2>&1; then
+        pass=$((pass + 1))
+    else
+        echo "FAIL $name"
+        sed 's/^/    /' "$log"
+        fail=$((fail + 1))
+    fi
+}
+
+run_tap gconfig "$here/bin/test-gconfig"
+run_tap events "$here/bin/test-events"
+run_simple domain-create "$here/bin/test-domain-create"
+run_simple domain-parse "$here/bin/test-domain-parse" "$here/gconfig-tests/test-domain.xml"
+run_simple capabilities-parse "$here/bin/test-capabilities-parse" "$here/gconfig-tests/test-capabilities-parse.xml"
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
