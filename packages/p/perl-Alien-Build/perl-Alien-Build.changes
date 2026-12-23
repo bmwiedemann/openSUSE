@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Mon Dec 21 09:30:53 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.900.0 (2.90)
+   see /usr/share/doc/packages/perl-Alien-Build/Changes
+
+  2.90      2026-12-20 19:19:43 -0700
+
+  2.89_01   2026-09-21 07:43:42 -0600
+    - Alien::Base's Inline method once again returns only -I flags in
+      INC, with other compiler flags in CCFLAGSEX.  Inline::C was quoting
+      the combined flags as a single argument, which broke Aliens that have
+      non -I flags in their cflags.  ExtUtils::Depends, which only looks at
+      INC, still gets all of the compiler flags there (gh#430, gh#443)
+
+-------------------------------------------------------------------
 Sat Sep 19 09:31:44 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 2.880.0 (2.88)

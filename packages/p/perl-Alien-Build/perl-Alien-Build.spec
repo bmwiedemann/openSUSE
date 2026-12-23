@@ -18,10 +18,10 @@
 
 %define cpan_name Alien-Build
 Name:           perl-Alien-Build
-Version:        2.880.0
+Version:        2.900.0
 Release:        0
-# 2.88 -> normalize -> 2.880.0
-%define cpan_version 2.88
+# 2.90 -> normalize -> 2.900.0
+%define cpan_version 2.90
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Build external dependencies for use in CPAN
 URL:            https://metacpan.org/release/%{cpan_name}
