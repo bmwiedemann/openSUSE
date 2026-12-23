@@ -41,6 +41,7 @@ Source100:      README.md
 Patch0:         libfabric-libtool.patch
 Patch1:         Revert-prov-verbs-Add-peer-mem-support-for-Broadcom-Devices.patch
 Patch2:         Fix-compilation-issue-with-UCX-1.22.patch
+Patch3:         core-Use-the-symver-attribute-for-symbol-versioning.patch
 URL:            http://www.github.com/ofiwg/libfabric
 BuildRequires:  autoconf
 BuildRequires:  automake

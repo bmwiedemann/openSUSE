@@ -1,0 +1,47 @@
+commit 4d28e67c91adfda72dcbd435c80f772744600713
+Author: Shi Jin <sjina@amazon.com>
+Date:   Fri Dec 18 16:49:38 2026 -0800
+
+    core: Use the symver attribute for symbol versioning
+    
+    COMPAT_SYMVER and DEFAULT_SYMVER attach symbol versions with top-level
+    .symver asm, which GCC does not support with LTO: when the asm lands in a
+    different LTO partition than the function it names, the version is
+    silently dropped. Distro builds use -flto=auto, and 2.8.0 built that way
+    lost fi_getinfo/fi_dupinfo/fi_freeinfo@FABRIC_1.10 (and @FABRIC_1.9 on
+    aarch64), breaking binaries linked against older libfabric.
+    
+    Use __attribute__((symver)) when the compiler has it (GCC >= 10); it is
+    tracked with the function across LTO partitions. Keep the asm otherwise.
+    
+    Fixes #13437
+    
+    Signed-off-by: Shi Jin <sjina@amazon.com>
+
+diff --git include/ofi_abi.h include/ofi_abi.h
+index 5e88f091099c..11477870849a 100644
+--- include/ofi_abi.h
++++ include/ofi_abi.h
+@@ -103,10 +103,22 @@ extern "C" {
+ /* symbol -> external symbol mappings */
+ #if HAVE_SYMVER_SUPPORT
+ 
++#if defined(__has_attribute) && __has_attribute(__symver__)
++/*
++ * LTO can emit a top-level .symver asm in a different partition than the
++ * function it names, and the version is then silently dropped.  The symver
++ * attribute stays with the function.
++ */
++#define COMPAT_SYMVER(name, api, ver) \
++	extern __typeof__(name) name __attribute__((__symver__(#api "@" #ver)))
++#define DEFAULT_SYMVER(name, api, ver) \
++	extern __typeof__(name) name __attribute__((__symver__(#api "@@" #ver)))
++#else
+ #define COMPAT_SYMVER(name, api, ver) \
+ 	asm(".symver " #name "," #api "@" #ver "\n")
+ #define DEFAULT_SYMVER(name, api, ver) \
+ 	asm(".symver " #name "," #api "@@" #ver "\n")
++#endif
+ 
+ #else
+ 
