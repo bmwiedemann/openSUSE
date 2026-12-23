@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-python-multipart
-Version:        0.0.32
+Version:        0.0.37
 Release:        0
 License:        Apache-2.0
 Summary:        Python streaming multipart parser

@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Mon Dec 21 13:58:37 UTC 2026 - Marketa Machova <mmachova@suse.com>
+
+- Update to 0.0.37
+  * Preamble bytes before the first boundary are ignored
+  * Header-only parts no longer swallow the next part
+  * Bare LF bytes in part header values are rejected
+- Update to 0.0.36
+  * Updated threat model
+- Update to 0.0.35 (bsc#1296751, CVE-2026-149228, bsc#1296873, CVE-2026-154331)
+  * Much faster scanning for boundary padding, near-delimiters, and
+    repeated separators
+  * Quoted-pair escapes in parse_options_header are tracked in a
+    single pass
+  * MAX_FIELDS and MAX_FIELD_SIZE now apply to multipart/form-data in
+    FormParser
+  * CR and LF characters in multipart boundaries are rejected
+- Update to 0.0.34
+  * Faster query-string parsing
+  * More predictable multipart handling
+  * Isolated callbacks and clearer security scope
+- Update to 0.0.33
+  * Safer and faster form parsing
+  * Python 3.15 is supported
+
+-------------------------------------------------------------------
 Fri Jun 19 08:50:04 UTC 2026 - Nico Krapp <nico.krapp@suse.com>
 
 - Update to 0.0.32
