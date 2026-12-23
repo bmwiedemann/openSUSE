@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 22 19:56:01 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Fix a build error when BUILD_ORIG=1 is in effect
+
+-------------------------------------------------------------------
 Sun Dec 20 10:09:52 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Add vulkan-370.patch

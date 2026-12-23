@@ -290,4 +290,12 @@ retry submit due to git-&gt;obs autosync delays</comment>
 - cve patches</comment>
     <requestid>1407494</requestid>
   </revision>
+  <revision rev="35" vrev="6">
+    <srcmd5>6b46467511772d9a7926b2d8ab01140f</srcmd5>
+    <version>7.1.5</version>
+    <time>1798036502</time>
+    <user>dimstar_suse</user>
+    <comment>- Fix a build error when BUILD_ORIG=1 is in effect</comment>
+    <requestid>1408110</requestid>
+  </revision>
 </revisionlist>
