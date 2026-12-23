@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Fri Nov 27 09:31:22 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Build as single-flavor application against primary python:
+  * Define pythons as %{primary_python}
+  * Switch runtime dependencies from python3-* to
+    %{primary_python}-*
+  * Drop obsolete dependencies python3-pynput and
+    python3-python-xlib
+  * Use %python_module for build requirements
+  * Add %check smoke test
+  * Package LICENSE and README.md
+
+-------------------------------------------------------------------
+Fri Oct 23 17:39:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 4.1.5:
+  * Require Python >= 3.10, support up to Python 3.15
+  * Raise runtime floors: Pillow >= 12.3.0, PySide6 >= 6.10.1,
+    CairoSVG >= 2.9.0, evdev >= 1.6.1, python3-streamdeck >= 0.9.5
+  * CLI server: restore umask right after binding the socket so
+    button commands honor the user umask
+  * CLI set_page: only switch the page on the selected deck
+- Drop upstream-obsolete python313.patch: upstream now allows
+  Python up to <3.15
+
+-------------------------------------------------------------------
 Wed Mar 26 08:37:01 UTC 2025 - Nico Krapp <nico.krapp@suse.com>
 
 - Add python313.patch to remove python version restriction
