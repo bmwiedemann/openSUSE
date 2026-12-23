@@ -17,7 +17,7 @@
 
 
 Name:           android-udev-rules
-Version:        20260922
+Version:        20261223
 Release:        0
 Summary:        Udev rules for Android Debug Bridge
 License:        GPL-3.0-or-later
