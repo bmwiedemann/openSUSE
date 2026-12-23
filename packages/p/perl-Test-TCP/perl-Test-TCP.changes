@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sun Dec 20 11:04:00 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.240.0 (2.24)
+   see /usr/share/doc/packages/perl-Test-TCP/Changes
+
+  2.24 2026-12-19T15:52:36Z
+
+      - Require Perl 5.24 or later (the Perl toolchain minimum).
+      - CI: test on Perl 5.44, 5.42 and 5.24.
+
+  2.23 2026-12-19T06:25:08Z
+      - Require perl 5.14, as current IO::Socket::IP does #101
+      - Add $VERSION to Net::EmptyPort and Test::TCP::CheckPort #63
+      - Document the port range actually searched by empty_port #39
+      - Skip the IPv6 case of t/01_simple.t on Windows, where stopping the
+        pseudo-forked server can hang #74
+      - Move CI to GitHub Actions (Linux, macOS, Windows) and drop AppVeyor
+      - Portability fixes for Win32 perl older than 5.24 #88
+
+-------------------------------------------------------------------
 Fri Oct 10 21:26:10 UTC 2025 - Tina Müller <tina.mueller@suse.com>
 
 - Normalize CPAN version

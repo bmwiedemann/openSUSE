@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Test-TCP
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,14 +18,14 @@
 
 %define cpan_name Test-TCP
 Name:           perl-Test-TCP
-Version:        2.220.0
+Version:        2.240.0
 Release:        0
-# 2.22 -> normalize -> 2.220.0
-%define cpan_version 2.22
+# 2.24 -> normalize -> 2.240.0
+%define cpan_version 2.24
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Testing TCP program
 URL:            https://metacpan.org/release/%{cpan_name}
-Source0:        https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/%{cpan_name}-%{cpan_version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/T/TO/TOKUHIROM/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
 Source100:      README.md
 BuildArch:      noarch
@@ -37,9 +37,9 @@ BuildRequires:  perl(Test::More) >= 0.98
 BuildRequires:  perl(Test::SharedFork) >= 0.290
 Requires:       perl(IO::Socket::IP)
 Requires:       perl(Test::SharedFork) >= 0.290
-Provides:       perl(Net::EmptyPort)
+Provides:       perl(Net::EmptyPort) = %{version}
 Provides:       perl(Test::TCP) = %{version}
-Provides:       perl(Test::TCP::CheckPort)
+Provides:       perl(Test::TCP::CheckPort) = %{version}
 %undefine       __perllib_provides
 %{perl_requires}
 
