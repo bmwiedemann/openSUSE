@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 22 04:15:06 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the json-c-tests subpackage with the upstream test suite.
+  Run json-c-tests/run under /usr/libexec (Factory, 16.x) or
+  /usr/lib (15.x) to test the installed library and the bundled
+  json_parse test helper.
+
+-------------------------------------------------------------------
 Thu Jul  2 17:19:29 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Add no-xxd.patch and bring back the full testsuite.
