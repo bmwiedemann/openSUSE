@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Mon Dec 21 14:53:45 UTC 2026 - antonio.feijoo@suse.com
+
+- Update to version 112+suse.88.g3c2caff:
+  * fix(bluetooth): clarify the warning about a paired Bluetooth keyboard
+  * fix(dracut): match aarch64 when stripping AMDGPU firmware
+  * fix(iscsi): stop loading all iSCSI transport kernel modules
+  * feat(udev-rules): install 80-thunderbolt.rules
+  * fix(systemd-networkd): give the generator what the hooks added
+  * fix(network-legacy): wait for an interface named by its MAC address
+  * fix(nvmf): create /etc/nvme before writing into it
+  * fix(nvmf): install the nvme-cli plugin modules
+  * fix(nvmf): support the nvme-cli 3 configuration
+  * fix(nvmf): don't install the vendor udev rules
+  * fix(nvmf): use long option names for nvme
+  * fix(dracut-install): read the whole sh_size of .note.dlopen sections
+  * fix(dracut-install): read the whole d_tag when looking for DT_NULL
+  * fix(dracut-install): check .dynamic entries before reading their tag
+  * fix(dracut-install): check the strings read from ELF files
+  * fix(dracut-install): bound the .dynamic walk in the R(UN)PATH lookup
+  * fix(dracut-install): validate ELF section-table bounds
+  * fix(systemd-veritysetup): systemd only takes certificates that end in .crt
+  * fix(network-legacy): do not quote parse_option_121 parameters
+  * fix: make *-lib.sh executable
+  * fix(integrity): silence SC2034 for variables set for the caller
+  * fix(integrity): parse masterkey config as data
+  * fix(integrity): parse mutable-root config as data
+  * feat(fips): support type 1 BLS entries (boo#1246013, bsc#1296376)
+
+-------------------------------------------------------------------
 Tue Nov 10 13:01:49 UTC 2026 - antonio.feijoo@suse.com
 
 - Update to version 112+suse.63.g62ea8ea:
