@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec 21 13:12:34 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
+
+- Update to version 6.21:
+  * New and rewritten pages: lman.1, file_getattr.2,
+    file_setattr.2, F_CREATED_QUERY.2const, F_DUPFD_QUERY.2const
+  * Newly documented interfaces: git-bisect-rebase.1 (--onto=)
+
+
+-------------------------------------------------------------------
 Fri Nov 13 19:58:26 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - version update to 6.20

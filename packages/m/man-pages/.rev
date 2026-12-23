@@ -2385,4 +2385,12 @@
     <comment>Update man-pages to 6.20: new git-bisect-rebase(1) and file_attr(2type) pages, sysfs(5) split, spec Group cleanup. (forwarded request 1397484 from amanzini)</comment>
     <requestid>1397851</requestid>
   </revision>
+  <revision rev="169" vrev="1">
+    <srcmd5>c3bba0956120c6b65255287820914db7</srcmd5>
+    <version>6.21</version>
+    <time>1798036480</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 6.21</comment>
+    <requestid>1407802</requestid>
+  </revision>
 </revisionlist>

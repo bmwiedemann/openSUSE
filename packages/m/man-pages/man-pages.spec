@@ -17,7 +17,7 @@
 
 
 Name:           man-pages
-Version:        6.20
+Version:        6.21
 Release:        0
 Summary:        Linux Manual Pages
 License:        BSD-3-Clause AND GPL-2.0-or-later AND MIT
