@@ -32,10 +32,13 @@ URL:            https://libtorrent.org/
 Source:         %{name}-%{version}.tar.xz
 # PATCH-FIX-OPENSUSE libtorrent-rasterbar-use_system_datachannel.patch
 Patch0:         libtorrent-rasterbar-use_system_datachannel.patch
+# PATCH-FIX-UPSTREAM boost-1.93-charconv.patch gh#arvidn/libtorrent#9340
+Patch1:         boost-1.93-charconv.patch
 BuildRequires:  cmake >= 3.12.0
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 %if 0%{?suse_version} > 1500
+BuildRequires:  libboost_charconv-devel
 BuildRequires:  libboost_chrono-devel
 BuildRequires:  libboost_python3-devel
 BuildRequires:  libboost_random-devel

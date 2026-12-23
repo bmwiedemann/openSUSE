@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Mon Dec 21 19:37:51 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Fix build with Boost >= 1.93 (gh#arvidn/libtorrent#9340):
+  * Add boost-1.93-charconv.patch: propagate Boost::charconv
+    dependency to fix undefined reference to
+    boost::charconv::to_chars.
+  * Add libboost_charconv-devel to BuildRequires for
+    suse_version > 1500.
+
+-------------------------------------------------------------------
 Mon Nov 23 19:02:33 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
 
 - Update to version 2.1.3
