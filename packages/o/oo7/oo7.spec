@@ -17,7 +17,7 @@
 
 
 Name:           oo7
-Version:        0.6.0
+Version:        0.7.3
 Release:        0
 Summary:        A Secret Service provider
 License:        MIT
@@ -29,7 +29,7 @@ Patch1:         use-our-cargo-build.patch
 BuildRequires:  cargo-packaging
 BuildRequires:  meson >= 1.7
 BuildRequires:  pkgconfig
-BuildRequires:  rust >= 1.92
+BuildRequires:  rust >= 1.95
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(systemd) >= 242
 Requires:       %{name}-daemon = %{version}-%{release}
@@ -107,8 +107,9 @@ A D-Bus Secret Service provider. Replacement of the gnome-keyring-daemon.
 %build
 %{cargo_build} \
   --workspace \
-  --exclude 'python' \
-  --exclude 'pam' \
+  --exclude 'oo7-python' \
+  --exclude 'oo7-pam' \
+  --exclude 'kwallet-cli' \
   --no-default-features \
   --features 'tokio openssl_crypto' \
 %dnl --features 'kwallet_migration' ## From 0.7+
@@ -134,6 +135,8 @@ for d in portal server; do
   %meson_install
   popd
 done
+
+%find_lang %{name}-daemon %{?no_lang_C}
 
 %files
 %license LICENSE
@@ -161,11 +164,10 @@ done
 %{_userunitdir}/dbus-org.freedesktop.impl.portal.desktop.oo7.service
 %{_userunitdir}/oo7-portal.service
 
-%files daemon
+%files daemon -f %{name}-daemon.lang
 %license LICENSE
 %doc server/README.md
 %{_libexecdir}/oo7-daemon
-%{_datadir}/dbus-1/services/org.freedesktop.secrets.service
 %{_userunitdir}/dbus-org.freedesktop.secrets.service
 %{_userunitdir}/oo7-daemon.service
 

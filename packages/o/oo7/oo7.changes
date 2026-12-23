@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Sun Dec 20 12:31:03 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 0.7.3:
+  * server: handle pending keyring migrations in all prompt actions
+    and in the PAM listener, instead of discarding migrated data.
+  * server: refuse deleting the placeholder of a pending migration.
+  * server: retry the CLI prompter on a wrong secret.
+  * server: complete pending keyring migrations on unlock and
+    notify clients when a migration completes.
+  * server: support unencrypted keyrings.
+  * pam: hand the login password to the daemon through a dedicated
+    helper binary, reducing race conditions.
+  * cli: add --json output format and allow changing secrets.
+  * Full changes: https://github.com/linux-credentials/oo7/releases
+- Require rust >= 1.95, as demanded by upstream.
+- Refresh python-no-default.patch for the new version.
+- Do not build kwallet-cli, it forces the native_crypto feature
+  and conflicts with openssl_crypto.
+- Fix the cargo excludes for oo7-pam and oo7-python, the old
+  excludes did not match the workspace package names.
+- Do not package the D-Bus activation file of the daemon, it is no
+  longer installed upstream.
+- Package the translations of oo7-daemon with %find_lang.
+
+-------------------------------------------------------------------
 Sat Oct 24 11:09:04 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
 
 - Pin internal subpackage dependencies to the same EVR.
