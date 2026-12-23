@@ -853,4 +853,12 @@ Updated oiio-detectplatform-others.patch to handle armv6l
     #5564 #5583 (by @lgritz / Larry Gritz)</comment>
     <requestid>1393871</requestid>
   </revision>
+  <revision rev="93" vrev="1">
+    <srcmd5>1508610808ab25c9d531dc3c9897295d</srcmd5>
+    <version>3.2.3.0</version>
+    <time>1798036574</time>
+    <user>dimstar_suse</user>
+    <comment>Disable openexr-deep-flatread and tiff-partialtile tests (gh#AcademySoftwareFoundation/OpenImageIO#5358) (forwarded request 1408163 from dimstar)</comment>
+    <requestid>1408210</requestid>
+  </revision>
 </revisionlist>
