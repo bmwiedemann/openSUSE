@@ -1,0 +1,13 @@
+diff --unified --recursive --text --new-file --color gdm-51.2/daemon/gdm-session-worker.c gdm-51.2.new/daemon/gdm-session-worker.c
+--- gdm-51.2/daemon/gdm-session-worker.c	2026-11-25 02:11:15.000000000 +0800
++++ gdm-51.2.new/daemon/gdm-session-worker.c	2026-12-17 10:32:02.862905115 +0800
+@@ -3407,6 +3407,9 @@
+         g_signal_handlers_disconnect_by_func (request->session,
+                                               G_CALLBACK (on_reauthentication_verification_complete),
+                                               request);
++        // Drop the back-reference of nested session.
++        // See <https://gitlab.gnome.org/GNOME/gdm/-/merge_requests/422/diffs?commit_id=344fdf8a3cc96b76cd5d5078275d80f16d95dfc5>.
++        gdm_session_close (request->session);
+         g_clear_object (&request->session);
+         g_slice_free (ReauthenticationRequest, request);
+ }

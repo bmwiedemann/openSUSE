@@ -69,6 +69,8 @@ Patch3:         gdm-service-keytable.patch
 Patch4:         gdm-fix-tty1-mode.patch
 # PATCH-FIX-UPSTREAM gdm-timeout-for-plymouth-quit.patch bsc#1270027 glgo#GNOME/gdm!414 xwang@suse.com -- Use a separate timeout for the plymouth quit
 Patch5:         gdm-timeout-for-plymouth-quit.patch
+# PATCH-FIX-UPSTREAM gdm-fix-leaks-of-nested-session.patch bsc#1289231 glgo#GNOME/gdm!422 alynx.zhou@suse.com -- Fix leaks of nested reauthentication session
+Patch6:         gdm-fix-leaks-of-nested-session.patch
 
 ### NOTE: Keep please SLE-only patches at bottom (starting on 1000).
 # PATCH-FIX-SLE gdm-disable-gnome-initial-setup.patch bnc#1067976 qzhao@suse.com -- Disable gnome-initial-setup runs before gdm, g-i-s will only serve for CJK people to choose the input-method after login.

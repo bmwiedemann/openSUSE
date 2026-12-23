@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 17 02:38:01 UTC 2026 - Alynx Zhou <alynx.zhou@suse.com>
+
+- Add gdm-fix-leaks-of-nested-session.patch: Fix leaks of nested
+  reauthentication sessions. (bsc#1289231, glgo#GNOME/gdm!422)
+
+-------------------------------------------------------------------
 Tue Nov 24 22:29:01 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 51.2:

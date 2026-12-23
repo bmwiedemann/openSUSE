@@ -2651,4 +2651,13 @@
 - Refresh patches with quilt.</comment>
     <requestid>1400516</requestid>
   </revision>
+  <revision rev="309" vrev="2">
+    <srcmd5>d9ceea79973b5704676241f074f5be0d</srcmd5>
+    <version>51.2</version>
+    <time>1798036489</time>
+    <user>dimstar_suse</user>
+    <comment>- Add gdm-fix-leaks-of-nested-session.patch: Fix leaks of nested
+  reauthentication sessions. (bsc#1289231, glgo#GNOME/gdm!422)</comment>
+    <requestid>1407862</requestid>
+  </revision>
 </revisionlist>
