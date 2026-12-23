@@ -29,6 +29,14 @@ URL:            http://djvu.sourceforge.net
 Source:         https://downloads.sourceforge.net/djvu/%{name}-%{version}.tar.gz
 # CVE-2021-3500 [bsc#1186253], Stack overflow in function DJVU:DjVuDocument:get_djvu_file() via crafted djvu file
 Patch4:         djvulibre-CVE-2021-3500.patch
+# CVE-2026-145798 [bsc#1295783], Denial of Service via uncontrolled recursion in thumbnail processing
+Patch5:         djvulibre-CVE-2026-145798.patch
+# CVE-2026-145799 [bsc#1295782], Denial of Service via infinite loop in message parsing
+Patch6:         djvulibre-CVE-2026-145799.patch
+# CVE-2026-146832 [bsc#1295784], Denial of Service via infinite loop in GURL:beautify_path()
+Patch7:         djvulibre-CVE-2026-146832.patch
+# CVE-2026-149829 [bsc#1295788], path traversal vulnerability that allows attackers to read local files by supplying crafted DIRM component ids
+Patch8:         djvulibre-CVE-2026-149829.patch
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  hicolor-icon-theme

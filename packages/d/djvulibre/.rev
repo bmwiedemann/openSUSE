@@ -432,4 +432,12 @@
     <comment>CVE-2021-46312, [bsc#1214672]</comment>
     <requestid>1356382</requestid>
   </revision>
+  <revision rev="49" vrev="2">
+    <srcmd5>5c73e873eee478f3582c46f8ee5327c9</srcmd5>
+    <version>3.5.30</version>
+    <time>1798036465</time>
+    <user>dimstar_suse</user>
+    <comment>[bsc#1295782], [bsc#1295783], [bsc#1295784], [bsc#1295788], CVE-2026-145798, CVE-2026-145799, CVE-2026-146832, CVE-2026-149829</comment>
+    <requestid>1407726</requestid>
+  </revision>
 </revisionlist>
