@@ -38,8 +38,6 @@ Source99:       qt6-imageformats-rpmlintrc
 BuildRequires:  libtiff-devel
 BuildRequires:  pkgconfig
 BuildRequires:  cmake(Qt6Gui) = %{real_version}
-BuildRequires:  pkgconfig(jasper)
-BuildRequires:  pkgconfig(libmng)
 BuildRequires:  pkgconfig(libwebp)
 %if "%{qt6_flavor}" == "docs"
 BuildRequires:  qt6-tools
@@ -47,7 +45,7 @@ BuildRequires:  qt6-tools
 %endif
 
 %description
-Plugins for additional image formats: TIFF, MNG, TGA, WEBP, WBMP
+Plugins for additional image formats: TIFF, TGA, WEBP, WBMP
 
 %if !%{qt6_docs_flavor}
 
@@ -56,8 +54,6 @@ Summary:        Qt 6 ImageFormats - Development files
 Requires:       libtiff-devel
 Requires:       qt6-imageformats = %{version}
 Requires:       cmake(Qt6Gui) = %{real_version}
-Requires:       pkgconfig(jasper)
-Requires:       pkgconfig(libmng)
 Requires:       pkgconfig(libwebp)
 
 %description devel
@@ -79,13 +75,13 @@ Development files for the Qt 6 ImageFormats plugins.
 
 %if !%{qt6_docs_flavor}
 
+rm %{buildroot}%{_qt6_cmakedir}/Qt6/{FindLibmng,FindWrapJasper}.cmake
+
 %files
 %license LICENSES/*
 %{_qt6_pluginsdir}/imageformats/
 
 %files devel
-%{_qt6_cmakedir}/Qt6/FindLibmng.cmake
-%{_qt6_cmakedir}/Qt6/FindWrapJasper.cmake
 %{_qt6_cmakedir}/Qt6/FindWrapWebP.cmake
 %{_qt6_cmakedir}/Qt6Gui/*
 

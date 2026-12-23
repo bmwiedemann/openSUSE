@@ -359,4 +359,12 @@
     <comment>Qt 6.12.1 (forwarded request 1400441 from krop)</comment>
     <requestid>1400906</requestid>
   </revision>
+  <revision rev="46" vrev="2">
+    <srcmd5>4bd7bb824c7efaa4e76a59e400443f31</srcmd5>
+    <version>6.12.1</version>
+    <time>1798036431</time>
+    <user>dimstar_suse</user>
+    <comment>- Stop building the mng and jpeg2000 plugins</comment>
+    <requestid>1408095</requestid>
+  </revision>
 </revisionlist>
