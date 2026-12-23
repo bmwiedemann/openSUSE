@@ -16,8 +16,9 @@
 #
 
 
+%{?sle15_python_module_pythons}
 Name:           osdlyrics
-Version:        0.5.16
+Version:        0.6.2
 Release:        0
 Summary:        A third-party lyrics display program
 License:        GPL-3.0-or-later
@@ -31,15 +32,14 @@ BuildRequires:  hicolor-icon-theme
 BuildRequires:  intltool
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(appindicator-0.1)
+BuildRequires:  pkgconfig(ayatana-appindicator3-0.1)
 BuildRequires:  pkgconfig(dbus-glib-1)
-BuildRequires:  pkgconfig(gtk+-2.0)
+BuildRequires:  pkgconfig(gtk+-3.0)
 BuildRequires:  pkgconfig(libcurl)
-BuildRequires:  pkgconfig(libglade-2.0)
 BuildRequires:  pkgconfig(libnotify)
-BuildRequires:  pkgconfig(python3)
+# BuildRequires:  pkgconfig(python3)
 BuildRequires:  pkgconfig(sqlite3)
-Requires:       gtk2
+BuildRequires:  python-rpm-macros
 Requires:       python3-chardet
 Requires:       python3-pycurl
 Requires:       sqlite3

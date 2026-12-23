@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 23 13:25:39 UTC 2026 - Hillwood Yang <hillwood@opensuse.org>
+
+- Update version to 0.6.2
+  * Migrate to gtk3. gtk2 is EOF
+
+-------------------------------------------------------------------
 Sat Oct 17 16:47:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.5.16:
