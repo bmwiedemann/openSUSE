@@ -2652,4 +2652,13 @@ for 12.3</comment>
 - fix SuSEconfig.polkit-permissions</comment>
     <requestid>1404444</requestid>
   </revision>
+  <revision rev="283" vrev="1">
+    <srcmd5>ddd2b4fa9d531f0423f5ef5e25c78448</srcmd5>
+    <version>1550+20261222.d12494e</version>
+    <time>1798036426</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1550+20261222.d12494e:
+  * profiles: add pull-custom-root action for systemd v262.3 (bsc#1297136)</comment>
+    <requestid>1408067</requestid>
+  </revision>
 </revisionlist>
