@@ -19,7 +19,7 @@
 %global __nodejs_provides %{nil}
 %global __nodejs_requires %{nil}
 Name:           codenomad
-Version:        2.0.5
+Version:        2.0.7
 Release:        0
 Summary:        AI coding command center (Rune desktop)
 # Upstream is MIT. License derived over the shipped trees (offline cargo metadata reachability for codenomad-rune-app on Linux+wasm32 and codenomad-rs, 400+279 crates; offered alternatives listed, as before).
@@ -27,7 +27,7 @@ Summary:        AI coding command center (Rune desktop)
 License:        MIT AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND ISC AND BSD-3-Clause AND 0BSD AND MIT-0 AND CC0-1.0 AND Unicode-3.0 AND Zlib AND Unlicense AND CDLA-Permissive-2.0 AND BSL-1.0 AND OFL-1.1 AND GPL-2.0-only AND LGPL-2.1-or-later AND MPL-2.0
 URL:            https://github.com/NeuralNomadsAI/CodeNomad
 Source0:        %{name}-%{version}.tar.gz
-# Root-workspace vendor tree: /usr/lib/obs/service/cargo_vendor --src CodeNomad-2.0.5 --outdir vendor-out --compression zst --tag crates --update false
+# Root-workspace vendor tree: /usr/lib/obs/service/cargo_vendor --src CodeNomad-2.0.7 --outdir vendor-out --compression zst --tag crates --update false
 # Repack: only rune-highlights' highlights.wasm removed (+.cargo-checksum.json repair), rebuilt in %%build from Source5.
 Source1:        vendor-crates.tar.zst
 # server-rs vendor tree (standalone workspace): the OBS service cannot vendor it (path dep codenomad-tls-pin escapes its temp root), so plain (cd packages/server-rs && cargo vendor --locked vendor-server-out), repacked under vendor-crates/ and kept as a separate tree (%%prep appends its source replacement).
@@ -39,8 +39,8 @@ Source3:        vendor-wbindgen.tar.zst
 Source4:        wasm-bindgen-cli-0.2.130.tar.gz
 # @pierre/highlights 0.7.0 WAT sources (packages/highlights/src + packages/wat-tools/{core.ts,highlights.ts,index.ts,wat} of pierre tag highlights-v0.7.0, repacked); wat-tools patched via Source15 to drive system wat2wasm (Source7) - its unoptimized output is what rune-highlights embeds.
 Source5:        pierre-highlights-0.7.0.tar.gz
-# Rune tools/mermaid-wasm + crates/rune-mermaid (+ rune-alloc sort.rs/sort_tests.rs) subtree at the Cargo.toml-pinned rev (1e46fcb9, repacked); builds mermaid.wasm in %%build.
-Source6:        rune-1e46fcb9-tools.tar.gz
+# Rune tools/mermaid-wasm + crates/rune-mermaid (+ rune-alloc sort.rs/sort_tests.rs) subtree at the Cargo.toml-pinned rev (ab03fbb1, repacked); builds mermaid.wasm in %%build.
+Source6:        rune-ab03fbb1-tools.tar.gz
 # wabt 1.0.39 sources (@pierre/highlights' pinned version; no Factory package; two unused .wasm test modules stripped at repack), built in %%build for wat2wasm only: https://github.com/WebAssembly/wabt/archive/refs/tags/1.0.39.tar.gz
 Source7:        wabt-1.0.39.tar.gz
 # PicoSHA2 header at wabt 1.0.39's submodule pin (the GitHub archive
@@ -83,9 +83,6 @@ Patch0:         %{name}-esbuild-plugin-build.patch
 # (favicon overlay + icon resizes, cosmetic), redirect the mermaid
 # guest to Source6, fix the versioned path.
 Patch1:         %{name}-offline-web-bundle.patch
-# PATCH-FIX-UPSTREAM codenomad-binding-tests-harness.patch: backport
-# NeuralNomadsAI/CodeNomad#3375 -- six binding_tests harness failures.
-Patch2:         %{name}-binding-tests-harness.patch
 # Distro default Node.js via nodejs-common file deps (boo#1289933):
 # literal paths - the scheduler does not expand the bindir macro
 # here. Build time only: the web bundle scripts run under it.

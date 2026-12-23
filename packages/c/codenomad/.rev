@@ -78,4 +78,12 @@
 - Restore Windows vendor prebuilts as other-platform files.</comment>
     <requestid>1408008</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>7766efe3285981ebc1fbbfd7a375424e</srcmd5>
+    <version>2.0.7</version>
+    <time>1798036571</time>
+    <user>dimstar_suse</user>
+    <comment>Update codenomad to 2.0.7: live shell output, Direct native window, HTTPS terminal pairing, dropped binding-tests patch now in-tree.</comment>
+    <requestid>1408208</requestid>
+  </revision>
 </revisionlist>
