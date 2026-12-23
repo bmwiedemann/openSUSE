@@ -6,13 +6,13 @@ Sat Dec 19 10:59:01 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
   2.00 2026-12-18
   	- New stable release that remediates CVE-2026-92292 in Net::SSLeay::Handle,
-  	  which was not fully remediated in version 1.98.
+  	  which was not fully remediated in version 1.98. [bsc#1296996]
   1.98 2026-12-18
   	- New stable release incorporating all changes from developer releases 1.97_01
   	  to 1.97_03.
   	- Summary of major changes since version 1.96:
   	  - The remediation of CVE-2026-92292, a medium-severity injection
-  	    vulnerability in all prior versions of Net::SSLeay::Handle.
+  	    vulnerability in all prior versions of Net::SSLeay::Handle. [bsc#1296996]
   	  - Official support for all stable releases of OpenSSL 4.0 and 4.1 and
   	    LibreSSL 4.3 and 4.4.
   	  - The exposure of libssl's get0_verified_chain function, which returns the
