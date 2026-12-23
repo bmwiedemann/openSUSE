@@ -758,4 +758,12 @@ Features:
     <comment>Fly-by update via Geckopit (forwarded request 1396839 from dimstar)</comment>
     <requestid>1396840</requestid>
   </revision>
+  <revision rev="67" vrev="1">
+    <srcmd5>56bc440b6d8c1224278b514fa7767826</srcmd5>
+    <version>1.2.4</version>
+    <time>1798036467</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1407738</requestid>
+  </revision>
 </revisionlist>

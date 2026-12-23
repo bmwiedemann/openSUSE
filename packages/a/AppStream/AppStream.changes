@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Mon Dec 21 09:00:20 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 1.2.4:
+  * Features:
+    + Spdx: Handle boolean operators in free-license expressions
+    + Pool: Build a new cache on refresh and swap it in when it is complete
+  * Bugfixes:
+    + Qt: Fix a bunch of typos
+    + Qt: Fix crash if pool is deleted before an async operation completes
+    + Qt: Disconnect from the C pool's ::changed signal on destruction
+    + Add a bunch of missing GIR annotations for nullable return values or
+      parameters
+    + Pool: Emit ::changed in the main context, after releasing the lock
+    + Pool: Emit ::changed on load, clear and add_components too
+    + Pool: Query a reference to the cache instead of holding the pool lock
+    + Pool: Own file monitors in the pool, and set them up in the caller's
+      context
+    + Cache: Fix crash and deadlock when adding components multiple times
+    + Cache: Don't write a file for components that only exist in memory
+    + Launchable: Ignore duplicate entries, and have the validator warn about
+      them
+    + Compose: Load SVGs at their correct native size with libvips >= 8.19
+    + Spdx: Convert license IDs individually and treat LicenseRef-free as free
+      again
+    + Spdx: Strictly check the syntax of license expressions
+    + Gcve: Accept all GCVE IDs that numbering authorities may reasonably use
+  * Eike Hein, Matthias Klumpp: Compose: Fix potential crashes when
+    encountering bad QM translations
+
+-------------------------------------------------------------------
 Wed Nov 11 09:59:23 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 1.2.3:

@@ -31,7 +31,7 @@
 %define libAppStreamQt_sover 3
 %define libappstream_compose_sover 1
 Name:           AppStream
-Version:        1.2.3
+Version:        1.2.4
 Release:        0
 Summary:        Tools and libraries to work with AppStream metadata
 License:        LGPL-2.1-or-later
