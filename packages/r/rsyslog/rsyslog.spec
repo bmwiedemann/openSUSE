@@ -257,6 +257,7 @@ Patch19:        0005-imklog-escape-control-characters-in-kernel-messages.patch
 Patch20:        0006-gtls-match-x509-name-peers-only-against-the-real-CN-.patch
 Patch21:        0007-imudp-enforce-hostname-based-UDP-sender-ACLs.patch
 Patch22:        0008-imuxsock-close-received-SCM_RIGHTS-descriptors.patch
+Patch23:        rsyslog-GHSA-2vfx-pj53-8x2c.patch
 
 # this is a dirty hack since % dir does only work for the specified directory and nothing above
 # but I want to be able to switch this to /etc/apparmor.d once the profiles received more testing

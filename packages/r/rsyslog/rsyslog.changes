@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 21 07:57:52 UTC 2026 - Thomas Blume <Thomas.Blume@suse.com>
+
+- VUL-0: rsyslog: omusrmsg: local users can make rsyslogd overwrite files as root
+  (GHSA-2vfx-pj53-8x2c, bsc#1295957)
+  * rsyslog-GHSA-2vfx-pj53-8x2c.patch
+
+-------------------------------------------------------------------
 Tue Dec  8 08:12:17 UTC 2026 - Thomas Blume <thomas.blume@suse.com>
 
 - fix several security bugs
