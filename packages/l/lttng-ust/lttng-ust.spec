@@ -125,6 +125,9 @@ export PYTHON=python3
 find %{buildroot} -type f -name "*.la" -delete -print
 %python3_fix_shebang
 
+%check
+%make_build check
+
 %post -n liblttng-ust%{sover} -p /sbin/ldconfig
 
 %postun -nliblttng-ust%{sover} -p /sbin/ldconfig
