@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 22 20:36:59 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 4.11.0
+  * Now, the operation `FactorizationIntoCSCRCT` uses the proper
+    algorithm extracted from the proof that CT(Z) is the setwise
+    stabilizer of N_0 in RCWA(Z).
+
+-------------------------------------------------------------------
 Mon Oct 12 13:52:41 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 4.10.2
