@@ -18,10 +18,10 @@
 
 %define cpan_name PPI
 Name:           perl-PPI
-Version:        1.293.0
+Version:        1.296.0
 Release:        0
-# 1.293 -> normalize -> 1.293.0
-%define cpan_version 1.293
+# 1.296 -> normalize -> 1.296.0
+%define cpan_version 1.296
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Parse, Analyze and Manipulate Perl (without perl)
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -34,7 +34,7 @@ BuildRequires:  perl-macros
 BuildRequires:  perl(Class::Inspector) >= 1.220
 BuildRequires:  perl(Clone) >= 0.300
 BuildRequires:  perl(List::Util) >= 1.33
-BuildRequires:  perl(Params::Util) >= 1.0
+BuildRequires:  perl(Params::SomeUtil) >= 1.80
 BuildRequires:  perl(Safe::Isa)
 BuildRequires:  perl(Storable) >= 2.17
 BuildRequires:  perl(Task::Weaken)
@@ -47,7 +47,7 @@ BuildRequires:  perl(parent)
 BuildRequires:  perl(version) >= 0.77
 Requires:       perl(Clone) >= 0.300
 Requires:       perl(List::Util) >= 1.33
-Requires:       perl(Params::Util) >= 1.0
+Requires:       perl(Params::SomeUtil) >= 1.80
 Requires:       perl(Safe::Isa)
 Requires:       perl(Storable) >= 2.17
 Requires:       perl(Task::Weaken)

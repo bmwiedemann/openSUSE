@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sun Dec 20 11:01:18 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.296.0 (1.296)
+   see /usr/share/doc/packages/perl-PPI/Changes
+
+  1.296   2026-12-19 17:53:15Z
+  	- fix misparse of - after a module version as a subtraction, as in
+  	  use Sub::Exporter 0.979 -setup (GH#495)
+
+  1.295   2026-12-19 02:51:54Z
+  	- fix misparse of - after a term as a negative number, as in
+  	  length($x)-1 or 1.5-2 (GH#43)
+
+  1.294   2026-12-17 18:52:03Z
+  	- switch from Params::Util to Params::SomeUtil, fixing a bug where
+  	  blessed arrayrefs were misparsed as source code instead of being
+  	  rejected (RT#75561)
+  	- report an unknown object or reference passed to PPI::Document->new
+  	  as such, instead of an earlier error or "Unknown error parsing Perl
+  	  document"
+
+-------------------------------------------------------------------
 Wed Dec 16 01:15:56 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.293.0 (1.293)
