@@ -1,5 +1,5 @@
---- a/export.sh	1970-01-01 01:00:00.000000000 +0100
-+++ b/export.sh	2026-08-24 14:52:55.078427300 +0200
+--- /dev/null
++++ b/export.sh
 @@ -0,0 +1,10 @@
 +#!/bin/bash
 +
@@ -11,12 +11,15 @@
 +git df v1.20.0 > ngtcp2.patch
 +mv ngtcp2.patch ../curl-impersonate/patches/ngtcp2.patch
 +
---- a/lib/includes/ngtcp2/ngtcp2.h	2026-08-24 14:52:28.535774953 +0200
-+++ b/lib/includes/ngtcp2/ngtcp2.h	2026-08-24 14:52:55.079196506 +0200
-@@ -1474,6 +1474,25 @@
- /**
-  * @struct
-  *
+--- a/lib/includes/ngtcp2/ngtcp2.h
++++ b/lib/includes/ngtcp2/ngtcp2.h
+@@ -1482,6 +1482,25 @@ typedef struct ngtcp2_version_info {
+ #define NGTCP2_TRANSPORT_PARAMS_V1 1
+ #define NGTCP2_TRANSPORT_PARAMS_VERSION NGTCP2_TRANSPORT_PARAMS_V1
+ 
++/**
++ * @struct
++ *
 + * :type:`ngtcp2_transport_params_raw` represents the raw serialized
 + * QUIC transport parameters.
 + */
@@ -33,16 +36,15 @@
 +  size_t len;
 +} ngtcp2_transport_params_raw;
 +
-+/**
-+ * @struct
-+ *
-  * :type:`ngtcp2_transport_params` represents QUIC transport
-  * parameters.
-  */
-@@ -4940,6 +4959,36 @@
- 
  /**
-  * @function
+  * @struct
+  *
+@@ -5019,6 +5038,36 @@ NGTCP2_EXTERN int ngtcp2_conn_set_local_transport_params_versioned(
+   ngtcp2_conn *conn, int transport_params_version,
+   const ngtcp2_transport_params *params);
+ 
++/**
++ * @function
 + *
 + * `ngtcp2_conn_set_local_transport_params_raw` sets pre-serialized
 + * local transport parameters.  If this function succeeds,
@@ -71,15 +73,13 @@
 +NGTCP2_EXTERN int ngtcp2_conn_set_local_transport_params_raw(
 +  ngtcp2_conn *conn, const ngtcp2_transport_params_raw *params);
 +
-+/**
-+ * @function
+ /**
+  * @function
   *
-  * .. warning::
-  *
---- a/lib/ngtcp2_conn.c	2026-08-24 14:52:28.534729392 +0200
-+++ b/lib/ngtcp2_conn.c	2026-08-24 14:52:55.081864399 +0200
-@@ -1144,6 +1144,11 @@
-   p->version_info_present = 1;
+--- a/lib/ngtcp2_conn.c
++++ b/lib/ngtcp2_conn.c
+@@ -1195,6 +1195,11 @@ static int pktns_has_pending_transmission(const ngtcp2_pktns *pktns) {
+                    !ngtcp2_strm_streamfrq_empty(&pktns->crypto.strm));
  }
  
 +static void conn_clear_local_transport_params_raw(ngtcp2_conn *conn) {
@@ -90,7 +90,7 @@
  static void conn_update_skip_pkt(ngtcp2_conn *conn, ngtcp2_pktns *pktns) {
    const int64_t min_gap = 3;
    uint8_t r;
-@@ -1811,6 +1816,7 @@
+@@ -1876,6 +1881,7 @@ void ngtcp2_conn_del(ngtcp2_conn *conn) {
    ngtcp2_mem_free(conn->mem, conn->crypto.decrypt_buf.base);
    ngtcp2_mem_free(conn->mem, conn->crypto.decrypt_hp_buf.base);
    ngtcp2_mem_free(conn->mem, (uint8_t *)conn->local.settings.token);
@@ -98,7 +98,7 @@
  
    ngtcp2_crypto_km_del(conn->crypto.key_update.old_rx_ckm, conn->mem);
    ngtcp2_crypto_km_del(conn->crypto.key_update.new_rx_ckm, conn->mem);
-@@ -11942,11 +11948,51 @@
+@@ -12468,11 +12474,51 @@ int ngtcp2_conn_set_local_transport_params_versioned(
      return NGTCP2_ERR_INVALID_STATE;
    }
  
@@ -150,7 +150,7 @@
  int ngtcp2_conn_commit_local_transport_params(ngtcp2_conn *conn) {
    const ngtcp2_mem *mem = conn->mem;
    ngtcp2_transport_params *params = &conn->local.transport_params;
-@@ -12013,6 +12059,16 @@
+@@ -12539,6 +12585,16 @@ ngtcp2_ssize ngtcp2_conn_encode_local_transport_params(ngtcp2_conn *conn,
  ngtcp2_ssize ngtcp2_conn_encode_local_transport_params2(const ngtcp2_conn *conn,
                                                          uint8_t *dest,
                                                          size_t destlen) {
@@ -167,9 +167,9 @@
    return ngtcp2_transport_params_encode(dest, destlen,
                                          &conn->local.transport_params);
  }
---- a/lib/ngtcp2_conn.h	2026-08-24 14:52:28.533935115 +0200
-+++ b/lib/ngtcp2_conn.h	2026-08-24 14:52:55.082724453 +0200
-@@ -510,6 +510,9 @@
+--- a/lib/ngtcp2_conn.h
++++ b/lib/ngtcp2_conn.h
+@@ -535,6 +535,9 @@ struct ngtcp2_conn {
      /* transport_params is the local transport parameters.  It is used
         for Short packet only. */
      ngtcp2_transport_params transport_params;
@@ -179,9 +179,9 @@
    } local;
  
    struct {
---- a/tests/ngtcp2_conn_test.c	2026-08-24 14:52:28.527989902 +0200
-+++ b/tests/ngtcp2_conn_test.c	2026-08-24 14:52:55.084864420 +0200
-@@ -97,6 +97,7 @@
+--- a/tests/ngtcp2_conn_test.c
++++ b/tests/ngtcp2_conn_test.c
+@@ -101,6 +101,7 @@ static const MunitTest tests[] = {
    munit_void_test(test_ngtcp2_conn_recv_version_negotiation),
    munit_void_test(test_ngtcp2_conn_send_initial_token),
    munit_void_test(test_ngtcp2_conn_set_remote_transport_params),
@@ -189,11 +189,10 @@
    munit_void_test(test_ngtcp2_conn_write_connection_close),
    munit_void_test(test_ngtcp2_conn_write_application_close),
    munit_void_test(test_ngtcp2_conn_rtb_reclaim_on_pto),
-@@ -13267,6 +13268,90 @@
- 
+@@ -17496,6 +17497,90 @@ void test_ngtcp2_conn_set_remote_transport_params(void) {
    ngtcp2_conn_del(conn);
  }
-+
+ 
 +void test_ngtcp2_conn_set_local_transport_params_raw(void) {
 +  ngtcp2_conn *conn;
 +  ngtcp2_transport_params params, decoded_params;
@@ -277,12 +276,13 @@
 +
 +  ngtcp2_conn_del(conn);
 +}
- 
++
  void test_ngtcp2_conn_write_connection_close(void) {
    ngtcp2_conn *conn;
---- a/tests/ngtcp2_conn_test.h	2026-08-24 14:52:28.529036841 +0200
-+++ b/tests/ngtcp2_conn_test.h	2026-08-24 14:52:55.086088732 +0200
-@@ -91,6 +91,7 @@
+   uint8_t buf[1200];
+--- a/tests/ngtcp2_conn_test.h
++++ b/tests/ngtcp2_conn_test.h
+@@ -95,6 +95,7 @@ munit_void_test_decl(test_ngtcp2_conn_get_active_dcid)
  munit_void_test_decl(test_ngtcp2_conn_recv_version_negotiation)
  munit_void_test_decl(test_ngtcp2_conn_send_initial_token)
  munit_void_test_decl(test_ngtcp2_conn_set_remote_transport_params)

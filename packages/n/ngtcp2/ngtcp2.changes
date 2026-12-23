@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Mon Dec 21 06:54:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.27.0:
+  * Add NGTCP2_ERR_EXCESSIVE_LOAD and
+    NGTCP2_WRITE_STREAM_FLAG_ALLOW_TAIL_SPLIT_MERGE
+  * Buffer 0-RTT packets until the Handshake rx key is
+    installed; handle 0RTT secret on HRR
+  * Enforce encryption limits, limit NEW_TOKEN frames and
+    deal with too many CRYPTO vectors / retransmissions
+  * PING is always PTO eliciting; do not reset pto_count
+    under the amplification limit; fix PTO probe padding
+  * Fix path validation stalls, migration, preferred-address
+    CID verification and DCID status / reuse handling
+  * BBR and CUBIC updates: delivery rate, startup/recovery
+    exits, persistent congestion, app-limited detection
+  * Process ECN/lost before acked packets; do not resend
+    reset streams; extend stream window on RESET_STREAM
+  * Update qlog to the latest draft; optimize pq/ksl/map
+  * crypto: check unread data (ossl), clear boringssl key
+- Rebase curl-impersonate.patch and
+  ngtcp2-boringssl-shared.patch for the new sources
+
+-------------------------------------------------------------------
 Mon Nov  2 13:30:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.26.0:

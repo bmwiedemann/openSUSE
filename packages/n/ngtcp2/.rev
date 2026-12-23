@@ -417,4 +417,12 @@ soname-check.sh clean over all 8 packages, source_validator rc0.</comment>
     <comment>Update ngtcp2 to 1.26.0: new stream APIs, flow-control and CUBIC fixes, rebased patches, no soname change.</comment>
     <requestid>1394472</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>1107e70d6854063d0f59e00a50364dd4</srcmd5>
+    <version>1.27.0</version>
+    <time>1798036452</time>
+    <user>dimstar_suse</user>
+    <comment>Update ngtcp2 to 1.27.0: BBR/CUBIC, path/DCID and qlog fixes; sonames unchanged.</comment>
+    <requestid>1407670</requestid>
+  </revision>
 </revisionlist>
