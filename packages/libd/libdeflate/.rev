@@ -178,4 +178,41 @@
     it is built as a subproject.</comment>
     <requestid>1394332</requestid>
   </revision>
+  <revision rev="19" vrev="1">
+    <srcmd5>4a1ea2336f7feaa9772e1ae6e0953da4</srcmd5>
+    <version>1.27</version>
+    <time>1798036410</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 1.27:
+  * Significantly improved compression and decompression
+    performance, due to a variety of different optimizations.
+    The speedup varies by compression level, compiler, CPU, and
+    source data.
+  * The compressed output remains the same.  Compression speed at
+    levels 1-4 did not change significantly (but decompression got
+    faster regardless of level).
+  * As a tradeoff, memory usage has increased a bit: each
+    compressor at levels 5-9 is now about 30% larger in 64-bit
+    builds (increased from 652 KiB to 844 KiB),
+    or about 10% larger in 32-bit builds.  Each decompressor is
+    now about 70% larger (increased from 11.3 KiB to 19.3 KiB).
+  * The library now uses C11 atomics (when supported by the
+    compiler) to avoid ThreadSanitizer warnings during CPU feature
+    detection and dynamic dispatch.
+  * The `libdeflate-gzip` program now initially creates files
+    with mode `0600`; restores the owner prior to restoring the
+    mode; and strips the setuid, setgid, and sticky bits.
+    This increases safety in certain cases.
+  * The compression and decompression functions now reject sizes
+    above 8 EiB in 64-bit binaries or 2 GiB in 32-bit binaries,
+    to avoid undefined behavior in the C code.  This only applies
+    to cases where a single contiguous buffer is that large; a
+    series of smaller compressed chunks is
+    perfectly fine.
+  * The `*_compress_bound()` functions now clamp the returned
+    size to `SIZE_MAX` if the computed size would have been greater
+    than that.
+  * Added `-DLIBDEFLATE_NO_LIBC_FALLBACKS` support for</comment>
+    <requestid>1408019</requestid>
+  </revision>
 </revisionlist>
