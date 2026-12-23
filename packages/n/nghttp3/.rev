@@ -213,4 +213,12 @@ signature verified against the packaged keyring. (forwarded request 1368497 from
     <comment>Update nghttp3 to 1.19.0</comment>
     <requestid>1394842</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>05785276c45f984da4c3275090e89f37</srcmd5>
+    <version>1.20.0</version>
+    <time>1798036447</time>
+    <user>dimstar_suse</user>
+    <comment>Update nghttp3 to 1.20.0: QPACK/stream limit hardening, CONNECT validation, fixes; soname unchanged at 9.</comment>
+    <requestid>1407659</requestid>
+  </revision>
 </revisionlist>
