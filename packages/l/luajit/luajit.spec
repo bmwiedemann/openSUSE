@@ -41,6 +41,10 @@ Patch0:         riscv64-support.patch
 # From https://salsa.debian.org/lua-team/luajit/-/raw/debian/latest/debian/patches/0004_support_loong64.patch#/loong64-support.patch
 # Add support for loong64 CPU
 Patch1:         loong64-support.patch
+# PATCH-FIX-UPSTREAM ppc64-cont-dispatch-static-base.patch gh#openresty/luajit2!282 mcepl@suse.com
+# Load lj_vm_asm_begin from static dispatch table in cont_dispatch on PPC64
+# (gh#openresty/luajit2#281)
+Patch2:         ppc64-cont-dispatch-static-base.patch
 BuildRequires:  pkgconfig
 BuildRequires:  lua-macros
 Requires:       lib%{name}-%{lib_ver} = %{version}
@@ -175,8 +179,9 @@ export PATH="%{_builddir}/luajit2-%{major}-%{minor}/src:$PATH"
 # SLFO 16.x does not package perl(Test::LongString) yet; tests stay off
 # until it is added.
 %else
-%ifarch s390x
-# s390x has no JIT backend (LJ_ARCH_NOJIT); only the interpreter test can run.
+%ifarch s390x %{power64}
+# s390x and 64-bit PowerPC have no JIT backend (LJ_ARCH_NOJIT); only the
+# interpreter test can run.
 prove t/isarr-interp.t
 %else
 %if 0%{?__isa_bits} == 32
@@ -185,6 +190,8 @@ rm -f t/exdata.t t/exdata2.t
 %endif
 prove t/
 %endif
+# Regression test for PPC64 cont_dispatch SIGILL with active debug.sethook
+luajit -e 'debug.sethook(function() end, "l"); local t = setmetatable({}, { __index = function() return 42 end }); assert(t.x == 42)'
 %endif
 
 %ldconfig_scriptlets -n lib%{name}-%{lib_ver}

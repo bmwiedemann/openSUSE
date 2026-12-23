@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Tue Dec 22 08:42:05 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Add ppc64-cont-dispatch-static-base.patch to fix SIGILL in
+  cont_dispatch on PPC64 when debug.sethook is active during
+  metamethod calls, and add a regression test in %check.
+
+-------------------------------------------------------------------
+Tue Dec 22 00:34:29 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Re-enable LTO on %{power64} and remove temporary debug.sethook
+  smoke test (disabling LTO did not affect the luacov SIGILL).
+
+-------------------------------------------------------------------
+Tue Dec 22 00:17:42 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Disable LTO on %{power64} and add a debug.sethook smoke test in
+  %check to investigate ppc64le SIGILL (132) under line hooks.
+
+-------------------------------------------------------------------
+Mon Dec 21 19:57:25 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Run only the interpreter test (t/isarr-interp.t) in %check on
+  %{power64} as well as s390x; 64-bit PowerPC has no JIT backend
+  (LJ_ARCH_NOJIT).
+
+-------------------------------------------------------------------
 Tue Dec 15 16:35:55 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
 
 - Don't use URLs for Source|Patch from GitHub.

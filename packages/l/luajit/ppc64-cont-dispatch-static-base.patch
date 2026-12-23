@@ -1,0 +1,29 @@
+From: Matej Cepl <mcepl@cepl.eu>
+Subject: PPC64: load lj_vm_asm_begin from static dispatch table in cont_dispatch
+
+On P64 (!LJ_FR2, !LJ_32), setcont() encodes metamethod continuation
+addresses as 32-bit offsets relative to lj_vm_asm_begin. In
+->cont_dispatch, vm_ppc.dasc previously loaded the base address from
+0(DISPATCH), which is the dynamic dispatch table entry for BC_ISLT.
+
+When a line or count debug hook is active (debug.sethook),
+lj_dispatch_update() overwrites GG->dispatch[0..GG_LEN_SDISP-1] with
+lj_vm_inshook. Any subsequent metamethod continuation then jumps to
+lj_vm_inshook + (cont - lj_vm_asm_begin), landing in .rodata and
+crashing with SIGILL.
+
+Load the base address from the static dispatch table slot
+GG_DISP2STATIC(DISPATCH) (GG->dispatch[GG_LEN_DDISP]), which always
+holds lj_vm_asm_begin and is never overwritten by lj_dispatch_update().
+
+--- a/src/vm_ppc.dasc
++++ b/src/vm_ppc.dasc
+@@ -993,7 +993,7 @@ static void build_subroutines(BuildCtx *ctx)
+   |	addi TMP2, RD, WORD_HI-8
+   |   stwx TISNIL, RA, TMP2		// Ensure one valid arg.
+   |.if P64
+-  |   ld TMP3, 0(DISPATCH)
++  |   ld TMP3, GG_DISP2STATIC(DISPATCH)
+   |.endif
+   |.if FFI
+   |  ble >1

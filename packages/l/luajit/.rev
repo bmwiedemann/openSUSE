@@ -549,4 +549,12 @@
     <comment>Don't use URLs for Source|Patch from GitHub.</comment>
     <requestid>1406271</requestid>
   </revision>
+  <revision rev="23" vrev="2">
+    <srcmd5>d3b9888de33620946622fd523c79c3df</srcmd5>
+    <version>2.1.20261023</version>
+    <time>1798036399</time>
+    <user>dimstar_suse</user>
+    <comment>Fix ppc64le builds: run only interpreter test in %check on %{power64} (LJ_ARCH_NOJIT) and add ppc64-cont-dispatch-static-base.patch (gh#openresty/luajit2#281, gh#openresty/luajit2!282) fixing SIGILL in cont_dispatch under debug.sethook.</comment>
+    <requestid>1407991</requestid>
+  </revision>
 </revisionlist>
