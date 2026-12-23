@@ -2208,4 +2208,30 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1400580</requestid>
   </revision>
+  <revision rev="156" vrev="1">
+    <srcmd5>72d6029d99378a860c201197f7eed91f</srcmd5>
+    <version>4.18.0+git144.a974430c</version>
+    <time>1798036440</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 4.18.0+git144.a974430c: (jsc#PED-17203)
+  * OCPBUGS-99055: podman-etcd: detect zero-endpoint case in detect_cluster_leadership_loss (#2234)
+  * powervs-subnet: Add support for trusted profiles (#2237)
+  * OCPBUGS-132159, OCPBUGS-140609: podman-etcd: cut fencing recovery time, bound stop to the Pacemaker timeout
+  * azure-sap-zone: Harden Run Command output validation and SAP process parsing
+  * ibm-cloud-vpc-cr-vip: add local OS support (#2232)
+  * azure-sap-zone: format application scripts without autoconf-style tokens
+  * azure-sap-zone: use 30-second monitor intervals in examples
+  * IPaddr2: new 'metric' parameter and fix auto-discovery of metric
+  * portblock: check tickle options against the configured action
+  * azure-sap-zone: keep phase state transient and recover lost progress
+  * azure-sap-zone: avoid redundant non-primary phase writes
+  * azure-sap-zone: retry delayed SAP preparation
+  * azure-sap-zone: require acknowledged SAP activation
+  * azure-sap-zone: validate SAP system IDs consistently
+  * azure-sap-zone: fail safely on CRM command errors
+  * azure-sap-zone: add bounded operation diagnostics
+  * azure-sap-zone: support trace_ra and trace_dir
+  * exportfs: fix whitespace handling in export directories</comment>
+    <requestid>1408111</requestid>
+  </revision>
 </revisionlist>
