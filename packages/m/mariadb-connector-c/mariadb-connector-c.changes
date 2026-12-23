@@ -1,4 +1,44 @@
 -------------------------------------------------------------------
+Sat Dec 12 07:16:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to release 3.4.12:
+  * Memory-safety hardening: heap overflow in statement field
+    allocation (CONC-871), stack overflow in ma_fcvt (CONC-870),
+    out-of-bounds reads in dynamic-column handling (CONC-858,
+    CONC-863, CONC-869), compression info (CONC-859),
+    collation data (CONC-868) and binary-row parsing (CONC-861)
+  * TLS: certificate without CA treated as trusted (CONC-865);
+    GnuTLS loads CRLs from the ssl_crlpath directory (CONC-852)
+  * Replication/binlog: safe length-decoding macro, truncated
+    packet checks when reading bound parameter values
+  * Result callback with end pointer (CONC-i860), dyncol leak
+    fix (CONC-i864), vector insert on big endian (CONC-867)
+
+-------------------------------------------------------------------
+Tue Oct 27 18:38:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to release 3.4.11 (3.4.10 shipped only inside
+  MariaDB Server, so it is skipped):
+  * CVE-2026-107819: auth-switch cleartext password leak on
+    TLS hostname failure (CONC-846, boo#1284994)
+  * CONC-821: keep bound lengths for NULL fetches, fixing the
+    mysql_stmt_bind_result regression; drop ead038d.patch, now
+    upstream (bsc#1273612)
+  * Heap over-reads fixed in row parsing (CONC-842), truncated
+    metadata (CONC-847), GSSAPI packets (CONC-850) and
+    init_read_hdr (CONC-844)
+  * TLS fixes: error-map parity OpenSSL/GnuTLS (CONC-853),
+    honor ssl_ca with verification off (CONC-854), no
+    revalidation after COM_CHANGE_USER (CONC-626)
+  * Resource limits: pre-auth reassembly cap (CONC-835),
+    PBKDF2 stall fix (CONC-838), clamp field lengths
+    (CONC-820), cap columns at 0xFFFFF (CONC-840)
+  * Non-blocking sockets unify sync/async I/O (CONC-828);
+    replication fuzzer fixes (CONC-827, CONC-829)
+  * Further replication/binlog API fixes; many more fixes and
+    improvements, see upstream's release notes for the full list
+
+-------------------------------------------------------------------
 Mon Sep  7 14:53:05 UTC 2026 - Adam Majer <adam.majer@suse.de>
 
 - ead038d.patch: fix regresssion in mysql_stmt_bind_result (bsc#1273612)
@@ -679,4 +719,3 @@ Thu Mar 23 10:56:02 UTC 2017 - adam.majer@suse.de
 Mon Aug 22 14:57:06 UTC 2016 - mrueckert@suse.de
 
 - initial package
-
