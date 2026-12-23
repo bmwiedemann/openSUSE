@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 23 07:01:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.4.2:
+  * Promote get_file_blame out of Insiders mode
+  * Optional fields parameter (dot notation for nested
+    fields) for the Dependabot, code scanning and
+    secret scanning alert list tools
+  * Opt-in public file downloads (files_extension)
+    and raw get_files patches (get_files_raw_patch)
+  * get_commit reports more-files pagination
+  * Opt-in safe tool-call logging without arguments
+    or response content
+  * Copilot: approval before issue assignment,
+    verified review requests, opt-in issue-to-fix
+    review prompt
+  * Configurable HTTP log levels, opt-in search_code
+    408 retry, SHA-256 object IDs in get_file_contents
+  * Resolve deprecated tool-exclusion aliases; ignore
+    late OAuth elicitation declines; no new tools
+- Vendored Go modules unchanged (go.mod/go.sum and
+  vendor tree identical to 2.4.1); go floor stands
+
+-------------------------------------------------------------------
 Fri Dec 18 07:04:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.4.1 (and 2.4.0, which it adds repository
