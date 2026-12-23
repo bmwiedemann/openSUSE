@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec 23 05:51:44 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.87.0:
+  * feat(build): separate operations summary from the running time
+    line
+  * feat(build): print operations statistics by default
+- Update to version 2.86.0:
+  * feat: warn that werf v2 support ends on June 1, 2027 (#8220)
+
+-------------------------------------------------------------------
 Sat Dec 19 07:57:10 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.85.2:
