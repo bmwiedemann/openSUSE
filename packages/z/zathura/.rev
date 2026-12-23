@@ -264,4 +264,12 @@
     <comment>Update zathura to 2026.10.23.</comment>
     <requestid>1392545</requestid>
   </revision>
+  <revision rev="30" vrev="1">
+    <srcmd5>a03787294d937476a42e5b1c21e95b58</srcmd5>
+    <version>2026.12.22</version>
+    <time>1798036556</time>
+    <user>dimstar_suse</user>
+    <comment>Update zathura to 2026.12.22: plugin API 9/10, gtk4 &gt;= 4.18, new sandbox test patch.</comment>
+    <requestid>1408166</requestid>
+  </revision>
 </revisionlist>

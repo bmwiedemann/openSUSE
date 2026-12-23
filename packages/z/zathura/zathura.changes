@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 23 06:33:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2026.12.22:
+  * Add visual-mode keyboard text selection spanning
+    pages, with visual-caret-color and
+    visual-flash-duration settings
+  * Preview link targets on hover (link-preview);
+    improve fractional-scale scrolling and dragging
+  * Fix page positioning while loading, selections
+    after jumps, resolution on monitor moves, SyncTeX
+    startup search and search wraparound
+  * Fix window-close crashes, mouse mappings, uppercase
+    quickmarks and memory leaks; enforce cache limit
+  * Prevent argument injection in links/commands and
+    validate link targets
+  * Tighten seccomp/landlock sandboxing (block abstract
+    and Unix sockets); fix cb/signatures/RISC-V
+  * Require gtk4 >= 4.18; raise plugin API/ABI to 9/10
+    with optional page_get_text_layout - rebuild plugins
+- Drop redundant lang Recommends (spec-cleaner)
+- Add zathura-test-sandbox-nonfatal-warnings.patch: keep
+  weston_sandbox test alive past GtkImage baseline warning
+
+-------------------------------------------------------------------
 Sun Oct 25 20:32:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2026.10.23:
@@ -273,7 +297,7 @@ Tue Nov  5 12:29:04 UTC 2019 - Ondřej Súkup <mimi.vx@gmail.com>
 * new fish completion
 
 -------------------------------------------------------------------
-Wed Oct 23 17:28:57 CEST 2019 - ro@suse.de
+Wed Oct 23 17:28:57 UTC 2019 - ro@suse.de
 
 - fix build-requires for factory/tumbleweed
   rsvg-convert tool is now in rsvg-convert package 
@@ -422,4 +446,3 @@ Sat May 12 18:37:46 UTC 2012 - seiler@b1-systems.de
 Wed Apr 25 15:01:48 UTC 2012 - seiler@b1-systems.de
 
 - initial package/commit
-

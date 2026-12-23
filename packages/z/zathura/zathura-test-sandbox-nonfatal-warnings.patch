@@ -1,0 +1,20 @@
+From: Martin Pluskal <mpluskal@suse.com>
+Subject: tests: do not abort sandbox test on GtkImage baseline warning
+
+GtkImage widgets report INT_MIN baselines while their icon
+paintable is still loading asynchronously, which makes
+g_test abort the sandbox test on x86_64. Keep errors and
+criticals fatal, but not warnings.
+
+--- a/tests/test_sandbox.c
++++ b/tests/test_sandbox.c
+@@ -63,6 +63,9 @@
+ 
+   gtk_init();
+   g_test_init(&argc, &argv, NULL);
++  /* GtkImage widgets whose icon paintable has not loaded yet report
++   * INT_MIN baselines; that warning must not abort this test. */
++  g_log_set_always_fatal(G_LOG_LEVEL_ERROR | G_LOG_LEVEL_CRITICAL);
+   g_test_add_func("/sandbox/session_create", test_create);
+   return g_test_run();
+ }

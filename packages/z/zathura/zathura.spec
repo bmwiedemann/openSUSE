@@ -21,7 +21,7 @@
 %bcond_without gcc15
 %endif
 Name:           zathura
-Version:        2026.10.23
+Version:        2026.12.22
 Release:        0
 Summary:        A customizable document viewer
 License:        Zlib
@@ -29,6 +29,8 @@ URL:            https://pwmt.org/projects/zathura/
 Source0:        %{url}/download/%{name}-%{version}.tar.xz
 Source1:        %{url}/download/%{name}-%{version}.tar.xz.asc
 Source2:        %{name}.keyring
+# PATCH-FIX-UPSTREAM zathura-test-sandbox-nonfatal-warnings.patch gh#pwmt/zathura#1095 -- test_sandbox aborts on GtkImage baseline warning
+Patch0:         zathura-test-sandbox-nonfatal-warnings.patch
 BuildRequires:  AppStream
 BuildRequires:  c_compiler
 BuildRequires:  desktop-file-utils
@@ -47,14 +49,13 @@ BuildRequires:  pkgconfig(girara) >= 2026.07.07
 BuildRequires:  pkgconfig(glib-2.0) >= 2.84
 BuildRequires:  pkgconfig(gmodule-no-export-2.0) >= 2.84
 BuildRequires:  pkgconfig(gthread-2.0) >= 2.84
-BuildRequires:  pkgconfig(gtk4) >= 4.12
+BuildRequires:  pkgconfig(gtk4) >= 4.18
 BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(libmagic)
 BuildRequires:  pkgconfig(libseccomp)
 BuildRequires:  pkgconfig(libxxhash)
 BuildRequires:  pkgconfig(sqlite3) >= 3.35.0
 BuildRequires:  pkgconfig(synctex) >= 2
-Recommends:     %{name}-lang
 Recommends:     %{name}-pdf-poppler-plugin
 Suggests:       %{name}-cb-plugin
 Suggests:       %{name}-djvu-plugin
