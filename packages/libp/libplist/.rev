@@ -379,4 +379,12 @@ LGPL-2.1 can be relicensed to GPL without further permission. No need to explici
     <comment>Forward libplist 2.8.1: bplist/parser hardening and leak fixes, no SONAME change</comment>
     <requestid>1395998</requestid>
   </revision>
+  <revision rev="44" vrev="1">
+    <srcmd5>6721bf70bcef79da13d0553f1975f860</srcmd5>
+    <version>2.9.0</version>
+    <time>1798036420</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1408054</requestid>
+  </revision>
 </revisionlist>

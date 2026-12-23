@@ -24,7 +24,7 @@
 # ... and python311 on SLE 15 derivates
 %{?sle15_python_module_pythons}
 Name:           libplist
-Version:        2.8.1
+Version:        2.9.0
 Release:        0
 Summary:        Library for handling Apple Binary and XML Property Lists
 License:        GPL-2.0-only AND LGPL-2.1-or-later
@@ -65,7 +65,7 @@ Provides:       plutil = %{version}
 %description -n plistutil
 libplist is a library for handling Apple Binary and XML Property Lists.
 
-This package contains an utility to convert PList files from binary to XML and
+This package contains utilities to convert PList files from binary to XML (or JSON) and
 from XML to binary.
 
 %package -n libplist-2_0-devel
