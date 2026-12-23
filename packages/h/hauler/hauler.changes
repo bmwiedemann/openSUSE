@@ -1,4 +1,46 @@
 -------------------------------------------------------------------
+Wed Dec 23 12:09:39 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 2.2.0:
+  * It standardizes tls verification and custom certificates
+    across every command, and stops remote manifests from reading
+    local paths and credentials. Git repositories and directories
+    are now artifact types, and hauler store extract can write
+    container images as docker load tars. Chunked hauls can
+    include recovery chunks to rebuild lost or corrupted chunks.
+    Releases now include OS packages for Linux and Windows, and
+    every command writes audit logs. Stalled registry connections
+    recover in seconds instead of minutes, local images use far
+    less memory, and the binary is about 20% smaller.
+  * **#877 - Remote manifests can no longer use local paths or
+    credentials.** `hauler store sync -f https://...` and
+    `--products` now refuse local files, local charts, and chart
+    credentials or files (`usernameEnv`, `passwordEnv`,
+    `certFile`, `keyFile`, `caFile`, `valuesFiles`), the same as
+    git and directories. Use `--trust-remote-manifests` to allow
+    them.
+  * **#875 - Standardized `--insecure-skip-tls-verify` and `--ca-
+    file`.** Every command follows the same rules... `--insecure-
+    skip-tls-verify` wins only when both flags are provided (the
+    ca file is not read), and `--ca-file` alone trusts the system
+    roots plus the provided ca file (`https` helm chart repos
+    still trust only the ca file). Some commands previously
+    trusted only the ca file, ignored a bad ca file, or ignored
+    both flags.
+  * **#956 - `hauler store extract` matches and confirms like
+    `hauler store remove`.** A reference matches any artifact
+    whose name contains it, the matches are listed, and extract
+    asks for confirmation before writing anything. Scripts and
+    pipelines that run `hauler store extract` need `--force` to
+    skip the prompt.
+  * **#1013 - `hauler store copy` keeps dotted repository
+    paths.** Images added from a mirror with a dotted path
+    segment (i.e. `mirror:5000/ghcr.io/org/app`) now copy to
+    `/ghcr.io/org/app` instead of `/org/app`, for both `hauler
+    store copy` and `hauler store serve registry`. Clients that
+    pull from the old, shorter path need updating.
+
+-------------------------------------------------------------------
 Fri Nov 20 15:11:49 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - switch to exclude problematic testsuite file from tarball

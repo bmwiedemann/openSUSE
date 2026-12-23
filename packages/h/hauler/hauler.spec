@@ -17,8 +17,8 @@
 
 
 Name:           hauler
-Version:        2.1.2
-%global git_commit f16c6e34474320ccff846aa7c7147fcd0b875fcf
+Version:        2.2.0
+%global git_commit fa8ba05884e5e798eec4bba0b704f0adfde1534d
 Release:        0
 Summary:        Airgap Swiss Army Knife
 License:        Apache-2.0
@@ -28,6 +28,7 @@ Source:         hauler-%{version}.tar.zst
 Source1:        vendor.tar.zst
 ExclusiveArch:  x86_64 aarch64
 BuildRequires:  cosign
+BuildRequires:  git-core
 BuildRequires:  golang-packaging
 BuildRequires:  zstd
 BuildRequires:  golang(API) = 1.27
