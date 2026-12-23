@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec  9 19:14:20 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the graphviz-tests subpackage with the upstream pytest suite.
+  Run /usr/libexec/graphviz-tests/run to test the installed tools
+  and plugins.
+
+-------------------------------------------------------------------
 Sat Oct 17 08:56:04 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - remove weirdly named nmame directory

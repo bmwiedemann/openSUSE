@@ -1,0 +1,54 @@
+#!/bin/sh
+set -u
+
+testsdir="@DATADIR@/graphviz/tests"
+bindir="@BINDIR@"
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/graphviz-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+export PATH="$bindir:$PATH"
+export PYTHONDONTWRITEBYTECODE=1
+export LC_ALL=C.UTF-8
+
+python3 -m pytest -p no:cacheprovider -o addopts= -q -rs \
+    --junitxml="$work/report.xml" "$testsdir" >"$work/pytest.log" 2>&1
+pytest_rc=$?
+cat "$work/pytest.log"
+
+python3 - "$work/report.xml" "$pytest_rc" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+
+path, pytest_rc = sys.argv[1], int(sys.argv[2])
+try:
+    root = ET.parse(path).getroot()
+except Exception as exc:  # noqa: BLE001 - report any parse failure as a failure
+    print(f"could not read pytest report: {exc}")
+    print("SUMMARY: pass=0 fail=1 skip=0")
+    sys.exit(1)
+
+passed = failed = skipped = 0
+for case in root.iter("testcase"):
+    name = f"{case.get('classname', '')}::{case.get('name', '')}"
+    failure = case.find("failure")
+    error = case.find("error")
+    skip = case.find("skipped")
+    if failure is not None or error is not None:
+        failed += 1
+        print(f"FAIL {name}")
+        node = failure if failure is not None else error
+        text = (node.text or node.get("message") or "").rstrip()
+        for line in text.splitlines():
+            print(f"    {line}")
+    elif skip is not None:
+        skipped += 1
+        reason = (skip.get("message") or "").strip() or "skipped without a named reason"
+        print(f"skip {name} ({reason})")
+    else:
+        passed += 1
+
+print(f"SUMMARY: pass={passed} fail={failed} skip={skipped}")
+if failed > 0 or passed == 0 or pytest_rc != 0:
+    sys.exit(1)
+PY

@@ -69,6 +69,8 @@ Group:          Productivity/Graphics/Visualization/Graph
 URL:            https://www.graphviz.org/
 Source0:        https://gitlab.com/graphviz/graphviz/-/archive/%version/graphviz-%{version}.tar.bz2
 Source1:        graphviz-rpmlintrc
+Source2:        graphviz-tests-run
+Source3:        graphviz-tests-conftest.py
 Patch1:         graphviz-fix-pkgIndex.patch
 BuildRequires:  %{gcc_pkg}-c++
 BuildRequires:  autoconf
@@ -356,6 +358,25 @@ Requires:       libxdot%{xdot_soversion} = %{version}
 The graphviz-devel package contains all that's necessary for developing
 programs that use the graphviz libraries including man3 pages.
 
+%if "%{flavor}" == ""
+%package tests
+Summary:        Upstream testsuite for graphviz
+BuildArch:      noarch
+Requires:       diffutils
+Requires:       graphviz = %{version}-%{release}
+Requires:       graphviz-gd = %{version}
+Requires:       graphviz-gnome = %{version}
+Requires:       python3-Pillow
+Requires:       python3-pexpect
+Requires:       python3-pytest
+
+%description tests
+Upstream functional test suite for graphviz. It runs the pytest tests from
+the upstream tarball against the installed tools. Install the graphviz and
+graphviz-tests packages and run %{_libexecdir}/graphviz-tests/run to validate
+the installed programs.
+%endif
+
 %prep
 %autosetup -p1 -n %{mname}-%{version}
 [ -f README ] || ln -s README.md README
@@ -520,6 +541,43 @@ rm -f %{buildroot}%{_bindir}/{dotty,lneato}
 %endif
 # Remove wrongly located docs
 rm -rf %{buildroot}%{_datadir}/%{mname}/doc
+
+%if "%{flavor}" == ""
+# Install the upstream pytest suite for graphviz-tests.
+test -d tests || { echo "tests directory not found" >&2; exit 1; }
+install -d %{buildroot}%{_datadir}/graphviz/tests
+cp -a tests/. %{buildroot}%{_datadir}/graphviz/tests/
+# Drop reference trees for other platforms and dead build metadata.
+rm -rf %{buildroot}%{_datadir}/graphviz/tests/{windows,macosx,nshare,linux.i386}
+rm -rf %{buildroot}%{_datadir}/graphviz/tests/{2598,2598_1,2798,imagepath_test}
+rm -f %{buildroot}%{_datadir}/graphviz/tests/imagepath_test.txt
+rm -rf %{buildroot}%{_datadir}/graphviz/tests/__pycache__
+rm -f %{buildroot}%{_datadir}/graphviz/tests/CMakeLists.txt
+rm -f %{buildroot}%{_datadir}/graphviz/tests/{compare_performance.py,cl.py,dotdiff}
+find %{buildroot}%{_datadir}/graphviz/tests -type f \
+    \( -name 'Makefile' -o -name 'Makefile.in' -o -name 'Makefile.am' \) -delete
+# The compiled C tests read source files from the checkout, which the package
+# does not ship; drop their sources and headers so the package is noarch and
+# carries no devel files.
+find %{buildroot}%{_datadir}/graphviz/tests -type f \
+    \( -name '*.c' -o -name '*.h' -o -name '*.cpp' -o -name '*.hpp' -o -name '*.cc' \) -delete
+sed -i '1{/^#!/d}' %{buildroot}%{_datadir}/graphviz/tests/2568.tcl
+sed -i '1{/^#!/d}' %{buildroot}%{_datadir}/graphviz/tests/test_rtest.py
+# The gvpr example tests read the example programs from the tests directory.
+cp -a cmd/gvpr/lib %{buildroot}%{_datadir}/graphviz/tests/gvpr
+find %{buildroot}%{_datadir}/graphviz/tests/gvpr -type f \
+    \( -name 'Makefile' -o -name 'Makefile.in' -o -name 'Makefile.am' \) -delete
+install -m 644 pytest.ini %{buildroot}%{_datadir}/graphviz/tests/pytest.ini
+install -m 644 %{SOURCE3} %{buildroot}%{_datadir}/graphviz/tests/conftest.py
+# Point the gvpr example tests at the installed copy of the programs.
+f=%{buildroot}%{_datadir}/graphviz/tests/test_examples.py
+grep -q 'Path("cmd/gvpr/lib")' "$f" || { echo 'gvpr example path not found in test_examples.py' >&2; exit 1; }
+sed -i 's|Path("cmd/gvpr/lib")|Path("gvpr")|g; s|Path("cmd/gvpr/lib/clustg")|Path("gvpr/clustg")|g; s|wd = Path(__file__).parent.parent.resolve()|wd = Path(__file__).parent.resolve()|g' "$f"
+install -d %{buildroot}%{_libexecdir}/graphviz-tests
+install -m 755 %{SOURCE2} %{buildroot}%{_libexecdir}/graphviz-tests/run
+sed -i -e 's|@DATADIR@|%{_datadir}|g' -e 's|@BINDIR@|%{_bindir}|g' %{buildroot}%{_libexecdir}/graphviz-tests/run
+%fdupes %{buildroot}%{_datadir}/graphviz/tests
+%endif
 
 %post plugins-core
 # run "dot -c" to generate plugin config %%{_libdir}/graphviz/config
@@ -765,6 +823,10 @@ if test -x %{_bindir}/dot; then %{_bindir}/dot -c ; fi
 %{_libdir}/libxdot.so
 %{_libdir}/pkgconfig/*.pc
 %{_mandir}/man3/*.3%{ext_man}
+
+%files tests
+%{_libexecdir}/graphviz-tests
+%{_datadir}/graphviz/tests
 %endif
 
 %changelog
