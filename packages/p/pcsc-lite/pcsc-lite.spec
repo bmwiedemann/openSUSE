@@ -18,15 +18,14 @@
 
 #Compat macro for new _fillupdir macro introduced in Nov 2017
 %if ! %{defined _fillupdir}
-  %define _fillupdir /var/adm/fillup-templates
+  %define _fillupdir %{_localstatedir}/adm/fillup-templates
 %endif
-
 # FIXME: Maybe we should use /usr/lib/pcsc/drivers as others do:
 %define ifddir %{_libdir}/readers
 %define PKG_USER	scard
 %define PKG_GROUP	scard
 Name:           pcsc-lite
-Version:        2.5.3
+Version:        2.5.5
 Release:        0
 Summary:        PC/SC Smart Cards Library
 License:        BSD-3-Clause AND GPL-3.0-or-later
@@ -47,18 +46,17 @@ BuildRequires:  gcc
 BuildRequires:  libtool
 BuildRequires:  meson
 BuildRequires:  pkgconfig
+BuildRequires:  polkit-devel
 BuildRequires:  readline-devel
+BuildRequires:  systemd-rpm-macros
 BuildRequires:  sysuser-tools
 ## BuildRequires:  systemd-devel
 BuildRequires:  xz
 BuildRequires:  pkgconfig(libsystemd)
+BuildRequires:  pkgconfig(libudev)
 BuildRequires:  pkgconfig(systemd)
 Requires:       libpcsclite1 = %{version}
 Requires(post): %fillup_prereq
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
-BuildRequires:  polkit-devel
-BuildRequires:  systemd-rpm-macros
-BuildRequires:  pkgconfig(libudev)
 Provides:       pcscd
 %{?systemd_requires}
 %sysusers_requires
@@ -133,7 +131,7 @@ cp -a %{SOURCE1} %{SOURCE2} %{SOURCE6} .
 %meson_install
 mkdir -p %{buildroot}%{ifddir}
 mkdir -p %{buildroot}%{_sysconfdir}/reader.conf.d/
-mkdir -p %{buildroot}%{_prefix}/lib/sysusers.d/
+mkdir -p %{buildroot}%{_sysusersdir}/
 sed s:@ifddir@:%{ifddir}: <pcsc-lite-reader-conf >%{buildroot}%{_sysconfdir}/reader.conf.d/reader.conf
 %if 0%{?suse_version} < 1600
 ln -s %{_sbindir}/service %{buildroot}%{_sbindir}/rcpcscd
@@ -141,15 +139,15 @@ ln -s %{_sbindir}/service %{buildroot}%{_sbindir}/rcpcscd
 mkdir -p %{buildroot}%{_fillupdir}
 cp %{name}.sysconfig %{buildroot}%{_fillupdir}/sysconfig.pcscd
 mkdir -p %{buildroot}%{_docdir}/%{name}
-cp -a AUTHORS ChangeLog COPYING HELP README README.SUSE SECURITY %{buildroot}%{_docdir}/%{name}
-mv %{buildroot}/usr/share/doc/%{name}/* %{buildroot}%{_docdir}/%{name}
-rm -d %{buildroot}/usr/share/doc/%{name}
+cp -a ChangeLog HELP README README.SUSE SECURITY %{buildroot}%{_docdir}/%{name}
+mv %{buildroot}%{_datadir}/doc/%{name}/* %{buildroot}%{_docdir}/%{name}
+rm -d %{buildroot}%{_datadir}/doc/%{name}
 mkdir -p %{buildroot}%{_sysconfdir}/default
 # Remove useless la files
 find %{buildroot} -type f -name "*.la" -delete -print
 find %{buildroot} -type f -name "*.a" -delete -print
 install -Dm0644 etc/pcscd-sysusers.conf %{buildroot}%{_sysusersdir}/pcscd-sysusers.conf
-%python3_fix_shebang
+%{python3_fix_shebang}
 
 %pre -f %{PKG_USER}.pre
 %service_add_pre pcscd.service pcscd.socket
@@ -165,25 +163,20 @@ install -Dm0644 etc/pcscd-sysusers.conf %{buildroot}%{_sysusersdir}/pcscd-sysuse
 %service_del_postun pcscd.service pcscd.socket
 
 %post -n libpcsclite1 -p /sbin/ldconfig
-
 %postun -n libpcsclite1 -p /sbin/ldconfig
-
 %post -n libpcscspy0 -p /sbin/ldconfig
-
 %postun -n libpcscspy0 -p /sbin/ldconfig
 
 %files
-%defattr(-,root,root)
+%license GPL-3.0.txt COPYING
 %docdir %{_docdir}/%{name}
 %dir %{_docdir}/%{name}
 %{_docdir}/%{name}/setup_spy.sh
-%{_docdir}/%{name}/AUTHORS
-%{_docdir}/%{name}/COPYING
 %{_docdir}/%{name}/HELP
 %{_docdir}/%{name}/README
 %{_docdir}/%{name}/README.SUSE
 %{_docdir}/%{name}/SECURITY
-%doc %{_mandir}/man?/*.*
+%{_mandir}/man?/*.*
 %{_sbindir}/*
 %dir %{_sysconfdir}/reader.conf.d
 %config(noreplace) %{_sysconfdir}/reader.conf.d/reader.conf
@@ -199,16 +192,13 @@ install -Dm0644 etc/pcscd-sysusers.conf %{buildroot}%{_sysusersdir}/pcscd-sysuse
 %{_datadir}/metainfo/fr.apdu.pcsclite.metainfo.xml
 
 %files -n libpcsclite1
-%defattr(-,root,root)
 %{_libdir}/libpcsclite.so.*
 %{_libdir}/libpcsclite_real.so.*
 
 %files -n libpcscspy0
-%defattr(-,root,root)
 %{_libdir}/libpcscspy.so.*
 
 %files devel
-%defattr(-,root,root)
 %docdir %{_docdir}/%{name}
 %dir %{_docdir}/%{name}
 %{_docdir}/%{name}/Change*
