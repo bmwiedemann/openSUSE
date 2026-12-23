@@ -60,6 +60,7 @@ it can define the behavior on successful transaction:
 - reboot immediately
 - soft-reboot immediately
 - reboot via kexec immediately
+- ask user which of the above actions to perform
 
 
 Example patch to invoke the transactional wrapper (for zypper, not ready to apply, serving as PoC):

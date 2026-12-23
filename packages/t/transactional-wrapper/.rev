@@ -16,4 +16,12 @@ bugowner: jsrain@suse.com</comment>
     <comment>Code improvements, typos fixes</comment>
     <requestid>1365824</requestid>
   </revision>
+  <revision rev="3" vrev="3">
+    <srcmd5>a04e42803f023700df1b3317208edec8</srcmd5>
+    <version>0.0.1</version>
+    <time>1798036593</time>
+    <user>dimstar_suse</user>
+    <comment>- add option to ask for the action to perform after transaction (not changing the default)</comment>
+    <requestid>1408253</requestid>
+  </revision>
 </revisionlist>

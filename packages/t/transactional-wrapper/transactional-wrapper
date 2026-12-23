@@ -67,6 +67,52 @@ else
   exit $EXIT
 fi
 
+if [ "$ACTION" = "ask" ] ; then
+  if [ ! -t 0 ] ; then
+    echo "Non-interactive session detected, defaulting to info."
+    ACTION="info"
+  else
+    echo "Select action to perform:"
+    echo "1) info (do nothing, reboot later)"
+    echo "2) apply (call transactional-update apply)"
+    echo "3) reboot (reboot immediately)"
+    echo "4) soft-reboot (soft-reboot immediately)"
+    echo "5) kexec (reboot via kexec immediately)"
+    while true ; do
+      if ! read -r -p "Action [1-5] (default: info): " choice ; then
+        echo ""
+        ACTION="info"
+        break
+      fi
+      case "${choice:-info}" in
+        1|info)
+          ACTION="info"
+          break
+          ;;
+        2|apply)
+          ACTION="apply"
+          break
+          ;;
+        3|reboot)
+          ACTION="reboot"
+          break
+          ;;
+        4|soft-reboot)
+          ACTION="soft-reboot"
+          break
+          ;;
+        5|kexec)
+          ACTION="kexec"
+          break
+          ;;
+        *)
+          echo "Invalid option '$choice', please try again."
+          ;;
+      esac
+    done
+  fi
+fi
+
 if [ $ACTION = "info" ] ; then
   echo "New snapshot has been created. Reboot as soon as possible"
   echo "To activate it. Until new snapshot is activated, further"

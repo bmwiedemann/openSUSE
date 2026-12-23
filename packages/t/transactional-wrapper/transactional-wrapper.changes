@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 23 13:05:12 UTC 2026 - Jiri Srain <jsrain@suse.com>
+
+- add option to ask for the action to perform after transaction
+  (not changing the default)
+
+-------------------------------------------------------------------
 Tue Jul 14 08:44:03 UTC 2026 - Jiri Srain <jsrain@suse.com>
 
 - code improvements
