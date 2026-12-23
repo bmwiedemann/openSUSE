@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 22 17:17:58 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.13.13:
+  * SECURITY ADVISORIES:
+    - Resolved GHSA-3mc8-9hxh-qf8w
+      https://github.com/opentofu/opentofu/security/advisories/GHSA-3mc8-9hxh-qf8w
+
+-------------------------------------------------------------------
 Fri Dec 18 08:13:14 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.13.12:
