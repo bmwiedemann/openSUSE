@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 19 06:29:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.2.0:
+  * ToolNode: name the tool call in the config a tool runs
+    with -- each tool call now runs with its id in the
+    config metadata as lc_tool_call_id, so runs traced and
+    checkpoints of any graph a tool runs name that call
+    (sync and async)
+  * Drop Python 3.10 support (requires-python >= 3.11)
+
+-------------------------------------------------------------------
 Thu Nov 19 07:28:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.1.3:
