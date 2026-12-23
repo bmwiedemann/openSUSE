@@ -26,6 +26,7 @@ Source:         https://kernel.org/pub/linux/network/wireless/%{name}-%{version}
 Source1:        https://kernel.org/pub/linux/network/wireless/%{name}-%{version}.tar.sign
 # https://kernel.org/doc/wot/holtmann.html
 Source2:        %{name}.keyring
+Patch1:         CVE-2026-156847.patch
 # needed for the tests to generate certificates
 # BuildRequires:  openssl
 BuildRequires:  pkg-config

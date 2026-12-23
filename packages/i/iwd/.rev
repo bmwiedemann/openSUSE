@@ -588,4 +588,12 @@
     <comment>- drop iwd-dbus_policy.patch (bsc#1265625)</comment>
     <requestid>1359656</requestid>
   </revision>
+  <revision rev="62" vrev="3">
+    <srcmd5>910e08f63ebcb3de85862e365f435330</srcmd5>
+    <version>3.12</version>
+    <time>1798036499</time>
+    <user>dimstar_suse</user>
+    <comment>- add CVE-2026-156847.patch (CVE-2026-156847, bsc#1297162)</comment>
+    <requestid>1408113</requestid>
+  </revision>
 </revisionlist>
