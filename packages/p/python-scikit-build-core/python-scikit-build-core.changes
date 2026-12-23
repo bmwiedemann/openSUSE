@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec 21 10:24:42 UTC 2026 - Marketa Machova <mmachova@suse.com>
+
+- Update to 1.2.1
+  * Apply overrides with if.cmake-wheel = false
+  * Ignore non-JSON backups when selecting a CMake reply index
+  * Preserve errors from unsupported toolchain queries
+  * Stream wheel members and compute RECORD hashes while writing
+- Add python-scikit-build-core-rpmlintrc to silence false-positive
+  "devel-file-in-non-devel-package" errors (the flagged files are
+  needed at runtime) (boo#1286147)
+
+-------------------------------------------------------------------
 Mon Dec 14 09:01:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.2.0:

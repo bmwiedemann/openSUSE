@@ -27,12 +27,13 @@
 %bcond_without libalternatives
 %{?sle15_python_module_pythons}
 Name:           python-scikit-build-core%{psuffix}
-Version:        1.2.0
+Version:        1.2.1
 Release:        0
 Summary:        Build backend for CMake based projects
 License:        Apache-2.0
 URL:            https://github.com/scikit-build/scikit-build-core
 Source0:        https://files.pythonhosted.org/packages/source/s/scikit_build_core/scikit_build_core-%{version}.tar.gz
+Source99:       python-scikit-build-core-rpmlintrc
 # PATCH-FEATURE-OPENSUSE scikit-build-core-offline-wheelhouse.patch provide the testing wheels without runtime download code@bnavigator.de
 Patch0:         scikit-build-core-offline-wheelhouse.patch
 BuildRequires:  %{python_module base >= 3.10}
