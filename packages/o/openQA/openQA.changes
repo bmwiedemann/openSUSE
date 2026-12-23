@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Wed Dec 23 05:40:28 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1798004417.52f7b90f:
+  * fix(WebUIConnection): Use is_client_error instead of regex
+  * fix(worker): Don't retry immediately on non-positive Retry-After
+  * fix(systemd): Delay worker restarts to avoid hitting start limit
+  * fix(worker): Retry registration when web UI is busy
+
+-------------------------------------------------------------------
+Tue Dec 22 12:23:35 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797942199.035cec5a:
+  * feat(cache): use the same journal priorities as other openQA services
+  * fix(log): chain Perl warning handler to the already installed one
+  * fix(worker): preserve Perl warning handler when configuring cgroups
+  * feat: log Perl warnings at warn level in all openQA services
+  * feat(webui): log Perl warnings at warn level
+  * feat(log): pass log levels to journald as syslog priorities
+
+-------------------------------------------------------------------
+Tue Dec 22 05:14:22 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1797916450.ba492515:
+  * chore(deps): Dependency cron 2026-12-22
+
+-------------------------------------------------------------------
 Mon Dec 21 21:23:30 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1797888199.99f9aaa9:
