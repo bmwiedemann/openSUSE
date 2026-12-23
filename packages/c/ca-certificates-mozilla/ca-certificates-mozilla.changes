@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Mon Dec 21 15:05:19 UTC 2026 - Marcus Meissner <meissner@suse.com>
+
+- Updated to 2.96 state
+  Removed:
+  - Buypass Class 2 Root CA
+  - Buypass Class 3 Root CA
+  - NetLock Arany (Class Gold) Főtanúsítvány
+- remove-emsign.patch: hard remove emSign, as not all tooling honors 
+  the distrustafter flags (bsc#1297105)
+
+-------------------------------------------------------------------
 Tue Oct 20 13:18:07 UTC 2026 - Marcus Meissner <meissner@suse.com>
 
 - Updated to 2.92 state (bsc#1286261 CVE-2026-114406 bsc#1287180)

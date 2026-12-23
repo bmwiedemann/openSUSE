@@ -994,4 +994,18 @@
     <comment>- Updated to 2.92 state (bsc#1286261 CVE-2026-114406 bsc#1287180)</comment>
     <requestid>1392062</requestid>
   </revision>
+  <revision rev="74" vrev="1">
+    <srcmd5>05de8798a336c31c67201f68ff77ca4b</srcmd5>
+    <version>2.96</version>
+    <time>1798036483</time>
+    <user>dimstar_suse</user>
+    <comment>- Updated to 2.96 state
+  Removed:
+  - Buypass Class 2 Root CA
+  - Buypass Class 3 Root CA
+  - NetLock Arany (Class Gold) Főtanúsítvány
+- remove-emsign.patch: hard remove emSign, as not all tooling honors 
+  the distrustafter flags (bsc#1297105) (forwarded request 1407834 from msmeissn)</comment>
+    <requestid>1407835</requestid>
+  </revision>
 </revisionlist>

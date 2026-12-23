@@ -40,7 +40,7 @@
 Name:           ca-certificates-mozilla
 # Version number is NSS_BUILTINS_LIBRARY_VERSION in this file:
 # http://hg.mozilla.org/projects/nss/file/default/lib/ckfw/builtins/nssckbi.h
-Version:        2.92
+Version:        2.96
 Release:        0
 Summary:        CA certificates for OpenSSL
 License:        MPL-2.0
@@ -62,6 +62,7 @@ Source1:        https://hg.mozilla.org/projects/nss/raw-file/default/lib/ckfw/bu
 Source10:       certdata2pem.py
 Source11:       %{name}.COPYING
 Source12:       compareoldnew
+Patch0:         remove-emsign.patch
 BuildRequires:  ca-certificates
 BuildRequires:  openssl
 BuildRequires:  python3-base
@@ -86,6 +87,7 @@ from MozillaFirefox
 mkdir certs
 cd certs
 cp %{SOURCE0} .
+patch < %{PATCH0}
 cd ..
 
 install -m 644 %{SOURCE11} COPYING
