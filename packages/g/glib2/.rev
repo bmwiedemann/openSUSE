@@ -2656,4 +2656,39 @@ Extra note: I see glib2 in G:N is missing its link - manual merge needed after a
   (GNOME/glib#4017).</comment>
     <requestid>1402473</requestid>
   </revision>
+  <revision rev="314" vrev="1">
+    <srcmd5>a35a321af3ec69b2c2f88973b92d70d7</srcmd5>
+    <version>2.90.3</version>
+    <time>1798036397</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 2.90.3:
+  * Various security fixes
+  * Fix Europe/Dublin timezone when using slim tzdata files
+  * Bugs fixed:
+    + GNOME/gtksourceview#341 Changes in symlinked file cannot be saved
+    + CVE-2026-86469: (#YWH-PGM9867-289) TOCTOU on GLib through
+      g_file_replace() in gio/glocalfileoutputstream.c via
+      G_FILE_CREATE_REPLACE_DESTINATION leads to Arbitrary File Overwrite
+    + CVE-2026-140063: GDBusWorker eagerly allocates up to 128 MiB from an
+      authenticated peer’s message header
+    + Gtimezone: explicit zero DST offset in POSIX TZ string is treated as
+      absent (breaks Europe/Dublin)
+    + GVariant: data race on STATE_SERIALISED in g_variant_ensure_serialised()
+      (qaliboire)
+    + Backport !5521 “glocalfileoutputstream: preserve errno when following
+      symlinks” to glib-2-90
+    + Backport !5548 “gdbus: Disconnect peers when read buffer allocation
+      fails” to glib-2-90
+    + Backport !5527 “gtimezone: Fix parsing of 0-offset alternate timezones in
+      TZ strings” to glib-2-90
+    + Backport !5568 “gvariant-core: Fix data race on STATE_SERIALISED” to
+      glib-2-90
+    + Backport !5564 “glocalfileoutputstream: simplify handle_overwrite_open()”
+      to glib-2-90
+    + Glocalfileoutputstream: Mark a backported string as not translatable
+    + Backport !5598 “gio: gmemorymonitordbus: Don't unref a NULL result when
+      ListNames fails” to glib-2-90
+  * Updated translations.</comment>
+    <requestid>1407983</requestid>
+  </revision>
 </revisionlist>
