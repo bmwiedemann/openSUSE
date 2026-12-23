@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Wed Dec 23 08:18:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.3.1:
+  * New CBM/DRTM arm64 tests (ACPI parity, AML Load, SMBIOS)
+  * New IOMMU tests: SMMUv3 kdump, SVA CMDQ clamp, page-size
+  * New arm64 tests: SBSA watchdog, Tegra410 uncore PMU,
+    MSR_HCR_EL2 ISB, Tegra FUSE order; BRBE contention handled
+  * New CPU/I2C tests: CPPC unload restore, Tegra SMBus probe;
+    skip SMCCC outside Vera, CPPC online-get sans cppc_cpufreq
+  * Accept renamed REPEAT_TLBI_SYNC config, tpm_crb_acpi name;
+    FF-A DMA flag accessors, SELinux-ready modules, libgpiod 2 GPIO
+  * --version added; cross-plan prerequisites resolved; /etc
+    greenlit/confs.d overrides load beside packaged defaults;
+    kexec Image format support
+- Install mixed-PASID helper/observer in
+  /usr/share/greenlit/bin (missed in 3.2.1); launcher
+  exports that dir on PYTHONPATH for it
+- Ship minimal dist-info so --version finds the version privately
+- Recount GPL-2.0-only files in Legal-Review-Notice: 21 by SPDX
+
+-------------------------------------------------------------------
 Sat Nov 28 06:44:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.2.1:
@@ -36,4 +57,3 @@ Wed Sep 30 08:47:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
   package installs them, not only in /usr/local
 - Add greenlit-ste-test-endianness.patch: skip a unit test that
   assumes a little-endian host, as the real test already does
-

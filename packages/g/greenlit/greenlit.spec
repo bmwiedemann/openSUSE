@@ -18,19 +18,12 @@
 
 %define pythons %{primary_python}
 Name:           greenlit
-Version:        3.2.1
+Version:        3.3.1
 Release:        0
 Summary:        Test framework for Linux distributions on NVIDIA platforms
 # Legal-Review-Notice:
-# - 14 files are GPL-2.0-only: 7 C sources, 3 shell tests and 2 bpftrace
-#   scripts by their SPDX headers, plus the two modules below. They are
-#   kernel modules, programs and scripts built or run on the target, never
-#   imported by or linked with the Apache-2.0 Python code.
-# - src/modules/mm/bingo/bingo.c has an Apache-2.0 header but declares
-#   MODULE_LICENSE("GPL"); a trivial pr_info module, counted as GPL-2.0-only.
-# - external_tests/mair_el1_war/test_pgprot_api/test_pgprot_api.c has no
-#   header; MODULE_LICENSE("GPL") does not say "or later", so GPL-2.0-only.
-# - Seven files use the deprecated SPDX id GPL-2.0, read as GPL-2.0-only.
+# - 21 files are GPL-2.0-only by SPDX (16 C, 3 bpftrace, 2 Makefiles),
+#   built/run on target, never imported by the Python code.
 License:        Apache-2.0 AND GPL-2.0-only
 URL:            https://github.com/NVIDIA/GreenLiT
 Source0:        %{url}/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -100,6 +93,7 @@ disabled; the suite enables them itself when a test needs it.
 install -d %{buildroot}%{_datadir}/%{name}
 cp -a src/greenlit src/common src/modules src/scripts %{buildroot}%{_datadir}/%{name}/
 install -Dpm 0644 src/bin/smt_aware_wakee.py %{buildroot}%{_datadir}/%{name}/bin/smt_aware_wakee.py
+install -Dpm 0644 -t %{buildroot}%{_datadir}/%{name}/bin/ src/bin/glt_iommu_mixed_pasid.py src/bin/glt_iommu_mixed_pasid.bt
 install -Dpm 0644 confs/hardware-manifest.json %{buildroot}%{_datadir}/%{name}/hardware-manifest.json
 install -Dpm 0644 -t %{buildroot}%{_datadir}/%{name}/confs.d confs/glt-confs.d/*
 install -d %{buildroot}%{_datadir}/%{name}/executing_dir
@@ -109,6 +103,7 @@ sed -i '1s|^#!/usr/bin/env bash$|#!/bin/bash|' \
 # Run as "bpftrace <file>" and "python3 <file>", never executed directly
 chmod 0644 %{buildroot}%{_datadir}/%{name}/modules/iommu/nested_ste/observe_ste.bt
 sed -i '1{/^#!/d}' \
+    %{buildroot}%{_datadir}/%{name}/bin/glt_iommu_mixed_pasid.bt \
     %{buildroot}%{_datadir}/%{name}/modules/iommu/cmdqv_hyp_own/observe.bt.in \
     %{buildroot}%{_datadir}/%{name}/scripts/check_kernel_patches.py
 
@@ -116,19 +111,32 @@ sed -i '1{/^#!/d}' \
 install -d %{buildroot}%{_bindir}
 cat > %{buildroot}%{_bindir}/glt-test-suite <<EOF
 #!%{__python3} %{py3_shbang_opts}
+import os
 import sys
 
 sys.path.insert(0, "%{_datadir}/%{name}")
+os.environ["PYTHONPATH"] = "%{_datadir}/%{name}" + (
+    os.pathsep + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else ""
+)
 from greenlit.greenlit import main
 
 sys.exit(main())
 EOF
 chmod 0755 %{buildroot}%{_bindir}/glt-test-suite
 
+# Let importlib.metadata find the version in the private layout (--version)
+install -d %{buildroot}%{_datadir}/%{name}/greenlit-%{version}.dist-info
+printf 'Metadata-Version: 2.1\nName: %{name}\nVersion: %{version}\n' \
+    > %{buildroot}%{_datadir}/%{name}/greenlit-%{version}.dist-info/METADATA
+printf 'Summary: Test framework for Linux distributions on NVIDIA platforms\n' \
+    >> %{buildroot}%{_datadir}/%{name}/greenlit-%{version}.dist-info/METADATA
+printf 'Home-Page: %{url}\nLicense: Apache-2.0 AND GPL-2.0-only\n' \
+    >> %{buildroot}%{_datadir}/%{name}/greenlit-%{version}.dist-info/METADATA
+
 install -Dpm 0644 -t %{buildroot}%{_unitdir} confs/greenlit.service confs/greenlit.timer
 
 %python_expand $python -m compileall -q -f -o 0 -o 1 --invalidation-mode checked-hash -d %{_datadir}/%{name} %{buildroot}%{_datadir}/%{name}
-# smt_aware_wakee.py is run as a script
+# The bin/ helpers are run as scripts, not imported
 rm -r %{buildroot}%{_datadir}/%{name}/bin/__pycache__
 %fdupes %{buildroot}%{_datadir}/%{name}
 

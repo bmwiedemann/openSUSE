@@ -24,4 +24,12 @@
 - Needs sr#1401696 (python-PyYAML 6.0.4) first.</comment>
     <requestid>1401857</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>f3bad0976aaa6891163400883bba7b78</srcmd5>
+    <version>3.3.1</version>
+    <time>1798036560</time>
+    <user>dimstar_suse</user>
+    <comment>Update greenlit to 3.3.1: new arm64/IOMMU/CPU tests, mixed-PASID helper installed, dist-info for --version.</comment>
+    <requestid>1408176</requestid>
+  </revision>
 </revisionlist>
