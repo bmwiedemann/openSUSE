@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 23 13:43:38 UTC 2026 - Nico Krapp <nico.krapp@suse.com>
+
+- Add excplicit dependency on python-wheel
+
+-------------------------------------------------------------------
 Sun Oct 25 15:24:06 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 2.6.20:

@@ -259,4 +259,12 @@
   * Add support for uv.lock, poetry.lock, Gemfile.lock</comment>
     <requestid>1392458</requestid>
   </revision>
+  <revision rev="29" vrev="2">
+    <srcmd5>3679d2f37fd51a46405a36d2ad4233d3</srcmd5>
+    <version>2.6.20</version>
+    <time>1798036596</time>
+    <user>dimstar_suse</user>
+    <comment>- Add excplicit dependency on python-wheel</comment>
+    <requestid>1408258</requestid>
+  </revision>
 </revisionlist>
