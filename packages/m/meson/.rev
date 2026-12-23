@@ -1258,4 +1258,54 @@ Smoketest in GNOME:Next passed</comment>
     <comment>1</comment>
     <requestid>1379934</requestid>
   </revision>
+  <revision rev="148" vrev="1">
+    <srcmd5>a1e1b26ed1df8db772a190297f143849</srcmd5>
+    <version>1.13.1</version>
+    <time>1798036378</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 1.13.1:
+  * Revert &quot;compiler: correctly mark a run() result as compiled=False when the
+    program fails&quot;
+  * Revert &quot;only preserve timestamps for configure_file(copy: true)&quot;
+
+
+- Update to version 1.13.0:
+  * New b_freestanding base option
+  * Added support for buildcache
+  * Support for workspace.exclude in Cargo manifests
+  * CMake command wrappers accept arguments with backslashes
+  * The cython_args option is passed to the Cython compiler
+  * A dictionary key named kwargs is no longer expanded
+  * BuildTarget now has an embed_directories keyword argument
+  * New search order for find_program()
+  * Target introspection reports all direct target dependencies
+  * Added support for IBM i
+  * import std with MSVC uses the arguments of the targets
+  * meson introspect now provides info about meson_version in project()
+  * Per-subproject options are included in buildoptions introspection
+  * Added support for kache
+  * meson format suppression directives
+  * sticky_parens format option
+  * cpp_rtti is honored for Objective-C++
+  * meson.override_find_program can be called multiple times for the same name
+    and program
+  * Allow using generator with any build_tgt object
+  * Added support for the QNX qcc/q++ compiler driver
+  * Jar files are now installed reproducibly
+  * meson.can_run_host_binaries() now accounts for Rosetta 2 on Apple Silicon
+  * compiler.run() results are marked as not compiled if the program fails
+  * Rust now supports the has_define method
+  * New Rust compiler options matching Cargo profile keys
+  * Added support for the Small Device C Compiler (SDCC)
+  * c_std=clatest support for MSVC
+  * structured_sources() is now checked and copies files when needed
+  * Per-subproject language arguments are now applied
+  * TAP tests report how many subtests were skipped
+  * Failing TAP tests list their subtests in the summary of failures
+  * Use werror for gnome.generate_gir(fatal_warnings:)
+  * Wild linker is now supported on Linux
+  * Only shared libraries are added to PATH for tests and meson devenv on
+    Windows</comment>
+    <requestid>1408080</requestid>
+  </revision>
 </revisionlist>

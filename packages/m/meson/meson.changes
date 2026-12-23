@@ -1,4 +1,53 @@
 -------------------------------------------------------------------
+Tue Dec 22 16:45:07 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 1.13.1:
+  * Revert "compiler: correctly mark a run() result as compiled=False when the
+    program fails"
+  * Revert "only preserve timestamps for configure_file(copy: true)"
+
+-------------------------------------------------------------------
+Mon Dec 21 08:12:12 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 1.13.0:
+  * New b_freestanding base option
+  * Added support for buildcache
+  * Support for workspace.exclude in Cargo manifests
+  * CMake command wrappers accept arguments with backslashes
+  * The cython_args option is passed to the Cython compiler
+  * A dictionary key named kwargs is no longer expanded
+  * BuildTarget now has an embed_directories keyword argument
+  * New search order for find_program()
+  * Target introspection reports all direct target dependencies
+  * Added support for IBM i
+  * import std with MSVC uses the arguments of the targets
+  * meson introspect now provides info about meson_version in project()
+  * Per-subproject options are included in buildoptions introspection
+  * Added support for kache
+  * meson format suppression directives
+  * sticky_parens format option
+  * cpp_rtti is honored for Objective-C++
+  * meson.override_find_program can be called multiple times for the same name
+    and program
+  * Allow using generator with any build_tgt object
+  * Added support for the QNX qcc/q++ compiler driver
+  * Jar files are now installed reproducibly
+  * meson.can_run_host_binaries() now accounts for Rosetta 2 on Apple Silicon
+  * compiler.run() results are marked as not compiled if the program fails
+  * Rust now supports the has_define method
+  * New Rust compiler options matching Cargo profile keys
+  * Added support for the Small Device C Compiler (SDCC)
+  * c_std=clatest support for MSVC
+  * structured_sources() is now checked and copies files when needed
+  * Per-subproject language arguments are now applied
+  * TAP tests report how many subtests were skipped
+  * Failing TAP tests list their subtests in the summary of failures
+  * Use werror for gnome.generate_gir(fatal_warnings:)
+  * Wild linker is now supported on Linux
+  * Only shared libraries are added to PATH for tests and meson devenv on
+    Windows
+
+-------------------------------------------------------------------
 Wed Sep 23 08:00:12 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 1.12.1:
@@ -492,7 +541,7 @@ Sat Jul 20 07:02:57 UTC 2024 - Andreas Stieger <andreas.stieger@gmx.de>
   + The Meson test program supports a new "--max-lines" argument
   + Basic support for TI Arm Clang (tiarmclang)
   + Support for Texas Instruments C6000 C/C++ compiler
-  + Wayland stable protocols can be versioned 
+  + Wayland stable protocols can be versioned
 
 -------------------------------------------------------------------
 Thu Jul 11 16:36:11 UTC 2024 - Andreas Stieger <andreas.stieger@gmx.de>
@@ -573,7 +622,7 @@ Mon Mar 11 22:48:56 UTC 2024 - Aaron Puchert <aaronpuchert@alice-dsl.net>
 Wed Feb 14 07:42:56 UTC 2024 - ecsos <ecsos@opensuse.org>
 
 - Update to version 1.3.2:
-  Changelog see: 
+  Changelog see:
   https://github.com/mesonbuild/meson/compare/1.3.1...1.3.2
 
 -------------------------------------------------------------------
@@ -1893,7 +1942,7 @@ Tue Feb 26 19:16:24 UTC 2019 - Luigi Baldoni <aloisio@gmx.com>
   * pkgconfig: Only warn about deprecation at a location once
   * pkgconfig: Avoid deprecation warning when using new syntax
   * Add all files from scripts to MSI package. Closes #4621.
-  * qt: Print the full path of the `qmake` binary found 
+  * qt: Print the full path of the `qmake` binary found
 
 -------------------------------------------------------------------
 Mon Jan 28 14:41:28 UTC 2019 - Dominique Leuenberger <dimstar@opensuse.org>
@@ -1971,7 +2020,7 @@ Thu Oct 18 12:52:39 UTC 2018 - bjorn.lie@gmail.com
 - Update to version 0.48.1:
   * See https://github.com/mesonbuild/meson/milestone/31?closed=1
 - Drop meson-Fix-handling-generated-desktop-files.patch: Fixed
-  upstream. 
+  upstream.
 
 -------------------------------------------------------------------
 Fri Oct  5 22:21:26 UTC 2018 - bjorn.lie@gmail.com
