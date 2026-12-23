@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec 22 23:36:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.167 (crosses 0.1.166; templates grow 802 to 826):
+  * 0.1.166 adds 24 template JSONs: Direct3D v3 mesh refinement, 3
+    Creatify Boreal H3 (image-, reference- and text-to-video), 2
+    Meshy (edit model, video-to-motion), 2 Meta Muse Image 2 (edit,
+    text-to-image), 4 Meta Muse Video 2 (edit, extend, image- and
+    text-to-video), 2 MOSS Image (layout, text-to-image), Nano
+    Banana Pro 3 SVG layering, Pika soundtrack, 2 Rodin3D (polygen,
+    rigging), 2 Viggle video remix (incl. transparent), 2 ACE Music
+    Flash audio (cover, Yue2), Kandinsky ImageSR 2.0 upscale and
+    Wan IDV2V, plus refreshed search indexes
+  * 0.1.166 refreshes 10 existing templates: 8 LTX-2.3 video
+    templates, the Topaz Astra 2 template and the SenseNova U1.6
+    text-to-image template (ModelScope alternative-repo links)
+  * 0.1.167 refreshes the search indexes only; no template JSON
+    changes
+- No code or dependency change: the sdist still declares no runtime
+  requirements
+
+-------------------------------------------------------------------
 Sat Dec 19 06:47:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.165 (crosses 0.1.164; templates
