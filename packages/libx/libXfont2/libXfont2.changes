@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 19:45:14 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
+
+- libXfont2-2.0.3-bdf-no-charset.patch
+  * fixes Xvfb SIGSEGV (strlen(NULL)) on a BDF font file renamed to
+    .pfb in the font path (bsc#1294642)
+
+-------------------------------------------------------------------
 Tue Nov 17 10:32:39 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
 
 - bsc1289838_CVE-2026-109920_FreeType-always-initialise-strike_index.patch

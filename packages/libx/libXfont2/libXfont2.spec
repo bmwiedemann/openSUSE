@@ -36,6 +36,7 @@ Patch1272660:   bsc1272660_CVE-2026-59679_0001-fserve-validate-num_chars-against
 Patch1272661:   bsc1272661_CVE-2026-44950-0002-fserve-bounds-check-cumulative-glyph-data-writes-in-.patch
 Patch1289304:   bsc1289304_CVE-2026-109909_bufio-pcf-reject-negative-skip-count-in-BufFileRawSk.patch
 Patch1289838:   bsc1289838_CVE-2026-109920_FreeType-always-initialise-strike_index.patch
+Patch1294642:   libXfont2-2.0.3-bdf-no-charset.patch
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 #git#BuildRequires:	autoconf >= 2.60, automake, libtool
 BuildRequires:  pkgconfig

@@ -1,0 +1,34 @@
+From 926aff9db3c4d4791f67ad5fdcf50eb66b7fa961 Mon Sep 17 00:00:00 2001
+From: Martin Pluskal <mpluskal@suse.com>
+Date: Mon, 14 Dec 2026 18:45:43 +0100
+Subject: [PATCH] FreeType: handle a BDF font without CHARSET properties
+
+FT_Get_BDF_Charset_ID() returns success with both strings set to NULL
+when a BDF font has no CHARSET_REGISTRY and CHARSET_ENCODING.
+FTPickMapping() passes them to strlen(), which crashes the X server as
+soon as a client lists or opens the font.
+
+A BDF file reaches this code when it is named like a font the FreeType
+backend handles, for example .pfb. Treat such a font like one that
+reports no charset at all.
+---
+ src/FreeType/ftenc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/FreeType/ftenc.c b/src/FreeType/ftenc.c
+index dfa5cab..785b6c4 100644
+--- a/src/FreeType/ftenc.c
++++ b/src/FreeType/ftenc.c
+@@ -85,7 +85,8 @@ FTPickMapping(char *xlfd, int length, char *filename, FT_Face face,
+ #else
+     ftrc = -1;
+ #endif
+-    if(ftrc == 0) {
++    /* FreeType succeeds with NULL strings if the BDF has no CHARSET_* */
++    if(ftrc == 0 && enc && reg) {
+         /* Disable reencoding for non-Unicode fonts.  This will
+            currently only work for BDFs. */
+         if(strlen(enc) + strlen(reg) > 18)
+-- 
+2.53.1
+
