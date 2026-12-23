@@ -60,6 +60,10 @@
 %{?sle15allpythons}
 %endif
 %define skip_python2 1
+%if "%{flavor}" == "testsuite"
+# pytest-salt-factories is not available for Python 3.14 (bsc#1267022)
+%define skip_python314 1
+%endif
 %if 0%{?rhel} == 8 || (0%{?suse_version} == 1500 && 0%{?sle_version} < 150400)
 %define singlespec_compat 1
 %define __python3_bin_suffix 3.6
