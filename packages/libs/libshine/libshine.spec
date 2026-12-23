@@ -19,13 +19,13 @@
 %define oname   shine
 %define libver  4
 Name:           libshine
-Version:        4.0.0
+Version:        4.0.1
 Release:        0
 Summary:        MP3 encoding library
 License:        LGPL-2.0-only
 Group:          System/Libraries
 URL:            https://github.com/toots/shine
-Source0:        %{url}/releases/download/%{version}/%{oname}-%{version}.tar.gz
+Source0:        %{url}/releases/download/v%{version}/%{oname}-%{version}.tar.gz
 BuildRequires:  pkgconfig
 
 %description
