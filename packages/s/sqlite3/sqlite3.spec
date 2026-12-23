@@ -40,6 +40,26 @@ Source2:        https://www.sqlite.org/2026/sqlite-doc-%{docversion}.zip
 Source99:       %{name}-rpmlintrc
 Patch0:         sqlite-3.6.23-lemon-system-template.patch
 Patch1:         sqlite-3.49.0-fix-lemon-missing-cflags.patch
+# PATCH-FIX-UPSTREAM sqlite-3.55.0-fts5-content-rowid-check.patch -- reject content_rowid= on fts5 tables without content=
+Patch2:         sqlite-3.55.0-fts5-content-rowid-check.patch
+# PATCH-FIX-UPSTREAM sqlite-3.55.0-CVE-2026-152923-fts5-aux-cursor-eof.patch CVE-2026-152923 -- fts5 cursor at EOF passed to auxiliary function
+Patch3:         sqlite-3.55.0-CVE-2026-152923-fts5-aux-cursor-eof.patch
+# PATCH-FIX-UPSTREAM sqlite-3.55.0-recursive-fts5-content-table.patch -- null pointer dereference in fts5 external content query on recursively defined content tables
+Patch4:         sqlite-3.55.0-recursive-fts5-content-table.patch
+# PATCH-FIX-UPSTREAM sqlite-3.55.0-CVE-2026-154741-fts5-aux-cursor-pointer.patch CVE-2026-154741 -- pass fts5 auxiliary function cursors as pointers, not forgeable IDs
+Patch5:         sqlite-3.55.0-CVE-2026-154741-fts5-aux-cursor-pointer.patch
+# PATCH-FIX-UPSTREAM sqlite-3.55.0-CVE-2026-154740-fts5-merge-prefix-lists.patch CVE-2026-154740 -- heap buffer overflow when merging fts5 prefix indexes
+Patch6:         sqlite-3.55.0-CVE-2026-154740-fts5-merge-prefix-lists.patch
+# PATCH-FIX-UPSTREAM sqlite-3.55.0-CVE-2026-154742-fts5-flush-bdelete.patch CVE-2026-154742 -- clear bDelete when fts5 scan advances, heap over-read in fts5FlushOneHash()
+Patch7:         sqlite-3.55.0-CVE-2026-154742-fts5-flush-bdelete.patch
+# PATCH-FIX-UPSTREAM sqlite-3.55.0-CVE-2026-154739-fts5-near-overflow.patch CVE-2026-154739 -- heap buffer overflow in fts5 NEAR queries
+Patch8:         sqlite-3.55.0-CVE-2026-154739-fts5-near-overflow.patch
+# PATCH-FIX-UPSTREAM sqlite-3.55.0-fts5-aux-cursor-eof-recheck.patch -- restore the end-of-scan check for fts5 auxiliary function cursors dropped by the CVE-2026-154741 fix
+Patch9:         sqlite-3.55.0-fts5-aux-cursor-eof-recheck.patch
+# PATCH-FIX-UPSTREAM sqlite-3.55.0-result-value-no-pointer.patch -- sqlite3_result_value() must not return a pointer value, needed by fts5aux test 18.1.2
+Patch10:        sqlite-3.55.0-result-value-no-pointer.patch
+# PATCH-FIX-UPSTREAM sqlite-3.55.0-fix-pcacheleak-test-big-endian.patch -- pcacheleak.test assumes the leaked byte past a page buffer is 0, it is 1 on s390x
+Patch11:        sqlite-3.55.0-fix-pcacheleak-test-big-endian.patch
 BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  pkgconfig

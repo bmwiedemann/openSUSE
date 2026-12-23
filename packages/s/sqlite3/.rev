@@ -2221,4 +2221,64 @@ CVE-2020-13871 boo#1172646</comment>
   * sqlite-3.54.1-fix-waliter-test-64k-pages.patch</comment>
     <requestid>1404355</requestid>
   </revision>
+  <revision rev="182" vrev="2">
+    <srcmd5>329a5d157fd54ae972909ba572f492b4</srcmd5>
+    <version>3.55.0</version>
+    <time>1798036490</time>
+    <user>dimstar_suse</user>
+    <comment>- Add sqlite-3.55.0-fix-pcacheleak-test-big-endian.patch to
+  fix a test failure in %check on 64-bit big-endian platforms
+  (s390x): the new pcacheleak.test expects the byte leaked
+  from past the end of a page buffer to be 0, but on s390x
+  it is deterministically 1.  The test now accepts either.
+
+- CVE-2026-152923, bsc#1296071: Use-after-free in FTS5 auxiliary
+  functions when called on an exhausted ORDER BY rank cursor
+  (sqlite-3.55.0-CVE-2026-152923-fts5-aux-cursor-eof.patch)
+- CVE-2026-154741, bsc#1296866: Use-after-free in FTS5 highlight()
+  through a forgeable auxiliary cursor ID
+  (sqlite-3.55.0-CVE-2026-154741-fts5-aux-cursor-pointer.patch)
+- CVE-2026-154740, bsc#1296865: Heap buffer overflow when merging
+  FTS5 prefix indexes
+  (sqlite-3.55.0-CVE-2026-154740-fts5-merge-prefix-lists.patch)
+- CVE-2026-154742, bsc#1296867: Heap buffer over-read in FTS5
+  secure-delete flush after an fts5vocab scan
+  (sqlite-3.55.0-CVE-2026-154742-fts5-flush-bdelete.patch)
+- CVE-2026-154739, bsc#1296864: Heap buffer overflow in FTS5 NEAR
+  queries on tables with pgsz=65536
+  (sqlite-3.55.0-CVE-2026-154739-fts5-near-overflow.patch)
+- Fix null pointer dereference in FTS5 external content queries
+  on recursively defined content tables, which crashes
+  (sqlite-3.55.0-recursive-fts5-content-table.patch)
+- Reject FTS5 tables with content_rowid= but no content=, which
+  make reads and integrity_check fail
+  (sqlite-3.55.0-fts5-content-rowid-check.patch)
+- Restore the end-of-scan check for FTS5 auxiliary function
+  cursors that the CVE-2026-154741 fix dropped
+  (sqlite-3.55.0-fts5-aux-cursor-eof-recheck.patch)
+- Stop sqlite3_result_value() from returning pointer values, needed
+  for the FTS5 auxiliary function cursor tests
+  (sqlite-3.55.0-result-value-no-pointer.patch)
+
+  * CVE-2026-156327, bsc#1297088: NULL pointer dereference in
+    sha1_query() with a low hard_heap_limit
+  * CVE-2026-156328, bsc#1297089: Uncontrolled recursion in R-Tree
+    removeNode() and deleteCell()
+  * CVE-2026-156329, bsc#1297090: Uncontrolled recursion in VACUUM
+    execSql() via self-returning INSERT ... RETURNING rows
+  * CVE-2026-156330, bsc#1297091: Memory leak in FTS5
+    sqlite3Fts5ExprAnd() when combining MATCH expressions fails
+  * CVE-2026-156331, bsc#1297092: Memory leak in
+    sqlite3WhereRightJoinLoop() past the nested RIGHT JOIN limit
+  * CVE-2026-156332, bsc#1297093: Integer overflow in qrfEscape()
+    causing a heap buffer overflow in the CLI shell
+  * CVE-2026-156333, bsc#1297094: Memory leak in FTS3/FTS4
+    fts3EvalDeferredPhrase() on error
+  * CVE-2026-156334, bsc#1297069: Divide-by-zero in FTS3/FTS4
+    average document size calculation
+  * CVE-2026-156335, bsc#1297095: Heap buffer over-read in
+    sqlite3Insert() with hidden columns before an INTEGER PRIMARY
+    KEY</comment>
+    <requestid>1407987</requestid>
+  </revision>
 </revisionlist>

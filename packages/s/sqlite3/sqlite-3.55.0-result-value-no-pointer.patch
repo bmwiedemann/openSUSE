@@ -1,0 +1,53 @@
+From: drh <drh@sqlite.org>
+Date: Wed, 16 Dec 2026 16:01:04 +0000
+Subject: [PATCH] Do not allow sqlite3_result_value() to return a pointer
+ value.
+
+sqlite3_result_value() no longer returns a pointer value.  The change is
+in src/vdbeapi.c; the test change in ext/rtree/rtreeE.test is part of the
+same upstream commit.
+
+Upstream commit: 64d79a5962b8 (no check-in ID given)
+
+Backport notes: the test cases in fts5aux.test that depend on this
+patch (18.1.2) fail under the testrunner's All-Debug configuration
+without it.  Changes to the Fossil manifest files were dropped.
+
+diff --git a/ext/rtree/rtreeE.test b/ext/rtree/rtreeE.test
+index 72dcc94c9f..8df5225d5c 100644
+--- a/ext/rtree/rtreeE.test
++++ b/ext/rtree/rtreeE.test
+@@ -139,5 +139,18 @@ do_execsql_test rtreeE-2.4 {
+   SELECT id FROM rt2 WHERE id MATCH breadthfirstsearch(0,10000,0,10000) ORDER BY id
+ } $ans
+ 
++#-------------------------------------------------------------------------
++# Check that sqlite3_result_value() does not preserve pointer values. 
++# Function test_eval() uses it to return the value computed by an SQL 
++# statement, then finalizes the statement. This invokes the destructor for
++# the pointer, so using the pointer after that is a use-after-free.
++#
++do_execsql_test rtreeE-3.1 {
++  SELECT count(*) FROM rt1 WHERE id MATCH Qcircle(0.0, 0.0, 50.0, 3);
++} {25}
++do_catchsql_test rtreeE-3.2 {
++  SELECT count(*) FROM rt1 
++  WHERE id MATCH test_eval('SELECT Qcircle(0.0, 0.0, 50.0, 3)');
++} {1 {SQL logic error}}
+ 
+ finish_test
+diff --git a/src/vdbeapi.c b/src/vdbeapi.c
+index 2d4cbe2c5c..4ddc468219 100644
+--- a/src/vdbeapi.c
++++ b/src/vdbeapi.c
+@@ -668,6 +668,10 @@ void sqlite3_result_value(sqlite3_context *pCtx, sqlite3_value *pValue){
+   pOut = pCtx->pOut;
+   assert( sqlite3_mutex_held(pCtx->pOut->db->mutex) );
+   sqlite3VdbeMemCopy(pOut, pValue);
++  if( (pOut->flags & (MEM_Null|MEM_Term))==(MEM_Null|MEM_Term) ){
++    /* Do not duplicate pointer values */
++    pOut->flags &= ~(MEM_Term|MEM_Subtype);
++  }
+   sqlite3VdbeChangeEncoding(pOut, pCtx->enc);
+   if( sqlite3VdbeMemTooBig(pOut) ){
+     sqlite3_result_error_toobig(pCtx);

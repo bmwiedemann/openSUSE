@@ -1,0 +1,120 @@
+From: drh <drh@sqlite.org>
+Date: Sat, 12 Dec 2026 15:13:48 +0000
+Subject: [PATCH] Do not allow an fts5 table with no content= option to have a
+ content_rowid= option.
+
+An FTS5 table without a content= option that also has a content_rowid=
+option is accepted by CREATE VIRTUAL TABLE, but every read then fails
+with "no such column", and PRAGMA integrity_check reports an error for
+the whole database.  Such CREATE VIRTUAL TABLE statements are now
+rejected.
+
+Upstream commit: f9cbbafe7690782bd10369169e0576fbdc771180
+(check-in f683d1ff9dc3)
+Bug report: https://sqlite.org/forum/info/2026-12-12T11:52:26Z
+
+Backport notes: this patch is applied before the other FTS5 fixes, as in
+upstream.  The test hunk of upstream commit ef6e3bae4ef5 and of
+028c36f0c9d9 depend on its test changes.  Changes to the Fossil manifest
+files were dropped.
+
+diff --git a/ext/fts5/fts5_config.c b/ext/fts5/fts5_config.c
+index 0251c37d4d..1636fadbc6 100644
+--- a/ext/fts5/fts5_config.c
++++ b/ext/fts5/fts5_config.c
+@@ -704,6 +704,18 @@ int sqlite3Fts5ConfigParse(
+     }
+   }
+ 
++  /* A content_rowid=... option is only allowed for tables that do not
++  ** store their own content in the %_content table.  */
++  if( rc==SQLITE_OK && pRet->zContentRowid && (
++        pRet->eContent==FTS5_CONTENT_NORMAL
++     || pRet->eContent==FTS5_CONTENT_UNINDEXED
++  )){
++    *pzErr = sqlite3_mprintf(
++        "content_rowid=... requires an external content table"
++    );
++    rc = SQLITE_ERROR;
++  }
++
+   if( rc==SQLITE_OK && pRet->zContentRowid==0 ){
+     pRet->zContentRowid = sqlite3Fts5Strndup(&rc, "rowid", -1);
+   }
+diff --git a/ext/fts5/test/fts5content.test b/ext/fts5/test/fts5content.test
+index fdf4396903..f7b925c440 100644
+--- a/ext/fts5/test/fts5content.test
++++ b/ext/fts5/test/fts5content.test
+@@ -430,5 +430,71 @@ do_execsql_test 10.8.2 { SELECT b FROM ft3 WHERE rowid=1 } {{one two}}
+ do_execsql_test 10.8.3 { SELECT rowid FROM ft3('two') ORDER BY rank } {1 2}
+ do_execsql_test 10.8.4 { INSERT INTO ft3(ft3) VALUES('integrity-check') }
+ 
+-finish_test
++#-------------------------------------------------------------------------
++# Forum post 6a5b417179. content_rowid= specified for a table that
++# stores its own content (no content= option, or contentless_unindexed=1)
++# used to be accepted, leaving a table that could be written but not
++# read, and that caused PRAGMA integrity_check to fail for the whole
++# database. It is now rejected by CREATE VIRTUAL TABLE.
++#
++reset_db
++do_catchsql_test 11.0 {
++  CREATE VIRTUAL TABLE t USING fts5(body, content_rowid=k);
++} {1 {content_rowid=... requires an external content table}}
++do_catchsql_test 11.1 {
++  CREATE VIRTUAL TABLE t USING fts5(
++    a, b UNINDEXED, content='', contentless_unindexed=1, content_rowid=k
++  );
++} {1 {content_rowid=... requires an external content table}}
++do_execsql_test 11.2 {
++  SELECT count(*) FROM sqlite_schema;
++  PRAGMA integrity_check;
++} {0 ok}
++
++# Even content_rowid=rowid is rejected if there is no content= option.
++do_catchsql_test 11.3.1 {
++  CREATE VIRTUAL TABLE t USING fts5(body, content_rowid=rowid);
++} {1 {content_rowid=... requires an external content table}}
++do_catchsql_test 11.3.2 {
++  CREATE VIRTUAL TABLE t USING fts5(body, content_rowid='');
++} {1 {content_rowid=... requires an external content table}}
++
++# content_rowid=rowid is NOT allowed for a contentless_unindexed=1 table.
++do_catchsql_test 11.3.3 {
++  CREATE VIRTUAL TABLE t USING fts5(
++    a, b UNINDEXED, content='', contentless_unindexed=1, content_rowid=rowid
++  );
++} {1 {content_rowid=... requires an external content table}}
++
++# content_rowid= is allowed on a contentless table.
++do_execsql_test 11.4 {
++  CREATE VIRTUAL TABLE t2 USING fts5(body, content='', content_rowid=k);
++  INSERT INTO t2(rowid, body) VALUES (5, 'hello');
++  SELECT rowid FROM t2('hello');
++  INSERT INTO t2(t2) VALUES ('integrity-check');
++  PRAGMA integrity_check;
++} {5 ok}
++
++# A table created by an earlier version is now rejected by xConnect as
++# well, so it can neither be read nor dropped.
++do_execsql_test 11.5 {
++  CREATE VIRTUAL TABLE t3 USING fts5(body);
++  PRAGMA writable_schema = 1;
++  UPDATE sqlite_schema SET sql = 
++    'CREATE VIRTUAL TABLE t3 USING fts5(body, content_rowid=k)'
++  WHERE name='t3';
++  PRAGMA writable_schema = 0;
++}
++db close
++sqlite3 db test.db
++do_catchsql_test 11.6 { 
++  SELECT * FROM t3 
++} {1 {content_rowid=... requires an external content table}}
++do_catchsql_test 11.7 { 
++  DROP TABLE t3;
++} {1 {content_rowid=... requires an external content table}}
++do_catchsql_test 11.8 { 
++  PRAGMA integrity_check;
++} {1 {content_rowid=... requires an external content table}}
+ 
++finish_test

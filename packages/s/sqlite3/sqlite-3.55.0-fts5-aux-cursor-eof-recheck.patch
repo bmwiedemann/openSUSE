@@ -1,0 +1,82 @@
+From: drh <drh@sqlite.org>
+Date: Fri, 18 Dec 2026 15:37:27 +0000
+Subject: [PATCH] Fix a buffer overread in fts5 involving an overloaded
+ infix operator (e.g. GLOB) with fts5 cursor values on both sides and
+ aggregate queries.
+
+This fixes a problem introduced by e9fd3210bcce206c (upstream commit
+028c36f0c9d947aae67fe00aa37b7464c6596d7a, which is
+sqlite-3.55.0-CVE-2026-154741-fts5-aux-cursor-pointer.patch).  That
+commit dropped the end-of-scan check in fts5ApiCallback(), so an
+auxiliary function could be called with a cursor that was already at
+EOF.  The check is restored.
+
+Upstream commit: ba0c2b9d4a8f (check-in 72c47a9d7546)
+Upstream test: ext/fts5/test/fts5aux2.test
+
+Backport notes: this patch is applied after the other FTS5 patches.
+Changes to the Fossil manifest files were dropped.
+
+diff --git a/ext/fts5/fts5_main.c b/ext/fts5/fts5_main.c
+index 3a3b576fc3..6fd30b8e1b 100644
+--- a/ext/fts5/fts5_main.c
++++ b/ext/fts5/fts5_main.c
+@@ -3017,9 +3017,26 @@ static void fts5ApiCallback(
+ 
+   assert( argc>=1 );
+   pAux = (Fts5Auxiliary*)sqlite3_user_data(context);
+-
+   pCsr = (Fts5Cursor*)sqlite3_value_pointer(argv[0], FTS5_CURSOR_PTR);
+-  if( pCsr==0 || pCsr->ePlan==0 || pCsr->ePlan==FTS5_PLAN_SPECIAL ){
++
++  /* The CsrFlagTest(pCsr, FTS5CSR_EOF) is required because if "glob"
++  ** (or any other infix function name) is overloaded, then when processing
++  ** an expression like (a GLOB b), if "a" is an FTS5 column, then the
++  ** overloaded FTS5 version will be used and eventually this function called.
++  ** However, in this function, argv[0] is actually "b" and argv[1] is "a". If
++  ** you work hard enough, you can craft an SQL statement that passes
++  ** a cursor pointer from another FTS5 scan as argument "b". If this cursor
++  ** is already at EOF, problems occur.  
++  **
++  ** This is not ideal - ideal would be being able to tell if this call
++  ** were as a result of an infix function call - but it is enough for 
++  ** memory safety, as virtual table cursors are always kept open until
++  ** the statement (or trigger program) is reset or finalized.  */
++  if( pCsr==0 
++   || pCsr->ePlan==0 
++   || pCsr->ePlan==FTS5_PLAN_SPECIAL 
++   || CsrFlagTest(pCsr, FTS5CSR_EOF)
++  ){
+     fts5ResultError(context, "no such cursor");
+   }else{
+     sqlite3_vtab *pTab = pCsr->base.pVtab;
+diff --git a/ext/fts5/test/fts5aux2.test b/ext/fts5/test/fts5aux2.test
+index 2352970ec7..a5f2c65539 100644
+--- a/ext/fts5/test/fts5aux2.test
++++ b/ext/fts5/test/fts5aux2.test
+@@ -68,4 +68,25 @@ do_execsql_test 1.6 {
+ } {4 4 4 4}
+ 
+ 
++#-------------------------------------------------------------------------
++# An fts5 auxiliary function with the same name as an infix operator
++# (e.g. "glob") is resolved using its left-hand operand, but is passed
++# the cursor of its right-hand operand. If the right-hand operand is a
++# column of an outer aggregate query, that cursor is already at EOF
++# when the function is invoked.
++#
++reset_db
++proc myglob {cmd args} { return [$cmd xInstCount] }
++sqlite3_fts5_create_function db glob myglob
++do_execsql_test 2.0 {
++  CREATE VIRTUAL TABLE t1 USING fts5(x);
++  CREATE VIRTUAL TABLE t2 USING fts5(y);
++  INSERT INTO t1 VALUES('hello world'), ('hello there');
++  INSERT INTO t2 VALUES('a b c');
++}
++do_catchsql_test 2.1 {
++  SELECT count(*), (SELECT t2.y GLOB t1 FROM t2) FROM t1 
++  WHERE t1 MATCH 'hello'
++} {1 {no such cursor}}
++
+ finish_test
