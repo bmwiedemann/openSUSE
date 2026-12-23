@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec 22 11:27:23 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 2.16.0:
+  * Fix re-bootstrap cases that never reached a bootstrap broker
+    while the learned brokers were still connected, or kept an
+    already connected bootstrap broker without re-resolving its
+    address (#5560).
+  * The `ALL_BROKERS_DOWN` error is now reported only once every
+    `reconnect.backoff.max.ms` or when the outage restarts
+    (#5600).
+  * Avoid duplicate `FETCH_STOP` for the same toppar during
+    assignment removal (#5574).
+  * Fix `rd_kafka_clusterid()`,
+    `rd_kafka_query_watermark_offsets()` and
+    `rd_kafka_offsets_for_times()` waiting until their timeout
+    and accessing the freed client instance when it's destroyed
+    during the call (#5616).
+  * Upgraded bundled OpenSSL to 3.5.8 and libcurl to 8.22.0
+    (#5598).
+
+-------------------------------------------------------------------
 Fri Oct  2 08:22:19 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 2.15.1:
