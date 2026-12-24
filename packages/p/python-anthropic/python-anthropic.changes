@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 23 06:33:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.25.0:
+  * API: add schema_enforcement_failed to the beta
+    stop_details types (now a union; check its type
+    before reading a refusal's fields)
+  * API: add Claude Tag Bundle credentials and domains,
+    and creating and renaming Claude Tag Bundles
+  * API: add resumption and server timeouts: send the
+    resumption-2026-10-08 beta and enable resumption to
+    continue a response stopped at a limit;
+    server_timeout_minutes sets the server work time
+  * BetaAutoResumeMiddleware; resume a turn from its
+    token; streaming handles incomplete blocks and
+    replayed output
+  * Fixes: cloud platform clients always send raw
+    requests and hide methods they lack, vertex raw
+    requests for /v1/ paths go to the right URL, local
+    file handling regressions corrected, and tools
+    continue a paused turn before tool changes or a
+    compaction
+
+-------------------------------------------------------------------
 Tue Dec 22 07:05:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.24.0:
