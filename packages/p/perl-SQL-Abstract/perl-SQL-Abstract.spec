@@ -18,7 +18,7 @@
 
 %define cpan_name SQL-Abstract
 Name:           perl-SQL-Abstract
-Version:        2.000003
+Version:        2.000004
 Release:        0
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Generate SQL from Perl data structures

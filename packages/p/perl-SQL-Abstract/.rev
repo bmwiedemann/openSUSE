@@ -219,4 +219,41 @@
     <comment>Add bsc reference: bsc#1289745</comment>
     <requestid>1398268</requestid>
   </revision>
+  <revision rev="20" vrev="1">
+    <srcmd5>536e80ef35f8abf37448033f0950672a</srcmd5>
+    <version>2.000004</version>
+    <time>1798152656</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 2.000004
+   see /usr/share/doc/packages/perl-SQL-Abstract/Changes
+  2.000004 - 2026-12-24
+    - SECURITY, CVE-2026-159183: a hashref as a
+      column value in insert() or update() (and values(), the
+      -insert / -update statements, and the elements of an ExtraClauses
+      rowvalues row or of a row in insert's
+      from =&gt; { -values =&gt; ... }) is one bind value. Before, its keys were
+      operators: a decoded JSON object like
+      { name =&gt; { &quot;-literal&quot; =&gt; [ &quot;(SELECT ...)&quot; ] } } gave
+      UPDATE t SET name = (SELECT ...), and update() also expanded
+      hashrefs with other keys ({ a =&gt; 1, b =&gt; 2 } gave
+      name = ( a = ? AND b = ? )). { -value =&gt; $x } still binds $x, which
+      is never expanded. Incompatible for code that used an expression
+      there, like { col =&gt; { -ident =&gt; 'other' } } or
+      { col =&gt; { -lower =&gt; $name } } in insert() or update(): write
+      { col =&gt; \'other' } or { col =&gt; \[ 'LOWER(?)', $name ] }, or set the
+      new hashref_expressions =&gt; 1. where() is unchanged: do not use
+      decoded JSON there as a hashref. A row in from =&gt; { -values =&gt; ... }
+      that is itself a hashref is still SQL: check rows from outside, or
+      use rowvalues. Reported by Jorge Cordova Pelayo.
+    - SECURITY, CVE-2026-159183: the hash of
+      update($table, \%set) is always a column map. Before,
+      { -op =&gt; [ &quot;,&quot;, ... ] } was used as the SET list, so
+      { -op =&gt; [ &quot;,&quot;, { -literal =&gt; [ &quot;is_admin = 1&quot; ] } ] } gave
+      UPDATE t SET is_admin = 1. The statement form still takes such a
+      list. An ExtraClauses rowvalues row that is a hashref dies:
+      { -literal =&gt; [ &quot;(SELECT ...)&quot; ] } as a row went into the SQL text.
+      hashref_expressions =&gt; 1 restores both old behaviours.
+    - SECURITY, CVE-2026-159183: an arrayref in an</comment>
+    <requestid>1408493</requestid>
+  </revision>
 </revisionlist>
