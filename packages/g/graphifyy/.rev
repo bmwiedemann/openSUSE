@@ -250,4 +250,12 @@
     <comment>Update graphifyy to 0.9.132: resolver accuracy across Go/Kotlin/PHP/Python/TS-JS/Rust/Markdown, AST cache schema 68 to 70.</comment>
     <requestid>1407683</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>376535cbe1d55a19055c536ca5c4fb45</srcmd5>
+    <version>0.9.133</version>
+    <time>1798150579</time>
+    <user>dimstar_suse</user>
+    <comment>Update graphifyy to 0.9.133: resolver accuracy across Rust, Kotlin, Java, C#, PHP and Python.</comment>
+    <requestid>1408359</requestid>
+  </revision>
 </revisionlist>

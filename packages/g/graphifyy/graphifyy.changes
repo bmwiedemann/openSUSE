@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Thu Dec 24 05:38:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.133:
+  * Resolver accuracy in Rust (struct-literal and chained
+    factory receivers), Kotlin (same-file object, super
+    and shadowed-parameter calls), Java (qualified
+    constructors, package-qualified enum calls) and C#
+    (initializer calls credited to the enclosing class)
+  * Objective-C receiver check before dot-getter linking;
+    Pascal regex fallback for bodyless/class-of types;
+    PHP $this->prop->m() no longer self-binds
+  * Python: shadowing locals are not imported modules;
+    external-import annotations, submodule/from-import
+    calls and distinct import-guided call sites resolve
+  * TS/JS export * as namespace and heritage calls and
+    capitalized this fields resolve via declared types
+  * Incremental/watch: JVM supertypes, Java import/provider
+    refresh, JS/TS invalidation scoped to the root, SQL
+    deleted-target and Python uses-edge refresh, factory
+    receiver typing kept across runs
+  * AST cache schema 70 to 71: Rust/Kotlin/Java/C#/
+    Objective-C/Pascal/Python inputs re-extract on upgrade
+
+-------------------------------------------------------------------
 Mon Dec 21 06:30:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.132:
