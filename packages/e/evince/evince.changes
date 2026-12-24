@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Wed Dec 23 07:33:42 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 48.7:
+  * Backends:
+    + Fix heap overflow loading DVI PK fonts with large character codes
+    + Reject DVI character codes past 65535
+    + Load DVI documents when evince is not in PATH
+  * Po: Remove empty keyword in Belarusian translation
+  * Shell:
+    + Quote the name of the document for Send To
+    + Fix the action menu staying open when changing to fullscreen or
+      presentation from it
+    + Fix a leak when the sidebar's document changes
+  * Tests:
+    + Fix the build with C libraries without __GLIBC_PREREQ, such as musl
+    + Fix the build without GTK Unix printing
+
+-------------------------------------------------------------------
 Tue Dec 15 07:30:34 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 48.6:

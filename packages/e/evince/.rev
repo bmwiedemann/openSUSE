@@ -1654,4 +1654,25 @@ New stable release</comment>
     + Exit with a failure status when the time limit is reached</comment>
     <requestid>1406479</requestid>
   </revision>
+  <revision rev="193" vrev="1">
+    <srcmd5>a28633b17b698beba69bedb97fe06a90</srcmd5>
+    <version>48.7</version>
+    <time>1798150639</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 48.7:
+  * Backends:
+    + Fix heap overflow loading DVI PK fonts with large character codes
+    + Reject DVI character codes past 65535
+    + Load DVI documents when evince is not in PATH
+  * Po: Remove empty keyword in Belarusian translation
+  * Shell:
+    + Quote the name of the document for Send To
+    + Fix the action menu staying open when changing to fullscreen or
+      presentation from it
+    + Fix a leak when the sidebar's document changes
+  * Tests:
+    + Fix the build with C libraries without __GLIBC_PREREQ, such as musl
+    + Fix the build without GTK Unix printing</comment>
+    <requestid>1408481</requestid>
+  </revision>
 </revisionlist>
