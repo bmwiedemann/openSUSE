@@ -37,7 +37,7 @@
 # The first boost version that supports C++ 20 is v1.69
 %define min_boost_version 1.69
 # RCs have archive_ver different than version
-%define archive_ver 52-rc4
+%define archive_ver 0.52.0
 # commits / versions below are the one used in extern/CMakeLists.txt for vendored libs
 %define osg_commit e568aace1e62de021df9955c62429cbe55516fd3
 %define recastnavigation_commit 03259f3287ff8330f0d66fcd98d022edddffaa97
@@ -58,7 +58,7 @@
 %endif
 
 Name:           openmw
-Version:        0.52rc4
+Version:        0.52
 Release:        0
 Summary:        Open-world RPG game engine that supports playing Morrowind
 # Licenses for openmw and bundled libraries in this order:
