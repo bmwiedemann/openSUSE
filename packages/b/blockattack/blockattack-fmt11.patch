@@ -1,0 +1,144 @@
+diff -urN blockattack-game-2.10.0.orig/source/code/DialogBox.cpp blockattack-game-2.10.0/source/code/DialogBox.cpp
+--- blockattack-game-2.10.0.orig/source/code/DialogBox.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/DialogBox.cpp	2026-12-21 21:33:04.111936857 +0100
+@@ -28,7 +28,7 @@
+ #include "utf8.h"
+ #include "MenuSystem.h"
+ #include <unordered_map>
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ #include "sago/SagoLogicalResize.hpp"
+ 
+ static void setButtonFont(const sago::SagoDataHolder* holder, sago::SagoTextField& field, const char* text) {
+diff -urN blockattack-game-2.10.0.orig/source/code/HelpAboutState.cpp blockattack-game-2.10.0/source/code/HelpAboutState.cpp
+--- blockattack-game-2.10.0.orig/source/code/HelpAboutState.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/HelpAboutState.cpp	2026-12-21 21:33:04.112635252 +0100
+@@ -30,7 +30,7 @@
+ #include "sstream"
+ #include "version.h"
+ #include "sago/SagoMisc.hpp"
+-#include "fmt/core.h"
++#include <fmt/format.h>
+ 
+ 
+ template <class T>
+diff -urN blockattack-game-2.10.0.orig/source/code/highscore.cpp blockattack-game-2.10.0/source/code/highscore.cpp
+--- blockattack-game-2.10.0.orig/source/code/highscore.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/highscore.cpp	2026-12-21 21:33:04.113393309 +0100
+@@ -28,7 +28,7 @@
+ #include "sago/SagoMisc.hpp"
+ #include <algorithm>
+ #include "common.h"
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ 
+ using json = nlohmann::json;
+ 
+diff -urN blockattack-game-2.10.0.orig/source/code/levelselect.cpp blockattack-game-2.10.0/source/code/levelselect.cpp
+--- blockattack-game-2.10.0.orig/source/code/levelselect.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/levelselect.cpp	2026-12-21 21:33:04.113580101 +0100
+@@ -28,7 +28,7 @@
+ #include "puzzlehandler.hpp"
+ #include "stageclearhandler.hpp"
+ #include "MenuSystem.h"
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ 
+ 
+ static bool bMouseUp;              //true if the mouse(1) is unpressed
+diff -urN blockattack-game-2.10.0.orig/source/code/main.cpp blockattack-game-2.10.0/source/code/main.cpp
+--- blockattack-game-2.10.0.orig/source/code/main.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/main.cpp	2026-12-21 21:33:04.113790938 +0100
+@@ -30,7 +30,7 @@
+ #include "os.hpp"
+ 
+ #include <string.h>
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ 
+ #include "version.h"
+ 
+diff -urN blockattack-game-2.10.0.orig/source/code/menudef.cpp blockattack-game-2.10.0/source/code/menudef.cpp
+--- blockattack-game-2.10.0.orig/source/code/menudef.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/menudef.cpp	2026-12-21 21:33:04.114511975 +0100
+@@ -30,7 +30,7 @@
+ #include "HelpGamepadState.hpp"
+ #include "HelpAboutState.hpp"
+ #include "ShowFileState.hpp"
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ #include "menudef_themes.hpp"
+ 
+ 
+diff -urN blockattack-game-2.10.0.orig/source/code/menudef_themes.cpp blockattack-game-2.10.0/source/code/menudef_themes.cpp
+--- blockattack-game-2.10.0.orig/source/code/menudef_themes.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/menudef_themes.cpp	2026-12-21 21:33:04.114828511 +0100
+@@ -24,7 +24,7 @@
+ #include "menudef_themes.hpp"
+ #include "MenuSystem.h"
+ #include "BlockGameSdl.hpp"
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ 
+ static void switchTheme() {
+ 	globalData.theme = ThemesGetNext();
+diff -urN blockattack-game-2.10.0.orig/source/code/puzzle_editor/PuzzleEditorState.cpp blockattack-game-2.10.0/source/code/puzzle_editor/PuzzleEditorState.cpp
+--- blockattack-game-2.10.0.orig/source/code/puzzle_editor/PuzzleEditorState.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/puzzle_editor/PuzzleEditorState.cpp	2026-12-21 21:33:04.115027987 +0100
+@@ -24,7 +24,7 @@
+ #include "PuzzleEditorState.hpp"
+ 
+ #include <unistd.h>
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ 
+ #include "imgui.h"
+ #include "imgui_internal.h"
+diff -urN blockattack-game-2.10.0.orig/source/code/puzzlehandler.cpp blockattack-game-2.10.0/source/code/puzzlehandler.cpp
+--- blockattack-game-2.10.0.orig/source/code/puzzlehandler.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/puzzlehandler.cpp	2026-12-21 21:33:04.115337169 +0100
+@@ -28,7 +28,7 @@
+ #include <sstream>
+ #include "stats.h"
+ #include <physfs.h>         //Abstract file system. To use containers
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ #include "sago/SagoMisc.hpp"
+ 
+ using json = nlohmann::json;
+diff -urN blockattack-game-2.10.0.orig/source/code/ScoresDisplay.cpp blockattack-game-2.10.0/source/code/ScoresDisplay.cpp
+--- blockattack-game-2.10.0.orig/source/code/ScoresDisplay.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/ScoresDisplay.cpp	2026-12-21 21:33:04.112920679 +0100
+@@ -26,7 +26,7 @@
+ #include "common.h"
+ #include "stats.h"
+ #include "MenuSystem.h"
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ 
+ 
+ static void setButtonFont(const sago::SagoDataHolder* holder, sago::SagoTextField& field, const char* text) {
+diff -urN blockattack-game-2.10.0.orig/source/code/ShowFileState.cpp blockattack-game-2.10.0/source/code/ShowFileState.cpp
+--- blockattack-game-2.10.0.orig/source/code/ShowFileState.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/ShowFileState.cpp	2026-12-21 21:33:04.113169317 +0100
+@@ -22,7 +22,7 @@
+ #include "global.hpp"
+ #include "common.h"
+ #include "MenuSystem.h"
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ 
+ ShowFileState::ShowFileState() {
+ 	setHelp30FontThinOutline(&globalData.spriteHolder->GetDataHolder(), titleField, "");
+diff -urN blockattack-game-2.10.0.orig/source/code/themes.cpp blockattack-game-2.10.0/source/code/themes.cpp
+--- blockattack-game-2.10.0.orig/source/code/themes.cpp	2025-10-16 20:22:20.000000000 +0200
++++ blockattack-game-2.10.0/source/code/themes.cpp	2026-12-21 21:33:04.115568103 +0100
+@@ -31,7 +31,7 @@
+ #include <iostream>
+ #include "global.hpp"
+ #include <boost/algorithm/string/predicate.hpp>
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ 
+ using json = nlohmann::json;
+ 

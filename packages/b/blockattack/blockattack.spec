@@ -1,7 +1,7 @@
 #
 # spec file for package blockattack
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2018-2025, Martin Hauke <mardnh@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
@@ -27,6 +27,7 @@ URL:            https://blockattack.net/
 #Git-Clone:     https://github.com/blockattack/blockattack-game.git
 Source:         https://github.com/blockattack/blockattack-game/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Patch0:         blockattack-use-system-fmt.patch
+Patch1:         blockattack-fmt11.patch
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  hicolor-icon-theme
@@ -78,6 +79,7 @@ It is required to play the game.
 %prep
 %setup -q -n blockattack-game-%{version}
 %patch -P 0 -p1
+%patch -P 1 -p1
 chmod -x COPYING
 
 %build

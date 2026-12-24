@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 21 20:33:33 UTC 2026 - dimstar@opensuse.org
+
+- Add blockattack-fmt11.patch: include <fmt/format.h> instead of
+  <fmt/core.h> to fix build with fmt 11, where fmt::format was
+  removed from fmt/core.h.
+
+-------------------------------------------------------------------
 Tue Dec  8 14:04:00 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
 
 - Build against the system {fmt} instead of the bundled copy. The package
