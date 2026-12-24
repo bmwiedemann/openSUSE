@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 17 07:14:14 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update pandoc-cli to version 3.15.
+  Upstream does not provide a change log file.
+
+-------------------------------------------------------------------
 Mon Nov 30 18:16:17 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update list of configured Cabal flags.

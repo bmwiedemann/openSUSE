@@ -18,7 +18,7 @@
 
 %bcond_with ghc_prof
 Name:           pandoc-cli
-Version:        3.14
+Version:        3.15
 Release:        0
 Summary:        Conversion between documentation formats
 License:        GPL-2.0-or-later
