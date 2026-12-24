@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        1.23.1.2
+Version:        1.24
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Types for representing a structured document
@@ -34,6 +34,7 @@ BuildRequires:  ghc-base-devel
 BuildRequires:  ghc-bytestring-devel
 BuildRequires:  ghc-containers-devel
 BuildRequires:  ghc-deepseq-devel
+BuildRequires:  ghc-insert-ordered-containers-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
 BuildRequires:  ghc-syb-devel
 BuildRequires:  ghc-text-devel
@@ -46,22 +47,21 @@ BuildRequires:  ghc-base-prof
 BuildRequires:  ghc-bytestring-prof
 BuildRequires:  ghc-containers-prof
 BuildRequires:  ghc-deepseq-prof
+BuildRequires:  ghc-insert-ordered-containers-prof
 BuildRequires:  ghc-syb-prof
 BuildRequires:  ghc-text-prof
 BuildRequires:  ghc-transformers-prof
 %endif
 %if %{with tests}
-BuildRequires:  ghc-HUnit-devel
+BuildRequires:  ghc-tasty-devel
+BuildRequires:  ghc-tasty-hunit-devel
+BuildRequires:  ghc-tasty-quickcheck-devel
 BuildRequires:  ghc-template-haskell-devel
-BuildRequires:  ghc-test-framework-devel
-BuildRequires:  ghc-test-framework-hunit-devel
-BuildRequires:  ghc-test-framework-quickcheck2-devel
 %if %{with ghc_prof}
-BuildRequires:  ghc-HUnit-prof
+BuildRequires:  ghc-tasty-hunit-prof
+BuildRequires:  ghc-tasty-prof
+BuildRequires:  ghc-tasty-quickcheck-prof
 BuildRequires:  ghc-template-haskell-prof
-BuildRequires:  ghc-test-framework-hunit-prof
-BuildRequires:  ghc-test-framework-prof
-BuildRequires:  ghc-test-framework-quickcheck2-prof
 %endif
 %endif
 
@@ -135,7 +135,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 %license LICENSE
 
 %files devel -f %{name}-devel.files
-%doc changelog
+%doc changelog.md
 
 %files -n ghc-%pkg_name-doc -f ghc-%pkg_name-doc.files
 %license LICENSE
