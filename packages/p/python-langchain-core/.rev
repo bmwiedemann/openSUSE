@@ -358,4 +358,12 @@ Built and checked locally on aarch64: 2076 tests pass under python3.13 and
     <comment>Update python-langchain-core to 1.9.3</comment>
     <requestid>1404696</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>7dc1689f9a2d765bb8f4b993bba786a0</srcmd5>
+    <version>1.9.6</version>
+    <time>1798150563</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langchain-core to 1.9.6: faster chunk merging, tracer and streaming fixes, Python 3.15.</comment>
+    <requestid>1408333</requestid>
+  </revision>
 </revisionlist>

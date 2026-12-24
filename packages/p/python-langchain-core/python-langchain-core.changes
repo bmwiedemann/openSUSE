@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec 23 06:34:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.9.6:
+  * merge_lists finds merge targets by index instead of
+    scanning the whole list, so merging indexed chunks
+    (e.g. parallel tool calls) is no longer quadratic.
+  * LangChainTracer stops re-sending run inputs at run
+    end when they were sent at the start; inputs given
+    to the tracer later are still sent.
+  * Cache the data content block types instead of
+    rebuilding them for every content block.
+  * Support Python 3.15.
+  * 1.9.5: astream_events v2 ends failed llm, chain and
+    retriever runs with an on_<type>_error event carrying
+    the exception, including interrupts/cancellations.
+  * 1.9.5: revert the v3 stream_events deprecation on
+    chat models: version="v3" is beta again.
+  * 1.9.4: require langsmith >= 0.16.12 (run-status types
+    aligned with the SDK) and drop the orjson reference
+    from the load() docstring.
+
+-------------------------------------------------------------------
 Wed Dec  9 23:47:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.9.3:

@@ -17,7 +17,7 @@
 
 
 Name:           python-langchain-core
-Version:        1.9.3
+Version:        1.9.6
 Release:        0
 Summary:        Building applications with LLMs through composability
 License:        MIT
@@ -35,7 +35,7 @@ Requires:       python-httpx >= 0.23.0
 Requires:       python-jsonpatch >= 1.33
 Requires:       python-jsonpointer >= 1.9
 Requires:       python-langchain-protocol >= 0.0.22
-Requires:       python-langsmith >= 0.14.9
+Requires:       python-langsmith >= 0.16.12
 Requires:       python-packaging >= 23.2
 Requires:       python-pydantic >= 2.7.4
 Requires:       python-tenacity >= 8.1.0
@@ -51,7 +51,7 @@ BuildRequires:  %{python_module httpx >= 0.23.0}
 BuildRequires:  %{python_module jsonpatch >= 1.33}
 BuildRequires:  %{python_module jsonpointer >= 1.9}
 BuildRequires:  %{python_module langchain-protocol >= 0.0.22}
-BuildRequires:  %{python_module langsmith >= 0.14.9}
+BuildRequires:  %{python_module langsmith >= 0.16.12}
 BuildRequires:  %{python_module numpy}
 BuildRequires:  %{python_module packaging >= 23.2}
 BuildRequires:  %{python_module pydantic >= 2.7.4}
