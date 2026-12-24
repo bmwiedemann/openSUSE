@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 16 21:03:36 UTC 2026 - Michal Vyskocil <michal.vyskocil@gmail.com>
+
+- Add crypto-policies-nss-enable-ML-DSA.patch (upstream 19878fe)
+  nss: map MLDSA44, MLDSA65 and MLDSA87 to NSS's ML-DSA-44, ML-DSA-65
+  and ML-DSA-87
+
+-------------------------------------------------------------------
 Mon Dec 14 11:12:55 UTC 2026 - Marcus Meissner <meissner@suse.com>
 
 - 0001-CNSA-1.0-support.patch: update to upstream acepted version.

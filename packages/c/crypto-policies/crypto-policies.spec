@@ -80,6 +80,8 @@ Patch11:        0001-CNSA-1.0-support.patch
 Patch12:        openssh-add-mldsa44-ed25519.patch
 # PATCH-FIX-OPENSUSE: Default to PQC for openssh
 Patch13:        openssh-default-to-mldsa44-ed25519.patch
+# PATCH-FIX-UPSTREAM: ML-DSA for NSS (upstream 19878fe)
+Patch14:        crypto-policies-nss-enable-ML-DSA.patch
 BuildRequires:  %{python}-base >= 3.11
 %if %{with manbuild}
 BuildRequires:  asciidoc

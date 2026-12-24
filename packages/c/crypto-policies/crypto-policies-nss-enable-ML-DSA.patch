@@ -1,0 +1,136 @@
+From 19878fea4c5f62208655e32269842bce55c819b2 Mon Sep 17 00:00:00 2001
+From: Alexander Sosedkin <asosedkin@redhat.com>
+Date: Wed, 16 Jul 2025 11:01:24 +0200
+Subject: [PATCH] nss: enable ML-DSA
+
+---
+ python/policygenerators/nss.py            | 3 +++
+ tests/outputs/DEFAULT-nss.txt             | 2 +-
+ tests/outputs/DEFAULT:GOST-nss.txt        | 2 +-
+ tests/outputs/DEFAULT:TEST-PQ-nss.txt     | 2 +-
+ tests/outputs/FEDORA43-nss.txt            | 2 +-
+ tests/outputs/FIPS-nss.txt                | 2 +-
+ tests/outputs/FIPS:ECDHE-ONLY-nss.txt     | 2 +-
+ tests/outputs/FIPS:NO-ENFORCE-EMS-nss.txt | 2 +-
+ tests/outputs/FUTURE-nss.txt              | 2 +-
+ tests/outputs/LEGACY-nss.txt              | 2 +-
+ tests/outputs/LEGACY:AD-SUPPORT-nss.txt   | 2 +-
+ 11 files changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/python/policygenerators/nss.py b/python/policygenerators/nss.py
+index 3b8bc9c..d7c8551 100644
+--- a/python/policygenerators/nss.py
++++ b/python/policygenerators/nss.py
+@@ -210,6 +210,9 @@ class NSSGenerator(ConfigGenerator):
+         'ECDSA-': 'ECDSA',
+         'DSA-': 'DSA',
+         'EDDSA-ED25519': 'ED25519',
++        'MLDSA44': 'ML-DSA-44',
++        'MLDSA65': 'ML-DSA-65',
++        'MLDSA87': 'ML-DSA-87',
+     }
+     sign_suffix_ordmap = {
+         '-MD5': 'MD5',
+diff --git a/tests/outputs/DEFAULT-nss.txt b/tests/outputs/DEFAULT-nss.txt
+index 82970a0..41096f6 100644
+--- a/tests/outputs/DEFAULT-nss.txt
++++ b/tests/outputs/DEFAULT-nss.txt
+@@ -5,4 +5,4 @@ name=p11-kit-proxy
+ library=
+ name=Policy
+ NSS=flags=policyOnly,moduleDB
+-config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc/pkcs12-legacy,smime:rc2/pkcs12-legacy,smime-legacy:rc2-40-cbc/pkcs12-legacy,smime-legacy:rc2-64-cbc/pkcs12-legacy,smime-legacy:rc2-128-cbc/pkcs12-legacy,smime-legacy:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1/pkcs12-legacy:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ECDSA:ED25519:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
++config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc/pkcs12-legacy,smime:rc2/pkcs12-legacy,smime-legacy:rc2-40-cbc/pkcs12-legacy,smime-legacy:rc2-64-cbc/pkcs12-legacy,smime-legacy:rc2-128-cbc/pkcs12-legacy,smime-legacy:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1/pkcs12-legacy:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ML-DSA-44:ML-DSA-65:ML-DSA-87:ECDSA:ED25519:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
+diff --git a/tests/outputs/DEFAULT:GOST-nss.txt b/tests/outputs/DEFAULT:GOST-nss.txt
+index 82970a0..41096f6 100644
+--- a/tests/outputs/DEFAULT:GOST-nss.txt
++++ b/tests/outputs/DEFAULT:GOST-nss.txt
+@@ -5,4 +5,4 @@ name=p11-kit-proxy
+ library=
+ name=Policy
+ NSS=flags=policyOnly,moduleDB
+-config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc/pkcs12-legacy,smime:rc2/pkcs12-legacy,smime-legacy:rc2-40-cbc/pkcs12-legacy,smime-legacy:rc2-64-cbc/pkcs12-legacy,smime-legacy:rc2-128-cbc/pkcs12-legacy,smime-legacy:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1/pkcs12-legacy:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ECDSA:ED25519:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
++config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc/pkcs12-legacy,smime:rc2/pkcs12-legacy,smime-legacy:rc2-40-cbc/pkcs12-legacy,smime-legacy:rc2-64-cbc/pkcs12-legacy,smime-legacy:rc2-128-cbc/pkcs12-legacy,smime-legacy:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1/pkcs12-legacy:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ML-DSA-44:ML-DSA-65:ML-DSA-87:ECDSA:ED25519:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
+diff --git a/tests/outputs/DEFAULT:TEST-PQ-nss.txt b/tests/outputs/DEFAULT:TEST-PQ-nss.txt
+index 82970a0..41096f6 100644
+--- a/tests/outputs/DEFAULT:TEST-PQ-nss.txt
++++ b/tests/outputs/DEFAULT:TEST-PQ-nss.txt
+@@ -5,4 +5,4 @@ name=p11-kit-proxy
+ library=
+ name=Policy
+ NSS=flags=policyOnly,moduleDB
+-config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc/pkcs12-legacy,smime:rc2/pkcs12-legacy,smime-legacy:rc2-40-cbc/pkcs12-legacy,smime-legacy:rc2-64-cbc/pkcs12-legacy,smime-legacy:rc2-128-cbc/pkcs12-legacy,smime-legacy:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1/pkcs12-legacy:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ECDSA:ED25519:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
++config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc/pkcs12-legacy,smime:rc2/pkcs12-legacy,smime-legacy:rc2-40-cbc/pkcs12-legacy,smime-legacy:rc2-64-cbc/pkcs12-legacy,smime-legacy:rc2-128-cbc/pkcs12-legacy,smime-legacy:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1/pkcs12-legacy:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ML-DSA-44:ML-DSA-65:ML-DSA-87:ECDSA:ED25519:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
+diff --git a/tests/outputs/FEDORA43-nss.txt b/tests/outputs/FEDORA43-nss.txt
+index 82970a0..41096f6 100644
+--- a/tests/outputs/FEDORA43-nss.txt
++++ b/tests/outputs/FEDORA43-nss.txt
+@@ -5,4 +5,4 @@ name=p11-kit-proxy
+ library=
+ name=Policy
+ NSS=flags=policyOnly,moduleDB
+-config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc/pkcs12-legacy,smime:rc2/pkcs12-legacy,smime-legacy:rc2-40-cbc/pkcs12-legacy,smime-legacy:rc2-64-cbc/pkcs12-legacy,smime-legacy:rc2-128-cbc/pkcs12-legacy,smime-legacy:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1/pkcs12-legacy:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ECDSA:ED25519:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
++config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc/pkcs12-legacy,smime:rc2/pkcs12-legacy,smime-legacy:rc2-40-cbc/pkcs12-legacy,smime-legacy:rc2-64-cbc/pkcs12-legacy,smime-legacy:rc2-128-cbc/pkcs12-legacy,smime-legacy:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1/pkcs12-legacy:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ML-DSA-44:ML-DSA-65:ML-DSA-87:ECDSA:ED25519:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
+diff --git a/tests/outputs/FIPS-nss.txt b/tests/outputs/FIPS-nss.txt
+index 3adf1c1..01f1b18 100644
+--- a/tests/outputs/FIPS-nss.txt
++++ b/tests/outputs/FIPS-nss.txt
+@@ -5,4 +5,4 @@ name=p11-kit-proxy
+ library=
+ name=Policy
+ NSS=flags=policyOnly,moduleDB
+-config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:SHA256:SHA384:SHA512:SHA224:SHA3-256:SHA3-384:SHA3-512:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ECDSA:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
++config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:SHA256:SHA384:SHA512:SHA224:SHA3-256:SHA3-384:SHA3-512:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ML-DSA-44:ML-DSA-65:ML-DSA-87:ECDSA:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
+diff --git a/tests/outputs/FIPS:ECDHE-ONLY-nss.txt b/tests/outputs/FIPS:ECDHE-ONLY-nss.txt
+index 2ab2be0..be68862 100644
+--- a/tests/outputs/FIPS:ECDHE-ONLY-nss.txt
++++ b/tests/outputs/FIPS:ECDHE-ONLY-nss.txt
+@@ -5,4 +5,4 @@ name=p11-kit-proxy
+ library=
+ name=Policy
+ NSS=flags=policyOnly,moduleDB
+-config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:SHA256:SHA384:SHA512:SHA224:SHA3-256:SHA3-384:SHA3-512:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:ECDSA:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
++config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:SHA256:SHA384:SHA512:SHA224:SHA3-256:SHA3-384:SHA3-512:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:ML-DSA-44:ML-DSA-65:ML-DSA-87:ECDSA:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
+diff --git a/tests/outputs/FIPS:NO-ENFORCE-EMS-nss.txt b/tests/outputs/FIPS:NO-ENFORCE-EMS-nss.txt
+index 3adf1c1..01f1b18 100644
+--- a/tests/outputs/FIPS:NO-ENFORCE-EMS-nss.txt
++++ b/tests/outputs/FIPS:NO-ENFORCE-EMS-nss.txt
+@@ -5,4 +5,4 @@ name=p11-kit-proxy
+ library=
+ name=Policy
+ NSS=flags=policyOnly,moduleDB
+-config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:SHA256:SHA384:SHA512:SHA224:SHA3-256:SHA3-384:SHA3-512:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ECDSA:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
++config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:SHA256:SHA384:SHA512:SHA224:SHA3-256:SHA3-384:SHA3-512:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ML-DSA-44:ML-DSA-65:ML-DSA-87:ECDSA:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=2048:DSA-MIN=2048:RSA-MIN=2048"
+diff --git a/tests/outputs/FUTURE-nss.txt b/tests/outputs/FUTURE-nss.txt
+index 70f0bdd..6122714 100644
+--- a/tests/outputs/FUTURE-nss.txt
++++ b/tests/outputs/FUTURE-nss.txt
+@@ -5,4 +5,4 @@ name=p11-kit-proxy
+ library=
+ name=Policy
+ NSS=flags=policyOnly,moduleDB
+-config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc/pkcs12,smime:aes128-cbc/pkcs12,smime:des-ede3-cbc/smime-legacy:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ECDSA:ED25519:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=3072:DSA-MIN=3072:RSA-MIN=3072"
++config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc/pkcs12,smime:aes128-cbc/pkcs12,smime:des-ede3-cbc/smime-legacy:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ML-DSA-44:ML-DSA-65:ML-DSA-87:ECDSA:ED25519:RSA-PSS:RSA-PKCS:tls-version-min=tls1.2:dtls-version-min=dtls1.2:DH-MIN=3072:DSA-MIN=3072:RSA-MIN=3072"
+diff --git a/tests/outputs/LEGACY-nss.txt b/tests/outputs/LEGACY-nss.txt
+index 08ca44c..b07d97d 100644
+--- a/tests/outputs/LEGACY-nss.txt
++++ b/tests/outputs/LEGACY-nss.txt
+@@ -5,4 +5,4 @@ name=p11-kit-proxy
+ library=
+ name=Policy
+ NSS=flags=policyOnly,moduleDB
+-config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc:aes192-cbc/pkcs12,smime:camellia256-cbc/pkcs12:camellia192-cbc/pkcs12:camellia128-cbc/pkcs12:des-cbc/pkcs12,smime:rc4/pkcs12:des-40-cbc/pkcs12:rc2/pkcs12,smime:rc2-40-cbc/pkcs12,smime:rc2-64-cbc/pkcs12,smime:rc2-128-cbc/pkcs12,smime:seed-cbc/pkcs12:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1:MD5/pkcs12:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:DHE-DSS/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ECDSA:ED25519:RSA-PSS:RSA-PKCS:DSA:tls-version-min=tls1.0:dtls-version-min=dtls1.0:DH-MIN=1024:DSA-MIN=1024:RSA-MIN=1024"
++config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc:aes192-cbc/pkcs12,smime:camellia256-cbc/pkcs12:camellia192-cbc/pkcs12:camellia128-cbc/pkcs12:des-cbc/pkcs12,smime:rc4/pkcs12:des-40-cbc/pkcs12:rc2/pkcs12,smime:rc2-40-cbc/pkcs12,smime:rc2-64-cbc/pkcs12,smime:rc2-128-cbc/pkcs12,smime:seed-cbc/pkcs12:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1:MD5/pkcs12:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:DHE-DSS/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ML-DSA-44:ML-DSA-65:ML-DSA-87:ECDSA:ED25519:RSA-PSS:RSA-PKCS:DSA:tls-version-min=tls1.0:dtls-version-min=dtls1.0:DH-MIN=1024:DSA-MIN=1024:RSA-MIN=1024"
+diff --git a/tests/outputs/LEGACY:AD-SUPPORT-nss.txt b/tests/outputs/LEGACY:AD-SUPPORT-nss.txt
+index 08ca44c..b07d97d 100644
+--- a/tests/outputs/LEGACY:AD-SUPPORT-nss.txt
++++ b/tests/outputs/LEGACY:AD-SUPPORT-nss.txt
+@@ -5,4 +5,4 @@ name=p11-kit-proxy
+ library=
+ name=Policy
+ NSS=flags=policyOnly,moduleDB
+-config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc:aes192-cbc/pkcs12,smime:camellia256-cbc/pkcs12:camellia192-cbc/pkcs12:camellia128-cbc/pkcs12:des-cbc/pkcs12,smime:rc4/pkcs12:des-40-cbc/pkcs12:rc2/pkcs12,smime:rc2-40-cbc/pkcs12,smime:rc2-64-cbc/pkcs12,smime:rc2-128-cbc/pkcs12,smime:seed-cbc/pkcs12:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1:MD5/pkcs12:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:DHE-DSS/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ECDSA:ED25519:RSA-PSS:RSA-PKCS:DSA:tls-version-min=tls1.0:dtls-version-min=dtls1.0:DH-MIN=1024:DSA-MIN=1024:RSA-MIN=1024"
++config="disallow=ALL allow=HMAC-SHA256:HMAC-SHA1:HMAC-SHA384:HMAC-SHA512:mlkem768x25519:CURVE25519:SECP256R1:SECP521R1:SECP384R1:aes256-gcm/ssl:chacha20-poly1305/ssl:aes256-cbc:aes128-gcm/ssl:aes128-cbc:des-ede3-cbc:aes192-cbc/pkcs12,smime:camellia256-cbc/pkcs12:camellia192-cbc/pkcs12:camellia128-cbc/pkcs12:des-cbc/pkcs12,smime:rc4/pkcs12:des-40-cbc/pkcs12:rc2/pkcs12,smime:rc2-40-cbc/pkcs12,smime:rc2-64-cbc/pkcs12,smime:rc2-128-cbc/pkcs12,smime:seed-cbc/pkcs12:SHA256:SHA384:SHA512:SHA3-256:SHA3-384:SHA3-512:SHA224:SHA3-224:SHA1:MD5/pkcs12:ECDHE-RSA/ssl-key-exchange:ECDHE-ECDSA/ssl-key-exchange:RSA/ssl-key-exchange:DHE-RSA/ssl-key-exchange:DHE-DSS/ssl-key-exchange:RSA-PKCS/smime-key-exchange:RSA-OAEP/smime-key-exchange:DH/smime-key-exchange:ECDH/smime-key-exchange:ML-DSA-44:ML-DSA-65:ML-DSA-87:ECDSA:ED25519:RSA-PSS:RSA-PKCS:DSA:tls-version-min=tls1.0:dtls-version-min=dtls1.0:DH-MIN=1024:DSA-MIN=1024:RSA-MIN=1024"
+-- 
+2.56.1
+
