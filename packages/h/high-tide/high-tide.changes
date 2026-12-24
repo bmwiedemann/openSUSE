@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Thu Dec 24 02:18:28 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.20.0:
+  * The queue is now one list: Add to queue puts songs at its end,
+    Play next at its start
+  * Add a setting to play only the song you click
+  * Browser login is the default, downloads need it; the QR code
+    login is still available
+  * Restore the queue unchanged after a restart
+  * Clicking a song's card opens its album
+  * Show a song's genres in its credits
+  * Fix long queues freezing the window
+  * Fix a song on repeat filling the history, and endless retries of
+    songs that can't be played
+  * Fix mix and playlist covers sometimes showing as broken
+  * Updated translations
+
+-------------------------------------------------------------------
 Mon Dec 21 09:55:12 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Update to version 1.19.0:

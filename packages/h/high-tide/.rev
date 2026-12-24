@@ -71,4 +71,12 @@
     <comment>Update to 1.19.0</comment>
     <requestid>1407723</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>a51d0a908caf2c4e22ec5b44786fc7bf</srcmd5>
+    <version>1.20.0</version>
+    <time>1798150557</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 1.20.0. Version bump only, no new dependencies.</comment>
+    <requestid>1408322</requestid>
+  </revision>
 </revisionlist>
