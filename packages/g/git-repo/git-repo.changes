@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 16 21:49:27 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
+
+- Update to version 2.75:
+  * tests: add E2E tests for linked git worktree support
+  * subcmds: isolate linked worktrees in sync, wipe, and upload
+  * project: read per-worktree state for linked git worktrees
+  * git_command: keep git from drawing progress that cannot redraw
+  * docs: say how to tell agent sessions apart in the logs
+  * git_command, fetch: keep git and gcloud from waiting for a person
+  * repo: stop at the remaining questions in an agent session
+  * gc: do not ask for confirmation with --dry-run
+  * upload: do not ask questions in an agent session
+  * hooks: do not ask to approve hooks in an agent session
+  * init: do not ask setup questions in an agent session
+  * pager: do not start a pager in an agent session
+  * repo: detect agent sessions and print plain output in them
+  * progress, color: print plain output on dumb terminals
+  * progress: print messages even when no progress is drawn
+  * tests: e2e: let tests run repo on a terminal
+  * sync: suppress default SmartSync on standalone or local manifests
+  * sync: skip sync.smartsync=true without manifest-server
+
+-------------------------------------------------------------------
 Wed Nov 25 20:02:48 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
 
 - Update to version 2.74.1:
