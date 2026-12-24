@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.11.1
+Version:        0.12
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Pandoc-style document templates
@@ -33,6 +33,7 @@ BuildRequires:  ghc-base-devel
 BuildRequires:  ghc-containers-devel
 BuildRequires:  ghc-doclayout-devel
 BuildRequires:  ghc-filepath-devel
+BuildRequires:  ghc-insert-ordered-containers-devel
 BuildRequires:  ghc-mtl-devel
 BuildRequires:  ghc-parsec-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
@@ -48,6 +49,7 @@ BuildRequires:  ghc-base-prof
 BuildRequires:  ghc-containers-prof
 BuildRequires:  ghc-doclayout-prof
 BuildRequires:  ghc-filepath-prof
+BuildRequires:  ghc-insert-ordered-containers-prof
 BuildRequires:  ghc-mtl-prof
 BuildRequires:  ghc-parsec-prof
 BuildRequires:  ghc-safe-prof
