@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sun Dec 13 06:37:22 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update tls-session-manager to version 0.1.5.
+  ## 0.1.5
+
+  * Drop serialise: encode SessionData with tls's own format.
+    [#673](https://github.com/haskell-tls/hs-tls/pull/673)
+  * tls-session-manager: prune on access and by an RTS timer
+    [#685](https://github.com/haskell-tls/hs-tls/pull/685)
+  * encodeSessionData returns Maybe
+    [#687](https://github.com/haskell-tls/hs-tls/pull/687)
+  * Label the pruning thread.
+    [#695](https://github.com/haskell-tls/hs-tls/pull/695)
+  * Require crypto-token 0.2.2.
+    [#699](https://github.com/haskell-tls/hs-tls/pull/699)
+
+-------------------------------------------------------------------
 Sat Dec 12 22:13:32 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update tls-session-manager to version 0.1.4 revision 1.

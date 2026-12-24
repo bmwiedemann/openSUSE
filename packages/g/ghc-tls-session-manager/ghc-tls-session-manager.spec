@@ -20,16 +20,14 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.1.4
+Version:        0.1.5
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        In-memory TLS session DB and session ticket
 License:        BSD-3-Clause
 URL:            https://hackage.haskell.org/package/%pkg_name
 Source0:        https://hackage.haskell.org/package/%pkg_name-%{version}/%pkg_name-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%pkg_name-%{version}/revision/1.cabal#/%{pkg_name}.cabal
 BuildRequires:  ghc-Cabal-devel
-BuildRequires:  ghc-auto-update-devel
 BuildRequires:  ghc-base-devel
 BuildRequires:  ghc-bytestring-devel
 BuildRequires:  ghc-clock-devel
@@ -37,18 +35,15 @@ BuildRequires:  ghc-crypto-token-devel
 BuildRequires:  ghc-psqueues-devel
 BuildRequires:  ghc-ram-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
-BuildRequires:  ghc-serialise-devel
 BuildRequires:  ghc-tls-devel
 ExcludeArch:    %{ix86}
 %if %{with ghc_prof}
-BuildRequires:  ghc-auto-update-prof
 BuildRequires:  ghc-base-prof
 BuildRequires:  ghc-bytestring-prof
 BuildRequires:  ghc-clock-prof
 BuildRequires:  ghc-crypto-token-prof
 BuildRequires:  ghc-psqueues-prof
 BuildRequires:  ghc-ram-prof
-BuildRequires:  ghc-serialise-prof
 BuildRequires:  ghc-tls-prof
 %endif
 %if %{with tests}
@@ -59,8 +54,8 @@ BuildRequires:  ghc-hspec-prof
 %endif
 
 %description
-TLS session manager with limitation, automatic pruning, energy saving and
-replay resistance and session ticket manager.
+TLS session manager with limitation, automatic pruning without a thread of its
+own, and replay resistance, and session ticket manager.
 
 %package devel
 Summary:        Haskell %{pkg_name} library development files
@@ -94,7 +89,6 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %prep
 %autosetup -p1 -n %pkg_name-%{version}
-cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
 %ghc_lib_build
