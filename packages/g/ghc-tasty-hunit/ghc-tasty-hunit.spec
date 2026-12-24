@@ -19,7 +19,7 @@
 %global pkg_name tasty-hunit
 %bcond_with ghc_prof
 Name:           ghc-%pkg_name
-Version:        0.10.2
+Version:        0.10.3
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        HUnit support for the Tasty test framework
@@ -28,13 +28,11 @@ URL:            https://hackage.haskell.org/package/%pkg_name
 Source0:        https://hackage.haskell.org/package/%pkg_name-%{version}/%pkg_name-%{version}.tar.gz
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-base-devel
-BuildRequires:  ghc-call-stack-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
 BuildRequires:  ghc-tasty-devel
 ExcludeArch:    %{ix86}
 %if %{with ghc_prof}
 BuildRequires:  ghc-base-prof
-BuildRequires:  ghc-call-stack-prof
 BuildRequires:  ghc-tasty-prof
 %endif
 
