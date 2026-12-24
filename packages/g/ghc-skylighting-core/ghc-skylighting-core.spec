@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.15.1
+Version:        0.16.2
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Syntax highlighting library
@@ -38,6 +38,7 @@ BuildRequires:  ghc-case-insensitive-devel
 BuildRequires:  ghc-colour-devel
 BuildRequires:  ghc-containers-devel
 BuildRequires:  ghc-directory-devel
+BuildRequires:  ghc-fast-xml-devel
 BuildRequires:  ghc-filepath-devel
 BuildRequires:  ghc-mtl-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
@@ -45,7 +46,6 @@ BuildRequires:  ghc-safe-devel
 BuildRequires:  ghc-text-devel
 BuildRequires:  ghc-transformers-devel
 BuildRequires:  ghc-utf8-string-devel
-BuildRequires:  ghc-xml-conduit-devel
 ExcludeArch:    %{ix86}
 %if %{with ghc_prof}
 BuildRequires:  ghc-aeson-prof
@@ -58,13 +58,13 @@ BuildRequires:  ghc-case-insensitive-prof
 BuildRequires:  ghc-colour-prof
 BuildRequires:  ghc-containers-prof
 BuildRequires:  ghc-directory-prof
+BuildRequires:  ghc-fast-xml-prof
 BuildRequires:  ghc-filepath-prof
 BuildRequires:  ghc-mtl-prof
 BuildRequires:  ghc-safe-prof
 BuildRequires:  ghc-text-prof
 BuildRequires:  ghc-transformers-prof
 BuildRequires:  ghc-utf8-string-prof
-BuildRequires:  ghc-xml-conduit-prof
 %endif
 %if %{with tests}
 BuildRequires:  ghc-Diff-devel
