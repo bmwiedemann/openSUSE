@@ -19,7 +19,7 @@
 %global pkg_name pandoc-server
 %bcond_with ghc_prof
 Name:           ghc-%pkg_name
-Version:        0.1.4.3
+Version:        0.1.5
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Pandoc document conversion as an HTTP servant-server

@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 17 07:13:47 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update pandoc-server to version 0.1.5.
+  Upstream does not provide a change log file.
+
+-------------------------------------------------------------------
 Thu Nov 19 20:54:29 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update build for ghc-rpm-macros >= 2.9.2.
