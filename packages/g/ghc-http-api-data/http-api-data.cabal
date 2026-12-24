@@ -1,7 +1,7 @@
 cabal-version:   1.12
 name:            http-api-data
 version:         0.7
-x-revision: 1
+x-revision: 3
 
 synopsis:        Converting to/from HTTP API data like URL pieces, headers and query parameters.
 category:        Web
@@ -54,7 +54,7 @@ library
                      cookie                >= 0.5.1    && < 0.6
                    , hashable              >= 1.4.4.0  && < 1.6
                    , http-types            >= 0.12.4   && < 0.13
-                   , text-iso8601          >= 0.1.1    && < 0.2
+                   , text-iso8601          >= 0.1.1    && < 0.3
                    , tagged                >= 0.8.8    && < 0.9
                    , time-compat           >= 1.9.5    && < 1.10
                    , uuid-types            >= 1.0.6    && < 1.1
@@ -94,8 +94,8 @@ test-suite spec
                    , uuid-types
 
     build-depends:   hspec                >= 2.7.1    && <2.12
-                   , QuickCheck           >= 2.13.1   && <2.16
-                   , quickcheck-instances >= 0.3.25.2 && <0.4
+                   , QuickCheck           >= 2.13.1   && <2.19
+                   , quickcheck-instances >= 0.3.25.2 && <0.5
 
 source-repository head
   type:     git
