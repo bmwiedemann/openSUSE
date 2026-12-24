@@ -17,7 +17,7 @@
 
 
 Name:           gap-aclib
-Version:        1.4
+Version:        1.5
 Release:        0
 Summary:        GAP: Almost Crystallographic Groups
 License:        Artistic-2.0
@@ -27,7 +27,7 @@ URL:            https://gap-packages.github.io/aclib/
 Source:         https://github.com/gap-packages/aclib/releases/download/v%version/aclib-%version.tar.gz
 BuildArch:      noarch
 BuildRequires:  gap-rpm-devel
-Requires:       gap-core >= 4.7
+Requires:       gap-core >= 4.13
 Requires:       gap-polycyclic >= 1.0
 Suggests:       gap-crystcat >= 1.1
 

@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec 24 21:33:54 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 1.5
+  * Load `SpaceGroup` and the other functions for crystallographic
+    groups as a package extension, so that they are available
+    whenever CrystCat is loaded, no matter which of the two
+    packages is loaded first.
+
+-------------------------------------------------------------------
 Thu Aug 13 08:41:13 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 1.4
