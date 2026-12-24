@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 23 06:51:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.180.0:
+  * Set reasoning effort with `--effort` in `codex exec` and
+    `codex review`; local runs also support `--verbosity`
+    and `--reasoning-summary`
+  * Control service tier, approval reviewer, web search
+    and memory reads from local `codex exec` commands
+  * Follow long-running MCP tasks to completion with live
+    progress in the TUI and `codex exec`
+  * Start a new session, resume by name or ID, or open
+    settings while a turn is running; open file links
+    from either chat in split view
+  * Fix `/export` omitting messages from partially loaded
+    history; fix Linux sandbox permissions across
+    symlinks and bind mounts
+  * Many more fixes; see upstream's release notes
+- Re-vendor: sqlx 0.9.0 -> 0.9.1, mxc-sdk 1.1.0 -> 1.2.0;
+  licence set re-derived, unchanged; refresh
+  codex-drop-v8-code-mode.patch; rama-net fingerprint
+  strip carried forward
+
+-------------------------------------------------------------------
 Fri Dec 18 16:34:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Remove the unused rama-net fingerprint module, which

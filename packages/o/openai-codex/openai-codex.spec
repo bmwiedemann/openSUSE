@@ -17,7 +17,7 @@
 
 
 Name:           openai-codex
-Version:        0.179.0
+Version:        0.180.0
 Release:        0
 Summary:        OpenAI Codex coding agent for the terminal
 # Legal-Review-Notice: upstream codex is Apache-2.0. Everything after that
@@ -203,6 +203,13 @@ Summary:        OpenAI Codex coding agent for the terminal
 #   9.9.0 (boo#1287915 stays fixed).
 # - rama-net fingerprint (FoxIO-1.1/GPL-3.0-only) is not shipped:
 #   removed from vendor.tar.zst, declaration dropped in %%prep (boo#1296803).
+# - 0.180.0: 820 third-party crates in the codex-cli closure
+#   (819 tallied, aws-lc-sys itemised as before).
+# - Tally: Apache-2.0 571, MIT 188, rest as 0.179.0; tag unchanged.
+# - sqlx 0.9.0 -> 0.9.1 (MIT OR Apache-2.0) and mxc-sdk 1.1.0 ->
+#   1.2.0 (MIT) keep their licences; new obligations: none.
+# - rama-net fingerprint remains removed from vendor.tar.zst,
+#   declaration dropped in %%prep.
 License:        Apache-2.0 AND MIT AND Unicode-3.0 AND MPL-2.0 AND ISC AND BSD-3-Clause AND Zlib AND BSD-2-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND bzip2-1.0.6 AND 0BSD
 URL:            https://github.com/openai/codex
 Source0:        https://github.com/openai/codex/archive/refs/tags/rust-v%{version}.tar.gz#/codex-rust-v%{version}.tar.gz

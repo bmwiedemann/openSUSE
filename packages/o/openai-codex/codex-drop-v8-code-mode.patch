@@ -42,7 +42,7 @@ Downstream-only distribution policy, not suitable for upstream submission.
      "plugin-host",
      "codex-home",
      "cloud-config",
-@@ -124,7 +122,6 @@
+@@ -122,7 +120,6 @@
      "user-verification",
      "tool-call-id",
      "tools",
@@ -50,7 +50,7 @@ Downstream-only distribution policy, not suitable for upstream submission.
      "websocket-auth",
      "websocket-client",
      "windows-sandbox-rs/tests/support",
-@@ -218,7 +218,6 @@
+@@ -220,7 +217,6 @@
  codex-cloud-config = { path = "cloud-config" }
  codex-code-mode = { path = "code-mode" }
  codex-code-mode-protocol = { path = "code-mode-protocol" }
@@ -58,7 +58,7 @@ Downstream-only distribution policy, not suitable for upstream submission.
  codex-plugin-host = { path = "plugin-host" }
  codex-home = { path = "codex-home" }
  codex-http-client = { path = "http-client" }
-@@ -590,7 +586,6 @@
+@@ -593,7 +589,6 @@
  url = "2"
  urlencoding = "2.1"
  uuid = "1"
@@ -66,8 +66,8 @@ Downstream-only distribution policy, not suitable for upstream submission.
  vt100 = "0.16.2"
  vtparse = "0.6.2"
  walkdir = "2.5.0"
-@@ -711,7 +706,6 @@
- sqlx-sqlite = { git = "https://github.com/transact-rs/sqlx", rev = "10462fa4414c6c7f1ed1d39bb31678e3b726878c" }
+@@ -710,7 +705,6 @@
+ crossterm = { git = "https://github.com/openai-oss-forks/crossterm", rev = "dba8a0c326f197ff20ad2653cbecd736eb8374d0" }
  tokio-tungstenite = { git = "https://github.com/openai-oss-forks/tokio-tungstenite", rev = "7a920470d62138955446b64220c7609e46ad770e" }
  tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "e19950ef7828cb311e6d51a6bedcebf0192e055c" }
 -v8 = { git = "https://github.com/openai-oss-forks/rusty_v8.git", rev = "90a65f887a0c0f048f3784afbcb320b373c8a2e0" }

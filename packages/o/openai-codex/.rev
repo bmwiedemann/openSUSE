@@ -658,4 +658,12 @@ Fixes the OOM that declined 0.157.0: the 16 GB x86_64 workers are too small for 
 - %prep drops declaration fail-closed; License: unchanged.</comment>
     <requestid>1407322</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>57d6dedce569e858f1a0b6c590c1d383</srcmd5>
+    <version>0.180.0</version>
+    <time>1798150523</time>
+    <user>dimstar_suse</user>
+    <comment>Update openai-codex to 0.180.0: exec controls, MCP tasks, session while running, export and sandbox fixes.</comment>
+    <requestid>1408271</requestid>
+  </revision>
 </revisionlist>
