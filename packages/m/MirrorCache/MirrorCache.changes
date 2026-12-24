@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec 17 11:22:07 UTC 2026 - Andrii Nikitin <andrii.nikitin@suse.com>
+
+- Update to version 1.107:
+  * db: fix add column syntax in mariadb migration 48
+  * t/systemd: replace static sleeps with retry loop and diagnostics
+  * t: update mariadb-experimental repository to 13.2
+  * Add ppc64le to unversioned files detection
+  * Cleanup stalled redirects
+  * Do not strict check auth provider
+  * Avoid matching evilmaid@thisisnotsuse.com
+
+-------------------------------------------------------------------
 Mon Sep 28 14:20:21 UTC 2026 - Andrii Nikitin <andrii.nikitin@suse.com>
 
 - Update to version 1.106:
