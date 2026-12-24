@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Wed Dec 23 08:41:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2026.12.22:
+  * Adapt to zathura plugin API 9 / ABI 10 and require
+    zathura >= 2026.12.22
+  * Implement page_get_text_layout, providing the text layout
+    of pages for keyboard selection and mouse selection across
+    pages
+  * Remove rotation handling from page_get_text: the passed
+    rectangle is in unrotated coordinates
+
+-------------------------------------------------------------------
 Sat Jul 25 11:46:31 UTC 2026 - Jakob Lorenz <onlyjak0b@mailbox.org>
 
 - Update to version 2026.07.18:
@@ -88,4 +100,3 @@ Mon Oct 27 14:13:52 UTC 2014 - mimi.vx@gmail.com
 Thu Oct 23 14:25:08 UTC 2014 - mimi.vx@gmail.com
 
 - initial commit of zathura djvu plugin 
-
