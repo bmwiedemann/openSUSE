@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Thu Dec 24 05:51:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.103.0 (published 2026-12-23;
+  no intermediate release):
+  * Bundle now inlines @picsart/ai-sdk
+    7.78.0 (was 7.75.0); cli.js grows from
+    1179947 to 1179990 bytes. Draft-task
+    extraction, previously seedance-only,
+    now also recognises kling draft tasks
+    (seedance~draftTask / kling~draftTask
+    with their ~draftExpiresAt companions,
+    first valid entry wins); no other
+    CLI, skill, bin or documentation
+    changes
+- Re-vendor: 71 tarballs, three floats:
+  @isaacs/nonrecursive-glob-match 1.1.9 -> 1.1.10,
+  @oclif/core 5.1.18 -> 5.1.20 and
+  minimatch 11.0.21 -> 11.0.22
+- Node.js 22 floor stands
+
+-------------------------------------------------------------------
 Tue Dec 22 06:32:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.102.0 (published 2026-12-22;
