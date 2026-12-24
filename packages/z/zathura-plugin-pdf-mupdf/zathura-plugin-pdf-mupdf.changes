@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec 23 08:42:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2026.12.22:
+  * Implement optional page_get_text_layout for the new
+    zathura plugin API 9/ABI 10, returning page text with
+    a bounding box per character
+  * Require zathura >= 2026.12.22; mupdf floor unchanged
+    at >= 1.26
+  * Clean up document opening (g_autofree, early returns)
+  * Add fix-open-document.patch: fix document opening always
+    failing with ZATHURA_ERROR_UNKNOWN (upstream commit
+    8b3067a0)
+
+-------------------------------------------------------------------
 Sat Jul 25 11:36:03 UTC 2026 - Jakob Lorenz <onlyjak0b@mailbox.org>
 
 - Update to version 2026.07.18:
