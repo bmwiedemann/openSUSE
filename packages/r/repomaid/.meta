@@ -1,0 +1,5 @@
+<package name="repomaid" project="openSUSE:Factory">
+  <title>Repo Maid</title>
+  <description>Repo Maid is a Python 3 + Qt 6 desktop application for GNU/Linux that keeps local Git repositories spotless by sweeping away stale projects.</description>
+  <url>https://github.com/guoyunhe/repomaid</url>
+</package>
