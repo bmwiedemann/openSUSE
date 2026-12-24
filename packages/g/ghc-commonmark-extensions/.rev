@@ -175,4 +175,12 @@
     <comment>update for ghc-9.14.1</comment>
     <requestid>1399111</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>0aa64f8a6131fd4021634190d762a9aa</srcmd5>
+    <version>0.3</version>
+    <time>1798150481</time>
+    <user>dimstar_suse</user>
+    <comment>version update</comment>
+    <requestid>1408222</requestid>
+  </revision>
 </revisionlist>
