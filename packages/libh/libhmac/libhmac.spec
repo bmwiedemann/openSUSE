@@ -18,7 +18,7 @@
 
 Name:           libhmac
 %define lname	libhmac1
-Version:        20260522
+Version:        20261223
 Release:        0
 Summary:        Library to support various HMACs
 License:        LGPL-3.0-or-later
@@ -29,14 +29,14 @@ Source2:        https://github.com/libyal/libhmac/releases/download/%version/lib
 Source9:        %name.keyring
 BuildRequires:  c_compiler
 BuildRequires:  pkg-config
-BuildRequires:  pkgconfig(libcerror) >= 20260513
-BuildRequires:  pkgconfig(libcfile) >= 20260520
-BuildRequires:  pkgconfig(libclocale) >= 20260520
-BuildRequires:  pkgconfig(libcnotify) >= 20260520
-BuildRequires:  pkgconfig(libcpath) >= 20260520
-BuildRequires:  pkgconfig(libcsplit) >= 20260520
-BuildRequires:  pkgconfig(libcthreads) >= 20260518
-BuildRequires:  pkgconfig(libuna) >= 20240414
+BuildRequires:  pkgconfig(libcerror) >= 20261202
+BuildRequires:  pkgconfig(libcfile) >= 20260704
+BuildRequires:  pkgconfig(libclocale) >= 20260703
+BuildRequires:  pkgconfig(libcnotify) >= 20260703
+BuildRequires:  pkgconfig(libcpath) >= 20260703
+BuildRequires:  pkgconfig(libcsplit) >= 20260703
+BuildRequires:  pkgconfig(libcthreads) >= 20260703
+BuildRequires:  pkgconfig(libuna) >= 20261220
 BuildRequires:  pkgconfig(openssl) >= 1.0
 # Various notes: https://en.opensuse.org/libyal
 
