@@ -7,7 +7,7 @@
     <param name="exclude">.*</param>
     <param name="versionrewrite-pattern">v(.*)</param>
     <param name="filename">opencl-headers</param>
-    <param name="revision">main</param>
+    <param name="revision">v2026.12.21</param>
   </service>
   <service name="tar" mode="buildtime"/>
   <service name="recompress" mode="buildtime">

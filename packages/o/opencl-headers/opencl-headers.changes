@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Thu Dec 24 05:40:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2026.12.21:
+  * Add cl_khr_cooperative_matrix extension headers
+  * Update extension headers, including cl_khr_command_buffer
+    version 1.0
+  * Move CL_COMMAND_EGL_FENCE_SYNC_OBJECT_KHR to
+    cl_khr_egl_event in cl_egl.h
+  * Do not include altivec.h on GCC in cl_platform.h, which
+    broke scalar bool after including a CL header
+  * Fix CL_HUGE_VAL for MSVC
+  * Drop the version suffix from the
+    clGetKernelSuggestedLocalWorkSize function type
+  * Rename clGetKernelArgInfo parameter arg_indx to arg_index
+    to match the XML registry
+
+-------------------------------------------------------------------
 Mon Jun  1 19:20:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2026.05.29:

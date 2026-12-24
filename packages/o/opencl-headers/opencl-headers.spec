@@ -17,7 +17,7 @@
 
 
 Name:           opencl-headers
-Version:        2026.05.29
+Version:        2026.12.21
 Release:        0
 Summary:        OpenCL (Open Computing Language) headers
 License:        MIT

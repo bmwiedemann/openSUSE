@@ -366,4 +366,12 @@
     <comment>Update to version 2026.05.29 (OpenCL 3.1 headers)</comment>
     <requestid>1356437</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>f2dca59bcf47c78b40f2f1f73a3ad556</srcmd5>
+    <version>2026.12.21</version>
+    <time>1798150577</time>
+    <user>dimstar_suse</user>
+    <comment>Update opencl-headers to 2026.12.21: cooperative_matrix and command_buffer headers, platform fixes.</comment>
+    <requestid>1408341</requestid>
+  </revision>
 </revisionlist>
