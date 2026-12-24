@@ -93,4 +93,12 @@
     <comment>Update rpmcrab to 0.4.7: URL/date/version parsing on url/time/pep440_rs, PEP 508 marker parser mirroring packaging 26.3, License correction, re-vendored.</comment>
     <requestid>1407325</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>e9ab83e928d4e19da435bc7137604d7f</srcmd5>
+    <version>0.4.8</version>
+    <time>1798150580</time>
+    <user>dimstar_suse</user>
+    <comment>Update rpmcrab to 0.4.8: SpecCheck vendor-tag errors, cross-package file-conflict check, DocCheck language-size warning.</comment>
+    <requestid>1408364</requestid>
+  </revision>
 </revisionlist>

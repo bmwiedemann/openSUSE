@@ -14,7 +14,7 @@
 #
 
 Name:           rpmcrab
-Version:        0.4.7
+Version:        0.4.8
 Release:        0
 Summary:        Rust rewrite of rpmlint
 # Legal-Review-Notice: copyleft licences in the linked graph

@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Thu Dec 24 05:42:35 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.4.8:
+  * SpecCheck: error on hardcoded Vendor, Packager and
+    Distribution tags under the SUSE flavours; the generic
+    flavour keeps the previous behaviour, and a hand-built
+    unknown flavour fails closed to the SUSE flavour
+  * Checks: report paths two subpackages of one build ship
+    with differing content or metadata
+    (cross-package-file-conflict); identical entries,
+    ghost entries, shared directories and pairs declared
+    non-co-installable are exempt
+  * DocCheck: warn on packages whose language files are at
+    least half the payload and over 100 KiB
+    (package-with-huge-translation)
+  * Refresh vendored distro configs and upstream whitelist
+    stanzas; bump zip to 9.10.0 and unicode_names2 to 4.0.0
+- Regenerate vendor.tar.zst via the cargo_vendor service in
+  _service (filter=true strips the Windows import libraries)
+
+-------------------------------------------------------------------
 Sat Dec 19 07:40:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.4.7:
