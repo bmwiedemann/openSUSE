@@ -20,14 +20,13 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.5.4.3
+Version:        0.5.5
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Lua engine to power custom pandoc conversions
 License:        GPL-2.0-or-later
 URL:            https://hackage.haskell.org/package/%pkg_name
 Source0:        https://hackage.haskell.org/package/%pkg_name-%{version}/%pkg_name-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%pkg_name-%{version}/revision/1.cabal#/%{pkg_name}.cabal
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-aeson-devel
 BuildRequires:  ghc-base-devel
@@ -135,7 +134,6 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %prep
 %autosetup -p1 -n %pkg_name-%{version}
-cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
 %define cabal_configure_options -frepl
