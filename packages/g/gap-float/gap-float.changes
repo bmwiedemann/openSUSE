@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec 24 17:53:38 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 1.0.11
+  * Fix unpickling of MPC floats, and `ExtRepOfObj` for MPC floats
+    with a zero real or imaginary part.
+  * Fix `IncreaseInterval` and `BlowupInterval` for an MPFI
+    interval and an MPFR float.
+
+-------------------------------------------------------------------
 Thu May 28 05:17:07 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 1.0.10

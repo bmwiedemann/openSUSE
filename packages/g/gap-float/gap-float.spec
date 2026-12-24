@@ -17,7 +17,7 @@
 
 
 Name:           gap-float
-Version:        1.0.10
+Version:        1.0.11
 Release:        0
 Summary:        GAP: Integration of mpfr, mpfi, mpc, fplll and cxsc in GAP
 License:        GPL-3.0-or-later
@@ -27,7 +27,7 @@ URL:            https://gap-packages.github.io/float/
 Source:         https://github.com/gap-packages/float/releases/download/v%version/float-%version.tar.gz
 BuildRequires:  autoconf
 BuildRequires:  automake
-BuildRequires:  gap-devel >= 4.11
+BuildRequires:  gap-devel >= 4.12
 BuildRequires:  gap-rpm-devel
 BuildRequires:  gcc-c++
 BuildRequires:  libtool
@@ -35,8 +35,6 @@ BuildRequires:  mpc-devel
 BuildRequires:  mpfi-devel
 BuildRequires:  mpfr-devel
 BuildRequires:  pkgconfig(fplll) >= 5
-Requires:       gap-core >= 4.12
-Requires:       gap-gapdoc >= 1.0
 
 %description
 The Float package allows GAP to manipulate floating-point numbers
