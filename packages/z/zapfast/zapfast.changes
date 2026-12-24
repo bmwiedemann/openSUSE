@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Thu Dec 24 05:47:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.22.2:
+  * Choose the microphone, speaker and camera in Settings or during
+    a call; an unplugged device falls back to the default.
+  * Fix crackling voice on calls, ringing for a group call started
+    on your phone, and a missed group call in the wrong chat.
+  * Fix the Wayland freeze when pasting copied text; a finger
+    scrolls the chat on a touchscreen, a long press opens its menu.
+  * Meta AI replies readable on old accounts; YouTube previews
+    back; business replies in their own chat.
+  * Editing a caption keeps a file's name and size instead of a
+    0-byte "Document"; unblocking a contact now lasts.
+  * Searching stays smooth with thousands of chats in the chat list
+    and pickers.
+  * Privacy: sticker forwards drop the quoted message; no receipt
+    for a hidden status or broadcast list; downloads cannot
+    overwrite each other.
+  * Carry fastframe to v0.20.0 and the egui fork to 2df0f7e; update
+    serde to 1.0.230 and other crates.
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list.
+
+-------------------------------------------------------------------
 Sun Dec 13 22:00:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.22.1:

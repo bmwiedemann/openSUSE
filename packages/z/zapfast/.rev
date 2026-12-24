@@ -23,4 +23,12 @@
     <comment>Update to 0.22.1: members page, video statuses with sound, RTL, long-message freeze fix</comment>
     <requestid>1405800</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>cf00234279091515dd1d06506e275328</srcmd5>
+    <version>0.22.2</version>
+    <time>1798150596</time>
+    <user>dimstar_suse</user>
+    <comment>Update zapfast to 0.22.2: media device selection, call audio/group ringing fixes, Wayland paste freeze fix.</comment>
+    <requestid>1408389</requestid>
+  </revision>
 </revisionlist>

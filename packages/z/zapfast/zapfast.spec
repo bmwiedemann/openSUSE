@@ -17,11 +17,11 @@
 
 
 Name:           zapfast
-Version:        0.22.1
+Version:        0.22.2
 Release:        0
 Summary:        Native WhatsApp desktop client
 # Legal-Review-Notice: re-derived over the vendored tree with
-# `cargo tree --offline -p zapfast -e normal` (622 nodes); upstream is MIT:
+# `cargo tree --offline -p zapfast -e normal` (620 nodes); upstream is MIT:
 # - GPL-2.0-only: Pidgin sounds in assets/sounds built in (src/notify.rs);
 #   dual-licensed self_cell is taken as Apache-2.0.
 # - OFL-1.1: NotoColorEmoji.ttf plus InterVariable.ttf (fastframe-fonts).
