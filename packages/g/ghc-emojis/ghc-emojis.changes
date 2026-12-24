@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Tue Dec 22 08:14:06 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update emojis to version 0.1.7.
+  # 0.1.7
+
+    * Store emoji tables as single text literals.
+      The tables were a generated list literal of ~5900 Text values,
+      which GHC compiled into a separate closure and code for each
+      element (over 1 MB of code and data). They are now three Text
+      literals, one entry per line, split lazily on first use. The
+      public API is unchanged.
+
+      The data lives in a new generated module, Text.Emoji.Data,
+      replacing emojis.inc, since CPP would join the lines of a
+      multi-line string literal. update.hs now generates this module
+      and no longer needs pretty-show.
+
+      This reduces the stripped size of a test executable by 2.7 MB,
+      and the compile time of Text.Emoji from 14 s to under 1 s.
+
+-------------------------------------------------------------------
 Sat Dec 12 07:42:29 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update emojis to version 0.1.6.1.
