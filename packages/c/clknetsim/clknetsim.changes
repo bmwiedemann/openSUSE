@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Mon Dec 21 08:29:35 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0+git.20261216:
+  * fix building with old kernel headers
+  * client: fix SCM_TIMESTAMPING handling
+  * add openat(), fchmodat(), unlinkat(), rmdir()
+  * generator: add select function
+  * generator: add lookup function
+  * generator: add gamma distribution
+  * fix typo in README
+  * network: improve precision of time accumulation
+  * network: avoid flooring time for clock updates
+  * network: fix missing second update with higher update rate
+  * server: add clock sharing configuration
+  * node: support sharing of clocks
+  * node: make clocks replaceable
+  * fix README to indicate refclock_base has different nodes
+
+-------------------------------------------------------------------
 Sat Aug 22 08:15:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0+git.20260819:

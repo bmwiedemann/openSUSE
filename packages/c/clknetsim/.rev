@@ -127,4 +127,12 @@
 - Pin obs_scm revision for reproducible snapshots</comment>
     <requestid>1373014</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>2211a1625d026f13cc6503cec3e5c400</srcmd5>
+    <version>0+git.20261216</version>
+    <time>1798150525</time>
+    <user>dimstar_suse</user>
+    <comment>Update clknetsim to 0+git.20261216: clock sharing, generator functions, timestamping and build fixes.</comment>
+    <requestid>1408274</requestid>
+  </revision>
 </revisionlist>
