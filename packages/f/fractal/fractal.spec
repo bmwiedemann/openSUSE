@@ -22,7 +22,7 @@
 %define         gstreamer_version  1.20
 
 Name:           fractal
-Version:        14.3
+Version:        14.4
 Release:        0
 Summary:        Matrix group messaging app
 License:        GPL-3.0-or-later

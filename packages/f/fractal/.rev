@@ -236,4 +236,15 @@
 - Set memory constraint to 32G, fix build on aarch64.</comment>
     <requestid>1393559</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>0c94adece76b10649d873dc0a3ca12bf</srcmd5>
+    <version>14.4</version>
+    <time>1798150520</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 14.4:
+  * Our upstream dependencies just released security fixes so we bundled them
+    into Fractal 14.4 to make sure that everything keeps running smoothly until
+    the next release!</comment>
+    <requestid>1408269</requestid>
+  </revision>
 </revisionlist>

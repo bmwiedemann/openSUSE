@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Mon Dec 21 20:37:36 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 14.4:
+  * Our upstream dependencies just released security fixes so we bundled them
+    into Fractal 14.4 to make sure that everything keeps running smoothly until
+    the next release!
+
+-------------------------------------------------------------------
 Mon Oct 26 18:01:11 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 14.3:
