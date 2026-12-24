@@ -237,4 +237,41 @@ Package is licensed under the same terms as Perl (forwarded request 111334 from 
    - Quiet warning (thanks, Todd Rinaldo!)</comment>
     <requestid>1282015</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>cfdac47803e56726b2a48a468690d36c</srcmd5>
+    <version>3.0.0</version>
+    <time>1798152658</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 3.0.0 (3.000)
+   see /usr/share/doc/packages/perl-Net-Netmask/Changes
+  3.000 2026-12-22
+   - SECURITY: This release fixes several vulnerabilities that may affect
+     users of this library. Please upgrade!  Note there are breaking changes
+     that were required to increase security.
+   Breaking changes
+   - Trailing newlines and dots are no longer accepted.  Use chomp on
+     line-oriented input.  Constructors reject malformed IPv6 addresses
+     and partial or redundant masks.  Pass a separate mask only with a
+     bare IPv4 dotted quad.  For /0, use &quot;0.0.0.0&quot; or &quot;0x0&quot; instead of &quot;0&quot;.
+   - new() is deprecated, please use safe_new()!  Each call warns when
+     Perl's deprecated warnings are enabled. Use safe_new() and check for
+     undef in scalar context or an empty list in list context.
+     Use Net::Netmask-&gt;errstr for the parse error.
+   - Invalid objects returned by new() are defined but now test false
+     in boolean context.  Use if ($block) to check for success and
+     $block-&gt;{ERROR} for details on failure.  Stringification, comparisons,
+     network accessors and sorting croak on invalid blocks.
+   - match() and contains() now croak on unparseable input.  Catch
+     exceptions with eval if needed.  For invalid address strings, the
+     find*Netblock() functions and ascii2int() return undef or an empty
+     list.
+   - contains() returns false across address families.  cidrs2inverse()
+     croaks if any exclusion differs in family from the outer block.
+   - Review stored IPv6 strings and expected output.  A single zero
+     field is now written as 0 instead of being compressed to &quot;::&quot;.
+   Detailed changes
+   - SECURITY: Don't accept invalid length IPv6 addresses.
+     CVE-2026-157853.  Thank you to Jorge Cordova Pelayo for reporting.</comment>
+    <requestid>1408495</requestid>
+  </revision>
 </revisionlist>

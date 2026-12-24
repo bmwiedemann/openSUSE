@@ -1,4 +1,133 @@
 -------------------------------------------------------------------
+Thu Dec 24 15:01:38 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 3.0.0 (3.000)
+   see /usr/share/doc/packages/perl-Net-Netmask/Changes
+
+  3.000 2026-12-22
+   - SECURITY: This release fixes several vulnerabilities that may affect
+     users of this library. Please upgrade!  Note there are breaking changes
+     that were required to increase security.
+   Breaking changes
+   - Trailing newlines and dots are no longer accepted.  Use chomp on
+     line-oriented input.  Constructors reject malformed IPv6 addresses
+     and partial or redundant masks.  Pass a separate mask only with a
+     bare IPv4 dotted quad.  For /0, use "0.0.0.0" or "0x0" instead of "0".
+   - new() is deprecated, please use safe_new()!  Each call warns when
+     Perl's deprecated warnings are enabled. Use safe_new() and check for
+     undef in scalar context or an empty list in list context.
+     Use Net::Netmask->errstr for the parse error.
+   - Invalid objects returned by new() are defined but now test false
+     in boolean context.  Use if ($block) to check for success and
+     $block->{ERROR} for details on failure.  Stringification, comparisons,
+     network accessors and sorting croak on invalid blocks.
+   - match() and contains() now croak on unparseable input.  Catch
+     exceptions with eval if needed.  For invalid address strings, the
+     find*Netblock() functions and ascii2int() return undef or an empty
+     list.
+   - contains() returns false across address families.  cidrs2inverse()
+     croaks if any exclusion differs in family from the outer block.
+   - Review stored IPv6 strings and expected output.  A single zero
+     field is now written as 0 instead of being compressed to "::".
+   Detailed changes
+   - SECURITY: Don't accept invalid length IPv6 addresses.
+     CVE-2026-157853.  Thank you to Jorge Cordova Pelayo for reporting.
+   - SECURITY: contains() would falsely match when mixing address
+     families (for example, 0.0.0.0/0 would contain ::/96).  It now
+     returns false.  This is CVE-2026-157854.  Thank you to Robert
+     Rothenberg for reporting.
+   - SECURITY: contains() returned false for IPv6 addresses written in
+     uppercase (such as 2001:DB8::1), because it could not parse them, so
+     a deny rule could be passed by changing the case of the address.
+     IPv6 addresses are now parsed case-insensitively everywhere, and
+     contains() croaks on an argument it cannot parse instead of
+     returning false.  This is CVE-2026-157855.  Thank you to Robert
+     Rothenberg for reporting.
+   - SECURITY: IPv6 addresses with a dotted-quad IPv4 tail (such as
+     ::ffff:203.0.113.7) are now converted correctly.  Previously, when
+     the first octet had more than one digit, the address was shifted, so
+     match(), findNetblock(), findOuterNetblock(), findAllNetblock() and
+     range2cidrlist() could return wrong results.  This is CVE-2026-157856.
+     Thank you to Robert Rothenberg for reporting.
+   - SECURITY: deleteNetblock() could remove the IPv4 default route
+     (0.0.0.0/0) when called on a block created from invalid input.
+     It now croaks before modifying the table.  CVE-2026-158683.
+   - SECURITY: enumerate() could exhaust memory by attempting to list
+     every IPv4 address when called on an invalid block.  It now croaks
+     before enumeration begins.  CVE-2026-158684.
+   - SECURITY: range2cidrlist() now croaks on invalid endpoints.  A
+     malformed address such as "1:2:3" could previously produce blocks
+     that matched unintended addresses.  CVE-2026-158685.
+   - SECURITY: checkNetblock() never found IPv6 blocks in the table,
+     so a denylist check could miss a blocked network.  It now finds
+     stored IPv6 blocks.  CVE-2026-158686.
+   - SECURITY: checkNetblock() created empty table entries for missing
+     addresses.  Repeated lookups could exhaust memory.  Checking for
+     a block no longer modifies the table.  CVE-2026-158687.
+   - SECURITY: A hexadecimal or dotted-quad netmask passed as a second
+     argument must now match in full.  A prefixed hexadecimal mask
+     such as "zzz0x0" could previously create a 0.0.0.0/0 rule and
+     grant wider access than intended.  CVE-2026-158688.
+   - SECURITY: Address validation now checks the entire input string.
+     Multiline input and addresses with a trailing newline such as
+     "10.0.0.1\n" are rejected.  CVE-2026-158689.
+   - SECURITY: IPv4 validation now rejects addresses with a trailing
+     dot such as "10.0.0.1.".  CVE-2026-158691.
+   - Breaking Change: Invalid blocks now croak on desc(), stringification
+     and overloaded comparisons.  Previously they could
+     stringify as a default route and compare equal to it.
+   - cidrs2inverse() now croaks if an exclusion has a different address
+     family from the outer block. cidrs2inverse() could hang when given an
+     IPv6 outer block and no exclusions, such as cidrs2inverse('2001:db8::/32').
+     It now returns the outer block.
+   - sort_network_blocks() now rejects invalid blocks and sorts IPv4
+     and IPv6 separately to avoid repeated address family comparisons.
+   - Constructors now reject a separate mask that would previously have
+     been ignored, including a second mask on an IPv4 CIDR and a bare
+     "0" mask.  Use "0.0.0.0" or "0x0" for a separate /0 mask.
+   - BUGFIX: Invalid blocks no longer contain default route attributes.
+     Network accessors and methods that derive blocks now croak on invalid
+     input.  This includes maxblock(), which previously returned undef.
+     The constructor error remains available in $block->{ERROR}.
+   - BUGFIX: Methods and functions now croak instead of returning a
+     wrong answer when given an invalid address or a Net::Netmask object
+     created from invalid input: match(), contains(), cmpblocks(),
+     sameblock(), nth(), enumerate(), storeNetblock(), deleteNetblock(),
+     checkNetblock(), findOuterNetblock() (when given an object),
+     range2cidrlist(), cidrs2cidrs(), cidrs2contiglists() and
+     cidrs2inverse().  Code that relied on a false result for bad input
+     must now catch the exception.
+   - Prefix lengths with leading zeros, such as 10.0.0.0/08, are now
+     rejected.
+   - BUGFIX: nth() returned wrong addresses for IPv6 blocks when given a
+     bitstep.  For example, nth(1, 64) on 2001:db8::/32 returned
+     2001:db8:0:1::bd00 instead of 2001:db8:0:1::.
+   - BUGFIX: inaddr() returned the wrong zones for IPv6 blocks whose
+     address starts with a zero digit, such as 64:ff9b::/96, and for IPv6
+     blocks with a prefix length of 1 to 3.
+   - BUGFIX: cidrs2contiglists() no longer puts IPv4 and IPv6 blocks in the
+     same sublist.
+   - BUGFIX: dumpNetworkTable() no longer adds a "base" key to the table.
+   - BUGFIX: Blocks can now be compared with strings using overloaded
+     operators, such as $block eq '10.0.0.0/8'.  Previously this died.  A
+     string that cannot be parsed croaks.
+   - Document that IPv4-mapped IPv6 addresses (such as ::ffff:10.0.0.1) do
+     not match IPv4 blocks, and that debug() does not cause new() to warn
+     about all invalid input.
+   - BUGFIX: new(undef) now reports "net cannot be undef".
+   - new() now accepts IPv6 addresses with a dotted-quad IPv4 tail (such
+     as ::ffff:203.0.113.7), and accepts "default", "any", "default6" and
+     "any6" in any case.
+   - findNetblock(), findOuterNetblock(), findAllNetblock() and
+     ascii2int() now return undef (or an empty list) for an invalid
+     address, including the empty string as IPv6.
+   - IPv6 addresses are now formatted per RFC 5952 section 4.2.2: a single
+     zero field is no longer shortened to "::" (for example, 1:0:2:3:4:5:6:7
+     was printed as 1::2:3:4:5:6:7).  This changes the output of desc(),
+     stringification, base(), broadcast(), nth(), enumerate() and
+     range2cidrlist() for such addresses.
+
+-------------------------------------------------------------------
 Sun May 18 05:34:39 UTC 2025 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 2.0003
