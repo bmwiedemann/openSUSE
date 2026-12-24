@@ -17,7 +17,7 @@
 
 
 Name:           asdf
-Version:        0.20.2
+Version:        0.20.3
 Release:        0
 Summary:        Extendable version manager
 License:        MIT

@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Thu Dec 24 15:04:13 UTC 2026 - Alessio Biancalana <dottorblaster@opensuse.org>
+
+- Update to version 0.20.3:
+  * chore(master): release 0.20.3 (#2376)
+  * fix: ignore .tool-versions lines containing control characters (#2378)
+  * fix: ignore relative path versions when resolving shim executables (#2379)
+  * fix: pass command and expression arguments as positional parameters (#2377)
+  * fix: ensure versions are always treated as a single path segment (#2375)
+  * chore: bump Go to 1.26.12 to address CVE-2026-111943 (#2372)
+  * chore: bump the docs group across 1 directory with 2 updates (#2345)
+  * chore: bump amannn/action-semantic-pull-request from 6.1.2 to 6.1.4 (#2356)
+  * chore: update workflows to use ubuntu-latest (#2349)
+  * chore: bump amannn/action-semantic-pull-request from 6.1.1 to 6.1.2 (#2347)
+  * chore: update actionlint to fix lint workflow (#2348)
+  * chore: run the jobs that use install_dependencies.bash on ubuntu-24.04 (#2346)
+  * chore: bump the docs group in /docs with 2 updates (#2338)
+  * chore: bump @vue/server-renderer and vue in /docs (#2342)
+  * chore: bump source-map-js from 1.2.1 to 1.2.2 in /docs (#2341)
+
+-------------------------------------------------------------------
 Tue Sep 22 14:41:34 UTC 2026 - Alessio Biancalana <dottorblaster@opensuse.org>
 
 - Update to version 0.20.2:
