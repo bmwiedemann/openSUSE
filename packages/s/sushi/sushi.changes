@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec 21 08:58:57 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Update to version 51.3:
+  * Simplify flatpak manifest
+  * Fix some warnings, leaks and potential crashes
+  * Make deep counts faster
+  * Add filesystem permissions to Flatpak
+  * Show error page on failed font load
+  * Fix minimum size for some preview types
+  * Updated translations.
+
+-------------------------------------------------------------------
 Tue Oct 13 08:04:06 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update to version 51.2:

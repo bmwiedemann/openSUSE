@@ -532,4 +532,19 @@
     <comment>Push GNOME 51.1</comment>
     <requestid>1385464</requestid>
   </revision>
+  <revision rev="65" vrev="1">
+    <srcmd5>e33227bddb8351a79352abfa82feee3f</srcmd5>
+    <version>51.3</version>
+    <time>1798150632</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 51.3:
+  * Simplify flatpak manifest
+  * Fix some warnings, leaks and potential crashes
+  * Make deep counts faster
+  * Add filesystem permissions to Flatpak
+  * Show error page on failed font load
+  * Fix minimum size for some preview types
+  * Updated translations.</comment>
+    <requestid>1408477</requestid>
+  </revision>
 </revisionlist>
