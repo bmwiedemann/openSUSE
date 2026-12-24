@@ -4,14 +4,14 @@ opencode-desktop -- maintainer notes
 What this package is
 --------------------
 The native desktop client of opencode, from the `packages/desktop`
-subtree of anomalyco/opencode at tag v2.6.0 (commit
-9399e28ed575268f8fedd04d790b7c32c0352b54). It is a Rust workspace
+subtree of anomalyco/opencode at tag v2.6.7 (commit
+e78283a2217c8c7501c5b45a4687ab1781f8e8c2). It is a Rust workspace
 (the "Rune" toolkit, in-tree crates plus anomalyco/rune at
-ee8292efbc2fae95cba793cdda7db67c8221f25f and
-anomalyco/psychoscript at 4afd35dcbc47fad83a18cbe259e9de957f16a6f7
-as git dependencies). Version 2.6.0 is the version of the
+591bc516d500b169855c176a50eab40f38c11dec and
+anomalyco/psychoscript at 8e22e3f360341c831c7483b6fa3589da310fd180
+as git dependencies). Version 2.6.7 is the version of the
 opencode release it ships beside; the binary's own crate version
-is 0.0.1 and the spec passes OPENCODE_RUNE_VERSION=2.6.0 so its
+is 0.0.1 and the spec passes OPENCODE_RUNE_VERSION=2.6.7 so its
 --version and update reporting carry the release version.
 
 It is a client only: it adopts a running opencode server
@@ -21,8 +21,8 @@ opencode package either way (Recommends, unversioned).
 
 Sources
 -------
-* Source0 opencode-desktop-2.6.0.tar.zst -- repack of
-  packages/desktop at v2.6.0, workspace at the top level, no
+* Source0 opencode-desktop-2.6.7.tar.zst -- repack of
+  packages/desktop at v2.6.7, workspace at the top level, no
   target/ or .git. All path dependencies stay inside the
   subtree. Regenerate: copy packages/desktop (without target/)
   into a fresh opencode-desktop-<version>/ dir, tar+zstd.
@@ -34,16 +34,17 @@ Sources
   compression=zst; srctar is Source0). Regenerate by running
   the service manually on Source0, verifying the crate set
   against Cargo.lock (filter mode does not verify the
-  lockfile; on 2026-12-17 the filtered set was identical to
-  the unfiltered respect-lockfile closure: 382 crates, same
-  versions), stripping the wasm (below), and committing the
-  tarball. The service tarball carries .cargo/config.toml and
-  Cargo.lock at its top; %prep discards both and appends its
-  own source replacements to upstream's .cargo/config.toml.
-  Filtering stubs the crates only other platforms compile
+  lockfile; on 2026-12-23 the locked closure's 337 external
+  crates -- 255 registry, 81 rune, 1 psychoscript -- were all
+  present in the vendor tree, same versions, none extra),
+  stripping the wasm (below), and committing the tarball. The
+  service tarball carries .cargo/config.toml and Cargo.lock at
+  its top; %prep discards both and appends its own source
+  replacements to upstream's .cargo/config.toml.
+  Filtering stubs the files only other platforms compile
   (windows-*, wit-bindgen). Two prebuilt groups need handling
   on every regeneration, both verified over the shipped
-  tarball (382 crates, 22206 members after the strip):
+  tarball (337 crates, 21624 members after the strip):
   * ring-*/pregenerated/*.o (17 Windows COFF objects for
     builds without nasm) stay in the tarball and are declared
     in the spec with a Source-Binary-Exception other-platform
@@ -156,14 +157,21 @@ Feature cut (run-time downloads)
   the existing PackageManaged host gate, bypassable at run
   time with OPENCODE_ENABLE_AUTOUPDATE=1. The harness OptedIn
   decision still bypasses it, as it does for Nix.
-  Sent upstream as anomalyco/opencode#72188 (issue #72202;
-  PATCH-FIX-UPSTREAM in the spec); if upstream declines,
-  retag PATCH-FIX-OPENSUSE with the reason and keep the link.
+  Sent upstream as anomalyco/opencode#75566 (issue #72202;
+  PATCH-FIX-UPSTREAM in the spec; #72188 was the same patch,
+  auto-closed by the upstream bot for a missing issue link
+  and refiled as #75566 with Closes #72202); if upstream
+  declines, retag PATCH-FIX-OPENSUSE with the reason and keep
+  the link.
 * The bundled CLI sidecar (opencode-cli, fetched by upstream's
   package-linux.sh at packaging time) is not shipped; the app
   uses the system opencode from PATH. Fonts are bundled
-  assets (see Licensing); plugins are local files. No other
-  run-time downloads were found in the default feature set.
+  assets (see Licensing); user plugins are local files. The
+  built-in plugins are embedded and precompiled at build time
+  (the `embed-plugins` feature, which build.rs requires for
+  release builds since 2.6.7; it does no network fetches, the
+  precompilation runs in the build script). No other run-time
+  downloads were found in the feature set the spec builds.
 
 Licensing
 ---------
@@ -178,15 +186,19 @@ THIRD_PARTY_NOTICES.md), Ghostty/uucode MIT, highway and
 simdutf Apache-2.0, libmimalloc-sys MIT. Alternatives taken:
 self_cell Apache-2.0 (not its GPL-2.0-only option), r-efi
 MIT/Apache-2.0 (not LGPL). Bundled SQLite is public domain.
+The 2026-12-23 re-derivation for 2.6.7 dropped 0BSD from the
+tag: adler2 (0BSD OR MIT OR Apache-2.0) left the closure with
+flate2/png, and no remaining crate carries 0BSD; every other
+atom is unchanged.
 
 Build notes
 -----------
 * [profile.release] is fat LTO, codegen-units=1. On OBS the
   single LTO rustc peaked past 32 GB on aarch64 (with debuginfo
   line tables) and was OOM-killed, so the spec builds upstream's
-  release-thin profile (thin LTO, 4 codegen units) instead --
-  it changes codegen, not behaviour -- and _constraints asks
-  for 24 GB.
+  release-thin profile (thin LTO; 4 codegen units at 2.6.0,
+  16 since upstream raised it in 2.6.7) instead -- it changes
+  codegen, not behaviour -- and _constraints asks for 24 GB.
 * rust-toolchain.toml (1.99.1) is removed in %prep; Factory's
   rust satisfies it. Re-check if upstream pins a newer rust
   than Factory's.
@@ -200,9 +212,11 @@ Build notes
   libGLESv2 lazily as the GL fallback, then a software-CPU
   adapter) do not appear as DT_NEEDED; the soname
   Requires/Recommends in the spec are manual on purpose.
-  D-Bus is pure-Rust zbus (portals at run time) and spell-check
-  is the pure-Rust rune-hunspell, so neither adds a link dep.
-  Check `ldd` and the doctor output (rune-cli) on bumps.
+  D-Bus is the pure-Rust in-Rune rune-dbus wire codec since
+  2.6.7 (zbus left the closure; portals at run time) and
+  spell-check is the pure-Rust rune-hunspell, so neither adds
+  a link dep. Check `ldd` and the doctor output (rune-cli) on
+  bumps.
 
 Verification done for 2.6.0 (2026-12-17, in-container, aarch64)
 ---------------------------------------------------------------
@@ -224,3 +238,14 @@ Verification done for 2.6.0 (2026-12-17, in-container, aarch64)
   podman in the container) — recorded non-blocking maintainer
   decision; owed on a host (window draws, browser pane stays
   fail-closed, no updater/download traffic).
+
+Update to 2.6.7 (2026-12-23): the packaging-critical facts
+above were re-verified against v2.6.7 (Ghostty pin and zig
+0.17.0 unchanged, rust-toolchain 1.99.1 unchanged, browser
+fail-closed with unset channel, Patch0 still applies, vendor
+crate set verified against the new Cargo.lock, licence tag
+re-derived dropping 0BSD). The spec now also passes the
+`embed-plugins` feature build.rs requires for release builds.
+%check runs the --version (2.6.7) and --unwind-check probes
+on both architectures in OBS; the GUI/Xvfb smoke test above
+remains outstanding and non-blocking.

@@ -7,4 +7,12 @@
     <comment>New package opencode-desktop 2.6.0</comment>
     <requestid>1406967</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>f978fc295694a54e30bbf88339ac31e6</srcmd5>
+    <version>2.6.7</version>
+    <time>1798150523</time>
+    <user>dimstar_suse</user>
+    <comment>Update opencode-desktop to 2.6.7: Home/sidebar return, screen-reader mode, Markdown/JSON export, GUI plugin SDK, Linux IME/Wayland fixes.</comment>
+    <requestid>1408270</requestid>
+  </revision>
 </revisionlist>

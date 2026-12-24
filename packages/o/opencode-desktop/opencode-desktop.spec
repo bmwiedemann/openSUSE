@@ -31,19 +31,19 @@
 %global zig_target aarch64-linux-gnu.2.31
 %endif
 Name:           opencode-desktop
-Version:        2.6.0
+Version:        2.6.7
 Release:        0
 Summary:        Native desktop client for the OpenCode AI coding agent
 # Legal-Review-Notice: derived over the shipped vendor closure
-# (382 crates), re-derive on every bump (README.SUSE-maint).
+# (337 crates), re-derive on every bump (README.SUSE-maint).
 # - Non-copyleft alternatives taken (self_cell Apache-2.0,
 #   r-efi MIT/Apache-2.0): no GPL/LGPL text ships.
 # - CDLA/IJG/Unicode-3.0 per crate fields; bundled fonts
 #   OFL-1.1, icons CC-BY-4.0/Bitstream-Vera (see README).
-License:        0BSD AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND Bitstream-Vera AND BSD-2-Clause AND BSD-3-Clause AND CC-BY-4.0 AND CC0-1.0 AND CDLA-Permissive-2.0 AND IJG AND ISC AND MIT AND OFL-1.1 AND Unicode-3.0 AND Unlicense AND Zlib
+License:        Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND Bitstream-Vera AND BSD-2-Clause AND BSD-3-Clause AND CC-BY-4.0 AND CC0-1.0 AND CDLA-Permissive-2.0 AND IJG AND ISC AND MIT AND OFL-1.1 AND Unicode-3.0 AND Unlicense AND Zlib
 URL:            https://opencode.ai
 # packages/desktop subtree repacked, workspace at the top
-# (v2.6.0 is a monorepo tag); recipe in README.SUSE-maint.
+# (v2.6.7 is a monorepo tag); recipe in README.SUSE-maint.
 Source0:        %{name}-%{version}.tar.zst
 # Locked cargo closure (cargo_vendor _service, Linux-filtered);
 # highlights.wasm stripped; ratex-math.wasm emptied (math
@@ -59,7 +59,7 @@ Source3:        ghostty-zig-pkg-%{ghostty_commit}.tar.zst
 Source4:        README.SUSE-maint
 # Updater would overwrite the rpm-owned executable; the patch
 # adds the package-managed gate (OPENCODE_ENABLE_AUTOUPDATE=1 undoes it).
-# PATCH-FIX-UPSTREAM opencode-desktop-package-managed-no-updater.patch https://github.com/anomalyco/opencode/pull/72188 -- issue: https://github.com/anomalyco/opencode/issues/72202
+# PATCH-FIX-UPSTREAM opencode-desktop-package-managed-no-updater.patch https://github.com/anomalyco/opencode/pull/75566 -- issue: https://github.com/anomalyco/opencode/issues/72202
 Patch0:         opencode-desktop-package-managed-no-updater.patch
 # C/C++ for bundled SQLite/zstd/libmimalloc-sys; zig per the pin above.
 BuildRequires:  cargo-packaging
@@ -123,14 +123,14 @@ cat >> .cargo/config.toml <<'EOF'
 [source.crates-io]
 replace-with = "vendored-sources"
 
-[source."git+https://github.com/anomalyco/psychoscript?rev=4afd35dcbc47fad83a18cbe259e9de957f16a6f7"]
+[source."git+https://github.com/anomalyco/psychoscript?rev=8e22e3f360341c831c7483b6fa3589da310fd180"]
 git = "https://github.com/anomalyco/psychoscript"
-rev = "4afd35dcbc47fad83a18cbe259e9de957f16a6f7"
+rev = "8e22e3f360341c831c7483b6fa3589da310fd180"
 replace-with = "vendored-sources"
 
-[source."git+https://github.com/anomalyco/rune?rev=ee8292efbc2fae95cba793cdda7db67c8221f25f"]
+[source."git+https://github.com/anomalyco/rune?rev=591bc516d500b169855c176a50eab40f38c11dec"]
 git = "https://github.com/anomalyco/rune"
-rev = "ee8292efbc2fae95cba793cdda7db67c8221f25f"
+rev = "591bc516d500b169855c176a50eab40f38c11dec"
 replace-with = "vendored-sources"
 
 [source.vendored-sources]
@@ -189,8 +189,10 @@ export CARGO_PROFILE_RELEASE_THIN_STRIP=false
 export CARGO_PROFILE_RELEASE_THIN_DEBUG=line-tables-only
 # No default features drops `office`; the browser pane stays
 # compiled in but fail-closed via the empty source/trust above.
+# embed-plugins is required by build.rs for release builds
+# (it precompiles the built-in plugins; no network fetches).
 cargo build --profile %{cargo_profile} --offline --locked -p opencode-desktop \
-  --no-default-features --features "knobs perf-monitor stories"
+  --no-default-features --features "knobs perf-monitor stories embed-plugins"
 
 %check
 # Upstream package-linux.sh's two probes on the staged binary.

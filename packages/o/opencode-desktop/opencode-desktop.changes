@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 23 08:38:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.6.7 (from 2.6.0; no 2.6.2 was shipped):
+  * Home and the consolidated sessions sidebar return
+    (Tabs/Sidebar navigation, sections; 2.6.3-2.6.6), with
+    a screen-reader mode and accessibility polish (2.6.7).
+  * Export sessions as Markdown/JSON; inline HTML and media
+    previews added (Linux audio is play/stop only) (2.6.7).
+  * GUI plugin SDK expanded and plugins now run on Web and
+    remote servers, scoped per server; privileged commands
+    are restricted to privileged plugins (2.6.4-2.6.7).
+  * Faster startup/streaming and smaller bundles; Linux
+    fixes: fcitx5 IME, Wayland state persistence, Ctrl+Q.
+  * Packaging: new Source0 and cargo_vendor closure (337
+    crates; new rune/psychoscript revs), wasm handling as
+    before; build passes required embed-plugins feature.
+  * Browser/Office remain out and updater remains disabled
+    via Patch0 (anomalyco/opencode#75566, issue #72202):
+    nothing downloads at run time. License: one atom
+    dropped (adler2 gone), the rest unchanged.
+  * Many more fixes; see upstream's release notes.
+
+-------------------------------------------------------------------
 Fri Dec 18 00:21:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - New package opencode-desktop 2.6.0 (native Rune desktop client
