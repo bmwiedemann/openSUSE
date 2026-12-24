@@ -15,4 +15,12 @@
     <comment>- Update to release 2.4.13</comment>
     <requestid>1138260</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>36731ce656fb34268e37bcb171bc858b</srcmd5>
+    <version>2.4.14</version>
+    <time>1798150642</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 2.4.14</comment>
+    <requestid>1408484</requestid>
+  </revision>
 </revisionlist>
