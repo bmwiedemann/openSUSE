@@ -1,7 +1,7 @@
 <servicedata>
   <service name="tar_scm">
     <param name="url">http://git.haproxy.org/git/haproxy-3.5.git/</param>
-    <param name="changesrevision">22fed85b8e7218bebc4881c6e273972f15c5a8b4</param>
+    <param name="changesrevision">796b07c3f75aa9930234cb5d60b914edc65bd748</param>
   </service>
   <service name="tar_scm">
     <param name="url">https://github.com/haproxytech/haproxy-opentelemetry.git/</param>

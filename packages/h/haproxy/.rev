@@ -2217,4 +2217,12 @@
 - Update to version 3.5.0+git92.f67c9f6d6: (bsc#1296868)</comment>
     <requestid>1408036</requestid>
   </revision>
+  <revision rev="204" vrev="1">
+    <srcmd5>67f28e66045ce3327bcc599157de5ef5</srcmd5>
+    <version>3.5.2+git0.796b07c3f</version>
+    <time>1798150519</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.5.2+git0.796b07c3f: (boo#1297523)</comment>
+    <requestid>1408264</requestid>
+  </revision>
 </revisionlist>

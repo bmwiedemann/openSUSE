@@ -1,4 +1,60 @@
 -------------------------------------------------------------------
+Wed Dec 23 15:11:04 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 3.5.2+git0.796b07c3f: (boo#1297523)
+  * [RELEASE] Released version 3.5.2
+  * BUG/MAJOR: mux-h2: don't emit a pending RST_STREAM during fast-forward
+
+-------------------------------------------------------------------
+Tue Dec 22 13:21:45 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 3.5.1+git39.c4899bc8f:
+  * BUG/MAJOR: quic: do not requeue a released idle timer task on ACK
+
+-------------------------------------------------------------------
+Tue Dec 22 10:49:29 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 3.5.1+git38.61aa250fc:
+  * BUG/MEDIUM: http-ana: always reset analyse_exp after data forwarding
+  * REGTESTS: fcgi_end_of_request: avoid a reset race in end-of-request test
+  * MINOR: buf: make the varint decoder ubsan-safe
+  * BUG/MINOR: hpack: make the Huffman padding mask unsigned
+  * BUG/MINOR: chunk: fix snprintf() truncation detection in encoders
+  * BUG/MINOR: buf: wrap a source offset equal to b_size() in b_move()
+  * BUG/MINOR: buf: fix off-by-one in bl_deinit() leak check
+  * BUG/MEDIUM: cache: stop advertising fast-forward when no data remains
+  * BUG/MEDIUM: cli: copy the pending payload without swapping buffer structs
+  * BUG/MEDIUM: ssl-ocsp: check OCSP_REQUEST size before encoding into trash
+  * BUG/MEDIUM: mux-h2: reserve the terminator after server-id header
+  * BUG/MAJOR: quic: do not build a too small Initial packet on small cwnd
+  * REGTESTS: quic: reproduce error notification before session accept
+  * BUG/MAJOR: quic: only create the mux on error on the backend side
+  * MINOR: init: support -dd to force dumpable mode
+  * BUG/MINOR: quic: send a CONNECTION_CLOSE on initial_source_connection_id mismatch
+  * BUG/MAJOR: quic: set the negotiated version with its Initial keys
+  * DOC: remove non existent fetches
+  * BUG/MEDIUM: mux-h2: fail on headers too large to fit in an empty buffer
+  * BUG/MINOR: stream: don't use small buffers in queue if they are not configured
+  * BUG/MEDIUM: cache: don't rely on the HTX size to check the headers size
+  * BUG/MEDIUM: mux-h2/mux-quic: only swap rx buffers with the same size
+  * BUG/MEDIUM: http-ana: refresh the HTX message after the evaluation of rules
+  * BUG/MEDIUM: chunk: compare buffer sizes to the usable size of trash chunks
+  * REGTESTS: sample_fetches: verify fetching the body doesn't alter the message
+  * BUG/MINOR: flt_http_comp: disable fast-forwarding before altering headers
+  * BUG/MINOR: haterm: set the response status before adding headers
+  * BUG/MINOR: tcpcheck: refresh start-line after adding headers to the request
+  * BUG/MEDIUM: hlua: refresh start-line after adding headers in HTX messages
+  * BUG/MEDIUM: fcgi-app: refresh start-line after adding C-L header
+  * BUG/MEDIUM: flt-decomp: refresh start-line after adding T-E header
+  * BUG/MEDIUM: flt_http_comp: refresh start-line after adding T-E header
+  * BUG/MAJOR: http-fetch: don't defrag the HTX message when fetching the body
+  * BUG/MEDIUM: htx: preserve an unset first block position on defragmentation
+  * BUG/MEDIUM: mux-h1: don't lose chunking if T-E header doesn't fit in obuf
+  * BUG/MEDIUM: mux-fcgi: don't use the HTX head block as response start-line
+  * BUG/MEDIUM: h1-htx: fill start-line fields before adding headers
+  * BUG/MEDIUM: quic: fix corrupted datagram during handshake
+
+-------------------------------------------------------------------
 Thu Dec 17 20:31:25 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 3.5.1+git0.22fed85b8:
