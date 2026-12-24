@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec 22 19:27:04 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
+
+- Update to 35.0.7:
+
+  * Avoid duplicate periods in the Legal Notice
+    (gh#nextcloud/desktop#11702)
+  * Bugfix/mgallien/static runtime shell extensions 
+    (gh#nextcloud/desktop#11859)
+
+-------------------------------------------------------------------
 Tue Dec 15 16:50:57 UTC 2026 - Natasha Ament <stacheldrahtje@ament-teusink.eu>
 
 - Update to 35.0.6:
