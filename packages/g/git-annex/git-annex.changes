@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Mon Dec 21 18:11:57 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update git-annex to version 10.20261221.
+  git-annex (10.20261221) upstream; urgency=medium
+
+    * p2phttp: Refuse to run with --wideopen and other options that
+      do not include authentication, when built with a version of warp that is
+      vulnerable to https://osv.dev/vulnerability/HSEC-2026-0013
+      to avoid request smuggling through forgejo-aneksajo or another
+      authenticating proxy.
+    * stack.yaml, cabal-stackage.*: Update to lts-25.0.
+      Note that this updates warp to a version which has fixed HSEC-2026-0013
+    * p2phttp: Fix timeout problem on 32 bit systems.
+
+   -- Joey Hess <id@joeyh.name>  Sun, 20 Dec 2026 15:31:33 -0400
+
+-------------------------------------------------------------------
 Tue Dec 15 21:20:47 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update git-annex to version 10.20261215.
