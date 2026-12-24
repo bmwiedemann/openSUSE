@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec 22 14:55:35 UTC 2026 - Matthias Gerstner <matthias.gerstner@suse.com>
+
+- Update to version 2.10.0+git20261222.28905a97:
+  * dbus-services: add NetworkManager-shadowsocks (bsc#1291209)
+
+-------------------------------------------------------------------
 Fri Dec 11 09:54:32 UTC 2026 - Matthias Gerstner <matthias.gerstner@suse.com>
 
 - Update to version 2.10.0+git20261209.2fe070c1:
