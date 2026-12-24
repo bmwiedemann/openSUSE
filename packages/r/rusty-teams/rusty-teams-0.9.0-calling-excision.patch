@@ -1,28 +1,34 @@
 diff --git a/Cargo.toml b/Cargo.toml
-index c8d24e1..b229d37 100644
+index d5a1ebc..ddbe664 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -17,7 +17,7 @@ directories = "6"
+@@ -31,7 +31,7 @@ directories = "6"
  futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
  percent-encoding = "2"
  regex = "1"
--rusqlite = { version = "0.37", features = ["bundled"] }
-+rusqlite = { version = "0.37" }
+-rusqlite = { version = "0.44", features = ["bundled"] }
++rusqlite = { version = "0.44" }
  scraper = "0.23"
  serde = { version = "1", features = ["derive"] }
  serde_json = "1"
 diff --git a/crates/calling/Cargo.toml b/crates/calling/Cargo.toml
 new file mode 100644
-index 0000000..bbbaa37
+index 0000000..c298039
 --- /dev/null
 +++ b/crates/calling/Cargo.toml
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,35 @@
 +[package]
 +name = "calling"
 +edition.workspace = true
 +version.workspace = true
 +license.workspace = true
 +publish.workspace = true
++
++[lib]
++doctest = false
++
++[features]
++test-support = []
 +
 +# Chat-only stub (see src/lib.rs): the media dependencies of the real
 +# implementation (libwebrtc, webrtc-sys, nokhwa, ort, tract-onnx,
@@ -48,20 +54,46 @@ index 0000000..bbbaa37
 +tempfile.workspace = true
 diff --git a/crates/calling/assets/caption_command.js b/crates/calling/assets/caption_command.js
 new file mode 100644
-index 0000000..804cb19
+index 0000000..46bd030
 --- /dev/null
 +++ b/crates/calling/assets/caption_command.js
-@@ -0,0 +1,36 @@
-+let authz;
-+try {
-+  authz = await fetch('https://teams.cloud.microsoft/api/authsvc/v1.0/authz', {
-+    method: 'POST',
-+    headers: {Authorization: 'Bearer ' + token},
-+  });
-+} catch (error) {
-+  return {error: 'authz_unreachable'};
+@@ -0,0 +1,62 @@
++const ALLOWED_ORIGINS = [
++  'https://teams.cloud.microsoft',
++  'https://teams.cloud.microsoft.mcas.ms',
++  'https://teams.microsoft.com',
++  'https://teams.microsoft.com.mcas.ms',
++  'https://gov.teams.microsoft.us',
++  'https://dod.teams.microsoft.us',
++];
++if (!ALLOWED_ORIGINS.includes(location.origin)) {
++  return {error: 'authz_untrusted_origin'};
 +}
-+if (!authz.ok) return {error: 'authz_http_' + authz.status};
++const commercialOrigin =
++  location.origin === 'https://teams.cloud.microsoft' ||
++  location.origin === 'https://teams.cloud.microsoft.mcas.ms';
++const authzOrigins = commercialOrigin
++  ? [location.origin, 'https://teams.microsoft.com']
++  : [location.origin];
++let authz = null;
++let lastError = 'authz_unreachable';
++for (const origin of authzOrigins) {
++  try {
++    const attempt = await fetch(origin + '/api/authsvc/v1.0/authz', {
++      method: 'POST',
++      headers: {Authorization: 'Bearer ' + token},
++    });
++    if (attempt.ok) {
++      authz = attempt;
++      break;
++    }
++    lastError = 'authz_http_' + attempt.status;
++    if (attempt.status !== 401) break;
++  } catch (error) {
++    lastError = 'authz_unreachable';
++  }
++}
++if (!authz) return {error: lastError};
 +let skypeToken = null;
 +try {
 +  skypeToken = (await authz.json()).tokens.skypeToken;
@@ -1417,10 +1449,10 @@ index 0000000..e7875d3
 +}
 diff --git a/crates/calling/src/call/mod.rs b/crates/calling/src/call/mod.rs
 new file mode 100644
-index 0000000..7ea7709
+index 0000000..b4c5e06
 --- /dev/null
 +++ b/crates/calling/src/call/mod.rs
-@@ -0,0 +1,143 @@
+@@ -0,0 +1,217 @@
 +//! Stub call types and entry point: no peer connection is ever established
 +//! in the chat-only build; `run_test_call` fails immediately.
 +
@@ -1429,8 +1461,11 @@ index 0000000..7ea7709
 +
 +use session::Session;
 +
++use tokio::sync::oneshot;
++
 +use crate::audio_io::AudioMode;
-+use crate::control::CallControl;
++use crate::camera::CameraStart;
++use crate::control::{CallCommand, CallControl, CallHandle};
 +use crate::devices::DeviceChoice;
 +use crate::error::Result;
 +use crate::mic_processing::MicSettings;
@@ -1505,6 +1540,77 @@ index 0000000..7ea7709
 +        thread_id: String,
 +    },
 +    Meeting(MeetingTarget),
++}
++
++/// What the user chose in the join preview, sent with the click on Join.
++pub(crate) struct JoinNow {
++    pub camera: CameraStart,
++    pub choice: DeviceChoice,
++}
++
++/// A meeting join that waits for the click. Dropping it takes the join back
++/// (a `Hangup` on the queued control), exactly as upstream.
++pub struct PreparedCall {
++    handle: Option<CallHandle>,
++    click: Option<oneshot::Sender<JoinNow>>,
++}
++
++impl std::fmt::Debug for PreparedCall {
++    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        formatter.write_str("PreparedCall")
++    }
++}
++
++impl PreparedCall {
++    pub fn new() -> (Self, CallControl) {
++        let (handle, mut control) = crate::control::call_channel();
++        let (click, clicked) = oneshot::channel();
++        control.clicked = Some(clicked);
++        let prepared = PreparedCall {
++            handle: Some(handle),
++            click: Some(click),
++        };
++        (prepared, control)
++    }
++
++    /// Gives the camera back when the preparation failed or timed out: the
++    /// caller then joins the normal way.
++    pub fn join(
++        mut self,
++        camera: CameraStart,
++        choice: DeviceChoice,
++    ) -> std::result::Result<(CallHandle, Click), CameraStart> {
++        let sender = self.click.take().expect("only join takes it");
++        if sender.is_closed() {
++            return Err(camera);
++        }
++        let handle = self.handle.take().expect("only join takes it");
++        let now = JoinNow { camera, choice };
++        Ok((handle, Click { sender, now }))
++    }
++}
++
++/// The click on Join. The call goes on the moment it is sent, so the
++/// background, the video quality and the unmute have to be queued on the
++/// handle before.
++#[must_use = "the join is taken back when the click is dropped"]
++pub struct Click {
++    sender: oneshot::Sender<JoinNow>,
++    now: JoinNow,
++}
++
++impl Click {
++    pub fn send(self) {
++        let _ = self.sender.send(self.now);
++    }
++}
++
++impl Drop for PreparedCall {
++    fn drop(&mut self) {
++        if let Some(handle) = &self.handle {
++            let _ = handle.commands.send(CallCommand::Hangup);
++        }
++    }
 +}
 +
 +#[derive(Debug, Clone, Default)]
@@ -1705,20 +1811,23 @@ index 0000000..0b6ead6
 +}
 diff --git a/crates/calling/src/camera.rs b/crates/calling/src/camera.rs
 new file mode 100644
-index 0000000..9ed6903
+index 0000000..f426aca
 --- /dev/null
 +++ b/crates/calling/src/camera.rs
-@@ -0,0 +1,100 @@
-+//! Stub camera support: no camera capture in the chat-only build.
+@@ -0,0 +1,381 @@
++//! Stub camera support: no camera capture in the chat-only build. The
++//! value types and selection helpers mirror the real camera module so
++//! the preview and call UI keep working against an empty device list.
 +
-+use std::sync::atomic::AtomicU64;
++use std::sync::atomic::{AtomicU64, Ordering};
 +use std::sync::{Arc, Mutex};
-+use std::time::Instant;
++use std::time::{Duration, Instant};
 +
 +use crate::blur::BlurSettings;
 +use crate::capture::Capture;
 +use crate::devices::{DeviceChoice, DeviceEntry};
 +use crate::error::{Error, Result};
++use crate::running_camera::RunningCamera;
 +use crate::video_frame::I420Buffer;
 +use crate::video_quality::VideoQuality;
 +
@@ -1728,8 +1837,19 @@ index 0000000..9ed6903
 +pub struct CameraDevice {
 +    pub key: String,
 +    pub name: String,
++    /// The DirectShow key of this same camera, which an older save can still hold.
++    pub dshow_alias: Option<String>,
 +}
 +
++impl CameraDevice {
++    fn has_alias(&self, key: &str) -> bool {
++        self.dshow_alias
++            .as_deref()
++            .is_some_and(|alias| alias.eq_ignore_ascii_case(key))
++    }
++}
++
++/// Shared capture counters for call-report stats (format + fps + decode time).
 +#[derive(Debug, Default)]
 +pub struct CameraCaptureStats {
 +    format: Mutex<String>,
@@ -1743,23 +1863,129 @@ index 0000000..9ed6903
 +        Arc::new(Self::default())
 +    }
 +
-+    pub fn format(&self) -> String {
++    /// A failed open must not leave the previous camera's format in the report.
++    pub fn reset(&self) {
++        if let Ok(mut slot) = self.format.lock() {
++            slot.clear();
++        }
++        if let Ok(mut started) = self.started.lock() {
++            *started = None;
++        }
++        self.frames.store(0, Ordering::Relaxed);
++        self.decode_ns.store(0, Ordering::Relaxed);
++    }
++
++    pub fn format_label(&self) -> String {
 +        self.format.lock().expect("format lock").clone()
 +    }
 +
++    pub fn summary(&self) -> Option<String> {
++        let label = self.format_label();
++        if label.is_empty() {
++            return None;
++        }
++        let frames = self.frames.swap(0, Ordering::Relaxed);
++        let decode_ns = self.decode_ns.swap(0, Ordering::Relaxed);
++        let seconds = self
++            .started
++            .lock()
++            .ok()
++            .and_then(|mut started| started.replace(Instant::now()))
++            .map(|started| started.elapsed().as_secs_f64().max(0.001));
++        let rate = seconds.map_or(0.0, |seconds| frames as f64 / seconds);
++        let decode_ms = if frames == 0 {
++            0.0
++        } else {
++            decode_ns as f64 / frames as f64 / 1_000_000.0
++        };
++        Some(format!(
++            " camera={label} capture={rate:.1}fps decode={decode_ms:.1}ms"
++        ))
++    }
++
++    pub fn format(&self) -> String {
++        self.format_label()
++    }
++
 +    pub fn frames(&self) -> u64 {
-+        self.frames.load(std::sync::atomic::Ordering::Relaxed)
++        self.frames.load(Ordering::Relaxed)
 +    }
 +
 +    pub fn decode_ms(&self) -> f64 {
-+        self.decode_ns.load(std::sync::atomic::Ordering::Relaxed) as f64 / 1_000_000.0
++        self.decode_ns.load(Ordering::Relaxed) as f64 / 1_000_000.0
 +    }
 +}
 +
++/// How often an open camera list looks for a camera plugged in or out.
++pub const CAMERA_WATCH_PERIOD: Duration = Duration::from_secs(2);
++
++/// After a camera is plugged in or out, the list is read again after each of
++/// these waits. A USB camera shows up before udev has finished setting it up,
++/// so a slow setup gets a second read.
++pub const CAMERA_SETTLE: [Duration; 2] = [Duration::from_secs(1), Duration::from_secs(3)];
++
++/// Notices a camera plugged in or out, like the web client's `devicechange`.
++/// Linux watches the `/dev/video*` nodes. Other platforms have no cheap signal
++/// here yet, so [`CameraHotplug::new`] gives `None` there.
++#[derive(Debug)]
++pub struct CameraHotplug {
++    seen: Vec<String>,
++}
++
++impl CameraHotplug {
++    pub fn new() -> Option<Self> {
++        camera_nodes().map(|seen| Self { seen })
++    }
++
++    /// True when the cameras changed since the last look.
++    pub fn poll(&mut self) -> bool {
++        camera_nodes().is_some_and(|nodes| self.observe(nodes))
++    }
++
++    fn observe(&mut self, nodes: Vec<String>) -> bool {
++        let changed = nodes != self.seen;
++        self.seen = nodes;
++        changed
++    }
++}
++
++#[cfg(target_os = "linux")]
++fn camera_nodes() -> Option<Vec<String>> {
++    let mut nodes: Vec<String> = std::fs::read_dir("/dev")
++        .ok()?
++        .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
++        .filter(|name| name.starts_with("video"))
++        .collect();
++    nodes.sort();
++    Some(nodes)
++}
++
++#[cfg(not(target_os = "linux"))]
++fn camera_nodes() -> Option<Vec<String>> {
++    None
++}
++
++/// Camera list together with whether each backend enumerated without error,
++/// so callers can tell confirmed absence apart from discovery failure.
 +#[derive(Debug, Clone, PartialEq, Eq)]
-+pub enum CameraCheck {
-+    Opened,
-+    Failed(String),
++pub struct CameraInventory {
++    pub cameras: Vec<CameraDevice>,
++    pub media_foundation_ok: bool,
++    pub directshow_ok: bool,
++}
++
++impl CameraInventory {
++    pub fn from_cameras(cameras: Vec<CameraDevice>) -> Self {
++        Self {
++            cameras,
++            media_foundation_ok: true,
++            directshow_ok: true,
++        }
++    }
++}
++
++pub fn list_camera_inventory() -> CameraInventory {
++    CameraInventory::from_cameras(Vec::new())
 +}
 +
 +pub fn list_cameras() -> Vec<CameraDevice> {
@@ -1776,27 +2002,188 @@ index 0000000..9ed6903
 +        .collect()
 +}
 +
++fn legacy_index(key: &str) -> Option<u32> {
++    if key.is_empty() || key.len() > 3 || !key.bytes().all(|byte| byte.is_ascii_digit()) {
++        return None;
++    }
++    key.parse().ok()
++}
++
++fn listed_camera<'a>(cameras: &'a [CameraDevice], key: &str) -> Option<&'a CameraDevice> {
++    if let Some(camera) = cameras
++        .iter()
++        .find(|camera| camera.key == key || camera.has_alias(key))
++    {
++        return Some(camera);
++    }
++    // An old save holds the list position; it counts where the keys are not
++    // positions themselves (Linux keys are node numbers).
++    legacy_index(key)
++        .and_then(|position| cameras.get(position as usize))
++        .filter(|camera| legacy_index(&camera.key).is_none())
++}
++
++/// A saved list index becomes the stable key of the camera at that index,
++/// so the pickers find it and a new camera cannot shift it. Lists whose keys
++/// are indices themselves (Linux) are left alone.
 +pub fn migrated_camera_choice(
 +    choice: &DeviceChoice,
 +    cameras: &[CameraDevice],
 +) -> Option<DeviceChoice> {
++    let DeviceChoice::Device(key) = choice else {
++        return None;
++    };
++    if cameras.iter().any(|camera| &camera.key == key) {
++        return None;
++    }
++    if let Some(camera) = cameras.iter().find(|camera| camera.has_alias(key)) {
++        return Some(DeviceChoice::Device(camera.key.clone()));
++    }
++    let camera = cameras.get(legacy_index(key)? as usize)?;
++    (legacy_index(&camera.key).is_none()).then(|| DeviceChoice::Device(camera.key.clone()))
++}
++
++/// The call report line for a saved camera that is not present. It names
++/// no device.
++pub const MISSING_CAMERA_DETAIL: &str = "saved camera not present, using the default camera";
++
++/// The camera to open for a saved choice. A saved camera that is not listed
++/// is the default camera, without a message, as for microphones. The saved
++/// key itself stays, so the camera is used again once it is back. An empty
++/// list means the cameras could not be listed, so the choice is kept.
++pub fn camera_present_or_default(cameras: &[CameraDevice], choice: &DeviceChoice) -> DeviceChoice {
 +    match choice {
-+        DeviceChoice::Device(id) if cameras.iter().any(|c| &c.key == id) => Some(choice.clone()),
-+        DeviceChoice::Device(_) => Some(DeviceChoice::SystemDefault),
-+        DeviceChoice::SystemDefault => None,
++        DeviceChoice::Device(key)
++            if !cameras.is_empty() && listed_camera(cameras, key).is_none() =>
++        {
++            DeviceChoice::SystemDefault
++        }
++        _ => choice.clone(),
 +    }
 +}
 +
-+pub fn camera_present_or_default(cameras: &[CameraDevice], choice: &DeviceChoice) -> DeviceChoice {
-+    match choice {
-+        DeviceChoice::Device(id) if cameras.iter().any(|c| &c.key == id) => choice.clone(),
-+        _ => DeviceChoice::SystemDefault,
++/// Resolve a preview against the live list: a busy camera can disappear from
++/// a second enumeration. Read the system preference only when it is needed.
++pub fn preview_camera_key(
++    cameras: &[CameraDevice],
++    choice: &DeviceChoice,
++    preferred: impl FnOnce() -> Vec<Option<String>>,
++) -> Option<String> {
++    if let DeviceChoice::Device(key) = choice {
++        if cameras.is_empty() {
++            return Some(key.clone());
++        }
++        if let Some(camera) = listed_camera(cameras, key) {
++            return Some(camera.key.clone());
++        }
++    }
++    let keys: Vec<_> = cameras.iter().map(|camera| camera.key.clone()).collect();
++    let position = crate::camera_default::default_position(&keys, &preferred())?;
++    Some(keys[position].clone())
++}
++
++/// Whether the call report gets the missing camera line: once per change.
++/// `reported` holds the choice last named as missing; a camera that is
++/// present again, or another choice, clears it.
++pub fn missing_camera_changed(
++    reported: &mut Option<DeviceChoice>,
++    choice: &DeviceChoice,
++    missing: bool,
++) -> bool {
++    if !missing {
++        *reported = None;
++        return false;
++    }
++    if reported.as_ref() == Some(choice) {
++        return false;
++    }
++    *reported = Some(choice.clone());
++    true
++}
++
++/// Whether picking `wanted` needs a restart of the capture that opened
++/// `running`: the camera it resolved to, `None` while it is still listing.
++pub fn camera_restart_needed(
++    cameras: &[CameraDevice],
++    running: Option<&DeviceChoice>,
++    wanted: &DeviceChoice,
++) -> bool {
++    running != Some(&camera_present_or_default(cameras, wanted))
++}
++
++/// What the capture thread found before opening: whether the saved camera
++/// was missing so the default camera opens, and the camera list it saw.
++#[derive(Debug, Clone, Default, PartialEq, Eq)]
++pub struct CameraCheck {
++    /// Physical camera selected for this open, even for a default choice.
++    pub capture_key: Option<String>,
++    pub saved_missing: bool,
++    pub cameras: Vec<CameraDevice>,
++}
++
++/// A device approved by the preview. Linux can reuse the same /dev/videoN
++/// after unplugging, so also remember the node that existed at capture time.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct CameraBinding {
++    pub key: String,
++    #[cfg(target_os = "linux")]
++    node: Option<(u64, u64)>,
++}
++
++impl CameraBinding {
++    pub fn for_capture(key: String) -> Option<Self> {
++        if key.is_empty() {
++            return None;
++        }
++        #[cfg(target_os = "linux")]
++        let node = if let Ok(index) = key.parse::<u32>() {
++            use std::os::unix::fs::MetadataExt;
++            let metadata = std::fs::metadata(format!("/dev/video{index}")).ok()?;
++            Some((metadata.dev(), metadata.ino()))
++        } else {
++            None
++        };
++        Some(Self {
++            key,
++            #[cfg(target_os = "linux")]
++            node,
++        })
++    }
++}
++
++#[derive(Debug, PartialEq)]
++pub enum CameraStart {
++    Off,
++    Saved,
++    Preview(CameraBinding),
++    /// The join preview's camera, already open.
++    Running(RunningCamera),
++}
++
++/// An ordinary selection follows the system default if missing. A preview
++/// alongside a live camera may open only the device its guard approved.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub enum CameraSelection {
++    Saved(DeviceChoice),
++    Exact(String),
++    Bound(CameraBinding),
++}
++
++impl From<&DeviceChoice> for CameraSelection {
++    fn from(choice: &DeviceChoice) -> Self {
++        Self::Saved(choice.clone())
++    }
++}
++
++impl From<DeviceChoice> for CameraSelection {
++    fn from(choice: DeviceChoice) -> Self {
++        Self::Saved(choice)
 +    }
 +}
 +
 +#[allow(clippy::too_many_arguments)]
 +pub fn start_camera(
-+    _choice: &DeviceChoice,
++    _choice: impl Into<CameraSelection>,
 +    _quality: VideoQuality,
 +    _blur: Arc<BlurSettings>,
 +    _stats: Arc<CameraCaptureStats>,
@@ -1808,6 +2195,34 @@ index 0000000..9ed6903
 +    Err(Error::Callback(
 +        "Camera capture is not available in this chat-only build".into(),
 +    ))
++}
+diff --git a/crates/calling/src/camera_default.rs b/crates/calling/src/camera_default.rs
+new file mode 100644
+index 0000000..c609ba2
+--- /dev/null
++++ b/crates/calling/src/camera_default.rs
+@@ -0,0 +1,22 @@
++//! Which camera "Default camera" opens. On macOS this is the camera macOS
++//! itself prefers (`AVCaptureDevice.systemPreferredCamera`), so the default
++//! follows the system as microphones and speakers do. Other platforms open
++//! the first listed camera. The chat-only build lists no cameras, so the
++//! system preference is never read here.
++
++/// Position in `listed` (camera unique ids, in list order) of the camera the
++/// default choice opens: the first id of `preferred` (most wanted first) that
++/// is listed, else the first listed camera. `None` for an empty list.
++pub fn default_position(listed: &[String], preferred: &[Option<String>]) -> Option<usize> {
++    preferred
++        .iter()
++        .flatten()
++        .find_map(|id| listed.iter().position(|known| known == id))
++        .or_else(|| (!listed.is_empty()).then_some(0))
++}
++
++/// The unique ids of the cameras the system prefers, most wanted first.
++/// Empty in the chat-only build (and on every non-macOS platform upstream).
++pub fn preferred_ids() -> Vec<Option<String>> {
++    Vec::new()
 +}
 diff --git a/crates/calling/src/candidates.rs b/crates/calling/src/candidates.rs
 new file mode 100644
@@ -2611,10 +3026,10 @@ index 0000000..c41b1a9
 +}
 diff --git a/crates/calling/src/capture.rs b/crates/calling/src/capture.rs
 new file mode 100644
-index 0000000..bbc1778
+index 0000000..2c25d54
 --- /dev/null
 +++ b/crates/calling/src/capture.rs
-@@ -0,0 +1,254 @@
+@@ -0,0 +1,292 @@
 +use std::sync::atomic::{AtomicBool, Ordering};
 +use std::sync::{Arc, Mutex};
 +use std::thread::JoinHandle;
@@ -2749,6 +3164,25 @@ index 0000000..bbc1778
 +        })
 +    }
 +
++    /// Like [`Capture::spawn_thread`], but no other capture waits for this one to end: for a
++    /// source that shares no device with them and can hang, such as on a permission prompt.
++    #[cfg(any(target_os = "macos", test))]
++    pub fn spawn_detached(
++        name: &str,
++        body: impl FnOnce(Arc<AtomicBool>) + Send + 'static,
++    ) -> std::io::Result<Self> {
++        let stop = Arc::new(AtomicBool::new(false));
++        let thread_stop = stop.clone();
++        std::thread::Builder::new()
++            .name(name.to_owned())
++            .spawn(move || body(thread_stop))?;
++        Ok(Capture::Thread {
++            stop,
++            thread: None,
++            release: None,
++        })
++    }
++
 +    /// `release` runs when the capture is stopped, even if its thread hangs.
 +    pub fn on_stop(mut self, run: impl FnOnce() + Send + Sync + 'static) -> Self {
 +        if let Capture::Thread { release, .. } = &mut self {
@@ -2844,6 +3278,25 @@ index 0000000..bbc1778
 +    }
 +
 +    #[test]
++    fn a_stuck_detached_capture_is_not_waited_for() {
++        let stopping = || {
++            super::STOPPING
++                .lock()
++                .unwrap_or_else(|poisoned| poisoned.into_inner())
++                .iter()
++                .any(|thread| thread.thread().name() == Some("stuck-detached"))
++        };
++        let capture = Capture::spawn_detached("stuck-detached", |_| {
++            loop {
++                std::thread::sleep(Duration::from_secs(60));
++            }
++        })
++        .unwrap();
++        drop(capture);
++        assert!(!stopping());
++    }
++
++    #[test]
 +    fn a_stuck_capture_thread_does_not_hold_up_the_caller() {
 +        let capture = Capture::spawn_thread("stuck", |_| {
 +            loop {
@@ -2871,10 +3324,10 @@ index 0000000..bbc1778
 +}
 diff --git a/crates/calling/src/control.rs b/crates/calling/src/control.rs
 new file mode 100644
-index 0000000..bbe24a2
+index 0000000..5cd10d6
 --- /dev/null
 +++ b/crates/calling/src/control.rs
-@@ -0,0 +1,547 @@
+@@ -0,0 +1,714 @@
 +use std::future::Future;
 +use std::sync::Arc;
 +
@@ -2922,7 +3375,9 @@ index 0000000..bbe24a2
 +        source: ShareSource,
 +        generation: u64,
 +    },
-+    AbandonPortalShare,
++    AbandonPortalShare {
++        generation: u64,
++    },
 +    StopShare,
 +    SetShareSound(bool),
 +    SetShareMotion(bool),
@@ -2992,6 +3447,7 @@ index 0000000..bbe24a2
 +    SetCaptionLanguage(String),
 +    ConsentToRecording,
 +    Hold(bool),
++    HoldForSwitch,
 +    Transfer {
 +        target: Callee,
 +        replaces: Option<Replacement>,
@@ -3077,6 +3533,8 @@ index 0000000..bbe24a2
 +    Transcribing(bool),
 +    ConsentRequired(bool),
 +    Hold(HoldState),
++    /// Sent after the local hold update, only in response to HoldForSwitch.
++    HeldForSwitch,
 +    Whiteboard(Option<ContentShare>),
 +    WhiteboardUrl(String),
 +    BreakoutMove(BreakoutMove),
@@ -3106,6 +3564,10 @@ index 0000000..bbe24a2
 +}
 +
 +pub struct CallControl {
++    pub(crate) preview_camera: Option<crate::camera::CameraBinding>,
++    pub(crate) running_camera: Option<crate::running_camera::RunningCamera>,
++    /// Set for a join that waits for the click, see `PreparedCall`.
++    pub(crate) clicked: Option<tokio::sync::oneshot::Receiver<crate::call::JoinNow>>,
 +    commands: UnboundedReceiver<CallCommand>,
 +    command_sender: UnboundedSender<CallCommand>,
 +    updates: UnboundedSender<CallUpdate>,
@@ -3127,6 +3589,9 @@ index 0000000..bbe24a2
 +            video: video.clone(),
 +        },
 +        CallControl {
++            preview_camera: None,
++            running_camera: None,
++            clicked: None,
 +            commands: command_receiver,
 +            command_sender,
 +            updates: update_sender,
@@ -3138,6 +3603,18 @@ index 0000000..bbe24a2
 +}
 +
 +impl CallControl {
++    /// Bind this outgoing call before it is queued, without changing the
++    /// default camera for other calls sharing the engine.
++    pub fn bind_preview_camera(&mut self, camera: crate::camera::CameraBinding) {
++        self.preview_camera = Some(camera);
++    }
++
++    /// The call owns the camera from here on: a call that ends before it uses the camera
++    /// switches it off.
++    pub fn hand_over_camera(&mut self, camera: crate::running_camera::RunningCamera) {
++        self.running_camera = Some(camera);
++    }
++
 +    pub fn send(&self, update: CallUpdate) {
 +        let _ = self.updates.send(update);
 +    }
@@ -3161,6 +3638,12 @@ index 0000000..bbe24a2
 +        }
 +    }
 +
++    pub(crate) fn camera_start_waits(&mut self) -> bool {
++        self.take_waiting();
++        self.deferred.contains(&CallCommand::SetCamera(true))
++            || self.seen.contains(&CallCommand::SetCamera(true))
++    }
++
 +    /// Capture can start before the command loop. Apply only the latest background
 +    /// now, keeping the other setup commands in their original order.
 +    pub(crate) fn take_background(&mut self) -> Result<Option<BackgroundChoice>> {
@@ -3181,6 +3664,19 @@ index 0000000..bbe24a2
 +        self.deferred.retain(&mut take);
 +        self.seen.retain(&mut take);
 +        Ok(choice)
++    }
++
++    /// The camera opens before the command loop runs. Opening it in the wanted quality at once
++    /// saves a second open. The command stays, the received video needs it too.
++    pub(crate) fn waiting_video_quality(&mut self) -> Option<crate::VideoQuality> {
++        self.take_waiting();
++        let waiting = self.deferred.iter().chain(&self.seen);
++        waiting
++            .filter_map(|command| match command {
++                CallCommand::SetVideoQuality(quality) => Some(*quality),
++                _ => None,
++            })
++            .next_back()
 +    }
 +
 +    /// Whether the commands that wait for the call loop unmute a call that starts muted.
@@ -3206,12 +3702,22 @@ index 0000000..bbe24a2
 +                CallCommand::Mute(mute) => muted = mute.target(muted),
 +                CallCommand::DisableAudio
 +                | CallCommand::Hold(true)
++                | CallCommand::HoldForSwitch
 +                | CallCommand::Hangup
 +                | CallCommand::EndMeeting => return true,
 +                _ => {}
 +            }
 +        }
 +        muted
++    }
++
++    /// A Resume answer can win the select against an already queued switch.
++    pub(crate) fn switch_hold_waits(&mut self) -> bool {
++        while let Ok(command) = self.commands.try_recv() {
++            self.seen.push(command);
++        }
++        self.deferred.contains(&CallCommand::HoldForSwitch)
++            || self.seen.contains(&CallCommand::HoldForSwitch)
 +    }
 +
 +    pub fn try_recv_command(&mut self) -> Option<CallCommand> {
@@ -3234,34 +3740,66 @@ index 0000000..bbe24a2
 +        self.commands.recv().await
 +    }
 +
++    /// EndMeeting needs the call loop's end-for-all handler and report. Give it
++    /// priority over any media commands buffered while the POST was running.
++    pub(crate) fn end_meeting_next(&self) -> bool {
++        self.deferred.first() == Some(&CallCommand::EndMeeting)
++    }
++
++    pub(crate) async fn until_meeting_terminal<T>(
++        &mut self,
++        post: impl Future<Output = T>,
++    ) -> Result<T> {
++        self.until_terminal(post, true).await
++    }
++
 +    /// Runs a setup step; a hangup while it is pending cancels it, other commands wait for the call loop.
 +    pub async fn until_hangup<T>(&mut self, step: impl Future<Output = T>) -> Result<T> {
-+        let CallControl {
++        self.until_terminal(step, false).await
++    }
++
++    async fn until_terminal<T>(
++        &mut self,
++        step: impl Future<Output = T>,
++        meeting: bool,
++    ) -> Result<T> {
++        let Self {
 +            commands,
 +            deferred,
 +            seen,
 +            ..
 +        } = self;
-+        // `silence_waits` may already have taken it out of the channel.
-+        if deferred
-+            .iter()
-+            .chain(seen.iter())
-+            .any(|command| matches!(command, CallCommand::Hangup))
-+        {
-+            return Err(Error::Cancelled);
-+        }
-+        let hangup = async {
-+            loop {
-+                match commands.recv().await {
-+                    Some(CallCommand::Hangup) | None => return,
-+                    Some(other) => seen.push(other),
++        let terminal = |command: &CallCommand| {
++            matches!(command, CallCommand::Hangup)
++                || meeting && matches!(command, CallCommand::EndMeeting)
++        };
++        let wait = async {
++            // `silence_waits` may already have taken it out of the channel.
++            for queue in [&mut *deferred, &mut *seen] {
++                if let Some(index) = queue.iter().position(terminal) {
++                    if queue[index] == CallCommand::Hangup {
++                        return CallCommand::Hangup;
++                    }
++                    return queue.remove(index);
 +                }
 +            }
++            while let Some(command) = commands.recv().await {
++                if terminal(&command) {
++                    return command;
++                }
++                seen.push(command);
++            }
++            CallCommand::Hangup
 +        };
-+        tokio::select! {
-+            output = step => Ok(output),
-+            _ = hangup => Err(Error::Cancelled),
++        let command = tokio::select! {
++            biased;
++            command = wait => command,
++            output = step => return Ok(output),
++        };
++        if command == CallCommand::EndMeeting {
++            deferred.insert(0, command);
 +        }
++        Err(Error::Cancelled)
 +    }
 +}
 +
@@ -3293,6 +3831,36 @@ index 0000000..bbe24a2
 +            Some(CallCommand::SetCamera(true))
 +        );
 +        assert_eq!(control.try_recv_command(), None);
++    }
++
++    #[test]
++    fn a_call_that_never_starts_switches_the_handed_over_camera_off() {
++        let (closed, signal) = std::sync::mpsc::channel();
++        let (_device, camera) =
++            crate::running_camera::FakeCamera::open(move || closed.send(()).unwrap(), |_| {});
++        let (_handle, mut control) = call_channel();
++        control.hand_over_camera(camera);
++        assert!(signal.try_recv().is_err());
++        drop(control);
++        assert_eq!(signal.try_recv(), Ok(()));
++    }
++
++    #[test]
++    fn setup_sees_the_latest_video_quality_and_the_command_loop_still_gets_it() {
++        use crate::VideoQuality;
++        let (handle, mut control) = call_channel();
++        assert_eq!(control.waiting_video_quality(), None);
++        for quality in [VideoQuality::Auto, VideoQuality::P1080] {
++            handle
++                .commands
++                .send(CallCommand::SetVideoQuality(quality))
++                .unwrap();
++        }
++        assert_eq!(control.waiting_video_quality(), Some(VideoQuality::P1080));
++        assert_eq!(
++            control.try_recv_command(),
++            Some(CallCommand::SetVideoQuality(VideoQuality::Auto))
++        );
 +    }
 +
 +    #[test]
@@ -3400,6 +3968,37 @@ index 0000000..bbe24a2
 +        assert!(matches!(step, Err(Error::Cancelled)));
 +    }
 +
++    #[test]
++    fn a_queued_camera_start_is_detected_without_reordering_the_commands() {
++        let (_handle, mut control) = call_channel();
++        let sender = control.command_sender();
++        sender.send(CallCommand::SetCamera(false)).unwrap();
++        sender.send(CallCommand::SetCamera(true)).unwrap();
++        assert!(control.camera_start_waits());
++        assert_eq!(
++            control.try_recv_command(),
++            Some(CallCommand::SetCamera(false))
++        );
++        assert_eq!(
++            control.try_recv_command(),
++            Some(CallCommand::SetCamera(true))
++        );
++        assert!(!control.camera_start_waits());
++    }
++
++    #[test]
++    fn a_switch_blocks_resume_even_before_its_command_runs() {
++        let (handle, mut control) = call_channel();
++        handle.commands.send(CallCommand::Hold(false)).unwrap();
++        handle.commands.send(CallCommand::HoldForSwitch).unwrap();
++        assert!(control.switch_hold_waits());
++        assert!(control.silence_waits(false));
++        assert_eq!(control.try_recv_command(), Some(CallCommand::Hold(false)));
++        assert!(control.switch_hold_waits());
++        assert_eq!(control.try_recv_command(), Some(CallCommand::HoldForSwitch));
++        assert!(!control.switch_hold_waits());
++    }
++
 +    #[tokio::test]
 +    async fn hangup_cancels_a_pending_step_and_keeps_other_commands() {
 +        let (handle, mut control) = call_channel();
@@ -3414,6 +4013,27 @@ index 0000000..bbe24a2
 +            control.recv().await,
 +            Some(CallCommand::Mute(MuteCommand::Mute))
 +        );
++    }
++
++    #[tokio::test]
++    async fn buffered_end_meeting_preempts_dispatch_and_runs_before_media_commands() {
++        let (handle, mut control) = call_channel();
++        control.defer(CallCommand::SetCamera(true));
++        handle.commands.send(CallCommand::HoldForSwitch).unwrap();
++        handle.commands.send(CallCommand::EndMeeting).unwrap();
++        assert!(control.silence_waits(false));
++        let outcome = control
++            .until_meeting_terminal(async { panic!("POST started") })
++            .await;
++        assert!(matches!(outcome, Err(Error::Cancelled)));
++        assert!(control.end_meeting_next());
++        assert_eq!(control.try_recv_command(), Some(CallCommand::EndMeeting));
++        assert_eq!(
++            control.try_recv_command(),
++            Some(CallCommand::SetCamera(true))
++        );
++        assert_eq!(control.try_recv_command(), Some(CallCommand::HoldForSwitch));
++        assert_eq!(control.try_recv_command(), None);
 +    }
 +
 +    #[tokio::test]
@@ -4014,10 +4634,10 @@ index 0000000..29939e9
 +}
 diff --git a/crates/calling/src/engine.rs b/crates/calling/src/engine.rs
 new file mode 100644
-index 0000000..904d766
+index 0000000..c45ebef
 --- /dev/null
 +++ b/crates/calling/src/engine.rs
-@@ -0,0 +1,178 @@
+@@ -0,0 +1,187 @@
 +//! Stub call engine: registers nothing, rings nothing, and ends every
 +//! outgoing call immediately with an explanatory notice. Incoming-call
 +//! events never occur because no Trouter socket is opened.
@@ -4168,6 +4788,15 @@ index 0000000..904d766
 +        handle
 +    }
 +
++    /// Gets a meeting join ready while the user still looks at the preview.
++    /// The stub ends the queued control at once, so the click is taken
++    /// back and the caller joins the normal (unavailable) way.
++    pub fn prepare_meeting(&self, target: MeetingTarget) -> crate::PreparedCall {
++        let (prepared, control) = crate::PreparedCall::new();
++        self.start_call_on(CallSpec::Meeting(target), true, false, control);
++        prepared
++    }
++
 +    pub async fn accept_ring(&self, _ring_id: u64, _mode: AcceptMode) -> Option<CallHandle> {
 +        None
 +    }
@@ -4292,10 +4921,10 @@ index 0000000..c2af913
 +}
 diff --git a/crates/calling/src/hold.rs b/crates/calling/src/hold.rs
 new file mode 100644
-index 0000000..f0d8313
+index 0000000..a509015
 --- /dev/null
 +++ b/crates/calling/src/hold.rs
-@@ -0,0 +1,331 @@
+@@ -0,0 +1,420 @@
 +use std::collections::HashMap;
 +
 +use crate::error::Result;
@@ -4337,17 +4966,24 @@ index 0000000..f0d8313
 +    kind: String,
 +    mid: String,
 +    direction_line: Option<usize>,
++    start: usize,
++    end: usize,
 +}
 +
 +fn sections(lines: &[String]) -> Vec<Section> {
 +    let mut found: Vec<Section> = Vec::new();
 +    for (index, line) in lines.iter().enumerate() {
 +        if let Some(rest) = line.strip_prefix("m=") {
++            if let Some(previous) = found.last_mut() {
++                previous.end = index;
++            }
 +            let kind = rest.split(' ').next().unwrap_or_default().to_owned();
 +            found.push(Section {
 +                kind,
 +                mid: String::new(),
 +                direction_line: None,
++                start: index,
++                end: lines.len(),
 +            });
 +        } else if let Some(section) = found.last_mut() {
 +            if let Some(mid) = line.strip_prefix("a=mid:") {
@@ -4421,6 +5057,53 @@ index 0000000..f0d8313
 +    lines.join(newline)
 +}
 +
++/// Rejects `mid` in a browser SDP answer (`m=<kind> 0`, `a=inactive`, dropped from `BUNDLE`)
++/// so libwebrtc stops the transceiver immediately instead of leaving it open as `inactive`.
++pub fn reject_line(sdp: &str, mid: &str) -> String {
++    let newline = if sdp.contains("\r\n") { "\r\n" } else { "\n" };
++    let mut lines: Vec<String> = sdp
++        .split('\n')
++        .map(|line| line.trim_end_matches('\r').to_owned())
++        .collect();
++    let mut rejected = false;
++    let mut drop_indices = Vec::new();
++    for section in sections(&lines) {
++        if section.mid != mid {
++            continue;
++        }
++        rejected = true;
++        let parts: Vec<&str> = lines[section.start].splitn(4, ' ').collect();
++        if parts.len() == 4 {
++            lines[section.start] = format!("{} 0 {} {}", parts[0], parts[2], parts[3]);
++        }
++        if let Some(direction_line) = section.direction_line {
++            lines[direction_line] = format!("a={INACTIVE}");
++        }
++        for index in (section.start + 1)..section.end {
++            let line = &lines[index];
++            if line.starts_with("a=ssrc:")
++                || line.starts_with("a=ssrc-group:")
++                || line.starts_with("a=msid:")
++            {
++                drop_indices.push(index);
++            }
++        }
++    }
++    if !rejected {
++        return sdp.to_owned();
++    }
++    for index in drop_indices.into_iter().rev() {
++        lines.remove(index);
++    }
++    for line in &mut lines {
++        if let Some(mids) = line.strip_prefix("a=group:BUNDLE ") {
++            let kept: Vec<&str> = mids.split_whitespace().filter(|m| *m != mid).collect();
++            *line = format!("a=group:BUNDLE {}", kept.join(" "));
++        }
++    }
++    lines.join(newline)
++}
++
 +fn mirrored(direction: &str) -> &'static str {
 +    match direction {
 +        "sendonly" => "recvonly",
@@ -4477,13 +5160,21 @@ index 0000000..f0d8313
 +
 +pub fn offer_modalities(video: bool, sharing: bool) -> Vec<String> {
 +    let mut modalities = accepted_modalities(video);
-+    if sharing {
-+        modalities.push(SCREEN_SHARER.to_owned());
-+    }
++    // Like the Teams web client: without a share of our own we view others'.
++    // Without `ScreenViewer` the mixer forwards no remote screen video.
++    modalities.push(
++        if sharing {
++            SCREEN_SHARER
++        } else {
++            SCREEN_VIEWER
++        }
++        .to_owned(),
++    );
 +    modalities
 +}
 +
 +const SCREEN_SHARER: &str = "ScreenSharer";
++const SCREEN_VIEWER: &str = "ScreenViewer";
 +
 +pub fn accepted_modalities(video: bool) -> Vec<String> {
 +    let mut modalities = vec!["Audio".to_owned()];
@@ -4500,6 +5191,25 @@ index 0000000..f0d8313
 +        let sdp = "v=0\r\nm=audio 9 RTP 0\r\na=mid:0\r\na=sendrecv\r\nm=video 9 RTP 96\r\na=mid:2\r\na=recvonly\r\n";
 +        assert_eq!(super::direction_of(sdp, "2").as_deref(), Some("recvonly"));
 +        assert_eq!(super::direction_of(sdp, "7"), None);
++    }
++
++    #[test]
++    fn reject_line_zeros_port_drops_ssrcs_and_removes_mid_from_bundle() {
++        let sdp = "v=0\r\na=group:BUNDLE 0 1 3\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\na=mid:0\r\na=sendrecv\r\nm=video 9 UDP/TLS/RTP/SAVPF 107\r\na=mid:1\r\na=sendrecv\r\nm=video 9 UDP/TLS/RTP/SAVPF 107 99\r\na=mid:3\r\na=sendonly\r\na=msid:screen t\r\na=ssrc-group:FID 1 2\r\na=ssrc:1 cname:x\r\n";
++        let rejected = super::reject_line(sdp, "3");
++        assert!(rejected.contains("a=group:BUNDLE 0 1\r\n"));
++        assert!(rejected.contains("m=video 0 UDP/TLS/RTP/SAVPF 107 99\r\n"));
++        assert_eq!(
++            super::direction_of(&rejected, "3").as_deref(),
++            Some("inactive")
++        );
++        assert!(!rejected.contains("a=ssrc:"));
++        assert!(!rejected.contains("a=ssrc-group:"));
++        assert!(!rejected.contains("a=msid:screen"));
++        assert_eq!(
++            super::direction_of(&rejected, "1").as_deref(),
++            Some("sendrecv")
++        );
 +    }
 +
 +    #[test]
@@ -4611,6 +5321,14 @@ index 0000000..f0d8313
 +        assert_eq!(HoldState::from_flags(false, false), HoldState::Active);
 +        assert_eq!(HoldState::from_flags(true, true), HoldState::Local);
 +        assert_eq!(HoldState::from_flags(false, true), HoldState::Remote);
++    }
++
++    #[test]
++    fn an_offer_without_a_share_of_our_own_views_screen_shares() {
++        assert_eq!(
++            super::offer_modalities(false, false),
++            vec!["Audio", "ScreenViewer"]
++        );
 +    }
 +
 +    #[test]
@@ -5075,10 +5793,10 @@ index 0000000..b0b00e3
 +}
 diff --git a/crates/calling/src/latest.rs b/crates/calling/src/latest.rs
 new file mode 100644
-index 0000000..1cdcf1a
+index 0000000..129645d
 --- /dev/null
 +++ b/crates/calling/src/latest.rs
-@@ -0,0 +1,90 @@
+@@ -0,0 +1,123 @@
 +use std::sync::{Condvar, Mutex};
 +
 +struct Slot<T> {
@@ -5087,7 +5805,8 @@ index 0000000..1cdcf1a
 +    dropped: u64,
 +}
 +
-+/// A one-place mailbox: a new value replaces an unread one, so a slow reader always gets the newest and nothing queues up.
++/// A one-place mailbox: `put` replaces an unread value so a slow reader gets the newest, while
++/// `skip_if_unread` lets a producer skip expensive work until the reader takes the waiting value.
 +pub struct Latest<T> {
 +    slot: Mutex<Slot<T>>,
 +    wake: Condvar,
@@ -5130,9 +5849,24 @@ index 0000000..1cdcf1a
 +        }
 +    }
 +
++    /// Returns `true` (and counts a drop) while an unread value is already waiting for the reader.
++    pub fn skip_if_unread(&self) -> bool {
++        let mut slot = self.slot.lock().expect("latest slot lock");
++        if !slot.closed && slot.newest.is_some() {
++            slot.dropped += 1;
++            true
++        } else {
++            false
++        }
++    }
++
 +    pub fn close(&self) {
 +        self.slot.lock().expect("latest slot lock").closed = true;
 +        self.wake.notify_all();
++    }
++
++    pub fn is_closed(&self) -> bool {
++        self.slot.lock().expect("latest slot lock").closed
 +    }
 +
 +    pub fn dropped(&self) -> u64 {
@@ -5155,6 +5889,23 @@ index 0000000..1cdcf1a
 +        }
 +        assert_eq!(latest.take(), Some(3));
 +        assert_eq!(latest.dropped(), 2);
++    }
++
++    #[test]
++    fn skip_if_unread_tracks_drops_until_reader_takes_the_value() {
++        let latest = Latest::default();
++        assert!(!latest.skip_if_unread());
++        assert_eq!(latest.dropped(), 0);
++        latest.put(1);
++        assert!(latest.skip_if_unread());
++        assert_eq!(latest.dropped(), 1);
++        assert_eq!(latest.take(), Some(1));
++        assert!(!latest.skip_if_unread());
++        assert_eq!(latest.dropped(), 1);
++        latest.put(2);
++        latest.close();
++        assert!(!latest.skip_if_unread());
++        assert_eq!(latest.dropped(), 1);
 +    }
 +
 +    #[test]
@@ -5249,10 +6000,10 @@ index 0000000..44964b7
 +}
 diff --git a/crates/calling/src/lib.rs b/crates/calling/src/lib.rs
 new file mode 100644
-index 0000000..f73f7a3
+index 0000000..e7b98e3
 --- /dev/null
 +++ b/crates/calling/src/lib.rs
-@@ -0,0 +1,112 @@
+@@ -0,0 +1,114 @@
 +//! Chat-only stub of the `calling` crate (openSUSE packaging).
 +//!
 +//! The real calling implementation (libwebrtc peer connections, camera and
@@ -5273,6 +6024,7 @@ index 0000000..f73f7a3
 +pub mod call;
 +pub mod callee_gate;
 +pub mod camera;
++pub mod camera_default;
 +pub mod candidates;
 +pub mod captions;
 +pub mod capture;
@@ -5308,6 +6060,7 @@ index 0000000..f73f7a3
 +pub mod renegotiation;
 +pub mod ring;
 +pub mod roster;
++pub mod running_camera;
 +pub mod screen;
 +pub mod sdp;
 +pub mod send_control;
@@ -5332,7 +6085,7 @@ index 0000000..f73f7a3
 +pub use audio_io::AudioMode;
 +pub use background::{BackgroundCache, BackgroundChoice, BackgroundPicture, DefaultBackground};
 +pub use breakout::BreakoutMove;
-+pub use call::{AcceptMode, CallOptions, CallReport, CallSpec, run_test_call};
++pub use call::{AcceptMode, CallOptions, CallReport, CallSpec, Click, PreparedCall, run_test_call};
 +pub use camera::{CameraCaptureStats, CameraDevice, camera_entries};
 +pub use captions::{CaptionEntry, CaptionState, SPOKEN_LANGUAGES};
 +pub use control::{CallCommand, CallControl, CallHandle, CallUpdate, MicStatus, Progress, call_channel};
@@ -5367,10 +6120,15 @@ index 0000000..f73f7a3
 +pub use whiteboard::ContentShare;
 diff --git a/crates/calling/src/mask.rs b/crates/calling/src/mask.rs
 new file mode 100644
-index 0000000..2912e1a
+index 0000000..f4bd09e
 --- /dev/null
 +++ b/crates/calling/src/mask.rs
-@@ -0,0 +1,118 @@
+@@ -0,0 +1,361 @@
++const FOREGROUND_THRESHOLD: f32 = 0.5;
++const SUPPORT_THRESHOLD: f32 = 0.05;
++const SECOND_REGION_SHARE: f32 = 0.15;
++const SECOND_REGION_FRAME_SHARE: f32 = 0.01;
++
 +/// Person probability (0..1) on a grid of its own size, independent of the frame size.
 +/// `matte` marks a matting model's output: already a soft alpha with real edges, not a coarse probability.
 +#[derive(Clone, Debug, Default, PartialEq)]
@@ -5379,6 +6137,8 @@ index 0000000..2912e1a
 +    pub height: usize,
 +    pub values: Vec<f32>,
 +    pub matte: bool,
++    /// The outline already sits on the person, trimming it would cut into them.
++    pub tight: bool,
 +}
 +
 +impl Mask {
@@ -5389,6 +6149,7 @@ index 0000000..2912e1a
 +            height,
 +            values,
 +            matte: false,
++            tight: false,
 +        }
 +    }
 +
@@ -5399,6 +6160,13 @@ index 0000000..2912e1a
 +    pub fn into_matte(self) -> Mask {
 +        Mask {
 +            matte: true,
++            ..self
++        }
++    }
++
++    pub fn into_tight(self) -> Mask {
++        Mask {
++            tight: true,
 +            ..self
 +        }
 +    }
@@ -5442,6 +6210,147 @@ index 0000000..2912e1a
 +            }
 +        }
 +        output
++    }
++
++    /// Keep the largest connected person region (plus any large secondary person
++    /// and touching soft fringe), fill enclosed holes, and drop detached small islands.
++    pub fn clean_shape(&mut self) {
++        if self.is_empty() || self.width == 0 || self.height == 0 {
++            return;
++        }
++        let width = self.width;
++        let height = self.height;
++        let total_cells = width * height;
++        let mut labels = vec![0u32; total_cells];
++        let mut component_sizes: Vec<usize> = Vec::new();
++        let mut stack: Vec<usize> = Vec::new();
++        let mut largest_size = 0usize;
++
++        for start in 0..total_cells {
++            if labels[start] != 0 || self.values[start] < FOREGROUND_THRESHOLD {
++                continue;
++            }
++            let label = (component_sizes.len() + 1) as u32;
++            labels[start] = label;
++            stack.push(start);
++            let mut component_size = 0usize;
++            while let Some(current) = stack.pop() {
++                component_size += 1;
++                let current_row = current / width;
++                let current_column = current % width;
++                let row_start = current_row.saturating_sub(1);
++                let row_end = (current_row + 1).min(height - 1);
++                let column_start = current_column.saturating_sub(1);
++                let column_end = (current_column + 1).min(width - 1);
++                for neighbor_row in row_start..=row_end {
++                    for neighbor_column in column_start..=column_end {
++                        let neighbor = neighbor_row * width + neighbor_column;
++                        if labels[neighbor] == 0 && self.values[neighbor] >= FOREGROUND_THRESHOLD {
++                            labels[neighbor] = label;
++                            stack.push(neighbor);
++                        }
++                    }
++                }
++            }
++            largest_size = largest_size.max(component_size);
++            component_sizes.push(component_size);
++        }
++
++        if largest_size == 0 {
++            return;
++        }
++
++        let minimum_secondary_size = (largest_size as f32 * SECOND_REGION_SHARE)
++            .max(total_cells as f32 * SECOND_REGION_FRAME_SHARE);
++        let mut keep_component = vec![false; component_sizes.len() + 1];
++        for (component_index, &component_size) in component_sizes.iter().enumerate() {
++            if component_size == largest_size || component_size as f32 >= minimum_secondary_size {
++                keep_component[component_index + 1] = true;
++            }
++        }
++
++        let mut kept = vec![false; total_cells];
++        for index in 0..total_cells {
++            let label = labels[index] as usize;
++            if label != 0 && keep_component[label] {
++                kept[index] = true;
++                stack.push(index);
++            }
++        }
++        while let Some(current) = stack.pop() {
++            let current_row = current / width;
++            let current_column = current % width;
++            let row_start = current_row.saturating_sub(1);
++            let row_end = (current_row + 1).min(height - 1);
++            let column_start = current_column.saturating_sub(1);
++            let column_end = (current_column + 1).min(width - 1);
++            for neighbor_row in row_start..=row_end {
++                for neighbor_column in column_start..=column_end {
++                    let neighbor = neighbor_row * width + neighbor_column;
++                    if !kept[neighbor] && self.values[neighbor] > SUPPORT_THRESHOLD {
++                        kept[neighbor] = true;
++                        stack.push(neighbor);
++                    }
++                }
++            }
++        }
++
++        let mut exterior = vec![false; total_cells];
++        let is_solid = |index: usize| kept[index] && self.values[index] >= FOREGROUND_THRESHOLD;
++        for row in 0..height {
++            for column in 0..width {
++                let on_border = row == 0 || row == height - 1 || column == 0 || column == width - 1;
++                if !on_border {
++                    continue;
++                }
++                let index = row * width + column;
++                if !is_solid(index) && !exterior[index] {
++                    exterior[index] = true;
++                    stack.push(index);
++                }
++            }
++        }
++        while let Some(current) = stack.pop() {
++            let current_row = current / width;
++            let current_column = current % width;
++            if current_row > 0 {
++                let neighbor = current - width;
++                if !exterior[neighbor] && !is_solid(neighbor) {
++                    exterior[neighbor] = true;
++                    stack.push(neighbor);
++                }
++            }
++            if current_row + 1 < height {
++                let neighbor = current + width;
++                if !exterior[neighbor] && !is_solid(neighbor) {
++                    exterior[neighbor] = true;
++                    stack.push(neighbor);
++                }
++            }
++            if current_column > 0 {
++                let neighbor = current - 1;
++                if !exterior[neighbor] && !is_solid(neighbor) {
++                    exterior[neighbor] = true;
++                    stack.push(neighbor);
++                }
++            }
++            if current_column + 1 < width {
++                let neighbor = current + 1;
++                if !exterior[neighbor] && !is_solid(neighbor) {
++                    exterior[neighbor] = true;
++                    stack.push(neighbor);
++                }
++            }
++        }
++
++        for index in 0..total_cells {
++            let solid = kept[index] && self.values[index] >= FOREGROUND_THRESHOLD;
++            if !exterior[index] && !solid {
++                self.values[index] = 1.;
++            } else if !kept[index] {
++                self.values[index] = 0.;
++            }
++        }
 +    }
 +}
 +
@@ -5488,13 +6397,100 @@ index 0000000..2912e1a
 +            vec![0.375, 0.625, 0.875, 1.125, 0.875, 1.125, 1.375, 1.625]
 +        );
 +    }
++
++    #[test]
++    fn clean_shape_drops_small_islands_and_keeps_soft_fringe_touching_person() {
++        let width = 32;
++        let height = 20;
++        let mut values = vec![0f32; width * height];
++        for row in 4..16 {
++            for column in 4..16 {
++                values[row * width + column] = 1.;
++            }
++        }
++        // Soft fringe touching the right edge of the main person block.
++        for row in 6..14 {
++            values[row * width + 16] = 0.25;
++        }
++        // Detached small noise island.
++        for row in 2..4 {
++            for column in 26..28 {
++                values[row * width + column] = 0.9;
++            }
++        }
++        let mut mask = Mask::new(width, height, values);
++        mask.clean_shape();
++        assert_eq!(mask.values[10 * width + 10], 1.);
++        assert_eq!(mask.values[10 * width + 16], 0.25);
++        assert_eq!(mask.values[2 * width + 26], 0.);
++        assert_eq!(mask.values[3 * width + 27], 0.);
++    }
++
++    #[test]
++    fn clean_shape_fills_enclosed_holes_without_touching_exterior_edges() {
++        let width = 16;
++        let height = 16;
++        let mut values = vec![0f32; width * height];
++        for row in 2..14 {
++            for column in 2..14 {
++                values[row * width + column] = 1.;
++            }
++        }
++        // Enclosed 2x2 hole inside the person.
++        for row in 7..9 {
++            for column in 7..9 {
++                values[row * width + column] = 0.;
++            }
++        }
++        // Exterior soft border touching the person block.
++        for column in 4..12 {
++            values[width + column] = 0.3;
++        }
++        let mut mask = Mask::new(width, height, values);
++        mask.clean_shape();
++        assert_eq!(mask.values[7 * width + 7], 1.);
++        assert_eq!(mask.values[8 * width + 8], 1.);
++        assert_eq!(mask.values[width + 6], 0.3);
++        assert_eq!(mask.values[0], 0.);
++    }
++
++    #[test]
++    fn clean_shape_keeps_a_large_second_person_in_frame() {
++        let width = 32;
++        let height = 20;
++        let mut values = vec![0f32; width * height];
++        // First person (10x14 = 140 cells).
++        for row in 3..17 {
++            for column in 2..12 {
++                values[row * width + column] = 1.;
++            }
++        }
++        // Second person (8x14 = 112 cells, well above 15% of largest and 1% of frame).
++        for row in 3..17 {
++            for column in 18..26 {
++                values[row * width + column] = 1.;
++            }
++        }
++        // Tiny detached island (2x2 = 4 cells).
++        for row in 0..2 {
++            for column in 29..31 {
++                values[row * width + column] = 0.95;
++            }
++        }
++        let mut mask = Mask::new(width, height, values);
++        mask.clean_shape();
++        assert_eq!(mask.values[10 * width + 6], 1.);
++        assert_eq!(mask.values[10 * width + 22], 1.);
++        assert_eq!(mask.values[29], 0.);
++        assert_eq!(mask.values[width + 30], 0.);
++    }
 +}
 diff --git a/crates/calling/src/meeting.rs b/crates/calling/src/meeting.rs
 new file mode 100644
-index 0000000..5479843
+index 0000000..03b30a1
 --- /dev/null
 +++ b/crates/calling/src/meeting.rs
-@@ -0,0 +1,234 @@
+@@ -0,0 +1,302 @@
 +use serde_json::Value;
 +use session::{Request, Session};
 +
@@ -5507,8 +6503,23 @@ index 0000000..5479843
 +const ACTIVE_STATUS: &str = "Active";
 +const MILLISECOND_EPOCH_FLOOR: i64 = 1_000_000_000_000;
 +
++#[derive(Debug, Clone, Default, PartialEq, Eq)]
++pub struct LiveAttendance {
++    pub count: usize,
++    pub people: Vec<LiveAttendee>,
++}
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct LiveAttendee {
++    pub user_id: Option<String>,
++    pub name: String,
++}
++
 +#[derive(Debug, Clone, PartialEq, Eq)]
 +pub struct LiveMeeting {
++    pub subject: Option<String>,
++    pub started_at: Option<i64>,
++    pub attendance: LiveAttendance,
 +    pub thread_id: String,
 +    pub message_id: Option<String>,
 +    pub conversation_url: Option<String>,
@@ -5547,7 +6558,7 @@ index 0000000..5479843
 +    }
 +}
 +
-+fn expiration_seconds(value: &Value) -> Option<i64> {
++fn epoch_seconds(value: &Value) -> Option<i64> {
 +    let raw = value.as_i64().or_else(|| value.as_str()?.parse().ok())?;
 +    Some(if raw >= MILLISECOND_EPOCH_FLOOR {
 +        raw / 1000
@@ -5584,7 +6595,7 @@ index 0000000..5479843
 +            if state["status"].as_str() != Some(ACTIVE_STATUS) {
 +                return None;
 +            }
-+            let expiration = expiration_seconds(&state["expiration"]);
++            let expiration = epoch_seconds(&state["expiration"]);
 +            if expiration.is_some_and(|expires| expires <= now_unix) {
 +                return None;
 +            }
@@ -5597,6 +6608,18 @@ index 0000000..5479843
 +            let info = &state["meetingInfo"];
 +            let fallback = meeting.as_ref();
 +            Some(LiveMeeting {
++                subject: property_text(info, "subject")
++                    .or_else(|| property_text(&state, "subject")),
++                started_at: epoch_seconds(&state["startTime"])
++                    .or_else(|| {
++                        state["startTime"]
++                            .as_str()?
++                            .parse::<chrono::DateTime<chrono::Utc>>()
++                            .ok()
++                            .map(|time| time.timestamp())
++                    })
++                    .filter(|start| *start > 0 && *start <= now_unix),
++                attendance: live_attendance(&state),
 +                thread_id: thread_id.to_owned(),
 +                message_id,
 +                conversation_url: property_text(&state, "conversationUrl"),
@@ -5612,8 +6635,30 @@ index 0000000..5479843
 +        .next()
 +}
 +
++fn live_attendance(state: &Value) -> LiveAttendance {
++    let participants = state["participants"].as_array();
++    let people = participants
++        .into_iter()
++        .flatten()
++        .filter_map(|person| {
++            let name = property_text(person, "displayName")?;
++            let user_id = property_text(person, "mri")
++                .and_then(|mri| mri.strip_prefix("8:orgid:").map(str::to_owned));
++            Some(LiveAttendee { name, user_id })
++        })
++        .take(2)
++        .collect();
++    let count = state["participantCount"]
++        .as_u64()
++        .and_then(|n| usize::try_from(n).ok())
++        .unwrap_or_else(|| participants.map_or(0, Vec::len));
++    LiveAttendance { people, count }
++}
++
 +pub async fn fetch_live_meeting(session: &Session, thread_id: &str) -> Result<Option<LiveMeeting>> {
-+    let url = chatsvc::conversations::thread_url(CHATSVC_REGION, thread_id);
++    let url = chatsvc::endpoints::resolve(session).await.rewrite_url(
++        &chatsvc::conversations::thread_url(CHATSVC_REGION, thread_id),
++    );
 +    let response = session.send(Request::get(url), &ic3_scope()).await?;
 +    let now = std::time::SystemTime::now()
 +        .duration_since(std::time::UNIX_EPOCH)
@@ -5644,6 +6689,25 @@ index 0000000..5479843
 +            "meetingData": {"meetingCode": "123", "passcode": "pw"},
 +        })
 +        .to_string()
++    }
++
++    #[test]
++    fn the_live_preview_uses_only_supplied_attendees_and_keeps_the_total() {
++        let properties = json!({"awareness_conversationLiveState:42": {
++            "status": "Active", "startTime": (NOW - 7320) * 1000,
++            "meetingInfo": {"subject":"Design review"},
++            "participantCount": 6,
++            "participants": [{"displayName":"Alex","mri":"8:orgid:alex"}, {"displayName":"Sam"}]
++        }});
++        let meeting = live_meeting("channel", &properties, NOW).unwrap();
++        assert_eq!(meeting.subject.as_deref(), Some("Design review"));
++        assert_eq!(meeting.started_at, Some(NOW - 7320));
++        assert_eq!(meeting.attendance.count, 6);
++        assert_eq!(
++            meeting.attendance.people[0].user_id.as_deref(),
++            Some("alex")
++        );
++        assert_eq!(meeting.attendance.people[1].name, "Sam");
 +    }
 +
 +    #[test]
@@ -5731,10 +6795,10 @@ index 0000000..5479843
 +}
 diff --git a/crates/calling/src/meeting_options.rs b/crates/calling/src/meeting_options.rs
 new file mode 100644
-index 0000000..9dc37a9
+index 0000000..58b0a3d
 --- /dev/null
 +++ b/crates/calling/src/meeting_options.rs
-@@ -0,0 +1,355 @@
+@@ -0,0 +1,361 @@
 +use serde_json::{Value, json};
 +use session::{Method, Request, SPACES, Scope, Session};
 +
@@ -5940,7 +7004,10 @@ index 0000000..9dc37a9
 +}
 +
 +pub async fn fetch(session: &Session, target: &MeetingTarget) -> Result<MeetingOptions> {
-+    let request = with_headers(Request::get(read_url(target)), "meeting-options-dialog");
++    let url = chatsvc::endpoints::resolve(session)
++        .await
++        .rewrite_url(&read_url(target));
++    let request = with_headers(Request::get(url), "meeting-options-dialog");
 +    let response = session.send(request, &scope()).await?;
 +    MeetingOptions::from_response(&response.body).ok_or_else(|| {
 +        Error::Signaling("meeting options answer without the expected options".into())
@@ -5957,8 +7024,11 @@ index 0000000..9dc37a9
 +}
 +
 +pub async fn write(session: &Session, target: &MeetingTarget, change: &OptionWrite) -> Result<()> {
++    let url = chatsvc::endpoints::resolve(session)
++        .await
++        .rewrite_url(&write_url(target));
 +    let mut request = with_headers(
-+        Request::with_body(Method::Post, write_url(target), change.body()),
++        Request::with_body(Method::Post, url, change.body()),
 +        "meeting-options-dialog",
 +    );
 +    request
@@ -7488,10 +8558,10 @@ index 0000000..2b9dcd3
 +}
 diff --git a/crates/calling/src/pcm.rs b/crates/calling/src/pcm.rs
 new file mode 100644
-index 0000000..0a0e7f2
+index 0000000..193ab6c
 --- /dev/null
 +++ b/crates/calling/src/pcm.rs
-@@ -0,0 +1,323 @@
+@@ -0,0 +1,345 @@
 +use std::collections::VecDeque;
 +use std::sync::{Arc, Mutex};
 +
@@ -7512,6 +8582,16 @@ index 0000000..0a0e7f2
 +            .unwrap_or_else(|poisoned| poisoned.into_inner());
 +        queued.extend(samples.iter().copied());
 +        let excess = queued.len().saturating_sub(MAX_QUEUED_SAMPLES);
++        queued.drain(..excess);
++    }
++
++    /// Drops all but the newest 10 ms. What piled up before anyone read would stay as a delay.
++    pub fn drop_backlog(&self) {
++        let mut queued = self
++            .samples
++            .lock()
++            .unwrap_or_else(|poisoned| poisoned.into_inner());
++        let excess = queued.len().saturating_sub(FRAME_SAMPLES);
 +        queued.drain(..excess);
 +    }
 +
@@ -7663,6 +8743,18 @@ index 0000000..0a0e7f2
 +#[cfg(test)]
 +mod tests {
 +    use super::*;
++
++    #[test]
++    fn dropping_the_backlog_keeps_the_newest_frame() {
++        let queue = SampleQueue::default();
++        queue.drop_backlog();
++        assert_eq!(queue.next_frame(), None);
++        queue.push(&vec![1; FRAME_SAMPLES * 3]);
++        queue.push(&vec![2; FRAME_SAMPLES]);
++        queue.drop_backlog();
++        assert_eq!(queue.next_frame(), Some(vec![2; FRAME_SAMPLES]));
++        assert_eq!(queue.next_frame(), None);
++    }
 +
 +    #[test]
 +    fn partial_frames_stay_queued_until_a_full_frame_is_ready() {
@@ -8840,10 +9932,10 @@ index 0000000..ecc6621
 +}
 diff --git a/crates/calling/src/renegotiation.rs b/crates/calling/src/renegotiation.rs
 new file mode 100644
-index 0000000..d4e64cf
+index 0000000..ac82c3a
 --- /dev/null
 +++ b/crates/calling/src/renegotiation.rs
-@@ -0,0 +1,365 @@
+@@ -0,0 +1,388 @@
 +#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 +pub enum MediaPath {
 +    Pending,
@@ -8870,6 +9962,7 @@ index 0000000..d4e64cf
 +    own_offer_pending: bool,
 +    same_peer_offer_pending: bool,
 +    path_before_server_escalation: Option<MediaPath>,
++    path_before_own_answer: Option<MediaPath>,
 +}
 +
 +impl Default for MediaNegotiator {
@@ -8879,6 +9972,7 @@ index 0000000..d4e64cf
 +            own_offer_pending: false,
 +            same_peer_offer_pending: false,
 +            path_before_server_escalation: None,
++            path_before_own_answer: None,
 +        }
 +    }
 +}
@@ -8939,6 +10033,7 @@ index 0000000..d4e64cf
 +            return MediaAction::Ignore;
 +        }
 +        self.own_offer_pending = false;
++        self.path_before_own_answer = Some(self.path);
 +        self.path = MediaPath::Mixer;
 +        MediaAction::ApplyOnNewPeer
 +    }
@@ -8966,12 +10061,16 @@ index 0000000..d4e64cf
 +        }
 +    }
 +
-+    pub fn server_escalation_done(&mut self) {
++    pub fn escalation_done(&mut self) {
 +        self.path_before_server_escalation = None;
++        self.path_before_own_answer = None;
 +    }
 +
 +    pub fn escalation_failed(&mut self) {
 +        self.own_offer_pending = false;
++        if let Some(path) = self.path_before_own_answer.take() {
++            self.path = path;
++        }
 +    }
 +
 +    pub fn escalate_after_mixer_answer(&mut self) -> bool {
@@ -9001,6 +10100,10 @@ index 0000000..d4e64cf
 +        if std::mem::take(&mut self.same_peer_offer_pending) {
 +            return RejectedOffer::SamePeer;
 +        }
++        self.reject_new_peer()
++    }
++
++    pub(crate) fn reject_new_peer(&mut self) -> RejectedOffer {
 +        if std::mem::take(&mut self.own_offer_pending) {
 +            return RejectedOffer::NewPeer;
 +        }
@@ -9194,6 +10297,18 @@ index 0000000..d4e64cf
 +    }
 +
 +    #[test]
++    fn an_answered_mixer_offer_that_never_connects_restores_the_direct_path() {
++        let mut negotiator = MediaNegotiator::default();
++        negotiator.on_acceptance(false, true);
++        assert_eq!(negotiator.on_acceptance(true, true), MediaAction::Escalate);
++        assert_eq!(negotiator.on_media_answer(), MediaAction::ApplyOnNewPeer);
++        assert_eq!(negotiator.path(), MediaPath::Mixer);
++        negotiator.escalation_failed();
++        assert_eq!(negotiator.path(), MediaPath::Direct);
++        assert!(negotiator.begin_same_peer_offer());
++    }
++
++    #[test]
 +    fn two_offers_at_once_are_glare() {
 +        let mut negotiator = MediaNegotiator::default();
 +        negotiator.on_acceptance(false, false);
@@ -9361,10 +10476,10 @@ index 0000000..0e0b155
 +}
 diff --git a/crates/calling/src/roster.rs b/crates/calling/src/roster.rs
 new file mode 100644
-index 0000000..e04ab5d
+index 0000000..10fb6d5
 --- /dev/null
 +++ b/crates/calling/src/roster.rs
-@@ -0,0 +1,1432 @@
+@@ -0,0 +1,2244 @@
 +use std::collections::BTreeMap;
 +
 +use serde_json::Value;
@@ -9388,6 +10503,58 @@ index 0000000..e04ab5d
 +const CAMERA_BLOCKED: &str = "attendeeVideoRestricted";
 +const CAMERA_RELEASED: &str = "attendeeVideoUnrestricted";
 +const BOT_PREFIX: &str = "28:";
++
++fn active_participants(snapshot: &Value) -> Vec<&Value> {
++    snapshot["participants"]
++        .as_object()
++        .map(|participants| {
++            participants
++                .values()
++                .filter(|participant| participant["state"].as_str() == Some(ACTIVE))
++                .collect()
++        })
++        .unwrap_or_default()
++}
++
++/// Active people an answer lists, and how many the meeting has by its own count.
++pub(crate) fn snapshot_counts(snapshot: &Value) -> (usize, Option<u64>) {
++    let listed = active_participants(snapshot).len();
++    let total = snapshot["participantCounts"]["totalParticipants"].as_u64();
++    (listed, total)
++}
++
++/// The answer leaves people out: it lists at most the joiner while the meeting counts more
++/// (seen in channel meetings, docs/decisions/0062), or it was given to someone waiting in the lobby, who sees
++/// nobody in the call. What `totalParticipants` counts is not documented: it may include
++/// people a roster never lists (phone, overflow, streaming). So a total above the listed
++/// count does not make an answer partial when it lists other people. With only the joiner
++/// listed it does, even if the others are such people: then the answer sets no floor for
++/// people it leaves out, and someone who left before it can come back from a queued older
++/// update until their departure arrives or a complete answer comes in.
++/// A `MultiPartyEndpoint` push covers the entire list (docs/decisions/0047) and carries no
++/// membership state to count, so it is never partial.
++pub(crate) fn snapshot_is_partial(snapshot: &Value) -> bool {
++    if snapshot["type"] == "MultiPartyEndpoint" {
++        return false;
++    }
++    let active = active_participants(snapshot);
++    let listed = active.len();
++    let total = snapshot["participantCounts"]["totalParticipants"].as_u64();
++    let lists_only_the_joiner = listed <= 1 && total.is_some_and(|total| (listed as u64) < total);
++    let any_endpoint = |kind: &str| {
++        active.iter().any(|participant| {
++            participant["endpoints"]
++                .as_object()
++                .is_some_and(|endpoints| {
++                    endpoints
++                        .values()
++                        .any(|endpoint| endpoint.get(kind).is_some())
++                })
++        })
++    };
++    let from_lobby = any_endpoint("lobby") && !any_endpoint("call");
++    lists_only_the_joiner || from_lobby
++}
 +
 +#[derive(Debug, Clone, PartialEq, Eq)]
 +pub struct PublishedState {
@@ -9446,6 +10613,7 @@ index 0000000..e04ab5d
 +    pub mri: String,
 +    pub display_name: String,
 +    pub muted: bool,
++    pub on_hold: bool,
 +    pub server_muted: bool,
 +    pub in_lobby: bool,
 +    pub audio_sources: Vec<u32>,
@@ -9467,6 +10635,7 @@ index 0000000..e04ab5d
 +    pub mri: String,
 +    pub display_name: String,
 +    pub muted: bool,
++    pub on_hold: bool,
 +    pub in_lobby: bool,
 +    pub has_video: bool,
 +    pub sharing: bool,
@@ -9481,11 +10650,28 @@ index 0000000..e04ab5d
 +pub struct Roster {
 +    members: Vec<Member>,
 +    snapshot_sequence: Option<u64>,
++    own_mri: Option<String>,
++    waiting_sequence: Option<u64>,
++    /// Below this, a delta does not bring back someone a snapshot left out.
++    absence_floor: Option<u64>,
++    /// The part of `absence_floor` that comes from snapshots taken while you
++    /// were in the meeting.
++    meeting_floor: Option<u64>,
 +    departed_versions: BTreeMap<String, u64>,
++    /// Present people a partial answer listed: updates at or below its sequence number are
++    /// older than the answer's state for them.
++    listed_floors: BTreeMap<String, u64>,
 +    pub lobby_count: u32,
 +}
 +
 +impl Roster {
++    pub fn for_self(own_mri: impl Into<String>) -> Self {
++        Self {
++            own_mri: Some(own_mri.into()),
++            ..Self::default()
++        }
++    }
++
 +    pub fn members(&self) -> &[Member] {
 +        &self.members
 +    }
@@ -9497,6 +10683,7 @@ index 0000000..e04ab5d
 +                mri: member.mri.clone(),
 +                display_name: member.display_name.clone(),
 +                muted: member.muted,
++                on_hold: member.on_hold,
 +                in_lobby: member.in_lobby,
 +                has_video: member.video_source.is_some(),
 +                sharing: member.screen_source.is_some(),
@@ -9525,7 +10712,11 @@ index 0000000..e04ab5d
 +        let Some(participants) = body["participants"].as_object() else {
 +            return self.lobby_count != old_lobby_count;
 +        };
-+        for (mri, participant) in participants {
++        // Your own entry goes first: admitting you clears the floor before the
++        // people already in the meeting are read.
++        let mut ordered: Vec<(&String, &Value)> = participants.iter().collect();
++        ordered.sort_by_key(|(mri, _)| self.own_mri.as_deref() != Some(mri.as_str()));
++        for (mri, participant) in ordered {
 +            let state = participant["state"].as_str().or_else(|| {
 +                let endpoints = participant["endpoints"].as_object()?;
 +                // Full endpoint rosters need not carry the Delta membership
@@ -9566,10 +10757,23 @@ index 0000000..e04ab5d
 +            let known = self.members.iter().position(|member| &member.mri == mri);
 +            // An omitted participant was absent at the full snapshot, even if a
 +            // queued delta naming them only arrives after the conversation answer.
-+            if known.is_none() && self.snapshot_sequence.is_some_and(|seq| version <= seq) {
++            if known.is_none() && self.absence_floor.is_some_and(|seq| version <= seq) {
++                continue;
++            }
++            if known.is_none()
++                && waits_in_lobby(participant)
++                && self.waiting_sequence.is_some_and(|seq| version <= seq)
++            {
 +                continue;
 +            }
 +            if known.is_some_and(|index| self.members[index].version > version) {
++                continue;
++            }
++            if self
++                .listed_floors
++                .get(mri)
++                .is_some_and(|floor| version <= *floor)
++            {
 +                continue;
 +            }
 +            if state != Some(ACTIVE) {
@@ -9582,12 +10786,21 @@ index 0000000..e04ab5d
 +                continue;
 +            }
 +            self.departed_versions.remove(mri);
++            self.listed_floors.remove(mri);
 +            let member = member_from(
 +                mri,
 +                participant,
 +                version,
 +                known.map(|index| &self.members[index]),
 +            );
++            // Snapshots from before admission did not see the meeting; people
++            // already in it now arrive with older versions.
++            if self.own_mri.as_deref() == Some(mri.as_str())
++                && known.is_some_and(|index| self.members[index].in_lobby)
++                && !member.in_lobby
++            {
++                self.absence_floor = self.meeting_floor;
++            }
 +            match known {
 +                Some(index) => self.members[index] = member,
 +                None => self.members.push(member),
@@ -9599,7 +10812,7 @@ index 0000000..e04ab5d
 +    pub(crate) fn stale_snapshot(&self, snapshot: &Value) -> bool {
 +        snapshot["sequenceNumber"]
 +            .as_u64()
-+            .zip(self.snapshot_sequence)
++            .zip(self.snapshot_sequence.max(self.waiting_sequence))
 +            .is_some_and(|(seq, floor)| seq < floor)
 +    }
 +
@@ -9609,25 +10822,170 @@ index 0000000..e04ab5d
 +            .is_some_and(|seq| self.snapshot_sequence.is_none_or(|floor| seq > floor))
 +    }
 +
++    /// While you wait in the lobby, Teams lists only the lobby, not the people in
++    /// the meeting. They arrive after admission with versions older than that
++    /// roster, so it must neither set the floor nor drop them.
++    fn waiting_in(&self, snapshot: &Value) -> bool {
++        let Some(own_mri) = &self.own_mri else {
++            return false;
++        };
++        waits_in_lobby(&snapshot["participants"][own_mri])
++    }
++
++    /// A roster that shows you in the lobby with an entry no newer than your
++    /// admission is out of date: it cannot stand in for the meeting roster
++    /// recovery asked for. A newer entry means you were sent back.
++    pub(crate) fn outdated_lobby_view(&self, snapshot: &Value) -> bool {
++        let Some(own_mri) = self.own_mri.as_deref() else {
++            return false;
++        };
++        // Read as `apply_update` reads it: without a version, the roster's sequence.
++        let listed_version = snapshot["participants"][own_mri]["version"]
++            .as_u64()
++            .or_else(|| snapshot["sequenceNumber"].as_u64())
++            .unwrap_or_default();
++        self.waiting_in(snapshot)
++            && self.members.iter().any(|member| {
++                member.mri == own_mri && !member.in_lobby && member.version >= listed_version
++            })
++    }
++
++    fn in_meeting(&self, snapshot: &Value) -> bool {
++        let Some(own_mri) = &self.own_mri else {
++            return true;
++        };
++        snapshot["participants"][own_mri]["endpoints"]
++            .as_object()
++            .is_some_and(|endpoints| endpoints.values().any(|ep| ep.get("call").is_some()))
++    }
++
 +    /// A conversation answer lists everyone present; deltas only ever name who changed.
++    /// Some answers list only part of the meeting (seen in channel meetings): then it is no
++    /// proof that someone it leaves out is gone, and their updates still count.
 +    pub fn apply_snapshot(&mut self, snapshot: &Value) -> bool {
 +        if self.stale_snapshot(snapshot) {
 +            return false;
 +        }
 +        let before = self.members.clone();
 +        let old_lobby_count = self.lobby_count;
++        let waiting = self.waiting_in(snapshot);
++        let in_meeting = self.in_meeting(snapshot);
++        let partial = snapshot_is_partial(snapshot);
++        let refloored = if waiting {
++            Vec::new()
++        } else {
++            self.lift_listed_floors(snapshot)
++        };
 +        self.apply_update(snapshot);
++        if partial && !waiting {
++            self.floor_listed(snapshot);
++            return self.members != before || self.lobby_count != old_lobby_count;
++        }
++        if let Some(sequence) = snapshot["sequenceNumber"].as_u64() {
++            for mri in refloored {
++                if self.members.iter().any(|member| member.mri == mri) {
++                    self.listed_floors.insert(mri, sequence);
++                }
++            }
++        }
 +        if let (Some(sequence), Some(listed)) = (
 +            snapshot["sequenceNumber"].as_u64(),
 +            snapshot["participants"].as_object(),
 +        ) {
-+            self.members
-+                .retain(|member| listed.contains_key(&member.mri) || member.version > sequence);
-+            let floor = self.snapshot_sequence.unwrap_or_default().max(sequence);
-+            self.snapshot_sequence = Some(floor);
-+            self.departed_versions.retain(|_, version| *version > floor);
++            let departed = &mut self.departed_versions;
++            let listed_floors = &self.listed_floors;
++            self.members.retain(|member| {
++                let keep = listed.contains_key(&member.mri)
++                    || member.version > sequence
++                    || listed_floors
++                        .get(&member.mri)
++                        .is_some_and(|floor| sequence <= *floor)
++                    || (waiting && !member.in_lobby);
++                // A lobby roster sets no floor, so keep the order of a guest it
++                // drops: an older update of theirs must not bring them back.
++                if !keep && waiting && member.version > 0 {
++                    let left = departed.entry(member.mri.clone()).or_default();
++                    *left = (*left).max(member.version);
++                }
++                keep
++            });
++            self.listed_floors
++                .retain(|id, _| self.members.iter().any(|member| member.mri == *id));
++            if waiting {
++                self.waiting_sequence =
++                    Some(self.waiting_sequence.unwrap_or_default().max(sequence));
++                return self.members != before || self.lobby_count != old_lobby_count;
++            }
++            self.snapshot_sequence = Some(self.snapshot_sequence.unwrap_or_default().max(sequence));
++            self.absence_floor = Some(self.absence_floor.unwrap_or_default().max(sequence));
++            // Departures below the meeting floor stay covered after admission
++            // lowers the absence floor to it.
++            if in_meeting {
++                let meeting_floor = self.meeting_floor.unwrap_or_default().max(sequence);
++                self.meeting_floor = Some(meeting_floor);
++                self.departed_versions
++                    .retain(|_, version| *version > meeting_floor);
++            }
 +        }
 +        self.members != before || self.lobby_count != old_lobby_count
++    }
++
++    /// A partial answer is still current for everyone it lists: an update for them from
++    /// before its sequence number cannot replace the answer's state. Someone it lists who is
++    /// not present (left, or listed without being active) stays out until an update newer
++    /// than the answer. A partial answer removes nobody it leaves out: they may be present.
++    fn floor_listed(&mut self, snapshot: &Value) {
++        let (Some(sequence), Some(listed)) = (
++            snapshot["sequenceNumber"].as_u64(),
++            snapshot["participants"].as_object(),
++        ) else {
++            return;
++        };
++        for mri in listed.keys() {
++            match self.members.iter().find(|member| &member.mri == mri) {
++                Some(_) => {
++                    let listed = self.listed_floors.entry(mri.clone()).or_default();
++                    *listed = (*listed).max(sequence);
++                }
++                None => {
++                    let left = self.departed_versions.entry(mri.clone()).or_default();
++                    *left = (*left).max(sequence);
++                }
++            }
++        }
++    }
++
++    /// An answer newer than an earlier partial one is the current state of everyone it
++    /// lists, even when their own version is not above that answer's floor (the listed
++    /// floor of someone present, or the departure floor of someone it showed as gone).
++    /// Lift those floors so the answer applies. A partial answer then sets its own floors
++    /// (`floor_listed`); after a complete one the caller puts the listed floor back at the
++    /// answer's sequence number for those present, and the absence floor covers the rest,
++    /// so older updates stay out.
++    fn lift_listed_floors(&mut self, snapshot: &Value) -> Vec<String> {
++        let (Some(sequence), Some(listed)) = (
++            snapshot["sequenceNumber"].as_u64(),
++            snapshot["participants"].as_object(),
++        ) else {
++            return Vec::new();
++        };
++        let below = |floor: Option<&u64>| floor.is_some_and(|floor| *floor < sequence);
++        let lifted: Vec<String> = listed
++            .keys()
++            .filter(|mri| {
++                below(self.listed_floors.get(*mri)) || below(self.departed_versions.get(*mri))
++            })
++            .cloned()
++            .collect();
++        for mri in &lifted {
++            if below(self.listed_floors.get(mri)) {
++                self.listed_floors.remove(mri);
++            }
++            if below(self.departed_versions.get(mri)) {
++                self.departed_versions.remove(mri);
++            }
++        }
++        lifted
 +    }
 +
 +    pub fn transfer_replacement(&self, own_mri: &str) -> Option<Replacement> {
@@ -9830,6 +11188,15 @@ index 0000000..e04ab5d
 +    serde_json::json!({"participants": participants})
 +}
 +
++fn waits_in_lobby(participant: &Value) -> bool {
++    participant["endpoints"]
++        .as_object()
++        .is_some_and(|endpoints| {
++            endpoints.values().any(|ep| ep.get("lobby").is_some())
++                && !endpoints.values().any(|ep| ep.get("call").is_some())
++        })
++}
++
 +fn live_endpoint(endpoint: &Value) -> bool {
 +    endpoint["call"].is_object()
 +        && endpoint["endpointState"]["endpointProperties"]["preheatProperties"] != 1
@@ -9866,24 +11233,56 @@ index 0000000..e04ab5d
 +            .iter()
 +            .any(|endpoint| endpoint_server_muted(endpoint))
 +    };
++    // Teams checks the first unmapped endpoint, not the mute flag or the
++    // participant's membership state. Reduced updates can omit endpoints.
++    let on_hold = if participant.get("endpoints").is_none() {
++        previous.is_some_and(|member| member.on_hold)
++    } else {
++        !in_lobby
++            && endpoints
++                .iter()
++                .find(|endpoint| endpoint["mappedTo"].is_null())
++                .and_then(|endpoint| {
++                    let media = endpoint
++                        .get("mappedParticipant")
++                        .unwrap_or(&endpoint["call"]);
++                    media["mediaStreams"].as_array()
++                })
++                .is_some_and(|streams| {
++                    !streams.is_empty()
++                        && streams
++                            .iter()
++                            .all(|stream| stream["direction"] == "inactive")
++                })
++    };
 +    let audio_sources = in_call
 +        .iter()
 +        .flat_map(|endpoint| audio_streams(endpoint))
 +        .filter_map(|stream| source_id(&stream["sourceId"]))
 +        .collect();
-+    let role = ROLE_KEYS
-+        .iter()
-+        .filter_map(|key| participant[*key].as_str())
-+        .find_map(MeetingRole::parse);
++    // Reduced updates can omit the role too.
++    let role = if ROLE_KEYS.iter().all(|key| participant.get(*key).is_none()) {
++        previous.and_then(|member| member.role)
++    } else {
++        ROLE_KEYS
++            .iter()
++            .filter_map(|key| participant[*key].as_str())
++            .find_map(MeetingRole::parse)
++    };
 +    Member {
 +        mri: mri.to_owned(),
 +        display_name,
 +        muted,
++        on_hold,
 +        server_muted,
 +        in_lobby,
 +        audio_sources,
-+        video_source: sending_source(&in_call, VIDEO),
-+        screen_source: sending_source(&in_call, SCREEN),
++        video_source: (!on_hold)
++            .then(|| sending_source(&in_call, VIDEO))
++            .flatten(),
++        screen_source: (!on_hold)
++            .then(|| sending_source(&in_call, SCREEN))
++            .flatten(),
 +        streams: stream_summaries(&in_call),
 +        hand: published_state(participant, &endpoints, RAISE_HANDS),
 +        spotlight: published_state(participant, &endpoints, SPOTLIGHT),
@@ -10101,6 +11500,76 @@ index 0000000..e04ab5d
 +    }
 +
 +    #[test]
++    fn hold_requires_every_stream_inactive_and_resume_keeps_the_participant() {
++        let mut roster = Roster::default();
++        let mut person = participant("Ana", 1, ACTIVE, true, 201);
++        person["endpoints"]["ep"]["call"]["mediaStreams"] = json!([
++            {"type": "audio", "direction": "recvonly"},
++            {"type": "video", "direction": "inactive"},
++            {"type": "data", "direction": "inactive"}
++        ]);
++        roster.apply(&delta(json!({"ana": person})));
++        assert!(roster.entries()[0].muted);
++        assert!(!roster.entries()[0].on_hold);
++
++        person["version"] = json!(2);
++        person["endpoints"]["ep"]["call"]["mediaStreams"][0]["direction"] = json!("inactive");
++        person["endpoints"]["companion"] = json!({
++            "mappedTo": "ep", "call": {"mediaStreams": [{"type": "video", "direction": "sendrecv", "sourceId": 5}]}
++        });
++        assert!(roster.apply(&delta(json!({"ana": person}))));
++        assert!(roster.entries()[0].on_hold);
++        assert!(!roster.entries()[0].has_video);
++        assert_eq!(roster.members()[0].mri, "ana");
++        roster.apply(&delta(json!({"ana": {"version": 3, "state": "active"}})));
++        assert!(roster.entries()[0].on_hold);
++
++        person["version"] = json!(4);
++        person["endpoints"]["ep"]["call"]["mediaStreams"][0]["direction"] = json!("sendrecv");
++        assert!(roster.apply(&delta(json!({"ana": person}))));
++        assert_eq!(roster.entries().len(), 1);
++        assert!(!roster.entries()[0].on_hold);
++    }
++
++    #[test]
++    fn a_role_stays_until_an_update_names_another_one() {
++        let mut roster = Roster::default();
++        let mut person = participant("Ana", 1, ACTIVE, false, 201);
++        person["meetingRole"] = json!("attendee");
++        roster.apply(&delta(json!({"ana": person})));
++        let mut role_after = |version: u64, change: Value| {
++            let mut update = json!({"version": version, "state": "active"});
++            update
++                .as_object_mut()
++                .unwrap()
++                .extend(change.as_object().unwrap().clone());
++            roster.apply(&delta(json!({"ana": update})));
++            roster.entries()[0].role
++        };
++        assert_eq!(role_after(2, json!({})), Some(MeetingRole::Attendee));
++        assert_eq!(
++            role_after(3, json!({"role": "presenter"})),
++            Some(MeetingRole::Presenter)
++        );
++        assert_eq!(role_after(4, json!({"meetingRole": null})), None);
++    }
++
++    #[test]
++    fn empty_incomplete_or_partly_active_streams_are_not_hold() {
++        for streams in [
++            json!([]),
++            json!([{"type":"audio"}]),
++            json!([{"type":"audio","direction":"inactive"}, {"type":"data","direction":"sendrecv"}]),
++        ] {
++            let mut roster = Roster::default();
++            let mut person = participant("Ana", 1, ACTIVE, false, 201);
++            person["endpoints"]["ep"]["call"]["mediaStreams"] = streams;
++            roster.apply(&delta(json!({"ana": person})));
++            assert!(!roster.entries()[0].on_hold);
++        }
++    }
++
++    #[test]
 +    fn older_versions_are_ignored() {
 +        let mut roster = Roster::default();
 +        roster.apply(&delta(
@@ -10139,6 +11608,239 @@ index 0000000..e04ab5d
 +            let update = delta(json!({"guest": participant("Guest", version, ACTIVE, false, 201)}));
 +            assert_eq!(roster.apply(&update), version > 9);
 +        }
++        assert_eq!(roster.members().len(), 1);
++    }
++
++    #[test]
++    fn a_partial_join_answer_lets_people_it_left_out_come_in() {
++        let mut roster = Roster::default();
++        let me = participant("Me", 3, ACTIVE, false, 101);
++        roster.apply_snapshot(&json!({
++            "sequenceNumber": 9,
++            "participantCounts": {"totalParticipants": 3},
++            "participants": {"me": me},
++        }));
++        assert_eq!(roster.members().len(), 1);
++        for (mri, version) in [("ana", 4), ("bob", 7)] {
++            let update = delta(json!({mri: participant(mri, version, ACTIVE, false, 201)}));
++            assert!(roster.apply(&update));
++        }
++        assert_eq!(roster.members().len(), 3);
++    }
++
++    #[test]
++    fn an_answer_given_in_the_lobby_lets_the_people_in_the_call_come_in() {
++        let mut roster = Roster::default();
++        let waiting = json!({"version": 3, "state": ACTIVE, "details": {"displayName": "Me"}, "endpoints": {"ep": {"lobby": {"mediaStreams": []}}}});
++        roster.apply_snapshot(&json!({"sequenceNumber": 9, "participants": {"me": waiting}}));
++        let update = delta(json!({"ana": participant("Ana", 4, ACTIVE, false, 201)}));
++        assert!(roster.apply(&update));
++        assert_eq!(roster.members().len(), 2);
++    }
++
++    #[test]
++    fn the_join_answer_fixture_is_complete_and_keeps_stale_deltas_out() {
++        let answer: Value = serde_json::from_str(JOIN_ANSWER).unwrap();
++        assert!(!snapshot_is_partial(&answer["roster"]));
++        let mut roster = Roster::default();
++        roster.apply_snapshot(&answer["roster"]);
++        let stale = delta(json!({"8:orgid:gone": participant("Gone", 2, ACTIVE, false, 901)}));
++        assert!(!roster.apply(&stale));
++    }
++
++    #[test]
++    fn a_partial_answer_keeps_old_updates_out_for_the_people_it_lists() {
++        let mut roster = Roster::default();
++        let waiting = json!({"version": 3, "state": ACTIVE, "details": {"displayName": "Me"}, "endpoints": {"ep": {"lobby": {"mediaStreams": []}}}});
++        roster.apply_snapshot(&json!({
++            "sequenceNumber": 9,
++            "participantCounts": {"totalParticipants": 3},
++            "participants": {"me": waiting, "ana": {"version": 5, "state": "inactive"}},
++        }));
++        assert_eq!(roster.members().len(), 1);
++        // Ana left before the answer: a queued older delta must not bring her back.
++        let old = delta(json!({"ana": participant("Ana", 7, ACTIVE, false, 201)}));
++        assert!(!roster.apply(&old));
++        // My own older state cannot replace the answer's either.
++        let old_me = delta(json!({"me": participant("Me", 8, ACTIVE, false, 101)}));
++        assert!(!roster.apply(&old_me));
++        // Nor one at the answer's own sequence number.
++        let same_me = delta(json!({"me": participant("Me", 9, ACTIVE, false, 101)}));
++        assert!(!roster.apply(&same_me));
++        assert!(roster.members()[0].in_lobby);
++        // A newer update of mine still counts.
++        let new_me = delta(json!({"me": participant("Me", 10, ACTIVE, false, 101)}));
++        assert!(roster.apply(&new_me));
++        assert!(!roster.members()[0].in_lobby);
++        // Someone the answer left out still comes in, and newer updates still count.
++        let bob = delta(json!({"bob": participant("Bob", 6, ACTIVE, false, 301)}));
++        assert!(roster.apply(&bob));
++        let back = delta(json!({"ana": participant("Ana", 10, ACTIVE, false, 201)}));
++        assert!(roster.apply(&back));
++        assert_eq!(roster.members().len(), 3);
++    }
++
++    #[test]
++    fn a_full_roster_does_not_override_a_newer_listed_participant() {
++        let mut roster = Roster::default();
++        let me = participant("Me", 3, ACTIVE, false, 101);
++        roster.apply_snapshot(&json!({
++            "sequenceNumber": 9,
++            "participantCounts": {"totalParticipants": 3},
++            "participants": {"me": me.clone()},
++        }));
++        roster.apply_snapshot(&json!({
++            "type": "MultiPartyEndpoint",
++            "sequenceNumber": 5,
++            "participants": {},
++        }));
++        assert_eq!(roster.members()[0].mri, "me");
++        roster.apply_snapshot(&json!({
++            "type": "MultiPartyEndpoint",
++            "sequenceNumber": 10,
++            "participants": {"me": me},
++        }));
++        assert!(!roster.apply(&delta(json!({
++            "me": {"version": 9, "state": "inactive"},
++        }))));
++        assert_eq!(roster.members()[0].mri, "me");
++    }
++
++    #[test]
++    fn a_newer_complete_answer_updates_someone_a_partial_answer_listed() {
++        let mut roster = Roster::default();
++        roster.apply_snapshot(&json!({
++            "sequenceNumber": 9,
++            "participantCounts": {"totalParticipants": 3},
++            "participants": {"ana": participant("Ana", 3, ACTIVE, false, 201)},
++        }));
++        assert!(!roster.members()[0].muted);
++        roster.apply_snapshot(&json!({
++            "sequenceNumber": 10,
++            "participants": {"ana": participant("Ana", 4, ACTIVE, true, 201)},
++        }));
++        assert!(roster.members()[0].muted);
++        // Older updates still cannot replace the complete answer.
++        let old = delta(json!({"ana": participant("Ana", 9, ACTIVE, false, 201)}));
++        assert!(!roster.apply(&old));
++        assert!(roster.members()[0].muted);
++    }
++
++    #[test]
++    fn a_newer_partial_answer_updates_someone_an_older_answer_listed() {
++        let mut roster = Roster::default();
++        let partial = |sequence: u64, ana: Value| {
++            json!({
++                "sequenceNumber": sequence,
++                "participantCounts": {"totalParticipants": 3},
++                "participants": {"ana": ana},
++            })
++        };
++        roster.apply_snapshot(&partial(9, participant("Ana", 3, ACTIVE, false, 201)));
++        roster.apply_snapshot(&json!({
++            "sequenceNumber": 10,
++            "participants": {"ana": participant("Ana", 4, ACTIVE, false, 201)},
++        }));
++        roster.apply_snapshot(&partial(11, participant("Ana", 10, ACTIVE, true, 201)));
++        assert!(roster.members()[0].muted);
++        let old = delta(json!({"ana": participant("Ana", 11, ACTIVE, false, 201)}));
++        assert!(!roster.apply(&old));
++        assert!(roster.members()[0].muted);
++    }
++
++    #[test]
++    fn a_newer_complete_answer_brings_back_someone_a_partial_answer_showed_gone() {
++        let mut roster = Roster::default();
++        roster.apply_snapshot(&json!({
++            "sequenceNumber": 9,
++            "participantCounts": {"totalParticipants": 3},
++            "participants": {
++                "me": participant("Me", 2, ACTIVE, false, 101),
++                "ana": {"version": 3, "state": "inactive"},
++            },
++        }));
++        assert_eq!(roster.members().len(), 1);
++        roster.apply_snapshot(&json!({
++            "sequenceNumber": 10,
++            "participants": {
++                "me": participant("Me", 2, ACTIVE, false, 101),
++                "ana": participant("Ana", 4, ACTIVE, false, 201),
++            },
++        }));
++        assert_eq!(roster.members().len(), 2);
++        let old = delta(json!({"ana": {"version": 9, "state": "inactive"}}));
++        assert!(!roster.apply(&old));
++        assert_eq!(roster.members().len(), 2);
++    }
++
++    #[test]
++    fn after_a_partial_answer_someone_seen_leaving_stays_out() {
++        let mut roster = Roster::default();
++        roster.apply_snapshot(&json!({
++            "sequenceNumber": 9,
++            "participantCounts": {"totalParticipants": 3},
++            "participants": {"me": participant("Me", 3, ACTIVE, false, 101)},
++        }));
++        let joined = delta(json!({"ana": participant("Ana", 4, ACTIVE, false, 201)}));
++        let left = delta(json!({"ana": {"version": 6, "state": "inactive"}}));
++        // Older than the answer, but the answer left Ana out: her join counts.
++        assert!(roster.apply(&joined));
++        assert!(roster.apply(&left));
++        // Delivered again after her departure, the older join cannot bring her back.
++        assert!(!roster.apply(&joined));
++        assert_eq!(roster.members().len(), 1);
++    }
++
++    #[test]
++    fn a_full_endpoint_push_with_counts_is_complete_and_removes_who_left() {
++        let mut roster = Roster::default();
++        roster.apply(&delta(json!({
++            "ana": participant("Ana", 1, ACTIVE, false, 201),
++            "gone": participant("Bo", 1, ACTIVE, false, 301),
++        })));
++        let mut ana = participant("Ana", 4, ACTIVE, false, 201);
++        ana.as_object_mut().unwrap().remove("state");
++        let full = json!({"type": "MultiPartyEndpoint", "sequenceNumber": 5,
++            "participantCounts": {"totalParticipants": 2},
++            "participants": {"ana": ana}});
++        assert!(!snapshot_is_partial(&full));
++        assert!(roster.apply(&full));
++        assert_eq!(roster.entries().len(), 1);
++        assert_eq!(roster.entries()[0].mri, "ana");
++    }
++
++    #[test]
++    fn a_total_above_an_answer_that_lists_others_is_no_partial_answer() {
++        let mut participants = serde_json::Map::new();
++        for (index, mri) in ["me", "ana", "bob"].into_iter().enumerate() {
++            let version = u64::try_from(index).unwrap() + 2;
++            participants.insert(mri.into(), participant(mri, version, ACTIVE, false, 101));
++        }
++        assert!(!snapshot_is_partial(&json!({
++            "sequenceNumber": 9,
++            "participantCounts": {"totalParticipants": 40},
++            "participants": participants,
++        })));
++    }
++
++    #[test]
++    fn a_host_whose_call_leg_is_not_up_yet_is_no_lobby_answer() {
++        let host = json!({"version": 3, "state": ACTIVE, "details": {"displayName": "Host"}, "endpoints": {"ep": {"endpointState": {}}}});
++        assert!(!snapshot_is_partial(
++            &json!({"sequenceNumber": 9, "participants": {"host": host}})
++        ));
++    }
++
++    #[test]
++    fn a_complete_join_answer_still_keeps_stale_deltas_out() {
++        let mut roster = Roster::default();
++        roster.apply_snapshot(&json!({
++            "sequenceNumber": 9,
++            "participantCounts": {"totalParticipants": 1},
++            "participants": {"me": participant("Me", 3, ACTIVE, false, 101)},
++        }));
++        let stale = delta(json!({"gone": participant("Gone", 7, ACTIVE, false, 201)}));
++        assert!(!roster.apply(&stale));
 +        assert_eq!(roster.members().len(), 1);
 +    }
 +
@@ -10751,6 +12453,231 @@ index 0000000..e04ab5d
 +        }))));
 +    }
 +
++    fn waiting(name: &str, version: u64) -> Value {
++        json!({"version": version, "state": "active", "details": {"displayName": name},
++               "endpoints": {"ep": {"lobby": {"mediaStreams": []}}}})
++    }
++
++    fn lobby_snapshot(sequence: u64, participants: Value) -> Value {
++        json!({"type": "MultiPartyEndpoint", "sequenceNumber": sequence, "participants": participants})
++    }
++
++    fn mris(roster: &Roster) -> Vec<&str> {
++        let mut mris: Vec<&str> = roster.members().iter().map(|m| m.mri.as_str()).collect();
++        mris.sort();
++        mris
++    }
++
++    #[test]
++    fn people_already_in_the_meeting_show_after_the_lobby_admits_you() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(&lobby_snapshot(9, json!({"8:orgid:me": waiting("Me", 8)})));
++        assert_eq!(roster.is_in_lobby("8:orgid:me"), Some(true));
++        roster.apply(
++            &json!({"type": "Delta", "sequenceNumber": 12, "participants": {
++                "8:orgid:me": participant("Me", 12, "active", false, 201),
++                "8:orgid:ana": participant("Ana", 4, "active", false, 301),
++            }}),
++        );
++        assert_eq!(roster.is_in_lobby("8:orgid:me"), Some(false));
++        assert_eq!(roster.name_of("8:orgid:ana"), Some("Ana"));
++    }
++
++    #[test]
++    fn a_floor_set_before_the_lobby_is_cleared_on_admission() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(&lobby_snapshot(
++            9,
++            json!({"8:orgid:me": {"version": 8, "state": "active", "details": {"displayName": "Me"}}}),
++        ));
++        roster.apply(&json!({"type": "Delta", "sequenceNumber": 10, "participants": {"8:orgid:me": waiting("Me", 10)}}));
++        assert_eq!(roster.is_in_lobby("8:orgid:me"), Some(true));
++        roster.apply(
++            &json!({"type": "Delta", "sequenceNumber": 12, "participants": {
++                "8:orgid:me": participant("Me", 12, "active", false, 201),
++                "8:orgid:ana": participant("Ana", 4, "active", false, 301),
++            }}),
++        );
++        assert_eq!(roster.name_of("8:orgid:ana"), Some("Ana"));
++    }
++
++    #[test]
++    fn a_late_lobby_roster_does_not_drop_people_after_admission() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(
++            &json!({"type": "Delta", "sequenceNumber": 12, "participants": {
++                "8:orgid:me": participant("Me", 12, "active", false, 201),
++                "8:orgid:ana": participant("Ana", 4, "active", false, 301),
++            }}),
++        );
++        roster.apply(&lobby_snapshot(9, json!({"8:orgid:me": waiting("Me", 8)})));
++        assert_eq!(mris(&roster), ["8:orgid:ana", "8:orgid:me"]);
++        assert_eq!(roster.is_in_lobby("8:orgid:me"), Some(false));
++        assert!(roster.apply(&delta(
++            json!({"8:orgid:ana": participant("Ana", 5, "active", true, 301)})
++        )));
++    }
++
++    #[test]
++    fn a_lobby_roster_drops_lobby_guests_who_left() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(&lobby_snapshot(
++            9,
++            json!({
++                "8:orgid:me": waiting("Me", 8),
++                "8:orgid:bob": waiting("Bob", 7),
++            }),
++        ));
++        roster.apply(&lobby_snapshot(11, json!({"8:orgid:me": waiting("Me", 8)})));
++        assert_eq!(mris(&roster), ["8:orgid:me"]);
++    }
++
++    #[test]
++    fn an_older_lobby_roster_does_not_bring_back_a_guest_who_left() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(&lobby_snapshot(11, json!({"8:orgid:me": waiting("Me", 8)})));
++        assert!(!roster.apply(&lobby_snapshot(
++            9,
++            json!({"8:orgid:me": waiting("Me", 8), "8:orgid:bob": waiting("Bob", 7)}),
++        )));
++        assert_eq!(mris(&roster), ["8:orgid:me"]);
++    }
++
++    #[test]
++    fn a_queued_lobby_delta_does_not_bring_back_a_guest_who_left() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(&lobby_snapshot(
++            9,
++            json!({"8:orgid:me": waiting("Me", 8), "8:orgid:bob": waiting("Bob", 7)}),
++        ));
++        roster.apply(&lobby_snapshot(11, json!({"8:orgid:me": waiting("Me", 8)})));
++        assert!(!roster.apply(&delta(json!({"8:orgid:bob": waiting("Bob", 7)}))));
++        assert_eq!(mris(&roster), ["8:orgid:me"]);
++    }
++
++    #[test]
++    fn admission_keeps_rejecting_older_snapshots() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(&lobby_snapshot(
++            9,
++            json!({"8:orgid:me": participant("Me", 8, "active", false, 201)}),
++        ));
++        roster.apply(&delta(json!({"8:orgid:me": waiting("Me", 10)})));
++        roster.apply(&delta(
++            json!({"8:orgid:me": participant("Me", 12, "active", false, 201)}),
++        ));
++        assert!(!roster.apply(&lobby_snapshot(
++            8,
++            json!({"8:orgid:me": participant("Me", 8, "active", false, 201),
++                   "8:orgid:bob": participant("Bob", 4, "active", false, 301)}),
++        )));
++        assert_eq!(mris(&roster), ["8:orgid:me"]);
++    }
++
++    #[test]
++    fn readmission_keeps_the_floor_of_the_meeting_roster() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(&lobby_snapshot(
++            9,
++            json!({"8:orgid:me": participant("Me", 8, "active", false, 201)}),
++        ));
++        roster.apply(&delta(json!({"8:orgid:me": waiting("Me", 10)})));
++        roster.apply(&delta(json!({
++            "8:orgid:me": participant("Me", 12, "active", false, 201),
++            "8:orgid:gone": participant("Gone", 5, "active", false, 301),
++        })));
++        assert_eq!(mris(&roster), ["8:orgid:me"]);
++    }
++
++    #[test]
++    fn a_lobby_roster_after_admission_is_out_of_date() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        let lobby_view = lobby_snapshot(9, json!({"8:orgid:me": waiting("Me", 8)}));
++        roster.apply(&lobby_view);
++        assert!(!roster.outdated_lobby_view(&lobby_view));
++        roster.apply(&delta(
++            json!({"8:orgid:me": participant("Me", 12, "active", false, 201)}),
++        ));
++        assert!(
++            roster
++                .outdated_lobby_view(&lobby_snapshot(13, json!({"8:orgid:me": waiting("Me", 8)})))
++        );
++        assert!(!roster.outdated_lobby_view(&lobby_snapshot(
++            14,
++            json!({"8:orgid:me": waiting("Me", 14)})
++        )));
++    }
++
++    #[test]
++    fn a_versionless_lobby_roster_is_read_at_its_sequence() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(&lobby_snapshot(9, json!({"8:orgid:me": waiting("Me", 8)})));
++        roster.apply(&delta(
++            json!({"8:orgid:me": participant("Me", 12, "active", false, 201)}),
++        ));
++        let versionless = |sequence| {
++            let mut me = waiting("Me", 0);
++            me.as_object_mut().unwrap().remove("version");
++            lobby_snapshot(sequence, json!({"8:orgid:me": me}))
++        };
++        assert!(roster.outdated_lobby_view(&versionless(11)));
++        assert!(!roster.outdated_lobby_view(&versionless(14)));
++    }
++
++    #[test]
++    fn a_bot_kept_across_a_lobby_roster_still_takes_stop_commands() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(&lobby_snapshot(
++            9,
++            json!({"8:orgid:me": participant("Me", 8, "active", false, 201),
++                   "28:bot": recorder_bot(5, true)}),
++        ));
++        assert!(roster.caption_bot().is_some());
++        roster.apply(&delta(json!({"8:orgid:me": waiting("Me", 10)})));
++        roster.apply(&lobby_snapshot(
++            11,
++            json!({"8:orgid:me": waiting("Me", 10)}),
++        ));
++        // A lobby roster cannot see the bot, so it stays the target: hiding it
++        // would drop a stop for a recorder that is still running.
++        assert_eq!(mris(&roster), ["28:bot", "8:orgid:me"]);
++        assert_eq!(
++            roster.caption_bot().map(|bot| bot.mri.as_str()),
++            Some("28:bot")
++        );
++    }
++
++    #[test]
++    fn a_guest_dropped_by_a_lobby_roster_keeps_their_order() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(&lobby_snapshot(9, json!({"8:orgid:me": waiting("Me", 8)})));
++        roster.apply(&delta(json!({"8:orgid:bob": waiting("Bob", 10)})));
++        roster.apply(&lobby_snapshot(11, json!({"8:orgid:me": waiting("Me", 8)})));
++        assert_eq!(mris(&roster), ["8:orgid:me"]);
++        assert!(!roster.apply(&delta(
++            json!({"8:orgid:bob": participant("Bob", 7, "active", false, 301)})
++        )));
++        assert_eq!(mris(&roster), ["8:orgid:me"]);
++        assert!(roster.apply(&delta(
++            json!({"8:orgid:bob": participant("Bob", 12, "active", false, 301)})
++        )));
++    }
++
++    #[test]
++    fn an_admitted_organizer_with_only_lobby_guests_listed_keeps_the_floor() {
++        let mut roster = Roster::for_self("8:orgid:me");
++        roster.apply(&lobby_snapshot(
++            9,
++            json!({
++                "8:orgid:me": participant("Me", 8, "active", false, 201),
++                "8:orgid:bob": waiting("Bob", 7),
++            }),
++        ));
++        assert!(!roster.apply(&delta(
++            json!({"8:orgid:gone": participant("Gone", 3, "active", false, 401)})
++        )));
++    }
++
 +    #[test]
 +    fn caption_speakers_resolve_by_mri_or_object_id() {
 +        let mut roster = Roster::default();
@@ -10797,6 +12724,170 @@ index 0000000..e04ab5d
 +        assert_eq!(without_links.transfer_replacement("8:orgid:me"), None);
 +    }
 +}
+diff --git a/crates/calling/src/running_camera.rs b/crates/calling/src/running_camera.rs
+new file mode 100644
+index 0000000..ec4b775
+--- /dev/null
++++ b/crates/calling/src/running_camera.rs
+@@ -0,0 +1,158 @@
++//! Stub running camera: the preview's open camera never opens in the
++//! chat-only build (`start_camera` always fails), so `RunningCamera::open`
++//! reports the same unavailable error. `FakeCamera` keeps the handoff
++//! contract testable without a device, exactly as upstream.
++
++use std::path::PathBuf;
++use std::sync::{Arc, Mutex};
++
++use crate::blur::BlurSettings;
++use crate::camera::{CameraCaptureStats, CameraCheck, CameraSelection, start_camera};
++use crate::capture::Capture;
++use crate::error::Result;
++use crate::video_frame::I420Buffer;
++use crate::video_quality::VideoQuality;
++
++type Deliver = Box<dyn FnMut(I420Buffer) + Send>;
++type Failed = Box<dyn FnOnce(String) + Send>;
++
++#[derive(Default)]
++struct Route {
++    deliver: Option<Deliver>,
++    failed: Option<Failed>,
++    failure: Option<String>,
++    check: Option<CameraCheck>,
++    label: String,
++}
++
++/// An open camera with its effects, which can move from the join preview to the call without
++/// closing. It has one owner at a time, and dropping it switches the camera off.
++pub struct RunningCamera {
++    capture: Capture,
++    route: Arc<Mutex<Route>>,
++    pub(crate) blur: Arc<BlurSettings>,
++    pub(crate) stats: Arc<CameraCaptureStats>,
++    pub(crate) quality: VideoQuality,
++    /// The background picture `blur` already shows.
++    pub background: Option<PathBuf>,
++}
++
++impl std::fmt::Debug for RunningCamera {
++    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        formatter.write_str("RunningCamera")
++    }
++}
++
++impl PartialEq for RunningCamera {
++    fn eq(&self, other: &Self) -> bool {
++        Arc::ptr_eq(&self.route, &other.route)
++    }
++}
++
++impl RunningCamera {
++    pub fn open(
++        choice: impl Into<CameraSelection>,
++        quality: VideoQuality,
++        blur: Arc<BlurSettings>,
++        deliver: impl FnMut(I420Buffer) + Send + 'static,
++        failed: impl FnOnce(String) + Send + 'static,
++        checked: impl FnOnce(CameraCheck) + Send + 'static,
++    ) -> Result<Self> {
++        let stats = CameraCaptureStats::new();
++        let route = Self::route(deliver, failed);
++        let (opened, frames, failing, checking) =
++            (route.clone(), route.clone(), route.clone(), route.clone());
++        let capture = start_camera(
++            choice,
++            quality,
++            blur.clone(),
++            stats.clone(),
++            move |label| opened.lock().expect("camera route").label = label,
++            move |buffer| push(&frames, buffer),
++            move |reason| fail(&failing, reason),
++            move |check| {
++                checking.lock().expect("camera route").check = Some(check.clone());
++                checked(check);
++            },
++        )?;
++        Ok(RunningCamera {
++            capture,
++            route,
++            blur,
++            stats,
++            quality,
++            background: None,
++        })
++    }
++
++    fn route(
++        deliver: impl FnMut(I420Buffer) + Send + 'static,
++        failed: impl FnOnce(String) + Send + 'static,
++    ) -> Arc<Mutex<Route>> {
++        Arc::new(Mutex::new(Route {
++            deliver: Some(Box::new(deliver)),
++            failed: Some(Box::new(failed)),
++            ..Route::default()
++        }))
++    }
++
++    /// Frames go nowhere until the next owner takes them.
++    pub fn detach(&mut self) {
++        let mut route = self.route.lock().expect("camera route");
++        route.deliver = None;
++        route.failed = None;
++    }
++}
++
++fn push(route: &Mutex<Route>, buffer: I420Buffer) {
++    if let Some(deliver) = &mut route.lock().expect("camera route").deliver {
++        deliver(buffer);
++    }
++}
++
++fn fail(route: &Mutex<Route>, reason: String) {
++    let failed = {
++        let mut route = route.lock().expect("camera route");
++        route.failure = Some(reason.clone());
++        route.failed.take()
++    };
++    if let Some(failed) = failed {
++        failed(reason);
++    }
++}
++
++/// A camera without a device: its thread calls `closed` when it is switched off.
++#[cfg(any(test, feature = "test-support"))]
++pub struct FakeCamera {
++    route: Arc<Mutex<Route>>,
++}
++
++#[cfg(any(test, feature = "test-support"))]
++impl FakeCamera {
++    pub fn open(
++        closed: impl FnOnce() + Send + Sync + 'static,
++        deliver: impl FnMut(I420Buffer) + Send + 'static,
++    ) -> (Self, RunningCamera) {
++        let route = RunningCamera::route(deliver, |_| {});
++        let capture = Capture::spawn_thread("fake-camera", |_| {})
++            .expect("thread")
++            .on_stop(closed);
++        let camera = RunningCamera {
++            capture,
++            route: route.clone(),
++            blur: Arc::default(),
++            stats: CameraCaptureStats::new(),
++            quality: VideoQuality::default(),
++            background: None,
++        };
++        (FakeCamera { route }, camera)
++    }
++
++    pub fn push(&self) {
++        push(&self.route, I420Buffer::new(16, 16));
++    }
++
++    pub fn fail(&self) {
++        fail(&self.route, "unplugged".into());
++    }
++}
 diff --git a/crates/calling/src/screen.rs b/crates/calling/src/screen.rs
 new file mode 100644
 index 0000000..becbd60
@@ -10835,10 +12926,10 @@ index 0000000..becbd60
 +}
 diff --git a/crates/calling/src/sdp.rs b/crates/calling/src/sdp.rs
 new file mode 100644
-index 0000000..59e5439
+index 0000000..d5b4746
 --- /dev/null
 +++ b/crates/calling/src/sdp.rs
-@@ -0,0 +1,2151 @@
+@@ -0,0 +1,2498 @@
 +use std::collections::{HashMap, HashSet};
 +
 +use crate::error::{Error, Result};
@@ -11427,12 +13518,18 @@ index 0000000..59e5439
 +            _ => "* x-message app send:src recv:src,vc",
 +        },
 +    ));
-+    let browser_ssrcs: Vec<u32> = source
-+        .values("ssrc")
-+        .filter_map(|value| value.split(' ').next()?.parse().ok())
-+        .collect();
 +    let simulcast = source.has("simulcast");
 +    let receive_only = source.direction() == Some("recvonly");
++    // libwebrtc keeps the sender's SSRCs and msid when a sendrecv line is rewritten
++    // to recvonly afterwards (e.g. a share line after our share stops). Signaling
++    // them tells Teams we still present, causing it to withdraw its own share.
++    let stale_send =
++        receive_only && role != LineRole::MainAudio && multi_stream.is_none() && !simulcast;
++    let browser_ssrcs: Vec<u32> = source
++        .values("ssrc")
++        .filter(|_| !stale_send)
++        .filter_map(|value| value.split(' ').next()?.parse().ok())
++        .collect();
 +    let (range, ssrc_lines, copy_ssrc_groups) = if multi_stream.is_some() {
 +        // Teams rejects x-ssrc-range / ssrc-group on x-multi-stream lines with SdpParsingFailure (301000).
 +        (
@@ -11480,6 +13577,7 @@ index 0000000..59e5439
 +        match attribute.name.as_str() {
 +            "ssrc" | "ssrc-group" | "rid" | "simulcast" | "rtcp-xr" | "rtcp-fb" | "candidate"
 +            | "end-of-candidates" => {}
++            "msid" if stale_send => {}
 +            "rtpmap" => attributes.push(Attribute::new("rtpmap", signal_rtpmap(value))),
 +            "fmtp" => {
 +                let payload = value.split(' ').next().unwrap_or_default();
@@ -11661,8 +13759,8 @@ index 0000000..59e5439
 +                browser_rtp_line(
 +                    teams_line,
 +                    offered_line,
-+                    signaled.role,
-+                    stream_index as u32,
++                    signaled,
++                    stream_index,
 +                    index == 0,
 +                    &answer.session,
 +                )
@@ -11877,8 +13975,8 @@ index 0000000..59e5439
 +fn browser_rtp_line(
 +    teams_line: &Media,
 +    offered: &Media,
-+    role: LineRole,
-+    stream_index: u32,
++    signaled: &SignaledLine,
++    stream_index: usize,
 +    carries_candidates: bool,
 +    session: &Session,
 +) -> Media {
@@ -12012,7 +14110,19 @@ index 0000000..59e5439
 +                .map(|value| Attribute::new("candidate", browser_candidate(value))),
 +        );
 +    }
-+    attributes.extend(stream_ssrc_attributes(teams_line, stream_index, role));
++    if signaled.role == LineRole::ScreenShare && has_share_ranges(teams_line) {
++        if let Some((primary, rtx)) =
++            folded_share_ssrcs(teams_line, stream_index, signaled.browser_mids.len())
++        {
++            attributes.extend(ssrc_attributes(primary, rtx, signaled.role));
++        }
++    } else {
++        attributes.extend(stream_ssrc_attributes(
++            teams_line,
++            stream_index as u32,
++            signaled.role,
++        ));
++    }
 +    attributes.push(Attribute::flag("rtcp-mux"));
 +    if teams_line.has("rtcp-rsize") {
 +        attributes.push(Attribute::flag("rtcp-rsize"));
@@ -12059,6 +14169,10 @@ index 0000000..59e5439
 +    let (Some(primary), retransmission) = stream_ssrcs(teams_line, stream_index) else {
 +        return Vec::new();
 +    };
++    ssrc_attributes(primary, retransmission, role)
++}
++
++fn ssrc_attributes(primary: u32, retransmission: Option<u32>, role: LineRole) -> Vec<Attribute> {
 +    let stream = format!("{}-{primary}", role.stream_prefix());
 +    let mut attributes = Vec::new();
 +    for ssrc in [Some(primary), retransmission].into_iter().flatten() {
@@ -12233,35 +14347,41 @@ index 0000000..59e5439
 +    }
 +}
 +
-+/// Folded gallery lines get the mids just below the carrier line's own mid, unless another line already uses one of them.
++/// Prefer adjacent numeric mids. Both naming schemes must avoid all offered
++/// mids (including later lines) and the mids allocated to earlier groups.
 +fn folded_mids(carrier: &str, count: usize, taken: &[String]) -> Vec<String> {
-+    let below = match carrier.parse::<usize>() {
-+        Ok(last) if last + 1 >= count => Some(
-+            (last + 1 - count..=last)
-+                .map(|mid| mid.to_string())
-+                .collect::<Vec<_>>(),
-+        ),
-+        _ => None,
-+    };
-+    match below.filter(|mids| {
-+        mids.iter()
-+            .all(|mid| mid == carrier || !taken.contains(mid))
-+    }) {
-+        Some(mids) => mids,
-+        None => (0..count)
-+            .map(|index| {
-+                if index + 1 == count {
-+                    carrier.to_owned()
-+                } else {
-+                    format!("{carrier}-{index}")
-+                }
-+            })
-+            .collect(),
-+    }
++    let extra = count - 1;
++    let below = carrier.parse::<usize>().ok().and_then(|last| {
++        let start = last.checked_sub(extra)?;
++        Some((start..last).map(|mid| mid.to_string()).collect::<Vec<_>>())
++    });
++    let mut mids = below
++        .filter(|mids| mids.iter().all(|mid| !taken.contains(mid)))
++        .unwrap_or_else(|| {
++            (0..)
++                .map(|index| format!("{carrier}-{index}"))
++                .filter(|mid| !taken.contains(mid))
++                .take(extra)
++                .collect()
++        });
++    mids.push(carrier.to_owned());
++    mids
 +}
 +
 +pub fn from_teams_offer(teams_sdp: &str) -> Result<RemoteOffer> {
++    translate_offer(teams_sdp, None)
++}
++
++// Bound the extra sections across the whole offer, including gallery lines.
++// Leave room for several galleries beyond our nine normal receive slots.
++const MAX_EXTRA_SECTIONS: usize = 64;
++
++pub(crate) fn translate_offer(
++    teams_sdp: &str,
++    previous: Option<&OfferPlan>,
++) -> Result<RemoteOffer> {
 +    let teams = parse(teams_sdp)?;
++    let mut remaining = MAX_EXTRA_SECTIONS;
 +    let mut media = Vec::new();
 +    let mut lines = Vec::new();
 +    let mut taken: Vec<String> = teams
@@ -12272,12 +14392,33 @@ index 0000000..59e5439
 +    for source in &teams.media {
 +        let role = role_of_teams_line(source);
 +        let carrier = source.mid().unwrap_or_default().to_owned();
++        let ranged_share = role == LineRole::ScreenShare && has_share_ranges(source);
 +        let folded = source
 +            .value("x-multi-stream")
-+            .and_then(|value| value.split(' ').next()?.parse::<usize>().ok())
-+            .filter(|count| *count > 1);
-+        let mids = match folded {
-+            Some(count) => folded_mids(&carrier, count, &taken),
++            .and_then(|value| value.split_ascii_whitespace().next()?.parse::<usize>().ok())
++            .filter(|count| *count > 1)
++            .filter(|_| role != LineRole::ScreenShare || ranged_share);
++        // A reoffer may change the SSRC ranges, but adding sections before
++        // an existing carrier would move it and every subsequent m-line.
++        let negotiated = previous.filter(|plan| {
++            role == LineRole::ScreenShare && plan.screen_share_mids.contains(&carrier)
++        });
++        let group = negotiated.and_then(|plan| {
++            plan.fold_groups
++                .iter()
++                .find(|group| group.last() == Some(&carrier))
++        });
++        let count = if negotiated.is_some() {
++            group.map_or(1, Vec::len)
++        } else {
++            folded.unwrap_or(1)
++        };
++        remaining = remaining
++            .checked_sub(count - 1)
++            .ok_or_else(|| Error::Sdp("too many folded media sections".into()))?;
++        let mids = match group {
++            Some(group) => group.clone(),
++            None if count > 1 => folded_mids(&carrier, count, &taken),
 +            None => vec![carrier.clone()],
 +        };
 +        taken.extend(mids.iter().cloned());
@@ -12289,7 +14430,10 @@ index 0000000..59e5439
 +                    source,
 +                    mid,
 +                    role,
-+                    folded.is_some(),
++                    // If a folded share becomes plain again, only the carrier
++                    // takes its explicit SSRCs. Keep the other slots empty.
++                    (ranged_share || folded.is_some() || index + 1 < count)
++                        .then_some((index, count)),
 +                    index == 0 && lines.is_empty(),
 +                    &teams.session,
 +                )
@@ -12354,7 +14498,7 @@ index 0000000..59e5439
 +    source: &Media,
 +    mid: &str,
 +    role: LineRole,
-+    folded: bool,
++    folded: Option<(usize, usize)>,
 +    carries_candidate: bool,
 +    session: &Session,
 +) -> Media {
@@ -12379,6 +14523,9 @@ index 0000000..59e5439
 +            }
 +            name if name.starts_with("x-") => {}
 +            "mid" | "rtcp-mux" => {}
++            // Folded slots get per-stream identities or stay empty. Only
++            // the plain carrier keeps the media-level track on a reoffer.
++            "msid" if role == LineRole::ScreenShare && folded.is_some() => {}
 +            name if TRANSPORT_ATTRIBUTES.contains(&name) => {}
 +            "candidate" => {
 +                if carries_candidate && !value.contains(PLACEHOLDER_CANDIDATE_TAIL) {
@@ -12387,13 +14534,13 @@ index 0000000..59e5439
 +            }
 +            "ssrc" => {
 +                let placeholder = value.contains("fake_attribute") || value.starts_with("1 ");
-+                if !folded && !placeholder {
++                if folded.is_none() && !placeholder {
 +                    signals_ssrc = true;
 +                    attributes.push(attribute.clone());
 +                }
 +            }
 +            "ssrc-group" => {
-+                if !folded {
++                if folded.is_none() {
 +                    ssrc_groups.push(attribute.clone());
 +                }
 +            }
@@ -12440,7 +14587,14 @@ index 0000000..59e5439
 +    attributes.push(Attribute::new("mid", mid));
 +    if signals_ssrc {
 +        attributes.extend(ssrc_groups);
-+    } else if !folded {
++    } else if let Some((index, count)) = folded {
++        if role == LineRole::ScreenShare
++            && has_share_ranges(source)
++            && let Some((primary, rtx)) = folded_share_ssrcs(source, index, count)
++        {
++            attributes.extend(ssrc_attributes(primary, rtx, role));
++        }
++    } else {
 +        attributes.extend(stream_ssrc_attributes(source, 0, role));
 +    }
 +    attributes.push(Attribute::flag("rtcp-mux"));
@@ -12457,6 +14611,67 @@ index 0000000..59e5439
 +        bandwidths: Vec::new(),
 +        attributes,
 +    }
++}
++
++// The 1:1 offer advertises capacity with `count 1 1 1`. Keep its screen line
++// intact as Teams web does; only mixer ranges identify separate streams.
++fn has_share_ranges(source: &Media) -> bool {
++    let Some(value) = source.value("x-multi-stream") else {
++        return false;
++    };
++    let mut fields = value.split_ascii_whitespace();
++    let (Some(count), Some(start), Some(stride)) = (
++        fields.next().and_then(|v| v.parse::<u32>().ok()),
++        fields.next().and_then(|v| v.parse::<u32>().ok()),
++        fields.next().and_then(|v| v.parse::<u32>().ok()),
++    ) else {
++        return false;
++    };
++    if (start, stride, fields.next()) == (1, 1, Some("1")) {
++        return false;
++    }
++    count > 0 && stride > 0 && u64::from(start) + u64::from(count) * u64::from(stride) <= 1 << 32
++}
++
++/// Teams web assigns substream zero to the original presentation mid. Unlike
++/// gallery lines, additional presentation streams follow it in SSRC order.
++fn folded_share_ssrcs(
++    source: &Media,
++    browser_index: usize,
++    browser_count: usize,
++) -> Option<(u32, Option<u32>)> {
++    // The browser plan keeps the carrier last, including on same-peer reoffers.
++    let index = (browser_index + 1) % browser_count;
++    let mut fields = source.value("x-multi-stream")?.split_ascii_whitespace();
++    if source.port == "0" || index >= fields.next()?.parse::<usize>().ok()? {
++        return None;
++    }
++    let start = fields.next()?.parse::<u32>().ok()?;
++    let stride = fields.next()?.parse::<u32>().ok()?;
++    let offset = stride.checked_mul(u32::try_from(index).ok()?)?;
++    let base = start.checked_add(offset)?;
++    let end = base.checked_add(stride.checked_sub(1)?)?;
++    if let Some(delta) = fields
++        .next()
++        .and_then(|s| s.parse::<u32>().ok())
++        .filter(|&delta| delta > 0 && delta < stride)
++    {
++        return Some((base, Some(base + delta)));
++    }
++    for group in source.values("ssrc-group") {
++        let mut parts = group.split_ascii_whitespace();
++        if parts.next() == Some("FID")
++            && let Some(primary) = parts.next().and_then(|s| s.parse::<u32>().ok())
++            && let Some(rtx) = parts.next().and_then(|s| s.parse::<u32>().ok())
++            && parts.next().is_none()
++            && primary != rtx
++            && (base..=end).contains(&primary)
++            && (base..=end).contains(&rtx)
++        {
++            return Some((primary, Some(rtx)));
++        }
++    }
++    Some((base, None))
 +}
 +
 +fn browser_rtpmap(value: &str) -> String {
@@ -12853,6 +15068,21 @@ index 0000000..59e5439
 +        );
 +    }
 +
++    #[test]
++    fn an_offer_with_a_huge_multi_stream_count_is_refused() {
++        let offer = |count: u64| {
++            let folded = format!(
++                "m=video 1234 RTP/SAVP 102\r\nc=IN IP4 10.10.10.10\r\na=rtpmap:102 H264/90000\r\na=mid:3\r\na=sendrecv\r\na=x-multi-stream:{count} 1 1 1\r\n"
++            );
++            format!(
++                "{}{folded}",
++                ONE_TO_ONE_VIDEO_OFFER.replace("BUNDLE 0 1 2", "BUNDLE 0 1 2 3")
++            )
++        };
++        assert!(from_teams_offer(&offer(49)).is_ok());
++        assert!(from_teams_offer(&offer(1 << 40)).is_err());
++    }
++
 +    /// Mid 2 is already taken, so mid 3 with x-multi-stream:2 folds to 3-0 + 3 (as in the Hyprland 1:1 call report).
 +    fn folded_carrier_neighbor_taken(label: &str) -> String {
 +        format!(
@@ -12860,10 +15090,218 @@ index 0000000..59e5439
 +        )
 +    }
 +
++    /// The Teams web client answers the screen line as one plain line (captured 1:1 call):
++    /// it never unfolds `applicationsharing-video`, and the remote share arrives there.
++    #[test]
++    fn a_screen_share_line_stays_one_line_like_in_the_teams_web_client() {
++        let offer = folded_carrier_neighbor_taken("applicationsharing-video");
++        let remote = from_teams_offer(&offer).unwrap();
++        let share = remote
++            .lines
++            .iter()
++            .find(|line| line.role == LineRole::ScreenShare)
++            .expect("screen line");
++        assert_eq!(share.browser_mids, vec!["3".to_owned()]);
++        // Nothing to fold back, so the answer carries no `x-multi-stream` for it either.
++        assert!(remote.plan().fold_groups.is_empty());
++    }
++
++    #[test]
++    fn folded_sections_share_one_offer_budget() {
++        let offer = folded_carrier_neighbor_taken("applicationsharing-video");
++        let limit = offer.replace("2 1 1 1", &format!("{} 5000 80 40", MAX_EXTRA_SECTIONS + 1));
++        assert!(from_teams_offer(&limit).is_ok());
++        let over = limit.replace("a=mid:2", "a=mid:2\r\na=x-multi-stream:2 1 1 1");
++        assert!(matches!(from_teams_offer(&over), Err(Error::Sdp(_))));
++        let huge = offer.replace("2 1 1 1", "1000000000 5000 2 1");
++        assert!(matches!(from_teams_offer(&huge), Err(Error::Sdp(_))));
++    }
++
++    #[test]
++    fn folded_screen_skips_occupied_fallback_mids() {
++        let offer = folded_carrier_neighbor_taken("applicationsharing-video")
++            .replace("2 1 1 1", "3 5000 80 40")
++            .replace("1 2 5 3 4", "1 2 3-0 3 3-2")
++            .replace("a=mid:5", "a=mid:3-0")
++            .replace("a=mid:4", "a=mid:3-2");
++        let remote = from_teams_offer(&offer).unwrap();
++        assert_eq!(remote.plan().screen_share_mids, ["3-1", "3-3", "3"]);
++        let browser = parse(&remote.browser_sdp).unwrap();
++        let mids: HashSet<_> = browser.media.iter().filter_map(Media::mid).collect();
++        assert_eq!(mids.len(), browser.media.len());
++    }
++
++    #[test]
++    fn screen_reoffers_keep_negotiated_sections_when_the_count_changes() {
++        let offer = folded_carrier_neighbor_taken("applicationsharing-video");
++        let ranged = offer.replace("2 1 1 1", "3 5000 80 40");
++        let plain = offer.replace(
++            "a=x-multi-stream:2 1 1 1",
++            "a=msid:shared track\r\na=ssrc:9000 cname:screen",
++        );
++        for (first, next) in [(&offer, &ranged), (&ranged, &plain)] {
++            let before = from_teams_offer(first).unwrap();
++            let after = translate_offer(next, Some(&before.plan())).unwrap();
++            assert_eq!(before.lines, after.lines);
++            if next == &plain {
++                assert_eq!(after.browser_sdp.matches("a=ssrc:9000 ").count(), 1);
++                assert_eq!(after.browser_sdp.matches("a=msid:shared track").count(), 1);
++                let browser = parse(&after.browser_sdp).unwrap();
++                let carrier = browser.media.iter().find(|m| m.mid() == Some("3")).unwrap();
++                assert_eq!(carrier.value("msid"), Some("shared track"));
++            }
++            assert_eq!(
++                after.browser_sdp.contains("a=ssrc-group:FID 5000 5040"),
++                next == &ranged
++            );
++        }
++    }
++
++    #[test]
++    fn a_mixer_answer_can_supply_ranges_for_a_single_screen_line() {
++        let offer = folded_carrier_neighbor_taken("applicationsharing-video");
++        let remote = from_teams_offer(&offer).unwrap();
++        let signaled = to_teams_offer(&remote.browser_sdp, &remote.plan(), &mut counter()).unwrap();
++        let answer = offer.replace("2 1 1 1", "2 5000 80 40");
++        let browser = to_browser_answer(&answer, &signaled, &remote.browser_sdp).unwrap();
++        let browser = parse(&browser).unwrap();
++        let carrier = browser.media.iter().find(|m| m.mid() == Some("3")).unwrap();
++        assert_eq!(carrier.value("ssrc-group"), Some("FID 5000 5040"));
++        assert_eq!(browser.media.len(), remote.lines.len());
++    }
++
++    #[test]
++    fn a_mixer_reoffer_routes_the_base_share_stream_to_the_subscribed_carrier() {
++        let offer = folded_carrier_neighbor_taken("applicationsharing-video").replace(
++            "a=x-multi-stream:2 1 1 1",
++            "a=x-multi-stream:2 5000 80 40\r\na=x-source-streamid:72\r\na=msid:shared track",
++        );
++        let remote = from_teams_offer(&offer).unwrap();
++        let streams = stream_lines(&offer, &remote.lines).unwrap();
++        let carrier = streams
++            .iter()
++            .find(|s| s.source_stream_id == Some(72))
++            .unwrap();
++        let browser = parse(&remote.browser_sdp).unwrap();
++        let line = |mid: &str| browser.media.iter().find(|m| m.mid() == Some(mid)).unwrap();
++        assert_eq!(carrier.browser_mid, "3");
++        assert_eq!(
++            line(&carrier.browser_mid).value("ssrc-group"),
++            Some("FID 5000 5040")
++        );
++        assert_eq!(line("3-0").value("ssrc-group"), Some("FID 5080 5120"));
++        assert_eq!(line("3").values("ssrc").count(), 4);
++        assert!(!line("3").has("msid") && !line("3-0").has("msid"));
++        assert!(!line("3").has("x-multi-stream"));
++    }
++
++    #[test]
++    fn a_same_peer_answer_keeps_the_folded_share_on_the_subscribed_carrier() {
++        let offer = folded_carrier_neighbor_taken("applicationsharing-video")
++            .replace("2 1 1 1", "2 3000 80 40");
++        let remote = from_teams_offer(&offer).unwrap();
++        let signaled = to_teams_offer(&remote.browser_sdp, &remote.plan(), &mut counter()).unwrap();
++        let answer = offer.replace(
++            "a=x-multi-stream:2 3000 80 40",
++            "a=x-multi-stream:2 5000 80 40\r\na=x-source-streamid:72",
++        );
++        let streams = stream_lines(&answer, &signaled.lines).unwrap();
++        let carrier = streams
++            .iter()
++            .find(|stream| stream.source_stream_id == Some(72))
++            .unwrap();
++        assert_eq!(carrier.browser_mid, "3");
++        let browser = to_browser_answer(&answer, &signaled, &remote.browser_sdp).unwrap();
++        let browser = parse(&browser).unwrap();
++        let pairs: Vec<_> = browser
++            .media
++            .iter()
++            .filter_map(|line| Some((line.mid()?, line.value("ssrc-group")?)))
++            .collect();
++        assert_eq!(pairs, [("3-0", "FID 5080 5120"), ("3", "FID 5000 5040")]);
++
++        let reduced = answer.replace("2 5000 80 40", "1 5000 80 40");
++        let browser = to_browser_answer(&reduced, &signaled, &remote.browser_sdp).unwrap();
++        let browser = parse(&browser).unwrap();
++        let line = |mid: &str| browser.media.iter().find(|m| m.mid() == Some(mid)).unwrap();
++        assert_eq!(line("3").value("ssrc-group"), Some("FID 5000 5040"));
++        assert!(!line("3-0").has("ssrc") && !line("3-0").has("ssrc-group"));
++    }
++
++    #[test]
++    fn a_folded_share_keeps_the_base_on_the_carrier_with_numeric_neighbors() {
++        let offer = folded_carrier_neighbor_taken("applicationsharing-video")
++            .replace("BUNDLE 1 2 5 3 4", "BUNDLE 1 2 5 9 4")
++            .replace("a=mid:3", "a=mid:9")
++            .replace("a=x-multi-stream:2 1 1 1", "a=x-multi-stream:3 5000 80 40");
++        let remote = from_teams_offer(&offer).unwrap();
++        let browser = parse(&remote.browser_sdp).unwrap();
++        for (mid, pair) in [
++            ("9", "FID 5000 5040"),
++            ("7", "FID 5080 5120"),
++            ("8", "FID 5160 5200"),
++        ] {
++            let line = browser.media.iter().find(|m| m.mid() == Some(mid)).unwrap();
++            assert_eq!(line.value("ssrc-group"), Some(pair));
++        }
++    }
++
++    #[test]
++    fn a_folded_share_keeps_only_the_matching_explicit_retransmission_pair() {
++        let offer = folded_carrier_neighbor_taken("applicationsharing-video").replace(
++            "a=x-multi-stream:2 1 1 1",
++            "a=x-multi-stream:2 6000 100\r\na=ssrc-group:FID 6000 6050",
++        );
++        let remote = from_teams_offer(&offer).unwrap();
++        let browser = parse(&remote.browser_sdp).unwrap();
++        let extra = browser
++            .media
++            .iter()
++            .find(|m| m.mid() == Some("3-0"))
++            .unwrap();
++        assert!(!extra.has("ssrc-group"));
++        assert!(extra.value("ssrc").unwrap().starts_with("6100 "));
++        let carrier = browser.media.iter().find(|m| m.mid() == Some("3")).unwrap();
++        assert_eq!(carrier.value("ssrc-group"), Some("FID 6000 6050"));
++    }
++
++    #[test]
++    fn a_folded_share_cannot_claim_the_next_stream_as_its_retransmission() {
++        let offer = folded_carrier_neighbor_taken("applicationsharing-video").replace(
++            "a=x-multi-stream:2 1 1 1",
++            "a=x-multi-stream:2 6000 100\r\na=ssrc-group:FID 6000 6100",
++        );
++        let remote = from_teams_offer(&offer).unwrap();
++        let browser = parse(&remote.browser_sdp).unwrap();
++        for (mid, primary) in [("3", "6000 "), ("3-0", "6100 ")] {
++            let line = browser.media.iter().find(|m| m.mid() == Some(mid)).unwrap();
++            assert!(!line.has("ssrc-group"));
++            assert!(line.values("ssrc").all(|value| value.starts_with(primary)));
++            assert_eq!(line.values("ssrc").count(), 2);
++        }
++    }
++
++    #[test]
++    fn malformed_folded_share_ranges_do_not_invent_streams() {
++        for fields in ["2", "2 0 0", "2 4294967290 100 50", "2 4294967196 100 50"] {
++            let offer = folded_carrier_neighbor_taken("applicationsharing-video")
++                .replace("2 1 1 1", fields);
++            let remote = from_teams_offer(&offer).unwrap();
++            assert!(remote.plan().fold_groups.is_empty());
++            let browser = parse(&remote.browser_sdp).unwrap();
++            assert!(
++                browser
++                    .media
++                    .iter()
++                    .all(|m| !m.has("ssrc") && !m.has("ssrc-group"))
++            );
++        }
++    }
++
 +    #[test]
 +    fn a_folded_answer_keeps_one_teams_line_when_carrier_neighbors_are_taken() {
 +        for label in ["main-video", "applicationsharing-video"] {
-+            let offer = folded_carrier_neighbor_taken(label);
++            let offer = folded_carrier_neighbor_taken(label).replace("2 1 1 1", "2 5000 80 40");
 +            let remote = from_teams_offer(&offer).unwrap();
 +            let folded = remote
 +                .lines
@@ -12992,10 +15430,10 @@ index 0000000..59e5439
 +}
 diff --git a/crates/calling/src/send_control.rs b/crates/calling/src/send_control.rs
 new file mode 100644
-index 0000000..708686a
+index 0000000..b7f806d
 --- /dev/null
 +++ b/crates/calling/src/send_control.rs
-@@ -0,0 +1,636 @@
+@@ -0,0 +1,692 @@
 +use std::collections::{BTreeMap, HashMap};
 +use std::time::Instant;
 +
@@ -13184,6 +15622,35 @@ index 0000000..708686a
 +    scale
 +}
 +
++/// The largest size within `max_fs` macroblocks, `None` when the frame already fits.
++/// Width is rounded down to a multiple of 8 when possible so I420 luma and chroma strides
++/// stay 4-byte aligned for GPU compute shaders and encoders.
++pub fn fit_max_fs(width: u32, height: u32, max_fs: u32) -> Option<(u32, u32)> {
++    let scale = scale_for(width, height, max_fs);
++    if scale <= 1.0 {
++        return None;
++    }
++    let scaled_width = (f64::from(width) / scale) as u32;
++    let fitted_width = if scaled_width >= 8 {
++        scaled_width & !7
++    } else {
++        (scaled_width & !1).max(2)
++    };
++    let fitted_height = ((f64::from(height) / scale) as u32 & !1).max(2);
++    Some((fitted_width, fitted_height))
++}
++
++/// The largest frame any requested layer may send, in macroblocks; 0 when a layer has no limit.
++pub fn largest_max_fs(limits: &[SendLimit]) -> u32 {
++    limits
++        .iter()
++        .map(|limit| limit.max_fs)
++        .try_fold(0, |largest, max_fs| {
++            max_fs.map(|max_fs| largest.max(max_fs))
++        })
++        .unwrap_or(0)
++}
++
 +pub fn encoder_limits(limit: &SendLimit, frame: Option<(u32, u32)>) -> EncoderLimits {
 +    let scale_down_by = match (limit.max_fs, frame) {
 +        (Some(max_fs), Some((width, height))) => scale_for(width, height, max_fs),
@@ -13348,6 +15815,33 @@ index 0000000..708686a
 +    use serde_json::json;
 +
 +    use super::*;
++
++    #[test]
++    fn a_frame_shrinks_to_the_requested_macroblocks_and_then_needs_no_scaling() {
++        let (width, height) = fit_max_fs(1280, 720, 920).expect("shrinks");
++        assert_eq!((width % 8, height % 2), (0, 0));
++        assert!(macroblocks(f64::from(width), f64::from(height)) <= 920);
++        assert!(width >= 600 && height >= 340, "{width}x{height}");
++        assert_eq!(scale_for(width, height, 920), 1.0);
++        assert_eq!(fit_max_fs(width, height, 920), None);
++    }
++
++    #[test]
++    fn a_frame_within_the_limit_or_without_one_stays() {
++        assert_eq!(fit_max_fs(640, 360, 3600), None);
++        assert_eq!(fit_max_fs(1280, 720, 0), None);
++    }
++
++    #[test]
++    fn the_largest_layer_decides_and_an_unlimited_layer_lifts_the_limit() {
++        let layer = |max_fs| SendLimit {
++            max_fs,
++            ..SendLimit::default()
++        };
++        assert_eq!(largest_max_fs(&[layer(Some(240)), layer(Some(920))]), 920);
++        assert_eq!(largest_max_fs(&[layer(Some(240)), layer(None)]), 0);
++        assert_eq!(largest_max_fs(&[]), 0);
++    }
 +
 +    #[test]
 +    fn a_signaling_request_with_a_string_fmtp_is_read() {
@@ -13634,10 +16128,10 @@ index 0000000..708686a
 +}
 diff --git a/crates/calling/src/signaling.rs b/crates/calling/src/signaling.rs
 new file mode 100644
-index 0000000..a14cf18
+index 0000000..3f65e13
 --- /dev/null
 +++ b/crates/calling/src/signaling.rs
-@@ -0,0 +1,2393 @@
+@@ -0,0 +1,2599 @@
 +use std::collections::BTreeMap;
 +
 +use serde_json::{Map, Value, json};
@@ -13657,7 +16151,7 @@ index 0000000..a14cf18
 +use crate::trouter_events::{CallbackLinks, acceptance_links, acknowledgement_links};
 +use crate::video_layout::MediaDescription;
 +
-+pub const EPCONV_URL: &str = "https://api-emea.flightproxy.teams.microsoft.com/api/v2/epconv";
++pub const EPCONV_URL: &str = chatsvc::endpoints::DEFAULT_CONVERSATION_SERVICE;
 +pub const ECHO_BOT_MRI: &str = "28:cf28171e-fcfd-47e4-a1d6-79460b0b3ca0";
 +pub const CHATSVC_REGION: &str = "emea";
 +const CLIENT_HEADER: &str = "SkypeSpaces/1415/26091712213/os=windows; osVer=NT 10.0; deviceType=computer; browser=chrome; browserVer=155.0.0.0/TsCallingVersion=2026.36.01.5/Ovb=97a9cc3f0dd74681da27f28dfcebcf05da30ef6e";
@@ -13667,7 +16161,10 @@ index 0000000..a14cf18
 +const ONE_TO_ONE_THREAD_SUFFIX: &str = "@unq.gbl.spaces";
 +const DIRECT_REQUIRED_FEATURES: &str = "nonByPass";
 +const CLIENT_ENDPOINT_CAPABILITIES: u64 = 47150826;
-+const TEAMS_HOSTS: [HostRule; 1] = [HostRule::Domain("teams.microsoft.com")];
++const TEAMS_HOSTS: [HostRule; 2] = [
++    HostRule::Domain("teams.microsoft.com"),
++    HostRule::Domain("teams.microsoft.us"),
++];
 +const BACKEND_SUFFIX: &str = ".skype.com";
 +const AUTHZ_SCOPE_NAME: &str = "authorization.readwrite";
 +const FLIGHTPROXY_EP: &str = "https://api.flightproxy.teams.microsoft.com/api/v2/ep";
@@ -13702,7 +16199,6 @@ index 0000000..a14cf18
 +    "redirection",
 +    "end",
 +];
-+const AUDIO_MODALITIES: [&str; 1] = ["Audio"];
 +pub(crate) const MEETING_MESSAGE_ID: &str = "0";
 +const RAISE_HANDS: &str = "raiseHands";
 +const CANCEL_CODE: i64 = 487;
@@ -13805,6 +16301,15 @@ index 0000000..a14cf18
 +        .ok_or_else(|| Error::Signaling("link is not plain https".into()))
 +}
 +
++fn trusted_epconv_url(url: String) -> String {
++    let cleaned = url.trim_end_matches('/').to_owned();
++    if ensure_teams_url(&cleaned).is_ok() && cleaned.to_ascii_lowercase().contains("/epconv") {
++        cleaned
++    } else {
++        EPCONV_URL.to_owned()
++    }
++}
++
 +/// Bearer requests only go to Teams hosts; links come from server answers.
 +pub fn ensure_teams_url(url: &str) -> Result<()> {
 +    trusted_teams_url(url).map(|_| ())
@@ -13858,10 +16363,30 @@ index 0000000..a14cf18
 +    (!traced).then(|| format!("HTTP {status}"))
 +}
 +
++fn delivery_uncertain(response: &Result<ApiResponse>) -> bool {
++    match response {
++        // Native HTTP reports a transport failure as status zero.
++        Ok(response) => matches!(response.status, 0 | 408 | 500..=599),
++        Err(Error::Session(session::Error::WriteInterrupted(_))) => true,
++        Err(_) => false,
++    }
++}
++
 +/// Status plus a short body excerpt for the timeline and `Error::Signaling`.
 +pub(crate) fn signaling_failure_detail(status: u16, body: &str) -> String {
 +    let reason: String = body.chars().take(FAILURE_BODY_CHARS).collect();
 +    format!("HTTP {status} {reason}")
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum DescriptionsAnswer {
++    Accepted,
++    /// The mixer is still taking the call over and refused the change; it may be sent again.
++    EscalationInProgress,
++}
++
++fn escalation_in_progress(body: &Value) -> bool {
++    body["operationFailure"]["code"].as_i64() == Some(491)
 +}
 +
 +#[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -13882,6 +16407,7 @@ index 0000000..a14cf18
 +    timeline: Timeline,
 +    endpoint_state_sequence: std::sync::atomic::AtomicU32,
 +    state_sequence: std::sync::atomic::AtomicU32,
++    epconv_url: String,
 +}
 +
 +pub struct Invitation<'a> {
@@ -13932,6 +16458,16 @@ index 0000000..a14cf18
 +        routing: TenantRouting,
 +        timeline: Timeline,
 +    ) -> Self {
++        Self::with_epconv(session, poll_session, routing, timeline, EPCONV_URL)
++    }
++
++    pub fn with_epconv(
++        session: Session,
++        poll_session: Session,
++        routing: TenantRouting,
++        timeline: Timeline,
++        epconv_url: impl Into<String>,
++    ) -> Self {
 +        Signaling {
 +            session,
 +            poll_session,
@@ -13940,6 +16476,7 @@ index 0000000..a14cf18
 +            timeline,
 +            endpoint_state_sequence: std::sync::atomic::AtomicU32::new(2),
 +            state_sequence: std::sync::atomic::AtomicU32::new(0),
++            epconv_url: trusted_epconv_url(epconv_url.into()),
 +        }
 +    }
 +
@@ -13980,18 +16517,36 @@ index 0000000..a14cf18
 +        &self,
 +        session: &Session,
 +        label: &str,
++        request: Request,
++        trace: Option<&RequestTrace>,
++    ) -> Result<ApiResponse> {
++        let response = self.exchange_raw(session, request, trace).await?;
++        self.check_response(label, response, trace.is_some())
++    }
++
++    async fn exchange_raw(
++        &self,
++        session: &Session,
 +        mut request: Request,
 +        trace: Option<&RequestTrace>,
 +    ) -> Result<ApiResponse> {
 +        request.url = routed_url(&request.url)?;
 +        let requests = [request];
-+        let response = match trace {
++        Ok(match trace {
 +            Some(trace) => session.batch_traced(&requests, &ic3_scope(), trace).await?,
 +            None => session.batch(&requests, &ic3_scope()).await?,
 +        }
-+        .remove(0);
++        .remove(0))
++    }
++
++    fn check_response(
++        &self,
++        label: &str,
++        response: ApiResponse,
++        traced: bool,
++    ) -> Result<ApiResponse> {
 +        if response.is_success() {
-+            if let Some(line) = success_line(response.status, trace.is_some()) {
++            if let Some(line) = success_line(response.status, traced) {
 +                self.timeline.record(label, line);
 +            }
 +            return Ok(response);
@@ -13999,6 +16554,20 @@ index 0000000..a14cf18
 +        let detail = signaling_failure_detail(response.status, &response.body.to_string());
 +        self.timeline.record(label, detail.clone());
 +        Err(Error::Signaling(format!("{label} answered {detail}")))
++    }
++
++    /// A lost HTTP response does not cancel the offer. Its tagged answer
++    /// or rejection can still arrive through the callback channel.
++    pub(crate) async fn post_meeting_offer(&self, url: &str, body: Value) -> Result<()> {
++        let label = "POST mediaRenegotiation (same peer)";
++        let request = self.request(Method::Post, url, Some(body));
++        let response = self.exchange_raw(&self.session, request, None).await;
++        if delivery_uncertain(&response) {
++            self.timeline
++                .record(label, "delivery uncertain, awaiting callback");
++            return Ok(());
++        }
++        self.check_response(label, response?, false).map(|_| ())
 +    }
 +
 +    async fn send(
@@ -14052,7 +16621,7 @@ index 0000000..a14cf18
 +            .send_traced(
 +                "POST epconv",
 +                Method::Post,
-+                EPCONV_URL,
++                &self.epconv_url,
 +                epconv_body(invitation),
 +            )
 +            .await?;
@@ -14067,7 +16636,12 @@ index 0000000..a14cf18
 +    ) -> Result<Conversation> {
 +        let body = subscribe_body(from, callbacks, meeting);
 +        let response = self
-+            .send_traced("POST epconv subscribe", Method::Post, EPCONV_URL, body)
++            .send_traced(
++                "POST epconv subscribe",
++                Method::Post,
++                &self.epconv_url,
++                body,
++            )
 +            .await?;
 +        conversation_from(&response.body)
 +    }
@@ -14081,7 +16655,7 @@ index 0000000..a14cf18
 +    ) -> Result<(MeetingTarget, Conversation)> {
 +        let body = crate::join::resolve_body(from, callbacks, meeting_data);
 +        let response = self
-+            .send_traced("POST epconv resolve", Method::Post, EPCONV_URL, body)
++            .send_traced("POST epconv resolve", Method::Post, &self.epconv_url, body)
 +            .await?;
 +        let target = crate::join::target_from_answer(&response.body, meeting_data)?;
 +        Ok((target, conversation_from(&response.body)?))
@@ -14092,14 +16666,14 @@ index 0000000..a14cf18
 +        &self,
 +        subscribed: &Conversation,
 +        invitation: &Invitation<'_>,
++        prepared: bool,
 +    ) -> Result<Conversation> {
++        let mut body = epconv_body(invitation);
++        if prepared {
++            body["endpointState"]["endpointProperties"][PREHEAT] = json!(1);
++        }
 +        let response = self
-+            .send_traced(
-+                "POST join",
-+                Method::Post,
-+                &subscribed.controller,
-+                epconv_body(invitation),
-+            )
++            .send_traced("POST join", Method::Post, &subscribed.controller, body)
 +            .await?;
 +        Ok(joined_conversation(subscribed, &response.body))
 +    }
@@ -14116,16 +16690,34 @@ index 0000000..a14cf18
 +        from: &Participant,
 +        muted: bool,
 +    ) -> Result<()> {
-+        let body = json!({
++        let body = self.endpoint_state_body(from, muted);
++        let url = conversation.link("updateEndpointState")?;
++        self.post_json("POST updateEndpointState", url, body).await
++    }
++
++    /// Makes a prepared join a real one: from here on the others see the user.
++    pub async fn enter_prepared(
++        &self,
++        conversation: &Conversation,
++        from: &Participant,
++        muted: bool,
++    ) -> Result<()> {
++        let mut body = self.endpoint_state_body(from, muted);
++        body["endpointState"]["endpointProperties"][PREHEAT] = json!(0);
++        let url = conversation.link("updateEndpointState")?;
++        self.post_json("POST updateEndpointState, join", url, body)
++            .await
++    }
++
++    fn endpoint_state_body(&self, from: &Participant, muted: bool) -> Value {
++        json!({
 +            "from": from.wire(),
 +            "endpointState": {
 +                "endpointStateSequenceNumber": self.next_endpoint_sequence(),
 +                "endpointProperties": {"additionalEndpointProperties": {"infoShownInReportMode": "FullInformation"}},
 +                "state": {"isMuted": muted},
 +            },
-+        });
-+        let url = conversation.link("updateEndpointState")?;
-+        self.post_json("POST updateEndpointState", url, body).await
++        })
 +    }
 +
 +    fn next_state_sequence(&self) -> u32 {
@@ -14193,7 +16785,7 @@ index 0000000..a14cf18
 +        url: &str,
 +        descriptions: &[MediaDescription],
 +        request_id: u32,
-+    ) -> Result<()> {
++    ) -> Result<DescriptionsAnswer> {
 +        let body = json!({
 +            "UpdateMediaDescriptions": {
 +                "mediaDescriptions": {
@@ -14202,8 +16794,19 @@ index 0000000..a14cf18
 +                },
 +            },
 +        });
-+        self.post_json("POST updateMediaDescriptions", url, body)
-+            .await
++        let response = self
++            .exchange_raw(
++                &self.session,
++                self.request(Method::Post, url, Some(body)),
++                None,
++            )
++            .await?;
++        let in_progress = escalation_in_progress(&response.body);
++        match self.check_response("POST updateMediaDescriptions", response, false) {
++            Ok(_) => Ok(DescriptionsAnswer::Accepted),
++            Err(_) if in_progress => Ok(DescriptionsAnswer::EscalationInProgress),
++            Err(error) => Err(error),
++        }
 +    }
 +
 +    pub async fn add_echo_bot(
@@ -14512,6 +17115,7 @@ index 0000000..a14cf18
 +                captions::COMMAND_SCRIPT,
 +                &arguments,
 +                false,
++                true,
 +            )
 +            .await?;
 +        let status = answer["status"].as_u64().unwrap_or_default();
@@ -14743,6 +17347,9 @@ index 0000000..a14cf18
 +        "enableGroupCallMeetupGeneration": false,
 +    })
 +}
++
++/// 1 while the user is still in the join preview, 0 with the click.
++const PREHEAT: &str = "preheatProperties";
 +
 +pub(crate) fn endpoint_state() -> Value {
 +    json!({
@@ -15045,10 +17652,21 @@ index 0000000..a14cf18
 +    callbacks: &CallbackLinks,
 +    answer_sdp: &str,
 +    media_leg_id: &str,
++    sharing: bool,
 +) -> Value {
++    // A mixer re-offer during hold must not advertise Audio alongside an
++    // answer with every media direction inactive. Otherwise, like the Teams web
++    // client, a media answer says we view screen shares, or that we share while
++    // our own share runs. Without `ScreenViewer` the mixer accepts a screen
++    // source request but forwards no screen video.
++    let modalities = if crate::hold::is_hold(answer_sdp).unwrap_or(false) {
++        Vec::new()
++    } else {
++        crate::hold::offer_modalities(false, sharing)
++    };
 +    json!({
 +        "mediaAnswer": {
-+            "callModalities": AUDIO_MODALITIES,
++            "callModalities": modalities,
 +            "sender": from.wire(),
 +            "links": {"mediaAcknowledgement": callbacks.call("mediaAcknowledgement")},
 +            "clientContentForMediaController": media_controller_links(callbacks),
@@ -15306,7 +17924,9 @@ index 0000000..a14cf18
 +        format!("19:{self_object_id}_{bot_id}@unq.gbl.spaces"),
 +        format!("19:{bot_id}_{self_object_id}@unq.gbl.spaces"),
 +    ] {
-+        let url = chatsvc::conversations::thread_url(CHATSVC_REGION, &thread_id);
++        let url = chatsvc::endpoints::resolve(session).await.rewrite_url(
++            &chatsvc::conversations::thread_url(CHATSVC_REGION, &thread_id),
++        );
 +        let response = session
 +            .batch(&[Request::get(url)], &ic3_scope())
 +            .await?
@@ -15344,6 +17964,30 @@ index 0000000..a14cf18
 +#[cfg(test)]
 +mod tests {
 +    use super::*;
++
++    #[test]
++    fn interrupted_meeting_offers_wait_for_a_callback_but_rejections_do_not() {
++        let response = |status| {
++            Ok(ApiResponse {
++                status,
++                body: Value::Null,
++                retry_after: None,
++            })
++        };
++        for status in [0, 408, 502, 504] {
++            assert!(delivery_uncertain(&response(status)));
++        }
++        let interrupted = session::Error::WriteInterrupted("connection lost".into());
++        assert!(delivery_uncertain(&Err(Error::Session(interrupted))));
++        let before_dispatch = session::Error::Cdp("websocket connect failed".into());
++        assert!(!delivery_uncertain(&Err(Error::Session(before_dispatch))));
++        for status in [200, 400, 403, 409] {
++            assert!(!delivery_uncertain(&response(status)));
++        }
++        assert!(!delivery_uncertain(&Err(Error::Session(
++            session::Error::NoAppTab
++        ))));
++    }
 +
 +    #[test]
 +    fn only_an_untraced_success_writes_a_plain_status_line() {
@@ -15456,6 +18100,20 @@ index 0000000..a14cf18
 +            .is_ok()
 +        );
 +        assert!(ensure_teams_url(EPCONV_URL).is_ok());
++        assert!(
++            ensure_teams_url("https://api-amer.flightproxy.teams.microsoft.com/api/v2/epconv")
++                .is_ok()
++        );
++        assert_eq!(
++            trusted_epconv_url(
++                "https://api-amer.flightproxy.teams.microsoft.com/api/v2/epconv/".into()
++            ),
++            "https://api-amer.flightproxy.teams.microsoft.com/api/v2/epconv"
++        );
++        assert_eq!(
++            trusted_epconv_url("https://evil.example/api/v2/epconv".into()),
++            EPCONV_URL
++        );
 +        assert!(ensure_teams_url("https://teams.microsoft.com/trap/tokens").is_ok());
 +        assert!(ensure_teams_url("https://conv-euno-06-prod-aks.conv.skype.com/conv/1").is_err());
 +        assert!(ensure_teams_url("https://evil.example/?x=.teams.microsoft.com").is_err());
@@ -15904,6 +18562,17 @@ index 0000000..a14cf18
 +    }
 +
 +    #[test]
++    fn only_an_escalation_in_progress_refusal_may_be_sent_again() {
++        let refused = json!({"operationFailure": {"reason": "clientError", "code": 491, "subCode": 10027, "phrase": "Escalation in progress."}});
++        assert!(escalation_in_progress(&refused));
++        let other = json!({"operationFailure": {"reason": "clientError", "code": 415}});
++        assert!(!escalation_in_progress(&other));
++        let offer_glare = json!({"mediaNegotiationFailure": {"code": 491}});
++        assert!(!escalation_in_progress(&offer_glare));
++        assert!(!escalation_in_progress(&Value::Null));
++    }
++
++    #[test]
 +    fn a_refused_offer_says_why() {
 +        let body = negotiation_failure_body(&from(), "call-1", NegotiationFailure::InProgress);
 +        assert_eq!(body["mediaNegotiationFailure"]["code"], 491);
@@ -15975,12 +18644,43 @@ index 0000000..a14cf18
 +                .unwrap()
 +                .ends_with("/call/rejection/")
 +        );
-+        let answer = escalation_answer_body(&from, &callbacks, "v=0\r\n", "AB");
++        let active = "v=0\r\nm=audio 9 RTP/SAVP 111\r\na=sendrecv\r\n";
++        let answer = escalation_answer_body(&from, &callbacks, active, "AB", false);
++        assert_eq!(
++            answer["mediaAnswer"]["callModalities"],
++            json!(["Audio", "ScreenViewer"])
++        );
++        let held = escalation_answer_body(
++            &from,
++            &callbacks,
++            &crate::hold::all_inactive(active),
++            "AB",
++            false,
++        );
++        assert_eq!(held["mediaAnswer"]["callModalities"], json!([]));
 +        assert!(
 +            answer["mediaAnswer"]["links"]["mediaAcknowledgement"]
 +                .as_str()
 +                .unwrap()
 +                .ends_with("/call/mediaAcknowledgement/")
++        );
++    }
++
++    #[test]
++    fn an_escalation_answer_says_it_views_screen_shares() {
++        let answer = escalation_answer_body(&from(), &callbacks(), "v=0\r\n", "AB", false);
++        assert_eq!(
++            answer["mediaAnswer"]["callModalities"],
++            json!(["Audio", "ScreenViewer"])
++        );
++    }
++
++    #[test]
++    fn an_escalation_answer_while_we_share_says_it_shares() {
++        let answer = escalation_answer_body(&from(), &callbacks(), "v=0\r\n", "AB", true);
++        assert_eq!(
++            answer["mediaAnswer"]["callModalities"],
++            json!(["Audio", "ScreenSharer"])
 +        );
 +    }
 +
@@ -17458,10 +20158,10 @@ index 0000000..a54f0d3
 +pub fn install_subprocess_probe() {}
 diff --git a/crates/calling/src/video_frame.rs b/crates/calling/src/video_frame.rs
 new file mode 100644
-index 0000000..143950e
+index 0000000..80cafbc
 --- /dev/null
 +++ b/crates/calling/src/video_frame.rs
-@@ -0,0 +1,260 @@
+@@ -0,0 +1,309 @@
 +//! Stub video frame types: an owned I420 buffer with pure-Rust conversion,
 +//! replacing the libwebrtc-backed buffers of the real implementation.
 +
@@ -17608,7 +20308,15 @@ index 0000000..143950e
 +    }
 +}
 +
++#[derive(Default)]
++struct CameraIdentity {
++    binding: Option<crate::camera::CameraBinding>,
++    key: Option<String>,
++    queued_picks: usize,
++}
++
 +pub struct VideoHub {
++    camera: Mutex<CameraIdentity>,
 +    frames: Mutex<HashMap<VideoKey, Arc<VideoPicture>>>,
 +    pending: AtomicBool,
 +    notify: UnboundedSender<CallUpdate>,
@@ -17617,20 +20325,61 @@ index 0000000..143950e
 +impl VideoHub {
 +    pub fn new(notify: UnboundedSender<CallUpdate>) -> Arc<Self> {
 +        Arc::new(VideoHub {
++            camera: Mutex::default(),
 +            frames: Mutex::default(),
 +            pending: AtomicBool::new(false),
 +            notify,
 +        })
 +    }
 +
++    /// The device behind the self-view, independent of later default changes.
++    pub fn camera_key(&self) -> Option<String> {
++        self.camera.lock().expect("camera key lock").key.clone()
++    }
++
++    pub fn camera_identity(&self) -> (Option<String>, Option<crate::camera::CameraBinding>) {
++        let camera = self.camera.lock().expect("camera key lock");
++        (camera.key.clone(), camera.binding.clone())
++    }
++
++    /// Keep the separate preview suspended until the media loop processes
++    /// every pick, including a pick that keeps the existing capture.
++    pub fn queue_camera_pick(&self) {
++        self.camera.lock().expect("camera key lock").queued_picks += 1;
++    }
++
++    pub fn finish_camera_pick(&self) {
++        let mut camera = self.camera.lock().expect("camera key lock");
++        camera.queued_picks = camera.queued_picks.saturating_sub(1);
++    }
++
++    pub fn camera_pick_pending(&self) -> bool {
++        self.camera.lock().expect("camera key lock").queued_picks != 0
++    }
++
 +    pub fn publish(&self, key: VideoKey, picture: VideoPicture) {
-+        self.frames
-+            .lock()
-+            .expect("video frames lock")
-+            .insert(key, Arc::new(picture));
++        self.publish_if(key, picture, || true);
++    }
++
++    /// Publishes only if `current` holds while the frames are locked, so a frame checked
++    /// before a `forget` cannot land after it.
++    pub fn publish_if(
++        &self,
++        key: VideoKey,
++        picture: VideoPicture,
++        current: impl FnOnce() -> bool,
++    ) -> bool {
++        {
++            let mut frames = self.frames.lock().expect("video frames lock");
++            if !current() {
++                return false;
++            }
++            frames.insert(key, Arc::new(picture));
++        }
 +        if !self.pending.swap(true, Ordering::SeqCst) {
 +            let _ = self.notify.send(CallUpdate::VideoReady);
 +        }
++        true
 +    }
 +
 +    pub fn drain(&self) -> Vec<(VideoKey, Arc<VideoPicture>)> {
@@ -18206,12 +20955,13 @@ index 0000000..0bc4826
 +}
 diff --git a/crates/calling/src/whiteboard.rs b/crates/calling/src/whiteboard.rs
 new file mode 100644
-index 0000000..f22f948
+index 0000000..925c010
 --- /dev/null
 +++ b/crates/calling/src/whiteboard.rs
-@@ -0,0 +1,173 @@
+@@ -0,0 +1,459 @@
 +use serde_json::Value;
 +use session::{Method, Request, SPACES, Scope, Session};
++use url::Url;
 +
 +use crate::error::{Error, Result};
 +use crate::signaling::{CHATSVC_REGION, MeetingTarget};
@@ -18219,6 +20969,15 @@ index 0000000..f22f948
 +
 +const WHITEBOARD_HOST: &str = "whiteboard.microsoft.com";
 +const BOARD_SCOPE: &str = "user_impersonation";
++const SHARE_URL_KEYS: [&str; 6] = [
++    "url",
++    "shareUrl",
++    "webUrl",
++    "documentUrl",
++    "contentUrl",
++    "presentationUrl",
++];
++const SHARE_SUBJECT_KEYS: [&str; 3] = ["title", "fileName", "documentName"];
 +
 +#[derive(Debug, Clone, PartialEq, Eq)]
 +pub struct ContentShare {
@@ -18229,24 +20988,80 @@ index 0000000..f22f948
 +    pub whiteboard: bool,
 +}
 +
++impl ContentShare {
++    pub fn has_share_url(&self) -> bool {
++        self.url.as_deref().is_some_and(is_web_url)
++    }
++
++    /// Whiteboard shares always surface (even before a link arrives); other content shares
++    /// (such as PowerPoint Live or shared documents) surface when they carry a web link.
++    pub fn is_supported(&self) -> bool {
++        self.whiteboard || self.has_share_url()
++    }
++}
++
++fn is_web_url(raw: &str) -> bool {
++    Url::parse(raw.trim()).ok().is_some_and(|url| {
++        matches!(url.scheme(), "https" | "http")
++            && url.host_str().is_some_and(|host| !host.is_empty())
++    })
++}
++
 +/// A whiteboard share is told apart by the board host in the share URL or by its name.
 +fn is_whiteboard(identifier: &str, subject: &str, url: Option<&str>) -> bool {
 +    let named = |text: &str| text.to_ascii_lowercase().contains("whiteboard");
-+    url.is_some_and(|url| url.contains(WHITEBOARD_HOST)) || named(identifier) || named(subject)
++    let board_host = url.is_some_and(|raw| {
++        Url::parse(raw.trim()).ok().is_some_and(|parsed| {
++            parsed.host_str().is_some_and(|host| {
++                host.eq_ignore_ascii_case(WHITEBOARD_HOST)
++                    || host
++                        .to_ascii_lowercase()
++                        .ends_with(&format!(".{WHITEBOARD_HOST}"))
++            })
++        })
++    });
++    board_host || named(identifier) || named(subject)
++}
++
++fn first_web_url(root: &Value, keys: &[&str]) -> Option<String> {
++    keys.iter().find_map(|key| {
++        find_key(root, key)
++            .and_then(Value::as_str)
++            .map(str::trim)
++            .filter(|value| is_web_url(value))
++            .map(str::to_owned)
++    })
++}
++
++fn first_non_empty(root: &Value, keys: &[&str]) -> Option<String> {
++    keys.iter().find_map(|key| {
++        find_key(root, key)
++            .and_then(Value::as_str)
++            .map(str::trim)
++            .filter(|value| !value.is_empty())
++            .map(str::to_owned)
++    })
 +}
 +
 +pub fn content_share(body: &Value) -> Option<ContentShare> {
-+    let state = find_key(body, "sessionState")?;
++    let raw_state = find_key(body, "sessionState")?;
++    let parsed_state = raw_state
++        .as_str()
++        .and_then(|text| serde_json::from_str::<Value>(text).ok());
++    let state = parsed_state.as_ref().unwrap_or(raw_state);
 +    let text = |key: &str| {
 +        find_key(body, key)
 +            .and_then(Value::as_str)
++            .map(str::trim)
 +            .unwrap_or_default()
 +            .to_owned()
 +    };
-+    let url = state["url"]
-+        .as_str()
-+        .filter(|url| !url.is_empty())
-+        .map(str::to_owned);
++    let url = first_web_url(state, &SHARE_URL_KEYS).or_else(|| {
++        first_web_url(
++            body,
++            &["shareUrl", "webUrl", "documentUrl", "presentationUrl"],
++        )
++    });
 +    let presenter = find_key(body, "presenter").and_then(|presenter| match presenter {
 +        Value::String(mri) => Some(mri.clone()),
 +        other => other["id"]
@@ -18254,14 +21069,76 @@ index 0000000..f22f948
 +            .or_else(|| other["mri"].as_str())
 +            .map(str::to_owned),
 +    });
-+    let (identifier, subject) = (text("identifier"), text("subject"));
++    let identifier = text("identifier");
++    let explicit_subject = text("subject");
++    let whiteboard = is_whiteboard(&identifier, &explicit_subject, url.as_deref());
++    let subject = if explicit_subject.is_empty() {
++        first_non_empty(state, &SHARE_SUBJECT_KEYS).unwrap_or_default()
++    } else {
++        explicit_subject
++    };
 +    Some(ContentShare {
 +        session_id: text("sessionId"),
 +        presenter,
-+        whiteboard: is_whiteboard(&identifier, &subject, url.as_deref()),
 +        subject,
 +        url,
++        whiteboard,
 +    })
++}
++
++/// Applies a `contentSharingUpdate` to the active share, merging same-session deltas
++/// and clearing stale shares when a new unsupported session replaces them.
++/// Returns `true` when `current` changed and should be emitted to the UI.
++pub fn apply_content_share_update(current: &mut Option<ContentShare>, body: &Value) -> bool {
++    let Some(next) = content_share(body) else {
++        return false;
++    };
++    let same_session = current
++        .as_ref()
++        .is_some_and(|prev| !prev.session_id.is_empty() && prev.session_id == next.session_id);
++    let updated = if same_session {
++        let prev = current.as_ref().expect("checked above");
++        let merged = ContentShare {
++            session_id: prev.session_id.clone(),
++            presenter: next.presenter.or_else(|| prev.presenter.clone()),
++            subject: if next.subject.is_empty() {
++                prev.subject.clone()
++            } else {
++                next.subject
++            },
++            url: next.url.or_else(|| prev.url.clone()),
++            whiteboard: prev.whiteboard || next.whiteboard,
++        };
++        merged.is_supported().then_some(merged)
++    } else if next.is_supported() {
++        Some(next)
++    } else {
++        None
++    };
++    if *current == updated {
++        return false;
++    }
++    *current = updated;
++    true
++}
++
++/// Applies a `contentSharingEnd` to the active share. Ignores end notifications
++/// whose `sessionId` belongs to a different session. Returns `true` when cleared.
++pub fn apply_content_share_end(current: &mut Option<ContentShare>, body: &Value) -> bool {
++    let Some(prev) = current.as_ref() else {
++        return false;
++    };
++    let ended_session = find_key(body, "sessionId")
++        .and_then(Value::as_str)
++        .map(str::trim)
++        .filter(|id| !id.is_empty());
++    let matches_active =
++        ended_session.is_none_or(|id| prev.session_id.is_empty() || prev.session_id == id);
++    if !matches_active {
++        return false;
++    }
++    *current = None;
++    true
 +}
 +
 +pub(crate) fn encoded(component: &str) -> String {
@@ -18291,9 +21168,12 @@ index 0000000..f22f948
 +    target: &MeetingTarget,
 +    meeting_title: &str,
 +) -> Result<String> {
++    let url = chatsvc::endpoints::resolve(session)
++        .await
++        .rewrite_url(&board_url(target, meeting_title));
 +    let request = Request {
 +        method: Method::Get,
-+        ..Request::get(board_url(target, meeting_title))
++        ..Request::get(url)
 +    };
 +    let response = session
 +        .send(request, &Scope::new(SPACES, BOARD_SCOPE))
@@ -18364,6 +21244,161 @@ index 0000000..f22f948
 +        assert!(parsed.url.is_none());
 +        assert!(parsed.whiteboard);
 +        assert!(content_share(&json!({"sessionId": "s"})).is_none());
++    }
++
++    #[test]
++    fn a_document_share_with_a_web_url_is_supported_and_non_web_shares_are_ignored() {
++        let deck = content_share(&share(
++            "https://contoso.sharepoint.com/sites/eng/Q3-slides.pptx",
++            "Q3 slides.pptx",
++        ))
++        .unwrap();
++        assert!(!deck.whiteboard);
++        assert!(deck.is_supported());
++        assert_eq!(deck.subject, "Q3 slides.pptx");
++
++        let alt_keys = json!({
++            "sessionId": "s-2",
++            "presenter": "8:orgid:bo",
++            "identifier": "powerpoint-live",
++            "sessionState": {
++                "shareUrl": "https://contoso.sharepoint.com/decks/review",
++                "fileName": "Architecture.pptx"
++            }
++        });
++        let parsed = content_share(&alt_keys).unwrap();
++        assert!(!parsed.whiteboard);
++        assert!(parsed.is_supported());
++        assert_eq!(parsed.subject, "Architecture.pptx");
++        assert_eq!(
++            parsed.url.as_deref(),
++            Some("https://contoso.sharepoint.com/decks/review")
++        );
++
++        let encoded_state = json!({
++            "sessionId": "s-3",
++            "presenter": "8:orgid:bo",
++            "identifier": "powerpoint-live",
++            "sessionState": "{\"webUrl\":\"https://contoso.sharepoint.com/decks/q4\",\"title\":\"Q4 Plan\"}"
++        });
++        let parsed = content_share(&encoded_state).unwrap();
++        assert!(parsed.is_supported());
++        assert_eq!(parsed.subject, "Q4 Plan");
++
++        for rejected in [
++            json!({"sessionId": "s", "identifier": "app", "sessionState": {}}),
++            json!({"sessionId": "s", "identifier": "app", "sessionState": {"url": "javascript:alert(1)"}}),
++            json!({"sessionId": "s", "identifier": "app", "sessionState": {"url": "file:///etc/passwd"}}),
++            json!({"sessionId": "s", "identifier": "app", "sessionState": {"url": "ms-word:ofe|u|https://attacker.example/a.docx"}}),
++            json!({"sessionId": "s", "identifier": "app", "sessionState": {"url": "not-a-url"}}),
++        ] {
++            let parsed = content_share(&rejected).unwrap();
++            assert!(!parsed.whiteboard);
++            assert!(!parsed.is_supported(), "should reject {rejected}");
++            assert!(
++                parsed.url.is_none(),
++                "non-web url should be dropped for {rejected}"
++            );
++        }
++    }
++
++    #[test]
++    fn non_web_url_never_shadows_web_url_or_bypasses_whiteboard_safety() {
++        let shadowed = json!({
++            "sessionId": "s-4",
++            "presenter": "8:orgid:ana",
++            "identifier": "powerpoint-live",
++            "sessionState": {
++                "url": "ms-powerpoint:ofe|u|https://contoso.sharepoint.com/deck.pptx",
++                "presentation": {
++                    "webUrl": "https://contoso.sharepoint.com/decks/q4",
++                    "fileName": "Nested.pptx"
++                }
++            }
++        });
++        let parsed = content_share(&shadowed).unwrap();
++        assert!(!parsed.whiteboard);
++        assert_eq!(
++            parsed.url.as_deref(),
++            Some("https://contoso.sharepoint.com/decks/q4")
++        );
++        assert_eq!(parsed.subject, "Nested.pptx");
++
++        let spoofed_host = share("https://evil.example/whiteboard.microsoft.com/x", "Slides");
++        let parsed = content_share(&spoofed_host).unwrap();
++        assert!(!parsed.whiteboard);
++
++        let unsafe_wb = share(
++            "ms-word:ofe|u|https://attacker.example/x.docx",
++            "Whiteboard",
++        );
++        let parsed = content_share(&unsafe_wb).unwrap();
++        assert!(parsed.whiteboard);
++        assert!(parsed.url.is_none());
++    }
++
++    #[test]
++    fn share_updates_merge_same_session_deltas_clear_stale_shares_and_match_end_session() {
++        let mut active = None;
++        assert!(apply_content_share_update(
++            &mut active,
++            &share("https://contoso.sharepoint.com/deck.pptx", "Deck.pptx"),
++        ));
++        assert_eq!(active.as_ref().unwrap().subject, "Deck.pptx");
++
++        // Same-session slide change omitting url & subject preserves both.
++        let delta = json!({
++            "sessionId": "s-1",
++            "identifier": "app-id",
++            "sessionState": {"slide": 3}
++        });
++        assert!(!apply_content_share_update(&mut active, &delta));
++        assert_eq!(
++            active.as_ref().unwrap().url.as_deref(),
++            Some("https://contoso.sharepoint.com/deck.pptx")
++        );
++        assert_eq!(active.as_ref().unwrap().subject, "Deck.pptx");
++
++        // Out-of-order end for a different session does not clear the active share.
++        assert!(!apply_content_share_end(
++            &mut active,
++            &json!({"sessionId": "s-old"}),
++        ));
++        assert!(active.is_some());
++
++        // A new unsupported session clears the previous stale share.
++        assert!(apply_content_share_update(
++            &mut active,
++            &json!({"sessionId": "s-2", "identifier": "app", "sessionState": {}}),
++        ));
++        assert!(active.is_none());
++
++        // Matching end clears an active share, and empty end also clears it.
++        assert!(apply_content_share_update(
++            &mut active,
++            &share("https://contoso.sharepoint.com/deck.pptx", "Deck.pptx"),
++        ));
++        assert!(apply_content_share_end(
++            &mut active,
++            &json!({"sessionId": "s-1"}),
++        ));
++        assert!(active.is_none());
++        assert!(!apply_content_share_end(&mut active, &Value::Null));
++    }
++
++    #[test]
++    fn fallback_filename_mentioning_whiteboard_is_not_classified_as_a_whiteboard() {
++        let body = json!({
++            "sessionId": "s-wb-doc",
++            "identifier": "com.microsoft.teamspace.tab.powerpoint",
++            "sessionState": {
++                "fileName": "Whiteboard training.pptx",
++                "webUrl": "https://contoso.sharepoint.com/sites/eng/Whiteboard%20training.pptx"
++            }
++        });
++        let share = content_share(&body).expect("document share");
++        assert!(!share.whiteboard);
++        assert_eq!(share.subject, "Whiteboard training.pptx");
 +    }
 +
 +    #[test]

@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec 24 06:08:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.12.0:
+  * Agents can edit, delete and react to messages, and act only for
+    the session the user started
+  * Calendar: colleagues' calendars, meeting rooms and locations; a
+    crafted event or CalDAV server can no longer stall, crash or
+    redirect it
+  * Search follows Teams' order, message links open in the app;
+    previews show the real domain, crafted messages/cards cannot
+    stall or flood it
+  * Cards only open the app's domains and get only its sign-in
+    token; images load through Teams, downloads are marked
+  * Downloads dialog, faster chats, one notifications switch, Teams
+    Free sections, theme files, tray presence, GCC sign-in
+  * Update signatures must bind the version; rmcp, quick-xml and
+    rusqlite 0.44 security upgrades (rusqlite unbundled as before)
+  * Chat-only build unchanged: calling stack remains excised
+    (rebased stub): rusty-teams-0.9.0-calling-excision.patch
+  * Many more fixes and improvements; see upstream's release notes
+    for the full list
+
+-------------------------------------------------------------------
 Sat Dec 19 07:45:37 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.11.0:

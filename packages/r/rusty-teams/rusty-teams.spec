@@ -16,10 +16,10 @@
 #
 
 Name:           rusty-teams
-Version:        0.11.0
+Version:        0.12.0
 Release:        0
 Summary:        Native Microsoft Teams chat client (chat-only build)
-# Legal-Review-Notice: licence set re-derived against the vendored tree linked into teams ("cargo tree -p app -e normal", 902 crates):
+# Legal-Review-Notice: licence set re-derived against the vendored tree linked into teams ("cargo tree -p app -e normal", 941 crates):
 #  - MPL-2.0 covers cssparser, cssparser-macros, dtoa-short, option-ext, selectors, spellbook and the symphonia crates; section 3.2 source availability via vendor.tar.zst in the src.rpm.
 #  - OFL-1.1 covers the fonts under crates/app/assets/fonts, embedded in the binary; Unicode-3.0 is linked as-is.
 #  - self_cell is "Apache-2.0 OR GPL-2.0-only"; the Apache-2.0 side is taken, so no GPL code is linked.
@@ -28,10 +28,10 @@ Summary:        Native Microsoft Teams chat client (chat-only build)
 License:        MIT AND Apache-2.0 AND MPL-2.0 AND OFL-1.1 AND Unicode-3.0
 URL:            https://github.com/danieldaeschle/rusty-teams
 # Repacked source -- see README.suse-maint.md for full provenance.
-# Source-Binary-Exception: rusty-teams-0.11.0.tar.zst:crates/app/assets/fonts/*.ttf -- data assets: OFL-1.1 fonts embedded by the application
-# Source-Binary-Exception: rusty-teams-0.11.0.tar.zst:crates/app/assets/icon/teams-fast.ico -- other-platform: Windows icon, unused on Linux
-# Source-Binary-Exception: rusty-teams-0.11.0.tar.zst:crates/app/assets/icon/*.png -- data assets: application icon
-# Source-Binary-Exception: rusty-teams-0.11.0.tar.zst:crates/app/assets/fluent-emoji/*.png -- data assets: emoji images embedded by the application
+# Source-Binary-Exception: rusty-teams-0.12.0.tar.zst:crates/app/assets/fonts/*.ttf -- data assets: OFL-1.1 fonts embedded by the application
+# Source-Binary-Exception: rusty-teams-0.12.0.tar.zst:crates/app/assets/icon/teams-fast.ico -- other-platform: Windows icon, unused on Linux
+# Source-Binary-Exception: rusty-teams-0.12.0.tar.zst:crates/app/assets/icon/*.png -- data assets: application icon
+# Source-Binary-Exception: rusty-teams-0.12.0.tar.zst:crates/app/assets/fluent-emoji/*.png -- data assets: emoji images embedded by the application
 # Source-Binary-Exception: vendor.tar.zst:vendor/*/pregenerated/* -- other-platform: Windows objects in vendored crates, unused on Linux
 # Source-Binary-Exception: vendor.tar.zst:vendor/aws-lc-sys/builder/prebuilt-nasm/* -- other-platform: Windows MSVC objects, unused on Linux (Linux builds compile aws-lc from C sources)
 # Source-Binary-Exception: vendor.tar.zst:vendor/libloading/tests/*.dll -- other-platform: Windows DLLs loaded only by libloading's Windows test runs, unused on Linux
@@ -96,7 +96,7 @@ install -D -m 0755 target/release/teams %{buildroot}%{_bindir}/teams
 install -D -m 0644 packaging/linux/rusty-teams.desktop %{buildroot}%{_datadir}/applications/rusty-teams.desktop
 install -d %{buildroot}%{_datadir}/icons/hicolor
 cp -a packaging/linux/hicolor/. %{buildroot}%{_datadir}/icons/hicolor/
-sed -e 's/@VERSION@/%{version}/g' -e 's/@DATE@/2026-12-19/' packaging/linux/rusty-teams.metainfo.xml.in > io.github.danieldaeschle.RustyTeams.metainfo.xml
+sed -e 's/@VERSION@/%{version}/g' -e 's/@DATE@/2026-12-24/' packaging/linux/rusty-teams.metainfo.xml.in > io.github.danieldaeschle.RustyTeams.metainfo.xml
 install -D -m 0644 io.github.danieldaeschle.RustyTeams.metainfo.xml %{buildroot}%{_datadir}/metainfo/io.github.danieldaeschle.RustyTeams.metainfo.xml
 install -D -m 0644 %{_sourcedir}/README.suse-maint.md %{buildroot}%{_docdir}/%{name}/README.suse-maint.md
 

@@ -1,7 +1,7 @@
 # rusty-teams — openSUSE packaging notes
 
-Source0 is a **repacked** upstream v0.11.0
-(7e1ad6c0841b88401548415456709b45fc1c8ac4,
+Source0 is a **repacked** upstream v0.12.0
+(ce8c7e897dfea9b9b1c6b3e8fb5dd9d44e1d3d6b,
 github.com/danieldaeschle/rusty-teams@master, MIT).
 
 ## What was removed from the tarball
@@ -10,19 +10,20 @@ The upstream calling stack cannot be built in OBS:
 `vendor/webrtc-sys/build.rs` downloads a prebuilt libwebrtc
 (`download_webrtc()`, LK_CUSTOM_WEBRTC zip) at build time, and
 there is no system libwebrtc to link against. The repack therefore
-removes, relative to the upstream v0.11.0 tree:
+removes, relative to the upstream v0.12.0 tree:
 
 - `crates/calling/` — the real calling implementation, including
   `assets/modnet_webcam_portrait_matting.onnx` and
   `assets/selfie_segmentation_landscape.onnx`;
 - `vendor/webrtc-sys/`, `vendor/webrtc-sys-build/`,
-  `vendor/libwebrtc/`, `vendor/nokhwa/`,
+  `vendor/libwebrtc/`, `vendor/nokhwa/`, `vendor/nokhwa-core/`,
   `vendor/nokhwa-bindings-linux/`, `vendor/nokhwa-bindings-macos/`,
   `vendor/nokhwa-bindings-windows/`;
 - `vendor/deep_filter/` — including
   `models/DeepFilterNet3_onnx.tar.gz`;
-- `spikes/` (workspace-excluded prototypes), `tools/` (the
-  ONNX-runtime DLL side tool) and `.github/scripts/flake_webrtc*`.
+- `spikes/` (workspace-excluded prototypes; absent in v0.12.0),
+  `tools/` (the ONNX-runtime DLL side tool) and
+  `.github/scripts/flake_webrtc*`.
 
 Also in the repack: the `[patch.crates-io]` entries for the removed
 vendored crates are dropped from the root `Cargo.toml`; the x86_64
@@ -50,16 +51,17 @@ from the 0.9.0 packaging) applies on top of the repack and:
   `Cargo.toml`) so the system sqlite3 is used
   (`BuildRequires: pkgconfig(sqlite3)`).
 
-No application code (`crates/app`, `crates/app-state`,
-`crates/app-call-model`, `crates/app-base`) is modified.
+No application code outside `crates/calling` is modified (the
+root `Cargo.toml` rusqlite unbundle above aside).
 
 ## Vendoring
 
 `vendor.tar.zst` was generated with the `cargo_vendor` service
 (`update=false`, `filter=true`) against the patched tree — apply
 Patch0 to the extracted sources before re-vendoring; the service
-does not apply patches itself. The six remaining
+does not apply patches itself. The seven remaining
 `[patch.crates-io]` path forks (gpui-base, gpui-component,
-gpui-pre, gpui-pre-wgpu, gpui-pre-linux, xim-ctext) stay in
+gpui-pre, gpui-pre-wgpu, gpui-pre-linux, gpui-pre-macos,
+xim-ctext) stay in
 `Source0` under `vendor/`; `cargo vendor` does not copy path-patched
 crates, and the build resolves them from there.
