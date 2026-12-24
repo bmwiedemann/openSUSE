@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Wed Dec 23 10:29:49 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 9.1.0:
+  * Bug Fixes
+    - graphql: Raise GitlabGraphQLError instead of the gql error
+      (3d89ad1)
+  * Documentation
+    - ai_policy: Add an AI attribution policy to CONTRIBUTING.rst
+      (55ed693)
+    - contributing: Add policy on automated AI contributions
+      (7eb4ec0)
+  * Features
+    - broadcast_messages: Allow using the 'theme' API attribute
+      (5ecf3b6)
+    - graphql: Paginate connections with paginate() on the client
+      (02d0646)
+  * Testing
+    - functional: Fix nested pagination flake and link wiki docs
+      (9cd83ed)
+
+-------------------------------------------------------------------
 Fri Dec  4 17:24:49 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 9.0.1:
