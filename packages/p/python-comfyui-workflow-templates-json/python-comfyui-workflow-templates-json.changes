@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Thu Dec 24 05:48:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.168 (templates grow 826 to 837):
+  * Adds 10 template JSONs: 4 Seedance 2.6 Flash (image-,
+    reference- and text-to-video and video editing) and
+    Seedance 2.6 video extend, 2 Topaz Hyperion 3 (10-bit
+    and HDR), Topaz Starlight 2.7 and Starlight Fast 3,
+    and MiniMax H3 character swap, plus a new German
+    search index (index.de.json) and refreshed indexes
+  * Refreshes 11 existing templates: the Anthropic
+    Claude, Claude Sonnet 5, Gemini Decision, Google
+    Gemini and OpenAI Chat templates, the Topaz Astra 2,
+    Starlight Precise 2.5 and Topaz video-enhance
+    templates (now on TopazVideoEnhanceV3) and the 3
+    MiniMax H3 (image-, reference- and text-to-video)
+    templates
+- No code or dependency change: the sdist still declares
+  no runtime requirements
+
+-------------------------------------------------------------------
 Tue Dec 22 23:36:24 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.167 (crosses 0.1.166; templates grow 802 to 826):
