@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Thu Dec 24 06:05:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.2.1 (GHSA-p497-67ww-qh66):
+  * JPEG decoding in kornia-io and the free-threaded
+    Python ImageDecoder: threads sharing one decoder
+    could write past the end of the output image when a
+    truncated file was decoded between valid files of
+    different sizes (GIL Python builds are not affected
+    by the write). After a truncated JPEG, a decoder in
+    any build could also report the size of an earlier
+    image for that file or the next valid one.
+  * Every decode call now uses its own libjpeg-turbo
+    handle, so an invalid file cannot affect the next one
+    and threads sharing a decoder decode at the same
+    time. The API does not change.
+  * No new or raised build requirements (rust >= 1.89,
+    maturin >= 1.9) and no Python dependency changes.
+- Refresh registry.tar.zst for 0.2.1 (cargo_vendor,
+  update=true); the linked crate licence set is
+  unchanged and remains permissive only.
+
+-------------------------------------------------------------------
 Mon Sep 28 13:28:12 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.2.0. Upstream re-released 0.1.15's code under the
