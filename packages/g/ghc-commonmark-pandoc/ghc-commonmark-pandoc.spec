@@ -19,7 +19,7 @@
 %global pkg_name commonmark-pandoc
 %bcond_with ghc_prof
 Name:           ghc-%pkg_name
-Version:        0.3.0.2
+Version:        0.3.1
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Bridge between commonmark and pandoc AST
