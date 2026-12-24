@@ -1,7 +1,7 @@
 #
 # spec file for package python-pytest-mpi
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,11 +16,7 @@
 #
 
 
-%if 0%{?sle_version} && 0%{?sle_version} < 150300
-  %define mpiver openmpi
-%else
-  %define mpiver openmpi4
-%endif
+%define mpiver openmpi5
 
 %define modname pytest_mpi
 Name:           python-pytest-mpi
@@ -39,8 +35,7 @@ Requires:       python-pytest
 Recommends:     python-mpi4py
 BuildArch:      noarch
 # SECTION test requirements
-BuildRequires:  openmpi-macros-devel
-BuildRequires:  %{mpiver}
+BuildRequires:  %{mpiver}-macros-devel
 BuildRequires:  %{python_module mpi4py}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module sybil >= 3}
