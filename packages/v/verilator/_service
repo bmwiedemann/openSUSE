@@ -1,7 +1,7 @@
 <services>
   <service mode="manual" name="tar_scm">
     <param name="url">https://github.com/verilator/verilator</param>
-    <param name="revision">v5.052</param>
+    <param name="revision">v5.054</param>
     <param name="versionformat">@PARENT_TAG@</param>
     <param name="match-tag">v*</param>
     <param name="scm">git</param>
