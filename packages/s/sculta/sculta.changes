@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Thu Dec 24 07:55:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Run %check under upstream CI's optimized ci profile;
+  the debug-profile 5 s timing limit on the overlap
+  check flakes on loaded workers.
+
+-------------------------------------------------------------------
+Thu Dec 24 06:03:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.5.0 (includes 0.4.8):
+  * 0.4.8: data-file import (heightfield/load_csv/
+    load_json), gear family, PDF blueprints, turntables.
+  * 46-pass performance overhaul of the evaluator,
+    Boolean kernel and renderer; byte-identical outputs.
+  * Sculta-Pipe adds comparisons, conditionals,
+    comprehension filters, deform shear and 2D sketches.
+  * New `sculta convert` command for 20 3D/2D formats
+    (unit/Y-up conversion) and `sculta doctor` self-check.
+  * MCP server adds prompts/resources (still 4 tools)
+    and a per-session token ledger in CLI and MCP.
+  * Smooth SDF blends, mesh repair, diagnostic render
+    modes; fix transparent framebuffer growth clearing.
+  * Update vendored serde_json to 1.0.157.
+  * %check runs debug tests with a 16 MiB thread stack
+    (RUST_MIN_STACK) and a 600 s fuzz-chain watchdog;
+    upstream CI uses the optimized profile.
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list.
+
+-------------------------------------------------------------------
 Tue Dec 15 15:33:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.4.7:

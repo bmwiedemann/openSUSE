@@ -17,16 +17,17 @@
 
 
 Name:           sculta
-Version:        0.4.7
+Version:        0.5.0
 Release:        0
 Summary:        Headless pure-Rust 3D modeling engine for AI agents
 # Legal-Review-Notice: tag covers the whole linked set (the shipped binaries
 # statically link their vendored Rust dependencies):
 # - Derivation: cargo tree --offline -e normal over -p sculta-cli, -p sculta-mcp,
-#   -p sculta-server (14 third-party crates at Cargo.lock versions).
+#   -p sculta-server: 14 linked of 17 vendored (jpeg-feature crates unbuilt).
 # - MIT OR Apache-2.0 duals elected as both ids; zmij MIT-only; memchr carries
 #   Unlicense too; Unicode-3.0 comes from unicode-ident.
-# - No copyleft beyond upstream's own GPL-3.0-or-later.
+# - No copyleft beyond upstream's own GPL-3.0-or-later; fastlibjpeg (MIT)
+#   likewise only builds under the opt-in jpeg feature.
 License:        GPL-3.0-or-later AND Apache-2.0 AND MIT AND Unlicense AND Unicode-3.0
 URL:            https://github.com/wrong-nebula/sculta
 Source0:        %{name}-%{version}.tar.gz
@@ -57,7 +58,10 @@ install -D -m 0755 target/release/sculta-mcp %{buildroot}%{_bindir}/sculta-mcp
 install -D -m 0755 target/release/sculta-server %{buildroot}%{_bindir}/sculta-server
 
 %check
-%{cargo_test}
+# Tests run under upstream CI's optimized ci profile; the debug-profile
+# timing limits flake on loaded workers.
+export RUST_MIN_STACK=16777216
+%{cargo_test} --profile ci
 
 %files
 %license LICENSE
