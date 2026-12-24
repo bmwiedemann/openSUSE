@@ -19,7 +19,7 @@
 %global pkg_name skylighting
 %bcond_with ghc_prof
 Name:           ghc-%pkg_name
-Version:        0.15.1
+Version:        0.16.2
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Syntax highlighting library
@@ -42,6 +42,7 @@ BuildRequires:  ghc-skylighting-format-context-devel
 BuildRequires:  ghc-skylighting-format-latex-devel
 BuildRequires:  ghc-skylighting-format-typst-devel
 BuildRequires:  ghc-text-devel
+BuildRequires:  ghc-zlib-devel
 ExcludeArch:    %{ix86}
 %if %{with ghc_prof}
 BuildRequires:  ghc-base-prof
@@ -57,6 +58,7 @@ BuildRequires:  ghc-skylighting-format-context-prof
 BuildRequires:  ghc-skylighting-format-latex-prof
 BuildRequires:  ghc-skylighting-format-typst-prof
 BuildRequires:  ghc-text-prof
+BuildRequires:  ghc-zlib-prof
 %endif
 
 %description

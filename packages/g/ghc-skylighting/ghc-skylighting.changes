@@ -1,4 +1,71 @@
 -------------------------------------------------------------------
+Mon Dec 21 02:21:07 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update skylighting to version 0.16.2.
+  ## 0.16.2
+
+    * Compress embedded syntax definitions with zlib.
+      The binary serialization of each syntax definition is now
+      zlib-compressed before being embedded in the generated
+      Skylighting.Syntax.* modules, and decompressed before decoding.
+      This reduces the embedded data from about 7.5 MB to 1.3 MB,
+      shrinking executables by about 6 MB, with negligible runtime cost.
+      Adds a dependency on zlib to skylighting and skylighting-extract.
+
+-------------------------------------------------------------------
+Wed Dec 16 23:29:40 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update skylighting to version 0.16.1.1.
+  ## 0.16.1.1
+
+    * Use fast-xml instead of xml-conduit to parse definitions.
+
+  ## 0.16.1
+
+    * Update syntax definitions for cmake, markdown, orgmode, rest, toml,
+      typst, xml.
+
+    * Test that regexes only match where reCanStartWith allows.
+
+    * Performance optimization: skip rules that cannot match the
+      next character (#219, José Lorenzo Rodríguez). Every matcher
+      consumes at least one character, so a rule can only match if
+      the current character can start a match. Check this before
+      trying a rule. For regex rules, the set of possible first
+      characters is computed once, alongside the compiled regex.
+
+    * Skylighting.Regex exports `reCanStartWith` [API change].
+
+    * skylighting-format-blaze-html: Apply HTML theme background
+      colors to highlighted inline code (Akshay Kumar Sharma, #207).
+
+  ## 0.16
+
+    * Change SyntaxMap type to include lookup indexes [API change].
+      SyntaxMap was previously just a map from names to syntaxes.
+      Now it is a data structure that includes both such a map
+      and a set of indices from lowercase names, shortnames, and
+      file globs to canonical syntax names. Thus, it contains
+      everything needed to look up a syntax, without needing to
+      materialize the syntaxes themselves.
+
+      Previously, lookups by shortname or extension required
+      materializing the synta . This meant that, in pandoc,
+      when one encountered a code block with an unknown syntax,
+      every syntax definition had to be decoded and checked.
+      (See <https://github.com/jgm/skylighting/pull/216>.)
+
+      The result is a significant speedup and allocation
+      reduction in some documents. Thanks to José Lorenzo Rodríguez
+      for some improvements to this patch and for the data that
+      motivated it.
+
+    * `resolveKeywords` is now a simple SyntaxMap -> SyntaxMap
+      transformation; this is easier to use. [API change]
+
+    * Switch benchmark from criterion to tasty-bench.
+
+-------------------------------------------------------------------
 Sat Dec  5 00:48:10 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update skylighting to version 0.15.1.
