@@ -25,6 +25,7 @@ License:        MIT
 Group:          System/Console
 URL:            https://github.com/powerline/powerline
 Source0:        https://github.com/powerline/powerline/archive/%{version}/powerline-%{version}.tar.gz
+Source1:        powerline-tests.run
 # PATCH-FIX-UPSTREAM powerline-python3_13-compat.patch gh#powerline/powerline#2271 badshah400@gmail.com -- Fix TypeError with python 3.13 in vim status line; upstream PR
 Patch0:         powerline-python3_13-compat.patch
 BuildRequires:  fdupes
@@ -107,6 +108,21 @@ Add
     source %{_datadir}/tmux/powerline.conf
 
 to your ~/.tmux.conf file.
+
+%package tests
+Summary:        Upstream testsuite for powerline
+Group:          System/Console
+Requires:       git-core
+Requires:       powerline = %{version}-%{release}
+Requires:       python3-i3ipc
+Requires:       python3-netifaces
+Requires:       python3-psutil
+Requires:       python3-pytest
+BuildArch:      noarch
+
+%description tests
+The upstream Python testsuite for powerline. Run it with
+/usr/libexec/powerline-tests/run to test the installed package.
 
 %prep
 %autosetup -p1
@@ -223,6 +239,17 @@ ln -s %{_sbindir}/service %{buildroot}%{_sbindir}/rcpowerline
 rm -rf %{buildroot}/%{powerline_python_sitelib}/%{name}/config_files
 find %{buildroot}/%{powerline_python_sitelib}/%{name}/bindings -name "*.py[a-z]" -delete
 
+# upstream Python testsuite
+testsdir=%{buildroot}%{_libexecdir}/powerline-tests
+install -d "$testsdir/tests"
+cp -a tests/__init__.py tests/test_python tests/modules tests/vim_sys_path "$testsdir/tests/"
+rm -f "$testsdir/tests/test_python/test.sh" "$testsdir/tests/test_python/empty"
+rm -f "$testsdir/tests/modules/lib/terminal.py" "$testsdir/tests/modules/lib/vterm.py"
+find "$testsdir" -type d -name __pycache__ -exec rm -rf {} +
+install -Dm0755 %{SOURCE1} "$testsdir/run"
+grep -q '@POWERLINE_CONFIG_DIR@' "$testsdir/run" || { echo "@POWERLINE_CONFIG_DIR@ not in runner" >&2; exit 1; }
+sed -i 's|@POWERLINE_CONFIG_DIR@|%{_sysconfdir}/xdg/powerline|' "$testsdir/run"
+
 %fdupes %{buildroot}%{powerline_python_sitelib}
 
 %check
@@ -309,5 +336,9 @@ python3 -m pytest -vv -rs -k 'not (test_user or test_system_load or test_network
 %doc README.rst
 %dir %{_datadir}/tmux
 %{_datadir}/tmux/powerline*.conf
+
+%files tests
+%license LICENSE
+%{_libexecdir}/powerline-tests
 
 %changelog

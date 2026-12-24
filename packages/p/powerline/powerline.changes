@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 18:29:54 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the powerline-tests subpackage shipping the upstream Python
+  testsuite. Run /usr/libexec/powerline-tests/run to test the
+  installed package.
+
+-------------------------------------------------------------------
 Fri Jan  9 09:54:41 UTC 2026 - Daniel Garcia <daniel.garcia@suse.com>
 
 - Use %python3_fix_shebang_path to fix python binaries hashbangs
