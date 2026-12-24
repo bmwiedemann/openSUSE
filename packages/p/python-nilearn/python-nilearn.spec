@@ -25,6 +25,8 @@ Summary:        Statistical learning tool for neuroimaging
 License:        BSD-3-Clause
 URL:            https://github.com/nilearn/nilearn
 Source:         https://files.pythonhosted.org/packages/source/n/nilearn/nilearn-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM nilearn-pr6226-sklearn-compatibility.patch gh#nilearn/nilearn#6226 remi_gau@hotmail.com -- Fix scikit-learn HTML representation compatibility
+Patch0:         nilearn-pr6226-sklearn-compatibility.patch
 BuildRequires:  %{python_module base >= 3.11}
 BuildRequires:  %{python_module hatch_vcs}
 BuildRequires:  %{python_module hatchling}

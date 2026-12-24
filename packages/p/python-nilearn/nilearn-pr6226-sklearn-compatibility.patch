@@ -1,0 +1,85 @@
+From 5ae5c1b455519fab0e7b109762b68d83884128a6 Mon Sep 17 00:00:00 2001
+From: Remi Gau <remi_gau@hotmail.com>
+Date: Fri, 22 May 2026 17:04:24 +0200
+Subject: [PATCH] [FIX] handle scikit-learn HTML representation compatibility (#6226)
+
+- Change output type of get_feature_names_out for label maskers to list
+  to avoid 0-d numpy object array from dict_values (fixing TypeError: len() of unsized object)
+- Raise AttributeError instead of ValueError when minimize_memory is True,
+  so hasattr() in scikit-learn's estimator_html_repr handles it correctly.
+
+Backported from upstream PR #6226 / commit 5ae5c1b455519fab0e7b109762b68d83884128a6.
+---
+ nilearn/glm/first_level/first_level.py   | 2 +-
+ nilearn/glm/second_level/second_level.py | 2 +-
+ nilearn/glm/tests/test_first_level.py    | 2 +-
+ nilearn/glm/tests/test_second_level.py   | 2 +-
+ nilearn/maskers/_mixin.py                | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nilearn/glm/first_level/first_level.py b/nilearn/glm/first_level/first_level.py
+index 59e2b4a3e78..73fdb1770ae 100644
+--- a/nilearn/glm/first_level/first_level.py
++++ b/nilearn/glm/first_level/first_level.py
+@@ -1220,7 +1220,7 @@ def _get_element_wise_model_attribute(
+         check_parameter_in_allowed(attribute, possible_attributes, attribute)
+ 
+         if self.minimize_memory:
+-            raise ValueError(
++            raise AttributeError(
+                 "To access voxelwise attributes like "
+                 "R-squared, residuals, and predictions, "
+                 "the `FirstLevelModel`-object needs to store "
+diff --git a/nilearn/glm/second_level/second_level.py b/nilearn/glm/second_level/second_level.py
+index e791164895b..3b79c76f224 100644
+--- a/nilearn/glm/second_level/second_level.py
++++ b/nilearn/glm/second_level/second_level.py
+@@ -863,7 +863,7 @@ def _get_element_wise_model_attribute(
+             raise ValueError(msg)
+ 
+         if self.minimize_memory:
+-            raise ValueError(
++            raise AttributeError(
+                 "To access voxelwise attributes like "
+                 "R-squared, residuals, and predictions, "
+                 "the `SecondLevelModel`-object needs to store "
+diff --git a/nilearn/glm/tests/test_first_level.py b/nilearn/glm/tests/test_first_level.py
+index 175e99f1adb..8436be68848 100644
+--- a/nilearn/glm/tests/test_first_level.py
++++ b/nilearn/glm/tests/test_first_level.py
+@@ -1511,7 +1511,7 @@ def test_first_level_residuals_errors(shape_4d_default):
+     )
+     model.fit(fmri_data, design_matrices=design_matrices)
+ 
+-    with pytest.raises(ValueError, match="To access voxelwise attributes"):
++    with pytest.raises(AttributeError, match="To access voxelwise attributes"):
+         model.residuals[0]
+ 
+     # Check that trying to access residuals without fitting
+diff --git a/nilearn/glm/tests/test_second_level.py b/nilearn/glm/tests/test_second_level.py
+index e39df928847..179469af4fc 100644
+--- a/nilearn/glm/tests/test_second_level.py
++++ b/nilearn/glm/tests/test_second_level.py
+@@ -1062,7 +1062,7 @@ def test_second_level_voxelwise_attribute_errors_minimize_memory(
+ 
+     model.compute_contrast()
+ 
+-    with pytest.raises(ValueError, match="To access voxelwise attributes"):
++    with pytest.raises(AttributeError, match="To access voxelwise attributes"):
+         getattr(model, attribute)
+ 
+ 
+diff --git a/nilearn/maskers/_mixin.py b/nilearn/maskers/_mixin.py
+index 20b51bb38ba..55535422cfa 100644
+--- a/nilearn/maskers/_mixin.py
++++ b/nilearn/maskers/_mixin.py
+@@ -302,7 +302,7 @@ def get_feature_names_out(self, input_features=None):
+             Only for sklearn API compatibility.
+         """
+         del input_features
+-        return np.asarray(self.region_names_.values(), dtype=object)
++        return list(self.region_names_.values())
+ 
+     def _generate_lut(self):
+         """Generate a look up table if one was not provided.
+-- 
