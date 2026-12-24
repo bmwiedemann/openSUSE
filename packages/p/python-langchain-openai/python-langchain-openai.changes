@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Thu Dec 24 06:10:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.8.11 (includes 1.8.9 and 1.8.10):
+  * Require a finish signal by default on OpenAI's
+    own API and the LangSmith gateway (truncated
+    streams raise IncompleteStreamError;
+    require_finish_signal=False opts out, custom
+    endpoints and Azure unchanged)
+  * Add OpenAIPromptCachingMiddleware, supplying a
+    default prompt_cache_key for OpenAI/gateway
+    calls, explicit keys taking precedence
+  * Stream Responses custom-tool-call input deltas,
+    support persistent reasoning items, and refresh
+    model profiles (incl. GPT-6.3 Astra reasoning
+    efforts; dropped removed models)
+- Raise the langchain-core requirement to 1.9.4, as
+  upstream does
+- Ignore the new finish_signal/prompt_caching tests
+  in %check; they need python-langchain(-tests), not
+  in Factory, like the other ignored tests
+
+-------------------------------------------------------------------
 Tue Dec  8 20:09:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.8.8:
