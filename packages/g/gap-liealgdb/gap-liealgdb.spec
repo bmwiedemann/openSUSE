@@ -17,7 +17,7 @@
 
 
 Name:           gap-liealgdb
-Version:        2.4.0
+Version:        2.4.1
 Release:        0
 Summary:        GAP: A database of Lie algebras
 License:        GPL-2.0-only
