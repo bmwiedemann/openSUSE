@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Mon Dec 21 11:36:36 UTC 2026 - Dead Mozay <dead_mozay@opensuse.org>
+
+- Update to version 1.28.1:
+  * Fixed:
+    - (security) isolate erlang/elixir probes and harden nimble 
+      parsing.
+    - (status) treat $symbol as content in conditional groups.
+    - (hostname) treat $ssh_symbol as content in conditional groups.
+    - replace yaml-rust2 with serde-saphyr.
+
+-------------------------------------------------------------------
 Mon Dec  7 06:24:55 UTC 2026 - Dead Mozay <dead_mozay@opensuse.org>
 
 - Update to version 1.28.0:
