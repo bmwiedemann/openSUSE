@@ -1,7 +1,7 @@
 #
 # spec file for package utmp-cli
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,13 +17,13 @@
 
 
 Name:           utmp-cli
-Version:        1.063
+Version:        1.093
 Release:        0
 Summary:        Command to read temperature from USB thermometer
 License:        MIT
 Group:          Hardware/Other
 URL:            https://usbtemp.com/
-Source:         https://github.com/usbtemp/%{name}/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source:         https://github.com/usbtemp/%{name}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 %description
 Read temperature from usbtemp.com USB thermometer and DS9097E compatible 1-wire
@@ -45,4 +45,3 @@ cp utmp-cli $RPM_BUILD_ROOT/%{_bindir}
 %{_bindir}/utmp-cli
 
 %changelog
-
