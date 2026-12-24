@@ -18,29 +18,30 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-Bottleneck
-Version:        1.4.2
+Version:        1.6.1
 Release:        0
 Summary:        A collection of fast NumPy array functions
 License:        BSD-2-Clause AND BSD-3-Clause
 URL:            https://github.com/pydata/bottleneck
 Source0:        https://files.pythonhosted.org/packages/source/b/bottleneck/bottleneck-%{version}.tar.gz
 Source99:       python-Bottleneck.rpmlintrc
-BuildRequires:  %{python_module devel >= 3.9}
-BuildRequires:  %{python_module numpy-devel >= 1.16.0}
+BuildRequires:  %{python_module devel >= 3.11}
+BuildRequires:  %{python_module numpy-devel >= 2.0.0}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest}
-BuildRequires:  %{python_module setuptools}
+BuildRequires:  %{python_module setuptools >= 77.0.1}
+BuildRequires:  %{python_module versioneer}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
-Requires:       python-numpy >= 1.16.0
+Requires:       python-numpy >= 2.0.0
 %python_subpackages
 
 %description
 Bottleneck is a collection of fast NumPy array functions written in C.
 
 %prep
-%setup -q -n bottleneck-%{version}
+%autosetup -p1 -n bottleneck-%{version}
 
 %build
 export CFLAGS="%{optflags} -fno-strict-aliasing"
@@ -51,6 +52,8 @@ export CFLAGS="%{optflags} -fno-strict-aliasing"
 %python_expand %fdupes %{buildroot}%{$python_sitearch}
 
 %check
+# Avoid importing the source tree, which lacks the built extension.
+cd %{_builddir}
 %pytest_arch --pyargs bottleneck
 
 %files %{python_files}

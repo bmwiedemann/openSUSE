@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 23 09:18:02 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 1.6.1:
+  * Add Python 3.15 support; drop Python 3.10 support.
+  * Drop support for NumPy 1.x, requiring NumPy >= 2.0.0.
+  * Move project metadata and build config to pyproject.toml.
+  * Fix replace on non-contiguous array views.
+  * Fix out-of-bounds reads in reduce-all on transposed views.
+  * Fix memory leaks in reducers, partition, and move_median.
+  * Add missing nullptr checks after memory allocations.
+- Update to 1.6.0:
+  * Add Python 3.14 support; drop Python 3.9.
+  * Add free-threading trove classifier.
+- Update to 1.5.0:
+  * Support for free-threaded CPython.
+  * Drop unnecessary build dependency on wheel.
+- Packaging changes:
+  * Bump Python floor to >= 3.11.
+  * Bump NumPy floor to >= 2.0.0.
+  * Switch to %autosetup -p1 macro.
+  * Require setuptools >= 77.0.1 and add versioneer BuildRequires.
+  * Run pytest from %{_builddir} so tests use installed extension.
+
+-------------------------------------------------------------------
 Tue Apr 22 01:40:01 UTC 2025 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Support both lowercased and unnormalized metadata directory names.
