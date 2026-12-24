@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec 23 08:39:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 4.4.2:
+  * Add an optional `search_text` field (default `None`) to
+    `_TranscriptEntry` in `langgraph.checkpoint.serde.types`:
+    it holds the entry text for thread search, or `None` to leave
+    it out, so search-capable savers need not decode values
+  * No dependency changes: `langchain-core >= 0.2.38` and
+    `ormsgpack >= 1.12.0` unchanged
+
+-------------------------------------------------------------------
 Thu Dec 17 06:48:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 4.4.1:
