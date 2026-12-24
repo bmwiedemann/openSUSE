@@ -387,4 +387,12 @@ Single upstream bug fix; no dependency or packaging changes.
     <comment>Update python-cyclopts to 5.8.1: typing.Pattern compiled like re.Pattern, negative UTC offsets accepted for datetime.timezone.</comment>
     <requestid>1407457</requestid>
   </revision>
+  <revision rev="40" vrev="1">
+    <srcmd5>b9fbb6a8ecd6578e253308eb44e3c0a6</srcmd5>
+    <version>5.9.0</version>
+    <time>1798150566</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-cyclopts to 5.9.0: Parameter.allow_config, boolean dict flags, positional parsing fixes.</comment>
+    <requestid>1408339</requestid>
+  </revision>
 </revisionlist>

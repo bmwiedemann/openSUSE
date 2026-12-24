@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 23 07:39:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 5.9.0 (PyPI release 2026-12-23):
+  * New Parameter.allow_config (default True): when False a
+    config key errors and config.Env ignores the derived
+    env var (an explicit Parameter.env_var still works)
+  * Boolean dict[str, bool]/**kwargs: bool keys work as
+    flags incl. negatives, and repeatable bool flags (-vv)
+    work for every variadic bool collection
+  * A positional-only list after another positional now ends
+    at the first option inside it; a lone "-" is a value
+  * Parameter(count=True) works on Pydantic fields; Path
+    extension validators are enforced on PurePath params
+  * Non-mapping YAML/JSON top levels error; Enum converters
+    in containers now receive Tokens (use token.value)
+  * Bug fixes: bracket filenames, TOML/YAML dates in lists,
+    Pydantic alias keys, Parameter in NotRequired[...],
+    init=False dataclass fields hidden, date/time whitespace,
+    EDITOR with arguments, bash completion quoting
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+
+-------------------------------------------------------------------
 Sun Dec 20 07:23:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 5.8.1 (PyPI release 2026-12-18):
