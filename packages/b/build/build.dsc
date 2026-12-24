@@ -1,6 +1,6 @@
 Format: 1.0
 Source: build
-Version: 20261204
+Version: 20261221
 Binary: build
 Maintainer: Adrian Schroeter <adrian@suse.de>
 Architecture: all

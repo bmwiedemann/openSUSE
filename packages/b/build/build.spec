@@ -28,7 +28,7 @@ Name:           %{__pkg_name}
 Summary:        Build packages in a reproducible way
 License:        GPL-2.0-only OR GPL-3.0-only
 Group:          Development/Tools/Building
-Version:        20261204
+Version:        20261221
 Release:        0
 #!CreateArchive
 #!RemoteAsset: git+https://github.com/openSUSE/obs-build#%{version}
@@ -188,8 +188,11 @@ SUSE_V=%{?suse_version}
 SLE_V=%{?sle_version}
 
 # git based builds, using the git branch name. Maybe we can take it also from there one day.
-%if %suse_version == 1610
+%if %suse_version == 1620
 ln -s slfo-main.conf default.conf
+%endif
+%if %suse_version == 1610
+ln -s slfo-1.3.conf default.conf
 %endif
 %if %suse_version == 1600
 ln -s slfo-1.2.conf default.conf
