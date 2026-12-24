@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Thu Dec 24 15:03:36 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.250.0 (0.25)
+   see /usr/share/doc/packages/perl-URI-Template/Changes
+
+  0.25 2026-12-23
+   - SECURITY: values are no longer NFKC-normalized before percent-encoding,
+     which could turn a checked value into "..", another name or a reserved
+     character (CVE-2026-158693). Values not already in NFKC form will now
+     expand differently: they are encoded exactly as given.
+   - Drop Unicode::Normalize prerequisite
+   - Fix POD error and the documented name of template_process_to_string
+   - Update author contact info
+   - Fix author metadata in META.yml
+
+-------------------------------------------------------------------
 Sat Sep 22 06:06:52 UTC 2018 - Stephan Kulow <coolo@suse.com>
 
 - updated to 0.24

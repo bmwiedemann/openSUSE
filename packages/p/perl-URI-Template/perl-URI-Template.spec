@@ -1,7 +1,7 @@
 #
 # spec file for package perl-URI-Template
 #
-# Copyright (c) 2018 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -16,24 +16,28 @@
 #
 
 
-Name:           perl-URI-Template
-Version:        0.24
-Release:        0
 %define cpan_name URI-Template
-Summary:        Object for handling URI templates (RFC 6570)
+Name:           perl-URI-Template
+Version:        0.250.0
+Release:        0
+# 0.25 -> normalize -> 0.250.0
+%define cpan_version 0.25
 License:        Artistic-1.0 OR GPL-1.0-or-later
-Group:          Development/Libraries/Perl
-Url:            http://search.cpan.org/dist/URI-Template/
-Source0:        https://cpan.metacpan.org/authors/id/B/BR/BRICAS/%{cpan_name}-%{version}.tar.gz
+Summary:        Object for handling URI templates (RFC 6570)
+URL:            https://metacpan.org/release/%{cpan_name}
+Source0:        https://cpan.metacpan.org/authors/id/B/BR/BRICAS/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  perl
 BuildRequires:  perl-macros
+BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.59
 BuildRequires:  perl(URI)
 BuildRequires:  perl(URI::Escape)
 Requires:       perl(URI)
 Requires:       perl(URI::Escape)
+Provides:       perl(URI::Template) = %{version}
+%undefine       __perllib_provides
 %{perl_requires}
 
 %description
@@ -41,14 +45,14 @@ This module provides a wrapper around URI templates as described in RFC
 6570: http://tools.ietf.org/html/rfc6570.
 
 %prep
-%setup -q -n %{cpan_name}-%{version}
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
 
 %build
-%{__perl} Makefile.PL INSTALLDIRS=vendor
-%{__make} %{?_smp_mflags}
+PERL_USE_UNSAFE_INC=1 perl Makefile.PL INSTALLDIRS=vendor
+%make_build
 
 %check
-%{__make} test
+make test
 
 %install
 %perl_make_install
@@ -56,7 +60,6 @@ This module provides a wrapper around URI templates as described in RFC
 %perl_gen_filelist
 
 %files -f %{name}.files
-%defattr(-,root,root,755)
 %doc Changes README
 
 %changelog

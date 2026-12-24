@@ -7,4 +7,22 @@
     <comment>Dependency of perl-WWW-OpenSearch needed for https://build.opensuse.org/request/show/694894</comment>
     <requestid>696901</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>4f6fe4623ced9570bfcf1f510f7b9a82</srcmd5>
+    <version>0.250.0</version>
+    <time>1798152658</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 0.250.0 (0.25)
+   see /usr/share/doc/packages/perl-URI-Template/Changes
+  0.25 2026-12-23
+   - SECURITY: values are no longer NFKC-normalized before percent-encoding,
+     which could turn a checked value into &quot;..&quot;, another name or a reserved
+     character (CVE-2026-158693). Values not already in NFKC form will now
+     expand differently: they are encoded exactly as given.
+   - Drop Unicode::Normalize prerequisite
+   - Fix POD error and the documented name of template_process_to_string
+   - Update author contact info
+   - Fix author metadata in META.yml</comment>
+    <requestid>1408494</requestid>
+  </revision>
 </revisionlist>
