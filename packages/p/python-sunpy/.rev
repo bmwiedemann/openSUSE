@@ -590,4 +590,12 @@
   * ignore download fail for leap second update during tests</comment>
     <requestid>1370345</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>7cbf5584c801eb0b581969eee3782e23</srcmd5>
+    <version>8.0.2</version>
+    <time>1798150634</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1408475</requestid>
+  </revision>
 </revisionlist>

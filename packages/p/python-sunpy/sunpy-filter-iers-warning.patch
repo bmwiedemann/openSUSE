@@ -1,8 +1,8 @@
-Index: sunpy-8.0.0/pytest.ini
+Index: sunpy-8.0.2/pytest.ini
 ===================================================================
---- sunpy-8.0.0.orig/pytest.ini
-+++ sunpy-8.0.0/pytest.ini
-@@ -83,3 +83,5 @@ filterwarnings =
+--- sunpy-8.0.2.orig/pytest.ini
++++ sunpy-8.0.2/pytest.ini
+@@ -94,3 +94,5 @@
      ignore:Passing \(type, 1\) or \'1type\' as a synonym of type is deprecated:FutureWarning
      # oldest deps
      ignore:Animation was deleted without rendering anything:UserWarning

@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 23 09:54:12 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 8.0.2
+  * Includes release 8.0.1.
+  * Fix _repr_html_() on single-column TimeSeries and
+    UnifiedResponse.all_colnames across tables.
+  * Fix GenericMap unit keyword and stale cached metadata.
+  * Fix WCS rotation matrices and differential_rotate shifts.
+  * Fix Scraper local file URIs and percent-encoded URLs.
+  * Fix Lyra and NoRH timeseries byte order for pandas.
+  * Fix crash on unparsable times in VSOClient.
+  * Fix coordinates context managers on spawned threads.
+  * Fix SUITMap date property and read_srs SRS file parsing.
+  * Many more fixes and improvements; see upstream release notes
+    for the full list.
+- Spec cleanup: sort deps; sync floors/test BuildRequires with
+  upstream pyproject.toml; add python-spiceypy Recommends and
+  test BuildRequires: pytest-arraydiff, -cov, -doctestplus,
+  -filter-subpackage, -mock, -remotedata.
+- Fix aarch64 test exclusion typo test_plot_uint8.
+- Refresh sunpy-obs-profile.patch and
+  sunpy-filter-iers-warning.patch for 8.0.2 (still needed).
+
+-------------------------------------------------------------------
 Sat Aug  8 15:18:41 UTC 2026 - Ben Greiner <code@bnavigator.de>
 
 - Add sunpy-filter-iers-warning.patch
