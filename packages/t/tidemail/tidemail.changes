@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Thu Dec 24 02:18:27 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.14.0:
+  * Save a message as an .eml file, also from scripts with
+    "tidemail messages export"
+  * Read the guides offline from the help screen
+  * Alt+M reads the open message full screen
+  * Optional inline signature images (embed_signature_images)
+  * Faster startup
+  * Ask before marking a whole folder read, deleting a draft or
+    discarding changed settings
+  * Filters no longer act on mail in Sent, Drafts, Trash, Spam or
+    Archive, where they could delete mail for good
+  * Ask before deleting for good when an account has no Trash folder
+  * Refuse retention ages so large that they wrapped around
+  * Mail sent while offline goes out once there is a connection
+  * Fix sending to servers that reject the HELO name, and syncing
+    with servers that reject date searches
+  * One malformed address no longer stops a folder from syncing
+- BuildRequires git-core, the new CI script tests call git
+- Run four tests again that were skipped as timing dependent, the
+  test helper no longer drops slow commands
+
+-------------------------------------------------------------------
 Sun Dec 20 22:54:29 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Update to version 1.13.0:

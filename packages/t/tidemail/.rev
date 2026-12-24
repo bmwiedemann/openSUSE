@@ -15,4 +15,12 @@
     <comment>Update to 1.13.0</comment>
     <requestid>1407724</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>48c1137d5307816850437215564e9b43</srcmd5>
+    <version>1.14.0</version>
+    <time>1798150559</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 1.14.0. Adds git-core for the new CI script tests and runs four previously skipped tests again, since upstream fixed the test helper.</comment>
+    <requestid>1408321</requestid>
+  </revision>
 </revisionlist>

@@ -17,7 +17,7 @@
 
 
 Name:           tidemail
-Version:        1.13.0
+Version:        1.14.0
 Release:        0
 Summary:        Keyboard-driven terminal email client
 License:        MIT
@@ -25,6 +25,8 @@ URL:            https://github.com/allisonhere/tidemail
 Source0:        https://github.com/allisonhere/tidemail/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  desktop-file-utils
+# used by the CI script tests
+BuildRequires:  git-core
 BuildRequires:  golang(API) >= 1.26
 BuildRequires:  hicolor-icon-theme
 # ps, used by the password command tests
@@ -67,16 +69,11 @@ export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off
 # Only the tests are affected, the packaged binary is built as usual.
 export CGO_ENABLED=0
 %endif
-# Skip timing dependent tests that fail randomly on slow builders. The
-# settle() test helper drops any command that takes over 200 ms, so a
-# plugin process that starts slowly counts as never run ("ran []").
-# TestTerminalProgram...: keystrokes can arrive before the child is ready.
+# Skip a timing dependent test that fails randomly on slow builders:
+# keystrokes can arrive before the child is ready.
 # -p 1 runs one package at a time to keep the builder less loaded.
 skip='TestTerminalProgramGetsARealTerminalAndTideMailRestoresModes'
-skip="$skip|TestBulkPermissionsApplyToEveryMessage|TestLargeSelectionConfirmsOnce"
-skip="$skip|TestBulkReadLeavesOtherMailboxesInteractiveAndIgnoresStaleCompletion"
-skip="$skip|TestReclassifySelectionScope"
-go test -mod=vendor -buildvcs=false -p 1 -skip "^($skip)\$" ./...
+go test -mod=vendor -buildvcs=false -p 1 -skip "^$skip\$" ./...
 ./%{name} --version
 test "$(./%{name} --version)" = "%{name} %{version}"
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
