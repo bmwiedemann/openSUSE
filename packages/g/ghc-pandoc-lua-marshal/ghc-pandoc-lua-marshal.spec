@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.3.3
+Version:        0.4
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Use pandoc types in Lua
@@ -36,6 +36,7 @@ BuildRequires:  ghc-exceptions-devel
 BuildRequires:  ghc-hslua-devel
 BuildRequires:  ghc-hslua-list-devel
 BuildRequires:  ghc-hslua-marshalling-devel
+BuildRequires:  ghc-insert-ordered-containers-devel
 BuildRequires:  ghc-pandoc-types-devel
 BuildRequires:  ghc-rpm-macros >= 2.9.2
 BuildRequires:  ghc-safe-devel
@@ -50,6 +51,7 @@ BuildRequires:  ghc-exceptions-prof
 BuildRequires:  ghc-hslua-list-prof
 BuildRequires:  ghc-hslua-marshalling-prof
 BuildRequires:  ghc-hslua-prof
+BuildRequires:  ghc-insert-ordered-containers-prof
 BuildRequires:  ghc-pandoc-types-prof
 BuildRequires:  ghc-safe-prof
 BuildRequires:  ghc-text-prof
