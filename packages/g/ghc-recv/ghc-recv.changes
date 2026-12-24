@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec 21 06:35:20 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update recv to version 0.1.4.
+  ## v0.1.4
+
+  * `mallocBS` takes buffers with `mallocByteString`, not `malloc`
+    with a finalizer.  GHC now counts the bytes, so dead receive buffers
+    bring a major collection closer and are freed, instead of piling up
+    outside the heap until one happens to run.
+    [#1187](https://github.com/yesodweb/wai/pull/1187)
+
+-------------------------------------------------------------------
 Thu Nov 19 20:54:45 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update build for ghc-rpm-macros >= 2.9.2.
