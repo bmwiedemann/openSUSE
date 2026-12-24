@@ -17,7 +17,7 @@
 
 
 Name:           python-cubesandbox
-Version:        0.9.0
+Version:        0.9.1
 Release:        0
 Summary:        Python SDK for CubeSandbox
 License:        Apache-2.0

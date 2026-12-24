@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Thu Dec 24 05:54:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.9.1:
+  * Sandbox.connect() gains distribution_scope, pinning
+    a paused sandbox to eligible compute nodes or host
+    IPs when resuming it
+  * Template.build() gains hosts for extra /etc/hosts
+    entries; backend is now xfs, jfs or cubestor
+  * Template.get_build_logs() gains since/limit/component/
+    level/node filters (page via nextCursor); TemplateBuild
+    gains a diagnostics field
+  * files.watch_dir(): truncated, malformed or compressed
+    frames now raise IOError instead of silently ending
+    iteration; transport errors propagate
+  * Execution.to_json(): extra result formats (such as
+    Plotly) appear alongside built-in fields, with
+    non-null built-ins taking precedence
+  * MCP gateway is no longer marked preview
+- No new runtime dependencies; requires-python stays >= 3.9
+
+-------------------------------------------------------------------
 Fri Dec 11 05:42:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.9.0:

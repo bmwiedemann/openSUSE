@@ -59,4 +59,12 @@ read-only attachments, Template.set_alias(). Drops a now-obsolete
     <comment>Update to version 0.9.0</comment>
     <requestid>1405077</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>61311c5324035ed7d80dfc57e47d5896</srcmd5>
+    <version>0.9.1</version>
+    <time>1798150568</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-cubesandbox to 0.9.1: connect distribution_scope, template build hosts and log filters.</comment>
+    <requestid>1408357</requestid>
+  </revision>
 </revisionlist>
