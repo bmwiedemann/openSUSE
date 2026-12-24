@@ -879,6 +879,7 @@ unsorted:
   - apptainer 
   - apptainer-leap 
   - appx-util 
+  - appx-util-tests 
   - apr-devel 
   - apr-util-devel 
   - apulse 
@@ -1478,6 +1479,7 @@ unsorted:
   - benzene 
   - bestplugins 
   - bettercap 
+  - betterleaks 
   - beust-jcommander 
   - beust-jcommander-javadoc 
   - bff 
@@ -7681,6 +7683,7 @@ unsorted:
   - graphviz-ruby 
   - graphviz-smyrna 
   - graphviz-tcl 
+  - graphviz-tests 
   - graphviz-webp 
   - grass 
   - grass-devel 
@@ -9484,6 +9487,7 @@ unsorted:
   - jshon 
   - json-c-devel 
   - json-c-doc 
+  - json-c-tests 
   - json-glib-devel 
   - json-glib-tests 
   - json-java 
@@ -13015,6 +13019,7 @@ unsorted:
   - libevent-2_1-7-32bit 
   - libevent-devel 
   - libevent-devel-static 
+  - libevent-tests 
   - libeverest 
   - libeverest-x86-64-v3 
   - libevt-devel 
@@ -13036,6 +13041,7 @@ unsorted:
   - libexif-gtk 
   - libexif-gtk-devel 
   - libexif-gtk5 
+  - libexif-tests 
   - libexif12-32bit 
   - libexiv2-devel 
   - libexmdbpp-devel 
@@ -16941,6 +16947,7 @@ unsorted:
   - libvirt-doc 
   - libvirt-glib-1_0-0 
   - libvirt-glib-devel 
+  - libvirt-glib-tests 
   - libvirt-nss 
   - libvirt-ssh-proxy 
   - libvisio-devel 
@@ -32015,7 +32022,6 @@ unsorted:
   - python314-safe-netrc 
   - python314-safetensors 
   - python314-salt 
-  - python314-salt-testsuite 
   - python314-sambacc 
   - python314-samplerate 
   - python314-sane 
@@ -34807,6 +34813,7 @@ unsorted:
   - simde-devel 
   - simdjson-devel 
   - simdutf-devel 
+  - simdutf-tests 
   - simh 
   - simple-ccsm 
   - simple-ccsm-lang 
@@ -46791,6 +46798,7 @@ unsorted:
   - upmpdcli-subsonic 
   - upmpdcli-tidal 
   - upmpdcli-uprcl 
+  - upower-tests 
   - upplay 
   - upscaler 
   - upscaler-lang 

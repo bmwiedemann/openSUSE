@@ -2660,7 +2660,7 @@ packagesets:
    - libsigc-2_0-0 # reason: dvd:patterns-gnome-gnome
    - libsigc-3_0-0 # reason: dvd:patterns-gnome-gnome
    - libsignon-qt6-1 # reason: dvd:patterns-kde-kde
-   - libsimdutf39 # reason: dvd:patterns-gnome-gnome
+   - libsimdutf40 # reason: dvd:patterns-gnome-gnome
    - libslang2 # reason: dvd:patterns-kde-kde
    - libslirp0 # reason: dvd:patterns-media-rest_dvd
    - libslp1 # reason: dvd:patterns-yast-yast2_install_wf
