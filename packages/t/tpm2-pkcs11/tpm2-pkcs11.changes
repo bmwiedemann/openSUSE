@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec 23 22:03:05 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the tpm2-pkcs11-tests subpackage with the upstream
+  integration tests. Run /usr/libexec/tpm2-pkcs11-tests/run
+  to test the installed module and tpm2_ptool against a
+  software TPM.
+
+-------------------------------------------------------------------
 Wed Nov  4 09:49:35 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
 
 - Add BuildRequires python3-python-pkcs11, required by configure

@@ -1,0 +1,3 @@
+addFilter("tpm2-pkcs11-tests.*no-binary")
+addFilter("tpm2-pkcs11-tests.*explicit-lib-dependency libtss2-tcti-swtpm0")
+addFilter("tpm2-pkcs11-tests.*explicit-lib-dependency libtss2-tcti-tabrmd0")
