@@ -223,4 +223,13 @@ Built locally on aarch64: rpmlint 0 errors, 0 warnings, 0 badness.</comment>
 - Stage together with python-langgraph-prebuilt 1.2.0.</comment>
     <requestid>1408124</requestid>
   </revision>
+  <revision rev="25" vrev="1">
+    <srcmd5>d67f774bd25071b4ba4d7a3e61ed3494</srcmd5>
+    <version>1.3.6</version>
+    <time>1798150600</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langgraph to 1.3.6: TranscriptChannel search text, checkpoint floor 4.4.2.
+- Stage with sr#1408398 (python-langgraph-checkpoint)</comment>
+    <requestid>1408400</requestid>
+  </revision>
 </revisionlist>
