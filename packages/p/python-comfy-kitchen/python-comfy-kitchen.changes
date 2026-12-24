@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec 23 08:40:38 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.2.45:
+  * Spark-Attn key ordering: CUDA/HIP sol_key_order kernels
+    replace the torch planner behind sol_key_order and
+    key_order_from (int8 features, mean key in the basis,
+    head_dim validated as a multiple of 32 up to 256);
+    native kernels not compiled here
+  * HIP fp16_conv3d now also accepts bf16 operands; HIP
+    backend not compiled here
+  * Muse Glimmer flash-decode: GQA decode gains head_dim
+    128 beside 256 and a ring-buffer window mode (window=
+    validated against the KV capacity), in the native
+    CUDA/HIP kernels and in the pure-torch fallback in
+    flash_attention.py shipped by this build
+  * Flash-attention headers vendored in-tree under
+    backends/cuda/flash/ replacing the submodule; their
+    LICENSE/AUTHORS are package data, *.h/*.cuh dropped
+    in %install as before
+  * Remainder is CUDA/HIP kernel work, not compiled here
+
+-------------------------------------------------------------------
 Mon Dec 14 06:52:47 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.2.44:

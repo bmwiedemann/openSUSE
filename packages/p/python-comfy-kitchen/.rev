@@ -194,4 +194,12 @@ dependency change, no CVE.</comment>
     <comment>Update python-comfy-kitchen to 0.2.44</comment>
     <requestid>1405873</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>dc755f54e6a26abccbd0c5c05564695f</srcmd5>
+    <version>0.2.45</version>
+    <time>1798150474</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfy-kitchen to 0.2.45: Spark-Attn key ordering, Muse Glimmer flash-decode ring window, HIP bf16 conv3d.</comment>
+    <requestid>1408196</requestid>
+  </revision>
 </revisionlist>
