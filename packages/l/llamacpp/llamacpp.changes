@@ -1,4 +1,108 @@
 -------------------------------------------------------------------
+Wed Dec 23 10:25:22 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- List README_cuda and download-cuda-rpms.sh as sources, as the
+  Factory source checks reject unreferenced files.
+
+-------------------------------------------------------------------
+Sat Dec 19 22:50:26 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 1.2.0 (build b13368):
+  * Add clef-2, Cohere Transcribe 2.0, Nemotron 3.5 Decision 8B and
+    DSpark draft support for Spark 2.5, plus the Reverb, Phonon and
+    Fish Audio TTS models.
+  * MoE expert cache: lookups inside the graph for small batches,
+    scratch space reuse when decoding and pipelined direct I/O
+    reads.
+  * Speculative decoding: share compute buffers between the draft
+    context and its target model.
+  * llama-server: add service mode with a control socket, the
+    --no-chat-input-special option and /models/unload?wait=1.
+  * Decode images with Wuffs for multimodal input.
+  * Llama Chat web UI: built-in MCP extension (off by default),
+    redesigned sidebar and settings, tool permission modes,
+    auto-compaction and Hugging Face sign-in.
+  * API: add llama_model_n_layer_swa(), return INT32_MIN from
+    llama_detokenize() on overflow, and reject RANK pooling on the
+    embeddings endpoints.
+  * Update ggml to version 1.3.0 with the PTQ1_0 ternary
+    quantization, BF16 matmul results and native FP8 on Metal and
+    Vulkan.
+- Update the ggml library version to 1.3.0.
+- Build the Vulkan backend from the Shaderc, glslang, SPIRV-Tools
+  and SPIRV-Headers sources pinned by upstream, as it can no longer
+  use the system Shaderc and cannot download them during the build.
+- Drop the shaderc and spirv-headers build requirements.
+- Do not build the HIP backend for gfx1250, which it does not
+  support yet.
+- Add hip-recognize-generic-amdgpu-targets.patch to recognize the
+  gfx9-generic, gfx10-1-generic and gfx10-3-generic targets, which
+  failed to build with the default ROCm GPU target list.
+
+-------------------------------------------------------------------
+Mon Dec 14 09:29:46 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the llamacpp-tests subpackage with the upstream test
+  suite. Run /usr/libexec/llamacpp-tests/run to test the
+  installed llama.cpp libraries.
+
+-------------------------------------------------------------------
+Tue Dec  8 17:28:26 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Require matching ggml runtime packages for the CUDA backend.
+
+-------------------------------------------------------------------
+Tue Dec  8 17:27:00 UTC 2026 - Robert Munteanu <rombert@apache.org>
+
+- Allow building the CUDA backend. Disabled by default as CUDA
+  libraries are not present in OBS.
+
+-------------------------------------------------------------------
+Mon Dec  7 10:13:09 UTC 2026 - Daniel Mach <daniel.mach@suse.com>
+
+- Fixed broken WebUI paths in the build configuration.
+- Add support for asymmetric KV cache quantization using
+  q8_0 for keys (--cache-type-k) and q4_0 for values
+  (--cache-type-v) to reduce VRAM usage while preserving attention
+  precision.
+
+-------------------------------------------------------------------
+Fri Dec  4 17:27:25 UTC 2026 - Elisei Roca <eroca@suse.com>
+
+- Update to version 1.1.1 (build b12977):
+  * Add Qwen4-35B-A3B (qwen4exp) with chat template, vocabulary and
+    parser support.
+  * Add Amazon-FMR/Ergo, clef-omni, Apertus v1.5 and MiniCPM5 MoE
+    model support.
+  * Vulkan: add FP8 and scaled matmul, FlashAttention KV-row
+    support, SSM_SCAN optimizations and coopmat2 support.
+  * Server: background tasks for the shell tool, CORS origin
+    handling, checkpoint replay fixes and Anthropic timing output.
+  * Update ggml to version 1.2.0.
+
+-------------------------------------------------------------------
+Mon Nov 30 00:00:00 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 1.1.0 (build b12774):
+  * Deprecate the old llama_batch API in favour of llama_batch_ext,
+    and add llama_dflash_variant, llama_model_meta_arr_n and
+    llama_model_meta_arr_str to llama.h.
+  * Add target_bpw and target_size to llama_model_quantize_params,
+    for automatic per-tensor quantization to a bpw or size budget.
+  * Add the Inkling 2 family, Domyn Edge 4B, Zaya1 8B, RAON-1-mini,
+    Hy4 flash and MiniMax-M3.1, plus many TTS and audio models
+    (Kokoro, Zonos3-Mini, tiny-voca, VoxCPM2, MiniMax-Music3,
+    YuE2, Fish S2, Higgs v3, VibeVoice-ASR and Kyutai Hibiki).
+  * Split DFlash speculative decoding into separate draft methods.
+  * Token-aware chat parsing and named tool_choice support.
+  * llama-server: refactor slot scheduling, reuse HTTP connections
+    after streamed responses, add --ui-agent.
+  * Redesigned Llama Chat web UI with voice messages and agent
+    traces.
+  * Update ggml to version 1.1.1.
+- Update the ggml library version to 1.1.1.
+
+-------------------------------------------------------------------
 Tue Nov 17 16:58:43 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - spec file fixes (drop obsolete package, summary typo, remove

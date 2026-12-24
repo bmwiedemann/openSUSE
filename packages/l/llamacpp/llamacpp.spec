@@ -18,7 +18,12 @@
 
 
 %global backend_dir %{_libdir}/ggml
-%global upstream_build 12359
+%global upstream_build 13368
+# Shaderc sources pinned by ggml/src/ggml-vulkan/cmake/shaderc/sources.json
+%global shaderc_rev       b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc
+%global glslang_rev       e1b562a8bed273a02f30b59b66a5d499793cede5
+%global spirv_tools_rev   ef96ed763b43b59b33b31b362f09a02b729fa1c9
+%global spirv_headers_rev 04fd3caa1e8267e4d95c806cad901181728e1006
 %global license_dir %{_datadir}/licenses
 
 %global llama_sover        %{version}
@@ -27,12 +32,14 @@
 %global mtmd_sover         %{llama_sover}
 %global mtmd_sover_suffix  1
 
-%global ggml_sover         1.0.0
+%global ggml_sover         1.3.0
 %global ggml_sover_suffix  1
 # PCI display controllers (class 03) from AMD and Intel, respectively.
 # These broad matches do not guarantee backend support for every device.
 %global amd_gpu_modalias   modalias(pci:v00001002d*sv*sd*bc03sc*i*)
 %global intel_gpu_modalias modalias(pci:v00008086d*sv*sd*bc03sc*i*)
+
+%bcond_with cuda
 
 %if 0%{?suse_version} == 1500
 %bcond_with opencl
@@ -72,17 +79,27 @@
 %endif
 
 Name:           llamacpp
-Version:        1.0.0
+Version:        1.2.0
 Release:        0
 Summary:        Inference of Meta's LLaMA model (and others) in pure C/C++
-License:        Apache-2.0 AND MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MPL-2.0
+License:        AML-glslang AND Apache-2.0 AND MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MPL-2.0 AND GPL-3.0-or-later WITH Bison-exception-2.2 AND MIT-Khronos-old
 URL:            https://github.com/ggml-org/llama.cpp
 Source:         %{URL}/archive/refs/tags/v%{version}/%{name}-%{version}.tar.gz
 Source1:        %{URL}/releases/download/b%{upstream_build}/llama-b%{upstream_build}-ui.tar.gz
 Source2:        llamacpp-third-party-licenses.txt
 Source3:        LICENSE-Apache-2.0.txt
 Source4:        LICENSE-MPL-2.0.txt
+Source5:        llamacpp-tests-run.sh
+Source6:        https://github.com/google/shaderc/archive/%{shaderc_rev}.tar.gz#/shaderc-%{shaderc_rev}.tar.gz
+Source7:        https://github.com/KhronosGroup/glslang/archive/%{glslang_rev}.tar.gz#/glslang-%{glslang_rev}.tar.gz
+Source8:        https://github.com/KhronosGroup/SPIRV-Tools/archive/%{spirv_tools_rev}.tar.gz#/spirv-tools-%{spirv_tools_rev}.tar.gz
+Source9:        https://github.com/KhronosGroup/SPIRV-Headers/archive/%{spirv_headers_rev}.tar.gz#/spirv-headers-%{spirv_headers_rev}.tar.gz
+# Notes and helper script for local builds with --with cuda
+Source10:       README_cuda
+Source11:       download-cuda-rpms.sh
 Patch0:         skip-sme-variants-when-unsupported.patch
+# Recognize the generic AMDGPU targets, as the HIP backend selects its code by arch macros
+Patch1:         hip-recognize-generic-amdgpu-targets.patch
 %if %{with hip}
 BuildRequires:  cmake >= 3.21
 %else
@@ -97,13 +114,17 @@ BuildRequires:  gcc-c++
 BuildRequires:  git
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
-BuildRequires:  shaderc
-BuildRequires:  spirv-headers
+BuildRequires:  python3
+%if %{with cuda}
+BuildRequires:  cuda-cudart-devel-13-4
+BuildRequires:  cuda-driver-devel-13-4
+BuildRequires:  cuda-nvcc-13-4
+BuildRequires:  libcublas-devel-13-4
+%endif
 %if %{with opencl} || %{with openvino}
 BuildRequires:  pkgconfig(OpenCL)
 %endif
 %if %{with opencl}
-BuildRequires:  python3
 BuildRequires:  pkgconfig(OpenCL-CLHPP)
 %endif
 %if %{with hip}
@@ -128,6 +149,23 @@ with large language models (LLMs). Initially designed to support Meta's
 LLaMA model, it has since been extended to work with a variety of other models.
 
 This package includes the llama-cli tool to run inference using the library.
+
+%package tests
+Summary:        Upstream test suite for llama.cpp
+Requires:       coreutils
+Requires:       libggml%{ggml_sover_suffix} = %{version}-%{release}
+Requires:       libggml-base%{ggml_sover_suffix} = %{version}-%{release}
+Requires:       libllama%{llama_sover_suffix} = %{version}-%{release}
+Requires:       libllama-common%{llama_sover_suffix} = %{version}-%{release}
+Requires:       libmtmd%{mtmd_sover_suffix} = %{version}-%{release}
+Requires:       sed
+
+%description tests
+The upstream test programs for llama.cpp, built from the same sources as
+the packaged libraries. They generate their own test models and exercise
+the installed libraries, without network access. Run them with
+/usr/libexec/llamacpp-tests/run (on Leap/SLE 15 the path is
+/usr/lib/llamacpp-tests/run).
 
 %package devel
 Summary:        Development files for llama.cpp
@@ -224,6 +262,19 @@ and WhisperCpp projects.
 
 This package includes the Vulkan backend for ggml.
 
+%if %{with cuda}
+%package -n libggml-cuda
+Summary:        A tensor library for C++ (CUDA backend)
+Requires:       libggml%{ggml_sover_suffix} = %{version}-%{release}
+Requires:       libggml-base%{ggml_sover_suffix} = %{version}-%{release}
+
+%description -n libggml-cuda
+A tensor library for C++. It was created originally to support llama.cpp
+and WhisperCpp projects.
+
+This package includes the CUDA backend for ggml.
+%endif
+
 %if %{with opencl}
 %package -n libggml-opencl
 Summary:        A tensor library for C++ (OpenCL backend)
@@ -302,8 +353,15 @@ Built upon clip.cpp (similar to llava.cpp), libmtmd offers several advantages:
 
 %prep
 %autosetup -p1 -n llama.cpp-%{version}
-mkdir -p tools/ui/dist
-tar -xzf %{SOURCE1} --strip-components=1 -C tools/ui/dist
+mkdir -p ui/apps/chat/dist
+tar -xzf %{SOURCE1} --strip-components=1 -C ui/apps/chat/dist
+# Assemble the Shaderc tree used to build the Vulkan shader compiler,
+# as the build cannot download it
+mkdir -p vk-shaderc-src/third_party/{glslang,spirv-tools,spirv-headers}
+tar -xzf %{SOURCE6} --strip-components=1 -C vk-shaderc-src
+tar -xzf %{SOURCE7} --strip-components=1 -C vk-shaderc-src/third_party/glslang
+tar -xzf %{SOURCE8} --strip-components=1 -C vk-shaderc-src/third_party/spirv-tools
+tar -xzf %{SOURCE9} --strip-components=1 -C vk-shaderc-src/third_party/spirv-headers
 install -D -m 0644 %{SOURCE2} licenses/LICENSE-packaged-third-party
 install -D -m 0644 %{SOURCE3} licenses/LICENSE-Apache-2.0.txt
 install -D -m 0644 %{SOURCE4} licenses/LICENSE-MPL-2.0.txt
@@ -318,9 +376,22 @@ export CC=gcc-%{gcc_version}
 export CXX=g++-%{gcc_version}
 %endif
 
+%if %{with hip}
+# The HIP backend does not support gfx1250 yet: drop it from the default
+# ROCm GPU target list
+hip_targets=%{rocm_gpu_list_default}
+hip_targets=${hip_targets/;gfx1250/}
+%endif
+
+# Keep the build tree out of the shipped programs' diagnostic strings.
+srcdir=$PWD
+export CFLAGS="${CFLAGS:-%{optflags}} -fmacro-prefix-map=$srcdir=."
+export CXXFLAGS="${CXXFLAGS:-%{optflags}} -fmacro-prefix-map=$srcdir=."
+
 %cmake \
     -DCMAKE_SKIP_RPATH=ON \
-    -DLLAMA_BUILD_TESTS=OFF \
+    -DLLAMA_BUILD_TESTS=ON \
+    -DLLAMA_TESTS_INSTALL=ON \
     -DLLAMA_BUILD_EXAMPLES=OFF \
     -DLLAMA_BUILD_TOOLS=ON \
     -DLLAMA_CURL=ON \
@@ -330,9 +401,20 @@ export CXX=g++-%{gcc_version}
     -DGGML_RPC=ON \
     -DGGML_RPC_RDMA=ON \
     -DGGML_VULKAN=ON \
+    -DGGML_VULKAN_SHADERC_SOURCE_DIR=$srcdir/vk-shaderc-src \
+%if %{with cuda}
+    -DGGML_CUDA=ON \
+    -DCUDAToolkit_ROOT=/usr/local/cuda-13.4 \
+    -DCMAKE_CUDA_COMPILER=/usr/local/cuda-13.4/bin/nvcc \
+%if 0%{?cuda_architectures:1}
+    -DCMAKE_CUDA_ARCHITECTURES="%{cuda_architectures}" \
+%endif
+%else
+    -DGGML_CUDA=OFF \
+%endif
 %if %{with hip}
     -DGGML_HIP=ON \
-    -DAMDGPU_TARGETS=%{rocm_gpu_list_default} \
+    -DAMDGPU_TARGETS="$hip_targets" \
     -DCMAKE_HIP_FLAGS="--offload-compress" \
 %else
     -DGGML_HIP=OFF \
@@ -347,6 +429,7 @@ export CXX=g++-%{gcc_version}
 %endif
     -DGGML_BACKEND_DL=ON \
     -DGGML_BACKEND_DIR="%{backend_dir}" \
+    -DGGML_CUDA_FA_QUANTS="q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16;f8_e4m3-f8_e4m3;q8_0-q4_0" \
     -DGGML_OPENCL_USE_ADRENO_KERNELS=OFF \
     -DLLAMA_BUILD_IS_DEV=OFF \
     -DLLAMA_BUILD_NUMBER=%{upstream_build} \
@@ -369,6 +452,9 @@ for package in \
     libggml-rpc \
     ggml-rpc-server \
     libggml-vulkan \
+%if %{with cuda}
+    libggml-cuda \
+%endif
 %if %{with opencl}
     libggml-opencl \
 %endif
@@ -379,7 +465,8 @@ for package in \
     libggml-openvino \
 %endif
     ggml-devel \
-    libmtmd%{mtmd_sover_suffix}
+    libmtmd%{mtmd_sover_suffix} \
+    %{name}-tests
 do
     install -D -m 0644 LICENSE \
         %{buildroot}%{license_dir}/$package/LICENSE
@@ -390,6 +477,63 @@ do
     install -D -m 0644 licenses/LICENSE-MPL-2.0.txt \
         %{buildroot}%{license_dir}/$package/LICENSE-MPL-2.0.txt
 done
+
+# Move the upstream test programs out of the bin directory.
+# The list is explicit so an upstream rename fails the build instead of
+# silently dropping coverage.
+install -d %{buildroot}%{_libexecdir}/%{name}-tests/bin
+for test in \
+    test-llama-archs \
+    test-llama-context \
+    test-autorelease \
+    test-fp8 \
+    test-speculative-rejection-sampling \
+    test-alloc \
+    test-gguf \
+    test-mtmd-c-api \
+    test-peg-parser \
+    test-chat-peg-parser \
+    test-backend-ops \
+    test-backend-tensor \
+    test-backend-sched \
+    test-opt \
+    test-sleep \
+    test-tiled-mulmat \
+    test-sampling \
+    test-unicode \
+    test-reasoning-budget \
+    test-grammar-parser \
+    test-grammar-integration \
+    test-llama-grammar \
+    test-batch-alloc \
+    test-json-schema-to-grammar \
+    test-jinja \
+    test-json-schema \
+    test-log \
+    test-quantize-target \
+    test-kv-cache \
+    test-chat-template \
+    test-server-component \
+    test-model-resolution
+do
+    if [ ! -x %{buildroot}%{_bindir}/"$test" ]; then
+        echo "missing expected test program: $test" >&2
+        exit 1
+    fi
+    mv %{buildroot}%{_bindir}/"$test" %{buildroot}%{_libexecdir}/%{name}-tests/bin/
+done
+# Drop the test programs that are not shipped (they need network access,
+# source-tree data, or a purpose-built model).
+rm -f %{buildroot}%{_bindir}/test-*
+
+install -D -m 0755 %{SOURCE5} %{buildroot}%{_libexecdir}/%{name}-tests/run
+sed -i -e 's|@BINDIR@|%{_libexecdir}/%{name}-tests/bin|g' \
+       -e 's|@LIBDIR@|%{_libdir}|g' \
+    %{buildroot}%{_libexecdir}/%{name}-tests/run
+grep -q '@BINDIR@\|@LIBDIR@' %{buildroot}%{_libexecdir}/%{name}-tests/run && {
+    echo "unsubstituted placeholder in the tests runner" >&2
+    exit 1
+}
 
 %files
 %doc README.md
@@ -409,6 +553,17 @@ done
 %{_libdir}/libllama-perplexity-impl.so
 %{_libdir}/libllama-quantize-impl.so
 %{_libdir}/libllama-server-impl.so
+
+%files tests
+%dir %{license_dir}/%{name}-tests
+%license %{license_dir}/%{name}-tests/LICENSE
+%license %{license_dir}/%{name}-tests/THIRD_PARTY_NOTICES
+%license %{license_dir}/%{name}-tests/LICENSE-Apache-2.0.txt
+%license %{license_dir}/%{name}-tests/LICENSE-MPL-2.0.txt
+%dir %{_libexecdir}/%{name}-tests
+%dir %{_libexecdir}/%{name}-tests/bin
+%{_libexecdir}/%{name}-tests/run
+%{_libexecdir}/%{name}-tests/bin/test-*
 
 %files devel
 %dir %{license_dir}/%{name}-devel
@@ -497,6 +652,17 @@ done
 %license %{license_dir}/libggml-vulkan/LICENSE-MPL-2.0.txt
 %dir %{backend_dir}
 %{backend_dir}/libggml-vulkan.so
+
+%if %{with cuda}
+%files -n libggml-cuda
+%dir %{license_dir}/libggml-cuda
+%license %{license_dir}/libggml-cuda/LICENSE
+%license %{license_dir}/libggml-cuda/THIRD_PARTY_NOTICES
+%license %{license_dir}/libggml-cuda/LICENSE-Apache-2.0.txt
+%license %{license_dir}/libggml-cuda/LICENSE-MPL-2.0.txt
+%dir %{backend_dir}
+%{backend_dir}/libggml-cuda.so
+%endif
 
 %if %{with opencl}
 %files -n libggml-opencl

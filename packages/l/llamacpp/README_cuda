@@ -1,0 +1,41 @@
+# Local CUDA build notes
+
+The CUDA toolkit RPMs for local Leap 16.0 builds come from NVIDIA's repository.
+Run the helper script to download them to `$HOME/cuda-13.4-leap16/rpms`, or
+pass a different base directory and use its `rpms` subdirectory in the build
+command below:
+
+```sh
+bash ./download-cuda-rpms.sh
+```
+
+Build the CUDA-enabled package with osc, using the downloaded RPMs and setting
+the CUDA architecture explicitly:
+
+```sh
+osc build --with cuda --without openvino \
+  --prefer-pkgs "$HOME/cuda-13.4-leap16/rpms" \
+  --jobs 2 \
+  --define 'cuda_architectures 120a-real' \
+  16.0 x86_64 llamacpp.spec
+```
+
+Limiting the build to the CUDA architectures you need helps trim build times.
+`120a-real` targets compute capability 12.0, as used by the RTX PRO 2000
+Blackwell. To save the built RPMs outside the reusable build root, pass
+`--keep-pkgs DIR` to `osc build`.
+
+## Runtime dependencies
+
+Install `libggml-cuda` explicitly alongside `llamacpp` and the companion
+runtime RPMs from the same build. Installing `llamacpp` alone does not pull in
+the CUDA backend. The backend RPM requires matching ggml runtime versions.
+
+The backend RPM declares dependencies on the CUDA runtime, cuBLAS and driver
+shared libraries. Make `cuda-cudart-13-4` and `libcublas-13-4` available to
+`zypper` from NVIDIA's repository or as local RPMs, and keep a compatible NVIDIA
+driver installed on the target.
+
+After installation, run `llama-server --list-devices` and check for `CUDA0`.
+If the server is already running, restart it and verify GPU offload with a
+test inference request.

@@ -713,4 +713,12 @@
 - Use GCC 16 for Leap 16 builds on all architectures.</comment>
     <requestid>1398247</requestid>
   </revision>
+  <revision rev="43" vrev="1">
+    <srcmd5>6f6d223a6402537b832be1f9943cf000</srcmd5>
+    <version>1.2.0</version>
+    <time>1798150475</time>
+    <user>dimstar_suse</user>
+    <comment>Update to version 1.2.0 (ggml 1.3.0); add llamacpp-tests subpackage, optional CUDA backend, fix WebUI paths</comment>
+    <requestid>1408198</requestid>
+  </revision>
 </revisionlist>

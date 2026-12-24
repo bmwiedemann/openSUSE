@@ -1,0 +1,41 @@
+Recognize the generic AMDGPU targets in the HIP backend.
+
+The gfx9-generic, gfx10-1-generic and gfx10-3-generic targets define
+only __gfx9_generic__, __gfx10_1_generic__ and __gfx10_3_generic__, so
+the GCN5, RDNA1 and RDNA2 macros were never set for them. Code selected
+by those macros then took the wrong branch, and gfx9-generic failed to
+build because it used __builtin_amdgcn_permlanex16, which needs gfx10.
+
+---
+--- a/ggml/src/ggml-cuda/vendors/hip.h	2026-12-20 02:19:21.853862736 +0100
++++ b/ggml/src/ggml-cuda/vendors/hip.h	2026-12-20 02:19:21.867862907 +0100
+@@ -183,9 +183,9 @@
+ 
+ #define __CUDA_ARCH__ 1300
+ 
+-#if defined(__gfx900__) || defined(__gfx906__) || defined(__gfx909__) || defined(__gfx90c__)
++#if defined(__gfx900__) || defined(__gfx906__) || defined(__gfx909__) || defined(__gfx90c__) || defined(__gfx9_generic__)
+ #define GCN5
+-#endif // defined(__gfx900__) || defined(__gfx906__) || defined(__gfx909__) || defined(__gfx90c__)
++#endif // defined(__gfx900__) || defined(__gfx906__) || defined(__gfx909__) || defined(__gfx90c__) || defined(__gfx9_generic__)
+ 
+ #if defined(__gfx803__)
+ #define GCN4
+@@ -236,13 +236,14 @@
+ #endif // defined(RDNA3) && !defined(RDNA3_5)
+ 
+ #if defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__) || defined(__gfx1033__) || \
+-    defined(__gfx1034__) || defined(__gfx1035__) || defined(__gfx1036__) || defined(__gfx1037__)
++    defined(__gfx1034__) || defined(__gfx1035__) || defined(__gfx1036__) || defined(__gfx1037__) || \
++    defined(__gfx10_3_generic__)
+ #define RDNA2
+ #endif
+ 
+-#if defined(__gfx1010__) || defined(__gfx1012__) || defined(__gfx1013__)
++#if defined(__gfx1010__) || defined(__gfx1012__) || defined(__gfx1013__) || defined(__gfx10_1_generic__)
+ #define RDNA1
+-#endif // defined(__gfx1010__) || defined(__gfx1012__) || defined(__gfx1013__)
++#endif // defined(__gfx1010__) || defined(__gfx1012__) || defined(__gfx1013__) || defined(__gfx10_1_generic__)
+ 
+ #if defined(RDNA4) || defined(RDNA4_M) || defined(RDNA3) || defined(RDNA2) || defined(RDNA1)
+ #define RDNA // For the entire family
