@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Thu Dec 24 13:25:26 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.7.11
+  * Security and maintenance release. There are no file format or
+    command line changes for 1.7.11.
+    It is a drop-in replacement for 1.7.10.
+  Security fixes
+  * GHSA-68qf-3r5m-mmqg – nfcapd: memory leak in the IPFIX template
+    parser.
+  * GHSA-x3v8-5cv7-273c – nfdump: overflow and injection of strings
+    received from exporters in text, CSV and JSON output.
+  * GHSA-r3px-gc3q-hvgr – nfpcapd: IP fragment reassembly.
+  * Further fixes for crafted network input:
+    + nfcapd: heap out-of-bounds write in the nfd decoder.
+    + nfcapd: divide-by-zero in the NetFlow v9 NBAR option parser.
+    + sfcapd: use-after-free when the sFlow exporter table grows.
+    + nfpcapd: use-after-free with fragmented IP-in-IP.
+  * Crafted nfdump files: fixed buffer overflows and over-reads when
+    decompressing, converting 1.6.x files and decoding DNS payloads.
+  Hardening
+  * More hardening resulted from further code review and fuzzing of
+    all collectors and the file reader code:
+    + Collectors now limit what one exporter can allocate. Per
+      exporter: 1024 templates, 1024 samplers and 65536 template
+      fields. Overall: 4096 exporters. Records that exceed the
+      maximum record size are rejected.
+    + nfcapd, sfcapd and nfpcapd log at most 100 messages per
+      second. Further messages are summarised, which protects
+      syslog and journald from floods.
+    + nfpcapd stores at most 4096 bytes of payload per flow.
+    + nfanon validates every block and skips a corrupt block
+      instead of aborting.
+    + Stricter checks of IPFIX and NetFlow v9 templates.
+      Unsupported or inconsistent templates are rejected with a
+      log message.
+  Bug fixes
+  * Fixed an endless loop in the NetFlow v9 decoder, a regression
+    from 2024.
+  * Fixed NBAR application ID output and -s nbar statistics.
+  * Fixed statistics on ja3/ja4/ja4s keys and the aggregation mask
+    handling.
+  * Fixed record statistics for non-IPv4/IPv6 flows (#691).
+  * Fixed an unterminated ip_fragment string in JSON/NDJSON output.
+
+-------------------------------------------------------------------
 Mon Sep  7 16:22:09 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 1.7.10
