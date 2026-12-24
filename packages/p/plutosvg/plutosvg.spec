@@ -18,19 +18,16 @@
 
 %define soversion 0
 Name:           plutosvg
-Version:        0.0.7
+Version:        0.0.8
 Release:        0
 Summary:        Tiny SVG rendering library in C
 License:        MIT
-Group:          Development/Libraries/C and C++
 URL:            https://github.com/sammycage/plutosvg
-Source:         https://github.com/sammycage/plutosvg/releases/download/v%{version}/%{name}-%{version}.tar.gz
+Source:         https://github.com/sammycage/plutosvg/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  cmake
-BuildRequires:  cmake(plutovg)
 BuildRequires:  gcc-c++
-BuildRequires:  pkg-config
-# it's either one of the other
-#BuildRequires:  pkgconfig(plutovg)
+BuildRequires:  pkgconfig
+BuildRequires:  cmake(plutovg) >= 1.0.0
 
 %description
 PlutoSVG is a compact and efficient SVG rendering library written in C.
@@ -50,7 +47,7 @@ It is also suitable for rendering scalable icons.
 %package        devel
 Summary:        Development files for %{name}, an SVG rendering library in C
 Requires:       lib%{name}%{soversion} = %{version}
-Requires:       cmake(plutovg)
+Requires:       cmake(plutovg) >= 1.0.0
 
 %description    devel
 The %{name}-devel package contains header files for

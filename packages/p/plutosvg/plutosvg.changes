@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec 23 10:04:31 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 0.0.8:
+  * Skip UTF-8 BOM if present in SVG data.
+  * Return NULL from load_image when href is missing.
+  * Cap render-state recursion depth at 256.
+  * Fix element tag closing whitespace parsing.
+  * Do not export symbols in static UNIX builds.
+  * CMake: use CMAKE_INSTALL_INCLUDEDIR instead of hardcoded
+    'include'.
+  * CMake: move GNUInstallDirs include earlier.
+  * CMake: check if plutovg target already exists.
+  * Replace sprintf with snprintf in examples.
+- Require cmake(plutovg) >= 1.0.0 per CMakeLists.txt.
+- Update Source URL to tag archive on GitHub.
+- Run spec-cleaner: remove obsolete Group tag and use pkgconfig
+  BuildRequires style.
+
+-------------------------------------------------------------------
 Sat Jun  7 05:36:22 UTC 2025 - Yunhe Guo <i@guoyunhe.me>
 
 - Remove -m flags to improve compatibility
@@ -12,4 +31,3 @@ Fri Jun  6 14:57:55 UTC 2025 - Yunhe Guo <i@guoyunhe.me>
   * Fixed potential integer overflows in internal calculations
   * Generate plutosvg.pc from CMake for pkg-config support @dg0yt
   * Added FreeType dependency to plutosvgConfig.cmake.in for correct linkage
-
