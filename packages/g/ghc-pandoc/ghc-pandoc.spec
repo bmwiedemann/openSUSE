@@ -20,14 +20,13 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        3.14
+Version:        3.15
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Conversion between markup formats
 License:        GPL-2.0-or-later
 URL:            https://hackage.haskell.org/package/%pkg_name
 Source0:        https://hackage.haskell.org/package/%pkg_name-%{version}/%pkg_name-%{version}.tar.gz
-Source1:        https://hackage.haskell.org/package/%pkg_name-%{version}/revision/1.cabal#/%{pkg_name}.cabal
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-Glob-devel
 BuildRequires:  ghc-JuicyPixels-devel
@@ -47,7 +46,6 @@ BuildRequires:  ghc-citeproc-devel
 BuildRequires:  ghc-commonmark-devel
 BuildRequires:  ghc-commonmark-extensions-devel
 BuildRequires:  ghc-commonmark-pandoc-devel
-BuildRequires:  ghc-conduit-devel
 BuildRequires:  ghc-containers-devel
 BuildRequires:  ghc-crypton-connection-devel
 BuildRequires:  ghc-crypton-devel
@@ -60,6 +58,7 @@ BuildRequires:  ghc-doclayout-devel
 BuildRequires:  ghc-doctemplates-devel
 BuildRequires:  ghc-emojis-devel
 BuildRequires:  ghc-exceptions-devel
+BuildRequires:  ghc-fast-xml-devel
 BuildRequires:  ghc-file-embed-devel
 BuildRequires:  ghc-filepath-devel
 BuildRequires:  ghc-gridtables-devel
@@ -67,6 +66,7 @@ BuildRequires:  ghc-haddock-library-devel
 BuildRequires:  ghc-http-client-devel
 BuildRequires:  ghc-http-client-tls-devel
 BuildRequires:  ghc-http-types-devel
+BuildRequires:  ghc-insert-ordered-containers-devel
 BuildRequires:  ghc-ipynb-devel
 BuildRequires:  ghc-jira-wiki-markup-devel
 BuildRequires:  ghc-mime-types-devel
@@ -98,9 +98,7 @@ BuildRequires:  ghc-unicode-data-devel
 BuildRequires:  ghc-unicode-transforms-devel
 BuildRequires:  ghc-unix-devel
 BuildRequires:  ghc-vector-devel
-BuildRequires:  ghc-xml-conduit-devel
 BuildRequires:  ghc-xml-devel
-BuildRequires:  ghc-xml-types-devel
 BuildRequires:  ghc-yamlet-aeson-devel
 BuildRequires:  ghc-yamlet-devel
 BuildRequires:  ghc-zip-archive-devel
@@ -126,7 +124,6 @@ BuildRequires:  ghc-citeproc-prof
 BuildRequires:  ghc-commonmark-extensions-prof
 BuildRequires:  ghc-commonmark-pandoc-prof
 BuildRequires:  ghc-commonmark-prof
-BuildRequires:  ghc-conduit-prof
 BuildRequires:  ghc-containers-prof
 BuildRequires:  ghc-crypton-connection-prof
 BuildRequires:  ghc-crypton-prof
@@ -139,6 +136,7 @@ BuildRequires:  ghc-doclayout-prof
 BuildRequires:  ghc-doctemplates-prof
 BuildRequires:  ghc-emojis-prof
 BuildRequires:  ghc-exceptions-prof
+BuildRequires:  ghc-fast-xml-prof
 BuildRequires:  ghc-file-embed-prof
 BuildRequires:  ghc-filepath-prof
 BuildRequires:  ghc-gridtables-prof
@@ -146,6 +144,7 @@ BuildRequires:  ghc-haddock-library-prof
 BuildRequires:  ghc-http-client-prof
 BuildRequires:  ghc-http-client-tls-prof
 BuildRequires:  ghc-http-types-prof
+BuildRequires:  ghc-insert-ordered-containers-prof
 BuildRequires:  ghc-ipynb-prof
 BuildRequires:  ghc-jira-wiki-markup-prof
 BuildRequires:  ghc-mime-types-prof
@@ -176,9 +175,7 @@ BuildRequires:  ghc-unicode-data-prof
 BuildRequires:  ghc-unicode-transforms-prof
 BuildRequires:  ghc-unix-prof
 BuildRequires:  ghc-vector-prof
-BuildRequires:  ghc-xml-conduit-prof
 BuildRequires:  ghc-xml-prof
-BuildRequires:  ghc-xml-types-prof
 BuildRequires:  ghc-yamlet-aeson-prof
 BuildRequires:  ghc-yamlet-prof
 BuildRequires:  ghc-zip-archive-prof
@@ -264,7 +261,6 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %prep
 %autosetup -p1 -n %pkg_name-%{version}
-cp -p %{SOURCE1} %pkg_name.cabal
 
 %build
 %define cabal_configure_options -fembed_data_files -fhttp
