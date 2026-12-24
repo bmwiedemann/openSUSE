@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec 24 05:38:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 3.43.8 (upstream tag, same maintained fork):
+  * Support @HMirror and @VMirror in the PDF backend; previously
+    their right parameter was left out of the PDF without a
+    warning (upstream issue #8)
+  * Fix the position of links made with @Graphic in the PDF
+    backend when they are inside or after a scaled object, or
+    inside a rotated object
+  * Make @HClip and @VClip clip in the PDF backend
+
+-------------------------------------------------------------------
 Sun Dec 20 05:46:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.43.7 (upstream tag, same maintained fork):

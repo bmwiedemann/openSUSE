@@ -130,4 +130,12 @@
     <comment>Update lout to 3.43.7: kerning-pair heap overflow fix, index overflow fix, @Case speedup.</comment>
     <requestid>1407431</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>ebf50e1b90aa3ca2635ff09b0be2363a</srcmd5>
+    <version>3.43.8</version>
+    <time>1798150561</time>
+    <user>dimstar_suse</user>
+    <comment>Update lout to 3.43.8: PDF backend mirroring, clipping and @Graphic link fixes.</comment>
+    <requestid>1408337</requestid>
+  </revision>
 </revisionlist>
