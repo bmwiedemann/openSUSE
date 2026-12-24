@@ -115,4 +115,13 @@
     <comment></comment>
     <requestid>1367757</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>5315918fbe01c988d54f2b6f7a3bd8c3</srcmd5>
+    <version>2026.12.22</version>
+    <time>1798150473</time>
+    <user>dimstar_suse</user>
+    <comment>Update zathura-plugin-pdf-poppler to 2026.12.22: plugin API 9/10, text layout via poppler.
+- Stage with sr#1408166 (zathura)</comment>
+    <requestid>1408191</requestid>
+  </revision>
 </revisionlist>

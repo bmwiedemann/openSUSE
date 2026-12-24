@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec 23 08:41:31 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2026.12.22:
+  * Implement page_get_text_layout using
+    poppler_page_get_text_layout()
+  * Update for zathura plugin API 9 / ABI 10:
+    require zathura >= 2026.12.22
+
+-------------------------------------------------------------------
 Sat Jul 25 11:42:04 UTC 2026 - Jakob Lorenz <onlyjak0b@mailbox.org>
 
 - Update to version 2026.07.18:
@@ -123,4 +132,3 @@ Thu Oct 23 13:51:50 UTC 2014 - mimi.vx@gmail.com
 Sun Oct  5 14:53:30 UTC 2014 - and.november@opensuse.org
 
 - update to version 0.2.5
-

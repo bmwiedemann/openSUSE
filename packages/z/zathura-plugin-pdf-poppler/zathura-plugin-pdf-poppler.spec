@@ -21,7 +21,7 @@
 %bcond_without gcc15
 %endif
 Name:           zathura-plugin-pdf-poppler
-Version:        2026.07.18
+Version:        2026.12.22
 Release:        0
 Summary:        PDF support for zathura via poppler
 License:        Zlib
@@ -37,8 +37,8 @@ BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(girara)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(poppler-glib) >= 21.12
-BuildRequires:  pkgconfig(zathura) >= 2026.07.18
-Requires:       zathura >= 2026.07.18
+BuildRequires:  pkgconfig(zathura) >= 2026.12.22
+Requires:       zathura >= 2026.12.22
 Provides:       %{realname}-plugin
 %if %{with gcc15}
 BuildRequires:  gcc15
