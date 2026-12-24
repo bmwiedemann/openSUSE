@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec 23 17:38:12 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
+
+- Update to version 6.0.6
+  Bug Fixes:
+  * utils: Keep positions right after an İ when ignoring case
+  * utils: Match every form of sigma when ignoring case
+  Documentation:
+  * Limit the decision on İ to what it covers
+  version 6.0.5:
+  Bug Fixes:
+  * utils: Keep find_all failing on a pattern that is not a
+    string
+  * utils: Make find_all end on an empty string
+  Chores:
+  * Add pacenotes' templates
+  Documentation:
+  * Point Claude at the decisions pacenotes records
+
+-------------------------------------------------------------------
 Tue Dec  8 10:49:48 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
 
 - Update to version 6.0.4
