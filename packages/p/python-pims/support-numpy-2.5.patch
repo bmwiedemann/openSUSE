@@ -1,0 +1,27 @@
+Index: pims-0.7/pims/base_frames.py
+===================================================================
+--- pims-0.7.orig/pims/base_frames.py
++++ pims-0.7/pims/base_frames.py
+@@ -289,8 +289,7 @@ def _bundle(get_frame, expected_axes, to
+                     if metadata[k][1:] == metadata[k][:-1]:
+                         metadata[k] = metadata[k][0]
+                     else:  # cast into ndarray
+-                        metadata[k] = np.array(metadata[k])
+-                        metadata[k].shape = iter_shape
++                        metadata[k] = np.array(metadata[k]).reshape(iter_shape)
+         else:
+             metadata = None
+         return Frame(result, metadata=metadata)
+Index: pims-0.7/pims/bioformats.py
+===================================================================
+--- pims-0.7.orig/pims/bioformats.py
++++ pims-0.7/pims/bioformats.py
+@@ -539,7 +539,7 @@ class BioformatsReader(FramesSequence):
+         elif self.read_mode == 'javacasting':
+             im = self._jbytearr_javacasting(self.rdr.openBytes(j))
+ 
+-        im.shape = self._frame_shape_2D
++        im = im.reshape(self._frame_shape_2D)
+         im = im.astype(self._pixel_type, copy=False)
+ 
+         metadata = {'frame': j,

@@ -1,7 +1,7 @@
 #
-# spec file for package python-PIMS
+# spec file for package python-pims
 #
-# Copyright (c) 2026 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -15,6 +15,7 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
+
 %global skip_python311 1
 Name:           python-pims
 Version:        0.7
@@ -25,10 +26,11 @@ URL:            https://github.com/soft-matter/pims
 # PyPi tarball does not contain test data
 Source:         https://github.com/soft-matter/pims/archive/refs/tags/v%{version}.tar.gz#/pims-%{version}.tar.gz
 Patch0:         support-pillow-12.patch
-BuildRequires:  python-rpm-macros
+Patch1:         support-numpy-2.5.patch
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
+BuildRequires:  python-rpm-macros
 # SECTION test requirements
 BuildRequires:  %{python_module imageio}
 BuildRequires:  %{python_module numpy >= 1.19}

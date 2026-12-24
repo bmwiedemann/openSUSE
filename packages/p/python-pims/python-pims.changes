@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 21 15:27:14 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add support-numpy-2.5.patch: Fix test failures with NumPy 2.5
+  where in-place shape mutation via ndarray.shape attribute
+  assignment has been deprecated and raises DeprecationWarning.
+
+-------------------------------------------------------------------
 Tue May 12 09:29:39 UTC 2026 - Marius Grossu <marius.grossu@suse.com>
 
 - Drop support for Python 3.11: added %global skip_python311 1 in spec file 
