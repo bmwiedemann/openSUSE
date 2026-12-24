@@ -137,7 +137,7 @@
 %global jsonschema_version            3.0.0
 %global matrix_common_version         1.3.0
 %global matrix_common_max_version     2
-%global msgpack_version               1.4.2
+%global msgpack_version               1.2.4
 %global netaddr_version               0.7.18
 %global phonenumbers_version          8.13.37
 %global prometheus_client_version     0.6.0
