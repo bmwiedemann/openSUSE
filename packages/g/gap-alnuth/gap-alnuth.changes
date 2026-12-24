@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec 24 18:00:02 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 4.1.0
+  * Added `SplittingFieldPolynomial`, which returns a defining
+    polynomial of the splitting field of a rational polynomial.
+  * Fixed `FactorsPolynomialAlnuth` returning wrong factors over
+    fields whose defining polynomial is not integral.
+
+-------------------------------------------------------------------
 Sun Jun 21 18:39:05 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 4.0.2

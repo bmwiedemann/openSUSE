@@ -17,7 +17,7 @@
 
 
 Name:           gap-alnuth
-Version:        4.0.2
+Version:        4.1.0
 Release:        0
 Summary:        GAP: Algebraic number theory and an interface to KANT
 License:        GPL-2.0-or-later
@@ -27,9 +27,9 @@ URL:            https://gap-packages.github.io/alnuth/
 Source:         https://github.com/gap-packages/alnuth/releases/download/v%version/alnuth-%version.tar.gz
 BuildArch:      noarch
 BuildRequires:  gap-rpm-devel
-Requires:       gap-core >= 4.8
-Requires:       gap-polycyclic >= 1.1
-Requires:       pari-gp >= 2.5
+Requires:       gap-core >= 4.13
+Recommends:     gap-polycyclic >= 1.1
+Requires:       pari-gp >= 2.9
 
 %description
 The Alnuth package provides various methods to compute with number
