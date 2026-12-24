@@ -1,4 +1,456 @@
 -------------------------------------------------------------------
+Thu Dec 24 13:47:57 UTC 2026 - Alessio Biancalana <dottorblaster@opensuse.org>
+
+- Update to version 2.3.2:
+  * templates: update alpine-iso to alpine-lima v0.2.53
+  * hostagent: write ssh.config atomically
+  * templates: experimental/hcs: use template:_images/ubuntu
+  * templates: windows: update virtio-win from 0.1.271 to 0.1.302
+  * templates: experimental/u7s: update to gen3-v20261224.0
+  * templates: experimental/rke2: update to 1.37
+  * templates: k8s: update flannel from v0.28.11 to v0.29.0
+  * templates: update
+  * qemu: distinguish unknown from unsupported virtiofsd versions
+  * website: add caveat about --readonly on qemu virtiofsd mounts
+  * qemu: start virtiofsd with --readonly for non-writable mounts
+  * nerdctl: update from v2.4.4 to v2.4.5
+  * templates: add alpine-3.25
+  * instance: keep directory permissions on clone and rename
+  * templates: k8s: pin Kubernetes version to 1.38
+  * nerdctl: update from v2.4.3 to v2.4.4
+  * cidata: only lock password access when using passwordless sudo (Alpine)
+  * CI: pin Homebrew and homebrew/core on Intel macOS
+  * go.mod: golang.org/x/net v0.64.0
+  * usernet: check whether the SSH port is open every 100ms
+  * hostagent: write the dynamic SSH address to ssh.config
+  * go.mod: github.com/Code-Hex/vz/v4 v4.0.0
+  * templates: experimental/ubuntu-next: point to ubuntu-27.04
+  * templates: update
+  * guestagent: improve debug message when no kubeconfig is found
+  * build(deps): bump github.com/containers/gvisor-tap-vsock
+  * hostagent: reconnect to the guest agent sooner at first
+  * docs: give the unit of LIMA_USERNET_RESOLVE_IP_ADDRESS_TIMEOUT
+  * templates: update
+  * nerdctl: update from v2.4.2 to v2.4.3
+  * guestpatch/macos: wait for the guest agent in the init script
+  * build(deps): bump github.com/yoheimuta/protolint in /hack/tools
+  * cidata: skip extracting nerdctl on boot when the archive is unchanged
+  * fixes documentation for the driver description
+  * build(deps): bump github.com/pkg/sftp from 1.13.12 to 1.13.13
+  * build(deps): bump the codeql-action group with 3 updates
+  * build(deps): bump github.com/modelcontextprotocol/go-sdk
+  * build(deps): bump zizmorcore/zizmor-action from 0.9.1 to 0.9.2
+  * guestagent: detect bound-but-not-listening TCP ports (Podman v6)
+  * build(deps): bump zizmorcore/zizmor-action from 0.8.1 to 0.9.1
+  * build(deps): bump the codeql-action group with 3 updates
+  * docs: explain the shared, host and bridged modes on macOS
+  * pkg/driver/qemu: use fresh help buffers per command in inspectFeatures
+  * docs: Windows: remove "(untested)"
+  * build(deps): bump github.com/klauspost/compress from 1.20.4 to 1.20.5
+  * build(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0
+  * hostagent: retry requirements sooner at first
+  * pkg/mcp/toolset: add -e and -- separators to git grep in SearchFileContent
+  * pkg/driver/qemu: validate map key arch in resolveCPUType
+  * limayaml: mention mounts in the unused param error
+  * plugins: don't read plugin binaries to look for a description
+  * build(deps): bump github.com/mattn/go-shellwords from 1.0.16 to 1.0.17
+  * docs: replace landing page GIF with asciinema demo
+  * pkg/driver/qemu: eliminate race condition and send on closed channel in qWaitCh
+  * cmd/limactl: accumulate errors in batch delete and disk delete actions
+  * vz, krunkit, usernet: stop spinning when Accept keeps failing
+  * docs: add KubeCon NA 2026 talk
+  * cmd/limactl: avoid nil pointer dereference under Rosetta
+  * fix: avoid echo loops in hostagent inotify dedupe cache
+  * pkg/store: refactor table column cell budgeting and trailing width
+  * cmd/limactl: check instance errors in snapshot actions (#2668)
+  * pkg/store: account for dynamic cell widths in table column budgeting
+  * pkg/networks/usernet: limit host search domains
+  * build(deps): bump golang.org/x/net
+  * build(deps): bump actions/setup-go from 7.0.0 to 7.1.0
+  * snapshot: reconnect ssh after restoring a running instance
+  * qemu: fail snapshot commands when HMP reports an error
+  * vz: close the vsock connection when the ssh client goes away
+  * limatmpl: reject non-200 HTTP responses when reading a template
+  * pkg/ioutilx: make ReadAtMaximum fail when the limit is exceeded
+  * krunkit: ask the guest to shut down through krunkit's REST service
+  * build(deps): bump github.com/AkihiroSuda/gosocialcheck in /hack/tools
+  * portfwd: keep forwarding UDP after a non-loopback datagram on macOS
+  * sshutil: fix races between concurrent DefaultPubKeys calls
+  * docs: fix three dead links
+  * limactl shell: reject --workdir and --preserve-env for Windows guests
+  * build(deps): bump github.com/klauspost/compress from 1.20.3 to 1.20.4
+  * docs: multi-arch: set --name explicitly
+  * build(deps): bump golang.org/x/crypto
+  * docs: multi-arch: add Hybrid Hypervisor
+  * docs: multi-arch: rename "Slow mode", "Fast mode", and "Fast mode 2"
+  * fix(autostart): set ExitTimeOut in launchd plists above the vz stop timeout
+  * templates: update Rocky Linux to 9.9 and 10.3
+  * build(deps): bump the golang-x group across 1 directory with 2 updates
+  * cidata: install kernel-modules-extra from the image's minor release
+  * templates: update AlmaLinux to 9.9 and 10.3
+  * build(deps): bump github.com/mikefarah/yq/v4 from 4.54.2 to 4.54.3
+  * docs: drop the unix:// prefix from the KUBECONFIG examples
+  * build(deps): bump golang.org/x/sys
+  * docs: update krunkit installation command, new libkrun org
+  * qemu: find openSUSE's aarch64 UEFI firmware
+  * wsl2: pin only an SSH host key that the guest has
+  * go.mod: mark go.yaml.in/yaml/v4 as gomodjail:unconfined
+  * build(deps): bump github.com/cheggaaa/pb/v3 from 3.2.1 to 3.3.0
+  * build(deps): bump github.com/mikefarah/yq/v4 from 4.54.1 to 4.54.2
+  * build(deps): bump the codeql-action group with 3 updates
+  * build(deps): bump the codeql-action group across 1 directory with 3 updates
+  * build(deps): bump golang.org/x/sync
+  * cidata: upgrade Arch Linux fully before installing packages
+  * docs: show the minimal example for disabling port forwarding
+  * CI: upgrade MSYS2 fully before installing the Windows test packages
+  * build(deps): bump github.com/mdlayher/vsock from 1.3.0 to 1.4.0
+  * build(deps): bump zizmorcore/zizmor-action from 0.8.0 to 0.8.1
+  * limayaml: don't discard other validation errors on a bad audio.interface
+  * qemu: prefer 4MB OVMF firmware
+  * feat(downloader): resume partial downloads via HTTP Range
+  * docs: add winget to the installation guide
+  * build(deps): bump github.com/spf13/pflag from 1.0.10 to 1.1.0
+  * templates: update
+  * Revert "Makefile: hold back alpine-3.23 and alpine-3.24 in update-templates"
+  * docs: add snapshot usage guide
+  * fix(shell-sync): apply the reviewed copy instead of re-reading the guest
+  * docs(krunkit): update required macOS version to 14 (#5713)
+  * qemu: run QEMU in the instance directory instead of inheriting the cwd…
+  * downloader: don't leave a partial file at the local path
+  * mounts: document that overlapping mounts are not supported
+  * networks: stop sudoers entries from being satisfied by merged arguments
+  * limatmpl: strip native arch aliases from image-derived instance names
+  * guestagent: don't run kubectl when no kubeconfig is found
+  * docs: mark `limactl menu` as experimental
+  * limactl edit: warn when changing the VM type of an existing instance
+  * feat(wsl2): implement WSL2 native mount support via path translation and boot-time bind mounting
+  * limayaml: don't panic when the latest config fails to load
+  * hostagent: wait for complete lines when tailing the event log
+  * krunkit: virtiofs: warn if read-only mount is requested
+  * driver/external: relay warnings from Validate to limactl
+  * templates: update
+  * build(deps): bump github.com/pkg/sftp from 1.13.11 to 1.13.12
+  * website: do not hardcode fedora version in symlink example
+  * templates: add fedora-45, point fedora at it
+  * website: pin krunkit example to fedora-44
+  * feat: adding opensuse leap 16.1
+  * CI: vmnet: run the host-network guest under TCG on macOS
+  * build(deps): bump google.golang.org/grpc in /hack/tools
+  * build(deps): bump google.golang.org/grpc from 1.84.0 to 1.85.0
+  * build(deps): bump golang.org/x/net
+  * Warn when btrfs makes a full copy instead of a reflink
+  * templates: update alpine-iso to alpine-lima v0.2.51
+  * hack: let update-templates bump the alpine-iso template
+  * iso9660util: fix Windows Joliet ISO generation
+  * limactl disk import: fail when copying the image fails
+  * ssh: verify the guest host key
+  * CI: add downgrade tests
+  * Windows: fix Copy-Provision in install_provision.ps1
+  * Disable copy-on-write for VM disks on btrfs hosts
+  * templates: update Alpine images
+  * Makefile: hold back alpine-3.23 and alpine-3.24 in update-templates
+  * hack/update-template-alpine.sh: support the new image naming scheme
+  * templates: add alpine-3.24, and make template:alpine point to it
+  * templates: oraclelinux-8: drop legacyBIOS
+  * templates: centos-stream: drop legacyBIOS
+  * cidata: allow sshd_session_t to connect to forwarded guest sockets
+  * hack/test-templates.sh: test the guest agent with the latest selinux-policy on Fedora
+  * docs: migrate vmnet docs under network/managed/
+  * nerdctl: update from v2.4.1 to v2.4.2
+  * build(deps): bump zizmorcore/zizmor-action from 0.7.1 to 0.8.0
+  * lima-privileged-net: replace pkill with a verified stop and lock the PID file (GHSA-78jv-8g3c-frr3)
+  * networks: enable lima:shared, lima:host and lima:bridged on Linux
+  * fix(autostart): escape dynamic values in launchd plists
+  * cidata: restart acpid after the data volume replaces /etc
+  * Fix broken script creation in apptainer templates
+  * limactl-menu: show "Press F1, ?, or h to show the usage" status line
+  * limactl-menu: allow showing `limactl --help` from the help screen
+  * limactl: open the menu when run without args
+  * Improve limactl-menu navigation shortcuts
+  * limactl: complete --param with the declared param names
+  * ci: add almalinux-10 to CI matrix
+  * fix(cidata): resolve AlmaLinux 10 boot failure
+  * templates: update
+  * build(deps): bump the codeql-action group with 3 updates
+  * portfwd: support Unix socket forwarding over gRPC
+  * docs(config/plain): drop nonexistent limactl edit --plain
+  * docs: clarify that only `user.passwordlessSudo: false` is experimental
+  * build(deps): bump github.com/AkihiroSuda/gosocialcheck in /hack/tools
+  * fix(limactl-menu): close actions menu with Escape
+  * limactl-menu: do not leak `limactl list` warnings to the terminal
+  * Fix new lint findings from golangci-lint 2.15.0
+  * build(deps): bump ls-lint/action from 2.3.1 to 2.3.2
+  * build(deps): bump github.com/golangci/golangci-lint/v2 in /hack/tools
+  * docs: link the generated CNCF maintainer list
+  * shell: cd to the guest path of remapped mounts
+  * fix: load netfilter comment modules for rootless BuildKit on EL10
+  * limactl template: add --set and --param to copy and validate
+  * sudoers: pin every helper in lima/privileged to its sha256 digest
+  * fix(tests): ignore STDERR for hidutil attach -nomount
+  * shell: Add sync-exclude flag and .limasyncignore file
+  * build(deps): bump github.com/Microsoft/hcsshim from 0.14.1 to 0.15.0
+  * build(deps): bump zizmorcore/zizmor-action from 0.6.4 to 0.7.1
+  * build(deps): bump the codeql-action group with 3 updates
+  * hostagent: lower ssh's soft fd limit to 1024 on macOS
+  * limactl-menu: add a form for creating new instances
+  * limactl-menu: improve color contrast across terminal themes
+  * templates: update Ubuntu to 26.10
+  * CI: run a smoke test for HCS
+  * build(deps): bump github.com/Microsoft/go-winio from 0.6.3 to 0.6.4
+  * docs(autostart): clarify daemon uninstall comment
+  * build(deps): bump github.com/klauspost/compress from 1.20.1 to 1.20.3
+  * editutil: support editor command arguments
+  * docs: document flaky CI runs and re-running failed jobs
+  * fix(autostart): report errors in the macOS disable path
+  * fix(store): write the boot session marker atomically
+  * build(deps): bump ossf/scorecard-action from 2.4.4 to 2.5.0
+  * update freebsd location URL to make it work
+  * build(deps): bump the golang-x group across 1 directory with 3 updates
+  * plugins: rename discoverIn to pluginsInDirs for codespell
+  * krunkit: fix ssh.overVsock on systemd >= 259 guests
+  * display binary units on menu info page
+  * limactl-menu: return to menu after actions
+  * hostagent: run reverse-sshfs mounts without the ControlMaster
+  * autostart: set PATH in launchd plist
+  * plugins: discover bundled plugins without $PATH for the cli-reference pages
+  * fix(limactl-menu): rename [LOCKED] to [PROTECTED]
+  * vz: add networkOpts.hostLoopback to block guest access to host loopback
+  * docs: use --content-mode=cli for plugin cli-reference pages, cover limactl menu
+  * validate 9p securityModel, protocolVersion, and cache
+  * apfs: bounds-check b-tree node offsets against the block size
+  * build(deps): bump github.com/containers/gvisor-tap-vsock
+  * build(deps): bump the codeql-action group with 3 updates
+  * limactl-menu: show separate titled CPUS and MEMORY columns
+  * vz: stop hanging when the driver fails before SSH is ready
+  * pkg/networks/usernet: skip DNS hosts that gvproxy cannot serve
+  * qemu: reject vnc display forms that bypass the vnc password
+  * build(deps): bump github.com/Microsoft/go-winio
+  * build(deps): bump golang.org/x/sys
+  * build(deps): bump actions/upload-artifact from 7.0.1 to 7.0.2
+  * build(deps): bump actions/download-artifact from 8.0.1 to 8.0.2
+  * docs: scan plugins for cli-reference pages
+  * Update nobin config with base64 and confusables checking
+  * Add Dockerfile and threat model for OSS Scanner
+  * docs: add `limactl mcp` to the command reference
+  * build(deps): bump golang.org/x/sync
+  * instance: redraw the pending progress line after log entries
+  * docs: replace Gemini CLI with Antigravity CLI
+  * fix(menu): show VM type instead of SSH address
+  * networks: generate Linux defaults, validation and sudoers rules
+  * fix(menu): display memory with binary units
+  * build(deps): bump github.com/mattn/go-shellwords from 1.0.15 to 1.0.16
+  * feat(cli): add limactl-menu TUI plugin for instance management
+  * go.mod: upgrade golang.org/x/net to v0.60.0
+  * build(deps): bump google.golang.org/grpc from 1.83.2 to 1.84.0
+  * ﻿hostagent: unify requirement progress logging with (N/total) counter
+  * build(deps): bump github.com/yoheimuta/protolint in /hack/tools
+  * mcp: implement replace tool
+  * build(deps): bump source-map-js from 1.2.1 to 1.2.2 in /website
+  * build(deps): bump github.com/mikefarah/yq/v4 from 4.53.6 to 4.54.1
+  * wsl2: skip the SSH address lookup while no host agent runs
+  * test: cover stopped snapshots with a driver-agnostic bats test
+  * krunkit: snapshot the stopped raw boot disk with clonefile
+  * fix: dead link from website content
+  * build(deps): bump github.com/Code-Hex/vz/v3 from 3.7.1 to 3.8.0
+  * networks: derive the tap name in the helper, validate its path
+  * driver: return structured snapshot metadata
+  * build(deps): bump github.com/klauspost/compress from 1.18.5 to 1.20.1
+  * build(deps): bump github.com/pb33f/ordered-map/v2 from 2.3.1 to 2.3.2
+  * build(deps): bump github.com/foxcpp/go-mockdns from 1.2.0 to 1.3.0
+  * cidata: wait for opening sessions before loginctl terminate-user
+  * Do not identify additional disks by filesystem label
+  * templates/k8s: accept an https:// url when joining a node
+  * driver(hcs): drop dependency on qemu-img
+  * limactl-url-fedora-rawhide: don't rely on COMPOSE_ID
+  * templates: update
+  * nerdctl: update from v2.4.0 to v2.4.1
+  * CI: drop the dummy WSL2 distro
+  * Driver: WSL2: Better handle no distributions
+  * additionalDisks: support custom mountPoint and optional mounting
+  * portfwd: dial through the current guest agent client, not the one captured at listen time
+  * build(deps): bump github.com/golangci/golangci-lint/v2 in /hack/tools
+  * autostart: export AutoStartManager interface
+  * CI: factor Windows setup into composite actions; add plain-Windows jobs
+  * copytool: expect converted paths in TestRsyncCommandPaths on Windows
+  * CI: tolerate systemd-binfmt failure on wsl2
+  * guestagent: close the gRPC connection when a write fails
+  * krunkit: auto-unlock disk locked to the same instance on startup
+  * build(deps): bump the codeql-action group with 3 updates
+  * CI: lint-quick: ignore deepwiki.com 429
+  * build(deps): bump the codeql-action group across 1 directory with 3 updates
+  * driver(qemu): disable the TPM PPI on HVF with QEMU >= 11.0
+  * wsl2: validate guest-reported address in getSSHAddress
+  * fix: disable LLMNR to prevent Debian SSH login delay
+  * fix broken X link in README
+  * build(deps): bump google.golang.org/grpc in /hack/tools
+  * Support secure host block-device attachment on macOS VZ
+  * feat(vz): record the guest macOS version from the restore image
+  * docs(autostart): document unclean shutdown recovery
+  * fix(start): recover from the broken states left by an unclean shutdown
+  * fix(store): name the recoverable broken states, and only when provable
+  * build(deps): bump github.com/lima-vm/go-qcow2reader from 0.7.1 to 0.8.0
+  * build(deps): bump github.com/AkihiroSuda/gosocialcheck in /hack/tools
+  * build(deps): bump github.com/mattn/go-shellwords from 1.0.14 to 1.0.15
+  * store/instance: Fix finding process by pid file
+  * nerdctl: update from v2.3.5 to v2.4.0
+  * copytool: support native Windows OpenSSH
+  * docs: clarify that macOS guests need the host macOS to be newer
+  * templates: add macos-27 (Golden Gate)
+  * hack: accept IPSW URLs without the "fullrestores" path component
+  * docs: document $SSH and correct the Windows SSH notes
+  * copytool: report a bad path instead of a missing tool
+  * hack/tools: go mod tidy
+  * networks: add the lima-privileged-net daemon and tap device naming
+  * copytool: make `copy -r` into an existing directory consistent across backends
+  * build(deps): bump zizmorcore/zizmor-action from 0.6.3 to 0.6.4
+  * build(deps): bump the codeql-action group with 3 updates
+  * build(deps): bump the golang-x group across 1 directory with 3 updates
+  * qemu: support `nestedVirtualization`
+  * build(deps): bump github.com/modelcontextprotocol/go-sdk
+  * apfs: bound GPT partition entry size and count before use
+  * build(deps): bump mvdan.cc/sh/v3 from 3.14.0 to 3.14.1 in /hack/tools
+  * fix(vz): stop the VM even when CanRequestStop is false
+  * cidata: allow apparmor mounts on every Lima mount point
+  * Add SBOM artifact to the release notes
+  * Add SBOM artifact using cyclonedx-gomod
+  * fix(autostart): propagate LIMA_HOME into generated launchd/systemd units
+  * MAINTAINERS: remove alexandear
+  * lima-privileged-net: add the privileged network helper for Linux hosts
+  * gomodjail: update to v2.0.1, enforce `gomodjail analyze` in CI
+  * build(deps): bump al.essio.dev/pkg/shellescape from 1.6.0 to 1.6.1
+  * build(deps): bump the golang-x group across 1 directory with 2 updates
+  * reject guest agent events that report an invalid IP
+  * validate paths.varRun before findBaseDirectory trims it
+  * Rewrite test-port-forwarding.pl in BATS
+  * build(deps): bump zizmorcore/zizmor-action from 0.6.2 to 0.6.3
+  * ci(zizmor): use self-repository syntax
+  * build(deps): bump mvdan.cc/sh/v3 from 3.13.1 to 3.14.0 in /hack/tools
+  * vz: add audio.microphone to attach a capture stream
+  * website: restore Open Sans font after docsy update
+  * website: restore brand colors after docsy update
+  * website: update hugo-extended (0.133.1 -> 0.164.0), docsy (0.11.0 -> 0.17.0)
+  * go.mod: golang.org/x/crypto v0.56.0
+  * build(deps): bump google.golang.org/grpc from 1.83.1 to 1.83.2
+  * Implement screenshot for the QEMU driver too
+  * build(deps): bump github.com/golangci/golangci-lint/v2 in /hack/tools
+  * build(deps-dev): bump browserslist from 4.24.5 to 4.28.9 in /website
+  * hostagent: flush coalesced logs after idle periods
+  * hostagent: coalesce log flushes instead of syncing every record
+  * feat(vz): add osOpts.darwin.suppressFirstLoginSetup to skip macOS first-login wizard
+  * build(deps): bump the codeql-action group with 3 updates
+  * build(deps): bump google.golang.org/grpc in /hack/tools
+  * build(deps): bump github.com/sirupsen/logrus from 1.10.1 to 1.10.2
+  * docs: avoid confusion about plain mode for Linux guests
+  * docs/README.md: add a link to ../website/content/en/docs/
+  * templates: k8s: pin Kubernetes version to 1.37
+  * fix(autostart): restart only on unexpected exit on macOS
+  * feat(autostart): honor --keep-alive on Linux systemd unit
+  * docs(autostart): clarify Linux keep-alive behavior
+  * fix(autostart): trim template whitespace in plist KeepAlive block
+  * feat(autostart): add --keep-alive flag to limactl autostart enable
+  * Implement HCS driver
+  * build(deps): bump google.golang.org/grpc in /hack/tools
+  * Use `host` CPU type starting from QEMU 11.1.1 on Windows
+  * build(deps): bump github.com/mikefarah/yq/v4 from 4.53.3 to 4.53.6
+  * build(deps): bump github.com/sirupsen/logrus from 1.10.0 to 1.10.1
+  * build(deps): bump the codeql-action group with 3 updates
+  * build(deps): bump github.com/golangci/golangci-lint/v2 in /hack/tools
+  * build(deps): bump github.com/cheggaaa/pb/v3 from 3.2.0 to 3.2.1
+  * build(deps): bump github.com/miekg/dns from 1.1.72 to 1.1.73
+  * build(deps): bump google.golang.org/grpc from 1.83.0 to 1.83.1
+  * build(deps): bump the codeql-action group across 1 directory with 3 updates
+  * qemuimgutil: reject qcow2 external data file references
+  * strip control characters from guest cloud-init log lines
+  * pkg/ptr: remove
+  * lint: fix `printf: fmt.Errorf format %#q has arg ans of wrong type int`
+  * lint: fix `errorsastype: errors.As can be simplified using AsType[...]`
+  * lint: fix `stditerators: NumField/Field loop can simplified using Type.Fields iteration`
+  * go.mod: update minimum Go version to 1.26
+  * fix(store): do not trust PID files left behind by a previous boot
+  * build(deps): bump google.golang.org/protobuf in /hack/tools
+  * build(deps): bump google.golang.org/protobuf from 1.36.11 to 1.36.12
+  * build(deps): bump github.com/yoheimuta/protolint in /hack/tools
+  * build(deps): bump github.com/sirupsen/logrus from 1.9.4 to 1.10.0
+  * hack/tools/go.mod: github.com/golangci/golangci-lint/v2 v2.13.0
+  * Bump k8s flannel version from 0.28.5 to 0.28.9
+  * build(deps): bump the golang-x group across 1 directory with 2 updates
+  * CI: lint-quick: ignore cloud-native.slack.com 403
+  * CI: Windows: install perl
+  * Allow gosocialcheck target to fail in lint
+  * Exclude _output directory from the ltag scan
+  * build(deps): bump actions/attest-build-provenance from 4.1.1 to 4.2.2
+  * only remove a stale socket at the hostSocket path
+  * docs: add kubecon jp to talks
+  * build(deps): bump google.golang.org/grpc in /hack/tools
+  * build(deps): bump zizmorcore/zizmor-action from 0.6.1 to 0.6.2
+  * build(deps): bump the codeql-action group with 3 updates
+  * portfwdserver: relay TCP half-close from the host
+  * build(deps): bump github.com/santhosh-tekuri/jsonschema/v6
+  * build(deps): bump google.golang.org/grpc from 1.82.1 to 1.83.0
+  * build(deps): bump the codeql-action group with 3 updates
+  * build(deps): bump postcss from 8.5.22 to 8.5.25 in /website
+  * docs(krunkit): replace slopezpa's image and add a new AI model
+  * fix(krunkit): add some missing libraries to build llama.cpp successfully
+  * build(deps): bump github.com/modelcontextprotocol/go-sdk
+  * Allow installing k8s on minimal image variant
+  * portfwd: don't close the live udp listener on a duplicate forward
+  * docs(agents): add AGENTS.md and CLAUDE.md for AI coding agents
+  * portfwd: reject guest ports with an unknown protocol
+  * Autoappend common tool directories to PATH
+  * fix: remove stale Rosetta CDI symlink
+  * Add jsonschema to the release artifacts
+  * Add any go comments to the jsonschema
+  * Add parameter for Kubernetes registry
+  * Add parameter for Kubernetes apt-proxy
+  * Add parameter for Kubernetes apt-proxy
+  * compare the CNAME result against the canonical query name
+  * hostagent: support reverse-sshfs on plain Windows
+  * Remove the apptainer workaround for 24.04
+  * For apptainer, move TMPDIR away from tmpfs
+  * build(deps): bump github.com/mattn/go-isatty from 0.0.23 to 0.0.24
+  * build(deps): bump ossf/scorecard-action from 2.4.3 to 2.4.4
+  * build(deps): bump zizmorcore/zizmor-action from 0.6.0 to 0.6.1
+  * Support stopping multiple instances in limactl stop
+  * match static hosts case-insensitively in lookupCnameToHost
+  * quote guest error string in time sync log
+  * cidata: suppress the boot-done signal when a reboot is pending
+  * build(deps): bump github/codeql-action/init from 4.37.2 to 4.37.3
+  * build(deps): bump github/codeql-action/upload-sarif
+  * build(deps): bump github/codeql-action/analyze from 4.37.2 to 4.37.3
+  * Support provision feature on Windows VM
+  * dependabot: group the codeql-action bumps into one PR
+  * hack: ignore the Ubuntu grubenv race in the systemd check
+  * hack: wait for the coredns forward before querying it
+  * hack: ignore SIGPIPE in test-port-forwarding.pl
+  * apfs: force the hdiutil detaches in TestChownIntegration
+  * build(deps): bump github/codeql-action/analyze from 4.37.1 to 4.37.2
+  * build(deps): bump github/codeql-action/init from 4.37.1 to 4.37.2
+  * build(deps): bump github/codeql-action/upload-sarif
+  * shell: measure the --sync directory depth on the host's own path
+  * build(deps): bump actions/setup-go from 6.5.0 to 7.0.0
+  * build(deps): bump github.com/diskfs/go-diskfs from 1.9.3 to 1.9.4
+  * build(deps): bump github.com/sethvargo/go-password from 0.3.1 to 0.4.0
+  * build(deps): bump actions/checkout from 7.0.0 to 7.0.1
+  * feat(image): add archVariant for CPU micro-architecture level selection
+  * ci: run quick lints on docs-only PRs
+  * build(deps): bump postcss from 8.5.10 to 8.5.22 in /website
+  * build(deps): bump actions/checkout from 7.0.0 to 7.0.1
+  * build(deps): bump github.com/mattn/go-isatty from 0.0.22 to 0.0.23
+  * build(deps): bump github/codeql-action/analyze from 4.37.0 to 4.37.1
+  * build(deps): bump github/codeql-action/upload-sarif
+  * build(deps): bump github/codeql-action/init from 4.37.0 to 4.37.1
+  * build(deps): bump google.golang.org/grpc from 1.82.0 to 1.82.1
+  * build(deps): bump google.golang.org/grpc in /hack/tools
+  * docs: fix deprecated Rosetta configuration reference
+  * end rsync option parsing before the copy paths
+  * build(deps): bump actions/setup-go from 6.5.0 to 7.0.0
+  * build(deps): bump zizmorcore/zizmor-action from 0.5.7 to 0.6.0
+  * build(deps): bump github.com/cheggaaa/pb/v3 from 3.1.7 to 3.2.0
+  * sshutil: remove the unused IsSSHCygwin
+  * sshutil: parse the Win32-OpenSSH version banner
+  * Add skipIfMissing to copyToHost rule
+
+-------------------------------------------------------------------
 Mon Oct 05 12:55:03 UTC 2026 - Alessio Biancalana <dottorblaster@opensuse.org>
 
 - Update to version 2.2.1:
