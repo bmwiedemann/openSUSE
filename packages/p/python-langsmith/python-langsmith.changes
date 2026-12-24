@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Thu Dec 24 06:18:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.18.3:
+  * tracing: expose custom views in the CLI
+  * datasets: publish example_filter in the API
+    docs, SDKs and /info
+  * fleet: return each agent's tracing project
+    from the Fleet agents API
+  * exclude sensitive settings (including
+    api_key-bearing env values) from SDK trace
+    metadata; sandbox clients leave no tracing
+    thread behind
+  * runs: document v2 runs query time bounds and
+    401-day limit
+  * Keep langsmith-no-sleep-thread-filter.patch
+    unchanged (PR #173 open, test file unchanged)
+
+-------------------------------------------------------------------
 Tue Dec 22 23:36:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.18.2:

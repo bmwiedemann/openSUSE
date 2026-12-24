@@ -636,4 +636,12 @@ consumer passes the removed arguments.
     <comment>Update python-langsmith to 0.18.2: sandboxes on main client, federated logins, uuid-utils compat patch dropped upstream.</comment>
     <requestid>1408127</requestid>
   </revision>
+  <revision rev="54" vrev="1">
+    <srcmd5>84508506d927857a51d5dd589d739a10</srcmd5>
+    <version>0.18.3</version>
+    <time>1798150588</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langsmith to 0.18.3: CLI custom views, Fleet agents API, sensitive-settings exclusion in traces.</comment>
+    <requestid>1408373</requestid>
+  </revision>
 </revisionlist>

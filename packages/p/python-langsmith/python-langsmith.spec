@@ -17,7 +17,7 @@
 
 
 Name:           python-langsmith
-Version:        0.18.2
+Version:        0.18.3
 Release:        0
 Summary:        Client library for the LangSmith LLM tracing and evaluation platform
 License:        MIT
