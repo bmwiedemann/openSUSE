@@ -1,4 +1,45 @@
 -------------------------------------------------------------------
+Tue Dec 22 11:11:33 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update crypton to version 2.3.6.
+  ## 2.3.6
+
+  Some invalid input that gave a wrong answer, or none, is now refused, and
+  `XSalsa.derive` on a state that has been used gives a different, correct
+  stream.  See #426 for the list.
+
+  * fix: edge cases left by #374, #425 and #426
+    [#427](https://github.com/kazu-yamamoto/crypton/pull/427)
+  * fix: refuse invalid input that was accepted or never answered
+    [#426](https://github.com/kazu-yamamoto/crypton/pull/426)
+  * fix: wrong results at the edges of the accepted input
+    [#425](https://github.com/kazu-yamamoto/crypton/pull/425)
+  * fix: use safe FFI calls for work of unbounded length
+    [#424](https://github.com/kazu-yamamoto/crypton/pull/424)
+
+  ## 2.3.5
+
+  **Security fixes; please upgrade.**  Two results change, because they were
+  wrong: the AES-GCM and AES-OCB tag of a header appended in pieces that are not
+  multiples of 16 bytes (#420), and AES-CTR on x86 after the low 64 bits of the
+  counter wrap (#421).
+
+  * fix(argon2): wait for the running threads when one cannot be started
+    [#422](https://github.com/kazu-yamamoto/crypton/pull/422)
+  * fix(aes): carry the AES-NI CTR counter past 64 bits
+    [#421](https://github.com/kazu-yamamoto/crypton/pull/421)
+  * fix(aes): do not pad each piece of a GCM or OCB header
+    [#420](https://github.com/kazu-yamamoto/crypton/pull/420)
+  * fix(eddsa): derive the public key when signing
+    [#419](https://github.com/kazu-yamamoto/crypton/pull/419)
+  * fix(rsa): keep failures and thunks out of the shared tables
+    [#418](https://github.com/kazu-yamamoto/crypton/pull/418)
+  * fix(ed25519): hash messages of 4 GiB and more in full
+    [#417](https://github.com/kazu-yamamoto/crypton/pull/417)
+  * fix: use safe FFI calls for large XTS offsets and SHAKE outputs
+    [#416](https://github.com/kazu-yamamoto/crypton/pull/416)
+
+-------------------------------------------------------------------
 Mon Dec 14 11:23:56 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update crypton to version 2.3.4.
