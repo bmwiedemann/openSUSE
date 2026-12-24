@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Thu Dec 24 05:49:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.3.433 (manifest grows 826 to 837 entries):
+  * Adds 10 media-assets-04 entries (five Seedance
+    2.6 Flash, Topaz Hyperion 3 10-bit/HDR, Topaz
+    Starlight 2.7/Fast3, MiniMax H3 character swap)
+    and a German index.de
+  * Moves 4 entries to media-assets-04 (Anthropic
+    Claude, Claude Sonnet 5, Google Gemini, OpenAI
+    Chat); refreshes 11 JSONs and 15 indexes
+  * Raise the json floor to >= 0.1.168 (hash-verified;
+    0.1.167 lacks the 10 new JSONs and mismatches
+    the 11 refreshed; index hashes match no
+    published build)
+- No code change: loader.py is unchanged; the sdist
+  still declares no runtime requirements
+- media-assets-04 assets live upstream, not yet
+  packaged here, so those entries stay incomplete
+  until it lands; no new Requires added rather than
+  made unresolvable
+
+-------------------------------------------------------------------
 Tue Dec 22 23:36:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.3.432 (crosses 0.3.431; manifest grows

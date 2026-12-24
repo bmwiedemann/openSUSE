@@ -523,4 +523,13 @@ checksums. Data only, no code or dependency change.</comment>
 - Stage with sr#1408132 (python-comfyui-workflow-templates-json)</comment>
     <requestid>1408133</requestid>
   </revision>
+  <revision rev="47" vrev="1">
+    <srcmd5>c004df7e12edfcb49ed9816f5d3b04f6</srcmd5>
+    <version>0.3.433</version>
+    <time>1798150585</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-workflow-templates-core to 0.3.433: media-assets-04 entries, json floor 0.1.168.
+- Stage with sr#1408361 (python-comfyui-workflow-templates-json)</comment>
+    <requestid>1408362</requestid>
+  </revision>
 </revisionlist>
