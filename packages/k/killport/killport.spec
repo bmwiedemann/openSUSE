@@ -17,17 +17,19 @@
 
 
 Name:           killport
-Version:        2.0.2
+Version:        2.0.3
 Release:        0
 Summary:        A tool to easily kill processes running on a specified port
 License:        MIT
-Group:          System/Console
 URL:            https://github.com/jkfran/killport
 Source0:        %{name}-%{version}.tar.gz
 Source1:        vendor.tar.xz
 Source2:        cargo_config
 Source3:        killport.1
+# Source-Binary-Exception: vendor/libloading-*/tests/*.dll -- other-platform: Windows test binaries, never built or loaded on Linux
+# Source-Binary-Exception: vendor/winapi-*-windows-gnu*/lib/*.a -- other-platform: Windows MinGW import libraries, never used on Linux
 BuildRequires:  cargo-packaging
+BuildRequires:  rust >= 1.86
 
 %description
 A command-line utility for killing processes listening on specific ports.

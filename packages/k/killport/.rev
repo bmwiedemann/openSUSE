@@ -39,4 +39,12 @@
     <comment></comment>
     <requestid>1370403</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>405a9e91edae79f2b3c98f929a7d0d55</srcmd5>
+    <version>2.0.3</version>
+    <time>1798150637</time>
+    <user>dimstar_suse</user>
+    <comment>Update killport to 2.0.3: listener-only kills, reject port 0, RUSTSEC dependency fixes.</comment>
+    <requestid>1408465</requestid>
+  </revision>
 </revisionlist>

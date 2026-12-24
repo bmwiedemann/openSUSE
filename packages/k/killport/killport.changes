@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Thu Dec 24 15:33:35 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 2.0.3:
+  * Only kill processes listening on the requested port; processes
+    with an outgoing connection from that port are no longer killed
+  * Reject port 0 instead of killing unrelated processes owning an
+    unbound socket
+  * Update url and serde_json to RUSTSEC-fixed releases
+    (RUSTSEC-2026-0592, RUSTSEC-2026-0649, RUSTSEC-2026-0650,
+    RUSTSEC-2026-0659)
+  * Dependency updates
+- Spec cleanup:
+  * Convert source services from disabled to manual mode
+  * Drop obsolete Group tag
+  * Add BuildRequires on rust >= 1.86 (upstream minimum supported
+    Rust version)
+  * Declare source binary exceptions for vendored Windows-only
+    binaries
+
+-------------------------------------------------------------------
 Sun Aug  9 14:47:49 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to 2.0.2:
