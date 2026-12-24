@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 23 09:25:44 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 2.5.0:
+  * Drop support for Python 3.10 and add support for Python 3.15.
+  * Fix a call that was invalidated, cleared or evicted while
+    still running removing the cache entry that replaced it,
+    or starting that entry's TTL early.
+  * Fix ``cache_close()`` not cancelling or awaiting calls that
+    were removed from the cache while still running;
+    ``cache_parameters()["tasks"]`` now counts these calls too.
+  * Ensure ``cache_close()`` and cancelling the last waiter cancel
+    a running call at most once, so cleanup in its ``finally``
+    block is not interrupted. A call that catches
+    ``CancelledError`` and keeps running without
+    ``Task.uncancel()`` is no longer cancelled again by a later
+    ``cache_close()``.
+  * Fix ``asyncio.iscoroutinefunction()`` returning ``False`` on
+    Python 3.11 for a function that wraps a cached function or
+    method with ``functools.wraps()``.
+  * Update documentation regarding auto-reset on event loop change.
+- Raise minimum Python version to 3.11.
+- Drop conditional typing-extensions BuildRequires.
+
+-------------------------------------------------------------------
 Sat Oct 17 15:14:56 UTC 2026 - Martin Pluskal <martin@pluskal.org>
 
 - Update to 2.4.0:

@@ -18,16 +18,15 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-async-lru
-Version:        2.4.0
+Version:        2.5.0
 Release:        0
 Summary:        Simple LRU cache for asyncio
 License:        MIT
 URL:            https://github.com/aio-libs/async-lru
 Source:         https://files.pythonhosted.org/packages/source/a/async_lru/async_lru-%{version}.tar.gz
-BuildRequires:  %{python_module base >= 3.10}
+BuildRequires:  %{python_module base >= 3.11}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
-BuildRequires:  %{python_module typing-extensions >= 4.0.0 if %python-base < 3.11}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
