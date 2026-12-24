@@ -267,4 +267,13 @@ Python flavour (3.13 + 3.14), rpmlint 0 badness.</comment>
     <comment>Update python-langchain-anthropic to 1.9.0: stream chunk timeout, custom HTTP timeouts, keyless credential pass-through.</comment>
     <requestid>1403464</requestid>
   </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>3e5f26ab4d78f61ad08d3c2a79f26b8b</srcmd5>
+    <version>1.9.3</version>
+    <time>1798150570</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langchain-anthropic to 1.9.3: finish-signal enforcement, core floor 1.9.4, Claude 5.6 support.
+- Stage with sr#1408333 (python-langchain-core)</comment>
+    <requestid>1408366</requestid>
+  </revision>
 </revisionlist>

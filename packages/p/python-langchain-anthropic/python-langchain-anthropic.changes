@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Thu Dec 24 06:06:57 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.9.3:
+  * 1.9.1: require a finish signal by default on
+    Anthropic's own API: a stream without a stop_reason
+    now raises IncompleteStreamError instead of
+    returning the partial reply;
+    require_finish_signal=False opts out
+  * 1.9.1: raise langchain-core floor to >= 1.9.4
+  * 1.9.2: refresh model profiles from models.dev,
+    preserving reasoning effort levels; support
+    Python 3.15
+  * 1.9.3: support Claude Opus 5.6 and Sonnet 5.6
+    (always-on thinking; sampling parameters rejected)
+  * 1.9.3: parse structured output from the last text
+    block, and raise on
+    stop_reason='schema_enforcement_failed' (mismatched
+    output discarded; retry can succeed)
+
+-------------------------------------------------------------------
 Sat Dec  5 00:12:35 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.9.0:
