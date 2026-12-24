@@ -51,4 +51,15 @@
   * Add missing Py_CLEAR(Parser-&gt;buffer_str)</comment>
     <requestid>1359218</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>99e4fdb932aa5f1fe501d02ad0673b5b</srcmd5>
+    <version>1.4.2</version>
+    <time>1798150534</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 1.4.2:
+  * drop 3.10 support
+  * fix ruff 3.11 issues
+  * python 3.15 and free-threading</comment>
+    <requestid>1408277</requestid>
+  </revision>
 </revisionlist>
