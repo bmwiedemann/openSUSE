@@ -1464,4 +1464,20 @@
   * chore: auto-update generated files (#7335) (forwarded request 1403638 from ph03nix)</comment>
     <requestid>1404548</requestid>
   </revision>
+  <revision rev="39" vrev="1">
+    <srcmd5>bcd2694481ff1b292cef36d556eefe43</srcmd5>
+    <version>2.20.6</version>
+    <time>1798150550</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 2.20.6:
+  * chore(deps): bump github.com/goreleaser/nfpm/v2 from 2.49.0 to 2.49.1 (#7401)
+  * chore: auto-update generated files (#7397)
+  * fix(github): work without a token (#7393)
+  * fix(gomod): retry transient proxy errors in go get loop (#7395)
+  * chore: auto-update generated files (#7396)
+  * Merge commit from fork
+  * chore: auto-update generated files (#7391)
+  * chore: update version files (forwarded request 1407975 from ph03nix)</comment>
+    <requestid>1408294</requestid>
+  </revision>
 </revisionlist>

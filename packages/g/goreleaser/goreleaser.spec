@@ -17,7 +17,7 @@
 
 
 Name:           goreleaser
-Version:        2.20.5
+Version:        2.20.6
 Release:        0
 Summary:        CLI tool for release engineering in Go, Rust, Zig and TypeScript
 License:        MIT

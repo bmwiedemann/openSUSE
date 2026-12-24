@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Thu Dec 17 07:40:50 UTC 2026 - Felix Niederwanger <felix.niederwanger@suse.de>
+
+- Update to version 2.20.6:
+  * chore(deps): bump github.com/goreleaser/nfpm/v2 from 2.49.0 to 2.49.1 (#7401)
+  * chore: auto-update generated files (#7397)
+  * fix(github): work without a token (#7393)
+  * fix(gomod): retry transient proxy errors in go get loop (#7395)
+  * chore: auto-update generated files (#7396)
+  * Merge commit from fork
+  * chore: auto-update generated files (#7391)
+  * chore: update version files
+
+-------------------------------------------------------------------
 Mon Dec 07 12:41:30 UTC 2026 - Felix Niederwanger <felix.niederwanger@suse.de>
 
 - Update to version 2.20.5:
