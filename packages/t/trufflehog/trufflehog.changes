@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec 23 05:50:00 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 3.101.0:
+  * [SCAN-608] Fix round-tripping errors in detectors (#5742)
+  * Add EUSend detector (#5682)
+  * Fix detection and verification of new GitHub App tokens (ghs_) (#5748)
+  * Update module github.com/envoyproxy/protoc-gen-validate to v1.3.4 (#5746)
+  * Update module github.com/go-git/go-git/v5 to v5.19.5 (#5747)
+  * Decode escaped unicode in one forward pass (#5608)
+  * Update github-actions (#5745)
+  * fix(twilio): universal account verification, full-URI verifier endpoints, and endpoint customization (#5436)
+
+-------------------------------------------------------------------
 Sat Dec 19 08:05:09 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 3.100.2:

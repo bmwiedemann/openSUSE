@@ -1,0 +1,2922 @@
+<revisionlist>
+  <revision rev="1" vrev="1">
+    <srcmd5>50eddf2e236dfef720b1833b86927246</srcmd5>
+    <version>3.62.0</version>
+    <time>1698700293</time>
+    <user>anag+factory</user>
+    <comment>New package trufflehog 3.62.0 is a CLI tool to find exposed secrets in source, container images and cloud resources.</comment>
+    <requestid>1121276</requestid>
+  </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>4d924a251f9642bdaecc26d65076b53f</srcmd5>
+    <version>3.63.1</version>
+    <time>1701378014</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.63.1: (forwarded request 1129708 from jfkw)</comment>
+    <requestid>1129709</requestid>
+  </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>5f64608feb0c2a8a463567c831d39ebe</srcmd5>
+    <version>3.63.2</version>
+    <time>1701972699</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.63.2:
+  * update regex (#2184)
+  * Deprecate some detectors (#2186)
+  * allow targets for the source manager (#2182)
+  * use https for verification endpoints (#2185)
+  * remove unnecessary Git cmd check (#2175)
+  * [feat] - Remove go-git dependency (#2174)
+  * Skip trying to determine MIME type for directories (#2178)
+  * fixing how to rotate URL (#2183)
+  * Use forked sevenzip (#2180)
+  * [thog-1548] add auto redaction for verification errors (#2106)
+  * fix(deps): update module github.com/google/go-github/v42 to v57 (#2172)
+  * chore(deps): update google-github-actions/auth action to v2 (#2171)
+  * skip files we can't scan (#2170)
+  * fix(deps): update module google.golang.org/api to v0.152.0 (#2169)
+  * [chore] - remove deprecated types (#2168)
+  * fix(deps): update module golang.org/x/oauth2 to v0.15.0 (#2167)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.48.12 (#2166)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.94.0 (#2165)
+  * fix(deps): update module github.com/trufflesecurity/disk-buffer-reader to v0.2.1 (#2163)
+  * Ignore images and binaries (#2162)
+  * [chore] - Increase pagination limit (#2154)
+  * fix(deps): update module github.com/google/go-containerregistry to v0.17.0 (#2160)
+  * update forager types (#2159)
+  * fix(deps): update module github.com/go-logr/zapr to v1.3.0 (#2158)
+  * fix(deps): update module github.com/fatih/color to v1.16.0 (#2155)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.7.0 (#2153)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.48.11 (#2152)
+  * fix(deps): update module github.com/alecthomas/kingpin/v2 to v2.4.0 (#2151)
+  * fix(deps): update module cloud.google.com/go/storage to v1.35.1 (#2150) (forwarded request 1131604 from ph03nix)</comment>
+    <requestid>1131651</requestid>
+  </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>900d976abd2ce59466578cea5d548841</srcmd5>
+    <version>3.63.3</version>
+    <time>1702673291</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.63.3:
+  * Bump github.com/docker/docker (#2213)
+  * Update metabase verification to check for a valid JSON response (#2210)
+  * [chore] Remove unnecessary string conversion in tefter detector (#2209)
+  * fix and refactor browserstack detector (#2208)
+  * Fix azurestorage detector (#2207)
+  * [chore] Remove omitempty tags on JobProgressMetrics and UnitMetrics (#2204)
+  * Add disk buffer tempfile cleanup (#2130)
+  * Use bad json in slackwebhooks (#2193)
+  * [bug] - close file after reading (#2203)
+  * chore: propagate log context to handlers (#2191)
+  * feat(privatekey): run checks concurrently (#2139)
+  * [fixup] - skip files in the archive handler (#2195)
+  * move logic to main Chunks method (#2194)
+  * add metrics for gitlab (#2190)
+  * [chore] - Refactor common code into a separate function (#2179)
+  * Remove java archives from ignored extensions (#2188)
+  * [chore] - Compile regex once (#2176) (forwarded request 1133151 from ph03nix)</comment>
+    <requestid>1133178</requestid>
+  </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>dd2ea13421a6d459bd4dddd53e77e4f6</srcmd5>
+    <version>3.63.5</version>
+    <time>1703102518</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.63.5:
+  * move cleanup to run (#2245)
+  * Adds basic if/else check if pid slice is empty (#2244)
+  * fix(deps): update module golang.org/x/crypto to v0.17.0 [security] (#2243)
+  * add secretID to chunk (#2242) (forwarded request 1133955 from ph03nix)</comment>
+    <requestid>1134105</requestid>
+  </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>4c139ac44278a142d3e72e1fb20a8746</srcmd5>
+    <version>3.63.7</version>
+    <time>1703527494</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.63.7:
+  * Use directory iterator instead of walkdir (#2260)
+  * Add handlerOpts back (#2258)
+  * Skip all binaries (#2256)
+  * Add skip archive support (#2257) (forwarded request 1134935 from ph03nix)</comment>
+    <requestid>1135012</requestid>
+  </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>281dbcd729a7a8855323d013826e441f</srcmd5>
+    <version>3.63.10</version>
+    <time>1705611281</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.63.10:
+  * [chore] - Add regex and keyword for api_org tokens (#2240)
+  * Assume unauthenticated github scans have public visibility (#2308)
+  * [fixup ] - Allow ssh cloning with AWS Code Commit (#2307)
+  * added azure protos (#2304)
+  * Disable recently added postgres detector because it it too sensitive (#2303)
+  * [feat] - Provide CLI flag to only use custom verifiers (#2299)
+  * Individuate archive tests #2293
+  * [feat] - Allow for the use of include/exclude path files for filesystem scans (#2297)
+  * [chore] - small updates (#2288)
+  * fix(deps): update module github.com/bradleyfalzon/ghinstallation/v2 to v2.9.0 (#2295)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.49.19 (#2294)
+  * feat(installation): Implement checksum signature verification (#2157)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.49.18 (#2292)
+  * fix(deps): update module cloud.google.com/go/storage to v1.36.0 (#2291)
+  * chore(deps): update sigstore/cosign-installer action to v3.3.0 (#2290)
+  * chore(deps): update alpine docker tag to v3.19 (#2287)
+  * fix(deps): update module github.com/mattn/go-sqlite3 to v1.14.19 (#2286)
+  * Extend memory cache (#2275)
+  * fix(deps): update module github.com/gabriel-vasile/mimetype to v1.4.3 (#2285)
+  * fix(deps): update golang.org/x/exp digest to 0dcbfd6 (#2284)
+  * fix(deps): update module github.com/azuread/microsoft-authentication-library-for-go to v1.2.1 (#2282)
+  * adding postgres detector (#2108)
+  * update test (#2283)
+  * fix(deps): update golang.org/x/exp digest to be819d1 (#2281)
+  * fix(signable): ignore common false positives (#2230)
+  * fix(parseur): ignore false positives (#2229)
+  * [chore] - update docs for pre-commit (#2280)
+  * 1833 Fix syslog udp (#1835)
+  * Wrap temp deletion err #2277 (forwarded request 1139765 from ph03nix)</comment>
+    <requestid>1139780</requestid>
+  </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>0588e653e7abc9cd9afcb021cfb97199</srcmd5>
+    <version>3.63.11</version>
+    <time>1706047050</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.63.11:
+  * updating detector logic for zenscrape (#2316)
+  * Add prometheus metrics to measure hook execution time (#2312)
+  * [chore] - reduce test time (#2321)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.0 (#2325)
+  * fix(deps): update module github.com/envoyproxy/protoc-gen-validate to v1.0.4 (#2322)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.7.1 (#2320)
+  * fix(deps): update golang.org/x/exp digest to 1b97071 (#2318)
+  * [chore] - Update Chunk struct comment (#2317)
+  * fix(deps): update module github.com/hashicorp/golang-lru to v2 (#2054)
+  * save 8 bytes per chunk (#2310) (forwarded request 1141026 from ph03nix)</comment>
+    <requestid>1141040</requestid>
+  </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>1855c0b28fcb81c53dab5d6d18f0979c</srcmd5>
+    <version>3.65.0</version>
+    <time>1706563717</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.65.0:
+  * Add the new MaxMind license key format (#2181)
+  * Prevent print or logging in detectors (#2341)
+  * make sure to close connections after testing (#2343)
+  * Fix test (#2339)
+  * add tri-state verification to yelp (#1736)
+  * Improve GitHub scan logging (#2220)
+  * Update DockerHub detector logic (#2266)
+  * Add Google oauth2 token detector (#2274)
+
+- Update to version 3.64.0:
+  * add priority semaphore (#2336)
+  * updating doppler logic (#2329)
+  * added azuredevopspersonalaccesstoken detector (#2315)
+  * Walk directories in filesystem source enumeration (#2313)
+  * [feat] - Replace regexp pkg w/ go-re2 in detectors (#2324)
+  * Update Gitlab repo count in tests #2333
+  * Narrow Postgres detector to only look for URIs (#2314)
+  * fixing incorrect acct num id for some aws keys (#2332) (forwarded request 1142057 from ph03nix)</comment>
+    <requestid>1142090</requestid>
+  </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>70d299dd4af55e87f43c1d959d818fea</srcmd5>
+    <version>3.66.1</version>
+    <time>1706635632</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.66.1:
+  * Azure function key is throwing FPs (#2352)
+
+- Update to version 3.66.0:
+  * feat(detectors): update template (#2342)
+  * Azure function key is throwing FPs (#2352)
+  * Improve fp ignore logic (#2351)
+  * added azuresearchquerykey detector (#2349)
+  * added azuresearchadminkey detector (#2348)
+  * added azurefunctionkey detector (#2337)
+  * updates to plain and json printing to include verification error (#2335) (forwarded request 1142728 from ph03nix)</comment>
+    <requestid>1142812</requestid>
+  </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>86833df52a02fb31e08717f13011b776</srcmd5>
+    <version>3.66.3</version>
+    <time>1706807189</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.66.3
+  * Allow for configuring the buffered file writer (#2319)
+  * added flyio protos (#2357)
+  * Scan GitHub wikis (#2233)
+  * [chore] Add filesystem integration test (#2358)
+  * update azure test files to check rawV2 (#2353)
+  * [bug] fix script change (#2360)
+
+- Update to version 3.66.2:
+  * fix (#2360)
+  * update azure test files to check rawV2 (#2353)
+  * [chore] Add filesystem integration test (#2358)
+  * Scan GitHub wikis #2233
+  * added flyio protos (#2357)
+  * Allow for configuring the buffered file writer (#2319)
+  * [feat] - tmp file diffs (#2306)
+  * Fix filesystem enumeration ignore paths bug (#2355)
+  * Detectors Updates 1 for Tristate Verification (#2187) (forwarded request 1143193 from ph03nix)</comment>
+    <requestid>1143415</requestid>
+  </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>9ab63ace5e5224c0ba99a079e62f67e5</srcmd5>
+    <version>3.67.1</version>
+    <time>1707070147</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.67.1:
+  * Add s3 credential validation (#2362)
+  * [bug] - use DetectorKey as the key in the detectorKeysWithResults map (#2366)
+
+- Update to version 3.67.0:
+  * [chore] Cleanup GitLab source errors (#2345)
+  * [bug] - use DetectorKey as the key in the detectorKeysWithResults map (#2366)
+  * Add s3 credential validation (#2362)
+  * Polite Verification (#2356)
+  * Make AzureDevopsPersonalAccessToken verification more robust (#2359) (forwarded request 1143756 from ph03nix)</comment>
+    <requestid>1143806</requestid>
+  </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>caeacab96b40b57f60b2421b3b96d84c</srcmd5>
+    <version>3.67.2</version>
+    <time>1707233677</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.67.2:
+  * [fixup] - correctly use the buffered file writer (#2373)
+  * custom detector dogs (#2376)
+  * use only the DetectorKey as a map field (#2374)
+  * [feat] - concurently scan the filesystem source (#2364) (forwarded request 1144376 from ph03nix)</comment>
+    <requestid>1144407</requestid>
+  </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>be9bec47a7899f0de89034a690ac66ae</srcmd5>
+    <version>3.67.4</version>
+    <time>1707328262</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.67.4:
+  * [feat] - use diff chan (#2387)
+  * [not-fixup] - Reduce memory consumption for Buffered File Writer (#2377)
+  * fix: case-insensitive ext check (#2383)
+  * tightening opsgenie detection and verification (#2389)
+  * Fix binary file hanging bug in git sources (#2388)
+  * Disable GitHub wiki scanning by default (#2386)
+  * [fixup] - correctly use the buffered file writer (#2373)
+  * custom detector dogs (#2376)
+  * use only the DetectorKey as a map field (#2374)
+  * [feat] - concurently scan the filesystem source (#2364)
+  * [chore] Cleanup GitLab source errors (#2345)
+  * [bug] - use DetectorKey as the key in the detectorKeysWithResults map (#2366)
+  * Add s3 credential validation (#2362)
+  * Polite Verification (#2356)
+  * Make AzureDevopsPersonalAccessToken verification more robust (#2359)
+  * fix (#2360)
+  * update azure test files to check rawV2 (#2353)
+  * [chore] Add filesystem integration test (#2358)
+  * Scan GitHub wikis #2233
+  * added flyio protos (#2357)
+  * Allow for configuring the buffered file writer (#2319)
+  * [feat] - tmp file diffs (#2306)
+  * Fix filesystem enumeration ignore paths bug (#2355)
+  * Detectors Updates 1 for Tristate Verification (#2187)
+  * feat(detectors): update template (#2342)
+  * Azure function key is throwing FPs (#2352)
+  * Improve fp ignore logic (#2351)
+  * added azuresearchquerykey detector (#2349)
+  * added azuresearchadminkey detector (#2348) (forwarded request 1144854 from ph03nix)</comment>
+    <requestid>1144948</requestid>
+  </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>f3f3168466311e337554f4add96383e2</srcmd5>
+    <version>3.67.5</version>
+    <time>1707519271</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.67.5:
+  * Refactor UnitHook to block the scan if finished metrics aren't handled (#2309)
+  * skip community PR (forks) secret scans for now (#2401)
+  * [feat] - buffered file writer metrics (#2395)
+  * Update GitParse to handle quoted binary filenames (#2391)
+  * Allow multiple domains for Forager (#2400)
+  * prevent concurrent map writes (#2399)
+  * Allow CLI version pinning in GHA (#2397) (#2398)
+  * Set GHA workdir (#2393)
+  * Fix handling of GitHub ratelimit information (#2041)
+  * [feat] - use diff chan (#2387)
+  * [not-fixup] - Reduce memory consumption for Buffered File Writer (#2377)
+  * fix: case-insensitive ext check (#2383)
+  * tightening opsgenie detection and verification (#2389)
+  * Fix binary file hanging bug in git sources (#2388)
+  * Disable GitHub wiki scanning by default (#2386) (forwarded request 1145429 from ph03nix)</comment>
+    <requestid>1145430</requestid>
+  </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>63a50f6cb4cb64df03fdf0e3ab688161</srcmd5>
+    <version>3.67.6</version>
+    <time>1708027225</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.67.6:
+  * [chore] Add some doc comments to source manager (#2434)
+  * 2396 since commit stopped working (#2402)
+  * Update custom detector example (#2435)
+  * chore(deps): update golangci/golangci-lint-action action to v4 (#2445)
+  * chore(deps): update github/codeql-action action to v3 (#2444)
+  * fix(deps): update module google.golang.org/api to v0.164.0 (#2442)
+  * fix(deps): update module golang.org/x/oauth2 to v0.17.0 (#2441)
+  * chore(deps): update actions/setup-go action to v5 (#2443)
+  * fix(deps): update module golang.org/x/net to v0.21.0 (#2440)
+  * fix(deps): update module golang.org/x/crypto to v0.19.0 (#2439)
+  * fix(deps): update module cloud.google.com/go/storage to v1.38.0 (#2438)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.16 (#2436)
+  * fix(deps): update module go.uber.org/mock to v0.4.0 (#2437)
+  * fix(deps): update module go.mongodb.org/mongo-driver to v1.13.1 (#2433)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.97.0 (#2432)
+  * fix(deps): update module github.com/prometheus/client_golang to v1.18.0 (#2429)
+  * fix(deps): update module github.com/snowflakedb/gosnowflake to v1.7.2 (#2430)
+  * fix(deps): update module github.com/thezeroslave/zapsentry to v1.20.2 (#2431)
+  * fix(deps): update module github.com/hashicorp/golang-lru to v0.6.0 (#2428)
+  * fix(deps): update module github.com/google/uuid to v1.6.0 (#2427)
+  * chore(gcp): ignore known test creds (#2413)
+  * [fix] Add unit information to error returned by ChunkUnit (#2410)
+  * fix(deps): update module github.com/google/go-containerregistry to v0.19.0 (#2425)
+  * fix(deps): update module github.com/getsentry/sentry-go to v0.27.0 (#2424)
+  * fix(deps): update module cloud.google.com/go/storage to v1.37.0 (#2423)
+  * chore(deps): update sigstore/cosign-installer action to v3.4.0 (#2421)
+  * chore(deps): update golang docker tag to v1.22 (#2420)
+  * fix(deps): update module github.com/aymanbagabas/go-osc52 to v1.2.2 (#2416)
+  * fix(deps): update module github.com/mattn/go-sqlite3 to v1.14.22 (#2417) (forwarded request 1146478 from ph03nix)</comment>
+    <requestid>1146666</requestid>
+  </revision>
+  <revision rev="17" vrev="1">
+    <srcmd5>fcf20d589d9dea95624fc6fe638cdc9b</srcmd5>
+    <version>3.68.0</version>
+    <time>1708631909</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.68.0:
+  * Identify some canary tokens without detonation (#2500)
+  * fix(deps): update module go.uber.org/zap to v1.27.0 (#2498)
+  * fix(deps): update module github.com/snowflakedb/gosnowflake to v1.8.0 (#2497)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.7.2 (#2493)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.22 (#2492)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v6 to v7 (#2490)
+  * Add Display method to SourceUnit and Kind member to the CommonSourceUnit (#2450)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.21 (#2489)
+  * fix(deps): update module github.com/hashicorp/golang-lru to v2 (#2486)
+  * concurrency uint8 to int (#2488)
+  * use read full (#2474)
+  * [chore] - upgrade lru cache version (#2487)
+  * fix(deps): update module github.com/azuread/microsoft-authentication-library-for-go to v1.2.2 (#2484)
+  * fix(deps): update module github.com/hashicorp/golang-lru to v2 (#2483)
+  * fix(deps): update module github.com/hashicorp/golang-lru to v0.6.0 (#2482)
+  * fix(deps): update module github.com/hashicorp/golang-lru to v2 (#2481)
+  * fix(deps): update module google.golang.org/api to v0.165.0 (#2480)
+  * fix(deps): update module go.mongodb.org/mongo-driver to v1.14.0 (#2479)
+  * fix(deps): update module github.com/hashicorp/golang-lru to v0.6.0 (#2478)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.20 (#2477)
+  * fix(deps): update module github.com/hashicorp/golang-lru to v2 (#2462)
+  * move clenaup outside the engine (#2475)
+  * tighten keyword match (#2473)
+  * [chore] Increase TestMaxDiffSize timeout (#2472)
+  * add lazy quantifier to prefixregex (#2466)
+  * [cleanup] - Extract buffer logic (#2409)
+  * update gitlab proto (#2469)
+  * add missing prefixregex (#2468)
+  * Remove some noisy / less useful detectors (#2467) (forwarded request 1149088 from ph03nix)</comment>
+    <requestid>1149580</requestid>
+  </revision>
+  <revision rev="18" vrev="1">
+    <srcmd5>2ce2899a1f04b7d7036316ff7664d1e5</srcmd5>
+    <version>3.68.1</version>
+    <time>1708866476</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.68.1:
+  * Clean up some detectors (#2501)
+  * Gitlab scan targets (#2470)
+  * Tell git to ignore directory ownership (fixes #2495) (#2496)
+  * Identify some canary tokens without detonation (#2500)
+  * fix(deps): update module go.uber.org/zap to v1.27.0 (#2498)
+  * fix(deps): update module github.com/snowflakedb/gosnowflake to v1.8.0 (#2497)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.7.2 (#2493) (forwarded request 1150085 from ph03nix)</comment>
+    <requestid>1150161</requestid>
+  </revision>
+  <revision rev="19" vrev="1">
+    <srcmd5>fa06ab825a539771f9bb53c967fa6066</srcmd5>
+    <version>3.68.2</version>
+    <time>1709070576</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.68.2:
+  * fix(deps): update module google.golang.org/api to v0.167.0 (#2512)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.98.0 (#2511)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.25 (#2509)
+  * fix(deps): update golang.org/x/exp digest to 814bf88 (#2508)
+  * fix(deps): update module github.com/golang-jwt/jwt/v4 to v5 (#2455)
+  * fix(deps): update module github.com/google/go-github/v57 to v59 (#2464)
+  * fix prefix check when returning early (#2503)
+  * Clean up some detectors (#2501)
+  * Gitlab scan targets (#2470)
+  * Tell git to ignore directory ownership (fixes #2495) (#2496) (forwarded request 1152031 from ph03nix)</comment>
+    <requestid>1152301</requestid>
+  </revision>
+  <revision rev="20" vrev="1">
+    <srcmd5>b91af9b9a8021c529e5ee2fe409751d8</srcmd5>
+    <version>3.68.3</version>
+    <time>1709239925</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.68.3:
+  * Ignore canary IDs in notifications (#2526)
+  * Fix minor typo (#2527)
+  * Remove one filter word (#2525)
+  * fix(deps): update module golang.org/x/crypto to v0.20.0 (#2523)
+  * fix(deps): update module github.com/prometheus/client_golang to v1.19.0 (#2522)
+  * fix(deps): update module github.com/googleapis/gax-go/v2 to v2.12.2 (#2521)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.28 (#2520)
+  * fix(deps): update module github.com/golang-jwt/jwt/v4 to v5 (#2513)
+  * Improve Gitlab default URL handling (#2491)
+  * Implement detectors.EndpointCustomizer on datadogtoken (#2510)
+  * JDBC test and parsing improvements (#2516)
+  * Improve monogo and snowflake detectors (#2518) (forwarded request 1153115 from ph03nix)</comment>
+    <requestid>1153484</requestid>
+  </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>bce8e6173e82894054a7cc692fac36da</srcmd5>
+    <version>3.68.4</version>
+    <time>1709661151</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.68.4:
+  * Add naive S3 ignorelist (#2536)
+  * fix(deps): update module github.com/stretchr/testify to v1.9.0 (#2534)
+  * fix(deps): update module cloud.google.com/go/storage to v1.39.0 (#2533)
+  * fix(deps): update module github.com/felixge/fgprof to v0.9.4 (#2532)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.30 (#2529)
+  * Create basic escaped unicode decoder (#2456)
+  * [feat] - Make the client configurable (#2528)
+  * Ignore canary IDs in notifications (#2526)
+  * Fix minor typo (#2527)
+  * Remove one filter word (#2525)
+  * fix(deps): update module golang.org/x/crypto to v0.20.0 (#2523)
+  * fix(deps): update module github.com/prometheus/client_golang to v1.19.0 (#2522)
+  * fix(deps): update module github.com/googleapis/gax-go/v2 to v2.12.2 (#2521)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.28 (#2520)
+  * fix(deps): update module github.com/golang-jwt/jwt/v4 to v5 (#2513)
+  * Improve Gitlab default URL handling (#2491)
+  * Implement detectors.EndpointCustomizer on datadogtoken (#2510)
+  * JDBC test and parsing improvements (#2516)
+  * Improve monogo and snowflake detectors (#2518)
+  * fix(deps): update module google.golang.org/api to v0.167.0 (#2512)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.98.0 (#2511)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.25 (#2509)
+  * fix(deps): update golang.org/x/exp digest to 814bf88 (#2508)
+  * fix(deps): update module github.com/golang-jwt/jwt/v4 to v5 (#2455)
+  * fix(deps): update module github.com/google/go-github/v57 to v59 (#2464)
+  * fix prefix check when returning early (#2503) (forwarded request 1155212 from ph03nix)</comment>
+    <requestid>1155283</requestid>
+  </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>8bddac6ade895a085d205261b73a5241</srcmd5>
+    <version>3.68.5</version>
+    <time>1709832649</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.68.5:
+  * DB is not needed for ping command (#2540)
+  * Redact secret in git command output (#2539)
+  * Add naive S3 ignorelist (#2536)
+  * fix(deps): update module github.com/stretchr/testify to v1.9.0 (#2534)
+  * fix(deps): update module cloud.google.com/go/storage to v1.39.0 (#2533)
+  * fix(deps): update module github.com/felixge/fgprof to v0.9.4 (#2532)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.30 (#2529)
+  * Create basic escaped unicode decoder (#2456)
+  * [feat] - Make the client configurable (#2528) (forwarded request 1155851 from ph03nix)</comment>
+    <requestid>1155887</requestid>
+  </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>858817ba9ed783c3a09b639379b01be5</srcmd5>
+    <version>3.69.0</version>
+    <time>1710167542</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.69.0:
+  * fix(deps): update module github.com/go-sql-driver/mysql to v1.8.0 (#2561)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.35 (#2560)
+  * fix(deps): update module github.com/google/go-github/v57 to v60 (#2551)
+  * use custom grow method (#2555)
+  * fix(deps): update module github.com/golang-jwt/jwt/v4 to v5 (#2550)
+  * fix(deps): update module google.golang.org/protobuf to v1.33.0 (#2548)
+  * fix(deps): update testcontainers-go monorepo to v0.29.1 (#2549)
+  * Canary verification (#2531)
+  * fix(deps): update module google.golang.org/api to v0.169.0 (#2547)
+  * fix(deps): update module golang.org/x/oauth2 to v0.18.0 (#2546) (forwarded request 1156696 from ph03nix)</comment>
+    <requestid>1156771</requestid>
+  </revision>
+  <revision rev="24" vrev="1">
+    <srcmd5>231371c50dc0373e0176d3ef60c08c03</srcmd5>
+    <version>3.70.1</version>
+    <time>1710710129</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.70.1
+  * pull out verification logic from github detectors (#2554)
+  * Fix --results not behaving as expected (#2582)
+  * Fix GitHub detector npe (#2583)
+
+- Update to version 3.70.0:
+  * fix(github): response can be nil (#2583)
+  * fix(cli): properly parse --results (#2582)
+  * pull out verification logic from github detectors (#2554)
+  * Add `--results` flag (#2372)
+  * fix(deps): update golang.org/x/exp digest to c7f7c64 (#2575)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.8.0 (#2573)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.38 (#2572)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.100.0 (#2567)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v6 to v7 (#2568)
+  * [chore] -  Record metrics before reset (#2556)
+  * Fix flaky test. (#2564)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.36 (#2566)
+  * fix(deps): update module cloud.google.com/go/storage to v1.39.1 (#2565) (forwarded request 1158392 from ph03nix)</comment>
+    <requestid>1158511</requestid>
+  </revision>
+  <revision rev="25" vrev="1">
+    <srcmd5>45234e1cd42ddcb8fb8e0c4e0c7351e9</srcmd5>
+    <version>3.70.2</version>
+    <time>1710965928</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.70.2:
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.12.0 (#2595)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.3 (#2594)
+  * fix(git): decode unicode paths (#2585)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.2 (#2593)
+  * fix(deps): update golang.org/x/exp digest to a85f2c6 (#2592)
+  * [chore] Replace &quot;Trufflehog&quot; with &quot;TruffleHog&quot; (#2584)
+  * fix(deps): update module github.com/wasilibs/go-re2 to v1.5.0 (#2591)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.1 (#2588)
+  * fix(deps): update module google.golang.org/api to v0.170.0 (#2589)
+  * fix(deps): update module github.com/googleapis/gax-go/v2 to v2.12.3 (#2587)
+  * fix(deps): update module github.com/google/go-containerregistry to v0.19.1 (#2586)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.11.6 (#2578)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v7 to v7.1.1 (#2576)
+  * fix(github): response can be nil (#2583)
+  * fix(cli): properly parse --results (#2582)
+  * pull out verification logic from github detectors (#2554)
+  * Add `--results` flag (#2372)
+  * fix(deps): update golang.org/x/exp digest to c7f7c64 (#2575)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.8.0 (#2573)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.38 (#2572)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.100.0 (#2567)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v6 to v7 (#2568)
+  * [chore] -  Record metrics before reset (#2556)
+  * Fix flaky test. (#2564)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.36 (#2566)
+  * fix(deps): update module cloud.google.com/go/storage to v1.39.1 (#2565)
+  * fix(deps): update module github.com/go-sql-driver/mysql to v1.8.0 (#2561)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.50.35 (#2560)
+  * fix(deps): update module github.com/google/go-github/v57 to v60 (#2551) (forwarded request 1159800 from ph03nix)</comment>
+    <requestid>1159878</requestid>
+  </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>6b11919cf0590b1131e9461af9f7bb02</srcmd5>
+    <version>3.70.3</version>
+    <time>1711036837</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.70.3:
+  * fix(deps): update module github.com/wasilibs/go-re2 to v1.5.1 (#2596) (forwarded request 1159879 from ph03nix)</comment>
+    <requestid>1159936</requestid>
+  </revision>
+  <revision rev="27" vrev="1">
+    <srcmd5>d692e2b6b66a3b433e3334f64c0b57cc</srcmd5>
+    <version>3.71.1</version>
+    <time>1711568585</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.71.1:
+  * Use Lstat to identify non-regular files in filesystem source (#2628)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.8 (#2630)
+  * [bugfix] - Update the Anthropic detector (#2629)
+  * fix(deps): update module github.com/charmbracelet/glamour to v0.7.0 (#2627)
+  * fix(deps): update module github.com/go-sql-driver/mysql to v1.8.1 (#2626)
+  * Fix incorrect regular expression with missing closing bracket (#2616)
+  * fix(deps): update golang.org/x/exp digest to a685a6e (#2621)
+  * [chore] - upgrade dep (#2618)
+  * Fix additional GitHub test errors #2614
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.7 (#2623)
+- Update to version 3.71.0:
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.6 (#2615)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.101.0 (#2617)
+  * fix(github): resolve panic &amp; test failures (#2608)
+  * Dockerhub v2 detector (#2361)
+  * fix(deps): update module github.com/brianvoe/gofakeit/v6 to v7 (#2612)
+  * Update Snyk detector (#2559)
+  * MaxMind detector uses the right endpoint (#2577)
+  * feat(gitparse): avoid uneeded calls to strconv.Unquote (#2605)
+  * fix(deps): update module github.com/bradleyfalzon/ghinstallation/v2 to v2.10.0 (#2607)
+  * fix(deps): update module google.golang.org/api to v0.171.0 (#2611)
+  * fix(deps): update module github.com/brianvoe/gofakeit/v6 to v7 (#2524)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v6 to v7 (#2590)
+  * Use go 1.22 (#2599)
+  * Refactor GitHub source (#2379)
+  * Bump github.com/docker/docker (#2603)
+  * [chore] Fix potential resource leak in postman source (#2606)
+  * strings contain keyword check, add collection name to keywords (#2602)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.4 (#2604)
+  * Postman Source (#2579) (forwarded request 1162849 from ph03nix)</comment>
+    <requestid>1162876</requestid>
+  </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>6dad0b40557f92091f026aca44d4933f</srcmd5>
+    <version>3.72.0</version>
+    <time>1711714218</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.72.0:
+  * make postman source public (#2635)
+  * fix(deps): update module google.golang.org/api to v0.172.0 (#2634)
+  * Fixing nitro check (#2631)
+  * Link to GitHub contribution guide in CONTRIBUTING (#2632)
+  * Use Lstat to identify non-regular files in filesystem source (#2628)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.8 (#2630)
+  * [bugfix] - Update the Anthropic detector (#2629)
+  * fix(deps): update module github.com/charmbracelet/glamour to v0.7.0 (#2627)
+  * fix(deps): update module github.com/go-sql-driver/mysql to v1.8.1 (#2626)
+  * Fix incorrect regular expression with missing closing bracket (#2616) (forwarded request 1163396 from ph03nix)</comment>
+    <requestid>1163397</requestid>
+  </revision>
+  <revision rev="29" vrev="1">
+    <srcmd5>5b8509b1864e65b807624e502a14102a</srcmd5>
+    <version>3.73.0</version>
+    <time>1712857261</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.73.0:
+  * Add Wiz detector (#2691)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.18 (#2690)
+  * fix(deps): update golang.org/x/exp digest to 93d18d7 (#2688)
+  * Update README.md with Windows-specific Docker installation instructions (#2674)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.17 (#2686)
+  * fix(deps): update module github.com/go-ldap/ldap/v3 to v3.4.7 (#2684)
+  * fix(deps): update testcontainers-go monorepo to v0.30.0 (#2685)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.102.0 (#2682)
+  * Enrich Gitlab enumeration logging (#2678)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.16 (#2680)
+  * fix(deps): update golang.org/x/exp digest to c0f41cb (#2672)
+  * fix(deps): update module github.com/wasilibs/go-re2 to v1.5.2 (#2681)
+  * fix(deps): update module github.com/thezeroslave/zapsentry to v1.23.0 (#2667)
+  * fix(deps): update module golang.org/x/net to v0.24.0 (#2662)
+  * Handle inactive Slack account tokens (#2668)
+  * [bug] - Add ASCII validation check for base64 decoding (#2671)
+  * fix(deps): update module golang.org/x/oauth2 to v0.19.0 (#2670)
+  * chore: fix some typos (#2666)
+  * [chore] - update go-github dep manually (#2664)
+  * fix(deps): update module github.com/google/go-github/v57 to v61 (#2652)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v7 to v7.3.0 (#2660)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.14 (#2659)
+  * upgrade launchdarkly dep (#2650)
+  * chore: remove duplicate jiratoken.v2 detector (#2657)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.13 (#2655)
+  * fix(deps): update module github.com/thezeroslave/zapsentry to v1.22.1 (#2654)
+  * Add GitLab CI Pipeline Example in Documentation (#2601)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.12 (#2651)
+  * add GCP application default credentials detector (#2530)
+  * fix(deps): update module github.com/go-git/go-git/v5 to v5.12.0 (#2649)
+  * fix(deps): update module github.com/thezeroslave/zapsentry to v1.22.0 (#2648)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.11 (#2646)
+  * Add JupiterOne detector (#2446)
+  * fix(deps): update module cloud.google.com/go/storage to v1.40.0 (#2645)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v6 to v6.2.0 (#2638)
+  * Fix GitHub enumeration &amp; rate-limiting logic (#2625)
+  * build: fix 'toolchair not available' error (#2642)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.10 (#2636) (forwarded request 1166709 from ph03nix)</comment>
+    <requestid>1166712</requestid>
+  </revision>
+  <revision rev="30" vrev="1">
+    <srcmd5>1e48311cfb17e07a184508867aea1645</srcmd5>
+    <version>3.74.0</version>
+    <time>1714070918</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.74.0:
+  * [bug] - Correctly return the checked out buffer to the pool (#2732)
+  * fix(deps): update module google.golang.org/api to v0.176.1 (#2736)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.27 (#2735)
+  * Make connection issues less jarring (#2730)
+  * [bug] - Fix disk write metric and update BufferedFileWriter file field (#2733)
+  * Add false positive info to proto (#2729)
+  * [refactor] - Update Write method signature in contentWriter interface (#2721)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.26 (#2728)
+  * Move detectors.IsKnownFalsePositive from the detectors and into the engine (#2643)
+  * fix(deps): update module google.golang.org/api to v0.176.0 (#2726)
+  * added onfleet api key detector (#2375)
+  * fix(deps): update module google.golang.org/api to v0.175.0 (#2724)
+  * fix(deps): update module github.com/microsoft/go-mssqldb to v1.7.1 (#2720)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.25 (#2723)
+  * Detect Slack workflows webhook (#2569)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.8.1 (#2714)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.103.0 (#2715)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.24 (#2717)
+  * fix(deps): update module google.golang.org/api to v0.174.0 (#2712)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.23 (#2711)
+  * fix(deps): update module google.golang.org/api to v0.173.0 (#2709)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.22 (#2708)
+  * fix(deps): update module github.com/go-ldap/ldap/v3 to v3.4.8 (#2707)
+  * fix(deps): update golang.org/x/exp digest to fe59bbe (#2706)
+  * fix(deps): update module go.mongodb.org/mongo-driver to v1.15.0 (#2700)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.21 (#2699)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.20 (#2698)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v7 to v7.4.0 (#2697)
+  * Adding Pagarme API key detection (#2665)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.19 (#2694)
+  * chore(deps): update sigstore/cosign-installer action to v3.5.0 (#2695)
+  * [refactor] - template detector (#2692)
+  * Remove unnecessary space in Vultr regex pattern (#2689)
+  * Add Wiz detector (#2691)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.18 (#2690)
+  * fix(deps): update golang.org/x/exp digest to 93d18d7 (#2688)
+  * Update README.md with Windows-specific Docker installation instructions (#2674)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.17 (#2686)
+  * fix(deps): update module github.com/go-ldap/ldap/v3 to v3.4.7 (#2684)
+  * fix(deps): update testcontainers-go monorepo to v0.30.0 (#2685)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.102.0 (#2682)
+  * Enrich Gitlab enumeration logging (#2678)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.16 (#2680)
+  * fix(deps): update golang.org/x/exp digest to c0f41cb (#2672)
+  * fix(deps): update module github.com/wasilibs/go-re2 to v1.5.2 (#2681)
+  * fix(deps): update module github.com/thezeroslave/zapsentry to v1.23.0 (#2667)
+  * fix(deps): update module golang.org/x/net to v0.24.0 (#2662)
+  * Handle inactive Slack account tokens (#2668)
+  * [bug] - Add ASCII validation check for base64 decoding (#2671)
+  * fix(deps): update module golang.org/x/oauth2 to v0.19.0 (#2670)
+  * chore: fix some typos (#2666)
+  * [chore] - update go-github dep manually (#2664)
+  * fix(deps): update module github.com/google/go-github/v57 to v61 (#2652)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v7 to v7.3.0 (#2660)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.14 (#2659)
+  * upgrade launchdarkly dep (#2650)
+  * chore: remove duplicate jiratoken.v2 detector (#2657)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.13 (#2655)
+  * fix(deps): update module github.com/thezeroslave/zapsentry to v1.22.1 (#2654)
+  * Add GitLab CI Pipeline Example in Documentation (#2601)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.12 (#2651)
+  * add GCP application default credentials detector (#2530)
+  * fix(deps): update module github.com/go-git/go-git/v5 to v5.12.0 (#2649)
+  * fix(deps): update module github.com/thezeroslave/zapsentry to v1.22.0 (#2648)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.11 (#2646)
+  * Add JupiterOne detector (#2446)
+  * fix(deps): update module cloud.google.com/go/storage to v1.40.0 (#2645)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v6 to v6.2.0 (#2638)
+  * Fix GitHub enumeration &amp; rate-limiting logic (#2625)
+  * build: fix 'toolchair not available' error (#2642)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.10 (#2636)
+  * make postman source public (#2635)
+  * fix(deps): update module google.golang.org/api to v0.172.0 (#2634)
+  * Fixing nitro check (#2631)
+  * Link to GitHub contribution guide in CONTRIBUTING (#2632) (forwarded request 1169980 from ph03nix)</comment>
+    <requestid>1170017</requestid>
+  </revision>
+  <revision rev="31" vrev="1">
+    <srcmd5>ca961b4ce1bda26c3949d9fcfcc90a1f</srcmd5>
+    <version>3.75.0</version>
+    <time>1715010932</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.75.0:
+  * fix(deps): update module golang.org/x/text to v0.15.0 (#2786)
+  * fix(deps): update module golang.org/x/oauth2 to v0.20.0 (#2785)
+  * fix(deps): update module github.com/charmbracelet/bubbletea to v0.26.1 (#2777)
+  * fix(deps): update module github.com/googleapis/gax-go/v2 to v2.12.4 (#2781)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.52.2 (#2776)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.13.0 (#2775)
+  * set default buffer size to 64 (#2778)
+  * Update result's extra data for Slack (#2779)
+  * fix for infinite recursion in Postman var sub (#2780)
+  * Update rabbitmq.go regex detect amqps protocol (#2609)
+  * adds build version to finished scanning log (#2773)
+  * update imports (#2772)
+  * fix(deps): update module google.golang.org/api to v0.177.0 (#2770)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.32 (#2769)
+  * Detector-Competition-Fix - fixed the alchemy detector regex (#1821)
+  * Detector-Fix: Reintroduce Cloudflareglobalapikey (#2101)
+  * Expose detector-specific false positive logic (#2743)
+  * fixed calendly api key (#2368)
+  * [bug] - Improve BufferedFileReader Close Behavior (#2768)
+  * fix(deps): update module google.golang.org/protobuf to v1.34.0 (#2766)
+  * [feat] - Add ReadFrom method to BufferedFileWriter (#2759)
+  * [feat] - buffered file reader (#2731)
+  * test(git): change length of chunks (#2767)
+  * [chore] Add some happy path logs to GitLab (#2765)
+  * Update ignore extensions (#2764)
+  * Correclty set metrics for enumerated orgs (#2757)
+  * feat(git): scan commit metadata (#2754)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.31 (#2763)
+  * ignore pbix and vsdx files (#2762) (forwarded request 1172166 from ph03nix)</comment>
+    <requestid>1172179</requestid>
+  </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>d063f750d93f384a75588bababf0f8fe</srcmd5>
+    <version>3.75.1</version>
+    <time>1715097914</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.75.1:
+  * Add webhook source protos (#2789)
+  * fix(deps): update module golang.org/x/net to v0.25.0 (#2792)
+  * Use custom fp logic for private keys (#2793)
+  * fix(deps): update module google.golang.org/protobuf to v1.34.1 (#2790) (forwarded request 1172328 from ph03nix)</comment>
+    <requestid>1172453</requestid>
+  </revision>
+  <revision rev="33" vrev="1">
+    <srcmd5>b9fe9395de7883adbe0406dd2d106af6</srcmd5>
+    <version>3.76.0</version>
+    <time>1715801259</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.76.0:
+  * Add &quot;Intra42&quot; detector (#2835)
+  * [feat] - Support bearer auth for docker scans (#2848)
+  * Use fake detectors in versioned detectors test (#2847)
+  * switch to filesystem and specific tag when performance testing (#2846)
+  * [bug] - Fix case-sensitivity issue in PrefixRegex function (#2811)
+  * fix(deps): update module cloud.google.com/go/storage to v1.41.0 (#2843)
+  * feat(sendgrid): update detector (#2833)
+  * Bump up performance test threshold to 50% (#2839)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.1 (#2841)
+  * fix(deps): update module github.com/fatih/color to v1.17.0 (#2837)
+  * Fixed the Now Scanning emoji (#2842)
+  * [chore] - Update GitlabV2 detector (#2840)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.0 (#2830)
+  * Update results's extra data for Twilio (#2807)
+  * fix(deps): update module github.com/google/go-github/v61 to v62 (#2832)
+  * fix(deps): update module github.com/sassoftware/go-rpmutils to v0.4.0 (#2831)
+  * fix(deps): update module google.golang.org/api to v0.180.0 (#2822)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.105.0 (#2824)
+  * fix(deps): update testcontainers-go monorepo to v0.31.0 (#2823)
+  * [refactor] - Refactor Archive Handling Logic (#2703)
+  * Update postman flags to be less confusing (#2755)
+  * fix(deps): update module github.com/prometheus/client_golang to v1.19.1 (#2821)
+  * fix(deps): update module github.com/charmbracelet/bubbletea to v0.26.2 (#2818)
+  * fix(deps): update module github.com/hashicorp/go-retryablehttp to v0.7.6 (#2819)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.52.6 (#2816)
+  * test(common/http): fix panic (#2817)
+  * fix(deps): update module github.com/snowflakedb/gosnowflake to v1.10.0 (#2810)
+  * fix(deps): update module github.com/rabbitmq/amqp091-go to v1.10.0 (#2809)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.104.1 (#2784)
+  * address linter (#2783)
+  * chore(deps): update golangci/golangci-lint-action action to v6 (#2801)
+  * Updating Enterprise Readme Link from Contact to Product Info Page (#2804)
+  * Moved up enterprise section and added additional integrations (#2803)
+  * fix(deps): update module google.golang.org/api to v0.178.0 (#2800)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.52.4 (#2794)
+  * fix(deps): update module github.com/brianvoe/gofakeit/v7 to v7.0.3 (#2798)
+  * fix(deps): update module golang.org/x/exp to v0.0.0-20240506185415-9bf2ced13842 (#2795)
+  * increase test chan size (#2797)
+  * Add webhook source protos (#2789)
+  * fix(deps): update module golang.org/x/net to v0.25.0 (#2792)
+  * Use custom fp logic for private keys (#2793)
+  * fix(deps): update module google.golang.org/protobuf to v1.34.1 (#2790)
+  * fix(deps): update module golang.org/x/text to v0.15.0 (#2786)
+  * fix(deps): update module golang.org/x/oauth2 to v0.20.0 (#2785)
+  * fix(deps): update module github.com/charmbracelet/bubbletea to v0.26.1 (#2777)
+  * fix(deps): update module github.com/googleapis/gax-go/v2 to v2.12.4 (#2781)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.52.2 (#2776)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.13.0 (#2775)
+  * set default buffer size to 64 (#2778)
+  * Update result's extra data for Slack (#2779)
+  * fix for infinite recursion in Postman var sub (#2780)
+  * Update rabbitmq.go regex detect amqps protocol (#2609)
+  * adds build version to finished scanning log (#2773)
+  * update imports (#2772)
+  * fix(deps): update module google.golang.org/api to v0.177.0 (#2770)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.32 (#2769)
+  * Detector-Competition-Fix - fixed the alchemy detector regex (#1821)
+  * Detector-Fix: Reintroduce Cloudflareglobalapikey (#2101)
+  * Expose detector-specific false positive logic (#2743)
+  * fixed calendly api key (#2368)
+  * [bug] - Improve BufferedFileReader Close Behavior (#2768)
+  * fix(deps): update module google.golang.org/protobuf to v1.34.0 (#2766)
+  * [feat] - Add ReadFrom method to BufferedFileWriter (#2759)
+  * [feat] - buffered file reader (#2731)
+  * test(git): change length of chunks (#2767)
+  * [chore] Add some happy path logs to GitLab (#2765)
+  * Update ignore extensions (#2764)
+  * Correclty set metrics for enumerated orgs (#2757)
+  * feat(git): scan commit metadata (#2754)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.31 (#2763)
+  * ignore pbix and vsdx files (#2762)
+  * pkg: fix function names in comment (#2761)
+  * [chore] - add additional binary extension (#2760)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.30 (#2756)
+  * update integration logos (#2752)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.29 (#2751)
+  * [bug] - Fix the metric for buffered file writer writes (#2750)
+  * [bug] - fix buffer size metric (#2749)
+  * [chore] Remove broken test (#2748)
+  * [refactor] - lazy buffer retrieval (#2745)
+  * [chore] - update buffered file writer metric (#2740)
+  * [bug] - Refactor newDiff constructor to avoid double initialization of contentWriter (#2742)
+  * Revert &quot;feat(git): scan commit metadata (#2713)&quot; (#2747)
+  * Fix SQL Server detector tests (#2716)
+  * feat(git): scan commit metadata (#2713)
+  * chore(deps): update golangci/golangci-lint-action action to v5 (#2744)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.28 (#2741)
+  * update buffer metrics (#2737)
+  * [bug] - Correctly return the checked out buffer to the pool (#2732)
+  * fix(deps): update module google.golang.org/api to v0.176.1 (#2736)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.27 (#2735)
+  * Make connection issues less jarring (#2730)
+  * [bug] - Fix disk write metric and update BufferedFileWriter file field (#2733)
+  * Add false positive info to proto (#2729)
+  * [refactor] - Update Write method signature in contentWriter interface (#2721)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.26 (#2728)
+  * Move detectors.IsKnownFalsePositive from the detectors and into the engine (#2643)
+  * fix(deps): update module google.golang.org/api to v0.176.0 (#2726)
+  * added onfleet api key detector (#2375)
+  * fix(deps): update module google.golang.org/api to v0.175.0 (#2724)
+  * fix(deps): update module github.com/microsoft/go-mssqldb to v1.7.1 (#2720)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.25 (#2723)
+  * Detect Slack workflows webhook (#2569)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.8.1 (#2714)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.103.0 (#2715)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.24 (#2717)
+  * fix(deps): update module google.golang.org/api to v0.174.0 (#2712)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.23 (#2711)
+  * fix(deps): update module google.golang.org/api to v0.173.0 (#2709)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.22 (#2708)
+  * fix(deps): update module github.com/go-ldap/ldap/v3 to v3.4.8 (#2707)
+  * fix(deps): update golang.org/x/exp digest to fe59bbe (#2706)
+  * fix(deps): update module go.mongodb.org/mongo-driver to v1.15.0 (#2700)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.21 (#2699)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.20 (#2698)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v7 to v7.4.0 (#2697)
+  * Adding Pagarme API key detection (#2665)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.51.19 (#2694)
+  * chore(deps): update sigstore/cosign-installer action to v3.5.0 (#2695)
+  * [refactor] - template detector (#2692)
+  * Remove unnecessary space in Vultr regex pattern (#2689) (forwarded request 1174073 from ph03nix)</comment>
+    <requestid>1174086</requestid>
+  </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>c57dfea1def26c1d901cc05d773b6683</srcmd5>
+    <version>3.76.2</version>
+    <time>1715969139</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.76.2:
+  * [bug] - Handle empty reader case in newFileReader (#2854)
+- Update to version 3.76.1:
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.3 (#2849)
+  * [bug] - Handle empty reader case in newFileReader (#2854)
+  * [refactor] - Create separate handler for non-archive data (#2825)
+  * added email and location in metadata. (#2850)
+  * chore: fix some typos in comments (#2851)
+  * Add &quot;Intra42&quot; detector (#2835)
+  * [feat] - Support bearer auth for docker scans (#2848)
+  * Use fake detectors in versioned detectors test (#2847)
+  * switch to filesystem and specific tag when performance testing (#2846)
+  * [bug] - Fix case-sensitivity issue in PrefixRegex function (#2811)
+  * fix(deps): update module cloud.google.com/go/storage to v1.41.0 (#2843)
+  * feat(sendgrid): update detector (#2833)
+  * Bump up performance test threshold to 50% (#2839)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.1 (#2841)
+  * fix(deps): update module github.com/fatih/color to v1.17.0 (#2837)
+  * Fixed the Now Scanning emoji (#2842)
+  * [chore] - Update GitlabV2 detector (#2840)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.0 (#2830)
+  * Update results's extra data for Twilio (#2807)
+  * fix(deps): update module github.com/google/go-github/v61 to v62 (#2832)
+  * fix(deps): update module github.com/sassoftware/go-rpmutils to v0.4.0 (#2831)
+  * fix(deps): update module google.golang.org/api to v0.180.0 (#2822)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.105.0 (#2824)
+  * fix(deps): update testcontainers-go monorepo to v0.31.0 (#2823)
+  * [refactor] - Refactor Archive Handling Logic (#2703)
+  * Update postman flags to be less confusing (#2755)
+  * fix(deps): update module github.com/prometheus/client_golang to v1.19.1 (#2821)
+  * fix(deps): update module github.com/charmbracelet/bubbletea to v0.26.2 (#2818)
+  * fix(deps): update module github.com/hashicorp/go-retryablehttp to v0.7.6 (#2819)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.52.6 (#2816)
+  * test(common/http): fix panic (#2817)
+  * fix(deps): update module github.com/snowflakedb/gosnowflake to v1.10.0 (#2810)
+  * fix(deps): update module github.com/rabbitmq/amqp091-go to v1.10.0 (#2809)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.104.1 (#2784)
+  * address linter (#2783)
+  * chore(deps): update golangci/golangci-lint-action action to v6 (#2801)
+  * Updating Enterprise Readme Link from Contact to Product Info Page (#2804)
+  * Moved up enterprise section and added additional integrations (#2803)
+  * fix(deps): update module google.golang.org/api to v0.178.0 (#2800)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.52.4 (#2794)
+  * fix(deps): update module github.com/brianvoe/gofakeit/v7 to v7.0.3 (#2798)
+  * fix(deps): update module golang.org/x/exp to v0.0.0-20240506185415-9bf2ced13842 (#2795)
+  * increase test chan size (#2797) (forwarded request 1174422 from ph03nix)</comment>
+    <requestid>1174687</requestid>
+  </revision>
+  <revision rev="35" vrev="1">
+    <srcmd5>c991bb02bfcff718683ba040add4a312</srcmd5>
+    <version>3.76.3</version>
+    <time>1716406198</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.76.3:
+  * made changes in organization regex for azure devops. (#2866)
+  * Update azure storage extra data (#2808)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.5 (#2859)
+  * fix(deps): update module google.golang.org/api to v0.181.0 (#2857)
+  * fix(deps): update module github.com/wasilibs/go-re2 to v1.5.3 (#2861)
+  * chore(engine): remove verbose log line (#2860)
+  * remove redundant chunking (#2855)
+  * [chore] - move buffers pkg out of writers pkg (#2826)
+  * upgrade github dep (#2858)
+  * Adding postman to sub-commands list (#2813)
+  * add tolower to all keywords, and remove return on error for global vars (#2852)
+  * deprecated Integromat detector becuase they are gone. (#2856) (forwarded request 1175441 from ph03nix)</comment>
+    <requestid>1175584</requestid>
+  </revision>
+  <revision rev="36" vrev="1">
+    <srcmd5>885ef108d34f79ae1148ec49c39da672</srcmd5>
+    <version>3.77.0</version>
+    <time>1717004203</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.77.0:
+  * feat: support docker image history scanning (#2882)
+  * Added extra data for LaunchDarkly (#2836)
+  * fix(deps): update module github.com/gabriel-vasile/mimetype to v1.4.4 (#2890)
+  * fix(deps): update module github.com/elastic/go-elasticsearch/v8 to v8.13.1 (#2886)
+  * fix(deps): update golang.org/x/exp digest to 4c93da0 (#2883)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.13.1 (#2884)
+  * fix(deps): update module github.com/go-logr/logr to v1.4.2 (#2869)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.10 (#2871)
+  * test(github): fix some errors (#2774)
+  * Improve handling of Gist URLs (#2653)
+  * Elastic adapter (#2727)
+  * fix(github): scan user repos (#2814)
+  * Log reasons for GitLab repo exclusion (#2875)
+  * adding Groq detector (#2873)
+  * [chore] - Use http.NewRequestWithContext (#2870)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.6 (#2867) (forwarded request 1177456 from ph03nix)</comment>
+    <requestid>1177603</requestid>
+  </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>a880c7ab67e16c1474460c2e5faea346</srcmd5>
+    <version>3.78.0</version>
+    <time>1717957325</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.78.0:
+  * Make the github action work with a path as input (#2908)
+  * feat(extensions): ignore dia diagrams (#2939)
+  * [chore] Polish channelmetrics package (#2938)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.17 (#2914)
+  * refactor(cache): use generics (#2930)
+  * [chore] - address comments (#2920)
+  * feat(git): improve scan logging (#2923)
+  * [fix] - Correctly calculate EntireSpanChunkCalculator span (#2924)
+  * remove stutter in naming (#2926)
+  * Update Jenkins in tui (#2925)
+  * continue on error (#2921)
+  * Go should be installed before codeql initializes (#2919)
+  * [feat] - Optimize detector performance by reducing data passed to regex (#2812)
+  * [feat] - Introduce `channelmetrics` Package for Channel Metrics Collection (#2889)
+  * Add flag to get information if trufflehog being ran from TUI (#1644)
+  * feat(openai): add project and service account keys (#2863)
+  * refactor(github): improve wiki err handling (#2917)
+  * Add elasticsearch to tui (#2915)
+  * fix(deps): update module github.com/microsoft/go-mssqldb to v1.7.2 (#2912)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.15 (#2911)
+  * Add Jenkins scanning (#2892)
+  * [chore] Always log git repositories being scanned (#2909)
+  * chore: fix some comments (#2903)
+  * fix(deps): update module github.com/azure/go-autorest/autorest/azure/auth to v0.5.13 (#2902)
+  * integration testing for mongodb. (#2907)
+  * fix(deps): update module github.com/hashicorp/go-retryablehttp to v0.7.7 (#2904)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.14 (#2900)
+  * refactor(github): enumerateWithToken flow &amp; tests (#2880)
+  * Redis integration test (#2901) (forwarded request 1179347 from ph03nix)</comment>
+    <requestid>1179353</requestid>
+  </revision>
+  <revision rev="38" vrev="1">
+    <srcmd5>94e302c27c0ffef26019446cec0bdfe7</srcmd5>
+    <version>3.78.1</version>
+    <time>1718285909</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.78.1:
+  * use @master (#2959)
+  * pin archiver dependency (#2958)
+  * [feat] - Update span calculation logic to use offset magnitude (#2957)
+  * [fix] - Refactor Filtering Logic to Fix Known False Positive Handling in Overlapping Cases (#2946)
+  * [chore] - Update `discordwebhook` detector keyword (#2954)
+  * fix(maxmind): prevent npd panic (#2948)
+  * refactor(filesystem): change symlink err handling (#2941)
+  * [bug] - Ensure BufferedFileWriter Flushes Buffer Contents to File Correctly (#2943)
+  * fix(deps): update module github.com/launchdarkly/go-server-sdk/v7 to v7.4.1 (#2947)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.19 (#2944)
+  * fix(deps): update module github.com/snowflakedb/gosnowflake to v1.10.1 (#2913)
+  * Make the github action work with a path as input (#2908)
+  * feat(extensions): ignore dia diagrams (#2939)
+  * [chore] Polish channelmetrics package (#2938)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.53.17 (#2914)
+  * refactor(cache): use generics (#2930)
+  * [chore] - address comments (#2920)
+  * feat(git): improve scan logging (#2923)
+  * [fix] - Correctly calculate EntireSpanChunkCalculator span (#2924)
+  * remove stutter in naming (#2926)
+  * Update Jenkins in tui (#2925)
+  * continue on error (#2921)
+  * Go should be installed before codeql initializes (#2919)
+  * [feat] - Optimize detector performance by reducing data passed to regex (#2812)
+  * [feat] - Introduce `channelmetrics` Package for Channel Metrics Collection (#2889)
+  * Add flag to get information if trufflehog being ran from TUI (#1644)
+  * feat(openai): add project and service account keys (#2863)
+  * refactor(github): improve wiki err handling (#2917)
+  * Add elasticsearch to tui (#2915) (forwarded request 1180111 from ph03nix)</comment>
+    <requestid>1180206</requestid>
+  </revision>
+  <revision rev="39" vrev="1">
+    <srcmd5>45f19424ed8f4ce97b88d48a3a017de8</srcmd5>
+    <version>3.78.2</version>
+    <time>1719349733</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.78.2:
+  * ci(detector-tests): test detectors if integration fails (#2994)
+  * Pin STARRY-S/zip #2999
+  * Adding Larksuite Detectors + Tests (#3008)
+  * fix(git): set GIT_DIR based on ScanOptions.Bare (#3004)
+  * Return targeted scan errors (#2995)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.6 (#2996)
+  * fix(deps): update module github.com/googleapis/gax-go/v2 to v2.12.5 (#2993)
+  * ci(detector-tests): disambiguate step names (#2989)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.5 (#2992)
+  * clone more refs (#2988)
+  * fix(deps): update module google.golang.org/api to v0.185.0 (#2987)
+  * [feat] - Add Option to Retain False Positives During Detection (#2967)
+  * fix(deps): update module github.com/getsentry/sentry-go to v0.28.1 (#2986)
+  * fix(deps): update module github.com/elastic/go-elasticsearch/v8 to v8.14.0 (#2981)
+  * fix(deps): update module github.com/bradleyfalzon/ghinstallation/v2 to v2.11.0 (#2980)
+  * fix(deps): update module cloud.google.com/go/storage to v1.42.0 (#2977)
+  * fix(deps): update module go.mongodb.org/mongo-driver to v1.15.1 (#2975)
+  * fix(deps): update module github.com/google/go-containerregistry to v0.19.2 (#2973)
+  * fix(deps): update golang.org/x/exp digest to 7f521ea (#2972)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.2 (#2962)
+  * patch dependency (#2971)
+  * [fix] - implement MaxSecretSizeProvider for `auth0managementapitoken` detector (#2953)
+  * Fix integration tests (#2970)
+  * feat(detectors): log falsepositive reason (#2969)
+  * fix(handlers): workaround for max archive depth (#2965)
+  * add metrics to the pipeline (#2968)
+  * adding eraser ai detector (#2961)
+  * Modularize scanning engine (#2887)
+  * test: fix compile errors (#2964) (forwarded request 1183101 from ph03nix)</comment>
+    <requestid>1183180</requestid>
+  </revision>
+  <revision rev="40" vrev="1">
+    <srcmd5>c02fd34e06ad445fddc9e7dcf3f4d459</srcmd5>
+    <version>3.79.0</version>
+    <time>1719825714</time>
+    <user>dimstar_suse</user>
+    <comment></comment>
+    <requestid>1184157</requestid>
+  </revision>
+  <revision rev="41" vrev="1">
+    <srcmd5>fb7494c70d4785c19a9503b15c903b21</srcmd5>
+    <version>3.80.0</version>
+    <time>1721395701</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.80.0:
+  * [perf] -  Optimize MIME Type Detection to Reduce Allocations (#3048)
+  * [feat] - Streamlined File Handling with BufferedReaderSeeker (#3041)
+  * fix(deps): update module github.com/google/go-containerregistry to v0.20.1 (#3072)
+  * Atlassian Token Detector (#3065)
+  * fix(deps): update golang.org/x/exp digest to 1d5bc16 (#3070)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.107.0 (#3069)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.19 (#3064)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.18 (#3062)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.13.4 (#3059)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.17 (#3057)
+  * update package name (#3020)
+  * Log more GitLab stuff (#3040)
+  * Order GitLab repos by ID (#3047)
+  * fix(deps): update module github.com/google/go-containerregistry to v0.20.0 (#3055)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.16 (#3054)
+  * fix(deps): update golang.org/x/exp digest to 46b0784 (#3053)
+  * chore(deps): update goreleaser/goreleaser-action action to v6 (#3051)
+  * remove dead code (#3044)
+  * fix(deps): update testcontainers-go monorepo to v0.32.0 (#3050)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.15 (#3049)
+  * fix(deps): update module golang.org/x/crypto to v0.25.0 (#3045)
+  * fix(deps): update module golang.org/x/net to v0.27.0 (#3046)
+  * fix(deps): update module cloud.google.com/go/storage to v1.43.0 (#3043)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.14 (#3042)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.13.3 (#3037)
+  * fix(deps): update module go.mongodb.org/mongo-driver to v1.16.0 (#3036)
+  * Elevenlabs detector (#3023)
+  * fix(detectors): avoid race (#3028)
+  * remove launchdarkly dep (#3034) (forwarded request 1188316 from ph03nix)</comment>
+    <requestid>1188427</requestid>
+  </revision>
+  <revision rev="42" vrev="1">
+    <srcmd5>1249bf51e9a99f3b7a48a3cc5667e7db</srcmd5>
+    <version>3.80.1</version>
+    <time>1721661439</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.80.1:
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.20 (#3077)
+  * Added Twitter v2 Detector (#3016)
+  * chore: fix .goreleaser.yml and goreleaser usage for goreleaser v2 (#3073)
+  * fix(deps): update golang.org/x/exp digest to e3f2596 (#3071)
+  * [perf] -  Optimize MIME Type Detection to Reduce Allocations (#3048)
+  * [feat] - Streamlined File Handling with BufferedReaderSeeker (#3041)
+  * fix(deps): update module github.com/google/go-containerregistry to v0.20.1 (#3072)
+  * Atlassian Token Detector (#3065)
+  * fix(deps): update golang.org/x/exp digest to 1d5bc16 (#3070)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.107.0 (#3069)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.19 (#3064)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.18 (#3062)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.13.4 (#3059)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.17 (#3057)
+  * update package name (#3020)
+  * Log more GitLab stuff (#3040)
+  * Order GitLab repos by ID (#3047)
+  * fix(deps): update module github.com/google/go-containerregistry to v0.20.0 (#3055)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.16 (#3054)
+  * fix(deps): update golang.org/x/exp digest to 46b0784 (#3053)
+  * chore(deps): update goreleaser/goreleaser-action action to v6 (#3051)
+  * remove dead code (#3044)
+  * fix(deps): update testcontainers-go monorepo to v0.32.0 (#3050)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.15 (#3049)
+  * fix(deps): update module golang.org/x/crypto to v0.25.0 (#3045)
+  * fix(deps): update module golang.org/x/net to v0.27.0 (#3046)
+  * fix(deps): update module cloud.google.com/go/storage to v1.43.0 (#3043)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.54.14 (#3042)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.13.3 (#3037) (forwarded request 1188717 from ph03nix)</comment>
+    <requestid>1188721</requestid>
+  </revision>
+  <revision rev="43" vrev="1">
+    <srcmd5>31f777e97e5035f8d6144f8df8f28f79</srcmd5>
+    <version>3.80.5</version>
+    <time>1722542682</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.80.5:
+  * move concurrency (#3135)
+  * [chore] - address linter (#3133)
+  * [chore] - Set GOMAXPROCS (#3136)
+  * Export maps from permission generation (#3137)
+  * Add permissions lookup tables (#3125) (forwarded request 1190971 from ph03nix)</comment>
+    <requestid>1190994</requestid>
+  </revision>
+  <revision rev="44" vrev="1">
+    <srcmd5>fe583978fd7598bfe089bd8be1b660b6</srcmd5>
+    <version>3.81.8</version>
+    <time>1723803824</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.81.8:
+  * [chore] Ignore analyzer implementation tests in test-community (#3219)
+  * [chore] Fix lint errors (#3218)
+  * [analyze] Fix GitHub token expiration parsing (#3205)
+  * [analyze] Capture the hierarchy of GitHub permissions (#3127)
+  * chore(deps): update sigstore/cosign-installer action to v3.6.0 (#3211)
+  * Add metrics for command invocation (#3185)
+  * remove two letter keyword (#3210)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.13.6 (#3208)
+  * Capture decoding time metric (#3209)
+  * fix(deps): update module github.com/google/go-containerregistry to v0.20.2 (#3184)
+  * [bug] - Correctly Handle Large Files in BufferedReadSeeker (#3203)
+  * Log when a detector ignores the timeout (#3201)
+  * fix(deps): update module go.mongodb.org/mongo-driver to v1.16.1 (#3197)
+  * [analyze] Fix double-print in postgres analyzer (#3199)
+  * fix(deps): update module golang.org/x/net to v0.28.0 (#3187)
+  * [analyze] Deduplicate finegrained GitHub permissions (#3196)
+  * Fixes for a few finegrained token issues (#3194)
+  * [analyze] Add basic section to README (#3190)
+  * [analyze] Bandaid solution for occasional slow startups (#3191)
+  * Analyzer capitalization (#3188)
+  * [analyze] Add analyze option to main TUI and unhide subcommand (#3186)
+  * fix(deps): update module golang.org/x/text to v0.17.0 (#3183)
+  * fix(deps): update module golang.org/x/crypto to v0.26.0 (#3182)
+  * Improve finegrained token support (#3179)
+  * [chore] Use custom HTTP client in sendgrid analyzer (#3178)
+  * [analyze] Separate SID from token in twilio analyzer (#3177)
+  * Analyze TUI (#3172)
+  * fix(deps): update module github.com/envoyproxy/protoc-gen-validate to v1.1.0 (#3176)
+  * Auth GitHub in Init (#3131) (forwarded request 1194071 from ph03nix)</comment>
+    <requestid>1194108</requestid>
+  </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>8b382b1a6f404ecfbcfaf10c8c31484e</srcmd5>
+    <version>3.81.9</version>
+    <time>1724103936</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.81.9:
+  * fix(deps): update module github.com/sendgrid/sendgrid-go to v3.15.0+incompatible (#3214)
+  * Improve domain / url handling in detectors (#3221)
+  * Support for kebab case and dot notation in permission generation tool (#3222) (forwarded request 1194642 from ph03nix)</comment>
+    <requestid>1194715</requestid>
+  </revision>
+  <revision rev="46" vrev="1">
+    <srcmd5>96228fb5c35316210488a3c5fb04074c</srcmd5>
+    <version>3.81.10</version>
+    <time>1725995646</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.81.10:
+  * GitHub source logger clean up (#3269)
+  * fix(deps): update module github.com/felixge/fgprof to v0.9.5 (#3277)
+  * fix(deps): update golang.org/x/exp digest to e7e105d (#3202)
+  * [chore] Skip analyzer tests in CI (#3270)
+  * [analyze] Add Analyzer for Postgres (#3192)
+  * [analyze] Add Analyzer for SourceGraph (#3173)
+  * [analyze] Add Analyzer for Asana (#3139)
+  * [analyze] Add Analyzer for Slack (#3207)
+  * [analyze] Improve SquareUp analyzer and Implemented test (#3231)
+  * [analyze] Add Analyze interface for Mailchimp (#3225)
+  * [analyze] Add analyze interface for Bitbucket (#3224)
+  * [analyze] Add Analyzer for Sendgrid (#3174)
+  * [analyze] Add Analyzer for Opsgenie (#3181)
+  * [analyze] Add analyzer for Postman (#3180)
+  * Add Sentry protobufs (#3263)
+  * Make worker multipliers configurable (#3267)
+  * add rotation links (#3257)
+  * Reduce high freq keywords (#3265)
+  * Add central feature flags (#3264)
+  * Add huggingface tui config (#3060)
+  * Add Robinhood Crypto detector (#3254)
+  * Update buffer (#3255)
+  * Download files when reverifying (#3252)
+  * update rotation guide link for teams (#3248)
+  * Th 899 postman panic issue (#3245)
+  * Strip leading +/- from github target diffs (#3244)
+  * Skip filtration for targeted scans #3243
+  * Customize results cleaning (using smuggled interface) (#3235)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.14.0 (#3240)
+  * fix(deps): update testcontainers-go monorepo to v0.33.0 (#3239)
+  * fix(deps): update module google.golang.org/api to v0.193.0 (#3238)
+  * fix(deps): update module google.golang.org/api to v0.192.0 (#3237)
+  * fix(deps): update module github.com/prometheus/client_golang to v1.20.1 (#3236)
+  * chore(deps): update golang docker tag to v1.23 (#3228)
+  * fix(deps): update module github.com/charmbracelet/bubbletea to v0.27.0 (#3229) (forwarded request 1199824 from ph03nix)</comment>
+    <requestid>1199826</requestid>
+  </revision>
+  <revision rev="47" vrev="1">
+    <srcmd5>1b6d9b45d0adebfff2911a2ebf9e3e03</srcmd5>
+    <version>3.82.1</version>
+    <time>1726396591</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.82.1:
+  * [analyze] Add analyzer interface for Shopify (#3226)
+  * [analyze] Add Analyzer for Mailgun (#3206)
+  * [analyze] Add Analyzer for MySQL (#3193)
+  * Instrument GitHub source with a UnitReporter (#3284)
+  * fix(deps): update module github.com/prometheus/client_golang to v1.20.3 (#3279)
+  * adding pypi v1 support (#3289)
+  * adding pypi detector (#3287)
+  * feature flag additional refs (#3282)
+  * Clarify &quot;no decoder found for chunk&quot; log message (#3001)
+  * update aha keyword (#3281)
+  * [chore] - remove unused method and function (#3089)
+  * Jira Email fix (#3061)
+  * fix(git): config normalization for git sources (#3278)
+  * Add detector for Nvidia NGC Personal Keys (#3280) (forwarded request 1200895 from ph03nix)</comment>
+    <requestid>1200896</requestid>
+  </revision>
+  <revision rev="48" vrev="1">
+    <srcmd5>43bcb52bc5da8506b7b015fba9251381</srcmd5>
+    <version>3.82.5</version>
+    <time>1727449844</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.82.5:
+  * fix(deps): update module google.golang.org/api to v0.199.0 (#3336)
+  * [chore] Ensure testing Endpoints() doesn't silently pass on change (#3334)
+  * [fix] Correctly initialize detectors with cloud endpoint customization (#3333)
+  * RailwayApp Detector (#3331)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.9.2 (#3332)
+  * Adding Descriptions (#3258)
+  * update timeout to 60s (#3330)
+  * Include all detector tests for captain (#3329)
+  * Use captain for test aggregation (#3328)
+  * [Fix] (#3306)
+  * fix(deps): update module google.golang.org/api to v0.198.0 (#3323)
+  * Endpoint customizer refresh (#3308)
+  * Ignore glTF &amp; JPEG XL files (#3325)
+  * fix(deps): update module golang.org/x/oauth2 to v0.23.0 (#3322)
+  * fix(deps): update module go.uber.org/automaxprocs to v1.6.0 (#3321)
+  * fix(deps): update module go.mongodb.org/mongo-driver to v1.17.0 (#3319)
+  * [bug] - Improve seekability check for stdout pipes in BufferedReadSeeker (#3189)
+  * Improve MongoDB connection string matching (#1550)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.109.0 (#3318)
+  * [Analyzer] Test and generated permissions for HuggingFace, Square &amp; Stripe (#3294)
+  * Implement SourceUnitEnumChunker for GitHub (#3298)
+  * fix(deps): update module github.com/wasilibs/go-re2 to v1.7.0 (#3317)
+  * fix(deps): update module github.com/schollz/progressbar/v3 to v3.16.0 (#3315)
+  * hit em w/ a min (#3316)
+  * fix(deps): update module github.com/snowflakedb/gosnowflake to v1.11.1 (#3313)
+  * [fix] - Add Size Method to BufferedReadSeeker and Refactor Context Timeout Handling in HandleFile (#3307)
+  * fix(deps): update module github.com/sendgrid/sendgrid-go to v3.16.0+incompatible (#3312)
+  * fix(deps): update module github.com/schollz/progressbar/v3 to v3.15.0 (#3311)
+  * fix(deps): update module github.com/getsentry/sentry-go to v0.29.0 (#3310) (forwarded request 1203786 from ph03nix)</comment>
+    <requestid>1203921</requestid>
+  </revision>
+  <revision rev="49" vrev="1">
+    <srcmd5>48ebd687a1a0fc02c36b3398ea79fe63</srcmd5>
+    <version>3.82.6</version>
+    <time>1727897601</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.82.6:
+  * [feat] - Add SizedLRU Cache (#3344)
+  * [bug] - Recover From Panic During Archive Handling (#3348)
+  * [fix] - Use Parent Context in Azure Detector (#3346)
+  * [chore] - update Go version to 1.23.0 (#3340)
+  * disable secret scans for community PRs (#3343)
+  * Enhanced the eraser detector to handle new status code from verification API (#3342)
+  * [feat] - Add Generic Hasher Interface with Blake2b Implementation (#3337)
+  * [fix] Move detector initialization to DefaultDetectors function (#3341)
+  * Improve process cleanup (#3339)
+  * fix(decoder): prevent race (#3031)
+  * Add named params to interface methods (#3335) (forwarded request 1204896 from ph03nix)</comment>
+    <requestid>1204979</requestid>
+  </revision>
+  <revision rev="50" vrev="1">
+    <srcmd5>902717287505bc2ded5cc87f9ee137d7</srcmd5>
+    <version>3.82.7</version>
+    <time>1728504704</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.82.7:
+  * Log skipped files on debug level (#3383)
+  * build: update retracted bluemonday ver (#3369)
+  * Fix git binary handling and add a smoke test (#3379)
+  * fix(deps): update module google.golang.org/protobuf to v1.35.1 (#3382)
+  * Added Cisco Meraki API Key detector (#3367)
+  * improved the agora detector (#3360)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.110.0 (#3376)
+  * fix(deps): update golang.org/x/exp digest to 225e2ab (#3371)
+  * fix(deps): update module golang.org/x/net to v0.30.0 (#3373)
+  * fix(deps): update module golang.org/x/crypto to v0.28.0 (#3372)
+  * chore(deps): update sigstore/cosign-installer action to v3.7.0 (#3368)
+  * fix(deps): update module cloud.google.com/go/storage to v1.44.0 (#3366)
+  * fix(deps): update module github.com/schollz/progressbar/v3 to v3.16.1 (#3365)
+  * [refactor] - Decouple Metrics From Cache Implementation (#3355)
+  * fix(deps): update module github.com/snowflakedb/gosnowflake to v1.11.2 (#3363)
+  * Updated Cosign Install URL (#3364)
+  * fix(deps): update module github.com/jedib0t/go-pretty/v6 to v6.6.0 (#3361)
+  * Added Pattern test cases for detectors (#3354)
+  * remove size check (#3351)
+  * fix(deps): update module go.mongodb.org/mongo-driver to v1.17.1 (#3357)
+  * [chore] - Rename memory cache package to 'simple' for clarity (#3352)
+  * Fixed github oauth2 token detector (#3353) (forwarded request 1206321 from ph03nix)</comment>
+    <requestid>1206337</requestid>
+  </revision>
+  <revision rev="51" vrev="1">
+    <srcmd5>9620fba7fad9449fad32144e79027d20</srcmd5>
+    <version>3.82.8</version>
+    <time>1728833639</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.82.8:
+  * Update SaladCloud description (#3399)
+  * fix tests (#3400)
+  * [chore] Update custom detector default description (#3398)
+  * add description to salad (#3397)
+  * Add detector for SaladCloud API Keys (#3273)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.111.0 (#3393)
+  * Add SliceContainsString common util (#3395)
+  * fix: pr template link to golangci-lint (#3392)
+  * fix(deps): update golang.org/x/exp digest to f66d83c (#3389)
+  * Separate detector tests into unit/integration (#3274)
+  * Manually upgrade github dep (#3387)
+  * Updated Fastly Personal Token Detector (#3386)
+  * fix(deps): update module google.golang.org/api to v0.200.0 (#3391)
+  * [Fix] Snowflake privatelink Support (#3286)
+  * Enhanced the easyinsight detector (#3384) (forwarded request 1207460 from ph03nix)</comment>
+    <requestid>1207468</requestid>
+  </revision>
+  <revision rev="52" vrev="1">
+    <srcmd5>5214f00255b3dde4b722e7737c718ae7</srcmd5>
+    <version>3.82.9</version>
+    <time>1729115631</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.82.9:
+  * fix(deps): update module github.com/prometheus/client_golang to v1.20.5 (#3412)
+  * fix: include integration test in generate.go (#3415)
+  * Add feature flags to CLI args (#3359)
+  * fix(deps): update module google.golang.org/api to v0.201.0 (#3416)
+  * feat: add github comments timeframe filtering (fixes #3388) (#3390)
+  * [fix] - resource leak (#3402)
+  * [detector] Implemented Box Detector (#3242)
+  * feat: propagate file info in log context (#3405)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.112.0 (#3410)
+  * fix(deps): update module github.com/getsentry/sentry-go to v0.29.1 (#3408)
+  * fix(deps): update module github.com/gabriel-vasile/mimetype to v1.4.6 (#3407) (forwarded request 1208271 from ph03nix)</comment>
+    <requestid>1208442</requestid>
+  </revision>
+  <revision rev="53" vrev="1">
+    <srcmd5>a11de16b1fecbc540a8a43f5886690ff</srcmd5>
+    <version>3.82.11</version>
+    <time>1729411445</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.82.11:
+  * fix timeout (#3460)
+  * Revert &quot;Compress release with UPX (#3445)&quot; (#3455)
+  * Compress release with UPX (#3445)
+  * ignore https as false postive for slackwebhook detector (#3425) (forwarded request 1208866 from ph03nix)</comment>
+    <requestid>1208876</requestid>
+  </revision>
+  <revision rev="54" vrev="1">
+    <srcmd5>e9056f9df87d67285780ecd3f685701c</srcmd5>
+    <version>3.82.12</version>
+    <time>1729710606</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.82.12:
+  * [fix] - Inadvertent s3 body close (#3491)
+  * Remove proto (#3489)
+  * fix(deps): update testcontainers-go monorepo to v0.34.0 (#3488)
+  * fix(deps): update module github.com/jedib0t/go-pretty/v6 to v6.6.1 (#3487)
+  * Extract FP logic correctly at other call site #3476
+  * fix(deps): update module go.uber.org/mock to v0.5.0 (#3468)
+  * fix(deps): update module cloud.google.com/go/storage to v1.45.0 (#3467)
+  * increase timeout to 30s (#3422)
+  * Update yousign detector endpoints to check againt prod and staging urls (#3426)
+  * fix: fixed autoklose verification endpoint (#3447)
+  * fix: fixed verification logic &amp; endpoint for AyrShare (#3452) (forwarded request 1216916 from ph03nix)</comment>
+    <requestid>1217083</requestid>
+  </revision>
+  <revision rev="55" vrev="1">
+    <srcmd5>21960884a466c5ee89253b4cfb20571e</srcmd5>
+    <version>3.82.13</version>
+    <time>1730024731</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.82.13:
+  * Adds a logging section in the contributing guidelines (#3509)
+  * fix: fixed verifcation pattern logic for `bulksms` (#3478)
+  * Extend `algoliaadminkey` with additional checks (#3459)
+  * fix(deps): update module google.golang.org/api to v0.203.0 (#3497)
+  * fix: added correct api endpoint for verification &amp; logic for Aeroworkflow (#3435)
+  * remove debug log (#3505)
+  * delete unused code (#3504)
+  * fix: added correct verification endpoint &amp; validation logic for alegra (#3437)
+  * fix(deps): update module google.golang.org/api to v0.202.0 (#3496)
+  * chore: re-order log context fields (#3430)
+  * fix(deps): update module github.com/fatih/color to v1.18.0 (#3492)
+  * feat: validation &amp; verification fix for apiscience to apimetrics (#3475)
+  * fix: fixed validation logic for `cannyio` (#3482)
+  * update error messages (#3490)</comment>
+    <requestid>1218439</requestid>
+  </revision>
+  <revision rev="56" vrev="1">
+    <srcmd5>5ac4948ffad28a397abd25d04c606bcd</srcmd5>
+    <version>3.83.2</version>
+    <time>1730491441</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.83.2:
+  * fixed gitlab extradata overwriting (#3537) (forwarded request 1219897 from ph03nix)</comment>
+    <requestid>1219899</requestid>
+  </revision>
+  <revision rev="57" vrev="1">
+    <srcmd5>1cbde8860e11390707a792cd70f03241</srcmd5>
+    <version>3.83.4</version>
+    <time>1730999811</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.83.4:
+  * add config option for s3 resumption (#3563)
+  * added pattern test cases for detectors starting with b (#3559)
+  * added pattern test cases for all detectors starting with Alphabet `a` (#3539)
+  * validate if twitter services are more than one before accessing it. (#3565) (forwarded request 1222136 from ph03nix)</comment>
+    <requestid>1222480</requestid>
+  </revision>
+  <revision rev="58" vrev="1">
+    <srcmd5>356230326f7c89fdd048db6fa9dfb51a</srcmd5>
+    <version>3.83.5</version>
+    <time>1731182351</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.83.5:
+  * remove Analyze protos from gen_protos.sh #3571
+  * fix(jdbc): ignore invalid sqlserver URLs (#3429)
+  * Added pattern test cases for detectors starting with Alphabet C (#3564)
+  * added name back in extradata (#3569)
+  * feat(mailgun): update detector (#2679)
+  * fix(fetchrss): update detector logic (#2844)
+  * Add UUIDs to false positive checker (#2976)
+  * feat(sumologic): update detector (#3511)
+  * fix(mongodb): ignore invalid URLs (#3440)
+  * fix(rabbitmq): add dial timeout (#3421) (forwarded request 1222952 from ph03nix)</comment>
+    <requestid>1222994</requestid>
+  </revision>
+  <revision rev="59" vrev="1">
+    <srcmd5>6e2fc3539c1e250740e002931dd441c9</srcmd5>
+    <version>3.83.6</version>
+    <time>1731435656</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.83.6:
+  * chore: log false positive result as string (#3582)
+  * feat: log why false positives are skipped (#3579) (forwarded request 1223302 from ph03nix)</comment>
+    <requestid>1223380</requestid>
+  </revision>
+  <revision rev="60" vrev="1">
+    <srcmd5>a714ef8695b87300182d6183aae0e9cb</srcmd5>
+    <version>3.83.7</version>
+    <time>1731956527</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.83.7:
+  * chore: fix typos in comments and tests; enable misspell (#3573)
+  * [feat] - S3 Progress Tracker (#3568)
+  * [feat] - Introduce Fatal/Non-Fatal File Handling Errors (#3521)
+  * [refactor] - Add DataOrErr (#3520)
+  * [refactor] - Adjust File Handling Errors (#3519)
+  * [fix] - Improve UTF8 decoder's handling of non-printable characters (#3588)
+  * [bug] - correctly capture db type for postgres detector (#3610)
+  * Add support for scanning APK files (#3517)
+  * feat(opsgenie): update detector (#3608)
+  * fix(deps): update module google.golang.org/api to v0.206.0 (#3609)
+  * fix(deps): update module cloud.google.com/go/storage to v1.47.0 (#3607)
+  * fix(deps): update module github.com/elastic/go-elasticsearch/v8 to v8.16.0 (#3606)
+  * fix(deps): update module github.com/bradleyfalzon/ghinstallation/v2 to v2.12.0 (#3600)
+  * chore(deps): update jaxxstorm/action-install-gh-release action to v1.13.0 (#3599)
+  * fix(deps): update module golang.org/x/oauth2 to v0.24.0 (#3605)
+  * build: upgrade go-debian to v0.17.0 (#3603)
+  * fix(deps): update module google.golang.org/protobuf to v1.35.2 (#3604)
+  * fix(deps): update module github.com/googleapis/gax-go/v2 to v2.14.0 (#3601)
+  * fix(deps): update module github.com/schollz/progressbar/v3 to v3.17.1 (#3598)
+  * golangci-lint: replace exportloopref with copyloopvar and remove the copy of the 'for' variables (#3591)
+  * chore(deps): update module github.com/trufflesecurity/overseer to v1.2.8 (#3596)
+  * fix(deps): update golang.org/x/exp digest to 2d47ceb (#3595)
+  * chore(deps): update mikepenz/action-junit-report action to v5 (#3553)
+  * feat: added check for valid git commit and warning message (#3413)
+  * fix(deps): update module github.com/azuread/microsoft-authentication-library-for-go to v1.3.1 (#3566)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.113.0 (#3562)
+  * Add Detector Description to JSON output (#3404)
+  * added pattern test cases for F, G and H alphabet detectors (#3590)
+  * remove unused embedded struct (#3592) (forwarded request 1224658 from ph03nix)</comment>
+    <requestid>1224696</requestid>
+  </revision>
+  <revision rev="61" vrev="1">
+    <srcmd5>1f5cd538d74837d5158d0154f6fbaa25</srcmd5>
+    <version>3.84.1</version>
+    <time>1732573231</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.84.1:
+  * fix(deps): update module github.com/stretchr/testify to v1.10.0 (#3659)
+  * [feat] - Support S3 Source Resumption (#3570)
+  * [refactor] - Rename S3 ProgressTracker (#3652)
+  * Separate org listing error from finding 0 members error cases (#3654)
+  * fix(deps): update module google.golang.org/api to v0.209.0 (#3655)
+  * fix(algolia): 403 is invalid (#3653)
+  * Recover general chunker panics (#3625)
+  * updated buildkite detectors (#3611)
+  * added godaddy detector (#3615)
+  * fix(deps): update module google.golang.org/api to v0.208.0 (#3647)
+  * fix test (#3641)
+  * fixed test failure (#3646)
+  * fix(gcp): handle quoted JSON (#2865)
+  * build: remove golang-jwt@v4 (#3644)
+  * build: remove azure sdk (#3642)
+  * feat(algolia): upgrade detector (#3613)
+  * fix(azure_storage): use DefaultMultiPartCredentialProvider (#3639)
+  * feat(hubspot): update v1 detector (#2845)
+  * fix(deps): update module github.com/azuread/microsoft-authentication-library-for-go to v1.3.2 (#3617)
+  * feat(azurecr): update detector (#3632)
+  * feat(azure): improve connstring matching (#2097)
+  * fixing databricks detector for azure workspaces (#3038)
+  * feat(detectors): create azure_entra base package (#2985)
+  * feat(azure): create openai detector (#2347)
+  * feat: cleanup AWS detector logic (#3583)
+  * added handling of forbidden state in slack webhook detector. (#3635)
+  * fix(deps): update module github.com/gabriel-vasile/mimetype to v1.4.7 (#3636)
+  * fixed github classic token analyzer expiry time (#3624)
+  * fix(deps): update module google.golang.org/api to v0.207.0 (#3630)
+  * Add log.ToLogger and log.ToSlogger helper functions (#3629)
+  * Remove unused findLevel function (#3628)
+  * chore: fix function name in comment (#3616)
+  * Update CODEOWNERS (#3627)
+  * Added pattern unit tests for detectors starting with the letters i through m (#3614)
+  * fix(deps): update module github.com/jedib0t/go-pretty/v6 to v6.6.2 (#3623)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.114.0 (#3621)
+  * feat(mongodb): increase timeout to 5 seconds (#3620)
+  * [chore] Log non-fatal errors encountered during a scan (#3612)
+  * add comment to close reader (#3622)
+  * [fix] - Close the BufferedReadSeekr after use (#3618)
+  * Add GitLab shared exclusion flag (#3572)
+  * Feat: Added ZohoCRM detector (#3516) (forwarded request 1226060 from ph03nix)</comment>
+    <requestid>1226117</requestid>
+  </revision>
+  <revision rev="62" vrev="1">
+    <srcmd5>492c19040096e11387f7574d641e12d1</srcmd5>
+    <version>3.84.2</version>
+    <time>1733255183</time>
+    <user>anag+factory</user>
+    <comment></comment>
+    <requestid>1227885</requestid>
+  </revision>
+  <revision rev="63" vrev="1">
+    <srcmd5>42b677fae34568b9ed15acafc021c039</srcmd5>
+    <version>3.85.0</version>
+    <time>1733775181</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.85.0:
+  * chore(deps): update alpine docker tag to v3.21 (#3739)
+  * fix(deps): update module github.com/microsoft/go-mssqldb to v1.8.0 (#3741)
+  * fix(deps): update module cloud.google.com/go/storage to v1.48.0 (#3740)
+  * fix(deps): update golang.org/x/exp digest to 43b7b7c (#3737)
+  * fix(deps): update module github.com/snowflakedb/gosnowflake to v1.12.1 (#3738)
+  * fix(deps): update module google.golang.org/api to v0.210.0 (#3732)
+  * fix(deps): update module golang.org/x/crypto to v0.30.0 (#3733)
+  * feat: replace --only-verified with --results in docs/precommit (#3643)
+  * updated twilio detector (#3734)
+  * Add analysis info for GCP creds (#3727)
+  * fix(deps): update module golang.org/x/text to v0.21.0 (#3731)
+  * fix(deps): update module golang.org/x/sync to v0.10.0 (#3730)
+  * feat(typeform): add v2 detector for new key formats (#3660)
+  * chore(deps): update dependency go to v1.23.4 (#3726)
+  * fix(deps): update module github.com/getsentry/sentry-go to v0.30.0 (#3725)
+  * Add additional canary ID (#3720) (forwarded request 1229257 from ph03nix)</comment>
+    <requestid>1229428</requestid>
+  </revision>
+  <revision rev="64" vrev="1">
+    <srcmd5>8734a5c3a43ad2c9dc4ed25ab55ce15f</srcmd5>
+    <version>3.86.0</version>
+    <time>1733871054</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.86.0:
+  * Add new detector for Twitch OAuth Access Tokens (#3756)
+  * Fix SatisMeter Detector (#3692)
+  * updated and added pattern tests for detectors t-v (#3753)
+  * Fixed stripe detector integration tests (#3754)
+  * fixed scrapingAnt detector (#3736)
+  * [chore] - Upgrade `Archiver` dependency (#3743)
+  * fix(deps): update module github.com/jedib0t/go-pretty/v6 to v6.6.4 (#3751)
+  * fixed slack detector integration tests (#3748)
+  * fixed skybiometery detector and integration tests (#3747)
+  * [Fix] detector's integration tests starting with alphabet 'd' (#3750)
+  * [Fix] detector's integration tests starting with alphabet 'c' (#3749)
+  * [Fix] detector's integration tests starting with alphabet 'b' (#3746)
+  * [Fix] detector's integration tests starting with alphabet 'A' (#3745)
+  * fixed shopify integration test (#3744) (forwarded request 1229926 from ph03nix)</comment>
+    <requestid>1229927</requestid>
+  </revision>
+  <revision rev="65" vrev="1">
+    <srcmd5>40287ddaa11c399f5f602c6616ee4306</srcmd5>
+    <version>3.86.1</version>
+    <time>1734034816</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.86.1:
+  * updated tickettailor detector (#3766)
+  * fix(deps): update module golang.org/x/crypto to v0.31.0 (#3767)
+  * fix(deps): update golang.org/x/exp digest to 1829a12 (#3761)
+  * [refactor] - s3 metrics (#3760)
+  * [Fix] detector's integration tests starting with alphabet 'g' (#3765)
+  * [Fix] detector's integration tests starting with alphabet 'e' &amp; 'f' (#3764)
+  * updated testingbot detector and it's integration tests (#3763)
+  * fix(deps): update module google.golang.org/api to v0.211.0 (#3759)
+  * fix(deps): update golang.org/x/exp digest to 1443442 (#3758) (forwarded request 1230301 from ph03nix)</comment>
+    <requestid>1230627</requestid>
+  </revision>
+  <revision rev="66" vrev="1">
+    <srcmd5>19d679cec390f9600400d7348829db11</srcmd5>
+    <version>3.87.2</version>
+    <time>1734704835</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.87.2:
+  * fix(deps): update module golang.org/x/net to v0.33.0 [security] (#3800)
+  * [fix] - integer types (#3793)
+
+- Update to version 3.87.0:
+  * fix(deps): update module github.com/elastic/go-elasticsearch/v8 to v8.17.0 (#3789)
+  * fix const type (#3792)
+  * fix(deps): update module google.golang.org/api to v0.213.0 (#3790)
+  * fix(deps): update golang.org/x/exp digest to b2144cd (#3788)
+  * fix(deps): update module google.golang.org/protobuf to v1.36.0 (#3787)
+  * fix(deps): update module google.golang.org/api to v0.212.0 (#3786)
+  * fix(deps): update github.com/mholt/archives digest to 23e0af8 (#3785)
+  * fix(deps): update golang.org/x/exp digest to 4a55095 (#3779)
+  * fix(deps): update module github.com/go-ldap/ldap/v3 to v3.4.9 (#3781)
+  * feat(engine): make |detectionTimeout| configurable (#3768)
+  * updated pusher channel key detector and fixed it's integration tests (#3782)
+  * fix: corrected verification endpoint &amp; validation logic for bombbomb (#3462)
+  * fix test (#3780)
+  * fix(deps): update module pault.ag/go/debian to v0.18.0 (#3778)
+  * fix(deps): update module github.com/jedib0t/go-pretty/v6 to v6.6.5 (#3777)
+  * fixed vouchery detector integration tests (#3775)
+  * updated and added pattern tests for detectors w-z (#3771)
+  * updated and fixed typeform detectors (#3769)
+  * [UPDATE] Updated plaidkey detector results, and added uniqueness check (#3709)
+  * Added pattern unit tests for detectors starting with the letters r through s (#3752) (forwarded request 1232102 from ph03nix)</comment>
+    <requestid>1232671</requestid>
+  </revision>
+  <revision rev="67" vrev="1">
+    <srcmd5>c5df42f9ce19767a4970d030e6ca2fd6</srcmd5>
+    <version>3.88.0</version>
+    <time>1734969238</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.0:
+  * Implement verification cache (#3801)
+  * fix(deps): update module github.com/googleapis/gax-go/v2 to v2.14.1 (#3805)
+  * fix(deps): update module google.golang.org/api to v0.214.0 (#3806)
+  * [Fix] detector's integration tests starting with alphabet 'm' (#3807)
+  * Disabled blocknative detector (#3804)
+  * fixed website pulse detector integration tests (#3776)
+  * fixed netlify detector integration tests (#3797)
+  * fixed integration test for neutrinoapi detector (#3796)
+  * fixed integration test for opsgenie detector (#3795)
+  * fixed plivo detector integration test (#3794)
+  * Update docs from --only-verified with --results (#3798)
+  * Added new detector for Twilio APIKey (#3803) (forwarded request 1233100 from ph03nix)</comment>
+    <requestid>1233105</requestid>
+  </revision>
+  <revision rev="68" vrev="1">
+    <srcmd5>df2e6a732382e327d06bc27e57314298</srcmd5>
+    <version>3.88.1</version>
+    <time>1736431616</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.1:
+  * added token_revoke status condition in slack api detector (#3831)
+  * feat(scrapingbee): tweak detections (#3820)
+  * [chore] - remove resumption option (#3830)
+  * Deprecated RockSet and RestPack detectors (#3812)
+  * fix(deps): update module github.com/go-git/go-git/v5 to v5.13.0 [security] (#3829)
+  * stop using context.TODO in archive handler (#3809)
+  * fixed bombbomb detector pattern test as part of issue 3817 (#3825)
+  * fixed github issue 3821 for string shannon entropy test (#3824)
+  * fixed github issue 3819 for endpoint customizer tests (#3823)
+  * fixed github issue 3774 for custom detector secret size (#3816) (forwarded request 1235708 from ph03nix)</comment>
+    <requestid>1235715</requestid>
+  </revision>
+  <revision rev="69" vrev="1">
+    <srcmd5>5ecaf68658160c67c406ed03aac652ad</srcmd5>
+    <version>3.88.2</version>
+    <time>1736677388</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.2:
+  * oss-87: added new sanity detector (#3836)
+  * Update log for large s3 file (#3835)
+  * [chore] Use static token in GitHub source (#3834) (forwarded request 1237088 from ph03nix)</comment>
+    <requestid>1237090</requestid>
+  </revision>
+  <revision rev="70" vrev="1">
+    <srcmd5>1bc7d29f1bb05ea1b29d8988437291db</srcmd5>
+    <version>3.88.3</version>
+    <time>1738335858</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.3:
+  * [Fix] use unrestricted http client only for non-safe requests (#3847)
+  * update jenkins err message (#3855)
+  * use first capture group in custom detector regex if available (#3853)
+  * fix typo (#3846)
+  * fixed sentry auth token detector (#3827)
+  * Removed global variable scanning implementationfor Postman (#3843)
+  * raw (#3845)
+  * fix(ngrok): panic from broken pattern (#3844)
+  * chore(detectors): remove match len check (#2746)
+  * feat(uri): update detector (#3656)
+  * fix import issue (#3842)
+  * create new unrestricted analyzer client to not filter out unsafe success requests (#3841)
+  * issue:3838 - fixed common email pattern (#3840)
+  * Run detector tests from test workflow #3839
+  * chore: run unit tests (#3773)
+  * fixed jirav1 detector email pattern (#3826)
+  * Support for Customize Endpoint in Gitlab Analyzer (#3832) (forwarded request 1241289 from ph03nix)</comment>
+    <requestid>1241434</requestid>
+  </revision>
+  <revision rev="71" vrev="1">
+    <srcmd5>b0f8f6711af165577e2d6dbc17043651</srcmd5>
+    <version>3.88.4</version>
+    <time>1738615335</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.4:
+  * Support exclude regexes, excludewords, and entropy filters for custom detectors (#3860)
+  * Update postman metadata (#3852) (forwarded request 1241620 from ph03nix)</comment>
+    <requestid>1241903</requestid>
+  </revision>
+  <revision rev="72" vrev="1">
+    <srcmd5>fa23d8905d750a5a8d0c4ab76d651314</srcmd5>
+    <version>3.88.5</version>
+    <time>1738966083</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.5:
+  * fix(deps): update github.com/tailscale/depaware digest to b748de0 (#3883)
+  * Feature: Airtable OAuth Detector (#3868)
+  * disable noisy detector (#3876)
+  * Compress release with UPX (#3456)
+  * Use smaller array to count commits in the GHA action (#3864)
+  * [SCAN-165] Use Err Reporting (#3862)
+  * [Feat] PrivateKey Analyzer (#3854)
+  * fix base on initial commits (#3586)
+  * feat(detectors): create azure refresh token (#2978)
+  * Enable Auth0 (#3857) (forwarded request 1244122 from ph03nix)</comment>
+    <requestid>1244186</requestid>
+  </revision>
+  <revision rev="73" vrev="1">
+    <srcmd5>7ea29c9bf78d8061510a5c51af366669</srcmd5>
+    <version>3.88.6</version>
+    <time>1739305910</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.6:
+  * optimized and updated mailgun analyzer (#3899)
+  * fix(deps): update module github.com/go-ldap/ldap/v3 to v3.4.10 (#3896)
+  * fix(deps): update module github.com/go-git/go-git/v5 to v5.13.2 (#3895)
+  * fix(deps): update module github.com/gabriel-vasile/mimetype to v1.4.8 (#3894)
+  * fix(deps): update module github.com/aws/aws-sdk-go to v1.55.6 (#3893)
+  * chore(deps): update dependency go to v1.23.6 (#3889)
+  * fixed square analyzer client error (#3887)
+  * Merge analyze tui with trufflehog tui (#3735)
+  * Exported Ahocorasick core in engine (#3880)
+  * fixed sourcegraph analyzer (#3877) (forwarded request 1244969 from ph03nix)</comment>
+    <requestid>1245132</requestid>
+  </revision>
+  <revision rev="74" vrev="1">
+    <srcmd5>736c50ea2b6e685d84b5590ff2111168</srcmd5>
+    <version>3.88.11</version>
+    <time>1740069616</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.11:
+  * [Feature] Airtable Analyzer for OAuth Tokens (#3879)
+  * Updated Sendgrid Analyzer (#3906)
+  * Export git.handleBinary and getSafeRemoteURL (#3921)
+  * refactor(handlers): move timeout to archive file (#3918)
+  * Updated job completion status for Postman (#3922)
+
+- Update to version 3.88.10:
+  * updated go-re2 to v1.9.0 to fix panics for go1.24 (#3923) (forwarded request 1247282 from ph03nix)</comment>
+    <requestid>1247428</requestid>
+  </revision>
+  <revision rev="75" vrev="1">
+    <srcmd5>35b01e9cb91d4f4db18e057dfc57087a</srcmd5>
+    <version>3.88.12</version>
+    <time>1740247481</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.88.12:
+  * fix(deps): update module github.com/xo/dburl to v0.23.3 (#3898)
+  * fix(deps): update module github.com/google/go-containerregistry to v0.20.3 (#3897)
+  * Remove duplicate `github.com/jedib0t/go-pretty` dependency (#3924) (forwarded request 1247726 from ph03nix)</comment>
+    <requestid>1247732</requestid>
+  </revision>
+  <revision rev="76" vrev="1">
+    <srcmd5>71c2d1ce6c9cd4a92f9500de86eccbb0</srcmd5>
+    <version>3.88.13</version>
+    <time>1740586533</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.88.13:
+  * [Feat] DigitalOcean Analyzer (#3932)
+  * Remove duplicate `github.com/golang-jwt/jwt` dependency (#3930)
+  * Postman workspace enumeration (#3925) (forwarded request 1248400 from ph03nix)</comment>
+    <requestid>1248404</requestid>
+  </revision>
+  <revision rev="77" vrev="1">
+    <srcmd5>9b19f95825d0f0e815f85c5bf96afd79</srcmd5>
+    <version>3.88.14</version>
+    <time>1741024304</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.14:
+  * chore(deps): update dependency go to v1.24.0 (#3944)
+  * Updated custom detector setup docs (#3913)
+  * Updated returned error to include original error (#3949)
+  * check for invalid_grant to avoid setting verification error (#3935)
+  * [bug] - Ensure detector HTTP clients share the same timeout set at runtime (#3946)
+  * fix(deps): update module google.golang.org/protobuf to v1.36.5 (#3943)
+  * fix(deps): update module go.mongodb.org/mongo-driver to v1.17.3 (#3942)
+  * fix(deps): update module github.com/jedib0t/go-pretty/v6 to v6.6.6 (#3940)
+  * Feature: Airtable Personal Access Token Detector (#3933)
+  * fix(deps): update module github.com/elastic/go-elasticsearch/v8 to v8.17.1 (#3937)
+  * Enable GitHub Realtime authentication (#3929)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.9.4 (#3936)
+  * elevenlabs analyzer (#3850) (forwarded request 1249836 from ph03nix)</comment>
+    <requestid>1249840</requestid>
+  </revision>
+  <revision rev="78" vrev="1">
+    <srcmd5>47895c9f794f2e85d18d6438b6e206b8</srcmd5>
+    <version>3.88.15</version>
+    <time>1741361990</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.15:
+  * Add terminal output for analyze, if detector support it (#3959)
+  * chore(deps): update golang docker tag to v1.24 (#3950)
+  * uncommte plaidkey detector (#3953)
+  * Enumeration jobs should not consume concurrency slots (#3952)
+  * Feature: Airtable Analyzer for Personal Access Tokens (#3941)
+  * [Feat] Planetscale Analyzer (#3928) (forwarded request 1250593 from ph03nix)</comment>
+    <requestid>1250636</requestid>
+  </revision>
+  <revision rev="79" vrev="1">
+    <srcmd5>6a8395c11b1eaf9e47b39f6c573540d7</srcmd5>
+    <version>3.88.16</version>
+    <time>1741722302</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.16:
+  * Updated anthropic detector to detect admin keys (#3969)
+  * LaunchDarkly Token Analyzer (#3948)
+  * no panic (#3966)
+  * handle relative paths (#3967)
+  * fix(deps): update module github.com/jedib0t/go-pretty/v6 to v6.6.7 (#3960)
+  * Implement rate limiters for every Postman client function that uses a GET request (#3964)
+  * Groq Analyzer (#3962)
+  * Postman enumeration rate limiting (#3957)</comment>
+    <requestid>1251911</requestid>
+  </revision>
+  <revision rev="80" vrev="1">
+    <srcmd5>c1eafbc374fff82b475622b6941e8ccc</srcmd5>
+    <version>3.88.17</version>
+    <time>1741992685</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.17:
+  * fix(deps): update module golang.org/x/net to v0.36.0 [security] (#3975)
+  * updated anthropic analyzer to analyze admin keys (#3973)
+  * [Fix] Upgraded AWS go-sdk to V2 (only for AWS Canary Token Verification) (#3907) (forwarded request 1252888 from ph03nix)</comment>
+    <requestid>1252889</requestid>
+  </revision>
+  <revision rev="81" vrev="1">
+    <srcmd5>6919c735e9c20c68a1a41f87eebf2bd8</srcmd5>
+    <version>3.88.18</version>
+    <time>1742937055</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.18:
+  * fix(deps): update module github.com/golang-jwt/jwt/v5 to v5.2.2 [security] (#3992)
+  * Add tenant_id to MS Teams source proto definition (#3986)
+  * [Feat] Detector implementation for Azure SAS Tokens (#3963)
+  * optimized ipquality detector (#3971)
+  * (fix) Preserve Newline Characters in Multi-line PrivateKeys in Analyzer (#3988)
+  * Optimized twitch detectors (#3987)
+  * added sentry org token detector (#3985)
+  * Update sentry endpoint (#3983)
+  * updated storyblok detector (#3981)
+  * [fix] - Sonarcloud detector (#3982)
+  * Update results help text (#3978) (forwarded request 1255521 from ph03nix)</comment>
+    <requestid>1255731</requestid>
+  </revision>
+  <revision rev="82" vrev="1">
+    <srcmd5>5a1ea9bd66dcc05fe6225038a22f1a07</srcmd5>
+    <version>3.88.19</version>
+    <time>1743151010</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.19:
+  * Add Bitbucket installation type option (#3999)
+  * more removals of blog and aws canary not triggered verbiage. (#3990)
+  * (fix) Remove `db_type` parameter Postgres detector during making connection (#3989)
+  * added tags for integration test of ipquality detector (#3996)
+  * fixed and improved squareapp detector (#3993)
+  * removed vebiage saying we don't trigger aws canary tokens, as we do. (#3991) (forwarded request 1264721 from ph03nix)</comment>
+    <requestid>1264750</requestid>
+  </revision>
+  <revision rev="83" vrev="1">
+    <srcmd5>6d67e0ca34641719dd3626fa2f07c8eb</srcmd5>
+    <version>3.88.20</version>
+    <time>1743606685</time>
+    <user>anag+factory</user>
+    <comment>- Update to version 3.88.20:
+  * Postman source handle different JSON info for headers (#3995) (forwarded request 1265686 from ph03nix)</comment>
+    <requestid>1265892</requestid>
+  </revision>
+  <revision rev="84" vrev="1">
+    <srcmd5>e0a68442476283b039c3d7908760c65f</srcmd5>
+    <version>3.88.23</version>
+    <time>1744044115</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.88.23:
+  * Make verification cache detector type-aware (#4009)
+- Update to version 3.88.22:
+  * Added logging for Postman API response headers (#4007)
+- Update to version 3.88.21:
+  * fix(deps): update aws-sdk-go-v2 monorepo (#4011)
+  * fix(deps): update module github.com/xanzy/go-gitlab to v0.115.0 (#3755)
+  * [Feat] Detector implementation for Azure API Management Repository key (#3955)
+  * [Feat] Added Figma (PAT) Analyzer (#3974)
+  * chore(deps): update dependency go (#3958)
+  * Added a rate limiter for getting the overall list of Postman workspaces (#4002) (forwarded request 1267595 from ph03nix)</comment>
+    <requestid>1267713</requestid>
+  </revision>
+  <revision rev="85" vrev="1">
+    <srcmd5>8dc06748392ae9bfdc0741f14c58cad4</srcmd5>
+    <version>3.88.24</version>
+    <time>1745134573</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.88.24:
+  * fixed authOmanagement detector integration test failure (#4013)
+  * Update canary.go (#4070)
+  * updated 24 a letter detectors with indeterminate verification error returns (#4061)
+  * feat(detectors): docker auth detector (#2677)
+  * Added support for indeterminate verification for letter `B` detectors (#4049)
+  * [Fix] Fixed Okta Detector Integration Test Case input (#4053)
+  * [Fix] Updated DigitalOcean Token Detector (#4052)
+  * [Fix] Updated DigitalOceanV2 Detector (#4050)
+  * (fix) Indeterminate verification issue in Clickup detector (#4047)
+  * Improved Baremetrics detector regex pattern (#4060)
+  * fix(deps): update module golang.org/x/net to v0.38.0 [security] (#4064)
+  * Improved Besttime detector regex pattern (#4059)
+  * Okta Detector - Added Check for Indeterminate Verification Results (#4045)
+  * [feat] Addition of Detector - Azure Subsciprtion Keys (#3998)
+  * Allow filesystem exclusion to eagerly prune the enumerated tree (#4008)
+  * fix(deps): update aws-sdk-go-v2 monorepo (#4037)
+  * fix(deps): update module github.com/aws/smithy-go to v1.22.3 (#4038)
+  * [Feat] Plaid API Analyzer (#4004)
+  * fix(deps): update module github.com/getsentry/sentry-go to v0.32.0 (#4030)
+  * updated go.mod (#4033)
+  * add custom build middleware to replace user agent (#4032)
+  * Better Test Output For Git Diff Parsing (#4018)
+  * updated convert api detector (#4017)
+  * Bitly Detector - Added support for indeterminate verification (#4031)
+  * (fix) domain regex issue in JiraToken detector  (#4005)
+  * Include complete gcp key for analysis (#4029)
+  * fix(deps): update module github.com/envoyproxy/protoc-gen-validate to v1.2.1 (#4028)
+  * fix(deps): update module go.uber.org/mock to v0.5.1 (#4019)
+  * fix(deps): update module github.com/brianvoe/gofakeit/v7 to v7.2.1 (#4026) (forwarded request 1270993 from ph03nix)</comment>
+    <requestid>1271000</requestid>
+  </revision>
+  <revision rev="86" vrev="1">
+    <srcmd5>7f84f513b6421620ddeb88e92de2a3cf</srcmd5>
+    <version>3.88.25</version>
+    <time>1745335856</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.88.25:
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.10.0 (#4075)
+  * fix(deps): update module github.com/xo/dburl to v0.23.7 (#4072)
+  * fix(deps): update module github.com/gabriel-vasile/mimetype to v1.4.9 (#4071)
+  * Stop logging chunks (#4056)
+  * [Fix] Fix Abyssale Detector Typo (#4067)
+  * fix(deps): update module github.com/go-ldap/ldap/v3 to v3.4.11 (#4066)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.14.7 (#4065) (forwarded request 1271282 from ph03nix)</comment>
+    <requestid>1271866</requestid>
+  </revision>
+  <revision rev="87" vrev="1">
+    <srcmd5>55448f4e4a2ec0a29a50ec697549e3cd</srcmd5>
+    <version>3.88.26</version>
+    <time>1746032742</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.88.26:
+  * Add --no-color option to force disabling colorized output (#4081)
+  * Don't die on collection request failure to Postman API (#4094)
+  * Don't die on workspace request failure to Postman API (#4095)
+  * Remove unnecessarily verbosity call when logging error (#4097)
+  * feat: langfuse support (#4079)
+  * fix(deps): update module github.com/snowflakedb/gosnowflake to v1.13.3 [security] (#4105)
+  * added shannon entropy check in accuweather detector (#4096)
+  * Harness Detector Implementation (#4085)
+  * Netlify Detector Version 2 implementation (#4091)
+  * Small comment fix: workspaces --&gt; collections (#4093)
+  * test(sources/s3): fix infinite blocking and timeout issue in TestSource_Chunks (#4048)
+  * Ignore common key (#4039)
+  * Added azure COSMOSDB detector (#3951)
+  * remove trailing commas and quotes from snowflake passwords (#4078)
+  * [Fix] Updated Dropbox Detector (#4073)
+  * [Feat] Support Dockerhub OATs (#4062)
+  * Polish logging around git and archives to reduce noise (#4034) (forwarded request 1273575 from ph03nix)</comment>
+    <requestid>1273640</requestid>
+  </revision>
+  <revision rev="88" vrev="1">
+    <srcmd5>907ef79bde02929d7c0a0e91f3dc9980</srcmd5>
+    <version>3.88.28</version>
+    <time>1746638272</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.88.28:
+  * [Fix] Added Prefix In Dockerhub Detector Regex (#4084)
+  * Issue - 3697 - GitHub analyzer panic (#4113)
+  * fix(test/snowflake): Snowflake flaky pattern test (#4083)
+  * Netlify Analyzer (#4106)
+  * Add xAI detector (#4117)
+  * added tunnel authtoken detection in ngrok detector (#4115)
+  * Postman increase http client timeout (#4086)
+  * feat: bing subscription key support (#4092)
+  * Improve precommit hook setup and support both global and repo pre-commit hooks, frameworkless and with pre-commit or husky (#4098)
+  * Make a first pass at some structural introduction docs (#4076)
+  * Update action.yml (#4108)
+  * Refactor Netlify Detector (#4102)
+  * chore: added github action custom detector name (#3417)
+  * Fixed PubnubsubsciptionKey detector verification (#4107) (forwarded request 1275008 from ph03nix)</comment>
+    <requestid>1275013</requestid>
+  </revision>
+  <revision rev="89" vrev="1">
+    <srcmd5>2995d299d364b0cfca111c9cd3a03c77</srcmd5>
+    <version>3.88.29</version>
+    <time>1747066151</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.88.29:
+  * [Feat] Detector implementation for Azure Configuration Connection String Key (#3939)
+  * test(sources/s3): fix missing region error (#4131)
+  * feat(sources/s3): migrate to AWS SDK v2 (#4069)
+  * Update PreCommit.md (#4112)
+  * Exclusion of FalsePositive GH's usernames in PrivateKeyDetector (#4046)
+  * Monday App Analyzer (#4120)
+  * [Feat] Detector implementation for Azure API Management Direct Management Key (#3938)
+  * Fastly Analyzer (#4082)
+  * Postman Code Uses Consistent Casing for Id Var Names (#4124)
+  * Normalize UID to Uid in Postman Code (#4125)
+  * postman_client.IDNameUUID becomes IdNameUid (#4123)
+  * Fixed Kontent Detector (#4122) (forwarded request 1276810 from ph03nix)</comment>
+    <requestid>1276866</requestid>
+  </revision>
+  <revision rev="90" vrev="1">
+    <srcmd5>205c3d0f9adc32c94400e4ba5a1580ca</srcmd5>
+    <version>3.88.34</version>
+    <time>1748283405</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.88.34:
+  * Prevent indefinite hang for sql server detector (#4174)
+  * feat: allow input source from pipe (#4088)
+  * Enhanced smartsheets detector (#4168)
+- Update to version 3.88.33:
+  * Added support for indeterminate verification for letter Z detectors (#4165)
+  * Change filesystem unit enumeration to use provided inputs (#4163)
+- Update to version 3.88.32:
+  * Fixed Grafana detector (#4166)
+  * Reduce verbosity of chunk trace logging (#4161)
+  * Increase postman logging verbosity (#4160)
+  * Change github file extension log message verbosity (#4159)
+  * docs: fix typos (#4158)
+Note: The previously pushed version 3.89.0 never existed. This was a typo, which in conjunction with using the wrong revision caused the 'main' branch to be packaged.
+- Fix _service file (change revision from main to the actual tag)
+- Update to version 3.88.31:
+  * fix(twitch): Update Twitch detector to handle new RawV2 field and adjust test expectations (#4150)
+  * Add a bunch of Postman logging (#4154)
+  * Added DataBricks Analyzer (#4135)
+  * fixed shopify detector line number (#4149)
+  * chore: run setup-go after checkout (#4143)
+  * Add per-chunk detection logging (#4152)
+  * [Feat] Added Dropbox API OAuth2 Token Analyzer (#4080)
+  * Updated Github Source Validate method (#4144)
+  * replace anthropic reference with groq (#4147)
+  * [Fix] Line number issue for custom detector (#3997)
+- Update to version 3.89.0:
+  * Updated Github Source Validate method (#4144)
+  * replace anthropic reference with groq (#4147)
+  * [Fix] Line number issue for custom detector (#3997)
+  * fix(postman): prevent infinite recursion in variable substitution (#4145)
+  * Add metrics to the Postman source (#4142)
+  * [Feat] Implementation of Posthog Analyzer (#4103)
+  * [Feat] Added Mux API Analyzer (#4128)
+  * fixed name of netlify analyzer in cli output (#4140)
+  * fix(discordwebhook): Update Discord webhook detector to support 19-digit IDs (#4133)
+  * [Feat] Added New AccuWeather Detector Version (#4114)
+  * [Feat] Added Ngrok API Key Analyzer (#4110)
+  * Improved JDBC Detector Regex (#4109) (forwarded request 1279988 from ph03nix)</comment>
+    <requestid>1280315</requestid>
+  </revision>
+  <revision rev="91" vrev="1">
+    <srcmd5>eae1704ecb130c0647d2c65d5840f1d9</srcmd5>
+    <version>3.88.35</version>
+    <time>1748894377</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.88.35:
+  * Remove Snowflake Driver  (#4173)
+  * Better Postman API request timeout logging (#4186)
+  * Alias custom context in Postman Client (#4185)
+  * Bump the Postman client timeout (#4183)
+  * Skip Intermittently Failing Git Tests (#4187)
+  * (fix) Auth0 Management token flaky test (#4179)
+  * Update GitHub analyzer to use correct AnalyzerType in results (#4188)
+  * Rename url parameter in Postman client to urlString (#4184)
+  * Added deepseek support (#3980)
+  * (fix) Leading = in gitlab v1 token  (#4156)
+  * added response body check in okta verification (#4180)
+  * Updated LaunchDarkly Analyzer and Detector (#4178)
+  * Github and Gitlab Authentication via `http.extraHeader` for cloning Repositories (#4139)
+  * Improved JIRA detector (#4155)
+  * chore: fix some function names (#4175) (forwarded request 1281541 from ph03nix)</comment>
+    <requestid>1281698</requestid>
+  </revision>
+  <revision rev="92" vrev="1">
+    <srcmd5>d16d19add61a31f216293498ff45c205</srcmd5>
+    <version>3.89.2</version>
+    <time>1750254983</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.89.2:
+  * refactor: use HandleFile for Jenkins build log processing to improve chunking (#4225)
+  * Add git metrics for cloning and scanning (#4234)
+  * Log recursion limiting (#4236)
+  * fix(deps): update module github.com/googleapis/gax-go/v2 to v2.14.2 (#4231)
+  * fix(deps): update module github.com/go-logr/logr to v1.4.3 (#4228)
+  * fix(deps): update github.com/avast/apkparser digest to 166ba17 (#4119)
+  * fix(deps): update module github.com/bradleyfalzon/ghinstallation/v2 to v2.14.0 (#4025)
+  * fix(deps): update aws-sdk-go-v2 monorepo (#4213)
+  *  addition of percent encoding for raw brackets CSM-1195 (#4221)
+  * (fix) validation to ensure only one of --org or --repo is provided for Github source (#4141)
+  * Analyzer/datadog (#4132) (forwarded request 1286293 from ph03nix)</comment>
+    <requestid>1286400</requestid>
+  </revision>
+  <revision rev="93" vrev="1">
+    <srcmd5>666b8fe0703292f7d3af72976938ffd2</srcmd5>
+    <version>3.90.2</version>
+    <time>1753868734</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.90.2:
+  * [Update] Dovico Detector Updated (#4290)
+  * Add slack continuous protobuf messages (#4330)
+  * Suppress AWS SDK checksum skip warnings for S3 (#4324)
+  * Removed stored logger from HuggingFace source (#4328)
+  * Add additional Vector configuration options (#4301)
+  * Updated and Fixed CircleCI Source (#4309)
+  * Added Anypoint API OAuth2 Detector (#4312)
+  * Salesforce Refresh Token Detector (#4295)
+  * Added KeySet Pagination for Gitlab Projects V2 Enumeration (#4319)
+  * Add support for docker daemon as a source (#4306)
+  * Add field for conditional permission binding (#4316)
+  * Added v2 for CircleCI Detector (#4300)
+  * add detection for updated asana personal access token (#4273)
+  * chore(deps): update sigstore/cosign-installer action to v3.9.1 (#4308)
+  * chore(deps): update alpine docker tag to v3.22 (#4307)
+  * fix(deps): update module go.uber.org/mock to v0.5.2 (#4305)
+  * fix(deps): update module go.mongodb.org/mongo-driver to v1.17.4 (#4304)
+  * fix(deps): update module github.com/xo/dburl to v0.23.8 (#4303)
+  * fix(deps): update module github.com/hashicorp/go-retryablehttp to v0.7.8 (#4302)
+  * fix(deps): update github.com/avast/apkparser digest to d53391f (#4297)
+  * fix(deps): update aws-sdk-go-v2 monorepo (#4299)
+  * Simplified Gitlab Enumeration (#4283)
+  * chore(deps): update dependency go to v1.24.5 (#4298)
+  * fix(deps): update module github.com/google/go-containerregistry to v0.20.6 (#4230)
+  * fix(deps): update module github.com/charmbracelet/bubbletea to v1.3.6 (#4227)
+  * [perf] - Optimize Chunk Size Handling for Improved I/O and Memory Efficiency (#3134)
+  * Updated Detectors Proto (#4294)
+  * chore: fix some minor issues in the comments (#4292)
+  * Fixed Gist URL Detection (#4284) (forwarded request 1296257 from ph03nix)</comment>
+    <requestid>1296375</requestid>
+  </revision>
+  <revision rev="94" vrev="1">
+    <srcmd5>1226e8a8faf5befee79925ba89ae38f4</srcmd5>
+    <version>3.90.3</version>
+    <time>1754483657</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.90.3:
+  * fix: fixed verification endpoint and verification logic for brand fetch (#3470)
+  * Restore link field in Slack Continuous Source protobuf message (#4360)
+  * Improved and fixed A&amp;B detectors pattern test cases (#4359)
+  * [detector] feat: added rootly detector (#3414)
+  * Improve LarkSuite Detector Accuracy and Error Handling (#4334)
+  * Do not quit TUI, if 'q' is pressed on specific pages (#4356)
+  * Missed Smartsheet Tokens (#4358)
+  * removed duplicate detector entries from engine defaults (#4357)
+  * fix(deps): update module github.com/docker/docker to v28.3.3+incompatible [security] (#4355)
+  * updated github v1 detector to ignore matches with known common prefixes (#4329)
+  * Fixed Aha detector (#4354)
+  * Scan GitLab Groups (#4320)
+  * [Detector]-Detector for tableau personal access token (#4261)
+  * fix test (#4350)
+  * Regenerate protobufs with the correct protoc (etc) version (#4349)
+  * feat: add webexbot support (#4322)
+  * fix(deps): update module github.com/brianvoe/gofakeit/v7 to v7.3.0 (#4343)
+  * updated defaults.go references (#4344)
+  * fix(deps): update module github.com/aws/smithy-go to v1.22.5 (#4339)
+  * fix(deps): update module github.com/golang-jwt/jwt/v5 to v5.2.3 (#4341)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.10.1 (#4340)
+  * fix(deps): update aws-sdk-go-v2 monorepo (#4338)
+  * fix(deps): update module cloud.google.com/go/secretmanager to v1.15.0 (#4310)
+  * chore(deps): update sigstore/cosign-installer action to v3.9.2 (#4337)
+  * (fix) Git Repo Cloning Error  (#4223)
+  * fix(deps): update module cloud.google.com/go/storage to v1.56.0 (#4311)
+  * arranged the detectors in alphabetical order (#4335)
+  * Support sub-unit resumption in filesystem scans (#4325)
+  * Refactored Gitlab Detectors (#4323) (forwarded request 1297642 from ph03nix)</comment>
+    <requestid>1297845</requestid>
+  </revision>
+  <revision rev="95" vrev="1">
+    <srcmd5>7f8c46fea5f8abf640db2c54d47b68df</srcmd5>
+    <version>3.90.4</version>
+    <time>1755287530</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.90.4:
+  * added User to proto (#4378)
+  * updated the fibery detector regexes (#4385)
+  * Fixed gitlab detector (#4371)
+  * Fix error-wrapping for callback in RecoverWithHandler (#4380)
+  * Fixed and improved Clickhelp detector (#4384)
+  * Improved and fixed couchbase detector (#4383)
+  * Add option to skip binary files during filesystem source scanning (#4376)
+  * Refactored caflou detector (#4372)
+  * fixed minor grammatical and punctuation issues (#4369)
+  * Add private key id to GCP metadata (#4361)
+  * fix(deps): update module github.com/charmbracelet/glamour to v0.10.0 (#4345)
+  * Oss 133 new detector vault approle auth for hashicorp (#4362)
+  * [SCAN-81] Report ChunkUnit Panics (#4367)
+  * Improve Bitfinex Detector - Implemented API-Based Secret Validation (#4368)
+  * Fixed syslog source panic on invalid or chunked input (#4366)
+  * Expanded test coverage for binary content (#4332)
+  * Disabled besnappy detector (#4363) (forwarded request 1299405 from ph03nix)</comment>
+    <requestid>1299445</requestid>
+  </revision>
+  <revision rev="96" vrev="1">
+    <srcmd5>817d6424437405f346bd116808b2e70d</srcmd5>
+    <version>3.90.5</version>
+    <time>1755531055</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.90.5:
+  * Update proto definitions for custom bitbucket oauth (#4390)
+  * Update PreCommit.md with audit mode details (#4280)
+  * Add additional unicode escape support (#4296)
+  * Utf16 bom support (#4326)
+  * fix(deps): update module github.com/sendgrid/sendgrid-go to v3.16.1+incompatible (#4232)
+  * fix(deps): update module github.com/bradleyfalzon/ghinstallation/v2 to v2.16.0 (#4342)
+  * Improved and fixed copper detector (#4394)
+  * Fixed and improved currentsapi detector (#4391) (forwarded request 1300043 from ph03nix)</comment>
+    <requestid>1300064</requestid>
+  </revision>
+  <revision rev="97" vrev="1">
+    <srcmd5>89efaa81752bb2c701636ae5a8452ddb</srcmd5>
+    <version>3.90.6</version>
+    <time>1757442596</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.90.6:
+  * Added feature flag to configure projects per page in gitlab enumeration (#4437)
+  * pkg: fix some typos in comment (#4440)
+  * Changes to fix Enterprise UI filtering of Github Hosted Scanner Repositories to Include (#4430)
+  * Fix legacy json flag for Github and Gitlab private repos (#4386)
+  * fix(deps): update module github.com/jedib0t/go-pretty/v6 to v6.6.8 (#4396)
+  * fix(deps): update module github.com/brianvoe/gofakeit/v7 to v7.5.1 (#4425)
+  * Scan Github Private Repositories With Token (#4426)
+  * [Feature] Added Detector for the Photoroom API (#4414)
+  * Fix error propagation and a typo in verification logic (#4427)
+  * Ignore known common prefix matches for Github V1 detector (#4379)
+  * Added support for additional validation rules in custom detector (#4413)
+  * [GitHub] Add a GraphQL client to the connector  (#3837)
+  * fix(deps): update module github.com/gabriel-vasile/mimetype to v1.4.10 (#4424)
+  * fix(deps): update aws-sdk-go-v2 monorepo (#4422)
+  * Recover logger if wrapped by a non-logging context implementation (#4406)
+  * Fix git tests if run with global commit.gpgsign=true (#4415)
+  * Added a dedicated optional flag to ignore gists during scan (#4423)
+  * added flyio detector (#2381)
+  * fix(deps): update module cloud.google.com/go/storage to v1.56.1 (#4412)
+  * fix(deps): update module google.golang.org/protobuf to v1.36.8 (#4397)
+  * Enable cloning repository to a specified location with retention option (#4408)
+  * Add support for AWS account allow and deny lists (#4407)
+  * [Feature] Updated Dotmailer Detector To Dotdigital (#4331)
+  * Added explicit secrets manager write flag to Bitbucket source (#4403)
+  * [Detector] rippling detector for phrase api tokens (#4348)
+  * Added support for indeterminate verification for letter Q detectors (#4398) (forwarded request 1303158 from ph03nix)</comment>
+    <requestid>1303194</requestid>
+  </revision>
+  <revision rev="98" vrev="1">
+    <srcmd5>60fb91a4f5ff884e2657ef1ee2cdafd2</srcmd5>
+    <version>3.90.8</version>
+    <time>1758636443</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.90.8:
+  * Pre-filter GitHub v1 findings to prevent large numbers of validation requests (#4468)
+  * Add metrics to SaneHTTPClient (#4471)
+  * Revert &quot;Improved and fixed copper detector (#4394)&quot; (#4470)
+  * updated the flightlabs api detector (#4393)
+  * fix(deps): update module github.com/brianvoe/gofakeit/v7 to v7.6.0 (#4457)
+  * fix(deps): update module google.golang.org/protobuf to v1.36.9 (#4456)
+  * fix(deps): update module github.com/couchbase/gocb/v2 to v2.11.0 (#4455)
+  * fix(deps): update aws-sdk-go-v2 monorepo (#4433)
+  * Fix nondeterminism in custom detectors (#4446) (forwarded request 1306461 from ph03nix)</comment>
+    <requestid>1306578</requestid>
+  </revision>
+  <revision rev="99" vrev="1">
+    <srcmd5>fd23ac3e20805f327fe671dfb5dec8e7</srcmd5>
+    <version>3.90.11</version>
+    <time>1760632028</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.90.11:
+  * bump rardecode (#4503)
+  * Local Git Config Sanitization (#4502)
+  * Bump github.com/nwaples/rardecode/v2 (#4501)
+  * added prefix to the github old detector regex pattern (#4494)
+  * Fix wrong line number in private key detector (#4485) (#4486)
+  * refactor: use b.Loop() to simplify the code and improve performance (#4497)
+  * add support for account api token (#4495)
+  * Detect Organization ID to pass into AnalysisInfo for Atlassian Detector (#4480)
+  * set auth-in-url flag to true when using ssh clone (#4488)
+  * Proto update to support scanning confluence comments (#4484)
+  * Clarify what 'unknown' means (#4477)
+  * enhanced the api response handling in the secret verification (#4482)
+  * Return non-zero exit code if an error occurs during a scan (#4476) (forwarded request 1311608 from ph03nix)</comment>
+    <requestid>1311730</requestid>
+  </revision>
+  <revision rev="100" vrev="1">
+    <srcmd5>827c9d3a492b40da33282a61774e9f70</srcmd5>
+    <version>3.90.12</version>
+    <time>1761768334</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.90.12:
+  * Remove depaware (#4515)
+  * Remove include repos (#4469)
+  * explicit repositories now bypass wantRepo() filtering entirely. added ctx to newConnector (#4507)
+  * add ability to run github-experimental against private repos (#4508)
+  * Refactored circleci source test cases (#4506)
+  * Fix &quot;skipping binary file&quot; logging to show actual file name (#4509)
+  * Comment out broken CircleCI integration test (#4505)
+  * Updated Docker source with new test cases and README (#4481) (forwarded request 1314001 from ph03nix)</comment>
+    <requestid>1314076</requestid>
+  </revision>
+  <revision rev="101" vrev="1">
+    <srcmd5>e0626bdd19c67bb5bb23801522f2e2f4</srcmd5>
+    <version>3.90.13</version>
+    <time>1762449189</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.90.13:
+  * Add source type label to chunk size metric (#4543)
+  * Updated GDrive proto to support On-Prem Scanning (#4539)
+  * chore: fix feature support to append user agent suffix (#4520)
+  * Implemented Graphql requests for Github PR's, Issues and comments scanning (#4431)
+  * use pr-approval-check@main (#4531)
+  * pr-approval-check: use separate workflow to check approvals (#4530)
+  * Switch to an outside action for pr approval (#4523)
+  * pr approval workflow: use pull_request_target (#4522)
+  * Require product eng approval for PRs (#4478) (forwarded request 1315740 from ph03nix)</comment>
+    <requestid>1315745</requestid>
+  </revision>
+  <revision rev="102" vrev="1">
+    <srcmd5>0dffd91e5679befe4eca3aa84d78f83f</srcmd5>
+    <version>3.91.0</version>
+    <time>1763133324</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.91.0:
+  * shadow context (#4549)
+  * Added tests for new .msg and .doc file types to skipArchiverMimeTypes (#4546)
+  * Fix Github Wiki Page Links (#4538)
+  * Added .msg and .doc to skipArchiverMimeTypes, in line with THOG fix (#4544)
+  * Scan all images under a namespace for Docker remote registries (#4514)
+  * Remove gh-actions approval workflows in favor of new repo setting (#4525) (forwarded request 1317559 from ph03nix)</comment>
+    <requestid>1317665</requestid>
+  </revision>
+  <revision rev="103" vrev="1">
+    <srcmd5>79829fab4e0a55905868fc8ad497bb28</srcmd5>
+    <version>3.91.1</version>
+    <time>1764082421</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.91.1:
+  * Add generic JWT detection and verification (#4441)
+  * Add AnalysisInfo to verified results in detectors for new analyzers (#4556)
+  * Fix JDBC Detector Bugs (#4548)
+  * redact secret for twilio api key (#4550) (forwarded request 1319652 from ph03nix)</comment>
+    <requestid>1319811</requestid>
+  </revision>
+  <revision rev="104" vrev="1">
+    <srcmd5>935f848009643e047359d543b6ece72d</srcmd5>
+    <version>3.91.2</version>
+    <time>1765281145</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.91.2:
+  * Make Integrations (shared) codeowners of proto/ (#4576)
+  * add response id and response name to postman metadata (#4555)
+  * added installation_type field in jira source proto for specifying instalation type (#4564)
+  * Add some engine tests around the Verify flag (#4566)
+  * Fix custom regex link in readme.md (#4568)
+  * Make Integrations team codeown source integrations (#4561) (forwarded request 1321578 from ph03nix)</comment>
+    <requestid>1321626</requestid>
+  </revision>
+  <revision rev="105" vrev="1">
+    <srcmd5>999740d77991bf5918f159a6e3b015e8</srcmd5>
+    <version>3.92.1</version>
+    <time>1765474588</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.92.1:
+  * Improve Copper Detector verification with stricter status code and email matching (#4594)
+  * Apply configured include/ignore lists to GitLab unit scans (#4592)
+  * Add more clone logging (#4593)
+  * skip flaky test (#4595)
+  * Create way to add key-value pairs to new sinks (#4582)
+  * [INS-204] Abort Postman scan if monthly API request limit crosses 80% (#4586)
+  * [INS-104] Support units in S3 source (#4560)
+  * Add Metrics to RetryableHTTPClient (#4545)
+  * Add Gitlab V3 Detector (#4563)
+  * Updated the failing Docker source Quay registry test (#4580)
+  * Added Additional Metrics and Job ID in the Docker Source (#4547)
+  * Added API Call Metrics to Docker Source (#4552) (forwarded request 1321971 from ph03nix)</comment>
+    <requestid>1321973</requestid>
+  </revision>
+  <revision rev="106" vrev="1">
+    <srcmd5>844ae37f624097397b98f5d4dbcf9d2d</srcmd5>
+    <version>3.92.3</version>
+    <time>1765572070</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.92.3:
+  * Update Azure Repos link format (#4598)
+  * fix typo (#4599)
+  * added service account in google drive credentials for dwd support (#4596)
+
+- Update to version 3.92.2:
+  * Add optional git clone timeout (#4597)
+  * [INS-37] Fixed the issue of ftp connection ignoring the detector's co… (#4590) (forwarded request 1322243 from ph03nix)</comment>
+    <requestid>1322260</requestid>
+  </revision>
+  <revision rev="107" vrev="1">
+    <srcmd5>ec9fd73d4d798a40fabe6f398b9a3cbd</srcmd5>
+    <version>3.92.4</version>
+    <time>1766831337</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 3.92.4:
+  * enable line numbers for ghr (#4611)
+  * [INS-207] Add Role-Aware Resumption Support for Legacy S3 Scan (#4600)
+  * Update module golang.org/x/crypto to v0.45.0 [SECURITY] (#4562)
+  * [INS-226] use pinned image for quay registry test (#4602)
+  * Pagination and Rate-Limit Handling In Docker Registry Namespace API Calls (#4557)
+  * [INS-170] Unify JDBC URL parsing across detectors and analyzers (#4574) (forwarded request 1324431 from ph03nix)</comment>
+    <requestid>1324459</requestid>
+  </revision>
+  <revision rev="108" vrev="1">
+    <srcmd5>10dcd631844607391a5941cb403d6e33</srcmd5>
+    <version>3.92.5</version>
+    <time>1768844357</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.92.5:
+  * [INS-243] Fix jdbc detector detecting incomplete connection string and fixed invalid… (#4636)
+  * added monthly requests limit to postman api request metrics collection (#4667)
+  * fix: report accurate line numbers for chunked file scanning (#1876) (#4615)
+  * fix(git): use `--iso-strict` git arg to prevent locale issue (#4653)
+  * Gitlab Source: Backoff from Scan2 which is experimental to legacy pagination API call (#4608)
+  * Rework JWT detector to better block local IPs; add HTTP instrumentation (#4607)
+  * Fix typo in help description for Postman API metric (#4656)
+  * detectors/twilio: add exponential backoff retry logic (#4652)
+  * [INS-170] Unify JDBC URL Parsing Across Detector and Analyzer (Continued) (#4606)
+  * [INS-232] Fix S3 Source &quot;panic: runtime error: index out of range&quot; bug (#4610)
+  * [INS-120] Increase test coverage for nested items(scanItem) function (#4648)
+  * Fix syslog test failing due to hardcoded timestamp (#4646)
+  * [INS-242] Add more validations to Custom Detector config (#4642)
+  * [INS-206] Store Gitlab Project ID in secret location metadata (#4601) (forwarded request 1328060 from ph03nix)</comment>
+    <requestid>1328099</requestid>
+  </revision>
+  <revision rev="109" vrev="1">
+    <srcmd5>81e21b38725cea0a1e2f2f64b9cc2da9</srcmd5>
+    <version>3.93.0</version>
+    <time>1770235824</time>
+    <user>anag_factory</user>
+    <comment>update to 3.93.0 (forwarded request 1330981 from ojkastl_buildservice)</comment>
+    <requestid>1330991</requestid>
+  </revision>
+  <revision rev="110" vrev="1">
+    <srcmd5>41830f185ddcff394aeb7cf65fa8ec8b</srcmd5>
+    <version>3.93.3</version>
+    <time>1771430876</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.93.3:
+  * OpenAI Admin Key Detector (#4689)
+
+- Update to version 3.93.2:
+  * [INS-285] Fix custom detectors line number reporting to match
+    the full regex instead of capture group (#4697)
+  * Fix pre-receive hook hangs and missing logs by flushing logs on
+    signal and using CommandContext for git commands (#4714)
+
+- Update to version 3.93.1:
+  * Allow logging of caller info (#4731)
+  * Enhance security reporting guidelines in SECURITY.md (#4725)</comment>
+    <requestid>1333648</requestid>
+  </revision>
+  <revision rev="111" vrev="1">
+    <srcmd5>5825391217b842c7246b21ac0117399b</srcmd5>
+    <version>3.93.4</version>
+    <time>1771704150</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.93.4 (forwarded request 1334106 from ojkastl_buildservice)</comment>
+    <requestid>1334234</requestid>
+  </revision>
+  <revision rev="112" vrev="2">
+    <srcmd5>6d1a13fd97e6a11951e7cc7ac1e2adcc</srcmd5>
+    <version>3.93.4</version>
+    <time>1772050420</time>
+    <user>anag_factory</user>
+    <comment>- Packaging improvements:
+  * Update to BuildRequires: golang(API) &gt;= 1.24 matching go.mod (forwarded request 1335148 from jfkw)</comment>
+    <requestid>1335149</requestid>
+  </revision>
+  <revision rev="113" vrev="1">
+    <srcmd5>42a7bafa9c5c5571426e797719c94752</srcmd5>
+    <version>3.93.5</version>
+    <time>1772208792</time>
+    <user>anag_factory</user>
+    <comment>update to 3.93.5 (forwarded request 1335365 from ojkastl_buildservice)</comment>
+    <requestid>1335449</requestid>
+  </revision>
+  <revision rev="114" vrev="1">
+    <srcmd5>27fa6a9b8c7038775c42e6f5e5dbb3da</srcmd5>
+    <version>3.93.6</version>
+    <time>1772654880</time>
+    <user>anag_factory</user>
+    <comment>update to 3.93.6 (forwarded request 1335683 from ojkastl_buildservice)</comment>
+    <requestid>1336207</requestid>
+  </revision>
+  <revision rev="115" vrev="1">
+    <srcmd5>a4dfddb99217730d20d08e8a6a07def1</srcmd5>
+    <version>3.93.7</version>
+    <time>1772731244</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.93.7:
+  * fix JDBC detector regex truncating trailing non-alphanumeric password characters (#4755)
+  * Added detector for JFrog Artifactory Reference Tokens (#4684)
+  * Thread original chunk data through engine pipeline (#4780)
+  * [INS-331] Fix the issue causing the tests file system soruce tests to fail on windows (#4743) (forwarded request 1336669 from ph03nix)</comment>
+    <requestid>1336773</requestid>
+  </revision>
+  <revision rev="116" vrev="1">
+    <srcmd5>ed02c8cce0086cdcd64ca39f1e55cca6</srcmd5>
+    <version>3.93.8</version>
+    <time>1773258685</time>
+    <user>anag_factory</user>
+    <comment>update to 3.93.8 (forwarded request 1337886 from ojkastl_buildservice)</comment>
+    <requestid>1338015</requestid>
+  </revision>
+  <revision rev="117" vrev="1">
+    <srcmd5>5548c4ad28547a1553baf6207f0d7151</srcmd5>
+    <version>3.94.0</version>
+    <time>1774185181</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.94.0 (forwarded request 1341659 from ojkastl_buildservice)</comment>
+    <requestid>1341745</requestid>
+  </revision>
+  <revision rev="118" vrev="1">
+    <srcmd5>81105ff11c98984400f921cd20171163</srcmd5>
+    <version>3.94.1</version>
+    <time>1774555925</time>
+    <user>anag_factory</user>
+    <comment>update to 3.94.1 (forwarded request 1342669 from ojkastl_buildservice)</comment>
+    <requestid>1342924</requestid>
+  </revision>
+  <revision rev="119" vrev="1">
+    <srcmd5>b29ee4e827aab6a1805e9d69c24ffa55</srcmd5>
+    <version>3.94.2</version>
+    <time>1775144661</time>
+    <user>anag_factory</user>
+    <comment>update to 3.94.2 (forwarded request 1344255 from ojkastl_buildservice)</comment>
+    <requestid>1344350</requestid>
+  </revision>
+  <revision rev="120" vrev="1">
+    <srcmd5>00c49167237d1ff40643f014755451bb</srcmd5>
+    <version>3.94.3</version>
+    <time>1775836350</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.94.3 (forwarded request 1345454 from ojkastl_buildservice)</comment>
+    <requestid>1345659</requestid>
+  </revision>
+  <revision rev="121" vrev="1">
+    <srcmd5>ad6cbf8d9100aada59c031f461177ae0</srcmd5>
+    <version>3.95.2</version>
+    <time>1776956757</time>
+    <user>anag_factory</user>
+    <comment>update to 3.95.2 (forwarded request 1348677 from ojkastl_buildservice)</comment>
+    <requestid>1348784</requestid>
+  </revision>
+  <revision rev="122" vrev="1">
+    <srcmd5>02be0951e96fb9a3f89a72adf8985a72</srcmd5>
+    <version>3.95.3</version>
+    <time>1778607037</time>
+    <user>anag_factory</user>
+    <comment>update to 3.95.3 (forwarded request 1352583 from ojkastl_buildservice)</comment>
+    <requestid>1352774</requestid>
+  </revision>
+  <revision rev="123" vrev="1">
+    <srcmd5>fd0df28ca43ecf546a5276b2e29396f1</srcmd5>
+    <version>3.95.4</version>
+    <time>1780409352</time>
+    <user>anag_factory</user>
+    <comment>update to 3.95.4 (forwarded request 1356619 from ojkastl_buildservice)</comment>
+    <requestid>1356669</requestid>
+  </revision>
+  <revision rev="124" vrev="1">
+    <srcmd5>9f1a168aa0174121a0c6500b7651b48b</srcmd5>
+    <version>3.95.6</version>
+    <time>1782145446</time>
+    <user>anag_factory</user>
+    <comment>update to 3.95.6 (forwarded request 1360903 from ojkastl_buildservice)</comment>
+    <requestid>1361158</requestid>
+  </revision>
+  <revision rev="125" vrev="1">
+    <srcmd5>5978041204b6d49baf8d1d7f3745769f</srcmd5>
+    <version>3.95.7</version>
+    <time>1783015785</time>
+    <user>anag_factory</user>
+    <comment>update to 3.95.7 (forwarded request 1362786 from ojkastl_buildservice)</comment>
+    <requestid>1363025</requestid>
+  </revision>
+  <revision rev="126" vrev="1">
+    <srcmd5>a11fa0c40ccff3e63681e11191feaee6</srcmd5>
+    <version>3.95.8</version>
+    <time>1783087776</time>
+    <user>anag_factory</user>
+    <comment>update to 3.95.8 (forwarded request 1363590 from ojkastl_buildservice)</comment>
+    <requestid>1363602</requestid>
+  </revision>
+  <revision rev="127" vrev="1">
+    <srcmd5>090fa5f08a97680912bdc7cdc0eb24c6</srcmd5>
+    <version>3.95.9</version>
+    <time>1783698223</time>
+    <user>anag_factory</user>
+    <comment>update to 3.95.9 (forwarded request 1364815 from ojkastl_buildservice)</comment>
+    <requestid>1364852</requestid>
+  </revision>
+  <revision rev="128" vrev="2">
+    <srcmd5>ac3d8be56d9aaf427502b25d16216bc7</srcmd5>
+    <version>3.95.9</version>
+    <time>1784029734</time>
+    <user>dimstar_suse</user>
+    <comment>- Add LGPL-3.0-or-later (APK parsing lib) and MPL-2.0 (golang-lru) (forwarded request 1365342 from lkocman)</comment>
+    <requestid>1365387</requestid>
+  </revision>
+  <revision rev="129" vrev="1">
+    <srcmd5>e7a9618997aadd66052ce8a28faa6679</srcmd5>
+    <version>3.96.0</version>
+    <time>1785254078</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.96.0 (forwarded request 1367861 from ojkastl_buildservice)</comment>
+    <requestid>1367865</requestid>
+  </revision>
+  <revision rev="130" vrev="1">
+    <srcmd5>85d696bd3b4c92acdfe00e8dce576bc4</srcmd5>
+    <version>3.97.1</version>
+    <time>1788018157</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.97.1 (forwarded request 1374229 from ojkastl_buildservice)</comment>
+    <requestid>1374517</requestid>
+  </revision>
+  <revision rev="131" vrev="1">
+    <srcmd5>413f324636e95348a9758541f72297c1</srcmd5>
+    <version>3.97.5</version>
+    <time>1789657794</time>
+    <user>anag_factory</user>
+    <comment>update to 3.97.5 (forwarded request 1378508 from ojkastl_buildservice)</comment>
+    <requestid>1378606</requestid>
+  </revision>
+  <revision rev="132" vrev="1">
+    <srcmd5>d79ef127686c757c1fe79603ee011ed5</srcmd5>
+    <version>3.97.6</version>
+    <time>1790180290</time>
+    <user>anag_factory</user>
+    <comment>update to 3.97.6 (forwarded request 1379810 from ojkastl_buildservice)</comment>
+    <requestid>1379971</requestid>
+  </revision>
+  <revision rev="133" vrev="1">
+    <srcmd5>c961be2b97addc3686f86eb61cdbb95f</srcmd5>
+    <version>3.97.8</version>
+    <time>1790283873</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.97.8 (forwarded request 1380062 from ojkastl_buildservice)</comment>
+    <requestid>1380222</requestid>
+  </revision>
+  <revision rev="134" vrev="1">
+    <srcmd5>068ab0ba79192da97f290657b4024c49</srcmd5>
+    <version>3.97.9</version>
+    <time>1790585029</time>
+    <user>anag_factory</user>
+    <comment>update to 3.97.9 (forwarded request 1380296 from ojkastl_buildservice)</comment>
+    <requestid>1380703</requestid>
+  </revision>
+  <revision rev="135" vrev="1">
+    <srcmd5>6ae32363a419c4d266f2f07efcca9df7</srcmd5>
+    <version>3.98.0</version>
+    <time>1791307247</time>
+    <user>anag_factory</user>
+    <comment>update to 3.98.0 (forwarded request 1382655 from ojkastl_buildservice)</comment>
+    <requestid>1382782</requestid>
+  </revision>
+  <revision rev="136" vrev="1">
+    <srcmd5>cba279f90705ddf411d4fe74626b514b</srcmd5>
+    <version>3.99.0</version>
+    <time>1791394534</time>
+    <user>anag_factory</user>
+    <comment>update to 3.99.0 (forwarded request 1382899 from ojkastl_buildservice)</comment>
+    <requestid>1383058</requestid>
+  </revision>
+  <revision rev="137" vrev="1">
+    <srcmd5>9324ec3bf221038e4bce88391a7a5afd</srcmd5>
+    <version>3.99.2</version>
+    <time>1791637166</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 3.99.2 (forwarded request 1383645 from ojkastl_buildservice)</comment>
+    <requestid>1383886</requestid>
+  </revision>
+  <revision rev="138" vrev="1">
+    <srcmd5>bc599bd918602127abac5c00cd0255ca</srcmd5>
+    <version>3.99.3</version>
+    <time>1792609005</time>
+    <user>anag_factory</user>
+    <comment>update to 3.99.3 (forwarded request 1386418 from ojkastl_buildservice)</comment>
+    <requestid>1386624</requestid>
+  </revision>
+  <revision rev="139" vrev="1">
+    <srcmd5>49b004e97472a84a3619135ba2a3332c</srcmd5>
+    <version>3.99.4</version>
+    <time>1792872265</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.99.4 (forwarded request 1392038 from ojkastl_buildservice)</comment>
+    <requestid>1392147</requestid>
+  </revision>
+  <revision rev="140" vrev="1">
+    <srcmd5>91e59a893509bb3a88c4225766e96502</srcmd5>
+    <version>3.99.7</version>
+    <time>1793286674</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.99.7 (forwarded request 1393503 from ojkastl_buildservice)</comment>
+    <requestid>1393617</requestid>
+  </revision>
+  <revision rev="141" vrev="1">
+    <srcmd5>cc0868c818d9dee0afca9c82b0477adc</srcmd5>
+    <version>3.99.8</version>
+    <time>1793818061</time>
+    <user>anag_factory</user>
+    <comment>update to 3.99.8 (forwarded request 1394875 from ojkastl_buildservice)</comment>
+    <requestid>1394934</requestid>
+  </revision>
+  <revision rev="142" vrev="1">
+    <srcmd5>3378189d5208e8f6f3fd934a8787404a</srcmd5>
+    <version>3.99.9</version>
+    <time>1794820264</time>
+    <user>anag_factory</user>
+    <comment>update to 3.99.9 (forwarded request 1397674 from ojkastl_buildservice)</comment>
+    <requestid>1397753</requestid>
+  </revision>
+  <revision rev="143" vrev="1">
+    <srcmd5>810615b351e7ed2510652649eb9762f3</srcmd5>
+    <version>3.100.0</version>
+    <time>1795293961</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.100.0 (forwarded request 1398874 from ojkastl_buildservice)</comment>
+    <requestid>1398985</requestid>
+  </revision>
+  <revision rev="144" vrev="1">
+    <srcmd5>973b55270711c879abc57e2fcafdc915</srcmd5>
+    <version>3.100.1</version>
+    <time>1795527660</time>
+    <user>anag_factory</user>
+    <comment>update to 3.100.1 (forwarded request 1400196 from ojkastl_buildservice)</comment>
+    <requestid>1400259</requestid>
+  </revision>
+  <revision rev="145" vrev="1">
+    <srcmd5>ec57a13baf7893cc902bd7526bcc49ec</srcmd5>
+    <version>3.100.2</version>
+    <time>1797715653</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.100.2 (forwarded request 1407238 from ojkastl_buildservice)</comment>
+    <requestid>1407368</requestid>
+  </revision>
+  <revision rev="146" vrev="1">
+    <srcmd5>6c4e3352022f70e4445f305008ba183b</srcmd5>
+    <version>3.101.0</version>
+    <time>1798150544</time>
+    <user>dimstar_suse</user>
+    <comment>update to 3.101.0 (forwarded request 1408149 from ojkastl_buildservice)</comment>
+    <requestid>1408292</requestid>
+  </revision>
+</revisionlist>
