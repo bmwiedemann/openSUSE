@@ -1,7 +1,7 @@
 #
 # spec file for package greetd
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -149,6 +149,6 @@ install -d %{buildroot}/run/greetd
 %files branding-upstream
 %license LICENSE
 %dir %{_sysconfdir}/%{name}
-%attr(644,greeter,greeter) %config(noreplace) %{_sysconfdir}/%{name}/config.toml
+%config(noreplace) %{_sysconfdir}/%{name}/config.toml
 
 %changelog
