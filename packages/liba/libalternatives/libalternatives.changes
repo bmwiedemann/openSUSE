@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec 14 14:56:07 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Split unit tests into 'test' multibuild flavor to eliminate cunit from the bootstrap cycle
+
+-------------------------------------------------------------------
 Thu Aug 13 16:12:39 UTC 2026 - Adam Majer <adam.majer@suse.de>
 
 - Update to version v2.0+0.4f22c01:

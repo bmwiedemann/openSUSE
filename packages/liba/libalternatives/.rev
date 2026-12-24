@@ -112,4 +112,12 @@
   symlinks (bsc#1262785)</comment>
     <requestid>1371067</requestid>
   </revision>
+  <revision rev="9" vrev="2">
+    <srcmd5>6e9dc83985210f7489a86f0fec319f46</srcmd5>
+    <version>2.0+0.4f22c01</version>
+    <time>1798152651</time>
+    <user>dimstar_suse</user>
+    <comment>Split unit tests into 'test' multibuild flavor to eliminate cunit from the bootstrap cycle (forwarded request 1405965 from dimstar)</comment>
+    <requestid>1408215</requestid>
+  </revision>
 </revisionlist>

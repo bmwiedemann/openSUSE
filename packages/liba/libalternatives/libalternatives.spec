@@ -16,9 +16,21 @@
 #
 
 
+%global flavor @BUILD_FLAVOR@%{nil}
+%if "%{flavor}" == "test"
+%define psuffix -test
+%bcond_without test
+%else
+%define psuffix %{nil}
+%bcond_with test
+%endif
+
 %define sover 1
 
-Name:           libalternatives
+Name:           libalternatives%{psuffix}
+%if %{with test}
+BuildArch:      noarch
+%endif
 Version:        2.0+0.4f22c01
 Release:        0
 Summary:        Helper for executing preferred application based on user preferences
@@ -26,9 +38,11 @@ License:        Apache-2.0
 URL:            https://github.com/openSUSE/libalternatives
 Source0:        libalternatives-v%{version}.tar.zst
 BuildRequires:  cmake > 3.8
-BuildRequires:  cunit-devel
 BuildRequires:  gcc
 BuildRequires:  zstd
+%if %{with test}
+BuildRequires:  cunit-devel
+%endif
 
 %description
 libalternatives is a helper that executes an application based on
@@ -36,6 +50,7 @@ preferences of a user, system admin or package maintainer, in this
 order of preference. This is accomplished with only the help of
 config files and without the need to maintain system symlinks states.
 
+%if !%{with test}
 %package -n alts
 Summary:        Helper for executing preferred application based on user preferences
 License:        Apache-2.0
@@ -75,15 +90,21 @@ BuildArch:      noarch
 %description unit-test-helper
 This is a testing-only installation that may be used to verify that successful
 integration with manual pages.
+%endif
 
 %prep
 %autosetup -n libalternatives-v%version
 
 %build
-%cmake
+%cmake \
+%if !%{with test}
+  -DBUILD_TESTING=OFF \
+%endif
+  %{nil}
 %cmake_build
 
 %install
+%if !%{with test}
 %cmake_install
 
 mkdir -p -m 0755 %buildroot/%_datadir/libalternatives
@@ -105,9 +126,14 @@ exit 1
 EOF
 chmod 755 %buildroot/%_bindir/libalternatives-unit-test-helper.sh
 
-%check
-%ctest
+%endif
 
+%check
+%if %{with test}
+%ctest
+%endif
+
+%if !%{with test}
 %post -n libalternatives%sover -p /sbin/ldconfig
 %postun -n libalternatives%sover -p /sbin/ldconfig
 
@@ -133,5 +159,10 @@ chmod 755 %buildroot/%_bindir/libalternatives-unit-test-helper.sh
 %dir %_datadir/libalternatives/libalternatives-unit-test-helper
 %_datadir/libalternatives/libalternatives-unit-test-helper/10.conf
 %_bindir/libalternatives-unit-test-helper.sh
+%else
+
+%files
+%license COPYING
+%endif
 
 %changelog
