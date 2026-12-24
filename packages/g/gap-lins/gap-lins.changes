@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 24 17:51:13 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 0.9.1
+  * Fix error in `LowIndexNormalSubs` and the search functions for
+   groups with normal subgroups of p-rank above 1000.
+
+-------------------------------------------------------------------
 Sun Feb  9 21:06:56 UTC 2025 - Jan Engelhardt <jengelh@inai.de>
 
 - Initial package (version 0.9) for build.opensuse.org
