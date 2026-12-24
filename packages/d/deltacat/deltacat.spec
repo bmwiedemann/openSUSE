@@ -18,7 +18,7 @@
 
 %define pythons python3
 Name:           deltacat
-Version:        0.2.0
+Version:        0.3.0
 Release:        0
 Summary:        Delta Chat client in the style of nheko
 License:        GPL-3.0-or-later

@@ -7,4 +7,13 @@
     <comment>New Package</comment>
     <requestid>1408026</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>72e9fafb415416da259b3d2cc0b945d1</srcmd5>
+    <version>0.3.0</version>
+    <time>1798150542</time>
+    <user>dimstar_suse</user>
+    <comment>- Version 0.3.0
+  * Fix color of read indicators</comment>
+    <requestid>1408287</requestid>
+  </revision>
 </revisionlist>
