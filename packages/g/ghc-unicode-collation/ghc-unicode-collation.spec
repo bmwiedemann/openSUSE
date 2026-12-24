@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           ghc-%pkg_name
-Version:        0.1.3.7
+Version:        0.1.5
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Haskell implementation of the Unicode Collation Algorithm
@@ -52,11 +52,13 @@ BuildRequires:  ghc-th-lift-instances-prof
 BuildRequires:  ghc-tasty-devel
 BuildRequires:  ghc-tasty-hunit-devel
 BuildRequires:  ghc-tasty-quickcheck-devel
+BuildRequires:  ghc-unicode-data-devel
 BuildRequires:  ghc-unicode-transforms-devel
 %if %{with ghc_prof}
 BuildRequires:  ghc-tasty-hunit-prof
 BuildRequires:  ghc-tasty-prof
 BuildRequires:  ghc-tasty-quickcheck-prof
+BuildRequires:  ghc-unicode-data-prof
 BuildRequires:  ghc-unicode-transforms-prof
 %endif
 %endif

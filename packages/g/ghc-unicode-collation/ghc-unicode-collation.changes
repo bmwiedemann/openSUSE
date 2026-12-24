@@ -1,4 +1,84 @@
 -------------------------------------------------------------------
+Tue Dec 22 08:03:09 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update unicode-collation to version 0.1.5.
+  ## 0.1.5
+
+    * Embed collation tables in a compact binary encoding.
+      Previously the tables were serialized with Data.Binary and
+      embedded as ordinary string literals. GHC stores these in
+      modified UTF-8, in which NUL and bytes >= 0x80 take two
+      bytes, and they had to be unpacked into a String and repacked
+      into a ByteString at runtime. The new module
+      Text.Collate.Serialize provides a compact encoding
+      (delta-encoded trie keys, varints, and only non-default
+      weights), and the TH splices now embed it as a primitive
+      string literal, wrapped in a ByteString without copying.
+      This reduces the embedded tables from about 3.6 MB to 0.5 MB.
+      Decoded collations are identical to the old ones, and first use
+      allocates about half as much.
+
+-------------------------------------------------------------------
+Sun Dec 20 03:32:55 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update unicode-collation to version 0.1.4.
+  ## 0.1.4
+
+    * Update to Unicode 16.0.0 (#21).  `data/allkeys.txt`,
+      `data/UnicodeData.txt`, and the UCA conformance tests are now
+      version 16.0.0, and the hard-coded implicit weight ranges are
+      updated accordingly (CJK Extensions H and I are added, several
+      CJK ranges are extended, and the Tangut Supplement range is
+      shortened).  Note that sort keys change for most strings.
+
+    * Remap tailorings to DUCET 16.0.0 weights.  The tailorings are
+      derived from the Perl module Unicode::Collate, which is based on
+      DUCET 13.0.0.  The new script `scripts/remap-tailoring.py`
+      translates their weights into DUCET 16.0.0 weight space, and the
+      Makefile's `tailorings` target now uses it.  A few orderings
+      change because DUCET 16.0.0 itself changed the weights of some
+      characters (e.g. R ROTUNDA is now a secondary variant of r).
+
+    * Fix parsing of collation elements with four weights.  Elements
+      with an explicit fourth weight were treated as completely
+      ignorable.  This affected the ja and ko tailorings, and made
+      most of the ja tailoring ineffective (e.g. ア and イ compared
+      equal).
+
+    * Use explicit level 4 weights with non-ignorable and blanked
+      variable weighting, as Unicode::Collate does.  The ja tailoring
+      uses these to put hiragana before katakana when they are
+      otherwise equal, so with the default settings
+      `collate "ja" "あ" "ア"` is now `LT` rather than `EQ`.  Use
+      `ja-u-ka-shifted` to get the old behavior.  Sort keys for
+      collations without explicit level 4 weights (all but ja and ko)
+      are unaffected.
+
+    * ja: order kanji by JIS X 0208, as Unicode::Collate does.
+      JIS X 0208 kanji now sort first, in JIS order, followed by
+      other kanji in code point order.  The data for this was
+      already included but was not being used.
+
+    * Cache tailored collations.  `collatorFor` used to merge the
+      tailoring into the DUCET table on every call (several ms for
+      ja or zh); the merged tables are now computed once per process.
+
+    * Speed up normalization.  Code points with no canonical
+      decomposition and a zero combining class (almost all of them)
+      are now detected with a fast bitmap check, rather than map
+      lookups.  This speeds up collation of non-Latin text: e.g.,
+      `collate` is about 20% faster on CJK text.
+
+    * Test suite: only compare `toNFD` with unicode-transforms on code
+      points assigned in our Unicode data, and require
+      unicode-transforms >= 0.4 and unicode-data >= 0.7 (Unicode 16.0.0)
+      (#21).
+
+    * Guard `foldl'` import under CPP.
+
+    * Remove stack.yaml and the `tested-with` stanza.
+
+-------------------------------------------------------------------
 Mon Nov 30 18:16:03 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update list of configured Cabal flags.
