@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Thu Dec 24 06:23:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.4.3:
+  * Replace Boost with the C++ standard library (SoapyUHD#74);
+    drop the libboost_headers-devel BuildRequires
+  * Fix recv() timeout handling and RX time interpolation, stop
+    recv_async_msg() spinning without stream status, and find a TX
+    streamer on any channel for it (SoapyUHD#86, #94, #95, #96)
+  * Keep the Soapy device alive while streamers exist, release it
+    if construction fails, and forward zero-length end-of-burst
+    sends instead of reporting them as timeouts (SoapyUHD#83, #84,
+    #85, #87)
+  * Validate stream setup and tuning args, do not require a "type"
+    argument, accept "BANK:ATTR" names in readGPIO(), and report
+    the full sample-rate range under B2xx auto tick rate
+    (SoapyUHD#80, #88, #89, #90, #91)
+  * Stop log messages bouncing between SoapySDR and UHD, use
+    size_t shifts for stream status channel masks, EVENT_CODE_OK
+    on UHD 4.9, and the non-deprecated logger record on UHD 4.11
+    (SoapyUHD#81, #82, #92, #93)
+
+-------------------------------------------------------------------
 Mon Nov 30 14:11:30 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI.

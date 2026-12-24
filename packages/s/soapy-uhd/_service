@@ -1,10 +1,10 @@
 <services>
-  <!-- upstream resumed tagging (soapy-uhd-0.4.2, 2026-10-10); track the tag -->
+  <!-- upstream resumed tagging (soapy-uhd-0.4.3, 2026-12-23); track the tag -->
   <service name="tar_scm" mode="manual">
     <param name="url">https://github.com/pothosware/SoapyUHD.git</param>
     <param name="scm">git</param>
-    <param name="revision">soapy-uhd-0.4.2</param>
-    <param name="versionformat">0.4.2</param>
+    <param name="revision">soapy-uhd-0.4.3</param>
+    <param name="versionformat">0.4.3</param>
     <param name="filename">soapy-uhd</param>
     <param name="changesgenerate">disable</param>
   </service>

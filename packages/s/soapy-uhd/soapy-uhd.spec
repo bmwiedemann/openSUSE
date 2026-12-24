@@ -20,7 +20,7 @@
 %define soapy_modver 0.9
 %define soapy_modname soapysdr%{soapy_modver}-module-uhd
 Name:           soapy-uhd
-Version:        0.4.2
+Version:        0.4.3
 Release:        0
 Summary:        Soapy SDR plugins for UHD supported SDR devices
 # The three built sources carry the deprecated SPDX id GPL-3.0, which maps
@@ -34,8 +34,6 @@ URL:            https://github.com/pothosware/SoapyUHD/wiki
 Source:         %{name}-%{version}.tar.gz
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
-# upstream dropped BOOST_REQUIRED_COMPONENTS; only the headers are used now
-BuildRequires:  libboost_headers-devel
 BuildRequires:  pkgconfig
 # CMakeLists.txt: find_package(SoapySDR "0.7" NO_MODULE REQUIRED)
 BuildRequires:  pkgconfig(SoapySDR) >= 0.7
