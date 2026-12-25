@@ -27,6 +27,7 @@ URL:            http://www.infradead.org/openconnect.html
 #Git-Web:       https://gitlab.com/openconnect/openconnect
 Source0:        ftp://ftp.infradead.org/pub/%{name}/%{name}-%{version}.tar.gz
 Source1:        vpnc-script
+Source2:        openconnect-tests-run
 Source98:       ftp://ftp.infradead.org/pub/%{name}/%{name}-%{version}.tar.gz.asc#/%{name}-%{version}.tar.gz.sig
 Source99:       %{name}.keyring
 BuildRequires:  groff-full
@@ -103,7 +104,29 @@ BuildArch:      noarch
 %description bash-completion
 Bash completion script for %{name}.
 
+%package tests
+Summary:        Upstream functional testsuite for %{name}
+Group:          Productivity/Networking/Security
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       curl
+Requires:       grep
+Requires:       ocserv
+Requires:       python3-Flask
+Requires:       python3-pyOpenSSL
+Requires:       python3-xmltodict
+Requires:       sed
+Requires:       socket_wrapper
+Requires:       uid_wrapper
+Requires:       locale(glibc:cs_CZ)
+Requires:       locale(glibc:cs_CZ.utf8)
+BuildArch:      noarch
 
+%description tests
+This package provides the upstream functional testsuite for %{name}.
+It drives the installed openconnect client against the fake VPN
+servers shipped with the tests. Run it with
+/usr/libexec/%{name}-tests/run
 
 %lang_package
 
@@ -139,6 +162,42 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %if %{suse_version} >= 1600
 %python3_fix_shebang_path %{buildroot}%{_libexecdir}/openconnect/*
 %endif
+
+# upstream functional tests: ship the tests that run against the
+# installed client without root, real network or hardware.
+t=%{buildroot}%{_libexecdir}/%{name}-tests/tests
+install -d %{buildroot}%{_libexecdir}/%{name}-tests
+cp -a tests "$t"
+rm -rf "$t"/.libs "$t"/.deps
+rm -f "$t"/Makefile.am "$t"/Makefile.in "$t"/Makefile \
+      "$t"/config.log "$t"/config.status "$t"/stamp-h1 "$t"/test-driver \
+      "$t"/*.c "$t"/*.o "$t"/*.lo "$t"/*.la "$t"/suppressions.lsan \
+      "$t"/serverhash "$t"/lzstest "$t"/seqtest "$t"/buftest \
+      "$t"/bad_dtls_test "$t"/ns.sh "$t"/swtpm-perm.state \
+      "$t"/fake-pulse-server.py "$t"/softhsm2.conf.in \
+      "$t"/configs/test-user-cert.config "$t"/configs/test-user-pass.config
+rm -f "$t"/dtls-psk "$t"/sigterm "$t"/pulse-ping "$t"/ppp-over-tls \
+      "$t"/ppp-over-tls-sync "$t"/auth-swtpm "$t"/auth-hwtpm \
+      "$t"/auth-pkcs11 "$t"/symbols
+rm -rf "$t"/softhsm "$t"/scripts
+rm -f "$t"/configs/test-dtls-psk.config "$t"/configs/*.prm
+rm -f "$t"/certs/swtpm-* "$t"/certs/*-swtpm.pem "$t"/certs/dsa-* "$t"/certs/ca-key.pem \
+      "$t"/certs/user-key-md5-des-sha1.p12 \
+      "$t"/certs/user-key-aes256-cbc-md5-des-sha256.p12 \
+      "$t"/certs/user-key-pkcs8-pbes1-md5-des.pem \
+      "$t"/certs/user-key-pkcs8-pbes1-md5-des.der \
+      "$t"/certs/user-key-pkcs8-pbes2-sha256.pem \
+      "$t"/certs/user-key-pkcs8-pbes2-sha256.der
+for f in "$t"/fake-*.py; do
+  grep -q '^#!/usr/bin/env python3' "$f" || { echo "$f: unexpected shebang" >&2; exit 1; }
+  sed -i '1s|^#!/usr/bin/env python3|#!/usr/bin/python3|' "$f"
+done
+# common.sh is sourced but carries a shebang; rpmlint wants it executable.
+chmod 0755 "$t/common.sh"
+install -D -m0755 %{SOURCE2} %{buildroot}%{_libexecdir}/%{name}-tests/run
+sed -i 's|@OPENCONNECT_BINDIR@|%{_sbindir}|g' %{buildroot}%{_libexecdir}/%{name}-tests/run
+grep -q 'OPENCONNECT=%{_sbindir}/openconnect' %{buildroot}%{_libexecdir}/%{name}-tests/run || {
+  echo "openconnect path not substituted in run" >&2; exit 1; }
 
 %check
 %make_build check
@@ -177,6 +236,10 @@ find %{buildroot} -type f -name "*.la" -delete -print
 
 %files bash-completion
 %{_datadir}/bash-completion/completions/openconnect
+
+%files tests
+%license COPYING.LGPL
+%{_libexecdir}/%{name}-tests/
 
 %files lang -f %{name}.lang
 

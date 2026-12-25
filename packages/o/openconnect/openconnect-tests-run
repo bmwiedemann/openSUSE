@@ -1,0 +1,96 @@
+#!/bin/sh
+#
+# Run the upstream OpenConnect functional tests against the installed
+# client. The tests drive the installed openconnect binary against the
+# fake servers (ocserv and the Python stubs) shipped in the tests tree,
+# so no real VPN server, root or network access is needed.
+#
+# Prints "SUMMARY: pass=N fail=N skip=N" as its last line.
+
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/openconnect-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT INT TERM
+
+# The tests write configuration files and socket files next to
+# themselves, so run from a writable copy of the installed tree.
+cp -a "$here/tests" "$work/tests" || exit 1
+cd "$work/tests" || exit 1
+
+user=$(id -un)
+group=$(id -gn)
+for f in configs/test-user-cert.config.in configs/test-user-pass.config.in; do
+	if [ ! -f "$f" ]; then
+		echo "missing $f" >&2
+		exit 1
+	fi
+	sed -e "s|@abs_top_srcdir@|$work|g" \
+	    -e "s|@OCSERV_USER@|$user|g" \
+	    -e "s|@OCSERV_GROUP@|$group|g" "$f" > "${f%.in}"
+done
+
+srcdir=$work/tests
+export srcdir
+export top_builddir=$work
+export OPENCONNECT=@OPENCONNECT_BINDIR@/openconnect
+export DISABLE_ASAN_BROKEN_TESTS=0
+export EXEEXT=
+export LC_ALL=C.UTF-8
+
+if [ ! -x "$OPENCONNECT" ]; then
+	echo "$OPENCONNECT is not executable" >&2
+	exit 1
+fi
+
+# Mirror the GnuTLS build's key list (no DSA or OpenSSL-only keys).
+key_list=
+for k in user-key-pkcs1.pem user-key-pkcs1.der user-key-pkcs1-aes128.pem \
+	 user-key-pkcs8.pem user-key-pkcs8.der \
+	 user-key-pkcs8-pbes1-sha1-3des.pem user-key-pkcs8-pbes1-sha1-3des.der \
+	 user-key-pkcs8-pbes2-sha1.pem user-key-pkcs8-pbes2-sha1.der \
+	 user-key-sha1-3des-sha1.p12 user-key-sha1-3des-sha256.p12 \
+	 user-key-aes256-cbc-sha256.p12 \
+	 ec-key-pkcs1.pem ec-key-pkcs1.der ec-key-pkcs1-aes128.pem \
+	 ec-key-pkcs8.pem ec-key-pkcs8.der \
+	 ec-key-pkcs8-pbes2-sha1.pem ec-key-pkcs8-pbes2-sha1.der \
+	 ec-key-aes256-cbc-sha256.p12; do
+	if [ ! -f "$srcdir/certs/$k" ]; then
+		echo "missing certificate key $k" >&2
+		exit 1
+	fi
+	key_list="$key_list $srcdir/certs/$k"
+done
+export key_list
+
+tests="autocompletion auth-username-pass auth-certificate auth-nonascii
+       cert-fingerprint id-test obsolete-server-crypto pfs juniper-auth
+       gp-auth-and-config f5-auth-and-config fortinet-auth-and-config
+       juniper-sso-auth auth-multicert oath-token"
+
+pass=0
+fail=0
+skip=0
+
+for t in $tests; do
+	if [ ! -x "./$t" ]; then
+		echo "FAIL $t (missing test script)"
+		fail=$((fail + 1))
+		continue
+	fi
+	if timeout 300 "./$t" >"$work/$t.log" 2>&1; then
+		pass=$((pass + 1))
+	else
+		rc=$?
+		if [ "$rc" -eq 124 ]; then
+			echo "FAIL $t (timeout)"
+		else
+			echo "FAIL $t (exit $rc)"
+		fi
+		sed 's/^/    /' "$work/$t.log" | tail -n 40
+		fail=$((fail + 1))
+	fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

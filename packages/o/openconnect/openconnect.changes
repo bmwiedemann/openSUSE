@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec 23 02:29:13 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the openconnect-tests subpackage with the upstream functional
+  testsuite. Run /usr/libexec/openconnect-tests/run on Factory/16.x
+  or /usr/lib/openconnect-tests/run on Leap/SLE 15, to test the
+  installed client against the shipped fake servers.
+
+-------------------------------------------------------------------
 Fri Jun 19 09:27:41 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to release 9.21:
