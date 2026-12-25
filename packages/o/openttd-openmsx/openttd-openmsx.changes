@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 15:35:57 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Use the openmsx-0.4.2-source.tar.xz that Source0 serves now:
+  upstream re-rolled 0.4.2 on 2021-10-31 (rev 7974); the old
+  tarball was the replaced first build with 0.4.1 content
+
+-------------------------------------------------------------------
 Mon Nov 14 04:40:57 UTC 2022 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Switch to using Python 3 by updating BuildRequires and fixing
