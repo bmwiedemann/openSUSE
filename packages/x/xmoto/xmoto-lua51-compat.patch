@@ -1,0 +1,61 @@
+From: openSUSE games maintainers
+Subject: Provide Lua 5.1 functions that level scripts use
+
+X-Moto bundles Lua 5.1 and its level scripts, the bundled levels and
+the ones downloaded from xmoto.org, are written for it. Built against
+a newer system Lua, scripts that call functions Lua dropped or
+tightened fail at runtime and the level freezes: math.mod() is gone
+since 5.2 (bundled levels "MTK - Little Adventure" and "Benetnash Two
+Worlds"), math.random() rejects non-integral bounds since 5.3
+("Fradera - The Aquarium" calls math.random(0, 3.1415927)) and
+math.randomseed() rejects a non-integral seed since 5.4 ("Benetnash
+Two Worlds" seeds with Game.GetTime(), which has a fractional part).
+
+Define the common Lua 5.1 functions when they are missing, and make
+math.random() and math.randomseed() truncate their arguments again
+like Lua 5.1 did.
+
+--- a/src/xmoto/LuaLibBase.cpp
++++ b/src/xmoto/LuaLibBase.cpp
+@@ -29,6 +29,30 @@
+   return d;
+ }
+ 
++#if LUA_VERSION_NUM >= 502
++/* Level scripts are written for Lua 5.1, the version in vendor/lua.
++   Provide what they use from it that later versions dropped. */
++static const char s_lua51Compat[] =
++  "math.mod = math.mod or math.fmod\n"
++  "math.pow = math.pow or function(x, y) return x ^ y end\n"
++  "math.atan2 = math.atan2 or math.atan\n"
++  "unpack = unpack or table.unpack\n"
++  "table.getn = table.getn or function(t) return #t end\n"
++  /* Newer Lua rejects non-integral arguments here; 5.1 truncated them */
++  "if math.type then\n"
++  "  local random, randomseed, modf = math.random, math.randomseed, math.modf\n"
++  "  math.random = function(m, n)\n"
++  "    if n then return random((modf(m)), (modf(n))) end\n"
++  "    if m then return random((modf(m))) end\n"
++  "    return random()\n"
++  "  end\n"
++  "  math.randomseed = function(x)\n"
++  "    if x then return randomseed((modf(x))) end\n"
++  "    return randomseed()\n"
++  "  end\n"
++  "end\n";
++#endif
++
+ LuaLibBase::LuaLibBase(const std::string &i_libname, luaL_Reg i_reg[]) {
+   m_pL = luaL_newstate();
+ 
+@@ -40,6 +64,10 @@
+   luaL_requiref(m_pL, "_G", luaopen_base, 1);
+   luaL_requiref(m_pL, LUA_MATHLIBNAME, luaopen_math, 1);
+   luaL_requiref(m_pL, LUA_TABLIBNAME, luaopen_table, 1);
++
++  if (luaL_dostring(m_pL, s_lua51Compat) != 0) {
++    lua_pop(m_pL, 1);
++  }
+ #endif
+ 
+ #if HAVE_LUAL_OPENLIB

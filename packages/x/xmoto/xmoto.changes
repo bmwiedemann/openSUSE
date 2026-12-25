@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Dec 18 15:37:08 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add xmoto-lua51-compat.patch: level scripts calling math.mod(),
+  or math.random()/math.randomseed() with fractional arguments,
+  failed with system Lua
+- Package the ca, da, gl and sv translations, dropped by find_lang
+  because of their ca_ES-style directory names
+- Point the zh_TW font path to arphic-bkai00mp-fonts; the
+  DEFAULT_ASIAN_TTF_FILE cmake option does not exist
+
+-------------------------------------------------------------------
 Sat Apr  5 18:32:19 UTC 2025 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 0.6.3

@@ -27,6 +27,7 @@ Source0:        https://github.com/xmoto/xmoto/archive/refs/tags/v%{version}.tar
 Source1:        %{name}.appdata.xml
 # PATCH-FIX-UPSTREAM xmoto-install-icon.patch - fix install xmoto icon into the correct directory
 Patch0:         xmoto-install-icon.patch
+Patch1:         xmoto-lua51-compat.patch
 BuildRequires:  cmake
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
@@ -67,14 +68,17 @@ Xmoto translations and some other architecture independent data.
 
 %prep
 %autosetup -p1
+sed -i 's|/usr/share/fonts/truetype/arphic/|%{_datadir}/fonts/truetype/|' src/CMakeLists.txt
 
 %build
-%cmake -DPREFER_SYSTEM_BZip2=ON -DPREFER_SYSTEM_Lua=ON -DPREFER_SYSTEM_XDG=OFF \
-    -DDEFAULT_ASIAN_TTF_FILE=%{_datadir}/fonts/truetype/bkai00mp.ttf
+%cmake -DPREFER_SYSTEM_BZip2=ON -DPREFER_SYSTEM_Lua=ON -DPREFER_SYSTEM_XDG=OFF
 %make_build
 
 %install
 %cmake_install
+for l in ca_ES da_DK gl_ES sv_SE; do
+  mv %{buildroot}%{_datadir}/locale/$l %{buildroot}%{_datadir}/locale/${l%%_*}
+done
 %fdupes %{buildroot}%{_datadir}/locale
 mkdir -p %{buildroot}%{_datadir}/appdata
 install -p -D -m 644 %{SOURCE1} %{buildroot}%{_datadir}/appdata/%{name}.appdata.xml
