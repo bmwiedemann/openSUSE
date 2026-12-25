@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 24 03:00:37 UTC 2026 - Neal Gompa <ngompa@opensuse.org>
+
+- Disable libdnf-repo-config-zypp subpackage, it is being replaced
+  by libdnf5-repo-config-zypp
+
+-------------------------------------------------------------------
 Wed Dec  9 09:13:39 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - version update to 0.77.0

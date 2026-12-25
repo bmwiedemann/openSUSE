@@ -30,6 +30,9 @@
 # Keep valgrind tests switched off for now
 %bcond_with valgrind
 
+# Drop the libdnf-config-zypp package
+%bcond_with zypp_repo
+
 %define somajor 2
 %define libname %{name}%{somajor}
 %define devname %{name}-devel
@@ -150,6 +153,7 @@ Obsoletes:      python2-hawkey < 0.24.1
 This package provides the Python 3 bindings for %{name} through
 the hawkey interface.
 
+%if %{with zypp_repo}
 %package repo-config-zypp
 Summary:        Enables Zypper repository configuration for DNF
 Group:          System/Packages
@@ -163,7 +167,7 @@ BuildArch:      noarch
 %description repo-config-zypp
 This package allows libdnf and all consumers to be able to reuse
 repository configuration files set for Zypper.
-
+%endif
 
 %lang_package
 
@@ -201,9 +205,11 @@ popd
 
 %find_lang %{name}
 
+%if %{with zypp_repo}
 # For repo-config-zypp subpackage
 mkdir -p %{buildroot}%{_sysconfdir}/zypp/repos.d
 ln -sr %{buildroot}%{_sysconfdir}/zypp/repos.d %{buildroot}%{_sysconfdir}/distro.repos.d
+%endif
 
 %python_compileall
 %fdupes %{buildroot}%{python3_sitearch}
@@ -238,11 +244,13 @@ ln -sr %{buildroot}%{_sysconfdir}/zypp/repos.d %{buildroot}%{_sysconfdir}/distro
 %license COPYING
 %{python3_sitearch}/hawkey/
 
+%if %{with zypp_repo}
 %files repo-config-zypp
 %license COPYING
 # Co-own the zypp repos dir
 %dir %{_sysconfdir}/zypp
 %dir %{_sysconfdir}/zypp/repos.d
 %{_sysconfdir}/distro.repos.d
+%endif
 
 %changelog
