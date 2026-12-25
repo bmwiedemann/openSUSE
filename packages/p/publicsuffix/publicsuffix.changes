@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec 23 08:01:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 20261223:
+  * Add apps.redo.cloud (Redo) (#3873)
+  * Add appmedo.com (MEDO) (#3833)
+  * Add hosting.agentlab.page to the Crescendo Lab section (#3869)
+  * Add previewship.net to PRIVATE domains (#3774)
+  * psltool: require the security.txt Contact field to have a
+    value (#3858)
+  * Remove scrysec.com (#3860)
+  * Narrow the Xmit preview rule and update all six Ipso Machina
+    suffixes (#3805)
+  * Delete Waffle Computer Inc. entry wafflecell.com (#3832)
+  * Add many further PRIVATE suffixes, including merka.space,
+    kleap.io, uk.app and mazeusercontent.co
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+
+-------------------------------------------------------------------
 Wed Dec 16 09:30:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 20261216:
