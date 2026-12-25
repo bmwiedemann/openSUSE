@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec 25 05:31:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.17.0:
+  * MCP refuses unknown, mistyped or out-of-range arguments
+    and gitignore outside search/list; a server rooted in
+    / or home does not search it unasked
+  * Search: content is literal, every hit prints its line
+    as `match` under its enclosing definition, overflow
+    matches listed by file and line
+  * Imports settle callers: calls led to another library
+    are left out and counted, by-name callees marked, deps
+    find header, data-file and type-only dependents
+  * Not-found leads with unsearched files; budgets fit by
+    whole parts and deep nesting no longer stalls it
+  * CLI refuses a leading option, --edit without --mcp and
+    bad regex flags; exit codes mean one thing everywhere
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list
+- %check: skip four tests reading the crates/ workspace
+  layout the crates.io tarball lacks; drop the skip for
+  only_the_runner_starts_git, a test upstream removed
+
+-------------------------------------------------------------------
 Mon Dec 21 06:16:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.16.1:

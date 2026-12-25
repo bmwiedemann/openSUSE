@@ -17,7 +17,7 @@
 
 
 Name:           tilth
-Version:        0.16.1
+Version:        0.17.0
 Release:        0
 Summary:        Tree-sitter indexed code lookups for humans and AI agents
 # Legal-Review-Notice: upstream is MIT; the remaining tags come from crates
@@ -98,9 +98,9 @@ $BIN --completions fish > %{buildroot}%{_datadir}/fish/vendor_completions.d/%{na
 $BIN --completions zsh > %{buildroot}%{_datadir}/zsh/site-functions/_%{name}
 
 %check
-# Upstream tests share env vars, so run serially; skips: workspace layout absent from crates.io tarball,
-# timing flakes on slow builders (e.g. 16.1 aarch64)
-%{cargo_test} -- --test-threads=1 --skip only_the_runner_starts_git --skip a_command_past_its_deadline_is_stopped --skip a_git_line_out_of_time_is_left_out
+# Upstream tests share env vars, so run serially; skips: tests reading the crates/ workspace layout absent
+# from the crates.io tarball, and timing flakes on slow builders (e.g. 16.1 aarch64)
+%{cargo_test} -- --test-threads=1 --skip only_a_languages_own_file_names_it --skip every_module_uses_only_modules_below_it --skip every_item_on_the_list_is_one_the_program_uses --skip only_a_door_fails_with_text --skip a_command_past_its_deadline_is_stopped --skip a_git_line_out_of_time_is_left_out
 
 %files
 %license LICENSE

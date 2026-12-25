@@ -59,4 +59,12 @@ Green on x86_64 and aarch64 across Tumbleweed, Slowroll and Leap
     <comment>Update tilth to 0.16.1: MCP repeats return full bodies, no cross-call shown-earlier memory, re-vendored.</comment>
     <requestid>1407663</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>83005848f898a3c65b25b7296abc61d7</srcmd5>
+    <version>0.17.0</version>
+    <time>1798221783</time>
+    <user>dimstar_suse</user>
+    <comment>Update tilth to 0.17.0: stricter MCP answers, import-settled callers, re-vendored, four workspace-layout tests skipped in %check.</comment>
+    <requestid>1408601</requestid>
+  </revision>
 </revisionlist>
