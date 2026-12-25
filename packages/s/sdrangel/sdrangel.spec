@@ -25,13 +25,13 @@
 %endif
 %bcond_without freedv
 Name:           sdrangel
-Version:        8.3.0
+Version:        8.4.0
 Release:        0
 Summary:        SDR/Analyzer frontend for Airspy, BladeRF, HackRF, RTL-SDR and FunCube
 License:        GPL-3.0-or-later
 URL:            https://github.com/f4exb/sdrangel
 # Repacked tarball minus the four rebuilt ThirdParty wasm (all built from
-# source in %%build; pristine at https://github.com/f4exb/sdrangel/archive/v8.3.0.tar.gz)
+# source in %%build; pristine at https://github.com/f4exb/sdrangel/archive/v8.4.0.tar.gz)
 Source:         %{name}-%{version}.tar.gz
 Source1:        https://github.com/CesiumGS/cesium-wasm-utils/archive/96a2fbae7ab1d117dd533fe558f0e061bed6762b.tar.gz#/cesium-wasm-utils-96a2fba.tar.gz
 Source2:        wasm-splats-vendor.tar.xz
@@ -63,8 +63,8 @@ Source14:       basis-check-data.tar.xz
 Patch0:         draco-emscripten-python3.patch
 # PATCH-FIX-OPENSUSE: basis-cxx17.patch -- embind needs C++17 (upstream pins C++11)
 Patch1:         basis-cxx17.patch
-# PATCH-FIX-UPSTREAM: qt6-gles-headers.patch -- drop unused desktop-only versioned QOpenGLFunctions includes (break the Qt6 build on GLES Qt platforms like Linux aarch64); https://github.com/f4exb/sdrangel/pull/3359
-Patch2:         qt6-gles-headers.patch
+# PATCH-FIX-UPSTREAM: qt6-gles-audioscopecanvas.patch -- QOpenGLFunctions_3_3_Core does not exist in GLES Qt builds; https://github.com/f4exb/sdrangel/pull/3398
+Patch2:         qt6-gles-audioscopecanvas.patch
 # Repacked upstream archive minus its dist/ prebuilt blobs (rebuilt below)
 # and the empty src/zlib submodule placeholder filled from Source6
 # Source-Binary-Exception: wasm-splats-vendor.tar.xz:vendor-full/ring-*/pregenerated/* -- other-platform: Windows-only objects; Linux builds ring from its perlasm sources
@@ -122,7 +122,6 @@ BuildRequires:  pkgconfig(libbladeRF)
 BuildRequires:  pkgconfig(libhackrf)
 BuildRequires:  pkgconfig(libiio)
 BuildRequires:  pkgconfig(liblz4)
-BuildRequires:  pkgconfig(libpostproc)
 BuildRequires:  pkgconfig(librtlsdr)
 BuildRequires:  pkgconfig(libswscale)
 # It does not build with libmirisdr from upstream
@@ -171,8 +170,8 @@ tar -xzf %{SOURCE9} -C basis-univ --strip-components=1
 patch -p1 -s --no-backup-if-mismatch < %PATCH0
 # System emscripten embind needs C++17 (upstream pins C++11)
 patch -d basis-univ -p1 -s --no-backup-if-mismatch < %PATCH1
-# Qt on GLES platforms (Linux aarch64) ships no desktop-only
-# versioned QOpenGLFunctions headers; the includes are unused
+# GLES Qt has no QOpenGLFunctions_3_3_Core header; use the
+# cross-platform QOpenGLExtraFunctions (provides the VAO calls)
 patch -p1 -s --no-backup-if-mismatch < %PATCH2
 
 %build

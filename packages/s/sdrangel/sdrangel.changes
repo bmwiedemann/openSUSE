@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Fri Dec 25 05:47:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 8.4.0
+  New plugins:
+  * Cellular feature with Cellular Rx/Tx channels: analogue
+    cellular base stations (NMT-450/900, AMPS, TACS, JTACS),
+    dialplan, phone book and WebAPI; SIP optional, not built.
+  * TETRA Demodulator (libtetra/OpenACELP, not in Factory).
+  * Audio Scope (Lissajous/vectorscope) in the Demod Analyzer.
+  Other changes: ADS-B CRC/preamble, BFM CNR/RDS, USRP,
+  LimeSDR, RTL-SDR and SoapySDR fixes; FFT heap-corruption
+  and QThread use-after-free fixes; APRS Mic-E longitude fix.
+  * Many more fixes; see upstream's release notes.
+- Drop qt6-gles-headers.patch: merged upstream as PR #3359
+  (build with Qt on GLES platforms such as Linux aarch64).
+- Add qt6-gles-audioscopecanvas.patch: Audio Scope canvas
+  used QOpenGLFunctions_3_3_Core, absent in GLES Qt (PR #3398).
+- Drop the libpostproc BuildRequires: unused (FFmpeg 8
+  removed libpostproc) and it broke dependency resolution.
+- Repack the tarball minus the four ThirdParty wasm blobs
+  rebuilt from source in %build (byte-identical to 8.3.0's).
+
+-------------------------------------------------------------------
 Fri Dec 18 08:54:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 8.3.0

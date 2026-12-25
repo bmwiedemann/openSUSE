@@ -39,4 +39,13 @@
     <comment>Update sdrangel to 8.3.0: radio paging demodulator/modulator plus message center, SDRplay and RTL-SDR fixes.</comment>
     <requestid>1407036</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>6b3748b35d4593ad07ab1d234d664384</srcmd5>
+    <version>8.4.0</version>
+    <time>1798221801</time>
+    <user>dimstar_suse</user>
+    <comment>Update sdrangel to 8.4.0: Cellular (analogue base stations) and TETRA demodulators, Audio Scope, ADS-B/BFM/USRP fixes.
+- qt6-gles-audioscopecanvas.patch is upstream PR #3398 (GLES Qt build).</comment>
+    <requestid>1408621</requestid>
+  </revision>
 </revisionlist>
