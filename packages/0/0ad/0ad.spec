@@ -44,7 +44,7 @@ Source:         https://releases.wildfiregames.com/%{name}-%{version}-unix-build
 Source1:        premake-disable-rpath.patch
 Source100:      0ad-rpmlintrc
 Patch1:         0001-Enable-building-on-arbitrary-architectures.patch
-%if 0%{?suse_version} > 1600
+%if 0%{?suse_version} >= 1699
 # Some of the following patches are from in-progress work to port to mozjs140:
 # https://gitea.wildfiregames.com/Itms/0ad/commits/branch/spidermonkey-esr140.
 # Pared down version of https://gitea.wildfiregames.com/Itms/0ad/commit/b9fa6bb71792969b2baa26959b130ce0b957578a
@@ -85,7 +85,7 @@ Requires:       0ad-data = %{version}
 BuildRequires:  nvidia-texture-tools >= 2.1
 %endif
 %if %{with system_mozjs}
-%if 0%{?suse_version} > 1600
+%if 0%{?suse_version} >= 1699
 BuildRequires:  pkgconfig(mozjs-140)
 %else
 BuildRequires:  pkgconfig(mozjs-128)

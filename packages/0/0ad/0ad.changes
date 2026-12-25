@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 18 15:24:04 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Fix build for Leap 16.1 - it has suse_version 1610
+    and Tumbleweed rules don't apply
+
+-------------------------------------------------------------------
 Thu Feb 26 22:08:37 UTC 2026 - Aaron Puchert <aaronpuchert@alice-dsl.net>
 
 - Update to 0.28.0:
