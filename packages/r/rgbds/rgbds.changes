@@ -1,4 +1,137 @@
 -------------------------------------------------------------------
+Fri Dec 25 17:22:44 UTC 2026 - Alessio Biancalana <dottorblaster@opensuse.org>
+
+- Update to version 1.0.5:
+  * Release v1.0.5
+  * Update external test commits
+  * Undo src/cli.cpp at-file refactoring
+  * Use `std::filebuf::traits_type::eof()` instead of `EOF` with `std::filebuf`
+  * Process all positional args in their CLI order, and fix '--' inside at-files (#2292)
+  * Avoid non-rgblink output in link tests
+  * Add missing trimmed non-zero bytes to a test case
+  * Escape tab and do not escape backslash in Make dependency files
+  * Exporting non-numeric symbols is an error
+  * Do not actually output exported non-numeric symbols
+  * Fix RGBGFX reversal output with `-c dmg=4b` or `-c dmg=b4`
+  * Fix assertion failure when exporting a CLI-defined symbol
+  * Fix ROM fragments shifting the PC of an unrelated LOAD block
+  * Fix printing a `uint32_t` value in an RGBGFX error message
+  * Only have '--' start positional arguments in its own context (#2287)
+  * Use `CHAR_BIT` for 8 as the number of bits per byte (#2278)
+  * Name `patch_FixAssertionOffsets` similarly to `Symbol::fixSectionOffset`
+  * Fix UB due to signed integer overflow in RGBLINK's RPN value arithmetic
+  * Only run CI on ARM macOS (#2289)
+  * Fix images with >65,536 unique tiles tripping an assert (#2288)
+  * Fix `STRFIND`/`STRRFIND` off-by-one error on multi-byte UTF-8 characters
+  * Fix `rgbasm -D` allowing `.` in `-D` symbol names
+  * Refactor and fix at-file processing (#2283)
+  * Fix `rgbasm -D` allowing invalid symbol names (#2285)
+  * Fix assertion offsets inside `SECTION FRAGMENT`s after assignment (#2280)
+  * Fix `STRFIND/STRRFIND` to handle multi-byte UTF-8 code points (#2281)
+  * Use colours 0 and 3 when reversing 1-bit DMG grayscale images (#2279)
+  * Fix some lowercase MBC names being rejected (#2272)
+  * Exclude `verbosePrint` and `verboseDo` from LCOV branch coverage (#2271)
+  * Exclude `assume` from LCOV branch coverage (#2270)
+  * Report branch coverage from LCOV (#2269)
+  * Fix RGBFIX accepting invalid MBC names (#2267)
+  * Fix nested "at files" handling of the `nullptr` terminator in `argv` (#2268)
+  * Fix count of visible colors when checking whether image is suitable for DMG grayscale sorting (#2263)
+  * Make `ds N,`'s trailing comma not significant (#2261)
+  * Reimplement overload-and-remove palette-packing algorithm with undivided fractions to avoid integer overflow
+  * Factor out `MAX_NB_PALETTES` constant
+  * Call `parseNumber` or `parseWholeNumber` directly for RGBGFX's CLI args
+  * Check for cycles in object files' node graphs to avoid infinite loops in error messages (#2256)
+  * Allow trailing comma in zero-byte `ds` (#2258)
+  * Clarify that `LD HL, SP+e8` does not modify `SP` in gbz80 man page (#2254)
+  * Add a more rgbds-specific PR template than gbdev's default
+  * Guard against invalid alignment offsets in corrupt object files
+  * Unify RGBASM and RGBLINK fstack node backtrace printing methods into one generic function (#2253)
+  * Replace platform-specific `ctz`/`clz` definitions with C++20 `<bit>` functions
+  * Use CPack for uploading testing binaries for macOS static and MinGW (#2139)
+  * Format code with clang-format 21 (#2247)
+  * Use CMake's `add_compile_definitions` instead of `add_definitions` (#2249)
+  * Replace `add_definitions(/D_CRT_SECURE_NO_WARNINGS)` with `add_compile_definitions(_CRT_SECURE_NO_WARNINGS)`
+  * CMake 4.5 C++ module scanning breaks with libstdc++, so `set(CMAKE_CXX_SCAN_FOR_MODULES OFF)`
+  * Fix incorrect bank for first unoptimized tile with no tiles in bank 0 (#2244)
+  * Update zlib to 1.4
+  * Disable non-target-directive diagnostic (introduced in CMake 4.5) (#2243)
+  * Add test case
+  * Escape Make special characters other than dollar signs
+  * Escape Make characters in `-M` dependency filenames, not just `-MQ` target filenames
+  * Validate section patch sizes in case object files are invalid (#2242)
+  * Ignore "inconsistent" errors from LCOV coverage checking (#2239)
+  * Fix `-B/--background` with `-c/--color dmg` (#2237)
+  * Point out offsets when merging fragments bails (#2232)
+  * Raise the effective limit of `rgbgfx --nb-tiles` (#2235)
+  * Use named constants for meaningful numbers in RGBGFX (#2233)
+  * Factor out shared alignment sanity checks for linker scripts
+  * Fix reversing an image with an empty `-c/--colors` spec file (#2228)
+  * Fix reversing an image with an empty `-p/--palette` file (#2227)
+  * Correct documentation about RGBGFX grayscale luminance ordering
+  * Fix parsing of SDCC .rel objects' "b_" magic bank symbols (#2226)
+  * Add error check for empty `OPT` string
+  * Fix an off-by-one overflow bug in SDCC object parsing (#2222)
+  * Allow empty one-past-the-end sections (#2221)
+  * Output `UINT16_MAX` for unused grayscale palette slots (#2219)
+  * Fix `.Sq` spanning across two names
+  * Do not allow `-c embedded` for non-indexed PNGs even with PLTE chunks
+  * Use a vector for emitting section patches
+  * Omit a type name where possible
+  * Refactor `unassignedSections` into a flat list sorted by constraints (#2218)
+  * Update libpng to 1.6.59 (#2217)
+  * Fix `rgbgfx -c/--colors` to read GBC palettes with less than 4 colors (#2216)
+  * Fix a typo
+  * Use `else if` in `checkNBit` for symmetry with `checkPatchSize`
+  * Ensure that `STRCMP` is either -1, 0, or 1
+  * Rephrase some rgbasm(5) contents
+  * Do not list CLI diagnostic flags as being enabled by `-Weverything`
+  * Use more `static_assert` in place of `assert`
+  * Consistently use `ON`, not `TRUE` or `True`, in CMakeLists.txt
+  * Non-constant expressions do not fail a `static_assert` (#2215)
+  * Always link asm tests (#2151)
+  * Enable more sanitizers (#2154)
+  * Use `static_assert` in RGBASM tests whenever possible (#2213)
+  * Tiny refactor
+  * Document the behavior of overlong `INCBIN` length (#2207)
+  * Edit the warning flags documentation (#2204)
+  * Clarify the .hex palette format
+  * Check `assert` message requirement whether or not they are deferred
+  * Check for builtin symbols directly, and document why
+  * Encapsulate `Symbol` and `Section` ID checks into `isReferenced` methods
+  * Do not output unreferenced unexported symbols in object files
+  * Sort linked sections by alignment before size (#2201)
+  * Fix backtraces for `REPT` nodes with quiet non-`REPT` ancestors (#2196)
+  * Do not reuse `Patch` struct for outputting assertions (#2184)
+  * Remove unused `RawTiles` class
+  * Bump actions/cache from 5 to 6 in the actions group (#2188)
+  * Restore usage of `_fseeki64` and `_ftelli64` on Windows (#2185)
+  * Test division and modulo at link time as well as asm time
+  * Verify that successful RGBLINK runs have no stderr output
+  * Consistently compare outputs for RGBGFX tests even when .err exists (#2177)
+  * Move `File`-opening of PNG image into `Png` constructor (#2161)
+  * Consistently compare .out.bin test results for RGBLINK tests (#2176)
+  * Use Bash array for `run-tests.sh` args to `make` (#2175)
+  * Actually use `-C` for `reverse_curve` test now that #2110 supports it
+  * Remove non-functioning and unused `--installed-rgbds` flag from `run-tests.sh` (#2174)
+  * Fix RGBFIX test harness's special tests (#2173)
+  * Fix `rgbgfx_test.cpp` 8-to-5 bit color conversion (#2172)
+  * Fix off-by-one error in transparent palette count
+  * Bump the Ubuntu runner for creating release artifacts from 22.04 to 24.04
+  * Combine `sect_BinaryFile` and `sect_BinaryFileSlice` (#2169)
+  * Fix RGBFIX `--output` with a pre-existing or same-as-input file (#2145)
+  * Bump our Ubuntu runners (#2168)
+  * Improve handling of platform-specific build options (#2162)
+  * Consistently use `*` for Markdown italic emphasis, not `_`
+  * Link to the GBDev AI policy from CONTRIBUTING.md (#2157)
+  * Fix typo ("implict" -> "implicit")
+  * Fix inconsistent handling of transparent colors in the middle of palettes
+  * RGBGFX honors `-c/--colors` in `-r/--reverse` mode (#2144)
+  * Fix `FLOATING` in linker scripts conflicting with section constraints (#2148)
+  * Mark an asm test as failed if linking fails
+  * Fix `BANK(@)` discrepancy within `LOAD` blocks (#2149)
+  * Add an additional check to the `jr-@` test (ported from rsgbds)
+
+-------------------------------------------------------------------
 Mon Oct 05 13:10:05 UTC 2026 - Alessio Biancalana <dottorblaster@opensuse.org>
 
 - Update to version 1.0.4:
