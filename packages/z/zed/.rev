@@ -73,4 +73,18 @@
 - Forward of editors/zed (see SR 1406722 for the devel submission).</comment>
     <requestid>1406723</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>bb19ca348e35ddc93bb525abba5e4a7c</srcmd5>
+    <version>1.34.0</version>
+    <time>1798221787</time>
+    <user>dimstar_suse</user>
+    <comment>Update zed to 1.34.0: Inline Assistant removed, ACP agent-thread forking, chacha20 Linux crash fix, debugger/Git/trust fixes.
+- Release highlights: see the .changes entry.
+- Vendor rebuilt update=false/filter=true; same 6 prebuilts stripped.
+- Licence tag unchanged after re-derivation over the new vendor (MPL-2.0 set unchanged).
+- Patches unchanged, apply fuzz-free; toolchain 1.100.0, livekit pin same.
+- Leap 16.x aarch64 livekit-libwebrtc-devel gap pre-exists on target.
+- Forward of editors/zed via SR 1408604 (accepted, --no-forward).</comment>
+    <requestid>1408605</requestid>
+  </revision>
 </revisionlist>

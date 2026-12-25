@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Fri Dec 25 06:10:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.34.0 (from 1.33.0):
+  * Inline Assistant removed; use the Agent Panel
+  * External agents can now be forked (ACP), including
+    agents that cannot replay session history
+  * chacha20 0.10.2: fixed a crash on Linux when
+    loading extensions on older x86 CPUs
+  * Fixed crashes (soft-wrap folding, JSON parsing,
+    Copilot predictions, fonts without a lowercase m)
+  * Fixed debugger menu/stepping and dropped-folder errors
+  * Git references starting with a dash are rejected;
+    worktree trust is asked before dev containers and
+    Markdown preview links
+  * Remote launches no longer expose environment values
+    in launcher arguments or logs; restoring from trash
+    validates the entry belongs to the worktree
+  * Go format-string highlighting, C++ cast highlighting;
+    agent grep skips symlinks
+  * Many more fixes; see upstream's release notes
+
+-------------------------------------------------------------------
 Thu Dec 17 06:03:19 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.33.0 (from 1.32.0):
