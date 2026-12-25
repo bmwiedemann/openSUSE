@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec  1 22:34:15 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream meson test suite and run it with %meson_test.
+  Add test-only BuildRequires gnutls, mozilla-nss-tools,
+  pkgconfig(opensc-pkcs11), openssl and softhsm for the PKCS#11
+  based hwtests. The tests are behind %bcond_without tests, disabled
+  on i586 where opensc-pkcs11 is not available, so a project can opt
+  out with %_without_tests in its prjconf.
+
+-------------------------------------------------------------------
 Tue Jun  2 10:31:52 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - Update to version 2.8.2

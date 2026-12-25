@@ -27,9 +27,22 @@ Source:         http://www.spice-space.org/download/libcacard/%{name}-%{version}
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  gcc-c++
 BuildRequires:  glib2-devel >= 2.32
+# opensc-pkcs11 (for the PKCS#11 hwtests) is not available on i586.
+%ifarch %{ix86}
+%bcond_with tests
+%else
+%bcond_without tests
+%endif
 BuildRequires:  meson
 BuildRequires:  mozilla-nss-devel
 BuildRequires:  pkg-config
+%if %{with tests}
+BuildRequires:  gnutls
+BuildRequires:  mozilla-nss-tools
+BuildRequires:  openssl
+BuildRequires:  softhsm
+BuildRequires:  pkgconfig(opensc-pkcs11)
+%endif
 
 %description
 This emulator is designed to provide emulation of actual smart cards to a
@@ -73,13 +86,22 @@ This sub-package contains development files for the Smartcard library.
 %setup -q
 
 %build
+%if %{with tests}
+%meson -Dpcsc=disabled -Ddisable_tests=false
+%else
 %meson -Dpcsc=disabled -Ddisable_tests=true
+%endif
 %meson_build
 
 %install
 %meson_install
 rm -f %{buildroot}%{_libdir}/libcacard.a
 rm -f %{buildroot}%{_libdir}/libcacard.la
+
+%check
+%if %{with tests}
+%meson_test
+%endif
 
 %post   -n libcacard0 -p /sbin/ldconfig
 
