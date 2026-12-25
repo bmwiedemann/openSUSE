@@ -45,8 +45,8 @@ Source1:        %{url}/%{sname}-%{version}.tar.xz.sig
 Source2:        poppler-test-2026-10-27-0ef006dca68d2206387eca1d36ae06733812e387.tar.xz
 Source90:       poppler.keyring
 Source99:       baselibs.conf
-# CVE-2026-85458: Denial of Service via zero-height Type 3 glyph [bsc#1278735]
-
+Patch1:         CVE-2026-131846.patch
+Patch2:         CVE-2026-131847.patch
 BuildRequires:  cmake >= 3.22
 BuildRequires:  google-droid-fonts
 BuildRequires:  gtk-doc

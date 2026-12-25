@@ -2456,4 +2456,15 @@ New upstream release</comment>
     <comment>1</comment>
     <requestid>1406040</requestid>
   </revision>
+  <revision rev="237" vrev="2">
+    <srcmd5>e16f847734c50aed0304031d6d0bf3e8</srcmd5>
+    <version>26.12.0</version>
+    <time>1798221768</time>
+    <user>dimstar_suse</user>
+    <comment>- add CVE-2026-131846.patch (CVE-2026-131846, bsc#1290831)
+- add CVE-2026-131847.patch (CVE-2026-131847, bsc#1290826)
+
+- version update to 25.04.0</comment>
+    <requestid>1408262</requestid>
+  </revision>
 </revisionlist>
