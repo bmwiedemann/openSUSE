@@ -1,0 +1,25 @@
+From: Bernhard M. Wiedemann <bwiedemann@suse.de>
+Subject: [PATCH] Fix u8_strlen() where char is unsigned
+
+u8_strlen() skips ASCII bytes with "while (s[i] > 0)". Where plain
+char is unsigned (aarch64, ppc64le, s390x, riscv64, armv7) every
+non-NUL byte is > 0, so it returns the byte count instead of the
+number of code points. String.length is then wrong for non-ASCII
+text, String.substr and String[] index past the end of the string,
+and tests 7 and 9 of examples/unit_testing.ss fail.
+
+Cast to signed char, so the loop stops at the first non-ASCII byte
+whatever the signedness of char.
+
+---
+--- a/src/surgescript/third_party/utf8.c
++++ b/src/surgescript/third_party/utf8.c
+@@ -231,7 +231,7 @@
+ 
+     while (1) {
+         lasti = i;
+-        while (s[i] > 0)
++        while ((signed char)s[i] > 0)
+             i++;
+         count += (i-lasti);
+         if (s[i++]==0) break;

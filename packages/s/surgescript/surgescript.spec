@@ -25,6 +25,8 @@ Summary:        A scripting language for games
 License:        Apache-2.0
 URL:            https://opensurge2d.org
 Source0:        https://github.com/alemart/surgescript/archive/v%{version}/%{name}-%{version}.tar.gz
+Patch0:         surgescript-deterministic-build-option.patch
+Patch1:         surgescript-utf8-strlen-unsigned-char.patch
 BuildRequires:  cmake >= 3.5
 BuildRequires:  pkgconfig
 %if 0%{?sle_version} >= 150500 && 0%{?sle_version} < 160000 && 0%{?is_opensuse}
@@ -57,7 +59,7 @@ making things really easy for developers and modders.
 
 %package devel
 Summary:        Files for developing applications using %{name}
-License:        Apache-2.0 AND BSD-1-Clause AND BSD-2-Clause AND SUSE-Public-Domain
+License:        Apache-2.0 AND BSD-1-Clause AND BSD-2-Clause AND MIT AND SUSE-Public-Domain
 Requires:       lib%{name}%{_sover} = %{version}
 
 %description devel
@@ -65,15 +67,15 @@ This package contains files required for
 developing applications using %{name}.
 
 %package -n lib%{name}%{_sover}
-Summary:        Files for developing applications using %{name}
+Summary:        Shared library for the SurgeScript scripting language
 License:        Apache-2.0 AND BSD-1-Clause AND BSD-2-Clause AND SUSE-Public-Domain
 
 %description -n lib%{name}%{_sover}
-This package contains files required for
-developing applications using %{name}.
+This package contains the shared library of SurgeScript,
+a scripting language for games.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 %if 0%{?sle_version} >= 150500 && 0%{?sle_version} < 160000 && 0%{?is_opensuse}
@@ -92,7 +94,9 @@ export CXX="g++-12"
 %cmake_install
 
 %check
-%ctest
+build/surgescript examples/unit_testing.ss > unit_testing.log
+cat unit_testing.log
+grep -q 'FAILED  0$' unit_testing.log
 
 %post -n lib%{name}%{_sover} -p /sbin/ldconfig
 %postun -n lib%{name}%{_sover} -p /sbin/ldconfig
@@ -113,6 +117,5 @@ export CXX="g++-12"
 
 %files -n lib%{name}%{_sover}
 %{_libdir}/lib%{name}.so.0.6.1
-%{_libdir}/lib%{name}.so.%{version}
 
 %changelog

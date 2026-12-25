@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Fri Dec 18 15:38:11 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add surgescript-deterministic-build-option.patch from upstream:
+  -ffile-prefix-map left the debugsource package empty
+- Add surgescript-utf8-strlen-unsigned-char.patch: String.length
+  was wrong for non-ASCII text on aarch64 and other arches
+  where char is unsigned
+- Run the upstream unit test script in the check section; ctest
+  found no tests
+- Drop duplicate shared library entry from the file list
+- Fix summary and description of the library package
+- Add MIT to the -devel License: ships third_party/gettimeofday.h
+
+-------------------------------------------------------------------
 Sat Mar 22 01:46:37 UTC 2025 - Shawn Dunn <sfalken@opensuse.org>
 
 - Add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to fix FTBFS with cmake4

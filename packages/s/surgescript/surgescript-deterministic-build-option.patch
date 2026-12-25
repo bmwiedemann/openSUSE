@@ -1,0 +1,97 @@
+From d47aef39d169204065bc85b66f3c092a62d32814 Mon Sep 17 00:00:00 2001
+From: alemart <221477+alemart@users.noreply.github.com>
+Date: Thu, 8 Oct 2026 22:55:13 -0300
+Subject: [PATCH] Add CMake option WANT_DETERMINISTIC_BUILD
+
+Upstream: https://github.com/alemart/surgescript/commit/d47aef39d169204065bc85b66f3c092a62d32814
+
+Backported to 0.6.1 because the unconditional
+-ffile-prefix-map=<srcdir>=. rewrote the DWARF source paths to
+"./src/...", which debugedit resolves against the cmake build dir.
+find-debuginfo could not find any source file and the debugsource
+package came out empty. The option now defaults to OFF.
+---
+ CMakeLists.txt | 39 ++++++++++++++++++++++++++++++---------
+ 1 file changed, 30 insertions(+), 9 deletions(-)
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -27,6 +27,7 @@
+ option(WANT_STATIC "Build SurgeScript as a static library" ON)
+ option(WANT_EXECUTABLE "Build the SurgeScript CLI" ON)
+ option(WANT_EXECUTABLE_MULTITHREAD "Enable multithreading on the SurgeScript CLI" ON)
++option(WANT_DETERMINISTIC_BUILD "Enable deterministic builds. This option cannot affect any dependencies" OFF)
+ set(PKGCONFIG_PATH "pkgconfig" CACHE PATH "Destination folder of the pkg-config (.pc) file")
+ if(UNIX)
+     set(METAINFO_PATH "metainfo" CACHE PATH "Destination folder of the metainfo file")
+@@ -139,10 +140,24 @@
+ generate_file("misc/info.c")
+ generate_file("util/version.h")
+ 
+-# Use relative paths in __FILE__
+-function(drop_compilation_paths TARGET)
+-    if(NOT MSVC)
++function(make_deterministic TARGET)
++    if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
++        # Use relative paths in __FILE__
+         target_compile_options(${TARGET} PUBLIC "-ffile-prefix-map=${CMAKE_SOURCE_DIR}=.")
++        target_compile_options(${TARGET} PUBLIC "-ffile-prefix-map=${CMAKE_BINARY_DIR}=.") # useful for auto-generated sources
++
++        # Pick a random seed
++        target_compile_options(${TARGET} PUBLIC "-frandom-seed=${CMAKE_PROJECT_NAME}")
++
++        # Remove the build-id
++        target_link_options(${TARGET} PUBLIC "-Wl,--build-id=none")
++    else()
++        message(FATAL_ERROR "Deterministic builds: unsupported compiler")
++    endif()
++
++    # Check if SOURCE_DATE_EPOCH is set
++    if(NOT DEFINED ENV{SOURCE_DATE_EPOCH})
++        message(FATAL_ERROR "Deterministic builds: environment variable SOURCE_DATE_EPOCH is not set!")
+     endif()
+ endfunction()
+ 
+@@ -156,22 +171,26 @@
+     message(STATUS "Will build libsurgescript")
+     generate_pc_file("shared")
+     add_library(surgescript SHARED ${SURGESCRIPT_SOURCES} ${SURGESCRIPT_HEADERS})
+-    if (SURGESCRIPT_libm_EXISTS)
++    if(SURGESCRIPT_libm_EXISTS)
+         target_link_libraries(surgescript m)
+     endif()
+     set_target_properties(surgescript PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION ${LIB_SOVERSION})
+-    drop_compilation_paths(surgescript)
++    if(WANT_DETERMINISTIC_BUILD)
++        make_deterministic(surgescript)
++    endif()
+ endif()
+ 
+ if(WANT_STATIC)
+     message(STATUS "Will build libsurgescript-static")
+     generate_pc_file("static")
+     add_library(surgescript-static STATIC ${SURGESCRIPT_SOURCES} ${SURGESCRIPT_HEADERS})
+-    if (SURGESCRIPT_libm_EXISTS)
++    if(SURGESCRIPT_libm_EXISTS)
+         target_link_libraries(surgescript-static m)
+-    endif ()
++    endif()
+     set_target_properties(surgescript-static PROPERTIES VERSION ${PROJECT_VERSION})
+-    drop_compilation_paths(surgescript-static)
++    if(WANT_DETERMINISTIC_BUILD)
++        make_deterministic(surgescript-static)
++    endif()
+ endif()
+ 
+ # Install the headers
+@@ -226,7 +245,9 @@
+     target_link_libraries(surgescript.bin ${LIBSURGESCRIPT} ${LIBTHREADS})
+     target_include_directories(surgescript.bin PRIVATE src)
+     set_target_properties(surgescript.bin PROPERTIES OUTPUT_NAME surgescript)
+-    drop_compilation_paths(surgescript.bin)
++    if(WANT_DETERMINISTIC_BUILD)
++        make_deterministic(surgescript.bin)
++    endif()
+ 
+     # WebAssembly
+     if(EMSCRIPTEN)
