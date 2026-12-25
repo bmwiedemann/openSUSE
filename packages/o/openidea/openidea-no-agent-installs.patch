@@ -14,7 +14,7 @@ the other built-in agents (Gemini CLI, OpenCode, Goose, ...).
 +++ b/crates/ide-agent/src/provider.rs
 @@ -52,18 +52,19 @@ pub(crate) struct ProviderSpec {
  const BUILTIN: &[(&str, &str, Driver, &[&str], &str)] = &[
-     ("claude", "Claude Code", Driver::Claude, &["claude"], "Run `claude` in a terminal and sign in."),
+     ("claude", "Claude Code", Driver::Claude, &["claude"], "Run `claude auth login` in a terminal."),
      ("codex", "Codex", Driver::Codex, &["codex", "app-server"], "Run `codex login` in a terminal."),
 +    // Distribution build: the ACP adapters run from PATH instead of being fetched with npx.
      (
@@ -23,7 +23,7 @@ the other built-in agents (Gemini CLI, OpenCode, Goose, ...).
          Driver::Acp,
 -        &["npx", "-y", "@agentclientprotocol/claude-agent-acp@0.97.0"],
 +        &["claude-agent-acp"],
-         "Run `claude` in a terminal and sign in.",
+         "Run `claude auth login` in a terminal.",
      ),
      (
          "codex-acp",

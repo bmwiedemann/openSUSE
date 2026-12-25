@@ -89,4 +89,17 @@
 - Vendors refreshed (cargo 734 main / 619 server crates linked; npm 545 tarballs unchanged).</comment>
     <requestid>1407729</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>4e9e4ba64c991e097a40fccbb494a00f</srcmd5>
+    <version>0.1.63</version>
+    <time>1798221818</time>
+    <user>dimstar_suse</user>
+    <comment>Update openidea to 0.1.63: JFR profiling, interactive Compose previews, HTTP Client endpoints, Gleam/CFML, plugin API 1.26, rquickjs security fix.
+- RUSTSEC-2026-0709 fixed via rquickjs 0.15 in the cargo lock.
+- Repacked tag drops 86 prebuilt binaries (76 .wasm, 10 .jar); two patches rebased.
+- Vendors refreshed (cargo 739 main / 630 server; npm 546 tarballs, yaml restored).
+- Add openidea-todo-word-end.patch for the nodejs26 astral todo boundary test.
+- Add openidea-settings-quickpick-timeout.patch for the aarch64 quick-pick test timeout.</comment>
+    <requestid>1408657</requestid>
+  </revision>
 </revisionlist>

@@ -20,12 +20,12 @@
 # Full DWARF pushed upstream's fat-LTO link past 37 GB: line tables only, as zed
 %global build_rustflags -Clink-arg=-Wl,-z,relro,-z,now -C debuginfo=1 -C strip=none
 Name:           openidea
-Version:        0.1.62
+Version:        0.1.63
 Release:        0
 Summary:        IntelliJ IDEA-style IDE with a Rust core
 # Legal-Review-Notice: upstream is Apache-2.0; the rest is derived from what the
 # binary carries, not from upstream's THIRD_PARTY_LICENSES.md.
-#  * Rust: 734 crates linked on Linux (no proc-macros), MIT or Apache-2.0 arm taken
+#  * Rust: 739 crates linked on Linux (no proc-macros), MIT or Apache-2.0 arm taken
 #  * Wasmtime, Cranelift: Apache-2.0 WITH LLVM-exception
 #  * oracledb (Oracle data sources): UPL-1.0 OR Apache-2.0,
 #    distributed under the Apache-2.0 arm
@@ -47,7 +47,7 @@ Summary:        IntelliJ IDEA-style IDE with a Rust core
 #  * MPL-2.0 and EPL-2.0 sources ship in the source package
 License:        Apache-2.0 AND MIT AND MIT-0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND EPL-2.0 AND ISC AND MPL-2.0 AND OFL-1.1 AND Unicode-3.0 AND Zlib
 URL:            https://github.com/l0ng-ai/openidea
-# Tag repacked without 80 prebuilt binaries (70 .wasm, 10 .jar);
+# Tag repacked without 86 prebuilt binaries (76 .wasm, 10 .jar);
 # their .wasm.sources provenance files stay
 Source0:        %{name}-%{version}.tar.zst
 # Source-Binary-Exception: openidea-*.tar.zst:openidea-*/crates/ide-core/resources/conpty/*/* -- other-platform: Windows OpenConsole and conpty binaries (x86, x64, ARM64), never used on Linux
@@ -93,6 +93,10 @@ Patch6:         openidea-no-jdk-downloads.patch
 Patch7:         openidea-no-agent-installs.patch
 # PATCH-FIX-OPENSUSE openidea-no-coverage-installs.patch -- no coverage/profiler installs
 Patch8:         openidea-no-coverage-installs.patch
+# PATCH-FIX-UPSTREAM openidea-todo-word-end.patch -- l0ng-ai/openidea#13749 (nodejs26 V8 astral regex quirk)
+Patch9:         openidea-todo-word-end.patch
+# PATCH-FIX-UPSTREAM openidea-settings-quickpick-timeout.patch -- l0ng-ai/openidea#13863 (cold lazy runtimeUi import outruns the default 1s findBy budget)
+Patch10:        openidea-settings-quickpick-timeout.patch
 # The ide-core session test shells out to ps.
 BuildRequires:  /usr/bin/ps
 BuildRequires:  cargo-packaging
@@ -160,7 +164,7 @@ and for a missing one the IDE names the openSUSE package to install.
 
 %package server
 Summary:        Remote development server for OpenIDEA
-# Legal-Review-Notice: derived as above, over the 619 crates linked into openidea-server.
+# Legal-Review-Notice: derived as above, over the 630 crates linked into openidea-server.
 #  * No GUI or frontend: no EPL-2.0, OFL-1.1
 #  * Wasmtime, Cranelift (plugin runtime): Apache-2.0 WITH LLVM-exception
 #  * MPL-2.0, CDLA-Permissive-2.0, CC0-1.0, Unicode-3.0, Zlib, ISC, BSD-3-Clause,
@@ -191,9 +195,11 @@ rolldown_dir=dist/shared
 local-npm-registry %{_sourcedir} install --include=dev --ignore-scripts --no-audit --no-fund
 # npm ignores upstream's pnpm patchedDependencies; apply them so the bundle
 # and the editor tests see the same patched code upstream tests.
+patch -s -p1 -d node_modules/@codemirror/autocomplete < patches/@codemirror__autocomplete@6.20.3.patch
 patch -s -p1 -d node_modules/@codemirror/view < patches/@codemirror__view.patch
 patch -s -p1 -d node_modules/@codemirror/language < patches/@codemirror__language@6.13.1.patch
 patch -s -p1 -d node_modules/@lezer/common < patches/@lezer__common@1.5.6.patch
+patch -s -p1 -d node_modules/@lezer/sass < patches/@lezer__sass@1.1.0.patch
 patch -s -p1 -d node_modules/@lezer/lr < patches/@lezer__lr.patch
 patch -s -p1 -d node_modules/@replit/codemirror-vim-core < patches/@replit__codemirror-vim-core@0.1.0.patch
 patch -s -p1 -d node_modules/@replit/codemirror-vim < patches/@replit__codemirror-vim@6.4.0.patch
@@ -238,7 +244,7 @@ install -D -m0644 src-tauri/icons/source/openidea.svg %{buildroot}%{_datadir}/ic
 %check
 # Workbench-importing tests outrun vitest's 5 s default on a loaded worker.
 # Stripped dev-deps: the eval/perf harnesses need playwright's downloaded
-# Chromium, the dogfood/smoke scripts need noble-hashes and yaml; none ships.
+# Chromium, the dogfood/smoke scripts need noble-hashes; none ships.
 # The gitignore test needs a git checkout; OBS builds from a tarball.
 node node_modules/vitest/vitest.mjs run --testTimeout=60000 \
   --exclude '**/perf/lib/lifecycle.test.ts' \
@@ -254,7 +260,7 @@ node node_modules/vitest/vitest.mjs run --testTimeout=60000 \
   --exclude '**/scripts/smoke-paths.test.ts'
 export LIBSQLITE3_SYS_USE_PKG_CONFIG=1 CFLAGS=-fno-strict-aliasing
 # These exercise the installers openidea-no-tool-installs.patch disables.
-# 0.1.39-0.1.61 added install tests needing Tools::install() the same way,
+# 0.1.39-0.1.63 added install tests needing Tools::install() the same way,
 # plus 2 host-sensitive tests (no pip / allocator-bound peak); see .changes.
 skip=
 for t in dotnet_tool_install_into_tool_path elixir_ls_needs_elixir_and_lists_its_debugger \
@@ -291,7 +297,14 @@ for t in dotnet_tool_install_into_tool_path elixir_ls_needs_elixir_and_lists_its
          a_downloaded_release_update_is_installed_by_the_next_install \
          a_stale_downloaded_update_is_dropped \
          dotnet_tool_install_keeps_to_the_configured_sources_when_asked \
-         npm_updates_are_reported_but_only_installed_on_request; do
+         npm_updates_are_reported_but_only_installed_on_request \
+         npm_tools_are_installed_one_at_a_time the_next_npm_waits_until_the_installed_tool_is_read \
+         waiting_for_the_npm_prefix_can_be_cancelled \
+         the_npm_prefix_is_released_after_a_failure_a_cancel_and_a_panic \
+         a_failed_reinstall_keeps_the_old_copy a_missing_custom_path_does_not_discard_the_installed_copy \
+         a_cancelled_reinstall_keeps_the_old_copy a_failed_first_install_leaves_nothing_behind \
+         another_process_installing_the_tool_is_left_alone \
+         a_tool_busy_in_another_process_keeps_its_downloaded_update; do
   skip="$skip --skip tests::$t"
 done
 # process_tree_lists_the_child_of_a_shell polls ps with a 2 s deadline; loaded builders miss it.

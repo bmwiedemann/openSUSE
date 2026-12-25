@@ -1,0 +1,21 @@
+From: Martin Pluskal <martin@pluskal.org>
+Subject: [PATCH] Work around nodejs26 V8 astral word-end regex quirk
+
+On nodejs26 the unanchored character-class form /[WORD]$/u does not
+match an astral letter at the end of the preceding-character slice
+(the anchored, bare-property and (?=$) forms do). insideWord then
+fails to see an astral letter before a keyword such as 待办, and
+todo.test.ts reports a false match. Use the lookahead form, which
+matches identically in correct engines.
+
+--- a/src/platform/todo.ts
++++ b/src/platform/todo.ts
+@@ -74,7 +74,7 @@
+ // What the backend's Unicode `\b` counts as a word character.
+ const WORD = "[\\p{Alphabetic}\\p{M}\\p{Nd}\\p{Pc}\\p{Join_Control}]";
+ const WORD_START = new RegExp(`^${WORD}`, "u");
+-const WORD_END = new RegExp(`${WORD}$`, "u");
++const WORD_END = new RegExp(`${WORD}(?=$)`, "u");
+ // A mark at the end of a keyword belongs to what it follows: a letter, or an emoji (`⚠️` ends in U+FE0F).
+ const KEYWORD_WORD_END = /[\p{Alphabetic}\p{Nd}\p{Pc}][\p{M}\p{Join_Control}]*$/u;
+ 

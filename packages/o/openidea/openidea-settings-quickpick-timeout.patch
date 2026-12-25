@@ -1,0 +1,24 @@
+From: Martin Pluskal <martin@pluskal.org>
+Subject: [PATCH] test(plugins): allow the lazy runtimeUi import to finish
+ before the quick pick renders
+
+The settings-page prompt test goes through startPluginActionRequests(),
+which loads runtimeUi with a dynamic import on the first queued event.
+findByRole then has the default 1s async-util budget to cover that cold
+import plus the render. On a loaded slower runner (OBS aarch64, 2406
+test files in parallel) the import alone takes longer, so the option is
+never found although the prompt renders right after. Give this findByRole
+the same 10s budget other cold-render tests use (agents/hiddenWindow);
+the assertion is unchanged.
+
+--- a/src/features/plugins/__tests__/settingsPages.test.tsx
++++ b/src/features/plugins/__tests__/settingsPages.test.tsx
+@@ -63,7 +63,7 @@ describe("the actions of a plugin settings page", () => {
+         },
+       }),
+     );
+-    await user.click(await screen.findByRole("option", { name: /Demo \(2048\)/ }));
++    await user.click(await screen.findByRole("option", { name: /Demo \(2048\)/ }, { timeout: 10_000 }));
+     await waitFor(() => expect(answerPrompt).toHaveBeenCalledWith("7", ["2048"]));
+   });
+ 

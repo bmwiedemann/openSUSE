@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Fri Dec 25 05:46:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.63:
+  * Java Flight Recorder profiling; interactive Jetpack Compose,
+    animation and drawable previews, Android app template
+  * HTTP Client: streamed responses, response files, cookies, HTML
+    preview, Endpoints for Node.js, Django, Go, Micronaut routes
+  * Context actions and postfix templates across languages;
+    Gleam and CFML, richer Scala highlighting
+  * Database: foreign keys/check constraints in Modify Table,
+    duplicate/paste rows, heatmap; agents: per-turn review, Send
+    to Agent; plugin API 1.26; marketplace ratings, screenshots
+  * RUSTSEC-2026-0709: QuickJS use-after-free (rquickjs 0.15)
+  * Rebase openidea-no-prebuilt-jars.patch and
+    openidea-no-agent-installs.patch; refresh cargo (739 main,
+    630 server); repacked tag removes 86 prebuilt binaries
+  * Keep yaml in openidea-npm-build-deps.patch (npm 546); apply
+    two pnpm patches, skip 10 installer tests; add
+    openidea-todo-word-end.patch for nodejs26 astral boundaries
+  * Add openidea-settings-quickpick-timeout.patch for the
+    settings-page quick-pick timeout on loaded aarch64 runners
+    (cold lazy runtimeUi import; l0ng-ai/openidea#13863)
+
+-------------------------------------------------------------------
 Mon Dec 21 06:47:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.62:

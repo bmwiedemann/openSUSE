@@ -16,9 +16,12 @@ Keep the types pin: vite and vitest peer-depend on an optional @types/node,
 which older npm cannot resolve offline without a direct candidate (ERESOLVE);
 types-only, no runtime effect.
 
+Keep yaml: the YAML collection unit test parses documents with it
+(only the stripped dogfood/smoke scripts used it before 0.1.63).
+
 --- a/package.json
 +++ b/package.json
-@@ -110,26 +110,17 @@
+@@ -110,26 +110,18 @@
    },
    "devDependencies": {
      "@lezer/generator": "^1.8.1",
@@ -43,7 +46,8 @@ types-only, no runtime effect.
      "vite": "^8.0.16",
 -    "vitest": "^5.0.5",
 -    "yaml": "^2.9.1"
-+    "vitest": "^5.0.5"
++    "vitest": "^5.0.5",
++    "yaml": "^2.9.1"
 +  },
 +  "overrides": {
 +    "katex": "^0.19.1"
