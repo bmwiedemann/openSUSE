@@ -32,25 +32,22 @@
 %endif
 
 Name:           libssh%{pkg_suffix}
-Version:        0.11.5
+Version:        0.12.2
 Release:        0
 Summary:        The SSH library
 License:        LGPL-2.1-or-later
 Group:          Development/Libraries/C and C++
 URL:            https://www.libssh.org
-Source0:        https://www.libssh.org/files/0.11/libssh-%{version}.tar.xz
-Source1:        https://www.libssh.org/files/0.11/libssh-%{version}.tar.xz.asc
+Source0:        https://www.libssh.org/files/0.12/libssh-%{version}.tar.xz
+Source1:        https://www.libssh.org/files/0.12/libssh-%{version}.tar.xz.asc
 Source2:        https://www.libssh.org/files/0x03D5DF8CFDD3E8E7_libssh_libssh_org_gpgkey.asc#/libssh.keyring
 Source3:        libssh_client.config
 Source4:        libssh_server.config
 Source99:       baselibs.conf
 # PATCH-FIX-SUSE: fix hang in torture_channel tests (bsc#1243799)
 Patch1:         libssh-tests-Fix-an-issue-where-torture_session-request-a-SIGTERM-too-early.patch
-# PATCH-FIX-UPSTREAM: /usr/etc support (bsc#1272547)
-Patch2:         libssh-cmake-Add-option-WITH_HERMETIC_USR.patch
-# PATCH-FIX-UPSTREAM: libssh ignores explicit username in URL if User specified in SSH config (bsc#1279934)
-Patch3:         libssh-options-do-not-let-config-override-explicitly-set-options.patch
-Patch4:         libssh-tests-cover-config-vs-app-set-option-precedence.patch
+# PATCH-FIX-SUSE
+Patch2:         libssh-tests-allow-undefined-wrap-symbols-in-torture_shared.patch
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  krb5-devel

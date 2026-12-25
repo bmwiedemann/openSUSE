@@ -1,4 +1,74 @@
 -------------------------------------------------------------------
+Wed Dec 16 21:12:47 UTC 2026 - Michal Vyskocil <michal.vyskocil@gmail.com>
+
+- Update to 0.12.2:
+  * Dropped patches:
+  - libssh-cmake-Add-option-WITH_HERMETIC_USR.patch, upstream 3372c2ad
+  - libssh-options-do-not-let-config-override-explicitly-set-options.patch, upstream f5beac43
+  - libssh-tests-cover-config-vs-app-set-option-precedence.patch, upstream 3e0d16c
+  * Added patches:
+  - libssh-tests-allow-undefined-wrap-symbols-in-torture_shared.patch
+  * Bugfixes:
+    - Fall back to the default provider if the FIPS provider has
+      no ML-KEM implementation
+    - Do not override explicitly set options through a
+      configuration file, matching OpenSSH behavior
+    - Return SSH_KNOWN_HOSTS_UNKNOWN when GSSAPI key exchange is
+      used without any hostkey
+  * New API:
+    - Check whether GSSAPI key exchange was used for hostkey
+      handling
+    - Initiate GSSAPI key exchange authentication
+- Update to 0.12.1:
+  * Security (appeared in 0.12.0, not 0.11.x):
+    - CVE-2026-59842: Information disclosure via short GSSAPI
+      Curve25519 public key; affects only the GSSAPI key exchange
+    - CVE-2026-59851: Authentication bypass via missing GSSAPI
+      principal check; affects only the gssapi-keyex
+      authentication
+  * Compatibility:
+    - Allow hybrid ML-KEM key exchange in FIPS mode
+  * Bugfixes:
+    - Fix parameter size mismatch in mlkem768x25519-sha256
+    - Fix client SFTP messages being ignored if sent at high rate
+    - Fix ambiguous error reporting of sftp_init
+    - Fix hidden integer underflow in socket packet callback
+    - Fix socket data callback return value on rekey failure
+- Update to 0.12.0:
+  * Deprecations and removals:
+    - Bump minimal RSA key size to 1024 bits
+  * New functionality:
+    - Hybrid post-quantum key exchange for all crypto backends,
+      now preferred: sntrup761x25519-sha512,
+      sntrup761x25519-sha512@openssh.com, mlkem768nistp256-sha256,
+      mlkem768x25519-sha256, mlkem1024nistp384-sha384 (OpenSSL
+      3.5+ and libgcrypt only)
+    - GSSAPI key exchange (RFC 4462, RFC 8732)
+    - FIDO/U2F keys through libfido2 (WITH_FIDO2, off by default)
+    - Ed25519 keys through PKCS#11
+    - Host-bound public key authentication
+      (publickey-hostbound-v00@openssh.com)
+    - sshsig_sign() and sshsig_verify() for signing arbitrary data
+      with SSH keys
+    - New configuration options: RequiredRsaSize,
+      AddressFamily (client), GSSAPIKeyExchange,
+      GSSAPIKexAlgorithms
+    - New cmake option WITH_HERMETIC_USR to read the global
+      configuration from /usr/etc as a fallback
+    - Use the curve25519 implementation from mbedTLS and libgcrypt
+    - SSH_OPTIONS_NEXT_IDENTITY to list configured identities
+    - More OpenSSH-compatible percent expansion characters
+    - New server auth_kbdint_function() callback
+    - New PKI context structure for key operations
+    - Stability and compatibility improvements of ProxyJump
+  * SFTP:
+    - Do not fail when an SFTP status message has no error message
+    - Fix possible timeouts while waiting for SFTP messages
+    - Support the users-groups-by-id@openssh.com extension in the
+      client
+    - Support SSH_FXF_TRUNC in the server
+
+-------------------------------------------------------------------
 Mon Sep 14 11:06:12 UTC 2026 - Pedro Monreal <pmonreal@suse.com>
 
 - Fix: libssh ignores explicit username in URL if User specified

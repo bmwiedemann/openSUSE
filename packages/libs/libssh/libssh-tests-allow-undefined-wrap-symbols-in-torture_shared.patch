@@ -1,0 +1,36 @@
+From 18343be412a7db212d91cd3298b8116ba64927bc Mon Sep 17 00:00:00 2001
+From: Michal Vyskocil <michal.vyskocil@gmail.com>
+Date: Wed, 16 Dec 2026 23:19:02 +0100
+Subject: [PATCH] tests: allow undefined __wrap_ symbols in torture_shared
+
+Distributions such as openSUSE link shared libraries with
+-Wl,--no-undefined. torture_shared wraps sntrup761_*, and the
+__wrap_ symbols come from the override libraries preloaded at run
+time, so the link fails:
+
+  undefined reference to `__wrap_sntrup761_keypair'
+
+Pass -Wl,-z,undefs after the wrap options, so this one test library
+may keep undefined symbols.
+---
+ tests/CMakeLists.txt | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index cf1adf56..695048e0 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -95,6 +95,10 @@ if (CLIENT_TESTING)
+          "-Wl,--wrap=libcrux_ml_kem_mlkem768_portable_validate_public_key"
+          "-Wl,--wrap=libcrux_ml_kem_mlkem768_portable_encapsulate"
+          "-Wl,--wrap=libcrux_ml_kem_mlkem768_portable_decapsulate")
++    # The __wrap_* symbols are provided at run time by the override
++    # libraries (LD_PRELOAD), so they are undefined when torture_shared is
++    # linked. Allow that even when the build adds -Wl,--no-undefined.
++    list(APPEND WRAP_SYMBOLS "-Wl,-z,undefs")
+ 
+     add_library(${TORTURE_SHARED_LIBRARY}
+                 SHARED
+-- 
+2.56.1
+
