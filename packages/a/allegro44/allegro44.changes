@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 14:52:53 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- baselibs.conf: add allegro44 (modules.lst, ALSA modules), without
+  which 32-bit Allegro has no sound; drop allegro44-dga2-plugin
+  (no 32-bit libXxf86dga in Tumbleweed)
+
+-------------------------------------------------------------------
 Sun Nov 24 07:21:47 UTC 2019 - munix9@googlemail.com
 
 - remove extra CFLAGS for gcc9
