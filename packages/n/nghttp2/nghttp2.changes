@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec 22 06:34:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.72.0:
+  * lib: count more protocol violations toward the glitch
+    counter (padding-only/empty DATA, invalid ALTSVC/ORIGIN,
+    refused/ignored HEADERS); reset HPACK dynamic table when
+    HEADERS/PUSH_PROMISE is cancelled
+  * lib: fix window/flow-control accounting (credit loss when
+    window lowered, window overflow, spurious flow-control
+    errors, incoming data stall); stop calling callbacks after
+    stream reset/close or session termination begins
+  * lib: enforce local SETTINGS_MAX_HEADER_LIST_SIZE, limit
+    parsed priority field length, apply local settings on h2c
+    upgrade, ignore PRIORITY_UPDATE for idle streams; add
+    nghttp2_extpri_parse_priority2()
+  * nghttpx: accept 204 for CONNECT, verify Content-Length for
+    non-2xx CONNECT, ignore host in request trailers, tighten
+    HTTP/1/h2c upgrade validation; many nghttpx/nghttpd/nghttp/
+    h2load fixes; update bundled llhttp to 9.5.0
+- Require libngtcp2_crypto_ossl >= 1.27.0 and libnghttp3
+  >= 1.20.0, the versions configure now checks for
+- The library soname is unchanged at 14
+
+-------------------------------------------------------------------
 Tue Nov  3 18:30:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.71.0:
@@ -2080,4 +2104,3 @@ Tue Mar  3 22:15:13 UTC 2015 - mpluskal@suse.com
 Sun Feb 15 11:00:12 UTC 2015 - mpluskal@suse.com
 
 - Initial packaging of 0.7.4
-

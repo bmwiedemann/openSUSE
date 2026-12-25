@@ -24,7 +24,7 @@
 %bcond_with http3
 %endif
 Name:           nghttp2
-Version:        1.71.0
+Version:        1.72.0
 Release:        0
 Summary:        Implementation of Hypertext Transfer Protocol version 2 in C
 License:        MIT
@@ -52,9 +52,9 @@ BuildRequires:  gcc13-c++
 BuildRequires:  gcc-c++
 %endif
 %if %{with http3}
-BuildRequires:  libngtcp2_crypto_ossl-devel >= 1.23.0
+BuildRequires:  libngtcp2_crypto_ossl-devel >= 1.27.0
 BuildRequires:  pkgconfig(libevent_openssl)
-BuildRequires:  pkgconfig(libnghttp3) >= 1.17.0
+BuildRequires:  pkgconfig(libnghttp3) >= 1.20.0
 %endif
 %ifnarch ppc %{arm}
 BuildRequires:  pkgconfig(jemalloc)

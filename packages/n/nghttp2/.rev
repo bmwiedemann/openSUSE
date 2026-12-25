@@ -991,4 +991,13 @@
     <comment>Update nghttp2 to 1.71.0</comment>
     <requestid>1394843</requestid>
   </revision>
+  <revision rev="94" vrev="1">
+    <srcmd5>95d8510baab95676f8e47cda653eea48</srcmd5>
+    <version>1.72.0</version>
+    <time>1798221748</time>
+    <user>dimstar_suse</user>
+    <comment>Update nghttp2 to 1.72.0: glitch-counter and flow-control hardening, ngtcp2/nghttp3 floors raised, soname unchanged.
+- Needs sr#1407670 (ngtcp2 1.27.0) and sr#1407659 (nghttp3 1.20.0) first.</comment>
+    <requestid>1407967</requestid>
+  </revision>
 </revisionlist>
