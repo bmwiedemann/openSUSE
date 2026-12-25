@@ -1,4 +1,65 @@
 -------------------------------------------------------------------
+Thu Dec 17 12:08:21 UTC 2026 - Madhankumar Chellamuthu <madhankumar.chellamuthu@suse.com>
+
+- Update to Docker 29.10.2. See upstream changelog online at
+  <https://docs.docker.com/engine/release-notes/29/#29101> and
+  <https://docs.docker.com/engine/release-notes/29/#29102>
+  fixes bsc#1287069(CVE-2026-78660),
+  bsc#1288368(CVE-2026-116585, CVE-2026-116586, CVE-2026-116587),
+  bsc#1272594(CVE-2026-33997),
+  bsc#1262935(CVE-2026-34986),
+  bsc#1284931(CVE-2026-92542),
+  bsc#1286997(CVE-2026-78659),
+  bsc#1270031(CVE-2026-49835),
+  bsc#1285294(CVE-2026-78669),
+  bsc#1284461(CVE-2026-93317),
+  bsc#1284373(CVE-2026-93319),
+  bsc#1287486(CVE-2026-97032),
+  bsc#1284457(CVE-2026-93318),
+  bsc#1284370(CVE-2026-93320),
+  bsc#1283652(CVE-2026-63209),
+  bsc#1284376(CVE-2026-93316),
+  bsc#1284379(CVE-2026-93315),
+  bsc#1284912(CVE-2026-61801),
+  bsc#1284449(CVE-2026-93322)
+
+- Update to docker-cli 29.10.2
+  fixes bsc#1275250(CVE-2026-17106)
+
+- Rebased patches:
+  * 0005-SLE12-revert-apparmor-remove-version-conditionals-fr.patch
+    (adapted to the new apparmor profile template of moby/profiles 0.3.1:
+    the signal and ptrace rules moved to the end of the profile and keep
+    their apparmor_parser version conditionals, and the new stacked-label
+    rules are only generated for apparmor_parser >= 3.0)
+  The other patches apply unchanged:
+  * 0001-SECRETS-SUSE-always-clear-our-internal-secrets.patch
+  * 0002-SECRETS-daemon-allow-directory-creation-in-run-secre.patch
+  * 0003-SECRETS-SUSE-implement-SUSE-container-secrets.patch
+  * 0004-BUILD-SLE12-revert-graphdriver-btrfs-use-kernel-UAPI.patch
+  * cli-0001-openSUSE-point-users-to-docker-buildx-package.patch
+  * cli-0002-SECRETS-SUSE-default-to-DOCKER_BUILDKIT-0-for-docker.patch
+
+-------------------------------------------------------------------
+Tue Nov 24 11:03:39 UTC 2026 - Madhankumar Chellamuthu <madhankumar.chellamuthu@suse.com>
+
+- Update to Docker 29.10.0. See upstream changelog online at
+  <https://docs.docker.com/engine/release-notes/29/#29100>
+  Includes "Engines using the nftables firewall backend can now join a
+  Swarm. (Experimental)".
+- Update to docker-cli 29.10.0.
+- Update to buildx 0.39.1. See upstream changelog online at
+  <https://github.com/docker/buildx/releases/tag/v0.39.1>
+- Rebased patches:
+  * 0001-SECRETS-SUSE-always-clear-our-internal-secrets.patch
+  * 0002-SECRETS-daemon-allow-directory-creation-in-run-secre.patch
+  * 0003-SECRETS-SUSE-implement-SUSE-container-secrets.patch
+  * 0004-BUILD-SLE12-revert-graphdriver-btrfs-use-kernel-UAPI.patch
+  * 0005-SLE12-revert-apparmor-remove-version-conditionals-fr.patch
+  * cli-0001-openSUSE-point-users-to-docker-buildx-package.patch
+  * cli-0002-SECRETS-SUSE-default-to-DOCKER_BUILDKIT-0-for-docker.patch
+
+-------------------------------------------------------------------
 Fri Nov 20 17:24:27 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Run the upstream Docker engine and CLI Go unit tests in a new

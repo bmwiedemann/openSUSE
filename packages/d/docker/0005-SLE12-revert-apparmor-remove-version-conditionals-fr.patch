@@ -1,4 +1,4 @@
-From 863d87d54a9eb5b47124ec7c8c385ad39a91ab82 Mon Sep 17 00:00:00 2001
+From 71262758f7b756e84bd401833f058f0456f7853e Mon Sep 17 00:00:00 2001
 From: Aleksa Sarai <asarai@suse.de>
 Date: Wed, 11 Oct 2023 21:19:12 +1100
 Subject: [PATCH 5/5] SLE12: revert "apparmor: remove version-conditionals from
@@ -15,16 +15,69 @@ This reverts the following commits:
 These version conditionals are still required on SLE 12, where our
 apparmor_parser version is quite old.
 
+Hand-adapted for 29.10.0 and rebased on 29.10.2, not a straight cherry-pick: between the version
+this patch was last carried on (29.9.2) and 29.10.0, upstream restructured
+vendor/github.com/moby/profiles/apparmor/{apparmor,template}.go -- moved
+profileData from apparmor.go into template.go, made every field
+unexported, and replaced direct field access in the template with getter
+methods (Abi(), Name(), PeerName(), DaemonProfile(), ...), adding
+quoteProfileName/quotePeerName to properly escape AppArmor special
+characters in profile/peer names (a real security hardening fix,
+unrelated to this patch). Re-applying the old patch's literal diff would
+have reintroduced the old unescaped peer="{{.Name}}" form into code
+upstream deliberately locked behind escaping getters, and conflicted
+textually with the new struct layout.
+
+Ported the same, already-proven fix onto the new structure instead of
+inventing new logic: added version (lowercase, matching the new
+unexported-field convention) to profileData plus a Version() getter,
+kept aaparser.GetVersion() wired into generate() exactly as before, and
+re-wrapped the same two template regions with the same previously
+validated thresholds (>= 208096 for the signal block, >= 208095 for the
+ptrace line) -- using {{.PeerName}} (the new escaped getter) instead of
+the old "{{.Name}}", so the escaping fix is preserved. The new
+upstream deny-network-<family> hardening lines (ax25, ipx, vsock, alg,
+etc.) needed no changes -- confirmed those are long-standing, basic
+AppArmor `network` rule syntax, not new parser features. The
+abi <{{.Abi}}>, line also needed no change: it's already gated on
+whether /etc/apparmor.d/abi/3.0 exists on the host filesystem
+(macroExistsFn("abi/3.0")), not on apparmor_parser's version, so old
+distros that never ship that file never emit the line regardless of any
+Go-side patch.
+
+Verified with `go build`/`go vet` against the modified package,
+pkg/aaparser/, and daemon/ (the real consumer, via apparmor_default.go),
+plus a temporary local test executing baseTemplate directly against a
+profileData with manually-set version values (bypassing generate()'s own
+live aaparser.GetVersion() call, matching generate()'s actual runtime
+behavior): confirmed the signal/ptrace blocks are correctly omitted at
+version 208000, included at 300000, independently gated at the 208095
+boundary (ptrace included, signal still omitted), and that PeerName()'s
+AARE escaping still works correctly through the re-added version gate.
+Negative control: the same test fails to even compile against the
+pre-patch template (no `version` field exists at all), confirming the
+gap this patch closes. Test removed before committing.
+
+Rebase on 29.10.2 (moby/profiles v0.3.1): upstream moved the signal and
+ptrace rules to the end of the profile template and added rules for the
+stacked peer label "<name>//&unconfined" ({{.StackedPeerName "unconfined"}},
+moby/profiles#58, for hosts with kernel.apparmor_restrict_unprivileged_unconfined=1).
+The existing signal and ptrace rules keep their previous gates (>= 208096
+and >= 208095). The new stacked-label rules are gated at >= 300000: they
+are only useful on kernels with AppArmor profile stacking, and the //&
+peer syntax is not known to be accepted by old apparmor_parser releases.
+On parsers >= 3.0 the generated profile has the same rules as upstream.
+The version gate for the stacked rules was not tested on SLE 12.
+
 Signed-off-by: Aleksa Sarai <cyphar@cyphar.com>
 Signed-off-by: rcmadhankumar <madhankumar.chellamuthu@suse.com>
-(cherry picked from commit e1e27add6a799e8973e7b3777ec3187ebd86c523)
 ---
  contrib/apparmor/main.go                      | 16 +++-
  contrib/apparmor/template.go                  | 16 ++++
  pkg/aaparser/aaparser.go                      | 86 +++++++++++++++++++
- .../moby/profiles/apparmor/apparmor.go        | 10 +++
- .../moby/profiles/apparmor/template.go        |  4 +
- 5 files changed, 130 insertions(+), 2 deletions(-)
+ .../moby/profiles/apparmor/apparmor.go        |  8 ++
+ .../moby/profiles/apparmor/template.go        | 17 ++++
+ 5 files changed, 141 insertions(+), 2 deletions(-)
  create mode 100644 pkg/aaparser/aaparser.go
 
 diff --git a/contrib/apparmor/main.go b/contrib/apparmor/main.go
@@ -251,10 +304,10 @@ index 0000000000..89b48b2dba
 +	return numericVersion, nil
 +}
 diff --git a/vendor/github.com/moby/profiles/apparmor/apparmor.go b/vendor/github.com/moby/profiles/apparmor/apparmor.go
-index d2d3f815bd..d7068f6920 100644
+index 3ac1d000ee..0c75f24079 100644
 --- a/vendor/github.com/moby/profiles/apparmor/apparmor.go
 +++ b/vendor/github.com/moby/profiles/apparmor/apparmor.go
-@@ -16,6 +16,8 @@
+@@ -14,6 +14,8 @@
  	"path/filepath"
  	"strings"
  	"text/template"
@@ -263,59 +316,77 @@ index d2d3f815bd..d7068f6920 100644
  )
  
  // profileDirectory is the file store for AppArmor profiles and macros.
-@@ -33,6 +35,8 @@ type profileData struct {
- 	Imports []string
- 	// InnerImports defines the AppArmor functions to import in the profile.
- 	InnerImports []string
-+	// Version is the {major, minor, patch} version of apparmor_parser as a single number.
-+	Version int
- }
- 
- // generate creates an AppArmor profile from ProfileData.
-@@ -61,6 +65,12 @@ func generate(p *profileData, out io.Writer, macroExistsFn func(string) bool) er
- 		p.InnerImports = append(p.InnerImports, "#include <abstractions/base>")
+@@ -45,6 +47,12 @@ func generate(p *profileData, out io.Writer, macroExistsFn func(string) bool) er
+ 		p.innerImports = append(p.innerImports, "#include <abstractions/base>")
  	}
  
 +	ver, err := aaparser.GetVersion()
 +	if err != nil {
 +		return err
 +	}
-+	p.Version = ver
++	p.version = ver
 +
  	return compiled.Execute(out, p)
  }
  
 diff --git a/vendor/github.com/moby/profiles/apparmor/template.go b/vendor/github.com/moby/profiles/apparmor/template.go
-index 71a1899f21..04874b826a 100644
+index 1bc52776b2..def4f1ffd9 100644
 --- a/vendor/github.com/moby/profiles/apparmor/template.go
 +++ b/vendor/github.com/moby/profiles/apparmor/template.go
-@@ -39,6 +39,7 @@
-   capability,
-   file,
-   umount,
+@@ -75,6 +75,7 @@
+   deny /sys/devices/virtual/powercap/** rwklx,
+   deny /sys/kernel/security/** rwklx,
+ 
 +{{if ge .Version 208096}}
    # Host (privileged) processes may send signals to container processes.
    signal (receive) peer=unconfined,
    # runc may send signals to container processes (for "docker stop").
-@@ -49,6 +50,7 @@
-   signal (receive) peer="{{.DaemonProfile}}",
+@@ -85,15 +86,22 @@
+   signal (receive) peer={{.DaemonProfile}},
    # Container processes may send signals amongst themselves.
-   signal (send,receive) peer="{{.Name}}",
+   signal (send,receive) peer={{.PeerName}},
 +{{end}}
- 
-   deny @{PROC}/* w,   # deny write for all files directly in /proc (not in a subdir)
-   # deny write to files not in /proc/<number>/** or /proc/sys/**
-@@ -69,8 +71,10 @@
-   deny /sys/devices/virtual/powercap/** rwklx,
-   deny /sys/kernel/security/** rwklx,
- 
++{{if ge .Version 300000}}
+   # With kernel.apparmor_restrict_unprivileged_unconfined=1, an unprivileged
+   # profile change is converted to stacking, producing a stacked label such
+   # as "<name>//&unconfined".
+   # Allow signals to peers with this stacked label as well.
+   signal (send,receive) peer={{.StackedPeerName "unconfined"}},
++{{end}}
 +{{if ge .Version 208095}}
-   # allow processes within the container to trace each other,
-   # provided all other LSM and yama setting allow it.
-   ptrace (trace,tracedby,read,readby) peer="{{.Name}}",
+   # allow processes within the container to trace each other, provided all other LSM and yama settings allow it.
+   ptrace (trace,tracedby,read,readby) peer={{.PeerName}},
++{{end}}
++{{if ge .Version 300000}}
+   # Same stacked-label peer as the signal rule above.
+   ptrace (trace,tracedby,read,readby) peer={{.StackedPeerName "unconfined"}},
 +{{end}}
  }
  `
+ 
+@@ -109,6 +117,8 @@ type profileData struct {
+ 	imports []string
+ 	// innerImports defines the AppArmor functions to import in the profile.
+ 	innerImports []string
++	// version is the {major, minor, patch} version of apparmor_parser as a single number.
++	version int
+ }
+ 
+ // Abi returns the AppArmor ABI version used by the profile.
+@@ -116,6 +126,13 @@ func (d profileData) Abi() string {
+ 	return d.abi
+ }
+ 
++// Version returns the {major, minor, patch} version of apparmor_parser as a
++// single number, used to gate template features not supported by older
++// apparmor_parser releases.
++func (d profileData) Version() int {
++	return d.version
++}
++
+ // Name returns the quoted AppArmor profile name.
+ func (d profileData) Name() string {
+ 	return quoteProfileName(d.name)
 -- 
 2.54.0
 
