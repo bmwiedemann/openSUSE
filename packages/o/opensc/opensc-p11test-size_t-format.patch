@@ -1,0 +1,17 @@
+p11test: use %zu for size_t in the truncate error message
+
+The second %lu formats strlen(), which returns size_t. On 32-bit (i586)
+size_t is unsigned int, so -Werror=format fails the build. Use %zu, which
+is correct on both 32-bit and 64-bit. Not fixed in upstream master yet.
+
+--- a/src/tests/p11test/p11test_case_secret.c
++++ b/src/tests/p11test/p11test_case_secret.c
+@@ -187,7 +187,7 @@
+ 	int rv = 0;
+ 
+ 	if (message_length > strlen(MESSAGE_TO_SIGN)) {
+-		fail_msg("Truncate (%lu) is longer than the actual message (%lu)",
++		fail_msg("Truncate (%lu) is longer than the actual message (%zu)",
+ 			message_length, strlen(MESSAGE_TO_SIGN));
+ 		return 0;
+ 	}

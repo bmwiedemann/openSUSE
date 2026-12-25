@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec 24 08:21:00 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Drop baselibs.conf: there is no need for biarch support of this package.
+
+-------------------------------------------------------------------
+Wed Dec 16 13:55:41 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Fix the p11test truncate error format for 32-bit: use %zu for
+  strlen() (size_t) instead of %lu. This unbreaks the i586 build.
+  Add opensc-p11test-size_t-format.patch.
+
+-------------------------------------------------------------------
 Thu Nov 26 10:54:18 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream unit and integration tests with --enable-cmocka

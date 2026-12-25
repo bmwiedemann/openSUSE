@@ -25,7 +25,6 @@ Summary:        Smart Card Utilities
 License:        LGPL-2.1-or-later
 URL:            https://github.com/OpenSC/OpenSC/wiki
 Source:         https://github.com/OpenSC/OpenSC/releases/download/%{version}/%{name}-%{version}.tar.gz
-Source1:        baselibs.conf
 Source2:        %{name}-rpmlintrc
 # Register with p11-kit
 # https://web.archive.org/web/20111225073733/http://www.opensc-project.org/opensc/ticket/390
@@ -34,6 +33,8 @@ Patch0:         opensc-gcc11.patch
 Patch1:         opensc-docbook-xsl-fix.patch
 # CVE-2026-10275: global buffer overflow during key pair generation tests due to missing input validation [bsc#1267246]
 Patch2:         opensc-CVE-2026-10275.patch
+# PATCH-FIX-UPSTREAM: p11test uses %lu for strlen() (size_t), which fails on i586 (-Werror=format)
+Patch3:         opensc-p11test-size_t-format.patch
 BuildRequires:  automake
 BuildRequires:  docbook-xsl-stylesheets
 BuildRequires:  libxslt
