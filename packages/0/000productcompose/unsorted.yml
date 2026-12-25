@@ -1590,6 +1590,8 @@ unsorted:
   - blobby 
   - blobwars 
   - blobwars-lang 
+  - blockattack 
+  - blockattack-data 
   - blockout 
   - blockzone-fonts 
   - blog-devel 
@@ -5995,6 +5997,9 @@ unsorted:
   - ghc-indexed-traversable-instances 
   - ghc-indexed-traversable-instances-devel 
   - ghc-indexed-traversable-instances-doc 
+  - ghc-insert-ordered-containers 
+  - ghc-insert-ordered-containers-devel 
+  - ghc-insert-ordered-containers-doc 
   - ghc-integer-conversion 
   - ghc-integer-conversion-devel 
   - ghc-integer-conversion-doc 
@@ -11892,6 +11897,7 @@ unsorted:
   - liballegro_video5_2 
   - liballegro_video5_2-devel 
   - libalternatives-devel 
+  - libalternatives-test 
   - libalternatives-unit-test-helper 
   - libalure1 
   - libalut0 
@@ -14900,8 +14906,8 @@ unsorted:
   - libnfc-tools 
   - libnfc6 
   - libnfd1 
-  - libnfdump-1_7_10 
-  - libnffile-1_7_10 
+  - libnfdump-1_7_11 
+  - libnffile-1_7_11 
   - libnfnetlink-devel 
   - libnfnetlink0-32bit 
   - libnfs-devel 
@@ -17613,6 +17619,7 @@ unsorted:
   - llama-swap 
   - llamacpp 
   - llamacpp-devel 
+  - llamacpp-tests 
   - lld 
   - lld18 
   - lld19 
@@ -23657,6 +23664,7 @@ unsorted:
   - powerline-docs 
   - powerline-fonts 
   - powerline-go 
+  - powerline-tests 
   - powerman 
   - powerman-devel 
   - powermanga 
@@ -26146,7 +26154,7 @@ unsorted:
   - python313-gwyfile 
   - python313-h5netcdf 
   - python313-h5py 
-  - python313-h5py-openmpi4 
+  - python313-h5py-openmpi5 
   - python313-habanero 
   - python313-hammett 
   - python313-handy-archives 
@@ -30293,7 +30301,7 @@ unsorted:
   - python314-h2 
   - python314-h5netcdf 
   - python314-h5py 
-  - python314-h5py-openmpi4 
+  - python314-h5py-openmpi5 
   - python314-habanero 
   - python314-hammett 
   - python314-handy-archives 
@@ -33655,6 +33663,7 @@ unsorted:
   - renovate-pretty-log 
   - replacer 
   - replacer-javadoc 
+  - repomaid 
   - reprepro 
   - reproc-devel 
   - reproducible-faketools 
@@ -45894,6 +45903,7 @@ unsorted:
   - tpm2-0-tss-devel 
   - tpm2-openssl 
   - tpm2-pkcs11 
+  - tpm2-pkcs11-tests 
   - tpm2-totp 
   - tpm2-tss-engine 
   - tpm2-tss-engine-bash-completion 
