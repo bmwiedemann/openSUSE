@@ -506,4 +506,12 @@
     <comment>1</comment>
     <requestid>1403849</requestid>
   </revision>
+  <revision rev="62" vrev="1">
+    <srcmd5>5224a782f202f45aed24e69b39ec7ac1</srcmd5>
+    <version>6.140.1</version>
+    <time>1798221755</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 6.140.1</comment>
+    <requestid>1408174</requestid>
+  </revision>
 </revisionlist>

@@ -18,10 +18,10 @@
 
 # After Qt 6.12 release, QtWebEngine has a different version scheme that includes the Chromium base version
 # (https://www.qt.io/blog/qt-webengine-will-release-separate)
-%define tar_version 6.140.0
+%define tar_version 6.140.1
 %define short_version 6.140
 #
-%define real_version 6.140.0
+%define real_version 6.140.1
 %define tar_name qtwebengine-everywhere-src
 %define tar_suffix %{nil}
 # QtWebengine supports building against the latest Qt LTS release
@@ -39,10 +39,12 @@
 #
 %if 0%{?suse_version} >= 1699
 %bcond_without system_openh264
+# QtWebEngine 6.140.1 wants ICU >= 78
+%bcond_without system_icu
 %endif
 #
 Name:           qt6-webengine%{?pkg_suffix}
-Version:        6.140.0
+Version:        6.140.1
 Release:        0
 Summary:        Web browser engine for Qt applications
 License:        GPL-2.0-only OR LGPL-3.0-only OR GPL-3.0-only
@@ -115,8 +117,10 @@ BuildRequires:  pkgconfig(glib-2.0) >= 2.32.0
 BuildRequires:  pkgconfig(glproto)
 BuildRequires:  pkgconfig(harfbuzz) >= 4.3.0
 BuildRequires:  pkgconfig(harfbuzz-subset) >= 4.3.0
-BuildRequires:  pkgconfig(icu-i18n) >= 71
-BuildRequires:  pkgconfig(icu-uc) >= 71
+%if %{with system_icu}
+BuildRequires:  pkgconfig(icu-i18n) >= 78
+BuildRequires:  pkgconfig(icu-uc) >= 78
+%endif
 BuildRequires:  pkgconfig(lcms2)
 BuildRequires:  pkgconfig(libavcodec) >= 60.31.102
 BuildRequires:  pkgconfig(libavformat) >= 60.16.100
@@ -370,7 +374,9 @@ sed -e 's/cflags = \[\]/cflags = \[ \"-mno-outline-atomics\" \]/' -i ./src/3rdpa
   -DFEATURE_webengine_printing_and_pdf:BOOL=TRUE \
   -DFEATURE_webengine_proprietary_codecs:BOOL=TRUE \
   -DFEATURE_webengine_system_ffmpeg:BOOL=TRUE \
+%if %{with system_icu}
   -DFEATURE_webengine_system_icu:BOOL=TRUE \
+%endif
   -DFEATURE_webengine_system_libvpx:BOOL=TRUE \
 %if %{with system_openh264}
   -DFEATURE_webengine_system_openh264:BOOL=TRUE \
