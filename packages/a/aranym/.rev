@@ -425,4 +425,41 @@
     instruction, and FCMP and FTST keep the accrued exception byte and the (forwarded request 1405796 from AndreasSchwab)</comment>
     <requestid>1405797</requestid>
   </revision>
+  <revision rev="50" vrev="1">
+    <srcmd5>97c61c10b400bb4cb58921d4fa8ff242</srcmd5>
+    <version>2.2.0</version>
+    <time>1798221812</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to aranym 2.2.0
+  Running a program:
+  ------------------
+  * &quot;aranym FILE&quot; starts an Atari program (PRG, APP, TOS, TTP, GTP) as soon
+    as EmuTOS or TOS has booted. FILE can also be a ZIP archive with the
+    program and its files (up to about 20 MB unpacked), or a floppy image
+    to boot from. The program runs from drive A:, and what it saves there
+    is lost when ARAnyM exits. The config file is not changed. See
+    &quot;RUNNING A PROGRAM&quot; in aranym(1)
+  * TOS and EmuTOS still boot from a bootable hard disk first: hold
+    Alternate while they boot to skip it, or switch the disk off for this
+    run with --option IDE0:Present:No
+  * TOS skips its hard disk spin-up delay (NVRAM, 32 seconds by default)
+    and the memory test when running a program
+  * ZIP archives need zlib (optional), so configure now looks for it in
+    every build, not only with --enable-lilo or --enable-netbsd
+  AArch64 JIT:
+  ------------
+  * JITCacheSize is limited to 131070 KB: generated code can only jump
+    128 MB far, and with a larger cache ARAnyM crashed once the
+    translations filled it beyond that
+  * when the host refuses memory that is both writable and executable
+    (SELinux deny_execmem, PaX MPROTECT), ARAnyM falls back to the
+    interpreter instead of aborting at start
+  * translated code checks for pending interrupts, STOP and trace at the
+    end of every block, as the x86 JIT does, not only when its time slice
+    runs out
+  * switching the FPU JIT on or off at run time drops all translated code,
+    also with JITLazyFlush
+  CPU and both JITs: (forwarded request 1408640 from AndreasSchwab)</comment>
+    <requestid>1408641</requestid>
+  </revision>
 </revisionlist>

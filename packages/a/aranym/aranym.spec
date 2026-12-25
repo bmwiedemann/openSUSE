@@ -17,15 +17,14 @@
 
 
 Name:           aranym
-Version:        2.1.0
+Version:        2.2.0
 Release:        0
 Summary:        Atari Running on Any Machine
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 Group:          System/Emulators/Other
-URL:            http://aranym.github.io/
-Source:         https://github.com/aranym/aranym/releases/download/ARANYM_2_1_0/aranym-%{version}.tar.gz
+URL:            https://aranym.github.io/
+Source:         https://github.com/aranym/aranym/releases/download/ARANYM_2_2_0/aranym-%{version}.tar.gz
 Source1:        https://downloads.sourceforge.net/aranym/afros812.zip
-Patch1:         aratapif.patch
 BuildRequires:  automake
 BuildRequires:  gcc-c++
 BuildRequires:  mpfr-devel

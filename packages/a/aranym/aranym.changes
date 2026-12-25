@@ -1,4 +1,86 @@
 -------------------------------------------------------------------
+Fri Dec 25 12:46:20 UTC 2026 - Andreas Schwab <schwab@linux-m68k.org>
+
+- Update to aranym 2.2.0
+
+  Running a program:
+  ------------------
+  * "aranym FILE" starts an Atari program (PRG, APP, TOS, TTP, GTP) as soon
+    as EmuTOS or TOS has booted. FILE can also be a ZIP archive with the
+    program and its files (up to about 20 MB unpacked), or a floppy image
+    to boot from. The program runs from drive A:, and what it saves there
+    is lost when ARAnyM exits. The config file is not changed. See
+    "RUNNING A PROGRAM" in aranym(1)
+  * TOS and EmuTOS still boot from a bootable hard disk first: hold
+    Alternate while they boot to skip it, or switch the disk off for this
+    run with --option IDE0:Present:No
+  * TOS skips its hard disk spin-up delay (NVRAM, 32 seconds by default)
+    and the memory test when running a program
+  * ZIP archives need zlib (optional), so configure now looks for it in
+    every build, not only with --enable-lilo or --enable-netbsd
+
+  AArch64 JIT:
+  ------------
+  * JITCacheSize is limited to 131070 KB: generated code can only jump
+    128 MB far, and with a larger cache ARAnyM crashed once the
+    translations filled it beyond that
+  * when the host refuses memory that is both writable and executable
+    (SELinux deny_execmem, PaX MPROTECT), ARAnyM falls back to the
+    interpreter instead of aborting at start
+  * translated code checks for pending interrupts, STOP and trace at the
+    end of every block, as the x86 JIT does, not only when its time slice
+    runs out
+  * switching the FPU JIT on or off at run time drops all translated code,
+    also with JITLazyFlush
+
+  CPU and both JITs:
+  ------------------
+  * an EmulOp that raises an exception no longer moves the PC past the
+    EMULOP afterwards, which returned from the exception to a wrong address
+    (all hosts but AArch64)
+  * the JIT control EmulOp reports the instruction cache state correctly
+    (it always said off), so a program that writes that state back no
+    longer switches the JIT translation off
+  * a CPU reset drops the translated code, as the instruction cache is off
+    after it
+  * x86 JIT: with the trace bit set (after RTE or MOVE to SR), the trace
+    exception comes after the first instruction, not after a whole block of
+    translated code
+  * x86-64 JIT: about 1 in 130 starts on Linux aborted with "malloc.c:
+    sysmalloc: assertion failed", because the heap could be placed where
+    the Atari memory is mapped
+  * x86-64 JIT: no longer crashes at start on hosts where /dev is mounted
+    noexec. Since 2023 configure failed its memory allocator tests, so the
+    JIT code was mapped from /dev/zero, which can't be executable there
+
+  Other changes:
+  --------------
+  * TOS no longer waits 10 seconds at boot when there is no IDE drive
+  * EmuTOS is no longer patched in memory. Images too old to report their
+    Line-A address still boot, but ARAnyM prints a warning and can't follow
+    the Atari mouse position with them. The Shift key check of EmuTOS at
+    boot works again
+  * the mouse leaves the window at the right and bottom edge in low Atari
+    resolutions too (such as the 320x200 desktop of TOS), and the Atari
+    pointer appears where the host pointer enters a centered,
+    pixel-doubled or zoomed screen
+  * after grabbing the mouse, the Atari pointer appears at the host pointer
+    at once, not only when the mouse moves (#128)
+  * the blitter copies from the whole 1 MB of ROM, not only from the first
+    512 KB, so the EmuTOS logo shows in the desktop info dialog with the
+    1 MB EmuTOS image that ARAnyM downloads (#134)
+  * the opcode $a0ff raises the Line-A exception like the other $Axxx
+    opcodes; an Atari program could crash ARAnyM with it
+  * ARAnyM builds again on 32-bit ARM with glibc 2.43 (#129) and on 32-bit
+    x86 (#130)
+  * the FPU JIT code for 32-bit ARM, which was never built, is gone
+  * CI runs new regression programs on the AArch64 and x86-64 JITs,
+    comparing them with the interpreter (tests/jit-guest); on AArch64 also
+    with a JITCacheSize beyond the limit and with writable and executable
+    memory refused
+- aratapif.patch: removed
+
+-------------------------------------------------------------------
 Sun Dec 13 22:06:56 UTC 2026 - Andreas Schwab <schwab@linux-m68k.org>
 
 - aratapif.patch: fix build for x86-32
