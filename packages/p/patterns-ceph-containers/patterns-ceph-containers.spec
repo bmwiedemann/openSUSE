@@ -1,7 +1,7 @@
 #
 # spec file for package patterns-ceph-containers
 #
-# Copyright (c) 2022 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -21,10 +21,9 @@ Version:        1.0
 Release:        0
 Summary:        Patterns for the Ceph containers
 License:        MIT
-Group:          Metapackages
 URL:            https://github.com/openSUSE/patterns
-Source:         %name-rpmlintrc
-ExclusiveArch:  x86_64 %arm32 aarch64 ppc64le s390x riscv64
+Source:         %{name}-rpmlintrc
+ExclusiveArch:  x86_64 %{arm32} aarch64 ppc64le s390x riscv64
 
 %description
 This is an internal package that is used to create the patterns as part
@@ -33,13 +32,12 @@ not make sense.
 
 %package ceph_base
 Summary:        Ceph base
-Group:          Metapackages
 Provides:       pattern() = ceph_base
 Provides:       pattern-category() = Containers
-Provides:       pattern-icon() = yast-iscsi-client
-Provides:       pattern-order() = 3000
+Provides:       pattern-icon() = pattern-generic
+Provides:       pattern-order() = 2990
 Provides:       pattern-visible()
-Requires:       ca-certificates
+# SECTION Ceph components
 Requires:       ceph
 Requires:       ceph-base
 Requires:       ceph-common
@@ -57,16 +55,21 @@ Requires:       ceph-osd
 Requires:       ceph-prometheus-alerts
 Requires:       ceph-radosgw
 Requires:       cephadm
+Requires:       rbd-mirror
+Requires:       rbd-nbd
+Requires:       tcmu-runner-handler-rbd
+# /SECTION
+# SECTION System support
+Requires:       ca-certificates
 Requires:       e2fsprogs
 Requires:       gptfdisk
 Requires:       kmod
 Requires:       lvm2
-Requires:       rbd-mirror
-Requires:       rbd-nbd
-Requires:       tcmu-runner-handler-rbd
+# /SECTION
 
 %description ceph_base
-This provides the base for the Ceph, Rook, Ceph CSI driver packages and containers.
+This provides the base for the Ceph, Rook, Ceph CSI driver packages and
+containers.
 
 %prep
 # empty on purpose
@@ -75,8 +78,8 @@ This provides the base for the Ceph, Rook, Ceph CSI driver packages and containe
 # empty on purpose
 
 %install
-mkdir -p %buildroot/usr/share/doc/packages/patterns-ceph-containers/
-echo 'This file marks the pattern ceph-base to be installed.' >%buildroot/usr/share/doc/packages/patterns-ceph-containers/ceph_base.txt
+mkdir -p %{buildroot}%{_docdir}/patterns-ceph-containers/
+echo 'This file marks the pattern ceph-base to be installed.' >%{buildroot}%{_docdir}/patterns-ceph-containers/ceph_base.txt
 
 %files ceph_base
 %dir %{_docdir}/patterns-ceph-containers
