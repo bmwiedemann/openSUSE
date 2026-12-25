@@ -17,7 +17,7 @@
 
 
 Name:           gap-resclasses
-Version:        4.8.0
+Version:        4.8.1
 Release:        0
 Summary:        GAP: Set-Theoretic Computations with Residue Classes
 License:        GPL-2.0-or-later
