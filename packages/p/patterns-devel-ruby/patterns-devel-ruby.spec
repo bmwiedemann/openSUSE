@@ -1,7 +1,7 @@
 #
-# spec file for package patterns-openSUSE
+# spec file for package patterns-devel-ruby
 #
-# Copyright (c) 2017 SUSE LINUX GmbH, Nuernberg, Germany.
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -12,23 +12,19 @@
 # license that conforms to the Open Source Definition (Version 1.9)
 # published by the Open Source Initiative.
 
-# Please submit bugfixes or comments via http://bugs.opensuse.org/
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
 
 %bcond_with betatest
-
 Name:           patterns-devel-ruby
-Version:        20170319
+Version:        20261030
 Release:        0
 Summary:        Patterns for Installation (Ruby devel)
 License:        MIT
-Group:          Metapackages
-Url:            https://github.com/openSUSE/patterns
+URL:            https://github.com/openSUSE/patterns
 Source0:        %{name}-rpmlintrc
-BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  patterns-rpm-macros
-
 
 %description
 This is an internal package that is used to create the patterns as part
@@ -42,30 +38,26 @@ This particular package contains the Ruby development pattern.
 %package devel_ruby
 %pattern_development
 Summary:        Ruby Development
-Group:          Metapackages
 Provides:       pattern() = devel_ruby
 Provides:       pattern-icon() = pattern-ruby-devel
 Provides:       pattern-order() = 3420
 Provides:       pattern-visible()
-
+# SECTION Runtime
 Requires:       ruby
 Requires:       rubygems
-Suggests:       ruby-devel
-Suggests:       ruby-doc-html
-Suggests:       ruby-doc-ri
-Suggests:       ruby-examples
-Suggests:       rubygem-mysql
-Suggests:       rubygem-racc
-Suggests:       rubygem-ruby-fcgi
-Suggests:       ruby-test-suite
-Suggests:       ruby-tk
+# /SECTION
+# SECTION Development tools
+Recommends:     ruby-devel
+Recommends:     rubygem(bundler)
+# /SECTION
 
 %description devel_ruby
-Tools and libraries for software development using the Ruby programming language.
+Tools and libraries for software development using the Ruby
+programming language.
 
 %files devel_ruby
-%dir /usr/share/doc/packages/patterns
-/usr/share/doc/packages/patterns/devel_ruby.txt
+%dir %{_docdir}/patterns
+%{_docdir}/patterns/devel_ruby.txt
 
 ################################################################################
 
@@ -74,6 +66,7 @@ Tools and libraries for software development using the Ruby programming language
 %build
 
 %install
-mkdir -p $RPM_BUILD_ROOT/usr/share/doc/packages/patterns/
-echo 'This file marks the pattern devel_ruby to be installed.' > $RPM_BUILD_ROOT/usr/share/doc/packages/patterns/devel_ruby.txt
+mkdir -p %{buildroot}%{_docdir}/patterns/
+echo 'This file marks the pattern devel_ruby to be installed.' > %{buildroot}%{_docdir}/patterns/devel_ruby.txt
 
+%changelog

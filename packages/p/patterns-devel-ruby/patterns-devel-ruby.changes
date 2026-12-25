@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Fri Oct 30 19:44:29 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Set Version to 20261030.
+- Pattern Suggests were the DVD pull mechanism of 2008, but that mechanism is
+  dead: pattern Suggests land on no current install media, every product, so
+  dropping them changes the installed set not at all today.
+- Refresh the Ruby development pattern: promote ruby-devel to Recommends, add
+  rubygem(bundler), and drop the unresolvable Suggests list (ruby-doc-html,
+  ruby-doc-ri, ruby-examples, rubygem-mysql, rubygem-racc, rubygem-ruby-fcgi,
+  ruby-test-suite, ruby-tk); rake and racc already ship with ruby itself, so no
+  separate entries are needed.
+- Format with spec-cleaner 1.3.1: drop the Group tags, fix the copyright header,
+  group dependencies into labelled sections, and rewrap the devel_ruby
+  description.
+
+-------------------------------------------------------------------
 Sun Sep 30 01:03:40 UTC 2018 - Stasiek Michalski <hellcp@mailbox.org>
 
 - Change icon for Ruby devel pattern. (boo#1039994)
@@ -7,3 +23,4 @@ Sun Sep 30 01:03:40 UTC 2018 - Stasiek Michalski <hellcp@mailbox.org>
 Thu Mar 16 06:15:40 UTC 2017 - sflees@suse.de
 
 - Create new package from old unified patterns package
+
