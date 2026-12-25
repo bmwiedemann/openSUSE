@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Fri Dec 25 10:14:38 UTC 2026 - Alessio Biancalana <dottorblaster@opensuse.org>
+
+- Update to version 0.15.2:
+  * chore: prepare for release 0.15.2
+  * build: add version bump script and document releases
+  * ci: create draft releases with all files, including the deb
+  * build: modernize Debian packaging
+  * fix: warnings from `cargo clippy`
+  * fix: correct option name and missing keys in help screen
+  * chore: update readme
+  * build: fix make all, static NVIDIA builds and macOS uninstall
+  * chore: update changelog
+  * ci: lock actions
+  * ci: cancel outdated PR runs and use prebuilt cargo-audit
+  * chore: bump event-listener to 5.4.2 to fix unsoundness advisory
+  * chore: update serde dependencies to fix audit
+  * chore: upgrade rust_decimal to drop vulnerable rkyv
+  * chore: upgrade serde_json to fix advisory
+  * chore: upgrade ratatui to 0.30 to pull in patched lru
+  * chore: bump bytes to 1.12.2 to fix security advisory
+  * fix: fixes duplicated line that would accumulate enc utilization and skip sm (#199)
+  * fix: unify CPU and GPU temperature formatting (#197)
+  * chore: remove old mock code
+  * fix: zero out gpu metrics; accumulate over all cards for others
+  * fix: nice comparator
+  * fix: gate these as gpu, too
+  * use gpu
+  * feat: improve coloring of `MEM` and `SWP` in CPUs
+
+-------------------------------------------------------------------
 Mon Sep 07 07:48:22 UTC 2026 - Alessio Biancalana <dottorblaster@opensuse.org>
 
 - Update to version 0.15.1:
