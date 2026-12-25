@@ -1269,4 +1269,33 @@ This update also contains a patch for usability improvement for 13.1. (forwarded
     <comment>1</comment>
     <requestid>1403279</requestid>
   </revision>
+  <revision rev="143" vrev="3">
+    <srcmd5>32404d5c0c81ad171763f468409380e8</srcmd5>
+    <version>1.5.35</version>
+    <time>1798221767</time>
+    <user>dimstar_suse</user>
+    <comment>Add the ibus-tests subpackage with the upstream installed tests from
+the same tarball, so QE and openQA run them against the installed
+package instead of maintaining separate tests.
+
+Run them with gnome-desktop-testing-runner ibus. ibus-tests requires
+ibus, ibus-gtk3, gnome-desktop-testing, dbus-1-daemon, glibc-locale,
+glib2-tools, which, util-linux, coreutils, grep, sed, setxkbmap,
+xkeyboard-config and xprop. The 14 test programs exercise the installed
+daemon, library and data, not the build tree.
+
+Tumbleweed x86_64/i586 and Factory ppc64le build and carry ibus-tests.
+On the OBS-built Tumbleweed x86_64 binaries the run reports 14 passed
+and 0 failed headless, where xkb-latin-layouts, ibus-compose-locales
+and ibus-share print named TAP skips for the missing display and
+machine-id. Under xvfb with icewm the display tests run, including the
+six ibus-compose locale variants that the build-time %check disables,
+and only ibus-share stays skipped.
+
+Leap 16.0/16.1 build the main package without ibus-tests because
+gnome-desktop-testing is not in those repositories. zSystems s390x,
+RISCV riscv64 and ARM armv7l do not build in the devel project either
+(blocked dependencies or broken), and ARM aarch64 is still scheduled. (forwarded request 1406070 from bzoltan1)</comment>
+    <requestid>1408260</requestid>
+  </revision>
 </revisionlist>

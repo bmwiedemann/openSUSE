@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 14:48:32 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the ibus-tests subpackage with the upstream installed tests
+  for Tumbleweed and Factory. Run them with
+  gnome-desktop-testing-runner ibus.
+
+-------------------------------------------------------------------
 Mon Nov 30 18:07:11 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Run the upstream unit tests in %check (make check under
