@@ -1,0 +1,15 @@
+-------------------------------------------------------------------
+Sun Sep  6 13:09:40 UTC 2026 - Yunhe Guo <i@guoyunhe.me>
+
+- Update to new upstream release 1.0.4-5:
+  * Add LIBAPPIMAGE_SHARED_ONLY CMake option to build only the
+    shared library and hashlib components
+  * Fix compilation with GCC 10 and Clang
+  * Fix missing const qualifiers in print_binary() and print_hex()
+  * Fix CMake option ordering and shared-only exported targets
+  * Fix Boost download URL
+
+-------------------------------------------------------------------
+Thu Jul 30 16:27:17 UTC 2020 - Matthias Mailänder <mailaender@opensuse.org>
+
+- initial packaging of version 1.0.3

@@ -1,0 +1,6 @@
+--- a/src/libappimage/utils/hashlib.h
++++ b/src/libappimage/utils/hashlib.h
+@@ -0,0 +1,3 @@
++#include <cstdint>
++#include <string>
++#include <vector>
