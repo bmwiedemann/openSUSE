@@ -22,7 +22,7 @@
 %endif
 
 Name:           qbittorrent
-Version:        5.3.1
+Version:        5.3.2
 Release:        0
 Summary:        A BitTorrent client in Qt
 License:        GPL-2.0-or-later
@@ -39,6 +39,7 @@ BuildRequires:  cmake >= 3.16
 BuildRequires:  fdupes
 BuildRequires:  hicolor-icon-theme
 %if 0%{?suse_version} > 1600
+BuildRequires:  libboost_charconv-devel
 %else
 %if 0%{?suse_version} > 1500
 BuildRequires:  libboost_system-devel

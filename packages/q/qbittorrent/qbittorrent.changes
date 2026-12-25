@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Fri Dec 25 07:07:59 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
+
+- Update to version 5.3.2
+  Bug fixes:
+  * Correctly update item-by-path mapping on folder renamed
+  * Ignore invalid port mapping handles
+  * Suppress the misleading Qt translation warning for English
+  * Fix crash when exiting after downloads complete
+  * Query torrent and files progress with the same granularity
+  * Avoid separate event loop in RaisedMessageBox static methods
+  * Fix crash when merging trackers to removed torrent
+  Web UI:
+  * Open Transfers if the saved tab is hidden
+  * Don't expire connections mid-request
+  Plugins:
+  * Expose TorrentOperatingMode to Lua
+  * Make ShareLimitsMode fields writable by Lua plugins
+  * Fix Lua functions cannot be called with some argument types
+  * Expose Tag to Lua
+
+-------------------------------------------------------------------
 Tue Nov 24 09:55:15 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
 
 - Update to version 5.3.1
