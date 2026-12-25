@@ -21,7 +21,7 @@
 %bcond_without gcc15
 %endif
 Name:           zathura-plugin-pdf-mupdf
-Version:        2026.12.22
+Version:        2026.12.23
 Release:        0
 Summary:        Zathura PDF support through MuPDF
 License:        Zlib
@@ -29,8 +29,6 @@ URL:            https://pwmt.org/projects/zathura-pdf-mupdf
 Source0:        %{url}/download/%{realname}-%{version}.tar.xz
 Source1:        %{url}/download/%{realname}-%{version}.tar.xz.asc
 Source2:        %{realname}.keyring
-# PATCH-FIX-UPSTREAM fix-open-document.patch https://github.com/pwmt/zathura-pdf-mupdf/commit/8b3067a038c6c0911fe0ed9f0252246304627403
-Patch0:         fix-open-document.patch
 BuildRequires:  AppStream
 BuildRequires:  c_compiler
 BuildRequires:  cmake

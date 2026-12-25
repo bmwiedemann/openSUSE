@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 25 05:44:02 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2026.12.23:
+  * Fix document opening failing with ZATHURA_ERROR_UNKNOWN:
+    initialise the error to ZATHURA_ERROR_OK (upstream commit
+    8b3067a0) and mark it with fz_var to fix the clobber warning
+  * Drop fix-open-document.patch, now included upstream
+
+-------------------------------------------------------------------
 Wed Dec 23 08:42:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2026.12.22:
