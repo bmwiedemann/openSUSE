@@ -371,4 +371,12 @@ unchanged; re-vendoring moves ansi-regex 6.3.0 -&gt; 6.4.0.
     <comment>Update picsart-gen-ai to 2.103.0: ai-sdk 7.78.0 inlined, kling draft-task extraction.</comment>
     <requestid>1408344</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>92da59c7a03b9c4821151e564c181d09</srcmd5>
+    <version>2.104.0</version>
+    <time>1798221781</time>
+    <user>dimstar_suse</user>
+    <comment>Update picsart-gen-ai to 2.104.0: inlined ai-sdk 7.80.0, two vendored floats, Node.js 22 floor stands.</comment>
+    <requestid>1408597</requestid>
+  </revision>
 </revisionlist>
