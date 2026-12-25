@@ -32,7 +32,7 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-Pygments%{psuffix}
-Version:        2.21.0
+Version:        2.21.1
 Release:        0
 Summary:        A syntax highlighting package written in Python
 License:        BSD-2-Clause

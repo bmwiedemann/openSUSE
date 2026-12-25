@@ -1,4 +1,144 @@
 -------------------------------------------------------------------
+Tue Dec 22 20:16:35 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
+
+- update to version 2.21.1:
+  * Fixed superlinear regex blowup bugs and infinite loops:
+    + Docker, Easytrieve, Org: Fix super-linear regex backtracking
+      on a keyword followed by a long run of whitespace (reported
+      by strnaier-cmyk and mootez-1337)
+    + Org: Fix quadratic running time on many unterminated blocks;
+      an unterminated block now extends to the end of the text
+      (reported by mootez-1337)
+    + APDL, Bash, Fish, Fortran, NCL, Pan, Tcsh: Fix exponential
+      regex backtracking on unterminated strings with escape
+      sequences (reported by webinstudio-plugins, Mucahic and
+      hoseinenddev)
+    + Wikitext: Fix infinite loop on <syntaxhighlight>,
+      <source> and <score> tags without a closing > (reported
+      by vanschelven)
+    + C#, Java, Groovy, Gosu, Ceylon, Xtend, Sarl, Tea, Nemerle,
+      X++, Thrift: Fix quadratic running time of method
+      detection on many lines of identifiers or whitespace
+      (reported by g4lb)
+    + Kuin: Fix exponential regex backtracking on unterminated
+      character literals containing many backslashes (reported
+      by BM2591)
+    + TADS 3: Fix exponential regex backtracking on line
+      comments containing many backslashes (reported by g4lb,
+      tatianahub and router0mail)
+    + Soong: Fix quadratic running time on long words that are
+      not part of a statement (reported by Epsilon0xCell)
+    + Zeek: Fix quadratic running time on long runs of digits
+      (reported by Epsilon0xCell)
+    + CDDL, Chapel, Factor, Objective-J, Rego, Rell,
+      Scala, Urbiscript: Fix exponential regex backtracking
+      on unterminated strings containing many backslashes
+      (reported by manus-pi, Mucahic, NotAFlightRisk,
+      hoseinenddev, avinashgogawale and plotarmordev, Chapel
+      also by mauriceng98)
+    + Urbiscript: Fix quadratic running time on unterminated
+      strings
+    + Common Lisp, Emacs Lisp: Fix exponential regex backtracking
+      on symbols containing a long run of dots (#3226, #3545)
+    + SPARQL, Turtle, ShExC: Fix quadratic running time on
+      long names that are not valid prefixed names (#3226,
+      reported by pontusj101)
+    + Maple: Fix exponential regex backtracking on unterminated
+      double-quoted strings and cubic running time on long runs of
+      single quotes (#3226, reported by frenzymadness and Mucahic)
+    + Jasmin: Fix infinite loop on malformed method descriptors
+      (#3619)
+    + Desktop file, INI, Systemd: Fix quadratic and cubic
+      running time on lines with long runs of whitespace and
+      on lines that are not assignments (reported by wsparks-vc)
+    + Smithy: Fix exponential regex backtracking on unterminated
+      strings containing newlines or backslashes (reported by
+      CodeAnt-AI-Security, mauriceng98 and Mucahic)
+    + Fantom, AutoIt, AutoHotkey: Fix quadratic running time
+      on long words and on long runs of whitespace (reported
+      by CodeAnt-AI-Security)
+    + Fix quadratic running time on long words or runs of digits
+      that no rule accepts, in about 60 lexers, among them
+      Terraform, Gnuplot, Makefile, JavaScript, TypeScript,
+      CoffeeScript, LiveScript, QML, Nix, Devicetree, LLVM,
+      OCaml, Bash Session and Luau (reported by redyank)
+    + Devicetree: Fix quadratic running time on long node names
+      and on long lists of comma-separated names (reported
+      by aweiaaaaa)
+    + Smarty: Fix quadratic running time of lexer detection
+      on many unterminated {if} or {foreach} tags (reported
+      by acorn421)
+    + Lasso+CSS: Fix quadratic running time of lexer detection
+      on long words (reported by mauriceng98)
+    + ApacheConf: Fix quadratic running time on unterminated
+      tags containing many < (reported by mohammedix88)
+    + Fancy, Registry: Fix exponential regex backtracking on
+      unterminated strings and regexes containing many backslashes
+      (reported by Mucahic)
+    + Minecraft schema: Fix infinite loop on lines starting
+      with <!-- (reported by zhangyan8216)
+    + LilyPond: Fix quadratic running time on long dotted names
+      (reported by aweiaaaaa)
+    + Csound document: Fix quadratic running time on sections
+      without a closing tag (reported by aweiaaaaa)
+    + HTML, XML, reStructuredText: Fix quadratic running time
+      on many unclosed comments, CDATA sections, processing
+      instructions and inline constructs; an unclosed comment now
+      extends to the end of the text (reported by VadimToptunov)
+    + C, C++, Objective-C, Logos, Python, Cython, GDScript,
+      Markdown, reStructuredText, Typst, scdoc, Perl6, Org
+      Mode, Wikitext, Singularity and others (about 40 lexers):
+      Fix quadratic running time on long runs of blank lines
+    + Agda, Idris, Hybris, IDL, Darcs Patch, Matlab, SAS, Stata,
+      IRC logs, Genshi Text, ucode, Kernel log, Earl Grey,
+      psql: Fix quadratic running time on long runs of blank lines
+    + Bash Session, Fantom: Fix quadratic running time on long
+      words with many colons
+    + HTTP: Fix quadratic running time on a long header name
+      without a colon
+    + Markdown: Fix quadratic running time on unclosed fenced
+      code blocks, which now extend to the end of the text;
+      a closing fence may be longer or have trailing blanks
+      (#3593, #3612)
+    + Janet: Fix quadratic and cubic running time on runs of
+      backticks without a closing run
+    + PHP: Fix quadratic running time on unterminated heredocs,
+      which now extend to the end of the text, and on heredocs
+      with many blank lines; the closing label may be followed
+      by punctuation (#3594, #3611)
+    + Batch: Fix exponential regex backtracking on many caret
+      escapes in an if operand (#3274, #3275, reported by
+      ekanshul)
+    + TNT: Fix infinite loop on malformed input without a
+      trailing newline when ensurenl is false (#3418, reported
+      by archetelos)
+    + IRC formatter: Fix infinite loop when a custom colorscheme
+      has no entry for the root token (#3641, #3642, reported
+      by DawnofGenX)
+  * Fixed bugs:
+    + Docker: Recognize the alternative file names Dockerfile.*,
+      *.dockerfile, Containerfile, Containerfile.* and
+      *.containerfile and the text/x-dockerfile MIME type
+      (#2870, #3257, reported by bhaveshpatel640)
+    + YAML: Recognize the registered application/yaml MIME type
+      (#3515, #3516, reported by dongyikuan919)
+    + Markdown: Recognize the standard text/markdown MIME type
+      (#3296, #3299, reported by NicolasGoeddel)
+    + Fix the ansiyellow color, which was a blue-purple and
+      not dark yellow (#3302, #3416, reported by BenjyWiener)
+    + Batch: Recognize variable expansions with substring or
+      replacement syntax (%var:~0,1%) inside a token (#3274,
+      #3275)
+    + Docker: Fix closing brackets inside JSON string arguments
+      of CMD and similar instructions (#3629)
+    + Urbiscript: Fix crash on binary blobs whose size exceeds
+      the remaining text
+    + AutoHotkey: Fix indented */ not ending a block comment,
+      and hotkeys not being recognized after a non-blank line;
+      indentation is now lexed as whitespace
+    + Java: Fix indented default: and labels not being recognized
+
+-------------------------------------------------------------------
 Mon Aug 17 14:35:30 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
 
 - update to 2.21.0:
