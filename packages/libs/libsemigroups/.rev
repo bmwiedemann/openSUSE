@@ -395,4 +395,12 @@
     <comment>- Update to release 3.6.4</comment>
     <requestid>1405259</requestid>
   </revision>
+  <revision rev="50" vrev="1">
+    <srcmd5>c7ad2d5540cb930448ebba53fe0869c4</srcmd5>
+    <version>3.7.0</version>
+    <time>1798221771</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to release 3.7.0</comment>
+    <requestid>1408497</requestid>
+  </revision>
 </revisionlist>

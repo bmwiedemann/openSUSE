@@ -18,7 +18,7 @@
 
 Name:           libsemigroups
 %define lname	libsemigroups3
-Version:        3.6.4
+Version:        3.7.0
 Release:        0
 Summary:        Library with algorithms for computing finite and finitely presented semigroups
 License:        GPL-3.0-or-later
@@ -32,8 +32,8 @@ BuildRequires:  backward-cpp-devel
 BuildRequires:  gcc-c++ >= 9
 BuildRequires:  libtool
 BuildRequires:  pkgconfig(eigen3)
-%if 0%{?suse_version} >= 1600
-BuildRequires:  pkgconfig(fmt) >= 10.1
+%if 0%{?suse_version} >= 1690
+BuildRequires:  pkgconfig(fmt) >= 12.1
 %endif
 Provides:       bundled(magic_enum)
 Provides:       bundled(rx-ranges)
@@ -77,7 +77,7 @@ autoreconf -fi
 # hpcombi requires AVX-256, which is not guaranteed to exist everywhere
 %configure \
 	--enable-eigen --with-external-eigen \
-%if 0%{?suse_version} >= 1600
+%if 0%{?suse_version} >= 1690
 	--enable-fmt --with-external-fmt \
 %endif
 %if 0%{?suse_version} >= 1690
