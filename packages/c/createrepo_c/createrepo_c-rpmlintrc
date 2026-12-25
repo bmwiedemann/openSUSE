@@ -1,0 +1,1 @@
+addFilter(r'createrepo_c-tests.*zero-length .*/createrepo_c-tests/testdata/(compressed_files/00_plain\.(txt|foo0|foo4)|test_files/empty_file)$')

@@ -52,6 +52,8 @@ License:        GPL-2.0-or-later
 Group:          System/Packages
 URL:            https://github.com/rpm-software-management/createrepo_c
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
+Source1:        createrepo_c-tests-run
+Source2:        createrepo_c-rpmlintrc
 BuildRequires:  bash-completion
 BuildRequires:  cmake >= 3.7.0
 BuildRequires:  doxygen
@@ -139,6 +141,19 @@ Obsoletes:      python2-%{name} < 0.12.0
 %description -n python3-%{name}
 The Python 3 bindings for the createrepo_c library.
 
+%if %{with tests}
+%package tests
+Summary:        Upstream C API testsuite for createrepo_c
+Requires:       %{libname}%{?_isa} = %{version}-%{release}
+Requires:       coreutils
+Requires:       sed
+
+%description tests
+The upstream C API testsuite for createrepo_c. It exercises the installed
+libcreaterepo_c through its public C API. Run
+%{_libexecdir}/createrepo_c-tests/run to test the installed library.
+%endif
+
 %prep
 %autosetup -S git_am
 
@@ -156,6 +171,26 @@ sed -i -e '/HTML_TIMESTAMP/d' doc/Doxyfile.in.in
 
 %make_build
 %make_build doc-c
+%if %{with tests}
+# Build the C API test programs in a separate tree, without running
+# them, so the build-time %check is unchanged.
+cd %{_builddir}/%{name}-%{version}
+%define __builddir build-tests
+test_cflags="${CFLAGS:-%{optflags}}"
+# -ffile-prefix-map needs GCC 8+; older distros build without it.
+if echo 'int main(void){return 0;}' | %{__cc} -x c -c -o /dev/null - -ffile-prefix-map=.=. >/dev/null 2>&1; then
+    test_cflags="$test_cflags -ffile-prefix-map=%{_builddir}/%{name}-%{version}=."
+fi
+CFLAGS="$test_cflags" \
+%cmake \
+    %{!?with_zchunk:-DWITH_ZCHUNK=OFF} \
+    %{!?with_libmodulemd:-DWITH_LIBMODULEMD=OFF} \
+    %{!?with_drpm:-DENABLE_DRPM=OFF} \
+    %{!?with_python3:-DENABLE_PYTHON=OFF} \
+    -DCMAKE_SKIP_BUILD_RPATH=ON \
+    -DENABLE_THREADED_XZ_ENCODER=OFF
+%make_build tests
+%endif
 
 %if %{with tests}
 %check
@@ -166,6 +201,22 @@ sed -i -e '/HTML_TIMESTAMP/d' doc/Doxyfile.in.in
 %install
 %define __builddir build
 %cmake_install
+
+%if %{with tests}
+for t in test_checksum test_compression_wrapper test_koji \
+         test_load_metadata test_locate_metadata test_misc \
+         test_modifyrepo_shared test_sqlite test_xml_dump \
+         test_xml_dump_primary test_xml_file test_xml_parser_filelists \
+         test_xml_parser_main_metadata_together test_xml_parser_repomd \
+         test_xml_parser_updateinfo; do
+  test -x build-tests/tests/$t || { echo "missing test binary $t" >&2; exit 1; }
+  install -D -m 0755 build-tests/tests/$t %{buildroot}%{_libexecdir}/%{name}-tests/bin/$t
+done
+install -d %{buildroot}%{_libexecdir}/%{name}-tests/testdata
+cp -a tests/testdata/. %{buildroot}%{_libexecdir}/%{name}-tests/testdata/
+install -D -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/%{name}-tests/run
+sed -i 's|@LIBDIR@|%{_libdir}|' %{buildroot}%{_libexecdir}/%{name}-tests/run
+%endif
 
 %if %{with as_createrepo}
 for i in createrepo mergerepo modifyrepo sqliterepo;do
@@ -245,6 +296,12 @@ fi
 %ghost %{_sysconfdir}/alternatives/mergerepo.8.gz
 %ghost %{_sysconfdir}/alternatives/modifyrepo.8.gz
 %ghost %{_sysconfdir}/alternatives/sqliterepo.8.gz
+%endif
+
+%if %{with tests}
+%files tests
+%license COPYING
+%{_libexecdir}/%{name}-tests
 %endif
 
 %files -n %{libname}

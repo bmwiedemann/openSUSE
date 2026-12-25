@@ -1,0 +1,37 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+libdir=@LIBDIR@
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/createrepo_c-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT INT TERM HUP
+
+cp -a "$here/testdata" "$work/testdata" || exit 1
+
+LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
+
+cd "$work" || exit 1
+
+pass=0
+fail=0
+skip=0
+
+for t in "$here"/bin/test_*; do
+    [ -x "$t" ] || continue
+    name=$(basename "$t")
+    log="$work/$name.log"
+    if "$t" >"$log" 2>&1; then
+        pass=$((pass + 1))
+    else
+        rc=$?
+        fail=$((fail + 1))
+        echo "FAIL $name (rc=$rc)"
+        sed 's/^/    /' "$log"
+    fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

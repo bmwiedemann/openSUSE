@@ -377,4 +377,14 @@
     <comment></comment>
     <requestid>1342638</requestid>
   </revision>
+  <revision rev="27" vrev="2">
+    <srcmd5>9695ce5c464a20c004bebb2d5a6386d9</srcmd5>
+    <version>1.2.3</version>
+    <time>1798221741</time>
+    <user>dimstar_suse</user>
+    <comment>- Add createrepo_c-tests with the upstream C API testsuite.
+  Run /usr/libexec/createrepo_c-tests/run (coreutils, sed)
+  for the lib; Tumbleweed x86_64/i586: 15 pass, 0 fail, 0 skip.</comment>
+    <requestid>1408413</requestid>
+  </revision>
 </revisionlist>
