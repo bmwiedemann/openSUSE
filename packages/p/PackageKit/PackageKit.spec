@@ -27,7 +27,7 @@
 %endif
 
 Name:           PackageKit
-Version:        1.4.0
+Version:        1.4.1
 Release:        0
 Summary:        Simple software installation management software
 License:        GPL-2.0-or-later
@@ -48,6 +48,10 @@ Patch2:        PackageKit-CVE-2026-104619.patch
 Patch3:        PackageKit-CVE-2026-104620.patch
 # PATCH-FIX-UPSTREAM PackageKit-zypp-set-releasever-before-pool-being-built.patch bsc#1290158 sckang@suse.com -- zypp: Set releasever before zypp_build_pool()
 Patch4:        PackageKit-zypp-set-releasever-before-pool-being-built.patch
+# PATCH-FIX-UPSTREAM -- dnf5: Honour cancelling a transaction
+Patch5:        https://github.com/PackageKit/PackageKit/commit/28ebb24f0a04c6fcf974eecbb25aead693d2b3f3.patch#/dnf5-honour-cancel.patch
+# PATCH-FIX-UPSTREAM -- dnf5: Only abort package downloads on cancel, rebuild the base
+Patch6:        https://github.com/PackageKit/PackageKit/commit/6fe411b5660a70b9924c791272772aab24b2aaa4.patch#/dnf5-only-abort.patch
 
 BuildRequires:  docbook5-xsl-stylesheets
 BuildRequires:  fdupes
@@ -61,7 +65,7 @@ BuildRequires:  intltool
 BuildRequires:  libarchive-devel
 BuildRequires:  libcppunit-devel
 %if %{with dnf5}
-BuildRequires:  libdnf5-devel >= 5.2.14.0
+BuildRequires:  libdnf5-devel >= 5.4.3.0
 BuildRequires:  rpm-devel >= 4.20
 BuildRequires:  sdbus-cpp-devel
 %endif

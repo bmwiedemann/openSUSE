@@ -1,4 +1,42 @@
 -------------------------------------------------------------------
+Sat Dec 19 09:39:22 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Add upstream fixes:
+  * dnf5: Honour cancelling a transaction: dnf5-honour-cancel.patch
+  * dnf5: Only abort package downloads on cancel, rebuild the base:
+    dnf5-only-abort.patch
+
+-------------------------------------------------------------------
+Wed Dec  9 13:24:49 CET 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 1.4.1:
+  * Backends:
+    + Apt: Select the new '3.0' solver if available
+    + Apt: Install new dependencies of an update as automatic
+    + Alpm: Recognize the PrettyProgressBar config boolean
+    + Dnf5: Report item progress, speed and size left
+    + Dnf5: Report progress while refreshing the cache
+    + Dnf5: Report what happens before installing
+    + Dnf5: Report scriptlets and reloading after install
+    + Dnf5: Weigh install progress by package size
+    + Dnf5: Complete transaction item and removal progress
+    + Dnf5: Preserve transferred bytes across download retries
+    + Dnf5: Exclude non-RPM actions from progress weighting
+    + Dnf5: Keep cache-only mode for offline upgrades
+    + Dnf5: Use RepoConfigOverride API for repo configuration
+    + Poldek: Remove the backend
+  * Bugfixes:
+    + Validate more strings the daemon receives from clients
+    + Don't free failed transactions while still in use
+    + Only accept EULAs once the client is authorized
+    + Don't finish transactions twice when cancelled during auth
+    + Lib: Make the yes/no console prompt translatable
+    + Command-not-found: Don't report a declined install as a failure
+    + Pkcon: Add leading newline to multiple packages prompt to fix CLI layout
+  * Miscellaneous: Update license headers to more modern form with correct FSF
+    address
+
+-------------------------------------------------------------------
 Thu Dec  3 02:35:53 UTC 2026 - Jonathan Kang <songchuan.kang@suse.com>
 
 - Add PackageKit-zypp-set-releasever-before-pool-being-built.patch:
@@ -4694,3 +4732,4 @@ Wed Nov 14 18:50:00 CEST 2007 - btimothy@suse.de
 Tue Nov 13 18:53:00 CEST 2007 - btimothy@suse.de
 
 - init
+

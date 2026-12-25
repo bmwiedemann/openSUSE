@@ -2262,4 +2262,41 @@ Pushing GNOME 45.rc packages</comment>
   zypp: Set releasever before zypp_build_pool (bsc#1290158).</comment>
     <requestid>1403924</requestid>
   </revision>
+  <revision rev="253" vrev="1">
+    <srcmd5>0fce9a47fdfb30b7b0ffc3a1504c3e24</srcmd5>
+    <version>1.4.1</version>
+    <time>1798221751</time>
+    <user>dimstar_suse</user>
+    <comment>- Add upstream fixes:
+  * dnf5: Honour cancelling a transaction: dnf5-honour-cancel.patch
+  * dnf5: Only abort package downloads on cancel, rebuild the base:
+    dnf5-only-abort.patch
+
+- Update to version 1.4.1:
+  * Backends:
+    + Apt: Select the new '3.0' solver if available
+    + Apt: Install new dependencies of an update as automatic
+    + Alpm: Recognize the PrettyProgressBar config boolean
+    + Dnf5: Report item progress, speed and size left
+    + Dnf5: Report progress while refreshing the cache
+    + Dnf5: Report what happens before installing
+    + Dnf5: Report scriptlets and reloading after install
+    + Dnf5: Weigh install progress by package size
+    + Dnf5: Complete transaction item and removal progress
+    + Dnf5: Preserve transferred bytes across download retries
+    + Dnf5: Exclude non-RPM actions from progress weighting
+    + Dnf5: Keep cache-only mode for offline upgrades
+    + Dnf5: Use RepoConfigOverride API for repo configuration
+    + Poldek: Remove the backend
+  * Bugfixes:
+    + Validate more strings the daemon receives from clients
+    + Don't free failed transactions while still in use
+    + Only accept EULAs once the client is authorized
+    + Don't finish transactions twice when cancelled during auth
+    + Lib: Make the yes/no console prompt translatable
+    + Command-not-found: Don't report a declined install as a failure
+    + Pkcon: Add leading newline to multiple packages prompt to fix CLI layout
+  * Miscellaneous: Update license headers to more modern form with correct FSF</comment>
+    <requestid>1408088</requestid>
+  </revision>
 </revisionlist>
