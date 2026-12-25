@@ -18,7 +18,7 @@
 
 %define ver 0.25
 Name:           mpd
-Version:        %{ver}.2
+Version:        %{ver}.3
 Release:        0
 Summary:        Music Player Daemon
 License:        GPL-2.0-or-later
@@ -28,6 +28,8 @@ Source1:        https://musicpd.org/download/%{name}/%{ver}/%{name}-%{version}.t
 Source2:        %{name}.keyring
 Patch0:         %{name}-conf.patch
 Patch1:         %{name}-sndfile.patch
+# https://github.com/MusicPlayerDaemon/MPD/issues/2656 https://github.com/MusicPlayerDaemon/MPD/pull/2657
+Patch2:         %{name}-tests-check-ffmpeg-decoder-pcm-sigle.patch
 BuildRequires:  gcc-c++
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  meson

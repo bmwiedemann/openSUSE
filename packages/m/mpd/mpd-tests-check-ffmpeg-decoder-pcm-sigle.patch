@@ -1,0 +1,13 @@
+diff -Pdpru mpd-0.25.3.orig/test/decoder/FfmpegFixture.cxx mpd-0.25.3/test/decoder/FfmpegFixture.cxx
+--- mpd-0.25.3.orig/test/decoder/FfmpegFixture.cxx	2026-12-22 00:29:31.000000000 +0300
++++ mpd-0.25.3/test/decoder/FfmpegFixture.cxx	2026-12-25 17:05:19.923870692 +0300
+@@ -98,6 +98,9 @@ WritePcmS16LePackets(AVFormatContext &oc
+ std::optional<std::vector<std::byte>>
+ SynthesizeFfmpegContainer(const FfmpegContainerSpec &spec)
+ {
++	if (avcodec_find_decoder(AV_CODEC_ID_PCM_S16LE) == nullptr)
++		return std::nullopt;
++
+ 	AVFormatContext *oc = nullptr;
+ 	if (avformat_alloc_output_context2(&oc, nullptr,
+ 					   spec.format_name, nullptr) < 0 ||
