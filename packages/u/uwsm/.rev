@@ -111,4 +111,12 @@ Meson clean up and fixes regression on Leap 15.6.</comment>
     <comment>- Update to version 0.27.3</comment>
     <requestid>1403187</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>55b63976a5651c8fb709cc5a7d1392a8</srcmd5>
+    <version>0.28.0</version>
+    <time>1798221814</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 0.28.0</comment>
+    <requestid>1408638</requestid>
+  </revision>
 </revisionlist>

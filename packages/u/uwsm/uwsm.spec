@@ -17,7 +17,7 @@
 
 
 Name:           uwsm
-Version:        0.27.3
+Version:        0.28.0
 Release:        0
 Summary:        Universal Wayland Session Manager
 License:        MIT
