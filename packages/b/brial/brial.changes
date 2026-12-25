@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 25 09:06:18 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 1.2.16
+  * Fix building with with -std=c++20
+- Add time.patch
+
+-------------------------------------------------------------------
 Tue Aug  4 07:19:33 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Build with -std=c++17 to bypass a build failure

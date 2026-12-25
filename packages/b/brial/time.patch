@@ -1,0 +1,25 @@
+From e02822a745527b381dc655cdbafbe6682d40634a Mon Sep 17 00:00:00 2001
+From: Antonio Rojas <arojas@archlinux.org>
+Date: Fri, 25 Dec 2026 10:15:26 +0100
+Subject: [PATCH] Add missing include (#65)
+
+Fixes build with GCC 16.2
+---
+ groebner/src/interpolate.cc | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/groebner/src/interpolate.cc b/groebner/src/interpolate.cc
+index bf81f063..4490a0c7 100644
+--- a/groebner/src/interpolate.cc
++++ b/groebner/src/interpolate.cc
+@@ -8,6 +8,7 @@
+ #include <polybori/cache/CCacheManagement.h>
+ #include <polybori/cache/CacheManager.h>
+ #include <algorithm>
++#include <ctime>
+ #include <iostream>
+ #include <polybori/groebner/interpolate.h>
+ #include <polybori/groebner/randomset.h>
+-- 
+2.56.1
+

@@ -1,7 +1,7 @@
 #
 # spec file for package brial
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,13 +18,14 @@
 
 %define lname	libbrial3
 Name:           brial
-Version:        1.2.15
+Version:        1.2.16
 Release:        0
 Summary:        The Polynomials over Boolean Rings Computer Algebra System
 License:        GPL-2.0-or-later
 Group:          Productivity/Scientific/Math
 URL:            https://github.com/BRiAl/BRiAl
 Source:         https://github.com/BRiAl/BRiAl/releases/download/%version/%name-%version.tar.bz2
+Patch1:         time.patch
 BuildRequires:  automake
 BuildRequires:  gcc-c++
 BuildRequires:  libboost_headers-devel >= 1.58
@@ -75,7 +76,7 @@ developing with polybori/brial libraries.
 
 %build
 autoreconf -fi
-%configure --disable-static CXXFLAGS=-std=c++17
+%configure --disable-static
 %make_build
 
 %install
