@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sun Dec 20 13:36:01 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
+
+- Update to version 1.8.9:
+  * Fix out-of-bounds reads in the AVX2 and AVX-512 assembly
+    implementations. The extra bytes were discarded, but the
+    overreads can crash if the following page is not readable.
+    No crashes in the wild are known.
+
+-------------------------------------------------------------------
 Mon Nov 30 00:00:00 UTC 2026 - Eyad Issa <eyadlorenzo@gmail.com>
 
 - Update to version 1.8.8:
