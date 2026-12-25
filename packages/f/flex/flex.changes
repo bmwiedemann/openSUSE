@@ -1,4 +1,46 @@
 -------------------------------------------------------------------
+Wed Dec 23 20:28:47 UTC 2026 - Christoph G <foss@grueninger.de>
+
+- update to 2.7.26
+  * %option yyterminate now works with the c99 and go back ends
+  * Scanners using yyreject() can switch from a short string to a
+    file without an "input buffer overflow"
+
+- update to 2.7.25
+  * Memory safety: invalid yy_create_buffer() sizes now cause a
+    fatal error; some could cause writes past the end of the buffer
+  * Fixed an endless loop when yyrestart() switches from an empty
+    string to a file
+  * Failed allocations while growing a buffer or stack no longer
+    lose memory or lead to a later crash
+  * Out-of-range %option bufsize and yylmax values are now reported
+    as errors
+
+- update to 2.7.24
+  * A failed run no longer deletes a non-regular -o target, such as
+    /dev/null when run as root
+  * Self-referencing definitions are now reported when a rule uses
+    them, instead of possibly hanging flex
+
+- update to 2.7.23
+  * May break builds: %option noyypanic now works with the default
+    back end, so scanners that set it must define their own handler
+  * c99 and go back-end scanners compile again with gcc 14 and clang
+    16 or later
+  * Clearer error, on the correct line, when a %option is missing
+    its value
+
+- update to 2.7.22
+  * a new yyin is read again after yyrestart(NULL)
+  * Continuing with a file through yywrap() no longer overwrites a
+    yy_scan_buffer() buffer
+  * yyinput() now keeps returning 0 at end of input
+
+- update to 2.7.21
+  * Security: the header file name in a C++ scanner is no longer
+    expanded by m4, which let a scanner file make flex run commands
+
+-------------------------------------------------------------------
 Sun Dec 13 13:14:05 UTC 2026 - Christoph G <foss@grueninger.de>
 
 - Update to version 2.7.20
