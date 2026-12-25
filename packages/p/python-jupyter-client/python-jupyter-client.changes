@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 11 12:52:29 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Add jupyter-client-tests-filter-forkpty-deprecation-warning.patch
+  to ignore the os.forkpty() DeprecationWarning raised with Python
+  3.15 in multi-threaded processes, which pytest's "error" filter
+  turns into a failure in test_open_tunnel
+
+-------------------------------------------------------------------
 Sat Nov 21 21:49:21 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 8.10.0:

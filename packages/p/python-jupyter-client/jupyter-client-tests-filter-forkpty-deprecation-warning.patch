@@ -1,0 +1,14 @@
+--- a/tests/test_ssh.py
++++ b/tests/test_ssh.py
+@@ -13,6 +13,11 @@
+             assert ports.count(p) == 1
+ 
+ 
++# Python 3.15 warns about forkpty() in multi-threaded processes; the
++# spawned child immediately execs ssh, so there is no deadlock here.
++@pytest.mark.filterwarnings(
++    "ignore:This process .* is multi-threaded, use of forkpty.*:DeprecationWarning"
++)
+ def test_open_tunnel():
+     with pytest.raises((RuntimeError, socket.error)):
+         open_tunnel("tcp://localhost:1234", "does.not.exist")
