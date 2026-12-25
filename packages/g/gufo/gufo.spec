@@ -17,7 +17,7 @@
 
 
 Name:           gufo
-Version:        0.44.0
+Version:        0.45.0
 Release:        0
 Summary:        Local inference engine for AMD Strix Halo hardware
 License:        MIT

@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Fri Dec 25 05:58:48 UTC 2026 - Adrian Schröter <adrian@suse.de>
+
+- Updated to version 0.45.0
+  * Significant performance improvements across Qwen3-TTS,
+    Qwen3-ASR, NemoChonk Nano, Qwen4 35B-A3B, and other models
+  * Speech generation latency cut by up to 80%, ASR under half
+    the previous time, NemoChonk prompts answered much faster
+  * Add single-command model download by ID, serving with
+    default draft model and image projector out of the box
+  * Fix 47 bugs, most notably tool call values mismatching types
+  * Breaking change: Loom packages now reject request options
+    they cannot honor
+  * Breaking change: Qwen3-TTS streams text from its first word
+    by default
+  * Release notes: https://github.com/gufo-org/gufo/releases/tag/v0.45.0
+- Update generated using pbuild-ai
+
+-------------------------------------------------------------------
 Mon Dec 21 08:13:05 UTC 2026 - Adrian Schroeter <adrian@suse.de>
 
 - Adding NemoChonk default config file

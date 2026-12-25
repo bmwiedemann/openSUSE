@@ -342,4 +342,25 @@
 - fix revision and compiler reporting in diagnose command</comment>
     <requestid>1407684</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>65480235ef1e5c46c12e51f3d2570124</srcmd5>
+    <version>0.45.0</version>
+    <time>1798221784</time>
+    <user>dimstar_suse</user>
+    <comment>- Updated to version 0.45.0
+  * Significant performance improvements across Qwen3-TTS,
+    Qwen3-ASR, NemoChonk Nano, Qwen4 35B-A3B, and other models
+  * Speech generation latency cut by up to 80%, ASR under half
+    the previous time, NemoChonk prompts answered much faster
+  * Add single-command model download by ID, serving with
+    default draft model and image projector out of the box
+  * Fix 47 bugs, most notably tool call values mismatching types
+  * Breaking change: Loom packages now reject request options
+    they cannot honor
+  * Breaking change: Qwen3-TTS streams text from its first word
+    by default
+  * Release notes: https://github.com/gufo-org/gufo/releases/tag/v0.45.0
+- Update generated using pbuild-ai</comment>
+    <requestid>1408602</requestid>
+  </revision>
 </revisionlist>
