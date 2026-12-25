@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec 23 06:37:12 UTC 2026 - Jonathan Kang <songchuan.kang@suse.com>
+
+- CVE-2026-132150: plug-ins: Add guard for XMC comments array
+  (bsc#1290947)
+  * gimp-CVE-2026-132150.patch
+- CVE-2026-133007: xcf: Don't load memory via tile import
+  (bsc#1291792)
+  * gimp-CVE-2026-133007.patch
+- CVE-2026-136328: plug-ins: Allocate more memory for merged PSDs
+  (bsc#1292170)
+  * gimp-CVE-2026-136328.patch
+- CVE-2026-136329: plug-ins: Add checks for uncompressed JIF data
+  (bsc#1292172)
+  * gimp-CVE-2026-136329.patch
+- CVE-2026-137941: operations: Guard against unsupported Levels
+  channel (bsc#1292289)
+  * gimp-CVE-2026-137941.patch
+- CVE-2026-138781: plug-ins: Don't exceed alpha array limit, PSD
+  import (bsc#1292559)
+  * gimp-CVE-2026-138781.patch
+
+-------------------------------------------------------------------
 Wed Nov  4 06:25:50 UTC 2026 - Jonathan Kang <songchuan.kang@suse.com>
 
 - Update to version 3.2.8:

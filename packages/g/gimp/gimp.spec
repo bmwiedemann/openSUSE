@@ -102,6 +102,18 @@ Patch1:         gimp-2.99.19-cm-system-monitor-profile-by-default.patch
 Patch2:         gimp-2.99.19-external-help-browser.patch
 # PATCH-FIX-OPENSUSE disable update checks
 Patch3:         gimp-2.99.19-no-phone-home-default.patch
+# PATCH-FIX-UPSTREAM gimp-CVE-2026-132150.patch bsc#1290947 CVE-2026-132150 sckang@suse.com -- plug-ins: Add guard for XMC comments array
+Patch4:         gimp-CVE-2026-132150.patch
+# PATCH-FIX-UPSTREAM gimp-CVE-2026-133007.patch bsc#1291792 CVE-2026-133007 sckang@suse.com -- xcf: Don't load memory via tile import
+Patch5:         gimp-CVE-2026-133007.patch
+# PATCH-FIX-UPSTREAM gimp-CVE-2026-136328.patch bsc#1292170 CVE-2026-136328 sckang@suse.com -- plug-ins: Allocate more memory for merged PSDs
+Patch6:         gimp-CVE-2026-136328.patch
+# PATCH-FIX-UPSTREAM gimp-CVE-2026-136329.patch bsc#1292172 CVE-2026-136329 sckang@suse.com -- plug-ins: Add checks for uncompressed JIF data
+Patch7:         gimp-CVE-2026-136329.patch
+# PATCH-FIX-UPSTREAM gimp-CVE-2026-137941.patch bsc#1292289 CVE-2026-137941 sckang@suse.com -- operations: Guard against unsupported Levels channel
+Patch8:         gimp-CVE-2026-137941.patch
+# PATCH-FIX-UPSTREAM gimp-CVE-2026-138781.patch bsc#1292559 CVE-2026-138781 sckang@suse.com -- plug-ins: Don't exceed alpha array limit, PSD import
+Patch9:         gimp-CVE-2026-138781.patch
 %if %{with debug_in_build_gimp}
 BuildRequires:  gdb
 %endif
