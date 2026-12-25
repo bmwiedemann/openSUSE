@@ -772,6 +772,29 @@ installed, removed, or updated.
 %config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/00-systemd-inhibit.conf
 %endif
 
+# ========== libdnf5-repo-config-zypp ==========
+
+%package -n libdnf5-repo-config-zypp
+Summary:        Enables Zypper repository configuration for DNF5
+Group:          System/Packages
+# We're compatible with any SUSE Linux distribution
+Requires:       (product(SUSE_SLE) or suse-release)
+# Only one instance of this package may be installed at a time...
+Provides:       rpm-repos-openSUSE
+Conflicts:      rpm-repos-openSUSE
+Obsoletes:      libdnf-repo-config-zypp <= 0.77
+BuildArch:      noarch
+
+%description -n libdnf5-repo-config-zypp
+This package allows libdnf5 and all consumers to be able to reuse
+repository configuration files set for Zypper.
+
+%files -n libdnf5-repo-config-zypp
+# Co-own the zypp repos dir
+%dir %{_sysconfdir}/zypp
+%dir %{_sysconfdir}/zypp/repos.d
+%{_sysconfdir}/distro.repos.d
+
 # ========== dnf5daemon-client ==========
 
 %if %{with dnf5daemon_client}
@@ -1079,6 +1102,10 @@ rm -rf %{buildroot}%{_datadir}/polkit-1/rules.d
 
 # Do not install libdnf5 tmpfiles.d file, since we move the lockfile to /usr
 rm %{buildroot}%{_tmpfilesdir}/libdnf5.conf
+
+# For libdnf5-repo-config-zypp package
+mkdir -p %{buildroot}%{_sysconfdir}/zypp/repos.d
+ln -sr %{buildroot}%{_sysconfdir}/zypp/repos.d %{buildroot}%{_sysconfdir}/distro.repos.d
 
 
 %changelog
