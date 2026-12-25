@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Fri Dec 25 05:31:43 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.19.36:
+  * Add Naive inbound/outbound support incl. UDP-over-TCP,
+    sudoku v2 (tsudoku) (#3643), Tailscale outbound
+    "advertise-tags" (#3632) and a "mihomo yq" subcommand
+  * Fix UID/PROCESS-NAME rules missing IPv4 traffic from
+    dual-stack sockets on Linux (#3497), a mekya busy loop
+    when polling-interval-initial is omitted (#3679) and
+    data loss in the Naive outbound
+  * Fix integer range parsing accepting out-of-range values
+    (#3567), uninitialized h2mux padding, padded base64 in
+    legacy ss share links (#3649) and the trojan ws
+    share-link host parameter in the converter (#3674)
+  * Maintenance: mieru to v3.41.0 (#3638), plus vendored
+    sing 0.5.11, sing-mux 0.3.14, sevenzip, ssh, tfo-go,
+    wazero, lz4 and xz updates, and the new vendored
+    naiveproxy-go and yq modules
+
+-------------------------------------------------------------------
 Sat Dec 12 14:39:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.19.35:

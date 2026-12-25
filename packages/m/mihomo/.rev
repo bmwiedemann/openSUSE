@@ -110,4 +110,13 @@ Built and tested locally against openSUSE_Factory/aarch64.</comment>
     <comment>Update to 1.19.35</comment>
     <requestid>1405523</requestid>
   </revision>
+  <revision rev="10" vrev="1">
+    <srcmd5>1cc79d382279d246a0dafb5745ebbf06</srcmd5>
+    <version>1.19.36</version>
+    <time>1798221786</time>
+    <user>dimstar_suse</user>
+    <comment>Update mihomo to 1.19.36: Naive inbound/outbound+UoT, sudoku v2, Tailscale advertise-tags, mihomo yq subcommand.
+- Leap 16.1 unresolvable as in devel before this update; not judged for Factory.</comment>
+    <requestid>1408599</requestid>
+  </revision>
 </revisionlist>
