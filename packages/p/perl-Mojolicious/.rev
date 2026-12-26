@@ -1904,4 +1904,41 @@ Tons of changes, just the peak of the ice berg:
       header.</comment>
     <requestid>1405184</requestid>
   </revision>
+  <revision rev="192" vrev="1">
+    <srcmd5>92fc395307a923a331a2d0010a9d1bda</srcmd5>
+    <version>9.560.0</version>
+    <time>1798318590</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 9.560.0 (9.56)
+   see /usr/share/doc/packages/perl-Mojolicious/Changes
+  9.56  2026-12-26
+    - Added EXPERIMENTAL max_cookies attribute to Mojo::Message::Request.
+    - Added EXPERIMENTAL max_params attribute to Mojo::Message.
+    - Added EXPERIMENTAL max_cookies attribute to Mojo::UserAgent::CookieJar.
+    - Added EXPERIMENTAL max_total_cookies attribute to Mojo::UserAgent::CookieJar.
+    - Added EXPERIMENTAL with_jar attribute to Mojo::Message::Request.
+    - Added EXPERIMENTAL handshake event to Mojo::IOLoop::Server.
+    - Added EXPERIMENTAL tls_timeout option to listen method in Mojo::IOLoop::Server.
+    - Added dark mode to the development mode not found and exception pages.
+    - Added name argument to encrypt_cookie and decrypt_cookie functions in Mojo::Util.
+    - Changed Mojolicious to log the reminder about the insecure default secret passphrase with the warn level, so it is
+      also visible in production.
+    - Reverted a previous change to Mojolicious::Routes where routes added, removed or renamed after the first lookup
+      were found by url_for, since routes are considered final once the application has started handling requests.
+    - Changed Mojo::SSE to skip events without data, as required by the specification.
+    - Changed Mojo::EventEmitter so subscribers added while an event is being emitted are only called the next time it is
+      emitted.
+    - Updated Bootstrap to version 5.3.9 and highlight.js to version 11.13.0.
+    - Improved design of the development mode not found and exception pages.
+    - Improved development mode not found page to only show the first 15 routes, with a filter to find all others.
+    - Improved development mode not found page to show which routes are for WebSockets.
+    - Improved performance of Server-Sent Events and chunked messages.
+    - Improved routing and rendering performance by keeping recently used entries in Mojo::Cache, so popular routes are
+      not removed from the cache by many distinct paths, like &quot;/user/:id&quot; with many ids.
+    - Improved network_contains function in Mojo::Util to support IPv4-mapped IPv6 addresses.
+    - Improved cpanify command to support the MOJO_PAUSE_PASSWORD environment variable.
+    - Improved performance of :has(), :is(), :not(), :first-of-type and descendant combinators in Mojo::DOM::CSS,
+      especially for large and deeply nested documents.</comment>
+    <requestid>1408761</requestid>
+  </revision>
 </revisionlist>

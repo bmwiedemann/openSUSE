@@ -18,10 +18,10 @@
 
 %define cpan_name Mojolicious
 Name:           perl-Mojolicious
-Version:        9.550.0
+Version:        9.560.0
 Release:        0
-# 9.55 -> normalize -> 9.550.0
-%define cpan_version 9.55
+# 9.56 -> normalize -> 9.560.0
+%define cpan_version 9.56
 License:        Artistic-2.0
 Summary:        Real-time web framework
 URL:            https://metacpan.org/release/%{cpan_name}
