@@ -1,0 +1,80 @@
+From daa45d5be76fc14a3d7ac36fd3eda1eaa4db6335 Mon Sep 17 00:00:00 2001
+From: Florian Franzen <Florian.Franzen@gmail.com>
+Date: Mon, 28 Sep 2026 12:49:16 +0200
+Subject: [PATCH] Wait for atlas generation to finish
+
+generate_atlases() spawned the generator with subprocess.Popen() and never
+waited for it, so build_i18n could return -- and the build continue -- while
+the atlases were still being written. Whether content/gfx/atlas ends up
+complete is then a race, and a failure in the generator went unnoticed
+because its exit status was never checked.
+
+check_call() waits and raises on a non-zero exit.
+---
+ setup.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/setup.py b/setup.py
+index 5a8a8036b2..93a5bf20d6 100755
+--- a/setup.py
++++ b/setup.py
+@@ -152,7 +152,7 @@ def generate_atlases(self, size):
+ 		import subprocess
+ 		horizons_path = os.path.dirname(horizons.__file__)
+ 		args = [sys.executable, os.path.join(horizons_path, 'engine', 'generate_atlases.py'), str(size)]
+-		process = subprocess.Popen(args)
++		subprocess.check_call(args)
+ 
+ 	def run(self):
+ 		"""
+From 4b2a117b0df060d7ea97bc17d4f128093c592c82 Mon Sep 17 00:00:00 2001
+From: Florian Franzen <Florian.Franzen@gmail.com>
+Date: Mon, 28 Sep 2026 13:48:23 +0200
+Subject: [PATCH] Install the atlases that build_i18n generates
+
+setup.py collects data_files at import time by walking content/, which
+happens long before build_i18n runs and generates the atlases. Anything
+produced there is therefore missing from the installed tree: no
+content/atlas.sql and no content/gfx/atlas/*.png.
+
+The game still starts, because the loaders fall back to reading individual
+images, but the whole point of the atlases is lost and the installed tree
+does not match what the build produced.
+
+This does not show up when setup.py is invoked several times in a row -- the
+second run walks content/ again and picks the files up -- which is why
+distributions using pybuild have not hit it. A single-process build, such as
+'pip install .' or any PEP 517 frontend, installs without the atlases.
+
+Register the generated files the same way generate_mo_files() already
+registers the message catalogs and stats.json.
+
+Depends on the preceding commit: without it generate_atlases() does not wait
+for the generator, so the glob can run before the files are written.
+---
+ setup.py | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/setup.py b/setup.py
+index 93a5bf20d6..b5d87be1bc 100755
+--- a/setup.py
++++ b/setup.py
+@@ -233,6 +233,18 @@ def run(self):
+ 
+ 		self.generate_atlases(2048)
+ 
++		# data_files was collected by walking content/ when this file was
++		# imported, which happened before the atlases existed. Register them
++		# explicitly, or they are generated and then never installed.
++		# The generated files are the ones .gitignore lists.
++		share = os.path.join('share', 'unknown-horizons', 'content')
++		self.distribution.data_files.append(
++			(share, [os.path.join('content', name) for name in
++			         ('atlas.sql', 'actionsets.json', 'tilesets.json')]))
++		self.distribution.data_files.append(
++			(os.path.join(share, 'gfx', 'atlas'),
++			 sorted(glob.glob(os.path.join('content', 'gfx', 'atlas', '*.png')))))
++
+ 
+ build.sub_commands.append(('build_i18n', None))
+ 

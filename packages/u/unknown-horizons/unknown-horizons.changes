@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:12:13 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add install-atlases.patch: install the generated atlases again;
+  missing since the switch to pyproject macros, the game failed
+  to start without content/atlas.sql
+- Drop the extra atlas regeneration in build, setup.py now waits
+  for the generator
+- Add python3-compat.patch: upstream fixes for Python >= 3.9 and
+  Pillow >= 10
+
+-------------------------------------------------------------------
 Fri Oct 24 05:26:17 UTC 2025 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Use pyproject macros to build and install.

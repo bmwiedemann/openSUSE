@@ -1,0 +1,154 @@
+Runtime fixes for Python >= 3.9 and Pillow >= 10, from upstream
+master (https://github.com/unknown-horizons/unknown-horizons):
+888c003b6e: heapq compares _ExtCallbackObject, TypeError in Python 3
+05267e0d7f: "is" with a literal
+7f6f613826: json.load() lost encoding=, Thread.isAlive() removed (3.9)
+4ff605d6c5: collections.Iterable removed (3.10)
+d543cd4d57: Image.ANTIALIAS removed (Pillow 10)
+
+From 888c003b6ef5f03a5631139f4ede75a7a2a89b40 Mon Sep 17 00:00:00 2001
+From: jmdejong <jmdejong@users.noreply.github.com>
+Date: Wed, 30 Jan 2019 13:14:12 +0100
+Subject: [PATCH] make sure that _ExtCallbackObject's always have an ordering
+ (should fix #2898) (#2899)
+
+---
+ horizons/extscheduler.py | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/horizons/extscheduler.py b/horizons/extscheduler.py
+index 3f46995c1df..957e38e3efa 100644
+--- a/horizons/extscheduler.py
++++ b/horizons/extscheduler.py
+@@ -43,6 +43,12 @@ def __init__(self, callback, class_instance, run_in=1, loops=1):
+ 	def __str__(self):
+ 		return "ExtSchedCb(%s on %s)" % (self.callback, self.class_instance)
+ 
++	def __lt__(self, other):
++		# make sure that there is always some ordering
++		if self.run_in < other.run_in:
++			return True
++		return id(self) < id(other)
++
+ 
+ class ExtScheduler(object, metaclass=ManualConstructionSingleton):
+ 	"""The ExtScheduler is used for time based events that are not part of the simulation(gui, menu, scrolling).
+From 05267e0d7f1223ddd0517f4f02c4d8444668f559 Mon Sep 17 00:00:00 2001
+From: Lucki <Lucki@holarse-linuxgaming.de>
+Date: Sat, 23 Nov 2019 01:35:26 +0100
+Subject: [PATCH] SyntaxWarning: "is" with a literal. (#2924)
+
+Did you mean "=="?
+---
+ horizons/extscheduler.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/horizons/extscheduler.py b/horizons/extscheduler.py
+index 957e38e3efa..bb211f3331b 100644
+--- a/horizons/extscheduler.py
++++ b/horizons/extscheduler.py
+@@ -75,7 +75,7 @@ def tick(self):
+ 				assert dont_use is elem
+ 				obj = elem[1]
+ 				obj.callback()
+-				if obj.loops > 0 or obj.loops is -1:
++				if obj.loops > 0 or obj.loops == -1:
+ 					self.add_object(obj) # re-add object
+ 			else:
+ 				break
+From 7f6f613826aef9810999c1599c8354e8a78fbdb4 Mon Sep 17 00:00:00 2001
+From: Lukas1818 <44570204+Lukas1818@users.noreply.github.com>
+Date: Fri, 19 Feb 2021 21:08:44 +0100
+Subject: [PATCH] fixs for Phyton 3.9 (#2955)
+
+* change deprecated isAlive() to is_alive()
+
+* remove unsupported keyword "encoding"
+
+Co-authored-by: Lukas1818 <git@lukas1818.de>
+---
+ horizons/util/loaders/jsondecoder.py | 2 +-
+ horizons/util/preloader.py           | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/horizons/util/loaders/jsondecoder.py b/horizons/util/loaders/jsondecoder.py
+index ea2ddfb3308..138a948f42a 100644
+--- a/horizons/util/loaders/jsondecoder.py
++++ b/horizons/util/loaders/jsondecoder.py
+@@ -37,4 +37,4 @@ def _decode_dict(dct):
+ 			return newdict
+ 
+ 		with open(path, "r") as f:
+-			return json.load(f, encoding="ascii", object_hook=_decode_dict)
++			return json.load(f, object_hook=_decode_dict)
+diff --git a/horizons/util/preloader.py b/horizons/util/preloader.py
+index 5689cc68152..2e072fcc642 100644
+--- a/horizons/util/preloader.py
++++ b/horizons/util/preloader.py
+@@ -79,9 +79,9 @@ def wait_for_finish(self):
+ 		"""
+ 		self.lock.acquire()
+ 		# wait until it finished its current action
+-		if self.isAlive():
++		if self.is_alive():
+ 			self.join()
+-			assert not self.isAlive()
++			assert not self.is_alive()
+ 		else:
+ 			try:
+ 				self.lock.release()
+From 4ff605d6c55fcf3e9b4777ffbcb0c24ef17ba4ca Mon Sep 17 00:00:00 2001
+From: Arti <artism90@googlemail.com>
+Date: Mon, 28 Feb 2022 21:19:50 +0100
+Subject: [PATCH] Rename instances of `collections.Iterable` into
+ `collections.abc.Iterable` (#2956)
+
+---
+ horizons/ai/aiplayer/combat/unitmanager.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/horizons/ai/aiplayer/combat/unitmanager.py b/horizons/ai/aiplayer/combat/unitmanager.py
+index 8449d5563c5..57db0d47061 100644
+--- a/horizons/ai/aiplayer/combat/unitmanager.py
++++ b/horizons/ai/aiplayer/combat/unitmanager.py
+@@ -151,7 +151,7 @@ def _ship_state_rule(self, state_dict, ship_states):
+ 		"""
+ 		Rule stating that ship has to be in any of given states.
+ 		"""
+-		if not isinstance(ship_states, collections.Iterable):
++		if not isinstance(ship_states, collections.abc.Iterable):
+ 			ship_states = (ship_states,)
+ 		return lambda ship: (state_dict[ship] in ship_states)
+ 
+@@ -178,7 +178,7 @@ def filter_ships(self, ships, rules):
+ 		@param rules: conditions each ship has to meet (AND)
+ 		@type rules: iterable of lambda(ship) or single lambda(ship)
+ 		"""
+-		if not isinstance(rules, collections.Iterable):
++		if not isinstance(rules, collections.abc.Iterable):
+ 			rules = (rules,)
+ 		return [ship for ship in ships if all((rule(ship) for rule in rules))]
+ 
+From d543cd4d57afcf8dc24b2bac4b124b4a2a8cc658 Mon Sep 17 00:00:00 2001
+From: Jakub Janek <jakub@janek.xyz>
+Date: Sun, 13 Aug 2023 23:14:37 +0200
+Subject: [PATCH] Replaced deprecated Image.ANTIALIAS with Image.LANCZOS
+ (#2962)
+
+---
+ horizons/util/atlasloading.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/horizons/util/atlasloading.py b/horizons/util/atlasloading.py
+index 377cd64e939..ca878f3958f 100644
+--- a/horizons/util/atlasloading.py
++++ b/horizons/util/atlasloading.py
+@@ -55,7 +55,7 @@ def generate_atlases():
+ 		window.maxsize(300, 150)
+ 
+ 		logo = Image.open(PATHS.UH_LOGO_FILE)
+-		res_logo = logo.resize((116, 99), Image.ANTIALIAS)
++		res_logo = logo.resize((116, 99), Image.LANCZOS)
+ 		res_logo_image = ImageTk.PhotoImage(res_logo)
+ 		logo_label = tkinter.Label(window, image=res_logo_image)
+ 		logo_label.pack(side="left")
