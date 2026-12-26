@@ -20,7 +20,7 @@
 # keep LTO through fat objects instead of slim ones.
 %define _lto_cflags -flto=auto -ffat-lto-objects
 Name:           par2cmdline
-Version:        2.0.0
+Version:        2.1.0
 Release:        0
 Summary:        A PAR 2.0 compatible file creation, verification, and repair tool
 License:        GPL-2.0-or-later
@@ -55,8 +55,6 @@ applications on top of par2cmdline's par2 library.
 
 %package tests
 Summary:        Upstream integration testsuite for par2cmdline
-License:        GPL-2.0-or-later
-BuildArch:      noarch
 Requires:       %{name} = %{version}-%{release}
 Requires:       /bin/sh
 Requires:       coreutils
@@ -67,10 +65,11 @@ Requires:       gzip
 Requires:       sed
 Requires:       tar
 Requires:       which
+BuildArch:      noarch
 
 %description tests
 The upstream par2cmdline integration testsuite, run against the installed
-par2 binary. Run /usr/libexec/par2cmdline-tests/run to test the installed
+par2 binary. Run %{_libexecdir}/par2cmdline-tests/run to test the installed
 package. The runner prints a pass/fail/skip summary.
 
 %prep

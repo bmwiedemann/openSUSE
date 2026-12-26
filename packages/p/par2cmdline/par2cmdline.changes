@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sat Dec 26 05:38:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.1.0:
+  * Repair known damaged byte ranges with fewer recovery
+    blocks, rebuilding different blocks at different
+    offsets within a block in one pass, and report how
+    many recovery blocks a repair needs beforehand
+  * Fix repair failing at random when extra files hold
+    blocks several targets share; search extra files
+    only when the repair needs them
+  * Faster block search (skip CRC-ruled-out offsets, ARM
+    CRC32 slide, four windows side by side) and parallel
+    volume loading and packet hashing, with MD5s through
+    an MD5Stream backend
+  * Library API: SetDamagedRanges/Par2ByteRange, MD5s from
+    GetBlockChecksums, recoveryblocksneeded and
+    extrafilesskipped in the verify result, and the new
+    public par2/md5stream.h in the devel subpackage
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list
+- Run spec-cleaner on the tests subpackage
+
+-------------------------------------------------------------------
 Fri Dec 18 18:14:26 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Add the par2cmdline-tests subpackage with the upstream
