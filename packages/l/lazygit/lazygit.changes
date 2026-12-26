@@ -1,4 +1,267 @@
 -------------------------------------------------------------------
+Fri Dec 25 14:20:20 UTC 2026 - ecsos@opensuse.org
+
+- Update to version 0.69.0:
+  * Update docs and schema for release
+  * Advertise the VS Code extension in the readme
+  * Rerecord the demo videos
+  * Don't cut off the descenders of letters in demo recordings
+  * Describe staging with separate file sections in the README
+  * Fix the YAML in the custom command demo
+  * Show a diff at the start of the worktree demo
+  * Show a diff while staging a file in the commit_and_push demo
+  * Show demos with the builtin diff renderer and the file sections
+  * End the files in the repos of our demos with a newline
+  * Use 24-bit colors in demos
+  * Add 'es' to list of supported languages
+  * Update language files
+  * Name the Spanish translation es instead of es-ES
+  * Map pt-PT to pt when writing the translation file
+  * Run the integration tests with reftable repos on CI
+  * Let GIT_DEFAULT_REF_FORMAT choose the ref format of integration tests
+  * Fix showing a bisect in repos that use a reftable
+  * Inline GetInfoForGitDir into its only caller
+  * Fix cherry-picks and reverts with conflicts in repos that use a reftable
+  * Show the mode of the working tree from the model
+  * Load the working tree state for the status panel on a worker
+  * Read CHERRY_PICK_HEAD, REVERT_HEAD and BISECT_EXPECTED_REV in one place
+  * Use one constant for the HEAD stub of repos that use a reftable
+  * Demonstrate bugs with conflicting picks and reverts in reftable repos
+  * Demonstrate that a bisect isn't shown in repos that use a reftable
+  * Run the integration tests with sha256 repos on CI
+  * Let GIT_DEFAULT_HASH choose the hash algorithm of integration tests
+  * Widen the window of two tests to make room for sha256 hashes
+  * Make a test independent of the hash algorithm of its repo
+  * Document 0 as the value that turns off truncating copied commit hashes
+  * Don't pass --abbrev=40 to git log
+  * Fix the diff of the first commit in repos that use sha256 hashes
+  * Don't use the hash of the empty tree in the commit graph
+  * Demonstrate that the first commit has no files in a sha256 repo
+  * Add a lineNumbers option for the builtin diff renderer
+  * Add line numbers to the diff renderer
+  * Let a line in a view say where it continues if it wraps
+  * Use the builtin diff renderer by default
+  * Treat missing diff renderers as a configured one
+  * Add a "builtin" type for git.diffRenderers
+  * Show the two sides of a conflict as diffs against their common ancestor
+  * Add a diff renderer
+  * Extract a function that makes tests ignore the machine's git config
+  * Move unsetGitRepoEnvVars to a new gittest package
+  * Export utils.WidthIgnoringEscapeSequences
+  * Find the words that changed between the lines of a diff
+  * Let gocui tell how many colors the terminal can show
+  * Move mixHexColors to the utils package
+  * Move the parsing of the paths in diff headers to the patch package
+  * Show origins of lines on the merged branch in the sub-commits panel
+  * Extract a function for blaming the lines of one side of a conflict
+  * Extract a method for the merged commit of a merge or a squash merge
+  * Move showCommitsOfMergedCommit to SubCommitsHelper
+  * Find the hunks of renamed files in the commits of their sides
+  * Remember the jumps from conflicts separately for each repo
+  * Add tests for showing the origin of hunks of renamed files
+  * Add a test for jumping from conflicts in two worktrees
+  * Fix --blame waiting forever during a rebase or a bisect
+  * Pick up hand-picked refs that another worktree or instance changed
+  * Keep a branch hand-picked when lazygit renames it
+  * Forget hand-picked refs that no longer exist
+  * Separate saving the hand-picked refs from showing the change
+  * List the hand-picked branches and tags in the log menu
+  * Let a menu open with another item than the first one selected
+  * Show the upstream of a branch in the commit graph from the upstream menu
+  * Show or hide a tag in the commit graph with `e`
+  * Show or hide a remote branch in the commit graph with `e`
+  * Show an eye in front of hand-picked local branches
+  * Show or hide a local branch in the commit graph with `e`
+  * Let a log show the commits of given refs
+  * Link the whole-graph toggle and its config like the other log options
+  * Add keys to the items of the log menu
+  * Choose the branches of the whole git graph in the log menu
+  * Extract the reloading of the commits in the log menu into a function
+  * Show local branches and their upstreams in the whole graph by default
+  * Add git.log.wholeGraphBranches to choose the branches of the whole graph
+  * Show whether the whole git graph is on in the log menu
+  * Extract the radio-button submenus of the log menu into a helper
+  * Let a log show the commits of the upstreams of branches
+  * Describe the other refs of a log by their kinds
+  * Let keys that the user assigns take precedence over default keys
+  * Let the keys of bindings know whether the user assigned them
+  * Let keybindings remember their default keys
+  * Skip unexported fields when the schema generator checks for zero values
+  * Turn Keybinding into a struct
+  * Treat structs that have a MarshalYAML method as values in the schema generator
+  * Add a test for the paths in errors about invalid keys in keybindings
+  * Remove the legacy -alt keybinding fields
+  * Migrate the legacy -alt keybindings into their main keybindings
+  * Use a keybinding without -alt fields in two config migration tests
+  * Add a test for legacy -alt default keys being added to keybinding lists
+  * Don't crash when parsing the diff of a file with merge conflicts
+  * Show the origin of lines of a file with merge conflicts
+  * Go back in the jump history to the merge conflicts of a file
+  * Extract a function for focusing the merge conflicts of a file
+  * Show an error when staging lines of a file with merge conflicts
+  * Add a test for parsing the diff of a file with merge conflicts
+  * Let enter focus the diff of a file whose conflict markers are gone
+  * Show the key for focusing the main view in the title of the merge view
+  * Focus the merge view with the key for focusing the main view
+  * Add a test for pressing enter on a file whose conflict markers are gone
+  * Add a test for focusing the merge view with the key for the main view
+  * Bump golangci/golangci-lint-action from 9.3.0 to 10.0.0
+  * Bump peter-evans/create-pull-request from 8.1.3 to 8.1.4
+  * Bump mvdan.cc/gofumpt from 0.11.0 to 0.12.0
+  * Bump golang.org/x/term from 0.48.0 to 0.49.0
+  * Bump golang.org/x/mod from 0.43.0 to 0.44.0
+  * Bump golang.org/x/sys from 0.50.0 to 0.51.0
+  * README.md: Update Sponsors
+  * Fix data races on the diff options that keys change
+  * Keep the whitespace setting in DiffOptionsManager
+  * Keep the rename similarity threshold in DiffOptionsManager
+  * Rename DiffContextSizeManager to DiffOptionsManager
+  * Add a keybinding for showing whole files in the diff view (&)
+  * Keep the diff context size in a type of its own
+  * Put a line from off screen next to where you were reading
+  * Keep the line below a hunk header in place when re-rendering a diff
+  * Show the tags in the commits panel in yellow, like git log
+  * Add a test for the color of tags in the commits panel
+  * Show staged and unstaged files in separate sections by default
+  * Let d discard the changes of the section's side, after asking
+  * Split discarding the staged changes of files into checking and doing it
+  * Leave the focused main view after the last change of a row
+  * Let tab in the focused main view go to the file's row in the other section
+  * Let < and > stop at the beginning of the staged section
+  * Let list contexts decide where go-to-top goes
+  * Stage in the unstaged section and unstage in the staged one
+  * Keep a range selection within one section of the files panel
+  * Show conflicted files in the unstaged section only
+  * Add an option to show staged and unstaged files in separate sections
+  * Look up the file of a jump to the files panel before selecting it
+  * Draw the section headers of all lists in magenta
+  * Explain a submodule whose directory is untracked in the main view
+  * Allow staging a submodule whose directory is untracked
+  * Extract the check for nested repositories that can't be staged
+  * Add tests for staging a submodule whose directory is untracked
+  * Make the divider between the tag information and the tag's log a little prettier
+  * Show the names of branches in the whole git graph
+  * Update the whole git graph in place when refs move
+  * Sort commits in the order in which git log outputs them
+  * Tell the new commits of a log from the reused ones by a list of them
+  * Reuse the commits of the whole git graph if no ref moved
+  * Go to the head commit first when going to the bottom of the whole graph
+  * Select the head commit when the whole git graph is shown
+  * Remember the commit that the ref of a log of all branches points to
+  * Extract selecting the head commit after a refresh of the commits
+  * Mark the head commit in the whole git graph
+  * Keep the selection among the commits of the current branch in the graph
+  * Move commits among the commits of the current branch in the whole graph
+  * Find the commits of the current branch in a type of its own
+  * Add tests for moving commits and the selection in the whole git graph
+  * Don't mark the heads of other branches in the whole git graph
+  * Look for the head commit of the current branch for its branch heads
+  * Add tests for branch heads when commits of other branches are above HEAD
+  * Disable marking a commit of another branch as the base for a rebase
+  * Don't mark the commits of other branches as rebased from a base commit
+  * Select the commits of the current branch among those of other branches
+  * Look for the base of the current branch among its own commits
+  * Rebase only the commits of the current branch in the whole git graph
+  * Find the head commit among the commits of the current branch
+  * Stop at the last todo of the commits list without asking for the head
+  * Disable rewriting the commits of other branches in the whole git graph
+  * Mark the commits that HEAD can't reach in the whole git graph
+  * Add a test for marking a base commit in the whole git graph
+  * Add a test for selecting the commits of the current branch in the graph
+  * Add tests for rewriting commits while the whole git graph is shown
+  * Show only the branches and tags in the whole git graph
+  * Keep the lines of other commits where the selected commit's line is vertical
+  * Add tests for the commit graph with a selected commit
+  * Let lazygit's own log follow only the first parent of merge commits
+  * Tell a merge commit's row by the commit, not by the lines that start there
+  * Color the hashes in lazygit's own log as the commits panel does
+  * Let the rev-lists that the statuses of commits come from be stopped
+  * Pass the ref itself to BranchLogHelper.RenderLog
+  * Show lazygit's own log of branches by default
+  * Draw a log without a custom command with the commits panel's graph
+  * Extract the setup that a render does before the layout
+  * Separate the cells of a commit's row from the columns of the list
+  * Move the choice of the commit graph's symbols into the graph package
+  * Extract the streaming of a git log's commits from startCommitStream
+  * Let a log turn off the wrapping of its long lines
+  * Show the name of a log in the title of the main view
+  * Migrate git.branchLogCmd into git.branchLogs
+  * Let the branches, remote branches and tags panels cycle through logs
+  * Build the title of a log with its position from a template
+  * Remove the unused BranchCommands.GetGraph
+  * Cycle the logs of all branches with the keys that cycle the diff renderers
+  * Keep track of the picked all-branches log in a type of its own
+  * Don't run the commands of logs through the diff renderer
+  * Replace git.allBranchesLogCmds by a list of entries, git.allBranchesLogs
+  * Write lists of structs into the schema's defaults with their yaml keys
+  * Don't replace the status panel's log of all branches by the dashboard
+  * Add tests for the status panel's log being replaced by the dashboard
+  * Fix the hash colors of the other branches' commits in the whole graph
+  * Extract the computation of the hashes that commit statuses come from
+  * Add a test for the hash colors of commits in the whole git graph
+  * Show the decorations of commits in the colors of git log
+  * Show the decorations of commits the same way, whatever log.decorate says
+  * Add a test for the decorations of commits with log.decorate=full
+  * Add "Discard only staged changes" to the discard menu of the files panel
+  * Add the missing "in" to the log entry for discarding unstaged changes
+  * Build the patch of a file's diff lines from their indices
+  * Say in the discard menu what each item keeps and why it is disabled
+  * Discard staged lines in the main view instead of unstaging them
+  * Name what the focused main view does with the selected diff lines
+  * Build the patches of the selected diff lines before asking to discard
+  * Don't name git reset in the prompt for discarding diff lines
+  * Ask git about the parent of the last loaded commit when discarding changes
+  * Add a test for discarding file changes from the last loaded commit
+  * Show the origin of empty hunks with a reverse blame
+  * Extract splitting the output of git blame into the records of lines
+  * Show the origin of an empty hunk on their side of a rebase conflict
+  * Show where the lines of their side of a squash merge conflict came from
+  * Record the commit that a squash merge started in lazygit merges
+  * Show where the lines of their side of a conflict came from in a merge
+  * Create the sub-commits helper before the helpers that use it
+  * Show where the lines of their side of a conflict came from in a rebase
+  * Let a jump to the origins of lines take their places in the list
+  * Show where the lines of our side of a conflict came from
+  * Extract selecting a file in the files panel for a jump back
+  * Let git blame the version of a file in any stage of the index
+  * Show the diff that a revert applies for its entries in the commits panel
+  * Let the ends of a commit's diff say whether to diff them reversed
+  * Go back to the revert entry if a jump started in its diff
+  * Add a test for going back to the diff of a revert entry
+  * Add a command that finds the line of a diff that matches the selected one
+  * Let the panels hand out the plain diff as a function that runs git
+  * Export the similarity of two lines from the patch package
+  * Show the origin of an added line through the lines that it replaces
+  * Map a changed line to the most similar line that its change replaces
+  * Show the origin of all selected lines
+  * Map lines to the old side of a diff through its changed lines
+  * Let git blame find the origins of several lines in one call
+  * Let a jump to commits go to the first of several places
+  * Fix the empty commits panel when bisecting old commits
+  * Add a test for reading more commits than git can output ahead of the reader
+  * Let linearLog make logs of more than 26 commits
+  * Refresh the commits from the worker in the log menu
+  * Test that the config schema lists every translation as a language
+  * Allow pt as gui.language in the config schema
+  * Match files against the full paths of nested submodules
+  * Add a test for a file at the relative path of a nested submodule
+  * Stop resizing the pty of a render when the main view is resized
+  * Stop rendering the main view explicitly after resizing the side panels
+  * Render the main view after a screen mode change only if its width changed
+  * Render the main view again when its width changes
+  * Let integration tests resize the terminal
+  * Render the main view again behind a popup
+  * Embed the demo videos as bare URLs so that signed-in visitors can play them
+  * Return a struct from loadOrReuseLog
+  * Time only git log when deciding whether to offer a commit-graph
+  * Don't offer to write a commit-graph if the first batch has the whole log
+  * Don't offer to write a commit-graph in integration tests by default
+  * Let assertEventually fail only on an attempt that started after its deadline
+  * Add tests for assertEventually with an attempt that outlasts the deadline
+  * Let unit tests replace the clock of the test driver's assertions
+  * Let integration tests hold a git status on Linux systems without ps
+
+-------------------------------------------------------------------
 Sat Dec 12 17:45:04 UTC 2026 - ecsos@opensuse.org
 
 - Update to version 0.68.0:

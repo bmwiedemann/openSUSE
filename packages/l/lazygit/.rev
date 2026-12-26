@@ -343,4 +343,12 @@ expertise with the git command line.</comment>
     <comment>Update to 0.68.0 (forwarded request 1405541 from ecsos)</comment>
     <requestid>1405601</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>9ab39be2ff1e440d7553acef543557f2</srcmd5>
+    <version>0.69.0</version>
+    <time>1798318563</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 0.69.0 (forwarded request 1408639 from ecsos)</comment>
+    <requestid>1408701</requestid>
+  </revision>
 </revisionlist>
