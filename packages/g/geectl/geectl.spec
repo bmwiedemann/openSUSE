@@ -17,7 +17,7 @@
 
 
 Name:           geectl
-Version:        0.4.5
+Version:        0.5.2
 Release:        0
 Summary:        CLI for openSUSE packaging workflows
 License:        Apache-2.0
@@ -72,11 +72,27 @@ The %{_bindir}/osc compatibility symlink that makes %{name} answer
 the daily-driver osc commands (co, up, st, diff, log, add, ci, sr,
 lbl, rbl, mbranch, maintained, mr). Installing this package removes osc.
 
+%package -n opensuse-source-check
+Summary:        Standalone openSUSE source validator CLI
+
+%description -n opensuse-source-check
+opensuse-source-check runs the openSUSE source validators over a
+package checkout and reports findings, without OBS.
+
+%package source_validator
+Summary:        Binding replacing OBS service source_validator
+Conflicts:      obs-service-source_validator
+
+%description source_validator
+Alternative provider of source_validator functionality in order to
+allow user to use the opensuse-source-validator implementation
+rather than to stick to perl based source_validator.
+
 %prep
 %autosetup -p1 -a1
 
 %build
-%cargo_build
+%{cargo_build} --all
 
 %install
 install -D -m 0755 target/release/%{name} %{buildroot}%{_bindir}/%{name}
@@ -90,6 +106,11 @@ install -D -m 0644 completions/%{name}.zsh %{buildroot}%{_datadir}/zsh/site-func
 # Drop-in symlink for osc compatibility (activates the osc shim: the
 # binary translates osc verbs when argv[0] names osc)
 ln -sf %{_bindir}/%{name} %{buildroot}%{_bindir}/osc
+install -D -m 0755 target/release/opensuse-source-check %{buildroot}%{_bindir}/opensuse-source-check
+install -D -m 0644 crates/opensuse-source-validator/man/opensuse-source-check.1 %{buildroot}%{_mandir}/man1/opensuse-source-check.1
+install -D -m 0755 target/release/source_validator %{buildroot}%{_prefix}/lib/obs/service/source_validator
+install -D -m 0644 crates/opensuse-source-validator/obs/source_validator.service %{buildroot}%{_prefix}/lib/obs/service/source_validator.service
+install -D -m 0644 crates/opensuse-source-validator/man/source_validator.1 %{buildroot}%{_mandir}/man1/source_validator.1
 
 %files
 %license LICENSE
@@ -112,5 +133,18 @@ ln -sf %{_bindir}/%{name} %{buildroot}%{_bindir}/osc
 %files osc-compat
 %license LICENSE
 %{_bindir}/osc
+
+%files -n opensuse-source-check
+%license LICENSE
+%{_bindir}/opensuse-source-check
+%{_mandir}/man1/opensuse-source-check.1%{?ext_man}
+
+%files source_validator
+%license LICENSE
+%dir %{_prefix}/lib/obs/
+%dir %{_prefix}/lib/obs/service/
+%{_prefix}/lib/obs/service/source_validator
+%{_prefix}/lib/obs/service/source_validator.service
+%{_mandir}/man1/source_validator.1%{?ext_man}
 
 %changelog
