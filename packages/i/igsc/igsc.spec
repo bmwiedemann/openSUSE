@@ -17,7 +17,7 @@
 
 
 Name:           igsc
-Version:        1.3.2
+Version:        1.4.2
 Release:        0
 Summary:        Intel Graphics System Controller Firmware Update Utility
 License:        Apache-2.0
@@ -35,6 +35,7 @@ library.
 
 %package devel
 Summary:        Headers and cmake files for the igsc library
+Requires:       %{name} = %{version}
 
 %description devel
 Headers and cmake files for the igsc library.
@@ -55,6 +56,7 @@ Headers and cmake files for the igsc library.
 %ctest
 
 %files
+%license LICENSE.txt
 %{_bindir}/igsc
 %{_libdir}/libigsc.so.1*
 
