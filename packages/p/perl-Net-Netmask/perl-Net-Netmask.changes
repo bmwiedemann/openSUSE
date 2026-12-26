@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec 26 14:01:49 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 3.1.0 (3.001)
+   see /usr/share/doc/packages/perl-Net-Netmask/Changes
+
+  3.001 2026-12-24
+    - Minor: Remove empty error.err file (Thanks, Tina Müller!)
+
+-------------------------------------------------------------------
 Thu Dec 24 15:01:38 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 3.0.0 (3.000)

@@ -274,4 +274,15 @@ Package is licensed under the same terms as Perl (forwarded request 111334 from 
      CVE-2026-157853.  Thank you to Jorge Cordova Pelayo for reporting.</comment>
     <requestid>1408495</requestid>
   </revision>
+  <revision rev="33" vrev="1">
+    <srcmd5>5652162de410370107c59caecb3cafef</srcmd5>
+    <version>3.1.0</version>
+    <time>1798318588</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 3.1.0 (3.001)
+   see /usr/share/doc/packages/perl-Net-Netmask/Changes
+  3.001 2026-12-24
+    - Minor: Remove empty error.err file (Thanks, Tina Müller!)</comment>
+    <requestid>1408760</requestid>
+  </revision>
 </revisionlist>

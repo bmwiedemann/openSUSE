@@ -18,10 +18,10 @@
 
 %define cpan_name Net-Netmask
 Name:           perl-Net-Netmask
-Version:        3.0.0
+Version:        3.1.0
 Release:        0
-# 3.000 -> normalize -> 3.0.0
-%define cpan_version 3.000
+# 3.001 -> normalize -> 3.1.0
+%define cpan_version 3.001
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Understand and manipulate IP netmasks
 URL:            https://metacpan.org/release/%{cpan_name}
