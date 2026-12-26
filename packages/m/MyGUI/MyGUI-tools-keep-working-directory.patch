@@ -1,0 +1,101 @@
+From: openSUSE games maintainers
+Subject: Tools: keep the working directory, resolve resource paths
+
+The four editors changed into the executable's directory in prepare()
+only so that the relative <Path> entries of resources.xml would
+resolve. That breaks installed tools: the binary directory is not
+writable, so Ogre.log, MyGUI.log, SettingsResult.xml and the
+*_user_settings.xml files cannot be written and user settings are
+lost; file dialogs and generated code also start out in that
+directory. The demos never changed directory and so depended on being
+started from there.
+
+Resolve the resources.xml paths against the binary directory instead,
+as is already done for the root media path, and drop
+setWorkingDirectoryToBinary(). Absolute paths are unaffected, since
+std::filesystem::path::operator/ keeps an absolute right-hand side.
+---
+diff -ru a/Common/Base/PlatformBaseManager/SdlBaseManager.cpp b/Common/Base/PlatformBaseManager/SdlBaseManager.cpp
+--- a/Common/Base/PlatformBaseManager/SdlBaseManager.cpp
++++ b/Common/Base/PlatformBaseManager/SdlBaseManager.cpp
+@@ -347,12 +347,6 @@
+ 		}
+ 	}
+ 
+-	void SdlBaseManager::setWorkingDirectoryToBinary()
+-	{
+-		setupBinaryDir();
+-		std::filesystem::current_path(mBinaryDir);
+-	}
+-
+ 	void SdlBaseManager::restoreWindowIfMinimized()
+ 	{
+ 		if (mSdlWindow && (SDL_GetWindowFlags(mSdlWindow) & SDL_WINDOW_MINIMIZED) != 0)
+@@ -387,7 +381,7 @@
+ 						mRootMedia = mBinaryDir / path;
+ 					}
+ 				}
+-				addResourceLocation(path, false);
++				addResourceLocation(mBinaryDir / path, false);
+ 			}
+ 		}
+ 
+diff -ru a/Common/Base/PlatformBaseManager/SdlBaseManager.h b/Common/Base/PlatformBaseManager/SdlBaseManager.h
+--- a/Common/Base/PlatformBaseManager/SdlBaseManager.h
++++ b/Common/Base/PlatformBaseManager/SdlBaseManager.h
+@@ -114,7 +114,6 @@
+ 		virtual void setupResources();
+ 
+ 		void setupBinaryDir();
+-		void setWorkingDirectoryToBinary();
+ 		void restoreWindowIfMinimized();
+ 
+ 		void injectMouseMove(int _absx, int _absy, int _absz) override;
+diff -ru a/Tools/FontEditor/Application.cpp b/Tools/FontEditor/Application.cpp
+--- a/Tools/FontEditor/Application.cpp
++++ b/Tools/FontEditor/Application.cpp
+@@ -260,8 +260,6 @@
+ 			mLocale = "Russian";
+ 		else if (mLocale == "en")
+ 			mLocale = "English";
+-
+-		setWorkingDirectoryToBinary();
+ 	}
+ 
+ 	void Application::onFileDrop(const std::wstring& _fileName)
+diff -ru a/Tools/ImageEditor/Application.cpp b/Tools/ImageEditor/Application.cpp
+--- a/Tools/ImageEditor/Application.cpp
++++ b/Tools/ImageEditor/Application.cpp
+@@ -216,8 +216,6 @@
+ 			mLocale = "Russian";
+ 		else if (mLocale == "en")
+ 			mLocale = "English";
+-
+-		setWorkingDirectoryToBinary();
+ 	}
+ 
+ 	void Application::onFileDrop(const std::wstring& _fileName)
+diff -ru a/Tools/LayoutEditor/Application.cpp b/Tools/LayoutEditor/Application.cpp
+--- a/Tools/LayoutEditor/Application.cpp
++++ b/Tools/LayoutEditor/Application.cpp
+@@ -259,8 +259,6 @@
+ 			mLocale = "Russian";
+ 		else if (mLocale == "en")
+ 			mLocale = "English";
+-
+-		setWorkingDirectoryToBinary();
+ 	}
+ 
+ 	void Application::onFileDrop(const std::wstring& _fileName)
+diff -ru a/Tools/SkinEditor/Application.cpp b/Tools/SkinEditor/Application.cpp
+--- a/Tools/SkinEditor/Application.cpp
++++ b/Tools/SkinEditor/Application.cpp
+@@ -216,8 +216,6 @@
+ 			mLocale = "Russian";
+ 		else if (mLocale == "en")
+ 			mLocale = "English";
+-
+-		setWorkingDirectoryToBinary();
+ 	}
+ 
+ 	void Application::onFileDrop(const std::wstring& _fileName)

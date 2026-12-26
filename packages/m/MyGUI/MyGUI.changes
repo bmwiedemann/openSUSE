@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:15:09 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Fix demos and tools aborting at start: they read plugins.cfg and
+  resources.xml next to the executable, so move all of them to
+  /usr/libexec/MyGUI and symlink the executables from /usr/bin
+- Add MyGUI-tools-keep-working-directory.patch: the editors
+  changed into /usr/libexec/MyGUI and lost logs and user settings
+- Run fdupes per subpackage: the core settings file and two demo
+  images were symlinks into MyGUI-tools
+- Ship OGRE's plugins.cfg as a file, not the alternatives symlink
+- Require dejavu-fonts for the fonts linked into MyGUI_Media
+- Package libMyGUI.OgrePlatform.a (fat LTO objects): the CMake
+  config references it; MyGUI-devel requires ogre-devel for the
+  config's find_dependency(OGRE)
+- Move AdvancedDemos media to MyGUI-demo
+- Drop unused uuid dependency
+
+-------------------------------------------------------------------
 Sun Oct 18 09:29:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 3.5.3:

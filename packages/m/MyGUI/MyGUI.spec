@@ -19,6 +19,7 @@
 
 %define capname MYGUI
 %define _sover  3_5_3
+%global _lto_cflags %{?_lto_cflags} -ffat-lto-objects
 Name:           MyGUI
 Version:        3.5.3
 Release:        0
@@ -33,6 +34,7 @@ Source1:        %{name}.png
 # -DMYGUI_USE_SYSTEM_UTF8CPP=ON plus BuildRequires: utf8cpp-devel.
 Source2:        utf8cpp-4.1.1.tar.gz
 Source99:       %{name}-rpmlintrc
+Patch0:         MyGUI-tools-keep-working-directory.patch
 BuildRequires:  cmake
 BuildRequires:  dejavu
 BuildRequires:  doxygen
@@ -45,9 +47,9 @@ BuildRequires:  update-desktop-files
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(pugixml)
 BuildRequires:  pkgconfig(sdl2)
-BuildRequires:  pkgconfig(uuid)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(zlib)
+Requires:       dejavu-fonts
 
 %description
 MyGUI is a library for creating Graphical User Interfaces (GUIs)
@@ -95,11 +97,10 @@ This package contains tools applications for package MyGUI.
 Summary:        Development files for MyGUI
 Requires:       %{name} = %{version}
 Requires:       libMyGUIEngine%{_sover} = %{version}
-Requires:       libOgreMain-devel
+Requires:       ogre-devel
 Requires:       pkgconfig
 Requires:       pkgconfig(freetype2)
 Requires:       pkgconfig(pugixml)
-Requires:       pkgconfig(uuid)
 
 %description devel
 MyGUI is a library for creating Graphical User Interfaces (GUIs)
@@ -150,20 +151,22 @@ cp -r Docs/html ../Docs/html
 %install
 %cmake_install
 
-# rename demos to avoid duplicate names with other packages
-pushd %{buildroot}%{_bindir}
-  demos=`ls -1 Demo_*`
-  for i in $demos; do
-    mv $i %{name}-$i
+# the apps look for plugins.cfg and resources.xml next to their executable
+mkdir -p %{buildroot}%{_libexecdir}/%{name}
+mv %{buildroot}%{_bindir}/* %{buildroot}%{_libexecdir}/%{name}/
+sed -i -e 's|>\.\./share/|>%{_datadir}/|' %{buildroot}%{_libexecdir}/%{name}/resources.xml
+pushd %{buildroot}%{_libexecdir}/%{name}
+  # OGRE's plugins.cfg is an update-alternatives symlink: ship the file
+  # of the OGRE version the apps are linked against
+  if [ -L plugins.cfg ]; then
+    cp --remove-destination "$(readlink -f plugins.cfg)" plugins.cfg
+  fi
+  for i in Demo_* FontConverter FontEditor ImageEditor LayoutEditor SkinEditor; do
+    # prefix demos to avoid duplicate names with other packages
+    case $i in Demo_*) n=%{name}-$i ;; *) n=$i ;; esac
+    ln -s %{_libexecdir}/%{name}/$i %{buildroot}%{_bindir}/$n
   done
 popd
-
-# move those files to /usr/share/MYGUI
-mv %{buildroot}%{_bindir}/plugins.cfg %{buildroot}%{_datadir}/%{capname}
-mv %{buildroot}%{_bindir}/resources.xml %{buildroot}%{_datadir}/%{capname}
-
-# adjust OGRE path
-sed -i -e 's|PluginFolder=%{_prefix}/local/lib/OGRE|%{_libdir}/OGRE|g' %{buildroot}%{_datadir}/%{capname}/plugins.cfg
 
 # wrapper-script for binaries
 cat > %{name}.sh <<EOF
@@ -173,30 +176,17 @@ if [[ -z "\$1" ]]; then
   echo ""
   echo "usage:"
   echo "\$0 LayoutEditor"
-  echo "\$0 ImageSetViewer"
-  echo "\$0 FontViewer"
+  echo "\$0 SkinEditor"
+  echo "\$0 ImageEditor"
+  echo "\$0 FontEditor"
   echo ""
   echo "or one of the installed demo applications:"
   ls -1 %{_bindir}/%{name}-Demo_* | sed -e 's|%{_bindir}/||g'
   exit 1
 fi
 
-# create local working directory
+# Ogre.log and the tools' settings go to the working directory
 mkdir -p \$HOME/.%{name}
-
-# link the resources to local dir
-# just in case some new files appear (update)
-ln -sf %{_datadir}/%{capname}/Media \$HOME/.%{name}
-
-if [ ! -f \$HOME/.%{name}/plugins.cfg ]; then
-  # config should be user writeable
-  cp %{_datadir}/%{capname}/plugins.cfg \$HOME/.%{name}
-fi
-if [ ! -f \$HOME/.%{name}/resources.xml ]; then
-  cp %{_datadir}/%{capname}/resources.xml \$HOME/.%{name}
-fi
-
-# call binary from local working-directory
 cd \$HOME/.%{name}
 exec "%{_bindir}/\$1"
 EOF
@@ -230,25 +220,28 @@ done
 # upstream's Media/CMakeLists.txt)
 rm -r %{buildroot}%{_datadir}/%{capname}/Media/Wrapper/WrapperBaseApp
 
-# Common, the Ogre platform and the tools' EditorFramework helper all build
-# static now and have no external consumer (openmw links only MyGUIEngine),
-# so keep the static archives out of the packages
-rm -f %{buildroot}%{_libdir}/*.a
-
-%fdupes -s %{buildroot}
+# per subpackage: a link into Media/Tools breaks MyGUI and MyGUI-demo
+%fdupes -s %{buildroot}%{_datadir}/%{capname}/Media/Tools
+%fdupes -s %{buildroot}%{_datadir}/%{capname}/Media/Demos %{buildroot}%{_datadir}/%{capname}/Media/AdvancedDemos
+%fdupes -s %{buildroot}%{_datadir}/%{capname}/Media/Common %{buildroot}%{_datadir}/%{capname}/Media/MyGUI_Media
 
 %ldconfig_scriptlets -n libMyGUIEngine%{_sover}
 
 %files
 %doc README.md
 %license COPYING.MIT
+%dir %{_libexecdir}/%{name}
+%{_libexecdir}/%{name}/plugins.cfg
+%{_libexecdir}/%{name}/resources.xml
 %{_datadir}/%{capname}/
+%exclude %{_datadir}/%{capname}/Media/AdvancedDemos/
 %exclude %{_datadir}/%{capname}/Media/Demos/
 %exclude %{_datadir}/%{capname}/Media/Tools/
 
 %files devel
 %{_includedir}/%{capname}/
 %{_libdir}/libMyGUIEngine.so
+%{_libdir}/libMyGUI.OgrePlatform.a
 %{_libdir}/pkgconfig/*.pc
 %{_libdir}/cmake/MyGUI/
 
@@ -260,6 +253,8 @@ rm -f %{buildroot}%{_libdir}/*.a
 
 %files demo
 %{_bindir}/%{name}-Demo_*
+%{_libexecdir}/%{name}/Demo_*
+%{_datadir}/%{capname}/Media/AdvancedDemos/
 %{_datadir}/%{capname}/Media/Demos/
 
 %files tools
@@ -269,6 +264,11 @@ rm -f %{buildroot}%{_libdir}/*.a
 %{_bindir}/ImageEditor
 %{_bindir}/LayoutEditor
 %{_bindir}/SkinEditor
+%{_libexecdir}/%{name}/FontConverter
+%{_libexecdir}/%{name}/FontEditor
+%{_libexecdir}/%{name}/ImageEditor
+%{_libexecdir}/%{name}/LayoutEditor
+%{_libexecdir}/%{name}/SkinEditor
 # The tools' private EditorFramework helper builds shared with an unversioned
 # SONAME upstream, so it ships in the tools package (see %%files tools).
 %{_libdir}/libEditorFramework.so*
