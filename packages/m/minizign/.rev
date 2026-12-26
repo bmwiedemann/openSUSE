@@ -7,4 +7,12 @@
     <comment>minizign: A Zig implementation of Minisign</comment>
     <requestid>1329792</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>8b1698fb8a8b4bcd9853e192024cb8b8</srcmd5>
+    <version>0.1.7</version>
+    <time>1798318580</time>
+    <user>dimstar_suse</user>
+    <comment>fix build</comment>
+    <requestid>1408753</requestid>
+  </revision>
 </revisionlist>

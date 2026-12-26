@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 21 11:29:01 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add minizign-compat-zig-args.patch: Fix build failure with Zig
+  0.17 by backporting std.Io / process.Init / enum reflection fixes
+  from upstream 0.1.14 and updating bundled clap.
+
+-------------------------------------------------------------------
 Tue Jan 27 19:39:00 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - initial version
