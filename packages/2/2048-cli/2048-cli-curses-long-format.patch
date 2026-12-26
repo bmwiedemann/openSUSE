@@ -1,0 +1,26 @@
+From: openSUSE games maintainers
+Subject: gfx_curses: print long scores with %ld
+
+score, score_last and score_high are long; gfx_terminal.c already
+uses %ld. Fixes -Wformat warnings (undefined behaviour).
+
+--- a/src/gfx_curses.c
++++ b/src/gfx_curses.c
+@@ -64,14 +64,14 @@
+ void gfx_draw(struct gfx_state *s, struct gamestate *g)
+ {
+     if (g->score_last)
+-        mvwprintw(s->window, 0, 0, gettext("Score: %d (+%d)\n"), g->score, g->score_last);
++        mvwprintw(s->window, 0, 0, gettext("Score: %ld (+%ld)\n"), g->score, g->score_last);
+     else
+-        mvwprintw(s->window, 0, 0, gettext("Score: %d\n"), g->score);
++        mvwprintw(s->window, 0, 0, gettext("Score: %ld\n"), g->score);
+ 
+     if (g->score >= g->score_high)
+         g->score_high = g->score;
+ 
+-    mvwprintw(s->window, 1, 0, gettext("   Hil: %d\n"), g->score_high);
++    mvwprintw(s->window, 1, 0, gettext("   Hil: %ld\n"), g->score_high);
+ 
+     wattron(s->window, A_DIM);
+     iterate(g->opts->grid_width * (g->print_width + 2) + 1, waddch(s->window, '-'));

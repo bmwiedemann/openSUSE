@@ -28,6 +28,8 @@ URL:            https://github.com/tiehuis/2048-cli
 Source:         %{name}-%{version}.tar.xz
 Patch0:         2048-cli-use-proper-gettext-header.patch
 Patch1:         2048-cli-link-against-correct-curses-lib.patch
+Patch2:         2048-cli-system-localedir.patch
+Patch3:         2048-cli-curses-long-format.patch
 BuildRequires:  ncurses-devel
 
 %description

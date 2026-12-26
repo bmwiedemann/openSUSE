@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:17:42 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add 2048-cli-system-localedir.patch: do not read translations
+  from $PWD/18n (crash with PWD unset, format strings taken
+  from the current directory)
+- Add 2048-cli-curses-long-format.patch: fix -Wformat warnings
+
+-------------------------------------------------------------------
 Fri Mar  8 07:46:50 UTC 2024 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Use %autosetup macro. Allows us to eliminate the use of

@@ -1,0 +1,43 @@
+From: openSUSE games maintainers
+Subject: Do not load translations from $PWD/18n
+
+main() bound the text domain to getenv("PWD") + "/18n/".
+When PWD is not set (env -i, cron, some launchers) strlen(NULL)
+crashes the game at startup. When it is set, a 18n/ directory
+in whatever directory the game is started from supplies the
+catalog, and the translated strings are used as printf/mvwprintw
+format strings, so a planted .mo can inject format directives.
+
+Bind the domain to the system locale directory instead
+(overridable with -DLOCALEDIR=...).
+
+--- a/src/main.c
++++ b/src/main.c
+@@ -14,23 +14,16 @@
+     gfx_sleep(160 / g->opts->grid_width);
+ }
+ 
+-char *targetDir(char *env, char *path)
+-{
+-    char *dir;
+-    char *dirEnv;
+-    dirEnv = getenv(env);
+-    dir = malloc(strlen(dirEnv) + strlen(path) + 1);
+-    strcpy(dir, dirEnv);
+-    strcat(dir,path);
+-    return dir;
+-}
++#ifndef LOCALEDIR
++#define LOCALEDIR "/usr/share/locale"
++#endif
+ 
+ int main(int argc, char **argv)
+ {
+ 
+     
+     setlocale (LC_ALL, "");
+-    bindtextdomain ("gfx_terminal", targetDir("PWD","/18n/"));
++    bindtextdomain ("gfx_terminal", LOCALEDIR);
+     textdomain ("gfx_terminal");
+ 
+     struct gamestate *g = gamestate_init(argc, argv);
