@@ -20,7 +20,7 @@
 %define soname 3
 %define soname_cpp 9
 Name:           xmlrpc-c
-Version:        1.64.04
+Version:        1.64.05
 Release:        0
 Summary:        Library implementing XML-based Remote Procedure Calls
 License:        BSD-3-Clause AND MIT
@@ -34,10 +34,10 @@ BuildRequires:  automake
 BuildRequires:  gcc-c++
 BuildRequires:  makeinfo
 BuildRequires:  pkgconfig
-BuildRequires:  readline-devel
 BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  pkgconfig(ncurses)
+BuildRequires:  pkgconfig(readline)
 
 %description
 XML-RPC is a lightweight RPC protocol based on XML and HTTP. This

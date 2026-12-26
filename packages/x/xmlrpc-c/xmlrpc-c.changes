@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sat Dec 26 05:38:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.64.05:
+  * Fix failure of ChannelInterrupt/ChanSwitchInterrupt if a signal
+    arrives during execution (EINTR); affects server termination.
+  * Add missing dependencies so parallel make works.
+  * Build: fix for systems that need a socket library, fix linking
+    and the default target on HP-UX, and fix install of the man
+    page for xml-rpc-api2cpp (not part of the default install).
+- Replace readline-devel BuildRequires with pkgconfig(readline):
+  upstream configure checks -lreadline only.
+
+-------------------------------------------------------------------
 Sun Sep 27 15:00:23 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.64.04:
@@ -400,5 +413,3 @@ Thu Mar 18 00:00:00 UTC 2004 - hvogel@suse.de
 Tue Mar 16 00:00:00 UTC 2004 - kkaempf@suse.de
 
 - initial package version 0.9.10
-
-

@@ -171,4 +171,12 @@
 </comment>
     <requestid>1380968</requestid>
   </revision>
+  <revision rev="18" vrev="1">
+    <srcmd5>961f42a4bfd29c3201ea8f1ee2ee6b76</srcmd5>
+    <version>1.64.05</version>
+    <time>1798318567</time>
+    <user>dimstar_suse</user>
+    <comment>Update xmlrpc-c to 1.64.05: ChannelInterrupt EINTR fix, parallel-make deps, socket-library and HP-UX build fixes.</comment>
+    <requestid>1408711</requestid>
+  </revision>
 </revisionlist>
