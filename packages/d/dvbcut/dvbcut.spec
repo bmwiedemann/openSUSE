@@ -17,11 +17,10 @@
 
 
 Name:           dvbcut
-Version:        0.7.4
+Version:        0.7.5
 Release:        0
 Summary:        Qt application for cutting parts out of DVB streams
 License:        GPL-2.0-or-later AND LGPL-2.1-only
-Group:          Productivity/Multimedia/Video/Editors and Convertors
 URL:            https://github.com/bernhardu/dvbcut-deb
 Source0:        https://github.com/bernhardu/dvbcut-deb/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # PATCH-FIX-OPENSUSE dvbcut-use_pkgconfig.patch aloisio@gmx.com -- use pkgconfig for ffmpeg libraries
@@ -36,27 +35,22 @@ Patch4:         dvbcut-locale.patch
 Patch5:         dvbcut-autoconf269.patch
 BuildRequires:  autoconf >= 2.69
 BuildRequires:  fdupes
+BuildRequires:  gcc-c++
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  libqt5-linguist
 BuildRequires:  libtool
+BuildRequires:  make
 BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(Qt5Core)
-BuildRequires:  pkgconfig(Qt5Gui)
-BuildRequires:  pkgconfig(Qt5Widgets)
-BuildRequires:  pkgconfig(Qt5Xml)
+BuildRequires:  pkgconfig(Qt5Core) >= 5.3
+BuildRequires:  pkgconfig(Qt5Gui) >= 5.3
+BuildRequires:  pkgconfig(Qt5Widgets) >= 5.3
+BuildRequires:  pkgconfig(Qt5Xml) >= 5.3
 BuildRequires:  pkgconfig(ao)
 BuildRequires:  pkgconfig(liba52)
-%if 0%{?suse_version} > 1500
-BuildRequires:  pkgconfig(libavcodec) < 60.31.102
-BuildRequires:  pkgconfig(libavformat) < 60.16.100
-BuildRequires:  pkgconfig(libavutil) < 58.29.100
-BuildRequires:  pkgconfig(libswscale) < 7.5.100
-%else
-BuildRequires:  pkgconfig(libavcodec) >= 58.7.100
-BuildRequires:  pkgconfig(libavformat) >= 58.0.102
-BuildRequires:  pkgconfig(libavutil) >= 56.6.100
-BuildRequires:  pkgconfig(libswscale) >= 5.0.101
-%endif
+BuildRequires:  pkgconfig(libavcodec) >= 60.31.102
+BuildRequires:  pkgconfig(libavformat) >= 60.16.100
+BuildRequires:  pkgconfig(libavutil) >= 58.29.100
+BuildRequires:  pkgconfig(libswscale) >= 7.5.100
 BuildRequires:  pkgconfig(mad)
 
 %description
@@ -74,11 +68,11 @@ encoded in order to obtain a valid MPEG file.
 %if %{pkg_vcmp liba52 <= 0.7.9}
 EXTRA_CXXFLAGS="-DLIBA52_07"
 %endif
-export CXXFLAGS="-std=c++11 %{optflags} $EXTRA_CXXFLAGS"
+export CXXFLAGS="-std=c++14 %{optflags} $EXTRA_CXXFLAGS"
 export CPPFLAGS=-DDVBCUT_VERSION=\\\"%{version}\\\"
 autoreconf -fiv
 %configure
-make %{?_smp_mflags}
+%make_build
 
 %install
 %make_install

@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sat Dec 26 15:54:07 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 0.7.5:
+  * Add moodbar support to display audio structure and cut points.
+  * Fix difference view and pixel format handling.
+  * Support building with newer FFmpeg versions.
+  * Updated translations.
+- Drop the FFmpeg < 6.1 build cap; require FFmpeg 6.1 or newer.
+- Add explicit gcc-c++ and make BuildRequires; require Qt5 5.3
+  or newer.
+
+-------------------------------------------------------------------
 Sat May 10 09:54:35 UTC 2025 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Force build against ffmpeg-4 on factory, use the "legacy ffmpeg"
