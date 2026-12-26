@@ -18,10 +18,10 @@
 
 %define cpan_name MIME-Lite
 Name:           perl-MIME-Lite
-Version:        3.38.0
+Version:        3.39.0
 Release:        0
-# 3.038 -> normalize -> 3.38.0
-%define cpan_version 3.038
+# 3.039 -> normalize -> 3.39.0
+%define cpan_version 3.039
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Low-calorie MIME generator
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -31,9 +31,11 @@ Source100:      README.md
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
+BuildRequires:  perl(Crypt::SysRandom)
 BuildRequires:  perl(Email::Date::Format) >= 1.0
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.78
 BuildRequires:  perl(Test::More) >= 0.96
+Requires:       perl(Crypt::SysRandom)
 Requires:       perl(Email::Date::Format) >= 1.0
 Provides:       perl(MIME::Lite) = %{version}
 Provides:       perl(MIME::Lite::IO_Handle) = %{version}

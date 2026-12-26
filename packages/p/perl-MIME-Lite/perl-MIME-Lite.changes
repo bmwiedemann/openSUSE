@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sat Dec 26 13:43:19 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 3.39.0 (3.039)
+   see /usr/share/doc/packages/perl-MIME-Lite/Changes
+
+  3.039     2026-12-25 10:54:16-05:00 America/New_York
+          - SECURITY: these issues were reported by the CPAN Security Group
+          - CVE-2026-118507: delete CR and LF from MIME attribute values like
+            Filename and Type, which allowed header injection, and escape quotes
+            and backslashes in quoted parameters
+          - CVE-2026-118506: multipart boundaries are now 128 random bits, from
+            Crypt::SysRandom (a new prerequisite), not time, pid, and a counter
+          - CVE-2026-118509: when Mail::Address is not used, a "<...>" inside a
+            quoted display name is no longer taken as the address
+          - CVE-2026-118508: a Type without a "/" is no longer passed to
+            MIME::Types, which would compile it into a regex
+
+-------------------------------------------------------------------
 Tue Feb 17 06:14:35 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 3.38.0 (3.038)
