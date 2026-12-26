@@ -18,10 +18,10 @@
 
 %define cpan_name Sub-Retry
 Name:           perl-Sub-Retry
-Version:        0.70.0
+Version:        0.80.0
 Release:        0
-# 0.07 -> normalize -> 0.70.0
-%define cpan_version 0.07
+# 0.08 -> normalize -> 0.80.0
+%define cpan_version 0.08
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Retry $n times
 URL:            https://metacpan.org/release/%{cpan_name}

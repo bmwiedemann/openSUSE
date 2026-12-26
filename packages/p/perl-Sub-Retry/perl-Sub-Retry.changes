@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Tue Dec 22 12:08:14 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.80.0 (0.08)
+   see /usr/share/doc/packages/perl-Sub-Retry/Changes
+
+  0.08 2026-12-22T00:24:51Z
+
+      - Pass the return value of the main callback to a custom retry_if callback
+        even when retry is called in void context. The main callback is called
+        in scalar context in that case (abraxxa, #10)
+      - Document what retry_if receives when the main callback dies
+
+-------------------------------------------------------------------
 Sun Dec 20 11:03:10 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.70.0 (0.07)
