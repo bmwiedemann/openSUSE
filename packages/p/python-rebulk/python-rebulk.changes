@@ -1,4 +1,214 @@
 -------------------------------------------------------------------
+Sat Dec 26 09:55:22 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
+
+- Update to version 6.1.0
+  Highlights:
+  * Chains find matches they used to miss: with optional first
+    parts, after a failed attempt, or when a validator refuses the
+    longest match. Long inputs take much less time.
+  * repeater('{2}') now means exactly two, and a part with
+    several patterns counts its repetitions correctly.
+  * Validators and custom patterns in a chain see the whole
+    input string.
+  * A match value of 0, False or "" is kept. Use None to get the
+    matched text back.
+  * A chain_breaker that looks for holes also sees the text
+    after the last match.
+  * Rules remove, tag or rename the match held in the sequence,
+    even when given an equal copy.
+  * Matches.to respects list defaults, optional lists and
+    init=False fields.
+  * Markers([...]) keeps its matches and refuses one that is not
+    a marker.
+  Bug Fixes:
+  * Leave the names and the tags unchanged when an absent one is
+    looked up
+  * Preserve dataclass defaults and list projections
+  * Search a string without a hash ignoring case
+  * chain: Accept a generator from the post processor of a part
+    found nowhere
+  * chain: Always start the next attempt further than the last
+    one
+  * chain: Build each shorter match of a refused chain from what
+    its parts matched
+  * chain: Change the parent of the children only for a copy
+    that will read them
+  * chain: Count each repetition whose pre match processor
+    returns a new match
+  * chain: Count each repetition whose processor returns new
+    matches
+  * chain: Count the repetitions of a part across all its
+    patterns
+  * chain: Count the repetitions of a shorter match for each
+    pattern of a part, as its repeater does
+  * chain: Cut off a raw match only the text that a validator
+    cut in it
+  * chain: Drop a match moved by its processor with its own
+    repetition
+  * chain: Drop the position of a nested match its validator
+    cut, in every enclosing chain
+  * chain: Find a chain without its optional first parts
+  * chain: Give a new match the position of the accepted match
+    it was made from
+  * chain: Give the chain breaker matches with their input string
+  * chain: Give the copies made by a post processor to the match
+    they copy
+  * chain: Go on after a nested chain whose validator keeps its
+    raw end
+  * chain: Go on after all the repetitions that a post processor
+    merges
+  * chain: Go on after the text consumed by the last part of a
+    nested chain
+  * chain: Go on after the text of a match emptied by its
+    validator
+  * chain: Go on after the whole text of a repetition its pre
+    match processor shortens
+  * chain: Go on from the raw end of a hidden last part of a
+    nested chain
+  * chain: Keep the changes made to the children of a chain
+    match on its copies and shorter matches
+  * chain: Keep the children of a nested chain when its
+    processor returns a copy
+  * chain: Keep the parents of the children when a processor
+    returns another match than a copy
+  * chain: Keep the position of a nested chain whose processor
+    returns a new match
+  * chain: Keep the raw positions of a part in the whole string
+  * chain: Keep the repetitions asked for in the shorter matches
+    of a refused chain
+  * chain: Leave out of a shorter match the children added to
+    the matches of its parts
+  * chain: Leave out of the next attempts all the text of a
+    chain match
+  * chain: Make every attempt of a nested chain whose match
+    processor may move its matches
+  * chain: Move a match of a custom pattern only once
+  * chain: Move the parent of a match yielded alone
+  * chain: Never go back inside the text of an attempt that gave
+    a match
+  * chain: Number the matches a pattern takes from other ones by
+    itself
+  * chain: Only go on from the raw end of the last child of a
+    part
+  * chain: Read the repetitions of a part with several patterns
+    or a processor one at a time
+  * chain: Read the text consumed between repetitions from the
+    raw matches
+  * chain: Refuse a chain with the match of its nested chain
+  * chain: Refuse a match whose validator accepts none of its
+    children
+  * chain: Repeat a part exactly n times with the {n} repeater
+  * chain: Retry a chain from its first match whatever its
+    refused repetitions consume
+  * chain: Retry a chain in the text right after its first match
+  * chain: Search again a pattern that depends on where its
+    search starts
+  * chain: Search each part in the whole string
+  * chain: Shorten again a chain match that was already shortened
+  * chain: Stop a repeated part at the text of a refused
+    repetition
+  * chain: Stop searching a part once the chain has its matches
+  * chain: Take once a match whose validator moves its start
+  * chain: Try a chain again after its first part is repeated
+    too few times
+  * chain: Try a chain again after the earliest match of a first
+    part with several patterns
+  * chain: Try a chain again after the first match it consumed,
+    kept or not
+  * chain: Try a chain again inside the text an attempt did not
+    keep
+  * chain: Try every shorter match of a chain refused by its
+    validator
+  * chain: Undo the changes made to the matches of a refused
+    chain before a shorter one
+  * match: Apply the predicate before leaving out equal matches
+  * match: Compute the maximum end of the matches when it is
+    first looked up
+  * match: Copy the list values put in the result of to_dict
+  * match: End the last hole at the end of the searched text
+  * match: Find at an empty span only the matches that cover its
+    position
+  * match: Find the conflicts of a match moved after a lookup
+  * match: Find the conflicts of a match without reading its own
+    value
+  * match: Give its own list to the caller of at_index
+  * match: Give once a list value found twice in to_dict
+  * match: Keep a value of 0, False or an empty string
+  * match: Keep the input string and the declared keys in a
+    slice of matches
+  * match: Keep the lookups right after a match is replaced or
+    removed
+  * match: Keep the matches given to the constructor of Markers
+  * match: Leave the sequence as it was when a match is refused
+  * match: Look for separators no further than the end of the
+    input string
+  * match: Look up a match inserted before others in the order
+    of the sequence
+  * match: Make the copy returned by a processor the parent of
+    the children
+  * match: Return no hole that ends where the search starts
+  * pattern: Count a post_processor that returns None as no match
+  * rules: Add a tag once and remove every occurrence of it
+  * rules: Change the held match when a rule tags or renames an
+    equal copy
+  * rules: Keep an empty match given alone to tag or rename it
+  * rules: Remove a match as many times as the sequence holds it
+  * rules: Remove the match a rule returned, not an equal one
+  * rules: Rename the copy given with the held match for the
+    next consequences
+  Build System:
+  * deps: Bump gitpython from 3.1.62 to 3.2.1
+  * deps: Bump virtualenv from 21.7.13 to 21.14.13
+  Documentation:
+  * Keep the parents of a nested chain in the post processor
+    example
+  * Name the chain parts that search the whole rest of the string
+  * Name the custom patterns that get the rest of the string
+  * Reword which children a post processor links itself
+  * Say which children a new match of a post processor takes over
+  * Say which children follow a match a post processor copied
+  * chain: Say that a quantifier inside a part does not give
+    text back either
+  * chain: Say that a refused child refuses the whole chain match
+  * chain: Say that a repeated part never gives back the text it
+    took
+  * chain: Say where an outer chain goes on after several
+    patterns
+  * chain: Say why a part with a processor needs every match
+  * match: Say what the separators do to the holes
+  * match: Say which lookups find a changed match under its
+    former values
+  * usage: Say how conflicting treats equal matches
+  * usage: Say that raw_end adds to the value of the match
+  * usage: Say what to_dict gives by default and with first_value
+  * usage: Say where a chain goes on after a nested chain
+  * usage: Say where to set raw_end when a processor returns a
+    shorter match
+  Features:
+  * Find chain matches that used to be missed, and keep falsy
+    match values
+  * Performance Improvements
+  * Lower the case of a searched string once
+  * chain: Call the first function of a leading part once per
+    attempt less
+  * chain: Copy the matches of a repeated part only for a chain
+    breaker
+  * chain: Search a nested chain only where the previous part
+    ends
+  * chain: Shorten a refused chain without reading its children
+    again
+  Testing:
+  * Run the examples of the docs folder
+  * chain: Cover the patterns that override _match
+  * chain: Expect the text left out of a shorter match to be
+    searched again
+  * chain: Look up the children of a chain by position
+  * chain: Shorten a chain whose parts are all optional
+  * key: Convert the value of a pattern with a false formatter
+  * match: Cover the lookups of a match added after them
+  * match: Find no conflict for an empty match
+
+-------------------------------------------------------------------
 Wed Dec 23 17:38:12 UTC 2026 - Luigi Baldoni <aloisio@gmx.com>
 
 - Update to version 6.0.6
