@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:57:48 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Fix License: the code is GPL-3.0-or-later; add CC-BY-4.0, CC0-1.0
+  and SUSE-Public-Domain, which the data files use
+- Run the unit tests during the build
+- Refresh endless-sky-fix-data-path.patch: add a header, name the
+  installed data directory in the man page, drop the unneeded
+  cstdint include in News.h
+
+-------------------------------------------------------------------
 Sun Nov  8 15:44:38 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to version 0.11.4 

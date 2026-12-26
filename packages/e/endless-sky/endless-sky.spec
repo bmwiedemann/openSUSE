@@ -22,7 +22,7 @@ Name:           endless-sky
 Version:        0.11.4
 Release:        0
 Summary:        Space exploration, trading, and combat game
-License:        CC-BY-3.0 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND GPL-3.0-only
+License:        GPL-3.0-or-later AND CC-BY-3.0 AND CC-BY-4.0 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND CC0-1.0 AND SUSE-Public-Domain
 Group:          Amusements/Games/Action/Arcade
 URL:            https://endless-sky.github.io/
 Source0:        https://github.com/%{name}/%{name}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -74,6 +74,9 @@ CFLAGS="%{optflags} -fvisibility=hidden -fuse-ld=mold"
 %install
 %cmake_install
 %fdupes %{buildroot}
+
+%check
+%ctest --label-regex '^unit$'
 
 %files
 %license license.txt
