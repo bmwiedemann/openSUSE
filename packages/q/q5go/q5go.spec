@@ -24,6 +24,7 @@ License:        GPL-2.0-or-later
 Group:          Amusements/Games/Board/Other
 URL:            https://github.com/bernds/q5go
 Source0:        https://github.com/bernds/%{name}/archive/%{name}-%{version}.tar.gz
+Patch0:         q5go-fix-undo-crash.patch
 BuildRequires:  libqt5-linguist-devel
 BuildRequires:  pkgconfig
 BuildRequires:  update-desktop-files
@@ -36,6 +37,7 @@ BuildRequires:  pkgconfig(Qt5Sql)
 BuildRequires:  pkgconfig(Qt5Svg)
 BuildRequires:  pkgconfig(Qt5Widgets)
 BuildRequires:  pkgconfig(Qt5Xml)
+Recommends:     libQt5Sql5-sqlite
 
 %description
 q5Go is a tool for Go players which performs the following functions:
@@ -51,7 +53,7 @@ q5Go is a tool for Go players which performs the following functions:
 
 %build
 pushd src
-%qmake5 q5go.pro
+%qmake5 PREFIX=%{_prefix} q5go.pro
 
 %make_jobs
 popd
