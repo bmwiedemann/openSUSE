@@ -19,7 +19,7 @@
 
 %define appid   org.squidowl.halloy
 Name:           halloy
-Version:        2026.10
+Version:        2026.10.1
 Release:        0
 Summary:        IRC application written in Rust
 License:        GPL-3.0-or-later
