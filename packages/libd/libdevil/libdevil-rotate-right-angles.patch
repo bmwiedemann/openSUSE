@@ -1,0 +1,128 @@
+From: openSUSE games maintainers
+Subject: iluRotate: fix the 90, 180 and 270 degree special cases
+
+iluRotate_() allocates the rotated image as Height x Width for 90 and
+270 degrees, but the fast paths index it with the source Width where the
+rotated row length is the source Height, and the other way round. For
+any non-square image this writes past the end of the buffer (90 degrees:
+"double free or corruption", 270 and -90 degrees: segfault).
+
+The 180 degree path only mirrored the rows, so iluRotate(180) produced a
+vertical flip instead of a rotation.
+
+Use the rotated image's dimensions, so all three cases give the same
+pixels as the general path (iluRotate(89.9) etc.) and as ImageMagick's
+-rotate.
+
+Upstream: https://github.com/DentonW/DevIL/issues/24 (open since 2015)
+
+--- a/DevIL/src-ILU/src/ilu_rotate.cpp
++++ b/DevIL/src-ILU/src/ilu_rotate.cpp
+@@ -142,7 +142,7 @@
+ 			if (Angle == 90.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) {
+ 					for (y = 0; y < (ILint)Image->Height; y++) {
+-						RotOffset = x * Rotated->Bps + (Image->Width - 1 - y) * Rotated->Bpp;
++						RotOffset = x * Rotated->Bps + (Image->Height - 1 - y) * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							Rotated->Data[RotOffset + c] = Image->Data[ImgOffset + c];
+@@ -153,7 +153,7 @@
+ 			else if (Angle == 180.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) {
+ 					for (y = 0; y < (ILint)Image->Height; y++) {
+-						RotOffset = (Image->Height - 1 - y) * Rotated->Bps + x * Rotated->Bpp;
++						RotOffset = (Image->Height - 1 - y) * Rotated->Bps + (Image->Width - 1 - x) * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							Rotated->Data[RotOffset + c] = Image->Data[ImgOffset + c];
+@@ -164,7 +164,7 @@
+ 			else if (Angle == 270.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) {
+ 					for (y = 0; y < (ILint)Image->Height; y++) {
+-						RotOffset = (Image->Height - 1 - x) * Rotated->Bps + y * Rotated->Bpp;
++						RotOffset = (Image->Width - 1 - x) * Rotated->Bps + y * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							Rotated->Data[RotOffset + c] = Image->Data[ImgOffset + c];
+@@ -196,7 +196,7 @@
+ 			if (Angle == 90.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) {
+ 					for (y = 0; y < (ILint)Image->Height; y++) {
+-						RotOffset = x * Rotated->Bps + (Image->Width - 1 - y) * Rotated->Bpp;
++						RotOffset = x * Rotated->Bps + (Image->Height - 1 - y) * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							((ILushort*)(Rotated->Data))[RotOffset + c] = ShortPtr[ImgOffset + c];
+@@ -207,7 +207,7 @@
+ 			else if (Angle == 180.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) {
+ 					for (y = 0; y < (ILint)Image->Height; y++) {
+-						RotOffset = (Image->Height - 1 - y) * Rotated->Bps + x * Rotated->Bpp;
++						RotOffset = (Image->Height - 1 - y) * Rotated->Bps + (Image->Width - 1 - x) * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							((ILushort*)(Rotated->Data))[RotOffset + c] = ShortPtr[ImgOffset + c];
+@@ -218,7 +218,7 @@
+ 			else if (Angle == 270.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) {
+ 					for (y = 0; y < (ILint)Image->Height; y++) {
+-						RotOffset = (Image->Height - 1 - x) * Rotated->Bps + y * Rotated->Bpp;
++						RotOffset = (Image->Width - 1 - x) * Rotated->Bps + y * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							((ILushort*)(Rotated->Data))[RotOffset + c] = ShortPtr[ImgOffset + c];
+@@ -252,7 +252,7 @@
+ 			if (Angle == 90.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) {
+ 					for (y = 0; y < (ILint)Image->Height; y++) {
+-						RotOffset = x * Rotated->Bps + (Image->Width - 1 - y) * Rotated->Bpp;
++						RotOffset = x * Rotated->Bps + (Image->Height - 1 - y) * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							((ILuint*)(Rotated->Data))[RotOffset + c] = IntPtr[ImgOffset + c];
+@@ -263,7 +263,7 @@
+ 			else if (Angle == 180.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) {
+ 					for (y = 0; y < (ILint)Image->Height; y++) {
+-						RotOffset = (Image->Height - 1 - y) * Rotated->Bps + x * Rotated->Bpp;
++						RotOffset = (Image->Height - 1 - y) * Rotated->Bps + (Image->Width - 1 - x) * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							((ILuint*)(Rotated->Data))[RotOffset + c] = IntPtr[ImgOffset + c];
+@@ -274,7 +274,7 @@
+ 			else if (Angle == 270.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) {
+ 					for (y = 0; y < (ILint)Image->Height; y++) {
+-						RotOffset = (Image->Height - 1 - x) * Rotated->Bps + y * Rotated->Bpp;
++						RotOffset = (Image->Width - 1 - x) * Rotated->Bps + y * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							((ILuint*)(Rotated->Data))[RotOffset + c] = IntPtr[ImgOffset + c];
+@@ -308,7 +308,7 @@
+ 			if (Angle == 90.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) {
+ 					for (y = 0; y < (ILint)Image->Height; y++) {
+-						RotOffset = x * Rotated->Bps + (Image->Width - 1 - y) * Rotated->Bpp;
++						RotOffset = x * Rotated->Bps + (Image->Height - 1 - y) * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							((ILdouble*)(Rotated->Data))[RotOffset + c] = DblPtr[ImgOffset + c];
+@@ -319,7 +319,7 @@
+ 			else if (Angle == 180.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) { 
+ 					for (y = 0; y < (ILint)Image->Height; y++) { 
+-						RotOffset = (Image->Height - 1 - y) * Rotated->Bps + x * Rotated->Bpp;
++						RotOffset = (Image->Height - 1 - y) * Rotated->Bps + (Image->Width - 1 - x) * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							((ILdouble*)(Rotated->Data))[RotOffset + c] = DblPtr[ImgOffset + c];
+@@ -330,7 +330,7 @@
+ 			else if (Angle == 270.0) {
+ 				for (x = 0; x < (ILint)Image->Width; x++) {
+ 					for (y = 0; y < (ILint)Image->Height; y++) {
+-						RotOffset = (Image->Height - 1 - x) * Rotated->Bps + y * Rotated->Bpp;
++						RotOffset = (Image->Width - 1 - x) * Rotated->Bps + y * Rotated->Bpp;
+ 						ImgOffset = y * Image->Bps + x * Image->Bpp;
+ 						for (c = 0; c < Rotated->Bpp; c++) {
+ 							((ILdouble*)(Rotated->Data))[RotOffset + c] = DblPtr[ImgOffset + c];

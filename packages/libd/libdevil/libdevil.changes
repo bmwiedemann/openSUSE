@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:58:52 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add patches:
+  * libdevil-rotate-right-angles.patch: fix heap overflow in
+    iluRotate() by 90/270 degrees on non-square images; 180 degrees
+    now rotates instead of flipping (gh#DentonW/DevIL#24)
+  * libdevil-save-tell-after-set-output.patch: fix crash and wrong
+    return value of ilSaveL() for TGA, TIFF and EXR
+
+-------------------------------------------------------------------
 Sun Oct 18 09:27:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.8.0, the first upstream release in eight years:

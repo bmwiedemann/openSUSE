@@ -1,0 +1,65 @@
+From: openSUSE games maintainers
+Subject: Set the output stream before asking for its position
+
+ilSaveTargaL(), ilSaveTiffL(), ilSaveExrL() and ilSaveMngF() call
+itellw() before iSetOutputLump()/iSetOutputFile(). itellw is a function
+pointer that only those calls set, so when this is the first write of
+the process it is NULL and ilSaveL(IL_TGA/IL_TIF/IL_EXR, ...) as well as
+ilSaveImage("x.mng") crash. After an earlier write, Pos comes from the
+previous stream (e.g. the ilSaveL(type, NULL, 0) size query) and the
+returned byte count is wrong; 0 means failure to the caller.
+
+Set the output first, as all the other savers already do.
+
+--- a/DevIL/src-IL/src/il_exr.cpp
++++ b/DevIL/src-IL/src/il_exr.cpp
+@@ -372,8 +372,9 @@
+ //! Writes a Exr to a memory "lump"
+ ILuint ilSaveExrL(void *Lump, ILuint Size)
+ {
+-	ILuint Pos = itellw();
++	ILuint Pos;
+ 	iSetOutputLump(Lump, Size);
++	Pos = itellw();
+ 	if (iSaveExrInternal() == IL_FALSE)
+ 		return 0;  // Error occurred
+ 	return itellw() - Pos;  // Return the number of bytes written.
+--- a/DevIL/src-IL/src/il_mng.cpp
++++ b/DevIL/src-IL/src/il_mng.cpp
+@@ -314,8 +314,9 @@
+ //! Writes a Mng to an already-opened file
+ ILuint ilSaveMngF(ILHANDLE File)
+ {
+-	ILuint Pos = itellw();
++	ILuint Pos;
+ 	iSetOutputFile(File);
++	Pos = itellw();
+ 	if (iSaveMngInternal() == IL_FALSE)
+ 		return 0;  // Error occurred
+ 	return itellw() - Pos;  // Return the number of bytes written.
+--- a/DevIL/src-IL/src/il_targa.cpp
++++ b/DevIL/src-IL/src/il_targa.cpp
+@@ -580,8 +580,9 @@
+ //! Writes a Targa to a memory "lump"
+ ILuint ilSaveTargaL(void *Lump, ILuint Size)
+ {
+-	ILuint Pos = itellw();
++	ILuint Pos;
+ 	iSetOutputLump(Lump, Size);
++	Pos = itellw();
+ 	if (iSaveTargaInternal() == IL_FALSE)
+ 		return 0;  // Error occurred
+ 	return itellw() - Pos;  // Return the number of bytes written.
+--- a/DevIL/src-IL/src/il_tiff.cpp
++++ b/DevIL/src-IL/src/il_tiff.cpp
+@@ -914,8 +914,9 @@
+ //! Writes a Tiff to a memory "lump"
+ ILuint ilSaveTiffL(void *Lump, ILuint Size)
+ {
+-	ILuint Pos = itellw();
++	ILuint Pos;
+ 	iSetOutputLump(Lump, Size);
++	Pos = itellw();
+ 	if (iSaveTiffInternal() == IL_FALSE)
+ 		return 0;  // Error occurred
+ 	return itellw() - Pos;  // Return the number of bytes written.

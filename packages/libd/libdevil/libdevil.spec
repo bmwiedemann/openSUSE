@@ -41,6 +41,10 @@ Patch6:         libdevil-openexr-pkgconfig.patch
 # PATCH-FIX-OPENSUSE libdevil-mng-pkgconfig.patch -- find libmng via pkg-config, the bundled FindMNG
 # looks for mng.h, which libmng does not install
 Patch7:         libdevil-mng-pkgconfig.patch
+# PATCH-FIX-UPSTREAM libdevil-rotate-right-angles.patch https://github.com/DentonW/DevIL/issues/24 -- fix heap overflow in iluRotate(90/270) on non-square images
+Patch8:         libdevil-rotate-right-angles.patch
+# PATCH-FIX-UPSTREAM libdevil-save-tell-after-set-output.patch -- fix NULL call in ilSaveL() for TGA, TIFF and EXR
+Patch9:         libdevil-save-tell-after-set-output.patch
 BuildRequires:  OpenEXR-devel
 BuildRequires:  cmake
 BuildRequires:  file
