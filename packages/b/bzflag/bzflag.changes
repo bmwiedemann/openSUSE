@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:21:42 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Fix bzflagserver.service, which needed the dropped /etc/rc.status:
+  * Replace the sysv-generated unit and rc.bzflagserver with a
+    native unit that runs bzfs via a small wrapper (DynamicUser)
+  * Honor BZFLAGSERVER_NEWBIES (the script read ..._NEWBIE)
+  * Drop BZFLAGSERVER_PUBLIC: bzfs has no -public option, document
+    -publictitle/-publickey via -conf instead
+  * Fix map directory in the sysconfig comment
+
+-------------------------------------------------------------------
 Mon Nov 16 18:50:12 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 2.4.32

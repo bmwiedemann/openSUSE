@@ -1,0 +1,20 @@
+#!/bin/bash
+# Run bzfs with the settings from /etc/sysconfig/bzflagserver
+
+. /etc/sysconfig/bzflagserver || exit 6
+
+if [ "$BZFLAGSERVER_PUBLIC" = "yes" ]; then
+	echo "BZFLAGSERVER_PUBLIC is unsupported: put -publictitle and -publickey" \
+		"into a file for the -conf option of bzfs(6) instead" >&2
+	exit 6
+fi
+
+args=()
+[ -n "$BZFLAGSERVER_PORT" ] && args+=(-p "$BZFLAGSERVER_PORT")
+[ -n "$BZFLAGSERVER_WORLD" ] && args+=(-world "/usr/share/bzflag/maps/$BZFLAGSERVER_WORLD")
+[ -n "$BZFLAGSERVER_SRVMSG" ] && args+=(-srvmsg "$BZFLAGSERVER_SRVMSG")
+[ "$BZFLAGSERVER_NEWBIES" = "yes" ] && args+=(-handicap)
+
+# BZFLAGSERVER_OPTS is split into words on purpose, but not globbed
+set -f
+exec /usr/bin/bzfs $BZFLAGSERVER_OPTS "${args[@]}"

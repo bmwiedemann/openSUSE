@@ -28,7 +28,7 @@ License:        GPL-2.0-or-later
 Group:          Amusements/Games/3D/Shoot
 URL:            https://www.bzflag.org/
 Source:         https://download.bzflag.org/bzflag/source/%{version}/bzflag-%{version}.tar.gz
-Source2:        rc.bzflagserver
+Source2:        bzflagserver
 Source3:        %{name}-maps.tar.bz2
 Source4:        sysconfig.bzflagserver-bzflag
 Source5:        %{name}.desktop
@@ -90,9 +90,7 @@ cp %{SOURCE7} .
 %service_del_postun bzflagserver.service
 
 %install
-#Init script for the BZFlag server
-mkdir -p %{buildroot}%{_datadir}/%{name}/scripts
-install -D -m 755 %{SOURCE2} %{buildroot}%{_datadir}/%{name}/scripts/rcbzflagserver
+install -D -m 755 %{SOURCE2} %{buildroot}%{_datadir}/%{name}/scripts/bzflagserver
 install -D -m 644 %{SOURCE7} %{buildroot}%{_unitdir}/bzflagserver.service
 %make_install MKDIR_P="mkdir -p --"
 install -D -m 644 %{SOURCE4} %{buildroot}%{_fillupdir}/sysconfig.bzflagserver-bzflag
@@ -107,8 +105,6 @@ install -D -m 644 %{SOURCE6} %{buildroot}%{_datadir}/pixmaps/bzflag.png
 %doc AUTHORS PORTING README DEVINFO
 %doc README.Linux misc/bzfs.conf ChangeLog
 %{_datadir}/%{name}/
-%{_datadir}/%{name}/scripts/
-%{_datadir}/bzflag/scripts/rcbzflagserver
 %{_unitdir}/bzflagserver.service
 %{_bindir}/*
 %{_datadir}/applications/%{name}.desktop

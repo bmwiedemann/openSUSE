@@ -5,7 +5,7 @@
 ## ServiceRestart:      bzflagserver
 #
 # The map to use on the server. Have a look at the available maps in
-# /usr/share/games/bzflag/maps for available maps.
+# /usr/share/bzflag/maps for available maps.
 #
 BZFLAGSERVER_WORLD="teleport.bzmap"
 
@@ -14,6 +14,9 @@ BZFLAGSERVER_WORLD="teleport.bzmap"
 #
 # These are the various options to pass to the server, including flags
 # behaviour etc. See bzfs(6) for explanation of the options.
+# To list the server publicly, put -publictitle and -publickey into
+# a config file (example: /usr/share/doc/packages/bzflag/bzfs.conf)
+# and add "-conf <file>" here.
 #
 BZFLAGSERVER_OPTS="+f good -st 15 +s 5"
 
@@ -23,13 +26,6 @@ BZFLAGSERVER_OPTS="+f good -st 15 +s 5"
 # Define a server welcome message
 #
 BZFLAGSERVER_SRVMSG=""
-
-## Type:        yesno
-## Default:     off
-#
-# Define whether the server should be public for other players on the internet
-#
-BZFLAGSERVER_PUBLIC="no"
 
 ## Type:        integer
 ## Default:     5155
