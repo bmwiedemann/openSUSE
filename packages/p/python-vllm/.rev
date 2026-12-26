@@ -221,4 +221,13 @@ Built green on aarch64 and x86_64, both flavors.</comment>
     <comment>Update to version 0.35.0</comment>
     <requestid>1404212</requestid>
   </revision>
+  <revision rev="17" vrev="1">
+    <srcmd5>8db61461cec7d75a8bec8ce730a45541</srcmd5>
+    <version>0.36.0</version>
+    <time>1798318578</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-vllm to 0.36.0: meteorjson replaces orjson, new urllib3 and hub/transformers floors.
+- Keeps carrying fix-CVE-2026-105922.patch (upstream PR #57762 open), rebased.</comment>
+    <requestid>1408749</requestid>
+  </revision>
 </revisionlist>

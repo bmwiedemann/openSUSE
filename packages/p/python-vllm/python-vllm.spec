@@ -48,7 +48,7 @@
 %define         acl_version 52.6.0
 %bcond_without  libalternatives
 Name:           python-vllm%{psuffix}
-Version:        0.35.0
+Version:        0.36.0
 Release:        0
 Summary:        A high-throughput and memory-efficient inference and serving engine for LLMs
 License:        Apache-2.0
@@ -68,7 +68,7 @@ Source12:       https://github.com/ARM-software/ComputeLibrary/archive/refs/tags
 Patch0:         vllm-relax-cpu-requirements.patch
 # PATCH-FIX-OPENSUSE vllm-cpu-disable-rust-frontend.patch -- do not build the ~575-crate Rust frontend (unvendorable offline; runtime-optional)
 Patch1:         vllm-cpu-disable-rust-frontend.patch
-# PATCH-FIX-UPSTREAM fix-CVE-2026-105922.patch https://github.com/vllm-project/vllm/pull/57762 (open/unmerged as of 2026-11-17, MRV2 half ported onto 0.35.0, MRV1 hunk dropped) -- CVE-2026-105922: treat prompt-embedding positions as invalid token IDs so penalty kernels do not index stale CPU token buffer contents
+# PATCH-FIX-UPSTREAM fix-CVE-2026-105922.patch https://github.com/vllm-project/vllm/pull/57762 (open/unmerged as of 2026-12-26, MRV2 half ported onto 0.36.0, MRV1 hunk dropped) -- CVE-2026-105922: treat prompt-embedding positions as invalid token IDs so penalty kernels do not index stale CPU token buffer contents
 Patch2:         fix-CVE-2026-105922.patch
 BuildRequires:  %{python_module Jinja2}
 # Runtime modules imported eagerly by "import vllm" (needed for the %%check smoke test).
@@ -124,17 +124,19 @@ Requires:       python-depyf >= 0.20.0
 Requires:       python-einops
 Requires:       python-fastapi >= 0.133.0
 Requires:       python-filelock >= 4.2.4
-Requires:       python-huggingface-hub >= 2.0.0
+Requires:       python-huggingface-hub >= 2.6.0
 Requires:       python-ijson
 Requires:       python-jsonschema >= 4.23.0
 Requires:       python-lark >= 1.2.2
 Requires:       python-llguidance >= 1.7.0
-# Upstream asks for mcp >= 2.0.0 because 0.30.0 reads the SDK 2.x snake_case
+# Upstream asks for mcp >= 2.2.0,< 3.0.0 because 0.30.0 reads the SDK 2.x snake_case
 # tool schema (Tool.input_schema, InitializeResult.server_info).  Factory only
 # carries 1.30.0, and an unsatisfiable Requires would leave this package
 # uninstallable, so keep it unversioned: mcp is imported lazily and solely by
 # the optional "--tool-server" integration, the one feature that needs 2.x.
 Requires:       python-mcp
+# Upstream replaced orjson with meteorjson in 0.36.0; api_utils.py imports it at module top.
+Requires:       python-meteorjson >= 3.13.0
 Requires:       python-mistral-common >= 1.13.0
 Requires:       python-model-hosting-container-standards >= 0.1.14
 Requires:       python-msgspec
@@ -142,7 +144,7 @@ Requires:       python-multidict >= 6.9.1
 Requires:       python-numba >= 0.65.0
 Requires:       python-numpy
 Requires:       python-openai >= 2.25.0
-# Upstream 0.35.0 asks for oss-harmony >= 0.0.11, a fork shipping the same
+# Upstream 0.36.0 asks for oss-harmony >= 0.0.11, a fork shipping the same
 # openai_harmony module with embedded vocabularies.  Factory carries only
 # openai-harmony, which provides that same module, so keep requiring it:
 # vllm-relax-cpu-requirements.patch maps the requirement back in the wheel
@@ -154,8 +156,6 @@ Requires:       python-opentelemetry-api >= 1.45.1
 Requires:       python-opentelemetry-exporter-otlp >= 1.45.1
 Requires:       python-opentelemetry-sdk >= 1.45.1
 Requires:       python-opentelemetry-semantic-conventions-ai >= 0.4.1
-# vllm/entrypoints/serve/utils/api_utils.py imports orjson at module top.
-Requires:       python-orjson >= 3.11.6
 # Optional structured-output backend, also LazyLoader-imported.  Its on-disk
 # index cache is keyed on importlib.metadata.version("outlines_core") and is
 # cleared whenever that changes, so the code handles version drift by design.
@@ -189,9 +189,10 @@ Requires:       python-tokenizers >= 0.23.2
 # there and only makes the package uninstallable until it is bumped by hand.
 Requires:       python-torch >= 2.12.0
 Requires:       python-tqdm
-# Upstream caps <5.26.0; Factory has 5.24.1, strip cap like fastapi.
-Requires:       python-transformers >= 5.16.1
+# Upstream caps <5.28.0; Factory has 5.24.1, strip cap like fastapi.
+Requires:       python-transformers >= 5.18.0
 Requires:       python-typing_extensions >= 4.10
+Requires:       python-urllib3 >= 2.0.0
 Requires:       python-watchfiles
 Requires:       python-xgrammar >= 0.2.9
 # Limited to the arches python-torch is built for.

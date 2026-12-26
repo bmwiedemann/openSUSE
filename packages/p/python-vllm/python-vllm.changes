@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sat Dec 26 05:42:50 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.36.0:
+  * New models: Qwen4 MoE, Molmo3, Cohere Transcribe
+    2.0, SigLIP2 NaFlex; Nemotron 3 Nano Omni on CPU
+  * /v1/messages Anthropic API, /v1/responses/render and
+    beam search in the Rust frontend; CPU gains ARM
+    SVE128/SVE256 kernels, exact x86 top-k/top-p sampler
+  * Security hardening: validated decoded scale-out
+    multimodal features (#66237), bounded nested
+    checkpoint name matching (#72188)
+  * Dependencies: meteorjson >= 3.13.0 replaces orjson
+    (#73410), new urllib3 >= 2.0.0; huggingface_hub
+    >= 2.6.0, transformers >= 5.18.0 (Factory 2.8.0/5.24.1,
+    upstream cap < 5.28.0, spec uncapped); tokenizers
+    stays 0.23.2, Factory lags upstream 0.23.3
+  * Many more fixes; see upstream release notes
+- Rebase vllm-relax-cpu-requirements.patch (new dep lines),
+  vllm-cpu-disable-rust-frontend.patch (setup.py moved)
+  and fix-CVE-2026-105922.patch (upstream PR #57762 open;
+  sampler hunk rebased)
+
+-------------------------------------------------------------------
 Tue Dec  8 12:14:07 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.35.0:
