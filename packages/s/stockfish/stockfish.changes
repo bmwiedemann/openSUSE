@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:00:41 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Fix ppc64le build: pick ARCH=ppc-64 through the defined power64
+  macro instead of falling through to a 32-bit build, and drop
+  gcc-c++-32bit (unresolvable in openSUSE:Factory:PowerPC).
+- Build on aarch64 with ARCH=arm64-universal.
+
+-------------------------------------------------------------------
 Sun Nov 22 11:32:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Use the upstream x86-64 runtime-dispatch binary on x86_64:

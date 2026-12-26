@@ -39,10 +39,7 @@ BuildRequires:  make
 BuildRequires:  xz
 Recommends:     xboard
 Provides:       chess_backend
-ExclusiveArch:  %{power64} %{ix86} x86_64 armv7l armv7hl armv7hnl
-%ifarch %{power64}
-BuildRequires:  gcc-c++-32bit
-%endif
+ExclusiveArch:  %{power64} %{ix86} x86_64 aarch64 armv7l armv7hl armv7hnl
 
 %description
 Stockfish is a UCI chess engine derived from Glaurung 2.1. It is not a
@@ -63,17 +60,18 @@ dos2unix Copying.txt
 cd src
 %ifarch x86_64
 %make_build build ARCH=x86-64-universal
-%else
-%ifarch %{power_64}
+%endif
+%ifarch aarch64
+%make_build build ARCH=arm64-universal
+%endif
+%ifarch %{power64}
 %make_build build ARCH=ppc-64
-%else
+%endif
 %ifarch armv7l armv7hl armv7hnl
 %make_build build ARCH=armv7
-%else
-#ix86
+%endif
+%ifarch %{ix86}
 %make_build build ARCH=general-32
-%endif
-%endif
 %endif
 
 %install
