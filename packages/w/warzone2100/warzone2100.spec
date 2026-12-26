@@ -17,12 +17,7 @@
 
 
 %define _lto_cflags %{nil}
-# NOTE Disable Vulkan for Tumbleweed since Vulkan is too recent in Tumbleweed
-%if 0%{?suse_version} >= 1699
-%bcond_with vulkan
-%else
 %bcond_without vulkan
-%endif
 Name:           warzone2100
 Version:        4.7.0
 Release:        0
@@ -32,6 +27,8 @@ Group:          Amusements/Games/Strategy/Real Time
 URL:            http://wz2100.net/
 Source:         https://github.com/Warzone2100/warzone2100/releases/download/%{version}/warzone2100_src.tar.xz
 Source99:       %{name}.changes
+Patch0:         warzone2100-vulkan-colorspace.patch
+Patch1:         warzone2100-vulkan-headers-357.patch
 BuildRequires:  asciidoc
 BuildRequires:  cmake >= 3.16
 BuildRequires:  fdupes
@@ -136,8 +133,9 @@ export CMAKE_POLICY_VERSION_MINIMUM=3.5
         -DWZ_APPSTREAM_ID=warzone2100 \
         -DWZ_DISTRIBUTOR="openSUSE" \
         -DWZ_ENABLE_WARNINGS_AS_ERRORS=OFF \
+        -DWZ_SKIP_ELF_SEPARATE_DEBUG=ON \
         -DWZ_USE_SYSTEM_LIBJPEG_TURBO=ON
-        
+
 %cmake_build
 
 %install
@@ -150,12 +148,7 @@ mv %{buildroot}%{_datadir}/icons/warzone2100.png %{buildroot}%{_datadir}/icons/h
 
 %fdupes %{buildroot}%{_datadir}
 
-# remove warzone2100.debug file
-rm -rf %{buildroot}%{_bindir}/%{name}.debug
-
-%files -f %{name}.lang
-
-%files -f %{name}_guide.lang
+%files -f %{name}.lang -f %{name}_guide.lang
 %license COPYING COPYING.NONGPL COPYING.README
 %doc %{_docdir}/%{name}
 %{_bindir}/%{name}

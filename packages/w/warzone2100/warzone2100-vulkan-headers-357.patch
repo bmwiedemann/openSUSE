@@ -1,0 +1,30 @@
+From 8f1c344b8c5dca71f2bbdd28278fd8c82ffb3e28 Mon Sep 17 00:00:00 2001
+From: past-due <30942300+past-due@users.noreply.github.com>
+Date: Fri, 7 Aug 2026 19:17:16 -0400
+Subject: [PATCH] gfx_api: vk: Vulkan headers >= 357 compatibility
+
+Since Vulkan-Hpp 357 the four-argument DispatchLoaderDynamic::init()
+also loads device functions, through the null getDeviceProcAddr that
+is passed here, so the Vulkan backend crashes at startup.
+
+Upstream: https://github.com/Warzone2100/warzone2100/commit/8f1c344b8c5dca71f2bbdd28278fd8c82ffb3e28
+---
+ lib/ivis_opengl/gfx_api_vk.cpp | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/lib/ivis_opengl/gfx_api_vk.cpp b/lib/ivis_opengl/gfx_api_vk.cpp
+index 2b51dd9cc91..26b73e0baad 100644
+--- a/lib/ivis_opengl/gfx_api_vk.cpp
++++ b/lib/ivis_opengl/gfx_api_vk.cpp
+@@ -4850,7 +4850,11 @@ bool VkRoot::_initialize(const gfx_api::backend_Impl_Factory& impl, int32_t anti
+ 	}
+ 
+ 	// Setup dynamic Vulkan loader
++#if VK_HEADER_VERSION >= 357
++	vkDynLoader.init(static_cast<VkInstance>(inst), _vkGetInstanceProcAddr);
++#else
+ 	vkDynLoader.init(static_cast<VkInstance>(inst), _vkGetInstanceProcAddr, VK_NULL_HANDLE, nullptr);
++#endif
+ 
+ 	// NOTE: From this point on, vkDynLoader *must* be initialized!
+ 	ASSERT(vkDynLoader.vkGetInstanceProcAddr != nullptr, "vkDynLoader does not appear to be initialized");

@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:24:16 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Build the Vulkan backend on Tumbleweed again; it needs:
+  * warzone2100-vulkan-colorspace.patch: build with Vulkan
+    headers >= 1.4.350
+  * warzone2100-vulkan-headers-357.patch: fix startup crash
+    with Vulkan headers >= 1.4.357
+- Set WZ_SKIP_ELF_SEPARATE_DEBUG: the upstream debuglink made
+  find-debuginfo skip the binary (no debuginfo, unstripped)
+- Merge the two file lists of the main package
+
+-------------------------------------------------------------------
 Mon May 18 18:29:50 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Use '%{?suse_version} >= 1699' instead '%{?suse_version} > 1600',
