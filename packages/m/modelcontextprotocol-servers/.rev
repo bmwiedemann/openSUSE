@@ -48,4 +48,14 @@
 - filesystem 2.5.0 fixes GHSA-rppc-7pwm-qf4p</comment>
     <requestid>1407334</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>b769cde393f7d3ae0139c976939fa7bd</srcmd5>
+    <version>2.10.0</version>
+    <time>1798318573</time>
+    <user>dimstar_suse</user>
+    <comment>Update modelcontextprotocol-servers to 2.10.0
+- filesystem 2.6.0 and everything 2.5.1 per the .changes entry
+- SDK 2.6.0 and hono 4.13.28 in the vendored tree</comment>
+    <requestid>1408730</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sat Dec 26 05:41:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to release 2.10.0:
+  * mcp-server-filesystem 2.6.0: add --compact-tree; whole-file
+    reads refuse over 4 MiB and binary files, read_multiple_files
+    caps at 4 MiB per call; move_file refuses a symlink source;
+    edit_file refuses empty oldText and stops multiplying mixed
+    tab/space indentation; works under Node's permission model
+  * mcp-server-everything 2.5.1: with MCP_AUTH_TOKENS set, bind a
+    2025-era Streamable HTTP session to its initializing principal
+    (others get 404); Events methods over Streamable HTTP now need
+    a matching Mcp-Name header (SDK 2.6.0), stdio unaffected
+  * MCP SDK 2.5.0 -> 2.6.0, node adapter 2.1.2 -> 2.1.3
+  * CVE-2026-154431: hono 4.13.19 -> 4.13.28 fixes the AWS Lambda
+    adapters joining the Host header into the request URL without a
+    check, allowing path confusion behind an Application Load
+    Balancer (GHSA-fchq-xxfc-3c5m)
+  * memory 2.2.4 and sequential-thinking 2.2.2 unchanged
+
+-------------------------------------------------------------------
 Sat Dec 19 07:13:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to release 2.9.0:
