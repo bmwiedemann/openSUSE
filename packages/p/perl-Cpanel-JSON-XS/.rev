@@ -606,4 +606,23 @@
   	  * encode: max_depth also limits chains of TO_JSON and FREEZE results.</comment>
     <requestid>1406247</requestid>
   </revision>
+  <revision rev="52" vrev="1">
+    <srcmd5>42a14f7ca21565100a1a50ec8bdb1d6d</srcmd5>
+    <version>4.860.0</version>
+    <time>1798318594</time>
+    <user>dimstar_suse</user>
+    <comment>- updated to 4.860.0 (4.86)
+   see /usr/share/doc/packages/perl-Cpanel-JSON-XS/Changes
+  4.86 2026-12-23 (rurban)
+  	- Fix t/122_type_encode.t on 32-bit IV platforms: the bignum FLOAT
+  	  test used an integer literal which is an NV there.
+  	- Detect the UCRT nan strings with mingw ANSI stdio (-nan(ind)).
+  	- utf8_range: no AVX2 validator with gcc on Win64 (GCC bug 54412,
+  	  crashed on every UTF-8 decode).
+  	- canonical: support the cperl inline SwissTable hashes
+  	  (PERL_HASH_SWISS_INLINE).
+  	- t/129_stringify_leak.t: Str is a cperl coretype, renamed to StrObj.
+  	- Makefile.PL: no README target in the perl core (PERL_CORE).</comment>
+    <requestid>1408765</requestid>
+  </revision>
 </revisionlist>
