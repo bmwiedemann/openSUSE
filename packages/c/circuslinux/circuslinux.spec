@@ -23,14 +23,15 @@ BuildRequires:  SDL_mixer-devel
 BuildRequires:  automake
 BuildRequires:  update-desktop-files
 Summary:        A Clone of the Atari 2600 Game "Circus Atari"
-License:        GPL-1.0
+License:        GPL-2.0-or-later
 Group:          Amusements/Games/Action/Breakout
 Version:        1.0.3
 Release:        0
 Source:         %{name}-%{version}.tar.bz2
 Source1:        %{name}.desktop
 Patch0:         %{name}-%{version}.patch
-Url:            http://www.newbreedsoftware.com/circus-linux/
+Patch1:         %{name}-version.patch
+Url:            https://www.newbreedsoftware.com/circus-linux/
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 
 %description

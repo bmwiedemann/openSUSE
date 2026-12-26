@@ -1,0 +1,18 @@
+From: openSUSE games maintainers
+Subject: Report version 1.0.3, not 1.0.2
+
+The 1.0.3 release did not bump the version in configure.in, so
+"circuslinux --version" and "--help" still print 1.0.2.
+Debian and PLD carry the same one-line fix.
+
+--- configure.in
++++ configure.in
+@@ -3,7 +3,7 @@
+ 
+ 
+ dnl Setup for automake
+-AM_INIT_AUTOMAKE(circuslinux,1.0.2)
++AM_INIT_AUTOMAKE(circuslinux,1.0.3)
+ 
+ dnl Detect host info
+ AC_CANONICAL_HOST

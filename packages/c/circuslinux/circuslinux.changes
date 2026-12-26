@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:54:26 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Correct License: GPL-2.0-or-later
+- Add circuslinux-version.patch: --version reported 1.0.2
+- Use https Url
+
+-------------------------------------------------------------------
 Mon Feb 26 11:00:46 UTC 2024 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated
