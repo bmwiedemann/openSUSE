@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Dec 26 05:39:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.105.0 (published 2026-12-25;
+  no intermediate release):
+  * Bundle now inlines @picsart/ai-sdk
+    7.81.0 (was 7.80.0); cli.js is
+    otherwise byte-identical (1179990 bytes,
+    exactly 1 byte differs); no other
+    CLI, skill, bin or documentation
+    changes
+- Re-vendor: 71 tarballs, two floats:
+  @isaacs/nonrecursive-glob-match 1.1.11 -> 1.1.13
+  and minimatch 11.0.23 -> 11.0.27
+- Node.js 22 floor stands
+
+-------------------------------------------------------------------
 Fri Dec 25 05:29:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.104.0 (published 2026-12-24;
