@@ -2903,6 +2903,7 @@ unsorted:
   - crawl-sdl 
   - crazydiskinfo 
   - crc32csum 
+  - createrepo_c-tests 
   - cri-o 
   - cri-o-kubeadm-criconfig 
   - cri-tools 
@@ -8587,6 +8588,7 @@ unsorted:
   - ibus-table-viqr 
   - ibus-table-vni 
   - ibus-table-yawerty 
+  - ibus-tests 
   - ibus-typing-booster 
   - ibus-typing-booster-tests 
   - ibus-unikey 
@@ -11925,6 +11927,8 @@ unsorted:
   - libapk3_0_0 
   - libapparmor-devel 
   - libapparmor1-32bit 
+  - libappimage-1_0 
+  - libappimage-devel 
   - libappindicator-devel 
   - libappindicator1 
   - libappindicator3-devel 
@@ -16963,7 +16967,7 @@ unsorted:
   - libvisio2svg0 
   - libviskores-1_2 
   - libviskores-mpich-1_2 
-  - libviskores-openmpi4-1_2 
+  - libviskores-openmpi5-1_2 
   - libvisual-0_4-0 
   - libvisual-0_4-0-32bit 
   - libvisual-devel 
@@ -17036,7 +17040,7 @@ unsorted:
   - libvtk-9_7-1-openmpi4 
   - libvtk-m-2_3 
   - libvtk-m-mpich-2_3 
-  - libvtk-m-openmpi4-2_3 
+  - libvtk-m-openmpi5-2_3 
   - libvulkan1-32bit 
   - libvulkan_asahi 
   - libvulkan_dzn 
@@ -19058,8 +19062,6 @@ unsorted:
   - minimodem 
   - mininet 
   - mininews 
-  - minio-client 
-  - minio-client-as-mc 
   - minisat 
   - minisat-devel 
   - minisign 
@@ -20769,6 +20771,7 @@ unsorted:
   - opencode-desktop 
   - openconnect-devel 
   - openconnect-doc 
+  - openconnect-tests 
   - opencsg-devel 
   - opencsg-doc 
   - opencv 
@@ -47134,7 +47137,7 @@ unsorted:
   - visio2svg-conv 
   - viskores-devel 
   - viskores-mpich-devel 
-  - viskores-openmpi4-devel 
+  - viskores-openmpi5-devel 
   - vit 
   - vitetris 
   - viu 
@@ -47208,7 +47211,7 @@ unsorted:
   - vtk-java-devel 
   - vtk-m-devel 
   - vtk-m-mpich-devel 
-  - vtk-m-openmpi4-devel 
+  - vtk-m-openmpi5-devel 
   - vtk-openmpi4-devel 
   - vtk-openmpi4-java 
   - vtk-openmpi4-java-devel 

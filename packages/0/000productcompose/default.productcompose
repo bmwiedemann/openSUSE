@@ -5393,9 +5393,9 @@ packagesets:
    - libdialog15 # reason: opensuse_microos:patterns-microos-alt_onlyDVD
    - libdisplay-info3 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libdmtx0 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
-   - libdnf-repo-config-zypp # reason: opensuse_microos:patterns-microos-base-packagekit
    - libdnf5-plugin-appstream # reason: opensuse_microos:patterns-microos-base-packagekit
    - libdnf5-plugin-txnupd # reason: opensuse_microos:patterns-microos-base-packagekit
+   - libdnf5-repo-config-zypp # reason: opensuse_microos:patterns-microos-base-packagekit
    - libdnf5_2 # reason: opensuse_microos:patterns-microos-base-packagekit
    - libdolphinvcs6 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libdouble-conversion3 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
