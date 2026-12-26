@@ -18,26 +18,23 @@
 
 
 Name:           morris
-Version:        0.3
+Version:        0.4
 Release:        0
 Summary:        Nine men's morris game
-License:        GPL-3.0-only
+License:        GPL-3.0-or-later
 Group:          Amusements/Games/Strategy/Other
-URL:            http://nine-mens-morris.net/index.html
-Source:         http://nine-mens-morris.net/data/%{name}-%{version}.tar.bz2
-Source1:        morris.6
-Patch0:         workaround_autotools.patch
-Patch1:         localedir.patch
-BuildRequires:  automake
-BuildRequires:  boost-devel
+URL:            https://nine-mens-morris.net/
+Source:         https://github.com/farindk/morris/releases/download/v%{version}/%{name}-%{version}.tar.gz
+BuildRequires:  cmake >= 3.16
 BuildRequires:  gcc-c++
-BuildRequires:  intltool
-BuildRequires:  libicu-devel
-BuildRequires:  libtool
+BuildRequires:  gettext-tools
+BuildRequires:  glib2-tools
+BuildRequires:  hicolor-icon-theme
 BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(gio-2.0)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gthread-2.0)
-BuildRequires:  pkgconfig(gtk+-2.0) >= 2.4
+BuildRequires:  pkgconfig(gtk+-3.0)
 
 %description
 Morris is an implementation of the board game "Nine Men's Morris".
@@ -73,23 +70,25 @@ Furthermore, the game supports:
 %autosetup -p1
 
 %build
-export CXXFLAGS="%{optflags} -Wno-return-type"
-autoreconf -fiv
-%configure
-%make_build
+%cmake
+%cmake_build
 
 %install
-%make_install
-install -Dpm 0644 %{SOURCE1} %{buildroot}%{_mandir}/man6/%{name}.6
+%cmake_install
 %find_lang %{name}
+
+%check
+%ctest
 
 %files -f %{name}.lang
 %license COPYING
-%doc AUTHORS ChangeLog README
-%{_datadir}/glib-2.0/schemas/net.nine-mens-morris.gschema.xml
+%doc AUTHORS ChangeLog NEWS README
 %{_bindir}/%{name}
-%{_datadir}/applications/%{name}.desktop
-%{_datadir}/pixmaps/%{name}.png
+%{_datadir}/applications/net.nine_mens_morris.Morris.desktop
+%{_datadir}/glib-2.0/schemas/net.nine-mens-morris.gschema.xml
+%{_datadir}/icons/hicolor/48x48/apps/net.nine_mens_morris.Morris.png
+%{_datadir}/icons/hicolor/scalable/apps/net.nine_mens_morris.Morris.svg
+%{_datadir}/metainfo/net.nine_mens_morris.Morris.metainfo.xml
 %{_mandir}/man6/%{name}.6%{?ext_man}
 
 %changelog

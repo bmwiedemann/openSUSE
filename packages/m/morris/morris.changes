@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Fri Dec 18 18:57:10 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Update to version 0.4
+  * user interface ported from GTK 2 to GTK 3
+  * stored settings are applied again at startup
+  * second computer player gets its own settings
+  * a move closing more mills than the opponent can pay for is
+    no longer dropped
+  * hint search is no longer abandoned, and stops on quit
+  * CMake build, C++20, no Boost
+- Drop patches for the old autotools build:
+  * workaround_autotools.patch
+  * localedir.patch
+- Drop morris.6, shipped upstream now
+- Run the upstream test suite
+- License is GPL-3.0-or-later, as the source headers state
+
+-------------------------------------------------------------------
 Sat Dec 13 05:35:38 UTC 2025 - Bernhard Wiedemann <bwiedemann@suse.com>
 
 - Require minimum gettext version to fix build
